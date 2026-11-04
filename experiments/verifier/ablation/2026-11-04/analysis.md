@@ -146,3 +146,65 @@ A3 consumed the available G candidate and reached a pass plateau. A4-A6 stop by 
 This A3 step additionally reclaimed **87,101,440 allocated file bytes** (319 completed intermediate files, no open readers). Source/final/load IR and the actual G load inputs remain. Cumulative recorded cleanup is **3,705,880,576 bytes**; the prior 3,618,779,136 bytes are not credited again to this step.
 
 Among A3 sample successors, mechanisms absent from the frozen per-function forecast are: P: 29, E: 20, G: 11, W: 6, L: 1, T: 1. These counts identify missing caller-level forecast entries, not guaranteed gain if supplied. W denotes the retained typed-store authority checks; it is not permission to weaken them. B/P and unclassified messages stay explicit in the CSV instead of being assigned a favorable mechanism.
+
+## A3 pointer origins: actual failure sites
+
+The114 are selected by the original A3 next mechanism P, not by a source idiom
+search. A fresh level7 diagnostic replay of all271 configured roots preserves
+A3's8/250 passes. Its instruction/register trace locates every one of the114
+failures. [pointer-origins.csv](pointer-origins.csv) records each actual PC,
+source expression, source line, original LLVM input, compiled object and state
+witness. The original first normal load still owns each tier; the detailed log
+is the loader's existing second rejected-load retry.
+
+These are mutually exclusive primary source origins, not counts of every
+pointer mechanism inside a body. Secondary issues stay in the row. There are
+95 raw pointer-provenance failures and19 trusted-argument preconditions; the
+latter do not establish acquired-reference failures.
+
+| Source origin of the rejected pointer | Functions | Two actual examples |
+| --- | ---: | --- |
+| Entry/forwarded parameter contract, including callback data | 49 | `bdi_split_work_to_wbs`: `base_work` is trusted-but-nullable at its first byte read. `component_match_add_release`: original `parent` is untrusted at `__component_match_add`. |
+| Pointer loaded from an ordinary typed/opaque field | 19 | `atime_needs_update`: `path->mnt` becomes scalar when read from a16-byte memory entry. `set_cred_ucounts`: `new->ucounts` is a typed nullable/untrusted pointer at `old_ucounts->ns`. |
+| Original static/global storage or its pointer cells | 13 | `eventfs_create_dir`: `kmalloc_caches[type][index]` is nullable at the allocator call. `set_anon_super`: `&unnamed_dev_ida` has BTF identity but lacks trust at `ida_alloc_range`. |
+| Per-CPU/current-task result | 12 | `__x64_sys_getsid`: current-task assembly yields scalar before `task->signal`. `idle_threads_init`: valid-CPU selection still leaves `bpf_per_cpu_ptr` nullable before its field displacement. |
+| List traversal/enclosing-object recovery (`container_of`) | 8 | `ctx_event_to_rotate`: sentinel-checked `list_head` still fails at container displacement -32. `update_cond_flag`: a sentinel check precedes the negative-offset `event_trigger_data` field read. |
+| Integer/promoted/Native-result boundary representation | 5 | `get_setup_data_total_num`: `memremap` returns scalar and a real NULL check does not restore its source type. `bp_constraints_lock`: LLVM takes promoted `task_struct *%.480.val`, while entry BTF labels R1 `perf_event *`. |
+| Pointer arithmetic/address observation | 3 | `adr_show`: `buf` was NULL-checked, then `offset_in_page`'s mask is rejected. `memcmp_pages`: `page_to_virt` subtracts unbounded `vmemmap_base` from a page pointer. |
+| Legitimate NULL at a Native interface | 3 | `intel_microcode_sanity_check` and `rcu_tasks_bootup_oddness` both reach printk's explicit NULL `dev_info` argument to `vprintk_emit`. |
+| Integer/union field holding a pointer | 2 | `rb_insert_color`: `__rb_parent_color` is an integer carrier for the parent. `virtqueue_reset_packed`: source accesses packed `vring.device`, but the BTF walk names an overlapping union arm. |
+
+The boundary group also includes packed `fdget` return handling and integer
+BPF helper entry arguments. It is not ordinary missing trust. The actual
+`memremap` source checks NULL, and `ioctl_file_clone` checks its packed handle;
+classifying either as an unchecked nullable Native result would be wrong.
+The global and field groups also include values that Linux uses under an
+invariant, but their immediate origins are retained rather than merged into a
+single nullable bucket.
+
+The largest generic production candidate is **derive and propagate the
+source's argument contracts through the physical entry and Native binding**:
+correct pointee/byte span, nullable versus required non-NULL, trust and address
+space. Its49 occurrences are the largest first-origin group, **not49 newly
+verified functions**, nor evidence that one nonnull annotation suffices. The
+experiment's A4 assumptions are not an implementation or soundness proof of
+that rule. Subsequent BTF representation, bounds, stores and context checks
+still decide admission.
+
+The design permits source-precondition inference explicitly (verifier-scope
+option B):
+
+> A pointer that the Linux source dereferences without a check is non-NULL and trusted in the version too, through stock argument annotations inferred from the source.
+
+Its implementation must also satisfy:
+
+> Every mechanism applies to all instances at once: all functions, all binding points, all types and all objects, derived automatically from the source and BTF.
+
+This authorizes a generic derivation with caller obligations, not unchecked
+capabilities. Optional inputs stay optional: `copy_array` calls NULL-tolerant
+`ksize`, ACPI handles may be optional, GUP validates optional outputs, and
+zero-length sorting has a different requirement from a positive-length access.
+Scalar user addresses must retain their user-address contract. Typed-store
+value, ownership-transfer and modeled RCU/reference checks remain obligations.
+The promoted `bp_constraints_lock` mismatch belongs to ABI repair, not a reason
+to assert that a `perf_event` pointer is a `task_struct` pointer.

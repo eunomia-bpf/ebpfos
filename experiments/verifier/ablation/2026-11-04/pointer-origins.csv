@@ -1,0 +1,1675 @@
+function,primary_source_group,rejected_pointer_in_source,source_interpretation,instruction,compiled_instruction,source_line,source_definition,original_source_ir,compiled_object,next_barrier,entry_state,register_instruction_witness,diagnostic_receipts,scope
+bpf_probe_read_compat_str,percpu_current,"this_cpu_read_stable(current_task), then task thread flags",Assembly output R2 is scalar before the task flag load; no nullable field caused this first failure.,5,5: (79) r4 = *(u64 *)(r2 +0),; (addr[nr >> _BITOPS_LONG_SHIFT])) != 0; @ bitops.h:202,/workspaces/repository/kernel/kernel/trace/bpf_trace.c:305,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_7833/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_7833/program.o,R2 invalid mem access 'scalar',0: R1=scalar() R2=scalar() R3=scalar() R4=scalar() R5=scalar() R10=fp0 R11=fp0 R14=fp-16,"Validating bpf_probe_read_compat_str() func#0...
+0: R1=scalar() R2=scalar() R3=scalar() R4=scalar() R5=scalar() R10=fp0 R11=fp0 R14=fp-16
+; BPF_CALL_3(bpf_probe_read_compat_str, void *, dst, u32, size, @ bpf_trace.c:305
+0: (bf) r6 = r2                       ; R2=scalar(id=1) R6=scalar(id=1)
+1: (bf) r7 = r1                       ; R1=scalar(id=2) R7=scalar(id=2)
+2: (18) r1 = 0x7ffffffff000           ; R1=0x7ffffffff000
+; return this_cpu_read_stable(current_task); @ current.h:25
+4: (85) call unknown#0
+E10 diagnostic assembly assumption: constraint outputs only; machine effects are not proved
+5: R2=scalar()
+; (addr[nr >> _BITOPS_LONG_SHIFT])) != 0; @ bitops.h:202
+5: (79) r4 = *(u64 *)(r2 +0)
+R2 invalid mem access 'scalar'
+verification time 3955 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+bpf_prog_bind_map,parameter_contract,union bpf_attr *attr argument,Nullable byte-buffer entry argument is incremented for CHECK_ATTR before dereference.,1,1: (07) r1 += 12,; if (CHECK_ATTR(BPF_PROG_BIND_MAP)) @ syscall.c:6432,/workspaces/repository/kernel/kernel/bpf/syscall.c:6425,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_8314/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_8314/program.o,"R1 pointer arithmetic on mem_or_null prohibited, null-check it first","0: R1=mem_or_null(id=1,sz=216) R10=fp0 R11=fp0 R14=fp-16","Validating bpf_prog_bind_map() func#0...
+0: R1=mem_or_null(id=1,sz=216) R10=fp0 R11=fp0 R14=fp-16
+; static int bpf_prog_bind_map(union bpf_attr *attr) @ syscall.c:6425
+0: (bf) r7 = r1                       ; R1=mem_or_null(id=1,sz=216) R7=mem_or_null(id=1,sz=216)
+; if (CHECK_ATTR(BPF_PROG_BIND_MAP)) @ syscall.c:6432
+1: (07) r1 += 12
+R1 pointer arithmetic on mem_or_null prohibited, null-check it first
+verification time 22508 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+component_match_add_release,parameter_contract,struct device *parent argument,"Untrusted entry argument forwarded to __component_match_add; failure is a trust precondition, not an acquired reference.",2,2: (85) call __component_match_add#35142,"; __component_match_add(parent, matchptr, release, compare, NULL, @ component.c:450",/workspaces/repository/kernel/drivers/base/component.c:445,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_19752/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_19752/program.o,R1 must be referenced or trusted,"0: R1=untrusted_ptr_device(id=1) R2=mem_or_null(id=2,sz=8) R3=trusted_btf_func_or_null(id=3) R4=trusted_btf_func_or_null(id=4) R5=mem_or_null(id=5,sz=0) R10=fp0 R11=fp0 R14=fp-16","Validating component_match_add_release() func#0...
+0: R1=untrusted_ptr_device(id=1) R2=mem_or_null(id=2,sz=8) R3=trusted_btf_func_or_null(id=3) R4=trusted_btf_func_or_null(id=4) R5=mem_or_null(id=5,sz=0) R10=fp0 R11=fp0 R14=fp-16
+; void component_match_add_release(struct device *parent, @ component.c:445
+0: (bf) r12 = r5                      ; R5=mem_or_null(id=5,sz=0) R12=mem_or_null(id=5,sz=0)
+; __component_match_add(parent, matchptr, release, compare, NULL, @ component.c:450
+1: (b7) r5 = 0                        ; R5=0
+2: (85) call __component_match_add#35142
+R1 must be referenced or trusted
+verification time 4852 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+bdi_split_work_to_wbs,parameter_contract,struct wb_writeback_work *base_work argument,Entry retains trusted BTF but nullable state; auto_free byte is accessed without a NULL test.,7,7: (71) r1 = *(u8 *)(r7 +20),; base_work->auto_free = 0; @ fs-writeback.c:1314,/workspaces/repository/kernel/fs/fs-writeback.c:1307,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_14299/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_14299/program.o,R7 invalid mem access 'trusted_ptr_or_null_',"0: R1=trusted_ptr_backing_dev_info(id=1) R2=trusted_ptr_or_null_wb_writeback_work(id=2) R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R10=fp0 R11=fp0 R14=fp-16","Validating bdi_split_work_to_wbs() func#0...
+0: R1=trusted_ptr_backing_dev_info(id=1) R2=trusted_ptr_or_null_wb_writeback_work(id=2) R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R10=fp0 R11=fp0 R14=fp-16
+; static void bdi_split_work_to_wbs(struct backing_dev_info *bdi, @ fs-writeback.c:1307
+0: (bf) r7 = r2                       ; R2=trusted_ptr_or_null_wb_writeback_work(id=2) R7=trusted_ptr_or_null_wb_writeback_work(id=2)
+1: (bf) r6 = r1                       ; R1=trusted_ptr_backing_dev_info(id=1) R6=trusted_ptr_backing_dev_info(id=1)
+2: (54) w3 &= 1                       ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+; if (!skip_if_busy || !writeback_in_progress(&bdi->wb)) { @ fs-writeback.c:1313
+3: (16) if w3 == 0x0 goto pc+3        ; R3=1
+; (addr[nr >> _BITOPS_LONG_SHIFT])) != 0; @ bitops.h:202
+4: (79) r1 = *(u64 *)(r6 +112)        ; R1=scalar() R6=trusted_ptr_backing_dev_info(id=1)
+; return test_bit(WB_writeback_running, &wb->state); @ backing-dev.h:129
+5: (57) r1 &= 2                       ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=2,var_off=(0x0; 0x2))
+; if (!skip_if_busy || !writeback_in_progress(&bdi->wb)) { @ fs-writeback.c:1313
+6: (55) if r1 != 0x0 goto pc+43       ; R1=0
+; base_work->auto_free = 0; @ fs-writeback.c:1314
+7: (71) r1 = *(u8 *)(r7 +20)
+R7 invalid mem access 'trusted_ptr_or_null_'
+verification time 14551 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+finish_wait,percpu_current,current_task result passed to __do_trace_sched_set_state_tp,Assembly output has scalar type; this is not a waitqueue field load.,10,10: (85) call __do_trace_sched_set_state_tp#35456,"; DECLARE_TRACE_CONDITION(sched_set_state, @ sched.h:890",/workspaces/repository/kernel/kernel/sched/wait.c:375,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_4771/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_4771/program.o,R1 type=scalar expected=fp,0: R1=untrusted_ptr_wait_queue_head(id=1) R2=trusted_ptr_wait_queue_entry(id=2) R10=fp0 R11=fp0 R14=fp-16,"0: R1=untrusted_ptr_wait_queue_head(id=1) R2=trusted_ptr_wait_queue_entry(id=2) R10=fp0 R11=fp0 R14=fp-16
+; void finish_wait(struct wait_queue_head *wq_head, struct wait_queue_entry *wq_entry) @ wait.c:375
+0: (bf) r7 = r2                       ; R2=trusted_ptr_wait_queue_entry(id=2) R7=trusted_ptr_wait_queue_entry(id=2)
+1: (bf) r6 = r1                       ; R1=untrusted_ptr_wait_queue_head(id=1) R6=untrusted_ptr_wait_queue_head(id=1)
+; return __READ_ONCE((v)->counter); @ atomic.h:23
+2: (18) r2 = 0xffffffff81cdcea0       ; R2=ptr_tracepoint()
+4: (61) r1 = *(u32 *)(r2 +8)          ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=ptr_tracepoint()
+; __set_current_state(TASK_RUNNING); @ wait.c:379
+5: (c6) if w1 s< 0x1 goto pc+5        ; R1=scalar(smin=umin=smin32=umin32=1,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff))
+; return this_cpu_read_stable(current_task); @ current.h:25
+6: (85) call unknown#0
+E10 diagnostic assembly assumption: constraint outputs only; machine effects are not proved
+7: R1=scalar()
+; return __READ_ONCE((v)->counter); @ atomic.h:23
+7: (61) r2 = *(u32 *)(r2 +8)          ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+; DECLARE_TRACE_CONDITION(sched_set_state, @ sched.h:890
+8: (c6) if w2 s< 0x1 goto pc+2        ; R2=scalar(smin=umin=smin32=umin32=1,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff))
+9: (b4) w2 = 0                        ; R2=0
+10: (85) call __do_trace_sched_set_state_tp#35456
+R1 type=scalar expected=fp
+verification time 8651 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+resolve_294,parameter_contract,struct pt_regs *regs argument,Generated resolver forwards its original regs argument to task_rule_resolve.,1,1: (85) call task_rule_resolve#105875,"; __SYSCALL(294, sys_inotify_init1) @ syscalls_64.h:295",/workspaces/VERIFIER-inputs/build/./arch/x86/include/generated/asm/syscalls_64.h:295,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_10491/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_10491/program.o,R1 must be referenced or trusted,0: R1=untrusted_ptr_pt_regs(id=1) R10=fp0 R11=fp0 R14=fp-16,"Validating resolve_294() func#0...
+0: R1=untrusted_ptr_pt_regs(id=1) R10=fp0 R11=fp0 R14=fp-16
+; __SYSCALL(294, sys_inotify_init1) @ syscalls_64.h:295
+0: (b4) w2 = 294                      ; R2=294
+1: (85) call task_rule_resolve#105875
+R1 must be referenced or trusted
+verification time 4794 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+class_compat_unregister,typed_field,cls->kobj,Typed struct kobject pointer loaded from an untrusted class_compat field and then forwarded to kobject_put.,2,2: (85) call kobject_put#95504,; kobject_put(cls->kobj); @ class.c:594,/workspaces/repository/kernel/drivers/base/class.c:592,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_20077/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_20077/program.o,Possibly NULL pointer passed to trusted arg0,0: R1=untrusted_ptr_class_compat(id=1) R10=fp0 R11=fp0 R14=fp-16,"Validating class_compat_unregister() func#0...
+0: R1=untrusted_ptr_class_compat(id=1) R10=fp0 R11=fp0 R14=fp-16
+; void class_compat_unregister(struct class_compat *cls) @ class.c:592
+0: (bf) r6 = r1                       ; R1=untrusted_ptr_class_compat(id=1) R6=untrusted_ptr_class_compat(id=1)
+; kobject_put(cls->kobj); @ class.c:594
+1: (79) r1 = *(u64 *)(r6 +0)
+func#0 relies on verifier option A; name='class_compat_unregister'
+2: R1=untrusted_ptr_or_null_kobject(id=2) R6=untrusted_ptr_class_compat(id=1)
+2: (85) call kobject_put#95504
+Possibly NULL pointer passed to trusted arg0
+verification time 6094 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+static_call_site_cmp,parameter_contract,comparator arguments cast to struct static_call_site *,Nullable byte-buffer input is read at key offset4; the relative-address arithmetic has not yet executed.,0,0: (81) r3 = *(s32 *)(r1 +4),; return (long)site->key + (long)&site->key; @ static_call_inline.c:51,/workspaces/repository/kernel/kernel/static_call_inline.c:76,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_10682/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_10682/program.o,R1 invalid mem access 'mem_or_null',"0: R1=mem_or_null(id=1,sz=8) R2=mem_or_null(id=2,sz=8) R10=fp0 R11=fp0 R14=fp-16","Validating static_call_site_cmp() func#0...
+0: R1=mem_or_null(id=1,sz=8) R2=mem_or_null(id=2,sz=8) R10=fp0 R11=fp0 R14=fp-16
+; return (long)site->key + (long)&site->key; @ static_call_inline.c:51
+0: (81) r3 = *(s32 *)(r1 +4)
+R1 invalid mem access 'mem_or_null'
+verification time 149 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+buffer_percent_write,parameter_contract,const char __user *ubuf argument,Entry carries a scalar user address; kstrtoul_from_user rejects the pointer argument representation.,9,9: (85) call kstrtoul_from_user#95651,"; ret = kstrtoul_from_user(ubuf, cnt, 10, &val); @ trace.c:8155",/workspaces/repository/kernel/kernel/trace/trace.c:8148,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_7180/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_7180/program.o,R1 type=scalar expected=fp,"0: R1=trusted_ptr_file(id=1) R2=scalar() R3=scalar() R4=mem_or_null(id=2,sz=8) R10=fp0 R11=fp-8 R14=fp-24","Validating buffer_percent_write() func#0...
+0: R1=trusted_ptr_file(id=1) R2=scalar() R3=scalar() R4=mem_or_null(id=2,sz=8) R10=fp0 R11=fp-8 R14=fp-24
+; buffer_percent_write(struct file *filp, const char __user *ubuf, @ trace.c:8148
+0: (bf) r7 = r4                       ; R4=mem_or_null(id=2,sz=8) R7=mem_or_null(id=2,sz=8)
+1: (bf) r6 = r3                       ; R3=scalar(id=3) R6=scalar(id=3)
+; struct trace_array *tr = filp->private_data; @ trace.c:8151
+2: (79) r8 = *(u64 *)(r1 +24)         ; R1=trusted_ptr_file(id=1) R8=rdonly_untrusted_mem(sz=0)
+; unsigned long val; @ trace.c:8152
+3: (7a) *(u64 *)(r10 -8) = 0          ; R10=fp0 fp-8=0
+4: (bf) r4 = r10                      ; R4=fp0 R10=fp0
+;  @ trace.c:0
+5: (07) r4 += -8                      ; R4=fp-8
+; ret = kstrtoul_from_user(ubuf, cnt, 10, &val); @ trace.c:8155
+6: (bf) r1 = r2                       ; R1=scalar(id=4) R2=scalar(id=4)
+7: (bf) r2 = r6                       ; R2=scalar(id=3) R6=scalar(id=3)
+8: (b4) w3 = 10                       ; R3=10
+9: (85) call kstrtoul_from_user#95651
+R1 type=scalar expected=fp
+verification time 5928 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+kernfs_fop_release,typed_field,inode->i_private cast to struct kernfs_node *,Entry inode is PTR_TO_MEM; its void pointer field becomes scalar before kn->flags.,4,4: (69) r1 = *(u16 *)(r8 +60),; if (kn->flags & KERNFS_HAS_RELEASE) { @ file.c:768,/workspaces/repository/kernel/fs/kernfs/file.c:763,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_15152/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_15152/program.o,R8 invalid mem access 'scalar',0: R1=mem(sz=512) R2=trusted_ptr_file(id=1) R10=fp0 R11=fp-8 R14=fp-24,"Validating kernfs_fop_release() func#0...
+0: R1=mem(sz=512) R2=trusted_ptr_file(id=1) R10=fp0 R11=fp-8 R14=fp-24
+; static int kernfs_fop_release(struct inode *inode, struct file *filp) @ file.c:763
+0: (bf) r7 = r2                       ; R2=trusted_ptr_file(id=1) R7=trusted_ptr_file(id=1)
+; return ((struct seq_file *)file->private_data)->private; @ file.c:110
+1: (79) r2 = *(u64 *)(r7 +24)         ; R2=rdonly_untrusted_mem(sz=0) R7=trusted_ptr_file(id=1)
+2: (79) r6 = *(u64 *)(r2 +104)
+func#0 relies on verifier option A; name='kernfs_fop_release'
+3: R2=rdonly_untrusted_mem(sz=0) R6=scalar()
+; struct kernfs_node *kn = inode->i_private; @ file.c:765
+3: (79) r8 = *(u64 *)(r1 +496)        ; R1=mem(sz=512) R8=scalar()
+; if (kn->flags & KERNFS_HAS_RELEASE) { @ file.c:768
+4: (69) r1 = *(u16 *)(r8 +60)
+R8 invalid mem access 'scalar'
+verification time 11803 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+resolve_355,parameter_contract,struct pt_regs *regs argument,Generated resolver forwards regs to task_rule_resolve.,1,1: (85) call task_rule_resolve#105875,"; __SYSCALL(355, sys_ni_syscall) @ syscalls_64.h:356",/workspaces/VERIFIER-inputs/build/./arch/x86/include/generated/asm/syscalls_64.h:356,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_10552/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_10552/program.o,R1 must be referenced or trusted,0: R1=untrusted_ptr_pt_regs(id=1) R10=fp0 R11=fp0 R14=fp-16,"Validating resolve_355() func#0...
+0: R1=untrusted_ptr_pt_regs(id=1) R10=fp0 R11=fp0 R14=fp-16
+; __SYSCALL(355, sys_ni_syscall) @ syscalls_64.h:356
+0: (b4) w2 = 355                      ; R2=355
+1: (85) call task_rule_resolve#105875
+R1 must be referenced or trusted
+verification time 4784 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+resolve_314,parameter_contract,struct pt_regs *regs argument,Generated resolver forwards regs to task_rule_resolve.,1,1: (85) call task_rule_resolve#105875,"; __SYSCALL(314, sys_sched_setattr) @ syscalls_64.h:315",/workspaces/VERIFIER-inputs/build/./arch/x86/include/generated/asm/syscalls_64.h:315,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_10511/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_10511/program.o,R1 must be referenced or trusted,0: R1=untrusted_ptr_pt_regs(id=1) R10=fp0 R11=fp0 R14=fp-16,"Validating resolve_314() func#0...
+0: R1=untrusted_ptr_pt_regs(id=1) R10=fp0 R11=fp0 R14=fp-16
+; __SYSCALL(314, sys_sched_setattr) @ syscalls_64.h:315
+0: (b4) w2 = 314                      ; R2=314
+1: (85) call task_rule_resolve#105875
+R1 must be referenced or trusted
+verification time 4750 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+ctx_event_to_rotate,container_list,pmu_ctx->flexible_active.next converted to struct perf_event *,List-head sentinel comparison is present; container displacement -32 still sees nullable list_head.,5,5: (07) r0 += -32,; if (event) @ core.c:4550,/workspaces/repository/kernel/kernel/events/core.c:4538,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_10787/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_10787/program.o,"R0 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",0: R1=trusted_ptr_perf_event_pmu_context(id=1) R10=fp0 R11=fp0 R14=fp-16,"Validating ctx_event_to_rotate() func#0...
+0: R1=trusted_ptr_perf_event_pmu_context(id=1) R10=fp0 R11=fp0 R14=fp-16
+; .pmu = pmu_ctx->pmu, @ core.c:4544
+0: (79) r2 = *(u64 *)(r1 +0)          ; R1=trusted_ptr_perf_event_pmu_context(id=1) R2=untrusted_ptr_or_null_pmu(id=2)
+; event = list_first_entry_or_null(&pmu_ctx->flexible_active, @ core.c:4548
+1: (79) r0 = *(u64 *)(r1 +48)         ; R0=untrusted_ptr_or_null_list_head(id=3) R1=trusted_ptr_perf_event_pmu_context(id=1)
+2: (bf) r3 = r1                       ; R1=trusted_ptr_perf_event_pmu_context(id=1) R3=trusted_ptr_perf_event_pmu_context(id=1)
+3: (07) r3 += 48                      ; R3=trusted_ptr_perf_event_pmu_context(id=1,imm=48)
+; if (event) @ core.c:4550
+4: (1d) if r0 == r3 goto pc+2         ; R0=untrusted_ptr_or_null_list_head(id=3) R3=trusted_ptr_perf_event_pmu_context(id=1,imm=48)
+5: (07) r0 += -32
+R0 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first
+verification time 1366 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+eventfs_create_dir,native_storage,kmalloc_caches[type][index],Original global pointer cell loads as ptr_or_null_kmem_cache before __kmalloc_cache_noprof.,12,12: (85) call __kmalloc_cache_noprof#36566,; return __kmalloc_cache_noprof( @ slab.h:965,/workspaces/repository/kernel/fs/tracefs/event_inode.c:690,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_15296/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_15296/program.o,Possibly NULL pointer passed to trusted arg0,"0: R1=mem_or_null(id=1,sz=1) R2=trusted_ptr_or_null_eventfs_inode(id=2) R3=untrusted_ptr_eventfs_entry(id=3) R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R5=mem_or_null(id=4,sz=0) R10=fp0 R11=fp-24 R14=fp-40","Validating eventfs_create_dir() func#0...
+0: R1=mem_or_null(id=1,sz=1) R2=trusted_ptr_or_null_eventfs_inode(id=2) R3=untrusted_ptr_eventfs_entry(id=3) R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R5=mem_or_null(id=4,sz=0) R10=fp0 R11=fp-24 R14=fp-40
+; struct eventfs_inode *eventfs_create_dir(const char *name, struct eventfs_inode *parent, @ event_inode.c:690
+0: (7b) *(u64 *)(r10 -8) = r5         ; R5=mem_or_null(id=4,sz=0) R10=fp0 fp-8=mem_or_null(id=4,sz=0)
+1: (63) *(u32 *)(r10 -20) = r4        ; R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-24=mmmm????
+2: (7b) *(u64 *)(r10 -16) = r3        ; R3=untrusted_ptr_eventfs_entry(id=3) R10=fp0 fp-16=untrusted_ptr_eventfs_entry(id=3)
+3: (bf) r7 = r2                       ; R2=trusted_ptr_or_null_eventfs_inode(id=2) R7=trusted_ptr_or_null_eventfs_inode(id=2)
+4: (bf) r8 = r1                       ; R1=mem_or_null(id=1,sz=1) R8=mem_or_null(id=1,sz=1)
+5: (b7) r6 = -22                      ; R6=-22
+; if (!parent) @ event_inode.c:696
+6: (15) if r7 == 0x0 goto pc+117      ; R7=trusted_ptr_eventfs_inode()
+; kmalloc_caches[kmalloc_type(flags, _RET_IP_)][index], @ slab.h:966
+7: (18) r1 = 0xffffffff81793ed0       ; R1=ptr___btf_global_storage_12137()
+9: (79) r1 = *(u64 *)(r1 +8)          ; R1=ptr_or_null_kmem_cache(id=5)
+; return __kmalloc_cache_noprof( @ slab.h:965
+10: (b4) w2 = 3520                    ; R2=3520
+11: (b7) r3 = 88                      ; R3=88
+12: (85) call __kmalloc_cache_noprof#36566
+Possibly NULL pointer passed to trusted arg0
+verification time 13777 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+adr_show,pointer_arithmetic,buf observed by offset_in_page(buf),"Source NULL check has refined buf; bitwise mask4095 on a pointer is the failure, not a missing NULL test.",5,5: (57) r2 &= 4095,"; if (WARN(!buf || offset_in_page(buf), @ file.c:757",/workspaces/repository/kernel/drivers/acpi/device_sysfs.c:442,/workspaces/verify-inputs/e10-current/g-compiled/0_17642/source.bc,/workspaces/verify-inputs/e10-current/g-compiled/0_17642/program.o,R2 bitwise operator &= on pointer prohibited,"0: R1=trusted_ptr_acpi_device(id=1,imm=608) R3=mem_or_null(id=2,sz=1) R10=fp0 R11=fp-80 R14=fp-96","Validating adr_show() func#0...
+0: R1=trusted_ptr_acpi_device(id=1,imm=608) R3=mem_or_null(id=2,sz=1) R10=fp0 R11=fp-80 R14=fp-96
+; static ssize_t adr_show(struct device *dev, @ device_sysfs.c:442
+0: (b4) w0 = 0                        ; R0=0
+; if (acpi_dev->pnp.bus_address > U32_MAX) @ device_sysfs.c:447
+1: (79) r1 = *(u64 *)(r1 -472)        ; R1=scalar()
+2: (7b) *(u64 *)(r10 -32) = r1        ; R1=scalar(id=3) R10=fp0
+; if (WARN(!buf || offset_in_page(buf), @ file.c:757
+3: (15) if r3 == 0x0 goto pc+27       ; R3=mem(sz=1)
+4: (bf) r2 = r3                       ; R2=mem(sz=1) R3=mem(sz=1)
+5: (57) r2 &= 4095
+R2 bitwise operator &= on pointer prohibited
+verification time 3617 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+__x64_sys_sethostname,percpu_current,current->nsproxy,current_task assembly output is scalar before the nsproxy pointer field can be loaded.,11,11: (79) r1 = *(u64 *)(r8 +1480),"; if (!ns_capable(current->nsproxy->uts_ns->user_ns, CAP_SYS_ADMIN)) @ sys.c:1424",/workspaces/repository/kernel/kernel/sys.c:1419,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_3305/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_3305/program.o,R8 invalid mem access 'scalar',0: R1=untrusted_ptr_pt_regs(id=1) R10=fp0 R11=fp-64 R14=fp-80,"0: (79) r7 = *(u64 *)(r1 +112)
+func#0 relies on verifier option A; name='__x64_sys_sethostname'
+1: R1=untrusted_ptr_pt_regs(id=1) R7=scalar()
+1: (79) r6 = *(u64 *)(r1 +104)        ; R1=untrusted_ptr_pt_regs(id=1) R6=scalar()
+; char tmp[__NEW_UTS_LEN]; @ sys.c:1422
+2: (7a) *(u64 *)(r10 -8) = 0          ; R10=fp0 fp-8=0
+3: (7a) *(u64 *)(r10 -16) = 0         ; R10=fp0 fp-16=0
+4: (7a) *(u64 *)(r10 -24) = 0         ; R10=fp0 fp-24=0
+5: (7a) *(u64 *)(r10 -32) = 0         ; R10=fp0 fp-32=0
+6: (7a) *(u64 *)(r10 -40) = 0         ; R10=fp0 fp-40=0
+7: (7a) *(u64 *)(r10 -48) = 0         ; R10=fp0 fp-48=0
+8: (7a) *(u64 *)(r10 -56) = 0         ; R10=fp0 fp-56=0
+9: (7a) *(u64 *)(r10 -64) = 0         ; R10=fp0 fp-64=0
+; return this_cpu_read_stable(current_task); @ current.h:25
+10: (85) call unknown#0
+E10 diagnostic assembly assumption: constraint outputs only; machine effects are not proved
+11: R8=scalar()
+; if (!ns_capable(current->nsproxy->uts_ns->user_ns, CAP_SYS_ADMIN)) @ sys.c:1424
+11: (79) r1 = *(u64 *)(r8 +1480)
+R8 invalid mem access 'scalar'
+verification time 8092 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+trace_event_raw_event_mm_page_pcpu_drain,parameter_contract,void *__data cast to struct trace_event_file *,Generated callback file argument is trusted-but-nullable at entry; failure is file->flags read.,8,8: (79) r1 = *(u64 *)(r9 +72),; unsigned long eflags = file->flags; @ trace_events.h:758,/workspaces/repository/kernel/include/trace/events/kmem.h:246,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_11958/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_11958/program.o,R9 invalid mem access 'trusted_ptr_or_null_',"0: R1=trusted_ptr_or_null_trace_event_file(id=1) R2=untrusted_ptr_page(id=2) R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp-48 R14=fp-64","Validating trace_event_raw_event_mm_page_pcpu_drain() func#0...
+0: R1=trusted_ptr_or_null_trace_event_file(id=1) R2=untrusted_ptr_page(id=2) R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp-48 R14=fp-64
+; TRACE_EVENT(mm_page_pcpu_drain, @ kmem.h:246
+0: (bc) w7 = w4                       ; R4=scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+1: (bc) w6 = w3                       ; R3=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+2: (bf) r8 = r2                       ; R2=untrusted_ptr_page(id=2) R8=untrusted_ptr_page(id=2)
+3: (bf) r9 = r1                       ; R1=trusted_ptr_or_null_trace_event_file(id=1) R9=trusted_ptr_or_null_trace_event_file(id=1)
+; raw_cpu_add_4(__preempt_count, val); @ preempt.h:80
+4: (18) r1 = 0xffffffff81d91000       ; R1=percpu_ptr___percpu_layout()
+6: (07) r1 += 81964                   ; R1=percpu_ptr___percpu_layout(imm=0x1402c)
+7: (85) call unknown#0
+E10 diagnostic assembly assumption: constraint outputs only; machine effects are not proved
+8:
+; unsigned long eflags = file->flags; @ trace_events.h:758
+8: (79) r1 = *(u64 *)(r9 +72)
+R9 invalid mem access 'trusted_ptr_or_null_'
+verification time 6794 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+setattr_should_drop_sgid,parameter_contract,struct mnt_idmap *idmap argument,Untrusted entry argument forwarded to capable_wrt_inode_uidgid.,27,27: (85) call capable_wrt_inode_uidgid#87288,"; if (capable_wrt_inode_uidgid(idmap, inode, CAP_FSETID)) @ inode.c:3020",/workspaces/repository/kernel/fs/attr.c:33,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_13744/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_13744/program.o,R1 must be referenced or trusted,0: R1=untrusted_ptr_mnt_idmap(id=1) R2=rdonly_untrusted_mem(sz=0) R10=fp0 R11=fp0 R14=fp-16,"14: (1d) if r7 == r3 goto pc+1        ; R3=ptr_mnt_idmap() R7=untrusted_ptr_mnt_idmap(id=1)
+15: (bc) w2 = w1                      ; R1=scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+16: (18) r3 = 0xffffffff81cd0480      ; R3=ptr_mnt_idmap()
+18: (1d) if r7 == r3 goto pc+1        ; R3=ptr_mnt_idmap() R7=untrusted_ptr_mnt_idmap(id=1)
+19: (bc) w1 = w2                      ; R1=scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+; return in_group_p(AS_KGIDT(vfsgid)); @ mnt_idmapping.c:209
+20: (85) call in_group_p#93721
+func#0 relies on verifier option C; name='setattr_should_drop_sgid'
+func#0 relies on verifier option D; name='setattr_should_drop_sgid'
+21: R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+21: (bc) w1 = w0                      ; R0=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R1=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+22: (b4) w0 = 0                       ; R0=0
+; if (vfsgid_in_group_p(vfsgid)) @ inode.c:3018
+23: (56) if w1 != 0x0 goto pc+10      ; R1=0
+; if (capable_wrt_inode_uidgid(idmap, inode, CAP_FSETID)) @ inode.c:3020
+24: (bf) r1 = r7                      ; R1=untrusted_ptr_mnt_idmap(id=1) R7=untrusted_ptr_mnt_idmap(id=1)
+25: (bf) r2 = r6                      ; R2=rdonly_untrusted_mem(sz=0) R6=rdonly_untrusted_mem(sz=0)
+26: (b4) w3 = 4                       ; R3=4
+27: (85) call capable_wrt_inode_uidgid#87288
+R1 must be referenced or trusted
+verification time 7635 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+perf_trace_mm_shrink_slab_end,parameter_contract,void *__data cast to struct trace_event_call *,Generated perf callback accesses event_call->perf_events after perCPU assembly; failing base remains its entry argument.,14,14: (79) r1 = *(u64 *)(r6 +96),"; TRACE_EVENT(mm_shrink_slab_end, @ vmscan.h:270",/workspaces/repository/kernel/include/trace/events/vmscan.h:270,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_11494/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_11494/program.o,R6 invalid mem access 'mem_or_null',"0: R1=mem_or_null(id=1,sz=0) R2=untrusted_ptr_shrinker(id=2) R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R5=scalar() R10=fp0 R11=fp-40 R12=scalar() R14=fp-72 fp-48=rdonly_untrusted_mem(sz=0) fp-56=Pscalar()","0: (7b) *(u64 *)(r10 -16) = r12       ; R10=fp0 R12=scalar(id=3) fp-16=scalar(id=3)
+1: (7b) *(u64 *)(r10 -8) = r5         ; R5=scalar(id=4) R10=fp0 fp-8=scalar(id=4)
+2: (63) *(u32 *)(r10 -24) = r4        ; R4=scalar(id=5,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-24=uuuuscalar(id=5,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+3: (63) *(u32 *)(r10 -20) = r3        ; R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-24=mmmmmmmm
+4: (bf) r7 = r2                       ; R2=untrusted_ptr_shrinker(id=2) R7=untrusted_ptr_shrinker(id=2)
+5: (bf) r6 = r1                       ; R1=mem_or_null(id=1,sz=0) R6=mem_or_null(id=1,sz=0)
+; raw_cpu_add_4(__preempt_count, val); @ preempt.h:80
+6: (18) r1 = 0xffffffff81d91000       ; R1=percpu_ptr___percpu_layout()
+8: (18) r2 = 0xffffffff81d91000       ; R2=percpu_ptr___percpu_layout()
+10: (07) r2 += 81964                  ; R2=percpu_ptr___percpu_layout(imm=0x1402c)
+11: (85) call unknown#0
+E10 diagnostic assembly assumption: constraint outputs only; machine effects are not proved
+12: R2=percpu_ptr___percpu_layout(imm=0x1402c)
+; TRACE_EVENT(mm_shrink_slab_end, @ vmscan.h:270
+12: (07) r1 += 81944                  ; R1=percpu_ptr___percpu_layout(imm=0x14018)
+13: (85) call unknown#456
+E10 diagnostic assembly assumption: constraint outputs only; machine effects are not proved
+14: R8=scalar()
+14: (79) r1 = *(u64 *)(r6 +96)
+R6 invalid mem access 'mem_or_null'
+verification time 4142 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+__kmem_cache_free_bulk,parameter_contract,struct kmem_cache *s argument,Untrusted entry argument forwarded to build_detached_freelist.,12,12: (85) call build_detached_freelist#87086,"; size = build_detached_freelist(s, size, p, &df); @ slub.c:7043",/workspaces/repository/kernel/mm/slub.c:7035,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_12866/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_12866/program.o,R1 must be referenced or trusted,"0: R1=untrusted_ptr_kmem_cache(id=1) R2=scalar() R3=mem_or_null(id=2,sz=8) R10=fp0 R11=fp-40 R14=fp-56","0: R1=untrusted_ptr_kmem_cache(id=1) R2=scalar() R3=mem_or_null(id=2,sz=8) R10=fp0 R11=fp-40 R14=fp-56
+; static void __kmem_cache_free_bulk(struct kmem_cache *s, size_t size, void **p) @ slub.c:7035
+0: (bf) r6 = r3                       ; R3=mem_or_null(id=2,sz=8) R6=mem_or_null(id=2,sz=8)
+1: (bf) r7 = r1                       ; R7=untrusted_ptr_kmem_cache(id=1)
+; if (!size) @ slub.c:7037
+2: (15) if r2 == 0x0 goto pc+21       ; R2=scalar(umin=1)
+; struct detached_freelist df; @ slub.c:7041
+3: (7a) *(u64 *)(r10 -8) = 0          ; R10=fp0 fp-8=0
+4: (7a) *(u64 *)(r10 -16) = 0         ; R10=fp0 fp-16=0
+5: (7a) *(u64 *)(r10 -24) = 0         ; R10=fp0 fp-24=0
+6: (7a) *(u64 *)(r10 -32) = 0         ; R10=fp0 fp-32=0
+7: (7a) *(u64 *)(r10 -40) = 0         ; R10=fp0 fp-40=0
+8: (bf) r4 = r10                      ; R4=fp0 R10=fp0
+;  @ slub.c:0
+9: (07) r4 += -40                     ; R4=fp-40
+; size = build_detached_freelist(s, size, p, &df); @ slub.c:7043
+10: (bf) r1 = r7                      ; R1=untrusted_ptr_kmem_cache(id=1) R7=untrusted_ptr_kmem_cache(id=1)
+11: (bf) r3 = r6                      ; R3=mem_or_null(id=2,sz=8) R6=mem_or_null(id=2,sz=8)
+12: (85) call build_detached_freelist#87086
+R1 must be referenced or trusted
+verification time 7342 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+atime_needs_update,typed_field,path->mnt,A pointer field read through a16-byte PTR_TO_MEM path loses type; next access is mnt_idmap.,6,6: (79) r1 = *(u64 *)(r8 +24),; return READ_ONCE(mnt->mnt_idmap); @ mount.h:68,/workspaces/repository/kernel/fs/inode.c:2246,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_13656/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_13656/program.o,R8 invalid mem access 'scalar',0: R1=mem(sz=16) R2=untrusted_ptr_inode(id=1) R10=fp0 R11=fp0 R14=fp-16,"Validating atime_needs_update() func#0...
+0: R1=mem(sz=16) R2=untrusted_ptr_inode(id=1) R10=fp0 R11=fp0 R14=fp-16
+; bool atime_needs_update(const struct path *path, struct inode *inode) @ inode.c:2246
+0: (bf) r7 = r2                       ; R2=untrusted_ptr_inode(id=1) R7=untrusted_ptr_inode(id=1)
+1: (b4) w6 = 0                        ; R6=0
+; if (inode->i_flags & S_NOATIME) @ inode.c:2251
+2: (61) r2 = *(u32 *)(r7 +4)
+func#0 relies on verifier option A; name='atime_needs_update'
+3: R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=untrusted_ptr_inode(id=1)
+3: (54) w2 &= 2                       ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=2,var_off=(0x0; 0x2))
+4: (56) if w2 != 0x0 goto pc+77       ; R2=0
+;  @ inode.c:0
+5: (79) r8 = *(u64 *)(r1 +0)          ; R1=mem(sz=16) R8=scalar()
+; return READ_ONCE(mnt->mnt_idmap); @ mount.h:68
+6: (79) r1 = *(u64 *)(r8 +24)
+R8 invalid mem access 'scalar'
+verification time 2769 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+free_pgt_page,parameter_contract,void *pgt argument,Nullable input forwarded to memblock_free; no returned object is involved.,1,1: (85) call memblock_free#96540,"; return memblock_free(pgt, PAGE_SIZE); @ madt_wakeup.c:70",/workspaces/repository/kernel/arch/x86/kernel/acpi/madt_wakeup.c:68,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_1835/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_1835/program.o,Possibly NULL pointer passed to trusted arg0,"0: R1=mem_or_null(id=1,sz=0) R2=rdonly_untrusted_mem(sz=0) R10=fp0 R11=fp0 R14=fp-16","Validating free_pgt_page() func#0...
+0: R1=mem_or_null(id=1,sz=0) R2=rdonly_untrusted_mem(sz=0) R10=fp0 R11=fp0 R14=fp-16
+; return memblock_free(pgt, PAGE_SIZE); @ madt_wakeup.c:70
+0: (b7) r2 = 4096                     ; R2=4096
+1: (85) call memblock_free#96540
+Possibly NULL pointer passed to trusted arg0
+verification time 4478 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+memcmp_pages,pointer_arithmetic,page_to_virt(page) address calculation,page minus vmemmap_base combines a typed page pointer with an unbounded integer; source computes a direct-map address.,3,3: (1f) r2 -= r3,; return page_to_virt(page); @ mm.h:3012,/workspaces/repository/kernel/mm/util.c:1064,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_11722/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_11722/program.o,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,0: R1=untrusted_ptr_page(id=1) R2=untrusted_ptr_page(id=2) R10=fp0 R11=fp0 R14=fp-16,"Validating memcmp_pages() func#0...
+0: R1=untrusted_ptr_page(id=1) R2=untrusted_ptr_page(id=2) R10=fp0 R11=fp0 R14=fp-16
+; return page_to_virt(page); @ mm.h:3012
+0: (18) r3 = 0xffffffff81793ec0       ; R3=ptr___btf_global_storage_13()
+2: (79) r3 = *(u64 *)(r3 +0)          ; R3=scalar()
+3: (1f) r2 -= r3
+mark_precise: frame0: last_idx 3 first_idx 0 subseq_idx -1 
+mark_precise: frame0: regs=r3 stack= before 2: (79) r3 = *(u64 *)(r3 +0)",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+set_anon_super,native_storage,&unnamed_dev_ida,BTF names the original static object but does not give its interior capability to ida_alloc_range.,6,6: (85) call ida_alloc_range#93627,"; dev = ida_alloc_range(&unnamed_dev_ida, 1, (1 << MINORBITS) - 1, @ super.c:1272",/workspaces/repository/kernel/fs/super.c:1290,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_13161/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_13161/program.o,R1 must be referenced or trusted,0: R1=trusted_ptr_or_null_super_block(id=1) R2=rdonly_untrusted_mem(sz=0) R10=fp0 R11=fp0 R14=fp-16,"Validating set_anon_super() func#0...
+0: R1=trusted_ptr_or_null_super_block(id=1) R2=rdonly_untrusted_mem(sz=0) R10=fp0 R11=fp0 R14=fp-16
+; int set_anon_super(struct super_block *s, void *data) @ super.c:1290
+0: (bf) r6 = r1                       ; R1=trusted_ptr_or_null_super_block(id=1) R6=trusted_ptr_or_null_super_block(id=1)
+; dev = ida_alloc_range(&unnamed_dev_ida, 1, (1 << MINORBITS) - 1, @ super.c:1272
+1: (18) r1 = 0xffffffff81cc01f0       ; R1=ptr_ida()
+3: (b4) w2 = 1                        ; R2=1
+4: (b4) w3 = 1048575                  ; R3=0xfffff
+5: (b4) w4 = 2080                     ; R4=2080
+6: (85) call ida_alloc_range#93627
+R1 must be referenced or trusted
+verification time 5167 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+__cpuhp_setup_state,parameter_contract,const char *name argument,Nullable name is forwarded to __cpuhp_setup_state_cpuslocked.,15,15: (85) call __cpuhp_setup_state_cpuslocked#35176,"; ret = __cpuhp_setup_state_cpuslocked(state, name, invoke, startup, @ cpu.c:2536",/workspaces/repository/kernel/kernel/cpu.c:2527,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_2890/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_2890/program.o,Possibly NULL pointer passed to trusted arg1,"0: R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=mem_or_null(id=1,sz=1) R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R4=trusted_btf_func_or_null(id=2) R5=trusted_btf_func_or_null(id=3) R10=fp0 R11=fp-16 R12=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R14=fp-32","2: (7b) *(u64 *)(r10 -16) = r4        ; R4=trusted_btf_func_or_null(id=2) R10=fp0 fp-16=trusted_btf_func_or_null(id=2)
+3: (bc) w8 = w3                       ; R3=scalar(id=5,smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R8=scalar(id=5,smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+4: (bf) r9 = r2                       ; R2=mem_or_null(id=1,sz=1) R9=mem_or_null(id=1,sz=1)
+5: (bc) w6 = w1                       ; R1=scalar(id=6,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar(id=6,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+; cpus_read_lock(); @ cpu.c:2535
+6: (85) call cpus_read_lock#88500
+func#0 relies on verifier option C; name='__cpuhp_setup_state'
+func#0 relies on verifier option D; name='__cpuhp_setup_state'
+7:
+; ret = __cpuhp_setup_state_cpuslocked(state, name, invoke, startup, @ cpu.c:2536
+7: (54) w8 &= 1                       ; R8=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+8: (54) w7 &= 1                       ; R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+9: (bc) w1 = w6                       ; R1=scalar(id=6,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar(id=6,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+10: (bf) r2 = r9                      ; R2=mem_or_null(id=1,sz=1) R9=mem_or_null(id=1,sz=1)
+11: (bc) w3 = w8                      ; R3=scalar(id=7,smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R8=scalar(id=7,smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+12: (79) r4 = *(u64 *)(r10 -16)       ; R4=trusted_btf_func_or_null(id=2) R10=fp0 fp-16=trusted_btf_func_or_null(id=2)
+13: (79) r5 = *(u64 *)(r10 -8)        ; R5=trusted_btf_func_or_null(id=3) R10=fp0 fp-8=trusted_btf_func_or_null(id=3)
+14: (bc) w12 = w7                     ; R7=scalar(id=8,smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R12=scalar(id=8,smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+15: (85) call __cpuhp_setup_state_cpuslocked#35176
+Possibly NULL pointer passed to trusted arg1
+verification time 10685 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+smp_text_poke_single,parameter_contract,void *addr argument,Nullable source address is forwarded to smp_text_poke_batch_add.,0,0: (85) call smp_text_poke_batch_add#104942,"; smp_text_poke_batch_add(addr, opcode, len, emulate); @ alternative.c:3253",/workspaces/repository/kernel/arch/x86/kernel/alternative.c:3251,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_1193/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_1193/program.o,Possibly NULL pointer passed to trusted arg0,"0: R1=mem_or_null(id=1,sz=0) R2=mem_or_null(id=2,sz=0) R3=scalar() R4=mem_or_null(id=3,sz=0) R10=fp0 R11=fp0 R14=fp-16","Validating smp_text_poke_single() func#0...
+0: R1=mem_or_null(id=1,sz=0) R2=mem_or_null(id=2,sz=0) R3=scalar() R4=mem_or_null(id=3,sz=0) R10=fp0 R11=fp0 R14=fp-16
+; smp_text_poke_batch_add(addr, opcode, len, emulate); @ alternative.c:3253
+0: (85) call smp_text_poke_batch_add#104942
+Possibly NULL pointer passed to trusted arg0
+verification time 6153 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+bpf_ringbuf_output,boundary_representation,BPF_CALL_4 map argument carried as u64,Physical helper entry uses i64 arguments; source casts the first value to struct bpf_map and container_of rb_map before offset320 read.,5,5: (79) r1 = *(u64 *)(r1 +320),"; rec = __bpf_ringbuf_reserve(rb_map->rb, size); @ ringbuf.c:623",/workspaces/repository/kernel/kernel/bpf/ringbuf.c:613,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_9337/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_9337/program.o,R1 invalid mem access 'scalar',0: R1=scalar() R2=scalar() R3=scalar() R4=scalar() R5=scalar() R10=fp0 R11=fp0 R14=fp-16,"Validating bpf_ringbuf_output() func#0...
+0: R1=scalar() R2=scalar() R3=scalar() R4=scalar() R5=scalar() R10=fp0 R11=fp0 R14=fp-16
+; BPF_CALL_4(bpf_ringbuf_output, struct bpf_map *, map, void *, data, u64, size, @ ringbuf.c:613
+0: (bf) r6 = r4                       ; R4=scalar(id=1) R6=scalar(id=1)
+1: (bf) r7 = r3                       ; R3=scalar(id=2) R7=scalar(id=2)
+2: (bf) r8 = r2                       ; R2=scalar(id=3) R8=scalar(id=3)
+3: (b7) r2 = -22                      ; R2=-22
+; if (unlikely(flags & ~(BPF_RB_NO_WAKEUP | BPF_RB_FORCE_WAKEUP))) @ ringbuf.c:619
+4: (25) if r6 > 0x3 goto pc+20        ; R6=scalar(id=1,smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))
+; rec = __bpf_ringbuf_reserve(rb_map->rb, size); @ ringbuf.c:623
+5: (79) r1 = *(u64 *)(r1 +320)
+R1 invalid mem access 'scalar'
+verification time 3831 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+__kfifo_out_linear_r,typed_field,fifo->data,PTR_TO_MEM representation of struct __kfifo scalarizes the pointer field; masked out index is added before the byte load.,14,14: (71) r0 = *(u8 *)(r6 +0),"; l = __KFIFO_PEEK(data, fifo->out, mask); @ kfifo.c:400",/workspaces/repository/kernel/lib/kfifo.c:472,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_16378/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_16378/program.o,R6 invalid mem access 'scalar',"0: R1=mem(sz=24) R2=mem_or_null(id=1,sz=4) R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=scalar() R10=fp0 R11=fp0 R14=fp-16","3: (1e) if w6 == w5 goto pc+21        ; R5=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+; if (tail) @ kfifo.c:478
+4: (15) if r2 == 0x0 goto pc+3        ; R2=mem(sz=4)
+; *tail = fifo->out + recsize; @ kfifo.c:479
+5: (0c) w5 += w4                      ; R4=scalar() R5=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+6: (63) *(u32 *)(r2 +0) = r5          ; R2=mem(sz=4) R5=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+; l = __KFIFO_PEEK(data, fifo->out, mask); @ kfifo.c:400
+7: (61) r5 = *(u32 *)(r1 +4)          ; R1=mem(sz=24) R5=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+; unsigned int mask = fifo->mask; @ kfifo.c:397
+8: (61) r2 = *(u32 *)(r1 +8)          ; R1=mem(sz=24) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+; l = __KFIFO_PEEK(data, fifo->out, mask); @ kfifo.c:400
+9: (bc) w0 = w2                       ; R0=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+10: (5c) w0 &= w5                     ; R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R5=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+; unsigned char *data = fifo->data; @ kfifo.c:398
+11: (79) r1 = *(u64 *)(r1 +16)        ; R1=scalar()
+; l = __KFIFO_PEEK(data, fifo->out, mask); @ kfifo.c:400
+12: (bf) r6 = r1                      ; R1=scalar(id=3) R6=scalar(id=3)
+13: (0f) r6 += r0                     ; R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar()
+14: (71) r0 = *(u8 *)(r6 +0)
+R6 invalid mem access 'scalar'
+verification time 265 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+switched_from_dl,parameter_contract,struct rq *rq argument,Entry is trusted-but-nullable; first failing access is rq->dl.running_bw.,16,16: (79) r3 = *(u64 *)(r6 +2112),; u64 old = dl_rq->running_bw; @ deadline.c:229,/workspaces/repository/kernel/kernel/sched/deadline.c:3292,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_4626/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_4626/program.o,R6 invalid mem access 'trusted_ptr_or_null_',0: R1=trusted_ptr_or_null_rq(id=1) R2=trusted_ptr_task_struct(id=2) R10=fp0 R11=fp0 R14=fp-16,"8: (b4) w2 = 0                        ; R2=0
+9: (85) call task_non_contending#105869
+mark_precise: frame0: last_idx 9 first_idx 0 subseq_idx -1 
+mark_precise: frame0: regs=r2 stack= before 8: (b4) w2 = 0
+func#0 relies on verifier option C; name='switched_from_dl'
+func#0 relies on verifier option D; name='switched_from_dl'
+10:
+; return READ_ONCE(p->on_rq) == TASK_ON_RQ_QUEUED; @ sched.h:2414
+10: (61) r1 = *(u32 *)(r7 +104)       ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=trusted_ptr_task_struct(id=2)
+; if (!task_on_rq_queued(p)) { @ deadline.c:3311
+11: (16) if w1 == 0x1 goto pc+25      ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+; if (p->dl.dl_non_contending) @ deadline.c:3318
+12: (69) r1 = *(u16 *)(r7 +516)       ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R7=trusted_ptr_task_struct(id=2)
+13: (54) w1 &= 4                      ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=4,var_off=(0x0; 0x4))
+14: (16) if w1 == 0x0 goto pc+11      ; R1=4
+; __sub_running_bw(dl_se->dl_bw, dl_rq); @ deadline.c:288
+15: (79) r2 = *(u64 *)(r7 +480)       ; R2=scalar() R7=trusted_ptr_task_struct(id=2)
+; u64 old = dl_rq->running_bw; @ deadline.c:229
+16: (79) r3 = *(u64 *)(r6 +2112)
+R6 invalid mem access 'trusted_ptr_or_null_'
+verification time 14468 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+acpi_rs_get_address_common,parameter_contract,struct acpi_resource *resource argument,Nullable output resource forwarded to acpi_rs_convert_aml_to_resource.,12,12: (85) call acpi_rs_convert_aml_to_resource#82475,"; (void)acpi_rs_convert_aml_to_resource(resource, aml, @ rsaddr.c:287",/workspaces/repository/kernel/drivers/acpi/acpica/rsaddr.c:272,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_18503/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_18503/program.o,Possibly NULL pointer passed to trusted arg0,0: R1=trusted_ptr_or_null_acpi_resource(id=1) R2=mem(sz=56) R10=fp0 R11=fp0 R14=fp-16,"Validating acpi_rs_get_address_common() func#0...
+0: R1=trusted_ptr_or_null_acpi_resource(id=1) R2=mem(sz=56) R10=fp0 R11=fp0 R14=fp-16
+; acpi_rs_get_address_common(struct acpi_resource *resource, @ rsaddr.c:272
+0: (bf) r6 = r2                       ; R2=mem(sz=56) R6=mem(sz=56)
+1: (bf) r7 = r1                       ; R1=trusted_ptr_or_null_acpi_resource(id=1) R7=trusted_ptr_or_null_acpi_resource(id=1)
+; if ((aml->address.resource_type > 2) && @ rsaddr.c:279
+2: (71) r1 = *(u8 *)(r6 +3)           ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=mem(sz=56)
+3: (16) if w1 == 0xa goto pc+4        ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+4: (04) w1 += 64                      ; R1=scalar(smin=umin=smin32=umin32=64,smax=umax=smax32=umax32=319,var_off=(0x0; 0x1ff))
+5: (b4) w0 = 0                        ; R0=0
+6: (54) w1 &= 255                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+7: (26) if w1 > 0x42 goto pc+22       ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=66,var_off=(0x0; 0x7f))
+; (void)acpi_rs_convert_aml_to_resource(resource, aml, @ rsaddr.c:287
+8: (bf) r1 = r7                       ; R1=trusted_ptr_or_null_acpi_resource(id=1) R7=trusted_ptr_or_null_acpi_resource(id=1)
+9: (bf) r2 = r6                       ; R2=mem(sz=56) R6=mem(sz=56)
+10: (18) r3 = 0xffffffff81ccc7c0      ; R3=ptr___btf_global_storage_15360()
+12: (85) call acpi_rs_convert_aml_to_resource#82475
+Possibly NULL pointer passed to trusted arg0
+verification time 6862 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+pin_user_pages_unlocked,percpu_current,current->mm,current_task assembly produces scalar before its mm field is loaded.,17,17: (79) r1 = *(u64 *)(r1 +984),"; return __gup_longterm_locked(current->mm, start, nr_pages, pages, @ gup.c:3405",/workspaces/repository/kernel/mm/gup.c:3396,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_12093/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_12093/program.o,R1 invalid mem access 'scalar',"0: R1=scalar() R2=scalar() R3=mem_or_null(id=1,sz=8) R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp-8 R14=fp-24","6: (54) w1 &= 8323072                 ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0x7f0000,var_off=(0x0; 0x7f0000))
+7: (56) if w1 != 0x0 goto pc+15       ; R1=0
+; gup_flags |= to_set; @ gup.c:2515
+8: (bc) w7 = w4                       ; R4=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+9: (44) w7 |= 2686976                 ; R7=scalar(smin=umin=umin32=0x290000,smax=umax=0xffffffff,smin32=0x80290000,var_off=(0x290000; 0xffd6ffff))
+; if (WARN_ON_ONCE((gup_flags & (FOLL_PIN | FOLL_GET)) == @ gup.c:2525
+10: (bc) w1 = w7                      ; R1=scalar(id=5,smin=umin=umin32=0x290000,smax=umax=0xffffffff,smin32=0x80290000,var_off=(0x290000; 0xffd6ffff)) R7=scalar(id=5,smin=umin=umin32=0x290000,smax=umax=0xffffffff,smin32=0x80290000,var_off=(0x290000; 0xffd6ffff))
+11: (54) w1 &= 524290                 ; R1=scalar(smin=umin=smin32=umin32=0x80000,smax=umax=smax32=umax32=0x80002,var_off=(0x80000; 0x2))
+12: (16) if w1 == 0x80002 goto pc+10          ; R1=0x80000
+; if (WARN_ON_ONCE((gup_flags & (FOLL_GET | FOLL_PIN)) && !pages)) @ gup.c:2534
+13: (15) if r6 == 0x0 goto pc+9       ; R6=mem(sz=8)
+14: (54) w4 &= 1280                   ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=1280,var_off=(0x0; 0x500))
+15: (16) if w4 == 0x500 goto pc+7     ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=1279,var_off=(0x0; 0x500))
+; return this_cpu_read_stable(current_task); @ current.h:25
+16: (85) call unknown#0
+E10 diagnostic assembly assumption: constraint outputs only; machine effects are not proved
+17: R1=scalar()
+; return __gup_longterm_locked(current->mm, start, nr_pages, pages, @ gup.c:3405
+17: (79) r1 = *(u64 *)(r1 +984)
+R1 invalid mem access 'scalar'
+verification time 3418 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+acpi_pci_link_check_possible,parameter_contract,struct acpi_pci_link *link argument,Nullable entry pointer is incremented to the interrupts array.,8,8: (07) r4 += 32,; for (i = 0; @ pci_link.c:101,/workspaces/repository/kernel/drivers/acpi/pci_link.c:82,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_17892/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_17892/program.o,"R4 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",0: R1=mem(sz=68) R2=trusted_ptr_or_null_acpi_pci_link(id=1) R10=fp0 R11=fp0 R14=fp-16,"Validating acpi_pci_link_check_possible() func#0...
+0: R1=mem(sz=68) R2=trusted_ptr_or_null_acpi_pci_link(id=1) R10=fp0 R11=fp0 R14=fp-16
+; static acpi_status acpi_pci_link_check_possible(struct acpi_resource *resource, @ pci_link.c:82
+0: (b4) w0 = 0                        ; R0=0
+; switch (resource->type) { @ pci_link.c:89
+1: (61) r3 = *(u32 *)(r1 +0)          ; R1=mem(sz=68) R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+2: (16) if w3 == 0xf goto pc+25       ; R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+3: (56) if w3 != 0x0 goto pc+52       ; R3=0
+; if (!p->interrupt_count) { @ pci_link.c:96
+4: (71) r5 = *(u8 *)(r1 +13)          ; R1=mem(sz=68) R5=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+5: (16) if w5 == 0x0 goto pc+50       ; R5=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+6: (b7) r3 = 0                        ; R3=0
+; for (i = 0; @ pci_link.c:101
+7: (bf) r4 = r2                       ; R2=trusted_ptr_or_null_acpi_pci_link(id=1) R4=trusted_ptr_or_null_acpi_pci_link(id=1)
+8: (07) r4 += 32
+R4 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first
+verification time 944 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+fill_mg_cmtime,parameter_contract,struct inode *inode argument,Conditional path reaches an inode time field read with unchanged nullable entry state.,7,7: (61) r1 = *(u32 *)(r3 +92),; return inode->i_mtime_nsec; @ fs.h:1653,/workspaces/repository/kernel/fs/stat.c:45,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_13223/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_13223/program.o,R3 invalid mem access 'trusted_ptr_or_null_',"0: R1=mem(sz=192) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=trusted_ptr_or_null_inode(id=1) R10=fp0 R11=fp0 R14=fp-16","Validating fill_mg_cmtime() func#0...
+0: R1=mem(sz=192) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=trusted_ptr_or_null_inode(id=1) R10=fp0 R11=fp0 R14=fp-16
+; void fill_mg_cmtime(struct kstat *stat, u32 request_mask, struct inode *inode) @ stat.c:45
+0: (bf) r4 = r1                       ; R1=mem(sz=192) R4=mem(sz=192)
+; if (!(request_mask & (STATX_CTIME|STATX_MTIME))) { @ stat.c:50
+1: (54) w2 &= 192                     ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=192,var_off=(0x0; 0xc0))
+2: (56) if w2 != 0x0 goto pc+4        ; R2=0
+; stat->result_mask &= ~(STATX_CTIME|STATX_MTIME); @ stat.c:51
+3: (61) r1 = *(u32 *)(r4 +0)          ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=mem(sz=192)
+4: (54) w1 &= -193                    ; R1=scalar(smin=0,smax=umax=umax32=0xffffff3f,smax32=0x7fffff3f,var_off=(0x0; 0xffffff3f))
+5: (63) *(u32 *)(r4 +0) = r1          ;
+; } @ stat.c:62
+6: (95) exit
+
+from 2 to 7: R3=trusted_ptr_or_null_inode(id=1) R4=mem(sz=192) R10=fp0 R11=fp0 R14=fp-16
+7: R3=trusted_ptr_or_null_inode(id=1) R4=mem(sz=192) R10=fp0 R11=fp0 R14=fp-16
+; return inode->i_mtime_nsec; @ fs.h:1653
+7: (61) r1 = *(u32 *)(r3 +92)
+R3 invalid mem access 'trusted_ptr_or_null_'
+verification time 2100 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+virtqueue_reset_packed,integer_union_pointer,vq->packed.vring.device union member,Source names packed device; retained BTF walk names vring_used from an overlapping union arm. Pointer is nullable before memset loop arithmetic.,6,6: (0f) r5 += r4,"; memset(vq->packed.vring.device, 0, vq->packed.event_size_in_bytes); @ virtio_ring.c:2507",/workspaces/repository/kernel/drivers/virtio/virtio_ring.c:2505,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_18955/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_18955/program.o,"R5 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first",0: R1=trusted_ptr_vring_virtqueue(id=1) R10=fp0 R11=fp0 R14=fp-16,"Validating virtqueue_reset_packed() func#0...
+0: R1=trusted_ptr_vring_virtqueue(id=1) R10=fp0 R11=fp0 R14=fp-16
+; memset(vq->packed.vring.device, 0, vq->packed.event_size_in_bytes); @ virtio_ring.c:2507
+0: (79) r2 = *(u64 *)(r1 +192)        ; R1=trusted_ptr_vring_virtqueue(id=1) R2=scalar()
+1: (15) if r2 == 0x0 goto pc+18       ; R2=scalar(umin=1)
+2: (15) if r2 == 0x0 goto pc+7
+mark_precise: frame0: last_idx 2 first_idx 0 subseq_idx -1 
+mark_precise: frame0: regs=r2 stack= before 1: (15) if r2 == 0x0 goto pc+18
+mark_precise: frame0: regs=r2 stack= before 0: (79) r2 = *(u64 *)(r1 +192)
+2: R2=scalar(umin=1)
+3: (79) r3 = *(u64 *)(r1 +128)        ; R1=trusted_ptr_vring_virtqueue(id=1) R3=untrusted_ptr_or_null_vring_used(id=2)
+4: (b7) r4 = 0                        ; R4=0
+5: (bf) r5 = r3                       ; R3=untrusted_ptr_or_null_vring_used(id=2) R5=untrusted_ptr_or_null_vring_used(id=2)
+6: (0f) r5 += r4
+mark_precise: frame0: last_idx 6 first_idx 0 subseq_idx -1 
+mark_precise: frame0: regs=r4 stack= before 5: (bf) r5 = r3",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+resolve_123,parameter_contract,struct pt_regs *regs argument,Generated resolver forwards regs to task_rule_resolve.,1,1: (85) call task_rule_resolve#105875,"; __SYSCALL(123, sys_setfsgid) @ syscalls_64.h:124",/workspaces/VERIFIER-inputs/build/./arch/x86/include/generated/asm/syscalls_64.h:124,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_10320/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_10320/program.o,R1 must be referenced or trusted,0: R1=untrusted_ptr_pt_regs(id=1) R10=fp0 R11=fp0 R14=fp-16,"Validating resolve_123() func#0...
+0: R1=untrusted_ptr_pt_regs(id=1) R10=fp0 R11=fp0 R14=fp-16
+; __SYSCALL(123, sys_setfsgid) @ syscalls_64.h:124
+0: (b4) w2 = 123                      ; R2=123
+1: (85) call task_rule_resolve#105875
+R1 must be referenced or trusted
+verification time 16721 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+native_aot_data,typed_field,prog->aux,Byte-buffer representation of struct bpf_prog turns the aux pointer into scalar before native_image field read.,5,5: (79) r1 = *(u64 *)(r2 +200),; struct bpf_native_image *native = prog->aux->native_image; @ bpf_jit_native.h:755,/workspaces/repository/kernel/arch/x86/net/bpf_jit_native.h:753,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_2633/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_2633/program.o,R2 invalid mem access 'scalar',0: R1=mem(sz=96) R2=rdonly_untrusted_mem(sz=0) R3=trusted_ptr_or_null_bpf_aot_context(id=1) R10=fp0 R11=fp-72 R14=fp-88,"Validating native_aot_data() func#0...
+0: R1=mem(sz=96) R2=rdonly_untrusted_mem(sz=0) R3=trusted_ptr_or_null_bpf_aot_context(id=1) R10=fp0 R11=fp-72 R14=fp-88
+; static int native_aot_data(struct bpf_prog *prog, int *addrs, struct bpf_aot_context *aot) @ bpf_jit_native.h:753
+0: (bf) r8 = r3                       ; R3=trusted_ptr_or_null_bpf_aot_context(id=1) R8=trusted_ptr_or_null_bpf_aot_context(id=1)
+1: (7b) *(u64 *)(r10 -16) = r2        ; R2=rdonly_untrusted_mem(sz=0) R10=fp0 fp-16=rdonly_untrusted_mem(sz=0)
+2: (b4) w0 = 0                        ; R0=0
+3: (7b) *(u64 *)(r10 -8) = r1         ; R1=mem(sz=96) R10=fp0 fp-8=mem(sz=96)
+; struct bpf_native_image *native = prog->aux->native_image; @ bpf_jit_native.h:755
+4: (79) r2 = *(u64 *)(r1 +80)         ; R1=mem(sz=96) R2=scalar()
+5: (79) r1 = *(u64 *)(r2 +200)
+R2 invalid mem access 'scalar'
+verification time 3329 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+extract_entropy,native_storage,&input_pool.lock,Original static anonymous object is BTF-typed but not trusted at _raw_spin_lock_irqsave.,47,47: (85) call _raw_spin_lock_irqsave#39948,"; spin_lock_irqsave(&input_pool.lock, flags); @ random.c:684",/workspaces/repository/kernel/drivers/char/random.c:660,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_19651/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_19651/program.o,R1 must be referenced or trusted,0: R1=mem(sz=0xffffffff) R10=fp0 R11=fp-240 R14=fp-256,"mark_precise: frame0: regs=r1 stack= before 21: (7b) *(u64 *)(r2 +0) = r4
+mark_precise: frame0: regs=r1 stack= before 20: (85) call unknown#0
+mark_precise: frame0: regs=r1 stack= before 19: (0f) r2 += r3
+mark_precise: frame0: regs=r1 stack= before 18: (07) r2 += -232
+mark_precise: frame0: regs=r1 stack= before 17: (bf) r2 = r10
+mark_precise: frame0: regs=r1 stack= before 16: (67) r3 <<= 3
+mark_precise: frame0: regs=r1 stack= before 15: (bf) r3 = r1
+mark_precise: frame0: regs=r1 stack= before 14: (bf) r1 = r2
+mark_precise: frame0: regs=r2 stack= before 41: (05) goto pc-28
+mark_precise: frame0: regs=r2 stack= before 40: (25) if r1 > 0x2 goto pc+1
+mark_precise: frame0: regs=r2 stack= before 39: (07) r2 += 1
+mark_precise: frame0: regs=r2 stack= before 38: (bf) r2 = r1
+mark_precise: frame0: parent state regs= stack=:  R1=P2 R4=0 R5=1 R6=mem(sz=0xffffffff) R10=fp0 R11=fp-240 R14=fp-256 fp-136=0 fp-144=0 fp-152=0 fp-160=0 fp-168=0 fp-176=0 fp-184=0 fp-192=0 fp-208=0 fp-216=scalar() fp-224=scalar() fp-232=scalar()
+40: R1=3
+; spin_lock_irqsave(&input_pool.lock, flags); @ random.c:684
+42: (18) r8 = 0xffffffff81ccf028      ; R8=ptr_()
+44: (18) r1 = 0xffffffff81ccf028      ; R1=ptr_()
+46: (07) r1 += 120                    ; R1=ptr_(imm=120)
+47: (85) call _raw_spin_lock_irqsave#39948
+R1 must be referenced or trusted
+verification time 28344 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+set_cred_ucounts,typed_field,new->ucounts,Typed pointer field becomes untrusted-or-null before old_ucounts->ns read.,3,3: (79) r2 = *(u64 *)(r6 +16),"; if (old_ucounts->ns == new->user_ns && uid_eq(old_ucounts->uid, new->uid)) @ cred.c:520",/workspaces/repository/kernel/kernel/cred.c:512,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_3985/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_3985/program.o,R6 invalid mem access 'untrusted_ptr_or_null_',0: R1=trusted_ptr_cred(id=1) R10=fp0 R11=fp0 R14=fp-16,"Validating set_cred_ucounts() func#0...
+0: R1=trusted_ptr_cred(id=1) R10=fp0 R11=fp0 R14=fp-16
+; int set_cred_ucounts(struct cred *new) @ cred.c:512
+0: (bf) r7 = r1                       ; R1=trusted_ptr_cred(id=1) R7=trusted_ptr_cred(id=1)
+; if (old_ucounts->ns == new->user_ns && uid_eq(old_ucounts->uid, new->uid)) @ cred.c:520
+1: (79) r1 = *(u64 *)(r7 +96)         ; R1=untrusted_ptr_or_null_user_namespace(id=2) R7=trusted_ptr_cred(id=1)
+; struct ucounts *new_ucounts, *old_ucounts = new->ucounts; @ cred.c:514
+2: (79) r6 = *(u64 *)(r7 +104)        ; R6=untrusted_ptr_or_null_ucounts(id=3) R7=trusted_ptr_cred(id=1)
+; if (old_ucounts->ns == new->user_ns && uid_eq(old_ucounts->uid, new->uid)) @ cred.c:520
+3: (79) r2 = *(u64 *)(r6 +16)
+R6 invalid mem access 'untrusted_ptr_or_null_'
+verification time 4214 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+__x64_sys_getsid,percpu_current,current->signal,current_task assembly output is scalar before signal->pids access.,7,7: (79) r1 = *(u64 *)(r1 +1488),; return task->signal->pids[PIDTYPE_SID]; @ signal.h:697,/workspaces/repository/kernel/kernel/sys.c:1229,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_3298/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_3298/program.o,R1 invalid mem access 'scalar',0: R1=untrusted_ptr_pt_regs(id=1) R10=fp0 R11=fp0 R14=fp-16,"0: R1=untrusted_ptr_pt_regs(id=1) R10=fp0 R11=fp0 R14=fp-16
+; SYSCALL_DEFINE1(getsid, pid_t, pid) @ sys.c:1229
+0: (79) r1 = *(u64 *)(r1 +112)
+func#0 relies on verifier option A; name='__x64_sys_getsid'
+1: R1=scalar()
+; raw_cpu_add_4(__preempt_count, val); @ preempt.h:80
+1: (18) r2 = 0xffffffff81d91000       ; R2=percpu_ptr___percpu_layout()
+3: (07) r2 += 81964                   ; R2=percpu_ptr___percpu_layout(imm=0x1402c)
+4: (85) call unknown#0
+E10 diagnostic assembly assumption: constraint outputs only; machine effects are not proved
+5: R2=percpu_ptr___percpu_layout(imm=0x1402c)
+; if (!pid) @ sys.c:1236
+5: (56) if w1 != 0x0 goto pc+4        ; R1=scalar(smax=0x7fffffff00000000,umax=0xffffffff00000000,smin32=0,smax32=umax32=0,var_off=(0x0; 0xffffffff00000000))
+; return this_cpu_read_stable(current_task); @ current.h:25
+6: (85) call unknown#456
+E10 diagnostic assembly assumption: constraint outputs only; machine effects are not proved
+7: R1=scalar()
+; return task->signal->pids[PIDTYPE_SID]; @ signal.h:697
+7: (79) r1 = *(u64 *)(r1 +1488)
+R1 invalid mem access 'scalar'
+verification time 3676 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+amd_smn_hsmp_rdwr,parameter_contract,u32 *value argument,Nullable fourth Native argument to __amd_smn_rw; source access is conditional on the read/write protocol.,9,9: (85) call __amd_smn_rw#32972,"; return __amd_smn_rw(HSMP_INDEX_OFFSET, HSMP_DATA_OFFSET, node, address, value, write); @ amd_node.c:136",/workspaces/repository/kernel/arch/x86/kernel/amd_node.c:134,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_2317/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_2317/program.o,Possibly NULL pointer passed to trusted arg4,"0: R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=mem_or_null(id=1,sz=4) R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R10=fp0 R11=fp0 R14=fp-16","Validating amd_smn_hsmp_rdwr() func#0...
+0: R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=mem_or_null(id=1,sz=4) R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R10=fp0 R11=fp0 R14=fp-16
+; int __must_check amd_smn_hsmp_rdwr(u16 node, u32 address, u32 *value, bool write) @ amd_node.c:134
+0: (bc) w0 = w4                       ; R0=scalar(id=2,smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R4=scalar(id=2,smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+1: (bf) r5 = r3                       ; R3=mem_or_null(id=1,sz=4) R5=mem_or_null(id=1,sz=4)
+2: (bc) w4 = w2                       ; R2=scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+3: (bc) w3 = w1                       ; R1=scalar(id=4,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R3=scalar(id=4,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+; return __amd_smn_rw(HSMP_INDEX_OFFSET, HSMP_DATA_OFFSET, node, address, value, write); @ amd_node.c:136
+4: (54) w3 &= 65535                   ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+5: (54) w0 &= 1                       ; R0=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+6: (b4) w1 = 196                      ; R1=196
+7: (b4) w2 = 200                      ; R2=200
+8: (bc) w12 = w0                      ; R0=scalar(id=5,smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R12=scalar(id=5,smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+9: (85) call __amd_smn_rw#32972
+mark_precise: frame0: last_idx 9 first_idx 0 subseq_idx -1 
+mark_precise: frame0: regs=r1 stack= before 8: (bc) w12 = w0",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+perf_mmap_open,typed_field,vma->vm_file,Field has trusted-but-nullable file type; next read accesses file->private_data.,2,2: (79) r6 = *(u64 *)(r1 +24),; struct perf_event *event = vma->vm_file->private_data; @ core.c:6995,/workspaces/repository/kernel/kernel/events/core.c:6993,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_10936/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_10936/program.o,R1 invalid mem access 'trusted_ptr_or_null_',0: R1=trusted_ptr_vm_area_struct(id=1) R10=fp0 R11=fp0 R14=fp-16,"Validating perf_mmap_open() func#0...
+0: R1=trusted_ptr_vm_area_struct(id=1) R10=fp0 R11=fp0 R14=fp-16
+; static void perf_mmap_open(struct vm_area_struct *vma) @ core.c:6993
+0: (bf) r7 = r1                       ; R1=trusted_ptr_vm_area_struct(id=1) R7=trusted_ptr_vm_area_struct(id=1)
+; struct perf_event *event = vma->vm_file->private_data; @ core.c:6995
+1: (79) r1 = *(u64 *)(r7 +88)         ; R1=trusted_ptr_or_null_file(id=2) R7=trusted_ptr_vm_area_struct(id=1)
+2: (79) r6 = *(u64 *)(r1 +24)
+R1 invalid mem access 'trusted_ptr_or_null_'
+verification time 717 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+page_cache_pipe_buf_confirm,typed_field,buf->page,Byte-buffer pipe_buffer loses page pointer type before page_folio compound_info read.,1,1: (79) r1 = *(u64 *)(r6 +8),; unsigned long info = READ_ONCE(page->compound_info); @ page-flags.h:226,/workspaces/repository/kernel/fs/splice.c:119,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_14399/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_14399/program.o,R6 invalid mem access 'scalar',0: R1=rdonly_untrusted_mem(sz=0) R2=mem(sz=40) R10=fp0 R11=fp0 R14=fp-16,"Validating page_cache_pipe_buf_confirm() func#0...
+0: R1=rdonly_untrusted_mem(sz=0) R2=mem(sz=40) R10=fp0 R11=fp0 R14=fp-16
+; struct folio *folio = page_folio(buf->page); @ splice.c:122
+0: (79) r6 = *(u64 *)(r2 +0)          ; R2=mem(sz=40) R6=scalar()
+; unsigned long info = READ_ONCE(page->compound_info); @ page-flags.h:226
+1: (79) r1 = *(u64 *)(r6 +8)
+R6 invalid mem access 'scalar'
+verification time 3618 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+path_parentat,parameter_contract,struct nameidata *nd argument,Nullable input forwarded to path_init.,2,2: (85) call path_init#98267,"; const char *s = path_init(nd, flags); @ namei.c:2855",/workspaces/repository/kernel/fs/namei.c:2852,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_13346/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_13346/program.o,Possibly NULL pointer passed to trusted arg0,"0: R1=trusted_ptr_or_null_nameidata(id=1) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=trusted_ptr_or_null_path(id=2) R10=fp0 R11=fp0 R14=fp-16","Validating path_parentat() func#0...
+0: R1=trusted_ptr_or_null_nameidata(id=1) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=trusted_ptr_or_null_path(id=2) R10=fp0 R11=fp0 R14=fp-16
+; static int path_parentat(struct nameidata *nd, unsigned flags, @ namei.c:2852
+0: (bf) r7 = r3                       ; R3=trusted_ptr_or_null_path(id=2) R7=trusted_ptr_or_null_path(id=2)
+1: (bf) r6 = r1                       ; R1=trusted_ptr_or_null_nameidata(id=1) R6=trusted_ptr_or_null_nameidata(id=1)
+; const char *s = path_init(nd, flags); @ namei.c:2855
+2: (85) call path_init#98267
+Possibly NULL pointer passed to trusted arg0
+verification time 10228 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+tracepoint_module_notify,parameter_contract,notifier void *mod argument cast to struct module *,Nullable typed callback data is read at module->num_tracepoints.,4,4: (61) r1 = *(u32 *)(r6 +924),; if (!mod->num_tracepoints) @ tracepoint.c:608,/workspaces/repository/kernel/kernel/tracepoint.c:665,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_6991/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_6991/program.o,R6 invalid mem access 'trusted_ptr_or_null_',0: R1=rdonly_untrusted_mem(sz=0) R2=scalar() R3=trusted_ptr_or_null_module(id=1) R10=fp0 R11=fp0 R14=fp-16,"Validating tracepoint_module_notify() func#0...
+0: R1=rdonly_untrusted_mem(sz=0) R2=scalar() R3=trusted_ptr_or_null_module(id=1) R10=fp0 R11=fp0 R14=fp-16
+; static int tracepoint_module_notify(struct notifier_block *self, @ tracepoint.c:665
+0: (bf) r6 = r3                       ; R3=trusted_ptr_or_null_module(id=1) R6=trusted_ptr_or_null_module(id=1)
+1: (b4) w7 = 1                        ; R7=1
+; switch (val) { @ tracepoint.c:671
+2: (15) if r2 == 0x2 goto pc+42       ; R2=scalar()
+3: (55) if r2 != 0x1 goto pc+96       ; R2=1
+; if (!mod->num_tracepoints) @ tracepoint.c:608
+4: (61) r1 = *(u32 *)(r6 +924)
+R6 invalid mem access 'trusted_ptr_or_null_'
+verification time 12121 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+vmap_pages_range,parameter_contract,struct page **pages argument,Nullable input forwarded to __vmap_pages_range_noflush.,0,0: (85) call __vmap_pages_range_noflush#39171,"; return __vmap_pages_range_noflush(addr, end, prot, pages, page_shift); @ vmalloc.c:694",/workspaces/repository/kernel/mm/vmalloc.c:720,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_12561/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_12561/program.o,Possibly NULL pointer passed to trusted arg3,"0: R1=scalar() R2=scalar() R3=Pscalar() R4=mem_or_null(id=1,sz=8) R5=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp0 R14=fp-16","Validating vmap_pages_range() func#0...
+0: R1=scalar() R2=scalar() R3=Pscalar() R4=mem_or_null(id=1,sz=8) R5=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp0 R14=fp-16
+; return __vmap_pages_range_noflush(addr, end, prot, pages, page_shift); @ vmalloc.c:694
+0: (85) call __vmap_pages_range_noflush#39171
+Possibly NULL pointer passed to trusted arg3
+verification time 22800 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+alloc_pci_root_info,native_storage,kmalloc_caches[type][index],Original global cache pointer loads nullable before allocator call.,9,9: (85) call __kmalloc_cache_noprof#36566,; return __kmalloc_cache_noprof( @ slab.h:965,/workspaces/repository/kernel/arch/x86/pci/bus_numa.c:70,/workspaces/verify-inputs/e10-current/g-compiled/0_20704/source.bc,/workspaces/verify-inputs/e10-current/g-compiled/0_20704/program.o,Possibly NULL pointer passed to trusted arg0,"0: R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp-96 R14=fp-112","Validating alloc_pci_root_info() func#0...
+0: R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp-96 R14=fp-112
+; struct pci_root_info __init *alloc_pci_root_info(int bus_min, int bus_max, @ bus_numa.c:70
+0: (63) *(u32 *)(r10 -84) = r4        ; R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-88=mmmm????
+1: (bc) w9 = w3                       ; R3=scalar(id=1,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=scalar(id=1,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+2: (bc) w8 = w2                       ; R2=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+3: (bc) w7 = w1                       ; R1=scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+; kmalloc_caches[kmalloc_type(flags, _RET_IP_)][index], @ slab.h:966
+4: (18) r1 = 0xffffffff81793ed0       ; R1=ptr___btf_global_storage_12137()
+6: (79) r1 = *(u64 *)(r1 +56)         ; R1=ptr_or_null_kmem_cache(id=4)
+; return __kmalloc_cache_noprof( @ slab.h:965
+7: (b4) w2 = 3520                     ; R2=3520
+8: (b7) r3 = 120                      ; R3=120
+9: (85) call __kmalloc_cache_noprof#36566
+Possibly NULL pointer passed to trusted arg0
+verification time 7752 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+get_user_pages_remote,parameter_contract,struct page **pages argument,Nullable input forwarded to is_valid_gup_args; callee may validate optional arguments.,12,12: (85) call is_valid_gup_args#95008,"; if (!is_valid_gup_args(pages, locked, &gup_flags, @ gup.c:2610",/workspaces/repository/kernel/mm/gup.c:2603,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_12112/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_12112/program.o,Possibly NULL pointer passed to trusted arg0,"0: R1=trusted_ptr_or_null_mm_struct(id=1) R2=scalar() R3=scalar() R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R5=mem_or_null(id=2,sz=8) R10=fp0 R11=fp-64 R12=mem_or_null(id=3,sz=4) R14=fp-80","Validating get_user_pages_remote() func#0...
+0: R1=trusted_ptr_or_null_mm_struct(id=1) R2=scalar() R3=scalar() R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R5=mem_or_null(id=2,sz=8) R10=fp0 R11=fp-64 R12=mem_or_null(id=3,sz=4) R14=fp-80
+; long get_user_pages_remote(struct mm_struct *mm, @ gup.c:2603
+0: (bf) r7 = r12                      ; R7=mem_or_null(id=3,sz=4) R12=mem_or_null(id=3,sz=4)
+1: (bf) r6 = r5                       ; R5=mem_or_null(id=2,sz=8) R6=mem_or_null(id=2,sz=8)
+2: (7b) *(u64 *)(r10 -24) = r3        ; R3=scalar(id=4) R10=fp0 fp-24=scalar(id=4)
+3: (7b) *(u64 *)(r10 -40) = r2        ; R2=scalar(id=5) R10=fp0 fp-40=scalar(id=5)
+4: (7b) *(u64 *)(r10 -16) = r1        ; R1=trusted_ptr_or_null_mm_struct(id=1) R10=fp0 fp-16=trusted_ptr_or_null_mm_struct(id=1)
+5: (63) *(u32 *)(r10 -4) = r4         ; R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-8=mmmm????
+; int local_locked = 1; @ gup.c:2608
+6: (62) *(u32 *)(r10 -8) = 1          ; R10=fp0 fp-8=mmmm1
+7: (bf) r3 = r10                      ; R3=fp0 R10=fp0
+;  @ gup.c:0
+8: (07) r3 += -4                      ; R3=fp-4
+; if (!is_valid_gup_args(pages, locked, &gup_flags, @ gup.c:2610
+9: (bf) r1 = r6                       ; R1=mem_or_null(id=2,sz=8) R6=mem_or_null(id=2,sz=8)
+10: (bf) r2 = r7                      ; R2=mem_or_null(id=3,sz=4) R7=mem_or_null(id=3,sz=4)
+11: (b4) w4 = 327680                  ; R4=0x50000
+12: (85) call is_valid_gup_args#95008
+Possibly NULL pointer passed to trusted arg0
+verification time 29996 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+trace_event_raw_event_hrtimer_start,parameter_contract,void *__data cast to struct trace_event_file *,Generated callback entry file pointer is nullable before flags read.,8,8: (79) r1 = *(u64 *)(r9 +72),; unsigned long eflags = file->flags; @ trace_events.h:758,/workspaces/repository/kernel/include/trace/events/timer.h:223,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_6359/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_6359/program.o,R9 invalid mem access 'trusted_ptr_or_null_',"0: R1=trusted_ptr_or_null_trace_event_file(id=1) R2=untrusted_ptr_hrtimer(id=2) R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R10=fp0 R11=fp-48 R14=fp-64","Validating trace_event_raw_event_hrtimer_start() func#0...
+0: R1=trusted_ptr_or_null_trace_event_file(id=1) R2=untrusted_ptr_hrtimer(id=2) R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R10=fp0 R11=fp-48 R14=fp-64
+; TRACE_EVENT(hrtimer_start, @ timer.h:223
+0: (bc) w6 = w4                       ; R4=scalar(id=3,smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R6=scalar(id=3,smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+1: (bc) w7 = w3                       ; R3=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+2: (bf) r8 = r2                       ; R2=untrusted_ptr_hrtimer(id=2) R8=untrusted_ptr_hrtimer(id=2)
+3: (bf) r9 = r1                       ; R1=trusted_ptr_or_null_trace_event_file(id=1) R9=trusted_ptr_or_null_trace_event_file(id=1)
+; raw_cpu_add_4(__preempt_count, val); @ preempt.h:80
+4: (18) r1 = 0xffffffff81d91000       ; R1=percpu_ptr___percpu_layout()
+6: (07) r1 += 81964                   ; R1=percpu_ptr___percpu_layout(imm=0x1402c)
+7: (85) call unknown#0
+E10 diagnostic assembly assumption: constraint outputs only; machine effects are not proved
+8:
+; unsigned long eflags = file->flags; @ trace_events.h:758
+8: (79) r1 = *(u64 *)(r9 +72)
+R9 invalid mem access 'trusted_ptr_or_null_'
+verification time 6821 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+get_unused_fd_flags,percpu_current,current->signal,current_task assembly output is scalar before rlimit lookup.,2,2: (79) r1 = *(u64 *)(r1 +1488),; return READ_ONCE(task->signal->rlim[limit].rlim_cur); @ signal.h:761,/workspaces/repository/kernel/fs/file.c:620,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_13786/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_13786/program.o,R1 invalid mem access 'scalar',"0: R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp0 R14=fp-16","Validating get_unused_fd_flags() func#0...
+0: R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp0 R14=fp-16
+; int get_unused_fd_flags(unsigned flags) @ file.c:620
+0: (bc) w3 = w1                       ; R1=scalar(id=1,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=scalar(id=1,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+; return this_cpu_read_stable(current_task); @ current.h:25
+1: (85) call unknown#0
+E10 diagnostic assembly assumption: constraint outputs only; machine effects are not proved
+2: R1=scalar()
+; return READ_ONCE(task->signal->rlim[limit].rlim_cur); @ signal.h:761
+2: (79) r1 = *(u64 *)(r1 +1488)
+R1 invalid mem access 'scalar'
+verification time 1790 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+n_tty_ioctl_helper,parameter_contract,struct tty_struct *tty argument,Nullable input forwarded to __tty_check_change.,6,6: (85) call __tty_check_change#39098,"; return __tty_check_change(tty, SIGTTOU); @ tty_jobctrl.c:71",/workspaces/repository/kernel/drivers/tty/tty_ioctl.c:936,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_19235/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_19235/program.o,Possibly NULL pointer passed to trusted arg0,"0: R1=trusted_ptr_or_null_tty_struct(id=1) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=scalar() R10=fp0 R11=fp0 R14=fp-16","Validating n_tty_ioctl_helper() func#0...
+0: R1=trusted_ptr_or_null_tty_struct(id=1) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=scalar() R10=fp0 R11=fp0 R14=fp-16
+; int n_tty_ioctl_helper(struct tty_struct *tty, unsigned int cmd, @ tty_ioctl.c:936
+0: (bf) r7 = r3                       ; R3=scalar(id=2) R7=scalar(id=2)
+1: (bf) r6 = r1                       ; R6=trusted_ptr_or_null_tty_struct(id=1)
+; switch (cmd) { @ tty_ioctl.c:941
+2: (16) if w2 == 0x540b goto pc+23    ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+3: (56) if w2 != 0x540a goto pc+30    ; R2=21514
+; return __tty_check_change(tty, SIGTTOU); @ tty_jobctrl.c:71
+4: (bf) r1 = r6                       ; R1=trusted_ptr_or_null_tty_struct(id=1) R6=trusted_ptr_or_null_tty_struct(id=1)
+5: (b4) w2 = 22                       ; R2=22
+6: (85) call __tty_check_change#39098
+Possibly NULL pointer passed to trusted arg0
+verification time 40010 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+bpf_validate_kop_proof_seq,parameter_contract,const struct bpf_native_seq *kop argument,Nullable144-byte entry buffer is read at proof_kfunc_id_for_payload offset88.,4,4: (79) r2 = *(u64 *)(r9 +88),; u32 service = kop->proof_kfunc_id_for_payload ? @ fixups.c:125,/workspaces/repository/kernel/kernel/bpf/fixups.c:120,/workspaces/verify-inputs/e10-current/g-compiled/0_9406/source.bc,/workspaces/verify-inputs/e10-current/g-compiled/0_9406/program.o,R9 invalid mem access 'mem_or_null',"0: R1=mem_or_null(id=1,sz=0x194508) R2=mem_or_null(id=2,sz=144) R3=scalar() R4=mem_or_null(id=3,sz=8) R5=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp-80 R14=fp-96","Validating bpf_validate_kop_proof_seq() func#0...
+0: R1=mem_or_null(id=1,sz=0x194508) R2=mem_or_null(id=2,sz=144) R3=scalar() R4=mem_or_null(id=3,sz=8) R5=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp-80 R14=fp-96
+; int bpf_validate_kop_proof_seq(struct bpf_verifier_env *env, @ fixups.c:120
+0: (bc) w8 = w5                       ; R5=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=scalar(id=4,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+1: (bf) r7 = r4                       ; R4=mem_or_null(id=3,sz=8) R7=mem_or_null(id=3,sz=8)
+2: (bf) r9 = r2                       ; R2=mem_or_null(id=2,sz=144) R9=mem_or_null(id=2,sz=144)
+3: (bf) r6 = r1                       ; R1=mem_or_null(id=1,sz=0x194508) R6=mem_or_null(id=1,sz=0x194508)
+; u32 service = kop->proof_kfunc_id_for_payload ? @ fixups.c:125
+4: (79) r2 = *(u64 *)(r9 +88)
+R9 invalid mem access 'mem_or_null'
+verification time 7192 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+get_setup_data_total_num,boundary_representation,"memremap(pa_data, sizeof(*data), MEMREMAP_WB) result","Native void* result is scalar. Source checks !data before data->next; this is lost result typing, not an unchecked nullable result.",13,13: (79) r7 = *(u64 *)(r1 +0),; pa_data = data->next; @ ksysfs.c:319,/workspaces/repository/kernel/arch/x86/kernel/ksysfs.c:306,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_1049/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_1049/program.o,R1 invalid mem access 'scalar',0: R1=scalar() R2=mem(sz=4) R10=fp0 R11=fp0 R14=fp-16,"2: (62) *(u32 *)(r6 +0) = 0           ; R6=mem(sz=4)
+; *nr += 1; @ ksysfs.c:313
+3: (61) r1 = *(u32 *)(r6 +0)          ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=mem(sz=4)
+4: (04) w1 += 1                       ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+5: (63) *(u32 *)(r6 +0) = r1          ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=mem(sz=4)
+; data = memremap(pa_data, sizeof(*data), MEMREMAP_WB); @ ksysfs.c:314
+6: (bf) r1 = r7                       ; R1=scalar(id=1) R7=scalar(id=1)
+7: (b7) r2 = 16                       ; R2=16
+8: (b7) r3 = 1                        ; R3=1
+9: (85) call memremap#96657
+func#0 relies on verifier option C; name='get_setup_data_total_num'
+func#0 relies on verifier option D; name='get_setup_data_total_num'
+10: R0=scalar()
+10: (bf) r1 = r0                      ; R0=scalar(id=2) R1=scalar(id=2)
+11: (b4) w0 = -12                     ; R0=0xfffffff4
+; if (!data) { @ ksysfs.c:315
+12: (15) if r1 == 0x0 goto pc+4       ; R1=scalar(id=2,umin=1)
+; pa_data = data->next; @ ksysfs.c:319
+13: (79) r7 = *(u64 *)(r1 +0)
+R1 invalid mem access 'scalar'
+verification time 10846 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+memmap_init_reserved_pages,native_storage,&memblock,Original external .ksyms object resolves to a raw scalar address before reserved.max read.,2,2: (79) r1 = *(u64 *)(r6 +16),; for_each_mem_region(region) { @ memblock.c:2349,/workspaces/repository/kernel/mm/memblock.c:2336,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_12826/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_12826/program.o,R6 invalid mem access 'scalar',0: R10=fp0 R11=fp0 R14=fp-16,"Validating memmap_init_reserved_pages() func#0...
+0: R10=fp0 R11=fp0 R14=fp-16
+; max_reserved = memblock.reserved.max; @ memblock.c:2348
+0: (18) r6 = 0xffffffff81d74340       ; R6=0xffffffff81d74340
+; for_each_mem_region(region) { @ memblock.c:2349
+2: (79) r1 = *(u64 *)(r6 +16)
+R6 invalid mem access 'scalar'
+verification time 4004 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+resolve_194,parameter_contract,struct pt_regs *regs argument,Generated resolver forwards regs to task_rule_resolve.,1,1: (85) call task_rule_resolve#105875,"; __SYSCALL(194, sys_listxattr) @ syscalls_64.h:195",/workspaces/VERIFIER-inputs/build/./arch/x86/include/generated/asm/syscalls_64.h:195,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_10391/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_10391/program.o,R1 must be referenced or trusted,0: R1=untrusted_ptr_pt_regs(id=1) R10=fp0 R11=fp0 R14=fp-16,"Validating resolve_194() func#0...
+0: R1=untrusted_ptr_pt_regs(id=1) R10=fp0 R11=fp0 R14=fp-16
+; __SYSCALL(194, sys_listxattr) @ syscalls_64.h:195
+0: (b4) w2 = 194                      ; R2=194
+1: (85) call task_rule_resolve#105875
+R1 must be referenced or trusted
+verification time 5263 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+__getname_maybe_null,parameter_contract,const char __user *filename argument,User-address scalar is forwarded to do_getname after the source access check; no pointer field caused this failure.,8,8: (85) call do_getname#89817,"; return do_getname(filename, flags, false); @ namei.c:225",/workspaces/repository/kernel/fs/namei.c:235,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_13447/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_13447/program.o,R1 type=scalar expected=fp,0: R1=scalar() R10=fp0 R11=fp0 R14=fp-16,"Validating __getname_maybe_null() func#0...
+0: R1=scalar() R10=fp0 R11=fp0 R14=fp-16
+; if (get_user(c, pathname)) @ namei.c:240
+0: (bf) r0 = r1                       ; R0=scalar(id=1) R1=scalar(id=1)
+1: (85) call unknown#0
+E10 diagnostic assembly assumption: constraint outputs only; machine effects are not proved
+2: R0=scalar() R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R11=scalar()
+2: (b7) r6 = -14                      ; R6=-14
+3: (56) if w0 != 0x0 goto pc+13       ; R0=scalar(smax=0x7fffffff00000000,umax=0xffffffff00000000,smin32=0,smax32=umax32=0,var_off=(0x0; 0xffffffff00000000))
+4: (b7) r6 = 0                        ; R6=0
+5: (54) w3 &= 255                     ; R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+; if (!c) @ namei.c:242
+6: (16) if w3 == 0x0 goto pc+10       ; R3=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+; return do_getname(filename, flags, false); @ namei.c:225
+7: (b4) w2 = 8                        ; R2=8
+8: (85) call do_getname#89817
+R1 type=scalar expected=fp
+verification time 6656 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+clocksource_suspend,container_list,clocksource_list.prev converted to struct clocksource *,List sentinel comparison does not establish an enclosing clocksource capability for the suspend field.,4,4: (79) r2 = *(u64 *)(r7 +64),; if (cs->suspend) @ clocksource.c:974,/workspaces/repository/kernel/kernel/time/clocksource.c:969,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_6605/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_6605/program.o,R7 invalid mem access 'ptr_or_null_',0: R10=fp0 R11=fp0 R14=fp-16,"Validating clocksource_suspend() func#0...
+0: R10=fp0 R11=fp0 R14=fp-16
+; list_for_each_entry_reverse(cs, &clocksource_list, list) @ clocksource.c:973
+0: (18) r6 = 0xffffffff81ca3608       ; R6=ptr_list_head()
+2: (79) r7 = *(u64 *)(r6 +8)          ; R6=ptr_list_head() R7=ptr_or_null_list_head(id=1)
+3: (1d) if r7 == r6 goto pc+7         ; R6=ptr_list_head() R7=ptr_or_null_list_head(id=1)
+; if (cs->suspend) @ clocksource.c:974
+4: (79) r2 = *(u64 *)(r7 +64)
+R7 invalid mem access 'ptr_or_null_'
+verification time 164 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+copy_array,parameter_contract,void *dst argument passed as orig to ksize,"Input may legitimately be NULL; direct callee ksize handles ZERO_OR_NULL_PTR. This requires correct nullable contract, not blanket nonnull.",40,40: (85) call ksize#95617,; size_t alloc_bytes; @ verifier.c:1306,/workspaces/repository/kernel/kernel/bpf/verifier.c:1294,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_8471/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_8471/program.o,Possibly NULL pointer passed to trusted arg0,"0: R1=mem_or_null(id=1,sz=0) R2=rdonly_untrusted_mem(sz=0) R3=scalar() R4=scalar() R10=fp0 R11=fp-8 R14=fp-24","24: (2f) r5 *= r4                     ; R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R5=scalar(umax=0xfffffffe00000001)
+25: (bf) r4 = r5                      ; R4=scalar(id=7,umax=0xfffffffe00000001) R5=scalar(id=7,umax=0xfffffffe00000001)
+26: (67) r4 <<= 32                    ; R4=scalar(smax=0x7fffffff00000000,umax=0xffffffff00000000,smin32=0,smax32=umax32=0,var_off=(0x0; 0xffffffff00000000))
+27: (77) r4 >>= 32                    ; R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+28: (0f) r2 += r4                     ; R2=scalar(smin=0,smax=umax=0x2fffffffc,var_off=(0x0; 0x3ffffffff)) R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+29: (2f) r8 *= r0                     ; R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=scalar(umax=0xfffffffe00000001)
+30: (77) r1 >>= 32                    ; R1=scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))
+31: (0f) r1 += r8                     ; R1=scalar(umax=0xfffffffeffffffff) R8=scalar(umax=0xfffffffe00000001)
+32: (77) r2 >>= 32                    ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=2,var_off=(0x0; 0x3))
+33: (77) r5 >>= 32                    ; R5=scalar(smin=0,smax=umax=umax32=0xfffffffe,var_off=(0x0; 0xffffffff))
+34: (0f) r5 += r2                     ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=2,var_off=(0x0; 0x3)) R5=scalar(smin=0,smax=umax=0x100000000,var_off=(0x0; 0x1ffffffff))
+35: (b7) r9 = 0                       ; R9=0
+36: (87) r5 = -r5                     ; R5=scalar(smin=0xffffffff00000000,smax=0)
+37: (5d) if r1 != r5 goto pc+31       ; R1=0 R5=0
+;  @ verifier.c:0
+38: (2f) r6 *= r3                     ; R3=scalar(id=3) R6=scalar()
+; size_t alloc_bytes; @ verifier.c:1306
+39: (79) r1 = *(u64 *)(r10 -8)        ; R1=mem_or_null(id=1,sz=0) R10=fp0 fp-8=mem_or_null(id=1,sz=0)
+40: (85) call ksize#95617
+Possibly NULL pointer passed to trusted arg0
+verification time 10235 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+btf_kfunc_kop_set_contains,parameter_contract,struct btf *btf argument,Nullable byte-buffer entry pointer fails at offset120 before accessing the contained KOperation set.,5,5: (79) r1 = *(u64 *)(r1 +120),; if (kop_set_cnt > U32_MAX - add_set->cnt) { @ btf.c:9859,/workspaces/repository/kernel/kernel/bpf/btf.c:9850,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_9745/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_9745/program.o,R1 invalid mem access 'mem_or_null',"0: R1=mem_or_null(id=1,sz=248) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp-8 R14=fp-24","Validating btf_kfunc_kop_set_contains() func#0...
+0: R1=mem_or_null(id=1,sz=248) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp-8 R14=fp-24
+; kop_set_cnt = old_kop_set ? old_kop_set->cnt : 0; @ btf.c:9857
+0: (bc) w2 = w2                       ; R2=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+1: (7b) *(u64 *)(r10 -8) = r2         ; R2=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 fp-8=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+2: (b7) r0 = 0                        ; R0=0
+3: (79) r2 = *(u64 *)(r10 -8)         ; R2=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0
+4: (25) if r2 > 0xe goto pc+31        ; R2=scalar(id=2,smin=smin32=0,smax=umax=smax32=umax32=14,var_off=(0x0; 0xf))
+; if (kop_set_cnt > U32_MAX - add_set->cnt) { @ btf.c:9859
+5: (79) r1 = *(u64 *)(r1 +120)
+R1 invalid mem access 'mem_or_null'
+verification time 580 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+shmem_lock,container_list,SHMEM_I(file_inode(file)),Source derives enclosing shmem_inode_info from file->f_inode; first failing negative offset -104 has nullable inode BTF.,2,2: (79) r1 = *(u64 *)(r8 -104),;  @ shmem.c:0,/workspaces/repository/kernel/mm/shmem.c:2926,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_11656/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_11656/program.o,R8 invalid mem access 'trusted_ptr_or_null_',"0: R1=trusted_ptr_file(id=1) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=untrusted_ptr_ucounts(id=2) R10=fp0 R11=fp0 R14=fp-16","Validating shmem_lock() func#0...
+0: R1=trusted_ptr_file(id=1) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=untrusted_ptr_ucounts(id=2) R10=fp0 R11=fp0 R14=fp-16
+; int shmem_lock(struct file *file, int lock, struct ucounts *ucounts) @ shmem.c:2926
+0: (bf) r6 = r1                       ; R1=trusted_ptr_file(id=1) R6=trusted_ptr_file(id=1)
+; return f->f_inode; @ fs.h:1360
+1: (79) r8 = *(u64 *)(r6 +32)         ; R6=trusted_ptr_file(id=1) R8=trusted_ptr_or_null_inode(id=3)
+;  @ shmem.c:0
+2: (79) r1 = *(u64 *)(r8 -104)
+R8 invalid mem access 'trusted_ptr_or_null_'
+verification time 3843 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+do_truncate,parameter_contract,struct mnt_idmap *idmap argument,Untrusted entry input forwarded to dentry_needs_remove_privs.,24,24: (85) call dentry_needs_remove_privs#88883,"; ret = dentry_needs_remove_privs(idmap, dentry); @ open.c:58",/workspaces/repository/kernel/fs/open.c:40,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_12987/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_12987/program.o,R1 must be referenced or trusted,"0: R1=untrusted_ptr_mnt_idmap(id=1) R2=untrusted_ptr_dentry(id=2) R3=scalar() R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R5=untrusted_ptr_file(id=3) R10=fp0 R11=fp-80 R14=fp-96","10: (7a) *(u64 *)(r10 -16) = 0        ; R10=fp0 fp-16=0
+11: (7a) *(u64 *)(r10 -24) = 0        ; R10=fp0 fp-24=0
+12: (7a) *(u64 *)(r10 -32) = 0        ; R10=fp0 fp-32=0
+13: (7a) *(u64 *)(r10 -40) = 0        ; R10=fp0 fp-40=0
+14: (7a) *(u64 *)(r10 -48) = 0        ; R10=fp0 fp-48=0
+15: (7a) *(u64 *)(r10 -56) = 0        ; R10=fp0 fp-56=0
+16: (7a) *(u64 *)(r10 -72) = 0        ; R10=fp0 fp-72=0
+; if (filp) { @ open.c:52
+17: (15) if r5 == 0x0 goto pc+4       ; R5=untrusted_ptr_file(id=3)
+; newattrs.ia_file = filp; @ open.c:53
+18: (7b) *(u64 *)(r10 -8) = r5        ; R5=untrusted_ptr_file(id=3) R10=fp0 fp-8=untrusted_ptr_file(id=3)
+; newattrs.ia_valid |= ATTR_FILE; @ open.c:54
+19: (44) w4 |= 8200                   ; R4=scalar(smin=umin=umin32=8200,smax=umax=0xffffffff,smin32=0x80002008,var_off=(0x2008; 0xffffdff7))
+20: (63) *(u32 *)(r10 -80) = r4       ; R4=scalar(id=7,smin=umin=umin32=8200,smax=umax=0xffffffff,smin32=0x80002008,var_off=(0x2008; 0xffffdff7)) R10=fp0 fp-80=mmmmscalar(id=7,smin=umin=umin32=8200,smax=umax=0xffffffff,smin32=0x80002008,var_off=(0x2008; 0xffffdff7))
+21: (bc) w8 = w4                      ; R8=scalar(id=7,smin=umin=umin32=8200,smax=umax=0xffffffff,smin32=0x80002008,var_off=(0x2008; 0xffffdff7))
+; ret = dentry_needs_remove_privs(idmap, dentry); @ open.c:58
+22: (bf) r1 = r7                      ; R1=untrusted_ptr_mnt_idmap(id=1) R7=untrusted_ptr_mnt_idmap(id=1)
+23: (bf) r2 = r6                      ; R2=untrusted_ptr_dentry(id=2) R6=untrusted_ptr_dentry(id=2)
+24: (85) call dentry_needs_remove_privs#88883
+R1 must be referenced or trusted
+verification time 12159 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+copy_compat_iovec_from_user,parameter_contract,struct iovec *iov argument,Nullable output array argument is incremented after access_ok on the separate user input.,10,10: (07) r1 += 8,; for (i = 0; i < nr_segs; i++) { @ iov_iter.c:1250,/workspaces/repository/kernel/lib/iov_iter.c:1239,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_16327/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_16327/program.o,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","0: R1=trusted_ptr_or_null_iovec(id=1) R2=scalar() R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp0 R14=fp-16","Validating copy_compat_iovec_from_user() func#0...
+0: R1=trusted_ptr_or_null_iovec(id=1) R2=scalar() R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp0 R14=fp-16
+; static __noclone int copy_compat_iovec_from_user(struct iovec *iov, @ iov_iter.c:1239
+0: (b4) w0 = -14                      ; R0=0xfffffff2
+; if (!user_access_begin(uiov, nr_segs * sizeof(*uiov))) @ iov_iter.c:1247
+1: (bc) w3 = w3                       ; R3=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+2: (bf) r4 = r3                       ; R3=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R4=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+3: (67) r4 <<= 3                      ; R4=scalar(smin=0,smax=umax=0x7fffffff8,smax32=0x7ffffff8,umax32=0xfffffff8,var_off=(0x0; 0x7fffffff8))
+; unsigned long sum = size + (__force unsigned long)ptr; @ uaccess_64.h:103
+4: (0f) r4 += r2                      ; R2=scalar() R4=scalar()
+; if (unlikely(!access_ok(ptr,len))) @ uaccess.h:520
+5: (ad) if r4 < r2 goto pc+21         ; R2=scalar() R4=scalar()
+6: (18) r5 = 0xffffffff81793fa8       ; R5=ptr___btf_global_storage_runtime_ptr_USER_PTR_MAX()
+8: (79) r5 = *(u64 *)(r5 +0)          ; R5=scalar()
+9: (2d) if r4 > r5 goto pc+17         ; R4=scalar() R5=scalar()
+; for (i = 0; i < nr_segs; i++) { @ iov_iter.c:1250
+10: (07) r1 += 8
+R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first
+verification time 271 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+srcu_batches_completed,typed_field,ssp->srcu_sup,Typed field inherits untrusted/null state before its srcu_gp_seq read.,1,1: (79) r0 = *(u64 *)(r1 +88),; return READ_ONCE(ssp->srcu_sup->srcu_gp_seq); @ srcutree.c:1800,/workspaces/repository/kernel/kernel/rcu/srcutree.c:1798,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_5731/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_5731/program.o,R1 invalid mem access 'untrusted_ptr_or_null_',0: R1=untrusted_ptr_srcu_struct(id=1) R10=fp0 R11=fp0 R14=fp-16,"Validating srcu_batches_completed() func#0...
+0: R1=untrusted_ptr_srcu_struct(id=1) R10=fp0 R11=fp0 R14=fp-16
+; return READ_ONCE(ssp->srcu_sup->srcu_gp_seq); @ srcutree.c:1800
+0: (79) r1 = *(u64 *)(r1 +24)
+func#0 relies on verifier option A; name='srcu_batches_completed'
+1: R1=untrusted_ptr_or_null_srcu_usage(id=2)
+1: (79) r0 = *(u64 *)(r1 +88)
+R1 invalid mem access 'untrusted_ptr_or_null_'
+verification time 112 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+amd_init_l3_cache,percpu_current,per_cpu cpu_info selected through bpf_per_cpu_ptr,Helper result for the original perCPU layout is nullable before cpu_info displacement.,9,9: (07) r0 += 82340,; node = topology_amd_node_id(smp_processor_id()); @ amd_cache_disable.c:295,/workspaces/repository/kernel/arch/x86/kernel/cpu/amd_cache_disable.c:286,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_1704/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_1704/program.o,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first","0: R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp-24 R14=fp-40","Validating amd_init_l3_cache() func#0...
+0: R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp-24 R14=fp-40
+; struct amd_northbridge *amd_init_l3_cache(int index) @ amd_cache_disable.c:286
+0: (b7) r6 = 0                        ; R6=0
+; if (index < 3) @ amd_cache_disable.c:292
+1: (c6) if w1 s< 0x3 goto pc+104      ; R1=scalar(smin=umin=smin32=umin32=3,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff))
+; node = topology_amd_node_id(smp_processor_id()); @ amd_cache_disable.c:295
+2: (18) r1 = 0xffffffff81d91000       ; R1=percpu_ptr___percpu_layout()
+4: (07) r1 += 81960                   ; R1=percpu_ptr___percpu_layout(imm=0x14028)
+5: (85) call unknown#0
+E10 diagnostic assembly assumption: constraint outputs only; machine effects are not proved
+6: R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+6: (18) r1 = 0xffffffff81d91000       ; R1=percpu_ptr___percpu_layout()
+8: (85) call bpf_per_cpu_ptr#153      ; R0=ptr_or_null___percpu_layout(id=1)
+9: (07) r0 += 82340
+R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first
+verification time 4762 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+intel_microcode_sanity_check,null_sentinel,literal NULL dev_info argument to vprintk_emit,Source printk wrapper intentionally passes NULL; stronger nonnull would reject valid Linux behavior.,29,29: (85) call vprintk_emit#109908,"; return vprintk_emit(0, LOGLEVEL_DEFAULT, NULL, fmt, args); @ printk.c:2494",/workspaces/repository/kernel/arch/x86/kernel/cpu/microcode/intel.c:224,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_1726/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_1726/program.o,Possibly NULL pointer passed to trusted arg2,"0: R1=mem(sz=36) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp-80 R14=fp-96","11: (54) w2 &= 1                      ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+12: (16) if w2 == 0x0 goto pc+17      ; R2=1
+13: (bf) r1 = r10                     ; R1=fp0 R10=fp0
+; va_start(args, fmt); @ printk.c:2503
+14: (07) r1 += -48                    ; R1=fp-48
+15: (7b) *(u64 *)(r10 -64) = r1       ; R1=fp-48 R10=fp0 fp-64=fp-48
+16: (bf) r1 = r10                     ; R1=fp0 R10=fp0
+17: (07) r1 += -56                    ; R1=fp-56
+18: (7b) *(u64 *)(r10 -72) = r1       ; R1=fp-56 R10=fp0 fp-72=fp-56
+19: (18) r1 = 0x3000000008            ; R1=0x3000000008
+21: (7b) *(u64 *)(r10 -80) = r1       ; R1=0x3000000008 R10=fp0 fp-80=0x3000000008
+22: (bf) r5 = r10                     ; R5=fp0 R10=fp0
+23: (07) r5 += -80                    ; R5=fp-80
+; return vprintk_emit(0, LOGLEVEL_DEFAULT, NULL, fmt, args); @ printk.c:2494
+24: (b4) w1 = 0                       ; R1=0
+25: (b4) w2 = -1                      ; R2=0xffffffff
+26: (b7) r3 = 0                       ; R3=0
+27: (18) r4 = 0xffffffff8170c8c9      ; R4=ptr___btf_global_storage_2451()
+29: (85) call vprintk_emit#109908
+Possibly NULL pointer passed to trusted arg2
+verification time 21454 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+trace_event_raw_event_percpu_destroy_chunk,parameter_contract,void *__data cast to struct trace_event_file *,Generated callback file pointer is nullable before flags read.,6,6: (79) r1 = *(u64 *)(r7 +72),; unsigned long eflags = file->flags; @ trace_events.h:758,/workspaces/repository/kernel/include/trace/events/percpu.h:118,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_11871/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_11871/program.o,R7 invalid mem access 'trusted_ptr_or_null_',"0: R1=trusted_ptr_or_null_trace_event_file(id=1) R2=mem_or_null(id=2,sz=0) R10=fp0 R11=fp-48 R14=fp-64","Validating trace_event_raw_event_percpu_destroy_chunk() func#0...
+0: R1=trusted_ptr_or_null_trace_event_file(id=1) R2=mem_or_null(id=2,sz=0) R10=fp0 R11=fp-48 R14=fp-64
+; TRACE_EVENT(percpu_destroy_chunk, @ percpu.h:118
+0: (bf) r6 = r2                       ; R2=mem_or_null(id=2,sz=0) R6=mem_or_null(id=2,sz=0)
+1: (bf) r7 = r1                       ; R1=trusted_ptr_or_null_trace_event_file(id=1) R7=trusted_ptr_or_null_trace_event_file(id=1)
+; raw_cpu_add_4(__preempt_count, val); @ preempt.h:80
+2: (18) r1 = 0xffffffff81d91000       ; R1=percpu_ptr___percpu_layout()
+4: (07) r1 += 81964                   ; R1=percpu_ptr___percpu_layout(imm=0x1402c)
+5: (85) call unknown#0
+E10 diagnostic assembly assumption: constraint outputs only; machine effects are not proved
+6:
+; unsigned long eflags = file->flags; @ trace_events.h:758
+6: (79) r1 = *(u64 *)(r7 +72)
+R7 invalid mem access 'trusted_ptr_or_null_'
+verification time 7336 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+set_irq_wake_real,native_storage,&sparse_irqs,Static maple_tree capability is not trusted at mtree_load.,4,4: (85) call mtree_load#97224,"; return mtree_load(&sparse_irqs, irq); @ irqdesc.c:417",/workspaces/repository/kernel/kernel/irq/manage.c:836,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_5309/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_5309/program.o,R1 must be referenced or trusted,"0: R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp0 R14=fp-16","Validating set_irq_wake_real() func#0...
+0: R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp0 R14=fp-16
+; static int set_irq_wake_real(unsigned int irq, unsigned int on) @ manage.c:836
+0: (bc) w6 = w2                       ; R2=scalar(id=1,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar(id=1,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+; return mtree_load(&sparse_irqs, irq); @ irqdesc.c:417
+1: (bc) w2 = w1                       ; R1=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+2: (18) r1 = 0xffffffff81c98be0       ; R1=ptr_maple_tree()
+4: (85) call mtree_load#97224
+R1 must be referenced or trusted
+verification time 5152 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+widen_imprecise_scalars,parameter_contract,struct bpf_verifier_state *cur argument,Nullable entry pointer is used for cur->frame[fr] arithmetic; the array index is a secondary extent obligation.,10,10: (0f) r3 += r1,;  @ verifier.c:9084,/workspaces/repository/kernel/kernel/bpf/verifier.c:9075,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_8582/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_8582/program.o,"R3 pointer arithmetic on mem_or_null prohibited, null-check it first","0: R1=mem_or_null(id=1,sz=0x194508) R2=mem(sz=168) R3=mem_or_null(id=2,sz=168) R10=fp0 R11=fp-32 R14=fp-48","2: (7b) *(u64 *)(r10 -32) = r2        ; R2=mem(sz=168) R10=fp0 fp-32=mem(sz=168)
+; return !memcmp(rold, rcur, offsetof(struct bpf_reg_state, id)); @ verifier.c:9082
+3: (61) r1 = *(u32 *)(r2 +88)         ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+4: (c6) if w1 s< 0x0 goto pc+136      ; R1=scalar(smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff))
+5: (7b) *(u64 *)(r10 -16) = r1        ; R1=scalar(id=3,smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff)) R10=fp0 fp-16=scalar(id=3,smin=smin32=0,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff))
+; } @ verifier.c:9083
+6: (67) r1 <<= 3                      ; R1=scalar(smin=0,smax=umax=0x3fffffff8,smax32=0x7ffffff8,umax32=0xfffffff8,var_off=(0x0; 0x3fffffff8))
+7: (79) r2 = *(u64 *)(r10 -32)        ; R2=mem(sz=168) R10=fp0 fp-32=mem(sz=168)
+8: (0f) r2 += r1
+mark_precise: frame0: last_idx 8 first_idx 0 subseq_idx -1 
+mark_precise: frame0: regs=r1 stack= before 7: (79) r2 = *(u64 *)(r10 -32)
+mark_precise: frame0: regs=r1 stack= before 6: (67) r1 <<= 3
+mark_precise: frame0: regs=r1 stack= before 5: (7b) *(u64 *)(r10 -16) = r1
+mark_precise: frame0: regs=r1 stack= before 4: (c6) if w1 s< 0x0 goto pc+136
+mark_precise: frame0: regs=r1 stack= before 3: (61) r1 = *(u32 *)(r2 +88)
+9: R1=scalar(smin=0,smax=umax=0x3fffffff8,smax32=0x7ffffff8,umax32=0xfffffff8,var_off=(0x0; 0x3fffffff8)) R2=mem(sz=168,smin=0,smax=umax=0x3fffffff8,smax32=0x7ffffff8,umax32=0xfffffff8,var_off=(0x0; 0x3fffffff8))
+;  @ verifier.c:9084
+9: (79) r3 = *(u64 *)(r10 -24)        ; R3=mem_or_null(id=2,sz=168) R10=fp0 fp-24=mem_or_null(id=2,sz=168)
+10: (0f) r3 += r1
+mark_precise: frame0: last_idx 10 first_idx 0 subseq_idx -1 
+mark_precise: frame0: regs=r1 stack= before 9: (79) r3 = *(u64 *)(r10 -24)",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+vfs_mkobj,typed_field,dentry->d_parent,Byte-buffer dentry representation scalarizes parent before d_inode read.,5,5: (79) r2 = *(u64 *)(r1 +48),; struct inode *dir = dentry->d_parent->d_inode; @ namei.c:4215,/workspaces/repository/kernel/fs/namei.c:4211,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_13380/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_13380/program.o,R1 invalid mem access 'scalar',"0: R1=mem(sz=192) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R3=trusted_btf_func_or_null(id=1) R4=mem_or_null(id=2,sz=0) R10=fp0 R11=fp0 R14=fp-16","Validating vfs_mkobj() func#0...
+0: R1=mem(sz=192) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R3=trusted_btf_func_or_null(id=1) R4=mem_or_null(id=2,sz=0) R10=fp0 R11=fp0 R14=fp-16
+; int vfs_mkobj(struct dentry *dentry, umode_t mode, @ namei.c:4211
+0: (bf) r7 = r4                       ; R4=mem_or_null(id=2,sz=0) R7=mem_or_null(id=2,sz=0)
+1: (bf) r6 = r3                       ; R3=trusted_btf_func_or_null(id=1) R6=trusted_btf_func_or_null(id=1)
+2: (bc) w8 = w2                       ; R2=scalar(id=3,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R8=scalar(id=3,smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff))
+3: (bf) r9 = r1                       ; R1=mem(sz=192) R9=mem(sz=192)
+; struct inode *dir = dentry->d_parent->d_inode; @ namei.c:4215
+4: (79) r1 = *(u64 *)(r9 +24)         ; R1=scalar() R9=mem(sz=192)
+5: (79) r2 = *(u64 *)(r1 +48)
+R1 invalid mem access 'scalar'
+verification time 1931 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+regs_bounds_sanity_check_branches,parameter_contract,struct bpf_verifier_env *env argument,Nullable entry buffer is incremented to its fake_reg members.,2,2: (07) r2 += 1654664,"; swap(reg1, reg2); @ verifier.c:18943",/workspaces/repository/kernel/kernel/bpf/verifier.c:18939,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_8587/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_8587/program.o,"R2 pointer arithmetic on mem_or_null prohibited, null-check it first","0: R1=mem_or_null(id=1,sz=0x194508) R10=fp0 R11=fp0 R14=fp-16","Validating regs_bounds_sanity_check_branches() func#0...
+0: R1=mem_or_null(id=1,sz=0x194508) R10=fp0 R11=fp0 R14=fp-16
+; } @ verifier.c:18939
+0: (bf) r6 = r1                       ; R1=mem_or_null(id=1,sz=0x194508) R6=mem_or_null(id=1,sz=0x194508)
+; swap(reg1, reg2); @ verifier.c:18943
+1: (bf) r2 = r6                       ; R2=mem_or_null(id=1,sz=0x194508) R6=mem_or_null(id=1,sz=0x194508)
+2: (07) r2 += 1654664
+R2 pointer arithmetic on mem_or_null prohibited, null-check it first
+verification time 7815 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+idle_threads_init,percpu_current,"per_cpu(idle_threads, cpu)",Explicit valid CPU branch still leaves bpf_per_cpu_ptr layout result nullable before idle_threads displacement.,26,26: (07) r0 += 93024,"; struct task_struct *tsk = per_cpu(idle_threads, cpu); @ smpboot.c:50",/workspaces/repository/kernel/kernel/smpboot.c:64,/workspaces/verify-inputs/e10-current/g-compiled/0_4064/source.bc,/workspaces/verify-inputs/e10-current/g-compiled/0_4064/program.o,"R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first",0: R10=fp0 R11=fp0 R14=fp-16,"15: R1=scalar(id=1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=scalar(id=1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+15: (85) call pc+32
+Func#1 ('__ebpfos_scalar_computation.idle_threads_init.1') is global and assumed valid.
+16: R0=scalar()
+16: (bf) r6 = r0                      ; R0=scalar(id=2) R6=scalar(id=2)
+; for_each_possible_cpu(cpu) { @ smpboot.c:70
+17: (bf) r1 = r7                      ; R1=scalar(id=1,smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+18: (85) call pc+53
+Func#2 ('__ebpfos_scalar_computation.idle_threads_init') is global and assumed valid.
+19: R0=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+19: (bc) w7 = w0                      ; R0=scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R7=scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+20: (26) if w7 > 0x7 goto pc+26       ; R0=scalar(id=3,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R7=scalar(id=3,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))
+; if (cpu != boot_cpu) @ smpboot.c:71
+21: (1e) if w9 == w7 goto pc+20       ; R0=scalar(id=3,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R7=scalar(id=3,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R9=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+; struct task_struct *tsk = per_cpu(idle_threads, cpu); @ smpboot.c:50
+22: (18) r1 = 0xffffffff81d91000      ; R1=percpu_ptr___percpu_layout()
+24: (bc) w2 = w7                      ; R2=scalar(id=3,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7)) R7=scalar(id=3,smin=smin32=0,smax=umax=smax32=umax32=7,var_off=(0x0; 0x7))
+25: (85) call bpf_per_cpu_ptr#153     ; R0=ptr_or_null___percpu_layout(id=4)
+26: (07) r0 += 93024
+R0 pointer arithmetic on ptr_or_null_ prohibited, null-check it first
+verification time 5635 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+ioctl_file_clone,boundary_representation,"fdget(src_fd) packed Native handle, then fd_file(src_file)",Returned unsigned-long handle has low flags masked away; checked file address remains scalar at vfs_clone_file_range.,19,19: (85) call vfs_clone_file_range#109386,"; cloned = vfs_clone_file_range(fd_file(src_file), off, dst_file, destoff, @ ioctl.c:239",/workspaces/repository/kernel/fs/ioctl.c:230,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_13509/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_13509/program.o,R1 type=scalar expected=fp,0: R1=untrusted_ptr_file(id=1) R2=scalar() R3=scalar() R4=scalar() R5=scalar() R10=fp0 R11=fp-24 R14=fp-40,"6: (bf) r6 = r0                       ; R0=scalar(id=5) R6=scalar(id=5)
+7: (b4) w8 = -9                       ; R8=0xfffffff7
+; if (fd_empty(src_file)) @ ioctl.c:237
+8: (15) if r6 == 0x0 goto pc+24       ; R6=scalar(id=5,umin=1)
+9: (bf) r4 = r7                       ; R4=scalar(id=2) R7=scalar(id=2)
+; cloned = vfs_clone_file_range(fd_file(src_file), off, dst_file, destoff, @ ioctl.c:239
+10: (bf) r7 = r6                      ; R6=scalar(id=5,umin=1) R7=scalar(id=5,umin=1)
+11: (57) r7 &= -4                     ; R7=scalar(smax=0x7ffffffffffffffc,umax=0xfffffffffffffffc,smax32=0x7ffffffc,umax32=0xfffffffc,var_off=(0x0; 0xfffffffffffffffc))
+12: (b4) w1 = 0                       ; R1=0
+13: (63) *(u32 *)(r10 -20) = r1
+mark_precise: frame0: last_idx 13 first_idx 0 subseq_idx -1 
+mark_precise: frame0: regs=r1 stack= before 12: (b4) w1 = 0
+14: R1=0 R10=fp0 fp-24=0000????
+14: (bf) r1 = r7                      ; R1=scalar(id=6,smax=0x7ffffffffffffffc,umax=0xfffffffffffffffc,smax32=0x7ffffffc,umax32=0xfffffffc,var_off=(0x0; 0xfffffffffffffffc)) R7=scalar(id=6,smax=0x7ffffffffffffffc,umax=0xfffffffffffffffc,smax32=0x7ffffffc,umax32=0xfffffffc,var_off=(0x0; 0xfffffffffffffffc))
+15: (79) r2 = *(u64 *)(r10 -8)        ; R2=scalar(id=4) R10=fp0 fp-8=scalar(id=4)
+16: (79) r3 = *(u64 *)(r10 -16)       ; R3=untrusted_ptr_file(id=1) R10=fp0 fp-16=untrusted_ptr_file(id=1)
+17: (bf) r5 = r9                      ; R5=scalar(id=3) R9=scalar(id=3)
+18: (b4) w12 = 0                      ; R12=0
+19: (85) call vfs_clone_file_range#109386
+R1 type=scalar expected=fp
+verification time 13574 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+ptrace_triggered,percpu_current,current->thread.ptrace_bps,current_task assembly output is scalar before thread breakpoint array read.,4,4: (79) r5 = *(u64 *)(r4 +0),; if (thread->ptrace_bps[i] == bp) @ ptrace.c:483,/workspaces/repository/kernel/arch/x86/kernel/ptrace.c:471,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_1413/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_1413/program.o,R4 invalid mem access 'scalar',0: R1=untrusted_ptr_perf_event(id=1) R2=rdonly_untrusted_mem(sz=0) R3=rdonly_untrusted_mem(sz=0) R10=fp0 R11=fp0 R14=fp-16,"Validating ptrace_triggered() func#0...
+0: R1=untrusted_ptr_perf_event(id=1) R2=rdonly_untrusted_mem(sz=0) R3=rdonly_untrusted_mem(sz=0) R10=fp0 R11=fp0 R14=fp-16
+; static void ptrace_triggered(struct perf_event *bp, @ ptrace.c:471
+0: (b7) r3 = 0                        ; R3=0
+; return this_cpu_read_stable(current_task); @ current.h:25
+1: (85) call unknown#0
+E10 diagnostic assembly assumption: constraint outputs only; machine effects are not proved
+2: R2=scalar()
+; for (i = 0; i < HBP_NUM; i++) { @ ptrace.c:482
+2: (bf) r4 = r2                       ; R2=scalar(id=2) R4=scalar(id=2)
+3: (07) r4 += 2192                    ; R4=scalar(id=2+2192)
+; if (thread->ptrace_bps[i] == bp) @ ptrace.c:483
+4: (79) r5 = *(u64 *)(r4 +0)
+R4 invalid mem access 'scalar'
+verification time 302 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+tracing_buffers_ioctl,typed_field,"file->private_data cast to ftrace_buffer_info, then iter pointer",Opaque field/probe load yields scalar before iter->tr->buffer_percent read.,8,8: (61) r3 = *(u32 *)(r1 +164),"; iter->tr->buffer_percent, @ trace.c:7388",/workspaces/repository/kernel/kernel/trace/trace.c:7378,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_7203/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_7203/program.o,R1 invalid mem access 'scalar',"0: R1=trusted_ptr_file(id=1) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=scalar() R10=fp0 R11=fp0 R14=fp-16","Validating tracing_buffers_ioctl() func#0...
+0: R1=trusted_ptr_file(id=1) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=scalar() R10=fp0 R11=fp0 R14=fp-16
+; struct ftrace_buffer_info *info = file->private_data; @ trace.c:7380
+0: (79) r8 = *(u64 *)(r1 +24)         ; R1=trusted_ptr_file(id=1) R8=rdonly_untrusted_mem(sz=0)
+; if (cmd == TRACE_MMAP_IOCTL_GET_READER) { @ trace.c:7384
+1: (16) if w2 == 0x0 goto pc+17       ; R2=scalar(smin=umin=umin32=1,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+2: (b7) r7 = -25                      ; R7=-25
+3: (56) if w2 != 0x5220 goto pc+45    ; R2=21024
+; if (!(file->f_flags & O_NONBLOCK)) { @ trace.c:7385
+4: (61) r1 = *(u32 *)(r1 +40)         ; R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+5: (54) w1 &= 2048                    ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=2048,var_off=(0x0; 0x800))
+6: (56) if w1 != 0x0 goto pc+44       ; R1=0
+; iter->tr->buffer_percent, @ trace.c:7388
+7: (79) r1 = *(u64 *)(r8 +0)
+func#0 relies on verifier option A; name='tracing_buffers_ioctl'
+8: R1=scalar() R8=rdonly_untrusted_mem(sz=0)
+8: (61) r3 = *(u32 *)(r1 +164)
+R1 invalid mem access 'scalar'
+verification time 19349 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+amd_e400_c1e_apic_setup,null_sentinel,literal NULL dev_info argument to vprintk_emit,Intentional printk wrapper NULL sentinel.,32,32: (85) call vprintk_emit#109908,"; return vprintk_emit(0, LOGLEVEL_DEFAULT, NULL, fmt, args); @ printk.c:2494",/workspaces/repository/kernel/arch/x86/kernel/process.c:960,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_1295/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_1295/program.o,Possibly NULL pointer passed to trusted arg2,0: R10=fp0 R11=fp0 R14=fp-16,"17: (07) r1 += -48                    ; frame1: R1=fp-48
+; va_start(args, fmt); @ printk.c:2503
+18: (7b) *(u64 *)(r10 -64) = r1       ; frame1: R1=fp-48 R10=fp0 fp-64=fp-48
+19: (bf) r1 = r10                     ; frame1: R1=fp0 R10=fp0
+;  @ printk.c:0
+20: (07) r1 += -56                    ; frame1: R1=fp-56
+; va_start(args, fmt); @ printk.c:2503
+21: (7b) *(u64 *)(r10 -72) = r1       ; frame1: R1=fp-56 R10=fp0 fp-72=fp-56
+22: (18) r1 = 0x3000000008            ; frame1: R1=0x3000000008
+24: (7b) *(u64 *)(r10 -80) = r1       ; frame1: R1=0x3000000008 R10=fp0 fp-80=0x3000000008
+25: (bf) r5 = r10                     ; frame1: R5=fp0 R10=fp0
+;  @ printk.c:0
+26: (07) r5 += -80                    ; frame1: R5=fp-80
+; return vprintk_emit(0, LOGLEVEL_DEFAULT, NULL, fmt, args); @ printk.c:2494
+27: (b4) w1 = 0                       ; frame1: R1=0
+28: (b4) w2 = -1                      ; frame1: R2=0xffffffff
+29: (b7) r3 = 0                       ; frame1: R3=0
+30: (18) r4 = 0xffffffff8173ac10      ; frame1: R4=ptr___btf_global_storage_4115()
+32: (85) call vprintk_emit#109908
+Possibly NULL pointer passed to trusted arg2
+verification time 12949 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+__clocksource_watchdog_kthread,native_storage,&watchdog_lock,Static lock has pointer identity but lacks trust at _raw_spin_lock_irqsave.,2,2: (85) call _raw_spin_lock_irqsave#39948,"; spin_lock_irqsave(&watchdog_lock, flags); @ clocksource.c:783",/workspaces/repository/kernel/kernel/time/clocksource.c:777,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_6590/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_6590/program.o,R1 must be referenced or trusted,0: R10=fp0 R11=fp0 R14=fp-16,"Validating __clocksource_watchdog_kthread() func#0...
+0: R10=fp0 R11=fp0 R14=fp-16
+; spin_lock_irqsave(&watchdog_lock, flags); @ clocksource.c:783
+0: (18) r1 = 0xffffffff81ded0cc       ; R1=ptr_spinlock()
+2: (85) call _raw_spin_lock_irqsave#39948
+R1 must be referenced or trusted
+verification time 10362 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+add_inbuf,native_storage,&phys_base,Original external .ksyms object is resolved as a scalar address before direct-map address conversion reads it.,4,4: (79) r2 = *(u64 *)(r1 +0),; x = y + ((x > y) ? phys_base : (__START_KERNEL_map - PAGE_OFFSET)); @ page_64.h:28,/workspaces/repository/kernel/drivers/char/virtio_console.c:483,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_19709/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_19709/program.o,R1 invalid mem access 'scalar',0: R1=trusted_ptr_or_null_virtqueue(id=1) R2=mem(sz=72) R10=fp0 R11=fp-80 R14=fp-96,"Validating add_inbuf() func#0...
+0: R1=trusted_ptr_or_null_virtqueue(id=1) R2=mem(sz=72) R10=fp0 R11=fp-80 R14=fp-96
+; static int add_inbuf(struct virtqueue *vq, struct port_buffer *buf) @ virtio_console.c:483
+0: (bf) r0 = r2                       ; R0=mem(sz=72) R2=mem(sz=72)
+1: (bf) r6 = r1                       ; R1=trusted_ptr_or_null_virtqueue(id=1) R6=trusted_ptr_or_null_virtqueue(id=1)
+; x = y + ((x > y) ? phys_base : (__START_KERNEL_map - PAGE_OFFSET)); @ page_64.h:28
+2: (18) r1 = 0xffffffff81c10010       ; R1=0xffffffff81c10010
+4: (79) r2 = *(u64 *)(r1 +0)
+R1 invalid mem access 'scalar'
+verification time 5956 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+acpi_evaluate_reference,parameter_contract,acpi_handle handle argument,Nullable opaque handle forwarded to acpi_evaluate_object; it may be NULL with a qualified pathname.,7,7: (85) call acpi_evaluate_object#81377,"; status = acpi_evaluate_object(handle, pathname, arguments, &buffer); @ utils.c:357",/workspaces/repository/kernel/drivers/acpi/utils.c:342,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_17592/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_17592/program.o,Possibly NULL pointer passed to trusted arg0,"0: R1=mem_or_null(id=1,sz=0) R2=mem_or_null(id=2,sz=1) R3=untrusted_ptr_acpi_object_list(id=3) R4=trusted_ptr_or_null_acpi_handle_list(id=4) R10=fp0 R11=fp-16 R14=fp-32","Validating acpi_evaluate_reference() func#0...
+0: R1=mem_or_null(id=1,sz=0) R2=mem_or_null(id=2,sz=1) R3=untrusted_ptr_acpi_object_list(id=3) R4=trusted_ptr_or_null_acpi_handle_list(id=4) R10=fp0 R11=fp-16 R14=fp-32
+; bool acpi_evaluate_reference(acpi_handle handle, acpi_string pathname, @ utils.c:342
+0: (bf) r6 = r4                       ; R4=trusted_ptr_or_null_acpi_handle_list(id=4) R6=trusted_ptr_or_null_acpi_handle_list(id=4)
+1: (b4) w7 = 0                        ; R7=0
+; struct acpi_buffer buffer = { ACPI_ALLOCATE_BUFFER, NULL }; @ utils.c:346
+2: (7a) *(u64 *)(r10 -8) = 0          ; R10=fp0 fp-8=0
+3: (7a) *(u64 *)(r10 -16) = -1        ; R10=fp0 fp-16=-1
+; if (!list) @ utils.c:352
+4: (15) if r6 == 0x0 goto pc+47       ; R6=trusted_ptr_acpi_handle_list()
+5: (bf) r4 = r10                      ; R4=fp0 R10=fp0
+; status = acpi_evaluate_object(handle, pathname, arguments, &buffer); @ utils.c:357
+6: (07) r4 += -16                     ; R4=fp-16
+7: (85) call acpi_evaluate_object#81377
+Possibly NULL pointer passed to trusted arg0
+verification time 12741 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+rcu_tasks_bootup_oddness,null_sentinel,literal NULL dev_info argument to vprintk_emit,Intentional printk wrapper NULL sentinel.,21,21: (85) call vprintk_emit#109908,"; return vprintk_emit(0, LOGLEVEL_DEFAULT, NULL, fmt, args); @ printk.c:2494",/workspaces/repository/kernel/kernel/rcu/tasks.h:693,/workspaces/verify-inputs/e10-current/g-compiled/0_5701/source.bc,/workspaces/verify-inputs/e10-current/g-compiled/0_5701/program.o,Possibly NULL pointer passed to trusted arg2,0: R10=fp0 R11=fp-80 R14=fp-96,"6: (07) r1 += -48                     ; R1=fp-48
+; va_start(args, fmt); @ printk.c:2503
+7: (7b) *(u64 *)(r10 -64) = r1        ; R1=fp-48 R10=fp0 fp-64=fp-48
+8: (bf) r1 = r10                      ; R1=fp0 R10=fp0
+;  @ printk.c:0
+9: (07) r1 += -56                     ; R1=fp-56
+; va_start(args, fmt); @ printk.c:2503
+10: (7b) *(u64 *)(r10 -72) = r1       ; R1=fp-56 R10=fp0 fp-72=fp-56
+11: (18) r1 = 0x3000000008            ; R1=0x3000000008
+13: (7b) *(u64 *)(r10 -80) = r1       ; R1=0x3000000008 R10=fp0 fp-80=0x3000000008
+14: (bf) r5 = r10                     ; R5=fp0 R10=fp0
+;  @ printk.c:0
+15: (07) r5 += -80                    ; R5=fp-80
+; return vprintk_emit(0, LOGLEVEL_DEFAULT, NULL, fmt, args); @ printk.c:2494
+16: (b4) w1 = 0                       ; R1=0
+17: (b4) w2 = -1                      ; R2=0xffffffff
+18: (b7) r3 = 0                       ; R3=0
+19: (18) r4 = 0xffffffff8172a015      ; R4=ptr___btf_global_storage_5099()
+21: (85) call vprintk_emit#109908
+Possibly NULL pointer passed to trusted arg2
+verification time 19080 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+remove_proc_subtree,native_storage,&proc_subdir_lock,Static rwlock is not trusted at _raw_write_lock.,5,5: (85) call _raw_write_lock#39956,; write_lock(&proc_subdir_lock); @ generic.c:756,/workspaces/repository/kernel/fs/proc/generic.c:750,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_14933/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_14933/program.o,R1 must be referenced or trusted,"0: R1=mem_or_null(id=1,sz=1) R2=untrusted_ptr_proc_dir_entry(id=2) R10=fp0 R11=fp-16 R14=fp-32","Validating remove_proc_subtree() func#0...
+0: R1=mem_or_null(id=1,sz=1) R2=untrusted_ptr_proc_dir_entry(id=2) R10=fp0 R11=fp-16 R14=fp-32
+; int remove_proc_subtree(const char *name, struct proc_dir_entry *parent) @ generic.c:750
+0: (bf) r6 = r1                       ; R1=mem_or_null(id=1,sz=1) R6=mem_or_null(id=1,sz=1)
+1: (7b) *(u64 *)(r10 -8) = r2         ; R2=untrusted_ptr_proc_dir_entry(id=2) R10=fp0 fp-8=untrusted_ptr_proc_dir_entry(id=2)
+; const char *fn = name; @ generic.c:753
+2: (7b) *(u64 *)(r10 -16) = r6        ; R6=mem_or_null(id=1,sz=1) R10=fp0 fp-16=mem_or_null(id=1,sz=1)
+; write_lock(&proc_subdir_lock); @ generic.c:756
+3: (18) r1 = 0xffffffff81dfbc20       ; R1=ptr_rwlock()
+5: (85) call _raw_write_lock#39956
+R1 must be referenced or trusted
+verification time 27751 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+acpi_setup_gpe_for_wake,native_storage,acpi_gbl_root_node,Recognized ACPI root sentinel selects this original global pointer; loaded root node remains nullable.,9,9: (71) r1 = *(u8 *)(r7 +9),; if (device_node->type != ACPI_TYPE_DEVICE) { @ evxfgpe.c:417,/workspaces/repository/kernel/drivers/acpi/acpica/evxfgpe.c:384,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_18188/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_18188/program.o,R7 invalid mem access 'ptr_or_null_',"0: R1=mem_or_null(id=1,sz=0) R2=mem_or_null(id=2,sz=0) R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp-8 R14=fp-24","Validating acpi_setup_gpe_for_wake() func#0...
+0: R1=mem_or_null(id=1,sz=0) R2=mem_or_null(id=2,sz=0) R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp-8 R14=fp-24
+; acpi_setup_gpe_for_wake(acpi_handle wake_device, @ evxfgpe.c:384
+0: (bc) w8 = w3                       ; R3=scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+1: (bf) r6 = r2                       ; R2=mem_or_null(id=2,sz=0) R6=mem_or_null(id=2,sz=0)
+2: (bf) r7 = r1                       ; R1=mem_or_null(id=1,sz=0) R7=mem_or_null(id=1,sz=0)
+3: (b4) w9 = 4097                     ; R9=4097
+; if (!wake_device) { @ evxfgpe.c:398
+4: (15) if r7 == 0x0 goto pc+77       ; R7=mem(sz=0)
+5: (55) if r7 != 0xffffffff goto pc+3         ; R7=mem(sz=0)
+; device_node = acpi_gbl_root_node; @ evxfgpe.c:409
+6: (18) r1 = 0xffffffff81dfe0a8       ; R1=ptr___btf_global_storage_15161()
+8: (79) r7 = *(u64 *)(r1 +0)          ; R7=ptr_or_null_acpi_namespace_node(id=4)
+; if (device_node->type != ACPI_TYPE_DEVICE) { @ evxfgpe.c:417
+9: (71) r1 = *(u8 *)(r7 +9)
+R7 invalid mem access 'ptr_or_null_'
+verification time 16008 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+trace_event_enable_tgid_record,container_list,ftrace_trace_arrays list entry,Sentinel-checked list_head is used as enclosing trace_array at offset352 without an enclosing-object capability.,11,11: (79) r9 = *(u64 *)(r7 +352),"; do_for_each_event_file(tr, file) { @ trace_events.c:769",/workspaces/repository/kernel/kernel/trace/trace_events.c:762,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_7623/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_7623/program.o,R7 invalid mem access 'ptr_or_null_',"0: R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R10=fp0 R11=fp0 R14=fp-16","Validating trace_event_enable_tgid_record() func#0...
+0: R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R10=fp0 R11=fp0 R14=fp-16
+; void trace_event_enable_tgid_record(bool enable) @ trace_events.c:762
+0: (bc) w6 = w1                       ; R1=scalar(id=1,smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1)) R6=scalar(id=1,smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+; do_for_each_event_file(tr, file) { @ trace_events.c:769
+1: (18) r1 = 0xffffffff81ca6f38       ; R1=ptr_list_head()
+3: (79) r7 = *(u64 *)(r1 +0)          ; R1=ptr_list_head() R7=ptr_or_null_list_head(id=2)
+4: (1d) if r7 == r1 goto pc+26        ; R1=ptr_list_head() R7=ptr_or_null_list_head(id=2)
+5: (54) w6 &= 1                       ; R6=scalar(smin=smin32=0,smax=umax=smax32=umax32=1,var_off=(0x0; 0x1))
+6: (05) goto pc+4
+11: (79) r9 = *(u64 *)(r7 +352)
+R7 invalid mem access 'ptr_or_null_'
+verification time 3469 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+__d_unalias,typed_field,dentry->d_sb,Byte-buffer dentry field is scalar before s_vfs_rename_mutex interior pointer is forwarded.,9,9: (85) call mutex_trylock#97246,; if (!mutex_trylock(&dentry->d_sb->s_vfs_rename_mutex)) @ dcache.c:3118,/workspaces/repository/kernel/fs/dcache.c:3107,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_13575/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_13575/program.o,R1 type=scalar expected=fp,0: R1=mem(sz=192) R2=mem(sz=192) R10=fp0 R11=fp-8 R14=fp-24,"Validating __d_unalias() func#0...
+0: R1=mem(sz=192) R2=mem(sz=192) R10=fp0 R11=fp-8 R14=fp-24
+; static int __d_unalias(struct dentry *dentry, struct dentry *alias) @ dcache.c:3107
+0: (bf) r7 = r2                       ; R2=mem(sz=192) R7=mem(sz=192)
+1: (bf) r9 = r1                       ; R1=mem(sz=192) R9=mem(sz=192)
+2: (b7) r6 = 0                        ; R6=0
+; if (alias->d_parent == dentry->d_parent) @ dcache.c:3114
+3: (79) r1 = *(u64 *)(r9 +24)         ; R1=scalar() R9=mem(sz=192)
+4: (79) r2 = *(u64 *)(r7 +24)         ; R2=scalar() R7=mem(sz=192)
+5: (b7) r8 = 0                        ; R8=0
+6: (1d) if r2 == r1 goto pc+17        ; R1=scalar() R2=scalar()
+; if (!mutex_trylock(&dentry->d_sb->s_vfs_rename_mutex)) @ dcache.c:3118
+7: (79) r1 = *(u64 *)(r9 +104)        ; R1=scalar() R9=mem(sz=192)
+8: (07) r1 += 976                     ; R1=scalar()
+9: (85) call mutex_trylock#97246
+R1 type=scalar expected=fp
+verification time 13433 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+vp_bus_name,typed_field,vp_dev->pci_dev,Typed field is nullable before pci_name reads embedded device init_name.,1,1: (79) r0 = *(u64 *)(r1 +248),; if (dev->init_name) @ device.h:870,/workspaces/repository/kernel/drivers/virtio/virtio_pci_common.c:547,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_19084/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_19084/program.o,R1 invalid mem access 'untrusted_ptr_or_null_',0: R1=trusted_ptr_virtio_pci_device(id=1) R10=fp0 R11=fp0 R14=fp-16,"Validating vp_bus_name() func#0...
+0: R1=trusted_ptr_virtio_pci_device(id=1) R10=fp0 R11=fp0 R14=fp-16
+; return pci_name(vp_dev->pci_dev); @ virtio_pci_common.c:551
+0: (79) r1 = *(u64 *)(r1 +576)        ; R1=untrusted_ptr_or_null_pci_dev(id=2)
+; if (dev->init_name) @ device.h:870
+1: (79) r0 = *(u64 *)(r1 +248)
+R1 invalid mem access 'untrusted_ptr_or_null_'
+verification time 465 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+rcu_accelerate_cbs_unlocked,parameter_contract,struct rcu_data *rdp argument plus cblist offset128,Input pointee trust is missing at rcu_segcblist_accelerate; not a failed perCPU selection operation.,17,17: (85) call rcu_segcblist_accelerate#102290,"; (void)rcu_segcblist_accelerate(&rdp->cblist, c); @ tree.c:1199",/workspaces/repository/kernel/kernel/rcu/tree.c:1189,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_5783/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_5783/program.o,R1 must be referenced or trusted,0: R1=untrusted_ptr_rcu_node(id=1) R2=untrusted_ptr_rcu_data(id=2) R10=fp0 R11=fp-8 R14=fp-24,"6: (b4) w1 = 0                        ; R1=0
+; smp_mb(); /* Above access must not bleed into critical section. */ @ rcu.h:131
+7: (c3) r1 = atomic_xchg((u32 *)(r10 -4), r1)         ; R1=0 R10=fp0 fp-8=mmmm????
+; if (!READ_ONCE(rdp->gpwrap) && ULONG_CMP_GE(rdp->gp_seq_needed, c)) { @ tree.c:1197
+8: (71) r1 = *(u8 *)(r6 +20)
+func#0 relies on verifier option A; name='rcu_accelerate_cbs_unlocked'
+9: R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=untrusted_ptr_rcu_data(id=2)
+9: (56) if w1 != 0x0 goto pc+9        ; R1=0
+;  @ tree.c:0
+10: (07) r2 += 7                      ; R2=scalar()
+11: (57) r2 &= -4                     ; R2=scalar(smax=0x7ffffffffffffffc,umax=0xfffffffffffffffc,smax32=0x7ffffffc,umax32=0xfffffffc,var_off=(0x0; 0xfffffffffffffffc))
+; if (!READ_ONCE(rdp->gpwrap) && ULONG_CMP_GE(rdp->gp_seq_needed, c)) { @ tree.c:1197
+12: (79) r1 = *(u64 *)(r6 +8)         ; R1=scalar() R6=untrusted_ptr_rcu_data(id=2)
+13: (1f) r1 -= r2                     ; R1=scalar() R2=scalar(smax=0x7ffffffffffffffc,umax=0xfffffffffffffffc,smax32=0x7ffffffc,umax32=0xfffffffc,var_off=(0x0; 0xfffffffffffffffc))
+14: (c5) if r1 s< 0x0 goto pc+4       ; R1=scalar(smin=0,umax=0x7fffffffffffffff,var_off=(0x0; 0x7fffffffffffffff))
+; (void)rcu_segcblist_accelerate(&rdp->cblist, c); @ tree.c:1199
+15: (07) r6 += 128                    ; R6=untrusted_ptr_rcu_data(id=2,imm=128)
+16: (bf) r1 = r6                      ; R1=untrusted_ptr_rcu_data(id=2,imm=128) R6=untrusted_ptr_rcu_data(id=2,imm=128)
+17: (85) call rcu_segcblist_accelerate#102290
+R1 must be referenced or trusted
+verification time 13197 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+pci_dev_res_add_to_list,native_storage,kmalloc_caches[type][index],Original global cache pointer is nullable before allocator call.,10,10: (85) call __kmalloc_cache_noprof#36566,; return __kmalloc_cache_noprof( @ slab.h:965,/workspaces/repository/kernel/drivers/pci/setup-bus.c:70,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_17184/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_17184/program.o,Possibly NULL pointer passed to trusted arg0,0: R1=trusted_ptr_or_null_list_head(id=1) R2=untrusted_ptr_pci_dev(id=2) R3=untrusted_ptr_resource(id=3) R4=scalar() R5=scalar() R10=fp0 R11=fp-8 R14=fp-24,"Validating pci_dev_res_add_to_list() func#0...
+0: R1=trusted_ptr_or_null_list_head(id=1) R2=untrusted_ptr_pci_dev(id=2) R3=untrusted_ptr_resource(id=3) R4=scalar() R5=scalar() R10=fp0 R11=fp-8 R14=fp-24
+; int pci_dev_res_add_to_list(struct list_head *head, struct pci_dev *dev, @ setup-bus.c:70
+0: (bf) r8 = r5                       ; R5=scalar(id=4) R8=scalar(id=4)
+1: (7b) *(u64 *)(r10 -8) = r4         ; R4=scalar(id=5) R10=fp0 fp-8=scalar(id=5)
+2: (bf) r9 = r3                       ; R3=untrusted_ptr_resource(id=3) R9=untrusted_ptr_resource(id=3)
+3: (bf) r7 = r2                       ; R2=untrusted_ptr_pci_dev(id=2) R7=untrusted_ptr_pci_dev(id=2)
+4: (bf) r6 = r1                       ; R1=trusted_ptr_or_null_list_head(id=1) R6=trusted_ptr_or_null_list_head(id=1)
+; kmalloc_caches[kmalloc_type(flags, _RET_IP_)][index], @ slab.h:966
+5: (18) r1 = 0xffffffff81793ed0       ; R1=ptr___btf_global_storage_12137()
+7: (79) r1 = *(u64 *)(r1 +8)          ; R1=ptr_or_null_kmem_cache(id=6)
+; return __kmalloc_cache_noprof( @ slab.h:965
+8: (b4) w2 = 3520                     ; R2=3520
+9: (b7) r3 = 72                       ; R3=72
+10: (85) call __kmalloc_cache_noprof#36566
+Possibly NULL pointer passed to trusted arg0
+verification time 5808 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+dma_free_pages,pointer_arithmetic,page_to_virt(page) direct-map calculation,Typed page pointer minus unbounded vmemmap scalar fails before trace_dma_free_pages.,13,13: (1f) r2 -= r0,"; trace_dma_free_pages(dev, page_to_virt(page), dma_handle, size, dir, 0); @ mapping.c:757",/workspaces/repository/kernel/kernel/dma/mapping.c:754,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_6027/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_6027/program.o,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed,"0: R1=untrusted_ptr_device(id=1) R2=scalar() R3=untrusted_ptr_page(id=2) R4=scalar() R5=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp0 R14=fp-16","Validating dma_free_pages() func#0...
+0: R1=untrusted_ptr_device(id=1) R2=scalar() R3=untrusted_ptr_page(id=2) R4=scalar() R5=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp0 R14=fp-16
+; void dma_free_pages(struct device *dev, size_t size, struct page *page, @ mapping.c:754
+0: (bf) r6 = r3                       ; R3=untrusted_ptr_page(id=2) R6=untrusted_ptr_page(id=2)
+1: (bf) r7 = r2                       ; R2=scalar(id=3) R7=scalar(id=3)
+; trace_dma_free_pages(dev, page_to_virt(page), dma_handle, size, dir, 0); @ mapping.c:757
+2: (18) r2 = 0xffffffff81793ec8       ; R2=ptr___btf_global_storage_13()
+4: (79) r3 = *(u64 *)(r2 +0)          ; R2=ptr___btf_global_storage_13() R3=scalar()
+5: (18) r2 = 0xffffffff81793ec0       ; R2=ptr___btf_global_storage_13()
+7: (79) r0 = *(u64 *)(r2 +0)          ; R0=scalar() R2=ptr___btf_global_storage_13()
+; return __READ_ONCE((v)->counter); @ atomic.h:23
+8: (18) r2 = 0xffffffff81cd97e0       ; R2=ptr_tracepoint()
+10: (61) r2 = *(u32 *)(r2 +8)         ; R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+; DEFINE_FREE_EVENT(dma_free_pages); @ dma.h:244
+11: (c6) if w2 s< 0x1 goto pc+7       ; R2=scalar(smin=umin=smin32=umin32=1,smax=umax=umax32=0x7fffffff,var_off=(0x0; 0x7fffffff))
+; trace_dma_free_pages(dev, page_to_virt(page), dma_handle, size, dir, 0); @ mapping.c:757
+12: (bf) r2 = r6                      ; R2=untrusted_ptr_page(id=2) R6=untrusted_ptr_page(id=2)
+13: (1f) r2 -= r0
+mark_precise: frame0: last_idx 13 first_idx 0 subseq_idx -1 
+mark_precise: frame0: regs=r0 stack= before 12: (bf) r2 = r6",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+acpi_device_get_match_data,typed_field,dev->driver,Typed field is untrusted/null before of_match_table read.,1,1: (79) r6 = *(u64 *)(r2 +40),; const struct of_device_id *of_ids = dev->driver->of_match_table; @ bus.c:1019,/workspaces/repository/kernel/drivers/acpi/bus.c:1016,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_17675/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_17675/program.o,R2 invalid mem access 'untrusted_ptr_or_null_',0: R1=untrusted_ptr_device(id=1) R10=fp0 R11=fp-16 R14=fp-32,"Validating acpi_device_get_match_data() func#0...
+0: R1=untrusted_ptr_device(id=1) R10=fp0 R11=fp-16 R14=fp-32
+; const struct acpi_device_id *acpi_ids = dev->driver->acpi_match_table; @ bus.c:1018
+0: (79) r2 = *(u64 *)(r1 +104)
+func#0 relies on verifier option A; name='acpi_device_get_match_data'
+1: R1=untrusted_ptr_device(id=1) R2=untrusted_ptr_or_null_device_driver(id=2)
+; const struct of_device_id *of_ids = dev->driver->of_match_table; @ bus.c:1019
+1: (79) r6 = *(u64 *)(r2 +40)
+R2 invalid mem access 'untrusted_ptr_or_null_'
+verification time 5819 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+sort,parameter_contract,void *base argument,Nullable data base forwarded to __sort_r; contract must respect zero-length cases.,6,6: (85) call __sort_r#37956,"; return __sort_r(base, num, size, _CMP_WRAPPER, SWAP_WRAPPER, &w, false); @ sort.c:342",/workspaces/repository/kernel/lib/sort.c:333,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_16201/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_16201/program.o,Possibly NULL pointer passed to trusted arg0,"0: R1=mem_or_null(id=1,sz=0) R2=scalar() R3=scalar() R4=trusted_btf_func_or_null(id=2) R5=trusted_btf_func_or_null(id=3) R10=fp0 R11=fp-16 R14=fp-32","Validating sort() func#0...
+0: R1=mem_or_null(id=1,sz=0) R2=scalar() R3=scalar() R4=trusted_btf_func_or_null(id=2) R5=trusted_btf_func_or_null(id=3) R10=fp0 R11=fp-16 R14=fp-32
+; struct wrapper w = { @ sort.c:337
+0: (7b) *(u64 *)(r10 -8) = r5         ; R5=trusted_btf_func_or_null(id=3) R10=fp0 fp-8=trusted_btf_func_or_null(id=3)
+1: (7b) *(u64 *)(r10 -16) = r4        ; R4=trusted_btf_func_or_null(id=2) R10=fp0 fp-16=trusted_btf_func_or_null(id=2)
+2: (bf) r12 = r10                     ; R10=fp0 R12=fp0
+;  @ sort.c:0
+3: (07) r12 += -16                    ; R12=fp-16
+; return __sort_r(base, num, size, _CMP_WRAPPER, SWAP_WRAPPER, &w, false); @ sort.c:342
+4: (b7) r4 = 0                        ; R4=0
+5: (b7) r5 = 3                        ; R5=3
+6: (85) call __sort_r#37956
+Possibly NULL pointer passed to trusted arg0
+verification time 8327 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+bpf_prog_array_delete_safe,parameter_contract,struct bpf_prog_array *array argument,Nullable entry pointer is read at first item before deletion walk.,0,0: (79) r3 = *(u64 *)(r1 +16),; * if (cnt > 0) @ core.c:2909,/workspaces/repository/kernel/kernel/bpf/core.c:2904,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_8259/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_8259/program.o,R1 invalid mem access 'trusted_ptr_or_null_',0: R1=trusted_ptr_or_null_bpf_prog_array(id=1) R2=untrusted_ptr_bpf_prog(id=2) R10=fp0 R11=fp0 R14=fp-16,"Validating bpf_prog_array_delete_safe() func#0...
+0: R1=trusted_ptr_or_null_bpf_prog_array(id=1) R2=untrusted_ptr_bpf_prog(id=2) R10=fp0 R11=fp0 R14=fp-16
+; * if (cnt > 0) @ core.c:2909
+0: (79) r3 = *(u64 *)(r1 +16)
+R1 invalid mem access 'trusted_ptr_or_null_'
+verification time 292 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+fred_sysvec_error_interrupt,percpu_current,current->flags,current_task assembly output is scalar before is_idle_task access.,21,21: (61) r2 = *(u32 *)(r2 +44),; * Return: 1 if @p is an idle task. 0 otherwise. @ sched.h:1954,/workspaces/repository/kernel/arch/x86/kernel/apic/apic.c:2168,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_2018/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_2018/program.o,R2 invalid mem access 'scalar',0: R1=mem(sz=168) R10=fp0 R11=fp0 R14=fp-16,"11: (16) if w2 == 0x0 goto pc+16      ; R2=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+; raw_cpu_add_4(__preempt_count, val); @ preempt.h:80
+12: (18) r2 = 0xffffffff81d91000      ; R2=percpu_ptr___percpu_layout()
+14: (18) r1 = 0xffffffff81d91000      ; R1=percpu_ptr___percpu_layout()
+16: (07) r1 += 81964                  ; R1=percpu_ptr___percpu_layout(imm=0x1402c)
+17: (85) call unknown#456
+E10 diagnostic assembly assumption: constraint outputs only; machine effects are not proved
+18: R1=percpu_ptr___percpu_layout(imm=0x1402c)
+; if (tick_nohz_full_cpu(smp_processor_id()) || @ softirq.c:677
+18: (07) r2 += 81960                  ; R2=percpu_ptr___percpu_layout(imm=0x14028)
+19: (85) call unknown#912
+E10 diagnostic assembly assumption: constraint outputs only; machine effects are not proved
+20: R2=percpu_ptr___percpu_layout(imm=0x14028) R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+; return this_cpu_read_stable(current_task); @ current.h:25
+20: (85) call unknown#1368
+E10 diagnostic assembly assumption: constraint outputs only; machine effects are not proved
+21: R2=scalar()
+; * Return: 1 if @p is an idle task. 0 otherwise. @ sched.h:1954
+21: (61) r2 = *(u32 *)(r2 +44)
+R2 invalid mem access 'scalar'
+verification time 4231 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+rcutree_online_cpu,percpu_current,"per_cpu_ptr(&rcu_data, cpu)",Helper returns nullable perCPU layout pointer before mynode displacement.,6,6: (07) r1 += 151520,; rnp = rdp->mynode; @ tree.c:4309,/workspaces/repository/kernel/kernel/rcu/tree.c:4302,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_5867/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_5867/program.o,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first","0: R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp0 R14=fp-16","Validating rcutree_online_cpu() func#0...
+0: R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp0 R14=fp-16
+; int rcutree_online_cpu(unsigned int cpu) @ tree.c:4302
+0: (bc) w2 = w1                       ; R1=scalar(id=1,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=scalar(id=1,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+; rdp = per_cpu_ptr(&rcu_data, cpu); @ tree.c:4308
+1: (18) r1 = 0xffffffff81d91000       ; R1=percpu_ptr___percpu_layout()
+3: (85) call bpf_per_cpu_ptr#153      ; R0=ptr_or_null___percpu_layout(id=2)
+4: (bf) r6 = r0                       ; R0=ptr_or_null___percpu_layout(id=2) R6=ptr_or_null___percpu_layout(id=2)
+; rnp = rdp->mynode; @ tree.c:4309
+5: (bf) r1 = r6                       ; R1=ptr_or_null___percpu_layout(id=2) R6=ptr_or_null___percpu_layout(id=2)
+6: (07) r1 += 151520
+R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first
+verification time 4247 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+shmem_mkdir,parameter_contract,struct mnt_idmap *idmap argument,Untrusted input forwarded to shmem_mknod.,4,4: (85) call shmem_mknod#104571,"; error = shmem_mknod(idmap, dir, dentry, mode | S_IFDIR, 0); @ shmem.c:3922",/workspaces/repository/kernel/mm/shmem.c:3917,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_11634/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_11634/program.o,R1 must be referenced or trusted,"0: R1=untrusted_ptr_mnt_idmap(id=1) R2=trusted_ptr_or_null_inode(id=2) R3=untrusted_ptr_dentry(id=3) R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R10=fp0 R11=fp0 R14=fp-16","Validating shmem_mkdir() func#0...
+0: R1=untrusted_ptr_mnt_idmap(id=1) R2=trusted_ptr_or_null_inode(id=2) R3=untrusted_ptr_dentry(id=3) R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=0xffff,var_off=(0x0; 0xffff)) R10=fp0 R11=fp0 R14=fp-16
+; static struct dentry *shmem_mkdir(struct mnt_idmap *idmap, struct inode *dir, @ shmem.c:3917
+0: (bf) r6 = r2                       ; R2=trusted_ptr_or_null_inode(id=2) R6=trusted_ptr_or_null_inode(id=2)
+; error = shmem_mknod(idmap, dir, dentry, mode | S_IFDIR, 0); @ shmem.c:3922
+1: (44) w4 |= 16384                   ; R4=scalar(smin=umin=smin32=umin32=16384,smax=umax=smax32=umax32=0xffff,var_off=(0x4000; 0xbfff))
+2: (54) w4 &= 65535                   ; R4=scalar(smin=umin=smin32=umin32=16384,smax=umax=smax32=umax32=0xffff,var_off=(0x4000; 0xbfff))
+3: (b4) w5 = 0                        ; R5=0
+4: (85) call shmem_mknod#104571
+R1 must be referenced or trusted
+verification time 6756 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+queue_map_peek_elem,parameter_contract,struct bpf_map *map argument,Untrusted input forwarded to __queue_map_get.,1,1: (85) call __queue_map_get#37378,"; return __queue_map_get(map, value, false); @ queue_stack_maps.c:160",/workspaces/repository/kernel/kernel/bpf/queue_stack_maps.c:158,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_9326/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_9326/program.o,R1 must be referenced or trusted,"0: R1=untrusted_ptr_bpf_map(id=1) R2=mem_or_null(id=2,sz=0) R10=fp0 R11=fp0 R14=fp-16","Validating queue_map_peek_elem() func#0...
+0: R1=untrusted_ptr_bpf_map(id=1) R2=mem_or_null(id=2,sz=0) R10=fp0 R11=fp0 R14=fp-16
+; return __queue_map_get(map, value, false); @ queue_stack_maps.c:160
+0: (b4) w3 = 0                        ; R3=0
+1: (85) call __queue_map_get#37378
+R1 must be referenced or trusted
+verification time 5920 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+futex_wait_multiple_setup,parameter_contract,struct futex_vector *vs argument,Nullable input incremented to waiter member; private_hash result has not caused the first rejection.,10,10: (07) r1 += 24,; guard(private_hash)(); @ waitwake.c:412,/workspaces/repository/kernel/kernel/futex/waitwake.c:402,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_6801/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_6801/program.o,"R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first","0: R1=trusted_ptr_or_null_futex_vector(id=1) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=mem(sz=4) R10=fp0 R11=fp-112 R14=fp-128","Validating futex_wait_multiple_setup() func#0...
+0: R1=trusted_ptr_or_null_futex_vector(id=1) R2=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R3=mem(sz=4) R10=fp0 R11=fp-112 R14=fp-128
+; int futex_wait_multiple_setup(struct futex_vector *vs, int count, int *woken) @ waitwake.c:402
+0: (7b) *(u64 *)(r10 -80) = r3        ; R3=mem(sz=4) R10=fp0 fp-80=mem(sz=4)
+1: (bc) w6 = w2                       ; R2=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R6=scalar(id=2,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+2: (bf) r7 = r1                       ; R1=trusted_ptr_or_null_futex_vector(id=1) R7=trusted_ptr_or_null_futex_vector(id=1)
+; DEFINE_CLASS(private_hash, struct futex_private_hash *, @ futex.h:244
+3: (85) call futex_private_hash#92676
+func#0 relies on verifier option C; name='futex_wait_multiple_setup'
+func#0 relies on verifier option D; name='futex_wait_multiple_setup'
+4: R0=untrusted_ptr_or_null_futex_private_hash(id=3)
+4: (7b) *(u64 *)(r10 -96) = r0        ; R0=untrusted_ptr_or_null_futex_private_hash(id=3) R10=fp0 fp-96=untrusted_ptr_or_null_futex_private_hash(id=3)
+5: (b4) w1 = 1                        ; R1=1
+6: (63) *(u32 *)(r10 -108) = r1       ; R1=1 R10=fp0 fp-112=mmmm????
+7: (b4) w1 = 0                        ; R1=0
+; guard(private_hash)(); @ waitwake.c:412
+8: (7b) *(u64 *)(r10 -40) = r1        ; R1=0 R10=fp0 fp-40=0
+9: (bf) r1 = r7                       ; R1=trusted_ptr_or_null_futex_vector(id=1) R7=trusted_ptr_or_null_futex_vector(id=1)
+10: (07) r1 += 24
+R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first
+verification time 32134 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+collect_garbage_slots,container_list,c->pages list node converted to kprobe_insn_page *,Byte-buffer owner loses list pointer type; sentinel comparison exists before dereferencing next.,8,8: (79) r9 = *(u64 *)(r7 +0),"; list_for_each_entry_safe(kip, next, &c->pages, list) { @ kprobes.c:303",/workspaces/repository/kernel/kernel/kprobes.c:296,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_6961/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_6961/program.o,R7 invalid mem access 'scalar',0: R1=mem(sz=80) R10=fp0 R11=fp-8 R14=fp-24,"Validating collect_garbage_slots() func#0...
+0: R1=mem(sz=80) R10=fp0 R11=fp-8 R14=fp-24
+; static int collect_garbage_slots(struct kprobe_insn_cache *c) @ kprobes.c:296
+0: (bf) r6 = r1                       ; R1=mem(sz=80) R6=mem(sz=80)
+; synchronize_rcu(); @ kprobes.c:301
+1: (85) call synchronize_rcu#105595
+func#0 relies on verifier option C; name='collect_garbage_slots'
+func#0 relies on verifier option D; name='collect_garbage_slots'
+2:
+; list_for_each_entry_safe(kip, next, &c->pages, list) { @ kprobes.c:303
+2: (bf) r1 = r6                       ; R1=mem(sz=80) R6=mem(sz=80)
+3: (07) r1 += 48                      ; R1=mem(sz=80,imm=48)
+4: (79) r9 = *(u64 *)(r6 +48)         ; R6=mem(sz=80) R9=scalar()
+5: (7b) *(u64 *)(r10 -8) = r1         ; R1=mem(sz=80,imm=48) R10=fp0 fp-8=mem(sz=80,imm=48)
+6: (1d) if r9 == r1 goto pc+25        ; R1=mem(sz=80,imm=48) R9=scalar()
+SCC enter (1)
+7: (bf) r7 = r9                       ; R7=scalar(id=1) R9=scalar(id=1)
+8: (79) r9 = *(u64 *)(r7 +0)
+R7 invalid mem access 'scalar'
+verification time 12986 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+bpf_user_ringbuf_drain,boundary_representation,BPF_CALL_5 map argument carried as u64,Physical helper entry uses integer ABI; source casts map and takes bpf_ringbuf_map container rb field.,4,4: (79) r6 = *(u64 *)(r1 +320),"; rb = container_of(map, struct bpf_ringbuf_map, map)->rb; @ ringbuf.c:829",/workspaces/repository/kernel/kernel/bpf/ringbuf.c:817,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_9342/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_9342/program.o,R1 invalid mem access 'scalar',0: R1=scalar() R2=scalar() R3=scalar() R4=scalar() R5=scalar() R10=fp0 R11=fp-56 R14=fp-72,"Validating bpf_user_ringbuf_drain() func#0...
+0: R1=scalar() R2=scalar() R3=scalar() R4=scalar() R5=scalar() R10=fp0 R11=fp-56 R14=fp-72
+; BPF_CALL_4(bpf_user_ringbuf_drain, struct bpf_map *, map, @ ringbuf.c:817
+0: (7b) *(u64 *)(r10 -40) = r3        ; R3=scalar(id=1) R10=fp0 fp-40=scalar(id=1)
+1: (7b) *(u64 *)(r10 -48) = r2        ; R2=scalar(id=2) R10=fp0 fp-48=scalar(id=2)
+2: (b7) r7 = -22                      ; R7=-22
+; if (unlikely(flags & ~wakeup_flags)) @ ringbuf.c:826
+3: (25) if r4 > 0x3 goto pc+96        ; R4=scalar(smin=smin32=0,smax=umax=smax32=umax32=3,var_off=(0x0; 0x3))
+; rb = container_of(map, struct bpf_ringbuf_map, map)->rb; @ ringbuf.c:829
+4: (79) r6 = *(u64 *)(r1 +320)
+R1 invalid mem access 'scalar'
+verification time 2536 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+virtqueue_dma_dev,typed_field,vq->vdev,Typed field is untrusted/null before virtio_device->map read.,4,4: (79) r2 = *(u64 *)(r2 +520),; if (vq->use_map_api && !_vq->vdev->map) @ virtio_ring.c:2994,/workspaces/repository/kernel/drivers/virtio/virtio_ring.c:2990,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_18992/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_18992/program.o,R2 invalid mem access 'untrusted_ptr_or_null_',0: R1=trusted_ptr_vring_virtqueue(id=1) R10=fp0 R11=fp0 R14=fp-16,"Validating virtqueue_dma_dev() func#0...
+0: R1=trusted_ptr_vring_virtqueue(id=1) R10=fp0 R11=fp0 R14=fp-16
+; struct device *virtqueue_dma_dev(struct virtqueue *_vq) @ virtio_ring.c:2990
+0: (b7) r0 = 0                        ; R0=0
+; if (vq->use_map_api && !_vq->vdev->map) @ virtio_ring.c:2994
+1: (71) r2 = *(u8 *)(r1 +64)          ; R1=trusted_ptr_vring_virtqueue(id=1) R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+2: (16) if w2 == 0x0 goto pc+4        ; R2=scalar(smin=umin=smin32=umin32=1,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+3: (79) r2 = *(u64 *)(r1 +32)         ; R1=trusted_ptr_vring_virtqueue(id=1) R2=untrusted_ptr_or_null_virtio_device(id=2)
+4: (79) r2 = *(u64 *)(r2 +520)
+R2 invalid mem access 'untrusted_ptr_or_null_'
+verification time 1004 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+tp_rcu_cond_sync,typed_field,tracepoint_srcu.srcu_sup,Typed field from global srcu_struct remains nullable before srcu_gp_seq read.,45,45: (79) r2 = *(u64 *)(r2 +88),; unsigned long cur_s = READ_ONCE(*sp); @ rcu.h:175,/workspaces/repository/kernel/kernel/tracepoint.c:57,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_6980/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_6980/program.o,R2 invalid mem access 'ptr_or_null_',"0: R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp-8 R14=fp-24","mark_precise: frame0: regs=r6 stack= before 6: (07) r1 += 40
+mark_precise: frame0: regs=r6 stack= before 5: (07) r7 += 16
+mark_precise: frame0: regs=r6 stack= before 3: (18) r7 = 0xffffffff81ded630
+mark_precise: frame0: regs=r6 stack= before 1: (18) r1 = 0xffffffff81ded630
+mark_precise: frame0: regs=r6 stack= before 0: (bc) w6 = w1
+mark_precise: frame0: falling back to forcing all scalars precise
+force_precise: frame0: forcing r6 to be precise
+force_precise: frame0: forcing r2 to be precise
+force_precise: frame0: forcing r6 to be precise
+40: R7=ptr___btf_global_storage_8734(smin=umin=16,smax=umax=0x17fffffff8,smax32=0x7ffffff8,umax32=0xfffffff8,var_off=(0x0; 0x1ffffffff8)) R8=scalar(smin=0,smax=umax=0x17ffffffe8,smax32=0x7ffffff8,umax32=0xfffffff8,var_off=(0x0; 0x1ffffffff8))
+; if (!poll_state_synchronize_srcu(&tracepoint_srcu, snapshot->srcu_gp)) @ tracepoint.c:64
+40: (79) r1 = *(u64 *)(r1 +0)         ; R1=scalar()
+; if (cookie != SRCU_GET_STATE_COMPLETED && @ srcutree.c:1645
+41: (15) if r1 == 0x1 goto pc+6       ; R1=scalar()
+; !rcu_seq_done_exact(&ssp->srcu_sup->srcu_gp_seq, cookie)) @ srcutree.c:1646
+42: (18) r2 = 0xffffffff81cd2128      ; R2=ptr_srcu_struct()
+44: (79) r2 = *(u64 *)(r2 +24)        ; R2=ptr_or_null_srcu_usage(id=3)
+; unsigned long cur_s = READ_ONCE(*sp); @ rcu.h:175
+45: (79) r2 = *(u64 *)(r2 +88)
+R2 invalid mem access 'ptr_or_null_'
+verification time 3648 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+vfs_open_tree,percpu_current,current->cred,current_task assembly output is scalar before current_cred for security_capable.,33,33: (79) r1 = *(u64 *)(r1 +1432),"; capable = security_capable(current_cred(), ns, cap, opts); @ capability.c:342",/workspaces/repository/kernel/fs/namespace.c:3189,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_13920/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_13920/program.o,R1 invalid mem access 'scalar',"0: R1=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R2=scalar() R3=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp-40 R14=fp-56","21: (16) if w1 == 0x0 goto pc+1       ; R1=2048
+22: (b4) w7 = 1                       ; R7=1
+; if (flags & AT_SYMLINK_NOFOLLOW) @ namespace.c:3211
+23: (bc) w1 = w8                      ; R1=scalar(id=5,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=scalar(id=5,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+24: (54) w1 &= 256                    ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=256,var_off=(0x0; 0x100))
+25: (16) if w1 == 0x0 goto pc+1       ; R1=256
+26: (54) w7 &= 4                      ; R7=0
+; if ((flags & OPEN_TREE_NAMESPACE) && @ namespace.c:3219
+27: (bc) w9 = w8                      ; R8=scalar(id=6,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R9=scalar(id=6,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+28: (54) w9 &= 2                      ; R9=scalar(smin=smin32=0,smax=umax=smax32=umax32=2,var_off=(0x0; 0x2))
+29: (16) if w9 == 0x0 goto pc+20      ; R9=2
+30: (63) *(u32 *)(r10 -32) = r7       ; R7=0 R10=fp0 fp-32=????0
+; return this_cpu_read_stable(current_task); @ current.h:25
+31: (85) call unknown#0
+E10 diagnostic assembly assumption: constraint outputs only; machine effects are not proved
+32: R1=scalar()
+32: (7b) *(u64 *)(r10 -40) = r1       ; R1=scalar(id=7) R10=fp0 fp-40=scalar(id=7)
+; capable = security_capable(current_cred(), ns, cap, opts); @ capability.c:342
+33: (79) r1 = *(u64 *)(r1 +1432)
+R1 invalid mem access 'scalar'
+verification time 35232 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+trace_event_raw_event_rcu_stall_warning,parameter_contract,void *__data cast to struct trace_event_file *,Generated callback file pointer is nullable before flags read.,7,7: (79) r1 = *(u64 *)(r8 +72),; unsigned long eflags = file->flags; @ trace_events.h:758,/workspaces/repository/kernel/include/trace/events/rcu.h:444,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_5646/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_5646/program.o,R8 invalid mem access 'trusted_ptr_or_null_',"0: R1=trusted_ptr_or_null_trace_event_file(id=1) R2=mem_or_null(id=2,sz=1) R3=mem_or_null(id=3,sz=1) R10=fp0 R11=fp-48 R14=fp-64","Validating trace_event_raw_event_rcu_stall_warning() func#0...
+0: R1=trusted_ptr_or_null_trace_event_file(id=1) R2=mem_or_null(id=2,sz=1) R3=mem_or_null(id=3,sz=1) R10=fp0 R11=fp-48 R14=fp-64
+; TRACE_EVENT(rcu_stall_warning, @ rcu.h:444
+0: (bf) r7 = r3                       ; R3=mem_or_null(id=3,sz=1) R7=mem_or_null(id=3,sz=1)
+1: (bf) r6 = r2                       ; R2=mem_or_null(id=2,sz=1) R6=mem_or_null(id=2,sz=1)
+2: (bf) r8 = r1                       ; R1=trusted_ptr_or_null_trace_event_file(id=1) R8=trusted_ptr_or_null_trace_event_file(id=1)
+; raw_cpu_add_4(__preempt_count, val); @ preempt.h:80
+3: (18) r1 = 0xffffffff81d91000       ; R1=percpu_ptr___percpu_layout()
+5: (07) r1 += 81964                   ; R1=percpu_ptr___percpu_layout(imm=0x1402c)
+6: (85) call unknown#0
+E10 diagnostic assembly assumption: constraint outputs only; machine effects are not proved
+7:
+; unsigned long eflags = file->flags; @ trace_events.h:758
+7: (79) r1 = *(u64 *)(r8 +72)
+R8 invalid mem access 'trusted_ptr_or_null_'
+verification time 7882 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+pnp_is_active,container_list,dev->resources list entry converted to pnp_resource *,Byte-buffer pnp_dev loses list pointer type before enclosing resource flags read.,5,5: (79) r4 = *(u64 *)(r3 +40),; return res->flags & (IORESOURCE_IO  | IORESOURCE_MEM | @ resource.c:478,/workspaces/repository/kernel/drivers/pnp/support.c:21,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_18843/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_18843/program.o,R3 invalid mem access 'scalar',0: R1=mem(sz=720) R10=fp0 R11=fp0 R14=fp-16,"Validating pnp_is_active() func#0...
+0: R1=mem(sz=720) R10=fp0 R11=fp0 R14=fp-16
+; int pnp_is_active(struct pnp_dev *dev) @ support.c:21
+0: (b4) w0 = 0                        ; R0=0
+; list_for_each_entry(pnp_res, &dev->resources, list) { @ resource.c:489
+1: (79) r2 = *(u64 *)(r1 +616)        ; R1=mem(sz=720) R2=scalar()
+2: (07) r1 += 616                     ; R1=mem(sz=720,imm=616)
+3: (1d) if r2 == r1 goto pc+76        ; R1=mem(sz=720,imm=616) R2=scalar()
+4: (bf) r3 = r2                       ; R2=scalar(id=1) R3=scalar(id=1)
+; return res->flags & (IORESOURCE_IO  | IORESOURCE_MEM | @ resource.c:478
+5: (79) r4 = *(u64 *)(r3 +40)
+R3 invalid mem access 'scalar'
+verification time 694 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+update_cond_flag,container_list,file->triggers list node converted to event_trigger_data *,Sentinel comparison does not grant container extent; failed read uses negative offset -32.,5,5: (79) r4 = *(u64 *)(r3 -32),; if (data->filter || event_command_post_trigger(data->cmd_ops) || @ trace_events_trigger.c:670,/workspaces/repository/kernel/kernel/trace/trace_events_trigger.c:662,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_7737/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_7737/program.o,R3 invalid mem access 'untrusted_ptr_or_null_',0: R1=untrusted_ptr_trace_event_file(id=1) R10=fp0 R11=fp0 R14=fp-16,"Validating update_cond_flag() func#0...
+0: R1=untrusted_ptr_trace_event_file(id=1) R10=fp0 R11=fp0 R14=fp-16
+; list_for_each_entry(data, &file->triggers, list) { @ trace_events_trigger.c:669
+0: (bf) r2 = r1                       ; R1=untrusted_ptr_trace_event_file(id=1) R2=untrusted_ptr_trace_event_file(id=1)
+1: (07) r2 += 56                      ; R2=untrusted_ptr_trace_event_file(id=1,imm=56)
+2: (bf) r3 = r2                       ; R2=untrusted_ptr_trace_event_file(id=1,imm=56) R3=untrusted_ptr_trace_event_file(id=1,imm=56)
+3: (79) r3 = *(u64 *)(r3 +0)
+func#0 relies on verifier option A; name='update_cond_flag'
+4: R3=untrusted_ptr_or_null_list_head(id=2)
+4: (1d) if r3 == r2 goto pc+8         ; R2=untrusted_ptr_trace_event_file(id=1,imm=56) R3=untrusted_ptr_or_null_list_head(id=2)
+; if (data->filter || event_command_post_trigger(data->cmd_ops) || @ trace_events_trigger.c:670
+5: (79) r4 = *(u64 *)(r3 -32)
+R3 invalid mem access 'untrusted_ptr_or_null_'
+verification time 190 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+vp_set_vq_affinity,typed_field,vq->vdev converted to enclosing virtio_pci_device *,First failed base is loaded typed vdev field; enclosing-type conversion is a secondary obligation.,6,6: (61) r3 = *(u32 *)(r2 +832),; if (vp_dev->msix_enabled) { @ virtio_pci_common.c:570,/workspaces/repository/kernel/drivers/virtio/virtio_pci_common.c:559,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_19085/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_19085/program.o,R2 invalid mem access 'untrusted_ptr_or_null_',0: R1=trusted_ptr_virtqueue(id=1) R2=untrusted_ptr_cpumask(id=2) R10=fp0 R11=fp0 R14=fp-16,"Validating vp_set_vq_affinity() func#0...
+0: R1=trusted_ptr_virtqueue(id=1) R2=untrusted_ptr_cpumask(id=2) R10=fp0 R11=fp0 R14=fp-16
+; int vp_set_vq_affinity(struct virtqueue *vq, const struct cpumask *cpu_mask) @ virtio_pci_common.c:559
+0: (bf) r7 = r2                       ; R2=untrusted_ptr_cpumask(id=2) R7=untrusted_ptr_cpumask(id=2)
+1: (b4) w6 = -22                      ; R6=0xffffffea
+; if (!vq->callback) @ virtio_pci_common.c:567
+2: (79) r2 = *(u64 *)(r1 +16)         ; R1=trusted_ptr_virtqueue(id=1) R2=btf_func_or_null(id=3)
+3: (15) if r2 == 0x0 goto pc+27       ; R2=btf_func()
+4: (79) r2 = *(u64 *)(r1 +32)         ; R1=trusted_ptr_virtqueue(id=1) R2=untrusted_ptr_or_null_virtio_device(id=4)
+5: (b4) w6 = 0                        ; R6=0
+; if (vp_dev->msix_enabled) { @ virtio_pci_common.c:570
+6: (61) r3 = *(u32 *)(r2 +832)
+R2 invalid mem access 'untrusted_ptr_or_null_'
+verification time 6389 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+vulnerable_to_rfds,native_storage,cpu_vuln_blacklist table address,Original external .ksyms array is scalar at x86_match_cpu argument.,9,9: (85) call x86_match_cpu#110405,; const struct x86_cpu_id *m = x86_match_cpu(table); @ common.c:1354,/workspaces/repository/kernel/arch/x86/kernel/cpu/common.c:1376,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_1493/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_1493/program.o,R1 type=scalar expected=fp,0: R1=scalar() R10=fp0 R11=fp0 R14=fp-16,"Validating vulnerable_to_rfds() func#0...
+0: R1=scalar() R10=fp0 R11=fp0 R14=fp-16
+; static bool __init vulnerable_to_rfds(u64 x86_arch_cap_msr) @ common.c:1376
+0: (b4) w0 = 0                        ; R0=0
+; if (x86_arch_cap_msr & ARCH_CAP_RFDS_NO) @ common.c:1379
+1: (bf) r2 = r1                       ; R1=scalar(id=1) R2=scalar(id=1)
+2: (57) r2 &= 134217728               ; R2=scalar(smin=smin32=0,smax=umax=smax32=umax32=0x8000000,var_off=(0x0; 0x8000000))
+3: (55) if r2 != 0x0 goto pc+12       ; R2=0
+4: (b4) w0 = 1                        ; R0=1
+; if (x86_arch_cap_msr & ARCH_CAP_RFDS_CLEAR) @ common.c:1387
+5: (57) r1 &= 268435456               ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=0x10000000,var_off=(0x0; 0x10000000))
+6: (55) if r1 != 0x0 goto pc+9        ; R1=0
+; const struct x86_cpu_id *m = x86_match_cpu(table); @ common.c:1354
+7: (18) r1 = 0xffffffff81d7f1d0       ; R1=0xffffffff81d7f1d0
+9: (85) call x86_match_cpu#110405
+R1 type=scalar expected=fp
+verification time 6018 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+first_valid_pfn,native_storage,mem_section[root] pointer,Global pointer-array load is scalar despite nonzero source checks before section_mem_map read.,41,41: (79) r5 = *(u64 *)(r5 +0),; return (section && (section->section_mem_map & SECTION_HAS_MEM_MAP)); @ mmzone.h:2130,/workspaces/repository/kernel/include/linux/mmzone.h:2297,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_2442/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_2442/program.o,R5 invalid mem access 'scalar',0: R1=scalar() R2=scalar() R10=fp0 R11=fp-16 R14=fp-32,"force_precise: frame0: forcing r9 to be precise
+force_precise: frame0: forcing fp-8 to be precise
+31: R5=scalar(smin=smin32=0,smax=umax=smax32=umax32=16376,var_off=(0x0; 0x3ff8)) R7=rdonly_untrusted_mem(sz=0)
+31: (79) r9 = *(u64 *)(r7 +0)
+func#0 relies on verifier option A; name='first_valid_pfn'
+32: R9=scalar()
+32: (15) if r9 == 0x0 goto pc+33      ; R9=scalar(umin=1)
+; return __nr_to_section(pfn_to_section_nr(pfn)); @ mmzone.h:2198
+33: (bf) r6 = r2                      ; R2=scalar(id=7,smin=0,smax=umax=0x3ffffffff,var_off=(0x0; 0x3ffffffff)) R6=scalar(id=7,smin=0,smax=umax=0x3ffffffff,var_off=(0x0; 0x3ffffffff))
+34: (77) r6 >>= 15                    ; R6=scalar(smin=smin32=0,smax=umax=smax32=umax32=0x7ffff,var_off=(0x0; 0x7ffff))
+; return &mem_section[root][nr & SECTION_ROOT_MASK]; @ mmzone.h:2068
+35: (57) r6 &= 255                    ; R6=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+36: (bf) r7 = r6                      ; R6=scalar(id=8,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=scalar(id=8,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+37: (67) r7 <<= 4                     ; R7=scalar(smin=smin32=0,smax=umax=smax32=umax32=4080,var_off=(0x0; 0xff0))
+38: (bf) r5 = r9                      ; R5=scalar(id=9,umin=1) R9=scalar(id=9,umin=1)
+39: (0f) r5 += r7                     ; R5=scalar()
+; return (section && (section->section_mem_map & SECTION_HAS_MEM_MAP)); @ mmzone.h:2130
+40: (15) if r5 == 0x0 goto pc+25      ; R5=scalar(umin=1)
+41: (79) r5 = *(u64 *)(r5 +0)
+R5 invalid mem access 'scalar'
+verification time 1342 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+vfs_clone_file_range,typed_field,file_in->f_inode,Byte-buffer file representation scalarizes f_inode before inode->i_sb read.,7,7: (79) r7 = *(u64 *)(r1 +24),; if (file_inode(file_in)->i_sb != file_inode(file_out)->i_sb) @ remap_range.c:384,/workspaces/repository/kernel/fs/remap_range.c:376,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_14564/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_14564/program.o,R1 invalid mem access 'scalar',"0: R1=mem(sz=168) R2=scalar() R3=mem(sz=168) R4=scalar() R5=scalar() R10=fp0 R11=fp-48 R12=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R14=fp-64","Validating vfs_clone_file_range() func#0...
+0: R1=mem(sz=168) R2=scalar() R3=mem(sz=168) R4=scalar() R5=scalar() R10=fp0 R11=fp-48 R12=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R14=fp-64
+; loff_t vfs_clone_file_range(struct file *file_in, loff_t pos_in, @ remap_range.c:376
+0: (bc) w0 = w12                      ; R0=scalar(id=1,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R12=scalar(id=1,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+1: (7b) *(u64 *)(r10 -24) = r4        ; R4=scalar(id=2) R10=fp0 fp-24=scalar(id=2)
+2: (7b) *(u64 *)(r10 -16) = r2        ; R2=scalar(id=3) R10=fp0 fp-16=scalar(id=3)
+3: (bf) r8 = r1                       ; R1=mem(sz=168) R8=mem(sz=168)
+4: (b7) r9 = -18                      ; R9=-18
+; return f->f_inode; @ fs.h:1360
+5: (62) *(u32 *)(r10 -4) = 0          ; R10=fp0 fp-8=0000????
+6: (79) r1 = *(u64 *)(r8 +32)         ; R1=scalar() R8=mem(sz=168)
+; if (file_inode(file_in)->i_sb != file_inode(file_out)->i_sb) @ remap_range.c:384
+7: (79) r7 = *(u64 *)(r1 +24)
+R1 invalid mem access 'scalar'
+verification time 5855 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+acpi_pci_power_manageable,container_list,ACPI_COMPANION(&dev->dev) through fwnode container,Source checks ERR/NULL and converts fwnode to enclosing ACPI device; scalar pointer still cannot read power flags.,5,5: (79) r2 = *(u64 *)(r1 +8),; return adev && acpi_device_power_manageable(adev); @ pci-acpi.c:988,/workspaces/repository/kernel/drivers/pci/pci-acpi.c:984,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_17442/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_17442/program.o,R1 invalid mem access 'scalar',0: R1=mem(sz=1784) R10=fp0 R11=fp0 R14=fp-16,"Validating acpi_pci_power_manageable() func#0...
+0: R1=mem(sz=1784) R10=fp0 R11=fp0 R14=fp-16
+; bool acpi_pci_power_manageable(struct pci_dev *dev) @ pci-acpi.c:984
+0: (b4) w0 = 0                        ; R0=0
+; struct acpi_device *adev = ACPI_COMPANION(&dev->dev); @ pci-acpi.c:986
+1: (79) r1 = *(u64 *)(r1 +544)        ; R1=scalar()
+; return !IS_ERR_OR_NULL(fwnode) && @ property.c:1773
+2: (15) if r1 == 0x0 goto pc+9        ; R1=scalar(umin=1)
+3: (25) if r1 > 0xfffff000 goto pc+8          ; R1=scalar(umin=1,umax=0xfffffffffffff000)
+; return adev && acpi_device_power_manageable(adev); @ pci-acpi.c:988
+4: (15) if r1 == 0x10 goto pc+7       ; R1=scalar(umin=1,umax=0xfffffffffffff000)
+5: (79) r2 = *(u64 *)(r1 +8)
+R1 invalid mem access 'scalar'
+verification time 198 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+param_set_hexint,parameter_contract,const char *val argument,Nullable input passed to kstrtouint; kp->arg load is not the first rejected argument.,2,2: (85) call kstrtouint#95649,"; STANDARD_PARAM_DEF(hexint,	unsigned int,		""%#08x"", 	kstrtouint); @ params.c:242",/workspaces/repository/kernel/kernel/params.c:242,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_3587/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_3587/program.o,Possibly NULL pointer passed to trusted arg0,"0: R1=mem_or_null(id=1,sz=1) R2=mem(sz=40) R10=fp0 R11=fp0 R14=fp-16","Validating param_set_hexint() func#0...
+0: R1=mem_or_null(id=1,sz=1) R2=mem(sz=40) R10=fp0 R11=fp0 R14=fp-16
+; STANDARD_PARAM_DEF(hexint,	unsigned int,		""%#08x"", 	kstrtouint); @ params.c:242
+0: (79) r3 = *(u64 *)(r2 +32)         ; R2=mem(sz=40) R3=scalar()
+1: (b4) w2 = 0                        ; R2=0
+2: (85) call kstrtouint#95649
+Possibly NULL pointer passed to trusted arg0
+verification time 4573 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+rb_insert_color,integer_union_pointer,rb_node->__rb_parent_color cast to struct rb_node *,Integer field encodes parent pointer and color bits; NULL check does not recover pointer capability.,3,3: (79) r1 = *(u64 *)(r3 +0),; if(rb_is_black(parent)) @ rbtree.c:110,/workspaces/repository/kernel/lib/rbtree.c:434,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_20980/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_20980/program.o,R3 invalid mem access 'scalar',0: R1=trusted_ptr_rb_node(id=1) R2=trusted_ptr_or_null_rb_root(id=2) R10=fp0 R11=fp0 R14=fp-16,"Validating rb_insert_color() func#0...
+0: R1=trusted_ptr_rb_node(id=1) R2=trusted_ptr_or_null_rb_root(id=2) R10=fp0 R11=fp0 R14=fp-16
+; return (struct rb_node *)red->__rb_parent_color; @ rbtree.c:66
+0: (79) r3 = *(u64 *)(r1 +0)          ; R1=trusted_ptr_rb_node(id=1) R3=scalar()
+; if (unlikely(!parent)) { @ rbtree.c:94
+1: (15) if r3 == 0x0 goto pc+86       ; R3=scalar(umin=1)
+2: (bf) r4 = r1                       ; R4=trusted_ptr_rb_node(id=1)
+; if(rb_is_black(parent)) @ rbtree.c:110
+3: (79) r1 = *(u64 *)(r3 +0)
+R3 invalid mem access 'scalar'
+verification time 1200 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+trace_event_raw_event_block_rq_completion,parameter_contract,void *__data cast to struct trace_event_file *,Generated callback file pointer is nullable before flags read.,8,8: (79) r1 = *(u64 *)(r9 +72),; unsigned long eflags = file->flags; @ trace_events.h:758,/workspaces/repository/kernel/include/trace/events/block.h:118,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_15513/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_15513/program.o,R9 invalid mem access 'trusted_ptr_or_null_',"0: R1=trusted_ptr_or_null_trace_event_file(id=1) R2=untrusted_ptr_request(id=2) R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp-56 R14=fp-72","Validating trace_event_raw_event_block_rq_completion() func#0...
+0: R1=trusted_ptr_or_null_trace_event_file(id=1) R2=untrusted_ptr_request(id=2) R3=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R4=scalar(smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R10=fp0 R11=fp-56 R14=fp-72
+; DECLARE_EVENT_CLASS(block_rq_completion, @ block.h:118
+0: (bc) w8 = w4                       ; R4=scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff)) R8=scalar(id=3,smin=0,smax=umax=0xffffffff,var_off=(0x0; 0xffffffff))
+1: (bc) w7 = w3                       ; R3=scalar(id=4,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R7=scalar(id=4,smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+2: (bf) r6 = r2                       ; R2=untrusted_ptr_request(id=2) R6=untrusted_ptr_request(id=2)
+3: (bf) r9 = r1                       ; R1=trusted_ptr_or_null_trace_event_file(id=1) R9=trusted_ptr_or_null_trace_event_file(id=1)
+; raw_cpu_add_4(__preempt_count, val); @ preempt.h:80
+4: (18) r1 = 0xffffffff81d91000       ; R1=percpu_ptr___percpu_layout()
+6: (07) r1 += 81964                   ; R1=percpu_ptr___percpu_layout(imm=0x1402c)
+7: (85) call unknown#0
+E10 diagnostic assembly assumption: constraint outputs only; machine effects are not proved
+8:
+; unsigned long eflags = file->flags; @ trace_events.h:758
+8: (79) r1 = *(u64 *)(r9 +72)
+R9 invalid mem access 'trusted_ptr_or_null_'
+verification time 9158 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+bp_constraints_lock,boundary_representation,bp->hw.target promoted into Native entry argument,"LLVM body takes task_struct* %.480.val; entry BTF labels R1 perf_event*. Source derives &tsk->perf_event_mutex, so this is a promoted-pointee ABI mismatch, not ordinary perf_event field trust.",11,11: (85) call __mutex_lock_slowpath#36666,; __mutex_lock_slowpath(lock); @ mutex.c:319,/workspaces/repository/kernel/kernel/events/hw_breakpoint.c:115,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_11020/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_11020/program.o,R1 must be referenced or trusted,0: R1=untrusted_ptr_perf_event(id=1) R10=fp0 R11=fp0 R14=fp-16,"2: (07) r1 += 1824                    ; R1=untrusted_ptr_perf_event(id=1,imm=1824)
+3: (bf) r6 = r1                       ; R1=untrusted_ptr_perf_event(id=1,imm=1824) R6=untrusted_ptr_perf_event(id=1,imm=1824)
+; if (tsk_mtx) { @ hw_breakpoint.c:119
+4: (15) if r6 == 0x0 goto pc+25       ; R6=untrusted_ptr_perf_event(id=1,imm=1824)
+; return this_cpu_read_stable(current_task); @ current.h:25
+5: (85) call unknown#0
+E10 diagnostic assembly assumption: constraint outputs only; machine effects are not proved
+6: R1=scalar()
+; return arch_try_cmpxchg(&v->counter, old, new); @ atomic64_64.h:101
+6: (b7) r0 = 0                        ; R0=0
+7: (85) call unknown#592
+E10 diagnostic assembly assumption: constraint outputs only; machine effects are not proved
+8: R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff)) R6=untrusted_ptr_perf_event(id=1,imm=1824)
+8: (54) w1 &= 255                     ; R1=scalar(smin=smin32=0,smax=umax=smax32=umax32=255,var_off=(0x0; 0xff))
+; if (!__mutex_trylock_fast(lock)) @ mutex.c:318
+9: (56) if w1 != 0x0 goto pc+2        ; R1=0
+; __mutex_lock_slowpath(lock); @ mutex.c:319
+10: (bf) r1 = r6                      ; R1=untrusted_ptr_perf_event(id=1,imm=1824) R6=untrusted_ptr_perf_event(id=1,imm=1824)
+11: (85) call __mutex_lock_slowpath#36666
+R1 must be referenced or trusted
+verification time 9078 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+devt_from_partuuid,parameter_contract,const char *uuid_str argument,Nullable input forwarded to strchr.,6,6: (85) call strchr#105390,"; slash = strchr(uuid_str, '/'); @ early-lookup.c:55",/workspaces/repository/kernel/block/early-lookup.c:46,/workspaces/verify-inputs/e10-current/g-compiled/0_16179/source.bc,/workspaces/verify-inputs/e10-current/g-compiled/0_16179/program.o,Possibly NULL pointer passed to trusted arg0,"0: R1=mem_or_null(id=1,sz=1) R2=mem_or_null(id=2,sz=4) R10=fp0 R11=fp-112 R14=fp-128","Validating devt_from_partuuid() func#0...
+0: R1=mem_or_null(id=1,sz=1) R2=mem_or_null(id=2,sz=4) R10=fp0 R11=fp-112 R14=fp-128
+; static int __init devt_from_partuuid(const char *uuid_str, dev_t *devt) @ early-lookup.c:46
+0: (bf) r6 = r2                       ; R2=mem_or_null(id=2,sz=4) R6=mem_or_null(id=2,sz=4)
+1: (bf) r7 = r1                       ; R1=mem_or_null(id=1,sz=1) R7=mem_or_null(id=1,sz=1)
+; cmp.uuid = uuid_str; @ early-lookup.c:53
+2: (7b) *(u64 *)(r10 -96) = r7        ; R7=mem_or_null(id=1,sz=1) R10=fp0 fp-96=mem_or_null(id=1,sz=1)
+; struct uuidcmp cmp; @ early-lookup.c:48
+3: (7a) *(u64 *)(r10 -88) = 0         ; R10=fp0 fp-88=0
+; int offset = 0; @ early-lookup.c:50
+4: (62) *(u32 *)(r10 -100) = 0        ; R10=fp0 fp-104=0000????
+; slash = strchr(uuid_str, '/'); @ early-lookup.c:55
+5: (b4) w2 = 47                       ; R2=47
+6: (85) call strchr#105390
+Possibly NULL pointer passed to trusted arg0
+verification time 17598 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+pcie_bus_configure_settings,typed_field,bus->self,Source checks nonzero; pointer field read through byte-buffer pci_bus remains scalar before pcie_cap read.,4,4: (71) r2 = *(u8 *)(r1 +82),; return dev->pcie_cap; @ pci.h:2618,/workspaces/repository/kernel/drivers/pci/probe.c:3036,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_16814/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_16814/program.o,R1 invalid mem access 'scalar',0: R1=mem(sz=784) R10=fp0 R11=fp-8 R14=fp-24,"Validating pcie_bus_configure_settings() func#0...
+0: R1=mem(sz=784) R10=fp0 R11=fp-8 R14=fp-24
+; void pcie_bus_configure_settings(struct pci_bus *bus) @ probe.c:3036
+0: (bf) r6 = r1                       ; R1=mem(sz=784) R6=mem(sz=784)
+; u8 smpss = 0; @ probe.c:3038
+1: (72) *(u8 *)(r10 -1) = 0           ; R10=fp0 fp-8=0???????
+; if (!bus->self) @ probe.c:3040
+2: (79) r1 = *(u64 *)(r6 +56)         ; R1=scalar() R6=mem(sz=784)
+3: (15) if r1 == 0x0 goto pc+44       ; R1=scalar(umin=1)
+; return dev->pcie_cap; @ pci.h:2618
+4: (71) r2 = *(u8 *)(r1 +82)
+R1 invalid mem access 'scalar'
+verification time 14775 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
+resolve_277,parameter_contract,struct pt_regs *regs argument,Generated resolver forwards regs to task_rule_resolve.,1,1: (85) call task_rule_resolve#105875,"; __SYSCALL(277, sys_sync_file_range) @ syscalls_64.h:278",/workspaces/VERIFIER-inputs/build/./arch/x86/include/generated/asm/syscalls_64.h:278,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_10474/source.bc,/workspaces/vpointer-inputs/composed-20261104T092025Z/compiled/0_10474/program.o,R1 must be referenced or trusted,0: R1=untrusted_ptr_pt_regs(id=1) R10=fp0 R11=fp0 R14=fp-16,"Validating resolve_277() func#0...
+0: R1=untrusted_ptr_pt_regs(id=1) R10=fp0 R11=fp0 R14=fp-16
+; __SYSCALL(277, sys_sync_file_range) @ syscalls_64.h:278
+0: (b4) w2 = 277                      ; R2=277
+1: (85) call task_rule_resolve#105875
+R1 must be referenced or trusted
+verification time 4707 usec",results/verify-e10-A3-detail-20261104/A3,first A3 P rejection only; other origins may occur later
