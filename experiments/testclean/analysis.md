@@ -3519,3 +3519,70 @@ state-writing runtime syscall have real passing KVM witnesses. The central
 function table retains their exact scope and outstanding complete-image
 checks. TEST's job is terminal and its own scratch is removed; no foreign
 input or running job is altered.
+
+
+## Matched source-record readers on the retained scoped image, November 4
+
+Question: does the current source-copy receipt format preserve real scoped
+selection, shared data and rollback on the retained component-AOT image?
+
+Setup: use the existing per-scope function_check through make kvm-test,
+current shared preparer/libbpf, retained component-AOT image and its BTF,
+and the original compiler/codegen inputs. Each guest uses2048MiB. The
+writer's new target-qualified prefix and its paired reader are LIVE46a23c58a4.
+Only TEST-owned reader builds and invocation settings change; no foreign
+source, kernel, canary assertion or ordinary call path is edited.
+
+| Input pairing | Result | Raw evidence |
+|---|---|---|
+| Current writer and retained old reader | Fail,15.134227s: invalid JSON scope_record | results/test-20261104T164618Z/ |
+| Current reader built against current public UAPI, older retained image | Fail,12.199437s: publication EFAULT(-14) | results/test-20261104T165107Z/ |
+| Current reader with captured public interface and compatibility initializer | Pass,10.353247s outer/10.07s pytest | results/test-20261104T165453Z/ |
+
+The first guest's controller returns0, but the old reader writes the new
+target literal followed by tab/null as opaque JSON. The host cannot accept
+that transaction receipt, so the whole function check fails. Keeping the
+new reader fixes that format mismatch but building it with today's public
+header does not match the older kernel. TREE66de86a57 removed the scoped-
+function-record discriminator on November3; the retained image predates it.
+Its original public bpf_kernel_rule.h from that commit's parent defines the
+bit the older kernel requires. The existing conditional initializer supplies
+it only for that header profile; current headers keep the reserved field zero.
+No private ABI is guessed and no verifier/publication assertion is waived.
+
+The final KVM run parses valid target-specific receipts. Verified publication
+and restoration, continuing container selection/switch/rollback over shared
+lower-file pages, BPF identity restoration and no-warning checks all pass.
+LINKbd70a71289 then publishes the exact conditional initializer tested as a
+foreign draft: its committed patch equals the saved tested patch. TEST does
+not commit that companion. The explicit compatible-reader override, original
+public header, binaries and build argv remain durable under TEST's existing
+build root and the raw run directories. Failed generated plans/receipts and
+both incompatible readers remain reproducible; only completed own scratch
+is removed. docs/testing.md records the working selector.
+
+Related completed owner KVM evidence is adopted without duplicate guests:
+LIVE46a23c58a4 passes finite real-AOT replacement/rollback with newly prepared
+metadata63.434305s and legacy metadata14.472343s; its target-specific receipt
+transaction controls pass21.713004s. Required-holder catalog/preparation is
+not an executed full-source transaction, and baseline optimization inputs
+remain absent. LINKbd70a71289 passes mixed-tier Native1 runtime11.426322s
+using staged gzip snapshots after producer retirement: bound syscalls publish,
+state effects match native and detach succeeds; unbound loading stays separate.
+IMAGE9fc08c3226 explicitly requests12GiB for every AOT export CLI. Its same
+canonical batch waits below the threshold, then real KVM launch/export0 and
+completed collection qualify that resource path. No reservation/OOM immunity
+or complete rung-A result follows from this batch. Exact scopes/receipts are
+in TEST165453Z/{owner-receipts.json,export-memory-owner.json}.
+
+Limits: the passing scoped input is the retained component-AOT configuration,
+not full Native2/AOT5 source scope. Those per-view prerequisites, corrected
+A3/A4, complete runtime closure and the required pre-B comparison remain open.
+The initial failures are input/consumer mismatches; no newly breaking compiler
+or verifier commit is isolated. Resource and full-image holds are unchanged.
+
+Conclusion: the current receipt writer/reader and matched legacy public
+interface pass the actual per-scope function check. The central table retains
+both failed pairings separately, records the published compatible companion
+and preserves all complete-image limitations. All TEST jobs have ended and
+own node scratch is removed.

@@ -271,11 +271,18 @@ and their imported fixtures remain; their actual execution status stays in
 
 The AOT container case uses its own image profile. Run it through the same
 marker and Make target with the matched component-AOT image:
+The reader override below is rebuilt for the current target-qualified
+source-record format and this retained image's original public kernel-rule
+header. Mixing the newer writer with the older retained reader makes its
+receipt invalid JSON; a current-UAPI build on this older kernel fails
+publication. The [matched KVM report](../experiments/testclean/analysis.md#matched-source-record-readers-on-the-retained-scoped-image-november-4)
+retains both failures, the compatible build and its passing rerun.
 
 ```sh
 PYTEST_ADDOPTS='-m function_check -k test_per_scope_versions_on_aot_image' \
 EBPFOS_AOTDEMO_INPUTS=/workspaces/AOTDEMO-inputs \
 EBPFOS_AOTDEMO_BTF=/workspaces/AOTDEMO-inputs/component-aot-fixed.vmlinux \
+EBPFOS_AOTDEMO_LINKER=/workspaces/TEST-inputs/build/source-record-reader/image-link-kernel-matched \
 make kvm-test PYTHON=/workspaces/.agent-state/full-test/venv/bin/python \
   KERNEL_IMAGE=/workspaces/AOTDEMO-inputs/component-aot-fixed.bzImage
 ```

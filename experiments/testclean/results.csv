@@ -336,3 +336,10 @@ test-20261104T161149Z,original Source state-writing syscall native/runtime parit
 test-20261104T161149Z,rung4 full binding; KVM export active without complete A,pass-stage-only,4359.844615,results/rung4-isolation/full-source/compile-04-isolation/3-status.json,IMAGEb8f39a6ade
 test-20261104T162013Z,owner Native49 E9 cp_new_stat actual body KVM load,pass-trusted-load-only,,results/test-20261104T162013Z/owner-receipts.json,KOPS68f67f408a
 test-20261104T162013Z,owner E9 export known unresolved symbol; no completed fallback,fail-known-class,,results/test-20261104T162013Z/owner-receipts.json,KOPS68f67f408a
+test-20261104T164618Z,per-scope current target-prefix writer with old retained reader,fail-input-pairing,15.134227,results/test-20261104T164618Z/failure-summary.json,TEST setup; LIVE46a23c58a4 format
+test-20261104T165107Z,per-scope current reader/UAPI with retained older kernel,fail-input-pairing,12.199437,results/test-20261104T165107Z/failure-summary.json,TEST setup; TREE66de86a57 public-wire transition
+test-20261104T165453Z,per-scope current reader with captured public UAPI,pass,10.353247,results/test-20261104T165453Z/receipt-summary.json,TEST; matched companion now LINKbd70a71289
+test-20261104T165453Z,current target-qualified finite AOT replacement/rollback; owner KVM,pass,63.434305,results/live-scope/current-rungs/holder-coverage/finite-status.json,LIVE46a23c58a4
+test-20261104T165453Z,new reader with legacy finite AOT metadata; owner KVM,pass,14.472343,results/live-scope/current-rungs/holder-coverage/legacy-status.json,LIVE46a23c58a4
+test-20261104T165453Z,mixed-tier staged-gzip Native1 runtime parity/restoration; owner KVM,pass,11.426322,results/link-runtime-prepared-intake-20261104/matching-kvm-status.json,LINKbd70a71289
+test-20261104T165453Z,AOT export explicit memory wait and actual batch KVM; full A pending,pass-batch-only,557.366922,results/test-20261104T165453Z/export-memory-owner.json,IMAGE9fc08c3226
