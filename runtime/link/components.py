@@ -17,6 +17,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def source_identity(row, name='source_function'):
+    """Source owner key shared by caller selectors and emitted-copy joins."""
+    return (row.get('unit'), row.get('file'), row.get('line'), row.get(name))
+
+
 def _catalog_object(row):
     # Whole-image holders repeat the same immutable Source identifiers.
     # Coalesce each parsed record before the next holder is decoded, rather
@@ -100,8 +105,7 @@ class Components:
                     name = identity['native_symbol']
                     if name not in names:
                         continue
-                    selector = json.dumps([name, identity['unit'], identity['file'],
-                                           identity['line'], identity['source_function']], separators=(',', ':'))
+                    selector = json.dumps([name, *source_identity(identity)], separators=(',', ':'))
                     result.add(selector)
                     identities[selector] = identity
                     scoped.add(name)

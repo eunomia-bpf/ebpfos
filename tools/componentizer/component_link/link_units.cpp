@@ -73,11 +73,19 @@ static bool known(const Source &s) {
 static json::Array strings(const std::set<std::string> &values) {
  json::Array out;for (auto &value:values)out.push_back(value);return out;
 }
+static json::Object ownerSource(const Owner &owner) {
+ auto &[symbol,unit,key]=owner;
+ return {{"native_symbol",symbol},{"unit",unit},{"file",std::get<0>(key)},
+  {"line",std::get<1>(key)},{"source_function",std::get<2>(key)}};
+}
+static Owner sourceOwner(const json::Object &row) {
+ return {row.getString("native_symbol")->str(),row.getString("unit")->str(),
+  Source{row.getString("file")->str(),unsigned(*row.getInteger("line")),
+   row.getString("source_function")->str()}};
+}
 static json::Array ownerSources(const std::set<Owner> &owners) {
  json::Array out;
- for(auto &[symbol,unit,key]:owners)out.push_back(json::Object{
-  {"native_symbol",symbol},{"unit",unit},{"file",std::get<0>(key)},
-  {"line",std::get<1>(key)},{"source_function",std::get<2>(key)}});
+ for(auto &owner:owners)out.push_back(ownerSource(owner));
  return out;
 }
 struct Native {std::string name,section;uint64_t address,size;unsigned binding;};

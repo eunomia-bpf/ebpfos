@@ -16,6 +16,7 @@ import tempfile
 import zlib
 
 from tools.aot.frames import frames
+from .components import source_identity
 from .pipeline import emit, run, stage
 
 
@@ -133,12 +134,10 @@ def source_copies(entries, catalog):
         catalog = json.loads(Path(catalog).read_text())
     definitions = {row['function']: row for row in catalog['functions']
                    if row.get('native_definitions')}
-    def identity(row, name):
-        return (row.get('file'), row.get('line'), row.get(name), row.get('unit'))
     sources = {}
     for name, row in definitions.items():
         for origin in row.get('native_definition_sources', []):
-            key = identity(origin, 'source_function')
+            key = source_identity(origin)
             if all(key): sources.setdefault(key, set()).add(name)
     placement = {row['symbol']: row for row in catalog['entries']}
     holders, roots = {}, {}
@@ -183,7 +182,7 @@ def source_copies(entries, catalog):
             elif record.get('instructions_without_location') or record.get('locations_without_source_scope'):
                 origin_gaps.add('incomplete_emitted_source_locations')
             for origin in owners:
-                names = sources.get(identity(origin, 'name'), set())
+                names = sources.get(source_identity(origin, 'name'), set())
                 if len(names) == 1: members.update(names)
                 elif len(names) > 1:
                     for name in names: gaps[name].add('ambiguous_emitted_source_identity')

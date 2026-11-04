@@ -38,11 +38,8 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
  };
  auto sources=[](const json::Object &object,StringRef key) {
   std::set<Owner> result;
-  if(auto *values=object.getArray(key))for(auto &value:*values){
-   const auto &row=*value.getAsObject();
-   result.emplace(row.getString("native_symbol")->str(),row.getString("unit")->str(),
-    Source{row.getString("file")->str(),unsigned(*row.getInteger("line")),row.getString("source_function")->str()});
-  }
+  if(auto *values=object.getArray(key))for(auto &value:*values)
+   result.insert(sourceOwner(*value.getAsObject()));
   return result;
  };
  for(auto &value:functions) {
