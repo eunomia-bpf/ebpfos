@@ -343,6 +343,22 @@ During the stock-command qualification, another 2014 completed source/object pai
 
 Closed Kconfig host outputs from both tool-version resolutions reclaimed 4198400 allocated bytes; 1302 completed source/object pairs reclaimed 1124069376 bytes; obsolete stock-link temporaries reclaimed 193400832 bytes. Total deliberate reclamation in the earlier configuration-preparation step (8a9f80975b) was 1321668608 allocated bytes; the common/overlay files, resolved configuration and logs remain. No whole-kernel build or E1 guest ran, and the running frame-source job remains unchanged.
 
+## Priority hold: native capture and cache retirement
+
+The 2026-11-04 operator hold remains active: rung4 A is still in progress. UC1 has no running compile and has started no job above8GB. Re-reading docs/paper/experiments.md leaves the order unchanged: the five common-input frame pairs, E1 against stock/support native/AOT, then whole-private-chain E2.
+
+The actual cached Linux traps translation unit also passes through the existing tools.aot.ld capture wrapper with the corrected native-linkage lto_pass. Its captured optimized source declares the original address-significant13-byte double-fault literal internal, without unnamed_addr; the native ELF retains the same name as a local13-byte allocation with the original bytes. Raw recipe, optimized IR and native object remain under /workspaces/uc1-inputs/codegen/native-data-binding/host-control/capture; producer-capture-host.json records the check. This exercises the queued native-capture recipe, not a whole-kernel link, KVM admission or performance. An initial host inspection used nonexistent ELF symbol attributes; correcting that diagnostic on the same outputs required no second link or product change.
+
+| Dependency check | Result | Limit |
+| --- | --- | --- |
+| Existing native capture wrapper, real Linux traps input | pass; captured source and native local symbol agree | Full native/exporter relinks remain held |
+| Optional stopped-job cache retirement | 2,876,448,768 allocated bytes reclaimed | Cache records retained; future missing blobs are cache misses |
+| Completed capture-control scratch retirement | 1,081,344 allocated bytes reclaimed | Captured source/object and log retained durably |
+
+Total new reclamation is2,877,530,112 allocated bytes, separate from earlier retirement totals. The post-retirement traversal records7,119,503,360 bytes under /workspaces/uc1-inputs and269,438,976 bytes of stopped-job scratch, both below15GB. Original modules, completed source/ABI results, pending-source-after-yield.tar.gz, unfinished raw inputs and diagnostic records remain. No open/cache-mapping users were present before retirement. priority-cache-retirement.json and priority-retirement-storage.json retain the observations. No compile is running, so remaining writes from the stopped job are zero. A future full compile still has only the earlier4-to6GB retained-output estimate, with per-record release starting at the first consumed result; this is not a peak bound. Its restart remains subject to rung4's terminal A and the existing free-memory condition.
+
+The durable ABI results must be reused as actual provider inputs; their old program.o paths are historical outputs, not current objects. Resuming remaining source work and validating a complete common cohort remain unfinished. Neither this host binding check nor disk reclamation supports a speedup, verifier tier, whole-image completion or largest-cost claim.
+
 ## Limits
 
 Both historical profiling kernels use CONFIG_UNWINDER_GUESS=y, with neither ORC nor frame-pointer unwinding. Kernel callchains therefore are tentative stack-scan attribution, not reliable proof of exact nesting; self instruction-pointer samples and complete-body disassembly are the firmer evidence. Sampling shares and raw periods cannot be converted into percentages of slowdown. The single profiled cycle ran on a shared host, and the new common-input before/after timing cohort has not run. No claim that frame realignment is the largest cause, no gain claim, no coverage/admission census, and no new verified-specialization result is supported.

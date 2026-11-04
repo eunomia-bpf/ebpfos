@@ -919,5 +919,25 @@
       "stopped_scratch": "3145883648\t/var/tmp/uc1-codegen-matched",
       "stopped_scratch_returncode": 0
     }
+  },
+  "priority_stopped_cache_retirement": {
+    "time": "2026-11-04T17:56:34.379437+00:00",
+    "retired_optional_cache_blobs_allocated_bytes": 2876448768,
+    "retired_completed_control_scratch_allocated_bytes": 1081344,
+    "reclaimed_allocated_bytes": 2877530112,
+    "kept": "All cache records, original source modules, pending-source-after-yield archive, compiler diagnostic logs, durable source ABI IR and unfinished scratch inputs",
+    "reason": "Owned source job and retirement worker ended; no open or mapped cache users. Corrected producer starts with optional cache misses; source and compiled records are not reconstructed from missing cache entries.",
+    "remaining_running_compile_writes_bytes": 0,
+    "storage": {
+      "time": "2026-11-04T17:56:55.572499+00:00",
+      "inputs": "7119503360\t/workspaces/uc1-inputs",
+      "inputs_returncode": 0,
+      "scratch": "269438976\t/var/tmp/uc1-codegen-matched",
+      "scratch_returncode": 0,
+      "compile_running": false,
+      "remaining_running_compile_writes_bytes": 0,
+      "rung4_row": "| 4 isolation | in progress: same full KVM export; resource-control batch complete | pending complete A, MEASURE comparison and AOT boot | Native37/global-VAR Source; engine44 / RUNG2 exporter; IMAGE9fc08c3226 | 2026-11-04 16:59 UTC completed resource-control receipt | Source0, corpus1 and binding3 passed. Sole A supervisor38764/export802659 retained; batch-000 through batch-011 complete without reported transport failure. IMAGE9fc08c3226 enforces the operator12GiB preflight for every fresh export CLI through the existing helper. Existing host CLI controls pass0.26s. Actual batch004 waited320.012615s at7-8GiB, then recorded22GiB, completed real KVM launch0/export0 (guest557.366922s,finish10.057706s), and cleaned its own scratch. Report experiments/aot/a3d/rung4/export-memory/analysis.md; raw results/rung4-isolation/full-source/export-memory-repair.json. Full export remains active; no terminal4/A or whole-rung A verdict. Completed SourceIR archive restoration before explicit stage1 retry remains documented; normal export consumes retained objects. Full A and MEASURE per-definition comparison against published rung2 are required before B.  IMAGE9fc08c3226 per-batch preflight now explicitly requests12GiB; observed batch004 waited below threshold, then actual launch/export both return0 and collection publishes its batch manifest. Current same full export has advanced to batch006; no terminal4/A/B. This is a completed batch/resource control, not complete admission, counts or OOM-reservation proof. Raw results/test-20261104T165453Z/export-memory-owner.json. |",
+      "terminal_A": false
+    }
   }
 }
