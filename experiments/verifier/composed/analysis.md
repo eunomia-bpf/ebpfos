@@ -1,6 +1,38 @@
 # E9: composed admission across main snapshots
 
-## Current matched replay: 20261104T060612Z
+## Current refresh: 20261104T080446Z
+
+Current committed compiler/export main `67e3df9f5e87aedc8338f26e35e77ea96aec1632`, with unchanged matched kernel `1891ea03e9496adcbdf9d227d85d8cb2728ef8a9`, again verifies **3 / 250** sampled functions. The unchanged 20-function conditional prediction yields **3 predicted-and-passed, 17 predicted-but-failed, 0 passed-unpredicted**. Newly verified **0**, lost verified **0**, and **0 tier/next-barrier-class transitions** relative to the preceding matched replay. All 275 rows retain their predicted requirement sets, actual tier, concrete deciding barrier and raw receipt in [results.csv](results.csv).
+
+| Outcome | Previous 20261104T060612Z | Current 20261104T080446Z |
+| --- | ---: | ---: |
+| Sample verified | 3 | 3 |
+| Sample trusted | 218 | 218 |
+| Sample binding failure | 29 | 29 |
+| Predicted-and-passed / predicted-but-failed / passed-unpredicted | 3 / 17 / 0 | 3 / 17 / 0 |
+| Target trusted | 21 | 21 |
+| Target absent from Native49 | 4 | 4 |
+
+There are **271 new canonical KVM load attempts** in five batches of 64, 64, 64, 64 and 15, with no duplicated preflight loads. Native remains zero. `lpit_read_residency_count_address`, `test_ti_thread_flag`, and `is_hpet_enabled` are still the verified sample functions. All 21 configured paper targets remain trusted, with 13 native-sequence, four Native-contract and four pointer-provenance next barriers. `ext4_file_read_iter`, `unix_stream_sendmsg`, `tcp_sendmsg`, and `tcp_recvmsg` remain absent source definitions; no load is claimed for them.
+
+The 17 predicted misses are unchanged: 13 pointer provenance, one write authority (`blk_rq_set_mixed_merge`), one binding (`acpi_ut_get_region_name`), one Native contract (`btf_record_equal` -> `bcmp`), and one extent (`nr_free_zone_pages`). Sample binding failures remain **29 -> 29**, pointer provenance **32 -> 32**, memory bounds **4 -> 4**, and offset bounds **3 -> 3**. No new mechanism gain is inferred from rebuilding or re-emitting. The conditional `B;E;G;P;R;T;W` prediction still assumes partial families are sufficient; only 3 of its 20 predictions pass. [curve.csv](curve.csv) appends all 16 conditional intersections and [summary.csv](summary.csv) the confusion counts. Targets have no invented sample predictions.
+
+### Setup and validation
+
+The changed callback contract frontend and its `image_nonnull_contracts.h` consumer `types.so` are rebuilt from captured committed files. All 271 bodies are freshly lowered, packaged and emitted with current code. The successful final `load.bc` modules are byte-identical to the prior snapshot for all 271 functions; the callback descriptions are applied later by the current frontend. This check does not substitute for the actual new loads. Unchanged source extraction is reused from the same frozen Native49 source and unchanged units binary; other unchanged compiler binaries are reused. Current pool preparation and export changes run from the captured SDK. Shared uncommitted code is excluded.
+
+The kernel pin and Native49 configuration are unchanged. The previous fully matched native image, its final source-derived BTF and all **seven** real runtime-capture allocations are reused; no kernel rebuild is needed. Its project source provenance is main `ac4bcf30723f2dbb78187c4185fb372d68b7ac59`, kernel `1891ea03e9496adcbdf9d227d85d8cb2728ef8a9`. The preceding report's production native preparation and earlier reconstruction correction still apply. [config.json](config.json) records compiler changes, reused inputs, exact native provenance, command arguments and all load receipts.
+
+The container was OOM-killed at **2026-11-04 08:13:28 UTC** and automatically restarted at 08:13:29, killing the initial frontend/replay processes before any canonical load. Persistent markers showed no completed frontend link and no completed replay. After the existing environment recovered, memory showed 27 GB available; only this lane's compiler and replay were resumed from the same snapshot, sample, predictions and matched image. The resumed compilation and all five load batches completed. The interruption is retained separately in `interruption.json`; it is not classified as Native, trusted, verifier rejection or verified. No Workspace, credential or service mutation was made.
+
+The first four exporters return 1 due to recorded binding failures; the last returns 0. Each offered root joins exactly to its fresh load row. Binding failures retain `pipeline_bug` rather than being called trusted or Native. Validation covers frozen sample membership and requirement sets, current frontend/type-pass builds, complete source lowering and re-emission, all 271 raw KVM load receipts, unique 275-row joins and the unchanged tier/barrier comparison. The private verdict cache starts empty. This is admission evidence, not execution-equivalence or workload-performance evidence. No `tools.eval measure` or whole-class replay was run.
+
+The producer and collector remain under `/workspaces/vpointer-inputs/composed-20261104T080446Z/`; raw deciding output is under `results/vpointer-composed-20261104T080446Z/`. This turn reclaimed **410918912 allocated bytes** from completed generated dependency files, byte-identical immutable module deduplication and finished private frontend/verdict-cache scratch. The automatic deletion of container-local storage during OOM recovery is **not** counted. All per-function source/load input paths, final images, archives and raw receipts are preserved; no peer scratch was removed.
+
+Next continue G exact original/native storage binding, then E enclosing extents and offset bounds, and repeat E9 after landed mechanisms within the operator's cadence. The G promoted-static binding site is still excluded by LLVM local linkage despite a source-local declaration; committed coordination assigns VERIFY provider contracts elsewhere. This report changes only the composed experiment records; pending G/E code remains unlanded.
+
+
+## Previous matched replay: 20261104T060612Z
 
 Committed main `ac4bcf30723f2dbb78187c4185fb372d68b7ac59` with kernel `1891ea03e9496adcbdf9d227d85d8cb2728ef8a9` verifies **3 / 250** sampled functions. The frozen 20-function conditional prediction again gives **3 predicted-and-passed, 17 predicted-but-failed, and 0 passed-unpredicted**. Newly verified **0**, lost verified **0**. There are **271 canonical KVM load attempts**, covering every available source definition among the 250 sample functions and 25 paper targets. All 21 configured targets load trusted; four remain explicitly absent from Native49. Native remains zero.
 
