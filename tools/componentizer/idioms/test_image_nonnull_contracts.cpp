@@ -450,6 +450,42 @@ int main() {
   callbackRequirement("qualified pointer","%v=call i64 %cb()\nret i64 %v",false,true,1);
   callbackRequirement("bundle","%v=call i64 %cb() [ \"deopt\"(i64 1) ]\nret i64 %v",false);
   callbackRequirement("multiple returns","%v=call i64 %cb()\nbr i1 %c,label %a,label %b\na: ret i64 %v\nb: ret i64 0",true);
+  callbackRequirement("mandatory call union",R"(
+    br i1 %c,label %left,label %right
+  left: %a=call i64 %cb()
+    ret i64 %a
+  right: %b=call i64 %cb()
+    ret i64 %b
+  )",true);
+  callbackRequirement("union with missing call",R"(
+    br i1 %c,label %left,label %right
+  left: %a=call i64 %cb()
+    ret i64 %a
+  right: ret i64 0
+  )",false);
+  callbackRequirement("call union before shared return",R"(
+    br i1 %c,label %left,label %right
+  left: %a=call i64 %cb()
+    br label %done
+  right: %b=call i64 %cb()
+    br label %done
+  done: %r=phi i64 [%a,%left],[%b,%right]
+    ret i64 %r
+  )",true);
+  callbackRequirement("unreachable uncalled return",R"(
+    %a=call i64 %cb()
+    ret i64 %a
+  unused: ret i64 0
+  )",true);
+  callbackRequirement("mandatory call union with loop",R"(
+    br i1 %c,label %left,label %right
+  left: %a=call i64 %cb()
+    ret i64 %a
+  right: br i1 %c,label %right,label %call
+  call: %b=call i64 %cb()
+    ret i64 %b
+  )",true);
+
   const std::string counted=R"(
     %zero=icmp eq i32 %c,0
     br i1 %zero,label %done,label %call

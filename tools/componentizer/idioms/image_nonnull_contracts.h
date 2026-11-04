@@ -157,52 +157,48 @@ inline bool requiresIncomingCallback(llvm::Argument &argument, llvm::Argument *c
     calls.push_back(call);
   }
   if(calls.empty())return false;
+  // Returning paths may encounter different original call sites. Use the
+  // same finite proof for mandatory and count-dependent callback inputs.
+  std::optional<ConstantRange> nonzero;
   if(count) {
     unsigned width=count->getType()->getIntegerBitWidth();
-    ConstantRange nonzero(APInt(width,1),APInt(width,0));
-    SmallVector<std::pair<BasicBlock *,bool>,16> paths{{&function.getEntryBlock(),false}};
-    DenseMap<BasicBlock *,unsigned> visited;bool returns=false;
-    while(!paths.empty()) {
-      auto [block,called]=paths.pop_back_val();unsigned bit=called ? 2:1;
-      if(visited[block]&bit)continue;
-      visited[block]|=bit;
-      for(Instruction &instruction:*block)called|=is_contained(calls,&instruction);
-      auto *terminator=block->getTerminator();
-      if(isa<ReturnInst>(terminator)) {
-        if(!called)return false;
-        returns=true;continue;
-      }
-      if(auto *branch=dyn_cast<BranchInst>(terminator);branch && branch->isConditional())
-        if(auto *compare=dyn_cast<ICmpInst>(branch->getCondition())) {
-          Value *value=compare->getOperand(0);
-          auto *constant=dyn_cast<ConstantInt>(compare->getOperand(1));
-          auto predicate=compare->getPredicate();
-          if(!constant) {
-            value=compare->getOperand(1);
-            constant=dyn_cast<ConstantInt>(compare->getOperand(0));
-            predicate=CmpInst::getSwappedPredicate(predicate);
+    nonzero.emplace(APInt(width,1),APInt(width,0));
+  }
+  SmallVector<std::pair<BasicBlock *,bool>,16> paths{{&function.getEntryBlock(),false}};
+  DenseMap<BasicBlock *,unsigned> visited;bool returns=false;
+  while(!paths.empty()) {
+    auto [block,called]=paths.pop_back_val();unsigned bit=called ? 2:1;
+    if(visited[block]&bit)continue;
+    visited[block]|=bit;
+    for(Instruction &instruction:*block)called|=is_contained(calls,&instruction);
+    auto *terminator=block->getTerminator();
+    if(isa<ReturnInst>(terminator)) {
+      if(!called)return false;
+      returns=true;continue;
+    }
+    if(auto *branch=dyn_cast<BranchInst>(terminator);branch && branch->isConditional())
+      if(auto *compare=dyn_cast<ICmpInst>(branch->getCondition())) {
+        Value *value=compare->getOperand(0);
+        auto *constant=dyn_cast<ConstantInt>(compare->getOperand(1));
+        auto predicate=compare->getPredicate();
+        if(!constant) {
+          value=compare->getOperand(1);
+          constant=dyn_cast<ConstantInt>(compare->getOperand(0));
+          predicate=CmpInst::getSwappedPredicate(predicate);
+        }
+        if(count && value==count && constant) {
+          auto allowed=ConstantRange::makeExactICmpRegion(predicate,constant->getValue());
+          if(allowed.contains(*nonzero)) {
+            paths.push_back({branch->getSuccessor(0),called});continue;
           }
-          if(value==count && constant) {
-            auto allowed=ConstantRange::makeExactICmpRegion(predicate,constant->getValue());
-            if(allowed.contains(nonzero)) {
-              paths.push_back({branch->getSuccessor(0),called});continue;
-            }
-            if(allowed.intersectWith(nonzero).isEmptySet()) {
-              paths.push_back({branch->getSuccessor(1),called});continue;
-            }
+          if(allowed.intersectWith(*nonzero).isEmptySet()) {
+            paths.push_back({branch->getSuccessor(1),called});continue;
           }
         }
-      for(BasicBlock *successor:successors(block))paths.push_back({successor,called});
-    }
-    return returns;
+      }
+    for(BasicBlock *successor:successors(block))paths.push_back({successor,called});
   }
-  DominatorTree dominance(function);SmallVector<ReturnInst *,4> returns;
-  for(BasicBlock &block:function)
-    if(auto *ret=dyn_cast<ReturnInst>(block.getTerminator()))
-      if(dominance.isReachableFromEntry(&block))returns.push_back(ret);
-  return !returns.empty() && any_of(calls,[&](CallInst *call) {
-    return all_of(returns,[&](ReturnInst *ret){return dominance.dominates(call,ret);});
-  });
+  return returns;
 }
 inline unsigned describeImageNonnullArguments(llvm::Module &module,
                                               bool untrustedSupported) {

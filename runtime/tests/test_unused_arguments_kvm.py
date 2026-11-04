@@ -346,6 +346,7 @@ def test_required_callback_arguments(request, tmp_path):
     count_protocol=bool(os.environ.get('EBPFOS_CALLBACK_COUNT'))
     data_protocol=bool(os.environ.get('EBPFOS_CALLBACK_DATA_PROTOCOL'))
     scalar_data=bool(os.environ.get('EBPFOS_CALLBACK_SCALAR_DATA'))
+    call_union=bool(os.environ.get('EBPFOS_CALLBACK_CALL_UNION'))
     output = request.config.getoption('--guest-results') / 'required-callback'
     output.mkdir(parents=True, exist_ok=True)
     library = libbpf()
@@ -507,11 +508,51 @@ __attribute__((noinline)) unsigned long long scalar_counted(
 #endif
 }
 #endif
+#if CASE >= 51
+#if CASE == 59
+#define UNION_ROLE __attribute__((btf_decl_tag("arg:nullable")))
+#else
+#define UNION_ROLE
+#endif
+__attribute__((noinline)) unsigned long long union_invoke(
+    unsigned long long (*callback)(void) UNION_ROLE,unsigned flag) {
+#if CASE == 58
+  if(!flag) return 0;
+#endif
+  unsigned long long value;
+  if(flag) {
+    bpf_get_prandom_u32();
+    value=callback();
+    bpf_ktime_get_ns();
+  } else {
+    bpf_ktime_get_ns();
+    value=callback();
+    bpf_get_prandom_u32();
+  }
+  return value;
+}
+#endif
 SEC("syscall") int control(void *ctx) {
 #if CASE == 8 || CASE == 10 || CASE == 13
   unsigned a=bpf_get_prandom_u32(),b=bpf_get_prandom_u32();
 #endif
-#if CASE >= 41
+#if CASE == 51
+  return union_invoke(sched_clock,0);
+#elif CASE == 52
+  return union_invoke(sched_clock,1);
+#elif CASE == 53
+  return union_invoke(sched_clock,bpf_get_prandom_u32());
+#elif CASE == 54 || CASE == 58
+  return union_invoke(0,0);
+#elif CASE == 55
+  return union_invoke(0,1);
+#elif CASE == 56
+  return union_invoke((unsigned long long (*)(void))&observed,0);
+#elif CASE == 57
+  return union_invoke((unsigned long long (*)(void))wake_up_process,0);
+#elif CASE == 59
+  return union_invoke(sched_clock,0);
+#elif CASE >= 41
   struct task_struct *task=(struct task_struct *)bpf_get_current_task_btf();
   raw_spinlock_t *value=&task->pi_lock;
 #if CASE == 43
@@ -599,7 +640,7 @@ SEC("syscall") int control(void *ctx) {
 char LICENSE[] SEC("license") = "GPL";
 """)
     files = {'driver':driver}
-    cases=range(51 if scalar_data else 41 if data_protocol else 30 if count_protocol else 4)
+    cases=range(60 if call_union else 51 if scalar_data else 41 if data_protocol else 30 if count_protocol else 4)
     for case in cases:
         bc = tmp_path/f'case-{case}.bc'
         original = tmp_path/f'original-{case}.bc'
@@ -619,7 +660,7 @@ char LICENSE[] SEC("license") = "GPL";
         for case in cases:
             launch += f'mv /output/control-{case}.verifier /output/{arm}-{case}.verifier\n'
     if count_protocol:
-        execution_cases=[5,11,15,19,22]+([31] if data_protocol else [])+([42,49] if scalar_data else [])
+        execution_cases=[5,11,15,19,22]+([31] if data_protocol else [])+([42,49] if scalar_data else [])+([58] if call_union else [])
         launch+='/driver --execute '+' '.join(f'/after-{case}.o'for case in execution_cases)
         launch+=' > /output/execution.csv 2> /output/execution.log\n'
         launch+='echo $? > /output/execution.rc\n'
@@ -640,6 +681,9 @@ char LICENSE[] SEC("license") = "GPL";
     if scalar_data:
         before_expected=after_expected.copy()+['0']*10
         after_expected+=['1' if case in {41,42,48,49}else '0'for case in range(41,51)]
+    if call_union:
+        before_expected=after_expected.copy()+['1' if case==58 else '0'for case in range(51,60)]
+        after_expected+=['1' if case in {51,52,53,58}else '0'for case in range(51,60)]
     assert [r['loaded']for r in rows['before']]==before_expected,rows
     assert [r['loaded']for r in rows['after']]==after_expected,rows
     if not count_protocol:
@@ -659,13 +703,20 @@ char LICENSE[] SEC("license") = "GPL";
         assert 'Possibly NULL pointer passed to trusted arg0' in read('after-35.verifier')
         assert 'matching typed native callback' in read('after-34.verifier')
     if scalar_data:
-        for case in [41,42,48,49]:
+        for case in ([] if call_union else [41,42,48,49]):
             assert 'fixed memory cannot erase typed write authority' in read(f'before-{case}.verifier')
         assert 'typed pointer requires a pointer or literal NULL' in read('after-43.verifier')
         assert 'callback requires non-NULL when count' in read('after-44.verifier')
         assert 'matching typed native callback' in read('after-45.verifier')
         assert 'Possibly NULL pointer passed to trusted arg0' in read('after-46.verifier')
         assert 'must be referenced or trusted' in read('after-47.verifier')
+    if call_union:
+        for case in [51,52,53]:
+            assert 'callx requires a non-NULL trusted BTF function pointer' in read(f'before-{case}.verifier')
+        for case in [54,55,56,57]:
+            assert 'matching typed native callback' in read(f'after-{case}.verifier')
+        assert 'arg#0 has invalid combination of tags' in read('after-59.verifier')
+
 
 
 

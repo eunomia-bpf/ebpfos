@@ -445,3 +445,11 @@ make kvm-test PYTHON=/workspaces/.agent-state/full-test/venv/bin/python \
 
 This verifies original record-read execution and refuses unsafe trust
 forwarding; it does not publish a complete runtime image.
+
+EBPFOS_CALLBACK_CALL_UNION=1 extends the same paired check with callbacks
+invoked at different sites on every returning branch. Set the preceding
+count/data/scalar fixture flags too. Original helper calls keep the branches
+distinct through production compilation. Missing-call paths retain their
+optional/count protocol; explicit declarations and invalid callback values
+remain checked. The new mandatory callers are load-only; the optional
+callback-NULL zero-count caller also executes without a Native callback.

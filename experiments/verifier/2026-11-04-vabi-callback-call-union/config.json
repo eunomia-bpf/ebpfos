@@ -1,0 +1,327 @@
+{
+  "question": "Prove a mandatory callback input when every returning source CFG path calls it, through different call sites.",
+  "input_directory": "/workspaces/vabi-inputs/callback-call-union-2026-11-04",
+  "scope": "C direct only; no callback-target traversal through deeper callee chains. T and V remain stopped.",
+  "base_main": "b2dbb1de4918590adb47c965ab7deffa7db74cb3",
+  "report_checkout_head": "51f7d7a484948e470fc18c01225fcb7305ad4a7d",
+  "producer": "tools/componentizer/idioms/image_nonnull_contracts.h::requiresIncomingCallback",
+  "change": "Reuse the finite (block,called) CFG proof already used for count domains. With no count, visit every original successor. Reject every reachable uncalled return; require a reachable return. No arbitrary work limit or loop truncation.",
+  "preserved": "Complete original callable DI prototype, direct C CallInst uses, qualifiers/address spaces, no pointer escapes or NULL observations, existing unsigned 32/64-bit count domains, explicit declarations, caller checks and optimizer attributes.",
+  "sdk": "/workspaces/vabi-inputs/callback-call-union-2026-11-04/sdk",
+  "frontends": {
+    "before": "/workspaces/vabi-inputs/callback-call-union-2026-11-04/baseline-codegen",
+    "after": "/workspaces/vabi-inputs/callback-call-union-2026-11-04/candidate-codegen"
+  },
+  "preprocessing": {
+    "before": "/workspaces/vabi-inputs/callback-call-union-2026-11-04/baseline.ii.gz",
+    "after": "/workspaces/vabi-inputs/callback-call-union-2026-11-04/candidate.ii.gz"
+  },
+  "actual_link_commands": "/workspaces/vabi-inputs/callback-call-union-2026-11-04/link-commands.json",
+  "kernel": {
+    "published_commit": "97d8c2151ef7407231e11df88e3fb2f3a234fde4",
+    "image": "/workspaces/vabi-inputs/callback-count-2026-11-04/after.bzImage",
+    "btf": "/workspaces/vabi-inputs/callback-count-2026-11-04/after.vmlinux",
+    "config": "/workspaces/vabi-inputs/callback-count-2026-11-04/after.config",
+    "qualification": "Retained common count-protocol kernel and recorded shared working overlay; no kernel change or link in this step."
+  },
+  "cohort": {
+    "roots": 310,
+    "selection": "/workspaces/vabi-inputs/callback-targets-2026-11-03/selection.json",
+    "unsized_roots": 212,
+    "target_roots": 98,
+    "native49": "/workspaces/vabi-inputs/daily-2026-11-03/native49.o"
+  },
+  "source_probe": "/workspaces/vabi-inputs/callback-next-2026-11-04/census-results.txt",
+  "summary": {
+    "before": {
+      "tiers": {
+        "trusted": 268,
+        "pipeline_bug": 35,
+        "verified": 7
+      },
+      "classes": {
+        "pointer_provenance": 57,
+        "native_call_contract": 120,
+        "btf_metadata": 71,
+        "pipeline_bug": 35,
+        "native_argument_width": 1,
+        "memory_bounds": 3,
+        "btf_prototype": 7,
+        "verified": 7,
+        "register_initialization": 1,
+        "field_authority": 5,
+        "program_context": 1,
+        "no_diagnostic": 1,
+        "loop_bound": 1
+      },
+      "callx_target_refusals": 71,
+      "input_buffer_refusals": 4,
+      "callback_object_mismatches": 0
+    },
+    "after": {
+      "tiers": {
+        "trusted": 268,
+        "pipeline_bug": 35,
+        "verified": 7
+      },
+      "classes": {
+        "pointer_provenance": 57,
+        "native_call_contract": 120,
+        "btf_metadata": 71,
+        "pipeline_bug": 35,
+        "native_argument_width": 1,
+        "memory_bounds": 3,
+        "btf_prototype": 7,
+        "verified": 7,
+        "register_initialization": 1,
+        "field_authority": 5,
+        "program_context": 1,
+        "no_diagnostic": 1,
+        "loop_bound": 1
+      },
+      "callx_target_refusals": 71,
+      "input_buffer_refusals": 4,
+      "callback_object_mismatches": 0
+    },
+    "roots": 310,
+    "attempts": 620,
+    "newly_verified": [],
+    "lost_verified": [],
+    "cleared_callx": [],
+    "cleared_input_buffer": [],
+    "data_trust_refusals": {
+      "before": 0,
+      "after": 0
+    },
+    "cleared_data_trust": []
+  },
+  "descriptor_changes": [
+    {
+      "function": "task_call_func",
+      "before_tags": [
+        [
+          "arg:nonnull",
+          0
+        ]
+      ],
+      "after_tags": [
+        [
+          "arg:nonnull",
+          1
+        ],
+        [
+          "arg:trusted",
+          0
+        ]
+      ],
+      "before_cause": "native function _raw_spin_lock_irqsave requires a complete memory contract",
+      "next_cause": "native function _raw_spin_lock_irqsave requires a complete memory contract",
+      "next_category": "native_call_contract",
+      "next_tier": "trusted"
+    }
+  ],
+  "emission": {
+    "roots": 310,
+    "identical_objects": 309,
+    "identical_executable_sections": 310
+  },
+  "e9": {
+    "before": {
+      "run_id": "vabi-callback-call-union-before",
+      "scope": "views_and_write_scopes",
+      "capabilities": "B;E;G;P;R;T;W",
+      "predicted": 20,
+      "predicted_and_passed": 3,
+      "predicted_but_failed": 17,
+      "passed_unpredicted": 0,
+      "actual_sample_verified": 3,
+      "actual_sample_total": 250,
+      "sample_tiers": {
+        "pipeline_bug": 36,
+        "trusted": 211,
+        "verified": 3
+      },
+      "sample_barriers": {
+        "unresolved_symbol": 36,
+        "memory_write_authority": 4,
+        "native_sequence": 71,
+        "native_call_contract": 72,
+        "btf_metadata": 7,
+        "field_authority": 7,
+        "btf_prototype": 7,
+        "pointer_provenance": 31,
+        "program_context": 1,
+        "memory_bounds": 5,
+        "register_initialization": 1,
+        "no_diagnostic": 1,
+        "return_abi": 1,
+        "verifier_limit": 1,
+        "offset_bounds": 2
+      },
+      "target_tiers": {
+        "trusted": 21,
+        "not_in_configuration": 4
+      },
+      "newly_verified_vs_original_trusted_sample": 3,
+      "retained_historical_successes": [
+        "lpit_read_residency_count_address",
+        "test_ti_thread_flag"
+      ],
+      "prediction_misses": [
+        "blk_rq_set_mixed_merge",
+        "static_call_site_cmp",
+        "acpi_ut_get_region_name",
+        "memcmp_pages",
+        "__kfifo_out_linear_r",
+        "acpi_pci_link_check_possible",
+        "btf_record_equal",
+        "virtqueue_reset_packed",
+        "btf_kfunc_kop_set_contains",
+        "srcu_batches_completed",
+        "nr_free_zone_pages",
+        "vp_bus_name",
+        "bpf_prog_array_delete_safe",
+        "virtqueue_dma_dev",
+        "pnp_is_active",
+        "acpi_pci_power_manageable",
+        "rb_insert_color"
+      ],
+      "passed_unpredicted_functions": [],
+      "canonical_load_attempts": 271,
+      "preflight_load_attempts": 0,
+      "unavailable_targets": [
+        "ext4_file_read_iter",
+        "unix_stream_sendmsg",
+        "tcp_sendmsg",
+        "tcp_recvmsg"
+      ]
+    },
+    "after": {
+      "run_id": "vabi-callback-call-union-after",
+      "scope": "views_and_write_scopes",
+      "capabilities": "B;E;G;P;R;T;W",
+      "predicted": 20,
+      "predicted_and_passed": 3,
+      "predicted_but_failed": 17,
+      "passed_unpredicted": 0,
+      "actual_sample_verified": 3,
+      "actual_sample_total": 250,
+      "sample_tiers": {
+        "pipeline_bug": 36,
+        "trusted": 211,
+        "verified": 3
+      },
+      "sample_barriers": {
+        "unresolved_symbol": 36,
+        "memory_write_authority": 4,
+        "native_sequence": 71,
+        "native_call_contract": 72,
+        "btf_metadata": 7,
+        "field_authority": 7,
+        "btf_prototype": 7,
+        "pointer_provenance": 31,
+        "program_context": 1,
+        "memory_bounds": 5,
+        "register_initialization": 1,
+        "no_diagnostic": 1,
+        "return_abi": 1,
+        "verifier_limit": 1,
+        "offset_bounds": 2
+      },
+      "target_tiers": {
+        "trusted": 21,
+        "not_in_configuration": 4
+      },
+      "newly_verified_vs_original_trusted_sample": 3,
+      "retained_historical_successes": [
+        "lpit_read_residency_count_address",
+        "test_ti_thread_flag"
+      ],
+      "prediction_misses": [
+        "blk_rq_set_mixed_merge",
+        "static_call_site_cmp",
+        "acpi_ut_get_region_name",
+        "memcmp_pages",
+        "__kfifo_out_linear_r",
+        "acpi_pci_link_check_possible",
+        "btf_record_equal",
+        "virtqueue_reset_packed",
+        "btf_kfunc_kop_set_contains",
+        "srcu_batches_completed",
+        "nr_free_zone_pages",
+        "vp_bus_name",
+        "bpf_prog_array_delete_safe",
+        "virtqueue_dma_dev",
+        "pnp_is_active",
+        "acpi_pci_power_manageable",
+        "rb_insert_color"
+      ],
+      "passed_unpredicted_functions": [],
+      "canonical_load_attempts": 271,
+      "preflight_load_attempts": 0,
+      "unavailable_targets": [
+        "ext4_file_read_iter",
+        "unix_stream_sendmsg",
+        "tcp_sendmsg",
+        "tcp_recvmsg"
+      ]
+    }
+  },
+  "focused": {
+    "loads": 120,
+    "before": 22,
+    "after": 25,
+    "new_cases": [
+      51,
+      52,
+      53
+    ],
+    "execution_objects": 9,
+    "execution_inputs": 2304,
+    "all_execution_zero": true
+  },
+  "focused_emission": {
+    "objects": 60,
+    "identical_executable_sections": 60,
+    "identical_objects": 53
+  },
+  "host": {
+    "existing_harness": "idioms/test_image_nonnull_contracts.cpp",
+    "controls": 118,
+    "new_pytest_items": 0,
+    "raw": "results/vabi-callback-call-union-unit.log"
+  },
+  "recipes": {
+    "unit": "/workspaces/vabi-inputs/callback-call-union-2026-11-04/unit.py",
+    "build-frontends": "/workspaces/vabi-inputs/callback-call-union-2026-11-04/build-frontends.py",
+    "focused": "/workspaces/vabi-inputs/callback-call-union-2026-11-04/focused.py",
+    "replay-e9": "/workspaces/vabi-inputs/callback-call-union-2026-11-04/replay-e9.py",
+    "replay-class": "/workspaces/vabi-inputs/callback-call-union-2026-11-04/replay-class.py",
+    "collect-class": "/workspaces/vabi-inputs/callback-call-union-2026-11-04/collect-class.py",
+    "summarize": "/workspaces/vabi-inputs/callback-call-union-2026-11-04/summarize.py",
+    "cleanup": "/workspaces/vabi-inputs/callback-call-union-2026-11-04/cleanup.py"
+  },
+  "raw": "results/vabi-callback-call-union-2026-11-04",
+  "cleanup": {
+    "allocated_bytes_reclaimed": 376696832,
+    "replay_cleanup": {
+      "allocated_bytes_reclaimed": 373170176,
+      "dedup_allocated_bytes": 345378816,
+      "dedup_paths_preserved": 953,
+      "scratch_allocated_bytes": 27791360,
+      "scratch_removed": "/var/tmp/vabi-callback-call-union",
+      "initial_cleanup": "No superseded unreferenced own scratch or running jobs found. Historical named inputs retained."
+    },
+    "diagnostic_cleanup": {
+      "allocated_bytes_reclaimed": 3526656,
+      "scratch_removed": "/var/tmp/vabi-callback-next",
+      "source_probe": "/workspaces/vabi-inputs/callback-next-2026-11-04/census-results.txt"
+    }
+  },
+  "retained_inputs": {
+    "allocated_bytes_by_du": 12040482816,
+    "command": "du -s -B1 /workspaces/vabi-inputs"
+  },
+  "decision": "Canonical first-rejection counts do not fall. Finish this focused proof repair, then switch from callback-input refinements to remaining direct callback binding/context protocols. VERIFY retains the Native contract successor.",
+  "limits": "Source-contract derivation and focused admissions are not canonical gains, Native effect proof, target-set closure, publication or whole-image verified coverage."
+}
