@@ -1,0 +1,3 @@
+file,function,message,commit
+kernel/bpf/verifier.c,fetch_kfunc_meta,native function %s requires a complete memory contract,db3e61836ea230a99cfc5cfc49e60b9aa3aa1f55
+kernel/bpf/verifier.c,check_jmp_fields,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified,db3e61836ea230a99cfc5cfc49e60b9aa3aa1f55
