@@ -501,3 +501,4 @@ kernel/ebpfos/function_entry_calls.h,entry_module_calls,"if (module_address_is_e
 kernel/ebpfos/function_entry_calls.h,entry_module_calls,if (!count),02f214862bb7ed341c40965112636ebf9f263a78
 kernel/ebpfos/function_entry_calls.h,entry_module_calls,if (set->slot_count == start),02f214862bb7ed341c40965112636ebf9f263a78
 kernel/ebpfos/function_entry_calls.h,entry_module_calls,"if (!entry_native_instruction(&slots[i], 1, instruction))",02f214862bb7ed341c40965112636ebf9f263a78
+kernel/ebpfos/function_entry_epoch.h,entry_epoch_apply,if (!set->epoch_mode || set->table_count || !set->source_module),28ee0e4a72a6a9b33652105837c655db5b916d6f
