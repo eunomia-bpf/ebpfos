@@ -88,6 +88,45 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         assert files[snapshot.name] == str(snapshot)
         assert read_entry_program(snapshot) == 'entry'
         assert load_sections(files) == {'entry-0': {'entry': '.text'}}
+    # Replayed components use the same transaction preparer, including its
+    # operations, authority and native-member records, after input replacement.
+    from tools.eval.whole_image.component_replay import prepare_replay
+    baseline = tmp_path/'replay-baseline'
+    baseline.mkdir()
+    replay_catalog = baseline/'catalog.json'
+    replay_catalog.write_text(json.dumps(dict(components=[dict(id='body',members=['body'])])))
+    replay_entry = dict(frozen[0],object=str(snapshot),tier='auto',component_id='body',
+        field_authority=str(authority),operations_bindings=[dict(table='ops',slot='run')])
+    native = [dict(component='native-body',members=['native_body'],reason='BPF backend cannot emit component')]
+    (baseline/'programs.json').write_text(json.dumps([replay_entry]))
+    (baseline/'native.json').write_text(json.dumps(native))
+    replay_out, replay_bundle = tmp_path/'replay-out', tmp_path/'replay-bundle'
+    replay_bundle.mkdir()
+    legacy = tmp_path/'legacy-producer'
+    legacy.mkdir()
+    legacy_data = {}
+    for name in ('image.tsv','functions.tsv','operations.tsv','frames-0.tsv','field-authority.tsv'):
+        legacy_data[name] = b'earlier producer metadata\n'
+        (legacy/name).write_bytes(legacy_data[name])
+        (replay_bundle/name).symlink_to(legacy/name)
+    replay_config = dict(baseline=str(baseline),rebuilds=[],catalog=str(replay_catalog),
+                         target_resolver=None,image_btf=None,bundle=str(replay_bundle))
+    prepare_replay(replay_config,replay_out)
+    for name in ('image.tsv','functions.tsv','operations.tsv','field-authority.tsv'):
+        assert (replay_bundle/name).read_bytes() == (replay_out/name).read_bytes()
+    assert all((legacy/name).read_bytes()==data for name,data in legacy_data.items())
+    assert any(row.split('\t')[0]=='native_body'
+               for row in (replay_bundle/'functions.tsv').read_text().splitlines())
+    replacement = baseline/'replacement.o.gz'
+    replacement.write_bytes(snapshot.read_bytes())
+    replay_entry['object'] = str(replacement)
+    (baseline/'programs.json').write_text(json.dumps([replay_entry]))
+    prepare_replay(replay_config,replay_out)
+    assert (replay_bundle/'object-0.o').resolve() == replacement
+    # An all-native selection must retire a previous compiled publication plan.
+    (baseline/'programs.json').write_text('[]')
+    prepare_replay(replay_config,replay_out)
+    assert not (replay_bundle/'image.tsv').exists()
     # Census partitioning must preserve the same pre-load source metadata.
     from types import SimpleNamespace
     from tools.aot import census_export

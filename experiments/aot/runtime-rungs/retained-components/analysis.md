@@ -450,3 +450,29 @@ The shared `tools/aot/prepare.py` now includes only a named frame table in the g
 Both invocations use2048MiB guests. The prerequisite waits while memory is below12GiB before starting; memory recovery is infrastructure behavior, not a compiler/verifier failure. The shared loader executes the unchanged normal verification and trusted retry: the stub/private body verify, the state writer's native sequence is refused by normal verification and loads as trusted. Only bound syscalls publish.
 
 Limits and conclusion: a valid absent optional-frame field no longer creates a missing-file failure before load. The finite runtime matches the native file-mask, accept-error, BusyBox and virtio/console outputs and reports synchronous restoration of its published entries. The private body remains load-only; no independent post-detach byte snapshot, complete runtime, broad Source closure or sibling inline-holder acceptance is claimed. No complete composition, whole-image link or heavy guest starts; both standing resource holds remain active. LIVE owns AOT live replacement and MEASURE owns the numbers.
+
+## Replay bundles use the shared transaction preparer, 2026-11-04
+
+Question: does the retained-component replay handoff deliver the selected compiler objects and their complete publication metadata to the runtime owner?
+
+Setup: the retained Native1 verified syscall stub/private body and original Source state-writing syscall from the prior finite transaction. Their actual compiler component records are selected from the retained control bundle catalog and syscall catalog; baseline and replacement directories carry copies of those same bodies at different producer paths. This is a selection/staging exercise with unchanged emitted bytes, not a new Source semantic update. An initial setup assertion used the stub-only compiled catalog; the correct retained bundle catalog supplies the private member too. That setup diagnostic is retained separately and receives no compiler or kernel failure attribution.
+
+The existing replay function correctly prepares its canonical output, but its separate final-bundle symlink loop omits `operations.tsv` and field authority. It also leaves existing object links pointing to baseline producers after selecting replacements. The actual observation shows canonical `operations.tsv` present, the bundle sidecar absent and `object-0.o` still resolving to the old producer. The extended existing host case reproduces the missing operations sidecar.
+
+`tools/eval/whole_image/component_replay.py` now passes the resolved records to the existing `runtime.link.image.prepare`, preserving native exception records for the shared member-table writer. This removes the parallel list of selected filenames. The shared preparer owns objects, frames, operations, field authority and member rows, including replacement of stale object links. If there are no compiled entries, replay retires a previous publication plan; it does not execute an old transaction. No compiler/loader rule, binding mechanism, wrapper or admission gate is added.
+
+The migration control also reproduces writes through legacy bundle metadata symlinks into an earlier producer directory. The shared preparer now replaces its owned plan, frame/member/operations records and copied authority output before writing, preserving those old producer files. The existing host case initially fails that preservation assertion, then passes with the shared writer fix. This is output-file ownership at preparation time, not a check on a Linux call path.
+
+| Check | Result | Evidence under `results/link-runtime-replay-20261104/` |
+|---|---|---|
+| Actual retained replay before repair | Final bundle retains baseline producer and omits operations sidecar | `before.json`, `replay-config.json` |
+| Existing focused host case before repair | Fails on absent operations sidecar | `host-before-status.json`, `host-before.log` |
+| Host case before legacy metadata-writer repair | Fails old-producer preservation assertion | `host-metadata-before-status.json`, `host-metadata-before.log` |
+| Final host case | Pass,0.3233s outer invocation | `host-status.json`, `host.log` |
+| Actual replay after repair, original producer copies retired | Selected objects and image/member/operations sidecars match canonical output | `after.json` |
+| Final matching Native1 finite runtime | Pass,8.7169s | `final-kvm-status.json`, `final-kvm/` |
+| Native workload parity and bound syscall publication/detach | Pass | `final-kvm/comparison.csv`, `transaction-extract.json` |
+
+An initial delegate-only KVM run also passes11.3485s (`kvm-status.json`); the final run includes the metadata-writer repair. The KVM check uses the unchanged matching Native1 image and loader with its captured rule UAPI,2048MiB guests, and a fresh12GiB memory preflight. The verified bodies remain verified; the state writer retains its normal native-sequence refusal and trusted retry. The private body is load-only. The finite KVM sidecar is empty for operations and has no field-authority table; nonempty operations/authority transport, native-member preservation, retiring a no-entry plan and preservation of legacy producer metadata are host controls only. This does not qualify real operations-table replacement or an all-native runtime execution policy.
+
+Limits and conclusion: replay now uses the selected retained input set and the same preparation mechanism as direct transactions, preserving companion metadata rather than silently omitting it. The bound syscalls publish, native workloads agree and synchronous detach reports restoration, without an independent post-detach byte snapshot. Complete runtime, broad Source closure and sibling inline holders remain unqualified. No complete composition, whole-image link or heavy guest starts; both standing resource holds remain active. LIVE owns AOT live replacement; MEASURE owns the six numbers.

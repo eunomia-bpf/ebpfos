@@ -76,7 +76,7 @@ from source compilation to native-section replacement.
 | AOT compiler support | Remaining `tools/aot/` passes and utilities | Prepare constants, function sections, patch/unwind records and import diagnostics. |
 | AOT export runtime | `runtime/aot/` | Build-time loader/JIT export, runtime capture and native execution controls. |
 | Component API | `runtime/link/api.py`, `components.py`, `component_version.py` | Catalogs, component versions and entry-link lifecycle. |
-| Shared compile/load pipeline | `runtime/link/pipeline.py`, `image.py`, `image_link.c` | Compiler commands, image plans, verifier-first loading and trusted retry. |
+| Shared compile/load pipeline | `runtime/link/pipeline.py`, `image.py`, `image_link.c`, `tools/eval/whole_image/component_replay.py` | Compiler commands and one image preparer for direct/replayed transactions; verifier-first loading and trusted retry. |
 | Link compatibility and context | Remaining `runtime/link/` modules | Source/type contracts, imports, binding domains, migration and restoration. |
 | Link host support | `runtime/link/host/` | Host-side support for the shared link implementation. |
 | Native versions | `runtime/native/` | Build whole-source native versions, source imports and entry preparation. |

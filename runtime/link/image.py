@@ -345,6 +345,7 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
             # compiler table matters only when trusted loading needs it;
             # the kernel can also consume complete native BTF frame records.
             frames = f'frames-{index}.tsv'
+            (out / frames).unlink(missing_ok=True)
             (out / frames).write_text(''.join(f'{name}\t{size}\n' for name, size in sorted(sizes.items())))
         for entry in group:
             fields = [obj, entry['program'], entry['target'], entry['tier'], frames]
@@ -370,9 +371,14 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
     if not authorities:
         authority.unlink(missing_ok=True)
     elif next(iter(authorities)) != authority:
+        authority.unlink(missing_ok=True)
         shutil.copyfile(next(iter(authorities)), authority)
     plan = out / 'image.tsv'
+    # Older replay bundles linked metadata to their producer. Replace these
+    # owned outputs instead of writing through those links into old inputs.
+    plan.unlink(missing_ok=True)
     plan.write_text(''.join(lines))
+    (out/'operations.tsv').unlink(missing_ok=True)
     (out/'operations.tsv').write_text(''.join(tables))
     # A private source member can occur in several component objects. Keep
     # those copies so the transaction reports the weakest resident tier once
@@ -391,6 +397,7 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
         for refusal in json.loads(native.read_text()):
             for name in refusal['members']:
                 members.append((name, '-', '-', refusal['reason'], '-', 'null'))
+    (out/'functions.tsv').unlink(missing_ok=True)
     (out/'functions.tsv').write_text(''.join('\t'.join(row)+'\n' for row in sorted(set(members))))
     return plan
 

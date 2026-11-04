@@ -114,3 +114,10 @@ optional-frames-host,pass,2.857682090252638,results/link-runtime-frame-sentinel-
 optional-frames-native1-kvm,pass,22.67268803808838,results/link-runtime-frame-sentinel-20261104/kvm-status.json
 retained-dead-debug-control,diagnostic_completed_no_runtime_claim,0.056330595165491104,results/link-runtime-debug-memory-20261104/control-status.json
 retained-dead-debug-candidate,diagnostic_completed_no_runtime_claim,0.4131547147408128,results/link-runtime-debug-memory-20261104/status.json
+retained-replay-before,stale_bundle_missing_sidecar,,results/link-runtime-replay-20261104/before.json
+retained-replay-host-before,fail_missing_operations,0.4834586111828685,results/link-runtime-replay-20261104/host-before-status.json
+retained-replay-host,pass,0.3232958447188139,results/link-runtime-replay-20261104/host-status.json
+retained-replay-native1-kvm,pass,11.34853845462203,results/link-runtime-replay-20261104/kvm-status.json
+retained-replay-host-initial,pass,0.36456779297441244,results/link-runtime-replay-20261104/first-host-status.json
+retained-replay-metadata-before,fail_old_producer_write,0.43473896011710167,results/link-runtime-replay-20261104/host-metadata-before-status.json
+retained-replay-final-native1-kvm,pass,8.716918466612697,results/link-runtime-replay-20261104/final-kvm-status.json

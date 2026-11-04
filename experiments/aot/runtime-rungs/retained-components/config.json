@@ -201,5 +201,13 @@
     "control": "verify",
     "candidate": "strip-dead-debug-info,verify",
     "scope": "Host artifact diagnostic only; no peak-memory, KVM or runtime admission claim. No compiler/recipe change retained."
+  },
+  "retained_replay_bundle_20261104": {
+    "raw": "results/link-runtime-replay-20261104",
+    "inputs": "/workspaces/nums-inputs/build/runtime-replay",
+    "config": "/workspaces/nums-inputs/build/runtime-replay/replay.json",
+    "run": "/workspaces/nums-inputs/build/runtime-replay/run.json",
+    "guest_memory_mib": 2048,
+    "scope": "Replay delegates final bundling to existing runtime image preparer; actual finite selected-body loading/publication/parity/detach, host-only nonempty sidecar and empty-plan controls. Not complete runtime."
   }
 }

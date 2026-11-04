@@ -10,6 +10,7 @@ from pathlib import Path
 
 from runtime.link.components import Components
 from runtime.link.image_source import prepare_components
+from runtime.link.image import prepare
 
 
 def prepare_replay(config, output):
@@ -31,11 +32,14 @@ def prepare_replay(config, output):
     if config.get('bundle'):
         bundle = Path(config['bundle'])
         bundle.mkdir(parents=True, exist_ok=True)
-        for pattern in ('image.tsv', 'functions.tsv', 'object-*.o', 'frames-*.tsv'):
-            for path in Path(output).glob(pattern):
-                link = bundle/path.name
-                if not link.exists():
-                    link.symlink_to(path.resolve())
+        # The transaction preparer owns object staging and every companion
+        # record. Reusing a hand-picked symlink list loses operations/authority
+        # metadata and keeps old producers after a rebuilt component changes.
+        (bundle/'native.json').write_text(json.dumps(result[1])+'\n')
+        if result[0]:
+            prepare(result[0], bundle)
+        else:
+            (bundle/'image.tsv').unlink(missing_ok=True)
     return result
 
 
