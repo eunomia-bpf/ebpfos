@@ -3586,3 +3586,39 @@ interface pass the actual per-scope function check. The central table retains
 both failed pairings separately, records the published compatible companion
 and preserves all complete-image limitations. All TEST jobs have ended and
 own node scratch is removed.
+
+
+## Conditional callback/count KVM qualification, November 4
+
+Question: does the new checked callback/count relation preserve NULL-at-zero
+inputs while rejecting invalid callers and retaining executable behavior?
+
+Setup: the existing required-callback KVM check runs through make kvm-test
+on the matching VABI candidate kernel0b258056ca, with its fixed paired
+production frontends and current shared test/libbpf. The guest uses2048MiB.
+Exact paths/argv are results/test-20261104T170200Z/command.json.
+
+| Check | Result |
+|---|---|
+| Existing paired callback/count KVM | Pass,25.942740s outer/25.39s pytest |
+| Valid and malformed caller protocols | Expected typed-caller loading and NULL/nonzero/scalar/metadata refusals |
+| Zero-count caller execution | Expected zero result; execution driver returns0 |
+| Paired executable sections | Identical |
+
+The relation composes through ordinary typed calls and physical ABI slots,
+preserving the original explicit narrow-count conversion. It is checked
+metadata rather than an unconditional LLVM nonnull assumption, and grants no
+pointer ownership, field write, target set, effect or lifetime. The source
+rule is generic; no function-name exception is added by TEST.
+
+Limits: accepted nonzero-count Native callbacks are load controls here, not
+executed workloads. Component publication, full-rung A/B and canonical root
+admission are not established. The owner still records the callback-data
+referenced/trusted successor for uart_console_write. No coverage numbers or
+new canonical gain is inferred from the fixture.
+
+Conclusion: the current conditional input protocol passes its existing real
+KVM load/refusal and zero-count execution check. The function table records
+that scope. Commands, compiler controls, receipt summary and raw guest output
+remain under results/test-20261104T170200Z/; central170200Z.log/.rc0 is terminal.
+Own completed scratch is removed and no foreign source or job changed.

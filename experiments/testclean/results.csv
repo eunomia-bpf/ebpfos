@@ -343,3 +343,4 @@ test-20261104T165453Z,current target-qualified finite AOT replacement/rollback; 
 test-20261104T165453Z,new reader with legacy finite AOT metadata; owner KVM,pass,14.472343,results/live-scope/current-rungs/holder-coverage/legacy-status.json,LIVE46a23c58a4
 test-20261104T165453Z,mixed-tier staged-gzip Native1 runtime parity/restoration; owner KVM,pass,11.426322,results/link-runtime-prepared-intake-20261104/matching-kvm-status.json,LINKbd70a71289
 test-20261104T165453Z,AOT export explicit memory wait and actual batch KVM; full A pending,pass-batch-only,557.366922,results/test-20261104T165453Z/export-memory-owner.json,IMAGE9fc08c3226
+test-20261104T170200Z,conditional callback/count typed calls and zero-count execution,pass,25.942740,results/test-20261104T170200Z/receipt-summary.json,TEST after VABI2301f41890
