@@ -388,3 +388,12 @@ EBPFOS_AOTDEMO_BTF=/workspaces/plt-inputs/timing/plt/aot.vmlinux \
   python -m pytest --guest --kernel-image="$IMAGE" --guest-results="$OUTPUT" \
   -q runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image
 ```
+
+Forwarding-only callback data uses the same source-derived nominal protocol.
+EBPFOS_CALLBACK_FORWARD=1 in the existing callback-owner KVM check removes
+the independent data read, retains the original task and callback NULL guards,
+and offers a typed task, literal NULL, scalar address and incompatible callback.
+The descriptor preserves nullable typed data; it adds no instructions and
+does not establish callback effects, target sets or component publication.
+The existing host harness also checks erased/different/scalar-only formals,
+read-only roles and LLVM non-NULL promises without increasing the test count.

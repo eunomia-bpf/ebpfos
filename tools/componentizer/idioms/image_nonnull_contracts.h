@@ -370,7 +370,7 @@ inline bool requiresCallbackOwner(llvm::Argument &argument, bool *nullableResult
     if(!collect(call.getCalledOperand(),call,false))leaves.clear();
     return leaves;
   };
-  bool called=false;
+  bool called=false, forwarded=false;
   for(Instruction &instruction:instructions(function))if(auto *call=dyn_cast<CallBase>(&instruction)) {
     if(call->isInlineAsm())continue;
     auto targets=callbackTargets(*call);
@@ -393,7 +393,7 @@ inline bool requiresCallbackOwner(llvm::Argument &argument, bool *nullableResult
               !formal->getDWARFAddressSpace() && !qualified(formal->getAnnotations()) &&
               formal->getSizeInBits()==layout.getPointerSizeInBits(0) &&
               ordinary(formal->getBaseType(),true)==record;
-        }))called=true;
+        }))called=forwarded=true;
       }
     }
     auto *load=dyn_cast<LoadInst>(call->getCalledOperand()->stripPointerCasts());
@@ -436,7 +436,20 @@ inline bool requiresCallbackOwner(llvm::Argument &argument, bool *nullableResult
         &argument,instruction,dominance))return false;
     accesses.insert(&instruction);
   }
-  if(accesses.empty())return false;
+  if(accesses.empty()) {
+    // Passing the exact record to a guarded typed callback is itself a
+    // nominal data protocol. No dereference proves non-NULL here: retain
+    // literal NULL as an input, and let each callback argument check decide
+    // whether its selected path permits it. This grants no loaded-field
+    // value, writer permission, target set or provider effect.
+    if(!forwarded || argument.hasNonNullAttr() || argument.getDereferenceableBytes() ||
+        none_of(function,[&](BasicBlock &block) {
+          return isa<ReturnInst>(block.getTerminator()) &&
+              dominance.isReachableFromEntry(&block);
+        }))return false;
+    if(nullableResult)*nullableResult=true;
+    return true;
+  }
   // Explore the original CFG with only the incoming owner assumed non-NULL.
   // A non-nullable returning path must encounter a bounded owner access.
   // Nullable entries instead retain their original guard at every access:

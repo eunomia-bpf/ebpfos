@@ -1,0 +1,522 @@
+{
+  "question": "Preserve exact nominal callback data inputs whose only object use is forwarding to an own-body typed callback.",
+  "scope": "C direct calls only. No callee-chain callback target discovery, T or variadic repair.",
+  "base_main": "abb931c39e1dfcbbd76483501447d5aeb54ca05e",
+  "report_checkout_head": "4ce49eb871ba52600c5145cad791f8254209510b",
+  "source_contract": "All surviving callback PHI/select leaves retain original NULL guards and exact source prototypes; the forwarded data parameter is the identical complete pointer-bearing source record. With no independent bounded memory access, emit nullable arg:trusted, not a non-NULL promise. Existing explicit roles, address spaces, type qualifiers and LLVM non-NULL/dereferenceable promises are preserved.",
+  "before_header": "/workspaces/vabi-inputs/callback-forward-2026-11-04/tools__componentizer__idioms__image_nonnull_contracts.h.before",
+  "sdk": "/workspaces/vabi-inputs/callback-forward-2026-11-04/sdk",
+  "frontends": {
+    "before": "/workspaces/vabi-inputs/callback-forward-2026-11-04/baseline-codegen",
+    "after": "/workspaces/vabi-inputs/callback-forward-2026-11-04/candidate-codegen"
+  },
+  "preprocessing": {
+    "before": "/workspaces/vabi-inputs/callback-forward-2026-11-04/baseline.ii.gz",
+    "after": "/workspaces/vabi-inputs/callback-forward-2026-11-04/candidate.ii.gz"
+  },
+  "frontend_build": "/workspaces/vabi-inputs/callback-forward-2026-11-04/build-frontends.py",
+  "actual_link_commands": "/workspaces/vabi-inputs/callback-forward-2026-11-04/link-commands.json",
+  "compiler_libbpf": "/workspaces/vabi-inputs/callback-forward-2026-11-04/compiler-libbpf.a",
+  "kernel": {
+    "image": "/workspaces/vabi-inputs/callback-namespace-2026-11-04/after.bzImage",
+    "btf": "/workspaces/vabi-inputs/callback-namespace-2026-11-04/after.vmlinux",
+    "config": "/workspaces/vabi-inputs/callback-namespace-2026-11-04/after.config",
+    "repair_pin": "b063a45c7b0abc37ace80972539d859928209745",
+    "main_kernel_pin": "7ff91a2b0f0b50e214f7a72adecfc088e65b51a0",
+    "qualification": "Common retained b063 verifier image and recorded common overlay; subsequent 7ff91a2b0 changes only tools/lib/bpf/libbpf.c, no guest-kernel source. Current rebuilt libbpf is used for focused callers. No fresh whole Native49 build. Ablation and PLT disabled.",
+    "source_record": "experiments/verifier/2026-11-04-vabi-callback-namespace/config.json"
+  },
+  "cohort": {
+    "roots": 310,
+    "unsized_roots": 212,
+    "target_roots": 98,
+    "selection": "/workspaces/vabi-inputs/callback-targets-2026-11-03/selection.json",
+    "native49": "/workspaces/vabi-inputs/daily-2026-11-03/native49.o"
+  },
+  "recipes": {
+    "unit": "/workspaces/vabi-inputs/callback-forward-2026-11-04/unit.py",
+    "focused": "/workspaces/vabi-inputs/callback-forward-2026-11-04/focused.py",
+    "replay-e9": "/workspaces/vabi-inputs/callback-forward-2026-11-04/replay-e9.py",
+    "replay-class": "/workspaces/vabi-inputs/callback-forward-2026-11-04/replay-class.py",
+    "collect-class": "/workspaces/vabi-inputs/callback-forward-2026-11-04/collect-class.py"
+  },
+  "summary": {
+    "before": {
+      "tiers": {
+        "trusted": 268,
+        "pipeline_bug": 35,
+        "verified": 7
+      },
+      "classes": {
+        "pointer_provenance": 50,
+        "native_call_contract": 120,
+        "ownership": 6,
+        "btf_metadata": 72,
+        "pipeline_bug": 35,
+        "native_argument_width": 1,
+        "memory_bounds": 3,
+        "btf_prototype": 7,
+        "verified": 7,
+        "register_initialization": 1,
+        "field_authority": 5,
+        "program_context": 1,
+        "no_diagnostic": 1,
+        "loop_bound": 1
+      },
+      "callx_target_refusals": 72,
+      "input_buffer_refusals": 4,
+      "callback_object_mismatches": 0,
+      "callback_data_trust_refusals": 6,
+      "r1_callback_data_trust_refusals": 4
+    },
+    "after": {
+      "tiers": {
+        "trusted": 268,
+        "pipeline_bug": 35,
+        "verified": 7
+      },
+      "classes": {
+        "pointer_provenance": 52,
+        "native_call_contract": 120,
+        "btf_metadata": 72,
+        "ownership": 4,
+        "pipeline_bug": 35,
+        "native_argument_width": 1,
+        "memory_bounds": 3,
+        "btf_prototype": 7,
+        "verified": 7,
+        "register_initialization": 1,
+        "field_authority": 5,
+        "program_context": 1,
+        "no_diagnostic": 1,
+        "loop_bound": 1
+      },
+      "callx_target_refusals": 72,
+      "input_buffer_refusals": 4,
+      "callback_object_mismatches": 0,
+      "callback_data_trust_refusals": 4,
+      "r1_callback_data_trust_refusals": 2
+    },
+    "roots": 310,
+    "attempts": 620,
+    "newly_verified": [],
+    "lost_verified": [],
+    "cleared_callx": [],
+    "cleared_input_buffer": [],
+    "cleared_callback_data_trust": [
+      {
+        "function": "kmsg_poll",
+        "before_cause": "R1 must be referenced or trusted",
+        "next_cause": "Possibly NULL pointer passed to trusted arg0",
+        "next_category": "pointer_provenance",
+        "next_tier": "trusted"
+      },
+      {
+        "function": "ring_buffer_poll_wait",
+        "before_cause": "R1 must be referenced or trusted",
+        "next_cause": "Possibly NULL pointer passed to trusted arg0",
+        "next_category": "pointer_provenance",
+        "next_tier": "trusted"
+      }
+    ]
+  },
+  "emission": {
+    "roots": 310,
+    "identical_objects": 304,
+    "identical_executable_sections": 310
+  },
+  "final_emission": {
+    "roots": 310,
+    "identical_objects": 304,
+    "identical_executable_sections": 310
+  },
+  "descriptor_changes": [
+    {
+      "function": "kmsg_poll",
+      "before_tags": [
+        [
+          "arg:nullable",
+          1
+        ],
+        [
+          "arg:trusted",
+          1
+        ],
+        [
+          "arg:untrusted",
+          0
+        ]
+      ],
+      "after_tags": [
+        [
+          "arg:nullable",
+          0
+        ],
+        [
+          "arg:nullable",
+          1
+        ],
+        [
+          "arg:trusted",
+          0
+        ],
+        [
+          "arg:trusted",
+          1
+        ]
+      ],
+      "next_category": "pointer_provenance",
+      "next_cause": "Possibly NULL pointer passed to trusted arg0"
+    },
+    {
+      "function": "random_poll",
+      "before_tags": [
+        [
+          "arg:nullable",
+          1
+        ],
+        [
+          "arg:trusted",
+          1
+        ],
+        [
+          "arg:untrusted",
+          0
+        ]
+      ],
+      "after_tags": [
+        [
+          "arg:nullable",
+          0
+        ],
+        [
+          "arg:nullable",
+          1
+        ],
+        [
+          "arg:trusted",
+          0
+        ],
+        [
+          "arg:trusted",
+          1
+        ]
+      ],
+      "next_category": "pipeline_bug",
+      "next_cause": ""
+    },
+    {
+      "function": "do_attribute_container_device_trigger_safe",
+      "before_tags": [
+        [
+          "arg:trusted",
+          1
+        ],
+        [
+          "arg:untrusted",
+          0
+        ]
+      ],
+      "after_tags": [
+        [
+          "arg:nullable",
+          0
+        ],
+        [
+          "arg:trusted",
+          0
+        ],
+        [
+          "arg:trusted",
+          1
+        ]
+      ],
+      "next_category": "btf_metadata",
+      "next_cause": "callx requires a non-NULL trusted BTF function pointer"
+    },
+    {
+      "function": "ring_buffer_poll_wait",
+      "before_tags": [
+        [
+          "arg:nullable",
+          3
+        ],
+        [
+          "arg:trusted",
+          3
+        ],
+        [
+          "arg:untrusted",
+          0
+        ],
+        [
+          "arg:untrusted",
+          2
+        ]
+      ],
+      "after_tags": [
+        [
+          "arg:nullable",
+          2
+        ],
+        [
+          "arg:nullable",
+          3
+        ],
+        [
+          "arg:trusted",
+          2
+        ],
+        [
+          "arg:trusted",
+          3
+        ],
+        [
+          "arg:untrusted",
+          0
+        ]
+      ],
+      "next_category": "pointer_provenance",
+      "next_cause": "Possibly NULL pointer passed to trusted arg0"
+    },
+    {
+      "function": "event_trigger_set_filter",
+      "before_tags": [
+        [
+          "arg:untrusted",
+          0
+        ],
+        [
+          "arg:untrusted",
+          1
+        ],
+        [
+          "arg:untrusted",
+          3
+        ]
+      ],
+      "after_tags": [
+        [
+          "arg:nullable",
+          1
+        ],
+        [
+          "arg:nullable",
+          3
+        ],
+        [
+          "arg:trusted",
+          1
+        ],
+        [
+          "arg:trusted",
+          3
+        ],
+        [
+          "arg:untrusted",
+          0
+        ]
+      ],
+      "next_category": "btf_metadata",
+      "next_cause": "callx requires a non-NULL trusted BTF function pointer"
+    },
+    {
+      "function": "event_trigger_reset_filter",
+      "before_tags": [
+        [
+          "arg:trusted",
+          0
+        ],
+        [
+          "arg:untrusted",
+          1
+        ]
+      ],
+      "after_tags": [
+        [
+          "arg:nullable",
+          1
+        ],
+        [
+          "arg:trusted",
+          0
+        ],
+        [
+          "arg:trusted",
+          1
+        ]
+      ],
+      "next_category": "pointer_provenance",
+      "next_cause": "Possibly NULL pointer passed to trusted arg0"
+    }
+  ],
+  "e9": {
+    "before": {
+      "run_id": "vabi-callback-forward-before",
+      "scope": "views_and_write_scopes",
+      "capabilities": "B;E;G;P;R;T;W",
+      "predicted": 20,
+      "predicted_and_passed": 3,
+      "predicted_but_failed": 17,
+      "passed_unpredicted": 0,
+      "actual_sample_verified": 3,
+      "actual_sample_total": 250,
+      "sample_tiers": {
+        "pipeline_bug": 36,
+        "trusted": 211,
+        "verified": 3
+      },
+      "sample_barriers": {
+        "unresolved_symbol": 36,
+        "memory_write_authority": 4,
+        "native_sequence": 71,
+        "native_call_contract": 72,
+        "btf_metadata": 7,
+        "field_authority": 7,
+        "btf_prototype": 7,
+        "pointer_provenance": 31,
+        "program_context": 1,
+        "memory_bounds": 5,
+        "register_initialization": 1,
+        "no_diagnostic": 1,
+        "return_abi": 1,
+        "verifier_limit": 1,
+        "offset_bounds": 2
+      },
+      "target_tiers": {
+        "trusted": 21,
+        "not_in_configuration": 4
+      },
+      "newly_verified_vs_original_trusted_sample": 3,
+      "retained_historical_successes": [
+        "lpit_read_residency_count_address",
+        "test_ti_thread_flag"
+      ],
+      "prediction_misses": [
+        "blk_rq_set_mixed_merge",
+        "static_call_site_cmp",
+        "acpi_ut_get_region_name",
+        "memcmp_pages",
+        "__kfifo_out_linear_r",
+        "acpi_pci_link_check_possible",
+        "btf_record_equal",
+        "virtqueue_reset_packed",
+        "btf_kfunc_kop_set_contains",
+        "srcu_batches_completed",
+        "nr_free_zone_pages",
+        "vp_bus_name",
+        "bpf_prog_array_delete_safe",
+        "virtqueue_dma_dev",
+        "pnp_is_active",
+        "acpi_pci_power_manageable",
+        "rb_insert_color"
+      ],
+      "passed_unpredicted_functions": [],
+      "canonical_load_attempts": 271,
+      "preflight_load_attempts": 0,
+      "unavailable_targets": [
+        "ext4_file_read_iter",
+        "unix_stream_sendmsg",
+        "tcp_sendmsg",
+        "tcp_recvmsg"
+      ]
+    },
+    "after": {
+      "run_id": "vabi-callback-forward-after",
+      "scope": "views_and_write_scopes",
+      "capabilities": "B;E;G;P;R;T;W",
+      "predicted": 20,
+      "predicted_and_passed": 3,
+      "predicted_but_failed": 17,
+      "passed_unpredicted": 0,
+      "actual_sample_verified": 3,
+      "actual_sample_total": 250,
+      "sample_tiers": {
+        "pipeline_bug": 36,
+        "trusted": 211,
+        "verified": 3
+      },
+      "sample_barriers": {
+        "unresolved_symbol": 36,
+        "memory_write_authority": 4,
+        "native_sequence": 71,
+        "native_call_contract": 72,
+        "btf_metadata": 7,
+        "field_authority": 7,
+        "btf_prototype": 7,
+        "pointer_provenance": 31,
+        "program_context": 1,
+        "memory_bounds": 5,
+        "register_initialization": 1,
+        "no_diagnostic": 1,
+        "return_abi": 1,
+        "verifier_limit": 1,
+        "offset_bounds": 2
+      },
+      "target_tiers": {
+        "trusted": 21,
+        "not_in_configuration": 4
+      },
+      "newly_verified_vs_original_trusted_sample": 3,
+      "retained_historical_successes": [
+        "lpit_read_residency_count_address",
+        "test_ti_thread_flag"
+      ],
+      "prediction_misses": [
+        "blk_rq_set_mixed_merge",
+        "static_call_site_cmp",
+        "acpi_ut_get_region_name",
+        "memcmp_pages",
+        "__kfifo_out_linear_r",
+        "acpi_pci_link_check_possible",
+        "btf_record_equal",
+        "virtqueue_reset_packed",
+        "btf_kfunc_kop_set_contains",
+        "srcu_batches_completed",
+        "nr_free_zone_pages",
+        "vp_bus_name",
+        "bpf_prog_array_delete_safe",
+        "virtqueue_dma_dev",
+        "pnp_is_active",
+        "acpi_pci_power_manageable",
+        "rb_insert_color"
+      ],
+      "passed_unpredicted_functions": [],
+      "canonical_load_attempts": 271,
+      "preflight_load_attempts": 0,
+      "unavailable_targets": [
+        "ext4_file_read_iter",
+        "unix_stream_sendmsg",
+        "tcp_sendmsg",
+        "tcp_recvmsg"
+      ]
+    }
+  },
+  "e9_emission": {
+    "all_objects_identical": true,
+    "canonical_roots": 275
+  },
+  "focused": {
+    "host_controls": 76,
+    "load_controls": 30,
+    "new_forward_data_loads": {
+      "before": 0,
+      "after": 3,
+      "cases": 5
+    },
+    "executions": 256,
+    "native_callbacks_executed": 0,
+    "log": "results/vabi-callback-forward-focused.log",
+    "receipts": "results/vabi-callback-forward-2026-11-04/focused/callback-owner/candidate"
+  },
+  "raw": "results/vabi-callback-forward-2026-11-04",
+  "cleanup": {
+    "allocated_bytes_reclaimed": 374501376,
+    "dedup_allocated_bytes": 342269952,
+    "dedup_paths_preserved": 944,
+    "scratch_allocated_bytes": 32231424,
+    "scratch_removed": "/var/tmp/vabi-callback-forward",
+    "initial_cleanup": "No superseded unreferenced own scratch or running jobs found. Historical named inputs retained.",
+    "inputs_allocated_bytes_after_cleanup": 11417399296
+  }
+}

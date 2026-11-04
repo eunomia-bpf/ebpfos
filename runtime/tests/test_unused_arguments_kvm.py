@@ -428,6 +428,7 @@ def test_callback_owner_arguments(request, tmp_path):
     callback_input=bool(os.environ.get('EBPFOS_CALLBACK_INPUT'))
     callback_namespace=os.environ.get('EBPFOS_CALLBACK_NAMESPACE')
     callback_joins=bool(os.environ.get('EBPFOS_CALLBACK_JOIN'))
+    callback_forward=bool(os.environ.get('EBPFOS_CALLBACK_FORWARD'))
     if not candidate or not baseline or not supplied:
         pytest.skip('set paired production codegens and matching image BTF')
     output=request.config.getoption('--guest-results')/'callback-owner'
@@ -585,7 +586,10 @@ __attribute__((noinline)) unsigned long long invoke_input(
     , int (*other)(struct task_struct *)
 #endif
     ) {
-#ifdef CALLBACK_JOIN
+#ifdef CALLBACK_FORWARD
+  if (!task) return 0;
+  if (callback) callback(task);
+#elif defined(CALLBACK_JOIN)
   if (!task->pid) return 0;
   int (*selected)(struct task_struct *);
   if (task->prio) {
@@ -624,6 +628,7 @@ char LICENSE[] SEC("license")="GPL";
             run(['clang-18','-target','bpf','-O2','-g','-Xclang','-disable-llvm-passes',
                  *includes,*(['-funsigned-char'] if callback_namespace else []),
                  *(['-DCALLBACK_JOIN'] if callback_joins else []),
+                 *(['-DCALLBACK_FORWARD'] if callback_forward else []),
                  f'-DINPUT_CASE={case}','-emit-llvm','-c',data_caller,'-o',original])
             run(['opt-18','-passes=function(mem2reg,instcombine,simplifycfg)',original,'-o',bc])
             for arm,codegen in [('before',baseline),('after',candidate)]:
@@ -689,9 +694,9 @@ char LICENSE[] SEC("license")="GPL";
     callers={arm:list(csv.DictReader(io.StringIO(caller_read(arm+'-callers.csv'))))
              for arm in ['before','after']}
     (output/'caller-verdicts.json').write_text(json.dumps(callers,indent=2)+'\n')
-    assert [r['loaded']for r in callers['before']]==(['1','0'] if callback_input and not callback_joins else ['0','0']),callers
+    assert [r['loaded']for r in callers['before']]==(['1','0'] if callback_forward or callback_input and not callback_joins else ['0','0']),callers
     assert [r['loaded']for r in callers['after']]==['1','0'],callers
-    if not callback_input or callback_joins:
+    if not callback_forward and (not callback_input or callback_joins):
         assert 'callx requires'in caller_read('before-caller-0.verifier')
     assert 'typed pointer requires a pointer or literal NULL'in caller_read('after-caller-1.verifier')
     assert caller_read('caller-execution.rc').strip() == '0'
@@ -707,7 +712,7 @@ char LICENSE[] SEC("license")="GPL";
               for arm in ['before','after']}
         (output/'data-verdicts.json').write_text(json.dumps(data,indent=2)+'\n')
         assert [r['loaded'] for r in data['before']]==['0']*5,data
-        expected=['1','1','0','0','0'] if callback_namespace=='after' else ['0']*5
+        expected=(['1','1','0','0','1'] if callback_forward else ['1','1','0','0','0']) if callback_namespace=='after' else ['0']*5
         assert [r['loaded'] for r in data['after']]==expected,data
         for case in [0,1]:
             assert 'fixed memory cannot erase typed write authority' in caller_read(f'before-data-{case}.verifier')

@@ -198,9 +198,11 @@ static void ownerRequirement(StringRef name,StringRef body,bool expected,
 
 // A callback's exact data formal must not be reduced to a byte-view input.
 // Each mode goes through the production descriptor and preserves other args.
-static void callbackInputRequirement(unsigned mode,bool expected) {
+static void callbackInputRequirement(unsigned mode,bool expected,bool noAccess=false,
+    bool llvmNonnull=false) {
   LLVMContext context;SMDiagnostic error;
-  bool formalTarget=mode==3, noAccess=mode==4, unguarded=mode==5;
+  bool formalTarget=mode==3, unguarded=mode==5;
+  noAccess|=mode==4;
   std::string body="define i64 @entry(ptr %data,ptr %target,i1 %skip) {\n";
   if(!noAccess)body+="%observed=load i64,ptr %data\n";
   if(mode>=10)body+=R"(
@@ -263,21 +265,30 @@ static void callbackInputRequirement(unsigned mode,bool expected) {
       debug.getOrCreateArray(roles));
   debug.createParameterVariable(scope,"target",2,file,1,target,true);
   debug.finalize();
+  if(llvmNonnull)function->getArg(0)->addAttr(Attribute::NonNull);
   unsigned before=function->getInstructionCount();
   ebpfos::describeCallbackOwnerArguments(*module);
-  bool trusted=false;
+  bool trusted=false,nullable=false;
   for(auto *node:scope->getRetainedNodes())if(auto *variable=dyn_cast<DILocalVariable>(node))
     if(variable->getArg()==1)for(auto &tag:variable->getAnnotations()->operands())
-      trusted|=cast<MDString>(cast<MDNode>(tag)->getOperand(1))->getString()=="arg:trusted";
-  if(trusted!=expected || before!=function->getInstructionCount() ||
-      function->getArg(0)->hasNonNullAttr() || verifyModule(*module,&errs()) ||
+      {
+        auto value=cast<MDString>(cast<MDNode>(tag)->getOperand(1))->getString();
+        trusted|=value=="arg:trusted";nullable|=value=="arg:nullable";
+      }
+  if(trusted!=expected || nullable!=(expected && noAccess) ||
+      before!=function->getInstructionCount() ||
+      function->getArg(0)->hasNonNullAttr()!=llvmNonnull || verifyModule(*module,&errs()) ||
       ebpfos::describeCallbackOwnerArguments(*module)) {
     errs()<<"callback input mismatch mode="<<mode<<" trusted="<<trusted<<'\n';std::exit(41);
   }
   ++cases;
 }
 int main() {
-  for(unsigned mode=0;mode<12;++mode)callbackInputRequirement(mode,mode==0 || mode==3 || mode==10);
+  for(unsigned mode=0;mode<12;++mode)callbackInputRequirement(mode,mode==0 || mode==3 || mode==4 || mode==10);
+  for(unsigned mode:{0u,1u,2u,3u,5u,9u})
+    callbackInputRequirement(mode,mode==0 || mode==3,true);
+  callbackInputRequirement(8,false,true);
+  callbackInputRequirement(0,false,true,true);
   const char *checkedOwner=R"(
     %fn=load ptr,ptr %owner
     %ok=icmp ne ptr %fn,null
