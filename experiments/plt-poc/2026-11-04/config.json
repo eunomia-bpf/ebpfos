@@ -308,5 +308,70 @@
     "C4.active_IBT": "not measured"
   },
   "recommendation": "Do not replace the current routes with this PoC.",
-  "final_report_review": "Prior cost/stub matrices,80F1identity rows, tightened held tests, strengthened S1 and final report independently reviewed. No blocking finding remains. Unmeasured items and literal C2 miss explicit."
+  "final_report_review": "Prior cost/stub matrices,80F1identity rows, tightened held tests, strengthened S1 and final report independently reviewed. No blocking finding remains. Unmeasured items and literal C2 miss explicit.",
+  "continuation": {
+    "priority_order": [
+      "1 worker-context measurement only",
+      "2 process/file/request selection",
+      "3 many-version dispatch cost",
+      "4 composite binding in data",
+      "5 tracing compatibility"
+    ],
+    "new_production_checks": false,
+    "design_documents_changed": false,
+    "old_routes_changed": false,
+    "worker_measurement": {
+      "status": "pass, measured limit",
+      "raw": "results/plt-poc-2026-11-04/workers-current",
+      "boots": 5,
+      "phases": 5,
+      "contexts_per_phase": 6,
+      "calls_per_cell": 1000000,
+      "counted_calls": 150000000,
+      "native_calls": 95000000,
+      "selected_calls": 55000000,
+      "other_calls": 0,
+      "checks_passed": 1271,
+      "pmu_samples": 150,
+      "pmu_errors": 0,
+      "multiplexed_samples": 0,
+      "host_boot_id": "c0563a71-0de8-48b4-ac17-c576bc815757",
+      "configuration": {
+        "EBPFOS_PLT": true,
+        "IO_URING": true,
+        "KPROBES": true,
+        "KPROBE_EVENTS": true
+      },
+      "policy": "No added worker-context policy. Existing token-based task dispatch and existing interrupt/PF_KTHREAD defaults remain. No new task_work or io_uring production hook.",
+      "observations": [
+        "All no-rule and rollback cells return native17.",
+        "Selected/reselected user task_work and SQPOLL return BPF101. Tested io-wq always returns native17.",
+        "SQPOLL keeps its inherited selected token after detach:5M selected calls across five boots. Other detached cells return native17.",
+        "Both PF_IO_WORKER and PF_USER_WORKER are set on SQPOLL and io-wq:task_flags4210768. USER_WORKER-only execution not measured."
+      ],
+      "limits": [
+        "Queued-default guarantee is a miss. Worker flags alone do not choose default; tested executor results differ.",
+        "One million calls inside each callback/request,not one million separate requests.",
+        "Absolute timings/instruction counts include loop instrumentation and different native/BPF bodies; they are not dispatch overhead. Shared-host timing spread is large.",
+        "Rollback can retire an old stub during a measurement loop. SQPOLL leases keep an old selection and stub alive after detach until worker teardown.",
+        "Raw wrong counts compare with a default-reference expected value; they are not unexpected-return counts. Native/selected/other counters give actual outcomes.",
+        "Earlier continuation-workers-fixed five-boot results used the now-removed uncommitted worker policy and are excluded from this current-behavior report.",
+        "Shared-checkout build includes concurrent kernel source; this report identifies the tested image and functional results,not a clean-source byte identity."
+      ],
+      "thread_regression": {
+        "status": "pass",
+        "raw": "results/plt-poc-2026-11-04/workers-current/thread-regression",
+        "seconds": 26.56
+      },
+      "production_commit": "f488032d395cddea03b5af1708ea980e9bfa4b33",
+      "native_build_number": 17,
+      "aot_build_number": 18
+    },
+    "remaining": {
+      "2": "pending",
+      "3": "pending",
+      "4": "pending",
+      "5": "pending"
+    }
+  }
 }
