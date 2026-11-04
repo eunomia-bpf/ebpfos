@@ -281,3 +281,4 @@ arch/x86/net/bpf_jit_native.h,native_image_alloc,if (offset > INT_MAX || source-
 arch/x86/net/bpf_jit_native.h,native_image_alloc,if (source->sh_link >= seq->elf->e_shnum),3da74a6f8c73363e8027924e93bac8e7e19c5bf5
 arch/x86/net/bpf_jit_native.h,native_image_alloc,if (source->sh_info >= seq->elf->e_shnum),3da74a6f8c73363e8027924e93bac8e7e19c5bf5
 arch/x86/net/bpf_jit_native.h,native_aot_data,if (size > U32_MAX),3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+kernel/bpf/backtrack.c,backtrack_insn,if (!sequence),8a11840809705d2c5537446c669983944e05dd13
