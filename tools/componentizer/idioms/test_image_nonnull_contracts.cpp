@@ -9,6 +9,7 @@
 #include <set>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 using namespace llvm;
 static unsigned cases;
 static void control(const char *name, std::set<std::string> tags,
@@ -202,7 +203,24 @@ static void callbackInputRequirement(unsigned mode,bool expected) {
   bool formalTarget=mode==3, noAccess=mode==4, unguarded=mode==5;
   std::string body="define i64 @entry(ptr %data,ptr %target,i1 %skip) {\n";
   if(!noAccess)body+="%observed=load i64,ptr %data\n";
-  if(mode==6)body+="%v=call i64 @direct(ptr %data)\nret i64 %observed\n}\ndeclare i64 @direct(ptr)\n";
+  if(mode>=10)body+=R"(
+    br i1 %skip,label %left,label %right
+  left: %first=load ptr,ptr %target
+    %one=icmp ne ptr %first,null
+    br i1 %one,label %join,label %done
+  right:
+  )"+std::string(mode==11 ? "%address=getelementptr i8,ptr %data,i64 8\n":
+                            "%address=getelementptr i8,ptr %target,i64 0\n")+R"(
+    %second=load ptr,ptr %address
+    %two=icmp ne ptr %second,null
+    br i1 %two,label %join,label %done
+  join: %chosen=phi ptr [%first,%left],[%second,%right]
+    %v=call i64 %chosen(ptr %data)
+    ret i64 %observed
+  done: ret i64 %observed
+  }
+  )";
+  else if(mode==6)body+="%v=call i64 @direct(ptr %data)\nret i64 %observed\n}\ndeclare i64 @direct(ptr)\n";
   else {
     if(!formalTarget)body+="%fn=load ptr,ptr %target\n";
     std::string fn=formalTarget ? "%target":"%fn";
@@ -259,7 +277,7 @@ static void callbackInputRequirement(unsigned mode,bool expected) {
   ++cases;
 }
 int main() {
-  for(unsigned mode=0;mode<10;++mode)callbackInputRequirement(mode,mode==0 || mode==3);
+  for(unsigned mode=0;mode<12;++mode)callbackInputRequirement(mode,mode==0 || mode==3 || mode==10);
   const char *checkedOwner=R"(
     %fn=load ptr,ptr %owner
     %ok=icmp ne ptr %fn,null
@@ -319,6 +337,56 @@ int main() {
     ret i64 %v2
   done2: ret i64 0
   )",true);
+  const std::string joinedOwner=R"(
+  start: br i1 %c,label %left,label %right
+  left: %first=load ptr,ptr %owner
+    %one=icmp ne ptr %first,null
+    br i1 %one,label %join,label %done
+  right: %second=load ptr,ptr %owner
+    %two=icmp ne ptr %second,null
+    br i1 %two,label %join,label %done
+  join: %chosen=phi ptr [%first,%left],[%second,%right]
+    %v=call i64 %chosen()
+    ret i64 %v
+  done: ret i64 0
+  )";
+  ownerRequirement("guarded callback PHI",joinedOwner,true);
+  auto missingEdge=joinedOwner;
+  auto at=missingEdge.find("br i1 %two,label %join,label %done");
+  missingEdge.replace(at,strlen("br i1 %two,label %join,label %done"),"br label %join");
+  ownerRequirement("unguarded callback PHI edge",missingEdge,false);
+  auto reload=joinedOwner;
+  at=reload.find("%one=icmp");reload.insert(at,"%again=load ptr,ptr %owner\n    ");
+  at=reload.find("[%first,%left]");reload.replace(at,strlen("[%first,%left]"),"[%again,%left]");
+  ownerRequirement("callback reload has no borrowed guard",reload,false);
+  const std::string selectedOwner=R"(
+    %first=load ptr,ptr %owner
+    %second=load ptr,ptr %owner
+    %chosen=select i1 %c,ptr %first,ptr %second
+    %ok=icmp ne ptr %chosen,null
+    br i1 %ok,label %call,label %done
+  call: %v=call i64 %chosen()
+    ret i64 %v
+  done: ret i64 0
+  )";
+  ownerRequirement("guarded callback select",selectedOwner,true);
+  auto nullableSelection=selectedOwner;
+  at=nullableSelection.find("ptr %second\n");
+  nullableSelection.replace(at,strlen("ptr %second"),"ptr null");
+  ownerRequirement("guarded NULL alternative",nullableSelection,true);
+  auto encodedSelection=selectedOwner;
+  at=encodedSelection.find("%second=load ptr,ptr %owner");
+  encodedSelection.replace(at,strlen("%second=load ptr,ptr %owner"),"%second=inttoptr i64 1 to ptr");
+  ownerRequirement("integer callback alternative",encodedSelection,false);
+  ownerRequirement("callback PHI cycle",R"(
+  start: %first=load ptr,ptr %owner
+    %ok=icmp ne ptr %first,null
+    br i1 %ok,label %loop,label %done
+  loop: %chosen=phi ptr [%first,%start],[%chosen,%loop]
+    %v=call i64 %chosen()
+    br i1 %c,label %loop,label %done
+  done: ret i64 0
+  )",false);
   ownerRequirement("typed owner",checkedOwner,true);
   ownerRequirement("source ABI layout",checkedOwner,true,"",false,false,false,"bpf:abi-align:8");
   ownerRequirement("malformed ABI layout",checkedOwner,false,"",false,false,false,"bpf:abi-align:3");

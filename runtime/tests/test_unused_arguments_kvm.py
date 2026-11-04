@@ -427,6 +427,7 @@ def test_callback_owner_arguments(request, tmp_path):
     optional_owner=bool(os.environ.get('EBPFOS_CALLBACK_OPTIONAL_OWNER'))
     callback_input=bool(os.environ.get('EBPFOS_CALLBACK_INPUT'))
     callback_namespace=os.environ.get('EBPFOS_CALLBACK_NAMESPACE')
+    callback_joins=bool(os.environ.get('EBPFOS_CALLBACK_JOIN'))
     if not candidate or not baseline or not supplied:
         pytest.skip('set paired production codegens and matching image BTF')
     output=request.config.getoption('--guest-results')/'callback-owner'
@@ -525,8 +526,20 @@ __attribute__((noinline)) unsigned long long invoke_owner(struct clock_event_dev
  if (skip) return 17;
 #endif
  if (!dev) return 0;
+#ifdef CALLBACK_JOIN
+ int (*callback)(struct clock_event_device *);
+ if (dev->next_event) {
+   callback=dev->tick_resume;
+   if (!callback) return 0;
+ } else {
+   callback=dev->set_state_shutdown;
+   if (!callback) return 0;
+ }
+ callback(dev);
+#else
  int (*callback)(struct clock_event_device *) = dev->tick_resume;
  if (callback) callback(dev);
+#endif
  return 0;
 }
 SEC("syscall") unsigned long long control(void *ctx) {
@@ -542,6 +555,7 @@ char LICENSE[] SEC("license") = "GPL";
         original=tmp_path/f'caller-original-{case}.bc';bc=tmp_path/f'caller-{case}.bc'
         run(['clang-18','-target','bpf','-O2','-g','-Xclang','-disable-llvm-passes',
              *includes, *(['-DOPTIONAL_OWNER'] if optional_owner else []),
+             *(['-DCALLBACK_JOIN'] if callback_joins else []),
              f'-DBAD_OWNER={case}','-emit-llvm','-c',caller,'-o',original])
         run(['opt-18','-passes=function(mem2reg,instcombine,simplifycfg)',original,'-o',bc])
         for arm,codegen in [('before',baseline),('after',candidate)]:
@@ -560,9 +574,31 @@ typedef __u32 __wsum;
 #include <bpf/bpf_helpers.h>
 extern int wake_up_process(struct task_struct *) __ksym;
 extern unsigned long long sched_clock(void) __ksym;
+#ifdef CALLBACK_JOIN
+#define CALLBACK_PAIR(cb) cb, cb
+#else
+#define CALLBACK_PAIR(cb) cb
+#endif
 __attribute__((noinline)) unsigned long long invoke_input(
-    struct task_struct *task, int (*callback)(struct task_struct *)) {
+    struct task_struct *task, int (*callback)(struct task_struct *)
+#ifdef CALLBACK_JOIN
+    , int (*other)(struct task_struct *)
+#endif
+    ) {
+#ifdef CALLBACK_JOIN
+  if (!task->pid) return 0;
+  int (*selected)(struct task_struct *);
+  if (task->prio) {
+    if (!callback) return 0;
+    selected=callback;
+  } else {
+    if (!other) return 0;
+    selected=other;
+  }
+  selected(task);
+#else
   if (task->pid && callback) callback(task);
+#endif
   return 0;
 }
 SEC("syscall") unsigned long long control(void *ctx) {
@@ -574,11 +610,11 @@ SEC("syscall") unsigned long long control(void *ctx) {
   struct task_struct *task=(struct task_struct *)bpf_get_current_task_btf();
 #endif
 #if INPUT_CASE == 1
-  return invoke_input(task,wake_up_process);
+  return invoke_input(task,CALLBACK_PAIR(wake_up_process));
 #elif INPUT_CASE == 3
-  return invoke_input(task,(int (*)(struct task_struct *))sched_clock);
+  return invoke_input(task,CALLBACK_PAIR((int (*)(struct task_struct *))sched_clock));
 #else
-  return invoke_input(task,0);
+  return invoke_input(task,CALLBACK_PAIR(0));
 #endif
 }
 char LICENSE[] SEC("license")="GPL";
@@ -587,6 +623,7 @@ char LICENSE[] SEC("license")="GPL";
             original=tmp_path/f'data-original-{case}.bc';bc=tmp_path/f'data-{case}.bc'
             run(['clang-18','-target','bpf','-O2','-g','-Xclang','-disable-llvm-passes',
                  *includes,*(['-funsigned-char'] if callback_namespace else []),
+                 *(['-DCALLBACK_JOIN'] if callback_joins else []),
                  f'-DINPUT_CASE={case}','-emit-llvm','-c',data_caller,'-o',original])
             run(['opt-18','-passes=function(mem2reg,instcombine,simplifycfg)',original,'-o',bc])
             for arm,codegen in [('before',baseline),('after',candidate)]:
@@ -634,10 +671,14 @@ char LICENSE[] SEC("license")="GPL";
                    for arm in ['before','after']),rows
 
     if callback_input:
-        # The raw fixture's nullable byte view stops before the callback;
-        # the candidate checks the source-required nominal object. It still
-        # cannot publish an unknown target or grant lifetime/effect facts.
-        assert "R1 invalid mem access 'mem_or_null'" in rows['before',6]['rejection'],rows
+        # The preceding raw-buffer baseline stops before the callback.
+        # Joined-target mode uses modern compilers on both sides; their
+        # existing direct data-object contract is unchanged here.
+        if callback_joins:
+            row=rows['before',6]
+            assert row['verified_error']=='-95' and verifier_failure(row['rejection'])[0]=='no terminating verifier diagnostic',rows
+        else:
+            assert "R1 invalid mem access 'mem_or_null'" in rows['before',6]['rejection'],rows
         row=rows['after',6]
         assert row['verified_error']=='-95' and verifier_failure(row['rejection'])[0]=='no terminating verifier diagnostic',rows
         assert all(rows[arm,7]['tier']!='verified' and 'R1 must be referenced or trusted' in rows[arm,7]['rejection']
@@ -648,9 +689,9 @@ char LICENSE[] SEC("license")="GPL";
     callers={arm:list(csv.DictReader(io.StringIO(caller_read(arm+'-callers.csv'))))
              for arm in ['before','after']}
     (output/'caller-verdicts.json').write_text(json.dumps(callers,indent=2)+'\n')
-    assert [r['loaded']for r in callers['before']]==(['1','0'] if callback_input else ['0','0']),callers
+    assert [r['loaded']for r in callers['before']]==(['1','0'] if callback_input and not callback_joins else ['0','0']),callers
     assert [r['loaded']for r in callers['after']]==['1','0'],callers
-    if not callback_input:
+    if not callback_input or callback_joins:
         assert 'callx requires'in caller_read('before-caller-0.verifier')
     assert 'typed pointer requires a pointer or literal NULL'in caller_read('after-caller-1.verifier')
     assert caller_read('caller-execution.rc').strip() == '0'

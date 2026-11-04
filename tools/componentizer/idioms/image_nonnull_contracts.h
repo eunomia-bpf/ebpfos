@@ -329,32 +329,85 @@ inline bool requiresCallbackOwner(llvm::Argument &argument, bool *nullableResult
   };
   const bool pointerData=hasPointerStorage(record);
   DominatorTree dominance(function);
+  // A source join preserves each exact loaded value and its original NULL
+  // edge. This checks the selected alternatives, not a non-NULL field
+  // invariant, and never follows a callee or invents a callback target.
+  auto callbackTargets=[&](CallBase &call) {
+    SmallVector<Value *,4> leaves;
+    SmallPtrSet<Value *,16> active;
+    std::function<bool(Value *,Instruction &,bool)> collect=
+        [&](Value *value,Instruction &site,bool guarded) {
+      value=value->stripPointerCasts();
+      if(!value->getType()->isPointerTy() || value->getType()->getPointerAddressSpace() ||
+          !active.insert(value).second)return false;
+      auto leave=make_scope_exit([&]{active.erase(value);});
+      guarded|=image_nonnull_detail::sourceNonnullByBranch(value,site,dominance);
+      if(auto *phi=dyn_cast<PHINode>(value)) {
+        if(!phi->getNumIncomingValues())return false;
+        for(unsigned i=0;i<phi->getNumIncomingValues();++i) {
+          Value *input=phi->getIncomingValue(i);
+          BasicBlock *from=phi->getIncomingBlock(i);
+          bool edge=guarded || image_nonnull_detail::nonzeroIncomingEdge(
+              input,*from,*phi->getParent());
+          if(!collect(input,*from->getTerminator(),edge))return false;
+        }
+        return true;
+      }
+      if(auto *selection=dyn_cast<SelectInst>(value)) {
+        for(unsigned i=0;i<2;++i) {
+          Value *input=selection->getOperand(i+1);
+          SmallPtrSet<Value *,16> conditions;
+          bool edge=guarded || image_nonnull_detail::nonnullCondition(
+              input,selection->getCondition(),i==0,conditions);
+          if(!collect(input,*selection,edge))return false;
+        }
+        return true;
+      }
+      if(!guarded)return false;
+      if(!isa<ConstantPointerNull>(value))leaves.push_back(value);
+      return true;
+    };
+    if(!collect(call.getCalledOperand(),call,false))leaves.clear();
+    return leaves;
+  };
   bool called=false;
   for(Instruction &instruction:instructions(function))if(auto *call=dyn_cast<CallBase>(&instruction)) {
     if(call->isInlineAsm())continue;
+    auto targets=callbackTargets(*call);
     // A source object passed to a guarded typed callback retains its own
     // nominal input contract too. Require the identical retained source
     // record (not equal byte size or spelling); ordinary callers must prove
     // that type. The mandatory-access/NULL-guard proof below still applies.
     if(pointerData && !call->getCalledFunction() && !call->getFunctionType()->isVarArg() &&
         call->getCallingConv()==CallingConv::C && !call->hasOperandBundles() &&
-        image_nonnull_detail::sourceNonnullByBranch(call->getCalledOperand(),*call,dominance)) {
-      if(auto *prototype=callPrototype(call->getCalledOperand())) {
-        auto parameters=prototype->getTypeArray();
-        if(parameters.size()==call->arg_size()+1)
-          for(unsigned index=0;index<call->arg_size();++index) {
-            if(call->getArgOperand(index)->stripPointerCasts()!=&argument)continue;
-            auto *formal=dyn_cast_or_null<DIDerivedType>(
-                ordinary(dyn_cast_or_null<DIType>(parameters[index+1])));
-            if(formal && formal->getTag()==dwarf::DW_TAG_pointer_type &&
-                !formal->getDWARFAddressSpace() && !qualified(formal->getAnnotations()) &&
-                formal->getSizeInBits()==layout.getPointerSizeInBits(0) &&
-                ordinary(formal->getBaseType(),true)==record)called=true;
-          }
+        !targets.empty()) {
+      for(unsigned index=0;index<call->arg_size();++index) {
+        if(call->getArgOperand(index)->stripPointerCasts()!=&argument)continue;
+        if(all_of(targets,[&](Value *target) {
+          auto *prototype=callPrototype(target);if(!prototype)return false;
+          auto parameters=prototype->getTypeArray();
+          if(parameters.size()!=call->arg_size()+1)return false;
+          auto *formal=dyn_cast_or_null<DIDerivedType>(
+              ordinary(dyn_cast_or_null<DIType>(parameters[index+1])));
+          return formal && formal->getTag()==dwarf::DW_TAG_pointer_type &&
+              !formal->getDWARFAddressSpace() && !qualified(formal->getAnnotations()) &&
+              formal->getSizeInBits()==layout.getPointerSizeInBits(0) &&
+              ordinary(formal->getBaseType(),true)==record;
+        }))called=true;
       }
     }
     auto *load=dyn_cast<LoadInst>(call->getCalledOperand()->stripPointerCasts());
-    if(!load || !load->getType()->isPointerTy() || load->getType()->getPointerAddressSpace())continue;
+    if(!load) {
+      bool own=false;
+      if(!targets.empty() && all_of(targets,[&](Value *target){return callPrototype(target)!=nullptr;})) {
+        for(Value *target:targets)if(auto *field=dyn_cast<LoadInst>(target)) {
+          auto at=displacement(field->getPointerOperand());
+          own|=at && *at<=bytes && layout.getPointerSize(0)<=bytes-*at && callable(record,*at);
+        }
+      }
+      called|=own;continue;
+    }
+    if(!load->getType()->isPointerTy() || load->getType()->getPointerAddressSpace())continue;
     auto offset=displacement(load->getPointerOperand());
     if(offset && *offset<=bytes && layout.getPointerSize(0)<=bytes-*offset &&
         callable(record,*offset)) {

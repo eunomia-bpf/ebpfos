@@ -1,0 +1,309 @@
+{
+  "question": "Can typed callback targets and their data protocols retain their original source NULL guards across PHI/select joins?",
+  "base_main": "ad64203336a05f1b5cab5f4044e36fbee3753dea",
+  "report_checkout_head": "7aed0906f05267fd9e92df4d4504d977e3353fe9",
+  "scope": "C only: indirect calls in the function body and callbacks passed to direct callees. No deeper callback target chains.",
+  "source_contract": "All feasible selected source leaves need original NULL edge/selection/target guards and exact typed formal/field provenance. Cycles and unknown/int alternatives provide no inferred contract.",
+  "before_header": "/workspaces/vabi-inputs/callback-joins-2026-11-04/tools__componentizer__idioms__image_nonnull_contracts.h.before",
+  "preprocessing": {
+    "baseline": "/workspaces/vabi-inputs/callback-joins-2026-11-04/baseline.ii.gz",
+    "candidate": "/workspaces/vabi-inputs/callback-joins-2026-11-04/candidate.ii.gz"
+  },
+  "frontends": {
+    "baseline": "/workspaces/vabi-inputs/callback-joins-2026-11-04/baseline-codegen",
+    "candidate": "/workspaces/vabi-inputs/callback-joins-2026-11-04/candidate-codegen"
+  },
+  "frontend_build": "/workspaces/vabi-inputs/callback-joins-2026-11-04/build-frontends.py",
+  "actual_link_commands": "/workspaces/vabi-inputs/callback-joins-2026-11-04/link-commands.json",
+  "compiler_libbpf": "/workspaces/vabi-inputs/callback-joins-2026-11-04/compiler-libbpf.a",
+  "sdk": "/workspaces/vabi-inputs/callback-joins-2026-11-04/sdk",
+  "kernel": {
+    "image": "/workspaces/vabi-inputs/callback-namespace-2026-11-04/after.bzImage",
+    "btf": "/workspaces/vabi-inputs/callback-namespace-2026-11-04/after.vmlinux",
+    "config": "/workspaces/vabi-inputs/callback-namespace-2026-11-04/after.config",
+    "repair_pin": "b063a45c7b0abc37ace80972539d859928209745",
+    "source_record": "experiments/verifier/2026-11-04-vabi-callback-namespace/config.json",
+    "qualification": "Common retained kernel, including recorded common shared-source overlay; no fresh whole Native49 build. Ablation and PLT disabled."
+  },
+  "cohort": {
+    "roots": 310,
+    "unsized_roots": 212,
+    "target_roots": 98,
+    "selection": "/workspaces/vabi-inputs/callback-targets-2026-11-03/selection.json",
+    "native49": "/workspaces/vabi-inputs/daily-2026-11-03/native49.o"
+  },
+  "recipes": {
+    "focused": "/workspaces/vabi-inputs/callback-joins-2026-11-04/focused.py",
+    "replay-e9": "/workspaces/vabi-inputs/callback-joins-2026-11-04/replay-e9.py",
+    "replay-class": "/workspaces/vabi-inputs/callback-joins-2026-11-04/replay-class.py",
+    "collect-class": "/workspaces/vabi-inputs/callback-joins-2026-11-04/collect-class.py"
+  },
+  "summary": {
+    "before": {
+      "tiers": {
+        "trusted": 268,
+        "pipeline_bug": 35,
+        "verified": 7
+      },
+      "classes": {
+        "pointer_provenance": 50,
+        "native_call_contract": 120,
+        "ownership": 6,
+        "btf_metadata": 73,
+        "pipeline_bug": 35,
+        "native_argument_width": 1,
+        "memory_bounds": 3,
+        "btf_prototype": 7,
+        "verified": 7,
+        "register_initialization": 1,
+        "field_authority": 4,
+        "program_context": 1,
+        "no_diagnostic": 1,
+        "loop_bound": 1
+      },
+      "callx_target_refusals": 73,
+      "input_buffer_refusals": 4,
+      "callback_object_mismatches": 0
+    },
+    "after": {
+      "tiers": {
+        "trusted": 268,
+        "pipeline_bug": 35,
+        "verified": 7
+      },
+      "classes": {
+        "pointer_provenance": 50,
+        "native_call_contract": 120,
+        "ownership": 6,
+        "btf_metadata": 72,
+        "pipeline_bug": 35,
+        "native_argument_width": 1,
+        "memory_bounds": 3,
+        "btf_prototype": 7,
+        "verified": 7,
+        "register_initialization": 1,
+        "field_authority": 5,
+        "program_context": 1,
+        "no_diagnostic": 1,
+        "loop_bound": 1
+      },
+      "callx_target_refusals": 72,
+      "input_buffer_refusals": 4,
+      "callback_object_mismatches": 0
+    },
+    "roots": 310,
+    "attempts": 620,
+    "newly_verified": [],
+    "lost_verified": [],
+    "cleared_callx": [
+      {
+        "function": "clockevents_switch_state",
+        "next_class": "field_authority",
+        "next_cause": "pointer store: field authority missing for func#0 type=35908 off=76 size=4",
+        "next_tier": "trusted"
+      }
+    ],
+    "cleared_input_buffer": []
+  },
+  "emission": {
+    "roots": 310,
+    "identical_objects": 308,
+    "identical_executable_sections": 310
+  },
+  "descriptor_changes": [
+    {
+      "function": "cpupri_find_fitness",
+      "before_tags": [
+        [
+          "arg:nonnull",
+          1
+        ]
+      ],
+      "after_tags": [
+        [
+          "arg:trusted",
+          1
+        ]
+      ],
+      "next_category": "pipeline_bug",
+      "next_cause": ""
+    },
+    {
+      "function": "clockevents_switch_state",
+      "before_tags": [
+        [
+          "arg:nonnull",
+          0
+        ]
+      ],
+      "after_tags": [
+        [
+          "arg:trusted",
+          0
+        ]
+      ],
+      "next_category": "field_authority",
+      "next_cause": "pointer store: field authority missing for func#0 type=35908 off=76 size=4"
+    }
+  ],
+  "e9": {
+    "before": {
+      "run_id": "vabi-callback-joins-before",
+      "scope": "views_and_write_scopes",
+      "capabilities": "B;E;G;P;R;T;W",
+      "predicted": 20,
+      "predicted_and_passed": 3,
+      "predicted_but_failed": 17,
+      "passed_unpredicted": 0,
+      "actual_sample_verified": 3,
+      "actual_sample_total": 250,
+      "sample_tiers": {
+        "pipeline_bug": 36,
+        "trusted": 211,
+        "verified": 3
+      },
+      "sample_barriers": {
+        "unresolved_symbol": 36,
+        "memory_write_authority": 4,
+        "native_sequence": 71,
+        "native_call_contract": 72,
+        "btf_metadata": 7,
+        "field_authority": 7,
+        "btf_prototype": 7,
+        "pointer_provenance": 31,
+        "program_context": 1,
+        "memory_bounds": 5,
+        "register_initialization": 1,
+        "no_diagnostic": 1,
+        "return_abi": 1,
+        "verifier_limit": 1,
+        "offset_bounds": 2
+      },
+      "target_tiers": {
+        "trusted": 21,
+        "not_in_configuration": 4
+      },
+      "newly_verified_vs_original_trusted_sample": 3,
+      "retained_historical_successes": [
+        "lpit_read_residency_count_address",
+        "test_ti_thread_flag"
+      ],
+      "prediction_misses": [
+        "blk_rq_set_mixed_merge",
+        "static_call_site_cmp",
+        "acpi_ut_get_region_name",
+        "memcmp_pages",
+        "__kfifo_out_linear_r",
+        "acpi_pci_link_check_possible",
+        "btf_record_equal",
+        "virtqueue_reset_packed",
+        "btf_kfunc_kop_set_contains",
+        "srcu_batches_completed",
+        "nr_free_zone_pages",
+        "vp_bus_name",
+        "bpf_prog_array_delete_safe",
+        "virtqueue_dma_dev",
+        "pnp_is_active",
+        "acpi_pci_power_manageable",
+        "rb_insert_color"
+      ],
+      "passed_unpredicted_functions": [],
+      "canonical_load_attempts": 271,
+      "preflight_load_attempts": 0,
+      "unavailable_targets": [
+        "ext4_file_read_iter",
+        "unix_stream_sendmsg",
+        "tcp_sendmsg",
+        "tcp_recvmsg"
+      ]
+    },
+    "after": {
+      "run_id": "vabi-callback-joins-after",
+      "scope": "views_and_write_scopes",
+      "capabilities": "B;E;G;P;R;T;W",
+      "predicted": 20,
+      "predicted_and_passed": 3,
+      "predicted_but_failed": 17,
+      "passed_unpredicted": 0,
+      "actual_sample_verified": 3,
+      "actual_sample_total": 250,
+      "sample_tiers": {
+        "pipeline_bug": 36,
+        "trusted": 211,
+        "verified": 3
+      },
+      "sample_barriers": {
+        "unresolved_symbol": 36,
+        "memory_write_authority": 4,
+        "native_sequence": 71,
+        "native_call_contract": 72,
+        "btf_metadata": 7,
+        "field_authority": 7,
+        "btf_prototype": 7,
+        "pointer_provenance": 31,
+        "program_context": 1,
+        "memory_bounds": 5,
+        "register_initialization": 1,
+        "no_diagnostic": 1,
+        "return_abi": 1,
+        "verifier_limit": 1,
+        "offset_bounds": 2
+      },
+      "target_tiers": {
+        "trusted": 21,
+        "not_in_configuration": 4
+      },
+      "newly_verified_vs_original_trusted_sample": 3,
+      "retained_historical_successes": [
+        "lpit_read_residency_count_address",
+        "test_ti_thread_flag"
+      ],
+      "prediction_misses": [
+        "blk_rq_set_mixed_merge",
+        "static_call_site_cmp",
+        "acpi_ut_get_region_name",
+        "memcmp_pages",
+        "__kfifo_out_linear_r",
+        "acpi_pci_link_check_possible",
+        "btf_record_equal",
+        "virtqueue_reset_packed",
+        "btf_kfunc_kop_set_contains",
+        "srcu_batches_completed",
+        "nr_free_zone_pages",
+        "vp_bus_name",
+        "bpf_prog_array_delete_safe",
+        "virtqueue_dma_dev",
+        "pnp_is_active",
+        "acpi_pci_power_manageable",
+        "rb_insert_color"
+      ],
+      "passed_unpredicted_functions": [],
+      "canonical_load_attempts": 271,
+      "preflight_load_attempts": 0,
+      "unavailable_targets": [
+        "ext4_file_read_iter",
+        "unix_stream_sendmsg",
+        "tcp_sendmsg",
+        "tcp_recvmsg"
+      ]
+    }
+  },
+  "focused": {
+    "host_controls": 68,
+    "load_controls": 30,
+    "native_entry_controls": 16,
+    "joined_owner_caller_controls": 4,
+    "joined_data_caller_controls": 10,
+    "synthetic_null_early_return_executions": 256,
+    "native_target_executions": 0,
+    "component_publication_proven": false
+  },
+  "cleanup": {
+    "initial_finished_IR_bytes": 60698624,
+    "immutable_C_deduplication_bytes": 3314679808,
+    "finished_scratch_bytes": 28082176,
+    "total_reclaimed_allocated_bytes": 3403460608,
+    "active_owned_jobs": [],
+    "retained_inputs_at_cleanup_bytes": 11282092032
+  }
+}

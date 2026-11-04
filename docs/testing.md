@@ -113,6 +113,14 @@ callback inputs remain rejected. Data callers remain load-only; component
 publication and Native target execution are separate checks. Only the preceding
 NULL/early-return fixture executes.
 
+EBPFOS_CALLBACK_JOIN extends the same paired check with callback PHI joins
+under the source's original NULL guards. Use the optional-owner and data-input
+modes with EBPFOS_CALLBACK_NAMESPACE=after on the matching callback-data kernel.
+Its 30 controls retain the 16 Native-entry regressions and check four joined
+owner callers plus ten callers forwarding data to joined callbacks. The
+accepted NULL/early-return owner fixture executes; new data callers remain
+load-only. Scalar, NULL-data and incompatible callback inputs remain negative.
+
 ## Function checks
 
 Current operator priority is compiled-body loading and AOT boot matching, rung 1
