@@ -225,5 +225,32 @@
     "path": "/workspaces/uc1-inputs/codegen/abi-build",
     "allocated_bytes": 697876480,
     "reason": "Closed failed-before ABI setup; no current experiment input config or open FD uses this generated tree. Exact .config retained, source and ABI config diff retained; raw verdict logs remain. No source job uses it."
+  },
+  "closed_abi_images": {
+    "observed_at": "2026-11-04T00:33:02.662341+00:00",
+    "purpose": "Retire only the closed failed-before ABI control kernel images; preserve configuration and verdict logs. No active recipe or open descriptor/mapping uses these images.",
+    "files": [
+      {
+        "path": "/workspaces/uc1-inputs/codegen/abi-control-before/vmlinux",
+        "logical_bytes": 89972872,
+        "allocated_bytes": 89980928
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/abi-control-before/bzImage",
+        "logical_bytes": 2941952,
+        "allocated_bytes": 2949120
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/abi-control-after/vmlinux",
+        "logical_bytes": 89973328,
+        "allocated_bytes": 89980928
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/abi-control-after/bzImage",
+        "logical_bytes": 2941952,
+        "allocated_bytes": 2945024
+      }
+    ],
+    "reclaimed_allocated_bytes": 185856000
   }
 }

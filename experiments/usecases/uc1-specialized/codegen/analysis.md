@@ -6,7 +6,7 @@ Which generic costs are supported by the existing process measurements and new o
 
 ## Setup
 
-The historical paired artifacts are Linux v7.1.8 Native49 and AOT51: `/workspaces/perf-inputs/2026-11-02-rung1/{native,aot}.bzImage`. Their retained symbol images are `/workspaces/VERIFIER-inputs/rung1-current/native.vmlinux` and `aot-inputs/aot.vmlinux`. These are the existing Native/AOT cohort, not the new frame-change before/after cohort. Native49 is the competing retained native artifact; this diagnostic adds no PGO/BOLT result.
+The historical paired artifacts are Linux v7.1.8 Native49 and AOT51: `/workspaces/perf-inputs/2026-11-02-rung1/{native,aot}.bzImage`. Their retained symbol images are `/workspaces/VERIFIER-inputs/rung1-current/native.vmlinux` and `aot-inputs/aot.vmlinux`. These are the existing Native/AOT cohort, not the new frame-change before/after cohort. Native49 is the competing retained native artifact; this diagnostic adds no PGO/BOLT result. Its retained configuration sets CONFIG_EBPFOS=y, so it is not stock Linux and cannot expose the support-code cost against stock. E1 in docs/paper/experiments.md requires a separate stock v7.1.8 O2 LTO arm alongside our native and AOT arms.
 
 `profile-config.json` records the exact two-arm KVM invocation: same host, one cycle, 2048 MiB guests, unchanged perf cpu-clock sampling with callchains. The userspace executable is frozen at `/workspaces/uc1-inputs/codegen/low-level`, built statically with O2 from the existing `runtime/measure/low_level_workload.c` module. Its three ordinary file modes use a long-lived descriptor for 64-byte hot-cache pread/pwrite or repeated newfstatat on one stable file. Each mode runs seven windows of 1,048,576 calls. Reads check bytes, writes check the resulting bytes, stat checks file identity/mode/size, and cleanup checks the missing-file error. No specialized kernel body is generated for these measurements.
 
@@ -50,6 +50,8 @@ The failed BEFORE arm invalidates these as frame-change regression evidence. The
 | Pinned SDK preparation attempts | Missing generated/support headers or host tool | headers_install/unifdef/bpf_helper_defs preparation; `abi-pinned-*`, `abi-sdk-*`, `abi-execution-*` records |
 | Pinned full scope ABI fixture | Module loads; driver rc13; links fail, including -95 and prototype refusals | `abi-controls-before/`; the minimal config has guess unwinding and no reliable-stacktrace support for safe binding |
 | Existing direct stack test attempt | Backend rc8 before guest execution | Unsupported source-ABI variadic lowering in this invocation; `direct-abi-before/` |
+
+The closed failed-before ABI kernel images (before/after vmlinux and bzImage) were retired on 2026-11-04T00:33:02Z after checking current input configurations and open descriptors/mappings. This reclaimed 185856000 allocated bytes. Configuration and verdict evidence remain; the REVIEW-063 exporters, common-source inputs and every other lane's files were preserved. Exact paths and byte accounting are in cleanup.json.
 
 All owned input logs are under `/workspaces/uc1-inputs/codegen/`; raw guest records are under `results/uc1-codegen/`. These setup repairs stop here by coordinator direction. No function was removed and no execution/tier assertion was relaxed to make them pass. Native-sequence comparisons already match on both JITs; MODULE_UNLOAD=n is explicitly recorded as unsupported cleanup. They do not certify the incomplete scope/direct-stack setups.
 
