@@ -33,16 +33,25 @@ def test_named_alias(guest_arguments):
     source = here / 'named_alias_fixture.c'
     flags = ['clang-18', '-O0', '-fsigned-char', '-g', '-gdwarf-5']
     run('native-ir', [*flags, '-DNAMED_ALIAS_EXECUTABLE', '-emit-llvm', '-c', source, '-o', work / 'native-source.bc'])
+    for index in [1, 2]:
+        run('native-extra-' + str(index), [*flags, '-DNAMED_ALIAS_EXTRA=' + str(index), '-emit-llvm', '-c', source, '-o', work / ('native-extra-' + str(index) + '.bc')])
+    run('native-pool', ['llvm-link-18', work / 'native-extra-1.bc', work / 'native-extra-2.bc', '-o', work / 'native-pool.bc'])
+    run('native-merge', ['opt-18', '-passes=constmerge', work / 'native-pool.bc', '-o', work / 'native-pooled.bc'])
+    run('native-link', ['llvm-link-18', work / 'native-source.bc', work / 'native-pooled.bc', '-o', work / 'native-linked.bc'])
     names = build('whole_kernel/native_linkage_names.cpp', plugin=True)
-    run('native-names', ['opt-18', '-load-pass-plugin=' + str(names), '-passes=wk-native-symbol-names,verify', work / 'native-source.bc', '-o', work / 'native-named.bc'])
+    run('native-names', ['opt-18', '-load-pass-plugin=' + str(names), '-passes=wk-native-symbol-names,verify', work / 'native-linked.bc', '-o', work / 'native-named.bc'])
     run('native', [*flags, '-no-pie', work / 'native-named.bc', '-o', work / 'native'])
     run('native-btf', [args.pahole.resolve(), '-j1', '--btf_features=var,global_var', '--btf_encode_detached=' + str(work / 'native.btf'), work / 'native'])
     run('native-image', ['llvm-objcopy-18', '--add-section=.BTF=' + str(work / 'native.btf'), work / 'native', work / 'native-image'])
     views = build('native_set/append_storage_views.cpp')
     run('views', [views, work / 'native-image', work / 'storage.btf'])
     run('image', ['llvm-objcopy-18', '--update-section=.BTF=' + str(work / 'storage.btf'), work / 'native-image', work / 'image'])
-    run('source', ['clang-18', '-O1', '-Xclang', '-disable-llvm-passes', '-fsigned-char', '-g', '-gdwarf-5', '-target', 'bpf', '-emit-llvm', '-c', source, '-o', work / 'source.bc'])
-    run('merge', ['opt-18', '-passes=constmerge,internalize,globaldce', '-internalize-public-api-list=alias_step,literal_only,literal_wide', work / 'source.bc', '-o', work / 'merged.bc'])
+    source_flags = ['clang-18', '-O1', '-Xclang', '-disable-llvm-passes', '-fsigned-char', '-g', '-gdwarf-5', '-target', 'bpf', '-emit-llvm', '-c', source]
+    run('source-main', [*source_flags, '-o', work / 'source-main.bc'])
+    for index in [1, 2]:
+        run('source-extra-' + str(index), [*source_flags, '-DNAMED_ALIAS_EXTRA=' + str(index), '-o', work / ('source-extra-' + str(index) + '.bc')])
+    run('source', ['llvm-link-18', work / 'source-main.bc', work / 'source-extra-1.bc', work / 'source-extra-2.bc', '-o', work / 'source.bc'])
+    run('merge', ['opt-18', '-passes=constmerge,internalize,globaldce', '-internalize-public-api-list=alias_step,literal_only,literal_again,literal_wide', work / 'source.bc', '-o', work / 'merged.bc'])
     merger = build('native_set/test_merged_storage.cpp')
     run('rename', [merger, work / 'merged.bc', work / 'renamed.bc', work / 'image'])
     if args.before:

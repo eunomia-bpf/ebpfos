@@ -1,0 +1,756 @@
+{
+  "question": "Recover exact native storage for anonymous constants merged from several source origins, without matching by contents.",
+  "scope": "28-root regression replay: 19 residual G roots and nine previously cleared roots; not a whole-image or whole pointer_provenance-class measurement.",
+  "base": {
+    "base": "/workspaces/vpointer-inputs/g-anonymous-20261104T102407Z/final",
+    "main": "7fa81c880847aba8644907be97f1d685cf8c97c4"
+  },
+  "kernel_pin": "1891ea03e9496adcbdf9d227d85d8cb2728ef8a9",
+  "kernel": "/workspaces/vpointer-inputs/composed-20261104T060612Z/kernel",
+  "source_selection": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/selection.json",
+  "original_inputs": "/workspaces/vpointer-inputs/composed-20261104T092025Z/extracted",
+  "sdk": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/sdk",
+  "build_commands": {
+    "kernel-globals.so": [
+      "clang++-18",
+      "-O2",
+      "-I/usr/lib/llvm-18/include",
+      "-std=c++17",
+      "-fno-exceptions",
+      "-funwind-tables",
+      "-D_GNU_SOURCE",
+      "-D__STDC_CONSTANT_MACROS",
+      "-D__STDC_FORMAT_MACROS",
+      "-D__STDC_LIMIT_MACROS",
+      "-L/usr/lib/llvm-18/lib",
+      "-lLLVM-18",
+      "-fexceptions",
+      "-std=c++17",
+      "-I",
+      "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/sdk/kernel/tools/lib",
+      "-I",
+      "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/sdk/kernel/tools/include",
+      "-shared",
+      "-fPIC",
+      "-Wl,-z,defs",
+      "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/sdk/tools/componentizer/native_set/kernel_global_storage_pass.cpp",
+      "-l:libbpf.so.1",
+      "-lelf",
+      "-lz",
+      "-lzstd",
+      "-o",
+      "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiler/kernel-globals.so"
+    ],
+    "field-tool": [
+      "clang++-18",
+      "-O2",
+      "-I/usr/lib/llvm-18/include",
+      "-std=c++17",
+      "-fno-exceptions",
+      "-funwind-tables",
+      "-D_GNU_SOURCE",
+      "-D__STDC_CONSTANT_MACROS",
+      "-D__STDC_FORMAT_MACROS",
+      "-D__STDC_LIMIT_MACROS",
+      "-L/usr/lib/llvm-18/lib",
+      "-lLLVM-18",
+      "-fexceptions",
+      "-std=c++17",
+      "-I",
+      "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/sdk/kernel/tools/lib",
+      "-I",
+      "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/sdk/kernel/tools/include",
+      "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/sdk/tools/componentizer/idioms/field_write_table.cpp",
+      "/workspaces/canonical/20261006-2d3e88d9f/libbpf-current-cc0b.a",
+      "-lelf",
+      "-lz",
+      "-lzstd",
+      "-o",
+      "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiler/field-tool"
+    ]
+  },
+  "replay_command": [
+    "python3",
+    "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/replay.py"
+  ],
+  "replay_receipts": [
+    {
+      "batch": "batch-000",
+      "roots": [
+        "devt_from_partuuid",
+        "trace_raw_output_percpu_alloc_percpu",
+        "tsx_parse_cmdline",
+        "trace_set_options",
+        "queue_max_wzeroes_unmap_sectors_show",
+        "rcu_tasks_bootup_oddness",
+        "acpi_ds_exec_end_op",
+        "trace_raw_output_pstate_sample",
+        "idle_threads_init",
+        "acpi_get_madt_revision",
+        "pm_profile_show",
+        "bpf_validate_kop_proof_seq",
+        "entry_prepare",
+        "module_remove_driver",
+        "trace_raw_output_iomap_readpage_class",
+        "msi_setup_device_data",
+        "alloc_pci_root_info",
+        "print_other_cpu_stall",
+        "trace_event_raw_event_sched_prepare_exec",
+        "acpi_set_gpe_wake_mask",
+        "container_dev_init",
+        "acpi_ds_eval_buffer_field_operands",
+        "param_get_ulong",
+        "acpi_ut_get_region_name",
+        "adr_show",
+        "btf_type_str",
+        "acpi_ut_repair_name",
+        "trace_probe_print_args"
+      ],
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "tools.aot.export",
+        "--files",
+        "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/batch-000/export/files.json",
+        "--constant-pools",
+        "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/batch-000/export/pools.json",
+        "--driver",
+        "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/exporter/image_export",
+        "--kernel-image",
+        "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/kernel/native.bzImage",
+        "--run",
+        "/workspaces/repository/results/vpointer-g-pooled-20261104T114059Z-final/batch-000",
+        "--output",
+        "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/batch-000-export",
+        "--native",
+        "/workspaces/VERIFIER-inputs/rung1-current/native.o",
+        "--objtool",
+        "/workspaces/VERIFIER-inputs/build/tools/objtool/objtool",
+        "--config",
+        "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/kernel/kernel.config",
+        "--source-config",
+        "/workspaces/VERIFIER-inputs/rung1-current/kernel.config",
+        "--memory-mib",
+        "2048",
+        "--cache",
+        "/var/tmp/vpointer-g-pooled-20261104T114059Z-final-cache"
+      ],
+      "returncode": 1,
+      "raw": "/workspaces/repository/results/vpointer-g-pooled-20261104T114059Z-final/batch-000",
+      "output": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/batch-000-export"
+    }
+  ],
+  "before": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/before.json",
+  "actual_results": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/results.csv",
+  "summary": {
+    "before_target_rejections": 19,
+    "after_target_rejections": 9,
+    "verified_before": 0,
+    "verified_after": 0,
+    "tiers": {
+      "trusted": 19,
+      "pipeline_bug": 9
+    },
+    "barriers": {
+      "pointer_provenance": 5,
+      "native_call_contract": 8,
+      "return_abi": 2,
+      "unresolved_symbol": 9,
+      "native_sequence": 3,
+      "btf_metadata": 1
+    },
+    "changed": [
+      {
+        "function": "trace_probe_print_args",
+        "before_tier": "pipeline_bug",
+        "before_barrier_class": "unresolved_symbol",
+        "before_barrier": "Unresolved original/native extern '.str.17.8623'",
+        "after_tier": "trusted",
+        "after_barrier_class": "pointer_provenance",
+        "after_barrier": "R1 pointer arithmetic on trusted_ptr_or_null_ prohibited, null-check it first",
+        "after_unresolved_symbol": "",
+        "verified_error": "-13",
+        "load_error": "0",
+        "raw_receipt": "/workspaces/repository/results/vpointer-g-pooled-20261104T114059Z-final/batch-000/run/objects/loads.csv.gz"
+      },
+      {
+        "function": "acpi_ut_repair_name",
+        "before_tier": "pipeline_bug",
+        "before_barrier_class": "unresolved_symbol",
+        "before_barrier": "Unresolved original/native extern '.str.1.20704'",
+        "after_tier": "trusted",
+        "after_barrier_class": "native_call_contract",
+        "after_barrier": "native function acpi_os_vprintf requires a complete memory contract",
+        "after_unresolved_symbol": "",
+        "verified_error": "-13",
+        "load_error": "0",
+        "raw_receipt": "/workspaces/repository/results/vpointer-g-pooled-20261104T114059Z-final/batch-000/run/objects/loads.csv.gz"
+      },
+      {
+        "function": "btf_type_str",
+        "before_tier": "pipeline_bug",
+        "before_barrier_class": "unresolved_symbol",
+        "before_barrier": "Unresolved original/native extern '.str.16188'",
+        "after_tier": "trusted",
+        "after_barrier_class": "return_abi",
+        "after_barrier": "At subprogram exit R0 is not a scalar result (ptr_)",
+        "after_unresolved_symbol": "",
+        "verified_error": "-13",
+        "load_error": "0",
+        "raw_receipt": "/workspaces/repository/results/vpointer-g-pooled-20261104T114059Z-final/batch-000/run/objects/loads.csv.gz"
+      },
+      {
+        "function": "param_get_ulong",
+        "before_tier": "pipeline_bug",
+        "before_barrier_class": "unresolved_symbol",
+        "before_barrier": "Unresolved original/native extern '.str.23.22065'",
+        "after_tier": "trusted",
+        "after_barrier_class": "pointer_provenance",
+        "after_barrier": "R2 invalid mem access 'scalar'",
+        "after_unresolved_symbol": "",
+        "verified_error": "-13",
+        "load_error": "0",
+        "raw_receipt": "/workspaces/repository/results/vpointer-g-pooled-20261104T114059Z-final/batch-000/run/objects/loads.csv.gz"
+      },
+      {
+        "function": "acpi_ds_eval_buffer_field_operands",
+        "before_tier": "pipeline_bug",
+        "before_barrier_class": "unresolved_symbol",
+        "before_barrier": "Unresolved original/native extern '.str.1.20704'",
+        "after_tier": "trusted",
+        "after_barrier_class": "native_call_contract",
+        "after_barrier": "native function acpi_ds_create_operands requires a complete memory contract",
+        "after_unresolved_symbol": "",
+        "verified_error": "-13",
+        "load_error": "0",
+        "raw_receipt": "/workspaces/repository/results/vpointer-g-pooled-20261104T114059Z-final/batch-000/run/objects/loads.csv.gz"
+      },
+      {
+        "function": "acpi_set_gpe_wake_mask",
+        "before_tier": "pipeline_bug",
+        "before_barrier_class": "unresolved_symbol",
+        "before_barrier": "Unresolved original/native extern '.str.1.20704'",
+        "after_tier": "trusted",
+        "after_barrier_class": "native_call_contract",
+        "after_barrier": "native function _raw_spin_lock requires a complete memory contract",
+        "after_unresolved_symbol": "",
+        "verified_error": "-13",
+        "load_error": "0",
+        "raw_receipt": "/workspaces/repository/results/vpointer-g-pooled-20261104T114059Z-final/batch-000/run/objects/loads.csv.gz"
+      },
+      {
+        "function": "module_remove_driver",
+        "before_tier": "pipeline_bug",
+        "before_barrier_class": "unresolved_symbol",
+        "before_barrier": "Unresolved original/native extern '.str.1.22293'",
+        "after_tier": "trusted",
+        "after_barrier_class": "native_call_contract",
+        "after_barrier": "native function kernfs_remove_by_name_ns requires a complete memory contract",
+        "after_unresolved_symbol": "",
+        "verified_error": "-13",
+        "load_error": "0",
+        "raw_receipt": "/workspaces/repository/results/vpointer-g-pooled-20261104T114059Z-final/batch-000/run/objects/loads.csv.gz"
+      },
+      {
+        "function": "acpi_get_madt_revision",
+        "before_tier": "pipeline_bug",
+        "before_barrier_class": "unresolved_symbol",
+        "before_barrier": "Unresolved original/native extern '.str.18469'",
+        "after_tier": "trusted",
+        "after_barrier_class": "native_call_contract",
+        "after_barrier": "native function acpi_get_table requires a complete memory contract",
+        "after_unresolved_symbol": "",
+        "verified_error": "-13",
+        "load_error": "0",
+        "raw_receipt": "/workspaces/repository/results/vpointer-g-pooled-20261104T114059Z-final/batch-000/run/objects/loads.csv.gz"
+      },
+      {
+        "function": "acpi_ds_exec_end_op",
+        "before_tier": "pipeline_bug",
+        "before_barrier_class": "unresolved_symbol",
+        "before_barrier": "Unresolved original/native extern '.str.1.20704'",
+        "after_tier": "trusted",
+        "after_barrier_class": "pointer_provenance",
+        "after_barrier": "R2 invalid mem access 'untrusted_ptr_or_null_'",
+        "after_unresolved_symbol": "",
+        "verified_error": "-13",
+        "load_error": "0",
+        "raw_receipt": "/workspaces/repository/results/vpointer-g-pooled-20261104T114059Z-final/batch-000/run/objects/loads.csv.gz"
+      },
+      {
+        "function": "queue_max_wzeroes_unmap_sectors_show",
+        "before_tier": "pipeline_bug",
+        "before_barrier_class": "unresolved_symbol",
+        "before_barrier": "Unresolved original/native extern '.str.3.18748'",
+        "after_tier": "trusted",
+        "after_barrier_class": "pointer_provenance",
+        "after_barrier": "R1 invalid mem access 'untrusted_ptr_or_null_'",
+        "after_unresolved_symbol": "",
+        "verified_error": "-13",
+        "load_error": "0",
+        "raw_receipt": "/workspaces/repository/results/vpointer-g-pooled-20261104T114059Z-final/batch-000/run/objects/loads.csv.gz"
+      },
+      {
+        "function": "tsx_parse_cmdline",
+        "before_tier": "pipeline_bug",
+        "before_barrier_class": "unresolved_symbol",
+        "before_barrier": "Unresolved original/native extern '.str.12.23127'",
+        "after_tier": "pipeline_bug",
+        "after_barrier_class": "unresolved_symbol",
+        "after_barrier": "Unresolved original/native extern '.str.5.22545'",
+        "after_unresolved_symbol": ".str.5.22545",
+        "verified_error": "0",
+        "load_error": "-3",
+        "raw_receipt": "/workspaces/repository/results/vpointer-g-pooled-20261104T114059Z-final/batch-000/run/objects/loads.csv.gz"
+      }
+    ]
+  },
+  "focused_test": {
+    "command": [
+      "python3",
+      "-m",
+      "pytest",
+      "--guest",
+      "--guest-config",
+      "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/guest-config.json",
+      "-q",
+      "tools/componentizer/native_set/test_named_alias_guest.py"
+    ],
+    "working_directory": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/sdk",
+    "tool_cache": "/var/tmp/vpointer-pooled-final-tools (removed after completed test)",
+    "guest_config": {
+      "tools/componentizer/native_set": [
+        "--work",
+        "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/fixture",
+        "--out",
+        "/workspaces/repository/results/vpointer-g-pooled-20261104T114059Z-final/named-alias",
+        "--image",
+        "/workspaces/vpointer-inputs/composed-20261104T092025Z/kernel/native.bzImage",
+        "--codegen",
+        "/workspaces/vpointer-inputs/composed-20261104T092025Z/compiler/bpf-codegen",
+        "--pahole",
+        "/workspaces/canonical/20261006-2d3e88d9f/native-encoder/pahole"
+      ]
+    },
+    "log": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/guest-test.log",
+    "result": "1 passed, 1 marker warning, 36.37 seconds",
+    "comparisons": 4096,
+    "errors": 0,
+    "execution_scope": "Original alias_step differential control through independent map storage, not in-place access to native/Linux allocations."
+  },
+  "failed_trials": [
+    {
+      "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/build-kernel-globals.so.log",
+      "reason": "LLVM SectionedAddress has no inequality operator; use its address and section members."
+    },
+    {
+      "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/summary.json",
+      "reason": "Overly strict requirement for retained compile-unit membership regressed all nine previous successes; corrected with existing unique-native-instance fallback."
+    },
+    {
+      "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/guest-test.log",
+      "reason": "Same-TU frontend pooling retained one description; fixture did not exercise multiple origins."
+    },
+    {
+      "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/guest-test-named-fixture-merge.log",
+      "reason": "Merging the entire native fixture changed its named storage control; limit native fixture merging to its anonymous literal inputs."
+    }
+  ],
+  "cleanup": {
+    "allocated_bytes_reclaimed": 66338816,
+    "items": [
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/compiled/0_11868/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 364544
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/compiled/0_20704/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 294912
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/compiled/0_7280/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 1544192
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/compiled/0_7967/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 352256
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/compiled/0_17642/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 77824
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/compiled/0_14662/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 352256
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/compiled/0_15686/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 147456
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/compiled/0_4137/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 655360
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/compiled/0_9563/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 8192
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/compiled/0_3596/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 118784
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/compiled/0_16179/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 540672
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/compiled/0_20438/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 401408
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/compiled/0_18716/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 12288
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/compiled/0_10101/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 2146304
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/compiled/0_18085/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 274432
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/compiled/0_5701/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 12288
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/compiled/0_18622/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 8192
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/compiled/0_17853/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 8192
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/compiled/0_17964/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 53248
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/compiled/0_5858/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 368640
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/compiled/0_18189/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 65536
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/compiled/0_20270/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 118784
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/compiled/0_18066/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 73728
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/compiled/0_8111/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 16384
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/compiled/0_1673/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 16384
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/compiled/0_4064/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 286720
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/compiled/0_9406/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 442368
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/compiled/0_5550/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 512000
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiled/0_11868/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 364544
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiled/0_20704/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 294912
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiled/0_7280/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 1544192
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiled/0_7967/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 352256
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiled/0_17642/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 77824
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiled/0_14662/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 356352
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiled/0_15686/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 147456
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiled/0_4137/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 659456
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiled/0_9563/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 8192
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiled/0_3596/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 118784
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiled/0_16179/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 540672
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiled/0_20438/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 405504
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiled/0_18716/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 12288
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiled/0_10101/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 2146304
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiled/0_18085/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 274432
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiled/0_5701/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 12288
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiled/0_18622/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 8192
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiled/0_17853/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 8192
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiled/0_17964/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 53248
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiled/0_5858/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 372736
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiled/0_18189/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 65536
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiled/0_20270/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 118784
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiled/0_18066/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 73728
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiled/0_8111/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 16384
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiled/0_1673/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 16384
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiled/0_4064/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 286720
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiled/0_9406/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 446464
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/compiled/0_5550/source.bc",
+        "action": "deduplicate immutable source input",
+        "allocated_bytes": 516096
+      },
+      {
+        "path": "/var/tmp/vpointer-pooled-tools",
+        "action": "remove completed rebuildable output",
+        "allocated_bytes": 5832704
+      },
+      {
+        "path": "/var/tmp/vpointer-pooled-final-tools",
+        "action": "remove completed rebuildable output",
+        "allocated_bytes": 19415040
+      },
+      {
+        "path": "/var/tmp/vpointer-pooled-pydeps",
+        "action": "remove completed rebuildable output",
+        "allocated_bytes": 15097856
+      },
+      {
+        "path": "/var/tmp/vpointer-g-pooled-20261104T114059Z-cache",
+        "action": "remove completed rebuildable output",
+        "allocated_bytes": 20480
+      },
+      {
+        "path": "/var/tmp/vpointer-g-pooled-20261104T114059Z-final-cache",
+        "action": "remove completed rebuildable output",
+        "allocated_bytes": 20480
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/fixture/guest",
+        "action": "remove completed rebuildable output",
+        "allocated_bytes": 7274496
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/sdk/__pycache__",
+        "action": "remove completed rebuildable output",
+        "allocated_bytes": 4096
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/sdk/tests/__pycache__",
+        "action": "remove completed rebuildable output",
+        "allocated_bytes": 4096
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/sdk/tools/aot/__pycache__",
+        "action": "remove completed rebuildable output",
+        "allocated_bytes": 4096
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/sdk/tools/eval/__pycache__",
+        "action": "remove completed rebuildable output",
+        "allocated_bytes": 4096
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/sdk/tools/kvm_guest/__pycache__",
+        "action": "remove completed rebuildable output",
+        "allocated_bytes": 4096
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/sdk/tools/eval/whole_image/__pycache__",
+        "action": "remove completed rebuildable output",
+        "allocated_bytes": 4096
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/sdk/tools/componentizer/native_set/__pycache__",
+        "action": "remove completed rebuildable output",
+        "allocated_bytes": 24576
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/sdk/runtime/link/__pycache__",
+        "action": "remove completed rebuildable output",
+        "allocated_bytes": 4096
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/sdk/__pycache__",
+        "action": "remove completed rebuildable output",
+        "allocated_bytes": 4096
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/sdk/tests/__pycache__",
+        "action": "remove completed rebuildable output",
+        "allocated_bytes": 4096
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/sdk/tools/aot/__pycache__",
+        "action": "remove completed rebuildable output",
+        "allocated_bytes": 4096
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/sdk/tools/eval/__pycache__",
+        "action": "remove completed rebuildable output",
+        "allocated_bytes": 4096
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/sdk/tools/kvm_guest/__pycache__",
+        "action": "remove completed rebuildable output",
+        "allocated_bytes": 4096
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/sdk/tools/eval/whole_image/__pycache__",
+        "action": "remove completed rebuildable output",
+        "allocated_bytes": 4096
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/sdk/tools/componentizer/native_set/__pycache__",
+        "action": "remove completed rebuildable output",
+        "allocated_bytes": 24576
+      },
+      {
+        "path": "/workspaces/vpointer-inputs/g-pooled-20261104T114059Z/final/sdk/runtime/link/__pycache__",
+        "action": "remove completed rebuildable output",
+        "allocated_bytes": 4096
+      }
+    ]
+  },
+  "e9_refreshed": false,
+  "recorded_utc": "2026-11-04T11:55:28.911931+00:00"
+}

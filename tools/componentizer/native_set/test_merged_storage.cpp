@@ -12,7 +12,7 @@ int main(int argc,char **argv)
  if(argc!=3 && argc!=4)return 2;
  LLVMContext context;SMDiagnostic error;auto module=parseIRFile(argv[1],error,context);
  if(!module)return 3;
- unsigned found=0,anonymousFound=0;
+ unsigned found=0,anonymousFound=0,pooledFound=0;
  ebpfos::native_set::StaticDataIdentities allocations(argc==4?argv[3]:nullptr);
  ebpfos::native_set::SourceStaticVariables bindings(argc==4?argv[3]:nullptr,allocations);
  for(auto &global:module->globals()) {
@@ -28,6 +28,19 @@ int main(int argc,char **argv)
    global.setLinkage(GlobalValue::WeakODRLinkage);
    if(argc==4) {
     auto original=bindings.find(global,false);if(!original)return 10;
+    pooledFound+=descriptions.size()>1;
+    // Every origin must resolve, including one added to a valid pooled object.
+    for(auto &other:module->globals())if(&other!=&global) {
+     SmallVector<DIGlobalVariableExpression *,4> info;other.getDebugInfo(info);
+     if(info.empty() || llvm::any_of(info,[](auto *d) {
+       return !d->getVariable()->getName().empty();
+     }))continue;
+     global.addDebugInfo(info.front());
+     if(bindings.find(global,false))return 17;
+     global.eraseMetadata(LLVMContext::MD_dbg);
+     for(auto *description:descriptions)global.addDebugInfo(description);
+     break;
+    }
     auto *initializer=global.getInitializer();
     auto *data=dyn_cast<ConstantDataSequential>(initializer);if(!data)return 11;
     SmallVector<Constant *,16> values;
@@ -91,7 +104,7 @@ int main(int argc,char **argv)
   global.setLinkage(GlobalValue::WeakODRLinkage);
   global.setName("__compiler_merged_"+std::to_string(found++));
  }
- if(found!=1 || (argc==4 && anonymousFound!=2) || verifyModule(*module,&errs()))return 5;
+ if(found!=1 || (argc==4 && (anonymousFound!=2 || pooledFound!=1)) || verifyModule(*module,&errs()))return 5;
  std::error_code ec;raw_fd_ostream out(argv[2],ec);if(ec)return 6;
  WriteBitcodeToFile(*module,out);return 0;
 }

@@ -102,25 +102,33 @@ private:
     }
     return result.value_or("");
   }
-  // An anonymous constant is identified by its recorded source location,
-  // never by searching for equal bytes. Multiple locations or allocations
-  // remain ambiguous. Its complete representation is checked after lookup.
-  static std::optional<Key> anonymousKey(llvm::GlobalVariable &global,bool pathIdentity) {
+  // Every recorded origin of a pooled anonymous constant must resolve to
+  // the same original native object. Equal bytes cannot select an origin.
+  using Origin=std::pair<Key,std::string>;
+  static std::set<Origin> anonymousOrigins(llvm::GlobalVariable &global,bool pathIdentity) {
     using namespace llvm;
     if(!global.isConstant() || !global.hasInitializer() || global.isInterposable() ||
         !global.hasGlobalUnnamedAddr() || global.getAddressSpace() || global.isThreadLocal() ||
         global.isExternallyInitialized() || !isa<ConstantDataSequential>(global.getInitializer()))return {};
     SmallVector<DIGlobalVariableExpression *,2> descriptions;sourceGlobalDebug(global,descriptions);
-    std::optional<Key> result;
+    std::set<Origin> result;
     for(auto *description:descriptions) {
       auto *variable=description->getVariable();auto identity=sourceFile(variable->getFile(),pathIdentity);
       if(!variable->getName().empty() || !variable->getLinkageName().empty() ||
           !variable->isLocalToUnit() || !variable->isDefinition() || !variable->getLine() || !identity ||
           variable->getScope() || !variable->getAnnotations().empty() ||
           description->getExpression()->getNumElements())return {};
-      Key key{*identity,variable->getLine(),"",""};
-      if(result && *result!=key)return {};
-      result=std::move(key);
+      std::optional<std::string> unit;
+      if(auto *units=global.getParent()->getNamedMetadata("llvm.dbg.cu"))
+        for(auto *node:units->operands()) {
+          auto *candidate=dyn_cast<DICompileUnit>(node);if(!candidate)continue;
+          for(auto *item:candidate->getGlobalVariables())if(item==description) {
+            auto current=sourceFile(candidate->getFile(),true);
+            if(!current || (unit && *unit!=*current))return {};
+            unit=std::move(current);
+          }
+        }
+      result.emplace(Key{*identity,variable->getLine(),"",""},unit.value_or(""));
     }
     return result;
   }
@@ -144,6 +152,39 @@ private:
           contents->substr(allocation.offset,allocation.bytes)==data->getRawDataValues();
     }
     return false;
+  }
+  std::optional<std::string> findAnonymous(llvm::GlobalVariable &global,bool matchExtent,
+      std::optional<StaticAllocation> *storage) {
+    auto origins=anonymousOrigins(global,false);
+    auto paths=matchExtent?std::set<Origin>{}:anonymousOrigins(global,true);
+    if(origins.empty() && paths.empty())return {};
+    if(!loaded)load(*global.getParent());
+    if(!matchExtent && (origins.empty() || llvm::any_of(origins,[&](auto &origin) {
+      return !addresses.count(origin.first);
+    })))origins=std::move(paths);
+    if(origins.empty())return {};
+    for(auto &other:global.getParent()->globals())if(&other!=&global)
+      for(bool pathIdentity:{false,true})for(auto &[otherKey,otherUnit]:anonymousOrigins(other,pathIdentity))
+        for(auto &[key,unit]:origins)
+          if(key==otherKey && (unit.empty() || otherUnit.empty() || unit==otherUnit))return {};
+    std::optional<llvm::object::SectionedAddress> address;
+    for(auto &[key,unit]:origins) {
+      auto found=addresses.find(key);if(found==addresses.end())return {};
+      auto &declaration=found->second;auto instance=declaration.instances.find(unit);
+      if(instance==declaration.instances.end()) {
+        if((!unit.empty() && nativeUnits.count(unit)) || declaration.instances.size()!=1)return {};
+        instance=declaration.instances.begin();
+      }
+      if(instance->second.size()!=1 || declaration.unresolved.count(instance->first))return {};
+      auto current=*instance->second.begin();
+      if(address && (address->Address!=current.Address || address->SectionIndex!=current.SectionIndex))return {};
+      address=current;
+    }
+    auto bytes=llvm::cast<llvm::ConstantDataSequential>(global.getInitializer())->getRawDataValues().size();
+    auto object=allocations.allocationAt(*address,bytes);
+    if(!object || !anonymousRepresentation(global,*object))return {};
+    if(storage)*storage=object;
+    return object->name;
   }
 public:
   static std::optional<Key> sourceKey(llvm::GlobalVariable &global,bool valueExpression=false,
@@ -237,7 +278,7 @@ private:
     std::set<Key> requested;
     for(auto &global:module.globals())for(bool pathIdentity:{false,true})
       if(auto key=sourceKey(global,true,pathIdentity))requested.insert(*key);
-      else if(auto key=anonymousKey(global,pathIdentity))requested.insert(*key);
+      else for(auto &[key,unit]:anonymousOrigins(global,pathIdentity))requested.insert(key);
     for(auto &unit:context->compile_units()) {
       const char *name=unit->getUnitDIE(false).getName(DINameKind::ShortName);
       const char *directory=unit->getCompilationDir();
@@ -371,13 +412,7 @@ public:
         !global.getValueType()->isSized()))return {};
     auto key=sourceKey(global,!matchExtent);
     auto pathKey=matchExtent?std::optional<Key>{}:sourceKey(global,true,true);
-    bool anonymous=false;
-    if(!key && !pathKey) {
-      key=anonymousKey(global,false);
-      pathKey=matchExtent?std::optional<Key>{}:anonymousKey(global,true);
-      anonymous=bool(key || pathKey);
-    }
-    if(!key && !pathKey)return {};
+    if(!key && !pathKey)return findAnonymous(global,matchExtent,storage);
     if(!loaded)load(*global.getParent());
     // DWARF 4 has no file digests. Its recorded absolute source path and C
     // scope can still recover an ordinary symbol. This supplies no typed
@@ -386,8 +421,8 @@ public:
     if(!key)return {};
     auto unit=sourceUnit(global);
     for(auto &other:global.getParent()->globals())
-      if(&other!=&global && ((anonymous?anonymousKey(other,false):sourceKey(other,!matchExtent))==key ||
-          (!matchExtent && (anonymous?anonymousKey(other,true):sourceKey(other,true,true))==key))) {
+      if(&other!=&global && (sourceKey(other,!matchExtent)==key ||
+          (!matchExtent && sourceKey(other,true,true)==key))) {
         auto otherUnit=sourceUnit(other);
         if(unit.empty() || otherUnit.empty() || unit==otherUnit)return {};
       }
@@ -406,19 +441,12 @@ public:
     // or split debug locations, aliases, section flags and storage extents
     // cannot suppress this ordinary reference. If the symbol was optimized
     // away, the real linker reports it as missing under its original name.
-    if(!anonymous && !matchExtent && !storage) {
+    if(!matchExtent && !storage) {
       auto names=declaration.linkageNames.find(instance->first);
       if(names!=declaration.linkageNames.end() && names->second.size()==1)
         return *names->second.begin();
     }
     if(instance->second.size()!=1 || declaration.unresolved.count(instance->first))return {};
-    if(anonymous) {
-      auto bytes=llvm::cast<llvm::ConstantDataSequential>(global.getInitializer())->getRawDataValues().size();
-      auto object=allocations.allocationAt(*instance->second.begin(),bytes);
-      if(!object || !anonymousRepresentation(global,*object))return {};
-      if(storage)*storage=object;
-      return object->name;
-    }
     if(storage && !matchExtent) {
       *storage=allocations.storageAt(*instance->second.begin());
       return *storage ? std::optional<std::string>((*storage)->name):std::nullopt;
