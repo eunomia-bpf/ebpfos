@@ -44,6 +44,17 @@ only the owned lesson/evidence paths and extends main with a compare-and-swap
 of its observed parent,so concurrent commits cannot be replaced. Evidence:
 [readback and retirement](../../experiments/v-verifier/ENTRY-ADDRESS-REGRESSIONS-20261019/analysis.md).
 
+The November4 stale-index recurrence in KOPS972de5dc29 removes the intervening
+CODEGEN261e73cb3b fork workload and its records. Owner correctionfa178d4ad9
+restores them without rewriting main. TEST's exact published-source KVM fails
+on the removed mode; the restored source passes native/AOT execution. Retain
+the observed parent when preparing a private index and reject publication if
+it moved, as in the existing owned publisher. A private path selection alone
+does not preserve commits made after that index was prepared. The causal
+commits, raw failure and repaired execution are recorded in
+[TEST qualification](../../experiments/testclean/analysis.md).
+
+
 The [NULL-entry publication readback](../../experiments/v-verifier/ENTRY-NULL-DEPENDENCIES-20261019/publication.csv)
 records an index-replacement failure after cleanup commit e1dddbadd:the
 temporary index was under `/tmp`,so atomic rename into `.git/index` failed

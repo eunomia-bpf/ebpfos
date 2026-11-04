@@ -2107,3 +2107,60 @@ Conclusion: the changed shared paths pass the relevant real KVM checks. No
 new product failure needs a causal-commit handoff. Deciding raw output and
 recipes remain retained; all completed TEST scratch is cleaned. TESTCUT keeps
 ownership of host-unit cleanup.
+
+## Fork workload publication regression and forward repair, November 4
+
+Question: does CODEGEN261e73cb3b's fork-through-child-first-syscall workload
+survive publication, and do the repaired workload and current compiler protocol
+run correctly on their declared KVM images?
+
+Setup: TEST captures the exact published972de5dc29 workload source and the
+separate current staged source, builds them into its existing durable build
+directory, and runs the existing make kvm-test/function_check performance item
+against retained Native49/AOT51. No foreign source or index edits are made.
+KOPS publishes fa178d4ad9 while the latter run executes; its workload source is
+identical to the tested staged snapshot. The existing source/image member-
+layout diagnostic tests the layout-neutral KOperation option in both directions
+and retains refusal for a real layout change. Current protocol integration
+also runs on the owner's KOperation-enabled E9 kernel. Fresh memory preflights
+satisfy the operator rule and the shared Makefile lock serializes checks.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Exact published972de5dc29 fork workload | Fail; native workload2, launch1, AOT never reached;41.4276s outer,34.27s pytest | results/test-20261104T070011Z/failure-summary.json |
+| Restored fork workload, identical to owner repairfa178d4ad9 | Pass;39.35s pytest; combined host/KVM outer51.2467s | results/test-20261104T070226Z/receipt-summary.json |
+| Existing KOperation layout diagnostic | Pass;11.2860s outer | Same run's host-status.json |
+| Current compile/load/run on KOperation-enabled E9 image | Pass;86.0702s outer,82.95s pytest | results/test-20261104T070535Z/receipt-summary.json |
+
+Causal handoff: the immediate parent261e73cb3b implements the mode;
+KOPS972de5dc29 removes it and its companion CODEGEN records through a stale
+private-index publication. The exact removed source really fails inside the
+native KVM guest when passed fork-syscall-cost. This is a workload publication
+regression, not a compiler/verifier refusal or native exception. The causal
+commit, error, captured source, build recipe and exact rerun are retained in
+the failure receipt and this TEST commit record for KOPS. Owner correction
+fa178d4ad9 restores the source and records forward-only;7c37986e09 acknowledges
+the publication cause. The independently tested restored source matches that
+published correction. No duplicate owner runner or source repair is started.
+The recurrence is merged into the existing shared-checkout lesson.
+
+The repaired native/AOT workloads agree on stable functional output, including
+the child's first-syscall identity and timing assertions. Both timing windows
+are retained without a threshold or speedup claim. Current protocol integration
+on the enabled E9 image retains the untagged refusal, native and verified tagged
+return7, and function/caller/runtime scope mapping assertions.
+
+Limits: the kernel is the owner's declared E9 image and peer context, not a
+new current-main full build. The generic protocol fixture does not establish
+KOperation instruction-class semantics; the layout host diagnostic is not an
+execution proof. No E9 class totals or verification shares are reported.
+Retained workload timing is not a compiler improvement or complete Source
+acceptance. The corrected rung3/rung4, Native1 runtime and shared-RAM replacement
+owners remain active without terminal receipts at the saved observation.
+Their old failures and retained passes remain separate in the function table.
+
+Conclusion: the observed publication failure is causally identified and the
+owner's forward repair passes actual native/AOT KVM execution. The enabled-
+kernel integration also passes. All completed TEST scratch is cleaned; raw
+receipts, source snapshots and durable workload inputs remain retained.
+TESTCUT retains ownership of unit cleanup.
