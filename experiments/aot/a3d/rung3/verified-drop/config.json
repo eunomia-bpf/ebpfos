@@ -158,16 +158,16 @@
     "controller_pid": 9108,
     "source_status": "complete: returncode0; 14673.569983s",
     "infrastructure_interruption": "results/rung3-filesystems/verified-drop/rebuild/infrastructure-interruption-20261104T081328Z.json",
-    "status": "preparation resumed from retained Source0; complete regenerated A/B pending",
-    "resumed_blocking_receipt": "results/rung3-filesystems/verified-drop/rebuild/continuation-20261104T093511Z.json",
-    "resumed_blocking_seconds": 1800.017233459279,
+    "status": "first packaging pass complete; provider index published; second packaging pass active; complete regenerated A/B pending",
+    "resumed_blocking_receipt": "results/rung3-filesystems/verified-drop/rebuild/continuation-20261104T101141Z.json",
+    "resumed_blocking_seconds": 1800.0032495995983,
     "preparation_pid": 9533,
     "last_observation": {
-      "utc": "2026-11-04T10:05:11.382260+00:00",
+      "utc": "2026-11-04T10:41:41.012685+00:00",
       "controller_alive": true,
       "A_alive": true,
       "preparation_alive": true,
-      "providers_ready": false,
+      "providers_ready": true,
       "receipts": {
         "phase0": {
           "returncode": 0,
@@ -176,8 +176,8 @@
       },
       "manifest": false,
       "image": false,
-      "available_gib": 22,
-      "disk_free": 27017052160
+      "available_gib": 20,
+      "disk_free": 22680313856
     }
   },
   "latest_source_emission_retirement": {

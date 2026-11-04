@@ -303,3 +303,20 @@ by this lane; final free space is27017052160 bytes, with
 22GiB memory available. The postcheck records worker
 state and I/O pressure. Complete corrected A/B, exact1448 recovery, MEASURE
 handoff and rung5 remain pending. Raw continuation-20261104T093511Z.json.
+
+The blocking check 2026-11-04T10:11:41.012485+00:00 to 2026-11-04T10:41:41.012685+00:00 lasted
+1800.003250s. The first packaging pass completed and published providers.json
+at 2026-11-04T10:14:23.049959+00:00; the check first observed it ready at
+2026-11-04T10:15:03.599209+00:00. This is host preparation
+progress, not a KVM verdict. The same controller9108/A9118/preparation9533
+continues the second packaging pass. Fresh census-unit children were observed;
+the final sampled workers were waiting in folio_wait_bit_common, and the
+cgroup records no OOM kill since recovery. No terminal preparation/A/B receipt
+or corrected manifest/image exists at the end of this check.
+Final available memory is20GiB and Workspace free space is
+22680313856 bytes. Current queued IR and foreign scratch remain;
+no additional bytes were reclaimed this turn. Complete corrected A/B,
+exact1448 recovery and the MEASURE manifest handoff remain pending.
+IMAGE's corrected rung4 manifest/image remain absent, so rung5 waits.
+Original accepted rung3 A/B and MEASURE's published numbers are unchanged.
+Raw continuation-20261104T101141Z.json retains the observations and postcheck.
