@@ -14,3 +14,4 @@ offline cache recovery focused unit,pass host: corrupted optional output reexecu
 native-entry global-BTF engine44 build,exit0; exact Native37 config and global VARs present; host build only,results/rung4-isolation/full-source/native-entry-metadata-recovery/engine-proof.json
 Source cache staging headroom,pass; decoded content hashes preserved; no blob or linked input removed,results/rung4-isolation/full-source/source-cache-staging-headroom.json
 corrected Source original emission-copy retirement,pass; completed copies only; original and lowered IR plus logs retained,results/rung4-isolation/full-source/original-bytecode-copy-retirement.jsonl
+corrected Native37 global-VAR Source completion,"exit0; complete=true; all rows reached backend; host compilation only, A/B pending",results/rung4-isolation/full-source/compile-04-isolation/0-status.json
