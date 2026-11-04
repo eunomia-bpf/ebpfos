@@ -193,14 +193,14 @@
     "state": "Consumed per-unit payloads and unused Kbuild intermediates retired after published A/B and measurement; shared tools, facts, metadata and Native42/AOT45 retained. Fresh full A/recomposition requires rebuilding these outputs."
   },
   "current_committed_relink": {
-    "repository_commit": "afab12c6e8bbeec99bf7b47e540030f9616e9b7b",
+    "repository_commit": "f388fc78a8ce4426fc82415abe068060e8f45e72",
     "kernel_commit": "4e3588f862e8738a957cd0f28e19eeac44f2de36",
     "native_capture": "Native42 retained",
-    "aot_image": "/workspaces/rung2-inputs/post-norule-afab12c6e8/aot.bzImage",
+    "aot_image": "/workspaces/rung2-inputs/post-norule-f388fc78a8/aot.bzImage",
     "link": "pass",
     "boot": "pass",
     "first_failure": null,
-    "raw": "results/rung2-post-norule/afab12c6e8",
+    "raw": "results/rung2-post-norule/f388fc78a8",
     "scope": "Committed linker/build path with retained native and exported bodies; not a fresh source compilation or export"
   }
 }
