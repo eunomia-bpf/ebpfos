@@ -62,25 +62,30 @@ static int plt_rule(int swap,int parent)
  FILE *out=fopen(swap?"/output/thread-rule-swap.log":"/output/thread-rule.log","w");
  if(out){fputs(log,out);fclose(out);}check("thread_rule_verified",fd>=0,1);return fd;
 }
-static int plt_body(int btf,unsigned target,int value)
+static int plt_body_export(const char *input,const char *function,const char *output)
 {
- char path[128],log[65536]={};
- snprintf(path,sizeof(path),"/body-%d.o",value);
- struct bpf_object *object=bpf_object__open_file(path,NULL);
+ char log[65536]={};
+ struct bpf_object *object=bpf_object__open_file(input,NULL);
  check("thread_body_object",libbpf_get_error(object),0);
  struct bpf_program *program=bpf_object__next_program(object,NULL);
  check("thread_body_program",program!=NULL,1);
  bpf_program__set_type(program,BPF_PROG_TYPE_TRACING);
  bpf_program__set_expected_attach_type(program,BPF_TRACE_REPLACE);
  bpf_program__set_flags(program,BPF_F_EBPFOS_COMPONENT);
- check("thread_body_target",bpf_program__set_attach_target(program,0,"l6_plt_target"),0);
+ check("thread_body_target",bpf_program__set_attach_target(program,0,function),0);
  bpf_program__set_log_buf(program,log,sizeof(log));bpf_program__set_log_level(program,1);
  int error=bpf_object__load(object);
- snprintf(path,sizeof(path),"/output/body-%d-verifier.log",value);
- FILE *out=fopen(path,"w");if(out){fputs(log,out);fclose(out);}
+ FILE *out=fopen(output,"w");if(out){fputs(log,out);fclose(out);}
  check("thread_body_verified",error,0);
  int fd=fcntl(bpf_program__fd(program),F_DUPFD_CLOEXEC,3);
  check("thread_body_reference",fd>=0,1);bpf_object__close(object);return fd;
+}
+static int plt_body(int btf,unsigned target,int value)
+{
+ char input[128],output[128];
+ snprintf(input,sizeof(input),"/body-%d.o",value);
+ snprintf(output,sizeof(output),"/output/body-%d-verifier.log",value);
+ return plt_body_export(input,"l6_plt_target",output);
 }
 static void plt_acknowledge(int swap,int native)
 {

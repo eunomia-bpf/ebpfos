@@ -2,6 +2,7 @@
 /* Direct calls through the same source entry in task, timer and kthread
  * contexts. This extends the rule fixture; it installs no binding system. */
 #include <linux/kthread.h>
+#include <linux/file.h>
 #include <linux/stacktrace.h>
 #include <linux/smp.h>
 #include <linux/vmalloc.h>
@@ -39,6 +40,23 @@ static long l6_plt_stacks(unsigned long argument)
  on_each_cpu(l6_plt_cpu_stack,text,1);
  long error=copy_to_user((void __user *)argument,text,L6_PLT_STACK_BYTES)?-EFAULT:0;
  kvfree(text);return error;
+}
+static long l6_plt_file_info(unsigned long argument)
+{
+ struct l6_plt_file info;
+ if(copy_from_user(&info,(void __user *)argument,sizeof(info)))return -EFAULT;
+ if(info.method_offset>sizeof(struct file_operations)-sizeof(void *))return -EINVAL;
+ struct fd opened=fdget(info.fd);if(!fd_file(opened))return -EBADF;
+ struct file *file=fd_file(opened);
+ info.identity=(unsigned long)file;info.table=(unsigned long)file->f_op;
+ memcpy(&info.method,(char *)file->f_op+info.method_offset,sizeof(info.method));
+ info.binding=0;
+#if defined(CONFIG_EBPFOS_ENTRY_LINK) && !defined(CONFIG_EBPFOS_AUTOBIND)
+ info.binding=(unsigned long)file->ebpfos_operations;
+#endif
+ info.inode=file_inode(file)->i_ino;info.device=file_inode(file)->i_sb->s_dev;
+ info.file_bytes=sizeof(*file);info.token=l6_plt_token();fdput(opened);
+ return copy_to_user((void __user *)argument,&info,sizeof(info))?-EFAULT:0;
 }
 static long l6_plt_read_code(unsigned long argument)
 {
@@ -90,6 +108,7 @@ BODY static u64 l6_plt_unrelated_timed(u64 iterations)
 static long l6_plt_command(struct l6_object *object, unsigned number, unsigned long argument)
 {
  struct l6_plt_sample s;
+ if (number == L6_PLT_FILE) return l6_plt_file_info(argument);
  if (number == L6_PLT_STACK) return l6_plt_stacks(argument);
  if (number == L6_PLT_CODE) return l6_plt_read_code(argument);
  if (number == L6_PLT_INFO) return l6_plt_pages(argument);

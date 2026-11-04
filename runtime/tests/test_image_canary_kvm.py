@@ -82,6 +82,10 @@ int ovl_fsync(struct file *file, long long start,
     load = tmp_path/'load.bc'
     subprocess.run([inputs/'census-unit', ir, 'ovl_fsync', load], check=True)
     emit(tmp_path, load, obj, codegen=str(inputs/'bpf-codegen'))
+    file_inputs = os.environ.get('EBPFOS_PLT_FILE_INPUTS')
+    if file_inputs:
+        _file_operations_scope(request, tmp_path, inputs, Path(file_inputs), obj)
+        return
     plan = prepare([dict(object=str(obj), program=read_entry_program(obj), target='ovl_fsync',
                          tier='auto')], tmp_path/'image')
     probe = tmp_path/'probe'
@@ -169,6 +173,73 @@ done
     assert read('bpf-before.csv') == read('bpf-after.csv')
     dmesg = read('dmesg')
     assert not any(marker in dmesg for marker in ('BUG:', 'Oops:', 'WARNING:', 'Kernel panic'))
+
+
+def _file_operations_scope(request, work, inputs, supplied, body):
+    output = request.config.getoption('--guest-results')
+    image = request.config.getoption('--kernel-image')
+    assert output and image
+    files = {name: supplied/name for name in ('controller', 'fixture.ko')}
+    files.update({'ovl-fsync.o': body, 'lower.img': inputs/'lower.img',
+                  'identities': inputs/'canary-probe'})
+    launch = """set -e
+/bin/busybox ln -s busybox /bin/sh
+/bin/busybox mkdir -p /lower /upper /merged
+/bin/busybox losetup /dev/loop0 /lower.img
+/bin/busybox mount -t ext4 /dev/loop0 /lower
+/bin/busybox mkdir -p /lower/upper
+/bin/busybox mount -o bind /lower/upper /upper
+/bin/busybox mkdir -p /upper/a /upper/wa
+/bin/busybox mount -t overlay overlay -o lowerdir=/lower/data,upperdir=/upper/a,workdir=/upper/wa,index=off /merged
+/bin/busybox insmod /fixture.ko
+/identities --bpf-ids > /output/bpf-before.csv
+set +e
+L6_PLT_FILE_POC=1 /controller > /output/controller.stdout 2> /output/controller.stderr
+rc=$?
+echo "$rc" > /output/controller.rc
+set -e
+wait_seconds=0
+while :; do
+ /identities --bpf-ids > /output/bpf-after.csv
+ echo "$wait_seconds" >> /output/bpf-retirement.log
+ if /bin/busybox cmp -s /output/bpf-before.csv /output/bpf-after.csv; then break; fi
+ test "$wait_seconds" -lt 30
+ /bin/busybox sleep 1
+ wait_seconds=$((wait_seconds+1))
+done
+/bin/busybox dmesg > /output/dmesg
+test "$rc" = 0
+/bin/busybox umount /merged /upper /lower
+/bin/busybox losetup -d /dev/loop0
+wait_seconds=0
+while ! /bin/busybox rmmod kernel_rule_fixture; do
+ test "$wait_seconds" -lt 30
+ /bin/busybox sleep 1
+ wait_seconds=$((wait_seconds+1))
+done
+/bin/busybox dmesg > /output/dmesg
+"""
+    guest(work/'file-guest', output, image, files, launch, 'process-file',
+          memory_mib=2048, timeout_seconds=600, retire_staging=True,
+          extra_qemu_args=('-cpu', 'host,pcid=off,la57=off'), kernel_args='pti=off')
+
+    def read(name):
+        return gzip.decompress((output/'process-file'/(name+'.gz')).read_bytes()).decode()
+
+    assert read('launch.rc').strip() == read('controller.rc').strip() == '0', read('controller.stderr')
+    checks = list(csv.DictReader(io.StringIO(read('checks.csv'))))
+    assert checks and all(row['passed'] == '1' for row in checks)
+    objects = list(csv.DictReader(io.StringIO(read('file-objects.csv'))))
+    assert {row['selected'] for row in objects} == {'0', '1'}
+    assert len({row['identity'] for row in objects}) == len(objects)
+    negative = list(csv.DictReader(io.StringIO(read('file-other-process.csv'))))
+    assert negative and any(row['would_select_parent'] == '1' for row in negative)
+    assert all(row['pid'] != row['parent_pid'] and row['binding'] == row['task_number'] == '0'
+               for row in negative)
+    costs = list(csv.DictReader(io.StringIO(read('file-cost.csv'))))
+    assert len(costs) == 21 and all(row['iterations'] == '1000000' and row['wrong'] == '0' for row in costs)
+    assert read('bpf-before.csv') == read('bpf-after.csv')
+    assert not any(marker in read('dmesg') for marker in ('BUG:', 'Oops:', 'WARNING:', 'Kernel panic'))
 
 
 @pytest.mark.guest

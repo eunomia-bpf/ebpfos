@@ -1,6 +1,6 @@
 {
   "question": "Can task-selected direct entry stubs improve Linux changes, time and memory over syscall tables and per-mm views?",
-  "state": "F1/F2/F4 and five-boot no-rule/dispatch matrices complete; C1/C3/C5 raw criteria misses; held-caller, process/file and compatibility cases pending",
+  "state": "Completed PoC measurements; final report records misses and unmeasured limits.",
   "workspace": "yunwei356/ebpfos-dev",
   "inputs": "/workspaces/plt-inputs",
   "scratch": "/var/tmp/plt-poc",
@@ -256,5 +256,57 @@
       "Provisional predecessor runs and CSV-format failure retained; final run uses tightened lifetime oracle."
     ],
     "independent_review": "All83 extracted summary rows exactly recomputed from five raw boots. Full kernel logs including cleanup also had no BUG/Oops/WARNING/panic. Publication intervals explicitly include harness assertion I/O."
-  }
+  },
+  "process_file": {
+    "raw": "results/plt-poc-2026-11-04/process-file-conjunction-boots",
+    "boots": 5,
+    "samples": 105,
+    "iterations_per_sample": 1000000,
+    "trials_per_case": 3,
+    "selection": "Existing operations-only rule: parent task ID and stable hash parity of actual struct file; clone ovl_file_operations fsync slot only.",
+    "token": 0,
+    "file_bytes_stock": 160,
+    "file_bytes_plt": 168,
+    "file_pointer_bytes": 8,
+    "operations_struct_bytes": 512,
+    "table_bytes": 272,
+    "function_slots": 32,
+    "requested_map_storage_lower_bound_bytes": 1568,
+    "program_reported_jited_bytes": 27,
+    "limits": [
+      "Process predicate evaluated at file creation. Inherited selected FD stays selected in a different process and after detach; fresh other-process/after-detach opens default.",
+      "File selection means open-file-object hash sampling, not a requested pathname/inode predicate; task number alone cannot express file selection.",
+      "Per-open rule time, allocator/slab overhead and total program/lease metadata not measured. Clone lower bound512+2*272+2*32*8=1568 requested bytes excludes those costs.",
+      "Prior process-file-boots data retained as diagnostic: child fresh-open did not require parent-selectable hash parity. Final matrix fixes that discriminator.",
+      "Uses pre-existing owner-handoff operations route in a PLT build, not new per-file capability of the task-number stub.",
+      "CPU3-wide PMU intervals include enable/disable/interrupt work and do not exactly match timed loop windows; costs change with body work."
+    ],
+    "independent_review": "All105million checked calls,84summary rows and seven child candidate rows validated across five strengthened boots; child hash-selectable candidate remains native; exact BPF baselines and full kernel logs clean."
+  },
+  "final_verdicts": {
+    "F1": "pass",
+    "F2": "pass",
+    "F3": "pass",
+    "F4": "pass",
+    "C1": "miss",
+    "C2": "miss",
+    "C3": "miss",
+    "C4": "pass",
+    "C5": "miss",
+    "M1": "miss",
+    "M2": "pass",
+    "L1": "pass",
+    "L2": "pass",
+    "S1": "pass",
+    "S2": "pass",
+    "Compatibility.ftrace": "miss",
+    "Compatibility.kprobe": "not measured",
+    "Compatibility.stack": "pass",
+    "Compatibility.generator": "pass",
+    "Queued.default": "miss",
+    "Protocol.million_updates": "not measured",
+    "C4.active_IBT": "not measured"
+  },
+  "recommendation": "Do not replace the current routes with this PoC.",
+  "final_report_review": "Prior cost/stub matrices,80F1identity rows, tightened held tests, strengthened S1 and final report independently reviewed. No blocking finding remains. Unmeasured items and literal C2 miss explicit."
 }

@@ -355,3 +355,22 @@ EBPFOS_KERNEL_RULE_INPUTS=/workspaces/plt-inputs/retire EBPFOS_PLT_HELD=1 \
   python -m pytest --guest --kernel-image="$IMAGE" --guest-results="$OUTPUT" \
   -q runtime/tests/test_kernel_rule_kvm.py::test_task_entry_versions
 ```
+
+The existing AOT container function check also accepts
+`EBPFOS_PLT_FILE_INPUTS` pointing to the common controller/probe inputs.
+This branch reuses the original normally verified `ovl_fsync` errno body
+and tests the existing operations-only rule: parent task ID plus actual
+file-object hash, with the task token remaining zero. Seven cases each
+run three million-call samples; retained and inherited descriptors keep
+their captured selection, fresh other-process/after-detach opens default,
+and BPF identities return to baseline. This is process-at-open/file-object
+selection, not a pathname or per-call process predicate. The PoC analysis
+records the five-boot results and memory cost.
+
+```sh
+EBPFOS_PLT_FILE_INPUTS=/workspaces/plt-inputs/file \
+EBPFOS_AOTDEMO_INPUTS=/workspaces/plt-inputs/function-inputs \
+EBPFOS_AOTDEMO_BTF=/workspaces/plt-inputs/timing/plt/aot.vmlinux \
+  python -m pytest --guest --kernel-image="$IMAGE" --guest-results="$OUTPUT" \
+  -q runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image
+```

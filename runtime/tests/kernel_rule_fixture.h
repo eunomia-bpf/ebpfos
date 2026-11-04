@@ -28,6 +28,11 @@
 #define L6_PLT_CODE 0x625
 #define L6_PLT_HOLD 0x626
 #define L6_PLT_STACK 0x627
+#define L6_PLT_FILE 0x628
+struct l6_plt_file {
+ __s32 fd; __u32 token;
+ __u64 method_offset, identity, table, method, binding, inode, device, file_bytes;
+};
 #define L6_PLT_STACK_BYTES 32768
 struct l6_plt_code { __u64 entry_address, jump_address; __u32 token; __s32 error; unsigned char entry[16], jump[512]; };
 struct l6_plt_range { __u64 start, end, pages4k, pages2m, pages1g, first_pfn; };

@@ -100,6 +100,7 @@ static uint32_t sampling_hash(uint64_t identity)
 #include "kernel_rule_plt_cost.h"
 #include "kernel_rule_plt_dispatch.h"
 #include "kernel_rule_plt_retire.h"
+#include "kernel_rule_plt_file.h"
 int main(void)
 {
  if(getenv("L6_PLT_COST")||getenv("L6_PLT_DISPATCH_COST")) {
@@ -119,6 +120,7 @@ int main(void)
  if(getenv("L6_PLT_DISPATCH_COST")&&!strcmp(getenv("L6_PLT_DISPATCH_COST"),"stock"))return plt_dispatch_checks(NULL,-1,1);
  struct btf *base=btf__parse("/sys/kernel/btf/vmlinux",NULL);
  check("vmlinux_btf",libbpf_get_error(base),0);
+ if(getenv("L6_PLT_FILE_POC"))return plt_file_checks(base);
  struct btf *types=btf__parse_split("/sys/kernel/btf/kernel_rule_fixture",base);
  check("module_types",libbpf_get_error(types),0);
  int btf=module_btf();check("module_btf_fd",btf>=0,1);
