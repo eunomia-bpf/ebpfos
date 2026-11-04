@@ -167,9 +167,11 @@ inline unsigned describeRequiredCallbackArguments(llvm::Module &module) {
 
 // A byte view cannot retain a callback field's prototype. Require the exact
 // source object only when this function reads such a field as a call target,
-// and every returning non-NULL path accesses that same bounded input.
-// Existing source owner guards preserve valid NULL calls. This is a checked
-// entry requirement, not trust inferred from loaded address bits.
+// and the source retains the exact owner and callback NULL guards. A
+// nullable typed input may be unused on an early-return path; its checked
+// type requirement does not assert that such a path dereferences it.
+// Non-nullable owners still need an access on every returning path. This
+// is a checked entry requirement, not trust inferred from loaded address bits.
 inline bool requiresCallbackOwner(llvm::Argument &argument, bool *nullableResult=nullptr) {
   using namespace llvm;
   auto qualified=[](DINodeArray annotations) {
@@ -307,8 +309,11 @@ inline bool requiresCallbackOwner(llvm::Argument &argument, bool *nullableResult
   }
   if(accesses.empty())return false;
   // Explore the original CFG with only the incoming owner assumed non-NULL.
-  // A returning path must encounter an actual bounded owner access. The two
-  // states per block (accessed/not accessed) are finite, even through loops;
+  // A non-nullable returning path must encounter a bounded owner access.
+  // Nullable entries instead retain their original guard at every access:
+  // an early return may leave even a non-NULL input unused. The checked ABI
+  // still requires a typed object or literal NULL, never scalar address bits.
+  // The two states per block (accessed/not accessed) are finite through loops;
   // no source loop is truncated and no condition on another input is assumed.
   SmallVector<std::pair<BasicBlock *,bool>,16> paths{{&function.getEntryBlock(),false}};
   DenseMap<BasicBlock *,unsigned> visited;
@@ -321,7 +326,7 @@ inline bool requiresCallbackOwner(llvm::Argument &argument, bool *nullableResult
     for(Instruction &instruction:*block)accessed|=accesses.contains(&instruction);
     auto *terminator=block->getTerminator();
     if(isa<ReturnInst>(terminator)) {
-      if(!accessed)return false;
+      if(!accessed && !nullable)return false;
       returns=true;continue;
     }
     if(auto *branch=dyn_cast<BranchInst>(terminator);branch && branch->isConditional()) {

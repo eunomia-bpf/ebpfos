@@ -424,6 +424,7 @@ def test_callback_owner_arguments(request, tmp_path):
     candidate=os.environ.get('EBPFOS_UNUSED_ARGUMENT_CODEGEN')
     baseline=os.environ.get('EBPFOS_CALLBACK_BASELINE_CODEGEN')
     supplied=os.environ.get('EBPFOS_UNUSED_ARGUMENT_BTF')
+    optional_owner=bool(os.environ.get('EBPFOS_CALLBACK_OPTIONAL_OWNER'))
     if not candidate or not baseline or not supplied:
         pytest.skip('set paired production codegens and matching image BTF')
     output=request.config.getoption('--guest-results')/'callback-owner'
@@ -497,21 +498,36 @@ int clockevents_tick_resume(struct clock_event_device *dev ROLE) {
 #include <linux/bpf.h>
 #include <bpf/bpf_helpers.h>
 #include "native.h"
-__attribute__((noinline)) unsigned long long invoke_owner(struct clock_event_device *dev) {
+#ifdef OPTIONAL_OWNER
+volatile unsigned long long callback_control;
+#endif
+__attribute__((noinline)) unsigned long long invoke_owner(struct clock_event_device *dev
+#ifdef OPTIONAL_OWNER
+ , unsigned long long skip
+#endif
+ ) {
+#ifdef OPTIONAL_OWNER
+ if (skip) return 17;
+#endif
  if (!dev) return 0;
  int (*callback)(struct clock_event_device *) = dev->tick_resume;
  if (callback) callback(dev);
  return 0;
 }
 SEC("syscall") unsigned long long control(void *ctx) {
- return invoke_owner((struct clock_event_device *)(unsigned long)BAD_OWNER);
+ return invoke_owner((struct clock_event_device *)(unsigned long)BAD_OWNER
+#ifdef OPTIONAL_OWNER
+ , callback_control
+#endif
+ );
 }
 char LICENSE[] SEC("license") = "GPL";
 ''')
     for case in range(2):
         original=tmp_path/f'caller-original-{case}.bc';bc=tmp_path/f'caller-{case}.bc'
         run(['clang-18','-target','bpf','-O2','-g','-Xclang','-disable-llvm-passes',
-             *includes,f'-DBAD_OWNER={case}','-emit-llvm','-c',caller,'-o',original])
+             *includes, *(['-DOPTIONAL_OWNER'] if optional_owner else []),
+             f'-DBAD_OWNER={case}','-emit-llvm','-c',caller,'-o',original])
         run(['opt-18','-passes=function(mem2reg,instcombine,simplifycfg)',original,'-o',bc])
         for arm,codegen in [('before',baseline),('after',candidate)]:
             obj=tmp_path/f'{arm}-caller-{case}.o';run([codegen,bc,'-o',obj])
@@ -541,7 +557,11 @@ char LICENSE[] SEC("license") = "GPL";
         row=rows[arm,case]
         assert row['verified_error']=='-95'and verifier_failure(row['rejection'])[0]=='no terminating verifier diagnostic',rows
     assert all('callx requires'in rows[arm,1]['rejection']for arm in ['before','after']),rows
-    assert 'callx requires'in rows['before',5]['rejection'],rows
+    if optional_owner:
+        row=rows['before',5]
+        assert row['verified_error']=='-95'and verifier_failure(row['rejection'])[0]=='no terminating verifier diagnostic',rows
+    else:
+        assert 'callx requires'in rows['before',5]['rejection'],rows
     for case in [1,2,4]:
         assert all(rows[arm,case]['tier']!='verified'and rows[arm,case]['rejection']
                    for arm in ['before','after']),rows
@@ -560,4 +580,5 @@ char LICENSE[] SEC("license") = "GPL";
     assert len(execution) == 1 and execution[0]['loaded'] == '1' and execution[0]['error'] == '0'
     values = list(csv.DictReader(io.StringIO(caller_read('run-0.csv'))))
     assert values and len(values) == int(execution[0]['runs'])
-    assert all(row['result'] == '0' for row in values)
+    assert all(int(row['result']) == (17 if optional_owner and int(row['input']) else 0)
+               for row in values)

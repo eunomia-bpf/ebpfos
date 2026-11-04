@@ -216,7 +216,18 @@ int main() {
   ownerRequirement("nullable optional nonnull path",
       std::string("%null=icmp eq ptr %owner,null\nbr i1 %null,label %nil,label %live\nlive:\n")+
       "br i1 %c,label %read,label %early\nread:\n"+checkedOwner+
-      "\nnil: ret i64 0\nearly: ret i64 0",false);
+      "\nnil: ret i64 0\nearly: ret i64 0",true,"",false,false,false,"",true);
+  ownerRequirement("optional nullable missing owner guard",R"(
+    %null=icmp eq ptr %owner,null
+    br i1 %c,label %read,label %early
+  read: %fn=load ptr,ptr %owner
+    %ok=icmp ne ptr %fn,null
+    br i1 %ok,label %call,label %done
+  call: %v=call i64 %fn()
+    ret i64 %v
+  done: ret i64 0
+  early: ret i64 0
+  )",false);
   ownerRequirement("nullable shared return",R"(
     %null=icmp eq ptr %owner,null
     br i1 %null,label %done,label %live

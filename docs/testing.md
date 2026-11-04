@@ -91,8 +91,13 @@ casts and scalar owners. Twelve Native-entry loads distinguish target
 diagnostic progress from the retained image's EOPNOTSUPP load refusal.
 Four compiled-call controls establish that literal NULL remains valid while
 a scalar address is rejected. The accepted literal-NULL compiled caller is
-then executed through BPF_PROG_TEST_RUN and must return zero. Refused objects
-remain load-only; Native target execution and publication are separate checks.
+then executed through BPF_PROG_TEST_RUN; the default fixture returns zero.
+Refused objects remain load-only; Native target execution and publication are
+separate checks.
+
+EBPFOS_CALLBACK_OPTIONAL_OWNER checks nullable owners skipped by an independent
+early return. Its volatile BSS selector exercises both paths: zero returns
+zero through the NULL guard; nonzero returns 17 before the guarded access.
 
 ## Function checks
 
