@@ -324,3 +324,6 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T145856Z,optional-feature-trusted-source-owner-kvm,pass,15.432817732915282,results/test-20261104T145856Z/receipt-summary.json,LINKf2a53c44f2/build-only-no-publication
 20261104T145856Z,descriptor-source-provider-owner-kvm,fail,,results/test-20261104T145856Z/receipt-summary.json,LINK-COMPILER/filp_flush-provider-omitted
 20261104T145856Z,state-writer-publication-owner-kvm,fail,18.914046678692102,results/test-20261104T145856Z/receipt-summary.json,LINK/set_dumpable-publication-95/authority-refusal-retained
+20261104T151928Z,forwarded-callback-current-shared-resolver-kvm,pass,58.26649157702923,results/test-20261104T151928Z/receipt-summary.json,VABI3a62b3728a/forwarded-data-load-only
+20261104T152344Z,correct-source-records-physical-bpf-package-kvm,fail,104.19893844705075,results/test-20261104T152344Z/receipt-summary.json,LIVE6d63e7e786/native-entry_prepare-binding-ENOENT
+20261104T152344Z,old-test-prefix-source-sidecar-filter,corrected,,results/test-20261104T152344Z/receipt-summary.json,TEST-column0-wrong/source-object-column1/old-input-preserved

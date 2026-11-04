@@ -3090,17 +3090,18 @@ production breaking commit is established. LIVE owns the existing source/
 weak-symbol relocation path; no symbol renaming, fixture removal, first-match
 choice, target skip or speculative safety relaxation is applied by TEST.
 
-The original prefix scratch was retired. TEST materializes its exact recorded
-plan rows and original object/frame links at
-/workspaces/TEST-inputs/build/live-prefix-repro, with source/operation sidecars
-filtered by the recorded object identities and unchanged authority sidecar
-when present. Existing original producer entries, observer and loader stay
-linked to their retained inputs. The concrete rerun env/argv is
-results/test-20261104T140427Z/expanded-failure-rerun.json. This is preparation
-of the diagnostic input, not a claim of another execution or a new pipeline.
-The existing failing function test is run through make kvm-test with that
-input after the owning repair is ready. Complete Source products are not
-recreated by this diagnostic.
+The original prefix scratch was retired. The initial TEST copy preserved
+plan rows and object/frame links, but its functions.tsv filter incorrectly
+used column0 rather than object column1 and dropped opaque source records.
+It also retained full producer entries instead of the owner's target-filtered
+entries. Those historical guest outputs remain observations, not exact
+source-record reproduction. The old live-prefix-repro is preserved for raw
+history or queued readers. The subsequent corrected independent copy is
+/workspaces/TEST-inputs/build/live-prefix-records-repro, with exact recorded
+sidecar selection, target-filtered entries and the owner-qualified physical-
+BPF package. Its current actual function check and rerun are
+results/test-20261104T152344Z/receipt-summary.json and rerun.json. No complete
+Source products are recreated by this diagnostic.
 
 ADMIT's aligned-writer change supplies an original writable-object requirement,
 not allocation/ownership permission. Its class bodies remain refused; no
@@ -3131,8 +3132,11 @@ Setup: TEST reruns the existing make kvm-test/function_check entry check with
 the current durable loader built from libbpf7ff91a2b0f, parentLIVEc0c8d20aaf.
 The guest remains the matching retained AOT5 image; the libbpf source revision
 is not a claim of a rebuilt guest kernel. Run the existing finite original
-control, then TEST's durable exact expanded-plan reproducer. Each guest uses
-2GiB; there is no full compile, link, Source replay or duplicate owner job.
+control, then TEST's initial expanded capsule. Its functions.tsv sidecar
+was later found empty from the wrong-column filter; these actual results do
+not establish exact opaque-record reproduction. The later corrected-input
+check is recorded below. Each guest uses2GiB; there is no full compile, link,
+Source replay or duplicate owner job.
 
 | Existing KVM check | Actual result | Raw evidence |
 |---|---|---|
@@ -3168,12 +3172,12 @@ scalar imports still carry no provider-module identity, so module-only
 duplicates and module-shadowed ownership remain unqualified. Host capability
 matrix checks are not kernel execution proof.
 
-Rerun the existing entry function check using the structured env/argv in
-results/test-20261104T140427Z/expanded-failure-rerun.json and retained
-/workspaces/TEST-inputs/build/live-prefix-repro. This selects the exact
-recorded plan and current durable owner loader. The current terminal loader
-is also retained separately under TEST-inputs/build/source-symbol-tested-loader
-for diagnosis; neither owner loader nor queued input was overwritten.
+The initial rerun at140427Z/live-prefix-repro remains historical because
+of the later-discovered source-record filter error. Use the corrected
+live-prefix-records-repro and results/test-20261104T152344Z/rerun.json for
+current checks. The older terminal loader remains separately retained under
+TEST-inputs/build/source-symbol-tested-loader for diagnosis; no owner loader
+or queued input was overwritten by this correction.
 
 Limits: raw commands, actual guest stderr/stdout, transaction and current
 scope are results/test-20261104T142727Z/receipt-summary.json. Central log/.rc2
@@ -3296,3 +3300,79 @@ exact handoffs; no source, authority, ABI or patchability exception is added.
 functions.md preserves those failures, earlier passes and full A3/A4 holds.
 The TEST job is terminal; compiled controls are retained and own node scratch
 removed without changing peer inputs.
+
+## Forwarded callback composition and corrected physical-ABI input, November 4
+
+Question: do forwarded callback requirements preserve the checked boundary,
+and does a faithful expanded input plus corrected BPF formal metadata publish
+the private native target?
+
+Setup: TEST runs the existing callback-owner KVM through make kvm-test with
+VABI3a62b3728a paired frozen frontends, matching namespace image/BTF and current
+shared libbpf/exporter. Separately correct the TEST-only expanded input after
+finding the wrong sidecar column, then run the existing function_check with
+LIVE6d63e7e786's retained package from the generic physical-parameter projector.
+Each guest uses2GiB; no full source, kernel link or owner job is duplicated.
+
+| Existing KVM check | Actual result | Evidence |
+|---|---|---|
+| Forwarding-only callback, current shared resolver | Pass;58.266492s outer,54.51s pytest | results/test-20261104T151928Z/receipt-summary.json |
+| Correct source records and physical-BPF package, expanded entry check | Fail;104.198938s outer,103.91s pytest; selected program names load, then native entry_prepare bindingENOENT | results/test-20261104T152344Z/receipt-summary.json |
+
+Forwarding-only objects keep their exact checked nullable type. Valid typed
+and literal-NULL forwarding cases load; scalar/signature negatives refuse.
+No nonnull, target, effects, writer or lifetime fact is invented. Only the
+original accepted NULL/early-return fixture executes expected zero/17 values.
+New forwarded data remains load-only; no Native callback target executes,
+attaches or publishes. This is not new Linux-definition admission evidence.
+
+TEST correction: functions.tsv places object identity in its second column,
+while operations.tsv uses its first. The earlier TEST filter used the first
+column for both, leaving functions.tsv empty. The old copy also staged full
+producer entries rather than the owner's target-filtered subset. The earlier
+failed guests are real observations, but the claim of an exact opaque-record
+capsule was wrong. Their report paragraphs are corrected in place; original
+raw files and old queued inputs are retained. This error is TEST preparation,
+not a compiler/verifier regression.
+
+The independent corrected copy follows the actual owner layout: exact image
+plan rows, original object/frame links, source records selected by column1,
+operations by column0, unchanged authority sidecar if present, and producer
+entries filtered by actual target. The fields are checked against the original
+producer. Only the recorded object117 uses the already qualified new shared-
+projector package; every row and other object remains. Its existing generic
+compiler fix applies all retained definitions, not a function-name exception.
+
+That package keeps the source's five logical formals and constant-zero
+mapping while BTF now describes four physical BPF formals. LLVM operations,
+calls and executable bytes are unchanged; the canonical address result stays
+scalar and grants no pointer authority. Actual KVM loads this corrected
+package with faithful source records, then returns-2 at native entry_prepare
+binding before publication. No expanded workload replacement or restoration
+occurs. Zero publication/restoration-error fields are not transaction success.
+
+The matched Native2/AOT5 text exists, but the native BTF lacks a FUNC identity
+for this compiler-private body, whose actual DWARF is DW_CC_nocall. Proposed
+BPF types do not create a native callable identity or public C ABI. LIVE/LINK
+must use the existing real-caller/holder/native-role route; TEST invents no
+prototype/address, changes no native BTF and skips no failed row. No new
+breaking projector commit is established by this persisting binding barrier.
+The owner's unchanged finite AOT control passes separately18.091000s.
+
+The current concrete rerun is results/test-20261104T152344Z/rerun.json and
+/workspaces/TEST-inputs/build/live-prefix-records-repro. The older
+live-prefix-repro remains historical and is not the exact source-record input
+to use next. Both tests are terminal; current raw inputs, outputs and compiled
+callback controls are retained, and both own node-scratch roots are removed.
+No Source replay, archive restoration, peer edit or process signal was made.
+
+Limits: source-code changes do not retroactively repackage retained rung
+artifacts; no active IMAGE input/job was mutated. Its actual packager/objects
+remain the identity of future A/B receipts. Full corrected A3/A4, complete
+runtime and standalone private publication remain pending; no coverage,
+whole-image acceptance or complete peak-memory claim follows.
+
+Conclusion: current forwarding checks pass. With the TEST preparation mistake
+corrected and real BPF physical metadata repaired, the expanded function check
+still fails at native private binding. The table and commit record retain the
+precise current handoff, with the old reproduction claim explicitly withdrawn.
