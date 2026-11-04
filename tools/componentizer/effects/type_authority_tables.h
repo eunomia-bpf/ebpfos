@@ -59,10 +59,10 @@ static Authority::Types writtenTypes(const char *path) {
   return result;
 }
 
-inline int materialize(char **argv, Authority::Subobjects subobjects = {}) {
+inline int materialize(char **argv) {
     auto original = read(argv[2]), requests = read(argv[3]);
     size_t originalCount = original.size();
-    Authority authority(std::move(original), writtenTypes(argv[1]), std::move(subobjects));
+    Authority authority(std::move(original), writtenTypes(argv[1]));
     auto rows = authority.supplement(requests);
     std::ofstream output(argv[4]);
     output << "function\tbtf_id\toffset\tsize\n";

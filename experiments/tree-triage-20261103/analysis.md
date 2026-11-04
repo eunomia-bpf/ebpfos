@@ -1329,3 +1329,41 @@ results/tree-triage-20261103/review076/. VERIFY's historical config metadata is
 left unchanged; this row edits its two nominated report files only. The new
 rung restriction is observed: corrected rung3 A is stopped/pending and rung4 A
 is still active, so no shared producer code is touched.
+
+## REVIEW-090: remove the unreachable contained-subobject authority rule
+
+The deleted type_authority_subobjects producer was the only code that built
+a nonempty Subobjects map. A tracked-source search over tools, runtime and tests
+finds the remaining CLI materialize(argv) caller plus two-argument authority
+constructors only. Option F states authority for types the original function
+writes; no live input or current verifier-scope design requires this unused
+projection. Remove the Subobject type/map/field, third constructor argument,
+materialize parameter and contained-span branch in the two existing headers.
+Exact original permissions and the original function/type rule remain.
+
+The existing 18-control TypeWriteAuthority checker passes before and after.
+The real materializer CLI preserves all five expected valid output rows,
+rejects cross-function/type/unknown requests, ignores unresolved type ID zero
+and rejects malformed size9 input. Before/after summaries match exactly.
+The same old/current checker and CLI binaries execute in actual KVM on the
+retained ptview image: 22 output/diagnostic artifact comparisons match the host,
+all expected return codes agree. This is userspace permission materialization,
+not BPF admission, a task-field writer execution or a whole-image run.
+KVM starts with20GiB available after a fresh free-g read; default guest resources.
+The other retained header consumer, tests/type_authority/driver.cpp, builds with
+its existing idioms/field_authority.c companion. An initial diagnostic omitted
+that companion and failed on its missing binder symbol; the corrected complete
+build passes. The driver itself is not executed or counted as a verifier pass.
+
+Focused self-review and diff checks pass. Production net -13 lines across two
+existing headers; no new entity, gate, ordinary call-path work or registered
+test. Only the already-existing report/CSV is appended, leaving the host test
+count unchanged. Private raw commands, logs and guest receipts are held in
+/var/tmp/tree-review090 until this analysis and CSV extract are pushed, then
+retired to avoid growing the near-full /workspaces volume. All own jobs are
+terminal. No foreign scratch is removed.
+
+Corrected rung3 A is still stopped/pending and rung4 A is active. Their shared
+census/export/source_imports/whole_image/runtime-aot producer paths are left
+unchanged under the operator's freeze. Next candidates remain the approved
+missing-check rows083-086, followed by092/093 and duplicates when eligible.
