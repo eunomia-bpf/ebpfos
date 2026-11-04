@@ -379,3 +379,73 @@ not establish single-opcode conformance or per-operation soundness for every
 legacy KOperation. No new operation or descriptor was added. Source, image
 and compiler identities differ from the previous KOPS checkpoint, so the
 report does not assign every changed barrier to the source-capture repair.
+
+
+## Existing protected-CALL qualification on the KOperations image
+
+The repaired E9 leaves ten sample functions and one target first blocked by
+native sequences. Reapplying the unchanged recorded per-unit lowering to
+those exact source units identifies six first CALL refusals: four configured
+copy alternatives, and two uaccess register-ABI calls. The other first MC
+refusals are CLI in two functions, RDPMC in one, IRQ-stack POP in one, and
+locked AND in one. This is a residual diagnosis of the selected E9 cohort,
+not another census or replay of the full 4,956-function class. Raw decoded
+refusals are in `results/kops-residual-20261104/residual-before.json`.
+
+The copy group includes `cp_new_stat`, `devkmsg_read`, `put_timespec64` and
+`environ_read`. The configured instruction is a CALL to
+`rep_movs_alternative` with a Linux type-3 exception record. Replacing that
+CALL with the inactive original MOVSB would discard the selected CPU path.
+The existing `plan/asm_file_batch.h`, `asm_protected_call.h` and
+`asm_register_results.h` already handle it. A diagnostic using the real
+native object and unchanged batch module lifts its 41 MC instructions,
+rebinds one protected source call and leaves zero unresolved call sites.
+No function-specific rule, new descriptor or second implementation is needed.
+The earlier E9 recipe extracted raw source and ran `p-x86-lower`; it had not
+applied the already-existing file-assembly preparation used before normal
+whole-image extraction. The complete prepared-source replay is recorded
+separately below.
+
+### Soundness scope of the reused CALL mechanism
+
+MC selects the configured alternative and retains its exception record.
+The existing translator proves the source register ABI, direction-flag
+precondition, result/count/pointer projections and observed RSP identity.
+The callee is its real translated body, not an opaque CALL implementation.
+The existing `fault_call` annotation changes no argument or memory contract:
+its proof reads the initialized R1, its native emitter emits zero bytes, and
+the ordinary CALL owns its one native instruction and exact type-3 extable.
+The normal verifier checks the real callee and both ordinary CFG successors,
+including initialization and cleanup on the exception path. This introduces
+no runtime check. Unknown ABI, state or callee obligations retain normal
+refusal and the trusted fallback. This qualification claims no new
+single-opcode KOperation and grants no blanket conformance credit to other
+legacy recipes.
+
+### Focused native and KVM controls
+
+Current compiler main is `fec1e52119`; the matching execution/admission image
+is the already-built KOperations-on kernel `1891ea03e9`. The existing
+`experiments/p-inline-asm/run-family.py --family protected-calls` reports
+1,024 paired native/eBPF cases and zero differences. The BPF guest reports
+all three real loaded function bodies, 272 JIT bytes and 1,024 executed
+cases. A separate ordinary load of that same family is accepted. Existing
+`protected_call_controls.c` supplies 17 load-only cases: five expected
+acceptances and twelve expected rejections, zero failed expectations and
+zero executions. These include fault-path initialization, bypassed or
+malformed annotations, bad real-callee arguments, CFG cycles, and IRQ cleanup.
+[protected-call-controls.csv](protected-call-controls.csv) preserves each
+case and raw receipt.
+
+The first fixture build found that the historical family script still names
+`experiments/u-imports/write_closure_runner.c`, removed by `4afb12ed5c`.
+Only that existing test transport was recovered from its parent revision in
+the private frozen test input; no deleted product file was restored. The
+failed setup and exact test-input revision remain in the raw record.
+Production compiler code is captured from committed main, excluding peer
+drafts. No compiler, kernel, JIT or verifier code changes in this qualification.
+
+The differential deliberately does not fault a native CALL or native stack.
+It therefore does not prove actual fault delivery, arbitrary user-memory
+access, or execution of every original copy consumer. The real-caller E9
+admission and next barriers remain separate from this bounded control.

@@ -1,0 +1,21 @@
+control,kind,verdict,comparisons,differences,executed,detail,raw_receipt
+initialized_joined_read,load_only,accepted,0,0,0,processed 18 insns (limit 32000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0,results/kops-e9-call-prepared-20261104/protected-call-controls/controls.log.gz
+nested_annotations,load_only,accepted,0,0,0,processed 27 insns (limit 32000000) max_states_per_insn 1 total_states 3 peak_states 3 mark_read 0,results/kops-e9-call-prepared-20261104/protected-call-controls/controls.log.gz
+nonmain_annotation,load_only,accepted,0,0,0,processed 19 insns (limit 32000000) max_states_per_insn 0 total_states 2 peak_states 2 mark_read 0,results/kops-e9-call-prepared-20261104/protected-call-controls/controls.log.gz
+fault_skips_stack_initialization,load_only,rejected,0,0,0,R0 invalid mem access 'scalar',results/kops-e9-call-prepared-20261104/protected-call-controls/controls.log.gz
+entry_bypasses_annotation_to_may,load_only,rejected,0,0,0,branch bypasses direct-CALL exception annotation at insn 4,results/kops-e9-call-prepared-20261104/protected-call-controls/controls.log.gz
+entry_bypasses_annotation_to_call,load_only,rejected,0,0,0,branch bypasses direct-CALL exception annotation at insn 4,results/kops-e9-call-prepared-20261104/protected-call-controls/controls.log.gz
+cross_function_recovery,load_only,rejected,0,0,0,func#0 @0,results/kops-e9-call-prepared-20261104/protected-call-controls/controls.log.gz
+backward_recovery,load_only,rejected,0,0,0,func#0 @0,results/kops-e9-call-prepared-20261104/protected-call-controls/controls.log.gz
+wrong_exception_data,load_only,rejected,0,0,0,func#0 @0,results/kops-e9-call-prepared-20261104/protected-call-controls/controls.log.gz
+missing_branch,load_only,rejected,0,0,0,func#0 @0,results/kops-e9-call-prepared-20261104/protected-call-controls/controls.log.gz
+missing_real_call,load_only,rejected,0,0,0,func#0 @0,results/kops-e9-call-prepared-20261104/protected-call-controls/controls.log.gz
+ordinary_descriptor_kfunc,load_only,rejected,0,0,0,KOperation btf_id 44115 cannot be called as a kernel function,results/kops-e9-call-prepared-20261104/protected-call-controls/controls.log.gz
+real_callee_bad_argument,load_only,rejected,0,0,0,R1 invalid mem access 'scalar',results/kops-e9-call-prepared-20261104/protected-call-controls/controls.log.gz
+ordinary_forward_may_cycle,load_only,accepted,0,0,0,processed 14 insns (limit 32000000) max_states_per_insn 0 total_states 1 peak_states 2 mark_read 0,results/kops-e9-call-prepared-20261104/protected-call-controls/controls.log.gz
+annotated_forward_may_cycle,load_only,rejected,0,0,0,direct-CALL exception branch at insn 4 participates in a CFG cycle,results/kops-e9-call-prepared-20261104/protected-call-controls/controls.log.gz
+irq_cleanup_on_both_paths,load_only,accepted,0,0,0,processed 18 insns (limit 32000000) max_states_per_insn 1 total_states 2 peak_states 2 mark_read 0,results/kops-e9-call-prepared-20261104/protected-call-controls/controls.log.gz
+fault_skips_callee_irq_cleanup,load_only,rejected,0,0,0,BPF_EXIT instruction in main prog cannot be used inside bpf_local_irq_save-ed region,results/kops-e9-call-prepared-20261104/protected-call-controls/controls.log.gz
+protected_call_family,native_bpf_differential,pass,1024,0,2048,Two real compiled callees; normal nonfaulting CALL paths; native and BPF run separately,results/kops-e9-call-prepared-20261104/protected-calls/summary.json
+protected_call_family_admission,load_only,verified,0,0,0,Loaded caller plus two real callee bodies; no verification-scope option asserted,results/kops-e9-call-prepared-20261104/protected-calls/admission-execution.log
+original_copy_call,host_lowering,pass,0,0,0,"Existing batch lowers actual rep_movs_alternative: 41 MC instructions, one protected source call rebound, zero unresolved sites; not admission",results/kops-e9-call-prepared-20261104/original-copy-call-report.json
