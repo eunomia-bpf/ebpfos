@@ -43,6 +43,15 @@ def test_native_record_extent_guest(guest_arguments):
     plugin=build('whole_kernel/native_linkage_names.cpp',plugin=True)
     run('native-link',['ld.lld-18','-r','--load-pass-plugin='+str(plugin),work/'input.bc',
         '-o',work/'native.o'],{**env,'EBPFOS_NATIVE_SOURCE_IR':str(work/'native-source.bc')})
+    captured=(work/'native-source.bc').read_bytes()
+    (work/'data-only.c').write_text('unsigned long native_timestamp=7;\n'
+        'extern void external(void); void (*native_decl)(void)=external;\n')
+    run('data-input',['clang-18','-O2','-g','-emit-llvm','-c',work/'data-only.c',
+        '-o',work/'data-only.bc'])
+    run('native-data-link',['ld.lld-18','-r','--load-pass-plugin='+str(plugin),
+        work/'data-only.bc','-o',work/'data-only.o'],
+        {**env,'EBPFOS_NATIVE_SOURCE_IR':str(work/'native-source.bc')})
+    assert (work/'native-source.bc').read_bytes()==captured
     lowering=build('plan/x86_ir_pass.cpp',plugin=True)
     run('lower',['opt-18','-load-pass-plugin='+str(lowering),
         '-passes=p-x86-lower,verify',work/'native-source.bc','-o',work/'lowered.bc'])

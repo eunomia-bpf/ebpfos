@@ -1,0 +1,3 @@
+producer,control,outcome,tier,independent,raw
+3819d3fff5 before repair,declaration-only final LTO preserves function source,failed: capture overwritten,,,results/kops-e9-capture-20261104/extent-before-pytest.log
+3819d3fff5 plus NativeSource repair,declaration-only final LTO and native record extent in KVM,pass,verified,yes,results/kops-e9-capture-20261104/extent-after-isolated/native-record-extent/results.csv.gz

@@ -235,3 +235,30 @@ Before the native build, 22 GiB was available. Only this lane's preparation proc
 ### Publication correction
 
 The initial result commit `972de5dc29` used a private index prepared before shared main advanced. It therefore omitted five newly committed CODEGEN updates from its Git tree. The working files and real index retained those updates throughout. Forward-only correction `fa178d4ad9` restores the five paths exactly from the erroneous commit's parent, without writing the working tree or real index. No reset, revert, amend or history rewrite is used. Relative to that parent, the corrected tree changes only the five KOPS exporter/test/record paths. The mistaken commit and its correction remain visible in history. Raw details are in `results/kops-e9-20261104/shared-index-correction.json`; the results and runtime test evidence are unchanged. This error is disclosed separately from the E9 outcome.
+
+
+## Preserve the native function source across data-only final links
+
+The default native-image producer exposed a second preparation defect while
+qualifying the existing boot captures: its exported `linked-ir.bc` was 93,000
+bytes with zero function definitions and debug input `init/version-timestamp.c`.
+The later data-only full-LTO invocation overwrote the earlier kernel function
+module. This file was not used as E9's selected source; E9 kept its recorded
+Native49 input. The newly built image did contain all seven native capture
+cells inside its `ro_after_init` allocation.
+
+`NativeSource` now leaves the existing capture intact when the current LTO
+module has no function definitions. The data-only native object still links;
+no native object, kernel instruction, JIT rule, descriptor or verifier rule is
+changed. The predicate covers every data-only module, including modules which
+retain external function declarations, without selecting a function or symbol.
+
+The existing native-record-extent guest test now performs that final data-only
+link after capturing its code-bearing module. The old producer overwrites the
+capture and fails the byte-preservation assertion. The repaired producer
+preserves it and the same test executes the native/BPF record-layout comparison
+in KVM: `verdict=pass`, `tier=verified`, `independent=yes`. This extends one
+existing test; no test function was added. The two controls are recorded in
+[source-capture-controls.csv](source-capture-controls.csv); raw commands and
+logs are under `results/kops-e9-capture-20261104/extent-before/` and `extent-after-isolated/`.
+The full E9 replay after this producer repair remains a separate result below.

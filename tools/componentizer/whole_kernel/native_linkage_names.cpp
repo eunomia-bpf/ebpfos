@@ -33,6 +33,10 @@ struct NativeSource : PassInfoMixin<NativeSource> {
   PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
     const char *path=std::getenv("EBPFOS_NATIVE_SOURCE_IR");
     if(!path || !*path)return PreservedAnalyses::all();
+    // Final links add data-only units such as version-timestamp.o. They
+    // cannot replace the earlier function-body source capture.
+    if(llvm::none_of(module,[](const Function &f){return !f.isDeclaration();}))
+      return PreservedAnalyses::all();
     std::error_code error;
     ToolOutputFile output(path,error,sys::fs::OF_None);
     if(error)report_fatal_error(Twine("cannot write native source IR: ")+error.message());
