@@ -265,3 +265,15 @@ absent. Source0 remains accepted; complete regenerated KVM A and B and
 MEASURE handoff remain pending. Final Workspace free space is
 24680370176 bytes, with14GiB memory available.
 Raw continuation-after-oom-20261104T082339Z.json retains the check and postcheck.
+
+The remaining completed Source0 emission copies were retired at 2026-11-04T09:04:30.998271+00:00,
+reclaiming 425672704 allocated bytes in 56.429828s.
+The same production census consumes retained source.bc/lowered.bc and emits
+its own packaged objects; current IR/prepared inputs, receipts, original
+accepted exports/image and foreign scratch remain. Candidate inode/link
+metadata and active/diagnostic-reference checks are retained with the
+completed-source-object-retirement-20261104T0859.json receipt.
+At09:15:16 UTC the Workspace volume had17914183680 bytes free; current
+Source/prepared IR remains queued input and is preserved. The checked older
+prepared directories hold receipts and the retained diagnostic objects, with
+no further large derived IR available for retirement there.

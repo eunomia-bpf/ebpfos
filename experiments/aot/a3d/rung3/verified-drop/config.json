@@ -180,11 +180,11 @@
     }
   },
   "latest_source_emission_retirement": {
-    "utc": "2026-11-04T08:01:23.675378+00:00",
-    "seconds": 70.82821841537952,
-    "allocated_bytes_reclaimed": 3348643840,
-    "candidate_receipt": "results/rung3-filesystems/verified-drop/rebuild/completed-source-object-candidates-20261104T0759.json",
-    "raw": "results/rung3-filesystems/verified-drop/rebuild/completed-source-object-retirement-20261104T0759.json"
+    "utc": "2026-11-04T09:04:30.998271+00:00",
+    "seconds": 56.429827886633575,
+    "allocated_bytes_reclaimed": 425672704,
+    "candidate_receipt": "results/rung3-filesystems/verified-drop/rebuild/completed-source-object-candidates-20261104T0859.json",
+    "raw": "results/rung3-filesystems/verified-drop/rebuild/completed-source-object-retirement-20261104T0859.json"
   },
   "completed_source_scratch_retirement": "results/rung3-filesystems/verified-drop/rebuild/completed-source-scratch-retirement.json"
 }
