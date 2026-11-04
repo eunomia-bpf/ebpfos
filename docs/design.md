@@ -115,7 +115,11 @@ All of this is compiler code (LLVM passes in C++, libbpf's C API for BTF).
 The stock verifier, extended by generic, upstreamable rules (typed pointer stores,
 kfunc-style argument contracts for compiled global functions, and the later rules in
 [design/changes.md](design/changes.md)), checks every
-program. Checks may be relaxed. A verifier, runtime or compiler check the design does not require is not added without the operator's explicit approval. Admission comes only from static
+program.
+
+**Current state (operator, 2026-11-04: "你应该先把我们的新增的都删掉, 先不允许增加. 设计文档里面说的留下了变成等待增加但是先不增加. 继续都删掉, 不要留着").** Every check added to stock Linux is being deleted, and none may be added for now, including the checks this document describes. Those stay here as pending, to be added later only on the operator's word: typed pointer stores and write authority, global function contracts, KOperation proofs and the trusted tier for native sequences, loop protocols, the differential effects contract, link-time type versions, entry context typing, and the admission conditions of safe switching. Until they return, "verified" means only that the stock verifier accepted the function, and the safety properties below are goals, not current guarantees.
+
+ Admission comes only from static
 proof: type information the compiler loses is carried or recovered from BTF,
 and each kernel idiom has a lowering whose soundness is argued in
 `docs/idioms/<idiom>.md` and shown on real functions. Pointers that enter a

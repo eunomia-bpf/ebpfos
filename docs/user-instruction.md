@@ -1465,3 +1465,9 @@ Recorded 2026-11-04 in AGENTS.md, docs/design.md and docs/design/changes.md. The
 > 我只是问你, 不是让你增加?
 
 Recorded 2026-11-04. The question changed nothing. The coordinator's hold on part of the NORULE deletion was withdrawn, nothing is restored, and the operator's order to delete stands.
+
+> 我说新增的检查是不是有必要的? 是不是应该删掉?
+
+> 你应该先把我们的新增的都删掉, 先不允许增加. 设计文档里面说的留下了变成等待增加但是先不增加. 继续都删掉, 不要留着
+
+Recorded 2026-11-04 in AGENTS.md, docs/design.md and docs/design/changes.md. NORULE deletes every added check; the checks the design describes are pending and are not added for now.

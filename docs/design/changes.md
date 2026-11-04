@@ -2,6 +2,7 @@
 
 This file is baseline v1: the original text plus this supplement, as of 2026-10-25. Changes are added here as dated entries that record the operator's words. Implementation follows only what is written in this file.
 
+- **2026-11-04 (operator: "你应该先把我们的新增的都删掉, 先不允许增加. 设计文档里面说的留下了变成等待增加但是先不增加. 继续都删掉, 不要留着"):** all added checks are deleted with none kept, and no check is added for now. The checks the design documents describe stay in the documents as pending. Until they return, the verified tier means acceptance by the stock verifier.
 - **2026-11-04 (operator: "禁止增加非设计要求的任何 verifier / 运行时检查/编译器检查规则. 需要增加的话需要我明确批准. 可以放宽, 不能增加. 改"):** no verifier, runtime or compiler check is added unless the design requires it or the operator explicitly approves it. Relaxing a check is allowed.
 - **2026-11-04 (operator: "派去一个全部删除所有新增的规则代码"):** every rejection added to the verifier, JIT and loader since stock v7.1.8 is being deleted (lane NORULE, experiments/norule/2026-11-04/deleted.csv), including the conditions on typed pointer stores, kfunc-style argument contracts and option rules described in this directory. Until the operator says otherwise, this order takes precedence over those descriptions, and a function passing the verifier no longer carries those checks. A new rejection needs the operator's own words.
 - **2026-10-25:** the current staged plan (this section). The end state is unchanged, and no run-time checks are added.
