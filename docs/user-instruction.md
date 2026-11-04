@@ -1459,3 +1459,23 @@ Recorded 2026-11-04. NORULE lane started to delete every rejection added since s
 > 禁止增加非设计要求的任何 verifier / 运行时检查/编译器检查规则. 需要增加的话需要我明确批准. 可以放宽, 不能增加. 改
 
 Recorded 2026-11-04 in AGENTS.md, docs/design.md and docs/design/changes.md. The hourly audit lists added checks in the verifier, JIT, loader, runtime and compiler tools.
+
+> 我们真正设计里面, 论文里面要有的检查是什么? 你想想?
+
+> 我只是问你, 不是让你增加?
+
+Recorded 2026-11-04. The question changed nothing. The coordinator's hold on part of the NORULE deletion was withdrawn, nothing is restored, and the operator's order to delete stands.
+
+> 我说新增的检查是不是有必要的? 是不是应该删掉?
+
+> 你应该先把我们的新增的都删掉, 先不允许增加. 设计文档里面说的留下了变成等待增加但是先不增加. 继续都删掉, 不要留着
+
+Recorded 2026-11-04 in AGENTS.md, docs/design.md and docs/design/changes.md. NORULE deletes every added check; the checks the design describes are pending and are not added for now.
+
+> 验证器可以单独做一个, 但是先不接入. 额外的 check 是不是有一个单独的顶层 verifier 文件夹? 有多少顶层文件夹? verifier 文件夹里面可以用 POC, 测试, 可以加上我们 design 需要的 check, 但是不能接入我们现在的链路. 以及任何 check 都必须放在这个新的文件夹里面
+
+Recorded 2026-11-04. Top-level `verifier/` created with this rule; AGENTS.md and docs/design.md updated. The repository had 12 tracked top-level folders and no verifier folder.
+
+> 目录和文件结构也需要整理
+
+Recorded 2026-11-04. Temporary lane LAYOUT started on the operator's word.
