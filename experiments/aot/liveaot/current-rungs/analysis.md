@@ -2239,3 +2239,38 @@ build captures those as separate Source modules. The native control publishes
 no AOT replacement. No new full-image publication/restoration receipt or M4
 number follows from these results; the matching AOT and finite transaction
 remain necessary.
+
+
+## Lazy native-reader materialization (November 4)
+
+The types phase eagerly materialized a native body and its debug graph before
+consulting function-header facts already available in lazy bitcode. The existing
+NativeReadonlyBodies implementation now evaluates those same header predicates
+first. Exact-definition and debug/body proofs still follow materialization.
+No predicate, refusal or production check was added; independent review found
+no admitted-set change. The production delta is two comment lines net.
+
+An actual in-flight full-image Source unit (0_975) was replayed through the
+before/current types pass: wall time fell from11.69s to0.36s and peak RSS from
+696624KiB to123524KiB, with identical LLVM instructions. Three retained real
+Source units also compiled in both arms: combined wall90.92s to56.65s, user27.33s
+to8.39s, peak697552KiB to322940KiB. Lowered instructions and allocated ELF/BTF
+bytes agree for all three. The installed BusyBox time reports RSS four times
+its actual KiB value; these values use the separately calibrated correction,
+not an uncorrected transcript. These are compiler-phase results, not a measured
+whole-transaction peak reduction; the prior sparse guest timelines still do
+not establish the killed transactions true peak.
+
+The existing positive header-layout/native-reader KVM test passes89.31s on the
+ABI-correct rebuilt native image. It exercises the actual import and current
+field layout. The committed qualification recipe now runs directly without a
+shared test lock, as directed by the operator. The current profile rebuilt
+kop-bindings and assembly after NORULE deleted their stale refusal. The existing
+cache-policy host case also passes0.71s; the supported read-only cache policy
+avoids optional large cache writes without introducing a quota or new check.
+
+Raw comparisons remain under results/live-scope/current-rungs/readonly-materialization/;
+current KVM receipt and serial/export artifacts are under readonly-policy-unlocked/.
+The finite qualification scratch was removed by the existing recipe. This test
+publishes no entry replacement, so it supplies no new M4 transaction count.
+The ABI-correct complete AOT and a finite publish/restore transaction are next.

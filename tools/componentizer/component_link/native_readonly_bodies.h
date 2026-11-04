@@ -75,17 +75,19 @@ class NativeReadonlyBodies {
     auto found=state.find(&function);
     if(found!=state.end())return found->second==2;
     state[&function]=1;
-    if(auto error=function.materialize()) {consumeError(std::move(error));return false;}
-    if(!function.hasExactDefinition() || function.isVarArg() || function.getAddressSpace() ||
+    if(function.isVarArg() || function.getAddressSpace() ||
         function.getCallingConv()!=CallingConv::C || function.hasPersonalityFn() ||
         function.getReturnType()->isPointerTy() || !scalar(function.getReturnType(),true) ||
         function.hasFnAttribute(Attribute::Naked) || function.hasFnAttribute(Attribute::ReturnsTwice) ||
-        function.hasFnAttribute(Attribute::Convergent) || !function.onlyReadsMemory() ||
-        !describe(function))return false;
+        function.hasFnAttribute(Attribute::Convergent) || !function.onlyReadsMemory())return false;
     for(Argument &argument:function.args())
       if(!scalar(argument.getType()) || (argument.getType()->isPointerTy() &&
           (argument.getType()->getPointerAddressSpace() || argument.hasByValAttr() ||
            argument.hasStructRetAttr() || argument.hasInAllocaAttr() || argument.hasPreallocatedAttr())))return false;
+    // Header facts can rule out a reader without loading its body/debug graph.
+    // Exact-definition and source/body proofs still require materialization.
+    if(auto error=function.materialize()) {consumeError(std::move(error));return false;}
+    if(!function.hasExactDefinition() || !describe(function))return false;
     for(Instruction &instruction:instructions(function)) {
       if(isa<DbgInfoIntrinsic>(instruction))continue;
       if(auto *call=dyn_cast<CallInst>(&instruction)) {
