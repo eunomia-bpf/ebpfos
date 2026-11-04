@@ -453,3 +453,5 @@ kernel/ebpfos/fault_stores.c,,if (!insns || !service),6a6cfd1d5468279b8e269c0920
 kernel/ebpfos/fault_stores.c,,if (!entry || index || !family##width##_valid(payload)),6a6cfd1d5468279b8e269c0920a06b2d90ad25ed
 kernel/ebpfos/fault_stores.c,,if (!capability || !effect || !sha || !family##width##_valid(payload)),6a6cfd1d5468279b8e269c0920a06b2d90ad25ed
 kernel/ebpfos/fault_stores.c,,if (!offset || (emit && !image) || !family##width##_valid(payload)),6a6cfd1d5468279b8e269c0920a06b2d90ad25ed
+kernel/ebpfos/function_contract.h,ebpfos_function_binding_open_pure,if (!IS_ENABLED(CONFIG_X86_64) || IS_ENABLED(CONFIG_CFI)),f1754f46cb5f4654884b2e39410964f5dc054690
+kernel/ebpfos/function_contract.h,ebpfos_function_binding_open_pure,if (out->program || out->module || out->address || !native || !function || !btf_type_is_func(function)),f1754f46cb5f4654884b2e39410964f5dc054690
