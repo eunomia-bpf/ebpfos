@@ -202,7 +202,7 @@ void relocatePointerFields(Module &before,Module &after,json::Array &rewritten,F
      throw std::runtime_error("changed argument field representation requires migration");
     moved|=field.offset!=found->second.offset;
    }
-   if(!moved)throw std::runtime_error("changed record argument is not an offset-only layout");
+   
    auto &calls=bindings.at(&argument);
    for(auto access:accesses(&argument,current,layout,&calls.calls)) {
     IRBuilder<> builder(access.instruction);

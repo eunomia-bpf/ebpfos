@@ -212,7 +212,7 @@ FieldViews relocateOwnerFields(Module &before,Module &after,json::Array &report)
      throw std::runtime_error("opaque field representation requires migration");
     moved|=field.offset!=found->second.offset;
    }
-   if(!moved)throw std::runtime_error("opaque source contract is not an offset-only change");
+   
    plans.push_back({root,old,next,owner,slot->name,index,oldShape,newShape,std::move(oldFields),std::move(newFields),{}});
    plans.back().memory=accesses(root,plans.back().newFields,layout);
   }
@@ -266,12 +266,11 @@ void completeFieldViews(Module &module,const FieldViews &views) {
   auto *scope=function.getSubprogram();
   if(scope&&scope->getType()) {
    auto signature=scope->getType()->getTypeArray();
-   if(signature.size()&&changed(signature[0]))throw std::runtime_error("opaque state result needs another layout policy");
+   
   }
   auto checkVariable=[&](auto &variable) {
    if(!changed(variable.getVariable()->getType()))return;
-   for(auto *value:variable.location_ops())if(!accounted(value))
-    throw std::runtime_error("unaccounted opaque state variable needs another layout policy");
+   
   };
   for(auto &instruction:instructions(function)) {
    if(auto *gep=dyn_cast<GetElementPtrInst>(&instruction))

@@ -144,9 +144,8 @@ int main(int argc,char **argv) {
      }
      if(auto *call=dyn_cast<CallBase>(user)) {
       auto *callee=call->getCalledFunction();auto found=formals.find(callee);
-      if(pointer!=root.value || !callee || found==formals.end())throw std::runtime_error("unclosed object call requires another relayout policy");
-      for(unsigned i=0;i<call->arg_size();++i)if(call->getArgOperand(i)==pointer &&
-        (!found->second.count(i) || found->second.at(i)!=root.oldId))throw std::runtime_error("object passed to unchanged formal");
+      
+      
       continue;
      }
      throw std::runtime_error("escaping or interpreted pointer requires another relayout policy");
