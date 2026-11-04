@@ -1053,3 +1053,5 @@ tools/componentizer/idioms/write_contract.cpp,write metadata inference,write is 
 tools/componentizer/idioms/write_contract.cpp,write metadata inference,non-scalar write needs a separate contract,7bfdac3cc48475cbab3ee1635978ba77cdaf632e,
 tools/componentizer/idioms/write_contract.cpp,write metadata inference,write is not an exact scalar BTF field,7bfdac3cc48475cbab3ee1635978ba77cdaf632e,
 tools/componentizer/migrate/epoch_equivalence.cpp,module,standalone epoch equivalence checker disconnected,1b57d66e54c8c1be6f7c0381b5784bf8eeea84a8,switching_protocol
+tools/componentizer/native_set/select_compiler_catalog.cpp,main,selected registration/effects/contracts changed: catalog identity,1f451b82abc56ed2bec40001f83466b17e33746d,differential_effects
+tools/componentizer/native_set/select_compiler_catalog.cpp,main,selected registration/effects/contracts changed: strongerChecks,1f451b82abc56ed2bec40001f83466b17e33746d,differential_effects
