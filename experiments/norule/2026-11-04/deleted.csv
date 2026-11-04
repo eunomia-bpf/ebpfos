@@ -421,3 +421,7 @@ kernel/bpf/trampoline.c,__bpf_trampoline_link_prog,"if ((link->link.prog->expect
 kernel/bpf/verifier.c,validate_call_exception_annotation,if (start > first && start <= last),3929c16691b95a867e571a76d60d44bd8612fddb
 kernel/bpf/verifier.c,btf_check_func_arg_match,"if (check_mem_reg(env, reg, regno, arg->mem_size,
 					  arg->arg_type & MEM_RDONLY))",3929c16691b95a867e571a76d60d44bd8612fddb
+kernel/ebpfos/buffer_mov.c,_service,if (!insns || !service),16adde0b5c271d84a344f4a090d13297d603a2ca
+kernel/ebpfos/buffer_mov.c,_service,if (!entry || index || !exceptions || !name##_valid(payload)),16adde0b5c271d84a344f4a090d13297d603a2ca
+kernel/ebpfos/buffer_mov.c,_service,if (!capability || !effect || !sha || !name##_valid(payload)),16adde0b5c271d84a344f4a090d13297d603a2ca
+kernel/ebpfos/buffer_mov.c,_service,if (!offset || (emit && !image) || !name##_valid(payload)),16adde0b5c271d84a344f4a090d13297d603a2ca
