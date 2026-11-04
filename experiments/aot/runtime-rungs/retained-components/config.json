@@ -237,6 +237,15 @@
     "keep_native": false,
     "scope": "Separate retained matching SECTION native/IR capture; selected callable component only, trusted load succeeds, publication EPROTOTYPE; no full holder closure or actual Source invocation/restoration acceptance."
   },
+  "release_partial_source_module_20261104": {
+    "raw": "results/link-module-release-20261104",
+    "host_case": "tests/compiler/cases/tools__componentizer__whole_kernel__test-function-units.test",
+    "kvm_case": "runtime/tests/test_section_metadata_kvm.py::test_in_place_guest_import_closure_executes_compiled_callees",
+    "kernel_image": "/workspaces/nums-inputs/build/runtime-native/native.bzImage",
+    "exporter": "/workspaces/nums-inputs/build/exporter/image_export",
+    "codegen": "/workspaces/asm-inputs/build/rung2-compiler-global-types/bpf-codegen",
+    "scope": "Release original LLVM module after partial-selection clone; existing host and retained Native1 private-callee KVM checks only. No peak-memory bound, global publication or complete runtime acceptance."
+  },
   "native1_ftrace_global_probe_20261104": {
     "raw": "results/link-native1-ftrace-20261104",
     "inputs": "/workspaces/nums-inputs/build/runtime-native-ftrace",

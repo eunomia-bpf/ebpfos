@@ -870,6 +870,10 @@ int main(int argc, char **argv) {
   });
   auto module = complete ? std::move(source) :
       CloneModule(*source, mapping, [&](const GlobalValue *value) { return definitions.contains(value); });
+  // The selected module owns the cloned bodies and their metadata references.
+  // Release the original before the remaining component passes allocate more IR.
+  mapping.clear();
+  source.reset();
   if (!Component.empty() && !plan.annotate(*module, names)) return 1;
   for (StringRef name : {"llvm.used", "llvm.compiler.used"})
     if (auto *global = module->getGlobalVariable(name, true)) global->eraseFromParent();

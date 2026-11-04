@@ -137,3 +137,5 @@ native1-ftrace-observer-module,pass,8.684965930879116,results/link-native1-ftrac
 native1-ftrace-selected-source,pass,14.283257876522839,results/link-native1-ftrace-20261104/finite-source-status.json
 native1-ftrace-retained-composition,pass,11.993061857298017,results/link-native1-ftrace-20261104/finite-compose-status.json
 native1-ftrace-global-source-check,fail,13.630687317810953,results/link-native1-ftrace-20261104/sequence-kvm-status.json
+partial-source-release-host,pass,34.46,results/link-module-release-20261104/host-result.json
+partial-source-release-private-callee-kvm,pass,68.12,results/link-module-release-20261104/kvm.xml
