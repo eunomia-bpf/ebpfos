@@ -1,0 +1,3 @@
+# RUN: %python -c "import subprocess; from tests.toolchain import build; subprocess.run([str(build('idioms/test_joined_writer_offsets.cpp'))],check=True)"
+# RUN: %python -c "import subprocess; from tests.toolchain import build; subprocess.run([str(build('idioms/test_required_object_arguments.cpp'))],check=True)"
+# RUN: %python -c "import subprocess; from tests.toolchain import build; subprocess.run([str(build('idioms/test_local_write_footprints.cpp'))],check=True)"

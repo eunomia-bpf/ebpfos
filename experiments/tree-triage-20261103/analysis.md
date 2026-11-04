@@ -1407,3 +1407,45 @@ self-review pass. Private raw logs and guest receipts stay only under
 /var/tmp/tree-review086 and the exact lit execution directory until this
 report/CSV extract is pushed, then are retired. No large raw output is copied
 to the near-full /workspaces volume and no foreign scratch is removed.
+
+## REVIEW-084: register joined-offset and object/scalar-writer checks
+
+The approved row's three proposed core checks remain absent and their rules
+are live. Restore test_joined_writer_offsets.cpp,
+test_required_object_arguments.cpp and test_local_write_footprints.cpp
+byte-for-byte from0d020ff89d^, then run all three through one focused
+writer-object-contracts.test using the existing tests.toolchain builder.
+No production code or second implementation is introduced. The separately
+deleted local-suffix-set harness is not restored or certified unnecessary here;
+the step implements the row's explicit join/required-object/scalar-writer fix.
+
+Direct current-tree host controls pass42 joined-offset checks,14 required
+object cases and32 scalar-write-footprint checks. The actual lit case passes.
+Two transitive headers contain foreign empty-member draft edits:
+source_pointer_storage.h and writable_byte_arguments.h (latest committed
+owner ADMIT; uncommitted authors are not independently identified). Leave
+both drafts untouched. A temporary Clang VFS overlay reads only those two
+headers from HEAD without changing the shared tree; the same three host
+controls also pass with byte-identical stdout/stderr. This is a focused
+compiler diagnostic, not a persistent helper or another checkout.
+
+The six resulting executables (current inputs and HEAD header counterparts)
+run in actual KVM on retained ptview bzImage. All expected zero return codes,
+stdout and stderr match the corresponding host runs. Start memory is24GiB
+available after fresh free-g preflight; default guest resources are used.
+These are LLVM compiler/control executions, not BPF admission, actual writer
+instruction execution, new whole-image acceptance or six-number measurement.
+
+Collection passes232 host pytest plus60 lit, total292. This adds one lit case,
+restores196 historical harness lines plus3 RUN lines, and changes no production
+file. A broad read-only whitespace diagnostic encountered another lane's dirty
+tools/aot/test_census.py EOF blank line; it is left untouched. The focused
+owned-path diff check passes. Protected census/export/source_imports/
+whole_image/runtime-aot producer code remains deferred while corrected rung3 A
+is pending and rung4 A remains active.
+
+Raw commands, current/HEAD receipts and KVM logs stay only in
+/var/tmp/tree-review084 and the exact lit execution directory until this
+analysis/CSV extract is pushed, then are retired. All own jobs are terminal;
+private usage is below15GiB. No large output grows /workspaces and no foreign
+scratch is removed. Next missing-check rows are083/085 before092/093 and duplicates.
