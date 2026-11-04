@@ -178,5 +178,10 @@
   "acceptance_receipt": "results/rung3-filesystems/full-source/rung3-acceptance.json",
   "canonical_B_acceptance": "results/rung3-filesystems/full-source/B-status.json",
   "missing_frontend_plugin_recovery": "results/rung3-filesystems/full-source/missing-init-plugin-recovery.json",
-  "workspace_restart_before_B": "results/rung3-filesystems/full-source/workspace-restart-20261103T222154.json"
+  "workspace_restart_before_B": "results/rung3-filesystems/full-source/workspace-restart-20261103T222154.json",
+  "consumed_payload_retirement": {
+    "record": "experiments/aot/a3d/rung2/analysis.md",
+    "receipt": "results/rung2-storage-retirement-20261104/retirement.json",
+    "scope": "Only historical prepared/Source emitted payloads, old export ELF bodies and duplicate Native36 capture copies; corrected replay inputs, its Kbuild, Native52 engine and Native36/AOT50 boot artifacts retained."
+  }
 }

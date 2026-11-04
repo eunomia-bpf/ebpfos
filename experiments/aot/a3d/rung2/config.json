@@ -182,5 +182,14 @@
     "end_utc": "2026-11-02T23:57:00Z",
     "effect": "batch-001 guest incomplete is transport interruption; retry unfinished guest with existing resume",
     "retry_status": "results/rung2-network/current-v6/function-address/pause-batch-retry-status.json"
+  },
+  "consumed_payload_retirement": {
+    "receipt": "results/rung2-storage-retirement-20261104/retirement.json",
+    "removed_paths": "results/rung2-storage-retirement-20261104/removed-paths.jsonl.gz",
+    "rebuild_recipes": "results/rung2-storage-retirement-20261104/rebuild.json",
+    "reader_audit": "results/rung2-storage-retirement-20261104/process-inputs.json",
+    "bare_citations": "results/rung2-storage-retirement-20261104/bare-citations.json",
+    "retained_boot_recipe": "results/test-20261104T063438Z/function-config.json",
+    "state": "Consumed per-unit payloads and unused Kbuild intermediates retired after published A/B and measurement; shared tools, facts, metadata and Native42/AOT45 retained. Fresh full A/recomposition requires rebuilding these outputs."
   }
 }

@@ -120,3 +120,34 @@ A establishes complete production compilation-to-load/export acceptance for the 
 ## Conclusion
 
 Source recovery, complete KVM load/export and the matching AOT boot comparison are complete. The generic callback-identity repair resolves the diagnosed AOT43 fault. Rung3 follows with its own retained native/source capture.
+
+## Consumed build payload retirement (2026-11-04)
+
+The question is which completed rung2/rung3 build products can release disk without changing running or queued work. The audit resolved the IMAGE/build/rung2-source-aot/build alias to /workspaces/rung2-inputs/build, inspected process arguments, executable mappings, open files, working directories and active JSON recipes, and searched tracked documentation/configuration for full paths and bare object/unit names. The exact citations, aliases, inventory and reader evidence are under results/rung2-storage-retirement-20261104. No production code or runtime recipe was changed.
+
+| Consumer | Retained inputs |
+| --- | --- |
+| Corrected rung3 A/B | Entire build/repaired, current build/kbuild and verified-drop native/compiler inputs, image-repaired, Native52 boot engine; shared rung2 census-unit and exporter directory |
+| IMAGE rung4 A/B | Its separate Native37/engine44/prepared/image tree; shared rung2 census-unit and exporter, all left unchanged |
+| Rung5 | Shared corrected IMAGE rung4 image and Native37 oracle plus its retained BPF probe; no rung2 per-unit payload dependency |
+| Kept rung2 B | TEST063438Z function-config has aot_build empty. The AOT arm reads the retained Native42/AOT45 images, declared guest files and virtio block fixture. image_workloads.run bypasses linked transaction inputs in AOT mode; the workload config's old census/work fields are provenance here. |
+| Shared auxiliary tools and references | build/census-unit, build/exporter, Kbuild tools/scripts/include, all compilation/codegen JSON facts, entries/providers/plans, frame tables, CSVs/logs and bare-cited control objects/alias targets |
+
+The whole_rung2_entries field in LIVEAOT's current-rungs config has no executable consumer in tools/runtime; its prior packed node cache is already marked retired, and current Native2 scoped inputs are separate. entries.json remains as metadata. Full-corpus packing/recomposition must rebuild the retired payloads first. Bare references such as object-66.o and unit-specific LLVM/object paths were retained conservatively, including their actual alias targets. Reader absence alone was not used to discard queued inputs: the later Source, pools, export and link commands were checked as well.
+
+The exact removed paths are in removed-paths.jsonl.gz. Every row carries its rebuild recipe key; rebuild.json contains the argument vectors and prerequisites. The original small producer recipes were recovered from the retained rung2-network.tar.gz, which remains intact. The generic two-pass census regenerates provider/load inputs before composition; old completed run_step checkpoints must not be used to skip missing products. Kbuild intermediates regenerate with the original link-only command using the retained Native42 native object and full export. Historical rung3 exports require the recorded Native49 engine rebuild (committed frozen singleton fixup2262783ff5dfdb879a693d5788655119f97ee1af), then the original Native36 Source/census/bind/export route. Duplicate historical Native36 captures can be copied from the retained original capture. None of these rebuilds was run during cleanup.
+
+| Removed payload group | Allocated bytes actually released |
+| --- | ---: |
+| rung2-prepared | 37997277184 |
+| rung2-kbuild | 1031569408 |
+| rung3-old-prepared | 303104 |
+| rung3-old-source | 217088 |
+| rung3-old-export | 282226688 |
+| rung3-old-image-copies | 401092608 |
+
+Total allocated payload reclaimed is 39712686080 bytes. During deletion (2026-11-04T18:10:53.399956+00:00 through 2026-11-04T18:13:27.203474+00:00), Workspace available space rose from 31785123840 to 69912150016 bytes: net gain 38127026176 bytes. Other lanes continued writing, so the net volume change is distinct from the exact last-link allocation reclaimed by these unlinks. Earlier free-space increases are not credited to this cleanup.
+
+Validation preserves the tool/boot input device, inode, size and modification time recorded before deletion. The retirement journal, predelete reader collision check and final validation are retained with retirement.json. Only exact file paths inside the two owned roots were unlinked; no directories, foreign scratch or another lane's inputs were removed. The initial read-only du inventory was itself externally stopped and only that diagnostic was ended; Python completed the inventory. No signal was sent to the replay or any guest.
+
+This retires consumed build products, not acceptance evidence. Native42/AOT45 and Native36/AOT50 boot artifacts, the published measurement facts and the small Source/export/boot receipts remain. Fresh complete A/relink of a retired cohort needs regeneration; the retained B boot check does not. No new A/B or measurement verdict is claimed by this storage operation.
