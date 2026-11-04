@@ -825,3 +825,57 @@ in 36.46 seconds, and a subsequent remote-ref read confirmed
 branch or force-push changed. This successful transport contrast does not
 establish the earlier 500 root cause. The parent now pins that qualified
 parser commit; the finite AOT5 control and full-transaction HOLD are unchanged.
+
+
+## Finite transactions on the real AOT5 image
+
+The next diagnostic keeps the real Native2/AOT5 image, loader and original
+compiled payload. It uses the first 32 objects in the original complete plan
+plus the existing live `hex_to_bin` observer, retaining every binding for those
+objects. Selection does not inspect admission or publication outcomes. This is
+a finite 33-object diagnostic, not a replacement for the held complete run.
+The existing `test_source_live_replace` function check runs with 2 GiB guests;
+its original BusyBox, virtio console/block and continuous observer remain.
+The consumed configuration is retained as `finite-aot5.json`; exact original
+config, selected producer records, membership and commands are under
+`results/live-scope/current-rungs/finite-aot5-33/`.
+
+| Existing function-check mode | Actual result | Outer seconds | Command-tree maximum RSS, KiB |
+|---|---|---:|---:|
+| AOT entry replacement | PASS: 33 loaded, 31 published and restored in one transaction | 21.130918 | 140,648 |
+| AOT per-view selection | FAIL before publication: cgroup mountpoint unavailable | 8.608482 | 126,688 |
+
+The entry receipt has 8 verified and 25 trusted programs, zero pipeline bugs,
+and zero publication or restoration error. Its 31 linked entries are the same
+31 restored entries. `do_collect` and `x86_wallclock_init` remain loaded but
+unbound with the producer's existing `retired_init_text` reason: Linux has
+already freed their native text. The continuing observer sees the selected
+entry bytes during replacement and the original bytes after detach, with all
+256 `hex_to_bin` results unchanged. BusyBox and virtio workload stdout/stderr
+match before, during and after the transaction. This executes actual Linux
+source bodies and their real image entry sites; no return-value substitute or
+admission filter is introduced.
+
+The same-input per-view attempt stops at `mkdir /sys/fs/cgroup` with EPERM,
+before a selection rule or any version is published. The owning Native2
+`kernel.config` explicitly disables `CONFIG_CGROUPS`,
+`CONFIG_DEBUG_INFO_BTF_MODULES` and `CONFIG_EBPFOS_PTVIEW`; it uses the guess
+unwinder rather than a reliable unwinder. The disabled PTVIEW backend and missing reliable-unwind support
+also prevent repairing this artifact merely by choosing a task rule instead
+of a cgroup attachment. The existing rule API does support task/context
+selection; cgroups are only one selection mechanism in the design. No test
+fallback, new selector gate or kernel configuration change was added.
+
+The coherent Native9 input already enables cgroups, PTVIEW, reliable stack
+traces and the ORC unwinder. Its original configuration and Native inputs stay
+fixed, and its unfinished Source job remains paused for the current rung3/4
+priority. Actual source paths and relevant configuration lines are retained in
+`configuration-evidence.json` beside these finite results. The full-image and
+large-guest hold remains unchanged.
+
+The 31 figure is a finite physical entry-transaction result. It is not the M4
+C-definition number: the complete image was not replaced, and Native2's
+retained source-copy provenance still has the previously recorded missing
+baseline optimization inputs. The generic compact-object preparation is
+independently qualified above; this diagnostic deliberately retains the old
+canonical packed bytes, so no full-payload memory reduction is inferred.
