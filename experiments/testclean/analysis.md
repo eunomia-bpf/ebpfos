@@ -1611,3 +1611,44 @@ the VM dies before exporting its result. Full publication and rollback remain
 unproved; LIVE owns recovery using the retained inputs and a fresh resource
 check. This is an infrastructure failure, not evidence for a native exception
 or a verifier refusal.
+
+## Direct block-input baseline on the retained rung1 pair, November 4
+
+Question: does the existing native/AOT syscall baseline still run and match
+through the aligned direct block-input transport introduced by LIVE51e6e7d055?
+
+Setup: use the retained full Native49/AOT51 pair, a 2 GiB guest per arm and
+the existing static `runtime/measure/low_level_workload.c` syscall workload.
+Its old WK executable path is missing; the original source rebuilds with
+`cc -O2 -static` into `/workspaces/TEST-inputs/build/low-level`. The remover
+is unknown. The canonical performance recipe now uses that durable binary,
+these block-capable images and `block_inputs:true`. The existing
+`make kvm-test` function check runs under the shared Makefile lock, after a
+fresh 12 GiB memory preflight. No timing threshold is applied. The existing focused host control
+`test_timing_does_not_hide_output_mismatch` also passes (pytest1.23s;
+outer5.2884s), guarding functional comparison independently of elapsed time.
+
+| Check | Result | Evidence |
+|---|---|---|
+| First transport setup | Fail: native guest incomplete; SECTION kernel has CONFIG_BLOCK unset | `results/test-20261104T040227Z/receipt-summary.json`,188.3338s |
+| Qualified native/AOT retry | Pass; functional syscall output matches and both guests finish | `results/test-20261104T040706Z/receipt-summary.json`,59.9752s; pytest57.88s |
+| Native elapsed syscall workload | 1739227ns | Same run's `aot/performance/timings.csv` |
+| AOT elapsed syscall workload | 2046333ns | Same timing file; no performance pass threshold |
+
+The first failure belongs to TEST's forced transport configuration, before
+archive extraction or workloads. It identifies no compiler or transport
+regression. The retry uses the previously qualified virtio-block pair and
+keeps the first raw serial/error and rerun command. Central logs and exit
+receipts use the same timestamps. Own scratch is removed after each terminal
+result; durable workload and small guest receipts remain.
+
+Limits: this is one timing sample per image on a shared host, with a small
+input archive. It establishes functional baseline execution, not an attributed
+performance change, full-payload memory reduction or full AOT5 replacement.
+
+Conclusion: the existing baseline passes with the direct input stream on
+the qualified rung1 pair. The canonical setup is reproducible again; the
+full rung3/rung4 and runtime/live transaction owners retain their separate
+pending acceptance checks. LIVE2904af5c26's shared provider-index change also
+has its existing constant-pool KVM receipt adopted at040510Z (40.1731s,
+native/JIT output agreement); this does not qualify TypeRecovery reuse.

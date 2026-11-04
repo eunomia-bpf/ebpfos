@@ -734,14 +734,14 @@
     ]
   },
   "performance": {
-    "native_image": "/workspaces/SECTION-inputs/native.bzImage",
-    "aot_image": "/workspaces/SECTION-inputs/aot.bzImage",
+    "native_image": "/workspaces/TEST-inputs/rung1-native49-aot-pass/native.bzImage",
+    "aot_image": "/workspaces/TEST-inputs/rung1-native49-aot-pass/aot.bzImage",
     "cycles": 1,
     "memory_mib": 2048,
     "timeout_seconds": 180,
     "mode": "jit",
     "files": {
-      "low-level": "/workspaces/wk-inputs/w2/low-level"
+      "low-level": "/workspaces/TEST-inputs/build/low-level"
     },
     "workloads": [
       {
@@ -759,7 +759,8 @@
         "operations": 32769,
         "unit": "ns/syscall-workload-operation"
       }
-    ]
+    ],
+    "block_inputs": true
   },
   "full_link": {
     "native_object": "/workspaces/SECTION-inputs/native.o",

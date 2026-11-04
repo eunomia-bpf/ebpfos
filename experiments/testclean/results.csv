@@ -223,3 +223,7 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T032542Z,logical-boolean-result-kvm-execution,pass,42.38247083220631,results/test-20261104T032542Z/receipt-summary.json,VABI904a17fd5e
 20261104T034136Z,source-protocol-kvm-on-repaired-rung3-engine,pass,66.58435713872313,results/test-20261104T034136Z/receipt-summary.json,RUNG2c9fa26168d/e06dcd7117
 20261104T034345Z,repaired-rung3-canonical-recipe-host-control,pass,1.6660166205838323,results/test-20261104T034345Z/canonical-adoption.json,TEST-alignment
+20261104T040227Z,native-aot-direct-input-baseline-unsupported-image,fail,188.33383253403008,results/test-20261104T040227Z/receipt-summary.json,TEST-setup-CONFIG_BLOCK-unset
+20261104T040510Z,source-provider-index-kvm-owner-receipt,pass,40.173056532628834,results/test-20261104T040510Z/owner-receipt.json,LIVE2904af5c26
+20261104T040706Z,native-aot-direct-input-syscall-baseline,pass,59.97523169592023,results/test-20261104T040706Z/receipt-summary.json,LIVE51e6e7d055/TEST-qualified-pair
+20261104T040956Z,syscall-baseline-timing-comparator-host,pass,5.288369594141841,results/test-20261104T040956Z/status.json,TEST
