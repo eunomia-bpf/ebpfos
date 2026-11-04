@@ -344,3 +344,8 @@ test-20261104T165453Z,new reader with legacy finite AOT metadata; owner KVM,pass
 test-20261104T165453Z,mixed-tier staged-gzip Native1 runtime parity/restoration; owner KVM,pass,11.426322,results/link-runtime-prepared-intake-20261104/matching-kvm-status.json,LINKbd70a71289
 test-20261104T165453Z,AOT export explicit memory wait and actual batch KVM; full A pending,pass-batch-only,557.366922,results/test-20261104T165453Z/export-memory-owner.json,IMAGE9fc08c3226
 test-20261104T170200Z,conditional callback/count typed calls and zero-count execution,pass,25.942740,results/test-20261104T170200Z/receipt-summary.json,TEST after VABI2301f41890
+test-20261104T170616Z,production compile/verify/execute on current VABI candidate,pass,95.034096,results/test-20261104T170616Z/receipt-summary.json,TEST
+test-20261104T171059Z,finite real AOT source-copy fidelity/replacement/rollback,pass,152.090,results/test-20261104T171059Z/receipt-summary.json,TEST after LIVEaeeb55cd07
+test-20261104T171059Z,opaque-field/readonly type and execution KVM,pass,63.300,results/test-20261104T171059Z/receipt-summary.json,TEST after VPOINTER41c15d7b6c
+test-20261104T171059Z,runtime re-preparation with retired producer; owner KVM,pass,17.511561,results/link-runtime-reprepare-20261104/focused-kvm-status.json,LINK47dd4e5045
+test-20261104T171059Z,absent optional-frame runtime input; owner KVM,pass,22.6727,results/link-runtime-frame-sentinel-20261104/kvm-status.json,LINK266c33241b

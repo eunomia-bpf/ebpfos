@@ -3622,3 +3622,63 @@ KVM load/refusal and zero-count execution check. The function table records
 that scope. Commands, compiler controls, receipt summary and raw guest output
 remain under results/test-20261104T170200Z/; central170200Z.log/.rc0 is terminal.
 Own completed scratch is removed and no foreign source or job changed.
+
+
+## Current verifier protocol, opaque fields and source-copy fidelity, November 4
+
+Question: does the new candidate kernel retain the production verification
+protocol, and do the current metadata changes preserve checked memory access
+and source-copy evidence during actual AOT replacement?
+
+Setup: the existing production function check runs through make kvm-test
+on VABI's matching0b258056ca candidate with current compiler tools/libbpf.
+The same candidate runs the current readonly/type fixture. The separate
+AOT entry check uses the exact retained required-holder plan and its matched
+AOT5 configuration. All guests use2048MiB and run sequentially. Exact command
+records are results/test-20261104T170616Z/ and test-20261104T171059Z/.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Production extraction/lowering, plain refusal, tagged verification/execution | Pass,95.034096s outer/94.72s pytest | TEST170616Z |
+| Current finite AOT source-copy fidelity and replacement/rollback | Pass,152.090s pytest | TEST171059Z/aot-entry/ |
+| Current opaque-field/readonly positive execution and invalid callers | Pass,63.300s pytest | TEST171059Z/readonly-argument/ |
+| Repeated-output staged runtime after producer retirement, owner KVM | Pass,17.511561s | results/link-runtime-reprepare-20261104/ |
+| Optional absent-frame runtime manifest, owner KVM | Pass,22.6727s | results/link-runtime-frame-sentinel-20261104/ |
+
+The production source body verifies and returns7, matching separate native
+execution; the untagged input refuses and runtime scope/member assertions
+pass. This candidate does not expose the diagnostic-arm sysfs parameter, so
+the earlier E10 arm0 evidence stays separate. The executed route is normal
+verification, without trusted/native fallback.
+
+VPOINTER41c15d7b6c retains a loaded pointer's nominal identity for comparison
+or forwarding, while every accessed layout and incoming containing record
+remains fully checked. The current fixture includes opaque and unused
+pointees, changed accessed/incoming layouts and an incomplete native
+intermediate. Instruction-preservation checks, positive readonly/nullable/
+record execution and invalid-caller refusals pass. It grants no nonnull,
+trust, writer, lifetime, byte-span or effect privilege and establishes no
+Linux-root execution/admission gain.
+
+LIVEaeeb55cd07's existing function check compares the actual supplied source
+scopes, reasons, multiplicity and target bindings with this transaction's
+receipt. Those assertions and continuing source/BusyBox/virtio workloads
+pass; publication and rollback succeed, and the observed entry bytes restore.
+Transport fidelity does not make historical C identities valid. Stale root
+owner metadata and missing original optimization inputs still prevent a
+full-source/all-copy claim; no old mangled spelling is decoded as a repair.
+
+Completed LINK47dd4e5045 and266c33241b KVM receipts are adopted without
+duplicate guests. Re-preparation replaces obsolete staging links while
+preserving an input already local to the output. The frame fix excludes
+only the optional dash sentinel from guest files, preserving image.tsv and
+real frame tables. Native1 verified/trusted syscall publication, native
+state/file-mode parity and synchronous detach pass. Private loading stays
+load-only; no independent post-detach table-byte audit is claimed.
+
+Limits and conclusion: the current finite protocol, type and source-evidence
+checks pass. They do not establish complete runtime closure, full-source
+per-view replacement, corrected A3/A4 or new coverage numbers. The combined
+TEST171059Z invocation takes218.511215s outer/217.71s pytest. Exact generated
+controls, actual source sidecars, raw output and summaries remain durable;
+central logs/rc are terminal and own completed scratch is removed.
