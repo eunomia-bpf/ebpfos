@@ -2146,3 +2146,64 @@ results/live-scope/current-rungs/workload-rollback/. All own jobs finished.
 Process-reference checks preceded deleting the entire own completed scratch:
 110592 allocated regular-file node bytes reclaimed, PVC0bytes. Original inputs,
 prior failure capsules and all foreign/queued scratch were preserved.
+
+
+## Real AOT owner-death rollback and immediate republication
+
+The preceding error/SIGTERM controls kept image-link alive to detach explicitly.
+This finite check instead kills the live owner with SIGKILL after publication,
+while its workload and the separate continuing source worker remain alive.
+It reuses the unchanged eight complete fresh Source objects, frames, opaque
+source-copy records and automatic tiers from the prior actual warning-interface
+cohort. No production code, compatibility rule or test module was changed.
+
+The real AOT5 image runs in a2GiB KVM guest. The owner loads1verified/7trusted
+programs and logs linked8. Its actual link fdinfo contains all8target-BTF-ID /
+program-ID pairs; these match all8original loaded-program records, joined by
+the unchanged target IDs in the subsequent genuine transaction receipt. The
+owner then dies with status137. Its workload stays alive until after the
+restoration observation; the external worker continues throughout.
+
+The existing guest runner's serial callback uses a temporary QMP Unix socket to
+read16physical text bytes for every selected entry before publication, while
+published and after owner death. Addresses come from the retained AOT ELF
+symbols and PT_LOAD virtual/physical mappings; this image has RELOCATABLE=n.
+The VM is stopped only for each short read-only snapshot, then continued.
+Every selected entry has an installed JMP in the published snapshot and exactly
+its original16bytes after SIGKILL. The hex_to_bin physical snapshots also match
+the independently read source-module headers. No kernel call-path probe,
+wrapper, memory mutation, new loader or persistent debugger was installed.
+
+The killed owner writes no final transaction receipt, as expected. Its absence
+is retained, and no synthetic restoration/M4 receipt is created. Direct physical
+text observations establish this entry-close rollback control, not full running
+C-definition coverage or reclamation of every escaped code graph. This tests
+owner death after completed publication, not every possible interruption point.
+
+After the killed workload is released, a fresh owner uses the same plan in the
+same guest. Its real independent receipt reports8entries published and8restored,
+1verified/7trusted, publication/restoration errors0 and pipeline_bugs0. Immediate
+republication is therefore not blocked by an orphan reservation in this run.
+The continuing worker observes both replacement epochs and exact restoration;
+all256 source outputs agree in every record. Configured BusyBox and virtio/block
+outputs/stderr agree before publication, while published, after owner death and
+during the retry. The complete finite diagnostic passes10.2258840s including
+preparation, snapshots and the independent retry; snapshot pauses make this no
+performance comparison. Largest-child RSS159848KiB is not a full peak measure.
+
+These are8physical entry observations and a separate8-entry retry, not sixteen
+C definitions or a completed whole-image transaction. Full M4 remains unknown.
+The old Native2/AOT5 resident BTF remains unchanged; coherent regeneration
+through6347fe2dfe is still needed before the retained fresh257 failed cohort can
+advance beyond cell_native_prefix. Corrected rung3 A remained pending in the
+ledger at this step's observation, so no complete transaction or guest above8GiB
+was started. Retained full-attempt sparse phase-memory bounds and unknown true
+peaks are unchanged; no new full peak reduction is claimed.
+
+Raw exact script/rebuild recipe, QMP command/response transcript, all per-target
+physical snapshots, published-owner fdinfo/load join, actual guest/serial and
+the genuine retry receipt remain under
+results/live-scope/current-rungs/owner-death/. All own jobs finished. After
+process-reference checks, the entire own scratch and temporary monitor socket
+were removed:110592 allocated regular-file node bytes reclaimed, PVC0bytes.
+Original inputs and foreign/queued scratch were preserved.
