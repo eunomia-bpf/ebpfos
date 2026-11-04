@@ -38,7 +38,7 @@ all failed attempts, exact final C++ controls, small derived units/objects,
 command history, per-guest launch scripts, serial output and verifier logs.
 Canonical IR/BTF/images are referenced in place. [C++ wrapper](../../tests/scalar-switches/sha_prepare.cpp),
 [control](../../tests/scalar-switches/sha_control.cpp),
-[guest orchestration](../../tests/scalar-switches/sha_guests.py).
+[guest orchestration](sha_guests.py).
 Build invocations are in raw `commands.json`; the final scope-fixed preparer
 uses `llvm-config-18 --cxxflags --ldflags --libs core irreader bitwriter transformutils`.
 The final control links canonical `libbpf-current-cc0b.a`, `-lelf -lz -lzstd`.

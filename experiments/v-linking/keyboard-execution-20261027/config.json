@@ -19,7 +19,7 @@
   "F1_kernel_base": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0 plus recorded generic entry-offset header",
   "epoch_task_kernel_base": "ecf32b0ce3f74628198eb9aaa82337b9909ca04a plus recorded cold journal overlay",
   "full_current_kernel_executed": false,
-  "source_change": "runtime/measure/native_subsystems.c adds raw/translated emulated keyboard input and console restoration; runtime/measure/native_keyboard.py supplies existing QMP input events at guest ready messages; no Linux body changes",
+  "source_change": "runtime/measure/native_subsystems.c adds raw/translated emulated keyboard input and console restoration; experiments/v-linking/keyboard-execution-20261027/native_keyboard.py supplies existing QMP input events at guest ready messages; no Linux body changes",
   "workload_compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
   "native_version_compiler": "retained Ubuntu Clang/LLVM 18.1.3",
   "F1_manager_controller_compiler": "retained Ubuntu Clang/LLVM 18.1.3",
@@ -234,8 +234,8 @@
   "total_KVM_guests": 7,
   "devpts_scope": "one unchanged mount ID shared by background and all five final foreground windows; source explains observed ENOENT, exact failed lookup not independently traced",
   "devpts_wrappers": [
-    "runtime/measure/native_workload.sh",
-    "runtime/measure/native_background.sh"
+    "experiments/v-linking/context-execution-20261027/native_workload.sh",
+    "experiments/v-linking/context-execution-20261027/native_background.sh"
   ],
   "fixed_read_scope": "all 12 known output bytes checked across per-read DATA headers; five-byte buffers deliberately require >=3 frames; no generic message-boundary or arbitrary trailing-stream proof",
   "perf_foreground_page_faults": [
@@ -412,7 +412,7 @@
   "F1_background_assertions_per_round": 870,
   "epoch_task_background_assertions_per_round": 892,
   "epoch_task_keyboard_environment": "RT_NATIVE_KEYBOARD_BACKGROUND=1",
-  "keyboard_host_source": "runtime/measure/native_keyboard.py",
+  "keyboard_host_source": "experiments/v-linking/keyboard-execution-20261027/native_keyboard.py",
   "keyboard_ready_source": "/dev/ttyS0",
   "keyboard_qmp_receipts": [
     "oracle-keyboard-input.json",

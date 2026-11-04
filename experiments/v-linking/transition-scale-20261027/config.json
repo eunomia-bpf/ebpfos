@@ -45,7 +45,7 @@
   "bpf_perf_assertions": 21,
   "bpf_perf_scope": "Stock PERF_EVENT 11-insn array-counter API fixture on software user page faults; callback after program FD close, disable/reenable and event-close controls; not Linux-source eBPF admission",
   "bpf_fixture_compiler": "11 UAPI BPF instructions supplied by userspace C; stock recorded Linux verifier and x86 JIT, not a Linux-source compilation",
-  "host_reader": "runtime/measure/native_perf_bpf.py",
+  "host_reader": "experiments/v-linking/perf-bpf-execution-20261027/native_perf_bpf.py",
   "host_reader_tests": "runtime/tests/test_native_perf_bpf.py",
   "task_stack_CSV_part_rows": 7000,
   "compiler_invocations": 0,

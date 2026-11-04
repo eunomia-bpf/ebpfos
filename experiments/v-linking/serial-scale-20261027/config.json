@@ -14,7 +14,7 @@
   "foreground_assertions": 1063,
   "x86_segment_assertions": 27,
   "x86_signal_assertions": 17,
-  "source_change": "runtime/measure/native_keyboard.py batches complete lines and retains partial tail; three host regression tests added; no compiler/kernel/Linux body/workload change",
+  "source_change": "experiments/v-linking/keyboard-execution-20261027/native_keyboard.py batches complete lines and retains partial tail; three host regression tests added; no compiler/kernel/Linux body/workload change",
   "frozen_phase_inputs": "experiments/v-linking/module-pair-execution-20261027/config.json and original referenced phases",
   "F1_base_revision": "91f9296423e3dcafacfb03f3cb4b9347f45d45b0 plus recorded entry-offset header",
   "epoch_task_base_revision": "ecf32b0ce3f74628198eb9aaa82337b9909ca04a plus recorded cold journal overlay",

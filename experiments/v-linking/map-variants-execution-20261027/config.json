@@ -226,8 +226,8 @@
   "total_KVM_guests": 6,
   "devpts_scope": "one unchanged mount ID shared by background and all five final foreground windows; source explains observed ENOENT, exact failed lookup not independently traced",
   "devpts_wrappers": [
-    "runtime/measure/native_workload.sh",
-    "runtime/measure/native_background.sh"
+    "experiments/v-linking/context-execution-20261027/native_workload.sh",
+    "experiments/v-linking/context-execution-20261027/native_background.sh"
   ],
   "fixed_read_scope": "all 12 known output bytes checked across per-read DATA headers; five-byte buffers deliberately require >=3 frames; no generic message-boundary or arbitrary trailing-stream proof",
   "perf_foreground_page_faults": [

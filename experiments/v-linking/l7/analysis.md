@@ -62,7 +62,7 @@ deselected; 357 compiler cases passed and 198 were unsupported. The complete
 log is `results/handle-l7/make-test.log`.
 
 Inputs are under `/workspaces/handle-inputs`; the [config](config.json) and
-`runtime/tests/prepare_handle_binding.sh` record preparation. The kernel uses
+`experiments/v-linking/l7/prepare_handle_binding.sh` record preparation. The kernel uses
 L6's protected source snapshot, based on `b0fb7a37caa5`, plus these handle
 changes and the required configuration. Kernel build 15 and the module use
 Clang/LLVM/LLD 18.1.3 and the retained pahole 1.31 encoder; the module disables

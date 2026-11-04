@@ -19,7 +19,7 @@
     "TMPFS_XATTR",
     "UNIX"
   ],
-  "prepare": "runtime/tests/prepare_handle_binding.sh",
+  "prepare": "experiments/v-linking/l7/prepare_handle_binding.sh",
   "kvm_test": "runtime/tests/test_handle_binding_kvm.py",
   "selection": "verified cgroup rule; three immutable operations maps; Native source-built fixture alternatives",
   "methods": {

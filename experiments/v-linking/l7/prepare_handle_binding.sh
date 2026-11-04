@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-only
 # Prepare L7 against an already built kernel with overlayfs and namespaces.
 set -eu
-ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/../.." && pwd)
+ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
 HANDLE_KERNEL_SOURCE=${HANDLE_KERNEL_SOURCE:-$ROOT/kernel}
 : "${HANDLE_KERNEL_BUILD:?set HANDLE_KERNEL_BUILD to the matched kernel output}"
 : "${HANDLE_INPUTS:?set HANDLE_INPUTS to durable inputs under /workspaces}"

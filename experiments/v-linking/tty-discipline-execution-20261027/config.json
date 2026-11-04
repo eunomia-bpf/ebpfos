@@ -267,8 +267,8 @@
   "earlier_valid_epoch": "results/v-tty-discipline-execution-20261027/epoch-before-mount-reader",
   "devpts_scope": "one unchanged mount ID shared by background and all five final foreground windows; source explains observed ENOENT, exact failed lookup not independently traced",
   "devpts_wrappers": [
-    "runtime/measure/native_workload.sh",
-    "runtime/measure/native_background.sh"
+    "experiments/v-linking/context-execution-20261027/native_workload.sh",
+    "experiments/v-linking/context-execution-20261027/native_background.sh"
   ],
   "native_diagnostic": "results/v-tty-discipline-execution-20261027/pty-diagnostic",
   "native_diagnostic_completed_rounds": 88,

@@ -26,7 +26,7 @@
   "epoch_source_reference": "experiments/v-linking/private-record-epoch-20261027/config.json",
   "task_source_reference": "experiments/v-linking/private-task-routes-20261027/config.json",
   "controller_reference": "experiments/v-linking/repeated-execution-20261027/config.json",
-  "source_change": "runtime/measure/native_workload.sh adds optional RT_NATIVE_TRACE_SCOPE=foreground, stock set_ftrace_pid/function-fork controls, raw control readbacks and cleanup; default scope stays all",
+  "source_change": "experiments/v-linking/context-execution-20261027/native_workload.sh adds optional RT_NATIVE_TRACE_SCOPE=foreground, stock set_ftrace_pid/function-fork controls, raw control readbacks and cleanup; default scope stays all",
   "same_sample_inputs": [
     "native image",
     "native source versions",

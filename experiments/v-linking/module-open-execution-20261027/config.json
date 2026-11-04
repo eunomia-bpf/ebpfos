@@ -25,7 +25,7 @@
   "frozen_module_inputs": "results/v-mapped-module-execution-20261027/replay/module-inputs.tar.gz",
   "module_fixture_reference": "experiments/v-linking/module-scale-20261024/config.json",
   "frozen_phase_inputs": "experiments/v-linking/mapped-module-execution-20261027/config.json and original referenced phases",
-  "source_change": "runtime/measure/native_module_open.sh maps test logical IDs to the archived fixture provider; no framework or kernel change",
+  "source_change": "experiments/v-linking/module-open-execution-20261027/native_module_open.sh maps test logical IDs to the archived fixture provider; no framework or kernel change",
   "actual_results": {
     "coverage": {
       "previous_distinct_source_bodies": 1910,

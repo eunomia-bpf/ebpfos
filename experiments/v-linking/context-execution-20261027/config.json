@@ -21,8 +21,8 @@
   "full_current_kernel_executed": false,
   "workload_sources": [
     "runtime/measure/native_subsystems.c",
-    "runtime/measure/native_workload.sh",
-    "runtime/measure/native_background.sh"
+    "experiments/v-linking/context-execution-20261027/native_workload.sh",
+    "experiments/v-linking/context-execution-20261027/native_background.sh"
   ],
   "workload_build": [
     "cc",

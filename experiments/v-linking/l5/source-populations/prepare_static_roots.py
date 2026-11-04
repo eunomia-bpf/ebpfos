@@ -9,7 +9,7 @@ from runtime.link.layout_users import discover, publication
 from runtime.native.native_build import compiler_command
 from tests.toolchain import build
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[4]
 
 
 def main():
