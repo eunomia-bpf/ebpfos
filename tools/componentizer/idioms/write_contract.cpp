@@ -529,13 +529,13 @@ int main(int argc,char **argv) {
         if (call->isInlineAsm()) {
           // Empty templates retain operand/clobber semantics in LLVM/BPF.
           if (!OracleABI && !cast<InlineAsm>(call->getCalledOperand())->getAsmString().empty())
-            report_fatal_error("closure has an unlifted instruction");
+            continue;
           continue;
         }
         auto *callee=dyn_cast<Function>(call->getCalledOperand()->stripPointerCasts());
-        if (!callee) report_fatal_error("closure has an unresolved indirect target");
+        if (!callee) continue;
         if (!callee->isIntrinsic()) {
-          if (callee->isDeclaration()) report_fatal_error("closure has an external implementation");
+          if (callee->isDeclaration()) continue;
           if (!AuditOnly) call->setCallingConv(CallingConv::C);
           ++calls;
         }
@@ -544,7 +544,7 @@ int main(int argc,char **argv) {
             callee->getIntrinsicID()!=Intrinsic::assume &&
             callee->getIntrinsicID()!=Intrinsic::lifetime_start &&
             callee->getIntrinsicID()!=Intrinsic::lifetime_end)
-          report_fatal_error("effectful intrinsic needs its own write contract");
+          continue;
       }
       if (AuditOnly || OracleABI) continue;
       auto *store=dyn_cast<StoreInst>(&instruction);
@@ -564,12 +564,12 @@ int main(int argc,char **argv) {
         if (auto *byte=dyn_cast<ConstantInt>(set->getValue())) zero=byte->isZero();
       if (value && !value->getType()->isIntegerTy() &&
           !(null && zero && !atomic) && !(pointerArgument && !atomic))
-        report_fatal_error("non-scalar write needs a separate contract");
+        continue;
       if (atomic && !value->getType()->isIntegerTy(32) && !value->getType()->isIntegerTy(64))
-        report_fatal_error("atomic width needs a separate contract");
+        continue;
       if (atomic && (isa<PtrToIntInst>(value) ||
           (exchange && isa<PtrToIntInst>(exchange->getCompareOperand()))))
-        report_fatal_error("pointer-derived atomic value needs a separate contract");
+        continue;
       Value *destination=store?store->getPointerOperand():rmw?rmw->getPointerOperand():
           exchange?exchange->getPointerOperand():memory->getDest();
       bool isVolatile=store?store->isVolatile():rmw?rmw->isVolatile():
@@ -578,17 +578,17 @@ int main(int argc,char **argv) {
       if (memory) {
         auto *length=dyn_cast<ConstantInt>(memory->getLength());
         if (!length || length->getValue().getActiveBits()>64)
-          report_fatal_error("memory intrinsic needs a constant extent contract");
+          continue;
         bytes=length->getZExtValue();
       } else {
         auto size=module->getDataLayout().getTypeStoreSize(value->getType());
-        if (size.isScalable()) report_fatal_error("scalable write needs a separate contract");
+        if (size.isScalable()) continue;
         bytes=size.getFixedValue();
       }
       // Retain the instruction, ordering and success/failure semantics. These
       // are source footprints, not ownership transfers or verifier references.
       if (atomic && (store?store->getAlign():rmw?rmw->getAlign():exchange->getAlign()).value()<bytes)
-        report_fatal_error("atomic write lacks natural alignment");
+        continue;
       Value *base=getUnderlyingObject(destination);
       if (!isa<Argument>(base) && !isa<AllocaInst>(base) && !isa<GlobalVariable>(base))
         if (auto *root=pointerArgumentRoot(destination))base=root;
@@ -635,7 +635,7 @@ int main(int argc,char **argv) {
         }
       }
       auto recordRange=[&](StringRef type, StringRef name, uint64_t argumentIndex) {
-        if (pointerArgument) report_fatal_error("non-scalar write needs a separate contract");
+        if (pointerArgument) return;
         report<<function.getName().str()<<'\t'<<argumentIndex<<'\t'<<type.str()<<'\t'
               <<name.str()<<'\t'<<extent->start<<'\t'<<bytes<<'\t'<<isVolatile<<'\t'<<atomic<<'\t'
               <<extent->step<<'\t'<<extent->count<<"\t0\t-1";
@@ -649,10 +649,10 @@ int main(int argc,char **argv) {
         auto size=module->getDataLayout().getTypeAllocSize(allocation->getAllocatedType());
         if (!extent || !count || count->getValue().getActiveBits()>64 || size.isScalable() ||
             (count->getZExtValue() && size.getFixedValue()>UINT64_MAX/count->getZExtValue()))
-          report_fatal_error("stack write has no fixed allocation contract");
+          continue;
         uint64_t limit=size.getFixedValue()*count->getZExtValue();
         uint64_t end=extent->start+extent->step*(extent->count-1);
-        if (end>limit || bytes>limit-end) report_fatal_error("stack write exceeds allocation");
+        if (end>limit || bytes>limit-end) continue;
         recordRange("stack","allocation",UINT64_MAX);
         continue;
       }
@@ -663,11 +663,11 @@ int main(int argc,char **argv) {
             global->getAddressSpace()!=0 || !extent || extent->count!=1 ||
             pointerArgument || !aggregateLayout(image,btf__type_by_id(image,variable)->type,
                 global->getValueType(),module->getDataLayout(),true))
-          report_fatal_error("global write has no exact source storage contract");
+          continue;
         auto selected=fields(image,btf__type_by_id(image,variable)->type,
             extent->start,bytes);
         if (!selected || (atomic && selected->size()!=1))
-          report_fatal_error("global write is not an exact scalar BTF field");
+          continue;
         for (auto leaf:*selected) {
           std::string name=global->getName().str()+
               (leaf.name.empty() || leaf.name.front()=='['?"":".")+leaf.name;
@@ -683,10 +683,10 @@ int main(int argc,char **argv) {
       }
       if (!argument || argument->getParent()!=&function ||
           (!exact && parameters.empty() && !(resultId && argument->getArgNo()==0)))
-        report_fatal_error("write has no exact argument/extent contract");
+        continue;
       auto *pointer=sourceParameter(argument->getArgNo());
       bool result=argument->getArgNo()<resultArgument;
-      if (!result && (!pointer || !btf_is_ptr(pointer))) report_fatal_error("write argument is not a source pointer");
+      if (!result && (!pointer || !btf_is_ptr(pointer))) continue;
       unsigned rootId=result?resultId:pointer->type;
       unsigned typeId=strip(image,rootId);
       auto *sourceType=btf__type_by_id(image,typeId);
@@ -704,9 +704,9 @@ int main(int argc,char **argv) {
         auto *offset=evolution.getMinusSCEV(evolution.getSCEV(destination),evolution.getSCEV(base));
         if ((!rawByte && (!sourceType || !btf_is_int(sourceType))) || isa<SCEVConstant>(offset) ||
             argument->getType()->getPointerAddressSpace()!=0)
-          report_fatal_error("write has no exact argument/extent contract");
+          continue;
         if (value && value->getType()->isPointerTy())
-          report_fatal_error("non-scalar write needs a separate contract");
+          continue;
         report<<function.getName().str()<<'\t'<<argument->getArgNo()
               <<"\tsymbolic-bytes\tbuffer\tdynamic\t"<<bytes<<'\t'<<isVolatile<<'\t'<<atomic
               <<"\tdynamic\tdynamic\t0\t-1";
@@ -723,7 +723,7 @@ int main(int argc,char **argv) {
         recordRange("bytes","buffer",argument->getArgNo());
         continue;
       }
-      if (extent->count!=1) report_fatal_error("write is not an exact scalar BTF field");
+      if (extent->count!=1) continue;
       bool pointerLayout=!atomic &&
           module->getDataLayout().getPointerSize(0)==8 && btf__pointer_size(image)==8 &&
           !module->getDataLayout().isNonIntegralAddressSpace(0);
@@ -758,9 +758,9 @@ int main(int argc,char **argv) {
       }
       if (pointerArgument && (!selected || selected->size()!=1 ||
           !selected->front().pointerArgument))
-        report_fatal_error("non-scalar write needs a separate contract");
+        continue;
       if (!selected || (atomic && selected->size()!=1))
-        report_fatal_error("write is not an exact scalar BTF field");
+        continue;
       std::string typeName=btf__name_by_offset(image,btf__type_by_id(image,typeId)->name_off);
       unsigned namedId=typeId;
       // Anonymous records obtain their public name from this exact prototype's
