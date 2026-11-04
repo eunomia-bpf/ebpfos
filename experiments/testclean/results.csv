@@ -302,3 +302,8 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T132112Z,experimental-process-file-owner-kvm,pass,,results/test-20261104T132112Z/owner-receipts.json,PLTfc37cfea01/captured-on-creation
 20261104T132112Z,experimental-ftrace-coexistence-owner-kvm,fail,,results/test-20261104T132112Z/owner-receipts.json,PLT/kernel1891ea03/original-mechanism-limit
 20261104T132436Z,rung3-rung4-resource-pause-attribution,infrastructure,,results/test-20261104T132436Z/infrastructure-observation.json,coordinator13:20-relay/no-new-execution-verdict
+20261104T132832Z,callback-namespace-current-kvm,pass,136.0839547039941,results/test-20261104T132832Z/receipt-summary.json,VABIcb7fa28f8c/load-only-data
+20261104T132832Z,callback-wrong-layout-current-kvm,pass,31.172961369156837,results/test-20261104T132832Z/receipt-summary.json,VABIcb7fa28f8c/expected-refusal
+20261104T132832Z,finite-retained-native1-runtime-owner-kvm,pass,15.617968316189945,results/test-20261104T132832Z/receipt-summary.json,LINK6f8677fd9c/full-rebuild-held
+20261104T132832Z,component-module-move-owner-kvm,pass,88.99257543310523,results/test-20261104T132832Z/receipt-summary.json,LINK6f8677fd9c/qualified-retained-tool
+20261104T132832Z,array-storage-named-map-owner-kvm,pass,51.81,results/test-20261104T132832Z/receipt-summary.json,VPOINTER7a96dd1437/anonymous-access-unexecuted

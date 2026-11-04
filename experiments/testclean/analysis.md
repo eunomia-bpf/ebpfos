@@ -2933,3 +2933,61 @@ Conclusion: record infrastructure throttling with its attributed owner and
 keep corrected A/B pending. TEST changes no guard, live job, peer scratch or
 resource policy. No new compiler/verifier failure or breaking commit is
 inferred from these pauses.
+
+## Cross-BTF callback check and retained runtime transaction, November 4
+
+Question: does the published callback-layout repair admit its valid typed
+inputs while preserving layout refusals, and do the matching retained runtime
+bodies publish and preserve native workload output?
+
+Setup: TEST runs the existing make kvm-test callback-owner node twice with
+VABIcb7fa28f8c's matching candidate image/BTF and paired production codegens.
+Each guest uses2GiB; no full stage or kernel link starts. The namespace mode
+uses the Linux unsigned-char ABI, while the existing wrong-layout mode keeps
+its mismatched record. Separately adopt completed LINK6f8677fd9c finite Native1
+KVM receipts and VPOINTER7a96dd1437's existing named-array KVM regression.
+
+| Check | Actual result | Evidence |
+|---|---|---|
+| Callback namespace candidate | Pass;136.083955s outer,119.83s pytest; valid typed data callers load | results/test-20261104T132832Z/positive/ |
+| Wrong-layout candidate | Pass;31.172961s outer,30.44s pytest; incompatible record remains refused | Same run wrong-layout/ |
+| Finite retained runtime transaction | Pass;15.617968s; verified loads, native entry publication, native/linked workload equality and synchronous detach | results/link-runtime-takeover-20261103/resident-control/ |
+| Component module move | Pass;88.992575s; real export and private compiled-callee/native output equality | Same root context-reader/ |
+| Array binder regression | Pass;51.81s pytest; ordinary verified named-array/native-map output agrees | VPOINTER final published guest-test.log |
+
+The callback check keeps scalar, NULL and incompatible-target controls
+negative. Only the existing NULL/early-return fixture executes. New typed
+data callers are load-only; no Native callback runs, attaches or publishes.
+This clears the earlier focused cross-namespace identity refusal on the
+matching kernel, without claiming whole-cohort admission or a full-rung gain.
+
+The runtime transaction uses retained private and bound components. The
+private load invents no independent text binding. Actual kernel_rule
+publication, BusyBox, virtio block/console and accept syscall error-path
+outputs pass; the receipt records restored after synchronous detach. This is
+not an independent byte audit of every entry. The moved-module linker's
+actual KVM-produced binary is retained and host-qualified separately from
+its earlier memory diagnostic. Full runtime recipe remains unchanged.
+
+LINK intentionally deleted complete runtime-compiled, runtime-components
+and runtime-catalog products for disk recovery. After corrected A3/A4 or a
+coordinator instruction releases the full-run hold, reconstruct matching
+Source/UNITS, catalog and composition using the retained rebuild commands.
+Passed historical stage receipts cannot substitute for deliberately absent
+outputs. Finite inputs remain independently retained and valid.
+
+The array binder's KVM execution uses independent map storage for named
+arrays. Additional anonymous identity/type recovery is host proof, not
+executed in-place Linux storage. The gap remains explicit. No producer or
+verifier coverage totals are measured or reported by this intake.
+
+Limits: raw commands, inputs, verdicts, compiled controls and owner receipt
+references are retained in results/test-20261104T132832Z/receipt-summary.json;
+central log/.rc0 records both TEST invocations. Corrected full A3/A4, complete
+runtime, Native2 scope prerequisites and the new common-table reader remain
+pending. Completed TEST scratch is removed; peer jobs and scratch stay intact.
+
+Conclusion: the current callback positive and wrong-layout checks pass;
+finite runtime publication and native workload parity also pass. Preserve
+their bounded execution scope and full-product rebuild prerequisite in the
+function table.
