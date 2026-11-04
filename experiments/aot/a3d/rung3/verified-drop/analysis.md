@@ -37,3 +37,24 @@ The published 744 would therefore change after input regeneration and a fresh ex
 The relink used the existing /workspaces/rung3-inputs/build/kbuild directory. The native-entry rebuild waits for at least 12 GB available before starting; it does not compete with another whole-kernel job from this lane. Only selected retained IR members were restored. The completed plugin-build scratch released 9,465,856 allocated bytes (cleanup.json); the reusable plugin remains on the Workspace volume. Foreign scratch and all retained passing records are preserved. An initial selected-IR archive read failed on a tar hardlink after successful BTF encoding; the corrected hardlink-aware restoration completed successfully (restore-inputs-status.json).
 
 Final cleanup released 192712704 allocated bytes in total: the completed plugin-build scratch, export caches, and completed Kbuild .tmp_vmlinux intermediates. No open file descriptor referred to a removed path. Final kernel images, original passing inputs, selected Source, verifier logs and receipts remain. See cleanup.json.
+
+## Complete repaired cohort replay (2026-11-04)
+
+The coordinator requested complete regenerated A and B after the focused repair.
+The canonical recipe is results/rung3-filesystems/verified-drop/rebuild/function-check.json.
+It freshly lowers retained Native36 source with global-variable BTF, then uses
+the existing census, binding and complete export tools with qualified matched
+Native52 engine containing 953da4cd20. It retains the original native oracle and
+original A/B passing artifacts. Only one RUNG2 whole-kernel job runs; A precedes B.
+Export guests use the existing 4096 MiB default and paired workload guests use
+2048 MiB. Each A/B phase records current memory and disk before starting.
+The orchestration control passed (1 test, 8.61 seconds). Full A/B remain pending.
+
+Cleanup retired image/full-export-current-jit, image/full-export,
+image/aot46-failed and image/aot47-failed after checking active file descriptors.
+These were superseded inputs; all cited result files, failed-run logs, accepted
+full-export-matched-jit and original AOT50 remain. Reclaimed allocated bytes:
+583880704, with per-path values in the new raw cleanup.json.
+MEASURE must republish from the repaired complete manifest after terminal A/B.
+Its existing published numbers are unchanged. The requested recovery comparison
+against the coordinator's 1448 lost definitions follows that regenerated cohort.

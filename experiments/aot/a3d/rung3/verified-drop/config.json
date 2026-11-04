@@ -9,7 +9,18 @@
   "backend": "/workspaces/asm-inputs/build/rung2-compiler-global-types/bpf-codegen",
   "driver": "/workspaces/rung2-inputs/build/exporter/image_export",
   "native_entry_commit": "953da4cd2008ec28e3f56af89fba2a53941c5c8e",
-  "whole_export_rerun": false,
+  "whole_export_rerun": {
+    "owner": "RUNG2",
+    "raw": "results/rung3-filesystems/verified-drop/rebuild",
+    "recipe": "results/rung3-filesystems/verified-drop/rebuild/function-check.json",
+    "native_metadata": "/workspaces/rung3-inputs/build/verified-drop/native36-global-vars.vmlinux",
+    "matched_engine": "/workspaces/rung3-inputs/export-kernel-direct-entry/native.bzImage",
+    "manifest": "/workspaces/rung3-inputs/image-repaired/full-export-matched-jit/manifest.json",
+    "export_memory_mib": 4096,
+    "boot_memory_mib": 2048,
+    "source_lowering": "fresh; no --reemit-codegen or archived --resume-extracted",
+    "status": "running; no regenerated A/B verdict yet"
+  },
   "MEASURE_numbers_edited": false,
   "kernel_btf_fix": "f71bc1cf9",
   "passing_rung2_config": "/workspaces/IMAGE-inputs/02-network-current-v6/kernel.config",
@@ -47,5 +58,32 @@
     "seconds": 30.711111440323293,
     "verdict": "all diagnostic programs verified",
     "kernel": "/workspaces/rung3-inputs/export-kernel-direct-entry/native.bzImage"
+  },
+  "rebuild_cleanup": {
+    "removed": [
+      {
+        "path": "/workspaces/rung3-inputs/image/full-export-current-jit",
+        "allocated_bytes": 4116480,
+        "logical_bytes": 3986918
+      },
+      {
+        "path": "/workspaces/rung3-inputs/image/aot46-failed",
+        "allocated_bytes": 130539520,
+        "logical_bytes": 130531576
+      },
+      {
+        "path": "/workspaces/rung3-inputs/image/aot47-failed",
+        "allocated_bytes": 130551808,
+        "logical_bytes": 130547960
+      },
+      {
+        "path": "/workspaces/rung3-inputs/image/full-export",
+        "allocated_bytes": 318672896,
+        "logical_bytes": 177703795
+      }
+    ],
+    "allocated_bytes_reclaimed": 583880704,
+    "active_readers": [],
+    "retained": "full-export-matched-jit, original AOT50, all result files and failed-run logs"
   }
 }
