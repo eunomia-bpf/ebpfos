@@ -363,3 +363,18 @@ below40GB. No compiler/build recipe, MEASURE number or acceptance verdict change
 Raw paused-input-disk-20261104T1115.json, paused-preparation-disk-estimate.json,
 paused-engine-cleanup-candidates.json and both retirement receipts retain
 the evidence. Complete corrected A/B and MEASURE handoff remain pending.
+
+During the blocking check 2026-11-04T12:44:37.708149+00:00 to 2026-11-04T13:14:32.838656+00:00
+(1800.010245s), the retained controller9108/A9118/census9533 resumed
+externally, first observed at2026-11-04T12:47:58.666751+00:00. RUNG2 sent no SIGCONT and
+started no replacement Source or controller. Fresh packaging workers remain
+active at the postcheck; the preparation log has no error output and the
+cgroup records no OOM kill since recovery. Source0 remains accepted.
+No terminal preparation/A/B receipt or corrected manifest/image exists yet.
+Final available memory is24GiB and Workspace free space
+is35971145728 bytes. No bytes were reclaimed this turn; volume changes
+are not attributed to this lane. All queued inputs remain.
+Complete corrected A/B, exact1448 recovery and MEASURE handoff remain pending.
+IMAGE corrected rung4 manifest/image remain absent, so rung5 waits.
+Original accepted rung3 A/B and published measurement are unchanged.
+Raw coordinator-pause-watch-20261104T124432Z.json and external-resumption-20261104T1247.json retain the evidence.
