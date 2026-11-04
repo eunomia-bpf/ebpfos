@@ -62,17 +62,18 @@ def wait_for_guest_memory(label='KVM start', *, argv=()):
                  if Path(arg).name == 'qemu-system-x86_64'), None)
     if qemu is not None:
         options = arguments[qemu+1:]
-        memory = '128'  # QEMU's default initial RAM, in MiB.
+        memory = None
         for index, option in enumerate(options):
             if option == '-m' and index+1 < len(options): memory = options[index+1]
             elif option.startswith('-m='): memory = option[3:]
-        fields = memory.split(',')
-        size = next((field[5:] for field in fields if field.startswith('size=')), fields[0])
-        parsed = re.fullmatch(r'([0-9]+(?:\.[0-9]+)?)([BKMGTPE]?)', size, re.I)
-        if parsed:
-            unit = (parsed[2] or 'M').upper()
-            if float(parsed[1]) * 1024**'BKMGTPE'.index(unit) > 8*1024**3:
-                minimum = 12
+        if memory is not None:
+            fields = memory.split(',')
+            size = next((field[5:] for field in fields if field.startswith('size=')), fields[0])
+            parsed = re.fullmatch(r'([0-9]+(?:\.[0-9]+)?)([BKMGTPE]?)', size, re.I)
+            if parsed:
+                unit = (parsed[2] or 'M').upper()
+                if float(parsed[1]) * 1024**'BKMGTPE'.index(unit) > 8*1024**3:
+                    minimum = 12
     while (available:=available_memory_gib())<minimum:
         print(f'{label} waiting: {available} GiB available; repository minimum is {minimum}',flush=True)
         time.sleep(10)

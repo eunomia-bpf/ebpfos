@@ -35,10 +35,11 @@ class GuestLifecycle(unittest.TestCase):
         from tools.kvm_guest import wait_for_guest_memory
         # Initial guest RAM, not hotplug capacity or an outer Python -m,
         # selects the existing large-job rule. Small guests keep six GiB.
-        for size, minimum in [('512', 6), ('8192', 6), ('8193', 12),
+        for size, minimum in [(None, 6), ('512', 6), ('8192', 6), ('8193', 12),
                               ('16G', 12), ('size=16G,maxmem=32G', 12),
                               ('size=2G,maxmem=16G', 6)]:
-            argv = ['python', '-m', 'outer', 'qemu-system-x86_64', '-m', size]
+            argv = ['python', '-m', 'outer', 'qemu-system-x86_64']
+            if size is not None: argv += ['-m', size]
             with self.subTest(size=size), \
                  patch('tools.kvm_guest.available_memory_gib', side_effect=[minimum-1, minimum]), \
                  patch('tools.kvm_guest.time.sleep') as sleep:
