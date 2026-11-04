@@ -277,3 +277,15 @@ At09:15:16 UTC the Workspace volume had17914183680 bytes free; current
 Source/prepared IR remains queued input and is preserved. The checked older
 prepared directories hold receipts and the retained diagnostic objects, with
 no further large derived IR available for retirement there.
+
+The blocking check 2026-11-04T09:00:04.577159+00:00 to 2026-11-04T09:30:04.577658+00:00 lasted
+1801.568287s. Controller9108/A9118/preparation9533 remain active; the
+first packaging pass has not published providers.json, and terminal
+preparation/A/B receipts and the corrected export/image remain absent.
+At09:27:12 UTC the census workers were observed in balance_dirty_pages;
+this is a filesystem-writeback observation, not a compiler/verifier verdict.
+The postcheck retains worker state, I/O pressure and cgroup memory events.
+Final Workspace free space is14625148928 bytes, with
+21GiB memory available. Current queued IR is preserved.
+Complete corrected A/B, exact1448 recovery, MEASURE handoff and rung5 remain
+pending; the original accepted A/B is retained. Raw continuation-20261104T090004Z.json.

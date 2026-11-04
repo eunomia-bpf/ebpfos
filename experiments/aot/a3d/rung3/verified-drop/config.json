@@ -159,14 +159,15 @@
     "source_status": "complete: returncode0; 14673.569983s",
     "infrastructure_interruption": "results/rung3-filesystems/verified-drop/rebuild/infrastructure-interruption-20261104T081328Z.json",
     "status": "preparation resumed from retained Source0; complete regenerated A/B pending",
-    "resumed_blocking_receipt": "results/rung3-filesystems/verified-drop/rebuild/continuation-after-oom-20261104T082339Z.json",
-    "resumed_blocking_seconds": 1800.3239358756691,
+    "resumed_blocking_receipt": "results/rung3-filesystems/verified-drop/rebuild/continuation-20261104T090004Z.json",
+    "resumed_blocking_seconds": 1801.5682867467403,
     "preparation_pid": 9533,
     "last_observation": {
-      "utc": "2026-11-04T08:53:39.033376+00:00",
+      "utc": "2026-11-04T09:30:04.577658+00:00",
       "controller_alive": true,
       "A_alive": true,
-      "A_children": "9533",
+      "preparation_alive": true,
+      "providers_ready": false,
       "receipts": {
         "phase0": {
           "returncode": 0,
@@ -175,8 +176,8 @@
       },
       "manifest": false,
       "image": false,
-      "available_gib": 14,
-      "disk_free": 24680370176
+      "available_gib": 21,
+      "disk_free": 14625148928
     }
   },
   "latest_source_emission_retirement": {
