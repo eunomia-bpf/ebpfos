@@ -232,6 +232,34 @@
     "unknown": []
   },
   {
+    "path": "tools/componentizer/idioms/test_image_integer_contracts.py",
+    "required": [
+      {
+        "options": [
+          "--tool"
+        ],
+        "dest": "tool"
+      },
+      {
+        "options": [
+          "--out"
+        ],
+        "dest": "out"
+      }
+    ],
+    "args": {
+      "tool": {
+        "source": "idioms/test_image_integer_contracts.cpp",
+        "plugin": false
+      },
+      "out": {
+        "temporary": "out"
+      }
+    },
+    "external": [],
+    "unknown": []
+  },
+  {
     "path": "tools/componentizer/indirect/test-module-asm.py",
     "required": [
       {

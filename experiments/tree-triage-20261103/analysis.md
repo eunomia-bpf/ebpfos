@@ -1449,3 +1449,44 @@ Raw commands, current/HEAD receipts and KVM logs stay only in
 analysis/CSV extract is pushed, then are retired. All own jobs are terminal;
 private usage is below15GiB. No large output grows /workspaces and no foreign
 scratch is removed. Next missing-check rows are083/085 before092/093 and duplicates.
+
+## REVIEW-085: restore BTF-span and closed integer-contract checks
+
+The four deleted harnesses still have live production consumers. Restore
+test_scalar_write_region.cpp, test_scalar_store_authority_widths.cpp,
+test_image_integer_bounds.cpp and test_image_integer_contracts.cpp exactly
+from95e94f9340^. Restore the existing integer-contract input/assertion driver
+fromd5724826bb^ and its original cases.json descriptor. One new lit case runs
+all four through the existing builder/case adapter. No replacement production
+implementation, new lowering rule or extra call-path action is introduced.
+
+Host controls pass77 scalar BTF span cases,21 authority-width checks,
+31 integer-bound cases and17 generated integer-contract scenarios. The latter
+include all callers, source guards, unknown/escaped callers, invalid retained
+width/overflow/malformed descriptions, source-width/type exclusions and
+new-caller invalidation; repeated inference is idempotent and the instruction
+stream remains unchanged. The actual registered lit case passes. Every old
+descriptor value remains equal and no foreign transitive header draft enters
+these checks.
+
+The same standalone binaries and all17 contract pipelines execute in actual
+KVM on retained ptview bzImage. Guest llvm-dis inspects generated tags and
+llvm-diff checks all17 original instruction streams; all68 guest command
+return codes are zero. Standalone stdout/stderr and serialized region/width
+BTF match the host. Start memory is22GiB available after fresh free-g preflight;
+default guest resources are used. This validates compiler metadata/effect
+controls, not BPF admission, a new image, measured gain or real writer execution.
+
+Collection passes232 host pytest plus61 lit, total293. One lit case is added;
+the four C++ harnesses and Python driver restore337 historical lines, plus
+4 RUN directives and28 lines for the historical descriptor. Production growth
+is zero. Exact historical-byte checks, sole-descriptor structural comparison
+and focused diff review pass. Rung4 A is now terminal pass but corrected rung3 A
+remains pending, so the protected shared producer paths remain deferred.
+
+Raw commands, source inputs and guest receipts remain only under
+/var/tmp/tree-review085 and the exact owned lit execution directory until this
+analysis/CSV extract is pushed, then are retired. All own jobs are terminal and
+private use is below15GiB; no large output grows the near-full /workspaces volume.
+No foreign scratch is removed. Next missing-check row is083, then092/093 and
+eligible duplicates under the operator's order.
