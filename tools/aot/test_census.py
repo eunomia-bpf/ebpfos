@@ -151,6 +151,13 @@ def test_current_source_results_feed_the_existing_aot_packager(tmp_path):
     prepare_image(entries,output/'copy-plan',component_catalog=catalog,pack_objects=True)
     serialized=json.loads((output/'copy-plan/functions.tsv').read_text().strip().split('\t')[-1])
     assert serialized['source_copy_coverage']==copy['source_copy_coverage']
+    # Equal source metadata for a shared callable must retain both target
+    # bindings; object/program alone cannot identify a publication copy.
+    shared = dict(entries[0], members=['boot'])
+    prepare_image([shared, dict(shared, target='boot_alias')], output/'alias-plan')
+    alias_rows = [line.split('\t') for line in (output/'alias-plan/functions.tsv').read_text().splitlines()]
+    assert len(alias_rows) == 2 and {row[4] for row in alias_rows} == {'boot', 'boot_alias'}
+    assert alias_rows[0][-1] == alias_rows[1][-1]
     # A physical reservation cannot override the producer's private role.
     # The program remains a load input even when a catalog offers a site.
     resident=dict(entries[0],source_sections=['.text'],text_target=False)

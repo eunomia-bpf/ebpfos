@@ -381,13 +381,13 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
             reason = 'retired_init_text' if retired_init_text(sections) else ''
             for name in entry.get('members', [entry['target']]):
                 scope = entry.get('scope_records', {}).get(name)
-                members.append((name, names[path], entry['program'], reason,
+                members.append((name, names[path], entry['program'], reason, entry['target'],
                                 json.dumps(scope, separators=(',', ':'))))
     native = out/'native.json'
     if native.exists():
         for refusal in json.loads(native.read_text()):
             for name in refusal['members']:
-                members.append((name, '-', '-', refusal['reason'], 'null'))
+                members.append((name, '-', '-', refusal['reason'], '-', 'null'))
     (out/'functions.tsv').write_text(''.join('\t'.join(row)+'\n' for row in sorted(set(members))))
     return plan
 

@@ -52,11 +52,19 @@ char LICENSE[] __attribute__((section("license"))) = "GPL";
                   tier='auto', members=['entry_target_'+name]) for name in ('a', 'b')] +
             [dict(object=str(obj), program='load_init', target='entry_version_a1', tier='auto',
                   source_sections=['.init.text'], members=['retired_init'])])
+    if outcome != 'failed-publication':
+        # The same callable also has an unbound candidate copy. Its distinct
+        # target must survive even when both opaque scope records are equal.
+        entries[0]['members'].append('shared_copy')
+        entries.append(dict(object=str(obj), program='load_a', target='entry_version_a1',
+                            text_target=False, tier='auto', members=['shared_copy']))
     scopes = {entry['members'][0]: dict(source_note='scope \u03bb\n"', nested=[1, None, {'copy': entry['program']}])
               for entry in entries}
     for entry in entries:
-        entry['scope_records'] = {entry['members'][0]: scopes[entry['members'][0]]}
-    prepare(entries, bundle, pack_objects=outcome != 'failed-publication')
+        entry['scope_records'] = {name: scopes[name] for name in entry['members']}
+    publication = [dict(entry, target='entry_bad_version') if entry['program'] == 'load_b'
+                   and outcome == 'failed-publication' else entry for entry in entries]
+    prepare(publication, bundle, pack_objects=outcome != 'failed-publication')
     if outcome != 'failed-publication':
         packed = bundle/'object-0.o.gz'
         original = obj.read_bytes()
@@ -85,14 +93,6 @@ char LICENSE[] __attribute__((section("license"))) = "GPL";
             packed.write_bytes(gzip.compress(original, compresslevel=1, mtime=0))
             prepare(entries, bundle, pack_objects=True)
             assert gzip.decompress(packed.read_bytes()) == packed_bytes
-    if outcome == 'failed-publication':
-        # Programs still reach the verifier/JIT. The ordinary kernel entry
-        # transaction then diagnoses this actual incompatible target ABI.
-        rows = (bundle/'image.tsv').read_text().splitlines()
-        fields = rows[1].split('\t')
-        fields[2] = 'entry_bad_version'
-        rows[1] = '\t'.join(fields)
-        (bundle/'image.tsv').write_text('\n'.join(rows)+'\n')
     metadata = bundle/'functions.tsv'
     metadata.write_bytes(metadata.read_bytes().rstrip(b'\n').replace(b'\n', b'\r\n'))
     files = {'image-link': Path(os.environ['EBPFOS_TIER_LOADER']), 'fixture.ko': inputs/'fixture.ko'}
@@ -101,12 +101,8 @@ char LICENSE[] __attribute__((section("license"))) = "GPL";
         # Keep a loaded-but-unbindable transaction in the same failure control.
         # It must differ from the actual kernel publication refusal below.
         missing = tmp_path/'missing-target'
-        prepare(entries, missing)
-        rows = (missing/'image.tsv').read_text().splitlines()
-        fields = rows[1].split('\t')
-        fields[2] = 'entry_missing_target'
-        rows[1] = '\t'.join(fields)
-        (missing/'image.tsv').write_text('\n'.join(rows)+'\n')
+        prepare([dict(entry, target='entry_missing_target') if entry['program'] == 'load_b'
+                 else entry for entry in entries], missing)
         files.update({'missing-target/'+p.name: p for p in missing.iterdir()})
     output = request.config.getoption('--guest-results')/outcome
     workload = '/bin/busybox cat /proc/entry_link_probe > /output/linked.txt'
@@ -172,10 +168,16 @@ set -e
     assert result['returncode'] == (7 if outcome == 'failed-workload' else 0)
     assert result['linked_entries'] == result['restored_entries'] == 2
     assert sum(result['loaded_programs'].values()) == 3
-    assert sum(result['function_counts'].values()) == 4
+    assert sum(result['function_counts'].values()) == 5
     assert result['function_counts']['native'] == 1
     assert result['pipeline_bugs'] == 0
     functions = {row['function']: row for row in result['functions']}
+    shared = functions['shared_copy']['copies']
+    assert len(shared) == 2
+    assert {copy['load']['target'] for copy in shared} == {'entry_target_a', 'entry_version_a1'}
+    assert len({copy['load']['program_id'] for copy in shared}) == 1
+    assert sum(copy['load']['publication'] is not None for copy in shared) == 1
+    assert shared[0]['scope_record'] == shared[1]['scope_record'] == scopes['shared_copy']
     retired = functions['retired_init']['copies'][0]
     assert retired['load']['publication'] is None
     assert retired['load']['program_id'] > 0

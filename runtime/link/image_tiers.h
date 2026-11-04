@@ -79,17 +79,24 @@ static int read_function_members(void)
     if (!scope) break;
     ++scope;
    }
+   /* New rows identify the target as well as the shared callable. Legacy
+    * rows end the prefix here; JSON escapes tabs, so its opaque suffix
+    * cannot be mistaken for another manifest field. */
+   const char *target_end = scope ? memchr(scope, '\t', row_end-scope) : NULL;
+   if (target_end) scope = target_end + 1;
    /* Only the short binding prefix needs the mutable field parser. The
     * potentially large JSON suffix stays in the staged file mapping. */
    free(line);line = strndup(begin, (scope ?: row_end)-begin);
    if (!line) {rc = -ENOMEM;break;}
    char *cursor = line, *name = strsep(&cursor, "\t"), *object = strsep(&cursor, "\t"),
-        *program = strsep(&cursor, "\t"), *reason = strsep(&cursor, "\t");
+        *program = strsep(&cursor, "\t"), *reason = strsep(&cursor, "\t"),
+        *target = target_end ? strsep(&cursor, "\t") : NULL;
    if (!name || !*name || !object || !program || !reason) {rc = -EINVAL;break;}
    struct entry *entry = NULL;
    if (strcmp(object, "-")) {
     for (size_t i = 0; i < count; ++i)
-     if (!strcmp(entries[i].object->path, object) && !strcmp(entries[i].program, program)) {entry = &entries[i];break;}
+     if (!strcmp(entries[i].object->path, object) && !strcmp(entries[i].program, program) &&
+         (!target || !strcmp(entries[i].target, target))) {entry = &entries[i];break;}
     if (!entry) {rc = -ENOENT;break;}
    }
    rc = append_member(name, entry, reason, scope, scope ? row_end-scope : 0);
@@ -162,7 +169,8 @@ static int write_tier_result(const char *path, int rc, bool published, bool rest
  const char *tiers[] = {"verified", "trusted", "native", "pipeline_bug"};
  size_t counts[4] = {}, loaded[2] = {}, bound = 0;
  for (size_t i = 0; i < count; ++i) {
-  if (entries[i].fd >= 0) ++loaded[entries[i].tier == BPF_PROG_TIER_TRUSTED ? 1 : 0];
+  if (entries[i].fd >= 0 && entries[i].load_index == i)
+   ++loaded[entries[i].tier == BPF_PROG_TIER_TRUSTED ? 1 : 0];
   if (entry_bound(&entries[i])) ++bound;
  }
  fprintf(file, "{\"returncode\":%d,\"linked_entries\":%zu,\"restored_entries\":%zu,"

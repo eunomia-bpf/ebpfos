@@ -1713,3 +1713,76 @@ receipts, test commands, review and cleanup are under
 `results/live-scope/current-rungs/rollback-context/`. Next is finite scoped
 selection and remaining full-definition coverage integration while the
 complete-image hold remains.
+
+## Preserve the publication target of each source-copy receipt (2026-11-04)
+
+A source member can have copies using the same object/program at different
+native targets. The existing `functions.tsv` prefix omitted that target,
+`set(members)` could collapse byte-identical copy records, and the reader
+assigned every surviving record to the first object/program match. This
+could lose a required copy or make the existing measurement report
+`source_copy_target_mismatch`. The shared writer now includes the target in
+the short prefix, and the reader matches object/program/target. Scope JSON
+remains opaque and mapped; it gains no heap copy. Legacy four-tab rows remain
+readable. Regenerated plans require the updated reader; LIVE's existing
+finite-input loader was atomically refreshed after qualification. Actual
+load counts now use the loader's existing canonical `load_index`, so multiple
+target records sharing one program do not multiply `loaded_programs`.
+
+The existing host packaging test reproduces two copies with identical source
+metadata and requires both distinct targets to survive serialization. It
+passes (40.733330 seconds outer). The existing three real Native49 KVM
+transaction controls pass (21.713004 seconds): successful and failed-workload
+transactions restore both published entries; rejected publication remains
+unpublished. Their shared-callable case retains two target-specific copy
+records with one actual program ID and identical source JSON. Only its bound
+copy has publication evidence; the unbound candidate remains explicit. No
+new test item was added. The fixed-position JSON consumer now reads the last
+field. Independent read-only review passes the production and focused-test
+changes; unrelated dirty test removals are excluded from this commit.
+
+The earlier direct second-name trial is retained separately: that kernel
+returns EPROTOTYPE(-91) before publication, with no published/restored entries.
+The trial did not establish that the second native name is the same original
+source callable, so it supplies no alias-replacement pass or attribution to
+a compiler/kernel regression. It is not hidden behind the passing bound/
+unbound receipt check.
+
+On the unchanged 257-root real AOT5 input, newly prepared metadata passes the
+existing 2048-MiB entry/rollback KVM check (63.434305 seconds). All 257 programs
+load, 25 verified and 232 trusted; **243 physical entries publish and restore
+in one transaction**, with zero publication, restoration and pipeline errors.
+Source outputs, continuing observer and configured BusyBox/virtio workloads
+pass before/during/after. The unchanged retained 33-object legacy metadata
+input also passes with this reader (14.472343 seconds): 31 entries publish and
+restore in its separate transaction. These are separate finite controls, not
+274 distinct definitions or full-image M4.
+
+The existing host reader also reconstructs the complete Native2/AOT5 holder
+catalog from the immutable native IR/DWARF, actual AOT entry table and native
+callable roles. Discovery finishes in 1609.887967 seconds, with terminal
+maxRSS 3142484 KiB across its host build/planner children. This is not a
+transaction, guest or cgroup peak. The catalog contains no callable with
+multiple target bindings in this cohort; the focused copy-binding regression
+therefore remains separate from the real 257-root execution. Original
+optimization-input coverage is absent, so existing coverage logic reports
+`missing_baseline_optimization_inputs`, not a complete C-definition count.
+The next exact finite input is prepared using the existing `source_copies`
+and `prepare(..., component_catalog=...)` implementation. It has not yet
+executed with that coverage metadata, and is not retroactively attached to
+the earlier passing receipt. Its compact objects, exact compiler frames,
+source records and catalog are retained for the next check.
+
+All own jobs are terminal. Own scratch was removed after checking process
+references: **108048384 allocated regular-file node bytes reclaimed; PVC file
+bytes reclaimed 0**. The next finite input is 10584757 regular-file bytes;
+the 84453958-byte raw host catalog is retained compressed, with a rebuild
+command. Original native/NUMS inputs, earlier causal evidence and all foreign/
+queued scratch remain untouched. Raw commands, first-trial refusal, completed
+checks, catalog, preparation-only coverage records, review and cleanup live
+under `results/live-scope/current-rungs/holder-coverage/`. At the final ledger
+observation corrected A3 is externally stopped/pending and A4 is waiting for
+its next export guest; neither has a terminal corrected A receipt. No complete
+transaction or guest above8GiB was started. Full M4 and true full-transaction
+peak memory remain unknown. Next is the finite check carrying actual required-
+holder records and its existing measurement causes, while the hold remains.

@@ -661,7 +661,7 @@ def test_section_metadata_jit_link_and_execution(request, tmp_path):
     entries=[dict(object=str(obj),program='__wk_load_test',target='scalar_boot',tier='auto',
         source_sections=['.init.text'],scope_records=dict(scalar_boot=dict(source_origins=origins)))]
     exported=export_fixture(scalar,scalar_output,kernel,supplied,native,entries,component_catalog=catalog)
-    scopes=[json.loads(line.split('\t')[4]) for line in (scalar/'prepared/functions.tsv').read_text().splitlines()]
+    scopes=[json.loads(line.split('\t')[-1]) for line in (scalar/'prepared/functions.tsv').read_text().splitlines()]
     assert len(scopes)==1 and scopes[0]['source_copy']['candidate_only']
     assert 'missing_baseline_optimization_inputs' in scopes[0]['source_copy_coverage']['gaps']
     linked=scalar/'linked.o'
