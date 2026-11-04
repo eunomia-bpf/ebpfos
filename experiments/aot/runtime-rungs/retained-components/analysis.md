@@ -246,6 +246,17 @@ Limits: these are finite host resource observations. Shared storage/cache condit
 Conclusion: the allocator candidate has no useful demonstrated RSS effect and is removed. No declaration cleanup, metadata stripping, member exclusion, ODR type uniquing or compiler setting change is retained. All diagnostic processes ended and only their own rebuildable scratch was removed, as recorded in `cleanup.json`. The existing complete runtime check is queued under the repository's existing Makefile test lock with the unchanged native image, Source/catalog, compiler tools and same-run results; publication, parity and restoration remain pending.
 
 
+The November4 afternoon follow-up asks whether LLVM's existing dead-debug cleanup offers a safe, useful route before rebuilding the retired large composition inputs. It uses the still-retained actual matching Native1 Source syscall unit at `/workspaces/nums-inputs/build/runtime-finite-closure/syscall-compiled/0/lowered.bc`; this is a finite host compiler diagnostic, not a kernel execution. A verify-only LLVM18 control is compared with `strip-dead-debug-info,verify`, using the same input and ordinary LLVM tool. Commands, terminal receipts, byte comparison and compressed textual diff are retained under `results/link-runtime-debug-memory-20261104/`.
+
+| Follow-up check | Result | Evidence under that raw directory |
+|---|---|---|
+| Verify-only control | Completes; bitcode350144bytes | `control-command.json`, `control-status.json` |
+| Existing LLVM dead-debug cleanup | Completes; bitcode348808bytes | `command.json`, `status.json` |
+| Comparison | Small artifact reduction; outputs differ | `comparison.json`, `module.diff.gz` |
+
+This observes bitcode size, not peak linker memory, and this finite unit is not the previously killed large component. It does not establish a useful memory improvement or preserved complete verifier/source-ownership metadata after applying that pass. No compiler pass, recipe, declaration removal or metadata stripping is landed. The actual large retained compiler products were intentionally retired for rung4 disk recovery; reconstructing the complete comparison remains subject to the explicit complete-run hold. Corrected rung3/rung4 terminal A receipts or a coordinator second-machine instruction are still absent, and Workspace free space is16GiB at this follow-up. The separate40GiB shared-headroom condition also remains active. The diagnostic is finished; the complete runtime is not.
+
+
 ## Transfer a complete selected module without cloning, 2026-11-04
 
 Question: can the existing component linker reduce peak allocation while retaining every selected body, source type and debug scope?

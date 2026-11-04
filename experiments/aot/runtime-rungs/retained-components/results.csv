@@ -112,3 +112,5 @@ optional-frames-host-before,fail_sentinel_manifest,0.8558549247682095,results/li
 optional-frames-runtime-before,input_staging_failure_before_verifier,20.27949094120413,results/link-runtime-frame-sentinel-20261104/before-status.json
 optional-frames-host,pass,2.857682090252638,results/link-runtime-frame-sentinel-20261104/host-status.json
 optional-frames-native1-kvm,pass,22.67268803808838,results/link-runtime-frame-sentinel-20261104/kvm-status.json
+retained-dead-debug-control,diagnostic_completed_no_runtime_claim,0.056330595165491104,results/link-runtime-debug-memory-20261104/control-status.json
+retained-dead-debug-candidate,diagnostic_completed_no_runtime_claim,0.4131547147408128,results/link-runtime-debug-memory-20261104/status.json
