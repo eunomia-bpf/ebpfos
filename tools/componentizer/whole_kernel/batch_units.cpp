@@ -581,19 +581,31 @@ int main(int argc, char **argv) {
     ModuleAnalysisManager analyses;
     // GlobalDCE itself needs no registered analyses.
     GlobalDCEPass().run(*unit, analyses);
+    for (auto &[original, global] : references.globals)
+      if (!global) mapping.erase(original);
     // MC names do not appear in LLVM's use graph. Restore only declarations
     // present in the source module, after cleanup and before assembly lowering.
     // The ordinary lifter still checks convention, relocation and live state;
     // no implementation or prototype is synthesized for an unknown symbol.
     for (Function *body : bodies)
-      for (const auto &name:assemblyDeclarations.forFunction(*cast<Function>(mapping[body])))
-        if (!unit->getNamedValue(name))
+      for (const auto &name:assemblyDeclarations.forFunction(*cast<Function>(mapping[body]))) {
+        if (!unit->getNamedValue(name)) {
           if (auto *callee=source->getFunction(name))references.materialize(callee);
+          else if (auto *global=source->getGlobalVariable(name,true))
+            MapValue(global,mapping,RF_None,nullptr,&references);
+        }
+        // The original patch loop already established these capture cells.
+        // Transport its checked metadata; never synthesize a capture or read
+        // a mutable source value in place of the patched immediate.
+        if (source->getGlobalVariable(name,true))
+          for (StringRef prefix:{"__ebpfos_captured_runtime_ptr_","__ebpfos_captured_runtime_shift_"})
+            if (auto *captured=source->getGlobalVariable((prefix+name).str(),true))
+              if (!unit->getNamedValue(captured->getName()))
+                MapValue(captured,mapping,RF_None,nullptr,&references);
+      }
     // GlobalDCE drops constants used only by metadata, even when their
     // referenced functions survive. Attach source contracts after its cleanup
     // so an aggregate initializer cannot silently become null.
-    for (auto &[original, global] : references.globals)
-      if (!global) mapping.erase(original);
     // Constants used only by restored native formals must survive unit DCE.
     // Remap their real source globals before the existing initializer loop.
     for (size_t n=0;n<references.constantFormals.size();++n) {

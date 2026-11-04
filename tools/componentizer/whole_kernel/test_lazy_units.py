@@ -240,3 +240,35 @@ unsigned long variadic_root(unsigned long x) {return gather(1,x)+outside(x)+weak
             products.append(unit.read_bytes())
         assert products[0]==products[1],'variadic closure depends on lazy input'
         print('variadic source closure PASS',flush=True)
+
+        # Patch-section names have no LLVM operand edge to their source or
+        # already checked boot capture. Extraction must retain both facts.
+        patch=work/'runtime-patch.ll'
+        patch.write_text(r'''target triple = "x86_64-pc-linux-gnu"
+@patch_value = global i64 9
+@__ebpfos_captured_runtime_ptr_patch_value = global i64 0, !ebpfos.runtime.capture !0, !ebpfos.runtime.native !1
+@unrelated = global i64 7
+define i64 @patch_root() {
+ %v = call i64 asm "mov $1,$0\0A1:\0A.pushsection runtime_ptr_patch_value,\22a\22\0A.long 1b - ${2:c} - .\0A.popsection", "=r,i,i,~{dirflag},~{fpsr},~{flags}"(i64 81985529216486895,i64 8)
+ ret i64 %v
+}
+!0 = !{!"runtime_ptr_patch_value",!"bound"}
+!1 = !{}
+''')
+        products=[]
+        for lazy in (False,True):
+            dest=work/('runtime-patch-'+str(lazy))
+            subprocess.run([tool,'--input',patch,'--out',dest,
+                '--select-function=patch_root','--lazy-input='+str(lazy).lower()],
+                capture_output=True,check=True)
+            unit,=dest.glob('*.bc')
+            ir=subprocess.check_output(['llvm-dis-18',unit,'-o','-'],text=True)
+            assert re.search(r'^@patch_value = ',ir,re.M),ir
+            assert re.search(r'^@__ebpfos_captured_runtime_ptr_patch_value = ',ir,re.M),ir
+            assert '!ebpfos.runtime.capture' in ir and '!ebpfos.runtime.native' in ir
+            assert '!"runtime_ptr_patch_value", !"bound"' in ir
+            assert '@unrelated' not in ir
+            subprocess.run(['opt-18','-passes=verify',unit,'-disable-output'],check=True)
+            products.append(unit.read_bytes())
+        assert products[0]==products[1],'runtime patch dependencies depend on lazy input'
+        print('runtime patch source and boot capture PASS',flush=True)

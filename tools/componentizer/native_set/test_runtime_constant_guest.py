@@ -34,8 +34,15 @@ def test_runtime_constants(guest_arguments):
     native = build('whole_kernel/native_linkage_names.cpp', plugin=True)
     run('native-preparation', ['opt-18', '-load-pass-plugin=' + str(native),
         '-passes=wk-native-linkage-names,verify', work / 'source.bc', '-o', work / 'native.bc'])
+    units = build('whole_kernel/batch_units.cpp')
+    run('extract-source', [units, '--input', work / 'native.bc', '--out', work / 'units',
+        '--select-function=p_runtime_native_word,p_runtime_native_shift'])
+    roots = list(csv.DictReader((work / 'units/functions-0.tsv').open(), delimiter='\t'))
+    assert {row['function'] for row in roots} == {'p_runtime_native_word', 'p_runtime_native_shift'}
+    run('link-source', ['llvm-link-18', *[work / 'units' / (row['id'] + '.bc') for row in roots],
+        '-o', work / 'extracted.bc'])
     lowering = build('plan/x86_ir_pass.cpp', plugin=True)
-    run('lower', ['opt-18', '-load-pass-plugin=' + str(lowering), '-passes=p-x86-lower,verify', work / 'native.bc', '-o', work / 'lowered.bc'])
+    run('lower', ['opt-18', '-load-pass-plugin=' + str(lowering), '-passes=p-x86-lower,verify', work / 'extracted.bc', '-o', work / 'lowered.bc'])
     run('select', ['llvm-extract-18', '--func=p_runtime_native_word', '--func=p_runtime_native_shift',
         '--glob=__ebpfos_captured_runtime_ptr_p_runtime_value',
         '--glob=__ebpfos_captured_runtime_shift_p_runtime_shift', work / 'lowered.bc', '-o', work / 'selected.bc'])
@@ -53,8 +60,13 @@ def test_runtime_constants(guest_arguments):
         '-passes=ebpfos-native-kernel-globals,verify', work / 'selected.bc', '-o', work / 'production.bc']
     env = {key: value for key, value in os.environ.items() if key != 'EBPFOS_NATIVE_IMAGE'}
     env['EBPFOS_TYPE_BTF'] = str(work / 'native.btf')
-    refused = run('detached-storage', command, failed=True, env=env)
-    assert refused.returncode != 0 and b'runtime capture is not immutable after boot' in refused.stdout
+    detached = json.loads(run('detached-storage', command, env=env).stdout)
+    # Missing allocation facts retain address-only native relocations. They
+    # must not grant a typed readable view; the normal verifier owns refusal.
+    statuses = [row['status'] for row in detached['bindings']]
+    assert statuses.count('runtime capture is not immutable after boot') == 2
+    assert statuses.count('native symbol relocation') == 2
+    assert 'typed kernel symbol' not in statuses
     env['EBPFOS_NATIVE_IMAGE'] = str(args.vmlinux.resolve())
     production = json.loads(run('production-storage', command, env=env).stdout)
     assert sum(row['status'] == 'typed kernel symbol' for row in production['bindings']) == 2

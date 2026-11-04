@@ -5,8 +5,9 @@
 #include "llvm/ADT/StringMap.h"
 
 namespace whole_kernel {
-// A named MC call is not an LLVM operand use. Retain its existing source
-// declaration during extraction so the normal lifter can check that ABI.
+// MC calls and runtime patch records are not LLVM operand uses. Retain
+// their existing source declarations so ordinary lowering sees their ABI
+// or original boot-capture binding.
 // This discovers names only: unknown symbols and local labels gain no ABI,
 // and alternatives still need configured instruction/effect lowering.
 class AssemblyDeclarations {
@@ -25,6 +26,7 @@ public:
       auto [where,inserted]=templates.try_emplace(key);
       if (inserted) {
         auto decoded=decoder.decode(text,assembly->getDialect()==llvm::InlineAsm::AD_ATT?0:1);
+        where->second.insert(decoded.runtimeStorage.begin(),decoded.runtimeStorage.end());
         for (const auto &transfer:decoded.transfers)
           if (transfer.kind=="call" && !transfer.local && !transfer.target.empty())
             where->second.insert(transfer.target);
