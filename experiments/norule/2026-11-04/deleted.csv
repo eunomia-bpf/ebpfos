@@ -1085,3 +1085,5 @@ runtime/tests/test_unused_arguments_kvm.py,refusal assertion,assert 'callx requi
 runtime/tests/test_unused_arguments_kvm.py,refusal assertion,assert 'callx requires a non-NULL trusted BTF function pointer' in read(f'before-{case}.verifier'),19446abc1a04d8bb242d969a0e4a694670e89c7b,compiled_argument_contract
 runtime/tests/inlineasm_codegen_check.c,normal native sequence,test required privileged-tier rejection,19446abc1a04d8bb242d969a0e4a694670e89c7b,native_tier_koperation
 runtime/tests/native_sequence_check.c,normal native sequence,test required privileged-tier rejection,19446abc1a04d8bb242d969a0e4a694670e89c7b,native_tier_koperation
+kernel/bpf/verifier.c,native_record_pointer_check,Native record pointer type/extent preflight,3837fba93fb087fb75d28ce899072238b8e71c33,
+kernel/bpf/verifier.c,check_native_prototype_call,Native argument-contract preflight error propagation,3837fba93fb087fb75d28ce899072238b8e71c33,compiled_argument_contract
