@@ -61,6 +61,16 @@ remain under `results/test-20261031T185015Z/`.
 
 A memory-heavy LLVM or guest process can destroy every lane’s session if the Workspace cgroup is configured to kill the entire group on OOM.
 
+The [retained-module control](../../experiments/aot/runtime-rungs/retained-components/analysis.md#transfer-a-complete-selected-module-without-cloning-2026-11-04)
+separates avoidable compiler allocation from signal diagnosis. A complete
+selected module can move into the existing component pipeline instead of
+keeping both source and cloned IR alive. Partial selections still need the
+existing clone. The finite control retains identical IR, source metadata and
+emitted BPF ELF, and focused host and matching Native1 KVM checks pass. This
+does not establish a whole-rung memory bound or explain a prior SIGKILL;
+do not merge distinct Source types or strip debug contracts to obtain a
+smaller diagnostic.
+
 ## What happened
 
 The starting lessons attributes whole-Workspace kills to cgroup v2 kubelet `memory.oom.group` and the fix to `singleProcessOOMKill`, spark-manage commit `398111ce`. This is preserved as an inherited operator/infrastructure report in [the review record](../history/2026-10-10-lessons-review.md); that external commit and deployment were not verified by this lane. Repository [implementation](../implementation.md) and [WK history](../history/2026-10-10-wk-whole-kernel-rounds.md) address duplicated runs and bounded readers separately.

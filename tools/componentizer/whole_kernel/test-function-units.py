@@ -72,6 +72,21 @@ def main():
         run('opt', '-passes=verify', closure['unit'], '-disable-output')
         run('clang', work / 'driver.c', closure['unit'], '-o', work / 'closure-oracle')
         run(work / 'closure-oracle')
+        # A whole-module input can still have definitions outside the selected
+        # component. Keep the original extraction behavior for that input.
+        (work/'subset.c').write_text('long chosen(long x){return x+1;} '
+                                   'long unrelated(long x){return x+9;}')
+        run('clang', '-O1', '-g', '-emit-llvm', '-c', work/'subset.c', '-o', work/'subset.bc')
+        (work/'subset.members').write_text('chosen\n')
+        run(args.linker.resolve(), '--input', work/'subset.bc', '--members', work/'subset.members',
+            '--entry', 'chosen', '--out', work/'selected.bc', '--graph', work/'selected.tsv')
+        selected = run('llvm-dis', work/'selected.bc', '-o', '-')
+        assert not any(line.startswith('define ') and '@unrelated(' in line
+                       for line in selected.splitlines())
+        (work/'subset-driver.c').write_text('extern long chosen(long); '
+                                          'int main(void){return chosen(17)!=18;}')
+        run('clang', work/'subset-driver.c', work/'selected.bc', '-o', work/'subset-execute')
+        run(work/'subset-execute')
         from tools.aot.test_source_imports import prepare_opaque_source_units
         opaque = work/'opaque';opaque.mkdir()
         _, manifest = prepare_opaque_source_units(opaque)

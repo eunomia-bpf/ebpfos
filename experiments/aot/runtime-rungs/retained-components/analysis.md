@@ -244,3 +244,59 @@ Setup: the unchanged matching Native1 UNITS products and existing finite compile
 Limits: these are finite host resource observations. Shared storage/cache conditions differ, so wall-time differences are not an isolated performance result. Neither a physical bitcode block summary nor global cgroup counters identify the killed process's exact OOM cause. The allocator sample does not establish a whole-rung memory bound.
 
 Conclusion: the allocator candidate has no useful demonstrated RSS effect and is removed. No declaration cleanup, metadata stripping, member exclusion, ODR type uniquing or compiler setting change is retained. All diagnostic processes ended and only their own rebuildable scratch was removed, as recorded in `cleanup.json`. The existing complete runtime check is queued under the repository's existing Makefile test lock with the unchanged native image, Source/catalog, compiler tools and same-run results; publication, parity and restoration remain pending.
+
+
+## Transfer a complete selected module without cloning, 2026-11-04
+
+Question: can the existing component linker reduce peak allocation while retaining every selected body, source type and debug scope?
+
+Setup: the unchanged matching Native1 UNITS products, the existing finite retained-unit closure control and the shared LLVM18 host build at O0. Both diagnostic tools consume the same unit manifest and member selection. The original command and resource observations are retained under `results/link-runtime-takeover-20261103/context-reader/`. The source selection and diagnostic compiler binaries are retained under the existing `/workspaces/nums-inputs/build/` root; rebuilding the intentionally retired unit products is now necessary before repeating that comparison.
+
+The existing linker now moves the source module into the remaining component pipeline when every source definition is selected. A partial selection keeps the existing `CloneModule` extraction. Neither path excludes another body, merges Source identities, strips debug contracts or changes a kernel call path. The existing unit case now also executes a partial-selection control and checks that its unrelated definition is absent; no test node is added.
+
+| Check | Result | Evidence under `context-reader/` |
+| --- | --- | --- |
+| Original linker on retained-unit control | Completes; peak child RSS485444KiB | `baseline-status.json`, `baseline-resource.json` |
+| Move the complete selected module | Completes; peak child RSS313748KiB | `move-status.json`, `move-resource.json` |
+| Serialize and reread the destination between joins, rejected alternative | RSS455052KiB but user CPU215.162922s versus baseline7.957573s; removed | `candidate-resource.json`, `context-roundtrip.patch` |
+| Original versus moved compiler product | Call graph identical; LLVM IR and printed metadata identical except the input-file comment; `llvm-diff` succeeds; emitted complete BPF ELF identical | `move-comparison.json`, `module-diff.log`, `emitted-comparison.json` |
+| Existing host component/unit case | Passes original controls and the partial-selection regression | `host-status.json`, `host.log` |
+| Existing matching Native1 private-callee KVM case | Real kernel export and native/JIT output equality pass | `kvm-status.json`, `kvm/` |
+| Host case on the actual KVM-produced tool | Passes again on that retained binary | `host-qualified-status.json`, `qualified-artifact.json` |
+
+The earlier diagnostic pair is retained separately from the later KVM tool: shared dependencies changed during the wait, so the actual KVM-produced linker is preserved and its host case is qualified explicitly. This is functional qualification, not a memory comparison between those different dependency snapshots. The raw artifact records name the actual binaries and production backend.
+
+Limits: RSS is one finite host observation, not a whole-rung bound or proof that the earlier SIGKILLs are resolved. Shared I/O/cache conditions make the recorded wall times unsuitable for an isolated speed claim. Bitcode encodings differ even though the IR, printed source metadata and emitted ELF agree. The complete Native1 runtime remains held until corrected rung3 and rung4 have terminal A receipts, or the coordinator supplies a second machine. Its compiler recipe has not silently switched to this candidate.
+
+Conclusion: the existing linker avoids a redundant module copy for complete selections, retains partial extraction, and passes focused host and real KVM checks. Complete runtime publication, parity and restoration still require their own complete run; MEASURE owns the numbers afterward.
+
+
+## Finite retained-body transaction and disk recovery, 2026-11-04
+
+Question: do actual retained compiled bodies load and publish in the matching native kernel independently of the interrupted complete composition?
+
+Setup: the retained Native1 `native.bzImage`, the inherited production image loader and backend, and complete finite components from the same Source/UNITS inputs. The plan combines the real bound `__x64_sys_accept` component with the retained private `__UNIQUE_ID_force_disable_hpet_msi_408` component. All of each selected component's members are retained; the private load does not invent a separate text binding. The existing `tools.eval image-workloads` command boots native and linked arms with KVM, four CPUs and2048MiB RAM. It uses the production cgroup kernel-rule transaction and compares BusyBox, virtio block, console and an actual accept syscall error path. Raw input/configuration, verifier logs, transaction receipts and comparisons are under `results/link-runtime-takeover-20261103/resident-control/`.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Retained compiled-body loads | Verified loads succeed in the matching booted kernel | `kvm/linked/tiers.json.gz`, `owner.stdout.gz` |
+| Native syscall entry publication | Production `kernel_rule` publication succeeds | same per-entry receipt |
+| Transaction teardown | Synchronous detach succeeds; bound entry receipt records restored | same receipt and `owner.rc.gz` |
+| Native versus linked workloads and captured console bytes | Match | `kvm/comparison.csv`, both raw arms |
+| Complete finite command | Exit0 | `kvm-status.json` |
+
+LINK initially applied TEST's Makefile lock too broadly to these finite lane checks. The unstarted, childless waiters were stopped and retired by exact PID/parent/command; their return-15 receipts are not compiler or KVM failures. The same existing commands then ran sequentially with the memory preflight, without disturbing rung4's active A preparation. `queue-retirement.json` and `kvm-previous-000/` preserve the original wait. The finite transaction and the component/JIT qualification both finished successfully before the operator's disk-recovery interrupt; neither needed requeuing.
+
+Limits: this is a finite runtime transaction, not complete Native1 acceptance or a coverage result. The restored field records successful synchronous detach, not an independent byte-for-byte text audit. A private load without a binding is reported as such. No AOT live-replacement result or full runtime number is inferred; LIVE and MEASURE retain their separate ownership.
+
+The operator then required freeing at least25GB for rung4, accepting a later rebuild. LINK removed only its inherited `/workspaces/nums-inputs/build/runtime-compiled`, `runtime-components` and `runtime-catalog` outputs. The finite private object was first copied into `runtime-component-control/retained/`, and its export manifest now points there. The finite manifest files and symlinks remain valid, independently of the removed complete-runtime directories.
+
+| Disk-recovery check | Result | Evidence under `disk-recovery-20261104/` |
+| --- | --- | --- |
+| Exact requested output trees removed | Complete; deletion exit0 | `cleanup.json` |
+| Available volume space across cleanup |13213290496 to49239986176 bytes; net gain36026695680 bytes | same receipt |
+| Finite inputs and rebuild recipe | Retained independently of deleted trees | `before.json`, `rebuild.md`, `rebuild-commands.json` |
+
+Rebuild instructions and original recipes are also retained durably in `/workspaces/nums-inputs/build/runtime-component-control/rebuild/`. After the complete-runtime hold lifts, rerun the recorded Source/UNITS and catalog source-link/discover stages through the existing modules, then the recorded `runtime.link.image_source` command. Rebuild disposable tools when needed. Historical passed stage receipts must not be treated as reusable outputs after this intentional deletion. The native kernel, frozen tools and finite bundle remain retained; no other lane's scratch was removed.
+
+Conclusion: the checked matching runtime transaction reaches verification, publication, workload equality and successful detach. The disk intervention recovered more than the requested space before further finite work. Complete runtime products must be rebuilt later; complete runtime acceptance and measurement remain pending.

@@ -863,7 +863,13 @@ int main(int argc, char **argv) {
   for (const auto &global : source->globals())
     if (global.getSection() == "license") definitions.insert(&global);
   ValueToValueMapTy mapping;
-  auto module = CloneModule(*source, mapping, [&](const GlobalValue *value) { return definitions.contains(value); });
+  // A complete selected module already owns its source types and scopes.
+  // Move it into the component instead of cloning another full metadata graph.
+  bool complete = llvm::all_of(source->global_values(), [&](const GlobalValue &value) {
+    return value.isDeclaration() || definitions.contains(&value);
+  });
+  auto module = complete ? std::move(source) :
+      CloneModule(*source, mapping, [&](const GlobalValue *value) { return definitions.contains(value); });
   if (!Component.empty() && !plan.annotate(*module, names)) return 1;
   for (StringRef name : {"llvm.used", "llvm.compiler.used"})
     if (auto *global = module->getGlobalVariable(name, true)) global->eraseFromParent();

@@ -108,5 +108,34 @@
   "retained_unit_memory_diagnostic": {
     "raw": "results/link-runtime-takeover-20261103/memory-reader",
     "scope": "Host compiler resource diagnostic only; allocator candidate removed after byte-identical output and negligible RSS change; no production compiler change, new test node, runtime or coverage claim. Rebuildable own scratch cleaned after jobs ended."
+  },
+  "complete_selected_module_move": {
+    "raw": "results/link-runtime-takeover-20261103/context-reader",
+    "diagnostic_inputs": "results/link-runtime-takeover-20261103/context-reader/retained-comparison-inputs.json",
+    "qualified_tool": {
+      "binary": "/workspaces/nums-inputs/build/runtime-tools/522c65250114b0218c43dd9ffb80fdb5505f03f4c7916d8d3a41dee8e32c7df7/component_link-link-c87d2db51d",
+      "sha256": "a6aafe30a1d6ed792d39b7421a8dd6d8e83a528150297f65585d2918d73a527a",
+      "kvm_receipt": "/workspaces/repository/results/link-runtime-takeover-20261103/context-reader/kvm-status.json",
+      "note": "KVM rebuilt from the same move-module source with current shared dependencies; earlier diagnostic binary remains separately retained"
+    },
+    "scope": "Finite RSS comparison plus focused host and KVM qualification; no whole-rung memory bound or complete runtime claim."
+  },
+  "finite_retained_transaction": {
+    "raw": "results/link-runtime-takeover-20261103/resident-control",
+    "config": "/workspaces/nums-inputs/build/runtime-component-control/run.json",
+    "kernel": "/workspaces/nums-inputs/build/runtime-native/native.bzImage",
+    "memory_mib": 2048,
+    "scope": "Verified retained-body loads, kernel-rule publication, synchronous detach receipt and native workload parity; no complete runtime acceptance."
+  },
+  "operator_disk_recovery": {
+    "raw": "results/link-runtime-takeover-20261103/disk-recovery-20261104",
+    "removed_outputs": [
+      "/workspaces/nums-inputs/build/runtime-compiled",
+      "/workspaces/nums-inputs/build/runtime-components",
+      "/workspaces/nums-inputs/build/runtime-catalog"
+    ],
+    "net_available_gain_bytes": 36026695680,
+    "rebuild": "/workspaces/nums-inputs/build/runtime-component-control/rebuild/",
+    "complete_runtime": "Held; deleted products require rebuilding after rung3/rung4 terminal A receipts or coordinator second-machine instruction."
   }
 }
