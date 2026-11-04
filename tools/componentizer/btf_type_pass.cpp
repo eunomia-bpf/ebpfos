@@ -1389,8 +1389,11 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
       } else if (isa<ICmpInst>(instruction) || isa<ReturnInst>(instruction)) {
         // Comparisons add no source object offsets.
       } else if (auto *call=dyn_cast<CallBase>(instruction)) {
-        if (!call->getCalledFunction() || call->getCalledOperand()==state.value)return false;
-        // The independently checked callee contract governs its accesses.
+        if (call->getCalledOperand()==state.value ||
+            (!call->getCalledFunction() && (call->isInlineAsm() ||
+             !any_of(call->args(),[&](const Use &use){return use.get()==state.value;}))))return false;
+        // Direct and indirect calls independently check the actual argument
+        // contract. Forwarding an object does not make it a callable pointer.
       } else if (isa<BitCastInst>(instruction) || isa<FreezeInst>(instruction)) {
         if (!enter(instruction,state.object,state.source,state.offset,state.layout))return false;
       } else if (auto *bits=dyn_cast<PtrToIntInst>(instruction)) {

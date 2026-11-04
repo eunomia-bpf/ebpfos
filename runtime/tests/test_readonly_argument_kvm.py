@@ -45,8 +45,11 @@ def test_readonly_argument(request,tmp_path):
         ('unused-layout','struct child { word extra,value; };','',False,True),
         ('matching-access','struct child { word value; };','',True,True),
         ('changed-access','struct child { word extra,value; };','',True,False),
-        ('changed-owner','struct child;','word prefix;',False,False)):
-        fixture.write_text('typedef unsigned long word; '+child+' struct middle { struct child *next; }; struct holder { '+prefix+' struct middle *middle; word spare; }; word profile(const struct holder *p) { return '+('p->middle->next ? p->middle->next->value : 0' if access else 'p->middle->next != 0')+'; }')
+        ('changed-owner','struct child;','word prefix;',False,False),
+        ('indirect','struct child;','',False,True),
+        ('call-target','struct child;','',False,False)):
+        expression=('consumer(p)' if label=='indirect' else '((word (*)(void))p)()' if label=='call-target' else 'p->middle->next ? p->middle->next->value : 0' if access else 'p->middle->next != 0')
+        fixture.write_text('typedef unsigned long word; '+child+' struct middle { struct child *next; }; struct holder { '+prefix+' struct middle *middle; word spare; }; extern word (*consumer)(const struct holder *); word profile(const struct holder *p) { return '+expression+'; }')
         original=tmp_path/(label+'.bc');typed=tmp_path/(label+'-typed.bc')
         run(['clang-18','-target','bpf','-O2','-g','-fstandalone-debug','-fno-delete-null-pointer-checks','-emit-llvm','-c',fixture,'-o',original])
         if label=='opaque':
