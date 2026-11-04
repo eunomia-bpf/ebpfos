@@ -3225,3 +3225,74 @@ remain correct with current shared cold resolution. Raw commands, compiled
 controls and central log/.rc0 are retained; the TEST job ended and its own
 node scratch was removed. Full A/B and the expanded entry_prepare binding
 failure remain open in functions.md.
+
+## Initializer/CU execution regression and optional feature-input qualification, November 4
+
+Question: does the current storage binder preserve its real execution control,
+and does the optional machine-feature fix establish a working runtime capsule?
+
+Setup: TEST runs the existing named-alias guest node through make kvm-test,
+using current shared VPOINTER4ce49eb871 binder/libbpf sources, the matching
+retained kernel/backend and the established encoder. The test includes its
+host initializer/CU identity/refusal controls and real verified BPF versus
+native-oracle execution through independent map storage. Exact observed
+shared-input diff is saved with the run. Reuse LINKf2a53c44f2's completed Source
+emission and actual matching Native1 KVM receipts; no complete Source/link
+job or peer guest is restarted.
+
+| Check | Actual result | Evidence |
+|---|---|---|
+| Current initializer/CU binder regression | Pass;86.200773s outer,85.89s pytest | results/test-20261104T145856Z/receipt-summary.json |
+| Optional feature input / selected Source emission | Host/current selected emission pass; original missing-file LLVM abort retained despite outer CLI0 | link-runtime-finite-state-20261104/feature-input-failure.json and compile logs |
+| Build-only trusted Source compatibility | Real Native1 KVM pass;15.432818s | Same owner build-only-kvm-status.json |
+| Descriptor finite capsule | Fails before verification: object extern section for filp_flush missing(-2) | Same owner kvm-missing-private-callee/linked/ |
+| State writer finite capsule | Verifier refuses non-writable destination; trusted load/JIT succeeds; publication fails-95 | Same owner leaf-kvm/linked/ |
+
+The feature fix clears inherited foreign feature paths and supplies the
+matching optional sidecar only when present in the fresh-image environment.
+It invents no CPU features and does not replace required matching capture
+when real alternatives need it. The earlier rung4 feature-capture repair
+therefore remains valid. Source emission completion here is not a passing
+runtime transaction or full-rung KVM result.
+
+Descriptor handoff to LINK/COMPILER: the finite capsule omitted the actual
+Source provider filp_flush. Native1 has the native text and BTF; libbpf's
+program-object extern-section failure is not proof of a missing native kernel
+symbol. Compose the real Source closure through existing components rather
+than create a new native boundary or skip the caller. The discarded native-
+symbol adapter did not establish that closure and is not retained as a fix.
+
+State-writer handoff to LINK: set_dumpable's original source reaches the
+verifier, which reports pointer store: destination is not writable. This
+hand-constructed catalog supplies no independent writer-authority proof;
+refusal is not a verifier regression or reason to grant permissions. Normal
+trusted retry loads/JITs, then publication returns-95. Linked workload equality
+and restoration are unexecuted. A speculative context change was removed.
+Its current-header call against the old Native1 wire returnsEFAULT; a retained
+private diagnostic snapshot of Native1's wire returns the original-95, and a
+direct-entry diagnostic returns-2. Native1 disassembly and the publisher's
+patch-location requirement support the remaining location blocker; they do
+not revive the discarded context hypothesis. No new breaking commit is
+isolated by these new finite inputs and older-kernel diagnostics.
+
+Exact existing rerun argv/configs are in
+results/test-20261104T145856Z/receipt-summary.json. They use the retained
+runtime-finite-state/run.json and leaf-run.json through tools.eval
+image-workloads, with new result directories. Raw transactions, source/ABI
+inputs and wire snapshots remain owned by LINK. The previous retained
+accept-entry transaction stays passed in its own scope. Complete runtime
+products remain intentionally retired and require rebuilding after the hold.
+
+Limits: initializer/anonymous allocation identity is host binding proof. KVM
+executes the named-array control using independent map storage, not in-place
+native/Linux anonymous objects. No whole-class admission, Native promotion,
+full runtime or AOT replacement result follows. No measurement counts are
+reported. Current retained Source profiles and this shared-source check are
+not an isolated header-only performance comparison.
+
+Conclusion: the storage regression and optional-input setup fix qualify their
+declared controls. The new descriptor/state capsules still fail and retain
+exact handoffs; no source, authority, ABI or patchability exception is added.
+functions.md preserves those failures, earlier passes and full A3/A4 holds.
+The TEST job is terminal; compiled controls are retained and own node scratch
+removed without changing peer inputs.

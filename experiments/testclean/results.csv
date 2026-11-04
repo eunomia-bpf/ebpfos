@@ -320,3 +320,7 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T142727Z,forced-legacy-weak-native49-owner-kvm,pass,26.962853983975947,results/test-20261104T142727Z/receipt-summary.json,LIVEc0c8d20aaf/namespace-reader
 20261104T142727Z,forced-legacy-weak-native2-owner-kvm,pass,27.04809142742306,results/test-20261104T142727Z/receipt-summary.json,LIVEc0c8d20aaf/namespace-reader
 20261104T144321Z,guarded-callback-join-current-libbpf-kvm,pass,52.391204374842346,results/test-20261104T144321Z/receipt-summary.json,VABIe935813cc4/LIVE7ff/current-shared-exporter/load-only-joined-data
+20261104T145856Z,initializer-native-cu-current-binder-kvm,pass,86.20077267102897,results/test-20261104T145856Z/receipt-summary.json,VPOINTER4ce49eb871/current-shared/map-storage-only
+20261104T145856Z,optional-feature-trusted-source-owner-kvm,pass,15.432817732915282,results/test-20261104T145856Z/receipt-summary.json,LINKf2a53c44f2/build-only-no-publication
+20261104T145856Z,descriptor-source-provider-owner-kvm,fail,,results/test-20261104T145856Z/receipt-summary.json,LINK-COMPILER/filp_flush-provider-omitted
+20261104T145856Z,state-writer-publication-owner-kvm,fail,18.914046678692102,results/test-20261104T145856Z/receipt-summary.json,LINK/set_dumpable-publication-95/authority-refusal-retained
