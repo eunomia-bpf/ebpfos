@@ -232,6 +232,10 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
     inputs, raw = tmp_path/'inputs', tmp_path/'raw'
     calls = {}
     resuming = False
+    executions = {}
+    executing_stage = None
+    pool_failure = True
+    actual_step = measure.run_step
     llvm_libdir = subprocess.check_output(['llvm-config-18', '--libdir'], text=True)
 
     def output(argv, **options):
@@ -254,9 +258,18 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
         assert all(isinstance(argument, str) for argument in argv)
         calls[stage] = argv
         assert bool(options.get('resume')) == resuming
+        if stage in ('compile', 'prepare', 'pools', 'A'):
+            nonlocal executing_stage
+            executing_stage = stage
+            try:
+                return actual_step(folder, stage, argv, resume=resuming, heavy=False)
+            finally:
+                executing_stage = None
         if stage == 'native':
             modules = [str(inputs/name) for name in ('linked-ir.bc', 'startup-a.bc', 'startup-b.bc')]
             (inputs/'source-modules.json').write_text(json.dumps(modules))
+            for module in modules:
+                Path(module).write_bytes(b'original configured Native module')
         if stage.startswith('inventory-'):
             assert Path(argv[0]).name == 'split'
             assert argv[-2:] == ['--selection-file', '/dev/null']
@@ -270,8 +283,39 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
                 dict(symbol='public'), dict(symbol='private_abi', private_to_holders=True),
                 dict(symbol='noinstr', entry_kind='noinstr') ])))
 
+    def execute(argv, **options):
+        unit = inputs/'compiled/7'
+        prepared = inputs/'prepared/7'
+        if executing_stage:
+            executions[executing_stage] = executions.get(executing_stage, 0)+1
+        if executing_stage == 'compile':
+            unit.mkdir(parents=True)
+            for name in ('source.bc', 'lowered.bc', 'program.o'):
+                (unit/name).write_bytes(name.encode())
+        elif executing_stage == 'prepare':
+            assert (unit/'source.bc').exists() and (unit/'lowered.bc').exists()
+            assert not (unit/'program.o').exists()
+            prepared.mkdir(parents=True)
+            (prepared/'source.bc').hardlink_to(unit/'lowered.bc')
+            (prepared/'load.bc').write_bytes(b'packaged original bindings')
+            (prepared/'program.o').write_bytes(b'unbound BPF')
+        elif executing_stage == 'pools':
+            assert (prepared/'load.bc').read_bytes() == b'packaged original bindings'
+            if pool_failure:
+                return subprocess.CompletedProcess(argv, 1)
+            (prepared/'program.o').write_bytes(b'bound BPF')
+        elif executing_stage == 'A':
+            assert not (prepared/'load.bc').exists()
+            assert not (unit/'source.bc').exists()
+            assert (unit/'lowered.bc').read_bytes() == b'lowered.bc'
+            assert (prepared/'program.o').read_bytes() == b'bound BPF'
+            assert (inputs/'linked-ir.bc').read_bytes() == b'original configured Native module'
+        elif argv[0] == 'clang-18' and '-o' in argv:
+            Path(argv[argv.index('-o')+1]).touch()
+        return subprocess.CompletedProcess(argv, 0)
+
     monkeypatch.setattr(subprocess, 'check_output', output)
-    monkeypatch.setattr(subprocess, 'run', lambda *args, **kwargs: None)
+    monkeypatch.setattr(subprocess, 'run', execute)
     monkeypatch.setattr(rung, 'configure', configure)
     def build_aot_tool(source, binary, **options):
         binary.touch()
@@ -281,7 +325,21 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
     monkeypatch.setattr(build, 'compile_pass', build_aot_tool)
     monkeypatch.setattr(compiler, 'build_all', build_tools)
     monkeypatch.setattr(measure, 'run_step', step)
-    recipe = rung.rebuild('01-minimal', inputs, raw, source=tmp_path/'kernel')
+    with pytest.raises(RuntimeError, match='pools exited 1'):
+        rung.rebuild('01-minimal', inputs, raw, source=tmp_path/'kernel')
+    assert (inputs/'compiled/7/source.bc').exists()
+    assert (inputs/'prepared/7/load.bc').exists()
+    assert not (inputs/'compiled/7/program.o').exists()
+    assert executions == dict(compile=1, prepare=1, pools=1)
+    # Actual stage receipts retry only failed pools, retaining its IR until it
+    # succeeds; a completed resume then needs no retired intermediate.
+    pool_failure = False
+    resuming = True
+    recipe = rung.rebuild('01-minimal', inputs, raw, source=tmp_path/'kernel', resume=True)
+    assert executions == dict(compile=1, prepare=1, pools=2, A=1)
+    retired = json.loads((raw/'retired-compiler-originals.json').read_text())
+    assert set(retired) == {str(inputs/'compiled/7/program.o'),
+                            str(inputs/'compiled/7/source.bc'), str(inputs/'prepared/7/load.bc')}
     assert calls['features'][3:] == ['capture-features', str(inputs/'native.bzImage'),
                                     str(inputs/'native.vmlinux'), str(inputs)]
     compile_argv = calls['compile']
@@ -312,6 +370,8 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
     resuming = True
     resumed = rung.rebuild('01-minimal', inputs, raw, source=tmp_path/'kernel', resume=True)
     assert resumed['link']['manifest'] == recipe['link']['manifest']
+    assert executions == dict(compile=1, prepare=1, pools=2, A=1)
+    assert json.loads((raw/'retired-compiler-originals.json').read_text()) == retired
 
     # A later rung reuses the lane's existing Kbuild tree; the additional
     # mechanism fragment follows that rung's ordinary configuration.

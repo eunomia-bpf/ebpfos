@@ -133,6 +133,12 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None, fragm
          '--compiler', tools, '--native', inputs/'native.vmlinux', '--output', inputs/'compiled',
          '--cache', inputs/'cache', '--jobs', jobs,
          *[arg for module in modules for arg in ('--source', module)]])), resume=resume)
+    # Census consumes retained LLVM, not the Source backend's BPF objects.
+    retirement = raw/'retired-compiler-originals.json'
+    retired = json.loads(retirement.read_text()) if retirement.exists() else []
+    retired.extend(retire_build_outputs(dict(build_outputs=[
+        str(path) for path in (inputs/'compiled').glob('*/program.o')]), inputs/'receipts'))
+    retirement.write_text(json.dumps(sorted(set(retired)))+'\n')
     run_step(raw, 'native-symbols', [str(tools/'native-functions'),
              str(inputs/'native.vmlinux')], resume=resume, heavy=False)
     # Source BTF does not describe compiler-private calling conventions.
@@ -159,12 +165,14 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None, fragm
     step('pools', 'tools.aot.prepare_image_inputs', '--inputs', inputs/'prepared',
          '--names-tool', tools/'constant-names', '--bindings', raw/'bindings.log',
          '--codegen', tools/'bpf-codegen', '--jobs', jobs)
-    # Packaging and binding have consumed these originals. Retain lowered
-    # units, final BPF products and compiler receipts, without a duplicate corpus.
-    originals = [str(path) for name_ in ('source.bc', 'program.o')
-                 for path in (inputs/'compiled').glob('*/'+name_)]
-    retired = retire_build_outputs(dict(build_outputs=originals), inputs/'receipts')
-    (raw/'retired-compiler-originals.json').write_text(json.dumps(retired)+'\n')
+    # A failed pool stage keeps every IR input for retry. After its successful
+    # receipt, this cohort resumes at export; those later stages read BPF,
+    # pools and metadata. Original Native/optimizer inputs and lowered facts stay.
+    originals = [str(path) for parent, name_ in ((inputs/'compiled', 'source.bc'),
+                                                (inputs/'prepared', 'load.bc'))
+                 for path in parent.glob('*/'+name_)]
+    retired.extend(retire_build_outputs(dict(build_outputs=originals), inputs/'receipts'))
+    retirement.write_text(json.dumps(sorted(set(retired)))+'\n')
     exported = inputs/'export'
     step('A', 'tools.aot.census_export', '--files', inputs/'prepared/export/files.json',
          '--constant-pools', inputs/'prepared/pools.json', '--driver', inputs/'exporter/image_export',
