@@ -56,3 +56,22 @@ image are absent at preparation, so no A5/B5 verdict is claimed.
 full-source/shared-inputs.json records the actual dependency and recipe
 validation. Prior native-only controls remain historical evidence.
 No owned output is retired; reclaimed bytes0.
+Continuation observed 2026-11-04: the retained rung3 Native36/AOT50 full
+A/B receipts remain passing, and c940c6ae55 records the separate focused
+verification repair. IMAGE owns rung4 and its corrected Native37 producer,
+which also supplies rung5. A single dependency check ran from00:57:45
+to01:27:45 UTC (1800 seconds); the observer reconnected using its original
+deadline. The original Source command completed0, and corrected native-BTF
+encoding completed0. Neither is a full compiled-body KVM A verdict.
+The corrected full manifest, shared A receipt and AOT image were still
+absent at the deadline. Available memory was below12GiB during the next
+heavy-phase checks. No new A5/B5 acceptance is claimed, and the prepared
+canonical B command remains ready for the shared image.
+
+The earlier native-control output is preserved in results/rung5-bpf.tar.gz.
+Reading its comparison CSVs confirms the recorded matching cumulative
+workloads including BPF; this is historical evidence, not a new guest run.
+Raw full-source/native-reference-archive.json records that archive read.
+Raw full-source/shared-producer-wait-20261104T0050.json retains the timed
+dependency check, Source/BTF receipts and resource observations. No new
+Source, kernel build or scratch was started; reclaimed bytes this turn0.

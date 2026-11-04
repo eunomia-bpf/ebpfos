@@ -6,3 +6,5 @@ fixed cleanup versus old noisy reference,failed: old reference stderr differs; n
 repeated complete native workload controls,pass: both streams match; BPF semantics checked,results/rung5-bpf/native-paired-kvm
 network cleanup on network captures,pass: both streams match,results/rung5-bpf/network-cleanup-paired-kvm
 RUNG2 same-configuration A/B continuation,prepared: canonical B command; shared IMAGE A/manifest/AOT image pending; no duplicate Source build,results/rung5-bpf/full-source/shared-inputs.json
+Native reference archive,historical native comparisons matched including BPF; no fresh KVM claim,results/rung5-bpf/full-source/native-reference-archive.json
+Shared corrected-cohort blocking check,pending after1800s: original Source0 and native BTF0; full shared A/manifest/AOT image absent; no A5/B5 claim,results/rung5-bpf/full-source/shared-producer-wait-20261104T0050.json
