@@ -1378,3 +1378,6 @@ kernel/ebpfos/kernel_rule.c,bpf_kernel_rule_link_create,typed fd lookup rejects 
 tools/componentizer/component_link/image_link.cpp,ImageLink::symbols,"CPU source symbol original name, type and unique BTF ID equality",d6f208ef146d87130ad92219d8eee94593bbe096,
 tools/componentizer/component_link/image_link.cpp,ImageLink::symbols,CPU area original metadata coordinates must equal source extent,d6f208ef146d87130ad92219d8eee94593bbe096,
 tools/componentizer/component_link/image_link.cpp,ImageLink::symbols,CPU pointer producer BTF declaration must be unique,d6f208ef146d87130ad92219d8eee94593bbe096,
+tools/componentizer/plan/ops_bindings.cpp,main,variadic operations binding refusal,2a697721178c6de580afdc7f63a742513ec56009,
+tools/componentizer/plan/ops_constructor.cpp,main,projection module must contain only the selected definition,2a697721178c6de580afdc7f63a742513ec56009,
+tools/componentizer/plan/ops_constructor.cpp,main,source module must contain only one extracted definition,2a697721178c6de580afdc7f63a742513ec56009,
