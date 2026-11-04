@@ -7,7 +7,19 @@
 const unsigned char short_bytes[4] = {7,2,3,4};
 const unsigned char long_bytes[8] = {7,2,3,4,5,6,7,8};
 volatile unsigned choice;
-#if CASE >= 13
+#if CASE == 26 || CASE == 27
+struct boolean_record { unsigned prefix; _Bool flag; };
+__attribute__((noinline)) _Bool boolean_result(const struct boolean_record *p
+ __attribute__((btf_decl_tag("arg:nonnull"),btf_decl_tag("arg:readonly"))))
+{
+ return p->flag;
+}
+SEC("syscall") int control(void *ctx)
+{
+ struct boolean_record object={.prefix=7,.flag=CASE-26};
+ return boolean_result(&object);
+}
+#elif CASE >= 13
 #define BORROWED __attribute__((btf_decl_tag("arg:nonnull"),btf_decl_tag("arg:readonly")))
 #if CASE == 14 || CASE == 15 || CASE == 16 || CASE == 17 || CASE == 21 || CASE == 22
 #define ARG_RESULT __attribute__((btf_decl_tag("ret:arg:0:1")))

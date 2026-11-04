@@ -1,0 +1,11 @@
+metric,before,after,note
+attempted,66,66,all original return_abi roots
+verified,6,8,two newly verified; no losses
+trusted,58,56,verifier refusal stays trusted
+native,0,0,no Native promotion
+pipeline_failure,2,2,unchanged source extern then trusted ENOENT
+boolean_result,2,0,target logical result barrier
+all_return_exits,42,40,forty other pointer/result exits remain
+native_entry_abi,6,6,unchanged
+source_extern,10,10,unchanged
+focused_values_executed,2,2,functional regression controls; not new admission credit

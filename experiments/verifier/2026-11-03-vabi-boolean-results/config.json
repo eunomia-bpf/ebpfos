@@ -1,0 +1,155 @@
+{
+  "cohort": "all 66 original passing Native49/AOT51 return_abi roots",
+  "main_base": "01ca3d76ee3fdafddcfaf6eb819e6150aa539517",
+  "selection": "/workspaces/vabi-inputs/return-boolean-2026-11-03/selection.json",
+  "source_lowered": "/workspaces/vabi-inputs/return-boolean-2026-11-03/compiled",
+  "native_types": "/workspaces/vabi-inputs/daily-2026-11-03/recorded-source.vmlinux",
+  "baseline_codegen": "/workspaces/vabi-inputs/return-boolean-2026-11-03/baseline-codegen",
+  "candidate_codegen": "/workspaces/vabi-inputs/return-boolean-2026-11-03/candidate-final-codegen",
+  "baseline_prepared": "/workspaces/vabi-inputs/return-boolean-2026-11-03/baseline/prepared",
+  "candidate_prepared": "/workspaces/vabi-inputs/return-boolean-2026-11-03/candidate-final/prepared",
+  "census": "/workspaces/vabi-inputs/return-boolean-2026-11-03/census-unit",
+  "front_command": "/workspaces/vabi-inputs/return-boolean-2026-11-03/frontend-command.json",
+  "link_command": "/workspaces/vabi-inputs/return-boolean-2026-11-03/link-command.json",
+  "prepare_recipe": "/workspaces/vabi-inputs/return-boolean-2026-11-03/prepare.py",
+  "replay_recipe": "/workspaces/vabi-inputs/return-boolean-2026-11-03/replay-final.py",
+  "llvm": "18.1.3, existing modified BPF target archive /workspaces/asm-inputs/build",
+  "common_kernel": "/workspaces/vabi-inputs/return-subobject-2026-11-03/after.bzImage",
+  "common_kernel_config": "/workspaces/vabi-inputs/return-subobject-2026-11-03/kernel.config",
+  "common_kernel_recipe": "the retained subobject image, built from 24aa2544af plus b9f8b0f37 source delta and preserved peer drafts; see preceding report",
+  "raw": "results/vabi-return-boolean-2026-11-03/class",
+  "focused": "results/vabi-return-boolean-2026-11-03/focused-values/boolean-results",
+  "host_log": "results/vabi-return-boolean-2026-11-03/unit-values.log",
+  "focused_log": "results/vabi-return-boolean-2026-11-03/focused-values.log",
+  "preexisting_shared_drafts": [
+    "tools/componentizer/whole_kernel/native_scalar_results.h musttail changes",
+    "tools/componentizer/whole_kernel/test_native_scalar_results.cpp musttail controls",
+    "kernel/bpf/verifier.c",
+    "kernel/ebpfos/function_entry_slots.h"
+  ],
+  "owned_header_patch": "/workspaces/vabi-inputs/return-boolean-2026-11-03/owned-header.patch",
+  "results": {
+    "before": {
+      "tiers": {
+        "trusted": 58,
+        "verified": 6,
+        "pipeline_bug": 2
+      },
+      "classes": {
+        "return_abi": 42,
+        "verified": 6,
+        "pipeline_bug": 2,
+        "unresolved_symbol": 10,
+        "no_diagnostic": 6
+      }
+    },
+    "after": {
+      "tiers": {
+        "trusted": 56,
+        "verified": 8,
+        "pipeline_bug": 2
+      },
+      "classes": {
+        "return_abi": 40,
+        "verified": 8,
+        "pipeline_bug": 2,
+        "unresolved_symbol": 10,
+        "no_diagnostic": 6
+      }
+    },
+    "selection_size": 66,
+    "paired_normal_tier_verdicts": 64,
+    "new_verified_roots": [
+      "btf_is_kernel",
+      "ring_buffer_time_stamp_abs"
+    ],
+    "lost_verified_roots": [],
+    "new_verified_count": 2,
+    "transitions": [
+      {
+        "before": "return_abi",
+        "after": "return_abi",
+        "count": 40
+      },
+      {
+        "before": "unresolved_symbol",
+        "after": "unresolved_symbol",
+        "count": 10
+      },
+      {
+        "before": "verified",
+        "after": "verified",
+        "count": 6
+      },
+      {
+        "before": "no_diagnostic",
+        "after": "no_diagnostic",
+        "count": 6
+      },
+      {
+        "before": "return_abi",
+        "after": "verified",
+        "count": 2
+      },
+      {
+        "before": "pipeline_bug",
+        "after": "pipeline_bug",
+        "count": 2
+      }
+    ],
+    "target_boolean_before": 2,
+    "target_boolean_after": 0,
+    "classified_outcomes": {
+      "before": {
+        "return_abi": 42,
+        "verified": 6,
+        "pipeline_bug": 2,
+        "unresolved_symbol": 10,
+        "native_entry_abi": 6
+      },
+      "after": {
+        "return_abi": 40,
+        "verified": 8,
+        "pipeline_bug": 2,
+        "unresolved_symbol": 10,
+        "native_entry_abi": 6
+      }
+    }
+  },
+  "executable_delta": {
+    "compared": 66,
+    "changed": [
+      "get_cache_aps_delayed_init",
+      "ring_buffer_time_stamp_abs",
+      "btf_is_kernel",
+      "pci_msi_enabled"
+    ],
+    "unchanged": 62
+  },
+  "validation": {
+    "host_items": 1,
+    "host_seconds": 8.95,
+    "focused_seconds": 12.79,
+    "focused_loads": 4,
+    "focused_executions": 4,
+    "focused_new_admissions": 0,
+    "class_load_attempts": 132,
+    "paired_normal_verdicts": 64,
+    "pipeline_pairs": 2
+  },
+  "cleanup": {
+    "paths": [
+      "/var/tmp/vabi-boolean",
+      "/workspaces/vabi-inputs/return-boolean-2026-11-03/candidate",
+      "/workspaces/vabi-inputs/return-boolean-2026-11-03/candidate-codegen",
+      "/workspaces/vabi-inputs/return-boolean-2026-11-03/replay.py",
+      "/workspaces/vabi-inputs/return-boolean-2026-11-03/candidate.done"
+    ],
+    "reclaimed_allocated_bytes": 227737600,
+    "total_this_turn_reclaimed_bytes": 227737600,
+    "process_references": [],
+    "prepared_scratch_dependencies": [],
+    "time_utc": "2026-11-04T01:26:21Z"
+  },
+  "publication_main_parent": "5502c5deffc5dd94846415ce415f3760b030e9c2"
+}

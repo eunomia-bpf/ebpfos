@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "readonly_results.h"
+#include "native_scalar_results.h"
+#include "llvm/IR/Verifier.h"
 #include <bpf/btf.h>
 #include "../../../kernel/kernel/ebpfos/function_layout.h"
 #include "llvm/IRReader/IRReader.h"
@@ -75,6 +77,41 @@ int main(int argc,char **argv) {
   int incomplete=btf__add_fwd(types,"incomplete",BTF_FWD_STRUCT);
   assert(!accepts(incomplete,word,0));
   btf__free(types);
+ }
+ // Materialize logical Boolean results, without deriving byte ranges
+ // from a native field's source-only range metadata.
+ for(unsigned bits:{1u,8u,16u,32u,64u})for(unsigned mode=0;mode<4;++mode) {
+  LLVMContext context;Module check("boolean-result",context);
+  check.setTargetTriple(mode==3 ? "x86_64":"bpfel");
+  auto *type=IntegerType::get(context,bits);
+  auto *signature=FunctionType::get(type,{PointerType::getUnqual(context)},false);
+  auto *function=Function::Create(signature,GlobalValue::ExternalLinkage,"result",check);
+  if(bits==1 && mode==0)function->addRetAttr(Attribute::ZExt);
+  IRBuilder<> builder(BasicBlock::Create(context,"entry",function));
+  Value *value;LoadInst *load=nullptr;CallInst *tail=nullptr;
+  if(mode==1)value=ConstantInt::get(type,1);
+  else if(mode==2) {
+   auto *callee=Function::Create(signature,GlobalValue::ExternalLinkage,"tail",check);
+   tail=builder.CreateCall(callee,{function->getArg(0)});
+   tail->setTailCallKind(CallInst::TCK_MustTail);value=tail;
+  } else {
+   load=builder.CreateLoad(bits==1 ? builder.getInt8Ty():type,function->getArg(0));
+   value=bits==1 ? builder.CreateICmpNE(load,builder.getInt8(0)):load;
+   if(bits==1)load->setMetadata(LLVMContext::MD_range,MDNode::get(context,{
+       ConstantAsMetadata::get(builder.getInt8(0)),ConstantAsMetadata::get(builder.getInt8(2))}));
+  }
+  auto *ret=builder.CreateRet(value);
+  bool expected=bits==1 && mode==0;
+  assert(ebpfos::materializeBooleanResults(check)==unsigned(expected));
+  assert(!verifyModule(check,&errs()));
+  assert(!ebpfos::materializeBooleanResults(check));
+  if(expected) {
+   auto *normalized=cast<CallInst>(ret->getReturnValue());
+   assert(normalized->getArgOperand(0)==value && normalized->getType()==type);
+   assert(cast<InlineAsm>(normalized->getCalledOperand())->getAsmString()=="$0 &= 1");
+   assert(load->getMetadata(LLVMContext::MD_range));
+  } else assert(ret->getReturnValue()==value);
+  if(tail)assert(tail->isMustTailCall());
  }
  assert(argc==2);LLVMContext context;SMDiagnostic diagnostic;
  auto module=parseIRFile(argv[1],diagnostic,context);assert(module);

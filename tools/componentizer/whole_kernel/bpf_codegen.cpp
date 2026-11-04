@@ -151,6 +151,7 @@ int main(int argc,char **argv) {
  ebpfos::describeArgumentResults(*module);
  ebpfos::describeReadonlyRecordResults(*module);
  ebpfos::describeKernelGlobalWrites(*module);
+ ebpfos::materializeBooleanResults(*module);
  std::error_code ec;raw_fd_ostream output(outputPath,ec,sys::fs::OF_None);
  if(ec){errs()<<ec.message()<<'\n';return OutputFailure;}
  legacy::PassManager passes;passes.add(createTargetTransformInfoWrapperPass(machine->getTargetIRAnalysis()));

@@ -70,6 +70,10 @@ wrong origins and offsets, escaped stack storage, read-only writes and invalid
 bounds. It uses the same prepared Native ABI backend as the argument checks
 (`EBPFOS_UNUSED_ARGUMENT_CODEGEN`).
 
+The Boolean result check in test_readonly_result_kvm.py::test_boolean_results
+uses the same backend input. It preserves the verifier's zero-or-one requirement
+and executes both valid Boolean values.
+
 ## Function checks
 
 Current operator priority is compiled-body loading and AOT boot matching, rung 1

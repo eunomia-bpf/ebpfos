@@ -121,3 +121,43 @@ def test_argument_results(request,tmp_path):
             assert [row['return_value']for row in positives]==list(map(str,positive.values())),positives
             for i in (1,6):
                 assert 'result must retain its declared input pointer and offset'in read(f'control-{i}.verifier')
+
+
+@pytest.mark.guest
+def test_boolean_results(request,tmp_path):
+    # Materialize the logical bit without granting a BTF byte-value range.
+    output=request.config.getoption('--guest-results')/'boolean-results'
+    output.mkdir(parents=True,exist_ok=True);library=libbpf();commands=[]
+    includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
+              '-I/usr/include/x86_64-linux-gnu']
+    def run(argv):
+        argv=list(map(str,argv));r=subprocess.run(argv,capture_output=True,text=True)
+        commands.append(dict(argv=argv,rc=r.returncode,stdout=r.stdout,stderr=r.stderr))
+        (output/'build.json').write_text(json.dumps(commands,indent=2));r.check_returncode()
+    candidate=os.environ.get('EBPFOS_UNUSED_ARGUMENT_CODEGEN')
+    if not candidate:pytest.skip('set EBPFOS_UNUSED_ARGUMENT_CODEGEN to the production native-ABI backend')
+    baseline=os.environ.get('EBPFOS_RESULT_BASELINE_CODEGEN')
+    arms=([('baseline',baseline,True)]if baseline else[])+[('candidate',candidate,True)]
+    loader=tmp_path/'loader'
+    run(['cc','-O2','-static',*includes,ROOT/'runtime/measure/owned_scalar_load.c',
+         library,'-lelf','-lz','-lzstd','-o',loader])
+    files={'loader':loader}
+    for case in (26,27):
+        source=tmp_path/f'boolean-{case}.bc';bc=tmp_path/f'prepared-{case}.bc'
+        run(['clang-18','-target','bpf','-O2','-Xclang','-disable-llvm-passes','-g',
+             f'-DCASE={case}',*includes,'-emit-llvm','-c',
+             ROOT/'runtime/measure/readonly_result.bpf.c','-o',source])
+        run(['opt-18','-passes=function(mem2reg,instcombine,simplifycfg)',source,'-o',bc])
+        for label,generator,_ in arms:
+            obj=tmp_path/f'{label}-{case}.o';run([generator,bc,'-o',obj]);files[obj.name]=obj
+    for label,_,accepted in arms:
+        launch='/loader '+('--execute 'if accepted else'')+' '.join(f'/{label}-{case}.o'for case in (26,27))+' > /output/results.csv 2> /output/loader.log\n'
+        guest(tmp_path/label,output,request.config.getoption('--kernel-image').resolve(),
+              files,launch,label,memory_mib=2048,timeout_seconds=240,retire_staging=True)
+        def read(name):
+            return gzip.decompress((output/label/(name+'.gz')).read_bytes()).decode()
+        rows=list(csv.DictReader(io.StringIO(read('results.csv'))))
+        assert len(rows)==2 and all((row['loaded']=='1')==accepted for row in rows),rows
+        if accepted:
+            assert [row['return_value']for row in rows]==['0','1'],rows
+            assert all(row['run_error']=='0'for row in rows),rows

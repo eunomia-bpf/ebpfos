@@ -74,4 +74,38 @@ inline unsigned normalizeNarrowScalarResults(llvm::Module &module) {
  }
  return changed;
 }
+// An i1 return is a logical bit, even when SelectionDAG uses an i8 load
+// whose source range metadata removes the comparison. Materialize that bit
+// in the physical result register; BTF alone supplies no byte-value proof.
+// This is result emission, not a runtime test or a new caller precondition.
+inline unsigned materializeBooleanResults(llvm::Module &module) {
+ using namespace llvm;
+ if(!Triple(module.getTargetTriple()).isBPF())return 0;
+ SmallVector<ReturnInst *,16> returns;
+ for(Function &function:module)for(Instruction &instruction:instructions(function)) {
+  auto *ret=dyn_cast<ReturnInst>(&instruction);
+  auto *value=ret ? ret->getReturnValue():nullptr;
+  if(!value || !value->getType()->isIntegerTy(1) || isa<ConstantInt>(value))continue;
+  if(auto *call=dyn_cast<CallInst>(value)) {
+   // A musttail return must remain adjacent to its call. Preserve the
+   // original ABI and let LLVM decide whether it can emit that tail.
+   if(call->isMustTailCall())continue;
+   auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand());
+   if(assembly && assembly->getAsmString()=="$0 &= 1" &&
+       assembly->getConstraintString()=="=r,0" && call->arg_size()==1)continue;
+  }
+  returns.push_back(ret);
+ }
+ for(ReturnInst *ret:returns) {
+  Value *value=ret->getReturnValue();
+  if(auto *call=dyn_cast<CallInst>(value))call->setTailCallKind(CallInst::TCK_None);
+  IRBuilder<> builder(ret);builder.SetCurrentDebugLocation(ret->getDebugLoc());
+  auto *signature=FunctionType::get(value->getType(),{value->getType()},false);
+  auto *assembly=InlineAsm::get(signature,"$0 &= 1","=r,0",false);
+  auto *result=builder.CreateCall(assembly,{value},"return.logical.bit");
+  result->addFnAttr(Attribute::get(module.getContext(),"bpf.asm"));
+  ret->setOperand(0,result);
+ }
+ return returns.size();
+}
 } // namespace ebpfos
