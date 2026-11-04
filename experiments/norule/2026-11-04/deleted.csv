@@ -502,3 +502,4 @@ kernel/ebpfos/function_entry_calls.h,entry_module_calls,if (!count),02f214862bb7
 kernel/ebpfos/function_entry_calls.h,entry_module_calls,if (set->slot_count == start),02f214862bb7ed341c40965112636ebf9f263a78
 kernel/ebpfos/function_entry_calls.h,entry_module_calls,"if (!entry_native_instruction(&slots[i], 1, instruction))",02f214862bb7ed341c40965112636ebf9f263a78
 kernel/ebpfos/function_entry_epoch.h,entry_epoch_apply,if (!set->epoch_mode || set->table_count || !set->source_module),28ee0e4a72a6a9b33652105837c655db5b916d6f
+kernel/ebpfos/function_entry_plt.h,plt_generate,"if (check_mul_overflow(count, 13U, &capacity) || check_add_overflow(capacity, IS_ENABLED(CONFIG_PREEMPT_RT) ? 81U : 64U, &capacity))",6c810ecfdf6c63efe50044e8bb6a3953c13c8732
