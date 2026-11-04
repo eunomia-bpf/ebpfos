@@ -1898,3 +1898,36 @@ Conclusion: current production protocol and accepted execution behavior pass
 on the qualified borrowed-void image, and the declared native resource path
 has a real passing oracle. Full Native1 and Native2/AOT5 failed attempts keep
 their failed scope; corrected full rung3/rung4 acceptance remains pending.
+
+## Current integration after narrow-write footprint query, November 4
+
+Question: does the shared lowering interface still support production
+extraction/code generation, verified loading and execution after ADMIT9fbfdf3f2c?
+
+Setup: TEST runs the existing production source-protocol KVM function check
+through make kvm-test using current tools and the retained qualified
+cd2c6ce33 image with its declared shared context. The Source profiles of the
+active full rung jobs are untouched. Fresh preflight records19GiB available;
+the existing shared Makefile lock serializes the check.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Current production protocol integration | Pass;33.4157s outer,32.39s pytest | `results/test-20261104T060137Z/receipt-summary.json` |
+| Program behavior | Untagged rejects; native and verified tagged return7; runtime scope mappings hold | Same raw receipt and verifier log |
+| Existing unsafe load controls from the owner | Expected invalid-register, uninitialized-register and stack-write refusals retained on fixed Native48; no unsafe execution | Same run's `owner-refusal-receipts.json` |
+
+The new optional query is checked by the owner's existing source/footprint
+controls; TEST's integration fixture does not itself exercise that narrow
+authority path. [The owner report](../usecases/uc2-agent-self-change/real-bugs/w-narrow/analysis.md)
+retains its controlled original-code authority inputs and the separate fixed-
+image comparisons. No current-main W/kernel composition, class replay,
+verified share or defect-catching result is inferred here.
+
+Limits: this is a finite integration control on the named kernel, not a
+verifier proof or complete rung A/B. Own scratch is cleaned after retaining
+deciding source, emitted objects and guest output. Full Source and transaction
+jobs remain with their existing owners and retain their pending/failed scope.
+
+Conclusion: current production compile/load/run integration passes; the
+owner's refusal controls remain distinct bounded evidence. No new failure
+needs a lane handoff from this run.
