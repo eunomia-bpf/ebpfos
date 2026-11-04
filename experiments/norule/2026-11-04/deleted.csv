@@ -1026,3 +1026,29 @@ kernel/ebpfos/function_entry_epoch.h,entry_epoch_program,if (!prototype || !btf_
 kernel/ebpfos/function_entry_epoch.h,entry_epoch_program,if (!result || !argument || !btf_type_is_int(result) || !btf_type_is_int(argument) ||      result->size != sizeof(int) || argument->size != sizeof(u32) ||      btf_int_bits(result) != 32 || btf_int_bits(argument) != 32 ||      !(btf_int_encoding(result) & BTF_INT_SIGNED) ||      btf_int_encoding(argument)),389bbc8bf525038d266e3135b61dfd1fbfd6cbfa,compiled_argument_contract;switching_protocol
 kernel/ebpfos/function_entry_epoch.h,entry_epoch_program,if (error),389bbc8bf525038d266e3135b61dfd1fbfd6cbfa,switching_protocol
 kernel/ebpfos/function_native_context.h,entry_context_check,unused native entry context checker removed,389bbc8bf525038d266e3135b61dfd1fbfd6cbfa,link_type_context
+tools/componentizer/component_link/native_version.cpp,native_data_import,original source storage type/owner requirements,7bfdac3cc48475cbab3ee1635978ba77cdaf632e,
+tools/componentizer/component_link/native_version.cpp,native_data_import,original source storage type/owner requirements,7bfdac3cc48475cbab3ee1635978ba77cdaf632e,
+tools/componentizer/component_link/native_version.cpp,native_data_import,native read-only import original initializer requirement,7bfdac3cc48475cbab3ee1635978ba77cdaf632e,
+tools/componentizer/component_link/task_routes.cpp,compareSource,source module/type/storage/body equivalence screen detached,7bfdac3cc48475cbab3ee1635978ba77cdaf632e,
+tools/componentizer/idioms/write_contract.cpp,write metadata inference,closure has an unlifted instruction,7bfdac3cc48475cbab3ee1635978ba77cdaf632e,
+tools/componentizer/idioms/write_contract.cpp,write metadata inference,closure has an unresolved indirect target,7bfdac3cc48475cbab3ee1635978ba77cdaf632e,compiled_argument_contract
+tools/componentizer/idioms/write_contract.cpp,write metadata inference,closure has an external implementation,7bfdac3cc48475cbab3ee1635978ba77cdaf632e,
+tools/componentizer/idioms/write_contract.cpp,write metadata inference,effectful intrinsic needs its own write contract,7bfdac3cc48475cbab3ee1635978ba77cdaf632e,
+tools/componentizer/idioms/write_contract.cpp,write metadata inference,non-scalar write needs a separate contract,7bfdac3cc48475cbab3ee1635978ba77cdaf632e,
+tools/componentizer/idioms/write_contract.cpp,write metadata inference,atomic width needs a separate contract,7bfdac3cc48475cbab3ee1635978ba77cdaf632e,
+tools/componentizer/idioms/write_contract.cpp,write metadata inference,pointer-derived atomic value needs a separate contract,7bfdac3cc48475cbab3ee1635978ba77cdaf632e,
+tools/componentizer/idioms/write_contract.cpp,write metadata inference,memory intrinsic needs a constant extent contract,7bfdac3cc48475cbab3ee1635978ba77cdaf632e,
+tools/componentizer/idioms/write_contract.cpp,write metadata inference,scalable write needs a separate contract,7bfdac3cc48475cbab3ee1635978ba77cdaf632e,
+tools/componentizer/idioms/write_contract.cpp,write metadata inference,atomic write lacks natural alignment,7bfdac3cc48475cbab3ee1635978ba77cdaf632e,
+tools/componentizer/idioms/write_contract.cpp,write metadata inference,non-scalar write needs a separate contract,7bfdac3cc48475cbab3ee1635978ba77cdaf632e,
+tools/componentizer/idioms/write_contract.cpp,write metadata inference,stack write has no fixed allocation contract,7bfdac3cc48475cbab3ee1635978ba77cdaf632e,
+tools/componentizer/idioms/write_contract.cpp,write metadata inference,stack write exceeds allocation,7bfdac3cc48475cbab3ee1635978ba77cdaf632e,
+tools/componentizer/idioms/write_contract.cpp,write metadata inference,global write has no exact source storage contract,7bfdac3cc48475cbab3ee1635978ba77cdaf632e,
+tools/componentizer/idioms/write_contract.cpp,write metadata inference,global write is not an exact scalar BTF field,7bfdac3cc48475cbab3ee1635978ba77cdaf632e,
+tools/componentizer/idioms/write_contract.cpp,write metadata inference,write has no exact argument/extent contract,7bfdac3cc48475cbab3ee1635978ba77cdaf632e,compiled_argument_contract
+tools/componentizer/idioms/write_contract.cpp,write metadata inference,write argument is not a source pointer,7bfdac3cc48475cbab3ee1635978ba77cdaf632e,compiled_argument_contract
+tools/componentizer/idioms/write_contract.cpp,write metadata inference,write has no exact argument/extent contract,7bfdac3cc48475cbab3ee1635978ba77cdaf632e,compiled_argument_contract
+tools/componentizer/idioms/write_contract.cpp,write metadata inference,non-scalar write needs a separate contract,7bfdac3cc48475cbab3ee1635978ba77cdaf632e,
+tools/componentizer/idioms/write_contract.cpp,write metadata inference,write is not an exact scalar BTF field,7bfdac3cc48475cbab3ee1635978ba77cdaf632e,
+tools/componentizer/idioms/write_contract.cpp,write metadata inference,non-scalar write needs a separate contract,7bfdac3cc48475cbab3ee1635978ba77cdaf632e,
+tools/componentizer/idioms/write_contract.cpp,write metadata inference,write is not an exact scalar BTF field,7bfdac3cc48475cbab3ee1635978ba77cdaf632e,
