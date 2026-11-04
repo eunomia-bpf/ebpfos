@@ -2918,7 +2918,7 @@ compiler, kernel link, Source replay or replacement job is started.
 | Observation | Result |
 |---|---|
 | Rung4 earlier stop/resume | Coordinator attributes12:36:53 stop and12:39:53 resume to its volume/node guard; prior IMAGE observations alone could not identify the sender |
-| Rung3 earlier pause | Coordinator attributes12:47:31 pause to that guard; TEST sends no signals |
+| Rung3 earlier relay | Coordinator relay called12:47:31 a pause; direct guard log later confirms it was resumption; TEST sends no signals |
 | Current controller state | Both existing controller/census pairs present; no corrected terminal A/B receipt |
 | New heavy stage | Not started: Workspace volume remains below40GiB; available memory was10GiB initially and14GiB at receipt sampling |
 
@@ -3024,3 +3024,32 @@ was made. Exact receipt references are in results/test-20261104T133855Z/owner-re
 
 Conclusion: decoded target-body retention has a real matching-execution
 control; actual fault delivery and complete corrected A/B remain open.
+
+## Coordinator disk-pause log correction, November 4
+
+Question: does the stopped corrected rung3 represent a failed compiler, and
+which event does the existing coordinator log actually record?
+
+Setup: read the existing volume/node guard log and current process states;
+make no signal, configuration or product changes. Pushed product main is
+unchanged. No existing KVM result needs replay for an infrastructure pause.
+
+| Event | Direct log observation |
+|---|---|
+|12:47:31 rung3 | Resumed; corrects the13:20 coordinator relay's pause label |
+|13:54:01 rung3 | Paused for disk pressure at volume19.8GB/node92.7GB |
+| Current corrected acceptance | Both A/B terminal receipts absent; rung3 owner/census stopped and rung4 present |
+
+The earlier relay remains historical evidence in its original raw receipt;
+its affected report sentence is corrected, rather than treating the copied
+relay as a direct signal observation. results/test-20261104T135845Z/infrastructure-observation.json retains the new process,
+resource and terminal-receipt observation beside a copy of the guard log.
+
+Limits: this reads the coordinator's own action log, not a kernel audit of
+signal syscalls. A paused process has no new compiler/verifier failure or
+execution verdict. Existing archive restoration and full-run resource rules
+remain in force. TEST does not change the guard, resume a peer, start another
+heavy job or remove peer inputs.
+
+Conclusion: corrected rung3 is infrastructure-paused by the existing guard.
+Record13:54:01 as the pause and12:47:31 as resumption; keep full A/B pending.

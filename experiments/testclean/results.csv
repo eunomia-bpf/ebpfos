@@ -308,3 +308,4 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T132832Z,component-module-move-owner-kvm,pass,88.99257543310523,results/test-20261104T132832Z/receipt-summary.json,LINK6f8677fd9c/qualified-retained-tool
 20261104T132832Z,array-storage-named-map-owner-kvm,pass,51.81,results/test-20261104T132832Z/receipt-summary.json,VPOINTER7a96dd1437/anonymous-access-unexecuted
 20261104T133855Z,protected-call-extracted-body-owner-kvm,pass,,results/test-20261104T133855Z/owner-receipts.json,KOPSaf979c7ee0/pinned1891ea03/no-fault-delivery
+20261104T135845Z,rung3-disk-pause-direct-guard-log,infrastructure,,results/test-20261104T135845Z/infrastructure-observation.json,coordinator13:54-pause/12:47-resumption/no-execution-verdict
