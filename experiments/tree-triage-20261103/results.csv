@@ -132,3 +132,6 @@ BACKLOG-033,actual before/after probe build paths,PASS:6 cc builds;3 identical p
 BACKLOG-033,actual KVM may_goto loop and pointer-walk old/new,PASS:4 probes rc0 and existing markers; 13.480417s;24GiB,probe-results.json / summary.json; private raw retired after extract pushed
 BACKLOG-033,arena execution availability,NOT RUN: no prepared operation and clang19; build/preprocessor/binary parity passes,existing operation source and probe unchanged; no execution claim
 BACKLOG-033,scope and host-test budget,PASS: two clean harnesses net -4; names/guest markers/parameter decorators identical; prior budget294 unchanged,owned.patch; shared helper and frozen producer paths untouched
+BACKLOG-024,existing build-script host checks before/after,PASS:3 before/3 after;1.31s/1.23s; retained function/decorator ASTs identical,before.log / after.log; private raw retired after extract pushed
+BACKLOG-024,scope/self-review/test budget,PASS: one clean file -47 lines; duplicate guest only; no host additions; prior294 budget unchanged,owned.patch; no production/frozen-path change
+BACKLOG-024,KVM applicability,NOT RUN: approved row removes the KVM duplicate of host shell/Makefile behavior,no kernel-side behavior or execution claim

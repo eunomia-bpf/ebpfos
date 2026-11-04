@@ -1778,3 +1778,36 @@ Private compilers' outputs, diagnostics and KVM receipts stay under
 are retired. All own jobs terminal, private scratch below15GiB, no large
 /workspaces output and no foreign scratch removal. Next is the smallest
 eligible remaining approved row.
+
+
+## BACKLOG-024 — remove the duplicate build-script guest check
+
+The approved row holds at fd20c7b28b. tests/test_build_scripts.py is clean and
+its guest case stages the same host shell scripts and fixture Makefile only
+to repeat the existing configuration-reuse checks inside KVM. It exercises no
+kernel-side behavior. Delete test_build_config_reuse_in_kvm and its unused
+gzip/re imports; leave the existing host config-preservation and build-root
+tests and their fixture unchanged. This applies the row's explicit proposal:
+the host-script rule needs its host check, not a duplicate KVM check.
+
+Focused before: pytest --noconftest -q -m 'not guest'
+tests/test_build_scripts.py gives3 passed/1 deselected in1.31s. After deletion,
+the complete file gives3 passed in1.23s. The retained function and decorator
+ASTs are exactly identical. They exercise both scripts' fresh config, retained
+config, explicit EXTRA_CONFIG, unchanged no-extra repeat, one base defconfig,
+image output, lane roots and environment overrides.
+
+Net -47 test lines; no production, build-script or configuration change.
+No new host test; the removed case is guest-marked, so the prior observed294
+host-unit budget is unchanged. No full make test, collection replay, kernel
+build or KVM job is run: the approved row specifically removes that redundant
+guest obligation for host shell/Makefile behavior. No new kernel execution or
+measurement is claimed. Focused self-review and owned diff-check pass.
+
+Only the clean nominated file and TREE's existing records are committed.
+Corrected rung3 A remains pending in the observed functions.md; protected
+producer rows and foreign drafts remain untouched. Private host logs and
+pytest fixture outputs remain under /var/tmp/tree-backlog024 until this
+analysis and CSV extract are pushed, then are retired. Own jobs are terminal,
+private scratch below15GiB; no large /workspaces output or foreign cleanup.
+Next is the smallest eligible remaining approved row.
