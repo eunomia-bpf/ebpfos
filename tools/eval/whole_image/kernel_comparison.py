@@ -57,7 +57,7 @@ def compare(stock, l1):
         raise ValueError('comparison requires canonical stock and explicit L1 arms')
     if old['compiler'] != new['compiler'] or old['lowering_stages'] != new['lowering_stages']:
         raise ValueError('kernel comparison must freeze compiler artifacts and passes')
-    for name in ('linked-ir.bc', 'source_btf', 'p-source-table.tsv'):
+    for name in ('linked-ir.bc', 'source_btf'):
         if old['input'][name] != new['input'][name]:
             raise ValueError('kernel comparison changed canonical source input: '+name)
     if old['measurement_protocol'] != new['measurement_protocol']:

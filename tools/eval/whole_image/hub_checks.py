@@ -257,7 +257,10 @@ def scoped(revision, parent, raw, build, kernel_build=None):
         else: raise RuntimeError('compiled dependency closure did not settle')
         compiler = {p.name:runner.digest(p) for p in build.iterdir() if p.is_file() and (p.name.endswith('.so') or p.name in {'units','driver','linker','loader','field-tool','result-codec','compiled-calls'})}
         inputs=dict(identity['input'])
-        for name in ('linked-ir.bc','p-source-table.tsv','linker.map'):inputs[name]=runner.digest(runner.CANONICAL/name)
+        for name in ('linked-ir.bc','linker.map'):inputs[name]=runner.digest(runner.CANONICAL/name)
+        for name, variable in [('p-source-table.tsv', 'P_X86_TABLE'), ('feature-bits.tsv', 'EBPFOS_ASM_FILES_FEATURES')]:
+            inputs.pop(name, None)
+            if variable in env: inputs[name] = runner.digest(Path(env[variable]))
         inputs['source_btf']=runner.CACHE.context['source_btf']
         inputs['vmlinux.btf']=runner.CACHE.context['btf']
         inputs['image.bzImage']=runner.CACHE.context['image']

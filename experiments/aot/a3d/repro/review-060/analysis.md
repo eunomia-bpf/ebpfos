@@ -38,3 +38,28 @@ The earlier attempt-8 process is no longer present and its parent log ends at
 native build; no completed A/B result is claimed. The shared source tree still
 contains other lanes' drafts. This fix uses only the owned context/override
 hunks and expanded existing cache test; unrelated shared edits are preserved.
+
+## Identity closure after independent review
+
+The first repair (`4706fe03c7`) was independently checked against the same
+selected-input contract. The reviewer found another active consumer:
+`_source_key()` still hashed both obsolete canonical tables and missed the
+selected feature table. This could suppress watch invalidation and require
+an unused file before context initialization. A focused regression at that
+commit fails because changing the actual feature table leaves this key unchanged.
+
+The forward repair derives the top-level source key from the same environment.
+Source identity metadata likewise records only the selected optional tables;
+the hub path removes inherited parent table entries before adding its selected
+ones. Kernel comparison now checks its actual common source IR and source BTF,
+as the existing report comparison already does, while allowing image-specific
+feature captures to differ. No source-input or image acceptance rule was relaxed.
+
+The six existing cache tests pass again, now including a real `source_key()`
+content-change check and operation after both obsolete canonical tables are
+removed. A separate host comparison-bookkeeping fixture reproduces the old
+`KeyError` for an absent unused table, passes after repair, and still rejects
+changed actual source IR. Its empty fixture tables are diagnostics, not kernel
+measurement or coverage results. Raw receipts are `source-key-before.log`,
+`source-key-after.log` and `comparison-control/results.json` under the same raw
+directory. Complete rung A/B proof remains pending.

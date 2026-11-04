@@ -241,8 +241,12 @@ def _source_key():
     assembly_objects=CANONICAL/'assembly-source-objects.tar.gz'
     if assembly_objects.exists():h.update(digest(assembly_objects).encode())
     for p in [image_btf(), image_binary(), libbpf_archive(), *[CANONICAL/name for name in
-            ['linked-ir.bc','vmlinux.btf','linker.map','p-source-table.tsv','feature-bits.tsv']]]:
+            ['linked-ir.bc','vmlinux.btf','linker.map']]]:
         h.update(digest(p).encode())
+    env = environment()
+    for name in ('P_X86_TABLE', 'EBPFOS_ASM_FILES_FEATURES'):
+        h.update(name.encode())
+        if name in env: h.update(digest(Path(env[name])).encode())
     return h.hexdigest()
 
 
@@ -1525,7 +1529,9 @@ def run_once(args):
     if rc: raise RuntimeError('source debug names: '+names[-2000:])
     packed(run/'function-debug-names.tsv.gz', names.encode())
     linker_map = preparation_linker_map(snapshot)
-    identities = {name: digest(CANONICAL/name) for name in ['linked-ir.bc', 'vmlinux.btf', 'image.bzImage', 'p-source-table.tsv']}
+    identities = {name: digest(CANONICAL/name) for name in ['linked-ir.bc', 'vmlinux.btf', 'image.bzImage']}
+    for name, variable in [('p-source-table.tsv', 'P_X86_TABLE'), ('feature-bits.tsv', 'EBPFOS_ASM_FILES_FEATURES')]:
+        if variable in env: identities[name] = digest(Path(env[variable]))
     if linker_map is not None: identities['linker.map'] = digest(linker_map)
     identities['source_btf'] = identities['vmlinux.btf']
     identities.update({'vmlinux.btf': digest(image_btf()), 'image.bzImage': digest(image_binary())})

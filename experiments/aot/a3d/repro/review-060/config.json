@@ -4,5 +4,6 @@
   "source": "/workspaces/repository",
   "command": "PYTHONPATH=tools/eval/whole_image:tools:. /workspaces/.agent-state/full-test/venv/bin/python -m pytest --noconftest tools/eval/whole_image/test_cache.py -q",
   "raw": "results/repro-rung1/review-060",
-  "scope": "actual run_once and scoped cache initialization; compiler boundary mocked"
+  "scope": "actual run_once and scoped cache initialization; compiler boundary mocked",
+  "identity_closure": "actual source_key plus optional identity metadata and same-source kernel comparison"
 }

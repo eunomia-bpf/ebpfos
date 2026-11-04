@@ -3,3 +3,6 @@ baseline matching-table regression,FAIL: canonical digest differs from consumed 
 candidate existing cache tests,PASS: 6 tests,results/repro-rung1/review-060/after.log,host diagnostics; no new test count
 whole and hub cache contexts,PASS: matching content digest; no unused source table,tools/eval/whole_image/test_cache.py,actual initialization stopped before compiler
 feature-table mutation and absence,PASS: digest changes; missing optional capture represented by None,tools/eval/whole_image/test_cache.py,no canonical feature fallback in fresh-image context
+baseline source/watch key,FAIL: actual feature change leaves source key unchanged,results/repro-rung1/review-060/source-key-before.log,"1 failed, 5 passed; host diagnostic"
+candidate identity closure,PASS: 6 existing tests,results/repro-rung1/review-060/source-key-after.log,matching table mutation changes source key; obsolete canonical tables absent
+comparison optional metadata,before KeyError; after pass; changed real IR still rejected,results/repro-rung1/review-060/comparison-control/results.json,host bookkeeping fixture; no measured kernel rows
