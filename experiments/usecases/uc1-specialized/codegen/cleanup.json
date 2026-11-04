@@ -790,5 +790,49 @@
       "allocated_bytes": 9292693504,
       "scope": "Concurrent scratch-only du after placement; not an atomic snapshot with the earlier input traversal."
     }
+  },
+  "input15_completion": {
+    "time": "2026-11-04T15:10:46.100778+00:00",
+    "persistent_reclaimed_allocated_bytes": 12690919424,
+    "scratch_reclaimed_allocated_bytes": 5196861440,
+    "remaining_compilation_writes_bytes": 0,
+    "preparation_ended": "2026-11-04T14:20:58.606380+00:00",
+    "retained_prepared_archive_bytes": 2605182904,
+    "final_storage": {
+      "time": "2026-11-04T15:02:08.967124+00:00",
+      "du_output": "8692277248\t/workspaces/uc1-inputs\n8777945088\t/var/tmp/uc1-codegen-prepared\n",
+      "returncode": 0,
+      "stderr": ""
+    },
+    "source_archive_retirement": {
+      "time": "2026-11-04T14:07:06.444857+00:00",
+      "path": "/workspaces/uc1-inputs/codegen/common-compiled.tar.gz",
+      "reclaimed_allocated_bytes": 4618616832,
+      "logical_bytes": 4618485981,
+      "reason": "Operator lowered owned-input cap to15GB; all bodies are packaged. No active descriptor/mapping or queued job uses completed source recovery archive. Original modules/recipes, actual manifests/inventories and currently used packaged load IR remain. Source archive can be regenerated.",
+      "input_bytes_before": 18763169792,
+      "input_bytes_after_retirement_estimate": 14144552960,
+      "scope": "Completed regenerable source archive only; no other lane data, current load IR or queued export object removed."
+    },
+    "completed_record_retirement": {
+      "pid": 664773,
+      "start": "2026-11-04T14:10:52.726855+00:00",
+      "phase": "ended",
+      "state": "complete",
+      "retired_load_bytes": 7980896256,
+      "retired_compiled_bytes": 5188378624,
+      "retired_load_units": 21236,
+      "retired_compiled_objects": 13669,
+      "reason": "Operator15GB input cap: retire only closed load IR and obsolete object copies after binding completes; queued objects/constants and unfinished IR remain.",
+      "end": "2026-11-04T14:21:24.370662+00:00"
+    },
+    "closed_empty_tree": {
+      "time": "2026-11-04T15:00:26.494802+00:00",
+      "canonical_empty_tree_reclaimed_allocated_bytes": 91406336,
+      "diagnostic_scratch_reclaimed_allocated_bytes": 8482816,
+      "reason": "Closed source/load tree contains only a duplicate final manifest and empty per-unit directories; authoritative manifest and source modules retained. Extracted single-global diagnostic is recorded in JSON and rebuildable."
+    },
+    "write_estimate": "/workspaces/uc1-inputs/codegen/input15-remaining-write-estimate.json",
+    "scope": "This input15 step only; excludes earlier partial placement-worker retirement totals to avoid double counting. Remaining-write zero refers to completed common preparation, not future image export/link jobs."
   }
 }
