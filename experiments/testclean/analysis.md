@@ -2062,3 +2062,48 @@ TEST scratch is retired; raw deciding output and input recipes remain.
 Conclusion: current retained rung workloads and the new experimental task
 check pass. No product failure needs a causal-commit handoff. Fresh full
 acceptance remains pending with the existing owners; TESTCUT owns unit cleanup.
+
+## Retained filesystem boot and derived-input retirement, November 4
+
+Question: does the current shared runner preserve the retained full rung3
+filesystem workloads, and do downstream export/execution survive LIVE4ffe393659
+retiring derived inputs after their final consumers?
+
+Setup: TEST runs the existing make kvm-test/function_check rung3 B item with
+the retained Native36/AOT50 pair and its original cumulative workload recipe.
+The raw function config explicitly omits AOT build commands, leaving the
+corrected full Source owner untouched. The preparation check uses the existing
+source-pool KVM fixture on Native49, shared census executable and declared
+global-type backend. Its existing host resume diagnostic also runs. Shared
+Makefile locking serializes checks; fresh memory preflights satisfy the
+operator rule. Raw command records declare exact inputs and their scope.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Retained rung3 current-runner B workloads | Pass;115.4635s outer,112.39s pytest | results/test-20261104T064248Z/receipt-summary.json |
+| Existing stage-resume diagnostic | Pass;31.32s pytest,50.0831s outer including lock/startup | results/test-20261104T064430Z/host-status.json |
+| Source-pool export and native/JIT execution after retirement | Pass;49.68s pytest; combined host/KVM outer100.3476s | Same run's receipt-summary.json |
+
+The retained Native36/AOT50 guests agree for BusyBox, virtio console/block,
+virtio-net/TCP/Unix and ext4/overlay/proc/sysfs workloads. Both emit exactly
+EBPFOS-VIRTIO-CONSOLE on the captured virtio console. Guest versions and all
+functional comparisons are retained with raw output.
+
+The resume diagnostic preserves inputs when pool preparation fails and
+resumes completed stages without replaying them. The actual KVM fixture then
+retires consumed source/load IR, reconstructs downstream export plans, exports
+the compiled bodies and executes them. Native and compiled scalar results
+agree. Host diagnostics alone do not receive execution credit.
+
+Limits: the retained B replay does not produce a fresh Source cohort or invoke
+the production image linker. The source-pool fixture is a finite lifecycle and
+execution check, not complete regenerated A/B, a new whole-image result or a
+verification-share measurement. The same corrected rung3/rung4, Native1
+runtime and full shared-RAM replacement owners remain live without terminal
+receipts at the saved observation. Their prior failures and retained passes
+remain separate in the function table; no duplicate full producer starts.
+
+Conclusion: the changed shared paths pass the relevant real KVM checks. No
+new product failure needs a causal-commit handoff. Deciding raw output and
+recipes remain retained; all completed TEST scratch is cleaned. TESTCUT keeps
+ownership of host-unit cleanup.

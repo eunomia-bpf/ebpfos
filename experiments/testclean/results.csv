@@ -258,3 +258,6 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T062718Z,canonical-single-aot-baseline-after-paired-runner-change,pass,23.58641578350216,results/test-20261104T062718Z/receipt-summary.json,CODEGEN11bac35204
 20261104T063438Z,retained-rung1-rung2-full-workload-boots-current-runner,pass,71.73954927083105,results/test-20261104T063438Z/receipt-summary.json,CODEGEN11bac35204/retained-pairs
 20261104T063626Z,experimental-task-entry-version-switch-rollback-contexts,pass,20.24802398867905,results/test-20261104T063626Z/receipt-summary.json,PLT3454f2f9e5/matching-prepared-inputs
+20261104T064248Z,retained-rung3-filesystem-workloads-current-runner-kvm,pass,115.46346168592572,results/test-20261104T064248Z/receipt-summary.json,CODEGEN11bac35204/retained-Native36-AOT50
+20261104T064430Z,derived-input-retirement-stage-resume-diagnostic,pass,50.08305883221328,results/test-20261104T064430Z/host-status.json,LIVE4ffe393659
+20261104T064430Z,retired-ir-downstream-export-native-jit-execution-kvm,pass,100.3476395253092,results/test-20261104T064430Z/receipt-summary.json,LIVE4ffe393659/combined-host-kvm-outer
