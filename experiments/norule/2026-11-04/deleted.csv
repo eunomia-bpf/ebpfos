@@ -439,3 +439,7 @@ kernel/ebpfos/fault_movzx.c,,if (!insns || !name##_valid(payload)),f4e98a4b691ae
 kernel/ebpfos/fault_movzx.c,,if (!entry || index || !name##_valid(payload)),f4e98a4b691ae7f895733f541180a83b3c89c179
 kernel/ebpfos/fault_movzx.c,,if (!capability || !effect || !sha || !name##_valid(payload)),f4e98a4b691ae7f895733f541180a83b3c89c179
 kernel/ebpfos/fault_movzx.c,,if (!offset || (emit && !image) || !name##_valid(payload)),f4e98a4b691ae7f895733f541180a83b3c89c179
+kernel/ebpfos/fault_prefetch.c,prefetch_proof,if (!insns || !service),9e1fc6e5ed450acd130096b49f960863f6db7bd2
+kernel/ebpfos/fault_prefetch.c,prefetch_exception,if (!entry || index || !prefetch_service(payload)),9e1fc6e5ed450acd130096b49f960863f6db7bd2
+kernel/ebpfos/fault_prefetch.c,prefetch_requirements,if (!capability || !effect || !sha || !prefetch_service(payload)),9e1fc6e5ed450acd130096b49f960863f6db7bd2
+kernel/ebpfos/fault_prefetch.c,prefetch_emit,if (!offset || (emit && !image) || !prefetch_service(payload)),9e1fc6e5ed450acd130096b49f960863f6db7bd2
