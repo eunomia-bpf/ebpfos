@@ -240,3 +240,44 @@ arch/x86/net/bpf_jit_comp.c,arch_prepare_bpf_call,"if (!m || !callback || !fallb
 	    m->nr_args > MAX_BPF_FUNC_ARGS || m->ret_size > 16 ||
 	    (m->ret_size > 8 && !(m->ret_flags & BTF_FMODEL_STRUCT_ARG)))",68cf6920a4f771a765bd045d535540d8912b2f9c
 arch/x86/net/bpf_jit_comp.c,arch_prepare_bpf_call,if (words > MAX_BPF_FUNC_ARGS),68cf6920a4f771a765bd045d535540d8912b2f9c
+arch/x86/net/bpf_jit_native.h,native_parse_sequence,if (!record || record->elf_size < sizeof(*elf)),3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+arch/x86/net/bpf_jit_native.h,native_parse_sequence,bpf_jit: native sequence align-stack needs a native frame contract\n,3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+arch/x86/net/bpf_jit_native.h,native_parse_sequence,bpf_jit: native sequence RBP binding cannot address a realigned BPF frame\n,3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+arch/x86/net/bpf_jit_native.h,native_parse_sequence,if (seq->scratch & ~(BIT(10) | BIT(11) | BIT(12))),3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+arch/x86/net/bpf_jit_native.h,native_parse_sequence,"if (memcmp(elf->e_ident, ELFMAG, SELFMAG) || elf->e_ident[EI_CLASS] != ELFCLASS64 ||
+	    elf->e_ident[EI_DATA] != ELFDATA2LSB || elf->e_machine != EM_X86_64 ||
+	    elf->e_type != ET_REL || elf->e_shentsize != sizeof(Elf64_Shdr) ||
+	    !elf->e_shnum || elf->e_shstrndx >= elf->e_shnum || elf->e_shoff % 8 ||
+	    !native_range(elf->e_shoff, elf->e_shnum * sizeof(Elf64_Shdr), record->elf_size))",3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+arch/x86/net/bpf_jit_native.h,native_parse_sequence,"if (section->sh_type != SHT_NOBITS &&
+		    !native_range(section->sh_offset, section->sh_size, record->elf_size))",3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+arch/x86/net/bpf_jit_native.h,native_parse_sequence,"if (symbols || section->sh_entsize != sizeof(Elf64_Sym) ||
+			    section->sh_size % sizeof(Elf64_Sym) || section->sh_link >= elf->e_shnum ||
+			    section->sh_offset % 8)",3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+arch/x86/net/bpf_jit_native.h,native_parse_sequence,"if (section->sh_size > INT_MAX ||
+			    (section->sh_addralign && !is_power_of_2(section->sh_addralign)))",3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+arch/x86/net/bpf_jit_native.h,native_parse_sequence,if (!symbols),3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+arch/x86/net/bpf_jit_native.h,native_parse_sequence,if (names->sh_type != SHT_STRTAB || strings->sh_type != SHT_STRTAB),3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+arch/x86/net/bpf_jit_native.h,native_parse_sequence,if (!name),3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+arch/x86/net/bpf_jit_native.h,native_parse_sequence,if (!seq->text || !(seq->sections[seq->text].sh_flags & SHF_EXECINSTR)),3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+arch/x86/net/bpf_jit_native.h,native_parse_sequence,if (seq->sections[seq->text].sh_size > INT_MAX - BPF_MAX_INSN_SIZE),3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+arch/x86/net/bpf_jit_native.h,native_parse_sequence,"if (!native_symbol_name(seq, i))",3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+arch/x86/net/bpf_jit_native.h,native_image_prepare,if (!prog->aux->trusted_kernel && !bpf_native_seq_ablation()),3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+arch/x86/net/bpf_jit_native.h,native_layout,if (cursor > INT_MAX || section->sh_size > INT_MAX - cursor),3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+arch/x86/net/bpf_jit_native.h,native_goto_target,"if (target < 0 || target >= prog->len ||
+	    (!prog->insnsi[target].code && target && bpf_is_ldimm64(&prog->insnsi[target - 1])))",3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+arch/x86/net/bpf_jit_native.h,native_symbol_value,if (index >= seq->symbol_count),3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+arch/x86/net/bpf_jit_native.h,native_symbol_value,"if (sym->st_shndx >= seq->elf->e_shnum || seq->offsets[sym->st_shndx] == U32_MAX ||
+		    sym->st_value > seq->sections[sym->st_shndx].sh_size)",3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+arch/x86/net/bpf_jit_native.h,native_relocate,if (section->sh_info >= seq->elf->e_shnum),3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+arch/x86/net/bpf_jit_native.h,native_relocate,bpf_jit: x86 native sequence needs explicit RELA addends\n,3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+arch/x86/net/bpf_jit_native.h,native_relocate,"if (section->sh_info >= seq->elf->e_shnum || section->sh_entsize != sizeof(*relocs) ||
+		    section->sh_size % sizeof(*relocs) || section->sh_offset % 8)",3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+arch/x86/net/bpf_jit_native.h,native_relocate,"if (!native_range(rel->r_offset, width, seq->sections[section->sh_info].sh_size))",3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+arch/x86/net/bpf_jit_native.h,native_relocate,if ((s64)value != (s32)value),3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+arch/x86/net/bpf_jit_native.h,native_relocate,if (value > U32_MAX),3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+arch/x86/net/bpf_jit_native.h,native_image_alloc,if (capacity > U16_MAX || names_size > U32_MAX),3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+arch/x86/net/bpf_jit_native.h,native_image_alloc,if (offset > INT_MAX || source->sh_size > INT_MAX - offset),3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+arch/x86/net/bpf_jit_native.h,native_image_alloc,if (source->sh_link >= seq->elf->e_shnum),3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+arch/x86/net/bpf_jit_native.h,native_image_alloc,if (source->sh_info >= seq->elf->e_shnum),3da74a6f8c73363e8027924e93bac8e7e19c5bf5
+arch/x86/net/bpf_jit_native.h,native_aot_data,if (size > U32_MAX),3da74a6f8c73363e8027924e93bac8e7e19c5bf5
