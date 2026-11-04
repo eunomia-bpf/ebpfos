@@ -1309,3 +1309,23 @@ BACKLOG-005 is returned through this commit to the current batch_units.cpp
 draft owner: the file acquired a recent foreign edit, and no hunk is taken.
 REVIEW-074 remains with LIVE's rung/build files. REVIEW-076 is still absent
 from candidates.csv at this observation; no missing candidate is guessed.
+
+## REVIEW-076: retain the audit as a work inventory
+
+The newly supplied approved row still holds: VERIFY's reachable audit publishes
+sample-based whole-image share estimates. Remove those estimates, extrapolated
+population counts and interval columns from its analysis and results CSV.
+Keep the 250-row per-function audit, barrier families, open-chain qualifications,
+all 16 cumulative work-list rows, four candidate scopes and the greedy ordering.
+Actual focused experiment results and memory/cleanup observations remain intact.
+Only MEASURE runs the one measurement command; TREE runs no measurement or KVM
+for this content-only correction.
+
+Content self-review, exact inventory/CSV projection comparisons, unchanged
+sample/config/authority CSV checks and diff whitespace validation pass. No
+production or test path changes, no new test registration and no private scratch.
+Raw validation and the original report snapshot are under
+results/tree-triage-20261103/review076/. VERIFY's historical config metadata is
+left unchanged; this row edits its two nominated report files only. The new
+rung restriction is observed: corrected rung3 A is stopped/pending and rung4 A
+is still active, so no shared producer code is touched.

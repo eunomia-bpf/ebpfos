@@ -1,12 +1,8 @@
-# Rung-1 verified share reachable by November 22
+# Rung-1 source-supported work inventory
 
-## Decision and one planning number
+## Audit scope
 
-**Planning number: about 17% verified**, conditional on completing the bounded storage/view and original-write-scope work below. Nearby scopes give **14.7-21.2%**. The central scenario's sampling-only 95% interval is **14.11-20.51%**. This is a conditional engineering planning estimate, not a calibrated calendar forecast or a newly measured image share. Unknown successor barriers and delivery uncertainty are not included in that interval.
-
-**Thirty percent by the freeze is not established.** Adding caller machine-semantics work gives a conditional 26.25% (22.11-31.07% sampling interval). Its interval crossing 30% proves neither reachability nor impossibility. If the assumed repairs fail to land or compose, the only whole-image anchor remains **2042/21236 = 9.62%**. The evidence does not support an unconditional numerical deadline confidence interval.
-
-The passing cohort is **Native49/AOT51**, not the older November 1 01:50 pre-pass cohort. NUMS records 19194 trusted definitions. The denominator in `docs/measurement.md` excludes assembly-source functions and compiler aliases; M2 in `docs/paper-milestones.md` is 30% of running definitions. At the same 21236-definition population this requires **6371 verified**, **4329 additional** (22.55% of trusted definitions). A sample point estimate needs **57/250** additional admissions to cross 30%. Changed configurations or running populations need NUMS's recalculation. No six-number measurement or image promotion is performed here.
+This audit records barrier families, open provider chains and a greedy work order for the passing **Native49/AOT51** cohort. It does not establish a whole-image verified share or a numerical deadline forecast. The verified share comes only from `python3 -m tools.eval measure`, run by MEASURE under [docs/measurement.md](../../../docs/measurement.md). No six-number measurement or image promotion is performed here.
 
 ## Uniform sample and inspected evidence
 
@@ -61,45 +57,45 @@ Start with the identified successful replay rows. Add the remaining single capab
 
 'Would verify' here means **would clear the inspected requirement set if it is sufficient**. It does not assert an executed load for hypothetical code. Unknown successors are assumed absent for included rows. This strong assumption prevents treating the curve as a deadline forecast.
 
-| Step | Added capability, cumulative | Sample conditionally clear | Increment | Projected cohort share | Sampling-only 95% interval |
-| --- | --- | ---: | ---: | ---: | ---: |
-| 0 | existing successful replay observations | 2 | - | 10.34% | 9.71-12.19% |
-| 1 | P: pointer capability and source-contract propagation | 6 | 4 | 11.78% | 10.43-14.25% |
-| 2 | A: caller machine semantics via checked lowering | 10 | 4 | 13.23% | 11.38-16.13% |
-| 3 | W: original field and write-scope authority | 16 | 6 | 15.40% | 12.98-18.80% |
-| 4 | E: enclosing-object extents and offset bounds | 22 | 6 | 17.57% | 14.69-21.36% |
-| 5 | G: exact original/native storage binding | 28 | 6 | 19.74% | 16.48-23.85% |
-| 6 | C: typed callback targets and protocols | 39 | 11 | 23.72% | 19.89-28.30% |
-| 7 | T: returned-value ABI/provenance | 44 | 5 | 25.52% | 21.47-30.28% |
-| 8 | M: complete Native memory-footprint/effect contracts | 47 | 3 | 26.61% | 22.43-31.46% |
-| 9 | S: Native machine/atomic/context effects | 58 | 11 | 30.58% | 26.02-35.73% |
-| 10 | D: mutable Linux static-call binding contracts | 71 | 13 | 35.28% | 30.34-40.69% |
-| 11 | O: Native returned-object ownership/lifetime | 198 | 127 | 81.20% | 76.21-85.56% |
-| 12 | V: variadic ABI transport | 222 | 24 | 89.88% | 85.77-93.13% |
-| 13 | R: read-only provider body/import binding | 233 | 11 | 93.85% | 90.38-96.36% |
-| 14 | B: BTF and promoted source/native ABI | 244 | 11 | 97.83% | 95.36-99.19% |
-| 15 | L: loop/recursion/verifier resources | 246 | 2 | 98.55% | 96.36-99.60% |
+| Step | Added capability, cumulative | Sample conditionally clear | Increment |
+| --- | --- | ---: | ---: |
+| 0 | existing successful replay observations | 2 | - |
+| 1 | P: pointer capability and source-contract propagation | 6 | 4 |
+| 2 | A: caller machine semantics via checked lowering | 10 | 4 |
+| 3 | W: original field and write-scope authority | 16 | 6 |
+| 4 | E: enclosing-object extents and offset bounds | 22 | 6 |
+| 5 | G: exact original/native storage binding | 28 | 6 |
+| 6 | C: typed callback targets and protocols | 39 | 11 |
+| 7 | T: returned-value ABI/provenance | 44 | 5 |
+| 8 | M: complete Native memory-footprint/effect contracts | 47 | 3 |
+| 9 | S: Native machine/atomic/context effects | 58 | 11 |
+| 10 | D: mutable Linux static-call binding contracts | 71 | 13 |
+| 11 | O: Native returned-object ownership/lifetime | 198 | 127 |
+| 12 | V: variadic ABI transport | 222 | 24 |
+| 13 | R: read-only provider body/import binding | 233 | 11 |
+| 14 | B: BTF and promoted source/native ABI | 244 | 11 |
+| 15 | L: loop/recursion/verifier resources | 246 | 2 |
 
-Projection is `(2042 + 19194*k/250)/21236`. The intervals are pointwise: they invert finite-population hypergeometric tails at 0.025 and transform those endpoints. They are not simultaneous curve bands and do not account for choosing the greedy order or planning scopes using the same sample. They cover sampling variation in this fixed classification scenario, not unknown successors, model sufficiency, implementation, alternative routes, integration or time. A curve step above 30% is a research dependency statement, not a delivery commitment.
+The cumulative rows describe inspected requirement sets only. Unknown successors, model sufficiency, alternative routes, integration and delivery time remain unresolved; these rows do not establish whole-image admission or a deadline commitment.
 
 ## Freeze scope and excluded mechanisms
 
-The planning point assumes G/P/E/B/T/R plus W; nearby scopes withhold W or also complete C. It assumes these capabilities cover the inspected cases by November 22, add no baseline loss, compose in one image, and expose no additional blockers. The sample establishes none of those delivery assumptions. This is a conditional scope budget; it is substantially broader than today's demonstrated repairs.
+The candidate scopes below combine G/P/E/B/T/R with W or C. These scopes assume these capabilities cover the inspected cases by November 22, add no baseline loss, compose in one image, and expose no additional blockers. The sample establishes none of those delivery assumptions. This is a conditional work inventory; it is substantially broader than today's demonstrated repairs.
 
-| Conditional delivered scope | Sample functions | Projected share | Sampling-only 95% interval |
-| --- | ---: | ---: | ---: |
-| views | 14/250 | 14.68% | 12.43-17.92% |
-| views_and_write_scopes | 20/250 | 16.85% | 14.11-20.51% |
-| plus_callbacks | 32/250 | 21.18% | 17.70-25.48% |
-| plus_caller_machine_semantics | 46/250 | 26.25% | 22.11-31.07% |
+| Conditional delivered scope | Sample functions |
+| --- | ---: |
+| views | 14/250 |
+| views_and_write_scopes | 20/250 |
+| plus_callbacks | 32/250 |
+| plus_caller_machine_semantics | 46/250 |
 
-For scheduling, **full M/S/O/D closure and unrestricted A are excluded from the freeze estimate**: no completed generic implementation plus whole-class result demonstrates these broad capabilities. Some bounded members may finish; this exclusion is not a proof that nineteen-day completion is impossible. V has a verified focused transport fixture, but argument transport cannot discharge formatting/provider effects. There is insufficient evidence to mark any allowed mechanism as mathematically impossible before the freeze; the honest status is unbudgeted and unproven, not a fabricated delivery date.
+For scheduling, **full M/S/O/D closure and unrestricted A are unbudgeted in this freeze work inventory**: no completed generic implementation plus whole-class result demonstrates these broad capabilities. Some bounded members may finish; this exclusion is not a proof that nineteen-day completion is impossible. V has a verified focused transport fixture, but argument transport cannot discharge formatting/provider effects. There is insufficient evidence to mark any allowed mechanism as mathematically impossible before the freeze; the honest status is unbudgeted and unproven, not a fabricated delivery date.
 
 The first-ranked immediate capability in the cumulative curve is **P: pointer capability/source-contract propagation**, clearing four additional sampled sets beyond the two identified successful rows. For the next native-call turn, apply that priority to actual provider argument/result memory contracts and retain S/D/O/C as visible residuals; do not claim incidence as verified gain. Full Native memory-effect work alone does not clear callers whose binding/context/lifetime protocols remain unresolved.
 
 No inspected proof capability is inherently design-forbidden. The following shortcuts are **forbidden** and receive zero credit: accepting arbitrary Native instruction blobs as verified; blanket complete-memory tags without provider proof; unchecked scalar-to-pointer capabilities; weakening typed-store, field or lifetime checks; function-specific annotations; moving verifier rejects to native; pre-compiler filters; arbitrary loop caps/truncation; and added ordinary-path checks or wrappers. Native sequence blobs cannot verify *in their current representation*; their source functions may still verify after permitted generic lowering.
 
-**Functions proved never verifiable: none.** Every sampled function already compiled and JIT-emitted in the trusted tier. Rejection or a missing semantic model is not a proof of permanent impossibility. Invalid-input behavior may need a justified interface contract, not an invented annotation. There is no sound permanent blacklist from this evidence and no proof that 30% is theoretically impossible.
+**Functions proved never verifiable: none.** Every sampled function already compiled and JIT-emitted in the trusted tier. Rejection or a missing semantic model is not a proof of permanent impossibility. Invalid-input behavior may need a justified interface contract, not an invented annotation. There is no sound permanent blacklist from this evidence.
 
 ## Actual class gains and finished in-flight experiment
 
@@ -115,4 +111,4 @@ Owned superseded outputs were removed first, after checking current config/scrip
 
 The reported profile's `units` resolves to `/workspaces/UNITS-inputs/compiler/units`, 5572360 bytes, built October 31 06:37:22 UTC, before e40cb68700 (November 3 08:41 UTC). It contains the old `SharedTypeMetadata::retain(Function&,...)`. The November 1 generic fix **7fea46a53d** shares global/native-declaration types too. Its report, `experiments/p-compiler/global-type-sharing/analysis.md`, already records a near-19-GiB frozen-reader observation and controlled exact-output RSS 122964 -> 58896 KiB, with unit and KVM passes. Thus the old binary has **no direct e40 implementation change**, and a documented preexisting growth path exists. The exact argv/input of the ended coordinator-observed invocation was not recovered, so an indirect input effect is **not excluded**. A separate Native-call receipt reads frozen November 1 IR but is not that invocation. No new whole-rung peak comparison is claimed and no protected compiler profile was changed.
 
-Independent final re-review reproduced the exact seed/list, all cumulative counts and greedy choices, and the hypergeometric endpoints using exact integer-combination tails. Fresh plan/result reviews corrected denominator and sampling, full-set gain ranking, native-contract classification, transitive provider/ELF identities, alternative repair routes, across-version error interpretation, uncertainty and memory attribution. The final sample uses uniform finite-population intervals and ASCII reporting. This is a source-supported work inventory with explicit open chains, not a guarantee that all latent verifier barriers were identified. It adds no product tool or test, changes no tier decision or typed-store rule, and runs no `tools.eval measure`. This turn ends when the owned records are pushed; the next turn returns to native-call contracts.
+Independent final re-review reproduced the exact seed/list, all cumulative counts and greedy choices. Fresh plan/result reviews corrected denominator and sampling, full-set gain ranking, native-contract classification, transitive provider/ELF identities, alternative repair routes, across-version error interpretation, uncertainty and memory attribution. The final work inventory retains the uniform sample and ASCII reporting. This is a source-supported work inventory with explicit open chains, not a guarantee that all latent verifier barriers were identified. It adds no product tool or test, changes no tier decision or typed-store rule, and runs no `tools.eval measure`. This turn ends when the owned records are pushed; the next turn returns to native-call contracts.
