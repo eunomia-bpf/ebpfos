@@ -426,5 +426,58 @@
     "evidence": "/workspaces/uc1-inputs/codegen/types-timeout-recovery-evidence.tar.gz",
     "reclaimed_allocated_bytes": 4644864,
     "scope": "Closed validation outputs only. Original failed logs/refine inputs, canonical successful lowered inputs and retry logs retained. No verifier/KVM result."
+  },
+  "resumed_lowering_terminal_raw_20261104T080804": {
+    "time": "2026-11-04T08:08:04.581476+00:00",
+    "completed_records": 12301,
+    "journal_bytes": 1927873,
+    "files": {
+      "source.bc": 700,
+      "program.o": 700
+    },
+    "allocated_bytes_by_name": {
+      "source.bc": 255762432,
+      "program.o": 318402560
+    },
+    "reclaimed_allocated_bytes": 574164992,
+    "skipped_open_or_changed": 0,
+    "ledger": "/workspaces/uc1-inputs/codegen/lowering-raw-retirement-20261104T080804Z.jsonl.gz",
+    "reason": "Additional terminal source/object copies; original archives/final lowered IR/logs/cache and unfinished inputs retained. No open/map users; census consumes lowered.bc."
+  },
+  "oom_resume_terminal_raw_20261104T083945": {
+    "time": "2026-11-04T08:39:45.125446+00:00",
+    "pid": 30797,
+    "completed_records": 12395,
+    "journal_bytes": 1942439,
+    "files": {
+      "program.o": 12395,
+      "source.bc": 1708
+    },
+    "allocated_bytes_by_name": {
+      "program.o": 4661800960,
+      "source.bc": 755806208
+    },
+    "reclaimed_allocated_bytes": 5417607168,
+    "skipped_open_or_changed": 0,
+    "ledger": "/workspaces/uc1-inputs/codegen/oom-resume-raw-retirement-20261104T083945Z.jsonl.gz",
+    "reason": "Successful terminal source/object copies from the post-OOM replay; all lowered IR/logs, source archives, cache, unfinished/failed inputs retained. No open/map users; census consumes lowered.bc."
+  },
+  "oom_resume_disk_observation": {
+    "start": "2026-11-04T08:47:28.161738+00:00",
+    "scope": "du traversal during active source lowering; not an atomic snapshot",
+    "memory": "               total        used        free      shared  buff/cache   available\nMem:              31          17           5           0           8          13\nSwap:              0           0           0\n",
+    "scratch": {
+      "path": "/var/tmp/uc1-codegen-lowering",
+      "allocated_bytes": 8478138368,
+      "returncode": 0,
+      "stderr": ""
+    },
+    "inputs": {
+      "path": "/workspaces/uc1-inputs",
+      "allocated_bytes": 12142895104,
+      "returncode": 0,
+      "stderr": ""
+    },
+    "end": "2026-11-04T08:47:51.485806+00:00"
   }
 }
