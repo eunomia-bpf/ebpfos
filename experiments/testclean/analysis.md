@@ -2382,8 +2382,9 @@ Exact commands and inputs are retained in each raw command.json.
 | Repeated load/execute/close and empty export | Fresh _stext binding matches independent core scan; live-JIT namespace scans complete; programme returns17/29 and empty export succeeds | empty-export/symbols.stdout.gz and objects/objects.csv.gz |
 
 Limits: these are finite checks with declared retained kernel/compiler inputs
-and current shared host code. The local kernel/libbpf publication remains with
-LIVE; this is not a new composed current-main kernel. The nullable Native-entry
+and current shared host code. The run used LIVE's then-local libbpf repair. Parent a563bc9b6d now pins that same qualified
+effc0b6f7616 source after its kernel publication; the recorded KVM receipt
+already used it. This is not a new composed current-main kernel. The nullable Native-entry
 controls retain their EOPNOTSUPP/trusted result: executing the compiled NULL
 caller does not establish native-target admission or replacement. The symbol
 fixture makes no publication and does not complete the held full transaction.
