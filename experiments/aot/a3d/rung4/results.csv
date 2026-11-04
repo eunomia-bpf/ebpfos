@@ -23,3 +23,8 @@ corrected full corpus preparation,exit0; same-invocation native-ABI providers an
 corrected full pool and target binding,exit0; same-invocation objects and export plans ready; full KVM admission in progress,results/rung4-isolation/full-source/compile-04-isolation/3-status.json
 per-batch export memory preflight,pass;12GiB preflight;existing CLI controls0.26s;actual next KVM launch0/export0;full A/B pending,results/rung4-isolation/full-source/export-memory-repair.json
 corrected complete canonical A,pass;returncode0;A34707.120312s;full KVM export8610.550793s;MEASURE pre-B comparison and B pending,results/rung4-isolation/full-source/corrected-A-acceptance.json
+first complete B link,exit1;316.369983529s;pool private/native-address binding failure;no guest,results/rung4-isolation/full-source/first-B-link-failure.json
+pool native binding repair,698f925af7;host pass1.27s;focused actual KVM native0/jit0;40.347778576s;production B retry active,results/rung4-isolation/full-source/pool-relocations/focused-kvm-status.json
+MEASURE required pre-B comparison,bec2cc2e8a published standard verification stage;checked before B;no aggregate drop;different cohorts,results/rung4-isolation/full-source/pre-B-measure-comparison.json
+complete repaired production link,pass;exit0;294.139568329s;full export manifest;698f925af7,results/rung4-isolation/full-source/link-04-isolation/0-status.json
+complete paired B,pass;exit0;308.088779788s;all declared workload outputs and exact console bytes match Native37,results/rung4-isolation/full-source/rung4-acceptance.json

@@ -78,7 +78,7 @@
   "compiler": "/workspaces/asm-inputs/build/rung2-compiler-global-types",
   "census": "/workspaces/IMAGE-inputs/build/rung4-source-aot/build/compiled",
   "source_recipe": "results/rung4-isolation/full-source/function-check.json",
-  "scope": "Corrected Native37/global-VAR Source, preparation, binding and full matched-engine44 canonical KVM A passed. MEASURE pre-B comparison and full linked-image B remain pending.",
+  "scope": "Corrected Native37/global-VAR Source and full matched-engine44 canonical KVM A pass. Required MEASURE comparison checked before B; complete production AOT link and paired Native37/AOT B pass after qualified pool binding repair.",
   "fragments": [
     "configs/busybox-minimal.config",
     "configs/aot-minimal.config",
@@ -106,14 +106,14 @@
     "export_kernel_command": "results/rung4-isolation/full-source/native-entry-metadata-recovery/engine-command.json",
     "export_kernel_fix": "Qualified frozen-source engine44: singleton2145f9d7f, complete native-entry953da4cd20 and global_var BTF encoding (f71bc1cf9 route)",
     "A": "pass",
-    "B": "pending",
+    "B": "pass",
     "features_command": "results/rung4-isolation/full-source/features-command.json",
     "features_status": "results/rung4-isolation/full-source/features-status.json",
     "source_interruption": "results/rung4-isolation/full-source/source-input-interruption.json",
     "features_repair": "results/rung4-isolation/full-source/missing-machine-features/assembly-after-status.json",
     "export_kernel_status": "results/rung4-isolation/full-source/native-entry-metadata-recovery/engine-status.json",
     "export_kernel_scope": "results/rung4-isolation/full-source/native-entry-metadata-recovery/engine-proof.json",
-    "phase": "Full matched-engine44 canonical A passed; required MEASURE per-definition comparison before B pending",
+    "phase": "Complete A and B passed; MEASURE pre-B comparison checked before first link/boot; original failed link retained",
     "extractor_pid": null,
     "source_environment_interruption": "results/rung4-isolation/full-source/source-environment-interruption.json",
     "durable_output_recovery": "results/rung4-isolation/full-source/source-durable-output-recovery.json",
@@ -123,7 +123,7 @@
     "cache_maintenance_pause": "results/rung4-isolation/full-source/extractor-cache-maintenance-pause.json",
     "cache_maintenance_resume": "results/rung4-isolation/full-source/extractor-cache-maintenance-resume.json",
     "backend_cache_retirement": "results/rung4-isolation/full-source/completed-backend-cache-copy-retirement.jsonl",
-    "pre_boot_review": "After complete A/export, MEASURE publishes build-stage per-definition verification for comparison with published rung2 before B; MEASURE acknowledged and awaits terminal A receipts. Do not use repeated export rows as definitions.",
+    "pre_boot_review": "MEASUREbec2cc2e8a standard per-definition comparison checked before B; no aggregate verification drop versus published rung2, with differing-cohort limits. See pre-B-measure-comparison.json and MEASURE publication.",
     "original_source_status": "results/rung4-isolation/full-source/native-entry-metadata-recovery/original-source/step-status.json",
     "cache_headroom": "results/rung4-isolation/full-source/source-cache-staging-headroom.json",
     "original_backend_copy_retirement": "results/rung4-isolation/full-source/original-bytecode-copy-retirement.jsonl",
@@ -137,7 +137,16 @@
     "export_run": "results/rung4-isolation/full-source/compile-04-isolation/verification-kvm-matched-jit",
     "A_returncode": 0,
     "A_seconds": 34707.120311577804,
-    "A_acceptance": "results/rung4-isolation/full-source/corrected-A-acceptance.json"
+    "A_acceptance": "results/rung4-isolation/full-source/corrected-A-acceptance.json",
+    "pre_B_comparison": "results/rung4-isolation/full-source/pre-B-measure-comparison.json",
+    "pre_B_comparison_commit": "bec2cc2e8a",
+    "B_owner": "results/rung4-isolation/full-source/B-owner.json",
+    "first_B_failure": "results/rung4-isolation/full-source/first-B-link-failure.json",
+    "link_fix": "698f925af7",
+    "B_returncode": 0,
+    "B_seconds": 308.088779787533,
+    "link_seconds": 294.1395683288574,
+    "acceptance": "results/rung4-isolation/full-source/rung4-acceptance.json"
   },
   "native_features": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/feature-bits.tsv",
   "feature_recovery_report": "experiments/aot/a3d/rung4/native-features/analysis.md",
@@ -155,10 +164,10 @@
     "setup": "results/rung4-isolation/full-source/native-entry-metadata-recovery/setup.json",
     "original_btf": "results/rung4-isolation/full-source/native-entry-metadata-recovery/btf-before.json",
     "qualified_report": "experiments/aot/a3d/rung3/verified-drop/analysis.md",
-    "scope": "Corrected Native37 metadata and matched engine44 retained; full fresh lowering completed with authoritative global VAR BTF. IMAGE continues canonical A; completed-unit Source IR is durably archived with explicit restoration before any preparation retry. Full export, requested per-definition comparison and B pending.",
+    "scope": "Fresh lowering with corrected Native37 global VAR BTF and qualified matched native-entry engine44 completes full A; full-manifest AOT link and paired B pass. SourceIR archive restore remains required before explicit stage1 retry.",
     "native_btf_proof": "results/rung4-isolation/full-source/native-entry-metadata-recovery/native-btf-proof.json",
     "native_btf_status": "results/rung4-isolation/full-source/native-entry-metadata-recovery/native-btf-status.json",
-    "status": "Engine44 host build and finite KVM protocol control pass; corrected Source0 complete with returncode0. Full export and A/B pending.",
+    "status": "Engine44 host/finite controls, corrected Source0, complete canonical A and production B all pass.",
     "engine_owner": "results/rung4-isolation/full-source/native-entry-metadata-recovery/engine-owner.json",
     "engine_status": "results/rung4-isolation/full-source/native-entry-metadata-recovery/engine-status.json",
     "engine_proof": "results/rung4-isolation/full-source/native-entry-metadata-recovery/engine-proof.json"
@@ -187,5 +196,6 @@
       "scope": "Only Source original/lowered IR and prepared/source.bc for completed fresh emission units. Source0 inputs are immutable. Current import providers and later binding use retained load.bc; all load.bc/program.o/compiled.o/providers/receipts/logs/queued-unit IR remain. Restore archive before any full census stage1 retry; no Source replay needed."
     }
   ],
-  "export_memory_report": "experiments/aot/a3d/rung4/export-memory/analysis.md"
+  "export_memory_report": "experiments/aot/a3d/rung4/export-memory/analysis.md",
+  "pool_relocations_report": "experiments/aot/a3d/rung4/pool-relocations/analysis.md"
 }

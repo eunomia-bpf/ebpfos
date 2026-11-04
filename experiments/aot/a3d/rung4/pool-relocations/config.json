@@ -12,5 +12,6 @@
   "exporter": "/workspaces/rung2-inputs/build/exporter/image_export",
   "census_compiler": "/workspaces/rung2-inputs/build/census-unit",
   "codegen": "/workspaces/asm-inputs/build/rung2-compiler-global-types/bpf-codegen",
-  "scope": "Focused actual export and native/linked execution; complete rung4 B retry remains pending"
+  "scope": "Focused native data/callback binding and actual KVM execution pass; repaired full rung4 AOT production link and paired B also pass",
+  "production_B_acceptance": "results/rung4-isolation/full-source/rung4-acceptance.json"
 }

@@ -19,7 +19,7 @@ The existing host subprogram-link control now executes a sidecar pointer to priv
 | Original rung4 production B | Final link fails; no guest started; 316.369984 s |
 | Focused host link/execution and ambiguous-private negative | Pass, 1.27 s |
 | Actual focused KVM export and native/linked execution | Pass; native and JIT return0 and identical stdout; 39.89 s pytest, 40.347779 s outer |
-| Complete rung4 B retry | Pending |
+| Complete rung4 production link and paired B retry | Pass: link0/294.139568 s; B0/308.088780 s; native/AOT workload outputs and console agree |
 
 ## Limits
 
@@ -27,4 +27,4 @@ The first B failure is observed on the fresh complete cohort; no preceding passi
 
 ## Conclusion
 
-The shared linker resolves the observed native data/address binding class without altering code or adding a call path. Focused host and real KVM execution pass. The production image still requires its complete B retry.
+The shared linker resolves the observed native data/address binding class without altering code or adding a call path. Focused host and real KVM execution pass. The repaired production image also completes B with native/AOT workload and console agreement.

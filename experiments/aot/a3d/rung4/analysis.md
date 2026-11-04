@@ -20,6 +20,8 @@ The corrected whole-corpus run follows the two repairs qualified in [the rung 3 
 
 Canonical A runs the existing Source, census, pool/target binding and complete export modules. Its actual export guests use KVM, four CPUs and 8192 MiB RAM. All successful stage receipts and the final joined manifest are retained. Source0 completed earlier and was reused by the terminal A continuation; a container restart interrupted the preceding preparation attempt, whose receipt remains separate. The current A duration includes corpus preparation and its brief external pause, binding and export, and excludes the reused Source0 duration. These are execution receipts, not an unloaded rebuild benchmark. The [export memory preflight repair](export-memory/analysis.md) uses the existing helper with the operator’s 12 GiB minimum and was qualified by the next actual batch before publication.
 
+After MEASURE’s standard comparison was published and checked, the existing B function test invoked normal Kbuild with --link-only and the complete export manifest. The first final link failed on native data/address references in used pools. The qualified shared ELF binding repair preserves the original native allocations and retargets function aliases with replacement; it changes no Source or BPF instructions. The production retry then linked and booted successfully. Native37 and the AOT image each run the same declared workloads in a fresh 2048 MiB KVM guest with the retained read-only block/filesystem inputs and captured virtio console.
+
 ## Results
 
 | Check | Result | Raw output |
@@ -36,17 +38,21 @@ Canonical A runs the existing Source, census, pool/target binding and complete e
 | Complete corpus preparation and binding | Both pass, exit0 | `results/rung4-isolation/full-source/compile-04-isolation/{1,3}-status.json` |
 | Complete matched-engine KVM export | Pass, exit0, 8610.550793 s; final joined manifest published | `results/rung4-isolation/full-source/compile-04-isolation/4-status.json` |
 | Complete canonical A continuation | Pass, exit0, 34707.120312 s | `results/rung4-isolation/full-source/corrected-A-acceptance.json` |
-| Required pre-B per-definition comparison | Pending MEASURE publication from the completed corpus and manifest | MEASURE handoff at 2026-11-04 18:07 UTC |
-| Complete AOT link and paired B | Pending the required MEASURE comparison | No B execution claimed |
+| Required pre-B per-definition comparison | MEASUREbec2cc2e8a publishes no aggregate verification drop against published rung2; checked before B | [MEASURE comparison](../../../measure/rungs/04-isolation/2026-11-04/analysis.md) |
+| First full B attempt | Final link fails on pool native data/address bindings; no guest starts | `results/rung4-isolation/full-source/first-B-link-failure.json` |
+| Generic pool native binding fix | Host and real KVM execution pass; no Source/export replay | [Focused report](pool-relocations/analysis.md) |
+| Repaired production full-manifest AOT link | Pass, exit0, 294.139568 s | `results/rung4-isolation/full-source/link-04-isolation/0-status.json` |
+| Complete paired Native37/AOT B | Pass, exit0, 308.088780 s; BusyBox, block, network, filesystems and isolation stdout/stderr match | `results/rung4-isolation/full-source/boot-04-isolation/comparison.csv` |
+| Paired console streams | Both exactly `EBPFOS-VIRTIO-CONSOLE` | `results/rung4-isolation/full-source/rung4-acceptance.json` |
 
 ## Limits
 
 The namespace checks cover the listed operations, not every namespace API or resource controller. The inherited native reference comes from the preceding configuration; the paired AOT comparison must use Native37 itself.
 
-Complete A establishes build-time admission/export of the configured compiled corpus in actual KVM. It does not execute those bodies as the booted kernel or establish native/AOT equivalence. B remains unexecuted. MEASURE owns the per-definition result and requested rung 2 comparison; no totals are derived from repeated export rows or the manifest here. Earlier native snapshots, Source failures and interrupted attempts retain their own scope.
+Complete A establishes build-time admission/export of the configured compiled corpus in actual KVM. B links the complete export manifest in place of native bodies, boots that image in KVM and establishes agreement for the declared workloads. It does not witness every function body or prove universal semantic equivalence. Trusted bodies carry no verifier safety claim. MEASURE owns the per-definition result and requested rung 2 comparison; no totals are derived from repeated export rows or the manifest here. Earlier native snapshots, Source failures and interrupted attempts retain their own scope. No preceding passing rung4 B or breaking production commit is established for the first observed link failure.
 
-The native-only collector returned an error despite successful native guest workloads; its raw host error remains separate. The normal B configuration supplies both native and AOT arms. Completed Source IR is archived with a documented restore command in config.json before any full stage1 retry. The successful preparation/binding/export stages use retained load modules and objects, so no Source replay is needed for normal continuation.
+The native-only collector returned an error despite successful native guest workloads; its raw host error remains separate. The normal B configuration supplies both native and AOT arms and passes. The first full B link failure also remains separately archived. Its generic ELF binding repair preserves native allocations and compiled function entries; no function is excluded, no native fallback is added, and Source/BPF/verifier/JIT decisions remain unchanged. Completed Source IR is archived with a documented restore command in config.json before any full stage1 retry. The successful preparation/binding/export stages use retained load modules and objects, so no Source replay is needed for normal continuation.
 
 ## Conclusion
 
-The common isolation fragment repairs the IPC configuration dependency, and Native37 passes cgroup, namespace, inherited workload and console controls. Fresh Source with authoritative global types and the qualified matched native-entry engine now completes canonical KVM A. MEASURE’s requested pre-B comparison and the complete production AOT/native B check remain pending.
+The common isolation fragment repairs the IPC configuration dependency, and Native37 passes cgroup, namespace, inherited workload and console controls. Fresh Source with authoritative global types and the qualified matched native-entry engine now completes canonical KVM A. MEASURE’s requested pre-B comparison is checked, and the full-manifest production AOT image boots and matches Native37 on the declared BusyBox, console, block, network, filesystem and isolation workloads. Complete rung4 A and B pass; the initial failed link and its qualified repair remain recorded.
