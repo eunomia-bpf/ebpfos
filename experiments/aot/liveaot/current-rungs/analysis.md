@@ -817,3 +817,11 @@ No foreign process was signalled and no automatic scratch loss is credited as
 cleanup. Cumulative explicit retirement remains 85,997,686,784 allocated PVC
 bytes and 11,378,544,640 allocated node bytes; the supposed additional old load-IR
 candidate was already retired, so its fresh contribution is zero.
+
+Kernel publication completed after the retained server failures: a single
+nonpersistent `git -c http.version=HTTP/1.1 push origin ebpfos/v7.1.8` succeeded
+in 36.46 seconds, and a subsequent remote-ref read confirmed
+`effc0b6f76168b06fcbda646f12fb5cce11c66d2`. No Git configuration, credential,
+branch or force-push changed. This successful transport contrast does not
+establish the earlier 500 root cause. The parent now pins that qualified
+parser commit; the finite AOT5 control and full-transaction HOLD are unchanged.
