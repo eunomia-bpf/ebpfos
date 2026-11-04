@@ -67,3 +67,28 @@ fresh cohort, matching the current rung4 route. It does not import archived
 providers. Sole replacement owner812620 starts at03:34:36 UTC. The original
 published CSVs reproduce exactly the coordinator's 1448-function lost set;
 lost-baseline.csv retains those identities for the requested recovery comparison.
+
+Fresh Source exposed a second omitted prerequisite: no matching-native
+feature-bits.tsv beside the corrected Native36 ELF. Driver0e737755f81 now discovers
+that table next to the resolved ELF; original Native36 predates that input capture.
+The actual HPET assembly input aborted with cannot read machine features. This
+is a pre-backend input failure, not verifier rejection or native fallback.
+The invalid attempt was deliberately stopped (Source-15/706.034831s;
+outer A1/967.274947s). Its partial journal, input and error are retained in
+the new raw missing-machine-features directory.
+
+The existing sections capture-features command booted original Native36 with its
+2 GiB guest and captured the actual boot CPU capabilities: pass0/116.254324s.
+The exact failed assembly IR passes unchanged with that table
+(assembly-after-features0/0.113421s). No compiler implementation or rule changed.
+Both this capture and the published global-VAR correction now accompany Source's
+native ELF. Owner891552 is the sole replacement; its preflight waits for at least
+12 GB available before starting A, then runs B sequentially. Memory fell from
+15 GB to2 GB between the latest observations, so no new heavy job starts then.
+
+The related current-Source/census host control passed (1 test,88.77s).
+Cleanup also retired the stopped Source extractor's own scratch after checking
+its descriptors:22528000 additional allocated regular-file bytes.
+Total reclaimed this turn is606408704 allocated regular-file bytes.
+Full regenerated A/B, the 1448-function recovery result and MEASURE republication
+remain pending; no published number was edited.

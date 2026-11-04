@@ -19,10 +19,13 @@
     "export_memory_mib": 4096,
     "boot_memory_mib": 2048,
     "source_lowering": "fresh; no --reemit-codegen or archived --resume-extracted",
-    "status": "running; no regenerated A/B verdict yet",
+    "status": "coherent inputs qualified; owner891552 waits for user-required available memory before complete A/B",
     "provider_derivation": "current shared census derives all providers from this fresh cohort; no inherited archived provider map",
     "owner_receipt": "results/rung3-filesystems/verified-drop/rebuild/owner.json",
-    "lost_baseline": "results/rung3-filesystems/verified-drop/rebuild/lost-baseline.csv"
+    "lost_baseline": "results/rung3-filesystems/verified-drop/rebuild/lost-baseline.csv",
+    "native_features": "/workspaces/rung3-inputs/build/verified-drop/feature-bits.tsv",
+    "feature_capture": "results/rung3-filesystems/verified-drop/rebuild/features-status.json",
+    "assembly_recovery": "results/rung3-filesystems/verified-drop/rebuild/assembly-after-features-status.json"
   },
   "MEASURE_numbers_edited": false,
   "kernel_btf_fix": "f71bc1cf9",
@@ -85,8 +88,13 @@
         "logical_bytes": 177703795
       }
     ],
-    "allocated_bytes_reclaimed": 583880704,
+    "allocated_bytes_reclaimed": 606408704,
     "active_readers": [],
-    "retained": "full-export-matched-jit, original AOT50, all result files and failed-run logs"
+    "retained": "full-export-matched-jit, original AOT50, all result files and failed-run logs",
+    "stopped_source_scratch": {
+      "path": "/var/tmp/compiler-source-nhwjqu_6",
+      "allocated_bytes": 22528000,
+      "active_readers": []
+    }
   }
 }
