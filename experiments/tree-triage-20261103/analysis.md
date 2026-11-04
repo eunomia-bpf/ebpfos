@@ -2111,3 +2111,60 @@ It is not a BPF load, JIT execution, kernel publication, whole-image A/B result
 or measurement. Raw data may retire after this extract is pushed; the existing
 host test, committed binding data and committed KVM recipe reproduce the
 focused check after rebuilding the before/after data artifacts.
+
+### REVIEW-097 — shared Native entry ID data (2026-11-04)
+
+The numeric fields of the four-operand `ebpfos.native.entry` record were still
+hand-decoded in the approved row's address and forwarded-argument consumers.
+Put `nativeEntryIds(const MDNode&)` beside the existing name reader in
+`native_import_names.h`. Its two results are the function ID at operand2 and
+the prototype ID at operand3. Reuse it in all found numeric readers: address
+imports, forwarded arguments, call witnesses, CPU-storage calls, global-object
+uses, object arguments and pointer-argument layout.
+
+The accessor is branch-free. Existing caller record-selection and error paths
+remain, including their existing four-field preconditions. It does not impose
+source/native-name, bit-width, nonzero-value or paired-field validity rules.
+LLVM's nullable casts keep the fields independent: an absent or noninteger
+native ID does not hide a usable prototype, and vice versa. Name-only readers
+remain name-only. No program refusal, verifier connection or ordinary Linux
+call-path operation is added or restored.
+
+All nine changed source/test files were clean before editing. The selected
+existing pytest function's AST matched HEAD. Its containing `test_census.py`
+has unrelated LINK drafts, inferred from its current history; those remain
+untouched and are handed back through f388fc78a8's message. No foreign hunk or
+protected producer is committed. Seven literal pointer-identity cases extend
+the existing C++ fixture, with no pytest/lit registration added.
+
+| Focused result | Observation |
+|---|---|
+| Existing boot-body/native-call host case before | 1 pass in35.90s |
+| Same host case after | 1 pass in41.82s, including the seven raw-field cases |
+| Actual KVM C++ metadata fixture executions | Both before/after tools exit0; launch.rc0 |
+| Existing guest matrix | All24 original output rows are byte-identical |
+| Additional guest data cases | All7 pass: both fields; missing/wrong native; missing/wrong prototype; zero/128-bit values in either order |
+| Guest setup | `/workspaces/ptview-inputs/bzImage`; maintained launcher defaults;24GiB available before launch |
+
+Run the existing
+`tools/aot/test_census.py::test_boot_body_and_native_call_survive_packaging`
+with `--noconftest`, `EBPFOS_TEST_TOOLS=/var/tmp/tree-review097/tools` and
+separate `/var/tmp/tree-review097/{before,after}` basetemps. This executes the
+real binding/address fixture, compiler consumer and packaging path. Host times
+include shared-host compilation and imply no performance comparison.
+
+Source and the extended fixture are committed in f388fc78a8 before the second
+host job; the existing builder captures the actual before/after C++ tools.
+Committed recipe1b10fa34d8 runs them through the existing KVM module, writes
+both CSVs, removes only the seven labelled field rows from the comparison and
+uses the existing BusyBox cmp to compare all original rows. After data has31
+rows, before24; every new row ends in1. Both numeric fields are preserved even
+with empty name fields and zero or128-bit constants, so the getter adds no
+hidden name/range policy. No inline experiment program or scratch script is
+used; generated data remains in the lane's private root.
+
+This qualifies metadata field reading and the existing Native binding/address
+matrix in a real guest. It is not a BPF load, JIT execution, whole-image A/B
+result or measurement. Raw data may retire after this extract is pushed; the
+existing fixture and committed recipe reproduce the focused check after its
+before/after tool artifacts are rebuilt.
