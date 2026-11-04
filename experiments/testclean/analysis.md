@@ -3450,3 +3450,54 @@ Conclusion: checked source obligations retain positive execution and invalid-
 caller refusal, and ordinary CALL controls pass in their tested scope. Fault
 delivery and interpreter execution stay open; full A/B and standalone private
 publication remain pending in functions.md.
+
+
+## Repaired finite AOT rollback and state-writing runtime, 2026-11-04
+
+Question: do the repaired retained provider identities support actual live
+replacement and rollback under a continuing workload, and does the new
+state-writing Source runtime check exercise native-equivalent kernel effects?
+
+Setup: TEST uses the existing function_check through make kvm-test, current
+shared runner/libbpf, retained AOT5 and LIVE's corrected holder runtime plan.
+The guest uses 2048MiB; no Source replay or additional heavy rung stage runs.
+LINK's completed matching Native1/Source syscall comparison is adopted from
+its terminal raw receipts without duplicating unchanged guests.
+
+| Check | Result | Raw evidence |
+|---|---|---|
+| Repaired finite real-AOT entry transaction | Pass,92.359198s outer/91.26s pytest | results/test-20261104T161149Z/receipt-summary.json |
+| Continuing observer and workloads | Replacement visible; original results and BusyBox/virtio agree before/during/after | same run aot-entry/ |
+| Synchronous rollback | Successful receipt; checked entry bytes restored exactly | same run aot-entry/run/ |
+| Original state-writing runtime syscall | Trusted execution, publication/detach and native state effects pass,14.991299s | results/link-runtime-closure-20261104/shared-probe-kvm/ |
+| Rung4 full binding | Pass,4359.844615s; same full KVM export remains active | results/rung4-isolation/full-source/compile-04-isolation/3-status.json |
+
+LIVEc204ac19aa repairs the observed retained-provider callback collision:
+independently packaged scalar externs had the same LLVM spelling despite
+distinct original native-target annotations. Normalizing those existing
+identities before provider linking retains the sort comparator rather than
+merging it with the publication callback. The passing input composes actual
+private holders; it invents no callable native ABI. TEST's earlier corrected
+standalone entry_prepare capsule remains a distinct failed binding route,
+not the input used for this pass. Full source/per-scope acceptance is open.
+
+LINK9a921fadca selects the original UNITS/Source __x64_sys_umask body. The
+normal verifier refuses native sequences and the existing trusted retry
+loads/JITs it. Actual syscall-slot publication succeeds; previous-mask return,
+high-bit discard and created-file mode agree with native. Detach succeeds.
+This does not repair standalone set_dumpable's missing patch location, prove
+all sibling inline holders, or independently audit restored syscall-table
+bytes. The descriptor Source-closure failure also remains separate.
+
+Limits: this finite holder pass is not complete-image or per-view acceptance;
+Native2's per-view prerequisite failure is unchanged. Corrected A3/A4 remain
+pending, with rung4 binding now terminal and export ongoing. Initial export
+QEMU804214 has advanced to a later batch under the same controller; PID
+turnover alone is not a crash. No complete A/B or MEASURE result is inferred.
+Complete A and the required MEASURE comparison still precede B.
+
+Conclusion: repaired finite AOT replacement/rollback and the original finite
+state-writing runtime syscall have real passing KVM witnesses. The central
+function table retains their exact scope and outstanding complete-image
+checks. TEST's job is terminal and its own scratch is removed; no foreign
+input or running job is altered.

@@ -331,3 +331,6 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T154836Z,ordinary-call-native-bpf-owner-kvm,pass,,results/test-20261104T154836Z/receipt-summary.json,KOPS5b8e36086d/e8a43f3011/normal-execution-only
 20261104T154836Z,ordinary-call-component-refusal-owner-kvm,pass,,results/test-20261104T154836Z/receipt-summary.json,KOPS5b8e36086d/fresh-map/load-only/fault-delivery-untested
 20261104T154836Z,source-storage-elf-macro-integration,closed-host-only,,results/test-20261104T154836Z/receipt-summary.json,VPOINTER4ce49eb871-introduced/KOPSa9b00501bc-fixed
+test-20261104T161149Z,test_source_live_replace[aot-entry] repaired retained callback holders,pass,92.359198,results/test-20261104T161149Z/receipt-summary.json,TEST
+test-20261104T161149Z,original Source state-writing syscall native/runtime parity; adopted owner KVM,pass-trusted,14.991299,results/link-runtime-closure-20261104/shared-probe-kvm/,LINK9a921fadca
+test-20261104T161149Z,rung4 full binding; KVM export active without complete A,pass-stage-only,4359.844615,results/rung4-isolation/full-source/compile-04-isolation/3-status.json,IMAGEb8f39a6ade
