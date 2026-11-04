@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "stage": "image-tiers",
+  "error": "",
+  "raw": "results/measure-rung4-native37-aot-20261104",
+  "definition_image": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/aot.vmlinux",
+  "step_seconds": 57.20278514735401,
+  "completed_items": [],
+  "timestamp": "2026-11-04T18:47:55.446109+00:00"
+}

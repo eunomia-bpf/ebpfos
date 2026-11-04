@@ -1,0 +1,10 @@
+{
+  "status": "compiled",
+  "stage": "compilation",
+  "error": "",
+  "raw": "results/measure-rung4-native37-aot-20261104",
+  "definition_image": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/native-global-vars.vmlinux",
+  "step_seconds": 7.4414079720154405,
+  "completed_items": [],
+  "timestamp": "2026-11-04T18:46:53.316276+00:00"
+}

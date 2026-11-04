@@ -1,0 +1,26 @@
+# Kernel measurement
+
+Path: build. Stage: verification.
+
+Scope: Rung4 completed corrected A and production full-manifest B. Original Native37 configured C definitions, retained inventory and corrected Source/export metadata; final linked AOT placement and real paired cumulative workload comparison. Missing runtime/live publication remains unknown. No Source, preparation, export or image link is replayed.
+
+Question: how many C definitions in the configured ELF image compile, run from boot, verify, and can be replaced live?
+
+Setup: the compiler census, original definition inventory, native kernel, exporter, linker and workloads are named in [config.json](config.json). Raw commands, failures and KVM output: `results/measure-rung4-native37-aot-20261104`.
+
+Definition image: `/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/native-global-vars.vmlinux`. If linking fails, this is the native baseline; no completed AOT denominator is claimed.
+
+| Measure | Definitions |
+|---|---:|
+| definitions | 27953 |
+| compiled | 27953 |
+| running_ebpf_from_boot | unknown |
+| verified | 2811 |
+| live_replaceable | unknown |
+| native | 0 |
+
+Result: verified.
+
+Limits: installed eBPF from boot is image placement, not a call witness for every body. Missing compile or same-image live-publication evidence is unknown. Trusted code has no verifier safety claim. Other coverage reports are diagnostics with different inputs and counting units.
+
+Conclusion: The completed stages are published; unavailable later stages remain unknown.

@@ -1,0 +1,120 @@
+{
+  "staged": true,
+  "measurement_rung": "04-isolation",
+  "definitions": [
+    "/workspaces/measure-inputs/build/rung4-inventory/0/functions.tsv",
+    "/workspaces/measure-inputs/build/rung4-inventory/1/functions.tsv",
+    "/workspaces/measure-inputs/build/rung4-inventory/2/functions.tsv"
+  ],
+  "census": "/workspaces/IMAGE-inputs/build/rung4-source-aot/build/compiled",
+  "native_vmlinux": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/native-global-vars.vmlinux",
+  "native_source_root": "/workspaces/aotinit-inputs/source",
+  "inventory_source_root": "aotinit-inputs/source",
+  "verification_records": [
+    "results/measure-rung4-native37-admission-20261104/selected-export-001.csv",
+    "results/measure-rung4-native37-admission-20261104/selected-export-002.csv",
+    "results/measure-rung4-native37-admission-20261104/selected-export-003.csv",
+    "results/measure-rung4-native37-admission-20261104/selected-export-004.csv",
+    "results/measure-rung4-native37-admission-20261104/selected-export-005.csv",
+    "results/measure-rung4-native37-admission-20261104/selected-export.csv"
+  ],
+  "export_records": [
+    "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/batch-000/objects/functions.csv",
+    "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/batch-001/objects/functions.csv",
+    "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/batch-002/objects/functions.csv",
+    "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/batch-003/objects/functions.csv",
+    "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/batch-004/objects/functions.csv",
+    "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/batch-005/objects/functions.csv",
+    "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/batch-006/objects/functions.csv",
+    "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/batch-007/objects/functions.csv",
+    "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/batch-008/objects/functions.csv",
+    "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/batch-009/objects/functions.csv",
+    "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/batch-010/objects/functions.csv",
+    "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/batch-011/objects/functions.csv",
+    "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/batch-012/objects/functions.csv",
+    "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/batch-013/objects/functions.csv"
+  ],
+  "input_scope": "Rung4 completed corrected A and production full-manifest B. Original Native37 configured C definitions, retained inventory and corrected Source/export metadata; final linked AOT placement and real paired cumulative workload comparison. Missing runtime/live publication remains unknown. No Source, preparation, export or image link is replayed.",
+  "kernel_identity": "Retained Native37 oracle/object with global-VAR BTF re-encoding in native-global-vars.vmlinux; executable sections byte-identical to original Native37 (native-btf-proof.json). Qualified matched engine44 contains complete published native-entry support953da4cd20 and global VAR BTF. Retained source includes shared changes; no clean pinned-source claim.",
+  "compiler_identity": "Qualified RUNG2 global-types compiler; full fresh Source lowering/binding against Native37 global VAR metadata, without --reemit-codegen. Completed preparation, pool binding and full matched-engine44 KVM export; exact commands in Source/corpus/export receipts.",
+  "source_receipts": "results/rung4-isolation/full-source/corrected-A-acceptance.json and A-status.json; compile-04-isolation/0-status.json through4-status.json. Full A0/34707.120311577804s; export4 0/8610.550792952068s. Native37 oracle guest pass and native-only collector failure remain separate. Production repaired link0/294.1395683288574s and B0/308.088779787533s; results/rung4-isolation/full-source/rung4-acceptance.json and boot-04-isolation/comparison.csv. Initial B1 link failure without guest retained separately; generic pool binding repair698f925af7 leaves code unchanged. Required pre-B comparison published bec2cc2e8a.",
+  "selected_manifest": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/full-export-matched-jit/manifest.json",
+  "selected_tier_intake": "selected-export*.csv in the raw directory transcribes function/tier/object/section fields from the final joined producer-selected manifest, without aggregation. Existing measurement framework performs the configured-ELF per-definition join. Repeated/unselected helper export rows are not the denominator.",
+  "comparison_reference": "Published rung2 Native42/AOT45 build-time verification: experiments/measure/rungs/02-network/2026-11-03/stages/verification.csv and numbered parts, verified2179/definitions25877. These are distinct configurations, not a same-input causal compiler comparison.",
+  "build_retention": "One MEASURE build directory with retained inventory metadata only; no compiler/image output. This post-boot measurement used temporary shared-runner KVM staging, automatically removed on completion. Raw command/status/DWARF/KVM evidence retained; shared IMAGE products untouched. SourceIR archive restoration remains mandatory only before a full stage1 retry, which this run did not invoke.",
+  "boot": {
+    "workloads": [
+      {
+        "name": "busybox",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-c",
+          "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
+        ]
+      },
+      {
+        "name": "virtio",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-ec",
+          "test -c /dev/hvc0; /bin/busybox printf EBPFOS-VIRTIO-CONSOLE > /dev/hvc0; test -b /dev/vda; /bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null; /bin/busybox printf 'db2df387283d23e1200249f339996ae9b5c42942b20f832789b7efeebefd2ae2  /tmp/block-head\\n' | /bin/busybox sha256sum -c -; /bin/busybox cat /sys/block/vda/size"
+        ]
+      },
+      {
+        "name": "network",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-ec",
+          "test -r /proc/net/tcp\ntest -r /proc/net/unix\n/bin/busybox readlink /sys/class/net/eth0/device/driver | /bin/busybox grep -q '/virtio_net$'\n/bin/busybox ifconfig eth0 10.0.2.15 netmask 255.255.255.0 up\n/bin/busybox ping -c 1 -W 2 10.0.2.2 >/dev/null\n/bin/busybox ifconfig lo 127.0.0.1 up\n/bin/busybox mkdir -p /tmp/www\n/bin/busybox echo EBPFOS-TCP > /tmp/www/index.html\n/bin/busybox httpd -f -p 127.0.0.1:18080 -h /tmp/www &\nhttp=$!\n/bin/busybox syslogd -n -O /tmp/messages &\nlog=$!\n/bin/busybox sleep 1\n/bin/busybox wget -q -O /tmp/tcp-response http://127.0.0.1:18080/\n/bin/busybox grep -qx EBPFOS-TCP /tmp/tcp-response\n/bin/busybox logger -t RUNG2 EBPFOS-UNIX\n/bin/busybox sleep 1\n/bin/busybox grep -q EBPFOS-UNIX /tmp/messages\nkill \"$http\" \"$log\"\nwait \"$http\" 2>/dev/null || :\nwait \"$log\" 2>/dev/null || :\n/bin/busybox printf 'virtio-net OK\\nTCP OK\\nUNIX OK\\n'\n"
+        ]
+      },
+      {
+        "name": "filesystems",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-ec",
+          "test -r /proc/meminfo\ntest -d /sys/class/block/vdb\n/bin/busybox mkdir -p /mnt/ext4 /mnt/layers /mnt/merged\n/bin/busybox mount -t ext4 -o ro /dev/vdb /mnt/ext4\n/bin/busybox grep -qx EBPFOS-EXT4 /mnt/ext4/oracle.txt\n/bin/busybox mount -t tmpfs tmpfs /mnt/layers\n/bin/busybox mkdir /mnt/layers/upper /mnt/layers/work\n/bin/busybox mount -t overlay overlay -o lowerdir=/mnt/ext4,upperdir=/mnt/layers/upper,workdir=/mnt/layers/work /mnt/merged\n/bin/busybox grep -qx EBPFOS-EXT4 /mnt/merged/oracle.txt\n/bin/busybox printf 'EBPFOS-OVERLAY\\n' > /mnt/merged/oracle.txt\n/bin/busybox grep -qx EBPFOS-OVERLAY /mnt/merged/oracle.txt\n/bin/busybox grep -qx EBPFOS-EXT4 /mnt/ext4/oracle.txt\n/bin/busybox touch /mnt/merged/created\ntest -f /mnt/layers/upper/created\n/bin/busybox rm /mnt/merged/oracle.txt\ntest ! -e /mnt/merged/oracle.txt\n/bin/busybox grep -qx EBPFOS-EXT4 /mnt/ext4/oracle.txt\n/bin/busybox umount /mnt/merged /mnt/layers /mnt/ext4\n/bin/busybox printf 'ext4 OK\\noverlayfs OK\\nproc OK\\nsysfs OK\\n'\n"
+        ]
+      },
+      {
+        "name": "isolation",
+        "argv": [
+          "/bin/busybox",
+          "sh",
+          "-ec",
+          "/bin/busybox mkdir -p /mnt/cgroups /mnt/ns-only\n/bin/busybox mount -t cgroup2 none /mnt/cgroups\n/bin/busybox mkdir /mnt/cgroups/rung\necho $$ > /mnt/cgroups/rung/cgroup.procs\n/bin/busybox grep -qx '0::/rung' /proc/self/cgroup\necho $$ > /mnt/cgroups/cgroup.procs\n/bin/busybox rmdir /mnt/cgroups/rung\n/bin/busybox umount /mnt/cgroups\nfor ns in mnt uts ipc net pid user; do\n if ! /bin/busybox readlink /proc/self/ns/$ns > /tmp/outer-ns-$ns; then\n  echo \"namespace unavailable: $ns\" >&2\n  exit 1\n fi\ndone\n/bin/busybox hostname > /tmp/outer-hostname\n/bin/busybox unshare -m -u -i -n -p -r -f --mount-proc /bin/busybox sh -ec '\n test \"$$\" = 1\n test \"$(/bin/busybox id -u)\" = 0\n for ns in mnt uts ipc net pid user; do\n  test \"$(/bin/busybox readlink /proc/self/ns/$ns)\" != \"$(/bin/busybox cat /tmp/outer-ns-$ns)\"\n done\n /bin/busybox hostname EBPFOS-NS\n test \"$(/bin/busybox hostname)\" = EBPFOS-NS\n ! /bin/busybox grep -q eth0 /proc/net/dev\n /bin/busybox ifconfig lo 127.0.0.1 up\n /bin/busybox ping -c 1 -W 2 127.0.0.1 >/dev/null\n /bin/busybox mount -t tmpfs tmpfs /mnt/ns-only\n /bin/busybox touch /mnt/ns-only/private\n'\ntest ! -e /mnt/ns-only/private\ntest \"$(/bin/busybox hostname)\" = \"$(/bin/busybox cat /tmp/outer-hostname)\"\n/bin/busybox grep -q eth0 /proc/net/dev\n/bin/busybox printf 'cgroups OK\\nnamespaces OK\\n'\n"
+        ]
+      }
+    ],
+    "extra_qemu_args": [
+      "-device",
+      "virtio-serial-pci",
+      "-chardev",
+      "null,id=rungconsole",
+      "-device",
+      "virtconsole,chardev=rungconsole",
+      "-drive",
+      "if=virtio,format=raw,file=/workspaces/rung1-inputs/virtio-block.raw,readonly=on",
+      "-netdev",
+      "user,id=rungnet",
+      "-device",
+      "virtio-net-pci,netdev=rungnet",
+      "-drive",
+      "if=virtio,format=raw,file=/workspaces/IMAGE-inputs/filesystems.raw,readonly=on"
+    ],
+    "memory_mib": 2048,
+    "timeout_seconds": 180,
+    "native_image": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/native.bzImage",
+    "aot_image": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/aot.bzImage",
+    "aot_vmlinux": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image/aot.vmlinux",
+    "mode": "aot",
+    "cycles": 1,
+    "export_transport": "serial",
+    "inputs": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/image",
+    "scope": "Passing Native37/full corrected AOT rung4; cumulative BusyBox, virtio/block, network, filesystems, isolation and console comparison."
+  }
+}
