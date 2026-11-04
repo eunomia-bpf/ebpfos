@@ -1368,3 +1368,8 @@ kernel/trace/ftrace.c,ftrace_reserved_hash_update,reserved entry refuses shared 
 kernel/trace/ftrace.c,ftrace_text_reserve,entry must be exact unused enabled-or-shared ftrace record,6607edd6be35ddff017e21be2cdcd63b708dd56f,
 kernel/trace/ftrace.c,ftrace_text_reserve,reservation disables future ftrace registration,6607edd6be35ddff017e21be2cdcd63b708dd56f,
 kernel/module/main.c,module_section_image_alloc,generated ELF sections inherit an additional RWX publication refusal,6607edd6be35ddff017e21be2cdcd63b708dd56f,
+tools/componentizer/native_set/native_entry_bodies.cpp,main,source entry must have a unique reservation,92923f77a138cd18097816481e243754c17f0b29,
+tools/componentizer/native_set/native_entry_bodies.cpp,main,provider and source names must be disjoint,92923f77a138cd18097816481e243754c17f0b29,
+runtime/tests/native_sequence_check.c,main,unused native-sequence JIT rejection-only test mode deleted,92923f77a138cd18097816481e243754c17f0b29,native_tier_koperation
+runtime/tests/generated_operations_check.c,main,writable operations binding refusal-only test branch deleted,92923f77a138cd18097816481e243754c17f0b29,
+runtime/tests/test_generated_operations_kvm.py,test_generated_operations,writable binding refusal assertions deleted,92923f77a138cd18097816481e243754c17f0b29,
