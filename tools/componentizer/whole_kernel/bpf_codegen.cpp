@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "bpf_spill_layout.h"
+#include "../idioms/image_nonnull_contracts.h"
 #include "native_sequence_inputs.h"
 #include "native_scalar_results.h"
 #include "native_context_alignment.h"
@@ -145,6 +146,7 @@ int main(int argc,char **argv) {
  ebpfos::field_ranges::emit(*module);
  for(Function &function:*module)if(!function.isDeclaration())
   ebpfos::lowerConstantByteCopies(function);
+ ebpfos::describeRequiredCallbackArguments(*module);
  ebpfos::describeReadonlyResults(*module);
  ebpfos::describeNullResults(*module);
  ebpfos::describeTypedReadonlyResults(*module);

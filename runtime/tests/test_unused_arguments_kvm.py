@@ -333,3 +333,83 @@ void bpf_map_area_free(void *p) {
                 assert 'store'in rows[2]['rejection']or'leaks addr'in rows[2]['rejection'],rows
                 assert 'invalid access to memory'in rows[3]['rejection'],rows
                 assert 'fixed memory cannot erase typed write authority'in rows[4]['rejection'],rows
+
+
+@pytest.mark.guest
+def test_required_callback_arguments(request, tmp_path):
+    """A mandatory source callback call creates a checked input requirement."""
+    import json
+    candidate = os.environ.get('EBPFOS_UNUSED_ARGUMENT_CODEGEN')
+    baseline = os.environ.get('EBPFOS_CALLBACK_BASELINE_CODEGEN')
+    if not candidate or not baseline:
+        pytest.skip('set paired production callback codegens')
+    output = request.config.getoption('--guest-results') / 'required-callback'
+    output.mkdir(parents=True, exist_ok=True)
+    library = libbpf()
+    includes = ['-I'+str(library.parent.parent/'uapi'),
+                '-I'+str(ROOT/'kernel/tools/lib'), '-I/usr/include/x86_64-linux-gnu']
+    commands = []
+    def run(argv):
+        argv = list(map(str, argv))
+        result = subprocess.run(argv, capture_output=True, text=True)
+        commands.append(dict(argv=argv, rc=result.returncode,
+                             stdout=result.stdout, stderr=result.stderr))
+        (output/'commands.json').write_text(json.dumps(commands, indent=2)+'\n')
+        result.check_returncode()
+    driver = tmp_path/'driver'
+    run(['cc','-O2','-static',*includes,ROOT/'runtime/tests/native_call_check.c',
+         library,'-lelf','-lz','-lzstd','-o',driver])
+    source = tmp_path/'callback.c'
+    source.write_text(r"""
+#include <linux/bpf.h>
+#include <bpf/bpf_helpers.h>
+extern unsigned long long sched_clock(void) __ksym;
+unsigned observed;
+__attribute__((noinline)) unsigned long long invoke(unsigned long long (*callback)(void)) {
+#if CASE == 1
+  if (!callback) return 7;
+#endif
+  return callback();
+}
+SEC("syscall") int control(void *ctx) {
+#if CASE == 1 || CASE == 2
+  return invoke(0);
+#elif CASE == 3
+  return invoke((unsigned long long (*)(void))&observed);
+#else
+  return invoke(sched_clock);
+#endif
+}
+char LICENSE[] SEC("license") = "GPL";
+""")
+    files = {'driver':driver}
+    for case in range(4):
+        bc = tmp_path/f'case-{case}.bc'
+        original = tmp_path/f'original-{case}.bc'
+        run(['clang-18','-target','bpf','-O2','-g','-Xclang','-disable-llvm-passes',*includes,
+             f'-DCASE={case}','-emit-llvm','-c',source,'-o',original])
+        run(['opt-18','-passes=function(mem2reg,instcombine,simplifycfg)',original,'-o',bc])
+        for arm,codegen in [('before',baseline),('after',candidate)]:
+            obj = tmp_path/f'{arm}-{case}.o'
+            run([codegen,bc,'-o',obj])
+            files[obj.name] = obj
+    launch = ''
+    for arm in ['before','after']:
+        launch += '/driver '+' '.join(f'/{arm}-{case}.o'for case in range(4))
+        launch += f' > /output/{arm}.csv 2> /output/{arm}.log\n'
+        launch += f'echo $? > /output/{arm}.rc\n'
+        for case in range(4):
+            launch += f'mv /output/control-{case}.verifier /output/{arm}-{case}.verifier\n'
+    guest(tmp_path/'guest',output,request.config.getoption('--kernel-image').resolve(),
+          files,launch,'candidate',memory_mib=2048,timeout_seconds=240,retire_staging=True)
+    raw = output/'candidate'
+    def read(name):
+        return gzip.decompress((raw/(name+'.gz')).read_bytes()).decode()
+    rows = {arm:list(csv.DictReader(io.StringIO(read(arm+'.csv'))))
+            for arm in ['before','after']}
+    assert all(read(arm+'.rc').strip()=='0'for arm in rows),rows
+    assert [r['loaded']for r in rows['before']]==['0','1','0','0'],rows
+    assert [r['loaded']for r in rows['after']]==['1','1','0','0'],rows
+    assert 'callx requires a non-NULL trusted BTF function pointer'in read('before-0.verifier')
+    assert 'matching typed native callback'in read('after-2.verifier')
+    assert 'matching typed native callback'in read('after-3.verifier')

@@ -4,6 +4,8 @@
 #include "llvm/IR/DIBuilder.h"
 #include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/Verifier.h"
+#include "llvm/AsmParser/Parser.h"
+#include "llvm/Support/SourceMgr.h"
 #include <set>
 #include <cstdio>
 #include <cstdlib>
@@ -101,7 +103,53 @@ static void emittedContractIsNotSource() {
   if(fact(reader)||fact(outer)||reader->getArg(0)->hasNonNullAttr()||verifyModule(module,&errs()))std::exit(5);
   ++cases;
 }
+
+static void callbackRequirement(StringRef name,StringRef body,bool expected,
+    bool callbackType=true,unsigned addressSpace=0) {
+  LLVMContext context;SMDiagnostic error;
+  auto module=parseAssemblyString("declare void @escape(ptr)\n"
+      "define i64 @entry(ptr %cb,i1 %c) null_pointer_is_valid {\n"+
+      body.str()+"\n}\n",error,context);
+  if(!module){error.print("callback",errs());std::exit(20);}
+  module->setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
+  auto *function=module->getFunction("entry");
+  DIBuilder debug(*module);auto *file=debug.createFile("callback.c",".");
+  debug.createCompileUnit(dwarf::DW_LANG_C,file,"test",false,"",0);
+  auto *word=debug.createBasicType("word",64,dwarf::DW_ATE_unsigned);
+  auto *prototype=debug.createSubroutineType(debug.getOrCreateTypeArray({word}));
+  auto *pointer=debug.createPointerType(callbackType ? static_cast<DIType *>(prototype) : word,
+      64,0,addressSpace ? std::optional<unsigned>(addressSpace) : std::nullopt);
+  auto *signature=debug.createSubroutineType(debug.getOrCreateTypeArray({word,pointer,word}));
+  auto *scope=debug.createFunction(file,"entry","entry",file,1,signature,1,
+      DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
+  function->setSubprogram(scope);
+  debug.createParameterVariable(scope,"cb",1,file,1,pointer,true);
+  debug.finalize();
+  unsigned before=0;for(auto &i:instructions(*function))++before;
+  bool required=ebpfos::requiresIncomingCallback(*function->getArg(0));
+  unsigned count=ebpfos::describeRequiredCallbackArguments(*module);
+  unsigned after=0;for(auto &i:instructions(*function))++after;
+  if(required!=expected || count!=unsigned(expected) || before!=after ||
+      function->getArg(0)->hasNonNullAttr() || verifyModule(*module,&errs()) ||
+      ebpfos::describeRequiredCallbackArguments(*module) ||
+      (expected && (!ebpfos::checkedNonnullArgument(*function->getArg(0)) ||
+                    ebpfos::sourceNonnullArgument(*function->getArg(0))))) {
+    errs()<<"callback requirement mismatch "<<name<<" required="<<required<<" count="<<count<<'\n';
+    std::exit(21);
+  }
+  ++cases;
+}
 int main() {
+  callbackRequirement("mandatory","%v=call i64 %cb()\nret i64 %v",true);
+  callbackRequirement("optional","br i1 %c,label %call,label %done\ncall: %v=call i64 %cb()\nret i64 %v\ndone: ret i64 0",false);
+  callbackRequirement("NULL observation","%n=icmp eq ptr %cb,null\n%v=call i64 %cb()\nret i64 %v",false);
+  callbackRequirement("escape","call void @escape(ptr %cb)\n%v=call i64 %cb()\nret i64 %v",false);
+  callbackRequirement("cast target","%p=getelementptr i8,ptr %cb,i64 0\n%v=call i64 %p()\nret i64 %v",false);
+  callbackRequirement("vararg call","%v=call i64 (...) %cb()\nret i64 %v",false);
+  callbackRequirement("data pointer","%v=call i64 %cb()\nret i64 %v",false,false);
+  callbackRequirement("qualified pointer","%v=call i64 %cb()\nret i64 %v",false,true,1);
+  callbackRequirement("bundle","%v=call i64 %cb() [ \"deopt\"(i64 1) ]\nret i64 %v",false);
+  callbackRequirement("multiple returns","%v=call i64 %cb()\nbr i1 %c,label %a,label %b\na: ret i64 %v\nb: ret i64 0",true);
   emittedContractIsNotSource();
   control("fixed", {}, false, true);
   control("untrusted old", {"arg:untrusted"}, false, false);

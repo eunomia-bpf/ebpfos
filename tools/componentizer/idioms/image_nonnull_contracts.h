@@ -21,8 +21,9 @@ inline bool hasUntrustedNonnullArguments(const BTF &image) {
 // Existing address spaces and size/read-only contracts remain attached to the
 // exact physical parameter. An older verifier cannot check the new untrusted
 // combination, so retain its previous contract on that image.
-inline unsigned describeImageNonnullArguments(llvm::Module &module,
-                                              bool untrustedSupported) {
+template<class Select>
+inline unsigned describeNonnullArguments(llvm::Module &module,
+    bool untrustedSupported, Select select) {
   using namespace llvm;
   unsigned count = 0;
   for (Function &function : module) {
@@ -39,8 +40,7 @@ inline unsigned describeImageNonnullArguments(llvm::Module &module,
       if (!index || index > function.arg_size() || variable->getScope() != scope)
         return variable;
       Argument *argument = function.getArg(index - 1);
-      if ((!function.getAttributes().hasParamAttr(index - 1, InferredNonnullAttribute) &&
-           !function.getAttributes().hasParamAttr(index - 1, ClosedImageNonnullAttribute)) ||
+      if (!select(*argument) ||
           !argument->getType()->isPointerTy() ||
           argument->getType()->getPointerAddressSpace() ||
           variable->getType() != signature[index] ||
@@ -90,5 +90,60 @@ inline unsigned describeImageNonnullArguments(llvm::Module &module,
     scope->replaceRetainedNodes(MDTuple::get(module.getContext(), retained));
   }
   return count;
+}
+
+// Only an original, exact callback formal used as a mandatory call target
+// supplies this entry requirement. It grants neither a target set nor effects.
+// NULL-sensitive, escaping, cast and optional callbacks retain their ABI.
+inline bool requiresIncomingCallback(llvm::Argument &argument) {
+  using namespace llvm;
+  Function &function=*argument.getParent();auto *scope=function.getSubprogram();
+  if(!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
+      !scope || !scope->getType() || scope->getType()->getTypeArray().size()!=function.arg_size()+1)
+    return false;
+  auto *type=dyn_cast_or_null<DIType>(scope->getType()->getTypeArray()[argument.getArgNo()+1]);
+  auto ordinary=[](DIType *type) {
+    while(auto *derived=dyn_cast_or_null<DIDerivedType>(type)) {
+      if(!derived->getAnnotations().empty())return static_cast<DIType *>(nullptr);
+      auto tag=derived->getTag();
+      if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+          tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+      type=derived->getBaseType();
+    }
+    return type;
+  };
+  auto *pointer=dyn_cast_or_null<DIDerivedType>(ordinary(type));
+  if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
+      !pointer->getAnnotations().empty() || pointer->getDWARFAddressSpace() ||
+      pointer->getSizeInBits()!=function.getParent()->getDataLayout().getPointerSizeInBits(0) ||
+      !isa_and_nonnull<DISubroutineType>(ordinary(pointer->getBaseType())))return false;
+  SmallVector<CallInst *,4> calls;
+  for(Use &use:argument.uses()) {
+    if(isa<DbgInfoIntrinsic>(use.getUser()))continue;
+    auto *call=dyn_cast<CallInst>(use.getUser());
+    if(!call || !call->isCallee(&use) || call->getCalledOperand()!=&argument ||
+        call->getFunctionType()->isVarArg() || call->getCallingConv()!=CallingConv::C ||
+        call->hasOperandBundles())return false;
+    calls.push_back(call);
+  }
+  if(calls.empty())return false;
+  DominatorTree dominance(function);SmallVector<ReturnInst *,4> returns;
+  for(BasicBlock &block:function)
+    if(auto *ret=dyn_cast<ReturnInst>(block.getTerminator()))
+      if(dominance.isReachableFromEntry(&block))returns.push_back(ret);
+  return !returns.empty() && any_of(calls,[&](CallInst *call) {
+    return all_of(returns,[&](ReturnInst *ret){return dominance.dominates(call,ret);});
+  });
+}
+inline unsigned describeImageNonnullArguments(llvm::Module &module,
+                                              bool untrustedSupported) {
+  return describeNonnullArguments(module,untrustedSupported,[](llvm::Argument &argument) {
+    auto &function=*argument.getParent();unsigned index=argument.getArgNo();
+    return function.getAttributes().hasParamAttr(index,InferredNonnullAttribute) ||
+        function.getAttributes().hasParamAttr(index,ClosedImageNonnullAttribute);
+  });
+}
+inline unsigned describeRequiredCallbackArguments(llvm::Module &module) {
+  return describeNonnullArguments(module,false,requiresIncomingCallback);
 }
 } // namespace ebpfos

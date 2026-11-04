@@ -1,0 +1,310 @@
+{
+  "question": "Derive a checked non-NULL input protocol for mandatory exact source callback calls, without target/effect or lifetime grants.",
+  "selection": "/workspaces/vabi-inputs/callback-targets-2026-11-03/selection.json",
+  "roots": 310,
+  "selection_parts": {
+    "unsized_callback_arguments": 212,
+    "original_callx_target": 98
+  },
+  "frozen_lowered_inputs": "/workspaces/vabi-inputs/callback-targets-2026-11-03/candidate/prepared",
+  "frontends": {
+    "before": "/workspaces/vabi-inputs/callback-required-2026-11-04/baseline-codegen",
+    "after": "/workspaces/vabi-inputs/callback-required-2026-11-04/candidate-codegen"
+  },
+  "preprocessed": {
+    "before": "/workspaces/vabi-inputs/callback-required-2026-11-04/baseline.ii.gz",
+    "after": "/workspaces/vabi-inputs/callback-required-2026-11-04/candidate.ii.gz"
+  },
+  "build_recipe": "/workspaces/vabi-inputs/callback-required-2026-11-04/build-frontends.py",
+  "class_recipe": "/workspaces/vabi-inputs/callback-required-2026-11-04/replay-class.py",
+  "collector": "/workspaces/vabi-inputs/callback-required-2026-11-04/collect-class.py",
+  "sdk_declared_main": "286f2d810a7ef96e1bc0846968a6c9eb9baa2307",
+  "sdk": "/workspaces/vabi-inputs/callback-required-2026-11-04/sdk",
+  "source_qualification": "The frontends share one captured preprocessed source; baseline omits only describeRequiredCallbackArguments invocation. Shared source drafts are common and captured in preprocessing. Retained modified LLVM backend predates both binary links. No clean-tree or whole-image composition claim.",
+  "kernel": "/workspaces/vpointer-inputs/composed-20261104/kernel/native.bzImage",
+  "kernel_config": "/workspaces/vpointer-inputs/composed-20261104/kernel/kernel.config",
+  "kernel_source": "/workspaces/vpointer-inputs/composed-20261104/kernel-source.json",
+  "kernel_pin": "b9f8b0f3790a234ca5f596d941e75be8914ee5aa",
+  "kernel_qualification": "Common established E9 image with its custom BTF route; no kernel change or rebuild in this compiler-only repair. This is not a new current-main whole-image result.",
+  "class_native": "/workspaces/vabi-inputs/daily-2026-11-03/native49.o",
+  "class_driver": "/workspaces/vabi-inputs/variadic-2026-11-03/image_export",
+  "raw": "results/vabi-callback-required-2026-11-04",
+  "class_receipts": "/workspaces/vabi-inputs/callback-required-2026-11-04/class-receipts.json.gz",
+  "emission": {
+    "roots": 310,
+    "identical_objects": 306,
+    "identical_executable_sections": 310
+  },
+  "requirements": [
+    {
+      "root": "filemap_read_folio",
+      "requirements": [
+        [
+          "filemap_read_folio",
+          1
+        ]
+      ]
+    },
+    {
+      "root": "open_related_ns",
+      "requirements": [
+        [
+          "open_related_ns",
+          1
+        ]
+      ]
+    },
+    {
+      "root": "ns_get_path_cb",
+      "requirements": [
+        [
+          "ns_get_path_cb",
+          1
+        ]
+      ]
+    },
+    {
+      "root": "pci_for_each_dma_alias",
+      "requirements": [
+        [
+          "pci_for_each_dma_alias",
+          1
+        ]
+      ]
+    }
+  ],
+  "summary": {
+    "before": {
+      "tiers": {
+        "trusted": 268,
+        "pipeline_bug": 35,
+        "verified": 7
+      },
+      "classes": {
+        "pointer_provenance": 45,
+        "native_call_contract": 116,
+        "btf_metadata": 96,
+        "pipeline_bug": 35,
+        "native_argument_width": 1,
+        "memory_bounds": 3,
+        "btf_prototype": 4,
+        "verified": 7,
+        "register_initialization": 1,
+        "program_context": 1,
+        "loop_bound": 1
+      },
+      "callx_target_refusals": 96
+    },
+    "after": {
+      "tiers": {
+        "trusted": 268,
+        "pipeline_bug": 35,
+        "verified": 7
+      },
+      "classes": {
+        "pointer_provenance": 46,
+        "native_call_contract": 116,
+        "btf_metadata": 93,
+        "ownership": 2,
+        "pipeline_bug": 35,
+        "native_argument_width": 1,
+        "memory_bounds": 3,
+        "btf_prototype": 4,
+        "verified": 7,
+        "register_initialization": 1,
+        "program_context": 1,
+        "loop_bound": 1
+      },
+      "callx_target_refusals": 93
+    },
+    "roots": 310,
+    "attempts": 620,
+    "newly_verified": [],
+    "lost_verified": [],
+    "cleared_callx": [
+      {
+        "function": "filemap_read_folio",
+        "next_class": "ownership",
+        "next_cause": "R1 must be referenced or trusted",
+        "next_tier": "trusted"
+      },
+      {
+        "function": "ns_get_path_cb",
+        "next_class": "pointer_provenance",
+        "next_cause": "Possibly NULL pointer passed to trusted arg0",
+        "next_tier": "trusted"
+      },
+      {
+        "function": "open_related_ns",
+        "next_class": "ownership",
+        "next_cause": "R1 must be referenced or trusted",
+        "next_tier": "trusted"
+      }
+    ]
+  },
+  "e9": {
+    "recipe": "/workspaces/vabi-inputs/callback-required-2026-11-04/replay-e9.py",
+    "emission": {
+      "all_objects_identical": true,
+      "canonical_roots": 275
+    },
+    "before": {
+      "run_id": "vabi-required-callback-before",
+      "scope": "views_and_write_scopes",
+      "capabilities": "B;E;G;P;R;T;W",
+      "predicted": 20,
+      "predicted_and_passed": 3,
+      "predicted_but_failed": 17,
+      "passed_unpredicted": 0,
+      "actual_sample_verified": 3,
+      "actual_sample_total": 250,
+      "sample_tiers": {
+        "pipeline_bug": 36,
+        "trusted": 211,
+        "verified": 3
+      },
+      "sample_barriers": {
+        "unresolved_symbol": 36,
+        "memory_write_authority": 4,
+        "native_sequence": 71,
+        "native_call_contract": 72,
+        "btf_metadata": 7,
+        "field_authority": 7,
+        "btf_prototype": 7,
+        "pointer_provenance": 31,
+        "program_context": 1,
+        "memory_bounds": 4,
+        "register_initialization": 1,
+        "no_diagnostic": 1,
+        "offset_bounds": 3,
+        "return_abi": 1,
+        "verifier_limit": 1
+      },
+      "target_tiers": {
+        "trusted": 21,
+        "not_in_configuration": 4
+      },
+      "newly_verified_vs_original_trusted_sample": 3,
+      "retained_historical_successes": [
+        "lpit_read_residency_count_address",
+        "test_ti_thread_flag"
+      ],
+      "prediction_misses": [
+        "blk_rq_set_mixed_merge",
+        "static_call_site_cmp",
+        "acpi_ut_get_region_name",
+        "memcmp_pages",
+        "__kfifo_out_linear_r",
+        "acpi_pci_link_check_possible",
+        "btf_record_equal",
+        "virtqueue_reset_packed",
+        "btf_kfunc_kop_set_contains",
+        "srcu_batches_completed",
+        "nr_free_zone_pages",
+        "vp_bus_name",
+        "bpf_prog_array_delete_safe",
+        "virtqueue_dma_dev",
+        "pnp_is_active",
+        "acpi_pci_power_manageable",
+        "rb_insert_color"
+      ],
+      "passed_unpredicted_functions": [],
+      "canonical_load_attempts": 271,
+      "preflight_load_attempts": 0,
+      "unavailable_targets": [
+        "ext4_file_read_iter",
+        "unix_stream_sendmsg",
+        "tcp_sendmsg",
+        "tcp_recvmsg"
+      ]
+    },
+    "after": {
+      "run_id": "vabi-required-callback-after",
+      "scope": "views_and_write_scopes",
+      "capabilities": "B;E;G;P;R;T;W",
+      "predicted": 20,
+      "predicted_and_passed": 3,
+      "predicted_but_failed": 17,
+      "passed_unpredicted": 0,
+      "actual_sample_verified": 3,
+      "actual_sample_total": 250,
+      "sample_tiers": {
+        "pipeline_bug": 36,
+        "trusted": 211,
+        "verified": 3
+      },
+      "sample_barriers": {
+        "unresolved_symbol": 36,
+        "memory_write_authority": 4,
+        "native_sequence": 71,
+        "native_call_contract": 72,
+        "btf_metadata": 7,
+        "field_authority": 7,
+        "btf_prototype": 7,
+        "pointer_provenance": 31,
+        "program_context": 1,
+        "memory_bounds": 4,
+        "register_initialization": 1,
+        "no_diagnostic": 1,
+        "offset_bounds": 3,
+        "return_abi": 1,
+        "verifier_limit": 1
+      },
+      "target_tiers": {
+        "trusted": 21,
+        "not_in_configuration": 4
+      },
+      "newly_verified_vs_original_trusted_sample": 3,
+      "retained_historical_successes": [
+        "lpit_read_residency_count_address",
+        "test_ti_thread_flag"
+      ],
+      "prediction_misses": [
+        "blk_rq_set_mixed_merge",
+        "static_call_site_cmp",
+        "acpi_ut_get_region_name",
+        "memcmp_pages",
+        "__kfifo_out_linear_r",
+        "acpi_pci_link_check_possible",
+        "btf_record_equal",
+        "virtqueue_reset_packed",
+        "btf_kfunc_kop_set_contains",
+        "srcu_batches_completed",
+        "nr_free_zone_pages",
+        "vp_bus_name",
+        "bpf_prog_array_delete_safe",
+        "virtqueue_dma_dev",
+        "pnp_is_active",
+        "acpi_pci_power_manageable",
+        "rb_insert_color"
+      ],
+      "passed_unpredicted_functions": [],
+      "canonical_load_attempts": 271,
+      "preflight_load_attempts": 0,
+      "unavailable_targets": [
+        "ext4_file_read_iter",
+        "unix_stream_sendmsg",
+        "tcp_sendmsg",
+        "tcp_recvmsg"
+      ]
+    },
+    "sample_callx": {
+      "before": 7,
+      "after": 7
+    }
+  },
+  "validation": {
+    "host": "Existing required-memory-contracts lit helper: 26 controls pass; no new host item.",
+    "paired_kvm": "test_required_callback_arguments passes in 32.61s; eight loads, no execution; accepted controls 1 -> 2 of four.",
+    "unit_log": "results/vabi-callback-required-2026-11-04/unit.log",
+    "guest_log": "results/vabi-callback-required-2026-11-04/focused-fixed.log",
+    "initial_fixture_failure": "Earlier IPO folded the callback into a direct call and exposed an unrelated low-word return refusal. No credit. Corrected fixture retains real calls with function-local mem2reg, instcombine and simplifycfg, as in the existing result tests."
+  },
+  "cleanup": {
+    "path": "/var/tmp/vabi-callback-required",
+    "allocated_bytes": 24010752,
+    "live_references": [],
+    "time_utc": "2026-11-04T06:12:45Z"
+  },
+  "current_experiment_retained_allocated_bytes": 705556480
+}

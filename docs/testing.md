@@ -74,6 +74,14 @@ The Boolean result check in test_readonly_result_kvm.py::test_boolean_results
 uses the same backend input. It preserves the verifier's zero-or-one requirement
 and executes both valid Boolean values.
 
+The mandatory callback-input check in
+runtime/tests/test_unused_arguments_kvm.py::test_required_callback_arguments
+uses paired production backends (EBPFOS_UNUSED_ARGUMENT_CODEGEN and
+EBPFOS_CALLBACK_BASELINE_CODEGEN). It checks the derived non-NULL requirement
+at a direct BPF call, while retaining optional NULL callbacks and rejecting
+NULL or data-pointer values at a mandatory callback interface. It is load-only;
+Native target effects and replacement publication remain separate obligations.
+
 ## Function checks
 
 Current operator priority is compiled-body loading and AOT boot matching, rung 1
