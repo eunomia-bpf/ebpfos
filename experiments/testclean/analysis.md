@@ -2591,3 +2591,67 @@ acceptance is unavailable on this Native2 artifact and remains open for the
 coherent supported inputs. The function table and central receipts preserve
 both outcomes and the complete-image hold. No new breaking code commit is
 inferred, and no peer job or scratch is touched.
+
+## Production protocol with diagnostics disabled, November 4
+
+Question: does the production compiler/verifier protocol still reject and
+execute the expected programmes on VERIFY3fb30f9f5c's diagnostic-capable kernel,
+with its stronger diagnostic contracts actually disabled?
+
+Setup: TEST extends the existing default-scope function check to record the
+kernel ablation parameter when present and require its production value zero.
+Older kernels without that diagnostic parameter keep their existing path. The
+check still runs real source extraction, lowering, backend emission and native
+comparison; no new test item, product selector or call-path check is introduced.
+It uses the declared matching E10 candidate, current shared host tools/libbpf,
+a 2 GiB guest and no diagnostic boot argument. Available memory initially falls
+to9GiB, so the existing stage wait holds the compiler/guest until the authorized
+minimum is met. Raw central output retains the wait and actual start.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Existing production protocol KVM | Pass;116.7961s stage,116.36s pytest | results/test-20261104T110532Z/receipt-summary.json |
+| Actual diagnostic parameter | Zero, read inside the booted guest | default-scope-compiler/run/verifier-ablation.gz |
+| Verification and execution | Untagged program refuses; tagged verified/native results agree; source/function/caller/runtime scope mapping passes | Existing results.csv.gz and verifier logs |
+
+Limits: this is the named matched E10 kernel and finite source-protocol fixture,
+not a newly composed latest-main full image or complete rung. The check grants
+no diagnostic A1/A2 acceptance production credit. VERIFY's separately recorded
+diagnostic replay and collector quarantine remain their own evidence. Reported
+stage duration excludes the preceding resource wait and is not a performance
+baseline. Full rung3/rung4 A retain their active owners; no Source or B replay is
+started.
+
+Conclusion: normal production execution passes on the diagnostic-capable
+candidate, and the existing function check now catches accidentally enabled
+diagnostic arms. Small deciding compiled controls and guest output remain
+retained; completed TEST scratch is cleaned. No new product failure requires a
+lane handoff.
+
+## Current experimental task version protocol, November 4
+
+Question: does the existing task-selected entry function still switch and roll
+back correctly through thread and non-task contexts after PLT292813c9af?
+
+Setup: TEST runs the existing function_check through make kvm-test with the
+matching retained experimental PLT image and prepared controller, module and
+BPF bodies. The current shared runner uses a finite 2 GiB guest and preserves
+the existing small-guest resource behavior. No kernel link, full Source or
+cost-measurement replay is started.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Existing task-entry KVM function | Pass;9.6849s stage,9.32s pytest | results/test-20261104T110952Z/receipt-summary.json |
+| Selection and switching | Independent thread decisions, switch/rollback/resume boundaries and non-task defaults pass | task-entries/checks.csv.gz, threads.csv.gz and context/update receipts |
+| Cleanup | BPF retirement and module unload succeed without kernel warnings | task-entries/thread-retirement.csv.gz, rmmod.rc.gz and dmesg.gz |
+
+Limits: these are the declared retained experimental inputs with the current
+runner. This is not production architecture, a new current-main module build,
+a cost threshold or complete-source scope qualification. The independent
+Native2/AOT5 per-view configuration failure remains visible; the task control
+does not clear it. The earlier current component-container pass remains
+separate. Durations describe qualification work, not performance acceptance.
+
+Conclusion: the task protocol passes its real KVM regression check. The table
+and central terminal receipts are updated, with primary per-scope limitations
+preserved. All guest evidence remains and completed TEST scratch is cleaned.

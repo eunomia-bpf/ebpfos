@@ -73,10 +73,16 @@ def test_default_scope_compiler(request, tmp_path):
     run(['cc', '-O2', '-static', '-pthread', *includes, ROOT / 'runtime/measure/default_scope_load.c',
          native, library, '-lelf', '-lz', '-lzstd', '-o', loader])
     files['loader'] = loader
-    guest(tmp_path / 'guest', output, image.resolve(), files,
-          '/loader > /output/results.csv 2> /output/loader.log\necho $? > /output/status\n',
+    launch = ('if [ -r /sys/module/kernel/parameters/ebpfos_verifier_ablation ]; then\n'
+              ' /bin/busybox cat /sys/module/kernel/parameters/ebpfos_verifier_ablation'
+              ' > /output/verifier-ablation\nfi\n'
+              '/loader > /output/results.csv 2> /output/loader.log\necho $? > /output/status\n')
+    guest(tmp_path / 'guest', output, image.resolve(), files, launch,
           'run', memory_mib=2048, timeout_seconds=180, retire_staging=True)
     assert gzip.decompress((output / 'run/status.gz').read_bytes()).strip() == b'0'
+    diagnostic = output / 'run/verifier-ablation.gz'
+    if diagnostic.is_file():
+        assert gzip.decompress(diagnostic.read_bytes()).strip() == b'0'
     rows = list(csv.DictReader(io.StringIO(gzip.decompress((output / 'run/results.csv.gz').read_bytes()).decode())))
     assert [(r['case'], r['loaded'], r['return_value']) for r in rows] == [('plain', '0', '0'), ('native', '1', '7'), ('tagged', '1', '7')]
     log = gzip.decompress((output / 'run/tagged.verifier.gz').read_bytes()).decode()
