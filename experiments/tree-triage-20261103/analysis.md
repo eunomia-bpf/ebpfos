@@ -2234,8 +2234,9 @@ paths were clean initially and include only TREE work. No verifier/runtime/
 compiler check, resource policy, new CLI or test registration is added.
 
 The experiment driver and its Kbuild Makefile fixture were committed in
-a301fdf1a7 before running; all executable inputs are committed repository code.
-Private scratch contains configuration and execution data. The existing three
+a301fdf1a7 before running; executable project sources are committed repository
+code. The maintained launcher stages those sources and standard host utilities;
+generated outputs are configuration and execution data. The existing three
 host tests exercise both real entry scripts and their Makefile entry points.
 The KVM driver stages the actual shell scripts, actual upstream merge_config,
 actual GNU utilities and the committed fixture. Each version executes ten real
@@ -2266,7 +2267,8 @@ Run existing tests/test_build_scripts.py with --noconftest and a private
 basetemp. Reproduce guest validation with committed backlog023.py --mode before
 on the parent source, then --mode after on5e9d65be35, the same private --output
 and retained /workspaces/ptview-inputs/bzImage. The helper is sourced directly
-from the repository; no script is written into private input/scratch paths.
+from the supplied repository source. No ad hoc script is authored in private
+paths; the maintained guest launcher transports the committed inputs as usual.
 Raw data under /var/tmp/tree-backlog023 may retire after this extract is pushed.
 
 REVIEW-088 is left with the REPRO/IMAGE owner: run.py has a recent dirty draft,
