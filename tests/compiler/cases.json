@@ -260,6 +260,74 @@
     "unknown": []
   },
   {
+    "path": "tools/componentizer/idioms/test_incoming_address_copies.py",
+    "required": [
+      {
+        "options": [
+          "--tools"
+        ],
+        "dest": "tools"
+      },
+      {
+        "options": [
+          "--out"
+        ],
+        "dest": "out"
+      }
+    ],
+    "args": {
+      "tools": {
+        "bundle": {
+          "mutable": {
+            "source": "idioms/test_mutable_address_copies.cpp",
+            "plugin": false
+          },
+          "incoming": {
+            "source": "idioms/test_incoming_address_copies.cpp",
+            "plugin": false
+          },
+          "user": {
+            "source": "idioms/test_user_address_values.cpp",
+            "plugin": false
+          }
+        }
+      },
+      "out": {
+        "temporary": "out"
+      }
+    },
+    "external": [],
+    "unknown": []
+  },
+  {
+    "path": "tools/componentizer/idioms/test_source_pointer_words.py",
+    "required": [
+      {
+        "options": [
+          "--tool"
+        ],
+        "dest": "tool"
+      },
+      {
+        "options": [
+          "--out"
+        ],
+        "dest": "out"
+      }
+    ],
+    "args": {
+      "tool": {
+        "source": "effects/field_writes.cpp",
+        "plugin": false
+      },
+      "out": {
+        "temporary": "out"
+      }
+    },
+    "external": [],
+    "unknown": []
+  },
+  {
     "path": "tools/componentizer/indirect/test-module-asm.py",
     "required": [
       {

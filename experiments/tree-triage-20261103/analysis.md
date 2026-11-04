@@ -1490,3 +1490,57 @@ analysis/CSV extract is pushed, then are retired. All own jobs are terminal and
 private use is below15GiB; no large output grows the near-full /workspaces volume.
 No foreign scratch is removed. Next missing-check row is083, then092/093 and
 eligible duplicates under the operator's order.
+
+## REVIEW-083: restore original source-address and writer checks
+
+The deleted four C++ controls still exercise live sourcePointerWordOperands,
+writableSourceRecordArgument, markReadGraphContracts and scalar-object-writer
+preparation. Restore all four byte-for-byte froma16c00daf9^. Restore the
+field-writes pointer-word driver with direct input-byte equality, retaining
+its actual production tool and removing the retired --before branch. Extend
+the existing incoming-address-copy test driver to reuse the historical mutable,
+incoming and user C fixtures through one maintained tools bundle. This retains
+the old assertion groups without rebuilding unrelated plugins or restoring
+the deleted BTF-test helper import. One lit case runs the pointer control and
+the two registered helpers. The only cases.json edits are their two descriptors.
+
+Host tests pass11 pointer representation controls,21 actual field-writes cases
+with repeated output/input equality,33 mutable-writer function checks and
+31 incoming-read cases. Extraction preserves the read graph after its body is
+deleted; a retained read declaration cannot override a present writer body.
+User-address preparation retains the original source domain and inferred writer
+extent, excludes owned storage, and passes LLVM instruction comparison. New
+drivers call the existing shared production headers and executable, not a
+second implementation. These are compiler/evidence controls; no represented
+writer body, actual BPF program or runtime replacement is executed.
+
+Three transitive headers have foreign drafts: scalar_source_storage.h,
+source_pointer_storage.h and writable_byte_arguments.h (latest committed owner
+ADMIT; current uncommitted authors are not independently established).
+A temporary Clang VFS snapshot supplies their HEAD versions without changing
+the shared files; all five focused binaries and the complete controls also
+pass with that snapshot, matching current-tree observations. The dirty
+btf_type_pass.cpp (latest committed owner VPOINTER) is left to its draft owner;
+this row adds no plugin edit or new whole-plugin qualification claim.
+
+Those HEAD-header binaries run in actual KVM on retained ptview bzImage.
+All48 guest commands return0. Pointer/nullability tables and their repeats
+match host outputs, all21 source IR files remain unchanged, mutable/incoming
+results match, and user-domain/owned-storage/llvm-diff checks pass.
+KVM starts at25GiB available after a fresh free-g check with default resources.
+The actual lit case passes again after removing the retired comparison branch.
+Collection passes232 host pytest plus62 lit, total294. Four historical C++
+controls and the two focused helper bodies total488 lines, plus3 RUN directives
+and their manifest descriptors; production-code growth is zero.
+
+Historical fixture equality, four exact restored C++ files, two isolated
+descriptor insertions, scope/code-growth self-review and focused diff checks
+pass. Rung4 A is terminal pass; corrected rung3 A is still pending, so protected
+shared producers remain deferred. Next priorities are092/093, then duplicates
+that are clear of the protected paths and foreign drafts.
+
+Private commands, original fixtures, current/HEAD controls and guest receipts stay
+only under /var/tmp/tree-review083 and the two exact owned lit execution
+directories until this analysis/CSV extract is pushed, then are retired.
+All own jobs are terminal and private usage is below15GiB. No large output is
+copied to /workspaces and no foreign scratch or draft is removed.
