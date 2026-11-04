@@ -26,6 +26,14 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     prepare_export(source, output)
     assert json.loads((output/'files.json').read_text())[authority.name] == str(authority)
     assert (output/'image.tsv').read_text() == 'body.o\tentry\tbody\tauto\tframes.tsv\t123\n'
+    # '-' is the plan's absent optional-frame-table sentinel, not a file.
+    original_plan = (source/'image.tsv').read_text()
+    (source/'image.tsv').write_text(original_plan.replace('\tframes.tsv\t', '\t-\t'))
+    absent = tmp_path/'without-frames'
+    prepare_export(source, absent)
+    assert '-' not in json.loads((absent/'files.json').read_text())
+    assert (absent/'image.tsv').read_text() == 'body.o\tentry\tbody\tauto\t-\t123\n'
+    (source/'image.tsv').write_text(original_plan)
     from runtime.link.image import prepare as prepare_image
     (source/'body.o').write_bytes(b'transport-only object fixture')
     entries = [dict(object=str(source/'body.o'), program='entry', target='body', tier='verified')]

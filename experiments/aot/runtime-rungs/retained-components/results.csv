@@ -108,3 +108,7 @@ runtime-packed-input-matching-loader-kvm,pass,11.426321846432984,results/link-ru
 retained-reprepare-before,pipeline_bug_stale_staging_link,,results/link-runtime-reprepare-20261104/before-error.txt
 retained-reprepare-host,pass,0.7888108873739839,results/link-runtime-reprepare-20261104/host-status.json
 retained-reprepare-native1-kvm,pass,17.511560862883925,results/link-runtime-reprepare-20261104/focused-kvm-status.json
+optional-frames-host-before,fail_sentinel_manifest,0.8558549247682095,results/link-runtime-frame-sentinel-20261104/host-before-status.json
+optional-frames-runtime-before,input_staging_failure_before_verifier,20.27949094120413,results/link-runtime-frame-sentinel-20261104/before-status.json
+optional-frames-host,pass,2.857682090252638,results/link-runtime-frame-sentinel-20261104/host-status.json
+optional-frames-native1-kvm,pass,22.67268803808838,results/link-runtime-frame-sentinel-20261104/kvm-status.json

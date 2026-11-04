@@ -187,5 +187,12 @@
     "run": "/workspaces/nums-inputs/build/runtime-reprepare/run.json",
     "guest_memory_mib": 2048,
     "scope": "Repeated retained-object staging after producer replacement/retirement; finite mixed-tier Native1 load/publication/parity/detach, not complete runtime."
+  },
+  "optional_frame_sentinel_20261104": {
+    "raw": "results/link-runtime-frame-sentinel-20261104",
+    "inputs": "/workspaces/nums-inputs/build/runtime-optional-frames",
+    "run": "/workspaces/nums-inputs/build/runtime-optional-frames/run.json",
+    "guest_memory_mib": 2048,
+    "scope": "Omit absent legacy-frame sentinel from guest files; keep it in the actual load plan. Finite matching Native1 runtime only."
   }
 }

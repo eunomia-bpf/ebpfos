@@ -50,7 +50,9 @@ def prepare(source, output):
         # be re-emitted or retired after preparation without changing it.
         staged = source/obj
         object_path = staged if staged.is_file() else Path(entry['object'])
-        paths = {obj: str(object_path.resolve()), frames: str(source/frames)}
+        paths = {obj: str(object_path.resolve())}
+        if frames != '-':
+            paths[frames] = str(source/frames)
         for name, path in paths.items():
             if name in files and files[name] != path:
                 raise ValueError('Guest input name has two source files: '+name)

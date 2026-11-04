@@ -418,3 +418,24 @@ The existing `runtime/link/image.py` preparation now replaces a stale staged obj
 The initial unstarted wait on the Makefile test lock was withdrawn after identifying that the full rung4 sequence owns it. This is an infrastructure wait, not a guest or compiler failure. The focused2048MiB native/linked check ran separately after the12GiB memory preflight, with24GiB available; it starts no composition, whole-image link or heavy guest. Its actual command and terminal receipt are separate from the withdrawn wait. The priority rung4 job and every foreign input/scratch were untouched.
 
 Limits and conclusion: repeated staging now reaches the same finite mixed-tier runtime transaction instead of failing on an old symlink. The private helper is qualified for loading only; only bound syscalls receive publication/detach credit. Restoration is the synchronous kernel receipt, without an independent post-detach byte snapshot. Complete Native1 runtime, broad Source closure and sibling inline holders remain unqualified. Complete-run and shared-headroom holds remain active, LIVE owns AOT live replacement, and MEASURE owns the six numbers.
+
+## Absent legacy frame tables in prepared manifests, 2026-11-04
+
+Question: does the existing guest manifest preserve the load plan's optional-frame sentinel when reusing actually verified retained bodies?
+
+Setup: the same matching Native1 image and loader as above, with the retained verified stub/private body prepared as `verified` and the original state-writing Source syscall prepared as `auto`. Normal preparation gives the verified entries a `-` frame-table field. The export manifest incorrectly maps that sentinel to `bundle/-`, an absent file. The real `image-workloads` invocation boots its native arm, then fails staging the linked arm with `FileNotFoundError`; it reaches no linked-guest verifier or JIT. This is a transport failure, not a body-emission or admission decision. Raw data is under `results/link-runtime-frame-sentinel-20261104/`.
+
+The shared `tools/aot/prepare.py` now includes only a named frame table in the guest file manifest. The `-` value remains unchanged in `image.tsv`, and the existing loader already treats it as absent. Real named tables, original object paths and verifier-first policy are unchanged. The existing host case gains the absent-table case, with no additional test node or new loader rule.
+
+| Check | Result | Evidence under the raw directory |
+|---|---|---|
+| Actual prepared manifest before repair | Names nonexistent `bundle/-` | `before-missing-files.json` |
+| Existing host case before repair | Fails sentinel exclusion assertion | `host-before-status.json`, `host-before.log` |
+| Original runtime invocation | Fails linked-input staging before verification,20.2795s | `before-status.json`, `before.log` |
+| Host case after repair | Pass,2.8577s outer invocation | `host-status.json`, `host.log` |
+| Matching Native1 runtime with corrected manifest | Pass,22.6727s | `kvm-status.json`, `kvm/` |
+| Native workload parity and bound syscall publication/detach | Pass | `kvm/comparison.csv`, `transaction-extract.json` |
+
+Both invocations use2048MiB guests. The prerequisite waits while memory is below12GiB before starting; memory recovery is infrastructure behavior, not a compiler/verifier failure. The shared loader executes the unchanged normal verification and trusted retry: the stub/private body verify, the state writer's native sequence is refused by normal verification and loads as trusted. Only bound syscalls publish.
+
+Limits and conclusion: a valid absent optional-frame field no longer creates a missing-file failure before load. The finite runtime matches the native file-mask, accept-error, BusyBox and virtio/console outputs and reports synchronous restoration of its published entries. The private body remains load-only; no independent post-detach byte snapshot, complete runtime, broad Source closure or sibling inline-holder acceptance is claimed. No complete composition, whole-image link or heavy guest starts; both standing resource holds remain active. LIVE owns AOT live replacement and MEASURE owns the numbers.
