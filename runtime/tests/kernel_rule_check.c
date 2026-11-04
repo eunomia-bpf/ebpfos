@@ -98,9 +98,10 @@ static uint32_t sampling_hash(uint64_t identity)
 #include "kernel_rule_callbacks_check.h"
 #include "kernel_rule_plt_check.h"
 #include "kernel_rule_plt_cost.h"
+#include "kernel_rule_plt_dispatch.h"
 int main(void)
 {
- if(getenv("L6_PLT_COST")) {
+ if(getenv("L6_PLT_COST")||getenv("L6_PLT_DISPATCH_COST")) {
   int flags=personality(0xffffffffUL);
   if(flags<0){perror("cost personality");return 2;}
   if(!(flags&ADDR_NO_RANDOMIZE)) {
@@ -114,12 +115,14 @@ int main(void)
  check("device_file",!!dev,1);check("device_numbers",fscanf(dev,"%u:%u",&major,&minor),2);fclose(dev);
  check("device_node",!mknod("/dev/l6-rules",S_IFCHR|0600,makedev(major,minor))||errno==EEXIST,1);
  if(getenv("L6_PLT_COST"))return plt_cost_checks();
+ if(getenv("L6_PLT_DISPATCH_COST")&&!strcmp(getenv("L6_PLT_DISPATCH_COST"),"stock"))return plt_dispatch_checks(NULL,-1,1);
  struct btf *base=btf__parse("/sys/kernel/btf/vmlinux",NULL);
  check("vmlinux_btf",libbpf_get_error(base),0);
  struct btf *types=btf__parse_split("/sys/kernel/btf/kernel_rule_fixture",base);
  check("module_types",libbpf_get_error(types),0);
  int btf=module_btf();check("module_btf_fd",btf>=0,1);
  if(getenv("L6_PLT_POC"))return plt_checks(types,btf);
+ if(getenv("L6_PLT_DISPATCH_COST"))return plt_dispatch_checks(types,btf,0);
  int type=btf__find_by_name_kind(types,"l6_methods",BTF_KIND_STRUCT),variable=btf__find_by_name_kind(types,"l6_original",BTF_KIND_VAR);
  check("methods_type",type>0,1);check("original_table",variable>0,1);
  const char *bodies[]={"l6_step_canary","l6_poll_canary"};uint64_t value[2];int programs[2];

@@ -25,6 +25,8 @@
 #define L6_PLT_CONTEXT 0x622
 #define L6_PLT_INFO 0x623
 #define L6_PLT_UNRELATED 0x624
+#define L6_PLT_CODE 0x625
+struct l6_plt_code { __u64 entry_address, jump_address; __u32 token; __s32 error; unsigned char entry[16], jump[512]; };
 struct l6_plt_range { __u64 start, end, pages4k, pages2m, pages1g, first_pfn; };
 struct l6_plt_info {
  __u64 task_bytes, mm_bytes, private_task_binding_bytes, private_root;

@@ -20,6 +20,17 @@ static u32 l6_plt_token(void)
  return 0;
 #endif
 }
+static long l6_plt_read_code(unsigned long argument)
+{
+ struct l6_plt_code code={.entry_address=(unsigned long)l6_plt_target,.token=l6_plt_token()};
+ code.error=copy_from_kernel_nofault(code.entry,l6_plt_target,sizeof(code.entry));
+ if(!code.error)for(unsigned i=0;i+5<=sizeof(code.entry);++i)if(code.entry[i]==0xe9) {
+  s32 relative;memcpy(&relative,code.entry+i+1,4);
+  code.jump_address=code.entry_address+i+5+relative;
+  code.error=copy_from_kernel_nofault(code.jump,(void *)code.jump_address,sizeof(code.jump));break;
+ }
+ return copy_to_user((void __user *)argument,&code,sizeof(code))?-EFAULT:0;
+}
 static void l6_plt_timer(struct timer_list *timer)
 {
  struct l6_plt_context *ctx = timer_container_of(ctx, timer, timer);
@@ -59,6 +70,7 @@ BODY static u64 l6_plt_unrelated_timed(u64 iterations)
 static long l6_plt_command(struct l6_object *object, unsigned number, unsigned long argument)
 {
  struct l6_plt_sample s;
+ if (number == L6_PLT_CODE) return l6_plt_read_code(argument);
  if (number == L6_PLT_INFO) return l6_plt_pages(argument);
  if (number == L6_PLT_CALL) return l6_plt_target(7);
  if (copy_from_user(&s, (void __user *)argument, sizeof(s))) return -EFAULT;

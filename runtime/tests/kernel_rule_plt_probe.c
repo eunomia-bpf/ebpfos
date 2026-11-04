@@ -15,7 +15,7 @@ struct l6_object;
 #include "kernel_rule_plt_fixture.h"
 static long command(struct file *file, unsigned number, unsigned long argument)
 {
- if (number < L6_PLT_CALL || number > L6_PLT_UNRELATED) return -EINVAL;
+ if (number < L6_PLT_CALL || number > L6_PLT_CODE) return -EINVAL;
  return l6_plt_command(NULL, number, argument);
 }
 static const struct file_operations l6_files = {.owner=THIS_MODULE,.unlocked_ioctl=command};

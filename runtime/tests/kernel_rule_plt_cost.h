@@ -98,12 +98,12 @@ static void plt_syscall_cost(FILE *out,const char *mode,int forking)
  }
  for(int i=0;i<CPU_SETSIZE;++i)if(CPU_ISSET(i,&plt_counter_cpus)&&plt_counters[i].fd>=0)close(plt_counters[i].fd);
 }
-static void plt_function_cost(FILE *out,int fd,const char *mode,unsigned versions,int unrelated)
+static void plt_function_cost(FILE *out,int fd,const char *mode,unsigned versions,int unrelated,int expected)
 {
  for(unsigned trial=0;trial<8;++trial) {
   struct l6_plt_sample sample={.iterations=1000000};
   check("cost_function_sample",ioctl(fd,unrelated?L6_PLT_UNRELATED:L6_PLT_SAMPLE,&sample),0);
-  check("cost_function_result",sample.result,17000000);
+  check("cost_function_result",sample.result,(uint64_t)expected*sample.iterations);
   fprintf(out,"%s,%s,%u,%u,%llu,%llu,%llu,%d,%llu,%llu,%llu,calling_task\n",unrelated?"unrelated_function":"source_function",mode,versions,trial,(unsigned long long)sample.iterations,(unsigned long long)sample.ns,(unsigned long long)sample.instructions,sample.perf_error,(unsigned long long)sample.enabled,(unsigned long long)sample.running,(unsigned long long)sample.result);fflush(out);
  }
 }
@@ -131,6 +131,6 @@ static int plt_cost_checks(void)
  fputs("mode,page_bytes,virtual_pages,resident_pages,shared_pages,data_pages",process);fputc(10,process);fclose(process);
  plt_syscall_cost(out,"no_rule",0);
  plt_process_snapshot("before_fork");plt_syscall_cost(out,"no_rule",1);plt_process_snapshot("after_fork");
- plt_function_cost(out,fd,"no_rule",1,0);plt_function_cost(out,fd,"no_rule",1,1);
+ plt_function_cost(out,fd,"no_rule",1,0,17);plt_function_cost(out,fd,"no_rule",1,1,17);
  plt_memory_snapshot(fd,"after_no_rule");fclose(out);close(fd);return 0;
 }

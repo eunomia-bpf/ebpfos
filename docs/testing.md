@@ -313,3 +313,20 @@ process maps record the parent layout before and after fork measurement;
 references, and postinterval deferred cleanup is outside instruction totals.
 The paired boot order and image preparation belong to the PLT experiment's
 config and raw results, rather than to a second test runner.
+
+
+`runtime/tests/test_kernel_rule_kvm.py::test_task_entry_dispatch_cost` uses
+`EBPFOS_PLT_ROUTE=stock|current|plt` and the same prepared input directory
+interface. Build `kernel_rule_plt_probe.c` against each image, reuse one
+controller, and compile `kernel_rule_plt_versions.bpf.c` with biases 11 through
+25 as `body-18.o` through `body-32.o`. Version counts include the original body.
+Parked single-thread processes keep 1/3/15 different scopes alive; serial
+first resolution fixes the emitted comparison order. The controller measures
+unselected, first-selected and last-selected calls, an unrelated entry, and
+direct entry links to the exact same BPF FDs. Each cell has eight million-call
+samples. It records entry/stub bytes, memory leaf observations, and 32 switch
+and rollback round trips per version count. Settlement includes checked IPC
+acknowledgements and is distinct from the update round trip. Immediate default
+snapshots can precede final stub retirement. Module unload is observed with a
+bounded wait and final diagnostics; the scalar control does not establish
+general Linux workload speed or deliberately held in-flight retirement.

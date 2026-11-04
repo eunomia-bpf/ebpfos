@@ -1,6 +1,6 @@
 {
   "question": "Can task-selected direct entry stubs improve Linux changes, time and memory over syscall tables and per-mm views?",
-  "state": "F1, F2 and F4 five-boot protocols complete; matched no-rule cost matrix complete with raw C1 instruction misses; selected costs and remaining PoC cases pending",
+  "state": "F1/F2/F4 and five-boot no-rule/dispatch matrices complete; C1/C3/C5 raw criteria misses; held-caller, process/file and compatibility cases pending",
   "workspace": "yunwei356/ebpfos-dev",
   "inputs": "/workspaces/plt-inputs",
   "scratch": "/var/tmp/plt-poc",
@@ -29,7 +29,8 @@
     "Working kernel source includes preserved foreign drafts; no clean-source claim.",
     "io_uring PF_USER_WORKER/PF_IO_WORKER tasks are not PF_KTHREAD; inherited or worker-resolved tokens can remain selected. Generic user task_work callbacks are not guaranteed default.",
     "Reused task_view metadata still embeds an NR_syscalls table per shared request/view; no per-task table in PLT. Global selected-mode memory remains unmeasured.",
-    "Outside-core removable-hook inventory is a conservative 65-line minimum; legacy syscall backend adds 118 core lines and ptview implementation 477. No hooks removed."
+    "Outside-core removable-hook inventory is a conservative 65-line minimum; legacy syscall backend adds 118 core lines and ptview implementation 477. No hooks removed.",
+    "M1 literal no-direct-map-split requirement misses after normal JIT allocation; this experiment does not isolate body allocator from stub allocator."
   ],
   "commands": {
     "objects": "make -C kernel O=/workspaces/plt-inputs/build LLVM=-18 -j2 kernel/ebpfos/function_entries.o kernel/ebpfos/rule_tasks.o kernel/ebpfos/views.o kernel/ebpfos/kernel_rule.o arch/x86/entry/syscall_64.o kernel/fork.o",
@@ -56,11 +57,10 @@
   ],
   "timing_state": "Five interleaved stock/current/PLT no-rule O2 groups complete. Fixed process maps; same controller/probe code. All 330 PMU samples hardware-valid. C1 literal instruction threshold missed; attribution and counter-window limits are explicit.",
   "remaining": [
-    "Deliberately held in-flight body/stub retirement stress and exact first-user-return observation beyond the current acknowledgement protocol.",
-    "Rule-unselected/selected costs at 2/4/16 versions, matched link update/rollback, selected memory and allocated page-table pages.",
-    "Stock text differences, outside-nucleus line list and removable current-route hooks.",
-    "Process-plus-file selection on ovl_fsync; execution and deferred-work map for all 25 paper targets.",
-    "ftrace/kprobe/stack-trace compatibility and unverified generator LOC."
+    "Deliberately held in-flight body/stub retirement stress and exact first-user-return observation.",
+    "Process-plus-file selection on ovl_fsync and its object-state cost.",
+    "ftrace/kprobe/stack-trace compatibility; allocated page-table page totals.",
+    "Final numbered verdict table and analysis.md with recommendation and misses."
   ],
   "kernel_commit": "1891ea03e9496adcbdf9d227d85d8cb2728ef8a9",
   "completed_functional_boots": {
@@ -164,5 +164,75 @@
       "results/plt-poc-2026-11-04/o2-retirement-final"
     ],
     "correction": "Observe exact baseline identities for up to 30 seconds, retaining timeline; capture final dmesg after retirement. No production grace-period change. The failed first boot does not prove it would have converged later."
+  },
+  "dispatch_cost": {
+    "raw": "results/plt-poc-2026-11-04/dispatch-indexed-pairs",
+    "boots_per_route": 5,
+    "samples": 3280,
+    "iterations_per_sample": 1000000,
+    "trials_per_cell_per_boot": 8,
+    "versions_include_original": [
+      2,
+      4,
+      16
+    ],
+    "bodies": "Normal verified BPF global exports returning 18..32. Selected direct controls use the exact same program FDs.",
+    "scope_liveness": "1/3/15 parked single-thread child processes; serial first resolution; all children settle after updates and observe default before exit.",
+    "stub_bytes": [
+      77,
+      103,
+      259
+    ],
+    "static_first_selected_instructions": 10,
+    "static_unselected_instructions": [
+      11,
+      15,
+      39
+    ],
+    "static_last_selected_instructions": [
+      10,
+      14,
+      38
+    ],
+    "C3_time_ns": {
+      "unselected": [
+        2.487696,
+        3.252707,
+        6.4785085
+      ],
+      "selected_first": [
+        2.114521,
+        2.127012,
+        2.056724
+      ],
+      "selected_last": [
+        2.114521,
+        2.5200385,
+        6.082575
+      ]
+    },
+    "C5_switch_ratios": [
+      2.725,
+      2.658959537572254,
+      2.264808362369338
+    ],
+    "C5_rollback_ratios": [
+      1.2125,
+      1.259175607001694,
+      1.4271844660194175
+    ],
+    "C5_interpretation": "Switch round-trip miss in every paired boot; rollback median passes. Observed settlement includes IPC/check I/O and cannot cancel the round-trip miss. Update retired instructions not measured.",
+    "limits": [
+      "Scalar dispatch experiment; not Linux workload speed. Eight samples then later direct-body controls leave shared-host drift visible in unrelated-entry controls.",
+      "PMU first-selected deltas near10.04 include interrupt/measurement work; counted stub path is exactly10 instructions.",
+      "One immediate post-detach default snapshot still points to a retiring stub; global baseline waits for ownership and module unload completes.",
+      "Both JIT-capable routes split one direct-map PMD after body/stub allocation (3552/1017 to4064/1016 leaf4k/leaf2m). PLT preserves the original module target2MB mapping; current view route splits it and changes its PFN.",
+      "CR3 comparison with mm->pgd is not a private-page-table detector; allocated page-table page totals remain unmeasured."
+    ],
+    "preflight_failures": [
+      "Original benchmark bit-mask selection fixed to existing one-based index; retained in dispatch-pairs.",
+      "Immediate module unload failed after successful current samples; observed-retirement cleanup succeeds, failure retained separately."
+    ],
+    "control_plane_samples": "32 switch and 32 rollback round trips per version count per boot; million-update stress is not measured. Million iterations apply to the function-call cells."
   }
 }

@@ -264,3 +264,75 @@ exit "$rc"
         assert [row['mode'] for row in process] == ['before_fork', 'after_fork']
         assert all(int(row['page_bytes']) > 0 and int(row['data_pages']) > 0 for row in process)
     assert not any(marker in read('dmesg') for marker in ('BUG:', 'Oops:', 'WARNING:', 'Kernel panic'))
+
+
+@pytest.mark.function_check
+@pytest.mark.guest
+def test_task_entry_dispatch_cost(request, tmp_path):
+    """Same-body direct controls isolate task dispatch at 2/4/16 versions."""
+    supplied = os.environ.get('EBPFOS_KERNEL_RULE_INPUTS')
+    if not supplied:
+        pytest.skip('set EBPFOS_KERNEL_RULE_INPUTS to prepared dispatch inputs')
+    inputs = Path(supplied)
+    route = os.environ.get('EBPFOS_PLT_ROUTE')
+    assert route in ('stock', 'current', 'plt')
+    output = request.config.getoption('--guest-results')
+    image = request.config.getoption('--kernel-image')
+    assert output and image
+    files = {name: inputs / name for name in ('controller', 'fixture.ko')}
+    if route != 'stock':
+        files.update({f'body-{value}.o': inputs / f'body-{value}.o'
+                      for value in range(18, 33)})
+    launch = '''/bin/busybox ln -s busybox /bin/sh
+/bin/busybox insmod /fixture.ko > /output/insmod.stdout 2> /output/insmod.stderr
+rc=$?
+echo "$rc" > /output/insmod.rc
+if [ "$rc" != 0 ]; then exit "$rc"; fi
+L6_PLT_DISPATCH_COST=ROUTE /controller > /output/controller.stdout 2> /output/controller.stderr
+rc=$?
+echo "$rc" > /output/controller.rc
+/bin/busybox dmesg > /output/dmesg
+if [ "$rc" != 0 ]; then exit "$rc"; fi
+wait_seconds=0
+while :; do
+ /bin/busybox rmmod kernel_rule_fixture > /output/rmmod.stdout 2> /output/rmmod.stderr
+ rc=$?
+ echo "$wait_seconds,$rc" >> /output/module-retirement.csv
+ if [ "$rc" = 0 ] || [ "$wait_seconds" = 30 ]; then break; fi
+ /bin/busybox sleep 1
+ wait_seconds=$((wait_seconds + 1))
+done
+/bin/busybox dmesg > /output/dmesg
+echo "$rc" > /output/rmmod.rc
+exit "$rc"
+'''.replace('ROUTE', route)
+    guest(tmp_path, output, image, files, launch, 'dispatch-cost', memory_mib=2048,
+          retire_staging=True, extra_qemu_args=('-cpu', 'host,pcid=off,la57=off'),
+          kernel_args='pti=off')
+
+    def read(name):
+        return gzip.decompress((output / 'dispatch-cost' / (name + '.gz')).read_bytes()).decode()
+
+    for phase in ('insmod', 'controller', 'rmmod'):
+        assert read(phase + '.rc').strip() == '0', read(phase + '.stderr')
+    checks = list(csv.DictReader(io.StringIO(read('checks.csv'))))
+    assert checks and all(row['passed'] == '1' for row in checks)
+    cost = list(csv.DictReader(io.StringIO(read('cost.csv'))))
+    assert {int(row['versions']) for row in cost} == {2, 4, 16}
+    assert all(row['iterations'] == '1000000' for row in cost)
+    assert len(cost) == (48 if route == 'stock' else 304)
+    if route != 'stock':
+        bodies = list(csv.DictReader(io.StringIO(read('body-programs.csv'))))
+        assert len(bodies) == 19
+        for versions in (2, 4, 16):
+            group = [row for row in bodies if int(row['versions']) == versions]
+            assert len(group) == versions-1 and len({row['id'] for row in group}) == len(group)
+        updates = list(csv.DictReader(io.StringIO(read('updates.csv'))))
+        for versions in (2, 4, 16):
+            for operation in ('switch', 'rollback'):
+                group = [row for row in updates if int(row['versions']) == versions
+                         and row['operation'] == operation]
+                assert len(group) == 32
+                assert all(0 < int(row['nanoseconds']) <= int(row['settled_nanoseconds'])
+                           for row in group)
+    assert not any(marker in read('dmesg') for marker in ('BUG:', 'Oops:', 'WARNING:', 'Kernel panic'))
