@@ -1,0 +1,6 @@
+{
+  "kernel_head": "47d312674ab6dfb3744d35be23be4a1c03f799ab",
+  "foreign_patch": "foreign-verifier-draft-before.patch.gz",
+  "owned_patch": "owned-kernel.patch",
+  "observation": "before edit; focused Kbuild will consume this live draft plus the owned deletion"
+}
