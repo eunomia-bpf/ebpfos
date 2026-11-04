@@ -413,3 +413,98 @@ char LICENSE[] SEC("license") = "GPL";
     assert 'callx requires a non-NULL trusted BTF function pointer'in read('before-0.verifier')
     assert 'matching typed native callback'in read('after-2.verifier')
     assert 'matching typed native callback'in read('after-3.verifier')
+
+
+@pytest.mark.guest
+def test_callback_owner_arguments(request, tmp_path):
+    """Typed callback owners retain their field prototypes and source guards."""
+    from tests.toolchain import build
+    from tools.aot.frames import frames
+    import json
+    candidate=os.environ.get('EBPFOS_UNUSED_ARGUMENT_CODEGEN')
+    baseline=os.environ.get('EBPFOS_CALLBACK_BASELINE_CODEGEN')
+    supplied=os.environ.get('EBPFOS_UNUSED_ARGUMENT_BTF')
+    if not candidate or not baseline or not supplied:
+        pytest.skip('set paired production codegens and matching image BTF')
+    output=request.config.getoption('--guest-results')/'callback-owner'
+    output.mkdir(parents=True,exist_ok=True)
+    library=libbpf();includes=['-I'+str(library.parent.parent/'uapi'),
+        '-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu']
+    commands=[]
+    def run(argv):
+        argv=list(map(str,argv));r=subprocess.run(argv,capture_output=True,text=True)
+        commands.append(dict(argv=argv,rc=r.returncode,stdout=r.stdout,stderr=r.stderr))
+        (output/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
+        r.check_returncode()
+    header=tmp_path/'header'
+    run(['cc','-O2',*includes,ROOT/'tools/componentizer/btf/btf_header.c',
+         library,'-lelf','-lz','-lzstd','-o',header])
+    (tmp_path/'native.h').write_bytes(subprocess.check_output([header,supplied,'clockevents_tick_resume']))
+    exporter=tmp_path/'exporter'
+    run(['cc','-O2','-static','-ffunction-sections','-fdata-sections','-Wl,--gc-sections',
+         *includes,'-I'+str(ROOT/'kernel/include/uapi'),ROOT/'runtime/aot/image_export.c',ROOT/'runtime/link/entry_bpf.c',
+         library,'-lelf','-lz','-lzstd','-o',exporter])
+    source=tmp_path/'owner.c'
+    source.write_text(r"""
+#include "native.h"
+#if CASE == 1
+#define ROLE __attribute__((btf_decl_tag("arg:untrusted")))
+#elif CASE == 2
+#define ROLE __attribute__((btf_decl_tag("arg:readonly")))
+#elif CASE == 3
+#define ROLE __attribute__((btf_decl_tag("arg:trusted"),btf_decl_tag("arg:nullable")))
+#elif CASE == 4
+#define ROLE __attribute__((btf_decl_tag("arg:trusted")))
+#else
+#define ROLE
+#endif
+int clockevents_tick_resume(struct clock_event_device *dev ROLE) {
+#if CASE == 3
+ if(!dev) return 0;
+#endif
+#if CASE == 4
+ if(dev->cpumask) return ((int (*)(struct clock_event_device *))dev->cpumask)(dev);
+#else
+ if(dev->tick_resume) return dev->tick_resume(dev);
+#endif
+ return 0;
+}
+""")
+    packager=build('../aot/census_unit.cpp')
+    files={'exporter':exporter};launch=''
+    for case in range(5):
+        bc=tmp_path/f'case-{case}.bc';load=tmp_path/f'load-{case}.bc'
+        run(['clang-18','-target','bpf','-O2','-g',*includes,f'-DCASE={case}',
+             '-emit-llvm','-c',source,'-o',bc])
+        run([packager,'--native-entry','.text.clockevents_tick_resume',bc,
+             'clockevents_tick_resume',load])
+        for arm,codegen in [('before',baseline),('after',candidate)]:
+            obj=tmp_path/f'{arm}-{case}.o';run([codegen,load,'-o',obj])
+            frame=tmp_path/f'{arm}-{case}.frames'
+            frame.write_text(''.join(f'{n}\t{size}\n'for n,size in frames(obj).items()))
+            plan=tmp_path/f'{arm}-{case}.tsv'
+            plan.write_text(f'/{obj.name}\tclockevents_tick_resume\tclockevents_tick_resume\tauto\t/{frame.name}\n')
+            files.update({obj.name:obj,frame.name:frame,plan.name:plan})
+            launch+=f'/exporter /{plan.name} /output/{arm}-{case} > /output/{arm}-{case}.stdout 2> /output/{arm}-{case}.stderr\n'
+    guest(tmp_path/'guest',output,request.config.getoption('--kernel-image').resolve(),
+          files,launch,'candidate',memory_mib=2048,timeout_seconds=240,retire_staging=True)
+    raw=output/'candidate';rows={}
+    for arm in ['before','after']:
+        for case in range(5):
+            path=raw/f'{arm}-{case}/loads.csv.gz'
+            row=list(csv.DictReader(io.StringIO(gzip.decompress(path.read_bytes()).decode())))
+            assert len(row)==1,row
+            rows[arm,case]=row[0]
+    (output/'verdicts.json').write_text(json.dumps({f'{a}-{c}':v for(a,c),v in rows.items()},indent=2)+'\n')
+    from tools.eval.whole_image.verifier_diagnostics import verifier_failure
+    assert "invalid mem access 'mem_or_null'"in rows['before',0]['rejection'],rows
+    # The target/type diagnostic clears, but the native-entry load still
+    # returns EOPNOTSUPP without a terminating verifier diagnostic. This
+    # is a protocol check, not proof of publication or a verified-tier gain.
+    for arm,case in [('after',0),('before',3),('after',3)]:
+        row=rows[arm,case]
+        assert row['verified_error']=='-95'and verifier_failure(row['rejection'])[0]=='no terminating verifier diagnostic',rows
+    assert all('callx requires'in rows[arm,1]['rejection']for arm in ['before','after']),rows
+    for case in [1,2,4]:
+        assert all(rows[arm,case]['tier']!='verified'and rows[arm,case]['rejection']
+                   for arm in ['before','after']),rows

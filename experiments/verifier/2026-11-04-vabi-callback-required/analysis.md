@@ -41,7 +41,7 @@ Four objects gain a callback-formal non-NULL requirement automatically: filemap_
 | ns_get_path_cb | Possibly NULL pointer passed to trusted arg0 |
 | open_related_ns | R1 must be referenced or trusted |
 
-The diagnostic classifier records two ownership failures and one pointer-provenance failure. Earlier Native-contract messages in the logs are retained; counts use the deciding diagnostic. Native-call-contract outcomes stay at 116. pci_for_each_dma_alias still reports callx and receives no cleared-root credit.
+The diagnostic classifier records two ownership failures and one pointer-provenance failure. Earlier Native-contract messages in the logs are retained; counts use the deciding diagnostic. Native-call-contract outcomes stay at 116. pci_for_each_dma_alias still fails the pre-existing Native contract for pci_real_dma_dev and receives no cleared-root credit. The earlier narrative called it a residual callx failure; the committed before/after CSV already records the Native-call contract correctly.
 
 ## Focused validation and limits
 
@@ -53,6 +53,6 @@ Both frontend binaries share captured source drafts, archived preprocessing and 
 
 ## Next and cleanup
 
-Stay on C because the target refusal count fell. Next is the remaining direct target/registration protocol, including the seven erased traceiter slots and the residual callx in pci_for_each_dma_alias. Preserve the successor pointer/ownership checks and do not follow deeper callback target chains.
+Stay on C because the target refusal count fell. Next is the remaining direct target/registration protocol, including the seven erased traceiter slots. The pci_real_dma_dev Native contract remains with VERIFY. Preserve the successor pointer/ownership checks and do not follow deeper callback target chains.
 
 Reclaimed **24010752 allocated bytes** of completed owned preprocessing, unit tools, guest and cache scratch after checking live process references. No other lane's scratch or queued inputs were removed. Frozen lowered inputs, frontend binaries, preprocessing archives, prepared objects, recipes and raw receipts remain; no prior-turn cleanup is counted again.

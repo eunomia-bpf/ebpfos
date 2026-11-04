@@ -147,6 +147,7 @@ int main(int argc,char **argv) {
  for(Function &function:*module)if(!function.isDeclaration())
   ebpfos::lowerConstantByteCopies(function);
  ebpfos::describeRequiredCallbackArguments(*module);
+ ebpfos::describeCallbackOwnerArguments(*module);
  ebpfos::describeReadonlyResults(*module);
  ebpfos::describeNullResults(*module);
  ebpfos::describeTypedReadonlyResults(*module);

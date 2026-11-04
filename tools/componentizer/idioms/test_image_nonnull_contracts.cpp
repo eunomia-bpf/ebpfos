@@ -139,7 +139,81 @@ static void callbackRequirement(StringRef name,StringRef body,bool expected,
   }
   ++cases;
 }
+
+static void ownerRequirement(StringRef name,StringRef body,bool expected,
+    StringRef original="",bool inferred=false,bool constant=false,bool data=false,
+    StringRef typeAnnotation="") {
+  LLVMContext context;SMDiagnostic error;
+  auto module=parseAssemblyString("define i64 @entry(ptr %owner,i1 %c) {\n"+
+      body.str()+"\n}\n",error,context);
+  if(!module){error.print("owner",errs());std::exit(30);}
+  module->setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
+  auto *function=module->getFunction("entry");
+  DIBuilder debug(*module);auto *file=debug.createFile("owner.c",".");
+  debug.createCompileUnit(dwarf::DW_LANG_C,file,"test",false,"",0);
+  auto *word=debug.createBasicType("word",64,dwarf::DW_ATE_unsigned);
+  auto *prototype=debug.createSubroutineType(debug.getOrCreateTypeArray({word}));
+  auto *code=debug.createPointerType(data ? static_cast<DIType *>(word):prototype,64);
+  auto *field=debug.createMemberType(file,"callback",file,1,64,64,0,DINode::FlagZero,code);
+  DINodeArray typeAnnotations;
+  if(!typeAnnotation.empty())typeAnnotations=debug.getOrCreateArray({
+      MDTuple::get(context,{MDString::get(context,"btf_decl_tag"),
+                           MDString::get(context,typeAnnotation)})});
+  DIType *record=DICompositeType::getDistinct(context,dwarf::DW_TAG_structure_type,
+      "owner",file,1,file,nullptr,64,64,0,DINode::FlagZero,
+      debug.getOrCreateArray({field}),0,nullptr,nullptr,"",nullptr,
+      nullptr,nullptr,nullptr,nullptr,typeAnnotations);
+  if(constant)record=debug.createQualifiedType(dwarf::DW_TAG_const_type,record);
+  auto *pointer=debug.createPointerType(record,64);
+  auto *signature=debug.createSubroutineType(debug.getOrCreateTypeArray({word,pointer,word}));
+  auto *scope=debug.createFunction(file,"entry","entry",file,1,signature,1,
+      DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
+  function->setSubprogram(scope);
+  SmallVector<Metadata *,1> annotations;
+  if(!original.empty())annotations.push_back(MDTuple::get(context,{
+      MDString::get(context,"btf_decl_tag"),MDString::get(context,original)}));
+  debug.createParameterVariable(scope,"owner",1,file,1,pointer,true,DINode::FlagZero,
+      debug.getOrCreateArray(annotations));
+  debug.finalize();
+  if(inferred)function->getArg(0)->addAttr(Attribute::get(context,ebpfos::InferredMemoryContractAttribute));
+  unsigned before=0;for(auto &i:instructions(*function))++before;
+  unsigned count=ebpfos::describeCallbackOwnerArguments(*module);
+  unsigned after=0;for(auto &i:instructions(*function))++after;
+  bool trusted=false;
+  for(auto *node:scope->getRetainedNodes())if(auto *v=dyn_cast<DILocalVariable>(node))
+    for(auto &a:v->getAnnotations()->operands())
+      trusted|=cast<MDString>(cast<MDNode>(a)->getOperand(1))->getString()=="arg:trusted";
+  if(count!=unsigned(expected) || trusted!=expected || before!=after ||
+      function->getArg(0)->hasNonNullAttr() || verifyModule(*module,&errs()) ||
+      ebpfos::describeCallbackOwnerArguments(*module)) {
+    errs()<<"owner requirement mismatch "<<name<<" count="<<count<<'\n';std::exit(31);
+  }
+  ++cases;
+}
 int main() {
+  const char *checkedOwner=R"(
+    %fn=load ptr,ptr %owner
+    %ok=icmp ne ptr %fn,null
+    br i1 %ok,label %call,label %done
+  call: %v=call i64 %fn()
+    ret i64 %v
+  done: ret i64 7
+  )";
+  ownerRequirement("typed owner",checkedOwner,true);
+  ownerRequirement("source ABI layout",checkedOwner,true,"",false,false,false,"bpf:abi-align:8");
+  ownerRequirement("malformed ABI layout",checkedOwner,false,"",false,false,false,"bpf:abi-align:3");
+  ownerRequirement("semantic source tag",checkedOwner,false,"",false,false,false,"__rcu");
+  ownerRequirement("inferred byte view",checkedOwner,true,"arg:nonnull",true);
+  ownerRequirement("inferred untrusted byte view",checkedOwner,true,"arg:untrusted",true);
+  ownerRequirement("explicit untrusted",checkedOwner,false,"arg:untrusted");
+  ownerRequirement("read-only role",checkedOwner,false,"arg:readonly",true);
+  ownerRequirement("const source",checkedOwner,false,"",false,true);
+  ownerRequirement("data field",checkedOwner,false,"",false,false,true);
+  ownerRequirement("unguarded optional field","%fn=load ptr,ptr %owner\n%v=call i64 %fn()\nret i64 %v",false);
+  ownerRequirement("optional object access",
+      std::string("br i1 %c,label %live,label %early\nlive:\n")+checkedOwner+
+      "\nearly: ret i64 0",false);
+
   callbackRequirement("mandatory","%v=call i64 %cb()\nret i64 %v",true);
   callbackRequirement("optional","br i1 %c,label %call,label %done\ncall: %v=call i64 %cb()\nret i64 %v\ndone: ret i64 0",false);
   callbackRequirement("NULL observation","%n=icmp eq ptr %cb,null\n%v=call i64 %cb()\nret i64 %v",false);

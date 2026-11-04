@@ -82,6 +82,15 @@ at a direct BPF call, while retaining optional NULL callbacks and rejecting
 NULL or data-pointer values at a mandatory callback interface. It is load-only;
 Native target effects and replacement publication remain separate obligations.
 
+The callback-owner check in
+runtime/tests/test_unused_arguments_kvm.py::test_callback_owner_arguments
+uses the paired production backends and matching Native BTF
+(EBPFOS_UNUSED_ARGUMENT_BTF). It keeps guarded callback fields typed at the
+input boundary, preserves explicit untrusted/readonly/nullable roles and
+rejects data-pointer casts. It checks target/type diagnostic progress separately
+from the retained image's EOPNOTSUPP Native-entry load refusal; no control
+is attached or executed.
+
 ## Function checks
 
 Current operator priority is compiled-body loading and AOT boot matching, rung 1

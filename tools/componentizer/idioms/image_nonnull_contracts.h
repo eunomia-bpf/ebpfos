@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "image_nonnull_arguments.h"
+#include "../scope/tiers.h"
 #include "../btf_image.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
@@ -23,7 +24,7 @@ inline bool hasUntrustedNonnullArguments(const BTF &image) {
 // combination, so retain its previous contract on that image.
 template<class Select>
 inline unsigned describeNonnullArguments(llvm::Module &module,
-    bool untrustedSupported, Select select) {
+    bool untrustedSupported, Select select, llvm::StringRef contract="arg:nonnull") {
   using namespace llvm;
   unsigned count = 0;
   for (Function &function : module) {
@@ -49,31 +50,42 @@ inline unsigned describeNonnullArguments(llvm::Module &module,
           })) return variable;
       SmallVector<Metadata *, 8> annotations;
       bool blocked = false, untrusted = false;
+      const bool owner = contract == "arg:trusted";
+      const bool inferred = function.getAttributes().hasParamAttr(
+          index - 1, InferredMemoryContractAttribute);
       if (auto *array = variable->getAnnotations().get())
         for (const MDOperand &operand : array->operands()) {
-          annotations.push_back(operand.get());
           auto *tuple = dyn_cast_or_null<MDNode>(operand.get());
-          if (!tuple || tuple->getNumOperands() != 2) continue;
-          auto *kind = dyn_cast_or_null<MDString>(tuple->getOperand(0));
-          auto *value = dyn_cast_or_null<MDString>(tuple->getOperand(1));
-          if (!kind || !value || kind->getString() != "btf_decl_tag") continue;
-          StringRef tag = value->getString();
-          untrusted |= tag == "arg:untrusted";
-          if (tag.starts_with("arg:") && tag != "arg:untrusted" &&
-              tag != "arg:readonly" && !tag.starts_with("arg:sz:")) blocked = true;
+          auto *kind = tuple && tuple->getNumOperands()==2 ?
+              dyn_cast_or_null<MDString>(tuple->getOperand(0)) : nullptr;
+          auto *value = kind ? dyn_cast_or_null<MDString>(tuple->getOperand(1)) : nullptr;
+          StringRef tag = kind && value && kind->getString()=="btf_decl_tag" ?
+              value->getString() : StringRef();
+          // Only a compiler-derived byte view may be replaced by the exact
+          // typed object requirement. Explicit roles and read-only/bounds/
+          // address-space/nullable contracts remain authoritative.
+          if (owner && inferred && (tag=="arg:nonnull" || tag=="arg:untrusted"))
+            continue;
+          annotations.push_back(operand.get());
+          if (owner) {
+            blocked |= tag.starts_with("arg:");
+          } else {
+            untrusted |= tag=="arg:untrusted";
+            if (tag.starts_with("arg:") && tag!="arg:untrusted" &&
+                tag!="arg:readonly" && !tag.starts_with("arg:sz:")) blocked=true;
+          }
         }
-      // trusted already excludes NULL; nullable/context/address roles must
-      // not be silently changed by a new fact about a different interface.
       if (blocked || (untrusted && !untrustedSupported)) return variable;
       annotations.push_back(MDTuple::get(module.getContext(), {
           MDString::get(module.getContext(), "btf_decl_tag"),
-          MDString::get(module.getContext(), "arg:nonnull")}));
+          MDString::get(module.getContext(), contract)}));
       auto *replacement = DILocalVariable::get(module.getContext(), scope,
           variable->getName(), variable->getFile(), variable->getLine(),
           variable->getType(), index, variable->getFlags(),
           variable->getAlignInBits(), MDTuple::get(module.getContext(), annotations));
       argument->addAttr(Attribute::get(module.getContext(),InferredMemoryContractAttribute));
       replacements[variable] = replacement;
+      if (owner) ebpfos::scope::record(function,"B");
       ++count;
       return replacement;
     };
@@ -145,5 +157,142 @@ inline unsigned describeImageNonnullArguments(llvm::Module &module,
 }
 inline unsigned describeRequiredCallbackArguments(llvm::Module &module) {
   return describeNonnullArguments(module,false,requiresIncomingCallback);
+}
+
+// A byte view cannot retain a callback field's prototype. Require the exact
+// source object only when this function reads such a field as a call target,
+// and a bounded access to that same input dominates every normal return.
+// This is an entry requirement, not trust inferred from loaded address bits.
+inline bool requiresCallbackOwner(llvm::Argument &argument) {
+  using namespace llvm;
+  auto qualified=[](DINodeArray annotations) {
+    auto *array=annotations.get();if(!array)return false;
+    for(const MDOperand &operand:array->operands()) {
+      auto *tuple=dyn_cast_or_null<MDNode>(operand.get());
+      auto *kind=tuple && tuple->getNumOperands()==2 ?
+          dyn_cast_or_null<MDString>(tuple->getOperand(0)):nullptr;
+      auto *value=kind ? dyn_cast_or_null<MDString>(tuple->getOperand(1)):nullptr;
+      if(kind && value && kind->getString()=="btf_decl_tag") {
+        StringRef spelling=value->getString();uint64_t alignment=0;
+        if(spelling.consume_front("bpf:abi-align:") &&
+            !spelling.getAsInteger(10,alignment) && isPowerOf2_64(alignment))
+          continue; // Preserved physical-layout metadata, not a type qualifier.
+      }
+      return true;
+    }
+    return false;
+  };
+  auto ordinary=[&](DIType *type,bool mutableObject=false) {
+    while(auto *d=dyn_cast_or_null<DIDerivedType>(type)) {
+      if(qualified(d->getAnnotations()))return static_cast<DIType *>(nullptr);
+      auto tag=d->getTag();
+      if(mutableObject && (tag==dwarf::DW_TAG_const_type || tag==dwarf::DW_TAG_volatile_type))
+        return static_cast<DIType *>(nullptr);
+      if(tag!=dwarf::DW_TAG_typedef && tag!=dwarf::DW_TAG_const_type &&
+          tag!=dwarf::DW_TAG_volatile_type && tag!=dwarf::DW_TAG_restrict_type)break;
+      type=d->getBaseType();
+    }
+    return type;
+  };
+  auto &function=*argument.getParent();auto *scope=function.getSubprogram();
+  if(!argument.getType()->isPointerTy() || argument.getType()->getPointerAddressSpace() ||
+      argument.hasByValAttr() || argument.hasStructRetAttr() || argument.hasInAllocaAttr() ||
+      argument.hasPreallocatedAttr() || !scope || !scope->getType())return false;
+  auto signature=scope->getType()->getTypeArray();
+  if(signature.size()!=function.arg_size()+1)return false;
+  auto *pointer=dyn_cast_or_null<DIDerivedType>(ordinary(
+      dyn_cast_or_null<DIType>(signature[argument.getArgNo()+1])));
+  const auto &layout=function.getParent()->getDataLayout();
+  if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
+      pointer->getDWARFAddressSpace() || qualified(pointer->getAnnotations()) ||
+      pointer->getSizeInBits()!=layout.getPointerSizeInBits(0))return false;
+  auto *record=dyn_cast_or_null<DICompositeType>(ordinary(pointer->getBaseType(),true));
+  if(!record || record->getTag()!=dwarf::DW_TAG_structure_type || record->isForwardDecl() ||
+      record->getName().empty() || qualified(record->getAnnotations()) ||
+      !record->getSizeInBits() || record->getSizeInBits()%8)return false;
+  uint64_t bytes=record->getSizeInBits()/8;
+  SmallVector<Value *,8> pending{&argument};SmallPtrSet<Value *,16> seen;
+  while(!pending.empty()) {
+    Value *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
+    for(User *user:value->users()) {
+      if(isa<PtrToIntInst>(user))return false;
+      if(auto *cmp=dyn_cast<ICmpInst>(user))
+        if(isa<ConstantPointerNull>(cmp->getOperand(0)) ||
+            isa<ConstantPointerNull>(cmp->getOperand(1)))return false;
+      if((isa<GetElementPtrInst>(user) || isa<BitCastInst>(user) ||
+          isa<PHINode>(user) || isa<SelectInst>(user)) && user->getType()->isPointerTy())
+        pending.push_back(user);
+    }
+  }
+  auto displacement=[&](Value *address)->std::optional<uint64_t> {
+    Value *base=nullptr;APInt offset(128,0);
+    if(!image_nonnull_detail::constantAddress(address,layout,base,offset) ||
+        base!=&argument || offset.isNegative() || offset.getActiveBits()>64)return {};
+    return offset.getZExtValue();
+  };
+  SmallPtrSet<DIType *,16> active;
+  std::function<bool(DIType *,uint64_t)> callable=[&](DIType *type,uint64_t offset) {
+    type=ordinary(type);if(!type || !active.insert(type).second)return false;
+    auto leave=make_scope_exit([&]{active.erase(type);});
+    if(auto *p=dyn_cast<DIDerivedType>(type))
+      return !offset && p->getTag()==dwarf::DW_TAG_pointer_type &&
+          !p->getDWARFAddressSpace() && !qualified(p->getAnnotations()) &&
+          p->getSizeInBits()==layout.getPointerSizeInBits(0) &&
+          isa_and_nonnull<DISubroutineType>(ordinary(p->getBaseType()));
+    auto *r=dyn_cast<DICompositeType>(type);
+    if(!r || r->isForwardDecl() || qualified(r->getAnnotations()))return false;
+    if(r->getTag()==dwarf::DW_TAG_array_type) {
+      auto *element=ordinary(r->getBaseType());uint64_t bits=element ? element->getSizeInBits():0;
+      return bits && bits%8==0 && r->getSizeInBits()%bits==0 &&
+          offset<r->getSizeInBits()/8 && callable(element,offset%(bits/8));
+    }
+    if(r->getTag()!=dwarf::DW_TAG_structure_type)return false;
+    for(auto *node:r->getElements())if(auto *member=dyn_cast<DIDerivedType>(node)) {
+      if(member->getTag()!=dwarf::DW_TAG_member || member->isBitField() ||
+          member->getOffsetInBits()%8 || member->getSizeInBits()%8)continue;
+      uint64_t begin=member->getOffsetInBits()/8,size=member->getSizeInBits()/8;
+      if(offset>=begin && offset-begin<size && callable(member->getBaseType(),offset-begin))
+        return true;
+    }
+    return false;
+  };
+  DominatorTree dominance(function);
+  bool called=false;
+  for(Instruction &instruction:instructions(function))if(auto *call=dyn_cast<CallBase>(&instruction)) {
+    if(call->isInlineAsm())continue;
+    auto *load=dyn_cast<LoadInst>(call->getCalledOperand()->stripPointerCasts());
+    if(!load || !load->getType()->isPointerTy() || load->getType()->getPointerAddressSpace())continue;
+    auto offset=displacement(load->getPointerOperand());
+    if(offset && *offset<=bytes && layout.getPointerSize(0)<=bytes-*offset &&
+        callable(record,*offset)) {
+      // Retain the source NULL test of this exact loaded value. A typed
+      // object entry does not make optional callback fields non-null.
+      if(!image_nonnull_detail::sourceNonnullByBranch(load,*call,dominance))return false;
+      called=true;
+    }
+  }
+  if(!called)return false;
+  SmallVector<ReturnInst *,4> returns;
+  for(BasicBlock &block:function)if(auto *ret=dyn_cast<ReturnInst>(block.getTerminator()))
+    if(dominance.isReachableFromEntry(&block))returns.push_back(ret);
+  if(returns.empty())return false;
+  for(Instruction &instruction:instructions(function)) {
+    Value *address=nullptr;Type *type=nullptr;
+    if(auto *load=dyn_cast<LoadInst>(&instruction)) {
+      address=load->getPointerOperand();type=load->getType();
+    } else if(auto *store=dyn_cast<StoreInst>(&instruction)) {
+      address=store->getPointerOperand();type=store->getValueOperand()->getType();
+    }
+    if(!address || !type || !type->isSized())continue;
+    auto offset=displacement(address);auto size=layout.getTypeStoreSize(type);
+    if(offset && !size.isScalable() && size.getFixedValue() && *offset<=bytes &&
+        size.getFixedValue()<=bytes-*offset &&
+        all_of(returns,[&](ReturnInst *ret){return dominance.dominates(&instruction,ret);}))
+      return true;
+  }
+  return false;
+}
+inline unsigned describeCallbackOwnerArguments(llvm::Module &module) {
+  return describeNonnullArguments(module,false,requiresCallbackOwner,"arg:trusted");
 }
 } // namespace ebpfos
