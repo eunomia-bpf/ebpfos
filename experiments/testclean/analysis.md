@@ -3909,3 +3909,37 @@ Conclusion: corrected rung4 A/B now pass. The native ABI producer control
 passes while coherent native/AOT regeneration and remaining live binding
 failures stay open with their existing owners. Own TEST jobs are terminal,
 scratch empty; TESTCUT and foreign drafts are untouched.
+
+
+## Callback requirements across source branches, November 4
+
+Question: does the shared callback-input proof retain mandatory calls made
+at different sites on returning source branches while preserving invalid
+caller refusals and the zero-count path?
+
+Setup: existing required-callback KVM check after VABId3b4302c86, paired
+callback-call-union production frontends and their matched retained count
+protocol kernel/BTF. Current shared runner/libbpf,2048MiB guest; no duplicate
+Source, kernel build or full rung export. Own generated control inputs are
+retained in the raw compiled-controls archive before terminal scratch cleanup.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Existing callback load/refusal and zero-count execution KVM | Pass,28.928729s outer/28.15s pytest | results/test-20261104T184435Z/receipt-summary.json |
+
+Both paired load drivers and the execution driver exit0; the existing
+assertions preserve typed-caller, prototype and qualifier refusals. Only
+zero-count paths execute: no Native callback execution is claimed. This
+qualifies the focused paired profile, not a current-main kernel rebuild,
+whole-image admission gain, binding/effect/lifetime permission or full runtime.
+No failure handoff is needed for the passing check.
+
+The aggregate AOT-boot function row is aligned with the already captured
+terminal rung4 B pass. Retained rung1-4 A/B passes stay separate from fresh
+rung1/corrected3 incomplete replays; global Native1 ENOENT and fresh Native2/
+AOT5 EPROTOTYPE remain failed. Per-scope code/inputs did not change, so its
+existing matched component pass is retained without another guest.
+
+Conclusion: the branch-union callback check passes; canonical acceptance
+and open publication failures keep their existing scopes. All own jobs are
+terminal, own scratch removed and foreign edits untouched.

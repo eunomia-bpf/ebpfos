@@ -365,3 +365,4 @@ test-20261104T182257Z,required rung4 pre-B per-definition comparison,published-n
 test-20261104T184051Z,corrected rung4 production AOT link; owner receipt,pass,294.139568,results/test-20261104T184051Z/rung4-B-receipt.json,IMAGE698f925af7
 test-20261104T184051Z,corrected rung4 real native/AOT functional B; owner receipt,pass,308.088780,results/test-20261104T184051Z/rung4-B-receipt.json,IMAGE; MEASURE pre-B comparison published
 test-20261104T184051Z,post-LTO native ABI metadata and layout KVM; owner receipt,pass,77.721000,results/test-20261104T184051Z/native-abi-owner-receipt.json,LIVE1d7c47093f; resident finite ABI failure unchanged
+test-20261104T184435Z,source branch-union callback load/refusal and zero-count KVM,pass,28.928729,results/test-20261104T184435Z/receipt-summary.json,TEST after VABId3b4302c86
