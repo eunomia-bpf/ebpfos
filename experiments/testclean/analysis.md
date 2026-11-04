@@ -2164,3 +2164,37 @@ owner's forward repair passes actual native/AOT KVM execution. The enabled-
 kernel integration also passes. All completed TEST scratch is cleaned; raw
 receipts, source snapshots and durable workload inputs remain retained.
 TESTCUT retains ownership of unit cleanup.
+
+## Same-input Native1 runtime retry terminal intake, November 4
+
+Question: does LINK's full Native1 retry complete after the existing
+per-component memory prerequisite, using its unchanged retained inputs?
+
+Setup: TEST adopts LINKd19a9db1e1's terminal receipts from the sole runtime
+controller1119525 and frozen Native1/Source/catalog/tools. TEST launches no
+new composition or runtime guest. The original command and failure remain
+under resource-20261104T072455; the raw TEST intake retains their exact bytes.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Full same-input runtime retry | Fails; parent1 after8333.9482s, component24 linker SIGKILL | results/test-20261104T074744Z/failure-summary.json |
+| Retained results and owner cleanup | Earlier interrupted component22/23 complete; original failure saved before exact successor25 retirement; own scratch absent | Owner successor-retirement.json and cleanup.json |
+| Complete runtime KVM publication/parity/restoration | Not reached | No completed plan or execution receipt |
+
+The retry waits through low memory before actual component starts, but a
+start-time sample does not reserve memory against later allocations. The
+cgroup OOM-kill counter increases without an available per-victim kernel record.
+Preserve SIGKILL and the memory observation separately; neither identifies a
+breaking compiler/verifier/JIT commit or justifies a native exception. The
+successor's deliberate SIGTERM is separate from the original linker SIGKILL.
+
+Limits: this is terminal preparation evidence, not a new KVM run or a
+verification-class result. Earlier finite KVM controls stay passing within
+their stated scope; the full runtime function remains failed to complete.
+LINK already owns the original error and cleanup. This TEST commit record
+carries the exact rerun and causal limits; no duplicate runtime producer is
+started while the existing rung4 A check continues.
+
+Conclusion: the full runtime retry still fails before publication. Completed
+results remain reusable by LINK, and the function table now reflects the
+terminal owner result. The distinct rung3, rung4 and LIVE jobs are preserved.
