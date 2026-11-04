@@ -1242,3 +1242,19 @@ adds zero registered cases. All own jobs are terminal; only this row's private
 scratch was removed, with bytes and users in cleanup.json. Raw source, mapping
 controls, compiler/fixture logs, bitcode/objects, memory observations, commands
 and guest receipts remain in results/tree-triage-20261103/review068/.
+
+
+### REVIEW-075: hand the one measurement command to MEASURE
+
+The approved row still held in two clean LINK records. Only its nominated
+current-retry sentence and runtime_task_view.scalar_input_repair.scope are
+reworded to MEASURE runs the one command. Publication/restoration remain pending
+as recorded; existing host/KVM results and historical records are preserved.
+No recipe, command, metric, denominator, runner or production code changes.
+
+Focused content self-review confirms exactly one sentence replacement in the
+analysis and one JSON string replacement. JSON parses and its complete value
+structure matches baseline except that one scope string. Registered test delta
+is zero. This is wording only: no measurement, compiler or guest execution is
+claimed or required by the edit. No private scratch or build job was created.
+Raw diff and structural validation: results/tree-triage-20261103/review075/.
