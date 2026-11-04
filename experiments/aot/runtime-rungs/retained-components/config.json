@@ -13,7 +13,9 @@
     "recipe": "/workspaces/nums-inputs/repaired-components.json",
     "tools": "results/link-nums-runtime-repair/catalog/tools.json",
     "raw": "results/link-nums-runtime-repair/catalog",
-    "scope": "Same-agent repair and measurement disclosed. Focused retained-intake controls pass; full runtime unaccepted."
+    "scope": "Same-agent repair and measurement disclosed. Focused retained-intake controls pass; full runtime unaccepted.",
+    "retired_preparation": "/workspaces/nums-inputs/build/repaired-prepared",
+    "preparation_rebuild": "/workspaces/nums-inputs/build/runtime-component-control/rebuild/retired-repaired-prepared/README.md"
   },
   "catalog_memory_repair": {
     "raw": "results/link-nums-runtime-repair/catalog-memory",
@@ -217,5 +219,13 @@
     "mechanism": "entry_link",
     "keep_native": false,
     "scope": "Actual global publication fails ENOENT after successful body load. Previous kernel_rule syscall passes remain separate; no global workload/restoration acceptance."
+  },
+  "retired_repaired_preparation_20261104": {
+    "raw": "results/link-retired-cohort-inputs-20261104",
+    "path": "/workspaces/nums-inputs/build/repaired-prepared",
+    "retained_metadata": "/workspaces/nums-inputs/build/runtime-component-control/rebuild/retired-repaired-prepared",
+    "net_owned_allocation_reduction_bytes": 15567523840,
+    "observed_available_gain_bytes": 15579230208,
+    "scope": "Owned obsolete repaired-native preparation output retired; current runtime-native and finite inputs preserved. Original lowered units retained, rebuild needed before old preparation receipts can be reused. No runtime execution or coverage claim."
   }
 }

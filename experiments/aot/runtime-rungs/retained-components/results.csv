@@ -122,3 +122,4 @@ retained-replay-host-initial,pass,0.36456779297441244,results/link-runtime-repla
 retained-replay-metadata-before,fail_old_producer_write,0.43473896011710167,results/link-runtime-replay-20261104/host-metadata-before-status.json
 retained-replay-final-native1-kvm,pass,8.716918466612697,results/link-runtime-replay-20261104/final-kvm-status.json
 finite-native1-global-entry,publication_ENOENT_after_body_load,13.80109771899879,results/link-runtime-global-entry-20261104/transaction-extract.json
+retired-old-repaired-preparation,released_owned_output_only,22.97774143330753,results/link-retired-cohort-inputs-20261104/retirement.json
