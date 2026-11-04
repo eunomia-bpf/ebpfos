@@ -1,0 +1,104 @@
+{
+  "run_id": "20261104-kops-fault-store",
+  "source_snapshot": {
+    "main": "90b9e2c3ef982cccf0fdce83bc54a51ee875c356",
+    "kernel": "e8a43f3011cb02c73c4b26a16535bbf26e6177e1"
+  },
+  "kernel_build": {
+    "returncode": 0,
+    "seconds": 348.2027736157179,
+    "max_child_rss_kib": 3686868,
+    "source": {
+      "main": "90b9e2c3ef982cccf0fdce83bc54a51ee875c356",
+      "kernel": "e8a43f3011cb02c73c4b26a16535bbf26e6177e1"
+    }
+  },
+  "host": {
+    "returncode": 0
+  },
+  "qualification": {
+    "returncode": 0
+  },
+  "families": {
+    "fault-stores": {
+      "paired_cases": 1024,
+      "differences": 0,
+      "family": "fault-stores",
+      "comparison": "paired output values",
+      "inline_call_alternatives": false,
+      "late_memory": false,
+      "following_alignment": false,
+      "atomic_witness": false,
+      "plain_offsets": false,
+      "instructions": [
+        "MOV8mr",
+        "MOV16mr",
+        "MOV32mr",
+        "MOV64mr"
+      ],
+      "canonical_stock_load": false,
+      "stock_load": true,
+      "admission_btf": "/var/tmp/kops-fault-store-20261104/build/vmlinux",
+      "admission_image": "/var/tmp/kops-fault-store-20261104/build/arch/x86/boot/bzImage",
+      "execution_image": "/workspaces/kops-inputs/fault-store-20261104/kernel/bzImage"
+    },
+    "fault-store-immediates": {
+      "paired_cases": 1024,
+      "differences": 0,
+      "family": "fault-store-immediates",
+      "comparison": "paired output values",
+      "inline_call_alternatives": false,
+      "late_memory": false,
+      "following_alignment": false,
+      "atomic_witness": false,
+      "plain_offsets": false,
+      "instructions": [
+        "MOV8mi",
+        "MOV16mi",
+        "MOV32mi",
+        "MOV64mi32"
+      ],
+      "canonical_stock_load": false,
+      "stock_load": true,
+      "admission_btf": "/var/tmp/kops-fault-store-20261104/build/vmlinux",
+      "admission_image": "/var/tmp/kops-fault-store-20261104/build/arch/x86/boot/bzImage",
+      "execution_image": "/workspaces/kops-inputs/fault-store-20261104/kernel/bzImage"
+    },
+    "protected-calls": {
+      "paired_cases": 1024,
+      "differences": 0,
+      "family": "protected-calls",
+      "comparison": "paired output values",
+      "inline_call_alternatives": false,
+      "late_memory": false,
+      "following_alignment": false,
+      "atomic_witness": false,
+      "plain_offsets": false,
+      "instructions": [
+        "CALL64pcrel32",
+        "LEA64r",
+        "ADD64ri8",
+        "XOR64ri32",
+        "RET64"
+      ],
+      "canonical_stock_load": false,
+      "stock_load": true,
+      "admission_btf": "/var/tmp/kops-fault-store-20261104/build/vmlinux",
+      "admission_image": "/var/tmp/kops-fault-store-20261104/build/arch/x86/boot/bzImage",
+      "execution_image": "/workspaces/kops-inputs/fault-store-20261104/kernel/bzImage"
+    }
+  },
+  "controls": {
+    "cases": 64,
+    "accepted": 41,
+    "rejected": 23,
+    "executed": 0,
+    "jit_length_pairs": 16
+  },
+  "raw": "/workspaces/repository/results/kops-fault-store-20261104",
+  "limitations": [
+    "No induced page-fault dispatch: native oracle covers normal memory only.",
+    "NTSTORE descriptors and existing faulting loads are unchanged and not qualified by this record.",
+    "Full-image native_sequence count is not replayed by focused controls."
+  ]
+}

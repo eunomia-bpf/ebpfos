@@ -122,7 +122,7 @@ inline bool readOnlyKoperation(llvm::CallBase &call) {
 // Retain the decoded source instruction's fixed scalar memory footprint when
 // the instruction is implemented by a single-instruction KOperation. This describes
 // an access, not incoming pointer authority; callers still need the object.
-inline void describeKoperationMemory(llvm::CallInst &call, unsigned argument,
+inline void describeKoperationMemory(llvm::CallBase &call, unsigned argument,
                                      unsigned bytes, bool writes) {
   auto &context = call.getContext();
   call.setMetadata("ebpfos.koperation.memory", llvm::MDNode::get(context, {
@@ -134,7 +134,13 @@ struct KoperationMemoryAccess { unsigned bytes; bool writes; };
 inline std::optional<KoperationMemoryAccess> koperationMemoryAccess(
     llvm::CallBase &call, llvm::Use &use) {
   auto *instruction = llvm::dyn_cast<llvm::CallInst>(&call);
-  if (!instruction || !koperationFunction(*instruction) ||
+  auto *branch = llvm::dyn_cast<llvm::CallBrInst>(&call);
+  auto *assembly = llvm::dyn_cast<llvm::InlineAsm>(call.getCalledOperand());
+  auto *store = existingKoperationMetadata(call, "ebpfos.asm.protected-store");
+  bool ordinaryStore = branch && assembly && assembly->hasSideEffects() &&
+      store && !store->getNumOperands() && call.getType()->isVoidTy() &&
+      (call.arg_size()==1 || call.arg_size()==2) && branch->getNumIndirectDests()==1;
+  if ((!ordinaryStore && (!instruction || !koperationFunction(*instruction))) ||
       !call.isArgOperand(&use) || call.hasOperandBundles()) return {};
   auto *record = existingKoperationMetadata(call, "ebpfos.koperation.memory");
   if (!record || record->getNumOperands() != 3) return {};
@@ -149,6 +155,9 @@ inline std::optional<KoperationMemoryAccess> koperationMemoryAccess(
       (bytes->getZExtValue() != 1 && bytes->getZExtValue() != 2 &&
        bytes->getZExtValue() != 4 && bytes->getZExtValue() != 8) ||
       !use->getType()->isPointerTy() || use->getType()->getPointerAddressSpace()) return {};
+  if (ordinaryStore && (argument->getZExtValue()!=0 || writes->isZero() ||
+      (call.arg_size()==2 && !call.getArgOperand(1)->getType()->isIntegerTy(bytes->getZExtValue()*8))))
+    return {};
   return KoperationMemoryAccess{unsigned(bytes->getZExtValue()), !writes->isZero()};
 }
 }

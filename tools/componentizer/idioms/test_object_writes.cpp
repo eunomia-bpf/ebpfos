@@ -53,5 +53,21 @@ int main(int argc,char **argv) {
   builder.SetInsertPoint(llvm::BasicBlock::Create(context,"entry",function));
   builder.CreateStore(builder.getInt64(0),function->getArg(0));builder.CreateRetVoid();
   assert(ebpfos::writesThroughObject(*function->getArg(0),image));
+  for(unsigned mode=0;mode<4;mode++) {
+    auto *owner=llvm::Function::Create(ft,llvm::GlobalValue::ExternalLinkage,
+        "protected-store"+std::to_string(mode),module);
+    auto *entry=llvm::BasicBlock::Create(context,"entry",owner);
+    auto *normal=llvm::BasicBlock::Create(context,"normal",owner);
+    auto *fault=llvm::BasicBlock::Create(context,"fault",owner);
+    builder.SetInsertPoint(entry);
+    auto *assembly=llvm::InlineAsm::get(ft,"","r,!i,~{memory}",true);
+    auto *call=builder.CreateCallBr(ft,assembly,normal,{fault},{owner->getArg(0)});
+    if(mode!=3)call->setMetadata("ebpfos.asm.protected-store",llvm::MDNode::get(context,{}));
+    ebpfos::describeKoperationMemory(*call,0,mode==2?3:8,mode!=1);
+    builder.SetInsertPoint(normal);builder.CreateRetVoid();
+    builder.SetInsertPoint(fault);builder.CreateRetVoid();
+    assert(ebpfos::writesThroughObject(*owner->getArg(0),image)==(mode==0));
+    cases++;
+  }
   llvm::outs()<<"OBJECT_WRITER_CONTROLS "<<cases+1<<"\n";btf__free(data);
 }

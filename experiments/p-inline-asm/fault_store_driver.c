@@ -1,5 +1,13 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /* One MOV load/store family with preserved carry and register aliases. */
+#if defined(NATIVE_ORACLE) && !defined(__KERNEL__)
+#include <stdint.h>
+#include <stdio.h>
+typedef uint8_t u8; typedef uint16_t u16; typedef uint32_t u32; typedef uint64_t u64;
+/* Normal-memory instruction oracle; no userspace exception dispatch is claimed. */
+#define _ASM_EXTABLE_TYPE(from,to,kind) ""
+#define SEC(name)
+#else
 #include <linux/types.h>
 #include <asm/asm.h>
 #ifdef NATIVE_ORACLE
@@ -11,6 +19,7 @@ static int __init enable_native(char *unused) { native_enabled=true; return 1; }
 __setup("fault_store_native",enable_native);
 #else
 #define SEC(name) __attribute__((section(name),used))
+#endif
 #endif
 struct request { unsigned function,seed; };
 struct answer { int result; unsigned untouched; unsigned long values[4]; };
@@ -110,6 +119,17 @@ finish:
 }
 #ifndef NATIVE_ORACLE
 char closure_license[] SEC("license")="GPL";
+#elif !defined(__KERNEL__)
+int main(void)
+{
+ for (unsigned function=0;function<2;function++) for (unsigned seed=0;seed<512;seed++) {
+  struct request request={function,seed};write_closure_driver(&request);
+  printf("CASE %u %u %d %u %lu %lu %lu %lu\n",function,seed,
+   closure_answer.result,closure_answer.untouched,closure_answer.values[0],
+   closure_answer.values[1],closure_answer.values[2],closure_answer.values[3]);
+ }
+ return 0;
+}
 #else
 static int __init fault_store_oracle(void)
 {

@@ -125,14 +125,9 @@ inline bool rebindProtectedCall(CallInst &source,Function &callee,
   std::string body;
   unsigned resultCount=callee.getReturnType()->isVoidTy()?0:1;
   unsigned label=resultCount+1+arguments.size();
-  // Keep the exception annotation's immediate recovery forward even when
-  // LLVM merges or lays out the ordinary fault continuation before this
-  // site. The local recovery stub is ordinary verifier-visible JA bytecode;
-  // normal CALL return skips it and reaches the callbr default successor.
-  body+=".8byte 229 | (2 << 16) | (3 << 32)\n";
+  body+=".8byte 229 | ((((${"+std::to_string(label)+
+      ":l} - . - 8) / 8) & 65535) << 16) | (3 << 32)\n";
   body+="call $"+std::to_string(resultCount)+"\n";
-  body+=".8byte 5 | (1 << 16)\n";
-  body+=".8byte 5 | ((((${"+std::to_string(label)+":l} - . - 8) / 8) & 65535) << 16)";
   std::string constraints=resultCount?"={r0},i":"i";
   SmallVector<Type *> types{callee.getType()};
   SmallVector<Value *> operands{&callee};

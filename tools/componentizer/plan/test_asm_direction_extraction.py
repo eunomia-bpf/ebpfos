@@ -11,7 +11,7 @@ import subprocess
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    for name in ('plugin','units','probe','out'):
+    for name in ('plugin','assembly-plugin','units','probe','out'):
         parser.add_argument('--'+name,type=Path,required=True)
     args=parser.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
     commands=[]
@@ -130,7 +130,8 @@ define i64 @protected_source(i64 %seed) {
         '-o',out/'protected-lifted.ll'],env)
     lifted=(out/'protected-lifted.ll').read_text()
     assert 'ebpfos.asm.protected-call' in lifted,lifted
-    assert '229 | (2 << 16) | (3 << 32)' in lifted,lifted
+    assert '(3 << 32)' in lifted,lifted
+    assert '.8byte 5 | (1 << 16)' not in lifted,lifted
     assert 'ebpfos.koperation.bindings' not in lifted,lifted
     run('generated-extract',[args.units.resolve(),'--input',out/'protected-lifted.ll',
         '--out',out/'generated-unit','--native-symbols',out/'native-symbols.txt',
@@ -139,5 +140,20 @@ define i64 @protected_source(i64 %seed) {
     ir=run('generated-unit',['llvm-dis-18',unit,'-o','-'])
     assert re.search(r'^define [^\n]*@protected_leaf\(',ir,re.M),ir
     body_rows.append(dict(control='generated-without-descriptor',body_retained=True,expected=True))
+    (out/'store-source.ll').write_text(r'''target triple = "x86_64-pc-linux-gnu"
+define i32 @protected_store_source(ptr %destination, i64 %value) {
+ %error = call i32 asm sideeffect "1:movq $2,($1)\0Axorl %eax,%eax\0Ajmp 2f\0A3:movl $$-14,%eax\0A2:\0A.pushsection __ex_table,\22a\22\0A.balign 4\0A.long 1b-.\0A.long 3b-.\0A.long 3\0A.popsection", "={ax},{cx},{dx},~{memory},~{flags},~{dirflag}"(ptr %destination, i64 %value)
+ ret i32 %error
+}
+''')
+    run('store-producer',['opt-18','-load-pass-plugin='+str(args.assembly_plugin.resolve()),
+        '-passes=p-x86-lower,verify','-S',out/'store-source.ll',
+        '-o',out/'store-lifted.ll'],env)
+    stores=(out/'store-lifted.ll').read_text()
+    assert 'ebpfos.asm.protected-store' in stores,stores
+    assert 'ebpfos.koperation.memory' in stores,stores
+    assert 'fault_store' not in stores,stores
+    assert '.8byte 5 | (1 << 16)' not in stores,stores
+    body_rows.append(dict(control='ordinary-store-without-descriptor',body_retained=True,expected=True))
     (out/'protected-body-rows.json').write_text(json.dumps(body_rows,indent=2)+'\n')
     print('PASS decoded DF summary and protected CALL extraction controls; host only')

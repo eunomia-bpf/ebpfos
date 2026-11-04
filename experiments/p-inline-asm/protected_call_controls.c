@@ -24,6 +24,7 @@ struct program {
  unsigned count, relocation_count;
 };
 static char verifier_log[4 * 1024 * 1024];
+static uint32_t last_jited_bytes[2];
 
 static struct program program(void)
 {
@@ -115,7 +116,7 @@ static void joined_read(struct program *p,int initialize,unsigned data,
  instruction(p,BPF_JMP|BPF_EXIT,0,0,0,0);
  writing_leaf(p);
 }
-static void joined_pointer_read(struct program *p,int initialize,int map_fd)
+static void joined_pointer_read(struct program *p,int initialize,int map_fd,int store)
 {
  /* Privileged stock loads may turn an uninitialized scalar stack word
   * into SCALAR_VALUE. Require a pointer spill before dereferencing it;
@@ -129,14 +130,19 @@ static void joined_pointer_read(struct program *p,int initialize,int map_fd)
  instruction(p,0,0,0,0,0); /* LD_IMM64 second word: map-value offset zero. */
  if (initialize) instruction(p,BPF_STX|BPF_DW|BPF_MEM,10,2,-8,0);
  slot(p);
- protected_call(p,LEAF,MAIN_RECOVERY,3);
+ if (store) {
+  branch(p,BPF_JMP|BPF_JCOND,MAIN_RECOVERY);p->insns[p->count-1].imm=3;
+  instruction(p,BPF_STX|BPF_DW|BPF_MEM,1,2,0,0);
+ } else protected_call(p,LEAF,MAIN_RECOVERY,3);
  branch(p,BPF_JMP|BPF_JA,MAIN_JOIN);
  mark(p,MAIN_RECOVERY); immediate(p,0,0);
  mark(p,MAIN_JOIN); instruction(p,BPF_LDX|BPF_DW|BPF_MEM,0,10,-8,0);
  instruction(p,BPF_LDX|BPF_DW|BPF_MEM,0,0,0,0);
  instruction(p,BPF_JMP|BPF_EXIT,0,0,0,0);
- mark(p,LEAF); instruction(p,BPF_STX|BPF_DW|BPF_MEM,1,2,0,0);
- result_exit(p);
+ if (!store) {
+  mark(p,LEAF); instruction(p,BPF_STX|BPF_DW|BPF_MEM,1,2,0,0);
+  result_exit(p);
+ }
 }
 static int contains(const char *line,size_t length,const char *needle)
 {
@@ -194,6 +200,7 @@ static unsigned load_control(FILE *logs,const char *name,struct program *p,int e
  int error=fd<0?errno:0,admitted=fd>=0;
  struct bpf_prog_info info={0}; uint32_t info_size=sizeof(info);
  int info_error=admitted?bpf_prog_get_info_by_fd(fd,&info,&info_size):0;
+ last_jited_bytes[component]=info.jited_prog_len;
  fprintf(logs,"CONTROL_BEGIN %s admitted=%d errno=%d expected=%d instructions=%u executed=0\n",
          name,admitted,error,expected,p->count);
  fprintf(logs,"CONTROL_TYPE component=%d jited_bytes=%u info_error=%d\n",component,info.jited_prog_len,info_error);
@@ -224,7 +231,7 @@ int main(void)
 #define LOAD_SYSCALL(name,expected) do { cases++; \
  failures+=load_control(logs,name,&p,expected,0); } while (0)
 
- joined_pointer_read(&p,1,pointer_map_fd); LOAD("initialized_joined_read",1);
+ joined_pointer_read(&p,1,pointer_map_fd,0); LOAD("initialized_joined_read",1);
  p=program();
  instruction(&p,BPF_ST|BPF_DW|BPF_MEM,10,0,-8,1); slot(&p);
  protected_call(&p,MIDDLE,MAIN_RECOVERY,3);
@@ -241,7 +248,7 @@ int main(void)
  instruction(&p,BPF_JMP|BPF_EXIT,0,0,0,0);
  mark(&p,WRAPPER); joined_read(&p,1,3,0);
  LOAD("nonmain_annotation",1);
- p=program(); joined_pointer_read(&p,0,pointer_map_fd); LOAD("fault_skips_stack_initialization",0);
+ p=program(); joined_pointer_read(&p,0,pointer_map_fd,0); LOAD("fault_skips_stack_initialization",0);
  p=program(); joined_read(&p,1,3,1); LOAD("entry_to_exception_branch",1);
  p=program(); joined_read(&p,1,3,2); LOAD("entry_bypasses_annotation_to_call",0);
  p=program(); slot(&p); protected_call(&p,LEAF,LEAF,3); result_exit(&p); writing_leaf(&p);
@@ -281,6 +288,39 @@ int main(void)
   mark(&p,MAIN_RECOVERY); result_exit(&p); writing_leaf(&p);
   if (annotated) LOAD("annotated_forward_may_cycle",0);
   else LOAD("ordinary_forward_may_cycle",1);
+ }
+
+ /* The same fault edge now describes ordinary stores at every scalar width. */
+ for (unsigned bytes=1;bytes<=8;bytes*=2) {
+  unsigned opcode=BPF_STX|BPF_MEM|(bytes==1?BPF_B:bytes==2?BPF_H:bytes==4?BPF_W:BPF_DW);
+  p=program();slot(&p);immediate(&p,2,42);instruction(&p,opcode,1,2,0,0);result_exit(&p);
+  char name[64];snprintf(name,sizeof(name),"plain_store_%u",bytes*8);LOAD(name,1);
+  uint32_t baseline[2]={last_jited_bytes[0],last_jited_bytes[1]};
+  for (unsigned data=1;data<=3;data+=2) {
+   p=program();slot(&p);immediate(&p,2,42);
+   branch(&p,BPF_JMP|BPF_JCOND,MAIN_RECOVERY);p.insns[p.count-1].imm=data;
+   instruction(&p,opcode,1,2,0,0);mark(&p,MAIN_RECOVERY);result_exit(&p);
+   snprintf(name,sizeof(name),"store_%u_type_%u",bytes*8,data);LOAD(name,1);
+   for (int component=0;component<2;component++) {
+    int same=baseline[component] && baseline[component]==last_jited_bytes[component];
+    failures+=!same;
+    printf("JIT_PARITY,%u,%u,%d,%u,%u,%d\n",bytes*8,data,component,
+           baseline[component],last_jited_bytes[component],same);
+   }
+  }
+ }
+ p=program();joined_pointer_read(&p,1,pointer_map_fd,1);LOAD("initialized_store_join",1);
+ p=program();joined_pointer_read(&p,0,pointer_map_fd,1);LOAD("fault_skips_pointer_store",0);
+ for (int bounded=0;bounded<2;bounded++) {
+  p=program();slot(&p);immediate(&p,2,42);immediate(&p,6,3);mark(&p,BACKWARD);
+  branch(&p,BPF_JMP|BPF_JCOND,MAIN_RECOVERY);p.insns[p.count-1].imm=3;
+  instruction(&p,BPF_STX|BPF_DW|BPF_MEM,1,2,0,0);
+  if (bounded) {
+   instruction(&p,BPF_ALU64|BPF_SUB|BPF_K,6,0,0,1);
+   instruction(&p,BPF_JMP|BPF_JNE|BPF_K,6,0,0,0);relocate(&p,BACKWARD,0);
+  } else branch(&p,BPF_JMP|BPF_JA,BACKWARD);
+  mark(&p,MAIN_RECOVERY);result_exit(&p);
+  if (bounded)LOAD("bounded_store_loop",1);else LOAD("unbounded_store_loop",0);
  }
 
  if (save_id>0 && restore_id>0) {

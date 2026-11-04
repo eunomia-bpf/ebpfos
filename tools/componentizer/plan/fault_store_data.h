@@ -3,7 +3,7 @@
 namespace koperation_data {
 inline void emitFaultStoreData(StringRef directory) {
   std::string header=banner();
-  for (bool streaming:{false,true}) for (unsigned width:{8U,16U,32U,64U}) {
+  for (bool streaming:{true}) for (unsigned width:{32U,64U}) {
     if (streaming && width<32) continue;
     std::string part=width==8?"%dil":width==16?"%di":width==32?"%edi":"%rdi";
     std::string suffix=width==8?"b":width==16?"w":width==32?"l":"q";

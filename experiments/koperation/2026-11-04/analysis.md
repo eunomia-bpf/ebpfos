@@ -859,3 +859,62 @@ The 271 actual loaded `program.o`/`load.bc` pairs are retained under
 extracted units, intermediate assembly IR and temporary export packages were
 removed after all jobs ended. Total `/workspaces/kops-inputs` is
 8,861,468,493 bytes, below the operator's 15 GB bound.
+
+### Ordinary faulting MOV stores (2026-11-04)
+
+The previous record called `fault_store64` a single-instruction operation.
+Inspection disproved that description: each regular `fault_store*` descriptor
+emitted a five-instruction status wrapper around MOV. Registering that wrapper
+would violate the governing one-instruction rule. The four regular descriptors
+are now retired. MOV already has eBPF meaning: all decoded faulting MOV stores
+use ordinary BPF ST/STX, with the source exception continuation retained as
+verifier-visible metadata. No function name participates in lowering.
+
+The existing ordinary CALL exception annotation now also describes ST/STX.
+The x86 JIT emits zero bytes for the annotation, one ordinary MOV for the store,
+and an exception-table entry with the source handler type (1 or 3) and source
+recovery block. The CALL path also loses its previous two local JA stubs;
+recovery offsets may be signed within the same function. Branching directly
+to the protected instruction while bypassing its annotation is rejected.
+No timeout counter, runtime check, fallback wrapper or new limit is inserted.
+Fault branches no longer acquire MAY_GOTO's eventual-exit witness: ordinary
+loop analysis accepts bounded loops and rejects unbounded ones. Normal
+MAY_GOTO behavior is unchanged.
+
+Soundness records for the retired operations:
+
+| Source opcode | Ordinary eBPF meaning and emitted instruction |
+| --- | --- |
+| MOV8mr / MOV8mi | Store exactly the low 8 bits; BPF STX/ST B emits MOV byte. |
+| MOV16mr / MOV16mi | Store exactly the low 16 bits; BPF STX/ST H emits MOV word. |
+| MOV32mr / MOV32mi | Store exactly the low 32 bits; BPF STX/ST W emits MOV dword. |
+| MOV64mr / MOV64mi32 | Store 64 register bits or sign-extend encoded imm32; BPF STX/ST DW emits MOV qword. |
+
+Each width retains its decoded address and memory footprint. The ordinary
+verifier checks destination authority, bounds, value type and lifetime; the
+fault edge supplies no nullable-pointer refinement. Both normal continuation
+and the original recovery block are checked from the pre-store state. The
+normal path performs the ordinary store. The JIT exception table routes a
+fault to the existing source recovery block without synthesizing a status
+write. NTSTORE's legacy wrappers remain unchanged and are not qualified here.
+Trusted lowering still retains native bytes; verifier rejection still leaves
+a function trusted through the existing loader.
+
+Focused qualification used main `90b9e2c3ef982cccf0fdce83bc54a51ee875c356`
+and kernel `e8a43f3011cb02c73c4b26a16535bbf26e6177e1` plus exactly the owned
+patches. KOperations are enabled and verifier ablation is disabled. Three
+KVM native/BPF comparisons pass: 1,024 register-store cases, 1,024 immediate
+store cases and 1,024 protected-CALL regression cases, all with zero output
+differences. Store cases cover all four widths, handler types 1/3, unaligned
+normal addresses, negative immediates and untouched neighboring bytes.
+There is no induced page-fault dispatch test; this evidence covers normal
+execution and verifier/JIT structure, not actual exception delivery.
+
+All 64 load controls match expectations: 41 accepted and 23 rejected,
+through both SYS_BPF and the component loader. They execute no body. Every
+accepted body has emitted JIT code. All 16 annotated/plain store pairs have
+identical JIT lengths. The bounded-loop, unbounded-loop, skipped pointer store,
+callee cleanup and malformed annotation controls retain their expected result.
+Fifteen host write-footprint controls and nine source extraction/DF controls
+also pass. See `fault-store-checks.csv` and `fault-store-config.json`;
+raw logs are under `results/kops-fault-store-20261104/`.

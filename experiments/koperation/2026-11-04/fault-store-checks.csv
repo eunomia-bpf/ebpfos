@@ -1,0 +1,8 @@
+check,cases,accepted,rejected,differences,scope,raw
+fault-stores,1024,,,0,normal-memory native/BPF execution,/workspaces/repository/results/kops-fault-store-20261104/fault-stores/summary.json
+fault-store-immediates,1024,,,0,normal-memory native/BPF execution,/workspaces/repository/results/kops-fault-store-20261104/fault-store-immediates/summary.json
+protected-calls,1024,,,0,normal-memory native/BPF execution,/workspaces/repository/results/kops-fault-store-20261104/protected-calls/summary.json
+verifier-load-controls,64,41,23,0,SYS_BPF and component loader; load only,/workspaces/repository/results/kops-fault-store-20261104/controls/bpf-execution.log
+jit-length-parity,16,16,0,0,annotated vs ordinary store JIT length,/workspaces/repository/results/kops-fault-store-20261104/controls/bpf-execution.log
+host-write-footprint,15,15,0,0,host object-write analysis,/workspaces/repository/results/kops-fault-store-20261104/host.log
+host-source-extraction,9,9,0,0,host DF and protected CALL/store extraction,/workspaces/repository/results/kops-fault-store-20261104/host-refresh.log

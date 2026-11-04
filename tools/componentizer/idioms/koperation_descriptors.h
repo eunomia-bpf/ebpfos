@@ -114,8 +114,6 @@ inline unsigned bindDescriptors(Module &module,const ebpfos::BTF &image,
   abis.emplace("irq_restore_if","void(unsigned long*)");
   abis.emplace("user_access_open","u64()");
   abis.emplace("user_access_close","u64(void*)");
-  for (unsigned bits : {8U,16U,32U,64U})
-    abis.emplace("fault_store"+std::to_string(bits),"u64(u64,void*,u32*)");
   for (unsigned bits : {32U,64U})
     abis.emplace("fault_ntstore"+std::to_string(bits),"u64(u64,void*,u32*)");
   abis.emplace("rdmsr","u64(u32,u32*)");

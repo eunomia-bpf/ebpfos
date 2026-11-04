@@ -424,6 +424,12 @@
       },
       {
         "options": [
+          "--assembly-plugin"
+        ],
+        "dest": "assembly_plugin"
+      },
+      {
+        "options": [
           "--units"
         ],
         "dest": "units"
@@ -456,6 +462,10 @@
       },
       "out": {
         "temporary": "out"
+      },
+      "assembly_plugin": {
+        "source": "plan/x86_ir_pass.cpp",
+        "plugin": true
       }
     },
     "external": [],

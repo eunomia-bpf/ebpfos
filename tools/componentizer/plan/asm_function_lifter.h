@@ -1156,7 +1156,7 @@ public:
           unsigned descriptor=koperation_data::descriptorId(*function.getParent(),
               load?loadOpcode.descriptor:
               std::string(streamingWidth?"fault_ntstore":"fault_store")+std::to_string(width));
-          if (!descriptor) return fail("fault MOV requires its image descriptor");
+          if ((load || streamingWidth) && !descriptor) return fail("fault MOV requires its image descriptor");
           Value *address=memoryAddress(inst,load?1:0,width/8,!load);
           // MOV r/m64,imm32 sign-extends its encoded immediate. Narrow
           // stores retain only their exact 8/16/32-bit destination word.
@@ -1165,6 +1165,34 @@ public:
                   int64_t(int32_t(inst.getOperand(5).getImm())):inst.getOperand(5).getImm()):
               read(inst.getOperand(5).getReg());
           if (!address || !value || !value->getType()->isIntegerTy(width)) return fail(error);
+          if (!load && !streamingWidth) {
+            if (item.exceptionData!=1 && item.exceptionData!=3)
+              return fail("unsupported ordinary store exception handler");
+            Value *pointer=builder.CreateIntToPtr(address,builder.getPtrTy());
+            unsigned code=(immediateWidth?2:3)|0x60|
+                (width==8?0x10:width==16?0x08:width==32?0x00:0x18);
+            uint64_t word=code|(1ULL<<8);
+            SmallVector<Type *> types{pointer->getType()};
+            SmallVector<Value *> arguments{pointer};
+            std::string constraints="{r1}";
+            if (immediateWidth)
+              word|=uint64_t(uint32_t(cast<ConstantInt>(value)->getZExtValue()))<<32;
+            else {
+              word|=2ULL<<12;types.push_back(value->getType());arguments.push_back(value);
+              constraints+=",{r2}";
+            }
+            unsigned label=arguments.size();
+            std::string body=".8byte 229 | ((((${"+std::to_string(label)+
+                ":l} - . - 8) / 8) & 65535) << 16) | ("+
+                std::to_string(item.exceptionData)+" << 32)\n.8byte "+std::to_string(word);
+            auto *signature=FunctionType::get(builder.getVoidTy(),types,false);
+            auto *assembly=InlineAsm::get(signature,body,constraints+",!i,~{memory}",true);
+            auto *branch=builder.CreateCallBr(signature,assembly,
+                blocks[instructions[i+1].offset],{blocks[*item.recovery]},arguments);
+            branch->setMetadata("ebpfos.asm.protected-store",MDNode::get(function.getContext(),{}));
+            ebpfos::describeKoperationMemory(*branch,0,width/8,true);
+            break;
+          }
           IRBuilder<> entry(&*function.getEntryBlock().getFirstInsertionPt());
           auto *status=entry.CreateAlloca(builder.getInt32Ty(),nullptr,"asm.mov.fault");
           builder.CreateStore(builder.getInt32(0),status);

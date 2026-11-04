@@ -31,6 +31,14 @@ inline bool writesThroughObject(llvm::Argument &argument,const BTF &image) {
       } else if(auto *memory=dyn_cast<MemIntrinsic>(user)) {
         if(memory->getRawDest()==value)return true;
       } else if(auto *call=dyn_cast<CallBase>(user)) {
+        if(isa<CallBrInst>(call)) {
+          for(Use &use:call->args()) {
+            if(use.get()!=value)continue;
+            auto access=koperationMemoryAccess(*call,use);
+            if(access && access->writes)return true;
+          }
+          continue;
+        }
         auto *instruction=dyn_cast<CallInst>(call);
         unsigned id=instruction ? koperationFunction(*instruction):0;
         auto *native=id ? image.type(id):nullptr;
