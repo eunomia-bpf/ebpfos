@@ -240,11 +240,20 @@ class Measurement(unittest.TestCase):
             put('live/aot-view/run/transaction.json.gz',receipt)
             self.assertIn('required_holder_copy_mismatch',measure.replacement_rows(*args)[1]['f']['cause'])
             coverage['required'].pop()
-            capture=coverage['baseline']['inline_input_coverage']
-            capture['expected_lto']=2
-            put('live/aot-view/run/transaction.json.gz',receipt)
-            self.assertIn('incomplete_baseline_optimization_inputs',measure.replacement_rows(*args)[1]['f']['cause'])
-            capture['expected_lto']=1
+            baseline=coverage['baseline']
+            capture=baseline['inline_input_coverage']
+            # Optimizer-input retention is raw evidence, not another publication verdict.
+            for evidence in (None, {}, dict(baseline,inline_input_coverage=dict(capture,expected_lto=2)),
+                             dict(baseline,inline_record_failures=['unretained optimizer remarks'])):
+                if evidence is None:
+                    coverage.pop('baseline',None)
+                else:
+                    coverage['baseline']=evidence
+                put('live/aot-view/run/transaction.json.gz',receipt)
+                saved=(raw/'live/aot-view/run/transaction.json.gz').read_bytes()
+                self.assertEqual(measure.replacement_rows(*args)[1],{'f':dict(value=1,cause='')})
+                self.assertEqual((raw/'live/aot-view/run/transaction.json.gz').read_bytes(),saved)
+            coverage['baseline']=baseline
             receipt['functions'][0]['copies'].append({})
             put('live/aot-view/run/transaction.json.gz',receipt)
             self.assertEqual(measure.replacement_rows(*args)[0][0]['tier'],'unknown')

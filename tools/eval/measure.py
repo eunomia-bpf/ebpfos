@@ -21,7 +21,6 @@ import time
 
 from tools.aot.link import read_tiers, write_tiers
 from tools.aot.elf import ELF
-from runtime.link.image import baseline_input_gaps
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -364,7 +363,6 @@ def publication_outcome(row, *, require_copy_coverage=False):
         else:
             witness = coverage[0]
             coverage_causes.extend(witness.get('gaps', []))
-            coverage_causes.extend(baseline_input_gaps(witness.get('baseline', {})))
             required = {(item['holder'], item['target']) for item in witness.get('required', [])}
             observed = set()
             for copy in copies:

@@ -1544,3 +1544,47 @@ only under /var/tmp/tree-review083 and the two exact owned lit execution
 directories until this analysis/CSV extract is pushed, then are retired.
 All own jobs are terminal and private usage is below15GiB. No large output is
 copied to /workspaces and no foreign scratch or draft is removed.
+
+## REVIEW-092: remove optimizer-ledger re-evaluation from measurement
+
+The approved smallest fix still holds: publication_outcome re-evaluates the
+runtime preparer's baseline_input_gaps policy even when holder-copy evidence
+and the actual publication/restoration receipt are complete. Delete that call
+and its now-unused import from tools/eval/measure.py. The required/observed
+holder comparison, source-copy bindings, generic emitted gaps, program IDs,
+publication, restoration, image and workload checks remain unchanged.
+The require_copy_coverage parameter and its callers are left for REVIEW-093.
+
+Update the existing receipt regression rather than adding a test: absent,
+empty, incomplete LTO and unresolved optimizer-retention ledgers no longer
+replace a complete transaction verdict with unknown. The compressed raw receipt
+remains byte-identical across evaluation. The new assertion fails against the
+old production module with missing_baseline_optimization_inputs, then all19
+existing measurement unit cases pass after the two-line production deletion.
+
+The same existing receipt test executes under actual KVM on retained ptview
+bzImage with a Python standard-library/project-source payload. Old module
+returns expected failure1; corrected module returns0 and completes the original
+holder/restoration/output/image negative checks plus the four ledger variants.
+KVM starts at23GiB available after fresh free-g preflight, with default guest
+resources. This is real execution of receipt evaluation on controlled test
+records, not a real kernel publication, image measurement or six-number update.
+
+Raw optimizer evidence emission is untouched. LIVE's runtime/link/image.py
+producer still inserts baseline-derived labels into witness.gaps; those emitted
+gaps still propagate to unknown. This step removes only the measure-side
+re-evaluation proposed by092 and does not claim the producer's retention policy
+is gone. Return that remaining producer policy to LIVE through the commit;
+no running source producer is edited. Corrected rung3 A is pending while rung4
+A/B pass, so the operator's protected producer paths remain deferred.
+
+Focused before/after, all19 host cases, actual KVM and code-scope self-review
+pass. Production net -2 lines; no new test method or registration. Collection
+is232 host pytest plus62 lit, total294. Only the two nominated clean files and
+TREE records are changed. Next priority is093, then eligible duplicate rows;
+new approvals096/097/098 are included in that queue.
+
+Private raw receipts, Python payload, regressions and guest logs remain under
+/var/tmp/tree-review092 until this analysis/CSV extract is pushed, then are
+retired. All own jobs are terminal and private usage is below15GiB. No large
+output grows /workspaces and no foreign scratch is removed.
