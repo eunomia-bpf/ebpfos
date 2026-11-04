@@ -58,3 +58,12 @@ full-export-matched-jit and original AOT50 remain. Reclaimed allocated bytes:
 MEASURE must republish from the repaired complete manifest after terminal A/B.
 Its existing published numbers are unchanged. The requested recovery comparison
 against the coordinator's 1448 lost definitions follows that regenerated cohort.
+
+The inherited recipe's explicit provider map was found to name retired old
+load.bc files before Source started. That input-copy attempt was intentionally
+terminated (A -15, 514.686478 seconds), and its receipts are retained. The replay
+now uses the shared census module's automatic provider derivation from this
+fresh cohort, matching the current rung4 route. It does not import archived
+providers. Sole replacement owner812620 starts at03:34:36 UTC. The original
+published CSVs reproduce exactly the coordinator's 1448-function lost set;
+lost-baseline.csv retains those identities for the requested recovery comparison.

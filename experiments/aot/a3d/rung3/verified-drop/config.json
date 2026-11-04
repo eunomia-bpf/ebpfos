@@ -19,7 +19,10 @@
     "export_memory_mib": 4096,
     "boot_memory_mib": 2048,
     "source_lowering": "fresh; no --reemit-codegen or archived --resume-extracted",
-    "status": "running; no regenerated A/B verdict yet"
+    "status": "running; no regenerated A/B verdict yet",
+    "provider_derivation": "current shared census derives all providers from this fresh cohort; no inherited archived provider map",
+    "owner_receipt": "results/rung3-filesystems/verified-drop/rebuild/owner.json",
+    "lost_baseline": "results/rung3-filesystems/verified-drop/rebuild/lost-baseline.csv"
   },
   "MEASURE_numbers_edited": false,
   "kernel_btf_fix": "f71bc1cf9",
