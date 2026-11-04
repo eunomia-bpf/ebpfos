@@ -1095,3 +1095,41 @@ regular-file node bytes; 0 PVC bytes**. Durable input dependencies and foreign
 scratch were preserved. These controls add failure-path evidence for the
 existing transaction; the full-image M4 C-definition count and peak memory
 remain unknown, and no complete transaction was started.
+
+
+### 2026-11-04: finite AOT owner exit after publication
+
+The current corrected rung3/rung4 A receipts are still absent. Under the same
+whole-image hold, LIVE ran one **2 GiB AOT5** guest using the durable compact
+33-object source cohort and existing fixture/loader. After the already-published
+BusyBox/virtio workloads finish, the workload reads its actual PPid and verifies
+that process's comm is `image-link`, then sends SIGKILL only to that guest owner.
+The controller checks owner status 137 and waits for the surviving workload's
+completion marker before taking restoration observations. No host or foreign
+process was signalled, and no production or kernel code changed.
+
+The guest completes in 7.963432 seconds. Live loader stdout records 33 loads
+(8 verified, 25 trusted) and `linked 31` before the signal. The continuing hex
+observer spans 251 records: it sees the changed entry while publication is live
+and the original entry after owner exit. All 256 outputs and all BusyBox/virtio
+stdout/stderr agree before/during/after. The original entry bytes are restored
+in the after snapshot. Before/during phase sets also contain boundary-overlap
+observations because phase-marker writes follow publication or owner exit;
+those marker windows are not kernel atomicity measurements.
+
+The terminated loader does not print its explicit `restored` line and does not
+produce `transaction.json`. Thus the receipt-based restored-entry count is
+**unknown**, not 31 and not a negative result. The independently observed hex
+entry restoration is evidence for link-FD cleanup after owner process death;
+it is not a full independent byte check of all 31 sites. This is also distinct
+from killing the guest or Workspace container, where the running Linux image
+itself is lost. No M4 C-definition count is inferred or measured here.
+
+Raw exact controller, inputs, owner identity/status, live stdout, observer
+stream, workload outputs and terminal status remain under
+`results/live-scope/current-rungs/finite-aot5-owner-exit/`. This adds a finite
+owner-exit check to the earlier successful explicit-detach, failed-workload
+and ABI-refusal evidence. After terminal validation, LIVE retired only its
+completed `/var/tmp/live-owner-exit-*` scratch: **4,096 allocated regular-file
+node bytes reclaimed; 0 PVC bytes**. Durable finite inputs and foreign scratch
+remain. No complete transaction or >8 GiB guest was launched.
