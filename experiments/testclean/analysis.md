@@ -2321,3 +2321,40 @@ refusal controls remain separately recorded. No new product failure needs a
 lane handoff. Deciding compiled controls and guest output remain retained;
 completed TEST node scratch is cleaned. TEST's durable inputs are retained
 because they remain reusable; no foreign or queued input is retired.
+
+## Function source retained across data-only LTO links, November 4
+
+Question: does KOPS746eaa0900 preserve the captured function source when a
+later LTO link contains only data and function declarations, and does that
+retained source still compile, verify and execute correctly?
+
+Setup: TEST runs the existing native-record KVM fixture through make kvm-test.
+The fixture builds real native IR with the declared matching frozen Kbuild
+inputs, captures it using the current native_linkage_names plugin, and then
+links a data-only unit with a function declaration into the same capture path.
+It checks the capture is unchanged, lowers the retained source, and uses the
+existing exporter/backend and matching retained guest image. Fixture outputs
+stay under TEST's existing build directory; no full kernel link, Source cohort,
+A recovery or B boot is started. Fresh memory meets the operator prerequisite.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Existing source-capture/native-record KVM | Pass;114.9954s outer,114.67s pytest | results/test-20261104T095219Z/receipt-summary.json |
+| Later data/declaration-only LTO link | Function-source bytes remain unchanged | Original test assertion and commands.json |
+| Retained source execution | Normal verifier accepts BPF; independent native/BPF record results agree | Raw native-record-extent/results.csv.gz and verifier output |
+
+The change extends the existing capture pass: a module without function
+bodies cannot replace the earlier function capture. Function declarations
+alone do not count as source bodies. The fixture exercises both that observed
+regression and the complete retained-source path through actual execution.
+
+Limits: this is a finite compiler/capture control using its named matching
+source/build/image/backend inputs. It does not produce a new complete rung,
+current-main kernel, regenerated A/B verdict or verification-class result.
+The active rung3/rung4 A recoveries remain with their sole owners. IMAGE owns B
+after MEASURE's required per-definition comparison.
+
+Conclusion: the capture fix passes the relevant actual KVM check. No new
+failure needs a lane handoff. Deciding source IR, native/BPF objects and raw
+execution remain retained; completed TEST node scratch is cleaned. No foreign
+scratch or queued input is removed.

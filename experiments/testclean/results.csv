@@ -271,3 +271,4 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T073525Z,full-rung-stage-minimum-and-resume-host-control,pass,9.553145553916693,results/test-20261104T073525Z/status.json,TEST-existing-stage-runner
 20261104T091612Z,explicit-stage-minimum-current-protocol-kvm-and-resume,pass,137.9125222619623,results/test-20261104T091612Z/receipt-summary.json,TEST-resource-option/current-producer
 20261104T093926Z,current-protocol-after-gs-write-footprint-query,pass,64.52071256563067,results/test-20261104T093926Z/receipt-summary.json,ADMIT927c92925a/current-producer
+20261104T095219Z,native-function-capture-survives-data-only-lto-kvm,pass,114.9954461492598,results/test-20261104T095219Z/receipt-summary.json,KOPS746eaa0900/current-capture-plugin
