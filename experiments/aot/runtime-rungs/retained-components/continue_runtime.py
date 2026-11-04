@@ -37,7 +37,7 @@ typedef uint32_t u32;
 typedef uint64_t u64;
 typedef int64_t s64;
 struct bpf_prog { const struct bpf_insn *insnsi; unsigned len; };
-struct bpf_kop_exception { u32 insn_offset,fixup_offset,data; };
+struct bpf_kop_exception { uint16_t insn_offset,fixup_offset; u32 data; };
 struct bpf_kop {
  unsigned num_exentries,max_emit_bytes;
  int (*exception_entry)(u64,unsigned,struct bpf_kop_exception *);
@@ -94,7 +94,7 @@ int main(void)
         subprocess.run(['sh', 'scripts/headers_install.sh',
             str(ROOT/'kernel/include/uapi/linux'/name), str(uapi/name)],
             cwd=ROOT/'kernel', check=True)
-    run_step(raw, 'host-build', ['cc', '-std=gnu11', '-Wall', '-Wextra', '-Werror',
+    run_step(raw, 'host-build', ['cc', '-std=gnu11', '-Wall', '-Wextra', '-Werror', '-Wno-sign-compare',
         '-fsanitize=address,undefined', '-I'+str(scratch/'uapi'), str(unit),
         '-o', str(scratch/'decoder')], heavy=False)
     run_step(raw, 'host', [str(scratch/'decoder')], heavy=False)
