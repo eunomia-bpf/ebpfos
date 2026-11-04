@@ -26,7 +26,7 @@ inline bool numericSequenceStorage(llvm::DIType *source,
         encoding==dwarf::DW_ATE_boolean;
   }
   auto *record=dyn_cast<DICompositeType>(type);
-  if(!record || record->isForwardDecl() || !record->getAnnotations().empty())return false;
+  if(!record || record->isForwardDecl() || ImageTypes::hasOtherTypeAnnotations(record))return false;
   if(record->getTag()==dwarf::DW_TAG_enumeration_type)return true;
   if(record->getTag()==dwarf::DW_TAG_array_type)
     return numericSequenceStorage(record->getBaseType(),active);

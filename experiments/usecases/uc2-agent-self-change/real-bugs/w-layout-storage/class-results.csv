@@ -1,0 +1,569 @@
+arm,function,stage,outcome,failure_class,diagnostic
+before,fixup_vdso_exception,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,arch_perf_update_userpage,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,perf_get_x86_pmu_capability,packaged,verified,verified,
+before,__intel_shared_reg_get_constraints,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,setup_pebs_fixed_sample_data,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,x86_perf_get_lbr,packaged,verified,verified,
+before,start_thread,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,handle_bug,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,in_task_stack,packaged,verifier_refused,pointer_provenance,R3 invalid mem access 'trusted_ptr_or_null_'
+before,__e820__range_add,packaged,verifier_refused,native_call_contract,native function _printk requires a complete memory contract
+before,smp_text_poke_int3_handler,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,hw_breakpoint_arch_parse,packaged,verifier_refused,pointer_provenance,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+before,__cyc2ns_read,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,cyc2ns_read_begin,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,mach_get_cmos_time,packaged,verifier_refused,native_call_contract,native function mc146818_get_time requires a complete memory contract
+before,fpstate_reset,packaged,verified,verified,
+before,ptrace_fill_bp_fields,packaged,verified,verified,
+before,cacheinfo_amd_init_llc_id,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,amd_fill_cpuid4_info,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,cacheinfo_hygon_init_llc_id,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,parse_legacy,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,cpu_detect_cache_sizes,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,cpu_detect,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,get_cpu_address_sizes,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,intel_unlock_cpuid_leafs,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,intel_collect_cpu_info,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,load_ucode_intel_bsp,packaged,verifier_refused,native_call_contract,native function get_microcode_blob requires a complete memory contract
+before,find_blobs_in_containers,packaged,verifier_refused,native_call_contract,native function find_microcode_in_initrd requires a complete memory contract
+before,load_ucode_amd_bsp,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,collect_cpu_info_amd,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,init_irq_alloc_info,packaged,verifier_refused,memory_bounds,access beyond struct ioapic_alloc_info at off 8 size 8
+before,ioapic_set_alloc_attr,packaged,verifier_refused,memory_bounds,access beyond struct ioapic_alloc_info at off 8 size 8
+before,arch_rethook_fixup_return,packaged,verifier_refused,memory_write_authority,pointer store: destination is not writable
+before,resume_singlestep,packaged,verified,verified,
+before,kprobe_fault_handler,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,kprobe_emulate_ret,packaged,verifier_refused,pointer_provenance,R1 invalid mem access 'scalar'
+before,kprobe_emulate_loop,packaged,verified,verified,
+before,kprobe_emulate_jmp,packaged,verified,verified,
+before,kprobe_emulate_jcc,packaged,verified,verified,
+before,kprobe_emulate_ifmodifiers,packaged,verifier_refused,pointer_provenance,R3 invalid mem access 'scalar'
+before,kprobe_emulate_call,packaged,verifier_refused,pointer_provenance,R4 invalid mem access 'scalar'
+before,setup_detour_execution,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,is_errata93,packaged,verifier_refused,pointer_provenance,R1 invalid mem access 'scalar'
+before,ex_handler_bpf,packaged,verifier_refused,memory_bounds,"invalid access to memory, mem_size=168 off=255 size=8"
+before,find_next_res,packaged,verifier_refused,native_call_contract,native function _raw_read_lock requires a complete memory contract
+before,getrusage,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,wq_calc_pod_cpumask,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,kthread_fetch_affinity,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,ns_tree_node_init,packaged,verified,verified,
+before,ns_tree_root_init,packaged,verified,verified,
+before,set_cpus_allowed_common,packaged,verifier_refused,other,pointer store: nullable value for nonnull field
+before,avg_vruntime,packaged,verified,verified,
+before,post_init_entity_util_avg,packaged,verifier_refused,pointer_provenance,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+before,set_task_max_allowed_capacity,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,can_migrate_task,packaged,verifier_refused,pointer_provenance,R1 invalid mem access 'untrusted_ptr_or_null_'
+before,thread_group_cputime,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,dl_server_init,packaged,verifier_refused,btf_prototype,arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22
+before,__getparam_dl,packaged,verifier_refused,pointer_provenance,"R8 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+before,sched_getaffinity,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,rt_mutex_proxy_unlock,packaged,verifier_refused,btf_metadata,pointer store: stored value is not a BTF pointer
+before,printk_get_console_flush_type,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,kmsg_dump_rewind,packaged,verifier_refused,offset_bounds,"R4 is ptr_latched_seq invalid variable offset: off=8, var_off=(0x0; 0x8)"
+before,kmsg_dump_get_line,packaged,verifier_refused,offset_bounds,"R0 is ptr_latched_seq invalid variable offset: off=8, var_off=(0x0; 0x8)"
+before,kmsg_dump_get_buffer,packaged,verifier_refused,offset_bounds,"R4 is ptr_latched_seq invalid variable offset: off=8, var_off=(0x0; 0x8)"
+before,nbcon_context_try_acquire_requested,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,printk_get_console_flush_type.5477,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,nbcon_write_context_set_buf,packaged,verifier_refused,btf_metadata,pointer store: stored value is not a BTF pointer
+before,data_alloc,packaged,verifier_refused,pointer_provenance,R1 invalid mem access 'trusted_ptr_or_null_'
+before,irq_resend_init,packaged,verified,verified,
+before,finish_rcuwait,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,rcu_barrier_callback,packaged,verifier_refused,native_call_contract,native function complete_with_flags requires a complete memory contract
+before,start_poll_synchronize_rcu_full,packaged,verified,verified,
+before,start_poll_synchronize_rcu_expedited_full,packaged,verified,verified,
+before,get_state_synchronize_rcu_full,packaged,verified,verified,
+before,get_completed_synchronize_rcu_full,packaged,verified,verified,
+before,rcu_cblist_init,packaged,verifier_refused,pointer_member_access,cannot access ptr member head with moff 0 in struct rcu_cblist with off 0 size 1
+before,rcu_segcblist_init,packaged,verifier_refused,pointer_member_access,cannot access ptr member head with moff 0 in struct rcu_segcblist with off 0 size 1
+before,rcu_segcblist_disable,packaged,verified,verified,
+before,rcu_segcblist_advance,packaged,verifier_refused,btf_metadata,pointer store: stored value is not a BTF pointer
+before,rcu_segcblist_accelerate,packaged,verifier_refused,btf_metadata,pointer store: stored value is not a BTF pointer
+before,setup_modinfo_import_ns,packaged,verified,verified,
+before,set_normalized_timespec64,packaged,verified,verified,
+before,jiffies_to_timespec64,packaged,verified,verified,
+before,get_timespec64,packaged,verifier_refused,program_context,program must be sleepable to call sleepable kfunc _copy_from_user
+before,__get_old_timespec32,packaged,verifier_refused,program_context,program must be sleepable to call sleepable kfunc _copy_from_user
+before,ktime_get_ts64,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,ktime_get_snapshot,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,ktime_get_real_ts64,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,ktime_get_raw_ts64,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,ktime_get_coarse_real_ts64,packaged,verifier_refused,loop_bound,infinite loop detected at insn 10
+before,getboottime64,packaged,verified,verified,
+before,adjust_historical_crosststamp,packaged,verifier_refused,native_call_contract,native function scale64_check_overflow requires a complete memory contract
+before,read_persistent_wall_and_boot_offset,packaged,verifier_refused,btf_metadata,callx requires a non-NULL trusted BTF function pointer
+before,ktime_get_coarse_real_ts64_mg,packaged,verifier_refused,loop_bound,infinite loop detected at insn 13
+before,ktime_get_real_ts64_mg,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,ntp_adjtimex,packaged,verifier_refused,memory_write_authority,R0 cannot write into rdonly_mem
+before,time64_to_tm,packaged,verified,verified,
+before,get_boottime_timespec,packaged,verified,verified,
+before,ring_buffer_set_clock,packaged,verifier_refused,btf_prototype,arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22
+before,tracing_open_generic_tr,packaged,verifier_refused,native_call_contract,native function trace_array_get requires a complete memory contract
+before,tracing_open_generic,packaged,verifier_refused,pointer_provenance,R2 invalid mem access 'trusted_ptr_or_null_'
+before,subsystem_open,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,process_preds,packaged,verifier_refused,pointer_provenance,R2 invalid mem access 'mem_or_null'
+before,set_named_trigger_data,packaged,verified,verified,
+before,event_enable_count_func,packaged,verifier_refused,pointer_provenance,R4 invalid mem access 'scalar'
+before,traceoff_count_func,packaged,verifier_refused,pointer_provenance,R2 invalid mem access 'scalar'
+before,traceon_count_func,packaged,verifier_refused,pointer_provenance,R2 invalid mem access 'scalar'
+before,pe_prog_convert_ctx_access,packaged,verifier_refused,memory_bounds,"invalid access to memory, mem_size=8 off=10 size=2"
+before,dynevent_arg_init,packaged,verifier_refused,memory_bounds,access beyond the end of member separator (mend:9) in struct dynevent_arg with off 8 size 8
+before,dynevent_arg_pair_init,packaged,verifier_refused,memory_bounds,access beyond the end of member operator (mend:17) in struct dynevent_arg_pair with off 16 size 8
+before,finalize_fetch_insn,packaged,verifier_refused,pointer_provenance,R1 invalid mem access 'untrusted_ptr_or_null_'
+before,traceprobe_finish_parse,packaged,verified,verified,
+before,rethook_stop,packaged,verified,verified,
+before,bpf_adj_delta_to_imm,packaged,verified,verified,
+before,bpf_check_timed_may_goto,packaged,verified,verified,
+before,bpf_tracing_link_fill_link_info,packaged,verifier_refused,memory_bounds,"invalid access to memory, mem_size=80 off=96 size=8"
+before,bpf_perf_link_fill_link_info,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,bpf_raw_tp_link_fill_link_info,packaged,verifier_refused,memory_bounds,access beyond struct bpf_link at off 80 size 8
+before,bpf_prog_get_stats,packaged,verifier_refused,pointer_provenance,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+before,bpf_mark_reg_unknown_imprecise,packaged,verifier_refused,memory_bounds,access beyond the end of member u32_min_value (mend:92) in struct bpf_reg_state with off 88 size 8
+before,bpf_mark_reg_not_init,packaged,verifier_refused,memory_bounds,access beyond the end of member u32_min_value (mend:92) in struct bpf_reg_state with off 88 size 8
+before,bpf_get_call_summary,packaged,verifier_refused,pointer_provenance,R2 invalid mem access 'untrusted_ptr_or_null_'
+before,bpf_fixup_kfunc_call,packaged,verifier_refused,native_call_contract,native function verbose requires a complete memory contract
+before,mark_ptr_not_null_reg,packaged,verifier_refused,pointer_provenance,R2 invalid mem access 'scalar'
+before,__mark_reg_unknown,packaged,verifier_refused,memory_bounds,access beyond the end of member u32_min_value (mend:92) in struct bpf_reg_state with off 88 size 8
+before,mark_reg_invalid,packaged,verifier_refused,other,func#0 relies on verifier option F; name='mark_reg_invalid'
+before,set_timer_callback_state,packaged,verifier_refused,memory_bounds,access beyond struct bpf_reg_state at off 116 size 8
+before,set_task_work_schedule_callback_state,packaged,verifier_refused,memory_bounds,access beyond struct bpf_reg_state at off 116 size 8
+before,maybe_fork_scalars,packaged,verifier_refused,native_call_contract,native function push_stack requires a complete memory contract
+before,bpf_dynptr_clone,packaged,verifier_refused,btf_prototype,arg#0 has invalid combination of tags
+before,bpf_dynptr_init,packaged,verifier_refused,btf_prototype,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+before,bpf_dynptr_set_null,packaged,verifier_refused,memory_bounds,access beyond the end of member size (mend:12) in struct bpf_dynptr_kern with off 8 size 8
+before,clear_stack_for_all_offs,packaged,verifier_refused,memory_write_authority,pointer store: destination is not writable
+before,arg_track_join,packaged,verifier_refused,no_diagnostic_store,no terminating verifier diagnostic (last instruction: memory store)
+before,bpf_iter_num_destroy,packaged,verified,verified,
+before,bpf_iter_num_new,packaged,verified,verified,
+before,bpf_iter_map_fill_link_info,packaged,verifier_refused,pointer_provenance,R1 invalid mem access 'untrusted_ptr_or_null_'
+before,bpf_iter_fill_link_info,packaged,verified,verified,
+before,htab_map_gen_lookup,packaged,verifier_refused,memory_bounds,"invalid access to memory, mem_size=8 off=8 size=8"
+before,htab_lru_map_gen_lookup,packaged,verifier_refused,memory_bounds,"invalid access to memory, mem_size=8 off=32 size=8"
+before,htab_percpu_map_gen_lookup,packaged,verifier_refused,memory_bounds,"invalid access to memory, mem_size=8 off=8 size=8"
+before,htab_of_map_gen_lookup,packaged,verifier_refused,memory_bounds,"invalid access to memory, mem_size=8 off=8 size=8"
+before,array_map_gen_lookup,packaged,verifier_refused,memory_write_authority,pointer store: destination is not writable
+before,percpu_array_map_gen_lookup,packaged,verifier_refused,memory_write_authority,pointer store: destination is not writable
+before,array_of_map_gen_lookup,packaged,verifier_refused,memory_bounds,"invalid access to memory, mem_size=8 off=8 size=8"
+before,__bpf_lru_node_move_to_free,packaged,verifier_refused,pointer_provenance,R1 invalid mem access 'trusted_ptr_or_null_'
+before,bpf_native_abi_tail,packaged,verifier_refused,pointer_provenance,R3 invalid mem access 'untrusted_ptr_or_null_'
+before,btf_find_graph_root,packaged,verifier_refused,native_call_contract,native function btf_find_decl_tag_value requires a complete memory contract
+before,btf_distill_func_proto,packaged,verifier_refused,native_call_contract,native function bpf_log requires a complete memory contract
+before,btf_distill_native_func_proto,packaged,verifier_refused,native_call_contract,native function bpf_native_abi_plan requires a complete memory contract
+before,btf_native_pointer_arg,packaged,verifier_refused,btf_prototype,failed to find BTF for kernel function
+before,btf_global_arg_type,packaged,verifier_refused,btf_prototype,failed to find BTF for kernel function
+before,bpf_res_spin_unlock,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,bpf_res_spin_unlock_irqrestore,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,check_timeout,packaged,verifier_refused,native_call_contract,native function check_deadlock_AA requires a complete memory contract
+before,bpf_stream_stage_init,packaged,verified,verified,
+before,range_tree_init,packaged,verified,verified,
+before,bpf_struct_ops_map_link_fill_link_info,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,bpf_map_struct_ops_info_fill,packaged,verifier_refused,pointer_provenance,R2 invalid mem access 'untrusted_ptr_or_null_'
+before,bpf_core_patch_insn,packaged,verifier_refused,native_call_contract,native function bpf_log requires a complete memory contract
+before,entry_link_info,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,bpf_operations_info,packaged,verifier_refused,pointer_provenance,R1 invalid mem access 'untrusted_ptr_or_null_'
+before,ebpfos_rule_context,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,rule_info,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,__perf_remove_from_context,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,perf_event_update_time,packaged,verifier_refused,pointer_provenance,R3 invalid mem access 'untrusted_ptr_or_null_'
+before,perf_event__header_size,packaged,verifier_refused,pointer_provenance,R0 invalid mem access 'untrusted_ptr_or_null_'
+before,perf_addr_filter_vma_adjust,packaged,verifier_refused,pointer_provenance,R5 invalid mem access 'scalar'
+before,perf_event_header__init_id,packaged,verifier_refused,native_call_contract,native function __perf_event_header__init_id requires a complete memory contract
+before,perf_prepare_header,packaged,verified,verified,
+before,perf_output_skip,packaged,verifier_refused,btf_metadata,pointer store: stored value is not a BTF pointer
+before,file_ra_state_init,packaged,verifier_refused,pointer_provenance,R2 invalid mem access 'scalar'
+before,drain_zonestat,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,vmstat_show,packaged,verifier_refused,memory_write_authority,R0 cannot write into rdonly_untrusted_mem
+before,pcpu_block_update,packaged,verified,verified,
+before,vrm_uncharge,packaged,verifier_refused,pointer_provenance,R1 invalid mem access 'untrusted_ptr_or_null_'
+before,vms_complete_munmap_vmas,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,page_frag_cache_drain,packaged,verifier_refused,pointer_provenance,R1 invalid mem access 'scalar'
+before,__page_frag_cache_refill,packaged,verifier_refused,native_call_contract,native function __alloc_frozen_pages_noprof requires a complete memory contract
+before,build_open_flags,packaged,verified,verified,
+before,vfs_setpos,packaged,verifier_refused,pointer_provenance,R1 invalid mem access 'trusted_ptr_or_null_'
+before,generic_write_checks_count,packaged,verifier_refused,pointer_provenance,R2 invalid mem access 'untrusted_ptr_or_null_'
+before,generic_llseek_cookie,packaged,verifier_refused,pointer_provenance,R5 invalid mem access 'untrusted_ptr_or_null_'
+before,cdev_set_parent,packaged,verified,verified,
+before,choose_mountpoint_rcu,packaged,verifier_refused,pointer_provenance,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+before,__seq_puts,packaged,verifier_refused,memory_write_authority,R0 cannot write into rdonly_untrusted_mem
+before,simple_open,packaged,verifier_refused,pointer_provenance,R2 invalid mem access 'trusted_ptr_or_null_'
+before,writeback_sb_inodes,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,vfs_parse_fs_param_source,packaged,verifier_refused,pointer_provenance,R1 invalid mem access 'trusted_ptr_or_null_'
+before,pidfs_prepare_pid,packaged,verified,verified,
+before,fileattr_fill_xflags,packaged,verified,verified,
+before,fileattr_fill_flags,packaged,verified,verified,
+before,iomap_file_buffered_write,packaged,verifier_refused,btf_prototype,arg#4 reference type('UNKNOWN ') size cannot be determined: -22
+before,cmdline_proc_show,packaged,verifier_refused,memory_write_authority,R1 cannot write into rdonly_untrusted_mem
+before,bio_alloc_irq_cache_splice,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,__bio_advance,packaged,verifier_refused,pointer_provenance,"R0 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+before,bio_copy_data_iter,packaged,verifier_refused,pointer_provenance,"R5 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+before,bvec_try_merge_page,packaged,verifier_refused,pointer_provenance,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+before,bio_iov_bvec_set,packaged,verifier_refused,btf_metadata,pointer store: stored value is not a BTF pointer
+before,queue_wc_store,packaged,verifier_refused,map_ownership,map is exclusively owned by another BPF program
+before,queue_iostats_passthrough_store,packaged,verifier_refused,native_call_contract,native function kstrtoull requires a complete memory contract
+before,queue_max_wzeroes_unmap_sectors_store,packaged,verifier_refused,native_call_contract,native function kstrtoull requires a complete memory contract
+before,queue_max_discard_sectors_store,packaged,verifier_refused,native_call_contract,native function kstrtoull requires a complete memory contract
+before,queue_max_sectors_store,packaged,verifier_refused,native_call_contract,native function kstrtoull requires a complete memory contract
+before,blk_stack_limits,packaged,verifier_refused,native_call_contract,native function lcm_not_zero requires a complete memory contract
+before,blk_validate_limits,packaged,verifier_refused,native_call_contract,native function _printk requires a complete memory contract
+before,blk_set_stacking_limits,packaged,verified,verified,
+before,req_attempt_discard_merge,packaged,verifier_refused,pointer_provenance,R0 invalid mem access 'untrusted_ptr_or_null_'
+before,bio_split_io_at,packaged,verifier_refused,pointer_provenance,"R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+before,blk_mq_req_expired,packaged,verified,verified,
+before,blk_rq_dma_map_iter_start,packaged,verifier_refused,btf_metadata,pointer store: stored value is not a BTF pointer
+before,blk_map_iter_next,packaged,verifier_refused,pointer_provenance,"R4 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+before,blk_rq_stat_init,packaged,verified,verified,
+before,blk_rq_stat_sum,packaged,verified,verified,
+before,blk_rq_stat_add,packaged,verified,verified,
+before,rq_depth_calc_max_depth,packaged,verified,verified,
+before,prandom_u32_state,packaged,verified,verified,
+before,sg_miter_stop,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,__sg_page_iter_next,packaged,verifier_refused,memory_bounds,access beyond struct scatterlist at off 32 size 8
+before,sg_miter_start,packaged,verifier_refused,memory_bounds,access beyond the end of member sg_pgoffset (mend:12) in struct sg_page_iter with off 8 size 8
+before,sg_init_one,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,__sg_page_iter_start,packaged,verified,verified,
+before,__sg_page_iter_dma_next,packaged,verifier_refused,memory_bounds,access beyond struct scatterlist at off 32 size 8
+before,__kfifo_skip_r,packaged,verified,verified,
+before,__kfifo_init,packaged,verifier_refused,btf_prototype,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+before,setup_sgl_buf,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,__genradix_iter_peek_prev,packaged,verifier_refused,loop_bound,infinite loop detected at insn 34
+before,__genradix_iter_peek,packaged,verifier_refused,loop_bound,infinite loop detected at insn 56
+before,chacha_permute,packaged,verifier_refused,loop_bound,infinite loop detected at insn 29
+before,chacha_block_generic,packaged,verifier_refused,native_call_contract,native function chacha_permute requires a complete memory contract
+before,sha256_blocks_generic,packaged,loader_fault,loader_fault,"libbpf: elf: skipping unrecognized data section(3) .BPF.native_sections
+libbpf: elf: skipping section(4) .BPF.derived_sections (size 0)
+libbpf: elf: skipping unrecognized data section(5) .BPF.source_origins
+libbpf: elf: skipping unrecognized data section(8) .stack_sizes
+libbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes
+Killed
+"
+before,sha256_init,packaged,verified,verified,
+before,sha224_init,packaged,verified,verified,
+before,sha256_blocks_phe,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,__hmac_sha256_init,packaged,verified,verified,
+before,collect_syscall,packaged,verifier_refused,loop_bound,infinite loop detected at insn 10
+before,pcibios_resource_to_bus,packaged,verifier_refused,pointer_provenance,R5 invalid mem access 'untrusted_ptr_or_null_'
+before,pci_set_host_bridge_release,packaged,verifier_refused,btf_prototype,arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22
+before,__pci_config_acs,packaged,verifier_refused,native_call_contract,native function strchr requires a complete memory contract
+before,pci_dev_assign_slot,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,acpi_handle_list_replace,packaged,verifier_refused,native_call_contract,native function kfree requires a complete memory contract
+before,acpi_ev_delete_gpe_xrupt,packaged,verified,verified,
+before,acpi_ns_repair_null_element,packaged,verifier_refused,native_call_contract,native function acpi_ut_allocate_object_desc_dbg requires a complete memory contract
+before,acpi_ns_get_internal_name_length,packaged,verifier_refused,memory_bounds,access beyond the end of member num_segments (mend:32) in struct acpi_namestring_info with off 28 size 8
+before,acpi_ps_get_next_package_length,packaged,verifier_refused,btf_metadata,pointer store: stored value is not a BTF pointer
+before,acpi_ps_get_next_namestring,packaged,verifier_refused,btf_metadata,pointer store: stored value is not a BTF pointer
+before,acpi_ut_get_element_length,packaged,verifier_refused,native_call_contract,native function acpi_ut_get_simple_object_size requires a complete memory contract
+before,card_remove,packaged,verified,verified,
+before,virtqueue_kick_prepare_split,packaged,verifier_refused,pointer_provenance,"R4 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+before,virtqueue_kick_prepare_packed,packaged,verifier_refused,btf_metadata,struct vring_virtqueue_split doesn't have field at offset 36
+before,vp_get_shm_region,packaged,verifier_refused,native_call_contract,native function pci_find_capability requires a complete memory contract
+before,tty_termios_copy_hw,packaged,verified,verified,
+before,user_termio_to_kernel_termios,packaged,verifier_refused,program_context,program must be sleepable to call sleepable kfunc _copy_from_user
+before,tty_port_unregister_device,packaged,verifier_refused,native_call_contract,native function tty_unregister_device requires a complete memory contract
+before,tty_port_link_wq,packaged,verified,verified,
+before,tty_termios_encode_baud_rate,packaged,verifier_refused,verifier_limit,BPF program is too large. Processed 32000001 insn
+before,uart_sanitize_serial_rs485_delays,packaged,verifier_refused,native_call_contract,native function ___ratelimit requires a complete memory contract
+before,uart_get_icount,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,add_timer_randomness,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,device_set_of_node_from_dev,packaged,verifier_refused,btf_metadata,pointer store: stored value is not a BTF pointer
+before,device_set_node,packaged,verified,verified,
+before,devres_node_init,packaged,verifier_refused,btf_prototype,arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22
+before,devres_set_node_dbginfo,packaged,verifier_refused,btf_metadata,pointer store: stored value is not a BTF pointer
+before,virtblk_getgeo,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+before,rtc_time64_to_tm,packaged,verified,verified,
+before,pcibios_device_add,packaged,verifier_refused,native_call_contract,native function memremap requires a complete memory contract
+before,freader_init_from_file,packaged,verifier_refused,btf_prototype,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+before,klist_iter_init,packaged,verified,verified,
+before,mas_pause,packaged,verified,verified,
+before,seq_buf_puts,packaged,verifier_refused,memory_write_authority,R5 cannot write into rdonly_untrusted_mem
+before,minmax_subwin_update,packaged,verifier_refused,memory_bounds,access beyond the end of member t (mend:4) in struct minmax_sample with off 0 size 8
+before,xas_start,packaged,verifier_refused,pointer_provenance,"R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+before,xas_pause,packaged,verifier_refused,pointer_provenance,"R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+before,xas_find_marked,packaged,verifier_refused,pointer_provenance,"R4 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+before,insn_init,packaged,verifier_refused,btf_prototype,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+before,__get_immptr,packaged,verifier_refused,btf_metadata,pointer store: stored value is not a BTF pointer
+before,__get_immv32,packaged,verifier_refused,btf_metadata,pointer store: stored value is not a BTF pointer
+before,__get_immv,packaged,verifier_refused,btf_metadata,pointer store: stored value is not a BTF pointer
+after,fixup_vdso_exception,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,arch_perf_update_userpage,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,perf_get_x86_pmu_capability,packaged,verified,verified,
+after,__intel_shared_reg_get_constraints,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,setup_pebs_fixed_sample_data,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,x86_perf_get_lbr,packaged,verified,verified,
+after,start_thread,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,handle_bug,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,in_task_stack,packaged,verifier_refused,pointer_provenance,R3 invalid mem access 'trusted_ptr_or_null_'
+after,__e820__range_add,packaged,verifier_refused,native_call_contract,native function _printk requires a complete memory contract
+after,smp_text_poke_int3_handler,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,hw_breakpoint_arch_parse,packaged,verifier_refused,pointer_provenance,math between percpu_ptr_ pointer and register with unbounded min value is not allowed
+after,__cyc2ns_read,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,cyc2ns_read_begin,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,mach_get_cmos_time,packaged,verifier_refused,native_call_contract,native function mc146818_get_time requires a complete memory contract
+after,fpstate_reset,packaged,verified,verified,
+after,ptrace_fill_bp_fields,packaged,verified,verified,
+after,cacheinfo_amd_init_llc_id,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,amd_fill_cpuid4_info,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,cacheinfo_hygon_init_llc_id,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,parse_legacy,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,cpu_detect_cache_sizes,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,cpu_detect,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,get_cpu_address_sizes,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,intel_unlock_cpuid_leafs,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,intel_collect_cpu_info,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,load_ucode_intel_bsp,packaged,verifier_refused,native_call_contract,native function get_microcode_blob requires a complete memory contract
+after,find_blobs_in_containers,packaged,verifier_refused,native_call_contract,native function find_microcode_in_initrd requires a complete memory contract
+after,load_ucode_amd_bsp,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,collect_cpu_info_amd,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,init_irq_alloc_info,packaged,verified,verified,
+after,ioapic_set_alloc_attr,packaged,verified,verified,
+after,arch_rethook_fixup_return,packaged,verifier_refused,other,pipeline bug: load object-0.o: -91
+after,resume_singlestep,packaged,verified,verified,
+after,kprobe_fault_handler,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,kprobe_emulate_ret,packaged,verifier_refused,pointer_provenance,R1 invalid mem access 'scalar'
+after,kprobe_emulate_loop,packaged,verified,verified,
+after,kprobe_emulate_jmp,packaged,verified,verified,
+after,kprobe_emulate_jcc,packaged,verified,verified,
+after,kprobe_emulate_ifmodifiers,packaged,verifier_refused,pointer_provenance,R3 invalid mem access 'scalar'
+after,kprobe_emulate_call,packaged,verifier_refused,pointer_provenance,R4 invalid mem access 'scalar'
+after,setup_detour_execution,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,is_errata93,packaged,verifier_refused,pointer_provenance,R1 invalid mem access 'scalar'
+after,ex_handler_bpf,packaged,verifier_refused,native_call_contract,native function bpf_prog_report_arena_violation requires a complete memory contract
+after,find_next_res,packaged,verifier_refused,native_call_contract,native function _raw_read_lock requires a complete memory contract
+after,getrusage,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,wq_calc_pod_cpumask,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,kthread_fetch_affinity,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,ns_tree_node_init,packaged,verified,verified,
+after,ns_tree_root_init,packaged,verified,verified,
+after,set_cpus_allowed_common,packaged,verifier_refused,other,pointer store: nullable value for nonnull field
+after,avg_vruntime,packaged,verified,verified,
+after,post_init_entity_util_avg,packaged,verifier_refused,pointer_provenance,"R1 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+after,set_task_max_allowed_capacity,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,can_migrate_task,packaged,verifier_refused,pointer_provenance,R1 invalid mem access 'untrusted_ptr_or_null_'
+after,thread_group_cputime,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,dl_server_init,packaged,verifier_refused,btf_prototype,arg#2 reference type('FUNC_PROTO ') size cannot be determined: -22
+after,__getparam_dl,packaged,verifier_refused,pointer_provenance,"R8 pointer arithmetic on ptr_or_null_ prohibited, null-check it first"
+after,sched_getaffinity,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,rt_mutex_proxy_unlock,packaged,verifier_refused,other,pipeline bug: load object-0.o: -91
+after,printk_get_console_flush_type,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,kmsg_dump_rewind,packaged,verifier_refused,offset_bounds,"R4 is ptr_latched_seq invalid variable offset: off=8, var_off=(0x0; 0x8)"
+after,kmsg_dump_get_line,packaged,verifier_refused,offset_bounds,"R0 is ptr_latched_seq invalid variable offset: off=8, var_off=(0x0; 0x8)"
+after,kmsg_dump_get_buffer,packaged,verifier_refused,offset_bounds,"R4 is ptr_latched_seq invalid variable offset: off=8, var_off=(0x0; 0x8)"
+after,nbcon_context_try_acquire_requested,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,printk_get_console_flush_type.5477,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,nbcon_write_context_set_buf,packaged,verifier_refused,btf_metadata,pointer store: stored value is not a BTF pointer
+after,data_alloc,packaged,verifier_refused,pointer_provenance,R1 invalid mem access 'trusted_ptr_or_null_'
+after,irq_resend_init,packaged,verified,verified,
+after,finish_rcuwait,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,rcu_barrier_callback,packaged,verifier_refused,native_call_contract,native function complete_with_flags requires a complete memory contract
+after,start_poll_synchronize_rcu_full,packaged,verified,verified,
+after,start_poll_synchronize_rcu_expedited_full,packaged,verified,verified,
+after,get_state_synchronize_rcu_full,packaged,verified,verified,
+after,get_completed_synchronize_rcu_full,packaged,verified,verified,
+after,rcu_cblist_init,packaged,verified,verified,
+after,rcu_segcblist_init,packaged,verified,verified,
+after,rcu_segcblist_disable,packaged,verified,verified,
+after,rcu_segcblist_advance,packaged,verifier_refused,btf_metadata,pointer store: stored value is not a BTF pointer
+after,rcu_segcblist_accelerate,packaged,verifier_refused,btf_metadata,pointer store: stored value is not a BTF pointer
+after,setup_modinfo_import_ns,packaged,verified,verified,
+after,set_normalized_timespec64,packaged,verified,verified,
+after,jiffies_to_timespec64,packaged,verified,verified,
+after,get_timespec64,packaged,verifier_refused,program_context,program must be sleepable to call sleepable kfunc _copy_from_user
+after,__get_old_timespec32,packaged,verifier_refused,program_context,program must be sleepable to call sleepable kfunc _copy_from_user
+after,ktime_get_ts64,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,ktime_get_snapshot,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,ktime_get_real_ts64,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,ktime_get_raw_ts64,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,ktime_get_coarse_real_ts64,packaged,verifier_refused,loop_bound,infinite loop detected at insn 10
+after,getboottime64,packaged,verified,verified,
+after,adjust_historical_crosststamp,packaged,verifier_refused,native_call_contract,native function scale64_check_overflow requires a complete memory contract
+after,read_persistent_wall_and_boot_offset,packaged,verifier_refused,btf_metadata,callx requires a non-NULL trusted BTF function pointer
+after,ktime_get_coarse_real_ts64_mg,packaged,verifier_refused,loop_bound,infinite loop detected at insn 13
+after,ktime_get_real_ts64_mg,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,ntp_adjtimex,packaged,verifier_refused,memory_write_authority,R0 cannot write into rdonly_mem
+after,time64_to_tm,packaged,verified,verified,
+after,get_boottime_timespec,packaged,verified,verified,
+after,ring_buffer_set_clock,packaged,verifier_refused,btf_prototype,arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22
+after,tracing_open_generic_tr,packaged,verifier_refused,native_call_contract,native function trace_array_get requires a complete memory contract
+after,tracing_open_generic,packaged,verifier_refused,pointer_provenance,R2 invalid mem access 'trusted_ptr_or_null_'
+after,subsystem_open,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,process_preds,packaged,verifier_refused,pointer_provenance,R2 invalid mem access 'mem_or_null'
+after,set_named_trigger_data,packaged,verified,verified,
+after,event_enable_count_func,packaged,verifier_refused,pointer_provenance,R4 invalid mem access 'scalar'
+after,traceoff_count_func,packaged,verifier_refused,pointer_provenance,R2 invalid mem access 'scalar'
+after,traceon_count_func,packaged,verifier_refused,pointer_provenance,R2 invalid mem access 'scalar'
+after,pe_prog_convert_ctx_access,packaged,verifier_refused,other,pipeline bug: load object-0.o: -91
+after,dynevent_arg_init,packaged,verified,verified,
+after,dynevent_arg_pair_init,packaged,verified,verified,
+after,finalize_fetch_insn,packaged,verifier_refused,pointer_provenance,R1 invalid mem access 'untrusted_ptr_or_null_'
+after,traceprobe_finish_parse,packaged,verified,verified,
+after,rethook_stop,packaged,verified,verified,
+after,bpf_adj_delta_to_imm,packaged,verified,verified,
+after,bpf_check_timed_may_goto,packaged,verified,verified,
+after,bpf_tracing_link_fill_link_info,packaged,verifier_refused,memory_bounds,"invalid access to memory, mem_size=80 off=96 size=8"
+after,bpf_perf_link_fill_link_info,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,bpf_raw_tp_link_fill_link_info,packaged,verifier_refused,memory_bounds,access beyond struct bpf_link at off 80 size 8
+after,bpf_prog_get_stats,packaged,verifier_refused,pointer_provenance,"R8 pointer arithmetic on percpu_untrusted_ptr_or_null_ prohibited, null-check it first"
+after,bpf_mark_reg_unknown_imprecise,packaged,verified,verified,
+after,bpf_mark_reg_not_init,packaged,verified,verified,
+after,bpf_get_call_summary,packaged,verifier_refused,pointer_provenance,R2 invalid mem access 'untrusted_ptr_or_null_'
+after,bpf_fixup_kfunc_call,packaged,verifier_refused,native_call_contract,native function verbose requires a complete memory contract
+after,mark_ptr_not_null_reg,packaged,verifier_refused,pointer_provenance,R2 invalid mem access 'scalar'
+after,__mark_reg_unknown,packaged,verified,verified,
+after,mark_reg_invalid,packaged,verified,verified,
+after,set_timer_callback_state,packaged,verified,verified,
+after,set_task_work_schedule_callback_state,packaged,verified,verified,
+after,maybe_fork_scalars,packaged,verifier_refused,native_call_contract,native function push_stack requires a complete memory contract
+after,bpf_dynptr_clone,packaged,verifier_refused,btf_prototype,arg#0 has invalid combination of tags
+after,bpf_dynptr_init,packaged,verifier_refused,btf_prototype,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+after,bpf_dynptr_set_null,packaged,verified,verified,
+after,clear_stack_for_all_offs,packaged,verifier_refused,offset_bounds,"R2 is ptr_arg_track invalid variable offset: off=9, var_off=(0x0; 0xffffffffe)"
+after,arg_track_join,packaged,verifier_refused,no_diagnostic_store,no terminating verifier diagnostic (last instruction: memory store)
+after,bpf_iter_num_destroy,packaged,verified,verified,
+after,bpf_iter_num_new,packaged,verified,verified,
+after,bpf_iter_map_fill_link_info,packaged,verifier_refused,pointer_provenance,R1 invalid mem access 'untrusted_ptr_or_null_'
+after,bpf_iter_fill_link_info,packaged,verified,verified,
+after,htab_map_gen_lookup,packaged,verifier_refused,other,pipeline bug: load object-0.o: -91
+after,htab_lru_map_gen_lookup,packaged,verifier_refused,other,pipeline bug: load object-0.o: -91
+after,htab_percpu_map_gen_lookup,packaged,verifier_refused,other,pipeline bug: load object-0.o: -91
+after,htab_of_map_gen_lookup,packaged,verifier_refused,other,pipeline bug: load object-0.o: -91
+after,array_map_gen_lookup,packaged,verifier_refused,other,pipeline bug: load object-0.o: -91
+after,percpu_array_map_gen_lookup,packaged,verifier_refused,other,pipeline bug: load object-0.o: -91
+after,array_of_map_gen_lookup,packaged,verifier_refused,other,pipeline bug: load object-0.o: -91
+after,__bpf_lru_node_move_to_free,packaged,verifier_refused,pointer_provenance,R1 invalid mem access 'trusted_ptr_or_null_'
+after,bpf_native_abi_tail,packaged,verifier_refused,pointer_provenance,R3 invalid mem access 'untrusted_ptr_or_null_'
+after,btf_find_graph_root,packaged,verifier_refused,native_call_contract,native function btf_find_decl_tag_value requires a complete memory contract
+after,btf_distill_func_proto,packaged,verifier_refused,native_call_contract,native function bpf_log requires a complete memory contract
+after,btf_distill_native_func_proto,packaged,verifier_refused,native_call_contract,native function bpf_native_abi_plan requires a complete memory contract
+after,btf_native_pointer_arg,packaged,verifier_refused,btf_prototype,failed to find BTF for kernel function
+after,btf_global_arg_type,packaged,verifier_refused,btf_prototype,failed to find BTF for kernel function
+after,bpf_res_spin_unlock,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,bpf_res_spin_unlock_irqrestore,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,check_timeout,packaged,verifier_refused,native_call_contract,native function check_deadlock_AA requires a complete memory contract
+after,bpf_stream_stage_init,packaged,verified,verified,
+after,range_tree_init,packaged,verified,verified,
+after,bpf_struct_ops_map_link_fill_link_info,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,bpf_map_struct_ops_info_fill,packaged,verifier_refused,pointer_provenance,R2 invalid mem access 'untrusted_ptr_or_null_'
+after,bpf_core_patch_insn,packaged,verifier_refused,native_call_contract,native function bpf_log requires a complete memory contract
+after,entry_link_info,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,bpf_operations_info,packaged,verifier_refused,pointer_provenance,R1 invalid mem access 'untrusted_ptr_or_null_'
+after,ebpfos_rule_context,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,rule_info,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,__perf_remove_from_context,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,perf_event_update_time,packaged,verifier_refused,pointer_provenance,R3 invalid mem access 'untrusted_ptr_or_null_'
+after,perf_event__header_size,packaged,verifier_refused,pointer_provenance,R0 invalid mem access 'untrusted_ptr_or_null_'
+after,perf_addr_filter_vma_adjust,packaged,verifier_refused,pointer_provenance,R5 invalid mem access 'scalar'
+after,perf_event_header__init_id,packaged,verifier_refused,native_call_contract,native function __perf_event_header__init_id requires a complete memory contract
+after,perf_prepare_header,packaged,verified,verified,
+after,perf_output_skip,packaged,verifier_refused,btf_metadata,pointer store: stored value is not a BTF pointer
+after,file_ra_state_init,packaged,verifier_refused,pointer_provenance,R2 invalid mem access 'scalar'
+after,drain_zonestat,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,vmstat_show,packaged,verifier_refused,memory_write_authority,R0 cannot write into rdonly_untrusted_mem
+after,pcpu_block_update,packaged,verified,verified,
+after,vrm_uncharge,packaged,verifier_refused,pointer_provenance,R1 invalid mem access 'untrusted_ptr_or_null_'
+after,vms_complete_munmap_vmas,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,page_frag_cache_drain,packaged,verifier_refused,pointer_provenance,R1 invalid mem access 'scalar'
+after,__page_frag_cache_refill,packaged,verifier_refused,native_call_contract,native function __alloc_frozen_pages_noprof requires a complete memory contract
+after,build_open_flags,packaged,verified,verified,
+after,vfs_setpos,packaged,verifier_refused,pointer_provenance,R1 invalid mem access 'trusted_ptr_or_null_'
+after,generic_write_checks_count,packaged,verifier_refused,pointer_provenance,R2 invalid mem access 'untrusted_ptr_or_null_'
+after,generic_llseek_cookie,packaged,verifier_refused,pointer_provenance,R5 invalid mem access 'untrusted_ptr_or_null_'
+after,cdev_set_parent,packaged,verified,verified,
+after,choose_mountpoint_rcu,packaged,verifier_refused,pointer_provenance,"R1 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+after,__seq_puts,packaged,verifier_refused,memory_write_authority,R0 cannot write into rdonly_untrusted_mem
+after,simple_open,packaged,verifier_refused,pointer_provenance,R2 invalid mem access 'trusted_ptr_or_null_'
+after,writeback_sb_inodes,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,vfs_parse_fs_param_source,packaged,verifier_refused,pointer_provenance,R1 invalid mem access 'trusted_ptr_or_null_'
+after,pidfs_prepare_pid,packaged,verified,verified,
+after,fileattr_fill_xflags,packaged,verified,verified,
+after,fileattr_fill_flags,packaged,verified,verified,
+after,iomap_file_buffered_write,packaged,verifier_refused,btf_prototype,arg#4 reference type('UNKNOWN ') size cannot be determined: -22
+after,cmdline_proc_show,packaged,verifier_refused,memory_write_authority,R1 cannot write into rdonly_untrusted_mem
+after,bio_alloc_irq_cache_splice,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,__bio_advance,packaged,verifier_refused,pointer_provenance,"R0 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+after,bio_copy_data_iter,packaged,verifier_refused,pointer_provenance,"R5 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+after,bvec_try_merge_page,packaged,verifier_refused,pointer_provenance,math between untrusted_ptr_ pointer and register with unbounded min value is not allowed
+after,bio_iov_bvec_set,packaged,verified,verified,
+after,queue_wc_store,packaged,verifier_refused,map_ownership,map is exclusively owned by another BPF program
+after,queue_iostats_passthrough_store,packaged,verifier_refused,native_call_contract,native function kstrtoull requires a complete memory contract
+after,queue_max_wzeroes_unmap_sectors_store,packaged,verifier_refused,native_call_contract,native function kstrtoull requires a complete memory contract
+after,queue_max_discard_sectors_store,packaged,verifier_refused,native_call_contract,native function kstrtoull requires a complete memory contract
+after,queue_max_sectors_store,packaged,verifier_refused,native_call_contract,native function kstrtoull requires a complete memory contract
+after,blk_stack_limits,packaged,verifier_refused,native_call_contract,native function lcm_not_zero requires a complete memory contract
+after,blk_validate_limits,packaged,verifier_refused,native_call_contract,native function _printk requires a complete memory contract
+after,blk_set_stacking_limits,packaged,verified,verified,
+after,req_attempt_discard_merge,packaged,verifier_refused,pointer_provenance,R0 invalid mem access 'untrusted_ptr_or_null_'
+after,bio_split_io_at,packaged,verifier_refused,pointer_provenance,"R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+after,blk_mq_req_expired,packaged,verified,verified,
+after,blk_rq_dma_map_iter_start,packaged,verifier_refused,btf_metadata,pointer store: stored value is not a BTF pointer
+after,blk_map_iter_next,packaged,verifier_refused,pointer_provenance,"R4 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+after,blk_rq_stat_init,packaged,verified,verified,
+after,blk_rq_stat_sum,packaged,verified,verified,
+after,blk_rq_stat_add,packaged,verified,verified,
+after,rq_depth_calc_max_depth,packaged,verified,verified,
+after,prandom_u32_state,packaged,verified,verified,
+after,sg_miter_stop,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,__sg_page_iter_next,packaged,verifier_refused,memory_bounds,access beyond struct scatterlist at off 32 size 8
+after,sg_miter_start,packaged,verified,verified,
+after,sg_init_one,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,__sg_page_iter_start,packaged,verified,verified,
+after,__sg_page_iter_dma_next,packaged,verifier_refused,memory_bounds,access beyond struct scatterlist at off 32 size 8
+after,__kfifo_skip_r,packaged,verified,verified,
+after,__kfifo_init,packaged,verifier_refused,btf_prototype,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+after,setup_sgl_buf,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,__genradix_iter_peek_prev,packaged,verifier_refused,loop_bound,infinite loop detected at insn 34
+after,__genradix_iter_peek,packaged,verifier_refused,loop_bound,infinite loop detected at insn 56
+after,chacha_permute,packaged,verifier_refused,loop_bound,infinite loop detected at insn 29
+after,chacha_block_generic,packaged,verifier_refused,native_call_contract,native function chacha_permute requires a complete memory contract
+after,sha256_blocks_generic,packaged,loader_fault,loader_fault,"libbpf: elf: skipping unrecognized data section(3) .BPF.native_sections
+libbpf: elf: skipping section(4) .BPF.derived_sections (size 0)
+libbpf: elf: skipping unrecognized data section(5) .BPF.source_origins
+libbpf: elf: skipping unrecognized data section(8) .stack_sizes
+libbpf: elf: skipping relo section(9) .rel.stack_sizes for section(8) .stack_sizes
+Killed
+"
+after,sha256_init,packaged,verified,verified,
+after,sha224_init,packaged,verified,verified,
+after,sha256_blocks_phe,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,__hmac_sha256_init,packaged,verified,verified,
+after,collect_syscall,packaged,verifier_refused,loop_bound,infinite loop detected at insn 10
+after,pcibios_resource_to_bus,packaged,verifier_refused,pointer_provenance,R5 invalid mem access 'untrusted_ptr_or_null_'
+after,pci_set_host_bridge_release,packaged,verifier_refused,btf_prototype,arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22
+after,__pci_config_acs,packaged,verifier_refused,native_call_contract,native function strchr requires a complete memory contract
+after,pci_dev_assign_slot,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,acpi_handle_list_replace,packaged,verifier_refused,native_call_contract,native function kfree requires a complete memory contract
+after,acpi_ev_delete_gpe_xrupt,packaged,verified,verified,
+after,acpi_ns_repair_null_element,packaged,verifier_refused,native_call_contract,native function acpi_ut_allocate_object_desc_dbg requires a complete memory contract
+after,acpi_ns_get_internal_name_length,packaged,verifier_refused,memory_bounds,access beyond the end of member num_segments (mend:32) in struct acpi_namestring_info with off 28 size 8
+after,acpi_ps_get_next_package_length,packaged,verifier_refused,btf_metadata,pointer store: stored value is not a BTF pointer
+after,acpi_ps_get_next_namestring,packaged,verifier_refused,btf_metadata,pointer store: stored value is not a BTF pointer
+after,acpi_ut_get_element_length,packaged,verifier_refused,native_call_contract,native function acpi_ut_get_simple_object_size requires a complete memory contract
+after,card_remove,packaged,verified,verified,
+after,virtqueue_kick_prepare_split,packaged,verifier_refused,pointer_provenance,"R4 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+after,virtqueue_kick_prepare_packed,packaged,verifier_refused,btf_metadata,struct vring_virtqueue_split doesn't have field at offset 36
+after,vp_get_shm_region,packaged,verifier_refused,native_call_contract,native function pci_find_capability requires a complete memory contract
+after,tty_termios_copy_hw,packaged,verified,verified,
+after,user_termio_to_kernel_termios,packaged,verifier_refused,program_context,program must be sleepable to call sleepable kfunc _copy_from_user
+after,tty_port_unregister_device,packaged,verifier_refused,native_call_contract,native function tty_unregister_device requires a complete memory contract
+after,tty_port_link_wq,packaged,verified,verified,
+after,tty_termios_encode_baud_rate,packaged,verifier_refused,verifier_limit,BPF program is too large. Processed 32000001 insn
+after,uart_sanitize_serial_rs485_delays,packaged,verifier_refused,native_call_contract,native function ___ratelimit requires a complete memory contract
+after,uart_get_icount,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,add_timer_randomness,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,device_set_of_node_from_dev,packaged,verified,verified,
+after,device_set_node,packaged,verified,verified,
+after,devres_node_init,packaged,verifier_refused,btf_prototype,arg#1 reference type('FUNC_PROTO ') size cannot be determined: -22
+after,devres_set_node_dbginfo,packaged,verified,verified,
+after,virtblk_getgeo,packaged,verifier_refused,native_sequence,native sequence requires the privileged trusted kernel tier; x86 bytes are not verified
+after,rtc_time64_to_tm,packaged,verified,verified,
+after,pcibios_device_add,packaged,verifier_refused,native_call_contract,native function memremap requires a complete memory contract
+after,freader_init_from_file,packaged,verifier_refused,btf_prototype,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+after,klist_iter_init,packaged,verified,verified,
+after,mas_pause,packaged,verified,verified,
+after,seq_buf_puts,packaged,verifier_refused,memory_write_authority,R5 cannot write into rdonly_untrusted_mem
+after,minmax_subwin_update,packaged,verifier_refused,memory_bounds,access beyond the end of member t (mend:4) in struct minmax_sample with off 0 size 8
+after,xas_start,packaged,verifier_refused,pointer_provenance,"R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+after,xas_pause,packaged,verifier_refused,pointer_provenance,"R3 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+after,xas_find_marked,packaged,verifier_refused,pointer_provenance,"R4 pointer arithmetic on untrusted_ptr_or_null_ prohibited, null-check it first"
+after,insn_init,packaged,verifier_refused,btf_prototype,arg#1 reference type('UNKNOWN ') size cannot be determined: -22
+after,__get_immptr,packaged,verifier_refused,btf_metadata,pointer store: stored value is not a BTF pointer
+after,__get_immv32,packaged,verifier_refused,btf_metadata,pointer store: stored value is not a BTF pointer
+after,__get_immv,packaged,verifier_refused,btf_metadata,pointer store: stored value is not a BTF pointer

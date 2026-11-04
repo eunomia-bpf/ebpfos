@@ -1,0 +1,63 @@
+{
+  "question": "E6: Does admission separate bugs from fixes in real Linux code?",
+  "mechanism": "Recognize valid ABI alignment in existing numeric-sequence and pointer-slot storage readers",
+  "source": {
+    "revision": "ded3bf342eddee9d0729afd56e47a6f923fd724b",
+    "free_g": "               total        used        free      shared  buff/cache   available\nMem:              31           6           0           0          24          24\nSwap:              0           0           0\n",
+    "started": 1793802043.5274658,
+    "sdk": "/var/tmp/uc2-w-numeric/sdk",
+    "profile": "/var/tmp/uc2-w-numeric/profile",
+    "jobs": 2
+  },
+  "product_paths": [
+    "tools/componentizer/idioms/source_pointer_storage.h",
+    "tools/componentizer/idioms/writable_byte_arguments.h",
+    "tools/componentizer/idioms/writable_record_arguments.h"
+  ],
+  "population": {
+    "kind": "whole source-selected direct-formal writer-proof candidate class, union with original controls",
+    "changed_parameters": 275,
+    "changed_roots": 274,
+    "controls": 5,
+    "unique_roots": 278,
+    "inventory": "fixed Native49 original linked IR, existing closed writer predicates",
+    "fresh_both_arms": true,
+    "limitations": "Does not enumerate recovered-local or nonwriter-copy effects; not whole-image coverage",
+    "initial_changed_parameters": 275,
+    "initial_changed_roots": 274,
+    "corrected_changed_parameters": 234,
+    "corrected_changed_roots": 233,
+    "additional_roots": 0,
+    "before_results": "completed unchanged common baseline",
+    "fresh_corrected_after": true
+  },
+  "class_context": {
+    "image": "/workspaces/VERIFIER-inputs/rung1-current",
+    "reader_input": "/workspaces/verify-inputs/native-call-current/reader-bodies.bc",
+    "feature_bits": "results/uc2/w-writable-06/class-feature-bits.tsv",
+    "original_authority": "full original Native49 table derived separately per arm, no filtering"
+  },
+  "e6": {
+    "pairs": 103,
+    "versions": 206,
+    "source_c_fresh_both_arms": true,
+    "context": "/workspaces/uc2-inputs/validator-current",
+    "authority": "97 original Native bodies and original lowerings; proposed bodies supply no original authority",
+    "forward_effects": "old -> fixed",
+    "bug_kinds": "retained w-union-copy classification",
+    "before": "w-numeric-07-e6-before",
+    "after": "w-numeric-07-e6-corrected",
+    "superseded_candidate_after": "not run; candidate1 lost two admissions"
+  },
+  "raw": "results/uc2/w-numeric-07",
+  "resources": {
+    "scratch": "/var/tmp/uc2-w-numeric",
+    "scratch_max_bytes": 15000000000,
+    "input_max_bytes": 20000000000,
+    "memory_min_gib": 12
+  },
+  "threat_model": "Admission catches bugs, not malice",
+  "staging": "Identical original authority bytes deduplicated through host/guest symlinks",
+  "existing_control": "tools/componentizer/idioms/test_recovered_record_writers.cpp: unchanged pointee-read IR, excluded from byte-view lowering",
+  "correction": "Actual pointee reads require pointerSpan; numericRepresentationSpan supplies address-bit observations only"
+}

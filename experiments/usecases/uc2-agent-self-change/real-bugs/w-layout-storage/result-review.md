@@ -1,0 +1,11 @@
+# Independent result review
+
+Fresh result reviewer: /root/w_storage_result_review. Verdict: accepted; run valid, selected-class hypothesis supported, supporting paper value. The final review found no code or data blocker. Plan reviewer /root/w_storage_plan_review also accepted the corrected typed-read proof and retained class.
+
+The reviewer independently matched the 556 final whole-class loads, all 366 E6 benchmark load transcripts, 412 pair/version/arm rows and 40 bug-kind rows. The selected class rises from60 to77 verified of278, with17 gains, zero losses and leading W refusals9->5. All278 executable-section pairs are identical;200 complete ELFs are identical. Every final package requests the verified tier. The unchanged authority tables have1,886,855 class rows and4,484 E6 rows. The E6 effects checker is byte-identical,862,720 bytes.
+
+E6 stays1/103 post-fix verifier-plus-forward-effects admission, with zero established defect-caused pre-fix verifier refusals. All206 final normalized diagnostics/outcomes match. Each arm uses194 original/original-lowered authority inputs, with all97 original bodies compiled. Pair87 reverse-effects refusal is a fix-relative effects regression result, not a verifier diagnosis of its original logic bug. All four unchanged upstream negatives have real rc1 verifier logs. The retained Killed class load is a loader fault in both arms, not a defect catch.
+
+The reviewer checked the production8-addition/8-deletion repair and existing-control2-addition/2-deletion correction and found no identified authority bypass, unsafe fixture or duplicate implementation. The first candidate and its two losses remain recorded; the correction preserves genuine pointer reads through the nominal interface. Caller-wide conformance, changed-body execution, workload gain, scope noninterference and E7 remain unestablished.
+
+The only publication condition was to finish owned scratch cleanup and replace the analysis placeholder with the actual receipt and total. Cleanup has now completed:5,648,834,560 allocated scratch bytes plus1,353,629,696 Workspace bytes, total7,002,464,256. The final receipt records no active references or retained input links and confirms the scratch directory was removed. Retained UC2 inputs use11,158,122,496 allocated bytes. No further scientific changes followed acceptance.

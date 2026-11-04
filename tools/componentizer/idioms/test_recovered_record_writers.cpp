@@ -91,7 +91,7 @@ static void check(StringRef mode, unsigned expected) {
  outs()<<mode<<','<<extent<<",pass\n";++controls;
 }
 int main() {
- for(StringRef mode:{"scalar","self-link","null-slot","volatile","same-view","pointee-read"})check(mode,16);
- for(StringRef mode:{"optional","null-test","offset","missing-view","const-view","source-const","qualified-member","conflict","out-of-bounds","read-only","external-pointer","partial-pointer","atomic-pointer","pointee-write","escape","unknown-call","explicit","local","foreign-source","foreign-view","foreign-ir"})check(mode,0);
+ for(StringRef mode:{"scalar","self-link","null-slot","volatile","same-view"})check(mode,16);
+ for(StringRef mode:{"pointee-read","optional","null-test","offset","missing-view","const-view","source-const","qualified-member","conflict","out-of-bounds","read-only","external-pointer","partial-pointer","atomic-pointer","pointee-write","escape","unknown-call","explicit","local","foreign-source","foreign-view","foreign-ir"})check(mode,0);
  errs()<<"RECOVERED_RECORD_WRITERS controls="<<controls<<" instructions_unchanged=1 logical_source_unchanged=1 no_llvm_nonnull=1 idempotent=1\n";
 }

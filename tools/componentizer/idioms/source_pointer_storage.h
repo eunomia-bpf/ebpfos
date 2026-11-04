@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "../btf_image_types.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/Constants.h"
@@ -28,7 +29,7 @@ inline bool emptySourceRecordMember(llvm::DIDerivedType &member,uint64_t contain
       !(member.getOffsetInBits()%8) && !member.isBitField() &&
       member.getAnnotations().empty() && record &&
       record->getTag()==dwarf::DW_TAG_structure_type && !record->isForwardDecl() &&
-      record->getAnnotations().empty() && !record->getSizeInBits() &&
+      !ImageTypes::hasOtherTypeAnnotations(record) && !record->getSizeInBits() &&
       record->getElements().empty();
 }
 // A complete object copy preserves representation bits, including union views.
@@ -53,7 +54,7 @@ inline bool unownedRecordRepresentation(llvm::DIType *source,
         pointer->getAnnotations().empty() && !pointer->getDWARFAddressSpace() &&
         pointer->getSizeInBits()==64;
   auto *record=dyn_cast<DICompositeType>(type);
-  if(!record || record->isForwardDecl() || !record->getAnnotations().empty())return false;
+  if(!record || record->isForwardDecl() || ImageTypes::hasOtherTypeAnnotations(record))return false;
   if(record->getTag()==dwarf::DW_TAG_enumeration_type)return true;
   if(record->getTag()==dwarf::DW_TAG_array_type)
     return unownedRecordRepresentation(record->getBaseType(),active);
@@ -112,7 +113,7 @@ inline bool pointerSourceSpan(llvm::DIType *type,uint64_t offset,uint64_t bytes,
         (pointer->getAnnotations().empty() || (nullRcuSlot && sourceRcuSlotAnnotations(*pointer))) &&
         !pointer->getDWARFAddressSpace() && !offset && bytes==pointerBytes && bits/8==pointerBytes;
   auto *record=dyn_cast<DICompositeType>(type);
-  if(!record || record->isForwardDecl() || !record->getAnnotations().empty())return false;
+  if(!record || record->isForwardDecl() || ImageTypes::hasOtherTypeAnnotations(record))return false;
   if(record->getTag()==dwarf::DW_TAG_array_type) {
     auto *element=pointerSlotStorageType(record->getBaseType(),nullRcuSlot);
     uint64_t width=element ? element->getSizeInBits() : 0;

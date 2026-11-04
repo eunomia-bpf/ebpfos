@@ -442,11 +442,10 @@ static inline bool boundedRecordWriterView(llvm::Argument &argument, ScalarSpan 
                 [&](uint64_t at,uint64_t width) {return pointerSpan(at,width) ||
                     (numericRepresentationSpan && numericRepresentationSpan(at,width));});
         // Only numeric representations can use a bounded slot sequence.
-        // A checked pointee-read graph keeps its existing fixed-slot rule.
+        // A checked pointee-read graph needs its fixed typed slot. Numeric
+        // storage must retain the nominal interface for those dereferences.
         bool checkedRead=load && !load->isAtomic() && range.low==range.high &&
-            checkedPointerRead(*load) &&
-            (pointerSpan(offset,bytes.getFixedValue()) ||
-             (numericRepresentationSpan && numericRepresentationSpan(offset,bytes.getFixedValue())));
+            checkedPointerRead(*load) && pointerSpan(offset,bytes.getFixedValue());
         auto *userInput=store ? dyn_cast<Argument>(store->getValueOperand()) : nullptr;
         bool userCopy=userInput && userAddressArgument(*userInput) &&
             userAddressStorage(value,userAddressType(scalarArgumentSource(*userInput)));
