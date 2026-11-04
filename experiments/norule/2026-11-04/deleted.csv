@@ -512,3 +512,69 @@ kernel/ebpfos/kernel_rule.c,rule_update,if (!rule_program_allowed(program)),ffcc
 kernel/ebpfos/kernel_rule.c,bpf_kernel_rule_link_create,if (!capable(CAP_SYS_ADMIN)),ffcc0821f4ecc2bf17324c0241bad95f77f795ce
 kernel/ebpfos/kernel_rule.c,bpf_kernel_rule_link_create,"if (attr->link_create.flags || !count ||
      count > BPF_KERNEL_RULE_MAX_VERSIONS || attr->link_create.kernel_rule.reserved)",ffcc0821f4ecc2bf17324c0241bad95f77f795ce
+kernel/ebpfos/koperation.c,ebpfos_kop_bind_typed_proof,"if (!insns || !service_id ||
+	    spec->proof_kind != EBPFOS_KOP_PROOF_TYPED_EFFECT ||
+	    !spec->proof_len || spec->proof_len > ARRAY_SIZE(spec->proof) ||
+	    spec->proof[spec->proof_len - 1].code != (BPF_JMP | BPF_CALL) ||
+	    spec->proof[spec->proof_len - 1].src_reg != BPF_PSEUDO_KFUNC_CALL)",fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,EBPFOS_KOP_TYPED_PORTABLE_ROWS,"if (ebpfos_kprog_cmp_mask_ids.cnt != 1 ||
+	    payload >> 8 != ebpfos_kprog_cmp_mask_ids.pairs[0].id)",fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kop_cmp_mask_instantiate,if (!insns || width < 0),fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kop_cmp_mask_requirements,if (!capability_mask || !effect_mask || !semantic_sha256 || width < 0),fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kop_cmp_mask_emit_x86,if (!offset || (emit && !image) || width < 0),fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kop_current_task_instantiate,"if (!insns || ebpfos_kprog_current_task_ids.cnt != 1 ||
+	    payload != ebpfos_kprog_current_task_ids.pairs[0].id)",fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kop_current_task_requirements,"if (!capability_mask || !effect_mask || !semantic_sha256 ||
+	    ebpfos_kprog_current_task_ids.cnt != 1 ||
+	    payload != ebpfos_kprog_current_task_ids.pairs[0].id)",fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kop_current_task_emit_x86,if ((unsigned long)(long)(s32)address != address),fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kop_current_task_emit_x86,"if (!offset || (emit && !image) ||
+	    ebpfos_kprog_current_task_ids.cnt != 1 ||
+	    payload != ebpfos_kprog_current_task_ids.pairs[0].id)",fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kop_current_task_reloc,if (index),fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kop_load32_instantiate,"if (!insns || ebpfos_kprog_load32_ids.cnt != 1 ||
+	    payload != ebpfos_kprog_load32_ids.pairs[0].id)",fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kop_load32_requirements,"if (!capability_mask || !effect_mask || !semantic_sha256 ||
+	    ebpfos_kprog_load32_ids.cnt != 1 ||
+	    payload != ebpfos_kprog_load32_ids.pairs[0].id)",fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kop_load32_emit_x86,"if (!offset || (emit && !image) ||
+	    ebpfos_kprog_load32_ids.cnt != 1 ||
+	    payload != ebpfos_kprog_load32_ids.pairs[0].id)",fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kop_tzcnt64_instantiate,"if (!insns || ebpfos_kprog_tzcnt64_ids.cnt != 1 ||
+	    payload != ebpfos_kprog_tzcnt64_ids.pairs[0].id)",fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kop_tzcnt64_requirements,"if (!capability_mask || !effect_mask || !semantic_sha256 ||
+	    ebpfos_kprog_tzcnt64_ids.cnt != 1 ||
+	    payload != ebpfos_kprog_tzcnt64_ids.pairs[0].id)",fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kop_tzcnt64_emit_x86,if (!boot_cpu_has(X86_FEATURE_BMI1)),fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kop_tzcnt64_emit_x86,"if (!offset || (emit && !image) ||
+	    ebpfos_kprog_tzcnt64_ids.cnt != 1 ||
+	    payload != ebpfos_kprog_tzcnt64_ids.pairs[0].id)",fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kop_barrier_op,if (ebpfos_kprog_compiler_barrier_ids.cnt != 1),fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kop_compiler_barrier_instantiate,if (!insns || ebpfos_kop_barrier_op(payload) < 0),fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kop_compiler_barrier_requirements,"if (!capability_mask || !effect_mask || !semantic_sha256 ||
+	    op < 0)",fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kop_compiler_barrier_emit_x86,if (!offset || (emit && !image) || op < 0),fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kop_xadd64_instantiate,if (!insns || !ebpfos_kop_xadd64_payload(payload)),fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kop_xadd64_emit_x86,if (!offset || (emit && !image) || !ebpfos_kop_xadd64_payload(payload)),fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kprog_terminal_instantiate,if (!insns || !ebpfos_kprog_terminal_payload(payload)),fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kprog_terminal_requirements,"if (!capability_mask || !effect_mask || !semantic_sha256 ||
+	    !ebpfos_kprog_terminal_payload(payload))",fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kprog_terminal_emit_x86,"if (!offset || (emit && !image) ||
+	    !ebpfos_kprog_terminal_payload(payload))",fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kprog_register,if (ebpfos_kprog_pushf64_service_ids.cnt != 1),fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kprog_register,"if (ebpfos_kprog_cli_save_service_ids.cnt != 1 ||
+	    ebpfos_kprog_popf64_restore_service_ids.cnt != 1 ||
+	    ebpfos_kprog_sti_restore_service_ids.cnt != 1)",fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kprog_register,if (ebpfos_kprog_reload_cr3_service_ids.cnt != 1),fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kprog_register,if (ebpfos_kprog_rdtsc_service_ids.cnt != 1),fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kprog_register,if (ebpfos_kprog_rdtscp_service_ids.cnt != 1),fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kprog_register,if (ebpfos_kprog_rdseed64_service_ids.cnt != 1),fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kprog_register,if (ebpfos_kprog_rdrand64_service_ids.cnt != 1),fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kprog_register,if (ebpfos_kprog_cpuid_service_ids.cnt != 1),fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kprog_register,if (ebpfos_kprog_clflush_service_ids.cnt != 1),fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kprog_register,if (ebpfos_kprog_lfence_service_ids.cnt != 1),fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kprog_register,"if (ebpfos_kprog_clflushopt_service_ids.cnt != 1 ||
+	    ebpfos_kprog_clwb_service_ids.cnt != 1)",fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kprog_register,if (ebpfos_kprog_invlpg_service_ids.cnt != 1),fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kprog_register,if (ebpfos_kprog_prefetcht0_service_ids.cnt != 1),fab85d877f6c8e4890118ff5d7a4b428c0b590d9
+kernel/ebpfos/koperation.c,ebpfos_kprog_register,if (ebpfos_kprog_prefetchw_service_ids.cnt != 1),fab85d877f6c8e4890118ff5d7a4b428c0b590d9
