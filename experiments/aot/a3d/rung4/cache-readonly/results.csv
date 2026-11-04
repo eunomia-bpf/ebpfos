@@ -5,3 +5,4 @@ KVM read-only cold verifier and JIT export,pass; same tier/error decisions; no c
 initial verbosity-specific control attempts,failed before read-only mode; preserved; stale log assertion corrected,results/rung4-isolation/full-source/cache-readonly/kvm-previous-000
 lossless cache compaction,pass; decoded content hashes preserved; no blob or linked input removed,results/rung4-isolation/full-source/source-cache-staging-headroom.json
 completed Source emission-copy retirement,pass; completed copies only; original and lowered IR plus logs retained,results/rung4-isolation/full-source/original-bytecode-copy-retirement.jsonl
+terminal corrected Source emission-copy retirement,pass; 6276587520 allocated bytes released; all IR and active preparation outputs retained,results/rung4-isolation/full-source/original-bytecode-copy-retirement.jsonl

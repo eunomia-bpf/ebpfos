@@ -155,5 +155,11 @@
     "engine_status": "results/rung4-isolation/full-source/native-entry-metadata-recovery/engine-status.json",
     "engine_proof": "results/rung4-isolation/full-source/native-entry-metadata-recovery/engine-proof.json"
   },
-  "cache_policy_report": "experiments/aot/a3d/rung4/cache-readonly/analysis.md"
+  "cache_policy_report": "experiments/aot/a3d/rung4/cache-readonly/analysis.md",
+  "terminal_source_copy_retirement": {
+    "receipt": "results/rung4-isolation/full-source/original-bytecode-copy-retirement.jsonl",
+    "utc": "2026-11-04T07:59:41.981694+00:00",
+    "allocated_bytes_released": 6276587520,
+    "scope": "Only completed Source original emission copies after terminal Source0. All source.bc, lowered.bc and logs retained; production census reads those IR inputs and regenerates packaged program.o separately."
+  }
 }
