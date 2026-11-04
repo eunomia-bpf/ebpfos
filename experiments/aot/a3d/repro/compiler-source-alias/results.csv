@@ -1,0 +1,4 @@
+case,result,evidence
+production_dependency_before,exit1,dependency-stderr.txt.gz; dependency-argv.json
+same_dependency_after_alias_retarget,exit0,dependency-status.json; dependency-after-stdout.txt.gz
+existing_real_build_all_producer,complete,factory-status.json; factory.log.gz; final compiler binaries
