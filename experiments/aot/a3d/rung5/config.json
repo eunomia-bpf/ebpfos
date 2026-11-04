@@ -85,7 +85,7 @@
   "compiler": "/workspaces/asm-inputs/build/rung2-compiler-global-types",
   "census": "/workspaces/IMAGE-inputs/build/rung4-source-aot/build/compiled",
   "source_recipe": "results/rung4-isolation/full-source/function-check.json",
-  "scope": "Same Native37 configuration, Source producer, matched full export and image as IMAGE rung4. A5 reuses complete A4 by input identity. Canonical B5 adds BPF controls and is ready; execute after corrected rung3 A/B and MEASURE handoff, without another Source or kernel build.",
+  "scope": "Same Native37 configuration, Source producer, matched full export and image as IMAGE rung4. A5 reuses complete A4 by input identity. Canonical B5 passes on Native37/AOT46 with cumulative workloads and BPF controls; no additional Source or kernel build.",
   "fragments": [
     "configs/busybox-minimal.config",
     "configs/aot-minimal.config",
@@ -122,5 +122,6 @@
   "shared_A_verdict": "pass by identical Native37 configuration and complete IMAGE A4; not a separate run",
   "shared_A_adoption": "results/rung5-bpf/full-source/shared-A-adoption.json",
   "shared_image_state": "corrected full export and AOT image present; IMAGE A4/B4 complete",
-  "B_execution": "pending corrected rung3 priority; prepared command unchanged"
+  "B_execution": "pass: canonical paired KVM boots, exit0/24.041252s; operator prioritized rung5 while corrected rung3 replay continued independently",
+  "canonical_B_acceptance": "results/rung5-bpf/full-source/rung5-acceptance.json"
 }

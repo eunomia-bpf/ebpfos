@@ -1,4 +1,4 @@
-# Shared native BPF controls for the feature rung
+# AOT BPF workload acceptance
 
 ## Question
 
@@ -26,16 +26,18 @@ The first full-prefix native comparison exposed nondeterministic BusyBox `Termin
 | Unsafe program controls | Upstream verifier rejects uninitialized input/return and unsafe map access | `results/rung5-bpf/native-paired-kvm/*/native-bpf-*.log.gz` |
 | Network cleanup on earlier corrected and matching network captures | Both streams agree in native KVM | `results/rung5-bpf/network-cleanup-paired-kvm` |
 | Inherited native workloads | Both streams match on separate boots of the preceding matching native image | `results/rung5-bpf/native-paired-kvm/comparison.csv` |
+| Complete compiled-body A5 | Pass by identical shared IMAGE A4; no separate A5 run | `results/rung5-bpf/full-source/shared-A-adoption.json` |
+| Canonical paired AOT B5 | Pass; Native37/AOT46, exit0/24.041252s; cumulative workload and BPF controls match | `results/rung5-bpf/full-source/rung5-acceptance.json` |
 
 ## Limits
 
-This is a native functional input control. It does not establish AOT rung 5 execution or complete BPF API behavior. The BPF-enabled configuration is the preceding isolation configuration, so no distinct configuration result or causal coverage delta is claimed. Additional perf and map-variant groups remain in the existing full controller; they are outside this deterministic boot comparison.
+The initial checks were native functional controls. The completed canonical B5 now establishes matched Native37/AOT46 execution of the cumulative workload and BPF controls. It does not establish complete BPF API behavior. The BPF-enabled configuration is the preceding isolation configuration, so no distinct configuration result or causal coverage delta is claimed. Additional perf and map-variant groups remain in the existing full controller; they are outside this deterministic boot comparison.
 
-The complete source compilation and build-time verification for the matching capture remain with MEASURE. Its isolation input and resulting bodies can be reused for this identical configuration. Ordered AOT boot comparisons still start with the complete rung 1 image, which remains pending. No measurement command or duplicate compilation pipeline was added.
+The complete source compilation and matched KVM export for this configuration passed in IMAGE rung4. A5 adopts that actual A4 receipt because all producer inputs and the image are identical. B5 separately boots the native oracle and AOT image with the added BPF workload. No measurement command or duplicate compilation pipeline was added.
 
 ## Conclusion
 
-The feature workload uses one shared BPF implementation and the already BPF-enabled matching native capture. Real KVM controls preserve program execution, map effects, JIT emission, verifier failures and the preceding native workload behavior. Full AOT boot comparisons remain open.
+The feature workload uses one shared BPF implementation and the already BPF-enabled matching native capture. Real KVM controls preserve program execution, map effects, JIT emission, verifier failures and the preceding native workload behavior. Compiled-body A passes through the identical shared A4 producer, and canonical AOT boot check B5 passes.
 
 RUNG2 takes rung5 after the complete rung3 Native36/AOT50 A/B pass.
 IMAGE commits213b544594/cabc44d1c0/ebcd4cd388 already start rung4
@@ -76,4 +78,6 @@ Raw full-source/shared-producer-wait-20261104T0050.json retains the timed
 dependency check, Source/BTF receipts and resource observations. No new
 Source, kernel build or scratch was started; reclaimed bytes this turn0.
 
-The corrected IMAGE rung4 producer is now complete. Native image/object, source IR/modules, Kconfig, compiler, census, full export and AOT image are the exact same inputs named by rung5. CONFIG_BPF, CONFIG_BPF_SYSCALL and CONFIG_BPF_JIT are already enabled in this shared configuration. Therefore compiled-body check A5 reuses the actual complete A4 receipt (exit0/34707.120312s, with full matched export0/8610.550793s); no second compile/export is run. IMAGE B4 also passes0/308.088780s, which establishes the common isolation workload only. The additional BPF workload still needs its own B5 execution. The existing B-command.json has no image builder and remains ready on the corrected image, after the higher-priority corrected rung3 A/B and MEASURE handoff. Raw full-source/shared-A-adoption.json records exact input identities and receipts.
+The corrected IMAGE rung4 producer is now complete. Native image/object, source IR/modules, Kconfig, compiler, census, full export and AOT image are the exact same inputs named by rung5. CONFIG_BPF, CONFIG_BPF_SYSCALL and CONFIG_BPF_JIT are already enabled in this shared configuration. Therefore compiled-body check A5 reuses the actual complete A4 receipt (exit0/34707.120312s, with full matched export0/8610.550793s); no second compile/export is run. IMAGE B4 also passes0/308.088780s, which establishes the common isolation workload only. The additional BPF workload still needs its own B5 execution. At that observation the existing B-command.json had no image builder and was ready on the corrected image; B5 was deferred behind the corrected rung3 replay. Raw full-source/shared-A-adoption.json records exact input identities and receipts.
+
+On 2026-11-04 the operator prioritized rung5 ahead of the independently running corrected rung3 replay. The unchanged canonical B command completed successfully in 24.041252 seconds. Real KVM boots used Native37 and AOT46 with 2048 MiB each. BusyBox, virtio/block, TCP/Unix, ext4/overlay/proc/sysfs, cgroups/namespaces, BPF and console bytes match. BPF stdout and empty stderr agree; the verifier logs retain rejection of uninitialized return/input and nullable/out-of-bounds map access. The result retains the existing configuration and shared full export; no Source, kernel rebuild or second export was started. Raw full-source/rung5-acceptance.json links the commands, comparison, outputs and verifier logs. MEASURE can reuse the shared manifest named in config.json; its published numbers were not edited.
