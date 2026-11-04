@@ -251,9 +251,11 @@
     "controller": "experiments/aot/runtime-rungs/retained-components/continue_runtime.py",
     "inputs": "/workspaces/nums-inputs/build/runtime-native-ftrace",
     "kernel_repair": "28d294236",
+    "first_instruction_koperation_repair": "05a9c680c",
+    "followup_raw": "results/link-kop-first-decoder-20261104",
     "guest_memory_mib": 2048,
     "keep_native": false,
-    "scope": "Actual decoder host control and fresh matching native/Source capture; global seq_putc execution and independent entry-byte restoration pass, global state-writer publication/native workload parity/detach pass. Complete continuation queued under the existing test lock; no complete acceptance or measurement."
+    "scope": "Actual decoder host control, including first-instruction KOperation metadata, and fresh matching native/Source capture. Repeated global sequence execution/entry-byte restoration and state publication/native parity/detach pass. Operator authorizes the sole complete continuation without the test lock after 12GiB memory preflight; no complete acceptance or measurement yet."
   },
   "native1_ftrace_global_probe_20261104": {
     "raw": "results/link-native1-ftrace-20261104",

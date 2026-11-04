@@ -145,3 +145,9 @@ exception-decoder-matching-selected-source,pass,10.364333084784448,results/link-
 exception-decoder-retained-composition,pass,8.859021222218871,results/link-exception-decoder-20261104/compose-status.json
 exception-decoder-global-sequence-restore,pass,10.260267233476043,results/link-exception-decoder-20261104/sequence-kvm-status.json
 exception-decoder-global-state-parity,pass,21.18004232365638,results/link-exception-decoder-20261104/state-kvm-status.json
+exception-decoder-first-koperation-before,fail,0.26709042489528656,results/link-kop-first-decoder-20261104/host-previous-000/host-status.json
+exception-decoder-first-koperation-host,pass,0.030742897652089596,results/link-kop-first-decoder-20261104/host-status.json
+exception-decoder-first-koperation-selected-source,pass,17.354336959309876,results/link-kop-first-decoder-20261104/source-status.json
+exception-decoder-first-koperation-composition,pass,19.32646442949772,results/link-kop-first-decoder-20261104/compose-status.json
+exception-decoder-first-koperation-global-sequence,pass,9.132911681197584,results/link-kop-first-decoder-20261104/sequence-kvm-status.json
+exception-decoder-first-koperation-global-state,pass,38.9351727925241,results/link-kop-first-decoder-20261104/state-kvm-status.json
