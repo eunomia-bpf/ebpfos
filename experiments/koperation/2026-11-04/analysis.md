@@ -533,3 +533,28 @@ and corrected controls. The original declaration-transport results remain
 historical in the preceding section and CSV; they are not counted as proof
 of the corrected identity rule. No E9 result from the discarded intermediate
 IR is credited.
+
+
+### Protected CALL body retention (2026-11-04)
+
+The prepared `cp_new_stat` unit contained an annotated protected CALL to
+`rep_movs_alternative`, but extraction retained only its declaration. The
+ordinary direct-call closure did not see the function operand of the `callbr`.
+The translated target has a projected register ABI, so importing the original
+native symbol instead is not equivalent. Extraction now reuses the existing
+`protectedCallTarget` decoder and retains each available decoded target body.
+The ordinary CALL policy and unavailable-body behavior are unchanged. This is
+compiler transport of an existing implementation, not a new KOperation or a
+claim that the legacy compound fault descriptor meets the one-opcode rule.
+
+The existing extraction test covers body retention with the native symbol
+present, a declaration-only target, an invalid zero descriptor identity, and an
+unannotated function operand. All four pass, as do the existing three DF
+controls. Actual prepared `cp_new_stat` now retains the real
+`rep_movs_alternative` definition. A newly extracted three-function protected
+CALL fixture executes 1,024 paired cases in KVM with zero native/BPF differences.
+The real fault-delivery path was not exercised. The original native oracle
+uses the retained canonical image; BPF execution uses the pinned KOperation-on
+1891ea03 kernel. Raw commands, IR and verifier/execution logs are under
+`results/kops-e9-call-prepared-20261104/protected-extraction-*`.
+See `protected-extraction-controls.csv` for the small evidence ledger.

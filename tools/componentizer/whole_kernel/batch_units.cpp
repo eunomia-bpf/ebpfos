@@ -534,14 +534,17 @@ int main(int argc, char **argv) {
     for (size_t n = 0; n < bodies.size(); ++n) {
         materializeBody(*bodies[n]);
         for (Instruction &instruction : instructions(*bodies[n]))
-          if (auto *call = dyn_cast<CallBase>(&instruction))
-            if (auto *callee = dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases()))
-              if (!callee->isDeclaration() && !callee->isIntrinsic() &&
-                  (DirectCallClosure || (callee->isVarArg() && callee->hasExactDefinition()) ||
+          if (auto *call = dyn_cast<CallBase>(&instruction)) {
+            auto *protectedTarget=ebpfos::protectedCallTarget(*call);
+            auto *callee=protectedTarget ? protectedTarget :
+                dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
+            if (callee && !callee->isDeclaration() && !callee->isIntrinsic() &&
+                  (protectedTarget || DirectCallClosure || (callee->isVarArg() && callee->hasExactDefinition()) ||
                    callee->hasFnAttribute(ebpfos::FiniteRecursionBody) ||
                    (!NativeSymbols.empty() && !nativeSymbols.count(callee->getName().str()))) &&
                   seen.insert(callee).second)
                 bodies.push_back(callee);
+          }
       }
     ValueToValueMapTy mapping; References references(*unit, mapping);
     for (Function *body : bodies) {

@@ -1,0 +1,9 @@
+control,result,cases,scope
+protected-body,pass,1,host-extraction
+protected-declaration,pass,1,host-extraction
+mismatched-protected-id,pass,1,host-extraction
+unannotated-function-operand,pass,1,host-extraction
+retained decoded DF summary and refusal controls,pass,3,host
+cp_new_stat translated rep_movs_alternative definition,retained,1,real-source-extraction
+extracted protected CALL native/BPF equality,zero differences,1024,KVM
+actual native CALL fault delivery,untested,0,KVM

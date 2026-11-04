@@ -74,4 +74,41 @@ define i64 @root(i64 %seed) {
         assert result[-1]['function']=='root' and result[-1]['clear']==expected,(name,result)
         rows.append(dict(control=name,clear=result[-1]['clear'],expected=expected))
     (out/'rows.json').write_text(json.dumps(rows,indent=2)+'\n')
-    print('PASS decoded summary producer, extraction and three DF controls; host only')
+    # The protected CALL's operand uses a projected register ABI. Its decoded
+    # body must accompany the root even when the original native name exists.
+    protected = '''target triple = "x86_64-pc-linux-gnu"
+define i64 @protected_leaf(i64 %x) {
+ %y = add i64 %x, 7
+ ret i64 %y
+}
+define i64 @protected_root(i64 %seed) {
+ %x = callbr i64 asm sideeffect "call $1", "={r0},i,{r1},!i"(ptr @protected_leaf, i64 %seed)
+     to label %normal [label %fault], !ebpfos.asm.protected-call !0
+normal:
+ ret i64 %x
+fault:
+ ret i64 %seed
+}
+!0 = !{ptr @protected_leaf, i32 7}
+'''
+    (out/'native-symbols.txt').write_text('protected_leaf\nprotected_root\n')
+    body_rows=[]
+    for name,text,expected in (
+            ('protected-body',protected,True),
+            ('protected-declaration',protected.replace(
+                'define i64 @protected_leaf(i64 %x) {\n %y = add i64 %x, 7\n ret i64 %y\n}',
+                'declare i64 @protected_leaf(i64)'),False),
+            ('mismatched-protected-id',protected.replace('i32 7}', 'i32 0}'),False),
+            ('unannotated-function-operand',protected.replace(
+                ', !ebpfos.asm.protected-call !0',''),False)):
+        source=out/(name+'.ll');source.write_text(text)
+        run(name,[args.units.resolve(),'--input',source,'--out',out/name,
+            '--native-symbols',out/'native-symbols.txt','--select-function=protected_root'])
+        unit=next((out/name).glob('[0-9]*.bc'))
+        ir=run(name+'-unit',['llvm-dis-18',unit,'-o','-'])
+        retained=bool(re.search(r'^define [^\n]*@protected_leaf\(',ir,re.M))
+        assert retained==expected,(name,ir)
+        assert re.search(r'^define [^\n]*@protected_root\(',ir,re.M),ir
+        body_rows.append(dict(control=name,body_retained=retained,expected=expected))
+    (out/'protected-body-rows.json').write_text(json.dumps(body_rows,indent=2)+'\n')
+    print('PASS decoded DF summary and protected CALL extraction controls; host only')
