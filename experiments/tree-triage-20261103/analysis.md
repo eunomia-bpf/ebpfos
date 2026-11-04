@@ -1630,3 +1630,8 @@ Private logs, Python payload and KVM receipts stay under
 are retired. Own jobs are terminal; no large /workspaces output or foreign
 scratch removal. Next is the smallest eligible approved duplicate row;
 frozen producers and other lanes' dirty files remain deferred.
+
+REVIEW-093 publication correction:97c47c55ef normalized one historical
+REVIEW-065 results-row CRLF while updating the owned CSV. A forward-only
+correction restores its exact original bytes; no values, source or tests
+change. The complete pre-step CSV prefix now matches its parent byte for byte.
