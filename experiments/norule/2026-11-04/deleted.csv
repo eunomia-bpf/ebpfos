@@ -1133,3 +1133,37 @@ kernel/bpf/verifier.c,check_func_call,added check_stack_access_within_bounds ref
 kernel/bpf/verifier.c,prepare_func_exit,added check_reg_arg refusal propagation,e72193b205d9d91786b3df4c0077a30270d3bbad,compiled_argument_contract
 kernel/bpf/verifier.c,check_kfunc_args,added check_stack_access_within_bounds refusal propagation,e72193b205d9d91786b3df4c0077a30270d3bbad,compiled_argument_contract
 kernel/bpf/verifier.c,check_kfunc_args,added __check_reg_arg refusal propagation,e72193b205d9d91786b3df4c0077a30270d3bbad,compiled_argument_contract
+kernel/ebpfos/function_arguments.h,cell_argument_requirements,if ((nf && !btf_type_is_func(nf)) || !cf || !btf_type_is_func(cf)),6f60d5d4876170502687b068f414d5d7af786198,compiled_argument_contract
+kernel/ebpfos/function_arguments.h,cell_argument_requirements,if (!np || !cp || !btf_type_is_func_proto(np) || !btf_type_is_func_proto(cp) || btf_type_vlen(np) < btf_type_vlen(cp)),6f60d5d4876170502687b068f414d5d7af786198,compiled_argument_contract
+kernel/ebpfos/function_arguments.h,cell_argument_requirements,if (argument >= btf_type_vlen(cp)),6f60d5d4876170502687b068f414d5d7af786198,compiled_argument_contract
+kernel/ebpfos/function_arguments.h,cell_argument_requirements,"if (!strcmp(tag, ""arg:ctx"") || !strcmp(tag, ""arg:arena""))",6f60d5d4876170502687b068f414d5d7af786198,compiled_argument_contract
+kernel/ebpfos/function_arguments.h,cell_argument_requirements,"if (!strcmp(tag, ""arg:trusted"") || !strcmp(tag, ""arg:nonnull""))",6f60d5d4876170502687b068f414d5d7af786198,compiled_argument_contract
+kernel/ebpfos/function_arguments.h,cell_argument_requirements,"if (!strcmp(tag, ""arg:trusted"") && cell_argument_tag(native, nf, argument, ""arg:untrusted""))",6f60d5d4876170502687b068f414d5d7af786198,compiled_argument_contract
+kernel/ebpfos/function_arguments.h,cell_argument_requirements,"if (cell_argument_nullable(native, nf, parameters, argument) && !cell_argument_tag(compiled, cf, argument, ""arg:nullable""))",6f60d5d4876170502687b068f414d5d7af786198,compiled_argument_contract
+kernel/ebpfos/function_arguments.h,cell_argument_requirements,"if (!cell_argument_tag(native, nf, argument, tag))",6f60d5d4876170502687b068f414d5d7af786198,compiled_argument_contract
+kernel/ebpfos/function_context_requirements.h,cell_context_direction,if (btf_decl_tag(tag)->component_idx != -1),6f60d5d4876170502687b068f414d5d7af786198,
+kernel/ebpfos/function_context_requirements.h,cell_context_direction,if (!cell_context_precondition(name)),6f60d5d4876170502687b068f414d5d7af786198,
+kernel/ebpfos/function_context_requirements.h,cell_context_direction,"if (!cell_argument_tag(to, other, -1, name))",6f60d5d4876170502687b068f414d5d7af786198,compiled_argument_contract
+kernel/ebpfos/function_untrusted_address.h,cell_untrusted_address_input,if (!n || !c || BTF_INFO_KIND(n->info) != BTF_KIND_PTR || BTF_INFO_KIND(c->info) != BTF_KIND_PTR || c->type),6f60d5d4876170502687b068f414d5d7af786198,
+kernel/ebpfos/function_untrusted_address.h,cell_untrusted_address_input,if (!t),6f60d5d4876170502687b068f414d5d7af786198,
+kernel/ebpfos/function_untrusted_address.h,cell_untrusted_address_input,if (kind == BTF_KIND_TYPE_TAG),6f60d5d4876170502687b068f414d5d7af786198,
+kernel/ebpfos/function_untrusted_address.h,cell_untrusted_address_input,if (depth == 32),6f60d5d4876170502687b068f414d5d7af786198,
+kernel/ebpfos/function_untrusted_address.h,cell_untrusted_address_input,"if (strcmp(name, ""arg:nonnull""))",6f60d5d4876170502687b068f414d5d7af786198,compiled_argument_contract
+kernel/ebpfos/function_scalar_record_abi.h,cell_record_type_tags,if (!t || BTF_INFO_KIND(t->info) != BTF_KIND_TYPEDEF),6f60d5d4876170502687b068f414d5d7af786198,
+kernel/ebpfos/function_scalar_record_abi.h,cell_record_word,if (!t || t->size != 8),6f60d5d4876170502687b068f414d5d7af786198,
+kernel/ebpfos/function_scalar_record_abi.h,cell_record_word,if (BTF_INFO_KIND(t->info) != BTF_KIND_INT),6f60d5d4876170502687b068f414d5d7af786198,
+kernel/ebpfos/function_scalar_record_abi.h,cell_native_result2_type,"if (cell_record_type_tags(btf, id) || !t || BTF_INFO_KIND(t->info) != BTF_KIND_STRUCT || t->size != 16 || !BTF_INFO_VLEN(t->info))",6f60d5d4876170502687b068f414d5d7af786198,
+kernel/ebpfos/function_scalar_record_abi.h,cell_native_result2_type,"if (!bits || offset % bits || btf_member_bit_offset(t, i) != offset || btf_member_bitfield_size(t, i) || cell_record_type_tags(btf, m[i].type) || bits > 128 - offset)",6f60d5d4876170502687b068f414d5d7af786198,
+kernel/ebpfos/function_scalar_record_abi.h,cell_single_scalar_record_register,"if (!bits || cell_record_type_tags(compiled, actual))",6f60d5d4876170502687b068f414d5d7af786198,
+kernel/ebpfos/function_scalar_record_abi.h,cell_single_scalar_record_register,if (!type || BTF_INFO_KIND(type->info) != BTF_KIND_INT),6f60d5d4876170502687b068f414d5d7af786198,
+kernel/ebpfos/function_scalar_record_abi.h,cell_scalar_record_inputs,"if ((nf && BTF_INFO_KIND(nf->info) != BTF_KIND_FUNC) || !cf || BTF_INFO_KIND(cf->info) != BTF_KIND_FUNC || cell_record_tags(native, nf, true) || cell_record_tags(compiled, cf, true))",6f60d5d4876170502687b068f414d5d7af786198,
+kernel/ebpfos/function_scalar_record_abi.h,cell_scalar_record_inputs,if (!np || !cp || BTF_INFO_KIND(np->info) != BTF_KIND_FUNC_PROTO || BTF_INFO_KIND(cp->info) != BTF_KIND_FUNC_PROTO || BTF_INFO_VLEN(cp->info) > 5),6f60d5d4876170502687b068f414d5d7af786198,
+kernel/ebpfos/function_scalar_record_abi.h,cell_scalar_record_inputs,"if (np->type && !(result2 && cell_native_result2_type(native, np->type)) && (!result || (BTF_INFO_KIND(result->info) != BTF_KIND_INT && BTF_INFO_KIND(result->info) != BTF_KIND_ENUM && BTF_INFO_KIND(result->info) != BTF_KIND_ENUM64) || !result->size || result->size > 8))",6f60d5d4876170502687b068f414d5d7af786198,
+kernel/ebpfos/function_scalar_record_abi.h,cell_scalar_record_inputs,"if (cell_record_type_tags(native, args[i].type))",6f60d5d4876170502687b068f414d5d7af786198,compiled_argument_contract
+kernel/ebpfos/function_scalar_record_abi.h,cell_scalar_record_inputs,if (!t || BTF_INFO_KIND(t->info) != BTF_KIND_STRUCT || (t->size != 8 && t->size != 16) || BTF_INFO_VLEN(t->info) != t->size / 8),6f60d5d4876170502687b068f414d5d7af786198,
+kernel/ebpfos/function_scalar_record_abi.h,cell_scalar_record_inputs,"if (btf_member_bit_offset(t, j) != j * 64 || btf_member_bitfield_size(t, j) || cell_record_type_tags(native, members[j].type) || !cell_record_word(cell_record_type(native, members[j].type)))",6f60d5d4876170502687b068f414d5d7af786198,
+kernel/ebpfos/function_scalar_record_abi.h,cell_scalar_record_inputs,"if (word >= BTF_INFO_VLEN(cp->info) || cell_record_type_tags(compiled, actual[word].type) || cell_record_scalar_bits(cell_record_type(compiled, actual[word].type)) != bits)",6f60d5d4876170502687b068f414d5d7af786198,
+kernel/ebpfos/function_register_prefix.h,cell_native_register_inputs,if(!type),6f60d5d4876170502687b068f414d5d7af786198,
+kernel/ebpfos/function_register_prefix.h,cell_native_register_inputs,if(kind!=BTF_KIND_PTR && ((kind!=BTF_KIND_INT && kind!=BTF_KIND_ENUM && kind!=BTF_KIND_ENUM64) || !type->size || type->size>8)),6f60d5d4876170502687b068f414d5d7af786198,
+kernel/ebpfos/function_entries.c,entry_export_function,multiple source export spellings refuse publication,6f60d5d4876170502687b068f414d5d7af786198,
+kernel/bpf/btf.c,btf_populate_kfunc_set,KOperation registry inherits duplicate module-set refusal,6f60d5d4876170502687b068f414d5d7af786198,native_tier_koperation
