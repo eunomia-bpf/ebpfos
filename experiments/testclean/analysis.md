@@ -2727,10 +2727,14 @@ fixture uses matching retained experimental current-route inputs.
 
 The KOPS pre-repair whole assembly preparation failed with Alias must point to
 a definition, __pi_gdt_page. It exposed an invalid representation created by
-storage import; the original source passes LLVM verification. The generic
-repair preserves alias names, address spaces and value types as native-symbol
-declarations. The bounded KVM pass is not a completed post-fix assembly or
-admission replay and grants no new alias memory authority.
+storage import; the original source passes LLVM verification. The initial
+fa9343068a declaration transport was subsequently found unsound for alias/base
+address equality: distinct imported globals let LLVM fold equality false.
+KOPSa1259a3772 supersedes it by retaining original address expressions for
+non-interposable aliases; replaceable identities await actual binding. The
+historical per-CPU pass above did not establish alias/base equality or directly
+exercise an alias operand. It remains a bounded execution result, not a
+completed assembly/admission replay or new alias memory authority.
 
 The anonymous-binding KVM control deliberately retains only named arrays for
 execution through its map adapter. New anonymous identities are host-bound and
@@ -2805,3 +2809,62 @@ fresh ownership after rejected-owner cleanup. Anonymous in-place access,
 Native2 scope prerequisites, the new common-table reader route and complete
 A3/A4 acceptance remain open. All original raw output remains with its owners;
 TEST changes no peer code, job or scratch.
+
+## Callback inputs, released frame storage and source alias use, November 4
+
+Question: do the current callback-input and loader-lifetime changes retain
+their real KVM checks, and does the per-CPU fixture actually use its declared
+alias in source before ordinary optimization?
+
+Setup: the existing make kvm-test path ran callback owner arguments and the
+trusted-source absent-context case against the composed VPOINTER image/BTF,
+with VABI's paired baseline/candidate codegens and current loader source.
+The existing per-CPU check uses the matching KOPS image/BTF. Its defined mode
+now reads original_offset_alias. Clang retains frontend IR for an explicit
+alias-use assertion, then opt applies the fixture's original O2 normalization
+before the unchanged production KOperation/x86 passes and backend. No new
+unit-test item or production implementation is introduced.
+
+| Check | Actual result | Raw evidence |
+|---|---|---|
+| Callback inputs and frame release | Pass;61.0940s outer,60.01s pytest | results/test-20261104T122345Z/receipt-summary.json |
+| Source alias plus ordinary normalization | Pass;30.0414s outer,28.84s pytest; defined/external CPU results agree and JIT keeps GS without CALLs | results/test-20261104T130525Z/receipt-summary.json |
+| Direct unnormalized alias diagnostic | Backend exit8 on GS operand; same raw base-symbol control emits successfully; no intended alias guest ran | results/test-20261104T125401Z/raw-alias-reproducer.json |
+
+The callback data checks remain load-only. Typed current-task data passes the
+input boundary but later callback BTF identity still refuses; scalar, NULL
+and incompatible/untrusted controls retain their negative boundaries. The
+accepted NULL/independent early-return caller runs and returns its expected
+values. No Native callback execution or entry publication is inferred.
+
+The frame test checks that synchronous loading/retries release frame names,
+tables and entry sizes and clear their object fields while retaining the JIT
+and tracing context. Its fixed attachment refuses as expected; this check
+does not execute or successfully attach that trusted source. LIVE5e3479a5a7's
+separate finite real-AOT execution receipt supplies its own bounded execution
+qualification; no full-image peak-memory benefit has been measured.
+
+Initial TEST fixture attempts are retained:123935Z used a parser that stopped
+at inline-assembly clobber braces and an overly broad selector;124834Z placed
+a module pass in a function pipeline. These are TEST setup failures.125401Z
+then supplied valid raw alias IR directly, which the per-CPU lowering did not
+recognize; emission reported invalid register/token name at movq GS:(r2+0).
+The same raw base-symbol input passed. The durable reproducer records exact
+plugins, backend, BTF, lowering and emission argv. No production breaking
+commit is identified: restoring the original O2 normalization makes the
+strengthened existing KVM fixture pass. This does not establish arbitrary
+raw-alias support or alias/base equality; the latter has separate LLVM
+controls in KOPSa1259a3772. Earlier fa9343068a transport is superseded as
+recorded in the corrected historical paragraph above.
+
+Limits: these checks qualify their declared finite inputs, with normal
+verification and retained negative outcomes. They do not complete corrected
+rung3/rung4 A/B, full runtime publication, Native2 per-view prerequisites or
+anonymous in-place kernel-storage access. The existing owners retain their
+full jobs; TEST started no duplicate. Completed TEST scratch was removed,
+with compiled controls and exact failure inputs retained durably.
+
+Conclusion: the callback and loader controls pass, and the per-CPU check now
+proves actual source alias use followed by its ordinary normalization and
+KVM execution. Direct unnormalized alias emission remains a reported limit.
+The function table distinguishes these results from full-image acceptance.

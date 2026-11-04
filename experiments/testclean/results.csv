@@ -291,3 +291,8 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T120956Z,union-whole-pointer-cell-owner-kvm-refusals,pass,,results/test-20261104T120956Z/owner-receipts.json,ADMIT19bd3d41f0/load-refusal-only
 20261104T120956Z,finite-real-aot-overlap-owner-kvm,pass,19.210777110420167,results/test-20261104T120956Z/owner-receipts.json,LIVE92273ecb1d/expected-publication-EBUSY
 20261104T120956Z,finite-real-aot-reacquire-owner-kvm,pass,21.11844101175666,results/test-20261104T120956Z/owner-receipts.json,LIVE6ff5b449f9/fresh-owner-after-cleanup
+20261104T122345Z,callback-data-input-and-frame-release-kvm,pass,61.09400041028857,results/test-20261104T122345Z/receipt-summary.json,VABIfac876b894/LIVE5e3479a5a7/finite-scope
+20261104T123935Z,percpu-alias-fixture-parser-and-selector,fail,137.5605873754248,results/test-20261104T123935Z/kvm-status.json,TEST-setup/not-compiler-regression
+20261104T124834Z,percpu-alias-fixture-pass-pipeline,fail,37.11540976911783,results/test-20261104T124834Z/kvm-status.json,TEST-setup/no-intended-guest
+20261104T125401Z,percpu-direct-raw-alias-emission-diagnostic,fail,17.15846449881792,results/test-20261104T125401Z/raw-alias-reproducer.json,KOPS-input-limitation/no-production-breaking-commit
+20261104T130525Z,percpu-source-alias-normalized-kvm,pass,30.041440685279667,results/test-20261104T130525Z/receipt-summary.json,TEST-existing-fixture/KOPSa1259a3772
