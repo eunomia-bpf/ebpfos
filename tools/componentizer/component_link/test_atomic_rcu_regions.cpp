@@ -51,10 +51,14 @@ static void sourceContracts(char **argv) {
    ebpfos::native_set::markNativeCall(*call,record);
  }
  assert(component_link::retainAtomicRcuRegions(*module,argv[1])==1);
- component_link::NativeReadonlyBodies annotated(*module,image,argv[4]);
- assert(annotated.run()==0);
- component_link::NativeReadonlyBodies ordinary(*module,image,argv[3]);
- assert(ordinary.run()==1);
+ setenv("EBPFOS_TYPE_BTF",argv[1],1);
+ setenv("EBPFOS_NATIVE_BODY_IR",argv[4],1);
+ assert(component_link::inlineNativeReadonlyBodies(*module,false,&image)==0);
+ setenv("EBPFOS_NATIVE_BODY_IR",argv[3],1);
+ auto legacy=CloneModule(*module);
+ assert(component_link::inlineNativeReadonlyBodies(*legacy)==1);
+ assert(component_link::inlineNativeReadonlyBodies(*module,false,&image)==1);
+ assert(!verifyModule(*legacy,&errs()));
  // The existing member forwarder preserves the full original tag and
  // formal name while classifying either sharing mode with the same decoder.
  auto *root=module->getFunction("pointer_region");assert(root && root->getSubprogram());

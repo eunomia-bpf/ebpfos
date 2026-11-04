@@ -23,5 +23,18 @@
       "tools/aot/source_imports.h",
       "tools/aot/source_imports.cpp"
     ]
+  },
+  "native_facts_reuse": {
+    "modules": [
+      "tools/componentizer/btf_type_pass.cpp",
+      "tools/componentizer/component_link/native_readonly_bodies.h"
+    ],
+    "host_control": "existing component_link/test_atomic_rcu_regions.cpp sourceContracts",
+    "runtime_control": "runtime/tests/test_section_metadata_kvm.py::test_header_layout_refresh_keeps_current_native_fields",
+    "raw": "results/live-scope/scoped-rung1/native-facts-reuse",
+    "status": "qualified; both owned and borrowed facts import1 and verified kernel-context native parity4096 pass",
+    "kernel": "/workspaces/LIVEAOT-inputs/native.bzImage",
+    "guest_memory_mib": 2048,
+    "source9_compiler": "frozen published2904; unchanged"
   }
 }

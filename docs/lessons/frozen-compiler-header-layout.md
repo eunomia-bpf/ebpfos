@@ -621,6 +621,19 @@ headers; 8,192 separate-native KVM pairs match. Retain the binding trace in
 `results/v-copy-roles-20261012/integer-cursors.tar.gz`; plugin load success does
 not establish that its newly built helper executed.
 
+LIVE's November3 Native-fact reuse control repeats this mixed-DSO failure:
+a current `types.so` beside frozen Source7 `subprograms.so` crashes through
+`btf__type_by_id` and forwarded-argument description. Rebuilding the existing
+five-plugin types bundle against matching headers removes the crash without
+replacing frozen Source7 tools. Raw setup and coherent baseline/candidate
+receipts are in `results/live-scope/scoped-rung1/native-facts-reuse/`; actual
+body import and JIT export succeed, while standalone userspace-JIT execution
+still fails identically in both arms. That later execution-context failure
+is separate from plugin coherence. The subsequent existing Native49 syscall
+control supplies real kernel context addresses and passes in both arms; see
+the mechanism analysis for the execution receipts. No original read guard
+was relaxed.
+
 The [October 12 scoped header readback/CSV](../history/wk-runs/wk-20261012T115821Z-hub-build-header-readback.md) repeats the dependency trap at a published commit boundary: `5edbfcd28` consumes `asm_runtime_sites.h` before that header is committed. The exact committed snapshot correctly fails Clang dependency scanning; later `57a8cdd98` supplies the header. Preserve the incomplete measurement and test the later revision separately, rather than borrowing an uncommitted or later file into an earlier identity. The raw host scan retains the missing-file diagnostic; no code generation or KVM verdict follows.
 
 The [hub retry controls/CSV](../history/wk-runs/wk-20261012T115821Z-hub-retry-controls.md) record 8 incomplete publications for the same immutable missing-header revision after newer scopes complete. A completed current scope supersedes older retry work without converting those historical failures to completed verdicts. `CalledProcessError` text omits captured tool output; retain stdout/stderr in the published failure and raw trace so the missing-header cause is visible. Thirty-one host controls preserve failed history, new failures and real guest refreshes.

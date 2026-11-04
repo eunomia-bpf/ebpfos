@@ -87,20 +87,20 @@ def execute_pair(tmp_path, output, kernel, native, linked, source, *, linker_scr
 
 
 @pytest.mark.guest
-def test_header_layout_refresh_keeps_current_native_fields(request, tmp_path):
-    supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
+def test_header_layout_refresh_keeps_current_native_fields(request, tmp_path, monkeypatch):
     codegen = os.environ.get('WK_NATIVE_CODEGEN')
     compiler = os.environ.get('SECTION_SOURCE_COMPILER')
-    if not supplied or not codegen or not compiler:
-        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER, WK_NATIVE_CODEGEN and SECTION_SOURCE_COMPILER')
-    from tests.toolchain import build
+    if not codegen or not compiler:
+        pytest.skip('set WK_NATIVE_CODEGEN and SECTION_SOURCE_COMPILER')
+    from tests.toolchain import ROOT, build, libbpf
     kernel = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')/'header-layout'
     output.mkdir(parents=True, exist_ok=True)
     header, source = tmp_path/'layout.h', tmp_path/'source.c'
     source.write_text('#include "layout.h"\n'
+        'extern unsigned long section_header_other(const unsigned long *);\n'
         '__attribute__((section(".init.text"),noinline)) '
-        'unsigned long section_header_layout(struct header_record *p){return p->value;}\n')
+        'unsigned long section_header_layout(struct header_record *p){return p->value+section_header_other(&p->first);}\n')
     flags = ['clang-18', '-O2', '-g', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387']
     versions = []
     reader = build('whole_kernel/source_ownership.cpp')
@@ -122,7 +122,7 @@ def test_header_layout_refresh_keeps_current_native_fields(request, tmp_path):
         ('native.o', 'lowered.bc', 'load.bc', 'program.o'))
     other=tmp_path/'other.c'
     other.write_text('#include "layout.h"\n'
-        'unsigned long section_header_other(struct header_record *p){return p->first;}\n')
+        'unsigned long section_header_other(const unsigned long *p){return *p;}\n')
     subprocess.run([*flags,'-emit-llvm','-c',other,'-o',tmp_path/'other.bc'],check=True)
     subprocess.run([*flags,'-c',source,'-o',tmp_path/'main-native.o'],check=True)
     subprocess.run([*flags,'-c',other,'-o',tmp_path/'other-native.o'],check=True)
@@ -131,29 +131,44 @@ def test_header_layout_refresh_keeps_current_native_fields(request, tmp_path):
     from tools.componentizer.whole_kernel.compile_source import compile_source
     compiled = tmp_path/'compiled'
     modules=[tmp_path/'current.bc',tmp_path/'other.bc']
+    monkeypatch.setenv('EBPFOS_NATIVE_BODY_IR', str(tmp_path/'other.bc'))
     rows = compile_source(modules, compiler, native, compiled, jobs=1)
     assert all(row['stage'] == 'compiled' for row in rows)
     checkpoint = [json.loads(line) for line in (compiled/'compilation.partial.jsonl').read_text().splitlines()]
     assert {row['id']: row for row in checkpoint} == {row['id']: row for row in rows}
     unit = compiled/next(row['id'] for row in rows if row['function']=='section_header_layout')
+    assert b'native_readonly_calls 1' in gzip.decompress((unit/'logs/types.gz').read_bytes())
     (compiled/'compilation.json').unlink()
     rows = compile_source(modules, compiler, native, compiled,
                           jobs=1, reemit_codegen=True)
     assert all(row['stage'] == 'compiled' for row in rows)
-    subprocess.run([build('../aot/census_unit.cpp'), unit/'lowered.bc', 'section_header_layout', load], check=True)
+    # Expose the same lowered source function, without a synthetic caller.
+    # syscall test_run supplies a real kernel ctx allocation to this pointer ABI.
+    subprocess.run([build('whole_kernel/batch_driver.cpp'), '--input', unit/'lowered.bc',
+                    '--entry', 'section_header_layout', '--trusted-entry', '--out', load], check=True)
     subprocess.run([codegen, '-stack-size-section', load, '-o', obj], check=True)
-    entries = export_fixture(tmp_path, output, kernel, supplied, native,
-        [dict(object=str(obj), program='__wk_load_test', target='section_header_layout', tier='auto')])
-    linked = tmp_path/'linked.o'
-    link(native, linked, tmp_path/'tiers.csv', replacements=entries)
-    execute_pair(tmp_path, output, kernel, native, linked, r'''
-#include <stdio.h>
-struct header_record {unsigned long first;union {unsigned long added[3];};unsigned long value;};
-extern unsigned long section_header_layout(struct header_record *);
-int main(void){struct header_record value={.first=1,.added={2,3,4},.value=29};
- if(section_header_layout(&value)!=29)return 1;
- puts("refreshed header layout matches current native fields");return 0;}
-''')
+    prepared = tmp_path/'prepared'
+    prepare([dict(object=str(obj), program='section_header_layout',
+                  target='section_header_layout', tier='auto')], prepared)
+    control = tmp_path/'native-result-control'
+    library = libbpf()
+    subprocess.run(['clang-18', '-static', '-O2', '-ffunction-sections',
+                    '-fdata-sections', '-Wl,--gc-sections',
+                    '-Dnative_result_case=section_header_layout',
+                    '-I'+str(library.parent.parent/'uapi'),
+                    '-I'+str(ROOT/'kernel/include/uapi'),
+                    '-I'+str(ROOT/'kernel/tools/lib'),
+                    ROOT/'runtime/aot/native_result_control.c',
+                    ROOT/'runtime/link/entry_bpf.c', native, library,
+                    '-lelf', '-lz', '-lzstd', '-o', control], check=True)
+    files = {p.name:p for p in prepared.iterdir() if p.is_file()}
+    files['native-result-control'] = control
+    guest(tmp_path/'execution-guest', output/'execution', kernel, files,
+          '/native-result-control /image.tsv > /output/control.stdout 2> /output/control.stderr\n'
+          'echo $? > /output/control.rc\n', 'run', memory_mib=2048,
+          timeout_seconds=180, retire_staging=True)
+    assert read(output/'execution', 'control.rc').strip() == b'0', read(output/'execution', 'control.stderr').decode()
+    assert read(output/'execution', 'control.stdout').splitlines()[-1] in (b'verified,1', b'trusted,1')
 
 
 @pytest.mark.guest

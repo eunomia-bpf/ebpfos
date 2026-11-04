@@ -1870,7 +1870,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     // Expose supported source readers before argument/address recovery. The
     // assembly stage has already retargeted this IR to BPF; it is still the
     // source interface, not the late, physically decoded Native boundary.
-    component_link::inlineNativeReadonlyBodies(module,true);
+    component_link::inlineNativeReadonlyBodies(module,true,&types);
     // The ordinary all-source path does not select a NativeSet. Its bound
     // source globals still have the same stock typed-read proof.
     unsigned stockReads=ebpfos::native_set::importStockCurrentTaskReads(module,path,types);

@@ -195,7 +195,7 @@ public:
     return selected.size();
   }
 };
-inline unsigned inlineNativeReadonlyBodies(llvm::Module &module,bool source=false) {
+inline unsigned inlineNativeReadonlyBodies(llvm::Module &module,bool source=false,ebpfos::ImageTypes *types=nullptr) {
   // A leaf with no source import has nothing to expose. Avoid reopening the
   // whole Native provider merely for LLVM debug/lifetime intrinsics.
   bool calls=false;
@@ -207,8 +207,9 @@ inline unsigned inlineNativeReadonlyBodies(llvm::Module &module,bool source=fals
   const char *btf=std::getenv("EBPFOS_TYPE_BTF");
   source |= llvm::Triple(module.getTargetTriple()).getArch()==llvm::Triple::x86_64;
   if(!btf || !(source || llvm::Triple(module.getTargetTriple()).isBPF()))return 0;
-  ebpfos::ImageTypes image(btf,module.getDataLayout());
-  NativeReadonlyBodies importer(module,image,body,btf);
+  std::optional<ebpfos::ImageTypes> owned;
+  if(!types)types=&owned.emplace(btf,module.getDataLayout());
+  NativeReadonlyBodies importer(module,*types,body,btf);
   return importer.run(source);
 }
 } // namespace component_link
