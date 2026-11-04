@@ -11,6 +11,7 @@
 #include "source_imports.h"
 #include "../componentizer/btf/source_bindings.h"
 #include "../componentizer/component_link/private_subprograms.h"
+#include "../componentizer/component_link/parameter_debug.h"
 #include "../componentizer/native_set/kernel_symbol_addresses.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/Verifier.h"
@@ -265,6 +266,10 @@ int main(int argc, char **argv) {
       if (&function == root) function.setLinkage(GlobalValue::ExternalLinkage);
       // BTF emission needs a described definition as well as its externs.
       // Reuse the physical ABI writer when no source debug record exists.
+      // Retained units can still carry the pre-IPO source formal list.
+      // Extraction exports roots, so accept complete whole-value bindings
+      // through the shared projector before describing the physical BPF ABI.
+      component_link::normalizePrivateParameters(function, nullptr, true);
       component_link::describePrivateSubprogram(function);
       ebpfos::normalizeDebugLinkage(function);
     } else {

@@ -116,7 +116,7 @@ inline bool normalizePointerResultABI(llvm::Function &function) {
     function.setMetadata("ebpfos.source.value-abi", MDNode::get(module.getContext(), {scope->getType()}));
   DIBuilder debug(module, true);
   SmallVector<Metadata *, 8> types(original.begin(), original.end());
-  types[0] = debug.createBasicType("__ebpfos_address_result", 64, dwarf::DW_ATE_unsigned);
+  types[0] = debug.createBasicType(AddressResultBitsName, 64, dwarf::DW_ATE_unsigned);
   auto *signature = DISubroutineType::get(module.getContext(), scope->getType()->getFlags(),
       scope->getType()->getCC(), debug.getOrCreateTypeArray(types).get());
   if (function.isDeclaration()) {

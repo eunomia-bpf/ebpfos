@@ -1505,3 +1505,75 @@ directions are in `results/live-scope/current-rungs/source-symbol-authority/`.
 Corrected A3/A4 remain pending; no complete transaction or guest above 8 GiB
 was started. The full M4 C-definition count and true complete-transaction peak
 remain unknown. The common-only kernel entry-reader draft stays uncommitted.
+
+
+### Preserve the physical callable description of retained AOT bodies (2026-11-04)
+
+The 257-object replay's next `entry_prepare` binding failure is not a missing
+native text symbol. Native2 has that local function at 0xffffffff813a0190;
+AOT5 has it at 0xffffffff814da880. Both execution BTFs omit its FUNC record.
+Native DWARF marks it `DW_CC_nocall`: `task` is constant zero and the four
+physical formals are entries/count/source/owner, with owner in RCX. The
+retained LLVM body likewise has four arguments. Its BPF BTF, however, still
+advertised the five-formal source prototype. Copying that proposed source
+record into native BTF, or guessing an address, would not establish the native
+callable identity. Current shared planner private/holder roles remain the
+route for closing these bodies through their real callers.
+
+This investigation exposed a separate retained-input packaging defect. AOT
+packaging now reuses the existing `normalizePrivateParameters` projector on
+all compiled definitions, including roots promoted by extraction. It keeps
+the source value ABI and constant-formal evidence while describing the actual
+physical inputs. The projector also recognizes its producer's existing
+canonical BPF address-result encoding: an integral AS0 64-bit LLVM pointer
+with the exact unsigned64 scalar address-result debug type. It preserves that
+scalar result and grants no pointer authority. The creator and reader now
+share that encoding's one production spelling. No new ABI implementation,
+wrapper, function filter, target guess or ordinary-call instruction was added.
+
+The first five-line caller change passed an integer-result host control but
+failed this actual pointer-result input: both BTFs still had five parameters.
+Its raw receipts remain in `first-candidate/`. The completed repair gives
+physical BTF arity 5 -> 4 on the actual retained Linux body. `llvm-diff`
+reports unchanged LLVM operations/calls, and all 2624 executable BPF bytes
+match between the baseline and repaired packages. Both retain the logical
+five-formal signature and the exact constant-formal mapping
+`live0/live1/live2/constant(i8,0)/live3`. The result stays scalar; no native
+BTF was created or changed. Small original/repaired BPF objects are retained
+losslessly compressed beside the command/status records.
+
+Real AOT5 KVM uses the same 257-object producer-order cohort, original target
+rows, frame records and opaque sidecars. Only the causal object's package is
+regenerated through the shared compiler. It loads all 257 programs
+(25 verified/232 trusted), with zero pipeline bugs, then returns `ENOENT`
+while binding `entry_prepare`, before publication (88.861707 seconds). This
+qualifies the corrected BPF type's real load, not replacement of that private
+native definition. No missing target was skipped. The unchanged 33-object
+AOT5 control passes in 18.091000 seconds: 31 physical entries published and
+restored in one transaction, errors zero, with original source output and
+continuing BusyBox/virtio workloads preserved.
+
+The existing host packaging check is extended with a pruned formal plus this
+canonical pointer-result state. It checks physical arity, retained logical
+and constant metadata, and unchanged body/call operands with `llvm-diff`;
+no test item is added. The initial standard invocation passes (38.80 seconds
+pytest, 467.508268 seconds including cold shared-tool setup); the strengthened
+final focused invocation passes in 0.894149 seconds outer/0.63 pytest after
+build reuse. Existing 26 constant-formal controls pass in 11.367929 seconds
+including their build. These timings are validation receipts, not performance
+claims. An attempted `--guest` host invocation deselected its item (exit5),
+so the final host-only command uses pytest's existing `confcutdir` option;
+it is not a KVM receipt. Independent read-only review passes. Foreign test
+cleanup hunks were excluded from the owned commit patch.
+
+All finite jobs are terminal. Own scratch was removed after checking no
+process held it: 88,305,664 allocated regular-file node bytes reclaimed;
+PVC file bytes reclaimed 0. Original and queued inputs, durable controls and
+all foreign scratch remain. Raw diagnosis, actual native DWARF, BTF records,
+matched packages, KVM receipts, review and rebuild directions are under
+`results/live-scope/current-rungs/entry-binding/`. The next work is a coherent
+finite holder/publication plan using the existing native-role authority;
+standalone native binding remains unresolved. No complete transaction or
+guest above 8 GiB was started. Full M4 C-definition coverage and the true
+complete-transaction peak remain unknown; the common-only kernel entry-reader
+draft is still uncommitted.

@@ -273,6 +273,32 @@ long boot(long a, long b, long c, long d, long e, long f) {
                         tmp_path/(name+'.root.bc')], check=True)
     subprocess.run(['llvm-diff-18', tmp_path/'before.root.bc',
                     tmp_path/'after.root.bc'], check=True)
+    # A retained lowered root may have lost a physical formal while its
+    # source debug signature still describes the original argument slots.
+    retained = subprocess.check_output(['llvm-dis-18', before, '-o', '-'], text=True)
+    retained = re.sub(r', i64 noundef %5(?=\))', '', retained, count=1)
+    retained = re.sub(r'%5\b', '0', retained)
+    retained = re.sub(r'%([0-9]+)', r'%value\1', retained)
+    # Earlier BPF lowering can already encode a pointer result as scalar bits.
+    scope = re.search(r'!DISubprogram\(name: "boot".*?type: !([0-9]+)', retained).group(1)
+    types = re.search(r'!'+scope+r' = !DISubroutineType\(types: !([0-9]+)', retained).group(1)
+    retained = re.sub(r'(!'+types+r' = !\{)![0-9]+', r'\g<1>!1000000', retained)
+    retained += '!1000000 = !DIBasicType(name: "__ebpfos_address_result", size: 64, encoding: DW_ATE_unsigned)\n'
+    retained = retained.replace('define dso_local i64 @boot(', 'define dso_local ptr @boot(')
+    retained = re.sub(r'ret i64 (%value[0-9]+)',
+                      r'%address = inttoptr i64 \1 to ptr\n  ret ptr %address', retained)
+    pruned, projected = tmp_path/'pruned.ll', tmp_path/'projected.bc'
+    pruned.write_text(retained)
+    subprocess.run([build('../aot/census_unit.cpp'), pruned, 'boot', projected], check=True)
+    actual = subprocess.check_output(['llvm-dis-18', projected, '-o', '-'], text=True)
+    scope = re.search(r'!DISubprogram\(name: "boot".*?type: !([0-9]+)', actual).group(1)
+    types = re.search(r'!'+scope+r' = !DISubroutineType\(types: !([0-9]+)', actual).group(1)
+    assert len(re.search(r'!'+types+r' = !\{([^}]+)\}', actual).group(1).split(',')) == 6
+    assert '!ebpfos.source.value-abi' in actual
+    assert '!ebpfos.native.constant-formals' in actual
+    for label, path in [('pruned', pruned), ('projected', projected)]:
+        subprocess.run(['llvm-extract-18', '--func=boot', path, '-o', tmp_path/(label+'.root.bc')], check=True)
+    subprocess.run(['llvm-diff-18', tmp_path/'pruned.root.bc', tmp_path/'projected.root.bc'], check=True)
 
 
 @pytest.mark.parametrize('pic', [False, True])

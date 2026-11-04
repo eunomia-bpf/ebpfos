@@ -9,8 +9,10 @@
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Module.h"
+#include "llvm/TargetParser/Triple.h"
 
 namespace component_link {
+inline constexpr char AddressResultBitsName[] = "__ebpfos_address_result";
 // Parameter annotations can live only in debug intrinsics/records. Retain
 // those same variables before inspecting or composing a callable contract.
 inline bool retainSourceParameters(llvm::Function &function) {
@@ -122,8 +124,19 @@ inline bool normalizePrivateParameters(llvm::Function &function,
       (record->getTag() == dwarf::DW_TAG_structure_type ||
        record->getTag() == dwarf::DW_TAG_class_type) &&
       record->getSizeInBits() == function.getParent()->getDataLayout().getTypeSizeInBits(function.getReturnType());
+  // The BPF global result ABI already describes an integral pointer as
+  // scalar address bits. Preserve that result while projecting parameters;
+  // it grants no pointer contract or native callable identity.
+  auto *pointerResult = dyn_cast<PointerType>(function.getReturnType());
+  auto *addressBits = dyn_cast_or_null<DIBasicType>(result);
+  const auto &layout = function.getParent()->getDataLayout();
+  bool addressResult = Triple(function.getParent()->getTargetTriple()).isBPF() &&
+      pointerResult && !pointerResult->getAddressSpace() &&
+      !layout.isNonIntegralPointerType(pointerResult) && layout.getPointerSizeInBits(0) == 64 &&
+      addressBits && addressBits->getName() == AddressResultBitsName &&
+      addressBits->getSizeInBits() == 64 && addressBits->getEncoding() == dwarf::DW_ATE_unsigned;
   if (!function.getReturnType()->isVoidTy() &&
-      !matches(result, function.getReturnType()) && !aggregateResult) return false;
+      !matches(result, function.getReturnType()) && !aggregateResult && !addressResult) return false;
   SmallVector<Metadata *> types{result};
   SmallVector<unsigned> promoted;
   SmallVector<unsigned> promotedPointers;
