@@ -137,5 +137,14 @@
     "net_available_gain_bytes": 36026695680,
     "rebuild": "/workspaces/nums-inputs/build/runtime-component-control/rebuild/",
     "complete_runtime": "Held; deleted products require rebuilding after rung3/rung4 terminal A receipts or coordinator second-machine instruction."
+  },
+  "finite_optional_features_20261104": {
+    "raw": "results/link-runtime-finite-state-20261104",
+    "inputs": "/workspaces/nums-inputs/build/runtime-finite-state",
+    "native": "/workspaces/nums-inputs/build/runtime-native",
+    "compiler": "/workspaces/asm-inputs/build/rung2-compiler-global-types",
+    "guest_memory_mib": 2048,
+    "state_run": "/workspaces/nums-inputs/build/runtime-finite-state/leaf-run.json",
+    "scope": "Optional fresh-image feature input repaired. Actual state body loads after verifier rejection/trusted retry; publication fails because this ordinary Native1 entry has no patch location. No complete runtime, new native-entry mechanism or measurement."
   }
 }

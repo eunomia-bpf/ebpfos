@@ -543,7 +543,12 @@ def environment():
            if name not in ('EBPFOS_NATIVE_SET', 'EBPFOS_NATIVE_INLINE_IR', 'EBPFOS_NATIVE_REGISTRY')}
     env['EBPFOS_TYPE_BTF'] = str(image_btf())
     if KERNEL_BUILD:
-        env['EBPFOS_ASM_FILES_FEATURES'] = str(image_btf().resolve().with_name('feature-bits.tsv'))
+        features = image_btf().resolve().with_name('feature-bits.tsv')
+        env.pop('EBPFOS_ASM_FILES_FEATURES', None)
+        # The assembler requests a capture when an alternative needs it.
+        # An absent optional sidecar must not abort unrelated source bodies.
+        if features.is_file():
+            env['EBPFOS_ASM_FILES_FEATURES'] = str(features)
         for name in ('EBPFOS_STATIC_CALL_BTF', 'P_X86_TABLE'):
             env.pop(name, None)
     else:

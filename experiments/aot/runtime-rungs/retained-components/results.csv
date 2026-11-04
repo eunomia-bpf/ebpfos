@@ -74,3 +74,14 @@ runtime-finite-retained-transaction,pass,15.617968316189945,results/link-runtime
 runtime-finite-waiter-retired,not-executed,12900.246059341356,results/link-runtime-takeover-20261103/resident-control/kvm-previous-000/kvm-status.json
 runtime-memory-waiter-retired,not-executed,10692.869406109676,results/link-runtime-takeover-20261103/context-reader/kvm-previous-000/kvm-status.json
 runtime-own-output-retirement,pass,28.00298019591719,results/link-runtime-takeover-20261103/disk-recovery-20261104/cleanup.json
+runtime-optional-feature-host,pass,5.382322094403207,results/link-runtime-finite-state-20261104/host-status.json
+runtime-optional-feature-before,assembly-pipeline-abort-outer-cli-zero,4.3962600929662585,results/link-runtime-finite-state-20261104/compile-previous-000/compile-status.json
+runtime-optional-feature-after,compiled,4.992546013556421,results/link-runtime-finite-state-20261104/compile-previous-001/compile-status.json
+runtime-state-source,compiled,3.0608607763424516,results/link-runtime-finite-state-20261104/leaf-compile-status.json
+runtime-state-compose,pass,1.3967799274250865,results/link-runtime-finite-state-20261104/leaf-compose-status.json
+runtime-state-transaction,publication-failed-95-after-trusted-load,18.914046678692102,results/link-runtime-finite-state-20261104/leaf-kvm-status.json
+runtime-state-context-diagnostic,publication-failed-14-mixed-rule-wire,26.62203432433307,results/link-runtime-finite-state-20261104/leaf-bound-kvm-status.json
+runtime-state-entry-diagnostic,publication-failed-2-no-patch-location,12.458415035158396,results/link-runtime-finite-state-20261104/leaf-entry-kvm-status.json
+runtime-state-matching-wire-diagnostic,publication-failed-95,16.35173981823027,results/link-runtime-finite-state-20261104/leaf-native1-wire-kvm-status.json
+runtime-build-only-compatibility,pass,15.432817732915282,results/link-runtime-finite-state-20261104/build-only-kvm-status.json
+runtime-old-module-fixture,setup-failed-missing-module-btf,15.348667004145682,results/link-runtime-finite-state-20261104/tier-context-kvm-status.json

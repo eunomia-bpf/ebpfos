@@ -29,6 +29,8 @@ class Caching(unittest.TestCase):
             native = root/'capture/native.vmlinux'
             native.parent.mkdir()
             native.touch()
+            features = native.parent/'feature-bits.tsv'
+            features.write_text('7 1\n')
             build = root/'native-image'
             build.mkdir()
             (build/'vmlinux').symlink_to(native)
@@ -41,8 +43,13 @@ class Caching(unittest.TestCase):
                 env = run.environment()
             self.assertEqual(env['EBPFOS_TYPE_BTF'], str(build/'vmlinux'))
             self.assertEqual(env['EBPFOS_ASM_FILES_FEATURES'], str(native.parent/'feature-bits.tsv'))
-            self.assertNotIn('EBPFOS_STATIC_CALL_BTF', env)
-            self.assertNotIn('P_X86_TABLE', env)
+            self.assertFalse('EBPFOS_STATIC_CALL_BTF' in env)
+            self.assertFalse('P_X86_TABLE' in env)
+            features.unlink()
+            with patch.object(run, 'KERNEL_BUILD', build), patch.object(run, 'NATIVE_SET', None), \
+                 patch.dict(run.os.environ, inherited):
+                env = run.environment()
+            self.assertFalse('EBPFOS_ASM_FILES_FEATURES' in env)
 
     def test_historical_environment_keeps_its_canonical_inputs(self):
         with patch.object(run, 'KERNEL_BUILD', None), patch.object(run, 'NATIVE_SET', None):
