@@ -1852,3 +1852,65 @@ changes. Original native/NUMS inputs, the exact next finite baseline, and all
 foreign/queued scratch remain untouched. Commands, completed receipts,
 source-identity evidence, compressed diagnostics, review, cleanup and rebuild
 notes are in `results/live-scope/current-rungs/finite-holder-receipts/`.
+
+
+## Fresh original Source roots: provenance repaired, physical ABI blocker exposed
+
+The unchanged257-root finite selection was extracted directly from the three
+original Native2 modules through the shared lazy `batch_units` named selection.
+No stale `reuse_lowered` input, decoded BTF spelling, successful-only subset or
+new compiler path was used. Current shared stages lowered all257 roots to BPF;
+the existing census packaged all257 with the complete required-provider map,
+overlaid by their freshly restored provider interfaces. Providers outside the
+selection remained retained historical inputs. This does not close the missing
+original optimization-input witness or full-image holder obligations.
+
+The actual AOT5/2048MiB KVM attempt completed in92.789981s. All257 programs
+loaded (25verified/232trusted), but the transaction returned EPROTOTYPE(-91)
+before publication:0entries published and0restored, publication_attempted=true,
+publication_error=-91, restoration_error=0, pipeline_bugs=0. No rollback was
+required, and the function check failed. Workload/observer agreement through
+replacement and the later fidelity assertion are not claimed for this run.
+These physical entry outcomes are not a C-definition M4 value; full M4 remains
+unknown. The previously passing243-entry transaction remains a different input.
+
+Fresh `entry_switch` retains the actual C owner at function_entries.c:285.
+Its actual receipt now carries source_copy.observed=true for its own target;
+the old receipt recorded false. The missing own-holder gap disappears. Existing
+incomplete emitted locations and missing baseline optimization inputs remain.
+The current source-retention mechanism already works when fed original Source;
+no production-code change or metadata-name reconstruction was needed here.
+
+The new binding refusal is concrete. The guest aborts at `cell_native_prefix`
+and logs incompatible interfaces for that function, three ebpfos_core_match
+copies, operations_next, operations_program_lookup and rule_func_proto. For
+cell_native_prefix, original and fresh LLVM bodies take a32-bit scalar third
+argument; Native2 machine code starts by consuming DX/EDX directly. Native2 BTF
+still calls that argument `const btf_type *`. The passing older replacement BTF
+also says pointer, whereas fresh BTF correctly describes a32-bit integer. The
+native physical ABI and resident source-shaped BTF disagree. Replacing fresh
+scalar metadata with the old pointer description merely to pass is unjustified.
+Next extend the existing native physical-ABI/entry-binding mechanism generically
+and qualify all affected interfaces. The other logged incompatibilities retain
+their raw names; their exact individual causes are not inferred from this one.
+
+Extraction took103.944237s; its extractor reports739620KiB peak RSS. Including
+the tool build, the extraction job's largest child was855468KiB. Current-pass
+build plus serial lowering took2793.891875s, child maximum923936KiB. Packaging
+job child maximum was837752KiB; its2829.174037s elapsed includes waiting for
+lowering and is not independent package time. These are child-process host
+observations, not aggregate/guest/cgroup/full-transaction peaks. The earlier
+retained complete-attempt phase samples remain sparse lower bounds; no new
+whole-image peak or memory reduction is inferred. No complete transaction or
+guest above8GiB was started; corrected A3/A4 acceptance remains the hold.
+
+Raw commands/recipes, exact failed compact runtime input, actual receipts,
+source-owner witnesses and original/fresh/old BTF, DWARF and machine evidence
+are retained under results/live-scope/current-rungs/fresh-source-roots/. NUMS
+retired repaired-prepared after this packaging finished; its RETIRED.md names
+the owning historical rebuild recipe. The retained compact finite plan is
+independent of that retired provider tree. No foreign cleanup is counted here.
+All own jobs finished. Process-reference checks preceded deleting all own node
+scratch:1093488640 allocated regular-file bytes reclaimed; PVC0bytes. Original
+Source/native inputs, the passing baseline and all foreign/queued scratch were
+preserved. The next finite failure input is retained with a rebuild recipe.
