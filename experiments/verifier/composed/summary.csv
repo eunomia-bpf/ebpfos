@@ -1,0 +1,2 @@
+run_id,scope,capabilities,predicted,predicted_and_passed,predicted_but_failed,passed_unpredicted,actual_sample_verified,actual_sample_total,newly_verified_vs_original_trusted_sample,canonical_load_attempts,preflight_load_attempts
+20261104T004952Z,views_and_write_scopes,B;E;G;P;R;T;W,20,3,17,0,3,250,3,271,64
