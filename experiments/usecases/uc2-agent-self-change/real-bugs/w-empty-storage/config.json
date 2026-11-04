@@ -1,0 +1,58 @@
+{
+  "question": "E6: Does admission separate bugs from fixes in real Linux code?",
+  "mechanism": "Reuse existing exact zero-byte member proof in recursive storage readers",
+  "source": {
+    "revision": "6b3831b644bfdf71345d126375951d0608fcf8cb",
+    "kernel_headers": "97d8c2151ef7407231e11df88e3fb2f3a234fde4",
+    "started": 1793814635.5355866,
+    "source_paths": [
+      "tools/componentizer/idioms/writable_byte_arguments.h",
+      "tools/componentizer/idioms/source_pointer_storage.h"
+    ]
+  },
+  "raw": "results/uc2/w-scope-08",
+  "scratch": "/var/tmp/uc2-w-union",
+  "class_context": "/workspaces/VERIFIER-inputs/rung1-current",
+  "reader_input": "/workspaces/verify-inputs/native-call-current/reader-bodies.bc",
+  "e6_context": "/workspaces/uc2-inputs/validator-current",
+  "population": {
+    "changed_roots": 8,
+    "regression_controls": 77,
+    "w_controls": 5,
+    "unique_roots": 90
+  },
+  "threat_model": "Admission catches bugs, not malice",
+  "constraints": {
+    "scratch_bytes": 15000000000,
+    "retained_input_bytes": 20000000000,
+    "available_memory_gib": 12
+  },
+  "candidate_landed": false,
+  "production_changes": 0,
+  "unit_changes": 0,
+  "conclusion": "zero effect; candidates discarded",
+  "class_outcomes": {
+    "before_verified": 77,
+    "after_verified": 77,
+    "new": 0,
+    "lost": 0,
+    "before_W": 5,
+    "after_W": 5
+  },
+  "E6": {
+    "post_verifier": 1,
+    "post_verifier_forward_effects": 1,
+    "established_defect_catches": 0,
+    "pairs": 103
+  },
+  "discarded_union_gate_changed_requirements": 0,
+  "cleanup": {
+    "workspace_allocated_bytes": 1399554048,
+    "scratch_allocated_bytes": 7182602240,
+    "total_allocated_bytes": 8582156288,
+    "scratch_removed": true,
+    "generated_units_retired": true,
+    "retained_inputs_allocated_bytes": 11381977088,
+    "receipt": "results/uc2/w-scope-08/cleanup-final.json"
+  }
+}

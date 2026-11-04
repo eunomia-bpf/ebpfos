@@ -1,0 +1,5 @@
+case,export_rc,diagnostic
+negative-read_invalid_register,1,R15 is invalid
+negative-read_uninitialized_register,1,R2 !read_ok
+negative-stack_out_of_bounds,1,invalid write to stack R10 off=8 size=8
+negative-t_init_r0_before_exit,1,R0 !read_ok

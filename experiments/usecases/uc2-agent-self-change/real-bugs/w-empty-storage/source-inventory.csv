@@ -1,0 +1,9 @@
+function,argument,complete_byte_extent_before,complete_byte_extent_after,nominal_writer_before,nominal_writer_after
+___task_rq_lock,1,0,16,1,1
+_task_rq_lock,1,0,16,1,1
+balance_dl,2,0,16,1,1
+balance_rt,2,0,16,1,1
+move_queued_task,1,0,16,1,1
+task_rq_unlock,2,0,16,1,1
+task_rq_unlock.4831,2,0,16,1,1
+ttwu_do_activate,3,0,16,1,1

@@ -1,0 +1,13 @@
+# Independent result review
+
+Fresh reviewer /root/w_empty_result_review accepted the completed run with no remaining scientific or code blocker. Run status: valid. Tested hypothesis: contradicted for this selected class. Research value: dependency-only; no paper admission progress. Paper impact: constructor boundary, without changing the agent story or E6 question.
+
+The reviewer independently matched all546 actual benchmark rc/stdout/stderr records to raw guests:180 selected-class loads and366 E6 loads. Class verification is77->77/90, leading W5->5, newly verified0 and lost0. All90 full class ELF pairs and183 E6 ELF sets match. Original authority tables match at62,109,174 bytes/1,886,855 class rows and134,670 bytes/4,484 E6 rows. Both effects-checker binaries match.
+
+All412 E6 pair/version/arm rows,40 bug-kind rows,206 actual C frontend calls per arm,97 original Native plus97 original-lowered authority inputs per arm, four existing negative rc1 logs and27 existing host controls per arm were checked. The actual package archives match their original object bytes. E6 remains1->1/103 post-fix verifier plus forward effects, with0 established defect-caused pre-fix verifier catches. Pair87's reverse-effects refusal is not a verifier diagnosis of the original logic bug.
+
+Review caught a stale plan revision label. Actual SDK/source/build receipts identify6b3831b644bfdf71345d126375951d0608fcf8cb. The corrected plan records the early main advance, and capture-reconciliation.json checks2102 captured compiler inputs plus204 unchanged experiment source files. The comparison remains matched; no workload rerun was needed.
+
+Discarding both candidates and retaining zero production/test changes is appropriate. The trial candidate has two inserted calls to an existing predicate and no fixture growth; it earns no credit because the complete-view query changes do not change emitted artifacts or admissions. The final diff contains experiment records only, with no design, public behavior, abstraction, runtime path or authority change.
+
+The publication condition is fulfilled: the completed cleanup receipts record1,399,554,048 allocated Workspace bytes and7,182,602,240 scratch bytes reclaimed this turn, total8,582,156,288; no active references or retained input links were present. The generated-output trees and finished scratch are removed, while source/IR inputs, contexts, tables, effects tools, package archives and raw transcripts remain. Retained UC2 inputs measure11,381,977,088 allocated bytes. A slow reference scan was corrected before any deletion, with no scientific job affected. No scientific change followed review acceptance. E7 remains pending; no model was asked for harmful code.
