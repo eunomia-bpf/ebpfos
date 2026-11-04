@@ -186,7 +186,29 @@ if [ -z "$rt_input_device" ]; then
  /bin/busybox poweroff -f
  exit 1
 fi
-if ! /bin/busybox tar -xf "$rt_input_device" -C /; then
+# Extraction retains the payload in ramfs; buffered reads also retain the
+# whole input disk in guest cache. Stream direct I/O instead of duplicating it.
+rt_input_block_size=$(/bin/busybox blockdev --getbsz "$rt_input_device")
+# BusyBox aligns its buffer only for reads at least one native page long.
+# Read this guest's AT_PAGESZ rather than assuming the host's page size.
+rt_input_page_size=$(
+ /bin/busybox od -An -t u8 -w16 /proc/self/auxv |
+ while read -r rt_aux_key rt_aux_value; do
+  if [ "$rt_aux_key" = 6 ]; then echo "$rt_aux_value"; break; fi
+ done
+)
+rt_input_block_size=$(( (rt_input_page_size + rt_input_block_size - 1) / rt_input_block_size * rt_input_block_size ))
+if ! (
+ set -o pipefail
+ /bin/busybox dd if="$rt_input_device" iflag=direct bs="$rt_input_block_size" |
+ (
+  /bin/busybox tar -xf - -C /
+  rt_input_extract_status=$?
+  # Consume archive padding so normal tar EOF cannot give dd a SIGPIPE.
+  /bin/busybox cat > /dev/null
+  exit "$rt_input_extract_status"
+ )
+); then
  echo "guest input archive extraction failed"
  /bin/busybox poweroff -f
  exit 1

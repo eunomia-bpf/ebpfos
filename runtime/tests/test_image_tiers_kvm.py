@@ -95,7 +95,8 @@ set -e
 /bin/busybox cat /proc/entry_link_probe > /output/restored.txt
 '''
     guest(tmp_path/'guest', output, request.config.getoption('--kernel-image'), files,
-          launch, 'tiers', memory_mib=2048, timeout_seconds=180, retire_staging=True)
+          launch, 'tiers', memory_mib=2048, timeout_seconds=180, retire_staging=True,
+          block_inputs=outcome == 'success')
     def read(name):
         return gzip.decompress((output/'tiers'/(name+'.gz')).read_bytes()).decode()
     assert read('launch.rc').strip() == '0', read('owner.stderr')
