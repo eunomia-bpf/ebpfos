@@ -1,6 +1,40 @@
 # E9: composed admission across main snapshots
 
-## Current refresh: 20261104T080446Z
+## Current refresh: 20261104T084707Z
+
+Committed main `a2ea613b9c73fb60f3ee7e291eebfd658160c3f4` with matched kernel `1891ea03e9496adcbdf9d227d85d8cb2728ef8a9` verifies **3 / 250** sampled functions. The frozen conditional prediction yields **3 predicted-and-passed, 17 predicted-but-failed, 0 passed-unpredicted**. Relative to 20261104T080446Z, newly verified **0**, lost verified **0**, and **0 tier/next-barrier-class transitions**. [results.csv](results.csv) records each frozen requirement set, predicted mechanisms still missing, actual tier and concrete deciding barrier; [curve.csv](curve.csv) and [summary.csv](summary.csv) retain all previous runs.
+
+| Outcome | Previous 20261104T080446Z | Current 20261104T084707Z |
+| --- | ---: | ---: |
+| Sample verified | 3 | 3 |
+| Sample trusted | 218 | 218 |
+| Sample binding failure | 29 | 29 |
+| Predicted-and-passed | 3 | 3 |
+| Predicted-but-failed | 17 | 17 |
+| Passed-unpredicted | 0 | 0 |
+
+There are **271 fresh canonical KVM load attempts**, with no duplicated preflight loads. Actual sample tiers are `{'pipeline_bug': 29, 'trusted': 218, 'verified': 3}`; target tiers are `{'trusted': 21, 'not_in_configuration': 4}`. Target trusted next barriers are `{'native_sequence': 13, 'pointer_provenance': 4, 'native_call_contract': 4}`. The four absent Native49 source definitions retain `not_in_configuration`, with no load claimed. Native is used only for actual backend emission failures, never to clear a verifier rejection. Binding failures retain `pipeline_bug` rather than a fictitious successful trusted fallback.
+
+Sample G binding is **29 -> 29**, pointer provenance **32 -> 32**, memory bounds **4 -> 4**, and offset bounds **3 -> 3**. Newly verified names: `[]`; lost verified names: `[]`. Concrete successor transitions are recorded below and in [config.json](config.json).
+
+There are no tier/next-barrier-class transitions; the concrete deciding diagnostics are also unchanged.
+
+### Setup and limits
+
+The new landed typed callback-owner repair is included. The frontend and `types.so` header consumer are rebuilt from the captured committed SDK, sequentially. All 271 available bodies are freshly lowered, packaged and emitted before loading five new batches. Final load modules identical to the preceding snapshot: **271 / 271**; emission and actual loads still run anew. All 271 emitted objects are also byte-identical to the preceding run, so this snapshot changes none of the selected final bodies. The unchanged units binary and immutable extraction use the same passing Native49 cohort. Shared uncommitted G/E and peer drafts are excluded.
+
+The kernel pin is unchanged, so the matched image and final source-derived BTF from the preceding reconstruction are reused, with all seven original physical runtime-capture allocations. Native preparation originates at main `ac4bcf30723f2dbb78187c4185fb372d68b7ac59`, kernel `1891ea03e9496adcbdf9d227d85d8cb2728ef8a9`. No kernel rebuild or whole-class run is performed. Native provenance, exact compiler/export commands, raw load receipts and build logs are in [config.json](config.json). The previous OOM is historical and does not establish an interruption of this run.
+
+The comparison scope remains the predeclared `B;E;G;P;R;T;W`, with 20 conditional predictions; requirement sets and scope were not adjusted to fit outcomes. Failed rows retain assumed-scope obligations not established by the load. A family being present does not prove it complete. Every prediction miss retains its actual next barrier, including unmodelled successors. These are selected admission outcomes, not whole-image M2 coverage, execution equivalence or performance evidence. No `tools.eval measure` is run.
+
+Validation joins all 275 unique rows to the frozen 250 names and 25 plan targets, preserves predictions, and checks each offered root against a fresh raw KVM load row. The private verdict cache starts empty. The frontend build waits for at least 12 GB available before starting, and each KVM batch checks memory again. No peer job, scratch or shared draft is removed.
+
+This turn reclaimed **483098624 allocated bytes** from completed owned generated Python caches, identical immutable input deduplication and finished private frontend/verdict-cache scratch. Current input paths, final images, native caches and raw receipts remain available. Full cleanup receipt: `/workspaces/vpointer-inputs/composed-20261104T084707Z/cleanup.json`. Raw loads: `results/vpointer-composed-20261104T084707Z/`.
+
+Next continue G exact original/native storage binding, then E enclosing extents and offset bounds. Refresh E9 when another mechanism lands, within the operator's cadence. This landed step changes only the five composed experiment records.
+
+
+## Previous refresh: 20261104T080446Z
 
 Current committed compiler/export main `67e3df9f5e87aedc8338f26e35e77ea96aec1632`, with unchanged matched kernel `1891ea03e9496adcbdf9d227d85d8cb2728ef8a9`, again verifies **3 / 250** sampled functions. The unchanged 20-function conditional prediction yields **3 predicted-and-passed, 17 predicted-but-failed, 0 passed-unpredicted**. Newly verified **0**, lost verified **0**, and **0 tier/next-barrier-class transitions** relative to the preceding matched replay. All 275 rows retain their predicted requirement sets, actual tier, concrete deciding barrier and raw receipt in [results.csv](results.csv).
 

@@ -4,3 +4,4 @@ run_id,scope,capabilities,predicted,predicted_and_passed,predicted_but_failed,pa
 20261104T0500Z,views_and_write_scopes,B;E;G;P;R;T;W,20,3,17,0,3,250,3,271,0
 20261104T060612Z,views_and_write_scopes,B;E;G;P;R;T;W,20,3,17,0,3,250,3,271,0
 20261104T080446Z,views_and_write_scopes,B;E;G;P;R;T;W,20,3,17,0,3,250,3,271,0
+20261104T084707Z,views_and_write_scopes,B;E;G;P;R;T;W,20,3,17,0,3,250,3,271,0
