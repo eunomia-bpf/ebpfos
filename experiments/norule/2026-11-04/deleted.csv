@@ -324,3 +324,14 @@ kernel/bpf/btf.c,btf_populate_kfunc_set,if (add_filter && hook_filter->nr_filter
 kernel/bpf/btf.c,btf_native_func_proto_id,if (!function || !btf_type_is_func(function)),8ecee25195a616088ba01c31819f519141bc9c53
 kernel/bpf/btf.c,btf_native_func_proto_id,if (length < 0 || length >= sizeof(name)),8ecee25195a616088ba01c31819f519141bc9c53
 kernel/bpf/btf.c,btf_native_func_proto_id,if (!proto || !btf_type_is_func_proto(proto)),8ecee25195a616088ba01c31819f519141bc9c53
+kernel/bpf/btf_global_access.h,check_btf_pointer_global,"if (!btf_is_kernel(reg->btf) ||
+	    base_type(reg->type) != PTR_TO_BTF_ID ||
+	    reg->type & (PTR_UNTRUSTED | PTR_MAYBE_NULL | MEM_USER | MEM_PERCPU |
+			 MEM_RCU | MEM_ALLOC) || reg->ref_obj_id ||
+	    atype != BPF_READ)",c14ce510156dae949d58069d0c0289a7bf532254
+kernel/bpf/btf_global_access.h,check_btf_global_access,"if (reg->type != (PTR_TO_BTF_ID | PTR_TRUSTED) ||
+	    !env->prog->aux->ebpfos_component ||
+	    !btf_is_vmlinux(reg->btf))",c14ce510156dae949d58069d0c0289a7bf532254
+kernel/bpf/btf_global_access.h,check_btf_global_access,kernel global store requires a fixed scalar span\n,c14ce510156dae949d58069d0c0289a7bf532254
+kernel/bpf/btf_global_access.h,check_btf_global_access,if (len < 0 || len >= sizeof(key)),c14ce510156dae949d58069d0c0289a7bf532254
+kernel/bpf/btf_global_access.h,check_btf_global_access,kernel global store lacks source authority: %s\n,c14ce510156dae949d58069d0c0289a7bf532254
