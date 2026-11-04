@@ -42,7 +42,6 @@ def main():
                    WK_NATIVE_CODEGEN=str(compiler/'bpf-codegen'))
         with (raw/'pytest.log').open('wb') as log:
             return subprocess.call([
-                'flock', '--close', '/workspaces/.agent-state/locks/make-test.lock',
                 sys.executable, '-m', 'pytest', '-q', '--guest',
                 '--basetemp='+str(scratch/'test'), '--kernel-image='+str(image),
                 '--guest-results='+str(raw/'kvm'),
