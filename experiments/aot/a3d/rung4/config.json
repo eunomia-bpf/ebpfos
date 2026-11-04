@@ -119,7 +119,11 @@
     "durable_output_recovery": "results/rung4-isolation/full-source/source-durable-output-recovery.json",
     "resume_owner": 46551,
     "source_owner": "results/rung4-isolation/full-source/source-journal-resume-owner.json",
-    "scratch_budget_gb": 15
+    "scratch_budget_gb": 15,
+    "cache_maintenance_pause": "results/rung4-isolation/full-source/extractor-cache-maintenance-pause.json",
+    "cache_maintenance_resume": "results/rung4-isolation/full-source/extractor-cache-maintenance-resume.json",
+    "backend_cache_retirement": "results/rung4-isolation/full-source/completed-backend-cache-copy-retirement.jsonl",
+    "pre_boot_review": "After actual verifier/export result, compare rung4 verified tiers with rung2 and consult experiments/aot/a3d/rung3/verified-drop before B; pending export."
   },
   "native_features": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/feature-bits.tsv",
   "feature_recovery_report": "experiments/aot/a3d/rung4/native-features/analysis.md",
