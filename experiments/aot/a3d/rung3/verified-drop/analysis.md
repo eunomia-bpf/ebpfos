@@ -212,3 +212,18 @@ while Source is active. Workspace free space is 37289402368 bytes, with
 20GiB memory available. IMAGE corrected rung4 manifest/image
 remain absent at the unchanged published paths. Repaired A/B, exact1448 recovery,
 MEASURE handoff and rung5 remain pending; original accepted A/B is unchanged.
+
+Continuation 07:10:32-07:40:35 UTC lasted 1803.008401 seconds. The same
+controller891552/Source901604 remain active; Source/A/B terminal receipts and
+repaired manifest/image are absent. The journal advances with no per-unit
+preparation error observed. Available memory briefly reached2GiB during this
+check. The cgroup OOM-kill counter was6 at07:24:26 UTC; the victim is unknown,
+and group-kill count remained0. This is not a compiler/verifier or A/B verdict.
+No restart, new whole-kernel job or foreign-workload mutation was performed.
+Raw memory-pressure-observation-20261104T0723.json and continuation-20261104T071032Z.json
+retain the evidence. Final Workspace free space is 36011466752 bytes,
+with19GiB memory available. Active metadata scratch
+(22106112 allocated bytes) is preserved; reclaimed0 additional bytes this turn.
+IMAGE corrected rung4 manifest/image remain absent; full repaired A/B,1448
+recovery, MEASURE handoff and rung5 remain pending. Original accepted A/B and
+published measurement remain unchanged.

@@ -153,10 +153,10 @@
     "available_workspace_bytes": 51641794560
   },
   "latest_continuation": {
-    "raw": "results/rung3-filesystems/verified-drop/rebuild/continuation-20261104T063214Z.json",
+    "raw": "results/rung3-filesystems/verified-drop/rebuild/continuation-20261104T071032Z.json",
     "controller_pid": 891552,
     "source_pid": 901604,
-    "retirement_receipt": "results/rung3-filesystems/verified-drop/rebuild/completed-source-object-retirement.json",
+    "memory_pressure_observation": "results/rung3-filesystems/verified-drop/rebuild/memory-pressure-observation-20261104T0723.json",
     "status": "same Source running; repaired export/A/B and recovery comparison pending"
   }
 }
