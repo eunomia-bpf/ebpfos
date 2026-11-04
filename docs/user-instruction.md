@@ -1410,3 +1410,11 @@ Recorded 2026-11-03. The paper's two stories are the operator's: per-process ker
 > kops 也去做, 让本地 assistant 参与
 
 Recorded 2026-11-04. KOperation work resumes for what the verified tier needs, in the local assistant lane KOPS; docs/design/changes.md has the dated entry.
+
+> 我觉得这些方案都不好, 而且是不是要尽可能减少对 linux 的修改, 性能尽可能不变, 内存也减少占用? 你想想怎么办好? 一般来说 dyn link 的方案是什么?
+
+> 先把 poc 做掉
+
+> 拍一个 临时 lane
+
+Recorded 2026-11-04. Temporary local lane PLT runs a proof of concept: a PLT only for functions with more than one version, on the existing entry-replacement link, with no per-task table or page-table copy. The design documents stay as they are until the operator decides on the result. Records: experiments/plt-poc/2026-11-04.
