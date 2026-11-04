@@ -123,6 +123,23 @@ def configured_command(build, command, *, source_root=None):
     return argv
 
 
+def frontend_command(build, command, output, *, source=None, source_root=None,
+                     preserve_identity=False):
+    """Replay the configured optimized Source frontend with its path identity."""
+    argv = configured_command(build, command)
+    if source_root is not None:
+        relocated, argv = relocate_source_command(build, argv, argv, source_root,
+                                                  preserve_identity=preserve_identity)
+        argv[-1] = str(relocated)
+    argv[argv.index("-o") + 1] = str(output.resolve())
+    if source:
+        original = Path(argv[-1])
+        if not original.is_absolute(): original = Path(build) / original
+        argv[-1] = str(source.resolve())
+        argv += ["-iquote", str(original.resolve().parent)]
+    return argv + ["-fno-lto", "-emit-llvm", "-fno-eliminate-unused-debug-types"]
+
+
 def preserve_source(build, command, output, plugin, run, *, source=None,
                     context_plugin=None, source_root=None):
     """Keep declared native boundaries before IPO; do not import the whole TU.
@@ -131,15 +148,9 @@ def preserve_source(build, command, output, plugin, run, *, source=None,
     Importing this entire TU first could remove that root or reject an unrelated
     definition before the selected function reaches the compiler.
     """
-    argv = without_source_declaration_plugin(configured_command(build, command, source_root=source_root))
-    argv[argv.index("-o") + 1] = str(output.resolve())
-    if source:
-        original = Path(argv[-1])
-        if not original.is_absolute(): original = Path(build) / original
-        argv[-1] = str(source.resolve())
-        argv += ["-iquote", str(original.resolve().parent)]
-    argv += ["-fno-lto", "-emit-llvm", "-fno-eliminate-unused-debug-types",
-             "-fpass-plugin=" + str(plugin.resolve())]
+    argv = without_source_declaration_plugin(frontend_command(
+        build, command, output, source=source, source_root=source_root))
+    argv += ["-fpass-plugin=" + str(plugin.resolve())]
     declarations = plugin.with_name("source-declarations.so")
     argv += ["-Xclang", "-load", "-Xclang", str(declarations.resolve()),
              "-Xclang", "-add-plugin", "-Xclang", "ebpfos-source-declarations"]

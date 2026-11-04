@@ -1258,3 +1258,54 @@ structure matches baseline except that one scope string. Registered test delta
 is zero. This is wording only: no measurement, compiler or guest execution is
 claimed or required by the edit. No private scratch or build job was created.
 Raw diff and structural validation: results/tree-triage-20261103/review075/.
+
+
+### BACKLOG-009: share the optimized Source frontend replay
+
+The approved row still held in two clean non-LIVE modules. The existing
+compile_original_unit owner now constructs the optimized Source frontend
+command for both preserve_source and configured component caller intake. It
+retains actual saved target/configuration flags, source relocation, optional
+original debug identity, output replacement, replacement-source quoted include
+and the existing three capture flags. preserve_source retains its old plugin
+filter/replacement policy; Components retains its runner/cwd/diagnostics. The
+two native version/import frontends intentionally disable LLVM optimization
+before storage GlobalOpt and use different recipe stripping: their semantic
+operation is unchanged, without adding new modes to this extraction.
+
+Six actual Clang frontend invocations replay the retained Kbuild recipes for
+unmodified Linux lib/sort.c and lib/ctype.c with plain, identity-preserving and
+replacement-file inputs. Every current argv and bitcode exactly matches the
+baseline. Sixteen preserve_source argv controls additionally preserve optional
+source relocation/replacement/context-plugin combinations. The current identity
+outputs compile to native objects; unmodified Linux sort matches libc qsort on
+3,096 integer/record/byte arrays and ctype passes 384 ASCII controls on host and
+in real KVM (/workspaces/ptview-inputs/bzImage), with identical stdout and rc0.
+KVM waits once below12GB, then starts at12GB available. This validates Source
+replay and native compiled results, not full component discovery, translated
+eBPF admission, runtime publication or six-number measurement.
+
+Independent exact frozen review passes; production +23/-15, net8 lines in two
+existing modules. Syntax and diff checks pass; collection is 232 host pytest
+plus58 lit, total290, with zero registrations added. All own jobs are terminal;
+only /var/tmp/tree-backlog009 is removed. Raw commands, pre/post bitcode,
+controls, logs, guest receipts and cleanup bytes: results/tree-triage-20261103/backlog009/.
+
+The same queue review defers BACKLOG-011 because its no-behavior-change premise
+is false at HEAD. Module LIVE notification permits btf_try_get_module before
+module/main.c switches full kallsyms to core-only kallsyms. The current shared
+module lookup in function_native.h counts same-name init storage in ambiguity
+before operations.c applies its range filter; no lock spans the two lookups.
+Thus an early ambiguous lookup can become unique by the tail call when init
+symbols disappear. The historical actual-C/libbpf control passes its three
+stable-metadata decisions, but an actual-function host model of the possible
+lookup transition returns0x2000 originally and0 with the proposed deletion.
+The model is a diagnostic backed by source ordering, not a reproduced kernel
+race or KVM result. No kernel source/pin changes were made. Its private
+4,488,546-byte diagnostic scratch is removed; proof and raw controls remain in
+results/tree-triage-20261103/backlog011/. No lock/gate repair is invented.
+
+BACKLOG-005 is returned through this commit to the current batch_units.cpp
+draft owner: the file acquired a recent foreign edit, and no hunk is taken.
+REVIEW-074 remains with LIVE's rung/build files. REVIEW-076 is still absent
+from candidates.csv at this observation; no missing candidate is guessed.

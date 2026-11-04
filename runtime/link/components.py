@@ -72,7 +72,7 @@ class Components:
         if build is None:
             return cls(discover_module(ir))
         from .source_names import source_manifest
-        from tools.componentizer.native_set.compile_original_unit import configured_command, relocate_source_command
+        from tools.componentizer.native_set.compile_original_unit import frontend_command
         from .pipeline import run
         build = Path(build).resolve()
         source_tree = Path(source_tree).resolve() if source_tree else (build/'source').resolve()
@@ -137,11 +137,8 @@ class Components:
             for recipe, unit in sorted(additions.items()):
                 directory=work/('unit-'+str(len(compiled)));directory.mkdir(exist_ok=True)
                 output=directory/'source.bc'
-                command=configured_command(build,Path(recipe))
-                source,command=relocate_source_command(build,command,command,source_tree,preserve_identity=True)
-                command[-1]=str(source)
-                command[command.index('-o')+1]=str(output)
-                command+=['-fno-lto','-emit-llvm','-fno-eliminate-unused-debug-types']
+                command=frontend_command(build,Path(recipe),output,
+                                         source_root=source_tree,preserve_identity=True)
                 # Replay the actual frontend, including its own diagnostics.
                 run(directory,'frontend',command,environment=None,cwd=build)
                 modules.append(output)
