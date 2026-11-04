@@ -1483,9 +1483,11 @@ def run_once(args):
             capture_native_inline(run, inline_input)
     from cache import Cache
     CACHE = Cache(ROOT/'results/wk-cache',run)
+    env = environment()
     CACHE.context = dict(image=digest(image_binary()),btf=digest(image_btf()),
         ir=digest(CANONICAL/'linked-ir.bc'),source_btf=digest(CANONICAL/'vmlinux.btf'),
-        source_table=digest(CANONICAL/'p-source-table.tsv'),features=digest(CANONICAL/'feature-bits.tsv'),
+        source_table=digest(Path(env['P_X86_TABLE'])) if 'P_X86_TABLE' in env else None,
+        features=digest(Path(env['EBPFOS_ASM_FILES_FEATURES'])) if 'EBPFOS_ASM_FILES_FEATURES' in env else None,
         libbpf=digest(libbpf_archive()),
         llvm=digest(Path(subprocess.check_output(['llvm-config-18','--libdir'],text=True).strip())/'libLLVM.so'))
     if PRESERVE_SOURCE_BODIES:CACHE.context['preserve_source_bodies']=True
@@ -1589,7 +1591,7 @@ def run_once(args):
         original_image = read_original_elf(ROOT/'results/p-asm-files-20261007.tar.gz',
                                            'p-asm-files-20261007/image.elf', CANONICAL/'image.bzImage')
         assembly_env = dict(environment(), EBPFOS_ASM_FILES_CATALOG=str(build/'assembly-catalog.json'),
-            EBPFOS_ASM_FILES_FEATURES=str(CANONICAL/'feature-bits.tsv'), EBPFOS_ASM_FILES_IMAGE='-',
+            EBPFOS_ASM_FILES_IMAGE='-',
             EBPFOS_ASM_FILES_REPORT=str(build/'assembly-report.json'))
         rc, text = cached_command('image/assembly',['opt-18', '-load-pass-plugin='+str(build/'kop-bindings.so'),
             '-load-pass-plugin='+str(build/'asm-files.so'),

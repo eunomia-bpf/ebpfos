@@ -149,7 +149,6 @@ def prepare(runner, captured, build, raw, parent):
     with tarfile.open(ROOT/'results/p-asm-files-20261007.tar.gz') as archive:
         image = archive.extractfile('p-asm-files-20261007/image.elf').read()
     env = dict(runner.environment(), EBPFOS_ASM_FILES_CATALOG=str(catalog),
-               EBPFOS_ASM_FILES_FEATURES=str(runner.CANONICAL/'feature-bits.tsv'),
                EBPFOS_ASM_FILES_IMAGE='-', EBPFOS_ASM_FILES_REPORT=str(build/'assembly-report.json'))
     source = runner.prepare_native_set(build, raw, runner.CANONICAL/'linked-ir.bc')
     rc, text = runner.cached_command('image/assembly',
@@ -231,9 +230,11 @@ def scoped(revision, parent, raw, build, kernel_build=None):
                            None if kernel_build else identity)
     library = configure_scope_inputs(runner, build, raw)
     runner.CACHE = Cache(ROOT/'results/wk-cache', raw)
+    env = runner.environment()
     runner.CACHE.context = dict(image=runner.digest(runner.image_binary()),btf=runner.digest(runner.image_btf()),
         ir=runner.digest(runner.CANONICAL/'linked-ir.bc'),source_btf=runner.digest(runner.CANONICAL/'vmlinux.btf'),
-        source_table=runner.digest(runner.CANONICAL/'p-source-table.tsv'),features=runner.digest(runner.CANONICAL/'feature-bits.tsv'),
+        source_table=runner.digest(Path(env['P_X86_TABLE'])) if 'P_X86_TABLE' in env else None,
+        features=runner.digest(Path(env['EBPFOS_ASM_FILES_FEATURES'])) if 'EBPFOS_ASM_FILES_FEATURES' in env else None,
         libbpf=runner.digest(library),llvm=runner.digest(Path(subprocess.check_output(['llvm-config-18','--libdir'],text=True).strip())/'libLLVM.so'))
     if getattr(runner, 'NATIVE_SET', None):
         runner.CACHE.context['native_set'] = runner.digest(build/'inputs/native-set.def')

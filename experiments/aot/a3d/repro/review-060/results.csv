@@ -1,0 +1,5 @@
+case,result,evidence,scope
+baseline matching-table regression,FAIL: canonical digest differs from consumed matching table,results/repro-rung1/review-060/before.log,"focused host regression; 1 failed, 1 passed"
+candidate existing cache tests,PASS: 6 tests,results/repro-rung1/review-060/after.log,host diagnostics; no new test count
+whole and hub cache contexts,PASS: matching content digest; no unused source table,tools/eval/whole_image/test_cache.py,actual initialization stopped before compiler
+feature-table mutation and absence,PASS: digest changes; missing optional capture represented by None,tools/eval/whole_image/test_cache.py,no canonical feature fallback in fresh-image context

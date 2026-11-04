@@ -1,5 +1,7 @@
 """Cache invalidation and reuse must preserve real compiler/stock evidence."""
 import gzip
+from contextlib import ExitStack
+from types import SimpleNamespace
 from pathlib import Path
 import tempfile
 import unittest
@@ -45,11 +47,52 @@ class Caching(unittest.TestCase):
             self.assertEqual(env['EBPFOS_ASM_FILES_FEATURES'], str(native.parent/'feature-bits.tsv'))
             self.assertFalse('EBPFOS_STATIC_CALL_BTF' in env)
             self.assertFalse('P_X86_TABLE' in env)
+            def context(hubs=False):
+                with ExitStack() as stack:
+                    for name, value in [('ROOT', Path(tempfile.mkdtemp(dir=root))), ('CANONICAL', root/'canonical'),
+                                        ('KERNEL_BUILD', build), ('NATIVE_SET', None),
+                                        ('NATIVE_PREPARATION_SET', None), ('PREPARATION_LINKER_MAP', None),
+                                        ('CACHE', None), ('FROZEN_STAGES', None)]:
+                        stack.enter_context(patch.object(run, name, value))
+                    for name in ('configure_image', 'require_preparation_inputs'):
+                        stack.enter_context(patch.object(run, name))
+                    stack.enter_context(patch.object(run, 'source_key', return_value='source'))
+                    stack.enter_context(patch('tools.eval.whole_image.scratch_space.configured_build'))
+                    stack.enter_context(patch.object(run.subprocess, 'check_output', return_value='/llvm'))
+                    real_digest = run.digest
+                    stack.enter_context(patch.object(run, 'digest', side_effect=lambda p:
+                        real_digest(p) if Path(p).name in ('feature-bits.tsv', 'p-source-table.tsv') else 'other'))
+                    cache = stack.enter_context(patch('cache.Cache')).return_value
+                    stack.enter_context(patch.object(run, 'build_all', side_effect=RuntimeError('context ready')))
+                    if hubs:
+                        import hub_checks
+                        stack.enter_context(patch.object(hub_checks, 'snapshot', return_value=SimpleNamespace(runner=Path(run.__file__))))
+                        stack.enter_context(patch.object(hub_checks, 'read', return_value={'kernel_build': build}))
+                        stack.enter_context(patch.object(hub_checks, 'configure_scope_inputs'))
+                        stack.enter_context(patch.object(hub_checks, 'build_all', side_effect=RuntimeError('context ready')))
+                    with self.assertRaisesRegex(RuntimeError, 'context ready'):
+                        if hubs: hub_checks.scoped('source', root, root, build, build)
+                        else: run.run_once(SimpleNamespace(limit=1, jobs=1))
+                    return cache.context
+            canonical = root/'canonical'
+            canonical.mkdir()
+            (canonical/'feature-bits.tsv').write_text('7 0\n')
+            (canonical/'p-source-table.tsv').write_text('unused historical table\n')
+            first = context()
+            self.assertEqual(first['features'], run.digest(features))
+            self.assertIsNone(first['source_table'])
+            hub = context(hubs=True)
+            for name in ('features', 'source_table'):
+                self.assertEqual(hub[name], first[name])
+            features.write_text('7 0\n')
+            self.assertNotEqual(first['features'], context()['features'])
             features.unlink()
             with patch.object(run, 'KERNEL_BUILD', build), patch.object(run, 'NATIVE_SET', None), \
                  patch.dict(run.os.environ, inherited):
                 env = run.environment()
             self.assertFalse('EBPFOS_ASM_FILES_FEATURES' in env)
+            self.assertIsNone(context()['features'])
+            self.assertIsNone(context(hubs=True)['features'])
 
     def test_historical_environment_keeps_its_canonical_inputs(self):
         with patch.object(run, 'KERNEL_BUILD', None), patch.object(run, 'NATIVE_SET', None):
