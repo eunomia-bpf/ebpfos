@@ -1487,3 +1487,7 @@ Recorded 2026-11-04. Temporary lanes LAYOUT and SCRIPTS started on the operator'
 > lane 习惯在 *-inputs 里现写脚本来跑任务，所以这些脚本还会继续冒出来。我这次没有加新规则，等 SCRIPTS 跑完，先看它怎么说。要加规则
 
 Recorded 2026-11-04. AGENTS.md now keeps scripts out of `*-inputs` and `/var/tmp`, and the hourly audit lists new ones.
+
+> 数据是不是要有一个自动产生的框架? 不是每一次手动写? 功能为啥没有推进 ... 这些是什么会是?
+
+Recorded 2026-11-04. MEASURE extends tools/eval to generate the function table from receipts.
