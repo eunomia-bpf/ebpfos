@@ -2217,3 +2217,61 @@ binaries, derives guest shared libraries from their ldd output, executes both
 inside KVM and compares their three catalog products. The existing pytest case
 runs with --noconftest and its own basetemp. Raw files are private data under
 /var/tmp/tree-backlog012 and may retire after this extract is pushed.
+
+## BACKLOG-023: shared kernel-entry configuration reuse
+
+The approved duplicate still exists in both image build scripts: output-root
+selection/normalization, fresh base configuration, base fragments versus only
+explicit EXTRA_CONFIG on reuse, and olddefconfig. Source5e9d65be35 moves that
+one policy to a sourced helper in the existing tools/aot module. The row's
+suggested scripts/kernel-config.sh location is adapted to the operator's
+current reusable-code-under-tools/runtime instruction. Both entry scripts call
+it with their original base and fragments. The helper returns the existing OUT
+and fresh state; BusyBox's original fresh-config warning remains in its caller.
+The LLVM environment, CLI, default paths, fragment order/word splitting and
+final build targets are unchanged. The code map names the helper. All changed
+paths were clean initially and include only TREE work. No verifier/runtime/
+compiler check, resource policy, new CLI or test registration is added.
+
+The experiment driver and its Kbuild Makefile fixture were committed in
+a301fdf1a7 before running; all executable inputs are committed repository code.
+Private scratch contains configuration and execution data. The existing three
+host tests exercise both real entry scripts and their Makefile entry points.
+The KVM driver stages the actual shell scripts, actual upstream merge_config,
+actual GNU utilities and the committed fixture. Each version executes ten real
+script calls across the two bases, preservation of a caller-added option,
+explicit fragment merge, no-extra reuse, relative output normalization and
+lane-derived default roots. Eight configuration/call-record products compare
+byte-for-byte across the old and shared implementations.
+
+| Focused result | Observation |
+|---|---|
+| Existing host build-entry suite before | 3 pass in2.08s |
+| Same host suite after | 3 pass in3.98s; no registration changes |
+| Actual KVM baseline | Ten script calls pass; launch.rc0;22GiB available |
+| Actual KVM shared helper | Ten script calls pass; launch.rc0;21GiB available |
+| Cross-version products | Both final configs/call sequences and both relative/default-root configs match exactly: eight pairs |
+| Syntax inspection | sh -n passes for both callers and the sourced helper |
+
+The first baseline guest exited127 because the experiment input set omitted
+GNU mv; actual serial says merge_config.sh:267: mv: not found. This happened
+before production changes. Committed correctione230aa1f3a stages that existing
+upstream dependency and separates before/after staging directories. The old
+failure is retained separately and is not a passing baseline. Both corrected
+runs pass; no Linux kernel is built by the fixture. This qualifies build-entry
+configuration selection/reuse in a real KVM guest, not whole-image compilation,
+boot, BPF/JIT replacement or a measurement number.
+
+Run existing tests/test_build_scripts.py with --noconftest and a private
+basetemp. Reproduce guest validation with committed backlog023.py --mode before
+on the parent source, then --mode after on5e9d65be35, the same private --output
+and retained /workspaces/ptview-inputs/bzImage. The helper is sourced directly
+from the repository; no script is written into private input/scratch paths.
+Raw data under /var/tmp/tree-backlog023 may retire after this extract is pushed.
+
+REVIEW-088 is left with the REPRO/IMAGE owner: run.py has a recent dirty draft,
+and its build_all caller must pass its already-selected libbpf archive for the
+row to hold across captured kernel cohorts. Changing only the backend fallback
+would still select a potentially different archive. The source commit carries
+this handoff; no part of that foreign draft is changed or committed. The active
+rung6 preparation's protected census/export/runtime code is also untouched.
