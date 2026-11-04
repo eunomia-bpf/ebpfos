@@ -284,3 +284,6 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T110532Z,production-protocol-e10-actual-diagnostic-arm-zero-kvm,pass,116.7961499216035,results/test-20261104T110532Z/receipt-summary.json,VERIFY3fb30f9f5c/TEST-existing-function-assertion
 20261104T110952Z,current-experimental-task-entry-regression-kvm,pass,9.68492548726499,results/test-20261104T110952Z/receipt-summary.json,PLT292813c9af/retained-matching-experimental-inputs
 20261104T112907Z,finite-compact-packed-real-aot-replacement-owner-kvm,pass,27.036819144152105,results/test-20261104T112907Z/owner-receipts.json,LIVEbf02edd35b/durable-finite-inputs
+20261104T115157Z,percpu-alias-owner-kvm,pass,46.85,results/test-20261104T115157Z/owner-receipts.json,KOPSfa9343068a/finite-paths
+20261104T115157Z,anonymous-binder-named-array-owner-kvm,pass,7.91,results/test-20261104T115157Z/owner-receipts.json,VPOINTERed14cd72c3/anonymous-kernel-access-unexecuted
+20261104T115157Z,corrected-experimental-dispatch-cleanup-owner-kvm,pass,,results/test-20261104T115157Z/owner-receipts.json,PLTdb97cf4c59/earlier-EBUSY-retained

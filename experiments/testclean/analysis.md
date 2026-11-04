@@ -2706,3 +2706,54 @@ The function table and owned coordinator row now distinguish retained finite
 inputs, retired full inputs, regeneration requirements and the separate rung4
 restore prerequisite. Full runtime/live work remains held and full A3/A4
 acceptance remains pending.
+
+## Per-CPU aliases, anonymous binding limits and dispatch cleanup, November 4
+
+Question: do the newly published compiler repairs retain their existing actual
+KVM execution controls, and what remains unexecuted?
+
+Setup: TEST adopts completed owner KVM results without another build, guest or
+cost replay. KOPSfa9343068a's existing defined/external per-CPU fixture uses the
+matching KOperations image and source including an original storage alias.
+VPOINTERed14cd72c3's existing named-alias fixture uses its retained image and an
+independent native/map adapter. PLTdb97cf4c59's corrected existing dispatch
+fixture uses matching retained experimental current-route inputs.
+
+| Control | Actual outcome | Evidence |
+|---|---|---|
+| Per-CPU aliases | Pass;46.85s pytest; loads/CPU execution agree, JIT keeps GS and no CALL | Owner alias-guest/percpu/ output and alias-guest.log |
+| Named-array alias regression | Pass;7.91s pytest; ordinary verified execution agrees with native | Owner named-alias results and verifier log |
+| Corrected dispatch cleanup | Controller/check assertions and module unload pass | Owner dispatch-indexed-pairs/1-current/dispatch-cost/ |
+
+The KOPS pre-repair whole assembly preparation failed with Alias must point to
+a definition, __pi_gdt_page. It exposed an invalid representation created by
+storage import; the original source passes LLVM verification. The generic
+repair preserves alias names, address spaces and value types as native-symbol
+declarations. The bounded KVM pass is not a completed post-fix assembly or
+admission replay and grants no new alias memory authority.
+
+The anonymous-binding KVM control deliberately retains only named arrays for
+execution through its map adapter. New anonymous identities are host-bound and
+have a Native DWARF allocation witness; no actual anonymous kernel-storage
+access was executed. That stronger execution qualification remains open. The
+passing regression must not be presented as in-place Linux anonymous access.
+
+PLT's initial fixture attempt completed its controller but immediate module
+unload returned EBUSY. It remains under 1-current-retirement-failure. The
+published corrected check observes ownership retirement before its global
+baseline and module unload; the retained current-route attempt passes. This
+is a fixture-lifetime observation, not a newly failing production commit. Cost
+goals and scalar timing conclusions stay in the owner's experiment, separate
+from functional pass and the held full-source scope work.
+
+Limits: these are the named finite inputs and actual controls. No complete
+rung, latest-main composed kernel, Linux workload performance, verification
+share or newly executed anonymous access is inferred. Exact adopted proof and
+limits are results/test-20261104T115157Z/owner-receipts.json. Existing primary component
+scope pass, Native2/AOT5 per-view prerequisite failure and full A3/A4 status
+remain separate.
+
+Conclusion: the available per-CPU/named-array/experimental dispatch regressions
+pass, with the anonymous-execution gap and earlier unload failure explicit.
+The function table retains those limits. No duplicate job, peer scratch or
+new production implementation is introduced.
