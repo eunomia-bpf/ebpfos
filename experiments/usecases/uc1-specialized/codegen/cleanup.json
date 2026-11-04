@@ -870,5 +870,36 @@
       "du_output": "6418567168\t/workspaces/uc1-inputs\n",
       "returncode": 0
     }
+  },
+  "matched_source_stream_checkpoint": {
+    "time": "2026-11-04T16:33:50.694591+00:00",
+    "state": "running",
+    "packaging_failures": 0,
+    "source_and_object_reclaimed_allocated_bytes": 3122253824,
+    "cache_duplicates_reclaimed_allocated_bytes": 1175891968,
+    "scratch_reclaimed_allocated_bytes": 4298145792,
+    "persistent_reclaimed_allocated_bytes": 185712640,
+    "retained_allocated_bytes": 621129728,
+    "storage": {
+      "time": "2026-11-04T16:28:39.234237+00:00",
+      "inputs": "6756511744\t/workspaces/uc1-inputs",
+      "inputs_returncode": 0,
+      "inputs_concurrent_notes": "",
+      "scratch": "2183573504\t/var/tmp/uc1-codegen-matched",
+      "scratch_returncode": 0,
+      "scratch_concurrent_notes": ""
+    },
+    "launch_retained_write_estimate_bytes": [
+      4000000000,
+      6000000000
+    ],
+    "remaining_retained_write_estimate_bytes": [
+      3378870272,
+      5378870272
+    ],
+    "scope": "Running preparation checkpoint, not compilation completion, verifier admission or timing. Remaining-write interval is estimated retained output, not total temporary I/O or peak usage; source/object release is already continuous.",
+    "raw_status": "/workspaces/uc1-inputs/codegen/matched-compile-status.json",
+    "raw_cache_status": "/workspaces/uc1-inputs/codegen/matched-cache-retirement-status.json",
+    "wait": "/workspaces/uc1-inputs/codegen/matched-compile-wait.json"
   }
 }

@@ -272,6 +272,25 @@ This is an unresolved source/native-data binding context, not an LLVM/JIT emissi
 
 The failed old prepared-object archive, expanded prepared scratch and two failed export-output directories are now retired after checking for live descriptor/mapping/cwd users and removing their queued-input references. source-object-recovery-inputs.tar.gz retains the small executed correction inputs; original modules and recipes can rebuild the retired failed cohort. The cached LTO capture retained about330MB. The launch estimate was roughly1?2GB for retained plus transient output; peak/transient bytes were not measured. Automatically released linker temporaries are not counted as deliberate reclamation. The latest concurrent owned-input traversal is in source-binding-final-storage.json. New whole-cohort regeneration has not started, so the zero remaining-write figure describes ended jobs, not an estimate for that future compile. Five paired frame boots, E1 and E2 remain pending, in that order.
 
+## Matched regeneration and continuous retirement (running checkpoint)
+
+**Question and setup.** Preserve original source-constant recovery while keeping both owned inputs and scratch below15GB. The matched source modules now run through the existing compile_source API with the same frozen lowering profile and four workers. The memory check before launch reported20GiB available. Each closed compiler record goes through the existing census-unit --source-objects path before its original source, lowered copy and obsolete backend object are removed. The resulting source/ABI IR is compressed under matched-compiled, alongside actual commands and diagnostics. Failed inputs are retained as failures. No kernel C body was hand-written or selected out, and no ordinary call path changed.
+
+| Checkpoint result | Observation | Raw evidence under owned inputs |
+|---|---|---|
+| Source/compiler and original-source consumer | Still running; no packaging failures observed |matched-compile-status.json|
+| Blocking check | Original30-minute window ended with the compiler live |matched-compile-wait.json|
+| Consumed source/object and duplicate-cache scratch reclaimed |4298145792 allocated bytes at this checkpoint |matched-compile-checkpoint.json; retention ledgers|
+| Superseded closed exporter images reclaimed |185712640 allocated Workspace bytes |matched-compile-closed-images-retirement.json|
+| Latest concurrent owned-input / scratch scan |6756511744 /2183573504 allocated bytes; both scans rc0 |matched-compile-final-checkpoint-storage.json|
+| Further retained writes estimated |About3.4 to5.4 GB, with release already occurring per closed record |matched-compile-checkpoint.json|
+
+The launch estimate was4 to6GB of retained compressed output, using the previous roughly8GB logical IR cohort as its basis. The remaining interval subtracts current retained allocation from that rough estimate. It does not measure total temporary write traffic, promise a peak, or defer retirement until the job ends. The footprint scan and reclamation counters have separate observation times.
+
+The frozen SDK ignored the requested read-only cache setting: its constructor set writes_disabled=False. Existing main behavior was copied to that constructor for future starts; the active process keeps its loaded code. Current duplicate optional cache source/IR/object blobs are retired only after the actual compiler record and source consumer close, with durable ABI output and diagnostics present. No pass, backend binary or function admission rule changed. A du snapshot exited1 when a concurrently removed cache temporary disappeared; the storage inspection was corrected to retain its return code and notes, and resumed within the original wait deadline. This was not a compiler or verifier failure.
+
+**Limits and next step.** This is an active input-retention checkpoint. There is no final source manifest, complete AOT export, new whole-image boot, timing gain/reversal or verified-specialization result. Independent source functions continue through the compiler; a preparation failure cannot be relabelled as native fallback. Finish this matched cohort, close the existing shared imports, prepare one final common object set and export/link both JIT arms. Then run the five paired boots, E1 and E2 in order. Shared-memory availability dipped below12GiB during the wait; no additional heavy build or KVM job was started.
+
 ## E1 configuration preparation (no execution result)
 
 **Question.** Can the later stock/native/AOT E1 comparison hold ordinary Linux configuration options equal, instead of comparing the earlier size-optimized/GUESS native image with an O2/ORC stock image?
