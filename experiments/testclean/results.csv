@@ -287,3 +287,7 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T115157Z,percpu-alias-owner-kvm,pass,46.85,results/test-20261104T115157Z/owner-receipts.json,KOPSfa9343068a/finite-paths
 20261104T115157Z,anonymous-binder-named-array-owner-kvm,pass,7.91,results/test-20261104T115157Z/owner-receipts.json,VPOINTERed14cd72c3/anonymous-kernel-access-unexecuted
 20261104T115157Z,corrected-experimental-dispatch-cleanup-owner-kvm,pass,,results/test-20261104T115157Z/owner-receipts.json,PLTdb97cf4c59/earlier-EBUSY-retained
+20261104T120956Z,pooled-source-binder-named-array-owner-kvm,pass,36.37,results/test-20261104T120956Z/owner-receipts.json,VPOINTERd66a7419d0/anonymous-access-unexecuted
+20261104T120956Z,union-whole-pointer-cell-owner-kvm-refusals,pass,,results/test-20261104T120956Z/owner-receipts.json,ADMIT19bd3d41f0/load-refusal-only
+20261104T120956Z,finite-real-aot-overlap-owner-kvm,pass,19.210777110420167,results/test-20261104T120956Z/owner-receipts.json,LIVE92273ecb1d/expected-publication-EBUSY
+20261104T120956Z,finite-real-aot-reacquire-owner-kvm,pass,21.11844101175666,results/test-20261104T120956Z/owner-receipts.json,LIVE6ff5b449f9/fresh-owner-after-cleanup

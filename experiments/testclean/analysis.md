@@ -2757,3 +2757,51 @@ Conclusion: the available per-CPU/named-array/experimental dispatch regressions
 pass, with the anonymous-execution gap and earlier unload failure explicit.
 The function table retains those limits. No duplicate job, peer scratch or
 new production implementation is introduced.
+
+## Pooled source identity, union metadata and real-AOT owner lifecycle, November 4
+
+Question: do the current published repairs retain their real KVM checks, and
+can the same finite real-AOT entries be reacquired after a competing owner is
+rejected and cleaned up?
+
+Setup: TEST adopts completed owner controls without a new guest, source replay
+or benchmark. VPOINTERd66a7419d0 uses its frozen matching SDK/image and the
+existing named-alias fixture. ADMIT19bd3d41f0 has fresh production load/refusal
+checks with fixed Native48/49 inputs. LIVE92273ecb1d and6ff5b449f9 reuse the
+durable compact finite AOT5 Linux-source payload, original BusyBox/virtio
+workloads and continuing observer in 2 GiB guests. Disposable diagnostics
+extend the existing live function check; no loader/kernel implementation or
+configuration change is introduced.
+
+| Check | Actual result | Evidence |
+|---|---|---|
+| Pooled binder regression | Pass;36.37s; ordinary verified named-array execution agrees with native through map adapter | Pooled-storage owner named-alias raw directory |
+| Union pointer-cell metadata | Actual Native48 verifier refusals retained; Native49 loader EINVAL earns no safety credit | Owner negative-results.csv and production load receipts |
+| Overlapping owners | Pass;19.2108s; contender reaches publication and gets expected EBUSY; observed active entry/workload and first-owner restore remain correct | Owner finite-aot5-owner-conflict/ |
+| Reacquisition | Pass;21.1184s; fresh owner publishes/runs/restores after earlier conflict cleanup and detach | results/test-20261104T120956Z/owner-receipts.json and owner finite-aot5-reacquire/ |
+
+Limits: pooled anonymous identities are bound on the host with Native DWARF
+allocation evidence. The KVM regression still executes named arrays using
+independent map storage; anonymous in-place Linux access remains unexecuted.
+The union rule supplies value-independent whole-cell coverage and preserves
+actual store/type/lifetime checks; no new union-body execution is claimed.
+LIVE's observer snapshots establish preservation of its observed hex entry,
+not independent snapshots of every target. Its separate owner transactions
+reuse the same finite entries and supply no complete M4 definition count,
+full-image acceptance or full peak-memory result. Expected publication EBUSY
+is a passing negative control, not a compiler refusal or regression.
+
+The IMAGE completed-IR archive is now published by b02369eab8. Its raw
+completed-source-ir-retirement-20261104T110756Z.json is statecomplete; the
+durable archive is present and its job finished successfully. Before any full
+rung4 stage1 retry, await any retirement still running and restore all such
+archives using their exact receipt commands, then reuse exact Source0 without
+replay. No restore or duplicate Source/A was run for the active continuation.
+The function table retains the exact command and canonical-target equivalence.
+
+Conclusion: the available controls pass with their execution scope explicit.
+The finite real-AOT lifecycle preserves the observed active owner and allows
+fresh ownership after rejected-owner cleanup. Anonymous in-place access,
+Native2 scope prerequisites, the new common-table reader route and complete
+A3/A4 acceptance remain open. All original raw output remains with its owners;
+TEST changes no peer code, job or scratch.
