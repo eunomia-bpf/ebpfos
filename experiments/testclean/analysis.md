@@ -3053,3 +3053,71 @@ heavy job or remove peer inputs.
 
 Conclusion: corrected rung3 is infrastructure-paused by the existing guard.
 Record13:54:01 as the pause and12:47:31 as resumption; keep full A/B pending.
+
+## Supplied-plan compaction and an expanded-input namespace failure, November 4
+
+Question: does the current supplied-plan path retain real AOT replacement and
+restoration, and what stops the larger original-input transaction?
+
+Setup: TEST runs the existing make kvm-test/function_check entry test with
+LIVEa882c117de's current shared path, retained finite original and already-
+packed plans, the durable mapped-reader loader and matching AOT5 image. Each
+guest uses2GiB. No full stage, kernel link, Source replay or failing-cohort
+rerun is launched. Reuse the owner's completed larger-input KVM failure.
+
+| Check | Actual result | Evidence |
+|---|---|---|
+| Current supplied original plan | Pass;19.211468s; publication, workloads/continuing observer and restoration | results/test-20261104T140427Z/original/ |
+| Current supplied packed plan | Pass;14.408092s; same real finite entry check | Same raw root packed/ |
+| Existing Native49 tier outcomes | Owner pass;26.666022s; refusal and workload-failure rollback preserved | retained-plan-transport/tiers-status.json |
+| Expanded original-input plan | Owner fail;119.735417s; object-66.o bpf_entry_text_location stops before publication | retained-plan-transport/prefix-summary.json |
+| Aligned-writer negatives | Actual Native48 register/stack refusals retained; no changed class body executes | ADMITad7876b958 negative-results.csv |
+
+The expanded load reports ambiguous ebpfos_native_entry_functions addresses
+0xffffffff81bcc090 and0xffffffffa0203030, then Invalid argument(-22). Core AOT
+and the observer module both define legitimate per-image entry metadata. This
+is one observed load failure followed by unattempted inputs, not independent
+failures for every later object. No publication, workload replacement or
+restoration occurs in that failed attempt. Its zero transaction fields are
+not whole-image live-replaceability measurements.
+
+Causal limits: history locates the userspace ambiguity guard at SECTION
+kernel0cec69632d, with subsequent indexed lookup in af64aef842. The observer
+metadata globals predate it in parent8e9139f869b. This identifies the guard's
+introduction, not a paired demonstration that compactiona882c117de broke the
+expanded input. The failure is exposed by a larger retained cohort. No new
+production breaking commit is established. LIVE owns the existing source/
+weak-symbol relocation path; no symbol renaming, fixture removal, first-match
+choice, target skip or speculative safety relaxation is applied by TEST.
+
+The original prefix scratch was retired. TEST materializes its exact recorded
+plan rows and original object/frame links at
+/workspaces/TEST-inputs/build/live-prefix-repro, with source/operation sidecars
+filtered by the recorded object identities and unchanged authority sidecar
+when present. Existing original producer entries, observer and loader stay
+linked to their retained inputs. The concrete rerun env/argv is
+results/test-20261104T140427Z/expanded-failure-rerun.json. This is preparation
+of the diagnostic input, not a claim of another execution or a new pipeline.
+The existing failing function test is run through make kvm-test with that
+input after the owning repair is ready. Complete Source products are not
+recreated by this diagnostic.
+
+ADMIT's aligned-writer change supplies an original writable-object requirement,
+not allocation/ownership permission. Its class bodies remain refused; no
+execution or publication follows. Existing upstream negatives retain actual
+Native48 verifier errors. Do not promote those to a Native49 result, a defect
+catch or a new verified function. CODEGEN's new report starts paired-image
+packaging and has no new functional acceptance receipt to adopt.
+
+Limits: current finite passes do not clear the expanded failure or complete
+runtime/full-image acceptance. Snapshot payload/RSS observations are not a
+full peak-memory or workload-speed result. Corrected A3/A4 remain pending,
+rung3 stays infrastructure-paused and full runtime/live work remains held.
+Central TEST log/.rc0 records both actual finite invocations; the separate
+expanded-owner-failure intake has .rc1 and explicitly says no new guest.
+Completed TEST node scratch is removed; no peer job or input is changed.
+
+Conclusion: supplied original and packed transport preserve the existing
+finite AOT function check. The larger input exposes a pre-publication namespace
+ambiguity; keep it failed and route its exact reproducer through the commit
+record without assigning an unsupported new regression or weakening lookup.

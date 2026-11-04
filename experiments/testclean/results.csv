@@ -309,3 +309,8 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T132832Z,array-storage-named-map-owner-kvm,pass,51.81,results/test-20261104T132832Z/receipt-summary.json,VPOINTER7a96dd1437/anonymous-access-unexecuted
 20261104T133855Z,protected-call-extracted-body-owner-kvm,pass,,results/test-20261104T133855Z/owner-receipts.json,KOPSaf979c7ee0/pinned1891ea03/no-fault-delivery
 20261104T135845Z,rung3-disk-pause-direct-guard-log,infrastructure,,results/test-20261104T135845Z/infrastructure-observation.json,coordinator13:54-pause/12:47-resumption/no-execution-verdict
+20261104T140427Z,supplied-original-current-real-aot-kvm,pass,19.211468261666596,results/test-20261104T140427Z/receipt-summary.json,LIVEa882c117de/finite-only
+20261104T140427Z,supplied-packed-current-real-aot-kvm,pass,14.408092189580202,results/test-20261104T140427Z/receipt-summary.json,LIVEa882c117de/finite-only
+20261104T140427Z,supplied-plan-tier-owner-kvm,pass,26.66602172423154,results/test-20261104T140427Z/receipt-summary.json,LIVEa882c117de/expected-refusal-rollback
+20261104T140427Z,expanded-supplied-plan-owner-kvm,fail,119.73541689943522,results/test-20261104T140427Z/expanded-owner-failure-intake.json,LIVE/libbpf-core-module-ambiguity/pre-publication
+20261104T140427Z,aligned-writer-native48-negative-owner-loads,pass,,results/test-20261104T140427Z/receipt-summary.json,ADMITad7876b958/refusals-only/no-changed-body-execution
