@@ -2045,3 +2045,69 @@ It is not a BPF load, JIT export, whole-image A/B result or measurement. No
 protected producer, design file, foreign draft or NORULE-deleted check was
 changed. Raw data may retire after this extract is pushed; the existing tests
 and committed guest recipe reproduce this focused execution.
+
+### BACKLOG-020 — one debug declaration writer (2026-11-04)
+
+The approved duplication still existed at HEAD. Ordinary trusted-entry
+construction and the component packager independently scanned annotations,
+appended `component.entry/` and rebuilt a complete DISubprogram. Move that
+work into `declareDebugTags` beside `rebaseDebugSubprogram` in the existing
+`debug_linkage.h` owner. Both producers call it, batching a function's
+annotation values so its scope is rebuilt once. Existing scope fields,
+retained variables, debug locations, loop scopes and source owners continue
+through the existing rebasing mechanism. Production code is11 lines smaller.
+
+The writer preserves annotation order and ignores declarations already
+present, including target declarations carried into a repeated packaging
+operation. This is metadata deduplication, not a program eligibility test.
+No program refusal, verifier connection, ordinary Linux call-path operation,
+new module or registered test is added. Existing caller error paths remain;
+no NORULE-deleted check is restored. The three source files and the focused
+host-test file were clean before editing; foreign drafts and protected AOT
+producer paths are untouched.
+
+Code and experiment binding data are committed in5fcd5debd7 before the
+post-change host job. The KVM recipe7ccbd87089 is committed before execution.
+Both runs use the maintained toolchain builder; the guest uses the existing
+`python -m tools.kvm_guest` entrypoint. Scratch contains generated data and
+compiled products, with no private experiment script. The guest stages the
+actual captured before/after `native_component.cpp` and `batch_driver.cpp`
+binaries, their observed shared libraries, and upstream LLVM18 tools.
+
+| Focused result | Observation |
+|---|---|
+| Existing host component/inline-scope test before | 1 pass in72.95s |
+| Same existing host test after | 1 pass in64.85s |
+| Actual KVM producer executions | All8 pass: fresh/repeated trusted entries and fresh/repeated packages, before and after |
+| Upstream LLVM body comparisons in that guest | All4 before/after product-pair comparisons pass |
+| Guest setup | `/workspaces/ptview-inputs/bzImage`; maintained launcher defaults;25GiB available before launch; launch.rc0 |
+| New registered host tests | None |
+
+The host case is
+`tools/eval/whole_image/test_component_census.py::test_component_object_keeps_entries_and_private_members`,
+run with `--noconftest` and distinct
+`/var/tmp/tree-backlog020/{before,after}` basetemps. It checks real packaged
+entry/private products, closure, retained source files and cross-unit inline
+locations. Host times include shared-host work and imply no performance gain.
+
+The guest uses one identical baseline `inlined.bc` input for both tool
+versions, produced by that existing test from two actual Clang-compiled source
+units. `backlog020-component.json` supplies one root, its private helper, two
+target values and a repeated binding pair. `backlog020-kvm.json` runs each
+real producer twice, compares all four old/new output pairs with
+`llvm-diff-18`, and retains actual `llvm-dis-18` output. Existing direct-entry
+idempotence is preserved: both repeated direct products have root annotations
+`!17 = !{!18}`, where18 is `component.entry/root`.
+
+The raw repeated-package result makes the duplicate concrete. Before the
+change, root annotations are `!17 = !{!18, !19, !20, !19, !20}`; after the
+change they are `!17 = !{!18, !19, !20}`. Values18/19/20 are the same entry and
+two target strings. Thus repeated writes keep each declaration once while
+all four LLVM body comparisons pass. The observed root scope/file/type/line,
+flags, unit and retained-node fields also remain the same in those products.
+
+This qualifies shared metadata writing and producer execution in a real guest.
+It is not a BPF load, JIT execution, kernel publication, whole-image A/B result
+or measurement. Raw data may retire after this extract is pushed; the existing
+host test, committed binding data and committed KVM recipe reproduce the
+focused check after rebuilding the before/after data artifacts.

@@ -154,3 +154,7 @@ REVIEW-091,actual KVM metadata/compiler execution,PASS 15 calls including retain
 BACKLOG-018,existing placement suite before,PASS 19 existing tests in33.83s,/var/tmp/tree-backlog018/before.log (retire after published extract)
 BACKLOG-018,same placement suite after,PASS 19 existing tests in65.32s; no new registration,/var/tmp/tree-backlog018/after.log (retire after published extract)
 BACKLOG-018,actual KVM native placement execution,PASS 16 static linked products from before/after tests; launch.rc0; 20GiB available; no BPF load or whole-image claim,/var/tmp/tree-backlog018/kvm; memory.txt; kvm.log (retire after published extract)
+BACKLOG-020,existing component and inline-scope host case before,PASS 1 existing case in72.95s,/var/tmp/tree-backlog020/before.log (retire after published extract)
+BACKLOG-020,same host case after,PASS 1 existing case in64.85s; no test registration added,/var/tmp/tree-backlog020/after.log (retire after published extract)
+BACKLOG-020,actual KVM producer and body comparison,PASS 8 real producer calls and4 upstream LLVM body comparisons; launch.rc0; 25GiB available; compiler/metadata execution only,/var/tmp/tree-backlog020/kvm; memory.txt; kvm.log (retire after published extract)
+BACKLOG-020,actual repeated metadata inspection,PASS direct-entry annotation remains1; repeated-package references5 to3 while keeping entry and both targets; scope fields and retained nodes preserved,/var/tmp/tree-backlog020/kvm/guest/{before-direct;after-direct;before-package;after-package}.ll.gz (retire after published extract)
