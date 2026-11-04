@@ -430,3 +430,8 @@ kernel/ebpfos/buffer_stos.c,stos_requirements,if (!capability || !effect || !sha
 kernel/ebpfos/buffer_stos.c,stos_emit,if (!offset || (emit && !image) || !stos_valid(payload)),e681a7ebe5ff04b7a25debdd772c520495f73f5e
 kernel/ebpfos/code_quiescence.c,ebpfos_code_stopped_ranges,if (!ranges || !count),483dee0b41b05e439d2a535eaab31e5ceb74b9bb
 kernel/ebpfos/code_quiescence.c,ebpfos_code_stopped_ranges,if (ranges[i].begin >= ranges[i].end),483dee0b41b05e439d2a535eaab31e5ceb74b9bb
+kernel/ebpfos/fault_loads.c,FAULT_MOV_ROWS,if (!insns || !service),a9296d192d0f840d0fe2311978213d474bf627d9
+kernel/ebpfos/fault_loads.c,FAULT_MOV_ROWS,if (!entry || index || !fault_mov##width##_valid(payload)),a9296d192d0f840d0fe2311978213d474bf627d9
+kernel/ebpfos/fault_loads.c,FAULT_MOV_ROWS,if (!capability || !effect || !sha || !fault_mov##width##_valid(payload)),a9296d192d0f840d0fe2311978213d474bf627d9
+kernel/ebpfos/fault_loads.c,FAULT_MOV_ROWS,if (!offset || (emit && !image) || !fault_mov##width##_valid(payload)),a9296d192d0f840d0fe2311978213d474bf627d9
+kernel/ebpfos/fault_loads.c,fault_mov_register,if (fault_mov##width##_ids.cnt != 1 || fault_mov##width##_services.cnt != 1),a9296d192d0f840d0fe2311978213d474bf627d9
