@@ -1065,3 +1065,6 @@ tools/componentizer/migrate/append_layout.cpp,layout preparation,object passed t
 tools/componentizer/migrate/append_layout.cpp,layout preparation,owned local/container requires allocation relayout,6c9f863ee30f4da3bf3ed65d52c7651c4a2b19ed,
 tools/componentizer/migrate/value_relayout.cpp,layout preparation,unclosed object call requires another relayout policy,6c9f863ee30f4da3bf3ed65d52c7651c4a2b19ed,
 tools/componentizer/migrate/value_relayout.cpp,layout preparation,object passed to unchanged formal,6c9f863ee30f4da3bf3ed65d52c7651c4a2b19ed,
+runtime/link/entry_bpf.c,entry loading,expected entry/table count publication refusal,57ac77aa4a9f2977f540c888c11c1dc779a39e41,
+runtime/link/component_version.c,entry loading,unlisted or non-entry program pre-load refusal,57ac77aa4a9f2977f540c888c11c1dc779a39e41,
+runtime/tests/test_component_version.py,entry loading,test expected an extra-program E2BIG refusal,57ac77aa4a9f2977f540c888c11c1dc779a39e41,
