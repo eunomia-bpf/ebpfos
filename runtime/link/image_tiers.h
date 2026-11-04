@@ -1,8 +1,13 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /* Transaction receipts. No code here runs on a kernel call path. */
-struct function_member { char *name, *reason, *scope; struct entry *entry; };
+#include <sys/mman.h>
+#include <sys/stat.h>
+
+struct function_member { char *name, *reason; const char *scope; size_t scope_size; struct entry *entry; };
 static struct function_member *function_members;
 static size_t nfunction_members;
+static char *function_member_data;
+static size_t function_member_size;
 
 static char *absolute_result_path(const char *path)
 {
@@ -29,14 +34,15 @@ static int compare_members(const void *left, const void *right)
  return strcmp(a->name, b->name);
 }
 
-static int append_member(const char *name, struct entry *entry, const char *reason, const char *scope)
+static int append_member(const char *name, struct entry *entry, const char *reason, const char *scope, size_t scope_size)
 {
  struct function_member *grown = reallocarray(function_members, nfunction_members + 1, sizeof(*grown));
  if (!grown) return -ENOMEM;
  function_members = grown;
  struct function_member *member = &function_members[nfunction_members++];
- *member = (struct function_member){strdup(name), strdup(reason), strdup(scope ?: "null"), entry};
- return member->name && member->reason && member->scope ? 0 : -ENOMEM;
+ *member = (struct function_member){.name=strdup(name), .reason=strdup(reason),
+  .scope=scope, .scope_size=scope_size, .entry=entry};
+ return member->name && member->reason ? 0 : -ENOMEM;
 }
 
 static int read_function_members(void)
@@ -45,15 +51,40 @@ static int read_function_members(void)
  if (!file) {
   if (errno != ENOENT) return -errno;
   for (size_t i = 0; i < count; ++i) {
-   int rc = append_member(entries[i].target, &entries[i], "", NULL);
+   int rc = append_member(entries[i].target, &entries[i], "", NULL, 0);
    if (rc) return rc;
   }
  } else {
-  char *line = NULL;size_t capacity = 0;int rc = 0;
-  while (getline(&line, &capacity, file) >= 0) {
-   line[strcspn(line, "\r\n")] = 0;
+  struct stat info;
+  if (fstat(fileno(file), &info)) {int rc = -errno;fclose(file);return rc;}
+  function_member_size = info.st_size;
+  if (function_member_size) {
+   /* The staged metadata is immutable. Reference its file pages instead of
+    * retaining another heap copy of every source-scope JSON record. */
+   function_member_data = mmap(NULL, function_member_size, PROT_READ, MAP_PRIVATE, fileno(file), 0);
+   if (function_member_data == MAP_FAILED) {
+    int rc = -errno;function_member_data = NULL;fclose(file);return rc;
+   }
+  }
+  char *line = NULL;int rc = 0;size_t offset = 0;
+  while (offset < function_member_size) {
+   const char *begin = function_member_data + offset, *end = function_member_data + function_member_size;
+   const char *next = memchr(begin, '\n', end-begin);
+   if (!next) next = end;
+   const char *row_end = memchr(begin, '\r', next-begin);
+   if (!row_end) row_end = next;
+   const char *scope = begin;
+   for (unsigned i = 0; i < 4; ++i) {
+    scope = memchr(scope, '\t', row_end-scope);
+    if (!scope) break;
+    ++scope;
+   }
+   /* Only the short binding prefix needs the mutable field parser. The
+    * potentially large JSON suffix stays in the staged file mapping. */
+   free(line);line = strndup(begin, (scope ?: row_end)-begin);
+   if (!line) {rc = -ENOMEM;break;}
    char *cursor = line, *name = strsep(&cursor, "\t"), *object = strsep(&cursor, "\t"),
-        *program = strsep(&cursor, "\t"), *reason = strsep(&cursor, "\t"), *scope = cursor;
+        *program = strsep(&cursor, "\t"), *reason = strsep(&cursor, "\t");
    if (!name || !*name || !object || !program || !reason) {rc = -EINVAL;break;}
    struct entry *entry = NULL;
    if (strcmp(object, "-")) {
@@ -61,10 +92,10 @@ static int read_function_members(void)
      if (!strcmp(entries[i].object->path, object) && !strcmp(entries[i].program, program)) {entry = &entries[i];break;}
     if (!entry) {rc = -ENOENT;break;}
    }
-   rc = append_member(name, entry, reason, scope);
+   rc = append_member(name, entry, reason, scope, scope ? row_end-scope : 0);
    if (rc) break;
+   offset = next-function_member_data + (next < end);
   }
-  if (ferror(file)) rc = -EIO;
   free(line);fclose(file);
   if (rc) return rc;
  }
@@ -157,7 +188,10 @@ static int write_tier_result(const char *path, int rc, bool published, bool rest
     if (*function_members[j].reason) {
      fputs(",\"reason\":", file);json_string(file, function_members[j].reason);
     }
-    fputs(",\"scope_record\":", file);fputs(function_members[j].scope, file);fputc('}', file);
+    fputs(",\"scope_record\":", file);
+    if (function_members[j].scope) fwrite(function_members[j].scope, 1, function_members[j].scope_size, file);
+    else fputs("null", file);
+    fputc('}', file);
    }
    else {fputs("{\"tier\":\"native\",\"reason\":", file);json_string(file, function_members[j].reason);fputc('}', file);}
   }
@@ -173,6 +207,7 @@ static int write_tier_result(const char *path, int rc, bool published, bool rest
 
 static void free_function_members(void)
 {
- for (size_t i = 0; i < nfunction_members; ++i) {free(function_members[i].name);free(function_members[i].reason);free(function_members[i].scope);}
+ for (size_t i = 0; i < nfunction_members; ++i) {free(function_members[i].name);free(function_members[i].reason);}
  free(function_members);
+ if (function_member_data) munmap(function_member_data, function_member_size);
 }

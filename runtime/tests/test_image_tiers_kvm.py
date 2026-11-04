@@ -44,6 +44,10 @@ char LICENSE[] __attribute__((section("license"))) = "GPL";
                   tier='auto', members=['entry_target_'+name]) for name in ('a', 'b')] +
             [dict(object=str(obj), program='load_init', target='entry_version_a1', tier='auto',
                   source_sections=['.init.text'], members=['retired_init'])])
+    scopes = {entry['members'][0]: dict(source_note='scope \u03bb\n"', nested=[1, None, {'copy': entry['program']}])
+              for entry in entries}
+    for entry in entries:
+        entry['scope_records'] = {entry['members'][0]: scopes[entry['members'][0]]}
     prepare(entries, bundle, pack_objects=outcome != 'failed-publication')
     if outcome != 'failed-publication':
         packed = bundle/'object-0.o.gz'
@@ -81,6 +85,8 @@ char LICENSE[] __attribute__((section("license"))) = "GPL";
         fields[2] = 'entry_bad_version'
         rows[1] = '\t'.join(fields)
         (bundle/'image.tsv').write_text('\n'.join(rows)+'\n')
+    metadata = bundle/'functions.tsv'
+    metadata.write_bytes(metadata.read_bytes().rstrip(b'\n').replace(b'\n', b'\r\n'))
     files = {'image-link': Path(os.environ['EBPFOS_TIER_LOADER']), 'fixture.ko': inputs/'fixture.ko'}
     files.update({'image/'+p.name: p for p in bundle.iterdir()})
     if outcome == 'failed-publication':
@@ -121,6 +127,9 @@ set -e
     assert read('launch.rc').strip() == '0', read('owner.stderr')
     result = json.loads(read('tiers.json'))
     assert result['restoration_error'] == 0
+    for function in result['functions']:
+        if function['function'] in scopes:
+            assert function['copies'][0]['scope_record'] == scopes[function['function']]
     if outcome == 'failed-publication':
         binding = json.loads(read('binding.json'))
         assert binding['returncode'] == -2, read('binding.stderr')

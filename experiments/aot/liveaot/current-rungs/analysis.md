@@ -1326,3 +1326,52 @@ The prior AOT5 finite runs remain evidence for their actual deployed reader;
 the draft stays uncommitted pending a coherent new AOT product. No compatibility
 shim, fabricated table, new build or guest was introduced. Full M4 and true
 full-transaction peak memory remain unknown.
+
+
+### Mapped source-scope records (2026-11-04)
+
+The retained full-image timelines still establish input-reading/file-backed
+residency as the largest sampled phase (4,883,968 KiB QEMU RSS); their sampling
+gaps and missing terminal byte peaks prevent a true full-transaction peak.
+The earlier runtime-ELF compaction remains in place. This step removes another
+copy during metadata intake: the existing transaction receipt reader maps the
+staged immutable `functions.tsv` read-only, scans row boundaries, and copies
+only the short binding prefix for its existing parser. JSON suffixes reference
+the same ramfs file pages until receipt writing finishes. There is no new
+loader mode, helper, eligibility filter or ordinary-call-path behavior.
+
+The unchanged 33-object real Native2/AOT5 cohort has 47 metadata rows and a
+524,019-byte sidecar. The reader eliminates 521,566 bytes of persistent scope
+string payload (plus terminators), while each member gains one size field;
+it also avoids a maximum 272,643-byte row copy. A baseline rebuilt against the
+same current libbpf and the final candidate both load 8 verified/25 trusted
+programs and publish/restore 31 entries in one transaction, with zero pipeline,
+publication or restoration errors. Every source-scope record agrees. At the
+actual during-workload sample, anonymous RSS is 5,616 versus 5,100 KiB; file
+RSS is 1,656 versus 2,168 KiB, and total RSS is 7,272 versus 7,268 KiB. The new
+read-only mapping references pages already held by guest ramfs. These are
+single-pair snapshots, not peak or whole-image savings. Elapsed times are
+13.070523 versus 49.342477 seconds on the shared host, not a speedup claim.
+An intermediate mmap-plus-getline candidate increased anonymous RSS and was
+replaced by the mapped-row parser; its raw results remain, not as acceptance.
+
+The existing three real Native49 KVM outcomes pass in 41.101978 seconds,
+including actual publication refusal and rollback after workload failure.
+They now also preserve nested/escaped Unicode scope records across CRLF rows
+and EOF without a final newline. Nine temporary host differential cases
+(including absent/empty metadata, empty scope, legacy four-field rows and
+malformed/unknown bindings) match the old reader byte-for-byte. Independent
+read-only review passes; production net growth is 35 lines and the existing
+KVM test grows by 9, with no new test cases. Raw commands, receipts, maps,
+status snapshots and comparison are in
+`results/live-scope/current-rungs/mapped-scope-records/`.
+
+All jobs are terminal and own scratch was removed: 9846784 allocated
+regular-file bytes reclaimed from `/var/tmp`, zero PVC file bytes reclaimed.
+The tested loader replaces the existing durable finite loader; the current
+finite input sets are unchanged. Corrected rung3 remains coordinator-paused
+and rung4 A remains pending, so no complete transaction or guest above 8 GiB
+was started. These 31 physical entries do not establish the M4 C-definition
+count: paired original all-copy evidence and the coherent full transaction
+remain required. The common-only kernel entry-reader draft remains uncommitted
+pending coherent new-AOT qualification.
