@@ -82,6 +82,11 @@ int main(void)
  assert(recovery==3 && data==3);
  p.len=4;
  assert(bpf_jit_get_call_exception(&p,code+3,0,0)==-ENOENT);
+ code[0]=code[3];
+ code[1]=(struct bpf_insn){.code=BPF_JMP|BPF_JCOND,.dst_reg=1,.off=1,.imm=3};
+ p.len=5;
+ assert(!bpf_jit_get_call_exception(&p,code,&recovery,&data));
+ assert(recovery==3 && data==3);
  return 0;
 }
 '''
