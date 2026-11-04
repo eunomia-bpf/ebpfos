@@ -1958,3 +1958,60 @@ experiment. Own completed scratch is cleaned; raw outputs remain retained.
 
 Conclusion: the parameterized probe preserves the existing default real
 per-scope function check. No new failure requires a lane handoff.
+
+## Current paired workload and production preparation qualification, November 4
+
+Question: do current paired workload, callback-input and retained-IR pool
+changes preserve actual compile/load/run and differential KVM behavior?
+
+Setup: TEST runs the existing checks through make kvm-test and its shared
+Makefile lock. CODEGEN11bac35204 now supports named AOT arms and rotating
+workloads. The existing performance function check honors its recipe's
+cycles and arm names while retaining the one-cycle default. Its qualification
+uses the retained Native49/AOT51 images, block-backed workload inputs and
+virtio console. Both named AOT labels intentionally use the same AOT51 image.
+Current callback integration uses the retained cd2c6ce33 kernel; shared pool
+preparation uses the qualified shared census executable and declared global-
+type backend on Native49. Fresh preflights satisfy the operator memory rule.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Focused paired-runner host controls | Pass;5.2691s | central20261104T062133Z.log and raw host-status.json |
+| Named AOT arms and rotated workload KVM | Pass;64.3437s outer,63.58s pytest | results/test-20261104T062210Z/receipt-summary.json |
+| Canonical single-AOT baseline KVM | Pass;23.5864s outer,23.13s pytest | results/test-20261104T062718Z/receipt-summary.json |
+| Current production compile/load/run after VABI657161a60d | Pass;57.3353s outer,56.02s pytest | results/test-20261104T062314Z/receipt-summary.json |
+| Retained-IR pool preparation after LIVE180ec63583 | Pass;53.8348s outer,52.89s pytest | results/test-20261104T062558Z/receipt-summary.json |
+
+The paired run compares stdout, stderr and console bytes with native. Exact
+CRLF console output shows first/second order in the initial cycle and
+second/first order in the next for every arm. Timing rows are retained without
+a threshold. The canonical single-AOT route remains supported. The first
+TEST KVM selection at062133Z skipped because TEST supplied the recipe instead
+of pytest's directory argument mapping; it receives no KVM credit. The
+corrected062210Z run uses the proper mapping and really boots its guests.
+
+Production protocol extraction/codegen, normal verified loading and execution
+pass: untagged refuses, native and tagged return7, and function/caller/runtime
+scope mappings hold. This fixture does not exercise mandatory callbacks.
+The owner's separate actual callback controls on the common E9 kernel are
+load-only: a real symbol at the mandatory interface and optional NULL verify,
+while mandatory NULL and data-pointer casts refuse. Their raw log is recorded
+in owner-callback-receipts.json; no callback execution is inferred.
+
+Pool preparation exercises interruption after real pool emission, checks that
+the last complete objects survive, and retries from retained LLVM without
+compiled.o backups. Actual export and native/JIT scalar results then agree.
+
+Limits: these are finite integration and harness qualifications. Identical
+named AOT arms do not establish a compiler delta; shared-host timing does not
+establish an improvement. No complete regenerated rung A/B, full runtime
+publication, full-image replacement or current-main kernel result is inferred.
+The same corrected rung3/rung4, runtime and full shared-RAM replacement owners
+remain active without terminal receipts at the saved observation. Their
+existing failures and retained passes remain separate in the function table.
+
+Conclusion: the changed shared paths pass their real KVM controls. The existing
+baseline check now exercises configured repeated/named arms without adding a
+host test item or a second runner. No new product failure needs a lane handoff.
+All completed TEST scratch is retired; deciding inputs and raw output remain
+under the run directories. TESTCUT retains ownership of unit cleanup.

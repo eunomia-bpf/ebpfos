@@ -98,9 +98,11 @@ def test_full_configuration_aot_boot(tmp_path, guest_arguments):
 @pytest.mark.guest
 def test_native_aot_performance_baseline(tmp_path, guest_arguments):
     config, output = function_inputs(guest_arguments)
-    _, timings = boot.run({**config['performance'], 'cycles': 1},
-                         output/'performance', tmp_path/'boots')
-    assert {row['arm'] for row in timings} == {'native', 'aot'}
+    recipe = dict(config['performance'])
+    recipe.setdefault('cycles', 1)
+    _, timings = boot.run(recipe, output/'performance', tmp_path/'boots')
+    assert {row['arm'] for row in timings} == {'native', *recipe.get('aot_images', {'aot': None})}
+    assert {row['cycle'] for row in timings} == set(range(recipe['cycles']))
     assert all(row['nanoseconds'] != '' for row in timings)
 
 

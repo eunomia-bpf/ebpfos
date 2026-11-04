@@ -250,3 +250,9 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T053926Z,native2-shared-ram-untraced-oracle-owner-receipt,pass,17.07,results/test-20261104T053926Z/owner-receipts.json,LIVE28a2016c09
 20261104T060137Z,current-protocol-after-narrow-write-query,pass,33.41569639462978,results/test-20261104T060137Z/receipt-summary.json,ADMIT9fbfdf3f2c
 20261104T060927Z,default-per-scope-after-probe-iterations-kvm,pass,68.65867242589593,results/test-20261104T060927Z/receipt-summary.json,PLTac4bcf3072/current-route
+20261104T062133Z,paired-runner-host-controls,pass,5.269087151624262,results/test-20261104T062133Z/host-status.json,CODEGEN11bac35204
+20261104T062133Z,paired-kvm-selection-setup,not-run,11.154044441878796,results/test-20261104T062133Z/verdict.json,TEST-mapping-corrected-at062210Z
+20261104T062210Z,multi-aot-rotating-console-workloads-kvm,pass,64.34373146668077,results/test-20261104T062210Z/receipt-summary.json,CODEGEN11bac35204
+20261104T062314Z,current-protocol-after-mandatory-callback-requirement,pass,57.33532690163702,results/test-20261104T062314Z/receipt-summary.json,VABI657161a60d
+20261104T062558Z,retained-ir-pool-interrupt-retry-export-execution-kvm,pass,53.83477550186217,results/test-20261104T062558Z/receipt-summary.json,LIVE180ec63583
+20261104T062718Z,canonical-single-aot-baseline-after-paired-runner-change,pass,23.58641578350216,results/test-20261104T062718Z/receipt-summary.json,CODEGEN11bac35204
