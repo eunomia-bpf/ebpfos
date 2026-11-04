@@ -29,6 +29,23 @@ int main(int argc,char **argv)
    if(argc==4) {
     auto original=bindings.find(global,false);if(!original)return 10;
     pooledFound+=descriptions.size()>1;
+    if(descriptions.size()>1) {
+     unsigned unique=0,ambiguous=0;
+     for(auto *description:descriptions) {
+      global.eraseMetadata(LLVMContext::MD_dbg);global.addDebugInfo(description);
+      bool binds=bool(bindings.find(global,false));unique+=binds;ambiguous+=!binds;
+      global.eraseMetadata(LLVMContext::MD_dbg);
+      for(auto *item:descriptions)global.addDebugInfo(item);
+      if(!binds) {
+       auto *partial=new GlobalVariable(*module,global.getValueType(),true,
+           GlobalValue::InternalLinkage,global.getInitializer(),"partial_source_origins");
+       partial->setUnnamedAddr(GlobalValue::UnnamedAddr::Global);partial->addDebugInfo(description);
+       if(bindings.find(global,false)!=original || bindings.find(*partial,false))return 18;
+       partial->eraseFromParent();
+      }
+     }
+     if(!unique || !ambiguous || bindings.find(global,false)!=original)return 19;
+    }
     // Every origin must resolve, including one added to a valid pooled object.
     for(auto &other:module->globals())if(&other!=&global) {
      SmallVector<DIGlobalVariableExpression *,4> info;other.getDebugInfo(info);

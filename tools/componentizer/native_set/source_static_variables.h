@@ -163,11 +163,19 @@ private:
       return !addresses.count(origin.first);
     })))origins=std::move(paths);
     if(origins.empty())return {};
+    // Several literals can share a macro expansion's file and line. Their
+    // complete origin sets distinguish them; identical sets still conflict.
     for(auto &other:global.getParent()->globals())if(&other!=&global)
-      for(bool pathIdentity:{false,true})for(auto &[otherKey,otherUnit]:anonymousOrigins(other,pathIdentity))
-        for(auto &[key,unit]:origins)
-          if(key==otherKey && (unit.empty() || otherUnit.empty() || unit==otherUnit))return {};
-    std::optional<llvm::object::SectionedAddress> address;
+      for(bool pathIdentity:{false,true}) {
+        auto otherOrigins=anonymousOrigins(other,pathIdentity);
+        if(otherOrigins.size()==origins.size() && llvm::all_of(origins,[&](auto &origin) {
+          return llvm::any_of(otherOrigins,[&](auto &otherOrigin) {
+            return origin.first==otherOrigin.first && (origin.second.empty() ||
+                otherOrigin.second.empty() || origin.second==otherOrigin.second);
+          });
+        }))return {};
+      }
+    std::optional<std::set<llvm::object::SectionedAddress>> candidates;
     for(auto &[key,unit]:origins) {
       auto found=addresses.find(key);if(found==addresses.end())return {};
       auto &declaration=found->second;auto instance=declaration.instances.find(unit);
@@ -175,13 +183,16 @@ private:
         if((!unit.empty() && nativeUnits.count(unit)) || declaration.instances.size()!=1)return {};
         instance=declaration.instances.begin();
       }
-      if(instance->second.size()!=1 || declaration.unresolved.count(instance->first))return {};
-      auto current=*instance->second.begin();
-      if(address && (address->Address!=current.Address || address->SectionIndex!=current.SectionIndex))return {};
-      address=current;
+      if(instance->second.empty() || declaration.unresolved.count(instance->first))return {};
+      if(!candidates)candidates=instance->second;
+      else for(auto at=candidates->begin();at!=candidates->end();)
+        if(!instance->second.count(*at))at=candidates->erase(at);else ++at;
+      if(candidates->empty())return {};
     }
+    // Uniqueness follows from every source origin, before inspecting bytes.
+    if(candidates->size()!=1)return {};
     auto bytes=llvm::cast<llvm::ConstantDataSequential>(global.getInitializer())->getRawDataValues().size();
-    auto object=allocations.allocationAt(*address,bytes);
+    auto object=allocations.allocationAt(*candidates->begin(),bytes);
     if(!object || !anonymousRepresentation(global,*object))return {};
     if(storage)*storage=object;
     return object->name;

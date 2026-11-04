@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #ifdef NAMED_ALIAS_EXTRA
 #if NAMED_ALIAS_EXTRA == 1
-const char *literal_only(void){return "anonymous only";}
+const char *literal_only(void){return "anonymous only";} const char *literal_conflict(void){return "different only";}
 #else
 const char *literal_again(void){return "anonymous only";}
 #endif
