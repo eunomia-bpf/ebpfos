@@ -2991,3 +2991,36 @@ Conclusion: the current callback positive and wrong-layout checks pass;
 finite runtime publication and native workload parity also pass. Preserve
 their bounded execution scope and full-product rebuild prerequisite in the
 function table.
+
+## Decoded protected-CALL body transport, November 4
+
+Question: does UNITS extraction retain the decoded projected-ABI target body,
+so compiled execution can call it rather than importing a different native
+ABI? Setup: reuse KOPSaf979c7ee0's completed extracted protected-CALL fixture,
+the separate canonical native oracle and pinned KOperation-enabled1891ea03
+BPF image. TEST reads the real guest serial/execution/verifier outputs and
+extracted IR without duplicating a build or guest. Source and exact commands
+remain with the owner under protected-extraction-kvm/.
+
+| Check | Actual result |
+|---|---|
+| Extracted protected targets | Definitions remain with the caller in the extracted IR |
+| Native/BPF execution | Paired CASE outputs agree; both guest execution markers return0 |
+| Real cp_new_stat extraction | Target body retained; later KOperation registration remains an explicit refusal |
+| Native CALL fault delivery | Untested |
+
+The command's BPF image alias resolves to the same pinned image recorded by
+its summary. This is an older paired image, not current-main kernel acceptance.
+The fixture executes compiled code with the existing verifier/JIT; it grants
+no permission to register compound descriptors or hide later failures. The
+ordinary call policy and unavailable-body behavior remain unchanged.
+
+Limits: this qualifies finite compiler transport, not whole-rung compilation,
+full KVM A, AOT boot, actual native fault delivery or any new admission total.
+Corrected rung3/rung4 controllers remain present without terminal A/B receipts.
+The table preserves those pending verdicts and the existing archive-before-
+retry and resource constraints. No Source replay, signal or scratch change
+was made. Exact receipt references are in results/test-20261104T133855Z/owner-receipts.json.
+
+Conclusion: decoded target-body retention has a real matching-execution
+control; actual fault delivery and complete corrected A/B remain open.
