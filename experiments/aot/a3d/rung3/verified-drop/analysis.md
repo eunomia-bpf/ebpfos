@@ -180,3 +180,15 @@ available memory17GiB. IMAGE corrected rung4 manifest/image remain absent.
 Raw rebuild/continuation-20261104T051821Z.json records this continuation.
 Original rung3 A/B stays accepted; regenerated A/B, the exact1448 recovery
 comparison, MEASURE handoff and rung5 remain pending.
+
+Continuation 05:58:52-06:28:55 UTC lasted 1802.697720 seconds. The same
+controller891552/Source901604 remain active; Source/A/B terminal receipts and
+repaired manifest/image remain absent. No preparation error is present in the
+partial journal. Active extractor scratch (22106112 allocated bytes) is
+preserved. Retiring only unused failed AOT46/AOT47 initramfs/exporter payloads
+reclaimed 4718592 allocated bytes; serial logs, receipts and current inputs
+remain. Workspace free space is 31014539264 bytes; memory available
+20GiB. IMAGE corrected rung4 manifest/image remain absent.
+Raw rebuild/continuation-20261104T055852Z.json and failed-boot-payload-retirement.json retain
+the evidence. Original A/B remains accepted; repaired A/B, exact1448 recovery,
+MEASURE handoff and rung5 remain pending.

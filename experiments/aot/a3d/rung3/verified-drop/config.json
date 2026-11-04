@@ -153,31 +153,39 @@
     "available_workspace_bytes": 51641794560
   },
   "latest_continuation": {
-    "raw": "results/rung3-filesystems/verified-drop/rebuild/continuation-20261104T051821Z.json",
+    "raw": "results/rung3-filesystems/verified-drop/rebuild/continuation-20261104T055852Z.json",
     "controller_pid": 891552,
     "source_pid": 901604,
-    "seconds": 1812.5089257629588,
-    "end": {
-      "utc": "2026-11-04T05:48:33.651035+00:00",
+    "start": {
+      "utc": "2026-11-04T05:58:52.698429+00:00",
       "controller_alive": true,
       "source_alive": true,
-      "journal": "/workspaces/rung3-inputs/build/repaired/compiled/compilation.partial.jsonl",
-      "journal_bytes": 3245657,
+      "journal_bytes": 3497804,
       "receipts": {},
       "manifest": false,
       "image": false,
-      "disk_free": "38916714496",
-      "available_gib": "17"
+      "disk_free": "35897020416",
+      "available_gib": "18"
     },
+    "end": {
+      "utc": "2026-11-04T06:28:55.390683+00:00",
+      "controller_alive": true,
+      "source_alive": true,
+      "journal_bytes": 4409122,
+      "receipts": {},
+      "manifest": false,
+      "image": false,
+      "disk_free": "31014539264",
+      "available_gib": "20"
+    },
+    "seconds": 1802.6977197732776,
+    "reclaimed_bytes_this_turn": 4718592,
+    "cleanup_receipt": "results/rung3-filesystems/verified-drop/rebuild/failed-boot-payload-retirement.json",
     "postcheck": {
-      "utc": "2026-11-04T05:49:19.125338+00:00",
       "first_preparation_error": null,
-      "active_scratch": "/var/tmp/compiler-source-60mc4fv1",
-      "active_scratch_allocated_bytes": 50208768,
-      "Source_status": false,
+      "active_scratch_allocated_bytes": 22106112,
       "IMAGE_manifest": false,
       "IMAGE_image": false
-    },
-    "reclaimed_bytes_this_turn": 0
+    }
   }
 }
