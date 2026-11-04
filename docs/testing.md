@@ -99,6 +99,14 @@ EBPFOS_CALLBACK_OPTIONAL_OWNER checks nullable owners skipped by an independent
 early return. Its volatile BSS selector exercises both paths: zero returns
 zero through the NULL guard; nonzero returns 17 before the guarded access.
 
+With EBPFOS_CALLBACK_OPTIONAL_OWNER, EBPFOS_CALLBACK_INPUT adds guarded
+pointer-bearing callback data-argument contracts; scalar-only buffers keep
+their ABI. It runs 16 Native-entry and 14 compiled-caller load controls. Explicit untrusted inputs,
+scalar addresses, NULL data and incompatible callback prototypes remain
+negative. Current-task callers clear the typed input boundary, then retain
+the exact program/kernel BTF-identity refusal at the callback. They remain
+load-only; only the preceding NULL/early-return fixture executes.
+
 ## Function checks
 
 Current operator priority is compiled-body loading and AOT boot matching, rung 1

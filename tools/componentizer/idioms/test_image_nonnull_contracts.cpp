@@ -194,7 +194,72 @@ static void ownerRequirement(StringRef name,StringRef body,bool expected,
   }
   ++cases;
 }
+
+// A callback's exact data formal must not be reduced to a byte-view input.
+// Each mode goes through the production descriptor and preserves other args.
+static void callbackInputRequirement(unsigned mode,bool expected) {
+  LLVMContext context;SMDiagnostic error;
+  bool formalTarget=mode==3, noAccess=mode==4, unguarded=mode==5;
+  std::string body="define i64 @entry(ptr %data,ptr %target,i1 %skip) {\n";
+  if(!noAccess)body+="%observed=load i64,ptr %data\n";
+  if(mode==6)body+="%v=call i64 @direct(ptr %data)\nret i64 %observed\n}\ndeclare i64 @direct(ptr)\n";
+  else {
+    if(!formalTarget)body+="%fn=load ptr,ptr %target\n";
+    std::string fn=formalTarget ? "%target":"%fn";
+    if(!unguarded)body+="%ok=icmp ne ptr "+fn+",null\nbr i1 %ok,label %call,label %done\ncall:\n";
+    body+="%v=call i64 "+fn+"(ptr %data)\nret i64 "+(noAccess?"0":"%observed")+"\n";
+    if(!unguarded)body+="done: ret i64 "+std::string(noAccess?"0":"%observed")+"\n";
+    body+="}\n";
+  }
+  auto module=parseAssemblyString(body,error,context);
+  if(!module){error.print("callback input",errs());std::exit(40);}
+  module->setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
+  auto *function=module->getFunction("entry");
+  DIBuilder debug(*module);auto *file=debug.createFile("callback-input.c",".");
+  debug.createCompileUnit(dwarf::DW_LANG_C,file,"test",false,"",0);
+  auto *word=debug.createBasicType("word",64,dwarf::DW_ATE_unsigned);
+  auto record=[&](StringRef name,DIType *fieldType,bool mixed=false) {
+    auto *field=debug.createMemberType(file,"value",file,1,64,64,0,DINode::FlagZero,fieldType);
+    SmallVector<Metadata *,2> fields{field};
+    if(mixed)fields.push_back(debug.createMemberType(file,"link",file,1,64,64,64,
+        DINode::FlagZero,debug.createPointerType(nullptr,64)));
+    return debug.createStructType(file,name,file,1,mixed?128:64,64,DINode::FlagZero,nullptr,
+        debug.getOrCreateArray(fields));
+  };
+  auto *data=record("payload",word,mode!=9);auto *dataPointer=debug.createPointerType(data,64);
+  DIType *formal=mode==1 ? static_cast<DIType *>(record("other",word,true)):
+      mode==2 ? nullptr:mode==7 ? static_cast<DIType *>(debug.createQualifiedType(dwarf::DW_TAG_const_type,data)):data;
+  auto *prototype=debug.createSubroutineType(debug.getOrCreateTypeArray({
+      word,debug.createPointerType(formal,64)}));
+  auto *code=debug.createPointerType(prototype,64);
+  DIType *target=formalTarget ? static_cast<DIType *>(code):
+      debug.createPointerType(record("callbacks",code),64);
+  auto *signature=debug.createSubroutineType(debug.getOrCreateTypeArray({word,dataPointer,target,word}));
+  auto *scope=debug.createFunction(file,"entry","entry",file,1,signature,1,
+      DINode::FlagPrototyped,DISubprogram::SPFlagDefinition);
+  function->setSubprogram(scope);
+  SmallVector<Metadata *,1> roles;
+  if(mode==8)roles.push_back(MDTuple::get(context,{
+      MDString::get(context,"btf_decl_tag"),MDString::get(context,"arg:readonly")}));
+  debug.createParameterVariable(scope,"data",1,file,1,dataPointer,true,DINode::FlagZero,
+      debug.getOrCreateArray(roles));
+  debug.createParameterVariable(scope,"target",2,file,1,target,true);
+  debug.finalize();
+  unsigned before=function->getInstructionCount();
+  ebpfos::describeCallbackOwnerArguments(*module);
+  bool trusted=false;
+  for(auto *node:scope->getRetainedNodes())if(auto *variable=dyn_cast<DILocalVariable>(node))
+    if(variable->getArg()==1)for(auto &tag:variable->getAnnotations()->operands())
+      trusted|=cast<MDString>(cast<MDNode>(tag)->getOperand(1))->getString()=="arg:trusted";
+  if(trusted!=expected || before!=function->getInstructionCount() ||
+      function->getArg(0)->hasNonNullAttr() || verifyModule(*module,&errs()) ||
+      ebpfos::describeCallbackOwnerArguments(*module)) {
+    errs()<<"callback input mismatch mode="<<mode<<" trusted="<<trusted<<'\n';std::exit(41);
+  }
+  ++cases;
+}
 int main() {
+  for(unsigned mode=0;mode<10;++mode)callbackInputRequirement(mode,mode==0 || mode==3);
   const char *checkedOwner=R"(
     %fn=load ptr,ptr %owner
     %ok=icmp ne ptr %fn,null

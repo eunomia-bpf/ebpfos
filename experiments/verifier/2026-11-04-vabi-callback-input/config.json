@@ -1,0 +1,699 @@
+{
+  "question": "Can a mandatory source object passed to a guarded typed own-body callback retain its nominal data-argument contract?",
+  "cohort": {
+    "roots": 310,
+    "selection": "/workspaces/vabi-inputs/callback-targets-2026-11-03/selection.json",
+    "original_unsized_callback_arguments": 212,
+    "original_callx_target": 98,
+    "frozen_inputs": "/workspaces/vabi-inputs/callback-targets-2026-11-03/candidate/prepared"
+  },
+  "baseline": {
+    "repair": "39bec2a511084d9abc154c0326f97abb3dc6e94d",
+    "header": "/workspaces/vabi-inputs/callback-input-2026-11-04/tools__componentizer__idioms__image_nonnull_contracts.h.before",
+    "method": "Restore preceding owner predicate and descriptor in one common current-production preprocessing capture. Prior required, nullable and optional owner repairs remain enabled."
+  },
+  "frontends": {
+    "before": "/workspaces/vabi-inputs/callback-input-2026-11-04/final/baseline-codegen",
+    "after": "/workspaces/vabi-inputs/callback-input-2026-11-04/final/candidate-codegen"
+  },
+  "preprocessing": {
+    "before": "/workspaces/vabi-inputs/callback-input-2026-11-04/baseline.ii.gz",
+    "after": "/workspaces/vabi-inputs/callback-input-2026-11-04/candidate-final.ii.gz"
+  },
+  "compiler_libbpf": "/workspaces/vabi-inputs/callback-input-2026-11-04/compiler-libbpf.a",
+  "build_recipe": "/workspaces/vabi-inputs/callback-input-2026-11-04/build-frontends.py",
+  "final_candidate_recipe": "/workspaces/vabi-inputs/callback-input-2026-11-04/refresh-final.py",
+  "sdk": "/workspaces/vabi-inputs/callback-input-2026-11-04/sdk",
+  "sdk_main": "292813c9affdba70aac452654f0e6e5c1ee5892f",
+  "source_qualification": "Common captured production C++ including shared drafts and retained modified LLVM backend; SDK from committed current main. Only callback owner/input predicate and descriptor differs between arms.",
+  "kernel": {
+    "image": "/workspaces/vpointer-inputs/composed-20261104/kernel/native.bzImage",
+    "btf": "/workspaces/vpointer-inputs/composed-20261104/kernel/native.vmlinux",
+    "config": "/workspaces/vpointer-inputs/composed-20261104/kernel/kernel.config",
+    "source": "/workspaces/vpointer-inputs/composed-20261104/kernel-source.json",
+    "pin": "b9f8b0f3790a234ca5f596d941e75be8914ee5aa",
+    "qualification": "Common established E9 custom-BTF kernel; compiler-only replay, no fresh latest-main kernel build or complete composition claim."
+  },
+  "e9_recipe": "/workspaces/vabi-inputs/callback-input-2026-11-04/final/replay-e9.py",
+  "class_recipe": "/workspaces/vabi-inputs/callback-input-2026-11-04/final/replay-class.py",
+  "collector": "/workspaces/vabi-inputs/callback-input-2026-11-04/final/collect-class.py",
+  "primary_target": "Deciding pointer-bearing-record scalar-buffer refusal; generic diagnostic predicate, without a type or function allow-list.",
+  "primary_target_predicate": "pointer type and must point to scalar, or struct with scalar in deciding diagnostic",
+  "summary": {
+    "before": {
+      "tiers": {
+        "trusted": 268,
+        "pipeline_bug": 35,
+        "verified": 7
+      },
+      "classes": {
+        "pointer_provenance": 49,
+        "native_call_contract": 120,
+        "ownership": 7,
+        "btf_metadata": 73,
+        "pipeline_bug": 35,
+        "native_argument_width": 1,
+        "memory_bounds": 3,
+        "btf_prototype": 9,
+        "verified": 7,
+        "register_initialization": 1,
+        "program_context": 1,
+        "no_diagnostic": 1,
+        "field_authority": 2,
+        "loop_bound": 1
+      },
+      "callx_target_refusals": 73,
+      "input_buffer_refusals": 6
+    },
+    "after": {
+      "tiers": {
+        "trusted": 268,
+        "pipeline_bug": 35,
+        "verified": 7
+      },
+      "classes": {
+        "pointer_provenance": 50,
+        "native_call_contract": 120,
+        "ownership": 6,
+        "btf_metadata": 73,
+        "pipeline_bug": 35,
+        "native_argument_width": 1,
+        "memory_bounds": 3,
+        "btf_prototype": 7,
+        "verified": 7,
+        "register_initialization": 1,
+        "field_authority": 4,
+        "program_context": 1,
+        "no_diagnostic": 1,
+        "loop_bound": 1
+      },
+      "callx_target_refusals": 73,
+      "input_buffer_refusals": 4
+    },
+    "roots": 310,
+    "attempts": 620,
+    "newly_verified": [],
+    "lost_verified": [],
+    "cleared_callx": [],
+    "cleared_input_buffer": [
+      {
+        "function": "klist_add_head",
+        "next_class": "field_authority",
+        "next_cause": "pointer store: field authority missing for func#0 type=43576 off=8 size=8",
+        "next_tier": "trusted"
+      },
+      {
+        "function": "klist_add_tail",
+        "next_class": "field_authority",
+        "next_cause": "pointer store: field authority missing for func#0 type=43576 off=8 size=8",
+        "next_tier": "trusted"
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "root": "inode_insert5",
+      "requirements": [
+        {
+          "function": "inode_insert5",
+          "argument": 1,
+          "before": [
+            "arg:nonnull"
+          ],
+          "after": [
+            "arg:trusted"
+          ],
+          "source_requirement": "B"
+        }
+      ]
+    },
+    {
+      "root": "n_tty_poll",
+      "requirements": [
+        {
+          "function": "n_tty_poll",
+          "argument": 2,
+          "before": [
+            "arg:untrusted"
+          ],
+          "after": [
+            "arg:nullable",
+            "arg:trusted"
+          ],
+          "source_requirement": "B"
+        }
+      ]
+    },
+    {
+      "root": "port_fops_poll",
+      "requirements": [
+        {
+          "function": "port_fops_poll",
+          "argument": 1,
+          "before": [
+            "arg:nonnull"
+          ],
+          "after": [
+            "arg:trusted"
+          ],
+          "source_requirement": "B"
+        }
+      ]
+    },
+    {
+      "root": "find_dr",
+      "requirements": [
+        {
+          "function": "find_dr",
+          "argument": 1,
+          "before": [
+            "arg:nonnull"
+          ],
+          "after": [
+            "arg:trusted"
+          ],
+          "source_requirement": "B"
+        }
+      ]
+    },
+    {
+      "root": "do_attribute_container_device_trigger_safe",
+      "requirements": [
+        {
+          "function": "do_attribute_container_device_trigger_safe",
+          "argument": 2,
+          "before": [
+            "arg:nonnull"
+          ],
+          "after": [
+            "arg:trusted"
+          ],
+          "source_requirement": "B"
+        }
+      ]
+    },
+    {
+      "root": "klist_add_tail",
+      "requirements": [
+        {
+          "function": "klist_add_tail",
+          "argument": 1,
+          "before": [
+            "arg:nonnull"
+          ],
+          "after": [
+            "arg:trusted"
+          ],
+          "source_requirement": "B"
+        }
+      ]
+    },
+    {
+      "root": "klist_add_head",
+      "requirements": [
+        {
+          "function": "klist_add_head",
+          "argument": 1,
+          "before": [
+            "arg:nonnull"
+          ],
+          "after": [
+            "arg:trusted"
+          ],
+          "source_requirement": "B"
+        }
+      ]
+    },
+    {
+      "root": "devkmsg_poll",
+      "requirements": [
+        {
+          "function": "devkmsg_poll",
+          "argument": 1,
+          "before": [
+            "arg:nonnull"
+          ],
+          "after": [
+            "arg:trusted"
+          ],
+          "source_requirement": "B"
+        }
+      ]
+    },
+    {
+      "root": "bpf_struct_ops_map_link_poll",
+      "requirements": [
+        {
+          "function": "bpf_struct_ops_map_link_poll",
+          "argument": 1,
+          "before": [
+            "arg:nonnull"
+          ],
+          "after": [
+            "arg:trusted"
+          ],
+          "source_requirement": "B"
+        }
+      ]
+    }
+  ],
+  "emission": {
+    "roots": 310,
+    "identical_objects": 301,
+    "identical_executable_sections": 310
+  },
+  "e9": {
+    "before": {
+      "run_id": "vabi-callback-input-before",
+      "scope": "views_and_write_scopes",
+      "capabilities": "B;E;G;P;R;T;W",
+      "predicted": 20,
+      "predicted_and_passed": 3,
+      "predicted_but_failed": 17,
+      "passed_unpredicted": 0,
+      "actual_sample_verified": 3,
+      "actual_sample_total": 250,
+      "sample_tiers": {
+        "pipeline_bug": 36,
+        "trusted": 211,
+        "verified": 3
+      },
+      "sample_barriers": {
+        "unresolved_symbol": 36,
+        "memory_write_authority": 4,
+        "native_sequence": 71,
+        "native_call_contract": 72,
+        "btf_metadata": 7,
+        "field_authority": 7,
+        "btf_prototype": 7,
+        "pointer_provenance": 31,
+        "program_context": 1,
+        "memory_bounds": 4,
+        "register_initialization": 1,
+        "no_diagnostic": 1,
+        "offset_bounds": 3,
+        "return_abi": 1,
+        "verifier_limit": 1
+      },
+      "target_tiers": {
+        "trusted": 21,
+        "not_in_configuration": 4
+      },
+      "newly_verified_vs_original_trusted_sample": 3,
+      "retained_historical_successes": [
+        "lpit_read_residency_count_address",
+        "test_ti_thread_flag"
+      ],
+      "prediction_misses": [
+        "blk_rq_set_mixed_merge",
+        "static_call_site_cmp",
+        "acpi_ut_get_region_name",
+        "memcmp_pages",
+        "__kfifo_out_linear_r",
+        "acpi_pci_link_check_possible",
+        "btf_record_equal",
+        "virtqueue_reset_packed",
+        "btf_kfunc_kop_set_contains",
+        "srcu_batches_completed",
+        "nr_free_zone_pages",
+        "vp_bus_name",
+        "bpf_prog_array_delete_safe",
+        "virtqueue_dma_dev",
+        "pnp_is_active",
+        "acpi_pci_power_manageable",
+        "rb_insert_color"
+      ],
+      "passed_unpredicted_functions": [],
+      "canonical_load_attempts": 271,
+      "preflight_load_attempts": 0,
+      "unavailable_targets": [
+        "ext4_file_read_iter",
+        "unix_stream_sendmsg",
+        "tcp_sendmsg",
+        "tcp_recvmsg"
+      ]
+    },
+    "after": {
+      "run_id": "vabi-callback-input-after",
+      "scope": "views_and_write_scopes",
+      "capabilities": "B;E;G;P;R;T;W",
+      "predicted": 20,
+      "predicted_and_passed": 3,
+      "predicted_but_failed": 17,
+      "passed_unpredicted": 0,
+      "actual_sample_verified": 3,
+      "actual_sample_total": 250,
+      "sample_tiers": {
+        "pipeline_bug": 36,
+        "trusted": 211,
+        "verified": 3
+      },
+      "sample_barriers": {
+        "unresolved_symbol": 36,
+        "memory_write_authority": 4,
+        "native_sequence": 71,
+        "native_call_contract": 72,
+        "btf_metadata": 7,
+        "field_authority": 7,
+        "btf_prototype": 7,
+        "pointer_provenance": 31,
+        "program_context": 1,
+        "memory_bounds": 4,
+        "register_initialization": 1,
+        "no_diagnostic": 1,
+        "offset_bounds": 3,
+        "return_abi": 1,
+        "verifier_limit": 1
+      },
+      "target_tiers": {
+        "trusted": 21,
+        "not_in_configuration": 4
+      },
+      "newly_verified_vs_original_trusted_sample": 3,
+      "retained_historical_successes": [
+        "lpit_read_residency_count_address",
+        "test_ti_thread_flag"
+      ],
+      "prediction_misses": [
+        "blk_rq_set_mixed_merge",
+        "static_call_site_cmp",
+        "acpi_ut_get_region_name",
+        "memcmp_pages",
+        "__kfifo_out_linear_r",
+        "acpi_pci_link_check_possible",
+        "btf_record_equal",
+        "virtqueue_reset_packed",
+        "btf_kfunc_kop_set_contains",
+        "srcu_batches_completed",
+        "nr_free_zone_pages",
+        "vp_bus_name",
+        "bpf_prog_array_delete_safe",
+        "virtqueue_dma_dev",
+        "pnp_is_active",
+        "acpi_pci_power_manageable",
+        "rb_insert_color"
+      ],
+      "passed_unpredicted_functions": [],
+      "canonical_load_attempts": 271,
+      "preflight_load_attempts": 0,
+      "unavailable_targets": [
+        "ext4_file_read_iter",
+        "unix_stream_sendmsg",
+        "tcp_sendmsg",
+        "tcp_recvmsg"
+      ]
+    }
+  },
+  "e9_target": {
+    "before": 7,
+    "after": 7
+  },
+  "focused": {
+    "host_controls": 59,
+    "host_log": "results/vabi-callback-input-2026-11-04/final/unit.log",
+    "final_control_loads": 30,
+    "native_entry_loads": 16,
+    "existing_compiled_call_loads": 4,
+    "new_compiled_data_call_loads": 10,
+    "log": "results/vabi-callback-input-2026-11-04/final/focused.log",
+    "native_entry_receipts": {
+      "before-0": {
+        "function": "clockevents_tick_resume",
+        "tier": "trusted",
+        "load_error": "0",
+        "verified_error": "-95",
+        "program": "entry-0",
+        "verifier_log_level": "4",
+        "rejection": "verification time 1952 usec\nstack depth 0\nprocessed 6 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n"
+      },
+      "before-1": {
+        "function": "clockevents_tick_resume",
+        "tier": "trusted",
+        "load_error": "0",
+        "verified_error": "-13",
+        "program": "entry-0",
+        "verifier_log_level": "4",
+        "rejection": "func#0 relies on verifier option A; name='clockevents_tick_resume'\ncallx requires a non-NULL trusted BTF function pointer\nverification time 331 usec\nstack depth 0\nprocessed 4 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n"
+      },
+      "before-2": {
+        "function": "clockevents_tick_resume",
+        "tier": "trusted",
+        "load_error": "0",
+        "verified_error": "-13",
+        "program": "entry-0",
+        "verifier_log_level": "4",
+        "rejection": "R1 invalid mem access 'rdonly_mem_or_null'\nverification time 87 usec\nstack depth 0\nprocessed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n"
+      },
+      "before-3": {
+        "function": "clockevents_tick_resume",
+        "tier": "trusted",
+        "load_error": "0",
+        "verified_error": "-95",
+        "program": "entry-0",
+        "verifier_log_level": "4",
+        "rejection": "verification time 915 usec\nstack depth 0\nprocessed 8 insns (limit 32000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0\n"
+      },
+      "before-4": {
+        "function": "clockevents_tick_resume",
+        "tier": "trusted",
+        "load_error": "0",
+        "verified_error": "-13",
+        "program": "entry-0",
+        "verifier_log_level": "4",
+        "rejection": "callx requires a non-NULL trusted BTF function pointer\nverification time 217 usec\nstack depth 0\nprocessed 4 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n"
+      },
+      "before-5": {
+        "function": "clockevents_tick_resume",
+        "tier": "trusted",
+        "load_error": "0",
+        "verified_error": "-95",
+        "program": "entry-0",
+        "verifier_log_level": "4",
+        "rejection": "verification time 615 usec\nstack depth 0\nprocessed 8 insns (limit 32000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0\n"
+      },
+      "before-6": {
+        "function": "clockevents_exchange_device",
+        "tier": "trusted",
+        "load_error": "0",
+        "verified_error": "-13",
+        "program": "entry-0",
+        "verifier_log_level": "4",
+        "rejection": "R1 invalid mem access 'mem_or_null'\nverification time 250 usec\nstack depth 0\nprocessed 1 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n"
+      },
+      "before-7": {
+        "function": "clockevents_exchange_device",
+        "tier": "trusted",
+        "load_error": "0",
+        "verified_error": "-22",
+        "program": "entry-0",
+        "verifier_log_level": "4",
+        "rejection": "func#0 relies on verifier option A; name='clockevents_exchange_device'\nR1 must be referenced or trusted\nverification time 608 usec\nstack depth 0\nprocessed 5 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n"
+      },
+      "after-0": {
+        "function": "clockevents_tick_resume",
+        "tier": "trusted",
+        "load_error": "0",
+        "verified_error": "-95",
+        "program": "entry-0",
+        "verifier_log_level": "4",
+        "rejection": "verification time 674 usec\nstack depth 0\nprocessed 6 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n"
+      },
+      "after-1": {
+        "function": "clockevents_tick_resume",
+        "tier": "trusted",
+        "load_error": "0",
+        "verified_error": "-13",
+        "program": "entry-0",
+        "verifier_log_level": "4",
+        "rejection": "func#0 relies on verifier option A; name='clockevents_tick_resume'\ncallx requires a non-NULL trusted BTF function pointer\nverification time 82 usec\nstack depth 0\nprocessed 4 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n"
+      },
+      "after-2": {
+        "function": "clockevents_tick_resume",
+        "tier": "trusted",
+        "load_error": "0",
+        "verified_error": "-13",
+        "program": "entry-0",
+        "verifier_log_level": "4",
+        "rejection": "R1 invalid mem access 'rdonly_mem_or_null'\nverification time 114 usec\nstack depth 0\nprocessed 2 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n"
+      },
+      "after-3": {
+        "function": "clockevents_tick_resume",
+        "tier": "trusted",
+        "load_error": "0",
+        "verified_error": "-95",
+        "program": "entry-0",
+        "verifier_log_level": "4",
+        "rejection": "verification time 642 usec\nstack depth 0\nprocessed 8 insns (limit 32000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0\n"
+      },
+      "after-4": {
+        "function": "clockevents_tick_resume",
+        "tier": "trusted",
+        "load_error": "0",
+        "verified_error": "-13",
+        "program": "entry-0",
+        "verifier_log_level": "4",
+        "rejection": "callx requires a non-NULL trusted BTF function pointer\nverification time 229 usec\nstack depth 0\nprocessed 4 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n"
+      },
+      "after-5": {
+        "function": "clockevents_tick_resume",
+        "tier": "trusted",
+        "load_error": "0",
+        "verified_error": "-95",
+        "program": "entry-0",
+        "verifier_log_level": "4",
+        "rejection": "verification time 831 usec\nstack depth 0\nprocessed 8 insns (limit 32000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0\n"
+      },
+      "after-6": {
+        "function": "clockevents_exchange_device",
+        "tier": "trusted",
+        "load_error": "0",
+        "verified_error": "-95",
+        "program": "entry-0",
+        "verifier_log_level": "4",
+        "rejection": "verification time 883 usec\nstack depth 0\nprocessed 8 insns (limit 32000000) max_states_per_insn 0 total_states 1 peak_states 1 mark_read 0\n"
+      },
+      "after-7": {
+        "function": "clockevents_exchange_device",
+        "tier": "trusted",
+        "load_error": "0",
+        "verified_error": "-22",
+        "program": "entry-0",
+        "verifier_log_level": "4",
+        "rejection": "func#0 relies on verifier option A; name='clockevents_exchange_device'\nR1 must be referenced or trusted\nverification time 1011 usec\nstack depth 0\nprocessed 5 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n"
+      }
+    },
+    "owner_caller_receipts": {
+      "before": [
+        {
+          "object": "/before-caller-0.o",
+          "loaded": "1",
+          "error": "0",
+          "runs": "0"
+        },
+        {
+          "object": "/before-caller-1.o",
+          "loaded": "0",
+          "error": "-22",
+          "runs": "0"
+        }
+      ],
+      "after": [
+        {
+          "object": "/after-caller-0.o",
+          "loaded": "1",
+          "error": "0",
+          "runs": "0"
+        },
+        {
+          "object": "/after-caller-1.o",
+          "loaded": "0",
+          "error": "-22",
+          "runs": "0"
+        }
+      ]
+    },
+    "data_caller_receipts": {
+      "before": [
+        {
+          "object": "/before-data-0.o",
+          "loaded": "0",
+          "error": "-22",
+          "runs": "0"
+        },
+        {
+          "object": "/before-data-1.o",
+          "loaded": "0",
+          "error": "-22",
+          "runs": "0"
+        },
+        {
+          "object": "/before-data-2.o",
+          "loaded": "0",
+          "error": "-22",
+          "runs": "0"
+        },
+        {
+          "object": "/before-data-3.o",
+          "loaded": "0",
+          "error": "-22",
+          "runs": "0"
+        },
+        {
+          "object": "/before-data-4.o",
+          "loaded": "0",
+          "error": "-13",
+          "runs": "0"
+        }
+      ],
+      "after": [
+        {
+          "object": "/after-data-0.o",
+          "loaded": "0",
+          "error": "-22",
+          "runs": "0"
+        },
+        {
+          "object": "/after-data-1.o",
+          "loaded": "0",
+          "error": "-22",
+          "runs": "0"
+        },
+        {
+          "object": "/after-data-2.o",
+          "loaded": "0",
+          "error": "-22",
+          "runs": "0"
+        },
+        {
+          "object": "/after-data-3.o",
+          "loaded": "0",
+          "error": "-13",
+          "runs": "0"
+        },
+        {
+          "object": "/after-data-4.o",
+          "loaded": "0",
+          "error": "-22",
+          "runs": "0"
+        }
+      ]
+    },
+    "execution": {
+      "additional_load": true,
+      "runs": 256,
+      "results": {
+        "0": 1,
+        "17": 255
+      },
+      "scope": "Only accepted original NULL/early-return fixture executes; all new data-input callers remain load-only. No Native callback executes."
+    },
+    "earlier_attempts": [
+      "focused",
+      "focused-final",
+      "focused-task",
+      "focused-controls"
+    ],
+    "earlier_attempt_limits": "Initial expectation hit a preceding nullable-byte-view barrier; generated task header required fixed-width helper types without userspace posix typedefs; actual task callers expose retained cross-BTF identity instead of admission. Completed receipts stay separate, no additional canonical credit.",
+    "attached": false
+  },
+  "raw": "results/vabi-callback-input-2026-11-04/final",
+  "diagnostic": "/workspaces/vabi-inputs/callback-input-2026-11-04/query.jsonl",
+  "cleanup": {
+    "path": "/var/tmp/vabi-callback-input",
+    "allocated_bytes": 76808192,
+    "phases": [
+      {
+        "phase": "trial",
+        "allocated_bytes": 56008704
+      },
+      {
+        "phase": "final",
+        "allocated_bytes": 20799488
+      }
+    ],
+    "initial_old_scratch_reclaimed": 0,
+    "active_references": [],
+    "removed": true,
+    "other_lanes_preserved": true
+  }
+}

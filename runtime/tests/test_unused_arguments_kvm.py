@@ -425,6 +425,7 @@ def test_callback_owner_arguments(request, tmp_path):
     baseline=os.environ.get('EBPFOS_CALLBACK_BASELINE_CODEGEN')
     supplied=os.environ.get('EBPFOS_UNUSED_ARGUMENT_BTF')
     optional_owner=bool(os.environ.get('EBPFOS_CALLBACK_OPTIONAL_OWNER'))
+    callback_input=bool(os.environ.get('EBPFOS_CALLBACK_INPUT'))
     if not candidate or not baseline or not supplied:
         pytest.skip('set paired production codegens and matching image BTF')
     output=request.config.getoption('--guest-results')/'callback-owner'
@@ -459,6 +460,17 @@ def test_callback_owner_arguments(request, tmp_path):
 #else
 #define ROLE
 #endif
+#if CASE >= 6
+#if CASE == 7
+#define INPUT_ROLE __attribute__((btf_decl_tag("arg:untrusted")))
+#else
+#define INPUT_ROLE
+#endif
+void clockevents_exchange_device(struct clock_event_device *old INPUT_ROLE,
+    struct clock_event_device *next __attribute__((btf_decl_tag("arg:trusted")))) {
+  if (old->next_event && next->tick_resume) next->tick_resume(old);
+}
+#else
 int clockevents_tick_resume(struct clock_event_device *dev ROLE) {
 #if CASE == 3 || CASE == 5
  if(!dev) return 0;
@@ -470,21 +482,23 @@ int clockevents_tick_resume(struct clock_event_device *dev ROLE) {
 #endif
  return 0;
 }
+#endif
 """)
     packager=build('../aot/census_unit.cpp')
     files={'exporter':exporter};launch=''
-    for case in range(6):
+    cases=range(8 if callback_input else 6)
+    for case in cases:
         bc=tmp_path/f'case-{case}.bc';load=tmp_path/f'load-{case}.bc'
         run(['clang-18','-target','bpf','-O2','-g',*includes,f'-DCASE={case}',
              '-emit-llvm','-c',source,'-o',bc])
-        run([packager,'--native-entry','.text.clockevents_tick_resume',bc,
-             'clockevents_tick_resume',load])
+        symbol='clockevents_exchange_device' if case>=6 else 'clockevents_tick_resume'
+        run([packager,'--native-entry','.text.'+symbol,bc,symbol,load])
         for arm,codegen in [('before',baseline),('after',candidate)]:
             obj=tmp_path/f'{arm}-{case}.o';run([codegen,load,'-o',obj])
             frame=tmp_path/f'{arm}-{case}.frames'
             frame.write_text(''.join(f'{n}\t{size}\n'for n,size in frames(obj).items()))
             plan=tmp_path/f'{arm}-{case}.tsv'
-            plan.write_text(f'/{obj.name}\tclockevents_tick_resume\tclockevents_tick_resume\tauto\t/{frame.name}\n')
+            plan.write_text(f'/{obj.name}\t{symbol}\t{symbol}\tauto\t/{frame.name}\n')
             files.update({obj.name:obj,frame.name:frame,plan.name:plan})
             launch+=f'/exporter /{plan.name} /output/{arm}-{case} > /output/{arm}-{case}.stdout 2> /output/{arm}-{case}.stderr\n'
     # Check the actual compiled-call boundary too: NULL remains a valid
@@ -532,6 +546,57 @@ char LICENSE[] SEC("license") = "GPL";
         for arm,codegen in [('before',baseline),('after',candidate)]:
             obj=tmp_path/f'{arm}-caller-{case}.o';run([codegen,bc,'-o',obj])
             files[obj.name]=obj
+
+    if callback_input:
+        (tmp_path/'task-native.h').write_bytes(subprocess.check_output([header,supplied,'wake_up_process']))
+        data_caller=tmp_path/'data-caller.c'
+        data_caller.write_text(r"""
+#include <asm-generic/int-ll64.h>
+#include "task-native.h"
+typedef __u16 __be16;
+typedef __u32 __be32;
+typedef __u32 __wsum;
+#include <bpf/bpf_helpers.h>
+extern int wake_up_process(struct task_struct *) __ksym;
+extern unsigned long long sched_clock(void) __ksym;
+__attribute__((noinline)) unsigned long long invoke_input(
+    struct task_struct *task, int (*callback)(struct task_struct *)) {
+  if (task->pid && callback) callback(task);
+  return 0;
+}
+SEC("syscall") unsigned long long control(void *ctx) {
+#if INPUT_CASE == 2
+  struct task_struct *task=(struct task_struct *)1UL;
+#elif INPUT_CASE == 4
+  struct task_struct *task=0;
+#else
+  struct task_struct *task=(struct task_struct *)bpf_get_current_task_btf();
+#endif
+#if INPUT_CASE == 1
+  return invoke_input(task,wake_up_process);
+#elif INPUT_CASE == 3
+  return invoke_input(task,(int (*)(struct task_struct *))sched_clock);
+#else
+  return invoke_input(task,0);
+#endif
+}
+char LICENSE[] SEC("license")="GPL";
+""")
+        for case in range(5):
+            original=tmp_path/f'data-original-{case}.bc';bc=tmp_path/f'data-{case}.bc'
+            run(['clang-18','-target','bpf','-O2','-g','-Xclang','-disable-llvm-passes',
+                 *includes,f'-DINPUT_CASE={case}','-emit-llvm','-c',data_caller,'-o',original])
+            run(['opt-18','-passes=function(mem2reg,instcombine,simplifycfg)',original,'-o',bc])
+            for arm,codegen in [('before',baseline),('after',candidate)]:
+                obj=tmp_path/f'{arm}-data-{case}.o';run([codegen,bc,'-o',obj])
+                files[obj.name]=obj
+        for arm in ['before','after']:
+            launch+='/call-check '+' '.join(f'/{arm}-data-{case}.o' for case in range(5))
+            launch+=f' > /output/{arm}-data.csv 2> /output/{arm}-data.log\n'
+            for case in range(5):
+                launch+=f'mv /output/control-{case}.verifier /output/{arm}-data-{case}.verifier\n'
+        # These callers remain load-only. The exact callback parameter's
+        # program/kernel BTF namespace check is a separate retained barrier.
     for arm in ['before','after']:
         launch+=f'/call-check /{arm}-caller-0.o /{arm}-caller-1.o > /output/{arm}-callers.csv 2> /output/{arm}-callers.log\n'
         for case in range(2):
@@ -543,7 +608,7 @@ char LICENSE[] SEC("license") = "GPL";
           files,launch,'candidate',memory_mib=2048,timeout_seconds=240,retire_staging=True)
     raw=output/'candidate';rows={}
     for arm in ['before','after']:
-        for case in range(6):
+        for case in cases:
             path=raw/f'{arm}-{case}/loads.csv.gz'
             row=list(csv.DictReader(io.StringIO(gzip.decompress(path.read_bytes()).decode())))
             assert len(row)==1,row
@@ -566,14 +631,25 @@ char LICENSE[] SEC("license") = "GPL";
         assert all(rows[arm,case]['tier']!='verified'and rows[arm,case]['rejection']
                    for arm in ['before','after']),rows
 
+    if callback_input:
+        # The raw fixture's nullable byte view stops before the callback;
+        # the candidate checks the source-required nominal object. It still
+        # cannot publish an unknown target or grant lifetime/effect facts.
+        assert "R1 invalid mem access 'mem_or_null'" in rows['before',6]['rejection'],rows
+        row=rows['after',6]
+        assert row['verified_error']=='-95' and verifier_failure(row['rejection'])[0]=='no terminating verifier diagnostic',rows
+        assert all(rows[arm,7]['tier']!='verified' and 'R1 must be referenced or trusted' in rows[arm,7]['rejection']
+                   for arm in ['before','after']),rows
+
     def caller_read(name):
         return gzip.decompress((raw/(name+'.gz')).read_bytes()).decode()
     callers={arm:list(csv.DictReader(io.StringIO(caller_read(arm+'-callers.csv'))))
              for arm in ['before','after']}
     (output/'caller-verdicts.json').write_text(json.dumps(callers,indent=2)+'\n')
-    assert [r['loaded']for r in callers['before']]==['0','0'],callers
+    assert [r['loaded']for r in callers['before']]==(['1','0'] if callback_input else ['0','0']),callers
     assert [r['loaded']for r in callers['after']]==['1','0'],callers
-    assert 'callx requires'in caller_read('before-caller-0.verifier')
+    if not callback_input:
+        assert 'callx requires'in caller_read('before-caller-0.verifier')
     assert 'typed pointer requires a pointer or literal NULL'in caller_read('after-caller-1.verifier')
     assert caller_read('caller-execution.rc').strip() == '0'
     execution = list(csv.DictReader(io.StringIO(caller_read('caller-execution.csv'))))
@@ -582,3 +658,15 @@ char LICENSE[] SEC("license") = "GPL";
     assert values and len(values) == int(execution[0]['runs'])
     assert all(int(row['result']) == (17 if optional_owner and int(row['input']) else 0)
                for row in values)
+
+    if callback_input:
+        data={arm:list(csv.DictReader(io.StringIO(caller_read(arm+'-data.csv'))))
+              for arm in ['before','after']}
+        (output/'data-verdicts.json').write_text(json.dumps(data,indent=2)+'\n')
+        assert [r['loaded'] for r in data['before']]==['0']*5,data
+        assert [r['loaded'] for r in data['after']]==['0']*5,data
+        for case in [0,1]:
+            assert 'fixed memory cannot erase typed write authority' in caller_read(f'before-data-{case}.verifier')
+            assert 'expected pointer to STRUCT task_struct but R1 has a pointer to STRUCT task_struct' in caller_read(f'after-data-{case}.verifier')
+        assert 'typed pointer requires a pointer or literal NULL' in caller_read('after-data-2.verifier')
+        assert 'matching typed native callback' in caller_read('after-data-3.verifier')

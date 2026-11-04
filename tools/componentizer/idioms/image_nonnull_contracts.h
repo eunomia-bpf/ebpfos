@@ -166,7 +166,8 @@ inline unsigned describeRequiredCallbackArguments(llvm::Module &module) {
 }
 
 // A byte view cannot retain a callback field's prototype. Require the exact
-// source object only when this function reads such a field as a call target,
+// source object when this function uses its callback field as a call target,
+// or passes the object to an identical source-record callback formal,
 // and the source retains the exact owner and callback NULL guards. A
 // nullable typed input may be unused on an early-return path; its checked
 // type requirement does not assert that such a path dereferences it.
@@ -209,16 +210,24 @@ inline bool requiresCallbackOwner(llvm::Argument &argument, bool *nullableResult
       argument.hasPreallocatedAttr() || !scope || !scope->getType())return false;
   auto signature=scope->getType()->getTypeArray();
   if(signature.size()!=function.arg_size()+1)return false;
-  auto *pointer=dyn_cast_or_null<DIDerivedType>(ordinary(
-      dyn_cast_or_null<DIType>(signature[argument.getArgNo()+1])));
   const auto &layout=function.getParent()->getDataLayout();
-  if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
-      pointer->getDWARFAddressSpace() || qualified(pointer->getAnnotations()) ||
-      pointer->getSizeInBits()!=layout.getPointerSizeInBits(0))return false;
-  auto *record=dyn_cast_or_null<DICompositeType>(ordinary(pointer->getBaseType(),true));
-  if(!record || record->getTag()!=dwarf::DW_TAG_structure_type || record->isForwardDecl() ||
-      record->getName().empty() || qualified(record->getAnnotations()) ||
-      !record->getSizeInBits() || record->getSizeInBits()%8)return false;
+  auto sourceRecord=[&](Argument &input)->DICompositeType * {
+    if(input.getParent()!=&function || !input.getType()->isPointerTy() ||
+        input.getType()->getPointerAddressSpace() || input.hasByValAttr() ||
+        input.hasStructRetAttr() || input.hasInAllocaAttr() || input.hasPreallocatedAttr())
+      return nullptr;
+    auto *pointer=dyn_cast_or_null<DIDerivedType>(ordinary(
+        dyn_cast_or_null<DIType>(signature[input.getArgNo()+1])));
+    if(!pointer || pointer->getTag()!=dwarf::DW_TAG_pointer_type ||
+        pointer->getDWARFAddressSpace() || qualified(pointer->getAnnotations()) ||
+        pointer->getSizeInBits()!=layout.getPointerSizeInBits(0))return nullptr;
+    auto *record=dyn_cast_or_null<DICompositeType>(ordinary(pointer->getBaseType(),true));
+    if(!record || record->getTag()!=dwarf::DW_TAG_structure_type || record->isForwardDecl() ||
+        record->getName().empty() || qualified(record->getAnnotations()) ||
+        !record->getSizeInBits() || record->getSizeInBits()%8)return nullptr;
+    return record;
+  };
+  auto *record=sourceRecord(argument);if(!record)return false;
   uint64_t bytes=record->getSizeInBits()/8;
   bool nullable=false;
   SmallVector<Value *,8> pending{&argument};SmallPtrSet<Value *,16> seen;
@@ -248,35 +257,102 @@ inline bool requiresCallbackOwner(llvm::Argument &argument, bool *nullableResult
     return offset.getZExtValue();
   };
   SmallPtrSet<DIType *,16> active;
-  std::function<bool(DIType *,uint64_t)> callable=[&](DIType *type,uint64_t offset) {
-    type=ordinary(type);if(!type || !active.insert(type).second)return false;
+  std::function<DISubroutineType *(DIType *,uint64_t)> callable=
+      [&](DIType *type,uint64_t offset)->DISubroutineType * {
+    type=ordinary(type);if(!type || !active.insert(type).second)return nullptr;
     auto leave=make_scope_exit([&]{active.erase(type);});
-    if(auto *p=dyn_cast<DIDerivedType>(type))
-      return !offset && p->getTag()==dwarf::DW_TAG_pointer_type &&
-          !p->getDWARFAddressSpace() && !qualified(p->getAnnotations()) &&
-          p->getSizeInBits()==layout.getPointerSizeInBits(0) &&
-          isa_and_nonnull<DISubroutineType>(ordinary(p->getBaseType()));
+    if(auto *p=dyn_cast<DIDerivedType>(type)) {
+      if(offset || p->getTag()!=dwarf::DW_TAG_pointer_type ||
+          p->getDWARFAddressSpace() || qualified(p->getAnnotations()) ||
+          p->getSizeInBits()!=layout.getPointerSizeInBits(0))return nullptr;
+      return dyn_cast_or_null<DISubroutineType>(ordinary(p->getBaseType()));
+    }
     auto *r=dyn_cast<DICompositeType>(type);
-    if(!r || r->isForwardDecl() || qualified(r->getAnnotations()))return false;
+    if(!r || r->isForwardDecl() || qualified(r->getAnnotations()))return nullptr;
     if(r->getTag()==dwarf::DW_TAG_array_type) {
       auto *element=ordinary(r->getBaseType());uint64_t bits=element ? element->getSizeInBits():0;
       return bits && bits%8==0 && r->getSizeInBits()%bits==0 &&
-          offset<r->getSizeInBits()/8 && callable(element,offset%(bits/8));
+          offset<r->getSizeInBits()/8 ? callable(element,offset%(bits/8)):nullptr;
     }
-    if(r->getTag()!=dwarf::DW_TAG_structure_type)return false;
+    if(r->getTag()!=dwarf::DW_TAG_structure_type)return nullptr;
     for(auto *node:r->getElements())if(auto *member=dyn_cast<DIDerivedType>(node)) {
       if(member->getTag()!=dwarf::DW_TAG_member || member->isBitField() ||
           member->getOffsetInBits()%8 || member->getSizeInBits()%8)continue;
       uint64_t begin=member->getOffsetInBits()/8,size=member->getSizeInBits()/8;
-      if(offset>=begin && offset-begin<size && callable(member->getBaseType(),offset-begin))
-        return true;
+      if(offset>=begin && offset-begin<size)
+        if(auto *prototype=callable(member->getBaseType(),offset-begin))return prototype;
     }
+    return nullptr;
+  };
+  // Retain the exact source prototype of this own-body call, never targets
+  // behind a callee chain or a consumer's cast of an erased data pointer.
+  auto callPrototype=[&](Value *target)->DISubroutineType * {
+    target=target->stripPointerCasts();
+    if(auto *formal=dyn_cast<Argument>(target)) {
+      if(formal->getParent()!=&function)return nullptr;
+      return callable(dyn_cast_or_null<DIType>(signature[formal->getArgNo()+1]),0);
+    }
+    auto *load=dyn_cast<LoadInst>(target);
+    if(!load || !load->getType()->isPointerTy() || load->getType()->getPointerAddressSpace())
+      return nullptr;
+    Value *base=nullptr;APInt offset(128,0);
+    if(!image_nonnull_detail::constantAddress(load->getPointerOperand(),layout,base,offset) ||
+        offset.isNegative() || offset.getActiveBits()>64)return nullptr;
+    auto *owner=dyn_cast<Argument>(base);
+    auto *object=owner ? sourceRecord(*owner):nullptr;
+    uint64_t at=offset.getZExtValue(),size=object ? object->getSizeInBits()/8:0;
+    if(!object || at>size || layout.getPointerSize(0)>size-at)return nullptr;
+    return callable(object,at);
+  };
+  // Scalar-only records already have a valid bounded-memory ABI. Require
+  // nominal data inputs only for records whose storage carries pointers;
+  // never strengthen a supported scalar buffer merely because it is passed.
+  SmallPtrSet<DIType *,16> storageSeen;
+  std::function<bool(DIType *)> hasPointerStorage=[&](DIType *type) {
+    if(!type || !storageSeen.insert(type).second)return false;
+    if(auto *derived=dyn_cast<DIDerivedType>(type)) {
+      auto tag=derived->getTag();
+      if(tag==dwarf::DW_TAG_pointer_type)return true;
+      return (tag==dwarf::DW_TAG_typedef || tag==dwarf::DW_TAG_const_type ||
+          tag==dwarf::DW_TAG_volatile_type || tag==dwarf::DW_TAG_restrict_type) &&
+          hasPointerStorage(derived->getBaseType());
+    }
+    auto *object=dyn_cast<DICompositeType>(type);if(!object)return false;
+    if(object->getTag()==dwarf::DW_TAG_array_type)
+      return hasPointerStorage(object->getBaseType());
+    if(object->getTag()!=dwarf::DW_TAG_structure_type &&
+        object->getTag()!=dwarf::DW_TAG_union_type)return false;
+    for(auto *node:object->getElements())if(auto *member=dyn_cast<DIDerivedType>(node))
+      if(member->getTag()==dwarf::DW_TAG_member && !member->isStaticMember() &&
+          hasPointerStorage(member->getBaseType()))return true;
     return false;
   };
+  const bool pointerData=hasPointerStorage(record);
   DominatorTree dominance(function);
   bool called=false;
   for(Instruction &instruction:instructions(function))if(auto *call=dyn_cast<CallBase>(&instruction)) {
     if(call->isInlineAsm())continue;
+    // A source object passed to a guarded typed callback retains its own
+    // nominal input contract too. Require the identical retained source
+    // record (not equal byte size or spelling); ordinary callers must prove
+    // that type. The mandatory-access/NULL-guard proof below still applies.
+    if(pointerData && !call->getCalledFunction() && !call->getFunctionType()->isVarArg() &&
+        call->getCallingConv()==CallingConv::C && !call->hasOperandBundles() &&
+        image_nonnull_detail::sourceNonnullByBranch(call->getCalledOperand(),*call,dominance)) {
+      if(auto *prototype=callPrototype(call->getCalledOperand())) {
+        auto parameters=prototype->getTypeArray();
+        if(parameters.size()==call->arg_size()+1)
+          for(unsigned index=0;index<call->arg_size();++index) {
+            if(call->getArgOperand(index)->stripPointerCasts()!=&argument)continue;
+            auto *formal=dyn_cast_or_null<DIDerivedType>(
+                ordinary(dyn_cast_or_null<DIType>(parameters[index+1])));
+            if(formal && formal->getTag()==dwarf::DW_TAG_pointer_type &&
+                !formal->getDWARFAddressSpace() && !qualified(formal->getAnnotations()) &&
+                formal->getSizeInBits()==layout.getPointerSizeInBits(0) &&
+                ordinary(formal->getBaseType(),true)==record)called=true;
+          }
+      }
+    }
     auto *load=dyn_cast<LoadInst>(call->getCalledOperand()->stripPointerCasts());
     if(!load || !load->getType()->isPointerTy() || load->getType()->getPointerAddressSpace())continue;
     auto offset=displacement(load->getPointerOperand());
