@@ -821,3 +821,13 @@ kernel/ebpfos/function_contract.h,cell_callable_proto,"if (!a[i].type || !b[i].t
 kernel/ebpfos/function_contract.h,cell_callable_proto,"if (!trusted && !cell_argument_requirements(native, native_function, n, aux->btf, id)) return false;",69e449c6564c6528ac3d00b4d3a6e903173e788e
 kernel/ebpfos/function_entries.c,entry_program_address,native entry context typing refusal,69e449c6564c6528ac3d00b4d3a6e903173e788e
 kernel/bpf/btf_field_range.h,btf_field_ranges,scalar field write range contract,69e449c6564c6528ac3d00b4d3a6e903173e788e
+kernel/ebpfos/function_entries.c,entry_prepare,if (set->locations[j] == ip),7a37a3514d6a829b422878f4bac2408a61a4ff22
+kernel/ebpfos/function_entries.c,bpf_entry_link_update,if (!entry_link_active(entry)),7a37a3514d6a829b422878f4bac2408a61a4ff22
+kernel/ebpfos/function_entries.c,bpf_entry_link_update,if (set->slot_count != prepared->slot_count),7a37a3514d6a829b422878f4bac2408a61a4ff22
+kernel/ebpfos/function_entries.c,bpf_entry_link_update,if (set->locations[i] != prepared->locations[i]),7a37a3514d6a829b422878f4bac2408a61a4ff22
+kernel/ebpfos/function_entries.c,bpf_entry_link_update,"if (!bpf_operations_set_targets(prepared->tables, old->tables))",7a37a3514d6a829b422878f4bac2408a61a4ff22
+kernel/ebpfos/function_entries.c,bpf_entry_link_update,if (old->programs[i * 2 + slot] != expected[i]),7a37a3514d6a829b422878f4bac2408a61a4ff22
+kernel/ebpfos/function_entries.c,bpf_entry_link_update,"if (expected_tables && !bpf_operations_set_same(old->tables, expected_tables))",7a37a3514d6a829b422878f4bac2408a61a4ff22
+kernel/ebpfos/function_entries.c,bpf_entry_link_update,if(error),7a37a3514d6a829b422878f4bac2408a61a4ff22
+kernel/ebpfos/function_entries.c,bpf_entry_link_update,if (migration && set->reverse && (migration != set->reverse || reverse != set->migration)),7a37a3514d6a829b422878f4bac2408a61a4ff22
+kernel/ebpfos/function_entries.c,bpf_entry_link_update,if (set->next_generation > INT_MAX),7a37a3514d6a829b422878f4bac2408a61a4ff22
