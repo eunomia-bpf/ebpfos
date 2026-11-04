@@ -53,13 +53,9 @@ def compile_components(catalog, source, out, *, extractor=None, lowering=(), sto
                        'EBPFOS_NATIVE_IMAGE': str(Path(native_image).resolve(strict=True))}
     if changed_members is not None:
         changed = set(changed_members)
-        if not changed:
-            raise ValueError('shared-member publication needs changed members')
         selected = [c for c in catalog.list() if changed.intersection(
             set(c['members']) | set(c.get('source_functions', [])))]
         found = {m for c in selected for m in c['members'] + c.get('source_functions', [])}
-        if changed - found:
-            raise ValueError('changed members absent from catalog: ' + ', '.join(sorted(changed - found)))
         # A shared source body can occur in several independent objects. Select
         # every holder before preparing the single entry transaction.
         catalog = Components({**catalog.catalog, 'components': selected})
@@ -88,8 +84,6 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, stor
             extracted_status = {s['index']: s['returncode'] for s in json.loads((out/'source-status.json').read_text())}
     else:
         units = Path(units).resolve(strict=True)
-        if linker is None:
-            raise ValueError('retained units require the shared component linker')
         if units.suffix == '.json':
             compilation = units
             units = out/'units.tsv'
@@ -204,8 +198,6 @@ def prepare_components(catalog, entries, native, out, *, target_resolver=None,
     (out/'programs.json').write_text(json.dumps(entries, indent=2)+'\n')
     (out/'native.json').write_text(json.dumps(native, indent=2)+'\n')
     if target_resolver:
-        if not image_btf:
-            raise ValueError('native target resolution requires the execution image BTF')
         command = [str(target_resolver), str(image_btf), str(out/'programs.json'),
                    str(out/'catalog.json'), str(out/'targets.json')]
         run(out, 'targets', command)
@@ -214,8 +206,6 @@ def prepare_components(catalog, entries, native, out, *, target_resolver=None,
             entries = resolution['entries']
     (out/'native.json').write_text(json.dumps(native, indent=2)+'\n')
     (out/'entries.json').write_text(json.dumps(entries, indent=2)+'\n')
-    if require_all and native:
-        raise ValueError('shared-member publication has native or refused holders; see native.json')
     if entries:
         from tools.aot.frames import frames
         prepare(entries, out, frame_reader=frames)

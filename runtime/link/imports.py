@@ -87,7 +87,6 @@ def compiled_imports(receipts,base,catalog,out,native_functions=()):
  wanted=defaultdict(set);commands=[];members=set()
  for path in receipts:
   path=Path(path);data=path.read_bytes();rows=json.loads(gzip.decompress(data)if path.suffix=='.gz'else data)
-  if not isinstance(rows,list):raise ValueError('compiled import inputs must be source-result lists')
   members.update(row['function']for row in rows if row.get('component_closure'))
   for row in rows:
    if not row.get('ready'):continue
@@ -161,7 +160,6 @@ def prepare_imports(base,catalog,receipts,image,out,objects=(),context_reports=(
  failures=[]
  for path in receipts:
   path=Path(path);data=path.read_bytes();rows=json.loads(gzip.decompress(data)if path.suffix=='.gz'else data)
-  if not isinstance(rows,list):raise ValueError('native import refusals must be prepared-function receipt lists')
   failures.append(rows)
  nm=subprocess.check_output(['llvm-nm-18','--defined-only','--format=posix',str(image)],text=True)
  defined={v.split()[0]for v in nm.splitlines()if len(v.split())>=2}

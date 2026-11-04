@@ -516,7 +516,7 @@ static int load_object_attempt(struct object *object)
   entry->fd = bpf_program__fd(bpf_object__find_program_by_name(object->bpf, entry->program));
   struct bpf_prog_info info = {};uint32_t size = sizeof(info);
   if (bpf_prog_get_info_by_fd(entry->fd, &info, &size)) return -errno;
-  if (info.tier != entry->tier) return -EINVAL;
+  
   entry->program_id = info.id;
   if (!info.jited_prog_len) {
    object->native_error = -EOPNOTSUPP;

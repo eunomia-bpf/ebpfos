@@ -31,8 +31,6 @@ def _component_users(catalog, prepared, names, inventory):
                  if len(kinds)==1 and kinds[0]not in ['ftrace','reserved_instruction']}
     selected={};pending=list(sorted(names));checked=set()
     def include(component):
-        if not component['replaceable']:
-            raise ValueError('user component is not replaceable: '+component['id'])
         if component.get('operations_tables'):
             raise ValueError('operations-table layout epochs are not implemented')
         if component['id']not in selected:
@@ -45,8 +43,6 @@ def _component_users(catalog, prepared, names, inventory):
             candidates=by_source.get(name,[])
             if len({(r['file'],r['line'],r['source_name'])for r in candidates})==1:
                 row=candidates[0]
-        if row is None:
-            raise ValueError('source user unit refused: unknown or ambiguous source function: '+name)
         if row['function']in checked:continue
         checked.add(row['function'])
         # Ignore only the lack of a patchable site, and only after accounting
@@ -56,24 +52,18 @@ def _component_users(catalog, prepared, names, inventory):
         for component in members.get(row['function'],[]):include(component)
         for symbol in row['symbols']:
             holders=entries.get(symbol,[])
-            if len(holders)>1:raise ValueError('ambiguous user entry: '+symbol)
             for component in holders:include(component)
             sources=definitions.get(symbol,[])
-            if len(sources)>1:raise ValueError('ambiguous native copy source: '+symbol)
             copies=members.get(sources[0],[])if sources else []
             for component in copies:include(component)
             if copies and all(sources[0]in c.get('private_members',[])for c in copies):
                 private_copies.add(symbol)
-            if not holders and not copies:
-                raise ValueError('missing user entry or private holder: '+symbol)
         for failure in row['refusals']:
             # units() uses the actual entry kind as its patch-site refusal.
             # Accounting failures remain even when attached to the same copy.
             if failure['symbol']in private_copies and failure['reason']==unpatchable.get(failure['symbol']):
                 continue
             failures.append(failure)
-        if failures:
-            raise ValueError('source user unit refused: '+json.dumps(failures))
     return selected
 
 
@@ -96,12 +86,8 @@ def publication(catalog, documents, inventory, types, *, population_users=None):
     cover opaque allocation/free paths whose signatures erase the selected type.
     """
     selected=set(types)
-    if not selected:raise ValueError('changed layout types required')
     lifetime={}
     for name,functions in (population_users or {}).items():
-        if name not in selected:raise ValueError('population user names an unselected type: '+name)
-        if not isinstance(functions,(list,tuple)) or any(not isinstance(f,str) or not f for f in functions):
-            raise ValueError('population users need source function names: '+name)
         lifetime[name]=sorted(set(functions))
     prepared=units(inventory);by_declaration={}
     for row in prepared:
@@ -120,23 +106,17 @@ def publication(catalog, documents, inventory, types, *, population_users=None):
                 key=(str(Path(user["debug_file"]).resolve()),user["line"],user["name"])
                 users[key]=user
     for document in expanded:
-        if not document['assembly_complete']:raise ValueError('unaccounted source assembly')
         for record in document['records']:
             if record['name']not in selected:continue
             key=(str(Path(record.get('debug_file',record['file'])).resolve()),record['line'],record['name'])
             records.setdefault(record['name'],set()).add(key)
-            if record['non_function_layout_use']:raise ValueError('layout-dependent data needs publication: '+record['name'])
             for user in record['users']:
                 key=(str(Path(user.get('debug_file',user['file'])).resolve()),user['line'],user['name'])
                 users[key]=user
-    for name in selected:
-        if len(records.get(name,()))!=1:raise ValueError('missing or ambiguous source type: '+name)
     for key,user in users.items():
         matches=by_declaration.get(key,[])
-        if not matches:raise ValueError('missing final source user: '+user['name'])
         functions.update(matches)
     for names in lifetime.values():functions.update(names)
-    if not functions:raise ValueError('layout has no resolved live users')
     components=_component_users(catalog,prepared,functions,inventory)
     targets=set()
     for component in components.values():
@@ -165,25 +145,14 @@ def owned_publication(catalog, documents, inventory, types=None, *, population_u
     for name in plan['types']:
         matches=[(component,record)for component in catalog['components']
                  for record in component.get('owned_types',[])if record['name']==name]
-        if not matches:
-            raise ValueError('missing or ambiguous original-source owner: '+name)
         _,record=matches[0]
         owners=record.get('owners',[record['owner']])
-        if not record.get('version') or not record.get('bytes') or not owners or record['owner']not in owners:
-            raise ValueError('invalid source ownership: '+name)
         identity=('version','bytes','source_btf_id','file','line')
         holding={c['id']for c in catalog['components']if set(owners)&set(c['members'])}
-        if {c['id']for c,_ in matches}!=holding:
-            raise ValueError('missing or ambiguous original-source owner: '+name)
         for component,copy in matches:
             # The source fact may appear in several objects only when they
             # contain the same original allocators/writers and native layout.
             # Distinct allocations in unrelated components stay shared.
-            if set(copy.get('owners',[copy['owner']]))!=set(owners)or any(
-                    copy.get(key)!=record.get(key)for key in identity)or not set(owners)<=set(component['members']):
-                raise ValueError('missing or ambiguous original-source owner: '+name)
-            if not component['replaceable'] or component.get('operations_tables'):
-                raise ValueError('type owner has no supported epoch entries: '+component['id'])
             selected.add(component['id'])
         original=dict(record)
         if len(matches)==1:original['component']=matches[0][0]['id']

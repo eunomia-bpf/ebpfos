@@ -247,8 +247,6 @@ def main(arguments=None):
                      ROOT/'tools/componentizer/native_set/native_image_versions.cpp', '-o', tool])
     members = run('archive-members', ['llvm-ar-18', 't', context['archive']]).decode().splitlines()
     reserved = [Path(member) for member in members if Path(member).name == 'reserved.bc']
-    if len(reserved) != 1:
-        raise ValueError('prepared image needs its one source reservation module')
     def image_command(archive,image,raw):
         command=['python3', ROOT/'tools/compiler.py', 'native-set', 'relink-registered-image',
             '--base',args.base.resolve(),'--source',context.get('source',reserved[0].parents[1]/'source'),

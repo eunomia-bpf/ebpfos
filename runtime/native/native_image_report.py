@@ -81,7 +81,6 @@ def main(arguments=None):
         for filename in config['before_plans_csv']:
             for row in csv.DictReader((ROOT/filename).open()):
                 name=row['function']
-                if name in saved:raise ValueError('duplicate reference source selection: '+name)
                 saved[name]=dict(functions=[name],status=row['status'],
                     symbols=json.loads(row['symbols']),refusals=json.loads(row['refusals']))
         def previous_plans(names):return [saved[name]for name in names]

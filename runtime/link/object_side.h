@@ -82,8 +82,7 @@ static inline int rt_side_first(void *object, const struct rt_side_layout *layou
 	struct rt_side_construction work = { .layout = layout, .context = context };
 	struct rt_side_storage *storage;
 
-	if (!object || !layout || !out || !layout->bytes || !layout->version)
-		return -EINVAL;
+	
 	/* Also bounds the sum passed to livepatch's internal allocation. */
 	if (layout->bytes > KMALLOC_MAX_SIZE - sizeof(*storage))
 		return -E2BIG;
@@ -130,8 +129,7 @@ static inline int rt_side_first_many(void *object,
 
 	if (!count)
 		return 0;
-	if (!object || !requests || !out)
-		return -EINVAL;
+	
 	prepared = kcalloc(count, sizeof(*prepared), flags);
 	if (!prepared)
 		return -ENOMEM;

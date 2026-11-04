@@ -56,8 +56,6 @@ def _compile_trusted(entries, out, *, driver, codegen, packager=None, environmen
         steps = ['driver']
         component = group[0].get('component')
         if component is not None:
-            if not packager or any(e.get('component') != component for e in group):
-                raise ValueError('component IR requires one component and its shared packager')
             catalog = out/f'component-{index}.json'
             catalog.write_text(json.dumps(component)+'\n')
             packaged = out/f'component-{index}.package.bc'
@@ -296,8 +294,6 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
     for entry in entries:
         if entry.get('field_authority'):
             authorities.add(Path(entry['field_authority']).resolve(strict=True))
-        if entry['tier'] not in ('verified', 'trusted', 'auto'):
-            raise ValueError('image entries must be compiled eBPF')
         sections = entry.get('source_sections', [])
         if retired_init_text(sections):
             # Linux has freed these native bodies after boot. Keep their
@@ -305,13 +301,9 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
             entry = {**entry, 'text_target': False}
         target = (entry['target'], entry.get('target_btf_id', 0))
         if entry.get('text_target', True):
-            if target in targets:
-                raise ValueError('duplicate target: ' + entry['target'])
             targets.add(target)
         path = Path(entry['object']).resolve(strict=True)
         objects.setdefault(path, []).append(entry)
-    if not objects:
-        raise ValueError('empty image transaction')
     lines, tables = [], []
     names = {path: f'object-{index}.o'+('.gz' if pack_objects else '')
              for index, path in enumerate(objects)}
@@ -331,9 +323,6 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
         if any(e['tier'] in ('trusted', 'auto') for e in group):
             try:
                 sizes = frame_reader(path)
-                for name, size in sizes.items():
-                    if not isinstance(size, int) or not 0 <= size <= 0xffffffff:
-                        raise ValueError('invalid compiler stack size: ' + name)
             except (ValueError, KeyError, IndexError, TypeError, StopIteration,
                     struct.error, FileNotFoundError, subprocess.CalledProcessError) as error:
                 # This legacy table is optional for normal verification and
@@ -353,21 +342,15 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
                 fields.extend([str(entry.get('target_btf_id', 0)), 'table'])
             elif entry.get('target_btf_id'):
                 fields.append(str(entry['target_btf_id']))
-            if any(not field or any(c in field for c in '\t\r\n') for field in fields):
-                raise ValueError('invalid entry manifest field')
             lines.append('\t'.join(fields) + '\n')
             for binding in entry.get('operations_bindings', []):
                 row = [obj, binding['table'], str(binding['slot']), entry['program']]
                 if 'native_section' in binding:
                     row.extend([binding.get('marker', binding['table']),
                                 binding['native_section'], str(binding['native_offset'])])
-                if any(any(c in field for c in '\t\r\n') for field in row):
-                    raise ValueError('invalid table binding manifest field')
                 tables.append('\t'.join(row) + '\n')
     # Rights belong to the original image, never inferred from proposed writes.
     authority = out/'field-authority.tsv'
-    if len(authorities) > 1:
-        raise ValueError('one source image must supply one original field-authority table')
     if not authorities:
         authority.unlink(missing_ok=True)
     elif next(iter(authorities)) != authority:

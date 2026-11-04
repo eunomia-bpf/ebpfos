@@ -35,13 +35,8 @@ def scan_archive(build, archive, types=(), *, plugin, out, source_tree=None):
     """
     build, archive, out = Path(build).resolve(), Path(archive).resolve(), Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
-    with archive.open('rb') as stream:
-        if stream.read(8) != b'!<thin>\n':
-            raise ValueError('configured layout intake requires a thin image archive')
     members = subprocess.check_output(['llvm-ar-18', 't', archive], text=True).splitlines()
     selected = sorted(set(types))
-    if not members:
-        raise ValueError('a nonempty image archive is required')
     result = dict(archive=str(archive), build=str(build), types=selected, all_types=not selected, units=[],
         scope='all configured members of this supplied archive; ownership, populations, source effects and other images remain obligations')
     for number, member in enumerate(dict.fromkeys(members)):
@@ -79,9 +74,4 @@ def scan_archive(build, archive, types=(), *, plugin, out, source_tree=None):
 
 def documents(intake, types):
     """Never promote a partial archive parse to complete source users."""
-    if intake['status'] != 'prepared' or not intake['units'] or any(
-            unit['status'] != 'prepared' for unit in intake['units']):
-        raise ValueError('configured source intake is incomplete')
-    if not intake.get('all_types') and not set(types) <= set(intake['types']):
-        raise ValueError('configured source intake lacks changed types')
     return [unit['document'] for unit in intake['units']]

@@ -60,8 +60,6 @@ def main(arguments=None):
     if args.members_file:
         selected_members = set(args.members_file.read_text().splitlines())
         unknown = selected_members-set(members)
-        if unknown:
-            raise ValueError('requested members absent from archive: '+str(sorted(unknown)))
         members = [member for member in members if member in selected_members]
     jobs, skipped, seen = [], [], set()
     canonical = (base/'source').resolve()

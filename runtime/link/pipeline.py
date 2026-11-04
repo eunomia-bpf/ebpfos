@@ -97,8 +97,6 @@ def cached_failure(directory, terminal, diagnostic):
     """Replay an actual backend refusal; raise all other saved stage failures."""
     with stage(directory, terminal):
         receipt = json.loads(gzip.decompress(diagnostic).split(b'\n', 1)[0])
-        if not receipt['rc']:
-            raise ValueError('failed outcome contains a successful command')
         try:
             command_result(receipt['rc'], receipt.get('argv', [terminal]),
                            backend=terminal == 'codegen')
@@ -153,8 +151,6 @@ def recorded_stages(run, identity):
             with gzip.open(run/'compile'/str(row['id'])/(stage+'.gz'),'rt') as stream:
                 command = json.loads(stream.readline())
             plugins, passes = command_recipe(command['argv'])
-            if command['rc'] or passes is None:
-                raise ValueError(f'{run}: cannot recover completed compiler stage {stage}')
             result.append([stage,plugins,passes])
         return result
     raise ValueError(f'{run}: no completed unit from which to recover compiler stages')

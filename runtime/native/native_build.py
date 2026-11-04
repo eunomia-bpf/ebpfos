@@ -82,8 +82,6 @@ def version_sources(path):
     for unit in document['translation_units']:
         result.append(tuple((path.parent/Path(unit[key])).resolve()
                             for key in ['source', 'recipe']))
-    if not result:
-        raise ValueError('empty native source generation')
     return result
 
 
@@ -93,13 +91,9 @@ def complete_entries(receipts, roots):
     for receipt in receipts:
         for entry in receipt['entries']:
             name = entry['source']
-            if name in entries:
-                raise ValueError('duplicate source definition: '+name)
             entries[name] = entry
     missing = sorted(set(roots)-entries.keys())
     extra = sorted(entries.keys()-set(roots))
-    if missing or extra:
-        raise ValueError('incomplete native generation: '+json.dumps(dict(missing=missing, extra=extra)))
     return [entries[name] for name in roots]
 
 

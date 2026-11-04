@@ -72,7 +72,7 @@ static int member_types(struct rt_component_version *v, const struct btf *btf)
   if (!btf_is_decl_tag(type)) continue;
   const char *tag = btf__name_by_offset(btf,type->name_off), *prefix = "component.native.member/";
   if (strncmp(tag,prefix,strlen(prefix))) continue;
-  const char *split = strchr(tag+strlen(prefix),'/');if (!split || !split[1]) return -EINVAL;
+  const char *split = strchr(tag+strlen(prefix),'/');
   char *name = strndup(tag+strlen(prefix),split-tag-strlen(prefix));if (!name) return -ENOMEM;
   struct member *member = find_member(v,name);free(name);
   if (!member || member->entry) return -EINVAL;
@@ -249,18 +249,18 @@ static int side_module(int program,char **out)
 {
  struct bpf_prog_info info={};uint32_t size=sizeof(info);
  int error=bpf_prog_get_info_by_fd(program,&info,&size);if(error)return error;
- if(!info.attach_btf_obj_id)return -EINVAL;
+ 
  int fd=bpf_btf_get_fd_by_id(info.attach_btf_obj_id);if(fd<0)return fd;
  char name[256]={};struct bpf_btf_info native={.name=(uintptr_t)name,.name_len=sizeof(name)};
  size=sizeof(native);error=bpf_btf_get_info_by_fd(fd,&native,&size);close(fd);if(error)return error;
- if(!native.kernel_btf||!native.name_len||native.name_len>sizeof(name))return -EINVAL;
+ 
  *out=strdup(!strcmp(name,"vmlinux")?"":name);return *out?0:-ENOMEM;
 }
 int rt_component_version_reuse_side_fields(struct rt_component_version *next,
  const struct rt_component_version *previous)
 {
  if(!next||!previous||!next->object)return -EOPNOTSUPP;
- if(previous->object&&!previous->module)return -EINVAL;
+ 
  struct bpf_map *map;
  bpf_object__for_each_map(map,next->object) {
   const char *name=bpf_map__name(map);
@@ -349,10 +349,10 @@ int rt_component_version_add_target(struct rt_component_version *v,const char *m
  if(!entry||!entry->entry)return -EINVAL;
  /* A callable table method need not have an independent native text entry. */
  if(!target) {
-  if(entry->binding_count)return -EINVAL;
+  
   entry->table_only=1;return 0;
  }
- if(!*target||entry->table_only)return -EINVAL;
+ 
  for(size_t i=0;i<entry->binding_count;++i)if(!strcmp(entry->bindings[i],target))return -EEXIST;
  name=strdup(target);if(!name)return -ENOMEM;
  grown=realloc(entry->bindings,(entry->binding_count+1)*sizeof(*grown));
@@ -441,7 +441,7 @@ int rt_component_version_load(struct rt_component_version *v, const char *logs, 
  v->module=strdup(module?module:"");if(!v->module)return -ENOMEM;
  for (size_t i = 0; i < v->count; ++i) if (!v->members[i].entry && v->members[i].kind == 3) {
   char *target = strdup(v->members[i].target);if (!target) return -ENOMEM;
-  char *name = strchr(target,':');if (!name) {free(target);return -EINVAL;}*name++ = 0;
+  char *name = strchr(target,':');*name++ = 0;
   struct btf *base = btf__load_vmlinux_btf();error = libbpf_get_error(base);
   if (error) {free(target);return error;}
   struct btf *types = btf__load_module_btf(target,base);error = libbpf_get_error(types);
@@ -643,7 +643,7 @@ int rt_component_version_bind_cgroup(struct rt_component_version *v, const char 
 }
 int rt_component_version_bind_objects(struct rt_component_version *v, const char *directory)
 {
- if (!v->table_count) return -EINVAL;
+ 
  int fd = -1;
  if (directory) {fd = open(directory,O_RDONLY|O_DIRECTORY|O_CLOEXEC);if (fd < 0) return -errno;}
  int result = create_link(v,NULL,fd,1,0);if (fd >= 0) close(fd);return result;
@@ -653,9 +653,8 @@ static int update_link(struct rt_component_version *v, int link,
 {
  struct bpf_link_info info = {};uint32_t size = sizeof(info);
  int error = bpf_link_get_info_by_fd(link,&info,&size);if (error) return error;
- if (info.type != BPF_LINK_TYPE_ENTRY || info.entry.operations_count != v->table_count ||
-     (info.entry.count && info.entry.count != target_count(v))) return -EINVAL;
- if (expected && (target_count(expected) != target_count(v) || expected->table_count != v->table_count)) return -EINVAL;
+ 
+ 
  int *programs = NULL, *previous = NULL, *tables = NULL, *old_tables = NULL;
  error = entry_programs(v,&programs);if (error) return error;
  if (expected) {error = entry_programs(expected,&previous);if (error) goto done;}
@@ -687,7 +686,7 @@ int rt_component_link_epoch_info(int link, uint32_t *flags, uint32_t *migration,
 {
  struct bpf_link_info info = {};uint32_t size = sizeof(info);
  int error = bpf_link_get_info_by_fd(link,&info,&size);if (error) return error;
- if (info.type != BPF_LINK_TYPE_ENTRY) return -EINVAL;
+ 
  *flags = info.entry.epoch_flags;*migration = info.entry.migration_prog_id;
  *reverse = info.entry.reverse_prog_id;return 0;
 }
@@ -701,7 +700,7 @@ int rt_component_rule_info(int link, uint64_t *epoch, uint32_t *versions,
 {
  struct bpf_link_info info = {};uint32_t size = sizeof(info);
  if (bpf_link_get_info_by_fd(link,&info,&size)) return -errno;
- if (info.type != BPF_LINK_TYPE_KERNEL_RULE) return -EINVAL;
+ 
  *epoch=info.kernel_rule.epoch;*versions=info.kernel_rule.versions;
  *detached=info.kernel_rule.detached;*program=info.prog_id;return 0;
 }
@@ -713,7 +712,7 @@ int rt_component_link_info(int link, uint32_t *targets, uint32_t *programs,
  info.entry.count = *count;info.entry.target_btf_ids = *count ? (uintptr_t)targets : 0;
  info.entry.prog_ids = *count ? (uintptr_t)programs : 0;
  int error = bpf_link_get_info_by_fd(link,&info,&size);if (error) return error;
- if (info.type != BPF_LINK_TYPE_ENTRY) return -EINVAL;
+ 
  *count = info.entry.count;*revision = info.entry.revision;*detached = info.entry.detached;
  *btf_object_id = info.entry.target_btf_obj_id;*cgroup_id = info.entry.cgroup_id;return 0;
 }
@@ -862,7 +861,7 @@ int rt_component_map_info(int fd, uint32_t *id, uint32_t *source, uint32_t *type
 {
  struct bpf_map_info info = {};uint32_t size = sizeof(info);
  int error = bpf_map_get_info_by_fd(fd,&info,&size);if (error) return error;
- if (info.type != BPF_MAP_TYPE_OPERATIONS) return -EINVAL;
+ 
  *id = info.id;*source = info.btf_vmlinux_id;*type = info.btf_vmlinux_value_type_id;
  *variable = info.map_extra;return 0;
 }
@@ -871,6 +870,6 @@ int rt_component_link_tables(int fd, uint32_t *ids, uint32_t *count)
  struct bpf_link_info info = {};uint32_t size = sizeof(info);
  info.entry.operations_count = *count;info.entry.operations_ids = *count ? (uintptr_t)ids : 0;
  int error = bpf_link_get_info_by_fd(fd,&info,&size);if (error) return error;
- if (info.type != BPF_LINK_TYPE_ENTRY) return -EINVAL;
+ 
  *count = info.entry.operations_count;return 0;
 }

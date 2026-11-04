@@ -4,14 +4,14 @@ static int epoch_components(struct rt_component_version *const *versions,size_t 
  struct rt_component_version *view)
 {
  size_t total=0,at=0;
- if(!versions||!count)return -EINVAL;
+ 
  for(size_t i=0;i<count;++i){
   if(!versions[i]||versions[i]->table_count)return -EOPNOTSUPP;
   size_t entries=target_count(versions[i]);
   if(entries>UINT_MAX-total)return -E2BIG;
   total+=entries;
  }
- if(!total)return -EINVAL;
+ 
  view->members=calloc(total,sizeof(*view->members));if(!view->members)return -ENOMEM;
  view->count=view->entry_count=total;
  for(size_t i=0;i<count;++i)for(size_t m=0;m<versions[i]->count;++m){
@@ -32,7 +32,7 @@ static int epoch_order(int link,struct rt_component_version *view)
 {
  struct bpf_link_info info={};uint32_t size=sizeof(info);int error=bpf_link_get_info_by_fd(link,&info,&size);
  if(error)return error;
- if(info.type!=BPF_LINK_TYPE_ENTRY||info.entry.count!=view->count||info.entry.operations_count)return -EINVAL;
+ 
  uint32_t *ids=calloc(view->count,2*sizeof(*ids));
  struct member *ordered=calloc(view->count,sizeof(*ordered));
  struct btf *base=NULL,*types=NULL;

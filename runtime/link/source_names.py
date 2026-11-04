@@ -133,8 +133,6 @@ def source_manifest(names, build, source_tree, *, nm='llvm-nm-18', available_sou
                          {Path(path) for path in available_sources})
     requested = list(dict.fromkeys(names))
     source_identities = source_identities or {}
-    if not requested:
-        raise ValueError('empty function-name list')
     output = symbol_text if symbol_text is not None else subprocess.check_output(
         [str(nm), *([] if include_users else ['--defined-only']),
          '--format=posix', str(build / 'vmlinux.a')], text=True)

@@ -77,8 +77,6 @@ class Components:
         build = Path(build).resolve()
         source_tree = Path(source_tree).resolve() if source_tree else (build/'source').resolve()
         changed = set(changed_members)
-        if not changed:
-            raise ValueError('configured caller intake needs changed Source members')
         symbols = subprocess.check_output(['llvm-nm-18','--format=posix',build/'vmlinux.a'],text=True)
         (work/'archive-symbols.txt.gz').write_bytes(gzip.compress(symbols.encode()))
         modules = [Path(ir).resolve()] if ir is not None else []

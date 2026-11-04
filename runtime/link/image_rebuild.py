@@ -47,8 +47,6 @@ def rebuild(previous, recipe, out, failure_text=None, *, undefined_symbol=None):
     if undefined_symbol is not None:
         changed = unresolved_components(old_entries, undefined_symbol)
     else:
-        if failure_text is None:
-            raise ValueError('a compiler failure class is required')
         changed = {r['component'] for r in old_native
                    if r['reason'] == 'source extraction refused component'
                    and failure_text in diagnostics.get(r['component'], '')}

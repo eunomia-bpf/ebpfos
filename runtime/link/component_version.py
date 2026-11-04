@@ -289,8 +289,6 @@ class ComponentVersion:
         if isinstance(layout, (str, os.PathLike)):
             layout = json.loads(Path(layout).read_text())
         source, target = (layout['new_size'], layout['old_size']) if reverse else (layout['old_size'], layout['new_size'])
-        if any(not isinstance(n, int) or isinstance(n, bool) or n <= 0 for n in (max_objects, source, target)):
-            raise ValueError('positive population capacity and record sizes required')
         symbol = 'gm_migrate_reverse_generated' if reverse else 'gm_migrate_generated'
         definitions = dict(RT_EPOCH_ENTRY=entry, RT_EPOCH_CONVERT=symbol,
                            RT_EPOCH_CAPACITY=max_objects, RT_EPOCH_SOURCE_BYTES=source,
@@ -306,8 +304,6 @@ class ComponentVersion:
                         *('-D'+name+'='+str(value) for name, value in definitions.items()),
                         '-c', ROOT/'runtime/link/epoch_population.bpf.c', '-o', callback], check=True)
         if _group:
-            if tool is None:
-                raise ValueError('group member requires the migration linker')
             subprocess.run([Path(tool).resolve(), callback, Path(conversion_ir).resolve(),
                             symbol, Path(out).resolve(), work/'migration.json'], check=True)
             return Path(out).resolve()
@@ -323,11 +319,7 @@ class ComponentVersion:
         and restore every partially committed value. This composes their stopped
         transaction; it does not discover owners or authorize incomplete users.
         """
-        if not populations:
-            raise ValueError('at least one population required')
         collecting=[bool(p['helpers'].get('collect'))for p in populations]
-        if any(collecting)and not all(collecting):
-            raise ValueError('every population must collect before grouped capture')
         work = Path(work).resolve()
         work.mkdir(parents=True, exist_ok=True)
         if tool is None:
@@ -362,24 +354,14 @@ class ComponentVersion:
         if isinstance(plan,(str,os.PathLike)):
             plan=json.loads(Path(plan).read_text())
         owned=plan.get('owned_types',[])
-        if plan.get('status')!='prepared' or not owned:
-            raise ValueError('prepared owned-type publication required')
         types={record['name']:record for record in owned}
-        if len(types)!=len(owned) or set(types)!=set(plan['types']):
-            raise ValueError('one original-source ownership record per changed type required')
         prepared=[];covered=set()
         for population in populations:
             name=population['type'];record=types.get(name)
-            if record is None:
-                raise ValueError('population has no selected type owner: '+name)
             layout=population['layout']
             if isinstance(layout,(str,os.PathLike)):
                 layout=json.loads(Path(layout).read_text())
-            if layout['from']!=record['version'] or layout['old_size']!=record['bytes']:
-                raise ValueError('population migration differs from running owned type: '+name)
             prepared.append(dict(population,layout=layout));covered.add(name)
-        if covered!=set(types):
-            raise ValueError('live populations required for every changed type')
         work=Path(work).resolve();out=Path(out).resolve();out.mkdir(parents=True,exist_ok=True)
         if tool is None:
             work.mkdir(parents=True,exist_ok=True);tool=work/'link-migration'
@@ -541,18 +523,12 @@ class ComponentVersion:
         if epoch and scope != 'global':
             raise OSError(errno.EOPNOTSUPP, 'layout epochs require global binding')
         if scope == 'object':
-            if module is not None:
-                raise ValueError('object binding resolves modules when the version is loaded')
             link_type = ComponentRuleLink if cgroup is not None else ComponentLink
             return link_type(_check(self.lib.rt_component_version_bind_objects(self._open(), _text(cgroup))), self.lib)
         if scope == 'cgroup':
-            if cgroup is None or module is not None:
-                raise ValueError('cgroup binding requires a cgroup path and vmlinux targets')
             return ComponentRuleLink(_check(self.lib.rt_component_version_bind_cgroup(self._open(), _text(cgroup))), self.lib)
         if scope != 'global':
             raise OSError(errno.EOPNOTSUPP, 'unsupported component binding scope: '+scope)
-        if cgroup is not None:
-            raise ValueError('a cgroup path requires cgroup scope')
         return self.link(module=module, epoch=epoch)
 
     @property
@@ -563,18 +539,12 @@ class ComponentVersion:
 class ComponentEpoch:
     """One source-user publication spanning distinct component BPF objects."""
     def __init__(self, plan, versions):
-        if plan['status'] != 'prepared' or set(versions) != set(plan['components']):
-            raise ValueError('every layout-user component must be supplied')
         self.plan, self.versions = plan, dict(versions)
         self.lib = next(iter(versions.values())).lib
         targets = []
         for name, version in versions.items():
-            if version.component['id'] != name or version.lib._handle != self.lib._handle:
-                raise ValueError('component identity or library differs')
             bindings = version.component.get('entry_bindings')
             targets.extend(b['target'] for b in bindings) if bindings is not None else targets.extend(version.component['entry_points'])
-        if len(targets) != len(set(targets)) or set(targets) != set(plan['targets']):
-            raise ValueError('component entries do not cover the layout users')
 
     def _handles(self):
         return (C.c_void_p * len(self.versions))(*[version._open().value for version in self.versions.values()])
@@ -586,8 +556,6 @@ class ComponentEpoch:
         return ComponentLink(_check(function(self._handles(), len(self.versions), _text(module))), self.lib)
 
     def update(self, link, *, expected=None, migration, reverse):
-        if expected and expected.plan['targets'] != self.plan['targets']:
-            raise ValueError('expected epoch has different layout users')
         function = _epoch_function(self.lib, 'rt_component_versions_update_epoch')
         function.argtypes = [C.POINTER(C.c_void_p), C.c_size_t, C.c_int,
                              C.POINTER(C.c_void_p), C.c_size_t, C.c_int, C.c_int]

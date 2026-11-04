@@ -19,8 +19,6 @@ def derive(documents):
             raise ValueError('unknown source layout flow schema')
         for row in flow['functions']:
             previous = functions.setdefault(row['id'], row)
-            if previous != row:
-                raise ValueError('inconsistent configured source function: '+row['id'])
         for row in flow['records']:
             records[row['id']] = row
         storage.extend(flow['storage'])

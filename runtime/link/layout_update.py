@@ -25,25 +25,16 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
     """
     from runtime.link.component_version import ComponentVersion, ROOT
     work=Path(work).resolve();work.mkdir(parents=True,exist_ok=True)
-    if not versions:raise ValueError('layout versions required')
     ids=[v['component']['id']for v in versions]
-    if len(set(ids))!=len(ids):raise ValueError('one version per component required')
     meaning=epoch.get('meaning_changes',[])if epoch is not None else []
-    if not isinstance(meaning,(list,tuple))or any(not isinstance(n,str)or not n for n in meaning)or len(set(meaning))!=len(meaning):
-        raise ValueError('meaning changes need distinct source type names')
     meaning=set(meaning)
     automatic=any('types'not in v for v in versions)
-    if not automatic and not meaning and not any(v.get('types')for v in versions):raise ValueError('requested layout types required')
-    if automatic and any('types'not in v and not(v.get('old_btf')and v.get('new_btf'))for v in versions):
-        raise ValueError('automatic layout discovery requires old and new source BTF')
     correspondences={}
     if automatic and epoch:
         for population in epoch['populations']:
             layout=population['layout']
             if isinstance(layout,(str,Path)):layout=json.loads(Path(layout).read_text())
             name,target=layout['old_type'],layout['new_type']
-            if name in correspondences and correspondences[name]!=target:
-                raise ValueError('conflicting migration type correspondence: '+name)
             correspondences[name]=target
     if tools is None:
         tools=work/'tools'

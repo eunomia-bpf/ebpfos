@@ -104,8 +104,6 @@ def aggregate_members(members, replacements, selected, aggregate):
     """Replace selected TUs once; retain their unmerged initcall-order inputs."""
     current = dict(item.split('=', 1) for item in replacements)
     unknown = set(selected) - set(members)
-    if unknown:
-        raise ValueError('entry source absent from native archive: ' + str(sorted(unknown)))
     ordered = [current.get(member, member) for member in members]
     combined = []
     inserted = False

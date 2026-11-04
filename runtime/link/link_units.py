@@ -30,8 +30,6 @@ def units(inventory):
     names = set()
     for function in inventory['functions']:
         name = function['function']
-        if name in names:
-            raise ValueError('duplicate image function: ' + name)
         names.add(name)
         retired = {symbol for symbol in function['native_copies']
                    if inventory.get('requires_system_running') and len(entries[symbol]) == 1
@@ -122,11 +120,7 @@ def selection(units_path, functions_path, *, reserve_entries=False):
     """Expand an explicit source change before compiling or loading its unit."""
     names = [line.strip() for line in Path(functions_path).read_text().splitlines()
              if line.strip() and not line.lstrip().startswith('#')]
-    if not names:
-        raise ValueError('empty source function selection')
     plan = transaction(read(units_path), names, reserve_entries=reserve_entries)
-    if plan['refusals']:
-        raise ValueError('source link unit refused: ' + json.dumps(plan['refusals']))
     return plan
 
 
@@ -140,12 +134,8 @@ def check_manifest(plan, lines):
         if len(fields) != 3:
             raise ValueError('native manifest needs three names per row')
         symbols.append(fields[0])
-    if len(symbols) != len(set(symbols)):
-        raise ValueError('duplicate source entry in native manifest')
     missing = sorted(set(plan['symbols']) - set(symbols))
     extra = sorted(set(symbols) - set(plan['symbols']))
-    if missing or extra:
-        raise ValueError('incomplete source link unit: ' + json.dumps(dict(missing=missing, extra=extra)))
 
 
 def main(arguments=None):

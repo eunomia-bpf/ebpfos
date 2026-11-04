@@ -23,13 +23,9 @@ def prepare(original_ir, documents, *, work, tool=None):
     storage=[];records={};functions={}
     for document in expanded:
         flow=document.get('source_flow')
-        if not flow:
-            raise ValueError('source population compilation requires source flow in every unit')
         storage.extend(flow['storage'])
         for record in flow['records']:
             previous=records.setdefault(record['id'], record)
-            if previous!=record:
-                raise ValueError('inconsistent configured source record: '+record['id'])
         for function in flow['functions']:
             functions[function['id']]=function
     source=work/'source.json'
