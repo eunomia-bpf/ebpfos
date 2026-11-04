@@ -257,3 +257,11 @@ mutation was performed by this lane. Raw infrastructure-interruption-20261104T08
 owner-after-oom-20261104T0819.json and the archived interrupted stage logs
 retain this recovery. Complete regenerated export/A, link/B, exact1448
 recovery and MEASURE handoff remain pending.
+
+The resumed replay's blocking check ended at 2026-11-04T08:53:39.033376+00:00 after
+1800.323936s. Controller9108/A9118/preparation9533 remain active;
+preparation/A/B terminal receipts and the repaired manifest/image remain
+absent. Source0 remains accepted; complete regenerated KVM A and B and
+MEASURE handoff remain pending. Final Workspace free space is
+24680370176 bytes, with14GiB memory available.
+Raw continuation-after-oom-20261104T082339Z.json retains the check and postcheck.
