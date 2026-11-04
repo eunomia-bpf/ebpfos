@@ -1354,3 +1354,17 @@ tools/componentizer/tests/native_abi/test_stack_guest.py,main,entry-ABI checking
 tools/componentizer/tests/native_abi/test_stack_link_guest.py,main,entry-ABI checking stage removed while retaining actual positive guest load test,ba6348ca0a75cc327480d480e9f408cfa9a29aad,
 tools/componentizer/native_set/native_version_btf.cpp,main,source IR intake used only by the deleted body-equivalence check,fab01ee78f0e07d8c14785025f7cb14500be3e57,
 tools/componentizer/native_set/native_version_btf.cpp,main,unique live symbol requirement for Native BTF publication,fab01ee78f0e07d8c14785025f7cb14500be3e57,
+arch/x86/kernel/alternative.c,smp_text_poke_transaction,existing text transaction refuses publication,6607edd6be35ddff017e21be2cdcd63b708dd56f,switching_protocol
+arch/x86/kernel/alternative.c,smp_text_poke_transaction,transaction pairs must be ordered and nonoverlapping,6607edd6be35ddff017e21be2cdcd63b708dd56f,switching_protocol
+arch/x86/kernel/alternative.c,smp_text_poke_transaction,transaction actual bytes must equal expected before bytes,6607edd6be35ddff017e21be2cdcd63b708dd56f,switching_protocol
+arch/x86/kernel/text-poke-epoch.c,text_poke_quiescent_transaction_locked,quiescent transaction pairs must not overlap,6607edd6be35ddff017e21be2cdcd63b708dd56f,switching_protocol
+arch/x86/kernel/text-poke-epoch.c,text_poke_quiescent_transaction_locked,quiescent transaction expected bytes must match current text,6607edd6be35ddff017e21be2cdcd63b708dd56f,switching_protocol
+kernel/kprobes.c,kprobe_text_reserve,reservation symbol extent and range preflight,6607edd6be35ddff017e21be2cdcd63b708dd56f,
+kernel/kprobes.c,kprobe_text_reserve,shared or exclusive text ownership overlap refusal,6607edd6be35ddff017e21be2cdcd63b708dd56f,
+kernel/kprobes.c,kprobe_text_reserve,existing probe overlap refuses text reservation,6607edd6be35ddff017e21be2cdcd63b708dd56f,
+kernel/kprobes.c,register_kprobe,reserved text ownership refuses new probe,6607edd6be35ddff017e21be2cdcd63b708dd56f,
+kernel/trace/ftrace.c,ftrace_reserved_filter,reserved entry refuses tracing filter,6607edd6be35ddff017e21be2cdcd63b708dd56f,
+kernel/trace/ftrace.c,ftrace_reserved_hash_update,reserved entry refuses shared hash updates,6607edd6be35ddff017e21be2cdcd63b708dd56f,
+kernel/trace/ftrace.c,ftrace_text_reserve,entry must be exact unused enabled-or-shared ftrace record,6607edd6be35ddff017e21be2cdcd63b708dd56f,
+kernel/trace/ftrace.c,ftrace_text_reserve,reservation disables future ftrace registration,6607edd6be35ddff017e21be2cdcd63b708dd56f,
+kernel/module/main.c,module_section_image_alloc,generated ELF sections inherit an additional RWX publication refusal,6607edd6be35ddff017e21be2cdcd63b708dd56f,
