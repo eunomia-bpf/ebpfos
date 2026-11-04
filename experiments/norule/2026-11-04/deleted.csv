@@ -337,3 +337,5 @@ kernel/bpf/btf_global_access.h,check_btf_global_access,if (len < 0 || len >= siz
 kernel/bpf/btf_global_access.h,check_btf_global_access,kernel global store lacks source authority: %s\n,c14ce510156dae949d58069d0c0289a7bf532254
 kernel/bpf/check_btf.c,check_protocol_loop_contract,unknown loop contract for func#%u\n,6938cc9370cf0fe95bda0435d60d36ad275834d9
 kernel/bpf/check_btf.c,check_protocol_loop_contract,kernel protocol loop contract requires CAP_SYS_ADMIN\n,6938cc9370cf0fe95bda0435d60d36ad275834d9
+kernel/bpf/core.c,bpf_adj_branches,if (!seq),300dccaf2ced607abe1568d3fc636a05c2f2ecb3
+kernel/bpf/core.c,bpf_jit_get_func_addr,if (bpf_native_seq_insn(insn)),300dccaf2ced607abe1568d3fc636a05c2f2ecb3
