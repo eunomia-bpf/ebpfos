@@ -1860,3 +1860,41 @@ export. Its kernel/source images and complete inputs remain preserved;
 full publication and rollback remain unproved. LIVE owns its next resource
 candidate, unexecuted at the report; TEST keeps the function table failed
 and starts no competing full job.
+
+## Borrowed-void kernel and declared oracle resources, November 4
+
+Question: does the current production source protocol run on the new borrowed-
+void kernel, and do its existing execution controls and declared native-oracle
+resource path retain their functional results?
+
+Setup: VABI1ba1fa749d pins candidate kernel cd2c6ce33 with its declared shared
+peer context. TEST runs the existing production source-protocol function check
+through make kvm-test on its retained image, using current extraction/codegen
+(including KOPS dependency retention). Fresh memory preflight is19GiB. The
+existing owner borrowed, nullable and Boolean KVM checks already exercise
+accepted execution and refusal controls on that image, so TEST adopts their
+receipts. LIVE28a2016c09 forwards the declared runtime memory/backing options
+to the existing native and replacement arms; TEST adopts its real untraced
+Native2 oracle without launching a duplicate large guest.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Current production source protocol | Pass;167.5668s outer,155.64s pytest | `results/test-20261104T053700Z/receipt-summary.json` |
+| Protocol behavior | Untagged rejects, native/verified tagged both return7; runtime scope mappings hold | Same receipt and verifier log |
+| Existing borrowed/nullable/Boolean execution checks | Pass;93.68s pytest; expected executions and negative refusals retain their results | `results/test-20261104T053926Z/owner-receipts.json` |
+| Native2 declared-resource oracle | Pass;17.07s untraced; BusyBox/virtio/observer checks retain original clock checks | Same adoption; owner `shared-ram-native-oracle-untraced/` |
+
+Central logs and exit receipts use the recorded run timestamps. Raw guest
+output and emitted controls remain retained; own completed scratch is removed.
+
+Limits: the kernel's before/after contexts include peer differences; these
+checks are not a matched header-only comparison or verifier proof. The native
+oracle establishes a resource class and workload result, not complete input
+loading, replacement publication or peak memory. The traced diagnostic oracle
+failed its TSC contract and receives no workload credit. No class replay,
+whole-image verified growth, frozen-rung producer swap or measurement follows.
+
+Conclusion: current production protocol and accepted execution behavior pass
+on the qualified borrowed-void image, and the declared native resource path
+has a real passing oracle. Full Native1 and Native2/AOT5 failed attempts keep
+their failed scope; corrected full rung3/rung4 acceptance remains pending.

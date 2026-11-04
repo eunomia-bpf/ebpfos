@@ -245,3 +245,6 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T051522Z,native1-private-callee-current-resource-path-kvm,pass,117.31362190749496,results/test-20261104T051522Z/owner-receipts.json,LINK-ae1b5ec07d
 20261104T051522Z,source-runtime-capture-kvm-owner-receipt,pass,32.887908935546875,results/test-20261104T051522Z/owner-receipts.json,KOPS-df0bf1db1d
 20261104T052346Z,full-native2-aot5-direct-input-owner-terminal,fail,3888.49,results/test-20261104T052346Z/failure-summary.json,LIVE5a74459d26/global-OOM-qualified
+20261104T053700Z,current-protocol-kvm-on-borrowed-void-kernel,pass,167.5667664948851,results/test-20261104T053700Z/receipt-summary.json,VABI1ba1fa749d/KOPSdf0bf1db1d
+20261104T053926Z,borrowed-void-candidate-kvm-owner-execution-controls,pass,93.68,results/test-20261104T053926Z/owner-receipts.json,VABI1ba1fa749d
+20261104T053926Z,native2-shared-ram-untraced-oracle-owner-receipt,pass,17.07,results/test-20261104T053926Z/owner-receipts.json,LIVE28a2016c09
