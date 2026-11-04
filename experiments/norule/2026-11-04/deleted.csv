@@ -339,3 +339,24 @@ kernel/bpf/check_btf.c,check_protocol_loop_contract,unknown loop contract for fu
 kernel/bpf/check_btf.c,check_protocol_loop_contract,kernel protocol loop contract requires CAP_SYS_ADMIN\n,6938cc9370cf0fe95bda0435d60d36ad275834d9
 kernel/bpf/core.c,bpf_adj_branches,if (!seq),300dccaf2ced607abe1568d3fc636a05c2f2ecb3
 kernel/bpf/core.c,bpf_jit_get_func_addr,if (bpf_native_seq_insn(insn)),300dccaf2ced607abe1568d3fc636a05c2f2ecb3
+kernel/bpf/fixups.c,bpf_jit_get_kop_payload,if (!tab),e4c933c28022eb4a6739c7d4ebf822738bf87a3b
+kernel/bpf/fixups.c,bpf_jit_get_kop_payload,if (!desc),e4c933c28022eb4a6739c7d4ebf822738bf87a3b
+kernel/bpf/fixups.c,bpf_jit_get_kop_payload,if (insn_index <= 0 || !bpf_kop_is_sidecar_insn(insn - 1)),e4c933c28022eb4a6739c7d4ebf822738bf87a3b
+kernel/bpf/fixups.c,bpf_validate_kop_proof_seq,if (!count || count > kop->max_insn_cnt),e4c933c28022eb4a6739c7d4ebf822738bf87a3b
+kernel/bpf/fixups.c,bpf_jit_get_call_exception,if (index < 1 || index >= prog->len),e4c933c28022eb4a6739c7d4ebf822738bf87a3b
+kernel/bpf/fixups.c,bpf_jit_get_call_exception,if (index + 1 >= prog->len),e4c933c28022eb4a6739c7d4ebf822738bf87a3b
+kernel/bpf/fixups.c,bpf_jit_get_call_exception,"if (branch->code != (BPF_JMP | BPF_JCOND) ||
+      branch->src_reg != BPF_MAY_GOTO || branch->dst_reg != 1)",e4c933c28022eb4a6739c7d4ebf822738bf87a3b
+kernel/bpf/fixups.c,bpf_jit_get_call_exception,if (kop->num_exentries != 1 || !kop->exception_entry),e4c933c28022eb4a6739c7d4ebf822738bf87a3b
+kernel/bpf/fixups.c,bpf_jit_get_call_exception,if (!bpf_pseudo_call(call) && !store),e4c933c28022eb4a6739c7d4ebf822738bf87a3b
+kernel/bpf/fixups.c,bpf_jit_get_call_exception,"if (branch->code != (BPF_JMP | BPF_JCOND) ||
+      branch->src_reg != BPF_MAY_GOTO ||
+      (branch->imm != 3 && (!store || branch->imm != 1)))",e4c933c28022eb4a6739c7d4ebf822738bf87a3b
+kernel/bpf/fixups.c,bpf_jit_get_call_exception,if (branch->dst_reg),e4c933c28022eb4a6739c7d4ebf822738bf87a3b
+kernel/bpf/fixups.c,bpf_jit_get_call_exception,if (target < 0 || target >= prog->len),e4c933c28022eb4a6739c7d4ebf822738bf87a3b
+kernel/bpf/fixups.c,bpf_validate_kop_single_entry,if (target < 0 || target >= count),e4c933c28022eb4a6739c7d4ebf822738bf87a3b
+kernel/bpf/fixups.c,bpf_fixup_call_args,KOperation calls are not allowed in non-JITed programs\n,e4c933c28022eb4a6739c7d4ebf822738bf87a3b
+kernel/bpf/fixups.c,bpf_fixup_call_args,instruction exception annotations require native JIT emission\n,e4c933c28022eb4a6739c7d4ebf822738bf87a3b
+kernel/bpf/fixups.c,bpf_do_misc_fixups,"if ((!insn->dst_reg && i + 1 >= insn_cnt) ||
+			    (insn->dst_reg && !i))",e4c933c28022eb4a6739c7d4ebf822738bf87a3b
+kernel/bpf/fixups.c,bpf_do_misc_fixups,orphan KOperation payload sidecar\n,e4c933c28022eb4a6739c7d4ebf822738bf87a3b
