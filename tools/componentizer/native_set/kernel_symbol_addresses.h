@@ -35,6 +35,41 @@ inline void describeNativeSymbolAddress(llvm::GlobalVariable &global,
       debug.getOrCreateArray(annotations)));
 }
 
+inline std::string nativeFunctionAddressName(llvm::StringRef target) {
+  return "__ebpfos_native_address_"+llvm::toHex(target);
+}
+
+// Retained providers can predate identity-derived relocation names. Normalize
+// their scalar externs before LLVM links external symbols by spelling; local
+// ordinal names from different modules do not identify the same native entry.
+inline void normalizeNativeFunctionAddressNames(llvm::Module &module) {
+  using namespace llvm;
+  for (GlobalVariable &global:module.globals()) {
+    if (!global.isDeclaration() || global.getSection()!=".ksyms" ||
+        !global.getName().starts_with("__ebpfos_native_address")) continue;
+    SmallVector<DIGlobalVariableExpression *,2> descriptions;
+    ebpfos::sourceGlobalDebug(global,descriptions);
+    std::optional<StringRef> target;
+    for (auto *description:descriptions)
+      if (auto name=ebpfos::nativeImportAnnotation(description->getVariable()->getRawAnnotations()))
+        target=name;
+    if (!target) continue;
+    std::string name=nativeFunctionAddressName(*target);
+    if (global.getName()==name) continue;
+    global.setName(name);
+    // Keep BTF VAR linkage with the actual ELF spelling, retaining the
+    // original target annotation, type, scope and declaration properties.
+    for (auto *description:descriptions) {
+      auto *old=description->getVariable();
+      auto *revised=DIGlobalVariable::getDistinct(module.getContext(),old->getScope(),
+          global.getName(),global.getName(),old->getFile(),old->getLine(),old->getType(),
+          old->isLocalToUnit(),old->isDefinition(),old->getStaticDataMemberDeclaration(),
+          old->getTemplateParams(),old->getAlignInBits(),old->getAnnotations());
+      description->replaceOperandWith(0,revised);
+    }
+  }
+}
+
 // NativeSet-bound function pointers retain their callable identity. Explicit
 // integer addresses and functions without a source/BTF binding use scalar
 // symbol relocations. An original entry keeps its native symbol even when its
@@ -119,7 +154,7 @@ inline void importNativeFunctionAddresses(llvm::Module &module,
     // Independently packaged providers share LLVM's external symbol namespace.
     // Preserve the actual address identity when those providers are composed.
     // Hex spelling is injective and cannot overlap LLVM's numeric suffixes.
-    std::string name="__ebpfos_native_address_"+toHex(target);
+    std::string name=nativeFunctionAddressName(target);
     auto *global=new GlobalVariable(module,Type::getInt8Ty(module.getContext()),false,
         function.hasExternalWeakLinkage() ? GlobalValue::ExternalWeakLinkage :
         GlobalValue::ExternalLinkage,nullptr,name);

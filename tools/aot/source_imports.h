@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../componentizer/native_import_names.h"
+#include "../componentizer/native_set/kernel_symbol_addresses.h"
 #include "../componentizer/native_set/native_symbol_relocations.h"
 #include "../componentizer/idioms/constant_copy_bytes.h"
 #include "llvm/IR/Verifier.h"
@@ -20,6 +21,7 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
                               bool *imported = nullptr, llvm::StringRef objectSource = {}) {
   using namespace llvm;
   auto *module = &target;
+  ebpfos::native_set::normalizeNativeFunctionAddressNames(target);
   SMDiagnostic diagnostic;
   std::unique_ptr<Module> objects;
   if (!objectSource.empty()) {
@@ -80,6 +82,7 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
         global.setComdat(nullptr);
       }
       if (auto *flags = source->getModuleFlagsMetadata()) source->eraseNamedMetadata(flags);
+      ebpfos::native_set::normalizeNativeFunctionAddressNames(*source);
       if (Linker::linkModules(*module, std::move(source), Linker::Flags::LinkOnlyNeeded))
         return false;
       auto *resolved = module->getGlobalVariable(name, true);
@@ -162,6 +165,7 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
         witness->copyMetadata(&global, 0);
       }
       if (name != essential) definition->setName(name);
+      ebpfos::native_set::normalizeNativeFunctionAddressNames(*source);
       if (Linker::linkModules(*module, std::move(source), Linker::Flags::LinkOnlyNeeded))
         return false;
       auto *resolved = module->getFunction(name);

@@ -599,6 +599,37 @@ def test_retained_package_closes_new_source_providers(tmp_path, refresh_symbols)
     prepare(tmp_path/'census', native, native_calls, build('../aot/census_unit.cpp'),
             '/usr/bin/llc-18', jobs=1, providers=tmp_path/'providers.json', native_symbols=boundary)
     assert 'helper' not in names(native_calls/'7/program.o')
+    # Old independently packaged providers used the same local ordinal for
+    # different native callback addresses. Compose their original tags before
+    # LLVM can merge the externs merely because their names happen to match.
+    compiler = build('../aot/census_unit.cpp')
+    for function, callback, body in (
+            ('address_root', 'first_callback', 'sink(first_callback)+address_helper(x)'),
+            ('address_helper', 'second_callback', 'sink(second_callback)+x')):
+        c_source = tmp_path/(function+'.c')
+        c_source.write_text('extern long sink(void (*)(void)); extern long address_helper(long); '
+                            f'extern void {callback}(void); long {function}(long x) {{ return {body}; }}')
+        lowered, packaged = tmp_path/(function+'.bc'), tmp_path/(function+'-load.bc')
+        subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm',
+                        '-c', c_source, '-o', lowered], check=True)
+        subprocess.run([compiler, lowered, function, packaged], check=True)
+        text = subprocess.check_output(['llvm-dis-18', packaged, '-o', '-'], text=True)
+        legacy = re.sub(r'__ebpfos_native_address_[0-9A-F]+', '__ebpfos_native_address', text)
+        ir = packaged.with_suffix('.ll');ir.write_text(legacy)
+        subprocess.run(['llvm-as-18', ir, '-o', packaged], check=True)
+    providers = tmp_path/'address-providers.json'
+    providers.write_text(json.dumps({'address_helper':str(tmp_path/'address_helper-load.bc')}))
+    boundary = tmp_path/'address-native.txt';boundary.write_text('sink\n')
+    composed = tmp_path/'addresses.bc'
+    subprocess.run([compiler, '--imports', providers, boundary,
+                    tmp_path/'address_root-load.bc', 'address_root', composed], check=True)
+    text = subprocess.check_output(['llvm-dis-18', composed, '-o', '-'], text=True)
+    for callback in ('first_callback', 'second_callback'):
+        name = '__ebpfos_native_address_'+callback.encode().hex().upper()
+        assert re.search('@'+name+r' = external', text)
+        assert f'name: "{name}", linkageName: "{name}"' in text
+        assert f'ksym:name:{callback}' in text
+    subprocess.run(['llc-18', '-filetype=obj', composed, '-o', tmp_path/'addresses.o'], check=True)
     _, before, closed = prepare_retained_source_provider(tmp_path/'private', refresh_symbols, private=True)
     assert 'helper' not in names(before/'7/program.o')
     assert 'helper' in names(closed/'7/program.o')

@@ -1651,3 +1651,65 @@ are in `results/live-scope/current-rungs/private-holder-plan/`. No complete
 transaction or guest above8GiB was started. Corrected A3/A4 receipts remain
 the condition for lifting the hold. Full all-copy C-definition coverage,
 full M4 and the true complete-transaction peak remain unknown.
+
+## Retained callback identity survives provider composition (2026-11-04)
+
+The finite rollback fault above is now explained and repaired. Original
+retained `entry_switch` provider `0_10087/load.bc` uses the LLVM extern
+`__ebpfos_native_address` for `entry_tables_publish`. Independently packaged
+`entry_native_pairs` provider `0_10090/load.bc` uses the same spelling for
+`entry_native_pair_order`. Their original `ksym:name:` annotations are
+correct and distinct. LLVM links external globals by spelling, so composing
+those providers merged the two references. In the actual failed detach
+holder, the sort wrapper consequently stores the publication callback as
+its comparator. `__sort_r` calls it with a `text_poke_pair`: the heap address,
+jump/NOP bytes interpreted as the tables pointer, and fault call trace all
+follow. This is an external relocation identity collision, not a missing
+fifth native argument or a context-lifetime diagnosis.
+
+The existing native-function-address module now normalizes retained annotated
+scalar externs with its existing injective target-hex naming scheme. The
+source-import linker does this on the target and each provider before either
+LLVM link site can merge declarations. ELF and BTF variable names move
+together; the native target annotation, source type/scope, declaration
+properties and all LLVM uses remain intact. No runtime code, eligibility
+filter, function exception or kernel change is introduced. Original provider
+inputs retain enough identity to repair composition without a new Source
+capture. The existing provider-closure host test now composes independently
+packaged legacy callback declarations and asserts both target identities,
+BTF linkage names and object emission; both existing parameter cases pass
+(34.31 seconds pytest, 39.623882 outer). Independent read-only review passes.
+
+The same deterministic 257 original roots are prepared against the complete
+retained provider map, with no failed row removed (342.384851 seconds). The
+new composed detach holder demonstrably stores `entry_native_pair_order` in
+the sort wrapper. Real AOT5/2048-MiB KVM then passes the existing entry
+replacement/rollback function check in 82.557993 seconds (82.21 pytest).
+All 257 programs load, 25 verified and 232 trusted. Its final owner receipt
+records **243 physical entries published and 243 restored in one real
+transaction**, with zero publication, restoration and pipeline errors. The
+14 unbound loads remain represented, rather than counted as replaced
+entries. The continuing source observer sees the original/replacement/
+original entry bytes, all 256 source outputs agree, and configured BusyBox
+and virtio stdout/stderr agree before, during and after replacement.
+
+This closes the finite publication/rollback blocker. It does not establish
+all-copy C-definition coverage, a complete-image M4 number, per-scope
+selection on the full rung images, or complete-transaction peak memory. The
+previous retained phase analysis still supplies sampled lower bounds, not a
+true full peak. Corrected A3 remains coordinator-stopped/pending and A4 was
+in full admission/export at this step's initial observation; the whole-image
+and above8GiB-guest hold remains in force.
+
+All own jobs are terminal. Own completed compiler/source/test scratch was
+removed after checking process references: **416690176 allocated regular-file
+node bytes reclaimed; PVC file bytes reclaimed 0**. Concurrent observed free
+space deltas are separately recorded and are not attributed to this cleanup.
+The exact next finite compact runtime is retained (5115326 regular-file
+bytes), with original plan/opaque sidecars and marker paths to its actual
+runtime objects. Previous causal evidence and all original/foreign/queued
+inputs remain untouched. Rebuild/rerun recipes, causal IR and objects,
+receipts, test commands, review and cleanup are under
+`results/live-scope/current-rungs/rollback-context/`. Next is finite scoped
+selection and remaining full-definition coverage integration while the
+complete-image hold remains.
