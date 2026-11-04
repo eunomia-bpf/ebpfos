@@ -2054,7 +2054,7 @@ int main(int argc,char **argv) {
       // Both fixed copies and literal-zero fills write the complete source
       // representation. Preserve each possible BPF-width partition of that
       // exact span, including source-written padding. No value fact follows;
-      // partial pointer slots and pointer-bearing unions still refuse, and
+      // partial pointer slots in any union alternative still refuse, and
       // every actual store keeps the verifier's type/lifetime checks.
       if(loadTable)if(auto *memory=dyn_cast<MemIntrinsic>(&instruction)) {
         auto *set=dyn_cast<MemSetInst>(memory);

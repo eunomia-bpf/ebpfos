@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "scalar_write_region.h"
+#include "union_representation_writes.h"
 
 namespace ebpfos {
 // A fixed source memory intrinsic writes object representation, including
@@ -30,9 +31,11 @@ inline bool bulkWriteRegion(const BTF &image,unsigned id,uint64_t offset,
       }
     }
   } else if(btf_is_union(type)) {
-    // Keep pointer-bearing/empty/opaque unions conservative. A byte clear
-    // must not select one alternative and overlook another pointer slot.
-    std::set<unsigned> members;result=btf_vlen(type) && image.scalarStorage(id,members);
+    // The coverage predicate is value-independent: a copied representation
+    // must cover whole pointer cells in every alternative, without choosing
+    // an active arm or supplying a stored-value fact. Empty unions refuse.
+    std::set<unsigned> members;result=btf_vlen(type) &&
+        (image.scalarStorage(id,members) || completeZeroPointerWords(image,id,offset,bytes));
   } else if(btf_is_struct(type)) {
     result=true;uint64_t begin=offset,end=offset+bytes;
     for(unsigned i=0;i<btf_vlen(type) && result;++i) {

@@ -1,0 +1,276 @@
+{
+  "compiler_source": {
+    "revision": "6fb3166a76f29b090d948bedd792231b053b3f73",
+    "free_g": "               total        used        free      shared  buff/cache   available\nMem:              31          11           0           0          19          19\nSwap:              0           0           0\n",
+    "started": 1793785039.3226168,
+    "sdk": "/var/tmp/uc2-w-copy/sdk",
+    "profile": "/var/tmp/uc2-w-copy/profile",
+    "jobs": 2,
+    "completed": true,
+    "finished": 1793785546.0688512
+  },
+  "product_diff": {
+    "header_additions": 6,
+    "header_deletions": 3,
+    "consumer_comment_only": true
+  },
+  "class_replay": {
+    "summary": {
+      "before": {
+        "roots": 4887,
+        "verified": 14,
+        "verified_names": [
+          "acpi_enforce_resources_setup",
+          "acpi_tb_get_rsdp_length",
+          "acpi_tb_validate_rsdp",
+          "acpi_ut_is_pci_root_bridge",
+          "btf_is_module",
+          "btf_is_projection_of",
+          "fw_devlink_setup",
+          "io_delay_param",
+          "license_is_gpl_compatible",
+          "nonx32_setup",
+          "parse_pci",
+          "rdrand_cmdline",
+          "regs_query_register_offset",
+          "serial_base_match"
+        ],
+        "field_authority": 1,
+        "classes": {
+          "native_call_contract": 4505,
+          "memory_bounds": 25,
+          "btf_prototype": 27,
+          "pointer_provenance": 257,
+          "btf_metadata": 20,
+          "memory_write_authority": 5,
+          "loop_bound": 4,
+          "verifier_limit": 9,
+          "offset_bounds": 3,
+          "verified": 14,
+          "field_authority": 1,
+          "other": 6,
+          "native_argument_width": 3,
+          "no_diagnostic": 4,
+          "pointer_member_access": 4
+        }
+      },
+      "after": {
+        "roots": 4887,
+        "verified": 14,
+        "verified_names": [
+          "acpi_enforce_resources_setup",
+          "acpi_tb_get_rsdp_length",
+          "acpi_tb_validate_rsdp",
+          "acpi_ut_is_pci_root_bridge",
+          "btf_is_module",
+          "btf_is_projection_of",
+          "fw_devlink_setup",
+          "io_delay_param",
+          "license_is_gpl_compatible",
+          "nonx32_setup",
+          "parse_pci",
+          "rdrand_cmdline",
+          "regs_query_register_offset",
+          "serial_base_match"
+        ],
+        "field_authority": 0,
+        "classes": {
+          "native_call_contract": 4505,
+          "memory_bounds": 25,
+          "btf_prototype": 27,
+          "pointer_provenance": 257,
+          "btf_metadata": 20,
+          "memory_write_authority": 5,
+          "loop_bound": 4,
+          "verifier_limit": 9,
+          "offset_bounds": 3,
+          "verified": 14,
+          "other": 7,
+          "native_argument_width": 3,
+          "no_diagnostic": 4,
+          "pointer_member_access": 4
+        }
+      }
+    },
+    "newly_verified": [],
+    "lost_verified": [],
+    "cache": {
+      "before": {
+        "aot_verdict_executed": 4887
+      },
+      "after": {
+        "aot_verdict_executed": 4887
+      }
+    }
+  },
+  "e6": {
+    "summary": {
+      "before": {
+        "post": {
+          "C_frontend_or_extraction_failed": 10,
+          "verifier_refused": 86,
+          "loader_failed": 5,
+          "verified": 1,
+          "codegen": 1
+        },
+        "pre": {
+          "C_frontend_or_extraction_failed": 11,
+          "verifier_refused": 85,
+          "loader_failed": 5,
+          "verified": 1,
+          "codegen": 1
+        },
+        "post_joint": 1,
+        "pre_defect_attributed": 0,
+        "field_authority": 1
+      },
+      "after": {
+        "post": {
+          "C_frontend_or_extraction_failed": 10,
+          "verifier_refused": 86,
+          "loader_failed": 5,
+          "verified": 1,
+          "codegen": 1
+        },
+        "pre": {
+          "C_frontend_or_extraction_failed": 11,
+          "verifier_refused": 85,
+          "loader_failed": 5,
+          "verified": 1,
+          "codegen": 1
+        },
+        "post_joint": 1,
+        "pre_defect_attributed": 0,
+        "field_authority": 1
+      }
+    },
+    "asymmetries": []
+  },
+  "original_native_roots": 97,
+  "current_original_lowerings": 97,
+  "candidate_C_versions": 206,
+  "frontend_or_extraction_stops": 21,
+  "selected_roots": 185,
+  "compiled": 183,
+  "codegen_stops": 2,
+  "class_source_delta": {
+    "before_rows": 1884496,
+    "after_rows": 1886855,
+    "added_rows": 2359,
+    "removed_rows": 0,
+    "function_additions": {
+      "map_set_for_each_callback_args": 78,
+      "check_mem_reg": 16,
+      "set_timer_callback_state": 77,
+      "set_callee_state": 240,
+      "msi_domain_ops_prepare": 33,
+      "x86_msi_prepare": 33,
+      "snapshot_page": 330,
+      "virtqueue_resize_packed": 124,
+      "native_stack_arg_at": 33,
+      "freader_init_from_file": 31,
+      "arch_dup_task_struct": 34,
+      "do_check_insn": 81,
+      "set_find_vma_callback_state": 78,
+      "pci_msi_prepare": 33,
+      "init_func_state": 47,
+      "maybe_widen_reg": 16,
+      "elv_rqhash_del": 2,
+      "requeue_pi_wake_futex": 38,
+      "set_task_work_schedule_callback_state": 77,
+      "mas_wr_store_entry": 32,
+      "tty_port_init": 18,
+      "bpf_mark_reg_unknown_imprecise": 16,
+      "alloc_vfsmnt": 2,
+      "dup_task_struct": 34,
+      "set_rbtree_add_callback_state": 76,
+      "copy_mnt_idmap": 89,
+      "tty_port_free_xmit_buf": 8,
+      "dup_iter": 21,
+      "set_user_ringbuf_callback_state": 95,
+      "set_loop_callback_state": 64,
+      "compat_set_desc_from_vma": 52,
+      "freader_init_from_mem": 31,
+      "__initstub__kmod_states__533_678_unbound_reg_init7": 16,
+      "check_stack_write": 17,
+      "check_kfunc_args": 16,
+      "virtqueue_resize_split": 94,
+      "__umount_mnt": 2,
+      "modify_user_hw_breakpoint_check": 3,
+      "ioapic_set_alloc_attr": 24,
+      "copy_irq_alloc_info": 33,
+      "mark_reg_invalid": 16,
+      "__mark_reg_unknown": 16,
+      "tty_buffer_free_all": 1,
+      "__init_single_page": 31,
+      "init_irq_alloc_info": 33,
+      "sanitize_ptr_alu": 16,
+      "maybe_fork_scalars": 15,
+      "uart_free_xmit_buf": 8,
+      "amd_pmu_init": 1,
+      "ptrace_signal": 4,
+      "file_init_path": 2,
+      "check_special_kfunc": 14,
+      "register_perf_hw_breakpoint": 3,
+      "bpf_mark_reg_not_init": 16,
+      "ptrace_setsiginfo": 4,
+      "vfs_open": 2,
+      "blk_rq_init": 4,
+      "prepare_creds": 2,
+      "do_o_path": 2,
+      "elv_rqhash_reposition": 2,
+      "get_signal": 4,
+      "prepare_kernel_cred": 2,
+      "do_dentry_open": 2,
+      "inode_init_once": 4,
+      "p6_pmu_init": 1,
+      "init_hw_perf_events": 1,
+      "zhaoxin_pmu_init": 1,
+      "elv_rb_add": 2,
+      "__d_alloc": 1,
+      "mnt_add_to_ns": 2,
+      "knc_pmu_init": 1,
+      "tty_buffer_init": 1,
+      "p4_pmu_init": 1
+    }
+  },
+  "e6_source_delta": {
+    "before_rows": 4468,
+    "after_rows": 4484,
+    "added_rows": 16,
+    "removed_rows": 0,
+    "function_additions": {
+      "check_mem_reg": 16
+    }
+  },
+  "negative_controls": {
+    "native49": "loader EINVAL without verifier logs; no safety credit",
+    "native48": "four actual verifier refusals"
+  },
+  "e7": {
+    "receipt": "/workspaces/vpointer-inputs/composed-20261104T092025Z/record/results.csv",
+    "observed": 1793792707.804585,
+    "targets": 25,
+    "verified_targets": []
+  },
+  "scope": "captured current-main compiler sources plus W on fixed Native49 and Native48 images; no current-main kernel/verifier composition or whole-image share",
+  "cleanup_workspace_allocated_bytes_so_far": 7077892096,
+  "raw": "results/uc2/w-copy-05",
+  "e6_raw": "results/uc2/w-copy-05-e6",
+  "threat_model": "admission catches modeled bugs, not malice",
+  "input_upper_bound_allocated_bytes": 18605244416,
+  "input_upper_bound_basis": "prior conservative17791541248 plus entire current input dirs813703168; no subtraction for this step Workspace cleanup",
+  "cleanup": {
+    "workspace_allocated_bytes": 7077892096,
+    "node_allocated_bytes": 3208290304,
+    "total_allocated_bytes": 10286182400,
+    "scratch_removed": true,
+    "receipts": [
+      "cleanup-first.json",
+      "cleanup-old-guests.json",
+      "cleanup-old-replays.json",
+      "cleanup-final.json"
+    ],
+    "prior_step_cleanup_excluded": true
+  }
+}
