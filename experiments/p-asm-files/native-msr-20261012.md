@@ -22,7 +22,7 @@ four-CPU/1-GiB guests, including two earlier candidate diagnostics, were
 reclaimed under owned 240-second bounds. Final candidate controls supply the
 CSV; seed words do not prove adjacent writes. No whole-image batch ran.
 
-Existing [ABI](../../docs/lessons/bpf-call-abi.md) and
-[input-path](../../docs/lessons/measurement-identity-drift.md) lessons record
+Existing [ABI](../../archive/lessons/bpf-call-abi.md) and
+[input-path](../../archive/lessons/measurement-identity-drift.md) lessons record
 the two fixes and retained failures; earlier loader stops remain distinct
 from final verifier rejections.

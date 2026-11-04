@@ -60,7 +60,7 @@ actual store kind and the ordering effects of the source completion operation;
 replacing an atomic count with individual flags is not merely a change in
 bookkeeping for this fixture. The count also serializes writers on one word;
 this experiment measures no isolated cost or general minimum protocol.
-[Lesson](../../../../../docs/lessons/collecting-completion-versus-remote-store-order.md).
+[Lesson](../../../../../archive/lessons/collecting-completion-versus-remote-store-order.md).
 
 Identity: native Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63, built
 2026-10-03 23:25:12 UTC, GCC 13.3.0 / GNU ld 2.42. Guest CPU `AuthenticAMD`,

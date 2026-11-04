@@ -1,0 +1,286 @@
+## Infrastructure
+
+- [Whole-rung runtime input resources](rung-runtime-input-budgets.md) — Preserve workload disk order and derive retained descriptor headroom from the actual transaction when sysctl is absent.
+
+- [BusyBox shell tool selection](busybox-shell-tool-selection.md) — Staging GNU readlink and PATH alone did not satisfy Linux config merging under BusyBox; the focused guest also needed the intended host shell.
+
+- [Empty BPF info arrays](zero-length-bpf-info-tail.md) — A zero count still carried a nonzero appended pointer and older kernels returned E2BIG; preserve the zero-tail contract.
+
+- [A syscall observer already owned the tracing child](nested-ptrace-observation.md) — Explicit TRACEME releases the task from the outer observer; detached syscalls receive no observation credit.
+- [Repeated line splits copied the remaining serial buffer](serial-line-suffix-copy.md) — Splitting a completed batch once preserves readiness events and partial tails while avoiding repeated suffix copies; paired timings remain host diagnostics.
+- [Completion preceded archive closure](archive-completion-before-close.md) — A consumer observed a completed trial before its compressed archive was readable.
+- [A section dump rewrote its input ELF](objcopy-dump-rewrites-input.md) — Implicit objcopy output changed container bytes during a diagnostic; explicit distinct output preserves canonical inputs.
+- [A generated BTF header was included twice](btf-fixture-header-repeat-inclusion.md) — A missing include guard stopped actual consumer compilation before KVM; the C++ generator now emits the guard.
+- [A controller timeout did not own its KVM guest](orphaned-kvm-guests.md) — Controller death orphaned QEMU; independently timed, parent-owned guests and bounded shutdown reclaim them.
+- [A present guest runner still needed its ELF interpreter](guest-runner-library-dependencies.md) — BusyBox-only initramfs needed a static runner and libelf's actual zstd dependency; setup failure ran zero cases.
+
+- [BTF fields append to the last record](btf-builder-appends-last-record.md) — Interleaved struct construction left the first control record empty; finish its fields before adding another type.
+
+- [Inline MSR reads add their own exception records](inline-msr-reads-add-exception-records.md) — A two-record host expectation omitted inline RDMSR recovery entries and failed after a successful guest, requiring an audit repair rather than another run.
+- [A PTE value's integer type must match its print format](pte-value-print-format-type.md) — Equal-width integer types failed the format check before KVM, and casting the printed value repaired the diagnostic without changing PTE operations.
+- [Kernel CPU capacity was required to equal the test topology](kernel-cpu-capacity-versus-test-topology.md) — The compiler guest runner replaced an exact four-CPU build limit with capacity of at least four, retaining its actual four-CPU boot observation.
+- [A sequential tar reader stopped at concatenated gzip members](concatenated-gzip-tar-stream-reader.md) — Separate gzip decoding and sequential tar interpretation recovered complete cached verdicts after the first audit reader failed.
+- [A saved-verdict audit retained entire decoded archives](archive-audit-retained-whole-decoded-inputs.md) — Streaming complete records reduced full-audit and report-refresh memory while preserving saved named verdicts and gzip footer checks; neither control measured a speedup.
+- [A tar file object lost the input name used by its recorder](tar-file-object-lost-input-name.md) — An empty name produced zero captured members until instrumentation retained the actual archive input.
+- [A malformed no-debug fixture failed before the intended exclusion](debug-removal-invalidated-ir-fixture.md) — Duplicate-comma IR failed parsing until LLVM debug stripping produced valid negative input.
+- [A history-buffer bound must precede its indexed read](px1-reader-history-buffer-bound.md) — A fortified host diagnostic rejected unchecked remaining-length arithmetic before any guest ran.
+- [An IRQ stub used a header-local trap marker after it was undefined](irq-entry-header-local-trap-marker.md) — A post-include IRQ macro used an undefined private marker; the same literal repaired source scope, without a retained build or IRQ result.
+- [Claiming an I/O resource did not reserve boot RAM](io-resource-claim-versus-boot-ram-reservation.md) — Early allocator reservation and later staging ownership are separate; old memmap control already excluded the RAM.
+- [Build-wiring text extraction omitted repeated Make declarations](make-target-text-extraction.md) — Historical parser repaired for adjacent declarations; active commands and execution were not established.
+- [A final index check crossed the review's publication snapshot](shared-index-maintenance.md#index-check-crossed-publication-snapshot) — Later pending entries enlarged a fixed review's link scope; explicit publication membership preserved both the evidence boundary and concurrent lines.
+- [A raw archive disappeared between enumeration and inspection](concurrent-raw-removal-during-inventory.md) — Concurrent published retirement made a directory observation stale; the inventory retained prior evidence and continued without claiming another lane's freed space.
+
+- [Guest power-off cut off a completed export](serial-poweroff-tail-loss.md) — A zero exit lacked the archive tail; a separately rerun delayed shutdown supplied the complete checksummed export.
+- [Assembly examples added tabs to an unquoted table](unescaped-tabs-in-assembly-tables.md) — Reading the writer's fixed leading fields preserved trailing assembly text instead of dropping extra cells.
+- [An unused no_llseek initializer blocked a native control build](removed-no-llseek-fixture.md) — Removing an unused obsolete file-operation initializer repaired a host build without changing the release experiment.
+- [A fixture helper collided with Linux's process-entry declaration](fixture-helper-collided-with-linux-entry.md) — Renaming a private helper repaired a real-header build failure before any notifier guest execution.
+- [The libbpf BTF reader exposes function linkage through vlen](px2-btf-function-linkage-is-vlen.md) — A userspace reader needed the public kind-specific accessor after a kernel-style helper name failed to compile.
+- [LLVM metadata operands needed the explicit mutation API](llvm-metadata-operands-are-not-mutable-range.md) — A host comparison helper needed replaceOperandWith after const operand iteration rejected assignment.
+- [A void pointer has no concrete BTF pointee to resolve](px2-btf-void-pointee-is-type-zero.md) — The host reader had to recognize BTF type zero as void before concrete pointee resolution.
+- [A switch break on an else line stopped the native build](kbuild-misleading-switch-break.md) — Misleading switch indentation failed Kbuild before any guest execution, and the corrected attempt retained separate evidence.
+
+- [Renaming a generated package left its manifest pointing at staging files](published-manifest-retained-staging-paths.md) — Historical CLI consumer caught stale staged request paths; final-package path resolution remains a build obligation, not an admission result.
+- [A package mismatch inherited an unrelated system-call error](artifact-mismatch-inherited-stale-errno.md) — Historical loader separates failed fstat from wrong type/size; error attribution remains relevant to compiled-runtime diagnostics.
+- [An unmodified machine-file restart lost an inline branch label](mir-roundtrip-inline-branch-labels.md) — The normal BPF object emits, but its unchanged machine-file restart fails before the proposed optimization; preserve the branch and exclude that diagnostic route.
+- [BPF disassembly needs the emitted target features](bpf-disassembly-needs-target-features.md) — LLVM 18 default output hid an executed v3 32-bit atomic as unknown; selecting the emitted CPU repairs the report on identical bytes.
+- [Removing a disassembly label also removed branch operands](px2-disassembly-label-removal-ate-branch-operands.md) — Restricting symbol annotation removal restored complete guard text while encoded instructions and KVM results remained intact.
+
+- [A probe used a linker-map filename that did not exist](probe-used-nonexistent-linker-map.md) — The failed producer and empty result remain separate from the corrected source query.
+- [The MC-index extract expected the wrong function-name key](mc-index-extract-used-wrong-function-key.md) — Correcting the report field repaired CSV publication without changing the compiler outcome.
+
+- [A generic affinity request can be overwritten at kernel thread startup](kthread-startup-overwrites-generic-affinity.md) — Pre-wake kthread binding repaired observed cross-trial migration that within-trial CPU checks missed.
+- [A serializer fixture expected metadata the extractor did not copy](unit-context-control-expected-uncopied-metadata.md) — Testing retained source attachments isolated the serializer from an unsupported upstream metadata expectation.
+- [The synthetic request used a stale subprogram size](generated-call-stride-lagged-body-size.md) — Subprogram stride repaired; fixed synthetic KVM runs supply placement evidence, not Linux workload execution.
+- [Unused context metadata names invalidated unit hashes](context-metadata-kind-cache-invalidation.md) — Identical printed to_ratio IR had different bitcode kind tables; the active compiler checkpoint recorded zero original input-hash matches.
+- [vmalloc page lookup needs the mm declaration header](vmalloc-page-lookup-needs-mm-header.md) — A native fixture failed before KVM until it included the actual frozen declaration header, separately from its later successful guest.
+- [A global extraction range became a small per-shard workload](sharded-extraction-range-amplification.md) — Larger bounded windows reduced actual image parses while preserving every measured unit and graph row; single-reader memory increased and complete rerun latency remains separate.
+- [A hardlink saved file data but still added archive bytes](hardlink-payload-versus-archive-size.md) — Zero file payload still needs a newc header, pathname and padding; the reported zero-byte claim is corrected by source arithmetic.
+- [A passing end record can outlive missing case records](printk-buffer-drops-completed-cases.md) — The printk ring overwrote 64 completed case records before a valid archive exported the surviving tail.
+- [A larger printk ring does not prevent a long case record from being truncated](printk-record-limit-truncates-case-fields.md) — A per-record reservation limit dropped case suffixes even with every message present; shorter joined records retained the measurements.
+- [The Workspace image assumed its builder supplied an architecture](workspace-build-missing-target-architecture.md) — An amd64 default repaired absent-argument selection; the external builder invocation and startup outcome remain unreported.
+- [A clear-DF control triggered objtool's redundant-CLD diagnostic](objtool-redundant-cld-in-controls.md) — Separate assembly paths preserved both tested flag modes and cleared the build warning without changing the measured outcomes.
+- [BTF did not supply the kfunc’s executable address](btf-did-not-supply-kfunc-address-resolution.md) — The tiny diagnostic configuration needed the actual symbol resolver as well as BTF; no dedicated guest success was recorded.
+- [A filesystem path did not name the retained tar member](retained-archive-layout.md#archive-member-root-versus-filesystem-path) — An extra results prefix failed archive validation while raw stayed intact until corrected member-relative lookup passed.
+- [Parent repository access did not configure the kernel repository](parent-repository-access-did-not-cover-kernel.md) — Repository-specific key names and SSH routes repaired the setup gap; no original access error or successful push was retained.
+- [A readable metadata file still depended on its parent directory](readable-file-versus-directory-search-permissions.md) — Explicit directory setup complemented the file mode; the old access diagnostic and outcome remain unreported.
+- [Readable host BTF was preferred over the target kernel's types](host-btf-versus-target-kernel-types.md) — Target-first declarations and later admission-kernel BTF repaired source selection; build setup and modified-kernel labels supply no stock verdict.
+- [Host BPF setup failed before verifier admission](host-bpf-capabilities-versus-guest-verdict.md) — Host arena-map EPERM occurred before any program verdict on the intended guest.
+- [Workload fixture IDs split or shared a result directory](workload-fixture-id-result-collision.md) — Whitespace tokenization and duplicate path names changed invocation grouping before any guest verdict.
+- [A prepared retry reused an obsolete native oracle](prepared-native-oracle.md) — Rebuilding the changed native initializer restored 64/64 insertion snapshots; cached preparation had retained an earlier executable.
+- [Linking a few functions still read every image body](eager-image-reading-for-selected-functions.md) — Lazy body materialization reduced selected host link time while preserving actual prototypes, storage and output bytes.
+- [Report workers need an importable module](report-worker-module-import.md) — A dynamic module alias failed multiprocessing lookup after inventory publication; the normal CLI completed the report batch.
+- [A scoped compiler replay omitted the stage's BTF input](scoped-compiler-stage-environment.md) — Replaying command text without its required BTF environment stopped preparation before the intended compiler comparison.
+- [Package member order did not establish the declared file](package-member-order-versus-declared-section.md) — Section lookup removed positional selection but left an inferred producer/loader prefix mismatch.
+- [A fixed boot reservation did not follow generated image size](fixed-boot-reservation-versus-generated-image.md) — Both QEMU paths now derive reservation capacity from actual image bytes; no overflow execution was recorded.
+- [A string parameter attribute used the enum-only LLVM query](llvm-string-parameter-attribute-query.md) — Two host builds failed on the attribute API before the separately recorded source-width admission and execution controls.
+
+- [A workload-label replacement changed a C++ library identifier](workload-label-replacement-changed-library-identifier.md) — An unrestricted label edit failed the host build before the separately recorded native KVM retry.
+
+- [A loaded probe module read a kernel member at the wrong offset](probe-module-image-member-offsets.md) — A later structure member differed between observer headers and the boot image despite matching earlier offsets.
+
+- [Concatenated JIT bytes lost the functions’ address layout](concatenated-jit-export-lost-function-layout.md) — Native byte offsets did not preserve gaps between actual compiler-guest function allocations.
+- [Preparation cache hits still repeated large recursive source walks](repeated-recursive-source-closure-walks.md) — Shared recursive-group closures preserved complete graph facts while reducing scoped host traversal time.
+
+- [The selected self-IPI method did not construct an NMI request](x2apic-self-ipi-nmi-request.md) — Observed handler delivery and the selected APIC driver distinguished a failed vector-only setup from the corrected NMI request.
+
+- [Overlapping session snapshots were treated as divergent tasks](append-only-session-merge-collisions.md) — Count addition rejected identical or append-only versions of the same development history.
+- [An explicit compiler input was still treated as a build output](explicit-compiler-path-built-as-output.md) — An unconditional producer dependency rebuilt an overridden executable path.
+- [Guest launch prerequisites failed without a useful diagnostic](silent-guest-launch-preconditions.md) — Bare shell tests hid which preparation condition failed before QEMU.
+- [Replacing the import resolver broke the test framework's next patch](mock-import-resolver-self-interference.md) — A global resolver mock redirected fixture setup before the orchestration handoff test could run.
+- [Compiler fixtures lagged the committed call contract](compiler-fixtures-lagged-call-contract.md) — Positional arguments and required metadata lagged the actual tool before its pointer controls ran.
+- [A Boolean control read the whole return byte instead of the declared bit](boolean-ffi-result-width.md) — Matching the LLVM result declaration to the C Boolean ABI repaired a host oracle whose meaningful low bits already agreed.
+- [A QMP transport exception masked the guest's reported outcome](qmp-transport-failure-masked-guest-outcome.md) — A dead diagnostic connection raised a traceback and obscured the original outcome.
+- [Two unbounded option values produced different cache recipes](unbounded-option-cache-recipe.md) — Reusing the recorded CLI option repaired a diagnostic cache miss before unchanged restore timing began.
+- [A remote SMP callback ran with IRQs disabled outside hard interrupt context](smp-callback-task-context.md) — Actual context counters corrected a failed fixture assumption without relaxing source or verifier rules.
+- [A cgroup-wide clear coupled supposedly independent registry tests](clear-scope-coupled-independent-tests.md) — An operation that clears an entire registry cannot be treated as removing one test object when several independent test cells share that registry.
+- [A rejected load retained its logs but lost the producer object](failed-producer-object-retention.md) — Failure-path retention now preserves actual producer inputs while the earlier missing object remains unavailable.
+- [Git-quoted filenames omitted whole historical documents](git-quoted-paths-omitted-unicode-documents.md) — Git’s quoted path display hid eight Chinese-named reviews until literal filename coverage was checked.
+- [A reader restart left record references ahead of their files](reader-restart-unpublished-records.md) — Recovery published complete local analyses and extracts before cleanup could rely on their inventory references.
+- [An inventory rewrite exposed an incomplete CSV row](inventory-page-rewrite-exposed-partial-row.md) — Atomic page replacement preserves complete reader input and the prior bytes when publication fails.
+- [Retention text replaced the data-index CSV links](data-index-retention-cell.md) — A trailing Markdown pipe made a negative cell index select the extract links; the repaired row restores all pushed companions.
+- [A numbered failure reason was filtered as an instruction trace](numbered-failure-text-filter.md) — Instruction-syntax filtering recovered omitted missing-map reasons from retained raw before cleanup.
+- [Compact archival dropped metadata needed to reproduce the report](retained-archive-layout.md#compact-archive-lost-report-metadata) — Retaining actual report inputs kept live and archived checkpoint extracts equal.
+
+- [A private native call referenced an unavailable module thunk](private-kernel-call-module-thunk.md) — The generated private call failed module linking despite a usable address and matching compiler version.
+
+- [A reduced reproducer omitted the provenance relation machinery](minimal-fixture-omitted-provenance-relations.md) — Mandatory positive relation populations could stop a reduced input before its target failure; the later shape reference was explicitly non-runnable.
+- [A shadowed local variable stopped slab image generation](generator-variable-shadowing.md) — An orchestration generator can fail before producing an image because a local variable accidentally replaces another value.
+- [Whole-image cleanup lacked publication of its analysis and CSV](raw-retention-before-data-publication.md) — September test cleanup could erase its sole console; October retention publishes analysis/CSV before deletion and preserves payloads on publication failure.
+- [Refreshing absent raw replaced published observations](refresh-overwrote-published-observations.md) — A later absence-marker refresh deleted recovered key fields and misdescribed the retired archive as reread.
+- [A data refresh deleted CSVs still owned by live reports](refresh-deleted-report-owned-extracts.md) — A retained-raw refresh removed core and verdict tables that its generic replacement did not reproduce.
+- [QEMU exit status was confused with the guest outcome](qemu-exit-ignored-after-success-markers.md) — Six shell decisions, later diagnostic rejection and debug-exit decoding remain separate from actual guest/artifact completion.
+- [Some compiler result tables have no header row](headerless-result-tables.md) — Positional retention repaired dropped first records while marking information that duplicate inferred keys could not recover.
+- [Duplicate output keys can overwrite inputs or observations](case-input-snapshot-name-collision.md) — Ordered source-schema recovery preserves both colliding fields and original failures before dictionary construction loses a value.
+- [Comparing whole records double-counted refined write sites](write-site-identity-versus-record-refinement.md) — Matching the producer’s site identity separates changed storage descriptions from resolved or new writes.
+- [Blank table separators are not malformed records](blank-table-separators-are-not-records.md) — Skip empty parsed records while preserving empty cells and blank lines inside quoted fields.
+- [Outcome columns were omitted from table counts](result-outcome-column-selection.md) — Named admission and historical-stage columns needed explicit selection to survive aggregation into small key-data extracts.
+- [An interrupted replay left its request outside the pending queue](interrupted-replay-request.md) — The running marker stranded a failed request, requiring explicit incomplete evidence and a separate fresh timing trial.
+- [Equivalent JSON records produced different identity bytes](dictionary-order-dependent-record-digest.md) — Sorted compact serialization repaired one recorded replay contract; host round-trip consistency is distinct from admission and the original raw failure remains unrecovered.
+- [Cached compiler bytes lost their executable mode](cached-output-lost-executable-mode.md) — Identical restored driver bytes were unusable until build-cache reuse restored executable permissions.
+- [A cached stage output was not yet a file](deferred-stage-output-needs-materialization.md) — Completed callbacks can receive deferred outputs; the existing cache supplies their identity or materialized bytes.
+- [A zero-byte cached output interrupted a whole-image replay](damaged-generated-cache-output.md) — Retained invalid bytes triggered producer recomputation; interrupted replay time remained explicitly incomplete.
+- [One metadata lock serialized independent cache input reads](cache-global-hash-lock.md) — Moving hashing outside the digest-map lock restored independent reads without a measured whole-image speedup.
+- [A text wrapper queried an absent tar-stream method](streaming-tar-text-wrapper.md) — Decoding sequential binary member lines avoided a seekability query that stopped CSV extraction.
+- [Guest outcomes inside nested archives](retained-archive-layout.md#nested-guest-log-archives) — The outer console omitted retained DMA observations until the reader streamed nested guest-log members with their source coordinates.
+- [Default CSV line endings failed the Git whitespace check](csv-writer-git-whitespace.md) — An explicit LF record terminator preserved parsed values and repaired publication formatting.
+- [A language package changed the English PDF section labels](language-package-changed-english-section-labels.md) — A document package can alter generated headings even when all authored prose is English.
+- [Successful printing masked a failed report expression](command-substitution-error-masked-by-output.md) — A shell command that prints the result of a failed command substitution can itself succeed.
+- [Cached FUSE backing descriptors exceeded inherited file limits](fuse-descriptor-cache-inherited-rlimits.md) — An optimized FUSE baseline can retain a descriptor for each cached inode and exhaust its inherited open-file budget.
+- [A long guest command displaced the root-mount arguments](encoded-guest-command-truncated-boot-arguments.md) — Passing repeated long artifact paths through an encoded guest command can exhaust the kernel command line.
+- [A conditional subshell suppressed Bash failure exit](conditional-subshell-errexit.md) — An unconditional inner stage restored early failure exit; outer status handling recorded the stage without claiming a new guest run.
+- [Runtime packaging did not preserve compiled absolute paths](embedded-build-paths-in-runtime-bundle.md) — An executable bundle is not necessarily relocatable.
+- [A variable-length directory record used the wrong header size](variable-dirent-header-size.md) — A directory record with a trailing variable-length name must be parsed from the name field’s offset.
+- [Inherited pipe ends prevented a barrier from seeing child failure](inherited-barrier-pipe-writers-hid-child-failure.md) — A parent waiting for a child’s ready byte can block after that child exits if another process retains an unused write end of the pipe.
+- [A shared helper search path selected the wrong audit module](../../docs/lessons/px2-prototype-helper-import-shadowing.md) — Changing import order redirected postprocessing to WK's audit after the prototype's guest results were complete.
+- [The declared-input map could not hold the planned workload](policy-map-capacity-versus-workload-scale.md) — A workload can be correct at small scale while its policy representation cannot encode the full planned input set.
+- [Multiline Make arguments gained leading whitespace](multiline-make-call-leading-whitespace.md) — A multiline Make call can pass indentation as literal argument bytes.
+- [Recursive evidence counts escaped direct-boot validation](recursive-evidence-count-versus-direct-validation.md) — A validator can count recursively discovered files while checking only direct boot directories.
+- [Published analysis bundles omitted their replay inputs](published-summary-without-replay-inputs.md) — Portable replay inputs and console facts are distinct; the old guest artifact identity escaped reboot, but its byte handoff was not implemented.
+- [An analyzer failure rewrote completed collection as failed](analysis-failure-versus-collected-run.md) — Expensive guest collection and repeatable analysis have separate failure boundaries.
+- [The service runner depended on a disabled proc interface](proc-children-runtime-dependency.md) — A workload runner can time out before its advertised readiness probe when an earlier process-observation step requires a kernel configuration option that the guest lacks.
+- [The first IR definition was not consistently the measured function](ir-function-order-reporting.md) — Linkage changed definition order, so the report needed the named recurrence rather than the first body.
+- [A path was written into JSON without escaping](unescaped-path-in-json-observation.md) — A valid filesystem pathname can contain characters that require JSON escaping.
+- [The FUSE directory callback ignored continuation offsets](fuse-readdir-offset-continuation.md) — A directory larger than one FUSE reply needs the callback to resume at the supplied offset.
+- [Guest Git rejection silently left kernel metadata empty](guest-git-ownership-empty-metadata.md) — A command substitution can yield an empty value after its subprocess fails while the surrounding recipe still succeeds.
+- [Each experiment copied its privileged lifecycle](copied-privileged-experiment-lifecycle.md) — Shared C helpers and host completion fixed copied lifecycle paths; Agent helpers and incomplete preparation remained explicit.
+- [A process matcher selected its own shell command](process-command-text-self-match.md) — Literal search strings in the invoking shell matched its own argument text.
+- [A debug fragment covered the entire variable and invalidated the fixture](debug-fragment-whole-variable.md) — LLVM rejected the metadata control before it could test whether a valid partial source description was usable.
+- [Host benchmark overrides were not forwarded to guest Make](host-knobs-not-forwarded-to-guest.md) — An orchestration variable set on the host does not automatically configure a new Make invocation inside a VM.
+- [The guest overlay could not serve as an OverlayFS upper](overlayfs-upper-on-guest-overlay.md) — A writable guest path is not necessarily a supported upper filesystem for another OverlayFS mount.
+- [A Make recipe lost status in the next shell](make-recipe-shell-status-lifetime.md) — Variables assigned in one Make recipe shell do not survive into a later recipe line’s shell.
+- [The FUSE control needed a feature absent from the guest kernel](guest-module-with-skip-modules.md) — A host filesystem control can work while the guest lacks its kernel implementation.
+- [A chained helper failure lost its negative error code](negative-return-versus-errno.md) — A helper returning a negative error code need not set errno.
+- [Archive hashes were recorded without checking the input](recorded-checksum-without-validation.md) — Recording a downloaded archive’s hash does not establish that it matches the intended source input.
+- [A native loader must use the eBPF instruction member](native-bpf-instruction-array.md) — Equal instruction sizes did not make classic socket-filter fields suitable for binding eBPF call relocations.
+- [Ordinary build cleanup included experiment results](build-clean-included-results.md) — A cleanup target that removes saved observations along with rebuildable outputs destroys the evidence needed to review a run.
+- [A workload build searched the parent repository](parent-git-discovery-pollutes-build-trace.md) — A source tree extracted inside another repository can discover the outer Git metadata.
+- [The static-library target omitted changed source dependencies](static-library-source-dependencies.md) — A runner can link an existing library archive even after its source has changed when the build graph omits those dependencies.
+- [Instruction descriptors exhausted the callable kfunc registry](koperation-registry-counted-as-callable-kfuncs.md) — Separate bounded registries retain descriptor flags and ordinary-call refusal without changing program verification limits.
+- [A shared LLVM plugin needed position-independent libbpf objects](pic-libbpf-shared-llvm-plugin.md) — Selecting PIC library objects repaired host plugin preparation without supplying a verifier or memory-model result.
+- [A catalog generator was supplied as an LLVM pass plugin](generator-used-as-llvm-pass-plugin.md) — A source with a command-line main reached opt as a shared pass artifact and failed its entry-point lookup before emission.
+- [Kernel command-line text was counted as a panic](kernel-commandline-versus-failure-record.md) — Searching boot logs for a failure word can match configuration text rather than a failure event.
+- [Repeated run-ID expansion could split host and guest outputs](recursive-run-id-expansion.md) — A dynamically generated Make variable can produce different values at separate expansions.
+- [BTF generation crashed with the default debug format](btf-generator-debug-format-crash.md) — The early kernel build retained BTF through a DWARF4 workaround; finding pahole and requesting a config fragment did not establish completed type generation.
+- [Distilled module BTF had several matching base types](distilled-module-btf-ambiguity.md) — IRQ fixtures failed at module load before exercising their gate.
+- [Citations remained undefined without a bibliography command](missing-bibliography-command.md) — A bibliography database does not make citations render by itself.
+- [Fixing the Dockerfile path would have broken its build context](dockerfile-path-versus-build-context.md) — A Docker build’s Dockerfile location and input context are separate.
+- [An available tool environment lacked its build dependencies](guest-image-without-build-tools.md) — Guest build dependencies, LLVM development headers and explicit bpftool selection are preparation facts; missing historical tool/build outcomes remain scoped.
+- [A Make dry-run executed recursive recipes](recursive-make-dry-run.md) — Recursive recipe lines can run surrounding commands under `-n`; the historical `help` database check was scoped to its selected target.
+- [Kbuild target-specific linker flags](kbuild-target-linker-flags.md) — Calling the final link helper directly drops the native target’s private exports; x86 boot rejects 4 KiB LOAD alignment. Command-line injected targets also need to leave recursive default goals intact.
+- [A source wildcard compiled generated module files](generated-module-source-wildcard.md) — External kernel-module builds leave C files beside sources.
+- [A booted guest was not ready to run the workload](guest-boot-versus-service-readiness.md) — Cloud-init completion and a login prompt do not establish that the host can execute commands or access the shared filesystem inside a guest.
+- [The selected QEMU binary lacked the network backend](qemu-build-missing-network-backend.md) — System QEMU cleared startup; guest readiness and later compat preparation remained separate outcomes.
+- [Bare tracepoints generated names with a `_tp` suffix](bare-tracepoint-name-suffix.md) — The declared hook's generated call name differed from the module's initial invocation.
+- [A host control exited before receiving its required IR input](test-runner-required-input.md) — A missing runtime argument stopped the diagnostic before it checked the compiler property.
+- [Interrupted serial output changed verdict accounting](interleaved-serial-records.md) — August marker splitting, September PS/2 interference and later truncated/corrupt exports retain actual verdicts and original raw evidence.
+- [A fixed header count rejected the compiler's complete catalog](catalog-header-count-assumption.md) — An obsolete eleven-header assertion failed while the C++ emitter produced twenty-two checked descriptions.
+- [CTest knew test names before their executables existed](ctest-registration-versus-built-tests.md) — CTest registration can describe tests that were never built or were invoked from the wrong build directory.
+- [A retained artifact path exceeded the UNIX socket name budget](unix-socket-path-budget.md) — A build or result path valid as a filesystem pathname can exceed the smaller pathname budget for an AF_UNIX socket.
+- [The watcher missed sources already included in the compiler build](compiler-watcher-input-omission.md) — Ownership code outside the watched directory never reached the correctly keyed build cache after changing.
+- [Selecting the image after hashing caused unchanged failure retries](watcher-failed-image-key.md) — The failure wait compared the default image with the selected L1 image and restarted without a compiler change.
+- [A BTF forward declaration did not provide the needed kernel feature](btf-forward-declaration-without-kernel-feature.md) — Two reported memcg builds stopped at an incomplete type; default builds and simulated integration passes established no controller load.
+- [A default package cache was not writable by the experiment user](default-cache-permissions.md) — A dependency runner can fail before testing because its default user cache belongs to a different user or is not writable.
+- [Large native benchmark arrays exhausted the process stack](native-benchmark-stack-exhaustion.md) — A benchmark can crash before its first observation because large automatic arrays exceed the native process stack.
+- [A native probe record exceeded the Kbuild frame limit](native-probe-record-exceeds-kbuild-frame.md) — Serialized private storage repaired a native frame diagnostic without raising limits or granting later failed guests execution credit.
+- [Mounting a FUSE view could hide its own backing files](mount-hides-fuse-backing.md) — A userspace filesystem that opens backing paths through its own mountpoint can conceal the backing directory it needs.
+- [Available dependencies were incompatible with the historical workload](third-party-dependency-abi-drift.md) — A package name or successful configure step does not establish that old workload code, generated bindings and runtime libraries use compatible APIs and ABIs.
+- [Discovery changed its result shape without updating the migration consumer](metadata-producer-return-shape-drift.md) — An added metadata result broke positional unpacking before migration generation; both consumers needed the same interface.
+- [Host headers hid the selected kernel API](host-uapi-header-selection.md) — Select the input kernel’s UAPI headers rather than silently mixing host and libbpf revisions.
+- [A removed kfunc trust flag stopped the native build](removed-kfunc-trust-flag.md) — The flag was absent on the selected pin while referenced/trusted BTF-argument checks remained the default.
+- [Verifier register layout was version specific](verifier-register-layout-is-version-specific.md) — Repeated missing `off` members required the pinned offset API; repaired host compilation still supplied no safety verdict.
+- [Internal data-map lookup accepted the ELF section name](internal-data-map-section-lookup.md) — A guessed generated map prefix failed after load while `.data` selected the actual internal storage.
+- [An interrupted incremental build left unusable kernel products](interrupted-build-intermediates.md) — Existing generated output is not necessarily a completed build product.
+- [A compiler retry succeeded without explaining the parser crash](compiler-retry-without-crash-diagnosis.md) — A serial object-build retry recovered the target while the original Clang parser failure remained undiagnosed.
+- [The guest PATH selected a wrapper instead of the tested executable](runtime-path-resolved-wrapper.md) — A command name can resolve to a different implementation inside the guest.
+- [Pretty-printed JSON objects violated the line-record format](pretty-json-in-jsonl.md) — A parser that accepts a stream of JSON values can hide a writer’s violation of a one-object-per-line contract.
+- [A faster workload overwhelmed its complete-history capture](unbounded-evidence-capture.md) — A fixed-duration workload with per-operation logging generates evidence at machine speed.
+- [A workspace bind mount concealed missing image inputs](container-bind-mount-hidden-inputs.md) — A container that succeeds with the source checkout mounted can still lack the files required to run as its built image.
+- [A copied ABI constant drifted from its wire header](duplicated-wire-abi-identity.md) — Package generation and the kernel can use the same named contract while embedding different bytes.
+- [New result fields broke formatting and literal-order consumers](generated-result-format.md) — Format arity and literal field adjacency repaired; generation-only tests did not execute reporting, and a report repair supplies no new admission.
+- [Simultaneous source and target maps exhausted the guest](migration-peak-residency.md) — A replacement’s peak memory includes the live source, privately prepared targets and temporary conversion state.
+- [A two-digit writer label violated the workload’s fixed record format](fixed-width-workload-records.md) — A failing correctness oracle can originate in invalid new fixture data before the new mechanism is exercised.
+- [Image-wide roles were checked against a different request’s bound](resource-bound-scope.md) — Closure membership and package capacity differed; an invalid-ID fixture did not isolate overflow, and manifest agreement did not establish admission.
+- [A file mapping did not freeze the ELF bytes being validated](loader-input-snapshot.md) — Owned ELF and instruction buffers stabilize parsing and retry; a complete read does not prove concurrent acquisition coherence.
+- [Delaying verification did not repair asynchronous vCPU pinning](vcpu-affinity-control.md) — A delay cannot by itself repair a failed asynchronous pinning path.
+- [Generated dependency files retained the old workspace path](relocated-build-inputs.md#dependency-files-old-workspace) — A fresh kernel output did not invalidate bpftool dependencies containing the old workspace path; both failures preceded QEMU.
+- [An earlier root build left generated files unwritable](generated-build-file-ownership.md) — Repairing generated-file ownership enabled the recorded combined-graph guest run; host build and KVM evidence remain separate.
+- [New test definitions appeared after the test runner started](tests-after-runner-entry.md) — Historical collection/comment defects repaired; actual AST calls and negative mutations distinguished from control-flow or guest execution proof.
+- [Host builds concealed unavailable freestanding library calls](freestanding-link-dependencies.md) — Host/forced-header declaration gaps and missing stage library calls were repaired; actual recipes and remaining fixture errors stay distinct from boot.
+- [A libbpf C initializer failed the strict C++ build](libbpf-options-cxx-initialization.md) — Partial options initialization stopped the host harness before KVM, while explicit zero initialization preserved the API defaults.
+- [Nested main macros left two controller entrypoints](nested-controller-main-macros.md) — An included controller resets the outer main-renaming macro; explicit library mode keeps the corrected fixture distinct from its failed host build.
+- [A prototype's C++ global collided with POSIX link](prototype-posix-link-name-collision.md) — An included function declaration conflicted with the controller handle name and stopped the host build before KVM.
+- [The first map was not the arena map](map-role-versus-position.md) — Request slots, created map roles and the verified program’s arena object must agree; successful synthetic controls do not establish source closure.
+- [An ELF map was created but unused by the loaded program](unused-elf-maps-versus-program-resources.md) — Debug-only constant data made object-wide map leasing fail after admission; actual program map IDs repaired the historical loader.
+- [An error-valued map BTF record crashed publication](error-valued-map-btf-record.md) — An unrelated scalar map carried ERR_PTR(-EINVAL); a NULL-only metadata guard crashed after stock admission.
+- [Canonical inputs disappeared from /tmp](canonical-inputs-tmp.md) — Lost exact IR and traces prevented comparable reruns.
+- [Concurrent builds changed the artifacts a round was using](shared-build-output-races.md) — Overlapping builders corrupted final exception tables; later review left unprotected readers and a schedule-dependent fixture explicit.
+- [Another round’s cleanup deleted reused guest scratch](experiment-scratch-ownership.md) — New admission and composition files needed their own cleanup ownership.
+- [A shared cleanup removed another lane’s route source](shared-source-cleanup-removal.md) — Shared source cleanup must preserve code another active lane still needs.
+- [Kernel callback signature propagation](kernel-callback-signature.md) — Update every implementation and forwarding caller before measuring a coherent build.
+- [Incomplete compiler snapshots broke header dependencies](../../docs/lessons/frozen-compiler-header-layout.md) — Missing, flattened or live-tree headers broke frozen comparisons; capture the selected relative dependency graph and retain preparation failures separately from admission.
+- [A retained encoder loaded an older shared library](frozen-tool-shared-library-drift.md) — The executable alone did not retain the patched BTF encoder implementation.
+- [A patch command skipped the ignored private source tree](patch-ignored-source-snapshot.md) — Successful invocation did not modify the encoder or kernel fixture source.
+- [The persistent vmlinux no longer matched the saved image](changed-vmlinux.md) — A changed ELF could not redefine the canonical function denominator.
+- [One process OOM killed the whole Workspace](../../docs/lessons/workspace-group-oom.md) — cgroup group-kill policy enlarged the impact of competing compiler jobs.
+- [A guest memory panic did not increment the host OOM counter](guest-memory-without-host-oom.md) — QEMU returned zero after incomplete stock output and a guest memory deadlock; host counters stayed unchanged.
+- [Completed-record compression reduced stock-guest transport time](result-transport-compression.md) — Six real KVM transfers preserved all loader records; scoped gzip/zstd medians were 14.84/6.89 seconds, with whole-rerun timing pending.
+- [Raising the virtual UART clock did not speed up result transport](uart-clock-transport-control.md) — Exact KVM payload transfers slowed in the higher-clock control; automatic serial routing first produced only monitor output.
+- [Deleting the devcontainer broke the Workspace bootstrap](workspace-dev-image.md) — Repository cleanup removed an external Workspace configuration dependency.
+- [Shared disk filled with duplicate inputs and raw runs](../../docs/lessons/disk-pressure.md) — Canonical copies and small-file overhead exhausted the 125 GB volume.
+- [Repinning copied a retained library onto itself](same-library-copy.md) — SameFileError stopped orchestration before the intended measurement.
+- [Kernel wording triggered an agent-session risk flag](agent-session-wording.md) — The recorded tooling interruption required clearer compiler and OS descriptions.
+- [Reused output directories retained an obsolete optional report](stale-output-files.md) — Absent input left old candidate-opcodes.tsv looking current.
+- [Missing assertion command](missing-check-command.md) — A search execution error cannot stand for absence of a forbidden pattern.
+- [Unwired compiler differentials](unwired-regression-tests.md) — Aggregate success only covers tests actually built and invoked.
+- [TSV output corrupted original assembly fields](report-field-quoting.md) — Tabs, newlines and quotes needed byte-preserving quoting.
+- [An extract schema omitted literal setup fields](extract-schema-omitted-setup-fields.md) — A post-guest CSV failure was repaired from the same retained archive without another execution.
+- [A macro edit retained its obsolete body](macro-edit-retained-obsolete-body.md) — GCC rejected a leftover macro fragment before KVM, so the failed build supplies no instruction comparison.
+- [BTF diagnostics entered the numeric operation-ID table](stderr-contaminated-data-table.md) — Keep raw diagnostics separate from machine-readable compiler input.
+- [Archiving runners can break repository lookup](retained-archive-layout.md#archive-relocation) — Relocation changed the meaning of fixed-depth repository lookup.
+- [Reusing an info result requested unowned output buffers](jit-info-buffer-query.md) — Kernel outputs describe counts that become copy capacities when replayed; every query must request only caller-owned buffers.
+- [A byte counter counted one machine operation twice](overlapping-jit-sequence-counts.md) — Consume complete overlapping JIT sequences so a prefixed instruction or recipe is not counted twice.
+- [An operand-free mnemonic made a multiline parser skip the next instruction](px2-disassembly-operandless-lines.md) — A line-local recount repaired push totals from retained JIT bytes while preserving the original executed report and failure.
+- [Private ioctl numbers must not collide with VFS commands](prototype-module-toolchain.md) — The literal ioctl command collided with a common VFS ioctl handled before the private module.
+- [Native probe modules must use the test kernel compiler](px1-module-compiler.md) — Kbuild supplied flags from the GCC-built test kernel that Clang did not accept.
+- [Linux's current macro cannot name a local variable](linux-current-macro-is-not-a-local-variable.md) — A local cursor expanded into the task-accessor macro and caused four host build errors before any guest execution.
+- [A BPF section name can collide with a global symbol](px2-bpf-license-symbol.md) — The assembler saw the section and global variable under the same symbol name.
+- [A detached wait entry’s poisoned links were not membership evidence](detached-wait-membership.md) — list_empty on a deleted entry was an invalid queue-membership check.
+- [A halted Linux guest did not exit QEMU](kvm-halt-marker.md) — Completed serial evidence had to be distinguished from a live emulator process.
+- [Guest BTF discovery depended on mounting sysfs](px2-guest-btf-sysfs.md) — The image contained BTF, but the minimal guest did not expose its sysfs path.
+- [An incremental image retained an earlier test-context layout](px2-context-image-rebuild.md) — The source described 56 bytes while the built guest context still contained 32 bytes.
+- [A remembered MSR helper name did not match the configured header](msr-safe-helper-name.md) — The first native control failed to build because the actual header exposed rdmsrq_safe.
+- [Isolated test snapshots omitted runtime dependencies](test-snapshot-runtime-fixtures.md) — Isolated functions and C++ include snapshots missed runtime globals or fixture files.
+- [Sleeping module-parameter observers hold the control mutex](module-parameter-observer-lock.md) — A blocked getter can prevent the same module’s ready/release parameters from running; separate the sleeping observation from those controls.
+- [A declaration placed at its own checked use hid the real bug](dominance-self-use-control.md) — An unrelated LLVM value-availability refusal prevented a compiler control from exercising the intended omission.
+- [Importing the CLI module duplicated its live orchestration state](python-main-module-state.md) — A second run-module instance had no active cache, so queued replay was silently skipped.
+- [Reloading the runner kept its imported cache policy old](runner-reload-kept-old-cache-policy.md) — Correct runner state transfer still used an old imported dependency until the completed-run handoff reloaded it explicitly.
+- [A probe’s unsequenced counter update changed its branch target](probe-backedge-sequencing.md) — Two generated backedges reset the visit counter; the same latent index dependency was removed from the minimal probe.
+- [A store-only BPF probe still needed a defined return register](probe-defined-return-register.md) — The retained P2 load rejection preceded execution; defining a diagnostic return is distinct from preserving a Linux function's result.
+- [Compiler progress reached a missing state-map setup](loader-skipped-state-map.md) — A newly emitted jiffies user failed in guest loading because its component .bss map was absent.
+- [The historical component loader required freezing its state map](component-state-freeze-before-load.md) — Initialized storage still needs the actual consumer’s load contract; historical component policy is not today’s architecture.
+- [Clang and llc used different stack-metadata option spellings](stack-metadata-tool-options.md) — An initial diagnostic failed before measuring frames because it passed the wrong tool option.
+- [Callback-field initialization did not initialize wait-entry links](px1-wait-entry-initialization.md) — The prototype’s wait helper left NULL list links that later detachment dereferenced.
+- [Relative artifact paths changed meaning inside workload children](workload-artifact-path-bases.md) — Bazel, nginx and Spindle setup used artifact paths under a different directory or prefix.
+- [Nginx’s default worker owner did not fit the mapped guest filesystem](nginx-mapped-guest-ownership.md) — Physical validation failed on chown before pathname selection was exercised.
+- [The collector looked for direct boot observations at nested depth](readdir-observation-depth.md) — All guest cells completed but a mistaken optional argument blocked publication.
+- [BTF did not imply an fexit attachment site existed](tracing-btf-without-ftrace-site.md) — BTF did not supply the fexit patch site; paired probes needed saved arguments and matching register layouts.
+- [A remaining process-group member did not establish a live Spindle process](process-group-zombie-completion.md) — The source command finished but a process-group existence check rejected cleanup.
+- [A fresh ext4 filesystem was not an empty directory](ext4-lost-found-cleanup.md) — The cleanup predicate rejected mkfs’s expected lost+found after all workload files were removed.
+- [Unmount success was rejected by the wrong mountpoint exit code](mountpoint-exit-status-contract.md) — The harness expected 1 where util-linux reports 32 for an existing non-mountpoint.
+- [A clean Git status produced an empty report file](clean-status-empty-file.md) — The report required content where file existence was the valid condition.
+- [Parsing the guest Makefile eagerly queried source Git](eager-make-guest-identity.md) — A deferred variable removed an unused guest parse-time Git query; later kernel consumers still query Git, and no guest outcome is retained by the patch.
+- [A PTY put the VM launcher into a stopped process group](pty-background-guest-launch.md) — July retained only timeout artifacts; August documented the terminal diagnosis; later guest progress did not settle timing or attachment.
+- [A nested timeout left two completed QEMU guests alive](nested-timeout-process-group-cleanup.md) — Nested timeout groups require cleanup of the actual owned guest.
+- [A queued experiment worker vanished without an exit record](unrecorded-orchestrator-termination.md) — Durable phase outcomes enabled bounded resume without inventing a stopping cause.
+- [A control attempt failed before constructing its guest image](undiagnosed-initramfs-preparation-failure.md) — A pre-guest initramfs failure remains undiagnosed and cannot become a verifier verdict.
+- [Guest input disks need built-in drivers](guest-input-disk-needs-built-in-drivers.md) — Use the existing initramfs input path when the native guest lacks built-in virtio block drivers; a halted QEMU process is not export progress.
+- [The guest root did not provide a writable mountpoint parent](guest-mountpoint-parent.md) — Both VFS fixtures needed a writable guest parent; relocating scratch preserved ext4 but did not make later failed runs valid.
+- [A raw BTF fixture did not tell libbpf its pointer width](raw-btf-pointer-width-inference.md) — A custom integer name left architecture inference unknown despite a 64-bit host.
+- [An L1 image from another configuration had different source layouts](configured-btf-layout-cohort.md) — Reusing a NET-enabled build for NET-disabled canonical IR produced missing field descriptions.
+- [Separate globals did not form the assumed userspace structure](px2-global-map-layout.md) — Equal map size concealed different ELF offsets for the harness’s fields.
+- [Program descriptor publication added a filesystem boot dependency](bootstrap-file-descriptor-publication.md) — The public loader wrapper reached anonymous-inode publication before that service had initialized.
+- [The diagnostic’s native triple disabled a BPF-specific pass](target-triple-before-specific-pass.md) — Matching pass names did not mean the source unit took the intended lowering path.
+- [A scalar diagnostic excluded original narrow arguments](narrow-scalar-differential-driver.md) — Its width filter blocked execution; the repaired diagnostic also exposed a target already admitted by an earlier rule.
+- [A narrow variadic zero became a huge mmap offset](syscall-vararg-word-width.md) — A native retry wrote only32 bits of its stacked syscall offset; a typed caller fixes the observed SIGBUS without changing BPF or verifier behavior.
+- [The differential runner expects compressed derived units](derived-unit-compression-format.md) — Raw bitcode failed before KVM; gzip was an input-format requirement.
+- [A padding control used a layout the pass had already replaced](padding-control-target-layout.md) — BPF DataLayout conversion invalidated a custom i16-padding fixture before instruction lifting.

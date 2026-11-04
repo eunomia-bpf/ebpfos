@@ -95,7 +95,7 @@ opcode records 24 bytes, flags at 16 and class at 19.
 An original object whose address matters cannot be rewritten as an ordinary
 value spill just because its allocated type fits in a cell. A lifetime ending
 before suspension does not authorize dropping the earlier address effects.
-The [lesson](../../../docs/lessons/source-objects-versus-loop-spills.md) records
+The [lesson](../../../archive/lessons/source-objects-versus-loop-spills.md) records
 this boundary. Distinguishing those objects would not itself prove admission
 of all their pointer effects.
 

@@ -37,7 +37,7 @@ These finite controls do not prove arbitrary reuse, attempt wrap or retirement.
 [Analysis](analysis.md), [cases](cases.csv), [stages](stages.csv),
 [reports](reports.csv), [summary](summary.csv), [admission](admission.csv),
 [attempts](attempts.csv), [maps](maps.csv), [layouts](layouts.csv) and the
-[extended lesson](../../../../../docs/lessons/migration-claim-versus-ready.md).
+[extended lesson](../../../../../archive/lessons/migration-claim-versus-ready.md).
 Compressed evidence remains under
 `results/proto-migration-access-reuse-20261011-01/`.
 

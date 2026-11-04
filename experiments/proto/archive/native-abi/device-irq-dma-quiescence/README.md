@@ -61,7 +61,7 @@ raises the cause; masking delivery does not remove that timer.
 [QEMU 8.2.2 implementation](https://raw.githubusercontent.com/qemu/qemu/v8.2.2/hw/misc/edu.c).
 The measured early and joined controls distinguish those two completion
 conditions. Preserve the driver's actual device completion/stop protocol
-as well as handler synchronization. [Lesson](../../../../../docs/lessons/irq-synchronization-versus-dma-ownership.md).
+as well as handler synchronization. [Lesson](../../../../../archive/lessons/irq-synchronization-versus-dma-ownership.md).
 This establishes no generic device-stop, buffer-reclamation or active-handler
 wait-duration proof; no handler was active at the initial IRQ calls.
 

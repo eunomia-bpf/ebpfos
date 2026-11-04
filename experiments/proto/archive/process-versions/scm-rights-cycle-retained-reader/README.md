@@ -29,7 +29,7 @@ native diagnostic executes no eBPF or component replacement; its counters
 and timings do not establish native frame quiescence or performance bounds.
 
 [Analysis](analysis.md), [32-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/scm-rights-lifetimes.md#px1-scm-rights-cycle-retained-reader).
+[lesson](../../../../../archive/lessons/scm-rights-lifetimes.md#px1-scm-rights-cycle-retained-reader).
 Raw: [`results/px1-scm-rights-cycle-retained-reader-20261010a/`](../../../../../results/px1-scm-rights-cycle-retained-reader-20261010a),
 retained compressed and untracked. The existing image was read in place;
 temporary builds were removed. No whole-image batch ran.

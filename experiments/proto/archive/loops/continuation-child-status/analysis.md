@@ -92,6 +92,6 @@ This is a compiler record-status failure, not a Linux source error or a hardware
 memory fault. Reads still use diagnostic `bpf_probe_read_kernel`, and native
 code invokes resumes. Typed direct string access, object lifetime, source fault
 handling, CPU/context retention and a fully compiled runtime remain open.
-The [existing result/status lesson](../../../../../docs/lessons/source-error-result-channel.md)
+The [existing result/status lesson](../../../../../archive/lessons/source-error-result-channel.md)
 records this additional compiler example. Distinguishing return channels is
 necessary even when the stock verifier admits all resulting code.

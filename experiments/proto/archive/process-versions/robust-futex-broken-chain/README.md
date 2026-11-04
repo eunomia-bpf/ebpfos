@@ -46,7 +46,7 @@ The guest selected `kvm-clock`.
 for held locks, writable words. A bad earlier node can suppress cleanup of an
 accessible later node and its pending operation. Storage retained in the
 parent's address space does not supply access in the dying owner's address space.
-[Lesson](../../../../../docs/lessons/robust-futex-exit-state.md#px1-robust-futex-traversal-fault).
+[Lesson](../../../../../archive/lessons/robust-futex-exit-state.md#px1-robust-futex-traversal-fault).
 
 **Raw:** [compressed console/build/version logs, commands and checked analysis](../../../../../results/px1-robust-futex-broken-chain-20261010a).
 Records parsed without repair; image read in place;
@@ -54,4 +54,4 @@ temporary executable/initramfs removed. No batch.
 No BTF migration, PI locking, code replacement or actual storage reclamation.
 
 
-[Full report/reproduction](../../../../../docs/history/2026-10-10-proto-robust-futex-broken-chain-rounds.md). [Cleanup audit](../../../../../results/docs-cleanup-robust-futex-broken-chain-20261010.tar.gz); [CSV](cleanup-robust-futex-broken-chain.csv).
+[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-robust-futex-broken-chain-rounds.md). [Cleanup audit](../../../../../results/docs-cleanup-robust-futex-broken-chain-20261010.tar.gz); [CSV](cleanup-robust-futex-broken-chain.csv).

@@ -29,7 +29,7 @@ reasoning. Compilation must preserve the actual callback protocol and returns.
 Stronger switching rollback cannot be inferred from this API alone.
 
 [Analysis](analysis.md), [66-record CSV](measurements.csv), and
-[lesson](../../../../../docs/lessons/px1-notifier-robust-rollback.md).
+[lesson](../../../../../archive/lessons/px1-notifier-robust-rollback.md).
 Raw: `results/px1-notifier-robust-rollback-20261010a/`, compressed, retained and
 untracked. Build and the first KVM run succeeded. No whole-image batch ran.
 Use `experiments/proto/archive/runtime/rcu-function-switch/run.py --probe` for this module and

@@ -2,7 +2,7 @@
 
 Completed WK `163930`: **18,309 compiled / 3,184 admitted / 2,872 closed**
 of 20,965 originals. Its sole admission/closure loss is U's `tk_xtime_add`;
-there is no new SC-owned loss. [Completed named delta/CSV](../../docs/history/wk-runs/wk-20261012T163930Z-completed-name-delta.md).
+there is no new SC-owned loss. [Completed named delta/CSV](../../archive/history/wk-runs/wk-20261012T163930Z-completed-name-delta.md).
 WK's sole native wave uses eleven imports; its admission/closure results remain
 pending. This lane runs only scoped checks.
 

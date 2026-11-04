@@ -66,7 +66,7 @@ payload helpers. The example checks sizes 0 through 257 (33153 records), both
 retained fields, exact unchanged byte return, wrapping current key updates,
 current private updates, independence from changed added fields and full
 neighboring guards. It uses separate live arrays, with allocation and C-loop
-extraction explicitly unproved. These are finite experiments, not universal
+extraction explicitly unproved. These are finite archive, not universal
 native proofs. No original hot-path leaf or runtime policy check changed.
 
 `make formal`, the strict static native build and the host illustration pass.
@@ -447,7 +447,7 @@ object-host/TCP rolling examples pass together in real KVM under
 `formal=0 object_host=0 rolling=0` in status.txt.gz. trust-config.json retains
 the source/toolchain/native-binary recipe. Earlier actual scalar and generated
 kernel object-table executions retain their separate evidence below; the new
-proofs do not expand the scope of those experiments.
+proofs do not expand the scope of those archive.
 
 The complete-episode instances are merged in
 `c5cbe789eb6486503ded17cfa244aea78f0c71f1`. The plugin constructs a real

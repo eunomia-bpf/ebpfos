@@ -7,7 +7,7 @@ effect lowering admits the named original body and real read helper at69
 processed,4 states. **One focused recovery; next WK acceptance pending.**
 No native provider, continuation substitute, kernel change or raised budget.
 
-WK's [completed named delta](../../docs/history/wk-runs/wk-20261012T163930Z-completed-name-delta.md)
+WK's [completed named delta](../../archive/history/wk-runs/wk-20261012T163930Z-completed-name-delta.md)
 attributes this sole admission/closure loss to U, across changed compiler and
 verifier images. This focused comparison uses one selected prepared source
 from the active WK module, one current zero-preserving loop plugin, the same

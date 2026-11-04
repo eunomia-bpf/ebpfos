@@ -26,7 +26,7 @@ Setup: LLVM 18 host controls and the focused tier-transaction KVM fixture. The g
 | KVM verifier acceptance, trusted retry, execution and restoration | Pass | `results/cleanup-pipeline/kvm-landed-pipeline.log` |
 | KVM empty AOT export | Pass | `results/cleanup-pipeline/kvm-landed-pipeline.log` |
 | Full repository suite | Centrally scheduled | Coordinator owns the hourly run on main |
-| Historical archives | Deferred | `docs/history/cleanup-proposal-2026-10-30.md`, `proposal.csv` |
+| Historical archives | Deferred | `archive/history/cleanup-proposal-2026-10-30.md`, `proposal.csv` |
 
 The first post-restart full suite exposed synthetic fixtures missing the current source-retention setting, the moved compiler source and the exporter load receipts, plus a separate native-symbol fixture mismatch. Shared fixture repairs preserve the recorded production inputs. The failed full run and the focused repair run remain under `results/`; neither is presented as a passing full suite.
 

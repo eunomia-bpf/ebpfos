@@ -27,7 +27,7 @@ buffers after waking. Preserve the source continuation, slot accounting and
 wakeup order. Restarting at entry would retry a merge path the original call
 has already passed. Observed queue order in this controlled setup establishes
 no general fairness guarantee or compiled switching result. This extends the
-[existing wake/recheck lesson](../../../../../docs/lessons/px1-sleeping-pipe-ring-resize.md).
+[existing wake/recheck lesson](../../../../../archive/lessons/px1-sleeping-pipe-ring-resize.md).
 
 **Raw path.** `results/px1-pipe-growth-writer-chain-20261010a/`, compressed and
 untracked. [Analysis](analysis.md) and [29-record CSV](measurements.csv) retain

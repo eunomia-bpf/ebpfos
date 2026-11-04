@@ -35,7 +35,7 @@ this is not a general recovery protocol or compiler lowering.
 [stages](stages.csv), [reports](reports.csv), [attempts](attempts.csv),
 [differential](differential.csv), [admission](admission.csv), [maps](maps.csv),
 [layouts](layouts.csv), and the
-[existing lesson](../../../../../docs/lessons/hash-map-value-reuse.md).
+[existing lesson](../../../../../archive/lessons/hash-map-value-reuse.md).
 Raw: `results/proto-migration-access-restoration-recovery-20261011-01/`.
 
 ```sh

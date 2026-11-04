@@ -42,7 +42,7 @@ def main():
     write(a.out/'first-stop-delta.csv',[dict(function=x['function'],previous_cause='ownership: # must be referenced or trusted',cause=x['cause'],previous_instruction=x['instruction'],instruction=x['instruction'],newly_admitted=0,advanced_instruction=0,comparison='different closure recipe; same image and root body; cause changed at same PC')for x in first if x['function']!='cap_capable'])
     bb={x['function']for x in csv.DictReader((Path(__file__).resolve().parents[2]/'m2-busybox-set/canonical-executed.tsv').open(),delimiter='\t')}
     write(a.out/'busybox-scope.csv',[dict(function=x['function'],canonical_BusyBox_member=x['function']in bb,own_body_admitted=x['own_body_admitted'],closure_complete=0,linked=0,scope='four selected entries; no full BusyBox census')for x in first])
-    prior_path=Path(__file__).resolve().parents[3]/'docs/history/wk-runs/wk-busybox-open-scope-20261017T030348Z-result/first-stop-functions.csv'
+    prior_path=Path(__file__).resolve().parents[3]/'archive/history/wk-runs/wk-busybox-open-scope-20261017T030348Z-result/first-stop-functions.csv'
     prior=next(x for x in csv.DictReader(prior_path.open())if x['function']=='cap_capable')
     cap=next(x for x in first if x['function']=='cap_capable')
     write(a.out/'busybox-first-stop-delta.csv',[dict(function='cap_capable',

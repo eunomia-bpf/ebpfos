@@ -67,7 +67,7 @@ Its admission does not repair that earlier rejection.
 preparation failure: the native module builds, but Clang's BPF assembler
 rejects global `license` in section `license` as already defined. No guest
 runs. Renaming only that symbol preserves the GPL section and leads to the
-successful second attempt. The existing [section-name lesson](../../../../../docs/lessons/px2-bpf-license-symbol.md)
+successful second attempt. The existing [section-name lesson](../../../../../archive/lessons/px2-bpf-license-symbol.md)
 records this recurrence; `attempts.csv` keeps its zero execution count.
 
 Owning a reference does not exclude a writer. Permission acquisition does
@@ -83,5 +83,5 @@ Compressed source snapshots, build commands, object files, LLVM IR,
 disassembly, loaded translated/JIT bytes, verifier logs and complete guest
 output remain in the named raw directories. Only disposable build/guest
 trees are removed after the analysis and CSVs are pushed. The existing
-[state-read lesson](../../../../../docs/lessons/state-read-before-permit.md) retains
+[state-read lesson](../../../../../archive/lessons/state-read-before-permit.md) retains
 this field-pair result beside the scalar and owning-reference controls.

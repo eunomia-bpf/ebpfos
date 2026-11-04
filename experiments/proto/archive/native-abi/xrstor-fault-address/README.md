@@ -34,5 +34,5 @@ Raw: `results/px3-xrstor-fault-address-20261010-01/`, 15 gzip files retained.
 [Analysis](analysis.md) cites that run; adjacent [measurements.csv](measurements.csv)
 contains 508 key rows, 388,516 bytes. Audit matches every exported field
 against 3,530 raw records and checks compressed files.
-[Lesson](../../../../../docs/lessons/xrstor-fault-address-is-not-first-unmapped-byte.md).
+[Lesson](../../../../../archive/lessons/xrstor-fault-address-is-not-first-unmapped-byte.md).
 Existing kernel image read in place; no whole-image batch ran.

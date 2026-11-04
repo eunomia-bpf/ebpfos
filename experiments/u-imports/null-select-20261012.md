@@ -79,10 +79,10 @@ Canonical IR SHA-256 is `d391012a6ba403eb27fae7e187634b678f07a3567e3f0176e1e3df2
 Full image/object identities are in the CSV. No canonical IR, BTF or image
 was copied.
 
-The completed [exact `15a39fb5e43f` WK check](../../docs/history/wk-runs/wk-hubs-20261012T175109602189Z.md)
+The completed [exact `15a39fb5e43f` WK check](../../archive/history/wk-runs/wk-hubs-20261012T175109602189Z.md)
 supersedes its earlier incomplete readback: thirteen real units emit, five
 own bodies admit, four recorded closures complete, and the fixed selected-hub
 delta is **0/0/0**, with zero diagnostic changes on `9534c876d19e`.
 That checks the preceding shared-source rule, with no isolated attribution;
 it does not accept this conditional extension. Zone/ring nullable rejections
-persist in the [later board](../../docs/history/wk-runs/wk-hubs-20261012T182713507307Z.md).
+persist in the [later board](../../archive/history/wk-runs/wk-hubs-20261012T182713507307Z.md).

@@ -35,7 +35,7 @@ key reuse, source coalescing semantics or retirement.
 [Analysis](analysis.md), [cases](cases.csv), [stages](stages.csv),
 [reports](reports.csv), [summary](summary.csv), [attempts](attempts.csv),
 [admission](admission.csv), [maps](maps.csv), [layouts](layouts.csv) and the
-[extended lesson](../../../../../docs/lessons/migration-claim-versus-ready.md).
+[extended lesson](../../../../../archive/lessons/migration-claim-versus-ready.md).
 Compressed raw remains under
 `results/proto-migration-access-publication-collision-20261011-01/`.
 

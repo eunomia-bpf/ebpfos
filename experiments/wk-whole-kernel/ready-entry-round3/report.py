@@ -84,7 +84,7 @@ def report(raw,out):
   per_function.append(dict(function=n,source=p['source'],scheduler=p['source'].startswith('kernel-src/kernel/sched/'),canonical_BusyBox=p['BusyBox'],source_compiled=1,source_own_admitted=1,source_complete_load_admitted=1,entry_emitted=r['status']=='emitted',entry_own_verdict=b['entry_own_verdict']if b else'not measured',complete_entry_load_verdict=('admitted'if b['complete_entry_load_admitted']else'rejected')if b else'not loaded',all_eBPF_closure_complete='unestablished',linked=n in linked,cause=stop.get('cause',''),instruction=stop.get('instruction','')))
  counts=Counter(r['cause']for r in first);owners={r['cause']:r['owner']for r in first};classes=[dict(cause=c,functions=n,owner=owners[c])for c,n in sorted(counts.items(),key=lambda x:(-x[1],x[0]))];classes.extend(dict(cause=c,functions=0,owner=o)for c,o in [('assembly: inline asm','P'),('codegen: unimplemented opcode','U'),('dependency not compiled','P/U/V/SC')])
  old={r['function']for r in rows(raw/'prior-linked-functions.csv.gz')}
- prior={r['function']:r for r in rows(ROOT/'docs/history/wk-runs/wk-busybox-open-scope-20261017T030348Z-result/first-stop-functions.csv')};bb=[]
+ prior={r['function']:r for r in rows(ROOT/'archive/history/wk-runs/wk-busybox-open-scope-20261017T030348Z-result/first-stop-functions.csv')};bb=[]
  for n,p in candidates.items():
   if p['BusyBox']=='True':
    r=next((r for r in first if r['function']==n),None)

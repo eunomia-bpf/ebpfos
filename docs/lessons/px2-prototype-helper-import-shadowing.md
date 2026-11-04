@@ -42,7 +42,7 @@ the LLVM `types.so` plugin. The import fails before staging or a guest call;
 KVM results remain unchanged. Keep orchestration imports isolated from compiler
 plugin directories; this is the same search-path trap, not a new verifier stop.
 
-WK's [open-boundary scoped restart/repair CSV](../history/wk-runs/wk-busybox-open-scoped-20261014.md)
+WK's [open-boundary scoped restart/repair CSV](../../archive/history/wk-runs/wk-busybox-open-scoped-20261014.md)
 repeats this on October 14. The initial controller starts before `types.so`
 exists; restarting it beside the completed compiler tools selects that LLVM
 plugin as Python's standard-library module and stops at `PyInit_types` before
@@ -96,7 +96,7 @@ Import search order can change which report code runs without a syntax
 error. Load the intended shared helper explicitly and validate the actual
 postprocessing path against the saved observations. A host report failure
 does not turn successful guest loads into verifier rejections. This lookup
-collision differs from [duplicate main-module state](python-main-module-state.md).
+collision differs from [duplicate main-module state](../../archive/lessons/python-main-module-state.md).
 
 ## Related lessons
 
@@ -107,9 +107,9 @@ imported. Its failed import launches no compiler or guest; raw
 `results/v-memory-inline-attribute-20261011.tar.gz` retains
 `failed-scoped-lower-import.log` alongside the later scoped lowering.
 
-Check binary/plugin names in the script directory too: `types.so` can shadow the standard library before the intended replay begins. The recorded `python3 -P` repair removes that unsafe search entry without changing product code or stock acceptance. Host import evidence remains separate from the later completed [subtraction-loop control](guarded-subtraction-loops.md).
+Check binary/plugin names in the script directory too: `types.so` can shadow the standard library before the intended replay begins. The recorded `python3 -P` repair removes that unsafe search entry without changing product code or stock acceptance. Host import evidence remains separate from the later completed [subtraction-loop control](../../archive/lessons/guarded-subtraction-loops.md).
 
-[Loop direction](px2-loop-counter-direction.md), [IR function order](ir-function-order-reporting.md), [Python main-module state](python-main-module-state.md), [guest output attribution](interleaved-serial-records.md).
+[Loop direction](../../archive/lessons/px2-loop-counter-direction.md), [IR function order](../../archive/lessons/ir-function-order-reporting.md), [Python main-module state](../../archive/lessons/python-main-module-state.md), [guest output attribution](../../archive/lessons/interleaved-serial-records.md).
 
 The [integer-field ABI diagnostic/CSV](../../experiments/v-verifier/INTEGER-FIELD-OBSERVATIONS-20261010.md)
 repeated `PyInit_types` before launching a guest. Moving its orchestration
@@ -165,9 +165,9 @@ The [unit-initializer replay/CSV](../../experiments/sc-static-calls/UNIT-INITIAL
 
 The [V scalar-result check/CSV](../../experiments/v-verifier/NATIVE-SCALAR-RESULTS-20261014.md) repeats `PyInit_types` before orchestration; `python3 -P` starts the same controller. `python-shadowing.log.gz` in `results/v-native-scalar-results-20261014/checks.tar.gz` retains the refusal, which supplies no verifier result.
 
-WK's [module checkpoint replay](../history/wk-runs/wk-sched-compiler-refresh-20261015T074803Z/checkpoint-reporting.md) repeats report-name shadowing: the scoped helper directory took precedence over the whole-image directory, so `report.enrich_compiler_failures` imported the wrong `run.py` and could not find `message`. Keeping the whole-image helper directory first repairs the real saved827-function replay and the final-result path. Nine host controls pass, including refusal of an826-function prefix; before/after logs and the report-only reload receipt are retained. The active compiler child and verifier inputs are unchanged.
+WK's [module checkpoint replay](../../archive/history/wk-runs/wk-sched-compiler-refresh-20261015T074803Z/checkpoint-reporting.md) repeats report-name shadowing: the scoped helper directory took precedence over the whole-image directory, so `report.enrich_compiler_failures` imported the wrong `run.py` and could not find `message`. Keeping the whole-image helper directory first repairs the real saved827-function replay and the final-result path. Nine host controls pass, including refusal of an826-function prefix; before/after logs and the report-only reload receipt are retained. The active compiler child and verifier inputs are unchanged.
 
-The [October15 nested BusyBox build launch/controls](../history/wk-runs/wk-busybox-open-scope-20261015T085237Z.md) exposes a related path assumption: a frozen controller inferred repository root with `parents[2]`, but moving the compiler build one level deeper made that root `.build`; `hub_sources` then failed to import before any compiler or guest. Keep the frozen controller at its established lane-root depth while nesting generated compiler artifacts. The same source passes a real `--help` import/argument-parser control; nine serialized-launch controls pass. Failed startup and corrected command/PID remain under the cited run. Controller placement changes no compiler input, verifier rule or admission.
+The [October15 nested BusyBox build launch/controls](../../archive/history/wk-runs/wk-busybox-open-scope-20261015T085237Z.md) exposes a related path assumption: a frozen controller inferred repository root with `parents[2]`, but moving the compiler build one level deeper made that root `.build`; `hub_sources` then failed to import before any compiler or guest. Keep the frozen controller at its established lane-root depth while nesting generated compiler artifacts. The same source passes a real `--help` import/argument-parser control; nine serialized-launch controls pass. Failed startup and corrected command/PID remain under the cited run. Controller placement changes no compiler input, verifier rule or admission.
 
 The [October15 constant/packet check](../../experiments/p-asm-files/constant-packets-20261015.md) repeats the private publisher collision with LLVM types.so. The import fails before staging; python3 -P publishes the same verified products. Raw: results/p-constant-packet-20261015/publication-shadowing.log.gz.
 
@@ -179,14 +179,14 @@ sits beside its LLVM `types.so`; `python3 -P` removes that unsafe search entry.
 Raw `results/p-module-native-boundary-20261016/publication-import.log.gz`
 retains the failure and the check confirms foreign staging is unchanged.
 
-The [WK native preparation replay/CSV](../history/wk-runs/wk-sched-compiler-refresh-20261016T051102Z/native-call-sites.md)
+The [WK native preparation replay/CSV](../../archive/history/wk-runs/wk-sched-compiler-refresh-20261016T051102Z/native-call-sites.md)
 also starts its first helper before `types.so` exists, then encounters
 `PyInit_types` when rerun beside the completed plugin. The negative import
 control is retained as `native-call-sites-readback/unsafe-import-control.log.gz`
 under that run; `python3 -P` removes the unsafe script-directory lookup.
 The import failure precedes any compiler/KVM call in that attempt.
 
-The [October16 RT arrival readback/CSV](../history/wk-runs/wk-runtime-progress-20261015/arrivals-readback.md)
+The [October16 RT arrival readback/CSV](../../archive/history/wk-runs/wk-runtime-progress-20261015/arrivals-readback.md)
 also shows the converse safe-path constraint: python3 -P removes the script's
 sibling search entry, so arrivals_review.py cannot import machine_code even
 for --help. The report wrapper explicitly adds the RT helper directory while
@@ -197,7 +197,7 @@ results/wk-vfs-core-once-20261016T063735Z/rt-arrivals-readback/.
 
 ## Archived reader filename context (October16 provider replay)
 
-WK's [184-entry provider replay](../history/wk-runs/wk-runtime-progress-20261015/provider-readback.md) initially runs the frozen reader from a private `.build/` location. Its `__file__.parents[2]` lookup then seeks the cohort under `.build/docs/history/` and fails before extraction; `python3 -P` alone cannot preserve relative resource roots. `results/wk-vfs-core-once-20261016T063735Z/rt-provider-readback/initial-depth-primary-replay.log.gz` retains the failure. Executing the same archived bytes with their original filename context and an explicit sibling-helper search path reproduces42 published-column tables (41 byte-identical; one adds two columns). The frozen reader uses saved native disassemblies, not an assumed matching current ELF; no dirty live reader is executed and no compiler or guest reruns. Preserve both import paths and filename-relative resource context when relocating orchestration code.
+WK's [184-entry provider replay](../../archive/history/wk-runs/wk-runtime-progress-20261015/provider-readback.md) initially runs the frozen reader from a private `.build/` location. Its `__file__.parents[2]` lookup then seeks the cohort under `.build/archive/history/` and fails before extraction; `python3 -P` alone cannot preserve relative resource roots. `results/wk-vfs-core-once-20261016T063735Z/rt-provider-readback/initial-depth-primary-replay.log.gz` retains the failure. Executing the same archived bytes with their original filename context and an explicit sibling-helper search path reproduces42 published-column tables (41 byte-identical; one adds two columns). The frozen reader uses saved native disassemblies, not an assumed matching current ELF; no dirty live reader is executed and no compiler or guest reruns. Preserve both import paths and filename-relative resource context when relocating orchestration code.
 
 
 The October16 [bulk scalar-load publication](../../experiments/p-asm-files/native-field-bulk-20261016/diagnostics.csv) repeats `PyInit_types` before staging because its private helper sits beside LLVM `types.so`. `python3 -P` publishes the already verified step; no compiler or guest is rerun. Both host publication logs are compressed under `results/p-native-field-bulk-20261016/`.

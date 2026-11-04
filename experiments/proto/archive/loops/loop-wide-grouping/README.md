@@ -49,7 +49,7 @@ included loop elimination. With both loops retained at a common wider
 bound, larger groups have a mixed benefit: ascending static work increases,
 while reversed static and global work decrease. Lower processed work still
 coexists with more global states and a higher reversed-static maximum.
-[Lesson](../../../../../docs/lessons/px2-loop-wide-grouping.md).
+[Lesson](../../../../../archive/lessons/px2-loop-wide-grouping.md).
 This closes the comparison left open by [bound widening](../loop-thirtytwo-wide/README.md).
 Grouping, folded arithmetic and remainder control flow are measured together;
 aggregate counts do not identify individual pruning decisions. Pure scalar

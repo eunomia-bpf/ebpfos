@@ -29,7 +29,7 @@ counter is an extra runtime contract. This tests that contract's limits, not
 a Linux bug or a general migration repair.
 
 [Analysis](analysis.md), [98-record CSV](measurements.csv), and
-[lesson](../../../../../docs/lessons/px1-rollback-counter-copyback.md).
+[lesson](../../../../../archive/lessons/px1-rollback-counter-copyback.md).
 Raw: `results/px1-rollback-counter-copyback-20261010a/`, compressed, retained
 and untracked. The first build and KVM run succeeded. No whole-image batch ran.
 Reproduce from the repository root:

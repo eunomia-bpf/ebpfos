@@ -41,7 +41,7 @@ match emitted. All four globals verify independently. No limit reached
 **What it teaches:** A proven narrow counter can save native code bytes
 without reducing BPF size or measured proof work, even with fused 64-bit
 arithmetic around it. This establishes no speedup, general Linux narrowing
-rule or WK admission gain; [lesson](../../../../../docs/lessons/px2-loop-counter-width.md#px2-paired-counter-width).
+rule or WK admission gain; [lesson](../../../../../archive/lessons/px2-loop-counter-width.md#px2-paired-counter-width).
 
 **Data/raw:** [results.csv](results.csv): eight verdicts, counts, states,
 JIT sizes, coverage, IR widths and constants, 1,956 bytes.
@@ -52,5 +52,5 @@ serial/archive, full verifier logs, translated BPF, comparisons and audit.
 The expanded CSV extractor is also saved as `extract.py-final.gz`.
 Compressed evidence retained; canonical image/library read in place. No whole-image run.
 
-[Full report/reproduction](../../../../../docs/history/2026-10-10-proto-paired-counter-width-rounds.md).
+[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-paired-counter-width-rounds.md).
 [Cleanup audit](../../../../../results/docs-cleanup-paired-counter-width-20261010.tar.gz); [CSV](cleanup-paired-counter-width.csv).

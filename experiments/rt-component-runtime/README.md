@@ -2934,7 +2934,7 @@ name to the same checks. Use the same `link`, `unlink`, `status` and
 same executable, authority loader, compiled manager, L1 binding primitives and
 cold transition helper. [Scoped KVM evidence](../rt-live/link-interface-analysis.md)
 also checks that older batch route. Per-process selection remains a later
-extension of this command interface; existing task-view experiments are not
+extension of this command interface; existing task-view archive are not
 silently converted into global linking.
 
 Each response reports every requested name's `reason`, `stage`, negative

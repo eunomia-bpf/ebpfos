@@ -23,8 +23,8 @@ the parent object. A capacity/accounting count does not enumerate retained
 cached pages.
 
 **Evidence.** [Analysis](analysis.md), [key CSV](measurements.csv),
-[runtime lesson](../../../../../docs/lessons/px1-pipe-ring-resize-preserves-cache.md),
-and [updated CSV lesson](../../../../../docs/lessons/csv-writer-git-whitespace.md).
+[runtime lesson](../../../../../archive/lessons/px1-pipe-ring-resize-preserves-cache.md),
+and [updated CSV lesson](../../../../../archive/lessons/csv-writer-git-whitespace.md).
 Raw: `results/px1-pipe-ring-resize-cache-20261010a/`, eight retained gzip files,
 32,995 bytes. The adjacent CSV has 57 records, 36,012 bytes, including five
 exact console reassemblies and the initial publication whitespace failure.

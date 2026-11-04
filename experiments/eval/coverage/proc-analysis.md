@@ -48,7 +48,7 @@ byte and separately records whether upper bits are present. It pairs all
 393,222 native and 350,484 compiled entries with returns; 319,488 false returns
 have nonzero upper register bits, exactly the class the first observer omitted.
 [Both attempts](proc-counter-attempts.csv),
-[existing ABI lesson](../../../docs/lessons/boolean-ffi-result-width.md).
+[existing ABI lesson](../../../archive/lessons/boolean-ffi-result-width.md).
 No source result, prototype, ABI, verifier check or JIT operation is changed.
 
 The input model is the controlled mount and reader setup plus the actual

@@ -16,12 +16,12 @@ Maximum states per instruction are 4 for the two-branch static fixtures, 3 other
 
 Native inputs cross every selected branch with counts 0–63 and large raw counts covering the same low bits, and four seeds (0, 1, all ones and the mixing constant). Large raw selectors exercise masking as well. Each object matches `512 * branches` cases, with count/seed/selector fields preserved. This is bounded differential evidence, not a general equivalence proof.
 
-**Finding/open:** source call positions do not determine emitted verifier call sites. LLVM merged both layouts; static proof work stayed close to independently verified globals. In [repeated-loop-calls](../repeated-loop-calls/README.md), each input executes all distinct emitted calls. This pure fixture establishes neither merging of effectful Linux calls nor a product lowering/WK fix. The intended distinct-versus-shared comparison remains unmeasured. [Lesson](../../../../../docs/lessons/px2-branch-call-merging.md).
+**Finding/open:** source call positions do not determine emitted verifier call sites. LLVM merged both layouts; static proof work stayed close to independently verified globals. In [repeated-loop-calls](../repeated-loop-calls/README.md), each input executes all distinct emitted calls. This pure fixture establishes neither merging of effectful Linux calls nor a product lowering/WK fix. The intended distinct-versus-shared comparison remains unmeasured. [Lesson](../../../../../archive/lessons/px2-branch-call-merging.md).
 
 **Raw:** [results/proto-branch-loop-call-sites-20261010/](../../../../../results/proto-branch-loop-call-sites-20261010) (~6.7 MiB, compressed); full sources/IR/objects/logs/comparisons/summary. Canonical image/library read in place; no canonical IR/BTF/image copy or whole-image batch.
 
 
 Next: with branch-selected loop bounds instead of branch-selected seeds, does one shared static call still avoid repeated loop analysis?
 
-[Full report/reproduction](../../../../../docs/history/2026-10-10-proto-branch-loop-call-sites-rounds.md).
+[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-branch-loop-call-sites-rounds.md).
 [Preservation audit](../../../../../results/docs-cleanup-branch-loop-call-sites-20261010.tar.gz).

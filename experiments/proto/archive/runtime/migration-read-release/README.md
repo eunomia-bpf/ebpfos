@@ -32,7 +32,7 @@ that were already in flight. This measures one controlled read boundary.
 [Analysis](analysis.md), [summary](summary.csv), [cases](cases.csv),
 [states](stages.csv), [actor reports](reports.csv), [admission](admission.csv),
 [attempts](attempts.csv), [maps](maps.csv), [layouts](layouts.csv) and
-[extended migration lesson](../../../../../docs/lessons/migration-claim-versus-ready.md).
+[extended migration lesson](../../../../../archive/lessons/migration-claim-versus-ready.md).
 Compressed raw remains in `results/proto-migration-read-release-20261011-01/`.
 
 ```sh

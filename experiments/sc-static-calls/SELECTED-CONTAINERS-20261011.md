@@ -25,6 +25,6 @@ compressed after publication to `results/sc-core-null-inputs-20261011.tar.gz`.
 The first candidate resolves zero spans; a misplaced edit fails to build.
 The first boundary control misconstructs its BTF records; another assertion
 mistakes an existing scalar field identity for a callback identity. Corrected
-controls pass. The [BTF append lesson](../../docs/lessons/btf-builder-appends-last-record.md)
+controls pass. The [BTF append lesson](../../archive/lessons/btf-builder-appends-last-record.md)
 retains a direct API reproduction. Canonical IR/BTF and WK inputs are read
 in place; no image batch or execution fixture was launched.

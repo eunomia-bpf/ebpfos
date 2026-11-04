@@ -30,7 +30,7 @@ the body first, then adds the driver without optimization. An initial BPF
 object build for control BTF also failed before argument lowering; native
 debug/BTF compilation supplies that diagnostic type input instead.
 
-WK's [49-root selected tail](../../docs/history/wk-runs/wk-early-losses-20261011T0716.md)
+WK's [49-root selected tail](../../archive/history/wk-runs/wk-early-losses-20261011T0716.md)
 now confirms named admission and selected-source-graph closure for
 `bad_inode_rename2` in its actual whole-source object. The changed compiler,
 guest and metadata prevent isolated rule attribution or full-image credit.

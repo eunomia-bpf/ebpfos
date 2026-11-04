@@ -20,7 +20,7 @@ original version marker and payload tag. Periodic deletion took
 
 **What it teaches:** one recorded registration can have several active
 invocations. Undoing the registration or observing one completion does not
-drain the other calls. [Lesson](../../../../../docs/lessons/px1-periodic-callback-multiplicity.md).
+drain the other calls. [Lesson](../../../../../archive/lessons/px1-periodic-callback-multiplicity.md).
 
 [Analysis](analysis.md) cites
 [the compressed raw run](../../../../../results/px1-posix-timer-periodic-callbacks-20261010a).

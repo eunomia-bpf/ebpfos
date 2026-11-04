@@ -26,7 +26,7 @@ but do not select its producer for rollback. A packet read can remove more
 queue bytes than its returned count. Counting read returns alone loses that
 effect. Native code/state stay resident; no actual switching, BTF migration
 or eBPF admission is tested. See [analysis](analysis.md), [CSV](measurements.csv)
-and [lesson](../../../../../docs/lessons/px1-packet-pipe-read-removes-more-than-return.md).
+and [lesson](../../../../../archive/lessons/px1-packet-pipe-read-removes-more-than-return.md).
 
 **Raw path.** `results/px1-rollback-packet-pipe-drain-20261010a/` retains five
 compressed files totaling 33,506 bytes. The first build and KVM run passed.

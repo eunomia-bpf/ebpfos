@@ -132,7 +132,7 @@ All become `(128,0)` in the later observation. Separate field reads are
 telemetry, not atomic execution snapshots or instruction traces. The native
 join settles `threadfn`/work obligations here; it does not establish that
 all subsequent compiled kernel exit code would already be quiescent.
-See the [existing exit-boundary lesson](../../../../../docs/lessons/px1-user-thread-join-kernel-exit.md).
+See the [existing exit-boundary lesson](../../../../../archive/lessons/px1-user-thread-join-kernel-exit.md).
 
 ## Every raw attempt and extraction repair
 

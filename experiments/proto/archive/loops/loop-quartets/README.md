@@ -46,7 +46,7 @@ folding are measured together.
 
 **What it teaches:** Wider groups trade smaller loop counts for larger
 remainder code; lower processed work need not lower every state statistic.
-[Lesson](../../../../../docs/lessons/px2-loop-quartets.md). This pure recurrence
+[Lesson](../../../../../archive/lessons/px2-loop-quartets.md). This pure recurrence
 control extends [pairing](../loop-pairing/README.md); it establishes no generic
 lowering for effectful Linux loops, product change or WK admission gain.
 

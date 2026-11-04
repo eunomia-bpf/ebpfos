@@ -34,7 +34,7 @@ migrations on one object, not general epoch reuse or owner-death recovery.
 
 [Analysis](analysis.md), [summary](summary.csv), [cases](cases.csv),
 [states](stages.csv), [actor reports](reports.csv), [admission](admission.csv),
-[attempts](attempts.csv) and [extended recovery lesson](../../../../../docs/lessons/migration-undo-value-validity.md).
+[attempts](attempts.csv) and [extended recovery lesson](../../../../../archive/lessons/migration-undo-value-validity.md).
 Raw: `results/proto-migration-journal-reuse-20261011-01/`, compressed and retained.
 
 ```sh

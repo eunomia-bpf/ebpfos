@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-/* Cold readback for entry replacement experiments; never attached to a path. */
+/* Cold readback for entry replacement archive; never attached to a path. */
 #include <linux/bpf.h>
 #include <bpf/bpf_helpers.h>
 

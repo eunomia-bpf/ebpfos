@@ -12,7 +12,7 @@ from unittest.mock import Mock, patch
 ROOT=Path(__file__).resolve().parents[2]
 spec=importlib.util.spec_from_file_location('module_cut',Path(__file__).with_name('run.py'))
 module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
-BASE=ROOT/'docs/history/wk-runs/wk-scheduler-cut-20261015T052501Z'
+BASE=ROOT/'archive/history/wk-runs/wk-scheduler-cut-20261015T052501Z'
 
 
 def baseline_rows(source=BASE):

@@ -31,7 +31,7 @@ times. Raw retains a TSC-instability diagnostic; times are instrumented
 observations, not benchmark rankings or latency bounds.
 
 [Analysis](analysis.md), [32-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/px1-mapping-retry-rebind.md).
+[lesson](../../../../../archive/lessons/px1-mapping-retry-rebind.md).
 Raw: [`results/px1-mapping-retry-rebind-20261010a/`](../../../../../results/px1-mapping-retry-rebind-20261010a),
 retained compressed and untracked. Existing image read in place; temporary
 builds removed. No whole-image batch ran.

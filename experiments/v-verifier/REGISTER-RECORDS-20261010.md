@@ -20,7 +20,7 @@ state definition; equal-width incompatible bitfield layouts reject. Existing
 layout controls still reject ordinary overlaps, out-of-word fields, inconsistent
 member widths and annotations. An aligned record carried by a narrower `i8`
 argument remains excluded. The older single-member shortcut ignored field tags;
-both classifier paths now exclude them ([lesson](../../docs/lessons/scalarized-integer-record-arguments.md)).
+both classifier paths now exclude them ([lesson](../../archive/lessons/scalarized-integer-record-arguments.md)).
 
 Raw retains failed controls: annotation exclusion, an older frozen extractor
 without logical record preservation, duplicate unbound state, the revised

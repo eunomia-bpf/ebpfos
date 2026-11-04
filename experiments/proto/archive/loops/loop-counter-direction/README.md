@@ -40,7 +40,7 @@ low bits, four seeds and large selectors. Input fields remain unchanged.
 Cycles, load time and individual callee visit counts were not measured.
 
 **Open:** Countdown saves 170/188 static processed instructions, adds 61 global, without changing BPF/JIT size. Direction has no universal proof benefit; emitted CFG/context matter. Bounded evidence, no product rule/WK gain;
-[lesson](../../../../../docs/lessons/px2-loop-counter-direction.md).
+[lesson](../../../../../archive/lessons/px2-loop-counter-direction.md).
 
 **Raw path:** [results/proto-loop-counter-direction-20261010/](../../../../../results/proto-loop-counter-direction-20261010)
 (~2.7 MiB, compressed): sources, IR/objects/disassembly, commands, KVM/verifier logs, translated BPF, native results/summary/audit. After guest completion, a Python
@@ -51,4 +51,4 @@ width prototype's same import was repaired too;
 Canonical image/library used in place; no whole-image compilation or load.
 
 
-[Full report/reproduction](../../../../../docs/history/2026-10-10-proto-loop-counter-direction-rounds.md). [Cleanup audit](../../../../../results/docs-cleanup-loop-counter-direction-20261010.tar.gz); [CSV](cleanup-loop-counter-direction.csv).
+[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-loop-counter-direction-rounds.md). [Cleanup audit](../../../../../results/docs-cleanup-loop-counter-direction-20261010.tar.gz); [CSV](cleanup-loop-counter-direction.csv).

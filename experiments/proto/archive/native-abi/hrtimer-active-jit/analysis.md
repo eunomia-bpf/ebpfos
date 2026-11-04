@@ -11,7 +11,7 @@ calls. The unsplit compiled form reports an infinite loop. The first returning
 object stops after 189 processed instructions in its read adapter: the
 checked `address - base` displacement is recombined into the original
 unbounded address register before map-pointer addition. No source entry runs.
-This is the existing [checked-operand range-loss trap](../../../../../docs/lessons/px2-guarded-count-range-lost-before-loop.md).
+This is the existing [checked-operand range-loss trap](../../../../../archive/lessons/px2-guarded-count-range-lost-before-loop.md).
 
 `results/proto-hrtimer-active-jit-20261013-02/` changes only BPF fixture reads
 to constant accesses selected by the six actual source field addresses.

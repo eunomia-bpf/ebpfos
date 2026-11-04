@@ -38,7 +38,7 @@ Processed work falls **47.1–48.5%** for statics and **38.9%** for globals;
 total/peak states also fall. No stock limit reached (processed limit
 1,000,000). Saved level-one logs name only the last checked global, `step`;
 these are whole-load verdicts, not a named admission inventory.
-[Attribution lesson](../../../../../docs/lessons/global-verification-attribution.md).
+[Attribution lesson](../../../../../archive/lessons/global-verification-attribution.md).
 `rc=0` establishes success despite stale saved errno 22.
 
 Recurrence slots shrink **83→53**, but adding a **52-slot** group helper
@@ -72,13 +72,13 @@ BTF, are `entry,recurrence,step` at
 All loaded sizes match named emitted functions and every public call's
 subprogram ID agrees with its short relative offset. Static/global ELF
 helper layouts and relocations differ; the CSV records byte equality as
-false. The reader uses [the stock dump format](../../../../../docs/lessons/px2-public-call-dump.md).
+false. The reader uses [the stock dump format](../../../../../archive/lessons/px2-public-call-dump.md).
 
 **What it teaches:** Sharing a larger effectful body amortizes direct-call
 and map-load work and reduces proof work here, while growing text relative
 to sharing each step. It retains some size/proof benefit versus all-inline
 code, with no measured runtime speed claim.
-[Lesson](../../../../../docs/lessons/px2-loop-volatile-outlining.md#px2-loop-volatile-group-outlining).
+[Lesson](../../../../../archive/lessons/px2-loop-volatile-outlining.md#px2-loop-volatile-group-outlining).
 Final values and emitted stores do not establish complete store sequences,
 fault behavior, concurrent observers or Linux/WK admission gains.
 

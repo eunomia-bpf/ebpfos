@@ -127,7 +127,7 @@ The design's policy-free single-instruction boundary must not absorb that
 protocol into a native `set_pte_and_flush` operation. No second verifier
 extension, source mask/check insertion or admission workaround is proposed.
 
-[Lesson](../../../../../docs/lessons/page-table-type-does-not-prove-mapping.md).
+[Lesson](../../../../../archive/lessons/page-table-type-does-not-prove-mapping.md).
 Only local private remapping was measured: no Linux locking/reclamation,
 concurrent updater, user permission transition, remote completion, NMI,
 compiled BPF PTE execution or source-complete MM component was tested.

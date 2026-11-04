@@ -63,7 +63,7 @@ rules. Stock `this_cpu_ptr` returns a non-null read-only selection;
 `per_cpu_ptr` can return NULL for an invalid CPU index and retains that
 contract. Neither contract makes a stored allocation non-null or grants a
 write. Zone allocation/index and ring construction/publication remain open.
-The latest [containing CPU-arithmetic check](../../docs/history/wk-runs/wk-hubs-20261012T184516438600Z.md)
+The latest [containing CPU-arithmetic check](../../archive/history/wk-runs/wk-hubs-20261012T184516438600Z.md)
 checks thirteen real units on `9534c876d19e`, with five own-body admissions,
 four recorded closures, selected-hub **0/0/0** and zero diagnostic changes.
 It does not accept this new join rule or measure the arithmetic regression's

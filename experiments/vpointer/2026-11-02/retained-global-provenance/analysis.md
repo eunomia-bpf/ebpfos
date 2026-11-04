@@ -17,7 +17,7 @@ semantics.
 ## Setup and result
 
 Both arms use the fixed passing Native49/AOT51 kernel, native object and source
-IR from the parent experiments. The only A/B change is the retained-global
+IR from the parent archive. The only A/B change is the retained-global
 binder repair. Repackage the same 44 prepared roots with the frozen census tool,
 run v6 BPF codegen, then use shared AOT pool preparation and the original-verdict
 exporter for four real KVM load batches (32 and 12 roots per arm). Compile with

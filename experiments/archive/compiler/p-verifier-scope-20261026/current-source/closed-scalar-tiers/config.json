@@ -1,9 +1,0 @@
-{
-  "source_inventory": "experiments/archive/compiler/p-verifier-scope-20261026/current-source/closed-scalar-inventory/config.json",
-  "source_raw": "results/p-verifier-scope-20261026/closed-scalar-inventory",
-  "strict_positive_raw": "results/p-verifier-scope-20261026/closed-scalar-inventory/strict-positive-recheck",
-  "method": "apply saved full observations plus actual strict positive rechecks through the normal tier formatter; no new program parse, compilation or verifier call",
-  "new_KVM_runs": 0,
-  "programs_rewritten": 0,
-  "defaults_changed": false
-}

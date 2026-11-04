@@ -25,8 +25,8 @@ References woke naturally/read D. Incomplete migrations stayed asleep across 5 m
 
 Setup includes clocks, copy/list stores, requeue/empty-source wake check where applicable. Requeue: 1.86–2.98 us; natural candidate returns: 45.80–123.80 us from owner's pre-exit timestamp; references: 21.76–138.83 us. Quiet windows: 5.14–5.18 ms including proc; manual-wake returns: 45.21–97.87 us. Scheduling/kvm-clock and outliers retained; no migration pause/latency bound.
 
-**Open:** held-lock list, wait registration and saved pointer need separate transport ([lesson](../../../../../docs/lessons/robust-futex-exit-state.md#px1-robust-futex-exit-registration)). No BTF migration, replacement, retirement, PI, pending operation, concurrent owner activity, offset change or mutex recovery. Pending-node rebinding remains untested.
+**Open:** held-lock list, wait registration and saved pointer need separate transport ([lesson](../../../../../archive/lessons/robust-futex-exit-state.md#px1-robust-futex-exit-registration)). No BTF migration, replacement, retirement, PI, pending operation, concurrent owner activity, offset change or mutex recovery. Pending-node rebinding remains untested.
 
 **Evidence:** [logs, identity, commands, analysis](../../../../../results/px1-robust-futex-relocation-20261010a). Stack-depth notice split record 25; analysis removes that exact notice only in parsing view, checks complete records; raw/partial summary unchanged. Existing image read in place; executable/initramfs removed. No whole-image batch.
 
-[Full report and reproduction](../../../../../docs/history/2026-10-10-proto-robust-futex-relocation-rounds.md). [Preservation audit](../../../../../results/docs-cleanup-robust-futex-relocation-20261010.tar.gz).
+[Full report and reproduction](../../../../../archive/history/2026-10-10-proto-robust-futex-relocation-rounds.md). [Preservation audit](../../../../../results/docs-cleanup-robust-futex-relocation-20261010.tar.gz).

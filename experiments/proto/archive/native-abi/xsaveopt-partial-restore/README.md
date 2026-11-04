@@ -27,7 +27,7 @@ not imply equal save effects. The paired window's minimum/median/maximum is
 500/530/1,590 ns, including setup, copying, saves and restoration.
 
 [Analysis](analysis.md), [CSV](measurements.csv) (610,101 bytes), and the
-[extended restore-history lesson](../../../../../docs/lessons/xsave-memory-effects.md#xsaveopt-destination-depends-on-restore-history).
+[extended restore-history lesson](../../../../../archive/lessons/xsave-memory-effects.md#xsaveopt-destination-depends-on-restore-history).
 Raw: `results/px3-xsaveopt-partial-restore-20261010-01/`, compressed and retained.
 No warning, watchdog notice, failed attempt or transport recovery was observed.
 

@@ -49,7 +49,7 @@ What it teaches: successful admission does not make a user address directly
 writable by BPF instructions, nor does failed helper status imply unchanged
 memory. The measured helper preserves these native nofault byte effects but
 cannot generally replace Linux's faulting user copy: residency and byte-count
-results differ. [Lesson](../../../../../docs/lessons/syscall-user-store-failure-effects.md).
+results differ. [Lesson](../../../../../archive/lessons/syscall-user-store-failure-effects.md).
 
 Scope: native entry callbacks measure IRQs enabled, no interrupt context and
 unchanged IRQ/preemption/RCU/page-fault state at all 21 boundaries. BPF and

@@ -37,7 +37,7 @@ def main():
     build = ROOT / '.build' / ('wk-typed-store-' + pin[:9])
     source, image = build / 'source', build / 'image'
     raw = ROOT / 'results' / ('wk-typed-store-image-' + pin[:9])
-    stem = ROOT / 'docs/history/wk-runs' / ('wk-typed-store-image-' + pin[:9])
+    stem = ROOT / 'archive/history/wk-runs' / ('wk-typed-store-image-' + pin[:9])
     started = time.monotonic()
     state = dict(scope='host-only committed-kernel image preparation; no KVM or whole-image verdict',
                  pin=pin, source=str(source), kernel_build=str(image), jobs=args.jobs,

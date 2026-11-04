@@ -111,7 +111,7 @@ faulting stores, user mappings and compiled replacements remain unmeasured.
 build inputs/logs, module/disassembly, console/original archive, commands,
 configuration/compiler facts and independent audit.
 [Adjacent CSV](measurements.csv): 292 data rows, 70,719 bytes.
-[Lesson](../../../../../docs/lessons/byte-conversion-must-follow-successful-faulting-load.md).
+[Lesson](../../../../../archive/lessons/byte-conversion-must-follow-successful-faulting-load.md).
 Raw is retained. Canonical IR, BTF and images were neither copied nor changed.
 No whole-image batch ran.
 

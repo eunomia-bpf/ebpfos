@@ -43,7 +43,7 @@ not a benchmark; cycles were unmeasured.
 Traces show wrapped carried-counter ranges while the exit test refines a
 masked copy, supporting loss of their useful relation. Source bounds alone
 do not keep the generated proof bounded;
-[lesson](../../../../../docs/lessons/px2-paired-byte-counter.md). No product change/WK gain.
+[lesson](../../../../../archive/lessons/px2-paired-byte-counter.md). No product change/WK gain.
 
 **Data/raw:** [results.csv](results.csv), eight rows/3,425 bytes: both
 attempts, proof counts, timings and coverage. Unavailable translated/JIT
@@ -53,5 +53,5 @@ sizes and named checks lost to log saturation are blank.
 and comparisons; expanded extractor `extract.py-final.gz`. Evidence retained;
 canonical inputs read in place. No whole-image run.
 
-[Full report/reproduction](../../../../../docs/history/2026-10-10-proto-paired-byte-counter-rounds.md).
+[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-paired-byte-counter-rounds.md).
 [Cleanup audit](../../../../../results/docs-cleanup-paired-byte-counter-20261010.tar.gz); [CSV](cleanup-paired-byte-counter.csv).

@@ -2,7 +2,7 @@
 
 Rules: [AGENTS.md](../../../AGENTS.md), [design](../../../docs/design.md).
 The native import, dispatch and arena pipeline was removed. Its former
-interface and measurements are [history](../../../docs/history/toolchain-before-end-state/indirect/README.md).
+interface and measurements are [history](../../../archive/history/toolchain-before-end-state/indirect/README.md).
 
 Retained C++ support comprises LLVM MC module-assembly inspection
 (`module_asm.cpp`) and runtime-constant instruction lowering

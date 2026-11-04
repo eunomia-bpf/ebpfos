@@ -91,7 +91,7 @@ def launch(state,revision,evidence):
     retire(state,evidence)
     stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     name='wk-sched-compiler-refresh-'+stamp
-    build=Path(state['build']).parent/name;raw=ROOT/'results'/name;output=ROOT/'docs/history/wk-runs'/name
+    build=Path(state['build']).parent/name;raw=ROOT/'results'/name;output=ROOT/'archive/history/wk-runs'/name
     for directory in [build,raw,output]:directory.mkdir(parents=True)
     previous=Path(state['raw'])
     inputs=state.get('next_inputs',{})

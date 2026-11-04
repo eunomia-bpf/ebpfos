@@ -41,7 +41,7 @@ def prepare(resume=False):
  else:
   name='wk-caller-inputs-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')
   raw=ROOT/'results'/name;raw.mkdir();BUILD.mkdir()
- rows=[r for r in csv.DictReader((ROOT/'docs/history/wk-runs/wk-entry-contract-triage-20261018/caller-details.csv').open())if r['cause']=='caller_contract: incompatible user-address representation']
+ rows=[r for r in csv.DictReader((ROOT/'archive/history/wk-runs/wk-entry-contract-triage-20261018/caller-details.csv').open())if r['cause']=='caller_contract: incompatible user-address representation']
  assert len(rows)==106
  s=dict(raw=str(raw),build=str(BUILD),phase='preparing; no new KVM result',source_run=str(SOURCE),image=str(IMAGE),candidates=len(rows),new_original_body_compiles=0)
  STATE.write_text(json.dumps(s));pack(raw/'setup.json.gz',s);table('candidates',rows)

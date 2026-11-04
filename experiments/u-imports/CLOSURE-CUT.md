@@ -30,4 +30,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/m2-canonical-f696-20261004/standard-b691/`, `results/u-closure-20261004/canonical-cut/`, `results/u-closure-20261004/fixture-effect/`, `results/u-closure-20261004/fixture-arbitrary-native/`.
 
-[Full technical record and rounds](../../docs/history/2026-10-10-u-imports-rounds.md#closure-cut).
+[Full technical record and rounds](../../archive/history/2026-10-10-u-imports-rounds.md#closure-cut).

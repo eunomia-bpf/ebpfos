@@ -63,9 +63,9 @@ read supplies zero, explaining the false idle value by source inspection.
 This was PCI decoding removal, with the CPU mapping retained, not a CPU
 page-unmapping experiment. Preserve the driver's actual device-completion
 and register-access protocol; zero bits alone establish neither device
-quiescence nor buffer retirement. [Device lesson](../../../../../docs/lessons/disabled-bar-zero-versus-dma-completion.md).
+quiescence nor buffer retirement. [Device lesson](../../../../../archive/lessons/disabled-bar-zero-versus-dma-completion.md).
 BusyBox 1.36.1's failure fallback explains the two initializations; exact
-syscall identities were not traced. [Loader lesson](../../../../../docs/lessons/busybox-insmod-retries-failed-module-init.md).
+syscall identities were not traced. [Loader lesson](../../../../../archive/lessons/busybox-insmod-retries-failed-module-init.md).
 No general device-stop, fault-recovery, physical-device or reclamation proof follows.
 
 Identity: native Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63, built

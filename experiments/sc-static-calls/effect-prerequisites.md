@@ -41,4 +41,4 @@ raw: `results/sc-core-prototype-20261010.tar.gz` (`probe.cpp`, `selected.tsv`,
 `probe.log`, `checks.json`, `build.log`, `command.json`, `compiler.txt`).
 The same archive retains `csv-crlf.csv` and `csv-crlf-check.log`: default CSV
 line endings failed Git's whitespace check; explicit LF preserved every parsed
-record. [Existing lesson](../../docs/lessons/csv-writer-git-whitespace.md).
+record. [Existing lesson](../../archive/lessons/csv-writer-git-whitespace.md).

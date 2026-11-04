@@ -1,7 +1,7 @@
 # P native boundaries on BusyBox paths
 
 [CSV](native-priority-20261012.csv) joins all **ten** P entries in WK's
-[declared ranking](../../docs/history/wk-runs/wk-native-set-accounting-20261012.md)
+[declared ranking](../../archive/history/wk-runs/wk-native-set-accounting-20261012.md)
 to original prototypes, closed sequences and smaller leaf candidates for SC/WK.
 Start with `strncpy_from_user` (`do_getname`) and `strnlen_user` (`copy_strings`);
 both source callers occur in the saved BusyBox trace. Keep the entire native

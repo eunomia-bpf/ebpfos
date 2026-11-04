@@ -78,7 +78,7 @@ compiled replacements remain unmeasured.
 inputs/logs, module/disassembly, console, original guest archive, commands,
 configuration/compiler facts and audit summary.
 [Adjacent CSV](measurements.csv): 580 data rows, 188,500 bytes.
-[Lesson](../../../../../docs/lessons/bzhi-index-does-not-wrap-at-register-width.md).
+[Lesson](../../../../../archive/lessons/bzhi-index-does-not-wrap-at-register-width.md).
 Canonical IR, BTF and images were neither copied nor changed. No whole-image
 batch ran.
 

@@ -80,7 +80,7 @@ induction variable and smaller text. Different optimized IR can converge
 before stock loading, while equal state counts can accompany different
 text and processed work. This does not establish a generic kernel rewrite
 or WK admission gain. See the
-[lesson](../../../../../docs/lessons/px2-captured-bound-matches-inequality.md).
+[lesson](../../../../../archive/lessons/px2-captured-bound-matches-inequality.md).
 A next question is whether a captured bound remains easy to verify when
 the index advances by a runtime stride rather than one.
 

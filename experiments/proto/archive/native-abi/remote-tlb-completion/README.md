@@ -54,7 +54,7 @@ Linux's async callback queue clears its lock before invoking the callback;
 that flag also cannot establish that invalidation or callback work finished.
 The compiler must preserve page-table publication, remote operation and
 completion ordering as separate source effects. See the
-[lesson](../../../../../docs/lessons/remote-tlb-request-completion.md).
+[lesson](../../../../../archive/lessons/remote-tlb-request-completion.md).
 
 Scope: native machine-operation/entry control, with both pages alive throughout.
 No BPF program, verifier modification or JIT was built. It measures neither

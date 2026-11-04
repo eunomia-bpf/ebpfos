@@ -38,9 +38,9 @@ OR-by-zero loses the verifier's stored scalar range. A `len & 7` index into
 an eight-byte global admits without the atomic and rejects with it as
 `unbounded min value`; the rejected function is never executed. Separate
 initialized scratch needs a justified lifetime and preserved ordering.
-Lessons: [range loss](../../../../../docs/lessons/stack-atomic-range-loss.md),
-[nested entry](../../../../../docs/lessons/stack-barrier-nested-entry.md), and the
-[unrelated pointer-OR failure](../../../../../docs/lessons/bpf-stack-index-or-selection.md)
+Lessons: [range loss](../../../../../archive/lessons/stack-atomic-range-loss.md),
+[nested entry](../../../../../archive/lessons/stack-barrier-nested-entry.md), and the
+[unrelated pointer-OR failure](../../../../../archive/lessons/bpf-stack-index-or-selection.md)
 in the first range-control setup.
 
 Scope: bounded x86 results, without an ordering proof, NMI test or adaptive

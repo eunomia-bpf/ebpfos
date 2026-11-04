@@ -37,14 +37,14 @@ contract. The stock guard protects live storage by skipping nested same-program
 calls. That behavior cannot by itself guarantee required OS interrupt work.
 Distinct instances preserve this bounded nesting, with additional code/data
 storage. Bypassing the guard supplies neither correct execution nor evidence
-against the verifier. [Lesson](../../../../../docs/lessons/private-stack-entry-guard.md).
+against the verifier. [Lesson](../../../../../archive/lessons/private-stack-entry-guard.md).
 NMI nesting, cross-CPU concurrency and a general compiler solution remain open.
 Stage durations are retained as diagnostics, not isolated instruction costs.
 
 Raw: `results/px3-private-stack-entry-20261010-04/` contains compressed serial,
 verifier/kernel archives, IR, BPF/native/JIT disassembly, exact JIT bytes,
 IP counts, commands and `summary.json`. `-01` retains the
-[bare-tracepoint name failure](../../../../../docs/lessons/bare-tracepoint-name-suffix.md);
+[bare-tracepoint name failure](../../../../../archive/lessons/bare-tracepoint-name-suffix.md);
 `-02` the saturated 1 MiB verifier log; `-03` the initial accounting assumption
 that the bypass would preserve its entry-kind label. The final 8 MiB buffer
 retains each 1,065,384-byte log; verifier budgets are unchanged.

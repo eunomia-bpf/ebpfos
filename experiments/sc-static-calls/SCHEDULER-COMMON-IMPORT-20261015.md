@@ -6,7 +6,7 @@
 | Consume only explicit checked bindings from a registration manifest | Same85 checked bindings in capture, compiler and class-only definitions | 12 controls,7 expected refusals; two unknown wide calls and five automatic no-op cases remain unchanged |
 
 149 functions contain a rewrite. The152 calls cover all95 unresolved-indirect
-first stops in [WK142559Z](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261015T142559Z/analysis.md).
+first stops in [WK142559Z](../../archive/history/wk-runs/wk-sched-compiler-refresh-20261015T142559Z/analysis.md).
 This scoped lazy LLVM reader is not a module compilation/admission batch.
 The14 refused address uses still need nine compatible source-reference providers.
 

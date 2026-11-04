@@ -104,7 +104,7 @@ Raw `results/px3-rep-movs-fault-side-20261010-01/` retains compressed console,
 complete guest archive, build log, module/disassembly, frozen headers,
 config/compiler facts, commands and audit summary. This README analyzes that
 run. Canonical IR, BTF and images were neither copied nor changed. No
-whole-image batch ran. [Lesson](../../../../../docs/lessons/rep-copy-fault-side-and-dual-progress.md).
+whole-image batch ran. [Lesson](../../../../../archive/lessons/rep-copy-fault-side-and-dual-progress.md).
 
 ```sh
 python3 experiments/proto/archive/native-abi/rep-movs-fault-side/run.py \

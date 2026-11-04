@@ -43,4 +43,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/v-linker-storage-20261007/verified-final-unit`, `results/v-linker-storage-kvm-verified-20261007`, `results/v-rcu-df-20261007/compiler-final`, `results/v-rcu-linker-storage-verified-20261007`.
 
-[Full technical record and rounds](../../docs/history/2026-10-10-v-verifier-rounds.md#type-closure-rcu-storage).
+[Full technical record and rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#type-closure-rcu-storage).

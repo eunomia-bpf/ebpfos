@@ -35,7 +35,7 @@ open.
 [stages](stages.csv), [reports](reports.csv), [attempts](attempts.csv),
 [differential results](differential.csv), [admission](admission.csv),
 [maps](maps.csv), [layouts](layouts.csv) and the
-[extended lesson](../../../../../docs/lessons/hash-map-value-reuse.md).
+[extended lesson](../../../../../archive/lessons/hash-map-value-reuse.md).
 Compressed raw remains under
 `results/proto-migration-access-payload-rollback-20261011-01/`.
 

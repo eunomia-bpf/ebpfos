@@ -56,7 +56,7 @@ checks the exact allocation size. An old frozen compiler first stopped setup
 before boot because it lacked the current native-entry option. A later real
 guest load returned ENOENT for the stale entry name; execution is credited only
 to the corrected final run. The original A3 failure evidence remains in the
-[existing lesson](../../../docs/lessons/anonymous-machine-pool-btf.md).
+[existing lesson](../../../archive/lessons/anonymous-machine-pool-btf.md).
 
 ## Limits
 

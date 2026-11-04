@@ -96,7 +96,7 @@ establish a change in relative hint benefit or mismatch cost. Compute those
 paired differences directly; subtracting summary medians is different.
 This run shows no consistent relative history change and no equality proof,
 general hint policy, isolated prediction mechanism, Linux speed or WK gain.
-[Lesson](../../../../../docs/lessons/px2-dispatch-warmup-absolute-versus-relative.md).
+[Lesson](../../../../../archive/lessons/px2-dispatch-warmup-absolute-versus-relative.md).
 
 **Data/raw:** **19 adjacent CSVs, 917,006 bytes collectively**:
 [samples.csv](samples.csv) (4,848 raw cycles/TSC and enabled/running intervals),

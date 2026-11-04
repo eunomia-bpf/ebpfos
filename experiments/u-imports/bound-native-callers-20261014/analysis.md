@@ -54,7 +54,7 @@ and authority table. Failed attempts remain `execution-bpf-*` and
 
 ## Current frontier
 
-WK's newer [144219Z run](../../../docs/history/wk-runs/wk-busybox-open-scope-20261014T144219Z-result/analysis.md)
+WK's newer [144219Z run](../../../archive/history/wk-runs/wk-busybox-open-scope-20261014T144219Z-result/analysis.md)
 has 79/1,012 closures and 52 U failures. Its largest U group is now **20 ownership
 failures**, adding `has_pid_permissions` to the previous 19, with no U admission
 losses. The source argument, field/CPU reload and callback lifetime obligations

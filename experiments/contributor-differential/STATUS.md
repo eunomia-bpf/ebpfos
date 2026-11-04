@@ -42,4 +42,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/omp-sweep-`, `results/omp-sweep-refcount32-20261007`, `results/omp-v`, `results/omp-m2-pipe-limits-kvm-20261007`.
 
-[Full technical record and rounds](../../docs/history/2026-10-10-omp-differential-rounds.md#status).
+[Full technical record and rounds](../../archive/history/2026-10-10-omp-differential-rounds.md#status).

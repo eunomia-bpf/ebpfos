@@ -115,7 +115,7 @@ a new retention reservation after runtime admission closed, exiting 21. The
 repair reserves pending entry before closure and preserves active-command
 continuations; its fresh pair passes. These attempts remain separate in
 [retention-attempts.csv](retention-attempts.csv) and the existing
-[test execution lesson](../../docs/lessons/test-run-not-execution.md).
+[test execution lesson](../../archive/lessons/test-run-not-execution.md).
 
 Both primary guests returned zero, but the initial report stopped at 18
 publication-retention rows across three producer races. The only differing bytes
@@ -142,7 +142,7 @@ CSVs and verifier logs are retained. Expanded directories are removed only after
 this analysis and extracts are pushed and their archives are verified. Each
 committed `retention-*.csv` is below 1 MB. The
 [README commands](README.md) reproduce the runs; the existing
-[migration recovery lesson](../../docs/lessons/migration-undo-value-validity.md)
+[migration recovery lesson](../../archive/lessons/migration-undo-value-validity.md)
 records this recurrence. Python orchestrates and reports; runtime policy is
 compiled C, with C++/libbpf preparation.
 

@@ -99,7 +99,7 @@ metadata alone, branch depth and text size do not determine cycles. No general
 hint/dispatch policy, BPF JIT gap, Linux-function speed or WK gain follows.
 Selector/permutation changes are workload variations, not authorized kernel
 transformations; matching aggregates does not establish every dynamic store
-or concurrent observation. [Lesson](../../../../../docs/lessons/px2-native-boolean-dispatch-hint.md).
+or concurrent observation. [Lesson](../../../../../archive/lessons/px2-native-boolean-dispatch-hint.md).
 
 **Data/raw:** [samples.csv](samples.csv) (4,848 rows), [inputs.csv](inputs.csv)
 (1,024), [permutations.csv](permutations.csv) (202), [results.csv](results.csv)

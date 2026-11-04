@@ -74,7 +74,7 @@ and `__console_rewind_all` already compile with the previous variable-GS rule.
 The recorded blocked-root counts overlap and are not admission predictions.
 
 WK's containing check of the preceding writer repair `55087ba38` confirms
-[six-hub delta 0/0/0](../../docs/history/wk-runs/wk-hubs-20261012T060139233292Z.md).
+[six-hub delta 0/0/0](../../archive/history/wk-runs/wk-hubs-20261012T060139233292Z.md).
 Zone already compiles and rejects nullable memory access; ring rejects
 arithmetic on its nullable untrusted descriptor. No source descriptor NULL
 check or writer-complete non-null publication fact has been established, so

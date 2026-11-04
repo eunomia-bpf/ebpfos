@@ -36,7 +36,7 @@ baseline, the scalar-only adapter refused GS assembly, and `--inspect` produced
 no bitcode. Corrected checks complete; none of those preparation mistakes is
 a verifier result. WK alone measures whole-image acceptance.
 
-[WK containing scoped check](../../docs/history/wk-runs/wk-hubs-20261012T013553593767Z.md) at `177bec5bb` independently
+[WK containing scoped check](../../archive/history/wk-runs/wk-hubs-20261012T013553593767Z.md) at `177bec5bb` independently
 confirms both CPU preparation stops disappear. The ring reaches the nullable
 pointer rejection; nofault-copy reaches unresolved storage binding. Fixed
 six-hub compiled/own-body/closure delta **0/0/0**, two diagnostic changes.

@@ -78,7 +78,7 @@ code gap without making the predicates converge; equality absorbs it
 entirely. Equal explored-state counts still accompany different code sizes
 and processed work. These are toy compiler/verifier facts, not a generic
 kernel rewrite, runtime speed or WK admission gain. See the
-[lesson](../../../../../docs/lessons/px2-explicit-zero-loop-precheck.md).
+[lesson](../../../../../archive/lessons/px2-explicit-zero-loop-precheck.md).
 A next question is whether using the captured length directly as the loop
 bound compiles to either of these prechecked forms.
 

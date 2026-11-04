@@ -28,6 +28,6 @@ No real-caller closure or original execution is established.
 [CSV](WK-TYPE-READBACK-20261013.csv) retains the earlier `025513Z` readback and
 cites selected tables plus seven saved receipts in
 `results/v-container-boundary-readback-20261013/wk-140427/`.
-[WK's completed analysis](../../docs/history/wk-runs/wk-20261013T140427Z.md)
+[WK's completed analysis](../../archive/history/wk-runs/wk-20261013T140427Z.md)
 records LLVM 18.1.3, image `533673dfcfd0`, unchanged limits. This readback invokes
 zero compilers or KVM guests; earlier host/raw evidence remains in `raw.tar.gz`.

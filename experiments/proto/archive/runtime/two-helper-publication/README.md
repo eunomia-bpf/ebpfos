@@ -31,7 +31,7 @@ that runtime protocol.
 
 [Analysis](analysis.md), [summary CSV](summary.csv), [per-call CSV](cases.csv),
 [attachment CSV](bindings.csv), [admission CSV](admission.csv),
-[attempts CSV](attempts.csv) and [lesson](../../../../../docs/lessons/multi-export-publication-failure.md).
+[attempts CSV](attempts.csv) and [lesson](../../../../../archive/lessons/multi-export-publication-failure.md).
 Raw: `results/proto-two-helper-publication-20261011-01/`, compressed.
 
 ```sh

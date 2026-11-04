@@ -26,7 +26,7 @@ retain the measurements. Earlier refused loads remain in the same raw run.
 ## Scope and complete loading
 
 WK's published
-[193-admitted scheduler cohort](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261015T194939Z/analysis.md)
+[193-admitted scheduler cohort](../../archive/history/wk-runs/wk-sched-compiler-refresh-20261015T194939Z/analysis.md)
 supplies every retained original source unit. No whole-image batch runs here.
 The [193 requests](entry-types-data/requests.csv) and
 [all 74 omitted roots and causes](entry-types-data/selection-refusals.csv)

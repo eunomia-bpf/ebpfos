@@ -42,7 +42,7 @@ targets, binary NULs, out-of-extent-only matches, empty NULL inputs and
 repeated matches preserve source behavior. The record/cut/reader are unchanged
 by the retry. This repeats the existing distinction between a diagnostic
 entry budget and Linux completion, documented in the
-[loop-cap lesson](../../../../../docs/lessons/loop-caps-short-io.md).
+[loop-cap lesson](../../../../../archive/lessons/loop-caps-short-io.md).
 
 The image is the dirty diagnostic stock-verifier image identified in README
 and raw. Live typed pointers, faults/concurrent mutation, complete compiled

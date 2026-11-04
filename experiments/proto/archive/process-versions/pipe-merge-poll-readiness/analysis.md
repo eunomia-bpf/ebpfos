@@ -157,7 +157,7 @@ obligations. This prototype implements no such product rule.
 Native code remains resident. There is no component replacement, BTF
 migration, RCU retirement, entry restart, blocking-poll wake measurement,
 eBPF admission, fairness guarantee or exhaustive concurrency proof. The
-[readiness lesson](../../../../../docs/lessons/px1-pipe-poll-slot-readiness.md) records
-the distinct progress/readiness trap; the existing [serial lesson](../../../../../docs/lessons/interleaved-serial-records.md)
+[readiness lesson](../../../../../archive/lessons/px1-pipe-poll-slot-readiness.md) records
+the distinct progress/readiness trap; the existing [serial lesson](../../../../../archive/lessons/interleaved-serial-records.md)
 records this reporting recurrence. Next: observe an actual sleeping poll
 consumer while a fresh merge progresses without freeing a slot.

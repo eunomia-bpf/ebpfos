@@ -116,5 +116,5 @@ python3 experiments/proto/archive/native-abi/rep-stos-fault-progress/run.py \
   --out results/px3-rep-stos-fault-progress-<new-run>
 ```
 
-Lessons: [REP restart registers](../../../../../docs/lessons/rep-fault-register-progress.md)
-and [serial power-off tail loss](../../../../../docs/lessons/serial-poweroff-tail-loss.md).
+Lessons: [REP restart registers](../../../../../archive/lessons/rep-fault-register-progress.md)
+and [serial power-off tail loss](../../../../../archive/lessons/serial-poweroff-tail-loss.md).

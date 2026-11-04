@@ -119,14 +119,14 @@ The previous all-120 handoff remains the file-body result; this change is
 inline constraint binding. Whole-image acceptance remains WK's next run.
 
 Latest completed WK `045218`: **15,578/20,965 compiled; 2,548 own-body admitted;
-2,398 closure-complete** ([analysis and key CSV](../../docs/history/wk-runs/wk-20261011T045218Z.md)).
+2,398 closure-complete** ([analysis and key CSV](../../archive/history/wk-runs/wk-20261011T045218Z.md)).
 Its loop-plugin replay gains three admissions and loses none; it supplies no
 selector-read rule attribution. Assembly auxiliaries below are outside that
 original IR-body denominator; full-run changes have no per-rule attribution.
 Execution rows compare native/BPF separately in KVM. Retired CPU arrays violate design;
 U owns routing.
 
-[WK's complete compilation checkpoint](../../docs/history/wk-runs/wk-20261011T052645Z-compiler-checkpoint.md)
+[WK's complete compilation checkpoint](../../archive/history/wk-runs/wk-20261011T052645Z-compiler-checkpoint.md)
 is **16,029/20,965**, 451 gained and zero lost; admission/closure remain pending.
 [Narrow-exchange CSV](narrow-exchange-readback-20261011.csv) reads two terminal
 rows from that run. No new compiler/KVM call or P-rule gain is claimed.
@@ -181,7 +181,7 @@ only seven affected original bodies are compiled and one loaded here.
 The all-120 MC pass retains **35 lifted / 47 aliases / 38 unavailable**, five
 caller variants and zero named changes. WK handoff: assembly overlay in the
 archive and matching `.build/p-segment-read-20261011/{assembly.so,kop-bindings.so,image/}`.
-WK has [built and queued its matching `7b676bf60` descriptor image](../../docs/history/wk-runs/wk-typed-store-image-7b676bf60.md)
+WK has [built and queued its matching `7b676bf60` descriptor image](../../archive/history/wk-runs/wk-typed-store-image-7b676bf60.md)
 for the sole controller's next audited boundary; whole-image acceptance is pending.
 The separate native image contains only the private family oracle in addition
 to its frozen `9aa2fda47` base and selector descriptors; the product excludes
@@ -450,8 +450,8 @@ lack sized reference prototypes (V), two lack compiled callees (SC).
 The two safe-MSR register-array bodies are now admitted by WK's actual L1
 `094d11884` image (SHA256 prefix `2c01257669ea`), which includes the approved
 generic typed-pointer-store checks; limits unchanged. Existing differential
-[RDMSR](../../docs/history/data/p-rdmsr-20261009.tar.gz.md) and
-[WRMSR](../../docs/history/data/p-wrmsr-20261009.tar.gz.md) tests cover the
+[RDMSR](../../archive/history/data/p-rdmsr-20261009.tar.gz.md) and
+[WRMSR](../../archive/history/data/p-wrmsr-20261009.tar.gz.md) tests cover the
 instruction family, not execution of these original bodies. No separate
 compiler/guest run or new raw directory. Latest completed WK has no admission
 losses; four newly uncompiled P bodies stop at TRAP, without a P rule change.
@@ -528,9 +528,9 @@ and `rep_stos_alternative` need a physical return ABI for their tuples of
 register outputs (V); the decoder and lifter have completed those bodies.
 No P-owned admission regression appears in the latest completed WK replay.
 Existing MSR family evidence:
-[RDMSR](../../docs/history/data/p-rdmsr-20261009.tar.gz.md),
-[WRMSR](../../docs/history/data/p-wrmsr-20261009.tar.gz.md),
-[default recovery](../../docs/history/data/p-msr-default-20261009.tar.gz.md).
+[RDMSR](../../archive/history/data/p-rdmsr-20261009.tar.gz.md),
+[WRMSR](../../archive/history/data/p-wrmsr-20261009.tar.gz.md),
+[default recovery](../../archive/history/data/p-msr-default-20261009.tar.gz.md).
 These representative tests do not execute the two original register-array
 functions or establish whole-image admission gains.
 
@@ -608,7 +608,7 @@ Canonical stock KVM/LLVM 18.1.3, unchanged limits; no original body executed.
 The later `results/wk-20261010T152947Z/assembly-report.json.gz` picked up
 restored source objects: **29 definitions/47 aliases/44 unavailable**.
 WK stopped that replay before KVM because its generated input changed;
-[repair and evidence](../../docs/history/wk-runs/wk-20261010T152947Z-prepared-input-repair.md).
+[repair and evidence](../../archive/history/wk-runs/wk-20261010T152947Z-prepared-input-repair.md).
 Those partial results establish no full-run gain.
 The retained SHA RORX MIR has a **536-byte native allocation before spills**,
 plus three 32-byte shuffle arrays. Further spill-only trials cannot repair
@@ -863,7 +863,7 @@ matching BTF/fresh compilation. All-120 MC matching **34/47/39**, frozen
 canonical **29/47/44**: different inputs, no losses. P7/P8 context/stack open;
 limits unchanged, boot/BusyBox untested.
 
-[Full report, evidence and rounds](../../docs/history/2026-10-10-p-asm-files-rounds.md#btc-report-before-condensation).
+[Full report, evidence and rounds](../../archive/history/2026-10-10-p-asm-files-rounds.md#btc-report-before-condensation).
 [Cleanup audit](../../results/docs-cleanup-p-btc-report-20261010.tar.gz); [CSV](cleanup-p-btc-report.csv).
 
 [Locked XOR rule and CSVs](locked-xor-20261011.md): 15/20 scoped original bodies now compile; two load attempts stop at unresolved `folio_wake_bit`, zero original admissions measured. Separate native/eBPF KVM matches 1,024 pairs; all 27 controls pass. All-120 MC coverage remains 35/47/38 plus five caller variants; WK full-run credit pending. Matching image/BTF/plugins/overlay: `.build/p-locked-xor-20261011/`; kernel `743b4ca42` pushed.

@@ -3,7 +3,7 @@
   "source": "results/wk-20261026T031352Z/per-function.jsonl.gz",
   "entries": "results/wk-link-census-20261026T031352Z/entries/per-function.jsonl.gz",
   "published_census": "experiments/wk-whole-kernel/link-census/20261026T031352Z",
-  "published_scope": "experiments/archive/wk/wk-census-scope-records-20261027/tiers",
+  "published_scope": "archive/experiments/wk/wk-census-scope-records-20261027/tiers",
   "scope_source": "results/wk-census-scope-records-20261027/source-with-scope-records.jsonl.gz",
   "before_schema_extra_columns": [
     "recorded_scope_options",

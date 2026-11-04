@@ -95,7 +95,7 @@ observed legacy zero retention supplies no safe bound.
 Each retains compressed console, complete guest archive, build log,
 module/disassembly, frozen headers, config/compiler facts, commands and
 audit summary. [Adjacent CSV](measurements.csv): 1,544 data rows, 267,313 bytes,
-covering both runs. [Lesson](../../../../../docs/lessons/cpuid-mask-is-not-bit-count-emulation.md).
+covering both runs. [Lesson](../../../../../archive/lessons/cpuid-mask-is-not-bit-count-emulation.md).
 Canonical IR, BTF and images were neither copied nor changed. No whole-image
 batch ran.
 

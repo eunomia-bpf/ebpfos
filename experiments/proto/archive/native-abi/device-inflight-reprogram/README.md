@@ -56,7 +56,7 @@ these ignored writes. The measured readbacks and destination bytes expose
 that behavior. [QEMU 8.2.2 implementation](https://raw.githubusercontent.com/qemu/qemu/v8.2.2/hw/misc/edu.c).
 The compiler must preserve the source driver's actual completion and stop
 protocol; a returned MMIO store grants no retirement of its former buffer.
-[Lesson](../../../../../docs/lessons/device-reprogramming-kept-original-dma.md).
+[Lesson](../../../../../archive/lessons/device-reprogramming-kept-original-dma.md).
 No general device-cancellation, freed-buffer reuse, physical-device latency,
 streaming-store ordering or reclamation proof follows.
 

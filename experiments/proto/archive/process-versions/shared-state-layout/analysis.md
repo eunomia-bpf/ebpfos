@@ -79,7 +79,7 @@ processes 46 instructions with three total/peak states. Every candidate has
 Every candidate is executed. The first build and both boots succeed;
 `attempts.csv` has two completed rows and no failed attempt.
 
-The [lesson](../../../../../docs/lessons/shared-state-layout-versus-call-prototype.md)
+The [lesson](../../../../../archive/lessons/shared-state-layout-versus-call-prototype.md)
 records the observed distinction. Design already requires layout versions and
 joint publication of every type user. This experiment supplies no product
 check or migration implementation. General concurrent transfer, escaped

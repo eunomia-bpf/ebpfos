@@ -38,7 +38,7 @@ already-active program. It does not lose the hardware NMI or its native
 handler, but all required compiled work at that entry is suppressed in the
 shared-instance case. Separate instances execute this bounded task/NMI
 nesting with additional code and per-program storage. See the
-[lesson](../../../../../docs/lessons/private-stack-nmi-work-suppression.md).
+[lesson](../../../../../archive/lessons/private-stack-nmi-work-suppression.md).
 
 Earlier runs remain part of this analysis. `results/px3-private-stack-nmi-20261010-01/`
 runs only the native control: x2APIC `send_IPI_self(NMI_VECTOR)` produces zero
@@ -48,7 +48,7 @@ option is unrecognized and removed on retry; this image has no hard-lockup
 detector. `results/px3-private-stack-nmi-20261010-02/` fails module modpost
 before any guest because the CPU-addressed static-call wrapper's two symbols
 are not exported. The final fixture uses the exported APIC driver interface.
-See the [APIC setup lesson](../../../../../docs/lessons/x2apic-self-ipi-nmi-request.md).
+See the [APIC setup lesson](../../../../../archive/lessons/x2apic-self-ipi-nmi-request.md).
 
 Scope: actual verifier/JIT execution uses the existing test image in place,
 `.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage`: Linux

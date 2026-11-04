@@ -128,7 +128,7 @@ The corrected probe observes empty queue heads after joins and distinguishes
 unchanged-node contents from the explicitly reinitialized transferred node.
 It also prints a completed row before checking its outcomes, so a future
 outcome mismatch retains its measurements. This is a recurrence of the already
-recorded [detached-wait-membership trap](../../../../../docs/lessons/detached-wait-membership.md),
+recorded [detached-wait-membership trap](../../../../../archive/lessons/detached-wait-membership.md),
 not a Linux removal bug or a reason to alter native list semantics.
 
 ## Evidence and limits
@@ -163,6 +163,6 @@ counts, BTF-generated migration, code reclamation, eBPF compilation or stock
 verifier admission. Losing this bit causes the measured timeout; it does not
 establish that every Linux wait using a readiness predicate loses progress.
 
-The [lesson](../../../../../docs/lessons/px1-wait-transfer-pending-wake.md) records the
+The [lesson](../../../../../archive/lessons/px1-wait-transfer-pending-wake.md) records the
 new state-retention finding alongside earlier exclusive-flag and queue-order
 controls. Callback/task retention alone does not preserve this native behavior.

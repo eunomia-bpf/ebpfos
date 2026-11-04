@@ -112,7 +112,7 @@ into a fixed 32-byte temporary buffer and checks available space before
 copying into the accumulated history. Compiler warnings remain enabled.
 Attempt a retains `build.log.gz` and `failed-client.cpp.gz`, 3,112 bytes;
 the CSV includes the observed diagnostic and zero guest cases. The separate
-[buffer-bound lesson](../../../../../docs/lessons/px1-reader-history-buffer-bound.md)
+[buffer-bound lesson](../../../../../archive/lessons/px1-reader-history-buffer-bound.md)
 records this toolchain trap.
 
 Attempt b built and ran successfully. Its watchdog message at 3.131992 s
@@ -121,7 +121,7 @@ with `2685442589 retry_ns=44260`. Initial host extraction rejected the split.
 The extractor removes only that exact message from its parsing view, and
 the CSV retains its original fragment and row index. Numeric data is never
 supplied. The original console remains untouched, following the existing
-[serial-interleaving lesson](../../../../../docs/lessons/interleaved-serial-records.md).
+[serial-interleaving lesson](../../../../../archive/lessons/interleaved-serial-records.md).
 
 The boot banner identifies Linux `7.1.8-00269-gb809cfaaf37b-dirty`, #63 SMP
 PREEMPT_DYNAMIC, built 2026-10-03 23:25:12 UTC. Recorded tools are GCC/G++
@@ -154,6 +154,6 @@ Neither restoring a snapshot nor draining a pipe is claimed as a Linux
 transaction. No second writer, concurrent reader during drain, partial
 successful I/O, signal restart, descriptor transfer, BTF migration, actual
 publication of new code, reclamation, eBPF compilation or verifier admission
-is tested. The [rollback lesson](../../../../../docs/lessons/px1-rollback-consumed-pipe.md)
+is tested. The [rollback lesson](../../../../../archive/lessons/px1-rollback-consumed-pipe.md)
 records the external-observation limit under design P4/P5. No whole-image
 batch ran and no product rollback policy was added.

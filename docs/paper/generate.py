@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Author-support figures/tables from pinned committed records; no experiments."""
+"""Author-support figures/tables from pinned committed records; no archive."""
 import csv
 import io
 import json

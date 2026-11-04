@@ -58,7 +58,7 @@ status and clears acknowledged bits; its DMA timer copies bytes, clears
 RUN and raises 0x100. It schedules DMA 100 virtual milliseconds later.
 [QEMU 8.2.2 implementation](https://raw.githubusercontent.com/qemu/qemu/v8.2.2/hw/misc/edu.c).
 Preserve the driver's actual acknowledgment, completion and buffer-ownership
-protocol. [Lesson](../../../../../docs/lessons/device-irq-status-versus-transfer-identity.md).
+protocol. [Lesson](../../../../../archive/lessons/device-irq-status-versus-transfer-identity.md).
 The measured acknowledgment control distinguishes these sequential EDU
 transfers; it establishes no general concurrent-device protocol, lost-IRQ
 proof, BPF entry typing or freed-buffer reclamation result.

@@ -147,5 +147,5 @@ work.tar.gz retains the successful scratch inputs and artifacts; raw
 logs are compressed. Scratch removal is permitted only after this analysis
 and the adjacent extracts are pushed, and only after comparing scratch
 bytes and membership against the retained archive. The existing
-[sequence-writer preemption lesson](../../../../../docs/lessons/rcu-sequence-writer-preemption.md)
+[sequence-writer preemption lesson](../../../../../archive/lessons/rcu-sequence-writer-preemption.md)
 is extended with this measured latch case.

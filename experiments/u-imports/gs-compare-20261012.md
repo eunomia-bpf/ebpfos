@@ -85,7 +85,7 @@ Raw: `results/u-gs-compare-20261012/`, including compressed KVM commands,
 serial output, verifier/JIT logs, native traces, source/products archives and
 the recipes. Canonical IR, BTF and images stay in place. No whole-image batch
 was run. WK confirms the previous narrow-XADD step in its
-[containing scoped check](../../docs/history/wk-runs/wk-hubs-20261012T070417325153Z.md):
+[containing scoped check](../../archive/history/wk-runs/wk-hubs-20261012T070417325153Z.md):
 fixed six-hub delta 0/0/0. Zone's dynamic GS binding already compiles; its
 nullable formal and ring's nullable descriptor arithmetic remain open.
 Indexed pointer stores, CPU object producers, linked/deleted field phases

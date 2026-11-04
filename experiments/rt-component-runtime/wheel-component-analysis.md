@@ -105,8 +105,8 @@ future work.
   `rt-time-prepared-abort-20261013-01`. The wheel-specific input/ABI corrections
   leave the existing time recipe unchanged.
 
-The existing [target-stage lesson](../../docs/lessons/target-triple-before-specific-pass.md)
-and [call-ABI lesson](../../docs/lessons/bpf-call-abi.md) record the recurrences.
+The existing [target-stage lesson](../../archive/lessons/target-triple-before-specific-pass.md)
+and [call-ABI lesson](../../archive/lessons/bpf-call-abi.md) record the recurrences.
 The first wheel recipe's context `unit` string still names the unused default
 time option. Its original raw context stays unchanged: actual selection is
 recorded by the selector command and retained `source-input.bc.gz`. CSV labels

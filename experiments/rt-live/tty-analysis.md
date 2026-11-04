@@ -7,7 +7,7 @@ tty_unlock_slave67. These use the kernel's ordinary BusyBox callers and the
 same frozen original objects as the larger cohort. They receive execution
 credit here;the generic Batch37 workload alone supplies no observed new calls.
 The 15 names are already in Batch37's2,517 joint cohort,so this adds zero new
-names and does not put both experiments in one residency interval.
+names and does not put both archive in one residency interval.
 [Functions](tty-data/functions.csv), [executed entries](tty-data/executed.csv),
 [raw counters](tty-data/sampled-entry-counts.csv).
 

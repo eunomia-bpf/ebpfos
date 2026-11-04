@@ -31,7 +31,7 @@ protects this interval; recovery if its owner never finishes remains open.
 [Analysis](analysis.md), [summary](summary.csv), [cases](cases.csv),
 [states](stages.csv), [maps](maps.csv), [layouts](layouts.csv),
 [admission](admission.csv), [attempts](attempts.csv) and
-[extended lesson](../../../../../docs/lessons/migration-continuation-replay.md).
+[extended lesson](../../../../../archive/lessons/migration-continuation-replay.md).
 Successful raw: `results/proto-migration-progress-window-20261011-02/`.
 Earlier raw: `results/proto-migration-progress-window-20261011-01/` contains
 a completed native run and one stock rejection: the hold passed a map

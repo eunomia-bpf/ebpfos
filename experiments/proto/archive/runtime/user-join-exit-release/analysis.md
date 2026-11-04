@@ -148,7 +148,7 @@ this worker cannot return to its exit-release frame. The next CPU can
 still execute scheduler-tail cleanup after clearing `on_cpu`, and unrelated
 or queued callbacks can retain old functions. Neither this sample nor the
 second grace period proves that all such holders are absent. No code is
-retired here. This extends the [existing user-join lesson](../../../../../docs/lessons/px1-user-thread-join-kernel-exit.md).
+retired here. This extends the [existing user-join lesson](../../../../../archive/lessons/px1-user-thread-join-kernel-exit.md).
 
 ## Evidence and extraction
 

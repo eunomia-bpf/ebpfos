@@ -39,7 +39,7 @@ reached (processed limit 1,000,000). Saved level-one logs are 101–104 bytes
 for static cases, 169 bytes for inline globals and 163 for outlined globals.
 The latter name only `step` as safe: successful global checks reset earlier
 level-one log text. This is whole-load success, not a per-function named
-admission inventory; see [the attribution lesson](../../../../../docs/lessons/global-verification-attribution.md).
+admission inventory; see [the attribution lesson](../../../../../archive/lessons/global-verification-attribution.md).
 `rc=0` establishes success despite stale saved errno 22.
 
 Recurrence code shrinks **123→83 BPF slots**, with a **seven-slot** shared
@@ -74,14 +74,14 @@ Correcting the reader against stock `prepare_dump_pseudo_call` recovers
 the call targets; all relative offsets also agree here. No loaded object,
 kernel or verifier budget changed, and no second execution was needed.
 Initial/final readers and the correction are retained in compressed raw.
-[Dump lesson](../../../../../docs/lessons/px2-public-call-dump.md).
+[Dump lesson](../../../../../archive/lessons/px2-public-call-dump.md).
 
 **What it teaches:** Sharing effectful code saves text without removing
 the effects. Static caller-context verification pays substantially more
 proof work here; global prototype-based verification pays fewer processed
 instructions but more states. Code size, processed work, state counts and
 runtime call costs need separate evidence.
-[Outlining lesson](../../../../../docs/lessons/px2-loop-volatile-outlining.md).
+[Outlining lesson](../../../../../archive/lessons/px2-loop-volatile-outlining.md).
 Final values and emitted store sites do not establish complete store
 sequences, faults, concurrent observers or Linux/WK admission gains.
 

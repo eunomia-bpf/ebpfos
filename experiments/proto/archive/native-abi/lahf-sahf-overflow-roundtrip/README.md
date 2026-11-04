@@ -94,7 +94,7 @@ execution and compiled replacements remain unmeasured.
 retains build inputs/logs, module/disassembly, console/original archive,
 commands, configuration/compiler facts and independent audit.
 [Adjacent CSV](measurements.csv): 516 data rows, 161,056 bytes.
-[Lesson](../../../../../docs/lessons/lahf-sahf-saves-five-flags-and-clobbers-ah.md).
+[Lesson](../../../../../archive/lessons/lahf-sahf-saves-five-flags-and-clobbers-ah.md).
 Canonical IR, BTF and images were neither copied nor changed. No whole-image
 batch ran.
 

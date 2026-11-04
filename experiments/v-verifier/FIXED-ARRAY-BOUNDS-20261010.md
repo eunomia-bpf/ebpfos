@@ -22,7 +22,7 @@ wide indices can wrap into valid cells, so they are left unchanged. Host control
 cover five supported functions, fifteen exclusions, repeat-pass stability and
 100 comparisons, including forty wrapping accesses. Initial controls exposed a
 duplicate IR symbol, an inserted repeat remainder and an unresolved diagnostic
-library declaration; corrected controls pass ([repeat-pass lesson](../../docs/lessons/known-bits-remainder-interval.md)). Final compiler outputs exactly
+library declaration; corrected controls pass ([repeat-pass lesson](../../archive/lessons/known-bits-remainder-interval.md)). Final compiler outputs exactly
 match the executed bitcode and earlier scoped objects.
 
 LLVM 18.1.3/BPF v3; stock verifier rules and limits unchanged. Native canonical

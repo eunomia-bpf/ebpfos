@@ -26,7 +26,7 @@ payload. The full paired window had minimum/median/maximum 540/560/3,140 ns;
 that includes setup, copying, both saves and restoration, not an opcode cost.
 
 [Analysis](analysis.md), [CSV](measurements.csv) (365,388 bytes), and the
-[extended restore-history lesson](../../../../../docs/lessons/xsave-memory-effects.md#xsaveopt-destination-depends-on-restore-history).
+[extended restore-history lesson](../../../../../archive/lessons/xsave-memory-effects.md#xsaveopt-destination-depends-on-restore-history).
 Raw: `results/px3-xsaveopt-header-edits-20261010-01/`, compressed and retained.
 No build warning, guest warning, watchdog notice or failed attempt was observed.
 

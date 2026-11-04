@@ -95,7 +95,7 @@ The shared prototype transport used by RT now launches through the existing
 `GuestProcess` parent-death/independent-timeout helper. Guest init requests
 power-off after output; the host reclaims images that halt. Actual launch argv
 and outcomes are retained, with [guest-lifetime CSV](pcpu-arrivals-guests.csv).
-This adopts the [existing lifecycle repair](../../docs/lessons/orphaned-kvm-guests.md);
+This adopts the [existing lifecycle repair](../../archive/lessons/orphaned-kvm-guests.md);
 it does not repeat or claim new SIGKILL/OOM lifecycle tests.
 
 A controller error must also terminate the acknowledged producer before

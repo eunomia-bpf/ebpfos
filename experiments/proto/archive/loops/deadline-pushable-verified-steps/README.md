@@ -8,7 +8,7 @@ The trace-argument prototype listed this next. Completed WK `163930Z` records
 a loop-bound blocker on **841 overlapping BusyBox paths**;
 [priority.csv](priority.csv) retains that selection. Native-aware admission
 and re-ranking remain pending. Existing READMEs contain no measured filtered
-deadline-task search. Earlier tree-successor experiments do not check its
+deadline-task search. Earlier tree-successor archive do not check its
 running-task and CPU-affinity filter around the successor's nested loops.
 
 ## Setup

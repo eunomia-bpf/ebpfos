@@ -30,7 +30,7 @@ queue destruction. The experiment does not migrate layouts, replace code,
 reclaim an old version or execute compiled eBPF.
 
 [Analysis](analysis.md), [36-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/delayed-work-and-queue-retirement.md#px1-delayed-work-disable-depth).
+[lesson](../../../../../archive/lessons/delayed-work-and-queue-retirement.md#px1-delayed-work-disable-depth).
 Raw: [`results/px1-delayed-work-disable-20261010a/`](../../../../../results/px1-delayed-work-disable-20261010a),
 retained compressed and untracked. The existing image was read in place;
 temporary module/initramfs files were removed. No whole-image batch ran.

@@ -28,7 +28,7 @@ binding to update or keep alive. Draining entered calls and waiting for RCU
 do not stop a later read from entering the old table in an untouched queue.
 
 **Evidence.** [Analysis](analysis.md), [key data](measurements.csv) and
-[lesson](../../../../../docs/lessons/px1-tee-operations-rebind.md).
+[lesson](../../../../../archive/lessons/px1-tee-operations-rebind.md).
 Raw: `results/px1-tee-operations-rebind-20261010a/`, five compressed files,
 41,153 bytes, retained. The CSV contains 77 records, 61,804 bytes. The first
 build, KVM execution and extraction passed. No whole-image batch ran.

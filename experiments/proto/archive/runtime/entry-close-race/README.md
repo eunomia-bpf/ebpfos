@@ -30,7 +30,7 @@ or references acquired before the permit.
 
 [Analysis](analysis.md), [summary](summary.csv), [cases](cases.csv),
 [stages](stages.csv), [bindings](bindings.csv), [admission](admission.csv),
-[attempts](attempts.csv) and [lesson](../../../../../docs/lessons/gate-reopen-restores-comparison.md).
+[attempts](attempts.csv) and [lesson](../../../../../archive/lessons/gate-reopen-restores-comparison.md).
 Raw: `results/proto-entry-close-race-20261011-01/`, compressed. The first build
 and both KVM boots succeeded. No product, image or kernel code changes.
 

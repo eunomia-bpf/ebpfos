@@ -48,8 +48,8 @@ separately;
 `resume.py --raw <same-run>` reloads only saved objects with a fresh label.
 Canonical IR, BTF and images are read in place.
 
-Existing [proof-work](../../../../../docs/lessons/px2-loop-proof-work.md),
-[exit-PHI](../../../../../docs/lessons/checkpoint-exit-phi.md),
-[LLVM mutation](../../../../../docs/lessons/llvm-metadata-operands-are-not-mutable-range.md)
-and [interrupted-run](../../../../../docs/lessons/unrecorded-orchestrator-termination.md)
+Existing [proof-work](../../../../../archive/lessons/px2-loop-proof-work.md),
+[exit-PHI](../../../../../archive/lessons/checkpoint-exit-phi.md),
+[LLVM mutation](../../../../../archive/lessons/llvm-metadata-operands-are-not-mutable-range.md)
+and [interrupted-run](../../../../../archive/lessons/unrecorded-orchestrator-termination.md)
 lessons are updated with this evidence.

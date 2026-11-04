@@ -27,7 +27,7 @@ create file ownership. Dropping the queue does not undo descriptors already
 installed by peeks. This native diagnostic executes no eBPF or replacement.
 
 [Analysis](analysis.md), [36-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/scm-rights-lifetimes.md#px1-scm-rights-peek-owners).
+[lesson](../../../../../archive/lessons/scm-rights-lifetimes.md#px1-scm-rights-peek-owners).
 Raw: [`results/px1-scm-rights-peek-owners-20261010a/`](../../../../../results/px1-scm-rights-peek-owners-20261010a),
 retained compressed and untracked. Existing image read in place; temporary
 builds removed. No whole-image batch ran.

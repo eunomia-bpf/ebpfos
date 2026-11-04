@@ -424,7 +424,7 @@ def comparison_baseline(current, raw):
 
 
 def publish(raw, revision, error=None, pending=False):
-    stem=raw.name;history=ROOT/'docs/history/wk-runs';md=history/(stem+'.md');extract=history/(stem+'.csv')
+    stem=raw.name;history=ROOT/'archive/history/wk-runs';md=history/(stem+'.md');extract=history/(stem+'.csv')
     result=read(raw/'result.json.gz') if (raw/'result.json.gz').exists() else {}
     comparison=None
     if result and not error and not pending:

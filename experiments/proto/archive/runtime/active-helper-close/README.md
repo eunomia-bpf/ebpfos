@@ -32,7 +32,7 @@ replacement, not native code unloading.
 
 [Analysis](analysis.md), [summary](summary.csv), [cases](cases.csv),
 [stock admission](admission.csv), [guest status](attempts.csv), and the
-[updated destruction lesson](../../../../../docs/lessons/deferred-bpf-object-destruction.md).
+[updated destruction lesson](../../../../../archive/lessons/deferred-bpf-object-destruction.md).
 Raw: `results/proto-active-helper-close-20261011-01/`, compressed and untracked.
 The first build and both KVM guests succeeded.
 

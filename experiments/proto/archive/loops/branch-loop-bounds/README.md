@@ -43,7 +43,7 @@ Inference: differing loop-range contexts reduce reuse here. Global source
 supplies its own bound ([caller bounds alone do not](../global-loop-bounds/README.md)).
 Narrower runtime counts did not automatically cheapen verification.
 No arbitrary Linux cap/product lowering/WK gain proposed.
-[Lesson](../../../../../docs/lessons/px2-shared-call-loop-bounds.md).
+[Lesson](../../../../../archive/lessons/px2-shared-call-loop-bounds.md).
 Next: move equivalent mask selection into shared callee; measure call-boundary
 placement's proof cost.
 
@@ -52,5 +52,5 @@ executed sources/runner, optimized IR, exact objects/symbols/disassembly,
 pair byte comparisons/summary, loader builds, KVM serial/archive, full verifier
 logs, every native comparison/result. Canonical image/library read in place;
 no IR/BTF/image copy or whole-image batch.
-[Full report/reproduction](../../../../../docs/history/2026-10-10-proto-branch-loop-bounds-rounds.md).
+[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-branch-loop-bounds-rounds.md).
 [Preservation audit](../../../../../results/docs-cleanup-branch-loop-bounds-20261010.tar.gz).

@@ -44,6 +44,6 @@ with default flags is a follow-up question.
 
 [Raw console/build/identity logs, commands and analysis](../../../../../results/px1-exclusive-wait-order-20261010a).
 Image read in place; temporary module/initramfs removed; no whole-image batch.
-[Full record and command](../../../../../docs/history/2026-10-10-proto-exclusive-wait-order-rounds.md).
-[Queue-order lesson](../../../../../docs/lessons/px1-exclusive-wait-order.md).
+[Full record and command](../../../../../archive/history/2026-10-10-proto-exclusive-wait-order-rounds.md).
+[Queue-order lesson](../../../../../archive/lessons/px1-exclusive-wait-order.md).
 [Preservation audit](../../../../../results/docs-cleanup-exclusive-wait-order-20261010.tar.gz).

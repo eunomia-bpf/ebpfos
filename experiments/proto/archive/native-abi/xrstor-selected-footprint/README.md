@@ -37,5 +37,5 @@ retained, including executed sources, failure trace, module and console.
 [Analysis](analysis.md) cites that run; adjacent [measurements.csv](measurements.csv)
 contains 728 key rows, 528,360 bytes. The audit matches every exported
 field against 4,324 raw records and checks all compressed files.
-[Lesson](../../../../../docs/lessons/xrstor-absent-state-does-not-shorten-mapped-footprint.md).
+[Lesson](../../../../../archive/lessons/xrstor-absent-state-does-not-shorten-mapped-footprint.md).
 Existing kernel image read in place; no whole-image batch ran.

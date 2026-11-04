@@ -95,4 +95,4 @@ does not generate code or establish verifier admission.
 Current end-state measurements are in
 [`experiments/m2-busybox-set/STATUS.md`](../../../experiments/m2-busybox-set/STATUS.md).
 The removed native/arena census and binding documentation are archived in
-[`docs/history/toolchain-before-end-state/whole-kernel/`](../../../docs/history/toolchain-before-end-state/whole-kernel/).
+[`archive/history/toolchain-before-end-state/whole-kernel/`](../../../archive/history/toolchain-before-end-state/whole-kernel/).

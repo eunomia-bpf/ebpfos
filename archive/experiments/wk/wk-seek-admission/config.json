@@ -1,0 +1,7 @@
+{
+  "function": "null_lseek",
+  "original": "results/wk-seek-evolution-20261024/full/original.bc.gz",
+  "candidate": "results/wk-seek-evolution-20261024/full/candidate.bc.gz",
+  "checks": "P root-scoped NULL-use pass; minimal iterator entry repair avoids a second VMA producer for its supplied file",
+  "rerun": "python3 -m runtime.link.callback_admission --config archive/experiments/wk/wk-seek-admission/config.json --driver results/wk-seek-typed-20261024T230136Z/fixed-driver.gz --btf results/rt-native-argument-20261024-01/vmlinux.gz --null-pass results/wk-seek-verified-20261024/replay/null_pass.so.gz --kop-pass results/wk-seek-verified-20261024/replay/kop_pass.so.gz --sdk kernel --libbpf .build/kernel-x86_64/tools/bpf/resolve_btfids/libbpf/libbpf.a --image results/rt-native-argument-20261024-01/image.gz --effects-reader results/wk-change-update-20261024T222121Z/reader.gz --native-entry-contracts --work /var/tmp/ebpfos-wk/seek-admission-replay --out results/wk-seek-admission-replay --report archive/experiments/wk/wk-seek-admission"
+}

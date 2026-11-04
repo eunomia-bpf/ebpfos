@@ -36,8 +36,8 @@ general access protocol or a zero-cost replacement runtime.
 [Analysis](analysis.md), [summary](summary.csv), [cases](cases.csv),
 [states](stages.csv), [actor reports](reports.csv), [admission](admission.csv),
 [attempts](attempts.csv), [maps](maps.csv), [layouts](layouts.csv),
-[extended migration lesson](../../../../../docs/lessons/migration-claim-versus-ready.md)
-and [log-capacity recurrence](../../../../../docs/lessons/px2-verifier-log-capacity.md).
+[extended migration lesson](../../../../../archive/lessons/migration-claim-versus-ready.md)
+and [log-capacity recurrence](../../../../../archive/lessons/px2-verifier-log-capacity.md).
 Compressed raw remains under `results/proto-migration-active-access-20261011-01/`
 and `results/proto-migration-active-access-20261011-02/`.
 

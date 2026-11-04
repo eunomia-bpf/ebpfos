@@ -33,7 +33,7 @@ or a proof of arbitrary continuation, queue, object or code lifetime.
 [Analysis](analysis.md), [cases](cases.csv), [stages](stages.csv),
 [summary](summary.csv), [admission](admission.csv), [attempts](attempts.csv),
 [maps](maps.csv), [layouts](layouts.csv) and the existing
-[lesson](../../../../../docs/lessons/migration-claim-versus-ready.md).
+[lesson](../../../../../archive/lessons/migration-claim-versus-ready.md).
 Compressed evidence remains under
 `results/proto-migration-access-handoff-20261011-01/` and `-02/`.
 The first native guest finished every trial but an incorrect expected entry

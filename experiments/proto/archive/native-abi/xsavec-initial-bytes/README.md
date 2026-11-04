@@ -26,7 +26,7 @@ physical write. The full paired setup/save/restore window had a 360 ns median
 (340–440 ns); this is not an isolated instruction cost or eBPF comparison.
 
 [Analysis](analysis.md), [key data](measurements.csv) (367,036 bytes), and the
-[lesson](../../../../../docs/lessons/xsave-memory-effects.md#xsavec-save-does-not-initialize-whole-image)
+[lesson](../../../../../archive/lessons/xsave-memory-effects.md#xsavec-save-does-not-initialize-whole-image)
 retain the details. Raw: `results/px3-xsavec-initial-bytes-20261010-01/`
 (initial rejected host build) and `results/px3-xsavec-initial-bytes-20261010-02/`
 (real KVM run), compressed and retained.

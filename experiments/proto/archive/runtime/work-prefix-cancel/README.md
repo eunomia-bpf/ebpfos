@@ -22,7 +22,7 @@ This native control keeps code resident and supplies no eBPF admission or
 component-retirement proof.
 
 **Evidence.** [Analysis](analysis.md), [35-record CSV](measurements.csv),
-[extended cancellation-history lesson](../../../../../docs/lessons/px1-work-cancel-pipe-history.md).
+[extended cancellation-history lesson](../../../../../archive/lessons/px1-work-cancel-pipe-history.md).
 Compressed raw is retained under
 `results/px1-work-prefix-cancel-20261010a/` (interrupted host attempt) and
 `results/px1-work-prefix-cancel-20261011b/` (successful KVM run and extraction

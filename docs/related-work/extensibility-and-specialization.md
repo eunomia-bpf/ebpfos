@@ -208,7 +208,7 @@ enforce memory isolation and execution limits; this is not static proof of all
 memory accesses before native execution.
 [Yuan et al., *End-to-End Mechanized Proof of an eBPF Virtual Machine for Micro-controllers*, CAV 2022](https://link.springer.com/chapter/10.1007/978-3-031-13188-2_15).
 
-**Performance and limits.** The RIOT MCU experiments report reduced
+**Performance and limits.** The RIOT MCU archive report reduced
 execution time and memory footprint relative to the prior rBPF interpreter.
 The unit is a femto-container program in a restricted MCU runtime. A verified
 defensive interpreter is meaningful implementation verification, but does not

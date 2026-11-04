@@ -82,7 +82,7 @@ compiled replacements remain unmeasured.
 build inputs/logs, module/disassembly, console, original guest archive,
 commands, configuration/compiler facts and audit summary.
 [Adjacent CSV](measurements.csv): 261 data rows, 79,736 bytes.
-[Lesson](../../../../../docs/lessons/adx-carry-bits-have-independent-write-masks.md).
+[Lesson](../../../../../archive/lessons/adx-carry-bits-have-independent-write-masks.md).
 Canonical IR, BTF and images were neither copied nor changed. No whole-image
 batch ran.
 

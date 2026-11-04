@@ -91,7 +91,7 @@ compiler replacement or stock verifier bounds remain unmeasured.
 which retains compressed console, complete guest archive, build log,
 module/disassembly, frozen headers, config/compiler facts, commands and audit
 summary. [Adjacent CSV](measurements.csv): 964 data rows, 207,368 bytes.
-[Lesson](../../../../../docs/lessons/carry-rotate-mask-versus-ring-steps.md).
+[Lesson](../../../../../archive/lessons/carry-rotate-mask-versus-ring-steps.md).
 Canonical IR, BTF and images were neither copied nor changed. No whole-image
 batch ran.
 

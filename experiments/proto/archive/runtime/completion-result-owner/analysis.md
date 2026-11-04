@@ -172,5 +172,5 @@ versions. Explicit whole-request reload works here because no publication
 changes its chosen object afterward; it is not a protocol for arbitrary
 admitted old frames. The fixture performs no externally visible side effect
 or consumer retry, and establishes no compiled eBPF or verifier admission.
-The [lesson](../../../../../docs/lessons/px1-completion-result-owner.md) records the
+The [lesson](../../../../../archive/lessons/px1-completion-result-owner.md) records the
 ownership boundary without adding product policy.

@@ -26,8 +26,8 @@ BPF execution, concurrent traversal or a WK admission gain.
 [Analysis](analysis.md), [admission](admission.csv), [cases](cases.csv),
 [summary](summary.csv), [function costs](functions.csv), [state](state.csv),
 [attempts](attempts.csv), [guests](guests.csv).
-Lessons: [cursor state](../../../../../docs/lessons/xarray-advance-state-crosses-loop-cuts.md)
-and [scalar pointer spills](../../../../../docs/lessons/loaded-pointer-is-scalar.md).
+Lessons: [cursor state](../../../../../archive/lessons/xarray-advance-state-crosses-loop-cuts.md)
+and [scalar pointer spills](../../../../../archive/lessons/loaded-pointer-is-scalar.md).
 Raw: `results/proto-xarray-compiled-steps-20261011/`, compressed and retained.
 
 ```sh

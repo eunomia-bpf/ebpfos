@@ -36,7 +36,7 @@ The string readers have **32 successes / 19 failures** each; the fixed reader
 has **17 / 34**. All successful native/BPF string buffers match. The fifteen
 native crossing failures retain **120 copied bytes** in total; the string
 helper removes those bytes, repeating the existing
-[partial-prefix lesson](../../../../../docs/lessons/user-copy-partial-prefix.md).
+[partial-prefix lesson](../../../../../archive/lessons/user-copy-partial-prefix.md).
 
 Two observations answer the termination/tail question. A NUL at source index
 15 and no source NUL within the requested sixteen bytes both return **16**
@@ -47,7 +47,7 @@ reader zeroes bytes 4–7 and leaves bytes 8–15 at `0x55`; at a four-byte read
 prefix it leaves bytes 4–15 at `0x55`. Both native and compiled readers show
 this difference. Word copying masks the rest of its NUL-containing word;
 fault-driven byte copying stops at the NUL. Neither promises whole-buffer
-zero padding. [Lesson](../../../../../docs/lessons/user-string-termination-and-tail.md).
+zero padding. [Lesson](../../../../../archive/lessons/user-string-termination-and-tail.md).
 
 Both components admit as **RAW_TRACEPOINT (17), 38 BPF instructions / 194
 JIT bytes**, each processing 40 instructions with the unchanged 1,000,000

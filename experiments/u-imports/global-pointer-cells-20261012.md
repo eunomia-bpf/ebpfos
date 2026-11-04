@@ -88,7 +88,7 @@ temporary transformed module and its raw copy retired after analysis/CSV commit
 command logs, counts and hashes remain; `full-preparation-retirement.json.gz`
 records the exact retired paths.
 
-[Containing WK `2f4447144e1d`](../../docs/history/wk-runs/wk-hubs-20261012T162536424299Z.md)
+[Containing WK `2f4447144e1d`](../../archive/history/wk-runs/wk-hubs-20261012T162536424299Z.md)
 completes thirteen real required units: twelve emit and four callee bodies
 admit/close. Selected-hub delta **0/0/0**, with **zero diagnostic changes**,
 on the same older image/BTF `5685a9928bbe`. Zone and ring retain their nullable

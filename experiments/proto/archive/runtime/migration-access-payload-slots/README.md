@@ -33,7 +33,7 @@ that independent native entry copies concealed in the preceding prototype.
 [stages](stages.csv), [reports](reports.csv), [attempts](attempts.csv),
 [differential results](differential.csv), [admission](admission.csv),
 [maps](maps.csv), [layouts](layouts.csv) and the
-[updated lesson](../../../../../docs/lessons/hash-map-value-reuse.md).
+[updated lesson](../../../../../archive/lessons/hash-map-value-reuse.md).
 Compressed raw remains under
 `results/proto-migration-access-payload-slots-20261011-01/`.
 

@@ -63,7 +63,7 @@ EDU does not check the PCI DMA write's result before clearing RUN and raising
 its cause. [QEMU PCI implementation](https://raw.githubusercontent.com/qemu/qemu/v8.2.2/hw/pci/pci.c),
 [EDU implementation](https://raw.githubusercontent.com/qemu/qemu/v8.2.2/hw/misc/edu.c).
 Preserve the source driver's actual permission, completion/error and buffer
-ownership protocol. [Lesson](../../../../../docs/lessons/busmaster-permission-versus-dma-command.md).
+ownership protocol. [Lesson](../../../../../archive/lessons/busmaster-permission-versus-dma-command.md).
 This is bounded device-specific evidence: no transaction return code was
 instrumented, no general replay/cancellation or buffer-reclamation proof
 follows, and no freed destination was accessed.

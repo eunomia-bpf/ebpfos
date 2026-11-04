@@ -73,7 +73,7 @@ Linux functions, pointer/resource-carrying calls or components.
 A helper that adds text for one caller can save it when several distinct
 callers reuse it, while text, verifier states and execution costs remain
 separate measurements.
-[Lesson](../../../../../docs/lessons/px2-loop-shared-body-reuse.md).
+[Lesson](../../../../../archive/lessons/px2-loop-shared-body-reuse.md).
 No WK gain, verifier change, kernel-wide speed or product rule follows.
 
 **Data/raw:** [results.csv](results.csv) (eight rows),

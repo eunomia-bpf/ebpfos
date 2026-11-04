@@ -55,7 +55,7 @@ The largest supported compiler priorities across existing measurements are:
 
 This is an evidence-ranked worklist, not a complete measured dynamic cost
 ranking of all 135 functions. The two largest categories have concrete prior
-arithmetic experiments and a remaining access-contract gap; no second new
+arithmetic archive and a remaining access-contract gap; no second new
 record-check optimization is claimed here. [coverage.csv](coverage.csv)
 identifies all 53 missing names rather than hiding them in an average.
 

@@ -45,5 +45,5 @@ Raw retains failed linkage/header/deleted-tool attempts and first candidates.
 Tool replacement hashes prevent an unchanged-cohort delta claim. Review fixed
 later CPU re-selection before execution. Complete base64 lines recover both
 rejected-writer logs after an empty JIT glob contaminated transport; original
-bytes remain. [Lessons](../../docs/lessons/percpu-delta.md). Raw stays retained
+bytes remain. [Lessons](../../archive/lessons/percpu-delta.md). Raw stays retained
 until this analysis and extracts are pushed.

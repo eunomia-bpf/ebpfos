@@ -83,7 +83,7 @@ the CSV. Module/disassembly, console/archive, commands, configuration,
 compiler facts and independent audit are retained as compressed raw.
 
 [Adjacent CSV](measurements.csv): 152 data rows, 48,254 bytes, covering both
-runs. [Lesson](../../../../../docs/lessons/negation-expansion-complements-carry-flags.md).
+runs. [Lesson](../../../../../archive/lessons/negation-expansion-complements-carry-flags.md).
 Canonical IR, BTF and images were neither copied nor changed. No whole-image
 batch ran.
 

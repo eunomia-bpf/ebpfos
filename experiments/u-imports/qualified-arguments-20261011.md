@@ -29,7 +29,7 @@ would erase reference, RCU, allocation or non-owning facts. Both calls now rejec
 `arg#1 modeled lifetime cannot be erased at global call`; untrusted read-only
 borrows remain admitted. GCC #29 and the exact canonical-config Clang image both
 pass: lifetime **2 / 4**, argument **9 / 25**; Clang primitive **4 / 11**.
-**55 Clang cases: 15 admit / 40 reject**. [Image build/queue CSV](../../docs/history/wk-runs/wk-typed-store-image-abcf8e9b6.md): configuration delta empty, no private fixture, WK refresh queued. No annotation (+0, total 1), read promotion, policy hook, representation or budget change.
+**55 Clang cases: 15 admit / 40 reject**. [Image build/queue CSV](../../archive/history/wk-runs/wk-typed-store-image-abcf8e9b6.md): configuration delta empty, no private fixture, WK refresh queued. No annotation (+0, total 1), read promotion, policy hook, representation or budget change.
 
 Intermediate raw attempts are retained: `lifetime-before/parent-before` validly
 admit RCU-protected destinations; `wakee-before/reference-before` expose the gap.

@@ -89,7 +89,7 @@ specifies unconditional source loading and upper-half clearing on the false
 redirects the saved instruction pointer; the native continuation defines its
 status without writing the destination. The measurements distinguish both
 successful destination-width effects and fault recovery.
-[Lesson](../../../../../docs/lessons/cmov-predicate-versus-source-and-upper-bits.md).
+[Lesson](../../../../../archive/lessons/cmov-predicate-versus-source-and-upper-bits.md).
 
 This is a native instruction-semantics control. No compiler lowering,
 verifier/JIT, BPF program or compiled component ran; no product/kernel path

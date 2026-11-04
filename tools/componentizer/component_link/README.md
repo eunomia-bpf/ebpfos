@@ -180,7 +180,7 @@ The old cached native-round replay adapter is removed; it depended on the
 retired `runtime/unified_cohort.py`. Current regressions build compiled
 providers directly with this C++ linker.
 Historical native substitution reports are in
-[history](../../../docs/history/toolchain-before-end-state/component_link/README.md).
+[history](../../../archive/history/toolchain-before-end-state/component_link/README.md).
 
 For the operator's [current native-set stage](../../../docs/native-set.md),
 `elf-link` retains external BTF functions declared in `.ksyms` for libbpf's
@@ -346,7 +346,7 @@ Build the standalone tools with LLVM 18, the matching kernel tool headers,
 `-std=c++17 -fexceptions`, LLVM core/IRReader/BitWriter libraries and libbpf,
 libelf, zlib and zstd. Shared LLVM plugins require shared/PIC libbpf instead of
 the executable-only archive; see the existing
-[PIC linkage lesson](../../../docs/lessons/pic-libbpf-shared-llvm-plugin.md).
+[PIC linkage lesson](../../../archive/lessons/pic-libbpf-shared-llvm-plugin.md).
 
 `entry_abi.cpp LIBRARY.bc IMAGE_BTF MEMBERS REPORT.json` audits logical and
 physical register contracts without changing IR. Unsupported packets, layouts

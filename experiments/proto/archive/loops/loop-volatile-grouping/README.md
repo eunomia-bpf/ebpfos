@@ -52,13 +52,13 @@ first load in case 0 changes from source register 0/immediate 0 to source
 register 2/immediate 3 in the dump. The stock dump reports map IDs rather
 than preserving unrelocated ELF loads. Full byte equality is recorded as
 false, with changed slots and relocation sites preserved in the CSV.
-[Map-dump lesson](../../../../../docs/lessons/px2-map-load-dump.md).
+[Map-dump lesson](../../../../../archive/lessons/px2-map-load-dump.md).
 
 **What it teaches:** The [pure scalar control](../loop-wide-grouping/README.md)
 relied on group-wide arithmetic folding. Retaining intermediate volatile
 writes greatly increases code size, and larger groups now increase processed
 proof work in every measured pair. State counts alone miss that cost.
-[Grouping lesson](../../../../../docs/lessons/px2-loop-wide-grouping.md#px2-loop-volatile-grouping).
+[Grouping lesson](../../../../../archive/lessons/px2-loop-wide-grouping.md#px2-loop-volatile-grouping).
 Final values and emitted stores are distinct observations: this run does
 not count dynamic store events or observe their complete sequence. It
 establishes no generic transformation of Linux effects or WK admission gain.

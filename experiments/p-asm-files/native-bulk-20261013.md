@@ -29,7 +29,7 @@ WK owns the next full run; this handoff does not replace its active image.
 
 The retained object-opening diagnostics show 179 unresolved extern metadata
 failures and 43 indirect-call failures. These are later-stage observations:
-[WK's complete dependency-aware ranking](../../docs/history/wk-runs/wk-native-callers-20261013.md)
+[WK's complete dependency-aware ranking](../../archive/history/wk-runs/wk-native-callers-20261013.md)
 puts missing compiled dependencies first (179), followed by unresolved indirect
 targets (44), small-return ABI (9) and byte-buffer authority (7). The extraction
 repair fixes the observed metadata loss without discharging those dependencies.

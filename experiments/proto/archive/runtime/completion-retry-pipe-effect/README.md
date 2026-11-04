@@ -28,7 +28,7 @@ final status. This uses a deliberately chosen retry rule, not a claim that
 Linux automatically retries these requests. Partial I/O, cancellation, deduplication,
 rollback, BTF migration, reclamation and compiled eBPF remain untested. See
 [analysis](analysis.md), [CSV](measurements.csv) and
-[lesson](../../../../../docs/lessons/px1-completion-retry-pipe-effect.md).
+[lesson](../../../../../archive/lessons/px1-completion-retry-pipe-effect.md).
 
 **Raw path.** `results/px1-completion-retry-pipe-effect-20261010a/` is retained
 untracked and compressed. The first build and KVM run succeeded. Analysis and

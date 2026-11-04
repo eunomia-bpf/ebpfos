@@ -54,7 +54,7 @@ The image-revision [kernel thread startup](https://github.com/eunomia-bpf/ebpfos
 applies default affinity after first wake unless binding/preferred-affinity
 state suppresses it. This explains the observed migration by source
 inspection; the fixture does not trace the affinity-reset instruction.
-[Affinity lesson](../../../../../docs/lessons/kthread-startup-overwrites-generic-affinity.md).
+[Affinity lesson](../../../../../archive/lessons/kthread-startup-overwrites-generic-affinity.md).
 
 Final total-wait medians by mode are **1,043.640 / 1,043.570 / 1,044.155 /
 1,042.550 µs**, spanning 1,040.730–1,101.810 µs. Initial medians are
@@ -74,7 +74,7 @@ repeated-STI windows admitted the timer before the marker store.
 Generated code between STI and the following source effect could consume
 the protected instruction and change allowed interrupt interleavings. An IF
 boolean alone therefore cannot describe this instruction's complete effect.
-[Instruction lesson](../../../../../docs/lessons/sti-delay-versus-enabled-if.md).
+[Instruction lesson](../../../../../archive/lessons/sti-delay-versus-enabled-if.md).
 
 This is a native instruction-order control. No compiler lowering, BPF
 program, verifier, JIT or compiled component ran; no verifier rule or product

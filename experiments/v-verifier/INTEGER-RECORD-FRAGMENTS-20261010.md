@@ -26,9 +26,9 @@ objects, tools and recipes are in `derived/`. Final Linux objects match the
 loaded objects byte for byte. Scalar lane selection isolates the ABI control
 and leaves nested stack-array lowering unresolved.
 
-[WK's early table](../../docs/history/wk-runs/wk-20261010T132432Z-early-integer-results.md)
+[WK's early table](../../archive/history/wk-runs/wk-20261010T132432Z-early-integer-results.md)
 confirms both prior integer-result leaf admissions. Its
-[compiler checkpoint](../../docs/history/wk-runs/wk-20261010T132432Z-compiler-checkpoint.md)
+[compiler checkpoint](../../archive/history/wk-runs/wk-20261010T132432Z-compiler-checkpoint.md)
 reports 36 gains and zero losses, including the three prior variadic
 compilation regressions. The full admission delta remains pending; that
 snapshot does not contain this extension. No separate whole-image run ran.

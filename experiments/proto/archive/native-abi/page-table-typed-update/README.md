@@ -26,7 +26,7 @@ replace TLB invalidation. Preserve the source's page-table locking, page life
 and shootdown protocol; an opaque native page-table update is not a KOperation.
 
 [Analysis](analysis.md), [CSV](measurements.csv) (1,037 rows, 194,334 bytes),
-[lesson](../../../../../docs/lessons/page-table-type-does-not-prove-mapping.md).
+[lesson](../../../../../archive/lessons/page-table-type-does-not-prove-mapping.md).
 Raw: `results/px3-page-table-typed-update-20261010-01/` (host volatile-struct
 assignment failure) and `results/px3-page-table-typed-update-20261010-02/`
 (both real KVM controls). Compressed raw remains retained. U image is read in

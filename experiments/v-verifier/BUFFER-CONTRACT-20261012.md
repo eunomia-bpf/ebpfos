@@ -4,7 +4,7 @@ Raw: `results/v-buffer-contract-20261012/`. [Key CSV](BUFFER-CONTRACT-20261012.c
 
 | Rule | Functions newly admitted | Differential test |
 |---|---|---|
-| Image-gated source buffer/count descriptions; shared kfunc size checks on compiled globals; unchanged base/count forwarding to REP | **+0** in [WK’s candidate two-hub check/CSV](../../docs/history/wk-runs/wk-hubs-20261012T084209029686Z.md); next containing full run pending | **8,192/8,192** separate-native REP pairs match; 1,432 distinct outputs |
+| Image-gated source buffer/count descriptions; shared kfunc size checks on compiled globals; unchanged base/count forwarding to REP | **+0** in [WK’s candidate two-hub check/CSV](../../archive/history/wk-runs/wk-hubs-20261012T084209029686Z.md); next containing full run pending | **8,192/8,192** separate-native REP pairs match; 1,432 distinct outputs |
 
 The final four-vCPU KVM image passes **29 load controls: 6 admissions, 23 expected refusals**. Caller extent, readonly, NULL, untrusted provenance, count/base identity and callback/freplace restrictions remain checked. Callees get opaque buffers; direct accesses gain no extent. User addresses stay scalar. Globals remain verified bodies. No verifier budget or canonical configuration changes.
 

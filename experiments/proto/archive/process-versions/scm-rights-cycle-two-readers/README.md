@@ -30,7 +30,7 @@ setup; they establish neither a product accounting scheme nor frame
 quiescence. No eBPF or component replacement executes.
 
 [Analysis](analysis.md), [32-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/scm-rights-lifetimes.md#px1-scm-rights-cycle-two-readers).
+[lesson](../../../../../archive/lessons/scm-rights-lifetimes.md#px1-scm-rights-cycle-two-readers).
 Raw: [`results/px1-scm-rights-cycle-two-readers-20261010a/`](../../../../../results/px1-scm-rights-cycle-two-readers-20261010a),
 retained compressed and untracked. Existing image read in place; temporary
 builds removed. No whole-image batch ran.

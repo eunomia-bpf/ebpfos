@@ -35,10 +35,10 @@ admission credit or reason to loosen stock semantics.
 [Raw final run](../../../../../results/proto-typed-memory-gap-sysfs-20261010): compressed
 serial, all calibration logs in `guest-output.tar.gz`, WK baseline, rows, sources
 and experimental image SHA in `command.json.gz`.
-[Full record and command](../../../../../docs/history/2026-10-10-proto-typed-memory-gap-rounds.md)
+[Full record and command](../../../../../archive/history/2026-10-10-proto-typed-memory-gap-rounds.md)
 retain stale-image/rebuild/sysfs attempts, context extents and BTF IDs.
 [Condensation evidence](../../../../../results/docs-cleanup-typed-memory-gap-20261010.tar.gz)
 retains the original snapshot. The
-[stored-value lesson](../../../../../docs/lessons/px2-field-authority-value-type.md) and
-[optional-BTF lesson](../../../../../docs/lessons/px2-optional-program-btf.md) document
+[stored-value lesson](../../../../../archive/lessons/px2-field-authority-value-type.md) and
+[optional-BTF lesson](../../../../../archive/lessons/px2-optional-program-btf.md) document
 these traps. The prototype reuses U's setup; no competing model is implemented.

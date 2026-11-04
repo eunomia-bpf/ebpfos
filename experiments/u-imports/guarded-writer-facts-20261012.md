@@ -48,12 +48,12 @@ pointer recovery is unnecessary. No original functions were loaded again in
 this accounting step. **Zero original admission gains** are claimed.
 
 WK has now measured the preceding variable-GS rule `d9c3b9318` in its
-[containing scoped run](../../docs/history/wk-runs/wk-hubs-20261012T052253071530Z.md):
+[containing scoped run](../../archive/history/wk-runs/wk-hubs-20261012T052253071530Z.md):
 fixed six-hub delta **+1 compiled / +0 admitted / +0 closed**. Zone compiles
 and rejects nullable memory access; ring still rejects arithmetic on a
 nullable untrusted descriptor. That run is on image `2038aa1b6991`, not the
 differential image below. WK's
-[containing check of this writer repair](../../docs/history/wk-runs/wk-hubs-20261012T060139233292Z.md)
+[containing check of this writer repair](../../archive/history/wk-runs/wk-hubs-20261012T060139233292Z.md)
 now confirms six-hub delta **0/0/0**, with no diagnostic changes.
 No whole-image batch was run by U.
 

@@ -34,8 +34,8 @@ body at five instructions on its unsized argument. **Zero new admissions**;
 the correction's containing WK check remains pending.
 
 WK has independently completed checks containing the preceding
-[initializer repair](../../docs/history/wk-runs/wk-hubs-20261012T030809365904Z.md)
-and [bounded writer accounting](../../docs/history/wk-runs/wk-hubs-20261012T032151202889Z.md).
+[initializer repair](../../archive/history/wk-runs/wk-hubs-20261012T030809365904Z.md)
+and [bounded writer accounting](../../archive/history/wk-runs/wk-hubs-20261012T032151202889Z.md).
 Each covers twelve required real units: ten emit, four own bodies admit and
 four recorded closures complete. The same six hubs gain 0/0/0. The initializer
 check removes nofault-copy's `init_top_pgt` binding stop and exposes the argument

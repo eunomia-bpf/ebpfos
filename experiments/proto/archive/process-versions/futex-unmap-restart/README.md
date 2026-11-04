@@ -41,7 +41,7 @@ restart re-enters wait setup and reads its saved address again. Keeping only
 the wait registration and deadline does not preserve behavior across that
 memory access. Equal replacement values permit re-entry on a different object's
 storage; they do not establish object continuity.
-[Lesson](../../../../../docs/lessons/futex-address-and-wait-state.md#px1-futex-restart-mapping-state).
+[Lesson](../../../../../archive/lessons/futex-address-and-wait-state.md#px1-futex-restart-mapping-state).
 
 **Limits:** native diagnostic, zero eBPF admission; no requeue, wake delivery,
 handled signals, predicate loops, shared/PI futexes, BTF migration, component
@@ -56,5 +56,5 @@ read in place; temporary executable/initramfs removed. No whole-image batch ran.
 **Next question:** does requeue preserve a waiter's bitset for selective wakes,
 including when its queue migration is rolled back?
 
-[Full report/reproduction](../../../../../docs/history/2026-10-10-proto-futex-unmap-restart-rounds.md).
+[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-futex-unmap-restart-rounds.md).
 [Preservation audit](../../../../../results/docs-cleanup-futex-unmap-restart-20261010.tar.gz).

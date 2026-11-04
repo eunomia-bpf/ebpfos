@@ -34,7 +34,7 @@ protocol.
 [Analysis](analysis.md), [cases](cases.csv), [states](stages.csv),
 [actor reports](reports.csv), [summary](summary.csv), [attempts](attempts.csv),
 [admission](admission.csv), [maps](maps.csv), [layouts](layouts.csv) and the
-[extended lesson](../../../../../docs/lessons/migration-claim-versus-ready.md).
+[extended lesson](../../../../../archive/lessons/migration-claim-versus-ready.md).
 Compressed evidence remains under
 `results/proto-migration-access-ready-20261011-01/` (first native and incomplete
 compiled export) and `results/proto-migration-access-ready-20261011-02/`

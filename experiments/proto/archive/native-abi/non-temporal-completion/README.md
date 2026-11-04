@@ -75,4 +75,4 @@ This README analyzes the sole run, including its transport failure.
 
 Run: `python3 experiments/proto/archive/native-abi/non-temporal-completion/run.py --out results/<new-run>`.
 Recover/extract the retained run without execution using `--extract-only`.
-No whole-image BPF batch is run. [Lesson](../../../../../docs/lessons/non-temporal-stores-before-completion.md).
+No whole-image BPF batch is run. [Lesson](../../../../../archive/lessons/non-temporal-stores-before-completion.md).

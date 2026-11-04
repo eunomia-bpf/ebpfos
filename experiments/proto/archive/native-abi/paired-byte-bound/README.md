@@ -43,7 +43,7 @@ Cycles and verification time unmeasured.
 
 **What it teaches:** Narrowing a source bound does not establish a narrow
 optimized comparison or remove the exit-test copy. The same expensive
-static caller arrangement remains. [Lesson](../../../../../docs/lessons/px2-paired-byte-bound.md).
+static caller arrangement remains. [Lesson](../../../../../archive/lessons/px2-paired-byte-bound.md).
 This is a control for [the preceding equality prototype](../paired-byte-equality/README.md),
 with no product change or WK admission gain.
 

@@ -77,16 +77,16 @@ before disjoint ring constructor arguments may establish a final field value;
 nonnull formals alone do not prevent an aliasing initializer from overwriting
 that field. Zone variable bounds and open physical callers also remain.
 
-The latest preceding [WK scope](../../docs/history/wk-runs/wk-hubs-20261012T165427492809Z.md)
+The latest preceding [WK scope](../../archive/history/wk-runs/wk-hubs-20261012T165427492809Z.md)
 measures zero selected-hub admission gains on its older `5685a9928bbe` image.
 Zone and ring retain their nullable-pointer rejections.
 
-[Containing WK `1c60a5f0ffb5`](../../docs/history/wk-runs/wk-hubs-20261012T173333330477Z.md)
+[Containing WK `1c60a5f0ffb5`](../../archive/history/wk-runs/wk-hubs-20261012T173333330477Z.md)
 includes this compiler repair and checks thirteen real required units: thirteen
 emit, five own bodies admit and four recorded closures complete. The fixed
 selected-hub delta is **0/0/0**, with zero diagnostic changes, on the matching
 comparison image/BTF `9534c876d19e`. Zone and ring still reject their nullable
 pointers. This is containing feedback with no isolated attribution or U hub
-gain. The [exact `15a39fb5e43f` controller](../../docs/history/wk-runs/wk-hubs-20261012T175109602189Z.md)
+gain. The [exact `15a39fb5e43f` controller](../../archive/history/wk-runs/wk-hubs-20261012T175109602189Z.md)
 has since completed with the same thirteen units, five own bodies, four
 recorded closures, fixed-hub 0/0/0 and zero diagnostic changes on that image.

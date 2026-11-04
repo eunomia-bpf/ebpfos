@@ -79,7 +79,7 @@ Step/group work falls from 202/2,060 to 196/271, and states from 17/198 to
 16/22. [private-step.csv](private-step.csv) retains attempt 2's distinct
 results. Each attempt has its own hardware sample stream; scripted streams
 are unchanged. This updates the existing
-[independent-function lesson](../../../../../docs/lessons/btf-global-caller-range-loss.md).
+[independent-function lesson](../../../../../archive/lessons/btf-global-caller-range-loss.md).
 
 Final extraction decodes every binary event and checks both JIT streams
 against native: global load, port request, site 0/1/2, complete raw value and

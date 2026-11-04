@@ -30,7 +30,7 @@ Both callback fields still stored native addresses after their joins; this
 fixture removes those addresses by freeing their objects.
 
 [Analysis](analysis.md), [65-record CSV](measurements.csv), and
-[lesson](../../../../../docs/lessons/px1-release-work-descendant.md).
+[lesson](../../../../../archive/lessons/px1-release-work-descendant.md).
 Raw: `results/px1-release-work-descendant-20261010a/`, retained compressed and
 untracked. No whole-image batch was run. Use the existing
 `experiments/proto/archive/runtime/rcu-function-switch/run.py --probe` runner to reproduce;

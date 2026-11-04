@@ -54,7 +54,7 @@ can acknowledge a submitted operation while its DMA destination remains old.
 The compiler must preserve the source's device-completion wait separately
 from CPU memory-ordering instructions and MMIO accesses. A RUN-bit wait here
 joins the actual transfer; substituting MFENCE or a single readback loses
-that behavior. [Lesson](../../../../../docs/lessons/device-command-versus-dma-completion.md).
+that behavior. [Lesson](../../../../../archive/lessons/device-command-versus-dma-completion.md).
 This control settles no streaming-store-to-doorbell ordering, DMA cache
 maintenance, physical PCIe posted-write behavior or general reclamation proof.
 

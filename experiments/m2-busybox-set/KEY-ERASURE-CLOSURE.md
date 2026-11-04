@@ -40,6 +40,6 @@ The known persistent `vmlinux` discrepancy is not used for a fresh denominator.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: [Saved key-erasure analysis and CSV](../../docs/history/data/m2-key-erasure-round-20261007.tar.gz.md).
+Recorded raw evidence: [Saved key-erasure analysis and CSV](../../archive/history/data/m2-key-erasure-round-20261007.tar.gz.md).
 
-[Full technical record and rounds](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#key-erasure-closure).
+[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#key-erasure-closure).

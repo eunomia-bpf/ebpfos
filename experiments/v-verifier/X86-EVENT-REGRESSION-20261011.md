@@ -31,13 +31,13 @@ uses `results/u-nullable-store-20261010.tar.gz`'s `image-nullability.tsv` and
 Evidence: `results/wk-early-ready-20261011T0326/` (prior verifier/verdict,
 `kvm/0.tar.gz`, selected per-function table), and WK `020934`'s
 `units/210.bc.gz`. These are existing WK results, already published with its
-[analysis/CSV](../../docs/history/wk-runs/wk-early-ready-20261011T0326.md).
+[analysis/CSV](../../archive/history/wk-runs/wk-early-ready-20261011T0326.md).
 No independent batch, KVM load, or source execution was launched.
 [Diagnosis data](X86-EVENT-REGRESSION-20261011.csv).
 
 The latest readback also cites
 `results/wk-20261011T052645Z/per-function.jsonl.gz`, already covered by
-[WK's analysis/CSV](../../docs/history/wk-runs/wk-20261011T052645Z.md).
+[WK's analysis/CSV](../../archive/history/wk-runs/wk-20261011T052645Z.md).
 The four earlier repairs do not establish recovery of this later regression.
 No new rule is added while it remains unresolved; no blanket annotation or
 return to scalar-address readers is justified by the existing NULL writer.

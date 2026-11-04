@@ -12,7 +12,7 @@ python3 tools/compiler.py scope build-callx /var/tmp/ebpfos-p/scope-callx
 /var/tmp/ebpfos-p/scope-callx source.bc callx.bc calls.json
 ```
 
-The [complete class experiment and CSVs](../../../experiments/archive/compiler/p-callx-20261027/analysis.md)
+The [complete class experiment and CSVs](../../../archive/experiments/compiler/p-callx-20261027/analysis.md)
 separate compilation of the 2,205 original unresolved-target functions,
 retained compiler outputs and bounded KVM execution controls.
 
@@ -83,7 +83,7 @@ executable and worker count. Candidate counts cannot rank admission gains.
 snapshot compiler with the existing direct-mode recipe, then use the shared
 whole-image linker and KVM loader. The experiment's current state and the
 single-census handoff are in
-[the analysis](../../../experiments/archive/compiler/p-verifier-scope-20261026/analysis.md).
+[the analysis](../../../archive/experiments/compiler/p-verifier-scope-20261026/analysis.md).
 Repository execution and coordination rules are in [AGENTS.md](../../../AGENTS.md).
 
 `loops.cpp` prepares experimental E contracts from complete source loop
@@ -164,7 +164,7 @@ function keeps a pending tier; absent metadata never means fully proven.
 compiler. `scope_recompile.py` measures all changed units before/after under
 one archived direct recipe and retains real code-generation failures. These
 compiler-output deltas are separate from whole-image admission deltas.
-The [registration and compiler steps](../../../experiments/archive/compiler/p-verifier-scope-20261026/registration/analysis.md) retain the module/context/owner controls and both frozen-name joins.
+The [registration and compiler steps](../../../archive/experiments/compiler/p-verifier-scope-20261026/registration/analysis.md) retain the module/context/owner controls and both frozen-name joins.
 
 `tools/eval/whole_image/scope_follow.py` continues finite ready-object loads while the full affected preparation runs. It saves each selected batch before loading, excludes completed cohorts, resumes saved IDs after restart, and stops when the full affected measurement completes. Existing finite workers can finish first through `--after`; every completed batch gets a paragraph and CSV. It uses the existing offline verdict cache, loader and verifier settings. Its finite results do not establish whole-image gains or final function tiers.
 
@@ -263,7 +263,7 @@ the prepared image before extracting function units. Ordinary production
 lowering records it without that flag. Both routes preserve the actual call
 and leave prototype checks to the verifier; neither generates a native
 interface module. These source metadata records do not establish final tiers,
-whole-load success or entry binding. Historical experiments retain their
+whole-load success or entry binding. Historical archive retain their
 original compiler recipes separately.
 
 `--verifier-scope D` records the existing CPU/context assumptions after all
@@ -277,7 +277,7 @@ metadata remains null. `verifier_tier` lists the recorded assumptions and
 `verifier_tier_complete` remains false while the full compiler scope is
 unrecorded; neither an empty list nor a successful root load is promoted to a
 fully proven function. [All compiled functions and frozen/current source-list
-checks](../../../experiments/archive/compiler/p-verifier-scope-20261026/current-source/D-compiler-integration/analysis.md).
+checks](../../../archive/experiments/compiler/p-verifier-scope-20261026/current-source/D-compiler-integration/analysis.md).
 
 `--verifier-scope A` applies the measured kernel-typed pointer argument rule
 to the prepared image before per-function lowering. It uses the shared C++
@@ -289,7 +289,7 @@ recording phase, even when D was not separately requested. That records the
 actual source context assumptions used by the emitted code. It still preserves
 missing historical metadata and withholds a complete tier. Combining flags is
 explicit; the separate-option gains do not establish a composition gain.
-[Source routing, complete loss report and frozen/current comparisons](../../../experiments/archive/compiler/p-verifier-scope-20261026/current-source/A-compiler-integration/analysis.md).
+[Source routing, complete loss report and frozen/current comparisons](../../../archive/experiments/compiler/p-verifier-scope-20261026/current-source/A-compiler-integration/analysis.md).
 
 `--verifier-scope B` applies the measured mandatory source-invariant argument
 rule at the same image stage as A. It is explicit and off by default: the
@@ -298,7 +298,7 @@ separate whole-image measurement gained five body proofs and lost 284, net
 exactly matches that experiment. If several options are requested, source
 transformations run C, A, B in measured gain order, and the read-only D/context
 recording follows compilation. No composition gain is inferred from the
-separate results. [Routing and complete measured losses](../../../experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-compiler-integration/analysis.md).
+separate results. [Routing and complete measured losses](../../../archive/experiments/compiler/p-verifier-scope-20261026/current-source/B-compiler-integration/analysis.md).
 
 Every new whole-image batch now records emitted-unit scope information,
 including when no source transformation option is requested. The read-only
@@ -313,7 +313,7 @@ can produce an empty `verifier_scope_options` record and a complete tier.
 A changed observation clears an older derived tier. Verifier admission,
 source equivalence, execution and entry bindings remain separate. Unknown
 records outside this class remain unknown, so the fully proven total is still
-unknown. [Whole-image coverage and frozen/current source counts](../../../experiments/archive/compiler/p-verifier-scope-20261026/current-source/scalar-tier-records/analysis.md).
+unknown. [Whole-image coverage and frozen/current source counts](../../../archive/experiments/compiler/p-verifier-scope-20261026/current-source/scalar-tier-records/analysis.md).
 
 The read-only `body_scope.h` observation also completes empty emitted-body
 scopes for integer functions with only private stack loads/stores, listed
@@ -329,8 +329,8 @@ The shared `scope_body_records.py` reader measures every compiled input and
 ranks first scope-recording stops before enabling the rule. All four images
 add four complete records each, with no changed bytes, new admissions or
 entry bindings; no private-stack candidate occurs in the measured images.
-[Whole-image candidates](../../../experiments/archive/compiler/p-verifier-scope-20261026/current-source/closed-scalar-inventory/analysis.md)
-and [tier records](../../../experiments/archive/compiler/p-verifier-scope-20261026/current-source/closed-scalar-tiers/analysis.md).
+[Whole-image candidates](../../../archive/experiments/compiler/p-verifier-scope-20261026/current-source/closed-scalar-inventory/analysis.md)
+and [tier records](../../../archive/experiments/compiler/p-verifier-scope-20261026/current-source/closed-scalar-tiers/analysis.md).
 
 The read-only `scope_argument_contracts` record observes compiler-owned
 nominal object interfaces after lowering. The physical pointer, retained
@@ -342,7 +342,7 @@ interfaces remain distinct. These are interface observations; they neither
 prove a caller supplies the object nor complete the function's scope.
 The shared `scope_argument_records.py` reports every compiled input and all
 frozen lists without changing program bytes or verifier verdicts.
-[Complete observation measurement](../../../experiments/archive/compiler/p-verifier-scope-20261026/current-source/argument-contract-inventory/analysis.md).
+[Complete observation measurement](../../../archive/experiments/compiler/p-verifier-scope-20261026/current-source/argument-contract-inventory/analysis.md).
 
 The normal formatter retains these observed profiles in
 `scope_argument_options`, separately from preparation and D context records.
@@ -353,4 +353,4 @@ tier. This neither proves a native caller satisfies the contract nor invents
 a scope record for another interface. The normal function and frozen-source
 CSV writer preserves `recorded_scope_options` and `scope_record_complete`
 without changing its existing complete-tier groups or proof/binding counts.
-[Complete integration and normal report replay](../../../experiments/archive/compiler/p-verifier-scope-20261026/current-source/argument-contract-records/analysis.md).
+[Complete integration and normal report replay](../../../archive/experiments/compiler/p-verifier-scope-20261026/current-source/argument-contract-records/analysis.md).

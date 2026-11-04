@@ -110,7 +110,7 @@ rerun and no execution change.
 Per-function source return/state differentials, failed individual differential
 count, hits and median/tail costs remain unmeasured in this run. All cost cells
 stay blank; new timing samples0. Existing EV281 observed92 originals and two
-filesystem cost distributions stay with [that prior cohort](../../docs/history/wk-runs/wk-runtime-progress-20261015/ev23-readback.md).
+filesystem cost distributions stay with [that prior cohort](../../archive/history/wk-runs/wk-runtime-progress-20261015/ev23-readback.md).
 No new timing study, whole-image batch, compiler/kernel/verifier/JIT/budget/
 registration/KOperation rule change occurs. The actual image is the retained
 `results/rt-rebind-20261016-01/execution-image/`:Linux7.1.8 build6 native aggregate

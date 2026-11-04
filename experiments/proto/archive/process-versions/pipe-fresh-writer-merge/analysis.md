@@ -115,7 +115,7 @@ individual wake callback invocations or establish general fairness.
 
 This measured fresh-call control answers the previous
 [writer-chain question](../pipe-growth-writer-chain/README.md). It extends
-the existing [resize/wait lesson](../../../../../docs/lessons/px1-sleeping-pipe-ring-resize.md):
+the existing [resize/wait lesson](../../../../../archive/lessons/px1-sleeping-pipe-ring-resize.md):
 zero previous byte progress alone cannot establish equivalent entry replay
 when program position selects a different allocation/merge path. No actual
 entry restart, replacement version, signal/fault path, migration, RCU grace
@@ -129,7 +129,7 @@ Run a's guest passed, then the first extractor returned 1 at
 `fresh_bytes` (1/7) and fresh snapshot's total `fresh_bytes` shared one key.
 The strict pre-dictionary check caught an actual overwrite risk. The original
 client/extractor, verbatim tool failure and failure metadata are compressed
-under a. This repeats the [existing input/snapshot collision](../../../../../docs/lessons/case-input-snapshot-name-collision.md);
+under a. This repeats the [existing input/snapshot collision](../../../../../archive/lessons/case-input-snapshot-name-collision.md);
 that lesson is updated rather than duplicated.
 
 The client repair changes exactly one emitted request label to

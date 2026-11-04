@@ -25,8 +25,8 @@ methods; the anonymous cache belongs to the parent pipe separately from the
 buffer array. Successful movement of the array retains future method targets.
 
 **Evidence.** [Analysis](analysis.md), [key CSV](measurements.csv),
-[runtime lesson](../../../../../docs/lessons/px1-pipe-shrink-rollback.md), and
-[reporting lesson](../../../../../docs/lessons/case-input-snapshot-name-collision.md).
+[runtime lesson](../../../../../archive/lessons/px1-pipe-shrink-rollback.md), and
+[reporting lesson](../../../../../archive/lessons/case-input-snapshot-name-collision.md).
 Raw: `results/px1-pipe-ring-shrink-rejection-20261010a/` and
 `results/px1-pipe-ring-shrink-rejection-20261010b/`, thirteen retained gzip
 files, 58,991 bytes. The adjacent CSV contains 104 records, 78,437 bytes.

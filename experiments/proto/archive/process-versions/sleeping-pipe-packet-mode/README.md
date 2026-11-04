@@ -32,7 +32,7 @@ behavior. Resuming an entered call must preserve both its completed progress
 and the source's subsequent reads of shared state.
 
 **Evidence.** [Analysis](analysis.md), [small key data](measurements.csv), and
-[lesson](../../../../../docs/lessons/px1-sleeping-pipe-packet-mode.md). Raw:
+[lesson](../../../../../archive/lessons/px1-sleeping-pipe-packet-mode.md). Raw:
 `results/px1-sleeping-pipe-packet-mode-20261010a/` (five compressed files,
 19,533 bytes, retained). The CSV has 67 records and is 18,317 bytes. This is a
 native Linux semantic experiment; it does not demonstrate compiled eBPF

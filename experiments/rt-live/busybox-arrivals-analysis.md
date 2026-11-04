@@ -9,7 +9,7 @@ stays237; no newer ready scheduler handoff was available at selection.
 [modules](busybox-arrivals-data/modules.csv), [retained residents](busybox-arrivals-data/retained-residents.csv),
 [intake](busybox-arrivals-data/ready-intake.csv).
 
-WK's committed [latest completed BusyBox scope](../../docs/history/wk-runs/wk-busybox-open-scope-20261016T113039Z-result/analysis.md)
+WK's committed [latest completed BusyBox scope](../../archive/history/wk-runs/wk-busybox-open-scope-20261016T113039Z-result/analysis.md)
 reports eleven new own-body admissions. Two names already reside in RT. Prepare
 all remaining nine from the exact retained typed-source archive, using the
 common image/storage/native-boundary/C-export/native-entry tools. Four emit

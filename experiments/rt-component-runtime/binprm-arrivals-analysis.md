@@ -89,7 +89,7 @@ The current context records that path and hash. This is a new library input,
 not a claim to recover the retired archive. Both regression pairs retain
 identical component/runtime executable sections and complete histories.
 The recurrence is recorded in the existing
-[shared-input lifetime lesson](../../docs/lessons/canonical-inputs-tmp.md).
+[shared-input lifetime lesson](../../archive/lessons/canonical-inputs-tmp.md).
 
 All six guests use four CPUs and 1 GiB, Linux 7.1.8 `#6 SMP PREEMPT`, built
 with Clang/LLD 18.1.3. The existing L1 image SHA-256 is

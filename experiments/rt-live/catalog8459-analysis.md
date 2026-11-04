@@ -114,7 +114,7 @@ synchronization remain. [All instructions](catalog8459-data/instructions.csv),
 
 Per-call median/tail costs and per-function hits are unmeasured on this new
 image. New timing samples0. The prior281 EV observations/prices remain with
-[their older boot image](../../docs/history/wk-runs/wk-runtime-progress-20261015/ev23-readback.md);
+[their older boot image](../../archive/history/wk-runs/wk-runtime-progress-20261015/ev23-readback.md);
 none is inherited by this image. The preceding RT pending-offer report
 mislabeled its unchanged boot-image hash as the ELF hash. That label is corrected:
 bzImage6d83e7d9698d74e344faa149337e50960726bc8917da48ee1bb6177110ce7481,

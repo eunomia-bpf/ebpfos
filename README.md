@@ -88,10 +88,10 @@ Raw guest outputs and status receipts go under untracked `results/`.
 | `runtime/` | Component/native interfaces, observations and runtime tests |
 | `tests/`, `configs/`, `scripts/` | Shared tests, kernel fragments and build support |
 | `formal/` | Lean models, proofs and their documented assumptions |
-| `experiments/` | Current lanes and shared inputs; [directory index](experiments/README.md) |
-| `experiments/archive/` | Finished experiment reports, grouped by family |
+| `archive/` | Current lanes and shared inputs; [directory index](experiments/README.md) |
+| `archive/experiments/` | Finished experiment reports, grouped by family |
 | `docs/` | Current design, implementation, results and [module map](docs/code-map.md) |
-| `docs/lessons/`, `docs/history/` | Indexed lessons and retained historical detail |
+| `archive/lessons/`, `archive/history/` | Indexed lessons and retained historical detail |
 | `docs/paper/` | Paper lane's writing and supporting material |
 | `results/`, `/workspaces/*-inputs/` | Untracked raw outputs and configured, reusable build inputs |
 

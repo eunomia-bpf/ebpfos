@@ -18,4 +18,4 @@ The missing-site result motivates one cheap use of the existing site reader befo
 
 After result/extract `4c5ef8af4` was pushed, [retirement](retirement.csv) removes the owned cold-entry build (38,752,256 allocated regular-file bytes), after all659 replay members again match. The source-verdict snapshot and6 CSVs remain readable without that build. This is a site-only screen; it supplies no result-ABI proof either. Canonical inputs, borrowed compiler tools and active census units remain untouched.
 
-This older inactive raw cohort has now been [retired after exact pushed analysis/key-data readback](../../../docs/history/wk-runs/wk-raw-retirement-20261018T174929Z/analysis.md). Committed extracts retain its historical results; its raw path is no longer available. The active whole-image and comparison corpora remain.
+This older inactive raw cohort has now been [retired after exact pushed analysis/key-data readback](../../../archive/history/wk-runs/wk-raw-retirement-20261018T174929Z/analysis.md). Committed extracts retain its historical results; its raw path is no longer available. The active whole-image and comparison corpora remain.

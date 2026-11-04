@@ -88,7 +88,7 @@ baselines make the placement comparison independent of their subtraction,
 without removing execution-window noise. No Linux-function speed, WK gain
 or product policy follows. Aggregate checks do not prove every input,
 dynamic store, fault or concurrent observation.
-[Lesson](../../../../../docs/lessons/px2-eight-caller-sharing-cycles.md).
+[Lesson](../../../../../archive/lessons/px2-eight-caller-sharing-cycles.md).
 
 **Data/raw:** [results.csv](results.csv) (16 rows), [paired.csv](paired.csv)
 (16), [samples.csv](samples.csv) (1,616), [admission.csv](admission.csv)

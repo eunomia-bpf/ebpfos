@@ -13,7 +13,7 @@ No kernel/verifier change or new user-address authority; actual store faults
 remain untested. Original admission belongs to WK.
 
 P's `5edbfcd28` captured V's concurrent shared-header decoder hook before
-its dependency. [WK recorded that build stop](../../docs/history/wk-runs/wk-20261012T115821Z-hub-build-header-readback.md);
+its dependency. [WK recorded that build stop](../../archive/history/wk-runs/wk-20261012T115821Z-hub-build-header-readback.md);
 V published the verified header/tests in `57a8cdd98`. P's combined producer
 emits byte-identical family code and BTF; the prior KVM result applies to
 those bytes, with no extra execution claim. The first comparison used the

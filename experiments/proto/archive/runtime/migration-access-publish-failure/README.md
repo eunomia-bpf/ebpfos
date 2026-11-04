@@ -35,7 +35,7 @@ retry, owner death or replacement liveness.
 [Analysis](analysis.md), [cases](cases.csv), [events](events.csv),
 [summary](summary.csv), [admission](admission.csv), [attempts](attempts.csv),
 [maps](maps.csv), [layouts](layouts.csv) and the
-[extended lesson](../../../../../docs/lessons/migration-claim-versus-ready.md).
+[extended lesson](../../../../../archive/lessons/migration-claim-versus-ready.md).
 Compressed evidence remains under
 `results/proto-migration-access-publish-failure-20261011-01/`.
 

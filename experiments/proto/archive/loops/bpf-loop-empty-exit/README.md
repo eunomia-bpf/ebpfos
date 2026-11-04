@@ -90,7 +90,7 @@ longer simply an extra bound test. ELF, loaded bytecode and JIT counts differ;
 measure each rather than inferring them from the source. The range changed
 at both ends from the preceding prototype; this does not isolate zero as
 the cause of any cross-run change or establish a generic kernel rewrite/WK
-gain. See the [lesson](../../../../../docs/lessons/px2-empty-loop-exit-code-shapes.md).
+gain. See the [lesson](../../../../../archive/lessons/px2-empty-loop-exit-code-shapes.md).
 A next question is whether handling zero explicitly before the loop makes
 the two remaining loop predicates converge.
 

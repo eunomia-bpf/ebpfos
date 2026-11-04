@@ -131,5 +131,5 @@ Audit verifies matrix coverage, check counters, stack ranges, all timing
 rows, verdicts and exact rejection text, source archive equality, IR store,
 gzip integrity and Linux exit. Guest logs contain no BUG, WARNING or watchdog.
 An [existing design](../../../../../docs/design.md) obligation is made concrete in
-the [suspended-frame lesson](../../../../../docs/lessons/task-switch-suspended-frame-proof.md).
+the [suspended-frame lesson](../../../../../archive/lessons/task-switch-suspended-frame-proof.md).
 No full task switch, stock handover admission or whole-image run is claimed.

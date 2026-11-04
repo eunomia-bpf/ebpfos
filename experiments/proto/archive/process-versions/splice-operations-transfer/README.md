@@ -27,8 +27,8 @@ which queue stores the binding without either callback. A split creates a
 second binding that a source-only edit does not cover.
 
 **Evidence.** [Analysis](analysis.md), [key data](measurements.csv),
-[transfer lesson](../../../../../docs/lessons/px1-splice-operations-transfer.md) and
-[updated build-warning lesson](../../../../../docs/lessons/kbuild-misleading-switch-break.md).
+[transfer lesson](../../../../../archive/lessons/px1-splice-operations-transfer.md) and
+[updated build-warning lesson](../../../../../archive/lessons/kbuild-misleading-switch-break.md).
 Raw: `results/px1-splice-operations-transfer-20261010a/` (failed client build,
 three compressed files, 3,708 bytes) and
 `results/px1-splice-operations-transfer-20261010b/` (72-case KVM run, five

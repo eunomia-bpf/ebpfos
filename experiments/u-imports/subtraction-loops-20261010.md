@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | Guarded unsigned subtraction and coupled constant increments become quotient/remainder arithmetic | **1 new WK admission and closure-complete body:** `tk_xtime_add` in completed `073245Z`, previously infinite-loop rejection. [Completed verdict/CSV](wk-073245-effects-20261010.md). Scoped baseline rejects `infinite loop detected at insn 38` (45 processed); integrated rule admits the independently checked global (75 processed, unchanged million-instruction limit). Two loops; body 57 → 54 instructions. | **256/256** actual canonical-body outputs match unchanged native IR in a separate four-vCPU guest: complete **640-byte** state, input unchanged. |
 
-WK's later [single-plugin timing comparison](../../docs/history/wk-runs/wk-20261010T103220Z.md)
+WK's later [single-plugin timing comparison](../../archive/history/wk-runs/wk-20261010T103220Z.md)
 deliberately replaces the loop plugin with its prior artifact. `tk_xtime_add`
 then rejects `infinite loop detected at insn 35`, losing its closure. The
 [two-row artifact check](wk-loop-plugin-replay-20261010.csv) confirms that
@@ -14,7 +14,7 @@ LLVM 18 accepts `ebpfos-subtraction-loops` from the admitted-run plugin
 This diagnoses the replay's loss; it does not repair or claim admission for
 that deliberately older artifact. No compiler change or new KVM run occurred.
 
-WK's completed [frozen-input replay `155611Z`](../../docs/history/wk-runs/wk-20261010T155611Z-delta.md)
+WK's completed [frozen-input replay `155611Z`](../../archive/history/wk-runs/wk-20261010T155611Z-delta.md)
 reproduces that loss at instruction 35. Direct SHA-256 readback of saved
 plugins matches the two already checked artifacts: canonical `132432Z`
 uses `fcdfd7aa…`; the diagnostic replay uses `87d2925b…`. The five-row CSV

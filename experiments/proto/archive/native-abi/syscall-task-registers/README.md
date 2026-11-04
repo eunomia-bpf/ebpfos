@@ -51,8 +51,8 @@ of raw bits cannot supply them; a typed task helper supplies readable registers
 with different trust and code generation from a typed entry. Values read out
 of the frame, including user addresses, remain scalars. Reading the frame does
 not grant register-write or user-memory authority. See the
-[typing lesson](../../../../../docs/lessons/syscall-task-register-pointer-types.md)
-and [public-dump lesson](../../../../../docs/lessons/translated-bytecode-load-modes.md).
+[typing lesson](../../../../../archive/lessons/syscall-task-register-pointer-types.md)
+and [public-dump lesson](../../../../../archive/lessons/translated-bytecode-load-modes.md).
 
 Scope: x86-64, current-task `gettid` entry and resident register frames only.
 This does not test remote tasks, register mutation, signal/ptrace changes,

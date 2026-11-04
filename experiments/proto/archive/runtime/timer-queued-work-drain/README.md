@@ -23,7 +23,7 @@ those effects. Completion markers, callback joins and final task exit remain
 different boundaries. This native control retires no code and admits no eBPF.
 
 **Evidence.** [Analysis](analysis.md), [24-record CSV](measurements.csv),
-[extended effect-ledger lesson](../../../../../docs/lessons/effect-ledger-retirement.md).
+[extended effect-ledger lesson](../../../../../archive/lessons/effect-ledger-retirement.md).
 Raw `results/px1-timer-queued-work-drain-20261010a/` retains six gzip files,
 25,635 bytes, including all three exact inserted clock messages.
 

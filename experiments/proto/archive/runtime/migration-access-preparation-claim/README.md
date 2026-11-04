@@ -37,7 +37,7 @@ This finite claim protocol is not a general compiler lowering or ownership proof
 [stages](stages.csv), [reports](reports.csv), [attempts](attempts.csv),
 [differential results](differential.csv), [admission](admission.csv),
 [maps](maps.csv), [layouts](layouts.csv) and the
-[extended lesson](../../../../../docs/lessons/hash-map-value-reuse.md).
+[extended lesson](../../../../../archive/lessons/hash-map-value-reuse.md).
 Compressed raw remains under
 `results/proto-migration-access-preparation-claim-20261011-01/`.
 

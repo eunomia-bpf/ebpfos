@@ -84,7 +84,7 @@ equal total/peak states; entry batching dominates these counts. This does
 not establish a width policy, Linux-function speed, WK admission gains or
 whole-kernel performance. Tested aggregate values do not prove every input,
 dynamic volatile store, fault or concurrent observation.
-[Lesson](../../../../../docs/lessons/px2-loop-shared-group-width.md).
+[Lesson](../../../../../archive/lessons/px2-loop-shared-group-width.md).
 
 **Data/raw:** [results.csv](results.csv) (24 rows), [paired.csv](paired.csv)
 (36), [samples.csv](samples.csv) (2,424), [admission.csv](admission.csv)

@@ -96,9 +96,9 @@ bytes. The largest trace has 9,368 accesses.
   byte-for-byte, so its observations are reused; no fourth native guest runs.
 
 Duplicate earlier native checks are not added to the final 960 comparisons.
-These recurrences update the existing [bit-count](../../../../../docs/lessons/bit-count-backend-reformation.md),
-[function-description](../../../../../docs/lessons/unnamed-btf-function-parameters.md)
-and [checked-operand](../../../../../docs/lessons/px2-guarded-count-range-lost-before-loop.md)
+These recurrences update the existing [bit-count](../../../../../archive/lessons/bit-count-backend-reformation.md),
+[function-description](../../../../../archive/lessons/unnamed-btf-function-parameters.md)
+and [checked-operand](../../../../../archive/lessons/px2-guarded-count-range-lost-before-loop.md)
 lessons. The shared constructor emits its existing unused-entry return warning.
 All guests complete without timeout.
 

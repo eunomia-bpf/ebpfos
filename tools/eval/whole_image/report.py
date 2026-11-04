@@ -828,7 +828,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
     # This is a published historical repair plan, not a current-run verdict.
     # Reconstruct its requested one-line worklist from the durable extract so
     # a fresh full summary cannot erase it or reuse an unrelated live paragraph.
-    worklist = ROOT/'docs/history/wk-runs/wk-20261013T184705Z-busybox-worklist/counts-01.csv'
+    worklist = ROOT/'archive/history/wk-runs/wk-20261013T184705Z-busybox-worklist/counts-01.csv'
     if worklist.is_file():
         with worklist.open() as stream:
             counts = {row['metric']: row['value'] for row in csv.DictReader(stream)}
@@ -839,7 +839,7 @@ def publish(run, rows, inventory, limit, auxiliary=()):
             '; '.join(f'{lane} {number:,}' for lane, number in sorted(owners.items(), key=lambda item: -item[1]))+
             f'), plus {counts["native_provided"]} provided native bodies. Recorded-graph 80% minimum: '
             f'**{int(counts["minimum_functions"]):,} function repairs +{counts["mandatory_external"]} bindings**. '
-            '[Complete list/cause groups and greedy proof](../../docs/history/wk-runs/wk-20261013T184705Z-busybox-worklist/analysis.md).\n\n')
+            '[Complete list/cause groups and greedy proof](../../archive/history/wk-runs/wk-20261013T184705Z-busybox-worklist/analysis.md).\n\n')
     native_line = native_failure_line(summary['native_dependencies'])
     if native_line:
         header += native_line+'\n\n'

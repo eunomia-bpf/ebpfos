@@ -3,7 +3,7 @@
 This document describes only the end state. It contains no transitional
 mechanism and proposes none: nothing whose purpose is to let native Linux C
 and eBPF components coexist at run time (see "Not part of the design").
-History and abandoned routes are in [`history/`](history/).
+History and abandoned routes are in [`history/`](../archive/history/).
 
 ## End state
 

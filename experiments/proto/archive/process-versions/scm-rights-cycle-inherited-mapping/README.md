@@ -28,7 +28,7 @@ ledger must follow inherited mappings beyond the creating task. This native
 diagnostic executes no eBPF or replacement and does not prove frame quiescence.
 
 [Analysis](analysis.md), [32-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/scm-rights-lifetimes.md#px1-scm-rights-cycle-inherited-mapping).
+[lesson](../../../../../archive/lessons/scm-rights-lifetimes.md#px1-scm-rights-cycle-inherited-mapping).
 Raw: [`results/px1-scm-rights-cycle-inherited-mapping-20261010a/`](../../../../../results/px1-scm-rights-cycle-inherited-mapping-20261010a),
 retained compressed and untracked. Existing image read in place; temporary
 builds removed. No whole-image batch ran.

@@ -35,7 +35,7 @@ attempt wrap, owner death or code retirement.
 [Analysis](analysis.md), [summary](summary.csv), [cases](cases.csv),
 [states](stages.csv), [actor reports](reports.csv), [admission](admission.csv),
 [attempts](attempts.csv), [maps](maps.csv), [layouts](layouts.csv) and
-[extended recovery lesson](../../../../../docs/lessons/migration-undo-value-validity.md).
+[extended recovery lesson](../../../../../archive/lessons/migration-undo-value-validity.md).
 Raw: `results/proto-migration-journal-sampling-20261011-01/`, compressed and retained.
 
 ```sh

@@ -86,6 +86,6 @@ before every escape/publication, preserve that state in independently checked
 readers, and join all later writers. Allocation bounds and modeled lifetime
 remain separate. The [priority memory review](priority-memory-obligations-20261012.md)
 retains the zone's recursive layout discrepancy and the ring's real NULL states.
-The preceding [containing WK core check](../../docs/history/wk-runs/wk-hubs-20261012T132026325969Z.md)
+The preceding [containing WK core check](../../archive/history/wk-runs/wk-hubs-20261012T132026325969Z.md)
 reports fixed six-hub 0/0/0 with unchanged zone/ring nullable-pointer rejections;
 it predates this analysis. No core admission is credited.

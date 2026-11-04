@@ -37,7 +37,7 @@ BPF's return register. An explicit, consumed scalar local-check result fixes
 this fixture. The next attempt admitted but its controller stopped before
 attachment after assuming only one map. Both attempts are retained in the
 [analysis](analysis.md), [attempt CSV](attempts.csv) and
-[new return-register lesson](../../../../../docs/lessons/void-subprogram-return-register.md).
+[new return-register lesson](../../../../../archive/lessons/void-subprogram-return-register.md).
 [Cases](cases.csv), [admission and sizes](programs.csv), [summary](summary.csv).
 
 Raw: `results/proto-nmi-faulting-read-20261011-{01,02,03}/`, compressed and

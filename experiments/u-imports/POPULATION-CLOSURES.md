@@ -35,7 +35,7 @@ No product generator, source/IR text rewrite, per-function lowering,
 native kfunc registration, argument helper, code substitution, staged object
 copy or kernel change is introduced. C++ produces code; Python only orchestrates
 and reports the pilot. The transitional removal remains delivered in
-`a2df0567`; its [inventory](../../docs/history/2026-10-06-transitional-removal.md)
+`a2df0567`; its [inventory](../../archive/history/2026-10-06-transitional-removal.md)
 and clean kernel pin remain unchanged.
 
 ## Open problems and evidence
@@ -44,4 +44,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/u-population-closures-20261007.tar.gz](../../results/u-population-closures-20261007.tar.gz), `results/u-population-closures-20261007`.
 
-[Full technical record and rounds](../../docs/history/2026-10-10-u-imports-rounds.md#population-closures).
+[Full technical record and rounds](../../archive/history/2026-10-10-u-imports-rounds.md#population-closures).

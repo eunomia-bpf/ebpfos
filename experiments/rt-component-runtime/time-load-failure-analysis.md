@@ -75,7 +75,7 @@ Stale claims, duplicate completion and executing deferral still refuse.
   `6bfa3475616ac48039068cb6891eb09c2550732980462aaad3d8b92a2fd9712b`.
   Both fresh preceding-arrival guests pass; all nine histories and all five
   executable sections equal `rt-time-arrivals-20261013-02`. No new cohort is
-  substituted. The existing [input-lifetime lesson](../../docs/lessons/canonical-inputs-tmp.md)
+  substituted. The existing [input-lifetime lesson](../../archive/lessons/canonical-inputs-tmp.md)
   records this recurrence.
 
 [extract_time_load_failure.py](extract_time_load_failure.py) emits fifteen

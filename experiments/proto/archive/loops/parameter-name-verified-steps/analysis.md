@@ -30,7 +30,7 @@ both successful guests. `initial-extraction.py.gz` and
 `initial-extraction.json.gz` retain that reporting error; checking the actual
 -7 alongside its raw cause repairs extraction without changing objects or
 repeating execution. [attempts.csv](attempts.csv) keeps that distinction.
-The existing [wrong-errno lesson](../../../../../docs/lessons/negative-verifier-test-wrong-errno.md)
+The existing [wrong-errno lesson](../../../../../archive/lessons/negative-verifier-test-wrong-errno.md)
 records the recurrence.
 
 Primitive and group receive independent named successes at 237/300 processed

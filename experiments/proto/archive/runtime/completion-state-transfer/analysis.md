@@ -163,7 +163,7 @@ reclamation or complete replacement mechanism.
 
 [Native completion source](../../../../../kernel/kernel/sched/completion.c) makes
 ordinary successful waits decrement `done` while leaving `UINT_MAX` unchanged.
-The [earlier token-consumption lesson](../../../../../docs/lessons/px1-completion-token-second-wait.md)
+The [earlier token-consumption lesson](../../../../../archive/lessons/px1-completion-token-second-wait.md)
 covered an accidental second wait. This experiment directly compares replacement
 state representations across later waits. See the
-[new lesson](../../../../../docs/lessons/px1-completion-state-transfer.md).
+[new lesson](../../../../../archive/lessons/px1-completion-state-transfer.md).

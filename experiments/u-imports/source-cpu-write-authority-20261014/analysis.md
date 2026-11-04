@@ -9,7 +9,7 @@ lifetime. The other four retain their original stops. [Paired verdicts and
 pending; this is no new BusyBox closure total.
 
 Regressions were checked first. WK's
-[467-root partial batch](../../../docs/history/wk-runs/wk-busybox-prepared-20261014T090400Z/analysis.md)
+[467-root partial batch](../../../archive/history/wk-runs/wk-busybox-prepared-20261014T090400Z/analysis.md)
 assigns its three losses to V scalar pointer provenance. U's largest
 completed open-boundary group remains 29 reference/trust failures. Its
 preceding complete source screen identifies caller typing, four stored

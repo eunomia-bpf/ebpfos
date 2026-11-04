@@ -10,7 +10,7 @@ later failure, not admission. The other 19 objects and all 20 field-authority
 tables are byte-identical. The [CSV](data.csv) retains all 40 verdicts, both
 representative caller controls, the source NULL caller and 2,048 comparisons.
 
-Scope comes from WK's [144219Z result](../../../docs/history/wk-runs/wk-busybox-open-scope-20261014T144219Z-result/analysis.md):
+Scope comes from WK's [144219Z result](../../../archive/history/wk-runs/wk-busybox-open-scope-20261014T144219Z-result/analysis.md):
 52 U failures, led by these 20 ownership failures; no U admission losses from
 the preceding scope. The group includes `has_pid_permissions`, absent from the
 older 19-function group. Its conditional task pointer has no source NULL check;

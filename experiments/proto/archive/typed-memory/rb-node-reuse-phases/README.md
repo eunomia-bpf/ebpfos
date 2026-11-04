@@ -26,8 +26,8 @@ all-writer invariant, verifier admission or reuse safety with readers.
 [summary](summary.csv), [guest](guest.csv), [attempts](attempts.csv).
 Raw: `results/proto-rb-node-reuse-phases-20261011/`, compressed and retained;
 `corrected/` is the one successful KVM run. Existing
-[memory-model](../../../../../docs/lessons/typed-memory-model.md) and
-[Linux macro](../../../../../docs/lessons/linux-current-macro-is-not-a-local-variable.md)
+[memory-model](../../../../../archive/lessons/typed-memory-model.md) and
+[Linux macro](../../../../../archive/lessons/linux-current-macro-is-not-a-local-variable.md)
 lessons are updated. No product change, whole-image batch or timing study.
 
 ```sh

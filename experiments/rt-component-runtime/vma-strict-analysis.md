@@ -9,7 +9,7 @@ runtime C, verifier or budget relaxation.
 The image is
 `2ffcf02c2e54b8080a0ccd9c414713df462e1272bf139b2a64193c7f638913bd`,
 read in place from `.build/wk-typed-store-20261014T092314Z/image`. WK's
-[handoff](../../docs/history/wk-runs/wk-native-checker-20261014T092314Z.md)
+[handoff](../../archive/history/wk-runs/wk-native-checker-20261014T092314Z.md)
 records its added generic scalar/NULL checks and positive/negative controls.
 Earlier WK totals are explicitly historical until their containing recheck.
 RT ran only this component and its preceding regression, never a whole-image

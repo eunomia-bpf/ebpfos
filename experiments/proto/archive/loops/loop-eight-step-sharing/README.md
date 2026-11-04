@@ -77,7 +77,7 @@ Count complete loaded text, verifier work/states and execution costs
 separately. No cycles, Linux-function speed, WK gains, cross-entry sharing
 or product policy follow. Aggregate checks do not prove every input,
 dynamic store, fault or concurrent observation.
-[Lesson](../../../../../docs/lessons/px2-eight-step-sharing-break-even.md).
+[Lesson](../../../../../archive/lessons/px2-eight-step-sharing-break-even.md).
 
 **Data/raw:** [results.csv](results.csv) (eight rows),
 [savings.csv](savings.csv) (four), [checks.csv](checks.csv) (64),

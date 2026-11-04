@@ -86,6 +86,6 @@ test-run resumes here; a compiled same-CPU runtime remains open. There is no
 timing, product change or whole-image admission result. The constructed recipe's
 first build and both guests pass without timeout, with the shared constructor's
 existing unused-entry return warning. The missing-input recurrence updates
-the existing [lesson](../../../../../docs/lessons/canonical-inputs-tmp.md).
+the existing [lesson](../../../../../archive/lessons/canonical-inputs-tmp.md).
 Expanded work is removed only after analysis/CSVs are pushed and compressed
 archives checked. Next unmeasured ranked root: `__lookup_mnt` (12,263 callers).

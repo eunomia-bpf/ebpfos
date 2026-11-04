@@ -27,7 +27,7 @@ scalar-function prototype, with no product change, WK gain or kernel boot claim.
 [input matrix](matrix.csv), [native results](native.csv), [samples](samples.csv),
 [named independent checks](named-checks.csv), [attempts](attempts.csv), [guests](guests.csv).
 Raw: `results/proto-gcd-compiled-steps-20261011/`, compressed and retained.
-The existing [configuration lesson](../../../../../docs/lessons/feature-probe-configuration-mismatch.md)
+The existing [configuration lesson](../../../../../archive/lessons/feature-probe-configuration-mismatch.md)
 records the failed socket loads and unavailable canonical test-run driver.
 
 ```sh

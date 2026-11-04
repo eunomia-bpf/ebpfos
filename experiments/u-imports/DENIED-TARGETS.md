@@ -36,4 +36,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/u-denied-targets-20261004/`.
 
-[Full technical record and rounds](../../docs/history/2026-10-10-u-imports-rounds.md#denied-targets).
+[Full technical record and rounds](../../archive/history/2026-10-10-u-imports-rounds.md#denied-targets).

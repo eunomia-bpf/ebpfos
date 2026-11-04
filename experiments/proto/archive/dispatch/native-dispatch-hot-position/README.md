@@ -96,7 +96,7 @@ entry frames, registers and layout. No universal dispatch/placement policy,
 BPF JIT gap, kernel-function speed or WK gain follows. Selector swaps and
 permutations are workload variations, not faithful kernel transformations;
 aggregate checks do not establish every dynamic store or concurrent observation.
-[Lesson](../../../../../docs/lessons/px2-native-dispatch-hot-position.md).
+[Lesson](../../../../../archive/lessons/px2-native-dispatch-hot-position.md).
 
 **Data/raw:** [samples.csv](samples.csv) (4,848 rows), [inputs.csv](inputs.csv)
 (1,536), [permutations.csv](permutations.csv) (303), [results.csv](results.csv)

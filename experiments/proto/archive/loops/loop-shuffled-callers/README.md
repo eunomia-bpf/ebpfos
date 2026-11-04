@@ -96,7 +96,7 @@ timed records; counts/text alone do not determine cycles or sharing cost.
 Reordering volatile records is a workload variation, not a faithful Linux
 lowering. Aggregate checks do not prove every dynamic store, fault or
 concurrent observation. No universal call price, WK gain or product policy
-follows. [Lesson](../../../../../docs/lessons/px2-shuffled-caller-warmup.md).
+follows. [Lesson](../../../../../archive/lessons/px2-shuffled-caller-warmup.md).
 
 **Data/raw:** [results.csv](results.csv) (48 rows), [sharing.csv](sharing.csv)
 (24), [order.csv](order.csv) (108), [inputs.csv](inputs.csv) (1,536),

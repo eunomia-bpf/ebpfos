@@ -138,7 +138,7 @@ those changed tokens too. Both extraction diagnostics remain as
 `extract-initial.log.gz` and `extract-projection.log.gz` in the passing root.
 Neither changes execution or runtime policy. The failed expanded work is removed
 only after this analysis/extracts are pushed; its compressed archive remains.
-The existing [synthetic-entry lesson](../../docs/lessons/synthetic-entry-memory.md)
+The existing [synthetic-entry lesson](../../archive/lessons/synthetic-entry-memory.md)
 records the redundant-close expectation and exact comparison scope.
 
 [extract_time_arrivals.py](extract_time_arrivals.py) emits fourteen adjacent

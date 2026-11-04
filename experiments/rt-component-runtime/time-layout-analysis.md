@@ -201,7 +201,7 @@ The initial held-call wait and earlier cancellation are outside that interval.
 Native ordinary time measures its C wrapper; compiled ordinary time includes
 `BPF_PROG_TEST_RUN`. Scheduling and clock cost remain. There is no speed ranking,
 isolated instruction-cost claim or latency bound. The existing
-[performance lesson](../../docs/lessons/performance-attribution.md) records the
+[performance lesson](../../archive/lessons/performance-attribution.md) records the
 corrected clock boundary. The original provider is executable-identical to the
 preceding time component; the new provider only relocates the owned stores.
 No original source call adds switching lookup, registration scan or accounting.

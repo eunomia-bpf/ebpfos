@@ -84,14 +84,14 @@ JIT/native CSVs from saved disassembly. Original executed `run.py.gz` and
 `results.json.gz` remain unchanged; the corrected runner, inspection script,
 correction table and inspection JSON are saved separately. Branch/call/pop
 counts and native-function counts did not change; no guest rerun was needed.
-[Parser lesson](../../../../../docs/lessons/px2-disassembly-operandless-lines.md).
+[Parser lesson](../../../../../archive/lessons/px2-disassembly-operandless-lines.md).
 
 **What it teaches:** This explicit constant bound survives optimization
 and trades extra code/register state for slightly less processed work only
 in unhinted dispatch. Total and peak states move in the opposite direction.
 No single one of those counts defines a better generic loop form, nor does
 this finite control establish a runtime or WK gain.
-[Lesson](../../../../../docs/lessons/px2-loop-exit-proof-work-versus-states.md).
+[Lesson](../../../../../archive/lessons/px2-loop-exit-proof-work-versus-states.md).
 
 **Data/raw:** Compressed raw output:
 [results/proto-bpf-loop-bound-exit-20261010/](../../../../../results/proto-bpf-loop-bound-exit-20261010).

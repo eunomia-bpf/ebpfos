@@ -41,4 +41,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/r-unified-direct-20261005/summary.json`, `results/r-unified-native-abi-20261005/entries.json`, `results/m2-unified-restoration-20261005/python/`, `results/m2-unified-next-20261005/python/restored.tsv`.
 
-[Full technical record and rounds](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#product-python).
+[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#product-python).

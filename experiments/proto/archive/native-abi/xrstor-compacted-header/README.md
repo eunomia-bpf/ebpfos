@@ -32,6 +32,6 @@ Raw: `results/px3-xrstor-compacted-header-20261010-01/`, 15 gzip files retained.
 [Analysis](analysis.md) cites that run; adjacent [measurements.csv](measurements.csv)
 contains 508 key rows, 389,749 bytes. Audit matches every exported field
 against 3,530 raw records and checks compressed files. Existing
-[header](../../../../../docs/lessons/xrstor-selection-keeps-header-and-mxcsr-obligations.md)
-and [memory-span](../../../../../docs/lessons/xrstor-absent-state-does-not-shorten-mapped-footprint.md)
+[header](../../../../../archive/lessons/xrstor-selection-keeps-header-and-mxcsr-obligations.md)
+and [memory-span](../../../../../archive/lessons/xrstor-absent-state-does-not-shorten-mapped-footprint.md)
 lessons are extended. Existing image read in place; no whole-image batch ran.

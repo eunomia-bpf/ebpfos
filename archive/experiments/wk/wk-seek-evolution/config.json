@@ -1,0 +1,50 @@
+{
+  "function": "null_lseek",
+  "translation_unit": "drivers/char/mem.c",
+  "recipe": "drivers/char/.mem.o.cmd",
+  "before": "return file->f_pos = 0;",
+  "marker": "file->f_pos = 0; return 7;",
+  "candidate": "if (offset > 0 && orig == SEEK_CUR) return 0; return file->f_pos = 0;",
+  "policy": "Do not reset file position on positive relative seeks; original behaviour otherwise",
+  "application": "GNU dd conv=sparse, two processes sharing one output file description per group",
+  "blocks": [
+    64,
+    256,
+    4096
+  ],
+  "count": 131072,
+  "rounds": 6,
+  "jobs": 2,
+  "boots": 3,
+  "single_control": true,
+  "proposals": [
+    {
+      "name": "no_store",
+      "body": "return 0;"
+    },
+    {
+      "name": "guarded_store",
+      "body": "if (file->f_pos != 0) file->f_pos = 0; return 0;"
+    },
+    {
+      "name": "offset_guard",
+      "body": "if (offset > 0 && orig == SEEK_CUR) return 0; return file->f_pos = 0;"
+    }
+  ],
+  "comparisons": [
+    [
+      "native",
+      "same"
+    ],
+    [
+      "native",
+      "candidate"
+    ],
+    [
+      "same",
+      "candidate"
+    ]
+  ],
+  "trust": "trusted-native measured timing; latest retained U reader accepts full-source policy in host preflight; no verifier or rollback claim",
+  "rerun": "python3 -m runtime.process.file_evolution --config archive/experiments/wk/wk-seek-evolution/config.json --kernel-source .build/wk-link-image/source --kernel-build .build/wk-link-image/image --sdk kernel --libbpf .build/kernel-x86_64/tools/bpf/resolve_btfids/libbpf/libbpf.a --image results/rt-file-verified-20261024-01/linked-bzImage.gz --effects-reader results/u-flexible-fields-20261025/reader.gz --pahole .build/wk-link-image/pahole/build/pahole --work /var/tmp/ebpfos-wk/seek-replay --out results/wk-seek-replay --report archive/experiments/wk/wk-seek-evolution"
+}

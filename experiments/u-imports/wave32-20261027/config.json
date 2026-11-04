@@ -533,12 +533,12 @@
     }
   ],
   "D_tables": [
-    "experiments/archive/compiler/p-verifier-scope-20261026/current-source/D-record/input-equality-00.csv",
-    "experiments/archive/compiler/p-verifier-scope-20261026/current-source/D-record/input-equality-01.csv",
-    "experiments/archive/compiler/p-verifier-scope-20261026/current-source/D-record/input-equality-02.csv",
-    "experiments/archive/compiler/p-verifier-scope-20261026/current-source/D-record/input-equality-03.csv",
-    "experiments/archive/compiler/p-verifier-scope-20261026/current-source/D-record/input-equality-04.csv",
-    "experiments/archive/compiler/p-verifier-scope-20261026/current-source/D-record/input-equality-05.csv"
+    "archive/experiments/compiler/p-verifier-scope-20261026/current-source/D-record/input-equality-00.csv",
+    "archive/experiments/compiler/p-verifier-scope-20261026/current-source/D-record/input-equality-01.csv",
+    "archive/experiments/compiler/p-verifier-scope-20261026/current-source/D-record/input-equality-02.csv",
+    "archive/experiments/compiler/p-verifier-scope-20261026/current-source/D-record/input-equality-03.csv",
+    "archive/experiments/compiler/p-verifier-scope-20261026/current-source/D-record/input-equality-04.csv",
+    "archive/experiments/compiler/p-verifier-scope-20261026/current-source/D-record/input-equality-05.csv"
   ],
   "current_frozen_names": 1997,
   "new_A_body_witness_readbacks": 336,

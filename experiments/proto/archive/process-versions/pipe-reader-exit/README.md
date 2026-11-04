@@ -24,7 +24,7 @@ after every thread in the original process has died. This bounded native
 comparison does not execute eBPF or replace code.
 
 [Analysis](analysis.md), [24-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/px1-pipe-reader-exit.md).
+[lesson](../../../../../archive/lessons/px1-pipe-reader-exit.md).
 Raw: [`results/px1-pipe-reader-exit-20261010a/`](../../../../../results/px1-pipe-reader-exit-20261010a),
 retained compressed and untracked. Existing image read in place; temporary
 builds removed. No whole-image batch ran.

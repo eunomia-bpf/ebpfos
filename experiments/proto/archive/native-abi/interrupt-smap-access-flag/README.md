@@ -57,7 +57,7 @@ selects CLAC on SMAP-capable CPUs. Source inspection explains the measured
 normalization and return restoration; the fixture does not trace individual
 entry/return instructions. Compiled entry must preserve both the active
 access state and the saved return state.
-[Lesson](../../../../../docs/lessons/smap-access-window-versus-interrupt-frame.md).
+[Lesson](../../../../../archive/lessons/smap-access-window-versus-interrupt-frame.md).
 
 This is a native flag-state control. The checksum touches only kernel
 memory: no user mapping, successful/denied user load, Linux user-copy helper,

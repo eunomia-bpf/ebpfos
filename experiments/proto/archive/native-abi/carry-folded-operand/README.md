@@ -81,7 +81,7 @@ other processors and compiled replacements remain unmeasured.
 build inputs/logs, module/disassembly, console, original guest archive,
 commands, configuration/compiler facts and audit summary.
 [Adjacent CSV](measurements.csv): 325 data rows, 99,853 bytes.
-[Lesson](../../../../../docs/lessons/carry-folding-loses-arithmetic-flags.md).
+[Lesson](../../../../../archive/lessons/carry-folding-loses-arithmetic-flags.md).
 Canonical IR, BTF and images were neither copied nor changed. No whole-image
 batch ran.
 

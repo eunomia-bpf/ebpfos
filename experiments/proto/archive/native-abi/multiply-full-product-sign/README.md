@@ -85,7 +85,7 @@ remain unmeasured.
 build inputs/logs, module/disassembly, console, original guest archive,
 commands, configuration/compiler facts and audit summary.
 [Adjacent CSV](measurements.csv): 324 data rows, 99,625 bytes.
-[Lesson](../../../../../docs/lessons/multiply-high-half-and-signed-overflow.md).
+[Lesson](../../../../../archive/lessons/multiply-high-half-and-signed-overflow.md).
 Canonical IR, BTF and images were neither copied nor changed. No whole-image
 batch ran.
 

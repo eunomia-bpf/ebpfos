@@ -46,4 +46,4 @@ Record the faulting instruction, address class and saved flags before assuming t
 
 ## Related lessons
 
-[Source fault semantics](fault-semantics.md), [exception-table types](exception-table-types.md), [signed-load dump modes](signed-probe-dump-modes.md), [guest failure attribution](interleaved-serial-records.md).
+[Source fault semantics](../../archive/lessons/fault-semantics.md), [exception-table types](../../archive/lessons/exception-table-types.md), [signed-load dump modes](../../archive/lessons/signed-probe-dump-modes.md), [guest failure attribution](../../archive/lessons/interleaved-serial-records.md).

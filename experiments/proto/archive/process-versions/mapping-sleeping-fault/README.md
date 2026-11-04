@@ -27,7 +27,7 @@ faults, per-VMA user faults or actual code retirement. Timings are controlled
 waits, not latency bounds or isolated syscall costs.
 
 [Analysis](analysis.md), [32-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/px1-mapping-sleeping-fault.md).
+[lesson](../../../../../archive/lessons/px1-mapping-sleeping-fault.md).
 Raw: [`results/px1-mapping-sleeping-fault-20261010a/`](../../../../../results/px1-mapping-sleeping-fault-20261010a),
 retained compressed and untracked. Existing image read in place; temporary
 builds removed. No whole-image batch ran.

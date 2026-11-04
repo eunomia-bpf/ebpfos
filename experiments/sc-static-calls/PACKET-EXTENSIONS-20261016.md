@@ -6,4 +6,4 @@
 
 Only stronger caller extension promises on narrow BPF inputs are reconciled. Complete source/transport types,private packet/SSA-pointer proofs,native ABIs,result contracts and verifier checks remain. WK:include this rule in the next serialized scheduler capture and re-measure. BusyBox source facts/P registrations and actual sched_class source/native alignment remain separate obligations.
 
-Raw `results/sc-packet-extensions-20261016/` retains compressed derived inputs,tested source,commands and failed preparations. The [existing packet lesson](../../docs/lessons/scalar-argument-packet-lifetimes.md) records corrected diagnostic/build setup and two stale historical comparator expectations. No new KVM run or canonical copy. Retire only after this analysis and CSV push.
+Raw `results/sc-packet-extensions-20261016/` retains compressed derived inputs,tested source,commands and failed preparations. The [existing packet lesson](../../archive/lessons/scalar-argument-packet-lifetimes.md) records corrected diagnostic/build setup and two stale historical comparator expectations. No new KVM run or canonical copy. Retire only after this analysis and CSV push.

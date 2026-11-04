@@ -92,7 +92,7 @@ old notice writer trimmed. Every full decoded fragment occurs verbatim in
 the unchanged raw console. The CSV records the original host check failure;
 the staging check is rerun against this representation. No native code or
 execution result changed and no guest rerun was needed. This extends the
-[existing CSV publication lesson](../../../../../docs/lessons/csv-writer-git-whitespace.md)
+[existing CSV publication lesson](../../../../../archive/lessons/csv-writer-git-whitespace.md)
 rather than adding another formatting rule.
 
 ## Setup and recorded state
@@ -210,9 +210,9 @@ Inference for component migration: preserve ownership reachable from the
 parent as well as state represented by the child being replaced. Traversing
 only current queued buffers or treating the capacity count as the number
 of live owned pages would omit the cache state measured here. This extends
-[the empty-cache ownership lesson](../../../../../docs/lessons/px1-empty-pipe-page-cache.md)
+[the empty-cache ownership lesson](../../../../../archive/lessons/px1-empty-pipe-page-cache.md)
 with actual child-array replacement and a capacity/cache mismatch, and is
-recorded in [the new lesson](../../../../../docs/lessons/px1-pipe-ring-resize-preserves-cache.md).
+recorded in [the new lesson](../../../../../archive/lessons/px1-pipe-ring-resize-preserves-cache.md).
 
 This is sequential native resizing, not a change of BTF type layout,
 BTF-generated migration, eBPF compilation, verifier admission or old-code

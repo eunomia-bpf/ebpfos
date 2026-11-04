@@ -109,7 +109,7 @@ and penalizes the opposite target in this run; long bodies do not give a
 consistent gain even with the expected target. Identical-code controls still
 move. No general dispatch policy, isolated branch/call price, Linux-function
 speedup or WK admission gain follows.
-[Lesson](../../../../../docs/lessons/px2-bpf-dispatch-hint-target-mismatch.md).
+[Lesson](../../../../../archive/lessons/px2-bpf-dispatch-hint-target-mismatch.md).
 
 **Data/raw:** **19 CSVs, 547,927 bytes collectively**. [samples.csv](samples.csv)
 (4,848) retains every raw/adjusted cycle/TSC sample and perf enabled/running

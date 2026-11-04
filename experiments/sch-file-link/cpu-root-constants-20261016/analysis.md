@@ -65,7 +65,7 @@ lacks write access. These are remaining contracts, not authority to waive
 checks. Core's earlier boundaries remain recorded in the preceding reports.
 
 Compilation columns reuse WK's807/827 census from
-`docs/history/wk-runs/wk-sched-compiler-refresh-20261016T110548Z/`; SCH freshly
+`archive/history/wk-runs/wk-sched-compiler-refresh-20261016T110548Z/`; SCH freshly
 prepares only these16 originals. The guest offer contains284 functions:
 276 prior bindings plus8 fresh candidates. The stable276-function
 `current-functions.json.gz` handoff reuses every preceding artifact path.

@@ -117,11 +117,11 @@ compiler diagnostics, objects and actual BTF dumps retain that distinction.
 This measures one local, reference-counted object protocol. It establishes
 neither current-state consistency from lifetime, actual layout migration,
 general acquisition races, sleeping/NMI entry, code retirement nor an entirely
-compiled, zero-cost runtime. The [state-read lesson](../../../../../docs/lessons/state-read-before-permit.md)
+compiled, zero-cost runtime. The [state-read lesson](../../../../../archive/lessons/state-read-before-permit.md)
 now includes the pointer control. New setup lessons record
-[type-name collision](../../../../../docs/lessons/local-kptr-name-collision.md),
-[tag placement](../../../../../docs/lessons/pointer-tag-placement.md) and
-[probe optimization](../../../../../docs/lessons/kprobe-optimizer-publication-wait.md).
+[type-name collision](../../../../../archive/lessons/local-kptr-name-collision.md),
+[tag placement](../../../../../archive/lessons/pointer-tag-placement.md) and
+[probe optimization](../../../../../archive/lessons/kprobe-optimizer-publication-wait.md).
 
 Compressed sources, commands, objects, LLVM IR/disassembly, loaded translated
 and JIT bytes, verifier logs and guest output remain in the named directories.

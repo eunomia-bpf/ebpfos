@@ -21,7 +21,7 @@ protocol waits, initial allocation and teardown. Post-refusal batches are
 reported separately and do not supply this stable-batch benefit. The earlier
 complete-lifetime protected-record result and native changed-policy oracle
 remain separate; the updated protocol changes run history and is not a causal
-compiler optimization comparison with earlier experiments.
+compiler optimization comparison with earlier archive.
 
 The new safety evidence is narrower and stronger than outcome-only survival:
 while faulty candidates are rejected, active memory bodies keep receiving

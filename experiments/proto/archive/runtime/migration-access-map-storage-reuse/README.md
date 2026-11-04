@@ -38,7 +38,7 @@ this finite fixture's chosen values; moving Linux loads is not a general fix.
 [reports](reports.csv), [summary](summary.csv), [attempts](attempts.csv),
 [differential results](differential.csv), [admission](admission.csv),
 [maps](maps.csv), [layouts](layouts.csv) and the
-[lesson](../../../../../docs/lessons/hash-map-value-reuse.md).
+[lesson](../../../../../archive/lessons/hash-map-value-reuse.md).
 Compressed raw remains under
 `results/proto-migration-access-map-storage-reuse-20261011-01/` and `...-02/`.
 

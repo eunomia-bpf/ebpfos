@@ -7,7 +7,7 @@ original signed index and binds the existing instruction to the typed CPU
 area. The original's actual KVM load still rejects an unbounded index at
 **17 processed instructions**. This recovers compilation, with **zero
 original admission gains**. Next containing WK measurement is pending.
-[Named WK loss](../../docs/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv),
+[Named WK loss](../../archive/history/wk-runs/wk-20261012T115821Z-completed-name-delta.csv),
 [key data](indexed-cpu-arithmetic-20261012.csv).
 
 The source sign-extends its `i32` index, forms

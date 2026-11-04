@@ -189,7 +189,7 @@ storage collector calls strict `oneLayout` and aborts on equivalent declarations
 of `pcpu_block_md` in linked fixture/generated units. Merging identical canonical
 versions as the function-interface collector already does repairs preparation;
 missing/conflicting definitions still refuse. No guest ran. The existing
-[BTF record lesson](../../docs/lessons/signature-btf-records.md) records the trap.
+[BTF record lesson](../../archive/lessons/signature-btf-records.md) records the trap.
 
 `results/rt-entry-set-runtime-20261013-02/` runs native only. The expired-zero
 control uses unsupported saved-return→empty, which returns `EINVAL` before
@@ -200,7 +200,7 @@ loads/closes and all 152 input completions still finish, but controller exit 12
 causes producer cleanup (143); no compiled guest runs. The repair uses legal
 saved-return→executing with a stale incarnation, preserves the slot and expires
 the scan under the writer. Runtime semantics and verifier budgets are unchanged.
-The [phase-specific oracle lesson](../../docs/lessons/protocol-oracle-phase-state.md)
+The [phase-specific oracle lesson](../../archive/lessons/protocol-oracle-phase-state.md)
 retains this distinction.
 
 The host-only contract fixture first fails because its global symbol `license`
@@ -208,7 +208,7 @@ collides with the `license` section. Its failed `compile1.log.gz` and work remai
 under the successful run's `storage-contract-tests/`; renaming the diagnostic
 symbol gives `storage-contract-tests-02/` with all three checks passed. No guest
 or runtime object changes. This is the existing
-[license-symbol trap](../../docs/lessons/px2-bpf-license-symbol.md).
+[license-symbol trap](../../archive/lessons/px2-bpf-license-symbol.md).
 
 The unchanged `--arrivals` regression runs under
 `results/rt-entry-set-runtime-regression-20261013-01/`. Both guests pass, and all

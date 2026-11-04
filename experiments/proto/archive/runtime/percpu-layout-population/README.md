@@ -28,7 +28,7 @@ The population must cover the retained slots that future execution can use.
 [Analysis](analysis.md), [summary](summary.csv), [cases](cases.csv),
 [stages](stages.csv), [CPU transitions](hotplug.csv), [bindings](bindings.csv),
 [layouts](layouts.csv), [admission](admission.csv), [attempts](attempts.csv)
-and [lesson](../../../../../docs/lessons/percpu-layout-population.md).
+and [lesson](../../../../../archive/lessons/percpu-layout-population.md).
 Compressed raw: `results/proto-percpu-layout-population-20261011-01/`.
 The first build and both real KVM boots succeed; raw remains untracked.
 

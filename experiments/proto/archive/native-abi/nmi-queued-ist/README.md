@@ -39,7 +39,7 @@ of the same IST storage, preserving the first invocation's live words.
 A C++ depth counter alone would miss the assembly tail after the body has
 finished; the pending/blocking observations and saved return frames matter.
 Waiting for the second delivery inside the blocked handler would prevent
-this return sequence. See the [lesson](../../../../../docs/lessons/nmi-queued-ist-reuse.md).
+this return sequence. See the [lesson](../../../../../archive/lessons/nmi-queued-ist-reuse.md).
 
 Scope: native C++/assembly, Clang 18.1.3, KVM API 12 on host Linux
 `6.8.0-124-generic` #124-Ubuntu. The fixture maps 2 MiB of supervisor RWX

@@ -38,7 +38,7 @@ of a Linux per-CPU object. The native and BPF compilers consume the same
 The observer holds a reference to the loaded program and reads only the
 needed allocation fields, using offsets from the boot image's existing debug
 types. This retains the previously measured
-[observer-layout repair](../../../../../docs/lessons/probe-module-image-member-offsets.md):
+[observer-layout repair](../../../../../archive/lessons/probe-module-image-member-offsets.md):
 `bpf_prog.aux` 80; auxiliary stack depth 28, function count 36, private stack
 pointer 88, function array 296. No image or BTF is copied. The two array-bearing
 functions use private allocations; their bases differ from each other, and

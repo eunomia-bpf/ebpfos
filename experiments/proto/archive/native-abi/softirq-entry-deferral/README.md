@@ -70,7 +70,7 @@ configuration and commands. Adjacent [measurements.csv](measurements.csv)
 contains all 128 cases, 544 context snapshots, result, watchdog notice and
 guest exit: **675 rows / 61,914 bytes**. Context stages are 0=start,
 1=inside snapshot, 2=after inner enable (mode 2 only), 3=timer and 4=tasklet.
-All raw is retained. [Lesson](../../../../../docs/lessons/bottom-half-disable-versus-softirq-entry.md).
+All raw is retained. [Lesson](../../../../../archive/lessons/bottom-half-disable-versus-softirq-entry.md).
 
 Reproduce: `python3 experiments/proto/archive/native-abi/softirq-entry-deferral/run.py --out
 results/px3-softirq-entry-deferral-<unique-run>`; `--extract-only` re-extracts

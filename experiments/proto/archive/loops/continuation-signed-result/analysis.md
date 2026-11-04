@@ -73,8 +73,8 @@ have 2,558 full-word mismatches, including
 negative returns after long suspension. They turn native -1, all 64 bits set,
 into 4,294,967,295. Their 2,600 nonnegative cases agree. These measured wrong
 results are separate from zero unexpected controller errors. The
-[full-width observation lesson](../../../../../docs/lessons/test-run-return-width.md)
-and [fixture-reference lesson](../../../../../docs/lessons/workload-oracle-boundaries.md)
+[full-width observation lesson](../../../../../archive/lessons/test-run-return-width.md)
+and [fixture-reference lesson](../../../../../archive/lessons/workload-oracle-boundaries.md)
 retain both findings.
 
 This covers all three values this callee returns, not arbitrary signed 32-bit

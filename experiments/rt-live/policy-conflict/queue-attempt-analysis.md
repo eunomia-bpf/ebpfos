@@ -12,7 +12,7 @@ on the identical retained image records `socketpair=-1,errno=38` (ENOSYS).
 
 The image is the same L1-enabled Linux7.1.8 #6 used by the accepted SQLite
 work. Its retained base configuration has CONFIG_NET unset. The known
-[transport configuration lesson](../../../docs/lessons/feature-probe-configuration-mismatch.md)
+[transport configuration lesson](../../../archive/lessons/feature-probe-configuration-mismatch.md)
 already records this limitation and previous pipe/pidfd/shared-file-table
 repairs. Repeating an established alternative would not demonstrate an actual
 SCM_RIGHTS queue. No substituted transport or older module-carrier result is

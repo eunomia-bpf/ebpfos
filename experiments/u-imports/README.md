@@ -4,7 +4,7 @@ Current contract: [implementation](../../docs/implementation.md),
 [architecture](../../docs/design.md), [status](STATUS.md).
 Native imports, generated native registrations, native caller argument helpers,
 tracing entries, takeover routes and their drivers have been removed. The old
-import experiment's [README](../../docs/history/toolchain-before-end-state/u-imports-native/README.md)
+import experiment's [README](../../archive/history/toolchain-before-end-state/u-imports-native/README.md)
 and recorded rounds are historical evidence, not reproduction recipes.
 The native-cut object/binding selectors and obsolete AST semantics launcher
 are removed too. They have no current build or load consumer; current closure

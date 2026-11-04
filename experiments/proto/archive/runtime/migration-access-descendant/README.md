@@ -32,7 +32,7 @@ Concurrent enrollment and general workqueue/code retirement remain open.
 [Analysis](analysis.md), [cases](cases.csv), [events](events.csv),
 [summary](summary.csv), [attempts](attempts.csv), [admission](admission.csv),
 [maps](maps.csv), [layouts](layouts.csv) and the
-[extended lesson](../../../../../docs/lessons/migration-claim-versus-ready.md).
+[extended lesson](../../../../../archive/lessons/migration-claim-versus-ready.md).
 Compressed raw evidence remains under
 `results/proto-migration-access-descendant-20261011-01/` and
 `results/proto-migration-access-descendant-20261011-02/`. CSVs retain both pairs.

@@ -25,7 +25,7 @@ prefix does not retire the queued files. This is a native ownership diagnostic;
 it executes no eBPF or component replacement.
 
 [Analysis](analysis.md), [36-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/scm-rights-lifetimes.md#px1-scm-rights-partial-peek).
+[lesson](../../../../../archive/lessons/scm-rights-lifetimes.md#px1-scm-rights-partial-peek).
 Raw: [`results/px1-scm-rights-partial-peek-20261010a/`](../../../../../results/px1-scm-rights-partial-peek-20261010a),
 retained compressed and untracked. Existing image read in place; temporary
 builds removed. No whole-image batch ran.

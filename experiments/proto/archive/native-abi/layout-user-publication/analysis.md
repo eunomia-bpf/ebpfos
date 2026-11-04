@@ -78,7 +78,7 @@ has 47 / 219 / one, with 33 processed instructions and two states; each of
 Every candidate executes. The first build and both boots pass;
 `attempts.csv` contains two completed guest rows and no failed attempt.
 
-The existing [layout lesson](../../../../../docs/lessons/shared-state-layout-versus-call-prototype.md)
+The existing [layout lesson](../../../../../archive/lessons/shared-state-layout-versus-call-prototype.md)
 now includes migrated-state partial publication. Design already requires
 joint publication of every function using a changed type. This finite control
 adds no product check, accessor enumeration or migration generator. Escaped

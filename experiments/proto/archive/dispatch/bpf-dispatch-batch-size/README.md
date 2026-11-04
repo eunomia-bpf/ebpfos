@@ -91,7 +91,7 @@ or scaling. Separate windows remain noisy even when baselines cancel.
 **What it teaches:** Lower absolute cost per record did not establish a
 consistent changed relative hint benefit. A bounded runtime length also
 reversed the hint's proof-work advantage. Equal code widths do not predict
-verifier work. [Lesson](../../../../../docs/lessons/px2-runtime-bound-reversed-dispatch-proof-work.md).
+verifier work. [Lesson](../../../../../archive/lessons/px2-runtime-bound-reversed-dispatch-proof-work.md).
 No invariant-cost proof, general hint policy, isolated branch/entry price,
 Linux speed or WK admission gain follows.
 

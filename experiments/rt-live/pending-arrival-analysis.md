@@ -105,7 +105,7 @@ test; source synchronization and checks remain. No body reduction or speedup
 is claimed. Per-function hits, source return/state differentials, failed
 individual differential count and median/tail costs remain unmeasured here;
 new timing samples0. Prior281 EV results remain92 observed originals and two
-filesystem distributions in [their separate run](../../docs/history/wk-runs/wk-runtime-progress-20261015/ev23-readback.md).
+filesystem distributions in [their separate run](../../archive/history/wk-runs/wk-runtime-progress-20261015/ev23-readback.md).
 
 No whole-image batch, compiler/kernel/verifier/JIT/budget/registration/KOperation
 change occurs. Actual image:`results/rt-rebind-20261016-01/execution-image/`,

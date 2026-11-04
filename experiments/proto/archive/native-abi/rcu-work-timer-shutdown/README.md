@@ -26,7 +26,7 @@ and suppressed rearming. This is a native registration control; code stays
 resident, with no eBPF admission, component replacement or general drain proof.
 
 **Evidence.** [Analysis](analysis.md), [31-record CSV](measurements.csv),
-[extended effect-ledger lesson](../../../../../docs/lessons/effect-ledger-retirement.md).
+[extended effect-ledger lesson](../../../../../archive/lessons/effect-ledger-retirement.md).
 Raw `results/px1-rcu-work-timer-shutdown-20261010a/` retains six gzip files,
 28,581 bytes, including the complete console and exact inserted notice.
 

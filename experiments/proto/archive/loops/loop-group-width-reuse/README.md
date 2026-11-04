@@ -77,7 +77,7 @@ text can still explore more states. Added loop calls and runtime cost need
 separate measurement. Aggregate checks do not prove every input, dynamic
 store, fault or concurrent observation. No WK gain, Linux-function speed,
 cross-entry sharing or product width policy follows.
-[Lesson](../../../../../docs/lessons/px2-group-width-reuse.md).
+[Lesson](../../../../../archive/lessons/px2-group-width-reuse.md).
 
 **Data/raw:** [results.csv](results.csv) (12 rows),
 [comparisons.csv](comparisons.csv) (12), [checks.csv](checks.csv) (96),

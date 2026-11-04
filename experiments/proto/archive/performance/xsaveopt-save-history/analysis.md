@@ -131,4 +131,4 @@ do not promise fresh payload bytes after the reused image is altered. This
 is distinct from initial-state omission in XSAVEC. No verifier extension,
 new JIT, product fix, interrupt-side FPU ownership, fault atomicity, supervisor
 state, larger layout or eBPF bootstrap was established.
-[Lesson](../../../../../docs/lessons/xsave-memory-effects.md#xsaveopt-destination-depends-on-restore-history).
+[Lesson](../../../../../archive/lessons/xsave-memory-effects.md#xsaveopt-destination-depends-on-restore-history).

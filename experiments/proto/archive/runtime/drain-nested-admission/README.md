@@ -30,7 +30,7 @@ The measured stalls are bounded observations; the unchanged gate's circular
 dependency follows from its code, not an indefinitely hung test.
 
 [Analysis](analysis.md), [50-record CSV](measurements.csv), and
-[lesson](../../../../../docs/lessons/px1-drain-nested-admission.md).
+[lesson](../../../../../archive/lessons/px1-drain-nested-admission.md).
 Raw: `results/px1-drain-nested-admission-20261010a/`, compressed, retained and
 untracked. The first build and KVM run succeeded. No whole-image batch ran.
 Reproduce from the repository root:

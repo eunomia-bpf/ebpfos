@@ -32,7 +32,7 @@ def report(raw,dest=None):
  for metric in ['original','compiled','own_body_admitted','closure_complete','kvm_archives','cached_load_records']:rows.append(dict(kind='whole_image_audit',metric=metric,value=audit[metric],raw=str(census.relative_to(ROOT))))
  for metric,change in delta.items():
   for key,value in change.items():rows.append(dict(kind='whole_image_delta',metric=metric+'_'+key,value=value,scope='versus wk-20261020T153528Z'))
- loss_file=ROOT/'docs/history/wk-runs/wk-20261020T191837Z-losses-01.csv'
+ loss_file=ROOT/'archive/history/wk-runs/wk-20261020T191837Z-losses-01.csv'
  with loss_file.open()as f:losses=list(csv.DictReader(f))
  clusters=collections.defaultdict(list)
  for row in losses:

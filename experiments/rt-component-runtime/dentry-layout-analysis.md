@@ -172,7 +172,7 @@ separate frozen suites recorded in `context.json.gz`; the newer runtime
 ledger-bound failure remains an independent compiler issue. The image is the
 same L1 BusyBox open-boundary kernel, SHA-256
 `2922b6f3174a5d65008254680fb89734b263aea6ae45e0da4f019677cf5c357a`.
-These experiments
+These archive
 leave complete live Linux routing, object and alias discovery, source effect
 registration, populated-union migration and physical code/storage retirement
 open.

@@ -87,7 +87,7 @@ Image-revision [Linux bitops](https://github.com/eunomia-bpf/ebpfos-linux/blob/b
 contains both unlocked and locked indexed forms; the native control studies
 the unlocked instruction. The [default fixup](https://github.com/eunomia-bpf/ebpfos-linux/blob/b809cfaaf37b/arch/x86/mm/extable.c)
 redirects the saved instruction pointer; this fixture's continuation defines
-its status/sentinel. [Lesson](../../../../../docs/lessons/bit-index-address-versus-base-operand.md).
+its status/sentinel. [Lesson](../../../../../archive/lessons/bit-index-address-versus-base-operand.md).
 
 This is an instruction-addressing diagnostic, not a legal-negative-index
 claim about Linux bitmap APIs. The page stays allocated throughout; no
@@ -113,7 +113,7 @@ config/compiler headers, commands and summary. The exact
 The original archive reports `EOFError:Compressed file ended before the
 end-of-stream marker was reached`; removing only that insertion produces a
 separate archive whose complete gzip checksum passes. No guest rerun or
-log loss occurred. [Existing transport lesson](../../../../../docs/lessons/interleaved-serial-records.md).
+log loss occurred. [Existing transport lesson](../../../../../archive/lessons/interleaved-serial-records.md).
 
 All 578 kernel setup/case/result records match the extracted fields.
 Adjacent [measurements.csv](measurements.csv) commits **583 rows / 112,986

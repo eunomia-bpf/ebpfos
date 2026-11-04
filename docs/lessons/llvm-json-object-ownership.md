@@ -7,7 +7,7 @@ in the returned identity object. The failed host run and corrected source/inline
 and folded-offset controls remain in `results/v-l5-users/host.log` and `host02.log`;
 the lane CSV records the separate KVM publication result.
 
-The [October26 scope compiler/CSVs](../../experiments/archive/compiler/p-verifier-scope-20261026/analysis.md)
+The [October26 scope compiler/CSVs](../../archive/experiments/compiler/p-verifier-scope-20261026/analysis.md)
 returned JSON containing native entry `getName()` references after its local
 native Module was destroyed. The full-source report contained invalid UTF-8.
 Copy the entry name with `.str()` before returning; the complete repeated
@@ -34,7 +34,7 @@ The repaired reader retains identical observations for two requests of
 readback are compressed under `results/p-native-symbols-20261012/`.
 This is a host API check, with no compiler lowering or KVM execution.
 
-The [October15 module-readiness census/CSVs](../history/wk-runs/wk-module-readiness-20261015/analysis.md) repeats the ownership/construction boundary: passing `{{key, value}}` to a function accepting `json::Object` fails because LLVM18 makes the initializer-list constructor explicit. Construct `json::Object{{key, value}}` at the call. The actual failing/passing syntax controls and full reader recipe are compressed under `results/wk-module-readiness-20261015/`; the repaired read-only census joins all20,965 canonical functions without changing IR or measured admission.
+The [October15 module-readiness census/CSVs](../../archive/history/wk-runs/wk-module-readiness-20261015/analysis.md) repeats the ownership/construction boundary: passing `{{key, value}}` to a function accepting `json::Object` fails because LLVM18 makes the initializer-list constructor explicit. Construct `json::Object{{key, value}}` at the call. The actual failing/passing syntax controls and full reader recipe are compressed under `results/wk-module-readiness-20261015/`; the repaired read-only census joins all20,965 canonical functions without changing IR or measured admission.
 
 ## Borrowed names after erasing globals, October 15
 

@@ -77,7 +77,7 @@ boots pass; `attempts.csv` has two completed guest rows and no failed attempt.
 Atomicity and ownership make these two object histories well defined; they
 do not make copying an earlier value preserve a later write to another
 object. A permit count excludes the reference-acquisition prelude. This is
-the existing [entry-drain gap](../../../../../docs/lessons/px1-entry-gate-existing-sleepers.md)
+the existing [entry-drain gap](../../../../../archive/lessons/px1-entry-gate-existing-sleepers.md)
 with a measured write consequence. The result adds no product gate, epoch
 check or migration rule. Native and stock TC RCU scopes remain, and no
 lifetime probes are installed. Physical reuse, escaped references after a

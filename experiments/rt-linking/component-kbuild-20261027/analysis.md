@@ -68,7 +68,7 @@ views) in `fs/ramfs`. Linux's `scripts/Makefile.build` uses `real-search`: selec
 are primitive, as are library objects. The corrected rule is generic and has
 no ramfs case. Across the whole image it adds one covered source function and
 loses none ([gain](composite-gain.csv)), clearing the accounting failure. The
-[lesson](../../../docs/lessons/kbuild-object-expansion.md) records the trap.
+[lesson](../../../archive/lessons/kbuild-object-expansion.md) records the trap.
 
 ## Controls and scope
 

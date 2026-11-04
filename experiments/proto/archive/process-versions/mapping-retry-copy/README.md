@@ -36,7 +36,7 @@ waits and shared-host scheduling dominate call times.
 
 [Analysis](analysis.md), [32-row CSV](measurements.csv),
 [failed-attempt CSV](failed-attempt.csv),
-[lesson](../../../../../docs/lessons/px1-mapping-retry-copy.md).
+[lesson](../../../../../archive/lessons/px1-mapping-retry-copy.md).
 Raw: [`results/px1-mapping-retry-copy-20261010a/`](../../../../../results/px1-mapping-retry-copy-20261010a)
 and [`results/px1-mapping-retry-copy-20261010b/`](../../../../../results/px1-mapping-retry-copy-20261010b),
 retained compressed and untracked. Existing image read in place; temporary

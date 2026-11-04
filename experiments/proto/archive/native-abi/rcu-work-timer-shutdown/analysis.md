@@ -156,7 +156,7 @@ single RCU producer before the final work drain. Either producer can be
 closed first here: mode 1 drains RCU before timer shutdown, mode 2 shuts
 down the timer before draining RCU. Both still need the work completion
 boundary. An external root producer or an actively firing timer adds
-obligations not measured here. The [effect-ledger lesson](../../../../../docs/lessons/effect-ledger-retirement.md)
+obligations not measured here. The [effect-ledger lesson](../../../../../archive/lessons/effect-ledger-retirement.md)
 retains the existing source-based producer/drain requirement; this adds
 native evidence without changing product rules, budgets or verifier semantics.
 

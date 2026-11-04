@@ -47,7 +47,7 @@ and remainder control flow are measured together.
 **What it teaches:** The remainder does not erase the measured proof-work
 benefit here, but the reduction shrinks while another nine slots are added.
 Fewer processed instructions do not imply fewer total states.
-[Lesson](../../../../../docs/lessons/px2-loop-octets.md).
+[Lesson](../../../../../archive/lessons/px2-loop-octets.md).
 This extends [four-step grouping](../loop-quartets/README.md); it establishes
 no generic lowering for effectful Linux loops, product change or WK gain.
 

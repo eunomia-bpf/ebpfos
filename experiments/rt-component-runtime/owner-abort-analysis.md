@@ -66,7 +66,7 @@ state histories and execution results survive; later logs do not reconstruct
 the missing ones. The filename now includes the loaded reference's
 non-repeating handle. The corrected pair retains a separate actual verifier
 log for each load. The existing
-[result-path collision lesson](../../docs/lessons/workload-fixture-id-result-collision.md)
+[result-path collision lesson](../../archive/lessons/workload-fixture-id-result-collision.md)
 records the recurrence. No new lesson or rule is introduced.
 
 Every workflow completes 153 inputs through 354 calls to the original Linux
@@ -126,7 +126,7 @@ This abort never makes a candidate runnable and never changes an owned layout
 or restores source fields. It establishes no recovery for partial instruction
 patches, an escaped published reference or an active migrator still writing
 recovered fields. The
-[active migration-owner lesson](../../docs/lessons/migration-undo-value-validity.md)
+[active migration-owner lesson](../../archive/lessons/migration-undo-value-validity.md)
 retains the counterexamples for that different boundary. The earlier allocator
 layout migration and inverse remain recorded; no fresh layout-change guest is
 claimed here.

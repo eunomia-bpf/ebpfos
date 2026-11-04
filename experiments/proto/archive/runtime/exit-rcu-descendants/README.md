@@ -24,7 +24,7 @@ for those producers and drain the resulting work. The bounded native chain
 does not implement component switching or establish general drain liveness.
 
 **Evidence.** [Analysis](analysis.md), [50-record CSV](measurements.csv),
-[extended effect-ledger lesson](../../../../../docs/lessons/effect-ledger-retirement.md).
+[extended effect-ledger lesson](../../../../../archive/lessons/effect-ledger-retirement.md).
 Raw `results/px1-exit-rcu-descendants-20261010a/` retains the failed host
 build; `results/px1-exit-rcu-descendants-20261010b/` retains the successful
 guest. Eleven gzip files total 39,581 bytes. The initial private function

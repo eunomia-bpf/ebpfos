@@ -27,7 +27,7 @@ This bounded native device does not implement full POSIX pipes, compiled eBPF,
 layout migration or actual live code replacement.
 
 [Analysis](analysis.md), [12-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/px1-sleeping-pipe-views.md).
+[lesson](../../../../../archive/lessons/px1-sleeping-pipe-views.md).
 Raw: [`results/px1-sleeping-pipe-views-20261010a/`](../../../../../results/px1-sleeping-pipe-views-20261010a),
 retained compressed and untracked. Existing image read in place; temporary
 builds removed. No whole-image batch ran.

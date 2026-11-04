@@ -98,7 +98,7 @@ while the source retained the `time64_t`/`__s64` chain. Physical fields matched
 at source import, but emitted BTF contained two published versions of the same
 record. The fixture now uses those actual source typedefs. The ordinary ELF
 linker check is unchanged. The recurrence is recorded in the existing
-[synthetic-entry lesson](../../docs/lessons/synthetic-entry-memory.md).
+[synthetic-entry lesson](../../archive/lessons/synthetic-entry-memory.md).
 
 All guests use four virtual CPUs and 1 GiB memory, with the in-place L1 image
 `.build/p-native-source-prototypes-20261013/image/arch/x86/boot/bzImage`, SHA256

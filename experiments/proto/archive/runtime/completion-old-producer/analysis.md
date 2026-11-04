@@ -172,5 +172,5 @@ alternative; it does not repair arbitrary old native frames or establish
 payload compatibility. Concurrent publication/signal races, stale result writes,
 old-reference revocation, rollback, BTF layout migration, compiled eBPF and
 stock verifier admission remain untested. The
-[lesson](../../../../../docs/lessons/px1-completion-old-producer.md) records the
+[lesson](../../../../../archive/lessons/px1-completion-old-producer.md) records the
 new boundary between snapshot preservation and future notification delivery.

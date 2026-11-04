@@ -17,7 +17,7 @@ measured; containing WK admission, closure and BusyBox credit remain pending.
 | `swiotlb_init_io_tlb_pool` |200|95|Scalar used as destination address |
 | `vgacon_adjust_height` / `vgacon_do_font_op` |0 loaded|—|Unresolved externs; open fails before verification |
 
-WK [repaired duplicate retained formals](../../docs/history/wk-runs/wk-20261013T140427Z-callback-metadata.md):
+WK [repaired duplicate retained formals](../../archive/history/wk-runs/wk-20261013T140427Z-callback-metadata.md):
 all seven original emitter failures then produce objects. Only `tnum_sbin`
 had prior own-body/closure admission. U's first seven-object KVM group shows
 that emitter recovery alone leaves its buffer nullable; arithmetic rejects

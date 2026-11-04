@@ -100,7 +100,7 @@ objects, actual verifier logs, consoles and complete observations:
 The failed expanded work is archived and all **124** file contents verified
 against the archive. Its expanded duplicate is removed only after this analysis
 and CSV extracts are pushed. Compressed evidence remains retained. The existing
-[synthetic-entry lesson](../../docs/lessons/synthetic-entry-memory.md) records
+[synthetic-entry lesson](../../archive/lessons/synthetic-entry-memory.md) records
 the incorrect observation and its correction.
 
 ## Admission, timing and extracted evidence

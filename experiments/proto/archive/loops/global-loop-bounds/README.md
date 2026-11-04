@@ -39,7 +39,7 @@ into independent loop verification. Identical loops pass in static caller
 context; source-bounded globals pass. Guard/mask controls differ for out-of-range
 callee inputs: inserting them into arbitrary Linux changes semantics. Zero
 kernel admissions, no scalar-range contract/product lowering/WK fix proposed.
-[Lesson](../../../../../docs/lessons/px2-global-loop-caller-bounds.md).
+[Lesson](../../../../../archive/lessons/px2-global-loop-caller-bounds.md).
 Next: proof-work growth for repeated static bounded calls versus one independently
 bounded global callee?
 
@@ -47,5 +47,5 @@ bounded global callee?
 exact sources, optimized IR, objects/symbols/disassembly, loader builds, both
 KVM serial/archive sets, original/statistics verifier logs, every native comparison,
 summaries. Canonical image/library read in place; no IR/BTF/image copy or batch.
-[Full report/reproduction](../../../../../docs/history/2026-10-10-proto-global-loop-bounds-rounds.md).
+[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-global-loop-bounds-rounds.md).
 [Preservation audit](../../../../../results/docs-cleanup-global-loop-bounds-20261010.tar.gz).

@@ -26,7 +26,7 @@ not just the original mmap call or descriptor. This native diagnostic runs
 no eBPF or replacement and does not prove frame quiescence.
 
 [Analysis](analysis.md), [48-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/px1-mapping-split-owners.md).
+[lesson](../../../../../archive/lessons/px1-mapping-split-owners.md).
 Raw: [`results/px1-mapping-split-owners-20261010a/`](../../../../../results/px1-mapping-split-owners-20261010a),
 retained compressed and untracked. Existing image read in place; temporary
 builds removed. No whole-image batch ran.

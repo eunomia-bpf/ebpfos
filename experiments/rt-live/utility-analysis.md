@@ -19,7 +19,7 @@ verifier rule or budget increase. The borrowed image still has its historical
 2,048-subprogram cap; this is not upstream256-budget image evidence.
 
 The scheduler source input is WK's completed
-[062409Z scoped admission report](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T062409Z/analysis.md):
+[062409Z scoped admission report](../../archive/history/wk-runs/wk-sched-compiler-refresh-20261016T062409Z/analysis.md):
 compiler `fab7fa73a`,271 own-body admissions. Selection takes every retained
 own-admitted input not already in SCH's192-entry handoff and outside the
 core/fair/rt/deadline files SCH is actively extending:41 candidates across16

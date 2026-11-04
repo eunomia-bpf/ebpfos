@@ -1,4 +1,4 @@
-# Check the observed and ordinary memory experiments separately
+# Check the observed and ordinary memory archive separately
 
 All eight KVM guests complete with zero controller errors and320 successful
 fixed workloads, including64 memory samples with data/fork/COW checks. Four

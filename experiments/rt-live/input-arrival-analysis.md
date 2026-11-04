@@ -6,7 +6,7 @@ across11 other source modules;72 canonical BusyBox members/1,012.**
 [modules](input-arrival-data/modules.csv), [intake](input-arrival-data/intake.csv).
 
 Select the sole newly own-admitted BusyBox function, i8042_command, from WK's
-committed [180014 comparison](../../docs/history/wk-runs/wk-busybox-open-scope-20261016T180014Z-result/analysis.md).
+committed [180014 comparison](../../archive/history/wk-runs/wk-busybox-open-scope-20261016T180014Z-result/analysis.md).
 Use its exact retained typed source and matching2c41a879a1ea producer ELF, then
 checked image/storage/authority/native-boundary linking and the same frozen
 common C++ tools/provider pool. Source two-word C ABI and live native trace
@@ -60,7 +60,7 @@ Per-function hits, source return/state differentials, failed individual
 differential count and median/tail costs remain unmeasured in this run. All
 cost cells stay blank; timing samples0. The prior EV281 readback independently
 observed92 originals and two filesystem cost distributions; those observations
-stay with [that prior cohort](../../docs/history/wk-runs/wk-runtime-progress-20261015/ev23-readback.md).
+stay with [that prior cohort](../../archive/history/wk-runs/wk-runtime-progress-20261015/ev23-readback.md).
 No cost/hit is imputed to this arrival. No timing study, compiler/kernel/
 verifier/JIT/budget/registration/KOperation rule change occurs.
 

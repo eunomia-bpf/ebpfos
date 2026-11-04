@@ -12,7 +12,7 @@ regression is restored. The largest eligible V ABI cluster has 79 members;
 Only the two tabled Linux bodies were compiled/loaded here. WK remains the
 only whole-image run. Pointer-provenance and kernel-object write work stay held.
 
-The [completed WK delta/CSV](../../docs/history/wk-runs/wk-20261010T132432Z-delta.md)
+The [completed WK delta/CSV](../../archive/history/wk-runs/wk-20261010T132432Z-delta.md)
 reports 2,904 admissions (+38, zero losses). The adjacent CSV joins the 25
 original candidates by name to its actual per-function verdicts: all compile,
 independently admit and are closure-complete. This is the containing-run

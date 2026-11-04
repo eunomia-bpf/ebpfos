@@ -11,20 +11,20 @@
   "original_inventory_source": ".build/wk-whole-kernel/20261026T031352Z/original/functions-0.tsv",
   "compiler_variants": {
     "A": {
-      "pairs": "experiments/archive/compiler/p-verifier-scope-20261026/current-source/A-registers/compiler-pairs.csv",
+      "pairs": "archive/experiments/compiler/p-verifier-scope-20261026/current-source/A-registers/compiler-pairs.csv",
       "outcomes": "results/p-verifier-scope-20261026/A-register-paired-compile/A"
     },
     "B": {
-      "pairs": "experiments/archive/compiler/p-verifier-scope-20261026/current-source/B-registers/compiler-pairs.csv",
+      "pairs": "archive/experiments/compiler/p-verifier-scope-20261026/current-source/B-registers/compiler-pairs.csv",
       "outcomes": "results/p-verifier-scope-20261026/B-register-paired-compile/B"
     },
     "C": {
-      "pairs": "experiments/archive/compiler/p-verifier-scope-20261026/current-source/prototype-repair/compiler-pairs.csv",
+      "pairs": "archive/experiments/compiler/p-verifier-scope-20261026/current-source/prototype-repair/compiler-pairs.csv",
       "outcomes": "results/p-verifier-scope-20261026/C-v3-paired-compile/C"
     },
     "D": {
       "unchanged": true,
-      "evidence": "experiments/archive/compiler/p-verifier-scope-20261026/current-source/D-record/gain.csv"
+      "evidence": "archive/experiments/compiler/p-verifier-scope-20261026/current-source/D-record/gain.csv"
     }
   },
   "baseline_compilation": "results/wk-20261026T031352Z/compilation-only.jsonl.gz"

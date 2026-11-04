@@ -1,0 +1,51 @@
+{
+  "source": "results/wk-20261026T031352Z",
+  "raw": "results/p-verifier-scope-20261026/D-completed-gain-20261027",
+  "option": "D",
+  "recorded_at": 1793077395.0380993,
+  "method": "completed baseline outcomes reused because D-record never changes verifier inputs",
+  "source_function_CSVs": [
+    "archive/experiments/compiler/p-verifier-scope-20261026/current-source/completed-baseline/functions-00.csv",
+    "archive/experiments/compiler/p-verifier-scope-20261026/current-source/completed-baseline/functions-01.csv",
+    "archive/experiments/compiler/p-verifier-scope-20261026/current-source/completed-baseline/functions-02.csv",
+    "archive/experiments/compiler/p-verifier-scope-20261026/current-source/completed-baseline/functions-03.csv",
+    "archive/experiments/compiler/p-verifier-scope-20261026/current-source/completed-baseline/functions-04.csv",
+    "archive/experiments/compiler/p-verifier-scope-20261026/current-source/completed-baseline/functions-05.csv"
+  ],
+  "input_equality_CSVs": [
+    "archive/experiments/compiler/p-verifier-scope-20261026/current-source/D-record/input-equality-00.csv",
+    "archive/experiments/compiler/p-verifier-scope-20261026/current-source/D-record/input-equality-01.csv",
+    "archive/experiments/compiler/p-verifier-scope-20261026/current-source/D-record/input-equality-02.csv",
+    "archive/experiments/compiler/p-verifier-scope-20261026/current-source/D-record/input-equality-03.csv",
+    "archive/experiments/compiler/p-verifier-scope-20261026/current-source/D-record/input-equality-04.csv",
+    "archive/experiments/compiler/p-verifier-scope-20261026/current-source/D-record/input-equality-05.csv"
+  ],
+  "function_CSVs": [
+    "functions-00.csv",
+    "functions-01.csv",
+    "functions-02.csv",
+    "functions-03.csv",
+    "functions-04.csv",
+    "functions-05.csv",
+    "functions-06.csv",
+    "functions-07.csv",
+    "functions-08.csv"
+  ],
+  "functions": 21594,
+  "compiled_objects_rechecked": 17026,
+  "D_context_functions": 1867,
+  "changed_verifier_inputs": 0,
+  "own_body_before": 3376,
+  "own_body_after": 3376,
+  "own_gains": 0,
+  "own_losses": 0,
+  "new_compiler_calls": 0,
+  "new_KVM_runs": 0,
+  "new_binding_replay": false,
+  "D_whole_image_relative_gain_measured": true,
+  "all_options_ranked": false,
+  "default_enabled": false,
+  "final_tiers_recorded": false,
+  "inherited_BPF_MAX_SUBPROGS": 2048,
+  "stock_256_replay_completed": false
+}

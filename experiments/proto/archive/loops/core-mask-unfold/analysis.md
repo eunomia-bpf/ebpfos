@@ -107,7 +107,7 @@ to `repeat` alone is withdrawn: its actual individual errno was not recorded.
 After removing `repeat`, the same canonical image reports actual test-run
 `rc=-524, errno=524`, again for all 4,096 requested cases per variant. The
 canonical NET-disabled configuration lacks a usable syscall test-run method.
-This is the already documented [test-run limitation](../../../../../docs/lessons/test-run-not-execution.md),
+This is the already documented [test-run limitation](../../../../../archive/lessons/test-run-not-execution.md),
 not a verifier rejection. Both attempts, frozen harness versions and output
 archives remain. The initial LLVM helper build also failed because LLVM 18's
 `LoopInfo` lacks `size()`; its compressed log precedes the corrected build.

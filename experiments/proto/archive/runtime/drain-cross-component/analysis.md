@@ -16,7 +16,7 @@ Two gates use native Linux wait queues, a shared spinlock and separate active
 counts. Each has generation tag 1, a closed flag and a publication flag. Entries
 use `prepare_to_wait`, `schedule` and `finish_wait`; admission and exit update
 the count under the spinlock. A native manager thread for each gate closes it
-and waits on a common drain wait queue. These are generation-tag experiments;
+and waits on a common drain wait queue. These are generation-tag archive;
 no different compiled function bodies or layouts are loaded, and no code or
 data is retired.
 
@@ -175,4 +175,4 @@ experiment adds the boundary between components: permission scope determines
 whether those dependencies can execute, while the drain set determines whether
 publication can occur before they are finished. The native paired control
 accounts for this known dependency without implementing a general switching
-protocol. See the [lesson](../../../../../docs/lessons/px1-drain-cross-component.md).
+protocol. See the [lesson](../../../../../archive/lessons/px1-drain-cross-component.md).

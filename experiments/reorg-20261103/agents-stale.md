@@ -15,8 +15,8 @@ current file on 2026-11-03; this record does not ask for either change again.
 ## Path and tool checks
 
 Every backticked repository document path in AGENTS.md still resolves:
-`docs/user-instruction.md`, `docs/implementation.md`, `docs/history/`,
-`docs/lessons.md`, `docs/design.md`, `docs/design/README.md`,
+`docs/user-instruction.md`, `docs/implementation.md`, `archive/history/`,
+`archive/lessons.md`, `docs/design.md`, `docs/design/README.md`,
 `docs/design/changes.md`, `docs/design/verifier-scope.md`,
 `docs/design/shared-data.md`, `docs/design/compilation.md`,
 `docs/measurement.md`, `docs/paper/`, `docs/reports/` and `formal/design.md`.
@@ -26,7 +26,7 @@ exists and was used for this lane's publication. No removed executable or
 broken moved-path reference was found in this file. The WK STATUS pointer was
 in the old README, not AGENTS.md, and has been replaced there.
 
-`docs/lessons.md` is now an index with a "Must read" section, so its instruction
+`archive/lessons.md` is now an index with a "Must read" section, so its instruction
 still works. The old implementation detail moved to
 `docs/history/implementation-2026-11-03.md`; the current schedule remains at
 `docs/implementation.md`, so AGENTS.md needs no replacement path.

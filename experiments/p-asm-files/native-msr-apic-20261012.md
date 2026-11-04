@@ -24,4 +24,4 @@ whole-image gain is claimed. WK alone runs the full batch.
 
 The earlier safe-MSR handoff missed the fatal unsupported-frame check.
 Its reproduced abort and repaired canonical inputs remain in raw; the
-[ABI lesson](../../docs/lessons/bpf-call-abi.md) records the correction.
+[ABI lesson](../../archive/lessons/bpf-call-abi.md) records the correction.

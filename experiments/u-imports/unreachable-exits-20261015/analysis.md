@@ -32,7 +32,7 @@ are byte-identical to the candidates checked in KVM. The final fixture object
 also equals the executed object. The driver hook builds, verifies and emits
 a source-no-return scalar control; that control is host-only and unexecuted.
 
-The earlier [valid-terminal counterexample](../../../docs/lessons/noreturn-call-terminal-repair.md)
+The earlier [valid-terminal counterexample](../../../archive/lessons/noreturn-call-terminal-repair.md)
 required narrowing the initial candidate before publication. The final rule
 preserves registered `KF_NORETURN` calls, unresolved registrations, traps,
 no-return indirect calls and KOperations, including compiled callers of
@@ -72,7 +72,7 @@ still open. `free_uid` and `has_pid_permissions` moved to earlier V trusted
 native-argument rejections; neither gained admission. The two new walk-body
 losses, `legitimize_links` and `terminate_walk`, remain open with V/U: callback
 memory cannot satisfy the generated step's trusted-pointer contract. Their
-[saved-object triage](../../../docs/history/wk-runs/wk-walk-admission-regressions-20261015.md)
+[saved-object triage](../../../archive/history/wk-runs/wk-walk-admission-regressions-20261015.md)
 keeps that stronger obligation and requires source-typed producers and pointer
 transport. This rule supplies neither. Current `003254Z` WK acceptance is
 pending on another image; the scoped +1 is not transferred to its headline.

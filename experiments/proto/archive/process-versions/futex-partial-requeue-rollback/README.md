@@ -45,7 +45,7 @@ outliers retained, `kvm-clock` selected. Test costs, not switch/wake latency bou
 
 **Finding/open:** reversing queue direction/count does not restore waiter
 identity/position; equal words/counts miss failed restoration.
-[Lesson](../../../../../docs/lessons/futex-address-and-wait-state.md#px1-futex-requeue-not-inverse).
+[Lesson](../../../../../archive/lessons/futex-address-and-wait-state.md#px1-futex-requeue-not-inverse).
 Next: does owner exit after relocating a held robust futex deliver owner-death
 state/wake to the replacement or recorded old word?
 
@@ -59,5 +59,5 @@ One input-device notice split record 7; `analysis.json` records exact removal
 only from parsing view and checks all records. Raw/runner's partial summary
 unchanged; results untracked, image read in place, temporary executable/initramfs
 removed; no batch.
-[Full report/reproduction](../../../../../docs/history/2026-10-10-proto-futex-partial-requeue-rollback-rounds.md).
+[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-futex-partial-requeue-rollback-rounds.md).
 [Preservation audit](../../../../../results/docs-cleanup-futex-partial-requeue-rollback-20261010.tar.gz).

@@ -39,7 +39,7 @@ paired updates into `x * 2770643475625 + 1687669940693298`, loading two
 costs. Moving this branch increased static work for one caller arrangement
 and decreased it for the other; aggregate logs do not identify the exact
 pruning cause. No general rule for reordering effectful Linux loops or WK
-admission gain; [lesson](../../../../../docs/lessons/px2-paired-odd-placement.md).
+admission gain; [lesson](../../../../../archive/lessons/px2-paired-odd-placement.md).
 
 **Data/raw:** [results.csv](results.csv): eight verdicts, counts, states,
 JIT sizes, coverage and IR constants, 1,808 bytes. `head` means before,
@@ -49,5 +49,5 @@ JIT sizes, coverage and IR constants, 1,808 bytes. `head` means before,
 serial/archive, full verifier logs, translated BPF, comparisons and audit.
 Compressed evidence retained; canonical image/library read in place. No whole-image run.
 
-[Full report/reproduction](../../../../../docs/history/2026-10-10-proto-paired-odd-placement-rounds.md).
+[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-paired-odd-placement-rounds.md).
 [Cleanup audit](../../../../../results/docs-cleanup-paired-odd-placement-20261010.tar.gz); [CSV](cleanup-paired-odd-placement.csv).

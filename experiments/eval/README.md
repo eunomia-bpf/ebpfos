@@ -1127,7 +1127,7 @@ Borrowed RT images, SDK and artifacts remain untouched.
 
 ## Previous single-user policy revision
 
-[Five paper questions](../../docs/paper/STATUS.md) have focused experiments.
+[Five paper questions](../../docs/paper/STATUS.md) have focused archive.
 The latest follow-up compiles and switches a **new agent revision of the
 ordinary memory policy**. Seven KVM guests complete368 fixed jobs,800 static
 resource cases and224 threaded cases. All28 active/restored entry-byte
@@ -1330,7 +1330,7 @@ The follow-up runs fourteen focused KVM guests plus one preliminary compiled
 probe, with zero controller errors. Raw: `results/ev-eval-20261016-02/`.
 It keeps the same image and unchanged verifier/JIT rules, with the inherited
 2,048-subprogram-cap limitation. All five research questions have executed
-experiments; policy evolution and complete-subsystem execution remain open.
+archive; policy evolution and complete-subsystem execution remain open.
 
 | Question | Follow-up result | Analysis and CSVs |
 |---|---|---|
@@ -1400,7 +1400,7 @@ The ten older/newer pairs come from RT's already executed private-argument
 compiler optimization, without source-policy changes. Current 184-entry
 artifacts come from RT's provider-closure result. Host/guest manifests record
 the actual selections. Reusing earlier artifacts does not rerun their compiler
-experiments or add a new WK admission count. The original artifact compiler and
+archive or add a new WK admission count. The original artifact compiler and
 execution restrictions remain in [RT's analysis](../rt-live/provider-analysis.md).
 
 Reproduce while those retained RT inputs are available:

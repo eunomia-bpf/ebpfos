@@ -42,6 +42,6 @@ The selected WK cache, frozen proof driver and canonical image named in
 controls; libbpf C API loaders are reused from the existing memcmp prototype.
 Python only orchestrates and extracts reports. All source is confined to this
 prototype; no product rule or verifier change is made. The existing
-[step-context](../../../docs/lessons/bounded-step-context-and-cost.md),
-[captured-value](../../../docs/lessons/checkpoint-scalar-snapshots.md) and
-[debug-scope](../../../docs/lessons/cloned-retained-debug-scopes.md) lessons are updated.
+[step-context](../../../archive/lessons/bounded-step-context-and-cost.md),
+[captured-value](../../../archive/lessons/checkpoint-scalar-snapshots.md) and
+[debug-scope](../../../archive/lessons/cloned-retained-debug-scopes.md) lessons are updated.

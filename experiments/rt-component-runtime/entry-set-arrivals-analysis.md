@@ -191,7 +191,7 @@ bytes to match across run directories. Its instruction sections match exactly;
 only `.debug_str`, `.BTF` and `.debug_line_str` differ by the generated C path.
 The report now retains that exact distinction and the compressed
 `report-diagnostic.json.gz`; no source, object or execution is rerun. This extends the existing
-[phase-specific oracle lesson](../../docs/lessons/protocol-oracle-phase-state.md).
+[phase-specific oracle lesson](../../archive/lessons/protocol-oracle-phase-state.md).
 
 The preceding `--layout` differential is rerun under
 `results/rt-entry-set-arrivals-regression-20261013-01/`; the extractor requires

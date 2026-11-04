@@ -48,7 +48,7 @@ architectures. Scheduling/synchronization remain native prototype code.
 [passed native trials with shutdown-printk archive corruption](../../../../../results/px3-message-publication-20261010-02).
 Final runner saves kernel logs/silences printk after measurements before export.
 Raw compressed; no canonical IR/BTF/image copies.
-[Full record and kernel options](../../../../../docs/history/2026-10-10-proto-message-publication-rounds.md).
-[Compiler-selection lesson](../../../../../docs/lessons/llvm18-acquire-release-selection.md);
-[x86-control lesson](../../../../../docs/lessons/x86-message-publication-controls.md).
+[Full record and kernel options](../../../../../archive/history/2026-10-10-proto-message-publication-rounds.md).
+[Compiler-selection lesson](../../../../../archive/lessons/llvm18-acquire-release-selection.md);
+[x86-control lesson](../../../../../archive/lessons/x86-message-publication-controls.md).
 [Preservation audit](../../../../../results/docs-cleanup-message-publication-20261010.tar.gz).

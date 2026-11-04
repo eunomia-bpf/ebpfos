@@ -54,7 +54,7 @@ can execute at most once. This result measures admission of code without a loop 
 the thirty-two-step cases, alongside the retained sixteen-step loops; it
 cannot establish improved verifier loop analysis. Inspect the optimized
 function and actual BPF before interpreting a loop experiment.
-[Lesson](../../../../../docs/lessons/px2-loop-thirtytwo.md).
+[Lesson](../../../../../archive/lessons/px2-loop-thirtytwo.md).
 This extends [sixteen-step grouping](../loop-sixteen/README.md); grouping,
 arithmetic folding and control-flow simplification are measured together.
 No generic lowering for effectful Linux loops or WK gain is established.

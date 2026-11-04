@@ -75,7 +75,7 @@ original harness or change stock limits. Its complete failure is retained.
 **What it teaches:** Shared groups recover much of the per-step overhead
 when inputs execute groups, spending text. Remainders retain their call
 costs. Matching sums, code size, verifier work and timing are separate facts.
-[Lesson](../../../../../docs/lessons/px2-loop-volatile-cycles.md). No Linux function,
+[Lesson](../../../../../archive/lessons/px2-loop-volatile-cycles.md). No Linux function,
 WK gain, near-native kernel claim or general transformation follows.
 
 **Data/raw:** [results.csv](results.csv) (24 rows), [paired.csv](paired.csv)

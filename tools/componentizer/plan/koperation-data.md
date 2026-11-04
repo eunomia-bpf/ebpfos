@@ -373,7 +373,7 @@ and `pointer_tag_koperation.py` is complete: the lifter emits all eleven L1
 headers, opcode/intrinsic reports, pointer/tag recipes and both image-binding
 manifests. The source/binding APIs above are the P/Q interface. No caller of
 those deleted tools remains in the audited C++, Python or shell paths under
-`tools/`, `runtime/` and `experiments/`.
+`tools/`, `runtime/` and `archive/`.
 
 The saved `20261005-de109b8a1` input manifest has 598 intrinsic sites directly
 in 159 of its 1,015 executed roots: 305 reads and 293 writes of RSP. These

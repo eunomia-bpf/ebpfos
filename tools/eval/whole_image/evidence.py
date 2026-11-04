@@ -21,7 +21,7 @@ def analysis_limitation_text(text):
         if url.scheme or url.netloc or not url.path or url.path.startswith('/'):
             return match.group(0)
         target = posixpath.normpath(posixpath.join('experiments/wk-whole-kernel', url.path))
-        path = posixpath.relpath(target, 'docs/history/wk-runs')
+        path = posixpath.relpath(target, 'archive/history/wk-runs')
         destination = urlunsplit(('', '', path, url.query, url.fragment))
         return match['prefix']+destination+')'
     return re.sub(r'(?P<prefix>\[[^\]\n]*\]\()(?P<target>[^)\s]+)\)', relocate, text)
@@ -444,7 +444,7 @@ def publish(results, sources, extra_paths=()):
         text, table = render(name, data)
         if len(table.encode()) > 1_000_000:
             raise RuntimeError('WK evidence CSV exceeds 1 MB; retain raw until extract is reduced')
-        directory=ROOT/'docs/history/wk-runs';directory.mkdir(parents=True,exist_ok=True)
+        directory=ROOT/'archive/history/wk-runs';directory.mkdir(parents=True,exist_ok=True)
         for suffix,body in [('md',text),('csv',table)]:
             path=directory/(name+'.'+suffix);path.write_text(body)
             paths.append(str(path.relative_to(ROOT)))

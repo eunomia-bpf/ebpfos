@@ -5,7 +5,7 @@ This is a retained report snapshot. Current whole-image admission is tracked by 
 ## Recorded result
 
 Two original-source closures compile, but **0 admitted / 0 running**.
-These are the retained-body experiments below. A later
+These are the retained-body archive below. A later
 [ordinary-inlining pilot](TYPE-CLOSURE-TREE-INLINING.md) runs the first-node
 algorithm inside its owning fixture; its root is excluded by the unchanged
 coverage checker, and the successor's parent decode still rejects.
@@ -39,6 +39,6 @@ in a separate four-vCPU KVM guest.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: [results/v-tree-contracts-2d3e88d-20261007.tar.gz (record)](../../docs/history/data/v-tree-contracts-2d3e88d-20261007.tar.gz.md), [results/v-tree-encoding-fullwords-20261007.tar.gz (record)](../../docs/history/data/v-tree-encoding-fullwords-20261007.tar.gz.md).
+Recorded raw evidence: [results/v-tree-contracts-2d3e88d-20261007.tar.gz (record)](../../archive/history/data/v-tree-contracts-2d3e88d-20261007.tar.gz.md), [results/v-tree-encoding-fullwords-20261007.tar.gz (record)](../../archive/history/data/v-tree-encoding-fullwords-20261007.tar.gz.md).
 
-[Full technical record and rounds](../../docs/history/2026-10-10-v-verifier-rounds.md#type-closure-trees).
+[Full technical record and rounds](../../archive/history/2026-10-10-v-verifier-rounds.md#type-closure-trees).

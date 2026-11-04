@@ -53,7 +53,7 @@ the declaration and three uses as expressions. The original source,
 complete build log, runner traceback and failure metadata remain
 compressed. The repair only renames that helper and its three calls to
 `drain_barrier`; no Linux macro is undefined or changed. This repeats the
-[existing header-macro lesson](../../../../../docs/lessons/linux-current-macro-is-not-a-local-variable.md).
+[existing header-macro lesson](../../../../../archive/lessons/linux-current-macro-is-not-a-local-variable.md).
 
 The unchanged [focused runner](../rcu-function-switch/run.py) uses native
 Kbuild and static C++17, then QEMU
@@ -151,7 +151,7 @@ effects. This control deliberately allows a finite chain, and so observes
 additional drain work rather than implementing producer shutdown. An
 unbounded rearm cycle would require a different shutdown protocol; the
 bounded cases are not a liveness proof. Nor does task death erase a queued
-code pointer. This extends the [effect-ledger lesson](../../../../../docs/lessons/effect-ledger-retirement.md)
+code pointer. This extends the [effect-ledger lesson](../../../../../archive/lessons/effect-ledger-retirement.md)
 without changing product rules, verifier semantics or budgets.
 
 ## Evidence and exact serial recovery

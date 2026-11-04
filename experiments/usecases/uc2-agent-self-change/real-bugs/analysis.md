@@ -23,7 +23,7 @@ All work runs in the existing `yunwei356/ebpfos-dev` Workspace and shared main c
 5. A known normally verified UC2 getuid object is loaded before and after the matrix. Both controls pass. No buggy version is attached, selected, called, or executed by a BPF test-run.
 6. For normally admitted pre-fix code, the shared source-effects reader/comparator checks the pre-fix proposal against its post-fix baseline. The reverse direction is measured separately on the same captured source reports to distinguish effects incompatibility from bug/fix discrimination.
 
-The ordinary path, peer isolation and timing experiments remain in the parent UC2 analysis. This continuation measures static admission, not an exploit or a second runtime peer experiment. `tools.eval measure`, whole-image builds, design files, alternate checkouts and runtime policy changes are untouched.
+The ordinary path, peer isolation and timing archive remain in the parent UC2 analysis. This continuation measures static admission, not an exploit or a second runtime peer experiment. `tools.eval measure`, whole-image builds, design files, alternate checkouts and runtime policy changes are untouched.
 
 The __sched_fork paired preflight compiled both versions and reached actual normal-verifier refusal on both. The full run then attempted every preserved pair. Raw results are `results/uc2/real-bugs/full-01/`, with actual source/compiler/package inputs under `/workspaces/uc2-inputs/real-bugs/full-01/`; sources remain under `real-fixes/`. Total UC2 inputs occupy about **0.915 GiB**, within the authorized 20 GB. The exact restore and run commands are in config.json.
 

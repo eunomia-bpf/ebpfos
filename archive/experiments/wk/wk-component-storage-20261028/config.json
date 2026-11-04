@@ -1,0 +1,10 @@
+{
+  "instruction": "docs/user-instruction.md: Coordinator 2026-10-28 03:25 disk emergency",
+  "published_original_analysis_commit": "7be88db59c9e00334fa912c1acda99c5469a234a",
+  "target": "results/wk-component-operations-network-image-20261028",
+  "existing_analysis": "archive/experiments/wk/wk-component-operations-network-20261028/analysis.md",
+  "in_flight_census_untouched": true,
+  "reusable_inputs_preserved": true,
+  "new_output_size_limit_bytes": 1000000000,
+  "hourly_clearance_not_assumed_from_this_df_sample": true
+}

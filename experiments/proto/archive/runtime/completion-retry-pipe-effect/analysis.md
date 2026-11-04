@@ -164,7 +164,7 @@ and numeric character. It records each insertion with its actual case index
 and full message text in `console-reassembly` CSV records. It supplies no
 missing value or timing. The original compressed console is unchanged, and
 module/client results are checked separately against raw before reassembly.
-This is the already documented [serial-interleaving trap](../../../../../docs/lessons/interleaved-serial-records.md),
+This is the already documented [serial-interleaving trap](../../../../../archive/lessons/interleaved-serial-records.md),
 not printk truncation; these long rows are emitted by the userspace client.
 There was no second KVM run.
 
@@ -195,7 +195,7 @@ published before raw deletion; raw is retained.
 The [preceding result-owner control](../completion-result-owner/README.md)
 stopped at stale selected fields after successful wake. This run performs the
 configured retry and observes repeated native pipe output despite repaired
-final fields. The older [entry-replay lesson](../../../../../docs/lessons/px1-entry-restart-partial-effects.md)
+final fields. The older [entry-replay lesson](../../../../../archive/lessons/px1-entry-restart-partial-effects.md)
 covered a partially completed sleeping write. Here the original operation's
 whole output had already completed, and stale replacement status prompted a
 separate full execution. This is not a Linux pipe/completion defect.
@@ -206,5 +206,5 @@ publication, waiter transfer, BTF layout migration, expired pointer, code
 retirement or weak-architecture proof is tested. Request layouts are identical
 and resident. Whole-request reload works here because no subsequent publication
 changes the chosen object. There is no eBPF compilation or verifier admission
-claim. The [lesson](../../../../../docs/lessons/px1-completion-retry-pipe-effect.md)
+claim. The [lesson](../../../../../archive/lessons/px1-completion-retry-pipe-effect.md)
 records the completed-effect boundary without adding product policy.

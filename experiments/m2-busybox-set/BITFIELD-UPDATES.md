@@ -33,6 +33,6 @@ records the constructor without bypassing that join.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: [saved analysis and CSV](../../docs/history/data/m2-bitfield-update-round-20261007.tar.gz.md).
+Recorded raw evidence: [saved analysis and CSV](../../archive/history/data/m2-bitfield-update-round-20261007.tar.gz.md).
 
-[Full technical record and rounds](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#bitfield-updates).
+[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#bitfield-updates).

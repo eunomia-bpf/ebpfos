@@ -4,7 +4,7 @@
 |---|---:|---:|---|---|
 | Existing optimized-body C export | 3 entries /3 callers | 2 | WK pending | KVM5,628 registrations succeed; no per-entry differential |
 
-WK's [last complete next-layer table](../../docs/history/wk-runs/wk-busybox-open-scope-20261014T200028Z-result/blocking-callees.csv) places `slab_alloc_node` on244 overlapping BusyBox paths. Same compiler (`c8c3aeb2c` source-formal transport), three selected canonical units and audited support: compilation0→2, no losses. `slab_free`20 and `slab_alloc_node`67 BPF instructions; `hrtimer_start_range_ns` clears its ABI stop, then reaches SC's tracepoint function-address stop. No admission or closure gain is claimed.
+WK's [last complete next-layer table](../../archive/history/wk-runs/wk-busybox-open-scope-20261014T200028Z-result/blocking-callees.csv) places `slab_alloc_node` on244 overlapping BusyBox paths. Same compiler (`c8c3aeb2c` source-formal transport), three selected canonical units and audited support: compilation0→2, no losses. `slab_free`20 and `slab_alloc_node`67 BPF instructions; `hrtimer_start_range_ns` clears its ABI stop, then reaches SC's tracepoint function-address stop. No admission or closure gain is claimed.
 
 The existing exporter exposes actual retained inputs; erased scalar values are never invented. Six interfaces screened: three exports, three conservative refusals. Native originals,26,115 allocated machine payloads and all5,625 preceding BTF graphs remain unchanged. Every call still passes the matching-image prototype check.
 

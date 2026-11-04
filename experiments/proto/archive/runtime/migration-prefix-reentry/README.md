@@ -29,7 +29,7 @@ do not establish recovery from interruption inside the prefix itself.
 [Analysis](analysis.md), [summary](summary.csv), [cases](cases.csv),
 [states](stages.csv), [maps](maps.csv), [layouts](layouts.csv),
 [admission](admission.csv), [attempts](attempts.csv) and
-[extended lesson](../../../../../docs/lessons/migration-continuation-replay.md).
+[extended lesson](../../../../../archive/lessons/migration-continuation-replay.md).
 Compressed raw: `results/proto-migration-prefix-reentry-20261011-02/`.
 The preceding attempt, `results/proto-migration-prefix-reentry-20261011-01/`,
 failed to build because a helper header was outside the include path; no

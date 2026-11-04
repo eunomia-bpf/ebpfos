@@ -30,8 +30,8 @@ component-code retirement.
 Three earlier attempts are retained: one helper-name build collision and
 two runs that exposed a completion token consumed twice by the fixture.
 The final corrected run completed the whole matrix. See [analysis](analysis.md),
-[104-record CSV](measurements.csv), [notifier lesson](../../../../../docs/lessons/px1-notifier-sleeping-unregister.md),
-and [completion lesson](../../../../../docs/lessons/px1-completion-token-second-wait.md).
+[104-record CSV](measurements.csv), [notifier lesson](../../../../../archive/lessons/px1-notifier-sleeping-unregister.md),
+and [completion lesson](../../../../../archive/lessons/px1-completion-token-second-wait.md).
 
 Raw: `results/px1-notifier-sleeping-unregister-20261010{a,b,c,d}/`, four
 separate compressed directories, retained untracked. No whole-image batch.

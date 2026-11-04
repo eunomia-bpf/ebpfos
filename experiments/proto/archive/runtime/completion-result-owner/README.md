@@ -27,7 +27,7 @@ still reads a different object. Explicit whole-request reload worked in this
 controlled setup; arbitrary old frames, concurrent publication, side-effect
 retry, BTF migration, reclamation and compiled eBPF remain untested. See
 [analysis](analysis.md), [CSV](measurements.csv) and
-[lesson](../../../../../docs/lessons/px1-completion-result-owner.md).
+[lesson](../../../../../archive/lessons/px1-completion-result-owner.md).
 
 **Raw path.** `results/px1-completion-result-owner-20261010a/` remains untracked
 and compressed. The first build and KVM run succeeded; analysis and the adjacent

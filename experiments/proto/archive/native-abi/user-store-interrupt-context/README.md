@@ -53,7 +53,7 @@ limit. Its user-address input and result are scalars; the helper checks an
 initialized sixteen-byte stack source. Admission permits this non-sleepable
 helper call but does not promise native nofault store effects at every
 eventual entry. The helper's existing `in_interrupt()` check returns before
-address copying. [Updated context/permission lesson](../../../../../docs/lessons/user-write-helper-kernel-destination.md).
+address copying. [Updated context/permission lesson](../../../../../archive/lessons/user-write-helper-kernel-destination.md).
 
 What it teaches: IRQ state and interrupt context are separate facts. Equal
 disabled-IRQ state, resident user memory and a current user task do not make
@@ -79,12 +79,12 @@ Raw paths, all analyzed here:
 
 - `results/px3-user-store-interrupt-context-20261010-01/`: native build rejects
   the unsuffixed tracepoint call; no guest or BPF admission. Compressed build
-  log, command and one CSV error row. [Known naming trap](../../../../../docs/lessons/bare-tracepoint-name-suffix.md).
+  log, command and one CSV error row. [Known naming trap](../../../../../archive/lessons/bare-tracepoint-name-suffix.md).
 - `results/px3-user-store-interrupt-context-20261010-02/`: corrected module
   and BPF source compile, but C++ global `link` collides with POSIX `link` from
   `unistd.h`. No guest or BPF admission. Build log, commands, BPF IR/disassembly
   and one error row survive; temporary binaries were not retained in this
-  failed attempt. [New toolchain lesson](../../../../../docs/lessons/prototype-posix-link-name-collision.md).
+  failed attempt. [New toolchain lesson](../../../../../archive/lessons/prototype-posix-link-name-collision.md).
 - `results/px3-user-store-interrupt-context-20261010-03/`: passing separate
   KVM guests; compressed build/console/kernel/verifier logs, module,
   controller, BPF object/IR/disassembly and native disassembly, about 2.5 MB.

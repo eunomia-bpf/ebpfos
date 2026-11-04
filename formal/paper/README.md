@@ -165,6 +165,6 @@ boundary conditions. Compaction is separated from explicit retired-capacity
 clearing. Exact unchanged byte return states the old zero-tail premise;
 complete added-field independence also states ambient agreement. Concrete
 host growth/return epochs, original certified current-heap stores and local
-rolling batches name checked declarations. Native array experiments remain
+rolling batches name checked declarations. Native array archive remain
 finite illustrations; pointer graphs, allocator, C/compiler, JIT and weak-memory
 interfaces and the eleven RELWORK rounds' reading limits remain explicit.

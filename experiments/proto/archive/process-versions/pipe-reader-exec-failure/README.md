@@ -25,7 +25,7 @@ call and file usable. A runtime must distinguish failed preparation from a
 committed transition. This native diagnostic executes no eBPF or replacement.
 
 [Analysis](analysis.md), [24-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/px1-pipe-reader-exec-failure.md).
+[lesson](../../../../../archive/lessons/px1-pipe-reader-exec-failure.md).
 Raw: [`results/px1-pipe-reader-exec-failure-20261010a/`](../../../../../results/px1-pipe-reader-exec-failure-20261010a),
 retained compressed and untracked. Existing image read in place; temporary
 builds removed. No whole-image batch ran.

@@ -18,7 +18,7 @@ original LTO body. It occurs in the historical BusyBox trace (20 events).
 No undefined object symbols or external source implementations remain.
 There is no native function binding, substitution or kernel change.
 
-The [design](../../docs/history/2026-10-10-kernel-writes-before-typed-control.md#locked-global-counter-update-pilot-design)
+The [design](../../archive/history/2026-10-10-kernel-writes-before-typed-control.md#locked-global-counter-update-pilot-design)
 preceded the pilot. The C++ LLVM MC lifter recognizes one naturally aligned
 32/64-bit LOCK ADD/SUB/OR/INC/DEC with identical memory operands, matching
 integer element types, unused flags and the source's full memory clobber.
@@ -33,6 +33,6 @@ the other accepted numeric forms have host controls.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: [results/u-load-tick-closures-20261007.tar.gz (record)](../../docs/history/data/u-load-tick-closures-20261007.tar.gz.md), `results/u-load-tick-closures-20261007`.
+Recorded raw evidence: [results/u-load-tick-closures-20261007.tar.gz (record)](../../archive/history/data/u-load-tick-closures-20261007.tar.gz.md), `results/u-load-tick-closures-20261007`.
 
-[Full technical record and rounds](../../docs/history/2026-10-10-u-imports-rounds.md#load-tick-closures).
+[Full technical record and rounds](../../archive/history/2026-10-10-u-imports-rounds.md#load-tick-closures).

@@ -90,7 +90,7 @@ identity is specifically target 0. No general dispatch/placement policy, BPF
 JIT gap, kernel-function speed or WK gain follows. Changing selectors and
 permuting volatile records are workload variations, not authorized source
 transformations; aggregate checks do not establish every dynamic store or
-concurrent observation. [Lesson](../../../../../docs/lessons/px2-native-dispatch-target-skew.md).
+concurrent observation. [Lesson](../../../../../archive/lessons/px2-native-dispatch-target-skew.md).
 
 **Data/raw:** [samples.csv](samples.csv) (4,848 rows), [inputs.csv](inputs.csv)
 (1,536), [permutations.csv](permutations.csv) (303), [results.csv](results.csv)

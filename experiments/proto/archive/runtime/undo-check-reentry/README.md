@@ -32,7 +32,7 @@ This ordered control does not establish exclusion during an applying step.
 [Analysis](analysis.md), [summary](summary.csv), [cases](cases.csv),
 [stages](stages.csv), [maps](maps.csv), [layouts](layouts.csv),
 [admission](admission.csv), [attempts](attempts.csv) and
-[extended lesson](../../../../../docs/lessons/migration-key-reuse.md).
+[extended lesson](../../../../../archive/lessons/migration-key-reuse.md).
 Compressed raw: `results/proto-undo-check-reentry-20261011-01/`.
 The first build and both real KVM boots succeed. All expected -7 insertion
 errors remain in the extract; compressed raw is retained and untracked.

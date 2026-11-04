@@ -19,7 +19,7 @@ changes. Both pointer outputs are reconstructed from their own input bases and
 the returned count; actual loads, stores, REP operation and recovery edges remain.
 The two other requested hubs already compile; nofault-copy's unbound incoming
 register remains V's current barrier. WK `081925Z` has four U-owned admission
-losses and no P-owned loss in its [corrected named delta](../../docs/history/wk-runs/wk-20261011T081925Z-full-delta.md).
+losses and no P-owned loss in its [corrected named delta](../../archive/history/wk-runs/wk-20261011T081925Z-full-delta.md).
 
 The successful family checks scalar alignment offsets, straight-line word-copy
 steps, counts 0–95, both pointer displacements, remaining bytes and whole-buffer

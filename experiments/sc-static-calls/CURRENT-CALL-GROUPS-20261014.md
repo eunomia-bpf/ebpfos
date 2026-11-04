@@ -11,7 +11,7 @@
 | Leading static binding: `apic_call_send_IPI_mask` | 4 calls | 1,577 / 14,857 / 838 | 0 | Not run |
 
 [Complete ranking and scoped data](CURRENT-CALL-GROUPS-20261014.csv) use M2's
-`core.py:reachability` on [WK's completed open-boundary graph](../../docs/history/wk-runs/wk-busybox-open-scope-20261014T200028Z-result/analysis.md).
+`core.py:reachability` on [WK's completed open-boundary graph](../../archive/history/wk-runs/wk-busybox-open-scope-20261014T200028Z-result/analysis.md).
 The 105 indirect failures are grouped exclusively by first applicable cause;
 reach counts overlap and describe source dependencies, not predicted admissions.
 Seventeen independent reverse traversals agree. Root universes: 1,924 CORE,

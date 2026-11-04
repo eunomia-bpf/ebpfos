@@ -32,7 +32,7 @@ verified late-assembly correction; fixture-free L1 image `1d1d9af62b94`, kernel
 differential is claimed for rejected SRCU. The correction's separate CPU-read
 comparison remains in [its own analysis](late-asm-witnesses-20261012.md).
 
-WK's later containing [six-hub check](../../docs/history/wk-runs/wk-hubs-20261012T034839264027Z.md)
+WK's later containing [six-hub check](../../archive/history/wk-runs/wk-hubs-20261012T034839264027Z.md)
 confirms the late-assembly correction keeps the board unchanged, delta 0/0/0;
 it measures neither SRCU original here. The active full run's compilation
 checkpoint reports 195 gains and fourteen indirect-target losses, none of

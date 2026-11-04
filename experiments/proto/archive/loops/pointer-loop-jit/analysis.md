@@ -78,7 +78,7 @@ record for watermark, or a 448-byte record for XArray: actual sizes 2,768 and
 3,736. All objects admitted, but the harness returned 4 before test-run.
 `removeDeadConstantUsers()` before unused-global selection removes those
 allocations in `final/`; source `.text` stays identical. This repeats the
-[unused-dependency lesson](../../../../../docs/lessons/unused-native-extern-metadata.md).
+[unused-dependency lesson](../../../../../archive/lessons/unused-native-extern-metadata.md).
 Stock log level 4 supplies compact final statistics; execution retains level 2
 named checks. Only diagnostics differ. [attempts.csv](attempts.csv) preserves
 both map sizes and zero initial completion rows. No product edit, whole-image

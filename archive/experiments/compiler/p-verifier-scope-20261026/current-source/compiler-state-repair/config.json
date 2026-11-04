@@ -1,0 +1,52 @@
+{
+  "source": "results/wk-20261026T031352Z",
+  "raw": "results/p-verifier-scope-20261026/compiler-state-repair-20261027",
+  "finite_source": "archive/experiments/compiler/p-verifier-scope-20261026/current-source/A550-B534-C682/config.json",
+  "options": {
+    "A": {
+      "compiled": "results/p-verifier-scope-20261026/A-register-paired-compile",
+      "inputs": "results/p-verifier-scope-20261026/A-register-units/inputs.csv"
+    },
+    "B": {
+      "compiled": "results/p-verifier-scope-20261026/B-register-paired-compile",
+      "inputs": "results/p-verifier-scope-20261026/B-register-units/inputs.csv"
+    },
+    "C": {
+      "compiled": "results/p-verifier-scope-20261026/C-width-paired-compile",
+      "inputs": "results/p-verifier-scope-20261026/C-v3-units/inputs.csv"
+    }
+  },
+  "function_CSVs": [
+    "functions-00.csv",
+    "functions-01.csv",
+    "functions-02.csv",
+    "functions-03.csv",
+    "functions-04.csv",
+    "functions-05.csv",
+    "functions-06.csv",
+    "functions-07.csv",
+    "functions-08.csv",
+    "functions-09.csv",
+    "functions-10.csv"
+  ],
+  "functions_per_option": 21594,
+  "compiler_receipts": 21742,
+  "finite_verdicts_preserved": 13890,
+  "host_tests": 73,
+  "new_compiler_calls": 0,
+  "new_KVM_runs": 0,
+  "active_workers_restarted": false,
+  "active_compiler_identities_changed": false,
+  "compiler_inputs_changed": false,
+  "existing_measurement_diagnostics_corrected_at_comparison": true,
+  "option_defaults_changed": false,
+  "final_tiers_recorded": false,
+  "whole_image_admission_gain_measured": false,
+  "recorded_at": 1793082235.6354158,
+  "cause_fields_corrected": {
+    "A": 1,
+    "B": 0,
+    "C": 399
+  },
+  "unknown_instruction_counts_cleared": 10987
+}

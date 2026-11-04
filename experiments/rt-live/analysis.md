@@ -63,7 +63,7 @@ Nineteen update requests complete: median 370.966 ms, range 275.691–375.888 ms
 including request transport and L1 grace periods. The existing L1 mechanism
 waits for old callbacks before releasing their program. This run introduces
 no per-source hold to establish that each individual update caught a source
-frame in flight. Earlier held-entry experiments remain separate evidence for
+frame in flight. Earlier held-entry archive remain separate evidence for
 that drain mechanism. Saved-frame/context replacement, all-user exclusion and
 joint graph publication are not established here.
 

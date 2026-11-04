@@ -3,7 +3,7 @@
 [Restoration failure](../migration-access-restoration-failure/README.md) left
 accepted work blocked when the producer retained its claim after rollback failed;
 its saved fields were local and disappeared at return. This measures later
-recovery with retained inputs. Earlier migration undo experiments measured a
+recovery with retained inputs. Earlier migration undo archive measured a
 saved counter's validity and exclusive undo; this instead restores continuation
 fields after real publication/rollback helper failures, without removing the
 accepted continuation's pending contribution.

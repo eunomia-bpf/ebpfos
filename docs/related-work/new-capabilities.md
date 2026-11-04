@@ -463,7 +463,7 @@ semantic-migration or export changes; one supported pair does not establish arbi
 release compatibility. Field reordering alone is not a release upgrade. Later lazy tests add
 cold-object conversion and allocation failure, separating pause from completion.
 Sweep offered work from spare capacity through saturation, measuring latency from
-request submission and backlog recovery after the switch. In later lazy experiments,
+request submission and backlog recovery after the switch. In later lazy archive,
 vary the hot-object fraction and concurrent accesses to the same object; verify one
 logical conversion despite aliases and retries. Retain cold pipes untouched, then
 compare demand-only conversion with supported background completion and final close.
@@ -1843,7 +1843,7 @@ For lockdep, exercise nested pipe locking through admitted source paths, activat
 at a point with recoverable held-lock state, and retain diagnostic classes through
 object migration and reuse. Report acquisition-chain coverage and bookkeeping cost;
 an incomplete observation window or silent report filter does not establish locking
-correctness. These expanded closures are later experiments, beyond the first branch/
+correctness. These expanded closures are later archive, beyond the first branch/
 occupancy-recording switch; native diagnostics remain separate comparison runs.
 
 ## 9. Profile-guided re-optimization while code runs

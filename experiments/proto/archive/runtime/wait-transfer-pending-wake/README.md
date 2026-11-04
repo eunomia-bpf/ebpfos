@@ -26,7 +26,7 @@ wake callback returns zero. Moving its pointers alone can change Linux wait
 behavior. This tests a notification before `wait_woken`; concurrent migration,
 an already sleeping `wait_woken` frame, code retirement and compiled eBPF are
 unmeasured. See [analysis](analysis.md), [CSV](measurements.csv) and
-[lesson](../../../../../docs/lessons/px1-wait-transfer-pending-wake.md).
+[lesson](../../../../../archive/lessons/px1-wait-transfer-pending-wake.md).
 
 **Raw paths.** Failed `results/px1-wait-transfer-pending-wake-20261010a/`;
 corrected `results/px1-wait-transfer-pending-wake-20261010b/`. Both are retained

@@ -31,7 +31,7 @@ returned 2. The observer had included `pipe_fs_i.h` but not the declaring
 `linux/page_ref.h`. The failed source was archived before adding that single
 include; warnings were kept enabled. The corrected build, first guest run
 and first extraction passed. This extends the
-[existing declaration/header lesson](../../../../../docs/lessons/freestanding-link-dependencies.md).
+[existing declaration/header lesson](../../../../../archive/lessons/freestanding-link-dependencies.md).
 
 The unchanged [small runner](../../runtime/rcu-function-switch/run.py) uses
 `qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 512`, the existing
@@ -180,7 +180,7 @@ append decisions. Treating shared page pointers as shared mutable buffer
 lengths would wrongly expose the new tail through the alias. Preserving the
 observed behavior requires shared backing plus each buffer's independent
 range and merge flag. This is the
-[new runtime lesson](../../../../../docs/lessons/px1-moved-pipe-page-append.md).
+[new runtime lesson](../../../../../archive/lessons/px1-moved-pipe-page-append.md).
 
 The existing design owns runtime migration and source semantics. No buffer
 migration, code switch, RCU retirement, eBPF compilation or verifier admission

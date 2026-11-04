@@ -26,7 +26,7 @@ Task names are a diagnostic creation selector; no actual kernel-view runtime,
 compiled eBPF, code replacement or state migration was tested.
 
 [Analysis](analysis.md), [24-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/px1-pipe-signal-restart.md).
+[lesson](../../../../../archive/lessons/px1-pipe-signal-restart.md).
 Raw: [`results/px1-pipe-signal-restart-20261010a/`](../../../../../results/px1-pipe-signal-restart-20261010a),
 retained compressed and untracked. Existing image read in place; temporary
 builds removed. No whole-image batch ran.

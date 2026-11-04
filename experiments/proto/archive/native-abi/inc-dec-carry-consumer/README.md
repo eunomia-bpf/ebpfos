@@ -84,7 +84,7 @@ compiled replacements remain unmeasured.
 build inputs/logs, module/disassembly, console, original guest archive,
 commands, configuration/compiler facts and audit summary.
 [Adjacent CSV](measurements.csv): 261 data rows, 84,148 bytes.
-[Lesson](../../../../../docs/lessons/inc-dec-preserved-carry-reaches-next-instruction.md).
+[Lesson](../../../../../archive/lessons/inc-dec-preserved-carry-reaches-next-instruction.md).
 Canonical IR, BTF and images were neither copied nor changed. No whole-image
 batch ran.
 

@@ -51,7 +51,7 @@ does not extrapolate to monotonically decreasing proof work. A smaller
 main count and unchanged per-iteration instruction count can coexist with
 more verifier work and states. Aggregate counts do not establish which
 individual pruning decision caused the reversal.
-[Lesson](../../../../../docs/lessons/px2-loop-sixteen.md).
+[Lesson](../../../../../archive/lessons/px2-loop-sixteen.md).
 This pure scalar control establishes no generic lowering for effectful
 Linux loops, product change or WK admission gain.
 

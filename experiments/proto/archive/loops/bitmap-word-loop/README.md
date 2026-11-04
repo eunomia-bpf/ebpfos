@@ -25,8 +25,8 @@ The synthetic extent is not an all-caller/source-object proof or a product fix.
 [BTF linkage](btf.csv), [attempts](attempts.csv), [guest](guest.csv),
 [saved WK row](wk.csv). Raw: `results/proto-bitmap-word-loop-20261011/`;
 `retry/` contains the one KVM run. Failed host construction remains compressed.
-The existing [caller-bound lesson](../../../../../docs/lessons/px2-global-loop-caller-bounds.md)
-and [exit-PHI lesson](../../../../../docs/lessons/checkpoint-exit-phi.md) are updated.
+The existing [caller-bound lesson](../../../../../archive/lessons/px2-global-loop-caller-bounds.md)
+and [exit-PHI lesson](../../../../../archive/lessons/checkpoint-exit-phi.md) are updated.
 
 ```sh
 python3 experiments/proto/archive/loops/bitmap-word-loop/run.py --out results/<fresh-run>

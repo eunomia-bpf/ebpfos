@@ -25,8 +25,8 @@ effect, although it creates no space. Linux resumes against live capacity
 and buffer state while preserving previously produced bytes.
 
 **Evidence.** [Analysis](analysis.md), [key CSV](measurements.csv),
-[runtime lesson](../../../../../docs/lessons/px1-sleeping-pipe-ring-resize.md), and
-[updated completion lesson](../../../../../docs/lessons/px1-completion-token-second-wait.md).
+[runtime lesson](../../../../../archive/lessons/px1-sleeping-pipe-ring-resize.md), and
+[updated completion lesson](../../../../../archive/lessons/px1-completion-token-second-wait.md).
 Raw: `results/px1-sleeping-pipe-ring-resize-20261010a/` and
 `results/px1-sleeping-pipe-ring-resize-20261010b/`, twelve retained gzip files,
 42,758 bytes. The adjacent CSV has 56 records, 36,856 bytes. The first guest

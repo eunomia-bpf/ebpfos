@@ -34,7 +34,7 @@ The next coordinator questions are page-table updates, NMI context and typed
 per-CPU base; the remaining XSAVE/XRSTOR series is left unrun.
 
 [Analysis](analysis.md), [CSV](measurements.csv) (34 rows, 4,226 bytes) and
-[lesson](../../../../../docs/lessons/task-switch-suspended-frame-proof.md) retain the
+[lesson](../../../../../archive/lessons/task-switch-suspended-frame-proof.md) retain the
 measurement. Raw: `results/px3-task-switch-handover-20261010-01/` (host IR
 command failure) and `results/px3-task-switch-handover-20261010-02/` (both KVM
 controls). Raw is compressed and retained; images are read in place.

@@ -92,6 +92,6 @@ Input reads still use diagnostic `bpf_probe_read_kernel`, while the output
 store is a direct verified memory store. Typed direct input access, source
 faults, input/output aliasing, CPU/context retention, concurrency and a fully
 compiled runtime remain open. The existing
-[replayed-effects lesson](../../../../../docs/lessons/migration-continuation-replay.md)
-and [symbol/description lesson](../../../../../docs/lessons/compiler-subprogram-symbols.md)
+[replayed-effects lesson](../../../../../archive/lessons/migration-continuation-replay.md)
+and [symbol/description lesson](../../../../../archive/lessons/compiler-subprogram-symbols.md)
 retain these measured examples.

@@ -24,7 +24,7 @@ Raw: `results/sc-allocated-tails-20261010/`, compressed as
 LLVM 18 source-type controls and the existing dispatch control pass;
 discovery preserves the control's bitcode byte for byte. Initial control
 failures and minimal API reproductions are retained with the
-[dead-arm](../../docs/lessons/negative-control-used-a-proven-dead-arm.md),
-[LLVM enum](../../docs/lessons/llvm-overflow-result-is-a-scoped-enum.md) and
-[BTF union](../../docs/lessons/btf-union-members-start-at-zero.md) lessons.
+[dead-arm](../../archive/lessons/negative-control-used-a-proven-dead-arm.md),
+[LLVM enum](../../archive/lessons/llvm-overflow-result-is-a-scoped-enum.md) and
+[BTF union](../../archive/lessons/btf-union-members-start-at-zero.md) lessons.
 Publication also retains the recovered [shared-index collision](../../docs/lessons/shared-checkout-commits.md) in `staging-collision.json`.

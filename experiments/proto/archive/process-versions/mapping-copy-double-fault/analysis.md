@@ -189,5 +189,5 @@ cover the only results directory created for this prototype.
 snapshot, both file/pin histories, faults, residency, timestamp ordering and
 module totals, then writes the CSV. Extraction reproduced identical CSV
 bytes; compressed raw integrity, local document links and scoped whitespace
-checks passed. The [lesson](../../../../../docs/lessons/faulting-mapping-copies.md#px1-mapping-copy-double-fault)
+checks passed. The [lesson](../../../../../archive/lessons/faulting-mapping-copies.md#px1-mapping-copy-double-fault)
 records the repeated-wait and independent-owner obligations. LS owns its index.

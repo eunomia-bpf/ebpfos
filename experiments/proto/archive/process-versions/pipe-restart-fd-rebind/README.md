@@ -28,7 +28,7 @@ bounded native device with diagnostic creation selectors, not a kernel-view
 runtime, actual code replacement, migration or compiled eBPF test.
 
 [Analysis](analysis.md), [24-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/px1-pipe-restart-fd-rebind.md).
+[lesson](../../../../../archive/lessons/px1-pipe-restart-fd-rebind.md).
 Raw: [`results/px1-pipe-restart-fd-rebind-20261010a/`](../../../../../results/px1-pipe-restart-fd-rebind-20261010a),
 retained compressed and untracked. Existing image read in place; temporary
 builds removed. No whole-image batch ran.

@@ -87,7 +87,7 @@ no verifier diagnostic columns. Empty filtered diagnostic projections from
 those lookups do **not** mean that the 196/183 clusters disappeared.
 
 Priority cores remain as recorded by
-[WK's containing check](../../docs/history/wk-runs/wk-hubs-20261012T102613202936Z.md):
+[WK's containing check](../../archive/history/wk-runs/wk-hubs-20261012T102613202936Z.md):
 zone compiles and rejects nullable formal memory at instruction 14; ring
 compiles and rejects arithmetic on a nullable untrusted descriptor at 35.
 Their source does not check those pointers for NULL. Writer/construction and

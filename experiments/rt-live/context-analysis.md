@@ -11,7 +11,7 @@ rendezvous itself and receives no additional BusyBox-path coverage credit.
 This is the newer WK 178-root cohort. Compared with the historical
 [110-entry cohort](entry-callback-analysis.md), 18 previously absent bindings
 now activate and 25 prior bindings are absent here. The current total is 103,
-not a net count gain or the sum of two experiments. Fourteen prior source
+not a net count gain or the sum of two archive. Fourteen prior source
 roots, including 13 active entries, were already absent from the newer WK
 selection. The [complete delta](context-data/cohort-delta.csv) and
 [all 178 requests](context-data/requested.csv) preserve this scope change.

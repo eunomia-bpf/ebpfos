@@ -39,7 +39,7 @@ proving the containing object alone cannot bound it. Ring argument zero retains
 nullable descriptor field and construction/publication obligations remain open.
 The priority source slices retain these original address operations.
 
-[Containing WK `a50c7c3eedf0`](../../docs/history/wk-runs/wk-hubs-20261012T160501385187Z.md)
+[Containing WK `a50c7c3eedf0`](../../archive/history/wk-runs/wk-hubs-20261012T160501385187Z.md)
 includes `d1595a861` and reports six-hub delta **0/0/0** on image
 `5685a9928bbe`, with unchanged zone/ring nullable-pointer refusals. It measures
 13 required units, twelve emitted and four admitted/closed callee bodies; those

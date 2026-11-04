@@ -47,7 +47,7 @@ in place. Stock text patching and the following stop-machine publication
 point remain the same; old graphs remain retained for suspended frames.
 
 Use the frozen1,012-name path CSV from
-[the canonical worklist](../../docs/history/wk-runs/wk-20261013T184705Z-busybox-worklist/paths-01.csv).
+[the canonical worklist](../../archive/history/wk-runs/wk-20261013T184705Z-busybox-worklist/paths-01.csv).
 It reproduces every prior267-entry membership flag and all68 prior members.
 dequeue_task_fair is the one new canonical member. No expanded trace source
 list or new trace census is substituted. Current membership is69, while EV's

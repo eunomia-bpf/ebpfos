@@ -106,7 +106,7 @@ Eighteen adjacent `owner-replies-*.csv` extracts retain all outcomes,
 counterexample states, source/input histories, contracts, actual metadata,
 verifier work and timings. Each is below 1 MB. Raw output and selected build
 artifacts remain compressed. The existing
-[return-channel lesson](../../docs/lessons/freplace-return-context.md) records
+[return-channel lesson](../../archive/lessons/freplace-return-context.md) records
 this recurrence; no new rule or catalog entry is added.
 
 This tests two supplied inventories and private invocation contexts. It does

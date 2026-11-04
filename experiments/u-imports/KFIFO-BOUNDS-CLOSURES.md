@@ -17,7 +17,7 @@ selects. Repeated SSA values retain their correlation. LLVM constant folding
 evaluates every assignment; source LLVM ranges/known bits overapproximate the
 leaves, and every private caller contributes. Unsupported/oversized domains
 are declined rather than sampled. Only a proven constant identity is emitted.
-[Design and limits](../../docs/history/2026-10-10-kernel-writes-before-typed-control.md#retaining-a-constructors-finite-scalar-correlation).
+[Design and limits](../../archive/history/2026-10-10-kernel-writes-before-typed-control.md#retaining-a-constructors-finite-scalar-correlation).
 
 The source constructor's mask becomes bounded by 15, rather than the previous
 broad mask fact. Five observations, each with two selector assignments, cover
@@ -43,4 +43,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/u-kfifo-tight-20261007/repeat`, `results/u-kfifo-tight-20261007/repeat/native-kvm.log`, `results/u-kfifo-tight-20261007/repeat/bpf-kvm.log`, [results/u-kfifo-tight-20261007.tar.gz](../../results/u-kfifo-tight-20261007.tar.gz).
 
-[Full technical record and rounds](../../docs/history/2026-10-10-u-imports-rounds.md#kfifo-bounds-closures).
+[Full technical record and rounds](../../archive/history/2026-10-10-u-imports-rounds.md#kfifo-bounds-closures).

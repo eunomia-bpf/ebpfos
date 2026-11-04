@@ -58,7 +58,7 @@ payloads; the particular copy location comes from source inspection.
 Compiled driver code must preserve the source's ownership interval,
 including restrictions on overwriting bytes, as well as buffer lifetime.
 The source can stay allocated and still supply the wrong payload if reused.
-[Lesson](../../../../../docs/lessons/dma-source-mutation-before-completion.md).
+[Lesson](../../../../../archive/lessons/dma-source-mutation-before-completion.md).
 This tests deliberate early overwrites, not concurrent partial copying,
 physical hardware, streaming mappings or a general reclamation proof.
 

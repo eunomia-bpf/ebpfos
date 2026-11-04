@@ -38,8 +38,8 @@ runtime or lifetime proof.
 [Analysis](analysis.md), [summary](summary.csv), [cases](cases.csv),
 [states](stages.csv), [actor reports](reports.csv), [admission](admission.csv),
 [attempts](attempts.csv), [maps](maps.csv), [layouts](layouts.csv),
-[migration lesson](../../../../../docs/lessons/migration-claim-versus-ready.md) and
-[pointer-mask lesson](../../../../../docs/lessons/masked-pointer-narrow-stack-spill.md).
+[migration lesson](../../../../../archive/lessons/migration-claim-versus-ready.md) and
+[pointer-mask lesson](../../../../../archive/lessons/masked-pointer-narrow-stack-spill.md).
 Compressed raw remains in `results/proto-migration-nested-access-20261011-01/`
 and `results/proto-migration-nested-access-20261011-02/`.
 

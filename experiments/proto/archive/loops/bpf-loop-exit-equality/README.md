@@ -89,7 +89,7 @@ recovers the single-comparison loop and the same code/state counts observed
 for the preceding prototype's runtime bound. Smaller code and lower state
 counts still do not imply fewer processed instructions. No verifier time,
 memory usage, execution speed, generic predicate rewrite or WK admission
-gain follows. See the [lesson](../../../../../docs/lessons/px2-loop-equality-removes-constant-bound.md).
+gain follows. See the [lesson](../../../../../archive/lessons/px2-loop-equality-removes-constant-bound.md).
 A next question is whether this simplification survives a length that can
 be zero, which needs a check before the first body execution.
 

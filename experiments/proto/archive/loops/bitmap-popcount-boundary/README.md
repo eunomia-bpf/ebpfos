@@ -33,8 +33,8 @@ proof. This supplies no WK admission credit or BPF execution result.
 [unchanged code](metadata-code.csv), [host attempts](host-attempts.csv),
 [guests](guests.csv), [selected WK row](selected-wk.csv).
 Raw: `results/proto-bitmap-popcount-boundary-20261011/` (compressed).
-The existing [repeated-proof lesson](../../../../../docs/lessons/px2-repeated-loop-proof-work.md)
-and [unnamed-parameter lesson](../../../../../docs/lessons/unnamed-btf-function-parameters.md)
+The existing [repeated-proof lesson](../../../../../archive/lessons/px2-repeated-loop-proof-work.md)
+and [unnamed-parameter lesson](../../../../../archive/lessons/unnamed-btf-function-parameters.md)
 are updated.
 
 ```sh

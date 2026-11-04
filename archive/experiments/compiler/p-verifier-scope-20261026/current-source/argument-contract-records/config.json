@@ -1,0 +1,10 @@
+{
+  "input_config": "archive/experiments/compiler/p-verifier-scope-20261026/current-source/argument-contract-inventory/config.json",
+  "facts": "results/p-verifier-scope-20261026/argument-contract-inventory",
+  "raw": "results/p-verifier-scope-20261026/argument-contract-records",
+  "method": "apply measured read-only argument profiles through the normal scope formatter; replay normal tier projections before/after over every prepared function",
+  "historical_compiler_inputs": true,
+  "new_KVM_runs": 0,
+  "new_admissions": 0,
+  "programs_rewritten": 0
+}

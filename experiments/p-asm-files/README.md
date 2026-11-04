@@ -50,4 +50,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/p-asm-module-store-20261007/`, `results/p-asm-page-20261007`, `results/p-asm-page-20261007/canonical-source-graph.tsv`, `results/p-asm-page-20261007/m2-outcomes-snapshot.json`.
 
-[Full technical record and rounds](../../docs/history/2026-10-10-p-asm-files-rounds.md#readme).
+[Full technical record and rounds](../../archive/history/2026-10-10-p-asm-files-rounds.md#readme).

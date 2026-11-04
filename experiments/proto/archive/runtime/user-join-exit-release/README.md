@@ -29,7 +29,7 @@ finished; it does not drain every later scheduler action or queued callback.
 No eBPF admission, component replacement or code retirement is exercised.
 
 **Evidence.** [Analysis](analysis.md), [57-record CSV](measurements.csv),
-[extended lesson](../../../../../docs/lessons/px1-user-thread-join-kernel-exit.md).
+[extended lesson](../../../../../archive/lessons/px1-user-thread-join-kernel-exit.md).
 Raw `results/px1-user-join-exit-release-20261010a/` and
 `results/px1-user-join-exit-release-20261010b/` retain 14 gzip files,
 68,562 bytes total, including the first source and its scope withdrawal.

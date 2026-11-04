@@ -33,7 +33,7 @@ allocation failure or a general ownership proof.
 [stages](stages.csv), [reports](reports.csv), [attempts](attempts.csv),
 [differential](differential.csv), [admission](admission.csv), [maps](maps.csv),
 [layouts](layouts.csv), and the
-[existing lesson](../../../../../docs/lessons/hash-map-value-reuse.md).
+[existing lesson](../../../../../archive/lessons/hash-map-value-reuse.md).
 Raw: `results/proto-migration-access-restoration-failure-20261011-01/`.
 
 ```sh

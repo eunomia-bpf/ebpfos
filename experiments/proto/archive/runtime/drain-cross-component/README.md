@@ -30,7 +30,7 @@ dependency discovery, migration or code-retirement protocol. Generation tags
 stand in for version selection; actual old code stays resident.
 
 [Analysis](analysis.md), [98-record CSV](measurements.csv), and
-[lesson](../../../../../docs/lessons/px1-drain-cross-component.md).
+[lesson](../../../../../archive/lessons/px1-drain-cross-component.md).
 Raw: `results/px1-drain-cross-component-20261010a/`, compressed, retained and
 untracked. The first build and KVM run succeeded. No whole-image batch ran.
 Reproduce from the repository root:

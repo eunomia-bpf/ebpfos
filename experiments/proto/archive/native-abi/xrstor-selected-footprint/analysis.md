@@ -61,7 +61,7 @@ recoveries and 32 prediction failures. Total: **720 attempts, 384 successes,
 336 page faults, 64 prediction failures**. The guest reports `PX3_EXIT=1`;
 the runner exits 1 with `RuntimeError: guest failed; see linux-console.log.gz`.
 Raw retains the complete failure trace. This recurrence matches the
-[existing loader-retry lesson](../../../../../docs/lessons/busybox-insmod-retries-failed-module-init.md);
+[existing loader-retry lesson](../../../../../archive/lessons/busybox-insmod-retries-failed-module-init.md);
 the actual loader syscalls were not traced. The records are two module
 initializations in one guest, not two guests or an intended replication.
 

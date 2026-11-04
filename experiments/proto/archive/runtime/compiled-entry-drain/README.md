@@ -30,7 +30,7 @@ ordinary calls or a general runtime switching protocol.
 
 [Analysis](analysis.md), [summary](summary.csv), [cases](cases.csv),
 [stages](stages.csv), [admission](admission.csv), [attempts](attempts.csv) and
-[updated lesson](../../../../../docs/lessons/px1-entry-gate-existing-sleepers.md).
+[updated lesson](../../../../../archive/lessons/px1-entry-gate-existing-sleepers.md).
 Measured raw: `results/proto-compiled-entry-drain-20261011-03/`.
 Earlier host-only build failures: the same prefix ending `-01/` and `-02/`.
 All raw output is compressed.

@@ -23,9 +23,9 @@ the progress its wakeup enabled. Restoring counts after a read does not undo
 the read or the completed write. A grace period does not remove queued output.
 
 **Evidence.** [Analysis](analysis.md), [key CSV](measurements.csv),
-[runtime lesson](../../../../../docs/lessons/px1-pipe-growth-restore.md),
-[native-frame lesson](../../../../../docs/lessons/native-probe-record-exceeds-kbuild-frame.md),
-and [updated writer-lifetime lesson](../../../../../docs/lessons/inherited-barrier-pipe-writers-hid-child-failure.md).
+[runtime lesson](../../../../../archive/lessons/px1-pipe-growth-restore.md),
+[native-frame lesson](../../../../../archive/lessons/native-probe-record-exceeds-kbuild-frame.md),
+and [updated writer-lifetime lesson](../../../../../archive/lessons/inherited-barrier-pipe-writers-hid-child-failure.md).
 Raw: `results/px1-pipe-growth-restore-20261010a/`,
 `results/px1-pipe-growth-restore-20261010b/` and
 `results/px1-pipe-growth-restore-20261010c/`, seventeen retained gzip files,

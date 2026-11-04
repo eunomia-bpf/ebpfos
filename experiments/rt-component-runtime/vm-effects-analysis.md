@@ -68,5 +68,5 @@ not source registration discovery, queued-effect handover, executable
 retirement, `mm_struct` relayout or general execution/reference discovery.
 The two compiled graphs remain resident, and independent loading after
 handover and actual BusyBox syscall routing remain open. WK's current
-[closure census](../../docs/history/wk-runs/wk-busybox-coverage-20261012.md)
+[closure census](../../archive/history/wk-runs/wk-busybox-coverage-20261012.md)
 reports 53 of 1,012 traced functions; this test adds no replacement-share gain.

@@ -36,7 +36,7 @@ Earlier failed runs are retained. They include a stale timestamp reusing the pre
 
 ## Limits
 
-This proves the generic private `always_inline` class and the supplied complete holder update, not all source inline hints or all kernel closures. Referenced inline bodies that still need a standalone entry continue to reach the real backend and JIT. The requested constructor holder is a fixture using real Linux inline allocation helpers; this is not a complete eBPF allocator translation or a claim that all imported Linux functions are compiled. No kernel coverage or performance measurement was run. Earlier real ext4/socket/scheduler/container and work-constructor experiments remain separate. Reused deferred-origin inheritance, mutable holder coherence and precise graph retirement remain open; L9 is not finished.
+This proves the generic private `always_inline` class and the supplied complete holder update, not all source inline hints or all kernel closures. Referenced inline bodies that still need a standalone entry continue to reach the real backend and JIT. The requested constructor holder is a fixture using real Linux inline allocation helpers; this is not a complete eBPF allocator translation or a claim that all imported Linux functions are compiled. No kernel coverage or performance measurement was run. Earlier real ext4/socket/scheduler/container and work-constructor archive remain separate. Reused deferred-origin inheritance, mutable holder coherence and precise graph retirement remain open; L9 is not finished.
 
 ## Conclusion
 

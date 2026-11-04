@@ -77,7 +77,7 @@ The corrected parser audits the saved execution without re-running it.
 The controller now supplies separate program buffers. Run 02 repeats both
 guests and collects both traces; the BPF object is byte-identical to run 01.
 The [attempt CSV](attempts.csv) distinguishes guest success from the original
-parser failure. The [new lesson](../../../../../docs/lessons/shared-object-verifier-buffer.md)
+parser failure. The [new lesson](../../../../../archive/lessons/shared-object-verifier-buffer.md)
 records this reporting trap. No failed guest or rejected program is claimed.
 
 Image: existing Linux 7.1.8-00269-gb809cfaaf37b-dirty #63 SMP PREEMPT_DYNAMIC,

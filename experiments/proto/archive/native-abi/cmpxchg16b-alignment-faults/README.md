@@ -67,7 +67,7 @@ and [default exception handler](https://github.com/eunomia-bpf/ebpfos-linux/blob
 explain recovery and preservation of the expected registers.
 A compiler must keep the instruction precondition and exceptional register
 results; unchanged memory contents alone cannot identify a failed
-comparison. [Machine-operation lesson](../../../../../docs/lessons/cmpxchg16b-alignment-versus-comparison.md).
+comparison. [Machine-operation lesson](../../../../../archive/lessons/cmpxchg16b-alignment-versus-comparison.md).
 This native control establishes no BPF admission, concurrent atomicity,
 unmapped-page behavior, NMI recovery or general exception-safety proof.
 
@@ -79,7 +79,7 @@ no setup record survived. The CSV records the 512/448 disagreement rather
 than reconstructing missing observations. Repeating the unchanged module
 with `log_buf_len=1M` produced the complete `-02` data. Both builds have no
 warning/error; retained guest logs have no BUG/WARNING or clock-watchdog
-notice. [Log-capacity lesson](../../../../../docs/lessons/printk-buffer-drops-completed-cases.md).
+notice. [Log-capacity lesson](../../../../../archive/lessons/printk-buffer-drops-completed-cases.md).
 
 Identity: native Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63, built
 2026-10-03 23:25:12 UTC, GCC 13.3.0 / GNU ld 2.42; guest `AuthenticAMD`, AMD

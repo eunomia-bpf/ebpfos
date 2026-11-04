@@ -42,7 +42,7 @@ verifier admission or BPF JIT ran.
 Each runs 512 operations and 256 actual hard timers, with 224 successful
 comparisons and 288 mismatches. Each reports 72 failures of the initial
 destination-write hypothesis, returns EINVAL, and the guest exits 1. The
-[previously observed BusyBox retry](../../../../../docs/lessons/busybox-insmod-retries-failed-module-init.md)
+[previously observed BusyBox retry](../../../../../archive/lessons/busybox-insmod-retries-failed-module-init.md)
 explains why one insmod command can produce two initializations; syscall
 identities were not traced here. CSV invocation ordinals retain both.
 
@@ -105,7 +105,7 @@ with an explanatory comment; it is expected to fail that hypothesis again.
 No corrected guest run was needed to answer the question.
 [Adjacent CSV](measurements.csv): 1,031 data rows, 290,469 bytes, including
 both failed original-model verdicts and the guest exit/error.
-[Lesson](../../../../../docs/lessons/cmpxchg-register-failure-retains-destination-upper-bits.md).
+[Lesson](../../../../../archive/lessons/cmpxchg-register-failure-retains-destination-upper-bits.md).
 Canonical IR, BTF and images were neither copied nor changed. No whole-image
 batch ran.
 

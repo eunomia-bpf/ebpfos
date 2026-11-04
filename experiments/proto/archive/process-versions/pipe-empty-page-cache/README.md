@@ -24,7 +24,7 @@ as well as queued buffers; cache ownership does not itself describe stored
 callback ownership.
 
 **Evidence.** [Analysis](analysis.md), [key CSV](measurements.csv), and
-[lesson](../../../../../docs/lessons/px1-empty-pipe-page-cache.md).
+[lesson](../../../../../archive/lessons/px1-empty-pipe-page-cache.md).
 Raw: `results/px1-pipe-empty-page-cache-20261010a/`, five retained gzip files,
 39,665 bytes. The adjacent CSV contains 75 records, 63,719 bytes. The first
 build, KVM execution and extraction passed; all rows are intact.

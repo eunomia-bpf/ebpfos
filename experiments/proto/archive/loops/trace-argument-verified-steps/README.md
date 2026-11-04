@@ -8,7 +8,7 @@ The ACPI argument prototype listed this next. Completed WK `163930Z` records
 a jump-limit blocker on **841 overlapping BusyBox paths**;
 [priority.csv](priority.csv) retains the selection. Native-aware admission and
 re-ranking remain pending. Existing prototype READMEs contain no measured
-paired argument-array comparison. Earlier string/table experiments do not
+paired argument-array comparison. Earlier string/table archive do not
 answer its length-first exit and short-circuit field selection.
 
 ## Setup

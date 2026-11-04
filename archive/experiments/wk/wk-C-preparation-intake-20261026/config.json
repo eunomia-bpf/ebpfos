@@ -1,0 +1,37 @@
+{
+  "source_commit": "9db39937fb6fe538527cb9d99fdb97a20758e5f7",
+  "source_report": "archive/experiments/compiler/p-verifier-scope-20261026/current-source/C-before-preparation",
+  "source_raw": "results/p-verifier-scope-20261026/C-before-preparation-20261026T2010Z",
+  "LLVM": "18.1.3",
+  "BPF_CPU": "v4",
+  "inherited_subprogram_cap": 2048,
+  "upstream_256_tested": false,
+  "new_WK_compiler_calls": 0,
+  "new_WK_KVM_runs": 0,
+  "original_C_KVM_archives": 4,
+  "producer_fresh_control_guests": 1,
+  "baseline_snapshot_roots": 6912,
+  "whole_image_gain_measured": false,
+  "final_tiers_assigned": false,
+  "positive_selection_only": true,
+  "superseded_snapshot_pending_counts": [
+    {
+      "source_report": "wk-baseline-frontier-intake-20261026",
+      "scope": "positive C comparisons",
+      "previous_pending_before": 5,
+      "resolved_preparation_states": 5,
+      "remaining_pending_before": 0,
+      "historical_CSV_rewritten": false,
+      "in_place_binding_replayed": false
+    },
+    {
+      "source_report": "wk-scope-next-intervals-intake-20261026",
+      "scope": "all option observations in the fixed 1026-row interval",
+      "previous_pending_before": 84,
+      "resolved_preparation_states": 3,
+      "remaining_pending_before": 81,
+      "historical_CSV_rewritten": false,
+      "in_place_binding_replayed": false
+    }
+  ]
+}

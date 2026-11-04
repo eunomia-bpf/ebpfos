@@ -1,7 +1,7 @@
 {
   "source": "results/wk-20261027T160117Z/source-frontier-20261028/snapshot.json.gz",
   "source_sha256": "7bd37aecfac1a51725979bd7827a6aa3171d2a78f7fba3066cb15b1dc099d94c",
-  "source_frontier": "experiments/archive/wk/wk-source-frontier-20261028",
+  "source_frontier": "archive/experiments/wk/wk-source-frontier-20261028",
   "scope_options": [
     "C",
     "D",
@@ -17,7 +17,7 @@
   "failed_preparation_or_compilation_rows": 8802,
   "pending_preparations": 7351,
   "prepared_objects": 5441,
-  "latest_preparation_progress": "experiments/archive/wk/wk-compact-stream-next7-20261028/source-preparation-progress.csv; later counts are not combined with the earlier cause distribution",
+  "latest_preparation_progress": "archive/experiments/wk/wk-compact-stream-next7-20261028/source-preparation-progress.csv; later counts are not combined with the earlier cause distribution",
   "new_compiler_or_KVM_runs": 0,
   "complete_joint_verifier_result": false,
   "headline_changed": false,

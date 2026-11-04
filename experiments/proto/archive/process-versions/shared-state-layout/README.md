@@ -31,7 +31,7 @@ explicit four-field transfer; it does not implement automatic migration.
 [Analysis](analysis.md), [summary](summary.csv), [cases](cases.csv),
 [stages](stages.csv), [bindings](bindings.csv), [layouts](layouts.csv),
 [admission](admission.csv), [attempts](attempts.csv) and
-[lesson](../../../../../docs/lessons/shared-state-layout-versus-call-prototype.md).
+[lesson](../../../../../archive/lessons/shared-state-layout-versus-call-prototype.md).
 Compressed raw: `results/proto-shared-state-layout-20261011-01/`.
 The first build and both boots pass. No product, image, kernel or verifier
 change was made. Neither guest loads a native test module.

@@ -14,7 +14,7 @@ def main():
  for name in ('run.py','shape.cpp','control.cpp','reader.bpf.c','fixture.h'):shutil.copyfile(HERE/name,source/name);packed(out/(name+'.gz'),(source/name).read_bytes())
  generic=frozen / 'experiments/proto/archive/loops/integer-parser-verified-steps';generic.mkdir(parents=True);shutil.copyfile(HERE / '../../loops/integer-parser-verified-steps/shape.cpp',generic/'shape.cpp');packed(out/'generic-cut.cpp.gz',(generic/'shape.cpp').read_bytes())
  try:
-  selected=next(r for r in csv.DictReader((ROOT/'docs/history/wk-runs/wk-20261013T184705Z-busybox-worklist/functions-01.csv').open()) if r['function']=='try_get_uprobe');assert selected['cause'].startswith(('loop_bound:','verifier_limit:'))
+  selected=next(r for r in csv.DictReader((ROOT/'archive/history/wk-runs/wk-20261013T184705Z-busybox-worklist/functions-01.csv').open()) if r['function']=='try_get_uprobe');assert selected['cause'].startswith(('loop_bound:','verifier_limit:'))
   packed(out/'selection.json.gz',json.dumps(dict(function='try_get_uprobe',wk_run='wk-20261013T184705Z',blocker=selected,scope='complete original uprobe acquisition; inline versus outlined atomic attempt; private objects with count at offset24',original_admission_gain=0,new_operations=0)).encode())
   command(out,['clang++-18','--version'],'compiler');command(out,['qemu-system-x86_64','--version'],'qemu')
   flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','bitwriter','transformutils','analysis'],text=True))

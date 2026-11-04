@@ -81,7 +81,7 @@ strides changes address calculation and duplicates dispatch, but does not
 uniformly reduce verifier work: fewer processed instructions accompany more
 total and peak states. This is a compiler/verifier fact for this fixture,
 not a generic Linux rewrite, speed result or WK admission gain. See the
-[lesson](../../../../../docs/lessons/px2-runtime-stride-versus-specialized-loops.md).
+[lesson](../../../../../archive/lessons/px2-runtime-stride-versus-specialized-loops.md).
 A next question is whether a stride that may be zero can be verified when a
 separate captured counter bounds the number of iterations.
 

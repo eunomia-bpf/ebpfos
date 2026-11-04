@@ -1,0 +1,18 @@
+{
+  "source_commit": "bebf25e83b9ecc008489a0246b300f5dcac2643a",
+  "primary_raw": "results/p-verifier-scope-20261026/continuation-after-A0220-B0208-C0429",
+  "raw": "results/wk-scope-later-intervals-intake-20261026",
+  "source_report": "archive/experiments/compiler/p-verifier-scope-20261026/current-source/continuous-loading/after-A0220-B0208-C0429",
+  "generic_reader": "tools/eval/whole_image/scope_interval.py",
+  "generic_reader_SHA256": "c8a783fdb2206c96a2de55ef8101cce6e82ee45d4b8bc98c48041636ed81a0ab",
+  "raw_diagnostic_reader_SHA256": "c4404cae6072f9b59665ea526d2d089022bf8f0b8647e8128d7668f92b23df53",
+  "original_names": 20965,
+  "WK_compiler_calls": 0,
+  "WK_KVM_guests": 0,
+  "host_controls_retained_not_rerun": 6,
+  "final_tiers_recorded": false,
+  "fully_proven_count": null,
+  "inherited_subprogram_cap": 2048,
+  "upstream_256_tested": false,
+  "initial_host_script_syntax_failures": 1
+}

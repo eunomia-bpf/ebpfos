@@ -95,8 +95,8 @@ seven compressed files) and
 diagnostic rows and 69 final rows.
 [Worker-stream CSV](ticket-streams.csv): 256 rows, 22,418 bytes.
 Raw is compressed, checksums pass and raw is retained. Lessons:
-[XADD locking](../../../../../docs/lessons/memory-xadd-needs-lock-for-shared-tickets.md)
-and [the existing no_llseek trap](../../../../../docs/lessons/removed-no-llseek-fixture.md).
+[XADD locking](../../../../../archive/lessons/memory-xadd-needs-lock-for-shared-tickets.md)
+and [the existing no_llseek trap](../../../../../archive/lessons/removed-no-llseek-fixture.md).
 No canonical IR, BTF or image was copied or changed. No whole-image batch ran.
 
 ```sh

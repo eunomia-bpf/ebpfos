@@ -68,7 +68,7 @@ The [image-revision trap handler](https://github.com/eunomia-bpf/ebpfos-linux/bl
 passes zero and reaches stock fixup after notification. The
 [default fixup](https://github.com/eunomia-bpf/ebpfos-linux/blob/b809cfaaf37b/arch/x86/mm/extable.c)
 redirects IP; the native continuation defines status=1.
-[Lesson](../../../../../docs/lessons/divide-error-is-not-just-zero-divisor.md).
+[Lesson](../../../../../archive/lessons/divide-error-is-not-just-zero-divisor.md).
 
 This tests native assembly, not invalid C division. No compiler lowering,
 verifier/JIT, BPF program or compiled component ran; no product/kernel path
@@ -92,7 +92,7 @@ insertion broke base64 decoding with `Invalid base64-encoded string: number
 of data characters (31437) cannot be 1 more than a multiple of 4`. No original
 decoded archive existed. Removing only that insertion recovered a separate
 archive with its full gzip checksum passing; no guest rerun or log loss.
-[Existing transport lesson](../../../../../docs/lessons/interleaved-serial-records.md).
+[Existing transport lesson](../../../../../archive/lessons/interleaved-serial-records.md).
 
 All 770 kernel setup/case/result records match extracted fields. Adjacent
 [measurements.csv](measurements.csv) commits **775 rows / 141,500 bytes**:

@@ -13,7 +13,7 @@ compiler-plugin build, admission or execution was performed.
 The source review also found that a faulting MOV call has a memory address
 and a separate status pointer, while `ebpfos.koperation.memory` describes
 only the memory operand. That annotation is not a complete call effect.
-[Lesson](../../docs/lessons/operand-footprint-not-call-effects.md).
+[Lesson](../../archive/lessons/operand-footprint-not-call-effects.md).
 All four product edits were withdrawn; APIC and clock remain open.
 
 Raw: `results/sc-operation-effects-20261010/` (`withdrawn.patch`,

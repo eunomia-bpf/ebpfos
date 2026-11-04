@@ -109,7 +109,7 @@ The direct BTF diagnostic and function-count check protect this observed loss
 of independent contracts. No missing-BTF load is counted as a successful
 experiment. The report's initial expected refusal wording also differed from
 the actual kernel message; it was corrected to retain that exact diagnostic.
-[Failed-attempt extract](attempts.csv), [existing debug lesson](../../../../../docs/lessons/debug-type-recovery.md).
+[Failed-attempt extract](attempts.csv), [existing debug lesson](../../../../../archive/lessons/debug-type-recovery.md).
 
 
 After analysis and CSV push `34a8b745c`, the completed raw tree was retired

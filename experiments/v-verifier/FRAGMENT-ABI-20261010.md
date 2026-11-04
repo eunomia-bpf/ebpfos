@@ -28,5 +28,5 @@ The successful KVM control starts from the native frontend's actual ABI.
 The final compiler reproduces exactly its executed bitcode and object.
 LLVM 18.1.3/BPF v3; verifier rules and limits unchanged. Native canonical Linux
 and test-run-enabled Linux 7.1.8 #108 boot separately; identities are in the CSV.
-The [lesson](../../docs/lessons/scalarized-integer-record-arguments.md) records
+The [lesson](../../archive/lessons/scalarized-integer-record-arguments.md) records
 the frontend and declaration traps.

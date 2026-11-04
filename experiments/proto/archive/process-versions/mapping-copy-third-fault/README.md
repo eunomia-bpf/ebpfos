@@ -29,7 +29,7 @@ Linux's deferred fput path explains this further dependency. Native writers
 and module references kept code resident; no component retirement ran.
 
 [Analysis](analysis.md), [56-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/faulting-mapping-copies.md#px1-mapping-copy-third-fault).
+[lesson](../../../../../archive/lessons/faulting-mapping-copies.md#px1-mapping-copy-third-fault).
 Raw: [`results/px1-mapping-copy-third-fault-20261010a/`](../../../../../results/px1-mapping-copy-third-fault-20261010a),
 compressed, untracked and retained. Existing image read in place; temporary
 builds removed. No whole-image batch ran.

@@ -29,12 +29,12 @@ and the LLVM storage layout. No other pointer argument receives a contract
 without its source prototype. Ambiguous, signed-mismatched, nested or pointer
 records are refused by this fallback. Coerced aggregate returns and general
 by-value arguments remain unsupported. See the [design and soundness
-argument](../../docs/history/2026-10-10-kernel-writes-before-typed-control.md#caller-owned-aggregate-return-storage).
+argument](../../archive/history/2026-10-10-kernel-writes-before-typed-control.md#caller-owned-aggregate-return-storage).
 
 ## Open problems and evidence
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: [results/u-rtc-return-closures-20261007.tar.gz (record)](../../docs/history/data/u-rtc-return-closures-20261007.tar.gz.md), `results/u-rtc-return-closures-20261007`.
+Recorded raw evidence: [results/u-rtc-return-closures-20261007.tar.gz (record)](../../archive/history/data/u-rtc-return-closures-20261007.tar.gz.md), `results/u-rtc-return-closures-20261007`.
 
-[Full technical record and rounds](../../docs/history/2026-10-10-u-imports-rounds.md#rtc-return-closures).
+[Full technical record and rounds](../../archive/history/2026-10-10-u-imports-rounds.md#rtc-return-closures).

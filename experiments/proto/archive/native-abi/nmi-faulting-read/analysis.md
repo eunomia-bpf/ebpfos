@@ -70,7 +70,7 @@ All attempts are retained, with [attempts.csv](attempts.csv) and
 | `20261011-02` | Native 2,560 pass. Typed admission passes at 780 processed instructions, but controller returns 5 before attachment: `.bss` and constant `.rodata` are both maps. Compiled execution absent. | Select the counters map by its distinct fixture extent. |
 | `20261011-03` | All three guests pass. Typed 780 processed / 40 states; helper 819 processed / 42 states. | Final measured setup. |
 
-The [return-register lesson](../../../../../docs/lessons/void-subprogram-return-register.md)
+The [return-register lesson](../../../../../archive/lessons/void-subprogram-return-register.md)
 records the new compiler/verifier trap; the map-selection stop is a controller
 error, not failed admission or execution. Run 02 and 03 use the same typed body;
 only the controller's map selection changed. The helper guest was not started

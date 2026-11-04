@@ -63,7 +63,7 @@ Only account_system_time, need_active_balance and __flush_tlb_all are replaced;
 their callers remain native. Earlier broader protocols recorded native
 account_system_time calls but no compiled calls. [Prior counts](prior-entry-counts.csv).
 This narrower replacement set recovers actual compiled entry observations.
-Inlined copies in compiled callers are a possible explanation; these experiments
+Inlined copies in compiled callers are a possible explanation; these archive
 do not isolate that cause. They use a separate profile and do not pool its
 prices with broader replacement sets.
 

@@ -820,7 +820,7 @@
   },
   "unique_source_comparisons": 22,
   "checker_invocations_here": 22,
-  "WK_current_frozen_report": "experiments/archive/wk/wk-change-current-frozen-20261027",
+  "WK_current_frozen_report": "archive/experiments/wk/wk-change-current-frozen-20261027",
   "new_compiler_binary": false,
   "new_framework_code": false,
   "new_kernel_build": false,

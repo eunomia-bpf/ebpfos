@@ -87,7 +87,7 @@ not test an admitted compiled replacement, clear, permission change, INVLPG,
 remote shootdown or page reclamation. Linux's native MM code remains the test
 carrier, not an implementation or fallback for an eBPFOS MM component.
 Field authority and bounds still cannot turn scalar PFN bits into proof of a
-live permitted mapping. The [existing PTE lesson](../../../../../docs/lessons/page-table-type-does-not-prove-mapping.md)
+live permitted mapping. The [existing PTE lesson](../../../../../archive/lessons/page-table-type-does-not-prove-mapping.md)
 retains that distinction. Compiled stack transfer and typed per-CPU producers
 also remain open; this result supplies neither contract.
 

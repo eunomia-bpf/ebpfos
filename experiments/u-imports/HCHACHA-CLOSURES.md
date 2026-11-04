@@ -6,7 +6,7 @@ This is a retained report snapshot. Current whole-image admission is tracked by 
 
 The retained code audit found no further native-route implementation in
 `tools/`, `runtime/` or `kernel/kernel/ebpfos/`. Prior removal/build/regression
-evidence is in the [removal record](../../docs/history/2026-10-06-transitional-removal.md).
+evidence is in the [removal record](../../archive/history/2026-10-06-transitional-removal.md).
 No native caller argument helper is introduced.
 
 The generic C++ source-write analysis now records byte footprints for buffers
@@ -37,6 +37,6 @@ output storage, with surrounding guards; no live native object is used.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded raw evidence: [results/u-hchacha-closures-20261007.tar.gz (record)](../../docs/history/data/u-hchacha-closures-20261007.tar.gz.md), `results/u-hchacha-closures-20261007/repeat`.
+Recorded raw evidence: [results/u-hchacha-closures-20261007.tar.gz (record)](../../archive/history/data/u-hchacha-closures-20261007.tar.gz.md), `results/u-hchacha-closures-20261007/repeat`.
 
-[Full technical record and rounds](../../docs/history/2026-10-10-u-imports-rounds.md#hchacha-closures).
+[Full technical record and rounds](../../archive/history/2026-10-10-u-imports-rounds.md#hchacha-closures).

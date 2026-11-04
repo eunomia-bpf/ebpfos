@@ -81,7 +81,7 @@ carry chains, other processors and compiled replacements remain unmeasured.
 build inputs/logs, module/disassembly, console, original guest archive,
 commands, configuration/compiler facts and audit summary.
 [Adjacent CSV](measurements.csv): 516 data rows, 175,011 bytes.
-[Lesson](../../../../../docs/lessons/mulx-input-snapshot-and-high-destination.md).
+[Lesson](../../../../../archive/lessons/mulx-input-snapshot-and-high-destination.md).
 Canonical IR, BTF and images were neither copied nor changed. No whole-image
 batch ran.
 

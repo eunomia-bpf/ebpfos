@@ -36,7 +36,7 @@ shared-word control shows only its finite completion order, not general drain.
 [Analysis](analysis.md), [cases](cases.csv), [stages](stages.csv),
 [reports](reports.csv), [summary](summary.csv), [attempts](attempts.csv),
 [admission](admission.csv), [maps](maps.csv), [layouts](layouts.csv) and the
-[extended lesson](../../../../../docs/lessons/migration-claim-versus-ready.md).
+[extended lesson](../../../../../archive/lessons/migration-claim-versus-ready.md).
 Compressed raw remains under
 `results/proto-migration-access-overlapping-submissions-20261011-01/`.
 

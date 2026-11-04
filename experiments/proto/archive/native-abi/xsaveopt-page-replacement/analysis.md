@@ -149,7 +149,7 @@ The longest raw line is 425 characters. CSV retains frame numbers, PTEs,
 markers, addresses, words, headers, verdicts, bitmaps/counts and timings;
 full images remain compressed raw.
 
-This extends the [existing restore-history lesson](../../../../../docs/lessons/xsave-memory-effects.md#xsaveopt-destination-depends-on-restore-history).
+This extends the [existing restore-history lesson](../../../../../archive/lessons/xsave-memory-effects.md#xsaveopt-destination-depends-on-restore-history).
 Only AVX extends legacy state, and compacted/standard AVX offsets coincide.
 There is no larger-layout, context-switch, remote-TLB, altered-image restore,
 fault atomicity, interrupt-side ownership, stock admission or boot result.

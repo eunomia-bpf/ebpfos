@@ -1,6 +1,6 @@
 # Retained assembly census fields
 
-[Recovery analysis/CSV](../../docs/history/wk-runs/wk-input-recovery-20261013.md)
+[Recovery analysis/CSV](../../archive/history/wk-runs/wk-input-recovery-20261013.md)
 records the actual host check under `results/wk-input-recovery-20261013/`.
 The adjacent 88,977-byte CSV retains all seven field families consumed by
 `prepare-batch.py`: function, size, address, closures blocked, source candidates,

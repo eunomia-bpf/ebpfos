@@ -28,7 +28,7 @@ The direct reverse-order control answers this fixture's question and is not
 a general rollback implementation or an API performance baseline.
 
 [Analysis](analysis.md), [66-record CSV](measurements.csv), and
-[lesson](../../../../../docs/lessons/px1-notifier-dependent-inverses.md).
+[lesson](../../../../../archive/lessons/px1-notifier-dependent-inverses.md).
 Raw: `results/px1-notifier-dependent-inverses-20261010a/`, compressed, retained
 and untracked. The first build and KVM run succeeded. No whole-image batch ran.
 Reproduce from the repository root:

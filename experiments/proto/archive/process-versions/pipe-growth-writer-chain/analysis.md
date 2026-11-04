@@ -127,7 +127,7 @@ space. The experiment has not executed such a restart; that changed-path
 consequence is a source-derived hypothesis. A fresh small writer arriving
 while the third remains asleep is the next discriminating control.
 
-This extends the existing [ring-resize wake/recheck lesson](../../../../../docs/lessons/px1-sleeping-pipe-ring-resize.md).
+This extends the existing [ring-resize wake/recheck lesson](../../../../../archive/lessons/px1-sleeping-pipe-ring-resize.md).
 No new lesson or index entry duplicates that problem. The observations do not
 establish general writer fairness, arbitrary mixed-size behavior, in-flight
 signals/faults, BTF migration, rollback, RCU quiescence, compiled waits,

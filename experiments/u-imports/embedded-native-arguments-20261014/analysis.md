@@ -16,7 +16,7 @@ other objects and all 26 write-authority tables are byte-identical.
 [The complete paired verdicts and representative records](data.csv) retain
 these distinctions. No original BusyBox function execution is claimed.
 
-WK's newer [125904Z run](../../../docs/history/wk-runs/wk-busybox-open-scope-20261014T125904Z-result/analysis.md)
+WK's newer [125904Z run](../../../archive/history/wk-runs/wk-busybox-open-scope-20261014T125904Z-result/analysis.md)
 leaves **19 ownership failures**, still the largest U group, among 51 U
 failures. All 19 are included in this 26-root selection. Seven earlier U
 ownership rows moved to other causes/owners; no admission count changed.

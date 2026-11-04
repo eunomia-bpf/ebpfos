@@ -20,7 +20,7 @@ the callback's mutex took 5.430–7.208 ms, including a deliberate 5 ms hold.
 
 **What it teaches:** disarming current work does not close its producer's
 rearm path. A flag checked before a wait cannot authorize a later rearm
-after removal starts. [Lesson](../../../../../docs/lessons/timer-lifetime-and-deadlines.md#px1-timer-rearm-after-disarm).
+after removal starts. [Lesson](../../../../../archive/lessons/timer-lifetime-and-deadlines.md#px1-timer-rearm-after-disarm).
 
 [Analysis](analysis.md) cites
 [the compressed raw run](../../../../../results/px1-posix-timer-rearm-stop-20261010a).

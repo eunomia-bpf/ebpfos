@@ -27,7 +27,7 @@ no eBPF or component replacement and gives no uninstrumented timing guarantee.
 
 [Analysis](analysis.md), [32-row CSV](measurements.csv),
 [failed-build CSV](build-diagnostic.csv),
-[lesson](../../../../../docs/lessons/scm-rights-lifetimes.md#px1-scm-rights-cycle-collection).
+[lesson](../../../../../archive/lessons/scm-rights-lifetimes.md#px1-scm-rights-cycle-collection).
 Raw: [`results/px1-scm-rights-cycle-collection-20261010b/`](../../../../../results/px1-scm-rights-cycle-collection-20261010b)
 and the [failed host build](../../../../../results/px1-scm-rights-cycle-collection-20261010a),
 retained compressed and untracked. Existing image read in place; temporary

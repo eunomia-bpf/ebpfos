@@ -1386,7 +1386,7 @@ bodies and is not inserted into a Linux call path. A real KVM run admits these
 functions through the ordinary verifier, observes their JIT code, and compares
 calls with native compilation of the same bodies, including high-bit and
 boundary values. It also reads the retained key while another thread repeatedly
-updates the record's private word. These are finite differential experiments,
+updates the record's private word. These are finite differential archive,
 separate from the all-value ISA/byte proofs. They do not prove the JIT, native
 ABI, caller ownership or a whole-kernel execution bridge. LLVM parsing and ELF
 extraction remain trusted inputs to the restricted source interpretation; the
@@ -1468,7 +1468,7 @@ both updated fields, then interleaves actual private BPF stores with retained
 reads and checks the final private value. This concurrent writer changes only
 its private field, rather than replacing the whole record through a host map
 update. Test counters and synchronization remain outside the original leaves.
-These finite experiments support the restricted instance and do not discharge
+These finite archive support the restricted instance and do not discharge
 the frontend, extraction, native ownership/ABI or JIT correspondence contracts.
 
 \begin{theorem}[Exported fields realize byte-system actions]
@@ -1503,7 +1503,7 @@ readers and a new-layout writer. It transfers a finite payload at stopped
 call boundaries, checks the added default, executes the new writer, changes
 current private data in the live map, and returns using that live payload.
 Retained old code reads the current value, including the unsigned wrap case.
-Both returned fields are checked. These are finite differential experiments;
+Both returned fields are checked. These are finite differential archive;
 the cold C copy helpers have no asserted whole-function compiler proof. The
 fixture does not establish arbitrary native kernel entry/type publication,
 all-population migration, allocation or pointer correspondence.
@@ -1564,7 +1564,7 @@ native \texttt{finite\_records.c} loops illustrate stopped conversions using
 original payload helpers and separate arrays. In KVM the example exercises
 counts zero through 257, exact unchanged byte return, updates of both current
 retained fields, changed added fields and neighboring guards. These are finite
-experiments; native allocation and C-loop/compiler extraction remain open.
+archive; native allocation and C-loop/compiler extraction remain open.
 
 \begin{theorem}[Concrete joined in-place host epochs]
 \lean{Replacement.Plugin.InPlaceHost.grow_unique} and
@@ -1587,7 +1587,7 @@ global state. The native same-array example exercises counts zero through 257,
 both retained fields, wrapping current updates, unchanged byte-exact return
 from zero spare capacity, compaction's retained tail, explicit clearing,
 added-field independence and neighboring guards. These are finite native
-experiments, not a proof of C-loop extraction or allocation/pointer lifetimes.
+archive, not a proof of C-loop extraction or allocation/pointer lifetimes.
 
 \lean{Replacement.Plugin.Words.source_widths} discharges source width for the
 existing tenant body. \lean{Replacement.Plugin.Words.tenant_byte_guarantees}

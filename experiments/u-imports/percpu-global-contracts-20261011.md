@@ -16,7 +16,7 @@ Raw **`results/u-percpu-global-contracts-20261011/`**, compressed and retained;
 [differential CSV](percpu-global-contracts-20261011-differential.csv).
 Canonical Clang final: **77 cases, 21 admit / 56 reject**, with matching native
 field tags, unchanged configuration and no private fixture.
-[Committed build and queued WK handoff](../../docs/history/wk-runs/wk-typed-store-image-5c4c21634.md).
+[Committed build and queued WK handoff](../../archive/history/wk-runs/wk-typed-store-image-5c4c21634.md).
 GCC final: **62 required cases, 17 admit / 45 reject**; 15 additional primitive
 loads are diagnostics with absent native field tags, **not** qualified safety
 controls. Actual program BTF

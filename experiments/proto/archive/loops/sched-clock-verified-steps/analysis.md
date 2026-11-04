@@ -109,8 +109,8 @@ Retained failures are separate from that result:
   forms admit and all comparisons pass. No source loop mask or truncation
   is introduced by the reader repair.
 
-These update the existing [loader-section lesson](../../../../../docs/lessons/libbpf-program-section-recognition.md)
-and [checked-operand lesson](../../../../../docs/lessons/px2-guarded-count-range-lost-before-loop.md).
+These update the existing [loader-section lesson](../../../../../archive/lessons/libbpf-program-section-recognition.md)
+and [checked-operand lesson](../../../../../archive/lessons/px2-guarded-count-range-lost-before-loop.md).
 LLVM/Clang 18.1.3, BPF v3, QEMU 8.2.2, KVM/four CPUs/1 GiB. All executed
 guests use Linux 7.1.8 `b809cfaaf37b-dirty` #63, GCC 13.3.0, built October 3.
 Recorded diagnostic stock-verifier image:

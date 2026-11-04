@@ -76,7 +76,7 @@ complete cases, and the compiled arm does not run. The corrected test uses
 fresh boundaries and passes both guests. Both attempts and their sources
 remain: `results/pp-fork-20261016-01/` and `-02/`.
 [Attempts](fork-data/attempts.csv). The existing
-[mapping-split lesson](../../docs/lessons/px1-mapping-split-owners.md) records
+[mapping-split lesson](../../archive/lessons/px1-mapping-split-owners.md) records
 the recurrence rather than introducing a new rule.
 
 Actual tools remain GCC13.3 and Clang/LLVM18.1.3, with the existing

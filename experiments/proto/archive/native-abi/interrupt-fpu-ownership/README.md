@@ -62,7 +62,7 @@ masked. The tested FPU scope sets both conditions, so this control does not
 isolate their individual contribution. [Image-revision x86 implementation](https://github.com/eunomia-bpf/ebpfos-linux/blob/b809cfaaf37b/arch/x86/kernel/fpu/core.c).
 Preserve the source's FPU ownership and exclusion protocol when lifting
 machine operations; non-sleepable entry and disabled IRQs alone do not
-establish permission. [Lesson](../../../../../docs/lessons/hardirq-simd-inherits-fpu-ownership.md).
+establish permission. [Lesson](../../../../../archive/lessons/hardirq-simd-inherits-fpu-ownership.md).
 These are x86 native observations, not a stock BPF context contract or a
 general guarantee that the portable FPU API supports interrupt calls.
 [Portable API documentation](https://docs.kernel.org/core-api/floating-point.html).

@@ -28,7 +28,7 @@ has behavior beyond one Boolean. This isolates stored state before future
 waits; saved old producers, concurrent users, waiter transfer, BTF migration,
 code retirement and compiled eBPF are untested. See [analysis](analysis.md),
 [CSV](measurements.csv) and
-[lesson](../../../../../docs/lessons/px1-completion-state-transfer.md).
+[lesson](../../../../../archive/lessons/px1-completion-state-transfer.md).
 
 **Raw path.** `results/px1-completion-state-transfer-20261010a/` is retained
 untracked and compressed. Analysis and the adjacent 102,372-byte CSV are

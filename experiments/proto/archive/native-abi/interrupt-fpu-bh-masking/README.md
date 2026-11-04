@@ -59,7 +59,7 @@ without an active task FPU scope and its persistence across inner release.
 [Image-revision x86 implementation](https://github.com/eunomia-bpf/ebpfos-linux/blob/b809cfaaf37b/arch/x86/kernel/fpu/core.c).
 Preserve context predicates and their nesting when compiling machine
 operations; a scalar permission observed in one context cannot replace the
-source check in another. [Lesson](../../../../../docs/lessons/task-fpu-permission-versus-masked-hardirq.md).
+source check in another. [Lesson](../../../../../archive/lessons/task-fpu-permission-versus-masked-hardirq.md).
 This native x86 control supplies no stock BPF context contract, NMI result,
 PREEMPT_RT behavior or portable interrupt-side FPU guarantee; the
 [generic API](https://docs.kernel.org/core-api/floating-point.html) guarantees

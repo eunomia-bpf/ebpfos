@@ -18,7 +18,7 @@ cost cells](refresh-data/functions.csv), [123 candidate source outcomes](refresh
 [actual JIT root extents](refresh-data/jit-roots.csv) and
 [field controls](refresh-data/field-controls.csv) retain the observations.
 
-WK's [retained source handoff](../../docs/history/wk-runs/wk-on-demand-link-20261016T0345Z/analysis.md)
+WK's [retained source handoff](../../archive/history/wk-runs/wk-on-demand-link-20261016T0345Z/analysis.md)
 identifies123 own-body admissions absent from its preceding RT join. Consume
 those exact compressed source inputs from
 `results/wk-sched-compiler-refresh-20261016T013806Z/sched/admitted-sources.zip`.

@@ -73,7 +73,7 @@ coordination and scheduling and are not instruction costs. There were no
 host compiler warnings or guest BUG/WARNING records, and no rerun or recovery.
 Adjacent [measurements.csv](measurements.csv), **68 rows / 8,129 bytes**,
 contains 15 batches, 48 initial stale samples, mapping, result, CPU, notice
-and exit. All raw is retained. [Lesson](../../../../../docs/lessons/invalidation-position-versus-store-completion.md).
+and exit. All raw is retained. [Lesson](../../../../../archive/lessons/invalidation-position-versus-store-completion.md).
 
 Reproduce: `python3 experiments/proto/archive/native-abi/invlpg-completion-order/run.py --out
 results/px3-invlpg-completion-order-<unique-run>`; `--extract-only` boots no guest.

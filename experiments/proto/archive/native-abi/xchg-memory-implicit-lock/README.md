@@ -103,8 +103,8 @@ six compressed raw files) and
 original failed source, build inputs/logs, module/disassembly, console/archive,
 commands, configuration/compiler facts and independent audit. All compressed
 checksums pass; raw is retained. Lessons:
-[implicit locking](../../../../../docs/lessons/memory-xchg-is-atomic-without-lock-prefix.md)
-and [the current macro](../../../../../docs/lessons/linux-current-macro-is-not-a-local-variable.md).
+[implicit locking](../../../../../archive/lessons/memory-xchg-is-atomic-without-lock-prefix.md)
+and [the current macro](../../../../../archive/lessons/linux-current-macro-is-not-a-local-variable.md).
 No canonical IR, BTF or image was copied or changed. No whole-image batch ran.
 
 ```sh

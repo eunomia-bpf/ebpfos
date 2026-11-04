@@ -77,5 +77,5 @@ that single run; no other result directory was created.
 
 Reproduce: `python3 experiments/proto/archive/native-abi/async-call-record-reuse/run.py --out
 results/<new-run>`. No whole-image BPF batch is run.
-[Lesson](../../../../../docs/lessons/async-csd-reuse-overlaps-callbacks.md);
+[Lesson](../../../../../archive/lessons/async-csd-reuse-overlaps-callbacks.md);
 [earlier remote-invalidation control](../remote-tlb-completion/README.md).

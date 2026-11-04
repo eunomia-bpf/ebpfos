@@ -91,7 +91,7 @@ rebuilding the kernel. Native and compiled final arms both pass independently.
 **New functions linked in place: 0** (one existing function, both existing
 graphs). Per-call cost is unmeasured. The prior adaptive getgroups and residency
 uniform controls still defeat the stronger usefulness claim; this run does
-not reopen those closed negative experiments. Full mutable-state compatibility,
+not reopen those closed negative archive. Full mutable-state compatibility,
 a useful conflicting-policy application pair and automatic evolution of a new
 stateful component remain unaccepted.
 

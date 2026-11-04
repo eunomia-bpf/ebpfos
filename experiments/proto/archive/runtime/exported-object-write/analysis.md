@@ -79,7 +79,7 @@ helper has 16 / 96 / one, with 14 processed instructions and zero states.
 All candidates are bound and executed. The first host build and both boots
 pass; `attempts.csv` contains two completed guest rows and no failed attempt.
 
-This extends the existing [escaped-reference lesson](../../../../../docs/lessons/px1-rollback-published-reference.md)
+This extends the existing [escaped-reference lesson](../../../../../archive/lessons/px1-rollback-published-reference.md)
 to compiled successful publication. Waiting for the known consumer before
 copying works for this ordered control; joining only its producer does not.
 No product gate or migration algorithm is added. General alias enumeration,

@@ -54,7 +54,7 @@ verifier, JIT, bytecode or the runtime's switching protocol.
 **Image limitation:** direct disassembly of this retained RT image finds
 `cmp $0x800,%rax` at `ffffffff8151c602` in `add_subprog`.
 [Limit extract](verifier-limit.csv) records its historical 2048 cap and the
-upstream parent's 256. This confirms the [WK finding](../../../../../docs/history/wk-runs/wk-subprogram-limit-readback-20261016T0033Z.md)
+upstream parent's 256. This confirms the [WK finding](../../../../../archive/history/wk-runs/wk-subprogram-limit-readback-20261016T0033Z.md)
 for this additional older RT image too. No limit is increased here, but
 these loads are not evidence of upstream-limit verification. Their function
 counts are below 256; no replay on a coherent 256-cap image was performed.

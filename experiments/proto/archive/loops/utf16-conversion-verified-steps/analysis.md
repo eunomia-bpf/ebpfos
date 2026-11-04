@@ -58,8 +58,8 @@ The fifth initial argument is staged separately in private map data and
 captured once; all saved values use the unchanged generic cut. The writer
 repair affects only private bounded storage, not source conversion, output
 capacity, loop cuts or verifier semantics. Existing lessons record the
-[checked-operand recurrence](../../../../docs/lessons/px2-guarded-count-range-lost-before-loop.md)
-and [function-info recurrence](../../../../docs/lessons/unnamed-btf-function-parameters.md).
+[checked-operand recurrence](../../../../archive/lessons/px2-guarded-count-range-lost-before-loop.md)
+and [function-info recurrence](../../../../archive/lessons/unnamed-btf-function-parameters.md).
 
 LLVM/Clang 18.1.3 and QEMU 8.2.2 use the existing GCC 13.3.0 Linux #63 dirty
 diagnostic image, distinct from WK's L1 context. Unrelated module assembly is

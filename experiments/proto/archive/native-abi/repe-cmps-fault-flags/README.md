@@ -37,7 +37,7 @@ stopped after 49 cases with one failed flag assertion, no timers, and 130
 completed comparisons. The guest exited 1. Its 98 retained cases, original
 error and CPU-2 clock-watchdog notice remain in the CSV; `initial-probe.c.gz`
 retains the executed source. BusyBox's documented
-[failed-init fallback](../../../../../docs/lessons/busybox-insmod-retries-failed-module-init.md)
+[failed-init fallback](../../../../../archive/lessons/busybox-insmod-retries-failed-module-init.md)
 explains the two initializations; syscall identities were not traced here.
 
 Run `02` keeps the same instructions and fixtures, checks the known normal
@@ -111,7 +111,7 @@ both failed initializations and the complete final run. This analysis cites
 complete guest archives, build logs, modules/disassemblies, frozen headers,
 config/compiler facts, commands and audit summaries remain retained.
 Canonical IR, BTF and images were neither copied nor changed. No whole-image
-batch ran. [Lesson](../../../../../docs/lessons/repe-cmps-guest-fault-state.md).
+batch ran. [Lesson](../../../../../archive/lessons/repe-cmps-guest-fault-state.md).
 
 ```sh
 python3 experiments/proto/archive/native-abi/repe-cmps-fault-flags/run.py \

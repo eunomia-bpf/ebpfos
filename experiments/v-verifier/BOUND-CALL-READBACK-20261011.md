@@ -4,7 +4,7 @@
 |---|---|---|
 | Existing complete memory-helper inlining | WK pending; `__register_sysctl_table` and `insert_header` still compile with WK `052645` lowering | Existing [8,192-pair separate native/eBPF control](MEMORY-CALL-ABI-20261011.md); no new KVM execution |
 | Proposed explicit hidden-visibility binding test | Withheld: identical prepared bitcode, zero compilation gain | Not run |
-| Existing unused-object argument repair | WK [49-root selected tail](../../docs/history/wk-runs/wk-early-losses-20261011T0716.md) confirms `bad_inode_rename2` admission and selected closure | Existing [8,192-pair control](UNUSED-OBJECT-ABI-20261011.md) |
+| Existing unused-object argument repair | WK [49-root selected tail](../../archive/history/wk-runs/wk-early-losses-20261011T0716.md) confirms `bad_inode_rename2` admission and selected closure | Existing [8,192-pair control](UNUSED-OBJECT-ABI-20261011.md) |
 
 WK's current compilation checkpoint has 77 argument-ABI failures. A scoped
 readback of three actual sysctl definitions retains the original helper

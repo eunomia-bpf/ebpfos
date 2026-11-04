@@ -88,7 +88,7 @@ MMIO behavior, user-address behavior, NMI recovery or compiled replacements.
 including full guest logs, module, disassembly, build diagnostics and audit.
 The adjacent [CSV](measurements.csv) has 324 rows / 93,109 bytes, retaining
 every call, saved register, fault code, context and timing. Raw checksums pass;
-raw remains retained. The [lesson](../../../../../docs/lessons/cache-flush-is-not-a-nonfaulting-prefetch.md)
+raw remains retained. The [lesson](../../../../../archive/lessons/cache-flush-is-not-a-nonfaulting-prefetch.md)
 records the differing machine effects. No canonical IR, BTF or image was
 copied or changed. No whole-image batch ran.
 

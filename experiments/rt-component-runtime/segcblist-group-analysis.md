@@ -15,7 +15,7 @@ trace records six and sixteen calls respectively. Prepared units 5931/5932
 contain their complete bodies, no indirect calls, no assembly and no native
 imports. Their length-moving helper is already inlined and is not a third
 credited member. Both appear in the open-boundary measurement's source list;
-[the new scoped measurement](../../docs/history/wk-runs/wk-busybox-open-scoped-20261014.md)
+[the new scoped measurement](../../archive/history/wk-runs/wk-busybox-open-scoped-20261014.md)
 is still pending at this publication.
 
 ## Loading, storage and calls

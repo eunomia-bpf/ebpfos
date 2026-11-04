@@ -51,7 +51,7 @@ entry state for software to establish. Calling ordinary compiled code too
 early can put its return address and locals in user memory. SWAPGS changes
 the virtual base, but the active page tables still determine the physical
 owner reached. Entry compilation must preserve the separate GS, CR3 and stack
-transitions. See the [lesson](../../../../../docs/lessons/syscall-entry-mixed-machine-state.md).
+transitions. See the [lesson](../../../../../archive/lessons/syscall-entry-mixed-machine-state.md).
 
 Scope: native C++/assembly, Clang 18.1.3, KVM API 12 on host Linux
 `6.8.0-124-generic` #124-Ubuntu. No Linux guest entry, BPF verifier/JIT, custom

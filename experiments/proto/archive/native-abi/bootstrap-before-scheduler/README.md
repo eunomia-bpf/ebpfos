@@ -53,7 +53,7 @@ execution or the bad-pointer control.
 **What it teaches.** `bpf_check()` unconditionally reads `ktime_get_ns()` at
 entry. Initialized timekeeping, rather than IRQ enable, is the measured
 prerequisite here. The initial text-patching hypothesis was never reached.
-See [the clock lesson](../../../../../docs/lessons/bootstrap-verifier-clock-dependency.md)
+See [the clock lesson](../../../../../archive/lessons/bootstrap-verifier-clock-dependency.md)
 and [the source-overlay recurrence](../../../../../docs/lessons/frozen-compiler-header-layout.md).
 This is a bounded native-loader experiment. It does not
 compile the verifier/JIT to eBPF, find an earliest point across configurations,

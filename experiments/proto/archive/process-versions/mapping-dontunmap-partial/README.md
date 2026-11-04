@@ -27,7 +27,7 @@ with their original offsets and methods. This is a native diagnostic, with
 no eBPF replacement or frame-quiescence proof.
 
 [Analysis](analysis.md), [48-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/px1-mapping-dontunmap-partial.md).
+[lesson](../../../../../archive/lessons/px1-mapping-dontunmap-partial.md).
 Raw: [`results/px1-mapping-dontunmap-partial-20261010a/`](../../../../../results/px1-mapping-dontunmap-partial-20261010a),
 retained compressed and untracked. Existing image read in place; temporary
 builds removed. No whole-image batch ran.

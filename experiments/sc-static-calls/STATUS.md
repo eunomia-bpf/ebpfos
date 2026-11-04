@@ -39,7 +39,7 @@ closure-complete** out of 20,965. Its mixed compiler delta is
 +5 / -10 / -8; no isolated SC credit. APIC read/write
 remain open, blocking **12,631 / 12,630** overlapping compiled closures;
 unresolved indirect target sets still stop **2,189** bodies.
-[WK analysis and CSV](../../docs/history/wk-runs/wk-20261011T210138Z.md).
+[WK analysis and CSV](../../archive/history/wk-runs/wk-20261011T210138Z.md).
 
 The selected-area, selected-container, source-merge, finite-field pointee and
 frozen offset/callable-value rules have no isolated admission or closure delta
@@ -71,6 +71,6 @@ Rule ledger (rule → functions newly admitted → differential test):
 ## Links
 
 - [Ranking](PRIORITY.md); [source-effect prerequisites](effect-prerequisites.md)
-- Older status narrative, candidate detail and the archived 2026-10-10-era ledger rows: [SC status detail before condense](../../docs/history/2026-10-11-sc-static-calls-status-detail.md)
+- Older status narrative, candidate detail and the archived 2026-10-10-era ledger rows: [SC status detail before condense](../../archive/history/2026-10-11-sc-static-calls-status-detail.md)
 - Raw: `results/sc-hub-source-20261010.tar.gz`, `results/sc-key-escape-20261010.tar.gz`, `results/sc-core-container-effects-20261010.tar.gz`, `results/sc-hub-verdicts-20261010.tar.gz`, `results/sc-wk-hubs-20261010.tar.gz`
 - Committed extracts: `source-effects-20261010.csv`, `wk-001808-summary.csv`, `wk-001808-losses.csv`, `wk-001808-targets.csv`

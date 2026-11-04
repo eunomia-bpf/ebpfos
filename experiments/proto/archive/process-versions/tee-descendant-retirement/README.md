@@ -28,7 +28,7 @@ a later descendant's stored call target. The before-copy control shows that
 a descendant inherits the binding present when duplication occurs.
 
 **Evidence.** [Analysis](analysis.md), [key data](measurements.csv) and
-[lesson](../../../../../docs/lessons/px1-tee-descendant-retirement.md).
+[lesson](../../../../../archive/lessons/px1-tee-descendant-retirement.md).
 Raw: `results/px1-tee-descendant-retirement-20261010a/`, five compressed files,
 55,323 bytes, retained. The adjacent CSV has 75 records, 94,579 bytes. The
 first build, KVM execution and extraction passed. No whole-image batch ran.

@@ -21,7 +21,7 @@ host builds, plugin registration, obsolete unit selection and recovered
 first-source snapshots remain recorded. Guests were bounded, parent-owned
 and powered off. Canonical assets stayed in place.
 
-WK [containing scope/CSV](../../docs/history/wk-runs/wk-hubs-20261012T163236428240Z.md)
+WK [containing scope/CSV](../../archive/history/wk-runs/wk-hubs-20261012T163236428240Z.md)
 records +1 compiled / +0 own-body admitted / +0 closed on its matched hub
 population. V continues the nullable-buffer contract.
 

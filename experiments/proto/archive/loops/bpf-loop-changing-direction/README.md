@@ -78,7 +78,7 @@ Both IR entries have one switch and three conditional branches; ELF has 11
 versus ten conditionals and eight calls. Call layout/order differs too, so
 this does not isolate a branch's cost or establish a pruning mechanism.
 All ten LLVM stack frames are zero. Native entries are each 279 bytes; equal
-lengths do not establish byte equality. [Lesson](../../../../../docs/lessons/px2-changing-direction-hits-verifier-budget.md)
+lengths do not establish byte equality. [Lesson](../../../../../archive/lessons/px2-changing-direction-hits-verifier-budget.md)
 retains the remaining code counts.
 
 **What it teaches:** A loop can have a small explicit count, bounded ring
@@ -87,7 +87,7 @@ Per-visit direction changes admit in the arithmetic fixture, while the
 source-equivalent branch fixture fails. Representing the circular arithmetic
 differently changes compiler layout and verifier work substantially. This
 does not authorize a generic kernel rewrite or establish WK admission gain.
-See the [lesson](../../../../../docs/lessons/px2-changing-direction-hits-verifier-budget.md).
+See the [lesson](../../../../../archive/lessons/px2-changing-direction-hits-verifier-budget.md).
 A next question is how much smaller the branch form's maximum visit count
 must be before the stock verifier admits it.
 

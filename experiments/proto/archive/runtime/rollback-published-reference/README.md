@@ -30,7 +30,7 @@ Reloading selected the restored object here, but changes a saved-reference
 operation's behavior and is not a general rollback repair.
 
 [Analysis](analysis.md), [50-record CSV](measurements.csv), and
-[lesson](../../../../../docs/lessons/px1-rollback-published-reference.md).
+[lesson](../../../../../archive/lessons/px1-rollback-published-reference.md).
 Raw: `results/px1-rollback-published-reference-20261010a/`, compressed,
 retained and untracked. The first build and KVM run succeeded. No whole-image
 batch ran. Reproduce from the repository root:

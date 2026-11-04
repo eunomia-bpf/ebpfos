@@ -24,8 +24,8 @@ share the stored length. Migration must preserve shared storage and each
 holder's range and flags together.
 
 **Evidence.** [Analysis](analysis.md), [key CSV](measurements.csv),
-[runtime lesson](../../../../../docs/lessons/px1-moved-pipe-page-append.md), and
-[updated header lesson](../../../../../docs/lessons/freestanding-link-dependencies.md).
+[runtime lesson](../../../../../archive/lessons/px1-moved-pipe-page-append.md), and
+[updated header lesson](../../../../../archive/lessons/freestanding-link-dependencies.md).
 Raw: `results/px1-splice-moved-page-append-20261010a/` (failed native module
 build, no guest; three gzip files, 2,115 bytes) and
 `results/px1-splice-moved-page-append-20261010b/` (48 passing KVM cases; five

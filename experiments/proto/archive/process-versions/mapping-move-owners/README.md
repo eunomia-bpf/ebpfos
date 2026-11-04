@@ -26,7 +26,7 @@ can remove nothing. A ledger must follow the moved VMA and remaining parts.
 This native diagnostic runs no eBPF or replacement and proves no frame quiescence.
 
 [Analysis](analysis.md), [32-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/px1-mapping-move-owners.md).
+[lesson](../../../../../archive/lessons/px1-mapping-move-owners.md).
 Raw: [`results/px1-mapping-move-owners-20261010a/`](../../../../../results/px1-mapping-move-owners-20261010a),
 retained compressed and untracked. Existing image read in place; temporary
 builds removed. No whole-image batch ran.

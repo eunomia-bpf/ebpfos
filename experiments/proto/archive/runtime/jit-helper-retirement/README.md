@@ -30,7 +30,7 @@ entries and the runtime's own replacement remain open.
 
 [Analysis](analysis.md), [summary](summary.csv), [release observations](retirement.csv),
 [functional cases](cases.csv), [admission](admission.csv), [guest status](attempts.csv)
-and the [extended destruction lesson](../../../../../docs/lessons/deferred-bpf-object-destruction.md).
+and the [extended destruction lesson](../../../../../archive/lessons/deferred-bpf-object-destruction.md).
 Raw `results/proto-jit-helper-retirement-20261011-01/` is compressed and
 untracked. The first build and both real KVM guests succeeded.
 

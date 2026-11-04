@@ -1,6 +1,6 @@
 # BusyBox retained native ABI regressions
 
-WK’s [compilation checkpoint](../../docs/history/wk-runs/wk-busybox-open-scope-20261014T065004Z-compiler-checkpoint.md)
+WK’s [compilation checkpoint](../../archive/history/wk-runs/wk-busybox-open-scope-20261014T065004Z-compiler-checkpoint.md)
 reports 20 losses at nine newly retained prototypes; none was previously
 own-body admitted. One generic native export removes parameters with **no
 executable uses**, copying the original instructions into a C entry with

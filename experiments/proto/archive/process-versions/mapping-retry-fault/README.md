@@ -29,7 +29,7 @@ restart transformation or old-code reclamation. Times include controlled
 waits and instrumentation and are not latency bounds.
 
 [Analysis](analysis.md), [32-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/px1-mapping-retry-fault.md).
+[lesson](../../../../../archive/lessons/px1-mapping-retry-fault.md).
 Raw: [`results/px1-mapping-retry-fault-20261010a/`](../../../../../results/px1-mapping-retry-fault-20261010a),
 retained compressed and untracked. Existing image read in place; temporary
 builds removed. No whole-image batch ran.

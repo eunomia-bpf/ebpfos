@@ -93,7 +93,7 @@ emitted paths, not the source probability. The preceding native text saving
 (221→185 bytes) does not transfer to BPF slots or JIT size (234→230 here),
 and none of these sizes establishes a cycle gain, a general dispatch policy,
 a verifier limit increase or an admission gain for WK.
-[Lesson](../../../../../docs/lessons/px2-bpf-boolean-dispatch-proof-work.md).
+[Lesson](../../../../../archive/lessons/px2-bpf-boolean-dispatch-proof-work.md).
 
 **Data/raw:** Ten adjacent CSVs total **122,455 bytes**:
 [results.csv](results.csv) (six admissions), [checks.csv](checks.csv) (144),

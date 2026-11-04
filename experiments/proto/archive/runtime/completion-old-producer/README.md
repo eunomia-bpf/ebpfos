@@ -27,7 +27,7 @@ its lifetime, but does not deliver its event to the replacement. Explicit
 reload delivered here; arbitrary old frames, saved users, data migration,
 code retirement and compiled eBPF remain untested. See [analysis](analysis.md),
 [CSV](measurements.csv) and
-[lesson](../../../../../docs/lessons/px1-completion-old-producer.md).
+[lesson](../../../../../archive/lessons/px1-completion-old-producer.md).
 
 **Raw path.** `results/px1-completion-old-producer-20261010a/` remains untracked
 and compressed. The first build and KVM run succeeded; analysis and the adjacent

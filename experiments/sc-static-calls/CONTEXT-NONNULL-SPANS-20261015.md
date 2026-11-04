@@ -15,7 +15,7 @@ The largest first-refusal group remains 101 integer-decoded address sites
 in 32 functions; unresolved producers stay unknown. Saved WK221552 ranks the callback
 barrier at88 roots reaching1,580 CORE /14,894 image /853 BusyBox
 functions, with704 compiled /91 admitted /78 closed.
-The newer [compilation checkpoint](../../docs/history/wk-runs/wk-busybox-open-scope-20261015T003254Z-compile/analysis.md)
+The newer [compilation checkpoint](../../archive/history/wk-runs/wk-busybox-open-scope-20261015T003254Z-compile/analysis.md)
 has807/1,012 roots (+103/0 losses),123 indirect-call failures; admission/closure
 pending, no isolated credit.
 

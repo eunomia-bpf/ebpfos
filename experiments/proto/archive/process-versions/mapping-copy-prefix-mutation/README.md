@@ -34,7 +34,7 @@ semantics. This is native x86-64 behavior with ERMS/FSRM absent, with no
 component replacement or compiler lowering tested.
 
 [Analysis](analysis.md), [64-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/faulting-mapping-copies.md#px1-mapping-copy-prefix-mutation).
+[lesson](../../../../../archive/lessons/faulting-mapping-copies.md#px1-mapping-copy-prefix-mutation).
 Raw: [`results/px1-mapping-copy-prefix-mutation-20261010a/`](../../../../../results/px1-mapping-copy-prefix-mutation-20261010a),
 compressed, untracked and retained. Existing image read in place; temporary
 builds removed. No whole-image batch ran.

@@ -39,7 +39,7 @@ from the timestamp just before owner exit, median 0.834 ms; references
 These costs do not establish complete migration pauses or latency bounds.
 
 **Open:** bounded traversal observes order. Pending nodes consume regular traversal slots even when cleanup is skipped; later handling cannot recover displaced nodes. Counts/values miss lock/wake identity changes.
-[Lesson](../../../../../docs/lessons/robust-futex-exit-state.md#px1-robust-futex-bounded-order).
+[Lesson](../../../../../archive/lessons/robust-futex-exit-state.md#px1-robust-futex-bounded-order).
 
 **Raw:** [compressed console/build/version logs, commands and checked analysis](../../../../../results/px1-robust-futex-list-order-20261010a).
 All records parsed without repair; `omitted_index == count` means none.
@@ -48,4 +48,4 @@ No whole-image batch, BTF migration, PI lock, compiled component, concurrent
 owner mutation or memory reclamation.
 
 
-[Full report/reproduction](../../../../../docs/history/2026-10-10-proto-robust-futex-list-order-rounds.md). [Cleanup audit](../../../../../results/docs-cleanup-robust-futex-list-order-20261010.tar.gz); [CSV](cleanup-robust-futex-list-order.csv).
+[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-robust-futex-list-order-rounds.md). [Cleanup audit](../../../../../results/docs-cleanup-robust-futex-list-order-20261010.tar.gz); [CSV](cleanup-robust-futex-list-order.csv).

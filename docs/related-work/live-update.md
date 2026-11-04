@@ -9,7 +9,7 @@ at run time. These are **requirements, not results established by this review**.
 
 Each entry distinguishes replacement granularity, layout migration, update
 consistency, safety/proof scope, and measured cost. Numbers are the authors'
-reported evaluations, not eBPFOS experiments, and are not directly comparable
+reported evaluations, not eBPFOS archive, and are not directly comparable
 across machines or workloads. “No proof reported” concerns the cited work's
 update mechanism, not every subsequent publication about that system.
 
@@ -30,7 +30,7 @@ Baumann et al., *Providing Dynamic Update in an Operating System* (USENIX ATC,
 - **Consistency/safety/proof:** A mediator blocks new calls and drains existing
   calls before transfer and rebinding. Thread generations detect quiescence.
   Encapsulation and short-lived, nonblocking kernel threads make this possible;
-  the paper supplies mechanisms and experiments, not a formal proof of arbitrary
+  the paper supplies mechanisms and archive, not a formal proof of arbitrary
   replacement-code or migration correctness. [K42, 2005][k42]
 - **Cost/limits:** Factory bookkeeping increased object-creation cost by
   0.73–12% in the tested microbenchmarks. Object-call indirection is part of
@@ -390,10 +390,10 @@ OS Kernel Crashes* (EuroSys, 2010). [Paper][otherworld].
 - **Consistency/safety/proof:** Attempt to resume applications where the crash
   interrupted them, or invoke recovery code. Success depends on surviving
   application state and recoverable metadata; corrupted state can defeat
-  recovery. The work gives experiments, not a formal guarantee of resurrection
+  recovery. The work gives archive, not a formal guarantee of resurrection
   after arbitrary faults. [Otherworld, 2010][otherworld]
 - **Cost/limits:** Default normal execution adds no overhead; enhanced memory
-  protection adds overhead, with the abstract reporting 4–12%. The experiments
+  protection adds overhead, with the abstract reporting 4–12%. The archive
   restored applications in over 97% of cases. This is an empirical recovery
   rate, not a proof. Automatic TCP/UDP sockets and pipe resurrection remained
   future work. [Otherworld, 2010][otherworld]
@@ -506,7 +506,7 @@ Bhattacherjee et al., *BullFrog: Online Schema Evolution via Lazy Evaluation*
   migrate under pure lazy execution. Incompatible changes require front ends
   to switch together; queries to the inactive schema are rejected.
   [BullFrog, 2021][bullfrog]
-- **Cost/limits:** Modified TPC-C experiments show little disturbance for some
+- **Cost/limits:** Modified TPC-C archive show little disturbance for some
   migrations but significant latency/throughput effects for heavier joins and
   high offered load. Background work, tracking, constraint maintenance, and
   first-access migration all cost resources. Its granularity is relational

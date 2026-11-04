@@ -26,7 +26,7 @@ earlier output. A correct final result can hide duplication. The retained-result
 control uses known progress for this small fixture, not a general retry or
 rollback implementation. No eBPF compilation, replacement or reclamation is
 tested. See [analysis](analysis.md), [CSV](measurements.csv) and
-[lesson](../../../../../docs/lessons/px1-work-cancel-pipe-history.md).
+[lesson](../../../../../archive/lessons/px1-work-cancel-pipe-history.md).
 
 **Raw path.** `results/px1-work-cancel-pipe-history-20261010a/` retains five
 compressed files totaling 25,647 bytes. The first build and KVM run passed.

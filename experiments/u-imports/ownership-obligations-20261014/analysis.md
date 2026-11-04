@@ -63,7 +63,7 @@ binding-cause category, distinct from the 26 pointer requirements.
 ## Evidence
 
 The recorded verdicts come from WK's
-[112157Z analysis and extracts](../../../docs/history/wk-runs/wk-busybox-open-scope-20261014T112157Z-result/analysis.md).
+[112157Z analysis and extracts](../../../archive/history/wk-runs/wk-busybox-open-scope-20261014T112157Z-result/analysis.md).
 That run used compiler `53fbc6b67172ac8e21c537fae2f75a5472bf964f`, actual image
 `a73b8f5c94b9819d3da3e0698602fac1a2858e66584306434685fed5c43e40c6`,
 and native definition

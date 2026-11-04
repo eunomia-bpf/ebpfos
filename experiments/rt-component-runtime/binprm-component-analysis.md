@@ -121,7 +121,7 @@ It also records the prepared image for the binprm family. Actual first contexts
 and recipe snapshots remain unchanged. Fresh pairs test the corrected recipe;
 complete primary streams, selected source/native IR, generated record, contracts
 and all five executables remain identical. The
-[existing shadowed-variable lesson](../../docs/lessons/generator-variable-shadowing.md)
+[existing shadowed-variable lesson](../../archive/lessons/generator-variable-shadowing.md)
 records this recurrence.
 
 Two report diagnostics are retained explicitly: the first primary's

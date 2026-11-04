@@ -40,7 +40,7 @@ they are observed ranges, not latency bounds or isolated ADD costs.
 Replacing an effect source requires rebuilding its watch and preserving the
 logical event cookie. Level-triggered timer readiness survives an unwatched
 interval until consumed; registering an already ready source wakes this waiter.
-[Lesson and source explanation](../../../../../docs/lessons/px1-epoll-file-identity.md).
+[Lesson and source explanation](../../../../../archive/lessons/px1-epoll-file-identity.md).
 
 **Limits:** native Linux diagnostic; zero eBPF functions admitted. No component
 code is replaced or retired. Duplicated descriptors, concurrent readers,

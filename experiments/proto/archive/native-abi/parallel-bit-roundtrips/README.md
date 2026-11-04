@@ -83,7 +83,7 @@ other processors and compiled replacements remain unmeasured.
 build inputs/logs, module/disassembly, console, original archive, commands,
 configuration/compiler facts and audit summary.
 [Adjacent CSV](measurements.csv): 388 data rows, 172,042 bytes.
-[Lesson](../../../../../docs/lessons/parallel-bit-roundtrips-are-projections.md).
+[Lesson](../../../../../archive/lessons/parallel-bit-roundtrips-are-projections.md).
 Canonical IR, BTF and images were neither copied nor changed. No whole-image
 batch ran.
 

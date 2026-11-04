@@ -11,7 +11,7 @@ from checkpoint_delta import compare
 def main():
  state=json.loads((ROOT/'.build/wk-whole-kernel/open-image-current.json').read_text());source=Path(state['raw'])
  stamp=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ');name='wk-prefix-'+stamp
- out=ROOT/'docs/history/wk-runs'/name;out.mkdir()
+ out=ROOT/'archive/history/wk-runs'/name;out.mkdir()
  prior=ROOT/'results/wk-open-image-20261018T032107Z'
  before,_=published_rows(prior)
  result=measure(source,out,4,raw_subdir=Path(name),reuse_from=[prior])

@@ -19,4 +19,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: `results/p-service-20261002/plan/`, `results/p-planner-cross-tu-20261002/combined-plan/`, `results/p-planner-20261001/`.
 
-[Full technical record and rounds](../../docs/history/2026-10-10-p-planner-rounds.md#boundary-summary).
+[Full technical record and rounds](../../archive/history/2026-10-10-p-planner-rounds.md#boundary-summary).

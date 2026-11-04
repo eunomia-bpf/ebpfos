@@ -87,7 +87,7 @@ disassembly and independent audit. The adjacent
 [measurements CSV](measurements.csv) has 1,540 rows and 323,806 bytes,
 retaining every trial's memory, carries, timings, guards and verdicts.
 Raw checksums pass and raw remains retained. The
-[lesson](../../../../../docs/lessons/distinct-bit-updates-share-a-memory-word.md)
+[lesson](../../../../../archive/lessons/distinct-bit-updates-share-a-memory-word.md)
 records the distinct-bit interference. No canonical IR, BTF or image was
 copied or changed; no whole-image batch ran.
 

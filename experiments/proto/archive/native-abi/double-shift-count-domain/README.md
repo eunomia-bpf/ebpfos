@@ -104,8 +104,8 @@ Raw retains compressed build inputs/logs, initial failed source, and the
 successful module/disassembly, console, complete guest archive, commands,
 config/compiler facts and audit summaries. [Adjacent CSV](measurements.csv):
 728 data rows, 190,721 bytes, covering both runs.
-[Domain lesson](../../../../../docs/lessons/double-shift-width-and-defined-count.md);
-[build lesson](../../../../../docs/lessons/kbuild-misleading-switch-break.md).
+[Domain lesson](../../../../../archive/lessons/double-shift-width-and-defined-count.md);
+[build lesson](../../../../../archive/lessons/kbuild-misleading-switch-break.md).
 Canonical IR, BTF and images were neither copied nor changed. No whole-image
 batch ran.
 

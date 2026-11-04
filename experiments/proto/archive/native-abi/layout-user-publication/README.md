@@ -32,7 +32,7 @@ alone can hide an earlier incorrect read.
 [Analysis](analysis.md), [summary](summary.csv), [cases](cases.csv),
 [stages](stages.csv), [bindings](bindings.csv), [layouts](layouts.csv),
 [admission](admission.csv), [attempts](attempts.csv) and
-[existing lesson](../../../../../docs/lessons/shared-state-layout-versus-call-prototype.md).
+[existing lesson](../../../../../archive/lessons/shared-state-layout-versus-call-prototype.md).
 Compressed raw: `results/proto-layout-user-publication-20261011-01/`.
 The first build and both boots succeed. No product, image, kernel or verifier
 change was made; neither guest loads a test module.

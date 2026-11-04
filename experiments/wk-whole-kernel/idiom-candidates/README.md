@@ -15,6 +15,6 @@ No function compilation or KVM load was repeated for this extraction.
 
 Raw command log, selection, compressed census and recovery counters:
 `results/wk-20261012T212637Z/report-recovery/`. The completed run's
-[analysis and key CSV](../../../docs/history/wk-runs/wk-20261012T212637Z.md)
+[analysis and key CSV](../../../archive/history/wk-runs/wk-20261012T212637Z.md)
 record the independent compiler and KVM work. The annotations are retained here
 on the PVC and committed before the raw recovery payload retires.

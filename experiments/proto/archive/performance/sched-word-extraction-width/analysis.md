@@ -83,7 +83,7 @@ loads admit, each with two functions. No new hits or growth of RT's then-135 cou
 The initially selected dl_clear_root_domain fails its unmodified machine-file
 restart with an unresolved may_goto label, before optimization output. Its
 branch and exhausted successor are preserved; another admitted body replaces
-it in the cohort. [Observed compiler transport limit](../../../../../docs/lessons/mir-roundtrip-inline-branch-labels.md).
+it in the cohort. [Observed compiler transport limit](../../../../../archive/lessons/mir-roundtrip-inline-branch-labels.md).
 The future rule belongs in the normal backend pipeline, not a serialized
 machine-file product path. No product/kernel change was made. The image's
 historical 2048-subprogram cap remains unchanged, upstream parent 256; these

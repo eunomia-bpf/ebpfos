@@ -38,7 +38,7 @@ Guest uses `kvm-clock`; remote-CPU clocksource watchdog timeout retained.
 **Finding/open:** word bytes/queue address omit each registration's wake mask.
 Requeue/reversal preserve it with empty destination; default-mask recreation
 changes selection despite equal values/deadlines.
-[Lesson](../../../../../docs/lessons/futex-address-and-wait-state.md#px1-futex-wake-bitset-state).
+[Lesson](../../../../../archive/lessons/futex-address-and-wait-state.md#px1-futex-wake-bitset-state).
 Next: with existing destination waiters/partial source move, does reversal
 restore the original next recipient?
 
@@ -52,5 +52,5 @@ Two input-device notices split record 4; watchdog splits record 27.
 `analysis.json` records exact removal only from parsing view and checks all
 32 complete records; raw/runner's partial summary unchanged. Results untracked;
 image read in place; temporary executable/initramfs removed; no batch.
-[Full report/reproduction](../../../../../docs/history/2026-10-10-proto-futex-requeue-bitset-rounds.md).
+[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-futex-requeue-bitset-rounds.md).
 [Preservation audit](../../../../../results/docs-cleanup-futex-requeue-bitset-20261010.tar.gz).

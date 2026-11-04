@@ -33,7 +33,7 @@ execution. No function replacement, old-code reclamation, BTF migration or
 compiled eBPF execution is claimed.
 
 [Analysis](analysis.md), [36-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/px1-running-work-pending-successor.md).
+[lesson](../../../../../archive/lessons/px1-running-work-pending-successor.md).
 Raw: [`results/px1-running-work-successor-20261010a/`](../../../../../results/px1-running-work-successor-20261010a),
 retained compressed and untracked. The existing image was read in place;
 temporary builds were removed. No whole-image batch ran.

@@ -95,7 +95,7 @@ different index/spill representations; reducing processed work does not
 reduce every explored-state count. Direction-sensitive observations remain
 necessary even when aggregate sums agree. This is no generic kernel rewrite,
 speed result or WK admission gain. See the
-[lesson](../../../../../docs/lessons/px2-bidirectional-counted-cursor.md).
+[lesson](../../../../../archive/lessons/px2-bidirectional-counted-cursor.md).
 A next question is whether direction may change on each visit while the
 independent count remains bounded.
 

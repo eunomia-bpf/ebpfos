@@ -48,7 +48,7 @@ can admit, unlike the earlier byte countdown. Admission does not mean
 cheap proof: the reversed static caller uses 40.6× the u32 control's
 processed instructions. Comparison, width and emitted loop direction
 changed together; aggregate statistics do not explain individual pruning
-choices. [Lesson](../../../../../docs/lessons/px2-paired-byte-equality.md).
+choices. [Lesson](../../../../../archive/lessons/px2-paired-byte-equality.md).
 No product change or WK admission gain.
 
 **Data/raw:** [results.csv](results.csv), eight rows/2,467 bytes, includes

@@ -17,7 +17,7 @@ def main():
  generic=frozen / 'experiments/proto/archive/loops/integer-parser-verified-steps';generic.mkdir(parents=True);shutil.copyfile(HERE / '../../loops/integer-parser-verified-steps/shape.cpp',generic/'shape.cpp');packed(out/'generic-cut.cpp.gz',(generic/'shape.cpp').read_bytes())
  try:
   import csv
-  history=ROOT/'docs/history/wk-runs/wk-20261013T184705Z-busybox-worklist/functions-01.csv';row=next(r for r in csv.DictReader(history.open()) if r['function']=='trace_pid_list_is_set');assert row['cause'].startswith(('loop_bound:','verifier_limit:'))
+  history=ROOT/'archive/history/wk-runs/wk-20261013T184705Z-busybox-worklist/functions-01.csv';row=next(r for r in csv.DictReader(history.open()) if r['function']=='trace_pid_list_is_set');assert row['cause'].startswith(('loop_bound:','verifier_limit:'))
   packed(out/'selection.json.gz',json.dumps(dict(wk_run=history.parent.name,row=row,question='Rematerialize pure preheader address/index expressions in consumer blocks before generic demotion; cuts/source reads unchanged',previous='Two retry cuts already measured',original_admission_gain=0,new_operations=0)).encode())
   command(out,['clang++-18','--version'],'compiler');command(out,['qemu-system-x86_64','--version'],'qemu')
   flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','irreader','bitwriter','transformutils','analysis'],text=True))

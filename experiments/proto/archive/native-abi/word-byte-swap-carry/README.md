@@ -100,7 +100,7 @@ remain unmeasured.
 the watchdog notice. All 12 compressed raw files are retained: build
 inputs/logs, module/disassembly, original console/archive, commands,
 configuration/compiler facts and independent audit. Checksums pass.
-[Lesson](../../../../../docs/lessons/word-byte-swap-rotate-changes-carry.md).
+[Lesson](../../../../../archive/lessons/word-byte-swap-rotate-changes-carry.md).
 No canonical IR, BTF or image was copied or changed. No whole-image batch ran.
 
 ```sh

@@ -9,7 +9,7 @@ Can the paper now tell the AOT Linux-to-eBPF story, using the strongest existing
 
 Observation: 2026-11-03 UTC in `yunwei356/ebpfos-dev`, `/workspaces/repository`, shared `main`. Entry revision was `ef7c65203bd2fd90cb6e37a6bd17e759f0e3ddca`. The paper directory was clean; unrelated dirty source and active lanes were preserved. Only `docs/paper` is edited or committed. No coverage command, kernel build, experiment or KVM guest was started by this lane.
 
-Read the design, binding/migration requirements, binding paper criteria, measurement contract, source experiments and the top-level guarantee/remaining-obligation sections of `formal/mapping.md`. The results index located records but its statuses were not used as acceptance evidence. The old arena/handle/L1-L3 storyline was replaced with AOT bootstrap, original shared objects, typed publication and late selection at existing operation boundaries.
+Read the design, binding/migration requirements, binding paper criteria, measurement contract, source archive and the top-level guarantee/remaining-obligation sections of `formal/mapping.md`. The results index located records but its statuses were not used as acceptance evidence. The old arena/handle/L1-L3 storyline was replaced with AOT bootstrap, original shared objects, typed publication and late selection at existing operation boundaries.
 
 The current source comments pin these observations:
 
@@ -72,7 +72,7 @@ At the next PAPER turn, can the draft replace its unnamed use-case placeholders 
 | Closest work | DynAMOS primary Section 3/Figure 2 passages; Plugsched author README; Joel Severin Linux/Wasm author README | Added credited mechanisms and scoped comparisons. Direct DynAMOS PDF retrieval and the Plugsched paper fetch failed; indexed primary passages and author documentation are labeled honestly in bibliography comments. No uninspected absence or universal priority claim added. |
 | Final build and render | Existing Makefile and Tectonic | Ten total US-letter pages including references, no undefined citations/references, no overfull boxes. All pages rendered; opening pages and both result-table pages inspected. First two pages retain the problem, insight and actual tier-separated counts. Text and PDF metadata reveal no project/author identity. |
 
-Coverage remains the original named measurement cohorts. The table values were checked against the exact committed timing CSVs; the PAPER lane did not rerun experiments. Source-scenario descriptions introduce no unmeasured numeric result. All new empirical table values have adjacent commit/path comments. Main and standalone abstracts agree about the concrete use-case questions while leaving their results open.
+Coverage remains the original named measurement cohorts. The table values were checked against the exact committed timing CSVs; the PAPER lane did not rerun archive. Source-scenario descriptions introduce no unmeasured numeric result. All new empirical table values have adjacent commit/path comments. Main and standalone abstracts agree about the concrete use-case questions while leaving their results open.
 
 ### Limits and conclusion
 

@@ -6,7 +6,7 @@ register save in `calc_load_n` has mixed timing results. Coverage is63/135
 admitted bodies; checks, native calls and saved loop state cannot yet be
 ranked across the other72.
 
-The frozen cohort is WK's [074803Z scheduler table](../../../../../docs/history/wk-runs/wk-sched-compiler-refresh-20261015T074803Z/functions-01.csv):
+The frozen cohort is WK's [074803Z scheduler table](../../../../../archive/history/wk-runs/wk-sched-compiler-refresh-20261015T074803Z/functions-01.csv):
 827 originals /560 compiled /135 own-body admitted /91 closed, compiler
 `ba37b2996ec26ce025bb4d2ffbd8037a3675021e`, admission image
 `88c947901ce935adf098c32dd67b4e0b2f740fb73ee4da4cf1b42a66bdfa37a5`.

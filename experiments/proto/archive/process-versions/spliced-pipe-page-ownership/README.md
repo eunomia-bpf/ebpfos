@@ -29,7 +29,7 @@ its operations after the source file closes. Migration and retirement must
 preserve that sharing and follow the queued page and operation references.
 
 **Evidence.** [Analysis](analysis.md), [small key data](measurements.csv), and
-[lesson](../../../../../docs/lessons/px1-spliced-pipe-page-ownership.md). Raw:
+[lesson](../../../../../archive/lessons/px1-spliced-pipe-page-ownership.md). Raw:
 `results/px1-spliced-pipe-page-ownership-20261010a/` (five compressed files,
 26,856 bytes, retained). The CSV contains 101 records, 41,952 bytes. This is a
 native ownership experiment; it does not demonstrate compiled replacement,

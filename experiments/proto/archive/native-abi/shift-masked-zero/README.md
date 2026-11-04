@@ -87,7 +87,7 @@ processors and any compiler replacement or stock verifier bounds.
 which retains compressed console, complete guest archive, build log,
 module/disassembly, frozen headers, config/compiler facts, commands and
 audit summary. [Adjacent CSV](measurements.csv): 1,732 data rows, 333,786 bytes.
-[Lesson](../../../../../docs/lessons/shift-zero-flags-versus-full-register.md).
+[Lesson](../../../../../archive/lessons/shift-zero-flags-versus-full-register.md).
 Canonical IR, BTF and images were neither copied nor changed. No whole-image
 batch ran.
 

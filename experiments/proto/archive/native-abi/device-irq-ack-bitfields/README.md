@@ -53,7 +53,7 @@ no acknowledgment-register case, returning its all-ones default there.
 The compiler must preserve source-defined MMIO reads, writes, widths and
 ordering. Substituting ordinary RAM bit-field update assumptions can lose
 another cause despite staying inside the same mapped register region.
-[Lesson](../../../../../docs/lessons/mmio-acknowledgment-is-not-stored-bitfield.md).
+[Lesson](../../../../../archive/lessons/mmio-acknowledgment-is-not-stored-bitfield.md).
 This is a native register-semantics control, not BPF admission, concurrent
 cause-arrival testing or a general interrupt-handler proof.
 

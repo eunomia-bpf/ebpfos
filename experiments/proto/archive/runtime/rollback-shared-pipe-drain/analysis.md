@@ -128,7 +128,7 @@ The module's final result message at 4.131643 s split row 91 between
 inspection found both complete suffixes. The extractor removes only those
 exact messages from its parsing view. Their fragments and indices remain
 in the CSV, and the raw console is untouched. No numeric values were supplied.
-This uses the existing [serial-interleaving lesson](../../../../../docs/lessons/interleaved-serial-records.md).
+This uses the existing [serial-interleaving lesson](../../../../../archive/lessons/interleaved-serial-records.md).
 
 The retained compressed set is `build.log.gz`, `console.log.gz`,
 `commands.json.gz`, `summary.txt.gz` and `compiler-qemu.txt.gz`, totaling
@@ -144,5 +144,5 @@ fixture does not implement a real Linux transaction or product effect ledger.
 It tests deterministic write orders, not concurrent-write races, multiple
 consumers, packet pipes, partial I/O, signal restart, BTF migration, actual
 publication/reclamation, eBPF compilation or verifier admission. No whole-image
-batch ran. The [lesson](../../../../../docs/lessons/px1-rollback-shared-pipe-drain.md)
+batch ran. The [lesson](../../../../../archive/lessons/px1-rollback-shared-pipe-drain.md)
 records this shared-state rollback limit under design P4/P5.

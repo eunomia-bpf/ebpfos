@@ -7,7 +7,7 @@ original Linux bodies**, with 80 held switches across the complete workload.
 The admitted native RNG dependency receives no replacement credit.
 
 The target was chosen from WK's completed open-boundary table
-`docs/history/wk-runs/wk-busybox-open-scope-20261015T003254Z-result/functions.csv`.
+`archive/history/wk-runs/wk-busybox-open-scope-20261015T003254Z-result/functions.csv`.
 It is admitted there, runs during BusyBox exec, has a small scalar interface,
 and exercises the native-call boundary that refused the preceding RNG entry
 experiment. Its extracted original bitcode is byte-identical to

@@ -510,7 +510,7 @@ projection pilot. Its raw results are
 `results/m2-reverse-migration-20261007.tar.gz`.
 
 Native arena migration/accessor routes have been removed. Their recorded
-measurements remain in `docs/history/`; see [design](../../../docs/design.md).
+measurements remain in `archive/history/`; see [design](../../../docs/design.md).
 
 The pure-reorder prerequisite swaps the two retained canonical `minmax_sample`
 fields without an addition/removal. The canonical stock verifier admits the

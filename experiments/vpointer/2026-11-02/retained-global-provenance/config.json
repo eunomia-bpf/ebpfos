@@ -3,7 +3,7 @@
   "source_parent": "7da92220ac6fbcfbaed9f3eea46d10659c049257",
   "original_cohort": "Native49/AOT51 passing rung-1 definitions",
   "original_class_functions": 3471,
-  "selection": "Same 32 name-prefix roots plus same 12 scalar-address-choice roots as the parent experiments; fixed before these loads",
+  "selection": "Same 32 name-prefix roots plus same 12 scalar-address-choice roots as the parent archive; fixed before these loads",
   "selection_configs": [
     "experiments/vpointer/2026-11-02/config.json",
     "experiments/vpointer/2026-11-02/scalar-address-choices/config.json"

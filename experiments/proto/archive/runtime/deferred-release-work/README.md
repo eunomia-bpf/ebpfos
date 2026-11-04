@@ -32,7 +32,7 @@ surviving callback field is a separate storage obligation.
 The first build failed before KVM on the removed `no_llseek` symbol. Its raw
 build log and diagnostic CSV record are retained alongside the successful
 run. See [analysis](analysis.md), [key data](measurements.csv), and
-[lesson](../../../../../docs/lessons/px1-deferred-release-work.md).
+[lesson](../../../../../archive/lessons/px1-deferred-release-work.md).
 
 Raw paths: `results/px1-deferred-release-work-20261010a/` (build failure) and
 `results/px1-deferred-release-work-20261010b/` (64-case KVM run), compressed and

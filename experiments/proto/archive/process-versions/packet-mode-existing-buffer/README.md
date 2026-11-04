@@ -28,7 +28,7 @@ discards data. A mode change is not a message boundary. Migration and wait
 resumption must preserve queued buffer state alongside current object flags.
 
 **Evidence.** [Analysis](analysis.md), [small key data](measurements.csv), and
-[lesson](../../../../../docs/lessons/px1-packet-mode-existing-buffer.md). Raw:
+[lesson](../../../../../archive/lessons/px1-packet-mode-existing-buffer.md). Raw:
 `results/px1-packet-mode-existing-buffer-20261010a/` (five compressed files,
 23,572 bytes, retained). The CSV has 101 records and is 28,995 bytes. This
 native semantic experiment does not demonstrate compiled eBPF replacement or

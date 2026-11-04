@@ -28,7 +28,7 @@ with no compiled eBPF execution, admission, actual version unloading or BTF
 migration claim.
 
 [Analysis](analysis.md), [24-row key data](measurements.csv),
-[lesson](../../../../../docs/lessons/delayed-work-and-queue-retirement.md#px1-timer-shutdown-leaves-work).
+[lesson](../../../../../archive/lessons/delayed-work-and-queue-retirement.md#px1-timer-shutdown-leaves-work).
 Raw: [`results/px1-timer-workqueue-shutdown-20261010a/`](../../../../../results/px1-timer-workqueue-shutdown-20261010a),
 retained compressed and untracked. The existing image was read in place;
 temporary module and initramfs files were removed. No whole-image batch ran.

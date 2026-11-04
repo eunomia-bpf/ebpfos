@@ -9,7 +9,7 @@ preceding RT selections stay exact. [Functions/cost columns](ready278-data/funct
 
 Offer every new eligible name from SCH's committed
 [compiled-provider handoff](../sch-file-link/body-providers-20261016/analysis.md)
-and WK's [three-function intake](../../docs/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-121809/analysis.md).
+and WK's [three-function intake](../../archive/history/wk-runs/wk-sched-linked-gap-20261016T1331Z/current-121809/analysis.md).
 set_cpus_allowed_fair passes the full load and links at the next switch.
 update_deadline passes ordinary host emission/entry ABI planning, then its
 full native-entry load refuses. Its native entry stays untouched; no offered

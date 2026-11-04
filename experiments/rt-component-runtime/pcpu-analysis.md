@@ -11,7 +11,7 @@ replaceable share, which remains zero.
 
 ## Selection and compilation
 
-The [saved WK BusyBox table](../../docs/history/wk-runs/wk-busybox-coverage-20261012.csv)
+The [saved WK BusyBox table](../../archive/history/wk-runs/wk-busybox-coverage-20261012.csv)
 marks this member closure-complete; [the selected row](pcpu-selection.csv)
 preserves that classification. It owns eight signed integer fields in the
 32-byte `pcpu_block_md` record. Real callers in `mm/percpu.c` maintain allocation,

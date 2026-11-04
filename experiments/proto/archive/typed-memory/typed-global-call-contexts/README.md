@@ -4,7 +4,7 @@ Question: after a byte-map caller loses kernel object identity, does retaining
 the real global allocation and its embedded member preserve the checked native
 calls when the **actual compiled Linux definition executes**?
 
-WK's `20261014T200028Z` [functions table](../../../../../docs/history/wk-runs/wk-busybox-open-scope-20261014T200028Z-result/functions.csv)
+WK's `20261014T200028Z` [functions table](../../../../../archive/history/wk-runs/wk-busybox-open-scope-20261014T200028Z-result/functions.csv)
 places these three functions in the 118 map-value mismatches. Their original
 bodies were **not checked** in that measurement: its generated caller failed
 first. U has already measured storage admission and read-only field controls;

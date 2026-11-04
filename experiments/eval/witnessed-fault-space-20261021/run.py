@@ -13,7 +13,7 @@ def main():
   argv=list(map(str,argv));start=time.monotonic();result=subprocess.run(argv,cwd=ROOT,capture_output=True);(out/(label+'.log.gz')).write_bytes(gzip.compress(result.stdout+result.stderr));packed(out/(label+'.json.gz'),dict(argv=argv,returncode=result.returncode,seconds=time.monotonic()-start));result.check_returncode();return result.stdout
  try:
   if(out/'untimed').exists():(out/'untimed').rename(out/'untimed-default-recipe')
-  roster=list(csv.DictReader((ROOT/'docs/history/wk-runs/wk-20261021T062848Z-admitted-sources-01.csv').open()));source=next(r for r in roster if r['function']==FUNCTION);packed(out/'source-record.json.gz',source)
+  roster=list(csv.DictReader((ROOT/'archive/history/wk-runs/wk-20261021T062848Z-admitted-sources-01.csv').open()));source=next(r for r in roster if r['function']==FUNCTION);packed(out/'source-record.json.gz',source)
   with zipfile.ZipFile(ROOT/'results/wk-20261021T062848Z/admitted-sources.zip')as archive:(out/'source.bc.gz').write_bytes(archive.read(source['member']))
   names=out/'functions.txt';names.write_text(FUNCTION+'\n');command('compile',[sys.executable,HERE.parent/'witnessed-pure-20261020/run.py','--out',out/'untimed','--compiler',a.compiler.resolve(),'--functions',names,'--work-root',a.work_root.resolve(),'--source-ir',out/'source.bc.gz','--compiled-unit-bodies','--compose-ir','--outer-clock','--compile-only','--scale-counts']);state['compiled']=True
   native=Path(tempfile.mkdtemp(prefix=out.name+'-native-',dir=a.work_root));(out/'native').mkdir();(out/'native/work').symlink_to(native,target_is_directory=True)

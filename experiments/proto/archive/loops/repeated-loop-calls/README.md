@@ -39,7 +39,7 @@ execute every call with equal emitted/JIT sizes. Independent verification
 needs enough callee information ([caller-bound control](../global-loop-bounds/README.md)).
 Toy count mask defines different semantics from arbitrary Linux loops;
 zero Linux admissions/product fixes.
-[Lesson](../../../../../docs/lessons/px2-repeated-loop-proof-work.md).
+[Lesson](../../../../../archive/lessons/px2-repeated-loop-proof-work.md).
 Next: do paths to one common static call share more proof work than distinct
 sites with equal input ranges?
 
@@ -48,5 +48,5 @@ exact executed sources/runner, optimized IR, objects/symbols/disassembly, caller
 byte comparisons, loader builds, KVM serial/archive, complete verifier logs,
 every native comparison/summary. Canonical image/library read in place;
 no IR/BTF/image copy or whole-image batch.
-[Full report/reproduction](../../../../../docs/history/2026-10-10-proto-repeated-loop-calls-rounds.md).
+[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-repeated-loop-calls-rounds.md).
 [Preservation audit](../../../../../results/docs-cleanup-repeated-loop-calls-20261010.tar.gz).

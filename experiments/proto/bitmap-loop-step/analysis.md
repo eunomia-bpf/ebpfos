@@ -197,8 +197,8 @@ serial streams and transport archives. Scratch duplicates are removed only
 after this analysis and its CSVs are pushed and each archive is compared byte
 for byte. Raw remains compressed.
 
-The existing [bounded-step](../../../docs/lessons/bounded-step-context-and-cost.md),
-[captured-invariant](../../../docs/lessons/checkpoint-scalar-snapshots.md) and
-[cloned-debug-scope](../../../docs/lessons/cloned-retained-debug-scopes.md) lessons
+The existing [bounded-step](../../../archive/lessons/bounded-step-context-and-cost.md),
+[captured-invariant](../../../archive/lessons/checkpoint-scalar-snapshots.md) and
+[cloned-debug-scope](../../../archive/lessons/cloned-retained-debug-scopes.md) lessons
 are updated with this evidence. No new annotation, product gate or authority
 model is introduced by the prototype.

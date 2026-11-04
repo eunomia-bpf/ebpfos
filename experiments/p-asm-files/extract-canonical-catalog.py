@@ -54,7 +54,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, default=Path(__file__).with_name('canonical-catalog.csv'))
     args = parser.parse_args()
-    rows = extract(sorted((ROOT/'docs/history/data').glob('p-asm-attribution-20261007.tar.gz.*.csv')))
+    rows = extract(sorted((ROOT/'archive/history/data').glob('p-asm-attribution-20261007.tar.gz.*.csv')))
     with args.out.open('w') as stream:
         writer = csv.writer(stream, lineterminator='\n')
         writer.writerow(['function', 'catalog_fields_json'])

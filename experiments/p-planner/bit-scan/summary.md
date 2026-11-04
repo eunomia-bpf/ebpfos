@@ -1,7 +1,7 @@
 # Generic bit-scan lowering (2026-10-02)
 
 Historical result: its frozen-loader guest recipe was removed in the
-[end-state cleanup](../../../docs/history/2026-10-06-transitional-removal.md).
+[end-state cleanup](../../../archive/history/2026-10-06-transitional-removal.md).
 The current C++ LLVM MC lifter and source fixtures remain; the results below
 are not current closure-complete admissions.
 

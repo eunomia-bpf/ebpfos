@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract ordinary-cohort and persistent-address-space rollback experiments."""
+"""Extract ordinary-cohort and persistent-address-space rollback archive."""
 import argparse,csv,gzip,json,re,statistics
 from collections import defaultdict
 from pathlib import Path

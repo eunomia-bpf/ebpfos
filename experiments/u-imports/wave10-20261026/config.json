@@ -157,7 +157,7 @@
   "F_authority": "results/u-scope-embeddings-20261026/type-authority-subobjects.gz",
   "F_materializer": "results/u-wave10-20261026/F-materializer-launch.json",
   "F_effects": "results/u-wave10-20261026/F-effects",
-  "D": "experiments/archive/compiler/p-verifier-scope-20261026/current-source/D-C-tier-records/results.csv",
+  "D": "archive/experiments/compiler/p-verifier-scope-20261026/current-source/D-C-tier-records/results.csv",
   "whole_image": false,
   "post_A_D": false,
   "compiler_changed": false,

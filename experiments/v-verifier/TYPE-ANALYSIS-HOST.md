@@ -31,7 +31,7 @@ python3 experiments/v-verifier/test_source_return_types.py --build "$build"
 ```
 
 Frozen native-cast plugin/control options and helper stubs are removed. Their
-prior measurements are [history](../../docs/history/toolchain-before-end-state/v-native-read-trials/README.md).
+prior measurements are [history](../../archive/history/toolchain-before-end-state/v-native-read-trials/README.md).
 All six current families pass, including unchanged read-only IR, with 12,000
 host input cases. ELF/entrypoint checks, the runtime reference model and 154
 M2 host tests also pass. Raw: `results/u-native-view-removal-20261007.tar.gz`.

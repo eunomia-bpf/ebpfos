@@ -193,7 +193,7 @@ pipe's cache, and a later write transfers it into a fresh buffer range and
 flags. Queue traversal alone omits this reachable state. The cache fields
 are page pointers, not stored buffer operations; retaining storage is a
 separate obligation from tracing future callback targets. This is the
-[new lesson](../../../../../docs/lessons/px1-empty-pipe-page-cache.md).
+[new lesson](../../../../../archive/lessons/px1-empty-pipe-page-cache.md).
 
 No cache migration, component switch, old-code unloading, eBPF compilation
 or stock verifier admission occurs here. Only one page per pipe is cached;

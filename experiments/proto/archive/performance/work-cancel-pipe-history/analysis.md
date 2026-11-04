@@ -118,7 +118,7 @@ found its full suffix, including every later field. The extractor removes
 only this exact insertion from its parsing view and stores its original
 fragment/index in the CSV. No numeric data was inferred or supplied; the raw
 console remains untouched. This uses the existing
-[serial-interleaving lesson](../../../../../docs/lessons/interleaved-serial-records.md).
+[serial-interleaving lesson](../../../../../archive/lessons/interleaved-serial-records.md).
 
 Raw consists of `build.log.gz`, `console.log.gz`, `commands.json.gz`,
 `summary.txt.gz` and `compiler-qemu.txt.gz`, totaling 25,647 bytes. Commands and
@@ -136,5 +136,5 @@ automatic retry. Retained progress is sufficient only for these full-write,
 single-request cases. Partial I/O, signals, reader consumption before the join,
 rollback, racing enqueues, BTF migration, expired pointers, code retirement,
 eBPF compilation and stock verifier admission remain untested. No whole-image
-batch ran. The new [lesson](../../../../../docs/lessons/px1-work-cancel-pipe-history.md)
+batch ran. The new [lesson](../../../../../archive/lessons/px1-work-cancel-pipe-history.md)
 belongs to design P4/P5/P6; it adds no product policy or gate.

@@ -27,7 +27,7 @@ rollback must separately account for the body's completed effects. This
 native diagnostic performs no eBPF replacement or actual code retirement.
 
 [Analysis](analysis.md), [32-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/px1-mapping-running-work.md).
+[lesson](../../../../../archive/lessons/px1-mapping-running-work.md).
 Raw: [`results/px1-mapping-running-work-20261010a/`](../../../../../results/px1-mapping-running-work-20261010a),
 retained compressed and untracked. Existing image read in place; temporary
 builds removed. No whole-image batch ran.

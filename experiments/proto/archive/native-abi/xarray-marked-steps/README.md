@@ -26,7 +26,7 @@ lanes own typed-node lifetime and admission; this measures the native gap.
 
 [Analysis](analysis.md), [cases](cases.csv), [matrix](matrix.csv),
 [summary](summary.csv), [guest](guest.csv),
-[lesson](../../../../../docs/lessons/xarray-advance-state-crosses-loop-cuts.md).
+[lesson](../../../../../archive/lessons/xarray-advance-state-crosses-loop-cuts.md).
 Raw: `results/proto-xarray-marked-steps-20261011/`, compressed and retained.
 No product change, whole-image batch or timing study.
 

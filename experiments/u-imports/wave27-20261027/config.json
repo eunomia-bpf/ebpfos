@@ -433,7 +433,7 @@
   },
   "unique_source_comparisons": 8,
   "checker_invocations_here": 16,
-  "WK_current_frozen_report": "experiments/archive/wk/wk-change-current-frozen-20261027",
+  "WK_current_frozen_report": "archive/experiments/wk/wk-change-current-frozen-20261027",
   "initial_launch_refusals": [
     {
       "script": "/var/tmp/ebpfos-u-wave27-20261027/source-effects.py",

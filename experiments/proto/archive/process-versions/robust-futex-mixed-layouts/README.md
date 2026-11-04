@@ -42,7 +42,7 @@ retained. Boot reported TSC skew and selected `kvm-clock`; these are measurement
 not latency bounds.
 
 **Open:** list-wide offset cannot describe mixed layouts; changing it strands one lock or changes an unrelated owner-ID field. Per-object layout information does not change registration ABI. Inaccessible-node cleanup remains untested.
-[Lesson](../../../../../docs/lessons/robust-futex-exit-state.md#px1-robust-futex-mixed-offsets).
+[Lesson](../../../../../archive/lessons/robust-futex-exit-state.md#px1-robust-futex-mixed-offsets).
 
 **Limits:** constructed native robust ABI states, not valid mixed-layout
 pthread mutexes or a Linux defect. No eBPF admission, BTF migration, concurrent
@@ -51,4 +51,4 @@ owner mutation, PI locking, code replacement or storage reclamation.
 **Raw:** [compressed console/build/version logs, commands and checked analysis](../../../../../results/px1-robust-futex-mixed-layouts-20261010a).
 30 records parsed without repair; existing image read in place; executable/initramfs removed; no whole-image batch.
 
-[Full report/reproduction](../../../../../docs/history/2026-10-10-proto-robust-futex-mixed-layouts-rounds.md). [Audit](../../../../../results/docs-cleanup-robust-futex-mixed-layouts-20261010.tar.gz).
+[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-robust-futex-mixed-layouts-rounds.md). [Audit](../../../../../results/docs-cleanup-robust-futex-mixed-layouts-20261010.tar.gz).

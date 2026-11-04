@@ -90,8 +90,8 @@ files, including original source) and
 files including complete logs, disassembly and independent audit).
 Adjacent [measurements CSV](measurements.csv): 390 rows / 93,472 bytes,
 two diagnostic rows and 388 final rows. Raw checksums pass and raw remains
-retained. Lessons: [A/D rearming](../../../../../docs/lessons/cleared-pte-bits-do-not-reset-cached-translation.md)
-and [PTE printing type](../../../../../docs/lessons/pte-value-print-format-type.md).
+retained. Lessons: [A/D rearming](../../../../../archive/lessons/cleared-pte-bits-do-not-reset-cached-translation.md)
+and [PTE printing type](../../../../../archive/lessons/pte-value-print-format-type.md).
 No canonical IR, BTF or image was copied or changed; no whole-image batch ran.
 
 ```sh

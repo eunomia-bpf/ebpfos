@@ -41,4 +41,4 @@ No canonical artifact was copied or module/full-image batch launched.
 Raw: `results/sc-checked-status-20261015/`; final cohort `kvm-error/`,
 compressed commands, compiler snapshot and excluded build/BTF attempts retained.
 Earlier failed module loads, nominal-type refusals and rejected BTF-rewrite
-experiments are diagnostics, not positive execution evidence.
+archive are diagnostics, not positive execution evidence.

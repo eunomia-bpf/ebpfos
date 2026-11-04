@@ -53,9 +53,9 @@ BTF migration and eBPF execution remain untested.
 [measurements.csv](measurements.csv): 36 cases, 3,224 bytes, integer nanoseconds.
 The extractor removed three exact printk strings only in its parsing view;
 all records/terminal counts checked, raw unchanged.
-[Serial lesson](../../../../../docs/lessons/interleaved-serial-records.md).
+[Serial lesson](../../../../../archive/lessons/interleaved-serial-records.md).
 LF export changed no CSV values; failed CRLF check retained as
-`csv-crlf-check.log.gz`. [Export lesson](../../../../../docs/lessons/csv-writer-git-whitespace.md).
+`csv-crlf-check.log.gz`. [Export lesson](../../../../../archive/lessons/csv-writer-git-whitespace.md).
 
-[Full report/reproduction](../../../../../docs/history/2026-10-10-proto-posix-timer-pending-rounds.md).
+[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-posix-timer-pending-rounds.md).
 [Cleanup audit](../../../../../results/docs-cleanup-posix-timer-pending-20261010.tar.gz); [CSV](cleanup-posix-timer-pending.csv).

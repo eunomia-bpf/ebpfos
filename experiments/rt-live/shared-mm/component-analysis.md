@@ -85,7 +85,7 @@ and regression call counts are kept separate.
 
 Scoped source inspection found admitted flock/epoll_wait candidates were actual
 configuration-disabled ENOSYS bodies. They were excluded as sleeping-call
-experiments and earn no new execution credit.
+archive and earn no new execution credit.
 [Actual final-IR diagnostics](component-data/candidate-diagnostics.csv).
 A sleeping selected frame,kernel workers/interrupts,arbitrary internal-function
 routing,automatic invariant inference,two stateful allocator/scheduler algorithms,

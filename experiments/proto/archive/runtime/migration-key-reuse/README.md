@@ -32,7 +32,7 @@ through recovery. Bounds checking alone cannot establish that association.
 [Analysis](analysis.md), [summary](summary.csv), [cases](cases.csv),
 [stages](stages.csv), [maps](maps.csv), [layouts](layouts.csv),
 [admission](admission.csv), [attempts](attempts.csv) and
-[lesson](../../../../../docs/lessons/migration-key-reuse.md).
+[lesson](../../../../../archive/lessons/migration-key-reuse.md).
 Compressed raw: `results/proto-migration-key-reuse-20261011-01/`.
 The first build and both KVM boots succeed. All expected insertion errors
 remain in the extract; raw stays untracked and compressed.

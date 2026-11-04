@@ -45,7 +45,7 @@ Native orchestration and source-pointer/context lifetime obligations remain.
 [BTF fields](btf-fields.csv), [function linkage](functions.csv),
 [code comparison](code-comparison.csv), [allocations](allocations.csv),
 [attempts](attempts.csv) and the
-[existing linkage lesson](../../../../../docs/lessons/compiler-subprogram-symbols.md).
+[existing linkage lesson](../../../../../archive/lessons/compiler-subprogram-symbols.md).
 Compressed raw: `results/proto-continuation-bounded-handoffs-20261012-01/`,
 `-02/` and `-03/` under the same prefix.
 

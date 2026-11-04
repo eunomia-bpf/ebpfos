@@ -35,6 +35,6 @@ plugin; those diagnostics are retained alongside the successful replay.
 
 The recorded scope restrictions, failed attempts and unresolved dependencies remain in the full record. Admission changes require WK; execution claims retain their original KVM scope.
 
-Recorded evidence: [run analysis and key CSV](../../docs/history/data/m2-folded-avx-review-20261007.tar.gz.md); original raw `results/m2-folded-avx-review-20261007.tar.gz` was removed after publication.
+Recorded evidence: [run analysis and key CSV](../../archive/history/data/m2-folded-avx-review-20261007.tar.gz.md); original raw `results/m2-folded-avx-review-20261007.tar.gz` was removed after publication.
 
-[Full technical record and rounds](../../docs/history/2026-10-10-m2-busybox-set-rounds.md#folded-blake-review).
+[Full technical record and rounds](../../archive/history/2026-10-10-m2-busybox-set-rounds.md#folded-blake-review).

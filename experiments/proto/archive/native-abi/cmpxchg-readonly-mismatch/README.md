@@ -83,7 +83,7 @@ permission checks and bytes, not bus cycles. Stock Linux's
 [page-fault path](https://github.com/eunomia-bpf/ebpfos-linux/blob/b809cfaaf37b/arch/x86/mm/fault.c)
 and [default fixup handler](https://github.com/eunomia-bpf/ebpfos-linux/blob/b809cfaaf37b/arch/x86/mm/extable.c)
 explain recovery without clearing the initialized expected registers.
-[Lesson](../../../../../docs/lessons/compare-mismatch-still-needs-write-permission.md).
+[Lesson](../../../../../archive/lessons/compare-mismatch-still-needs-write-permission.md).
 
 Identity: native Linux `7.1.8-00269-gb809cfaaf37b-dirty` #63, built
 2026-10-03 23:25:12 UTC, GCC 13.3.0 / GNU ld 2.42; guest `AuthenticAMD`, AMD

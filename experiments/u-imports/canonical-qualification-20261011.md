@@ -18,7 +18,7 @@ Raw `results/u-canonical-qualification-20261011/` is compressed and retained.
 [Every verifier message](canonical-qualification-20261011-verdicts.csv),
 [actual identities](canonical-qualification-20261011-identities.csv),
 [differential](canonical-qualification-20261011-differential.csv).
-The [canonical-config build and CSV](../../docs/history/wk-runs/wk-typed-store-image-c6e040983.md)
+The [canonical-config build and CSV](../../archive/history/wk-runs/wk-typed-store-image-c6e040983.md)
 queue this repaired image for WK, with fresh descriptor compilation and
 unchanged limits. Qualified global argument emission, phase/construction
 proofs and historical unchecked remote-offset regressions remain open.

@@ -121,7 +121,7 @@ continues only its current scan. Keeping separate phases preserves this
 hierarchy. The result may be the proposed oversized end. Source alignment
 expressions also wrap: syntactic dependence on the prior index is insufficient
 to prove monotonic progress. The existing
-[progress lesson](../../../../../docs/lessons/ssa-dependence-versus-loop-progress.md)
+[progress lesson](../../../../../archive/lessons/ssa-dependence-versus-loop-progress.md)
 records the executed finite counterexamples without claiming a general proof.
 
 WK raw retired during setup; selection reads its retained compact archive and

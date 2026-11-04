@@ -33,7 +33,7 @@ which undo values exist. A returning failure can precede the save itself.
 Recovery must preserve that distinction before reopening old-layout access.
 This tests explicit returning errors at three source boundaries, not a lost
 CPU, a dead owner, concurrent recovery or an automatically generated migrator.
-The [lesson](../../../../../docs/lessons/migration-undo-value-validity.md) records
+The [lesson](../../../../../archive/lessons/migration-undo-value-validity.md) records
 the new undo-before-save trap.
 
 Raw: `results/proto-migration-undo-validity-20261011-01/`, compressed and retained.

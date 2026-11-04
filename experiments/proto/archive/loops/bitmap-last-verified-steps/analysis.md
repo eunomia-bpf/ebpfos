@@ -18,7 +18,7 @@ checks and observations. Uncut BPF exhausts the 1,000,000 budget. The first
 returning load stops at 800 processed instructions in `probe_read`, because
 Clang checks the original byte displacement but the later shifted map index
 retains a broad range. No bitmap BPF entry runs. This repeats the existing
-[checked-operand trap](../../../../../docs/lessons/px2-guarded-count-range-lost-before-loop.md).
+[checked-operand trap](../../../../../archive/lessons/px2-guarded-count-range-lost-before-loop.md).
 
 `results/proto-bitmap-last-20261013-04/` repairs only that private read adapter
 by retaining its checked index through an empty compiler identity barrier.

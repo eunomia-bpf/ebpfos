@@ -6,7 +6,7 @@ The fixed sample passes **3 -> 5 -> 8 -> 8 / 250** in A0/A1/A2/A3. A1 adds two d
 
 ## Setup and recorded assumptions
 
-The source cohort is passing Native49/AOT51 (NUMS: 2,042 verified of 21,236, with 19,194 rejected). The uniform sample and seed 20261103 are unchanged. The 25 targets come from docs/paper/experiments.md. ext4_file_read_iter, unix_stream_sendmsg, tcp_sendmsg and tcp_recvmsg are absent, not rejected or Native fallbacks.
+The source cohort is passing Native49/AOT51 (NUMS: 2,042 verified of 21,236, with 19,194 rejected). The uniform sample and seed 20261103 are unchanged. The 25 targets come from docs/paper/archive.md. ext4_file_read_iter, unix_stream_sendmsg, tcp_sendmsg and tcp_recvmsg are absent, not rejected or Native fallbacks.
 
 Inputs are the exact five immutable E9 20261104T092025Z manifests, objects and frames from committed main 927c92925af5d062e95127437ac73262fb41d424. The production kernel pin is 1891ea03e9496adcbdf9d227d85d8cb2728ef8a9, unchanged at build time. Later shared-tree HEADs are not silently claimed replayed. A0-A2 exclude the uncommitted G/E and provider-contract production drafts. A3 alone consumes the recorded VPOINTER G candidate; no E or production provider-contract draft is included.
 

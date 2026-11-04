@@ -36,9 +36,9 @@ and [per-tree completion times](input-scans.csv) retain the evidence.
 | Finished experiment directories archived | 211 |
 | Input paths inspected / removed / retained | 50 / 19 / 31 |
 | Code-directory moves | None; [proposals only](code-moves.md). |
-| Code map | 9,186 bytes; old per-file map preserved in `docs/history/code-map-2026-11-03.md`. |
-| Lessons | 5,911-byte entry index; original entries preserved in seven topic catalogs under `docs/lessons/`. |
-| Finished one-off document | Cleanup proposal moved to `docs/history/`. |
+| Code map | 9,186 bytes; old per-file map preserved in `archive/history/code-map-2026-11-03.md`. |
+| Lessons | 5,911-byte entry index; original entries preserved in seven topic catalogs under `archive/lessons/`. |
+| Finished one-off document | Cleanup proposal moved to `archive/history/`. |
 
 [Move and retention table](archive.csv) lists each decision. The
 [experiment index](../README.md) has one row per top-level directory.

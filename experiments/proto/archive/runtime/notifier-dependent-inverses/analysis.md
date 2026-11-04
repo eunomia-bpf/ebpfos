@@ -144,4 +144,4 @@ must reason about dependencies between effects in addition to whether each
 inverse exists and returns success. This experiment adds a shared-field
 counterexample to the earlier
 [independent-field prototype](../notifier-robust-rollback/README.md).
-See the [lesson](../../../../../docs/lessons/px1-notifier-dependent-inverses.md).
+See the [lesson](../../../../../archive/lessons/px1-notifier-dependent-inverses.md).

@@ -1,6 +1,6 @@
 # Next BusyBox closure layer: compiler handoff
 
-All six loop-bound or verifier-limit entries in WK's [next-layer table](../../../../../docs/history/wk-runs/wk-busybox-next-layer-20261013.csv)
+All six loop-bound or verifier-limit entries in WK's [next-layer table](../../../../../archive/history/wk-runs/wk-busybox-next-layer-20261013.csv)
 now have measured returning forms. The five existing questions are reused;
 the new standalone `_find_last_bit` experiment preserves its own 64-bit
 interface. No carried-state representation is refined. Each linked README

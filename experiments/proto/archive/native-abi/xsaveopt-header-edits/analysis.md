@@ -130,7 +130,7 @@ known register/slot values, original restoration, flags, exit status and gzip
 integrity. The longest raw line was 393 characters. CSV retains key words,
 headers, counts, bitmaps and timing; full images remain compressed raw.
 
-This extends the [existing restore-history lesson](../../../../../docs/lessons/xsave-memory-effects.md#xsaveopt-destination-depends-on-restore-history):
+This extends the [existing restore-history lesson](../../../../../archive/lessons/xsave-memory-effects.md#xsaveopt-destination-depends-on-restore-history):
 current header contents cannot establish refreshed payload or replace the
 processor's history. No product transformation, verifier extension, new JIT,
 interrupt-side ownership, fault atomicity, supervisor state, larger-layout

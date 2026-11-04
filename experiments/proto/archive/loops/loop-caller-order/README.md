@@ -83,7 +83,7 @@ orders on the same loaded code, and distinguish an individual placement's
 order effect from a change in the sharing penalty. Reordering these volatile
 records is a workload variation, not a faithful Linux lowering. Aggregate
 checks do not prove every dynamic store, fault or concurrent observation.
-[Lesson](../../../../../docs/lessons/px2-caller-order-sharing.md).
+[Lesson](../../../../../archive/lessons/px2-caller-order-sharing.md).
 
 **Data/raw:** [results.csv](results.csv) (32 rows), [sharing.csv](sharing.csv)
 (16), [order.csv](order.csv) (24), [samples.csv](samples.csv) (3,232),

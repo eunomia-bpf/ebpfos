@@ -93,7 +93,7 @@ Other processors, memory atomicity and compiled replacements remain unmeasured.
 build inputs/logs, module/disassembly, console/original archive, commands,
 configuration/compiler facts and independent audit.
 [Adjacent CSV](measurements.csv): 404 data rows, 125,983 bytes.
-[Lesson](../../../../../docs/lessons/xadd-sum-write-wins-over-old-value-output.md).
+[Lesson](../../../../../archive/lessons/xadd-sum-write-wins-over-old-value-output.md).
 Canonical IR, BTF and images were neither copied nor changed. No whole-image
 batch ran.
 

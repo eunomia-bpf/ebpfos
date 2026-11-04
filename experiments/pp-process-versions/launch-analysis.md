@@ -74,7 +74,7 @@ change, Linux-function recompilation or whole-image batch.
 Tools remain GCC13.3, Clang/LLVM18.1.3 and retained Linux7.1.8 #6 with its
 inherited2,048-subprogram/million-instruction limits. `launch_report.py`
 reproduces32 generated CSVs from the raw run; [attempts](launch-data/attempts.csv)
-retains the two guest outcomes. The existing [exec lesson](../../docs/lessons/px1-pipe-reader-exec.md)
+retains the two guest outcomes. The existing [exec lesson](../../archive/lessons/px1-pipe-reader-exec.md)
 records the descriptor-table/open-file distinction.
 
 This is a userspace process-launch client using stock Linux descriptor

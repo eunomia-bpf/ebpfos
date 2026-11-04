@@ -84,8 +84,8 @@ build inputs/logs, modules/disassembly, consoles, original archives, commands,
 configuration/compiler facts and audits. Initial source/runner/audit source,
 audit-failure note and printk-limit source excerpts are also retained.
 [Adjacent CSV](measurements.csv): 1,801 data rows, 824,724 bytes.
-Lessons: [instruction semantics](../../../../../docs/lessons/bextr-start-clipping-and-cleared-carry.md)
-and [printk record truncation](../../../../../docs/lessons/printk-record-limit-truncates-case-fields.md).
+Lessons: [instruction semantics](../../../../../archive/lessons/bextr-start-clipping-and-cleared-carry.md)
+and [printk record truncation](../../../../../archive/lessons/printk-record-limit-truncates-case-fields.md).
 Canonical IR, BTF and images were neither copied nor changed. No whole-image
 batch ran.
 

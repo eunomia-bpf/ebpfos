@@ -11,7 +11,7 @@ and checked before removal, after publication.
 This answers the question left by [byte storage](../continuation-byte-storage/README.md).
 Earlier timer/watermark and string-cut prototypes moved records during native
 execution while separately measuring BPF admission. The
-[capture lesson](../../../../../docs/lessons/checkpoint-scalar-snapshots.md) records
+[capture lesson](../../../../../archive/lessons/checkpoint-scalar-snapshots.md) records
 an earlier string test that copied through heap storage but still executed at
 the old address. This experiment checks the record address in executing BPF,
 not only the host copy. Both fixed/moving controls run here, with no previous

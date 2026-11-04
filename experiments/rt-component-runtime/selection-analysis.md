@@ -55,7 +55,7 @@ attempt does not capture the API errno, so `-EINVAL` is a source-based
 diagnosis rather than a retained numerical observation. Removing that field
 fixes the controller; the second attempt completes both guests. The component
 objects in the two attempts are identical. The existing
-[test-run lesson](../../docs/lessons/test-run-not-execution.md) records this
+[test-run lesson](../../archive/lessons/test-run-not-execution.md) records this
 recurrence.
 
 Loading after bootstrap, call publication and zero-cost quiescence are not

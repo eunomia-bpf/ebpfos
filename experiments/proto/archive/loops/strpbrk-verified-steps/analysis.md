@@ -102,8 +102,8 @@ directory (`-02` versus `-03`). Every program/relocation section is identical,
 and the only differing string bytes are those directory digits. Raw
 `-03/bytecode-comparison.json.gz` retains the section comparison. Both runs
 rebuild and execute their own sources; neither reuses a native oracle.
-The existing [compilation-boundary](../../../../../docs/lessons/per-function-compilation.md)
-and [completion-limit](../../../../../docs/lessons/loop-caps-short-io.md) lessons
+The existing [compilation-boundary](../../../../../archive/lessons/per-function-compilation.md)
+and [completion-limit](../../../../../archive/lessons/loop-caps-short-io.md) lessons
 record these recurrences.
 
 LLVM/Clang 18.1.3, BPF v3, QEMU 8.2.2, KVM/four CPUs/1 GiB. All guests use

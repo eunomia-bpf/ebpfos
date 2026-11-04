@@ -29,7 +29,7 @@ need separate measurements.
 
 [Analysis](analysis.md), [summary](summary.csv), [cases](cases.csv),
 [stages](stages.csv), [bindings](bindings.csv), [admission](admission.csv),
-[attempts](attempts.csv) and [lesson](../../../../../docs/lessons/state-read-before-permit.md).
+[attempts](attempts.csv) and [lesson](../../../../../archive/lessons/state-read-before-permit.md).
 Raw: `results/proto-entry-state-order-20261011-01/`, compressed. The first
 build and both KVM boots succeeded. No product, kernel or image change.
 

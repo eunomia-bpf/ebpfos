@@ -75,8 +75,8 @@ This is recovery of the same execution, with no second guest run.
 Adjacent [measurements.csv](measurements.csv) is the committed key extract:
 320 complete cases, one result, exit, watchdog notice, recovery and original
 host error, 325 rows / 44,230 bytes. All raw is retained. See the
-[context lesson](../../../../../docs/lessons/percpu-pinning-versus-exclusion.md) and
-[transport lesson](../../../../../docs/lessons/interleaved-serial-records.md).
+[context lesson](../../../../../archive/lessons/percpu-pinning-versus-exclusion.md) and
+[transport lesson](../../../../../archive/lessons/interleaved-serial-records.md).
 
 Reproduce: `python3 experiments/proto/archive/native-abi/percpu-context-exclusion/run.py --out
 results/px3-percpu-context-exclusion-<unique-run>`. Re-extract the retained run

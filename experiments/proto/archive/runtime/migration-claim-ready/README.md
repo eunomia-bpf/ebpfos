@@ -31,7 +31,7 @@ during copying.
 [Analysis](analysis.md), [summary](summary.csv), [cases](cases.csv),
 [states](stages.csv), [maps](maps.csv), [layouts](layouts.csv),
 [admission](admission.csv), [attempts](attempts.csv) and
-[lesson](../../../../../docs/lessons/migration-claim-versus-ready.md).
+[lesson](../../../../../archive/lessons/migration-claim-versus-ready.md).
 Compressed raw: `results/proto-migration-claim-ready-20261011-01/`.
 The first build and both real KVM boots succeed. All compressed primary
 evidence is retained and untracked.

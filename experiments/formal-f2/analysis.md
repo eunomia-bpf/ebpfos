@@ -43,7 +43,7 @@ unchanged and the original buffer is reused. `return_word` covers current
 data after accepted writes instead. `source_agreement` and
 `return_ignores_added` prove all return bytes are independent of added fields
 and other unread source bytes. These are general proofs for arbitrary finite
-populations and 32-bit values, not bounded native experiments. They retain
+populations and 32-bit values, not bounded native archive. They retain
 stopped, separate source/target buffer lifetime and compiler contracts; no
 allocation, weak-memory or arbitrary migration-extraction theorem is claimed.
 
@@ -387,7 +387,7 @@ and did not invoke Lake. Its zero status is invalidated as proof-build evidence.
 The retained source archive was rerun successfully in `results/formal-f2-checked/`
 with `/proof/formal` as the working directory. The wrong-directory output is
 preserved. F1 used a root archive and its original actual Lake build is valid.
-See `docs/lessons/guest-image-without-build-tools.md`.
+See `archive/lessons/guest-image-without-build-tools.md`.
 
 ## Return with objects born after the checkpoint
 

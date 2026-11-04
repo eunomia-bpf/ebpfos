@@ -90,5 +90,5 @@ metadata with the actual local name/linkage and splits that declaration.
 All four admit and execute. Every initial/final executable section is
 byte-identical; only metadata repair changes that verification boundary. Global
 step/reader/copy remain global; no Linux export is internalized. The existing
-[helper linkage lesson](../../../../../docs/lessons/compiler-subprogram-symbols.md)
+[helper linkage lesson](../../../../../archive/lessons/compiler-subprogram-symbols.md)
 records this recurrence. Nonfatal token/compiler warnings remain raw.

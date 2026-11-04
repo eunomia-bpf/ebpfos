@@ -46,7 +46,7 @@ Cycles and load time unmeasured; execution checks are bounded.
 proof work for these fixtures. A prediction, including a zero-weight edge,
 is not a source bound or permission to omit Linux work. This establishes
 neither a product rule nor a WK admission gain;
-[lesson](../../../../../docs/lessons/px2-loop-branch-likelihood.md).
+[lesson](../../../../../archive/lessons/px2-loop-branch-likelihood.md).
 
 **Raw path:** [results/proto-loop-branch-likelihood-20261010/](../../../../../results/proto-loop-branch-likelihood-20261010)
 (~3.2 MiB, compressed): sources, IR/profile metadata, objects/disassembly,
@@ -55,4 +55,4 @@ native comparisons, byte comparisons and audit. Canonical image/library
 read in place; no whole-image compilation or load.
 
 
-[Full report/reproduction](../../../../../docs/history/2026-10-10-proto-loop-branch-likelihood-rounds.md). [Cleanup audit](../../../../../results/docs-cleanup-loop-branch-likelihood-20261010.tar.gz); [CSV](cleanup-loop-branch-likelihood.csv).
+[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-loop-branch-likelihood-rounds.md). [Cleanup audit](../../../../../results/docs-cleanup-loop-branch-likelihood-20261010.tar.gz); [CSV](cleanup-loop-branch-likelihood.csv).

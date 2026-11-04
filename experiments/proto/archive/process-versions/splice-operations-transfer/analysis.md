@@ -43,7 +43,7 @@ launched, so this is not a failed pipe experiment or verifier verdict.
 The failed source is archived as `client-first-failure.cpp.gz` beside the
 actual build log. Moving the second `if` to its own line preserves both
 conditions and actions; warning flags and test behavior were unchanged.
-The existing [build-warning lesson](../../../../../docs/lessons/kbuild-misleading-switch-break.md)
+The existing [build-warning lesson](../../../../../archive/lessons/kbuild-misleading-switch-break.md)
 is extended with this recurrence. The CSV records the stage, flag, error
 count, compiler return and absence of KVM execution separately from run b.
 

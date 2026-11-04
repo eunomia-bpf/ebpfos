@@ -12,7 +12,7 @@ forward declaration without members and raises `TypeError`; no compiler or
 guest runs in that diagnostic. Corrected inspection selects complete definitions.
 The C++ constructor checks complete sizes/field offsets, avoiding an inferred
 layout from a name alone. The existing
-[debug-type lesson](../../../../../docs/lessons/debug-type-recovery.md) records this
+[debug-type lesson](../../../../../archive/lessons/debug-type-recovery.md) records this
 recurrence. It grants no pointer or access authority.
 
 `results/proto-deadline-pushable-20261013-01/` retains frozen sources, unchanged

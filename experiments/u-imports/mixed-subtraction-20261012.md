@@ -87,7 +87,7 @@ Latest completed WK `082200Z`: **17,932 compiled / 3,176 own admitted /
 This repair postdates that frozen run. The preceding narrow-atomic body also
 awaits an affected-body WK measurement; later six-hub 0/0/0 checks do not measure it.
 
-[WK containing check `f4cc0ca299b0`](../../docs/history/wk-runs/wk-hubs-20261012T130923081084Z.md)
+[WK containing check `f4cc0ca299b0`](../../archive/history/wk-runs/wk-hubs-20261012T130923081084Z.md)
 uses fixture-free image `5685a9928bbe`: fixed six-hub delta **0/0/0**, zero
 diagnostic changes. Zone and ring retain their nullable-memory/descriptor
 rejections. Its 13 real units do not include `iter_div_u64_rem`; this readback

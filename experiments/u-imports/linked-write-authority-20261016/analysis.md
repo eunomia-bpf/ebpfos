@@ -1,6 +1,6 @@
 # Write authority after linking
 
-The complete 12-function U regression group from WK's [084744Z BusyBox report](../../../docs/history/wk-runs/wk-busybox-open-scope-20261016T084744Z-result/analysis.md) advances and loads in paired KVM: **advanced 12, admitted 12, lost 0**. These are own-body/load admissions, not functions running through existing Linux callers. No whole-image function batch ran.
+The complete 12-function U regression group from WK's [084744Z BusyBox report](../../../archive/history/wk-runs/wk-busybox-open-scope-20261016T084744Z-result/analysis.md) advances and loads in paired KVM: **advanced 12, admitted 12, lost 0**. These are own-body/load admissions, not functions running through existing Linux callers. No whole-image function batch ran.
 
 Every rejection is a one-byte unlock store. The recorded terminal compiler unit still calls an external unlock function. The ordinary compiled-provider linker subsequently inlines its real body into the caller, placing the write under the caller's function index. The earlier prepared/terminal tables therefore miss it. This is one compiler preparation omission, not twelve source patches.
 

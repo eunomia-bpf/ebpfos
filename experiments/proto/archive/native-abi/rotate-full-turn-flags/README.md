@@ -95,7 +95,7 @@ remain unmeasured.
 console, complete guest archive, build log, module/disassembly, frozen
 headers, config/compiler facts, commands and audit summary.
 [Adjacent CSV](measurements.csv): 964 data rows, 213,462 bytes.
-[Lesson](../../../../../docs/lessons/full-turn-rotate-is-not-flag-noop.md).
+[Lesson](../../../../../archive/lessons/full-turn-rotate-is-not-flag-noop.md).
 Canonical IR, BTF and images were neither copied nor changed. No whole-image
 batch ran.
 

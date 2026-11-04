@@ -40,7 +40,7 @@ static/global. Load return zero; saved errno 22 does not indicate failure.
 Cycles, load time and internal callee visit counts were not measured.
 
 **Open:** Pairing lowers proof work, increases code/static peak states. Optimization/constants matter; bounded evidence, no product rule/WK gain;
-[lesson](../../../../../docs/lessons/px2-loop-pairing.md).
+[lesson](../../../../../archive/lessons/px2-loop-pairing.md).
 
 **Data:** [results.csv](results.csv) contains the eight measured verdicts,
 counts, state statistics, JIT sizes, coverage and IR constants (under 1 MB).
@@ -52,4 +52,4 @@ Canonical image/library read in place; no whole-image compilation or load.
 
 
 
-[Full report/reproduction](../../../../../docs/history/2026-10-10-proto-loop-pairing-rounds.md). [Cleanup audit](../../../../../results/docs-cleanup-loop-pairing-20261010.tar.gz); [CSV](cleanup-loop-pairing.csv).
+[Full report/reproduction](../../../../../archive/history/2026-10-10-proto-loop-pairing-rounds.md). [Cleanup audit](../../../../../results/docs-cleanup-loop-pairing-20261010.tar.gz); [CSV](cleanup-loop-pairing.csv).

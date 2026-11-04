@@ -32,7 +32,7 @@ The native writer and module ownership kept code/data resident throughout;
 this experiment measures wait and ownership behavior, not code replacement.
 
 [Analysis](analysis.md), [56-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/faulting-mapping-copies.md#px1-mapping-copy-double-fault).
+[lesson](../../../../../archive/lessons/faulting-mapping-copies.md#px1-mapping-copy-double-fault).
 Raw: [`results/px1-mapping-copy-double-fault-20261010a/`](../../../../../results/px1-mapping-copy-double-fault-20261010a),
 compressed, untracked and retained. The existing kernel image was read in
 place; temporary builds were removed. No whole-image batch ran.

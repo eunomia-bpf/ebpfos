@@ -67,8 +67,8 @@ Execution retains Linux7.1.8 build6, LLVM18.1.3/BPFv4 and the unchanged historic
 Linux return/state equivalence and costs remain unmeasured.
 
 Compilation columns reuse WK's committed
-[807/827 census](../../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T110548Z/sched-compile/analysis.md),
-not new SCH experiments. The function CSV marks this step's host/guest scope.
+[807/827 census](../../../archive/history/wk-runs/wk-sched-compiler-refresh-20261016T110548Z/sched-compile/analysis.md),
+not new SCH archive. The function CSV marks this step's host/guest scope.
 The274-function `current-functions.json.gz` handoff uses stable artifact triples;
 the new one is under `artifacts/set_cpus_allowed_common/`. Three archives retain
 the frozen compiler/binaries, source inputs/intermediates and orchestration.

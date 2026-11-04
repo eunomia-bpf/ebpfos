@@ -84,7 +84,7 @@ BPF uses a caller branch tree. Full disassembly is retained.
 **What it teaches:** Inline remainders reduced the measured BPF penalty
 and text versus separate helpers, but did not beat fully inline text or
 remove the mixed penalty. The native result differed.
-[Lesson](../../../../../docs/lessons/px2-loop-volatile-inline-remainders.md).
+[Lesson](../../../../../archive/lessons/px2-loop-volatile-inline-remainders.md).
 No Linux function, kernel-wide speed, fault/concurrent-store proof or
 product transformation is claimed.
 

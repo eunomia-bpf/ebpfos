@@ -27,7 +27,7 @@ one producer. Correct local restoration, successful writes and correct output
 length can conceal corruption of another producer's bytes. This is a native
 diagnostic, with no actual code replacement, BTF migration or eBPF admission.
 See [analysis](analysis.md), [CSV](measurements.csv) and
-[lesson](../../../../../docs/lessons/px1-rollback-shared-pipe-drain.md).
+[lesson](../../../../../archive/lessons/px1-rollback-shared-pipe-drain.md).
 
 **Raw path.** `results/px1-rollback-shared-pipe-drain-20261010a/` retains five
 compressed files totaling 22,287 bytes. The first build and KVM run passed.

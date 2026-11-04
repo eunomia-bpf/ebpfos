@@ -4,7 +4,7 @@ import csv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-ORIGINAL = ROOT / 'docs/history/wk-runs/wk-module-cut-20261015T044116Z/regressions.csv'
+ORIGINAL = ROOT / 'archive/history/wk-runs/wk-module-cut-20261015T044116Z/regressions.csv'
 
 
 def write_table(path, records):

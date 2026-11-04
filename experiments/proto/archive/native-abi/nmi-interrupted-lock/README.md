@@ -41,7 +41,7 @@ outside the measurement.
 
 [Analysis](analysis.md), [cases](cases.csv), [summary](summary.csv),
 [admission and code sizes](programs.csv), [attempts](attempts.csv).
-A new [verifier-log lesson](../../../../../docs/lessons/shared-object-verifier-buffer.md)
+A new [verifier-log lesson](../../../../../archive/lessons/shared-object-verifier-buffer.md)
 records the initial parser failure: both guests passed, but one object-level
 buffer retained only the last program's trace. Separate buffers repaired logging;
 the final repeat uses a byte-identical BPF object. Both runs are retained.

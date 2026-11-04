@@ -26,7 +26,7 @@ The full paired window had minimum/median/maximum 540/560/20,130 ns; it includes
 setup, both saves, baseline copy and restoration, not an isolated opcode cost.
 
 [Analysis](analysis.md), [CSV](measurements.csv) (362,530 bytes), and the
-[extended restore-history lesson](../../../../../docs/lessons/xsave-memory-effects.md#xsaveopt-destination-depends-on-restore-history).
+[extended restore-history lesson](../../../../../archive/lessons/xsave-memory-effects.md#xsaveopt-destination-depends-on-restore-history).
 Raw: `results/px3-xsaveopt-restore-format-20261010-01/`, compressed and retained,
 including a guest clock-watchdog notice during the probe. No whole-image batch.
 

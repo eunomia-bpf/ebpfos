@@ -27,7 +27,7 @@ SHA`3d0f16bc679a7ce29b19562d959989ff45d2de45d437d4ee0266747e3d82668b`;
 use unchanged `native-record-abi-20261014.def`, not the withdrawn marking.
 [Capture](native-binding-bulk-20261014-capture.def) includes all27 originals.
 The later split-record rule gains two compilations, admission WK pending.
-[WK5,526 result](../../docs/history/wk-runs/wk-busybox-open-scope-20261014T200028Z-result/analysis.md):
+[WK5,526 result](../../archive/history/wk-runs/wk-busybox-open-scope-20261014T200028Z-result/analysis.md):
 0 newly admitted of1,012;93 own/78 closures unchanged. The former167 become
 88 unresolved,74 earlier native-address stops and5 verifier failures;63 ABI
 stops remain. Registration has not cleared either class.

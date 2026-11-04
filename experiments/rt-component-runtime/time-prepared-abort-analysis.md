@@ -107,7 +107,7 @@ cleared unexecuted claims, fresh handles and selected registrations, one complet
 per accepted operation, expected errors and unchanged source results. These are
 finite executions. Descriptor closure establishes released ownership, not physical
 JIT-page or storage reclamation; the existing
-[destruction lesson](../../docs/lessons/deferred-bpf-object-destruction.md) and
+[destruction lesson](../../archive/lessons/deferred-bpf-object-destruction.md) and
 [active-helper prototype](../proto/archive/runtime/active-helper-close/README.md) explain that
 distinction. Current map binding changes likewise do not erase an old active
 holder, as observed by the

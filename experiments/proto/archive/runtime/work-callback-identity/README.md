@@ -30,7 +30,7 @@ comparator, not a product runtime proposal. No compiled eBPF, actual old-code
 reclamation or BTF migration was tested.
 
 [Analysis](analysis.md), [18-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/px1-work-callback-identity.md).
+[lesson](../../../../../archive/lessons/px1-work-callback-identity.md).
 Raw: [`results/px1-work-callback-identity-20261010a/`](../../../../../results/px1-work-callback-identity-20261010a),
 retained compressed and untracked. The existing image was read in place;
 temporary builds were removed. No whole-image batch ran.

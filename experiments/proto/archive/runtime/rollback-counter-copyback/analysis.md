@@ -173,4 +173,4 @@ the interval between its reads and stores. Even successful additive final-state
 reconciliation leaves earlier caller observations in place. A component runtime
 needs a defined publication/rollback contract for those effects; scalar copying
 or atomic access alone does not supply one. See the
-[lesson](../../../../../docs/lessons/px1-rollback-counter-copyback.md).
+[lesson](../../../../../archive/lessons/px1-rollback-counter-copyback.md).

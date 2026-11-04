@@ -131,4 +131,4 @@ get_next_ino copies have medians130/60ns versus55ns native, and
 has_pid_permissions130/130ns versus100ns native; other279 costs remain
 unmeasured. This step adds no hit/timing observation. The full copy spread,
 tracing overhead and ordinary accounting slowdown1.660–1.814x remain in
-[WK's independent EV readback](../../docs/history/wk-runs/wk-runtime-progress-20261015/ev23-readback.md).
+[WK's independent EV readback](../../archive/history/wk-runs/wk-runtime-progress-20261015/ev23-readback.md).

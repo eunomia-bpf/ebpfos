@@ -27,8 +27,8 @@ quiescence must be distinguished; sampled fields do not locate execution.
 Native code remains resident, without eBPF admission or component replacement.
 
 **Evidence.** [Analysis](analysis.md), [31-record CSV](measurements.csv),
-[extended readiness lesson](../../../../../docs/lessons/px1-pipe-poll-slot-readiness.md)
-and [user-join lesson](../../../../../docs/lessons/px1-user-thread-join-kernel-exit.md).
+[extended readiness lesson](../../../../../archive/lessons/px1-pipe-poll-slot-readiness.md)
+and [user-join lesson](../../../../../archive/lessons/px1-user-thread-join-kernel-exit.md).
 Raw `results/px1-pipe-poll-merge-wait-20261010a/` retains six gzip files
 (25,666 bytes), including all three exact inserted clock messages.
 

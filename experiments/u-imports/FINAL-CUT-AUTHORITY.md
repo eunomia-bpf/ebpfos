@@ -36,4 +36,4 @@ The recorded scope restrictions, failed attempts and unresolved dependencies rem
 
 Recorded raw evidence: [results/u-c775-final-round-20261005.tar.gz](../../results/u-c775-final-round-20261005.tar.gz), [results/u-c775-retain-round-20261005.tar.gz](../../results/u-c775-retain-round-20261005.tar.gz), [results/u-provider-c775-20261005.tar.gz](../../results/u-provider-c775-20261005.tar.gz), [results/u-inline-trial-20261005.tar.gz](../../results/u-inline-trial-20261005.tar.gz).
 
-[Full technical record and rounds](../../docs/history/2026-10-10-u-imports-rounds.md#final-cut-authority).
+[Full technical record and rounds](../../archive/history/2026-10-10-u-imports-rounds.md#final-cut-authority).

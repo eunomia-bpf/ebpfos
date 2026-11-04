@@ -72,4 +72,4 @@ one run; no failed run directories were created. Raw remains retained.
 Reproduce from the repository root:
 `python3 experiments/proto/archive/native-abi/rcu-parent-reload/run.py --out results/<new-run>`.
 The runner builds only this module and launches one guest, never a whole-image
-BPF batch. [Lesson](../../../../../docs/lessons/rcu-protection-does-not-freeze-parent.md).
+BPF batch. [Lesson](../../../../../archive/lessons/rcu-protection-does-not-freeze-parent.md).

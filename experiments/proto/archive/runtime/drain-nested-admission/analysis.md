@@ -168,4 +168,4 @@ that continuation dependency rather than treating every entry as fresh work.
 Task-local nesting information covered direct descendants but missed delegated
 work. The native controls identify that obligation without supplying a general
 component switching protocol. See the
-[lesson](../../../../../docs/lessons/px1-drain-nested-admission.md).
+[lesson](../../../../../archive/lessons/px1-drain-nested-admission.md).

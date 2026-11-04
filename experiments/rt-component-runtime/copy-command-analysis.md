@@ -129,7 +129,7 @@ return codes, complete CSVs and verifier logs. The failed expanded directory is
 compressed and verified after this analysis and extracts are pushed; raw output
 is retained. Each committed `copy-command-*.csv` is below 1 MB. The
 [README commands](README.md) reproduce the runs. The existing
-[migration recovery lesson](../../docs/lessons/migration-undo-value-validity.md)
+[migration recovery lesson](../../archive/lessons/migration-undo-value-validity.md)
 records this product recurrence. Python orchestrates/reports; runtime policy is
 compiled C, and C++ prepares loading/linking with libbpf's C API.
 

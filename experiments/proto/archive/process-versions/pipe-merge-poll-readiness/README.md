@@ -27,7 +27,7 @@ Even zero-timeout poll sets native `poll_usage`; that state was recorded.
 This is resident native code, without compiled switching or verifier credit.
 
 **Evidence.** [Analysis](analysis.md), [32-record CSV](measurements.csv),
-[readiness lesson](../../../../../docs/lessons/px1-pipe-poll-slot-readiness.md).
+[readiness lesson](../../../../../archive/lessons/px1-pipe-poll-slot-readiness.md).
 Raw: `results/px1-pipe-merge-poll-readiness-20261010a/`, ten gzip files
 (38,230 bytes), retained. The analysis preserves the failed first extraction,
 its unchanged diagnostic replay, a failed documentation check and two exact

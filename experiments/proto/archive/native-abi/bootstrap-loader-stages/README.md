@@ -48,7 +48,7 @@ Source differences captured at build start (`-01` present, `-02` none);
 `loglevel=6` hid the first informational line; runner uses 7.
 Compressed records total about 5.7 MiB. Both images built/read in
 `.build/px3-bootstrap-loader-20261010-01/`; no canonical image/IR/BTF copy.
-[Full reproduction/options](../../../../../docs/history/2026-10-10-proto-bootstrap-loader-stages-rounds.md).
-[Descriptor lesson](../../../../../docs/lessons/bootstrap-file-descriptor-publication.md);
+[Full reproduction/options](../../../../../archive/history/2026-10-10-proto-bootstrap-loader-stages-rounds.md).
+[Descriptor lesson](../../../../../archive/lessons/bootstrap-file-descriptor-publication.md);
 [clock lesson](../../../../../docs/lessons/early-boot-timing-resolution.md).
 [Preservation audit](../../../../../results/docs-cleanup-bootstrap-loader-stages-20261010.tar.gz).

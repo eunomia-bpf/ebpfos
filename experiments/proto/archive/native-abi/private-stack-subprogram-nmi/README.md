@@ -45,7 +45,7 @@ What it teaches: direct subprogram calls can preserve typed caller pointers
 and use separate private frames under bounded task-to-NMI overlap. The entry
 guard protects the active invocation's entire call tree by suppressing the
 second invocation. Independent instances execute the required NMI work with
-additional code and storage. [Stack lesson](../../../../../docs/lessons/private-stack-subprogram-nmi.md).
+additional code and storage. [Stack lesson](../../../../../archive/lessons/private-stack-subprogram-nmi.md).
 
 Earlier runs: `results/px3-private-stack-subprogram-nmi-20261010-01/` and
 `results/px3-private-stack-subprogram-nmi-20261010-02/` each pass 256 native
@@ -54,7 +54,7 @@ EINVAL before compiled entry. Run 02 diagnoses `func_count=2, func_present=0`.
 Image debug types place `bpf_prog_aux.func` at byte 296; newly built module
 types place it at 312. Other observed member offsets agree. The corrected
 observer reads offsets from the existing image's debug types in place; it
-changes only prototype observation. [Layout lesson](../../../../../docs/lessons/probe-module-image-member-offsets.md).
+changes only prototype observation. [Layout lesson](../../../../../archive/lessons/probe-module-image-member-offsets.md).
 
 Scope: the image is read in place from
 `.build/kvm-test-kernel-x86_64/arch/x86/boot/bzImage`: Linux

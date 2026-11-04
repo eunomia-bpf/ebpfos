@@ -127,7 +127,7 @@ rejected row 1; inspection found all three intact suffixes. The extractor
 removes only those exact insertions from its parsing view and retains their
 original fragments and indices in the CSV. It supplies no numeric values.
 The raw console is unchanged, following the existing
-[serial lesson](../../../../../docs/lessons/interleaved-serial-records.md).
+[serial lesson](../../../../../archive/lessons/interleaved-serial-records.md).
 
 The boot banner identifies Linux `7.1.8-00269-gb809cfaaf37b-dirty`, #63 SMP
 PREEMPT_DYNAMIC, built 2026-10-03 23:25:12 UTC. Recorded tools are GCC/G++
@@ -149,5 +149,5 @@ deterministic orders, a quiescent reader and unchanged mode during each case.
 Larger writes, mode changes, racing readers/writers, partial successful writes,
 signals, actual replacement/reclamation, BTF migration, eBPF compilation and
 stock verifier admission remain untested. No whole-image batch ran. The
-[lesson](../../../../../docs/lessons/px1-packet-pipe-read-removes-more-than-return.md)
+[lesson](../../../../../archive/lessons/px1-packet-pipe-read-removes-more-than-return.md)
 records packet effect accounting under design P4/P5.

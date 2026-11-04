@@ -115,7 +115,7 @@ def main():
   pre=shape.split('PRE_CUT_BEGIN\n')[1].split('PRE_CUT_END')[0]
   definitions.extend(dict(variant=q,value=name,instruction=expr,raw=str(raw)) for name,expr in re.findall(r'^  (%[\w.]+) = (.*)$',pre,re.M))
  assert table('compiled/verdict.csv')==[dict(cases=str(len(cases)),admitted='3',errors='0')]
- wk={r['function']:r for r in csv.DictReader((ROOT/'docs/history/wk-runs/wk-20261013T184705Z-busybox-worklist/functions-01.csv').open())}
+ wk={r['function']:r for r in csv.DictReader((ROOT/'archive/history/wk-runs/wk-20261013T184705Z-busybox-worklist/functions-01.csv').open())}
  discovery=raw.parent/'proto-strcspn-literal-20261014-discovery';callers=[]
  for l in gzip.decompress((discovery/'discover.log.gz').read_bytes()).decode().splitlines()[1:]:
   _,value,glob,offset,caller=l.split(',');callers.append(dict(caller=caller,literal_hex=value,global_name=glob,offset=offset,busybox_paths=wk[caller]['paths_blocked'] if caller in wk else 0,raw=str(discovery)))

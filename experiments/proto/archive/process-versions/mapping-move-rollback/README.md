@@ -28,7 +28,7 @@ for each affected owner; a returned error alone cannot supply it. This is a
 native diagnostic, with no eBPF replacement or frame-quiescence proof.
 
 [Analysis](analysis.md), [32-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/px1-mapping-move-rollback.md).
+[lesson](../../../../../archive/lessons/px1-mapping-move-rollback.md).
 Raw: [`results/px1-mapping-move-rollback-20261010a/`](../../../../../results/px1-mapping-move-rollback-20261010a),
 retained compressed and untracked. Existing image read in place; temporary
 builds removed. No whole-image batch ran.

@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | Register exact-width locked operations once in the common hook, retaining the original context filter | **4/4 recovered in WK `115921Z`**, own-body and closure: `native_calibrate_tsc`, `speculation_ctrl_update_tif`, `rfds_apply_mitigation`, `tsa_apply_mitigation`. | **1,024/1,024** fresh LOCK AND/OR8/16 source-family records match separate native Linux: all 64 bytes and return values. |
 
-[WK's completed comparison](../../docs/history/wk-runs/wk-20261011T115921Z-completed-name-delta.md)
+[WK's completed comparison](../../archive/history/wk-runs/wk-20261011T115921Z-completed-name-delta.md)
 reports **+18 own admissions / 0 new losses**. [Four-case extract](registration-losses-20261011-wk.csv)
 matches its named delta and raw global-subprogram verdicts under
 `results/wk-20261011T115921Z/`. This is measured regression recovery in a

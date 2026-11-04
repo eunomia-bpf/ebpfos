@@ -68,7 +68,7 @@ Actual JIT code retains 15 remainder stores per recurrence and 16 per helper.
 **What it teaches:** ELF reuse and loaded-program reuse are different.
 Count each loaded entry's complete JIT closure when estimating text;
 sharing source/helper names or data does not establish executable sharing.
-[Lesson](../../../../../docs/lessons/px2-entry-helper-text-sharing.md).
+[Lesson](../../../../../archive/lessons/px2-entry-helper-text-sharing.md).
 
 The filtered entries reorder intermediate volatile writes when run separately.
 Matching aggregate sums/final fields does **not** make them a faithful

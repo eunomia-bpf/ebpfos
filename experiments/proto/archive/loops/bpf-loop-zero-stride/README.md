@@ -87,7 +87,7 @@ representations admit with zero stride. Saving a spill and JIT bytes does
 not imply cheaper verification; equal BPF slot counts conceal different
 proof work. No individual pruning mechanism, generic kernel rewrite, speed
 result or WK admission gain is established. See the
-[lesson](../../../../../docs/lessons/px2-zero-stride-counted-traversal.md).
+[lesson](../../../../../archive/lessons/px2-zero-stride-counted-traversal.md).
 A next question is whether variable backward as well as forward cursor
 movement remains admissible when the visit counter stays bounded.
 

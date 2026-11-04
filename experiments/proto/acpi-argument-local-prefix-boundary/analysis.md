@@ -59,7 +59,7 @@ supplies no bound. Maximum unsigned indices terminate on NULL for the finite
 zero/one/seven-element lists. Original native correctness does not establish
 compiled behavior: both cuts are unconstructed and both uncut objects unrun.
 
-The [lesson](../../../docs/lessons/source-objects-versus-loop-spills.md) separates
+The [lesson](../../../archive/lessons/source-objects-versus-loop-spills.md) separates
 original storage identity from demoted SSA values. No source effect is dropped,
 no encoding changed, no new KOperation/registration/product rule added, and no
 WK gain or timing claimed. Live object/metadata authority and runtime entry

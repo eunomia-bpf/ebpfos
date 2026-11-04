@@ -128,7 +128,7 @@ they have different invocation histories. A runtime cannot substitute
 cancellation for source-required completion merely because both remove
 future reachability. Completed effects and queued operations must be
 preserved or handed over according to the Linux source's actual lifecycle.
-This extends the [effect-ledger lesson](../../../../../docs/lessons/effect-ledger-retirement.md);
+This extends the [effect-ledger lesson](../../../../../archive/lessons/effect-ledger-retirement.md);
 no new product rule, verifier gate or budget change is introduced.
 
 After `kthread_stop` returns, 13 drain-task snapshots read state 0 and
@@ -139,7 +139,7 @@ The drain function's API call and C return precede the native kthread's
 exit path: [kthread source](../../../../../kernel/kernel/kthread.c) calls
 `threadfn(data)` before `kthread_exit`, and its exit completion is attached
 to `vfork_done`. The same early exit-mm notification boundary described in
-the [join lesson](../../../../../docs/lessons/px1-user-thread-join-kernel-exit.md)
+the [join lesson](../../../../../archive/lessons/px1-user-thread-join-kernel-exit.md)
 can precede final task switch-out. The sampled pairs do not imply that the
 already returned drain function still runs. Nor is joining that function
 a retirement barrier for every component used by subsequent kernel exit.

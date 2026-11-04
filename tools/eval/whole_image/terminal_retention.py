@@ -86,7 +86,7 @@ def publish_phase(raw):
             'with retention publications at least 30 minutes apart. Unused phase raw is deleted only '
             'after its analysis and CSV are pushed and read back. Canonical IR/BTF/images remain in '
             'place. No compiler, KVM, verifier, admission or closure result is added by retention.\n')
-    history = ROOT/'docs/history/wk-runs'; history.mkdir(parents=True, exist_ok=True)
+    history = ROOT/'archive/history/wk-runs'; history.mkdir(parents=True, exist_ok=True)
     paths = []
     for suffix, body in [('md', text), ('csv', csv_body)]:
         path = history/(raw.name+'.'+suffix); path.write_text(body)

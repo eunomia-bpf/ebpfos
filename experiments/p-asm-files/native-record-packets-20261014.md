@@ -4,7 +4,7 @@
 |---|---:|---:|---|---|
 | Ordinary C record export feeds existing scalar packet | 2 bindings /3 callers | 1 | WK pending | One generic C ABI family:8,192 KVM result/store/tail pairs match |
 
-WK's [complete blocker table](../../docs/history/wk-runs/wk-busybox-open-scope-20261014T200028Z-result/blocking-callees.csv) places vmalloc on243 overlapping paths. Same frozen concrete-formal compiler, selected canonical units and admitted support:0→1 compilation/no losses. `__vmalloc_node_noprof` emits31 BPF instructions; kvmalloc reaches SC's tracepoint address stop. `mmap_action_complete` retains an earlier P ABI stop.
+WK's [complete blocker table](../../archive/history/wk-runs/wk-busybox-open-scope-20261014T200028Z-result/blocking-callees.csv) places vmalloc on243 overlapping paths. Same frozen concrete-formal compiler, selected canonical units and admitted support:0→1 compilation/no losses. `__vmalloc_node_noprof` emits31 BPF instructions; kvmalloc reaches SC's tracepoint address stop. `mmap_action_complete` retains an earlier P ABI stop.
 
 The intermediate native C export permits16 parameters; only the final five-slot wrapper registers. Scalar records remain pointer-free, complete and width-checked; pointers stay directly checked. No verifier, budget or KOperation change. KVM registers5,630 IDs; all5,628 old prototypes,2 native bodies and26,117 allocated machine payloads stay unchanged.44 host controls pass; the initial unsupported debug-expression control is retained. The differential executes generic C ABI wrappers, not BPF or Linux entries.
 

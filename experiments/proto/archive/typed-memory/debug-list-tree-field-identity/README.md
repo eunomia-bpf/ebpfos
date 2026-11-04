@@ -28,7 +28,7 @@ adjacent CSVs give complete coverage and remaining gaps for this selected set.
 compressed), including stopped diagnostics and an attempt with no recovered
 exit record, with their partial outputs. This is host compiler
 evidence, not KVM execution or stock admission.
-The recurring [field identity lesson](../../../../../docs/lessons/llvm-gep-layout-is-not-source-field-identity.md)
+The recurring [field identity lesson](../../../../../archive/lessons/llvm-gep-layout-is-not-source-field-identity.md)
 records the new coverage and limitations; lane U owns the product decision.
 
 Reproduce the final diagnostic without replaying the interrupted attempt:

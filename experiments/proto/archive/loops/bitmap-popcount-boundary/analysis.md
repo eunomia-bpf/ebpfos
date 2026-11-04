@@ -159,8 +159,8 @@ the surrounding loop remains a separate obligation, and independently checked
 roots lose a caller-only range. No product pass, source annotation, memory
 rule or WK verdict is changed by this prototype.
 
-The existing [repeated-proof lesson](../../../../../docs/lessons/px2-repeated-loop-proof-work.md)
-and [unnamed-parameter lesson](../../../../../docs/lessons/unnamed-btf-function-parameters.md)
+The existing [repeated-proof lesson](../../../../../archive/lessons/px2-repeated-loop-proof-work.md)
+and [unnamed-parameter lesson](../../../../../archive/lessons/unnamed-btf-function-parameters.md)
 record this result and the metadata trap. All 12 adjacent CSV files total
 261,485 bytes in the original extract (each below 1 MB). Raw includes selected
 inputs, compiler logs, final/initial objects, BTF/stack/disassembly reports,

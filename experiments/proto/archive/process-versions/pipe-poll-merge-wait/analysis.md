@@ -121,7 +121,7 @@ exact wake or the task's program counter.
 of that snapshot and not frozen together. An `on_cpu=1` reading is not an
 instruction trace; an `on_cpu=0` reading alone is not a retirement proof.
 No inference follows that the already returned pipe poll method is still
-executing. The distinct [user-join lesson](../../../../../docs/lessons/px1-user-thread-join-kernel-exit.md)
+executing. The distinct [user-join lesson](../../../../../archive/lessons/px1-user-thread-join-kernel-exit.md)
 records this newly observed boundary without changing the passing poll oracle.
 
 ## Complete evidence and extraction

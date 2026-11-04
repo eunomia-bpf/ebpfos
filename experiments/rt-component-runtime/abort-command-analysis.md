@@ -120,9 +120,9 @@ excluded variant branch. The first fixed run,
 abort: the syscall test interface rejects `ctx_out` and copies back through
 `ctx_in`. Removing that attribute produced the successful rerun. These attempts
 remain distinct in [abort-command-attempts.csv](abort-command-attempts.csv) and
-the existing [test execution lesson](../../docs/lessons/test-run-not-execution.md).
+the existing [test execution lesson](../../archive/lessons/test-run-not-execution.md).
 The recovery bug updates the existing
-[migration undo lesson](../../docs/lessons/migration-undo-value-validity.md).
+[migration undo lesson](../../archive/lessons/migration-undo-value-validity.md).
 
 Raw output remains compressed and untracked under:
 

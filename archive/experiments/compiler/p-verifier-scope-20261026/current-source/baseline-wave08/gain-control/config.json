@@ -1,0 +1,68 @@
+{
+  "id": 12551,
+  "function": "should_skip_region",
+  "commands": [
+    {
+      "case": "before",
+      "argv": [
+        "python3",
+        "tools/eval/whole_image/scope_fields_check.py",
+        "--source-raw",
+        "results/wk-20261026T031352Z",
+        "--source",
+        "results/wk-20261026T031352Z",
+        "--raw",
+        "results/p-verifier-scope-20261026/baseline-wave08-readback-20261026T2040Z/gain-control/before",
+        "--work",
+        "/var/tmp/ebpfos-p/verifier-scope-20261026/wave08-gain-control/before",
+        "--build",
+        "/var/tmp/ebpfos-wk/work-20261026T031352Z",
+        "--kernel-build",
+        ".build/wk-link-image/image",
+        "--selection",
+        "results/p-verifier-scope-20261026/baseline-wave08-readback-20261026T2040Z/gain-control/before-selection.jsonl.gz",
+        "--report",
+        "archive/experiments/compiler/p-verifier-scope-20261026/current-source/baseline-wave08/gain-control/before",
+        "--pack-records"
+      ],
+      "start_memory": "               total        used        free      shared  buff/cache   available\nMem:              31          15           6           0           9          15\nSwap:              0           0           0\n",
+      "started_at": 1793047838.7858226,
+      "returncode": 0,
+      "finished_at": 1793047873.800265
+    },
+    {
+      "case": "after",
+      "argv": [
+        "python3",
+        "tools/eval/whole_image/scope_fields_check.py",
+        "--source-raw",
+        "results/p-verifier-scope-20261026/A-whole-current",
+        "--source",
+        "results/wk-20261026T031352Z",
+        "--raw",
+        "results/p-verifier-scope-20261026/baseline-wave08-readback-20261026T2040Z/gain-control/after",
+        "--work",
+        "/var/tmp/ebpfos-p/verifier-scope-20261026/wave08-gain-control/after",
+        "--build",
+        "/var/tmp/ebpfos-p/verifier-scope-20261026/A-whole-current/compiler",
+        "--kernel-build",
+        ".build/wk-link-image/image",
+        "--selection",
+        "results/p-verifier-scope-20261026/baseline-wave08-readback-20261026T2040Z/gain-control/after-selection.jsonl.gz",
+        "--report",
+        "archive/experiments/compiler/p-verifier-scope-20261026/current-source/baseline-wave08/gain-control/after",
+        "--pack-records"
+      ],
+      "start_memory": "               total        used        free      shared  buff/cache   available\nMem:              31          16           6           0           9          15\nSwap:              0           0           0\n",
+      "started_at": 1793047873.8122456,
+      "returncode": 0,
+      "finished_at": 1793047912.193525
+    }
+  ],
+  "compact_fields": false,
+  "new_compiler_calls": 0,
+  "whole_image_gain_measured": false,
+  "KVM_guests": 2,
+  "source_functions_invoked": 0,
+  "all_outcomes_equal": true
+}

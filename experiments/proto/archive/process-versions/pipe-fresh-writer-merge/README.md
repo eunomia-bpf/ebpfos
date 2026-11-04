@@ -24,7 +24,7 @@ conditions. A fresh call reaches the pre-loop merge path that the sleeping
 call has already passed. Preserving only zero prior byte progress cannot
 establish equivalent entry replay. The experiment measures fresh calls,
 not an actual restarted or replaced component. It extends the
-[existing resize/wait lesson](../../../../../docs/lessons/px1-sleeping-pipe-ring-resize.md).
+[existing resize/wait lesson](../../../../../archive/lessons/px1-sleeping-pipe-ring-resize.md).
 
 **Raw paths.** `results/px1-pipe-fresh-writer-merge-20261010a/` and `...b/`.
 The first guest passed but its extractor rejected duplicate `fresh_bytes`

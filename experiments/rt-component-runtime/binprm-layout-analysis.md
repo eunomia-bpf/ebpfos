@@ -129,9 +129,9 @@ This catches the observed wrong-plan/type mismatch. [Four host controls](binprm-
 refuse both original schemas with no output, and reproduce both preceding
 basic contracts byte-for-byte without the optional schema argument. No runtime
 primitive, verifier semantics/budget or provenance gate changes.
-[Header lesson](../../docs/lessons/btf-fixture-header-repeat-inclusion.md),
-[pointer-width lesson](../../docs/lessons/raw-btf-pointer-width-inference.md) and
-[character-encoding lesson](../../docs/lessons/migration-schema-character-encoding.md)
+[Header lesson](../../archive/lessons/btf-fixture-header-repeat-inclusion.md),
+[pointer-width lesson](../../archive/lessons/raw-btf-pointer-width-inference.md) and
+[character-encoding lesson](../../archive/lessons/migration-schema-character-encoding.md)
 record the distinct preparation/type facts. A later report also starts before
 failed attempt 03 has its compressed build archive; its file-not-found log
 remains there. Archiving the existing failed preparation permits reporting,

@@ -24,8 +24,8 @@ cannot restore a separate process's observation. An unread-byte drain works
 here only with a parked reader and one writer; it is not a generic inverse
 for Linux pipe writes. This is a native rollback diagnostic with an injected
 failure, not BTF migration or actual code replacement. See [analysis](analysis.md),
-[CSV](measurements.csv), [rollback lesson](../../../../../docs/lessons/px1-rollback-consumed-pipe.md)
-and [reader-buffer lesson](../../../../../docs/lessons/px1-reader-history-buffer-bound.md).
+[CSV](measurements.csv), [rollback lesson](../../../../../archive/lessons/px1-rollback-consumed-pipe.md)
+and [reader-buffer lesson](../../../../../archive/lessons/px1-reader-history-buffer-bound.md).
 
 **Raw paths.** `results/px1-rollback-consumed-pipe-20261010a/` retains a failed
 client build and its source, 3,112 compressed bytes; no guest ran in that

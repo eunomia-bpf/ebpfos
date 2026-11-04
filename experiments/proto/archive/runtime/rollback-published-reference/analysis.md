@@ -155,4 +155,4 @@ could keep old state intact because its candidate never escaped. The earlier
 [interior-pointer migration](../migration-interior-pointers/README.md) established
 that copying scalar state does not translate aliases. This experiment adds
 the concurrent acquisition and actual lifetime consequence after failed
-publication. See the [lesson](../../../../../docs/lessons/px1-rollback-published-reference.md).
+publication. See the [lesson](../../../../../archive/lessons/px1-rollback-published-reference.md).

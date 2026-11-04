@@ -10,7 +10,7 @@ execution, differential or timing credit. [Bindings/cost columns](period-arrival
 [distinct counts](period-arrival-data/intake.csv).
 
 Select the sole new own-body gain in WK's committed
-[134827 scheduler comparison](../../docs/history/wk-runs/wk-sched-compiler-refresh-20261016T134827Z/analysis.md).
+[134827 scheduler comparison](../../archive/history/wk-runs/wk-sched-compiler-refresh-20261016T134827Z/analysis.md).
 Use its exact retained typed source, matching d6662a33dc97 producer ELF, existing
 common C++ image/storage/authority/native-boundary/C-export tools and compiled
 provider pool. The complete C ABI matches the actual native function. An ordinary

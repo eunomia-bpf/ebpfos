@@ -8,7 +8,7 @@ store rejection, then rejects the first fault-tolerant read for a possibly
 NULL source passed to a trusted pointer argument. **Zero original admission
 gains; the containing WK check is pending.**
 
-The input failure is WK's [candidate two-hub check and CSV](../../docs/history/wk-runs/wk-hubs-20261012T084209029686Z.md):
+The input failure is WK's [candidate two-hub check and CSV](../../archive/history/wk-runs/wk-hubs-20261012T084209029686Z.md):
 `pointer store: field authority missing for func#1 type=45190 off=2028 size=4`.
 That earlier run used image `8d816ff92c1c8ea12dde7fe1a0289eddcc2b34734b5a0fea92ad353683c4a87f`.
 This lane's later scoped pair uses the refreshed V candidate described below;
@@ -96,4 +96,4 @@ ELF, loader, image and companion BTF; only its field table changes. Kernel
 source and gitlink are unchanged by this step. The next WK containing check
 must confirm the removed store stop and measure remaining original barriers.
 
-WK follow-up: [containing check/CSV](../../docs/history/wk-runs/wk-hubs-20261012T095558618097Z.md) has six-hub delta 0/0/0 and no regressions; nofault is unchecked on its old image. Its source write table exposed the missing pre-lowering producer description. The [source-analysis repair/CSV](source-instruction-writers-20261012.md) fixes that generic stage gap, with fresh KVM source tables and differential evidence; its next containing measurement remains pending.
+WK follow-up: [containing check/CSV](../../archive/history/wk-runs/wk-hubs-20261012T095558618097Z.md) has six-hub delta 0/0/0 and no regressions; nofault is unchecked on its old image. Its source write table exposed the missing pre-lowering producer description. The [source-analysis repair/CSV](source-instruction-writers-20261012.md) fixes that generic stage gap, with fresh KVM source tables and differential evidence; its next containing measurement remains pending.

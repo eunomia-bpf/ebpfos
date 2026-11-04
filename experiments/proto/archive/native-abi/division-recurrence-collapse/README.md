@@ -46,6 +46,6 @@ The runner requires the saved WK cache, frozen diagnostic driver and existing
 canonical inputs named in `run.py`; it reads canonical BTF/image in place.
 C++ performs the transformation and native controls. Python orchestrates and
 extracts. Reused libbpf C API loader and KVM transport are captured in raw.
-The existing [arithmetic-summary](../../../../../docs/lessons/guarded-subtraction-loops.md)
-and [diagnostic-capacity](../../../../../docs/lessons/px2-verifier-log-capacity.md)
+The existing [arithmetic-summary](../../../../../archive/lessons/guarded-subtraction-loops.md)
+and [diagnostic-capacity](../../../../../archive/lessons/px2-verifier-log-capacity.md)
 lessons are updated with this case.

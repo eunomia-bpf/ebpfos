@@ -10,7 +10,7 @@ from report import cause
 from verifier_diagnostics import classify
 
 RAW=ROOT/'results/wk-module-cut-20261015T044116Z/regressions'
-OUT=ROOT/'docs/history/wk-runs/wk-module-cut-20261015T044116Z'
+OUT=ROOT/'archive/history/wk-runs/wk-module-cut-20261015T044116Z'
 BEFORE='wk-busybox-open-scope-20261014T221552Z';AFTER='wk-busybox-open-scope-20261015T003254Z'
 def read(path):return json.loads(gzip.decompress(path.read_bytes()))
 def table(name,rows,fields=None):
@@ -31,7 +31,7 @@ def function(text,name):
   lines.append(line.split(';')[0].rstrip())
  return '\n'.join(lines)
 def main():
- movement=list(csv.DictReader((ROOT/'docs/history/wk-runs'/f'{AFTER}-result/first-stop-functions.csv').open()))
+ movement=list(csv.DictReader((ROOT/'archive/history/wk-runs'/f'{AFTER}-result/first-stop-functions.csv').open()))
  movement=[r for r in movement if r['movement']=='regressed'];assert len(movement)==145
  logs=read(RAW/'logs.json.gz');current={r['function']:r for r in read(ROOT/'results'/AFTER/'result.json.gz')['root_rows']}
  linked={r['function']:r for r in csv.DictReader((ROOT/'experiments/v-verifier/NATIVE-LINKED-CONTRACTS-20261014.csv').open()) if r['kind']=='paired_root' and r['changed']=='1'}

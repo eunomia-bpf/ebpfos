@@ -91,7 +91,7 @@ no cache/prediction cause is isolated. No general hint/dispatch policy, BPF
 JIT gap, Linux-function speed or WK gain follows. Permutations/selectors are
 workload variations, not authorized kernel transformations; aggregate checks
 do not establish every dynamic store or concurrent observation.
-[Lesson](../../../../../docs/lessons/px2-native-dispatch-probability-loss.md).
+[Lesson](../../../../../archive/lessons/px2-native-dispatch-probability-loss.md).
 
 **Data/raw:** [samples.csv](samples.csv) (4,848 rows), [inputs.csv](inputs.csv)
 (1,536), [permutations.csv](permutations.csv) (303), [results.csv](results.csv)

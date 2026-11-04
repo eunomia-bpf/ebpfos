@@ -31,7 +31,7 @@ code/state remain mapped; compiled eBPF and actual version reclamation are
 untested.
 
 [Analysis](analysis.md), [48-row CSV](measurements.csv),
-[lesson](../../../../../docs/lessons/px1-mod-delayed-work-return-contract.md).
+[lesson](../../../../../archive/lessons/px1-mod-delayed-work-return-contract.md).
 Raw: [`results/px1-delayed-work-modify-20261010a/`](../../../../../results/px1-delayed-work-modify-20261010a),
 retained compressed and untracked. The existing image was read in place;
 temporary module/initramfs files were removed. No whole-image batch ran.

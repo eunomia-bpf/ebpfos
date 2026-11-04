@@ -1,7 +1,7 @@
 # Loop compiler diagnostics
 
 Native function-route, caller argument-helper and direct-slot test drivers
-are removed. Their [reports](../../../docs/history/toolchain-before-end-state/p-loop-native-entries/README.md)
+are removed. Their [reports](../../../archive/history/toolchain-before-end-state/p-loop-native-entries/README.md)
 are historical; do not execute frozen copies of removed producers.
 
 The C++ loop passes and host tests in `tools/componentizer/plan/` remain.

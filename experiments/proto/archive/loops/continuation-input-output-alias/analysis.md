@@ -39,7 +39,7 @@ character representation of the whole array. The native parser receives that
 character pointer and the address of an actual word member. Character access
 may alias the word; no narrow integer pointer is cast over a wider integer
 array. This avoids the invalid native-oracle case documented in the
-[existing alias lesson](../../../../../docs/lessons/native-word-array-alias-oracle.md).
+[existing alias lesson](../../../../../archive/lessons/native-word-array-alias-oracle.md).
 
 A separate native KVM guest runs the original Linux functions and a clone
 observing their reads, store and call arguments. Their entire memory states

@@ -59,7 +59,7 @@ clear/set assembly paths, clearing DF only after the explicit STD path;
 observations remain recorded. Across all three boots: **384 interrupts,
 6,144 matching copied bytes and 192 restored set-DF windows**. This was a
 fixture correction, with no product or verifier change.
-[Objtool lesson](../../../../../docs/lessons/objtool-redundant-cld-in-controls.md).
+[Objtool lesson](../../../../../archive/lessons/objtool-redundant-cld-in-controls.md).
 
 What it teaches: an interrupted frame's flags describe what return must
 restore, rather than the machine state under which C currently executes.
@@ -69,7 +69,7 @@ measured distinction; this control does not trace individual entry/return
 instructions. [Image-revision entry assembly](https://github.com/eunomia-bpf/ebpfos-linux/blob/b809cfaaf37b/arch/x86/entry/entry_64.S).
 Compiled entry must preserve that normalization and return state, and
 string-operation lowering must use the active direction state rather than
-a saved-frame field. [Lesson](../../../../../docs/lessons/interrupt-direction-flag-versus-saved-frame.md).
+a saved-frame field. [Lesson](../../../../../archive/lessons/interrupt-direction-flag-versus-saved-frame.md).
 This is a native kernel-to-hardirq control, not BPF admission, syscall/NMI
 entry, exception nesting or a general flags-preservation proof.
 

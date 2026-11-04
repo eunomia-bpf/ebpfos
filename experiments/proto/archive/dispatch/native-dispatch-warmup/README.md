@@ -88,7 +88,7 @@ is insufficient to price a dispatch or choose placement. No BPF/native gap,
 Linux-function speed, WK gain or product policy follows. Permuting volatile
 records is a workload variation, not a faithful source transformation; final
 aggregate checks do not prove every dynamic store or concurrent observation.
-[Lesson](../../../../../docs/lessons/px2-native-dispatch-shape-warmup.md).
+[Lesson](../../../../../archive/lessons/px2-native-dispatch-shape-warmup.md).
 
 **Data/raw:** [results.csv](results.csv) (24 rows), [warmup.csv](warmup.csv)
 (12), [dispatch.csv](dispatch.csv) (12), [sharing.csv](sharing.csv) (12),

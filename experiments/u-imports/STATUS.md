@@ -252,7 +252,7 @@ inserted source checks. Scalar CPU writers, remaining GS RMW/cmpxchg, dynamic/re
 producers, phase/tagged-pointer proofs and the two historical CPU-offset
 regressions remain open. All-eBPF boot/BusyBox untested.
 
-WK's matching image is [built](../../docs/history/wk-runs/wk-typed-store-image-3fde97bea.md).
+WK's matching image is [built](../../archive/history/wk-runs/wk-typed-store-image-3fde97bea.md).
 The current [whole-image ranking](../wk-whole-kernel/STATUS.md)
 exposes `__mod_zone_page_state` (12,625 overlapping blocked roots). Later
 scoped checks compile its GS byte accesses and reject its nullable formal
@@ -264,4 +264,4 @@ historical offset regression is credited as recovered.
 
 [Whole-image verdicts](../wk-whole-kernel/STATUS.md),
 [strict memory matrix](typed-store-landing-20261010.md),
-[earlier lane history](../../docs/history/2026-10-11-u-imports-status-detail.md).
+[earlier lane history](../../archive/history/2026-10-11-u-imports-status-detail.md).

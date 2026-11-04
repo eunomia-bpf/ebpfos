@@ -1,0 +1,29 @@
+{
+  "source_commit": "7a45ef7b2664a693622c13f3fbbf13ea91867abe",
+  "source_report": "archive/experiments/compiler/p-verifier-scope-20261026/current-source/whole-image-objects",
+  "raw": "results/wk-scope-compiler-intake-20261026",
+  "source_raw": "results/p-verifier-scope-20261026/whole-image-objects",
+  "source_run": "results/wk-20261026T031352Z",
+  "compiler_snapshot": "results/wk-20261026T011808Z",
+  "compiler_snapshot_source_revision": "1d8f30ff2d755900f0762c502fc1727ac03ae570",
+  "LLVM": "18.1.3",
+  "BPF_CPU": "v4",
+  "readback": "all saved option rows joined to completed WK compiler rows and both exact frozen name lists",
+  "new_compiler_calls": 0,
+  "new_KVM_runs": 0,
+  "default_options_changed": false,
+  "final_tiers_available": false,
+  "native_return_width": {
+    "source_commit": "43ede06bb3fae522f215a3223cea2bfe0c61bce1",
+    "source_report": "archive/experiments/compiler/p-verifier-scope-20261026/current-source/native-return-width",
+    "raw": "results/wk-scope-compiler-intake-20261026/return-width",
+    "baseline_units": 17026,
+    "C_candidates": 393,
+    "changed_C_units": 6,
+    "all_changed_units_baseline_uncompiled": true,
+    "all_changed_units_outside_both_frozen_lists": true,
+    "codegen_SHA256": "5afae86cd74366441a4227ed0e77bafee75eb82d5fcd2faa4b75df5c58691633",
+    "WK_compiler_calls": 0,
+    "WK_KVM_runs": 0
+  }
+}
