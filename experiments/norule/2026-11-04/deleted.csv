@@ -418,3 +418,6 @@ kernel/bpf/trampoline.c,__bpf_trampoline_link_prog,"if (link->link.prog->expecte
 kernel/bpf/trampoline.c,__bpf_trampoline_link_prog,"if ((link->link.prog->expected_attach_type == BPF_TRACE_REPLACE &&
 	     (cnt || (tr->flags & BPF_TRAMP_F_SHARE_IPMODIFY))) ||
 	    (cnt && (tr->flags & BPF_TRAMP_F_NATIVE_REPLACE)))",6e06586fa2dbd17f7fd8b1d7c7c0b1186c4cf456
+kernel/bpf/verifier.c,validate_call_exception_annotation,if (start > first && start <= last),3929c16691b95a867e571a76d60d44bd8612fddb
+kernel/bpf/verifier.c,btf_check_func_arg_match,"if (check_mem_reg(env, reg, regno, arg->mem_size,
+					  arg->arg_type & MEM_RDONLY))",3929c16691b95a867e571a76d60d44bd8612fddb
