@@ -85,7 +85,7 @@
   "compiler": "/workspaces/asm-inputs/build/rung2-compiler-global-types",
   "census": "/workspaces/IMAGE-inputs/build/rung4-source-aot/build/compiled",
   "source_recipe": "results/rung4-isolation/full-source/function-check.json",
-  "scope": "RUNG2 proceeds after rung3 A/B pass. Same Native37 configuration and Source producer as IMAGE rung4; shared compiled-body A remains pending with that producer. Canonical rung5 B adds BPF controls to the cumulative workload and awaits its complete AOT image. No duplicate Source or kernel build.",
+  "scope": "Same Native37 configuration, Source producer, matched full export and image as IMAGE rung4. A5 reuses complete A4 by input identity. Canonical B5 adds BPF controls and is ready; execute after corrected rung3 A/B and MEASURE handoff, without another Source or kernel build.",
   "fragments": [
     "configs/busybox-minimal.config",
     "configs/aot-minimal.config",
@@ -118,5 +118,9 @@
   "canonical_B_recipe": "results/rung5-bpf/full-source/function-check.json",
   "canonical_B_command": "results/rung5-bpf/full-source/B-command.json",
   "shared_A_acceptance": "results/rung4-isolation/full-source/A-status.json",
-  "rung3_acceptance": "results/rung3-filesystems/full-source/rung3-acceptance.json"
+  "rung3_acceptance": "results/rung3-filesystems/full-source/rung3-acceptance.json",
+  "shared_A_verdict": "pass by identical Native37 configuration and complete IMAGE A4; not a separate run",
+  "shared_A_adoption": "results/rung5-bpf/full-source/shared-A-adoption.json",
+  "shared_image_state": "corrected full export and AOT image present; IMAGE A4/B4 complete",
+  "B_execution": "pending corrected rung3 priority; prepared command unchanged"
 }

@@ -75,3 +75,5 @@ Raw full-source/native-reference-archive.json records that archive read.
 Raw full-source/shared-producer-wait-20261104T0050.json retains the timed
 dependency check, Source/BTF receipts and resource observations. No new
 Source, kernel build or scratch was started; reclaimed bytes this turn0.
+
+The corrected IMAGE rung4 producer is now complete. Native image/object, source IR/modules, Kconfig, compiler, census, full export and AOT image are the exact same inputs named by rung5. CONFIG_BPF, CONFIG_BPF_SYSCALL and CONFIG_BPF_JIT are already enabled in this shared configuration. Therefore compiled-body check A5 reuses the actual complete A4 receipt (exit0/34707.120312s, with full matched export0/8610.550793s); no second compile/export is run. IMAGE B4 also passes0/308.088780s, which establishes the common isolation workload only. The additional BPF workload still needs its own B5 execution. The existing B-command.json has no image builder and remains ready on the corrected image, after the higher-priority corrected rung3 A/B and MEASURE handoff. Raw full-source/shared-A-adoption.json records exact input identities and receipts.
