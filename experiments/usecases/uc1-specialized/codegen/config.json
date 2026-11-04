@@ -153,17 +153,17 @@
   "memory_mib": 2048,
   "timeout_seconds": 1800,
   "cycles": 5,
-  "product_config": "/workspaces/uc1-inputs/codegen/matched-native/kernel.config",
+  "product_config": "/workspaces/uc1-inputs/codegen/native-data-binding/kernel.config",
   "same_bpf_inputs": true,
   "abi_controls_separate": true,
-  "status": "operator-stopped for rung4 terminal A; corrected extractor and normal native-symbol producer prepared; whole relink/export and timing pending",
+  "status": "Corrected normal native producer pair built; actual Linux body exports trusted on both and native workloads agree; complete common BPF cohort and five AOT cycles pending",
   "setup": [
     "/bin/busybox cp /hello /tmp/hello",
     "/bin/busybox printf \"Hello world\\n\" > /tmp/hello.expected",
     "/tmp/hello > /tmp/hello.actual",
     "/bin/busybox cmp /tmp/hello.expected /tmp/hello.actual"
   ],
-  "native_image": "/workspaces/uc1-inputs/codegen/matched-native/native.bzImage",
+  "native_image": "/workspaces/uc1-inputs/codegen/native-data-binding/native.bzImage",
   "aot_images": {
     "before": "/workspaces/uc1-inputs/codegen/image-before/aot.bzImage",
     "after": "/workspaces/uc1-inputs/codegen/image-after/aot.bzImage"

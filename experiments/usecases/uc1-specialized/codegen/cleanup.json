@@ -997,5 +997,90 @@
       "rung4_row": "| 4 isolation | pass: complete corrected matched-engine canonical A | pending: comparison checked; sole B owner waits for12GiB | Native37/global-VAR Source; engine44 / RUNG2 exporter; MEASUREbec2cc2e8a | 2026-11-04 18:14 UTC IMAGE observation | A0/34707.120311577804s; full KVM export4 0/8610.550792952068s. Complete joined manifest and raw corrected-A-acceptance.json retained under results/rung4-isolation/full-source. MEASUREbec2cc2e8a publishes the requested standard per-definition comparison, with no aggregate verification count/fraction drop versus published rung2 and explicit differing-cohort limits. IMAGE checked it before B; raw pre-B-measure-comparison.json cites the publication without deriving totals. Sole normal B supervisor now waits at10GiB for the existing12GiB minimum before link/boot; no B guest or B pass claimed. Original Native37 oracle guest pass/native-only collector failure remain separate. SourceIR archive restoration is needed only before explicit stage1 retry; completed stages are reused. |"
     },
     "same_step_reclaimed_allocated_bytes": 5255278592
+  },
+  "corrected_native_producer_retirement": {
+    "time": "2026-11-04T18:50:43.630635+00:00",
+    "retired": [
+      {
+        "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux2",
+        "allocated_bytes": 14827520
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux1",
+        "allocated_bytes": 78794752
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux0.syms",
+        "allocated_bytes": 0
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux2.kallsyms.S",
+        "allocated_bytes": 11575296
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux.nm-sort",
+        "allocated_bytes": 3686400
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux1.BTF_ids",
+        "allocated_bytes": 4096
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux1.syms",
+        "allocated_bytes": 2162688
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux1.kallsyms.S",
+        "allocated_bytes": 11567104
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux1.btf.o",
+        "allocated_bytes": 2469888
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux2.kallsyms.o",
+        "allocated_bytes": 2281472
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux1.kallsyms.o",
+        "allocated_bytes": 2281472
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux0.kallsyms.o",
+        "allocated_bytes": 4096
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux2.syms",
+        "allocated_bytes": 2162688
+      },
+      {
+        "path": "/workspaces/uc1-inputs/codegen/exporter-build/.tmp_vmlinux0.kallsyms.S",
+        "allocated_bytes": 8192
+      },
+      {
+        "path": "/var/tmp/uc1-native-binding-check",
+        "allocated_bytes": 929792
+      }
+    ],
+    "reclaimed_allocated_bytes": 132755456,
+    "focused_archive": "/workspaces/uc1-inputs/codegen/native-data-binding/focused-body-inputs.tar.gz",
+    "archive_logical_bytes": 369418,
+    "remaining_running_compile_writes_bytes": 0,
+    "scope": "Completed owned Kbuild link temporaries and archived focused input tree only; cached archives/frontend objects and both corrected kernels retained; no live users",
+    "final_storage": {
+      "time": "2026-11-04T18:53:12.427173+00:00",
+      "inputs": "10620428288\t/workspaces/uc1-inputs",
+      "inputs_returncode": 0,
+      "scratch_roots": [
+        {
+          "path": "/var/tmp/uc1-codegen-matched",
+          "allocated_bytes": 50823168,
+          "returncode": 0
+        }
+      ],
+      "known_owned_scratch_allocated_bytes": 50823168,
+      "remaining_running_compile_writes_bytes": 0,
+      "repo_core_files": []
+    }
   }
 }
