@@ -3,10 +3,14 @@
 #include <linux/fs.h>
 #include <linux/mm_types.h>
 #include <linux/sched.h>
+struct extent_input { unsigned long selector; };
+static __attribute__((__noinline__)) unsigned long extent_selector(const struct extent_input *value)
+{ return value->selector & 7; }
 unsigned long record_extent(unsigned long input);
 __attribute__((__noinline__,__used__)) unsigned long record_extent(unsigned long input)
 {
- switch(input & 7) {
+ struct extent_input value = {input};
+ switch(extent_selector(&value)) {
  case 0: return sizeof(struct task_struct);
  case 1: return __alignof__(struct task_struct);
  case 2: return __builtin_offsetof(struct task_struct,thread);

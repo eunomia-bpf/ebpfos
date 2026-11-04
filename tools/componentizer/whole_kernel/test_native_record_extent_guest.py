@@ -5,12 +5,14 @@ import gzip
 import io
 import json
 import os
+import struct
 from pathlib import Path
 import subprocess
 
 import pytest
 from tests.toolchain import ROOT, WORK, build, libbpf
 from tools.kvm_guest import guest
+from tools.componentizer.tests.test_abi_frame_types import btf_types
 
 
 @pytest.mark.guest
@@ -43,6 +45,17 @@ def test_native_record_extent_guest(guest_arguments):
     plugin=build('whole_kernel/native_linkage_names.cpp',plugin=True)
     run('native-link',['ld.lld-18','-r','--load-pass-plugin='+str(plugin),work/'input.bc',
         '-o',work/'native.o'],{**env,'EBPFOS_NATIVE_SOURCE_IR':str(work/'native-source.bc')})
+    # Native DWARF/BTF must describe IPO's promoted register, while Source
+    # retains its C owner and logical ABI independently.
+    run('native-before',['ld.lld-18','-r',work/'input.bc','-o',work/'before.o'])
+    for arm,expected in [('before',2),('native',1)]:
+        run(arm+'-btf',['pahole','-J',work/(arm+'.o')])
+        native_types=btf_types(work/(arm+'.o'))
+        helper=next(t for t in native_types.values() if t['kind']==12 and t['name']=='extent_selector')
+        prototype=native_types[helper['target']]
+        argument=native_types[struct.unpack_from('<II',prototype['payload'])[1]]
+        assert prototype['count']==1 and argument['kind']==expected
+        if expected==1:assert argument['target']==8
     captured=(work/'native-source.bc').read_bytes()
     (work/'data-only.c').write_text('unsigned long native_timestamp=7;\n'
         'extern void external(void); void (*native_decl)(void)=external;\n')

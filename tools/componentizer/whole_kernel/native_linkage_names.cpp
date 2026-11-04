@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Keep native linkage names and original boot captures for compiled readers.
 #include "../native_linkage_metadata.h"
+#include "../component_link/parameter_debug.h"
 #include "../plan/runtime_capture.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/Module.h"
@@ -20,6 +21,8 @@ struct NativeSymbolNames : PassInfoMixin<NativeSymbolNames> {
 struct NativeLinkageNames : PassInfoMixin<NativeLinkageNames> {
   PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
     bool changed=runtime_capture::lowerInitializers(module,true)!=0;
+    for(Function &function:module)
+      changed|=component_link::normalizePrivateParameters(function);
     changed|=ebpfos::retainNativeLinkageNames(module);
     return changed?PreservedAnalyses::none():PreservedAnalyses::all();
   }

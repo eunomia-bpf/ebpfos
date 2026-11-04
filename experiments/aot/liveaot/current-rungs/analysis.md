@@ -1914,3 +1914,61 @@ All own jobs finished. Process-reference checks preceded deleting all own node
 scratch:1093488640 allocated regular-file bytes reclaimed; PVC0bytes. Original
 Source/native inputs, the passing baseline and all foreign/queued scratch were
 preserved. The next finite failure input is retained with a rebuild recipe.
+
+
+## Native producer projects optimized private formals before BTF emission
+
+The native post-LTO preparation now invokes the existing
+component_link::normalizePrivateParameters before retaining linkage names and
+capturing Source. This adds three production lines, reuses one implementation,
+and applies to every private callable that implementation can describe. It
+changes debug/ABI metadata, not executable operands, calling conventions or
+ordinary-call instructions. The earlier symbol-name-only optimizer callback
+stays separate from this final full-LTO preparation.
+
+All seven interfaces rejected by the previous finite transaction were extracted
+from the original, unnormalized Native2 IR. The configured native encoder
+preserves their seven distinct ELF linkage names. For cell_native_prefix,
+the emitted native BTF third argument changes from pointer to the actual
+32-bit scalar. llvm-diff passes and all643 allocated native bytes across the
+seven bodies are identical before/after. The six other root interfaces retain
+their coarse argument classes; this result does not diagnose or repair those
+six publication incompatibilities. The initial system-pahole1.25 attempt could
+not join three suffixed linkage names; its failed seven-name assertion remains
+recorded. It was an encoder/setup limitation, not a failed scalar projection.
+
+The existing native-record-extent KVM check now contains a private noinline
+pointer-to-field promotion in its fixture. Its no-plugin native object emits
+the old pointer BTF; the repaired producer emits the actual64-bit scalar.
+Both encodings are asserted with the existing BTF reader. No test item or
+parallel ABI implementation is added. The existing1GiB real-KVM execution
+passes77.7209998s outer/77.45s pytest: all4096 native/BPF comparisons pass,
+ordinary global verification remains independent, and a subsequent data-only
+link still preserves the completed Source capture. The initial launcher used
+an unsupported pytest argument separator and ran no tests or guest; that
+setup failure is retained separately from the actual passed run.
+
+The production whole-kernel build-native-linkage command also passes in
+10.8575746s, child maximum441376KiB. The original-source host diagnostic's
+largest child was711888KiB. These are finite host observations, not aggregate
+or guest/full-transaction memory peaks. The retained full-attempt phase-memory
+lower bounds remain unchanged; no complete transaction or guest above8GiB was
+started. Corrected4 now has terminal A; corrected3 remains coordinator-paused,
+so the complete-transaction hold remains.
+
+This qualifies a shared native producer fix, not repaired publication on the
+already-built Native2/AOT5 image. Its resident BTF is unchanged. The retained
+fresh257-root attempt still has publication EPROTOTYPE,0published/0restored;
+full C-definition M4 remains unknown. Coherent native/AOT regeneration through
+the repaired producer and the other six interface causes remain next work.
+Pointer/scalar compatibility was not relaxed against stale native metadata.
+
+Read-only review found no blocking scope/code-growth issue. The code diff is
+3production additions plus18fixture/test additions and1fixture deletion. Raw
+actual before/after BTF and executable bytes, seven-interface observations,
+commands, actual KVM, setup failures, review and rebuild notes remain under
+results/live-scope/current-rungs/native-physical-abi/. All own jobs are terminal.
+After process-reference checks, all own test/header/compiler scratch was
+removed:129495040 allocated regular-file node bytes reclaimed, PVC0bytes.
+The earlier failing compact input and original Source/native inputs remain;
+no foreign or queued scratch was removed.
