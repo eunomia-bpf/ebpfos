@@ -4,6 +4,7 @@
 #include "../scope/tiers.h"
 #include "../btf_image.h"
 #include "llvm/IR/InstIterator.h"
+#include "llvm/IR/CFG.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/DebugProgramInstruction.h"
 
@@ -24,7 +25,7 @@ inline bool hasUntrustedNonnullArguments(const BTF &image) {
 // combination, so retain its previous contract on that image.
 template<class Select>
 inline unsigned describeNonnullArguments(llvm::Module &module,
-    bool untrustedSupported, Select select, llvm::StringRef contract="arg:nonnull") {
+    bool untrustedSupported, Select select, llvm::StringRef contract="arg:nonnull", bool nullable=false) {
   using namespace llvm;
   unsigned count = 0;
   for (Function &function : module) {
@@ -49,7 +50,7 @@ inline unsigned describeNonnullArguments(llvm::Module &module,
             return isa<DbgInfoIntrinsic>(user);
           })) return variable;
       SmallVector<Metadata *, 8> annotations;
-      bool blocked = false, untrusted = false;
+      bool blocked = false, untrusted = false, hasNullable=false;
       const bool owner = contract == "arg:trusted";
       const bool inferred = function.getAttributes().hasParamAttr(
           index - 1, InferredMemoryContractAttribute);
@@ -68,7 +69,8 @@ inline unsigned describeNonnullArguments(llvm::Module &module,
             continue;
           annotations.push_back(operand.get());
           if (owner) {
-            blocked |= tag.starts_with("arg:");
+            hasNullable |= tag=="arg:nullable";
+            blocked |= tag.starts_with("arg:") && !(nullable && tag=="arg:nullable");
           } else {
             untrusted |= tag=="arg:untrusted";
             if (tag.starts_with("arg:") && tag!="arg:untrusted" &&
@@ -79,6 +81,10 @@ inline unsigned describeNonnullArguments(llvm::Module &module,
       annotations.push_back(MDTuple::get(module.getContext(), {
           MDString::get(module.getContext(), "btf_decl_tag"),
           MDString::get(module.getContext(), contract)}));
+      if(nullable && !hasNullable)
+        annotations.push_back(MDTuple::get(module.getContext(),{
+            MDString::get(module.getContext(),"btf_decl_tag"),
+            MDString::get(module.getContext(),"arg:nullable")}));
       auto *replacement = DILocalVariable::get(module.getContext(), scope,
           variable->getName(), variable->getFile(), variable->getLine(),
           variable->getType(), index, variable->getFlags(),
@@ -161,9 +167,10 @@ inline unsigned describeRequiredCallbackArguments(llvm::Module &module) {
 
 // A byte view cannot retain a callback field's prototype. Require the exact
 // source object only when this function reads such a field as a call target,
-// and a bounded access to that same input dominates every normal return.
-// This is an entry requirement, not trust inferred from loaded address bits.
-inline bool requiresCallbackOwner(llvm::Argument &argument) {
+// and every returning non-NULL path accesses that same bounded input.
+// Existing source owner guards preserve valid NULL calls. This is a checked
+// entry requirement, not trust inferred from loaded address bits.
+inline bool requiresCallbackOwner(llvm::Argument &argument, bool *nullableResult=nullptr) {
   using namespace llvm;
   auto qualified=[](DINodeArray annotations) {
     auto *array=annotations.get();if(!array)return false;
@@ -211,6 +218,7 @@ inline bool requiresCallbackOwner(llvm::Argument &argument) {
       record->getName().empty() || qualified(record->getAnnotations()) ||
       !record->getSizeInBits() || record->getSizeInBits()%8)return false;
   uint64_t bytes=record->getSizeInBits()/8;
+  bool nullable=false;
   SmallVector<Value *,8> pending{&argument};SmallPtrSet<Value *,16> seen;
   while(!pending.empty()) {
     Value *value=pending.pop_back_val();if(!seen.insert(value).second)continue;
@@ -218,12 +226,19 @@ inline bool requiresCallbackOwner(llvm::Argument &argument) {
       if(isa<PtrToIntInst>(user))return false;
       if(auto *cmp=dyn_cast<ICmpInst>(user))
         if(isa<ConstantPointerNull>(cmp->getOperand(0)) ||
-            isa<ConstantPointerNull>(cmp->getOperand(1)))return false;
+            isa<ConstantPointerNull>(cmp->getOperand(1))) {
+          // A nullable owner is still the exact typed object on its non-NULL
+          // paths. Only the incoming value itself can establish that split.
+          if(value!=&argument || !cmp->isEquality())return false;
+          nullable=true;
+        }
       if((isa<GetElementPtrInst>(user) || isa<BitCastInst>(user) ||
           isa<PHINode>(user) || isa<SelectInst>(user)) && user->getType()->isPointerTy())
         pending.push_back(user);
     }
   }
+  if(nullable && (argument.hasNonNullAttr() || argument.getDereferenceableBytes()))
+    return false; // A nullable descriptor must not waive an existing LLVM input promise.
   auto displacement=[&](Value *address)->std::optional<uint64_t> {
     Value *base=nullptr;APInt offset(128,0);
     if(!image_nonnull_detail::constantAddress(address,layout,base,offset) ||
@@ -272,10 +287,7 @@ inline bool requiresCallbackOwner(llvm::Argument &argument) {
     }
   }
   if(!called)return false;
-  SmallVector<ReturnInst *,4> returns;
-  for(BasicBlock &block:function)if(auto *ret=dyn_cast<ReturnInst>(block.getTerminator()))
-    if(dominance.isReachableFromEntry(&block))returns.push_back(ret);
-  if(returns.empty())return false;
+  SmallPtrSet<Instruction *,16> accesses;
   for(Instruction &instruction:instructions(function)) {
     Value *address=nullptr;Type *type=nullptr;
     if(auto *load=dyn_cast<LoadInst>(&instruction)) {
@@ -285,14 +297,56 @@ inline bool requiresCallbackOwner(llvm::Argument &argument) {
     }
     if(!address || !type || !type->isSized())continue;
     auto offset=displacement(address);auto size=layout.getTypeStoreSize(type);
-    if(offset && !size.isScalable() && size.getFixedValue() && *offset<=bytes &&
-        size.getFixedValue()<=bytes-*offset &&
-        all_of(returns,[&](ReturnInst *ret){return dominance.dominates(&instruction,ret);}))
-      return true;
+    if(!offset || size.isScalable() || !size.getFixedValue() || *offset>bytes ||
+        size.getFixedValue()>bytes-*offset)continue;
+    // Preserve the original owner guard too. No nullable entry may rely on
+    // a dereference to turn raw address bits into a trusted object.
+    if(nullable && !image_nonnull_detail::sourceNonnullByBranch(
+        &argument,instruction,dominance))return false;
+    accesses.insert(&instruction);
   }
-  return false;
+  if(accesses.empty())return false;
+  // Explore the original CFG with only the incoming owner assumed non-NULL.
+  // A returning path must encounter an actual bounded owner access. The two
+  // states per block (accessed/not accessed) are finite, even through loops;
+  // no source loop is truncated and no condition on another input is assumed.
+  SmallVector<std::pair<BasicBlock *,bool>,16> paths{{&function.getEntryBlock(),false}};
+  DenseMap<BasicBlock *,unsigned> visited;
+  bool returns=false;
+  while(!paths.empty()) {
+    auto [block,accessed]=paths.pop_back_val();
+    unsigned bit=accessed ? 2:1;
+    if(visited[block]&bit)continue;
+    visited[block]|=bit;
+    for(Instruction &instruction:*block)accessed|=accesses.contains(&instruction);
+    auto *terminator=block->getTerminator();
+    if(isa<ReturnInst>(terminator)) {
+      if(!accessed)return false;
+      returns=true;continue;
+    }
+    if(auto *branch=dyn_cast<BranchInst>(terminator);branch && branch->isConditional()) {
+      if(auto *test=dyn_cast<ICmpInst>(branch->getCondition());test && test->isEquality()) {
+        Value *left=test->getOperand(0),*right=test->getOperand(1);
+        if((left==&argument && isa<ConstantPointerNull>(right)) ||
+            (right==&argument && isa<ConstantPointerNull>(left))) {
+          paths.push_back({branch->getSuccessor(test->getPredicate()==CmpInst::ICMP_NE ? 0:1),accessed});
+          continue;
+        }
+      }
+    }
+    for(BasicBlock *successor:successors(block))paths.push_back({successor,accessed});
+  }
+  if(returns && nullableResult)*nullableResult=nullable;
+  return returns;
 }
 inline unsigned describeCallbackOwnerArguments(llvm::Module &module) {
-  return describeNonnullArguments(module,false,requiresCallbackOwner,"arg:trusted");
+  auto select=[](llvm::Argument &argument,bool wantNullable) {
+    bool nullable=false;
+    return requiresCallbackOwner(argument,&nullable) && nullable==wantNullable;
+  };
+  unsigned count=describeNonnullArguments(module,false,
+      [&](llvm::Argument &argument){return select(argument,false);},"arg:trusted");
+  return count+describeNonnullArguments(module,false,
+      [&](llvm::Argument &argument){return select(argument,true);},"arg:trusted",true);
 }
 } // namespace ebpfos

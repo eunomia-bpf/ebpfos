@@ -459,7 +459,7 @@ def test_callback_owner_arguments(request, tmp_path):
 #define ROLE
 #endif
 int clockevents_tick_resume(struct clock_event_device *dev ROLE) {
-#if CASE == 3
+#if CASE == 3 || CASE == 5
  if(!dev) return 0;
 #endif
 #if CASE == 4
@@ -472,7 +472,7 @@ int clockevents_tick_resume(struct clock_event_device *dev ROLE) {
 """)
     packager=build('../aot/census_unit.cpp')
     files={'exporter':exporter};launch=''
-    for case in range(5):
+    for case in range(6):
         bc=tmp_path/f'case-{case}.bc';load=tmp_path/f'load-{case}.bc'
         run(['clang-18','-target','bpf','-O2','-g',*includes,f'-DCASE={case}',
              '-emit-llvm','-c',source,'-o',bc])
@@ -486,25 +486,69 @@ int clockevents_tick_resume(struct clock_event_device *dev ROLE) {
             plan.write_text(f'/{obj.name}\tclockevents_tick_resume\tclockevents_tick_resume\tauto\t/{frame.name}\n')
             files.update({obj.name:obj,frame.name:frame,plan.name:plan})
             launch+=f'/exporter /{plan.name} /output/{arm}-{case} > /output/{arm}-{case}.stdout 2> /output/{arm}-{case}.stderr\n'
+    # Check the actual compiled-call boundary too: NULL remains a valid
+    # source input, while an initialized scalar is not a typed owner.
+    check=tmp_path/'call-check'
+    run(['cc','-O2','-static',*includes,ROOT/'runtime/tests/native_call_check.c',
+         library,'-lelf','-lz','-lzstd','-o',check])
+    files['call-check']=check
+    caller=tmp_path/'caller.c'
+    caller.write_text(r'''
+#include <linux/bpf.h>
+#include <bpf/bpf_helpers.h>
+#include "native.h"
+__attribute__((noinline)) unsigned long long invoke_owner(struct clock_event_device *dev) {
+ if (!dev) return 0;
+ int (*callback)(struct clock_event_device *) = dev->tick_resume;
+ if (callback) callback(dev);
+ return 0;
+}
+SEC("syscall") unsigned long long control(void *ctx) {
+ return invoke_owner((struct clock_event_device *)(unsigned long)BAD_OWNER);
+}
+char LICENSE[] SEC("license") = "GPL";
+''')
+    for case in range(2):
+        original=tmp_path/f'caller-original-{case}.bc';bc=tmp_path/f'caller-{case}.bc'
+        run(['clang-18','-target','bpf','-O2','-g','-Xclang','-disable-llvm-passes',
+             *includes,f'-DBAD_OWNER={case}','-emit-llvm','-c',caller,'-o',original])
+        run(['opt-18','-passes=function(mem2reg,instcombine,simplifycfg)',original,'-o',bc])
+        for arm,codegen in [('before',baseline),('after',candidate)]:
+            obj=tmp_path/f'{arm}-caller-{case}.o';run([codegen,bc,'-o',obj])
+            files[obj.name]=obj
+    for arm in ['before','after']:
+        launch+=f'/call-check /{arm}-caller-0.o /{arm}-caller-1.o > /output/{arm}-callers.csv 2> /output/{arm}-callers.log\n'
+        for case in range(2):
+            launch+=f'mv /output/control-{case}.verifier /output/{arm}-caller-{case}.verifier\n'
     guest(tmp_path/'guest',output,request.config.getoption('--kernel-image').resolve(),
           files,launch,'candidate',memory_mib=2048,timeout_seconds=240,retire_staging=True)
     raw=output/'candidate';rows={}
     for arm in ['before','after']:
-        for case in range(5):
+        for case in range(6):
             path=raw/f'{arm}-{case}/loads.csv.gz'
             row=list(csv.DictReader(io.StringIO(gzip.decompress(path.read_bytes()).decode())))
             assert len(row)==1,row
             rows[arm,case]=row[0]
     (output/'verdicts.json').write_text(json.dumps({f'{a}-{c}':v for(a,c),v in rows.items()},indent=2)+'\n')
     from tools.eval.whole_image.verifier_diagnostics import verifier_failure
-    assert "invalid mem access 'mem_or_null'"in rows['before',0]['rejection'],rows
     # The target/type diagnostic clears, but the native-entry load still
     # returns EOPNOTSUPP without a terminating verifier diagnostic. This
     # is a protocol check, not proof of publication or a verified-tier gain.
-    for arm,case in [('after',0),('before',3),('after',3)]:
+    for arm,case in [('before',0),('after',0),('before',3),('after',3),('after',5)]:
         row=rows[arm,case]
         assert row['verified_error']=='-95'and verifier_failure(row['rejection'])[0]=='no terminating verifier diagnostic',rows
     assert all('callx requires'in rows[arm,1]['rejection']for arm in ['before','after']),rows
+    assert 'callx requires'in rows['before',5]['rejection'],rows
     for case in [1,2,4]:
         assert all(rows[arm,case]['tier']!='verified'and rows[arm,case]['rejection']
                    for arm in ['before','after']),rows
+
+    def caller_read(name):
+        return gzip.decompress((raw/(name+'.gz')).read_bytes()).decode()
+    callers={arm:list(csv.DictReader(io.StringIO(caller_read(arm+'-callers.csv'))))
+             for arm in ['before','after']}
+    (output/'caller-verdicts.json').write_text(json.dumps(callers,indent=2)+'\n')
+    assert [r['loaded']for r in callers['before']]==['0','0'],callers
+    assert [r['loaded']for r in callers['after']]==['1','0'],callers
+    assert 'callx requires'in caller_read('before-caller-0.verifier')
+    assert 'typed pointer requires a pointer or literal NULL'in caller_read('after-caller-1.verifier')

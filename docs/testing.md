@@ -84,12 +84,13 @@ Native target effects and replacement publication remain separate obligations.
 
 The callback-owner check in
 runtime/tests/test_unused_arguments_kvm.py::test_callback_owner_arguments
-uses the paired production backends and matching Native BTF
-(EBPFOS_UNUSED_ARGUMENT_BTF). It keeps guarded callback fields typed at the
-input boundary, preserves explicit untrusted/readonly/nullable roles and
-rejects data-pointer casts. It checks target/type diagnostic progress separately
-from the retained image's EOPNOTSUPP Native-entry load refusal; no control
-is attached or executed.
+uses paired production backends and matching Native BTF
+(EBPFOS_UNUSED_ARGUMENT_BTF). It checks typed non-NULL and nullable owners,
+retains explicit roles and source NULL guards, and rejects data-pointer
+casts and scalar owners. Twelve Native-entry loads distinguish target
+diagnostic progress from the retained image's EOPNOTSUPP load refusal.
+Four compiled-call controls establish that literal NULL remains valid while
+a scalar address is rejected. No control is attached or executed.
 
 ## Function checks
 
