@@ -636,5 +636,39 @@
     "returncode": 0,
     "stderr": "",
     "memory": "               total        used        free      shared  buff/cache   available\nMem:              31          17           5           0           8          13\nSwap:              0           0           0\n"
+  },
+  "oom_resume_terminal_raw_20261104T114704": {
+    "time": "2026-11-04T11:47:04.748203+00:00",
+    "pid": 30797,
+    "completed_records": 19199,
+    "journal_bytes": 3016309,
+    "files": {
+      "source.bc": 2032,
+      "program.o": 2032
+    },
+    "allocated_bytes_by_name": {
+      "source.bc": 432541696,
+      "program.o": 662568960
+    },
+    "reclaimed_allocated_bytes": 1095110656,
+    "skipped_open_or_changed": 0,
+    "ledger": "/workspaces/uc1-inputs/codegen/oom-resume-raw-retirement-20261104T114704Z.jsonl.gz",
+    "reason": "New successful terminal source/object copies; final lowered IR/logs, original source archives, active cache and unfinished/failed inputs retained. No open/map users; census consumes lowered.bc."
+  },
+  "source_progress_storage_observation_20261104T1156": {
+    "wait_receipt": "/workspaces/uc1-inputs/codegen/common-lowering-wait-20261104T1127.json",
+    "input_scan_start": "2026-11-04T11:25:59.921985+00:00",
+    "input_scan_observed_finished_by": "2026-11-04T11:26:55.148158+00:00",
+    "input_allocated_bytes": 14128967680,
+    "du_returncode": 0,
+    "scratch": {
+      "time": "2026-11-04T11:47:05.662409+00:00",
+      "scope": "Concurrent post-retirement scratch traversal; input traversal is the separately retained observation starting11:26Z; source controller remains active.",
+      "scratch_allocated_bytes": 9299243008,
+      "returncode": 0,
+      "stderr": "",
+      "memory": "               total        used        free      shared  buff/cache   available\nMem:              31           6           2           0          22          24\nSwap:              0           0           0\n"
+    },
+    "scope": "Concurrent observations during active source compilation; separate traversals are not an atomic snapshot."
   }
 }
