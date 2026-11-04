@@ -189,3 +189,18 @@ kernel/bpf/verifier.c,prepare_trusted_kernel,if (depth > MAX_BPF_STACK),788f38b0
 kernel/bpf/verifier.c,prepare_trusted_kernel,"if (!env->ops->get_func_proto ||
 			    !env->ops->get_func_proto(insn->imm, env->prog))",788f38b038b8dffebdc188ee0e42e6ad0a315440
 kernel/bpf/verifier.c,prepare_trusted_kernel,if (!bpf_jit_supports_callx()),788f38b038b8dffebdc188ee0e42e6ad0a315440
+arch/x86/net/bpf_jit_aot.h,aot_map_name,if (address == (unsigned long)map),4c1b2fba8b3400d92c149f5b870661258ff94d91
+arch/x86/net/bpf_jit_aot.h,aot_map_name,"if (!map->frozen || !(map->map_flags & BPF_F_RDONLY_PROG) ||
+		    map->max_entries != 1 || !map->btf || !source->btf ||
+		    !source->func_info || source->func_idx >= source->func_info_cnt)",4c1b2fba8b3400d92c149f5b870661258ff94d91
+arch/x86/net/bpf_jit_aot.h,aot_map_name,if (!type || btf_kind(type) != BTF_KIND_DATASEC),4c1b2fba8b3400d92c149f5b870661258ff94d91
+arch/x86/net/bpf_jit_aot.h,aot_map_name,"if (snprintf(prefix, sizeof(prefix), ""aot:constant-pool:%s:"", section) >= sizeof(prefix))",4c1b2fba8b3400d92c149f5b870661258ff94d91
+arch/x86/net/bpf_jit_aot.h,aot_map_name,if (!fn || !btf_type_is_func(fn)),4c1b2fba8b3400d92c149f5b870661258ff94d91
+arch/x86/net/bpf_jit_aot.h,aot_map_name,"if (!*symbol || strscpy(name, symbol, BPF_AOT_SYMBOL_LEN) < 0)",4c1b2fba8b3400d92c149f5b870661258ff94d91
+arch/x86/net/bpf_jit_aot.h,aot_address_name,if (!found),4c1b2fba8b3400d92c149f5b870661258ff94d91
+arch/x86/net/bpf_jit_aot.h,aot_address_name,if (!found || offset >= size),4c1b2fba8b3400d92c149f5b870661258ff94d91
+arch/x86/net/bpf_jit_aot.h,aot_address_name,"if (strscpy(name, found, BPF_AOT_SYMBOL_LEN) < 0)",4c1b2fba8b3400d92c149f5b870661258ff94d91
+arch/x86/net/bpf_jit_aot.h,aot_validate_operand,if (!address || operand->addend < 0 || address + operand->addend != value),4c1b2fba8b3400d92c149f5b870661258ff94d91
+arch/x86/net/bpf_jit_aot.h,aot_validate_operand,if (operand->type != R_X86_64_32 || operand->addend),4c1b2fba8b3400d92c149f5b870661258ff94d91
+arch/x86/net/bpf_jit_aot.h,aot_validate_operand,if (IS_ERR_OR_NULL(btf)),4c1b2fba8b3400d92c149f5b870661258ff94d91
+arch/x86/net/bpf_jit_aot.h,aot_build_elf,if (cursor > U32_MAX - NR_SECS * sizeof(Elf64_Shdr)),4c1b2fba8b3400d92c149f5b870661258ff94d91
