@@ -75,7 +75,7 @@ static json::Array strings(const std::set<std::string> &values) {
 }
 static json::Object ownerSource(const Owner &owner) {
  auto &[symbol,unit,key]=owner;
- return {{"native_symbol",symbol},{"unit",unit},{"file",std::get<0>(key)},
+ return json::Object{{"native_symbol",symbol},{"unit",unit},{"file",std::get<0>(key)},
   {"line",std::get<1>(key)},{"source_function",std::get<2>(key)}};
 }
 static Owner sourceOwner(const json::Object &row) {
