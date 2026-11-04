@@ -1,8 +1,8 @@
-# Cumulative cgroup and namespace native inputs
+# Isolation rung: native inputs, full KVM admission and AOT comparison
 
 ## Question
 
-Does the isolation rung preserve the preceding features and provide working cgroups and namespaces, including IPC namespaces?
+Does the isolation rung preserve the preceding features and provide working cgroups and namespaces, including IPC namespaces? Does its complete corrected compiled corpus load/export in KVM, and does its linked AOT image match this native oracle?
 
 ## Setup
 
@@ -16,6 +16,10 @@ The existing BusyBox and guest/workload helpers run the inherited checks, then c
 
 On 2026-11-03, the original Native37 image was booted again in KVM with the current rung 4 workload configuration, 2 GiB guest memory and the retained read-only block/filesystem images. The existing workload runner captured the console stream. This diagnostic supplied an empty AOT arm map to run only the native oracle; that use exposes the collector limitation recorded below.
 
+The corrected whole-corpus run follows the two repairs qualified in [the rung 3 verified-drop report](../rung3/verified-drop/analysis.md): authoritative global-variable BTF for Source imports and the export engine, plus the published complete native-entry verifier/JIT change 953da4cd20. Native37 metadata is re-encoded without changing executable sections. Source is freshly lowered with that metadata through the existing unit compiler/cache route; it is not a backend-only replay of typeless lowered IR. Matched engine44 uses the frozen native configuration, global VAR BTF and the qualified native-entry fix. Original Native37 remains the differential oracle.
+
+Canonical A runs the existing Source, census, pool/target binding and complete export modules. Its actual export guests use KVM, four CPUs and 8192 MiB RAM. All successful stage receipts and the final joined manifest are retained. Source0 completed earlier and was reused by the terminal A continuation; a container restart interrupted the preceding preparation attempt, whose receipt remains separate. The current A duration includes corpus preparation and its brief external pause, binding and export, and excludes the reused Source0 duration. These are execution receipts, not an unloaded rebuild benchmark. The [export memory preflight repair](export-memory/analysis.md) uses the existing helper with the operator’s 12 GiB minimum and was qualified by the next actual batch before publication.
+
 ## Results
 
 | Check | Result | Raw output |
@@ -28,13 +32,21 @@ On 2026-11-03, the original Native37 image was booted again in KVM with the curr
 | Current Native37 BusyBox, block, network, filesystem and isolation workloads | Guest launch and every named workload return zero; stderr is empty | `results/rung4-isolation/full-source/native-oracle-kvm/00-native` |
 | Current Native37 console stream | Equals `EBPFOS-VIRTIO-CONSOLE` | `results/rung4-isolation/full-source/native-oracle-kvm/00-native-chardev-rungconsole.bytes` |
 | Native-only host collection | Fails after guest completion: the comparison CSV writer assumes a comparison arm | `results/rung4-isolation/full-source/native-oracle.log` |
+| Corrected Source0 | Pass, exit0, 18024.095458 s; reused by the final A continuation | `results/rung4-isolation/full-source/compile-04-isolation/0-status.json` |
+| Complete corpus preparation and binding | Both pass, exit0 | `results/rung4-isolation/full-source/compile-04-isolation/{1,3}-status.json` |
+| Complete matched-engine KVM export | Pass, exit0, 8610.550793 s; final joined manifest published | `results/rung4-isolation/full-source/compile-04-isolation/4-status.json` |
+| Complete canonical A continuation | Pass, exit0, 34707.120312 s | `results/rung4-isolation/full-source/corrected-A-acceptance.json` |
+| Required pre-B per-definition comparison | Pending MEASURE publication from the completed corpus and manifest | MEASURE handoff at 2026-11-04 18:07 UTC |
+| Complete AOT link and paired B | Pending the required MEASURE comparison | No B execution claimed |
 
 ## Limits
 
-This is native input preparation, not AOT rung 4 execution. The namespace checks cover the listed operations, not every namespace API or resource controller. The native reference for inherited workloads comes from the preceding configuration. The eventual AOT comparison must use this new capture's own native image.
+The namespace checks cover the listed operations, not every namespace API or resource controller. The inherited native reference comes from the preceding configuration; the paired AOT comparison must use Native37 itself.
 
-IMAGE now owns rung 4 complete source compilation, build-time verification and AOT comparison. The detached journal-keyed Source run is active; A and B remain pending. Earlier native snapshots and raw failures remain separate. Saved native/source inputs and the generated SDK survive retirement of superseded working link products. The latest native guest results do not establish AOT execution or equivalence. The native-only collector returned an error despite successful guest workloads; its raw host error is retained alongside the guest receipts. The normal B comparison will supply both native and AOT arms.
+Complete A establishes build-time admission/export of the configured compiled corpus in actual KVM. It does not execute those bodies as the booted kernel or establish native/AOT equivalence. B remains unexecuted. MEASURE owns the per-definition result and requested rung 2 comparison; no totals are derived from repeated export rows or the manifest here. Earlier native snapshots, Source failures and interrupted attempts retain their own scope.
+
+The native-only collector returned an error despite successful native guest workloads; its raw host error remains separate. The normal B configuration supplies both native and AOT arms. Completed Source IR is archived with a documented restore command in config.json before any full stage1 retry. The successful preparation/binding/export stages use retained load modules and objects, so no Source replay is needed for normal continuation.
 
 ## Conclusion
 
-The missing IPC dependency prevented the older input from providing the requested namespace. The common isolation fragment fixes the configuration, and the matching native/source capture passes cgroup, namespace and inherited workload controls. The current native guest also passes the intended rung 4 workloads and console check. Complete compiled-body loading and AOT/native comparison remain unfinished.
+The common isolation fragment repairs the IPC configuration dependency, and Native37 passes cgroup, namespace, inherited workload and console controls. Fresh Source with authoritative global types and the qualified matched native-entry engine now completes canonical KVM A. MEASURE’s requested pre-B comparison and the complete production AOT/native B check remain pending.

@@ -78,7 +78,7 @@
   "compiler": "/workspaces/asm-inputs/build/rung2-compiler-global-types",
   "census": "/workspaces/IMAGE-inputs/build/rung4-source-aot/build/compiled",
   "source_recipe": "results/rung4-isolation/full-source/function-check.json",
-  "scope": "Corrected Native37/global-VAR Source complete. IMAGE resumes sole canonical A after container restart interrupted TEST preparation without terminal receipt. Full A, MEASURE pre-B comparison and B pending. RUNG2, TREE and REPRO scopes remain separate.",
+  "scope": "Corrected Native37/global-VAR Source, preparation, binding and full matched-engine44 canonical KVM A passed. MEASURE pre-B comparison and full linked-image B remain pending.",
   "fragments": [
     "configs/busybox-minimal.config",
     "configs/aot-minimal.config",
@@ -105,7 +105,7 @@
     "scratch": "Only regenerable extraction/cache under /var/tmp; Source and prepared reusable products are Workspace directories",
     "export_kernel_command": "results/rung4-isolation/full-source/native-entry-metadata-recovery/engine-command.json",
     "export_kernel_fix": "Qualified frozen-source engine44: singleton2145f9d7f, complete native-entry953da4cd20 and global_var BTF encoding (f71bc1cf9 route)",
-    "A": "pending",
+    "A": "pass",
     "B": "pending",
     "features_command": "results/rung4-isolation/full-source/features-command.json",
     "features_status": "results/rung4-isolation/full-source/features-status.json",
@@ -113,7 +113,7 @@
     "features_repair": "results/rung4-isolation/full-source/missing-machine-features/assembly-after-status.json",
     "export_kernel_status": "results/rung4-isolation/full-source/native-entry-metadata-recovery/engine-status.json",
     "export_kernel_scope": "results/rung4-isolation/full-source/native-entry-metadata-recovery/engine-proof.json",
-    "phase": "Source0, corpus preparation and pool/target binding complete; full matched-engine44 KVM admission/export active; MEASURE pre-B comparison and B pending",
+    "phase": "Full matched-engine44 canonical A passed; required MEASURE per-definition comparison before B pending",
     "extractor_pid": null,
     "source_environment_interruption": "results/rung4-isolation/full-source/source-environment-interruption.json",
     "durable_output_recovery": "results/rung4-isolation/full-source/source-durable-output-recovery.json",
@@ -134,7 +134,10 @@
     "preparation_status": "results/rung4-isolation/full-source/compile-04-isolation/1-status.json",
     "binding_status": "results/rung4-isolation/full-source/compile-04-isolation/3-status.json",
     "export_memory": "results/rung4-isolation/full-source/compile-04-isolation/4-memory.txt",
-    "export_run": "results/rung4-isolation/full-source/compile-04-isolation/verification-kvm-matched-jit"
+    "export_run": "results/rung4-isolation/full-source/compile-04-isolation/verification-kvm-matched-jit",
+    "A_returncode": 0,
+    "A_seconds": 34707.120311577804,
+    "A_acceptance": "results/rung4-isolation/full-source/corrected-A-acceptance.json"
   },
   "native_features": "/workspaces/IMAGE-inputs/04-isolation-dynamic-matched/feature-bits.tsv",
   "feature_recovery_report": "experiments/aot/a3d/rung4/native-features/analysis.md",
