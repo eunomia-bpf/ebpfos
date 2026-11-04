@@ -428,3 +428,5 @@ kernel/ebpfos/buffer_mov.c,_service,if (!offset || (emit && !image) || !name##_v
 kernel/ebpfos/buffer_stos.c,stos_proof,if (!insns || !service),e681a7ebe5ff04b7a25debdd772c520495f73f5e
 kernel/ebpfos/buffer_stos.c,stos_requirements,if (!capability || !effect || !sha || !stos_valid(payload)),e681a7ebe5ff04b7a25debdd772c520495f73f5e
 kernel/ebpfos/buffer_stos.c,stos_emit,if (!offset || (emit && !image) || !stos_valid(payload)),e681a7ebe5ff04b7a25debdd772c520495f73f5e
+kernel/ebpfos/code_quiescence.c,ebpfos_code_stopped_ranges,if (!ranges || !count),483dee0b41b05e439d2a535eaab31e5ceb74b9bb
+kernel/ebpfos/code_quiescence.c,ebpfos_code_stopped_ranges,if (ranges[i].begin >= ranges[i].end),483dee0b41b05e439d2a535eaab31e5ceb74b9bb
