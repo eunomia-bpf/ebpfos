@@ -18,8 +18,11 @@ The existing host cache test now checks warm reuse and repeated cold producer ca
 | Read-only warm KVM export reuse | Cached relocatable code and actual rejection records preserved |
 | Read-only cold KVM verifier/JIT export | Pass; tier/error decisions match the ordinary producer and no cache payload receipts are published |
 | Complete focused KVM control | Exit 0, 60.770810 s |
+| Completed cache compaction | Content-preserving gzip encoding; Source-referenced allocation below 14 GB; no blob or linked input removed |
 
 Initial controls stopped before read-only mode because they required a verbose instruction trace. LIVE commit 07e44e8b93 deliberately removed the AOT-only verbosity override; current production defaults yield statistics-only logs. The test now checks the actual verifier error and preserves rejection text/level through cache reuse, retaining the same programs and tier/JIT checks. The older retained exporter also omitted the rejection text; its failed attempt and subsequent current-exporter attempts remain under the raw run. No preceding passing baseline or breaking cache-policy commit is inferred from those attempts.
+
+The subsequent compaction finished normally. It uses the completed original Source cache manifest, validates each decoded content hash, and atomically replaces a compressed representation only when smaller. Its terminal receipt is results/rung4-isolation/full-source/source-cache-staging-headroom.json. The active corrected Source continues reading the same content-addressed inputs; read-only policy prevents another cache payload set. This is storage handling, not an admission or boot result.
 
 ## Limits
 

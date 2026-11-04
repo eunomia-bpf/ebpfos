@@ -3,3 +3,4 @@ host warm reuse and cold primary outputs,pass,results/rung4-isolation/full-sourc
 KVM read-only warm payload and rejection preservation,pass,results/rung4-isolation/full-source/cache-readonly/kvm-qualified/aot-cache/read-only-warm
 KVM read-only cold verifier and JIT export,pass; same tier/error decisions; no cache payload receipts,results/rung4-isolation/full-source/cache-readonly/kvm-qualified/aot-cache/read-only-cold
 initial verbosity-specific control attempts,failed before read-only mode; preserved; stale log assertion corrected,results/rung4-isolation/full-source/cache-readonly/kvm-previous-000
+lossless cache compaction,pass; decoded content hashes preserved; no blob or linked input removed,results/rung4-isolation/full-source/source-cache-staging-headroom.json

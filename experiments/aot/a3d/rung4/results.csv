@@ -12,3 +12,4 @@ original Native37 Source completion,exit0; complete=true; no pre-backend failure
 Native37 global VAR metadata repair,pass host: global VARs restored; executable sections byte-identical; corrected lowering and export pending,results/rung4-isolation/full-source/native-entry-metadata-recovery/native-btf-proof.json
 offline cache recovery focused unit,pass host: corrupted optional output reexecutes producer,results/rung4-isolation/full-source/cache-retention-focused/focused-status.json
 native-entry global-BTF engine44 build,exit0; exact Native37 config and global VARs present; host build only,results/rung4-isolation/full-source/native-entry-metadata-recovery/engine-proof.json
+Source cache staging headroom,pass; decoded content hashes preserved; no blob or linked input removed,results/rung4-isolation/full-source/source-cache-staging-headroom.json
