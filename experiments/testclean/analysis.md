@@ -1337,6 +1337,7 @@ actual verifier log and runtime-scope mapping. The rerun preflight records
 | Same existing KVM item after parent creation | Pass; outer191.3248s, pytest190.28s including current tool builds | `results/test-20261103T234333Z/status.json` |
 | Same item on VABI argument-result candidate kernel after `333ade69fc` | Pass; outer53.7386s, pytest53.42s | `results/test-20261103T235408Z/receipt-summary.json` |
 | Current checkout after enclosing source-argument inference `d21e827f75` | Pass; outer132.3123s, pytest131.22s including tool rebuild | `results/test-20261104T000220Z/receipt-summary.json` |
+| Later VABI returned-subobject candidate `c63427644c`, kernel `b9f8b0f379` | Owner real KVM argument-result control passes27.42s; expected accepted executions and negative refusals | TEST receipt adoption `results/test-20261104T010542Z/receipt-summary.json`; original focused guest output retained |
 | Untagged compiled program | Rejected by the actual verifier | `default-scope-compiler/run/results.csv.gz` |
 | Native and accepted verified program | Both return7 | `results/test-20261103T234333Z/receipt-summary.json` |
 | Function/caller protocol option mapping | Existing assertions pass | `default-scope-compiler/run/tagged.verifier.gz` |
@@ -1366,9 +1367,16 @@ current compiler tools on checkout `d5834564fb` and passes again on the
 prepared VABI candidate: untagged loading rejects, native and verified tagged
 execution return7, and caller/function protocol mapping holds. Central
 `20261104T000220Z.{log,rc}` is0. This is not an enclosing-pointer class result.
-A separate full host/lit regression is running at
-`20261104T000557Z.log` after the cross-module compiler/verifier changes; its
-verdict remains open until that command terminates.
+The separate full host/lit regression at `20261104T000557Z.log` ended2
+in the host phase; its recovered epoch inputs and attributed metadata-assertion
+failures are documented below. Lit was not reached by that command.
+
+TEST also inspects the completed later VABI returned-subobject candidate
+argument-result KVM receipts without duplicating the guest. The real accepted
+programs execute with expected returns2/7, invalid contracts reject -13, and
+the guest launch succeeds. Its prepared kernel includes the peer edits recorded
+in the owner config; this is a finite-control result, not full class or rung
+completion. Central `20261104T010542Z.{log,rc}` records that receipt adoption.
 
 Limits: this is the existing finite source-protocol control. It is not a
 class-specific RMW write-authority proof, a complete rung load, or an
@@ -1404,6 +1412,8 @@ runtime implementation change or test deletion is used.
 | Global-write, NULL-result and typed-readonly harnesses | Reproduce SIGABRT on their stripped-IR text assertions | `results/test-20261104T004010Z/` |
 | Same production passes, shared header before `bb86fb9528` | Stripped IR remains equal | `results/test-20261104T004840Z/` |
 | Current shared header | Text differs only through `ebpfos.source.scopes`; removing that metadata restores equality | Same matched diagnostic, saved IR/diffs and `failure-summary.json` |
+| Separate locked `make compiler-test` after14GiB preflight | Fails repeated scope-loop preparation; outer339.4910s | `results/test-20261104T010616Z/`, central log/rc2, failed input copied before scratch retirement |
+| Same scope implementation with shared header before `bb86fb9528` | Initial and repeated E preparation succeed; current retained input/tool replay rejects3 | `results/test-20261104T011315Z/commands.json` and `failure-summary.json`; diagnostic15.8510s |
 
 The epoch failures are missing-input errors, not runtime regressions; the
 remover or introducing commit is unknown. The restored durable bundle remains
@@ -1420,7 +1430,20 @@ untouched. The failure and exact focused rerun are handed to LIVE through the
 commit/lane record so its fix can preserve both provenance and the executable
 invariant.
 
-Limits: the full run failed and did not execute lit. Its optional native
+The separately completed lit phase finds a related production preparation
+regression: repeated E preparation refuses the unchanged original native source
+with `existing loop contract does not match native source: observed`. The
+complete failed input and tool command are retained. A matched build changes
+only `debug_linkage.h` to its version before LIVE `bb86fb9528`: initial and
+repeated preparation then succeed. The current retained tool/input replay
+rejects3. This is not merely a harness assertion: source-origin metadata now
+changes the complete-module native-progress comparison. LIVE receives the
+exact failure and focused lit rerun through this commit and its lane record.
+Any repair must preserve source ownership and native-progress binding. TEST
+changes neither production code nor the unit assertion.
+
+Limits: the full `make test` run failed before lit; its separate lit follow-up
+also failed as recorded above. Its optional native
 encoder/word-memory inputs were not configured. The matched IR and epoch
 checks are host diagnostics, not KVM migration or whole-rung results. Actual
 KVM verification remains passed at `20261104T000220Z`; rung4 and full Native1
