@@ -9,6 +9,20 @@ now accepts an explicit host-job minimum, and runtime compilation rechecks12GB
 before each actual component. Completed same-run results skip that wait and
 launch no compiler. Focused host and matching Native1 KVM controls pass. A
 start-time sample does not reserve memory against later peer growth.
+TEST's rung4 continuation repeats the stage-boundary issue: Source completes
+while shared available memory fluctuates below the operator prerequisite.
+The existing stage runner accepts an explicit minimum for full-rung A/B
+stages and reuses the shared wait helper after the completed-receipt check.
+Completed Source work is reused; new heavy stages request12GiB. The existing
+receipt/retry control retains the small-stage default. An actual finite2GiB
+compile/load/run KVM check passes through the explicit12GiB stage option and
+its completed receipt resumes without another guest. Raw qualification is
+`results/test-20261104T091612Z/`. The separate full rung4 attempt still loses
+its controller during the recorded08:13:28 Workspace OOM restart after a20GiB
+preflight; no exact first victim or test exit is inferred. Raw interruption
+is retained under `results/test-20261104T084325Z/`. These availability samples
+are not reservations; complete A/B verdicts remain separate.
+
 The same-input retry retains completed results, then another linker receives
 SIGKILL despite that prerequisite. Preserve its actual terminal failure and
 retire only its identified speculative successor; the global OOM counter

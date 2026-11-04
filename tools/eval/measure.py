@@ -61,7 +61,7 @@ def memory_record(raw, stage):
     (raw/(stage+'-memory.txt')).write_text(memory)
 
 
-def run_step(raw, stage, argv, *, resume=False, heavy=True, env=None):
+def run_step(raw, stage, argv, *, resume=False, heavy=True, env=None, minimum_memory=None):
     status_path = raw/(stage+'-status.json')
     command_path = raw/(stage+'-command.json')
     same_command = resume and command_path.exists() and json.loads(command_path.read_text()) == argv
@@ -83,6 +83,9 @@ def run_step(raw, stage, argv, *, resume=False, heavy=True, env=None):
             if path.exists():
                 path.rename(previous/path.name)
     if heavy:
+        if minimum_memory is not None:
+            from tools.kvm_guest import wait_for_guest_memory
+            wait_for_guest_memory(stage, minimum=minimum_memory)
         memory_record(raw, stage)
     command_path.write_text(json.dumps(argv, indent=2)+'\n')
     before = time.monotonic()

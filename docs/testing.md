@@ -210,6 +210,12 @@ do not replace a missing rung with another configuration.
 | Per-scope versions | `runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image` | Two containers share lower-file pages while selecting different versions of an actual AOT overlay fsync body, continue reading through switch and rollback, and retire their BPF programs, links and maps. The check requires the workload component in the linked AOT entry records. Full-source conversion remains a separate check. The older `test_ptview[views]` remains the Native mapping control. |
 | Performance baseline | `tools/aot/test_rung.py::test_native_aot_performance_baseline` | Times the same syscall workload on the matched native/AOT images, retains both times in `timings.csv`, and compares functional output. There is no performance threshold. The existing check honors declared `cycles` and named `aot_images` arms; the default remains one cycle. Recipes may rotate workloads and compare captured console bytes through the same runner. |
 
+Full-rung A preparation/export and B build recipe stages apply the
+[repository resource policy](../AGENTS.md) through the existing stage runner's
+explicit `minimum_memory=12` option. Completed command receipts are reused
+before waiting; actual new heavy stages use the shared memory helper. Other
+stage callers retain their existing default behavior.
+
 The retained live controls use different image pairs. For `aot-entry`, set
 `EBPFOS_LIVEAOT_CONFIG=/workspaces/TEST-inputs/live-entry-control.json`. For
 `runtime-view` and `aot-view`, set

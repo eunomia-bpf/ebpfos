@@ -2245,3 +2245,47 @@ Conclusion: this TEST attempt does not complete A. Its interrupted evidence is
 retained and the existing sole recovery is followed without duplication. The
 resource-code delta remains uncommitted until its focused KVM qualification;
 TESTCUT retains ownership of unit cleanup.
+
+## Explicit stage resource policy with actual KVM execution, November 4
+
+Question: can new heavy rung stages wait for the existing operator memory
+prerequisite while completed stages reuse their receipts and small controls
+retain their current default?
+
+Setup: the shared run_step gains an explicit minimum_memory option. It calls
+the existing shared memory helper after checking a successful same-command
+receipt. Full-rung A preparation/export and B build stages request12GiB;
+default callers retain their previous behavior. The existing receipt/retry
+host control is extended without adding a test item. TEST also runs the
+existing finite production protocol function check through make kvm-test as
+an opted-in stage, then repeats the same stage to check receipt reuse.
+The finite check uses the declared retained KOPS-enabled E9 image, current
+producer/extractor, and a2GiB guest. It is independent of the active full
+rung recovery producers and invokes no full make test, new Source cohort or B.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Existing receipt/retry and default-control host test | Pass;9.5531s outer,1.38s pytest | results/test-20261104T073525Z/status.json |
+| Actual production compile/load/run via explicit stage minimum | Pass;137.9125s outer,137.31s pytest | results/test-20261104T091612Z/receipt-summary.json |
+| Same-command completed stage | Receipt unchanged; no second guest starts | Same run's resume.json |
+| Full rung4 A attempt and recovery | Original attempt interrupted; sole IMAGE A recovery remains pending | Existing interrupted receipt and A-owner.json |
+
+The finite run retains the negative untagged refusal, native/verified tagged
+return7 and function/caller/runtime scope mapping assertions. Its stage memory
+record satisfies the requested prerequisite. The host test checks successful
+command reuse before waiting, failed-stage retry and unchanged default-control
+behavior. Source0 reuse is also observed in the separate full-rung attempt.
+
+Limits: the actual opted-in guest is finite and deliberately smaller than a
+full cohort. This is host orchestration qualification with real execution,
+not full A3/A4 acceptance, typed-callback-owner coverage or a new kernel build.
+The20GiB preflight of the original rung4 attempt did not prevent the later
+Workspace OOM restart; availability samples are not reservations. That attempt
+keeps assigned infrastructure125 with its original test exit unknown. IMAGE
+already owns the sole recovery. B remains IMAGE-owned after MEASURE's required
+per-definition comparison with published rung2. No producer or B is duplicated.
+
+Conclusion: the resource option and completed-stage reuse pass their focused
+host and actual KVM checks. The existing module and existing test item are
+extended; no parallel runner or new test case is added. Deciding raw outputs
+and compiled controls remain retained; completed TEST scratch is cleaned.
