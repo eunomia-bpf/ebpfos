@@ -19,7 +19,7 @@
     "export_memory_mib": 4096,
     "boot_memory_mib": 2048,
     "source_lowering": "fresh; no --reemit-codegen or archived --resume-extracted",
-    "status": "preparation resumed externally; Source0 reused; complete corrected A/B pending",
+    "status": "Fresh Source0, complete preparation and binding IDs complete; pool binding active; full matched KVM export and paired A/B pending",
     "provider_derivation": "current shared census derives all providers from this fresh cohort; no inherited archived provider map",
     "owner_receipt": "results/rung3-filesystems/verified-drop/rebuild/owner-after-oom-20261104T0819.json",
     "lost_baseline": "results/rung3-filesystems/verified-drop/rebuild/lost-baseline.csv",
@@ -39,7 +39,10 @@
       "bpf_backend_unchanged": true,
       "scope": "Rebuild existing shared packaging tool for already-published census source-object option; original accepted image/object/export artifacts unchanged"
     },
-    "source_completion": "results/rung3-filesystems/verified-drop/rebuild/compile-03-filesystems/0-status.json"
+    "source_completion": "results/rung3-filesystems/verified-drop/rebuild/compile-03-filesystems/0-status.json",
+    "preparation_completion": "results/rung3-filesystems/verified-drop/rebuild/compile-03-filesystems/1-status.json",
+    "binding_ids_completion": "results/rung3-filesystems/verified-drop/rebuild/compile-03-filesystems/2-status.json",
+    "consumed_payload_retirement": "results/rung2-storage-retirement-20261104/retirement.json"
   },
   "MEASURE_numbers_edited": false,
   "kernel_btf_fix": "f71bc1cf9",
@@ -154,41 +157,37 @@
     "available_workspace_bytes": 51641794560
   },
   "latest_continuation": {
-    "raw": "results/rung3-filesystems/verified-drop/rebuild/continuation-20261104T074818Z.json",
+    "raw": "results/rung3-filesystems/verified-drop/rebuild/post-retirement-watch-20261104T181942Z.json",
     "controller_pid": 9108,
     "source_status": "complete: returncode0; 14673.569983s",
     "infrastructure_interruption": "results/rung3-filesystems/verified-drop/rebuild/infrastructure-interruption-20261104T081328Z.json",
-    "status": "preparation resumed externally; Source0 reused; complete corrected A/B pending",
+    "status": "Preparation and IDs complete; same controller advances to pool binding; no new full KVM A/B",
     "resumed_blocking_receipt": "results/rung3-filesystems/verified-drop/rebuild/coordinator-pause-watch-20261104T124432Z.json",
     "resumed_blocking_seconds": 1800.0102448863909,
-    "preparation_pid": 9533,
+    "preparation_pid": null,
     "last_observation": {
-      "utc": "2026-11-04T13:14:32.838656+00:00",
-      "states": {
-        "9108": "S (sleeping)",
-        "9118": "S (sleeping)",
-        "9533": "S (sleeping)",
-        "317422": "exited",
-        "317451": "exited",
-        "317456": "exited",
-        "317471": "exited"
-      },
+      "utc": "2026-11-04T18:51:44.074402+00:00",
+      "processes": "9108 Ss\n   9118 S\n1089186 Sl",
       "receipts": {
-        "compile-03-filesystems/0-status.json": {
+        "1": {
           "returncode": 0,
-          "seconds": 14673.56998331938
+          "seconds": 37702.76270070579
+        },
+        "2": {
+          "returncode": 0,
+          "seconds": 0.06934108026325703
         }
       },
-      "available_gib": 24,
-      "disk_free": 35971145728,
+      "available_gib": 16,
+      "disk_free": 56930013184,
       "manifest": false,
-      "image": false,
-      "IMAGE_manifest": false,
-      "IMAGE_image": false
+      "image": false
     },
     "coordinator_pause": "results/rung3-filesystems/verified-drop/rebuild/coordinator-pause-20261104T1110.json",
     "external_resumption": "results/rung3-filesystems/verified-drop/rebuild/external-resumption-20261104T1247.json",
-    "first_observed_resumed_utc": "2026-11-04T12:47:58.666751+00:00"
+    "first_observed_resumed_utc": "2026-11-04T12:47:58.666751+00:00",
+    "completed_preparation_pid": 9533,
+    "binding_pid": 1089186
   },
   "latest_source_emission_retirement": {
     "utc": "2026-11-04T09:04:30.998271+00:00",
