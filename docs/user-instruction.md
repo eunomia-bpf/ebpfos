@@ -1479,3 +1479,7 @@ Recorded 2026-11-04. Top-level `verifier/` created with this rule; AGENTS.md and
 > 目录和文件结构也需要整理
 
 Recorded 2026-11-04. Temporary lane LAYOUT started on the operator's word.
+
+> 有没有用 python 或者别的写一堆乱七八糟的 test 或者工具脚本? 这些也要整理, 去
+
+Recorded 2026-11-04. Temporary lanes LAYOUT and SCRIPTS started on the operator's word.
