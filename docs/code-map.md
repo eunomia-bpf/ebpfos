@@ -42,6 +42,7 @@ than a second source of module ownership.
 | Run native/AOT workload comparisons | [tools/eval/whole_image/image_workloads.py](../tools/eval/whole_image/image_workloads.py) |
 | Run the declared measurement pipeline | [tools/eval/measure.py](../tools/eval/measure.py) |
 | Transport guest inputs and collect KVM output | [tools/kvm_guest/__init__.py](../tools/kvm_guest/__init__.py) |
+| Run the finite readonly-import qualification | [experiments/aot/liveaot/current-rungs/qualify_readonly.py](../experiments/aot/liveaot/current-rungs/qualify_readonly.py) |
 
 Standalone verifier work is indexed by [verifier/README.md](../verifier/README.md). The source-module rows below describe the files present under `tools/` and `runtime/`.
 
