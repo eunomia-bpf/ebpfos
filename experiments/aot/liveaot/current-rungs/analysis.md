@@ -727,3 +727,93 @@ The kernel code is committed locally, but two GitHub pushes returned server
 `Internal Server Error` on 2026-11-04 at 09:59:22/09:59:59 UTC. The remote
 branch still names `1891ea03e9496adcbdf9d227d85d8cb2728ef8a9`; the parent
 gitlink remains there until the kernel commit has been pushed successfully.
+
+
+## Retained memory by phase and compact runtime objects
+
+The operator held complete transactions and guests above 8 GB until the current
+rung 3 and rung 4 both have terminal A receipts in the existing function ledger,
+or the coordinator confirms a second machine. This investigation starts from
+the three interrupted complete Native2/AOT5 attempts; it launches no fourth full
+transaction. The source observations and their classification are retained in
+`results/live-scope/current-rungs/retained-memory-summary.json`.
+
+| Phase / observation | QEMU RSS, KiB | Meaning |
+|---|---:|---|
+| Buffered: retained early observation, exact phase untagged | 5,458,924 | One sample; elapsed 4:54, no UTC stamp |
+| Buffered: node OOM kill instant | 11,042,584 | Anonymous plus file RSS at termination, not a peak |
+| Direct: retained input-read observations | 3,628,576 | Sample maximum at 04:40; ten retained RSS samples |
+| Direct: node OOM kill instant | 4,088,840 | Anonymous plus file RSS at termination, not a peak |
+| Shared file RAM: input-read growth | 4,722,748 | Sample maximum in this observed phase |
+| Shared file RAM: post-input-read / loading | 4,883,968 | Sample maximum at 07:01: 26,560 anonymous and 4,857,408 file |
+| Publication and restoration, all three attempts | unknown | No transaction completion receipt or phase memory peak |
+
+True QEMU RSS peaks are unknown for all three attempts: neither a terminal
+VmHWM nor per-command rusage survived. The kill instants and samples give lower
+bounds only; a configured 16 GiB guest is not a QEMU RSS upper bound. The shared
+run has an approximately 26-minute largest sampling gap and an unsampled final
+eight minutes. Host page-cache and cgroup-byte peaks were not measured. Its last
+8,827,944,960-byte RAM backing and 5,196,242,944-byte input archive are allocated
+disk bytes, already included in the 14,040,858,624-byte lane total; they cannot
+be added to RSS or counted again. The separate successful all-input preparation
+reports a 1,319,016 KiB command peak in its existing
+`native2-corrected-all-input-pack` receipt. These are different scopes.
+
+The full prepared payload contains 4,936,687,563 bytes of compressed objects.
+Staging retains those compressed files while kernel programs and BTF accumulate.
+The existing loader already closes each libbpf object and releases its userspace
+ELF data before loading the next, so retaining another userspace object was not
+the remaining generic fix. Deleting persistent loader inputs would also change
+the existing reusable-image contract. Instead, the existing packed-object
+preparer now uses LLVM objcopy to remove DWARF from each runtime copy before
+compression. Original compiler objects, Native DWARF, Source IR and external
+source-copy metadata remain unchanged. Code/data, BTF, BTF.ext, symbols,
+relocations and stack records remain available to the actual loader.
+
+Thirty-two objects evenly spaced over the existing complete plan supplied this
+transport-size diagnostic, without choosing compiler successes or extrapolating
+a whole-cohort saving. Their original ELF total was 22,027,064 bytes. At the
+existing gzip level 1 their packed total was 6,575,174 bytes; after stripping it
+was 402,460 bytes from 1,899,568 ELF bytes. Every ordered allocated/BTF/stack
+record and its link-order target survived, including repeated section names.
+The original sample's gzip level 9 saved only about 10 percent while taking
+14.184 seconds versus 1.079 seconds for level 1, so compression tuning was not
+used as the repair. Raw measurements are `gzip-memory/default9.json` and
+`gzip-memory/strip-debug.json` under the same results directory.
+
+The existing host Source/census item passes in 39.461789 seconds and preserves
+its source-copy ledger through packed preparation. Its command-tree maximum
+RSS was 810,732 KiB. The existing three finite Native49 transaction controls
+then pass in 26.885505 seconds with 2 GiB guests: successful publication and
+restore, failed workload and restore, and a rejected publication with original
+behavior retained. The controls also exercise completed-cache reuse, a truncated
+packed file and migration of an old unstripped packed cache. The command-tree
+maximum RSS was 123,408 KiB, not a measured full-image phase peak. Raw commands,
+statuses and actual guest outputs are `gzip-memory/qualification/native49-modern`
+and the preceding `qualification/focused/host-*` files.
+
+The earlier finite failures remain recorded. An initial assertion collapsed
+multiple `.stack_sizes` sections by name; the corrected check preserves their
+order and associated sections. AOT5 successfully loaded the fixture and ran its
+native probe but exposed only vmlinux BTF, so module-source lookup returned
+ENOENT before any program load, for both packed and ordinary objects. A separate
+old root loader did not support packed ELF or the current receipt fields. The
+passing control uses the observed Native49 image/module pair and the modern
+loader, rather than weakening either check. No kernel configuration was changed.
+
+This removes avoidable runtime-payload bytes generically for packed objects; it
+does not measure a reduced complete-transaction peak or add an M4 C-definition
+count. Existing prepared bundles are unchanged until genuinely prepared again,
+which still requires their original compiler input. The complete-image hold
+remains in force.
+
+With the shared PVC at 97 percent and only 14,629,392,384 bytes free, LIVE paused
+only its own Native9 Source controller and extractor to prioritize rung 3/4.
+Both are now stopped, all in-flight compiler children finished, and the original
+supervisor, checkpoint/cache and inputs remain. The later 09:47 observation has
+10,841,309,184 bytes free; Source is still incomplete, not a successful stage.
+The actual identities and pause observations are `gzip-memory/source-resource-hold.json`.
+No foreign process was signalled and no automatic scratch loss is credited as
+cleanup. Cumulative explicit retirement remains 85,997,686,784 allocated PVC
+bytes and 11,378,544,640 allocated node bytes; the supposed additional old load-IR
+candidate was already retired, so its fresh contribution is zero.

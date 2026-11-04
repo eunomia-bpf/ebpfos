@@ -8,6 +8,7 @@ import subprocess
 import pytest
 
 from runtime.link.image import prepare
+from tools.aot.elf import ELF
 from runtime.link.pipeline import emit
 from tools.kvm_guest import guest
 
@@ -46,7 +47,21 @@ char LICENSE[] __attribute__((section("license"))) = "GPL";
     prepare(entries, bundle, pack_objects=outcome != 'failed-publication')
     if outcome != 'failed-publication':
         packed = bundle/'object-0.o.gz'
-        assert gzip.decompress(packed.read_bytes()) == obj.read_bytes()
+        original = obj.read_bytes()
+        packed_bytes = gzip.decompress(packed.read_bytes())
+        source_elf, runtime_elf = ELF(original, machine=247), ELF(packed_bytes, machine=247)
+        assert any(section.name.startswith('.debug') for section in source_elf.sections)
+        assert not any(section.name.startswith(('.debug', '.rel.debug', '.rela.debug'))
+                       for section in runtime_elf.sections)
+        retained = []
+        for elf in (source_elf, runtime_elf):
+            retained.append([(section.name, section.data, section.header[5],
+                              elf.sections[section.header[6]].name if section.header[2] & 128 else None)
+                             for section in elf.sections if section.header[1] not in (4, 9) and
+                             (section.header[2] & 2 or section.name in ('.BTF', '.BTF.ext', '.stack_sizes'))])
+        assert retained[0] == retained[1]
+        assert len(packed_bytes) < len(original)
+        assert obj.read_bytes() == original
         if outcome == 'success':
             previous = packed.stat().st_mtime_ns
             prepare(entries, bundle, pack_objects=True)
@@ -54,7 +69,10 @@ char LICENSE[] __attribute__((section("license"))) = "GPL";
             with packed.open('r+b') as stream:
                 stream.truncate(packed.stat().st_size//2)
             prepare(entries, bundle, pack_objects=True)
-            assert gzip.decompress(packed.read_bytes()) == obj.read_bytes()
+            assert gzip.decompress(packed.read_bytes()) == packed_bytes
+            packed.write_bytes(gzip.compress(original, compresslevel=1, mtime=0))
+            prepare(entries, bundle, pack_objects=True)
+            assert gzip.decompress(packed.read_bytes()) == packed_bytes
     if outcome == 'failed-publication':
         # Programs still reach the verifier/JIT. The ordinary kernel entry
         # transaction then diagnoses this actual incompatible target ABI.
@@ -82,6 +100,7 @@ char LICENSE[] __attribute__((section("license"))) = "GPL";
         workload += '; exit 7'
     launch = '''set -e
 /bin/busybox insmod /fixture.ko
+/bin/busybox ls /sys/kernel/btf > /output/source-btf-names.txt
 /bin/busybox cat /proc/entry_link_probe > /output/native.txt
 set +e
 '''

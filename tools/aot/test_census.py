@@ -148,7 +148,7 @@ def test_current_source_results_feed_the_existing_aot_packager(tmp_path):
     assert copy['source_copy']['observed'] and copy['source_copy']['candidate_only']
     assert copy['source_copy_coverage']['required']==[]
     assert 'missing_baseline_optimization_inputs' in copy['source_copy_coverage']['gaps']
-    prepare_image(entries,output/'copy-plan',component_catalog=catalog)
+    prepare_image(entries,output/'copy-plan',component_catalog=catalog,pack_objects=True)
     serialized=json.loads((output/'copy-plan/functions.tsv').read_text().strip().split('\t')[-1])
     assert serialized['source_copy_coverage']==copy['source_copy_coverage']
     # A physical reservation cannot override the producer's private role.

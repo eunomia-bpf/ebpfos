@@ -781,3 +781,5 @@ actual upstream JIT/export KVM pass afterward. Superseded object links were
 retired while preserving IR, frozen tools, images and raw results. The
 [native-binding PoC](../../experiments/aot/a3d/rung1/native-asm-bindings/analysis.md)
 records the same-inode control and the retirement receipt.
+
+The [runtime-pack correction](../../experiments/aot/liveaot/current-rungs/analysis.md#retained-memory-by-phase-and-compact-runtime-objects) removes DWARF only from the final packed runtime copy with LLVM objcopy; original compiler/Native/source-copy evidence remains retained. Test the actual loader and cache migration, and compare repeated ELF sections with their link-order targets rather than collapsing them by name. Sampled RSS, kill-instant RSS, configured guest RAM and allocated backing-file bytes are different quantities; missing full-run peaks stay unknown.
