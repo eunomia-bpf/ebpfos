@@ -506,3 +506,5 @@ kernel/ebpfos/function_entry_plt.h,plt_generate,"if (check_mul_overflow(count, 1
 kernel/ebpfos/function_lifetime.h,ebpfos_code_quiescent,"if (!IS_ENABLED(CONFIG_HAVE_RELIABLE_STACKTRACE) ||
      !IS_ENABLED(CONFIG_TASKS_RCU))",4bcde2f7a8a47f9f3db1d7479d86943c73edb9af
 kernel/ebpfos/function_lifetime.h,ebpfos_code_stopped,if (!IS_ENABLED(CONFIG_HAVE_RELIABLE_STACKTRACE)),4bcde2f7a8a47f9f3db1d7479d86943c73edb9af
+kernel/ebpfos/invalid_opcode.c,ud2_proof,if (!insns || !ud2_valid(payload)),cbf9c4ab6ec34a7b48a6fbe8e99894ff1fab1d52
+kernel/ebpfos/invalid_opcode.c,ud2_emit,if (!offset || (emit && !image) || !ud2_valid(payload)),cbf9c4ab6ec34a7b48a6fbe8e99894ff1fab1d52
