@@ -1,0 +1,143 @@
+{
+  "run_id": "20261104-kops-rep",
+  "source_snapshot": {
+    "main": "ca6eeffe2902ae76464738d92b102e18cda36229",
+    "kernel": "97d8c2151ef7407231e11df88e3fb2f3a234fde4"
+  },
+  "kernel_initial_build": {
+    "returncode": 0,
+    "seconds": 753.8854941716418,
+    "max_child_rss_kib": 3681164,
+    "source": {
+      "main": "ca6eeffe2902ae76464738d92b102e18cda36229",
+      "kernel": "97d8c2151ef7407231e11df88e3fb2f3a234fde4"
+    }
+  },
+  "diagnostic_kernel_build": {
+    "returncode": 0,
+    "seconds": 332.0833816314116,
+    "max_child_rss_kib": 3678236,
+    "source": {
+      "main": "ca6eeffe2902ae76464738d92b102e18cda36229",
+      "kernel": "97d8c2151ef7407231e11df88e3fb2f3a234fde4"
+    }
+  },
+  "host": {
+    "returncode": 0
+  },
+  "qualification": {
+    "returncode": 0
+  },
+  "families": {
+    "rep-words": {
+      "paired_cases": 1024,
+      "differences": 0,
+      "family": "rep-words",
+      "comparison": "paired output values",
+      "inline_call_alternatives": false,
+      "late_memory": false,
+      "following_alignment": false,
+      "atomic_witness": false,
+      "plain_offsets": false,
+      "instructions": [
+        "MOVSQ",
+        "SHR64ri",
+        "CMP64rr",
+        "STC"
+      ],
+      "canonical_stock_load": false,
+      "stock_load": true,
+      "admission_btf": "/workspaces/kops-inputs/rep-20261104/family-kernel-view/vmlinux",
+      "admission_image": "/workspaces/kops-inputs/rep-20261104/family-kernel-view/arch/x86/boot/bzImage",
+      "execution_image": "/workspaces/kops-inputs/rep-20261104/kernel/bzImage",
+      "bounds_rejections": [
+        "null destination",
+        "eight-byte destination beyond a 64-byte map",
+        "eight-byte source beyond a 64-byte map"
+      ],
+      "observables": "REP MOVSQ, exception types 3/14, zero through three words, unaligned and overlapping buffers, full buffer guards, RCX element progress, RSI/RDI byte advancement and preserved CF/ZF/SF/OF/PF; actual faults and MCE untested"
+    },
+    "rep-bytes": {
+      "paired_cases": 1024,
+      "differences": 0,
+      "family": "rep-bytes",
+      "comparison": "paired output values",
+      "inline_call_alternatives": false,
+      "late_memory": false,
+      "following_alignment": false,
+      "atomic_witness": false,
+      "plain_offsets": false,
+      "instructions": [
+        "MOVSB",
+        "CMP64rr",
+        "STC"
+      ],
+      "canonical_stock_load": false,
+      "stock_load": true,
+      "admission_btf": "/workspaces/kops-inputs/rep-20261104/family-kernel-view/vmlinux",
+      "admission_image": "/workspaces/kops-inputs/rep-20261104/family-kernel-view/arch/x86/boot/bzImage",
+      "execution_image": "/workspaces/kops-inputs/rep-20261104/kernel/bzImage"
+    },
+    "protected-calls": {
+      "paired_cases": 1024,
+      "differences": 0,
+      "family": "protected-calls",
+      "comparison": "paired output values",
+      "inline_call_alternatives": false,
+      "late_memory": false,
+      "following_alignment": false,
+      "atomic_witness": false,
+      "plain_offsets": false,
+      "instructions": [
+        "CALL64pcrel32",
+        "LEA64r",
+        "ADD64ri8",
+        "XOR64ri32",
+        "RET64"
+      ],
+      "canonical_stock_load": false,
+      "stock_load": true,
+      "admission_btf": "/workspaces/kops-inputs/rep-20261104/family-kernel-view/vmlinux",
+      "admission_image": "/workspaces/kops-inputs/rep-20261104/family-kernel-view/arch/x86/boot/bzImage",
+      "execution_image": "/workspaces/kops-inputs/rep-20261104/kernel/bzImage"
+    }
+  },
+  "controls": {
+    "cases": 112,
+    "accepted": 61,
+    "rejected": 51,
+    "executed": 0,
+    "rep_jit_length_pairs": 8,
+    "store_regression_pairs": 16
+  },
+  "fault_diagnostic": {
+    "returncode": 0,
+    "lines": [
+      "REP_FAULT_DONE cases=1620 faults=1080 errors=0 verifier_bypassed=1"
+    ]
+  },
+  "fault_diagnostic_recipe": {
+    "source": "experiments/p-inline-asm/rep_word_encoding_control.c under __KERNEL__",
+    "include": "append include of fixture to fault_rep.c in disposable source only; late_initcall_sync follows registration",
+    "jit": "lib/test_bpf.c INTERNAL construction; actual rep_kop/repq_kop and extable writer; no verifier",
+    "input": "one-page vmalloc buffers with vmalloc_to_page-checked kernel-range guards; source/destination faults; widths1/8; types3/14; count0..8; complete-prefix0..4; each intra-element alignment",
+    "comparison": "RCX/RDI/RSI, continuation, complete destination pages",
+    "expected": "1620 cases,1080 page faults,zero differences"
+  },
+  "raw": "/workspaces/repository/results/kops-rep-20261104",
+  "limitations": [
+    "Injected page faults qualify instruction/fixup behavior only; invalid addresses bypass verification.",
+    "No machine-check event, user-range SMAP fault, interrupt contention or termination proof.",
+    "Normal family summary fault limitation applies to that run; separate diagnostic supplies induced-page-fault evidence.",
+    "Full-image historical native_sequence=4956 is not replayed by focused qualification."
+  ],
+  "kernel_final_build": {
+    "returncode": 0,
+    "seconds": 330.417867815122,
+    "max_child_rss_kib": 3686496,
+    "source": {
+      "main": "ca6eeffe2902ae76464738d92b102e18cda36229",
+      "kernel": "97d8c2151ef7407231e11df88e3fb2f3a234fde4"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+check,cases,accepted,rejected,differences,scope,raw
+rep-words,1024,,,0,normal-memory native/BPF execution,/workspaces/repository/results/kops-rep-20261104/rep-words/summary.json
+rep-bytes,1024,,,0,normal-memory native/BPF execution,/workspaces/repository/results/kops-rep-20261104/rep-bytes/summary.json
+protected-calls,1024,,,0,normal-memory native/BPF execution,/workspaces/repository/results/kops-rep-20261104/protected-calls/summary.json
+partial-fault-native-jit,1620,,,0,1080 real kernel-range page faults; verifier bypassed; no admission credit,/workspaces/repository/results/kops-rep-20261104/fault-kvm.log
+verifier-load-controls,112,61,51,0,SYS_BPF and component loader; load only,/workspaces/repository/results/kops-rep-20261104/controls/bpf-execution.log
+rep-jit-length-parity,8,8,0,0,post-effect annotation versus plain REP; identical JIT length,/workspaces/repository/results/kops-rep-20261104/controls/bpf-execution.log
+store-jit-regression,16,16,0,0,ordinary MOV exception metadata regression,/workspaces/repository/results/kops-rep-20261104/controls/bpf-execution.log
+physical-word-encoding,1024,,,0,native guest flags/data/progress; old SHR negative control has 1024 flag differences,/workspaces/repository/results/kops-rep-20261104/rep-words/native-execution.log
+host-write-footprint,15,15,0,0,host object-write analysis,/workspaces/repository/results/kops-rep-20261104/host.log
+host-extraction,10,10,0,0,host DF and protected CALL/store/REP extraction,/workspaces/repository/results/kops-rep-20261104/host-final.log
+full-frontend,1,1,0,0,real modified BPF frontend; current producer,/workspaces/repository/results/kops-rep-20261104/frontend-control-final.log

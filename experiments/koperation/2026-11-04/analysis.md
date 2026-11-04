@@ -988,3 +988,68 @@ Each paper target follows. The CSV preserves complete details, both observed tie
 See `e9-fault-store-results.csv`, `e9-fault-store-targets.csv` and `e9-fault-store-config.json`. Raw logs are under `results/kops-fault-store-20261104/e9/`. These loads establish admission or its next barrier, not execution of original functions or actual page-fault delivery.
 
 The 271 offered `program.o`/`load.bc` pairs are retained at `/workspaces/kops-inputs/fault-store-20261104/e9/loaded-inputs` (240,884,080 bytes). All owned `/var/tmp` scratch, extracted units, assembly intermediate and temporary export packages were removed after workers ended. Total `/workspaces/kops-inputs` is 11,280,853,383 bytes, below 15 GB.
+
+
+### Single-instruction faulting REP MOVS (2026-11-04)
+
+The existing MOVSB/MOVSQ descriptors emitted four/seven-instruction ABI
+wrappers. They are repaired in place. MOVSB now emits only `f3 a4`; MOVSQ
+only `f3 48 a5`. Native RDI/RSI/RCX are BPF r1/r2/r4; the remaining element
+count returns in r4. The compiler declares r0/r1/r2/r3/r5 clobbered and retains
+the source DF=0 obligation. Recompile and rebind for this descriptor ABI;
+existing semantic identities are updated. Trusted lowering keeps native bytes.
+
+Per-operation soundness records:
+
+| Operation | Proof/instruction correspondence |
+| --- | --- |
+| REP MOVSB | Move source r2 to proof-service r3 and count r4 to both byte extents. The existing typed copy effect checks complete destination and readonly source ranges; its unknown remaining-byte result becomes r4. Each repetition copies one byte, advances RDI/RSI and decrements RCX. Faults retain architectural partial progress. |
+| REP MOVSQ | The same proof uses count*8 for both extents. Overflow saturates into an invalid huge footprint instead of wrapping into a small object. For admitted extents, the existing qword effect returns remaining elements in r4. Each completed repetition copies eight bytes and advances pointers by eight; RCX remains an element count. |
+
+Both services check read/write ranges on the destination, so the proof does
+not assume complete initialization of an uninitialized buffer after a fault.
+Call effects forget scratch/pointer registers. The compiler reconstructs
+logical pointer progress from original minus actual remaining count on both
+continuations; it does not assume zero on the normal edge. REP preserves
+flags. No count conversion, PUSHFQ/POPFQ, MOV wrapper or remaining-count test
+runs at the boundary. Only the proof uses the C service ABI; it never runs.
+
+Generic post-effect exception metadata exposes both paths after the proof.
+It emits no bytes and redirects the operation's existing single exception
+entry to the original same-function recovery block. It requires matching
+handler data, a fault opcode at offset zero and ordinary fixup at opcode end.
+Bypassing the bundle rejects. Ordinary CALL/store pre-effect metadata remains
+unchanged, and stock loop analysis rejects unbounded recovery cycles.
+Registration extends the existing non-sleepable component context with the
+same descriptors/services as SYS_BPF. No function name selects behavior.
+
+KVM normal execution matches 1,024 MOVSB, 1,024 MOVSQ and 1,024 protected-CALL
+regression cases, covering handlers 3/14, zero counts, unaligned/overlapping
+buffers, full buffer contents, pointer/count progress and source flags.
+The native-guest physical MOVSQ encoding control has zero candidate differences;
+the old SHR wrapper negative control has 1,024 flag differences.
+
+A separate disposable kernel compares native REP with the real KOp JIT emitter
+and exception writer: **1,620 cases, 1,080 actual page faults, zero differences**.
+Checked vmalloc guards are in kernel address space. Source and destination
+faults cover both opcodes/handler types, all intra-element offsets, zero
+through eight elements and zero through four complete elements before a guard.
+Actual RCX, RDI/RSI advancement, continuation and complete destination pages
+match. Deliberately invalid addresses bypass verification, following the
+existing INTERNAL JIT test construction; this is instruction/fixup evidence,
+not verified admission. No fixture hook remains in the production kernel.
+Machine checks and user-range SMAP faults are not injected.
+
+All **112 load-only controls** match (61 accepted, 51 rejected), through
+SYS_BPF and the component loader. Null/nonzero counts, either short extent,
+overflowing MOVSQ count, wrong handler, bundle bypass, unknown post-count
+access and unbounded loops reject; null/zero and bounded loops accept.
+All eight plain/post-annotation REP JIT-length pairs are equal; sixteen
+ordinary-store regression pairs stay equal. Fifteen host writer controls,
+ten source extraction controls and the real modified BPF frontend smoke pass.
+
+The first family script expected an obsolete NULL-error phrase; the correct
+program already rejected. Its assertion now matches the typed nonzero-size
+obligation. The diagnostic build's missing extable declaration was corrected
+before execution. See `rep-checks.csv`, `rep-config.json` and raw
+`results/kops-rep-20261104/`. E9 follows after publication.

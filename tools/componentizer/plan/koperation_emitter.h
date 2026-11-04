@@ -7,7 +7,8 @@
 
 namespace koperation_data {
 using namespace llvm;
-inline std::string koperationAssembly(unsigned btfId, uint64_t payload, unsigned argumentCount) {
+inline std::string koperationAssembly(unsigned btfId, uint64_t payload, unsigned argumentCount,
+                                       bool exceptionContinuation=false) {
   unsigned char bytes[] = {
       0xb7, static_cast<unsigned char>(0x30 | (payload & 15)),
       static_cast<unsigned char>((payload >> 4) & 255),
@@ -33,6 +34,13 @@ inline std::string koperationAssembly(unsigned btfId, uint64_t payload, unsigned
     body += "\n# $1";
     if (argumentCount >= 2) body += " $2";
     if (argumentCount == 3) body += " $3";
+  }
+  if (exceptionContinuation) {
+    // The branch describes post-operation state and emits no native bytes.
+    unsigned label=argumentCount+1;
+    body+="\n.8byte 485 | (((("+std::string("$")+"{"+std::to_string(label)+
+        ":l} - . - 8) / 8) & 65535) << 16) | ("+
+        std::to_string(payload&255)+" << 32)";
   }
   return body;
 }
@@ -83,6 +91,27 @@ inline Value *emitKoperation(IRBuilder<> &builder, unsigned btfId, uint64_t payl
   if (preservesSourceDirection)
     call->setMetadata("ebpfos.asm.preserves-df", MDNode::get(builder.getContext(), {}));
   return arguments.empty() || preservesArguments ? call : builder.CreateExtractValue(call, 0);
+}
+
+// REP's architectural RCX is BPF r4. One assembly body retains the
+// operation and its post-effect exception edge through register allocation.
+inline CallBrInst *emitFaultRep(IRBuilder<> &builder, unsigned btfId,
+    uint64_t payload, Value *destination, Value *source, Value *count,
+    BasicBlock *normal, BasicBlock *fault) {
+  auto *type=FunctionType::get(builder.getInt64Ty(),
+      {destination->getType(),source->getType(),count->getType()},false);
+  auto *assembly=InlineAsm::get(type,koperationAssembly(btfId,payload,3,true),
+      "={r4},{r1},{r2},0,!i,~{r0},~{r1},~{r2},~{r3},~{r5},~{memory}",true);
+  auto *call=builder.CreateCallBr(type,assembly,normal,{fault},
+      {destination,source,count});
+  ebpfos::describeKoperation(*call,btfId);
+  call->setMetadata("ebpfos.koperation.payload",MDNode::get(builder.getContext(),
+      ConstantAsMetadata::get(builder.getInt64(payload))));
+  call->addFnAttr(Attribute::get(builder.getContext(),"ebpfos.koperation.payload",
+      std::to_string(payload)));
+  call->addFnAttr(Attribute::get(builder.getContext(),"bpf.asm"));
+  call->setMetadata("ebpfos.asm.preserves-df",MDNode::get(builder.getContext(),{}));
+  return call;
 }
 
 // Used only after the source instruction's complete memory footprint is

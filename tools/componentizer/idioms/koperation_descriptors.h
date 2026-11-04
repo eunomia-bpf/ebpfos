@@ -103,8 +103,8 @@ inline unsigned bindDescriptors(Module &module,const ebpfos::BTF &image,
     if (source<destination)
       abis.emplace("fault_movzx"+std::to_string(destination)+"rm"+std::to_string(source),
           "u64(u64,void*,u32*)");
-  abis.emplace("fault_rep_movsb","u64(void*,u64,void*)");
-  abis.emplace("fault_rep_movsq","u64(void*,u64,void*)");
+  abis.emplace("fault_rep_movsb","u64(void*,void*,u64)");
+  abis.emplace("fault_rep_movsq","u64(void*,void*,u64)");
   abis.emplace("buffer_stosb","u64(void*,u64,u64,u64,u64)");
   for (unsigned bits:{8,16,32,64}) {
     abis.emplace("buffer_fault_load"+std::to_string(bits),"u64(void*,u64,u64,u32*)");

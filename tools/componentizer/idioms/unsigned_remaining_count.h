@@ -192,16 +192,14 @@ class UnsignedRemainingCountProof {
         return op->getOperand(0);
     return nullptr;
   }
-  llvm::CallInst *repCall(llvm::Value *value, unsigned width) {
+  llvm::CallBase *repCall(llvm::Value *value, unsigned width) {
     using namespace llvm;
-    auto *extract=dyn_cast<ExtractValueInst>(value);
-    if (!extract || extract->getNumIndices()!=1 || *extract->idx_begin()!=0 || bits(value)!=64)
-      return nullptr;
-    auto *call=dyn_cast<CallInst>(extract->getAggregateOperand());
-    if (!call || call->arg_size()!=3 || call->hasOperandBundles() ||
+    auto *call=dyn_cast<CallBrInst>(value);
+    if (!call || bits(value)!=64 || call->arg_size()!=3 ||
+        call->hasOperandBundles() || call->getNumIndirectDests()!=1 ||
         !call->getArgOperand(0)->getType()->isPointerTy() ||
-        !call->getArgOperand(2)->getType()->isPointerTy() ||
-        bits(call->getArgOperand(1))!=64) return nullptr;
+        !call->getArgOperand(1)->getType()->isPointerTy() ||
+        bits(call->getArgOperand(2))!=64) return nullptr;
     auto found=repWidths.find(koperationFunction(*call));
     return found!=repWidths.end() && found->second==width ? call : nullptr;
   }
@@ -215,7 +213,7 @@ class UnsignedRemainingCountProof {
       Value *remaining=scaled(add->getOperand(i),width);
       Value *base=lowRemainder(add->getOperand(1-i),width);
       auto *call=remaining ? repCall(remaining,width) : nullptr;
-      Value *quotient=call ? scaled(call->getArgOperand(1),width) : nullptr;
+      Value *quotient=call ? call->getArgOperand(2) : nullptr;
       auto *shift=dyn_cast_or_null<BinaryOperator>(quotient);
       auto *amount=shift ? constant(shift->getOperand(1)) : nullptr;
       if (base && shift && shift->getOpcode()==Instruction::LShr && amount &&
@@ -254,7 +252,7 @@ class UnsignedRemainingCountProof {
     if (auto *select=dyn_cast<SelectInst>(value))
       return bounded(select->getTrueValue(),context) && bounded(select->getFalseValue(),context);
     if (auto *base=reconstructedBase(value)) return bounded(base,context);
-    if (auto *call=repCall(value,1)) return bounded(call->getArgOperand(1),context);
+    if (auto *call=repCall(value,1)) return bounded(call->getArgOperand(2),context);
     uint64_t decrement=0;
     if (auto *source=negativeAdd(value,decrement)) {
       if (!atLeast(source,decrement,context)) return fail("negative add may underflow");

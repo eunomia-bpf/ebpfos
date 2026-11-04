@@ -1236,29 +1236,28 @@ public:
             Value *dest=read(registerNumber("RDI")),*source=read(registerNumber("RSI")),
                 *count=read(registerNumber("RCX"));
             if (!dest || !source || !count) return fail(error);
-            // The descriptor checks bytes but returns the source's element
-            // count. Prove the multiplication after register-state SSA, so
-            // a wrapped footprint can never authorize a larger native copy.
-            Value *footprint=count;
-            if (bytes!=1) {
-              repeatedFootprints.push_back({count,bytes});
-              footprint=builder.CreateMul(count,builder.getInt64(bytes));
-            }
-            Value *remaining=koperation_data::emitKoperation(builder,descriptor,
+            // The proof checks complete byte footprints; RCX remains an
+            // element count at the instruction boundary, with no native glue.
+            auto *normal=BasicBlock::Create(function.getContext(),"rep.normal",&function);
+            auto *fault=BasicBlock::Create(function.getContext(),"rep.fault",&function);
+            auto *remaining=koperation_data::emitFaultRep(builder,descriptor,
                 (uint64_t(descriptor)<<8)|item.exceptionData,
-                {builder.CreateIntToPtr(dest,builder.getPtrTy()),footprint,
-                 builder.CreateIntToPtr(source,builder.getPtrTy())},64,true);
-            Value *copied=builder.CreateSub(count,remaining);
-            if (bytes!=1) copied=builder.CreateMul(copied,builder.getInt64(bytes));
-            auto advance=[&](Value *address) {
-              return builder.CreatePtrToInt(builder.CreateGEP(builder.getInt8Ty(),
-                  builder.CreateIntToPtr(address,builder.getPtrTy()),copied),builder.getInt64Ty());
-            };
-            if (!write(registerNumber("RCX"),remaining) ||
-                !write(registerNumber("RDI"),advance(dest)) ||
-                !write(registerNumber("RSI"),advance(source))) return fail(error);
-            builder.CreateCondBr(builder.CreateICmpNE(remaining,builder.getInt64(0)),
-                blocks[*item.recovery],blocks[instructions[i+1].offset]);
+                builder.CreateIntToPtr(dest,builder.getPtrTy()),
+                builder.CreateIntToPtr(source,builder.getPtrTy()),count,normal,fault);
+            for (bool failed:{false,true}) {
+              builder.SetInsertPoint(failed?fault:normal);
+              Value *left=remaining;
+              Value *copied=builder.CreateSub(count,left);
+              if (bytes!=1) copied=builder.CreateMul(copied,builder.getInt64(bytes));
+              auto advance=[&](Value *address) {
+                return builder.CreatePtrToInt(builder.CreateGEP(builder.getInt8Ty(),
+                    builder.CreateIntToPtr(address,builder.getPtrTy()),copied),builder.getInt64Ty());
+              };
+              if (!write(registerNumber("RCX"),left) ||
+                  !write(registerNumber("RDI"),advance(dest)) ||
+                  !write(registerNumber("RSI"),advance(source))) return fail(error);
+              builder.CreateBr(blocks[failed?*item.recovery:instructions[i+1].offset]);
+            }
             break;
           }
           BasicBlock *loop=nullptr,*next=nullptr;

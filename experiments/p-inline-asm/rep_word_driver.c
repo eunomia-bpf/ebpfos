@@ -4,6 +4,13 @@
 #include <stdio.h>
 #endif
 #define SEC(name) __attribute__((section(name),used))
+#ifdef REP_BYTE_DRIVER
+#define REP_SETUP ""
+#define REP_MOVE "rep movsb"
+#else
+#define REP_SETUP "shrq $3,%%rcx;"
+#define REP_MOVE "rep movsq"
+#endif
 struct request { unsigned function,seed; };
 struct answer { int result; unsigned untouched; unsigned long values[4]; };
 struct answer closure_answer SEC(".bss.answer");
@@ -50,13 +57,18 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
  bytes;
 #endif
 #endif
- asm volatile("shrq $3,%%rcx;1:rep movsq;2:\n" EX(3)
+ asm volatile(REP_SETUP "1:" REP_MOVE ";2:\n" EX(3)
               : "+c"(count),"+D"(dest),"+S"(src) : : "memory","cc");
  return 0;
 }
 #else
 SEC("syscall") int write_closure_driver(const struct request *request) {
- unsigned seed=request->seed&511, n=(seed&3)*8;
+ unsigned seed=request->seed&511, n=
+#ifdef REP_BYTE_DRIVER
+ seed&31;
+#else
+ (seed&3)*8;
+#endif
  unsigned long count=n, a=seed==0?0:seed==1?~0UL:(seed*0x9e3779b97f4a7c15UL),
                b=seed&1?a:a^0x8000000000000000UL;
  unsigned char carry,zero,sign,overflow,parity;
@@ -64,7 +76,7 @@ SEC("syscall") int write_closure_driver(const struct request *request) {
  void *initial_dest=dest;const void *initial_src=src;
  _Pragma("unroll")
  for(unsigned i=0;i<64;i++) bytes[i]=(i*29+seed*17)^0xa5;
-#define COPY(type) asm volatile("shrq $3,%%rcx;cmpq %[b],%[a];stc;1:rep movsq;2:\n" EX(type) \
+#define COPY(type) asm volatile(REP_SETUP "cmpq %[b],%[a];stc;1:" REP_MOVE ";2:\n" EX(type) \
  : "+c"(count),"+D"(dest),"+S"(src),"=@ccc"(carry),"=@ccz"(zero), \
    "=@ccs"(sign),"=@cco"(overflow),"=@ccp"(parity) : [a] "r"(a),[b] "r"(b) : "memory")
  if(request->function) {COPY(14);} else {COPY(3);}
@@ -86,7 +98,9 @@ char closure_license[] SEC("license")="GPL";
 #else
 int rep_word_encoding_check(void);
 int main(void) {
+#ifndef REP_BYTE_DRIVER
  if (rep_word_encoding_check()) return 1;
+#endif
  for(unsigned function=0;function<2;function++)for(unsigned seed=0;seed<512;seed++) {
   struct request request={function,seed};write_closure_driver(&request);
   printf("CASE %u %u %d %u %lu %lu %lu %lu\n",function,seed,closure_answer.result,

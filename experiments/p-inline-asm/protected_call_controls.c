@@ -211,6 +211,45 @@ static unsigned load_control(FILE *logs,const char *name,struct program *p,int e
  if (map_fd>=0) close(map_fd);
  return admitted!=expected || (admitted && (info_error || !info.jited_prog_len));
 }
+static void rep_operation(struct program *p,unsigned id,unsigned data)
+{
+ uint64_t payload=((uint64_t)id<<8)|data;
+ instruction(p,BPF_ALU64|BPF_MOV|BPF_K,payload&15,3,
+             (short)(payload>>4),(uint32_t)(payload>>20));
+ instruction(p,BPF_JMP|BPF_CALL,0,4,0,(int)id);
+}
+static void rep_arguments(struct program *p,unsigned width,int mode)
+{
+ if (mode==3) { immediate(p,1,0);immediate(p,2,0);immediate(p,4,0);return; }
+ instruction(p,BPF_ST|BPF_DW|BPF_MEM,10,0,-8,0);
+ instruction(p,BPF_ST|BPF_DW|BPF_MEM,10,0,-16,42);
+ move(p,1,10);instruction(p,BPF_ALU64|BPF_ADD|BPF_K,1,0,0,mode==1?-7:-8);
+ move(p,2,10);instruction(p,BPF_ALU64|BPF_ADD|BPF_K,2,0,0,mode==2?-7:-16);
+ immediate(p,4,width==8?1:8);
+ if (mode==4) {
+  instruction(p,BPF_LD|BPF_DW|BPF_IMM,4,0,0,0);
+  instruction(p,0,0,0,0,0x20000000); /* count=2^61, not a zero-byte span */
+ }
+}
+static void rep_control(struct program *p,unsigned id,unsigned width,
+                        unsigned data,int mode,int annotation)
+{
+ if (mode==6) { branch(p,BPF_JMP|BPF_JA,BUNDLE_MAY); }
+ rep_arguments(p,width,mode);
+ if (mode==7) {move(p,6,10);instruction(p,BPF_ALU64|BPF_ADD|BPF_K,6,0,0,-16);}
+ rep_operation(p,id,data);
+ if (annotation) {
+  mark(p,BUNDLE_MAY);branch(p,BPF_JMP|BPF_JCOND,MAIN_RECOVERY);
+  p->insns[p->count-1].dst_reg=1;
+  p->insns[p->count-1].imm=mode==5?1:data;
+ }
+ if (mode==7) {
+  result_exit(p);mark(p,MAIN_RECOVERY);
+  instruction(p,BPF_ALU64|BPF_ADD|BPF_X,6,4,0,0);
+  instruction(p,BPF_LDX|BPF_B|BPF_MEM,0,6,0,0);
+ } else {if(annotation)mark(p,MAIN_RECOVERY);move(p,0,4);}
+ instruction(p,BPF_JMP|BPF_EXIT,0,0,0,0);
+}
 int main(void)
 {
  struct btf *btf=btf__parse("/sys/kernel/btf/vmlinux",NULL);
@@ -218,6 +257,8 @@ int main(void)
  if (!btf || error) { fprintf(stderr,"vmlinux BTF unavailable: %ld\n",error); return 2; }
  int save_id=btf__find_by_name_kind(btf,"bpf_local_irq_save",BTF_KIND_FUNC);
  int restore_id=btf__find_by_name_kind(btf,"bpf_local_irq_restore",BTF_KIND_FUNC);
+ int rep_ids[2]={btf__find_by_name_kind(btf,"bpf_ebpfos_kop_fault_rep_movsb",BTF_KIND_FUNC),
+                 btf__find_by_name_kind(btf,"bpf_ebpfos_kop_fault_rep_movsq",BTF_KIND_FUNC)};
  btf__free(btf);
  FILE *logs=fopen("/verifier.log","w"); if (!logs) { perror("/verifier.log"); return 2; }
  int pointer_map_fd=bpf_map_create(BPF_MAP_TYPE_ARRAY,"call_pointer",sizeof(uint32_t),
@@ -322,6 +363,44 @@ int main(void)
   mark(&p,MAIN_RECOVERY);result_exit(&p);
   if (bounded)LOAD("bounded_store_loop",1);else LOAD("unbounded_store_loop",0);
  }
+
+ if (rep_ids[0]>0 && rep_ids[1]>0) {
+  for (unsigned word=0;word<2;word++) {
+   unsigned width=word?8:1;char name[80];
+   p=program();rep_control(&p,rep_ids[word],width,3,0,0);
+   snprintf(name,sizeof(name),"rep_%u_without_annotation",width);LOAD(name,1);
+   uint32_t baseline[2]={last_jited_bytes[0],last_jited_bytes[1]};
+   for (unsigned variant=0;variant<2;variant++) {
+    unsigned data=variant?14:3;
+    p=program();rep_control(&p,rep_ids[word],width,data,0,1);
+    snprintf(name,sizeof(name),"rep_%u_type_%u",width,data);LOAD(name,1);
+    for (unsigned component=0;component<2;component++) {
+     int same=baseline[component]&&baseline[component]==last_jited_bytes[component];
+     failures+=!same;
+     printf("REP_JIT_PARITY,%u,%u,%u,%u,%u,%d\n",width,data,component,
+            baseline[component],last_jited_bytes[component],same);
+    }
+   }
+   const char *modes[]={"","short_destination","short_source","null_zero",
+                       "overflow_count","wrong_handler","bypass_effect","post_count_unknown"};
+   for (int mode=1;mode<=7;mode++) {
+    p=program();rep_control(&p,rep_ids[word],width,3,mode,1);
+    snprintf(name,sizeof(name),"rep_%u_%s",width,modes[mode]);LOAD(name,mode==3);
+   }
+   for (int bounded=0;bounded<2;bounded++) {
+    p=program();immediate(&p,6,3);mark(&p,BACKWARD);
+    rep_arguments(&p,width,0);rep_operation(&p,rep_ids[word],3);
+    branch(&p,BPF_JMP|BPF_JCOND,MAIN_RECOVERY);p.insns[p.count-1].dst_reg=1;
+    p.insns[p.count-1].imm=3;
+    if (bounded) {
+     instruction(&p,BPF_ALU64|BPF_SUB|BPF_K,6,0,0,1);
+     instruction(&p,BPF_JMP|BPF_JNE|BPF_K,6,0,0,0);relocate(&p,BACKWARD,0);
+    } else branch(&p,BPF_JMP|BPF_JA,BACKWARD);
+    mark(&p,MAIN_RECOVERY);result_exit(&p);
+    snprintf(name,sizeof(name),"rep_%u_%s_loop",width,bounded?"bounded":"unbounded");LOAD(name,bounded);
+   }
+  }
+ } else printf("CONTROL_SKIPPED REP descriptors unavailable\n");
 
  if (save_id>0 && restore_id>0) {
   for (int recover=1;recover>=0;recover--) {

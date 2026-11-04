@@ -382,3 +382,18 @@ an existing source fact.
 The October17 RT [shared-mm exact-address experiment](../../experiments/rt-live/shared-mm/conflict-analysis.md) finds the same semantic distinction at a scalar native boundary: a pure, total hint transformation can still change MAP_FIXED_NOREPLACE alignment/collision behavior. The older fixture applied the transformation to its oracle and expected this changed domain. Use the original native argument for exact-address controls and exercise two versions claiming one interval;11 old failed rows become936 passing final KVM observations after preserving both fixed flags. Widening an existing AND mask adds no BPF/JIT instruction;it does not prove general cross-version invariants.
 
 The October29 native MMIO width [repair and KVM controls](../../experiments/p-compiler/c5-word-memory/analysis.md) retain the source alignment of one while preserving a word access as one instruction. Four byte stores are not a device-equivalent replacement for one 32-bit store. Declare the native target's actual unaligned scalar operations legal instead of inventing alignment. The old focused image times out before workloads; the repaired image matches separate native outputs. This is bounded functional evidence, not a proof of every device operation.
+
+
+## Single-opcode REP ABI and post-effect faults, 2026-11-04
+
+The [KOPS REP record](../../experiments/koperation/2026-11-04/analysis.md)
+replaces the earlier count-conversion wrapper with one REP opcode. Preserving
+flags inside a seven-instruction wrapper fixed that symptom but did not meet
+the design. Bind RDI/RSI/RCX directly to BPF r1/r2/r4, move footprint arithmetic
+into the checked proof, and expose actual remaining count on both paths.
+A pre-effect edge loses partial progress; a post-effect edge must describe
+post-proof state and reuse the single exception entry without a runtime test.
+The 1,620-case kernel guard diagnostic includes 1,080 faults with zero
+native/JIT differences. It bypasses verification for invalid operands;
+112 load controls establish the separate admission/refusal evidence.
+Neither test injects machine checks.

@@ -51,7 +51,7 @@ static bool bindKoperations(Module &module, StringRef path) {
   }
  }
  for(Function &function:module)for(Instruction &instruction:instructions(function)) {
-  auto *call=dyn_cast<CallInst>(&instruction);
+  auto *call=dyn_cast<CallBase>(&instruction);
   if(!call)continue;
   unsigned old=ebpfos::koperationFunction(*call);if(!old)continue;
   auto found=bindings.find(old);auto payload=ebpfos::koperationPayload(*call);
@@ -75,7 +75,8 @@ static bool bindKoperations(Module &module, StringRef path) {
   }
   auto *assembly=cast<InlineAsm>(call->getCalledOperand());
   call->setCalledOperand(InlineAsm::get(assembly->getFunctionType(),
-      koperation_data::koperationAssembly(binding.id,*payload,call->arg_size()),
+      koperation_data::koperationAssembly(binding.id,*payload,call->arg_size(),
+          isa<CallBrInst>(call)),
       assembly->getConstraintString(),assembly->hasSideEffects(),
       assembly->isAlignStack(),assembly->getDialect(),assembly->canThrow()));
   ebpfos::describeKoperation(*call,binding.id);

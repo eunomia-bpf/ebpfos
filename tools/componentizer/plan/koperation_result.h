@@ -23,9 +23,9 @@ inline llvm::MDNode *existingKoperationMetadata(const llvm::Instruction &instruc
     if (names[kind] == wanted) return node;
   return nullptr;
 }
-// The native FUNC describes r0. Tied argument outputs in the inline-asm
-// aggregate are register clobbers, not additional native return values.
-inline void describeKoperation(llvm::CallInst &call, unsigned function) {
+// The native FUNC describes the logical result. The producer binds its
+// architectural result register; tied argument outputs are register clobbers.
+inline void describeKoperation(llvm::CallBase &call, unsigned function) {
   call.setMetadata("ebpfos.koperation.func", llvm::MDNode::get(
       call.getContext(), llvm::ConstantAsMetadata::get(llvm::ConstantInt::get(
           llvm::Type::getInt32Ty(call.getContext()), function))));
@@ -35,10 +35,10 @@ inline void describeKoperation(llvm::CallInst &call, unsigned function) {
 }
 
 inline unsigned koperationFunction(llvm::Instruction &value) {
-  auto *call = llvm::dyn_cast<llvm::CallInst>(&value);
+  auto *call = llvm::dyn_cast<llvm::CallBase>(&value);
   if (auto *extract = llvm::dyn_cast<llvm::ExtractValueInst>(&value)) {
     if (extract->getNumIndices() != 1 || *extract->idx_begin() != 0) return 0;
-    call = llvm::dyn_cast<llvm::CallInst>(extract->getAggregateOperand());
+    call = llvm::dyn_cast<llvm::CallBase>(extract->getAggregateOperand());
   }
   auto *assembly = call ? llvm::dyn_cast<llvm::InlineAsm>(call->getCalledOperand()) : nullptr;
   if (!assembly || !assembly->hasSideEffects()) return 0;
@@ -55,7 +55,7 @@ inline unsigned koperationFunction(llvm::Instruction &value) {
   return id ? id->getZExtValue():durable;
 }
 
-inline std::optional<uint64_t> koperationPayload(llvm::CallInst &call) {
+inline std::optional<uint64_t> koperationPayload(llvm::CallBase &call) {
   auto *record=existingKoperationMetadata(call,"ebpfos.koperation.payload");
   auto *value=record && record->getNumOperands()==1?
       llvm::mdconst::dyn_extract<llvm::ConstantInt>(record->getOperand(0)):nullptr;
