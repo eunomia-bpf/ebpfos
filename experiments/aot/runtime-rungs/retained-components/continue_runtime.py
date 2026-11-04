@@ -213,7 +213,7 @@ def full(inputs, raw, scratch):
     compiled = inputs/'full-compiled'
     argv = [sys.executable, '-m', 'tools.componentizer.whole_kernel.compile_source',
         '--compiler', str(compiler), '--native', str(inputs/'native.vmlinux'),
-        '--output', str(compiled), '--cache', str(scratch/'cache'), '--jobs', '2']
+        '--output', str(compiled), '--cache', str(scratch/'cache')]
     for source in sources:
         argv += ['--source', source]
     # Reuse available unit-cache records without growing node scratch.
