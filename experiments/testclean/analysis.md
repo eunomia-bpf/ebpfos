@@ -3751,3 +3751,55 @@ failures and their exact rerun commands remain separate. Current field/protocol
 checks do not establish canonical gains, full A/B, historical C identity or
 complete runtime/per-view source acceptance. Own jobs are terminal and own
 scratch is removed; original generated controls and failed packages remain.
+
+
+## Complete canonical rung4 A and the Native1 global publication failure, November 4
+
+Question: has the canonical isolation-rung production compile-to-load run
+finished, and does the finite Native1 runtime also pass global entry linking?
+
+Setup: IMAGE's sole resumed A uses retained Native37/global-VAR Source, the
+qualified compiler/UNITS profile and shared packager, target/pool binding and
+matched native-entry engine44/RUNG2 exporter. Successful Source0 is reused,
+not replayed. The separate LINK test uses the captured Native1 kernel/base
+f92b76f8f, its matching loader/UAPI and retained verified/trusted bodies,
+with2048MiB native and linked guests. TEST adopts the completed owner KVM
+receipts; it starts no duplicate full stage or guest.
+
+| Function check | Result | Evidence |
+|---|---|---|
+| Rung4 production A | Pass,34707.120312s resumed continuation | results/rung4-isolation/full-source/A-status.json |
+| Rung4 full matched KVM export stage4 | Pass,8610.550793s | compile-04-isolation/4-status.json under that raw root |
+| Full final export handoff | Manifest published; transport failures empty; no pipeline_bug in completed load receipts | TEST181313Z/rung4-A-receipt.json |
+| Rung4 B | Pending MEASURE comparison and IMAGE build/boot | No B-status receipt |
+| Finite Native1 GLOBAL runtime | Fail,13.801098s; entry_link publication ENOENT(-2) | results/link-runtime-global-entry-20261104/ |
+
+The A pass qualifies this exact canonical compile/admission/export cohort,
+not a new current-main Source/JIT composition, all-verified disposition,
+whole-design proof or boot. No definition counts are reported. MEASURE must
+compare its actual per-definition results with published rung2 before IMAGE
+starts B. The manifest, actual command chain, stage receipts and load-log
+scope are retained in results/test-20261104T181313Z/rung4-A-receipt.json.
+Corrected rung3 remains a separate coordinator-paused continuation.
+
+The global runtime failure is after successful retained body loads and
+target resolution. Global entry_link publication is attempted and returns
+ENOENT before the workload, with no publication or restoration success.
+Native1 disables FUNCTION_TRACER and has no defined native entry-reservation
+tables. Those observations fit an absent global patch location; the exact
+failing kernel branch is not instrumented. The vmlinux BTF opener already
+returns0, so changing that argument is not a repair. This is not a compiler,
+verifier or JIT failure, and no new breaking source commit is isolated.
+
+Prior cgroup kernel_rule syscall-view passes remain valid for their own
+mechanism; they do not qualify the failing global route. LINKe7976c2f61 owns
+this input/mechanism blocker. Exact failure, captured-kernel evidence and
+original rerun argv are results/test-20261104T181313Z/global-runtime-failure.json;
+central181313Z.log/.rc1 carries this failed owner intake alongside the separate
+passing A. Rebuilding a coherent comparison still obeys the stated full-run
+and shared-headroom holds; TEST invents no padding or tracing mechanism.
+
+Conclusion: canonical rung4 A is terminal and ready for MEASURE's pre-B
+comparison. B and full runtime remain open; the Native1 global entry check
+is explicitly failed in functions.md. This intake changes no foreign input
+or running job and supplies no unexecuted boot/publication claim.

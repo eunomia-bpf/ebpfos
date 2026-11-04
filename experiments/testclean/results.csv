@@ -356,3 +356,5 @@ test-20261104T174826Z,actual C entry record environment/trusted-argument refusal
 test-20261104T175105Z,current indirect-object/readonly KVM,pass,53.842320,results/test-20261104T175105Z/receipt-summary.json,TEST after VPOINTER6b3831b644
 test-20261104T175105Z,ordinary MOV/CALL normal-flow native/BPF and load controls; owner KVM,pass-scoped,,results/test-20261104T175105Z/kops-owner-receipts.json,KOPSb28fee7a99
 test-20261104T175105Z,retained shared-preparer replay; owner KVM,pass,8.716918,results/link-runtime-replay-20261104/final-kvm-status.json,LINKd64ab18440
+test-20261104T181313Z,rung4 canonical production compile and full matched KVM export A,pass,34707.120312,results/test-20261104T181313Z/rung4-A-receipt.json,IMAGE; ready for MEASURE pre-B comparison
+test-20261104T181313Z,Native1 GLOBAL entry-link publication after body load,fail-publication-ENOENT,13.801098,results/test-20261104T181313Z/global-runtime-failure.json,LINKe7976c2f61; captured Native1 global patch substrate
