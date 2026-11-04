@@ -1483,3 +1483,7 @@ Recorded 2026-11-04. Temporary lane LAYOUT started on the operator's word.
 > 有没有用 python 或者别的写一堆乱七八糟的 test 或者工具脚本? 这些也要整理, 去
 
 Recorded 2026-11-04. Temporary lanes LAYOUT and SCRIPTS started on the operator's word.
+
+> lane 习惯在 *-inputs 里现写脚本来跑任务，所以这些脚本还会继续冒出来。我这次没有加新规则，等 SCRIPTS 跑完，先看它怎么说。要加规则
+
+Recorded 2026-11-04. AGENTS.md now keeps scripts out of `*-inputs` and `/var/tmp`, and the hourly audit lists new ones.
