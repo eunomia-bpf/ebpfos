@@ -276,3 +276,4 @@ rung3-post-eviction-export,complete real KVM export and finalization,pass,1499.2
 20261104T101423Z,fresh-symbol-resolution-real-aot-kvm,pass,40.15764099545777,results/test-20261104T101423Z/receipt-summary.json,LIVEe7d3b4e3b2/current-local-libbpf
 20261104T101305Z,packed-runtime-copy-owner-kvm-adoption,pass,26.885504980571568,results/test-20261104T101305Z/packed-owner-receipts.json,LIVE7819000f69/existing-terminal-controls
 20261104T102023Z,readonly-import-native-facts-owner-kvm-adoption,pass,15.104066845960915,results/test-20261104T102023Z/owner-receipts.json,LIVE478c55f211/existing-terminal-controls
+20261104T102456Z,current-component-aot-container-scope-kvm,pass,91.44813016336411,results/test-20261104T102456Z/receipt-summary.json,TEST-current-libbpf/retained-matched-component-image

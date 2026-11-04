@@ -2454,3 +2454,34 @@ compiler is unchanged. Rung3/rung4 A recoveries remain active with sole owners.
 Conclusion: the generic facts reuse has the relevant actual KVM qualification.
 The function table records the result and its limits; no new failure needs a
 lane handoff. Original owner raw output remains retained.
+
+## Current component-AOT container versions, November 4
+
+Question: does the existing per-container version function still execute
+correctly after the shared loader/libbpf changes, including concurrent readers,
+shared data, independent selection and rollback?
+
+Setup: TEST runs the existing function_check through make kvm-test with the
+matching retained component-AOT image, Native BTF and prepared compiler/loader
+inputs. The host uses current shared preparation and libbpf. The pre-existing
+foreign fixture draft observes actual BPF retirement rather than assuming a
+fixed delay; its exact diff is retained without editing or committing it.
+The 2 GiB guest starts after fresh memory checks meet the operator prerequisite.
+No full Source, kernel link or duplicate A/B producer is launched.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Current per-scope KVM function | Pass;91.4481s outer,87.84s pytest | results/test-20261104T102456Z/receipt-summary.json |
+| Continuing container readers | Shared lower pages remain identical through independent version selection, switching and rollback | scope-aot/versions.csv.gz and switches.csv.gz |
+| Actual publication and cleanup | Normal verification, kernel_rule publication/restoration and original BPF identity set restored; no kernel warnings | scope-aot/transaction-a.json.gz, transaction-b.json.gz, bpf-retirement.log.gz and dmesg.gz |
+
+Limits: the image and prepared target/compiler/loader are the declared retained
+component configuration. This is current shared-host-path execution, not a new
+current-main composed kernel, complete-source scope replacement, full A/B rung
+or experimental task-cost result. Full rung3/rung4 A remain with their existing
+sole owners; IMAGE owns rung4 B after MEASURE's required comparison.
+
+Conclusion: the needed container-scope function passes on its current declared
+inputs. No new failure requires a lane handoff. The function table and central
+terminal log are updated. Small deciding compiled controls and all guest output
+remain retained; completed TEST scratch is cleaned without touching peer files.
