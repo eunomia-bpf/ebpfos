@@ -1,7 +1,6 @@
 """Discover the real guest's binding shapes through its own BTF."""
 import gzip
 import json
-import os
 from pathlib import Path
 
 import pytest
@@ -9,15 +8,13 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-def test_binding_points(request, tmp_path):
-    supplied = os.environ.get('EBPFOS_BINDING_TOOL')
+def test_binding_points(request, tmp_path, *, supplied=None, source=None):
     if not supplied:
         pytest.skip('set EBPFOS_BINDING_TOOL to the static BTF/source reader')
     output = request.config.getoption('--guest-results')
     image = request.config.getoption('--kernel-image')
     assert output and image
     files = {'binding-points': Path(supplied)}
-    source = os.environ.get('EBPFOS_BINDING_SOURCE')
     if source:
         files['source.bc'] = Path(source)
     guest(tmp_path, output, image, files,

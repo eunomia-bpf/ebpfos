@@ -3,7 +3,6 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 
@@ -64,8 +63,7 @@ def check_syscall_components(default, viewed):
 
 
 @pytest.mark.guest
-def test_private_callback_holders(request, tmp_path):
-    supplied = os.environ.get('RT_MINIMAL_HOLDERS_INPUTS')
+def test_private_callback_holders(request, tmp_path, *, supplied=None):
     if not supplied:
         pytest.skip('set RT_MINIMAL_HOLDERS_INPUTS to the reader and source/native inputs')
     inputs = Path(supplied)
@@ -119,8 +117,7 @@ def test_private_callback_holders(request, tmp_path):
 
 
 @pytest.mark.guest
-def test_minimal_components(request, tmp_path):
-    supplied = os.environ.get('RT_MINIMAL_COMPONENTS_INPUTS')
+def test_minimal_components(request, tmp_path, *, supplied=None):
     if not supplied:
         pytest.skip('set RT_MINIMAL_COMPONENTS_INPUTS')
     inputs = Path(supplied)

@@ -3,7 +3,6 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 import struct
@@ -15,10 +14,9 @@ from tools.kvm_guest import guest
 
 @pytest.mark.guest
 @pytest.mark.parametrize("mode", ["oracle", "epoch"])
-def test_owned_epoch_transactions(request, tmp_path, mode):
+def test_owned_epoch_transactions(request, tmp_path, mode, *, supplied=None):
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')
-    supplied = os.environ.get('EBPFOS_OWNED_EPOCH_INPUTS')
     if not supplied:
         pytest.skip('set EBPFOS_OWNED_EPOCH_INPUTS to the source-built inputs')
     inputs = Path(supplied)

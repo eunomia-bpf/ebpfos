@@ -3,7 +3,6 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 
@@ -13,8 +12,7 @@ from tools.kvm_guest import guest
 
 @pytest.mark.guest
 @pytest.mark.parametrize('oracle', [True, False])
-def test_layout_callback_publication(request, tmp_path, oracle):
-    supplied=os.environ.get('RT_LAYOUT_CALLBACK_INPUTS')
+def test_layout_callback_publication(request, tmp_path, oracle, *, supplied=None):
     if not supplied:
         pytest.skip('set RT_LAYOUT_CALLBACK_INPUTS')
     inputs=Path(supplied);image=request.config.getoption('--kernel-image')

@@ -1,5 +1,4 @@
 """WK's regenerable node-disk storage; compressed evidence stays durable."""
-import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -44,8 +43,7 @@ def place(path, root=ROOT):
     return path
 
 
-def configured_build(path):
-    root = os.environ.get('EBPFOS_WK_SCRATCH_ROOT')
+def configured_build(path, *, root=None):
     if root:
         return place(path, Path(root))
     Path(path).mkdir(parents=True)

@@ -14,7 +14,7 @@ from tools.kvm_guest import guest
 ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.mark.guest
-def test_readonly_argument(request,tmp_path):
+def test_readonly_argument(request,tmp_path, *, baseline=None, previous=None):
     image=request.config.getoption('--kernel-image');output=request.config.getoption('--guest-results')
     if image is None or output is None:pytest.fail('provide --kernel-image and --guest-results')
     output=output/'readonly-argument';output.mkdir(parents=True,exist_ok=True)
@@ -96,7 +96,6 @@ def test_readonly_argument(request,tmp_path):
         if label=='bitfield':
             description=next(line for line in ir.splitlines() if 'name: "flags"' in line and 'DW_TAG_member' in line)
             assert 'offset: 96' in description and 'extraData: i64 64' in description,description
-    baseline=os.environ.get('BPF_READONLY_ARGUMENT_BASELINE')
     for case in (0,1,2,3,4,5,6,7,9,10,11,12,13,14,15):
         original=tmp_path/f'case-{case}.bc';plain=tmp_path/f'plain-{case}.o';typed=tmp_path/f'typed-{case}.bc';obj=tmp_path/f'case-{case}.o'
         run(['clang-18','-target','bpf','-O2','-g','-fno-delete-null-pointer-checks',f'-DCASE={case}',*includes,'-emit-llvm','-c',source,'-o',original])
@@ -139,7 +138,6 @@ def test_readonly_argument(request,tmp_path):
         log=gzip.decompress((output/'candidate'/'before-0.verifier.gz').read_bytes()).decode()
         assert 'Caller passes invalid args' in log,log[-3000:]
     # Reuse precisely the same candidate object on the preceding kernel.
-    previous=os.environ.get('BPF_READONLY_ARGUMENT_BEFORE_IMAGE')
     if previous:
         guest(tmp_path/'before-guest',output,Path(previous).resolve(),
               {'loader':loader,'case-0.o':files['case-0.o']},

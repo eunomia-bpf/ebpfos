@@ -356,7 +356,7 @@ class NativeSource(unittest.TestCase):
 
 
 
-    def check_private_data_compilation_unit(self,text):
+    def check_private_data_compilation_unit(self,text, *, evidence=None):
         text='#line 1 "shared-record.h"\n'+text
         source,native,imports=self.record_fixture(text)
         q=self.run_command('llvm-dis-18',native,'-o',self.root/'native.ll')
@@ -373,7 +373,6 @@ class NativeSource(unittest.TestCase):
         q=self.run_command('llvm-link-18',self.root/'right.ll',self.root/'other.bc','-o',self.root/'wrong-unit.bc')
         self.assertEqual(q.returncode,0,q.stderr)
         q,_=self.extract(source,native=self.root/'wrong-unit.bc',imports=imports)
-        evidence=os.environ.get('RT_NATIVE_AGGREGATE_UNIT_EVIDENCE')
         if evidence:
             destination=Path(evidence);destination.mkdir(parents=True,exist_ok=True)
             for path in self.root.iterdir():

@@ -38,8 +38,7 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
                       if reemit_codegen and previous is None and partial.is_file() else {})
     (output/'compilation.json').unlink(missing_ok=True)
     from cache import Cache, InvalidBlob, key
-    cache = Cache(cache or os.environ.get('EBPFOS_SOURCE_CACHE',
-                                         '/var/tmp/ebpfos-source-cache'), output)
+    cache = Cache(cache or '/var/tmp/ebpfos-source-cache', output)
     # Each command keys its actual IR, pass/backend binaries and options.
     # Include dynamically linked LLVM as part of the compiler build too.
     llvm = toolchain.path('libLLVM.so')
@@ -302,7 +301,7 @@ def main(argv=None):
     parser.add_argument('--source', type=Path, action='append', required=True,
                         help='configured compiler module; repeat for non-LTO C inputs')
     parser.add_argument('--jobs', type=int, help='compiler processes (default: available CPUs)')
-    parser.add_argument('--cache', type=Path, default=os.environ.get('EBPFOS_SOURCE_CACHE', '/var/tmp/ebpfos-source-cache'),
+    parser.add_argument('--cache', type=Path, default=os.environ.get('EBPFOS_SOURCE_CACHE'),
                         help='shared content cache (default: EBPFOS_SOURCE_CACHE or /var/tmp/ebpfos-source-cache)')
     parser.add_argument('--reemit-codegen', action='store_true',
                         help='rerun every completed backend attempt on its retained lowered input')

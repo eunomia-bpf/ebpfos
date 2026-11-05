@@ -57,7 +57,6 @@ class Caching(unittest.TestCase):
                     for name in ('configure_image', 'require_preparation_inputs'):
                         stack.enter_context(patch.object(run, name))
                     stack.enter_context(patch.object(run, 'source_key', return_value='source'))
-                    stack.enter_context(patch('tools.eval.whole_image.scratch_space.configured_build'))
                     stack.enter_context(patch.object(run.subprocess, 'check_output', return_value='/llvm'))
                     real_digest = run.digest
                     stack.enter_context(patch.object(run, 'digest', side_effect=lambda p:

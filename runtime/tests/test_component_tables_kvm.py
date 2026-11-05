@@ -20,7 +20,7 @@ def test_component_table_commands(request, tmp_path):
     run_table_commands(request, tmp_path, Path(supplied))
 
 
-def run_table_commands(request, tmp_path, inputs, *, kind='file'):
+def run_table_commands(request, tmp_path, inputs, *, kind='file', component_table_modes='oracle,objects'):
     module = {'file':'component_object_fixture', 'inode':'component_inode_fixture',
               'socket':'component_socket_fixture'}[kind]
     image = request.config.getoption('--kernel-image')
@@ -29,7 +29,7 @@ def run_table_commands(request, tmp_path, inputs, *, kind='file'):
     output.mkdir(parents=True, exist_ok=True)
     files = {name: inputs/name for name in ['python-runtime.tar.gz', 'libcomponent.so',
         'libobserver.so', 'observer.o', module+'.ko', 'first.o', 'second.o', 'catalog.json.gz']}
-    for mode in os.environ.get('RT_COMPONENT_TABLE_MODES', 'oracle,objects').split(','):
+    for mode in component_table_modes.split(','):
         assert mode in ['oracle', 'objects']
         raw = output/mode
         raw.mkdir(exist_ok=True)

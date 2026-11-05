@@ -3,7 +3,6 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 import pytest
@@ -12,7 +11,7 @@ from tools.kvm_guest import guest
 ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.mark.guest
-def test_liveness_masks(request,tmp_path):
+def test_liveness_masks(request,tmp_path, *, liveness_mask_baseline=None):
     output=request.config.getoption('--guest-results')/'liveness-masks'
     output.mkdir(parents=True,exist_ok=True);library=libbpf();binary=tmp_path/'check'
     command=['cc','-O2','-static','-I'+str(library.parent.parent/'uapi'),
@@ -23,7 +22,7 @@ def test_liveness_masks(request,tmp_path):
     (output/'build.json').write_text(json.dumps(dict(argv=command,rc=built.returncode,
         stdout=built.stdout,stderr=built.stderr),indent=2)+'\n');built.check_returncode()
     arms=[]
-    if baseline:=os.environ.get('EBPFOS_LIVENESS_MASK_BASELINE'):
+    if baseline:=liveness_mask_baseline:
         arms.append(('baseline',Path(baseline)))
     arms.append(('candidate',request.config.getoption('--kernel-image')))
     for name,image in arms:

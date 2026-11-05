@@ -3,7 +3,6 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 
@@ -16,12 +15,9 @@ from tools.common import run_recorded
 
 
 @pytest.mark.guest
-def test_linux_rcu_native_call(request, tmp_path):
+def test_linux_rcu_native_call(request, tmp_path, *, supplied=None, native=None, entries=None):
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')
-    supplied = os.environ.get('EBPFOS_NATIVE_CALL_INPUTS')
-    native = os.environ.get('EBPFOS_NATIVE_CALL_NATIVE_IMAGE')
-    entries = os.environ.get('EBPFOS_NATIVE_CALL_ENTRIES')
     if not all((supplied, native, entries)):
         pytest.skip('provide the matched native image and fresh source entries')
     inputs = Path(supplied)

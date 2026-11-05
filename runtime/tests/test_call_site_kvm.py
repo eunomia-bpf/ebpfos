@@ -3,7 +3,6 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 
@@ -14,15 +13,14 @@ from tools.kvm_guest import guest
 
 @pytest.mark.guest
 @pytest.mark.parametrize("mode", ["baseline", "sites"])
-def test_call_site_transactions(request, tmp_path, mode):
+def test_call_site_transactions(request, tmp_path, mode, *, supplied=None, call_site_baseline_image=None, call_site_notrace=None):
     image = request.config.getoption('--kernel-image')
     if mode == 'baseline':
-        old_image = os.environ.get('EBPFOS_CALL_SITE_BASELINE_IMAGE')
+        old_image = call_site_baseline_image
         if not old_image:
             pytest.skip('set EBPFOS_CALL_SITE_BASELINE_IMAGE for the original image')
         image = Path(old_image)
     output = request.config.getoption('--guest-results')
-    supplied = os.environ.get('EBPFOS_CALL_SITE_INPUTS')
     if not supplied:
         pytest.skip('set EBPFOS_CALL_SITE_INPUTS to source-built module and tools')
     inputs = Path(supplied)
@@ -86,7 +84,7 @@ exit "$module_rc"
     byte_rows = list(csv.DictReader(io.StringIO(read('entry-bytes.csv'))))
     assert len(byte_rows) == 5 and len({row['bytes'] for row in byte_rows}) == 1
     assert all(len(row['bytes']) == 32 for row in byte_rows)
-    notrace = os.environ.get('EBPFOS_CALL_SITE_NOTRACE') == '1'
+    notrace = call_site_notrace == '1'
     context_check = 'ordinary_native_create' if notrace else 'instrumented_noinstr_refused'
     for name in ('exported_target_refused', 'short_branch_refused', 'prefixed_branch_refused',
                  context_check, 'mixed_create', 'held_create_refused',

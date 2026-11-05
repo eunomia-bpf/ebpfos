@@ -2,7 +2,6 @@
 import csv
 import gzip
 import io
-import os
 from pathlib import Path
 
 import pytest
@@ -10,8 +9,7 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-def test_container_handle_choices(request, tmp_path):
-    supplied = os.environ.get('EBPFOS_HANDLE_INPUTS')
+def test_container_handle_choices(request, tmp_path, *, supplied=None):
     if not supplied:
         pytest.skip('set EBPFOS_HANDLE_INPUTS to prepared L7 inputs')
     inputs = Path(supplied)

@@ -1,6 +1,5 @@
 """A deep verifier walk must preserve ancestor stack bounds checks."""
 import gzip
-import os
 from pathlib import Path
 
 import pytest
@@ -9,8 +8,7 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-def test_liveness_depth(request, tmp_path):
-    check = os.environ.get('EBPFOS_LIVENESS_DEPTH_CHECK')
+def test_liveness_depth(request, tmp_path, *, check=None):
     if not check:
         pytest.skip('set EBPFOS_LIVENESS_DEPTH_CHECK to the compiled controller')
     output = request.config.getoption('--guest-results')

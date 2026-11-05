@@ -1468,8 +1468,7 @@ def run_once(args):
     key = source_key(); stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     run = ROOT/'results'/('wk-'+stamp); run.mkdir(parents=True)
     build = ROOT/'.build/wk-whole-kernel'/stamp
-    from tools.eval.whole_image.scratch_space import configured_build
-    configured_build(build)
+    build.mkdir(parents=True)
     native_input = None
     inline_input = None
     if NATIVE_SET:

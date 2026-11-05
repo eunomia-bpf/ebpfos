@@ -15,8 +15,7 @@ from tools.common import run_recorded
 
 
 @pytest.mark.guest
-def test_native_memory_contracts(request, tmp_path):
-    supplied = os.environ.get('NATIVE_MEMORY_CONTRACT_INPUTS')
+def test_native_memory_contracts(request, tmp_path, *, supplied=None, native_memory_kernel_baseline=None, native_memory_asm_baseline=None):
     if not supplied:
         pytest.skip('set NATIVE_MEMORY_CONTRACT_INPUTS to prepared provider modules')
     inputs = Path(supplied)
@@ -45,8 +44,8 @@ def test_native_memory_contracts(request, tmp_path):
     # Unsafe callers and unsupported provider bodies are always load-only.
     positive = (*range(4), 18, 19, 20, 24)
     negative = (*range(4, 18), 21, 22, 23, *range(25, 33))
-    kernel_baseline = os.environ.get('NATIVE_MEMORY_KERNEL_BASELINE') == '1'
-    asm_baseline = os.environ.get('NATIVE_MEMORY_ASM_BASELINE') == '1'
+    kernel_baseline = native_memory_kernel_baseline == '1'
+    asm_baseline = native_memory_asm_baseline == '1'
     for variant in ('before', 'after'):
         files['provider.ko'] = inputs / (variant + '-provider.ko')
         launch = '/bin/busybox insmod /provider.ko > /output/module.log 2>&1\necho $? > /output/module.rc\n'

@@ -2,7 +2,6 @@
 import csv
 import gzip
 import io
-import os
 from pathlib import Path
 
 import pytest
@@ -11,8 +10,7 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-def test_trusted_native_varargs(request, tmp_path):
-    inputs = os.environ.get('EBPFOS_AOT_VARARGS_INPUTS')
+def test_trusted_native_varargs(request, tmp_path, *, inputs=None):
     if not inputs:
         pytest.skip('set EBPFOS_AOT_VARARGS_INPUTS to the matching fixture and controller')
     inputs = Path(inputs)

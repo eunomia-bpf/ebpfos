@@ -13,7 +13,7 @@ from tools.kvm_guest import guest
 
 @pytest.mark.guest
 @pytest.mark.parametrize('mode', ['native', 'storage', 'mapping', 'data', 'views', 'source_seek', 'source_callers', 'source_dispatch', 'source_scopes', 'source_work_scopes'])
-def test_autobind(request, tmp_path, mode):
+def test_autobind(request, tmp_path, mode, *, qmp=None, autobind_boot_args=''):
     independent=mode in ('source_scopes','source_work_scopes')
     dispatch=independent or mode=='source_dispatch'
     source_mode=dispatch or mode in ('source_seek','source_callers')
@@ -62,14 +62,13 @@ exit "$rc"
         for path in (inputs/'image').iterdir():
             if path.is_file():files['image/'+path.name]=path
         launch='echo 1 > /proc/sys/net/core/bpf_jit_kallsyms\n'+launch
-    qmp = os.environ.get('EBPFOS_AUTOBIND_QMP')
     if qmp:
         extra += ('-qmp', 'unix:' + qmp + ',server=on,wait=off')
     guest(tmp_path, output, image,
           files,
           launch, mode, memory_mib=2048,
           extra_qemu_args=extra,
-          kernel_args='pti=off mitigations=off loglevel=6 ' + os.environ.get('EBPFOS_AUTOBIND_BOOT_ARGS', ''),
+          kernel_args='pti=off mitigations=off loglevel=6 ' + autobind_boot_args,
           timeout_seconds=180, retire_staging=True, require_tsc=False)
 
     def read(name):

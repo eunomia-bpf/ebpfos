@@ -3,7 +3,6 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 
@@ -16,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 @pytest.mark.guest
-def test_instruction_budget(request, tmp_path):
+def test_instruction_budget(request, tmp_path, *, baseline=None):
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')
     if image is None or output is None:
@@ -34,7 +33,6 @@ def test_instruction_budget(request, tmp_path):
     (output / 'build.json').write_text(json.dumps(dict(argv=command,
         rc=built.returncode, stdout=built.stdout, stderr=built.stderr), indent=2))
     built.check_returncode()
-    baseline = os.environ.get('BPF_BUDGET_BASELINE_IMAGE')
     arms = [('baseline', Path(baseline), True)] if baseline else []
     arms.append(('candidate', image, False))
     for name, kernel, rejected in arms:

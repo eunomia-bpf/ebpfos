@@ -2,7 +2,6 @@
 import csv
 import gzip
 import io
-import os
 from pathlib import Path
 import pytest
 from tests.toolchain import libbpf
@@ -12,8 +11,7 @@ from tools.common import run_recorded
 ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.mark.guest
-def test_scalar_context(request,tmp_path):
-    supplied=os.environ.get('EBPFOS_SCALAR_CONTEXT_INPUTS')
+def test_scalar_context(request,tmp_path, *, supplied=None, scalar_context_baseline=None):
     if not supplied:pytest.skip('set EBPFOS_SCALAR_CONTEXT_INPUTS to the source-built module')
     inputs=Path(supplied);output=request.config.getoption('--guest-results')/'scalar-context'
     output.mkdir(parents=True,exist_ok=True);library=libbpf();commands=[]
@@ -26,7 +24,7 @@ def test_scalar_context(request,tmp_path):
         run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', '-fno-delete-null-pointer-checks', f'-DCASE={case}', *includes, '-c', ROOT / 'runtime/tests/scalar_context_entry.bpf.c', '-o', obj], commands, output / 'build.json', newline='\n')
         files[obj.name]=obj
     arms=[]
-    if baseline:=os.environ.get('EBPFOS_SCALAR_CONTEXT_BASELINE'):
+    if baseline:=scalar_context_baseline:
         arms.append(('baseline',Path(baseline),inputs/'before-module/scalar_context_fixture.ko',False))
     arms.append(('candidate',request.config.getoption('--kernel-image'),inputs/'module/scalar_context_fixture.ko',True))
     observed=[]

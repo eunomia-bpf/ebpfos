@@ -176,8 +176,7 @@ def export_units(files, args, block_inputs):
     """Reuse complete object loads, with their verifier result and JIT exports."""
     from collections import Counter
     from tools.eval.whole_image.cache import Cache, InvalidBlob, verdict_key
-    root = args.cache or os.environ.get('EBPFOS_SOURCE_CACHE', '/var/tmp/ebpfos-source-cache')
-    cache = Cache(root, args.run/'verdict-cache')
+    cache = Cache(args.cache or '/var/tmp/ebpfos-source-cache', args.run/'verdict-cache')
     plan = [line.split('\t') for line in files['image.tsv'].read_text().splitlines()]
     groups = {}
     for index, row in enumerate(plan):
@@ -328,7 +327,7 @@ def main():
     parser.add_argument('--config', type=Path, required=True)
     parser.add_argument('--source-config', type=Path, required=True,
                         help='configuration used to compile the source BPF inputs')
-    parser.add_argument('--cache', type=Path, default=os.environ.get('EBPFOS_SOURCE_CACHE', '/var/tmp/ebpfos-source-cache'), help='shared content cache, as for compile-source')
+    parser.add_argument('--cache', type=Path, default=os.environ.get('EBPFOS_SOURCE_CACHE'), help='shared content cache, as for compile-source')
     parser.add_argument('--collect-only', action='store_true')
     parser.add_argument('--memory-mib', type=int, default=2048)
     parser.add_argument('--timeout-seconds', type=int, default=1200)

@@ -12,7 +12,7 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-def test_component_cgroup_commands(request, tmp_path):
+def test_component_cgroup_commands(request, tmp_path, *, component_cgroup_modes='oracle,objects'):
     supplied = os.environ.get('RT_COMPONENT_CGROUP_INPUTS')
     if not supplied:
         pytest.skip('set RT_COMPONENT_CGROUP_INPUTS to prepared component objects')
@@ -22,7 +22,7 @@ def test_component_cgroup_commands(request, tmp_path):
     output.mkdir(parents=True, exist_ok=True)
     files = {name: inputs/name for name in ['python-runtime.tar.gz', 'libcomponent.so',
         'libobserver.so', 'observer.o', 'first.o', 'second.o', 'catalog.json.gz']}
-    for mode in os.environ.get('RT_COMPONENT_CGROUP_MODES', 'oracle,objects').split(','):
+    for mode in component_cgroup_modes.split(','):
         assert mode in ['oracle', 'objects']
         raw = output/mode
         raw.mkdir(exist_ok=True)

@@ -3,7 +3,6 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 import struct
@@ -14,15 +13,14 @@ from tools.kvm_guest import guest
 
 @pytest.mark.guest
 @pytest.mark.parametrize("mode",["native","verified"])
-def test_owned_epoch_bpf_callbacks(request,tmp_path,mode):
-    supplied=os.environ.get('RT_BPF_EPOCH_INPUTS')
+def test_owned_epoch_bpf_callbacks(request,tmp_path,mode, *, supplied=None, bpf_epoch_conversion=None):
     if not supplied:pytest.skip('set RT_BPF_EPOCH_INPUTS')
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
     assert image and raw
     raw=raw/mode;raw.mkdir(parents=True,exist_ok=True)
     memory=subprocess.check_output(['free','-g'],text=True);(raw/'memory.txt').write_text(memory)
     assert int(memory.splitlines()[1].split()[-1])>=6
-    conversion=os.environ.get('RT_BPF_EPOCH_CONVERSION')=='1'
+    conversion=bpf_epoch_conversion=='1'
     names=['fixture.ko','bpftool',*(['forward.o','reverse.o']if conversion else['callbacks.o'])]
     files={name:inputs/name for name in names}
     files['controller']=inputs/('controller-native'if mode=='native'else 'controller')

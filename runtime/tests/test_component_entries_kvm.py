@@ -3,7 +3,6 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 import pytest
@@ -11,8 +10,7 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-def test_component_entry_programs(request,tmp_path):
-    supplied=os.environ.get('RT_COMPONENT_ENTRIES_INPUTS')
+def test_component_entry_programs(request,tmp_path, *, supplied=None):
     if not supplied:pytest.skip('set RT_COMPONENT_ENTRIES_INPUTS')
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
     assert image and raw

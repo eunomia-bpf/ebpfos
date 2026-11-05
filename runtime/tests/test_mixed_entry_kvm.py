@@ -3,7 +3,6 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 
@@ -13,10 +12,9 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-def test_mixed_entry_transactions(request, tmp_path):
+def test_mixed_entry_transactions(request, tmp_path, *, supplied=None):
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')
-    supplied = os.environ.get('EBPFOS_MIXED_ENTRY_INPUTS')
     if not supplied:
         pytest.skip('set EBPFOS_MIXED_ENTRY_INPUTS to the source-built inputs')
     inputs = Path(supplied)

@@ -8,8 +8,7 @@ from tools.common import run_recorded
 ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.fixture(scope='module')
-def unused_objects(request,tmp_path_factory):
-    supplied=os.environ.get('EBPFOS_UNUSED_ARGUMENT_BTF')
+def unused_objects(request,tmp_path_factory, *, supplied=None, generator=None):
     if not supplied:pytest.skip('set EBPFOS_UNUSED_ARGUMENT_BTF to the retained image vmlinux')
     work=tmp_path_factory.mktemp('unused-arguments');output=request.config.getoption('--guest-results')/'unused-arguments'
     output.mkdir(parents=True,exist_ok=True);library=libbpf();commands=[]
@@ -17,7 +16,7 @@ def unused_objects(request,tmp_path_factory):
     header=work/'header';run_recorded(['cc', '-O2', *includes, ROOT / 'tools/componentizer/btf/btf_header.c', library, '-lelf', '-lz', '-lzstd', '-o', header], commands, output / 'commands.json', newline='\n')
     (work/'native_types.h').write_text(run_recorded([header, supplied, 'anon_inode_getfile', 'try_module_get'], commands, output / 'commands.json', newline='\n').stdout)
     loader=work/'check';run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/record_readers_check.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'commands.json', newline='\n')
-    files={'check':loader};generator=os.environ.get('EBPFOS_UNUSED_ARGUMENT_CODEGEN')
+    files={'check':loader};
     if not generator:pytest.skip('set EBPFOS_UNUSED_ARGUMENT_CODEGEN to the production native-ABI BPF backend')
     for case in range(14):
         before=work/f'before-{case}.bc';bc=work/f'case-{case}.bc';obj=work/f'case-{case}.o'
@@ -46,9 +45,8 @@ def unused_objects(request,tmp_path_factory):
 
 @pytest.mark.guest
 @pytest.mark.parametrize('arm',['baseline','candidate'])
-def test_unused_argument_contracts(request,unused_objects,arm):
+def test_unused_argument_contracts(request,unused_objects,arm, *, baseline=None):
     work,output,files=unused_objects
-    baseline=os.environ.get('BPF_UNUSED_BASELINE_IMAGE')
     if arm=='baseline'and not baseline:pytest.skip('set BPF_UNUSED_BASELINE_IMAGE for paired previous-verifier control')
     image=Path(baseline)if arm=='baseline'else request.config.getoption('--kernel-image')
     safe=[7]if arm=='baseline'else[0,1,2,7,9,13]
@@ -98,22 +96,20 @@ def test_unused_argument_attachments(request,unused_objects):
 
 @pytest.mark.guest
 @pytest.mark.parametrize('kind',['opaque','callable','dynptr'])
-def test_native_opaque_arguments(request,tmp_path,kind):
+def test_native_opaque_arguments(request,tmp_path,kind, *, codegen=None, supplied=None, baseline=None, callback_baseline=None, unused_argument_packager=None, callback_address_baseline=None, unused_argument_types=None, callback_baseline_btf=None):
     """Native argument roles preserve their declared address, callable and memory contracts."""
     from tests.toolchain import build
     from tools.aot.frames import frames
-    codegen=os.environ.get('EBPFOS_UNUSED_ARGUMENT_CODEGEN')
     if not codegen:pytest.skip('set EBPFOS_UNUSED_ARGUMENT_CODEGEN to the production native-ABI BPF backend')
     image=request.config.getoption('--kernel-image')
     output=request.config.getoption('--guest-results')
-    library=libbpf();packager=os.environ.get('EBPFOS_UNUSED_ARGUMENT_PACKAGER')or build('../aot/census_unit.cpp')
+    library=libbpf();packager=unused_argument_packager or build('../aot/census_unit.cpp')
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
               '-I'+str(ROOT/'kernel/tools/include/uapi'),'-I'+str(ROOT/'kernel/include/uapi')]
     exporter=tmp_path/'exporter'
     subprocess.run(['cc','-O2','-static','-ffunction-sections','-fdata-sections','-Wl,--gc-sections',
                     *includes,ROOT/'runtime/aot/image_export.c',ROOT/'runtime/link/entry_bpf.c',
                     library,'-lelf','-lz','-lzstd','-o',exporter],check=True)
-    supplied=os.environ.get('EBPFOS_UNUSED_ARGUMENT_BTF')
     callback_targets=kind=='callable' and bool(supplied)
     if kind=='dynptr' or callback_targets:
         if not supplied:pytest.skip('set EBPFOS_UNUSED_ARGUMENT_BTF to the matching image vmlinux')
@@ -247,7 +243,7 @@ void bpf_map_area_free(void *p) {
         original_sources[case]=bc
         name='klist_init'if case>=18 else'fput'if case==17 else'bpf_dynptr_size'if case>=12 else'klist_init'if case>=4 else'fput'if case==3 else'bpf_map_area_free'
         if 18<=case<27:
-            types=os.environ.get('EBPFOS_UNUSED_ARGUMENT_TYPES')or str(build('btf_type_pass.cpp',plugin=True))
+            types=unused_argument_types or str(build('btf_type_pass.cpp',plugin=True))
             selection=tmp_path/'native-selection.def'
             selection.write_text('NATIVE_FUNCTION(klist_del,klist_del,0)\nNATIVE_FUNCTION(fput,fput,0)\n')
             bound=tmp_path/f'bound-{case}.bc'
@@ -280,16 +276,14 @@ void bpf_map_area_free(void *p) {
     files[continuation.name]=continuation
     launch+='/exporter /continuation.tsv /output/continuation > /output/continuation.stdout 2> /output/continuation.stderr\necho $? > /output/continuation.rc\n'
     arms={'candidate':image}
-    baseline=os.environ.get('BPF_UNUSED_BASELINE_IMAGE')
     if baseline:arms['baseline']=Path(baseline)
-    callback_baseline=os.environ.get('BPF_CALLBACK_BASELINE_IMAGE')
     if callback_baseline and kind=='callable':arms['callback-baseline']=Path(callback_baseline)
     for arm,kernel in arms.items():
         armfiles=dict(files)
         if callback_targets:
             # Source-derived destination permission and stored-value typing
             # are independent. Use each guest's BTF IDs for the same source write.
-            btf=os.environ.get('BPF_CALLBACK_BASELINE_BTF')if arm=='callback-baseline'else supplied
+            btf=callback_baseline_btf if arm=='callback-baseline'else supplied
             assert btf,'provide BPF_CALLBACK_BASELINE_BTF for the paired callback kernel'
             authority=tmp_path/f'field-authority-{arm}.tsv'
             field_tool=build('idioms/field_write_table.cpp')
@@ -313,7 +307,7 @@ void bpf_map_area_free(void *p) {
             rows.extend(csv.DictReader(io.StringIO(read(f'export-{case}/loads.csv'))))
         expected=([True,False,False,True]if kind=='opaque'else[True,False,False,False,False,True,True,False,*([True,False,False,True,False,True,False,True,True,False,False,True]if callback_targets else[])]if kind=='callable'else[True,True,False,False,False])
         if arm=='callback-baseline'and callback_targets:expected[8]=False;expected[13]=False
-        if callback_targets and os.environ.get('EBPFOS_CALLBACK_ADDRESS_BASELINE'):expected[16]=False
+        if callback_targets and callback_address_baseline:expected[16]=False
         assert len(rows)==len(cases),rows
         assert [r['tier']for r in rows]==(['verified'if yes else'trusted'for yes in expected]if arm!='baseline'else['trusted']*len(cases)),rows
         assert all(r['load_error']=='0'for r in rows),rows
@@ -336,17 +330,15 @@ void bpf_map_area_free(void *p) {
 
 
 @pytest.mark.guest
-def test_required_callback_arguments(request, tmp_path):
+def test_required_callback_arguments(request, tmp_path, *, candidate=None, baseline=None, callback_count=None, callback_data_protocol=None, callback_scalar_data=None, callback_call_union=None):
     """A mandatory source callback call creates a checked input requirement."""
     import json
-    candidate = os.environ.get('EBPFOS_UNUSED_ARGUMENT_CODEGEN')
-    baseline = os.environ.get('EBPFOS_CALLBACK_BASELINE_CODEGEN')
     if not candidate or not baseline:
         pytest.skip('set paired production callback codegens')
-    count_protocol=bool(os.environ.get('EBPFOS_CALLBACK_COUNT'))
-    data_protocol=bool(os.environ.get('EBPFOS_CALLBACK_DATA_PROTOCOL'))
-    scalar_data=bool(os.environ.get('EBPFOS_CALLBACK_SCALAR_DATA'))
-    call_union=bool(os.environ.get('EBPFOS_CALLBACK_CALL_UNION'))
+    count_protocol=bool(callback_count)
+    data_protocol=bool(callback_data_protocol)
+    scalar_data=bool(callback_scalar_data)
+    call_union=bool(callback_call_union)
     output = request.config.getoption('--guest-results') / 'required-callback'
     output.mkdir(parents=True, exist_ok=True)
     library = libbpf()
@@ -715,19 +707,15 @@ char LICENSE[] SEC("license") = "GPL";
 
 
 @pytest.mark.guest
-def test_callback_owner_arguments(request, tmp_path):
+def test_callback_owner_arguments(request, tmp_path, *, candidate=None, baseline=None, supplied=None, callback_namespace=None, callback_input=None, callback_join=None, callback_forward=None):
     """Typed callback owners retain their field prototypes and source guards."""
     from tests.toolchain import build
     from tools.aot.frames import frames
     import json
-    candidate=os.environ.get('EBPFOS_UNUSED_ARGUMENT_CODEGEN')
-    baseline=os.environ.get('EBPFOS_CALLBACK_BASELINE_CODEGEN')
-    supplied=os.environ.get('EBPFOS_UNUSED_ARGUMENT_BTF')
     optional_owner=bool(os.environ.get('EBPFOS_CALLBACK_OPTIONAL_OWNER'))
-    callback_input=bool(os.environ.get('EBPFOS_CALLBACK_INPUT'))
-    callback_namespace=os.environ.get('EBPFOS_CALLBACK_NAMESPACE')
-    callback_joins=bool(os.environ.get('EBPFOS_CALLBACK_JOIN'))
-    callback_forward=bool(os.environ.get('EBPFOS_CALLBACK_FORWARD'))
+    callback_input=bool(callback_input)
+    callback_joins=bool(callback_join)
+    callback_forward=bool(callback_forward)
     if not candidate or not baseline or not supplied:
         pytest.skip('set paired production codegens and matching image BTF')
     output=request.config.getoption('--guest-results')/'callback-owner'

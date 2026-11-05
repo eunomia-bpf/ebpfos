@@ -3,7 +3,6 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 
@@ -13,14 +12,13 @@ from tools.kvm_guest import guest
 
 @pytest.mark.guest
 @pytest.mark.parametrize('mode', ['baseline', 'composition', 'reserve', 'mixed', 'migration'])
-def test_operations_composition(request, tmp_path, mode):
-    supplied = os.environ.get('EBPFOS_COMPOSITION_INPUTS')
+def test_operations_composition(request, tmp_path, mode, *, supplied=None, composition_baseline_image=None):
     if not supplied:
         pytest.skip('set EBPFOS_COMPOSITION_INPUTS to prepared fixtures and tools')
     inputs = Path(supplied)
     image = request.config.getoption('--kernel-image')
     if mode == 'baseline':
-        supplied_image = os.environ.get('EBPFOS_COMPOSITION_BASELINE_IMAGE')
+        supplied_image = composition_baseline_image
         if not supplied_image:
             pytest.skip('set EBPFOS_COMPOSITION_BASELINE_IMAGE for the original image')
         image = Path(supplied_image)

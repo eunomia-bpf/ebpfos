@@ -3,7 +3,6 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 
@@ -12,8 +11,7 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-def test_core_fields(request,tmp_path):
-    supplied=os.environ.get('RT_CORE_FIELDS_INPUTS')
+def test_core_fields(request,tmp_path, *, supplied=None, core_fields_retained=None):
     if not supplied:pytest.skip('set RT_CORE_FIELDS_INPUTS')
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
     assert image and raw
@@ -38,7 +36,7 @@ echo "$module_rc" > /output/rmmod.rc
 if [ "$rc" != 0 ]; then exit "$rc"; fi
 exit "$module_rc"
 '''
-    if os.environ.get('RT_CORE_FIELDS_RETAINED'):
+    if core_fields_retained:
         launch=launch.replace('attempt=0',
             '/bin/busybox cat /sys/module/side_fields_fixture/parameters/retained_checks > /output/retained-checks.txt\nattempt=0')
     (raw/'config.json').write_text(json.dumps(dict(image=str(image),files={k:str(v)for k,v in files.items()},launch=launch),indent=2)+'\n')
@@ -47,6 +45,6 @@ exit "$module_rc"
     for name in ['insmod','controller','rmmod']:assert read(name+'.rc').strip()=='0',read(name+'.stderr')
     checks=list(csv.DictReader(io.StringIO(read('checks.csv'))))
     assert checks and all(row['passed']=='1'for row in checks)
-    if os.environ.get('RT_CORE_FIELDS_RETAINED'):
+    if core_fields_retained:
         probes=[line for line in read('controller.stdout').splitlines() if len(line.split(','))==4]
         assert probes and int(read('retained-checks.txt'))>=len(probes)

@@ -20,7 +20,7 @@ from tests.toolchain import libbpf
 
 @pytest.mark.function_check
 @pytest.mark.guest
-def test_per_scope_versions_on_aot_image(request, tmp_path):
+def test_per_scope_versions_on_aot_image(request, tmp_path, *, aotdemo_iterations='128'):
     """Two live containers share lower pages through every scoped switch."""
     supplied = os.environ.get('EBPFOS_AOTDEMO_INPUTS')
     if not supplied:
@@ -129,7 +129,7 @@ done
 /bin/busybox umount /upper /lower
 /bin/busybox losetup -d /dev/loop0
 '''
-    iterations = int(os.environ.get('EBPFOS_AOTDEMO_ITERATIONS', '128'))
+    iterations = int(aotdemo_iterations)
     assert iterations > 0
     launch = launch.replace('/probe --containers >', f'/probe --containers {iterations} >')
     output = request.config.getoption('--guest-results')

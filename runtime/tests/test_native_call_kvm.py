@@ -3,7 +3,6 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 
@@ -15,10 +14,9 @@ from tools.common import run_recorded
 
 
 @pytest.mark.guest
-def test_native_calls(request, tmp_path):
+def test_native_calls(request, tmp_path, *, supplied=None, native_call_baseline=None):
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')
-    supplied = os.environ.get('EBPFOS_NATIVE_CALL_INPUTS')
     if not supplied:
         pytest.skip('set EBPFOS_NATIVE_CALL_INPUTS to the matched kernel build')
     inputs = Path(supplied)
@@ -70,7 +68,7 @@ def test_native_calls(request, tmp_path):
         return list(csv.DictReader(io.StringIO(read(name))))
 
     assert read('module.rc').strip() == '0', read('module.log')
-    baseline = os.environ.get('EBPFOS_NATIVE_CALL_BASELINE') == '1'
+    baseline = native_call_baseline == '1'
     for label in ('positive', 'negative', 'plain'):
         assert read(label + '.rc').strip() == '0', read(label + '.log')
     loaded = [r['loaded'] for r in rows('positive.csv')]

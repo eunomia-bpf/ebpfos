@@ -1,7 +1,6 @@
 """Trusted source pointer refinements keep the native value calling convention."""
 import gzip
 import json
-import os
 from pathlib import Path
 import subprocess
 
@@ -12,8 +11,7 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-def test_trusted_source_pointer_abi(request, tmp_path):
-    supplied = os.environ.get('EBPFOS_TIER_ABI_INPUTS')
+def test_trusted_source_pointer_abi(request, tmp_path, *, supplied=None):
     if not supplied:
         pytest.skip('set EBPFOS_TIER_ABI_INPUTS to the matching module and image-link')
     inputs = Path(supplied)

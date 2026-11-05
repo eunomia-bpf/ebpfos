@@ -14,7 +14,7 @@ from tools.kvm_guest import guest
 
 @pytest.mark.guest
 @pytest.mark.parametrize('mode',['native','verified'])
-def test_dynamic_epoch(request,tmp_path,mode):
+def test_dynamic_epoch(request,tmp_path,mode, *, dynamic_epoch_preserve=None, dynamic_epoch_grow=None, dynamic_epoch_nested=None):
     supplied=os.environ.get('RT_DYNAMIC_EPOCH_INPUTS')
     if not supplied:pytest.skip('set RT_DYNAMIC_EPOCH_INPUTS')
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
@@ -25,12 +25,12 @@ def test_dynamic_epoch(request,tmp_path,mode):
     files={name:inputs/name for name in ['controller','fixture.ko','forward.o','reverse.o']}
     if os.environ.get('RT_DYNAMIC_EPOCH_PLAN'):
         files['targets.txt']=inputs/'targets.txt'
-    preserved=bool(os.environ.get('RT_DYNAMIC_EPOCH_PRESERVE'))
-    growing=bool(os.environ.get('RT_DYNAMIC_EPOCH_GROW'))
+    preserved=bool(dynamic_epoch_preserve)
+    growing=bool(dynamic_epoch_grow)
     layout=json.loads((inputs/'layout.json').read_text())if preserved or growing else{}
     record_bytes=max(layout['old_size'],layout['new_size'])if layout else 16
     grouped=bool(os.environ.get('RT_DYNAMIC_EPOCH_GROUP'))
-    nested=bool(os.environ.get('RT_DYNAMIC_EPOCH_NESTED'))
+    nested=bool(dynamic_epoch_nested)
     command='/controller'+(' --native'if mode=='native'else'')+(' --group'if grouped else'')
     launch='''/bin/busybox ln -s busybox /bin/sh
 /bin/busybox insmod /fixture.ko > /output/insmod.stdout 2> /output/insmod.stderr

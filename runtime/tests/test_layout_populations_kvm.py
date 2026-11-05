@@ -4,7 +4,6 @@ import gzip
 import io
 import itertools
 import json
-import os
 from pathlib import Path
 import subprocess
 
@@ -13,8 +12,7 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-def test_source_population_geometry(request,tmp_path):
-    supplied=os.environ.get('RT_LAYOUT_POPULATION_INPUTS')
+def test_source_population_geometry(request,tmp_path, *, supplied=None):
     if not supplied:pytest.skip('set RT_LAYOUT_POPULATION_INPUTS')
     inputs=Path(supplied);image=request.config.getoption('--kernel-image')
     raw=request.config.getoption('--guest-results');raw.mkdir(parents=True,exist_ok=True)

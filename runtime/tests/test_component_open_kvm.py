@@ -3,7 +3,6 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 import pytest
@@ -11,13 +10,12 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-def test_component_open(request,tmp_path):
-    supplied=os.environ.get('RT_COMPONENT_OPEN_INPUTS')
+def test_component_open(request,tmp_path, *, supplied=None, mode='candidate'):
     if not supplied:pytest.skip('set RT_COMPONENT_OPEN_INPUTS to prepared open inputs')
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');raw=request.config.getoption('--guest-results')
     assert image and raw
     raw.mkdir(parents=True,exist_ok=True)
-    mode=os.environ.get('RT_COMPONENT_OPEN_MODE','candidate');assert mode in ['baseline','candidate']
+    assert mode in ['baseline','candidate']
     memory=subprocess.check_output(['free','-g'],text=True);(raw/'memory.txt').write_text(memory);assert int(memory.splitlines()[1].split()[-1])>=6
     files={n:inputs/n for n in ['python-runtime.tar.gz','fixture.ko','catalog.json','linux.o','linux-second.o','linux-success.o','leaf.o','proxy.o','libcomponent.so','libobserver.so','observer.o']}
     launch='''/bin/busybox ln -s busybox /bin/sh

@@ -10,8 +10,7 @@ from tools.kvm_guest import guest
 from tools.common import run_recorded
 ROOT=Path(__file__).resolve().parents[2]
 @pytest.mark.guest
-def test_pointer_globals(request,tmp_path):
-    supplied=os.environ.get('EBPFOS_POINTER_GLOBALS_MODULE')
+def test_pointer_globals(request,tmp_path, *, supplied=None):
     if not supplied:pytest.skip('set EBPFOS_POINTER_GLOBALS_MODULE to the matched fixture module')
     module=Path(supplied)
     btf=Path(os.environ['EBPFOS_POINTER_GLOBALS_BTF'])

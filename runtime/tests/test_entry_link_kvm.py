@@ -3,7 +3,6 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import subprocess
 
@@ -13,10 +12,9 @@ from tools.kvm_guest import guest
 
 
 @pytest.mark.guest
-def test_entry_link_transactions(request, tmp_path):
+def test_entry_link_transactions(request, tmp_path, *, supplied=None, entry_link_trusted=None):
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')
-    supplied = os.environ.get('EBPFOS_ENTRY_LINK_INPUTS')
     if not supplied:
         pytest.skip('set EBPFOS_ENTRY_LINK_INPUTS to the prepared entry-link module and tools')
     inputs = Path(supplied)
@@ -29,7 +27,7 @@ def test_entry_link_transactions(request, tmp_path):
     memory = subprocess.check_output(['free', '-g'], text=True)
     (output / 'memory-kvm.txt').write_text(memory)
     assert int(memory.splitlines()[1].split()[-1]) >= 6
-    trusted = os.environ.get('EBPFOS_ENTRY_LINK_TRUSTED') == '1'
+    trusted = entry_link_trusted == '1'
     if trusted:
         files['pointer.o'] = inputs / 'pointer.o'
     launch = '''/bin/busybox ln -s busybox /bin/sh

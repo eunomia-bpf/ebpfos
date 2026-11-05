@@ -5,8 +5,7 @@ import re
 import subprocess
 
 
-def test_native_provider_memory_contracts(tmp_path):
-    supplied = os.environ.get('NATIVE_MEMORY_CONTRACTS_PLUGIN')
+def test_native_provider_memory_contracts(tmp_path, *, supplied=None, production=None):
     if supplied:
         plugin = Path(supplied)
     else:
@@ -121,7 +120,6 @@ N word indirect(word (*reader)(const word *), const word *p) { return reader(p);
     tails={'variadic_unused','variadic_pointer','variadic_forward','variadic_helper'}
     assert contracts(after,'native:variadic_tail_unused')==tails
     assert contracts(again,'native:variadic_tail_unused')==tails
-    production = os.environ.get('NATIVE_RETENTION_PLUGIN')
     if not production:
         from tests.toolchain import build
         production = build('native_set/native_retention.cpp', plugin=True)
