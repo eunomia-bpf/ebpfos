@@ -396,12 +396,6 @@ def run(config, output, *, image, jobs=2, batch_size=32, resume=False):
     if not resume:
         (output/'config.json').write_text(json.dumps(dict(recipe,
             image=str(image), jobs=jobs, batch_size=batch_size), indent=2)+'\n')
-    def digest(path):
-        result = hashlib.sha256()
-        with Path(path).open('rb') as stream:
-            for block in iter(lambda: stream.read(1024*1024), b''):
-                result.update(block)
-        return result.hexdigest()
     if not resume:
         with ExitStack() as hash_inputs:
             identity = dict(image_sha256=hashlib.file_digest(hash_inputs.enter_context(Path(image).open('rb')), 'sha256').hexdigest(), source_ir_sha256=hashlib.file_digest(hash_inputs.enter_context(Path(source).open('rb')), 'sha256').hexdigest(),

@@ -20,9 +20,6 @@ from kvm_guest import GuestProcess
 from kvm_guest.command import qemu_command
 
 
-def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)

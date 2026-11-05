@@ -9,13 +9,6 @@ import shutil
 import subprocess
 
 
-def digest(path):
-    sha = hashlib.sha256()
-    with path.open("rb") as stream:
-        for block in iter(lambda: stream.read(1 << 20), b""):
-            sha.update(block)
-    return sha.hexdigest()
-
 
 def bitcode_for_object(build, object_path, out):
     source = build / object_path

@@ -10,10 +10,6 @@ from contextlib import ExitStack
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def digest(path):
-    with path.open('rb') as source:
-        return hashlib.file_digest(source, 'sha256').hexdigest()
-
 
 import pytest
 
