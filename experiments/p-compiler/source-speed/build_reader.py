@@ -6,6 +6,7 @@ import shutil
 from pathlib import Path
 import shlex
 import sys
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
@@ -39,6 +40,16 @@ def main():
     os.environ['CXXFLAGS'] = (os.environ.get('CXXFLAGS', '')+' '+
                              shlex.join(['-ivfsoverlay', str(overlay)])).strip()
     cxx = str(compiler)
+    with toolchain.configured(source_root=args.source_root, cxx=cxx) as work:
+        # The standard build captures its sources before compilation. Redirect
+        # those include paths too, retaining every other captured header.
+        overlay.write_text(json.dumps(dict(version=0, **{'use-external-names': False},
+            roots=[dict(type='file', name=str(base/name),
+                        **{'external-contents': str(ROOT/name)})
+                   for base in (args.source_root.resolve(), work/'source')
+                   for name in headers]))+'\n')
+        subprocess.run(['ninja', '-C', str(work), '-t', 'clean',
+                        'kernel-globals.so', 'types.so'], check=True)
     for name in ('kernel-globals.so', 'types.so'):
         toolchain.install(name, output/name, source_root=args.source_root, cxx=cxx)
     print(output, flush=True)
