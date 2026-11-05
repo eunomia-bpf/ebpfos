@@ -151,3 +151,11 @@ exception-decoder-first-koperation-selected-source,pass,17.354336959309876,resul
 exception-decoder-first-koperation-composition,pass,19.32646442949772,results/link-kop-first-decoder-20261104/compose-status.json
 exception-decoder-first-koperation-global-sequence,pass,9.132911681197584,results/link-kop-first-decoder-20261104/sequence-kvm-status.json
 exception-decoder-first-koperation-global-state,pass,38.9351727925241,results/link-kop-first-decoder-20261104/state-kvm-status.json
+complete-matching-source,pass,5924.744643273763,results/link-kop-first-decoder-20261104/full-source-status.json
+complete-matching-catalog,pass,720.5064680147916,results/link-kop-first-decoder-20261104/full-discovery-status.json
+retired-resume-recipe-before,fail,3.4250794174149632,results/link-kop-first-decoder-20261104/full-compose-previous-000/full-compose-status.json
+retired-resume-recipe-host,pass,105.34,results/link-kop-first-decoder-20261104/legacy-host.xml
+retired-resume-recipe-selected-source,pass,2.009923261590302,results/link-runtime-legacy-recipe-20261105/source-status.json
+retired-resume-recipe-composition,pass,8.988748439587653,results/link-runtime-legacy-recipe-20261105/compose-status.json
+retired-resume-recipe-global-sequence,pass,44.18544923327863,results/link-runtime-legacy-recipe-20261105/sequence-kvm-status.json
+retired-resume-recipe-global-state,pass,41.02757965680212,results/link-runtime-legacy-recipe-20261105/state-kvm-status.json

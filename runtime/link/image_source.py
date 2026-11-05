@@ -206,6 +206,9 @@ def main():
     config = json.loads(args.config.read_text())
     catalog = Components.open(config.pop('catalog'))
     source = config.pop('source_ir', None)
+    # Retained recipes may name the retired lower-level resume layer. Its
+    # removal does not make those compiler inputs invalid; compile normally.
+    config.pop('resume', None)
     compile_components(catalog, source, args.out, **config)
 
 

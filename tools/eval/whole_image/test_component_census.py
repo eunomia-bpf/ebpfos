@@ -8,6 +8,19 @@ from tools.eval.whole_image.component_census import compile_catalog, failed_memb
 
 
 def test_component_object_keeps_entries_and_private_members(tmp_path):
+    import json
+    from unittest.mock import patch
+    from runtime.link import image_source
+    legacy_catalog = tmp_path/'legacy-catalog.json'
+    Components(dict(components=[])).write(legacy_catalog)
+    legacy_recipe = tmp_path/'legacy-recipe.json'
+    legacy_recipe.write_text(json.dumps(dict(catalog=str(legacy_catalog),
+        driver='driver', packager='packager', resume=True)))
+    with patch.object(image_source, 'compile_components', autospec=True) as compile_inputs, \
+         patch('sys.argv', ['image_source', '--config', str(legacy_recipe),
+                           '--out', str(tmp_path/'legacy-output')]):
+        image_source.main()
+    assert compile_inputs.call_args.kwargs == dict(driver='driver', packager='packager')
     source = tmp_path/'source.c'
     source.write_text('long helper(long x){return x+1;} '
                       'long first(long x){return helper(x)*3;} '
@@ -29,7 +42,6 @@ def test_component_object_keeps_entries_and_private_members(tmp_path):
         storage=['opt-18', '-passes=verify', '{input}', '-o', '{output}'],
         driver=build('whole_kernel/batch_driver.cpp'), packager=build('component_link/native_component.cpp'))
     catalog = Components(dict(components=[component]))
-    from unittest.mock import patch
     with patch('tools.kvm_guest.available_memory_gib', side_effect=[12, 11, 12]), \
          patch('tools.kvm_guest.time.sleep') as memory_wait:
         entries, native = compile_catalog(catalog, ir, output, **options)
@@ -66,7 +78,6 @@ def test_component_object_keeps_entries_and_private_members(tmp_path):
     assert 'missing source member' in (missing_output/'part-0/extract.log').read_text()
     # Promoting a private member must rebase its local scopes without cloning
     # compile units reached through a callee inlined from another source file.
-    import json
     inner, private = tmp_path/'inner.c', tmp_path/'private.c'
     inner.write_text('__attribute__((always_inline)) long inner(long x){return x+7;}')
     private.write_text('extern long inner(long); '

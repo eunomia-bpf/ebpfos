@@ -627,3 +627,24 @@ The same host control then exposed an instruction-zero KOperation regression in 
 The instruction-zero KOperation is a decoder host control, not a claim of KOperation fault recovery in a guest. The repeated KVM checks exercise the same decoder's ordinary-bytecode handling and actual Source publication/execution. The interrupted native controller has no fabricated terminal timing; its log retains the completed Kbuild, and the refreshed image is booted by these real checks.
 
 Limits and conclusion: optional exception decoding no longer makes ordinary bytecode fail the JIT's exception-table accounting. The prior trivial-probe failure is repaired, and the finite matching global runtime route now passes loading, publication, actual sequence execution, native output comparison and independent sequence-entry restoration. Only selected callable components are exercised; all inline holders and complete runtime execution remain unqualified. The operator explicitly lifts the test-lock requirement for the sole complete runtime continuation: it starts after a fresh12GiB preflight, without waiting for rung6. It uses the shared Source compiler's default concurrency and reuses the offline cache read-only. Complete execution has no result yet; the first real failure will drive the next generic repair. No coverage numbers are measured or reported by LINK, and LIVE's AOT live-replacement work is untouched.
+
+## Retained recipes after removal of component resume, 2026-11-05
+
+Question: can the complete runtime route consume retained recipes after the unused lower-level resume interface is removed, while keeping the removal intact?
+
+Setup: the same matching Native1-derived ftrace image, optimized Source/startup modules and regular global-types compiler profile. The operator explicitly authorizes the sole complete run without the test lock after a12GiB memory preflight. Complete Source emission and catalog discovery finish successfully. The first composition attempt then exits before compiling anything: `compile_components() got an unexpected keyword argument 'resume'`. TREEe8142f039f removed that unused parameter while older recipes still carry it. This is a recipe/API compatibility error, not a compiler or verifier rejection.
+
+The existing image-source command now discards that retired configuration field and compiles normally. It restores no component resume API, completion-file probe, refusal or validator. The existing host case uses a retained JSON recipe with `resume: true` and the real command parser, then retains its actual compiler-product tests. The matching finite global KVM route uses the older `resume: false` recipe and exercises actual compiled sequence output, entry-byte restoration, state publication and native workload agreement. The committed controller reuses the existing successful Source/discovery command receipts when retrying the same unchanged input set.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Complete Source emission | Pass,5924.7446s | `results/link-kop-first-decoder-20261104/full-source-status.json` |
+| Complete catalog discovery | Pass,720.5065s | same run, `full-discovery-status.json` |
+| First full composition | TypeError before compiler invocation,3.4251s | same run, `full-compose-previous-000/` |
+| Existing host case with legacy recipe parsing | Pass,105.34s pytest window | same run, `legacy-host.xml` |
+| Selected Source emission through the current route | Pass,2.0099s | `results/link-runtime-legacy-recipe-20261105/source-status.json` |
+| Shared component composition with the retained recipe | Pass,8.9887s | same run, `compose-status.json` |
+| Global sequence output and independent entry-byte restoration | Pass,44.1854s outer invocation | same run, `sequence-kvm-status.json`, `sequence-kvm/` |
+| Global state publication/detach and native workload parity | Pass,41.0276s outer invocation | same run, `state-kvm-status.json`, `state-kvm/comparison.csv` |
+
+Limits and conclusion: retained recipes no longer stop the runtime route at the retired option, and the complete retry has entered real component compilation using the completed Source/catalog outputs. The repeated finite checks remain finite; they do not establish complete publication or inline-holder closure. The complete retry is still running, and no full KVM pass or measurement is claimed. The original native/Source capture, final lowered units, objects and diagnostics are retained; regenerable per-unit extraction copies were retired after their Source job finished. LIVE retains AOT live replacement and MEASURE retains the six numbers.

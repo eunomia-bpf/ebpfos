@@ -257,6 +257,13 @@
     "keep_native": false,
     "scope": "Actual decoder host control, including first-instruction KOperation metadata, and fresh matching native/Source capture. Repeated global sequence execution/entry-byte restoration and state publication/native parity/detach pass. Operator authorizes the sole complete continuation without the test lock after 12GiB memory preflight; no complete acceptance or measurement yet."
   },
+  "retired_resume_recipe_20261105": {
+    "raw": "results/link-runtime-legacy-recipe-20261105",
+    "complete_raw": "results/link-kop-first-decoder-20261104",
+    "inputs": "/workspaces/nums-inputs/build/runtime-native-ftrace",
+    "guest_memory_mib": 2048,
+    "scope": "Discard the retired lower-level resume recipe field; normal compilation and finite global KVM publication/restoration pass. Complete Source/catalog pass; full component composition retry active without the test lock, with 12GiB preflight. No complete acceptance or measurement."
+  },
   "native1_ftrace_global_probe_20261104": {
     "raw": "results/link-native1-ftrace-20261104",
     "inputs": "/workspaces/nums-inputs/build/runtime-native-ftrace",
