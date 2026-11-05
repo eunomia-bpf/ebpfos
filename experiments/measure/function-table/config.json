@@ -4,6 +4,23 @@
   "row_declarations": "docs/testing.md",
   "sources": ["results/function-checks/*/*.json", "documented-check JUnit XML", "saved rung function-check command/status pairs", "experiments/measure/**/result.json"],
   "runs_compiler_or_guest": false,
+  "rules_boundary": {
+    "commit": "d5ace3408fdac86a65f199c8ac8a86a712ef52a3",
+    "utc": "2026-11-05T01:25:18+00:00"
+  },
+  "performance_evidence": [
+    "experiments/perf/2026-11-02-rung1/applications/extended-results.csv",
+    "experiments/perf/2026-11-02-rung1/applications/extended-comparison.csv",
+    "experiments/perf/2026-11-02-rung1/applications/extended-config.json",
+    "experiments/perf/2026-11-03-rung2/results.csv",
+    "experiments/perf/2026-11-03-rung2/comparison.csv",
+    "experiments/perf/2026-11-03-rung2/setup.json",
+    "experiments/perf/2026-11-03-rung2/config.json",
+    "experiments/usecases/uc1-specialized/results.csv",
+    "experiments/usecases/uc2-agent-self-change/steady.csv",
+    "results/perf-2026-11-02-rung1.tar.gz",
+    "results/perf-2026-11-03-rung2.tar.gz"
+  ],
   "row_scopes": {
     "runtime/tests/test_aot_live_kvm.py::test_source_live_replace[runtime-view]": "Configured producer runtime transaction; finite global Source evidence is reported separately below"
   },
@@ -70,6 +87,39 @@
       "command": "results/rung3-filesystems/full-source/B-command.json",
       "context": "results/rung3-filesystems/full-source/rung3-acceptance.json",
       "raw": "results/rung3-filesystems/full-source"
+    },
+    {
+      "nodeid": "tools/aot/test_rung.py::test_rung_source_compiles_and_loads[4]",
+      "status": "results/rung4-isolation/full-source/A-status.json",
+      "command": "results/rung4-isolation/full-source/A-command.json",
+      "context": "results/rung4-isolation/full-source/corrected-A-acceptance.json",
+      "input_receipt": "results/rung4-isolation/full-source/A-owner.json",
+      "input_field": "scope",
+      "image_receipts": ["results/rung4-isolation/full-source/compile-04-isolation/4-command.json"],
+      "raw": "results/rung4-isolation/full-source"
+    },
+    {
+      "nodeid": "tools/aot/test_rung.py::test_rung_aot_boot_matches_native[4]",
+      "status": "results/rung4-isolation/full-source/B-status.json",
+      "command": "results/rung4-isolation/full-source/B-command.json",
+      "context": "results/rung4-isolation/full-source/rung4-acceptance.json",
+      "input_receipt": "results/rung4-isolation/full-source/boot-04-isolation/config.json",
+      "input_field": "kernel_source_note",
+      "image_receipts": [
+        "results/rung4-isolation/full-source/boot-04-isolation/00-native-command.json.gz",
+        "results/rung4-isolation/full-source/boot-04-isolation/00-aot-command.json.gz"
+      ],
+      "raw": "results/rung4-isolation/full-source"
+    },
+    {
+      "nodeid": "tools/aot/test_rung.py::test_rung_aot_boot_matches_native[5]",
+      "observed_images": true,
+      "status": "results/rung5-bpf/full-source/recheck-20261104T194933Z/B-status.json",
+      "command": "results/rung5-bpf/full-source/recheck-20261104T194933Z/B-command.json",
+      "context": "results/rung5-bpf/full-source/recheck-20261104T194933Z/B-validation.json",
+      "input_receipt": "results/rung5-bpf/full-source/recheck-20261104T194933Z/boot-05-bpf/config.json",
+      "input_field": "kernel_source_note",
+      "raw": "results/rung5-bpf/full-source/recheck-20261104T194933Z"
     },
     {
       "nodeid": "rung3:corrected-replay",

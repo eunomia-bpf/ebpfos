@@ -372,6 +372,7 @@ class Measurement(unittest.TestCase):
             (root/'docs/testing.md').write_text(
                 '| Function | Marked KVM test | Scope |\n'
                 '| Compile per rung (A) | `tools/aot/test_rung.py::test_rung_source_compiles_and_loads` | corpus |\n'
+                '| Performance baseline | `tools/aot/test_rung.py::test_native_aot_performance_baseline` | timings |\n'
                 '| Runtime path | `runtime/tests/test_aot_live_kvm.py::test_source_live_replace[runtime-view]` | live |\n')
             output = root/'docs/function-status.md'
             functions.refresh(root)
@@ -434,7 +435,8 @@ class Measurement(unittest.TestCase):
             (measured/'config.json').write_text(json.dumps(dict(measurement_rung='01-minimal')))
             (measured.parent/'today.csv').write_text('record,metric,value,cause\nsummary,definitions,2,\nsummary,verified,0,\n')
             functions.refresh(root)
-            self.assertIn('Rung 1 verified share | passed; 0/2', output.read_text())
+            self.assertIn('Rung 1 verified share | 0/2; rules unrecorded', output.read_text())
+            self.assertNotIn('verified share | passed', output.read_text())
             journal = root/'child-events.jsonl'
             token = functions.ACTIVE.set(None)
             try:
@@ -519,6 +521,39 @@ class Measurement(unittest.TestCase):
             archive_status(9)
             functions.refresh(root, importing=True)
             self.assertIn('Rung 4 A | failed | accepted cohort', output.read_text())
+            # Historical timings remain discoverable without inventing a
+            # function-check pass or a tested commit from a publication hash.
+            timings = root/'experiments/perf/history/results.csv'
+            timings.parent.mkdir(parents=True)
+            timings.write_text('image,seconds,rc\nnative,1,0\naot,2,0\n')
+            selected['performance_evidence'] = [str(timings.relative_to(root)), 'missing.csv']
+            selected['rules_boundary'] = dict(commit='d5ace3408f', utc='2026-11-05T01:25:18+00:00')
+            selection.write_text(json.dumps(selected))
+            functions.refresh(root)
+            self.assertIn('Performance baseline | timings recorded; function-check receipt missing', output.read_text())
+            self.assertIn('tested commits, run elapsed time and input freshness unrecorded', output.read_text())
+            self.assertEqual(functions.measurement_rules(root, dict(timestamp='2026-11-04T00:00:00+00:00')),
+                             'old rules, not comparable')
+            self.assertEqual(functions.measurement_rules(root, dict(timestamp='2026-11-07T00:00:00+00:00')),
+                             'rules unrecorded')
+            # Companion metadata contributes only explicit values. A repair
+            # commit in prose is never substituted for the tested identity.
+            context.write_text(json.dumps(dict(repository=dict(commit='actual-tested', drafts='pending.py'),
+                at='2026-11-04T20:00:00+00:00', kernel_source_note='Retained source; includes repair deadbeef',
+                versions={'native': 'paired B guest version'})))
+            image_command = raw/'guest-command.json.gz'
+            import gzip
+            image_command.write_bytes(gzip.compress(json.dumps(dict(argv=['qemu', '-kernel', 'actual-image'])).encode()))
+            accepted.update(input_receipt=context.name, input_field='kernel_source_note',
+                            image_receipts=[str(image_command.relative_to(root))])
+            selection.write_text(json.dumps(selected))
+            functions.refresh(root)
+            text = output.read_text()
+            self.assertIn('actual-tested + drafts (receipt)', text)
+            self.assertIn('Retained source; includes repair deadbeef', text)
+            self.assertIn('unrecorded / actual-image', text)
+            self.assertNotIn('paired B guest version', text)
+            self.assertIn('2026-11-04T20:00:00+00:00', text)
 
     def test_failed_boot_and_missing_compile_receipt_are_unknown(self):
         rows = list(measure.definition_rows([dict(id='0', function='f')], {},

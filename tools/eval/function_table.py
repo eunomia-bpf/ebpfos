@@ -22,7 +22,8 @@ ACTIVE = ContextVar('function_receipt', default=None)
 
 def load(path):
     try:
-        return json.loads(Path(path).read_text())
+        path = Path(path)
+        return json.loads(gzip.decompress(path.read_bytes()) if path.suffix == '.gz' else path.read_text())
     except (OSError, ValueError):
         return None
 
@@ -168,7 +169,8 @@ def configured_receipts(root, *, importing=False):
                    input_use=descriptor.get('input_use', 'unrecorded'),
                    repository=dict(commit=command.get('commit', 'unrecorded')) if isinstance(command, dict) else {},
                    images=[], raw=descriptor.get('raw', ''), order=0,
-                   timestamp=context.get('utc', context.get('observed_utc', command.get('utc', 'unrecorded') if isinstance(command, dict) else 'unrecorded')),
+                   timestamp=context.get('utc', context.get('observed_utc', context.get('at', context.get('time',
+                             command.get('utc', 'unrecorded') if isinstance(command, dict) else 'unrecorded')))),
                    receipt=status_ref, seconds=None, outcome='no receipt', first_failure='')
         if descriptor.get('junit'):
             cases = list(junit_rows(root/descriptor['junit']))
@@ -193,17 +195,65 @@ def configured_receipts(root, *, importing=False):
         if descriptor.get('observed_images'):
             for name, version in context.get('versions', {}).items():
                 row['images'].append(dict(image=name, version=version))
-        argv = command.get('argv', []) if isinstance(command, dict) else command
-        for index, argument in enumerate(argv):
-            if argument == '--kernel-image' and index+1 < len(argv):
-                row['images'].append(dict(image=argv[index+1]))
-            elif argument.startswith('KERNEL_IMAGE='):
-                row['images'].append(dict(image=argument.split('=', 1)[1]))
+            for arm in context.get('arms', {}).values():
+                row['images'].append(dict(image=arm.get('image', arm.get('kernel')),
+                                          version=arm.get('version')))
+        for data in (status, context, command):
+            if not isinstance(data, dict):
+                continue
+            identity = data.get('repository', {})
+            commit = identity.get('commit') or data.get('repository_commit') or data.get('commit')
+            if commit:
+                row['repository'] = dict(identity, commit=commit)
+            if data.get('input_use'):
+                row['input_use'] = data['input_use']
+        input_ref = descriptor.get('input_receipt')
+        if input_ref:
+            data = document(input_ref) or {}
+            note = data.get(descriptor.get('input_field', 'input_use'))
+            if note:
+                row['input_use'] = note
+                row.setdefault('evidence', []).append(input_ref)
+        for data in [command, *(document(ref) for ref in descriptor.get('image_receipts', []))]:
+            argv = data.get('argv', []) if isinstance(data, dict) else data or []
+            for index, argument in enumerate(argv):
+                if argument in ('--kernel-image', '-kernel') and index+1 < len(argv):
+                    row['images'].append(dict(image=argv[index+1]))
+                elif argument.startswith('KERNEL_IMAGE='):
+                    row['images'].append(dict(image=argument.split('=', 1)[1]))
+        row.setdefault('evidence', []).extend(descriptor.get('image_receipts', []))
+        if descriptor.get('context'):
+            row['evidence'].append(descriptor['context'])
         # Compact TEST timestamps describe execution, not publication commits.
         if re.fullmatch(r'\d{8}T\d{6}Z', row['timestamp']):
             from datetime import datetime, timezone
             row['timestamp'] = datetime.strptime(row['timestamp'], '%Y%m%dT%H%M%SZ').replace(tzinfo=timezone.utc).isoformat()
         yield row
+
+
+def performance_evidence(root):
+    """Retained timings are evidence, even without a normalized function check.
+
+    Do not turn workload measurements into a fabricated test pass. A later
+    real function-check receipt takes precedence over this undated fallback.
+    """
+    config = load(root/'experiments/measure/function-table/config.json') or {}
+    artifacts = []
+    has_timings = False
+    for source in config.get('performance_evidence', []):
+        path = root/source
+        if path.is_file():
+            artifacts.append(source)
+            if path.suffix == '.csv':
+                with path.open() as stream:
+                    table = csv.DictReader(stream)
+                    has_timings |= 'seconds' in (table.fieldnames or []) and next(table, None) is not None
+    if has_timings:
+        yield dict(nodeid='tools/aot/test_rung.py::test_native_aot_performance_baseline',
+                   outcome='timings recorded; function-check receipt missing', order=-1,
+                   receipt=artifacts[0], evidence=artifacts[1:], images=[], repository={},
+                   scope='Historical AOT/native and scoped use-case results; see linked configurations and setup receipts',
+                   first_failure='Function-check verdict, tested commits, run elapsed time and input freshness unrecorded in timing tables')
 
 
 def legacy_receipts(root):
@@ -298,7 +348,8 @@ def measurement_receipts(root):
 
 
 def read_receipts(root, *, importing=False):
-    receipts = list(legacy_receipts(root))+list(junit_receipts(root))+list(measurement_receipts(root))
+    receipts = (list(legacy_receipts(root))+list(junit_receipts(root))+
+                list(measurement_receipts(root))+list(performance_evidence(root)))
     for path in (root/'results/function-checks').glob('*/*.json'):
         data = load(path)
         if isinstance(data, dict) and data.get('producer') == 'pytest:function_check':
@@ -348,6 +399,30 @@ def image_caption(row):
     return ', '.join(commits or ['unrecorded'])+(' / '+', '.join(names) if names else '')
 
 
+def measurement_rules(root, row):
+    """Label historical measurements without treating a later read as a rebuild."""
+    boundary = (load(root/'experiments/measure/function-table/config.json') or {}).get('rules_boundary', {})
+    if not boundary:
+        return 'rules unrecorded'
+    commit = row.get('repository', {}).get('commit')
+    if commit and commit != 'unrecorded':
+        for older, newer, label in ((boundary['commit'], commit, 'at/after '+boundary['commit'][:10]),
+                                     (commit, boundary['commit'], 'old rules, not comparable')):
+            result = subprocess.run(['git', 'merge-base', '--is-ancestor', older, newer],
+                                    cwd=root, capture_output=True)
+            if result.returncode == 0:
+                return label
+    # A receipt predating removal necessarily used old rules. A later receipt
+    # alone says nothing about when its retained compiler inputs were built.
+    from datetime import datetime
+    try:
+        if datetime.fromisoformat(row['timestamp']) < datetime.fromisoformat(boundary['utc']):
+            return 'old rules, not comparable'
+    except (KeyError, ValueError, TypeError):
+        pass
+    return 'rules unrecorded'
+
+
 def render(root, output, receipts):
     rows = catalog(root)
     rows += [(f'Rung {level} verified share', f'measure:verified:{level}') for level in range(1, 7)]
@@ -388,7 +463,8 @@ def render(root, output, receipts):
         outcome = row.get('outcome', 'unrecorded')
         summary = row.get('summary', {})
         if nodeid.startswith('measure:'):
-            outcome += '; '+str(summary.get('verified') or 'unknown')+'/'+str(summary.get('definitions') or 'unknown')
+            outcome = (str(summary.get('verified', 'unknown'))+'/'+str(summary.get('definitions', 'unknown'))+
+                       '; '+measurement_rules(root, row))
         repository = row.get('repository', {})
         commit = repository.get('commit', 'unrecorded')
         if repository.get('drafts'):
@@ -398,10 +474,12 @@ def render(root, output, receipts):
             commit += ' → '+end
         failure = row.get('first_failure', '')
         if not failure:
-            failure = '—' if outcome.startswith('passed') or row.get('lifecycle') else 'unrecorded'
+            failure = '—' if row.get('outcome') == 'passed' or row.get('lifecycle') else 'unrecorded'
         evidence = reference(row['receipt'], root, output)
         if row.get('raw'):
             evidence += ' / '+reference(row['raw'], root, output)
+        for path in dict.fromkeys(row.get('evidence', [])):
+            evidence += ' / '+reference(path, root, output)
         scope = '; '.join(value for value in (row.get('cohort', ''), row.get('scope', '')) if value)
         timing = cell(row.get('timestamp'))+' / '+cell(row.get('seconds'))
         values = [label, outcome, scope, image_caption(row), commit, timing,
