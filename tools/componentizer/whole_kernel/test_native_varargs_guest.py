@@ -1,4 +1,6 @@
 """Real source va_start, va_arg and va_copy agree across GP/stack boundaries."""
+from functools import partial
+from tools.common import run_labeled
 import sys
 from tools import toolchain
 import argparse
@@ -33,6 +35,7 @@ def test_native_varargs_guest(guest_arguments):
         (out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
         (out / (label + '.log.gz')).write_bytes(gzip.compress(result.stdout + result.stderr))
         result.check_returncode()
+    run = partial(run_labeled, commands=commands, out=out)
 
     flags = ['clang-18', '-O2', '-g', '-gdwarf-5', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387']
     run('source', [*flags, '-emit-llvm', '-c', here / 'native_varargs_fixture.c', '-o', work / 'source.bc'])

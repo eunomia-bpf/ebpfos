@@ -1,4 +1,5 @@
 """Expose unchanged source functions through ordinary Linux GPL exports."""
+from tools.common import run_logged
 import sys
 from tools import toolchain
 import gzip
@@ -164,6 +165,11 @@ def main(arguments=None):
         retain_input(a.public_data_ir, 'public-data')
 
     def run(label, command, cwd=None):
+        command = list(map(str, command)); q = run_logged(command, out / (label + '.log.gz'), cwd=cwd, check=False, status_key='rc')
+        if q.returncode:
+            raise RuntimeError(label+': '+q.stderr.decode(errors='replace')[-2500:])
+
+    def _legacy_run(label, command, cwd=None):
         command = list(map(str, command)); q = subprocess.run(command, cwd=cwd, capture_output=True)
         (out/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=command, rc=q.returncode)).encode()+b'\n'+q.stdout+q.stderr))
         if q.returncode:

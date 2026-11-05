@@ -1,4 +1,5 @@
 """Compile changed Linux C entries with their saved Kbuild recipe into a module."""
+from tools.common import run_logged
 import argparse
 import gzip
 import json
@@ -147,6 +148,11 @@ def main(arguments=None):
     (out/(a.module+'.ko')).unlink(missing_ok=True)
     (out/'functions.tsv').unlink(missing_ok=True)
     def run(label, argv, cwd=build):
+        argv = list(map(str, argv)); r = run_logged(argv, out / (label + '.log.gz'), cwd=cwd, check=False, status_key='rc')
+        if r.returncode:
+            raise RuntimeError(label+': '+r.stderr.decode(errors='replace')[-3000:])
+
+    def _legacy_run(label, argv, cwd=build):
         argv = list(map(str, argv)); r = subprocess.run(argv, cwd=cwd, capture_output=True)
         (out/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=argv, rc=r.returncode)).encode()+b'\n'+r.stdout+r.stderr))
         if r.returncode:

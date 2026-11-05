@@ -1,4 +1,6 @@
 """Compare expanded BPF zero counts against native C inside KVM."""
+from functools import partial
+from tools.common import run_labeled
 import sys
 from tools import toolchain
 import argparse
@@ -35,6 +37,7 @@ def test_bit_counts_guest(guest_arguments):
         if not failed:
             result.check_returncode()
         return result
+    run = partial(run_labeled, commands=commands, out=out)
 
     flags = ['clang-18', '-O2', '-g', '-gdwarf-5', '-I'+str(here)]
     # Keep the same native bodies, with an LLVM function alias in the input
@@ -142,7 +145,7 @@ __attribute__((noinline)) unsigned long percpu(void) {
         run(name+'-unit-codegen', [args.codegen.resolve(), '-mcpu=v4', lowered, '-o', obj])
         assert body(whole, name) == body(ELF(obj, machine=247), name), name
     if args.before:
-        previous = run('before', [args.before.resolve(), work / 'lowered.bc', '-o', work / 'before.o'], failed=True)
+        previous = run('before', [args.before.resolve(), work / 'lowered.bc', '-o', work / 'before.o'], check=False)
         assert previous.returncode != 0 and any(message in previous.stderr for message in
             [b'unimplemented opcode', b'Cannot select'])
     run('entry', [*flags, '-target', 'bpf', '-I/usr/include/x86_64-linux-gnu',

@@ -1,4 +1,5 @@
 """Build the existing component entry tools; retain their small source closure."""
+from tools.common import run_logged
 from tools import toolchain
 from concurrent.futures import ThreadPoolExecutor
 import gzip, json, os, shutil, subprocess, tarfile
@@ -18,6 +19,12 @@ def build(work,out,compiler,jobs=4,selected_tools=None,source_root=None,source_r
         for name in selected:
             p=source/name;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(root/name,p);archive.add(p,arcname=name,recursive=False)
     def command(item):
+        name,unit,plugin=item
+        binary=toolchain.path('entry-bundle-'+name, source_root=root)
+        args=['cp',str(binary),str(tools/name)]
+        q = run_logged(args, out / (name + '.log.gz'), check=False, status_key='returncode');q.check_returncode()
+
+    def _legacy_command(item):
         name,unit,plugin=item
         binary=toolchain.path('entry-bundle-'+name, source_root=root)
         args=['cp',str(binary),str(tools/name)]

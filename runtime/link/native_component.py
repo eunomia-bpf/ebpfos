@@ -1,4 +1,5 @@
 """Build and install staged native members through the component interface."""
+from tools.common import run_logged
 import ctypes as C
 import errno
 import gzip
@@ -42,6 +43,12 @@ class NativeComponent:
         def path(key):
             return str((source.parent/Path(configuration[key])).resolve())
         def run(label, command, **kwargs):
+            command = list(map(str, command))
+            result = run_logged(command, work / (label + '.log.gz'), check=False, status_key='returncode', **kwargs)
+            if result.returncode:
+                raise RuntimeError(label+': '+(result.stdout+result.stderr).decode(errors='replace')[-4000:])
+
+        def _legacy_run(label, command, **kwargs):
             command = list(map(str, command))
             result = subprocess.run(command, capture_output=True, **kwargs)
             (work/(label+'.log.gz')).write_bytes(gzip.compress(

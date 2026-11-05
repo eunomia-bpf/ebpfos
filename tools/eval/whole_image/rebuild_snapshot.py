@@ -4,6 +4,7 @@ Old batch build/*.gz members are command logs, not executable snapshots.
 Each command can name a different committed source revision. Canonical inputs
 are borrowed; only source trees and generated tools occupy node scratch.
 """
+from tools.common import run_logged
 import argparse
 import gzip
 import hashlib
@@ -228,6 +229,20 @@ def rebuild(args):
                   scope='source-rebuilt historical tools; common libbpf, original flags; not claimed byte-identical')
     packed(args.out / 'inputs.json.gz', common)
     def run(argv):
+        name = Path(argv[argv.index('-o') + 1]).name
+        target = build / name
+        if target.exists():
+            return dict(tool=name, sha256=hashlib.sha256(target.read_bytes()).hexdigest(), resumed=True)
+        actual = rewrite(argv, sources, build, args.libbpf)
+        q = run_logged(actual, args.out / (name + '.log.gz'), cwd=ROOT, check=False, status_key='returncode')
+        q.check_returncode()
+        digest = hashlib.sha256(target.read_bytes()).hexdigest()
+        packed(args.out / (name + '-identity.json.gz'), dict(tool=name, sha256=digest,
+               recorded_sha256=identity['compiler'].get(name),
+               matches_recorded=digest == identity['compiler'].get(name)))
+        return dict(tool=name, sha256=digest, resumed=False)
+
+    def _legacy_run(argv):
         name = Path(argv[argv.index('-o') + 1]).name
         target = build / name
         if target.exists():

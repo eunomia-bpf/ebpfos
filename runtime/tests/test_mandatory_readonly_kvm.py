@@ -1,4 +1,6 @@
 """Unannotated mandatory source reads impose checked read-only entry regions."""
+from functools import partial
+from tools.common import run_recorded
 from tools import toolchain
 import csv
 import gzip
@@ -28,28 +30,39 @@ def test_mandatory_readonly(request,tmp_path, *, baseline=None):
         (output/'commands.json').write_text(json.dumps(commands,indent=2))
         assert result.returncode==expected,(argv,result.stdout,result.stderr)
         return result.stdout
+    run = partial(run_recorded, commands=commands, record=output/'commands.json', check=False)
     source=output/'source.c';source.write_bytes((ROOT/'runtime/measure/mandatory_readonly.bpf.c').read_bytes())
     loader=tmp_path/'loader'
-    run(['cc','-O2','-static',*includes,ROOT/'runtime/measure/owned_scalar_load.c',library,'-lelf','-lz','-lzstd','-o',loader])
+    _command = run(['cc','-O2','-static',*includes,ROOT/'runtime/measure/owned_scalar_load.c',library,'-lelf','-lz','-lzstd','-o',loader])
+    assert _command.returncode == 0, (_command.args, _command.stdout, _command.stderr)
     plugin=output/'producer.so'
     shutil.copy2(toolchain.path('test-btf_type_pass-plugin'),plugin)
     files={'loader':loader}
     for case in range(6):
         original=tmp_path/f'case-{case}.bc';plain=tmp_path/f'plain-{case}.o';typed=tmp_path/f'typed-{case}.bc';obj=tmp_path/f'case-{case}.o'
-        run(['clang-18','-target','bpf','-O2','-g','-fno-delete-null-pointer-checks',f'-DCASE={case}',*includes,'-emit-llvm','-c',source,'-o',original])
-        run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',original,'-o',plain])
+        _command = run(['clang-18','-target','bpf','-O2','-g','-fno-delete-null-pointer-checks',f'-DCASE={case}',*includes,'-emit-llvm','-c',source,'-o',original])
+        assert _command.returncode == 0, (_command.args, _command.stdout, _command.stderr)
+        _command = run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',original,'-o',plain])
+        assert _command.returncode == 0, (_command.args, _command.stdout, _command.stderr)
         env=dict(os.environ,EBPFOS_TYPE_BTF=str(plain))
-        run(['opt-18','-load-pass-plugin='+str(plugin),'-passes=ebpfos-btf-call-types,verify',original,'-o',typed],env)
-        run(['llvm-diff-18',original,typed])
-        run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',typed,'-o',obj]);files[obj.name]=obj
+        _command = run(['opt-18','-load-pass-plugin='+str(plugin),'-passes=ebpfos-btf-call-types,verify',original,'-o',typed],env=env)
+        assert _command.returncode == 0, (_command.args, _command.stdout, _command.stderr)
+        _command = run(['llvm-diff-18',original,typed])
+        assert _command.returncode == 0, (_command.args, _command.stdout, _command.stderr)
+        _command = run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',typed,'-o',obj])
+        assert _command.returncode == 0, (_command.args, _command.stdout, _command.stderr);files[obj.name]=obj
         if case in (0,2,5):
             native=tmp_path/f'native-{case}'
-            run(['clang-18','-O2',f'-DCASE={case}','-DNATIVE_ORACLE',*includes,source,'-o',native])
-            run([native],expected={0:7,2:9,5:12}[case])
+            _command = run(['clang-18','-O2',f'-DCASE={case}','-DNATIVE_ORACLE',*includes,source,'-o',native])
+            assert _command.returncode == 0, (_command.args, _command.stdout, _command.stderr)
+            _command = run([native],check=False)
+            assert _command.returncode == {0: 7, 2: 9, 5: 12}[case], (_command.args, _command.stdout, _command.stderr)
         if case==0 and baseline:
             before=tmp_path/'before.bc';before_obj=tmp_path/'before.o'
-            run(['opt-18','-load-pass-plugin='+baseline,'-passes=ebpfos-btf-call-types,verify',original,'-o',before],env)
-            run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',before,'-o',before_obj]);files[before_obj.name]=before_obj
+            _command = run(['opt-18','-load-pass-plugin='+baseline,'-passes=ebpfos-btf-call-types,verify',original,'-o',before],env=env)
+            assert _command.returncode == 0, (_command.args, _command.stdout, _command.stderr)
+            _command = run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',before,'-o',before_obj])
+            assert _command.returncode == 0, (_command.args, _command.stdout, _command.stderr);files[before_obj.name]=before_obj
     launch=''
     if baseline:launch+='/loader /before.o > /output/before.csv 2> /output/before.log\nmv /output/control-0.verifier /output/before.verifier\n'
     launch+='/loader --execute /case-0.o /case-2.o /case-5.o > /output/positive.csv 2> /output/positive.log\nmv /output/control-0.verifier /output/scalar.verifier\nmv /output/control-1.verifier /output/nullable.verifier\nmv /output/control-2.verifier /output/record.verifier\n'

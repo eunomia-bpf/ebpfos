@@ -1,4 +1,6 @@
 """Compare lowered native va_list operations with a real variadic C caller."""
+from functools import partial
+from tools.common import run_labeled
 import sys
 from tools import toolchain
 import argparse
@@ -33,6 +35,7 @@ def test_native_va_list_guest(guest_arguments):
         (out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
         (out / (label + '.log.gz')).write_bytes(gzip.compress(result.stdout + result.stderr))
         result.check_returncode()
+    run = partial(run_labeled, commands=commands, out=out)
 
     flags = ['clang-18', '-O2', '-g', '-gdwarf-5']
     run('source', [*flags, '-emit-llvm', '-c', here / 'native_va_list_fixture.c', '-o', work / 'source.bc'])

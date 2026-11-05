@@ -1,4 +1,6 @@
 """Original kernel storage through runtime binding and AOT object linking."""
+from functools import partial
+from tools.common import run_labeled
 from tools import toolchain
 import csv
 import gzip
@@ -43,6 +45,7 @@ def test_storage_symbols(guest_arguments):
         else:
             result.check_returncode()
         return result.stdout
+    run = partial(run_labeled, commands=commands, out=out)
 
     native = work/'native'
     native.mkdir(exist_ok=True)
@@ -54,26 +57,26 @@ def test_storage_symbols(guest_arguments):
         'CFLAGS_REMOVE_storage_symbols_fixture.o += -pg -mfentry\n')
     make = ['make', '-s', '-C', args.kernel_source.resolve(),
             'O='+str(args.kernel_build.resolve()), 'LLVM=-18', 'M='+str(native)]
-    run('native-module', [*make, 'CONFIG_DEBUG_INFO_BTF_MODULES=', '-j2', 'modules'])
+    run('native-module', [*make, 'CONFIG_DEBUG_INFO_BTF_MODULES=', '-j2', 'modules']).stdout
     original = (native/'storage_symbols_fixture.o').read_bytes()
     # Recover static linkage directly from this translation unit's native
     # object. Its section offsets are not final runtime addresses.
     run('source', ['clang-18', '-O1', '-g', '-target', 'bpf', '-emit-llvm', '-c',
-                   '-x', 'c', native/'storage_symbols_fixture.c', '-o', work/'source.bc'])
+                   '-x', 'c', native/'storage_symbols_fixture.c', '-o', work/'source.bc']).stdout
     # Retained type IDs can outlive the allocation coordinates they described.
     # Refresh those optional descriptions through the production completer;
     # unavailable coordinates must still reach ordinary symbol compilation.
-    run('storage-type-object', ['llc-18', '-march=bpf', '-filetype=obj', work/'source.bc', '-o', work/'storage-types.o'])
-    run('storage-type-data', ['llvm-objcopy-18', '--dump-section=.BTF='+str(work/'storage-types.btf'), work/'storage-types.o'])
+    run('storage-type-object', ['llc-18', '-march=bpf', '-filetype=obj', work/'source.bc', '-o', work/'storage-types.o']).stdout
+    run('storage-type-data', ['llvm-objcopy-18', '--dump-section=.BTF='+str(work/'storage-types.btf'), work/'storage-types.o']).stdout
     storage_prepare = toolchain.path('test-native_set-prepare_global_vars')
     run('prepare-storage-types', [storage_prepare, native/'storage_symbols_fixture.o',
-        work/'storage-types.btf', '--typed-storage'])
+        work/'storage-types.btf', '--typed-storage']).stdout
     completer = toolchain.path('test-native_set-append_static_vars')
     run('retained-storage', [completer, native/'storage_symbols_fixture.o', work/'storage-types.btf',
-        work/'retained-types.btf', '--retained-storage'])
+        work/'retained-types.btf', '--retained-storage']).stdout
     run('retained-storage-image', ['llvm-objcopy-18', '--add-section=.BTF='+str(work/'retained-types.btf'),
-        native/'storage_symbols_fixture.o', work/'storage-image.o'])
-    source_ir = run('source-ir', ['llvm-dis-18', work/'source.bc', '-o', '-']).decode()
+        native/'storage_symbols_fixture.o', work/'storage-image.o']).stdout
+    source_ir = run('source-ir', ['llvm-dis-18', work/'source.bc', '-o', '-']).stdout.decode()
     first, second = '@storage_file.llvm.741', '@storage_read.cache.llvm.742'
     assert first in source_ir and second in source_ir
     source_ir = source_ir.replace(first, '@temporary.static.name')
@@ -82,21 +85,21 @@ def test_storage_symbols(guest_arguments):
     plugin = args.storage_plugin.resolve() if args.storage_plugin else toolchain.path('test-native_set-kernel_global_storage_pass-plugin')
     run('storage', ['opt-18', '-load-pass-plugin='+str(plugin),
                    '-passes=ebpfos-native-kernel-globals,verify', work/'source.ll', '-o', work/'bound.bc'],
-        env={**os.environ, 'EBPFOS_NATIVE_IMAGE':str(work/'storage-image.o')})
+        env={**os.environ, 'EBPFOS_NATIVE_IMAGE':str(work/'storage-image.o')}).stdout
     include = ['-I/usr/include/x86_64-linux-gnu', '-I'+str(ROOT/'kernel/tools/lib'),
                '-I'+str(ROOT/'kernel/include/uapi')]
     run('entry', ['clang-18', '-O2', '-g', '-target', 'bpf', *include, '-emit-llvm', '-c',
-                  here/'storage_symbols_program.c', '-o', work/'entry.bc'])
-    run('link-ir', ['llvm-link-18', work/'bound.bc', work/'entry.bc', '-o', work/'program.bc'])
-    run('codegen', [args.codegen.resolve(), '-stack-size-section', work/'program.bc', '-o', work/'program.o'])
+                  here/'storage_symbols_program.c', '-o', work/'entry.bc']).stdout
+    run('link-ir', ['llvm-link-18', work/'bound.bc', work/'entry.bc', '-o', work/'program.bc']).stdout
+    run('codegen', [args.codegen.resolve(), '-stack-size-section', work/'program.bc', '-o', work/'program.o']).stdout
     (work/'frames.tsv').write_text(''.join(f'{name}\t{size}\n' for name,size in frames(work/'program.o').items()))
     addresses = [('address', 'storage_global', 'native'),
                  ('kernel-address', 'calc_load_update', 'kallsyms')]
     address_files, address_commands = {}, []
     for label, symbol, oracle in addresses:
         run(label+'-source', ['clang-18', '-O2', '-g', '-target', 'bpf', *include, '-emit-llvm', '-c',
-            '-DSTORAGE_ADDRESS_SYMBOL='+symbol, here/'storage_symbols_address.c', '-o', work/(label+'.bc')])
-        run(label+'-codegen', [args.codegen.resolve(), '-stack-size-section', work/(label+'.bc'), '-o', work/(label+'.o')])
+            '-DSTORAGE_ADDRESS_SYMBOL='+symbol, here/'storage_symbols_address.c', '-o', work/(label+'.bc')]).stdout
+        run(label+'-codegen', [args.codegen.resolve(), '-stack-size-section', work/(label+'.bc'), '-o', work/(label+'.o')]).stdout
         (work/(label+'-frames.tsv')).write_text(''.join(f'{name}\t{size}\n' for name,size in frames(work/(label+'.o')).items()))
         for name in [label+'.o', label+'-frames.tsv']:
             address_files[name] = work/name
@@ -105,7 +108,7 @@ def test_storage_symbols(guest_arguments):
         address_commands.append('mkdir /output/'+label+'\n'+expected+
             '/check /'+label+'.o /'+label+'-frames.tsv /output/'+label+' address > /output/'+label+'.stdout 2> /output/'+label+'.stderr\n')
     run('driver', ['clang++-18', '-O2', '-static', '-I'+str(WORK/'uapi'), *include,
-                   here/'storage_symbols_check.cpp', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work/'check'])
+                   here/'storage_symbols_check.cpp', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work/'check']).stdout
     base_files = {'check':work/'check', 'storage_symbols_fixture.ko':native/'storage_symbols_fixture.ko'}
     # Each module lives in a separate guest. Guest shutdown also releases it
     # on minimal configurations that do not support module unloading.
@@ -135,8 +138,9 @@ def test_storage_symbols(guest_arguments):
     source.write_bytes(read(raw/(row['file']+'.gz')))
     replacement = work/'storage_read.o'
     finish(source, replacement, [])
-    run('missing-native-storage', ['ld.lld-18', '-static', '-e', 'storage_read',
-                  replacement, '-o', work/'missing-storage'], expected_failure=True)
+    _command = run('missing-native-storage', ['ld.lld-18', '-static', '-e', 'storage_read',
+                  replacement, '-o', work/'missing-storage'], check=False)
+    assert _command.returncode != 0
     assert b'undefined symbol: storage_global' in gzip.decompress((out/'missing-native-storage.log.gz').read_bytes())
     imported = ELF(replacement)
     names = {imported.symbol_name(symbol) for symbol in imported.symbols if symbol[3] == 0}
@@ -148,23 +152,23 @@ def test_storage_symbols(guest_arguments):
     rebuilt = {'.orc_unwind', '.orc_unwind_ip', *REGENERATED}
     run('discard-stale-objtool', ['llvm-objcopy-18',
         *['--remove-section='+name for section in sorted(rebuilt) for name in [section, '.rela'+section]],
-        work/'original.o', work/'link-input.o'])
+        work/'original.o', work/'link-input.o']).stdout
     image = ELF(work/'link-input.o')
     replace_functions(image, {'storage_read':replacement})
     image.write(native/'storage_symbols_fixture.o')
     run('aot-objtool', [args.kernel_build.resolve()/'tools/objtool/objtool',
         '--hacks=jump_label', '--hacks=noinstr', '--ibt', '--mcount', '--mnop',
-        '--orc', '--static-call', '--uaccess', '--link', '--module', native/'storage_symbols_fixture.o'])
+        '--orc', '--static-call', '--uaccess', '--link', '--module', native/'storage_symbols_fixture.o']).stdout
     # Move original data in the final link, so a baked-in address cannot
     # accidentally pass because both boots reused one module placement.
     (work/'padding.S').write_text('.section .data,"aw",@progbits\n.zero 4096\n')
-    run('data-padding', ['clang-18', '-c', work/'padding.S', '-o', work/'padding.o'])
+    run('data-padding', ['clang-18', '-c', work/'padding.S', '-o', work/'padding.o']).stdout
     # Reuse Kbuild's generated module metadata and the ordinary ELF linker.
     # Rebuilding the C object here would silently restore the native body.
     run('aot-module', ['ld.lld-18', '-r', '-m', 'elf_x86_64',
         '-T', args.kernel_build.resolve()/'scripts/module.lds',
         work/'padding.o', native/'storage_symbols_fixture.o', native/'storage_symbols_fixture.mod.o', native/'.module-common.o',
-        '-o', work/'storage_symbols_fixture.ko'])
+        '-o', work/'storage_symbols_fixture.ko']).stdout
     old_module, new_module = ELF(native/'storage_symbols_fixture.ko'), ELF(work/'storage_symbols_fixture.ko')
     def storage_offset(module):
         return next(s[4] for s in module.symbols if module.symbol_name(s) == 'storage_global')

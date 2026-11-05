@@ -1,4 +1,6 @@
 """Read an initialized Linux flexible allocation in place, against native C."""
+from functools import partial
+from tools.common import run_labeled
 import sys
 from tools import toolchain
 import argparse
@@ -42,6 +44,7 @@ def test_flexible_native(guest_arguments):
         if not allow_failure:
             result.check_returncode()
         return result
+    run = partial(run_labeled, commands=commands, out=out)
 
     native = work / 'native'; native.mkdir(exist_ok=True)
     for name in ['flexible_native_reader.c', 'flexible_native_oracle.c']:
@@ -76,7 +79,7 @@ def test_flexible_native(guest_arguments):
     command = ['opt-18', '-load-pass-plugin=' + str(storage),
         '-passes=ebpfos-native-kernel-globals,verify', work / 'source.bc']
     if args.before_image:
-        result = run('before-storage', [*command, '-o', work / 'before.bc'], allow_failure=True,
+        result = run('before-storage', [*command, '-o', work / 'before.bc'], check=False,
             env={**os.environ, 'EBPFOS_NATIVE_IMAGE': str(args.before_image.resolve())})
         assert result.returncode == 0
         before_rows = json.loads(result.stdout)['bindings']

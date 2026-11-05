@@ -1,4 +1,5 @@
 """Build resident same-source native versions with the stock Linux image link."""
+from tools.common import run_logged
 import sys
 from tools import toolchain
 import argparse
@@ -166,6 +167,13 @@ def complete(arguments=None):
         if (manifest.parent/name).is_file():shutil.copyfile(manifest.parent/name,out/name)
     def run(label,command,**kwargs):
         command=list(map(str,command));data=kwargs.pop('data',None)
+        result = run_logged(command, out / (label + '.log.gz'), input=data, cwd=kwargs.pop('cwd', ROOT), check=False, status_key='rc', **kwargs)
+        print(label,result.returncode,flush=True)
+        if result.returncode:raise RuntimeError(label+': '+result.stderr.decode(errors='replace')[-2500:])
+        return result.stdout
+
+    def _legacy_run(label,command,**kwargs):
+        command=list(map(str,command));data=kwargs.pop('data',None)
         result=subprocess.run(command,input=data,capture_output=True,cwd=kwargs.pop('cwd',ROOT),**kwargs)
         (out/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=command,rc=result.returncode)).encode()+b'\n'+result.stdout+result.stderr))
         print(label,result.returncode,flush=True)
@@ -210,6 +218,16 @@ def main(arguments=None):
     context = json.loads(gzip.decompress((prepared/'source-context.json.gz').read_bytes()))
 
     def run(label, command, **kwargs):
+        command = list(map(str, command))
+        data=kwargs.pop('data',None)
+        cwd=kwargs.pop('cwd',ROOT)
+        result = run_logged(command, out / (label + '.log.gz'), cwd=cwd, input=data, check=False, status_key='rc', **kwargs)
+        print(label, result.returncode, flush=True)
+        if result.returncode:
+            raise RuntimeError(label+': '+result.stderr.decode(errors='replace')[-2500:])
+        return result.stdout
+
+    def _legacy_run(label, command, **kwargs):
         command = list(map(str, command))
         data=kwargs.pop('data',None)
         cwd=kwargs.pop('cwd',ROOT)

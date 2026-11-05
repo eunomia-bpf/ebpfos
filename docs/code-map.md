@@ -57,7 +57,7 @@ Standalone verifier work is indexed by [verifier/README.md](../verifier/README.m
 | Compiler command | `tools/compiler.py` | Dispatch the compiler's existing area commands. |
 | Runtime command | `tools/rt.py` | Expose component loading, linking, native source versions and compatibility operations. |
 | Evaluation command | `tools/eval/__main__.py`, `tools/eval/commands.py` | Dispatch evaluation to the shared compiler, runtime and guest libraries. |
-| Common host operations | `tools/common.py` | Shared command logs, text ledgers, ordered worker maps and scoped file locks. |
+| Common host operations | `tools/common.py` | Shared command logs, labeled and text ledgers, ordered worker maps and scoped file locks. |
 | Build and test entry points | `Makefile`, `conftest.py`, `pytest.ini` | Build targets, test configuration and shared collection behavior. |
 | Formal model | `formal/` | Lean definitions and proofs; its design and paper have their own owners. |
 

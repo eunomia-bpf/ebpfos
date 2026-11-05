@@ -1,4 +1,6 @@
 """Renamed C statics bind to and read the real native allocation."""
+from functools import partial
+from tools.common import run_labeled
 import sys
 from tools import toolchain
 import argparse
@@ -36,6 +38,7 @@ def test_function_static(guest_arguments):
         (out / (label + '.log.gz')).write_bytes(gzip.compress(result.stdout + result.stderr))
         result.check_returncode()
         return result
+    run = partial(run_labeled, commands=commands, out=out)
 
     # The selected object retains the real C source debug declaration.
     # No source initializer is installed in program-private map storage.

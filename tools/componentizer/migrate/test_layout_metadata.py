@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Retained source contracts must evolve with actual record layouts."""
+from tools.common import run_logged
 import argparse, gzip, json, subprocess, tempfile
 from pathlib import Path
 
@@ -7,6 +8,12 @@ def main():
  p=argparse.ArgumentParser();p.add_argument('--append',type=Path,required=True);p.add_argument('--value',type=Path,required=True);p.add_argument('--units',type=Path,required=True);p.add_argument('--imports',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
  checks=[];ordinal=0
  def run(args,success=True):
+  nonlocal ordinal
+  ordinal+=1;args=list(map(str,args));r = run_logged(args, a.out / f'{ordinal:02d}.log.gz', check=False, status_key='returncode')
+  if (r.returncode==0)!=success:raise RuntimeError(r.stderr.decode())
+  return r
+
+ def _legacy_run(args,success=True):
   nonlocal ordinal
   ordinal+=1;args=list(map(str,args));r=subprocess.run(args,capture_output=True)
   (a.out/f'{ordinal:02d}.log.gz').write_bytes(gzip.compress(json.dumps(dict(argv=args,returncode=r.returncode)).encode()+b'\n'+r.stdout+r.stderr))

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Describe compressed native integer cells without inventing source decoding."""
+from functools import partial
+from tools.common import run_labeled
 import argparse,gzip,json,subprocess,struct,shutil
 from pathlib import Path
 from tools.aot.elf import ELF
@@ -34,6 +36,7 @@ def main():
   (a.out/(label+'.log.gz')).write_bytes(gzip.compress(r.stdout+r.stderr))
   if not fail:r.check_returncode()
   return r
+ run = partial(run_labeled, commands=commands, out=a.out)
  for case in ['poc','alias','wrong-extent','init-data','no-byte','wrong-logical']:
   folder=a.out/case;folder.mkdir(exist_ok=True);text=SOURCE
   if case=='alias':text+='asm(".local encoding_alias\\n.type encoding_alias,@object\\n.set encoding_alias,ordinary\\n.size encoding_alias,1");\n'
@@ -69,7 +72,7 @@ def main():
    assert not any(x['status']=='typed kernel symbol'for x in bindings if x.get('symbol')in {'ordinary','inverse','offset','negative','wide'})
    functions=['read_ordinary','read_inverse','read_offset','read_negative','read_wide','read_direct','set_ordinary','set_inverse','set_offset','set_negative','set_wide','main']
    run(case+'-'+arm+'-bodies',['llvm-diff-18',folder/'source.bc',folder/(arm+'.bc'),*functions])
-   result=run(case+'-'+arm+'-strict',[a.globals.resolve(),folder/'source.bc',folder/(arm+'-image'),folder/(arm+'-strict.bc'),'--require-bound'],True)
+   result=run(case+'-'+arm+'-strict',[a.globals.resolve(),folder/'source.bc',folder/(arm+'-image'),folder/(arm+'-strict.bc'),'--require-bound'],check=False)
    assert result.returncode==6 and not(folder/(arm+'-strict.bc')).exists()
    run(case+'-'+arm+'-repeat',[encoder.resolve(),folder/(arm+'-image'),folder/'old.btf',folder/(arm+'-repeat.btf')])
    assert (folder/(arm+'-repeat.btf')).read_bytes()==(folder/(arm+'.btf')).read_bytes()
