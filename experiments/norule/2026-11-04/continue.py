@@ -336,7 +336,8 @@ def third():
         b=t.index('  char *source=NULL;',a)
         # Keep the existing error local used by source resolution and reuse.
         return t[:a]+'  int error;\n'+t[b:]
-    edits[path]=side_types
+    prior_side=edits[path]
+    edits[path]=lambda t:side_types(prior_side(t))
     rows.append((path,'rt_component_version_reuse_side','side storage BTF type/size/encoding equality'))
     edit(path,'rt_component_version_reuse_side','side-source identity equality',
          '  if(next->side_source&&strcmp(next->side_source,source)){free(source);close(old);return -EXDEV;}\n')
