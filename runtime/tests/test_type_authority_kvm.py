@@ -1,9 +1,11 @@
 """Verify F's default type permission without executing any task-field writer."""
+from tools import toolchain
 import csv
 import gzip
 import io
 import json
 from pathlib import Path
+import sys
 import subprocess
 
 import pytest
@@ -37,11 +39,10 @@ def test_type_authority_default(request, tmp_path):
         result.check_returncode()
 
     binder = tmp_path / 'field-authority.o'
-    build(['cc', '-O2', *includes, '-c',
-           ROOT / 'tools/componentizer/idioms/field_authority.c', '-o', binder])
+    build([sys.executable, '-m', 'tools.toolchain', 'field-authority-host-plain.o', '--output', binder])
     loader = tmp_path / 'loader'
     build(['clang++-18', '-std=c++17', '-O2', '-static', *includes,
-           ROOT / 'runtime/measure/type_authority_load.cpp', binder, library,
+           toolchain.path('guest-runtime-measure-type_authority_load.o'), binder, library,
            '-lelf', '-lz', '-lzstd', '-o', loader])
     files = {'loader': loader}
     for case in range(6):

@@ -1,7 +1,7 @@
 """Build the existing component entry tools; retain their small source closure."""
 from tools.common import run_logged, thread_map
 from tools import toolchain
-import gzip, json, os, shutil, subprocess, tarfile
+import gzip, json, os, shutil, subprocess, sys, tarfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3]
 def build(work,out,compiler,jobs=4,selected_tools=None,source_root=None,source_revision=None):
@@ -19,8 +19,8 @@ def build(work,out,compiler,jobs=4,selected_tools=None,source_root=None,source_r
             p=source/name;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(root/name,p);archive.add(p,arcname=name,recursive=False)
     def command(item):
         name,unit,plugin=item
-        binary=toolchain.path('entry-bundle-'+name, source_root=root)
-        args=['cp',str(binary),str(tools/name)]
+        args=[sys.executable, '-m', 'tools.toolchain', 'entry-bundle-'+name,
+              '--source-root', str(root), '--output', str(tools/name)]
         q = run_logged(args, out / (name + '.log.gz'), check=False, status_key='returncode');q.check_returncode()
 
     tasks=[('entry-points','entry_points.cpp',False),('export-abi','export_abi.cpp',False),('prepare.so','elf_prepare.cpp',True),('image-link','image_link.cpp',False),('field-relocate','field_relocate.cpp',False),('compiled-imports','compiled_imports.cpp',False)]

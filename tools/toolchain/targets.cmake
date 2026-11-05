@@ -1,3 +1,4 @@
+set(CLANG_CPP_LIBRARY "${LLVM_LIBRARY_DIRS}/libclang-cpp.so.18.1" CACHE FILEPATH "Clang C++ library used by frontend plugins")
 set(KERNEL_SOURCE "${PROJECT_ROOT}/kernel" CACHE PATH "Pinned kernel source used by host tools")
 # Host tools share LLVM's installed SDK and the pinned kernel's libbpf.
 # Per-target options retain the existing production and test recipes.
@@ -440,7 +441,7 @@ foreach(source IN ITEMS
   string(REGEX REPLACE "^[.][.]/" "" test_name "${test_name}")
   string(REGEX REPLACE "[.]cpp$" "" test_name "${test_name}")
   string(REPLACE "/" "-" test_name "${test_name}")
-  tool("test-${test_name}-plugin" OPT 0 EXCEPTIONS PLUGIN LIBRARIES "${LLVM_LIBRARY_DIRS}/libclang-cpp.so.18.1"
+  tool("test-${test_name}-plugin" OPT 0 EXCEPTIONS PLUGIN LIBRARIES "${CLANG_CPP_LIBRARY}"
     SOURCES "${source}" )
 endforeach()
 
@@ -541,7 +542,7 @@ tool(linker OPT 2 EXCEPTIONS INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/component_link/link.cpp tools/componentizer/btf/btf_model.cpp)
 tool(function-sections.so OPT 2 PLUGIN NO_BPF
   SOURCES tools/aot/function_sections.cpp)
-tool(aot-source-declarations.so OPT 2 PLUGIN NO_BPF LIBRARIES ${LLVM_LIBRARY_DIRS}/libclang-cpp.so.18.1
+tool(aot-source-declarations.so OPT 2 PLUGIN NO_BPF LIBRARIES "${CLANG_CPP_LIBRARY}"
   SOURCES tools/componentizer/native_set/source_declarations.cpp)
 tool(namespace-private-bodies OPT 2 NO_BPF
   SOURCES tools/componentizer/native_set/namespace_private_bodies.cpp)
@@ -571,11 +572,11 @@ tool(operations-tables OPT 1 NO_BPF
   SOURCES tools/componentizer/operations_tables.cpp)
 tool(reserve-entry-slots OPT 1 EXCEPTIONS NO_BPF
   SOURCES tools/componentizer/native_set/reserve_entry_slots.cpp)
-tool(source-declarations.so OPT 1 PLUGIN NO_BPF OPTIONS -Wl,-z,defs LIBRARIES ${LLVM_LIBRARY_DIRS}/libclang-cpp.so.18.1
+tool(source-declarations.so OPT 1 PLUGIN NO_BPF OPTIONS -Wl,-z,defs LIBRARIES "${CLANG_CPP_LIBRARY}"
   SOURCES tools/componentizer/native_set/source_declarations.cpp)
 tool(source-boundaries.so OPT 1 PLUGIN SHARED_BPF OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/native_set/source_boundaries.cpp)
-tool(source-context.so OPT 1 PLUGIN NO_BPF OPTIONS -Wl,-z,defs LIBRARIES ${LLVM_LIBRARY_DIRS}/libclang-cpp.so.18.1
+tool(source-context.so OPT 1 PLUGIN NO_BPF OPTIONS -Wl,-z,defs LIBRARIES "${CLANG_CPP_LIBRARY}"
   SOURCES tools/componentizer/native_set/source_context_effects.cpp)
 tool(native-retention.so OPT 1 PLUGIN NO_BPF OPTIONS -Wl,-z,defs
   SOURCES tools/componentizer/native_set/native_retention.cpp)
@@ -607,7 +608,7 @@ tool(complete-global-vars OPT 2 SHARED_BPF LIBRARIES dw
   SOURCES tools/componentizer/native_set/append_static_vars.cpp)
 tool(finalize-linked-storage OPT 2 SHARED_BPF
   SOURCES tools/componentizer/native_set/finalize_linked_storage.cpp)
-tool(append-function-types OPT 1 SHARED_BPF
+tool(append-function-types OPT 1 NO_LLVM SHARED_BPF
   SOURCES tools/componentizer/native_set/append_function_types.cpp)
 tool(prepare-global-vars OPT 0 NO_LLVM SHARED_BPF
   SOURCES tools/componentizer/native_set/prepare_global_vars.cpp)
@@ -625,7 +626,7 @@ tool(object-fields OPT 1 EXCEPTIONS NO_BPF
   SOURCES tools/componentizer/migrate/object_fields.cpp)
 tool(link-migration OPT 1 NO_BPF
   SOURCES tools/componentizer/migrate/link_migration.cpp)
-tool(layout-users.so OPT 1 PLUGIN NO_BPF LIBRARIES ${LLVM_LIBRARY_DIRS}/libclang-cpp.so.18.1
+tool(layout-users.so OPT 1 PLUGIN NO_BPF LIBRARIES "${CLANG_CPP_LIBRARY}"
   SOURCES tools/componentizer/migrate/layout_users.cpp)
 tool(layout-types OPT 1 EXCEPTIONS SHARED_BPF
   SOURCES tools/componentizer/migrate/layout_types.cpp tools/componentizer/btf/btf_model.cpp)
@@ -658,7 +659,7 @@ tool(legacy-subprograms.so OPT 0 PLUGIN SHARED_BPF OPTIONS -Wall -Wextra -Wno-un
 
 tool(btf-versions OPT 2 SHARED_BPF SOURCES tools/componentizer/btf/btf_versions.cpp tools/componentizer/btf/btf_model.cpp)
 
-tool(version-pass OPT 2 SHARED_BPF SOURCES tools/componentizer/migrate/version_pass.cpp tools/componentizer/btf/btf_model.cpp)
+tool(version-pass OPT 2 EXCEPTIONS SHARED_BPF SOURCES tools/componentizer/migrate/version_pass.cpp tools/componentizer/btf/btf_model.cpp)
 
 tool(btf-container.so OPT 2 PLUGIN SHARED_BPF OPTIONS -Wl,-z,defs SOURCES tools/componentizer/btf_container_pass.cpp )
 
@@ -785,7 +786,7 @@ tool(symbol-fixture OPT 1 NO_BPF SOURCES tools/componentizer/component_link/test
 target_sources(symbol-fixture PRIVATE $<TARGET_OBJECTS:graph-fixture-object>)
 add_custom_command(OUTPUT "${CMAKE_BINARY_DIR}/bin/graph-fixture.o"
   COMMAND "${CMAKE_COMMAND}" -E copy_if_different $<TARGET_OBJECTS:graph-fixture-object> "${CMAKE_BINARY_DIR}/bin/graph-fixture.o"
-  DEPENDS graph-fixture-object VERBATIM)
+  DEPENDS graph-fixture-object $<TARGET_OBJECTS:graph-fixture-object> VERBATIM)
 add_custom_target(graph-fixture.o DEPENDS "${CMAKE_BINARY_DIR}/bin/graph-fixture.o")
 add_custom_command(OUTPUT "${CMAKE_BINARY_DIR}/bin/graph-fixture-source"
   COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${graph_source}" "${CMAKE_BINARY_DIR}/bin/graph-fixture-source"
@@ -795,38 +796,6 @@ add_custom_target(graph-fixture-source DEPENDS "${CMAKE_BINARY_DIR}/bin/graph-fi
 tool(kernel-symbol-fixture OPT 0 SHARED_BPF INCLUDES "${KERNEL_SOURCE}/tools/include" SOURCES tools/componentizer/native_set/test_kernel_symbol_addresses.cpp)
 
 tool(native-source-names OPT 2 NO_LLVM SOURCES tools/componentizer/native_set/native_source_names.cpp)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 tool(guest-tools-eval-whole_image-compile_queue_driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" SOURCES tools/eval/whole_image/compile_queue_driver.cpp)
 set_target_properties(guest-tools-eval-whole_image-compile_queue_driver.o-object PROPERTIES CXX_EXTENSIONS ON)
@@ -918,6 +887,40 @@ tool(guest-tests-constant-scalar-switches-control-NATIVE.o OPT 2 OBJECT NO_LLVM 
 set_target_properties(guest-tests-constant-scalar-switches-control-NATIVE.o-object PROPERTIES CXX_EXTENSIONS ON)
 
 set_source_files_properties("${TOOL_SOURCE}/tools/componentizer/btf/btf_model.cpp" PROPERTIES COMPILE_OPTIONS -fexceptions)
+
+
+tool(guest-tools-componentizer-scope-test_callx_kvm.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" "${KERNEL_SOURCE}/tools/include/uapi" /usr/include/x86_64-linux-gnu SOURCES tools/componentizer/scope/test_callx_kvm.cpp)
+set_target_properties(guest-tools-componentizer-scope-test_callx_kvm.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+tool(guest-runtime-tests-storage_symbols_check.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" "${KERNEL_SOURCE}/tools/include/uapi" /usr/include/x86_64-linux-gnu SOURCES runtime/tests/storage_symbols_check.cpp)
+set_target_properties(guest-runtime-tests-storage_symbols_check.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+tool(guest-runtime-measure-type_authority_load.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" "${KERNEL_SOURCE}/tools/include/uapi" /usr/include/x86_64-linux-gnu SOURCES runtime/measure/type_authority_load.cpp)
+set_target_properties(guest-runtime-measure-type_authority_load.o-object PROPERTIES CXX_EXTENSIONS OFF)
+
+tool(guest-runtime-measure-owned_native_load.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" "${KERNEL_SOURCE}/tools/include/uapi" /usr/include/x86_64-linux-gnu SOURCES runtime/measure/owned_native_load.cpp)
+set_target_properties(guest-runtime-measure-owned_native_load.o-object PROPERTIES CXX_EXTENSIONS OFF)
+
+
+
+tool(baseline-sched-ext-switch OPT 2 NO_LLVM NO_BPF STATIC SOURCES tools/eval/baselines/sched_ext_switch.cpp)
+set_target_properties(baseline-sched-ext-switch PROPERTIES CXX_STANDARD 17 CXX_EXTENSIONS ON)
+tool(baseline-livepatch-control OPT 2 NO_LLVM NO_BPF STATIC SOURCES experiments/eval/livepatch-tty-20261024/control.cpp)
+set_target_properties(baseline-livepatch-control PROPERTIES CXX_STANDARD 17 CXX_EXTENSIONS ON)
+
+# These harnesses originally use the host C compiler with its default C dialect.
+find_program(HOST_CC cc REQUIRED)
+add_custom_command(OUTPUT "${CMAKE_BINARY_DIR}/bin/field-authority-host-plain.o"
+  COMMAND "${HOST_CC}" -O2 -I "${CMAKE_BINARY_DIR}/uapi"
+          -I "${KERNEL_SOURCE}/tools/lib" -I /usr/include/x86_64-linux-gnu
+          -MD -MF "${CMAKE_BINARY_DIR}/field-authority-host-plain.d"
+          -c "${TOOL_SOURCE}/tools/componentizer/idioms/field_authority.c"
+          -o "${CMAKE_BINARY_DIR}/bin/field-authority-host-plain.o"
+  DEPENDS uapi "${TOOL_SOURCE}/tools/componentizer/idioms/field_authority.c"
+          "${TOOL_SOURCE}/tools/componentizer/idioms/field_authority.h"
+  DEPFILE "${CMAKE_BINARY_DIR}/field-authority-host-plain.d" VERBATIM)
+add_custom_target(field-authority-host-plain.o DEPENDS "${CMAKE_BINARY_DIR}/bin/field-authority-host-plain.o")
+
 
 get_property(toolchain_tools GLOBAL PROPERTY EBPFOS_TOOLCHAIN_TARGETS)
 add_custom_target(toolchain ALL DEPENDS bpf-codegen pahole ${toolchain_tools})

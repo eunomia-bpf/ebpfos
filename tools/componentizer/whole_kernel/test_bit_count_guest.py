@@ -154,7 +154,7 @@ __attribute__((noinline)) unsigned long percpu(void) {
     for cpu in ['v3', 'v4']:
         run('codegen-' + cpu, [args.codegen.resolve(), '-mcpu=' + cpu, '-stack-size-section', work / 'program.bc', '-o', work / (cpu + '.o')])
     run('native', [*flags, '-c', here / 'bit_count_fixture.c', '-o', work / 'native.o'])
-    run('driver', ['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'), toolchain.path('guest-tools-componentizer-whole_kernel-bit_count_driver.o'), work / 'native.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
+    run('driver', ['clang++-18', '-O2', '-static', toolchain.path('guest-tools-componentizer-whole_kernel-bit_count_driver.o'), work / 'native.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
     guest(work / 'guest', out, args.image.resolve(),
         {'driver': work / 'driver', 'v3.o': work / 'v3.o', 'v4.o': work / 'v4.o'},
         '/driver /v3.o /v4.o /output > /output/results.csv 2> /output/stderr\necho $? >/output/rc\n',

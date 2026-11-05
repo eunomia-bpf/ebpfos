@@ -70,7 +70,7 @@ def main():
     # Preserve the upstream policy source and loader; no eBPFOS policy rewrite.
     for name in ['scx_simple.c', 'scx_simple.bpf.c']:
         packed(r / (name + '.gz'), (a.source / 'tools/sched_ext' / name).read_bytes())
-    command('control-build', ['clang++-18', '-O2', '-static', ROOT / 'experiments/eval/livepatch-tty-20261024/control.cpp', '-o', w / 'control'])
+    command('control-build', [sys.executable, '-m', 'tools.toolchain', 'baseline-livepatch-control', '--output', w / 'control'])
     files = {'scx_simple': w / 'scx_simple', 'control': w / 'control'}
     launch = '''/bin/busybox dd if=/dev/zero of=/tmp/input bs=1048576 count=16 2>/output/input.log
 /bin/busybox cat > /tmp/work.sh <<'WORK'

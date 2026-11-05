@@ -64,7 +64,7 @@ def test_function_static(guest_arguments):
     run('lower', ['opt-18', '-load-pass-plugin=' + str(lowering), '-passes=p-x86-lower,default<O2>,verify',
         work / 'linked.bc', '-o', work / 'program.bc'])
     run('codegen', [args.codegen.resolve(), '-stack-size-section', work / 'program.bc', '-o', work / 'program.o'])
-    run('driver', ['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'), toolchain.path('guest-tools-componentizer-native_set-function_static_driver.o'), work / 'oracle.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
+    run('driver', ['clang++-18', '-O2', '-static', toolchain.path('guest-tools-componentizer-native_set-function_static_driver.o'), work / 'oracle.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
     guest(work / 'guest', out, args.image.resolve(), {'driver': work / 'driver', 'program.o': work / 'program.o'},
         '/driver /program.o /output > /output/results.csv 2> /output/stderr\necho $? >/output/rc\n',
         'function-static', memory_mib=1024, timeout_seconds=180)

@@ -59,7 +59,7 @@ def test_native_varargs_guest(guest_arguments):
     frame_file = work / 'frames.tsv'
     frame_file.write_text(''.join(f'{name}\t{size}\n' for name, size in frames(work / 'program.o').items()))
     run('native', [*flags, '-DNATIVE_ORACLE', '-c', here / 'native_varargs_fixture.c', '-o', work / 'native.o'])
-    run('driver', ['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'), toolchain.path('guest-tools-componentizer-whole_kernel-native_varargs_driver.o'), work / 'native.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
+    run('driver', ['clang++-18', '-O2', '-static', toolchain.path('guest-tools-componentizer-whole_kernel-native_varargs_driver.o'), work / 'native.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
     guest(work / 'guest', out, args.image.resolve(),
         {'driver': work / 'driver', 'program.o': work / 'program.o', 'frames.tsv': frame_file},
         '/driver /program.o /output/verifier /frames.tsv > /output/results.csv 2> /output/stderr\necho $? > /output/rc\n',

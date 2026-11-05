@@ -5,6 +5,7 @@ import gzip
 import io
 import json
 from pathlib import Path
+import sys
 import statistics
 import subprocess
 
@@ -35,7 +36,7 @@ def main():
     loader.write_bytes(gzip.decompress((source / 'scx_simple.gz').read_bytes()))
     loader.chmod(0o755)
     controller = work / 'switch'
-    argv = ['clang++-18', '-O2', '-static', str(Path(__file__).with_suffix('.cpp')), '-o', str(controller)]
+    argv = [sys.executable, '-m', 'tools.toolchain', 'baseline-sched-ext-switch', '--output', str(controller)]
     compiled = subprocess.run(argv, capture_output=True)
     packed(raw / 'compile.json.gz', dict(argv=argv, returncode=compiled.returncode))
     packed(raw / 'compile.log.gz', compiled.stdout + compiled.stderr)

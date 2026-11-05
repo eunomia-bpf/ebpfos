@@ -86,12 +86,12 @@ def test_guest(guest_arguments):
     for variant in ('source', 'fixed'):
         run('control-'+variant+'-native-object', ['llc-18', '-mtriple=x86_64-pc-linux-gnu',
             '-filetype=obj', build/(variant+'.bc'), '-o', build/(variant+'.native.o')])
-        run('control-'+variant+'-native-build', ['clang++-18', '-O2', '-static', '-DNATIVE', toolchain.path('guest-tests-constant-scalar-switches-control-NATIVE.o'), build / (variant + '.native.o'), '-o', build / (variant + '.native')])
+        run('control-'+variant+'-native-build', ['clang++-18', '-O2', '-static', toolchain.path('guest-tests-constant-scalar-switches-control-NATIVE.o'), build / (variant + '.native.o'), '-o', build / (variant + '.native')])
     original = run('control-source-host', [build/'source.native'])
     assert run('control-fixed-host', [build/'fixed.native']) == original
     run('control-bpf-object', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
                              build/'fixed.bc', '-o', build/'control.o'])
-    run('control-loader', ['clang++-18', '-O2', '-static', '-I' + str(ROOT / 'kernel/tools/lib'), '-I' + str(ROOT / 'kernel/tools/include'), toolchain.path('guest-tests-constant-scalar-switches-control.o'), CANONICAL / 'libbpf-current-cc0b.a', '-lelf', '-lz', '-lzstd', '-o', build / 'control'])
+    run('control-loader', ['clang++-18', '-O2', '-static', toolchain.path('guest-tests-constant-scalar-switches-control.o'), CANONICAL / 'libbpf-current-cc0b.a', '-lelf', '-lz', '-lzstd', '-o', build / 'control'])
     spec = importlib.util.spec_from_file_location('transport', ROOT/
         'experiments/proto/archive/native-abi/koperation-instructions/run.py')
     transport = importlib.util.module_from_spec(spec)

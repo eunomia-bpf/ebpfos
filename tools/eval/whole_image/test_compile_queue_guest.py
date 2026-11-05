@@ -67,7 +67,7 @@ def test_compile_queue(guest_arguments, source_failure):
         obj = ((compiled/rows[i]['id']/'program.o').read_bytes() if source_failure else
                gzip.decompress((out/'compile/objects'/(str(i)+'.o.gz')).read_bytes()))
         (objects/(str(i)+'.o')).write_bytes(obj)
-    run_logged(['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'), toolchain.path('guest-tools-eval-whole_image-compile_queue_driver.o'), libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'))
+    run_logged(['clang++-18', '-O2', '-static', toolchain.path('guest-tools-eval-whole_image-compile_queue_driver.o'), libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'))
     guest(work/'guest',out,args.image.resolve(),{'driver':work/'driver',**{'objects/'+p.name:p for p in objects.iterdir()}},'/driver /objects /output > /output/results.csv 2> /output/stderr\necho $? > /output/rc\n','compile-queue',memory_mib=1024,timeout_seconds=180)
     raw=out/'compile-queue'
     assert gzip.decompress((raw/'rc.gz').read_bytes()).strip()==b'0'

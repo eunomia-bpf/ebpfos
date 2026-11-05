@@ -52,7 +52,7 @@ module_init(start);module_exit(stop);MODULE_LICENSE("GPL");MODULE_INFO(livepatch
     for name,data in sources.items():(w/name).write_bytes(data);packed(r/(name+'.gz'),data)
     (w/'Makefile').write_text('obj-m += call_probe.o call_live.o call_trampoline.o\n')
     command('modules',['make','-C',image,'LLVM=-18','LLVM_IAS=1','M='+str(w),'-j2','modules'])
-    command('control',['clang++-18','-O2','-static',ROOT/'experiments/eval/livepatch-tty-20261024/control.cpp','-o',w/'control'])
+    command('control',[sys.executable, '-m', 'tools.toolchain', 'baseline-livepatch-control', '--output', w/'control'])
     files={'control':w/'control',**{name+'.ko':w/(name+'.ko')for name in ['call_probe','call_live','call_trampoline']}}
     steps=[]
     for cycle in range(a.cycles):

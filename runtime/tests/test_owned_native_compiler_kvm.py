@@ -6,6 +6,7 @@ import io
 import os
 import shlex
 from pathlib import Path
+import sys
 
 import pytest
 
@@ -70,9 +71,9 @@ def test_owned_native_compiler(request, tmp_path, *, source_btf=None, kernel_bui
         assert tagged == bool(tag), arm
         files[obj.name] = obj
     binder = tmp_path / 'field.o'
-    run_recorded(['cc', '-O2', *includes, '-c', ROOT / 'tools/componentizer/idioms/field_authority.c', '-o', binder], commands, output / 'build.json')
+    run_recorded([sys.executable, '-m', 'tools.toolchain', 'field-authority-host-plain.o', '--output', binder], commands, output / 'build.json')
     loader = tmp_path / 'loader'
-    run_recorded(['clang++-18', '-std=c++17', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_native_load.cpp', binder, library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json')
+    run_recorded(['clang++-18', '-std=c++17', '-O2', '-static', *includes, toolchain.path('guest-runtime-measure-owned_native_load.o'), binder, library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json')
     files['loader'] = loader
     guest(tmp_path / 'guest', output, image.resolve(), files,
           '/loader > /output/results.csv 2> /output/loader.log\necho $? > /output/result\n',

@@ -9,5 +9,6 @@ if [ -n "${LIBBPF_ARCHIVE:-}" ]; then
 else
   set --
 fi
+set -- "$@" --cxx "${CXX:-clang++-18}" --llvm-config "${LLVM_CONFIG:-llvm-config-18}"
 PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}" "${PYTHON:-python3}" -m tools.toolchain native-targets --output "$output" "$@"
 }

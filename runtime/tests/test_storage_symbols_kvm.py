@@ -95,7 +95,7 @@ def test_storage_symbols(guest_arguments):
         address_commands.append('mkdir /output/'+label+'\n'+expected+
             '/check /'+label+'.o /'+label+'-frames.tsv /output/'+label+' address > /output/'+label+'.stdout 2> /output/'+label+'.stderr\n')
     run('driver', ['clang++-18', '-O2', '-static', '-I'+str(WORK/'uapi'), *include,
-                   here/'storage_symbols_check.cpp', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work/'check']).stdout
+                   toolchain.path('guest-runtime-tests-storage_symbols_check.o'), libbpf(), '-lelf', '-lz', '-lzstd', '-o', work/'check']).stdout
     base_files = {'check':work/'check', 'storage_symbols_fixture.ko':native/'storage_symbols_fixture.ko'}
     # Each module lives in a separate guest. Guest shutdown also releases it
     # on minimal configurations that do not support module unloading.
