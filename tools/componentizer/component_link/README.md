@@ -270,7 +270,7 @@ producer assumption, not an inferred invariant or admission rule. Original
 loads remain for LLVM to optimize, preserving volatile/atomic source effects.
 `--inline-chain=ROOT` (repeatable) keeps those entry ABIs while internalizing
 other definitions in the prepared private chain for ordinary LLVM inlining.
-This removes noinline; LLVM chooses inlining with its existing cost model.
+Source attributes, including explicit noinline, remain; LLVM uses its existing cost model.
 The separate --inline-internal option retains its existing alwaysinline behavior.
 Supply the actual callee definitions and operations-table initializer. The
 publisher still owns assumption validity, scope binding and retirement; no

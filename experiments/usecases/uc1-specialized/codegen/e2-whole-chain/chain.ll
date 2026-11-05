@@ -5,7 +5,7 @@ target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-f80:128-n8:16
 @peer_ops = constant { ptr } { ptr @peer_read }
 @selected_file = global { ptr, ptr } { ptr @peer_ops, ptr @selected_ops }
 @peer_file = global { ptr, ptr } { ptr @selected_ops, ptr @peer_ops }
-define i64 @selected_read(i64 %x) noinline {
+define i64 @selected_read(i64 %x) {
  %a = mul i64 %x, 7
  %b = add i64 %a, 13
  ret i64 %b
@@ -15,7 +15,7 @@ define i64 @peer_read(i64 %x) noinline {
  %b = sub i64 %a, 4
  ret i64 %b
 }
-define i64 @through(ptr %callback, i64 %x) noinline {
+define i64 @through(ptr %callback, i64 %x) {
  %r = call i64 %callback(i64 %x)
  ret i64 %r
 }
