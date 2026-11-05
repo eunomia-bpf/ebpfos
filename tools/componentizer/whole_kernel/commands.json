@@ -19,18 +19,6 @@
     "shell": "sh",
     "source": "build-trusted-component.sh"
   },
-  "audit-call-abi": {
-    "kind": "python",
-    "source": "audit_call_abi.py"
-  },
-  "audit-externs": {
-    "kind": "python",
-    "source": "audit_externs.py"
-  },
-  "audit-invalid-access": {
-    "kind": "python",
-    "source": "audit_invalid_access.py"
-  },
   "build": {
     "kind": "shell",
     "shell": "sh",

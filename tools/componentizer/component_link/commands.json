@@ -1,14 +1,4 @@
 {
-  "build-elf": {
-    "kind": "shell",
-    "shell": "sh",
-    "source": "build-elf.sh"
-  },
-  "build-entry": {
-    "kind": "shell",
-    "shell": "sh",
-    "source": "build-entry.sh"
-  },
   "build-link-units": {
     "kind": "shell",
     "shell": "sh",
@@ -23,10 +13,5 @@
     "kind": "shell",
     "shell": "sh",
     "source": "build-native-component.sh"
-  },
-  "build": {
-    "kind": "shell",
-    "shell": "sh",
-    "source": "build.sh"
   }
 }

@@ -9,19 +9,9 @@
     "shell": "sh",
     "source": "build.sh"
   },
-  "build-compare-records": {
-    "kind": "shell",
-    "shell": "sh",
-    "source": "build_compare_records.sh"
-  },
   "build-loops": {
     "kind": "shell",
     "shell": "sh",
     "source": "build_loops.sh"
-  },
-  "build-read-contracts": {
-    "kind": "shell",
-    "shell": "sh",
-    "source": "build_read_contracts.sh"
   }
 }

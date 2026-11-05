@@ -4,16 +4,8 @@
     "shell": "sh",
     "source": "build-native-contexts.sh"
   },
-  "compile-original-unit": {
-    "kind": "python",
-    "source": "compile_original_unit.py"
-  },
   "relink-registered-image": {
     "kind": "python",
     "source": "relink_registered_image.py"
-  },
-  "run-kvm": {
-    "kind": "python",
-    "source": "run_kvm.py"
   }
 }

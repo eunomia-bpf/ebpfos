@@ -1,8 +1,4 @@
 {
-  "btf-set8-membership": {
-    "kind": "python",
-    "source": "btf_set8_membership.py"
-  },
   "build": {
     "kind": "shell",
     "shell": "sh",
@@ -16,65 +12,9 @@
     "kind": "python",
     "source": "call_abi_pack_trial.py"
   },
-  "closure-frontier": {
-    "kind": "python",
-    "source": "closure_frontier.py"
-  },
-  "cut-sensitivity": {
-    "kind": "python",
-    "source": "cut_sensitivity.py"
-  },
-  "dynamic-key-audit": {
-    "kind": "python",
-    "source": "dynamic_key_audit.py"
-  },
-  "import-callback-target-compare": {
-    "kind": "python",
-    "source": "import_callback_target_compare.py"
-  },
-  "import-dwarf-compare": {
-    "kind": "python",
-    "source": "import_dwarf_compare.py"
-  },
-  "import-layout-compare": {
-    "kind": "python",
-    "source": "import_layout_compare.py"
-  },
-  "import-second-hop-compare": {
-    "kind": "python",
-    "source": "import_second_hop_compare.py"
-  },
-  "import-typedef-member-compare": {
-    "kind": "python",
-    "source": "import_typedef_member_compare.py"
-  },
-  "koperation-frontier": {
-    "kind": "python",
-    "source": "koperation_frontier.py"
-  },
   "koperation-image-ids": {
     "kind": "shell",
     "shell": "sh",
     "source": "koperation_image_ids.sh"
-  },
-  "koperation-smoke": {
-    "kind": "python",
-    "source": "koperation_smoke.py"
-  },
-  "module-machine-frontier": {
-    "kind": "python",
-    "source": "module_machine_frontier.py"
-  },
-  "register-frontier": {
-    "kind": "python",
-    "source": "register_frontier.py"
-  },
-  "service-btf-compare": {
-    "kind": "python",
-    "source": "service_btf_compare.py"
-  },
-  "table-use-replay": {
-    "kind": "python",
-    "source": "table_use_replay.py"
   }
 }
