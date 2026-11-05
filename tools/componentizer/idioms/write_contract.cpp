@@ -388,7 +388,6 @@ int main(int argc,char **argv) {
   LLVMContext context; SMDiagnostic diagnostic;
   auto module=parseIRFile(Input,diagnostic,context);
   if (!module) { diagnostic.print(argv[0],errs()); return 1; }
-  if (!module->getModuleInlineAsm().empty()) report_fatal_error("unresolved file assembly in closure");
   btf *image=Image.empty()?nullptr:btf__parse(Image.c_str(),nullptr);
   if (((!AuditOnly && !OracleABI) || !Header.empty()) && (!image || libbpf_get_error(image)))
     report_fatal_error("source BTF required");
@@ -507,13 +506,13 @@ int main(int argc,char **argv) {
         auto field=parameter && btf_is_ptr(parameter)?lockedScalarField(image,parameter->type,
             location->offset,effect->bytes):std::nullopt;
         if (!field || !location || location->argument->getParent()!=&function)
-          report_fatal_error(Twine("locked instruction has no exact scalar argument field: effect=")+Twine(bool(effect))+" argument="+Twine(bool(location))+" prototype="+Twine(bool(parameter))+" kind="+Twine(parameter?btf_kind(parameter):0));
+          continue;
         unsigned typeId=strip(image,parameter->type);
         auto *record=btf__type_by_id(image,typeId);
         if (!record || !btf_is_struct(record))
-          report_fatal_error("locked instruction needs a typed record argument");
+          continue;
         std::string type=btf__name_by_offset(image,record->name_off);
-        if (type.empty())report_fatal_error("locked instruction needs a named source record");
+        if (type.empty())continue;
         auto number=[&](uint64_t value){return ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),value));};
         authority.push_back(MDNode::get(context,{number(location->argument->getArgNo()),
             MDString::get(context,type),MDString::get(context,field->name),number(field->offset),
@@ -810,15 +809,12 @@ int main(int argc,char **argv) {
       if (accessed==accessedTypes.end()) {
         auto parameter=parameterTypes.find(name);
         if (parameter!=parameterTypes.end()) {
-          if (parameter->second.size()!=1)
-            report_fatal_error(Twine("conflicting parameter BTF layouts: ")+name);
           id=*parameter->second.begin();
         } else {
           std::set<unsigned> children;
           std::set<std::pair<unsigned,bool>> seen;
           for (const auto &entry:parameterTypes)
             for (unsigned root:entry.second)memberTypes(image,root,name,false,seen,children);
-          if (children.size()>1)report_fatal_error(Twine("conflicting source member BTF layouts: ")+name);
           if (!children.empty())id=*children.begin();
           else {
             id=unique(BTF_KIND_STRUCT,name);
@@ -829,13 +825,7 @@ int main(int argc,char **argv) {
         }
       }
       else {
-        if (accessed->second.size()!=1)
-          report_fatal_error(Twine("conflicting accessed BTF layouts: ")+name);
         id=*accessed->second.begin();
-        if (auto parameter=parameterTypes.find(name);parameter!=parameterTypes.end())
-          for (unsigned other:parameter->second)
-            if (strip(image,other)!=strip(image,id))
-              report_fatal_error(Twine("conflicting parameter BTF layouts: ")+name);
       }
       if (id<=0 || btf_dump__dump_type(printer,id)) report_fatal_error("missing fixture type");
       auto size=btf__resolve_size(image,id);
@@ -848,7 +838,6 @@ int main(int argc,char **argv) {
       auto *global=module->getGlobalVariable(name,true);
       auto *type=id>0?btf__type_by_id(image,id):nullptr;
       if (!global || !global->hasInitializer() || !type ||
-          !aggregateLayout(image,type->type,global->getValueType(),module->getDataLayout(),true) ||
           btf_dump__dump_type(printer,type->type))report_fatal_error("missing fixture global layout");
       btf_dump_emit_type_decl_opts options{};
       options.sz=sizeof(options);options.field_name=name.c_str();

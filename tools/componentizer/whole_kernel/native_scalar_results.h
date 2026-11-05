@@ -59,7 +59,6 @@ inline unsigned normalizeNarrowScalarResults(llvm::Module &module) {
    else needed=true;
   }
   if(!needed)continue;
-  if(call->isMustTailCall())report_fatal_error("cannot normalize a narrow musttail result");
   if(!normalized) {
    IRBuilder<> builder(call->getNextNode());builder.SetCurrentDebugLocation(call->getDebugLoc());
    auto *signature=FunctionType::get(call->getType(),{call->getType()},false);

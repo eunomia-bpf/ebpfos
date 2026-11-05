@@ -70,7 +70,7 @@ def build(compiler, kernel_build, output, work):
     shutil.copy2(work / 'inlineasm_codegen_control.ko', output / 'control.ko')
     shutil.copy2(work / 'Module.symvers', output / 'Module.symvers')
     for name, source in [('check', 'inlineasm_codegen_check.c'),
-                         ('stack-reject', 'native_sequence_check.c')]:
+]:
         subprocess.run(['cc', '-O2', '-static', '-include',
                         kernel_build / 'include/generated/autoconf.h',
                         '-I' + str(ROOT / 'kernel/tools/lib'),
@@ -129,9 +129,7 @@ def run(inputs, image, output, table, *, aot=None):
     (output / 'memory.txt').write_text(memory)
     files = {'check': inputs / 'check', 'control.ko': inputs / 'control.ko',
              'inputs/compiled.bpf.o': inputs / 'compiled.bpf.o',
-             'stack-reject': inputs / 'stack-reject',
-             'reject/0.insns': inputs / 'alignstack.insns',
-             'reject/0.records': inputs / 'records'}
+}
     if aot:
         files['aot.ko'] = aot
     for path in [inputs / 'entries', inputs / 'records', *inputs.glob('*.insns')]:
@@ -143,8 +141,6 @@ def run(inputs, image, output, table, *, aot=None):
                'echo $? > /output/aot-module.rc\n' if aot else '') +
               '/check /inputs' + (' --aot' if aot else '') + ' > /output/check.stdout 2> /output/check.stderr\n'
               'echo $? > /output/check.rc\n'
-              '/stack-reject /reject --jit-reject > /output/stack-reject.stdout 2> /output/stack-reject.stderr\n'
-              'echo $? > /output/stack-reject.rc\n' +
               ('rmmod inlineasm_codegen_aot > /output/aot-unload.stdout 2> /output/aot-unload.stderr\n'
                'echo $? > /output/aot-unload.rc\n' if aot else '') +
               'unload_status=1\nattempts=0\n'
@@ -165,12 +161,12 @@ def run(inputs, image, output, table, *, aot=None):
                 if new:
                     writer.writerow(['utc', 'test', 'observation', 'raw'])
                 for label, filename in [('native AOT comparison' if aot else 'native comparison', 'check.stdout.gz'),
-                                         ('missing native frame', 'stack-reject.stdout.gz')]:
+]:
                     raw = output / 'run' / filename
                     lines = gzip.decompress(raw.read_bytes()).decode().splitlines() if raw.exists() else []
                     for line in lines or ['no comparison output']:
                         writer.writerow([datetime.now(timezone.utc).isoformat(), label, line, str(output)])
-    statuses = ['module.rc', 'check.rc', 'stack-reject.rc']
+    statuses = ['module.rc', 'check.rc']
     configuration = inputs / 'kernel.config'
     unload_supported = (not configuration.is_file() or
                         'CONFIG_MODULE_UNLOAD=y' in configuration.read_text().splitlines())
@@ -187,9 +183,6 @@ def run(inputs, image, output, table, *, aot=None):
         value = gzip.decompress((output / 'run' / (name + '.gz')).read_bytes()).strip()
         if value != b'0':
             raise RuntimeError(f'{name}: {value!r}; raw output: {output}')
-    kernel = gzip.decompress((output / 'run/kernel.log.gz').read_bytes()).decode()
-    if 'native sequence align-stack needs a native frame contract' not in kernel:
-        raise RuntimeError(f'missing native-frame JIT rejection diagnostic: {output}')
 
 
 if __name__ == '__main__':

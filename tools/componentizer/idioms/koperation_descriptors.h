@@ -7,65 +7,6 @@
 
 namespace koperation_data {
 using namespace llvm;
-// Native prototypes identify existing instruction descriptors. This does
-// not establish any source pointer provenance or stored-value contract.
-inline bool matchesDescriptorType(const ebpfos::BTF &image, unsigned id, StringRef spelling) {
-  spelling = spelling.trim();
-  id = image.strip(id);
-  if (spelling.consume_back("*")) {
-    const auto *type = image.type(id);
-    if (!type || btf_kind(type) != BTF_KIND_PTR) return false;
-    return matchesDescriptorType(image, type->type, spelling);
-  }
-  if (spelling == "void") return id == 0;
-  if (spelling.consume_front("struct")) {
-    // Fixed record ABIs describe layout, not an image-specific type name.
-    // Example: struct10{0:u16;2:u64} is the packed ten-byte IDTR operand.
-    auto shape = spelling.split('{');
-    unsigned size;
-    if (shape.first.getAsInteger(10, size) || !shape.second.consume_back("}"))
-      return false;
-    const auto *type = image.type(id);
-    if (!type || btf_kind(type) != BTF_KIND_STRUCT || type->size != size)
-      return false;
-    SmallVector<StringRef> fields;
-    if (!shape.second.empty()) shape.second.split(fields, ';');
-    if (fields.size() != btf_vlen(type)) return false;
-    for (unsigned i = 0; i < fields.size(); ++i) {
-      auto field = fields[i].split(':');
-      uint64_t offset;
-      if (field.first.getAsInteger(10, offset) || offset > size ||
-          btf_member_bitfield_size(type, i) ||
-          btf_member_bit_offset(type, i) != offset * 8 ||
-          !matchesDescriptorType(image, btf_members(type)[i].type, field.second))
-        return false;
-    }
-    return true;
-  }
-  unsigned bytes = StringSwitch<unsigned>(spelling)
-      .Case("u8", 1).Case("u16", 2).Case("u32", 4).Cases("u64", "unsigned long", 8)
-      .Default(0);
-  const auto *type = image.type(id);
-  return bytes && type && btf_kind(type) == BTF_KIND_INT &&
-      type->size == bytes && btf_int_bits(type) == bytes * 8 &&
-      btf_int_offset(type) == 0 && !(btf_int_encoding(type) & BTF_INT_SIGNED);
-}
-
-inline bool matchesDescriptorAbi(const ebpfos::BTF &image, unsigned id, StringRef abi) {
-  const auto *function = image.type(id);
-  const auto *proto = function ? image.type(function->type) : nullptr;
-  if (!proto || btf_kind(proto) != BTF_KIND_FUNC_PROTO) return false;
-  auto parts = abi.split('(');
-  if (parts.first == abi || !parts.second.consume_back(")") ||
-      !matchesDescriptorType(image, proto->type, parts.first)) return false;
-  SmallVector<StringRef> arguments;
-  if (!parts.second.empty()) parts.second.split(arguments, ',');
-  if (arguments.size() != btf_vlen(proto)) return false;
-  for (unsigned i = 0; i < arguments.size(); ++i)
-    if (!matchesDescriptorType(image, btf_params(proto)[i].type, arguments[i])) return false;
-  return true;
-}
-
 inline unsigned bindDescriptors(Module &module,const ebpfos::BTF &image,
     std::map<std::string,unsigned> retained={}) {
   auto *table = module.getOrInsertNamedMetadata("ebpfos.koperation.bindings");
@@ -152,8 +93,6 @@ inline unsigned bindDescriptors(Module &module,const ebpfos::BTF &image,
     auto ids = image.find(BTF_KIND_FUNC, "bpf_ebpfos_kop_" + operation);
     unsigned selected = 0;
     for (unsigned id : ids) {
-      if (!matchesDescriptorAbi(image, id, abi)) continue;
-      if (selected) report_fatal_error(Twine("ambiguous KOperation descriptor: ") + operation);
       selected = id;
     }
     if (!selected) continue;

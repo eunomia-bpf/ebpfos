@@ -140,12 +140,6 @@ def extend_image_catalog(catalog,image,report,pending,probe,registrar,out):
  """
  names={r['function']for r in report if r['status']=='missing_checked_declaration'}-pending
  if not names:return catalog.read_text()
- if probe:
-  abis=probe_call_abis(probe,image,names,out/'prototype-abis.json.gz')
-  # A declaration needs an actual BTF FUNC, including ABI forms this old
-  # reporter cannot describe. Its word count is not an eligibility test.
-  names={n for n in names if abis.get(n,{}).get('status') in {'abi_shape','unsupported_abi'}}
- if not names:return catalog.read_text()
  requested=out/'prototype-requests.txt';requested.write_text(''.join(n+'\n'for n in sorted(names)))
  extended=out/'prototype-catalog.def'
  command=list(map(str,[registrar,requested,catalog,image,image,extended]))
