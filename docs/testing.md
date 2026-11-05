@@ -43,11 +43,11 @@ guests that halt without turning off their virtual machine.
 
 Tests of prepared compiler outputs need their original inputs. Supply one
 JSON mapping from test directory to its argument list using
-`make kvm-test GUEST_CONFIG=/path/to/cases.json`. For example:
+`make kvm-test GUEST_CONFIG=/path/to/cases.json`. Here `OPERATION_FILE` is a caller-supplied existing file:
 
 ```json
 {
-  "tests/arena-pointer-storage": ["--operation", "/workspaces/prepared/operation.bin"]
+  "tests/arena-pointer-storage": ["--operation", "OPERATION_FILE"]
 }
 ```
 
@@ -63,63 +63,13 @@ Host tests and mocks are diagnostics. Kernel execution evidence comes from
 real KVM tests, with each run appended to the lane CSV and a milestone analysis when the
 milestone finishes, as required by [AGENTS.md](../AGENTS.md).
 
-The argument-derived return ABI is checked by
-`runtime/tests/test_readonly_result_kvm.py::test_argument_results`. It executes
-borrowed, forwarded, nullable and native stack-argument results, and rejects
-wrong origins and offsets, escaped stack storage, read-only writes and invalid
-bounds. It uses the same prepared Native ABI backend as the argument checks
-(`EBPFOS_UNUSED_ARGUMENT_CODEGEN`).
-
-The Boolean result check in test_readonly_result_kvm.py::test_boolean_results
-uses the same backend input. It preserves the verifier's zero-or-one requirement
-and executes both valid Boolean values.
-
-The mandatory callback-input check in
-runtime/tests/test_unused_arguments_kvm.py::test_required_callback_arguments
-uses paired production backends (EBPFOS_UNUSED_ARGUMENT_CODEGEN and
-EBPFOS_CALLBACK_BASELINE_CODEGEN). It checks the derived non-NULL requirement
-at a direct BPF call, while retaining optional NULL callbacks and rejecting
-NULL or data-pointer values at a mandatory callback interface. It is load-only;
-Native target effects and replacement publication remain separate obligations.
-
-The callback-owner check in
-runtime/tests/test_unused_arguments_kvm.py::test_callback_owner_arguments
-uses paired production backends and matching Native BTF
-(EBPFOS_UNUSED_ARGUMENT_BTF). It checks typed non-NULL and nullable owners,
-retains explicit roles and source NULL guards, and rejects data-pointer
-casts and scalar owners. Twelve Native-entry loads distinguish target
-diagnostic progress from the retained image's EOPNOTSUPP load refusal.
-Four compiled-call controls establish that literal NULL remains valid while
-a scalar address is rejected. The accepted literal-NULL compiled caller is
-then executed through BPF_PROG_TEST_RUN; the default fixture returns zero.
-Refused objects remain load-only; Native target execution and publication are
-separate checks.
-
-EBPFOS_CALLBACK_OPTIONAL_OWNER checks nullable owners skipped by an independent
-early return. Its volatile BSS selector exercises both paths: zero returns
-zero through the NULL guard; nonzero returns 17 before the guarded access.
-
-With EBPFOS_CALLBACK_OPTIONAL_OWNER, EBPFOS_CALLBACK_INPUT adds guarded
-pointer-bearing callback data-argument contracts; scalar-only buffers keep
-their ABI. It runs 16 Native-entry and 14 compiled-caller load controls. Explicit untrusted inputs,
-scalar addresses, NULL data and incompatible callback prototypes remain
-negative. Current-task callers clear the typed input boundary. The paired
-EBPFOS_CALLBACK_NAMESPACE=before/after check compiles with the kernel's unsigned
-plain-char ABI and distinguishes the preceding BTF-identity refusal from the
-complete-object layout check. Equal record names or sizes cannot substitute
-for member layout, qualifiers and nominal pointer targets. The two valid
-current-task callers load after the repair; scalar, NULL-data and incompatible
-callback inputs remain rejected. Data callers remain load-only; component
-publication and Native target execution are separate checks. Only the preceding
-NULL/early-return fixture executes.
-
-EBPFOS_CALLBACK_JOIN extends the same paired check with callback PHI joins
-under the source's original NULL guards. Use the optional-owner and data-input
-modes with EBPFOS_CALLBACK_NAMESPACE=after on the matching callback-data kernel.
-Its 30 controls retain the 16 Native-entry regressions and check four joined
-owner callers plus ten callers forwarding data to joined callbacks. The
-accepted NULL/early-return owner fixture executes; new data callers remain
-load-only. Scalar, NULL-data and incompatible callback inputs remain negative.
+The retained argument/result and callback fixture interfaces are in
+[runtime/tests/test_readonly_result_kvm.py](../runtime/tests/test_readonly_result_kvm.py)
+and [runtime/tests/test_unused_arguments_kvm.py](../runtime/tests/test_unused_arguments_kvm.py).
+Their paired backend and matching-BTF environment variables select the supplied
+fixture inputs. Current additional-check integration follows [AGENTS.md](../AGENTS.md)
+and [verifier/README.md](../verifier/README.md); old fixture refusal counts do not
+describe the current production pipeline.
 
 ## Function checks
 
@@ -149,36 +99,11 @@ The per-rung status and actual errors are in the
 The existing pytest runner records marked checks and refreshes this page
 automatically; TEST runs checks rather than writing verdicts into Markdown.
 
-The canonical rung 1 case uses the matching Native49 source/oracle and v6
-backend for preparation and binding. Its native inputs, final export manifest
-and passing AOT #51 image are populated under
-`/workspaces/TEST-inputs/rungs/01-minimal/`. Future A and B consume that same
-input/output chain. The completed real run matches BusyBox, console and block
-output; networking is disabled in this rung
-([results and limits](../experiments/testclean/analysis.md)). Coordinate use of
-the borrowed `/workspaces/VERIFIER-inputs/build` before a future B link.
-
-The canonical rung 2 case targets the current matched network capture under
-`/workspaces/IMAGE-inputs/02-network-current-v6`, using the UNITS-based global-types
-profile for Source, census and binding (the v6 downstream tools are unchanged). Future TEST A/B share the output chain
-under `/workspaces/TEST-inputs/rungs/02-network/`. The completed owner recipe is
-[the rung2 configuration](../experiments/aot/a3d/rung2/config.json): callback-repaired
-A and Native42/AOT45 B both pass, including network output and console bytes.
-Original raw is retained in `results/rung2-network.tar.gz` at its original member
-paths. Rung3's matched-JIT production A and Native36/AOT50 B also pass, including
-network, filesystem, block and console comparisons. The canonical TEST rung3
-entry now uses that exact retained compiler/preparation/export/build chain.
-For an explicit continuation, retain `--out results/rung3-filesystems/full-source`
-so existing stage receipts can reuse successful preparation; the passing
-recovery used the serial export transport. Original failures and the eviction
-interruption remain separate from the completed result. IMAGE owns rung4;
-use its existing journal resume rather than starting duplicate Source or export jobs.
-
-The canonical rung4 entry follows IMAGE's durable Source journal resume,
-matched export engine and existing image outputs. Its full A/B is pending.
-Use the existing owner run and retain
-`--out results/rung4-isolation/full-source` for continuation; its Source and
-prepared outputs stay under the existing IMAGE workspace build.
+Rung inputs and build/export commands are selected by the committed
+[function-check configuration](../experiments/testclean/config.json) and the
+owning run's guest configuration. Keep the matching native/source cohort and
+existing output journal when continuing a run. The [generated function table](function-status.md)
+records accepted cohorts, replay lifecycle and actual receipts.
 
 The retained KVM check
 `runtime/tests/test_section_metadata_kvm.py::test_source_constant_pools_reach_the_image_link`
@@ -194,15 +119,8 @@ into BPF, while retaining and assembling a BPF provider's target assembly.
 It uses the section recipe's exporter/backend and compiler selection, then
 exports, links and compares the imported body with an independent native build.
 
-The existing `runtime/tests/test_aot_jit_kvm.py::test_aot_jit_export` guards
-singleton function-address and direct recursive-call relocations, including
-bounded execution of its call control. The actual rung source check also
-retains its call relocations: successful loading/export can hide an incorrect
-call target, as the Native32 recursion failure demonstrated. The retained boot-visible
-`do_clear_cpu_cap` case is also checked with the matching Native49 production
-exporter: its self-call relocations are correct
-([case and raw evidence](../experiments/aot/a3d/rung1/self-reference/analysis.md)).
-Check B separately tests whether the complete resulting image boots.
+Check B compares the complete linked image with its matching native workload.
+Focused export/link controls retain their own input scope and receipts.
 
 The retained KVM control for assembly frame transfers uses the existing
 exporter, AOT linker and native/JIT execution comparison; it caught code that
@@ -265,18 +183,10 @@ publication because `/sys/fs/cgroup` is unavailable. These existing checks
 exercise continuing selected workers, an unselected peer, matching workloads
 and rollback. Full-producer acceptance remains a separate function result.
 
-The applied host keep set maps 213 pytest items and 57 lit cases to their
-mechanisms in [experiments/testclean/keep.csv](../experiments/testclean/keep.csv).
-The October 31 `TESTCLEAN-KEEP` approval was applied on November 3: cases outside
-that set and unused test support were deleted, while active uncommitted tests
-from other lanes were preserved. This is physical source cleanup, without a
-collection filter. Seven direct lit wrappers duplicated pytest discovery; their
-unchanged tests now run once through pytest, with the keep entries updated.
-Shared-checkout additions must still follow the 300-item
-pytest-plus-lit budget in [AGENTS.md](../AGENTS.md). All KVM function checks
-and their imported fixtures remain; their actual execution status stays in the
-[generated function table](function-status.md). See the
-[cleanup results and limits](../experiments/testclean/applied/analysis.md).
+Host pytest and lit cases follow the shared item budget in [AGENTS.md](../AGENTS.md).
+The current discovery rules are in `pytest.ini` and `tests/compiler/cases.json`;
+[the cleanup report](../experiments/testclean/applied/analysis.md) retains the old
+keep-set counts and deletion history.
 
 The AOT container case uses its own image profile. Run it through the same
 marker and Make target with the matched component-AOT image:
@@ -296,12 +206,10 @@ make kvm-test PYTHON=/workspaces/.agent-state/full-test/venv/bin/python \
   KERNEL_IMAGE=/workspaces/AOTDEMO-inputs/component-aot-fixed.bzImage
 ```
 
-The full-configuration case uses `full_build` in the shared function-check
-configuration. TEST prepared its one Kbuild directory from SECTION's saved
-build outputs and copied the matching native object, native vmlinux and
-compiler flags into `/workspaces/TEST-inputs/full-configuration/`. Subsequent
-checks reuse that directory through the existing builder's `--link-only`
-option and boot its newly packaged AOT image.
+The prepared full-configuration fixture reads `full_build` from the
+[function-check configuration](../experiments/testclean/config.json). Its retained
+link-control inputs and the full-source rung-6 run have separate receipts in the
+[generated function table](function-status.md).
 
 TEST records each run in `/workspaces/.agent-state/full-test/<UTC timestamp>.log`
 and its exit status in `<UTC timestamp>.rc`. The latest result of each function
@@ -310,14 +218,12 @@ receipt, including the tested commit, time, failing case and raw path.
 Receipts are under `results/function-checks/`; `measure` outputs supply the
 verified shares. Missing receipts and unrecorded metadata remain explicit.
 The old agent-state table is a pointer to this page. Focused host checks do not
-replace a function's last KVM result. The existing Makefile lock serializes
-TEST's function checks, focused checks and full suite. A full suite runs when
-a change affects many modules or a schedule item finishes.
+replace a function's last KVM result. `make test` acquires the shared Makefile lock. The `make kvm-test` target
+itself does not acquire that lock; TEST's existing owner runner coordinates
+its function-check runs.
 
-The nullable borrowed-result check in runtime/tests/test_readonly_result_kvm.py
-executes both NULL and input alternatives and refuses wrong origins, wrong offsets,
-conflicting contracts, unchecked NULL uses, read-only writes, out-of-bounds reads
-and nullable interior views the verifier cannot yet represent.
+Argument/result fixture modes and their backend requirements are documented
+beside the [existing tests](../runtime/tests/test_readonly_result_kvm.py).
 
 The opt-in task-entry mode has a focused check at
 `runtime/tests/test_kernel_rule_kvm.py::test_task_entry_versions`. Prepare the
@@ -449,68 +355,9 @@ File lookups performed inside an opcode, SQPOLL's unobserved producer, and
 queued work outside the native request remain limits. No worker-context
 filter or production validation is added.
 
-Forwarding-only callback data uses the same source-derived nominal protocol.
-EBPFOS_CALLBACK_FORWARD=1 in the existing callback-owner KVM check removes
-the independent data read, retains the original task and callback NULL guards,
-and offers a typed task, literal NULL, scalar address and incompatible callback.
-The descriptor preserves nullable typed data; it adds no instructions and
-does not establish callback effects, target sets or component publication.
-The existing host harness also checks erased/different/scalar-only formals,
-read-only roles and LLVM non-NULL promises without increasing the test count.
-
-Conditional callback/count protocols use the existing required-callback check.
-EBPFOS_CALLBACK_COUNT=1 offers 60 paired loads: unsigned 32/64-bit counts,
-independent callback/count pairs, multiple counts for one callback, stack
-arguments, NULL with zero/nonzero/unknown counts, scalar addresses and malformed
-tags. Five zero-count callers also execute 256 inputs each without invoking a
-Native callback. The existing host harness covers the source CFG derivation,
-including loops, call-path unions, signed/short counts and partial conditions.
-The compiler emits checked BTF preconditions only; the verifier partitions
-entry states and checks ordinary callers, without inserting runtime branches.
-
-EBPFOS_CALLBACK_DATA_PROTOCOL=1 extends that same count check with exact
-pointer-bearing data records forwarded to mandatory/count-checked callback
-formals. Set EBPFOS_UNUSED_ARGUMENT_BTF to the matching image BTF. The paired
-controls retain explicit untrusted roles, scalar-address and prototype
-refusals, and the next NULL-data refusal for forwarding without an access.
-Only zero-count controls execute; no Native callback executes.
-
-EBPFOS_CALLBACK_SCALAR_DATA=1 additionally checks complete scalar-only records
-in that same required-callback test, with both preceding protocol flags set.
-The positive callers use an exact scalar subrecord of the trusted current task;
-all bodies use paired production codegens. Zero-count callers execute without
-invoking a Native callback. Scalar addresses, explicit roles, wrong prototypes
-and nullable forwarding remain negative. This extends the nominal callback
-data protocol to complete records independently of pointer-bearing storage.
-
-The existing source-environment record-reader smoke check requires matching
-BTF that contains both `anon_inode_getfile` and `try_module_get`; the minimal
-callback candidate lacks the latter. Its current adapter executes the actual
-C entry emitted by production, preserving instructions and source contracts.
-The matched retained Native1 invocation is:
-
-```sh
-EBPFOS_RECORD_READER_BTF=/workspaces/nums-inputs/build/runtime-native/native.vmlinux \
-PYTEST_ADDOPTS='-m guest -k test_record_reader_environment_path' \
-make kvm-test PYTHON=/workspaces/.agent-state/full-test/venv/bin/python \
-  KERNEL_IMAGE=/workspaces/nums-inputs/build/runtime-native/native.bzImage
-```
-
-This verifies original record-read execution and refuses unsafe trust
-forwarding; it does not publish a complete runtime image.
-
-The existing Native callable-argument check also offers unselected source
-imports: a matching function address, an incompatible callback prototype,
-a code-byte read and an explicit integer address. Packaging matches the
-complete source declaration against the actual image BTF before the address
-is converted. EBPFOS_UNUSED_ARGUMENT_PACKAGER selects the paired packaging
-binary; EBPFOS_CALLBACK_ADDRESS_BASELINE records the old scalar-address
-expectation. These are load checks and do not execute a Native callback.
-
-EBPFOS_CALLBACK_CALL_UNION=1 extends the same paired check with callbacks
-invoked at different sites on every returning branch. Set the preceding
-count/data/scalar fixture flags too. Original helper calls keep the branches
-distinct through production compilation. Missing-call paths retain their
-optional/count protocol; explicit declarations and invalid callback values
-remain checked. The new mandatory callers are load-only; the optional
-callback-NULL zero-count caller also executes without a Native callback.
+The additional paired callback and record-reader fixture modes are defined in
+[runtime/tests/test_unused_arguments_kvm.py](../runtime/tests/test_unused_arguments_kvm.py)
+and the matching argument/result tests. Use their current environment-variable
+consumers and committed experiment configuration when preparing a replay.
+Historical per-mode load/refusal counts remain in the experiment analyses and
+Git history.

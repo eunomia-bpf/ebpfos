@@ -32,7 +32,7 @@ precedents below; literature comparison does not establish an unrestricted
 - **Calls and target sets require coordinated publication.** Exposing new callees
   before draining old callers permits mixed-version calls; an entry-pointer
   store cannot publish every direct call, callback, and layout atomically.
-  The [switching protocol](../idioms/component-switching.md) closes affected
+  The [switching protocol](../../archive/history/idioms/component-switching.md) closes affected
   admission, drains old execution, then publishes the complete graph. Abort
   before commit restores old state; switching back after commit is a new update
   that must preserve work completed since commit.
@@ -55,7 +55,7 @@ precedents below; literature comparison does not establish an unrestricted
   rejected; the design's migration-generator theorem is an obligation. The
   update set includes transitive containing layouts and allocation/stride/copy
   constants, even where a function never names a changed field; a direct
-  read/write census is insufficient ([switching analysis](../idioms/component-switching.md)).
+  read/write census is insufficient ([switching analysis](../../archive/history/idioms/component-switching.md)).
 - **Verification is not functional correctness or recovery.** Permitted-field
   corruption, a wrong return value, or repeated bounded steps without global
   progress can still break a service. The ledger reverses registrations and
@@ -63,7 +63,7 @@ precedents below; literature comparison does not establish an unrestricted
   filesystem I/O.
 - **Per-function authority remains an implementation obligation.** IR write sets
   alone do not enforce access restrictions. See the unresolved writable-object
-  representation in [kernel-writes.md](../idioms/kernel-writes.md). Replacement
+  representation in [kernel-writes.md](../../archive/history/idioms/kernel-writes.md). Replacement
   must not grant itself new rights merely by declaring a larger write set.
   A release/security patch adding field writes must satisfy the fixed original
   authority contract; report unsupported authority changes separately from
@@ -238,7 +238,7 @@ bound on that dependency or on scheduling. Keep the old graph valid during drain
 and support pre-commit cancellation that restores admission and preserves accepted
 input/progress when transfer cannot complete. State any claimed latency bound's
 scheduling, lock-holder and external-event assumptions
-([switching preservation](../idioms/switching-preservation.md#transition-system)).
+([switching preservation](../../archive/history/idioms/switching-preservation.md#transition-system)).
 Elapsed-time-aware syscall restart is already a Linux capability: `restart_syscall`
 adjusts supported waits after stop/continue, including stopped time
 ([Linux man-pages 6.19](https://man7.org/linux/man-pages/man2/restart_syscall.2.html)).
@@ -317,7 +317,7 @@ drain alone does not retire data references.
 Specify failure atomicity across the complete update set. The current migration
 argument checks reverse representability before any target write, but covers one
 disjoint, unpublished destination under stable-source premises
-([migration values](../idioms/migration-values.md#integer-widening-and-reverse-representability)).
+([migration values](../../archive/history/idioms/migration-values.md#integer-widening-and-reverse-representability)).
 A later object's failure must not expose earlier conversions or leave foreign
 registrations bound to discarded storage. Keep prepared destinations unpublished
 and old state valid, or justify restoration of each actual mutation and acquisition;
@@ -879,7 +879,7 @@ handoff and retirement
 **Needs.** Complete registrations, code/payload references, inverses/handoffs and
 dependency-aware producer shutdown/drain. Preserve app resources/owed work without
 double-release or undoing committed I/O. Include ops-pointer stores/list links;
-the [BusyBox effect catalog](../idioms/effect-ledger-catalog.md) identifies candidates,
+the [BusyBox effect catalog](../../archive/history/idioms/effect-ledger-catalog.md) identifies candidates,
 not proved inverses. Record nested acquisitions despite outer failure:
 `tracepoint_add_func` can invoke `regfunc` before probe-array allocation fails
 ([Linux 6.12 source, 2024](https://github.com/torvalds/linux/blob/v6.12/kernel/tracepoint.c)).
@@ -1042,7 +1042,7 @@ protection, mediated calls and runtime deployment of enforcement already have pr
 
 **Needs.** A verifier-recognizable representation for live aliased objects; write-set/
 BTF annotations enforce nothing by themselves. This remains open in
-[kernel-writes.md](../idioms/kernel-writes.md): admission of private bounded caller
+[kernel-writes.md](../../archive/history/idioms/kernel-writes.md): admission of private bounded caller
 storage and matching native post-state do not demonstrate field confinement.
 Prevent self-granted replacement rights;
 preserve provenance through inlining/fusion and packed/union/RMW accesses.
@@ -1081,7 +1081,7 @@ written byte ranges from permitted value changes and retain the original read/ma
 and synchronization semantics. Likewise, coalesced aggregate stores and bulk copies
 must account for every destination byte/field, including padding, pointer leaves and
 dynamic extents. The current source-write descriptions in
-[kernel-writes.md](../idioms/kernel-writes.md) are scoped compiler analysis, not
+[kernel-writes.md](../../archive/history/idioms/kernel-writes.md) are scoped compiler analysis, not
 stock enforcement of those rights. An in-bounds byte buffer spanning several fields
 does not establish the function may alter each field.
 The static claim assumes correctness of the stock verifier/JIT for the used forms;
@@ -2470,7 +2470,7 @@ after every holder, callback and continuation has drained or rebound. A restarte
 syscall may have an old completed prefix and a new resumed segment; report that
 boundary rather than claiming the entire syscall used one version. A family-local
 update can still rebuild shared dispatchers, so its scope and remote stalls must be
-measured ([switching protocol](../idioms/component-switching.md)).
+measured ([switching protocol](../../archive/history/idioms/component-switching.md)).
 
 The first milestone is a **KVM closure test with an eBPF driver constructing objects
 through admitted exports** and exercising these bindings. Driver-selected function
@@ -2511,7 +2511,7 @@ vmlinux discrepancy. This is prerequisite evidence, not any capability result ab
 Consult that census and its linked raw audits for evolving pilots rather than treating
 this pinned snapshot as current universal coverage. Migration/conditional symbolic
 lemmas do not establish abstract-state preservation or concurrent switching
-([switching](../idioms/component-switching.md), [migration values](../idioms/migration-values.md)).
+([switching](../../archive/history/idioms/component-switching.md), [migration values](../../archive/history/idioms/migration-values.md)).
 
 Execution claims require real KVM output under `results/<run>/`, honest compiler/verifier
 identities and raw failures. Separate steady-state cost from collection, compilation,

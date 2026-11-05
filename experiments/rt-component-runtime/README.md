@@ -470,7 +470,7 @@ the fixture is C and the loader/controller is C++ using libbpf's C API.
 Next are compiled loading/linking, whole-call switching, registration
 inverses, and joint layout migration/rollback, in that order. The old
 pthread model under `runtime/` is not their implementation. The
-[frozen obligations](../../docs/idioms/component-switching.md) still apply;
+[frozen obligations](../../archive/history/idioms/component-switching.md) still apply;
 per-process views remain deferred.
 
 Step 2 now has an admitted publication-time contract scan in
@@ -805,7 +805,7 @@ The retained before run expects unavailable reactivation against the original
 runtime. Its snapshots preserve that API; the repaired runtime has no mode
 that selects the former behavior.
 
-The next loading step follows the operator's [current native-set plan](../../docs/native-set.md).
+The next loading step follows the operator's [current native-set plan](../../archive/history/2026-10-28-native-set.md).
 The C++ ELF linker now leaves `.ksyms` function imports for libbpf/L1 while
 binding ordinary component imports to compatible compiled bodies. The selected
 Linux min/max provider and caller are separate BPF objects; the caller uses

@@ -11,7 +11,7 @@ are removed too. They have no current build or load consumer; current closure
 tests compile and admit every source callee together, without a native choice.
 
 U owns locking, allocation/ownership, reference counts and writes. Designs and
-limits are in [idioms](../../docs/idioms/README.md). Compiler implementations
+limits are in [idioms](../../archive/history/idioms/README.md). Compiler implementations
 use LLVM C++ and libbpf's C BTF API. Source/BTF/AST analyses grant no permissions,
 pointer trust or ownership. Every source callee must be compiled in the tested
 closure; native Linux runs separately as the differential oracle.
