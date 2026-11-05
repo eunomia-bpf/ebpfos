@@ -1,0 +1,29 @@
+% Generated author-support data table; not manuscript prose.
+% Required packages: booktabs, longtable.
+\providecommand{\todo}[1]{\textbf{TODO: #1}}
+\begin{longtable}{lllllll}
+\toprule
+Case & Target & Verifier rc & Effects allowed & Published & Tier & Semantic counterexample \\
+\midrule
+% source commit c1834a50fe66ce4c7aa5d48aeba44fddbc9f2e16: experiments/usecases/uc2-agent-self-change/admission.csv
+0 & \_\_x64\_sys\_getpid & 0 & 0 & 0 & unpublished & 0 \\
+% source commit c1834a50fe66ce4c7aa5d48aeba44fddbc9f2e16: experiments/usecases/uc2-agent-self-change/admission.csv
+1 & \_\_x64\_sys\_gettid & 0 & 0 & 0 & unpublished & 0 \\
+% source commit c1834a50fe66ce4c7aa5d48aeba44fddbc9f2e16: experiments/usecases/uc2-agent-self-change/admission.csv
+2 & \_\_x64\_sys\_getuid & 0 & 1 & 1 & verified & 0 \\
+% source commit c1834a50fe66ce4c7aa5d48aeba44fddbc9f2e16: experiments/usecases/uc2-agent-self-change/admission.csv
+3 & \_\_x64\_sys\_geteuid & 0 & 1 & 1 & verified & 0 \\
+% source commit c1834a50fe66ce4c7aa5d48aeba44fddbc9f2e16: experiments/usecases/uc2-agent-self-change/admission.csv
+4 & \_\_x64\_sys\_getgid & 0 & 1 & 1 & verified & 0 \\
+% source commit c1834a50fe66ce4c7aa5d48aeba44fddbc9f2e16: experiments/usecases/uc2-agent-self-change/admission.csv
+5 & \_\_x64\_sys\_getuid & 0 & 1 & 1 & verified & 1 \\
+% source commit c1834a50fe66ce4c7aa5d48aeba44fddbc9f2e16: experiments/usecases/uc2-agent-self-change/admission.csv
+6 & \_\_x64\_sys\_geteuid & 0 & 1 & 1 & verified & 1 \\
+% source commit c1834a50fe66ce4c7aa5d48aeba44fddbc9f2e16: experiments/usecases/uc2-agent-self-change/admission.csv
+7 & \_\_x64\_sys\_getpid & 0 & 0 & 0 & unpublished & 0 \\
+% source commit c1834a50fe66ce4c7aa5d48aeba44fddbc9f2e16: experiments/usecases/uc2-agent-self-change/admission.csv
+8 & \_\_x64\_sys\_getegid & 0 & 1 & 1 & verified & 0 \\
+% source commit c1834a50fe66ce4c7aa5d48aeba44fddbc9f2e16: experiments/usecases/uc2-agent-self-change/admission.csv
+9 & \_\_x64\_sys\_sched\_get\_priority\_max & 0 & 1 & 1 & verified & 0 \\
+\bottomrule
+\end{longtable}

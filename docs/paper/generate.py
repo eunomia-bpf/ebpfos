@@ -24,11 +24,12 @@ EXTENDED = '1661a86f6ae5f3a6f5b739d0cd04da260f900594'
 NETPERF = '03f8ee2539cbe1494a3d5b5013b13c896fbd8532'
 FORMAL = '79e6557723b7e0907d94d03063bd001dc7b78d22'
 UC1 = '434615cd48fbe50ec8697253f8d9889e3b28e760'
+UC1_LATEST = '74b39094f87815c4ef007327081f421fb38b47ca'
 UC1_RESULTS = '156285c28b0c0b26455d486e25133d24e03a34a0'
 REPAIRED = '2db948562082fd9dee6def9a5a60bdb6a45f9826'
 RUNG3_SOURCE = '3d07fff25f846afa3c0296da8ea644f3a3f608bb'
 REPLAYS = '4c7e3149861b36da8bb74416eafa8f6036aa0e74'
-UC2 = 'f650ac7cda54c443589b99f07745227da734f016'
+UC2 = 'c1834a50fe66ce4c7aa5d48aeba44fddbc9f2e16'
 SOURCES = set()
 plt.rcParams.update({'font.size': 10, 'svg.fonttype': 'none',
                      'svg.hashsalt': 'paper-author-support'})
@@ -225,15 +226,22 @@ def usecase_data():
                    status='partial',milestone='M8',commit=UC1_RESULTS,evidence_path=path,
                    limit='Reported object-set observations; empty lists mean no reported objects in this extract; disappearance by observation is a bound, not exact retirement latency; no whole-image count.')
         result.append(row)
-    for name, revision, directory, milestone in [('UC1', UC1_RESULTS, 'uc1-specialized', 'M8'),
+    path='experiments/usecases/uc2-agent-self-change/admission.csv'
+    for r in records(UC2,path):
+        row=dict(r)
+        row.update(usecase='UC2',operation=r['target'],mode='proposal '+r['id'],stage='scoped admission',
+                   executed_tier=r['tier'],status='measured',milestone='M9',commit=UC2,evidence_path=path,
+                   limit='Dedicated partial image; normal load and differential-effects outcomes separate; privileged controller; admitted semantic mistakes included; partial scope isolation; no malicious-author protection or stable benefit. Unpublished timing zeros are placeholders, not latency measurements.')
+        result.append(row)
+    for name, revision, directory, milestone in [('UC1', UC1_LATEST, 'uc1-specialized', 'M8'),
                                                 ('UC2', UC2, 'uc2-agent-self-change', 'M9')]:
         path = 'experiments/usecases/' + directory + '/plan.md'
         committed(revision, path)
-        result.append(dict(usecase=name, operation='completed safety/benefit matrix', mode='unknown', stage='open', rc='unknown',
+        result.append(dict(usecase=name, operation='stable benefit across independent boots', mode='unknown', stage='open', rc='unknown',
                            executed_tier='unknown', verifier_errno='unknown', selected_diagnostic='unknown',
                            peer_diagnostic='unknown', control='unknown', publish_ns='unknown', restore_ns='unknown',
                            status='open', milestone=milestone, commit=revision, evidence_path=path,
-                           limit='Committed protocol; UC1 finite functional checks selected separately; complete performance/benefit matrix still open; UC2 outcome analysis absent.'))
+                           limit='Stable beneficial optimization across independent boots not established here; finite scoped checks and UC2 admission/semantic counterexamples recorded separately; no general safety or malicious-author claim.'))
     return result
 
 
@@ -347,8 +355,41 @@ def main():
     write_table('usecases',selected,ucols)
     table_plot('usecases',selected,ucols,'Finite trusted UC1 checks; benefit outcomes still open',
                [.05,.22,.10,.08,.13,.13,.13,.16],
-               'Trusted execution after verifier rejection. Sync identity is not selected-body engagement. UC2 outcome open.',
+               'Trusted execution after verifier rejection. Sync identity is not selected-body engagement. UC2 admission/cost/bug tables separate; stable benefit open.',
                [6,30,12,10,16,16,16,18])
+    uc2_tables=[
+        ('uc2-admission','admission.csv',
+         [('id','Case'),('target','Target'),('verify_rc','Verifier rc'),('effects_allowed','Effects allowed'),
+          ('published','Published'),('tier','Tier'),('semantic_counterexample','Semantic counterexample')],
+         'Dedicated partial image; privileged caller; changed body and binding rule only. Wrong-return and stale-credential mistakes admitted. Unpublished timings not measurements; no malicious-author protection.'),
+        ('uc2-costs','results.csv',
+         [('target','Target'),('original_median_ns','Original ns/call'),('selected_median_ns','Selected ns/call'),
+          ('median_paired_ratio','Median paired ratio'),('switch_median_ns','Update ns'),
+          ('proposal_active_ns','Prepared proposal-to-active ns'),('stable_speedup_established','Stable speedup')],
+         'Paired repetitions within one guest, not independent boots. Prepared pipeline excludes model generation and initial setup; update surrounds actual BPF_LINK_UPDATE, separate from old L8b composite benchmark; no stable benefit established.'),
+        ('uc2-bug-kinds','real-bugs/bug-kinds.csv',
+         [('bug_kind','Bug/change kind'),('preserved_fixes','Preserved fixes'),('function_pairs','Function pairs'),
+          ('both_sides_instruction_pairs','Both reach instructions/admit'),
+          ('old_refused_new_admitted','Old refused/new admitted'),('bug_attributed_verifier_catches','Defect-attributed catches')],
+         'Configured preserved snapshots; most fixed/buggy pairs share contract/import stops. No defect-selective catch established; no bug-detection rate or malice defense. No buggy body published or invoked.'),
+        ('uc2-bug-boundaries','boundaries.csv',
+         [('case','Existing test'),('program_type','Context'),('verifier','Verdict'),('diagnostic','Actual diagnostic'),('published','Published')],
+         'Existing socket-context register/stack tests; historical scalar-load record not replayed. Refusal before publication is a bounded modeled-defect result, not arbitrary patch or malicious-author protection.')]
+    cohort_tables=[(name,UC2,'experiments/usecases/uc2-agent-self-change/'+suffix,columns,limit,'M9')
+                   for name,suffix,columns,limit in uc2_tables]
+    for name,suffix in [('uc1-stock-summary','summary.csv'),('uc1-support-summary','support-summary.csv')]:
+        cohort_tables.append((name,UC1_LATEST,'experiments/usecases/uc1-specialized/'+suffix,
+                              [('operation','Operation'),('arm','Arm'),('worker','Worker'),('boots','Boots'),
+                               ('median_ns','Median ns/op'),('min_ns','Minimum'),('max_ns','Maximum')],
+                              'Trusted generated bodies; stock and support cohorts distinct. Boot-median summaries, not whole-kernel native/AOT coverage or a causal speedup; matched optimization baseline/assumptions remain limits.','M8'))
+    cohort_tables.append(('uc1-stock-comparisons',UC1_LATEST,'experiments/usecases/uc1-specialized/comparisons.csv',
+                          [('operation','Operation'),('comparison','Comparison'),('median_ratio','Median paired ratio'),
+                           ('min_ratio','Minimum'),('max_ratio','Maximum'),('faster_pairs','Faster pairs'),('pairs','Pairs')],
+                          'Pristine-stock cohort only; paired ratios differ from ratios of marginal medians; shared-host/order/preparation confounding. No consistent end-to-end or preparation-amortized win established.','M8'))
+    for name,revision,path,columns,limit,milestone in cohort_tables:
+        rows=[dict(r,commit=revision,evidence_path=path,milestone=milestone,limit=limit) for r in records(revision,path)]
+        write_csv(name,rows)
+        write_table(name,rows,columns)
     lines=['# Generated author-support displays','',
            '- Rebuild: `make PYTHON=/path/to/python`; requires pinned matplotlib in ../requirements.txt.',
            '- Source: committed CSVs and formal mapping, read with git show; no measurements launched.',
@@ -356,14 +397,15 @@ def main():
            '- Unknown cells remain visible milestone TODOs; no missing value becomes zero.',
            '- Performance: separate cohorts; all raw observations retained in source; medians/min/max and paired ratios have distinct columns.',
            '- Views: micro composite iterations and separate read iterations distinguished by kind/container; chart micro only; failed preflight retained; no isolated-switch, PCID, or causal PTI claim.',
-           '- Formal mapping: conditional modeled properties and their stated gaps, not a whole-kernel proof.',
-           '- Use cases: finite trusted functional checks, separate preflight and retirement observations; visual table selects functional/outcome rows; no completed benefit claim.',
+           '- Formal mapping: conditional properties; scope isolation partial; equal visible input/permitted access premises; shared interactions remain; no blanket isolation theorem or whole-kernel proof.',
+           '- Use cases: UC1 trusted functional/preflight/retirement and distinct stock/support comparisons; UC2 verified admission/cost/bug tables; admitted logic mistakes retained; stable benefit not established.',
            '- PDFs/SVGs/PNGs are data displays for human review; TeX tables require author selection and typesetting.',
            '- Internal paths, commit IDs and project-specific names can identify authors: review before anonymous submission.',
-           '- Supplements: repaired minimal compilation and verifier replays kept apart from running-image coverage.', '', '## Pinned inputs','']
+           '- Supplements: repaired minimal compilation and verifier replays kept apart from running-image coverage; UC2 update costs kept apart from L8b composite iterations.',
+           '- Bug model: admission checks modeled programming defects, not malicious authors; real-fix import/contract refusals are not defect-selective catches.', '', '## Pinned inputs','']
     lines += ['- `'+rev+'` — `'+path+'`' for rev,path in sorted(SOURCES)]
     (OUT/'README.md').write_text('\n'.join(lines)+'\n')
-    print(f'Generated seven display families plus two supplementary tables; {len(perf)} performance rows; {len(formal)} formal rows; {len(usecases)} use-case rows.')
+    print(f'Generated seven display families and supplementary cohort/UC2 tables; {len(perf)} performance rows; {len(formal)} formal rows; {len(usecases)} use-case rows.')
 
 
 if __name__=='__main__':

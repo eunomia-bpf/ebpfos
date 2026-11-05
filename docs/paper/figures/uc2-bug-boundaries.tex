@@ -1,0 +1,19 @@
+% Generated author-support data table; not manuscript prose.
+% Required packages: booktabs, longtable.
+\providecommand{\todo}[1]{\textbf{TODO: #1}}
+\begin{longtable}{lllll}
+\toprule
+Existing test & Context & Verdict & Actual diagnostic & Published \\
+\midrule
+% source commit c1834a50fe66ce4c7aa5d48aeba44fddbc9f2e16: experiments/usecases/uc2-agent-self-change/boundaries.csv
+read\_uninitialized\_register & socket & refused & R2 !read\_ok & 0 \\
+% source commit c1834a50fe66ce4c7aa5d48aeba44fddbc9f2e16: experiments/usecases/uc2-agent-self-change/boundaries.csv
+read\_invalid\_register & socket & refused & R15 is invalid & 0 \\
+% source commit c1834a50fe66ce4c7aa5d48aeba44fddbc9f2e16: experiments/usecases/uc2-agent-self-change/boundaries.csv
+t\_init\_r0\_before\_exit & socket & refused & R0 !read\_ok & 0 \\
+% source commit c1834a50fe66ce4c7aa5d48aeba44fddbc9f2e16: experiments/usecases/uc2-agent-self-change/boundaries.csv
+stack\_out\_of\_bounds & socket & refused & invalid write to stack R10 off=8 size=8 & 0 \\
+% source commit c1834a50fe66ce4c7aa5d48aeba44fddbc9f2e16: experiments/usecases/uc2-agent-self-change/boundaries.csv
+historical\_constant\_scalar\_load & historical evaluation & historical refused; not replayed & R1 invalid mem access scalar & 0 \\
+\bottomrule
+\end{longtable}

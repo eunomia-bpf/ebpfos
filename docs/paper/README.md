@@ -13,6 +13,15 @@ AI-generated working material; must not be submitted or pasted into the submissi
 - `analysis.md`, `checks.csv`: this author-support task's validation and limits; not paper text.
 - Binding evidence criteria: `../paper-milestones.md` and `../measurement.md`; results-index status column not used as evidence.
 
+## Threat-model facts for authors
+
+- Operator scope, 2026-11-03: admission catches programming bugs within modeled contracts; malicious authors/patches outside the protection claim.
+- Demonstrated refusals: uninitialized/invalid registers and out-of-bounds stack writes in existing socket-context selftests; exact source and limits in `claims.csv`.
+- Typed-pointer/range/field-authority refusals in real-fix replay: fixed versions also refused; no defect-selective catch or bug-detection rate established.
+- Admitted semantic counterexamples: wrong return and stale credential answer; real iterator-protocol bug passes normal verification; effects refusal nonselective.
+- Scope isolation partial per `formal/mapping.md`: equal visible input and permitted access premises; shared interactions retained; partial authority implementation and open native correspondence.
+- Sources: `c1834a50fe66ce4c7aa5d48aeba44fddbc9f2e16:experiments/usecases/uc2-agent-self-change/` and `79e6557723b7e0907d94d03063bd001dc7b78d22:formal/mapping.md`.
+
 ## Format and authorship facts
 
 Source: [OSDI '27 call for papers](https://www.usenix.org/conference/osdi27/call-for-papers), checked 2026-11-03; sections Submitting a Paper, Deadline and Submission Instructions, Identity Blinding, Abstract Registration.

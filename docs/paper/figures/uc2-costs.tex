@@ -1,0 +1,19 @@
+% Generated author-support data table; not manuscript prose.
+% Required packages: booktabs, longtable.
+\providecommand{\todo}[1]{\textbf{TODO: #1}}
+\begin{longtable}{lllllll}
+\toprule
+Target & Original ns/call & Selected ns/call & Median paired ratio & Update ns & Prepared proposal-to-active ns & Stable speedup \\
+\midrule
+% source commit c1834a50fe66ce4c7aa5d48aeba44fddbc9f2e16: experiments/usecases/uc2-agent-self-change/results.csv
+\_\_x64\_sys\_getuid & 52.00303 & 53.851848 & 1.0181417181632582 & 59957.0 & 5424608217 & no \\
+% source commit c1834a50fe66ce4c7aa5d48aeba44fddbc9f2e16: experiments/usecases/uc2-agent-self-change/results.csv
+\_\_x64\_sys\_geteuid & 55.35952 & 53.47108 & 0.9724413795495337 & 59046.0 & 5532207453 & no \\
+% source commit c1834a50fe66ce4c7aa5d48aeba44fddbc9f2e16: experiments/usecases/uc2-agent-self-change/results.csv
+\_\_x64\_sys\_getgid & 52.632324 & 53.834028 & 1.0221742669734293 & 62526.5 & 5347448302 & no \\
+% source commit c1834a50fe66ce4c7aa5d48aeba44fddbc9f2e16: experiments/usecases/uc2-agent-self-change/results.csv
+\_\_x64\_sys\_getegid & 52.282456 & 52.323076 & 1.00422286423725 & 45771.0 & 4264202197 & no \\
+% source commit c1834a50fe66ce4c7aa5d48aeba44fddbc9f2e16: experiments/usecases/uc2-agent-self-change/results.csv
+\_\_x64\_sys\_sched\_get\_priority\_max & 51.938608 & 52.422958 & 1.0103882975053655 & 56426.0 & 4074805566 & no \\
+\bottomrule
+\end{longtable}
