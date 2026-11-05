@@ -381,7 +381,7 @@ def guest_socket(args):
             if previous is None: os.environ.pop('TMPDIR')
             else: os.environ['TMPDIR'] = previous
     with tarfile.open(args.root/'socket-output.tar.gz') as archive:
-        assert archive.extractfile('result').read().strip() == b'socket-ready'
+        assert archive.extractfile('./result').read().strip() == b'socket-ready'
     print('long TMPDIR: real guest boot and output archive PASS')
 
 

@@ -14,7 +14,7 @@ Every compile, export or guest command goes through Pueue:
 python3 -m tools.jobs submit --heavy --lane NAME -- COMMAND ARGUMENTS...
 ~~~
 
-Use `--light` for a focused job under 2 GiB. Heavy jobs share one slot.
+Use `--light` for a focused job under 2 GiB. Heavy jobs use the shared group resource rules.
 The command uses the current working directory; `--cwd /path/to/snapshot/source`
 selects an existing source snapshot instead. Each job and its descendants inherit
 an address-space limit of 20 GiB per process through `prlimit --as`.
@@ -27,8 +27,8 @@ Resume a rung after its producer stages completed with
 Use `--to source` to retain Source without starting preparation or guests, or
 `--to export` to stop after A. `--resume-from` continues after the completed
 Source, or directly at export when preparation and pools have also completed.
-This retains that trial's Native, Source, prepare and pool outputs, and starts
-at export. `--engine-image /path/to/image` records a separately repaired export
+This retains that trial's completed Native and Source outputs, plus preparation
+and pools when present. `--engine-image /path/to/image` records a separately repaired export
 engine; it does not change which source cohort the compiled objects represent.
 
 Snapshots hard-link immutable files by Git object identity; generated outputs
