@@ -8,7 +8,6 @@
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Module.h"
-#include "llvm/Support/ErrorHandling.h"
 #include "llvm/TargetParser/Triple.h"
 
 namespace ebpfos {
@@ -58,7 +57,10 @@ inline unsigned normalizeNarrowScalarResults(llvm::Module &module) {
     }
    else needed=true;
   }
-  if(!needed)continue;
+  // A musttail result is forwarded in the original narrow return ABI; it
+  // has no local consumer whose wider use needs normalization. Preserve the
+  // required tail call and leave its emission to LLVM.
+  if(!needed || call->isMustTailCall())continue;
   if(!normalized) {
    IRBuilder<> builder(call->getNextNode());builder.SetCurrentDebugLocation(call->getDebugLoc());
    auto *signature=FunctionType::get(call->getType(),{call->getType()},false);
