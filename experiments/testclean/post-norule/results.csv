@@ -1,0 +1,2 @@
+check,verdict,function_protocol_seconds,receipt,limits
+production compile/load/execute on completed NORULE minimal image,pass,205.63455418869853,results/function-checks/2026-11-05T002812.920900+0000/a06011d1293bebc3.json,Verification only; retained image and shared-source drafts; no fresh A/B or complete runtime acceptance

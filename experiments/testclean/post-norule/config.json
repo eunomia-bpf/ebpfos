@@ -1,0 +1,10 @@
+{
+  "question": "Does the existing production compile/load/execute function check pass on NORULE's completed minimal kernel?",
+  "test": "runtime/tests/test_default_scope_compiler_kvm.py::test_default_scope_compiler",
+  "run": "results/test-20261105T002641Z/run-config.json",
+  "function_receipt": "results/function-checks/2026-11-05T002812.920900+0000/a06011d1293bebc3.json",
+  "kernel_build_receipt": "experiments/norule/2026-11-04/result.json",
+  "image": "/workspaces/TEST-inputs/build/post-norule-3f609d32/bzImage",
+  "guest_memory_mib": 2048,
+  "scope": "Existing positive production verification check and original native oracle; shared working sources are recorded as drafts, not claimed to be a clean immutable main build"
+}
