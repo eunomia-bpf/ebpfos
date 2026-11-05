@@ -104,6 +104,14 @@ def prepare_version(args):
             shutil.copyfile(args.inputs/name, args.paired_inputs/name)
 
 
+def prepare_dispatch(args):
+    # Reuse the admitted same-body controls from the accepted dispatch protocol.
+    for value in range(18, 33):
+        name = 'body-'+str(value)+'.o'
+        for destination in [args.inputs]+([args.paired_inputs] if args.paired_inputs else []):
+            shutil.copyfile(args.inputs.parent/'dispatch/plt'/name, destination/name)
+
+
 def boots(args):
     records = []
     for boot in range(1, args.boots+1):
@@ -121,6 +129,9 @@ def boots(args):
             test = 'runtime/tests/test_kernel_rule_kvm.py::test_task_entry_versions'
             if args.case == 'workers':
                 env['EBPFOS_PLT_WORKERS'] = '1'
+            elif args.case == 'dispatch':
+                env['EBPFOS_PLT_ROUTE'] = 'plt'
+                test = 'runtime/tests/test_kernel_rule_kvm.py::test_task_entry_dispatch_cost'
             else:
                 env.update(EBPFOS_AOTDEMO_INPUTS=str(args.function_inputs),
                     EBPFOS_PLT_REQUEST_INPUTS=str(inputs), EBPFOS_AOTDEMO_BTF=str(inputs/'aot.vmlinux'))
@@ -195,13 +206,13 @@ def collect(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('step', choices=('build', 'prepare_controller', 'prepare', 'prepare_version', 'boots', 'collect'))
+    parser.add_argument('step', choices=('build', 'prepare_controller', 'prepare', 'prepare_version', 'prepare_dispatch', 'boots', 'collect'))
     parser.add_argument('--inputs', type=Path, default=Path('/workspaces/plt-inputs/continuation'))
     parser.add_argument('--aot-inputs', type=Path, default=Path('/workspaces/AOTDEMO-inputs'))
     parser.add_argument('--output', type=Path, default=ROOT/'results/plt-poc-2026-11-04/workers-current')
     parser.add_argument('--scratch', type=Path, default=Path('/var/tmp/plt-poc'))
     parser.add_argument('--pahole', type=Path, default=Path('/workspaces/IMAGE-inputs/pahole'))
-    parser.add_argument('--case', choices=('workers', 'requests'), default='workers')
+    parser.add_argument('--case', choices=('workers', 'requests', 'dispatch'), default='workers')
     parser.add_argument('--paired-inputs', type=Path)
     parser.add_argument('--function-inputs', type=Path, default=Path('/workspaces/plt-inputs/function-inputs'))
     parser.add_argument('--boots', type=int, default=5)
