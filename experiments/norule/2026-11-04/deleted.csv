@@ -1217,3 +1217,6 @@ tools/componentizer/migrate/pointer_core.h,relocatePointerFields,"throw std::run
 tools/componentizer/migrate/typed_migration.cpp,main,"if(found->type!=field.type || found->size!=field.size)throw std::runtime_error(""guarded field type or layout changed"");",fc6e6ad8e54c9663ed6adb1bd93dc9b53b26c479,
 tools/componentizer/native_set/append_function_types.cpp,main,"memcmp(old_base+a->str_off,new_base+b->str_off,a->str_len))throw std::runtime_error(""retained contracts changed"");",fc6e6ad8e54c9663ed6adb1bd93dc9b53b26c479,
 tools/componentizer/native_set/native_entry_bodies.cpp,main,"throw std::runtime_error(""provider without a landing pad lost its direct-only contract"");",fc6e6ad8e54c9663ed6adb1bd93dc9b53b26c479,
+kernel/bpf/verifier.c,check_mem_access,component context forces strict alignment on an otherwise non-strict stock path,f4de1fe8cc79665194df8ef301d59f1d673e1086,
+kernel/bpf/verifier.c,syscall_ctx_access_size,component context narrows the stock syscall context extent,f4de1fe8cc79665194df8ef301d59f1d673e1086,
+kernel/bpf/verifier.c,btf_check_func_arg_match,nonnull untrusted pointer offset/type preflight,f4de1fe8cc79665194df8ef301d59f1d673e1086,compiled_argument_contract
