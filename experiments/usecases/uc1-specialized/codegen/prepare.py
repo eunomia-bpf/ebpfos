@@ -13,6 +13,7 @@ import os
 from pathlib import Path
 import shutil
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
@@ -120,15 +121,48 @@ def native(config):
         header.write_text(original)
 
 
+def captures(config):
+    """Load the actual failing init bodies, then boot the existing workloads."""
+    from runtime.link.image import prepare as prepare_image
+    from tools.aot.frames import frames
+    from tools.aot.prepare import prepare as prepare_export
+    from tools.eval.whole_image.image_workloads import run as workloads
+    settings = config['native_capture']
+    output, raw = (Path(settings[key]) for key in ('output', 'results'))
+    inputs = output/'focused-inputs'
+    inputs.mkdir(exist_ok=True)
+    entries = json.loads((Path(config['output'])/'entries.json').read_text())
+    selected = [entry for entry in entries if entry['target'] in settings['targets']]
+    prepare_image(selected, inputs, frame_reader=frames)
+    prepare_export(inputs, inputs/'export')
+    for arm in ('before', 'after'):
+        folder = output/('export-'+arm)
+        folder.mkdir(exist_ok=True)
+        run(folder, 'capture-export', [sys.executable, '-u', '-m', 'tools.aot.export',
+            '--files', inputs/'export/files.json', '--constant-pools', inputs/'export/pools.json',
+            '--driver', settings['driver'], '--kernel-image', output/arm/'bzImage',
+            '--run', raw/arm, '--output', folder, '--native', output/'before/native.o',
+            '--objtool', Path(settings['work'])/'tools/objtool/objtool',
+            '--config', output/arm/'kernel.config',
+            '--source-config', output/arm/'kernel.config', '--memory-mib', '4096'])
+    control = json.loads(Path(settings['control_config']).read_text())
+    control.update(native_image=str(output/'before/bzImage'),
+                   aot_images={'after-native': str(output/'after/bzImage')},
+                   mode='native-boot-capture-correctness-control')
+    with tempfile.TemporaryDirectory(prefix='uc1-capture-workloads-', dir='/var/tmp') as temporary:
+        workloads(control, raw/'native-workloads', Path(temporary))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('phase', choices=('materialize', 'emit', 'native'))
+    parser.add_argument('phase', choices=('materialize', 'emit', 'native', 'captures'))
     parser.add_argument('--config', type=Path,
                         default=Path(__file__).with_name('prepare-config.json'))
     arguments = parser.parse_args()
     config = json.loads(arguments.config.read_text())
     print(arguments.phase+' starting', flush=True)
-    {'materialize': materialize, 'emit': emit, 'native': native}[arguments.phase](config)
+    {'materialize': materialize, 'emit': emit, 'native': native,
+     'captures': captures}[arguments.phase](config)
     print(arguments.phase+' complete', flush=True)
 
 

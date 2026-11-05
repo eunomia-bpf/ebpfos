@@ -12,6 +12,10 @@
     "source": "/workspaces/uc1-inputs/codegen/kernel-source",
     "work": "/workspaces/uc1-inputs/codegen/exporter-build",
     "pahole": "/workspaces/IMAGE-inputs/pahole",
-    "jobs": 4
+    "jobs": 4,
+    "targets": ["dcache_init", "arch_cpu_finalize_init"],
+    "driver": "/workspaces/uc1-inputs/codegen/image-export",
+    "results": "/workspaces/repository/results/uc1-specialized/codegen/native-captures",
+    "control_config": "/workspaces/uc1-inputs/codegen/native-data-binding/workload-control.json"
   }
 }
