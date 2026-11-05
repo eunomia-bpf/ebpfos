@@ -1,4 +1,4 @@
-# Full configured Source-to-KVM attempt
+# Full configured Source-to-KVM A and AOT boot B
 
 ## Question
 
@@ -8,12 +8,14 @@ matching native workload output (B)?
 
 ## Setup
 
-The coherent Native48 oracle, optimized LTO and non-LTO startup inputs are in
-`/workspaces/IMAGE-inputs/06-full/current`. They use the qualified native-entry
-overlay and global-VAR metadata. The native-callee descriptor has the corrected
-flexible layout. The older retained native capture was replaced before Source
-started because its descriptor layout did not match. A real KVM source-pool
-control and matching native feature capture passed before the full invocation.
+The coherent Native48 Source capture, optimized LTO and non-LTO startup inputs
+are in `/workspaces/IMAGE-inputs/06-full/current`. They use the qualified
+native-entry overlay and global-VAR metadata, including the corrected flexible
+native-callee descriptor. The older incompatible retained capture was replaced
+before Source started. The final export engine and differential oracle are the
+qualified, symbol-preserving Native50 in `06-full/native-symbols`; the complete
+manifest produces AOT51. Native50 retains the same native object and saved
+feature configuration, with all compiled units rebound to its actual BTF IDs.
 
 The compiler is the modified LLVM 18.1.3 global-type profile used by the corrected
 preceding rungs. Source uses the shared unit compiler/cache, with read-only cache
@@ -43,7 +45,9 @@ KVM guests with host CPU and 8192 MiB memory. The sole Kbuild directory is
 | Native50 device-table and source-pool KVM controls | Pass | `engine-symbols-junit.xml`, `engine-symbols-pools-junit.xml` |
 | Complete corrected Native50 export and function A | Pass; JUnit suite 6454.156 s | `compile-06-full/4-status.json`, `A-native50-resumed-junit.xml` |
 | First function B host snapshot | Failed before image link; required CMake assets absent | `B-native50-junit.xml`, `link-06-full/0-previous-000/0.log` |
-| Function B acceptance | Pending; no successful AOT boot receipt yet | No B acceptance receipt |
+| Complete-manifest AOT51 production link | Pass; 669.918484 s | `link-06-full/0-status.json` |
+| Function B, paired Native50/AOT51 KVM boots | Pass; JUnit suite 688.696 s | `B-native50-complete-junit.xml` |
+| BusyBox, virtio console/block and BPF output | Stdout/stderr match; captured console is `EBPFOS-VIRTIO-CONSOLE` in both arms | `boot-06-full/comparison.csv`, `00-*-chardev-rungconsole.bytes` |
 
 Paths in the table are relative to `results/rung6-full/full-source`; batch paths
 are under `compile-06-full/verification-kvm-matched-jit`.
@@ -97,7 +101,18 @@ The first B invocation uses the complete manifest but stops while configuring
 the decoder toolchain: the host-code snapshot omitted test and experiment assets
 referenced by CMake. This is an IMAGE input-capture failure before linking or
 booting. The replacement capture includes the committed supporting source trees
-as a class. B still requires an actual successful image link and paired boot.
+as a class. Its host tools are committed `29818ac126`, excluding other lanes'
+working edits. It passes the normal Kbuild, objtool, BTF and boot-compression
+path, producing AOT51. The actual paired KVM boots pass every supplied workload:
+BusyBox pipeline/sort, captured virtio console, read-only block checksum/size,
+and the shared BPF semantic control. Workload stdout and stderr agree, and both
+console captures contain the expected literal. The earlier host capture failure
+remains in its own JUnit and archived stage log.
+
+The code-only snapshot lacks the documentation catalog used for its local table
+refresh; that reporter emits a diagnostic after preserving the passing receipt.
+The authoritative main-checkout renderer uses the actual canonical B node ID
+and complete catalog. It derives A and B verdicts from execution receipts.
 
 ## Limits
 
@@ -105,13 +120,17 @@ Successful preparation and individual export guests did not establish the first 
 incomplete guest receipts do not identify a compiler or verifier refusal, an
 OOM, or a particular body responsible for the deadline. No coordinator pause
 was recorded for those original guests. The corrected Native50 invocation now
-establishes complete load/JIT export A; it does not establish execution of every
-body or B. Verification measurements remain with MEASURE.
+establishes complete load/JIT export A. The complete-manifest AOT51 link and
+paired boots establish B for the saved workload configuration. They do not
+establish execution of every compiled body, universal semantic equivalence, a
+fresh current-main Source rebuild or the feature union of intermediate rungs.
+Verification measurements remain with MEASURE.
 
 Source originals are archived; consumed derived copies are retired, and
-consumed prepared load IR and BPF input copies exclusive to already collected
-guests are retired. Every remaining-plan input was excluded from the latter
-selection. The exact recovery instructions are
+consumed prepared load IR and original prepared BPF input copies are retired.
+During export, every remaining-plan path was excluded from the completed-prefix
+selection; remaining copies were retired only after A/B passed. The exact
+recovery instructions are
 in the configuration's raw retention receipts. Restore the necessary IR before
 replaying compilation, census, binding or recollecting retired BPF inputs;
 completed preparation receipts alone do not recreate retired files. Final JIT
@@ -121,6 +140,7 @@ exports, constant pools, sidecars, native inputs and raw guest evidence remain.
 
 The first Native48 invocation failed. Reusing the existing generic symbol
 retention fix, restoring the qualified global-VAR encoder and rebinding all
-units to matched Native50 completes A. B remains open after a host snapshot
-capture failure; the complete manifest is ready for the corrected capture's
-production link and native/AOT comparison.
+units to matched Native50 completes A. Including the complete committed host
+supporting assets fixes B's snapshot setup failure; full-manifest AOT51 then
+boots in KVM and matches Native50. Rung6 A and B pass on this retained Source
+cohort, without a new compiler/verifier/runtime check or native exclusion.

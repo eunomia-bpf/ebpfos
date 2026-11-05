@@ -29,9 +29,17 @@
   "A_receipt": "results/rung6-full/full-source/A-native50-resumed-junit.xml",
   "A_host_sources": "results/rung6-full/full-source/native50-resume/source-state.json",
   "full_export_manifest": "/workspaces/IMAGE-inputs/06-full/native-symbols/image/full-export-matched-jit/manifest.json",
-  "B_verdict": "host snapshot setup failed before image link; no AOT boot acceptance yet",
+  "B_verdict": "passed; complete-manifest AOT51 boots in KVM and matches Native50 workload stdout, stderr and captured console",
   "first_B_receipt": "results/rung6-full/full-source/B-native50-junit.xml",
+  "first_B_verdict": "host snapshot setup failed before image link; no guest executed",
+  "B_receipt": "results/rung6-full/full-source/B-native50-complete-junit.xml",
+  "B_host_sources": "results/rung6-full/full-source/native50-boot-complete/source-state.json",
+  "B_workloads": "results/rung6-full/full-source/workloads-symbols.json",
+  "B_comparison": "results/rung6-full/full-source/boot-06-full/comparison.csv",
+  "aot_image": "/workspaces/IMAGE-inputs/06-full/native-symbols/image/aot.bzImage",
+  "aot_vmlinux": "/workspaces/IMAGE-inputs/06-full/native-symbols/image/aot.vmlinux",
+  "retained_source_cohort": true,
   "existing_symbol_fix": "kernel d8428df7919fce39dae5f30692fe12826a23a4d4",
   "replacement_inputs": "/workspaces/IMAGE-inputs/06-full/native-symbols",
-  "input_recovery": ["results/rung6-full/full-source/source-ir-archive.json", "results/rung6-full/full-source/consumed-derived-retirement.json", "results/rung6-full/full-source/consumed-load-ir-retirement-native50.json", "results/rung6-full/full-source/consumed-export-program-retirement.json"]
+  "input_recovery": ["results/rung6-full/full-source/source-ir-archive.json", "results/rung6-full/full-source/consumed-derived-retirement.json", "results/rung6-full/full-source/consumed-load-ir-retirement-native50.json", "results/rung6-full/full-source/consumed-export-program-retirement.json", "results/rung6-full/full-source/post-AB-program-retirement.json"]
 }

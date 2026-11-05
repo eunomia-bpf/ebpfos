@@ -1,8 +1,8 @@
 # Retained full-configuration native workload control
 
-The later matched Source-to-KVM attempt is recorded in
-[full-source/analysis.md](full-source/analysis.md). This report retains the
-earlier native-only control and its original input scope.
+The later matched Source-to-KVM A and full-manifest AOT/native B both pass on
+Native50/AOT51; see [full-source/analysis.md](full-source/analysis.md). This report
+retains the earlier native-only control and its original input scope.
 
 ## Question
 
