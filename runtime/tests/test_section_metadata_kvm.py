@@ -1181,18 +1181,27 @@ def test_guest_constant_import_executes_original_initializer(request, tmp_path):
     compiler = (os.environ.get('SECTION_CENSUS_COMPILER') or os.environ.get('SECTION_SOURCE_COMPILER')
                 or build('../aot/census_unit.cpp'))
     _, provider, providers, native_names, resolved = prepare_source_constant_import(tmp_path)
+    # One provider supplies both kinds of pending external. Data preparation
+    # must not consume the function body needed by the following body import.
+    provider.write_text(provider.read_text() +
+        '\ndefine i64 @retained_helper(i64 %x) {\n %v = mul i64 %x, 13\n ret i64 %v\n}\n')
+    providers.write_text(json.dumps({**json.loads(providers.read_text()),
+                                    'retained_helper': str(provider)}))
     source_c, source = tmp_path/'root.c', tmp_path/'root-debug.ll'
     source_c.write_text('extern const unsigned char literal[4] __attribute__((section(".ksyms")));\n'
-                        'long root(long x){return literal[2]+x;}\n')
+                        'extern long retained_helper(long);\n'
+                        'long root(long x){return literal[2]+retained_helper(x);}\n')
     subprocess.run(['clang-18', '-target', 'bpf', '-O1', '-g', '-S', '-emit-llvm',
                     source_c, '-o', source], check=True)
     subprocess.run([build('../aot/source_imports.cpp'), source, resolved,
                     providers, native_names], check=True)
-    original = tmp_path/'native.ll'
-    original.write_text(re.sub(r'^@literal = .*$',
-        '@literal = internal unnamed_addr constant [4 x i8] c"abcd"',
-        source.read_text().replace('target triple = "bpf"',
-            'target triple = "x86_64-pc-linux-gnu"'), flags=re.M))
+    # Compile the native oracle independently from C, including its original
+    # initializer and callee, rather than reusing the composed LLVM body.
+    original = tmp_path/'native.c'
+    original.write_text(source_c.read_text().replace(
+        'extern const unsigned char literal[4] __attribute__((section(".ksyms")));',
+        'const unsigned char literal[4]="abcd";') +
+        'long retained_helper(long x){return x*13;}\n')
     native = tmp_path/'native.o'
     subprocess.run(['clang-18', '-O2', '-c', original, '-o', native], check=True)
     optimized, load, obj = (tmp_path/n for n in ('optimized.bc', 'load.bc', 'program.o'))
@@ -1210,7 +1219,7 @@ def test_guest_constant_import_executes_original_initializer(request, tmp_path):
     link(native, linked, tmp_path/'tiers.csv', replacements=exports)
     execute_pair(tmp_path, output, kernel, native, linked,
         '#include <stdio.h>\nextern long root(long);\n'
-        'int main(void){for(long x=-43;x<57;x++)if(root(x)!=x+99)return 1;'
+        'int main(void){for(long x=-43;x<57;x++)if(root(x)!=x*13+99)return 1;'
         'puts("source constant agrees with original native initializer");return 0;}\n')
 
 
