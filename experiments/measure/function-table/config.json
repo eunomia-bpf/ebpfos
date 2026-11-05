@@ -3,5 +3,108 @@
   "output": "docs/function-status.md",
   "row_declarations": "docs/testing.md",
   "sources": ["results/function-checks/*/*.json", "documented-check JUnit XML", "saved rung function-check command/status pairs", "experiments/measure/**/result.json"],
-  "runs_compiler_or_guest": false
+  "runs_compiler_or_guest": false,
+  "row_scopes": {
+    "runtime/tests/test_aot_live_kvm.py::test_source_live_replace[runtime-view]": "Configured producer runtime transaction; finite global Source evidence is reported separately below"
+  },
+  "receipts": [
+    {
+      "nodeid": "tools/aot/test_rung.py::test_rung_source_compiles_and_loads[1]",
+      "canonical": true,
+      "cohort": "Native49/AOT51 accepted cohort",
+      "scope": "Complete production KVM export; archived original acceptance, not a fresh rebuild",
+      "input_use": "retained",
+      "status": "results/rung1-minimal.tar.gz::rung1-minimal/native49-frame-memory/v6-completed-export-status.json",
+      "command": "results/rung1-minimal.tar.gz::rung1-minimal/native49-frame-memory/export-command.json",
+      "raw": "results/rung1-minimal.tar.gz"
+    },
+    {
+      "nodeid": "tools/aot/test_rung.py::test_rung_aot_boot_matches_native[1]",
+      "canonical": true,
+      "cohort": "Native49/AOT51 accepted cohort",
+      "scope": "Production link and native/AOT workloads; archived original acceptance",
+      "input_use": "retained",
+      "status": "results/rung1-minimal.tar.gz::rung1-minimal/native49-frame-memory/v6-completed-aot-status.json",
+      "command": "results/rung1-minimal.tar.gz::rung1-minimal/native49-frame-memory/aot-command.json",
+      "raw": "results/rung1-minimal.tar.gz"
+    },
+    {
+      "nodeid": "tools/aot/test_rung.py::test_rung_source_compiles_and_loads[2]",
+      "canonical": true,
+      "cohort": "Native42/AOT45 accepted cohort",
+      "scope": "Archived canonical A; no new Source or current-main acceptance",
+      "input_use": "retained",
+      "status": "results/rung2-network.tar.gz::rung2-network/current-v6/function-check-function-address/A-status.json",
+      "command": "results/rung2-network.tar.gz::rung2-network/current-v6/function-check-function-address/A-command.json",
+      "raw": "results/rung2-network.tar.gz"
+    },
+    {
+      "nodeid": "tools/aot/test_rung.py::test_rung_aot_boot_matches_native[2]",
+      "canonical": true,
+      "cohort": "Native42/AOT45 accepted cohort",
+      "scope": "Archived canonical B; later relink cohorts remain separate",
+      "input_use": "retained",
+      "status": "results/rung2-network.tar.gz::rung2-network/current-v6/function-check-function-address/B-status.json",
+      "command": "results/rung2-network.tar.gz::rung2-network/current-v6/function-check-function-address/B-command.json",
+      "raw": "results/rung2-network.tar.gz"
+    },
+    {
+      "nodeid": "tools/aot/test_rung.py::test_rung_source_compiles_and_loads[3]",
+      "canonical": true,
+      "cohort": "Native36/AOT50 accepted cohort",
+      "scope": "Original accepted full-source A; corrected replay is separate",
+      "input_use": "retained",
+      "status": "results/rung3-filesystems/full-source/A-status.json",
+      "command": "results/rung3-filesystems/full-source/A-command.json",
+      "context": "results/rung3-filesystems/full-source/rung3-acceptance.json",
+      "raw": "results/rung3-filesystems/full-source"
+    },
+    {
+      "nodeid": "tools/aot/test_rung.py::test_rung_aot_boot_matches_native[3]",
+      "canonical": true,
+      "cohort": "Native36/AOT50 accepted cohort",
+      "scope": "Original accepted full-source B; corrected replay is separate",
+      "input_use": "retained",
+      "status": "results/rung3-filesystems/full-source/B-status.json",
+      "command": "results/rung3-filesystems/full-source/B-command.json",
+      "context": "results/rung3-filesystems/full-source/rung3-acceptance.json",
+      "raw": "results/rung3-filesystems/full-source"
+    },
+    {
+      "nodeid": "rung3:corrected-replay",
+      "label": "Rung 3 corrected replay (lifecycle)",
+      "cohort": "Corrected replay; not the accepted Native36/AOT50 cohort",
+      "scope": "Coordinator cancelled the replay. No terminal A/B acceptance; earlier terminated wrapper/stage receipts remain diagnostic attempts.",
+      "raw": "results/rung3-filesystems/verified-drop/rebuild",
+      "lifecycle": {
+        "state": "cancelled",
+        "authority": "Coordinator cancellation, confirmed by TEST handoff 2026-11-05 00:00 UTC",
+        "receipt": "experiments/measure/function-table/config.json",
+        "evidence": [
+          "results/rung3-filesystems/verified-drop/rebuild/cancelled-replay-retirement.json",
+          "/workspaces/.agent-state/full-test/functions-before-generated-20261105.md"
+        ]
+      }
+    },
+    {
+      "nodeid": "runtime:finite-global-source",
+      "label": "Runtime path — finite global Source control",
+      "cohort": "Matching Native1-derived ftrace capture",
+      "scope": "Finite seq_putc compiled publication, native-result comparison and original-entry restoration; not complete runtime composition or inline-holder closure",
+      "junit": "results/link-exception-decoder-20261104/sequence-kvm.xml",
+      "executed_nodeid": "runtime/tests/test_image_source_kvm.py::test_image_source",
+      "command": "results/link-exception-decoder-20261104/sequence-kvm-command.json",
+      "raw": "results/link-exception-decoder-20261104/sequence-kvm"
+    },
+    {
+      "nodeid": "runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image",
+      "cohort": "Retained component-AOT independent-container versions",
+      "scope": "Same retained component image, current reader and captured public UAPI; tested foreign conditional initializer recorded in the context receipt. Not full-source or Native2/AOT5 per-view acceptance.",
+      "input_use": "retained",
+      "status": "results/test-20261104T165453Z/status.json",
+      "command": "results/test-20261104T165453Z/command.json",
+      "context": "results/test-20261104T165453Z/receipt-summary.json",
+      "raw": "results/test-20261104T165453Z"
+    }
+  ]
 }

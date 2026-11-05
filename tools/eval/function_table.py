@@ -11,6 +11,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import tarfile
 import tempfile
 import time
 import xml.etree.ElementTree as ET
@@ -110,6 +111,95 @@ def legacy_nodes(command):
     return result
 
 
+def sources(root):
+    return (load(root/'experiments/measure/function-table/config.json') or {}).get('receipts', [])
+
+
+def archive_members(root, descriptors, *, importing=False):
+    """Cache only requested JSON members; never unpack build or guest payloads."""
+    wanted = {}
+    for descriptor in descriptors:
+        for key in ('status', 'command', 'context'):
+            value = descriptor.get(key, '')
+            if '::' in value:
+                archive, member = value.split('::', 1)
+                wanted.setdefault(archive, set()).add(member)
+    documents = {}
+    for name, members in wanted.items():
+        archive = root/name
+        cache = root/'results/measure-function-table/archives'/(archive.name+'.json')
+        saved = load(cache) or {}
+        if not archive.is_file():
+            continue
+        stamp = [archive.stat().st_size, archive.stat().st_mtime_ns]
+        if importing and (saved.get('archive_stamp') != stamp or not members <= saved.get('members', {}).keys()):
+            selected = {}
+            with tarfile.open(archive, 'r|gz') as stream:
+                for member in stream:
+                    if member.name in members and member.isfile():
+                        selected[member.name] = json.load(stream.extractfile(member))
+                        if members <= selected.keys():
+                            break
+            saved = dict(archive_stamp=stamp, members=selected)
+            atomic(cache, json.dumps(saved, indent=2)+'\n')
+        if saved.get('archive_stamp') == stamp:
+            documents.update({name+'::'+member: data for member, data in saved.get('members', {}).items()})
+    return documents
+
+
+def configured_receipts(root, *, importing=False):
+    """Cohort selection is input metadata, never a hand-authored test verdict."""
+    descriptors = sources(root)
+    archived = archive_members(root, descriptors, importing=importing)
+    def document(reference):
+        return archived.get(reference) if '::' in reference else load(root/reference) if reference else None
+    for descriptor in descriptors:
+        status_ref = descriptor.get('status', '')
+        status = document(status_ref)
+        context = document(descriptor.get('context', '')) or {}
+        command = document(descriptor.get('command', '')) or {}
+        row = dict(nodeid=descriptor['nodeid'], configured=True,
+                   executed_nodeid=descriptor.get('executed_nodeid', descriptor['nodeid']),
+                   canonical=descriptor.get('canonical', False),
+                   cohort=descriptor.get('cohort', ''), scope=descriptor.get('scope', context.get('scope', '')),
+                   input_use=descriptor.get('input_use', 'unrecorded'),
+                   repository=dict(commit=command.get('commit', 'unrecorded')) if isinstance(command, dict) else {},
+                   images=[], raw=descriptor.get('raw', ''), order=0,
+                   timestamp=context.get('utc', context.get('observed_utc', command.get('utc', 'unrecorded') if isinstance(command, dict) else 'unrecorded')),
+                   receipt=status_ref, seconds=None, outcome='no receipt', first_failure='')
+        if descriptor.get('junit'):
+            cases = list(junit_rows(root/descriptor['junit']))
+            matched = next((case for case in cases if case['nodeid'] == descriptor['executed_nodeid']), None)
+            if matched:
+                identity = row['repository']
+                row.update(matched, nodeid=descriptor['nodeid'], receipt=descriptor['junit'])
+                if identity.get('commit') not in (None, 'unrecorded'):
+                    row['repository'] = identity
+        elif isinstance(status, dict) and 'returncode' in status:
+            row.update(outcome='passed' if status['returncode'] == 0 else 'failed',
+                       returncode=status['returncode'], seconds=status.get('seconds'),
+                       first_failure=status.get('error', ''))
+        elif '::' in status_ref and (root/status_ref.split('::', 1)[0]).is_file():
+            row['outcome'] = 'archived receipt; metadata not imported'
+        lifecycle = descriptor.get('lifecycle', {})
+        if lifecycle.get('state'):
+            row.update(outcome=lifecycle['state'], lifecycle=lifecycle,
+                       receipt=lifecycle['receipt'], first_failure='')
+        for name, version in context.get('versions', {}).items():
+            row['images'].append(dict(image=name, version=version))
+        argv = command.get('argv', []) if isinstance(command, dict) else command
+        for index, argument in enumerate(argv):
+            if argument == '--kernel-image' and index+1 < len(argv):
+                row['images'].append(dict(image=argv[index+1]))
+            elif argument.startswith('KERNEL_IMAGE='):
+                row['images'].append(dict(image=argument.split('=', 1)[1]))
+        # Compact TEST timestamps describe execution, not publication commits.
+        if re.fullmatch(r'\d{8}T\d{6}Z', row['timestamp']):
+            from datetime import datetime, timezone
+            row['timestamp'] = datetime.strptime(row['timestamp'], '%Y%m%dT%H%M%SZ').replace(tzinfo=timezone.utc).isoformat()
+        yield row
+
+
 def legacy_receipts(root):
     # Only saved commands invoking documented checks qualify. Build statuses,
     # owner summaries and hand-written acceptance prose are not test verdicts.
@@ -129,11 +219,34 @@ def legacy_receipts(root):
                                 failure = line.strip()
                                 break
                 yield dict(nodeid=nodeid, outcome='passed' if status['returncode'] == 0 else 'failed',
+                           returncode=status['returncode'],
                            seconds=status.get('seconds'), raw=str(command.parent),
                            timestamp=status.get('timestamp', 'unrecorded'),
                            first_failure=failure, receipt=str(status_path),
                            command=str(command), order=status_path.stat().st_mtime,
                            input_use='unrecorded', repository={}, images=[])
+
+
+def junit_rows(path):
+    try:
+        tree = ET.parse(path).getroot()
+    except (OSError, ET.ParseError):
+        return
+    suites = [tree] if tree.tag == 'testsuite' else tree.findall('.//testsuite')
+    for suite in suites:
+        for case in suite.findall('testcase'):
+            node = case.get('classname', '').replace('.', '/')+'.py::'+case.get('name', '')
+            properties = {entry.get('name'): entry.get('value')
+                          for entry in [*suite.findall('properties/property'), *case.findall('properties/property')]}
+            failures = [*case.findall('failure'), *case.findall('error')]
+            yield dict(nodeid=node, outcome='failed' if failures else 'skipped' if case.find('skipped') is not None else 'passed',
+                       seconds=case.get('time'), timestamp=suite.get('timestamp', 'unrecorded'),
+                       first_failure=(failures[0].get('message') or failures[0].text or '') if failures else '',
+                       repository=dict(commit=properties.get('repository_commit', 'unrecorded')),
+                       images=[dict(image=properties.get('kernel_image', 'unrecorded'),
+                                    kernel_commit=properties.get('kernel_commit', 'unrecorded'))],
+                       input_use=properties.get('input_use', 'unrecorded'),
+                       raw=str(path.parent), receipt=str(path), order=path.stat().st_mtime)
 
 
 def junit_receipts(root):
@@ -142,27 +255,7 @@ def junit_receipts(root):
     for pattern in ('*/*junit*.xml', '*/*/*junit*.xml', '*/*/*/*junit*.xml'):
         paths.update((root/'results').glob(pattern))
     for path in sorted(paths):
-        try:
-            tree = ET.parse(path).getroot()
-        except (OSError, ET.ParseError):
-            continue
-        suites = [tree] if tree.tag == 'testsuite' else tree.findall('.//testsuite')
-        for suite in suites:
-            for case in suite.findall('testcase'):
-                node = case.get('classname', '').replace('.', '/')+'.py::'+case.get('name', '')
-                if node not in documented:
-                    continue
-                properties = {entry.get('name'): entry.get('value')
-                              for entry in [*suite.findall('properties/property'), *case.findall('properties/property')]}
-                failures = [*case.findall('failure'), *case.findall('error')]
-                yield dict(nodeid=node, outcome='failed' if failures else 'skipped' if case.find('skipped') is not None else 'passed',
-                           seconds=case.get('time'), timestamp=suite.get('timestamp', 'unrecorded'),
-                           first_failure=(failures[0].get('message') or failures[0].text or '') if failures else '',
-                           repository=dict(commit=properties.get('repository_commit', 'unrecorded')),
-                           images=[dict(image=properties.get('kernel_image', 'unrecorded'),
-                                        kernel_commit=properties.get('kernel_commit', 'unrecorded'))],
-                           input_use=properties.get('input_use', 'unrecorded'),
-                           raw=str(path.parent), receipt=str(path), order=path.stat().st_mtime)
+        yield from (row for row in junit_rows(path) if row['nodeid'] in documented)
 
 
 def measurement_receipts(root):
@@ -198,12 +291,27 @@ def measurement_receipts(root):
                    order=path.stat().st_mtime, summary=summary)
 
 
-def read_receipts(root):
+def read_receipts(root, *, importing=False):
     receipts = list(legacy_receipts(root))+list(junit_receipts(root))+list(measurement_receipts(root))
     for path in (root/'results/function-checks').glob('*/*.json'):
         data = load(path)
         if isinstance(data, dict) and data.get('producer') == 'pytest:function_check':
             receipts.append(dict(data, receipt=str(path), order=path.stat().st_mtime))
+    for descriptor in sources(root):
+        if descriptor.get('lifecycle') and descriptor.get('raw'):
+            prefix = root/descriptor['raw']
+            for row in receipts:
+                raw = Path(row.get('raw', ''))
+                if not raw.is_absolute():
+                    raw = root/raw
+                if raw.is_relative_to(prefix):
+                    # The original wrapper result remains intact. Cancellation
+                    # describes this input cohort, not the cause of every prior
+                    # signal or the outcome of its individual attempts.
+                    row.update(cohort=descriptor.get('cohort', ''),
+                               scope='Historical attempt; not canonical acceptance',
+                               cohort_lifecycle=descriptor['lifecycle'])
+    receipts.extend(configured_receipts(root, importing=importing))
     return receipts
 
 
@@ -212,6 +320,9 @@ def cell(value):
 
 
 def reference(path, root, output):
+    if '::' in str(path):
+        archive, member = str(path).split('::', 1)
+        return reference(archive, root, output)+' (`'+member+'`)'
     path = Path(path)
     if not path.is_absolute():
         path = root/path
@@ -228,6 +339,8 @@ def image_caption(row):
 def render(root, output, receipts):
     rows = catalog(root)
     rows += [(f'Rung {level} verified share', f'measure:verified:{level}') for level in range(1, 7)]
+    rows += [(row['label'], row['nodeid']) for row in sources(root) if row.get('label')]
+    row_scopes = (load(root/'experiments/measure/function-table/config.json') or {}).get('row_scopes', {})
     latest = {}
     for row in receipts:
         key = row['nodeid']
@@ -242,20 +355,22 @@ def render(root, output, receipts):
             timestamp = row.get('order', 0)
             dated = False
         # Copying an undated historical status is not a later execution.
-        order = (dated, timestamp, row.get('order', 0))
+        order = (row.get('canonical', False), dated, timestamp, row.get('order', 0))
         if key not in latest or order > latest[key][0]:
             latest[key] = (order, row)
     lines = ['# Function results (generated)', '',
              'Generated by `python3 -m tools.eval function-table`; do not edit verdicts. '
-             'Latest dated receipt per documented check; undated legacy receipts are a fallback. '
+             'Accepted cohorts and explicit cancellation metadata are selected by the receipt references in '
+             '`experiments/measure/function-table/config.json`; other rows use the latest dated receipt. '
              'Retained inputs do not establish a fresh rebuild or current-main acceptance. '
              'Missing metadata is unrecorded. Skips and interruptions are not passes. '
              'A/B and verified shares are independent; placement is not an every-body call witness.', '',
-             '| Function | Result | Kernel commit / image | Repository commit tested | UTC / seconds | Inputs | First failure | Raw receipt |',
-             '|---|---|---|---|---|---|---|---|']
+             '| Function | Result | Cohort / scope | Kernel commit / image | Repository commit tested | UTC / seconds | Inputs | First failure | Raw receipt |',
+             '|---|---|---|---|---|---|---|---|---|']
     for label, nodeid in rows:
         if nodeid not in latest:
-            lines.append('| '+label+' | no receipt | — | — | — | — | — | — |')
+            lines.append('| '+label+' | no receipt | '+cell(row_scopes[nodeid])+' | — | — | — | — | — | — |'
+                         if nodeid in row_scopes else '| '+label+' | no receipt | — | — | — | — | — | — | — |')
             continue
         row = latest[nodeid][1]
         outcome = row.get('outcome', 'unrecorded')
@@ -271,25 +386,26 @@ def render(root, output, receipts):
             commit += ' → '+end
         failure = row.get('first_failure', '')
         if not failure:
-            failure = '—' if outcome.startswith('passed') else 'unrecorded'
+            failure = '—' if outcome.startswith('passed') or row.get('lifecycle') else 'unrecorded'
         evidence = reference(row['receipt'], root, output)
         if row.get('raw'):
             evidence += ' / '+reference(row['raw'], root, output)
-        values = [label, outcome, image_caption(row), commit,
+        scope = '; '.join(value for value in (row.get('cohort', ''), row.get('scope', '')) if value)
+        values = [label, outcome, scope, image_caption(row), commit,
                   str(row.get('timestamp', 'unrecorded'))+' / '+str(row.get('seconds', 'unrecorded')),
                   row.get('input_use', 'unrecorded'), failure]
         lines.append('| '+' | '.join(cell(value) for value in values)+' | '+evidence+' |')
     return '\n'.join(lines)+'\n'
 
 
-def refresh(root=ROOT, output=None):
+def refresh(root=ROOT, output=None, *, importing=False):
     root = Path(root)
     output = Path(output) if output else root/'docs/function-status.md'
     lock = root/'.build/function-table.lock'
     lock.parent.mkdir(parents=True, exist_ok=True)
     with lock.open('a') as stream:
         fcntl.flock(stream, fcntl.LOCK_EX)
-        text = render(root, output, read_receipts(root))
+        text = render(root, output, read_receipts(root, importing=importing))
         if not output.exists() or output.read_text() != text:
             atomic(output, text)
 
@@ -319,7 +435,7 @@ def main(argv=None):
     parser.add_argument('--watch', action='store_true', help='refresh as retained receipts change; never runs tests')
     args = parser.parse_args(argv)
     while True:
-        refresh(ROOT, args.output)
+        refresh(ROOT, args.output, importing=True)
         if args.extract:
             from tools.aot.link import write_tiers
             records = []
@@ -328,6 +444,11 @@ def main(argv=None):
                                     repository_commit=row.get('repository', {}).get('commit', 'unrecorded'),
                                     kernel=image_caption(row), timestamp=row.get('timestamp', 'unrecorded'),
                                     seconds=row.get('seconds'), input_use=row.get('input_use', 'unrecorded'),
+                                    cohort=row.get('cohort', ''), scope=row.get('scope', ''),
+                                    lifecycle=json.dumps(row.get('lifecycle', {})),
+                                    cohort_lifecycle=json.dumps(row.get('cohort_lifecycle', {})),
+                                    executed_nodeid=row.get('executed_nodeid', row['nodeid']),
+                                    raw_returncode=row.get('returncode', ''),
                                     first_failure=row.get('first_failure', ''), raw=row.get('raw', ''),
                                     receipt=row['receipt']))
             args.extract.parent.mkdir(parents=True, exist_ok=True)

@@ -26,6 +26,18 @@ The corrected ordering prefers execution timestamps, using filesystem time
 only among undated legacy receipts; the focused regression is retained in
 [receipt-order-junit.xml](../../../results/measure-function-table/receipt-order-junit.xml).
 
+TEST's November5 scope handoff exposed a second selection bug: grouping solely
+by test name let a terminated corrected replay replace the retained accepted
+Native36/AOT50 A. The configuration now selects that accepted receipt, and
+records coordinator cancellation as separate cohort lifecycle metadata. The
+older wrapper and nested signal receipts are retained as attempts, not a new
+canonical KVM failure. Exact archived rung1/2 JSON receipts are imported without
+unpacking build payloads. The retained component-container check and finite
+global Source JUnit have explicit scope; neither establishes complete runtime
+or full-source per-view acceptance. [Cohort/scope regression](../../../results/measure-function-table/cohort-scope-junit.xml)
+checks these joins, canonical selection, explicit cancellation, missing
+metadata and archive-cache refresh. No KVM execution is repeated.
+
 Limits: older receipts often omit tested commits, execution dates or freshness.
 Those fields remain unrecorded; current Git HEAD never fills a historical
 guest identity. Archives without an available per-check receipt are not read

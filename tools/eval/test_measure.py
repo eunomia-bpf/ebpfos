@@ -471,6 +471,69 @@ class Measurement(unittest.TestCase):
             with patch.object(function_receipts, 'ROOT', root), patch.object(function_receipts, 'git_state', return_value={}):
                 function_receipts.finish(item, state, 0)
             self.assertEqual(state['outcome'], 'interrupted')
+            # A cancelled newer input cohort cannot overwrite an explicitly
+            # selected accepted cohort, or turn an old signal into a verdict.
+            selection = root/'experiments/measure/function-table/config.json'
+            selection.parent.mkdir(parents=True)
+            accepted = dict(nodeid=item.nodeid, canonical=True, cohort='accepted cohort',
+                            status=str((raw/'A-status.json').relative_to(root)))
+            cancelled = dict(nodeid='corrected-replay', label='Corrected replay',
+                             cohort='different inputs', scope='no terminal A receipt',
+                             lifecycle=dict(state='cancelled', authority='coordinator', receipt=str(selection)))
+            replay = raw.parent/'replay'
+            replay.mkdir()
+            (replay/'A-command.json').write_bytes((raw/'A-command.json').read_bytes())
+            (replay/'A-status.json').write_text(json.dumps(dict(returncode=1, seconds=9)))
+            cancelled['raw'] = str(replay.relative_to(root))
+            finite_xml = root/'results/other-run/finite.xml'
+            finite_xml.write_text('<testsuites><testsuite timestamp="2026-11-08T00:00:00+00:00">'
+                '<testcase classname="runtime.tests.finite" name="test_source" time="2" />'
+                '</testsuite></testsuites>')
+            finite = dict(nodeid='runtime:finite', label='Runtime finite control',
+                          scope='finite only; complete runtime unqualified',
+                          junit=str(finite_xml.relative_to(root)),
+                          executed_nodeid='runtime/tests/finite.py::test_source')
+            selected = dict(receipts=[accepted, cancelled, finite])
+            selection.write_text(json.dumps(selected))
+            functions.refresh(root)
+            text = output.read_text()
+            self.assertIn('Rung 4 A | passed | accepted cohort', text)
+            self.assertIn('Corrected replay | cancelled', text)
+            self.assertIn('Runtime finite control | passed', text)
+            self.assertIn('complete runtime unqualified', text)
+            self.assertIn('Runtime path | failed', text)
+            attempt = next(row for row in functions.read_receipts(root)
+                           if row['receipt'] == str(replay/'A-status.json'))
+            self.assertEqual(attempt['returncode'], 1)
+            self.assertEqual(attempt['outcome'], 'failed')
+            self.assertEqual(attempt['cohort_lifecycle']['state'], 'cancelled')
+            cancelled.pop('lifecycle')
+            selection.write_text(json.dumps(selected))
+            functions.refresh(root)
+            self.assertIn('Corrected replay | no receipt', output.read_text())
+            # Archived evidence is imported once as JSON data, never mistaken
+            # for an absent execution or extracted into a build directory.
+            import io
+            import tarfile
+            archive = root/'results/accepted.tar.gz'
+            def archive_status(returncode):
+                data = json.dumps(dict(returncode=returncode, seconds=7)).encode()
+                with tarfile.open(archive, 'w:gz') as stream:
+                    member = tarfile.TarInfo('accepted/A-status.json')
+                    member.size = len(data)
+                    stream.addfile(member, io.BytesIO(data))
+            archive_status(0)
+            accepted['status'] = 'results/accepted.tar.gz::accepted/A-status.json'
+            selection.write_text(json.dumps(selected))
+            functions.refresh(root)
+            self.assertIn('Rung 4 A | archived receipt', output.read_text())
+            functions.refresh(root, importing=True)
+            self.assertIn('Rung 4 A | passed | accepted cohort', output.read_text())
+            functions.refresh(root)
+            self.assertIn('Rung 4 A | passed | accepted cohort', output.read_text())
+            archive_status(9)
+            functions.refresh(root, importing=True)
+            self.assertIn('Rung 4 A | failed | accepted cohort', output.read_text())
 
     def test_failed_boot_and_missing_compile_receipt_are_unknown(self):
         rows = list(measure.definition_rows([dict(id='0', function='f')], {},

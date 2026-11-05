@@ -16,6 +16,14 @@ draft paths, actual guest image paths/versions and fresh/retained stage use.
 Subprocess observations join the same per-check JSONL journal automatically.
 The kernel commit is unrecorded when the input image has no build receipt;
 the current kernel checkout is never substituted for a retained guest's commit.
+Accepted cohort references and scoped historical sources are declared in
+`experiments/measure/function-table/config.json`, without verdict values.
+An explicitly cancelled replay has its own lifecycle row; an exit code never
+implies coordinator cancellation. Selected canonical A/B receipts cannot be
+replaced by a newer different-cohort diagnostic. The command imports only
+requested JSON members from retained raw archives into a small data cache;
+automatic test hooks reuse that cache. Finite runtime controls and retained
+component-container checks carry their scope, without whole-image promotion.
 The page is a local generated publication; commit its changed rows through
 the normal explicit-path Git workflow, without editing the results by hand.
 
