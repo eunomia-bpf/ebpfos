@@ -1,8 +1,8 @@
 """Build a finite AOT control for the complete projected-Native-formal class.
 
-Use the current Native cohort, its complete extraction manifest, prepared
-Kbuild work, a new owned input directory, and raw output directory, in order.
-The complete Source compilation can continue independently on its own outputs.
+Use the current Native cohort, prepared Kbuild work, a new owned input
+directory, and raw output directory, in order. Extract the complete class
+from that cohort rather than borrowing units from an earlier Native build.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -21,18 +21,48 @@ sys.path.insert(0, str(ROOT/'tools/eval/whole_image'))
 import run as runner
 from tests.compiler.btf import btf_types
 from tools.eval.measure import run_step
+from tools import toolchain
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ('native', 'manifest', 'work', 'inputs', 'raw'):
+    for name in ('native', 'work', 'inputs', 'raw'):
         parser.add_argument(name, type=Path)
     args = parser.parse_args()
-    native, manifest, work, inputs, raw = (
-        getattr(args, key).resolve() for key in ('native', 'manifest', 'work', 'inputs', 'raw'))
+    native, work, inputs, raw = (
+        getattr(args, key).resolve() for key in ('native', 'work', 'inputs', 'raw'))
     inputs.mkdir(parents=True, exist_ok=True)
     raw.mkdir(parents=True, exist_ok=True)
-    profile, tools = native/'compiler-current', native/'aot-tools-current'
+    profile = native/'compiler-current'
+    profile.mkdir(exist_ok=True)
+    runner.KERNEL_BUILD = work
+    runner.CACHE = None
+    runner.FROZEN_STAGES = None
+    runner.build_all(profile, raw/'compiler', 2)
+    for name in ('census-unit', 'constant-names', 'koperation-ids',
+                 'native-functions', 'link-units'):
+        toolchain.install(name, profile/name)
+    tools = profile
+    modules = json.loads((native/'source-modules.json').read_text())
+    run_step(raw, 'features', list(map(str, [sys.executable, ROOT/'tools/compiler.py', 'sections',
+        'capture-features', native/'native.bzImage', native/'native.vmlinux', native])))
+    run_step(raw, 'native-symbols', list(map(str, [profile/'native-functions', native/'native.vmlinux'])))
+    run_step(raw, 'native-entry-roles', list(map(str, [profile/'link-units', modules[0],
+        native/'native.vmlinux', *[arg for module in modules[1:]
+                                 for arg in ('--source-module', module)]])))
+    roles = json.loads((raw/'native-entry-roles.log').read_text())['entries']
+    private = {entry['symbol'] for entry in roles if entry.get('private_to_holders')}
+    callable_names = set((raw/'native-symbols.log').read_text().splitlines())-private
+    (native/'native-callable-symbols.txt').write_text(
+        ''.join(name+'\n' for name in sorted(callable_names)))
+    rows = {}
+    for index, module in enumerate(modules):
+        inventory = inputs/'inventory'/str(index)
+        inventory.mkdir(parents=True, exist_ok=True)
+        run_step(raw, 'inventory-'+str(index), list(map(str, [profile/'units', '--input', module,
+            '--out', inventory, '--inventory', '--native-pointer-results'])))
+        for row in csv.DictReader((inventory/'functions-0.tsv').open(), delimiter='\t'):
+            rows[row['function']] = dict(row, module=index)
     types = btf_types(native/'native.vmlinux')
 
     def projected(identity):
@@ -45,8 +75,6 @@ def main():
                     '<II', types[item['target']]['payload']))}
     class_names = sorted(selected)
     selected.add('hex_to_bin')  # The existing live test's continuing observer.
-    rows = {row['function']: row for row in csv.DictReader(manifest.open(), delimiter='\t')}
-    callable_names = set((native/'native-callable-symbols.txt').read_text().splitlines())
     pending = list(selected)
     while pending:
         name = pending.pop()
@@ -74,20 +102,38 @@ def main():
         os.environ.update(TMPDIR=str(scratch), EBPFOS_TEST_TOOLS=str(scratch/'tools'),
                           EBPFOS_SOURCE_CACHE=str(scratch/'cache'))
         os.environ.pop('EBPFOS_LIVEAOT_CONFIG', None)
+        fixture = scratch/'module'
+        fixture.mkdir()
+        shutil.copyfile(ROOT/'runtime/tests/entry_link_fixture.c', fixture/'entry_link_fixture.c')
+        (fixture/'Makefile').write_text('obj-m := entry_link_fixture.o\n')
+        make = ['make', '-s', '-C', str(ROOT/'kernel'), 'O='+str(work), 'LLVM=-18',
+                'PAHOLE='+str(ROOT/'scripts/pahole-globals.sh')]
+        run_step(raw, 'module-prepare', [*make, 'modules_prepare'])
+        run_step(raw, 'fixture', [*make, 'M='+str(fixture),
+                 'KBUILD_EXTRA_SYMBOLS='+str(work/'vmlinux.symvers'), 'modules'])
+        shutil.copyfile(fixture/'entry_link_fixture.ko', native/'fixture.ko')
         runner.CACHE = None
         runner.BPF_CPU = 'v4'
         runner.FROZEN_STAGES = None
         runner.KERNEL_BUILD = scratch/'native-image'
         runner.KERNEL_BUILD.mkdir()
         (runner.KERNEL_BUILD/'vmlinux').symlink_to(native/'native.vmlinux')
+        extracted = scratch/'source'
+        for index, module in enumerate(modules):
+            members = [row['id'] for row in population if row['module'] == index]
+            if members:
+                folder = extracted/str(index)
+                folder.mkdir(parents=True)
+                run_step(raw, 'extract-'+str(index), list(map(str, [profile/'units', '--input', module,
+                    '--out', folder, '--native-pointer-results', '--select='+','.join(members)])))
         census = inputs/'census'
         census.mkdir(exist_ok=True)
 
         def lower(row):
-            identity = '0_'+row['id']
+            identity = str(row['module'])+'_'+row['id']
             folder = scratch/identity
             folder.mkdir()
-            source = native/'compiled-current'/identity/'source.bc'
+            source = extracted/str(row['module'])/(row['id']+'.bc')
             copied = folder/'source.bc'
             shutil.copyfile(source, copied)
             logs = raw/'lower'/identity
@@ -123,6 +169,8 @@ def main():
         step('pools', 'tools.aot.prepare_image_inputs', '--inputs', prepared,
              '--names-tool', tools/'constant-names', '--bindings', raw/'bindings.log',
              '--codegen', profile/'bpf-codegen', '--jobs', 2)
+        step('exporter', 'tools.aot.build_export', '--kernel-source', ROOT/'kernel',
+             '--output', native/'exporter-current')
         step('export', 'tools.aot.census_export', '--files', prepared/'export/files.json',
              '--constant-pools', prepared/'pools.json', '--driver', native/'exporter-current/image_export',
              '--kernel-image', native/'native.bzImage', '--run', raw/'export-kvm',
