@@ -353,8 +353,6 @@ static int populate_image_tables(int **out, size_t *out_count)
    uint32_t offset;
    error = rt_btf_method_slot(source_types, table->root, table->methods[i].field, &offset, NULL);
    if (error) break;
-   for (size_t j = 0; j < loaded; ++j)
-   if (error) break;
    methods[loaded++] = (struct rt_btf_method){offset, table->methods[i].entry->fd};
   }
   if (!error && loaded) error = rt_btf_operations_populate(table->fd, table->size, methods, loaded);

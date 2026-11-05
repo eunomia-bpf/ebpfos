@@ -214,7 +214,7 @@ static const struct btf_type *side_scalar(const struct btf *btf,uint32_t id,uint
  */
 static int pinned_side_map(const struct rt_component_version *version,const char *name,int *owner)
 {
- int found=-ENOENT;uint32_t found_id=0;
+ int found=-ENOENT;
  for(size_t m=0;m<version->count;++m) {
   if(!version->members[m].entry)continue;
   int program=version->members[m].fd,error;
@@ -236,7 +236,7 @@ static int pinned_side_map(const struct rt_component_version *version,const char
    btf__free(types);
    if(!matches){close(fd);continue;}
    if(found>=0)close(fd);
-   else {found=fd;found_id=map.id;*owner=program;}
+   else {found=fd;*owner=program;}
   }
   free(ids);if(error){if(found>=0)close(found);return error;}
  }

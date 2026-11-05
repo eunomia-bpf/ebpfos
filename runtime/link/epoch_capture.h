@@ -52,13 +52,11 @@ static inline int rt_epoch_snapshot_capture_all(struct rt_epoch_snapshot *const 
 {
  __UINTPTR_TYPE__ control_bytes;
  if(!count||!set||__builtin_mul_overflow((__UINTPTR_TYPE__)count,sizeof(*set),&control_bytes))return -22;
- unsigned int captured=0;
  for(unsigned int i=0;i<count;++i){
   struct rt_epoch_snapshot *s=set[i];
   if(!s||s->count>s->capacity||
      __builtin_mul_overflow((__UINTPTR_TYPE__)s->capacity,sizeof(*s->targets),&control_bytes)||
      __builtin_mul_overflow((__UINTPTR_TYPE__)s->preserved_count,sizeof(*s->preserved),&control_bytes))return -22;
-  captured+=!!s->captured;
  }
  // Validate the whole transaction before clearing a hole or copying a value.
  for(unsigned int i=0;i<count;++i){

@@ -21,7 +21,6 @@ struct new_record {u64 reserved;struct node nodes[3];struct node *head;struct no
 #include <string.h>
 #include <stdio.h>
 #include "generated.c"
-static void callback(struct node *p){(void)p;}
 int main(void){
  unsigned positives=0,refusals=0;
  for(unsigned h=0;h<4;++h)for(unsigned t=0;t<5;++t)for(unsigned phase=0;phase<4;++phase){
