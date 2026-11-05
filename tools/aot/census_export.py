@@ -1,5 +1,6 @@
 """Admit and export a census in bounded build guests, then join its manifests."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 from pathlib import Path
@@ -7,8 +8,19 @@ import subprocess
 import shutil
 import sys
 
+from tools.kvm_guest import available_memory_gib
 from tools.aot.elf import ELF
 from tools.aot.prepare import pool_labels
+
+
+def guest_capacity(memory_mib):
+    available = available_memory_gib() << 30
+    group = Path('/sys/fs/cgroup')
+    limit = group/'memory.max'
+    if limit.is_file() and (value := limit.read_text().strip()) != 'max':
+        available = min(available, int(value)-int((group/'memory.current').read_text()))
+    # Keep the existing export start allowance for host work and other jobs.
+    return max(1, (available-(12 << 30))//(memory_mib << 20))
 
 
 def run(args):
@@ -29,7 +41,7 @@ def run(args):
     with args.kernel_image.open('rb') as stream:
         engine = hashlib.file_digest(stream, 'sha256').hexdigest()
     manifests, failures = {}, []
-    for start in range(0, len(plan), args.batch_size):
+    def batch(start):
         label = f'batch-{start // args.batch_size:03d}'
         folder = args.output/label
         folder.mkdir(exist_ok=True)
@@ -75,22 +87,36 @@ def run(args):
         temporary = receipt_path.with_suffix('.json.new')
         temporary.write_text(json.dumps(dict(identity, returncode=rc))+'\n')
         temporary.replace(receipt_path)
-        if rc:
-            failures.append(dict(batch=label, rc=rc, log=str(args.run/log_name)))
-        else:
-            for entry in json.loads((folder/'objects/manifest.json').read_text()):
-                # Only aliases at the same native address share a body. A
-                # text section can contain several independent functions.
-                choices = bodies.get(entry['function'], set())
-                key = (next(iter(choices)) if not entry.get('new') and len(choices) == 1
-                       else ('name', entry['function']))
-                old = manifests.get(key)
-                if old is None or (old['tier'] == 'trusted' and entry['tier'] == 'verified'):
-                    manifests[key] = entry
-        (args.output/'transport-failures.json').write_text(json.dumps(failures, indent=2)+'\n')
-        print(label, 'complete' if not rc else 'failed; see '+str(args.run/log_name), flush=True)
-        if rc:
-            raise RuntimeError('export batch failed; see '+str(args.run/log_name))
+        return label, folder, rc, log_name
+
+    capacity = guest_capacity(args.memory_mib)
+    workers = min(getattr(args, 'jobs', 1) or capacity, capacity)
+    print('export batch workers:', workers, flush=True)
+    executor = ThreadPoolExecutor(max_workers=workers) if workers > 1 else None
+    try:
+        starts = range(0, len(plan), args.batch_size)
+        results = executor.map(batch, starts) if executor else map(batch, starts)
+        # Ordered collection retains deterministic native-alias selection.
+        for label, folder, rc, log_name in results:
+            if rc:
+                failures.append(dict(batch=label, rc=rc, log=str(args.run/log_name)))
+            else:
+                for entry in json.loads((folder/'objects/manifest.json').read_text()):
+                    # Only aliases at the same native address share a body. A
+                    # text section can contain several independent functions.
+                    choices = bodies.get(entry['function'], set())
+                    key = (next(iter(choices)) if not entry.get('new') and len(choices) == 1
+                           else ('name', entry['function']))
+                    old = manifests.get(key)
+                    if old is None or (old['tier'] == 'trusted' and entry['tier'] == 'verified'):
+                        manifests[key] = entry
+            (args.output/'transport-failures.json').write_text(json.dumps(failures, indent=2)+'\n')
+            print(label, 'complete' if not rc else 'failed; see '+str(args.run/log_name), flush=True)
+            if rc:
+                raise RuntimeError('export batch failed; see '+str(args.run/log_name))
+    finally:
+        if executor is not None:
+            executor.shutdown(wait=True, cancel_futures=True)
     temporary = args.output/'manifest.json.new'
     temporary.write_text(json.dumps(list(manifests.values()), indent=2)+'\n')
     temporary.replace(manifest)
@@ -102,6 +128,8 @@ def main():
                  'config', 'source-config'):
         parser.add_argument('--'+name, type=Path, required=True)
     parser.add_argument('--constant-pools', type=Path)
+    parser.add_argument('--jobs', type=int, default=1,
+                        help='parallel batch guests; 0 sizes from available memory')
     parser.add_argument('--batch-size', type=int, default=2048)
     parser.add_argument('--memory-mib', type=int, default=4096)
     parser.add_argument('--timeout-seconds', type=int, default=1200)

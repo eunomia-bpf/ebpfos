@@ -131,7 +131,12 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     from types import SimpleNamespace
     from tools.aot import census_export
     collected = []
+    import threading
+    overlap = threading.Barrier(2)
+    plan = output/'image.tsv'
+    plan.write_text(plan.read_text()*2)
     def export_batch(command, **kwargs):
+        overlap.wait(timeout=5)
         collected.append('--collect-only' in command)
         manifest = Path(command[command.index('--files')+1])
         batch = json.loads(manifest.read_text())
@@ -141,11 +146,12 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         (destination/'manifest.json').write_text('[]')
         return subprocess.CompletedProcess(command, 0)
     with monkeypatch.context() as patch:
+        patch.setattr(census_export, 'guest_capacity', lambda _: 2)
         patch.setattr(census_export, 'ELF', lambda _: SimpleNamespace(functions=lambda: []))
         patch.setattr(census_export.subprocess, 'run', export_batch)
         options = dict(files=output/'files.json', output=tmp_path/'batches',
                        run=tmp_path/'batch-logs', constant_pools=None, batch_size=1,
-                       collect_only=False, resume=False, memory_mib=2048, timeout_seconds=1200)
+                       collect_only=False, resume=False, memory_mib=2048, timeout_seconds=1200, jobs=2)
         options.update({name: tmp_path/name for name in
                         ['native','driver','kernel_image','objtool','config','source_config']})
         options['kernel_image'].write_bytes(b'original engine')
