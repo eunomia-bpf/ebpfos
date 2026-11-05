@@ -4,6 +4,7 @@ Unchanged tools remain the archived binaries. The two source trees are inputs;
 this controller never rewrites source or changes the recorded compiler flags.
 """
 import argparse
+from tools.common import thread_map
 from concurrent.futures import ThreadPoolExecutor
 import gzip
 import json
@@ -59,6 +60,6 @@ def main():
 
     jobs = [(mode, config['source_'+mode], config['compiler_'+mode], path, argv)
             for mode in config.get('modes', ['before', 'after']) for path,argv in selected]
-    with ThreadPoolExecutor(max_workers=config.get('jobs', 2)) as pool:
-        results = list(pool.map(build, jobs))
+    with thread_map(build, jobs, jobs=config.get('jobs', 2)) as mapped_results:
+        results = list(mapped_results)
     (args.raw/'complete.json').write_text(json.dumps(results, indent=2)+'\n')

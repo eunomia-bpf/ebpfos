@@ -4,6 +4,7 @@ Keep original source/compiled closures, authority and actual driver inputs.
 Preparation stops remain distinct from verifier attempts and admissions.
 """
 import argparse
+from tools.common import thread_map
 from concurrent.futures import ThreadPoolExecutor
 import csv
 import gzip
@@ -138,8 +139,8 @@ def main():
                 fields = relocated.read_bytes()+body; (folder/'fields.tsv').write_bytes(fields)
                 (raw/(mode+'-'+str(index)+'-fields.tsv.gz')).write_bytes(gzip.compress(fields))
                 return dict(mode=mode, function=row['function'], source_id=index), None, command
-            with ThreadPoolExecutor(max_workers=config.get('jobs', 2)) as pool:
-                for entry, stop, command in pool.map(prepare_fields, selected):
+            with thread_map(prepare_fields, selected, jobs=config.get('jobs', 2)) as mapped_results:
+                for entry, stop, command in mapped_results:
                     if entry is not None: entries.append(dict(entry, index=len(entries)))
                     if stop is not None: stops.append(stop)
                     if command is not None: commands.append(command)

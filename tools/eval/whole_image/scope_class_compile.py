@@ -5,6 +5,7 @@ failures, source closure obligations and unmatched census objects remain visible
 This is a class experiment, not a second whole-image census or an admission gate.
 """
 import argparse
+from tools.common import thread_map
 from concurrent.futures import ThreadPoolExecutor
 import csv
 import gzip
@@ -129,8 +130,8 @@ def main():
                 print(mode, name, stage, flush=True)
             shutil.rmtree(folder)
             return record
-        with ThreadPoolExecutor(max_workers=config.get('jobs', 2)) as pool:
-            list(pool.map(compile_one, names))
+        with thread_map(compile_one, names, jobs=config.get('jobs', 2)) as mapped_results:
+            list(mapped_results)
     pairs = []
     for name in names:
         a = next(r for r in records if r['mode']=='before' and r['function']==name)
