@@ -187,6 +187,17 @@ def summarize():
             writer=csv.DictWriter(stream,fieldnames=list(data[0]))
             writer.writeheader();writer.writerows(data)
         print((RAW/name).read_text(),flush=True)
+    paired=[]
+    indexed={(r['cycle'],r['kernel'],r['mode'],r['tenant']):r for r in rows}
+    for kernel,mode in [('stock','default'),('stock','ra0'),('support','default')]:
+        for tenant in ('a','b'):
+            for metric in ('elapsed_ns','fio_read_runtime_ms','read_ios','read_sectors'):
+                ratios=[float(indexed[(cycle,'support','scoped',tenant)][metric])/float(indexed[(cycle,kernel,mode,tenant)][metric]) for cycle in sorted({r['cycle'] for r in rows})]
+                paired.append(dict(comparison='scoped/'+kernel+'-'+mode,tenant=tenant,metric=metric,n=len(ratios),median_ratio=median(ratios),min_ratio=min(ratios),max_ratio=max(ratios),faster_pairs=sum(value<1 for value in ratios)))
+    with (RAW/'paired.csv').open('w') as stream:
+        writer=csv.DictWriter(stream,fieldnames=list(paired[0]))
+        writer.writeheader();writer.writerows(paired)
+    print((RAW/'paired.csv').read_text(),flush=True)
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
