@@ -325,6 +325,11 @@ def cell(value):
     return str(value if value not in (None, '') else 'unrecorded').replace('|', '\\|').replace('\n', ' ')[:420]
 
 
+def receipt_text(value):
+    """Keep traceback text in CSV without trailing whitespace in quoted lines."""
+    return '\n'.join(line.rstrip() for line in str(value if value is not None else '').splitlines())
+
+
 def reference(path, root, output):
     if '::' in str(path):
         archive, member = str(path).split('::', 1)
@@ -458,7 +463,7 @@ def main(argv=None):
                                     cohort_lifecycle=json.dumps(row.get('cohort_lifecycle', {})),
                                     executed_nodeid=row.get('executed_nodeid', row['nodeid']),
                                     raw_returncode=row.get('returncode', ''),
-                                    first_failure=row.get('first_failure', ''), raw=row.get('raw', ''),
+                                    first_failure=receipt_text(row.get('first_failure', '')), raw=row.get('raw', ''),
                                     receipt=row['receipt']))
             args.extract.parent.mkdir(parents=True, exist_ok=True)
             write_tiers(args.extract, records)

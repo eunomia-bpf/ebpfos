@@ -415,6 +415,7 @@ class Measurement(unittest.TestCase):
         for name in ('running_ebpf_from_boot','verified','native'):
             self.assertEqual(summary[name], '')
         from tools.eval import function_table as functions
+        self.assertEqual(functions.receipt_text('first error\nE    \nlast line  '), 'first error\nE\nlast line')
         from tools.eval import function_receipts
         from types import SimpleNamespace
         with tempfile.TemporaryDirectory() as directory:
