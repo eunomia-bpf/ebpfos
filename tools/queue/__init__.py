@@ -133,6 +133,10 @@ def wait(job, lane, *, home=HOME):
     lane = Path(lane)
     lane.mkdir(parents=True, exist_ok=True)
     fd = event_watch(lane)
+    with database(home) as db:
+        db.execute('INSERT OR IGNORE INTO notices(job,lane) VALUES (?,?)',
+                   (job, str(lane.resolve())))
+    signal_queue(home)
     try:
         while True:
             with database(home) as db:
@@ -180,15 +184,16 @@ def serve(home=HOME):
                 for process in Path('/proc').iterdir():
                     if not process.name.isdigit():
                         continue
+                    handle = None
                     try:
-                        if marker in (process/'environ').read_bytes().split(b'\\0'):
-                            handle = os.pidfd_open(int(process.name))
-                            try:
-                                signal.pidfd_send_signal(handle, signal.SIGKILL)
-                            finally:
-                                os.close(handle)
+                        handle = os.pidfd_open(int(process.name))
+                        if marker in (process/'environ').read_bytes().split(b'\0'):
+                            signal.pidfd_send_signal(handle, signal.SIGKILL)
                     except (FileNotFoundError, ProcessLookupError):
                         pass
+                    finally:
+                        if handle is not None:
+                            os.close(handle)
                 child = children.pop(pid, None)
                 if child:
                     child.wait()
@@ -263,7 +268,6 @@ def worker(identity, home=HOME):
         with db:
             db.execute("UPDATE jobs SET state='finished',result=? WHERE key=?",
                        (json.dumps(receipt), identity))
-        notify(db, home)
         signal_queue(home)
     finally:
         db.close()

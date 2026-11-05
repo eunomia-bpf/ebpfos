@@ -47,11 +47,11 @@ class Measurement(unittest.TestCase):
             child.wait()
             result = []
             listener = threading.Thread(target=lambda: result.append(queue.wait(key, lane, home=home)))
-            listener.start()
             with patch.object(queue, 'legacy_processes', return_value={}), \
                     patch.object(queue, 'resources_ready', return_value=(True, 'host-control')):
                 executor = multiprocessing.get_context('fork').Process(target=queue.serve, args=(home,))
                 executor.start()
+            listener.start()
             try:
                 listener.join(20)
                 self.assertFalse(listener.is_alive(), 'no completion event')
