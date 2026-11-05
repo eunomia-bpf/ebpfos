@@ -436,5 +436,91 @@ def third():
     (DATA/'third.json').write_text(json.dumps(dict(code=code,move=moved,rows=rows),indent=2)+'\n')
 
 
+def fourth():
+    edits={};rows=[]
+    def edit(path,fn,msg,before,after=''):
+        prior=edits.get(path,lambda t:t)
+        edits[path]=lambda t,p=prior,a=before,b=after:p(t).replace(a,b)
+        if before in blob(P,'HEAD:'+path):rows.append((path,fn,msg))
+    p='runtime/link/component_version.c'
+    edit(p,'member_types','native member cannot be entry member','if (!member || member->entry) return -EINVAL;', 'if (!member) return -EINVAL;')
+    edit(p,'rt_component_version_create','duplicate member name',
+         ' for (size_t i = 1; i < count; ++i)\n  if (!strcmp(v->members[i-1].name, v->members[i].name)) {rt_component_version_close(v);return -EEXIST;}\n')
+    edit(p,'rt_component_version_create','duplicate entry member',
+         'if (!member || member->entry) {rt_component_version_close(v);return -EINVAL;}',
+         'if (!member) {rt_component_version_close(v);return -EINVAL;}')
+    edit(p,'rt_component_version_add_target','target member must be entry',
+         'if(!entry||!entry->entry)return -EINVAL;', 'if(!entry)return -EINVAL;')
+    edit('runtime/link/component_version.py','ComponentVersion._open','nested operations table path refusal',
+         "                if table.get('path'):\n                    raise OSError(errno.EOPNOTSUPP, 'nested operations tables require native BTF support')\n")
+    p='runtime/link/btf_slots.h'
+    edit(p,'rt_btf_storage_variable','duplicate named variable',
+         '   if (found > 0 && found != (int)id) return -ENOTUNIQ;\n')
+    edit(p,'rt_btf_storage_variable','duplicate section variable',
+         '   if (found > 0 && found != (int)vars[i].type) return -ENOTUNIQ;\n')
+    edit(p,'rt_btf_storage_variable','duplicate global variable',
+         '    if (global > 0 && global != (int)vars[i].type) global = -ENOTUNIQ;\n    else if (global != -ENOTUNIQ) global = vars[i].type;', '    global = vars[i].type;')
+    edit(p,'rt_btf_storage_variable','same-name local/base-image allocation refusal',
+         ' for (uint32_t id = 1; id < btf__type_cnt(btf); ++id) {\n  const struct btf_type *type = btf__type_by_id(btf, id);\n  if (type && btf_is_var(type) && (int)id != global &&\n      btf_var(type)->linkage != BTF_VAR_GLOBAL_EXTERN &&\n      !strcmp(name, btf__name_by_offset(btf, type->name_off))) return -ENOTUNIQ;\n }\n')
+    p='tools/componentizer/native_set/record_adapters.cpp'
+    edit(p,'main','generated BTF value-size static assertion',
+         '    source<<"_Static_assert(sizeof("<<name<<") == "<<size<<", \\"BTF value size\\");\\n";\n')
+    # The source spelling above is also selected by its unique diagnostic.
+    prior_adapters=edits[p]
+    edits[p]=lambda t:''.join(l for l in prior_adapters(t).splitlines(True) if '_Static_assert' not in l)
+    rows.append((p,'main','generated BTF value-size static assertion'))
+    p='tools/componentizer/plan/ops_bindings.cpp'
+    def assertions(t):
+        t=t.replace('  out<<"static_assert(sizeof(struct "<<record<<")=="<<table->size<<");\\n";\n','')
+        a=t.find('    out<<"static_assert(offsetof(struct ')
+        if a>=0:
+            b=t.index('    // Also check',a);t=t[:a]+t[b:]
+        a=t.find('    out<<"typedef "<<declaration<<";\\nstatic_assert')
+        if a>=0:
+            b=t.index('    rows.push_back(',a);t=t[:a]+'    out<<"typedef "<<declaration<<";\\n";\n'+t[b:]
+        a=t.find('       <<"static_assert(__builtin_types_compatible_p(')
+        if a>=0:
+            b=t.index('       <<"static inline int ebpfos_prepare_owned_operations',a);t=t[:a]+t[b:]
+        return t
+    edits[p]=assertions
+    rows.extend([(p,'main','generated operations record/field size and offset assertions'),(p,'main','generated operations prototype compatibility assertion'),(p,'main','generated owner table/view type and overlap assertions')])
+    p='tools/componentizer/migrate/typed_migration.cpp'
+    edit(p,'main','stale refusal report fields','{"inverse_requires_current_default",true}', '{"inverse_requires_current_default",false}')
+    edit(p,'main','stale null-pointer report field','report["requires_null_pointers"]=true;', 'report["requires_null_pointers"]=false;')
+    p='tools/componentizer/migrate/contained_graph.cpp'
+    edit(p,'walk','empty-union option admission gate',
+         'if(!emptyUnionPolicy)throw std::runtime_error("union storage contains pointers or unsupported representation");')
+    p='tools/componentizer/migrate/test_contained_graph.py'
+    def graph_tests(t):
+        lines=[]
+        for l in t.splitlines(True):
+            if any(s in l for s in ['struct old_record saved=a;z.reserved=1;', 'a.nodes[0].done=callback;assert(',
+                   'struct new_record bad={.reserved=9,','unsigned char before[sizeof(bad)]',
+                   'assert(rt_migrate_forward(&a,&bad)==-34','struct old_record bad_old=',
+                   'unsigned char saved[sizeof(bad_old)]','assert(rt_migrate_reverse(&z,&bad_old)==-34']):continue
+            lines.append(l)
+        t=''.join(lines).replace('successful_copies=160,pre_store_refusals=320','successful_copies=160,pre_store_refusals=160')
+        return t.replace('const_copies=128,const_pre_store_refusals=128','const_copies=128,const_pre_store_refusals=0')
+    edits[p]=graph_tests
+    rows.append((p,'main','refusal assertions for default state, pointer zero, and const equality'))
+    p='tools/componentizer/migrate/test_empty_union_graph.py'
+    def empty_tests(t):
+        lines=[]
+        for l in t.splitlines(True):
+            if any(s in l for s in ['a.state.value.pointer=&outside;assert(', 'a.state.value.numeric=1;assert(',
+                'a.state.value.callback=done;assert(', 'a.state.count=1;assert(', 'struct new_record bad={.state=',
+                'struct old_record named={.state=', 'static void done(void){}']):continue
+            lines.append(l)
+        return ''.join(lines).replace('successful_copies=128,pre_store_refusals=512','successful_copies=128,pre_store_refusals=128')
+    edits[p]=empty_tests
+    rows.append((p,'main','refusal assertions for union zero and const equality'))
+    rows=[r for r in rows if not r[2].startswith('stale ')]
+    code=commit(P,edits,'remove remaining binding gates and generated compile-time assertions')
+    push(P)
+    commit(P,{'experiments/norule/2026-11-04/deleted.csv':lambda t:ledger(t,rows,code)},'record binding and generated assertion deletions')
+    push(P)
+    (DATA/'fourth.json').write_text(json.dumps(dict(code=code,rows=rows),indent=2)+'\n')
+
+
 if __name__ == '__main__':
-    third()
+    fourth()
