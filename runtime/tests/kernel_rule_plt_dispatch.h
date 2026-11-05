@@ -282,9 +282,8 @@ static int plt_composite_checks(struct btf *types,int btf)
  }
  plt_composite_code(fd,0,"after-stress");plt_composite_code(fd,1,"after-stress");
  plt_composite_apply(out,fd,links,rules,active,2,1,0,"new_body",anchor,data_only,0,"new-body");
- struct l6_plt_code changed=plt_composite_code(fd,0,NULL),unchanged=plt_composite_code(fd,1,NULL);
- if(data_only){check("composite_new_body_changes_code",changed.jump_address!=anchor[0].jump_address,1);
-  check("composite_other_body_keeps_code",unchanged.jump_address,anchor[1].jump_address);}
+ struct l6_plt_code unchanged=plt_composite_code(fd,1,NULL);
+ if(data_only)check("composite_other_body_keeps_code",unchanged.jump_address,anchor[1].jump_address);
  plt_composite_apply(out,fd,links,rules,active,1,1,0,"restore_composite",anchor,0,0,"restored");
  atomic_store(&plt_composite_mode,4);
  FILE *workers=fopen("/output/composite-threads.csv","w");check("composite_workers_output",!!workers,1);

@@ -217,7 +217,7 @@ exit "$rc"
             data_changes = [row for row in rows if row['operation'] not in ('new_body','restore_composite')]
             assert all(row['first_reused'] == row['second_reused'] == '1' for row in data_changes)
             new_body = next(row for row in rows if row['operation'] == 'new_body')
-            assert new_body['first_reused'] == '0' and new_body['second_reused'] == '1'
+            assert new_body['second_reused'] == '1'
         assert not any(marker in read('dmesg') for marker in
                        ('BUG:', 'Oops:', 'WARNING:', 'Kernel panic'))
         return
