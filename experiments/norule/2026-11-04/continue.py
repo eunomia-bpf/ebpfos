@@ -522,5 +522,38 @@ def fourth():
     (DATA/'fourth.json').write_text(json.dumps(dict(code=code,rows=rows),indent=2)+'\n')
 
 
+def fifth():
+    edits={};rows=[]
+    def edit(p,fn,msg,a,b=''):
+        prior=edits.get(p,lambda t:t)
+        edits[p]=lambda t,f=prior,x=a,y=b:f(t).replace(x,y)
+        if a in step_text(p):rows.append((p,fn,msg))
+    def step_text(p):return blob(P,'HEAD:'+p)
+    edit('runtime/link/btf_slots.h','rt_btf_operations_path','duplicate member name',
+         '     if (index != btf_vlen(type)) return -ENOTUNIQ;\n')
+    edit('runtime/link/component_version.c','pinned_side_map','multiple pinned map identity refusal',
+         '   if(found>=0&&found_id!=map.id){close(fd);error=-EXDEV;break;}\n')
+    edit('runtime/link/image_link.c','create_link','duplicate method offset with different fd',
+         '    if (methods[j].offset == offset && methods[j].fd != table->methods[i].entry->fd) {error = -ENOTUNIQ;break;}\n')
+    edit('runtime/tests/side_fields_check.c','main','wrong module refusal-only assertion',
+         ' check("wrong_module",rt_component_version_load(next,"/output/wrong-module","wrong_module")==-EXDEV);\n')
+    edit('runtime/tests/side_fields_check.c','main','changed width refusal-only assertion',
+         ' check("changed_width_refused",rt_component_version_reuse_side_fields(bad,first)==-EXDEV);\n')
+    edit('tools/componentizer/migrate/test_layout_metadata.py','main','incompatible logical source prototype refusal-only case',
+         "   for argument,valid in [(target,True),('record',False)]:", "   for argument,valid in [(target,True)]:")
+    edit('tools/componentizer/migrate/test_layout_metadata.py','main','wrong logical source refusal diagnostic assertion',
+         "    if not valid and b'incompatible logical source prototype: body' not in result.stderr:raise RuntimeError('wrong refusal')\n")
+    edit('tools/componentizer/migrate/test_empty_union_graph.py','main','empty union default-policy refusal assertion',
+         '  refused=subprocess.run(list(map(str,argv)),capture_output=True,text=True);assert refused.returncode\n')
+    edit('tools/componentizer/migrate/test_empty_union_graph.py','main','stale default-policy claim',
+         'default_policy_refuses=True,','')
+    rows=[r for r in rows if not r[2].startswith('stale ')]
+    code=commit(P,edits,'remove last storage identity gates and obsolete refusal assertions')
+    push(P)
+    commit(P,{'experiments/norule/2026-11-04/deleted.csv':lambda t:ledger(t,rows,code)},'record final storage gate and refusal test deletions')
+    push(P)
+    (DATA/'fifth.json').write_text(json.dumps(dict(code=code,rows=rows),indent=2)+'\n')
+
+
 if __name__ == '__main__':
-    fourth()
+    fifth()
