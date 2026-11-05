@@ -127,7 +127,6 @@ foreach(source IN ITEMS
   tools/componentizer/component_link/test_compiler_rcu_scopes.cpp
   tools/componentizer/component_link/test_field_relocate.cpp
   tools/componentizer/component_link/test_finite_data_result_fixture.cpp
-  tools/componentizer/component_link/test_native_entry_context.cpp
   tools/componentizer/component_link/test_native_entry_pointees.cpp
   tools/componentizer/component_link/test_native_entry_slots.cpp
   tools/componentizer/component_link/test_opaque_identity.cpp
@@ -317,7 +316,6 @@ foreach(source IN ITEMS
   tools/componentizer/tests/test_btf_storage_arrays.cpp
   tools/componentizer/tests/test_btf_storage_tails.cpp
   tools/componentizer/tests/test_stored_pointer_arrays.cpp
-  tools/componentizer/tests/type_authority/driver.cpp
   tools/componentizer/whole_kernel/batch_load.cpp
   tools/componentizer/whole_kernel/bit_count_driver.cpp
   tools/componentizer/whole_kernel/component_rebuild_inventory.cpp
@@ -910,16 +908,6 @@ set_target_properties(guest-tools-componentizer-tests-frames-driver.o-object PRO
 
 tool(guest-tools-componentizer-tests-percpu-driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC SOURCES tools/componentizer/tests/percpu/driver.cpp)
 set_target_properties(guest-tools-componentizer-tests-percpu-driver.o-object PROPERTIES CXX_EXTENSIONS ON)
-
-file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/guest-tools-componentizer-component_link-test_native_entry_context.o-headers/linux")
-file(CREATE_LINK "${KERNEL_SOURCE}/include/linux/bpf_native_abi.h" "${CMAKE_BINARY_DIR}/guest-tools-componentizer-component_link-test_native_entry_context.o-headers/linux/bpf_native_abi.h" SYMBOLIC)
-
-file(READ "${KERNEL_SOURCE}/include/linux/bpf_native_seq.h" native_sequence_header)
-string(FIND "${native_sequence_header}" "/* runtime/link/native-sequence.md" native_sequence_boundary)
-string(SUBSTRING "${native_sequence_header}" 0 ${native_sequence_boundary} native_sequence_header)
-file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/guest-tools-componentizer-component_link-test_native_entry_context.o-headers/linux/bpf_native_seq.h"
-  CONTENT "${native_sequence_header}\n#endif\n" @ONLY)
-tool(guest-tools-componentizer-component_link-test_native_entry_context.o OPT 2 OBJECT NO_LLVM NO_BPF INCLUDES "${CMAKE_BINARY_DIR}/guest-tools-componentizer-component_link-test_native_entry_context.o-headers" "${CMAKE_BINARY_DIR}/uapi" SOURCES tools/componentizer/component_link/test_native_entry_context.cpp)
 
 tool(guest-tests-percpu-section-base-control.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${KERNEL_SOURCE}/tools/include" SOURCES tests/percpu-section-base/control.cpp)
 

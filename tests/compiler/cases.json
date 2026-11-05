@@ -42,10 +42,6 @@
           "btf-versions": {
             "source": "btf/btf_versions.cpp",
             "plugin": false
-          },
-          "field-ownership": {
-            "source": "btf/field_ownership.cpp",
-            "plugin": false
           }
         }
       }

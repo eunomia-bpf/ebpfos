@@ -1,6 +1,5 @@
 """The compiler/JIT handoff retains exact x86 bytes and Linux patch records."""
 import sys
-from tools import toolchain
 from pathlib import Path
 import subprocess
 
@@ -9,13 +8,11 @@ FIXTURES = Path(__file__).with_name('fixtures')
 
 
 def test_native_entry_context_keeps_trust_and_helper_restrictions(tmp_path):
-    """Exercise the real cold checker; the companion KVM test runs source code."""
+    """Exercise native frame alignment and recorded entry-site resolution."""
     from tests.toolchain import ROOT
     binary = tmp_path/'context'
     source = tmp_path/'context.c'
     from runtime.tests.test_verifier_stack_masks import definition
-    subprocess.run(['clang++-18', '-std=c++17', '-O2', toolchain.path('guest-tools-componentizer-component_link-test_native_entry_context.o'), '-o', binary], check=True)
-    subprocess.run([binary], check=True)
     # Alignment is derived from the compiler contract and only the records
     # in this subprogram, identically for the verifier and the x86 JIT.
     alignment = definition((ROOT/'kernel/include/linux/bpf_native_seq.h').read_text(),

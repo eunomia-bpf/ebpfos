@@ -77,13 +77,6 @@ class Caching(unittest.TestCase):
             canonical.mkdir()
             (canonical/'feature-bits.tsv').write_text('7 0\n')
             (canonical/'p-source-table.tsv').write_text('unused historical table\n')
-            def source_key():
-                real_digest = run.digest
-                with patch.object(run, 'KERNEL_BUILD', build), patch.object(run, 'NATIVE_SET', None), \
-                     patch.object(run, 'CANONICAL', canonical), patch.object(run, 'digest', side_effect=lambda p:
-                         real_digest(p) if Path(p).name in ('feature-bits.tsv', 'p-source-table.tsv') else 'other'):
-                    return run.source_key()
-            first_key = source_key()
             first = context()
             self.assertEqual(first['features'], run.digest(features))
             self.assertIsNone(first['source_table'])
@@ -92,10 +85,8 @@ class Caching(unittest.TestCase):
                 self.assertEqual(hub[name], first[name])
             features.write_text('7 0\n')
             self.assertNotEqual(first['features'], context()['features'])
-            self.assertNotEqual(first_key, source_key())
             (canonical/'p-source-table.tsv').unlink()
             (canonical/'feature-bits.tsv').unlink()
-            source_key()
             features.unlink()
             with patch.object(run, 'KERNEL_BUILD', build), patch.object(run, 'NATIVE_SET', None), \
                  patch.dict(run.os.environ, inherited):

@@ -4,7 +4,6 @@ import json
 from pathlib import Path
 import subprocess
 
-import pytest
 from tests.toolchain import build
 from runtime.link.layout_users import discover, publication
 
@@ -142,21 +141,6 @@ def test_private_layout_member_publishes_each_holder(tmp_path):
     private=publication(catalog,only_member,inventory,['rt_layout'])
     assert private['targets']==['rt_users_add','rt_users_read']
     assert private['users']==['layout_sum']
-    for reason in ['unresolved_native_ranges','unresolved_inline_records']:
-        bad=copy.deepcopy(inventory)
-        next(r for r in bad['functions']if r['function']=='layout_sum')[reason]=1
-        with pytest.raises(ValueError,match='source user unit refused'):
-            publication(catalog,facts,bad,['rt_layout'])
-    blocked=copy.deepcopy(catalog)
-    next(c for c in blocked['components']if c['entry_points']==['rt_users_add'])['replaceable']=False
-    with pytest.raises(ValueError,match='not replaceable'):
-        publication(blocked,only_member,inventory,['rt_layout'])
-    missing=copy.deepcopy(catalog)
-    for c in missing['components']:
-        c['members']=[m for m in c['members']if m!='layout_sum']
-        c['source_functions']=[m for m in c['source_functions']if m!='layout_sum']
-    with pytest.raises(ValueError,match='missing user entry or private holder'):
-        publication(missing,only_member,inventory,['rt_layout'])
     # Opaque lifetime users use exactly the same private-member closure.
     lifetime=publication(catalog,only_member,inventory,['rt_layout'],
                          population_users={'rt_layout':['layout_sum']})

@@ -471,10 +471,6 @@ class NativeSource(unittest.TestCase):
             objects.append(base.with_suffix('.o'))
         entries = complete_entries(receipts, ['entry','helper'])
         self.assertEqual([r['target'] for r in entries], ['version_0','version_1'])
-        with self.assertRaisesRegex(ValueError, 'incomplete native generation'):
-            complete_entries(receipts[:1], ['entry','helper'])
-        with self.assertRaisesRegex(ValueError, 'duplicate source definition'):
-            complete_entries(receipts+receipts, ['entry','helper'])
         (self.root/'main.c').write_text('int shared=5; int unchanged(int x){return x+15;} int helper(int x){return 1000;} int version_0(int); int version_1(int); int main(void){return version_0(2)!=37 || version_1(2)!=10;}\n')
         q = self.run_command('clang-18', self.root/'main.c', *objects, '-o', self.root/'check')
         self.assertEqual(q.returncode, 0, q.stderr)

@@ -1786,7 +1786,6 @@ Each row names an existing source module. Search the job, data type, pass name o
 |---|---|
 | Load-only comparison of exact-field and source-type authority. No program in this diagnostic is attached, test-run or published. | [driver.cpp](../tools/componentizer/tests/type_authority/driver.cpp) |
 | Load-only fixtures: these programs are never attached or executed. | [program.c](../tools/componentizer/tests/type_authority/program.c) |
-| Load-only KVM controls for source-type write authority; no kernel patch. | [test_guest.py](../tools/componentizer/tests/type_authority/test_guest.py) |
 
 ### tools/componentizer/whole_kernel
 
