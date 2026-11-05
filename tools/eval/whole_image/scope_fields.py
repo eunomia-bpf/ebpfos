@@ -69,7 +69,7 @@ elif [ -f /$1.fields-extra.gz ]; then
  /bin/busybox gzip -dc /$1.fields-extra.gz >> "$fields" || exit 1
 fi
 id=$1
-packed_records=${2:-${EBPFOS_PACK_RECORDS:-0}}
+packed_records=${2:-0}
 compact_retries() {
  for row in /output/$id.log-*.json /output/$id.level1-log-*.json; do
   [ -f "$row" ] || continue

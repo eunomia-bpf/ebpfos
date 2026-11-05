@@ -77,7 +77,6 @@ def main():
     ids=work/'ids';ids.write_text('\n'.join(map(str,range(count)))+'\n')
     launch='''/bin/busybox mkdir /output/records
 /bin/busybox mount -t tmpfs -o size=384m tmpfs /output/records || exit 1
-export EBPFOS_PACK_RECORDS=1
 /bin/busybox xargs -P 4 -I {} /one {} 1 < /ids
 /bin/busybox echo "$?" > /output/stress.rc
 /bin/busybox du -sk /output/records > /output/storage-kib
