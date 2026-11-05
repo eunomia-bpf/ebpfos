@@ -94,23 +94,6 @@
       "unit": "complete-job"
     },
     {
-      "name": "virtio-batch256",
-      "argv": [
-        "/bin/busybox",
-        "time",
-        "-f",
-        "%e,%U,%S,%w,%c,%F,%R",
-        "-o",
-        "/output/virtio-batch256.metrics",
-        "/bin/busybox",
-        "sh",
-        "-ec",
-        "i=0; while [ \"$i\" -lt 256 ]; do /bin/busybox sh -ec 'test -c /dev/hvc0; /bin/busybox printf EBPFOS-VIRTIO-CONSOLE > /dev/hvc0; test -b /dev/vda; /bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null; /bin/busybox printf '\"'\"'db2df387283d23e1200249f339996ae9b5c42942b20f832789b7efeebefd2ae2  /tmp/block-head\\n'\"'\"' | /bin/busybox sha256sum -c -; /bin/busybox cat /sys/block/vda/size'; i=$((i+1)); done"
-      ],
-      "operations": 256,
-      "unit": "complete-job"
-    },
-    {
       "name": "lmbench-fork",
       "argv": [
         "/bin/busybox",
@@ -146,16 +129,7 @@
     "hello": "/workspaces/perf-inputs/2026-11-03-rung2/tools/hello",
     "low-level": "/workspaces/uc1-inputs/codegen/low-level-e1"
   },
-  "extra_qemu_args": [
-    "-device",
-    "virtio-serial-pci",
-    "-chardev",
-    "null,id=rungconsole",
-    "-device",
-    "virtconsole,chardev=rungconsole",
-    "-drive",
-    "if=virtio,format=raw,file=/workspaces/perf-inputs/2026-11-02-rung1/virtio-block.raw,readonly=on"
-  ],
+  "extra_qemu_args": [],
   "memory_mib": 2048,
   "timeout_seconds": 1800,
   "cycles": 1,
