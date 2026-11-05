@@ -4,12 +4,19 @@
 #include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
+#include "../componentizer/plan/runtime_capture.h"
 #include "../componentizer/native_linkage_metadata.h"
 #include "../componentizer/component_link/parameter_debug.h"
 
 using namespace llvm;
 
 namespace {
+struct NativeCaptures : PassInfoMixin<NativeCaptures> {
+  PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
+    return runtime_capture::lowerInitializers(M, true) ?
+        PreservedAnalyses::none() : PreservedAnalyses::all();
+  }
+};
 struct NativeLinkageNames : PassInfoMixin<NativeLinkageNames> {
   bool finalLTO;
   explicit NativeLinkageNames(bool finalLTO = false) : finalLTO(finalLTO) {}
@@ -52,7 +59,12 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
   return {LLVM_PLUGIN_API_VERSION, "aot-init-sections", LLVM_VERSION_STRING,
           [](PassBuilder &PB) {
             PB.registerFullLinkTimeOptimizationLastEPCallback(
-                [](ModulePassManager &MPM, OptimizationLevel) { MPM.addPass(InitSections()); });
+                [](ModulePassManager &MPM, OptimizationLevel) {
+                  // Captures belong to the complete image, after all patch
+                  // loops are visible. Frontend units cannot close a group.
+                  MPM.addPass(NativeCaptures());
+                  MPM.addPass(InitSections());
+                });
             PB.registerFullLinkTimeOptimizationLastEPCallback(
                 [](ModulePassManager &MPM, OptimizationLevel) {
                   MPM.addPass(NativeLinkageNames(true));
