@@ -7,6 +7,7 @@ import argparse
 import csv
 import gzip
 import statistics
+import struct
 import json
 import os
 from pathlib import Path
@@ -155,6 +156,57 @@ def boots(args):
             print(args.case.upper(), records[-1], flush=True)
 
 
+def inspect_stubs(args):
+    """Count task paths from captured bytes decoded by the system objdump."""
+    output = args.output.resolve();cohort = str(output.relative_to(ROOT))
+    table = Path(__file__).with_name('stubs.csv')
+    with table.open(newline='') as stream:
+        reader = csv.DictReader(stream);fields = reader.fieldnames
+        rows = [row for row in reader if not row['pair'].startswith(cohort+'/')]
+    for path in sorted((output/'boots').glob('*/*/code-v*-*.bin.gz')):
+        mode = path.name.split('-',2)[2].split('.')[0]
+        if mode not in ('unselected','selected_first','selected_last'):continue
+        versions = int(path.name.split('-')[1][1:])
+        captured = gzip.decompress(path.read_bytes())
+        entry,base,token,error = struct.unpack_from('<QQIi',captured)
+        binary = path.with_suffix('');binary.write_bytes(captured[40:552])
+        log = path.with_name(path.name.replace('.bin.gz','.disassembly.txt'))
+        command(['objdump','-D','-b','binary','-m','i386:x86-64','--insn-width=16',
+                 '--adjust-vma='+str(base),str(binary)],log)
+        code = {};end = base
+        for line in log.read_text().splitlines():
+            parts = line.split(chr(9))
+            if len(parts)<3:continue
+            address = int(parts[0].strip().rstrip(':'),16)
+            raw = bytes.fromhex(parts[1]);operation = parts[2].strip().split(None,1)
+            mnemonic = operation[0];operands = operation[1] if len(operation)>1 else ''
+            if mnemonic == 'int3':end = address;break
+            code[address] = (mnemonic,operands,address+len(raw));end = address+len(raw)
+        pc = base;count = indirect = 0;zero = True;carry = False
+        while pc in code:
+            mnemonic,operands,next_pc = code[pc];count += 1
+            if mnemonic == 'cmp':
+                immediate = int(operands.split(',')[0].lstrip('$'),0)
+                zero = token == immediate;carry = token < immediate
+            elif mnemonic == 'test':
+                # Ordinary task context has no interrupt or PF_KTHREAD bits.
+                zero = True;carry = False
+            if mnemonic.startswith(('j','call')):
+                indirect += '*' in operands
+                take = mnemonic == 'jmp' or (mnemonic in ('je','jz') and zero) or (mnemonic in ('jne','jnz') and not zero) or (mnemonic == 'jbe' and (carry or zero))
+                if take:next_pc = int(operands.split()[0],16)
+            pc = next_pc
+        rows.append(dict(pair=str(path.parent.parent.relative_to(ROOT)),versions=versions,mode=mode,
+            token=token,case_position=0 if mode=='unselected' else 1 if mode=='selected_first' else versions-1,
+            live_cases=versions-1,emitted_bytes=end-base,added_path_instructions=count,
+            added_indirect_branches=indirect))
+        binary.unlink()
+    with table.open('w',newline='') as stream:
+        writer=csv.DictWriter(stream,fieldnames=fields,lineterminator=chr(10))
+        writer.writeheader();writer.writerows(rows)
+    print(json.dumps(dict(cohort=cohort,rows=sum(row['pair'].startswith(cohort+'/') for row in rows)),indent=2))
+
+
 def write_results(cohort, additions):
     master = Path(__file__).with_name('results.csv')
     with master.open(newline='') as stream:
@@ -258,7 +310,7 @@ def collect(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('step', choices=('build', 'prepare_controller', 'prepare', 'prepare_version', 'prepare_dispatch', 'boots', 'collect'))
+    parser.add_argument('step', choices=('build', 'prepare_controller', 'prepare', 'prepare_version', 'prepare_dispatch', 'boots', 'collect', 'inspect_stubs'))
     parser.add_argument('--inputs', type=Path, default=Path('/workspaces/plt-inputs/continuation'))
     parser.add_argument('--aot-inputs', type=Path, default=Path('/workspaces/AOTDEMO-inputs'))
     parser.add_argument('--output', type=Path, default=ROOT/'results/plt-poc-2026-11-04/workers-current')
