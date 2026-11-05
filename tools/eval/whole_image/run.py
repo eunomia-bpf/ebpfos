@@ -405,11 +405,6 @@ def undefined_symbols(object_bytes, object_path, log):
     return measured.stdout.decode()
 
 
-def flags(libs):
-    # LLVM's own build may disable exceptions. Project host tools still use
-    # them for BTF input diagnostics; preserve that model after SDK flags.
-    return [*shlex.split(subprocess.check_output(['llvm-config-18', '--cxxflags', '--ldflags',
-        '--system-libs', '--libs', *libs.split()], text=True)), '-fexceptions']
 
 
 def build_all(build, run, jobs):
