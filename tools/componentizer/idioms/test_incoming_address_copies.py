@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 """Original source-address fixtures through the shared production headers."""
+from functools import partial
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from tools.common import run_logged
 import argparse
 import json
 from pathlib import Path
@@ -190,14 +195,13 @@ def main():
         (args.out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
         result.check_returncode()
         return result.stdout
+    run = partial(run_logged, commands=commands, record_output=True, text=True, newline='\n')
     for name, source in [('mutable', MUTABLE_SOURCE), ('incoming', INCOMING_SOURCE),
                          ('user', USER_SOURCE)]:
         path = args.out / (name + '.c')
         path.write_text(source)
-        run(name + '-compile', ['clang-18', '-target', 'bpf', '-mcpu=v3', '-O1', '-g',
-            '-fno-delete-null-pointer-checks', '-emit-llvm', '-c', path,
-            '-o', path.with_suffix('.bc')])
-    output = run('mutable', [args.tools / 'mutable', args.out / 'mutable.bc'])
+        run(['clang-18', '-target', 'bpf', '-mcpu=v3', '-O1', '-g', '-fno-delete-null-pointer-checks', '-emit-llvm', '-c', path, '-o', path.with_suffix('.bc')], record=args.out / 'commands.json', label=name + '-compile').stdout
+    output = run([args.tools / 'mutable', args.out / 'mutable.bc'], record=args.out / 'commands.json', label='mutable').stdout
     mutable = {line.split()[0]: line.split()[1:] for line in output.splitlines()}
     positive = ['pair', 'volatile_pair', 'three', 'scalar_effects',
                 'coalesced_effects', 'unrelated_loaded']
@@ -215,7 +219,7 @@ def main():
                            'mixed_optional': ['1:1', '1:1', '1:0']}.items():
         assert mutable[name] == expected, (name, mutable[name])
     mutable_checked = len(positive) + len(negative) + 3
-    output = run('incoming', [args.tools / 'incoming', args.out / 'incoming.bc'])
+    output = run([args.tools / 'incoming', args.out / 'incoming.bc'], record=args.out / 'commands.json', label='incoming').stdout
     incoming = {name: (int(read), int(write)) for name, read, write in
                 (line.split() for line in output.splitlines())}
     positive = ['copy', 'copy_call', 'extracted_copy', 'volatile_read', 'nullable',
@@ -231,8 +235,8 @@ def main():
     for name in negative:
         expected = (0, 1) if name == 'write_input' else (0, 0)
         assert incoming[name] == expected, (name, incoming[name])
-    run('user', [args.tools / 'user', args.out / 'user.bc', args.out / 'prepared.bc'])
-    text = run('user-inspect', ['llvm-dis-18', args.out / 'prepared.bc', '-o', '-'])
+    run([args.tools / 'user', args.out / 'user.bc', args.out / 'prepared.bc'], record=args.out / 'commands.json', label='user').stdout
+    text = run(['llvm-dis-18', args.out / 'prepared.bc', '-o', '-'], record=args.out / 'commands.json', label='user-inspect').stdout
     definitions = {line.split('@', 1)[1].split('(', 1)[0]: line for line in text.splitlines()
                    if line.startswith('define ')}
     for name in ['copy', 'inferred_copy']:
@@ -240,8 +244,7 @@ def main():
     for name in ['owned', 'required_owned', 'inferred_owned']:
         assert 'ebpfos.record.writer.extent' not in definitions[name], definitions[name]
     assert '"ebpfos.address.value"="user"' in definitions['copy']
-    run('unchanged-user-instructions', ['llvm-diff-18', args.out / 'user.bc',
-                                       args.out / 'prepared.bc'])
+    run(['llvm-diff-18', args.out / 'user.bc', args.out / 'prepared.bc'], record=args.out / 'commands.json', label='unchanged-user-instructions').stdout
     summary = dict(mutable_functions=mutable_checked, incoming_functions=len(positive) + len(negative),
                    extracted_read_graph=True, stale_definition_rechecked=True,
                    user_source_domain=True, owned_storage_excluded=True,

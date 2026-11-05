@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 """Whole-image caller facts and scalar byte profiles settle in one emission."""
+from functools import partial
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from tools.common import run_logged
 import argparse
 import os
 from pathlib import Path
@@ -41,6 +46,7 @@ def main():
         (out/(name+'.log')).write_text(result.stdout+result.stderr)
         result.check_returncode()
         return result.stdout
+    run = partial(run_logged, text=True, compress=False)
     forwarded=r'''
 typedef unsigned long word;
 word read_pair(const word *p);
@@ -59,29 +65,26 @@ word optional_forward(const void *p) { return p ? forward(p) : 9; }
     if args.readonly:
         text+='\nword nullable_read(const void *p __attribute__((btf_decl_tag("arg:readonly")))) { return p ? *(const volatile word *)p : 9; }\n'
     source=out/'source.c';source.write_text(text)
-    run('source',['clang-18','-target','bpf','-O2','-g','-fno-delete-null-pointer-checks',
-        '-emit-llvm','-c',source,'-o',out/'source.bc'])
-    run('plain',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',out/'source.bc','-o',out/'plain.o'])
+    run(['clang-18', '-target', 'bpf', '-O2', '-g', '-fno-delete-null-pointer-checks', '-emit-llvm', '-c', source, '-o', out / 'source.bc'], out / ('source' + '.log'), label='source', env=None).stdout
+    run(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', out / 'source.bc', '-o', out / 'plain.o'], out / ('plain' + '.log'), label='plain', env=None).stdout
     env=dict(os.environ,EBPFOS_TYPE_BTF=str((out/'plain.o').resolve()))
     opt=['opt-18','-load-pass-plugin='+str(args.plugin.resolve())]
     passes='-passes='+('' if args.source_only else 'ebpfos-closed-image-nonnull,')+'ebpfos-btf-call-types,verify'
-    run('whole-image',[*opt,passes,
-        out/'source.bc','-o',out/'once.bc'],env)
-    run('repeat',[*opt,'-passes=ebpfos-btf-call-types,verify',out/'once.bc','-o',out/'twice.bc'],env)
-    run('repeat-image',[*opt,'-passes=ebpfos-closed-image-nonnull,ebpfos-btf-call-types,verify',
-        out/'twice.bc','-o',out/'again.bc'],env)
+    run([*opt, passes, out / 'source.bc', '-o', out / 'once.bc'], out / ('whole-image' + '.log'), label='whole-image', env=env).stdout
+    run([*opt, '-passes=ebpfos-btf-call-types,verify', out / 'once.bc', '-o', out / 'twice.bc'], out / ('repeat' + '.log'), label='repeat', env=env).stdout
+    run([*opt, '-passes=ebpfos-closed-image-nonnull,ebpfos-btf-call-types,verify', out / 'twice.bc', '-o', out / 'again.bc'], out / ('repeat-image' + '.log'), label='repeat-image', env=env).stdout
     expected={'read_pair':16,'read_erased':8}
     if args.forwarded:expected.update(forward=16,forward_offset=24,forward_outer=24)
     if args.nonnull:expected['nonnull_conditional']=8
     contracts={name:[] for name in expected}
     for label in ('once','twice','again'):
-        run(label+'-body',['llvm-diff-18',out/'source.bc',out/(label+'.bc')])
+        run(['llvm-diff-18', out / 'source.bc', out / (label + '.bc')], out / (label + '-body' + '.log'), label=label + '-body', env=None).stdout
         if args.nonnull:
-            ir=run(label+'-ir',['llvm-dis-18',out/(label+'.bc'),'-o','-'])
+            ir=run(['llvm-dis-18', out / (label + '.bc'), '-o', '-'], out / (label + '-ir' + '.log'), label=label + '-ir', env=None).stdout
             for name in ('read_pair','read_erased','nonnull_conditional'):
                 definition=next(line for line in ir.splitlines() if line.startswith('define ') and '@'+name+'(' in line)
                 assert '"ebpfos.inferred.memory.contract"' not in definition,definition
-        run(label+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',out/(label+'.bc'),'-o',out/(label+'.o')])
+        run(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', out / (label + '.bc'), '-o', out / (label + '.o')], out / (label + '-object' + '.log'), label=label + '-object', env=None).stdout
         types=btf_types(out/(label+'.o'))
         for name,extent in expected.items():
             identity=next(i for i,t in types.items() if t['kind']==12 and t['name']==name)

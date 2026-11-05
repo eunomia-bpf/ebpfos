@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 """Exercise live address observations and publication refusals on host inputs."""
+from functools import partial
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from tools.common import run_logged
 from tools import toolchain
 import argparse
 import gzip
@@ -26,6 +31,7 @@ def main():
         (a.out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
         assert result.returncode == expected, (label, result.returncode, result.stderr.decode()[-3000:])
         return result.stdout
+    run = partial(run_logged, commands=commands, newline='\n', log_first=True, check=__debug__, failure=lambda result, label, expected: AssertionError((label, result.returncode, result.stderr.decode()[-3000:])))
 
     (a.out / 'image.c').write_text('unsigned long sentinel __attribute__((section(".data.sentinel")))=3;\nint main(void){return 0;}\n')
     (a.out / 'symbols.S').write_text('''
@@ -66,14 +72,14 @@ tls_marker:
 .section .note.GNU-stack,"",@progbits
 ''')
     image = a.out / 'image'
-    run('image', ['clang-18', '-g', '-no-pie', '-Wl,--unique=.data.sentinel', a.out / 'image.c', a.out / 'symbols.S', '-o', image])
-    run('relocatable', ['clang-18', '-c', a.out / 'symbols.S', '-o', a.out / 'relocatable.o'])
+    run(['clang-18', '-g', '-no-pie', '-Wl,--unique=.data.sentinel', a.out / 'image.c', a.out / 'symbols.S', '-o', image], a.out / ('image' + '.log.gz'), record=a.out / 'commands.json', label='image', expected=0).stdout
+    run(['clang-18', '-c', a.out / 'symbols.S', '-o', a.out / 'relocatable.o'], a.out / ('relocatable' + '.log.gz'), record=a.out / 'commands.json', label='relocatable', expected=0).stdout
     generator = a.out / 'fixture-btf'
     toolchain.install('kernel-symbol-fixture', generator)
     types = a.out / 'types.btf'
-    run('fixture-btf', [generator, types])
-    run('attach-btf', ['llvm-objcopy-18', '--add-section', '.BTF=' + str(types), image])
-    run('relocatable-btf', ['llvm-objcopy-18', '--add-section', '.BTF=' + str(types), a.out / 'relocatable.o'])
+    run([generator, types], a.out / ('fixture-btf' + '.log.gz'), record=a.out / 'commands.json', label='fixture-btf', expected=0).stdout
+    run(['llvm-objcopy-18', '--add-section', '.BTF=' + str(types), image], a.out / ('attach-btf' + '.log.gz'), record=a.out / 'commands.json', label='attach-btf', expected=0).stdout
+    run(['llvm-objcopy-18', '--add-section', '.BTF=' + str(types), a.out / 'relocatable.o'], a.out / ('relocatable-btf' + '.log.gz'), record=a.out / 'commands.json', label='relocatable-btf', expected=0).stdout
     declarations = 'extern char marker[],marker_end[];\n'
     positives = {
         'lower-bound': 'return x >= (unsigned long)marker;',
@@ -88,17 +94,15 @@ tls_marker:
         source = a.out / (label + '.c')
         source.write_text(declarations + 'unsigned long observe(unsigned long x){' + body + '}\n')
         unit, before, after = [a.out / (label + suffix) for suffix in ('.bc', '-before.bc', '-after.bc')]
-        run(label + '-cc', ['clang-18', '-O0', '-g', '-target', 'bpf', '-emit-llvm', '-c', source, '-o', unit])
-        run(label + '-before', [a.before, unit, image, before, '--require-bound'], 0 if a.before_has_address_import else 6)
-        rows = json.loads(run(label + '-after', [a.after, unit, image, after, '--require-bound']))
+        run(['clang-18', '-O0', '-g', '-target', 'bpf', '-emit-llvm', '-c', source, '-o', unit], a.out / (label + '-cc' + '.log.gz'), record=a.out / 'commands.json', label=label + '-cc', expected=0).stdout
+        run([a.before, unit, image, before, '--require-bound'], a.out / (label + '-before' + '.log.gz'), record=a.out / 'commands.json', label=label + '-before', expected=0 if a.before_has_address_import else 6).stdout
+        rows = json.loads(run([a.after, unit, image, after, '--require-bound'], a.out / (label + '-after' + '.log.gz'), record=a.out / 'commands.json', label=label + '-after', expected=0).stdout)
         assert rows and all(row['status'] == 'live kernel symbol address' for row in rows), rows
-        run(label + '-operations', ['llvm-diff-18', unit, after, 'observe'])
-        run(label + '-repeat', [a.after, after, image, a.out / (label + '-repeat.bc'), '--require-bound'])
-        run(label + '-repeat-identical', ['llvm-diff-18', after, a.out / (label + '-repeat.bc')])
-        run(label + '-plugin', ['env', 'EBPFOS_TYPE_BTF=' + str(image.resolve()), 'opt-18',
-            '-load-pass-plugin=' + str(a.plugin.resolve()), '-passes=ebpfos-native-kernel-globals,verify', unit,
-            '-o', a.out / (label + '-plugin.bc')])
-        run(label + '-plugin-identical', ['llvm-diff-18', after, a.out / (label + '-plugin.bc')])
+        run(['llvm-diff-18', unit, after, 'observe'], a.out / (label + '-operations' + '.log.gz'), record=a.out / 'commands.json', label=label + '-operations', expected=0).stdout
+        run([a.after, after, image, a.out / (label + '-repeat.bc'), '--require-bound'], a.out / (label + '-repeat' + '.log.gz'), record=a.out / 'commands.json', label=label + '-repeat', expected=0).stdout
+        run(['llvm-diff-18', after, a.out / (label + '-repeat.bc')], a.out / (label + '-repeat-identical' + '.log.gz'), record=a.out / 'commands.json', label=label + '-repeat-identical', expected=0).stdout
+        run(['env', 'EBPFOS_TYPE_BTF=' + str(image.resolve()), 'opt-18', '-load-pass-plugin=' + str(a.plugin.resolve()), '-passes=ebpfos-native-kernel-globals,verify', unit, '-o', a.out / (label + '-plugin.bc')], a.out / (label + '-plugin' + '.log.gz'), record=a.out / 'commands.json', label=label + '-plugin', expected=0).stdout
+        run(['llvm-diff-18', after, a.out / (label + '-plugin.bc')], a.out / (label + '-plugin-identical' + '.log.gz'), record=a.out / 'commands.json', label=label + '-plugin-identical', expected=0).stdout
         summary.append(dict(case=label, before_rc=0 if a.before_has_address_import else 6, after_rc=0, original_operations_equal=True, executed_original=False))
     uses = {
         'read': declarations + 'unsigned long observe(unsigned long x){return marker[x];}',
@@ -117,12 +121,12 @@ tls_marker:
     for label, source in uses.items():
         path, unit = a.out / (label + '.c'), a.out / (label + '.bc')
         path.write_text(source)
-        run(label + '-cc', ['clang-18', '-O0', '-g', '-target', 'bpf', '-emit-llvm', '-c', path, '-o', unit])
-        run(label + '-before', [a.before, unit, image, a.out / (label + '-before.bc'), '--require-bound'], 6)
+        run(['clang-18', '-O0', '-g', '-target', 'bpf', '-emit-llvm', '-c', path, '-o', unit], a.out / (label + '-cc' + '.log.gz'), record=a.out / 'commands.json', label=label + '-cc', expected=0).stdout
+        run([a.before, unit, image, a.out / (label + '-before.bc'), '--require-bound'], a.out / (label + '-before' + '.log.gz'), record=a.out / 'commands.json', label=label + '-before', expected=6).stdout
         output = a.out / (label + '-out.bc')
-        bindings = json.loads(run(label + '-strict', [a.after, unit, image, output, '--require-bound']))
+        bindings = json.loads(run([a.after, unit, image, output, '--require-bound'], a.out / (label + '-strict' + '.log.gz'), record=a.out / 'commands.json', label=label + '-strict', expected=0).stdout)
         assert any(row['status'] == 'live kernel symbol address' for row in bindings), bindings
-        run(label + '-operations', ['llvm-diff-18', unit, output, 'observe'])
+        run(['llvm-diff-18', unit, output, 'observe'], a.out / (label + '-operations' + '.log.gz'), record=a.out / 'commands.json', label=label + '-operations', expected=0).stdout
         text = subprocess.check_output(['llvm-dis-18', output, '-o', '-'], text=True)
         assert any(' = external global ' in line and 'section \".ksyms\"' in line for line in text.splitlines()), text
         summary.append(dict(case=label, after_rc=0, original_operations_equal=True, executed_original=False))
@@ -140,7 +144,7 @@ tls_marker:
     for label, source in negatives.items():
         path, unit = a.out / (label + '.c'), a.out / (label + '.bc')
         path.write_text(source)
-        run(label + '-cc', ['clang-18', '-O0', '-g', '-target', 'bpf', '-emit-llvm', '-c', path, '-o', unit])
+        run(['clang-18', '-O0', '-g', '-target', 'bpf', '-emit-llvm', '-c', path, '-o', unit], a.out / (label + '-cc' + '.log.gz'), record=a.out / 'commands.json', label=label + '-cc', expected=0).stdout
         if label == 'contract':
             # Clang18 omits declaration-only variable attributes here. Put
             # the explicit source contract into the host metadata control.
@@ -149,12 +153,12 @@ tls_marker:
             text += '\n!90002 = !{!90003}\n!90003 = !{!"btf_decl_tag", !"source-contract"}\n'
             fixture = a.out / 'contract.ll'
             fixture.write_text(text)
-            run('contract-metadata', ['llvm-as-18', fixture, '-o', unit])
-        run(label + '-strict', [a.after, unit, image, a.out / (label + '-out.bc'), '--require-bound'], 6)
-        bindings = json.loads(run(label + '-bindings', [a.after, unit, image, a.out / (label + '-diagnostic.bc')]))
+            run(['llvm-as-18', fixture, '-o', unit], a.out / ('contract-metadata' + '.log.gz'), record=a.out / 'commands.json', label='contract-metadata', expected=0).stdout
+        run([a.after, unit, image, a.out / (label + '-out.bc'), '--require-bound'], a.out / (label + '-strict' + '.log.gz'), record=a.out / 'commands.json', label=label + '-strict', expected=6).stdout
+        bindings = json.loads(run([a.after, unit, image, a.out / (label + '-diagnostic.bc')], a.out / (label + '-bindings' + '.log.gz'), record=a.out / 'commands.json', label=label + '-bindings', expected=0).stdout)
         assert not any(row['status'] == 'live kernel symbol address' for row in bindings), bindings
         summary.append(dict(case=label, after_rc=6, executed_original=False))
-    run('relocatable-strict', [a.after, a.out / 'lower-bound.bc', a.out / 'relocatable.o', a.out / 'relocatable-out.bc', '--require-bound'], 6)
+    run([a.after, a.out / 'lower-bound.bc', a.out / 'relocatable.o', a.out / 'relocatable-out.bc', '--require-bound'], a.out / ('relocatable-strict' + '.log.gz'), record=a.out / 'commands.json', label='relocatable-strict', expected=6).stdout
     summary.append(dict(case='relocatable', after_rc=6, executed_original=False))
     (a.out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))

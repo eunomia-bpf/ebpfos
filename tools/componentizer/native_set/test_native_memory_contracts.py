@@ -1,4 +1,9 @@
 """Native provider facts follow the complete body and preserve machine code."""
+from functools import partial
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from tools.common import run_logged
 import os
 from pathlib import Path
 import re
@@ -16,6 +21,7 @@ def test_native_provider_memory_contracts(tmp_path, *, supplied=None, production
         result = subprocess.run(list(map(str, argv)), capture_output=True, text=True)
         assert result.returncode == 0, result.stdout + result.stderr
         return result.stdout
+    run = partial(run_logged, text=True, check=__debug__, failure=lambda result, label, expected: AssertionError(result.stdout + result.stderr))
 
     source = tmp_path / 'provider.c'
     source.write_text('''
@@ -94,11 +100,9 @@ N word indirect(word (*reader)(const word *), const word *p) { return reader(p);
 
 ''')
     before, after, again = (tmp_path / n for n in ('before.ll', 'after.ll', 'again.ll'))
-    run(['clang-18', '-O2', '-g', '-fno-delete-null-pointer-checks', '-S', '-emit-llvm', source, '-o', before])
-    run(['opt-18', '-load-pass-plugin=' + str(plugin), '-passes=native-memory-contracts,verify',
-         '-S', before, '-o', after])
-    run(['opt-18', '-load-pass-plugin=' + str(plugin), '-passes=native-memory-contracts,verify',
-         '-S', after, '-o', again])
+    run(['clang-18', '-O2', '-g', '-fno-delete-null-pointer-checks', '-S', '-emit-llvm', source, '-o', before]).stdout
+    run(['opt-18', '-load-pass-plugin=' + str(plugin), '-passes=native-memory-contracts,verify', '-S', before, '-o', after]).stdout
+    run(['opt-18', '-load-pass-plugin=' + str(plugin), '-passes=native-memory-contracts,verify', '-S', after, '-o', again]).stdout
 
     def contracts(path,tag='native:memory_contract'):
         text = path.read_text()
@@ -143,17 +147,15 @@ N word indirect(word (*reader)(const word *), const word *p) { return reader(p);
     machine = []
     for path in (before, after):
         obj = path.with_suffix('.o')
-        run(['clang-18', '-c', path, '-o', obj])
-        machine.append(run(['llvm-objdump-18', '-d', obj]).split('Disassembly of section .text:', 1)[1])
+        run(['clang-18', '-c', path, '-o', obj]).stdout
+        machine.append(run(['llvm-objdump-18', '-d', obj]).stdout.split('Disassembly of section .text:', 1)[1])
     assert machine[0] == machine[1]
     no_debug = tmp_path / 'no-debug.ll'
-    run(['clang-18', '-O2', '-S', '-emit-llvm', source, '-o', no_debug])
-    run(['opt-18', '-load-pass-plugin=' + str(plugin), '-passes=native-memory-contracts,verify',
-         '-S', no_debug, '-o', again])
+    run(['clang-18', '-O2', '-S', '-emit-llvm', source, '-o', no_debug]).stdout
+    run(['opt-18', '-load-pass-plugin=' + str(plugin), '-passes=native-memory-contracts,verify', '-S', no_debug, '-o', again]).stdout
     assert 'native:memory_contract' not in again.read_text()
-    run(['clang-18', '-target', 'bpf', '-O2', '-g', '-S', '-emit-llvm', source, '-o', no_debug])
-    run(['opt-18', '-load-pass-plugin=' + str(plugin), '-passes=native-memory-contracts,verify',
-         '-S', no_debug, '-o', again])
+    run(['clang-18', '-target', 'bpf', '-O2', '-g', '-S', '-emit-llvm', source, '-o', no_debug]).stdout
+    run(['opt-18', '-load-pass-plugin=' + str(plugin), '-passes=native-memory-contracts,verify', '-S', no_debug, '-o', again]).stdout
     assert 'native:memory_contract' not in again.read_text()
 
 
@@ -169,6 +171,7 @@ def test_scalar_fragment_read_contract(tmp_path):
         result = subprocess.run(list(map(str, argv)), capture_output=True, text=True)
         assert result.returncode == 0, result.stdout + result.stderr
         return result.stdout
+    run = partial(run_logged, text=True, check=__debug__, failure=lambda result, label, expected: AssertionError(result.stdout + result.stderr))
 
     source = tmp_path / 'fragments.c'
     source.write_text('''struct fragment_opaque { unsigned long value; };
@@ -186,48 +189,48 @@ void write_pointer(void *p) { record.pointer=p; }
 int main(void) { return 0; }
 ''')
     native, vocab, image, completed = (tmp_path / n for n in ('native','old.btf','image','completed.btf'))
-    run('clang-18','-O2','-g','-gdwarf-5','-no-pie',source,'-o',native)
-    run(reader,'vocabulary',native,'fragments',vocab)
-    run('llvm-objcopy-18','--add-section=.BTF='+str(vocab),native,image)
-    run(encoder,image,vocab,completed,'--retained-storage')
-    run('llvm-objcopy-18','--update-section=.BTF='+str(completed),image,tmp_path/'typed-image')
-    run(reader,'compare',image,tmp_path/'typed-image')
-    variables = {x['symbol']: x for x in json.loads(run(reader,'read',tmp_path/'typed-image'))}
+    run(['clang-18', '-O2', '-g', '-gdwarf-5', '-no-pie', source, '-o', native]).stdout
+    run([reader, 'vocabulary', native, 'fragments', vocab]).stdout
+    run(['llvm-objcopy-18', '--add-section=.BTF=' + str(vocab), native, image]).stdout
+    run([encoder, image, vocab, completed, '--retained-storage']).stdout
+    run(['llvm-objcopy-18', '--update-section=.BTF=' + str(completed), image, tmp_path / 'typed-image']).stdout
+    run([reader, 'compare', image, tmp_path / 'typed-image']).stdout
+    variables = {x['symbol']: x for x in json.loads(run([reader, 'read', tmp_path / 'typed-image']).stdout)}
     assert variables and 'whole' not in variables and variables['legacy_words']['bytes']==16 and all(x['bytes'] in (2,8) for n,x in variables.items()if n!='legacy_words'), variables
-    run(reader,'vocabulary',native,'fragments-contract',tmp_path/'contract.btf')
-    run('llvm-objcopy-18','--update-section=.BTF='+str(tmp_path/'contract.btf'),image,tmp_path/'contract-image')
-    run(encoder,tmp_path/'contract-image',tmp_path/'contract.btf',tmp_path/'contract-completed.btf','--retained-storage')
-    run('llvm-objcopy-18','--update-section=.BTF='+str(tmp_path/'contract-completed.btf'),image,tmp_path/'contract-completed-image')
-    assert {x['symbol']for x in json.loads(run(reader,'read',tmp_path/'contract-completed-image'))}=={'legacy_words'}
+    run([reader, 'vocabulary', native, 'fragments-contract', tmp_path / 'contract.btf']).stdout
+    run(['llvm-objcopy-18', '--update-section=.BTF=' + str(tmp_path / 'contract.btf'), image, tmp_path / 'contract-image']).stdout
+    run([encoder, tmp_path / 'contract-image', tmp_path / 'contract.btf', tmp_path / 'contract-completed.btf', '--retained-storage']).stdout
+    run(['llvm-objcopy-18', '--update-section=.BTF=' + str(tmp_path / 'contract-completed.btf'), image, tmp_path / 'contract-completed-image']).stdout
+    assert {x['symbol']for x in json.loads(run([reader, 'read', tmp_path / 'contract-completed-image']).stdout)}=={'legacy_words'}
     # Fresh encoded global records can fill an absent allocation section.
     # All variants describe the existing strong global C object; only metadata
     # changes, and these host controls never load or execute their descriptions.
-    run(reader,'vocabulary',native,'fragments-type-only',tmp_path/'type-only.btf')
-    run('llvm-objcopy-18','--update-section=.BTF='+str(tmp_path/'type-only.btf'),image,tmp_path/'type-only-image')
+    run([reader, 'vocabulary', native, 'fragments-type-only', tmp_path / 'type-only.btf']).stdout
+    run(['llvm-objcopy-18', '--update-section=.BTF=' + str(tmp_path / 'type-only.btf'), image, tmp_path / 'type-only-image']).stdout
     for mode in ['fragments-fresh','fragments-fresh-offset','fragments-fresh-extent',
                  'fragments-fresh-local','fragments-fresh-contract']:
         fresh, complete = tmp_path/(mode+'.btf'), tmp_path/(mode+'-complete.btf')
-        run(reader,'vocabulary',native,mode,fresh)
-        run(encoder,tmp_path/'type-only-image',fresh,complete)
+        run([reader, 'vocabulary', native, mode, fresh]).stdout
+        run([encoder, tmp_path / 'type-only-image', fresh, complete]).stdout
         target = tmp_path/(mode+'-image')
-        run('llvm-objcopy-18','--update-section=.BTF='+str(complete),image,target)
-        run(reader,'compare',tmp_path/'type-only-image',target)
-        actual = {x['symbol'] for x in json.loads(run(reader,'read',target))}
+        run(['llvm-objcopy-18', '--update-section=.BTF=' + str(complete), image, target]).stdout
+        run([reader, 'compare', tmp_path / 'type-only-image', target]).stdout
+        actual = {x['symbol'] for x in json.loads(run([reader, 'read', target]).stdout)}
         assert ('whole' in actual) == (mode=='fragments-fresh'), (mode,actual)
     original = tmp_path/'source.bc'
-    run('clang-18','-O2','-g','-gdwarf-5','-emit-llvm','-c',source,'-o',original)
+    run(['clang-18', '-O2', '-g', '-gdwarf-5', '-emit-llvm', '-c', source, '-o', original]).stdout
     results = {}
     for name in ('read_fragment','read_nested','read_pointer','write_fragment'):
         unit, bound = tmp_path/(name+'.bc'), tmp_path/(name+'-bound.bc')
-        run('opt-18','--internalize-public-api-list='+name,'-passes=internalize,globaldce,verify',original,'-o',unit)
-        rows = json.loads(run(binder,unit,tmp_path/'typed-image',bound))
+        run(['opt-18', '--internalize-public-api-list=' + name, '-passes=internalize,globaldce,verify', original, '-o', unit]).stdout
+        rows = json.loads(run([binder, unit, tmp_path / 'typed-image', bound]).stdout)
         results[name] = [r for r in rows if r['status']=='typed kernel symbol']
-        run('llvm-diff-18',unit,bound,name)
-        run(binder,bound,tmp_path/'typed-image',tmp_path/(name+'-again.bc'))
-        run('llvm-diff-18',bound,tmp_path/(name+'-again.bc'))
+        run(['llvm-diff-18', unit, bound, name]).stdout
+        run([binder, bound, tmp_path / 'typed-image', tmp_path / (name + '-again.bc')]).stdout
+        run(['llvm-diff-18', bound, tmp_path / (name + '-again.bc')]).stdout
     assert results['read_fragment'] and results['read_nested'], results
     assert not results['read_pointer'] and not results['write_fragment'], results
-    text = run('llvm-dis-18',tmp_path/'read_fragment.bc','-o','-')
+    text = run(['llvm-dis-18', tmp_path / 'read_fragment.bc', '-o', '-']).stdout
     assert 'DW_OP_LLVM_fragment, 0, 16' in text
     symbol = results['read_fragment'][0]['symbol']
     escaped = re.sub(r'(^define[^\n]+@read_fragment[^\n]*\{\n)',
@@ -237,7 +240,7 @@ int main(void) { return 0; }
                            ('width',text.replace('DW_OP_LLVM_fragment, 0, 16','DW_OP_LLVM_fragment, 0, 8')),
                            ('escape',escaped)]:
         path=tmp_path/(label+'.ll');path.write_text(changed)
-        rows=json.loads(run(binder,path,tmp_path/'typed-image',tmp_path/(label+'.bc')))
+        rows=json.loads(run([binder, path, tmp_path / 'typed-image', tmp_path / (label + '.bc')]).stdout)
         assert not any(r['status']=='typed kernel symbol' for r in rows), (label,rows)
 
     # Matching source definitions retain scalar storage even without native
@@ -259,59 +262,59 @@ int read_compressed(void){return compressed;}
 int main(void){return 0;}
 """)
     native_def, stripped, raw_def, src_def=(tmp_path/n for n in ('definition-native','definition-plain','definition.btf','definition.bc'))
-    run('clang-18','-O2','-g','-no-pie',definitions,'-o',native_def)
-    run('llvm-objcopy-18','--strip-debug',native_def,stripped)
-    run(reader,'vocabulary',stripped,'source-definitions',raw_def)
-    run('clang-18','-O2','-g','-emit-llvm','-c',definitions,'-o',src_def)
-    text=run('llvm-dis-18',src_def,'-o','-')
+    run(['clang-18', '-O2', '-g', '-no-pie', definitions, '-o', native_def]).stdout
+    run(['llvm-objcopy-18', '--strip-debug', native_def, stripped]).stdout
+    run([reader, 'vocabulary', stripped, 'source-definitions', raw_def]).stdout
+    run(['clang-18', '-O2', '-g', '-emit-llvm', '-c', definitions, '-o', src_def]).stdout
+    text=run(['llvm-dis-18', src_def, '-o', '-']).stdout
     for name in ('ready','count','compressed'):
         text=re.sub(r'(!DIGlobalVariable\(name: "'+name+r'",)(?! linkageName:)',
                     r'\1 linkageName: "'+name+'",',text)
     assert '@split_state.0 = 'in text and 'DW_OP_LLVM_fragment, 64, 64'in text
     text=re.sub(r'(!DIGlobalVariable\(name: "split_state",)(?! linkageName:)',
                 r'\1 linkageName: "split_state.0",',text)
-    run(encoder,stripped,raw_def,tmp_path/'definition-local.btf','--retained-storage','--source-storage='+str(src_def))
-    run('llvm-objcopy-18','--add-section=.BTF='+str(tmp_path/'definition-local.btf'),stripped,tmp_path/'definition-local-image')
-    assert {r['symbol']for r in json.loads(run(reader,'read',tmp_path/'definition-local-image'))}=={'public_count'}
+    run([encoder, stripped, raw_def, tmp_path / 'definition-local.btf', '--retained-storage', '--source-storage=' + str(src_def)]).stdout
+    run(['llvm-objcopy-18', '--add-section=.BTF=' + str(tmp_path / 'definition-local.btf'), stripped, tmp_path / 'definition-local-image']).stdout
+    assert {r['symbol']for r in json.loads(run([reader, 'read', tmp_path / 'definition-local-image']).stdout)}=={'public_count'}
     promoted=tmp_path/'definition-promoted.ll';promoted.write_text(text)
-    run(encoder,stripped,raw_def,tmp_path/'definition-completed.btf','--retained-storage','--source-storage='+str(promoted))
-    run('llvm-objcopy-18','--add-section=.BTF='+str(tmp_path/'definition-completed.btf'),stripped,tmp_path/'definition-image')
-    variables={r['symbol']:r for r in json.loads(run(reader,'read',tmp_path/'definition-image'))}
+    run([encoder, stripped, raw_def, tmp_path / 'definition-completed.btf', '--retained-storage', '--source-storage=' + str(promoted)]).stdout
+    run(['llvm-objcopy-18', '--add-section=.BTF=' + str(tmp_path / 'definition-completed.btf'), stripped, tmp_path / 'definition-image']).stdout
+    variables={r['symbol']:r for r in json.loads(run([reader, 'read', tmp_path / 'definition-image']).stdout)}
     assert set(variables)=={'ready','count','compressed','public_count','split_state.0'},variables
     assert variables['ready']['bytes']==1 and variables['count']['bytes']==4
     observed=tmp_path/'definition-reader.bc'
-    run('opt-18','--internalize-public-api-list=read_ready','-passes=internalize,globaldce,verify',src_def,'-o',observed)
+    run(['opt-18', '--internalize-public-api-list=read_ready', '-passes=internalize,globaldce,verify', src_def, '-o', observed]).stdout
     bound=tmp_path/'definition-reader-bound.bc'
-    rows=json.loads(run(binder,observed,tmp_path/'definition-image',bound))
+    rows=json.loads(run([binder, observed, tmp_path / 'definition-image', bound]).stdout)
     assert any(r['symbol']=='ready'and r['status']=='typed kernel symbol'for r in rows),rows
-    run('llvm-diff-18',observed,bound,'read_ready')
+    run(['llvm-diff-18', observed, bound, 'read_ready']).stdout
     observed_split=tmp_path/'definition-split-reader.bc'
-    run('opt-18','--internalize-public-api-list=read_split','-passes=internalize,globaldce,verify',src_def,'-o',observed_split)
-    rows=json.loads(run(binder,observed_split,tmp_path/'definition-image',tmp_path/'definition-split-bound.bc'))
+    run(['opt-18', '--internalize-public-api-list=read_split', '-passes=internalize,globaldce,verify', src_def, '-o', observed_split]).stdout
+    rows=json.loads(run([binder, observed_split, tmp_path / 'definition-image', tmp_path / 'definition-split-bound.bc']).stdout)
     assert any(r['symbol']=='split_state.0'and r['status']=='typed kernel symbol'for r in rows),rows
-    run('llvm-diff-18',observed_split,tmp_path/'definition-split-bound.bc','read_split')
+    run(['llvm-diff-18', observed_split, tmp_path / 'definition-split-bound.bc', 'read_split']).stdout
     # A source fragment cannot override the native parent's layout or contract.
     for mode in ['source-definitions-offset','source-definitions-contract']:
         vocabulary=tmp_path/(mode+'.btf');completed=tmp_path/(mode+'-completed.btf')
-        run(reader,'vocabulary',stripped,mode,vocabulary)
-        run(encoder,stripped,vocabulary,completed,'--retained-storage','--source-storage='+str(promoted))
+        run([reader, 'vocabulary', stripped, mode, vocabulary]).stdout
+        run([encoder, stripped, vocabulary, completed, '--retained-storage', '--source-storage=' + str(promoted)]).stdout
         image=tmp_path/(mode+'-image')
-        run('llvm-objcopy-18','--add-section=.BTF='+str(completed),stripped,image)
-        assert 'split_state.0'not in {r['symbol']for r in json.loads(run(reader,'read',image))}
+        run(['llvm-objcopy-18', '--add-section=.BTF=' + str(completed), stripped, image]).stdout
+        assert 'split_state.0'not in {r['symbol']for r in json.loads(run([reader, 'read', image]).stdout)}
     for label,replacement in [('offset','DW_OP_LLVM_fragment, 65, 64'),('width','DW_OP_LLVM_fragment, 64, 32')]:
         changed=tmp_path/('definition-fragment-'+label+'.ll');changed.write_text(text.replace('DW_OP_LLVM_fragment, 64, 64',replacement))
         completed=changed.with_suffix('.btf');image=changed.with_suffix('.image')
-        run(encoder,stripped,raw_def,completed,'--retained-storage','--source-storage='+str(changed))
-        run('llvm-objcopy-18','--add-section=.BTF='+str(completed),stripped,image)
-        assert 'split_state.0'not in {r['symbol']for r in json.loads(run(reader,'read',image))}
+        run([encoder, stripped, raw_def, completed, '--retained-storage', '--source-storage=' + str(changed)]).stdout
+        run(['llvm-objcopy-18', '--add-section=.BTF=' + str(completed), stripped, image]).stdout
+        assert 'split_state.0'not in {r['symbol']for r in json.loads(run([reader, 'read', image]).stdout)}
     # A one-bit physical cell is not a C Boolean without its Boolean witness.
     count_variable=re.search(r'!DIGlobalVariable\(name: "count",[^\n]*type: !(\d+)',text);assert count_variable
     fake=re.sub(r'(!DIGlobalVariable\(name: "ready",[^\n]*type: !)\d+',
                 lambda m:m[1]+count_variable[1],text)
     logical=tmp_path/'definition-logical.ll';logical.write_text(fake)
-    run(encoder,stripped,raw_def,tmp_path/'definition-logical.btf','--retained-storage','--source-storage='+str(logical))
-    run('llvm-objcopy-18','--add-section=.BTF='+str(tmp_path/'definition-logical.btf'),stripped,tmp_path/'definition-logical-image')
-    assert 'ready'not in {r['symbol']for r in json.loads(run(reader,'read',tmp_path/'definition-logical-image'))}
+    run([encoder, stripped, raw_def, tmp_path / 'definition-logical.btf', '--retained-storage', '--source-storage=' + str(logical)]).stdout
+    run(['llvm-objcopy-18', '--add-section=.BTF=' + str(tmp_path / 'definition-logical.btf'), stripped, tmp_path / 'definition-logical-image']).stdout
+    assert 'ready'not in {r['symbol']for r in json.loads(run([reader, 'read', tmp_path / 'definition-logical-image']).stdout)}
     # A non-identity decoder cannot assert the native scalar value contract.
     match=re.search(r'@ready = [^\n]*!dbg !(\d+)',text);assert match
     expression='!'+match[1]+' = !DIGlobalVariableExpression'
@@ -321,30 +324,30 @@ int main(void){return 0;}
             lines[i]=re.sub(r'expr: !DIExpression\([^)]*\)',
                 'expr: !DIExpression(DW_OP_deref_size, 1, DW_OP_constu, 2, DW_OP_mul, DW_OP_stack_value)',line)
     wrong=tmp_path/'definition-wrong.ll';wrong.write_text('\n'.join(lines)+'\n')
-    run(encoder,stripped,raw_def,tmp_path/'definition-wrong.btf','--retained-storage','--source-storage='+str(wrong))
-    run('llvm-objcopy-18','--add-section=.BTF='+str(tmp_path/'definition-wrong.btf'),stripped,tmp_path/'definition-wrong-image')
-    assert 'ready'not in {r['symbol']for r in json.loads(run(reader,'read',tmp_path/'definition-wrong-image'))}
+    run([encoder, stripped, raw_def, tmp_path / 'definition-wrong.btf', '--retained-storage', '--source-storage=' + str(wrong)]).stdout
+    run(['llvm-objcopy-18', '--add-section=.BTF=' + str(tmp_path / 'definition-wrong.btf'), stripped, tmp_path / 'definition-wrong-image']).stdout
+    assert 'ready'not in {r['symbol']for r in json.loads(run([reader, 'read', tmp_path / 'definition-wrong-image']).stdout)}
 
     # Missing native DWARF locations retain exact Native-IR encoding evidence.
     encoded_source=Path(__file__).with_name('encoded_value_fixture.c')
     encoded_native=tmp_path/'encoded-native';encoded_plain=tmp_path/'encoded-plain'
     encoded_ir=tmp_path/'encoded.ll';encoded_vocab=tmp_path/'encoded-vocabulary.btf'
-    run('clang-18','-O2','-g','-DENCODED_EXECUTABLE','-no-pie',encoded_source,'-o',encoded_native)
-    run('llvm-objcopy-18','--strip-debug',encoded_native,encoded_plain)
-    run('clang-18','-O2','-g','-S','-emit-llvm',encoded_source,'-o',encoded_ir)
+    run(['clang-18', '-O2', '-g', '-DENCODED_EXECUTABLE', '-no-pie', encoded_source, '-o', encoded_native]).stdout
+    run(['llvm-objcopy-18', '--strip-debug', encoded_native, encoded_plain]).stdout
+    run(['clang-18', '-O2', '-g', '-S', '-emit-llvm', encoded_source, '-o', encoded_ir]).stdout
     encoded_text=encoded_ir.read_text()
     for name in ['ordinary','inverse','offset','negative','wide']:
         encoded_text=re.sub(r'(!DIGlobalVariable\(name: "'+name+r'",)(?! linkageName:)',
                             r'\1 linkageName: "'+name+'",',encoded_text)
     encoded_ir.write_text(encoded_text)
-    run(reader,'vocabulary',encoded_plain,'source-definitions',encoded_vocab)
+    run([reader, 'vocabulary', encoded_plain, 'source-definitions', encoded_vocab]).stdout
     encoded_btf=tmp_path/'encoded.btf';encoded_image=tmp_path/'encoded-image'
-    run(encoder,encoded_plain,encoded_vocab,encoded_btf,'--retained-storage','--source-storage='+str(encoded_ir))
-    run('llvm-objcopy-18','--add-section=.BTF='+str(encoded_btf),encoded_plain,encoded_image)
-    described=json.loads(run(reader,'read',encoded_image))
+    run([encoder, encoded_plain, encoded_vocab, encoded_btf, '--retained-storage', '--source-storage=' + str(encoded_ir)]).stdout
+    run(['llvm-objcopy-18', '--add-section=.BTF=' + str(encoded_btf), encoded_plain, encoded_image]).stdout
+    described=json.loads(run([reader, 'read', encoded_image]).stdout)
     assert len(described)==5 and all(r['encoded_contracts']==1 and r['bytes']==1 for r in described)
     encoded_bound=tmp_path/'encoded-bound.bc'
-    bindings=json.loads(run(binder,encoded_ir,encoded_image,encoded_bound,'--require-bound'))
+    bindings=json.loads(run([binder, encoded_ir, encoded_image, encoded_bound, '--require-bound']).stdout)
     assert sum(bool(r.get('encoded_value')) for r in bindings)==5,bindings
     wider=tmp_path/'encoded-uncomposed.ll'
     wide_text=re.sub(r'(@ordinary = [^\n]*global )i1 false',r'\1i8 0',encoded_text)
@@ -354,7 +357,7 @@ int main(void){return 0;}
     wide_text=wide_text.replace('store i1 false, ptr @ordinary','store i8 0, ptr @ordinary')
     wide_text=wide_text.replace('store i1 true, ptr @ordinary','store i8 1, ptr @ordinary')
     wider.write_text(wide_text)
-    rows=json.loads(run(binder,wider,encoded_image,tmp_path/'encoded-uncomposed-bound.bc'))
+    rows=json.loads(run([binder, wider, encoded_image, tmp_path / 'encoded-uncomposed-bound.bc']).stdout)
     assert not any(r.get('symbol')=='ordinary'and r.get('encoded_value')for r in rows),rows
     # Every part of the native value/declaration witness must match. Extra
     # contracts, wider physical source users and escaped cells still refuse.
@@ -368,26 +371,26 @@ int main(void){return 0;}
     for label,value in variants.items():
         assert value!=encoded_text,label
         changed=tmp_path/('encoded-'+label+'.ll');changed.write_text(value)
-        rows=json.loads(run(binder,changed,encoded_image,tmp_path/('encoded-'+label+'.bc')))
+        rows=json.loads(run([binder, changed, encoded_image, tmp_path / ('encoded-' + label + '.bc')]).stdout)
         refused={r.get('symbol')for r in rows if r.get('status')!='typed kernel symbol'}
         assert {'value':'offset','identity':'ordinary','escape':'ordinary'}[label] in refused,rows
     for where in ['var','wrapper','physical']:
         tagged=tmp_path/('encoded-tag-'+where+'.btf');image=tagged.with_suffix('.image')
-        run(reader,'contract',encoded_image,tagged,where)
-        run('llvm-objcopy-18','--update-section=.BTF='+str(tagged),encoded_image,image)
-        rows=json.loads(run(binder,encoded_ir,image,tmp_path/('encoded-tag-'+where+'.bc')))
+        run([reader, 'contract', encoded_image, tagged, where]).stdout
+        run(['llvm-objcopy-18', '--update-section=.BTF=' + str(tagged), encoded_image, image]).stdout
+        rows=json.loads(run([binder, encoded_ir, image, tmp_path / ('encoded-tag-' + where + '.bc')]).stdout)
         assert not any(r.get('symbol')=='ordinary'and r.get('status')=='typed kernel symbol'for r in rows),rows
 
     # Missing caller debug information can still read an exact native integer.
     named_c=tmp_path/'named-read.c'
     named_c.write_text('extern int public_count; int named_read(void){return public_count;}\n')
     named_ir=tmp_path/'named-read.ll'
-    run('clang-18','-target','bpf','-O2','-S','-emit-llvm',named_c,'-o',named_ir)
+    run(['clang-18', '-target', 'bpf', '-O2', '-S', '-emit-llvm', named_c, '-o', named_ir]).stdout
     named_bound=tmp_path/'named-read.bc'
-    rows=json.loads(run(binder,named_ir,tmp_path/'definition-image',named_bound))
+    rows=json.loads(run([binder, named_ir, tmp_path / 'definition-image', named_bound]).stdout)
     assert any(r.get('symbol')=='public_count' and r['status']=='typed kernel symbol' and
                r.get('linker_alias') is False for r in rows),rows
-    run('llvm-diff-18',named_ir,named_bound,'named_read')
+    run(['llvm-diff-18', named_ir, named_bound, 'named_read']).stdout
     for label,body in {
         'write':'extern int public_count; void named_read(void){public_count=1;}',
         'escape':'extern int public_count; int *named_read(void){return &public_count;}',
@@ -396,27 +399,27 @@ int main(void){return 0;}
         'pointer':'extern int *public_count; int *named_read(void){return public_count;}',
     }.items():
         path=tmp_path/('named-'+label+'.c');path.write_text(body)
-        ir=path.with_suffix('.ll');run('clang-18','-target','bpf','-O2','-S','-emit-llvm',path,'-o',ir)
-        rows=json.loads(run(binder,ir,tmp_path/'definition-image',path.with_suffix('.bc')))
+        ir=path.with_suffix('.ll');run(['clang-18', '-target', 'bpf', '-O2', '-S', '-emit-llvm', path, '-o', ir]).stdout
+        rows=json.loads(run([binder, ir, tmp_path / 'definition-image', path.with_suffix('.bc')]).stdout)
         assert not any(r.get('symbol')=='public_count' and r['status']=='typed kernel symbol' for r in rows),(label,rows)
     for mode in ['coordinate','variable-contract']:
         btf=tmp_path/('named-'+mode+'.btf');image=btf.with_suffix('.image')
-        run(reader,mode,tmp_path/'definition-image','public_count',btf)
-        run('llvm-objcopy-18','--update-section=.BTF='+str(btf),tmp_path/'definition-image',image)
-        rows=json.loads(run(binder,named_ir,image,tmp_path/('named-'+mode+'.bc')))
+        run([reader, mode, tmp_path / 'definition-image', 'public_count', btf]).stdout
+        run(['llvm-objcopy-18', '--update-section=.BTF=' + str(btf), tmp_path / 'definition-image', image]).stdout
+        rows=json.loads(run([binder, named_ir, image, tmp_path / ('named-' + mode + '.bc')]).stdout)
         assert not any(r.get('symbol')=='public_count' and r['status']=='typed kernel symbol' for r in rows),(mode,rows)
     weak_image=tmp_path/'named-weak-native'
-    run('llvm-objcopy-18','--weaken-symbol=public_count',tmp_path/'definition-image',weak_image)
-    rows=json.loads(run(binder,named_ir,weak_image,tmp_path/'named-weak-native.bc'))
+    run(['llvm-objcopy-18', '--weaken-symbol=public_count', tmp_path / 'definition-image', weak_image]).stdout
+    rows=json.loads(run([binder, named_ir, weak_image, tmp_path / 'named-weak-native.bc']).stdout)
     assert not any(r.get('symbol')=='public_count' and r['status']=='typed kernel symbol' for r in rows),rows
     # Changing ELF identity/coordinates or overstating caller alignment refuses.
     changed_image=tmp_path/'named-init-native'
-    run('llvm-objcopy-18','--rename-section=.bss=.init.data',tmp_path/'definition-image',changed_image)
-    rows=json.loads(run(binder,named_ir,changed_image,tmp_path/'named-init-native.bc'))
+    run(['llvm-objcopy-18', '--rename-section=.bss=.init.data', tmp_path / 'definition-image', changed_image]).stdout
+    rows=json.loads(run([binder, named_ir, changed_image, tmp_path / 'named-init-native.bc']).stdout)
     assert not any(r.get('symbol')=='public_count' and r['status']=='typed kernel symbol' for r in rows),rows
     aligned=tmp_path/'named-alignment.ll'
     aligned.write_text(named_ir.read_text().replace('global i32, align 4','global i32, align 1073741824'))
-    rows=json.loads(run(binder,aligned,tmp_path/'definition-image',tmp_path/'named-alignment.bc'))
+    rows=json.loads(run([binder, aligned, tmp_path / 'definition-image', tmp_path / 'named-alignment.bc']).stdout)
     assert not any(r.get('symbol')=='public_count' and r['status']=='typed kernel symbol' for r in rows),rows
 
     # Enclosing-object layout retains known ABI alignment and exact offsets.
@@ -427,16 +430,16 @@ struct __attribute__((btf_decl_tag("bpf:abi-align:8"))) source_container { unsig
 unsigned long enclosing_read(struct source_split *p) { struct source_container *whole=(void *)((char *)p-8);return whole->tail; }
 ''')
     container_ir=tmp_path/'containers.ll'
-    run('clang-18','-O2','-g','-S','-emit-llvm',container_c,'-o',container_ir)
+    run(['clang-18', '-O2', '-g', '-S', '-emit-llvm', container_c, '-o', container_ir]).stdout
     output=tmp_path/'containers.bc'
-    assert run(containers,tmp_path/'definition-image',container_ir,output).strip()=='1 1'
-    run('llvm-diff-18',container_ir,output,'enclosing_read')
-    decoded=run('llvm-dis-18',output,'-o','-')
+    assert run([containers, tmp_path / 'definition-image', container_ir, output]).stdout.strip()=='1 1'
+    run(['llvm-diff-18', container_ir, output, 'enclosing_read']).stdout
+    decoded=run(['llvm-dis-18', output, '-o', '-']).stdout
     assert 'arg:offset:8'in decoded and 'arg:trusted'in decoded
     for mode in ['source-definitions-offset','source-definitions-container-align','source-definitions-container-contract']:
         vocabulary=tmp_path/(mode+'-container.btf')
-        run(reader,'vocabulary',stripped,mode,vocabulary)
-        assert run(containers,vocabulary,container_ir,tmp_path/(mode+'-container.bc')).strip()=='1 0'
+        run([reader, 'vocabulary', stripped, mode, vocabulary]).stdout
+        assert run([containers, vocabulary, container_ir, tmp_path / (mode + '-container.bc')]).stdout.strip()=='1 0'
     # A fully inlined helper retains its parent view on a formal debug value.
     # The actual pointer must still be this member at its exact displacement.
     inline_c=tmp_path/'containers-inline.c'
@@ -446,9 +449,9 @@ static __attribute__((always_inline)) inline unsigned long parent_reader(struct 
 unsigned long inline_enclosing(struct source_split *p) {return parent_reader((void *)((char *)p-8));}
 ''')
     inline_ir=inline_c.with_suffix('.ll')
-    run('clang-18','-O2','-g','-S','-emit-llvm',inline_c,'-o',inline_ir)
-    assert run(containers,tmp_path/'definition-image',inline_ir,tmp_path/'containers-inline.bc').strip()=='1 1'
-    run('llvm-diff-18',inline_ir,tmp_path/'containers-inline.bc','inline_enclosing')
+    run(['clang-18', '-O2', '-g', '-S', '-emit-llvm', inline_c, '-o', inline_ir]).stdout
+    assert run([containers, tmp_path / 'definition-image', inline_ir, tmp_path / 'containers-inline.bc']).stdout.strip()=='1 1'
+    run(['llvm-diff-18', inline_ir, tmp_path / 'containers-inline.bc', 'inline_enclosing']).stdout
     for label,body in {
         'offset':'unsigned long inline_enclosing(struct source_split *p) {return parent_reader((void *)((char *)p-16));}',
         'dynamic':'unsigned long inline_enclosing(struct source_split *p, unsigned long n) {return parent_reader((void *)((char *)p-n));}',
@@ -456,21 +459,21 @@ unsigned long inline_enclosing(struct source_split *p) {return parent_reader((vo
         changed=tmp_path/('containers-inline-'+label+'.c')
         changed.write_text(inline_c.read_text().split('unsigned long inline_enclosing')[0]+body+'\n')
         ir=changed.with_suffix('.ll')
-        run('clang-18','-O2','-g','-S','-emit-llvm',changed,'-o',ir)
-        assert run(containers,tmp_path/'definition-image',ir,changed.with_suffix('.bc')).strip()=='1 0'
+        run(['clang-18', '-O2', '-g', '-S', '-emit-llvm', changed, '-o', ir]).stdout
+        assert run([containers, tmp_path / 'definition-image', ir, changed.with_suffix('.bc')]).stdout.strip()=='1 0'
     unknown=tmp_path/'containers-unknown.c'
     unknown.write_text(container_c.read_text().replace('btf_decl_tag("bpf:abi-align:8"))) source_container',
         'btf_decl_tag("bpf:abi-align:8"), btf_decl_tag("unknown-view"))) source_container'))
     unknown_ir=unknown.with_suffix('.ll')
-    run('clang-18','-O2','-g','-S','-emit-llvm',unknown,'-o',unknown_ir)
-    assert run(containers,tmp_path/'definition-image',unknown_ir,tmp_path/'containers-unknown.bc').strip()=='1 0'
+    run(['clang-18', '-O2', '-g', '-S', '-emit-llvm', unknown, '-o', unknown_ir]).stdout
+    assert run([containers, tmp_path / 'definition-image', unknown_ir, tmp_path / 'containers-unknown.bc']).stdout.strip()=='1 0'
     # An explicit source protocol cannot be replaced by an enclosing contract.
     tagged=tmp_path/'containers-protocol.c'
     tagged.write_text(container_c.read_text().replace('source_split *p)',
         'source_split *p __attribute__((btf_decl_tag("arg:untrusted"))))'))
     tagged_ir=tagged.with_suffix('.ll')
-    run('clang-18','-O2','-g','-S','-emit-llvm',tagged,'-o',tagged_ir)
-    assert run(containers,tmp_path/'definition-image',tagged_ir,tmp_path/'containers-protocol.bc').strip()=='1 0'
+    run(['clang-18', '-O2', '-g', '-S', '-emit-llvm', tagged, '-o', tagged_ir]).stdout
+    assert run([containers, tmp_path / 'definition-image', tagged_ir, tmp_path / 'containers-protocol.bc']).stdout.strip()=='1 0'
     # A compiler-inferred role can hide the retained original signature.
     text=tagged_ir.read_text()
     metadata=dict(re.findall(r'^!(\d+) = (.+)$',text,re.M))
@@ -483,5 +486,5 @@ unsigned long inline_enclosing(struct source_split *p) {return parent_reader((vo
         lambda m:m[1]+' !ebpfos.source.value-abi !'+str(saved)+m[2],text,count=1,flags=re.M)
     text+='!'+str(saved)+' = !{!'+signature+'}\n'
     inferred=tmp_path/'containers-inferred.ll';inferred.write_text(text)
-    assert run(containers,tmp_path/'definition-image',inferred,tmp_path/'containers-inferred.bc').strip()=='1 1'
-    run('llvm-diff-18',inferred,tmp_path/'containers-inferred.bc','enclosing_read')
+    assert run([containers, tmp_path / 'definition-image', inferred, tmp_path / 'containers-inferred.bc']).stdout.strip()=='1 1'
+    run(['llvm-diff-18', inferred, tmp_path / 'containers-inferred.bc', 'enclosing_read']).stdout

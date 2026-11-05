@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 """Original finite index ranges describe checked read-only argument regions."""
+from functools import partial
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from tools.common import run_logged
 import argparse
 import os
 from pathlib import Path
@@ -48,23 +53,22 @@ def main():
         result=subprocess.run(list(map(str,argv)),env=env,capture_output=True,text=True)
         (out/(name+'.log')).write_text(result.stdout+result.stderr)
         result.check_returncode();return result.stdout
+    run = partial(run_logged, text=True, compress=False)
     text=SOURCE
     if args.readonly:
         for name in ('masked','joined','loop','unknown','negative','foreign'):
             text=text.replace('word '+name+'(const void *p',
                 'word '+name+'(const void *p __attribute__((btf_decl_tag("arg:readonly")))')
     source=out/'source.c';source.write_text(text)
-    run('source',['clang-18','-target','bpf','-O2','-g','-fno-unroll-loops',
-        '-fno-delete-null-pointer-checks','-emit-llvm','-c',source,'-o',out/'source.bc'])
-    run('plain',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',out/'source.bc','-o',out/'plain.o'])
+    run(['clang-18', '-target', 'bpf', '-O2', '-g', '-fno-unroll-loops', '-fno-delete-null-pointer-checks', '-emit-llvm', '-c', source, '-o', out / 'source.bc'], out / ('source' + '.log'), label='source', env=None).stdout
+    run(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', out / 'source.bc', '-o', out / 'plain.o'], out / ('plain' + '.log'), label='plain', env=None).stdout
     env=dict(os.environ,EBPFOS_TYPE_BTF=str((out/'plain.o').resolve()))
     previous=out/'source.bc';contracts=[]
     for label in ('once','twice'):
         revised=out/(label+'.bc');obj=out/(label+'.o')
-        run(label,['opt-18','-load-pass-plugin='+str(args.plugin.resolve()),
-            '-passes=ebpfos-btf-call-types,verify',previous,'-o',revised],env)
-        run(label+'-body',['llvm-diff-18',out/'source.bc',revised])
-        run(label+'-object',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',revised,'-o',obj])
+        run(['opt-18', '-load-pass-plugin=' + str(args.plugin.resolve()), '-passes=ebpfos-btf-call-types,verify', previous, '-o', revised], out / (label + '.log'), label=label, env=env).stdout
+        run(['llvm-diff-18', out / 'source.bc', revised], out / (label + '-body' + '.log'), label=label + '-body', env=None).stdout
+        run(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', revised, '-o', obj], out / (label + '-object' + '.log'), label=label + '-object', env=None).stdout
         types=btf_types(obj);found={}
         for name in ('forward_masked','forward_joined','masked','joined','guarded','nullable','loop','unknown','negative','foreign'):
             identity=next(i for i,t in types.items() if t['kind']==12 and t['name']==name)

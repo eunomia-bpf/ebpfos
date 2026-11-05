@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 """Check named enum width/sign preservation through real BTF header emission."""
+from functools import partial
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from tools.common import run_logged
 import argparse,json,subprocess,tempfile
 from pathlib import Path
 
@@ -9,6 +14,7 @@ def main():
   r=subprocess.run([str(x) for x in argv],capture_output=True)
   if ok and r.returncode:raise RuntimeError(r.stderr.decode())
   return r
+ run = partial(run_logged, failure=lambda result, label, expected: RuntimeError(result.stderr.decode()))
  with tempfile.TemporaryDirectory(prefix='btf-c-enums-') as temporary:
   w=Path(temporary)
   source='''
@@ -25,24 +31,24 @@ unsigned evaluate(struct envelope *p){return p->u8;}
 '''
   (w/'source.c').write_text(source)
   common=['clang-18','-target','bpf','-O2','-g','-fno-eliminate-unused-debug-types']
-  run([*common,'-c',w/'source.c','-o',w/'source.o']);run([*common,'-emit-llvm','-c',w/'source.c','-o',w/'source.bc'])
-  run([a.write_contract,'--audit-only','--input',w/'source.bc','--out',w/'audited.bc','--report',w/'writes.tsv','--btf',w/'source.o','--header',w/'fixture.h','--type','envelope'])
+  run([*common, '-c', w / 'source.c', '-o', w / 'source.o'], check=True);run([*common, '-emit-llvm', '-c', w / 'source.c', '-o', w / 'source.bc'], check=True)
+  run([a.write_contract, '--audit-only', '--input', w / 'source.bc', '--out', w / 'audited.bc', '--report', w / 'writes.tsv', '--btf', w / 'source.o', '--header', w / 'fixture.h', '--type', 'envelope'], check=True)
   text=(w/'fixture.h').read_text()
   for name,base in [('u8','unsigned char'),('s8','signed char'),('u16','unsigned short'),('s16','short'),('u32','unsigned int'),('s32','int'),('u64','unsigned long long'),('s64','long long')]:assert f'enum {name}_kind : {base} {{' in text,(name,text)
   tail='\nextern unsigned evaluate(struct envelope *);unsigned use(struct envelope *p){return evaluate(p);}\n'
-  (w/'caller.c').write_text(text+tail);run([*common,'-emit-llvm','-c',w/'caller.c','-o',w/'caller.bc']);run([a.imports,w/'caller.bc',w/'bound.bc',w/'source.bc'])
+  (w/'caller.c').write_text(text+tail);run([*common, '-emit-llvm', '-c', w / 'caller.c', '-o', w / 'caller.bc'], check=True);run([a.imports, w / 'caller.bc', w / 'bound.bc', w / 'source.bc'], check=True)
   failures=[]
   for name,before,after in [('u8_sign','enum u8_kind : unsigned char','enum u8_kind : signed char'),('u16_sign','enum u16_kind : unsigned short','enum u16_kind : short'),('u64_sign','enum u64_kind : unsigned long long','enum u64_kind : long long'),('enum_value','U8_LAST = 6','U8_LAST = 5')]:
-   assert before in text;(w/'bad.c').write_text(text.replace(before,after,1)+tail);run([*common,'-emit-llvm','-c',w/'bad.c','-o',w/'bad.bc']);output=w/(name+'.bc');r=run([a.imports,w/'bad.bc',output,w/'source.bc'],False)
+   assert before in text;(w/'bad.c').write_text(text.replace(before,after,1)+tail);run([*common, '-emit-llvm', '-c', w / 'bad.c', '-o', w / 'bad.bc'], check=True);output=w/(name+'.bc');r=run([a.imports, w / 'bad.bc', output, w / 'source.bc'], check=False)
    assert r.returncode and b'incompatible logical source prototype' in r.stderr and not output.exists(),(name,r.stdout,r.stderr)
    failures.append(name)
   # A constant's metadata sign is distinct from the enum storage sign.
   # Positive spelling differences roundtrip above; -1 must not equal UINT64_MAX.
-  original=run(['llvm-dis-18',w/'caller.bc','-o','-']).stdout.decode()
+  original=run(['llvm-dis-18', w / 'caller.bc', '-o', '-'], check=True).stdout.decode()
   before='!DIEnumerator(name: "S32_MIN", value: -1)'
   assert before in original
   (w/'bad.ll').write_text(original.replace(before,'!DIEnumerator(name: "S32_MIN", value: 18446744073709551615, isUnsigned: true)',1))
-  run(['llvm-as-18',w/'bad.ll','-o',w/'bad-math.bc']);output=w/'bad-math-bound.bc';r=run([a.imports,w/'bad-math.bc',output,w/'source.bc'],False)
+  run(['llvm-as-18', w / 'bad.ll', '-o', w / 'bad-math.bc'], check=True);output=w/'bad-math-bound.bc';r=run([a.imports, w / 'bad-math.bc', output, w / 'source.bc'], check=False)
   assert r.returncode and b'incompatible logical source prototype' in r.stderr and not output.exists()
   failures.append('negative_vs_unsigned_all_ones')
   print(json.dumps(dict(named_enum_width_sign_cases=8,complete_source_prototype_roundtrips=1,incompatible_prototypes_refused=failures,scope='host Clang/BTF/declaration checks; no KVM execution claim')))

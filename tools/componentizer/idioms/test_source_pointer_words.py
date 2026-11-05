@@ -1,4 +1,9 @@
 """Paired writer evidence for exact pointer words; no execution/read claim."""
+from functools import partial
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from tools.common import run_logged
 
 import argparse
 
@@ -18,6 +23,7 @@ def run(label,argv):
     (out/(label+'.log')).write_bytes(q.stdout+q.stderr)
     (out/'commands.json').write_text(json.dumps(commands))
     q.check_returncode()
+run = partial(run_logged, commands=commands, compress=False, indent=None, log_first=True)
 
 source='''struct node { struct node *next; unsigned count; };
 void word_store(struct node *n,struct node *v,struct node *w,unsigned c){n->next=v;}
@@ -81,17 +87,17 @@ def main():
     out=a.out.resolve()
     out.mkdir(parents=True,exist_ok=True)
     (out/'reference.c').write_text(source)
-    run('btf',['clang-18','-target','bpf','-O1','-g','-c',out/'reference.c','-o',out/'reference.o'])
+    run(['clang-18', '-target', 'bpf', '-O1', '-g', '-c', out / 'reference.c', '-o', out / 'reference.o'], out / ('btf' + '.log'), record=out / 'commands.json', label='btf')
     for name,operation,check,origin,nonnull in cases:
         text='target datalayout="e-m:e-p:64:64-p1:64:64-i64:64-n8:16:32:64-S128"\n'
         text+='define void @word_store(ptr %n,ptr %v,ptr %w,i32 %c) {\nentry:\n'+check+operation+store+'\n}\n'
         ir=out/(name+'.ll');ir.write_text(text)
-        run(name+'-verify',['opt-18','-passes=verify','-disable-output',ir])
+        run(['opt-18', '-passes=verify', '-disable-output', ir], out / (name + '-verify' + '.log'), record=out / 'commands.json', label=name + '-verify')
         before=ir.read_bytes()
         args=[a.tool.resolve(),'--input',ir,'--btf',out/'reference.o','--table',out/(name+'.scalar'),
               '--report',out/(name+'.sites'),'--load-table',out/(name+'.load'),
               '--pointer-table',out/(name+'.pointers'),'--nullability',out/(name+'.nulls')]
-        run(name,args)
+        run(args, out / (name + '.log'), record=out / 'commands.json', label=name)
         facts=list(csv.DictReader((out/(name+'.nulls')).open(),delimiter='\t'))
         assert len(facts)==1,(name,facts)
         f=facts[0];expected=nonnull
@@ -102,7 +108,7 @@ def main():
         assert f['effective_nullable']=='1',f
         pointer=list(csv.DictReader((out/(name+'.pointers')).open(),delimiter='\t'))
         assert len(pointer)==1 and pointer[0]['function']=='word_store',pointer
-        old=(out/(name+'.nulls')).read_bytes();run(name+'-repeat',args)
+        old=(out/(name+'.nulls')).read_bytes();run(args, out / (name + '-repeat' + '.log'), record=out / 'commands.json', label=name + '-repeat')
         assert (out/(name+'.nulls')).read_bytes()==old
         assert ir.read_bytes()==before
         rows.append(dict(case=name,exact_source_word=int(origin),nonnull_candidates=f['nonnull_candidates'],

@@ -60,7 +60,7 @@ def run_logged(argv, log=None, *, commands=None, record=None, label=None,
     if announce:
         print(label, result.returncode, flush=True)
     if check and result.returncode != expected:
-        raise failure(result) if failure is not None else subprocess.CalledProcessError(
+        raise failure(result, label, expected) if failure is not None else subprocess.CalledProcessError(
             result.returncode, result.args, result.stdout, result.stderr)
     return result
 

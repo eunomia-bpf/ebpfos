@@ -1,4 +1,9 @@
 """Exact linker aliases keep one mutable object across extraction and O2."""
+from functools import partial
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from tools.common import run_logged
 
 import re
 import argparse
@@ -21,6 +26,7 @@ def run(label, argv):
     (a.out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
     result.check_returncode()
     return result.stdout
+run = partial(run_logged, commands=commands, text=True, compress=False, newline='\n', log_first=True)
 
 assignments = [
     ('visible', 'backing'), ('chain', 'visible'), ('wrong_width', 'different'),
@@ -93,22 +99,19 @@ define void @publish(i64 %v) {
         '0 0 8 1 nonzero_size = backing\n' +
         'unknown 0 0 1 bad_columns = backing\n' +
         '0 0 0 1 unknown_expression = backing+8\n')
-    run('prepare', [a.units.resolve(), '--input', source, '--out', a.out / 'prepared',
-                    '--prepare', '--linker-map', mapfile])
+    run([a.units.resolve(), '--input', source, '--out', a.out / 'prepared', '--prepare', '--linker-map', mapfile], a.out / ('prepare' + '.log'), record=a.out / 'commands.json', label='prepare').stdout
     fixed = a.out / 'prepared/linked.bc'
-    text = run('prepared-ir', ['llvm-dis-18', fixed, '-o', '-'])
+    text = run(['llvm-dis-18', fixed, '-o', '-'], a.out / ('prepared-ir' + '.log'), record=a.out / 'commands.json', label='prepared-ir').stdout
     assert '@visible =' not in text and '@chain =' not in text
     assert text.count('load volatile i64, ptr @backing') == 2
     assert '@backing = global i64 17' in text
     for name in exclusions:
         assert '@' + name + ' =' in text, name
-    run('repeat', [a.units.resolve(), '--input', fixed, '--out', a.out / 'repeat',
-                   '--prepare', '--linker-map', mapfile])
+    run([a.units.resolve(), '--input', fixed, '--out', a.out / 'repeat', '--prepare', '--linker-map', mapfile], a.out / ('repeat' + '.log'), record=a.out / 'commands.json', label='repeat').stdout
     assert 'linker_data_alias' not in (a.out / 'repeat.log').read_text()
     for name, bitcode, aliases in [('native', source, ['-Wl,--defsym,visible=backing', '-Wl,--defsym,chain=visible']),
                                  ('fixed', fixed, [])]:
-        run(name + '-library', ['clang-18', '-O2', '-shared', '-fPIC', bitcode,
-                               *aliases, '-o', a.out / (name + '.so')])
+        run(['clang-18', '-O2', '-shared', '-fPIC', bitcode, *aliases, '-o', a.out / (name + '.so')], a.out / (name + '-library' + '.log'), record=a.out / 'commands.json', label=name + '-library').stdout
         lib = ctypes.CDLL(str((a.out / (name + '.so')).resolve()))
         lib.publish.argtypes = [ctypes.c_uint64]
         lib.publish.restype = None
@@ -120,11 +123,10 @@ define void @publish(i64 %v) {
             lib.publish(value)
             assert lib.observe() == (2 * value) % (1 << 64)
         pairs += 1
-    run('extract', [a.units.resolve(), '--input', fixed, '--out', a.out / 'units', '--select', '0'])
-    unit = run('unit-ir', ['llvm-dis-18', a.out / 'units/0.bc', '-o', '-'])
+    run([a.units.resolve(), '--input', fixed, '--out', a.out / 'units', '--select', '0'], a.out / ('extract' + '.log'), record=a.out / 'commands.json', label='extract').stdout
+    unit = run(['llvm-dis-18', a.out / 'units/0.bc', '-o', '-'], a.out / ('unit-ir' + '.log'), record=a.out / 'commands.json', label='unit-ir').stdout
     assert re.search(r'@backing = (?:weak_odr )?global i64 17',unit) and '@visible =' not in unit
-    run('unit-codegen', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
-                         a.out / 'units/0.bc', '-o', a.out / 'unit.o'])
+    run(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', a.out / 'units/0.bc', '-o', a.out / 'unit.o'], a.out / ('unit-codegen' + '.log'), record=a.out / 'commands.json', label='unit-codegen').stdout
     (a.out / 'summary.json').write_text(json.dumps(dict(
         aliases=2, exclusions=exclusions, host_pairs=pairs, differences=0,
         repeat_stable=True, shared_mutable_storage=True), indent=2) + '\n')

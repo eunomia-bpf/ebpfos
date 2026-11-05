@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 """Host controls: source poison must be refused before LLVM can erase it."""
+from functools import partial
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from tools.common import run_logged
 import argparse
 import csv
 import gzip
@@ -30,18 +35,19 @@ def main():
             argv=list(map(str, command)), rc=result.returncode,
             stdout=result.stdout, stderr=result.stderr)).encode()))
         return result
+    run = partial(run_logged, json_log=True, text=True, check=False)
     for name, (ir, reason) in cases.items():
         source = args.out / (name + '.ll')
         source.write_text(ir + '\n')
-        result = run(name, ['opt-18', '-load-pass-plugin='+str(args.plugin), '-passes=ebpfos-source-control,verify', source, '-disable-output'])
+        result = run(['opt-18', '-load-pass-plugin=' + str(args.plugin), '-passes=ebpfos-source-control,verify', source, '-disable-output'], args.out / (name + '.json.gz'), label=name)
         assert result.returncode == int(bool(reason)), (name, result.stderr)
         if reason:
             assert 'source-control: root: ' + reason in result.stderr
         receipts.append(dict(case=name, expected=reason or 'accepted', rc=result.returncode))
     optimized = args.out / 'optimized.bc'
-    result = run('erase-poison', ['opt-18', '-passes=default<O2>', args.out / 'poison_branch.ll', '-o', optimized])
+    result = run(['opt-18', '-passes=default<O2>', args.out / 'poison_branch.ll', '-o', optimized], args.out / ('erase-poison' + '.json.gz'), label='erase-poison')
     assert result.returncode == 0, result.stderr
-    result = run('too-late', ['opt-18', '-load-pass-plugin='+str(args.plugin), '-passes=ebpfos-source-control,verify', optimized, '-disable-output'])
+    result = run(['opt-18', '-load-pass-plugin=' + str(args.plugin), '-passes=ebpfos-source-control,verify', optimized, '-disable-output'], args.out / ('too-late' + '.json.gz'), label='too-late')
     assert result.returncode == 0, result.stderr
     receipts.append(dict(case='optimized_poison_is_no_longer_control', expected='early check required', rc=0))
     with (args.out / 'controls.csv').open('w') as stream:

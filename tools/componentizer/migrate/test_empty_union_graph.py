@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 """Host checks for empty union values; execution evidence comes from RT KVM."""
+from functools import partial
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from tools.common import run_logged
 import argparse,json,subprocess,tempfile
 from pathlib import Path
 
@@ -7,6 +12,7 @@ def run(argv):
  r=subprocess.run(list(map(str,argv)),capture_output=True,text=True)
  assert not r.returncode,r.stdout+r.stderr
  return r.stdout
+run = partial(run_logged, text=True, check=__debug__, failure=lambda result, label, expected: AssertionError(result.stdout + result.stderr))
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--tool',type=Path,required=True);a=p.parse_args()
  with tempfile.TemporaryDirectory(prefix='rt-empty-union-') as directory:
@@ -22,9 +28,9 @@ struct old_record {struct state state;};
 struct new_record {u64 reserved;struct state state;};
 ''')
   (d/'schema.c').write_text('#include "types.h"\nstruct old_record a;struct new_record z;\n')
-  run(['clang-18','-target','bpf','-O2','-g','-c',d/'schema.c','-o',d/'schema.o'])
+  run(['clang-18', '-target', 'bpf', '-O2', '-g', '-c', d / 'schema.c', '-o', d / 'schema.o']).stdout
   argv=[a.tool.resolve(),d/'schema.o','old_record',d/'schema.o','new_record','types.h','reserved=0',d/'generated.c',d/'plan.json']
-  run([*argv,'--empty-unions']);plan=json.loads((d/'plan.json').read_text());assert plan['empty_union_views']==3 and plan['empty_flexible_tails']==1
+  run([*argv, '--empty-unions']).stdout;plan=json.loads((d/'plan.json').read_text());assert plan['empty_union_views']==3 and plan['empty_flexible_tails']==1
   (d/'test.c').write_text('''#include <assert.h>
 #include <string.h>
 #include <stdio.h>
@@ -39,5 +45,5 @@ a.state.tail.head=&outside;assert(rt_migrate_forward(&a,&z)==-34&&!memcmp(before
 a.state.write_address=(u64 *)&a.state.fixed;assert(rt_migrate_forward(&a,&z)==-34&&!memcmp(before,&z,sizeof(z)));++refusals;a.state.write_address=0;
 }printf("{\\"successful_copies\\":%u,\\"pre_store_refusals\\":%u}\\n",copies,refusals);}
 ''')
-  run(['clang-18','-O2','-Wall','-Wextra','-Werror',d/'test.c','-o',d/'test']);counts=json.loads(run([d/'test']));assert counts==dict(successful_copies=128,pre_store_refusals=128)
+  run(['clang-18', '-O2', '-Wall', '-Wextra', '-Werror', d / 'test.c', '-o', d / 'test']).stdout;counts=json.loads(run([d / 'test']).stdout);assert counts==dict(successful_copies=128,pre_store_refusals=128)
  print(json.dumps(dict(**counts,empty_union_views=3,empty_flexible_tails=1,scope='host diagnostics; no KVM claim')))

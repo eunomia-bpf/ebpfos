@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 """Paired KVM diagnostics for the proposed generic protocol-loop contract."""
+from functools import partial
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from tools.common import run_logged
 import argparse
 import csv
 import gzip
@@ -51,6 +56,7 @@ def test_guest(guest_arguments):
                              stderr=result.stderr.decode(errors='replace')))
         (out / 'commands.json').write_text(json.dumps(commands, indent=2))
         result.check_returncode()
+    run = partial(run_logged, commands=commands, record_output=True, rc_key='exit')
 
     includes = ['-I' + str(ROOT / 'kernel/tools/lib'),
                 '-I' + str(ROOT / 'kernel/tools/include/uapi'),
@@ -60,37 +66,28 @@ def test_guest(guest_arguments):
         target = work / (name + '.o')
         automatic = args.scope_tool and tag == 1 and kind != 4
         source = work / (name + '.source.bc') if args.scope_tool else target
-        run(['clang-18', '-target', 'bpf', '-O2', '-g', '-Wall', '-Wextra',
-             '-Werror', '-Wno-unused-parameter', *includes, '-DKIND=' + str(kind),
-             '-DTAG=' + str(0 if automatic else tag),
-             '-DPROGRAM_SECTION="' + args.section + '"',
-             *(['-emit-llvm'] if args.scope_tool else []),
-             '-c', here / 'program.c', '-o', source])
+        run(['clang-18', '-target', 'bpf', '-O2', '-g', '-Wall', '-Wextra', '-Werror', '-Wno-unused-parameter', *includes, '-DKIND=' + str(kind), '-DTAG=' + str(0 if automatic else tag), '-DPROGRAM_SECTION="' + args.section + '"', *(['-emit-llvm'] if args.scope_tool else []), '-c', here / 'program.c', '-o', source], record=out / 'commands.json')
         if args.scope_tool:
             if automatic:
                 before = work / (name + '.untagged.o')
-                run(['llc-18', '-mtriple=bpf', '-filetype=obj', source, '-o', before])
+                run(['llc-18', '-mtriple=bpf', '-filetype=obj', source, '-o', before], record=out / 'commands.json')
                 revised = work / (name + '.E.bc')
-                run([args.scope_tool.resolve(), '--input', source, '--mode', 'E',
-                     '--original', source,
-                     '--report', out / (name + '-source-loops.jsonl'), '--output', revised])
+                run([args.scope_tool.resolve(), '--input', source, '--mode', 'E', '--original', source, '--report', out / (name + '-source-loops.jsonl'), '--output', revised], record=out / 'commands.json')
                 selected = [json.loads(line) for line in
                             (out / (name + '-source-loops.jsonl')).read_text().splitlines()]
                 assert any(r['function'] == 'entry' and r['E_declared'] for r in selected)
-                run(['llc-18', '-mtriple=bpf', '-filetype=obj', revised, '-o', target])
-                run(['llvm-objcopy-18', '--dump-section', args.section + '=' + str(work / (name + '.before.text')), before])
+                run(['llc-18', '-mtriple=bpf', '-filetype=obj', revised, '-o', target], record=out / 'commands.json')
+                run(['llvm-objcopy-18', '--dump-section', args.section + '=' + str(work / (name + '.before.text')), before], record=out / 'commands.json')
             else:
-                run(['llc-18', '-mtriple=bpf', '-filetype=obj', source, '-o', target])
+                run(['llc-18', '-mtriple=bpf', '-filetype=obj', source, '-o', target], record=out / 'commands.json')
         files['objects/' + name + '.o'] = target
-        run(['llvm-objcopy-18', '--dump-section', args.section + '=' + str(work / (name + '.text')), target])
+        run(['llvm-objcopy-18', '--dump-section', args.section + '=' + str(work / (name + '.text')), target], record=out / 'commands.json')
         if automatic:
             assert (work / (name + '.before.text')).read_bytes() == (work / (name + '.text')).read_bytes()
     assert (work / 'plain.text').read_bytes() == (work / 'protocol.text').read_bytes()
     assert (work / 'finite.text').read_bytes() == (work / 'annotated_finite.text').read_bytes()
     driver = work / 'driver'
-    run(['cc', '-O2', '-static', '-Wall', '-Wextra', '-Werror', *includes,
-         here / 'driver.c', ROOT / 'kernel/tools/lib/bpf/libbpf.a',
-         '-lelf', '-lz', '-lzstd', '-o', driver])
+    run(['cc', '-O2', '-static', '-Wall', '-Wextra', '-Werror', *includes, here / 'driver.c', ROOT / 'kernel/tools/lib/bpf/libbpf.a', '-lelf', '-lz', '-lzstd', '-o', driver], record=out / 'commands.json')
     files['bin/driver'] = driver
     # The shared guest helper needs destination directories to exist.
     # Its file copy does not create parents, so stage object files at /bin.

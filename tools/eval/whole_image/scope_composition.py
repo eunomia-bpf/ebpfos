@@ -3,6 +3,11 @@
 No compiler census, verifier, loading or publication. F's original source
 types remain separate from permissions, and metadata presence is not a tier.
 """
+from functools import partial
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from tools.common import run_logged
 import argparse
 from contextlib import ExitStack
 import csv
@@ -40,26 +45,19 @@ def main():
         (out/'commands.json').write_text(json.dumps(commands, indent=2))
         if result.returncode != expected: raise RuntimeError(commands[-1])
         return result
+    run = partial(run_logged, commands=commands, record_output=True, rc_key='exit', time_key='seconds', text=True, failure=lambda result, label, expected: RuntimeError(commands[-1]))
 
     source = config['source']; loops = config['loops']; C = config['C']; fields = config['fields']
-    run([loops, '--input', source, '--original', source, '--mode', 'E',
-         '--report', out/'E.jsonl', '--output', work/'E.bc', '--names', config['names'],
-         '--frozen', out/'E-frozen.csv'])
+    run([loops, '--input', source, '--original', source, '--mode', 'E', '--report', out / 'E.jsonl', '--output', work / 'E.bc', '--names', config['names'], '--frozen', out / 'E-frozen.csv'], record=out / 'commands.json', expected=0)
     for label, path in [('C', source), ('EC', work/'E.bc')]:
-        run([C, path, config['source_btf'], work/(label+'.bc'),
-             work/(label+'-native.bc'), out/(label+'.json'), config['image_btf']])
-        run([loops, '--input', work/(label+'.bc'), '--mode', 'inventory',
-             '--report', out/(label+'-loops.jsonl')])
+        run([C, path, config['source_btf'], work / (label + '.bc'), work / (label + '-native.bc'), out / (label + '.json'), config['image_btf']], record=out / 'commands.json', expected=0)
+        run([loops, '--input', work / (label + '.bc'), '--mode', 'inventory', '--report', out / (label + '-loops.jsonl')], record=out / 'commands.json', expected=0)
     # Reordering lowering and source-contract selection must not transfer the
     # raw native module's progress assumption to a changed instruction module.
-    run([loops, '--input', work/'C.bc', '--original', source, '--mode', 'E',
-         '--report', out/'C-then-E.jsonl', '--output', work/'C-then-E.bc'])
-    refused = run([loops, '--input', work/'EC.bc', '--original', source, '--mode', 'E',
-                   '--report', out/'EC-repeat.jsonl', '--output', work/'EC-repeat.bc'], expected=3)
+    run([loops, '--input', work / 'C.bc', '--original', source, '--mode', 'E', '--report', out / 'C-then-E.jsonl', '--output', work / 'C-then-E.bc'], record=out / 'commands.json', expected=0)
+    refused = run([loops, '--input', work / 'EC.bc', '--original', source, '--mode', 'E', '--report', out / 'EC-repeat.jsonl', '--output', work / 'EC-repeat.bc'], record=out / 'commands.json', expected=3)
     if 'does not match native source' not in refused.stderr: raise RuntimeError('unexpected refusal')
-    run([fields, '--input', work/'EC.bc', '--btf', config['image_btf'],
-         '--table', work/'scalar.tsv', '--report', work/'sites.tsv',
-         '--load-table', work/'fields.tsv', '--write-types', work/'types.tsv'])
+    run([fields, '--input', work / 'EC.bc', '--btf', config['image_btf'], '--table', work / 'scalar.tsv', '--report', work / 'sites.tsv', '--load-table', work / 'fields.tsv', '--write-types', work / 'types.tsv'], record=out / 'commands.json', expected=0)
 
     def records(name):
         return {row['function']: row for row in map(json.loads, (out/name).read_text().splitlines())}

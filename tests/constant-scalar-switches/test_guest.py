@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 """Scoped scalar-mux differential; never a whole-image runner."""
+from functools import partial
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from tools.common import run_logged
 import sys
 from tools import toolchain
 import argparse
@@ -35,6 +40,7 @@ def test_guest(guest_arguments):
         (out / 'control-commands.json').write_text(json.dumps(commands, indent=2) + '\n')
         result.check_returncode()
         return result.stdout
+    run = partial(run_logged, commands=commands, text=True, compress=False, newline='\n', log_first=True)
 
     # LLVM test input: full-width keys/results, two widths, duplicate-key
     # outer priority and arbitrary/default indices. No source or IR parsing.
@@ -72,26 +78,24 @@ def test_guest(guest_arguments):
     source += ' %output = getelementptr i64, ptr %ctx, i64 1\n'
     source += ' store i64 %result, ptr %output, align 8\n ret i32 0\n}\n'
     (build / 'source.ll').write_text(source)
-    run('control-assemble', ['llvm-as-18', build/'source.ll', '-o', build/'source.bc'])
+    run(['llvm-as-18', build / 'source.ll', '-o', build / 'source.bc'], out / ('control-assemble' + '.log'), record=out / 'control-commands.json', label='control-assemble').stdout
     opt = ['opt-18', '-load-pass-plugin='+str(args.plugin.resolve()),
            '-passes=function(ebpfos-constant-scalar-switches),verify']
-    run('control-lower', [*opt, build/'source.bc', '-o', build/'fixed.bc'])
-    repeat = run('control-idempotence', [*opt, build/'fixed.bc', '-o', build/'twice.bc'])
+    run([*opt, build / 'source.bc', '-o', build / 'fixed.bc'], out / ('control-lower' + '.log'), record=out / 'control-commands.json', label='control-lower').stdout
+    repeat = run([*opt, build / 'fixed.bc', '-o', build / 'twice.bc'], out / ('control-idempotence' + '.log'), record=out / 'control-commands.json', label='control-idempotence').stdout
     assert not repeat and not (out/'control-idempotence.log').read_text()
     # The reader records the input filename in the module ID. Ignore only
     # that diagnostic comment when checking a repeated no-op pass.
-    fixed_ir = run('control-fixed-ir', ['llvm-dis-18', build/'fixed.bc', '-o', '-'])
-    twice_ir = run('control-twice-ir', ['llvm-dis-18', build/'twice.bc', '-o', '-'])
+    fixed_ir = run(['llvm-dis-18', build / 'fixed.bc', '-o', '-'], out / ('control-fixed-ir' + '.log'), record=out / 'control-commands.json', label='control-fixed-ir').stdout
+    twice_ir = run(['llvm-dis-18', build / 'twice.bc', '-o', '-'], out / ('control-twice-ir' + '.log'), record=out / 'control-commands.json', label='control-twice-ir').stdout
     assert fixed_ir.splitlines()[1:] == twice_ir.splitlines()[1:]
     for variant in ('source', 'fixed'):
-        run('control-'+variant+'-native-object', ['llc-18', '-mtriple=x86_64-pc-linux-gnu',
-            '-filetype=obj', build/(variant+'.bc'), '-o', build/(variant+'.native.o')])
-        run('control-'+variant+'-native-build', ['clang++-18', '-O2', '-static', toolchain.path('guest-tests-constant-scalar-switches-control-NATIVE.o'), build / (variant + '.native.o'), '-o', build / (variant + '.native')])
-    original = run('control-source-host', [build/'source.native'])
-    assert run('control-fixed-host', [build/'fixed.native']) == original
-    run('control-bpf-object', ['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj',
-                             build/'fixed.bc', '-o', build/'control.o'])
-    run('control-loader', ['clang++-18', '-O2', '-static', toolchain.path('guest-tests-constant-scalar-switches-control.o'), CANONICAL / 'libbpf-current-cc0b.a', '-lelf', '-lz', '-lzstd', '-o', build / 'control'])
+        run(['llc-18', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', build / (variant + '.bc'), '-o', build / (variant + '.native.o')], out / ('control-' + variant + '-native-object' + '.log'), record=out / 'control-commands.json', label='control-' + variant + '-native-object').stdout
+        run(['clang++-18', '-O2', '-static', toolchain.path('guest-tests-constant-scalar-switches-control-NATIVE.o'), build / (variant + '.native.o'), '-o', build / (variant + '.native')], out / ('control-' + variant + '-native-build' + '.log'), record=out / 'control-commands.json', label='control-' + variant + '-native-build').stdout
+    original = run([build / 'source.native'], out / ('control-source-host' + '.log'), record=out / 'control-commands.json', label='control-source-host').stdout
+    assert run([build / 'fixed.native'], out / ('control-fixed-host' + '.log'), record=out / 'control-commands.json', label='control-fixed-host').stdout == original
+    run(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', build / 'fixed.bc', '-o', build / 'control.o'], out / ('control-bpf-object' + '.log'), record=out / 'control-commands.json', label='control-bpf-object').stdout
+    run(['clang++-18', '-O2', '-static', toolchain.path('guest-tests-constant-scalar-switches-control.o'), CANONICAL / 'libbpf-current-cc0b.a', '-lelf', '-lz', '-lzstd', '-o', build / 'control'], out / ('control-loader' + '.log'), record=out / 'control-commands.json', label='control-loader').stdout
     spec = importlib.util.spec_from_file_location('transport', ROOT/
         'experiments/proto/archive/native-abi/koperation-instructions/run.py')
     transport = importlib.util.module_from_spec(spec)

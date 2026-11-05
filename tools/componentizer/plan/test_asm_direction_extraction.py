@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 """A decoded native DF summary survives extraction without its hidden callee."""
+from functools import partial
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from tools.common import run_logged
 import argparse
 import gzip
 import json
@@ -22,6 +27,7 @@ def main():
         (out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
         assert result.returncode==0,(label,result.stderr.decode(errors='replace'))
         return result.stdout.decode()
+    run = partial(run_logged, commands=commands, newline='\n', log_first=True, check=__debug__, failure=lambda result, label, expected: AssertionError((label, result.stderr.decode(errors='replace'))))
     (out/'leaf.c').write_text('unsigned long hidden_effect(unsigned long x) { return x+7; }\n')
     (out/'wrapper.S').write_text('''.text
 .globl df_wrapper
@@ -39,9 +45,9 @@ protected_leaf:
  retq
 .size protected_leaf,.-protected_leaf
 ''')
-    run('leaf',['clang-18','-target','x86_64-linux-gnu','-O2','-c',out/'leaf.c','-o',out/'leaf.o'])
-    run('wrapper',['llvm-mc-18','-triple=x86_64-pc-linux-gnu','-filetype=obj',out/'wrapper.S','-o',out/'wrapper.o'])
-    run('image',['ld.lld-18','-e','df_wrapper','--Map='+str(out/'image.map'),out/'wrapper.o',out/'leaf.o','-o',out/'image.elf'])
+    run(['clang-18', '-target', 'x86_64-linux-gnu', '-O2', '-c', out / 'leaf.c', '-o', out / 'leaf.o'], out / ('leaf' + '.log.gz'), record=out / 'commands.json', label='leaf', env=None).stdout.decode()
+    run(['llvm-mc-18', '-triple=x86_64-pc-linux-gnu', '-filetype=obj', out / 'wrapper.S', '-o', out / 'wrapper.o'], out / ('wrapper' + '.log.gz'), record=out / 'commands.json', label='wrapper', env=None).stdout.decode()
+    run(['ld.lld-18', '-e', 'df_wrapper', '--Map=' + str(out / 'image.map'), out / 'wrapper.o', out / 'leaf.o', '-o', out / 'image.elf'], out / ('image' + '.log.gz'), record=out / 'commands.json', label='image', env=None).stdout.decode()
     catalog=dict(linker_map=str(out/'image.map'),functions=[dict(function='df_wrapper',size=1,
         source_candidates=[dict(object=str(out/'wrapper.o'),nonrelocated_bytes_match=True)]),
         dict(function='protected_leaf',size=1,source_candidates=[dict(
@@ -59,14 +65,12 @@ define i64 @root(i64 %seed) {
     env=dict(os.environ,EBPFOS_ASM_FILES_CATALOG=str(out/'catalog.json'),
         EBPFOS_ASM_FILES_IMAGE=str(out/'image.elf'),EBPFOS_ASM_FILES_FEATURES=str(out/'features.tsv'),
         EBPFOS_ASM_FILES_REPORT=str(out/'report.json'))
-    run('producer',['opt-18','-load-pass-plugin='+str(args.plugin.resolve()),
-        '-passes=ebpfos-asm-file-batch,verify','-S',out/'source.ll','-o',out/'lifted.ll'],env)
+    run(['opt-18', '-load-pass-plugin=' + str(args.plugin.resolve()), '-passes=ebpfos-asm-file-batch,verify', '-S', out / 'source.ll', '-o', out / 'lifted.ll'], out / ('producer' + '.log.gz'), record=out / 'commands.json', label='producer', env=env).stdout.decode()
     lifted=(out/'lifted.ll').read_text()
     assert 'ebpfos.asm.df-preserves-if-clear' in lifted,lifted
-    run('extract',[''+str(args.units.resolve()),'--input',out/'lifted.ll',
-        '--out',out/'units','--select-function=root'])
+    run(['' + str(args.units.resolve()), '--input', out / 'lifted.ll', '--out', out / 'units', '--select-function=root'], out / ('extract' + '.log.gz'), record=out / 'commands.json', label='extract', env=None).stdout.decode()
     unit=next((out/'units').glob('[0-9]*.bc'))
-    ir=run('unit',['llvm-dis-18',unit,'-o','-'])
+    ir=run(['llvm-dis-18', unit, '-o', '-'], out / ('unit' + '.log.gz'), record=out / 'commands.json', label='unit', env=None).stdout.decode()
     assert '@hidden_effect' not in ir,ir
     assert 'ebpfos.asm.df-preserves-if-clear' in ir,ir
     rows=[]
@@ -77,7 +81,7 @@ define i64 @root(i64 %seed) {
     assert cases['set']!=ir
     for name,text in cases.items():
         path=out/(name+'.ll');path.write_text(text)
-        result=json.loads(run(name,[args.probe.resolve(),path]))
+        result=json.loads(run([args.probe.resolve(), path], out / (name + '.log.gz'), record=out / 'commands.json', label=name, env=None).stdout.decode())
         expected=name=='retained'
         assert result[-1]['function']=='root' and result[-1]['clear']==expected,(name,result)
         rows.append(dict(control=name,clear=result[-1]['clear'],expected=expected))
@@ -110,10 +114,9 @@ fault:
             ('unannotated-function-operand',protected.replace(
                 ', !ebpfos.asm.protected-call !0',''),False)):
         source=out/(name+'.ll');source.write_text(text)
-        run(name,[args.units.resolve(),'--input',source,'--out',out/name,
-            '--native-symbols',out/'native-symbols.txt','--select-function=protected_root'])
+        run([args.units.resolve(), '--input', source, '--out', out / name, '--native-symbols', out / 'native-symbols.txt', '--select-function=protected_root'], out / (name + '.log.gz'), record=out / 'commands.json', label=name, env=None).stdout.decode()
         unit=next((out/name).glob('[0-9]*.bc'))
-        ir=run(name+'-unit',['llvm-dis-18',unit,'-o','-'])
+        ir=run(['llvm-dis-18', unit, '-o', '-'], out / (name + '-unit' + '.log.gz'), record=out / 'commands.json', label=name + '-unit', env=None).stdout.decode()
         retained=bool(re.search(r'^define [^\n]*@protected_leaf\(',ir,re.M))
         assert retained==expected,(name,ir)
         assert re.search(r'^define [^\n]*@protected_root\(',ir,re.M),ir
@@ -125,19 +128,15 @@ define i64 @protected_source(i64 %seed) {
  ret i64 %x
 }
 ''')
-    run('protected-producer',['opt-18','-load-pass-plugin='+str(args.plugin.resolve()),
-        '-passes=ebpfos-asm-file-batch,verify','-S',out/'protected-source.ll',
-        '-o',out/'protected-lifted.ll'],env)
+    run(['opt-18', '-load-pass-plugin=' + str(args.plugin.resolve()), '-passes=ebpfos-asm-file-batch,verify', '-S', out / 'protected-source.ll', '-o', out / 'protected-lifted.ll'], out / ('protected-producer' + '.log.gz'), record=out / 'commands.json', label='protected-producer', env=env).stdout.decode()
     lifted=(out/'protected-lifted.ll').read_text()
     assert 'ebpfos.asm.protected-call' in lifted,lifted
     assert '(3 << 32)' in lifted,lifted
     assert '.8byte 5 | (1 << 16)' not in lifted,lifted
     assert 'ebpfos.koperation.bindings' not in lifted,lifted
-    run('generated-extract',[args.units.resolve(),'--input',out/'protected-lifted.ll',
-        '--out',out/'generated-unit','--native-symbols',out/'native-symbols.txt',
-        '--select-function=protected_source'])
+    run([args.units.resolve(), '--input', out / 'protected-lifted.ll', '--out', out / 'generated-unit', '--native-symbols', out / 'native-symbols.txt', '--select-function=protected_source'], out / ('generated-extract' + '.log.gz'), record=out / 'commands.json', label='generated-extract', env=None).stdout.decode()
     unit=next((out/'generated-unit').glob('[0-9]*.bc'))
-    ir=run('generated-unit',['llvm-dis-18',unit,'-o','-'])
+    ir=run(['llvm-dis-18', unit, '-o', '-'], out / ('generated-unit' + '.log.gz'), record=out / 'commands.json', label='generated-unit', env=None).stdout.decode()
     assert re.search(r'^define [^\n]*@protected_leaf\(',ir,re.M),ir
     body_rows.append(dict(control='generated-without-descriptor',body_retained=True,expected=True))
     (out/'store-source.ll').write_text(r'''target triple = "x86_64-pc-linux-gnu"
@@ -146,9 +145,7 @@ define i32 @protected_store_source(ptr %destination, i64 %value) {
  ret i32 %error
 }
 ''')
-    run('store-producer',['opt-18','-load-pass-plugin='+str(args.assembly_plugin.resolve()),
-        '-passes=p-x86-lower,verify','-S',out/'store-source.ll',
-        '-o',out/'store-lifted.ll'],env)
+    run(['opt-18', '-load-pass-plugin=' + str(args.assembly_plugin.resolve()), '-passes=p-x86-lower,verify', '-S', out / 'store-source.ll', '-o', out / 'store-lifted.ll'], out / ('store-producer' + '.log.gz'), record=out / 'commands.json', label='store-producer', env=env).stdout.decode()
     stores=(out/'store-lifted.ll').read_text()
     assert 'ebpfos.asm.protected-store' in stores,stores
     assert '"bpf.asm"' in stores,stores
@@ -157,8 +154,7 @@ define i32 @protected_store_source(ptr %destination, i64 %value) {
     assert '.8byte 5 | (1 << 16)' not in stores,stores
     body_rows.append(dict(control='ordinary-store-without-descriptor',body_retained=True,expected=True))
     (out/'rep-source.ll').write_text('target triple = "x86_64-pc-linux-gnu"\ndefine {i64,ptr,ptr} @protected_rep_source(ptr %destination,ptr %source,i64 %bytes) {\n %count=lshr i64 %bytes,3\n %result=call {i64,ptr,ptr} asm sideeffect "1:rep movsq\\0A2:\\0A.pushsection __ex_table,\\22a\\22\\0A.balign 4\\0A.long 1b-.\\0A.long 2b-.\\0A.long 3\\0A.popsection", "={cx},={di},={si},0,1,2,~{memory},~{dirflag}"(i64 %count,ptr %destination,ptr %source)\n ret {i64,ptr,ptr} %result\n}\n!ebpfos.koperation.bindings = !{!0}\n!0 = !{!"fault_rep_movsq",i32 123456}\n')
-    run('rep-producer',['opt-18','-load-pass-plugin='+str(args.assembly_plugin.resolve()),
-        '-passes=p-x86-lower,verify','-S',out/'rep-source.ll','-o',out/'rep-lifted.ll'],env)
+    run(['opt-18', '-load-pass-plugin=' + str(args.assembly_plugin.resolve()), '-passes=p-x86-lower,verify', '-S', out / 'rep-source.ll', '-o', out / 'rep-lifted.ll'], out / ('rep-producer' + '.log.gz'), record=out / 'commands.json', label='rep-producer', env=env).stdout.decode()
     rep=(out/'rep-lifted.ll').read_text()
     assert 'callbr i64 asm sideeffect' in rep,rep
     assert '={r4},{r1},{r2},0,!i' in rep,rep

@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 """Complete loop forests must support the experimental E declaration."""
+from functools import partial
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from tools.common import run_logged
 import argparse
 import csv
 import json
@@ -54,15 +59,13 @@ def main():
         commands.append(dict(argv=argv, exit=result.returncode, stdout=result.stdout, stderr=result.stderr))
         (out / 'commands.json').write_text(json.dumps(commands, indent=2))
         result.check_returncode()
+    run = partial(run_logged, commands=commands, record_output=True, rc_key='exit', text=True)
 
     (out / 'source.c').write_text(SOURCE)
-    run(['clang-18', '-g', '-O1', '-Xclang', '-disable-llvm-passes', '-emit-llvm',
-         '-c', out / 'source.c', '-o', out / 'frontend.bc'])
-    run(['opt-18', '-passes=sroa,mem2reg,simplifycfg', out / 'frontend.bc', '-o', out / 'source.bc'])
+    run(['clang-18', '-g', '-O1', '-Xclang', '-disable-llvm-passes', '-emit-llvm', '-c', out / 'source.c', '-o', out / 'frontend.bc'], record=out / 'commands.json')
+    run(['opt-18', '-passes=sroa,mem2reg,simplifycfg', out / 'frontend.bc', '-o', out / 'source.bc'], record=out / 'commands.json')
     for mode in ['inventory', 'E']:
-        run([args.tool.resolve(), '--input', out / 'source.bc', '--mode', mode,
-             '--original', out / 'source.bc',
-             '--report', out / (mode + '.jsonl'), '--output', out / (mode + '.bc')])
+        run([args.tool.resolve(), '--input', out / 'source.bc', '--mode', mode, '--original', out / 'source.bc', '--report', out / (mode + '.jsonl'), '--output', out / (mode + '.bc')], record=out / 'commands.json')
     data = {r['function']: r for r in map(json.loads, (out / 'E.jsonl').read_text().splitlines())}
     expected = {'observed': True, 'kept': True, 'atomic_read': True, 'retry': True, 'walk': True,
                 'joined_walk': True, 'stalled_walk': False, 'unrelated_walk': False, 'opaque_walk': False,
@@ -97,26 +100,21 @@ def main():
     assert data['mixed_exit_loops']['assembly_exit_loops'] == 1
     assert data['mixed_exit_loops']['unknown_assembly_exit_loops'] == 0
     rows.append(dict(case='known_loop_exit_does_not_explain_another_unknown_loop',expected_E=0,passed=1))
-    run(['llvm-dis-18', out / 'E.bc', '-o', out / 'E.ll'])
+    run(['llvm-dis-18', out / 'E.bc', '-o', out / 'E.ll'], record=out / 'commands.json')
     text = (out / 'E.ll').read_text()
     assert 'btf_decl_tag", !"source:kept"' in text
     assert 'btf_decl_tag", !"arg:untrusted"' in text
     rows.append(dict(case='other_function_and_argument_tags_preserved',expected_E=1,passed=1))
-    run([args.tool.resolve(), '--input', out / 'E.bc', '--mode', 'E',
-         '--original', out / 'source.bc',
-         '--report', out / 'repeated.jsonl', '--output', out / 'repeated.bc'])
+    run([args.tool.resolve(), '--input', out / 'E.bc', '--mode', 'E', '--original', out / 'source.bc', '--report', out / 'repeated.jsonl', '--output', out / 'repeated.bc'], record=out / 'commands.json')
     assert not any(r['E_declared'] for r in map(json.loads, (out / 'repeated.jsonl').read_text().splitlines()))
     repeated = {r['function']: r for r in map(json.loads, (out / 'repeated.jsonl').read_text().splitlines())}
     assert all(repeated[name]['E_present'] == selected for name, selected in expected.items())
     rows.append(dict(case='no_duplicate_or_replaced_contract',expected_E=0,passed=1))
-    run(['opt-18', '-passes=strip', out / 'source.bc', '-o', out / 'no-debug.bc'])
-    run([args.tool.resolve(), '--input', out / 'no-debug.bc', '--mode', 'E',
-         '--original', out / 'no-debug.bc',
-         '--report', out / 'no-debug.jsonl', '--output', out / 'no-debug-E.bc'])
+    run(['opt-18', '-passes=strip', out / 'source.bc', '-o', out / 'no-debug.bc'], record=out / 'commands.json')
+    run([args.tool.resolve(), '--input', out / 'no-debug.bc', '--mode', 'E', '--original', out / 'no-debug.bc', '--report', out / 'no-debug.jsonl', '--output', out / 'no-debug-E.bc'], record=out / 'commands.json')
     assert not any(r['E_declared'] for r in map(json.loads, (out / 'no-debug.jsonl').read_text().splitlines()))
     rows.append(dict(case='no_debug_no_declaration',expected_E=0,passed=1))
-    run([args.tool.resolve(), '--input', out / 'source.bc', '--mode', 'inventory',
-         '--report', out / 'unbound-inventory.jsonl'])
+    run([args.tool.resolve(), '--input', out / 'source.bc', '--mode', 'inventory', '--report', out / 'unbound-inventory.jsonl'], record=out / 'commands.json')
     assert not any(r['native_progress_preserved'] or r['E_declared']
                    for r in map(json.loads, (out / 'unbound-inventory.jsonl').read_text().splitlines()))
     rows.append(dict(case='inventory_without_original_claims_no_progress',expected_E=0,passed=1))

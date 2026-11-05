@@ -2,6 +2,11 @@
 
 This is neither a whole-image admission gain nor a Linux replacement test.
 """
+from functools import partial
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from tools.common import run_logged
 import argparse
 import csv
 import gzip
@@ -72,12 +77,13 @@ def main():
         (raw/(label+'.json.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=q.args,returncode=q.returncode,
             stdout=q.stdout.decode(errors='replace'),stderr=q.stderr.decode(errors='replace'))).encode(),mtime=0))
         print(label,q.returncode,flush=True);q.check_returncode();return q
+    run = partial(run_logged, json_log=True, rc_key='returncode', mtime=0, announce=True)
     if a.narrow_returns:
         controls.mkdir(parents=True,exist_ok=True)
-        run('controls-source',['clang-18','-O1','-g','-emit-llvm','-c',fixtures/'narrow_calls.c','-o',controls/'source.bc'])
-        run('controls-btf',['clang-18','-target','bpf','-O1','-g','-c',fixtures/'narrow_calls.c','-o',controls/'source.o'])
-        run('controls',[a.tool.resolve(),controls/'source.bc',controls/'source.o',controls/'compiled.bc',controls/'native.bc',controls/'report.json'])
-    else:run('controls',[sys.executable,fixtures/'test_open_field_calls.py','--tool',a.tool.resolve(),'--out',controls])
+        run(['clang-18', '-O1', '-g', '-emit-llvm', '-c', fixtures / 'narrow_calls.c', '-o', controls / 'source.bc'], raw / ('controls-source' + '.json.gz'), label='controls-source')
+        run(['clang-18', '-target', 'bpf', '-O1', '-g', '-c', fixtures / 'narrow_calls.c', '-o', controls / 'source.o'], raw / ('controls-btf' + '.json.gz'), label='controls-btf')
+        run([a.tool.resolve(), controls / 'source.bc', controls / 'source.o', controls / 'compiled.bc', controls / 'native.bc', controls / 'report.json'], raw / ('controls' + '.json.gz'), label='controls')
+    else:run([sys.executable, fixtures / 'test_open_field_calls.py', '--tool', a.tool.resolve(), '--out', controls], raw / ('controls' + '.json.gz'), label='controls')
     data=json.loads((controls/'report.json').read_text())
     entry=next(row['entry']for row in data['calls']if row['function']=='plain')
     module=work/'module';module.mkdir(exist_ok=True);shutil.copyfile(fixtures/'fixture.c',module/'fixture.c')
@@ -88,16 +94,16 @@ def main():
         members+=' registry.o';defines='-DSCOPE_FIELD_REGISTRY -DSCOPE_FIELDS_EMBEDDED'
     if a.narrow_returns:defines+=' -DSCOPE_NARROW_RETURN'
     (module/'Makefile').write_text('obj-m += scope_fixture.o\nscope_fixture-y := '+members+'\nccflags-y += '+defines+'\n')
-    run('native-object',['llc-18','-mtriple=x86_64-linux-gnu','-filetype=obj',controls/'native.bc','-o',module/'dispatch.o'])
-    run('module',['make','-s','-C',a.source.resolve(),'O='+str(build),'LLVM=-18','PAHOLE='+str(a.pahole.resolve()),'M='+str(module),'modules'])
+    run(['llc-18', '-mtriple=x86_64-linux-gnu', '-filetype=obj', controls / 'native.bc', '-o', module / 'dispatch.o'], raw / ('native-object' + '.json.gz'), label='native-object')
+    run(['make', '-s', '-C', a.source.resolve(), 'O=' + str(build), 'LLVM=-18', 'PAHOLE=' + str(a.pahole.resolve()), 'M=' + str(module), 'modules'], raw / ('module' + '.json.gz'), label='module')
     headers=ROOT/'kernel/tools/lib'
-    run('probe-source',['clang-18','-target','bpf','-O1','-g',*(['-DSCOPE_UNTRUSTED_OWNER']if a.untrusted_owner else[]),*(['-DSCOPE_NARROW_RETURN']if a.narrow_returns else[]),'-I'+str(headers),'-I/usr/include/x86_64-linux-gnu','-emit-llvm','-c',fixtures/'fixture.bpf.c','-o',work/'probe.bc'])
-    run('probe-link',['llvm-link-18',work/'probe.bc',controls/'compiled.bc','-o',work/'linked.bc'])
-    run('probe-retarget',['opt-18','-load-pass-plugin='+str(a.retarget_plugin.resolve()),'-passes=p-x86-lower,verify',work/'linked.bc','-o',work/'bpf.bc'])
-    run('probe-select',['opt-18','-passes=internalize,default<O2>,globaldce','-internalize-public-api-list=scope_case,_license,observed',work/'bpf.bc','-o',work/'selected.bc'])
-    run('probe-object',[a.bpf_codegen.resolve()if a.bpf_codegen else'llc-18','-mtriple=bpf','-mcpu=v4','-filetype=obj',work/'selected.bc','-o',work/'probe.o'])
+    run(['clang-18', '-target', 'bpf', '-O1', '-g', *(['-DSCOPE_UNTRUSTED_OWNER'] if a.untrusted_owner else []), *(['-DSCOPE_NARROW_RETURN'] if a.narrow_returns else []), '-I' + str(headers), '-I/usr/include/x86_64-linux-gnu', '-emit-llvm', '-c', fixtures / 'fixture.bpf.c', '-o', work / 'probe.bc'], raw / ('probe-source' + '.json.gz'), label='probe-source')
+    run(['llvm-link-18', work / 'probe.bc', controls / 'compiled.bc', '-o', work / 'linked.bc'], raw / ('probe-link' + '.json.gz'), label='probe-link')
+    run(['opt-18', '-load-pass-plugin=' + str(a.retarget_plugin.resolve()), '-passes=p-x86-lower,verify', work / 'linked.bc', '-o', work / 'bpf.bc'], raw / ('probe-retarget' + '.json.gz'), label='probe-retarget')
+    run(['opt-18', '-passes=internalize,default<O2>,globaldce', '-internalize-public-api-list=scope_case,_license,observed', work / 'bpf.bc', '-o', work / 'selected.bc'], raw / ('probe-select' + '.json.gz'), label='probe-select')
+    run([a.bpf_codegen.resolve() if a.bpf_codegen else 'llc-18', '-mtriple=bpf', '-mcpu=v4', '-filetype=obj', work / 'selected.bc', '-o', work / 'probe.o'], raw / ('probe-object' + '.json.gz'), label='probe-object')
     libbpf=build/'tools/bpf/resolve_btfids/libbpf/libbpf.a'
-    run('loader',['cc','-static','-O2','-I'+str(headers),'-I'+str(ROOT/'kernel/tools/include/uapi'),fixtures/'fixture_load.c',libbpf,'-lelf','-lz','-lzstd','-o',work/'loader'])
+    run(['cc', '-static', '-O2', '-I' + str(headers), '-I' + str(ROOT / 'kernel/tools/include/uapi'), fixtures / 'fixture_load.c', libbpf, '-lelf', '-lz', '-lzstd', '-o', work / 'loader'], raw / ('loader' + '.json.gz'), label='loader')
     files={'scope_fixture.ko':module/'scope_fixture.ko','probe.o':work/'probe.o','loader':work/'loader'}
     for name,path in files.items():(raw/(name+'.gz')).write_bytes(gzip.compress(path.read_bytes(),mtime=0))
     guest(work,raw,build/'arch/x86/boot/bzImage',files,
