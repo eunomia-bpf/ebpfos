@@ -46,6 +46,9 @@ def setup():
             shutil.copyfile(work/'arch/x86/boot/bzImage',output/'native.bzImage')
             shutil.copyfile(work/'.config',output/'kernel.config')
         print(name+' kernel ready',flush=True)
+    assets()
+
+def assets():
     archive=SCRATCH/'fio.tar.gz'
     urllib.request.urlretrieve(CONFIG['fio_url'],archive)
     with tarfile.open(archive) as source:source.extractall(SCRATCH,filter='data')
@@ -140,6 +143,6 @@ def summarize():
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('phase',choices=['setup','package','measure','summarize'])
+    parser.add_argument('phase',choices=['setup','assets','package','measure','summarize'])
     args=parser.parse_args()
-    {'setup':setup,'package':package,'measure':measure,'summarize':summarize}[args.phase]()
+    {'setup':setup,'assets':assets,'package':package,'measure':measure,'summarize':summarize}[args.phase]()
