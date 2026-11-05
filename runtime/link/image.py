@@ -236,8 +236,8 @@ def source_copies(entries, catalog):
     return annotated
 
 
-def pack_object(path, destination):
-    """Compact one original or already-packed runtime ELF without changing its plan."""
+def pack_object(path, destination, *, compress=True):
+    """Retain runtime ELF bytes, optionally packed, without changing its plan."""
     path, destination = Path(path), Path(destination)
     destination.parent.mkdir(parents=True, exist_ok=True)
     # DWARF belongs to the retained compiler/native inputs. The loader
@@ -253,6 +253,9 @@ def pack_object(path, destination):
         else:
             original = path
         subprocess.run(['llvm-objcopy-18', '--strip-debug', original, stripped], check=True)
+        if not compress:
+            shutil.copyfile(stripped, destination)
+            return
         # Resume completed packed inputs by their runtime ELF bytes. A
         # partial or stale cache is rebuilt, never offered as a program.
         reused = False

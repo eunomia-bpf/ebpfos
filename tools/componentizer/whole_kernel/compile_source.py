@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from tools import toolchain
 from tools.kvm_guest import wait_for_guest_memory
 from runtime.link.pipeline import PipelineBug
+from runtime.link.image import pack_object
 
 
 def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=False,
@@ -209,6 +210,9 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
             # Retain an actual compiler failure without cancelling unrelated
             # definitions or turning this preparation bug into a native tier.
             stage, message, obj = str(error).split(':', 1)[0], str(error), None
+        if obj:
+            # Retain raw ELF/BTF for consumers; DWARF stays in source bitcode.
+            pack_object(obj, obj, compress=False)
         if planned and not restored and stage in ('compiled', 'codegen'):
             lowered = runner.final_lowered_unit(folder, planned)
             lowered.replace(folder/'lowered.bc')

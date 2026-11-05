@@ -7,7 +7,7 @@ import subprocess
 
 import pytest
 
-from runtime.link.image import prepare
+from runtime.link.image import prepare, pack_object
 from tools.aot.elf import ELF
 from runtime.link.pipeline import emit
 from tools.kvm_guest import guest
@@ -82,6 +82,11 @@ char LICENSE[] __attribute__((section("license"))) = "GPL";
         assert retained[0] == retained[1]
         assert len(packed_bytes) < len(original)
         assert obj.read_bytes() == original
+        compact = tmp_path/'compact.o'
+        pack_object(obj, compact, compress=False)
+        assert compact.read_bytes() == packed_bytes
+        pack_object(compact, compact, compress=False)
+        assert compact.read_bytes() == packed_bytes
         if outcome == 'success':
             previous = packed.stat().st_mtime_ns
             prepare(entries, bundle, pack_objects=True)
@@ -93,6 +98,8 @@ char LICENSE[] __attribute__((section("license"))) = "GPL";
             packed.write_bytes(gzip.compress(original, compresslevel=1, mtime=0))
             prepare(entries, bundle, pack_objects=True)
             assert gzip.decompress(packed.read_bytes()) == packed_bytes
+            # The compiler retains raw compact ELF; load that format too.
+            prepare([dict(entry, object=str(compact)) for entry in publication], bundle)
     metadata = bundle/'functions.tsv'
     metadata.write_bytes(metadata.read_bytes().rstrip(b'\n').replace(b'\n', b'\r\n'))
     files = {'image-link': Path(os.environ['EBPFOS_TIER_LOADER']), 'fixture.ko': inputs/'fixture.ko'}
