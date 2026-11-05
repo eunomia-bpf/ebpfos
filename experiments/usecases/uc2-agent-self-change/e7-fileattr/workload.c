@@ -5,7 +5,6 @@
 #include <sys/mman.h>
 #include <sys/wait.h>
 #include <sys/stat.h>
-#include <sys/mount.h>
 #include <linux/fs.h>
 #include <fcntl.h>
 #include <unistd.h>
@@ -185,7 +184,7 @@ static int trace_name_compare(const void *a,const void *b)
 }
 static void trace_workload(unsigned audits)
 {
- if(mount("tracefs","/sys/kernel/tracing","tracefs",0,NULL)&&errno!=EBUSY)need(0,"tracefs");
+ if(syscall(SYS_mount,"tracefs","/sys/kernel/tracing","tracefs",0,NULL)&&errno!=EBUSY)need(0,"tracefs");
  trace_setting("tracing_on","0");trace_setting("current_tracer","function");
  FILE *f=fopen("/verified.names","r");need(f!=NULL,"verified names");
  char **names=NULL,*line=NULL;size_t count=0,capacity=0;ssize_t length;
