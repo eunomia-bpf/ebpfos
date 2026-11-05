@@ -1527,3 +1527,7 @@ Recorded 2026-11-05. The memory rule was never enforced: only rung 1 went throug
 > 全量编译各编各的。 第 1 级、LIVE、UC1 各自跑全量 Source，每次 3–5 小时，还一起把内存挤爆了。禁止这样. 编译是不是有 lock? 全部共享一份编译? 另外改工具链能不重新编译的也不应该重新编译, 而不是全部缓存失效.
 
 Recorded 2026-11-05. Build-changing lanes paused until rung 1 passes on the current code; heavy jobs through the queue. engineering.md: one build per key, and unit keys that cover only the stages a unit runs. SPEED builds the shared unit store; no private whole-image Source (AGENTS.md).
+
+> A 是什么? 别的有啥可以并行的?
+
+Recorded 2026-11-05. The heavy group runs two jobs, a compile beside a KVM stage. Rungs 2 to 6 compile their Source while rung 1 runs A; SPEED parallelizes the export; TEST runs the host tests now.

@@ -118,7 +118,7 @@ Every verb that uses real resources (`toolchain`, `build`, `test function`, `mea
 The executor is Pueue. `tools/jobs` is a thin wrapper around it, not a job system. It is not named `queue`, because `tools/` on an import path would then shadow the standard library module.
 
 - Pueue keeps the queue on disk, so it survives a container restart. At daemon start the wrapper requeues a job that was running.
-- **Heavy** (a whole-image stage or more than 8 GB): Pueue group `heavy`, limit one, in priority order. Priority is the operator's: the use cases, then the next unfinished rung, then the rest.
+- **Heavy** (a whole-image stage or more than 8 GB): Pueue group `heavy`, limit two, in priority order, so that a compile stage can run beside a KVM stage. Each still waits for the memory and disk it needs before doing any work. Priority is the operator's: the use cases, then the next unfinished rung, then the rest.
 - **Light** (a focused replay under 2 GB): group `light`, with a fixed limit. A timing trial runs in `heavy` with `light` paused.
 - A job's key is its stage key. A key already queued is not submitted twice, and a key already in the store ends at once with no work.
 - Memory, disk and scratch rules live in the wrapper and nowhere else. Before it does any work, a job waits until the memory and disk it needs are free, which also counts jobs started on the old path. These rules replace the memory rule in AGENTS.md, the 15 GB rule, vol-throttle and the lock file.
