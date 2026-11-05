@@ -1,7 +1,6 @@
 """Build the existing component entry tools; retain their small source closure."""
 from tools.common import run_logged, thread_map
 from tools import toolchain
-from concurrent.futures import ThreadPoolExecutor
 import gzip, json, os, shutil, subprocess, tarfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[3]
