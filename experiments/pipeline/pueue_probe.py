@@ -366,6 +366,25 @@ def export_replay(args):
 
 
 
+def guest_socket(args):
+    import tempfile, tarfile
+    from tools.kvm_guest import guest
+    args.root.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='queue-'+'x'*100, dir='/var/tmp') as tmp:
+        previous = os.environ.get('TMPDIR')
+        os.environ['TMPDIR'] = tmp
+        try:
+            guest(Path(tmp)/'work', args.root, args.kernel_image, {},
+                  'echo socket-ready > /output/result', 'socket',
+                  memory_mib=512, cpus=1, timeout_seconds=60, require_tsc=False)
+        finally:
+            if previous is None: os.environ.pop('TMPDIR')
+            else: os.environ['TMPDIR'] = previous
+    with tarfile.open(args.root/'socket-output.tar.gz') as archive:
+        assert archive.extractfile('result').read().strip() == b'socket-ready'
+    print('long TMPDIR: real guest boot and output archive PASS')
+
+
 def snapshot_proof(args):
     from tools.eval.whole_image.rebuild_snapshot import snapshot, source_files, discard
     root = Path.cwd()
@@ -396,11 +415,13 @@ def snapshot_proof(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest='mode', required=True)
-    for mode in ('probe', 'task', 'callback', 'adapter', 'limit-task', 'export-replay', 'snapshot-proof'):
+    for mode in ('probe', 'task', 'callback', 'adapter', 'limit-task', 'export-replay', 'snapshot-proof', 'guest-socket'):
         sub = modes.add_parser(mode)
         sub.add_argument('--root', type=Path, required=True)
         if mode in ('probe', 'adapter'):
             sub.add_argument('--raw', type=Path, required=True)
+        elif mode == 'guest-socket':
+            sub.add_argument('--kernel-image', type=Path, required=True)
         elif mode == 'snapshot-proof':
             sub.add_argument('--revision', default='HEAD')
             sub.add_argument('--other', default='50009c0545')
