@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'tools'))
 from kvm_guest import GuestProcess
+from kvm_guest.command import qemu_command
 HERE = ROOT / 'archive/experiments/wk-whole-kernel'
 CODE = Path(__file__).resolve().parent
 TOOLS = ROOT / 'tools/componentizer'
@@ -1211,9 +1212,8 @@ echo WK_COMPLETE
     cpio = subprocess.run(['cpio', '--null', '-o', '-H', 'newc', '--quiet'], cwd=fs,
         input=listing, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True).stdout
     with (folder/'initramfs.gz').open('wb') as stream: stream.write(gzip.compress(cpio, compresslevel=1))
-    argv = ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host', '-smp', str(cpus), '-m', str(GUEST_MEMORY_MB),
-        '-kernel', image_binary(), '-initrd', folder/'initramfs.gz', '-append',
-        'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init', '-nographic', '-no-reboot']
+    argv = qemu_command(image_binary(), folder/'initramfs.gz',
+        options=('-enable-kvm', '-cpu', 'host', '-smp', str(cpus), '-m', str(GUEST_MEMORY_MB)))
     serial = folder/'serial.log'
     with serial.open('wb') as stream:
         process = GuestProcess(list(map(str,argv)), timeout=1800, stdout=stream, stderr=subprocess.STDOUT)

@@ -257,6 +257,7 @@ fi
 
 def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),kernel_args="",timeout_seconds=1800,retire_staging=False,on_serial=None,require_tsc=True,cpus=4,block_inputs=False):
     from tools.eval.function_table import observe
+    from tools.kvm_guest.command import qemu_command
     observe('guest', image=str(image), raw=str(out), label=label,
             input_use='retained' if Path(image).is_file() else 'unrecorded')
     fs=work/(label+'-guest/fs');fs.mkdir(parents=True)
@@ -317,8 +318,8 @@ echo RT_COMPONENT_COMPLETE
                 raise subprocess.CalledProcessError(archive.returncode,archive.args,stderr=errors.read())
     # Both arms use the same explicit clock contract. Check actual before/after
     # readbacks as well; forcing a clock is not a cross-CPU synchronization proof.
-    args=['qemu-system-x86_64','-enable-kvm','-cpu','host','-smp',str(cpus),'-m',str(memory_mib),'-kernel',str(image),'-initrd',str(initrd),'-append','console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init'+(' rootfstype=ramfs' if block_inputs else '')+(' '+kernel_args if kernel_args else ''),'-nographic','-no-reboot']
-    args.extend(input_args)
+    args=qemu_command(image,initrd,'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init'+(' rootfstype=ramfs' if block_inputs else '')+(' '+kernel_args if kernel_args else ''),
+        options=('-enable-kvm','-cpu','host','-smp',str(cpus),'-m',str(memory_mib)),extra_qemu_args=input_args)
     packed(out/(label+'-command.json.gz'),json.dumps(dict(argv=args,image_sha256=hashlib.sha256(image.read_bytes()).hexdigest())).encode())
     serial=fs.parent/'serial.log'
     with serial.open('wb') as stream:
