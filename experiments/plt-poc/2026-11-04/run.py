@@ -4,6 +4,9 @@ Inputs contain build artifacts and JSON data. Source and job logic live here
 and in the existing AOT builder and kernel-rule KVM function check.
 """
 import argparse
+import csv
+import gzip
+import statistics
 import json
 import os
 from pathlib import Path
@@ -141,9 +144,58 @@ def boots(args):
             print(args.case.upper(), records[-1], flush=True)
 
 
+def collect(args):
+    """Extract the paired protocol's measured values, preserving older cohorts."""
+    output = args.output.resolve()
+    cohort = str(output.relative_to(ROOT))
+    worker = args.case == 'workers'
+    filename = 'workers.csv.gz' if worker else 'requests.csv.gz'
+    groups = {}
+    totals = dict(iterations=0, native=0, selected=0, wrong=0)
+    for path in sorted((output/'boots').glob('*/*/'+filename)):
+        route = 'plt_before_request_capture' if '-baseline' in str(path.parent.parent) else 'plt_request_capture'
+        with gzip.open(path, 'rt') as stream:
+            for row in csv.DictReader(stream):
+                condition = row['phase']+'/'+row['case'] if worker else row['case']
+                groups.setdefault((route, condition), []).append((path, row))
+                totals['iterations'] += int(row['calls' if worker else 'iterations'])
+                totals['native'] += int(row['native_calls' if worker else 'native_returns'])
+                totals['selected'] += int(row['selected_calls' if worker else 'selected_returns'])
+                totals['wrong'] += int(row['other_calls' if worker else 'wrong'])
+    master = Path(__file__).with_name('results.csv')
+    with master.open(newline='') as stream:
+        reader = csv.DictReader(stream)
+        fields = reader.fieldnames
+        rows = [row for row in reader if 'cohort='+cohort not in row['notes']]
+    notes = ('Absolute instrumented callback-loop costs; different native/BPF bodies. '
+             if worker else 'Batch64 real FSYNC requests; different native/BPF bodies. ')
+    notes += 'Whole-guest kernel PMU; shared host; not isolated dispatch overhead. cohort='+cohort
+    metrics = [('nanoseconds', 'ns_per_call', 'ns/call'),
+               ('retired_instructions', 'instructions_per_call', 'instructions/call'),
+               ('native_calls' if worker else 'native_returns', 'native_returns', 'calls'),
+               ('selected_calls' if worker else 'selected_returns', 'selected_returns', 'calls'),
+               ('other_calls' if worker else 'wrong', 'unexpected_returns', 'calls')]
+    for (route, condition), data in sorted(groups.items()):
+        iterations = int(data[0][1]['calls' if worker else 'iterations'])
+        for source, metric, unit in metrics:
+            measured = source != 'retired_instructions' or all(int(row['perf_error']) == 0 for _, row in data)
+            values = [int(row[source])/(iterations if unit.endswith('/call') else 1) for _, row in data]
+            rows.append(dict(kind='continuation_request_worker' if worker else 'continuation_request',
+                route=route, condition=condition, metric=metric, unit=unit, samples=len(data),
+                iterations=iterations, value=statistics.median(values) if measured else '',
+                minimum=min(values) if measured else '', maximum=max(values) if measured else '',
+                status=('pass' if max(values) == 0 else 'miss') if metric == 'unexpected_returns' else ('measured' if measured else 'not measured'),
+                raw=cohort+'/boots', notes=notes))
+    with master.open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator=chr(10))
+        writer.writeheader();writer.writerows(rows)
+    print(json.dumps(dict(cohort=cohort, cells=sum(len(v) for v in groups.values()),
+                          groups=len(groups), totals=totals), indent=2))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('step', choices=('build', 'prepare_controller', 'prepare', 'prepare_version', 'boots'))
+    parser.add_argument('step', choices=('build', 'prepare_controller', 'prepare', 'prepare_version', 'boots', 'collect'))
     parser.add_argument('--inputs', type=Path, default=Path('/workspaces/plt-inputs/continuation'))
     parser.add_argument('--aot-inputs', type=Path, default=Path('/workspaces/AOTDEMO-inputs'))
     parser.add_argument('--output', type=Path, default=ROOT/'results/plt-poc-2026-11-04/workers-current')
