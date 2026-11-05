@@ -134,6 +134,7 @@ def captures(config):
     entries = json.loads((Path(config['output'])/'entries.json').read_text())
     selected = [entry for entry in entries if entry['target'] in settings['targets']]
     prepare_image(selected, inputs, frame_reader=frames)
+    (inputs/'entries.json').write_text(json.dumps(selected)+'\n')
     prepare_export(inputs, inputs/'export')
     for arm in ('before', 'after'):
         folder = output/('export-'+arm)
