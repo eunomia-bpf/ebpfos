@@ -57,11 +57,14 @@ def assets():
     command('fio-build',['make','-j4'],cwd=fio)
     shutil.copyfile(fio/'fio',DATA/'fio')
     tree=SCRATCH/'tree';tree.mkdir(exist_ok=True)
-    command('payload',['dd','if=/dev/zero','of='+str(tree/'payload'),'bs=1M',
-                       'count='+str(CONFIG['file_mib'])])
+    # mke2fs -d represents an all-zero payload as holes. Keep actual data blocks.
+    with (tree/'payload').open('wb') as stream:
+        block=b'\x5a'*(1024*1024)
+        for _ in range(CONFIG['file_mib']):stream.write(block)
     image=DATA/'disk.raw'
     command('disk-size',['truncate','-s','320M',image])
     command('filesystem',['mkfs.ext4','-q','-F','-d',tree,image])
+    command('filesystem-stat',['debugfs','-R','stat /payload',image])
     shutil.rmtree(tree)
     print('E4 setup complete',flush=True)
 
