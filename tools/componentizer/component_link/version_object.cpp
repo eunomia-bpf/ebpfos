@@ -89,8 +89,11 @@ int main(int argc, char **argv) {
   if (function.isDeclaration()) continue;
   bool privateChain=!chainRoots.empty() && !chainRoots.count(function.getName().str());
   if (!prefix.empty()) function.setName(prefix+function.getName());
-  if (privateChain) function.setLinkage(llvm::GlobalValue::InternalLinkage);
-  if (privateChain || (inlineInternal && function.hasLocalLinkage())) {
+  if (privateChain) {
+   function.setLinkage(llvm::GlobalValue::InternalLinkage);
+   function.removeFnAttr(llvm::Attribute::NoInline);
+  }
+  if (inlineInternal && function.hasLocalLinkage()) {
    function.removeFnAttr(llvm::Attribute::NoInline);
    function.addFnAttr(llvm::Attribute::AlwaysInline);
   }
