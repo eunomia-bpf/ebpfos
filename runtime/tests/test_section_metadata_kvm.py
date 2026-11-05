@@ -241,7 +241,7 @@ define i64 @root(i64 %x) !dbg !11 {
     provider = """define fastcc i64 @helper(i64 %x, ptr %p, i1 %b) !dbg !10 {
  %inline = call i64 @inline_add(i64 %x), !dbg !31
  %input = sub i64 %inline, 7
- %v = call i64 @outlined_scalar(i64 %input)
+ %v = call i64 @outlined_scalar(i64 %input), !dbg !31
  %nonnull = icmp ne ptr %p, null
  %a = zext i1 %nonnull to i64
  %not = xor i1 %b, true
