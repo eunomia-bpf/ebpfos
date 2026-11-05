@@ -64,6 +64,23 @@ def main():
         run('clang', work / 'driver.c', work / 'linked.bc', '-o', work / 'linked')
         run(work / 'linked')
         run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', work / 'linked.bc', '-o', work / 'linked.o')
+        # Native startup and kernel units can retain different address models
+        # after successful BPF emission. Their BPF composition shares one.
+        for name, model, body in (
+                ('model_root', 2, 'declare i64 @model_leaf(i64)\n'
+                 'define i64 @model_root(i64 %x) { %v = call i64 @model_leaf(i64 %x) ret i64 %v }'),
+                ('model_leaf', 1, 'define i64 @model_leaf(i64 %x) { %v = add i64 %x, 7 ret i64 %v }')):
+            (work/(name+'.ll')).write_text('target triple = "bpfel"\n'+body+'\n'
+                '!llvm.module.flags = !{!0}\n'
+                '!0 = !{i32 1, !"Code Model", i32 '+str(model)+'}\n')
+            run('llvm-as', work/(name+'.ll'), '-o', work/(name+'.bc'))
+        (work/'models.tsv').write_text('function\tunit\n'+''.join(
+            name+'\t'+str(work/(name+'.bc'))+'\n' for name in ('model_root', 'model_leaf')))
+        (work/'models.members').write_text('model_root\nmodel_leaf\n')
+        run(args.linker.resolve(), '--units', work/'models.tsv', '--compiled-units',
+            '--members', work/'models.members', '--entry', 'model_root',
+            '--out', work/'models.bc', '--graph', work/'models.calls.tsv')
+        run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', work/'models.bc', '-o', work/'models.o')
         (work / 'selection').write_text(ids['root'] + '\n')
         run(*command, '--out', work / 'closure', '--closure', '--selection-file', work / 'selection')
         closure = next(row for row in csv.DictReader((work / 'closure/functions.tsv').open(), delimiter='\t')
