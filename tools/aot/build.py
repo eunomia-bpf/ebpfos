@@ -21,7 +21,14 @@ def compile_pass(source, output, *, plugin=True, libraries=('core', 'passes'), e
     name = Path(source).stem.replace('_', '-')
     if name == 'source-declarations':
         name = 'aot-source-declarations'
-    return toolchain.install(name + ('.so' if plugin else ''), output)
+    options = {}
+    for flag in extra_flags:
+        flag = str(flag)
+        if flag.endswith('.a'):
+            options['library'] = Path(flag)
+        elif flag.startswith('-I') and flag.endswith('/tools/lib'):
+            options['kernel_source'] = Path(flag[2:]).parent.parent
+    return toolchain.install(name + ('.so' if plugin else ''), output, **options)
 
 
 def compiler_flags(inputs, plugin, producer, link_only, native_ir=None):
