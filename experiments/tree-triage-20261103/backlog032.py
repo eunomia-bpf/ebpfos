@@ -19,11 +19,11 @@ from tools.kvm_guest import wait_for_guest_memory
 class GuestOptions:
     def __init__(self, mode):
         self.mode = mode
+        self.calls = []
+
     @pytest.fixture
     def guest_arguments(self):
         return self.arguments
-
-        self.calls = []
 
     def pytest_addoption(self, parser):
         parser.addoption('--kernel-image', type=Path)
