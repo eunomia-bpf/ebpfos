@@ -69,6 +69,12 @@ def compare_shells(source, output):
             if b'${2:?libbpf static archive required}' in current:
                 arguments.append(str(archive))
             commands.append((name, inventory.parent.name.replace('_', '-'), operation, arguments))
+    encoder = recipes / 'scripts/build-pahole-globals.sh'
+    originals[encoder] = encoder.read_bytes()
+    encoder.write_bytes(subprocess.check_output(['git', 'show',
+        '13be06041c^:scripts/build-pahole-globals.sh'], cwd=ROOT))
+    commands.append(('pahole', None, 'scripts/build-pahole-globals.sh',
+                     [str(output / 'pahole')]))
     snapshots = {}
     results = []
     for phase in ('old', 'new'):
@@ -78,15 +84,17 @@ def compare_shells(source, output):
         for name, area, operation, arguments in commands:
             log = output / (name + '-' + phase + '.log')
             with log.open('w') as stream:
-                completed = subprocess.run([sys.executable, recipes / 'tools/compiler.py',
-                    area, operation, *arguments], cwd=recipes, stdout=stream,
-                    stderr=subprocess.STDOUT)
+                command = ([sys.executable, recipes / 'tools/compiler.py', area, operation]
+                           if area else ['sh', recipes / operation])
+                completed = subprocess.run([*command, *arguments], cwd=recipes, stdout=stream,
+                                           stderr=subprocess.STDOUT)
             if completed.returncode:
                 results.append(dict(command=name, phase=phase, error=completed.returncode, log=str(log)))
                 (output / 'shells.json').write_text(json.dumps(results, indent=2) + '\n')
                 continue
             destination = Path(arguments[0])
-            binaries = [destination] if destination.is_file() else sorted(destination.rglob('*'))
+            binaries = ([destination / 'build/pahole'] if area is None else
+                        [destination] if destination.is_file() else sorted(destination.rglob('*')))
             for binary in binaries:
                 if not binary.is_file() or binary.read_bytes()[:4] != b'\x7fELF':
                     continue
