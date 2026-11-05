@@ -2277,3 +2277,65 @@ row to hold across captured kernel cohorts. Changing only the backend fallback
 would still select a potentially different archive. The source commit carries
 this handoff; no part of that foreign draft is changed or committed. The active
 rung6 preparation's protected census/export/runtime code is also untouched.
+
+## BACKLOG-032: execute the existing section recipe checks
+
+The approved row still holds: the section recipe supplies SECTION_EXPORT_DRIVER
+and SECTION_SOURCE_COMPILER, but two existing positive KVM checks require the
+separate SECTION_SYMBOL_EXPORT_DRIVER, WK_NATIVE_CODEGEN and census-compiler
+names. The unchanged recipe skips both. Source dea30809e6 gives those cases the
+existing shared builder fallback and supplies the two missing recipe variables
+using its retained exporter and backend. Correction7dbffe8af7 also respects the
+already-selected SECTION_SOURCE_COMPILER alias between an explicit
+SECTION_CENSUS_COMPILER override and the ordinary build fallback. No additional
+path/configuration copy for that compiler is needed. Both original test bodies
+and positive semantic assertions stay; no new test is registered. No production
+compiler, verifier or runtime check is added or restored.
+
+The test file and section config were clean before editing; only these approved
+changes are committed. Driver43d153b193 was committed before running, with the
+retained-input comparison extension7dfc9623fa committed before that comparison.
+It loads the actual recipe, clears ambient census/export/backend variables,
+overrides only the private build-cache root and invokes exactly the existing
+cases. The focused pytest options avoid unrelated shared autouse builds and
+TEST's uncommitted receipt-writer plugin; those owner drafts are untouched.
+The existing host packaging case also matches its HEAD AST despite unrelated
+LINK drafts elsewhere in test_census.py.
+
+| Focused result | Observation |
+|---|---|
+| Original recipe | Both existing cases skipped in0.25s |
+| Initial current-census/retained-recipe run | 1 pass;1 fail in145.09s; constant initializer reaches actual JIT/link/execution; no-DI exporter exits1 with BPF load -22 and native extern/BTF lookup diagnostics |
+| Controlled retained census comparison | Same no-DI case and image/backend pass in28.99s with the recipe's recorded census tool |
+| Final recipe with existing compiler alias | Both existing KVM cases pass in131.71s; no SECTION_CENSUS_COMPILER override |
+| Existing host boot-body/Native-call packaging case | 1 pass in29.52s with the current shared builder |
+| Final guest results | Both actual exporter rc0; Native and JIT executables rc0 with identical output in each case |
+| Resource preflight | Initial run20GiB; retained comparison21GiB; final cases22/21GiB available; private data below15GB |
+
+The first actual run establishes that the newly built census and historical
+backend/image are not interchangeable for this no-DI fixture. The kernel/libbpf
+log includes an invalid dummy_ksym VAR type and failed kernel-function BTF
+lookup. Switching only to the recorded census tool makes the same case pass.
+This is a compatibility observation for that retained setup, not attribution
+of a general current-compiler/kernel regression. The fix reuses the existing
+recipe-selected compiler rather than changing the test, accepting a failure,
+adding a refusal, or restoring a deleted checker. Unconfigured callers still
+use the shared builder. The current-builder constant test and host packaging
+case pass; a complete current-image no-DI qualification is not inferred.
+
+Final actual KVM execution consists of four guests: export and native/JIT
+execution for each existing case. The no-DI case retains real BTF and the
+original init-section body calling native __sw_hweight64;1024 existing input
+iterations agree with native popcount. The constant case imports the original
+initializer and its100 existing signed inputs agree with native. Both exercise
+the real retained section image, exporter and backend recorded in config;
+no whole-image Source/build/boot, universal equivalence or measurement is claimed.
+
+Run committed backlog032.py --mode after with a private --output. It applies
+the section recipe's existing environment, leaves the dedicated census override
+unset and records actual pytest outcomes. The explicit --census-compiler and
+--test options reproduce the retained comparison. The before summary records
+the pre-edit recipe, not a passing execution. Raw data is under
+/var/tmp/tree-backlog032 and may retire after this extract is pushed; all
+retained SECTION inputs stay in place. The final code and recipe pass focused
+checks; no host-test count increase or full test invocation occurs.
