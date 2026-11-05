@@ -4122,18 +4122,24 @@ Two real defects remained. LAYOUT `af92f76473` rewrote three whole-image
 consumers to `archive/experiments/p-asm-files` while the preparation inputs
 stayed live, which raised `PreparationInputsMissing` before any compilation and
 import failure in the scoped controller; `3be94e7562` restores the live paths
-and keeps both prefixes in the hub/watch key. LIVE `234cd85765` strips the
-codegen object before the cache stores it, so the cache keeps the raw and
-compact object blobs and the retained-blob subset assertion fails on main but
-passes at its parent.
+and keeps both prefixes in the hub/watch key. LIVE `234cd85765` stripped each
+codegen object after the `lower/codegen` record had stored it, so the cache
+kept the raw and compact bytes of every compiled unit and the retained-blob
+subset assertion failed on main while passing at its parent. LIVE
+`c0109d0675` moves that strip into the cache store boundary through
+`Cache.output_transforms`, deletes the now-redundant consumer strip, and
+restates the scratch-loss fixture with the streaming submission window
+(`jobs=3`, since `df96a8d2fb` submits only `jobs` units up front). After it the
+compiler suite is again 55 of 56 with the pre-existing loop refusal,
+`test_compile_class.py` passes 9/9, and each retained source/IR/object has
+exactly one blob and no debug sections.
 
 Limits: the parent replay is an isolated-tree host run with the live kernel
 headers, not a pristine historical whole-kernel run; the regression matrix and
 the guest function checks were not run in this turn (guest checks wait for
-rung6 to release the test lock). One repair is mine, stated above; no deleted
-check was restored and no test code changed.
+rung6 to release the test lock). Two repairs are mine, stated above
+(`3be94e7562`, `c0109d0675`); no deleted check was restored.
 
-Conclusion: the launcher regression is closed by DEDUP, the path defect is
-fixed and pushed, and the remaining new failure belongs to LIVE `234cd85765`.
-Handed off with raw evidence; own scratch under `/var/tmp` holds no shared
-state.
+Conclusion: the launcher regression is closed by DEDUP, both real defects are
+fixed and pushed, and no failure from this window remains unattributed. Handed
+off with raw evidence; own scratch under `/var/tmp` holds no shared state.

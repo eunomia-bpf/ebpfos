@@ -376,9 +376,11 @@ test-20261104T192053Z,matched REP normal/load and fault instruction controls; ow
 test-20261104T192832Z,real AOT owner SIGKILL physical rollback and independent retry; owner KVM,pass,10.225884,results/test-20261104T192832Z/owner-receipts.json,LIVE68f49c5f4d
 test-20261104T192832Z,source-matched callback address paired load/refusal; owner KVM,pass,20.76,results/test-20261104T192832Z/owner-receipts.json,VABI9087e2094e; baseline82.81s
 test-20261104T193036Z,official may_goto loop and pointer-walk KVM after shared header staging,pass,24.270688,results/test-20261104T193036Z/receipt-summary.json,TEST after TREEfd20c7b28b
-test-host-20261105T044657Z,direct venv lit executable configures and runs compiler cases (ir_loops, contained_graph),pass,9.03,results/test-host-20261105T044657Z/followup-20261105T0935Z/lit-head-full.log,DEDUP8642968589 closed by c9223fe55b
-test-host-20261105T044657Z,full compiler lit suite on main 78bfdf537f (56 discovered),fail,897.43,results/test-host-20261105T044657Z/followup-20261105T0935Z/lit-head-full.log,pre-existing scope E repeat refusal
-test-host-20261105T044657Z,scope__test_loops verbose refusal (test-scope-loops exit 3),fail,6.49,results/test-host-20261105T044657Z/followup-20261105T0935Z/lit-head-loops-verbose.log,pre-existing existing-loop-contract refusal
-test-host-20261105T044657Z,tools.eval.whole_image cache suite after live preparation path repair,pass,15.80,results/test-host-20261105T044657Z/followup-20261105T0935Z/cache-suite-head.log,TEST3be94e7562
-test-host-20261105T044657Z,source-set native-layout compile stages on main 78bfdf537f,fail,111.50,results/test-host-20261105T044657Z/followup-20261105T0935Z/compile-class-head.log,LIVE234cd85765
+test-host-20261105T044657Z,direct venv lit executable configures and runs compiler cases,pass,2.65,results/test-host-20261105T044657Z/followup-20261105T0935Z/lit-head-full.log,DEDUP8642968589 closed by c9223fe55b
+test-host-20261105T044657Z,full compiler lit suite after the codegen strip relocation,56 cases 55 pass,197.84,results/test-host-20261105T044657Z/followup-20261105T0935Z/lit-strip-fix-full.log,pre-existing scope E repeat refusal
+test-host-20261105T044657Z,scope__test_loops verbose refusal (test-scope-loops exit 3),fail,6.49,results/test-host-20261105T044657Z/followup-20261105T0935Z/lit-head-loops-verbose.log,pre-existing refusal
+test-host-20261105T044657Z,tools.aot.test_compile_class.py after the codegen strip relocation,pass,62.16,results/test-host-20261105T044657Z/followup-20261105T0935Z/compile-class-head.log,LIVEc0109d0675
+test-host-20261105T044657Z,tools.aot.test_compile_class.py at HEAD 78bfdf537f,7 failed 2 passed,71.22,results/test-host-20261105T044657Z/followup-20261105T0935Z/compile-class-head.log,LIVE234cd85765
+test-host-20261105T044657Z,test_cache.py and test_batch.py with the strip relocation,pass,63.71,results/test-host-20261105T044657Z/followup-20261105T0935Z/cache-suite-head.log,LIVEc0109d0675
+test-host-20261105T044657Z,tools.eval.whole_image cache suite after the live preparation path repair,pass,15.80,results/test-host-20261105T044657Z/followup-20261105T0935Z/cache-suite-head.log,TEST3be94e7562
 test-host-20261105T044657Z,source-set native-layout compile stages at LIVE parent 23c717dc8d,pass,311.95,results/test-host-20261105T044657Z/followup-20261105T0935Z/compile-class-head.log,LIVE234cd85765
