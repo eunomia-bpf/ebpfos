@@ -40,6 +40,21 @@ NOINLINE unsigned record_outer(const struct scalar_record *value)
  return record_reader(value);
 }
 #endif
+#if CASE == 16
+struct {
+ __uint(type,BPF_MAP_TYPE_ARRAY);
+ __uint(max_entries,1);
+ __type(key,unsigned);
+ __type(value,unsigned long);
+} prefixes SEC(".maps");
+struct flexible_record { void *prefix; unsigned tail[]; };
+// An explicit bounded-memory interface keeps this extent-negative control
+// separate from the independently optional untrusted scalar probe profile.
+NOINLINE unsigned flexible_reader(const struct flexible_record *value TAG("arg:nonnull"))
+{
+ return *(const volatile unsigned *)&value->tail[0];
+}
+#endif
 #if CASE == 12
 struct protected_cell { struct bpf_spin_lock lock; unsigned value; };
 struct {
@@ -131,6 +146,11 @@ SEC("syscall") int control(void *context)
  return oversized((const oversized_object *)&small);
 #elif CASE == 14
  return record_outer(&record);
+#elif CASE == 16
+ unsigned key=0;
+ unsigned long *prefix=bpf_map_lookup_elem(&prefixes,&key);
+ if(!prefix)return 0;
+ return flexible_reader((const struct flexible_record *)prefix);
 #else
  return outer(&data);
 #endif
