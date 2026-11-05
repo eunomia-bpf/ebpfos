@@ -37,3 +37,12 @@ def thread_map(function, items, *, jobs=None):
             yield results
         finally:
             results.close()
+
+
+@contextmanager
+def file_lock(path, operation=None):
+    """Hold a flock on the existing append-mode lock file until it closes."""
+    import fcntl
+    with Path(path).open('a') as stream:
+        fcntl.flock(stream, fcntl.LOCK_EX if operation is None else operation)
+        yield stream

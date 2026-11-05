@@ -14,6 +14,7 @@ import uuid
 import time
 
 from tools.eval.function_table import atomic
+from tools.common import file_lock
 
 ROOT = Path(__file__).resolve().parents[2]
 HOME = Path('/workspaces/store/queue')
@@ -28,8 +29,7 @@ def client(home, *args):
 def start(home=HOME):
     home = Path(home)
     home.mkdir(parents=True, exist_ok=True)
-    with (home/'submit.lock').open('a') as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+    with file_lock(home/'submit.lock') as lock:
         try:
             return json.loads(client(home, 'status', '--json'))
         except subprocess.CalledProcessError:
@@ -71,8 +71,7 @@ def submit(spec, *, home=HOME, lane=None):
     encoded = json.dumps(spec, sort_keys=True)
     key = hashlib.sha256(encoded.encode()).hexdigest()
     home = Path(home)
-    with (home/'submit.lock').open('a') as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+    with file_lock(home/'submit.lock') as lock:
         tasks = json.loads(client(home, 'status', '--json'))['tasks']
         for identity, task in tasks.items():
             if task['label'] == key and 'Done' not in task['status']:
@@ -126,8 +125,7 @@ def run(request, home=HOME):
     home, request = Path(home), Path(request)
     spec = json.loads(request.read_text())
     key, trial = spec['key'], request.parent
-    with (home/key/'run.lock').open('a') as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+    with file_lock(home/key/'run.lock') as lock:
         while True:
             memory = subprocess.check_output(['free', '-g'], text=True)
             free = int(memory.splitlines()[1].split()[-1])

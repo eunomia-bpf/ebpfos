@@ -8,6 +8,7 @@ from pathlib import Path
 import subprocess
 import sys
 import time
+from tools.common import file_lock
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'tools/eval/whole_image'))
@@ -45,21 +46,20 @@ def main():
     selection = json.loads(gzip.decompress(args.selection.read_bytes()))
     from publication import index_ready
     from owned_rows import _publish_reserved
-    priority = (ROOT / '.build/wk-whole-kernel/publication-owned.lock').open('a')
-    fcntl.flock(priority, fcntl.LOCK_EX)
-    while True:
-        try:
-            index_ready(ROOT)
-            verify_selection(ROOT, selection)
-            commit = _publish_reserved(ROOT, selection['paths'], selection['row_edits'], selection['note'],
-                patch_edits={path: value.encode() for path, value in selection.get('patch_edits', {}).items()},
-                coalesce_pending=True, pending_whole_files=('experiments/wk-whole-kernel/STATUS.md',))
-            args.receipt.write_bytes(gzip.compress(json.dumps(dict(commit=commit, pushed=True)).encode()))
-            print(json.dumps(dict(commit=commit, pushed=True)), flush=True)
-            return
-        except RuntimeError:
-            # The existing helper removes stale locks. Fresh Git activity is
-            # retried without staging a different or newly generated report.
-            if not (ROOT / '.git/index.lock').exists():
-                raise
-            time.sleep(10)
+    with file_lock(ROOT / '.build/wk-whole-kernel/publication-owned.lock'):
+        while True:
+            try:
+                index_ready(ROOT)
+                verify_selection(ROOT, selection)
+                commit = _publish_reserved(ROOT, selection['paths'], selection['row_edits'], selection['note'],
+                    patch_edits={path: value.encode() for path, value in selection.get('patch_edits', {}).items()},
+                    coalesce_pending=True, pending_whole_files=('experiments/wk-whole-kernel/STATUS.md',))
+                args.receipt.write_bytes(gzip.compress(json.dumps(dict(commit=commit, pushed=True)).encode()))
+                print(json.dumps(dict(commit=commit, pushed=True)), flush=True)
+                return
+            except RuntimeError:
+                # The existing helper removes stale locks. Fresh Git activity is
+                # retried without staging a different or newly generated report.
+                if not (ROOT / '.git/index.lock').exists():
+                    raise
+                time.sleep(10)

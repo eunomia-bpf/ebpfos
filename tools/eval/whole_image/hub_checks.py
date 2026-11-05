@@ -20,6 +20,7 @@ import traceback
 from datetime import datetime, timezone
 
 from tools import toolchain
+from tools.common import file_lock
 
 ROOT = Path(__file__).resolve().parents[3]
 HERE = ROOT / 'archive/experiments/wk-whole-kernel'
@@ -603,9 +604,8 @@ def main():
     if args.watch and (args.hub or args.kernel_build):
         parser.error('candidate image/hub selection applies to one scoped check')
     if args.watch:
-        lock=(ROOT/'.build/wk-hub-checks.lock').open('a')
-        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        watch(args.parent.resolve())
+        with file_lock(ROOT/'.build/wk-hub-checks.lock', fcntl.LOCK_EX|fcntl.LOCK_NB):
+            watch(args.parent.resolve())
     else:
         revision=git('rev-parse',args.revision or 'refs/remotes/origin/main');subprocess.run(['git','merge-base','--is-ancestor',revision,'refs/remotes/origin/main'],cwd=ROOT,check=True)
         check(revision,latest_prepared_parent(args.parent.resolve()),args.kernel_build.resolve() if args.kernel_build else None)

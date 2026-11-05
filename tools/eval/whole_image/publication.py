@@ -9,6 +9,7 @@ import tempfile
 from pathlib import Path
 import subprocess
 import time
+from tools.common import file_lock
 
 
 def git_running():
@@ -77,8 +78,7 @@ def save(path, state):
 def locked(root):
     path = state_path(root)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.with_suffix('.lock').open('a') as stream:
-        fcntl.flock(stream, fcntl.LOCK_EX)
+    with file_lock(path.with_suffix('.lock')) as stream:
         yield path
 
 

@@ -7,6 +7,7 @@ import os
 import json
 from pathlib import Path
 import subprocess
+from tools.common import file_lock
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -19,8 +20,7 @@ def build_library(work, *, kernel_source=None):
     bpf.mkdir(exist_ok=True)
     archive = bpf/'libbpf.a'
     library = work/'libcomponent.so'
-    with (work/'build.lock').open('a') as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+    with file_lock(work/'build.lock') as lock:
         # SDK copies can retain timestamps older than objects from another SDK.
         subprocess.run(['make', '-B', '-s', '-C', kernel/'tools/lib/bpf',
                         'OUTPUT='+str(bpf)+'/', 'EXTRA_CFLAGS=-fPIC', str(archive)], check=True)

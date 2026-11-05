@@ -18,6 +18,7 @@ import subprocess
 import tarfile
 import tempfile
 from tools.common import thread_map
+from tools.common import file_lock
 
 ROOT = Path(__file__).resolve().parents[3]
 SOURCE = re.compile(r'/workspaces/repository/\.build/.*?/sources/([0-9a-f]{40})/')
@@ -90,8 +91,7 @@ def snapshot(root, revision, destination, patches=(), kernel_patches=()):
             os.chmod(directory, 0o700)
         shutil.rmtree(path)
 
-    with destination.with_name(destination.name+'.lock').open('a') as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+    with file_lock(destination.with_name(destination.name+'.lock')) as lock:
         if destination.exists():
             existing = json.loads((destination/'source-state.json').read_text())
             if existing != state:

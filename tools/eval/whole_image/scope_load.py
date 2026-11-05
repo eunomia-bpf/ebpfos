@@ -12,6 +12,7 @@ import sys
 import shutil
 import uuid
 import tarfile
+from tools.common import file_lock
 
 CODE=Path(__file__).resolve().parent
 ROOT=CODE.parents[2]
@@ -75,8 +76,7 @@ def load(build,run,indices,number,work,cache=None,context=None,protocols=None,co
 def verify(build,run,indices,rows,work,jobs=2,batch_size=32):
     # Preparation and a ready-object reader may overlap. Serialize only the
     # guest/cache phase so the final join can reuse finished loads.
-    with (run/'scope-load.lock').open('a')as lock:
-        fcntl.flock(lock,fcntl.LOCK_EX)
+    with file_lock(run/'scope-load.lock')as lock:
         return verify_locked(build,run,indices,rows,work,jobs,batch_size)
 
 

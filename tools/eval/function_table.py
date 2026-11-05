@@ -15,6 +15,7 @@ import tarfile
 import tempfile
 import time
 import xml.etree.ElementTree as ET
+from tools.common import file_lock
 
 ROOT = Path(__file__).resolve().parents[2]
 ACTIVE = ContextVar('function_receipt', default=None)
@@ -58,8 +59,7 @@ def observe(kind, **fields):
         # Production commands use subprocesses; retain their actual guest
         # observations in TEST's same receipt rather than losing the context.
         try:
-            with Path(os.environ['EBPFOS_FUNCTION_EVENTS']).open('a') as stream:
-                fcntl.flock(stream, fcntl.LOCK_EX)
+            with file_lock(Path(os.environ['EBPFOS_FUNCTION_EVENTS'])) as stream:
                 stream.write(json.dumps(event)+'\n')
         except Exception as error:
             print('function receipt observation: '+str(error), file=sys.stderr)
@@ -493,8 +493,7 @@ def refresh(root=ROOT, output=None, *, importing=False):
     output = Path(output) if output else root/'docs/function-status.md'
     lock = root/'.build/function-table.lock'
     lock.parent.mkdir(parents=True, exist_ok=True)
-    with lock.open('a') as stream:
-        fcntl.flock(stream, fcntl.LOCK_EX)
+    with file_lock(lock) as stream:
         text = render(root, output, read_receipts(root, importing=importing))
         if not output.exists() or output.read_text() != text:
             atomic(output, text)
