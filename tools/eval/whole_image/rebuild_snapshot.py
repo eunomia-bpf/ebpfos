@@ -355,7 +355,7 @@ def gc(home=None, *, dry_run=False):
                 except BlockingIOError:
                     active = True
             success = isinstance(task['status'],dict) and task['status'].get('Done',{}).get('result') == 'Success'
-            record = dict(spec=spec,work=work,request=request)
+            record = dict(spec=spec,work=work,request=request,active=active)
             records.append(record)
             if active or (success and argv and '--to' not in argv):
                 kept.append(record)
@@ -374,7 +374,7 @@ def gc(home=None, *, dry_run=False):
                 if value.startswith('/'): yield Path(value)
         protected = {record['work'] for record in kept}
         for record in kept:
-            protected.update(paths(record['spec']))
+            protected.update(paths(dict(record['spec'],scratch=None)))
         for pin in (store/'pins').glob('*.json'):
             protected.update(paths(json.loads(pin.read_text())))
         def pinned(path):
@@ -385,7 +385,7 @@ def gc(home=None, *, dry_run=False):
             before = len(protected)
             for record in records:
                 if record['work'] == home/record['spec']['key']/'work' and pinned(record['work']):
-                    protected.update(paths(record['spec']))
+                    protected.update(paths(dict(record['spec'],scratch=None)))
             if len(protected) == before:
                 break
         candidates = list((store/'snapshots').glob('*/source-state.json'))
@@ -402,7 +402,7 @@ def gc(home=None, *, dry_run=False):
                 if not dry_run: blob.unlink()
         for record in records:
             scratch = Path(record['spec'].get('scratch',Path('/var/tmp/ebpfos')/record['spec']['key']/record['request'].parent.name))
-            if record not in kept and scratch.exists():
+            if not record['active'] and scratch.exists() and not pinned(scratch):
                 removed.append(str(scratch))
                 if not dry_run: shutil.rmtree(scratch)
     return removed

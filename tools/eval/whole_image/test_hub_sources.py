@@ -124,7 +124,9 @@ class JobSourceSnapshot(unittest.TestCase):
                 saved.parent.mkdir(parents=True,exist_ok=True)
                 cohort = home/key_/'work'
                 cohort.mkdir(exist_ok=True)
-                spec = dict(key=key_,snapshot=str(snapshot_),argv=['--rung','01-minimal'])
+                scratch = base/'scratch'/key_
+                scratch.mkdir(parents=True)
+                spec = dict(key=key_,snapshot=str(snapshot_),argv=['--rung','01-minimal'],scratch=str(scratch))
                 saved.write_text(json.dumps(spec))
                 tasks[identity] = dict(label=key_,status=status,
                     command='python -m tools.jobs run '+str(saved))
@@ -138,6 +140,8 @@ class JobSourceSnapshot(unittest.TestCase):
             self.assertFalse(shared.parent.exists())
             self.assertFalse((home/'ended/work').exists())
             self.assertTrue((home/'producer/work').exists())
+            self.assertFalse((base/'scratch/producer').exists())
+            self.assertTrue((base/'scratch/active').exists())
             # The production source is read-only; restore fixture permissions only
             # so TemporaryDirectory can delete its own ended test outputs.
             for captured in (source,active):
