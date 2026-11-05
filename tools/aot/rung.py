@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def submit_rung(args, *, root=ROOT, home=None):
     import base64, hashlib
-    from tools.queue import HOME, submit
+    from tools.jobs import HOME, submit
     home = HOME if home is None else home
     revision = subprocess.check_output(['git', 'rev-parse', args.commit],
                                        cwd=root, text=True).strip()

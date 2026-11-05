@@ -31,7 +31,7 @@ def start(home=HOME):
             return
         except subprocess.CalledProcessError:
             pass
-        callback = shlex.join([sys.executable, '-m', 'tools.queue', 'callback',
+        callback = shlex.join([sys.executable, '-m', 'tools.jobs', 'callback',
                                '{{ id }}', '--home', str(home)])
         atomic(home/'pueue.yml', json.dumps(dict(
             shared=dict(pueue_directory=str(home/'pueue'), runtime_directory=str(home/'pueue')),
@@ -73,7 +73,7 @@ def submit(spec, *, home=HOME):
             if task['label'] == key and 'Done' not in task['status']:
                 raise RuntimeError('key already queued: '+key+' (Pueue '+identity+')')
         request = home/key/'trials'/str(time.time_ns())/'request.json'
-        command = shlex.join([sys.executable, '-m', 'tools.queue', 'run', str(request), '--home', str(home)])
+        command = shlex.join([sys.executable, '-m', 'tools.jobs', 'run', str(request), '--home', str(home)])
         identity = client(home, 'add', '--stashed', '--print-task-id', '--group',
                           spec.get('group', 'heavy'), '--priority', spec['priority'],
                           '--label', key, '--working-directory', ROOT, command).strip()

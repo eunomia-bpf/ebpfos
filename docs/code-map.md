@@ -41,7 +41,7 @@ than a second source of module ownership.
 | Replace native sections during the normal image link | [tools/aot/ld.py](../tools/aot/ld.py) |
 | Export verifier/JIT output for AOT linking | [runtime/aot/image_export.c](../runtime/aot/image_export.c) |
 | Run native/AOT workload comparisons | [tools/eval/whole_image/image_workloads.py](../tools/eval/whole_image/image_workloads.py) |
-| Admit keyed builds through Pueue and retain completion receipts | [tools/queue](../tools/queue/) |
+| Admit keyed builds through Pueue and retain completion receipts | [tools/jobs](../tools/jobs/) |
 | Run the declared measurement pipeline | [tools/eval/measure.py](../tools/eval/measure.py) |
 | Generate function results from TEST and MEASURE receipts | [tools/eval/function_table.py](../tools/eval/function_table.py), [tools/eval/function_receipts.py](../tools/eval/function_receipts.py) |
 | Build QEMU commands, transport guest inputs and collect KVM output | [tools/kvm_guest/](../tools/kvm_guest/), with shared commands in `command.py` |
