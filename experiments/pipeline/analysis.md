@@ -78,3 +78,23 @@ a complete rung acceptance. Task 3 did resume after the actual container loss,
 but that startup was manual; it later failed at export A. The coordinator's
 existing restart hook now starts the daemon, and a full unattended container
 restart plus rung A/B acceptance remains unproven.
+
+## Export failure differential, 2026-11-05
+
+The same real task-3 batch-000, driver, prepared objects, pools and original
+kernel image were replayed with guest package `a5a0a0b9bdae39145e06a4df1be154fc229badf6`
+(the parent of `a7dc517ece`), then guest package `ce64deeabc`. Both launched,
+returned an output archive, and exited with `run kernel fault`. Both kernel
+transcripts identify a NULL read at address `0xa8` in
+`do_check_insn+0x811/0x2b70`. The saved Native image maps that site through
+`btf_type_by_id` and `native_callable_proto` to `check_callx`.
+
+This establishes an older kernel cause for task 3's reported transport failure,
+independent of the guest deduplication. It does not establish that the repaired
+engine passes: task 5 instead timed out without guest completion. Task 5 was
+stopped after its first observed failed batches; subsequent export scheduling
+now stops at the first failed batch. No Source, preparation or pools were
+recompiled. Raw comparison and serial/kernel transcripts remain under
+`/workspaces/store/replays/rung1-guest-before-after/`. A follow-up uses the older
+guest with the repaired engine and samples its existing exporter progress and
+kernel stack to serial, preserving the exporter's exit status and inputs.

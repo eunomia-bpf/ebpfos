@@ -315,12 +315,28 @@ def export_replay(args):
             sys.modules['tools.kvm_guest'] = module
             spec.loader.exec_module(module)
         from tools.aot import export
+        if args.progress:
+            original_guest = export.guest
+            def progress_guest(work,out,image,files,launch,label,**options):
+                lines = launch.splitlines()
+                monitor = (
+                    '(while :; do /bin/busybox sleep 10; echo REPRO_EXPORT_PROGRESS >/dev/console; '
+                    '/bin/busybox tail -n 1 /output/objects/loads.csv >/dev/console 2>&1; '
+                    'for p in $(/bin/busybox pidof image_export); do '
+                    '/bin/busybox cat /proc/$p/stack >/dev/console 2>&1; done; done) &\n'
+                    'repro_watch=$!\n')
+                traced = monitor+lines[0]+'\nrepro_rc=$?\nkill "$repro_watch"\n'+(
+                    'echo "$repro_rc" > /output/export.rc\n')+'\n'.join(lines[2:])+'\n'
+                return original_guest(work,out,image,files,traced,label,**options)
+            export.guest = progress_guest
         sys.argv = ['tools.aot.export', *command]
         export.main()
         return
     root = Path.cwd()
     revisions = [('before', subprocess.check_output(['git','rev-parse',args.revision], text=True).strip()),
                  ('current', subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip())]
+    if args.only:
+        revisions = [row for row in revisions if row[0] == args.only]
     rows = []
     with tempfile.TemporaryDirectory(prefix='repro-guest-replay-') as temporary:
         for arm, revision in revisions:
@@ -339,6 +355,8 @@ def export_replay(args):
                 '--guest-source',str(destination/'tools/kvm_guest')]
             if args.kernel_image:
                 argv += ['--kernel-image', str(args.kernel_image.resolve())]
+            if args.progress:
+                argv += ['--progress']
             with (args.root/(arm+'.log')).open('w') as log:
                 rc = subprocess.run(argv, stdout=log, stderr=subprocess.STDOUT).returncode
             rows.append(dict(arm=arm, guest_commit=revision, returncode=rc))
@@ -361,6 +379,8 @@ def main():
             sub.add_argument('--revision', default='a7dc517ece^')
             sub.add_argument('--guest-source', type=Path)
             sub.add_argument('--arm', action='store_true')
+            sub.add_argument('--only', choices=['before','current'])
+            sub.add_argument('--progress', action='store_true')
         elif mode == 'task':
             sub.add_argument('--label', required=True)
             sub.add_argument('--gate', type=Path)
