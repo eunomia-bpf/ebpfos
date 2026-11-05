@@ -169,7 +169,8 @@ def inspect_stubs(args):
         versions = int(path.name.split('-')[1][1:])
         captured = gzip.decompress(path.read_bytes())
         entry,base,token,error = struct.unpack_from('<QQIi',captured)
-        binary = path.with_suffix('');binary.write_bytes(captured[40:552])
+        binary = args.scratch/'disassembly'/(path.parent.parent.name+'-'+path.name.removesuffix('.gz'))
+        binary.parent.mkdir(parents=True,exist_ok=True);binary.write_bytes(captured[40:552])
         log = path.with_name(path.name.replace('.bin.gz','.disassembly.txt'))
         command(['objdump','-D','-b','binary','-m','i386:x86-64','--insn-width=16',
                  '--adjust-vma='+str(base),str(binary)],log)
@@ -185,10 +186,10 @@ def inspect_stubs(args):
         pc = base;count = indirect = 0;zero = True;carry = False
         while pc in code:
             mnemonic,operands,next_pc = code[pc];count += 1
-            if mnemonic == 'cmp':
+            if mnemonic.startswith('cmp'):
                 immediate = int(operands.split(',')[0].lstrip('$'),0)
                 zero = token == immediate;carry = token < immediate
-            elif mnemonic == 'test':
+            elif mnemonic.startswith('test'):
                 # Ordinary task context has no interrupt or PF_KTHREAD bits.
                 zero = True;carry = False
             if mnemonic.startswith(('j','call')):
