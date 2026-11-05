@@ -1515,3 +1515,9 @@ Recorded 2026-11-05. AGENTS.md carries the rule. Lane DIRTY commits or deletes t
 > 现在在 Source 编译，已跑 52 分钟，A/B 还没到 干嘛编译这么久? 以后编译是不是要加速?
 
 Recorded 2026-11-05. Lane SPEED reduces per-function process starts in the Source stage, with byte-identical objects.
+
+> 不要管, 也不要轮换. 干嘛还是会 oom? 你是不是啥没搞对?
+
+> workspace 磁盘扩大 100 gb, 其中 namei_ext 64 GiB、agent-check-restore-safety 38 GiB 删掉 这两个
+
+Recorded 2026-11-05. The memory rule was never enforced: only rung 1 went through the queue. REPRO opens the queue to every heavy job with a per-process limit. The volume goes to 552 GiB after the host cleanup (spark-manage docs/configuration-decisions/2026-11-05-ebpfos-workspace-volume-552gi.md).
