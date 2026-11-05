@@ -164,6 +164,7 @@ def configured_receipts(root, *, importing=False):
         row = dict(nodeid=descriptor['nodeid'], configured=True,
                    executed_nodeid=descriptor.get('executed_nodeid', descriptor['nodeid']),
                    canonical=descriptor.get('canonical', False),
+                   result_scope=descriptor.get('result_scope', {}),
                    cohort=descriptor.get('cohort', ''), scope=descriptor.get('scope', context.get('scope', '')),
                    input_use=descriptor.get('input_use', 'unrecorded'),
                    repository=dict(commit=command.get('commit', 'unrecorded')) if isinstance(command, dict) else {},
@@ -478,7 +479,9 @@ def render(root, output, receipts):
     rows = catalog(root)
     rows += [(f'Rung {level} verified share', f'measure:verified:{level}') for level in range(1, 7)]
     rows += [(row['label'], row['nodeid']) for row in sources(root) if row.get('label')]
-    row_scopes = (load(root/'experiments/measure/function-table/config.json') or {}).get('row_scopes', {})
+    configuration = load(root/'experiments/measure/function-table/config.json') or {}
+    row_scopes = configuration.get('row_scopes', {})
+    result_scopes = configuration.get('row_result_scopes', {})
     latest = {}
     for row in receipts:
         key = row['nodeid']
@@ -514,6 +517,11 @@ def render(root, output, receipts):
             continue
         row = latest[nodeid][1]
         outcome = row.get('outcome', 'unrecorded')
+        extent = row.get('result_scope') or result_scopes.get(nodeid, {})
+        if extent and outcome in ('passed', 'failed', 'skipped', 'interrupted'):
+            outcome = extent['check']+' '+outcome
+            if extent.get('limit'):
+                outcome += '; '+extent['limit']
         summary = row.get('summary', {})
         if nodeid.startswith('measure:'):
             outcome = (str(summary.get('verified', 'unknown'))+'/'+str(summary.get('definitions', 'unknown'))+

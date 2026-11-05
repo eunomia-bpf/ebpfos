@@ -76,8 +76,16 @@
     "results/perf-2026-11-03-rung2.tar.gz"
   ],
   "row_scopes": {
+    "tools/aot/test_rung.py::test_rung_source_compiles_and_loads[5]": "No independent rung5 Source/export receipt; producer adopted retained rung4 A. Full rung acceptance pending.",
     "runtime/tests/test_default_scope_compiler_kvm.py::test_default_scope_compiler": "Finite source-protocol control: compiler-generated E tagging, untagged-program load rejection, and tagged/native return-value agreement. Design checks are pending; this receipt is not a general safety claim.",
+    "runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image": "Prepared-image container/version control and its observed scope cases; full-configuration scope coverage is not established.",
+    "runtime/tests/test_aot_live_kvm.py::test_source_live_replace[aot-entry]": "Publication, continuing-worker observations and rollback for the supplied retained image/transaction; this is not whole-image live coverage.",
     "runtime/tests/test_aot_live_kvm.py::test_source_live_replace[runtime-view]": "Configured producer runtime transaction; finite global Source evidence is reported separately below"
+  },
+  "row_result_scopes": {
+    "runtime/tests/test_default_scope_compiler_kvm.py::test_default_scope_compiler": {"check": "finite protocol control", "limit": "design checks pending"},
+    "runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image": {"check": "prepared-image per-scope control", "limit": "full-configuration coverage unestablished"},
+    "runtime/tests/test_aot_live_kvm.py::test_source_live_replace[aot-entry]": {"check": "prepared-image transaction", "limit": "whole-image live coverage unestablished"}
   },
   "receipts": [
     {
@@ -168,6 +176,7 @@
     },
     {
       "nodeid": "tools/aot/test_rung.py::test_rung_aot_boot_matches_native[5]",
+      "result_scope": {"check": "functional recheck", "limit": "full rung acceptance pending"},
       "observed_images": true,
       "status": "results/rung5-bpf/full-source/recheck-20261104T194933Z/B-status.json",
       "command": "results/rung5-bpf/full-source/recheck-20261104T194933Z/B-command.json",
@@ -194,6 +203,7 @@
     },
     {
       "nodeid": "runtime:finite-global-source",
+      "result_scope": {"check": "finite Source control", "limit": "complete runtime coverage unestablished"},
       "label": "Runtime path — finite global Source control",
       "cohort": "Matching Native1-derived ftrace capture",
       "scope": "Finite seq_putc compiled publication, native-result comparison and original-entry restoration; not complete runtime composition or inline-holder closure",

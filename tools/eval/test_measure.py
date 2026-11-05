@@ -372,6 +372,7 @@ class Measurement(unittest.TestCase):
             (root/'docs/testing.md').write_text(
                 '| Function | Marked KVM test | Scope |\n'
                 '| Compile per rung (A) | `tools/aot/test_rung.py::test_rung_source_compiles_and_loads` | corpus |\n'
+                '| AOT boot per rung (B) | `tools/aot/test_rung.py::test_rung_aot_boot_matches_native` | boot |\n'
                 '| Performance baseline | `tools/aot/test_rung.py::test_native_aot_performance_baseline` | timings |\n'
                 '| Verification | `runtime/tests/test_default_scope_compiler_kvm.py::test_default_scope_compiler` | finite protocol |\n'
                 '| Runtime path | `runtime/tests/test_aot_live_kvm.py::test_source_live_replace[runtime-view]` | live |\n')
@@ -587,6 +588,28 @@ class Measurement(unittest.TestCase):
             with patch.object(functions.subprocess, 'run', return_value=SimpleNamespace(returncode=0, stdout='published bytes')) as run:
                 self.assertEqual(functions.committed_text(root, 'fixed', 'record.csv'), 'published bytes')
             self.assertEqual(run.call_args.args[0], ['git', 'show', 'fixed:record.csv'])
+            # Partial evidence qualifies its raw outcome; it cannot silently
+            # become acceptance of a rung whose independent A is absent.
+            boot5 = 'tools/aot/test_rung.py::test_rung_aot_boot_matches_native[5]'
+            extent = dict(check='functional recheck', limit='full rung acceptance pending')
+            selected['receipts'].append(dict(nodeid=boot5, result_scope=extent,
+                                            status=str((raw/'A-status.json').relative_to(root))))
+            selected['row_result_scopes'] = {verification: dict(check='finite protocol control', limit='design checks pending')}
+            selected['row_scopes']['tools/aot/test_rung.py::test_rung_source_compiles_and_loads[5]'] = 'Adopted rung4 A; no independent rung5 receipt'
+            selected.pop('use_cases')
+            selection.write_text(json.dumps(selected))
+            functions.refresh(root)
+            text = output.read_text()
+            self.assertIn('Rung 5 B | functional recheck passed; full rung acceptance pending', text)
+            self.assertIn('Rung 5 A | no receipt | Adopted rung4 A; no independent rung5 receipt', text)
+            receipt = next(row for row in functions.read_receipts(root) if row['nodeid'] == boot5)
+            self.assertEqual(receipt['outcome'], 'passed')
+            self.assertEqual(receipt['returncode'], 0)
+            text = functions.render(root, output, [dict(receipt, outcome='failed', first_failure='real failure'),
+                                    dict(nodeid=verification, outcome='passed', receipt='raw.json')])
+            self.assertIn('functional recheck failed; full rung acceptance pending', text)
+            self.assertIn('real failure', text)
+            self.assertIn('Verification | finite protocol control passed; design checks pending', text)
 
     def test_failed_boot_and_missing_compile_receipt_are_unknown(self):
         rows = list(measure.definition_rows([dict(id='0', function='f')], {},
