@@ -11,20 +11,10 @@
     "shell": "sh",
     "source": "build-version-pass.sh"
   },
-  "build-side-fields": {
-    "kind": "shell",
-    "shell": "sh",
-    "source": "build-side-fields.sh"
-  },
   "build-object-fields": {
     "kind": "shell",
     "shell": "sh",
     "source": "build-object-fields.sh"
-  },
-  "build-core-fields": {
-    "kind": "shell",
-    "shell": "sh",
-    "source": "build-core-fields.sh"
   },
   "build-layout-types": {
     "kind": "shell",

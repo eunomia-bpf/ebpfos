@@ -701,10 +701,8 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Orchestrate the C++ BTF report tool; all type analysis stays in libbpf/C++. | [btf_report.py](../tools/componentizer/btf/btf_report.py) |
 | Internal helpers for the LLVM matching-image BTF analysis. | [btf_storage_types.h](../tools/componentizer/btf/btf_storage_types.h) |
 | Export BTF type versions and function descriptions as JSON. | [btf_versions.cpp](../tools/componentizer/btf/btf_versions.cpp) |
-| Provide build btf container implementation. | [build-btf-container.sh](../tools/componentizer/btf/build-btf-container.sh) |
 | Provide build btf tools implementation. | [build-btf-tools.sh](../tools/componentizer/btf/build-btf-tools.sh) |
 | Provide build btf types implementation. | [build-btf-types.sh](../tools/componentizer/btf/build-btf-types.sh) |
-| Provide build source return types implementation. | [build-source-return-types.sh](../tools/componentizer/btf/build-source-return-types.sh) |
 | Join component manifests with BTF field and ownership descriptions. | [field_ownership.cpp](../tools/componentizer/btf/field_ownership.cpp) |
 | Source debug types complete shapes which the image BTF did not retain. This is discovery only: neither type reader grants an execution contract. | [source_bindings.h](../tools/componentizer/btf/source_bindings.h) |
 | Carry the source return view before ordinary inlining erases the C cast. | [source_return_types.h](../tools/componentizer/btf/source_return_types.h) |
@@ -728,7 +726,6 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Provide build link units implementation. | [build-link-units.sh](../tools/componentizer/component_link/build-link-units.sh) |
 | Provide build native component implementation. | [build-native-component.sh](../tools/componentizer/component_link/build-native-component.sh) |
 | Provide build native version implementation. | [build-native-version.sh](../tools/componentizer/component_link/build-native-version.sh) |
-| Provide build operations tables implementation. | [build-operations-tables.sh](../tools/componentizer/component_link/build-operations-tables.sh) |
 | Provide build implementation. | [build.sh](../tools/componentizer/component_link/build.sh) |
 | Build the C++ finite-symbol observer using the ordinary graph fixture. | [build_symbol_result_fixture.py](../tools/componentizer/component_link/build_symbol_result_fixture.py) |
 | Compose a pure scalar policy with one existing checked stateful boundary. This checks the added code's effect shape; it is not a BPF verifier or a proof of the native boundary's semantic domain or shared-state invariants. | [call_argument_policy.cpp](../tools/componentizer/component_link/call_argument_policy.cpp) |
@@ -1177,8 +1174,6 @@ Each row names an existing source module. Search the job, data type, pass name o
 
 | Job | Module |
 |---|---|
-| Provide build semantics implementation. | [build-semantics.sh](../tools/componentizer/imports/build-semantics.sh) |
-| Provide build spin regions implementation. | [build-spin-regions.sh](../tools/componentizer/imports/build-spin-regions.sh) |
 | Analyze compiled component preemption effects; never manufacture a native caller. | [entry_context.cpp](../tools/componentizer/imports/entry_context.cpp) |
 | Read Clang's AST JSON, preserving kernel capability and cleanup metadata. | [semantics.cpp](../tools/componentizer/imports/semantics.cpp) |
 | Plain-spin candidate analysis. No native wrappers or semantic replacement. A future lowering must implement the primitive and its full eBPF closure. | [spin_regions.cpp](../tools/componentizer/imports/spin_regions.cpp) |
@@ -1264,7 +1259,6 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Provide array native reader implementation. | [array_native_reader.c](../tools/componentizer/native_set/array_native_reader.c) |
 | Check every actual address in an acyclic source selection. The leaf proof still establishes the allocation, exact member, qualifiers and lifetime; a selection itself supplies none of those facts. Keep the original value and its condition/edges, and never re-read a pointer or select a CPU here. Cycles, variable offsets, NULL and loaded… | [bound_object_consumers.h](../tools/componentizer/native_set/bound_object_consumers.h) |
 | Provide build native contexts implementation. | [build-native-contexts.sh](../tools/componentizer/native_set/build-native-contexts.sh) |
-| Provide build user contracts implementation. | [build-user-contracts.sh](../tools/componentizer/native_set/build-user-contracts.sh) |
 | Focused boundary timing diagnostic, not a replacement entry or admission gain. Every target uses this same body. The original symbol is a direct kfunc call. | [call_cost.bpf.c](../tools/componentizer/native_set/call_cost.bpf.c) |
 | Warm each loaded copy before collecting paired, alternating trials. | [call_cost.cpp](../tools/componentizer/native_set/call_cost.cpp) |
 | Inline assembly does not keep a C declaration alive in LLVM IR. Restore only the missing void(void) declaration of a registered original function from its actual image prototype. Leave all machine instructions, register outputs, DF, memory effects and stack proofs to the existing CALL machinery. | [call_declarations.h](../tools/componentizer/native_set/call_declarations.h) |
@@ -1548,8 +1542,6 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Provide buffer mov data compiler interfaces; entry points `emitBufferMovData`. | [buffer_mov_data.h](../tools/componentizer/plan/buffer_mov_data.h) |
 | r1..r5 use the ordinary x86 call ABI: RDI, RSI, RDX, RCX, R8. Check the complete window before making any address or memory access. All branches restore the original flags. DF is local to this operation. | [buffer_stos_data.h](../tools/componentizer/plan/buffer_stos_data.h) |
 | Inventory BUG/WARN callsite flags in saved component LLVM IR. | [bug_flags_round.py](../tools/componentizer/plan/bug_flags_round.py) |
-| Provide build asm files implementation. | [build-asm-files.sh](../tools/componentizer/plan/build-asm-files.sh) |
-| Provide build x86 implementation. | [build-x86.sh](../tools/componentizer/plan/build-x86.sh) |
 | Provide build implementation. | [build.sh](../tools/componentizer/plan/build.sh) |
 | List IR calls above the five-register BPF call limit without changing IR. | [call_abi_audit.cpp](../tools/componentizer/plan/call_abi_audit.cpp) |
 | Audit over-limit IR calls in saved BPF codegen failures. | [call_abi_frontier.py](../tools/componentizer/plan/call_abi_frontier.py) |
@@ -1651,8 +1643,6 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Provide build callx implementation. | [build_callx.sh](../tools/componentizer/scope/build_callx.sh) |
 | Provide build loops implementation. | [build_loops.sh](../tools/componentizer/scope/build_loops.sh) |
 | Provide build read contracts implementation. | [build_read_contracts.sh](../tools/componentizer/scope/build_read_contracts.sh) |
-| Provide build roundtrip implementation. | [build_roundtrip.sh](../tools/componentizer/scope/build_roundtrip.sh) |
-| Provide build write type aliases implementation. | [build_write_type_aliases.sh](../tools/componentizer/scope/build_write_type_aliases.sh) |
 | Preserve indirect calls in BPF. The verifier checks the actual producer of every target and the field's BTF prototype; the compiler need not find or enumerate targets. No source instruction or argument is rewritten. | [callx.cpp](../tools/componentizer/scope/callx.cpp) |
 | Preserve indirect calls in BPF. The verifier checks the actual producer of every target and the field's BTF prototype; the compiler need not find or enumerate targets. No source instruction or argument is rewritten. | [callx.h](../tools/componentizer/scope/callx.h) |
 | Provide callx test.bpf implementation; entry points `scalar_ok`, `native_oracle`, `pointer_argument`. | [callx_test.bpf.c](../tools/componentizer/scope/callx_test.bpf.c) |
