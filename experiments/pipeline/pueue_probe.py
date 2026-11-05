@@ -365,14 +365,45 @@ def export_replay(args):
 
 
 
+
+def snapshot_proof(args):
+    from tools.eval.whole_image.rebuild_snapshot import snapshot, source_files, discard
+    root = Path.cwd()
+    args.root.mkdir(parents=True,exist_ok=True)
+    captured, identities = [], {}
+    try:
+        for index, revision in enumerate((args.revision,args.other)):
+            source, state = snapshot(root,revision,args.root/str(index))
+            captured.append(source.parent)
+            entries = [dict(path='',tree=state['repository']['tree']),*state['submodules']]
+            for entry in entries:
+                for name, identity in source_files(root/entry['path'],entry['tree']):
+                    if not entry['path'] and Path(name).parts[0] in ('.build','results'):
+                        continue
+                    path = source/entry['path']/name
+                    if path.is_file() and not path.is_symlink():
+                        inode = (path.stat().st_dev,path.stat().st_ino)
+                        assert identities.setdefault(identity,inode) == inode, str(path)
+        (args.root/'proof.json').write_text(json.dumps(dict(
+            revisions=[args.revision,args.other],unchanged_files_share_inodes=True,
+            source_compile_commands=0))+'\n')
+        print('full Linux snapshots: unchanged files share inodes; no Source compilation')
+    finally:
+        for path in captured:
+            discard(path)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest='mode', required=True)
-    for mode in ('probe', 'task', 'callback', 'adapter', 'limit-task', 'export-replay'):
+    for mode in ('probe', 'task', 'callback', 'adapter', 'limit-task', 'export-replay', 'snapshot-proof'):
         sub = modes.add_parser(mode)
         sub.add_argument('--root', type=Path, required=True)
         if mode in ('probe', 'adapter'):
             sub.add_argument('--raw', type=Path, required=True)
+        elif mode == 'snapshot-proof':
+            sub.add_argument('--revision', default='HEAD')
+            sub.add_argument('--other', default='50009c0545')
         elif mode == 'export-replay':
             sub.add_argument('--command', type=Path, required=True)
             sub.add_argument('--kernel-image', type=Path)

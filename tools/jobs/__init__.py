@@ -85,7 +85,8 @@ def submit(spec, *, home=HOME, after=()):
                           spec.get('group', 'heavy'), '--priority', spec['priority'],
                           '--label', key, '--working-directory', ROOT,
                           *[arg for identity in after for arg in ('--after', identity)], '--', command).strip()
-        _atomic_path, _atomic_text = request, json.dumps(dict(spec, task=identity, key=key, cleanup=True))
+        _atomic_path, _atomic_text = request, json.dumps(dict(spec, task=identity, key=key, cleanup=True,
+            scratch=str(Path('/var/tmp/ebpfos')/hashlib.sha256(str(request).encode()).hexdigest()[:32])))
         _atomic_path = Path(_atomic_path)
         _atomic_path.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.NamedTemporaryFile(mode='w', dir=_atomic_path.parent, delete=False) as _atomic_stream:
@@ -128,7 +129,7 @@ def run(request, home=HOME):
             argv += ['--queue-job', str(trial)]
             command = [spec['python'], '-m', 'tools.eval', 'measure', *argv]
             cwd = spec['snapshot']
-        scratch = Path('/var/tmp/ebpfos')/key/trial.name
+        scratch = Path(spec.get('scratch',Path('/var/tmp/ebpfos')/key/trial.name))
         scratch.mkdir(parents=True,exist_ok=True)
         with (trial/'worker.log').open('ab') as log:
             return subprocess.call(command, cwd=cwd, stdout=log,

@@ -170,7 +170,7 @@ def supervise(prepared):
     console=folder/'console.log';receipt=initrd.parent/'fast-export.json'
     started=time.monotonic();metadata={'channel':'qmp-physical-memory','legacy_host_framing':framing,
         'original_initrd':str(initrd),'raw':str(folder),'argv':list(map(str,argv))}
-    with tempfile.TemporaryDirectory(prefix='qmp-',dir='/var/tmp')as tmp:
+    with tempfile.TemporaryDirectory(prefix='qmp-',dir=os.environ.get('TMPDIR','/var/tmp'))as tmp:
         qmp_path=Path(tmp)/'control';argv=[*argv,'-qmp',f'unix:{qmp_path},server=on,wait=off']
         metadata['argv']=list(map(str,argv))
         launcher=Path(__file__).with_name('__init__.py')

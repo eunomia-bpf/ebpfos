@@ -401,7 +401,7 @@ def gc(home=None, *, dry_run=False):
                 removed.append(str(blob))
                 if not dry_run: blob.unlink()
         for record in records:
-            scratch = Path('/var/tmp/ebpfos')/record['spec']['key']/record['request'].parent.name
+            scratch = Path(record['spec'].get('scratch',Path('/var/tmp/ebpfos')/record['spec']['key']/record['request'].parent.name))
             if record not in kept and scratch.exists():
                 removed.append(str(scratch))
                 if not dry_run: shutil.rmtree(scratch)
