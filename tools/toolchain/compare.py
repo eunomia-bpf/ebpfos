@@ -9,8 +9,6 @@ from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
-import re
-import shutil
 import shutil
 from pathlib import Path
 import shlex
@@ -115,73 +113,10 @@ def compare_shells(source, output):
             (output / 'shells.json').write_text(json.dumps(results, indent=2) + '\n')
 
 
-def compare_shells(source, output):
-    recipes = output / 'source'
-    shutil.copytree(source, recipes, symlinks=True, dirs_exist_ok=True)
-    commands = []
-    originals = {}
-    for inventory in sorted((recipes / 'tools/componentizer').glob('*/commands.json')):
-        for operation, entry in json.loads(inventory.read_text()).items():
-            if entry['kind'] != 'shell':
-                continue
-            script = inventory.parent / entry['source']
-            current = script.read_bytes()
-            if b'-m tools.toolchain ' not in current or b'compiler_command()' not in current:
-                continue
-            if entry['source'] == 'build-native-backend.sh':
-                continue
-            relative = str(script.relative_to(recipes))
-            old = subprocess.run(['git', 'show', '13be06041c^:' + relative], cwd=ROOT,
-                                 capture_output=True)
-            if old.returncode:
-                continue
-            originals[script] = current
-            script.write_bytes(old.stdout)
-            name = inventory.parent.name + '-' + operation
-            destination = output / name
-            arguments = [str(destination)]
-            if b'${2:?libbpf static archive required}' in current:
-                arguments.append(str(toolchain.path('libbpf', source_root=source)))
-            commands.append((name, inventory.parent.name.replace('_', '-'), operation, arguments))
-    snapshots = {}
-    results = []
-    for phase in ('old', 'new'):
-        if phase == 'new':
-            for script, contents in originals.items():
-                script.write_bytes(contents)
-        for name, area, operation, arguments in commands:
-            log = output / (name + '-' + phase + '.log')
-            with log.open('w') as stream:
-                completed = subprocess.run([sys.executable, recipes / 'tools/compiler.py',
-                    area, operation, *arguments], cwd=recipes, stdout=stream,
-                    stderr=subprocess.STDOUT)
-            destination = Path(arguments[0])
-            binaries = [destination] if destination.is_file() else sorted(destination.rglob('*'))
-            for binary in binaries:
-                if not binary.is_file() or binary.read_bytes()[:4] != b'\x7fELF':
-                    continue
-                key = (name, str(binary.relative_to(destination)) if binary != destination else binary.name)
-                if phase == 'old':
-                    saved = output / 'retained-old' / name / key[1]
-                    saved.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copy2(binary, saved)
-                    snapshots[key] = saved
-                elif key in snapshots:
-                    old = snapshots[key]
-                    a, b = old.read_bytes(), binary.read_bytes()
-                    results.append(dict(command=name, tool=key[1], old=str(old), new=str(binary),
-                        identical=a == b, old_sha256=hashlib.sha256(a).hexdigest(),
-                        new_sha256=hashlib.sha256(b).hexdigest()))
-            if completed.returncode:
-                results.append(dict(command=name, phase=phase, error=completed.returncode, log=str(log)))
-            (output / 'shells.json').write_text(json.dumps(results, indent=2) + '\n')
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', required=True, type=Path)
     parser.add_argument('--source-root', type=Path, default=ROOT)
-    parser.add_argument('--shells', action='store_true', help='compare the original shell entrypoints')
     parser.add_argument('--shells', action='store_true', help='compare the original shell entrypoints')
     args = parser.parse_args()
     output = args.out.resolve()
