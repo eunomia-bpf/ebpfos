@@ -232,8 +232,7 @@ static void plt_composite_apply(FILE *out,int fd,int *links,int rules[2][3],unsi
  struct l6_plt_code a=plt_composite_code(fd,0,snapshot),b=plt_composite_code(fd,1,snapshot);
  unsigned reuse_a=a.jump_address==anchor[0].jump_address,reuse_b=b.jump_address==anchor[1].jump_address;
  if(data_only&&expect_reuse){check("composite_first_reuses_code",reuse_a,1);check("composite_second_reuses_code",reuse_b,1);}
- fprintf(out,"%u,%s,%u,%llu,%u,%llu,%llu,%u,%u
-",round,operation,updates,
+ fprintf(out,"%u,%s,%u,%llu,%u,%llu,%llu,%u,%u\n",round,operation,updates,
   (unsigned long long)elapsed,a.token,(unsigned long long)a.jump_address,
   (unsigned long long)b.jump_address,reuse_a,reuse_b);fflush(out);
 }
@@ -268,8 +267,7 @@ static int plt_composite_checks(struct btf *types,int btf)
  struct l6_plt_code anchor[]={plt_composite_code(fd,0,"initial"),plt_composite_code(fd,1,"initial")};
  check("composite_stubs_live",anchor[0].jump_address&&anchor[1].jump_address,1);
  FILE *out=fopen("/output/composites.csv","w");check("composite_output",!!out,1);
- fputs("round,operation,updates,nanoseconds,token,first_stub,second_stub,first_reused,second_reused
-",out);
+ fputs("round,operation,updates,nanoseconds,token,first_stub,second_stub,first_reused,second_reused\n",out);
  unsigned active[]={0,0};
  plt_composite_apply(out,fd,links,rules,active,1,1,0,"first_composite",anchor,data_only,1,"bound");
  struct l6_plt_code combined=plt_composite_code(fd,0,NULL);
@@ -290,15 +288,13 @@ static int plt_composite_checks(struct btf *types,int btf)
  plt_composite_apply(out,fd,links,rules,active,1,1,0,"restore_composite",anchor,0,0,"restored");
  atomic_store(&plt_composite_mode,4);
  FILE *workers=fopen("/output/composite-threads.csv","w");check("composite_workers_output",!!workers,1);
- fputs("thread,tid,strict_pairs,load_pairs,wrong,token
-",workers);
+ fputs("thread,tid,strict_pairs,load_pairs,wrong,token\n",workers);
  for(unsigned i=0;i<4;++i) {
   struct plt_composite_worker *w=&plt_composite_workers[i];
   check("composite_thread_join",pthread_join(w->thread,NULL),0);
   check("composite_strict_million",w->strict_pairs,1000000);check("composite_thread_results",w->wrong,0);
   check("composite_load_active",w->load_pairs>0,1);
-  fprintf(workers,"%u,%d,%llu,%llu,%llu,%u
-",i,atomic_load(&w->tid),
+  fprintf(workers,"%u,%d,%llu,%llu,%llu,%u\n",i,atomic_load(&w->tid),
    (unsigned long long)w->strict_pairs,(unsigned long long)w->load_pairs,(unsigned long long)w->wrong,atomic_load(&w->token));
  }
  fclose(workers);fclose(out);
