@@ -58,10 +58,11 @@ def run_logged(argv, log=None, *, commands=None, record=None, label=None,
         if json_log:
             payload = json.dumps(dict(argv=argv, **{rc_key: result.returncode}, stdout=stdout, stderr=stderr)).encode()
         if status_key is not None:
+            payload = payload.encode() if isinstance(payload, str) else payload
             payload = json.dumps(dict(argv=argv, **{status_key: result.returncode})).encode()+b'\n'+payload
         if compress == 'named':
             with gzip.open(log, 'wb') as destination:
-                destination.write(payload)
+                destination.write(payload.encode() if isinstance(payload, str) else payload)
         elif compress:
             Path(log).write_bytes(gzip.compress(payload.encode() if isinstance(payload, str) else payload, mtime=mtime))
         elif isinstance(payload, str):

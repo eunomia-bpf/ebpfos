@@ -4,11 +4,19 @@ from contextlib import ExitStack
 from types import SimpleNamespace
 from pathlib import Path
 import tempfile
+import sys
 import unittest
 from unittest.mock import patch
 
 from cache import Cache, content, key, verdict_key
 import run
+from tools.common import run_logged
+
+
+_COMMAND_PRODUCER = (
+    "import sys; from pathlib import Path; "
+    "Path(sys.argv[1]).write_bytes(sys.stdin.buffer.read()); "
+    "sys.stdout.write(sys.argv[2])")
 
 
 class Caching(unittest.TestCase):
@@ -107,12 +115,12 @@ class Caching(unittest.TestCase):
         source = self.root/'input'; source.write_bytes(b'body')
         calls = []
         def invoke(argv,log,env,timeout,input_bytes):
-            calls.append(argv[0]); output=Path(argv[1]);output.write_bytes(source.read_bytes())
-            Path(log).write_bytes(gzip.compress(b'{"rc":0}\nactual diagnostic'))
-            return 0,'actual diagnostic'
+            calls.append('opt')
+            result = run_logged(argv, log, status_key='rc', text=True, input=source.read_text())
+            return result.returncode, result.stdout
         def stage(pass_hash):
             return self.cache.command(dict(kind='pass',input=content(source.read_bytes()),binary=pass_hash),
-                ['opt',str(self.root/'output')],self.root/'log.gz',{'unit':self.root/'output'},invoke)
+                [sys.executable,'-c',_COMMAND_PRODUCER,str(self.root/'output'),'actual diagnostic'],self.root/'log.gz',{'unit':self.root/'output'},invoke)
         stage('old');stage('old');stage('new');stage('new')
         self.assertEqual(calls,['opt','opt'])
         self.assertEqual(len(list((self.root/'cache/blobs').glob('*/*.gz'))),1)
@@ -141,9 +149,11 @@ class Caching(unittest.TestCase):
         output=self.root/'output';log=self.root/'log.gz';calls=[]
         recipe=dict(kind='pass',input='actual source')
         def invoke(*args):
-            calls.append(1);output.write_bytes(b'actual compiled unit')
-            log.write_bytes(gzip.compress(b'{"rc":0}\nactual compiler output'))
-            return 0,'actual compiler output'
+            calls.append(1)
+            result = run_logged([sys.executable,'-c',_COMMAND_PRODUCER,str(output),'actual compiler output'],
+                                log, status_key='rc', input=b'actual compiled unit',
+                                stdout_log=self.root/'producer.stdout', stderr_log=self.root/'producer.stderr')
+            return result.returncode, result.stdout.decode()
         self.cache.command(recipe,[],log,{'unit':output},invoke)
         blob=self.cache.path('blobs',content(output.read_bytes()),'.gz');blob.write_bytes(b'')
         output.unlink()
