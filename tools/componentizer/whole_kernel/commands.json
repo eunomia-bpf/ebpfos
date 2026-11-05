@@ -31,26 +31,14 @@
     "kind": "python",
     "source": "audit_invalid_access.py"
   },
-  "audit-unknown-opcodes": {
-    "kind": "python",
-    "source": "audit_unknown_opcodes.py"
-  },
   "build": {
     "kind": "shell",
     "shell": "sh",
     "source": "build.sh"
   },
-  "modules": {
-    "kind": "python",
-    "source": "modules.py"
-  },
   "split": {
     "kind": "binary",
     "source": "split"
-  },
-  "bpf-codegen": {
-    "kind": "binary",
-    "source": "bpf-codegen"
   },
   "build-native-backend": {
     "kind": "shell",

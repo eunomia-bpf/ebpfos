@@ -97,7 +97,7 @@ counts are never carried from another rung. Use each rung's native baseline,
 compiler receipts and complete exports as soon as the rung is reached.
 
 `python3 -m tools.eval --help` lists the census subcommands.
-`python3 -m tools.eval baseline --help` lists the six baseline subcommands.
+`python3 -m tools.eval baseline --help` lists the retained baseline subcommands.
 The files in `whole_image/` and `baselines/` are importable library modules.
 Historical replays keep their recorded inputs and outputs.
 For example, `python3 -m tools.eval baseline summary --help` describes the

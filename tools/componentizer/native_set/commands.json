@@ -4,11 +4,6 @@
     "shell": "sh",
     "source": "build-native-contexts.sh"
   },
-  "build-user-contracts": {
-    "kind": "shell",
-    "shell": "sh",
-    "source": "build-user-contracts.sh"
-  },
   "compile-original-unit": {
     "kind": "python",
     "source": "compile_original_unit.py"
@@ -17,16 +12,8 @@
     "kind": "python",
     "source": "relink_registered_image.py"
   },
-  "replay-exports": {
-    "kind": "python",
-    "source": "replay_exports.py"
-  },
   "run-kvm": {
     "kind": "python",
     "source": "run_kvm.py"
-  },
-  "run-protocol-controls": {
-    "kind": "python",
-    "source": "run_protocol_controls.py"
   }
 }

@@ -23,15 +23,5 @@
     "kind": "shell",
     "shell": "sh",
     "source": "build_read_contracts.sh"
-  },
-  "build-roundtrip": {
-    "kind": "shell",
-    "shell": "sh",
-    "source": "build_roundtrip.sh"
-  },
-  "build-write-type-aliases": {
-    "kind": "shell",
-    "shell": "sh",
-    "source": "build_write_type_aliases.sh"
   }
 }

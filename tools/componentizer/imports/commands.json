@@ -1,12 +1,1 @@
-{
-  "build-semantics": {
-    "kind": "shell",
-    "shell": "sh",
-    "source": "build-semantics.sh"
-  },
-  "build-spin-regions": {
-    "kind": "shell",
-    "shell": "sh",
-    "source": "build-spin-regions.sh"
-  }
-}
+{}

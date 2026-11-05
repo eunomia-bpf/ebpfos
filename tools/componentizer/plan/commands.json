@@ -3,20 +3,6 @@
     "kind": "python",
     "source": "btf_set8_membership.py"
   },
-  "bug-flags-round": {
-    "kind": "python",
-    "source": "bug_flags_round.py"
-  },
-  "build-asm-files": {
-    "kind": "shell",
-    "shell": "sh",
-    "source": "build-asm-files.sh"
-  },
-  "build-x86": {
-    "kind": "shell",
-    "shell": "sh",
-    "source": "build-x86.sh"
-  },
   "build": {
     "kind": "shell",
     "shell": "sh",
@@ -37,10 +23,6 @@
   "cut-sensitivity": {
     "kind": "python",
     "source": "cut_sensitivity.py"
-  },
-  "cut-site-influence": {
-    "kind": "python",
-    "source": "cut_site_influence.py"
   },
   "dynamic-key-audit": {
     "kind": "python",
