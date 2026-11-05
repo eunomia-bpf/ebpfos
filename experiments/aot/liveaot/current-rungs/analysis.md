@@ -2368,3 +2368,66 @@ restore native-initcalls.lds for its retained-object link. Its Source/Native,
 compiler, prepared inputs, observer module and successful exports remain on the
 Workspace volume. The two toolchain build fixes are qualified; full-image and
 per-scope publication/restoration remain pending.
+
+### AOT request transport and finite transaction, 2026-11-05 UTC
+
+The additional-function failure was caused by a lost request input, not an ELF
+spelling difference. runtime/aot/export.h supplies func_index=i, and the x86
+JIT already selects that subprogram correctly. bpf_prog_get_info_by_fd declared
+its local request without copying the userspace payload. NORULE19b1db021 had
+removed the transfer along with the surrounding refusal. The retained
+entry-33-{0,1,2} text sections are397bytes and byte-identical show_ldttss bodies.
+Restoring only the existing copy_from_user transfer fixes the selector, flags
+and relocation inputs for every AOT request. No admission or EFAULT branch was
+restored. Kernel commite78ef91c9 records this two-line data-path repair.
+
+Kernel commit9fd47abf4 also completes REVIEW-045: it deletes the second AOT
+entry-site table declarations and scanner. The producer already emits the
+common native-entry table; both compiler and kernel now consume that same
+representation. The change removes18 lines and adds no replacement predicate.
+In particular, no new core_kernel_text check was kept in the common reader.
+
+A fresh Native build retains its actual LTO input, frontend optimization inputs
+and two non-LTO Source modules in coherent-abi/request-native. The existing
+root/helper KVM regression passes126.11s, including257 actual native/compiled
+execution comparisons. The matching Linux projected-formal class then compiles
+all85 selected units. Preparation passes57.255s, pools28.655s, real KVM
+JIT/export44.056s and the AOT cold link441.558s (including toolchain work, not a
+performance comparison). The specialized _printk export now defines its own
+BTF function name instead of show_ldttss. No rename or stale-object substitute
+was used.
+
+The existing test_source_live_replace[aot-entry] passes28.76s pytest /29.026s
+outer on that finite AOT image. One real transaction publishes57 entry sites
+and restores all57; publication_error=0, restoration_error=0, pipeline_bugs=0.
+The loader admits30 verified and55 trusted programs. The existing all256-value
+observer and configured BusyBox/virtio workload comparisons pass before,
+during and after replacement. These are entry-site results for a complete
+failure-class control, not the full-image live-replaceable definition number.
+The remaining kernel code is native and no complete-image transaction ran.
+
+The class retries also exposed a host launcher regression: command.py added
+/tools to sys.path, allowing tools/queue to shadow Python's standard queue.
+Commitb1b2d61d4d uses the package-qualified tools.kvm_guest import from the
+repository root. Feature capture then boots successfully. The class recipe now
+consumes the already built compiler-current snapshot rather than rebuilding
+it after each later-stage failure. The compiler identity is that retained
+snapshot, not the HEAD at the retry. The earlier link-units path() build error
+was corrected in the shared tree before this passing run.
+
+Raw phase receipts and the actual transaction are retained under
+results/live-scope/current-rungs/request-projected-formals; the focused
+regression is under request-transport. Native/Source inputs, compiler tools,
+prepared programs, successful exports, observer and finite AOT image remain
+on the Workspace volume. Finished node scratch is removed; native-initcalls.lds
+retains this cohort's linker ordering alongside its frozen inputs. Rebuild
+Kbuild scaffolding through the existing native-only build into disposable
+outputs, then restore that ordering for the retained-object link as described
+above. No foreign scratch or active input was removed.
+
+Next is the complete matching Source/AOT preparation and then one complete
+transaction without the test lock when at least12GB is available. The old full
+Source compilation belonged to a different, refusal-containing Native cohort
+and cannot establish this number. At closure the node reports8GB available;
+no larger job was started below the operator's floor. The full-image and
+per-scope results remain pending.
