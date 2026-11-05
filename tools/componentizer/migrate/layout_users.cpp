@@ -41,12 +41,7 @@ class Users : public ASTConsumer,public RecursiveASTVisitor<Users> {
   if(function)uses[function->getDefinition()].insert(node);else outside.insert(node);
  }
  llvm::json::Object identity(const Decl *decl,llvm::StringRef name) {
-  auto &sm=compiler.getSourceManager();auto location=sm.getExpansionLoc(decl->getLocation());
-  llvm::SmallString<256> file(sm.getFilename(location));
-  for(auto &mapping:llvm::reverse(compiler.getCodeGenOpts().DebugPrefixMap))
-   if(llvm::sys::path::replace_path_prefix(file,mapping.first,mapping.second))break;
-  return llvm::json::Object{{"name",name.str()},{"file",sm.getFilename(location)},
-   {"debug_file",file.str().str()},{"line",sm.getSpellingLineNumber(location)}};
+  return ebpfos::sourceIdentity(compiler,decl->getLocation(),name);
  }
 public:
  Users(CompilerInstance &ci,std::string out,std::set<std::string> names):compiler(ci),output(std::move(out)),selected(std::move(names)){}

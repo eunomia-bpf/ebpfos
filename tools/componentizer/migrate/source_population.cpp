@@ -16,6 +16,7 @@
 #include <optional>
 #include <vector>
 #include <set>
+#include "../source_identity.h"
 using namespace clang;
 namespace {
 struct Population {
@@ -92,13 +93,7 @@ class Consumer : public ASTConsumer, public RecursiveASTVisitor<Consumer> {
   return compiler.getSourceManager().getExpansionLoc(decl->getLocation());
  }
  llvm::json::Object identity(const Decl *decl,llvm::StringRef name) {
-  auto &sm=compiler.getSourceManager();auto loc=location(decl);
-  llvm::SmallString<256> debugFile(sm.getFilename(loc));
-  for(auto &mapping:llvm::reverse(compiler.getCodeGenOpts().DebugPrefixMap))
-   if(llvm::sys::path::replace_path_prefix(debugFile,mapping.first,mapping.second))break;
-  return llvm::json::Object{{"name",name},{"file",sm.getFilename(loc)},
-          {"debug_file",debugFile.str().str()},
-          {"line",sm.getSpellingLineNumber(loc)}};
+  return ebpfos::sourceIdentity(compiler,decl->getLocation(),name);
  }
  bool directMember(const DeclRefExpr *reference) {
   const Stmt *node=reference;

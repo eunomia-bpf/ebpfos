@@ -42,6 +42,19 @@ layout changes, `epoch_publication` derives their ownership and complete source
 user publication from those inputs; a cached `epoch.plan` cannot replace that
 closure. The existing live population adapters remain separate inputs.
 
+`static_roots.cpp` binds every unconditional static record view to its original
+LLVM allocation and emits symbolic span descriptors beside that allocation.
+It cross-checks the AST's offsets, dimensions and nominal record against the
+allocation's source type. Function statics and separate header-local instances
+keep their source function and translation unit identities. Unknown extents,
+conditional union alternatives, read-only, thread-local and missing allocations
+remain explicit storage obligations. `runtime.link.static_populations.prepare`
+joins all supplied source documents with these descriptors and retains dynamic
+allocation and lifetime obligations. `runtime/link/static_population.h` enumerates
+the spans only inside the stopped epoch, using the existing grouped capture and
+rollback protocol. It adds nothing to an ordinary method. This supplies static
+enumeration data; it does not establish ownership or completeness of a live heap.
+
 `ComponentVersion.build_migration(component, callback_ir, conversion_ir,
 symbol=..., work=..., out=...)` links a BTF-generated conversion into an
 ordinary BPF epoch callback and packages its entry. `migrate build-link-migration

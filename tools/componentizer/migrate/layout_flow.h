@@ -4,7 +4,11 @@
 #define EBPFOS_LAYOUT_FLOW_H
 #include "clang/AST/Attr.h"
 #include "clang/AST/ParentMapContext.h"
+#include "clang/AST/RecordLayout.h"
 #include <sstream>
+#include <optional>
+#include <vector>
+#include "../source_identity.h"
 
 class LayoutFlow : public clang::RecursiveASTVisitor<LayoutFlow> {
  using Tokens=std::set<std::string>;
@@ -17,13 +21,7 @@ class LayoutFlow : public clang::RecursiveASTVisitor<LayoutFlow> {
  llvm::json::Array storage,globalStores,globalViews;
  bool changed=false,collect=false;
  llvm::json::Object identity(clang::SourceLocation location,llvm::StringRef name) {
-  auto &sm=compiler.getSourceManager();location=sm.getExpansionLoc(location);
-  llvm::SmallString<256> file(sm.getFilename(location));
-  for(auto &mapping:llvm::reverse(compiler.getCodeGenOpts().DebugPrefixMap))
-   if(llvm::sys::path::replace_path_prefix(file,mapping.first,mapping.second))break;
-  return llvm::json::Object{{"name",name.str()},{"file",sm.getFilename(location)},
-   {"debug_file",file.str().str()},{"line",sm.getSpellingLineNumber(location)},
-   {"column",sm.getSpellingColumnNumber(location)}};
+  return ebpfos::sourceIdentity(compiler,location,name,true);
  }
  std::string key(clang::SourceLocation location,llvm::StringRef name) {
   auto row=identity(location,name);
@@ -55,6 +53,39 @@ class LayoutFlow : public clang::RecursiveASTVisitor<LayoutFlow> {
   }
  }
  Tokens types(clang::QualType type) {Tokens result;std::set<const clang::Type *> seen;types(type,result,seen);return result;}
+ struct Dimension {std::optional<uint64_t> count,stride;};
+ void storageViews(clang::QualType type,uint64_t offset,
+   std::vector<Dimension> dimensions,std::vector<std::string> path,
+   std::vector<std::string> alternatives,llvm::json::Array &views) {
+  if(type.isNull())return;type=type.getCanonicalType();
+  if(auto *atomic=type->getAs<clang::AtomicType>())type=atomic->getValueType();
+  if(auto *array=context.getAsArrayType(type)) {
+   auto element=array->getElementType();Dimension dimension;
+   if(auto *fixed=llvm::dyn_cast<clang::ConstantArrayType>(array))dimension.count=fixed->getSize().getZExtValue();
+   if(!element->isIncompleteType()&&!element->isVariablyModifiedType())dimension.stride=context.getTypeSize(element);
+   dimensions.push_back(dimension);
+   storageViews(element,offset,std::move(dimensions),std::move(path),std::move(alternatives),views);return;
+  }
+  // A pointer names another allocation, never an embedded population.
+  auto *recordType=type->getAs<clang::RecordType>();if(!recordType)return;
+  auto *record=recordType->getDecl()->getDefinition();if(!record)return;
+  llvm::json::Array shape,names,conditions;
+  for(auto dimension:dimensions)shape.push_back(llvm::json::Object{
+   {"count",dimension.count?llvm::json::Value(*dimension.count):llvm::json::Value(nullptr)},
+   {"stride_bits",dimension.stride?llvm::json::Value(*dimension.stride):llvm::json::Value(nullptr)}});
+  for(auto &name:path)names.push_back(name);for(auto &name:alternatives)conditions.push_back(name);
+  views.push_back(llvm::json::Object{{"type",recordID(record)},{"offset_bits",offset},
+   {"bytes",context.getTypeSizeInChars(type).getQuantity()},{"dimensions",std::move(shape)},
+   {"path",std::move(names)},{"union_alternatives",std::move(conditions)}});
+  auto &layout=context.getASTRecordLayout(record);unsigned index=0;
+  for(auto *field:record->fields()) {
+   unsigned current=index++;if(field->isBitField())continue;
+   auto nextPath=path;nextPath.push_back(field->getNameAsString());auto nextAlternatives=alternatives;
+   if(record->isUnion())nextAlternatives.push_back(key(field->getLocation(),field->getName()));
+   storageViews(field->getType(),offset+layout.getFieldOffset(current),dimensions,
+    std::move(nextPath),std::move(nextAlternatives),views);
+  }
+ }
  bool pointerSlot(clang::QualType type) {
   while(auto *array=context.getAsArrayType(type))type=array->getElementType();
   return type->isPointerType();
@@ -145,6 +176,12 @@ public:
   Tokens population;std::set<const clang::Type *> seen;types(decl->getType(),population,seen,false);
   if(population.empty())return true;
   auto row=identity(decl->getLocation(),decl->getNameAsString());row["types"]=array(population);
+  auto &sm=compiler.getSourceManager();
+  row["translation_unit"]=identity(sm.getLocForStartOfFile(sm.getMainFileID()),"").getString("debug_file")->str();
+  llvm::json::Array views;storageViews(decl->getType(),0,{},{},{},views);
+  row["record_views"]=std::move(views);
+  row["thread_local"]=decl->getTLSKind()!=clang::VarDecl::TLS_None;
+  row["local_static"]=decl->isStaticLocal();
   row["duration"]=decl->hasGlobalStorage()?"static":"automatic";
   row["definition"]=decl->isThisDeclarationADefinition()!=clang::VarDecl::DeclarationOnly;
   if(function)row["function"]=functionID(function);
