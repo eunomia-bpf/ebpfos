@@ -46,7 +46,7 @@ class SourceKeys:
         else:
             digest = hashlib.sha256()
             process = subprocess.Popen(
-                ['clang-18', '-cc1', '-dump-raw-tokens', '-x', 'c++', str(path)],
+                ['clang-18', '-cc1', '-std=c++17', '-dump-raw-tokens', '-x', 'c++', str(path)],
                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
             buffer = b''
             for line in process.stdout:
@@ -86,14 +86,17 @@ class SourceKeys:
                 output = argv[argv.index('-o')+1]
                 parsed.append((output, argv))
         outputs = dict(parsed)
-        selected, pending = [], ['bin/'+name]
+        selected, pending, visited = [], ['bin/'+name], set()
         while pending:
             output = pending.pop()
+            if output in visited:
+                continue
+            visited.add(output)
             argv = outputs.get(output)
             if argv is None:
                 continue
             selected.append(argv)
-            pending.extend(arg for arg in argv if arg.endswith(('.o', '.a', '.so')) and arg in outputs)
+            pending.extend(arg for arg in argv if arg.endswith(('.o', '.a', '.so')) and arg in outputs and arg != output)
         if not selected:
             raise RuntimeError('No Ninja compilation recipe for '+name)
         files, flags = {}, []

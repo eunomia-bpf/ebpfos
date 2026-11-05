@@ -8,6 +8,7 @@ import hashlib
 import io
 import json
 import os
+import shutil
 from pathlib import Path
 import struct
 import tarfile
@@ -406,6 +407,29 @@ class Cache:
             self.invalid_blobs.discard(identity)
         return identity
 
+    def store_output(self, path):
+        return self.blob(Path(path).read_bytes())
+
+    def blob_file(self, path):
+        """Publish an existing output without retaining its bytes in Python."""
+        import hashlib
+        path = Path(path)
+        with path.open('rb') as stream:
+            identity = hashlib.file_digest(stream, 'sha256').hexdigest()
+        self.pin([identity])
+        target = self.path('blobs', identity, '.gz')
+        if not target.exists() or identity in self.invalid_blobs:
+            def write(temporary):
+                with path.open('rb') as source, temporary.open('wb') as raw:
+                    with gzip.GzipFile(filename='', mode='wb', fileobj=raw,
+                                       compresslevel=1, mtime=0) as stream:
+                        shutil.copyfileobj(source, stream)
+            self.atomic(target, write)
+        with self.lock:
+            self.blobs.add(identity)
+            self.invalid_blobs.discard(identity)
+        return identity
+
     def pin(self, identities, guarded=False):
         def append():
             with self.lock:
@@ -560,7 +584,7 @@ class Cache:
         if not transient_failure(rc, text) and (validate is None or validate()):
             record = dict(rc=rc, outputs={}, origin=str(self.run), recipe=recipe)
             if not rc:
-                record['outputs'] = {label:self.blob(Path(path).read_bytes()) for label,path in outputs.items()}
+                record['outputs'] = {label:self.store_output(path) for label,path in outputs.items()}
                 record['output_modes'] = {label:Path(path).stat().st_mode & 0o777 for label,path in outputs.items()}
             self.put(identity, record, {'log.gz':Path(log).read_bytes()})
         return rc, text

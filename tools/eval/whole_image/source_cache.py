@@ -20,6 +20,9 @@ class SourceCache(Cache):
         with Path(path).open('rb') as stream:
             return hashlib.file_digest(stream, 'sha256').hexdigest()
 
+    def store_output(self, path):
+        return self.blob_file(path)
+
     def identify(self, path):
         name = Path(path).name
         if name in ('opt-18', 'llc-18', 'bpf-codegen', 'units') or name.endswith('.so'):
@@ -43,9 +46,9 @@ class SourceCache(Cache):
             return super().command(recipe, argv, *args, **kwargs)
 
 
-def import_completed(compiled, compiler, source_root, report):
+def import_completed(compiled, compiler, source_root, report, limit=None):
     """Stream completed Source records; do not invoke opt or code generation."""
-    import gzip
+    import resource
     import json
     import time
     import sys
@@ -57,11 +60,13 @@ def import_completed(compiled, compiler, source_root, report):
     runner.CACHE, runner.BPF_CPU = cache, 'v4'
     runner.KERNEL_BUILD, runner.FROZEN_STAGES = compiled/'native-image', None
     outcomes = CompileResults(runner, compiler, identify=cache.identify)
-    started, imported, missing = __import__('time').monotonic(), 0, 0
+    started, imported, missing = time.monotonic(), 0, 0
     complete = False
     try:
         with (compiled/'compilation.partial.jsonl').open() as stream:
-            for line in stream:
+            for index, line in enumerate(stream):
+                if limit is not None and index >= limit:
+                    break
                 row = json.loads(line)
                 folder = compiled/row['id']
                 source = folder/'source.bc'
@@ -83,8 +88,8 @@ def import_completed(compiled, compiler, source_root, report):
                         compiler_message=row['error'], instructions=None, admitted=False,
                         verification='pending', shared_state_external=True,
                         input_ir_hash=input_hash)
-                    if outcomes.save(saved, obj.read_bytes() if saved['compiled'] else None,
-                            unit.read_bytes() if unit.exists() else None, logs):
+                    if outcomes.save(saved, obj if saved['compiled'] else None,
+                            unit if unit.exists() else None, logs, from_files=True):
                         imported += 1
                 if (imported+missing)%256 == 0:
                     print(json.dumps(dict(imported=imported, missing=missing)), flush=True)
@@ -93,7 +98,8 @@ def import_completed(compiled, compiler, source_root, report):
         report.mkdir(parents=True, exist_ok=True)
         (report/'import.json').write_text(json.dumps(dict(
             imported=imported, missing=missing, complete=complete,
-            wall_seconds=time.monotonic()-started, source=str(compiled)), indent=2)+'\n')
+            wall_seconds=time.monotonic()-started, source=str(compiled),
+            peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024), indent=2)+'\n')
         cache.close(complete=complete)
         runner.CACHE = None
     return imported
@@ -106,8 +112,9 @@ def main():
     parser.add_argument('--compiler', type=Path, required=True)
     parser.add_argument('--source-root', type=Path, required=True)
     parser.add_argument('--report', type=Path, required=True)
+    parser.add_argument('--limit', type=int, help='small migration qualification sample')
     args = parser.parse_args()
-    import_completed(args.import_completed, args.compiler, args.source_root, args.report)
+    import_completed(args.import_completed, args.compiler, args.source_root, args.report, args.limit)
 
 
 if __name__ == '__main__':

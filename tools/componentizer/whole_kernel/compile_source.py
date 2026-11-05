@@ -232,9 +232,10 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
                 admitted=False, verification='pending', shared_state_external=True,
                 input_ir_hash=input_hash)
             unit = folder/'lowered.bc'
-            outcomes.save(saved, obj.read_bytes() if obj else None,
-                unit.read_bytes() if stage in ('compiled', 'codegen') and unit.is_file() else None,
-                {path.name:path.read_bytes() for path in (folder/'logs').glob('*.gz')})
+            outcomes.save(saved, (obj if shared_units else obj.read_bytes()) if obj else None,
+                (unit if shared_units else unit.read_bytes()) if stage in ('compiled', 'codegen') and unit.is_file() else None,
+                {path.name:path.read_bytes() for path in (folder/'logs').glob('*.gz')},
+                from_files=shared_units)
         # Keep source, the final compiler input, logs and the actual backend
         # object. On failure also retain the input of the failing stage.
         names = [name for name, _, _ in planned]

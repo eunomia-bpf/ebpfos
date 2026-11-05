@@ -171,7 +171,7 @@ class CompileResults:
         self.cache.count('function_result', False)
         return None
 
-    def save(self, row, object_bytes, unit_bytes, logs):
+    def save(self, row, object_bytes, unit_bytes, logs, *, from_files=False):
         terminal = 'codegen' if row['compiled'] else row['compiler_stage']
         names = [stage for stage, _, _ in self.stages] + ['codegen']
         if terminal not in names:
@@ -189,10 +189,11 @@ class CompileResults:
         if not self.stable():
             return False
         outputs = {}
+        store = self.cache.blob_file if from_files else self.cache.blob
         if row['compiled']:
-            outputs['object'] = self.cache.blob(object_bytes)
+            outputs['object'] = store(object_bytes)
         if unit_bytes is not None:
-            outputs['unit'] = self.cache.blob(unit_bytes)
+            outputs['unit'] = store(unit_bytes)
         identity = self.identity(row['input_ir_hash'], self.prefixes[count-1])
         return self.cache.put(identity, dict(kind='function-compilation', row=row,
                                      outputs=outputs, origin=str(self.cache.run)), payload)
