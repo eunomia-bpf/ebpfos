@@ -5,6 +5,7 @@ Both recipes consume the same source tree and libbpf archive. Historical
 recipes are read from Git rather than copied into another builder.
 """
 import argparse
+import ast
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
@@ -14,6 +15,7 @@ from pathlib import Path
 import shlex
 import subprocess
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -21,9 +23,15 @@ sys.path.insert(0, str(ROOT / 'tools/eval/whole_image'))
 from tools import toolchain
 
 
-def historical(revision, relative, source_root):
+def historical(revision, relative, source_root, function=None):
     source = subprocess.check_output(['git', 'show', revision + ':' + relative], cwd=ROOT)
     namespace = dict(__file__=str(source_root / relative), __name__='toolchain_baseline')
+    if function:
+        namespace.update(globals())
+        namespace['__file__'] = str(source_root / relative)
+        source = ast.Module(body=[node for node in ast.parse(source).body
+                                  if isinstance(node, ast.FunctionDef) and node.name == function],
+                            type_ignores=[])
     exec(compile(source, str(ROOT / relative), 'exec'), namespace)
     return namespace
 
@@ -113,17 +121,76 @@ def compare_shells(source, output):
             (output / 'shells.json').write_text(json.dumps(results, indent=2) + '\n')
 
 
+def compare_aot(source, output):
+    revision = '13be06041c^'
+    original = historical(revision, 'tools/aot/build.py', source, 'compile_pass')['compile_pass']
+    archive = toolchain.path('libbpf', source_root=source)
+    before = output / 'old'
+    before.mkdir(exist_ok=True)
+    work = output / 'sdk'
+    library = work / 'tools/bpf/resolve_btfids/libbpf/libbpf.a'
+    library.parent.mkdir(parents=True, exist_ok=True)
+    if not library.exists():
+        library.symlink_to(archive)
+    namespace = dict(ROOT=source, source=source / 'kernel', work=work, tools=before,
+                     compile_pass=original, subprocess=subprocess, str=str)
+    build = ast.parse(subprocess.check_output(['git', 'show', revision + ':tools/aot/build.py'], cwd=ROOT))
+    for node in ast.walk(build):
+        if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == 'compile_pass'):
+            continue
+        path = eval(compile(ast.Expression(node.args[0]), '<original-source>', 'eval'), namespace)
+        options = {kw.arg: ast.literal_eval(kw.value) for kw in node.keywords}
+        name = path.stem.replace('_', '-')
+        if name == 'source-declarations':
+            name = 'aot-source-declarations'
+        if options.get('plugin', True):
+            name += '.so'
+        original(path, before / name, **options)
+    rung = ast.parse(subprocess.check_output(['git', 'show', revision + ':tools/aot/rung.py'], cwd=ROOT))
+    for node in ast.walk(rung):
+        if isinstance(node, ast.For) and any(
+                isinstance(statement, ast.Expr) and isinstance(statement.value, ast.Call) and
+                isinstance(statement.value.func, ast.Name) and statement.value.func.id == 'compile_pass'
+                for statement in node.body):
+            exec(compile(ast.Module(body=[node], type_ignores=[]), '<original-rung-loop>', 'exec'), namespace)
+        if (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and
+                node.func.attr == 'run' and node.args and isinstance(node.args[0], ast.List) and
+                node.args[0].elts and isinstance(node.args[0].elts[0], ast.Constant) and
+                node.args[0].elts[0].value == 'clang-18'):
+            exec(compile(ast.Module(body=[ast.Expr(node)], type_ignores=[]), '<original-rung-command>', 'exec'), namespace)
+    decoder = toolchain.path('x86-decoder.so', source_root=source)
+    with toolchain.configured(source_root=source) as configured:
+        tables = work / 'tools/objtool/arch/x86/lib/inat-tables.c'
+        tables.parent.mkdir(parents=True, exist_ok=True)
+        if not tables.exists():
+            tables.symlink_to(configured / 'inat-tables.c')
+    historical(revision, 'tools/aot/x86.py', source, 'build_decoder')['build_decoder'](
+        source / 'kernel', work, before / 'x86-decoder.so')
+    results = []
+    for old in sorted(before.iterdir()):
+        options = dict(library=archive) if old.name in ('census-unit', 'koperation-ids', 'native-functions') else {}
+        new = toolchain.path(old.name, source_root=source, **options)
+        a, b = old.read_bytes(), new.read_bytes()
+        results.append(dict(tool=old.name, old=str(old), new=str(new), identical=a == b,
+            old_sha256=hashlib.sha256(a).hexdigest(), new_sha256=hashlib.sha256(b).hexdigest()))
+    (output / 'aot.json').write_text(json.dumps(results, indent=2) + '\n')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', required=True, type=Path)
     parser.add_argument('--source-root', type=Path, default=ROOT)
     parser.add_argument('--shells', action='store_true', help='compare the original shell entrypoints')
+    parser.add_argument('--aot', action='store_true', help='compare the original AOT build helpers')
     args = parser.parse_args()
     output = args.out.resolve()
     output.mkdir(parents=True, exist_ok=True)
     source = args.source_root.resolve()
     if args.shells:
         compare_shells(source, output)
+        return
+    if args.aot:
+        compare_aot(source, output)
         return
     archive = toolchain.path('libbpf', source_root=source)
     with toolchain.configured(source_root=source) as work:
