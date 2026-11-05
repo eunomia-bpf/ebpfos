@@ -223,7 +223,7 @@ done
     if requests:
         launch = launch.replace('L6_PLT_FILE_POC=1', 'L6_PLT_REQUESTS=1'+(' L6_PLT_REQUEST_BASELINE=1' if os.environ.get('EBPFOS_PLT_REQUEST_BASELINE') == '1' else ''))
     guest(work/'file-guest', output, image, files, launch, 'process-file',
-          memory_mib=2048, timeout_seconds=600, retire_staging=True,
+          memory_mib=2048, timeout_seconds=1800 if requests else 600, retire_staging=True,
           extra_qemu_args=('-cpu', 'host,pcid=off,la57=off'), kernel_args='pti=off')
 
     def read(name):

@@ -33,7 +33,7 @@ static int plt_request_rule(struct btf *types,unsigned process,uint64_t file,int
 }
 static void plt_request_run(FILE *out,int fd,const char *label,int selected,int async,int measure)
 {
- struct plt_ring ring=plt_ring_open(0);unsigned long tid=syscall(SYS_gettid);
+ struct plt_ring ring=plt_ring_open_entries(0,64);unsigned long tid=syscall(SYS_gettid);
  int progress=open("/dev/console",O_WRONLY);
  dprintf(progress,"PLT request begin %s pid=%d tid=%lu%c",label,getpid(),tid,10);
  uint64_t chosen=0,native=0,wrong=0;
@@ -42,21 +42,21 @@ static void plt_request_run(FILE *out,int fd,const char *label,int selected,int 
   counters[i]=plt_counter_open(i);plt_counter_start(&counters[i]);
  }
  uint64_t start=plt_clock();
- for(unsigned serial=0;serial<1000000;serial+=8) {
-  struct io_uring_sqe sqes[8]={};struct io_uring_cqe cqes[8];unsigned seen=0;
-  for(unsigned j=0;j<8;++j) {
+ for(unsigned serial=0;serial<1000000;serial+=64) {
+  struct io_uring_sqe sqes[64]={};struct io_uring_cqe cqes[64];uint64_t seen=0;
+  for(unsigned j=0;j<64;++j) {
    sqes[j].opcode=IORING_OP_FSYNC;sqes[j].fd=fd;
    sqes[j].flags=async?IOSQE_ASYNC:0;sqes[j].user_data=((uint64_t)tid<<32)|(serial+j);
   }
-  plt_ring_submit(&ring,sqes,8,cqes);
-  for(unsigned j=0;j<8;++j) {
+  plt_ring_submit(&ring,sqes,64,cqes);
+  for(unsigned j=0;j<64;++j) {
    uint64_t key=cqes[j].user_data;unsigned index=(uint32_t)key-serial;
-   if((key>>32)!=tid||index>=8){++wrong;continue;}
-   wrong+=!!(seen&(1U<<index));seen|=1U<<index;
+   if((key>>32)!=tid||index>=64){++wrong;continue;}
+   wrong+=!!(seen&(1ULL<<index));seen|=1ULL<<index;
    int expected=selected&&(key&1)?-EAGAIN:0;
    wrong+=cqes[j].res!=expected;chosen+=cqes[j].res==-EAGAIN;native+=cqes[j].res==0;
   }
-  wrong+=seen!=255;
+  wrong+=seen!=~0ULL;
  }
  uint64_t elapsed=plt_clock()-start;struct plt_cpu_read count={};int error=measure?0:ENODATA;
  for(int i=0;measure&&i<CPU_SETSIZE;++i)if(CPU_ISSET(i,&plt_request_cpus)) {

@@ -8,10 +8,10 @@ struct plt_ring {
  int fd;struct io_uring_params p;void *sq,*cq;struct io_uring_sqe *sqes;
  size_t sq_size,cq_size;
 };
-static struct plt_ring plt_ring_open(unsigned flags)
+static struct plt_ring plt_ring_open_entries(unsigned flags,unsigned entries)
 {
  struct plt_ring r={.p.flags=flags};
- r.fd=syscall(SYS_io_uring_setup,8,&r.p);check("worker_ring_setup",r.fd>=0,1);
+ r.fd=syscall(SYS_io_uring_setup,entries,&r.p);check("worker_ring_setup",r.fd>=0,1);
  r.sq_size=r.p.sq_off.array+r.p.sq_entries*sizeof(unsigned);
  r.cq_size=r.p.cq_off.cqes+r.p.cq_entries*sizeof(struct io_uring_cqe);
  if(r.p.features&IORING_FEAT_SINGLE_MMAP)r.sq_size=r.cq_size=r.sq_size>r.cq_size?r.sq_size:r.cq_size;
@@ -22,6 +22,8 @@ static struct plt_ring plt_ring_open(unsigned flags)
  r.sqes=mmap(NULL,r.p.sq_entries*sizeof(*r.sqes),PROT_READ|PROT_WRITE,MAP_SHARED,r.fd,IORING_OFF_SQES);
  check("worker_sqes_map",r.sqes!=MAP_FAILED,1);return r;
 }
+static struct plt_ring plt_ring_open(unsigned flags)
+{ return plt_ring_open_entries(flags,8); }
 static void plt_ring_close(struct plt_ring *r)
 {
  munmap(r->sqes,r->p.sq_entries*sizeof(*r->sqes));
