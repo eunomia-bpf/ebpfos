@@ -34,6 +34,8 @@ static int plt_request_rule(struct btf *types,unsigned process,uint64_t file,int
 static void plt_request_run(FILE *out,int fd,const char *label,int selected,int async,int measure)
 {
  struct plt_ring ring=plt_ring_open(0);unsigned long tid=syscall(SYS_gettid);
+ int progress=open("/dev/console",O_WRONLY);
+ dprintf(progress,"PLT request begin %s pid=%d tid=%lu%c",label,getpid(),tid,10);
  uint64_t chosen=0,native=0,wrong=0;
  struct plt_cpu_counter counters[CPU_SETSIZE];
  for(int i=0;measure&&i<CPU_SETSIZE;++i)if(CPU_ISSET(i,&plt_request_cpus)) {
@@ -70,7 +72,8 @@ static void plt_request_run(FILE *out,int fd,const char *label,int selected,int 
   label,getpid(),tid,fd,async,(unsigned long long)chosen,(unsigned long long)native,
   (unsigned long long)wrong,(unsigned long long)elapsed,(unsigned long long)count.value,error,
   (unsigned long long)count.enabled,(unsigned long long)count.running);fflush(out);funlockfile(out);
- plt_ring_close(&ring);
+ dprintf(progress,"PLT request end %s wrong=%llu%c",label,(unsigned long long)wrong,10);
+ close(progress);plt_ring_close(&ring);
 }
 struct plt_request_thread { FILE *out;int fd,selected,async;unsigned index;pid_t tid; };
 static void *plt_request_thread(void *opaque)
