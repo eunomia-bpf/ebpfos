@@ -4089,3 +4089,51 @@ prior global-publication/fresh-bulk-ABI failures stay open. Runtime/per-scope
 code and inputs are unchanged, so their existing scoped verdicts are retained.
 No new failure handoff is needed. Own test/publication work is terminal after
 pushing this extract; own scratch is removed and foreign edits preserved.
+
+## One-shot host failure handoff and current-main recheck, November 5
+
+Question: which failures of the 04:46Z host run are real, which are new in
+which commit, and does the confirmed DEDUP launcher regression still block the
+compiler entrypoint?
+
+Setup: the run's own raw extracts (`suite.log`, `pytest.xml`,
+`compiler-default.log`, focused parent replays) plus a recheck on main
+`78bfdf537f` with the same `/workspaces/.agent-state/full-test/venv`
+executables, `--basetemp` under `/var/tmp`, and the parent replay in an
+isolated `/var/tmp/live-parent` tree at `23c717dc8d`. Host only, no guest.
+
+| Check | Result | Seconds | Evidence |
+|---|---|---|---|
+| Direct `venv/bin/lit` executes cases | pass | 9.03 | followup-20261105T0935Z/lit-head-full.log |
+| Full compiler lit suite on main | 55 pass, 1 fail of 56 | 897.43 | followup-20261105T0935Z/lit-head-full.log |
+| `test-scope-loops` E repeat | fail, exit 3 | 6.49 | followup-20261105T0935Z/lit-head-loops-verbose.log |
+| `tools.eval.whole_image` cache suite | 6 pass | 15.80 | followup-20261105T0935Z/cache-suite-head.log |
+| `test_current_stages...` on main | fail, two extra blob ids | 111.50 | followup-20261105T0935Z/compile-class-head.log |
+| `test_current_stages...` at LIVE parent | pass | 311.95 | followup-20261105T0935Z/compile-class-head.log |
+
+The DEDUP launcher regression is closed: `c9223fe55b` moved
+`from tools import toolchain` after the repository `sys.path` bootstrap, and
+the exact executable that failed at 04:46 now configures and runs cases. The
+whole compiler suite has one failure, the same E repeat refusal text already
+recorded in `loops-repeat.log` before the run. `pytest.xml` holds a second
+overlapping phase of the same window: its extra nodes pass on current main.
+
+Two real defects remained. LAYOUT `af92f76473` rewrote three whole-image
+consumers to `archive/experiments/p-asm-files` while the preparation inputs
+stayed live, which raised `PreparationInputsMissing` before any compilation and
+import failure in the scoped controller; `3be94e7562` restores the live paths
+and keeps both prefixes in the hub/watch key. LIVE `234cd85765` strips the
+codegen object before the cache stores it, so the cache keeps the raw and
+compact object blobs and the retained-blob subset assertion fails on main but
+passes at its parent.
+
+Limits: the parent replay is an isolated-tree host run with the live kernel
+headers, not a pristine historical whole-kernel run; the regression matrix and
+the guest function checks were not run in this turn (guest checks wait for
+rung6 to release the test lock). One repair is mine, stated above; no deleted
+check was restored and no test code changed.
+
+Conclusion: the launcher regression is closed by DEDUP, the path defect is
+fixed and pushed, and the remaining new failure belongs to LIVE `234cd85765`.
+Handed off with raw evidence; own scratch under `/var/tmp` holds no shared
+state.
