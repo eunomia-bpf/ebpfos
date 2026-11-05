@@ -34,12 +34,16 @@ publication it witnessed is real.
 The classification that resolves it: run the same committed client against a
 kernel at or after the ABI commits. On the Nov-4
 `plt-inputs/timing/current` pair, the committed loader with
-`function_flags 0` and `--cgroup` publishes and restores 2 entries on
-`aot-view`, so the client matches the current kernel and the errno belongs to
-the retained pair. Compare the kernel build string in `kernel.log` and the
-`vermagic` of both fixtures before trusting either side: the Nov-4 pair's own
-fixture carries no `/proc/entry_link_source`, and the Oct-30 fixture runs on
-both with the same `7.1.8+ SMP preempt mod_unload` vermagic.
+`function_flags 0` and `--cgroup` reaches `publication_error 0` on `aot-view`
+(linked 2, restored 2) while `runtime-view` returns `-EOPNOTSUPP`, so the
+rule-link errno belongs to the retained pair. Publication is not replacement:
+that pair's native image rejects `hex_to_bin` (`R1 invalid mem access
+'mem_or_null'`), leaves it trusted, and `during.bin` equals `before.bin`, so
+the pair proves the ABI classification and nothing about live replacement.
+Compare the kernel build string in `kernel.log` and the `vermagic` of both
+fixtures before trusting either side: the Nov-4 pair's own fixture carries no
+`/proc/entry_link_source`, and the Oct-30 fixture runs on both with the same
+`7.1.8+ SMP preempt mod_unload` vermagic.
 
 Evidence: `results/live-scope/current-rungs/retained-control-causes-20261105/`
 (matrix legs `guest-matrix-*`, old loader `guest-documented-oct30loader`,

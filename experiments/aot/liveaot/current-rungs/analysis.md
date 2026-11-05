@@ -2615,22 +2615,27 @@ unquoted, so the transaction JSON is not parseable and the check fails at
 
 Neither the current loader nor the test is at fault on the documented pair:
 the pair's kernels implement a rule-link ABI that current committed source no
-longer targets. A post-ABI pair confirms it. The Nov 4
+longer targets. A post-ABI pair settles the rule-link question. The Nov 4
 `plt-inputs/timing/current` kernels (#6/#7, Nov 4 08:38/08:42, after
-`66de86a57`) have `CONFIG_CGROUPS=y` and `CONFIG_EBPFOS_PTVIEW=y`; run with
-the committed loader that sends `function_flags 0` and
-`--cgroup /sys/fs/cgroup/canary`, `aot-view` publishes and restores 2 entries
-with `pipeline_bugs 0` (`#7`). The same pair with the same loader fails
-`runtime-view` at `-EOPNOTSUPP` because its native side rejects
-`hex_to_bin` with `R1 invalid mem access 'mem_or_null'` and publishes no
-verified entry; that is a different cohort gap and does not touch the rule
-ABI. The pair's own fixture carries no `/proc/entry_link_source`, so these
-runs supplied the Oct-30 `entry_link_source` fixture from
-`/workspaces/LIVEAOT-inputs/fixture.ko`; both use the same `7.1.8+ SMP
-preempt mod_unload` vermagic and identical busybox output.
+`66de86a57`) have `CONFIG_CGROUPS=y` and `CONFIG_EBPFOS_PTVIEW=y`. Run with
+the committed loader, which sends `function_flags 0` plus
+`--cgroup /sys/fs/cgroup/canary`, `aot-view` reaches
+`publication_error 0` with linked 2 and restored 2, and `runtime-view` does
+not: it returns `-EOPNOTSUPP` with linked 0. The rule-link ABI is therefore
+satisfied by the committed client on a post-ABI kernel, and the documented
+pair's `-EINVAL` belongs to the pair.
 
-So the ABI split is real, is fixed by the kernels rather than by either
-client, and the committed loader matches a post-ABI kernel.
+The post-ABI pair is still not a live-replacement pass. Its native side
+rejects `hex_to_bin` with `R1 invalid mem access 'mem_or_null'` under the
+one-instruction program, so the entry stays trusted (`loaded hex_to_bin
+trusted`) and `before.bin`, `during.bin` and `after.bin` are byte-identical:
+the two published and restored links changed no entry bytes. This is a
+separate cohort gap in a Nov-4 native image, not the rule ABI, and it does not
+qualify the nov-4 cohort for live replacement. The pair's own fixture carries
+no `/proc/entry_link_source`, so these runs supplied the Oct-30
+`entry_link_source` fixture from `/workspaces/LIVEAOT-inputs/fixture.ko`; both
+carry the same `7.1.8+ SMP preempt mod_unload` vermagic, and the busybox
+workload output matches in every phase.
 
 The third cause is `[aot-entry]`. The projected-formals AOT image (#3, Nov 5
 01:20) still carries the "compiled callable is incompatible" refusal deleted
@@ -2655,6 +2660,7 @@ loader: 85 functions, linked 57, restored 57, verified 30 / trusted 55,
 | `runtime-view`, `aot-view` | documented scoped pair | same plus both ABI legs | pass, linked 2, restored 2 |
 | `runtime-view`, `aot-view` | documented scoped pair | Oct-30 loader from the pair | publishes 2, unparseable receipt |
 | `runtime-view`, `aot-view` | `projected-formals` | built at `b7aab37b63` | `mkdir /sys/fs/cgroup` EPERM |
+| `runtime-view`, `aot-view` | Nov-4 post-ABI `plt` pair | built at `b7aab37b63` | `aot-view` publishes 2 but replaces nothing; `runtime-view` `-95` |
 
 Limits: the two ABI legs are one- and two-line diagnostic loaders, not
 committed main, so they identify the cause without qualifying current code;
@@ -2664,3 +2670,8 @@ only. Guest runs took 5.2–11.8 s each. Raw receipts are under
 reported failures are retained-input or cohort-ABI mismatches; the remaining
 action is refreshing the scoped pair to a kernel at or after `5e741d1bb` and
 `66de86a57`, and the entry pair past `4cb207036`.
+
+The Nov-4 row uses `plt-inputs/timing/current` kernels with the Oct-30
+`entry_link_source` fixture and a busybox-only workload. It establishes the
+rule-ABI classification only: that pair's native image rejects `hex_to_bin`,
+so `during.bin` equals `before.bin` and no live-replacement pass is claimed.

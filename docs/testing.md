@@ -188,12 +188,13 @@ removed `BPF_KERNEL_RULE_SCOPED_FUNCTIONS`; the current loader therefore
 reaches publication and gets `-EINVAL`, with linked entries 0. Both views pass
 (linked 2, restored 2) only when the loader sends the retired flag bit and a
 zero `target_fd`. A Nov-4 pair (`plt-inputs/timing/current`) at or after
-`66de86a57` publishes and restores 2 entries with the committed loader, so the
-committed client matches a current kernel and only the retained pair needs
-rebuilding. The pair's own loader publishes, but writes an unparseable
-transaction receipt. These existing checks exercise continuing selected
-workers, an unselected peer, matching workloads and rollback. Full-producer
-acceptance remains a separate function result.
+`66de86a57` reaches publication with the committed loader and `--cgroup`, so
+the rule-link ABI belongs to the committed client; that pair still fails the
+replacement assertion because its native image leaves `hex_to_bin` trusted and
+the entry bytes never change. The Oct-30 pair's own loader publishes, but
+writes an unparseable transaction receipt. These existing checks exercise
+continuing selected workers, an unselected peer, matching workloads and
+rollback. Full-producer acceptance remains a separate function result.
 
 Host pytest and lit cases follow the shared item budget in [AGENTS.md](../AGENTS.md).
 The current discovery rules are in `pytest.ini` and `tests/compiler/cases.json`;
