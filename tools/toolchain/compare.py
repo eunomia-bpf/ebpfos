@@ -20,9 +20,9 @@ sys.path.insert(0, str(ROOT / 'tools/eval/whole_image'))
 from tools import toolchain
 
 
-def historical(revision, relative):
+def historical(revision, relative, source_root):
     source = subprocess.check_output(['git', 'show', revision + ':' + relative], cwd=ROOT)
-    namespace = dict(__file__=str(ROOT / relative), __name__='toolchain_baseline')
+    namespace = dict(__file__=str(source_root / relative), __name__='toolchain_baseline')
     exec(compile(source, str(ROOT / relative), 'exec'), namespace)
     return namespace
 
@@ -53,7 +53,7 @@ def main():
                         '__STDC_LIMIT_MACROS'):
                     item['defines'].append(flag[2:])
         subprocess.run(['ninja', '-C', str(work), '-j2', '-k0', *specifications], check=False)
-        baseline = historical('8642968589^', 'tests/toolchain.py')
+        baseline = historical('8642968589^', 'tests/toolchain.py', source)
         baseline['ROOT'] = source
         baseline['WORK'] = output / 'old-tests'
         baseline['WORK'].mkdir(exist_ok=True)
@@ -86,7 +86,7 @@ def main():
             results = list(pool.map(compare, sorted(specifications.items())))
         (output / 'tests.json').write_text(json.dumps(results, indent=2) + '\n')
 
-    production = historical('13be06041c^', 'tools/eval/whole_image/run.py')
+    production = historical('13be06041c^', 'tools/eval/whole_image/run.py', source)
     production['ROOT'] = source
     production['TOOLS'] = source / 'tools/componentizer'
     production['libbpf_archive'] = lambda: archive
