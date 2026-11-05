@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Describe compressed native integer cells without inventing source decoding."""
 from functools import partial
-from tools.common import run_logged as run_labeled
+from tools.common import run_logged
 import argparse, json, struct, shutil
 from pathlib import Path
 from tools.aot.elf import ELF
@@ -30,7 +30,7 @@ def main():
  p=argparse.ArgumentParser(description=__doc__)
  for key in ['before','after','globals','reader','finalizer','out']:p.add_argument('--'+key,type=Path,required=True)
  a=p.parse_args();a.out.mkdir(exist_ok=True,parents=True);commands=[];rows=[]
- run = partial(run_labeled, commands=commands, record=a.out / 'commands.json', newline='\n')
+ run = partial(run_logged, commands=commands, record=a.out / 'commands.json', newline='\n')
  for case in ['poc','alias','wrong-extent','init-data','no-byte','wrong-logical']:
   folder=a.out/case;folder.mkdir(exist_ok=True);text=SOURCE
   if case=='alias':text+='asm(".local encoding_alias\\n.type encoding_alias,@object\\n.set encoding_alias,ordinary\\n.size encoding_alias,1");\n'

@@ -159,13 +159,6 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     commands = json.loads(gzip.decompress((out/'commands.json.gz').read_bytes())) if args.resume else []
 
-    def run(label, argv, output):
-        argv = list(map(str, argv))
-        with output.open('wb') as stream:
-            process = subprocess.run(argv, stdout=stream, stderr=subprocess.PIPE)
-        commands.append(dict(label=label, argv=argv, rc=process.returncode, stderr=process.stderr.decode(errors='replace')))
-        (out/'commands.json.gz').write_bytes(gzip.compress(json.dumps(commands).encode()))
-        process.check_returncode()
     run = partial(run_logged, stream=True, commands=commands, record_output='stderr', record_compressed=True, indent=None)
 
     extractor = args.extractor.resolve() if args.extractor else work/'binding-domains'

@@ -10,7 +10,7 @@ from tests.toolchain import libbpf
 from tools.kvm_guest import guest
 from runtime.link.image import prepare
 from tools.aot.elf import btf_types
-from tools.common import run_logged as run_recorded
+from tools.common import run_logged
 ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.mark.guest
@@ -20,17 +20,17 @@ def test_typed_results(request,tmp_path, *, supplied=None, baseline=None):
     output.mkdir(parents=True,exist_ok=True);commands=[];library=libbpf();generator=toolchain.path('test-whole_kernel-bpf_codegen')
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu','-I'+str(ROOT/'runtime/measure'),'-I'+str(tmp_path)]
     header=tmp_path/'btf-header'
-    run_recorded(['cc', '-O2', *includes, ROOT / 'tools/componentizer/btf/btf_header.c', library, '-lelf', '-lz', '-lzstd', '-o', header], commands=commands, record=output / 'build.json', record_output=True, text=True)
-    (tmp_path/'native_types.h').write_text(run_recorded([header, inputs / 'current/vmlinux', 'anon_inode_getfile', 'try_module_get'], commands=commands, record=output / 'build.json', record_output=True, text=True).stdout)
+    run_logged(['cc', '-O2', *includes, ROOT / 'tools/componentizer/btf/btf_header.c', library, '-lelf', '-lz', '-lzstd', '-o', header], commands=commands, record=output / 'build.json', record_output=True, text=True)
+    (tmp_path/'native_types.h').write_text(run_logged([header, inputs / 'current/vmlinux', 'anon_inode_getfile', 'try_module_get'], commands=commands, record=output / 'build.json', record_output=True, text=True).stdout)
     def compile(case,flag=None):
         stem=f'case-{case}'+('-'+flag if flag else'');bc=tmp_path/(stem+'.bc');obj=tmp_path/(stem+'.o')
         if flag=='STORE_CONTROL':
             # The stock LLVM pipeline lowers CO-RE type-ID intrinsics for
             # obj_new. Explicit result obligations and optnone preserve the
             # call boundary in this verifier-only negative control.
-            run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', '-funsigned-char', '-DSTORE_CONTROL', *includes, '-c', ROOT / 'runtime/measure/typed_result.bpf.c', '-o', obj], commands=commands, record=output / 'build.json', record_output=True, text=True);return obj
-        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-Xclang', '-disable-llvm-passes', '-g', '-funsigned-char', f'-DCASE={case}', *(['-D' + flag] if flag else []), *includes, '-emit-llvm', '-c', ROOT / 'runtime/measure/typed_result.bpf.c', '-o', bc], commands=commands, record=output / 'build.json', record_output=True, text=True)
-        run_recorded([generator, '-mcpu=v3', bc, '-o', obj], commands=commands, record=output / 'build.json', record_output=True, text=True);return obj
+            run_logged(['clang-18', '-target', 'bpf', '-O2', '-g', '-funsigned-char', '-DSTORE_CONTROL', *includes, '-c', ROOT / 'runtime/measure/typed_result.bpf.c', '-o', obj], commands=commands, record=output / 'build.json', record_output=True, text=True);return obj
+        run_logged(['clang-18', '-target', 'bpf', '-O2', '-Xclang', '-disable-llvm-passes', '-g', '-funsigned-char', f'-DCASE={case}', *(['-D' + flag] if flag else []), *includes, '-emit-llvm', '-c', ROOT / 'runtime/measure/typed_result.bpf.c', '-o', bc], commands=commands, record=output / 'build.json', record_output=True, text=True)
+        run_logged([generator, '-mcpu=v3', bc, '-o', obj], commands=commands, record=output / 'build.json', record_output=True, text=True);return obj
     obj=compile(0)
     tags=[t['name']for t in btf_types(obj).values()if t['kind']==17]
     assert tags.count('ret:ro_kernel_btf')==2,tags
@@ -45,7 +45,7 @@ def test_typed_results(request,tmp_path, *, supplied=None, baseline=None):
     for case in range(1,7):files[f'negative-{case}.o']=compile(case,'PROGRAM_ENTRY')
     files['write.o']=compile(0,'WRITE_CONTROL');files['null.o']=compile(0,'NULL_CONTROL')
     files['call.o']=compile(0,'CALL_CONTROL');files['store.o']=compile(0,'STORE_CONTROL')
-    loader=tmp_path/'loader';run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands=commands, record=output / 'build.json', record_output=True, text=True);files['loader']=loader
+    loader=tmp_path/'loader';run_logged(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands=commands, record=output / 'build.json', record_output=True, text=True);files['loader']=loader
     if baseline:
         guest(tmp_path/'baseline',output,Path(baseline),{'loader':loader,'program.o':program},'/loader /program.o > /output/result.csv 2> /output/loader.log\n','baseline',memory_mib=2048,timeout_seconds=180,retire_staging=True)
         row=list(csv.DictReader(io.StringIO(gzip.decompress((output/'baseline/result.csv.gz').read_bytes()).decode())))[0]

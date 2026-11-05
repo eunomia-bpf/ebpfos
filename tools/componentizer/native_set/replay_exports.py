@@ -7,7 +7,6 @@ The complete registration catalog remains distinct from source aliases.
 import argparse
 import json
 from pathlib import Path
-import subprocess
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from functools import partial
@@ -25,14 +24,6 @@ def main(argv=None):
     native, compiler, registry = args.native, args.compiler_def, args.registration_def
     steps = []
 
-    def run(label, argv):
-        process = subprocess.run(list(map(str, argv)), capture_output=True)
-        (args.out / (label + '.stdout')).write_bytes(process.stdout)
-        (args.out / (label + '.stderr')).write_bytes(process.stderr)
-        steps.append(dict(label=label, argv=list(map(str, argv)), rc=process.returncode))
-        (args.out / 'commands.json').write_text(json.dumps(steps, indent=2))
-        process.check_returncode()
-        return process.stdout
     run = partial(run_logged, commands=steps, log_first=True)
 
     for name, tool in [('fields', args.field_tool), ('abi', args.abi_tool),

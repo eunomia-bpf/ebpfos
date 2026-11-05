@@ -3,11 +3,6 @@
 No compiler census, verifier, loading or publication. F's original source
 types remain separate from permissions, and metadata presence is not a tier.
 """
-from functools import partial
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from tools.common import run_logged
 import argparse
 from contextlib import ExitStack
 import csv
@@ -15,7 +10,6 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
-import subprocess
 import time
 
 
@@ -28,6 +22,10 @@ def written(path):
 
 
 
+from functools import partial
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from tools.common import run_logged
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, required=True)
@@ -37,14 +35,6 @@ def main():
     work = Path(config['work']); work.mkdir(parents=True, exist_ok=True)
     commands = []
 
-    def run(argv, expected=0):
-        argv = list(map(str, argv)); start = time.monotonic()
-        result = subprocess.run(argv, capture_output=True, text=True)
-        commands.append(dict(argv=argv, exit=result.returncode, seconds=time.monotonic()-start,
-                             stdout=result.stdout, stderr=result.stderr))
-        (out/'commands.json').write_text(json.dumps(commands, indent=2))
-        if result.returncode != expected: raise RuntimeError(commands[-1])
-        return result
     run = partial(run_logged, commands=commands, record_output=True, rc_key='exit', time_key='seconds', text=True, failure=lambda result, label, expected: RuntimeError(commands[-1]))
 
     source = config['source']; loops = config['loops']; C = config['C']; fields = config['fields']

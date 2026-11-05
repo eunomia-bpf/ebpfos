@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from tests.toolchain import libbpf
 from tools.kvm_guest import guest
-from tools.common import run_logged as run_recorded
+from tools.common import run_logged
 ROOT=Path(__file__).resolve().parents[2]
 @pytest.mark.guest
 def test_pointer_globals(request,tmp_path, *, supplied=None):
@@ -18,13 +18,13 @@ def test_pointer_globals(request,tmp_path, *, supplied=None):
     output.mkdir(parents=True,exist_ok=True);library=libbpf();commands=[]
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu','-I'+str(tmp_path)]
     header=tmp_path/'header'
-    run_recorded(['cc', '-O2', *includes, ROOT / 'tools/componentizer/btf/btf_header.c', library, '-lelf', '-lz', '-lzstd', '-o', header], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True)
-    (tmp_path/'native_types.h').write_text(run_recorded([header, btf, 'try_module_get'], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True).stdout)
-    loader=tmp_path/'check';run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/pointer_globals_check.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True)
+    run_logged(['cc', '-O2', *includes, ROOT / 'tools/componentizer/btf/btf_header.c', library, '-lelf', '-lz', '-lzstd', '-o', header], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True)
+    (tmp_path/'native_types.h').write_text(run_logged([header, btf, 'try_module_get'], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True).stdout)
+    loader=tmp_path/'check';run_logged(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/pointer_globals_check.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True)
     files={'check':loader,'fixture.ko':module}
     for case in range(20):
         obj=tmp_path/f'case-{case}.o'
-        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', f'-DCASE={case}', *includes, '-c', ROOT / 'runtime/tests/pointer_globals.bpf.c', '-o', obj], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True);files[obj.name]=obj
+        run_logged(['clang-18', '-target', 'bpf', '-O2', '-g', f'-DCASE={case}', *includes, '-c', ROOT / 'runtime/tests/pointer_globals.bpf.c', '-o', obj], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True);files[obj.name]=obj
     command='/bin/busybox insmod /fixture.ko > /output/module.log 2>&1\nmodule_rc=$?\necho $module_rc > /output/module.rc\nif [ "$module_rc" != 0 ]; then exit "$module_rc"; fi\n/check '+' '.join('/case-'+str(n)+'.o' for n in range(20))+' > /output/results.csv 2> /output/loader.log\n'
     guest(tmp_path/'guest',output,request.config.getoption('--kernel-image'),files,command,'candidate',memory_mib=2048,timeout_seconds=240,retire_staging=True)
     def read(name):return gzip.decompress((output/'candidate'/(name+'.gz')).read_bytes()).decode()

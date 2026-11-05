@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from tests.toolchain import libbpf
 from tools.kvm_guest import guest
-from tools.common import run_logged as run_recorded
+from tools.common import run_logged
 
 ROOT=Path(__file__).resolve().parents[2]
 
@@ -18,15 +18,15 @@ def test_primitive_readers(request,tmp_path):
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
               '-I/usr/include/x86_64-linux-gnu']
     loader=tmp_path/'check'
-    run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/primitive_readers_check.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True)
+    run_logged(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/primitive_readers_check.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True)
     emitter=toolchain.path('test-whole_kernel-test_primitive_readers');files={}
     for case in range(15):
         before=tmp_path/f'before-{case}.bc';after=tmp_path/f'after-{case}.bc'
-        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', '-fno-inline', '-fno-delete-null-pointer-checks', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/tests/primitive_readers.bpf.c', '-o', before], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True)
-        run_recorded([emitter, '--emit', before, after], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True)
+        run_logged(['clang-18', '-target', 'bpf', '-O2', '-g', '-fno-inline', '-fno-delete-null-pointer-checks', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/tests/primitive_readers.bpf.c', '-o', before], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True)
+        run_logged([emitter, '--emit', before, after], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True)
         for arm,source in [('before',before),('after',after)]:
             obj=tmp_path/f'{arm}-{case}.o'
-            run_recorded(['llc-18', '-mcpu=v4', '-filetype=obj', source, '-o', obj], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True);files[(arm,case)]=obj
+            run_logged(['llc-18', '-mcpu=v4', '-filetype=obj', source, '-o', obj], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True);files[(arm,case)]=obj
     for arm in ['before','after']:
         guest(tmp_path/arm,output,request.config.getoption('--kernel-image'),
               {'check':loader,**{f'case-{case}.o':files[arm,case] for case in range(15)}},

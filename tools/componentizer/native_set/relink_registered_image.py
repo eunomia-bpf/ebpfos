@@ -319,21 +319,6 @@ def main(argv=None):
     raw.mkdir(parents=True, exist_ok=True)
     commands = []
 
-    def run(label, command, env=None, data=None):
-        command = list(map(str, command))
-        result = subprocess.run(command, cwd=output, env=env, input=data,
-                                stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-                                timeout=1800)
-        with gzip.open(raw / (label + ".log.gz"), "wb") as stream:
-            stream.write(result.stdout + result.stderr)
-        commands.append(dict(label=label, command=command, cwd=str(output),
-                             rc=result.returncode))
-        with gzip.open(raw / "native-link-commands.json.gz", "wt") as stream:
-            json.dump(commands, stream, indent=2)
-        print(label, result.returncode, flush=True)
-        if result.returncode:
-            raise RuntimeError(result.stderr.decode(errors="replace")[-2000:])
-        return result.stdout
     run = partial(run_logged, commands=commands, argv_key='command', record_cwd=True, compress='named', record_compressed='named', log_first=True, announce=True, failure=lambda result, label, expected: RuntimeError(result.stderr.decode(errors='replace')[-2000:]))
 
     def saved(path):

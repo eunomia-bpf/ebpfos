@@ -1,18 +1,14 @@
 #!/usr/bin/env python3
 """Scoped scalar-mux differential; never a whole-image runner."""
+import sys
 from functools import partial
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.common import run_logged
-import sys
 from tools import toolchain
 import argparse
 import hashlib
 import importlib.util
 import json
 from pathlib import Path
-import subprocess
 
 ROOT = Path(__file__).resolve().parents[2]
 CANONICAL = Path('/workspaces/canonical/20261006-2d3e88d9f')
@@ -32,14 +28,6 @@ def test_guest(guest_arguments):
     out.mkdir(parents=True, exist_ok=True)
     commands = []
 
-    def run(label, argv):
-        argv = list(map(str, argv))
-        result = subprocess.run(argv, capture_output=True, text=True)
-        commands.append(dict(label=label, argv=argv, rc=result.returncode))
-        (out / (label + '.log')).write_text(result.stdout + result.stderr)
-        (out / 'control-commands.json').write_text(json.dumps(commands, indent=2) + '\n')
-        result.check_returncode()
-        return result.stdout
     run = partial(run_logged, commands=commands, text=True, compress=False, newline='\n', log_first=True)
 
     # LLVM test input: full-width keys/results, two widths, duplicate-key

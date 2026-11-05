@@ -1,17 +1,12 @@
 #!/usr/bin/env python3
 """Host checks for empty union values; execution evidence comes from RT KVM."""
-from functools import partial
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from tools.common import run_logged
 import argparse,json,subprocess,tempfile
 from pathlib import Path
 
-def run(argv):
- r=subprocess.run(list(map(str,argv)),capture_output=True,text=True)
- assert not r.returncode,r.stdout+r.stderr
- return r.stdout
+from functools import partial
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from tools.common import run_logged
 run = partial(run_logged, text=True, check=__debug__, failure=lambda result, label, expected: AssertionError(result.stdout + result.stderr))
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--tool',type=Path,required=True);a=p.parse_args()

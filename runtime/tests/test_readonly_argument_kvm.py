@@ -1,18 +1,13 @@
 """Fixed read-only global contracts retain bounds and caller provenance."""
-from functools import partial
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from tools.common import run_logged
 import csv
 import gzip
 import io
-import json
 import os
 from pathlib import Path
-import subprocess
 
 import pytest
+from functools import partial
+from tools.common import run_logged
 from tests.toolchain import build,libbpf
 from tools.kvm_guest import guest
 
@@ -25,12 +20,6 @@ def test_readonly_argument(request,tmp_path, *, baseline=None, previous=None):
     output=output/'readonly-argument';output.mkdir(parents=True,exist_ok=True)
     library=libbpf();commands=[]
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu']
-    def run(argv,env=None,expected=0):
-        argv=list(map(str,argv));result=subprocess.run(argv,env=env,capture_output=True,text=True)
-        commands.append(dict(argv=argv,rc=result.returncode,stdout=result.stdout,stderr=result.stderr))
-        (output/'commands.json').write_text(json.dumps(commands,indent=2))
-        assert result.returncode==expected,(argv,result.stdout,result.stderr)
-        return result.stdout
     run = partial(run_logged, commands=commands, record_output=True, text=True, check=__debug__, failure=lambda result, label, expected: AssertionError((result.args, result.stdout, result.stderr)))
     source=output/'source.c';source.write_bytes((ROOT/'runtime/measure/readonly_argument.bpf.c').read_bytes())
     loader=tmp_path/'loader'

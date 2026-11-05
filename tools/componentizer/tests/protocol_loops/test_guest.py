@@ -1,21 +1,17 @@
 #!/usr/bin/env python3
 """Paired KVM diagnostics for the proposed generic protocol-loop contract."""
-from functools import partial
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
-from tools.common import run_logged
 import argparse
 import csv
 import gzip
 import hashlib
 import json
 from pathlib import Path
-import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / 'tools'))
+from functools import partial
+from tools.common import run_logged
 from tools.kvm_guest import guest
 
 CASES = {'plain': (0, 0), 'protocol': (0, 1), 'bad_memory': (1, 1),
@@ -49,13 +45,6 @@ def test_guest(guest_arguments):
     here = Path(__file__).resolve().parent
     commands = []
 
-    def run(argv):
-        result = subprocess.run(list(map(str, argv)), capture_output=True)
-        commands.append(dict(argv=list(map(str, argv)), exit=result.returncode,
-                             stdout=result.stdout.decode(errors='replace'),
-                             stderr=result.stderr.decode(errors='replace')))
-        (out / 'commands.json').write_text(json.dumps(commands, indent=2))
-        result.check_returncode()
     run = partial(run_logged, commands=commands, record_output=True, rc_key='exit')
 
     includes = ['-I' + str(ROOT / 'kernel/tools/lib'),

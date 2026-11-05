@@ -13,7 +13,7 @@ import pytest
 from tests.toolchain import libbpf
 from tools.aot.elf import btf_types
 from tools.kvm_guest import guest
-from tools.common import run_logged as run_recorded
+from tools.common import run_logged
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -49,31 +49,31 @@ def test_owned_native_compiler(request, tmp_path, *, source_btf=None, kernel_bui
         folder.mkdir()
         arguments = list(compiler)
         arguments[arguments.index('-o') + 1] = str(folder / 'source.bc')
-        run_recorded([*arguments, '-DCASE=' + str(case)], cwd=kernel_build, commands=commands, record=output / 'build.json', record_output=True, text=True)
-        run_recorded([units, '--input', folder / 'source.bc', '--out', folder / 'prepared', '--prepare', '--preserve-source-bodies'], env=env, commands=commands, record=output / 'build.json', record_output=True, text=True)
-        run_recorded([units, '--input', folder / 'prepared/linked.bc', '--out', folder / 'units', '--select-function=writer'], env=env, commands=commands, record=output / 'build.json', record_output=True, text=True)
+        run_logged([*arguments, '-DCASE=' + str(case)], cwd=kernel_build, commands=commands, record=output / 'build.json', record_output=True, text=True)
+        run_logged([units, '--input', folder / 'source.bc', '--out', folder / 'prepared', '--prepare', '--preserve-source-bodies'], env=env, commands=commands, record=output / 'build.json', record_output=True, text=True)
+        run_logged([units, '--input', folder / 'prepared/linked.bc', '--out', folder / 'units', '--select-function=writer'], env=env, commands=commands, record=output / 'build.json', record_output=True, text=True)
         inventory = list(csv.DictReader((folder / 'units/functions-0.tsv').open(), delimiter='\t'))
         index = next(row['id'] for row in inventory if row['function'] == 'writer')
-        run_recorded(['opt-18', '-load-pass-plugin=' + str(assembly_plugin), '-passes=p-x86-lower,verify', folder / 'units' / (index + '.bc'), '-o', folder / 'lowered.bc'], env=env, commands=commands, record=output / 'build.json', record_output=True, text=True)
+        run_logged(['opt-18', '-load-pass-plugin=' + str(assembly_plugin), '-passes=p-x86-lower,verify', folder / 'units' / (index + '.bc'), '-o', folder / 'lowered.bc'], env=env, commands=commands, record=output / 'build.json', record_output=True, text=True)
         typed_cases[case] = folder / 'typed.bc'
-        run_recorded(['opt-18', '-load-pass-plugin=' + str(types_plugin), '-passes=ebpfos-btf-object-types,verify', folder / 'lowered.bc', '-o', typed_cases[case]], env=env, commands=commands, record=output / 'build.json', record_output=True, text=True)
+        run_logged(['opt-18', '-load-pass-plugin=' + str(types_plugin), '-passes=ebpfos-btf-object-types,verify', folder / 'lowered.bc', '-o', typed_cases[case]], env=env, commands=commands, record=output / 'build.json', record_output=True, text=True)
     harness = toolchain.path('test-tests-owned_native_entry')
     codegen = toolchain.path('test-whole_kernel-bpf_codegen')
     files = {}
     for arm, case, tag in [('plain', 0, 0), ('tagged', 0, 1), ('pointer', 1, 1),
                            ('bounds', 2, 1), ('layout', 0, 2)]:
         bitcode, obj = tmp_path / (arm + '.bc'), tmp_path / (arm + '.o')
-        run_recorded([harness, typed_cases[case], bitcode, tag], commands=commands, record=output / 'build.json', record_output=True, text=True)
-        run_recorded([codegen, bitcode, '-o', obj], env=env, commands=commands, record=output / 'build.json', record_output=True, text=True)
+        run_logged([harness, typed_cases[case], bitcode, tag], commands=commands, record=output / 'build.json', record_output=True, text=True)
+        run_logged([codegen, bitcode, '-o', obj], env=env, commands=commands, record=output / 'build.json', record_output=True, text=True)
         types = btf_types(obj)
         tagged = any(t['kind'] == 17 and t['name'] == 'owned_type:component'
                      and types[t['target']]['name'] == 'task_struct' for t in types.values())
         assert tagged == bool(tag), arm
         files[obj.name] = obj
     binder = tmp_path / 'field.o'
-    run_recorded([sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'field-authority-host-plain.o', '--output', binder], commands=commands, record=output / 'build.json', record_output=True, text=True)
+    run_logged([sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'field-authority-host-plain.o', '--output', binder], commands=commands, record=output / 'build.json', record_output=True, text=True)
     loader = tmp_path / 'loader'
-    run_recorded(['clang++-18', '-std=c++17', '-O2', '-static', *includes, toolchain.path('guest-runtime-measure-owned_native_load.o'), binder, library, '-lelf', '-lz', '-lzstd', '-o', loader], commands=commands, record=output / 'build.json', record_output=True, text=True)
+    run_logged(['clang++-18', '-std=c++17', '-O2', '-static', *includes, toolchain.path('guest-runtime-measure-owned_native_load.o'), binder, library, '-lelf', '-lz', '-lzstd', '-o', loader], commands=commands, record=output / 'build.json', record_output=True, text=True)
     files['loader'] = loader
     guest(tmp_path / 'guest', output, image.resolve(), files,
           '/loader > /output/results.csv 2> /output/loader.log\necho $? > /output/result\n',

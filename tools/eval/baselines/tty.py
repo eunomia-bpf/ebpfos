@@ -7,7 +7,6 @@ import json
 import os
 from pathlib import Path
 import statistics
-import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -29,13 +28,6 @@ def run(args):
     image = args.image_build.resolve()
     source = image.parent / 'source'
     legacy = ROOT / 'experiments/eval/livepatch-tty-20261024'
-    def command(label, argv):
-        argv = list(map(str, argv))
-        result = subprocess.run(argv, cwd=ROOT, capture_output=True,
-            env=dict(os.environ, PATH=str(args.pahole.parent) + os.pathsep + os.environ['PATH']))
-        packed(raw / (label + '-command.json.gz'), dict(argv=argv, returncode=result.returncode))
-        packed(raw / (label + '.log.gz'), result.stdout + result.stderr)
-        result.check_returncode()
     command = partial(run_logged, rc_key='returncode', label_key=None, record_compressed=True, indent=None)
     modules = work / 'modules'
     command([sys.executable, legacy / 'modules.py', '--work', modules, '--image', image, '--out', raw / 'modules'], raw / ('livepatch-build' + '.log.gz'), record=raw / ('livepatch-build' + '-command.json.gz'), label='livepatch-build', cwd=ROOT, env=dict(os.environ, PATH=str(args.pahole.parent) + os.pathsep + os.environ['PATH']))

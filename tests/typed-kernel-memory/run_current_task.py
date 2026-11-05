@@ -30,12 +30,6 @@ BPF_IMAGE = IMAGE
 def prepare(btf):
     canonical=IMAGE.parent
     commands=[]
-    def run(label,argv,env=None):
-        commands.append({'label':label,'argv':list(map(str,argv))})
-        with (OUT/(label+'.log')).open('wb') as log:
-            subprocess.run(commands[-1]['argv'],stdout=log,stderr=subprocess.STDOUT,
-                           cwd=ROOT,env=env,check=True)
-        (OUT/'build-commands.json').write_text(json.dumps(commands,indent=2)+'\n')
     run = partial(run_logged, stream=True, commands=commands, rc_key=None, record_at='start', record_success_only=True, newline='\n', failure=lambda result, label, expected: subprocess.CalledProcessError(result.returncode, result.args, output=result.stdout, stderr=result.stderr))
     BUILD.mkdir(parents=True,exist_ok=True)
     (BUILD/'libbpf').mkdir(exist_ok=True)

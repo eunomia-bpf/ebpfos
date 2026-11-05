@@ -1,19 +1,14 @@
 #!/usr/bin/env python3
 """Check named enum width/sign preservation through real BTF header emission."""
-from functools import partial
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from tools.common import run_logged
 import argparse,json,subprocess,tempfile
 from pathlib import Path
 
+from functools import partial
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from tools.common import run_logged
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--write-contract',required=True,type=Path);p.add_argument('--imports',required=True,type=Path);a=p.parse_args()
- def run(argv,ok=True):
-  r=subprocess.run([str(x) for x in argv],capture_output=True)
-  if ok and r.returncode:raise RuntimeError(r.stderr.decode())
-  return r
  run = partial(run_logged, failure=lambda result, label, expected: RuntimeError(result.stderr.decode()))
  with tempfile.TemporaryDirectory(prefix='btf-c-enums-') as temporary:
   w=Path(temporary)

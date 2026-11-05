@@ -10,7 +10,7 @@ from tests.toolchain import libbpf
 from tools.kvm_guest import guest
 from runtime.link.image import prepare
 from tools.aot.elf import btf_types
-from tools.common import run_logged as run_recorded
+from tools.common import run_logged
 ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.mark.guest
@@ -21,8 +21,8 @@ def test_null_results(request,tmp_path, *, supplied=None, baseline=None):
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu','-I'+str(ROOT/'runtime/measure')]
     def compile(case,program=False):
         stem=f'case-{case}'+('-program'if program else'');bc=tmp_path/(stem+'.bc');obj=tmp_path/(stem+'.o')
-        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-Xclang', '-disable-llvm-passes', '-g', '-funsigned-char', '-Wno-return-stack-address', f'-DCASE={case}', *(['-DPROGRAM_ENTRY'] if program else []), *includes, '-emit-llvm', '-c', ROOT / 'runtime/measure/null_result.bpf.c', '-o', bc], commands=commands, record=output / 'build.json', record_output=True, text=True)
-        run_recorded([generator, '-mcpu=v3', bc, '-o', obj], commands=commands, record=output / 'build.json', record_output=True, text=True);return obj
+        run_logged(['clang-18', '-target', 'bpf', '-O2', '-Xclang', '-disable-llvm-passes', '-g', '-funsigned-char', '-Wno-return-stack-address', f'-DCASE={case}', *(['-DPROGRAM_ENTRY'] if program else []), *includes, '-emit-llvm', '-c', ROOT / 'runtime/measure/null_result.bpf.c', '-o', bc], commands=commands, record=output / 'build.json', record_output=True, text=True)
+        run_logged([generator, '-mcpu=v3', bc, '-o', obj], commands=commands, record=output / 'build.json', record_output=True, text=True);return obj
     files={'fixture.ko':inputs/'module/null_result_native.ko','image-link':inputs/'image-link'}
     controls=[*range(1,9),10]
     for case in [0,*controls]:
@@ -36,7 +36,7 @@ def test_null_results(request,tmp_path, *, supplied=None, baseline=None):
         files.update({f'case-{case}/'+p.name:p for p in folder.iterdir()if p.is_file()})
     program=compile(0,True);files['program.o']=program
     files['null-deref.o']=compile(9,True)
-    loader=tmp_path/'loader';run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands=commands, record=output / 'build.json', record_output=True, text=True);files['loader']=loader
+    loader=tmp_path/'loader';run_logged(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands=commands, record=output / 'build.json', record_output=True, text=True);files['loader']=loader
     if baseline:
         guest(tmp_path/'baseline',output,Path(baseline),{'loader':loader,'program.o':program},'/loader /program.o > /output/result.csv 2> /output/loader.log\n','baseline',memory_mib=2048,timeout_seconds=180,retire_staging=True)
         record=list(csv.DictReader(io.StringIO(gzip.decompress((output/'baseline/result.csv.gz').read_bytes()).decode())))[0]

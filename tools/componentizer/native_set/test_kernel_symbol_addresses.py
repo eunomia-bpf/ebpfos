@@ -1,13 +1,9 @@
 #!/usr/bin/env python3
 """Exercise live address observations and publication refusals on host inputs."""
 from functools import partial
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from tools.common import run_logged
 from tools import toolchain
 import argparse
-import gzip
 import json
 from pathlib import Path
 import subprocess
@@ -23,14 +19,6 @@ def main():
     root = Path(__file__).resolve().parents[3]
     commands = []
 
-    def run(label, args, expected=0):
-        args = list(map(str, args))
-        result = subprocess.run(args, capture_output=True)
-        (a.out / (label + '.log.gz')).write_bytes(gzip.compress(result.stdout + result.stderr))
-        commands.append(dict(label=label, argv=args, rc=result.returncode))
-        (a.out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
-        assert result.returncode == expected, (label, result.returncode, result.stderr.decode()[-3000:])
-        return result.stdout
     run = partial(run_logged, commands=commands, newline='\n', log_first=True, check=__debug__, failure=lambda result, label, expected: AssertionError((label, result.returncode, result.stderr.decode()[-3000:])))
 
     (a.out / 'image.c').write_text('unsigned long sentinel __attribute__((section(".data.sentinel")))=3;\nint main(void){return 0;}\n')

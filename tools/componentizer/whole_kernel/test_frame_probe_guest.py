@@ -1,13 +1,12 @@
 """Original frame observations compile through existing KOperations in KVM."""
 from functools import partial
-from tools.common import run_logged as run_labeled
+from tools.common import run_logged
 import sys
 from tools import toolchain
 import argparse
 import csv
 import gzip
 import io
-import json
 import os
 from pathlib import Path
 import re
@@ -29,7 +28,7 @@ def test_frame_probe_guest(guest_arguments):
     here = Path(__file__).resolve().parent
     commands = []
 
-    run = partial(run_labeled, commands=commands, record=out / 'commands.json', newline='\n')
+    run = partial(run_logged, commands=commands, record=out / 'commands.json', newline='\n')
 
     flags = ['clang-18', '-O2', '-g', '-gdwarf-5', '-fno-optimize-sibling-calls']
     run([*flags, '-emit-llvm', '-c', here / 'frame_probe.c', '-o', work / 'source.bc'], out / ('source' + '.log.gz'), label='source')

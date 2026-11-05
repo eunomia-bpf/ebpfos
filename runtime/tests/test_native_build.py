@@ -16,8 +16,6 @@ class NativeSource(unittest.TestCase):
         self.root = Path(self.tmp.name)
         self.tool = build('component_link/native_version.cpp')
 
-    def run_command(self, *argv):
-        return subprocess.run(list(map(str, argv)), capture_output=True)
 
     def extract(self, source, root='entry', native=None, imports=None, partial=False):
         (self.root/'input.c').write_text(source)

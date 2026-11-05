@@ -1,6 +1,6 @@
 """Original kernel storage through runtime binding and AOT object linking."""
 from functools import partial
-from tools.common import run_logged as run_labeled
+from tools.common import run_logged
 from tools import toolchain
 import csv
 import gzip
@@ -32,7 +32,7 @@ def test_storage_symbols(guest_arguments):
     here = Path(__file__).resolve().parent
     commands = []
 
-    run = partial(run_labeled, commands=commands, record=out / 'commands.json', newline='\n')
+    run = partial(run_logged, commands=commands, record=out / 'commands.json', newline='\n')
 
     native = work/'native'
     native.mkdir(exist_ok=True)

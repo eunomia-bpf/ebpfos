@@ -8,7 +8,6 @@ import json
 
 from pathlib import Path
 
-import subprocess
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from functools import partial
@@ -16,10 +15,6 @@ from tools.common import run_logged
 
 ROOT = Path(__file__).resolve().parents[3]
 
-def run(label, command, expected=0):
-    with (args.out / (label + '.log')).open('w') as log:
-        rc = subprocess.run(list(map(str, command)), stdout=log, stderr=subprocess.STDOUT).returncode
-    assert rc == expected, (label, rc, expected)
 run = partial(run_logged, stream=True, check=__debug__, failure=lambda result, label, expected: AssertionError((label, result.returncode, expected)))
 
 pairs = 0

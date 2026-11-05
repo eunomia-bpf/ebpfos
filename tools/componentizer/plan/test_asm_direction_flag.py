@@ -3,7 +3,6 @@
 import argparse
 import json
 from pathlib import Path
-import subprocess
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from functools import partial
@@ -24,13 +23,6 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     commands = []
 
-    def run(label, argv, expected=0):
-        argv = list(map(str, argv))
-        with (out / (label + '.log')).open('w') as log:
-            status = subprocess.run(argv, stdout=log, stderr=subprocess.STDOUT).returncode
-        commands.append({'label': label, 'argv': argv, 'returncode': status})
-        (out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
-        assert status == expected, (label, status, (out / (label + '.log')).read_text())
     run = partial(run_logged, stream=True, commands=commands, rc_key='returncode', newline='\n', check=__debug__, failure=lambda result, label, expected: AssertionError((label, result.returncode, (out / (label + '.log')).read_text())))
 
     run(['llvm-mc-18', '-triple=x86_64-pc-linux-gnu', '-filetype=obj', HERE / 'fixtures/asm_calls.S', '-o', out / 'calls.o'], out / ('assemble' + '.log'), record=out / 'commands.json', label='assemble', expected=0)

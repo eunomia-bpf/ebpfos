@@ -1,14 +1,8 @@
 #!/usr/bin/env python3
 """Original source-address fixtures through the shared production headers."""
-from functools import partial
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from tools.common import run_logged
 import argparse
 import json
 from pathlib import Path
-import subprocess
 
 INCOMING_SOURCE = r"""
 #define OWN __attribute__((btf_decl_tag("owner")))
@@ -181,6 +175,10 @@ void escape(struct slot *d,char USER *p) { d->value=p; escaped=p; }
 void atomic_copy(struct slot *d,char USER *p) { __atomic_store_n(&d->value,p,__ATOMIC_SEQ_CST); }
 """
 
+from functools import partial
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from tools.common import run_logged
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tools', type=Path, required=True)
@@ -188,13 +186,6 @@ def main():
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     commands = []
-    def run(label, argv):
-        result = subprocess.run(list(map(str, argv)), capture_output=True, text=True)
-        commands.append(dict(label=label, argv=list(map(str, argv)),
-                             rc=result.returncode, stdout=result.stdout, stderr=result.stderr))
-        (args.out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
-        result.check_returncode()
-        return result.stdout
     run = partial(run_logged, commands=commands, record_output=True, text=True, newline='\n')
     for name, source in [('mutable', MUTABLE_SOURCE), ('incoming', INCOMING_SOURCE),
                          ('user', USER_SOURCE)]:

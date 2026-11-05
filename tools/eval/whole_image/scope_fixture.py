@@ -2,11 +2,6 @@
 
 This is neither a whole-image admission gain nor a Linux replacement test.
 """
-from functools import partial
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from tools.common import run_logged
 import argparse
 import csv
 import gzip
@@ -14,11 +9,12 @@ import io
 import json
 from pathlib import Path
 import shutil
-import subprocess
 import sys
 
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT))
+from functools import partial
+from tools.common import run_logged
 from tools.kvm_guest import guest
 
 
@@ -72,11 +68,6 @@ def main():
     work.mkdir(parents=True,exist_ok=True);raw.mkdir(parents=True,exist_ok=True)
     if a.read_saved:result(raw,a.expect_rejection,a.expect_mismatch);return
     controls=a.controls.resolve();fixtures=ROOT/'tools/componentizer/scope'
-    def run(label,argv):
-        q=subprocess.run(list(map(str,argv)),capture_output=True)
-        (raw/(label+'.json.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=q.args,returncode=q.returncode,
-            stdout=q.stdout.decode(errors='replace'),stderr=q.stderr.decode(errors='replace'))).encode(),mtime=0))
-        print(label,q.returncode,flush=True);q.check_returncode();return q
     run = partial(run_logged, json_log=True, rc_key='returncode', mtime=0, announce=True)
     if a.narrow_returns:
         controls.mkdir(parents=True,exist_ok=True)

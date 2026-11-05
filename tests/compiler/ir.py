@@ -16,6 +16,4 @@ def scalar_subspans(spans):
 def assert_same_ir(left, right):
     """Compare canonical LLVM IR, including metadata, across writer encodings."""
     import subprocess
-    def printed(path):
-        return subprocess.check_output(['llvm-dis-18', str(path), '-o', '-'], text=True).splitlines()[1:]
     assert subprocess.check_output(['llvm-dis-18', str(left), '-o', '-'], text=True).splitlines()[1:] == subprocess.check_output(['llvm-dis-18', str(right), '-o', '-'], text=True).splitlines()[1:], (left, right)

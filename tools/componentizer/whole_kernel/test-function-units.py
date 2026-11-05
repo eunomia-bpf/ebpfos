@@ -34,12 +34,6 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     logs = []
 
-    def run(*command):
-        result = subprocess.run(list(map(str, command)), text=True, capture_output=True)
-        logs.append('COMMAND ' + ' '.join(map(str, command)) + '\n' + result.stdout + result.stderr)
-        (args.out / 'commands.log').write_text('\n'.join(logs))
-        assert result.returncode == 0, logs[-1]
-        return result.stdout
     run = partial(run_logged, commands=logs, text_record=True, text=True, check=__debug__, failure=lambda result, label, expected: AssertionError(logs[-1]))
 
     with tempfile.TemporaryDirectory(prefix='function-units-') as directory:

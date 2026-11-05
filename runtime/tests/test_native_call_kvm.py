@@ -2,7 +2,6 @@
 import csv
 import gzip
 import io
-import json
 from pathlib import Path
 import subprocess
 
@@ -10,7 +9,7 @@ import pytest
 
 from tests.toolchain import ROOT, libbpf
 from tools.kvm_guest import guest
-from tools.common import run_logged as run_recorded
+from tools.common import run_logged
 
 
 @pytest.mark.guest
@@ -25,7 +24,7 @@ def test_native_calls(request, tmp_path, *, supplied=None, native_call_baseline=
     commands = []
 
     def run(argv):
-        result = run_recorded(argv, check=False, newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True)
+        result = run_logged(argv, check=False, newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True)
         assert result.returncode == 0, commands[-1]
 
     library = libbpf()

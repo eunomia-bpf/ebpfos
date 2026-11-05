@@ -1,15 +1,14 @@
 """Native provider facts follow the complete body and preserve machine code."""
-from functools import partial
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from tools.common import run_logged
 import os
 from pathlib import Path
 import re
 import subprocess
 
 
+from functools import partial
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from tools.common import run_logged
 def test_native_provider_memory_contracts(tmp_path, *, supplied=None, production=None):
     if supplied:
         plugin = Path(supplied)
@@ -17,10 +16,6 @@ def test_native_provider_memory_contracts(tmp_path, *, supplied=None, production
         from tests.toolchain import build
         plugin = build('native_set/native_memory_contracts.cpp', plugin=True)
 
-    def run(argv):
-        result = subprocess.run(list(map(str, argv)), capture_output=True, text=True)
-        assert result.returncode == 0, result.stdout + result.stderr
-        return result.stdout
     run = partial(run_logged, text=True, check=__debug__, failure=lambda result, label, expected: AssertionError(result.stdout + result.stderr))
 
     source = tmp_path / 'provider.c'
@@ -167,10 +162,6 @@ def test_scalar_fragment_read_contract(tmp_path):
     reader = build('native_set/test_encoded_storage.cpp')
     binder = build('native_set/typed_kernel_globals.cpp')
 
-    def run(*argv):
-        result = subprocess.run(list(map(str, argv)), capture_output=True, text=True)
-        assert result.returncode == 0, result.stdout + result.stderr
-        return result.stdout
     run = partial(run_logged, text=True, check=__debug__, failure=lambda result, label, expected: AssertionError(result.stdout + result.stderr))
 
     source = tmp_path / 'fragments.c'

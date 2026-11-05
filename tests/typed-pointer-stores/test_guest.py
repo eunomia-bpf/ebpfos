@@ -44,16 +44,6 @@ def test_guest(guest_arguments):
     a.out.mkdir(parents=True, exist_ok=True)
     commands = []
 
-    def command(label, argv, env=None):
-        row = {'label': label, 'argv': list(map(str, argv))}
-        commands.append(row)
-        with (a.out / (label + '.log')).open('wb') as log:
-            rc = subprocess.run(row['argv'], cwd=ROOT, env=env,
-                                stdout=log, stderr=subprocess.STDOUT).returncode
-        row['rc'] = rc
-        (a.out / 'commands.json').write_text(json.dumps(commands, indent=2))
-        if rc:
-            raise RuntimeError(f'{label} failed: {rc}')
     command = partial(run_logged, stream=True, commands=commands, record_at='start', failure=lambda result, label, expected: RuntimeError(f'{label} failed: {result.returncode}'))
 
     if not a.prepared:

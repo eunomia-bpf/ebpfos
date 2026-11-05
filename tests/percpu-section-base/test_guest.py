@@ -35,14 +35,6 @@ def test_guest(guest_arguments):
     fs.mkdir(parents=True, exist_ok=True)
     commands = []
 
-    def command(label, argv, cwd=ROOT):
-        row = {'label': label, 'argv': list(map(str, argv)), 'cwd': str(cwd)}
-        commands.append(row)
-        with (args.out / (label + '.log')).open('wb') as log:
-            result = subprocess.run(row['argv'], cwd=cwd, stdout=log, stderr=subprocess.STDOUT)
-        row['returncode'] = result.returncode
-        (args.out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
-        result.check_returncode()
     command = partial(run_logged, stream=True, commands=commands, rc_key='returncode', record_cwd=True, record_at='start', newline='\n')
 
     # Read the canonical BTF in place and extract only DATASEC-reachable types.

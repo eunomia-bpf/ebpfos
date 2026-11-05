@@ -62,8 +62,6 @@ def main():
         assert data('before', True) != data('unrelated', True), 'must reproduce the old cache miss'
         assert data('before', False) == data('unrelated', False), 'unused context kind changed the unit'
         assert data('changed', False) != data('unrelated', False), 'actual contract change was erased'
-        def printed(label, shared):
-            return subprocess.check_output(['llvm-dis-18', '-o', '-'], input=data(label, shared))
         assert subprocess.check_output(['llvm-dis-18', '-o', '-'], input=data('before', False)) == subprocess.check_output(['llvm-dis-18', '-o', '-'], input=data('before', True))
         assert subprocess.check_output(['llvm-dis-18', '-o', '-'], input=data('unrelated', False)) == subprocess.check_output(['llvm-dis-18', '-o', '-'], input=data('unrelated', True))
         text = subprocess.check_output(['llvm-dis-18', '-o', '-'], input=data('before', False))

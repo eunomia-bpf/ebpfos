@@ -1,6 +1,6 @@
 """Unannotated mandatory source reads impose checked read-only entry regions."""
 from functools import partial
-from tools.common import run_logged as run_recorded
+from tools.common import run_logged
 from tools import toolchain
 import csv
 import gzip
@@ -22,7 +22,7 @@ def test_mandatory_readonly(request,tmp_path, *, baseline=None):
     output=output/'mandatory-readonly';output.mkdir(parents=True,exist_ok=True)
     library=libbpf();commands=[]
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu']
-    run = partial(run_recorded, commands=commands, record=output / 'commands.json', check=False, record_output=True, text=True)
+    run = partial(run_logged, commands=commands, record=output / 'commands.json', check=False, record_output=True, text=True)
     source=output/'source.c';source.write_bytes((ROOT/'runtime/measure/mandatory_readonly.bpf.c').read_bytes())
     loader=tmp_path/'loader'
     _command = run(['cc','-O2','-static',*includes,ROOT/'runtime/measure/owned_scalar_load.c',library,'-lelf','-lz','-lzstd','-o',loader])

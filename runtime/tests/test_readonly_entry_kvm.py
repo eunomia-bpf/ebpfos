@@ -10,7 +10,7 @@ from tests.toolchain import libbpf
 from runtime.link.image import prepare
 from tools.kvm_guest import guest
 from tools.aot.elf import btf_types
-from tools.common import run_logged as run_recorded
+from tools.common import run_logged
 ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.mark.guest
@@ -30,8 +30,8 @@ def run_readonly_entry(request,tmp_path,supplied,offsets=False, *, baseline=None
     if offsets:includes.append('-DBOUNDED_OFFSET')
     for case in range(10):
         bc=tmp_path/f'case-{case}.bc';obj=tmp_path/f'case-{case}.o'
-        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', '-funsigned-char', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/measure/readonly_entry.bpf.c', '-o', bc], commands=commands, record=output / 'build.json', record_output=True, text=True)
-        run_recorded(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', bc, '-o', obj] if case == 9 else [generator, '-mcpu=v3', bc, '-o', obj], commands=commands, record=output / 'build.json', record_output=True, text=True)
+        run_logged(['clang-18', '-target', 'bpf', '-O2', '-g', '-funsigned-char', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/measure/readonly_entry.bpf.c', '-o', bc], commands=commands, record=output / 'build.json', record_output=True, text=True)
+        run_logged(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', bc, '-o', obj] if case == 9 else [generator, '-mcpu=v3', bc, '-o', obj], commands=commands, record=output / 'build.json', record_output=True, text=True)
         tags={t['name'] for t in btf_types(obj).values()if t['kind']==17}
         if case==0:assert {'ret:ro_kernel_mem:17','ret:ro_kernel_mem:'+('2'if offsets else'7')}<=tags,tags
         if case==3:assert 'ret:ro_mem:18'in tags and not any(t.startswith('ret:ro_kernel_mem:')for t in tags),tags
@@ -40,23 +40,23 @@ def run_readonly_entry(request,tmp_path,supplied,offsets=False, *, baseline=None
         bundle=tmp_path/f'case-{case}';prepare(entries,bundle)
         files.update({f'case-{case}/'+p.name:p for p in bundle.iterdir()if p.is_file()})
     program_bc=tmp_path/'program.bc';program_obj=tmp_path/'program.o'
-    run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', '-funsigned-char', '-DPROGRAM_ENTRY', *includes, '-emit-llvm', '-c', ROOT / 'runtime/measure/readonly_entry.bpf.c', '-o', program_bc], commands=commands, record=output / 'build.json', record_output=True, text=True)
-    run_recorded([generator, '-mcpu=v3', program_bc, '-o', program_obj], commands=commands, record=output / 'build.json', record_output=True, text=True);files['program.o']=program_obj
+    run_logged(['clang-18', '-target', 'bpf', '-O2', '-g', '-funsigned-char', '-DPROGRAM_ENTRY', *includes, '-emit-llvm', '-c', ROOT / 'runtime/measure/readonly_entry.bpf.c', '-o', program_bc], commands=commands, record=output / 'build.json', record_output=True, text=True)
+    run_logged([generator, '-mcpu=v3', program_bc, '-o', program_obj], commands=commands, record=output / 'build.json', record_output=True, text=True);files['program.o']=program_obj
     loader=tmp_path/'loader'
-    run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands=commands, record=output / 'build.json', record_output=True, text=True);files['loader']=loader
+    run_logged(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands=commands, record=output / 'build.json', record_output=True, text=True);files['loader']=loader
     for label,case in [('private',1),('weak-program',3)]:
         bc=tmp_path/(label+'.bc');obj=tmp_path/(label+'.o')
-        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', '-funsigned-char', '-DPROGRAM_ENTRY', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/measure/readonly_entry.bpf.c', '-o', bc], commands=commands, record=output / 'build.json', record_output=True, text=True)
-        run_recorded([generator, '-mcpu=v3', bc, '-o', obj], commands=commands, record=output / 'build.json', record_output=True, text=True);files[label+'.o']=obj
+        run_logged(['clang-18', '-target', 'bpf', '-O2', '-g', '-funsigned-char', '-DPROGRAM_ENTRY', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/measure/readonly_entry.bpf.c', '-o', bc], commands=commands, record=output / 'build.json', record_output=True, text=True)
+        run_logged([generator, '-mcpu=v3', bc, '-o', obj], commands=commands, record=output / 'build.json', record_output=True, text=True);files[label+'.o']=obj
     if offsets:
         bc=tmp_path/'invalid-offset.bc';obj=tmp_path/'invalid-offset.o'
-        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', '-funsigned-char', '-DPROGRAM_ENTRY', '-DINVALID_OFFSET', *includes, '-emit-llvm', '-c', ROOT / 'runtime/measure/readonly_entry.bpf.c', '-o', bc], commands=commands, record=output / 'build.json', record_output=True, text=True)
-        run_recorded([generator, '-mcpu=v3', bc, '-o', obj], commands=commands, record=output / 'build.json', record_output=True, text=True);files['invalid-offset.o']=obj
+        run_logged(['clang-18', '-target', 'bpf', '-O2', '-g', '-funsigned-char', '-DPROGRAM_ENTRY', '-DINVALID_OFFSET', *includes, '-emit-llvm', '-c', ROOT / 'runtime/measure/readonly_entry.bpf.c', '-o', bc], commands=commands, record=output / 'build.json', record_output=True, text=True)
+        run_logged([generator, '-mcpu=v3', bc, '-o', obj], commands=commands, record=output / 'build.json', record_output=True, text=True);files['invalid-offset.o']=obj
     before_obj=program_obj
     if offsets:
         prior=readonly_offset_baseline_codegen
         assert prior,'set BPF_READONLY_OFFSET_BASELINE_CODEGEN to the preceding production compiler'
-        before_obj=tmp_path/'before.o';run_recorded([prior, '-mcpu=v3', program_bc, '-o', before_obj], commands=commands, record=output / 'build.json', record_output=True, text=True)
+        before_obj=tmp_path/'before.o';run_logged([prior, '-mcpu=v3', program_bc, '-o', before_obj], commands=commands, record=output / 'build.json', record_output=True, text=True)
         tags={t['name']for t in btf_types(before_obj).values()if t['kind']==17}
         assert 'ret:ro_kernel_mem:17'in tags and 'ret:ro_kernel_mem:2'not in tags,tags
         baseline=str(image.resolve())

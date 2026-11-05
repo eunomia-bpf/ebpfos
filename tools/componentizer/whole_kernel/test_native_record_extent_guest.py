@@ -1,17 +1,15 @@
 """Execute the retained native-source layout expressions as ordinary BPF."""
 from functools import partial
-from tools.common import run_logged as run_labeled
+from tools.common import run_logged
 import sys
 from tools import toolchain
 import argparse
 import csv
 import gzip
 import io
-import json
 import os
 import struct
 from pathlib import Path
-import subprocess
 
 import pytest
 from tests.toolchain import ROOT, WORK, libbpf
@@ -30,7 +28,7 @@ def test_native_record_extent_guest(guest_arguments):
     here=Path(__file__).resolve().parent
     commands=[]
     env={k:v for k,v in os.environ.items() if k!='EBPFOS_NATIVE_SOURCE_IR'}
-    run = partial(run_labeled, commands=commands, record=out / 'commands.json', newline='\n')
+    run = partial(run_logged, commands=commands, record=out / 'commands.json', newline='\n')
     native=work/'native';native.mkdir(exist_ok=True)
     source=native/'native_record_extent.c'
     if not source.exists():source.symlink_to(here/'native_record_extent.c')

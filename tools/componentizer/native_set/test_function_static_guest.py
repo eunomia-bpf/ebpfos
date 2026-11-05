@@ -1,6 +1,6 @@
 """Renamed C statics bind to and read the real native allocation."""
 from functools import partial
-from tools.common import run_logged as run_labeled
+from tools.common import run_logged
 import sys
 from tools import toolchain
 import argparse
@@ -10,7 +10,6 @@ import io
 import json
 import os
 from pathlib import Path
-import subprocess
 
 import pytest
 from tests.toolchain import ROOT, WORK, libbpf
@@ -31,7 +30,7 @@ def test_function_static(guest_arguments):
     here = Path(__file__).resolve().parent
     commands = []
 
-    run = partial(run_labeled, commands=commands, record=out / 'commands.json', newline='\n')
+    run = partial(run_logged, commands=commands, record=out / 'commands.json', newline='\n')
 
     # The selected object retains the real C source debug declaration.
     # No source initializer is installed in program-private map storage.

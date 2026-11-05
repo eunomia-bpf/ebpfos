@@ -1,6 +1,6 @@
 """Bind an original source import against a real kernel and record both loads."""
 from functools import partial
-from tools.common import run_logged as run_labeled
+from tools.common import run_logged
 from tools import toolchain
 import argparse
 import csv
@@ -27,7 +27,7 @@ def test_source_static_function_guest(guest_arguments):
     out.mkdir(parents=True, exist_ok=True)
     commands = []
 
-    run = partial(run_labeled, commands=commands, record=out / 'commands.json', newline='\n')
+    run = partial(run_logged, commands=commands, record=out / 'commands.json', newline='\n')
 
     bound = work/'bound.bc'
     changed = run([toolchain.path('test-native_set-test_source_static_functions'), args.source.resolve(), args.native.resolve(), bound], out / ('bind' + '.log.gz'), label='bind').stdout

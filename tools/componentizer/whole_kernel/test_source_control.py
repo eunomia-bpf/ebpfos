@@ -1,18 +1,15 @@
 #!/usr/bin/env python3
 """Host controls: source poison must be refused before LLVM can erase it."""
-from functools import partial
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from tools.common import run_logged
 import argparse
 import csv
-import gzip
 import json
 from pathlib import Path
-import subprocess
 
 
+from functools import partial
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from tools.common import run_logged
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--plugin', type=Path, required=True)
@@ -29,12 +26,6 @@ def main():
         'optional_undefined_argument': ('declare void @optional(i64)\ndefine void @root() { call void @optional(i64 undef)\nret void\n}', ''),
     }
     receipts = []
-    def run(label, command):
-        result = subprocess.run(list(map(str, command)), capture_output=True, text=True)
-        (args.out / (label + '.json.gz')).write_bytes(gzip.compress(json.dumps(dict(
-            argv=list(map(str, command)), rc=result.returncode,
-            stdout=result.stdout, stderr=result.stderr)).encode()))
-        return result
     run = partial(run_logged, json_log=True, text=True, check=False)
     for name, (ir, reason) in cases.items():
         source = args.out / (name + '.ll')

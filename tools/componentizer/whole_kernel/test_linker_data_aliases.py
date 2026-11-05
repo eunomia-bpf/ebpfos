@@ -1,9 +1,4 @@
 """Exact linker aliases keep one mutable object across extraction and O2."""
-from functools import partial
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from tools.common import run_logged
 
 import re
 import argparse
@@ -14,18 +9,13 @@ import json
 
 from pathlib import Path
 
-import subprocess
 
 commands = []
 
-def run(label, argv):
-    argv = list(map(str, argv))
-    result = subprocess.run(argv, capture_output=True, text=True)
-    (a.out / (label + '.log')).write_text(result.stdout + result.stderr)
-    commands.append(dict(label=label, argv=argv, rc=result.returncode))
-    (a.out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
-    result.check_returncode()
-    return result.stdout
+from functools import partial
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from tools.common import run_logged
 run = partial(run_logged, commands=commands, text=True, compress=False, newline='\n', log_first=True)
 
 assignments = [

@@ -6,11 +6,9 @@ Clang command and records diagnostics. It starts no image batch or guest.
 """
 import argparse
 import gzip
-import json
 import os
 from pathlib import Path
 import shlex
-import subprocess
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from functools import partial
@@ -184,19 +182,6 @@ def main(argv=None):
         environment["EBPFOS_STOCK_SOURCE_SCOPES"] = str(scopes)
     commands = []
 
-    def run(label, argv):
-        argv = list(map(str, argv))
-        result = subprocess.run(argv, cwd=build, env=environment,
-                                capture_output=True, timeout=180)
-        (evidence / (label + ".log.gz")).write_bytes(
-            gzip.compress(result.stdout + result.stderr))
-        commands.append({"stage": label, "argv": argv, "rc": result.returncode})
-        (evidence / "source-unit-commands.json.gz").write_bytes(
-            gzip.compress(json.dumps(commands, indent=2).encode()))
-        if result.returncode:
-            raise RuntimeError(result.stderr.decode(errors="replace")[-2000:])
-        if result.stdout:
-            print(result.stdout.decode(errors="replace"), end="", flush=True)
     run = partial(run_logged, commands=commands, label_key='stage', record_compressed=True, log_first=True, echo=True, failure=lambda result, label, expected: RuntimeError(result.stderr.decode(errors='replace')[-2000:]))
 
     preserve_source(build, args.command, output / "source.bc", args.source_plugin,

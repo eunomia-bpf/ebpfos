@@ -9,7 +9,7 @@ import pytest
 from tests.toolchain import libbpf
 from tools.kvm_guest import guest
 from tools.aot.elf import btf_types
-from tools.common import run_logged as run_recorded
+from tools.common import run_logged
 
 ROOT=Path(__file__).resolve().parents[2]
 
@@ -23,15 +23,15 @@ def test_readonly_result(request,tmp_path, *, baseline=None):
     library=libbpf();commands=[]
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu']
     loader=tmp_path/'loader'
-    run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands=commands, record=output / 'build.json', record_output=True, text=True)
+    run_logged(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands=commands, record=output / 'build.json', record_output=True, text=True)
     files={'loader':loader}
     source=output/'source.c'
     source.write_bytes((ROOT/'runtime/measure/readonly_result.bpf.c').read_bytes())
     generator=toolchain.path('test-whole_kernel-bpf_codegen')
     for case in range(13):
         bc=tmp_path/f'case-{case}.bc';obj=tmp_path/f'case-{case}.o'
-        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', f'-DCASE={case}', *includes, '-emit-llvm', '-c', source, '-o', bc], commands=commands, record=output / 'build.json', record_output=True, text=True)
-        run_recorded([generator, bc, '-o', obj], commands=commands, record=output / 'build.json', record_output=True, text=True);files[obj.name]=obj
+        run_logged(['clang-18', '-target', 'bpf', '-O2', '-g', f'-DCASE={case}', *includes, '-emit-llvm', '-c', source, '-o', bc], commands=commands, record=output / 'build.json', record_output=True, text=True)
+        run_logged([generator, bc, '-o', obj], commands=commands, record=output / 'build.json', record_output=True, text=True);files[obj.name]=obj
         tags=[t['name'] for t in btf_types(obj).values() if t['kind']==17 and t['name'].startswith('ret:ro_mem:')]
         assert (not tags) if case in (9,10) else tags and (case>2 or tags==['ret:ro_mem:4']),tags
     arms=[('baseline',Path(baseline),False)] if baseline else []
@@ -72,18 +72,18 @@ def test_argument_results(request,tmp_path, *, generator=None, baseline=None):
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
               '-I/usr/include/x86_64-linux-gnu']
     loader=tmp_path/'loader'
-    run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands=commands, record=output / 'build.json', record_output=True, text=True)
+    run_logged(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands=commands, record=output / 'build.json', record_output=True, text=True)
     files={'loader':loader}
     if not generator:pytest.skip('set EBPFOS_UNUSED_ARGUMENT_CODEGEN to the production native-ABI backend')
     positive={13:2,22:2,23:7,24:7,25:2};negative=[14,15,16,17,18,19,21]
     for case in [*positive,*negative]:
         before=tmp_path/f'before-{case}.bc'
         bc=tmp_path/f'argument-{case}.bc';obj=tmp_path/f'argument-{case}.o'
-        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-Xclang', '-disable-llvm-passes', '-g', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/measure/readonly_result.bpf.c', '-o', before], commands=commands, record=output / 'build.json', record_output=True, text=True)
+        run_logged(['clang-18', '-target', 'bpf', '-O2', '-Xclang', '-disable-llvm-passes', '-g', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/measure/readonly_result.bpf.c', '-o', before], commands=commands, record=output / 'build.json', record_output=True, text=True)
         # Preserve real calls and both input identities; IPO must not
         # specialize away a wrong-origin negative.
-        run_recorded(['opt-18', '-passes=function(mem2reg,instcombine,simplifycfg)', before, '-o', bc], commands=commands, record=output / 'build.json', record_output=True, text=True)
-        run_recorded([generator, bc, '-o', obj], commands=commands, record=output / 'build.json', record_output=True, text=True);files[obj.name]=obj
+        run_logged(['opt-18', '-passes=function(mem2reg,instcombine,simplifycfg)', before, '-o', bc], commands=commands, record=output / 'build.json', record_output=True, text=True)
+        run_logged([generator, bc, '-o', obj], commands=commands, record=output / 'build.json', record_output=True, text=True);files[obj.name]=obj
         tags=[t['name']for t in btf_types(obj).values()if t['kind']==17]
         assert any(tag.startswith('ret:arg:')for tag in tags),(case,tags)
     arms=[('baseline',Path(baseline),False)]if baseline else[]
@@ -118,14 +118,14 @@ def test_boolean_results(request,tmp_path, *, candidate=None, baseline=None):
     if not candidate:pytest.skip('set EBPFOS_UNUSED_ARGUMENT_CODEGEN to the production native-ABI backend')
     arms=([('baseline',baseline,True)]if baseline else[])+[('candidate',candidate,True)]
     loader=tmp_path/'loader'
-    run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands=commands, record=output / 'build.json', record_output=True, text=True)
+    run_logged(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands=commands, record=output / 'build.json', record_output=True, text=True)
     files={'loader':loader}
     for case in (26,27):
         source=tmp_path/f'boolean-{case}.bc';bc=tmp_path/f'prepared-{case}.bc'
-        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-Xclang', '-disable-llvm-passes', '-g', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/measure/readonly_result.bpf.c', '-o', source], commands=commands, record=output / 'build.json', record_output=True, text=True)
-        run_recorded(['opt-18', '-passes=function(mem2reg,instcombine,simplifycfg)', source, '-o', bc], commands=commands, record=output / 'build.json', record_output=True, text=True)
+        run_logged(['clang-18', '-target', 'bpf', '-O2', '-Xclang', '-disable-llvm-passes', '-g', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/measure/readonly_result.bpf.c', '-o', source], commands=commands, record=output / 'build.json', record_output=True, text=True)
+        run_logged(['opt-18', '-passes=function(mem2reg,instcombine,simplifycfg)', source, '-o', bc], commands=commands, record=output / 'build.json', record_output=True, text=True)
         for label,generator,_ in arms:
-            obj=tmp_path/f'{label}-{case}.o';run_recorded([generator, bc, '-o', obj], commands=commands, record=output / 'build.json', record_output=True, text=True);files[obj.name]=obj
+            obj=tmp_path/f'{label}-{case}.o';run_logged([generator, bc, '-o', obj], commands=commands, record=output / 'build.json', record_output=True, text=True);files[obj.name]=obj
     for label,_,accepted in arms:
         launch='/loader '+('--execute 'if accepted else'')+' '.join(f'/{label}-{case}.o'for case in (26,27))+' > /output/results.csv 2> /output/loader.log\n'
         guest(tmp_path/label,output,request.config.getoption('--kernel-image').resolve(),
@@ -148,14 +148,14 @@ def test_nullable_argument_results(request,tmp_path, *, generator=None, baseline
               '-I/usr/include/x86_64-linux-gnu']
     if not generator:pytest.skip('set EBPFOS_UNUSED_ARGUMENT_CODEGEN to the production native-ABI backend')
     loader=tmp_path/'loader'
-    run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands=commands, record=output / 'build.json', record_output=True, text=True)
+    run_logged(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands=commands, record=output / 'build.json', record_output=True, text=True)
     files={'loader':loader};positive={28:7,29:8};negative=range(30,37)
     for case in [*positive,*negative]:
         before=tmp_path/f'before-{case}.bc';bc=tmp_path/f'nullable-{case}.bc'
         obj=tmp_path/f'nullable-{case}.o'
-        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-Xclang', '-disable-llvm-passes', '-g', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/measure/readonly_result.bpf.c', '-o', before], commands=commands, record=output / 'build.json', record_output=True, text=True)
-        run_recorded(['opt-18', '-passes=function(mem2reg,instcombine,simplifycfg)', before, '-o', bc], commands=commands, record=output / 'build.json', record_output=True, text=True)
-        run_recorded([generator, bc, '-o', obj], commands=commands, record=output / 'build.json', record_output=True, text=True);files[obj.name]=obj
+        run_logged(['clang-18', '-target', 'bpf', '-O2', '-Xclang', '-disable-llvm-passes', '-g', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/measure/readonly_result.bpf.c', '-o', before], commands=commands, record=output / 'build.json', record_output=True, text=True)
+        run_logged(['opt-18', '-passes=function(mem2reg,instcombine,simplifycfg)', before, '-o', bc], commands=commands, record=output / 'build.json', record_output=True, text=True)
+        run_logged([generator, bc, '-o', obj], commands=commands, record=output / 'build.json', record_output=True, text=True);files[obj.name]=obj
         assert any(t['kind']==17 and t['name'].startswith('ret:arg_or_null:')
                    for t in btf_types(obj).values()),case
     arms=([('baseline',Path(baseline),False)]if baseline else[])

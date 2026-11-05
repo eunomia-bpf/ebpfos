@@ -1,32 +1,22 @@
 #!/usr/bin/env python3
 """A decoded native DF summary survives extraction without its hidden callee."""
-from functools import partial
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from tools.common import run_logged
 import argparse
-import gzip
 import json
 import os
 import re
 from pathlib import Path
-import subprocess
 
 
+from functools import partial
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from tools.common import run_logged
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ('plugin','assembly-plugin','units','probe','out'):
         parser.add_argument('--'+name,type=Path,required=True)
     args=parser.parse_args();out=args.out.resolve();out.mkdir(parents=True,exist_ok=True)
     commands=[]
-    def run(label,argv,env=None):
-        argv=list(map(str,argv));result=subprocess.run(argv,capture_output=True,env=env)
-        (out/(label+'.log.gz')).write_bytes(gzip.compress(result.stdout+result.stderr))
-        commands.append(dict(label=label,argv=argv,rc=result.returncode))
-        (out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
-        assert result.returncode==0,(label,result.stderr.decode(errors='replace'))
-        return result.stdout.decode()
     run = partial(run_logged, commands=commands, newline='\n', log_first=True, check=__debug__, failure=lambda result, label, expected: AssertionError((label, result.stderr.decode(errors='replace'))))
     (out/'leaf.c').write_text('unsigned long hidden_effect(unsigned long x) { return x+7; }\n')
     (out/'wrapper.S').write_text('''.text

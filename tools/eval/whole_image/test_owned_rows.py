@@ -12,7 +12,6 @@ class OwnedRowTests(unittest.TestCase):
  def test_gitlink_updates_the_index_and_preserves_foreign_stage(self):
   with tempfile.TemporaryDirectory(prefix='wk-owned-gitlink-')as directory:
    root=Path(directory);child=root/'kernel';child.mkdir()
-   def git(where,*args):return subprocess.check_output(['git',*args],cwd=where,stderr=subprocess.DEVNULL)
    for repo in [root,child]:
     subprocess.check_output(['git', *('init', '-b', 'main')], cwd=repo, stderr=subprocess.DEVNULL);subprocess.check_output(['git', *('config', 'user.email', 'test@example.invalid')], cwd=repo, stderr=subprocess.DEVNULL);subprocess.check_output(['git', *('config', 'user.name', 'control')], cwd=repo, stderr=subprocess.DEVNULL)
    (child/'source').write_text('before');subprocess.check_output(['git', *('add', '--', 'source')], cwd=child, stderr=subprocess.DEVNULL);subprocess.check_output(['git', *('commit', '-m', 'initial kernel')], cwd=child, stderr=subprocess.DEVNULL)

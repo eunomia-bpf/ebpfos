@@ -1,29 +1,20 @@
 """Paired writer evidence for exact pointer words; no execution/read claim."""
-from functools import partial
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from tools.common import run_logged
 
 import argparse
 
 import csv
 
-import json
 
 from pathlib import Path
 
-import subprocess
 
 commands=[]
 
-def run(label,argv):
-    q=subprocess.run(list(map(str,argv)),capture_output=True)
-    commands.append(dict(label=label,argv=list(map(str,argv)),rc=q.returncode))
-    (out/(label+'.log')).write_bytes(q.stdout+q.stderr)
-    (out/'commands.json').write_text(json.dumps(commands))
-    q.check_returncode()
-run = partial(run_logged, commands=commands, compress=False, indent=None, log_first=True)
+from functools import partial
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from tools.common import run_logged
+run = partial(run_logged, commands=commands, compress=False, indent=None, log_first=True, record_at='log')
 
 source='''struct node { struct node *next; unsigned count; };
 void word_store(struct node *n,struct node *v,struct node *w,unsigned c){n->next=v;}

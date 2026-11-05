@@ -1,16 +1,12 @@
 #!/usr/bin/env python3
 """Whole-image caller facts and scalar byte profiles settle in one emission."""
-from functools import partial
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from tools.common import run_logged
 import argparse
 import os
 from pathlib import Path
 import struct
-import subprocess
 
+from functools import partial
+from tools.common import run_logged
 from tools.aot.elf import btf_types
 from tests.compiler.btf import storage_size
 
@@ -41,11 +37,6 @@ def main():
     parser.add_argument('--nonnull',action='store_true')
     parser.add_argument('--readonly',action='store_true')
     args=parser.parse_args();out=args.out;out.mkdir(parents=True,exist_ok=True)
-    def run(name,argv,env=None):
-        result=subprocess.run(list(map(str,argv)),env=env,capture_output=True,text=True)
-        (out/(name+'.log')).write_text(result.stdout+result.stderr)
-        result.check_returncode()
-        return result.stdout
     run = partial(run_logged, text=True, compress=False)
     forwarded=r'''
 typedef unsigned long word;

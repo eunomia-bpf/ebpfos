@@ -1,15 +1,13 @@
 """A sixth argument survives a nested call that changes its native register."""
 from functools import partial
-from tools.common import run_logged as run_labeled
+from tools.common import run_logged
 import sys
 from tools import toolchain
 import argparse
 import csv
 import gzip
 import io
-import json
 from pathlib import Path
-import subprocess
 
 import pytest
 from tests.toolchain import ROOT, WORK, libbpf
@@ -29,7 +27,7 @@ def test_native_call_clobber_guest(guest_arguments):
     here = Path(__file__).resolve().parent
     commands = []
 
-    run = partial(run_labeled, commands=commands, record=out / 'commands.json', newline='\n')
+    run = partial(run_logged, commands=commands, record=out / 'commands.json', newline='\n')
 
     flags = ['clang-18', '-O2', '-g', '-gdwarf-5', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387']
     run([*flags, '-emit-llvm', '-c', here / 'native_call_clobber_fixture.c', '-o', work / 'source.bc'], out / ('source' + '.log.gz'), label='source')

@@ -19,7 +19,6 @@ word unrelated(void){return untouched.pointer!=0;}
         return tmp_path/(label+'.bc')
     old=source('old','word value;word other;')
     new=source('new','word other;word value;')
-    def lower(input):return subprocess.run([tool,old,input,tmp_path/'out.bc',tmp_path/'report.json'],capture_output=True,text=True)
     result=subprocess.run([tool, old, new, tmp_path / 'out.bc', tmp_path / 'report.json'], capture_output=True, text=True);assert result.returncode==0,result.stderr
     report=json.loads((tmp_path/'report.json').read_text())
     assert {row['field']for row in report['relocations']}=={'value','other'}

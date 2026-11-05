@@ -31,8 +31,6 @@ from hub_sources import snapshot, build_all, assembly_passes
 
 from tools.eval.cli import command as evaluation_command
 
-def git(*args):
-    return subprocess.check_output(['git', '-C', str(ROOT), *args], text=True).strip()
 
 
 def rule_change(before, after):

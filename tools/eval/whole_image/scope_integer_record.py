@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools import toolchain
 from tools.kvm_guest import guest
-from tools.common import run_logged as run_labeled
+from tools.common import run_logged
 
 
 def main(argv=None):
@@ -27,7 +27,7 @@ def main(argv=None):
     source = ROOT/'tools/componentizer/native_set'
     commands = []
 
-    run = partial(run_labeled, commands=commands, record=raw / 'commands.json', newline='\n')
+    run = partial(run_logged, commands=commands, record=raw / 'commands.json', newline='\n')
 
     module = work/'module'; module.mkdir(exist_ok=True)
     for name in ['integer_record_test.h', 'integer_record_test_module.c']:

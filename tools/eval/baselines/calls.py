@@ -9,7 +9,6 @@ import json
 import os
 from pathlib import Path
 import statistics
-import subprocess
 import sys
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT))
@@ -29,9 +28,6 @@ def main():
     a=p.parse_args();w=a.work.resolve();r=a.out.resolve();out=a.report.resolve();image=a.image_build.resolve()
     for d in [w,r,out]:d.mkdir(parents=True,exist_ok=True)
     env=dict(os.environ,PATH='/workspaces/canonical/20261006-2d3e88d9f/native-encoder:'+os.environ['PATH'])
-    def command(label,argv):
-        argv=list(map(str,argv));q=subprocess.run(argv,cwd=ROOT,env=env,capture_output=True)
-        packed(r/(label+'-command.json.gz'),dict(argv=argv,returncode=q.returncode));packed(r/(label+'.log.gz'),q.stdout+q.stderr);q.check_returncode()
     command = partial(run_logged, rc_key='returncode', label_key=None, record_compressed=True, indent=None)
     original=(image.parent/'source/lib/math/int_sqrt.c').read_bytes()
     (w/'original-source.c').write_bytes(original);packed(r/'original-source.c.gz',original)

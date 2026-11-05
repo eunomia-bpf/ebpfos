@@ -1,15 +1,9 @@
 #!/usr/bin/env python3
 """Complete loop forests must support the experimental E declaration."""
-from functools import partial
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from tools.common import run_logged
 import argparse
 import csv
 import json
 from pathlib import Path
-import subprocess
 
 SOURCE = '''
 struct node {struct node *next,*alternate; unsigned value;};
@@ -47,6 +41,10 @@ void irreducible(volatile unsigned *p,unsigned x){if(x)goto a;goto b;a:if(*p)got
 '''
 
 
+from functools import partial
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from tools.common import run_logged
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--tool', type=Path, required=True)
@@ -54,11 +52,6 @@ def main():
     args = p.parse_args(); out = args.out.resolve(); out.mkdir(parents=True, exist_ok=True)
     commands = []
 
-    def run(argv):
-        argv = list(map(str, argv)); result = subprocess.run(argv, capture_output=True, text=True)
-        commands.append(dict(argv=argv, exit=result.returncode, stdout=result.stdout, stderr=result.stderr))
-        (out / 'commands.json').write_text(json.dumps(commands, indent=2))
-        result.check_returncode()
     run = partial(run_logged, commands=commands, record_output=True, rc_key='exit', text=True)
 
     (out / 'source.c').write_text(SOURCE)

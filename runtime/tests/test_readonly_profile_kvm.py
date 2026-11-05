@@ -1,6 +1,6 @@
 """A single production emission checks read-only scalar byte profiles."""
 from functools import partial
-from tools.common import run_logged as run_recorded
+from tools.common import run_logged
 from tools import toolchain
 import csv
 import gzip
@@ -24,7 +24,7 @@ def test_readonly_profile(request,tmp_path,mode):
     output=output/('qualified-profile' if mode=='readonly' else mode+'-profile' if mode in ('nonnull','forwarded') else 'mandatory-profile' if source_only else 'readonly-profile');output.mkdir(parents=True,exist_ok=True)
     library=libbpf();commands=[]
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu']
-    run = partial(run_recorded, commands=commands, record=output / 'commands.json', check=False, record_output=True, text=True)
+    run = partial(run_logged, commands=commands, record=output / 'commands.json', check=False, record_output=True, text=True)
     source=output/'source.c';source.write_bytes((ROOT/'runtime/measure/readonly_profile.bpf.c').read_bytes())
     loader=tmp_path/'loader'
     _command = run(['cc','-O2','-static',*includes,ROOT/'runtime/measure/owned_scalar_load.c',library,'-lelf','-lz','-lzstd','-o',loader])

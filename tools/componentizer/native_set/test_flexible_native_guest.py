@@ -1,6 +1,6 @@
 """Read an initialized Linux flexible allocation in place, against native C."""
 from functools import partial
-from tools.common import run_logged as run_labeled
+from tools.common import run_logged
 import sys
 from tools import toolchain
 import argparse
@@ -10,7 +10,6 @@ import io
 import json
 import os
 from pathlib import Path
-import subprocess
 
 import pytest
 from tests.toolchain import ROOT, WORK, libbpf
@@ -36,7 +35,7 @@ def test_flexible_native(guest_arguments):
     here = Path(__file__).resolve().parent
     commands = []
 
-    run = partial(run_labeled, commands=commands, record=out / 'commands.json', newline='\n')
+    run = partial(run_logged, commands=commands, record=out / 'commands.json', newline='\n')
 
     native = work / 'native'; native.mkdir(exist_ok=True)
     for name in ['flexible_native_reader.c', 'flexible_native_oracle.c']:

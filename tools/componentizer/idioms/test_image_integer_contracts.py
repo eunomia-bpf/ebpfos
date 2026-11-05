@@ -1,22 +1,16 @@
 #!/usr/bin/env python3
 """Generated integer contracts retain all-caller proof and source widths."""
-from functools import partial
-import sys
-from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
-from tools.common import run_logged
 import argparse,json,subprocess
 from pathlib import Path
 
+from functools import partial
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from tools.common import run_logged
 def main():
  p=argparse.ArgumentParser(description=__doc__)
  for n in ('tool','out'):p.add_argument('--'+n,type=Path,required=True)
  a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);rows=[];commands=[]
- def run(label,args):
-  args=list(map(str,args));q=subprocess.run(args,capture_output=True)
-  (a.out/(label+'.log')).write_bytes(q.stdout+q.stderr)
-  commands.append(dict(label=label,argv=args,rc=q.returncode));(a.out/'commands.json').write_text(json.dumps(commands,indent=2))
-  q.check_returncode();return q.stdout.decode()
  run = partial(run_logged, commands=commands, compress=False, log_first=True)
  prefix='typedef unsigned long u64; u64 sink; __attribute__((noinline)) void f(u64 x){sink=x;}'
  cases={
