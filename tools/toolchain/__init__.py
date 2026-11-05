@@ -1,6 +1,5 @@
 """Locate the tools built by the project's CMake/Ninja toolchain."""
 from contextlib import contextmanager
-import fcntl
 import hashlib
 import json
 import os

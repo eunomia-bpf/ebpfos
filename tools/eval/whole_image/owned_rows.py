@@ -1,6 +1,6 @@
 """Commit explicit evidence paths and owned table rows without foreign hunks."""
 from pathlib import Path
-import fcntl,json,os,shutil,subprocess,tempfile,time,sys
+import json,os,shutil,subprocess,tempfile,time,sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
 from tools.common import file_lock
 
