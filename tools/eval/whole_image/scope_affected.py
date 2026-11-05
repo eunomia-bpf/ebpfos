@@ -9,7 +9,6 @@ import csv
 import gzip
 import json
 from pathlib import Path
-import struct
 from native_dependencies import ebpf_callees
 from tools.common import thread_map
 
@@ -47,28 +46,6 @@ def undefined(data):
         if table[9]!=24:raise ValueError('unexpected symbol table stride')
         strings=sections[table[6]];text=data[strings[4]:strings[4]+strings[5]]
         for name,_,_,section,_,_ in image.symbol_entries(index):
-            if name and not section:names.add(text[name:text.index(b'\0',name)].decode())
-    return names
-
-
-def _legacy_undefined(data):
-    header=struct.unpack_from('<16sHHIQQQIHHHHHH',data)
-    if data[:6]!=b'\x7fELF\x02\x01' or header[1:3]!=(1,247) or header[11]!=64:
-        raise ValueError('expected relocatable BPF ELF64')
-    sections=[struct.unpack_from('<IIQQQQIIQQ',data,header[6]+n*64)for n in range(header[12])]
-    strings=sections[header[13]];section_names=data[strings[4]:strings[4]+strings[5]]
-    names=set()
-    for table in sections:
-        section_name=section_names[table[0]:].split(b'\0',1)[0]
-        if section_name==b'.ebpfos.exceptions':
-            payload=data[table[4]:table[4]+table[5]]
-            for value in payload.replace(b'\0',b'\n').splitlines():
-                if value:names.add(value.decode())
-        if table[1]!=2:continue
-        if table[9]!=24:raise ValueError('unexpected symbol table stride')
-        strings=sections[table[6]];text=data[strings[4]:strings[4]+strings[5]]
-        for at in range(table[4],table[4]+table[5],24):
-            name,_,_,section,_,_=struct.unpack_from('<IBBHQQ',data,at)
             if name and not section:names.add(text[name:text.index(b'\0',name)].decode())
     return names
 

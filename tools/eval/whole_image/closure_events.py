@@ -34,31 +34,6 @@ def exception_names(obj):
     return dict(targets=sorted(targets),payloads=payloads)
 
 
-def _legacy_exception_names(obj):
-    if obj[:6]!=b'\x7fELF\x02\x01' or struct.unpack_from('<H',obj,18)[0]!=247:raise ValueError('expected little-endian ELF64 BPF object')
-    offset=struct.unpack_from('<Q',obj,40)[0];size,count,names=struct.unpack_from('<HHH',obj,58)
-    if size!=64 or not count or names>=count:raise ValueError('unsupported section layout')
-    sections=[struct.unpack_from('<IIQQQQIIQQ',obj,offset+i*size)for i in range(count)]
-    def data(s):
-        if s[4]+s[5]>len(obj):raise ValueError('truncated section')
-        return obj[s[4]:s[4]+s[5]]
-    strings=data(sections[names]);payloads=[];targets=set()
-    for section in sections:
-        if section[0]>=len(strings):raise ValueError('invalid section name')
-        if strings[section[0]:].split(b'\0',1)[0]!=b'.ebpfos.exceptions':continue
-        payload=data(section);payloads.append(payload.hex())
-        if not payload or payload[-1]!=0:raise ValueError('unterminated exception entries')
-        named=False
-        for record in payload.split(b'\0'):
-            if not record:continue
-            if not record.endswith(b'\n'):raise ValueError('partial exception entry')
-            for name in record[:-1].split(b'\n'):
-                if not name or any(c in name for c in [b'\t',b'\r',b',']):raise ValueError('invalid exception entry name')
-                targets.add(name.decode());named=True
-        if not named:raise ValueError('empty exception entries')
-    return dict(targets=sorted(targets),payloads=payloads)
-
-
 def measure(source,audit,out):
     root=Path(__file__).resolve().parents[3];sys.path.insert(0,str(root));from runtime.measure.measurement import table,table_rows
     raw=source/'object-closure/cause-split/events';raw.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)

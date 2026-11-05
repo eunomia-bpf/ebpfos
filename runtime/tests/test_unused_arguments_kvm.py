@@ -1,5 +1,5 @@
 """Unread pointer formals grant no capability and keep explicit roles checked."""
-import csv,gzip,io,json,os,struct,subprocess
+import csv, gzip, io, json, os, subprocess
 from pathlib import Path
 import pytest
 from tests.toolchain import libbpf
@@ -34,7 +34,6 @@ def unused_objects(request,tmp_path_factory, *, supplied=None, generator=None):
     # loaded only, never executed.
     data=bytearray(files['case-9.o'].read_bytes())
     _,entries=elf_sections(bytes(data))
-    headers=[value[0] for value in entries.values()]
     section=entries['syscall'][0]
     producers=[i for i in range(section[4],section[4]+section[5],8)if data[i:i+8]==b'\x79\x12\x00\x00\x00\x00\x00\x00']
     assert len(producers)==1,producers
@@ -692,8 +691,6 @@ char LICENSE[] SEC("license") = "GPL";
         for case in [54,55,56,57]:
             assert 'matching typed native callback' in read(f'after-{case}.verifier')
         assert 'arg#0 has invalid combination of tags' in read('after-59.verifier')
-
-
 
 
     if count_protocol:

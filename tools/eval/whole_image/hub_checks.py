@@ -12,7 +12,6 @@ import os
 from pathlib import Path
 import re
 import shutil
-import struct
 import subprocess
 import sys
 import tarfile
@@ -132,20 +131,6 @@ def global_bodies(obj):
         for name, info, _, section_index, _, size in image.symbol_entries(index):
             if info&15 == 2 and info>>4 in (1, 2) and section_index and size:
                 names.add(strings[name:strings.index(b'\0', name)].decode())
-    return names-{'__wk_load_test'}
-
-
-def _legacy_global_bodies(obj):
-    header=struct.unpack_from('<16sHHIQQQIHHHHHH',obj)
-    sections=[struct.unpack_from('<IIQQQQIIQQ',obj,header[6]+i*header[11]) for i in range(header[12])]
-    names=set()
-    for section in sections:
-        if section[1]!=2:continue
-        strings=sections[section[6]];table=obj[strings[4]:strings[4]+strings[5]]
-        for offset in range(section[4],section[4]+section[5],section[9]):
-            name,info,_,index,_,size=struct.unpack_from('<IBBHQQ',obj,offset)
-            if info&15==2 and info>>4 in (1,2) and index and size:
-                names.add(table[name:table.index(b'\0',name)].decode())
     return names-{'__wk_load_test'}
 
 

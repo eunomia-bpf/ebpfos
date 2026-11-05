@@ -1,4 +1,4 @@
-"""Small ELF64 relocatable editor used by the AOT section linker.
+"""Shared ELF/BTF reads and the AOT ELF64 relocatable editor.
 
 Section indices and relocation symbol indices are retained. This matters for
 kernel patch tables, debug information, objtool records and local symbols.
@@ -37,7 +37,8 @@ class ELF:
         data = path if isinstance(path, bytes) else Path(path).read_bytes()
         if data.startswith(b'\x1f\x8b'):
             data = gzip.decompress(data)
-        self._reader = reader = ELFFile(io.BytesIO(data))
+        reader = ELFFile(io.BytesIO(data))
+        self._structs = reader.structs
         h = reader.header
         self.header = [data[:16], enums.ENUM_E_TYPE.get(h.e_type, h.e_type),
                        enums.ENUM_E_MACHINE.get(h.e_machine, h.e_machine),
@@ -75,59 +76,23 @@ class ELF:
 
     def symbol_entries(self, index):
         """Retain numeric editor fields while pyelftools reads each symbol."""
-        table = self._reader.get_section(index)
-        data = self.sections[index].data
-        for i, symbol in enumerate(table.iter_symbols()):
-            s = symbol.entry
+        table = self.sections[index]
+        for offset in range(0, len(table.data), table.header[9]):
+            s = self._structs.Elf_Sym.parse(table.data[offset:offset+SYM.size])
             binding = enums.ENUM_ST_INFO_BIND.get(s.st_info.bind, s.st_info.bind)
             kind = enums.ENUM_ST_INFO_TYPE.get(s.st_info.type, s.st_info.type)
             # Keep reserved st_other bits too; the editor must roundtrip bytes.
-            yield [s.st_name, binding << 4 | kind, data[i*table['sh_entsize']+5],
+            yield [s.st_name, binding << 4 | kind, table.data[offset+5],
                    enums.ENUM_ST_SHNDX.get(s.st_shndx, s.st_shndx), s.st_value, s.st_size]
 
     def relocation_entries(self, index):
         """Read relocation fields through the standard parser."""
-        for relocation in self._reader.get_section(index).iter_relocations():
-            entry = relocation.entry
+        section = self.sections[index]
+        parser = self._structs.Elf_Rela if section.header[1] == 4 else self._structs.Elf_Rel
+        for offset in range(0, len(section.data), section.header[9]):
+            entry = parser.parse(section.data[offset:offset+section.header[9]])
             yield ((entry.r_offset, entry.r_info, entry.r_addend) if 'r_addend' in entry
                    else (entry.r_offset, entry.r_info))
-
-    def _legacy_init(self, path, *, relocatable=True, machine=62, load_symbols=True):
-        data = path if isinstance(path, bytes) else Path(path).read_bytes()
-        # Prepared runtime objects use gzip transport; their ELF contents and
-        # metadata are identical to the plain inputs accepted by the loader.
-        if data.startswith(b'\x1f\x8b'):
-            data = gzip.decompress(data)
-        self.header = list(EHDR.unpack_from(data))
-        if (self.header[0][:6] != b'\x7fELF\x02\x01' or
-                (machine is not None and self.header[2] != machine) or
-                (relocatable and (self.header[1] != 1 or self.header[5])) or
-                self.header[11] != SHDR.size):
-            raise ValueError('AOT linking needs little-endian x86-64 ET_REL')
-        offset = self.header[6]
-        first = SHDR.unpack_from(data, offset)
-        count = self.header[12] or first[5]
-        self.shstr = first[6] if self.header[13] == XINDEX else self.header[13]
-        self.sections = []
-        for index in range(count):
-            h = list(SHDR.unpack_from(data, offset + index * SHDR.size))
-            payload = b'' if h[1] in (0, 8) else data[h[4]:h[4]+h[5]]
-            self.sections.append(Section(h, payload))
-        names = self.sections[self.shstr].data
-        for section in self.sections:
-            section.name = self.string(names, section.header[0])
-        if not load_symbols:
-            return
-        self.symtab = next(i for i, s in enumerate(self.sections) if s.header[1] == 2)
-        table = self.sections[self.symtab]
-        self.symbols = [list(SYM.unpack_from(table.data, n))
-                        for n in range(0, len(table.data), SYM.size)]
-        self.extended = next((i for i, s in enumerate(self.sections)
-                              if s.header[1] == 18 and s.header[6] == self.symtab), None)
-        extended = self.sections[self.extended].data if self.extended else b''
-        self.symbol_sections = [struct.unpack_from('<I', extended, i * 4)[0]
-                                if sym[3] == XINDEX else sym[3]
-                                for i, sym in enumerate(self.symbols)]
 
     @classmethod
     def empty(cls):
@@ -334,7 +299,6 @@ def btf_extensions(data, btf, mapping=None):
         if position != end:
             raise ValueError('invalid BTF.ext record range')
     return rows
-
 
 
 def btf_dump(path, base=None):

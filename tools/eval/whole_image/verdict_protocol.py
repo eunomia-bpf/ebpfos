@@ -35,35 +35,6 @@ def btf_strings(obj):
     return None
 
 
-def _legacy_btf_strings(obj):
-    """A conservative superset of loaded function names; unknown ELF falls back."""
-    try:
-        if obj[:6] != b'\x7fELF\x02\x01':
-            return None
-        offset = struct.unpack_from('<Q', obj, 40)[0]
-        size, count, names = struct.unpack_from('<HHH', obj, 58)
-        if size != 64 or not count or names >= count:
-            return None
-        sections = [struct.unpack_from('<IIQQQQIIQQ', obj, offset+i*size)
-                    for i in range(count)]
-        table = sections[names]
-        strings = obj[table[4]:table[4]+table[5]]
-        for section in sections:
-            if strings[section[0]:].split(b'\0', 1)[0] != b'.BTF':
-                continue
-            data = obj[section[4]:section[4]+section[5]]
-            magic, version, flags, header, _, _, start, length = struct.unpack_from('<HBBIIIII', data)
-            if magic != 0xeb9f or version != 1 or flags or header < 24:
-                return None
-            begin = header+start
-            if begin+length > len(data):
-                return None
-            return set(data[begin:begin+length].split(b'\0'))
-    except (struct.error, IndexError):
-        pass
-    return None
-
-
 class VerdictProtocols:
     def __init__(self, run, protocol):
         self.run = run

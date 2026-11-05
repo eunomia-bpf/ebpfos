@@ -5,7 +5,6 @@ import csv
 import gzip
 import json
 from pathlib import Path
-import struct
 
 from scope_codegen import sections
 from tools.common import thread_map
@@ -15,15 +14,6 @@ def code_sections(data):
     image = ELF(data, relocatable=False, machine=None, load_symbols=False)
     return {s.name: data[s.header[4]:s.header[4]+s.header[5]]
             for s in image.sections if s.header[2]&4}
-
-
-def _legacy_code_sections(data):
-    offset=struct.unpack_from('<Q',data,40)[0]
-    stride,count,names=struct.unpack_from('<HHH',data,58)
-    headers=[struct.unpack_from('<IIQQQQIIQQ',data,offset+i*stride)for i in range(count)]
-    strings=headers[names];strings=data[strings[4]:strings[4]+strings[5]]
-    return {strings[h[0]:strings.index(b'\0',h[0])].decode():data[h[4]:h[4]+h[5]]
-            for h in headers if h[2]&4}
 
 
 def main():
