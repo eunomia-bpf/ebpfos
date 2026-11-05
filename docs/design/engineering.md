@@ -36,7 +36,7 @@ tools/
   toolchain/       one CMake project for every tool we compile; path(name) locates any tool
   pipeline/        the stages, stage keys and receipts
   store/           content-addressed outputs and garbage collection
-  queue/           thin wrapper over Pueue: submit, job start, resource rules, wake-up
+  jobs/            thin wrapper over Pueue: submit, job start, resource rules, wake-up
   guest/           the one KVM launcher
   compiler/        source to BPF objects: passes, plugins, backend (was tools/componentizer)
   image/           export, placement, link into the boot image (was tools/aot)
@@ -113,7 +113,7 @@ python3 -m tools gc
 
 Every verb that uses real resources (`toolchain`, `build`, `test function`, `measure`, `run`) submits a job to one executor and returns. During migration the old commands forward to it.
 
-The executor is Pueue. `tools/queue` is a thin wrapper around it, not a job system.
+The executor is Pueue. `tools/jobs` is a thin wrapper around it, not a job system. It is not named `queue`, because `tools/` on an import path would then shadow the standard library module.
 
 - Pueue keeps the queue on disk, so it survives a container restart. At daemon start the wrapper requeues a job that was running.
 - **Heavy** (a whole-image stage or more than 8 GB): Pueue group `heavy`, limit one, in priority order. Priority is the operator's: the use cases, then the next unfinished rung, then the rest.
