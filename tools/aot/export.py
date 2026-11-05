@@ -225,7 +225,7 @@ def export_units(files, args, block_inputs):
                 selected.write_text(''.join('\t'.join(plan[i])+'\n' for i in pending))
                 supplied['image.tsv'] = selected
             launch = '/image_export /image.tsv /output/objects > /output/export.stdout 2> /output/export.stderr\necho $? > /output/export.rc\n/bin/busybox dmesg > /output/kernel.log\n'
-            with tempfile.TemporaryDirectory(prefix='aot-a1-guest-', dir='/var/tmp') as temporary:
+            with tempfile.TemporaryDirectory(prefix='aot-a1-guest-', dir=os.environ.get('TMPDIR','/var/tmp')) as temporary:
                 guest(Path(temporary), args.run, args.kernel_image, supplied, launch, 'run',
                       memory_mib=args.memory_mib, timeout_seconds=args.timeout_seconds,
                       retire_staging=True, block_inputs=block_inputs)

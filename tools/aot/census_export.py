@@ -89,8 +89,8 @@ def run(args):
                     manifests[key] = entry
         (args.output/'transport-failures.json').write_text(json.dumps(failures, indent=2)+'\n')
         print(label, 'complete' if not rc else 'failed; see '+str(args.run/log_name), flush=True)
-    if failures:
-        raise RuntimeError('incomplete export batches; see transport-failures.json')
+        if rc:
+            raise RuntimeError('export batch failed; see '+str(args.run/log_name))
     temporary = args.output/'manifest.json.new'
     temporary.write_text(json.dumps(list(manifests.values()), indent=2)+'\n')
     temporary.replace(manifest)

@@ -3,15 +3,18 @@ import argparse
 import json
 from pathlib import Path
 from . import HOME, callback, run, start, submit
+from tools.eval.whole_image.rebuild_snapshot import gc
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest='action', required=True)
-    for action in ('run', 'callback', 'start', 'submit'):
+    for action in ('run', 'callback', 'start', 'submit', 'gc'):
         sub = actions.add_parser(action)
         sub.add_argument('--home', type=Path, default=HOME)
-        if action in ('run', 'callback'):
+        if action == 'gc':
+            sub.add_argument('--dry-run', action='store_true')
+        elif action in ('run', 'callback'):
             sub.add_argument('job')
         elif action == 'submit':
             group = sub.add_mutually_exclusive_group(required=True)
@@ -30,6 +33,8 @@ def main():
         identity, request = submit(dict(command=command, cwd=str(args.cwd.resolve()),
             lane=args.lane, group=args.group, priority=args.priority), home=args.home, after=args.after)
         print(json.dumps(dict(job=identity, receipt=str(request.parent/'receipt.json'))))
+    elif args.action == 'gc':
+        print(json.dumps(gc(args.home,dry_run=args.dry_run)))
     elif args.action == 'run':
         return run(args.job, args.home)
     elif args.action == 'callback':

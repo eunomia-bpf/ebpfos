@@ -57,7 +57,7 @@ def start(home=HOME):
         else:
             raise RuntimeError('pueued did not open its socket')
         groups = json.loads(client(home, 'group', '--json'))
-        for group, limit in [('heavy', 1), ('light', 2)]:
+        for group, limit in [('heavy', 2), ('light', 2)]:
             if group not in groups:
                 client(home, 'group', 'add', group)
             client(home, 'parallel', '--group', group, limit)
@@ -85,7 +85,7 @@ def submit(spec, *, home=HOME, after=()):
                           spec.get('group', 'heavy'), '--priority', spec['priority'],
                           '--label', key, '--working-directory', ROOT,
                           *[arg for identity in after for arg in ('--after', identity)], '--', command).strip()
-        _atomic_path, _atomic_text = request, json.dumps(dict(spec, task=identity, key=key))
+        _atomic_path, _atomic_text = request, json.dumps(dict(spec, task=identity, key=key, cleanup=True))
         _atomic_path = Path(_atomic_path)
         _atomic_path.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.NamedTemporaryFile(mode='w', dir=_atomic_path.parent, delete=False) as _atomic_stream:
@@ -128,10 +128,12 @@ def run(request, home=HOME):
             argv += ['--queue-job', str(trial)]
             command = [spec['python'], '-m', 'tools.eval', 'measure', *argv]
             cwd = spec['snapshot']
+        scratch = Path('/var/tmp/ebpfos')/key/trial.name
+        scratch.mkdir(parents=True,exist_ok=True)
         with (trial/'worker.log').open('ab') as log:
             return subprocess.call(command, cwd=cwd, stdout=log,
                                    stderr=log, stdin=subprocess.DEVNULL,
-                                   env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1'))
+                                   env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1', TMPDIR=str(scratch)))
 
 
 def task_request(task):
@@ -156,4 +158,7 @@ def callback(identity, home=HOME):
     with tempfile.NamedTemporaryFile(mode='w', dir=_atomic_path.parent, delete=False) as _atomic_stream:
         _atomic_stream.write(_atomic_text)
     os.replace(_atomic_stream.name, _atomic_path)
+    from tools.eval.whole_image.rebuild_snapshot import gc
+    if spec.get('cleanup'):
+        gc(home)
     return receipt

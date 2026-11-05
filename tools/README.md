@@ -27,3 +27,10 @@ Resume a rung after its producer stages completed with
 This retains that trial's Native, Source, prepare and pool outputs, and starts
 at export. `--engine-image /path/to/image` records a separately repaired export
 engine; it does not change which source cohort the compiled objects represent.
+
+Snapshots hard-link immutable files by Git object identity; generated outputs
+stay writable and separate. Completed jobs remove their unreferenced snapshot
+and private temporary directory. `python3 -m tools.jobs gc --dry-run` lists
+retirement candidates; `python3 -m tools.jobs gc` retires them. Active tasks,
+the latest completed Source cohort for each rung, accepted rung jobs and JSON
+path references under `/workspaces/store/pins/` keep their dependencies.

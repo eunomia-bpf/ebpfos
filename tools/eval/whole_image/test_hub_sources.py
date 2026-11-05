@@ -108,7 +108,38 @@ class JobSourceSnapshot(unittest.TestCase):
                 self.assertEqual(recipe['census'],str(inputs/'compiled'))
                 self.assertEqual(recipe['export_engine_image'],str(base/'engine'))
                 self.assertEqual(json.loads(Path(recipe['source_state']).read_text()),state)
+            # Immutable exports share file data, while generated results do not.
+            shared, _ = job_snapshot(root, revision, base/'snapshots'/'ended',payloads[:1],payloads[1:])
+            active, _ = job_snapshot(root, revision, base/'snapshots'/'active')
+            self.assertEqual((source/'source.c').stat().st_ino,(shared/'source.c').stat().st_ino)
+            self.assertNotEqual((source/'source.c').stat().st_ino,(active/'source.c').stat().st_ino)
+            self.assertNotEqual((source/'results/input.txt').stat().st_ino,(shared/'results/input.txt').stat().st_ino)
+            from tools.eval.whole_image.rebuild_snapshot import gc
+            tasks = {}
+            for identity, key_, snapshot_, status in [
+                ('1','producer',source,{'Done':{'result':{'Failed':1}}}),
+                ('2','ended',shared,{'Done':{'result':{'Failed':1}}}),
+                ('3','active',active,{'Running':{}})]:
+                saved = home/key_/'trials'/'1'/'request.json'
+                saved.parent.mkdir(parents=True,exist_ok=True)
+                cohort = home/key_/'work'
+                cohort.mkdir(exist_ok=True)
+                spec = dict(key=key_,snapshot=str(snapshot_),argv=['--rung','01-minimal'])
+                saved.write_text(json.dumps(spec))
+                tasks[identity] = dict(label=key_,status=status,
+                    command='python -m tools.jobs run '+str(saved))
+            with patch('tools.jobs.client',return_value=json.dumps(dict(tasks=tasks))):
+                candidates = gc(home,dry_run=True)
+                self.assertIn(str(shared.parent),candidates)
+                self.assertTrue(shared.exists())
+                gc(home)
+            self.assertTrue(source.exists())
+            self.assertTrue(active.exists())
+            self.assertFalse(shared.parent.exists())
+            self.assertFalse((home/'ended/work').exists())
+            self.assertTrue((home/'producer/work').exists())
             # The production source is read-only; restore fixture permissions only
             # so TemporaryDirectory can delete its own ended test outputs.
-            for directory, dirs, files in __import__('os').walk(source):
-                Path(directory).chmod(0o700)
+            for captured in (source,active):
+                for directory, dirs, files in __import__('os').walk(captured):
+                    Path(directory).chmod(0o700)
