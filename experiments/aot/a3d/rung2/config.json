@@ -202,5 +202,16 @@
     "first_failure": null,
     "raw": "results/rung2-post-norule/0379a72543",
     "scope": "Committed linker/build path with retained native and exported bodies; not a fresh source compilation or export"
+  },
+  "fresh_current_source": {
+    "repository_commit": "250530b2f2afea5fafd0853393d5b5a6b50dfb82",
+    "kernel_commit": "7e699e9a5738643efad562811f2cec73f620c56b",
+    "inputs": "/workspaces/rung2-inputs/fresh-250530b2f2",
+    "raw": "results/rung2-post-norule/fresh-250530b2f2",
+    "native_build": "pass",
+    "native_feature_KVM": "pass",
+    "AOT": "pending fresh Source compilation and KVM export",
+    "entrypoint": "tools.aot.rung --rebuild 02-network --resume",
+    "scope": "Fresh native objects and IR; no retained Native42 bodies substituted"
   }
 }

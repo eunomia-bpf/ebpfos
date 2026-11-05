@@ -1,4 +1,9 @@
-"""Configure an AOT kernel rung in its one reusable Kbuild directory."""
+"""Configure or rebuild an AOT rung in one reusable Kbuild directory.
+
+--rebuild NAME --inputs DIR --out RAW runs the existing full source pipeline.
+--resume retains successful stages. Committed source exports can supply
+--source-state JSON and the matching encoder through --pahole.
+"""
 import argparse
 import gzip
 import json
@@ -25,7 +30,8 @@ def configure(source, work, fragments):
 
 
 
-def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None, fragments=(), resume=False):
+def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
+            fragments=(), resume=False, source_state=None, pahole=None):
     """Build one configured source cohort through A; return its B measurement recipe."""
     from tools.aot.build import compile_pass
     from tools.eval.measure import run_step, retire_build_outputs
@@ -53,6 +59,9 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None, fragm
         identity = {}
         provenance = raw/('source-'+label+'-'+str(time.time_ns()))
         provenance.mkdir()
+        if source_state is not None:
+            (provenance/'source-state.json').write_text(json.dumps(source_state, indent=2)+'\n')
+            return provenance
         for tree, repository in [('repository', ROOT), ('kernel', source)]:
             identity[tree] = dict(
                 commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repository, text=True).strip(),
@@ -76,13 +85,15 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None, fragm
         configure(source, work, fragments)
         config.write_bytes((work/'.config').read_bytes())
     # Kbuild uses the existing maintained encoder, built here from its pinned source.
-    run_step(raw, 'pahole', ['sh', str(ROOT/'scripts/build-pahole-globals.sh'),
-                           str(inputs/'pahole')], resume=resume, heavy=False)
-    encoder = inputs/'pahole/build/pahole'
+    if pahole is None:
+        run_step(raw, 'pahole', ['sh', str(ROOT/'scripts/build-pahole-globals.sh'),
+                               str(inputs/'pahole')], resume=resume, heavy=False)
+    encoder = Path(pahole).resolve() if pahole is not None else inputs/'pahole/build/pahole'
+    encoder_command = encoder if pahole is not None else ROOT/'scripts/pahole-globals.sh'
     os.environ['PAHOLE_BINARY'] = str(encoder)
     step('native', 'tools.aot.build', '--kernel-source', source, '--work', work,
          '--inputs', inputs, '--config', config, '--native-ir', inputs/'linked-ir.bc',
-         '--pahole', ROOT/'scripts/pahole-globals.sh', '--native-only', '--jobs', jobs)
+         '--pahole', encoder_command, '--native-only', '--jobs', jobs)
     capture_state("native-built")
     run_step(raw, "features", [sys.executable, str(ROOT/"tools/compiler.py"), "sections",
              "capture-features", str(inputs/"native.bzImage"), str(inputs/"native.vmlinux"),
@@ -215,7 +226,7 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None, fragm
                   export_records=[str(p) for p in sorted(exported.glob('batch-*/objects/functions.csv'))],
                   link=dict(kernel_source=str(source), work=str(work), inputs=str(inputs),
                             config=str(config), manifest=str(exported/'manifest.json'),
-                            pahole=str(ROOT/'scripts/pahole-globals.sh'), link_only=True, jobs=jobs),
+                            pahole=str(encoder_command), link_only=True, jobs=jobs),
                   boot=boot, source_state=str(provenance/'source-state.json'),
                   input_scope='Fresh source rebuild in '+str(inputs)+
                               '; source commits and concurrent drafts retained under '+str(raw)+
@@ -229,7 +240,22 @@ def main():
     parser.add_argument('--work', type=Path, required=True)
     parser.add_argument('--fragment', type=Path, action='append',
                         help='ordered config fragments; defaults to the minimal AOT rung')
+    parser.add_argument('--rebuild', help='prepare a complete source rung through KVM export')
+    parser.add_argument('--inputs', type=Path, help='cohort inputs for --rebuild')
+    parser.add_argument('--out', type=Path, help='raw execution output for --rebuild')
+    parser.add_argument('--jobs', type=int, default=2)
+    parser.add_argument('--resume', action='store_true')
+    parser.add_argument('--source-state', type=Path,
+                        help='recorded source state for a committed source export')
+    parser.add_argument('--pahole', type=Path, help='reuse the cohort BTF encoder')
     args = parser.parse_args()
+    if args.rebuild:
+        rebuild(args.rebuild, args.inputs, args.out, jobs=args.jobs,
+                source=args.kernel_source, work=args.work,
+                fragments=args.fragment or (), resume=args.resume,
+                source_state=json.loads(args.source_state.read_text())
+                if args.source_state else None, pahole=args.pahole)
+        return
     fragments = args.fragment or [ROOT/'configs/busybox-minimal.config',
                                   ROOT/'configs/aot-minimal.config']
     configure(args.kernel_source, args.work, [p.resolve() for p in fragments])
