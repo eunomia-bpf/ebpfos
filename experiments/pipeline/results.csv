@@ -1,0 +1,10 @@
+check,observed,evidence,limit
+version,pueue+pueued 4.0.4,results/pipeline-pueue/recovered/observations.json,pinned installed binaries
+queued_after_sigkill,task1 retained Queued,results/pipeline-pueue/recovered/after-restart.json,no automatic group resume
+running_after_sigkill,task0 restored Done/Killed,results/pipeline-pueue/recovered/after-restart.json,original process survived
+original_process,PID3043427 emitted end after gate release,results/pipeline-pueue/recovered/events.jsonl,no production recovery lock test
+explicit_recovery,restart-in-place and start-group complete,results/pipeline-pueue/recovered/restored-finished.json,original fixture settled first
+priority,high20 then middle10 then low0,results/pipeline-pueue/recovered/events.jsonl,native task scheduling only
+postrestart_callback,task2 Success exit0 callback process,results/pipeline-pueue/recovered/events.jsonl,assistant wake adapter untested
+cleanup,own isolated daemon shutdown,results/pipeline-pueue/recovered/commands.jsonl,production jobs untouched
+deadline,completed 2026-11-05T03:52:40.922Z,results/pipeline-pueue/recovered/observations.json,missed 02:41UTC deadline
