@@ -32,6 +32,7 @@ kernel/            pinned Linux fork, a submodule
 configs/           rungs/<name>.toml plus the Kconfig fragments they name
 tools/
   __main__.py      the one command line
+  common.py        the few helpers the standard library lacks
   toolchain/       one CMake project for every tool we compile; path(name) locates any tool
   pipeline/        the stages, stage keys and receipts
   store/           content-addressed outputs and garbage collection
@@ -127,6 +128,8 @@ The executor is Pueue. `tools/queue` is a thin wrapper around it, not a job syst
 Operator, 2026-11-05: "按你说的去做. 大幅度减少重复的框架代码, 保持功能不变, 减少 70% 重复的, 让 assistant 去做"
 
 Framework code is everything that is not the research: how a step hashes, writes a file, runs a command, runs workers, starts a guest, reads an ELF or BTF file, or is invoked. Prefer a standard tool or the standard library, then one shared implementation. There is no second implementation. Behaviour stays the same.
+
+Baseline at `5f8f1b4211`, counted by pattern in `tools`, `runtime`, `tests` and `scripts`, so approximate: 388 environment reads, 252 `EBPFOS_` variables, 167 command wrappers, 121 files that compile tools or call `llvm-config`, 34 files with their own worker pool, 14 file locks, 11 guest starts, 10 ELF readers, 10 hash helpers, 3 atomic writers and 2 BTF readers. The target is 70% fewer in each class. The framework directories hold 34,275 lines, tracked but not a target. The coordinator counts this on `origin/main`; lanes do not.
 
 - ELF and BTF are read through one module, on `llvm-readelf` or pyelftools and `bpftool`. A hand-written reader stays only where a whole-image batch would be too slow with those, and then there is one.
 - Guests start only through `tools/kvm_guest`. It stays; it already runs export and boot.
