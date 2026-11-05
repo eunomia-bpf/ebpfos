@@ -1,0 +1,17 @@
+{
+  "question": "Can the existing guest result transport serve kernels without pagemap, while preserving the workload and export results?",
+  "kernel_image": "/workspaces/uc1-inputs/codegen/native-data-binding/before/bzImage",
+  "native_object": "/workspaces/uc1-inputs/codegen/native-data-binding/native.o",
+  "driver": "/workspaces/uc1-inputs/codegen/image-export",
+  "source_config": "/workspaces/uc1-inputs/codegen/native-data-binding/kernel.config",
+  "files": "/var/tmp/uc1-codegen-matched/export-before/batch-000/files.json",
+  "pools": "/var/tmp/uc1-codegen-matched/export-before/batch-000/pools.json",
+  "retained_prepared_archive": "/workspaces/uc1-inputs/codegen/common-bpf-prepared.tar.gz",
+  "bulk_memory_mib": 4096,
+  "native_control_config": "/workspaces/uc1-inputs/codegen/native-data-binding/workload-control.json",
+  "baseline_raw": "results/uc1-specialized/codegen/frame-export-before/batch-000",
+  "fresh_raw": "results/uc1-specialized/codegen/virtio-export-batch000-fresh",
+  "fresh_cache": "/var/tmp/uc1-codegen-matched/transport-cache",
+  "cached_replay_raw": "results/uc1-specialized/codegen/virtio-export-batch000",
+  "native_control_raw": "results/uc1-specialized/codegen/virtio-export-control"
+}

@@ -1,0 +1,8 @@
+case,channel,new_kvm,archive_bytes,transfer_seconds,guest_stage_seconds,collection_seconds,supervisor_elapsed_seconds,returncode,outcome,raw
+bulk-before,serial,yes,4264591,,539.1219955673441,20.17123872973025,,0,export succeeded,results/uc1-specialized/codegen/frame-export-before/batch-000
+bulk-cache-replay,verdict-cache,no,,,128.42945471033454,7.1614123824983835,,0,cached collection only,results/uc1-specialized/codegen/virtio-export-batch000
+bulk-after-fresh,virtio-serial-file,yes,4271569,0.033376285806298256,539.7686875956133,13.834219471551478,446.4774918919429,0,export succeeded with initially empty experiment cache,results/uc1-specialized/codegen/virtio-export-batch000-fresh
+native-before,virtio-serial-file,yes,7233,0.013451897539198399,,,208.70835884381086,0,all seven workloads and existing console stream match,results/uc1-specialized/codegen/virtio-export-control
+native-after,virtio-serial-file,yes,7260,0.006963643245398998,,,196.04641778953373,0,all seven workloads and existing console stream match,results/uc1-specialized/codegen/virtio-export-control
+dcache_init,unrecorded,yes,,,,,,1,setup failure unresolved __ebpfos_captured_runtime_ptr___dentry_cache,results/uc1-specialized/codegen/frame-export-before/batch-001
+arch_cpu_finalize_init,unrecorded,yes,,,,,,1,setup failure unresolved __ebpfos_captured_runtime_ptr_USER_PTR_MAX,results/uc1-specialized/codegen/frame-export-before/batch-002
