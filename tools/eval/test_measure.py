@@ -595,7 +595,8 @@ class Measurement(unittest.TestCase):
             selected['receipts'].append(dict(nodeid=boot5, result_scope=extent,
                                             status=str((raw/'A-status.json').relative_to(root))))
             selected['row_result_scopes'] = {verification: dict(check='finite protocol control', limit='design checks pending')}
-            selected['row_scopes']['tools/aot/test_rung.py::test_rung_source_compiles_and_loads[5]'] = 'Adopted rung4 A; no independent rung5 receipt'
+            source5 = 'tools/aot/test_rung.py::test_rung_source_compiles_and_loads[5]'
+            selected['missing_receipt_scopes'] = {source5: 'Adopted rung4 A; no independent rung5 receipt'}
             selected.pop('use_cases')
             selection.write_text(json.dumps(selected))
             functions.refresh(root)
@@ -610,6 +611,9 @@ class Measurement(unittest.TestCase):
             self.assertIn('functional recheck failed; full rung acceptance pending', text)
             self.assertIn('real failure', text)
             self.assertIn('Verification | finite protocol control passed; design checks pending', text)
+            text = functions.render(root, output, [dict(nodeid=source5, outcome='passed', receipt='new-A.json')])
+            self.assertIn('Rung 5 A | passed', text)
+            self.assertNotIn('Adopted rung4 A; no independent rung5 receipt', text)
 
     def test_failed_boot_and_missing_compile_receipt_are_unknown(self):
         rows = list(measure.definition_rows([dict(id='0', function='f')], {},

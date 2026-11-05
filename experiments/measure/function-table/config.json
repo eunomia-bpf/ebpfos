@@ -75,8 +75,10 @@
     "results/perf-2026-11-02-rung1.tar.gz",
     "results/perf-2026-11-03-rung2.tar.gz"
   ],
+  "missing_receipt_scopes": {
+    "tools/aot/test_rung.py::test_rung_source_compiles_and_loads[5]": "No independent rung5 Source/export receipt; producer adopted retained rung4 A. Full rung acceptance pending."
+  },
   "row_scopes": {
-    "tools/aot/test_rung.py::test_rung_source_compiles_and_loads[5]": "No independent rung5 Source/export receipt; producer adopted retained rung4 A. Full rung acceptance pending.",
     "runtime/tests/test_default_scope_compiler_kvm.py::test_default_scope_compiler": "Finite source-protocol control: compiler-generated E tagging, untagged-program load rejection, and tagged/native return-value agreement. Design checks are pending; this receipt is not a general safety claim.",
     "runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image": "Prepared-image container/version control and its observed scope cases; full-configuration scope coverage is not established.",
     "runtime/tests/test_aot_live_kvm.py::test_source_live_replace[aot-entry]": "Publication, continuing-worker observations and rollback for the supplied retained image/transaction; this is not whole-image live coverage.",

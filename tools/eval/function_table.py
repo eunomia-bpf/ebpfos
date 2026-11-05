@@ -512,8 +512,9 @@ def render(root, output, receipts):
              '|---|---|---|---|---|---|---|---|---|']
     for label, nodeid in rows:
         if nodeid not in latest:
-            lines.append('| '+label+' | no receipt | '+cell(row_scopes[nodeid])+' | — | — | — | — | — | — |'
-                         if nodeid in row_scopes else '| '+label+' | no receipt | — | — | — | — | — | — | — |')
+            scope = configuration.get('missing_receipt_scopes', {}).get(nodeid, row_scopes.get(nodeid))
+            lines.append('| '+label+' | no receipt | '+cell(scope)+' | — | — | — | — | — | — |'
+                         if scope else '| '+label+' | no receipt | — | — | — | — | — | — | — |')
             continue
         row = latest[nodeid][1]
         outcome = row.get('outcome', 'unrecorded')
