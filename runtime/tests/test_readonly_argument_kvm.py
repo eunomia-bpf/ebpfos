@@ -102,7 +102,7 @@ def test_readonly_argument(request,tmp_path, *, baseline=None, previous=None):
         if label=='bitfield':
             description=next(line for line in ir.splitlines() if 'name: "flags"' in line and 'DW_TAG_member' in line)
             assert 'offset: 96' in description and 'extraData: i64 64' in description,description
-    for case in (0,1,2,3,4,5,6,7,9,10,11,12,13,14,15):
+    for case in (0,1,2,3,4,5,6,7,9,10,11,12,13,14,15,16):
         original=tmp_path/f'case-{case}.bc';plain=tmp_path/f'plain-{case}.o';typed=tmp_path/f'typed-{case}.bc';obj=tmp_path/f'case-{case}.o'
         run(['clang-18', '-target', 'bpf', '-O2', '-g', '-fno-delete-null-pointer-checks', f'-DCASE={case}', *includes, '-emit-llvm', '-c', source, '-o', original], record=output / 'commands.json', env=None, expected=0).stdout
         run(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', original, '-o', plain], record=output / 'commands.json', env=None, expected=0).stdout
@@ -110,6 +110,12 @@ def test_readonly_argument(request,tmp_path, *, baseline=None, previous=None):
         passes='-passes='+('ebpfos-closed-image-nonnull,' if case==14 else '')+'ebpfos-btf-call-types,verify'
         run(['opt-18', '-load-pass-plugin=' + str(plugin), passes, original, '-o', typed], record=output / 'commands.json', env=env, expected=0).stdout
         run(['llvm-diff-18', original, typed], record=output / 'commands.json', env=None, expected=0).stdout
+        if case==16:
+            ir=run(['llvm-dis-18', typed, '-o', '-'], record=output / 'commands.json', env=None, expected=0).stdout
+            assert 'arg:nonnull' in ir,ir
+            # The source prefix remains eight bytes; a non-NULL contract
+            # grants no first tail element. Unit controls cover inference.
+            assert 'name: "flexible_record"' in ir and 'size: 64' in ir,ir
         run(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', typed, '-o', obj], record=output / 'commands.json', env=None, expected=0).stdout;files[obj.name]=obj
         if case in (0,2,9,14):
             native=tmp_path/f'native-{case}'
@@ -122,7 +128,7 @@ def test_readonly_argument(request,tmp_path, *, baseline=None, previous=None):
     launch=''
     if baseline:launch+='/loader /before-0.o /before-14.o > /output/before.csv 2> /output/before.log\nmv /output/control-0.verifier /output/before-0.verifier\nmv /output/control-1.verifier /output/before-14.verifier\n'
     launch+='/loader --execute /case-0.o /case-2.o /case-14.o /case-9.o > /output/positive.csv 2> /output/positive.log\nmv /output/control-0.verifier /output/object.verifier\nmv /output/control-1.verifier /output/nullable.verifier\nmv /output/control-2.verifier /output/record.verifier\n'
-    negatives=(1,3,4,5,6,7,10,11,12,13,15)
+    negatives=(1,3,4,5,6,7,10,11,12,13,15,16)
     launch+='/loader '+ ' '.join('/case-'+str(case)+'.o' for case in negatives)+' > /output/negative.csv 2> /output/negative.log\n'
     guest(tmp_path/'guest',output,image.resolve(),files,launch,'candidate',memory_mib=2048,timeout_seconds=240,retire_staging=True)
     def rows(name):return list(csv.DictReader(io.StringIO(gzip.decompress((output/'candidate'/name).read_bytes()).decode())))
@@ -132,6 +138,7 @@ def test_readonly_argument(request,tmp_path, *, baseline=None, previous=None):
     def refusal(case):
         index=negatives.index(case)
         return gzip.decompress((output/'candidate'/f'control-{index}.verifier.gz').read_bytes()).decode()
+    assert 'invalid access to memory' in refusal(16) and 'mem_size=8' in refusal(16),refusal(16)[-3000:]
     assert 'cannot write' in refusal(4),refusal(4)[-3000:]
     assert 'Caller passes invalid args' in refusal(5),refusal(5)[-3000:]
     assert 'fixed memory cannot erase untrusted provenance' in refusal(7),refusal(7)[-3000:]
