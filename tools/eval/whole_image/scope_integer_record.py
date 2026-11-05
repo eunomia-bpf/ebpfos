@@ -1,5 +1,6 @@
 """Build and compare single-register C record calls in real KVM guests."""
 import argparse
+from functools import partial
 import gzip
 import json
 import os
@@ -11,6 +12,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.kvm_guest import guest
+from tools.common import run_labeled
 
 
 def main(argv=None):
@@ -30,23 +32,24 @@ def main(argv=None):
         (raw/'commands.json').write_text(json.dumps(commands, indent=2)+'\n')
         (raw/(label+'.log.gz')).write_bytes(gzip.compress(p.stdout+p.stderr))
         p.check_returncode(); return p.stdout
+    run = partial(run_labeled, commands=commands, out=raw)
 
     module = work/'module'; module.mkdir(exist_ok=True)
     for name in ['integer_record_test.h', 'integer_record_test_module.c']:
         shutil.copyfile(source/name, module/name)
     (module/'Makefile').write_text('obj-m += integer_record_test_module.o\n')
     run('module', ['make', '-s', '-C', config['kernel_build'], 'LLVM=-18',
-                   'PAHOLE='+config['pahole'], 'M='+str(module), 'modules'])
+                   'PAHOLE='+config['pahole'], 'M='+str(module), 'modules']).stdout
     vocabulary = work/'vocabulary.o'
     shutil.copyfile(module/'integer_record_test_module.o', vocabulary)
-    run('vocabulary', [config['pahole'], '-J', vocabulary])
+    run('vocabulary', [config['pahole'], '-J', vocabulary]).stdout
     names = ['record_byte', 'record_half', 'record_word', 'record_full', 'record_bool',
              'record_nested', 'record_array', 'record_oracle', 'record_ops_get', 'record_consume']
     selection = work/'native.def'
     selection.write_text(''.join('NATIVE_FUNCTION('+n+', '+n+', KF_DESTRUCTIVE)\n' for n in names))
     run('source', ['clang-18', '-O2', '-g', '-I'+str(ROOT/'kernel/tools/lib'),
                    '-I/usr/include/x86_64-linux-gnu', '-emit-llvm', '-c',
-                   source/'integer_record_test.bpf.c', '-o', work/'source.bc'])
+                   source/'integer_record_test.bpf.c', '-o', work/'source.bc']).stdout
     env = dict(os.environ, EBPFOS_NATIVE_SET=str(selection), EBPFOS_TYPE_BTF=str(vocabulary))
     for key in ['EBPFOS_NATIVE_INLINE_IR', 'EBPFOS_NATIVE_REGISTRY']:
         env.pop(key, None)
@@ -58,7 +61,7 @@ def main(argv=None):
     if old.returncode == 0 or b'source ABI differs from matching-image FUNC_PROTO' not in old.stderr:
         raise RuntimeError('missing original native result ABI refusal')
     run('argument-source', ['clang-18', '-O2', '-g', '-emit-llvm', '-c',
-                           source/'integer_record_argument.c', '-o', work/'argument.bc'])
+                           source/'integer_record_argument.c', '-o', work/'argument.bc']).stdout
     argument = subprocess.run(['opt-18', '-load-pass-plugin='+config['types_after'],
                                '-passes=ebpfos-native-set,verify', str(work/'argument.bc'),
                                '-o', str(work/'argument-native.bc')], env=env, capture_output=True)
@@ -66,14 +69,14 @@ def main(argv=None):
     if argument.returncode == 0 or b'native-set record_consume: source ABI differs' not in argument.stderr:
         raise RuntimeError('record argument ABI refusal changed')
     run('native-import', ['opt-18', '-load-pass-plugin='+config['types_after'],
-                         '-passes=ebpfos-native-set,verify', work/'source.bc', '-o', work/'native.bc'], env)
+                         '-passes=ebpfos-native-set,verify', work/'source.bc', '-o', work/'native.bc'], env=env).stdout
     run('retarget', ['opt-18', '-load-pass-plugin='+config['assembly'],
-                     '-passes=p-x86-lower,verify', work/'native.bc', '-o', work/'bpf.bc'])
+                     '-passes=p-x86-lower,verify', work/'native.bc', '-o', work/'bpf.bc']).stdout
     run('codegen', [config['bpf_codegen'], '-mtriple=bpf', '-mcpu=v4', '-filetype=obj',
-                    work/'bpf.bc', '-o', work/'test.bpf.o'])
+                    work/'bpf.bc', '-o', work/'test.bpf.o']).stdout
     library = Path(config['kernel_build'])/'tools/bpf/resolve_btfids/libbpf/libbpf.a'
     run('loader', ['clang++-18', '-O2', '-static', '-I'+str(ROOT/'kernel/tools/lib'),
-                   source/'test_integer_record_kvm.cpp', library, '-lelf', '-lz', '-lzstd', '-o', work/'probe'])
+                   source/'test_integer_record_kvm.cpp', library, '-lelf', '-lz', '-lzstd', '-o', work/'probe']).stdout
     for mode in ['before', 'after']:
         memory = subprocess.check_output(['free', '-g'], text=True)
         (raw/(mode+'-memory.txt')).write_text(memory)
