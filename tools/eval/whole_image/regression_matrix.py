@@ -148,8 +148,8 @@ def framework(config,work):
             if not p.exists():p.symlink_to(source,target_is_directory=True)
         # Assembly catalog data are compiler inputs, borrowed from the common
         # repository just as by the retained runs; no canonical image/IR copies.
-        p=target/'archive/experiments/p-asm-files'
-        if not p.exists():p.symlink_to(ROOT/'archive/experiments/p-asm-files',target_is_directory=True)
+        p=target/'experiments/p-asm-files'
+        if not p.exists():p.symlink_to(ROOT/'experiments/p-asm-files',target_is_directory=True)
         p=target/'kernel';p.mkdir(exist_ok=True)
         for name in ['include','arch','scripts']:
             q=p/name

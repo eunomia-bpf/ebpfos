@@ -1566,3 +1566,16 @@ The [November4 prepared-runtime intake repair](../../experiments/aot/runtime-run
 The [retained replay handoff](../../experiments/aot/runtime-rungs/retained-components/analysis.md#replay-bundles-use-the-shared-transaction-preparer-2026-11-04) repeats the same selected-input lifetime problem in a second staging loop. It omits operations and authority metadata and keeps baseline object links after replacement. Delegate final bundles to the existing runtime image preparer, carrying native exception records to its member writer; retire a stale plan when no compiled entries remain. The shared writer also replaces legacy metadata symlinks before writing, preserving the earlier producer directory. Host sidecar/replacement controls and a real finite matching Native1 replay qualify that integration. Nonempty operations/authority sidecars and no-entry retirement are host controls, not guest method-publication or all-native execution claims.
 
 TEST's [November4 direct-source record check](../../experiments/testclean/analysis.md#callback-data-and-current-direct-source-record-tests-november-4) first selects a minimal BTF lacking the fixture's required native prototype, then exposes an obsolete synthetic-caller assumption on the matched image. VERIFIER4127ab9a92 already emits the actual C entry; the test adapter now changes only its fixture section and preserves bodies, prototypes and metadata. The existing instruction comparisons, verified read execution and unsafe trust-forwarding refusal pass in KVM. Both earlier failures remain setup/test-interface records, not new compiler/verifier regressions.
+
+LAYOUT's November4 archive move (`af92f76473`) repeats the flattened-path trap
+in live build inputs: it rewrote the whole-image source key, the compiler
+capture prefix, the watch fingerprint and the archived framework's borrowed
+input link to `archive/experiments/p-asm-files`, while `prepare-batch.py`,
+`rebind-objects.cpp` and `image_input.py` were never moved and are still
+invoked from `experiments/p-asm-files` in the same function. The source key
+then raised "required preparation inputs absent" before any compilation, a
+fresh `image_input` import failed, and the capture/fingerprint prefixes kept
+only archived subfolder sources. TEST's host extract records that missing-input
+failure identically before and after DEDUP; TEST restores the live paths and
+archives nothing. A move that rewrites consumer paths must prove each referenced
+file actually moved.

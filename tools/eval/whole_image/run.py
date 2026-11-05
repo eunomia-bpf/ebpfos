@@ -234,7 +234,7 @@ def _source_key():
     # Assembly input preparation is outside this directory. Its retained
     # source objects restore relocation/constant metadata lost by stripped
     # extents; changed preparation must reach the next image snapshot.
-    for p in [ROOT/'archive/experiments/p-asm-files'/name for name in ('prepare-batch.py','rebind-objects.cpp','image_input.py')]:
+    for p in [ROOT/'experiments/p-asm-files'/name for name in ('prepare-batch.py','rebind-objects.cpp','image_input.py')]:
         h.update(p.read_bytes())
     catalog = ROOT/'experiments/p-asm-files/canonical-catalog.csv'
     if catalog.is_file(): h.update(catalog.read_bytes())
@@ -1564,7 +1564,7 @@ def run_once(args):
         # The persistent vmlinux differs from the canonical build. Read the
         # original ELF from its archive or the byte-identical canonical boot
         # payload, and stream it to LLVM without writing another image.
-        sys.path.insert(0, str(ROOT/'archive/experiments/p-asm-files'))
+        sys.path.insert(0, str(ROOT/'experiments/p-asm-files'))
         from image_input import read_original_elf
         original_image = read_original_elf(ROOT/'results/p-asm-files-20261007.tar.gz',
                                            'p-asm-files-20261007/image.elf', CANONICAL/'image.bzImage')

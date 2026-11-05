@@ -13,6 +13,7 @@ import tempfile
 
 
 PREFIXES = ('tools', 'runtime', 'tests', 'experiments/eval/livepatch-tty-20261024/control.cpp',
+            'experiments/p-asm-files',
             'archive/experiments/wk-whole-kernel', 'archive/experiments/p-asm-files', 'archive/experiments/rt-live')
 SOURCE_SUFFIXES = {'.c', '.cc', '.cpp', '.h', '.inc', '.def', '.py', '.sh'}
 
