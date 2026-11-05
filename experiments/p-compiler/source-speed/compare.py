@@ -33,12 +33,8 @@ def main():
     popen, lower, invoke = subprocess.Popen, runner.lower, runner.invoke
     pack = source_module.pack_object
 
-    def selected(command, *a, **kw):
-        if str(command[0]) == str(args.compiler.resolve()/'units'):
-            selection = (['--select='+args.select] if args.select else
-                         ['--start='+str(args.start), '--count='+str(args.count)])
-            command = [*command, *selection]
-        return popen(command, *a, **kw)
+    selection = (['--select='+args.select] if args.select else
+                 ['--start='+str(args.start), '--count='+str(args.count)])
 
     records, metrics = {}, {}
     folders = {variant: args.output/variant for variant in ('separate', 'combined')}
@@ -82,12 +78,12 @@ def main():
 
         # Selection is a diagnostic-only extractor option. Production Source
         # and its metrics, records, packaging and cold caches run unchanged.
-        with patch.object(subprocess, 'Popen', selected), patch.object(
-                runner, 'lower', lowering), patch.object(runner, 'invoke', timed), patch.object(
+        with patch.object(runner, 'lower', lowering), patch.object(runner, 'invoke', timed), patch.object(
                 source_module, 'pack_object', packing):
             records[variant] = compile_source(args.source, args.compiler, args.native,
                 folder, args.jobs, cache=folder/'cache',
-                unit_source_root=args.unit_source_root if variant == 'combined' else None)
+                unit_source_root=args.unit_source_root if variant == 'combined' else None,
+                extract_options=selection)
         metrics[variant] = json.loads((folder/'compilation-metrics.json').read_text())
         metrics[variant]['command_seconds'] = dict(seconds)
         # These are disposable diagnostic caches, never the shared store.

@@ -1,5 +1,6 @@
 """Durable per-unit/stage compilation reuse, enabled explicitly during qualification."""
 import hashlib
+import json
 from pathlib import Path
 
 from tools.common import file_lock
@@ -10,9 +11,12 @@ ROOT = Path('/workspaces/store/source-units')
 
 
 class SourceCache(Cache):
-    def __init__(self, run, source_root, *, root=ROOT, work=None):
+    def __init__(self, run, source_root, *, root=ROOT, work=None, compiler=None):
         super().__init__(root, run)
         self.sources = SourceKeys(source_root, self, work)
+        manifest = Path(compiler)/'source-keys.json' if compiler is not None else None
+        self.tool_sources = (json.loads(manifest.read_text())
+                             if manifest is not None and manifest.is_file() else {})
         self.context = dict(llvm_version=self.sources.version)
         self.command_outputs = True
 
@@ -23,10 +27,13 @@ class SourceCache(Cache):
     def store_output(self, path):
         return self.blob_file(path)
 
+    def tool(self, name):
+        return self.tool_sources[name] if name in self.tool_sources else self.sources.tool(name)
+
     def identify(self, path):
         name = Path(path).name
         if name in ('opt-18', 'llc-18', 'bpf-codegen', 'units') or name.endswith('.so'):
-            return key(self.sources.tool(name))
+            return key(self.tool(name))
         return self.file(path)
 
     def keyed_lock(self, identity):
@@ -42,7 +49,7 @@ class SourceCache(Cache):
             tools = [Path(str(argv[0])).name]
             tools += [Path(str(arg).split('=', 1)[1]).name for arg in argv
                       if str(arg).startswith('-load-pass-plugin=')]
-            descriptors = {name:self.sources.tool(name) for name in tools}
+            descriptors = {name:self.tool(name) for name in tools}
             used = {name for tool in descriptors.values() for name in tool['environment']}
             recipe = dict(recipe, binaries={name:key(value) for name,value in descriptors.items()}, context=self.context,
                           environment={name:value for name,value in recipe['environment'].items()

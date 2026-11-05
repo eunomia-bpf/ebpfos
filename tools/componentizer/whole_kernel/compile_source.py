@@ -26,7 +26,7 @@ from runtime.link.image import pack_object
 
 
 def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=False,
-                   cache=None, unit_source_root=None):
+                   cache=None, unit_source_root=None, extract_options=()):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'eval/whole_image'))
     import run as runner
     sources = [source] if isinstance(source, (str, Path)) else source
@@ -43,7 +43,7 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
     shared_units = unit_source_root is not None
     if shared_units:
         from tools.eval.whole_image.source_cache import SourceCache
-        cache = SourceCache(output, unit_source_root)
+        cache = SourceCache(output, unit_source_root, compiler=compiler)
     else:
         cache = Cache(cache or '/var/tmp/ebpfos-source-cache', output)
     # Each command keys its actual IR, pass/backend binaries and options.
@@ -83,7 +83,7 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
             reader_hash = cache.identify(compiler/'units') if shared_units else cache.file(compiler/'units')
             identity = key(dict(kind='source-function-units', input=source_hash,
                                 reader=reader_hash, context=cache.context,
-                                input_name=None if shared_units else str(source), options=['--native-pointer-results']))
+                                input_name=None if shared_units else str(source), options=['--native-pointer-results', *extract_options]))
             saved = cache.read(identity)
             restored_ids = set()
             if saved is not None:
@@ -113,7 +113,7 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
             extracted = extracted_root if len(sources) == 1 else extracted_root/str(index)
             snapshot, unit_hashes = [], {}
             command = [str(compiler/'units'), '--input', str(source), '--out', str(extracted),
-                       '--native-pointer-results']
+                       '--native-pointer-results', *extract_options]
             log = output/('extract.log' if len(sources) == 1 else f'extract-{index}.log')
             with log.open('w') as stream, ExitStack() as resources:
                 stream.write(json.dumps(dict(argv=command))+'\n')
