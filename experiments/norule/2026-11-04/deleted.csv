@@ -1318,3 +1318,11 @@ tools/componentizer/plan/ops_bindings.cpp,main,generated owner table/view type a
 tools/componentizer/migrate/contained_graph.cpp,walk,empty-union option admission gate,6e90e7dabc99c1540bda85be6f4a1276fdd61d8f
 tools/componentizer/migrate/test_contained_graph.py,main,"refusal assertions for default state, pointer zero, and const equality",6e90e7dabc99c1540bda85be6f4a1276fdd61d8f
 tools/componentizer/migrate/test_empty_union_graph.py,main,refusal assertions for union zero and const equality,6e90e7dabc99c1540bda85be6f4a1276fdd61d8f
+runtime/link/btf_slots.h,rt_btf_operations_path,duplicate member name,1a2e802acdfa43187aa2c453a1047677c0e0148a
+runtime/link/component_version.c,pinned_side_map,multiple pinned map identity refusal,1a2e802acdfa43187aa2c453a1047677c0e0148a
+runtime/link/image_link.c,create_link,duplicate method offset with different fd,1a2e802acdfa43187aa2c453a1047677c0e0148a
+runtime/tests/side_fields_check.c,main,wrong module refusal-only assertion,1a2e802acdfa43187aa2c453a1047677c0e0148a
+runtime/tests/side_fields_check.c,main,changed width refusal-only assertion,1a2e802acdfa43187aa2c453a1047677c0e0148a
+tools/componentizer/migrate/test_layout_metadata.py,main,incompatible logical source prototype refusal-only case,1a2e802acdfa43187aa2c453a1047677c0e0148a
+tools/componentizer/migrate/test_layout_metadata.py,main,wrong logical source refusal diagnostic assertion,1a2e802acdfa43187aa2c453a1047677c0e0148a
+tools/componentizer/migrate/test_empty_union_graph.py,main,empty union default-policy refusal assertion,1a2e802acdfa43187aa2c453a1047677c0e0148a
