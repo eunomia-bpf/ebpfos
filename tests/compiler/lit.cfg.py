@@ -24,8 +24,6 @@ config.environment['PYTHONPATH'] = str(root) + os.pathsep + str(root / 'tools/ev
 config.environment['TMPDIR'] = '/var/tmp'
 if 'EBPFOS_TEST_TOOLS' in os.environ:
     config.environment['EBPFOS_TEST_TOOLS'] = os.environ['EBPFOS_TEST_TOOLS']
-for name in ('P_STOS_PLUGIN', 'P_MEMCPY_PLUGIN', 'P_MEMSET_PLUGIN'):
-    config.environment[name] = str(assembly)
 configuration = os.environ.get('COMPILER_TEST_CONFIG')
 overrides = json.loads(Path(configuration).read_text()) if configuration else {}
 if configuration:
