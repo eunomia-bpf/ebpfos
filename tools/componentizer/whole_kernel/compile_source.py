@@ -302,7 +302,7 @@ def main(argv=None):
     parser.add_argument('--source', type=Path, action='append', required=True,
                         help='configured compiler module; repeat for non-LTO C inputs')
     parser.add_argument('--jobs', type=int, help='compiler processes (default: available CPUs)')
-    parser.add_argument('--cache', type=Path,
+    parser.add_argument('--cache', type=Path, default=os.environ.get('EBPFOS_SOURCE_CACHE', '/var/tmp/ebpfos-source-cache'),
                         help='shared content cache (default: EBPFOS_SOURCE_CACHE or /var/tmp/ebpfos-source-cache)')
     parser.add_argument('--reemit-codegen', action='store_true',
                         help='rerun every completed backend attempt on its retained lowered input')
