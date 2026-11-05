@@ -47,6 +47,7 @@ def syntax():
                        'tools/componentizer/btf_type_pass.cpp',
                        'tools/componentizer/migrate/core_fields.cpp',
                        'tools/componentizer/migrate/object_fields.cpp']))
+    if sys.argv[1:]==["tail"]:cpp=[]
     for path in cpp:
         log=DATA/(path.replace('/','_')+'.syntax.log')
         command=['clang++-18',*flags,'-std=c++17','-fexceptions','-fsyntax-only',
@@ -58,14 +59,18 @@ def syntax():
         checked.append(path);print('SYNTAX',r.returncode,path,flush=True)
     for path in ['runtime/link/component_version.c','runtime/link/image_link.c','runtime/link/cgroup_rule.c']:
         log=DATA/(Path(path).name+'.syntax.log')
-        command=['clang-18','-D_GNU_SOURCE','-std=gnu11','-Wall','-Wextra','-Werror',
+        command=['clang-18','-std=gnu11','-Wall','-Wextra','-Werror',
                  '-Wno-unused-parameter','-fsyntax-only','-ivfsoverlay',str(overlay),
                  '-I'+str(P/'kernel/tools/lib'),'-I'+str(P/'kernel/tools/include'),
-                 '-I'+str(P/'kernel/tools/include/uapi'),str(P/path)]
+                 '-I'+str(P/'kernel/tools/include/uapi'),'-I'+str(P/'kernel/include/uapi'),str(P/path)]
         with log.open('w') as out:r=subprocess.run(command,stdout=out,stderr=subprocess.STDOUT,pass_fds=fds)
         if r.returncode:failures.append(dict(file=path,log=str(log),rc=r.returncode))
         checked.append(path);print('SYNTAX',r.returncode,path,flush=True)
     for fd in fds:os.close(fd)
+    if sys.argv[1:]==["tail"]:
+        previous=json.loads((DATA/"syntax.json").read_text())
+        checked=sorted(set(checked+[p for p in previous["files"] if p.endswith(".cpp")]))
+        failures.extend(r for r in previous["failures"] if r["file"].endswith(".cpp"))
     result=dict(files=checked,failures=failures)
     (DATA/'syntax.json').write_text(json.dumps(result,indent=2)+'\n')
     print('SYNTAX_RESULT',json.dumps(failures),flush=True)
