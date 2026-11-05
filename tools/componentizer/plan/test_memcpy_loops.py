@@ -74,14 +74,10 @@ def main():
         (out / 'harness.c').write_text(HARNESS)
         (out / 'table.tsv').write_text('')
         for prefix in ('original_', 'lifted_'):
-            run('clang', '-O1', '-g', '-fno-builtin', '-fno-vectorize', '-fno-slp-vectorize',
-                '-fno-pic', '-fno-pie', '-DPREFIX='+prefix, '-emit-llvm', '-c',
-                out / 'source.c', '-o', out / (prefix+'.bc'))
-        run('opt', '-load-pass-plugin='+str(plugin), '-passes=p-x86-lower,verify',
-            out / 'lifted_.bc', '-o', out / 'lowered.bc',
-            env={**os.environ, 'P_X86_TABLE':str(out / 'table.tsv')})
+            subprocess.run(list(map(str, ('clang', '-O1', '-g', '-fno-builtin', '-fno-vectorize', '-fno-slp-vectorize', '-fno-pic', '-fno-pie', '-DPREFIX=' + prefix, '-emit-llvm', '-c', out / 'source.c', '-o', out / (prefix + '.bc')))), check=True)
+        subprocess.run(list(map(str, ('opt', '-load-pass-plugin=' + str(plugin), '-passes=p-x86-lower,verify', out / 'lifted_.bc', '-o', out / 'lowered.bc'))), check=True, env={**os.environ, 'P_X86_TABLE': str(out / 'table.tsv')})
         for source, target in [('original_.bc','original.o'),('lowered.bc','lifted.o')]:
-            run('llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', out/source,'-o',out/target)
-        run('llc','-mtriple=bpf','-mcpu=v3','-filetype=obj',out/'lowered.bc','-o',out/'bpf.o')
-        run('clang','-O2','-no-pie',out/'harness.c',out/'original.o',out/'lifted.o','-o',out/'compare')
-        run(out/'compare')
+            subprocess.run(list(map(str, ('llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', out / source, '-o', out / target))), check=True)
+        subprocess.run(list(map(str, ('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', out / 'lowered.bc', '-o', out / 'bpf.o'))), check=True)
+        subprocess.run(list(map(str, ('clang', '-O2', '-no-pie', out / 'harness.c', out / 'original.o', out / 'lifted.o', '-o', out / 'compare'))), check=True)
+        subprocess.run(list(map(str, (out / 'compare',))), check=True)

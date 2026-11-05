@@ -12,6 +12,7 @@ import pytest
 
 from tests.toolchain import ROOT, build, libbpf
 from tools.kvm_guest import guest
+from tools.common import run_logged
 
 
 @pytest.mark.guest
@@ -36,24 +37,16 @@ def test_guest(guest_arguments):
     files = {}
     for mode in ['defined', 'external']:
         flags = ['-DEXTERNAL_OFFSET'] if mode == 'external' else []
-        run(mode + '-source', ['clang-18', '-O2', '-Xclang', '-disable-llvm-passes',
-                               '-g', '-fno-delete-null-pointer-checks',
-                               *flags, '-emit-llvm', '-c', here / 'program.c', '-o', work / (mode + '.bc')])
+        run_logged(['clang-18', '-O2', '-Xclang', '-disable-llvm-passes', '-g', '-fno-delete-null-pointer-checks', *flags, '-emit-llvm', '-c', here / 'program.c', '-o', work / (mode + '.bc')], out / (mode + '-source' + '.log.gz'), env=None)
         if mode == 'defined':
             original = subprocess.check_output(['llvm-dis-18', work / (mode + '.bc'), '-o', '-'])
             selected = re.search(rb'define[^\n]*@selected\([\s\S]*?\n}', original).group()
             assert b'@original_offset_alias' in selected
-        run(mode + '-normalize', ['opt-18', '-passes=default<O2>',
-                                  work / (mode + '.bc'), '-o', work / (mode + '-normalized.bc')])
-        run(mode + '-lower', ['opt-18', '-load-pass-plugin=' + str(bindings),
-                              '-load-pass-plugin=' + str(assembly),
-                              '-passes=ebpfos-koperation-bindings,p-x86-lower,p-x86-memory-lower,p-x86-require-lowered,verify',
-                              work / (mode + '-normalized.bc'), '-o', work / (mode + '-bpf.bc')],
-            dict(os.environ, EBPFOS_TYPE_BTF=str(args.btf.resolve())))
-        run(mode + '-codegen', [codegen, work / (mode + '-bpf.bc'), '-o', work / (mode + '.o')])
+        run_logged(['opt-18', '-passes=default<O2>', work / (mode + '.bc'), '-o', work / (mode + '-normalized.bc')], out / (mode + '-normalize' + '.log.gz'), env=None)
+        run_logged(['opt-18', '-load-pass-plugin=' + str(bindings), '-load-pass-plugin=' + str(assembly), '-passes=ebpfos-koperation-bindings,p-x86-lower,p-x86-memory-lower,p-x86-require-lowered,verify', work / (mode + '-normalized.bc'), '-o', work / (mode + '-bpf.bc')], out / (mode + '-lower' + '.log.gz'), env=dict(os.environ, EBPFOS_TYPE_BTF=str(args.btf.resolve())))
+        run_logged([codegen, work / (mode + '-bpf.bc'), '-o', work / (mode + '.o')], out / (mode + '-codegen' + '.log.gz'), env=None)
         files[mode + '.o'] = work / (mode + '.o')
-    run('driver', ['clang++-18', '-O2', '-static', '-I' + str(ROOT / 'kernel/tools/lib'),
-                   here / 'driver.cpp', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
+    run_logged(['clang++-18', '-O2', '-static', '-I' + str(ROOT / 'kernel/tools/lib'), here / 'driver.cpp', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'), env=None)
     files['driver'] = work / 'driver'
     launch = ''.join('/bin/busybox mkdir /output/' + mode + '\n/driver /' + mode + '.o /output/' + mode +
                      ' > /output/' + mode + '/results.csv 2> /output/' + mode + '/stderr\n'

@@ -201,8 +201,7 @@ def main():
         flags = subprocess.check_output(
             ["llvm-config", "--cxxflags", "--ldflags", "--libs", "core", "passes"],
             text=True).split()
-        run("clang++", "-fPIC", "-shared", SOURCE, "-o", plugin,
-            *flags, "-Wl,-z,defs")
+        subprocess.run([str(arg) for arg in ('clang++', '-fPIC', '-shared', SOURCE, '-o', plugin, *flags, '-Wl,-z,defs')], check=True)
         (folder / "fixture.ll").write_text(FIXTURE)
         # Native side: the identical template with the function renamed and no
         # pass applied, so any divergence is the pass dropping semantics.
@@ -251,16 +250,10 @@ def main():
         assert fault.stdout.count("callbr") == len(FAULT_WIDTHS)
         assert "inttoptr (i64 112" not in fault.stdout
         assert "inttoptr (i64 113" not in fault.stdout
-        run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
-            folder / "native.ll", "-o", folder / "native.o")
-        run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
-            folder / "lifted.ll", "-o", folder / "lifted.o")
-        run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
-            folder / "alt-native.ll", "-o", folder / "alt-native.o")
-        run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
-            folder / "alt-lifted.ll", "-o", folder / "alt-lifted.o")
+        subprocess.run([str(arg) for arg in ('llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', folder / 'native.ll', '-o', folder / 'native.o')], check=True)
+        subprocess.run([str(arg) for arg in ('llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', folder / 'lifted.ll', '-o', folder / 'lifted.o')], check=True)
+        subprocess.run([str(arg) for arg in ('llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', folder / 'alt-native.ll', '-o', folder / 'alt-native.o')], check=True)
+        subprocess.run([str(arg) for arg in ('llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', folder / 'alt-lifted.ll', '-o', folder / 'alt-lifted.o')], check=True)
         (folder / "harness.c").write_text(HARNESS)
-        run("clang", "-O2", folder / "harness.c", folder / "native.o",
-            folder / "lifted.o", folder / "alt-native.o", folder / "alt-lifted.o",
-            "-o", folder / "compare")
-        run(folder / "compare")
+        subprocess.run([str(arg) for arg in ('clang', '-O2', folder / 'harness.c', folder / 'native.o', folder / 'lifted.o', folder / 'alt-native.o', folder / 'alt-lifted.o', '-o', folder / 'compare')], check=True)
+        subprocess.run([str(arg) for arg in (folder / 'compare',)], check=True)

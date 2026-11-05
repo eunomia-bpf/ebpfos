@@ -14,6 +14,7 @@ from tests.compiler.btf import btf_types
 from tools.kvm_guest import guest
 from tools.eval.whole_image.runtime_scopes import record_runtime_scopes
 from tools.eval.whole_image.subprograms import SUCCESS, source_name
+from tools.common import run_recorded
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -41,37 +42,33 @@ def test_default_scope_compiler(request, tmp_path):
         return result
 
     source = ROOT / 'runtime/measure/default_scope_source.bpf.c'
-    run(['clang-18', '-target', 'bpf', '-O2', '-g', *includes, '-c', source, '-o', tmp_path / 'reference.o'])
-    run(['clang-18', '-target', 'bpf', '-O2', '-g', *includes, '-emit-llvm', '-c', source, '-o', tmp_path / 'source.bc'])
+    run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', *includes, '-c', source, '-o', tmp_path / 'reference.o'], commands, output / 'build.json')
+    run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', *includes, '-emit-llvm', '-c', source, '-o', tmp_path / 'source.bc'], commands, output / 'build.json')
     env = dict(os.environ, EBPFOS_TYPE_BTF=str(tmp_path / 'reference.o'))
     units = build('whole_kernel/batch_units.cpp')
-    run([units, '--input', tmp_path / 'source.bc', '--out', tmp_path / 'prepared',
-         '--prepare', '--preserve-source-bodies'], env=env)
-    run([units, '--input', tmp_path / 'prepared/linked.bc', '--out', tmp_path / 'units',
-         '--select-function=control', '--direct-call-closure'], env=env)
+    run_recorded([units, '--input', tmp_path / 'source.bc', '--out', tmp_path / 'prepared', '--prepare', '--preserve-source-bodies'], commands, output / 'build.json', env=env)
+    run_recorded([units, '--input', tmp_path / 'prepared/linked.bc', '--out', tmp_path / 'units', '--select-function=control', '--direct-call-closure'], commands, output / 'build.json', env=env)
     rows = list(csv.DictReader((tmp_path / 'units/functions-0.tsv').open(), delimiter='\t'))
     index = next(row['id'] for row in rows if row['function'] == 'control')
     unit = tmp_path / 'units' / (index + '.bc')
     manifest = tmp_path / 'records.tsv'
     manifest.write_text(''.join(f'{i}\t{name}\t{unit}\n' for i, name in enumerate(['control', 'wait_flag'])))
-    records = [json.loads(line) for line in run([build('scope/arguments.cpp'), '--records', manifest]).stdout.splitlines()]
+    records = [json.loads(line) for line in run_recorded([build('scope/arguments.cpp'), '--records', manifest], commands, output / 'build.json').stdout.splitlines()]
     assert [r['verifier_scope_enabled'] for r in records] == [['E', 'F'], ['E', 'F']]
     assert [r['verifier_scope_options'] for r in records] == [[], ['E']]
-    run([build('whole_kernel/batch_driver.cpp'), '--input', unit,
-         '--entry', 'control', '--btf', tmp_path / 'reference.o', '--out', tmp_path / 'driven.bc'], env=env)
-    run([build('tests/default_scope_entry.cpp'), tmp_path / 'driven.bc', tmp_path / 'plain.bc'])
+    run_recorded([build('whole_kernel/batch_driver.cpp'), '--input', unit, '--entry', 'control', '--btf', tmp_path / 'reference.o', '--out', tmp_path / 'driven.bc'], commands, output / 'build.json', env=env)
+    run_recorded([build('tests/default_scope_entry.cpp'), tmp_path / 'driven.bc', tmp_path / 'plain.bc'], commands, output / 'build.json')
     files = {}
     for arm, bitcode in [('plain', 'plain.bc'), ('tagged', 'driven.bc')]:
         obj = tmp_path / (arm + '.o')
-        run([build('whole_kernel/bpf_codegen.cpp'), tmp_path / bitcode, '-o', obj], env=env)
+        run_recorded([build('whole_kernel/bpf_codegen.cpp'), tmp_path / bitcode, '-o', obj], commands, output / 'build.json', env=env)
         tags = [t['name'] for t in btf_types(obj).values() if t['kind'] == 17 and t['name'] == 'loop:kernel_protocol']
         assert bool(tags) == (arm == 'tagged')
         files[obj.name] = obj
     native = tmp_path / 'native.o'
-    run(['cc', '-O2', '-DNATIVE_SOURCE', '-c', source, '-o', native])
+    run_recorded(['cc', '-O2', '-DNATIVE_SOURCE', '-c', source, '-o', native], commands, output / 'build.json')
     loader = tmp_path / 'loader'
-    run(['cc', '-O2', '-static', '-pthread', *includes, ROOT / 'runtime/measure/default_scope_load.c',
-         native, library, '-lelf', '-lz', '-lzstd', '-o', loader])
+    run_recorded(['cc', '-O2', '-static', '-pthread', *includes, ROOT / 'runtime/measure/default_scope_load.c', native, library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json')
     files['loader'] = loader
     launch = ('if [ -r /sys/module/kernel/parameters/ebpfos_verifier_ablation ]; then\n'
               ' /bin/busybox cat /sys/module/kernel/parameters/ebpfos_verifier_ablation'

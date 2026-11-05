@@ -10,6 +10,7 @@ import subprocess
 import pytest
 from tests.toolchain import ROOT, build, libbpf
 from tools.kvm_guest import guest
+from tools.common import run_logged
 
 
 @pytest.mark.guest
@@ -29,19 +30,15 @@ def test_guest(guest_arguments):
         result.check_returncode()
 
     assembly = build('plan/x86_ir_pass.cpp', plugin=True)
-    run('source', ['clang-18', '-O2', '-g', '-I' + str(ROOT / 'kernel/tools/lib'),
-                   '-emit-llvm', '-c', here / 'program.c', '-o', work / 'source.bc'])
-    run('lower', ['opt-18', '-load-pass-plugin=' + str(assembly),
-                  '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'source.bc', '-o', work / 'bpf.bc'])
-    run('codegen', [args.codegen.resolve(), work / 'bpf.bc', '-o', work / 'program.o'])
-    run('driver', ['clang++-18', '-O2', '-static', '-I' + str(ROOT / 'kernel/tools/lib'),
-                   here / 'driver.cpp', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
+    run_logged(['clang-18', '-O2', '-g', '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', here / 'program.c', '-o', work / 'source.bc'], out / ('source' + '.log.gz'))
+    run_logged(['opt-18', '-load-pass-plugin=' + str(assembly), '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'source.bc', '-o', work / 'bpf.bc'], out / ('lower' + '.log.gz'))
+    run_logged([args.codegen.resolve(), work / 'bpf.bc', '-o', work / 'program.o'], out / ('codegen' + '.log.gz'))
+    run_logged(['clang++-18', '-O2', '-static', '-I' + str(ROOT / 'kernel/tools/lib'), here / 'driver.cpp', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'))
     module = work / 'module'
     module.mkdir(exist_ok=True)
     for name in ['module.c', 'types.h', 'Makefile']:
         (module / name).write_bytes((here / name).read_bytes())
-    run('module', ['make', '-C', args.kernel_build.resolve(), 'LLVM=-18',
-                   'M=' + str(module), '-j2', 'modules'])
+    run_logged(['make', '-C', args.kernel_build.resolve(), 'LLVM=-18', 'M=' + str(module), '-j2', 'modules'], out / ('module' + '.log.gz'))
     guest(work / 'guest', out, args.image.resolve(),
           {'driver': work / 'driver', 'program.o': work / 'program.o', 'fixture.ko': module / 'p_native_abi.ko'},
           '/bin/busybox insmod /fixture.ko > /output/module.log 2>&1\n'

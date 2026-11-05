@@ -10,6 +10,7 @@ import subprocess
 import pytest
 from tests.toolchain import build,libbpf
 from tools.kvm_guest import guest
+from tools.common import run_recorded
 
 ROOT=Path(__file__).resolve().parents[2]
 
@@ -24,7 +25,7 @@ def test_required_call(request,tmp_path):
         argv=list(map(str,argv));r=subprocess.run(argv,env=env,capture_output=True,text=True)
         commands.append(dict(argv=argv,rc=r.returncode,stdout=r.stdout,stderr=r.stderr))
         (output/'build.json').write_text(json.dumps(commands,indent=2));r.check_returncode()
-    loader=tmp_path/'loader';run(['cc','-O2','-static',*includes,ROOT/'runtime/measure/owned_scalar_load.c',library,'-lelf','-lz','-lzstd','-o',loader])
+    loader=tmp_path/'loader';run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json', env=None)
     files={'loader':loader};source=output/'source.c';source.write_bytes((ROOT/'runtime/measure/required_call.bpf.c').read_bytes())
     plugin=build('btf_type_pass.cpp',plugin=True)
     extracted=os.environ.get('BPF_REQUIRED_EXTRACTED')=='1'
@@ -35,26 +36,26 @@ def test_required_call(request,tmp_path):
     arms.append(('after',plugin))
     for case in range(4):
         bc=tmp_path/f'case-{case}.bc';plain=tmp_path/f'plain-{case}.o'
-        run(['clang-18','-target','bpf','-O2','-g','-fno-delete-null-pointer-checks',f'-DCASE={case}',*source_flags,*includes,'-emit-llvm','-c',source,'-o',bc])
-        run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',bc,'-o',plain])
+        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', '-fno-delete-null-pointer-checks', f'-DCASE={case}', *source_flags, *includes, '-emit-llvm', '-c', source, '-o', bc], commands, output / 'build.json', env=None)
+        run_recorded(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', bc, '-o', plain], commands, output / 'build.json', env=None)
         input_bc=bc
         if extracted:
             saved=tmp_path/f'saved-{case}.bc';input_bc=tmp_path/f'unit-{case}.bc'
             original=tmp_path/f'original-{case}.bc'
-            run([splitter,'split-required',bc,'outer',saved,input_bc])
-            run(['opt-18','-load-pass-plugin='+str(plugin),'-passes=ebpfos-btf-call-types,verify',saved,'-o',original],dict(os.environ,EBPFOS_TYPE_BTF=str(plain)))
+            run_recorded([splitter, 'split-required', bc, 'outer', saved, input_bc], commands, output / 'build.json', env=None)
+            run_recorded(['opt-18', '-load-pass-plugin=' + str(plugin), '-passes=ebpfos-btf-call-types,verify', saved, '-o', original], commands, output / 'build.json', env=dict(os.environ, EBPFOS_TYPE_BTF=str(plain)))
         for arm,producer in arms:
             typed=tmp_path/f'{arm}-{case}.bc';obj=tmp_path/f'{arm}-{case}.o'
             if extracted and arm=='before' and case==0:
                 full=tmp_path/'before-full.bc';full_object=tmp_path/'before-full.o'
-                run(['opt-18','-load-pass-plugin='+str(producer),'-passes=ebpfos-btf-call-types,verify',bc,'-o',full],dict(os.environ,EBPFOS_TYPE_BTF=str(plain)))
-                run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',full,'-o',full_object]);files[full_object.name]=full_object
-            run(['opt-18','-load-pass-plugin='+str(producer),'-passes=ebpfos-btf-call-types,verify',input_bc,'-o',typed],dict(os.environ,EBPFOS_TYPE_BTF=str(plain)))
+                run_recorded(['opt-18', '-load-pass-plugin=' + str(producer), '-passes=ebpfos-btf-call-types,verify', bc, '-o', full], commands, output / 'build.json', env=dict(os.environ, EBPFOS_TYPE_BTF=str(plain)))
+                run_recorded(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', full, '-o', full_object], commands, output / 'build.json', env=None);files[full_object.name]=full_object
+            run_recorded(['opt-18', '-load-pass-plugin=' + str(producer), '-passes=ebpfos-btf-call-types,verify', input_bc, '-o', typed], commands, output / 'build.json', env=dict(os.environ, EBPFOS_TYPE_BTF=str(plain)))
             if extracted:
                 restored=tmp_path/f'{arm}-{case}-restored.bc'
-                run([splitter,'restore',original,'outer',typed,restored]);typed=restored
-            run(['llvm-diff-18',bc,typed])
-            run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',typed,'-o',obj]);files[obj.name]=obj
+                run_recorded([splitter, 'restore', original, 'outer', typed, restored], commands, output / 'build.json', env=None);typed=restored
+            run_recorded(['llvm-diff-18', bc, typed], commands, output / 'build.json', env=None)
+            run_recorded(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', typed, '-o', obj], commands, output / 'build.json', env=None);files[obj.name]=obj
     launch=''
     if extracted and baseline:launch+='/loader --execute /before-full.o > /output/before-full.csv 2> /output/before-full.log\nmv /output/control-0.verifier /output/before-full.verifier\n'
     if baseline:launch+='/loader /before-0.o > /output/before.csv 2> /output/before.log\nmv /output/control-0.verifier /output/before.verifier\n'

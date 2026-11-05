@@ -9,6 +9,7 @@ import subprocess
 import pytest
 from tests.toolchain import build, libbpf
 from tools.kvm_guest import guest
+from tools.common import run_recorded
 
 ROOT=Path(__file__).resolve().parents[2]
 
@@ -28,14 +29,12 @@ def test_global_writes(request,tmp_path):
         (output/'build.json').write_text(json.dumps(commands,indent=2)+'\n')
         result.check_returncode()
     loader=tmp_path/'check'
-    run(['cc','-O2','-static',*includes,ROOT/'runtime/tests/global_writes_check.c',
-         library,'-lelf','-lz','-lzstd','-o',loader])
+    run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/global_writes_check.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json', newline='\n')
     files={'check':loader};codegen=build('whole_kernel/bpf_codegen.cpp')
     for case in range(11):
         bc=tmp_path/f'case-{case}.bc';obj=tmp_path/f'case-{case}.o'
-        run(['clang-18','-target','bpf','-O2','-g',f'-DCASE={case}',*includes,
-             '-emit-llvm','-c',ROOT/'runtime/tests/global_writes_entry.bpf.c','-o',bc])
-        run((['llc-18','-mcpu=v4','-filetype=obj'] if case in (2,3) else [codegen])+[bc,'-o',obj])
+        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/tests/global_writes_entry.bpf.c', '-o', bc], commands, output / 'build.json', newline='\n')
+        run_recorded((['llc-18', '-mcpu=v4', '-filetype=obj'] if case in (2, 3) else [codegen]) + [bc, '-o', obj], commands, output / 'build.json', newline='\n')
         files[obj.name]=obj
     arms=[]
     if old:=os.environ.get('BPF_GLOBAL_WRITES_BASELINE_IMAGE'):

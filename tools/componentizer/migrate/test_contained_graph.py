@@ -14,9 +14,9 @@ struct old_record {struct node nodes[3];struct node *head;struct node **tail;u64
 struct new_record {u64 reserved;struct node nodes[3];struct node *head;struct node **tail;u64 count;};
 ''')
   schema.write_text('#include "types.h"\nstruct old_record old_schema;struct new_record new_schema;\n')
-  run(['clang-18','-target','bpf','-O2','-g','-c',schema,'-o',d/'schema.o'])
+  subprocess.check_output(list(map(str, ['clang-18', '-target', 'bpf', '-O2', '-g', '-c', schema, '-o', d / 'schema.o'])), text=True, stderr=subprocess.STDOUT)
   argv=[tool,d/'schema.o','old_record',d/'schema.o','new_record','types.h','reserved=0',d/'generated.c',d/'plan.json']
-  run(argv);plan=json.loads((d/'plan.json').read_text());assert plan['pointer_leaves']==8 and plan['scalar_leaves']==4
+  subprocess.check_output(list(map(str, argv)), text=True, stderr=subprocess.STDOUT);plan=json.loads((d/'plan.json').read_text());assert plan['pointer_leaves']==8 and plan['scalar_leaves']==4
   source=d/'test.c';source.write_text('''#include <assert.h>
 #include <string.h>
 #include <stdio.h>
@@ -41,19 +41,19 @@ int main(void){
  printf("{\\"successful_copies\\":%u,\\"pre_store_refusals\\":%u}\\n",positives,refusals);
 }
 ''')
-  run(['clang-18','-O2','-Wall','-Wextra','-Werror',source,'-o',d/'test']);counts=json.loads(run([d/'test']));assert counts==dict(successful_copies=160,pre_store_refusals=160)
+  subprocess.check_output(list(map(str, ['clang-18', '-O2', '-Wall', '-Wextra', '-Werror', source, '-o', d / 'test'])), text=True, stderr=subprocess.STDOUT);counts=json.loads(subprocess.check_output(list(map(str, [d / 'test'])), text=True, stderr=subprocess.STDOUT));assert counts==dict(successful_copies=160,pre_store_refusals=160)
   header.write_text('typedef unsigned long u64;\nstruct lock {union {unsigned word;struct {unsigned low:8,high:24;};};};\nunion numeric {u64 word;unsigned char bytes[8];};\nstruct old_record {struct {struct lock lock;unsigned generation;} nested;union numeric value;};\nstruct new_record {u64 reserved;struct {struct lock lock;unsigned generation;} nested;union numeric value;};\n')
-  run(['clang-18','-target','bpf','-O2','-g','-c',schema,'-o',d/'schema.o']);run(argv)
+  subprocess.check_output(list(map(str, ['clang-18', '-target', 'bpf', '-O2', '-g', '-c', schema, '-o', d / 'schema.o'])), text=True, stderr=subprocess.STDOUT);subprocess.check_output(list(map(str, argv)), text=True, stderr=subprocess.STDOUT)
   numeric=json.loads((d/'plan.json').read_text());assert numeric['numeric_storage_leaves']==2 and numeric['numeric_storage_bytes']==12 and not numeric['pointer_leaves']
   source.write_text('#include <assert.h>\n#include <string.h>\n#include "generated.c"\nint main(void){for(unsigned i=0;i<64;++i){struct old_record a={0};struct new_record z;\na.nested.lock.word=0xfedc0000U+i;a.nested.generation=i;a.value.word=0x123456789abcdef0UL+i;\nmemset(&z,0xa5,sizeof(z));assert(!rt_migrate_forward(&a,&z));\nassert(!memcmp(&a.nested,&z.nested,sizeof(a.nested)) && !memcmp(&a.value,&z.value,sizeof(a.value)));\nz.nested.lock.word^=0x87654321U;z.value.word+=7;memset(&a,0x5a,sizeof(a));assert(!rt_migrate_reverse(&z,&a));\nassert(!memcmp(&a.nested,&z.nested,sizeof(a.nested)) && !memcmp(&a.value,&z.value,sizeof(a.value)));}return 0;}\n')
-  run(['clang-18','-O2','-Wall','-Wextra','-Werror',source,'-o',d/'test']);run([d/'test'])
+  subprocess.check_output(list(map(str, ['clang-18', '-O2', '-Wall', '-Wextra', '-Werror', source, '-o', d / 'test'])), text=True, stderr=subprocess.STDOUT);subprocess.check_output(list(map(str, [d / 'test'])), text=True, stderr=subprocess.STDOUT)
   header.write_text('''typedef unsigned long u64;
 struct node {const unsigned identity;unsigned value;struct node *next;};
 struct mixed {struct node *head;union {unsigned word;unsigned char bytes[4];};};
 struct old_record {struct node nodes[2];struct mixed mixed;};
 struct new_record {u64 reserved;struct node nodes[2];struct mixed mixed;};
 ''')
-  run(['clang-18','-target','bpf','-O2','-g','-c',schema,'-o',d/'schema.o']);run(argv)
+  subprocess.check_output(list(map(str, ['clang-18', '-target', 'bpf', '-O2', '-g', '-c', schema, '-o', d / 'schema.o'])), text=True, stderr=subprocess.STDOUT);subprocess.check_output(list(map(str, argv)), text=True, stderr=subprocess.STDOUT)
   const=json.loads((d/'plan.json').read_text());assert const['readonly_leaves']==2 and const['numeric_storage_leaves']==1 and const['numeric_storage_bytes']==4 and const['pointer_leaves']==3
   generated=(d/'generated.c').read_text();assert '__builtin_memset' not in generated and 'target->nodes[0].identity=' not in generated
   source.write_text('''#include <assert.h>
@@ -74,13 +74,13 @@ int main(void){unsigned copies=0,refusals=0;
  printf("{\\"const_copies\\":%u,\\"const_pre_store_refusals\\":%u}\\n",copies,refusals);
 }
 ''')
-  run(['clang-18','-O2','-Wall','-Wextra','-Werror',source,'-o',d/'test']);const_counts=json.loads(run([d/'test']));assert const_counts==dict(const_copies=128,const_pre_store_refusals=0)
+  subprocess.check_output(list(map(str, ['clang-18', '-O2', '-Wall', '-Wextra', '-Werror', source, '-o', d / 'test'])), text=True, stderr=subprocess.STDOUT);const_counts=json.loads(subprocess.check_output(list(map(str, [d / 'test'])), text=True, stderr=subprocess.STDOUT));assert const_counts==dict(const_copies=128,const_pre_store_refusals=0)
   header.write_text('''typedef unsigned long u64;
 struct node {struct node *next;u64 value;void (*done)(struct node *);};
 struct old_record {struct node nodes[40];struct node *head;};
 struct new_record {u64 reserved;struct node nodes[40];struct node *head;};
 ''')
-  run(['clang-18','-target','bpf','-O2','-g','-c',schema,'-o',d/'schema.o']);run(argv)
+  subprocess.check_output(list(map(str, ['clang-18', '-target', 'bpf', '-O2', '-g', '-c', schema, '-o', d / 'schema.o'])), text=True, stderr=subprocess.STDOUT);subprocess.check_output(list(map(str, argv)), text=True, stderr=subprocess.STDOUT)
   large=json.loads((d/'plan.json').read_text());assert large['pointer_leaves']==81 and large['copy_helper_leaf_limit']==16
   source.write_text('''#include <assert.h>
 #include <string.h>
@@ -101,12 +101,12 @@ int main(void){for(unsigned phase=0;phase<16;++phase){
  assert(rt_migrate_forward(&a,&z)==-34 && !memcmp(before,&z,sizeof(z)));
 }return 0;}
 ''')
-  run(['clang-18','-O2','-Wall','-Wextra','-Werror',source,'-o',d/'test']);run([d/'test'])
+  subprocess.check_output(list(map(str, ['clang-18', '-O2', '-Wall', '-Wextra', '-Werror', source, '-o', d / 'test'])), text=True, stderr=subprocess.STDOUT);subprocess.check_output(list(map(str, [d / 'test'])), text=True, stderr=subprocess.STDOUT)
   negatives=0
   for field in ('union {u64 a;void *pointer;} overlap;','u64 flexible[];','union {u64 a;u64 b;};','void *const fixed;','union {u64 a;void *pointer;};'):
    header.write_text('struct old_record {unsigned long value;'+field+'};\nstruct new_record {unsigned long reserved;unsigned long value;'+field+'};\n')
    # Pointer union alternatives and unaddressable root overlap remain unsupported.
    header.write_text('typedef unsigned long u64;\n'+header.read_text())
-   run(['clang-18','-target','bpf','-O2','-g','-c',schema,'-o',d/'schema.o'])
+   subprocess.check_output(list(map(str, ['clang-18', '-target', 'bpf', '-O2', '-g', '-c', schema, '-o', d / 'schema.o'])), text=True, stderr=subprocess.STDOUT)
    r=subprocess.run(list(map(str,argv)),capture_output=True,text=True);assert r.returncode and r.stderr;negatives+=1
  print(json.dumps(dict(**counts,**const_counts,unsupported_layouts_refused=negatives,numeric_storage_copies=128,numeric_storage_bytes=12,large_graph_copies=32,large_graph_pre_store_refusals=16,null_root_refusals=64,scope='host generator diagnostics; no KVM admission claim')))

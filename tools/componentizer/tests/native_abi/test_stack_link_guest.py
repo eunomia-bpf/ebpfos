@@ -11,6 +11,7 @@ import pytest
 from tests.toolchain import ROOT, WORK, build, libbpf
 from tools.kvm_guest import guest
 from tools.aot.elf import ELF
+from tools.common import run_logged
 
 # The test body and its C fixture belong to one collected input set. A later
 # source edit must not change the driver/module after BPF compilation starts.
@@ -59,24 +60,19 @@ def test_stack_link(guest_arguments):
         'unsigned long caller(unsigned long x) { return provider(x)+1; }\n')
     for label, flags, required in [('standard', [], 16), ('kernel', ['-mstack-alignment=8'], 8)]:
         source, obj = work/(label+'.bc'), work/(label+'.o')
-        run(label+'-alignment-source', ['clang-18', '-O2', '-g', '-emit-llvm', '-c',
-            *flags, work/'alignment.c', '-o', source])
+        run_logged(['clang-18', '-O2', '-g', '-emit-llvm', '-c', *flags, work / 'alignment.c', '-o', source], out / (label + '-alignment-source' + '.log.gz'), env=None)
         lowered = work/(label+'-lowered.bc')
-        run(label+'-alignment-lower', ['opt-18', '-load-pass-plugin='+str(lowering),
-            '-passes=p-x86-lower,always-inline,globaldce,verify', source, '-o', lowered])
-        run(label+'-alignment-codegen', [args.codegen.resolve(), lowered, '-o', obj])
+        run_logged(['opt-18', '-load-pass-plugin=' + str(lowering), '-passes=p-x86-lower,always-inline,globaldce,verify', source, '-o', lowered], out / (label + '-alignment-lower' + '.log.gz'), env=None)
+        run_logged([args.codegen.resolve(), lowered, '-o', obj], out / (label + '-alignment-codegen' + '.log.gz'), env=None)
         data = next(section.data for section in ELF(obj, machine=247).sections if section.name=='.BTF')
         tags = re.findall(rb'bpf:stack-args:(\d+):(\d+):(\d+):(\d+)', data)
         assert tags and all(int(tag[3]) >= required for tag in tags), (label, tags)
         if label=='kernel': assert all(int(tag[3])==8 for tag in tags), tags
-    run('source', ['clang-18', *source_frontend, '-O2', '-g', '-funsigned-char', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387', '-I' + str(ROOT / 'kernel/tools/lib'),
-                   '-emit-llvm', '-c', here / 'stack_link.c', '-o', work / 'source.bc'])
-    run('native-btf', ['llvm-objcopy-18', '--dump-section=.BTF='+str(work/'native.btf'),
-        args.kernel_build.resolve()/'vmlinux', work/'native.o'])
+    run_logged(['clang-18', *source_frontend, '-O2', '-g', '-funsigned-char', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387', '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', here / 'stack_link.c', '-o', work / 'source.bc'], out / ('source' + '.log.gz'), env=None)
+    run_logged(['llvm-objcopy-18', '--dump-section=.BTF=' + str(work / 'native.btf'), args.kernel_build.resolve() / 'vmlinux', work / 'native.o'], out / ('native-btf' + '.log.gz'), env=None)
     binder = build('native_set/typed_kernel_globals.cpp')
-    run('native-globals', [binder, work/'source.bc', work/'native.btf', work/'bound.bc'])
-    run('lower', ['opt-18', '-load-pass-plugin=' + str(lowering),
-                  '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'bound.bc', '-o', work / 'bpf.bc'])
+    run_logged([binder, work / 'source.bc', work / 'native.btf', work / 'bound.bc'], out / ('native-globals' + '.log.gz'), env=None)
+    run_logged(['opt-18', '-load-pass-plugin=' + str(lowering), '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'bound.bc', '-o', work / 'bpf.bc'], out / ('lower' + '.log.gz'), env=None)
     if args.direct_entry:
         from runtime.link.image import compile_trusted
         native_names = ['compiled7', 'compiled10', 'compiled_byval', 'compiled_rollback',
@@ -93,36 +89,22 @@ def test_stack_link(guest_arguments):
             environment={'EBPFOS_NATIVE_SET':str(registry)})
         (work/'program.o').write_bytes(Path(direct[0]['object']).read_bytes())
     else:
-        run('codegen', [args.codegen.resolve(), '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'])
+        run_logged([args.codegen.resolve(), '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'], out / ('codegen' + '.log.gz'), env=None)
     if args.direct_entry:
-        run('caller-source', ['clang-18', *source_frontend, '-O2', '-g', '-funsigned-char', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387', '-DP_STACK_IMPORTS',
-            '-I'+str(ROOT/'kernel/tools/lib'), '-emit-llvm', '-c', here/'stack_link.c',
-            '-o', work/'caller-source.bc'])
+        run_logged(['clang-18', *source_frontend, '-O2', '-g', '-funsigned-char', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387', '-DP_STACK_IMPORTS', '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', here / 'stack_link.c', '-o', work / 'caller-source.bc'], out / ('caller-source' + '.log.gz'), env=None)
         native_imports = build('btf_type_pass.cpp', plugin=True)
         (work/'native-imports.def').write_text(''.join(
             f'NATIVE_FUNCTION({name}, {name}, 0)\n' for name in native_names))
-        run('caller-import', ['opt-18', '-load-pass-plugin='+str(native_imports),
-            '-passes=ebpfos-native-set,verify', work/'caller-source.bc',
-            '-o', work/'caller-import.bc'],
-            env={**os.environ, 'EBPFOS_TYPE_BTF':str(work/'program.o'),
-                 'EBPFOS_NATIVE_SET':str(work/'native-imports.def')})
-        run('caller-lower', ['opt-18', '-load-pass-plugin='+str(lowering),
-            '-passes=p-x86-lower,always-inline,globaldce,verify', work/'caller-import.bc',
-            '-o', work/'caller.bc'])
-        run('caller-codegen', [args.codegen.resolve(), '-stack-size-section', work/'caller.bc',
-            '-o', work/'callers.o'])
+        run_logged(['opt-18', '-load-pass-plugin=' + str(native_imports), '-passes=ebpfos-native-set,verify', work / 'caller-source.bc', '-o', work / 'caller-import.bc'], out / ('caller-import' + '.log.gz'), env={**os.environ, 'EBPFOS_TYPE_BTF': str(work / 'program.o'), 'EBPFOS_NATIVE_SET': str(work / 'native-imports.def')})
+        run_logged(['opt-18', '-load-pass-plugin=' + str(lowering), '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'caller-import.bc', '-o', work / 'caller.bc'], out / ('caller-lower' + '.log.gz'), env=None)
+        run_logged([args.codegen.resolve(), '-stack-size-section', work / 'caller.bc', '-o', work / 'callers.o'], out / ('caller-codegen' + '.log.gz'), env=None)
     if args.direct_entry:
         # Function addresses need the same source declaration witnesses as
         # production source capture; ABI-only metadata omits extern FUNCs.
         callx_frontend = source_frontend
-        run('callx-source', ['clang-18', *callx_frontend, '-O2', '-g', '-funsigned-char', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387', '-DP_STACK_IMPORTS', '-DP_STACK_INDIRECT',
-            '-I'+str(ROOT/'kernel/tools/lib'), '-emit-llvm', '-c', here/'stack_link.c',
-            '-o', work/'callx-source.bc'])
-        run('callx-lower', ['opt-18', '-load-pass-plugin='+str(lowering),
-            '-passes=p-x86-lower,always-inline,globaldce,verify', work/'callx-source.bc',
-            '-o', work/'callx.bc'])
-        run('callx-codegen', [args.codegen.resolve(), '-stack-size-section', work/'callx.bc',
-            '-o', work/'callx.o'])
+        run_logged(['clang-18', *callx_frontend, '-O2', '-g', '-funsigned-char', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387', '-DP_STACK_IMPORTS', '-DP_STACK_INDIRECT', '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', here / 'stack_link.c', '-o', work / 'callx-source.bc'], out / ('callx-source' + '.log.gz'), env=None)
+        run_logged(['opt-18', '-load-pass-plugin=' + str(lowering), '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'callx-source.bc', '-o', work / 'callx.bc'], out / ('callx-lower' + '.log.gz'), env=None)
+        run_logged([args.codegen.resolve(), '-stack-size-section', work / 'callx.bc', '-o', work / 'callx.o'], out / ('callx-codegen' + '.log.gz'), env=None)
     from tools.aot.frames import frames
     frame_file=work/'frames.tsv'
     frame_values={}
@@ -134,19 +116,14 @@ def test_stack_link(guest_arguments):
     if args.direct_entry:
         with entries.open('a') as stream:
             stream.write('compiled_va_unused\ncompiled_va_gp\ncompiled_va_stack\ncompiled_named32\ncompiled_named32_forward\ncompiled_subword\ncompiled_int_result\ncompiled_s8_result\ncompiled_u8_result\ncompiled_s16_result\ncompiled_u16_result\ncompiled_bool_result\ncompiled_record3\ncompiled_record4\ncompiled_record11\ncompiled_record12\ncompiled_record_arg3\ncompiled_record_arg4\ncompiled_record_arg11\ncompiled_record_arg12\ncompiled_gap\ncompiled_tail\ncompiled_gap_stack\ncompiled_tail_stack\ncompiled_union8\ncompiled_union16\ncompiled_union8_stack\ncompiled_union16_stack\ncompiled_fields\ncompiled_wide_fields\ncompiled_fields_stack\ncompiled_wide_fields_stack\ncompiled_empty_union_argument\ncompiled_empty_union_result\ncompiled_empty_union_stack\ncompiled_symbol_call\ncompiled_symbol_choice\ncompiled_packed_input\ncompiled_packed_input_stack\ncompiled_ptr_fields\ncompiled_ptr_fields_stack\ncompiled_va_byval\ncompiled_va_result\ncompiled_field_call\ncompiled_mixed_callx\ncompiled_va_narrow\ncompiled_va_narrow_stack\n')
-    run('task-linker', ['clang-18', '-O2', '-I'+str(WORK/'uapi'),
-        '-I'+str(ROOT/'kernel/include/uapi'), '-c',
-        ROOT/'runtime/link/kernel_rule.c', '-o', work/'kernel_rule.o'])
-    run('driver', ['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'),
-                   '-I'+str(ROOT/'kernel/include/uapi'), '-I'+str(ROOT/'runtime/link'),
-                   here / 'stack_link_driver.cpp', work/'kernel_rule.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
+    run_logged(['clang-18', '-O2', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/include/uapi'), '-c', ROOT / 'runtime/link/kernel_rule.c', '-o', work / 'kernel_rule.o'], out / ('task-linker' + '.log.gz'), env=None)
+    run_logged(['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'), '-I' + str(ROOT / 'kernel/include/uapi'), '-I' + str(ROOT / 'runtime/link'), here / 'stack_link_driver.cpp', work / 'kernel_rule.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'), env=None)
     module = work / 'module'
     module.mkdir(exist_ok=True)
     for name in ['stack_module.c', 'types.h', 'stack_types.h']:
         (module / name).write_bytes((here / name).read_bytes())
     (module / 'Makefile').write_bytes((here / 'StackMakefile').read_bytes())
-    run('module', ['make', '-C', args.kernel_build.resolve(), 'LLVM=-18', 'M=' + str(module), '-j2', 'KCFLAGS='+' '.join([*frontend,'-fpass-plugin='+str(memory_contracts)]), 'modules'] +
-        (['PAHOLE=' + str(args.pahole.resolve())] if args.pahole else []))
+    run_logged(['make', '-C', args.kernel_build.resolve(), 'LLVM=-18', 'M=' + str(module), '-j2', 'KCFLAGS=' + ' '.join([*frontend, '-fpass-plugin=' + str(memory_contracts)]), 'modules'] + (['PAHOLE=' + str(args.pahole.resolve())] if args.pahole else []), out / ('module' + '.log.gz'), env=None)
     guest(work / 'guest', out, args.image.resolve(),
           {'driver': work / 'driver', 'program.o': work / 'program.o', 'fixture.ko': module / 'p_native_stack.ko',
            **({'callers.o': work/'callers.o','callx.o': work/'callx.o', 'frames.tsv': frame_file} if args.direct_entry else {})},

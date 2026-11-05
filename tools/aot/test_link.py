@@ -65,7 +65,7 @@ holder: .quad .Ltable
     with source.open('a') as stream:
         stream.write('.section .note.GNU-stack,"",@progbits\n')
     native = tmp_path/'native.o'
-    execute('clang-18', '-c', str(source), '-o', str(native))
+    subprocess.check_output(('clang-18', '-c', str(source), '-o', str(native)), text=True)
     entries = []
     for name in ['subject', *(['reader'] if reader == 'all-displaced' else [])]:
         source.write_text(f'''
@@ -78,7 +78,7 @@ ret
 .section .note.GNU-stack,"",@progbits
 ''')
         obj = tmp_path/(name+'.o')
-        execute('clang-18', '-c', str(source), '-o', str(obj))
+        subprocess.check_output(('clang-18', '-c', str(source), '-o', str(obj)), text=True)
         entries.append(dict(function=name, object=str(obj), tier='trusted'))
     output = tmp_path/'image.o'
     if reader not in ('displaced', 'all-displaced'):
@@ -92,7 +92,7 @@ ret
     main = tmp_path/'main.c'
     main.write_text('extern int subject(int);\n'
                     'int main(void) {return subject(0) == 99 && subject(1) == 99 ? 0 : 1;}\n')
-    execute('clang-18', '-no-pie', str(main), str(output), '-o', str(tmp_path/'run'))
+    subprocess.check_output(('clang-18', '-no-pie', str(main), str(output), '-o', str(tmp_path / 'run')), text=True)
     subprocess.run([tmp_path/'run'], check=True)
 
 
@@ -160,7 +160,7 @@ ebpfos_native_entry_function_count: .long 3
 """)
             stream.write('.section .note.GNU-stack,"",@progbits\n')
         native = work/'native.o'
-        execute('clang-18', '-c', str(source), '-o', str(native))
+        subprocess.check_output(('clang-18', '-c', str(source), '-o', str(native)), text=True)
         entries, originals = [], {'fourth': b'\x0f\x1f\x44\0\x08\xc3'}
         # Replaced reservations are superseded, including a body whose new
         # JIT has no site. Unchanged native reservations must survive.
@@ -179,7 +179,7 @@ ret
 .section .note.GNU-stack,"",@progbits
 """)
             obj = work/(name+'.o')
-            execute('clang-18', '-c', str(source), '-o', str(obj))
+            subprocess.check_output(('clang-18', '-c', str(source), '-o', str(obj)), text=True)
             emitted = ELF(obj)
             originals[name] = emitted.sections[next(emitted.functions())[2]].data
             if name == 'first':
@@ -219,8 +219,7 @@ int main() {
  return sites==expected && ebpfos_native_entry_function_count==expected.size() ? 0 : 1;
 }
 """)
-        execute('clang++-18', '-std=c++17', '-no-pie', '-I'+str(Path(__file__).resolve().parents[2]),
-                str(main), str(output), '-o', str(work/'reader'))
+        subprocess.check_output(('clang++-18', '-std=c++17', '-no-pie', '-I' + str(Path(__file__).resolve().parents[2]), str(main), str(output), '-o', str(work / 'reader')), text=True)
         subprocess.run([work/'reader'], check=True)
 
 
@@ -236,8 +235,7 @@ int (*initcall)(int) __attribute__((section(".initcall1.init"))) = boot;
 int regular(int x) { return local(x) + boot(x); }
 ''')
     native, replacement = tmp_path/'native.o', tmp_path/'replacement.o'
-    execute('clang-18', '-O2', '-fno-asynchronous-unwind-tables', '-ffunction-sections',
-            '-c', str(source), '-o', str(native))
+    subprocess.check_output(('clang-18', '-O2', '-fno-asynchronous-unwind-tables', '-ffunction-sections', '-c', str(source), '-o', str(native)), text=True)
     tiers = tmp_path/'tiers.csv'
     census = tmp_path/'census.csv'
     census.write_text('function,tier\nregular,verified\nboot,trusted\n')
@@ -262,19 +260,19 @@ int regular(int x) { return local(x) + boot(x); }
     main.write_text('extern int regular(int); extern int (*initcall)(int);\n'
                     'int main(void) { return regular(3) == 24 && initcall(2) == 11 ? 0 : 1; }\n')
     binary = tmp_path/'linked'
-    execute('clang-18', str(main), str(replacement), '-o', str(binary))
+    subprocess.check_output(('clang-18', str(main), str(replacement), '-o', str(binary)), text=True)
     subprocess.run([binary], check=True)
     # The table is loaded read-only, and can be found without runtime code.
-    sections = execute('llvm-readelf-18', '-SW', str(replacement))
+    sections = subprocess.check_output(('llvm-readelf-18', '-SW', str(replacement)), text=True)
     assert '.rodata.ebpfos.aot.tiers' in sections
-    symbols = execute('llvm-nm-18', str(replacement))
+    symbols = subprocess.check_output(('llvm-nm-18', str(replacement)), text=True)
     assert '__ebpfos_aot_tiers_start' in symbols
 
 
 def test_extended_section_indices(tmp_path):
     source, native = tmp_path/'source.c', tmp_path/'native.o'
     source.write_text('int ordinary(void) { return 3; }')
-    execute('clang-18', '-c', str(source), '-o', str(native))
+    subprocess.check_output(('clang-18', '-c', str(source), '-o', str(native)), text=True)
     elf = ELF(native)
     while len(elf.sections) < 0xff00:
         elf.add_section('.empty', b'')
@@ -284,7 +282,7 @@ def test_extended_section_indices(tmp_path):
     elf.write(output)
     reread = ELF(output)
     assert all(sec >= 0xff00 for _, _, sec, _, _ in reread.functions())
-    execute('ld.lld-18', '-r', str(output), '-o', str(tmp_path/'relinked.o'))
+    subprocess.check_output(('ld.lld-18', '-r', str(output), '-o', str(tmp_path / 'relinked.o')), text=True)
 
 
 def test_compiler_subprogram_is_linked_with_its_original_caller(tmp_path):
@@ -292,8 +290,7 @@ def test_compiler_subprogram_is_linked_with_its_original_caller(tmp_path):
     source.write_text('int original(int x) { return x+1; }\n'
                       '__attribute__((used)) static const int secret=11;\n')
     native = tmp_path/'native.o'
-    execute('clang-18', '-O2', '-ffunction-sections', '-fno-asynchronous-unwind-tables',
-            '-c', str(source), '-o', str(native))
+    subprocess.check_output(('clang-18', '-O2', '-ffunction-sections', '-fno-asynchronous-unwind-tables', '-c', str(source), '-o', str(native)), text=True)
     entries = []
     for name, body, new in [
         ('original', 'extern int outlined(int); extern const int *pool; '
@@ -302,14 +299,13 @@ def test_compiler_subprogram_is_linked_with_its_original_caller(tmp_path):
     ]:
         source.write_text(body)
         obj = tmp_path/(name+'.o')
-        execute('clang-18', '-O2', '-fno-pic', '-fno-pie', '-fno-addrsig',
-                '-ffunction-sections', '-fno-asynchronous-unwind-tables', '-c', str(source), '-o', str(obj))
+        subprocess.check_output(('clang-18', '-O2', '-fno-pic', '-fno-pie', '-fno-addrsig', '-ffunction-sections', '-fno-asynchronous-unwind-tables', '-c', str(source), '-o', str(obj)), text=True)
         entries.append(dict(function=name, object=str(obj), tier='trusted', new=new))
     source.write_text('extern const int secret; const int *pool=&secret;\n'
                       'extern int address(int) __asm__("__ebpfos_native_address_6F726967696E616C");\n'
                       'int (*callback)(int)=address;\n')
     sidecar = tmp_path/'constants.o'
-    execute('clang-18', '-c', str(source), '-o', str(sidecar))
+    subprocess.check_output(('clang-18', '-c', str(source), '-o', str(sidecar)), text=True)
     entries[0]['data'] = str(sidecar)
     output = tmp_path/'image.o'
     counts = link(native, output, tmp_path/'tiers.csv', replacements=entries)
@@ -317,16 +313,16 @@ def test_compiler_subprogram_is_linked_with_its_original_caller(tmp_path):
     source.write_text('extern int original(int); extern int (*callback)(int); '
                       'int main(void) { return original(4) != 42 || callback != original || callback(4) != 42; }')
     binary = tmp_path/'image'
-    execute('clang-18', '-no-pie', str(source), str(output), '-o', str(binary))
+    subprocess.check_output(('clang-18', '-no-pie', str(source), str(output), '-o', str(binary)), text=True)
     subprocess.run([binary], check=True)
 
     # Two private allocations with the same spelling cannot be chosen by
     # filename or order. Leave that extern for the real final linker.
     source.write_text('__attribute__((used)) static const int secret=99;')
     other = tmp_path/'other.o'
-    execute('clang-18', '-c', str(source), '-o', str(other))
+    subprocess.check_output(('clang-18', '-c', str(source), '-o', str(other)), text=True)
     ambiguous = tmp_path/'ambiguous.o'
-    execute('ld.lld-18', '-r', str(native), str(other), '-o', str(ambiguous))
+    subprocess.check_output(('ld.lld-18', '-r', str(native), str(other), '-o', str(ambiguous)), text=True)
     link(ambiguous, output, tmp_path/'ambiguous.csv', replacements=entries)
     source.write_text('extern int original(int); int main(void) {return original(4);}')
     result = subprocess.run(['clang-18', '-no-pie', str(source), str(output),
@@ -361,12 +357,11 @@ cache: .quad 27
 .long .Lretained-.
 .section .note.GNU-stack,"",@progbits
 ''')
-    execute('clang-18', '-c', str(source), '-o', str(native))
+    subprocess.check_output(('clang-18', '-c', str(source), '-o', str(native)), text=True)
     source = tmp_path/'new.c'
     source.write_text('extern long cache; long changed(void) { return cache; }')
     obj = tmp_path/'jit.o'
-    execute('clang-18', '-O2', '-fno-pic', '-fno-pie', '-fno-addrsig', '-fno-asynchronous-unwind-tables',
-            '-c', str(source), '-o', str(obj))
+    subprocess.check_output(('clang-18', '-O2', '-fno-pic', '-fno-pie', '-fno-addrsig', '-fno-asynchronous-unwind-tables', '-c', str(source), '-o', str(obj)), text=True)
     entry = dict(function='changed', object=str(obj), tier='trusted')
     with pytest.raises(ValueError, match='bound compiler capture'):
         link(native, tmp_path/'refused.o', tmp_path/'refused.csv', replacements=[entry])
@@ -385,7 +380,7 @@ int main(void) {
 }
 ''')
     binary = tmp_path/'image'
-    execute('clang-18', '-no-pie', str(source), str(output), '-o', str(binary))
+    subprocess.check_output(('clang-18', '-no-pie', str(source), str(output), '-o', str(binary)), text=True)
     subprocess.run([binary], check=True)
 
 
@@ -409,9 +404,9 @@ ret
 '''.replace('runtime_GROUP', group)
     source, native, jit = (tmp_path/name for name in ('source.S', 'native.o', 'jit.o'))
     source.write_text(assembly)
-    execute('clang-18', '-c', str(source), '-o', str(native))
+    subprocess.check_output(('clang-18', '-c', str(source), '-o', str(native)), text=True)
     source.write_text(assembly.replace('.quad 19', '.quad 23'))
-    execute('clang-18', '-c', str(source), '-o', str(jit))
+    subprocess.check_output(('clang-18', '-c', str(source), '-o', str(jit)), text=True)
     # Saved exports can retain consumed transport metadata as PROGBITS.
     # The final linker retires it by identity, independently of payload bytes.
     image = ELF(jit)
@@ -447,7 +442,7 @@ int main(void) {
 }
 '''.replace('GROUP', group))
     binary = tmp_path/'check'
-    execute('clang-18', '-no-pie', str(source), str(linked), '-o', str(binary))
+    subprocess.check_output(('clang-18', '-no-pie', str(source), str(linked), '-o', str(binary)), text=True)
     subprocess.run([binary], check=True)
 
 
@@ -461,17 +456,15 @@ int caller(int x) { return target(x); }
 int (*initcall)(int) __attribute__((section(".initcall1.init"))) = target;
 void *old_sites[] __attribute__((section("__mcount_loc"))) = { target, caller };
 ''')
-    execute('clang-18', '-O2', '-ffunction-sections', '-fpatchable-function-entry=16,16',
-            '-fno-asynchronous-unwind-tables', '-c', str(source), '-o', str(native))
+    subprocess.check_output(('clang-18', '-O2', '-ffunction-sections', '-fpatchable-function-entry=16,16', '-fno-asynchronous-unwind-tables', '-c', str(source), '-o', str(native)), text=True)
     context = tmp_path/'context.o'
-    execute('ld.lld-18', '-r', str(native), '-o', str(context))
+    subprocess.check_output(('ld.lld-18', '-r', str(native), '-o', str(context)), text=True)
     # This native machine-code fixture exercises the ELF object interface. It
     # is a host linker diagnostic, not a JIT or verifier execution claim.
     source.write_text('extern int global; extern char __ebpfos_btf_id_struct__sample;\n'
                      'int target(int x) { return x*2+global+(unsigned long)&__ebpfos_btf_id_struct__sample; }')
     jit = tmp_path/'jit.o'
-    execute('clang-18', '-O2', '-fno-pic', '-fno-pie', '-fno-addrsig', '-fno-asynchronous-unwind-tables',
-            '-c', str(source), '-o', str(jit))
+    subprocess.check_output(('clang-18', '-O2', '-fno-pic', '-fno-pie', '-fno-addrsig', '-fno-asynchronous-unwind-tables', '-c', str(source), '-o', str(jit)), text=True)
     output = tmp_path/'replaced.o'
     records = tmp_path/'objects.csv'
     records.write_text('program,index,tier,error,file,bytes\n'
@@ -490,15 +483,14 @@ void *old_sites[] __attribute__((section("__mcount_loc"))) = { target, caller };
     main.write_text('extern int target(int), caller(int); extern int (*initcall)(int);\n'
                     'int main(void) { return target(4)==40 && caller(4)==40 && initcall(4)==40 ? 0 : 1; }')
     binary = tmp_path/'replaced'
-    execute('clang-18', '-no-pie', str(main), str(output), '-o', str(binary))
+    subprocess.check_output(('clang-18', '-no-pie', str(main), str(output), '-o', str(binary)), text=True)
     subprocess.run([binary], check=True)
 
 
 def test_clang_pass_splits_special_kernel_function_sections(tmp_path):
     plugin = tmp_path/'sections.so'
-    flags = shlex.split(execute('llvm-config-18', '--cxxflags', '--ldflags', '--libs', 'core', 'passes'))
-    execute('clang++-18', '-shared', '-fPIC', '-O2',
-            str(Path(__file__).with_name('function_sections.cpp')), *flags, '-o', str(plugin))
+    flags = shlex.split(subprocess.check_output(('llvm-config-18', '--cxxflags', '--ldflags', '--libs', 'core', 'passes'), text=True))
+    subprocess.check_output(('clang++-18', '-shared', '-fPIC', '-O2', str(Path(__file__).with_name('function_sections.cpp')), *flags, '-o', str(plugin)), text=True)
     source = tmp_path/'init.c'
     source.write_text('''
 __attribute__((section(".init.text"))) int boot_a(int x) { return x+1; }
@@ -508,8 +500,7 @@ __attribute__((section(".noinstr.text"))) int special(int x) { return x+3; }
 int ordinary(int x) { return x+4; }
 ''')
     obj = tmp_path/'init.o'
-    execute('clang-18', '-O2', '-ffunction-sections', '-fpass-plugin='+str(plugin),
-            '-c', str(source), '-o', str(obj))
+    subprocess.check_output(('clang-18', '-O2', '-ffunction-sections', '-fpass-plugin=' + str(plugin), '-c', str(source), '-o', str(obj)), text=True)
     elf = ELF(obj)
     sections = {name: elf.sections[sec].name for _, name, sec, _, _ in elf.functions()}
     assert sections == dict(boot_a='.init.text.boot_a', boot_b='.init.text.boot_b',
@@ -525,12 +516,9 @@ def test_objtool_recomputes_imported_sites_after_native_callers_join(tmp_path):
     source.write_text('__attribute__((noinline)) int target(int x) { return x+1; }\n'
                       'int native_callee(int x) { return x+9; }\n'
                       'int (*pointer)(int)=target;\n')
-    execute('clang-18', '-O2', '-ffunction-sections', '-fcf-protection=branch',
-            '-fpatchable-function-entry=16,16', '-fno-asynchronous-unwind-tables',
-            '-fno-omit-frame-pointer', '-mno-red-zone', '-mfunction-return=thunk-extern',
-            '-c', str(source), '-o', str(native))
+    subprocess.check_output(('clang-18', '-O2', '-ffunction-sections', '-fcf-protection=branch', '-fpatchable-function-entry=16,16', '-fno-asynchronous-unwind-tables', '-fno-omit-frame-pointer', '-mno-red-zone', '-mfunction-return=thunk-extern', '-c', str(source), '-o', str(native)), text=True)
     context = tmp_path/'context.o'
-    execute('ld.lld-18', '-r', str(native), '-o', str(context))
+    subprocess.check_output(('ld.lld-18', '-r', str(native), '-o', str(context)), text=True)
     assembly, jit = tmp_path/'jit.S', tmp_path/'jit.o'
     assembly.write_text('''
 .section .text.target,"ax",@progbits
@@ -546,15 +534,15 @@ jmp __x86_return_thunk
 .size target,.-target
 .section .note.GNU-stack,"",@progbits
 ''')
-    execute('clang-18', '-c', str(assembly), '-o', str(jit))
+    subprocess.check_output(('clang-18', '-c', str(assembly), '-o', str(jit)), text=True)
     options = ['--stackval', '--orc', '--ibt', '--rethunk', '--link', '--werror']
-    execute(str(tool), *options, str(jit))
+    subprocess.check_output((str(tool), *options, str(jit)), text=True)
     combined = tmp_path/'combined.o'
     image = ELF(context)
     from tools.aot.replace import replace_functions
     replace_functions(image, {'target': jit})
     image.write(combined)
-    execute(str(tool), *options, str(combined))
+    subprocess.check_output((str(tool), *options, str(combined)), text=True)
     image = ELF(combined)
     assert len(next(s.data for s in image.sections if s.name == '.return_sites')) == 8
     target_section = next(s for _, name, s, _, _ in image.functions() if name == 'target')
@@ -567,20 +555,20 @@ jmp __x86_return_thunk
     main.write_text('extern int (*pointer)(int); int main(void) { return pointer(4)==13 ? 0 : 1; }\n'
                     '__asm__(".text\\n.globl __x86_return_thunk\\n__x86_return_thunk: ret\\n");\n')
     binary = tmp_path/'test'
-    execute('clang-18', '-no-pie', str(main), str(combined), '-o', str(binary))
+    subprocess.check_output(('clang-18', '-no-pie', str(main), str(combined), '-o', str(binary)), text=True)
     subprocess.run([binary], check=True)
 
 
 def test_manifest_excludes_build_entries_and_uses_actual_verified_export(tmp_path):
     source, native = tmp_path/'source.c', tmp_path/'native.o'
     source.write_text('int original(int x) { return x+1; }\nint other(int x) { return x+2; }')
-    execute('clang-18', '-c', str(source), '-o', str(native))
+    subprocess.check_output(('clang-18', '-c', str(source), '-o', str(native)), text=True)
     source.write_text('int original(int x) { return x+1; }')
     original = tmp_path/'original.o'
-    execute('clang-18', '-c', str(source), '-o', str(original))
+    subprocess.check_output(('clang-18', '-c', str(source), '-o', str(original)), text=True)
     source.write_text('int __wk_load_test(void) { return 0; }')
     wrapper = tmp_path/'wrapper.o'
-    execute('clang-18', '-c', str(source), '-o', str(wrapper))
+    subprocess.check_output(('clang-18', '-c', str(source), '-o', str(wrapper)), text=True)
     records, selected = tmp_path/'objects.csv', tmp_path/'selection.csv'
     records.write_text('program,index,tier,error,file,bytes\n'
                        'p,0,1,0,original.o,0\np,1,0,0,wrapper.o,0\np,2,0,0,original.o,0\n')
@@ -636,7 +624,7 @@ kept_entry:
 .long 8
 .section .note.GNU-stack,"",@progbits
 ''')
-    execute('clang-18', '-c', str(source), '-o', str(native))
+    subprocess.check_output(('clang-18', '-c', str(source), '-o', str(native)), text=True)
     image = ELF(native)
     refs = next(s for s in image.sections if s.name == '.rela.text.keeper')
     assert [a for _, _, a in relocations(refs)] == [8, 12]
@@ -644,8 +632,7 @@ kept_entry:
     source = tmp_path/'jit.c'
     source.write_text('int target(void) { return 2; }')
     jit = tmp_path/'jit.o'
-    execute('clang-18', '-fno-addrsig', '-fno-asynchronous-unwind-tables',
-            '-c', str(source), '-o', str(jit))
+    subprocess.check_output(('clang-18', '-fno-addrsig', '-fno-asynchronous-unwind-tables', '-c', str(source), '-o', str(jit)), text=True)
     replace_functions(image, {'target': jit}, record_sizes={'__bug_table': 16}, decoder=decoder)
     combined = tmp_path/'combined.o'
     image.write(combined)
@@ -655,5 +642,5 @@ kept_entry:
     main.write_text('extern int target(void),keeper(void); extern unsigned kept_entry;\n'
                     'int main(void) { return target()==2 && keeper()==0x7badbeef && kept_entry==0x7badbeef ? 0 : 1; }')
     binary = tmp_path/'test'
-    execute('clang-18', '-no-pie', str(main), str(combined), '-o', str(binary))
+    subprocess.check_output(('clang-18', '-no-pie', str(main), str(combined), '-o', str(binary)), text=True)
     subprocess.run([binary], check=True)

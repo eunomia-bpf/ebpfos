@@ -88,30 +88,20 @@ def main():
         (out / "native.ll").write_text(IR.replace("@lift_", "@native_"))
         (out / "input.ll").write_text(IR)
         (out / "table.tsv").write_text("")
-        run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
-            out / "native.ll", "-o", out / "native.o")
-        run("opt", "-load-pass-plugin=" + str(out / "pass.so"),
-            "-passes=p-x86-lower,verify", "-S", out / "input.ll", "-o",
-            out / "lifted.ll", env=dict(os.environ, P_X86_TABLE=str(out / "table.tsv")))
+        subprocess.run([str(arg) for arg in ('llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', out / 'native.ll', '-o', out / 'native.o')], check=True)
+        subprocess.run([str(arg) for arg in ('opt', '-load-pass-plugin=' + str(out / 'pass.so'), '-passes=p-x86-lower,verify', '-S', out / 'input.ll', '-o', out / 'lifted.ll')], check=True, env=dict(os.environ, P_X86_TABLE=str(out / 'table.tsv')))
         # Without the unlocked descriptor, preserve those source effects as
         # explicit unbound assembly. A LOCK atomic is not an unlocked XADD.
         text = (out / "lifted.ll").read_text()
         if len(nonempty_assembly(text)) != 2 or text.count("atomicrmw volatile add") != 2:
             raise RuntimeError("LOCK distinction or unbound local XADD was lost")
         (out / "negative.ll").write_text(NEGATIVE_IR)
-        run("opt", "-load-pass-plugin=" + str(out / "pass.so"),
-            "-passes=p-x86-lower,verify", "-S", out / "negative.ll", "-o",
-            out / "negative-lifted.ll",
-            env=dict(os.environ, P_X86_TABLE=str(out / "table.tsv")))
+        subprocess.run([str(arg) for arg in ('opt', '-load-pass-plugin=' + str(out / 'pass.so'), '-passes=p-x86-lower,verify', '-S', out / 'negative.ll', '-o', out / 'negative-lifted.ll')], check=True, env=dict(os.environ, P_X86_TABLE=str(out / 'table.tsv')))
         if len(nonempty_assembly((out / "negative-lifted.ll").read_text())) != 3:
             raise RuntimeError("a guarded XADD form was lifted")
-        run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
-            out / "lifted.ll", "-o", out / "lifted.o")
-        run("llvm-extract", "--func=lift_lock_xadd32", "--func=lift_lock_xadd64",
-            out / "lifted.ll", "-o", out / "locked.bc")
-        run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
-            out / "locked.bc", "-o", out / "lifted-bpf.o")
+        subprocess.run([str(arg) for arg in ('llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', out / 'lifted.ll', '-o', out / 'lifted.o')], check=True)
+        subprocess.run([str(arg) for arg in ('llvm-extract', '--func=lift_lock_xadd32', '--func=lift_lock_xadd64', out / 'lifted.ll', '-o', out / 'locked.bc')], check=True)
+        subprocess.run([str(arg) for arg in ('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', out / 'locked.bc', '-o', out / 'lifted-bpf.o')], check=True)
         (out / "harness.c").write_text(HARNESS)
-        run("clang", "-O2", out / "harness.c", out / "native.o",
-            out / "lifted.o", "-o", out / "compare")
-        run(out / "compare")
+        subprocess.run([str(arg) for arg in ('clang', '-O2', out / 'harness.c', out / 'native.o', out / 'lifted.o', '-o', out / 'compare')], check=True)
+        subprocess.run([str(arg) for arg in (out / 'compare',)], check=True)

@@ -168,39 +168,32 @@ def main():
         (work/'harness.c').write_text(HARNESS)
         (work/'table.tsv').write_text('')
         env = dict(os.environ, P_X86_TABLE=str(work/'table.tsv'))
-        run('clang-18','-O1','-g','-DPREFIX=original_','-c',work/'source.c','-o',work/'original.o')
-        run('clang-18','-O1','-g','-DPREFIX=lifted_','-emit-llvm','-c',work/'source.c','-o',work/'input.bc')
+        subprocess.run(list(map(str, ('clang-18', '-O1', '-g', '-DPREFIX=original_', '-c', work / 'source.c', '-o', work / 'original.o'))), check=True)
+        subprocess.run(list(map(str, ('clang-18', '-O1', '-g', '-DPREFIX=lifted_', '-emit-llvm', '-c', work / 'source.c', '-o', work / 'input.bc'))), check=True)
         (work/'pair.ll').write_text(PAIR)
         (work/'original-pair.ll').write_text(PAIR.replace('@lifted_pair', '@original_pair'))
-        run('llc-18','-filetype=obj',work/'original-pair.ll','-o',work/'original-pair.o')
-        pair = run('opt-18','-load-pass-plugin='+str(plugin),'-passes=p-x86-lower,verify',
-                   work/'pair.ll','-o',work/'pair.bc',env=env,capture_output=True,text=True)
+        subprocess.run(list(map(str, ('llc-18', '-filetype=obj', work / 'original-pair.ll', '-o', work / 'original-pair.o'))), check=True)
+        pair = subprocess.run(list(map(str, ('opt-18', '-load-pass-plugin=' + str(plugin), '-passes=p-x86-lower,verify', work / 'pair.ll', '-o', work / 'pair.bc'))), check=True, env=env, capture_output=True, text=True)
         if pair.stderr.count('P_ASM_SP_IDENTITY') != 1:
             raise RuntimeError(pair.stderr)
-        run('clang-18','-O2','-c',work/'pair.bc','-o',work/'pair.o')
-        run('llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',work/'pair.bc','-o',work/'pair-bpf.o')
-        result = run('opt-18','-load-pass-plugin='+str(plugin),'-passes=p-x86-lower,verify',
-                     work/'input.bc','-o',work/'lifted.bc',env=env,capture_output=True,text=True)
+        subprocess.run(list(map(str, ('clang-18', '-O2', '-c', work / 'pair.bc', '-o', work / 'pair.o'))), check=True)
+        subprocess.run(list(map(str, ('llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', work / 'pair.bc', '-o', work / 'pair-bpf.o'))), check=True)
+        result = subprocess.run(list(map(str, ('opt-18', '-load-pass-plugin=' + str(plugin), '-passes=p-x86-lower,verify', work / 'input.bc', '-o', work / 'lifted.bc'))), check=True, env=env, capture_output=True, text=True)
         if result.stderr.count('P_ASM_STOS\t') != 8:
             raise RuntimeError(result.stderr)
-        run('clang-18','-O2','-c',work/'lifted.bc','-o',work/'lifted.o')
-        run('clang-18','-O2',work/'harness.c',work/'original.o',work/'lifted.o',
-            work/'original-pair.o',work/'pair.o','-o',work/'compare')
-        run(work/'compare')
+        subprocess.run(list(map(str, ('clang-18', '-O2', '-c', work / 'lifted.bc', '-o', work / 'lifted.o'))), check=True)
+        subprocess.run(list(map(str, ('clang-18', '-O2', work / 'harness.c', work / 'original.o', work / 'lifted.o', work / 'original-pair.o', work / 'pair.o', '-o', work / 'compare'))), check=True)
+        subprocess.run(list(map(str, (work / 'compare',))), check=True)
         # Native stack-address reads have no BPF meaning. The other six
         # opcode fixtures emit BPF directly; their admission is measured by R.
-        run('llvm-extract-18','--delete','--func=lifted_stack','--func=lifted_pinned',
-            work/'lifted.bc','-o',work/'bpf.bc')
-        run('llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',work/'bpf.bc','-o',work/'bpf.o')
+        subprocess.run(list(map(str, ('llvm-extract-18', '--delete', '--func=lifted_stack', '--func=lifted_pinned', work / 'lifted.bc', '-o', work / 'bpf.bc'))), check=True)
+        subprocess.run(list(map(str, ('llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', work / 'bpf.bc', '-o', work / 'bpf.o'))), check=True)
         (work/'negative.ll').write_text(NEGATIVE)
-        result = run('opt-18','-load-pass-plugin='+str(plugin),'-passes=p-x86-lower,verify',
-                     work/'negative.ll','-disable-output',env=env,capture_output=True,text=True)
+        result = subprocess.run(list(map(str, ('opt-18', '-load-pass-plugin=' + str(plugin), '-passes=p-x86-lower,verify', work / 'negative.ll', '-disable-output'))), check=True, env=env, capture_output=True, text=True)
         if 'P_ASM_STOS\t' in result.stderr or 'changed=0 unmapped=9' not in result.stderr:
             raise RuntimeError(result.stderr)
         (work/'open-stack.ll').write_text(OPEN_STACK)
-        result = run('opt-18','-load-pass-plugin='+str(plugin),'-passes=p-x86-lower,verify',
-                     work/'open-stack.ll','-S','-o',work/'open-stack-out.ll',
-                     env=env,capture_output=True,text=True)
+        result = subprocess.run(list(map(str, ('opt-18', '-load-pass-plugin=' + str(plugin), '-passes=p-x86-lower,verify', work / 'open-stack.ll', '-S', '-o', work / 'open-stack-out.ll'))), check=True, env=env, capture_output=True, text=True)
         if 'P_ASM_SP_IDENTITY' in result.stderr:
             raise RuntimeError('live/intervening SP was erased')
         output = (work/'open-stack-out.ll').read_text()

@@ -18,14 +18,14 @@ def command(*args):
 
 
 def membership(image):
-    section = SECTION.search(command("readelf", "-SW", str(image)))
+    section = SECTION.search(subprocess.run(('readelf', '-SW', str(image)), capture_output=True, text=True, check=True).stdout)
     if not section:
         raise ValueError("vmlinux lacks .BTF_ids")
     base, offset, length = (int(value, 16) for value in section.groups())
     members = collections.defaultdict(list)
     sets = 0
     with image.open("rb") as stream:
-        for addr, size, name in SYMBOL.findall(command("nm", "-S", "--defined-only", str(image))):
+        for addr, size, name in SYMBOL.findall(subprocess.run(('nm', '-S', '--defined-only', str(image)), capture_output=True, text=True, check=True).stdout):
             start, length_of_set = int(addr, 16), int(size, 16)
             if start < base or start + length_of_set > base + length:
                 raise ValueError(f"set8 symbol outside .BTF_ids: {name}")

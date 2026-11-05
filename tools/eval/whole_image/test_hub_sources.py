@@ -60,27 +60,27 @@ class JobSourceSnapshot(unittest.TestCase):
                     *args], input=data)
             for repository in (root, root/'kernel'):
                 repository.mkdir(exist_ok=True)
-                git(repository, 'init', '-q', '-b', 'main')
+                subprocess.check_output(['git', '-C', str(repository), '-c', 'user.name=Snapshot test', '-c', 'user.email=snapshot@example.invalid', *('init', '-q', '-b', 'main')], input=None)
                 (repository/'source.c').write_text('committed\n')
-                git(repository, 'add', 'source.c')
-                git(repository, 'commit', '-qm', 'source')
-            pinned = git(root/'kernel', 'rev-parse', 'HEAD').decode().strip()
-            git(root, 'update-index', '--add', '--cacheinfo', '160000,'+pinned+',kernel')
+                subprocess.check_output(['git', '-C', str(repository), '-c', 'user.name=Snapshot test', '-c', 'user.email=snapshot@example.invalid', *('add', 'source.c')], input=None)
+                subprocess.check_output(['git', '-C', str(repository), '-c', 'user.name=Snapshot test', '-c', 'user.email=snapshot@example.invalid', *('commit', '-qm', 'source')], input=None)
+            pinned = subprocess.check_output(['git', '-C', str(root / 'kernel'), '-c', 'user.name=Snapshot test', '-c', 'user.email=snapshot@example.invalid', *('rev-parse', 'HEAD')], input=None).decode().strip()
+            subprocess.check_output(['git', '-C', str(root), '-c', 'user.name=Snapshot test', '-c', 'user.email=snapshot@example.invalid', *('update-index', '--add', '--cacheinfo', '160000,' + pinned + ',kernel')], input=None)
             (root/'results').mkdir()
             (root/'results/input.txt').write_text('retained\n')
-            git(root, 'add', 'results')
-            git(root, 'commit', '-qm', 'pin')
-            revision = git(root, 'rev-parse', 'HEAD').decode().strip()
+            subprocess.check_output(['git', '-C', str(root), '-c', 'user.name=Snapshot test', '-c', 'user.email=snapshot@example.invalid', *('add', 'results')], input=None)
+            subprocess.check_output(['git', '-C', str(root), '-c', 'user.name=Snapshot test', '-c', 'user.email=snapshot@example.invalid', *('commit', '-qm', 'pin')], input=None)
+            revision = subprocess.check_output(['git', '-C', str(root), '-c', 'user.name=Snapshot test', '-c', 'user.email=snapshot@example.invalid', *('rev-parse', 'HEAD')], input=None).decode().strip()
             patches = []
             for repository, label in ((root, 'parent'), (root/'kernel', 'kernel')):
                 (repository/'source.c').write_text('patched '+label+'\n')
                 patchfile = base/(label+'.patch')
-                patchfile.write_bytes(git(repository, 'diff', '--binary', 'HEAD', '--', 'source.c'))
+                patchfile.write_bytes(subprocess.check_output(['git', '-C', str(repository), '-c', 'user.name=Snapshot test', '-c', 'user.email=snapshot@example.invalid', *('diff', '--binary', 'HEAD', '--', 'source.c')], input=None))
                 patches.append(patchfile)
                 (repository/'source.c').write_text('unrelated later edit\n')
             # A later submodule HEAD and dirty bytes must not replace the pin.
-            git(root/'kernel', 'add', 'source.c')
-            git(root/'kernel', 'commit', '-qm', 'later')
+            subprocess.check_output(['git', '-C', str(root / 'kernel'), '-c', 'user.name=Snapshot test', '-c', 'user.email=snapshot@example.invalid', *('add', 'source.c')], input=None)
+            subprocess.check_output(['git', '-C', str(root / 'kernel'), '-c', 'user.name=Snapshot test', '-c', 'user.email=snapshot@example.invalid', *('commit', '-qm', 'later')], input=None)
             payloads = [path.read_bytes() for path in patches]
             for path in patches:
                 path.write_text('changed after submission\n')

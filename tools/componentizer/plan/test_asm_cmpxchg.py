@@ -156,28 +156,17 @@ def main():
         (out / "input.ll").write_text(IR)
         (out / "table.tsv").write_text("")
         shutil.copy2(build('sections/pass.cpp', plugin=True), out / 'sections.so')
-        run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
-            out / "native.ll", "-o", out / "native.o")
-        run("opt", "-load-pass-plugin=" + str(out / "sections.so"),
-            "-passes=u-section-conventions,verify", "-S", out / "input.ll",
-            "-o", out / "sections.ll")
-        run("opt", "-load-pass-plugin=" + str(out / "pass.so"),
-            "-passes=p-x86-lower,verify", "-S", out / "sections.ll", "-o",
-            out / "lifted.ll", env=dict(os.environ, P_X86_TABLE=str(out / "table.tsv")))
+        subprocess.run([str(arg) for arg in ('llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', out / 'native.ll', '-o', out / 'native.o')], check=True)
+        subprocess.run([str(arg) for arg in ('opt', '-load-pass-plugin=' + str(out / 'sections.so'), '-passes=u-section-conventions,verify', '-S', out / 'input.ll', '-o', out / 'sections.ll')], check=True)
+        subprocess.run([str(arg) for arg in ('opt', '-load-pass-plugin=' + str(out / 'pass.so'), '-passes=p-x86-lower,verify', '-S', out / 'sections.ll', '-o', out / 'lifted.ll')], check=True, env=dict(os.environ, P_X86_TABLE=str(out / 'table.tsv')))
         if nonempty_assembly((out / "lifted.ll").read_text()):
             raise RuntimeError("CMPXCHG64rm remained inline assembly")
         (out / "negative.ll").write_text(NEGATIVE_IR)
-        run("opt", "-load-pass-plugin=" + str(out / "pass.so"),
-            "-passes=p-x86-lower,verify", "-S", out / "negative.ll", "-o",
-            out / "negative-lifted.ll",
-            env=dict(os.environ, P_X86_TABLE=str(out / "table.tsv")))
+        subprocess.run([str(arg) for arg in ('opt', '-load-pass-plugin=' + str(out / 'pass.so'), '-passes=p-x86-lower,verify', '-S', out / 'negative.ll', '-o', out / 'negative-lifted.ll')], check=True, env=dict(os.environ, P_X86_TABLE=str(out / 'table.tsv')))
         if len(nonempty_assembly((out / "negative-lifted.ll").read_text())) != 4:
             raise RuntimeError("a guarded CMPXCHG form was lifted")
-        run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
-            out / "lifted.ll", "-o", out / "lifted.o")
-        run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
-            out / "lifted.ll", "-o", out / "lifted-bpf.o")
+        subprocess.run([str(arg) for arg in ('llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', out / 'lifted.ll', '-o', out / 'lifted.o')], check=True)
+        subprocess.run([str(arg) for arg in ('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', out / 'lifted.ll', '-o', out / 'lifted-bpf.o')], check=True)
         (out / "harness.c").write_text(HARNESS)
-        run("clang", "-O2", out / "harness.c", out / "native.o",
-            out / "lifted.o", "-o", out / "compare")
-        run(out / "compare")
+        subprocess.run([str(arg) for arg in ('clang', '-O2', out / 'harness.c', out / 'native.o', out / 'lifted.o', '-o', out / 'compare')], check=True)
+        subprocess.run([str(arg) for arg in (out / 'compare',)], check=True)

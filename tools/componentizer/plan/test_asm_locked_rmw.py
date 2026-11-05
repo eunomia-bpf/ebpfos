@@ -33,8 +33,7 @@ def main():
         def run(*argv,**kwargs):
             return subprocess.run(list(map(str,argv)),check=True,env=env,**kwargs)
 
-        result=run('opt-18','-load-pass-plugin='+str(args.plugin.resolve()),
-            '-passes=p-x86-lower,verify','-S',out/'source.ll','-o',out/'lowered.ll',capture_output=True,text=True)
+        result=subprocess.run(list(map(str, ('opt-18', '-load-pass-plugin=' + str(args.plugin.resolve()), '-passes=p-x86-lower,verify', '-S', out / 'source.ll', '-o', out / 'lowered.ll'))), check=True, env=env, capture_output=True, text=True)
         print(result.stderr,end='')
         text=(out/'lowered.ll').read_text()
         assert text.count('atomicrmw ')==10 and text.count('seq_cst')==10
@@ -43,8 +42,8 @@ def main():
         for bits in (32,64):
             assert f'align {bits//8}' in text
         for arm in ('native','lowered'):
-            run('llc-18','-mtriple=x86_64-pc-linux-gnu','-filetype=obj',out/(arm+'.ll'),'-o',out/(arm+'.o'))
-        run('llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',out/'lowered.ll','-o',out/'bpf.o')
+            subprocess.run(list(map(str, ('llc-18', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', out / (arm + '.ll'), '-o', out / (arm + '.o')))), check=True, env=env)
+        subprocess.run(list(map(str, ('llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', out / 'lowered.ll', '-o', out / 'bpf.o'))), check=True, env=env)
         declarations=[]; checks=[]
         for name in names:
             bits=32 if name.endswith('32') else 64
@@ -69,8 +68,8 @@ int main(void){for(unsigned i=0;i<100000;++i){unsigned long initial=random_word(
 puts("LOCKED_RMW_HOST_PASS ten operations x 100000 comparisons; both four-thread sums 400000");}
 '''
         (out/'harness.c').write_text(harness)
-        run('clang-18','-O2','-pthread',out/'harness.c',out/'native.o',out/'lowered.o','-o',out/'compare')
-        run(out/'compare')
+        subprocess.run(list(map(str, ('clang-18', '-O2', '-pthread', out / 'harness.c', out / 'native.o', out / 'lowered.o', '-o', out / 'compare'))), check=True, env=env)
+        subprocess.run(list(map(str, (out / 'compare',))), check=True, env=env)
         baseline=definitions[0]
         negatives={
             'unaligned':baseline.replace('ptr align 4 %p','ptr %p'),
@@ -81,7 +80,6 @@ puts("LOCKED_RMW_HOST_PASS ten operations x 100000 comparisons; both four-thread
         }
         for name,body in negatives.items():
             (out/'negative.ll').write_text('target triple = "x86_64-pc-linux-gnu"\n'+body)
-            result=run('opt-18','-load-pass-plugin='+str(args.plugin.resolve()),'-passes=p-x86-lower,verify',
-                       '-S',out/'negative.ll','-o',out/'negative-out.ll',capture_output=True,text=True)
+            result=subprocess.run(list(map(str, ('opt-18', '-load-pass-plugin=' + str(args.plugin.resolve()), '-passes=p-x86-lower,verify', '-S', out / 'negative.ll', '-o', out / 'negative-out.ll'))), check=True, env=env, capture_output=True, text=True)
             assert 'unmapped=1' in result.stderr and 'lock addl' in (out/'negative-out.ll').read_text(),(name,result.stderr)
             print('LOCKED_RMW_UNSUPPORTED',name)

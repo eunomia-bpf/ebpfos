@@ -42,21 +42,21 @@ def snapshot(root, revision, destination, patches=(), kernel_patches=()):
         records = []
         with tempfile.TemporaryDirectory(prefix='ebpfos-index-') as temporary:
             env = dict(os.environ, GIT_INDEX_FILE=str(Path(temporary)/'index'))
-            git(repository, 'read-tree', commit, env=env)
+            subprocess.check_output(['git', '-C', str(repository), *('read-tree', commit)], input=None, env=env)
             for index, path in enumerate(files):
                 data = path if isinstance(path, bytes) else Path(path).read_bytes()
-                git(repository, 'apply', '--cached', '--whitespace=nowarn', '-', data=data, env=env)
+                subprocess.check_output(['git', '-C', str(repository), *('apply', '--cached', '--whitespace=nowarn', '-')], input=data, env=env)
                 records.append((dict(sha256=hashlib.sha256(data).hexdigest(), bytes=len(data)), data))
-            tree = git(repository, 'write-tree', env=env).decode().strip()
+            tree = subprocess.check_output(['git', '-C', str(repository), *('write-tree',)], input=None, env=env).decode().strip()
         return tree, records
 
-    commit = git(root, 'rev-parse', '--verify', '--end-of-options', str(revision)+'^{commit}').decode().strip()
+    commit = subprocess.check_output(['git', '-C', str(root), *('rev-parse', '--verify', '--end-of-options', str(revision) + '^{commit}')], input=None, env=None).decode().strip()
     tree, parent_patches = patched_tree(root, commit, patches)
     entries = []
 
     def collect(repository, commit, tree, prefix):
         entries.append(dict(path=prefix, commit=commit, tree=tree))
-        for row in git(repository, 'ls-tree', '-rz', tree).split(b'\0'):
+        for row in subprocess.check_output(['git', '-C', str(repository), *('ls-tree', '-rz', tree)], input=None, env=None).split(b'\0'):
             if not row:
                 continue
             header, name = row.split(b'\t', 1)
@@ -69,7 +69,7 @@ def snapshot(root, revision, destination, patches=(), kernel_patches=()):
             child_patches = []
             if not prefix and name == 'kernel':
                 child_tree, child_patches = patched_tree(child, oid, kernel_patches)
-            child_tree = git(child, 'rev-parse', child_tree).decode().strip()
+            child_tree = subprocess.check_output(['git', '-C', str(child), *('rev-parse', child_tree)], input=None, env=None).decode().strip()
             collect(child, oid, child_tree, str(Path(prefix)/name))
             if not prefix and name == 'kernel':
                 kernel_records.extend(child_patches)

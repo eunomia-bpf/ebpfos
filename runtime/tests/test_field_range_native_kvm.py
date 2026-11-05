@@ -13,6 +13,7 @@ import pytest
 from tests.toolchain import build, libbpf
 from tests.compiler.btf import btf_types
 from tools.kvm_guest import guest
+from tools.common import run_recorded
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -46,34 +47,30 @@ def test_field_range_native(request, tmp_path):
     native.mkdir()
     shutil.copy(ROOT / 'runtime/measure/field_range_native.c', native / 'field_range_native.c')
     (native / 'Makefile').write_text('obj-m += field_range_native.o\n')
-    run(['make', '-C', kernel_source, 'O=' + kernel_build, 'LLVM=-18', 'modules_prepare'])
-    run(['make', '-C', kernel_source, 'O=' + kernel_build, 'M=' + str(native), 'LLVM=-18', 'KBUILD_EXTRA_SYMBOLS=' + str(Path(kernel_build) / 'vmlinux.symvers'), '-j2', 'modules'])
+    run_recorded(['make', '-C', kernel_source, 'O=' + kernel_build, 'LLVM=-18', 'modules_prepare'], commands, output / 'build.json')
+    run_recorded(['make', '-C', kernel_source, 'O=' + kernel_build, 'M=' + str(native), 'LLVM=-18', 'KBUILD_EXTRA_SYMBOLS=' + str(Path(kernel_build) / 'vmlinux.symvers'), '-j2', 'modules'], commands, output / 'build.json')
     source = ROOT / 'runtime/measure/field_range_native.c'
-    run(['clang-18', '-target', 'bpf', '-DBPF_SOURCE', '-O2', '-g', *includes, '-c', source, '-o', tmp_path / 'reference.o'])
-    run(['clang-18', '-target', 'bpf', '-DBPF_SOURCE', '-O2', '-g', *includes, '-emit-llvm', '-c', source, '-o', tmp_path / 'source.bc'])
+    run_recorded(['clang-18', '-target', 'bpf', '-DBPF_SOURCE', '-O2', '-g', *includes, '-c', source, '-o', tmp_path / 'reference.o'], commands, output / 'build.json')
+    run_recorded(['clang-18', '-target', 'bpf', '-DBPF_SOURCE', '-O2', '-g', *includes, '-emit-llvm', '-c', source, '-o', tmp_path / 'source.bc'], commands, output / 'build.json')
     env = dict(os.environ, EBPFOS_TYPE_BTF=str(tmp_path / 'reference.o'))
     units = build('whole_kernel/batch_units.cpp')
-    run([units, '--input', tmp_path / 'source.bc', '--out', tmp_path / 'prepared',
-         '--prepare', '--preserve-source-bodies'], env=env)
-    run([units, '--input', tmp_path / 'prepared/linked.bc', '--out', tmp_path / 'units',
-         '--select-function=control', '--direct-call-closure'], env=env)
+    run_recorded([units, '--input', tmp_path / 'source.bc', '--out', tmp_path / 'prepared', '--prepare', '--preserve-source-bodies'], commands, output / 'build.json', env=env)
+    run_recorded([units, '--input', tmp_path / 'prepared/linked.bc', '--out', tmp_path / 'units', '--select-function=control', '--direct-call-closure'], commands, output / 'build.json', env=env)
     rows = list(csv.DictReader((tmp_path / 'units/functions-0.tsv').open(), delimiter='\t'))
     index = next(row['id'] for row in rows if row['function'] == 'control')
-    run([build('whole_kernel/batch_driver.cpp'), '--input', tmp_path / 'units' / (index + '.bc'),
-         '--entry', 'control', '--btf', tmp_path / 'reference.o', '--out', tmp_path / 'driven.bc'], env=env)
+    run_recorded([build('whole_kernel/batch_driver.cpp'), '--input', tmp_path / 'units' / (index + '.bc'), '--entry', 'control', '--btf', tmp_path / 'reference.o', '--out', tmp_path / 'driven.bc'], commands, output / 'build.json', env=env)
     harness = build('tests/field_native_entry.cpp')
     codegen = build('whole_kernel/bpf_codegen.cpp')
     files = {'field_range_native.ko': native / 'field_range_native.ko'}
     for tag in range(2):
         bitcode, obj = tmp_path / f'case-{tag}.bc', tmp_path / f'case-{tag}.o'
-        run([harness, tmp_path / 'driven.bc', bitcode, tag])
-        run([codegen, bitcode, '-o', obj], env=env)
+        run_recorded([harness, tmp_path / 'driven.bc', bitcode, tag], commands, output / 'build.json')
+        run_recorded([codegen, bitcode, '-o', obj], commands, output / 'build.json', env=env)
         tags = [t['name'] for t in btf_types(obj).values() if t['kind'] == 17 and t['name'].startswith('field:umax:')]
         assert tags == (['field:umax:7'] if tag else []), tags
         files[obj.name] = obj
     loader = tmp_path / 'loader'
-    run(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c',
-         library, '-lelf', '-lz', '-lzstd', '-o', loader])
+    run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json')
     files['loader'] = loader
     guest(tmp_path / 'guest', output, image.resolve(), files,
           'insmod /field_range_native.ko\necho $? > /output/module-status\n'

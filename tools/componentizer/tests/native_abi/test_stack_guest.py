@@ -8,6 +8,7 @@ import subprocess
 import pytest
 from tests.toolchain import ROOT, WORK, build, libbpf
 from tools.kvm_guest import guest
+from tools.common import run_logged
 
 
 @pytest.mark.guest
@@ -29,26 +30,21 @@ def test_stack(guest_arguments):
         result.check_returncode()
 
     lowering = build('plan/x86_ir_pass.cpp', plugin=True)
-    run('source', ['clang-18', '-O2', '-g', '-funsigned-char', '-mstack-alignment=8', '-I' + str(ROOT / 'kernel/tools/lib'),
-                   '-emit-llvm', '-c', here / 'stack.c', '-o', work / 'source.bc'])
-    run('native-btf', ['llvm-objcopy-18', '--dump-section=.BTF='+str(work/'native.btf'),
-        args.kernel_build.resolve()/'vmlinux', work/'native.o'])
+    run_logged(['clang-18', '-O2', '-g', '-funsigned-char', '-mstack-alignment=8', '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', here / 'stack.c', '-o', work / 'source.bc'], out / ('source' + '.log.gz'))
+    run_logged(['llvm-objcopy-18', '--dump-section=.BTF=' + str(work / 'native.btf'), args.kernel_build.resolve() / 'vmlinux', work / 'native.o'], out / ('native-btf' + '.log.gz'))
     binder = build('native_set/typed_kernel_globals.cpp')
-    run('native-globals', [binder, work/'source.bc', work/'native.btf', work/'bound.bc'])
-    run('lower', ['opt-18', '-load-pass-plugin=' + str(lowering),
-                  '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'bound.bc', '-o', work / 'bpf.bc'])
-    run('codegen', [args.codegen.resolve(), '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'])
+    run_logged([binder, work / 'source.bc', work / 'native.btf', work / 'bound.bc'], out / ('native-globals' + '.log.gz'))
+    run_logged(['opt-18', '-load-pass-plugin=' + str(lowering), '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'bound.bc', '-o', work / 'bpf.bc'], out / ('lower' + '.log.gz'))
+    run_logged([args.codegen.resolve(), '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'], out / ('codegen' + '.log.gz'))
     entries = work / 'entries'
     entries.write_text('compiled7\ncompiled10\ncompiled_byval\ncompiled_rollback\ncompiled_sret\ncompiled_pairarg\ncompiled_packed\n')
-    run('driver', ['clang++-18', '-O2', '-static', '-I'+str(WORK/'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'),
-                   here / 'stack_driver.cpp', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
+    run_logged(['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'), here / 'stack_driver.cpp', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'))
     module = work / 'module'
     module.mkdir(exist_ok=True)
     for name in ['stack_module.c', 'types.h', 'stack_types.h']:
         (module / name).write_bytes((here / name).read_bytes())
     (module / 'Makefile').write_bytes((here / 'StackMakefile').read_bytes())
-    run('module', ['make', '-C', args.kernel_build.resolve(), 'LLVM=-18', 'M=' + str(module), '-j2', 'modules'] +
-        (['PAHOLE=' + str(args.pahole.resolve())] if args.pahole else []))
+    run_logged(['make', '-C', args.kernel_build.resolve(), 'LLVM=-18', 'M=' + str(module), '-j2', 'modules'] + (['PAHOLE=' + str(args.pahole.resolve())] if args.pahole else []), out / ('module' + '.log.gz'))
     guest(work / 'guest', out, args.image.resolve(),
           {'driver': work / 'driver', 'program.o': work / 'program.o', 'fixture.ko': module / 'p_native_stack.ko'},
           '/bin/busybox insmod /fixture.ko > /output/module.log 2>&1\n'

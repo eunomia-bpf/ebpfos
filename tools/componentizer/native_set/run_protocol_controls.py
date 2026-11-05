@@ -175,16 +175,10 @@ def main(argv=None):
             # NativeSet supplies declared imports; bpftool supplies these stock
             # control types without inventing a fixture record layout.
             with kernel_types.open("w") as header:
-                command([ROOT / "kernel/tools/bpf/bpftool/bpftool", "btf", "dump",
-                         "file", args.vmlinux.resolve(), "format", "c"], stdout=header)
+                subprocess.run(list(map(str, [ROOT / 'kernel/tools/bpf/bpftool/bpftool', 'btf', 'dump', 'file', args.vmlinux.resolve(), 'format', 'c'])), check=True, stdout=header)
         env = {**os.environ, "EBPFOS_NATIVE_SET": str(args.native_list.resolve()),
                "EBPFOS_TYPE_BTF": str(args.vmlinux.resolve())}
-        command(["gcc", "-O2", "-Wall", "-Wextra", "-static",
-                 "-I" + str(args.libbpf_build / "include"),
-                 "-I" + str(ROOT / "kernel/tools/include/uapi"),
-                 HERE / "protocol_load.c", HERE.parent / "idioms/field_authority.c",
-                 HERE.parent / "idioms/field_authority_load.c", args.libbpf_build / "libbpf.a",
-                 "-lelf", "-lz", "-lzstd", "-o", work / "protocol_load"])
+        subprocess.run(list(map(str, ['gcc', '-O2', '-Wall', '-Wextra', '-static', '-I' + str(args.libbpf_build / 'include'), '-I' + str(ROOT / 'kernel/tools/include/uapi'), HERE / 'protocol_load.c', HERE.parent / 'idioms/field_authority.c', HERE.parent / 'idioms/field_authority_load.c', args.libbpf_build / 'libbpf.a', '-lelf', '-lz', '-lzstd', '-o', work / 'protocol_load'])), check=True)
         manifest = []
         for ident, name, expected, diagnostic in CASES:
             if selected and name not in selected:
@@ -192,18 +186,12 @@ def main(argv=None):
             raw = work / (name + ".raw.bc")
             imported = work / (name + ".bc")
             with (work / (name + ".frontend.log")).open("w") as log:
-                command(["clang", "-target", "bpf", "-O2", "-g", "-emit-llvm", "-c", "-DCONTROL_CASE=" + str(ident),
-                         '-DNATIVE_KERNEL_TYPES="' + str(kernel_types) + '"',
-                         HERE / "protocol_controls.c", "-o", raw],
-                        stdout=log, stderr=subprocess.STDOUT)
+                subprocess.run(list(map(str, ['clang', '-target', 'bpf', '-O2', '-g', '-emit-llvm', '-c', '-DCONTROL_CASE=' + str(ident), '-DNATIVE_KERNEL_TYPES="' + str(kernel_types) + '"', HERE / 'protocol_controls.c', '-o', raw])), check=True, stdout=log, stderr=subprocess.STDOUT)
             with (work / (name + ".compiler.log")).open("w") as log:
-                command(["opt", "-load-pass-plugin=" + str(args.plugin.resolve()),
-                         "-passes=ebpfos-native-set,verify", raw, "-o", imported],
-                        env=env, stdout=log, stderr=subprocess.STDOUT)
-            command(["llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj", imported,
-                     "-o", work / (name + ".o")])
+                subprocess.run(list(map(str, ['opt', '-load-pass-plugin=' + str(args.plugin.resolve()), '-passes=ebpfos-native-set,verify', raw, '-o', imported])), check=True, env=env, stdout=log, stderr=subprocess.STDOUT)
+            subprocess.run(list(map(str, ['llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', imported, '-o', work / (name + '.o')])), check=True)
             with (work / (name + ".relocations")).open("w") as log:
-                command(["llvm-readelf", "-r", work / (name + ".o")], stdout=log)
+                subprocess.run(list(map(str, ['llvm-readelf', '-r', work / (name + '.o')])), check=True, stdout=log)
             mode = ("ordinary" if name.endswith("ordinary_import_filtered") else
                     "component-no-boot" if name.endswith("no_boot") else "component")
             manifest.append(dict(name=name, expected=expected, diagnostic=diagnostic, mode=mode))

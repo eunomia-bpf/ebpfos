@@ -11,6 +11,7 @@ import pytest
 
 from tests.toolchain import ROOT, build, libbpf
 from tools.kvm_guest import guest
+from tools.common import run_logged
 
 
 @pytest.mark.guest
@@ -31,13 +32,10 @@ def test_guest(guest_arguments):
         (out / (name + '.log.gz')).write_bytes(gzip.compress(result.stdout + result.stderr))
         result.check_returncode()
 
-    run('source', ['clang-18', '-O2', '-g', '-I' + str(ROOT / 'kernel/tools/lib'),
-                   '-emit-llvm', '-c', source / 'callx_test.bpf.c', '-o', work / 'source.bc'])
-    run('lower', ['opt-18', '-load-pass-plugin=' + str(assembly),
-                  '-passes=p-x86-lower,verify', work / 'source.bc', '-o', work / 'bpf.bc'])
-    run('codegen', [codegen, work / 'bpf.bc', '-o', work / 'program.o'])
-    run('driver', ['clang++-18', '-O2', '-static', '-I' + str(ROOT / 'kernel/tools/lib'),
-                   source / 'test_callx_kvm.cpp', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
+    run_logged(['clang-18', '-O2', '-g', '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', source / 'callx_test.bpf.c', '-o', work / 'source.bc'], out / ('source' + '.log.gz'))
+    run_logged(['opt-18', '-load-pass-plugin=' + str(assembly), '-passes=p-x86-lower,verify', work / 'source.bc', '-o', work / 'bpf.bc'], out / ('lower' + '.log.gz'))
+    run_logged([codegen, work / 'bpf.bc', '-o', work / 'program.o'], out / ('codegen' + '.log.gz'))
+    run_logged(['clang++-18', '-O2', '-static', '-I' + str(ROOT / 'kernel/tools/lib'), source / 'test_callx_kvm.cpp', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'))
     guest(work, out, args.image.resolve(),
           {'driver': work / 'driver', 'program.o': work / 'program.o', 'fixture.ko': args.module.resolve()},
           '/bin/busybox insmod /fixture.ko > /output/module.log 2>&1\n'

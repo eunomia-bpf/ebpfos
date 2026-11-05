@@ -103,18 +103,18 @@ def main():
             (out / (name+'.ll')).write_text(fixture(prefix))
         command = ['opt', '-load-pass-plugin='+str(args.plugin.resolve()),
                    '-passes=ebpfos-module-asm-return,verify', '-S']
-        run(*command, out/'input.ll', '-o', out/'lowered.ll')
+        subprocess.run(list(map(str, (*command, out / 'input.ll', '-o', out / 'lowered.ll'))), check=True)
         lowered = (out/'lowered.ll').read_text()
         assert ' asm ' not in lowered
         assert 'load i32, ptr @shift_global' in lowered
         assert 'load ptr, ptr @pointer_global' in lowered
         assert 'memory(none)' not in lowered # Including both transitive callers and call sites.
         for name in ('native', 'lowered'):
-            run('llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', out/(name+'.ll'), '-o', out/(name+'.o'))
-        run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', out/'lowered.ll', '-o', out/'bpf.o')
+            subprocess.run(list(map(str, ('llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', out / (name + '.ll'), '-o', out / (name + '.o')))), check=True)
+        subprocess.run(list(map(str, ('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', out / 'lowered.ll', '-o', out / 'bpf.o'))), check=True)
         (out/'harness.c').write_text(HARNESS)
-        run('clang', '-O2', '-no-pie', out/'harness.c', out/'native.o', out/'lowered.o', '-o', out/'compare')
-        run(out/'compare')
+        subprocess.run(list(map(str, ('clang', '-O2', '-no-pie', out / 'harness.c', out / 'native.o', out / 'lowered.o', '-o', out / 'compare'))), check=True)
+        subprocess.run(list(map(str, (out / 'compare',))), check=True)
         negative = {
             'wrong_patch_offset': fixture('bad_').replace('1b - 1 - .', '1b - 2 - .'),
             'extra_instruction': fixture('bad_').replace('shrl $$12,${0:k}', 'shrl $$12,${0:k}\\0Anotl ${0:k}'),
@@ -126,7 +126,7 @@ def main():
         }
         for name, body in negative.items():
             (out/(name+'.ll')).write_text(body)
-            run(*command, out/(name+'.ll'), '-o', out/(name+'-out.ll'))
+            subprocess.run(list(map(str, (*command, out / (name + '.ll'), '-o', out / (name + '-out.ll')))), check=True)
             # Offset and extra-instruction variants alter only the shift forms.
             expected = 2 if name in ('wrong_patch_offset', 'extra_instruction') else 4
             assert (out/(name+'-out.ll')).read_text().count(' asm ') == expected, name

@@ -19,7 +19,7 @@ SOURCE_SUFFIXES = {'.c', '.cc', '.cpp', '.h', '.inc', '.def', '.py', '.sh'}
 
 def compiler_inputs(repository, revision):
     """Select committed build inputs once, including every tracked tool asset."""
-    tree = _git(repository, 'ls-tree', '-rz', revision, '--', *PREFIXES)
+    tree = subprocess.check_output(['git', '-C', str(repository), *('ls-tree', '-rz', revision, '--', *PREFIXES)], input=None)
     entries = []
     for record in tree.split(b'\0'):
         if not record:
@@ -65,8 +65,7 @@ def snapshot(repository, revision='HEAD', store=None):
     sys.path; importing over already loaded live siblings would mix revisions.
     """
     repository = Path(repository).resolve()
-    revision = _git(repository, 'rev-parse', '--verify', '--end-of-options',
-                    str(revision) + '^{commit}').decode().strip()
+    revision = subprocess.check_output(['git', '-C', str(repository), *('rev-parse', '--verify', '--end-of-options', str(revision) + '^{commit}')], input=None).decode().strip()
     store = Path(store) if store is not None else repository / '.build/wk-hub-source'
     store.mkdir(parents=True, exist_ok=True)
     # Leave earlier, smaller source captures intact for active consumers.
@@ -78,8 +77,7 @@ def snapshot(repository, revision='HEAD', store=None):
         raise ValueError('commit contains no compiler source inputs')
     # Read the Git blobs directly: archive export-subst/export-ignore attributes
     # must not change committed compiler bytes or silently omit a header.
-    blobs = _git(repository, 'cat-file', '--batch',
-                 input_bytes=b''.join(blob + b'\n' for _, _, blob in entries))
+    blobs = subprocess.check_output(['git', '-C', str(repository), *('cat-file', '--batch')], input=b''.join((blob + b'\n' for _, _, blob in entries)))
     names = [name for name, _, _ in entries]
     def same_input(current, expected):
         if current.is_symlink() != expected.is_symlink():

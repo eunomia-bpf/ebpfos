@@ -8,6 +8,7 @@ import subprocess
 import pytest
 from tests.toolchain import build, libbpf
 from tools.kvm_guest import guest
+from tools.common import run_recorded
 
 ROOT=Path(__file__).resolve().parents[2]
 
@@ -22,18 +23,15 @@ def test_primitive_readers(request,tmp_path):
         commands.append(dict(argv=argv,rc=result.returncode,stdout=result.stdout,stderr=result.stderr))
         (output/'build.json').write_text(json.dumps(commands,indent=2)+'\n');result.check_returncode()
     loader=tmp_path/'check'
-    run(['cc','-O2','-static',*includes,ROOT/'runtime/tests/primitive_readers_check.c',library,
-         '-lelf','-lz','-lzstd','-o',loader])
+    run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/primitive_readers_check.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json', newline='\n')
     emitter=build('whole_kernel/test_primitive_readers.cpp');files={}
     for case in range(15):
         before=tmp_path/f'before-{case}.bc';after=tmp_path/f'after-{case}.bc'
-        run(['clang-18','-target','bpf','-O2','-g','-fno-inline',
-             '-fno-delete-null-pointer-checks',f'-DCASE={case}',*includes,'-emit-llvm','-c',
-             ROOT/'runtime/tests/primitive_readers.bpf.c','-o',before])
-        run([emitter,'--emit',before,after])
+        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', '-fno-inline', '-fno-delete-null-pointer-checks', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/tests/primitive_readers.bpf.c', '-o', before], commands, output / 'build.json', newline='\n')
+        run_recorded([emitter, '--emit', before, after], commands, output / 'build.json', newline='\n')
         for arm,source in [('before',before),('after',after)]:
             obj=tmp_path/f'{arm}-{case}.o'
-            run(['llc-18','-mcpu=v4','-filetype=obj',source,'-o',obj]);files[(arm,case)]=obj
+            run_recorded(['llc-18', '-mcpu=v4', '-filetype=obj', source, '-o', obj], commands, output / 'build.json', newline='\n');files[(arm,case)]=obj
     for arm in ['before','after']:
         guest(tmp_path/arm,output,request.config.getoption('--kernel-image'),
               {'check':loader,**{f'case-{case}.o':files[arm,case] for case in range(15)}},

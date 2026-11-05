@@ -11,6 +11,7 @@ from tests.toolchain import build,libbpf
 from tools.kvm_guest import guest
 from runtime.link.image import prepare
 from tests.compiler.btf import btf_types
+from tools.common import run_recorded
 ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.mark.guest
@@ -24,17 +25,17 @@ def test_typed_results(request,tmp_path):
         argv=list(map(str,argv));r=subprocess.run(argv,capture_output=True,text=True)
         commands.append(dict(argv=argv,rc=r.returncode,stdout=r.stdout,stderr=r.stderr));(output/'build.json').write_text(json.dumps(commands,indent=2));r.check_returncode();return r.stdout
     header=tmp_path/'btf-header'
-    run(['cc','-O2',*includes,ROOT/'tools/componentizer/btf/btf_header.c',library,'-lelf','-lz','-lzstd','-o',header])
-    (tmp_path/'native_types.h').write_text(run([header,inputs/'current/vmlinux','anon_inode_getfile','try_module_get']))
+    run_recorded(['cc', '-O2', *includes, ROOT / 'tools/componentizer/btf/btf_header.c', library, '-lelf', '-lz', '-lzstd', '-o', header], commands, output / 'build.json')
+    (tmp_path/'native_types.h').write_text(run_recorded([header, inputs / 'current/vmlinux', 'anon_inode_getfile', 'try_module_get'], commands, output / 'build.json').stdout)
     def compile(case,flag=None):
         stem=f'case-{case}'+('-'+flag if flag else'');bc=tmp_path/(stem+'.bc');obj=tmp_path/(stem+'.o')
         if flag=='STORE_CONTROL':
             # The stock LLVM pipeline lowers CO-RE type-ID intrinsics for
             # obj_new. Explicit result obligations and optnone preserve the
             # call boundary in this verifier-only negative control.
-            run(['clang-18','-target','bpf','-O2','-g','-funsigned-char','-DSTORE_CONTROL',*includes,'-c',ROOT/'runtime/measure/typed_result.bpf.c','-o',obj]);return obj
-        run(['clang-18','-target','bpf','-O2','-Xclang','-disable-llvm-passes','-g','-funsigned-char',f'-DCASE={case}',*(['-D'+flag]if flag else[]),*includes,'-emit-llvm','-c',ROOT/'runtime/measure/typed_result.bpf.c','-o',bc])
-        run([generator,'-mcpu=v3',bc,'-o',obj]);return obj
+            run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', '-funsigned-char', '-DSTORE_CONTROL', *includes, '-c', ROOT / 'runtime/measure/typed_result.bpf.c', '-o', obj], commands, output / 'build.json');return obj
+        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-Xclang', '-disable-llvm-passes', '-g', '-funsigned-char', f'-DCASE={case}', *(['-D' + flag] if flag else []), *includes, '-emit-llvm', '-c', ROOT / 'runtime/measure/typed_result.bpf.c', '-o', bc], commands, output / 'build.json')
+        run_recorded([generator, '-mcpu=v3', bc, '-o', obj], commands, output / 'build.json');return obj
     obj=compile(0)
     tags=[t['name']for t in btf_types(obj).values()if t['kind']==17]
     assert tags.count('ret:ro_kernel_btf')==2,tags
@@ -49,7 +50,7 @@ def test_typed_results(request,tmp_path):
     for case in range(1,7):files[f'negative-{case}.o']=compile(case,'PROGRAM_ENTRY')
     files['write.o']=compile(0,'WRITE_CONTROL');files['null.o']=compile(0,'NULL_CONTROL')
     files['call.o']=compile(0,'CALL_CONTROL');files['store.o']=compile(0,'STORE_CONTROL')
-    loader=tmp_path/'loader';run(['cc','-O2','-static',*includes,ROOT/'runtime/measure/owned_scalar_load.c',library,'-lelf','-lz','-lzstd','-o',loader]);files['loader']=loader
+    loader=tmp_path/'loader';run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json');files['loader']=loader
     baseline=os.environ.get('BPF_TYPED_RESULT_BASELINE_IMAGE')
     if baseline:
         guest(tmp_path/'baseline',output,Path(baseline),{'loader':loader,'program.o':program},'/loader /program.o > /output/result.csv 2> /output/loader.log\n','baseline',memory_mib=2048,timeout_seconds=180,retire_staging=True)

@@ -95,31 +95,21 @@ def main():
         flags = subprocess.check_output(
             ["llvm-config", "--cxxflags", "--ldflags", "--libs",
              "core", "passes", "mc", "mcparser"], text=True).split()
-        run("clang++", "-fPIC", "-shared", PASS, "-o", out / "pass.so",
-            *flags, "-I" + str(ROOT / "kernel/tools/lib"),
-            "-l:libbpf.so.1", "-lelf", "-lz", "-Wl,-z,defs")
+        subprocess.run([str(arg) for arg in ('clang++', '-fPIC', '-shared', PASS, '-o', out / 'pass.so', *flags, '-I' + str(ROOT / 'kernel/tools/lib'), '-l:libbpf.so.1', '-lelf', '-lz', '-Wl,-z,defs')], check=True)
         (out / "native.ll").write_text(IR.replace("@lift_", "@native_"))
         (out / "input.ll").write_text(IR)
         (out / "negative.ll").write_text(NEGATIVE)
         (out / "table.tsv").write_text("")
-        run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
-            out / "native.ll", "-o", out / "native.o")
+        subprocess.run([str(arg) for arg in ('llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', out / 'native.ll', '-o', out / 'native.o')], check=True)
         env = dict(os.environ, P_X86_TABLE=str(out / "table.tsv"))
-        run("opt", "-load-pass-plugin=" + str(out / "pass.so"),
-            "-passes=p-x86-lower,verify", "-S", out / "input.ll",
-            "-o", out / "lifted.ll", env=env)
+        subprocess.run([str(arg) for arg in ('opt', '-load-pass-plugin=' + str(out / 'pass.so'), '-passes=p-x86-lower,verify', '-S', out / 'input.ll', '-o', out / 'lifted.ll')], check=True, env=env)
         if " asm " in (out / "lifted.ll").read_text():
             raise RuntimeError("DIV64r remained inline assembly")
-        run("opt", "-load-pass-plugin=" + str(out / "pass.so"),
-            "-passes=p-x86-lower,verify", "-S", out / "negative.ll",
-            "-o", out / "negative-lifted.ll", env=env)
+        subprocess.run([str(arg) for arg in ('opt', '-load-pass-plugin=' + str(out / 'pass.so'), '-passes=p-x86-lower,verify', '-S', out / 'negative.ll', '-o', out / 'negative-lifted.ll')], check=True, env=env)
         if (out / "negative-lifted.ll").read_text().count(" asm ") != 2:
             raise RuntimeError("guarded DIV64r was lifted")
-        run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
-            out / "lifted.ll", "-o", out / "lifted.o")
-        run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
-            out / "lifted.ll", "-o", out / "lifted-bpf.o")
+        subprocess.run([str(arg) for arg in ('llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', out / 'lifted.ll', '-o', out / 'lifted.o')], check=True)
+        subprocess.run([str(arg) for arg in ('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', out / 'lifted.ll', '-o', out / 'lifted-bpf.o')], check=True)
         (out / "harness.c").write_text(HARNESS)
-        run("clang", "-O2", out / "harness.c", out / "native.o",
-            out / "lifted.o", "-o", out / "compare")
-        run(out / "compare")
+        subprocess.run([str(arg) for arg in ('clang', '-O2', out / 'harness.c', out / 'native.o', out / 'lifted.o', '-o', out / 'compare')], check=True)
+        subprocess.run([str(arg) for arg in (out / 'compare',)], check=True)

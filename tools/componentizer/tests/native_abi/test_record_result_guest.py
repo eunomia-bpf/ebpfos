@@ -8,6 +8,7 @@ import subprocess
 import pytest
 from tests.toolchain import ROOT, WORK, build, libbpf
 from tools.kvm_guest import guest
+from tools.common import run_logged
 
 
 @pytest.mark.guest
@@ -27,30 +28,24 @@ def test_record_result_calls(guest_arguments):
         result.check_returncode()
 
     lowering = build('plan/x86_ir_pass.cpp', plugin=True)
-    run('source', ['clang-18', '-O2', '-funsigned-char', '-Xclang', '-disable-llvm-passes', '-g', '-I' + str(ROOT / 'kernel/tools/lib'),
-                   '-emit-llvm', '-c', here / 'record_result_program.c', '-o', work / 'source.bc'])
+    run_logged(['clang-18', '-O2', '-funsigned-char', '-Xclang', '-disable-llvm-passes', '-g', '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', here / 'record_result_program.c', '-o', work / 'source.bc'], out / ('source' + '.log.gz'))
     # Use the production native-global binder. Function-local optimization
     # keeps callers consuming the actual record result registers.
-    run('optimize', ['opt-18', '-passes=function(sroa,instcombine,simplifycfg)',
-                     work / 'source.bc', '-o', work / 'optimized.bc'])
-    run('native-btf', ['llvm-objcopy-18', '--dump-section=.BTF=' + str(work / 'native.btf'),
-                       args.kernel_build.resolve() / 'vmlinux', work / 'native.o'])
+    run_logged(['opt-18', '-passes=function(sroa,instcombine,simplifycfg)', work / 'source.bc', '-o', work / 'optimized.bc'], out / ('optimize' + '.log.gz'))
+    run_logged(['llvm-objcopy-18', '--dump-section=.BTF=' + str(work / 'native.btf'), args.kernel_build.resolve() / 'vmlinux', work / 'native.o'], out / ('native-btf' + '.log.gz'))
     binder = build('native_set/typed_kernel_globals.cpp')
-    run('bind', [binder, work / 'optimized.bc', work / 'native.btf', work / 'bound.bc'])
-    run('lower', ['opt-18', '-load-pass-plugin=' + str(lowering),
-                  '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'bound.bc', '-o', work / 'bpf.bc'])
-    run('codegen', [args.codegen.resolve(), '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'])
+    run_logged([binder, work / 'optimized.bc', work / 'native.btf', work / 'bound.bc'], out / ('bind' + '.log.gz'))
+    run_logged(['opt-18', '-load-pass-plugin=' + str(lowering), '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'bound.bc', '-o', work / 'bpf.bc'], out / ('lower' + '.log.gz'))
+    run_logged([args.codegen.resolve(), '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'], out / ('codegen' + '.log.gz'))
     entries = work / 'entries'
     entries.write_text('compiled_ro_first\ncompiled_ro_second\ncompiled_ro_only\ncompiled_ro_both\ncompiled_ro_wide\ncompiled_ro_array\n')
-    run('driver', ['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'),
-                   here / 'record_result_driver.cpp', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
+    run_logged(['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'), here / 'record_result_driver.cpp', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'))
     module = work / 'module'
     module.mkdir()
     for name in ['record_result_module.c', 'types.h', 'stack_types.h', 'record_result.h']:
         (module / name).write_bytes((here / name).read_bytes())
     (module / 'Makefile').write_bytes((here / 'RecordResultMakefile').read_bytes())
-    run('module', ['make', '-C', args.kernel_build.resolve(), 'LLVM=-18', 'M=' + str(module), 'PAHOLE=' + str(args.pahole.resolve()),
-                   'PAHOLE_FLAGS=--btf_gen_optimized --skip_encoding_btf_inconsistent_proto', '-j2', 'modules'])
+    run_logged(['make', '-C', args.kernel_build.resolve(), 'LLVM=-18', 'M=' + str(module), 'PAHOLE=' + str(args.pahole.resolve()), 'PAHOLE_FLAGS=--btf_gen_optimized --skip_encoding_btf_inconsistent_proto', '-j2', 'modules'], out / ('module' + '.log.gz'))
     guest(work / 'guest', out, args.image.resolve(),
           {'driver': work / 'driver', 'program.o': work / 'program.o', 'fixture.ko': module / 'p_record_result.ko'},
           '/bin/busybox insmod /fixture.ko > /output/module.log 2>&1\n'

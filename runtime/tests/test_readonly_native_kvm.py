@@ -11,6 +11,7 @@ import pytest
 from tests.toolchain import build, libbpf
 from tests.compiler.btf import btf_types
 from tools.kvm_guest import guest
+from tools.common import run_recorded
 
 ROOT=Path(__file__).resolve().parents[2]
 
@@ -26,13 +27,13 @@ def test_readonly_native(request,tmp_path):
         commands.append(dict(argv=argv,rc=r.returncode,stdout=r.stdout,stderr=r.stderr))
         (output/'build.json').write_text(json.dumps(commands,indent=2));r.check_returncode()
     loader=tmp_path/'loader'
-    run(['cc','-O2','-static',*includes,ROOT/'runtime/measure/owned_scalar_load.c',library,'-lelf','-lz','-lzstd','-o',loader])
+    run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json')
     files={'loader':loader};source=output/'source.c';source.write_bytes((ROOT/'runtime/measure/readonly_native.bpf.c').read_bytes())
     generator=build('whole_kernel/bpf_codegen.cpp')
     for case in range(10):
         bc=tmp_path/f'case-{case}.bc';obj=tmp_path/f'case-{case}.o'
-        run(['clang-18','-target','bpf','-O2','-g',f'-DCASE={case}',*includes,'-emit-llvm','-c',source,'-o',bc])
-        run([generator,bc,'-o',obj]);files[obj.name]=obj
+        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', f'-DCASE={case}', *includes, '-emit-llvm', '-c', source, '-o', bc], commands, output / 'build.json')
+        run_recorded([generator, bc, '-o', obj], commands, output / 'build.json');files[obj.name]=obj
         types=btf_types(obj);tags={}
         for item in types.values():
             if item['kind']==17 and item['name'].startswith(('ret:ro_mem:','ret:ro_kernel_mem:')):

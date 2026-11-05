@@ -11,6 +11,7 @@ import pytest
 from tests.toolchain import ROOT, WORK, build, libbpf
 from tools.kvm_guest import guest
 import run as pipeline
+from tools.common import run_logged
 
 
 @pytest.mark.guest
@@ -32,11 +33,11 @@ def test_compile_queue(guest_arguments, source_failure):
         (out/(label+'.log.gz')).write_bytes(gzip.compress(result.stdout+result.stderr))
         result.check_returncode()
     source=work/'source.bc'
-    execute('source',['clang-18','-O2','-g','-I'+str(ROOT/'kernel/tools/lib'),'-emit-llvm','-c',here/'compile_queue_fixture.c','-o',source])
+    run_logged(['clang-18', '-O2', '-g', '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', here / 'compile_queue_fixture.c', '-o', source], out / ('source' + '.log.gz'))
     units=work/'units';units.mkdir()
     def lower(build,source,folder,logs):
-        execute('lower-'+folder.name,['opt-18','-load-pass-plugin='+str(plugin),'-passes=p-x86-lower,always-inline,globaldce,verify',source,'-o',folder/'bpf.bc'])
-        execute('codegen-'+folder.name,[args.codegen.resolve(),'-stack-size-section',folder/'bpf.bc','-o',folder/'program.o'])
+        run_logged(['opt-18', '-load-pass-plugin=' + str(plugin), '-passes=p-x86-lower,always-inline,globaldce,verify', source, '-o', folder / 'bpf.bc'], out / ('lower-' + folder.name + '.log.gz'))
+        run_logged([args.codegen.resolve(), '-stack-size-section', folder / 'bpf.bc', '-o', folder / 'program.o'], out / ('codegen-' + folder.name + '.log.gz'))
         return 'compiled','',folder/'program.o'
     # Only the stage recipe is fixture-sized. Extraction, bounded submission,
     # row/output publication and cleanup execute the production queue.
@@ -68,7 +69,7 @@ def test_compile_queue(guest_arguments, source_failure):
         obj = ((compiled/rows[i]['id']/'program.o').read_bytes() if source_failure else
                gzip.decompress((out/'compile/objects'/(str(i)+'.o.gz')).read_bytes()))
         (objects/(str(i)+'.o')).write_bytes(obj)
-    execute('driver',['clang++-18','-O2','-static','-I'+str(WORK/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),here/'compile_queue_driver.cpp',libbpf(),'-lelf','-lz','-lzstd','-o',work/'driver'])
+    run_logged(['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'), here / 'compile_queue_driver.cpp', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'))
     guest(work/'guest',out,args.image.resolve(),{'driver':work/'driver',**{'objects/'+p.name:p for p in objects.iterdir()}},'/driver /objects /output > /output/results.csv 2> /output/stderr\necho $? > /output/rc\n','compile-queue',memory_mib=1024,timeout_seconds=180)
     raw=out/'compile-queue'
     assert gzip.decompress((raw/'rc.gz').read_bytes()).strip()==b'0'

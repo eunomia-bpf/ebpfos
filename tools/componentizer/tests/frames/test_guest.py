@@ -11,6 +11,7 @@ import pytest
 
 from tests.toolchain import ROOT, build, libbpf
 from tools.kvm_guest import guest
+from tools.common import run_logged
 
 
 @pytest.mark.guest
@@ -34,17 +35,13 @@ def test_guest(guest_arguments):
             result.check_returncode()
         return result
 
-    run('source', ['clang-18', '-O2', '-g', '-emit-llvm', '-c', here / 'program.c', '-o', work / 'source.bc'])
-    run('lower', ['opt-18', '-load-pass-plugin=' + str(assembly),
-                  '-passes=p-x86-lower,always-inline,globaldce,verify',
-                  work / 'source.bc', '-o', work / 'bpf.bc'])
-    old = run('compiler-512', [codegen, '--bpf-stack-size=512', work / 'bpf.bc',
-                              '-o', work / 'limited.o'], expected=False)
+    run_logged(['clang-18', '-O2', '-g', '-emit-llvm', '-c', here / 'program.c', '-o', work / 'source.bc'], out / ('source' + '.log.gz'))
+    run_logged(['opt-18', '-load-pass-plugin=' + str(assembly), '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'source.bc', '-o', work / 'bpf.bc'], out / ('lower' + '.log.gz'))
+    old = run_logged([codegen, '--bpf-stack-size=512', work / 'bpf.bc', '-o', work / 'limited.o'], out / ('compiler-512' + '.log.gz'), check=False)
     assert old.returncode and b'stack limit' in old.stderr
-    run('codegen', [codegen, '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'])
-    run('frames', ['llvm-readelf-18', '--stack-sizes', work / 'program.o'])
-    run('driver', ['clang++-18', '-O2', '-static', '-I' + str(ROOT / 'kernel/tools/lib'),
-                   here / 'driver.cpp', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
+    run_logged([codegen, '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'], out / ('codegen' + '.log.gz'))
+    run_logged(['llvm-readelf-18', '--stack-sizes', work / 'program.o'], out / ('frames' + '.log.gz'))
+    run_logged(['clang++-18', '-O2', '-static', '-I' + str(ROOT / 'kernel/tools/lib'), here / 'driver.cpp', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'))
     images = [('after', args.image)]
     if args.baseline_image:
         images.insert(0, ('before', args.baseline_image))

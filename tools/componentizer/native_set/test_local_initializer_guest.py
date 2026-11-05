@@ -9,6 +9,7 @@ import subprocess
 import pytest
 from tests.toolchain import ROOT, WORK, build, libbpf
 from tools.kvm_guest import guest
+from tools.common import run_logged
 
 
 @pytest.mark.guest
@@ -31,20 +32,20 @@ def test_local_initializer(guest_arguments):
         return result
 
     flags = ['clang-18', '-O2', '-g', '-Xclang', '-disable-llvm-passes']
-    run('source', [*flags, '-emit-llvm', '-c', here / 'local_initializer_fixture.c', '-o', work / 'source.bc'])
-    run('entry', [*flags, '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', here / 'local_initializer_program.c', '-o', work / 'entry.bc'])
-    run('link', ['llvm-link-18', work / 'source.bc', work / 'entry.bc', '-o', work / 'linked.bc'])
+    run_logged([*flags, '-emit-llvm', '-c', here / 'local_initializer_fixture.c', '-o', work / 'source.bc'], out / ('source' + '.log.gz'))
+    run_logged([*flags, '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', here / 'local_initializer_program.c', '-o', work / 'entry.bc'], out / ('entry' + '.log.gz'))
+    run_logged(['llvm-link-18', work / 'source.bc', work / 'entry.bc', '-o', work / 'linked.bc'], out / ('link' + '.log.gz'))
     if args.before:
-        before = run('before', [args.before.resolve(), work / 'linked.bc', args.vmlinux.resolve(), work / 'before.bc', '--require-bound'], failed=True)
+        before = run_logged([args.before.resolve(), work / 'linked.bc', args.vmlinux.resolve(), work / 'before.bc', '--require-bound'], out / ('before' + '.log.gz'), check=not True)
         assert before.returncode == 6 and not (work / 'before.bc').exists()
     binder = build('native_set/typed_kernel_globals.cpp')
-    bindings = json.loads(run('bind', [binder, work / 'linked.bc', args.vmlinux.resolve(), work / 'bound.bc', '--require-bound']).stdout)
+    bindings = json.loads(run_logged([binder, work / 'linked.bc', args.vmlinux.resolve(), work / 'bound.bc', '--require-bound'], out / ('bind' + '.log.gz')).stdout)
     assert sum(row.get('copies', 0) for row in bindings if row['status'] == 'constant local initializers') == 1
     lowering = build('plan/x86_ir_pass.cpp', plugin=True)
-    run('lower', ['opt-18', '-load-pass-plugin=' + str(lowering), '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'bound.bc', '-o', work / 'bpf.bc'])
-    run('codegen', [args.codegen.resolve(), '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'])
-    run('oracle', ['clang-18', '-O2', '-c', here / 'local_initializer_fixture.c', '-o', work / 'oracle.o'])
-    run('driver', ['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'), here / 'local_initializer_driver.cpp', work / 'oracle.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
+    run_logged(['opt-18', '-load-pass-plugin=' + str(lowering), '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'bound.bc', '-o', work / 'bpf.bc'], out / ('lower' + '.log.gz'))
+    run_logged([args.codegen.resolve(), '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'], out / ('codegen' + '.log.gz'))
+    run_logged(['clang-18', '-O2', '-c', here / 'local_initializer_fixture.c', '-o', work / 'oracle.o'], out / ('oracle' + '.log.gz'))
+    run_logged(['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'), here / 'local_initializer_driver.cpp', work / 'oracle.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'))
     guest(work / 'guest', out, args.image.resolve(), {'driver': work / 'driver', 'program.o': work / 'program.o'},
           '/driver /program.o /output > /output/results.csv 2> /output/stderr\necho $? >/output/rc\n',
           'local-initializer', memory_mib=1024, timeout_seconds=180)

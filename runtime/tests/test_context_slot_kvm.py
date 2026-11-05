@@ -10,6 +10,7 @@ import subprocess
 import pytest
 from tests.toolchain import libbpf,build
 from tools.kvm_guest import guest
+from tools.common import run_recorded
 ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.mark.guest
@@ -30,19 +31,19 @@ def test_context_slot(request,tmp_path,section,widths,execute):
         commands.append(dict(argv=argv,rc=r.returncode,stdout=r.stdout,stderr=r.stderr))
         (output/'commands.json').write_text(json.dumps(commands,indent=2));r.check_returncode()
     loader=tmp_path/'loader'
-    run(['cc','-O2','-static',*includes,ROOT/'runtime/measure/context_slot_load.c',library,'-lelf','-lz','-lzstd','-o',loader])
+    run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/context_slot_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'commands.json')
     source=output/'source.c';source.write_bytes((ROOT/'runtime/measure/context_slot.bpf.c').read_bytes())
     files={'loader':loader};generator=build('whole_kernel/bpf_codegen.cpp')
     for case,width in [(case,width) for case in (0,1) for width in widths]+[(case,0)for case in (2,3,4,5)]:
         obj=tmp_path/f'case-{case}-{width}.o'
-        run(['clang-18','-target','bpf','-O2','-g',f'-DCASE={case}',f'-DSLOT={width}','-DCONTEXT_SECTION="'+section+'"',*includes,'-emit-llvm','-c',source,'-o',tmp_path/(obj.stem+'.bc')])
-        run([generator,'-mcpu=v3',tmp_path/(obj.stem+'.bc'),'-o',obj]);files[obj.name]=obj
+        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', f'-DCASE={case}', f'-DSLOT={width}', '-DCONTEXT_SECTION="' + section + '"', *includes, '-emit-llvm', '-c', source, '-o', tmp_path / (obj.stem + '.bc')], commands, output / 'commands.json')
+        run_recorded([generator, '-mcpu=v3', tmp_path / (obj.stem + '.bc'), '-o', obj], commands, output / 'commands.json');files[obj.name]=obj
         if case==1:
             before=tmp_path/f'before-{width}.o'
-            run(['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',tmp_path/(obj.stem+'.bc'),'-o',before]);files[before.name]=before
+            run_recorded(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', tmp_path / (obj.stem + '.bc'), '-o', before], commands, output / 'commands.json');files[before.name]=before
     for slot in widths:
         native=tmp_path/f'native-{slot}'
-        run(['cc','-O2','-static','-DNATIVE_ORACLE',f'-DSLOT={slot}',source,'-o',native]);files[native.name]=native
+        run_recorded(['cc', '-O2', '-static', '-DNATIVE_ORACLE', f'-DSLOT={slot}', source, '-o', native], commands, output / 'commands.json');files[native.name]=native
     launch=''.join(f'/native-{slot} >> /output/native.csv\n' for slot in widths)
     launch+=''.join(f'/loader {int(execute)} /case-0-{width}.o > /output/stock-{width}.csv 2> /output/stock-{width}.log\nmkdir /output/stock-{width}; mv /output/control-*.verifier /output/stock-{width}/\n' for width in widths)
     launch+=''.join(f'/loader 0 /before-{width}.o > /output/before-{width}.csv 2> /output/before-{width}.log\nmkdir /output/before-{width}; mv /output/control-*.verifier /output/before-{width}/\n' for width in widths)

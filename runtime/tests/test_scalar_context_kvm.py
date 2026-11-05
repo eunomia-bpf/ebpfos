@@ -9,6 +9,7 @@ import subprocess
 import pytest
 from tests.toolchain import libbpf
 from tools.kvm_guest import guest
+from tools.common import run_recorded
 
 ROOT=Path(__file__).resolve().parents[2]
 
@@ -24,11 +25,11 @@ def test_scalar_context(request,tmp_path):
         commands.append(dict(argv=argv,rc=result.returncode,stdout=result.stdout,stderr=result.stderr))
         (output/'build.json').write_text(json.dumps(commands,indent=2)+'\n');result.check_returncode()
     loader=tmp_path/'check'
-    run(['cc','-O2','-static',*includes,ROOT/'runtime/tests/scalar_context_check.c',library,'-lelf','-lz','-lzstd','-o',loader])
+    run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/scalar_context_check.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json', newline='\n')
     files={'check':loader}
     for case in range(22):
         obj=tmp_path/f'case-{case}.o'
-        run(['clang-18','-target','bpf','-O2','-g','-fno-delete-null-pointer-checks',f'-DCASE={case}',*includes,'-c',ROOT/'runtime/tests/scalar_context_entry.bpf.c','-o',obj])
+        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', '-fno-delete-null-pointer-checks', f'-DCASE={case}', *includes, '-c', ROOT / 'runtime/tests/scalar_context_entry.bpf.c', '-o', obj], commands, output / 'build.json', newline='\n')
         files[obj.name]=obj
     arms=[]
     if baseline:=os.environ.get('EBPFOS_SCALAR_CONTEXT_BASELINE'):

@@ -311,24 +311,17 @@ def main():
         (out / "native.ll").write_text(BODY.replace("@lift_", "@native_"))
         (out / "input.ll").write_text(BODY)
         (out / "table.tsv").write_text("")
-        run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
-            out / "native.ll", "-o", out / "native.o")
-        run("opt", "-load-pass-plugin=" + str(plugin),
-            "-passes=p-x86-lower,verify", "-S", out / "input.ll", "-o",
-            out / "lifted.ll", env=dict(os.environ, P_X86_TABLE=str(out / "table.tsv")))
+        subprocess.run([str(arg) for arg in ('llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', out / 'native.ll', '-o', out / 'native.o')], check=True)
+        subprocess.run([str(arg) for arg in ('opt', '-load-pass-plugin=' + str(plugin), '-passes=p-x86-lower,verify', '-S', out / 'input.ll', '-o', out / 'lifted.ll')], check=True, env=dict(os.environ, P_X86_TABLE=str(out / 'table.tsv')))
         remaining = [line for line in (out / "lifted.ll").read_text().splitlines()
                      if ' asm "' in line]
         if remaining:
             raise RuntimeError("a differential fixture remained inline assembly: " +
                                remaining[0])
-        run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
-            out / "lifted.ll", "-o", out / "lifted.o")
+        subprocess.run([str(arg) for arg in ('llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', out / 'lifted.ll', '-o', out / 'lifted.o')], check=True)
         counts = build('whole_kernel/lower_cttz.cpp', plugin=True)
-        run('opt-18', '-load-pass-plugin='+str(counts), '-passes=ebpfos-lower-cttz,verify',
-            out/'lifted.ll', '-o', out/'bpf.bc')
-        run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
-            out / "bpf.bc", "-o", out / "lifted-bpf.o")
+        subprocess.run([str(arg) for arg in ('opt-18', '-load-pass-plugin=' + str(counts), '-passes=ebpfos-lower-cttz,verify', out / 'lifted.ll', '-o', out / 'bpf.bc')], check=True)
+        subprocess.run([str(arg) for arg in ('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', out / 'bpf.bc', '-o', out / 'lifted-bpf.o')], check=True)
         (out / "harness.c").write_text(HARNESS)
-        run("clang", "-O2", out / "harness.c", out / "native.o",
-            out / "lifted.o", "-o", out / "compare")
-        run(out / "compare")
+        subprocess.run([str(arg) for arg in ('clang', '-O2', out / 'harness.c', out / 'native.o', out / 'lifted.o', '-o', out / 'compare')], check=True)
+        subprocess.run([str(arg) for arg in (out / 'compare',)], check=True)

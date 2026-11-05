@@ -9,6 +9,7 @@ import subprocess
 import pytest
 from tests.toolchain import libbpf
 from tools.kvm_guest import guest
+from tools.common import run_recorded
 ROOT=Path(__file__).resolve().parents[2]
 @pytest.mark.guest
 def test_pointer_globals(request,tmp_path):
@@ -24,13 +25,13 @@ def test_pointer_globals(request,tmp_path):
         (output/'build.json').write_text(json.dumps(commands,indent=2)+'\n');p.check_returncode();return p.stdout
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu','-I'+str(tmp_path)]
     header=tmp_path/'header'
-    run(['cc','-O2',*includes,ROOT/'tools/componentizer/btf/btf_header.c',library,'-lelf','-lz','-lzstd','-o',header])
-    (tmp_path/'native_types.h').write_text(run([header,btf,'try_module_get']))
-    loader=tmp_path/'check';run(['cc','-O2','-static',*includes,ROOT/'runtime/tests/pointer_globals_check.c',library,'-lelf','-lz','-lzstd','-o',loader])
+    run_recorded(['cc', '-O2', *includes, ROOT / 'tools/componentizer/btf/btf_header.c', library, '-lelf', '-lz', '-lzstd', '-o', header], commands, output / 'build.json', newline='\n')
+    (tmp_path/'native_types.h').write_text(run_recorded([header, btf, 'try_module_get'], commands, output / 'build.json', newline='\n').stdout)
+    loader=tmp_path/'check';run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/pointer_globals_check.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json', newline='\n')
     files={'check':loader,'fixture.ko':module}
     for case in range(20):
         obj=tmp_path/f'case-{case}.o'
-        run(['clang-18','-target','bpf','-O2','-g',f'-DCASE={case}',*includes,'-c',ROOT/'runtime/tests/pointer_globals.bpf.c','-o',obj]);files[obj.name]=obj
+        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', f'-DCASE={case}', *includes, '-c', ROOT / 'runtime/tests/pointer_globals.bpf.c', '-o', obj], commands, output / 'build.json', newline='\n');files[obj.name]=obj
     command='/bin/busybox insmod /fixture.ko > /output/module.log 2>&1\nmodule_rc=$?\necho $module_rc > /output/module.rc\nif [ "$module_rc" != 0 ]; then exit "$module_rc"; fi\n/check '+' '.join('/case-'+str(n)+'.o' for n in range(20))+' > /output/results.csv 2> /output/loader.log\n'
     guest(tmp_path/'guest',output,request.config.getoption('--kernel-image'),files,command,'candidate',memory_mib=2048,timeout_seconds=240,retire_staging=True)
     def read(name):return gzip.decompress((output/'candidate'/(name+'.gz')).read_bytes()).decode()

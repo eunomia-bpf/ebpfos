@@ -141,27 +141,18 @@ def main():
         (out / "native.ll").write_text(IR.replace("@lift_", "@native_"))
         (out / "input.ll").write_text(IR)
         (out / "table.tsv").write_text("")
-        run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
-            out / "native.ll", "-o", out / "native.o")
-        run("opt", "-load-pass-plugin=" + str(out / "pass.so"),
-            "-passes=p-x86-lower,verify", "-S", out / "input.ll", "-o",
-            out / "lifted.ll", env=dict(os.environ, P_X86_TABLE=str(out / "table.tsv")))
+        subprocess.run([str(arg) for arg in ('llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', out / 'native.ll', '-o', out / 'native.o')], check=True)
+        subprocess.run([str(arg) for arg in ('opt', '-load-pass-plugin=' + str(out / 'pass.so'), '-passes=p-x86-lower,verify', '-S', out / 'input.ll', '-o', out / 'lifted.ll')], check=True, env=dict(os.environ, P_X86_TABLE=str(out / 'table.tsv')))
         lifted = (out / "lifted.ll").read_text()
         if (lifted.count('asm sideeffect "", "~{memory}"') != 4 or
                 'asm sideeffect "mov' in lifted):
             raise RuntimeError("a memory MOV fixture remained inline assembly")
         (out / "negative.ll").write_text(NEGATIVE_IR)
-        run("opt", "-load-pass-plugin=" + str(out / "pass.so"),
-            "-passes=p-x86-lower,verify", "-S", out / "negative.ll", "-o",
-            out / "negative-lifted.ll",
-            env=dict(os.environ, P_X86_TABLE=str(out / "table.tsv")))
+        subprocess.run([str(arg) for arg in ('opt', '-load-pass-plugin=' + str(out / 'pass.so'), '-passes=p-x86-lower,verify', '-S', out / 'negative.ll', '-o', out / 'negative-lifted.ll')], check=True, env=dict(os.environ, P_X86_TABLE=str(out / 'table.tsv')))
         if (out / "negative-lifted.ll").read_text().count(" asm ") != 3:
             raise RuntimeError("a guarded memory MOV form was lifted")
-        run("llc", "-mtriple=x86_64-pc-linux-gnu", "-filetype=obj",
-            out / "lifted.ll", "-o", out / "lifted.o")
-        run("llc", "-mtriple=bpf", "-mcpu=v3", "-filetype=obj",
-            out / "lifted.ll", "-o", out / "lifted-bpf.o")
+        subprocess.run([str(arg) for arg in ('llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', out / 'lifted.ll', '-o', out / 'lifted.o')], check=True)
+        subprocess.run([str(arg) for arg in ('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', out / 'lifted.ll', '-o', out / 'lifted-bpf.o')], check=True)
         (out / "harness.c").write_text(HARNESS)
-        run("clang", "-O2", out / "harness.c", out / "native.o",
-            out / "lifted.o", "-o", out / "compare")
-        run(out / "compare")
+        subprocess.run([str(arg) for arg in ('clang', '-O2', out / 'harness.c', out / 'native.o', out / 'lifted.o', '-o', out / 'compare')], check=True)
+        subprocess.run([str(arg) for arg in (out / 'compare',)], check=True)

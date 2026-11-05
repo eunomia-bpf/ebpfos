@@ -107,28 +107,25 @@ def main():
     shutil.copy2(build('plan/x86_ir_pass.cpp', plugin=True), work / 'lifter.so')
     shutil.copy2(build('indirect/test-stack-calls.cpp'), work / 'check')
     (work / 'fixture.ll').write_text(fixture())
-    run('opt', '-load-pass-plugin=' + str(work / 'module_asm.so'),
-        '-passes=ebpfos-module-asm-return,verify', work / 'fixture.ll', '-o', work / 'annotated.bc')
-    run(work / 'check', 'annotated', work / 'annotated.bc', work / 'annotated-copy.bc')
-    run('opt', '-load-pass-plugin=' + str(work / 'lifter.so'),
-        '-passes=p-x86-lower,verify', work / 'annotated-copy.bc', '-o', work / 'lifted.bc')
-    run(work / 'check', 'lifted', work / 'lifted.bc', work / 'lifted-native.bc')
-    run(work / 'check', 'original', work / 'fixture.ll', work / 'original-native.bc')
+    subprocess.run(list(map(str, ('opt', '-load-pass-plugin=' + str(work / 'module_asm.so'), '-passes=ebpfos-module-asm-return,verify', work / 'fixture.ll', '-o', work / 'annotated.bc'))), check=True, cwd=ROOT, env=env)
+    subprocess.run(list(map(str, (work / 'check', 'annotated', work / 'annotated.bc', work / 'annotated-copy.bc'))), check=True, cwd=ROOT, env=env)
+    subprocess.run(list(map(str, ('opt', '-load-pass-plugin=' + str(work / 'lifter.so'), '-passes=p-x86-lower,verify', work / 'annotated-copy.bc', '-o', work / 'lifted.bc'))), check=True, cwd=ROOT, env=env)
+    subprocess.run(list(map(str, (work / 'check', 'lifted', work / 'lifted.bc', work / 'lifted-native.bc'))), check=True, cwd=ROOT, env=env)
+    subprocess.run(list(map(str, (work / 'check', 'original', work / 'fixture.ll', work / 'original-native.bc'))), check=True, cwd=ROOT, env=env)
     (work / 'harness.c').write_text(HARNESS)
-    run('clang', '-O2', '-c', work / 'original-native.bc', '-o', work / 'original.o')
-    run('clang', '-O2', '-c', work / 'lifted-native.bc', '-o', work / 'lifted.o')
+    subprocess.run(list(map(str, ('clang', '-O2', '-c', work / 'original-native.bc', '-o', work / 'original.o'))), check=True, cwd=ROOT, env=env)
+    subprocess.run(list(map(str, ('clang', '-O2', '-c', work / 'lifted-native.bc', '-o', work / 'lifted.o'))), check=True, cwd=ROOT, env=env)
     # Unused negative wrappers have separate ELF sections. Let the native
     # linker discard them; no missing symbol is executed or stubbed.
-    run('clang', '-O2', work / 'harness.c', work / 'original.o', work / 'lifted.o',
-        '-Wl,--gc-sections', '-o', work / 'execute')
-    run(work / 'execute')
+    subprocess.run(list(map(str, ('clang', '-O2', work / 'harness.c', work / 'original.o', work / 'lifted.o', '-Wl,--gc-sections', '-o', work / 'execute'))), check=True, cwd=ROOT, env=env)
+    subprocess.run(list(map(str, (work / 'execute',))), check=True, cwd=ROOT, env=env)
     # Exercise the .S path separately: the ELF has linked CALL displacements,
     # while this source module has no assembly definitions or relocations.
-    run(work / 'check', 'external-source', work / 'fixture.ll', work / 'external-source.bc')
+    subprocess.run(list(map(str, (work / 'check', 'external-source', work / 'fixture.ll', work / 'external-source.bc'))), check=True, cwd=ROOT, env=env)
     subprocess.run(['opt', '-load-pass-plugin=' + str(work / 'module_asm.so'),
         '-passes=ebpfos-module-asm-return,verify', str(work / 'external-source.bc'),
         '-o', str(work / 'external-annotated.bc')], check=True, cwd=ROOT,
         env={**env, 'EBPFOS_ASM_IMAGE': str(work / 'execute')})
-    run(work / 'check', 'annotated', work / 'external-annotated.bc', work / 'external-copy.bc')
-    run('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', work / 'lifted-native.bc', '-o', work / 'lifted-bpf.o')
+    subprocess.run(list(map(str, (work / 'check', 'annotated', work / 'external-annotated.bc', work / 'external-copy.bc'))), check=True, cwd=ROOT, env=env)
+    subprocess.run(list(map(str, ('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', work / 'lifted-native.bc', '-o', work / 'lifted-bpf.o'))), check=True, cwd=ROOT, env=env)
     print('STACK_CALL_PASS 2 closed/1 live lifted; 13 unsupported wrappers retained; BPF CALL emitted')
