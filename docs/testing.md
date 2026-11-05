@@ -180,10 +180,18 @@ The retained live controls use different image pairs. For `aot-entry`, set
 `runtime-view` and `aot-view`, set
 `EBPFOS_LIVEAOT_CONFIG=/workspaces/TEST-inputs/live-scoped-control.json`.
 Both use `EBPFOS_LIVEAOT_INPUTS=/workspaces/LIVEAOT-inputs`. The scoped pair
-has cgroups enabled; using the entry-only Native2/AOT5 pair fails before
-publication because `/sys/fs/cgroup` is unavailable. These existing checks
-exercise continuing selected workers, an unselected peer, matching workloads
-and rollback. Full-producer acceptance remains a separate function result.
+has cgroups enabled; the entry-only Native2/AOT5 pair fails before
+publication because `/sys/fs/cgroup` is unavailable. The scoped pair's
+kernels are from 30 Oct 2026, before kernel `5e741d1bb` (31 Oct) made
+`link_create.target_fd` the cgroup scope and before `66de86a57` (3 Nov)
+removed `BPF_KERNEL_RULE_SCOPED_FUNCTIONS`; the current loader therefore
+reaches publication and gets `-EINVAL`, with linked entries 0. Both views pass
+(linked 2, restored 2) only when the loader sends the retired flag bit and a
+zero `target_fd`. Refreshing that pair to a kernel at or after those two
+commits is the remaining step; the pair's own loader publishes, but writes an
+unparseable transaction receipt. These existing checks exercise continuing
+selected workers, an unselected peer, matching workloads and rollback.
+Full-producer acceptance remains a separate function result.
 
 Host pytest and lit cases follow the shared item budget in [AGENTS.md](../AGENTS.md).
 The current discovery rules are in `pytest.ini` and `tests/compiler/cases.json`;

@@ -2572,3 +2572,84 @@ diff adds seven net lines in the existing module; the existing test adds17.
 No test node, compiler check or new execution layer was added. Next is the
 matching full Source continuation with --jobs6, followed by full AOT export
 and the actual publication/restoration transaction. Full-image M4 remains pending.
+
+## Retained live-control failures after the 2026-11-05 one-shot
+
+TEST's 13:40 UTC guest run reported `[runtime-view]`, `[aot-view]` and
+`[aot-entry]` failing at committed main `debe3ea16e` with retained inputs.
+Focused real-KVM reruns at `b7aab37b63` and pinned kernel `9fd47abf4d`, with
+a loader built from that same committed source, separate three causes. No
+production or test code changed, and no Source, export or image-link producer
+stage was replayed.
+
+The one-shot selected the finite projected-formals bundle rather than the
+documented control configs: `EBPFOS_LIVEAOT_CONFIG` was unset and
+`EBPFOS_LIVEAOT_INPUTS=/workspaces/LIVEAOT-inputs/coherent-abi/projected-formals`,
+whose `kernel.config` has `# CONFIG_CGROUPS is not set`. The view cases
+therefore stop at `mkdir /sys/fs/cgroup` before publication: input selection,
+not a replacement defect.
+
+The second cause is the retained scoped pair's rule-link ABI. Its kernels
+(Native #5 Oct 30 19:54, AOT #6 Oct 30 19:56) predate two kernel changes:
+`5e741d1bb` (Oct 31) replaced the rejection of any nonzero
+`link_create.target_fd` with decoding that fd as the cgroup scope, and
+`66de86a57` (Nov 3) deleted `BPF_KERNEL_RULE_SCOPED_FUNCTIONS` from the UAPI
+that `kernel_rule.h` still requires the Oct-30 kernels to see. A four-way
+matrix over exactly those two variables, each loader built from committed
+source with one or two edited lines, shows the pair needs *both* legs:
+
+| flag bit | `target_fd` | `runtime-view` |
+|---|---|---|
+| absent (committed source) | `cgroup` (committed source) | `-EINVAL`, linked 0 |
+| `SCOPED_FUNCTIONS` defined | `cgroup` | `-EINVAL`, linked 0 |
+| absent | `0` | `-EFAULT`, linked 0 |
+| `SCOPED_FUNCTIONS` defined | `0` | pass, linked 2, restored 2 |
+
+The passing leg also passes `aot-view` (linked 2, restored 2,
+`pipeline_bugs 0`) with matching BusyBox and virtio output in every phase and
+`during.bin` differing from `before.bin`. The Oct-30 pair's own loader
+(`/workspaces/LIVEAOT-inputs/build/image-link`, Oct-30 source) also publishes
+and restores 2 entries, but it writes the staged `functions.tsv` scope suffix
+unquoted, so the transaction JSON is not parseable and the check fails at
+`json.loads`; that receipt defect is in the older loader, not the pair.
+
+Neither the current loader nor the test is at fault on the documented pair:
+the pair's kernels implement a rule-link ABI that current committed source
+no longer targets. The Nov 4 `plt-inputs/timing/current` pair
+(`CONFIG_CGROUPS=y`, `CONFIG_EBPFOS_PTVIEW=y`) fails earlier, at the retained
+entry surface (`/proc/entry_link_source` absent from its fixture), with and
+without `target_fd`, so the ABI split is only observable on a pair that both
+binds a cgroup scope and exposes the retained entry surface.
+
+The third cause is `[aot-entry]`. The projected-formals AOT image (#3, Nov 5
+01:20) still carries the "compiled callable is incompatible" refusal deleted
+in kernel `4cb207036`; `ip4_addr_string`'s `char *` versus
+`__ebpfos_address_result` result encoding trips it and publication returns
+`-EPROTOTYPE` (`-91`). The loader built at the pin reproduces the identical
+`-91`, so the loader is not the cause. The documented entry control
+(`live-entry-control.json`, repaired Native2 plus single-entry-table AOT5)
+passes on committed main: linked 2, restored 2, `publication_error 0`,
+`pipeline_bugs 0`. The refreshed cohort at
+`/workspaces/LIVEAOT-inputs/coherent-abi/request-projected-formals`
+(AOT Nov 5 06:11, refusal string absent) passes the same node with the same
+loader: 85 functions, linked 57, restored 57, verified 30 / trusted 55,
+`publication_error 0`, `pipeline_bugs 0`.
+
+| Case | Inputs | Loader | Result |
+|---|---|---|---|
+| `aot-entry` | documented entry control | built at `b7aab37b63` | pass, linked 2, restored 2 |
+| `aot-entry` | `request-projected-formals`, Nov 5 06:11 | built at `b7aab37b63` | pass, linked 57, restored 57 |
+| `aot-entry` | `projected-formals`, Nov 5 01:20 | built at `b7aab37b63` | `-91` |
+| `runtime-view`, `aot-view` | documented scoped pair | built at `b7aab37b63` | `-22`, linked 0 |
+| `runtime-view`, `aot-view` | documented scoped pair | same plus both ABI legs | pass, linked 2, restored 2 |
+| `runtime-view`, `aot-view` | documented scoped pair | Oct-30 loader from the pair | publishes 2, unparseable receipt |
+| `runtime-view`, `aot-view` | `projected-formals` | built at `b7aab37b63` | `mkdir /sys/fs/cgroup` EPERM |
+
+Limits: the two ABI legs are one- and two-line diagnostic loaders, not
+committed main, so they identify the cause without qualifying current code;
+the refreshed cohort is a retained input, so its pass qualifies that cohort
+only. Guest runs took 5.2–11.8 s each. Raw receipts are under
+`results/live-scope/current-rungs/retained-control-causes-20261105`. All three
+reported failures are retained-input or cohort-ABI mismatches; the remaining
+action is refreshing the scoped pair to a kernel at or after `5e741d1bb` and
+`66de86a57`, and the entry pair past `4cb207036`.

@@ -30,6 +30,7 @@ Start with these operational lessons for the current work. Historical compiler a
 - [Shared disk pressure](lessons/disk-pressure.md) — Infrastructure: reuse canonical inputs and compress raw outputs, retaining evidence until analysis and CSV are pushed.
 - [Workspace OOM scope](lessons/workspace-group-oom.md) — Infrastructure: distinguish process loss and group kills from compiler or verifier rejection.
 - [Refusal deletion leaves no statement](lessons/refusal-deletion-leaves-unwritable-statement.md) — Compilation: deleting a check body or its `#endif` stops Clang before the verifier, and a skipped Kbuild target is not a compile.
+- [Retained cohort rule-link ABI skew](lessons/retained-cohort-rule-abi-skew.md) — Infrastructure: a retained pair's kernel can predate two loader ABI legs at once, so a publication errno is a cohort mismatch until the pair is rebuilt.
 
 One section per trap or learned fact; related records share a topic file. Read after [the design](design.md) and [the implementation plan](implementation.md). Each file records evidence, inferred causes, design trade-offs and the location of the current rule. Raw results paths identify historical artifacts; their presence today is not assumed.
 

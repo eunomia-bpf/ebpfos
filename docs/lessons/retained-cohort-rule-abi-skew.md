@@ -1,0 +1,43 @@
+# A retained image pair can be two kernel ABIs behind its loader
+
+A retained guest pair is a frozen kernel plus a loader built from current
+source. When the kernel side of a publication ABI changes after the pair was
+built, the loader still compiles and still reaches the kernel; the failure
+surfaces as a syscall errno on an unchanged test node and looks like a
+replacement defect. On 2026-11-05 the documented scoped live control
+(`docs/testing.md`, `live-scoped-control.json`, `/workspaces/LIVEAOT-inputs`)
+reported `publication_error -22` with `linked_entries 0` on both `runtime-view`
+and `aot-view`, and TEST's one-shot reported the same rows failing.
+
+Two kernel commits created the gap. `5e741d1bb` (31 Oct) replaced
+`if (attr->link_create.target_fd || …) return -EINVAL` with decoding that fd
+as the cgroup scope, so a loader that fills `target_fd` from `--cgroup` now
+sends a scope the Oct-30 kernels reject. `66de86a57` (3 Nov) deleted
+`BPF_KERNEL_RULE_SCOPED_FUNCTIONS` from `bpf_kernel_rule.h`, so the
+`#ifdef BPF_KERNEL_RULE_SCOPED_FUNCTIONS` leg in `runtime/link/image_link.c`
+is compiled out; the Oct-30 kernels require that bit whenever
+`function_flags` carries no other value. A four-way matrix over exactly those
+two variables, each loader built from the same committed source with one or
+two edited lines, is decisive: flag and `target_fd=cgroup` (committed source)
+gives `-EINVAL`; flag only gives `-EINVAL`; `target_fd=0` only gives
+`-EFAULT`; flag plus `target_fd=0` publishes and restores 2 entries and both
+views pass. One leg alone is not enough, and neither leg is visible from the
+committed source, which now sends neither.
+
+The same trap covers the older loader kept beside a pair: the pair's own
+Oct-30 `image-link` publishes and restores 2 entries, but it writes the staged
+`functions.tsv` scope suffix unquoted, so `json.loads` on the transaction
+receipt fails at column ~1025 with a bare `__pi___startup_64` token. A receipt
+that does not parse is not a rejection and not a pass; the publication it
+witnessed is real.
+
+Evidence: `results/live-scope/current-rungs/retained-control-causes-20261105/`
+(matrix legs `guest-matrix-*`, old loader `guest-documented-oct30loader`,
+retained cohort `guest-refreshed`), analysis in
+[the current-rung report](../../experiments/aot/liveaot/current-rungs/analysis.md#retained-live-control-failures-after-the-2026-11-05-one-shot).
+
+Rule: when a retained-input function check fails with a publication errno,
+identify the pair's kernel date and diff the loader's ABI-dependent lines
+against the kernel changes in that interval before treating it as a
+replacement or test defect. Rebuilding the pair is the fix; a locally patched
+loader only identifies the cause.
