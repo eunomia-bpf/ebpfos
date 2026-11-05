@@ -226,6 +226,11 @@ def limit_task(args):
         'import resource; assert resource.getrlimit(resource.RLIMIT_AS)==('+str(limit)+','+str(limit)+')'],
         check=True)
     print('20 GiB soft/hard and child inheritance; 16 GiB mapping fits; 21 GiB refused')
+    if (args.root/'release.fifo').exists():
+        with (args.root/'started.fifo').open('w') as stream:
+            stream.write(str(os.getpgrp()))
+        with (args.root/'release.fifo').open('rb') as stream:
+            stream.read(1)
 
 
 def adapter(args):
@@ -256,20 +261,38 @@ def adapter(args):
         client(root, 'wait', first['job'])
         first_receipt = receipt(Path(first['receipt']).with_name('request.json'))
         assert first_receipt['returncode'] == 0
-        # A vanished daemon leaves its socket behind, as at container loss.
+        # Reproduce daemon and worker loss, then let start recover the same ID.
+        os.mkfifo(root/'started.fifo')
+        os.mkfifo(root/'release.fifo')
+        def started():
+            with (root/'started.fifo').open() as stream:
+                return int(stream.read())
+        spec = dict(command=[sys.executable, '-m',
+            'experiments.pipeline.pueue_probe', 'limit-task', '--root', str(root)],
+            cwd=str(Path.cwd()), lane='REPRO', group='heavy', priority=1)
+        identity, request = submit(spec, home=root)
+        old_group = started()
+        assert old_group != os.getpgrp()
+        try:
+            submit(spec, home=root)
+        except RuntimeError as exc:
+            assert 'key already queued' in str(exc)
+        else:
+            raise AssertionError('queued key was submitted twice')
         pid = int(subprocess.check_output(['pgrep', '-f',
             '^/usr/local/bin/pueued --config '+str(root/'pueue.yml')+'$'], text=True))
         os.kill(pid, signal.SIGKILL)
+        os.killpg(old_group, signal.SIGKILL)
         launch()
-        identity, request = submit(dict(command=[sys.executable, '-m',
-            'experiments.pipeline.pueue_probe', 'limit-task', '--root', str(root)],
-            cwd=str(Path.cwd()), lane='REPRO', group='heavy', priority=1), home=root)
+        assert started() != old_group
+        with (root/'release.fifo').open('wb') as stream:
+            stream.write(b'x')
         client(root, 'wait', identity)
         second = receipt(request)
         assert second['returncode'] == 0
         (raw/'adapter.json').write_text(json.dumps(dict(first=first_receipt,
             after_daemon_kill=second), indent=2)+'\n')
-        print('cold/stale-socket start without diagnostics; generic light/heavy, limits and post-restart callback: PASS')
+        print('cold/stale-socket start without diagnostics; generic light/heavy, limits, dedupe, killed-worker recovery and callback: PASS')
     finally:
         client(root, 'shutdown')
 
