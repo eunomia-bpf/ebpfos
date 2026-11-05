@@ -26,7 +26,7 @@ SOURCE = re.compile(r'/workspaces/repository/\.build/.*?/sources/([0-9a-f]{40})/
 def snapshot(root, revision, destination, patches=(), kernel_patches=()):
     """Export immutable job sources and return ``(source_path, source_state)``.
 
-    Patch files are read once and applied to private Git indexes, never to the
+    Patch bytes (or files read once here) are applied to private Git indexes, never to the
     shared checkout. Submodules come from their recorded commits, recursively.
     The dedicated destination is published only after all sources are ready;
     reentry accepts the same inputs and never repairs a live source tree.
@@ -44,7 +44,7 @@ def snapshot(root, revision, destination, patches=(), kernel_patches=()):
             env = dict(os.environ, GIT_INDEX_FILE=str(Path(temporary)/'index'))
             git(repository, 'read-tree', commit, env=env)
             for index, path in enumerate(files):
-                data = Path(path).read_bytes()
+                data = path if isinstance(path, bytes) else Path(path).read_bytes()
                 git(repository, 'apply', '--cached', '--whitespace=nowarn', '-', data=data, env=env)
                 records.append((dict(sha256=hashlib.sha256(data).hexdigest(), bytes=len(data)), data))
             tree = git(repository, 'write-tree', env=env).decode().strip()

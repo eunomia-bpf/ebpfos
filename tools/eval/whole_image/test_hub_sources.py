@@ -81,12 +81,15 @@ class JobSourceSnapshot(unittest.TestCase):
             # A later submodule HEAD and dirty bytes must not replace the pin.
             git(root/'kernel', 'add', 'source.c')
             git(root/'kernel', 'commit', '-qm', 'later')
+            payloads = [path.read_bytes() for path in patches]
+            for path in patches:
+                path.write_text('changed after submission\n')
             destination = base/'job'
             leftover = base/'.job.snapshot-interrupted'
             leftover.mkdir()
             (leftover/'partial').write_text('unpublished')
             source, state = job_snapshot(root, revision, destination,
-                                         patches[:1], patches[1:])
+                                         payloads[:1], payloads[1:])
             self.assertFalse(leftover.exists())
             self.assertEqual((source/'source.c').read_text(), 'patched parent\n')
             self.assertEqual((source/'kernel/source.c').read_text(), 'patched kernel\n')
@@ -98,7 +101,7 @@ class JobSourceSnapshot(unittest.TestCase):
             (source/'.build/tool').write_text('generated')
             (source/'results/output').write_text('receipt')
             self.assertEqual(job_snapshot(root, revision, destination,
-                                          patches[:1], patches[1:]), (source, state))
+                                          payloads[:1], payloads[1:]), (source, state))
             with self.assertRaises(ValueError):
                 job_snapshot(root, revision, destination)
             self.assertEqual((source/'.build/tool').read_text(), 'generated')
