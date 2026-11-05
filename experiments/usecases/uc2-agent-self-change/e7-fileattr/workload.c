@@ -16,6 +16,10 @@
 #include <time.h>
 #include <termios.h>
 #include "runtime/link/cgroup_rule.h"
+#include <bpf/bpf.h>
+#include <bpf/btf.h>
+#include <bpf/libbpf.h>
+#include <dirent.h>
 static uint64_t now(void){struct timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return (uint64_t)t.tv_sec*1000000000+t.tv_nsec;}
 static void need(int x,const char *s){if(!x){perror(s);exit(2);}}
 static void join(const char *group){char p[128];snprintf(p,sizeof(p),"/sys/fs/cgroup/%s/cgroup.procs",group);int fd=open(p,O_WRONLY);need(fd>=0,"cgroup");need(write(fd,"0",1)==1,"join");close(fd);}
@@ -62,13 +66,23 @@ static uint64_t application(int baseline,int peer){
  return elapsed;
 }
 
-struct shared {volatile int stop,phase;uint64_t batches[6],calls[6];};
+struct shared {volatile int stop,phase,park,parked,probe,probe_done;uint64_t batches[6],calls[6];};
 static void peer(struct shared *v){
  join("b");FILE *f=fopen("/output/peer.csv","w");need(f!=NULL,"peer log");
  fputs("phase,batches,ioctls,wrong_outputs,digest\n",f);
  uint64_t sums[6]={};
 
- while(!v->stop){int p=v->phase;if(p<0||p>5)p=0;sums[p]+=scan(1024);application(0,1);v->batches[p]++;v->calls[p]+=2048;}
+ while(!v->stop){
+  if(v->park){
+   v->parked=1;
+   if(v->probe>v->probe_done){application(0,1);v->probe_done=v->probe;}
+   else usleep(1000);
+   continue;
+  }
+  v->parked=0;
+  int p=v->phase;if(p<0||p>5)p=0;
+  sums[p]+=scan(1024);application(0,1);v->batches[p]++;v->calls[p]+=2048;
+ }
  for(int p=0;p<6;p++)fprintf(f,"%d,%llu,%llu,0,%llu\n",p,(unsigned long long)v->batches[p],(unsigned long long)v->calls[p],(unsigned long long)sums[p]);
  fclose(f);_exit(0);
 }
@@ -83,6 +97,79 @@ static int submit(void){
  fprintf(serial,"UC2_VERIFY 2 %d\n",rc);fflush(serial);int id=-1,allowed=0;need(fgets(line,sizeof(line),serial)!=NULL&&sscanf(line,"UC2_ADMIT %d %d",&id,&allowed)==2&&id==2,"admission result");
  FILE *f=fopen("/output/admission.csv","w");need(f!=NULL,"admission result");fprintf(f,"proposal,verifier_rc,normal_admitted\n2,%d,%d\n",rc,allowed);fclose(f);
  return rc||!allowed?4:0;
+}
+
+/* Untimed observations only; normal admission and publication precede this. */
+struct live_jit {uint32_t id,length;uint64_t address;const char *identity;};
+static void publisher_fds(pid_t owner){
+ char path[512];snprintf(path,sizeof(path),"/proc/%d/fdinfo",owner);
+ DIR *directory=opendir(path);need(directory!=NULL,"publisher fdinfo");
+ FILE *out=fopen("/output/publisher-fdinfo.txt","w");need(out!=NULL,"publisher fdinfo output");
+ fprintf(out,"owner_pid %d\n",owner);struct dirent *entry;
+ while((entry=readdir(directory))){
+  if(entry->d_name[0]=='.')continue;
+  snprintf(path,sizeof(path),"/proc/%d/fdinfo/%s",owner,entry->d_name);
+  fprintf(out,"\nfd %s\n",entry->d_name);FILE *in=fopen(path,"r");
+  if(!in){fprintf(out,"open_errno %d\n",errno);continue;}
+  char bytes[4096];size_t n;while((n=fread(bytes,1,sizeof(bytes),in)))fwrite(bytes,1,n,out);fclose(in);
+ }
+ fclose(out);closedir(directory);
+}
+static struct live_jit live_jit(void){
+ const char *target=getenv("E7_TARGET");uint32_t cursor=0,id;
+ FILE *catalog=fopen("/output/live-programs.csv","w");need(catalog!=NULL,"program catalog");
+ fputs("program_id,program_type,name,btf_id,jit_functions,jit_length\n",catalog);
+ struct live_jit result={};
+ while(!bpf_prog_get_next_id(cursor,&id)){
+  cursor=id;int fd=bpf_prog_get_fd_by_id(id);if(fd<0)continue;
+  struct bpf_prog_info info={};uint32_t bytes=sizeof(info);
+  if(bpf_obj_get_info_by_fd(fd,&info,&bytes)){close(fd);continue;}
+  fprintf(catalog,"%u,%u,%s,%u,%u,%u\n",info.id,info.type,info.name,info.btf_id,info.nr_jited_ksyms,info.jited_prog_len);
+  if(strncmp(info.name,target,sizeof(info.name)-1)||!info.nr_jited_ksyms){close(fd);continue;}
+  uint32_t nk=info.nr_jited_ksyms,nl=info.nr_jited_func_lens,nf=info.nr_func_info;
+  uint64_t *addresses=calloc(nk,sizeof(*addresses));uint32_t *lengths=calloc(nl?nl:1,sizeof(*lengths));
+  struct bpf_func_info *functions=calloc(nf?nf:1,sizeof(*functions));need(addresses&&lengths&&functions,"program info buffers");
+  struct bpf_prog_info detail={.nr_jited_ksyms=nk,.jited_ksyms=(uintptr_t)addresses,
+   .nr_jited_func_lens=nl,.jited_func_lens=(uintptr_t)lengths,
+   .nr_func_info=nf,.func_info_rec_size=sizeof(*functions),.func_info=(uintptr_t)functions};
+  bytes=sizeof(detail);int rc=bpf_obj_get_info_by_fd(fd,&detail,&bytes);
+  if(!rc){
+   unsigned index=0;const char *identity="program_name";
+   struct btf *btf=info.btf_id?btf__load_from_kernel_by_id(info.btf_id):NULL;if(libbpf_get_error(btf))btf=NULL;
+   if(btf)for(unsigned i=0;i<nf&&i<nk;i++){
+    const struct btf_type *type=btf__type_by_id(btf,functions[i].type_id);
+    const char *name=type?btf__name_by_offset(btf,type->name_off):NULL;
+    if(name&&!strcmp(name,target)){index=i;identity="btf_function";break;}
+   }
+   result=(struct live_jit){.id=info.id,.address=addresses[index],.length=index<nl?lengths[index]:info.jited_prog_len,.identity=identity};
+   btf__free(btf);
+  }
+  free(addresses);free(lengths);free(functions);close(fd);
+ }
+ fclose(catalog);need(result.address&&result.length,"live JIT metadata");return result;
+}
+static FILE *witness_serial(void){
+ int fd=open("/dev/ttyS0",O_RDWR|O_NOCTTY);need(fd>=0,"witness serial");
+ struct termios mode;need(!tcgetattr(fd,&mode),"witness termios");cfmakeraw(&mode);need(!tcsetattr(fd,TCSANOW,&mode),"witness raw serial");
+ FILE *stream=fdopen(fd,"r+");need(stream!=NULL,"witness stream");setvbuf(stream,NULL,_IONBF,0);return stream;
+}
+static void witness(struct shared *v,int rule,int programs[2],pid_t owner){
+ publisher_fds(owner);
+ struct live_jit jit=live_jit();FILE *serial=witness_serial();FILE *log=fopen("/output/witness.csv","w");need(log!=NULL,"witness log");
+ fputs("phase,participant,selected_rule,controller_pid,application_ns,output_errors\n",log);
+ v->park=1;while(!v->parked)usleep(1000);
+ for(int phase=1;phase<=4;phase++){
+  int peer_phase=phase==2,selected=phase!=3;const char *participant=peer_phase?"B":"A";
+  need(!rt_kernel_rule_update(rule,programs[selected],-1),"witness rule update");v->phase=selected?1:2;
+  fprintf(serial,"\nUC2_WITNESS_BEGIN %d %s %u %llx %u %s %d\n",phase,participant,jit.id,(unsigned long long)jit.address,jit.length,jit.identity,getpid());
+  char reply[128];need(fgets(reply,sizeof(reply),serial)!=NULL,"witness go");uint64_t elapsed;
+  if(peer_phase){int command=v->probe+1;uint64_t start=now();v->probe=command;while(v->probe_done<command)usleep(1000);elapsed=now()-start;}
+  else elapsed=application(0,0);
+  fprintf(serial,"UC2_WITNESS_DONE %d\n",phase);need(fgets(reply,sizeof(reply),serial)!=NULL,"witness release");
+  fprintf(log,"%d,%s,%d,%d,%llu,0\n",phase,participant,selected,getpid(),(unsigned long long)elapsed);fflush(log);
+ }
+ fputs("UC2_WITNESS_CLOSE\n",serial);char reply[128];need(fgets(reply,sizeof(reply),serial)!=NULL,"witness close");
+ fclose(serial);fclose(log);v->park=0;while(v->parked)usleep(1000);
 }
 
 int main(int argc,char **argv){
@@ -103,6 +190,7 @@ int main(int argc,char **argv){
  v->phase=1;d=scan(1024);fprintf(t,"proposal_to_active,%llu\n",(unsigned long long)(now()-proposal_start));fprintf(t,"publish_first_result,%llu\n",(unsigned long long)(now()-start));fflush(t);
  int fd=rule_fd(),group=open("/sys/fs/cgroup/a",O_RDONLY|O_DIRECTORY);need(fd>=0&&group>=0,"rule");
  int programs[2]={rt_cgroup_rule_program(group,0,NULL,0),rt_cgroup_rule_program(group,1,NULL,0)};need(programs[0]>=0&&programs[1]>=0,"predicates");
+ if(getenv("E7_WITNESS"))witness(v,fd,programs,owner);
  for(int rep=0;rep<9;rep++)for(int step=0;step<2;step++){
   int chosen=(rep+step)%2;start=now();need(!rt_kernel_rule_update(fd,programs[chosen],-1),"switch");
   fprintf(t,"switch_%d,%llu\n",chosen,(unsigned long long)(now()-start));fflush(t);v->phase=chosen?1:2;
@@ -112,6 +200,7 @@ int main(int argc,char **argv){
  close(programs[0]);close(programs[1]);close(fd);close(group);
  start=now();rollback(owner,release);fprintf(t,"rollback,%llu\n",(unsigned long long)(now()-start));
  v->phase=3;start=now();d=scan(32768);fprintf(f,"-2,0,65536,%llu,%llu,0\n",(unsigned long long)(now()-start),(unsigned long long)d);fflush(f);
+ application(0,0);
  v->stop=1;int status;need(waitpid(pp,&status,0)==pp&&WIFEXITED(status)&&!WEXITSTATUS(status),"peer exit");
  fclose(f);fclose(t);fclose(app);return 0;
 }
