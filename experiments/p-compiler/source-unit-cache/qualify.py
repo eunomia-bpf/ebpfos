@@ -32,7 +32,7 @@ def build(args, variant):
     alias = output/'clang++-18'
     alias.symlink_to(shutil.which('clang++-18'))
     overlay = output/'overlay.json'
-    relative = Path('tools/componentizer/whole_kernel/source_control.cpp')
+    relative = Path('tools/componentizer/idioms/stack_record_choices.cpp')
     def mapping(bases):
         overlay.write_text(json.dumps(dict(version=0,**{'use-external-names':False},
             roots=[dict(type='file',name=str(base/relative),
@@ -41,13 +41,13 @@ def build(args, variant):
     os.environ['CXXFLAGS'] = shlex.join(['-ivfsoverlay',str(overlay),'-I'+str(HERE)])
     with toolchain.configured(source_root=args.source_root,cxx=str(alias)) as work:
         mapping([args.source_root,work/'source'])
-        subprocess.run(['ninja','-C',str(work),'-t','clean','source-control.so'],check=True)
-    toolchain.install('source-control.so',compiler/'source-control.so',
+        subprocess.run(['ninja','-C',str(work),'-t','clean','stack-records.so'],check=True)
+    toolchain.install('stack-records.so',compiler/'stack-records.so',
                       source_root=args.source_root,cxx=str(alias))
     metadata = SourceCache(output/'metadata',args.source_root,work=work)
     try:
-        descriptor = metadata.sources.tool('source-control.so')
-        (compiler/'source-keys.json').write_text(json.dumps({'source-control.so':descriptor})+'\n')
+        descriptor = metadata.sources.tool('stack-records.so')
+        (compiler/'source-keys.json').write_text(json.dumps({'stack-records.so':descriptor})+'\n')
     finally:
         metadata.close(complete=True)
     return compiler, descriptor, str(work)
@@ -106,6 +106,19 @@ def main():
         for left,right in zip(legacy,rows,strict=True):
             assert left['id']==right['id'] and left['stage']==right['stage']
             assert Path(left['object']).read_bytes()==Path(right['object']).read_bytes()
+    executed=lambda counts:{name:value for name,value in counts.items()
+                            if name.startswith('lower/') and name.endswith('_executed')}
+    assert not executed(comment_counts),comment_counts
+    totals={}
+    for counts in races:
+        for name,value in executed(counts).items():totals[name]=totals.get(name,0)+value
+    assert totals and all(value==2 for value in totals.values()),totals
+    assert change_counts.get('lower/stack-records_executed')==2,change_counts
+    for stage in ('idioms','assembly','constant-data','kernel-globals','optimize'):
+        assert change_counts.get('lower/'+stage+'_executed',0)==0,change_counts
+    for stage in ('memory-lowering','object-arguments','refine','types','codegen'):
+        assert change_counts.get('lower/'+stage+'_executed')==1,change_counts
+        assert change_counts.get('lower/'+stage+'_reused')==1,change_counts
     result=dict(legacy_metrics=legacy_metrics,races=races,comment=comment_counts,
         comment_metrics=comment_metrics,change=change_counts,change_metrics=change_metrics,
         object_differences=0,units=2,
