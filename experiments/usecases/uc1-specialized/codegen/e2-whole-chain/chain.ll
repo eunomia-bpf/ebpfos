@@ -3,8 +3,8 @@ target triple = "x86_64-pc-linux-gnu"
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-f80:128-n8:16:32:64-S128"
 @selected_ops = constant { ptr } { ptr @selected_read }
 @peer_ops = constant { ptr } { ptr @peer_read }
-@selected_file = global { ptr } { ptr @selected_ops }
-@peer_file = global { ptr } { ptr @peer_ops }
+@selected_file = global { ptr, ptr } { ptr @peer_ops, ptr @selected_ops }
+@peer_file = global { ptr, ptr } { ptr @selected_ops, ptr @peer_ops }
 define i64 @selected_read(i64 %x) noinline {
  %a = mul i64 %x, 7
  %b = add i64 %a, 13
@@ -20,19 +20,22 @@ define i64 @through(ptr %callback, i64 %x) noinline {
  ret i64 %r
 }
 define i64 @root(ptr %file, i64 %x) noinline {
- %table = load ptr, ptr %file, align 8
+ %slot = getelementptr i8, ptr %file, i64 8
+ %table = load ptr, ptr %slot, align 8
  %callback = load ptr, ptr %table, align 8
  %r = call i64 @through(ptr %callback, i64 %x)
  ret i64 %r
 }
 define i64 @volatile_root(ptr %file, i64 %x) noinline {
- %table = load volatile ptr, ptr %file, align 8
+ %slot = getelementptr i8, ptr %file, i64 8
+ %table = load volatile ptr, ptr %slot, align 8
  %callback = load ptr, ptr %table, align 8
  %r = call i64 @through(ptr %callback, i64 %x)
  ret i64 %r
 }
 define i64 @generic_root(ptr %file, i64 %x) noinline {
- %table = load ptr, ptr %file, align 8
+ %slot = getelementptr i8, ptr %file, i64 8
+ %table = load ptr, ptr %slot, align 8
  %callback = load ptr, ptr %table, align 8
  %r = call i64 @through(ptr %callback, i64 %x)
  ret i64 %r
