@@ -192,6 +192,13 @@ def main():
         inspect(args.paths)
     else:
         apply(json.loads(args.plan.read_text()))
+        from tools.eval.whole_image.publication import integrate_remote
+        try:
+            git("pull", "--rebase")
+        except subprocess.CalledProcessError:
+            git("fetch", "origin")
+            integrate_remote(ROOT)
+        git("push", "origin", "main")
 
 
 if __name__ == "__main__":
