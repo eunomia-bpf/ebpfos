@@ -2637,6 +2637,29 @@ no `/proc/entry_link_source`, so these runs supplied the Oct-30
 carry the same `7.1.8+ SMP preempt mod_unload` vermagic, and the busybox
 workload output matches in every phase.
 
+The same four-entry plan and the same committed loader give three different
+entry outcomes on three kernels, so the remaining live-replacement blocker is
+the kernel, not the plan:
+
+| kernel | build | `hex_to_bin` | publication |
+|---|---|---|---|
+| `LIVEAOT-inputs/native` | #5, Oct 30 19:54 | verified (3 insns, 106 B) | linked 2, restored 2, replaced |
+| Nov-4 `plt` | #7, Nov 4 08:42 | `-EACCES`, `R1 invalid mem access 'mem_or_null'` | linked 2, restored 2, no bytes changed |
+| rung6 `native-symbols` | #50, Nov 5 07:50 | `-EINVAL`, `arg#0 reference type('UNKNOWN ') size cannot be determined` | linked 0 |
+
+Two runs separate what rung6 blocks. With the retained four-entry plan, rung6
+fails `hex_to_bin` at `arg#0 reference type('UNKNOWN ') size cannot be
+determined` (`-EINVAL`) and publishes nothing, although its own export lists
+that function as `verified` and carries the body as `entry-296-0.o`. With
+rung6's own 85-entry `request-projected-formals` plan, the loader links no
+entry and reports 16 trusted and 69 pipeline-bug members; 17 members reject,
+several at `-EPROTOTYPE` with the "compiled callable is incompatible"
+warning. Rung6's frozen source still prints that warning at
+`kernel/ebpfos/function_entries.c:119`, which kernel `4cb207036` deleted, so
+the rung6 image cannot be the post-deletion pair. The concrete next step is an
+AOT image from a source that has both the refusal removed and
+`CONFIG_CGROUPS` set; no available pair has both today.
+
 The third cause is `[aot-entry]`. The projected-formals AOT image (#3, Nov 5
 01:20) still carries the "compiled callable is incompatible" refusal deleted
 in kernel `4cb207036`; `ip4_addr_string`'s `char *` versus
