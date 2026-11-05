@@ -570,5 +570,17 @@ def compile_cleanup():
     push(P)
 
 
+def dead_side_check():
+    def erase(t):
+        start=t.find('static const struct btf_type *side_scalar(')
+        if start<0:return t
+        opening=t.index('{',start);depth=1;end=opening+1
+        while depth:
+            depth+=(t[end]=='{')-(t[end]=='}');end+=1
+        return t[:start]+t[end:]
+    commit(P,{'runtime/link/component_version.c':erase},'remove now-unused side-storage scalar checker after compile failure')
+    push(P)
+
+
 if __name__ == '__main__':
-    compile_cleanup()
+    dead_side_check()

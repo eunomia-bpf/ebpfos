@@ -1,5 +1,7 @@
 """Build the committed NORULE snapshot; never execute evaluation workloads."""
 import ast
+import io
+import tarfile
 import csv
 import importlib
 import json
@@ -32,10 +34,12 @@ def syntax():
     # Give Clang the committed contents through anonymous descriptors. The VFS
     # overlay is data; no executable source is authored in temporary storage.
     fds=[];roots=[]
-    for path in git(P,'ls-tree','-r','--name-only','HEAD','tools','runtime').splitlines():
+    archive=tarfile.open(fileobj=io.BytesIO(subprocess.check_output(["git","-C",str(P),"archive","HEAD","tools","runtime"])))
+    for member in archive:
+        path=member.name
         if Path(path).suffix not in {'.h','.hpp','.c','.cpp','.cc'}:continue
         fd=os.memfd_create('norule-source',0)
-        os.write(fd,step.blob(P,'HEAD:'+path).encode());os.lseek(fd,0,0)
+        os.write(fd,archive.extractfile(member).read());os.lseek(fd,0,0)
         fds.append(fd)
         roots.append(dict(type='file',name=str(P/path),**{'external-contents':'/proc/self/fd/'+str(fd)}))
     overlay=DATA/'committed-vfs.json'
