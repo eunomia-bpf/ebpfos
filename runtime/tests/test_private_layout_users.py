@@ -132,15 +132,15 @@ def test_private_layout_member_publishes_each_holder(tmp_path):
     assert not any(row['symbol']=='relocated_selected' for row in unknown['discarded_weak_inline_owners'])
     assert plan['targets']==['rt_users_add','rt_users_offset','rt_users_read']
     assert 'layout_sum'in plan['users'] and len(plan['components'])==3
-    # This isolates the private member's closure: holders must be included even
-    # when their own source body has no additional selected layout expression.
+    # Filtering the summary does not erase forwarding users derived from the
+    # retained source flow. Both private holders must still be included.
     only_member=copy.deepcopy(facts)
     for fact in only_member:
         for record in fact['records']:
             record['users']=[u for u in record['users']if u['name']=='layout_sum']
     private=publication(catalog,only_member,inventory,['rt_layout'])
     assert private['targets']==['rt_users_add','rt_users_read']
-    assert private['users']==['layout_sum']
+    assert private['users']==['layout_sum','rt_users_add','rt_users_read']
     # Opaque lifetime users use exactly the same private-member closure.
     lifetime=publication(catalog,only_member,inventory,['rt_layout'],
                          population_users={'rt_layout':['layout_sum']})
