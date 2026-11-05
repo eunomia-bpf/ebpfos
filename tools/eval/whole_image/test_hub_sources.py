@@ -95,6 +95,14 @@ class JobSourceSnapshot(unittest.TestCase):
                 argv = submit.call_args.args[0]['argv']
                 for name, expected in [('work',inputs),('raw',raw),('kernel-source',source/'kernel')]:
                     self.assertEqual(argv[argv.index('--'+name)+1], str(expected))
+            args.to = 'source'
+            (raw/'pools-status.json').unlink()
+            with patch('tools.jobs.submit', return_value=('43',trial/'next/request.json')) as submit:
+                rung.submit_rung(args, root=root, home=home)
+                argv = submit.call_args.args[0]['argv']
+                self.assertEqual(argv[argv.index('--to')+1], 'source')
+                self.assertEqual(argv[argv.index('--resume-at')+1], 'corpus')
+            (raw/'pools-status.json').write_text('{"returncode":0}')
             (raw/'native-command.json').write_text(json.dumps(['--pahole',str(source/'encoder')]))
             (inputs/'source-modules.json').write_text(json.dumps(['retained-input.bc']))
             with patch('tools.eval.measure.run_step') as step, patch.object(rung,'configure',
@@ -108,6 +116,14 @@ class JobSourceSnapshot(unittest.TestCase):
                 self.assertEqual(recipe['census'],str(inputs/'compiled'))
                 self.assertEqual(recipe['export_engine_image'],str(base/'engine'))
                 self.assertEqual(json.loads(Path(recipe['source_state']).read_text()),state)
+            with patch('tools.eval.measure.run_step') as step, patch.object(rung,'configure',
+                    side_effect=AssertionError('producer must not rebuild')):
+                self.assertIsNone(rung.rebuild('01-minimal', inputs, raw, source=source/'kernel',
+                    resume=True, resume_at='corpus', to='source'))
+                step.assert_not_called()
+                self.assertIsNone(rung.rebuild('01-minimal', inputs, raw, source=source/'kernel',
+                    resume=True, resume_at='export', to='export'))
+                self.assertEqual([call.args[1] for call in step.call_args_list], ['A'])
             # Immutable exports share file data, while generated results do not.
             shared, _ = job_snapshot(root, revision, base/'snapshots'/'ended',payloads[:1],payloads[1:])
             active, _ = job_snapshot(root, revision, base/'snapshots'/'active')

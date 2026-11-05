@@ -47,13 +47,18 @@ def submit_rung(args, *, root=ROOT, home=None):
             return prior[prior.index('--'+name)+1] if '--'+name in prior else str(default)
         inputs = argument('work', trial.parents[1]/'work')
         raw = argument('raw', trial/'raw')
-        for stage in ('compile', 'prepare', 'pools'):
-            status = json.loads((Path(raw)/(stage+'-status.json')).read_text())
-            if status['returncode']:
-                raise RuntimeError('cannot resume export: '+stage+' did not complete')
+        status = json.loads((Path(raw)/'compile-status.json').read_text())
+        if status['returncode']:
+            raise RuntimeError('cannot resume: Source did not complete')
+        resume_at = 'export' if all(
+            (Path(raw)/(stage+'-status.json')).exists() and
+            json.loads((Path(raw)/(stage+'-status.json')).read_text())['returncode'] == 0
+            for stage in ('prepare', 'pools')) else 'corpus'
         argv[argv.index('--kernel-source')+1] = argument('kernel-source', Path(previous['snapshot'])/'kernel')
-        argv += ['--resume-at', 'export', '--work', inputs, '--raw', raw,
+        argv += ['--resume-at', resume_at, '--work', inputs, '--raw', raw,
                  '--resume-from', str(trial)]
+    if getattr(args, 'to', None):
+        argv += ['--to', args.to]
     if args.engine_image is not None:
         argv += ['--engine-image', str(args.engine_image.resolve())]
     for name in ('raw', 'work'):
@@ -86,7 +91,7 @@ def configure(source, work, fragments):
 
 def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
             fragments=(), resume=False, source_state=None, pahole=None,
-            resume_at=None, engine_image=None):
+            resume_at=None, engine_image=None, to=None):
     """Build one configured source cohort through A; return its B measurement recipe."""
     from tools import toolchain
     from tools.eval.measure import run_step, retire_build_outputs
@@ -132,12 +137,12 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
             (provenance/(tree+'-drafts.patch.gz')).write_bytes(gzip.compress(patch))
         (provenance/'source-state.json').write_text(json.dumps(identity, indent=2)+'\n')
         return provenance
-    if resume_at == 'export':
+    if resume_at:
         source_state = json.loads((source.parent.parent/'source-state.json').read_text())
     provenance = capture_state("start")
     def step(stage, module, *args):
         run_step(raw, stage, [sys.executable, '-m', module, *map(str, args)], resume=resume)
-    if resume_at == 'export':
+    if resume_at:
         config = inputs/'kernel.config'
         original = json.loads((raw/'native-command.json').read_text())
         encoder_command = Path(original[original.index('--pahole')+1])
@@ -199,6 +204,10 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
              '--compiler', tools, '--native', inputs/'native.vmlinux', '--output', inputs/'compiled',
              '--cache', inputs/'cache', '--jobs', jobs,
              *[arg for module in modules for arg in ('--source', module)]])), resume=resume)
+    if to == 'source':
+        capture_state('source-complete')
+        return None
+    if resume_at != 'export':
         # Census consumes retained LLVM, not the Source backend's BPF objects.
         retirement = raw/'retired-compiler-originals.json'
         retired = json.loads(retirement.read_text()) if retirement.exists() else []
@@ -246,6 +255,8 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
          *(['--memory-mib', '8192'] if level == 2 else []),
          *(['--resume'] if resume else []))
     capture_state('A-complete')
+    if to == 'export':
+        return None
     # Keep the same workload as the published record; rebuild its disk bytes.
     block = inputs/'virtio-block.raw'
     with block.open('wb') as stream:

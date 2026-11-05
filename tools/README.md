@@ -24,6 +24,9 @@ existing `wait-job` file and end the turn; its loop uses `pueue wait` to resume 
 
 Resume a rung after its producer stages completed with
 `python3 -m tools.eval measure --rung 01-minimal --resume-from /path/to/trial`.
+Use `--to source` to retain Source without starting preparation or guests, or
+`--to export` to stop after A. `--resume-from` continues after the completed
+Source, or directly at export when preparation and pools have also completed.
 This retains that trial's Native, Source, prepare and pool outputs, and starts
 at export. `--engine-image /path/to/image` records a separately repaired export
 engine; it does not change which source cohort the compiled objects represent.
