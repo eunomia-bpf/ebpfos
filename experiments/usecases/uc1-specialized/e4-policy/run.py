@@ -1,5 +1,6 @@
 """E4 real fio strided-read policy through the existing E7 scoped publisher."""
 import argparse, csv, gzip, io, json, os, re, shutil, subprocess, sys, tarfile, urllib.request
+from statistics import median
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[4]
 sys.path.insert(0,str(ROOT))
@@ -170,6 +171,22 @@ def summarize():
         writer=csv.DictWriter(stream,fieldnames=list(rows[0]))
         writer.writeheader();writer.writerows(rows)
     print((RAW/'measurements.csv').read_text(),flush=True)
+    summary=[]
+    for kernel,mode,tenant in sorted({(r['kernel'],r['mode'],r['tenant']) for r in rows}):
+        group=[r for r in rows if (r['kernel'],r['mode'],r['tenant'])==(kernel,mode,tenant)]
+        times=[int(r['elapsed_ns'])/1e9 for r in group]
+        summary.append(dict(kernel=kernel,mode=mode,tenant=tenant,n=len(group),
+            elapsed_median_s=median(times),elapsed_min_s=min(times),elapsed_max_s=max(times),
+            fio_runtime_median_s=median(float(r['fio_read_runtime_ms'])/1000 for r in group),
+            read_ios_median=median(int(r['read_ios']) for r in group),
+            read_sectors_median=median(int(r['read_sectors']) for r in group),
+            fio_error_sum=sum(int(r['fio_error']) for r in group),
+            child_status_sum=sum(int(r['exit_status']) for r in group)))
+    for name,data in [('summary.csv',summary)]:
+        with (RAW/name).open('w') as stream:
+            writer=csv.DictWriter(stream,fieldnames=list(data[0]))
+            writer.writeheader();writer.writerows(data)
+        print((RAW/name).read_text(),flush=True)
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
