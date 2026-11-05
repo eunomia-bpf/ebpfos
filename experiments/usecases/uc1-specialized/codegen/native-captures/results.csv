@@ -1,0 +1,13 @@
+arm,target,observation,result,tier
+before,dcache_init,export,pass,trusted
+after,dcache_init,export,pass,trusted
+before,arch_cpu_finalize_init,export,pass,trusted
+after,arch_cpu_finalize_init,export,pass,trusted
+native-pair,busybox-batch256,output-match,pass,native
+native-pair,virtio-batch256,output-match,pass,native
+native-pair,lmbench-fork,output-match,pass,native
+native-pair,lmbench-exec,output-match,pass,native
+native-pair,file-read,output-match,pass,native
+native-pair,file-write,output-match,pass,native
+native-pair,file-stat,output-match,pass,native
+native-pair,chardev:rungconsole,output-match,pass,native
