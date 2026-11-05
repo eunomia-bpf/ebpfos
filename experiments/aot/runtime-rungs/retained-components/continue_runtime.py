@@ -217,7 +217,7 @@ def full(inputs, raw, scratch):
     for source in sources:
         argv += ['--source', source]
     # Reuse available unit-cache records without growing node scratch.
-    run_step(raw, 'full-source', argv, minimum_memory=12,
+    run_step(raw, 'full-source', argv, resume=True, minimum_memory=12,
         env=dict(os.environ, EBPFOS_WK_CACHE_POLICY='read-only'))
     catalog = inputs/'full-catalog/catalog.json'
     argv = [sys.executable, 'tools/rt.py', 'components', 'discover',
@@ -226,7 +226,7 @@ def full(inputs, raw, scratch):
         '--work', str(catalog.parent), '--out', str(catalog), '--after-initmem']
     for source in sources[1:]:
         argv += ['--source-module', source]
-    run_step(raw, 'full-discovery', argv, minimum_memory=12)
+    run_step(raw, 'full-discovery', argv, resume=True, minimum_memory=12)
     os.environ['EBPFOS_TEST_TOOLS'] = str(scratch/'tools')
     from tests.toolchain import build
     recipe = json.loads((inputs/'finite-compose.json').read_text())
