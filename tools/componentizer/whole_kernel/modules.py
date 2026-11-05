@@ -63,8 +63,9 @@ def main(argv=None):
         optimized = folder / "linked.o.0.4.opt.bc"
         if not optimized.exists():
             raise RuntimeError(f"no optimized IR for {module}")
-        rows.append((module, str(optimized), digest(optimized),
-                     ",".join(members)))
+        with optimized.open('rb') as hash_input:
+            rows.append((module, str(optimized), hashlib.file_digest(hash_input, 'sha256').hexdigest(),
+                         ",".join(members)))
         print(f"{module}: {optimized}", flush=True)
     with (out / "modules.tsv").open("w", newline="") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")

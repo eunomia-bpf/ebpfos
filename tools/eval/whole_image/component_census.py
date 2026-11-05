@@ -25,6 +25,7 @@ from runtime.link.image_source import compile_components
 from tools.kvm_guest import guest, wait_for_guest_memory
 from tools.eval.whole_image.subprograms import verdicts
 from tools.eval.whole_image.verifier_diagnostics import classify, message, verifier_failure
+from contextlib import ExitStack
 
 ROOT = Path(__file__).resolve().parents[3]
 TIER_ORDER = {'verified': 0, 'trusted': 1, 'native': 2}
@@ -402,11 +403,12 @@ def run(config, output, *, image, jobs=2, batch_size=32, resume=False):
                 result.update(block)
         return result.hexdigest()
     if not resume:
-        identity = dict(image_sha256=digest(image), source_ir_sha256=digest(source),
-                        catalog_sha256=digest(catalog_path),
-                        compiler={name: dict(path=str(recipe[name]), sha256=digest(recipe[name]))
-                                  for name in ('extractor', 'driver', 'packager', 'codegen') if name in recipe},
-                        llvm=subprocess.check_output(['llc-18', '--version'], text=True))
+        with ExitStack() as hash_inputs:
+            identity = dict(image_sha256=hashlib.file_digest(hash_inputs.enter_context(Path(image).open('rb')), 'sha256').hexdigest(), source_ir_sha256=hashlib.file_digest(hash_inputs.enter_context(Path(source).open('rb')), 'sha256').hexdigest(),
+                            catalog_sha256=hashlib.file_digest(hash_inputs.enter_context(Path(catalog_path).open('rb')), 'sha256').hexdigest(),
+                            compiler={name: dict(path=str(recipe[name]), sha256=hashlib.file_digest(hash_inputs.enter_context(Path(recipe[name]).open('rb')), 'sha256').hexdigest())
+                                      for name in ('extractor', 'driver', 'packager', 'codegen') if name in recipe},
+                            llvm=subprocess.check_output(['llc-18', '--version'], text=True))
         (output/'identity.json').write_text(json.dumps(identity, indent=2)+'\n')
         compiled, native = compile_catalog(catalog, source, output/'compile', jobs=jobs, **config)
     else:

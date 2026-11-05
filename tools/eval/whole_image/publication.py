@@ -93,7 +93,7 @@ def published(root, paths, revision='origin/main'):
             actual = git(root, 'show', revision+':'+path)
         except RuntimeError:
             return False
-        if digest(actual) != expected:
+        if hashlib.sha256(actual).hexdigest() != expected:
             return False
     return True
 
@@ -241,7 +241,7 @@ def _flush(root, path, state, now, completed_run=None):
         if expected is None:
             unchanged = not source.exists()
         else:
-            unchanged = source.is_file() and digest(source.read_bytes()) == expected
+            unchanged = source.is_file() and hashlib.sha256(source.read_bytes()).hexdigest() == expected
         if not unchanged:
             raise RuntimeError('WK pending publication changed before batching: '+name)
     selected = sorted(paths)
@@ -298,7 +298,7 @@ def submit_locked(root, path, paths, *, completed_run=None, now=None, note=None,
         source = root/name
         if source.suffix == '.csv' and source.stat().st_size > 1_000_000:
             raise ValueError('WK evidence CSV exceeds 1 MB: '+name)
-        requested[name] = digest(source.read_bytes())
+        requested[name] = hashlib.sha256(source.read_bytes()).hexdigest()
     state.setdefault('paths', {}).update(requested)
     if note and note not in state.setdefault('notes', []):
         state['notes'].append(note)

@@ -85,10 +85,10 @@ def main(argv=None):
             time.sleep(.5)
     output = serial.read_text()
     complete = 'NATIVE_CONTROL_COMPLETE' in output
-    identity = dict(argv=argv, image_sha256=digest(args.image),
-                    loader_sha256=digest(work / 'protocol_load'),
-                    objects={case['name']: digest(work / (case['name'] + '.o')) for case in cases},
-                    authorities={case['authority']: digest(work / case['authority'])
+    identity = dict(argv=argv, image_sha256=hashlib.sha256((args.image).read_bytes()).hexdigest(),
+                    loader_sha256=hashlib.sha256((work / 'protocol_load').read_bytes()).hexdigest(),
+                    objects={case['name']: hashlib.sha256((work / (case['name'] + '.o')).read_bytes()).hexdigest() for case in cases},
+                    authorities={case['authority']: hashlib.sha256((work / case['authority']).read_bytes()).hexdigest()
                                  for case in cases if case.get('authority')},
                     elapsed_seconds=time.monotonic() - start, complete=complete,
                     guest_rc=guest.returncode, executed=False)

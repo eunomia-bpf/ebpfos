@@ -5,6 +5,7 @@ import hashlib
 import importlib.util
 import json
 from pathlib import Path
+from contextlib import ExitStack
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -57,12 +58,13 @@ def test_guest(guest_arguments):
     reference, actual = outputs(native_text), outputs(bpf_text)
     if len(reference) != 512 or actual != reference:
         raise RuntimeError('incomplete or differing original-source outputs; retain guest logs')
-    summary = dict(function='copy_irq_alloc_info', vcpus=4, differential_cases=512,
-        differences=0, source_bytes_unchanged=True, null_cases=256,
-        scoped_original_admission_restored=1, wk_admission_delta=None,
-        stock_rules_or_limits_changed=False, whole_image_run_launched=False,
-        image=str(args.image.resolve()), image_sha256=digest(args.image),
-        native_image=str(args.native_image.resolve()), native_image_sha256=digest(args.native_image),
-        objects={name: digest(build / name) for name in ('baseline.o', 'fixed.o', 'execution.o')})
+    with ExitStack() as hash_inputs:
+        summary = dict(function='copy_irq_alloc_info', vcpus=4, differential_cases=512,
+            differences=0, source_bytes_unchanged=True, null_cases=256,
+            scoped_original_admission_restored=1, wk_admission_delta=None,
+            stock_rules_or_limits_changed=False, whole_image_run_launched=False,
+            image=str(args.image.resolve()), image_sha256=hashlib.file_digest(hash_inputs.enter_context((args.image).open('rb')), 'sha256').hexdigest(),
+            native_image=str(args.native_image.resolve()), native_image_sha256=hashlib.file_digest(hash_inputs.enter_context((args.native_image).open('rb')), 'sha256').hexdigest(),
+            objects={name: hashlib.file_digest(hash_inputs.enter_context((build / name).open('rb')), 'sha256').hexdigest() for name in ('baseline.o', 'fixed.o', 'execution.o')})
     (out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))

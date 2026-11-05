@@ -22,10 +22,8 @@ def written(path):
 
 def digest(path):
     opener = gzip.open if path.suffix == '.gz' else open
-    result = hashlib.sha256()
     with opener(path, 'rb') as stream:
-        for block in iter(lambda: stream.read(1 << 20), b''): result.update(block)
-    return result.hexdigest()
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
 def main():
