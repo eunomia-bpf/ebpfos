@@ -43,7 +43,7 @@ than a second source of module ownership.
 | Run native/AOT workload comparisons | [tools/eval/whole_image/image_workloads.py](../tools/eval/whole_image/image_workloads.py) |
 | Admit keyed builds through Pueue and retain completion receipts | [tools/jobs](../tools/jobs/) |
 | Run the declared measurement pipeline | [tools/eval/measure.py](../tools/eval/measure.py) |
-| Generate function results from TEST and MEASURE receipts | [tools/eval/function_table.py](../tools/eval/function_table.py), [tools/eval/function_receipts.py](../tools/eval/function_receipts.py) |
+| Generate function results from TEST/MEASURE receipts and use-case summaries from committed experiment records | [tools/eval/function_table.py](../tools/eval/function_table.py), [tools/eval/function_receipts.py](../tools/eval/function_receipts.py) |
 | Build QEMU commands, transport guest inputs and collect KVM output | [tools/kvm_guest/](../tools/kvm_guest/), with shared commands in `command.py` |
 | Run the finite readonly-import qualification | [experiments/aot/liveaot/current-rungs/qualify_readonly.py](../experiments/aot/liveaot/current-rungs/qualify_readonly.py) |
 | Qualify the complete projected-formal class on a finite AOT image | [experiments/aot/liveaot/current-rungs/qualify_projected_formals.py](../experiments/aot/liveaot/current-rungs/qualify_projected_formals.py) |

@@ -4,10 +4,12 @@ import ast
 from contextvars import ContextVar
 import csv
 import gzip
+import io
 import json
 import os
 from pathlib import Path
 import re
+from statistics import median
 import subprocess
 import sys
 import tarfile
@@ -253,6 +255,58 @@ def performance_evidence(root):
                    first_failure='Function-check verdict, tested commits, run elapsed time and input freshness unrecorded in timing tables')
 
 
+def committed_text(root, commit, path):
+    """Read the published record, independent of later edits to that path."""
+    result = subprocess.run(['git', 'show', commit+':'+path], cwd=root, capture_output=True, text=True)
+    return result.stdout if result.returncode == 0 else ''
+
+
+def use_case_table(root, output):
+    """Display committed performance records without inventing test verdicts."""
+    cases = (load(root/'experiments/measure/function-table/config.json') or {}).get('use_cases', [])
+    if not cases:
+        return []
+    lines = ['Use-case results below come from the named **record commits**, not a claim about the current checkout. '
+             'Ratios are paired medians [minimum, maximum]; below 1 is faster for the numerator arm.', '',
+             '| Use case | Configuration | Record commit | Result / spread | Limits | Records |',
+             '|---|---|---|---|---|---|']
+    for case in cases:
+        commit, folder = case['commit'], case['directory']
+        values, evidence = [], [folder+'/config.json', folder+'/analysis.md']
+        for spec in case['records']:
+            path = folder+'/'+spec['file']
+            evidence.append(path)
+            records = list(csv.DictReader(io.StringIO(committed_text(root, commit, path))))
+            records = [record for record in records if all(
+                record.get(key) in (value if isinstance(value, list) else [value])
+                for key, value in spec.get('where', {}).items())]
+            if spec.get('paired'):
+                pair = spec['paired']
+                indexed = {(row[pair['index']], row[pair['arm']]): float(row[pair['value']]) for row in records}
+                ratios = [indexed[index, pair['selected']]/indexed[index, pair['original']]
+                          for index in dict.fromkeys(row[pair['index']] for row in records)
+                          if (index, pair['selected']) in indexed and (index, pair['original']) in indexed]
+                if ratios:
+                    values.append(f"{spec['label']}: {median(ratios):.6f} [{min(ratios):.6f}, {max(ratios):.6f}]"
+                                  f"; faster {sum(value < 1 for value in ratios)}/{len(ratios)}")
+            else:
+                for record in records:
+                    label = ' '.join(record[key] for key in spec['labels'])
+                    columns = spec['columns']
+                    values.append(f"{label}: {float(record[columns['median']]):.6f} "
+                                  f"[{float(record[columns['min']]):.6f}, {float(record[columns['max']]):.6f}]"
+                                  f"; n={record[columns['n']]}")
+        evidence += [folder+'/'+path for path in case.get('evidence', [])]
+        links = ' / '.join(reference(path, root, output) for path in dict.fromkeys(evidence))
+        if case.get('raw'):
+            links += ' / '+reference(case['raw'], root, output)
+        cells = [case['label'], case['configuration'], commit,
+                 '; '.join(values) or 'no committed receipt', case['limits']]
+        lines.append('| '+' | '.join(cell(value, limit=1600 if index == 3 else 420)
+                                      for index, value in enumerate(cells))+' | '+links+' |')
+    return lines+['']
+
+
 def legacy_receipts(root):
     # Only saved commands invoking documented checks qualify. Build statuses,
     # owner summaries and hand-written acceptance prose are not test verdicts.
@@ -369,8 +423,8 @@ def read_receipts(root, *, importing=False):
     return receipts
 
 
-def cell(value):
-    return str(value if value not in (None, '') else 'unrecorded').replace('|', '\\|').replace('\n', ' ')[:420]
+def cell(value, *, limit=420):
+    return str(value if value not in (None, '') else 'unrecorded').replace('|', '\\|').replace('\n', ' ')[:limit]
 
 
 def receipt_text(value):
@@ -448,7 +502,9 @@ def render(root, output, receipts):
              '`experiments/measure/function-table/config.json`; other rows use the latest dated receipt. '
              'Retained inputs do not establish a fresh rebuild or current-main acceptance. '
              'Missing metadata is unrecorded. Skips and interruptions are not passes. '
-             'A/B and verified shares are independent; placement is not an every-body call witness.', '',
+             'A/B and verified shares are independent; placement is not an every-body call witness.', '']
+    lines += use_case_table(root, output)
+    lines += [
              '| Function | Result | Cohort / scope | Kernel commit / image | Repository commit tested | UTC / seconds | Inputs | First failure | Raw receipt |',
              '|---|---|---|---|---|---|---|---|---|']
     for label, nodeid in rows:

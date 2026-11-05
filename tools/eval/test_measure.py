@@ -565,6 +565,28 @@ class Measurement(unittest.TestCase):
                                     scope='tagged/native return-value agreement', receipt='raw.json')])
             self.assertIn('Verification | passed | tagged/native return-value agreement; Finite E-tag protocol control.', text)
             self.assertIn('Design checks are pending; not a safety claim.', text)
+            # Use-case summaries read a fixed publication commit, preserve
+            # paired spreads, and exclude unmatched preflight observations.
+            case = dict(label='E4 policy', commit='published-record', directory='experiments/usecase',
+                        configuration='retained support-native configuration',
+                        limits='Handwritten policy; not a whole-AOT result', records=[
+                            dict(file='summary.csv', where=dict(metric='elapsed'), labels=['metric'],
+                                 columns=dict(median='median', min='min', max='max', n='n')),
+                            dict(file='pairs.csv', label='selected/original',
+                                 paired=dict(index='repetition', arm='selected', value='time', original='0', selected='1'))])
+            selected['use_cases'] = [case]
+            selection.write_text(json.dumps(selected))
+            published = {'experiments/usecase/summary.csv': 'metric,median,min,max,n\nelapsed,0.4,0.2,0.6,2\n',
+                         'experiments/usecase/pairs.csv': 'repetition,selected,time\n-1,0,0\n0,0,10\n0,1,5\n1,0,10\n1,1,15\n'}
+            with patch.object(functions, 'committed_text', side_effect=lambda _, commit, path: published[path]) as read:
+                text = functions.render(root, output, [])
+            self.assertIn('elapsed: 0.400000 [0.200000, 0.600000]; n=2', text)
+            self.assertIn('selected/original: 1.000000 [0.500000, 1.500000]; faster 1/2', text)
+            self.assertIn('Handwritten policy; not a whole-AOT result', text)
+            self.assertTrue(all(call.args[1] == 'published-record' for call in read.call_args_list))
+            with patch.object(functions.subprocess, 'run', return_value=SimpleNamespace(returncode=0, stdout='published bytes')) as run:
+                self.assertEqual(functions.committed_text(root, 'fixed', 'record.csv'), 'published bytes')
+            self.assertEqual(run.call_args.args[0], ['git', 'show', 'fixed:record.csv'])
 
     def test_failed_boot_and_missing_compile_receipt_are_unknown(self):
         rows = list(measure.definition_rows([dict(id='0', function='f')], {},
