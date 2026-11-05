@@ -39,29 +39,41 @@ static void plt_workers_gone(void)
  }while(plt_clock()-start<30000000000ULL);
  check("worker_threads_reaped",tasks,1);
 }
-static long plt_ring_call(struct plt_ring *r,int fd,int async,int deferred,int expected)
+static void plt_ring_submit(struct plt_ring *r,const struct io_uring_sqe *entries,
+ unsigned count,struct io_uring_cqe *results)
 {
  unsigned *tail=r->sq+r->p.sq_off.tail,*mask=r->sq+r->p.sq_off.ring_mask;
  unsigned *array=r->sq+r->p.sq_off.array,*flags=r->sq+r->p.sq_off.flags;
- unsigned index=*tail & *mask;struct io_uring_sqe *sqe=&r->sqes[index];
- memset(sqe,0,sizeof(*sqe));sqe->opcode=IORING_OP_URING_CMD;sqe->fd=fd;
- sqe->flags=async?IOSQE_ASYNC:0;sqe->cmd_op=deferred;sqe->user_data=123;
- struct l6_plt_work_payload input={1000000,expected,0};memcpy(sqe->cmd,&input,sizeof(input));
- array[index]=index;__atomic_store_n(tail,*tail+1,__ATOMIC_RELEASE);
- unsigned enter=IORING_ENTER_GETEVENTS;
- if(*flags&IORING_SQ_NEED_WAKEUP)enter|=IORING_ENTER_SQ_WAKEUP;
- long ret;do{ret=syscall(SYS_io_uring_enter,r->fd,1,1,enter,NULL,0);}while(ret<0&&errno==EINTR);
- check("worker_ring_submit",ret>=0,1);
- unsigned *head=r->cq+r->p.cq_off.head,*cqtail=r->cq+r->p.cq_off.tail;
- while(*head==__atomic_load_n(cqtail,__ATOMIC_ACQUIRE)) {
-  ret=syscall(SYS_io_uring_enter,r->fd,0,1,IORING_ENTER_GETEVENTS,NULL,0);
-  check("worker_ring_wait",ret>=0,1);
+ unsigned next=*tail;
+ for(unsigned i=0;i<count;++i) {
+  unsigned index=(next+i)&*mask;r->sqes[index]=entries[i];array[index]=index;
  }
+ __atomic_store_n(tail,next+count,__ATOMIC_RELEASE);
+ __atomic_thread_fence(__ATOMIC_SEQ_CST);
+ for(unsigned submitted=0;submitted<count;) {
+  unsigned enter=(*flags&IORING_SQ_NEED_WAKEUP)?IORING_ENTER_SQ_WAKEUP:0;
+  long ret=syscall(SYS_io_uring_enter,r->fd,count-submitted,0,enter,NULL,0);
+  if(ret<0&&errno==EINTR)continue;
+  if(ret<0){perror("io_uring submit");exit(2);}submitted+=ret;
+ }
+ unsigned *head=r->cq+r->p.cq_off.head,*cqtail=r->cq+r->p.cq_off.tail;
  unsigned *cmask=r->cq+r->p.cq_off.ring_mask;
  struct io_uring_cqe *cqes=r->cq+r->p.cq_off.cqes;
- struct io_uring_cqe cqe=cqes[*head & *cmask];
- __atomic_store_n(head,*head+1,__ATOMIC_RELEASE);
- check("worker_ring_identity",cqe.user_data,123);return cqe.res;
+ for(unsigned i=0;i<count;++i) {
+  while(*head==__atomic_load_n(cqtail,__ATOMIC_ACQUIRE)) {
+   long ret=syscall(SYS_io_uring_enter,r->fd,0,1,IORING_ENTER_GETEVENTS,NULL,0);
+   if(ret<0&&errno!=EINTR){perror("io_uring wait");exit(2);}
+  }
+  results[i]=cqes[*head&*cmask];__atomic_store_n(head,*head+1,__ATOMIC_RELEASE);
+ }
+}
+static long plt_ring_call(struct plt_ring *r,int fd,int async,int deferred,int expected)
+{
+ struct io_uring_sqe sqe={.opcode=IORING_OP_URING_CMD,.fd=fd,
+  .flags=async?IOSQE_ASYNC:0,.cmd_op=deferred,.user_data=123};
+ struct l6_plt_work_payload input={1000000,expected,0};memcpy(sqe.cmd,&input,sizeof(input));
+ struct io_uring_cqe result;plt_ring_submit(r,&sqe,1,&result);
+ check("worker_ring_identity",result.user_data,123);return result.res;
 }
 /* Existing task rule only: deferred execution receives no special policy. */
 static int plt_worker_rule(int parent)

@@ -27,6 +27,11 @@ def test_per_scope_versions_on_aot_image(request, tmp_path):
         pytest.skip('set EBPFOS_AOTDEMO_INPUTS to the prepared AOT container image')
     inputs = Path(supplied)
     root = Path(__file__).resolve().parents[2]
+    request_inputs = os.environ.get('EBPFOS_PLT_REQUEST_INPUTS')
+    if request_inputs:
+        prepared = Path(request_inputs)
+        _file_operations_scope(request, tmp_path, inputs, prepared, prepared/'ovl-fsync.o')
+        return
     library = libbpf()
     header = tmp_path/'btf-header'
     subprocess.run(['clang-18', '-O2', '-I'+str(root/'kernel/tools/lib'),
@@ -70,12 +75,7 @@ def test_per_scope_versions_on_aot_image(request, tmp_path):
                    == bytes.fromhex('0f 1f 44 00 00')
                    for address, offset in zip(entries, address_bytes(offsets, count)))
     (tmp_path/'native_types.h').write_text(subprocess.check_output([header, btf, 'ovl_fsync'], text=True))
-    source = tmp_path/'version.c'
-    source.write_text('''
-#include "native_types.h"
-int ovl_fsync(struct file *file, long long start,
-                                     long long end, int datasync) { return -11; }
-''')
+    source = Path(__file__).with_name('image_canary_version.c')
     ir, obj = tmp_path/'version.bc', tmp_path/'version.o'
     subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm',
                     '-I'+str(tmp_path), '-c', source, '-o', ir], check=True)
@@ -219,6 +219,9 @@ while ! /bin/busybox rmmod kernel_rule_fixture; do
 done
 /bin/busybox dmesg > /output/dmesg
 """
+    requests = bool(os.environ.get('EBPFOS_PLT_REQUEST_INPUTS'))
+    if requests:
+        launch = launch.replace('L6_PLT_FILE_POC=1', 'L6_PLT_REQUESTS=1'+(' L6_PLT_REQUEST_BASELINE=1' if os.environ.get('EBPFOS_PLT_REQUEST_BASELINE') == '1' else ''))
     guest(work/'file-guest', output, image, files, launch, 'process-file',
           memory_mib=2048, timeout_seconds=600, retire_staging=True,
           extra_qemu_args=('-cpu', 'host,pcid=off,la57=off'), kernel_args='pti=off')
@@ -229,6 +232,19 @@ done
     assert read('launch.rc').strip() == read('controller.rc').strip() == '0', read('controller.stderr')
     checks = list(csv.DictReader(io.StringIO(read('checks.csv'))))
     assert checks and all(row['passed'] == '1' for row in checks)
+    if requests:
+        rows = list(csv.DictReader(io.StringIO(read('requests.csv'))))
+        baseline = os.environ.get('EBPFOS_PLT_REQUEST_BASELINE') == '1'
+        assert len(rows) == (1 if baseline else 12)
+        assert all(row['iterations'] == '1000000' and row['wrong'] == '0' for row in rows)
+        if not baseline:
+            assert {row['case'] for row in rows} >= {
+                'file_selected', 'file_unselected', 'forced_async',
+                'other_process_inherited', 'rollback', 'reselected', 'detached'}
+            assert sum(row['case'].startswith('thread_') for row in rows) == 4
+        assert read('bpf-before.csv') == read('bpf-after.csv')
+        assert not any(marker in read('dmesg') for marker in ('BUG:', 'Oops:', 'WARNING:', 'Kernel panic'))
+        return
     objects = list(csv.DictReader(io.StringIO(read('file-objects.csv'))))
     assert {row['selected'] for row in objects} == {'0', '1'}
     assert len({row['identity'] for row in objects}) == len(objects)

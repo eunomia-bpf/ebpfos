@@ -53,12 +53,16 @@ def build(args):
         '--pahole', str(args.pahole), '--jobs', '2'], args.output/'aot-build.log', env)
 
 
-def prepare(args):
-    work = args.inputs.parent/'build'
+def prepare_controller(args):
     recipe = json.loads((args.inputs.parent/'timing/controller-command.json').read_text())
     recipe[recipe.index('-o')+1] = str(args.inputs/'controller')
     # Use the current kernel UAPI, including any concurrent relaxed rule ABI.
     command(recipe, args.output/'controller-build.log')
+
+
+def prepare(args):
+    prepare_controller(args)
+    work = args.inputs.parent/'build'
     shutil.copyfile(args.inputs/'aot.vmlinux', work/'vmlinux')
     exports = args.inputs/'io-uring.symvers'
     lines = [line for line in (work/'vmlinux.symvers').read_text().splitlines()
@@ -75,38 +79,79 @@ def prepare(args):
     shutil.rmtree(scratch)
 
 
+def prepare_version(args):
+    from runtime.link.pipeline import emit
+    library = next(value for value in json.loads(
+        (args.inputs.parent/'timing/controller-command.json').read_text()) if value.endswith('/libbpf.a'))
+    header_tool = args.inputs/'btf-header'
+    command(['clang-18', '-O2', '-I'+str(ROOT/'kernel/tools/lib'),
+        str(ROOT/'tools/componentizer/btf/btf_header.c'), library, '-lelf', '-lz', '-lzstd',
+        '-o', str(header_tool)], args.output/'header-tool.log')
+    with (args.inputs/'native_types.h').open('w') as out, (args.output/'header.log').open('w') as err:
+        subprocess.run([str(header_tool), str(args.inputs/'aot.vmlinux'), 'ovl_fsync'],
+                       cwd=ROOT, stdout=out, stderr=err, check=True)
+    ir, load, obj = (args.inputs/name for name in ('ovl-fsync.bc', 'ovl-fsync-load.bc', 'ovl-fsync.o'))
+    command(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm', '-I'+str(args.inputs),
+        '-c', str(ROOT/'runtime/tests/image_canary_version.c'), '-o', str(ir)], args.output/'version-ir.log')
+    command([str(args.function_inputs/'census-unit'), str(ir), 'ovl_fsync', str(load)],
+            args.output/'version-load.log')
+    emit(args.inputs, load, obj, codegen=str(args.function_inputs/'bpf-codegen'))
+    if args.paired_inputs:
+        for name in ('controller', 'ovl-fsync.o'):
+            shutil.copyfile(args.inputs/name, args.paired_inputs/name)
+
+
 def boots(args):
     records = []
     for boot in range(1, args.boots+1):
-        wait_for_guest_memory('PLT worker KVM', minimum=12)
-        out = args.output/'boots'/str(boot)
-        out.mkdir(parents=True, exist_ok=True)
-        scratch = args.scratch/'worker-kvm'
-        env = dict(os.environ, EBPFOS_KERNEL_RULE_INPUTS=str(args.inputs), EBPFOS_PLT_WORKERS='1')
-        (out/'host-boot-id').write_text(Path('/proc/sys/kernel/random/boot_id').read_text())
-        start = time.time()
-        argv = [sys.executable, '-m', 'pytest', '--guest',
-            '--kernel-image='+str(args.inputs/'aot.bzImage'), '--guest-results='+str(out),
-            '--basetemp='+str(scratch), '-q',
-            'runtime/tests/test_kernel_rule_kvm.py::test_task_entry_versions']
-        try:
-            command(argv, out/'pytest.log', env)
-            records.append(dict(boot=boot, rc=0, seconds=time.time()-start))
-        finally:
-            (args.output/'boots.json').write_text(json.dumps(records, indent=2)+'\n')
-            if scratch.exists():
-                shutil.rmtree(scratch)
-        print('WORKERS', records[-1], flush=True)
+        routes = [('candidate', args.inputs)]
+        if args.paired_inputs:
+            routes.append(('baseline', args.paired_inputs))
+            if boot % 2:
+                routes.reverse()
+        for route, inputs in routes:
+            wait_for_guest_memory('PLT '+args.case+' KVM', minimum=12)
+            out = args.output/'boots'/(str(boot)+'-'+route if args.paired_inputs else str(boot))
+            out.mkdir(parents=True, exist_ok=True)
+            scratch = args.scratch/(args.case+'-kvm')
+            env = dict(os.environ, EBPFOS_KERNEL_RULE_INPUTS=str(inputs))
+            test = 'runtime/tests/test_kernel_rule_kvm.py::test_task_entry_versions'
+            if args.case == 'workers':
+                env['EBPFOS_PLT_WORKERS'] = '1'
+            else:
+                env.update(EBPFOS_AOTDEMO_INPUTS=str(args.function_inputs),
+                    EBPFOS_PLT_REQUEST_INPUTS=str(inputs), EBPFOS_AOTDEMO_BTF=str(inputs/'aot.vmlinux'))
+                if route == 'baseline':
+                    env['EBPFOS_PLT_REQUEST_BASELINE'] = '1'
+                else:
+                    env.pop('EBPFOS_PLT_REQUEST_BASELINE', None)
+                test = 'runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image'
+            (out/'host-boot-id').write_text(Path('/proc/sys/kernel/random/boot_id').read_text())
+            start = time.time()
+            argv = [sys.executable, '-m', 'pytest', '--guest',
+                '--kernel-image='+str(inputs/'aot.bzImage'), '--guest-results='+str(out),
+                '--basetemp='+str(scratch), '-q', test]
+            try:
+                command(argv, out/'pytest.log', env)
+                records.append(dict(boot=boot, route=route, rc=0, seconds=time.time()-start))
+            finally:
+                (args.output/'boots.json').write_text(json.dumps(records, indent=2)+chr(10))
+                if scratch.exists():
+                    shutil.rmtree(scratch)
+            print(args.case.upper(), records[-1], flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('step', choices=('build', 'prepare', 'boots'))
+    parser.add_argument('step', choices=('build', 'prepare_controller', 'prepare', 'prepare_version', 'boots'))
     parser.add_argument('--inputs', type=Path, default=Path('/workspaces/plt-inputs/continuation'))
     parser.add_argument('--aot-inputs', type=Path, default=Path('/workspaces/AOTDEMO-inputs'))
     parser.add_argument('--output', type=Path, default=ROOT/'results/plt-poc-2026-11-04/workers-current')
     parser.add_argument('--scratch', type=Path, default=Path('/var/tmp/plt-poc'))
     parser.add_argument('--pahole', type=Path, default=Path('/workspaces/IMAGE-inputs/pahole'))
+    parser.add_argument('--case', choices=('workers', 'requests'), default='workers')
+    parser.add_argument('--paired-inputs', type=Path)
+    parser.add_argument('--function-inputs', type=Path, default=Path('/workspaces/plt-inputs/function-inputs'))
     parser.add_argument('--boots', type=int, default=5)
     args = parser.parse_args()
     args.inputs.mkdir(parents=True, exist_ok=True)
