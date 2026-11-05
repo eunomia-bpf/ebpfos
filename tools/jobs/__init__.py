@@ -84,7 +84,7 @@ def submit(spec, *, home=HOME, after=()):
         identity = client(home, 'add', '--stashed', '--print-task-id', '--group',
                           spec.get('group', 'heavy'), '--priority', spec['priority'],
                           '--label', key, '--working-directory', ROOT,
-                          *[arg for identity in after for arg in ('--after', identity)], command).strip()
+                          *[arg for identity in after for arg in ('--after', identity)], '--', command).strip()
         _atomic_path, _atomic_text = request, json.dumps(dict(spec, task=identity, key=key))
         _atomic_path = Path(_atomic_path)
         _atomic_path.parent.mkdir(parents=True, exist_ok=True)

@@ -270,7 +270,7 @@ def adapter(args):
         spec = dict(command=[sys.executable, '-m',
             'experiments.pipeline.pueue_probe', 'limit-task', '--root', str(root)],
             cwd=str(Path.cwd()), lane='REPRO', group='heavy', priority=1)
-        identity, request = submit(spec, home=root)
+        identity, request = submit(spec, home=root, after=[first['job']])
         old_group = started()
         assert old_group != os.getpgrp()
         try:
