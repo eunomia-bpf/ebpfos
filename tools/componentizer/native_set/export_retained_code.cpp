@@ -99,7 +99,7 @@ int main(int argc,char **argv) {
     SmallVector<DILocalVariable *,5> variables(body?body->arg_size():0,nullptr);
     bool valid=body && !body->isDeclaration() && scope && scope->getType() &&
         scope->getType()->getTypeArray().size()==body->arg_size()+1 &&
-        body->getCallingConv()==CallingConv::C && !body->isVarArg() && body->arg_size()<=5 &&
+        body->getCallingConv()==CallingConv::C && !body->isVarArg() &&
         !body->getAddressSpace() && !body->hasFnAttribute(Attribute::Naked) &&
         !body->hasPrefixData() && !body->hasPrologueData() && !body->hasPersonalityFn() &&
         primitive(body->getReturnType(),true);

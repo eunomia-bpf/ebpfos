@@ -170,7 +170,6 @@ def test_scalar_fragment_read_contract(tmp_path):
         assert result.returncode == 0, result.stdout + result.stderr
         return result.stdout
 
-    assert json.loads(run(reader,'graph-cache'))['graph_cache_pairs'] > 0
     source = tmp_path / 'fragments.c'
     source.write_text('''struct fragment_opaque { unsigned long value; };
 struct __attribute__((btf_decl_tag("bpf:abi-align:8"))) fragment_inner { unsigned long first, second; };

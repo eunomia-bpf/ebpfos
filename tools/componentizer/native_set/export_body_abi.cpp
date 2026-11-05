@@ -265,7 +265,7 @@ int main(int argc, char **argv) {
     }
     bool abi = !body->isVarArg() && (body->getCallingConv() == CallingConv::Fast ||
         body->getCallingConv() == CallingConv::C) &&
-        body->arg_size() <= 5 && registers(body->getReturnType(), true);
+        registers(body->getReturnType(), true);
     for (Argument &arg : body->args()) abi &= registers(arg.getType());
     if (mapping) {
       abi &= registerType(dyn_cast_or_null<DIType>(types[0]), body->getReturnType());
@@ -297,7 +297,6 @@ int main(int argc, char **argv) {
           native->getDataLayout().isLittleEndian() &&
           native->getDataLayout().getPointerSizeInBits() == 64 &&
           !native->getDataLayout().isNonIntegralAddressSpace(0) &&
-          parameters.size() <= 5 &&
           !body->hasFnAttribute(Attribute::AllocSize) && scope->getAnnotations().empty();
       for (DINode *node : scope->getRetainedNodes())
         if (auto *variable = dyn_cast<DILocalVariable>(node))

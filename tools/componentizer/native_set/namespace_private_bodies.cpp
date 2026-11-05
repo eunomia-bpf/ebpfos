@@ -82,7 +82,7 @@ static int replay(int argc,char **argv,LLVMContext &context,Module *sharedSource
     // Retention can recover its missing BTF without making a private alias.
     bool publicName=source && body && body->hasExternalLinkage() && split.first==split.second;
     bool supported=body && !body->isDeclaration() && (body->hasLocalLinkage() || publicName) && !body->isVarArg() &&
-      body->getCallingConv()==CallingConv::C && (source || body->arg_size()<=5) && scope && scope->getType() &&
+      body->getCallingConv()==CallingConv::C && scope && scope->getType() &&
       scope->getName()==split.first && scope->getType()->getTypeArray().size()==body->arg_size()+1 &&
       !body->hasFnAttribute(Attribute::Naked);
     auto word=[](Type*t){return t->isPointerTy()||(t->isIntegerTy()&&t->getIntegerBitWidth()<=64);};

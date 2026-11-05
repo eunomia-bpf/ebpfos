@@ -178,7 +178,7 @@ static bool exportPromotedFields(Module &module,Function &body,Function &source,
       !sameFile(scope->getFile(),sourceScope->getFile()) || !sourceIdentity ||
       scope->getLine()!=sourceScope->getLine() || body.isVarArg() || source.isVarArg() ||
       body.getReturnType()!=source.getReturnType() || !primitive(body.getReturnType(),true) ||
-      body.arg_size()>5 || source.arg_size()>5 || body.getAddressSpace() || source.getAddressSpace() ||
+      body.getAddressSpace() || source.getAddressSpace() ||
       !ordinary(body.getAttributes()) || !ordinary(source.getAttributes()) ||
       body.hasFnAttribute(Attribute::AllocSize) || source.hasFnAttribute(Attribute::AllocSize) ||
       body.hasFnAttribute(Attribute::Naked) || !scope->getAnnotations().empty() || !sourceScope->getAnnotations().empty() ||
@@ -332,7 +332,7 @@ int main(int argc,char **argv) {
         body->hasFnAttribute(Attribute::Naked) || body->getAddressSpace() || !ordinary(body->getAttributes()) ||
         (body->getCallingConv()!=CallingConv::C && body->getCallingConv()!=CallingConv::Fast) ||
         (original->getCallingConv()!=CallingConv::C && original->getCallingConv()!=CallingConv::Fast) ||
-        body->arg_size()!=original->arg_size() || body->arg_size()>5 ||
+        body->arg_size()!=original->arg_size() ||
         body->getReturnType()!=original->getReturnType() || !primitive(body->getReturnType(),true)) {
       refuse("unsupported original/source ABI");continue;
     }

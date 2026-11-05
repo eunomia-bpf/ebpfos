@@ -46,6 +46,7 @@ int main(int argc,char **argv) {
   std::map<unsigned,std::vector<btf_var_secinfo>> retained;
   std::map<unsigned,unsigned> extents;
   std::map<unsigned,bool> uniqueRecords;
+  std::map<std::string,unsigned> newSections;
   for(unsigned s=1;s<btf__type_cnt(fresh.data);++s) {
     auto *area=fresh.type(s);if(!btf_is_datasec(area))continue;
     std::string section=fresh.name(s);
@@ -53,27 +54,35 @@ int main(int argc,char **argv) {
         section.rfind(".tdata",0)==0 || section.rfind(".tbss",0)==0 ||
         section.find("percpu")!=std::string::npos)continue;
     auto sections=old.find(BTF_KIND_DATASEC,section);
-    if(sections.size()!=1) {
+    if(sections.size()>1) {
       if(retainedStorage) {
         for(unsigned sec:sections) {retained[sec]={};extents[sec]=0;}
         fprintf(stderr,"omitted ambiguous retained section %s\n",section.c_str());
       }
       continue;
     }
-    unsigned sec=sections.front();auto *oldArea=old.type(sec);
     uint64_t extent;
     if(!locals.sectionExtent(section,extent) || extent>UINT32_MAX) {
-      if(retainedStorage && btf_vlen(oldArea)) {
+      if(retainedStorage && !sections.empty()) {
+        unsigned sec=sections.front();
         retained[sec]={};extents[sec]=0;
         fprintf(stderr,"omitted unresolved retained section %s\n",section.c_str());
       }
       continue;
     }
+    // Original images can retain nominal types without allocation sections.
+    // Share the same final section emitter used by recovered scalar storage.
+    unsigned sec;
+    if(sections.empty()) {
+      auto [where,inserted]=newSections.try_emplace(section,UINT32_MAX-newSections.size());
+      sec=where->second;
+    } else sec=sections.front();
+    auto *oldArea=sections.empty()?nullptr:old.type(sec);
     // Section coordinates are link output, not part of a nominal type ABI.
     // Rebase every retained allocation by exact symbol and extent before
     // admitting new descriptions; never guess a displacement or resize one.
     std::vector<btf_var_secinfo> live;bool valid=true;
-    for(unsigned k=0;k<btf_vlen(oldArea);++k) {
+    for(unsigned k=0;oldArea && k<btf_vlen(oldArea);++k) {
       auto c=btf_var_secinfos(oldArea)[k];auto *var=old.type(c.type);uint64_t offset;
       if(!var || !btf_is_var(var) || !native_set::allocatedStorageExtent(old,var->type,c.size)) {
         valid=false;break;
@@ -110,10 +119,12 @@ int main(int argc,char **argv) {
       std::string name=fresh.name(c.type);
       unsigned linkage=btf_var(var)->linkage;
       bool flexible=native_set::flexibleStorageElement(fresh,var->type,c.size);
-      auto allocation=locals.namedAllocation(name,c.size);
-      bool identity=flexible ? allocation && allocation->section==section && allocation->offset==c.offset :
+      auto allocation=linkage==BTF_VAR_GLOBAL_ALLOCATED ?
+          locals.externalAllocation(name,c.size):locals.namedAllocation(name,c.size);
+      bool identity=(linkage==BTF_VAR_GLOBAL_ALLOCATED || flexible) ?
+          allocation && allocation->section==section && allocation->offset==c.offset :
           locals.matches(name,section,c.offset,c.size);
-      if((linkage!=BTF_VAR_STATIC && !(linkage==BTF_VAR_GLOBAL_ALLOCATED && flexible)) || !old.find(BTF_KIND_VAR,name).empty() ||
+      if((linkage!=BTF_VAR_STATIC && linkage!=BTF_VAR_GLOBAL_ALLOCATED) || !old.find(BTF_KIND_VAR,name).empty() ||
           fresh.find(BTF_KIND_VAR,name).size()!=1 || selected.count(name) ||
           !identity || !native_set::allocatedStorageExtent(fresh,var->type,c.size) || fresh.storageDeclTags.count(c.type))continue;
       auto *root=fresh.type(var->type);if(!root)continue;
@@ -173,7 +184,6 @@ int main(int argc,char **argv) {
       printf("%s\t%u\t%s\t%u\t%u\t%u\n",name.c_str(),id,section.c_str(),c.offset,c.size,match);
     }
   }
-  std::map<std::string,unsigned> newSections;
   auto computed=native_set::computedScalarVariables(argv[1],old,locals);
   if(!sourceStorage.empty())for(auto scalar:native_set::sourceScalarVariables(
       sourceStorage.str().c_str(),freshStorage || retainedStorage?argv[2]:argv[1],locals,
