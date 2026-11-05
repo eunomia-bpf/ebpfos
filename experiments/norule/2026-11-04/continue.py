@@ -54,7 +54,11 @@ def commit(repo, edits, title):
     git(repo, 'update-index', '--index-info', input=''.join(entries).encode(), env=env)
     tree = git(repo, 'write-tree', env=env).strip()
     new = git(repo, 'commit-tree', tree, '-p', old, '-m', 'NORULE: ' + title).strip()
-    git(repo, 'update-ref', 'HEAD', new, old)
+    try:git(repo, 'update-ref', 'HEAD', new, old)
+    except subprocess.CalledProcessError:
+        if git(repo, 'rev-parse', 'HEAD').strip()==old:raise
+        Path(index).unlink(missing_ok=True)
+        return commit(repo,edits,title)
     # Apply just our semantic deletion to both the live file and the existing
     # default-index blob. Other lanes' staged/unstaged changes remain in place.
     for path in content:
