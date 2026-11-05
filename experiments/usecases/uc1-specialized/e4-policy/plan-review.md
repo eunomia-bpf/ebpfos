@@ -1,0 +1,3 @@
+# Plan review
+
+Fresh read-only reviewer e4_plan_review admits this as decisive with limits. Sparse prefetch may hide synchronous latency but need not reduce I/Os against FADV_RANDOM. Count sectors and requests separately and include speculative tail. Disable fio's implicit advice, run RANDOM explicitly, use a random peer to expose accidental global selection, and report guest device rather than physical-media counts. Existing force_page_cache_ra handles EOF/locking, so add no guard. Retained old support versus fresh O2 stock would not isolate support cost; use the matched requested driver-enabled configuration instead. Publisher receipts alone do not prove changed-body execution.
