@@ -677,36 +677,44 @@ def lower_stages(build, source, work, logdir, planned, stage_complete=None):
 
 
 def lower_pipeline(build, source, work, logdir, planned):
-    """Run consecutive LLVM stages once; replay failures for stage attribution."""
-    plugins = dict.fromkeys(p for _, names, _ in planned for p in names)
-    # Preserve each module/function pass-manager boundary. The O2 extension
-    # plugins keep their original registration order (memory, cttz, returns).
-    # Separate opt invocations started every stage with fresh analyses.
-    passes = ','.join('module('+passes+'),invalidate<all>' for _, _, passes in planned)
-    output = final_lowered_unit(work, planned)
-    command = ['opt-18', *['-load-pass-plugin='+str(build/(p+'.so')) for p in plugins],
-               '-passes='+passes, source, '-o', output]
-    log = logdir/'pipeline.gz'
-    if CACHE is not None:
-        CACHE.materialize(source)
-    try:
-        rc, text = invoke(command, log, lowering_environment(
-            build, ','.join(passes for _, _, passes in planned)), timeout=None)
-    except OSError:
-        return lower_stages(build, source, work, logdir, planned)
-    if rc:
-        output.unlink(missing_ok=True)
-        return lower_stages(build, source, work, logdir, planned)
-    # Terminal outcome storage consumes a receipt for every logical stage.
-    # Each receipt names the actual combined command, never a fictitious
-    # per-stage invocation. Preserve its diagnostics in the shared receipt.
-    receipt = log.read_bytes()
-    for stage, _, _ in planned:
-        (logdir/(stage+'.gz')).write_bytes(receipt)
-    output_object = work/'program.o'
-    rc, text = emit_unit('lower/codegen', build, output, output_object,
+    """Combine LLVM stages, reopening opt at the x86-to-BPF target boundary."""
+    # opt constructs its target machine before running any pass. Assembly
+    # changes the module triple/layout to BPF, so the remaining transformations
+    # must start with that target, just as their separate invocations did.
+    boundary = next((i+1 for i, (name, _, _) in enumerate(planned)
+                     if name == 'assembly'), len(planned))
+    current = source
+    for group in (planned[:boundary], planned[boundary:]):
+        if not group:
+            continue
+        plugins = dict.fromkeys(p for _, names, _ in group for p in names)
+        # Keep pass-manager and fresh-analysis boundaries, plus the original
+        # O2 extension-plugin registration order (memory, cttz, returns).
+        passes = ','.join('module('+passes+'),invalidate<all>' for _, _, passes in group)
+        output = final_lowered_unit(work, group)
+        command = ['opt-18', *['-load-pass-plugin='+str(build/(p+'.so')) for p in plugins],
+                   '-passes='+passes, current, '-o', output]
+        log = logdir/(group[-1][0]+'-pipeline.gz')
+        if CACHE is not None:
+            CACHE.materialize(current)
+        try:
+            rc, text = invoke(command, log, lowering_environment(
+                build, ','.join(passes for _, _, passes in group)), timeout=None)
+        except OSError:
+            return lower_stages(build, source, work, logdir, planned)
+        if rc:
+            output.unlink(missing_ok=True)
+            return lower_stages(build, source, work, logdir, planned)
+        # Terminal outcome storage consumes a receipt per logical stage.
+        # Each names its actual combined invocation and diagnostics.
+        receipt = log.read_bytes()
+        for stage, _, _ in group:
+            (logdir/(stage+'.gz')).write_bytes(receipt)
+        current = output
+    output = work/'program.o'
+    rc, text = emit_unit('lower/codegen', build, current, output,
                          logdir/'codegen.gz', defer_outputs=True)
-    return ('codegen', text, None) if rc else ('compiled', '', output_object)
+    return ('codegen', text, None) if rc else ('compiled', '', output)
 
 
 def lowering_environment(build, passes):
