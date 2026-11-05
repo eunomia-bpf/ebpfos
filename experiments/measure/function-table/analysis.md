@@ -13,13 +13,18 @@ Its receipt inventory is [results.csv](results.csv); the short current view is
 Validation uses the existing measurement test item budget, replacing the
 placement-only item with placement plus receipt-publication controls. The raw
 focused test result is
-[host-junit.xml](../../../results/measure-function-table/host-junit.xml).
+[final-host-junit.xml](../../../results/measure-function-table/final-host-junit.xml).
 It covers missing receipts, real saved command/status intake, first failure,
 setup skips, later failed attempts, preserved draft identity, deterministic
 refresh, JUnit intake and a measured zero verified share. Existing measurement
 controls exercise the unchanged six-number pipeline. No new KVM execution is
 claimed for this reporting change; existing KVM receipts are inputs, not a
 replayed test. TEST retains ownership of actual function-check execution.
+The earlier [failed test receipt](../../../results/measure-function-table/host-junit.xml)
+exposed a copied undated legacy status outranking a dated failed execution.
+The corrected ordering prefers execution timestamps, using filesystem time
+only among undated legacy receipts; the focused regression is retained in
+[receipt-order-junit.xml](../../../results/measure-function-table/receipt-order-junit.xml).
 
 Limits: older receipts often omit tested commits, execution dates or freshness.
 Those fields remain unrecorded; current Git HEAD never fills a historical

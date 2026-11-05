@@ -455,6 +455,22 @@ class Measurement(unittest.TestCase):
             (measured.parent/'today.csv').write_text('record,metric,value,cause\nsummary,definitions,2,\nsummary,verified,0,\n')
             functions.refresh(root)
             self.assertIn('Rung 1 verified share | passed; 0/2', output.read_text())
+            journal = root/'child-events.jsonl'
+            token = functions.ACTIVE.set(None)
+            try:
+                with patch.dict('os.environ', EBPFOS_FUNCTION_EVENTS=str(journal)):
+                    functions.observe('guest', image='actual-retained-image', raw=str(raw), label='guest', input_use='retained')
+            finally:
+                functions.ACTIVE.reset(token)
+            self.assertEqual(json.loads(journal.read_text())['image'], 'actual-retained-image')
+            state['event_journal'] = str(journal)
+            with patch.object(function_receipts, 'ROOT', root), patch.object(function_receipts, 'git_state', return_value={}):
+                function_receipts.finish(item, state, 0)
+            self.assertEqual(state['images'][0]['image'], 'actual-retained-image')
+            state['phases'] = [dict(when=phase, outcome='passed', failure='') for phase in ('setup', 'call')]
+            with patch.object(function_receipts, 'ROOT', root), patch.object(function_receipts, 'git_state', return_value={}):
+                function_receipts.finish(item, state, 0)
+            self.assertEqual(state['outcome'], 'interrupted')
 
     def test_failed_boot_and_missing_compile_receipt_are_unknown(self):
         rows = list(measure.definition_rows([dict(id='0', function='f')], {},

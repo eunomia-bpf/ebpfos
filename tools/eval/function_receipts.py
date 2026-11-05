@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 import gzip
 import hashlib
 import json
+import os
 from pathlib import Path
 import time
 
@@ -19,6 +20,16 @@ def pytest_runtest_protocol(item, nextitem):
     started = datetime.now(timezone.utc).isoformat()
     state = dict(producer='pytest:function_check', nodeid=item.nodeid, timestamp=started,
                  observations=[], phases=[], images=[])
+    key = hashlib.sha256(item.nodeid.encode()).hexdigest()[:16]
+    receipt = ROOT/'results/function-checks'/started.replace(':', '')/(key+'.json')
+    journal = receipt.with_suffix('.jsonl')
+    previous_journal = os.environ.get('EBPFOS_FUNCTION_EVENTS')
+    try:
+        journal.parent.mkdir(parents=True, exist_ok=True)
+        os.environ['EBPFOS_FUNCTION_EVENTS'] = str(journal)
+        state['event_journal'] = str(journal)
+    except OSError:
+        pass
     try:
         state['repository'] = git_state(ROOT)
     except Exception:
@@ -30,6 +41,10 @@ def pytest_runtest_protocol(item, nextitem):
         yield
     finally:
         ACTIVE.reset(token)
+        if previous_journal is None:
+            os.environ.pop('EBPFOS_FUNCTION_EVENTS', None)
+        else:
+            os.environ['EBPFOS_FUNCTION_EVENTS'] = previous_journal
         try:
             finish(item, state, before)
             refresh_after_receipt()
@@ -45,9 +60,16 @@ def finish(item, state, before):
     failures = [phase for phase in phases if phase['outcome'] == 'failed']
     state['outcome'] = ('failed' if failures else 'skipped' if any(
         phase['outcome'] == 'skipped' for phase in phases) else
-        'passed' if any(phase['when'] == 'call' for phase in phases) else 'interrupted')
+        'passed' if {phase['when'] for phase in phases} == {'setup', 'call', 'teardown'} else 'interrupted')
     state['first_failure'] = failures[0]['failure'] if failures else ''
     events = state['observations']
+    journal = Path(state.get('event_journal', ''))
+    if journal.is_file():
+        for line in journal.read_text().splitlines():
+            try:
+                events.append(json.loads(line))
+            except ValueError:
+                continue
     uses = sorted({event['input_use'] for event in events if 'input_use' in event})
     state['input_use'] = '+'.join(uses) if uses else 'unrecorded'
     state['images'] = [event for event in events if event['kind'] == 'guest']
@@ -71,3 +93,9 @@ def pytest_runtest_makereport(item, call):
         state['phases'].append(dict(when=report.when, outcome=report.outcome,
                                    seconds=report.duration,
                                    failure=str(report.longrepr) if report.failed else ''))
+
+
+def pytest_sessionfinish(session, exitstatus):
+    # A focused TEST run can finish after an older producer wrote its legacy
+    # receipt. Refresh those rows too, without rerunning either check.
+    refresh_after_receipt()

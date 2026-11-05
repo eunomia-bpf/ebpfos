@@ -13,6 +13,7 @@ and status pairs are read without executing them, and never supply an invented
 commit or execution date. A skipped or interrupted test is not a pass.
 The receipt retains setup/call/teardown, the first failure, runner HEAD and
 draft paths, actual guest image paths/versions and fresh/retained stage use.
+Subprocess observations join the same per-check JSONL journal automatically.
 The kernel commit is unrecorded when the input image has no build receipt;
 the current kernel checkout is never substituted for a retained guest's commit.
 The page is a local generated publication; commit its changed rows through
