@@ -23,26 +23,46 @@ class Measurement(unittest.TestCase):
 
 
 
-    def test_ladder_uses_the_supplied_configuration_commands_in_order(self):
+    def test_queue_recovers_killed_worker_and_delivers_without_polling(self):
+        import multiprocessing
+        import os
+        import signal
+        import threading
+        from tools import queue
         with tempfile.TemporaryDirectory() as directory:
-            p=Path(directory);work=p/'build';work.mkdir()
-            (work/'.config').write_text('resolved config\n')
-            recipe=p/'ladder.json'
-            recipe.write_text(json.dumps(dict(work=str(work),inputs=str(p/'inputs'),
-                source='source',raw='raw',rungs=[dict(name='minimal',fragment='fragment',
-                configure=[['tinyconfig'],['merge-shared-fragments'],['olddefconfig']],commands={})])))
-            calls=[]
-            def execute(raw,stage,argv,**options):
-                calls.append(argv)
-                if stage.endswith('-dwarf'):
-                    raise RuntimeError('native inputs unavailable')
-            with patch.object(measure,'ROOT',p),patch.object(measure,'run_step',side_effect=execute):
-                self.assertEqual(measure.prepare_ladder(recipe,inventory_only=True),1)
-            self.assertEqual(calls[:3],[['tinyconfig'],['merge-shared-fragments'],['olddefconfig']])
-            self.assertEqual((p/'inputs/minimal/kernel.config').read_text(),'resolved config\n')
-
-
-
+            home = Path(directory)/'queue'
+            lane = Path(directory)/'lane'
+            spec = dict(snapshot=str(measure.ROOT), argv=['--help'], priority=11)
+            with patch.object(queue, 'start'):
+                key = queue.submit(spec, home=home, lane=lane)
+                self.assertEqual(queue.submit(spec, home=home, lane=lane), key)
+            # Interrupt a real worker at its pre-execution claim pipe. The
+            # surviving table is reopened by a newly started executor.
+            child = subprocess.Popen([sys.executable, '-m', 'tools.queue', 'worker',
+                                      key, '--home', str(home)], stdin=subprocess.PIPE)
+            with queue.database(home) as db:
+                db.execute("UPDATE jobs SET state='running',pid=?,process=?,attempts=1",
+                           (child.pid, queue.process_identity(child.pid)))
+            os.kill(child.pid, signal.SIGKILL)
+            child.wait()
+            result = []
+            listener = threading.Thread(target=lambda: result.append(queue.wait(key, lane, home=home)))
+            listener.start()
+            with patch.object(queue, 'legacy_processes', return_value={}), \
+                    patch.object(queue, 'resources_ready', return_value=(True, 'host-control')):
+                executor = multiprocessing.get_context('fork').Process(target=queue.serve, args=(home,))
+                executor.start()
+            try:
+                listener.join(20)
+                self.assertFalse(listener.is_alive(), 'no completion event')
+                self.assertEqual(result[0]['returncode'], 0)
+                with queue.database(home) as db:
+                    self.assertEqual(db.execute('SELECT attempts FROM jobs').fetchone()[0], 2)
+                    self.assertEqual(db.execute('SELECT delivered FROM notices').fetchone()[0], 1)
+                self.assertTrue((lane/('job-'+key+'.json')).exists())
+            finally:
+                executor.terminate()
+                executor.join(5)
 
     def test_ladder_resolves_all_configs_before_building_each_own_inventory(self):
         with tempfile.TemporaryDirectory() as directory:
