@@ -172,3 +172,6 @@ packed-runtime-prepare,pass,1430.6358607467264,results/link-runtime-packed-deliv
 packed-runtime-global-sequence-kvm,pass,8.361091217957437,results/link-runtime-packed-delivery-20261105/finite/sequence-kvm-status.json
 packed-runtime-global-state-kvm,pass,22.868453568778932,results/link-runtime-packed-delivery-20261105/finite/state-kvm-status.json
 packed-runtime-complete-kvm,fail-object-extern-section-before-publication,142.63758975546807,results/link-runtime-packed-delivery-20261105/full-runtime-status.json
+native-extern-section-host,pass,17.19,results/link-runtime-extern-sections-20261105/host.xml
+native-extern-section-kvm-oracle-initial,fail-native-oracle-link,10.46,results/link-runtime-extern-sections-20261105/kvm.xml
+native-extern-section-private-callee-kvm,pass,27.159,results/link-runtime-extern-sections-20261105/kvm-final.xml

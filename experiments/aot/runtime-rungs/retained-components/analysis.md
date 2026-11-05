@@ -690,3 +690,19 @@ The shared component preparer now uses the existing `pack_object` path: LLVM rem
 | Complete packed runtime attempt | Guest receives the packed object; fails before publication because `_printk` has no extern DATASEC membership | same run, `full-runtime/linked/owner.stderr.gz`, `full-runtime-status.json` |
 
 Limits and conclusion: packed delivery is qualified through actual Source publication, execution and restoration in the finite matching guests, each2048MiB. The complete composition now passes, and the complete runtime attempt reaches libbpf object intake. Its next failure is more specific than missing kernel BTF: the object's `_printk` BTF function exists, but `find_extern_sec_btf_id` returns-ENOENT because its native declaration has no `.ksyms` section. Complete loading, publication and inline-holder closure remain open. The full guest error is retained honestly; no coverage numbers or complete execution pass are claimed. MEASURE owns the six numbers and LIVE retains AOT live replacement.
+
+## Native extern metadata through retained packaging, 2026-11-05
+
+Question: can retained lowered units keep their native import declarations loadable through final component packaging?
+
+Setup: the complete packed ftrace runtime stops before publication at the object containing `zhaoxin_arch_events_quirk`: its `_printk` BTF FUNC exists without DATASEC membership. The retained lowered IR has an ordinary hidden native declaration without a section. Original Source extraction already normalizes such declarations, but retained-unit composition bypasses extraction. The shared final packager now applies that existing representation to every nonintrinsic declaration: `.ksyms`, external linkage unless weak, default visibility and nonlocal binding. This adds metadata, not a refusal, call-path operation or runtime check.
+
+The existing host component case now retains an ordinary native import alongside its private compiled callee and checks the emitted section. The existing private-callee KVM fixture supplies an unannotated `_copy_from_user` declaration and calls it with zero length, then compares actual exported/JIT execution with native. Its guest is the retained Linux7.1.8 Native1 image,2048MiB; this finite exporter fixture is separate from the newer ftrace complete-runtime cohort. The first test run reaches export but its native comparison fails to link because the host stub was placed in the adjacent case; the corrected fixture passes.
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Existing retained-component host case | Pass,17.19s | `results/link-runtime-extern-sections-20261105/host.xml` |
+| Initial KVM fixture | Native comparison link fails,10.46s; no parity claim | same run, `kvm.xml` |
+| Corrected private-callee KVM | Pass,27.159s pytest window; actual compiled/native outputs agree | same run, `kvm-final.xml`, `kvm-final/guest-import-closure/` |
+
+Limits and conclusion: the generic native extern metadata path passes focused host and real KVM execution. The complete `_printk` failure remains a full-transaction retry obligation, not a complete-pass claim. The committed continuation can reuse completed Source/catalog inputs while rebuilding both the linker and final packager; it avoids replaying Source solely because its new worker budget is six. Full runtime loading/publication remains pending; no measurement or AOT-live claim is made.

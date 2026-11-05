@@ -281,6 +281,14 @@
     "guest_memory_mib": 2048,
     "scope": "Existing packed-object route and producer delivery manifest; focused host and finite matching global KVM pass. Complete composition passes; packed full guest next fails on missing extern DATASEC membership before publication. No coverage measurement or complete runtime acceptance."
   },
+  "native_extern_sections_20261105": {
+    "raw": "results/link-runtime-extern-sections-20261105",
+    "host": "tools/eval/whole_image/test_component_census.py::test_component_object_keeps_entries_and_private_members",
+    "kvm": "runtime/tests/test_section_metadata_kvm.py::test_in_place_guest_import_closure_executes_compiled_callees",
+    "kernel": "/workspaces/nums-inputs/build/runtime-native/native.bzImage",
+    "guest_memory_mib": 2048,
+    "scope": "Generic native extern section normalization passes focused retained-component host and KVM execution. Complete matching ftrace runtime awaits recomposition with the corrected packager."
+  },
   "native1_ftrace_global_probe_20261104": {
     "raw": "results/link-native1-ftrace-20261104",
     "inputs": "/workspaces/nums-inputs/build/runtime-native-ftrace",

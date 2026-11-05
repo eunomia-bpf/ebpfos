@@ -1,7 +1,7 @@
 """Continue this retained Native1 runtime experiment through shared modules.
 
 This is experiment orchestration, not another compiler or publication path.
-Run each phase explicitly; only ``full`` starts complete composition.
+Run each phase explicitly; ``full`` or ``compose_full`` starts complete composition.
 """
 import argparse
 import csv
@@ -227,11 +227,19 @@ def full(inputs, raw, scratch):
     for source in sources[1:]:
         argv += ['--source-module', source]
     run_step(raw, 'full-discovery', argv, resume=True, minimum_memory=12)
+    compose_full(inputs, raw, scratch)
+
+
+def compose_full(inputs, raw, scratch):
+    # Reuse completed Source/catalog inputs when final packaging changes.
+    compiled = inputs/'full-compiled'
+    catalog = inputs/'full-catalog/catalog.json'
     os.environ['EBPFOS_TEST_TOOLS'] = str(scratch/'tools')
     from tests.toolchain import build
     recipe = json.loads((inputs/'finite-compose.json').read_text())
     recipe.update(catalog=str(catalog), units=str(compiled/'compilation.json'),
-        linker=str(build('component_link/link.cpp')), resume=False, jobs=1)
+        linker=str(build('component_link/link.cpp')),
+        packager=str(build('component_link/native_component.cpp')), resume=False, jobs=1)
     (inputs/'full-compose.json').write_text(json.dumps(recipe, indent=2)+'\n')
     run_step(raw, 'full-compose', [sys.executable, '-m', 'runtime.link.image_source',
         '--config', str(inputs/'full-compose.json'), '--out', str(inputs/'full-composed')],
@@ -258,7 +266,7 @@ def finish_full(inputs, raw, scratch):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('phase', choices=('host', 'native', 'finish_native', 'finite', 'full', 'pack_full', 'finish_full'))
+    parser.add_argument('phase', choices=('host', 'native', 'finish_native', 'finite', 'full', 'compose_full', 'pack_full', 'finish_full'))
     parser.add_argument('--inputs', type=Path, default=Path('/workspaces/nums-inputs/build/runtime-native-ftrace'))
     parser.add_argument('--raw', type=Path, required=True)
     parser.add_argument('--scratch', type=Path, default=Path('/var/tmp/link-exception-decoder'))
