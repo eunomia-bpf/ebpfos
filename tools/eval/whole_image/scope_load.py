@@ -11,7 +11,7 @@ import sys
 import shutil
 import uuid
 import tarfile
-from tools.common import file_lock
+from tools.common import file_lock, thread_map
 
 CODE=Path(__file__).resolve().parent
 ROOT=CODE.parents[2]
@@ -117,10 +117,10 @@ def verify_pending(build,run,indices,rows,work,jobs,batch_size,session,cache,con
         size=batch_size if not attempt else 1
         batches=[pending[n:n+size]for n in range(0,len(pending),size)]
         done=set()
-        with ThreadPoolExecutor(max_workers=jobs)as pool:
-            futures=[pool.submit(load,build,run,batch,f'{session}-{attempt}-{n}',work,cache,context,protocols,packed_logs=True)
-                     for n,batch in enumerate(batches)]
-            for future in as_completed(futures):
+        with thread_map(lambda item: load(build,run,item[1],f'{session}-{attempt}-{item[0]}',
+                                         work,cache,context,protocols,packed_logs=True),
+                        enumerate(batches), jobs=jobs, futures=True) as completed_batches:
+            for future in completed_batches:
                 try:results=future.result()
                 except RuntimeError as error:
                     print('scope guest incomplete; raw output retained:',error,flush=True);continue

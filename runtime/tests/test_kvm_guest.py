@@ -99,26 +99,31 @@ class GuestLifecycle(unittest.TestCase):
 
 
     def test_controller_sigkill(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            pidfile = Path(tmp) / 'pid'
-            controller_code = (
-                'import sys,time; from pathlib import Path; '
-                f'sys.path.insert(0,{str(Path(__file__).resolve().parents[2])!r}); '
-                'from tools.kvm_guest import GuestProcess; '
-                f'p=GuestProcess([sys.executable,"-c",'
-                f'"import os,time; from pathlib import Path; Path({str(pidfile)!r}).write_text(str(os.getpid()) + chr(10)); time.sleep(60)"],timeout=60); '
-                'p.wait()')
-            controller = subprocess.Popen([sys.executable, '-c', controller_code])
-            try:
-                until(lambda: pid_record_ready(pidfile))
-                guest_pid = int(pidfile.read_text())
-                # timeout is the direct parent of the guest.
-                timeout_pid = int(Path(f'/proc/{guest_pid}/status').read_text().split('PPid:')[1].split()[0])
-                controller.kill(); controller.wait(timeout=5)
-                until(lambda: not alive(guest_pid) and not alive(timeout_pid))
-            finally:
-                if controller.poll() is None:
-                    controller.kill(); controller.wait()
+        from tools.kvm_guest import run_guests
+        def terminate_controller(arm):
+            with tempfile.TemporaryDirectory() as tmp:
+                pidfile = Path(tmp) / 'pid'
+                controller_code = (
+                    'import sys,time; from pathlib import Path; '
+                    f'sys.path.insert(0,{str(Path(__file__).resolve().parents[2])!r}); '
+                    'from tools.kvm_guest import GuestProcess; '
+                    f'p=GuestProcess([sys.executable,"-c",'
+                    f'"import os,time; from pathlib import Path; Path({str(pidfile)!r}).write_text(str(os.getpid()) + chr(10)); time.sleep(60)"],timeout=60); '
+                    'p.wait()')
+                controller = subprocess.Popen([sys.executable, '-c', controller_code])
+                try:
+                    until(lambda: pid_record_ready(pidfile))
+                    guest_pid = int(pidfile.read_text())
+                    # timeout is the direct parent of the guest.
+                    timeout_pid = int(Path(f'/proc/{guest_pid}/status').read_text().split('PPid:')[1].split()[0])
+                    controller.kill(); controller.wait(timeout=5)
+                    until(lambda: not alive(guest_pid) and not alive(timeout_pid))
+                finally:
+                    if controller.poll() is None:
+                        controller.kill(); controller.wait()
+        with tempfile.TemporaryDirectory() as receipts:
+            run_guests(['controller'], terminate_controller, jobs=1,
+                       receipt=Path(receipts)/'arms.json.gz')
 
     def test_shell_controller_sigkill(self):
         with tempfile.TemporaryDirectory() as tmp:

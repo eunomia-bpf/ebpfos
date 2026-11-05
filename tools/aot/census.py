@@ -10,6 +10,7 @@ import json
 import subprocess
 from pathlib import Path
 
+from tools.common import thread_map
 from runtime.link.pipeline import BackendFailure, PipelineBug, cached_failure, emit, run
 from runtime.link.image import prepare as prepare_image
 from tools.aot.elf import ELF
@@ -170,22 +171,20 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         # each census unit as an independent load rather than merging callers.
         return record, entry
 
-    with ThreadPoolExecutor(max_workers=jobs) as pool:
-        if providers is None:
-            # Every provider needs its restored native ABI before another body
-            # imports it. Complete that existing packaging step for the corpus
-            # first, then close transitive imports before emitting BPF.
-            standalone = [record for record, _ in pool.map(
-                lambda row: package(row, standalone=True), selected)]
-            if any(record['status'] != 'prepared' for record in standalone):
-                write_tiers(output/'preparation.csv', standalone, fieldnames=PREPARATION_FIELDS)
-                raise PipelineBug('AOT packaging pipeline bug; see '+str(output/'preparation.csv'))
-            providers = output/'providers.json'
-            providers.write_text(json.dumps({row['function']: str(output/str(row['id'])/'load.bc')
-                                             for row in selected}, indent=2)+'\n')
-            if native_symbols is None:
-                native_symbols = default_symbols
-        results = list(pool.map(package, selected))
+    if providers is None:
+        # Restore all native ABIs before another body imports a provider.
+        with thread_map(lambda row: package(row, standalone=True), selected, jobs=jobs) as packaged:
+            standalone = [record for record, _ in packaged]
+        if any(record['status'] != 'prepared' for record in standalone):
+            write_tiers(output/'preparation.csv', standalone, fieldnames=PREPARATION_FIELDS)
+            raise PipelineBug('AOT packaging pipeline bug; see '+str(output/'preparation.csv'))
+        providers = output/'providers.json'
+        providers.write_text(json.dumps({row['function']: str(output/str(row['id'])/'load.bc')
+                                         for row in selected}, indent=2)+'\n')
+        if native_symbols is None:
+            native_symbols = default_symbols
+    with thread_map(package, selected, jobs=jobs) as packaged:
+        results = list(packaged)
     records = [record for record, _ in results]
     entries = [{**entry, 'source_sections': sorted(set(functions.get(entry['target'], []))),
                 'text_target': entry['target'] in callable_functions,

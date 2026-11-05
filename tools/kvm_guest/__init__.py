@@ -414,8 +414,9 @@ def run_guests(arms, run, *, jobs=2, receipt):
             return dict(arm=arm,start_seconds=began-start,
                         end_seconds=time.monotonic()-start,ok=False,
                         error=type(error).__name__+': '+str(error))
-    with ThreadPoolExecutor(max_workers=jobs)as pool:
-        results=list(pool.map(execute,arms))
+    from tools.common import thread_map
+    with thread_map(execute, arms, jobs=jobs) as mapped:
+        results=list(mapped)
     report=dict(jobs=jobs,wall_seconds=time.monotonic()-start,arms=results,
                 scope='guest staging, boot, execution and export; excludes build/preparation and differential readback')
     receipt.parent.mkdir(parents=True,exist_ok=True)

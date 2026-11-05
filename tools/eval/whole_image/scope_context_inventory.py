@@ -3,6 +3,8 @@ import argparse,gzip,hashlib,json,subprocess,sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor,as_completed
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from tools.common import thread_map
 from scope_body_records import read,packed,table
 
 
@@ -62,8 +64,8 @@ def run(config,tool,raw,out,work,jobs=2,report_only=False):
             print(label,'completed shard',shard,'functions',len(facts),flush=True)
             return facts
         observations={}
-        with ThreadPoolExecutor(max_workers=jobs) as pool:
-            for future in as_completed([pool.submit(scan,shard) for shard in range(jobs*2)]):
+        with thread_map(scan, range(jobs*2), jobs=jobs, futures=True) as completed:
+            for future in completed:
                 for row in future.result():observations[int(row['id'])]=row
         assert set(observations)==set(contexts)
         assert digest()==before and tool.read_bytes()==tool_bytes

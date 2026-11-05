@@ -1,5 +1,5 @@
 """Shared host I/O and worker lifetimes."""
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import contextmanager
 import gzip
 import json
@@ -106,10 +106,10 @@ def run_logged(argv, log=None, *, commands=None, record=None, label=None,
 
 
 @contextmanager
-def thread_map(function, items, *, jobs=None):
-    """Map in input order and wait for workers when the consumer leaves."""
+def thread_map(function, items, *, jobs=None, futures=False):
+    """Yield ordered values or completion-ordered futures; wait on exit."""
     with ThreadPoolExecutor(max_workers=jobs) as pool:
-        results = pool.map(function, items)
+        results = as_completed([pool.submit(function, item) for item in items]) if futures else pool.map(function, items)
         try:
             yield results
         finally:

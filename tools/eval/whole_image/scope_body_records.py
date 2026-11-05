@@ -3,6 +3,9 @@ import argparse,csv,gzip,hashlib,json,subprocess
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor,as_completed
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from tools.common import thread_map
 
 
 from scope_interval import read
@@ -150,8 +153,8 @@ def main():
             assert [(int(r['id']),r['function']) for r in rows]==[(i,functions[label][i]['function']) for i in ids]
             observations[label]+=rows
     else:
-        with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-            for future in as_completed([pool.submit(inspect,job) for job in jobs]):
+        with thread_map(inspect, jobs, jobs=args.jobs, futures=True) as completed:
+            for future in completed:
                 label,rows=future.result();observations[label]+=rows
                 print(label,'read',len(observations[label]),flush=True)
     summaries=[];ranking=[];frozen_rows=[]
