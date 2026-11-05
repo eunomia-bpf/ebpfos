@@ -1,4 +1,4 @@
-"""Persistent build jobs; compiler and guest decisions remain in existing stages."""
+"""Thin Pueue adapter for frozen builds, resource admission and lane wake-up."""
 import ctypes
 import fcntl
 import hashlib
@@ -6,82 +6,81 @@ import json
 import os
 from pathlib import Path
 import select
-import signal
-import sqlite3
+import shlex
 import subprocess
 import sys
+import tempfile
 import time
+
+from tools.eval.function_table import atomic
 
 ROOT = Path(__file__).resolve().parents[2]
 HOME = Path('/workspaces/store/queue')
 GIB = 1024 ** 3
 
 
-def database(home):
+def client(home, *args):
+    return subprocess.check_output(['pueue', '-c', str(Path(home)/'pueue.yml'),
+                                    *map(str, args)], text=True)
+
+
+def start(home=HOME):
     home = Path(home)
     home.mkdir(parents=True, exist_ok=True)
-    db = sqlite3.connect(home/'jobs.sqlite', timeout=60)
-    db.row_factory = sqlite3.Row
-    db.execute('PRAGMA journal_mode=WAL')
-    db.executescript("""
-        CREATE TABLE IF NOT EXISTS jobs (
-            key TEXT PRIMARY KEY, spec TEXT NOT NULL, state TEXT NOT NULL,
-            priority INTEGER NOT NULL, submitted REAL NOT NULL,
-            pid INTEGER, process TEXT, attempts INTEGER NOT NULL DEFAULT 0,
-            result TEXT);
-        CREATE TABLE IF NOT EXISTS notices (
-            job TEXT NOT NULL, lane TEXT NOT NULL, delivered INTEGER NOT NULL DEFAULT 0,
-            PRIMARY KEY(job, lane));
-    """)
-    return db
-
-
-def process_identity(pid):
-    try:
-        data = Path('/proc', str(pid), 'stat').read_text().rsplit(')', 1)[1].split()
-        if data[0] == 'Z':
-            return None
-        return Path('/proc/sys/kernel/random/boot_id').read_text().strip()+':'+data[19]
-    except (FileNotFoundError, ProcessLookupError):
-        return None
-
-
-def event_watch(path):
-    libc = ctypes.CDLL(None, use_errno=True)
-    fd = libc.inotify_init1(os.O_NONBLOCK | os.O_CLOEXEC)
-    if fd < 0:
-        raise OSError(ctypes.get_errno(), 'inotify_init1')
-    # Queue submissions and durable notices are atomic renames or closed writes.
-    if libc.inotify_add_watch(fd, os.fsencode(path), 0x8 | 0x80 | 0x100) < 0:
-        os.close(fd)
-        raise OSError(ctypes.get_errno(), 'inotify_add_watch')
-    return fd
-
-
-def signal_queue(home):
-    (Path(home)/'changed').touch()
+    with (home/'submit.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            return json.loads(client(home, 'status', '--json'))
+        except subprocess.CalledProcessError:
+            pass
+        callback = shlex.join([sys.executable, '-m', 'tools.queue', 'callback',
+                               '{{ id }}', '--home', str(home)])
+        atomic(home/'pueue.yml', json.dumps(dict(
+            shared=dict(pueue_directory=str(home/'pueue'), runtime_directory=str(home/'pueue')),
+            daemon=dict(callback='cd '+shlex.quote(str(ROOT))+' && '+callback))))
+        state_path = home/'pueue/state.json'
+        prior = json.loads(state_path.read_text()) if state_path.exists() else {}
+        subprocess.run(['pueued', '-c', str(home/'pueue.yml'), '-d'], check=True)
+        # pueued forks before its socket is ready.
+        for attempt in range(100):
+            try:
+                state = json.loads(client(home, 'status', '--json'))
+                break
+            except subprocess.CalledProcessError:
+                time.sleep(.1)
+        else:
+            raise RuntimeError('pueued did not open its socket')
+        groups = json.loads(client(home, 'group', '--json'))
+        for group, limit in [('heavy', 1), ('light', 2)]:
+            if group not in groups:
+                client(home, 'group', 'add', group)
+            client(home, 'parallel', '--group', group, limit)
+        for identity, task in prior.get('tasks', {}).items():
+            if 'Running' in task['status']:
+                client(home, 'restart', '--in-place', identity)
+        for group in ('heavy', 'light'):
+            client(home, 'start', '--group', group)
+        return json.loads(client(home, 'status', '--json'))
 
 
 def submit(spec, *, home=HOME, lane=None):
-    """Deduplicate a frozen request; return immediately with its durable key."""
-    encoded = json.dumps(spec, sort_keys=True)
-    identity = hashlib.sha256(encoded.encode()).hexdigest()
-    with database(home) as db:
-        db.execute('BEGIN IMMEDIATE')
-        active = db.execute("SELECT key FROM jobs WHERE spec=? AND state IN ('queued','running')",
-                            (encoded,)).fetchone()
-        if active:
-            identity = active['key']
-        else:
-            if db.execute('SELECT key FROM jobs WHERE key=?', (identity,)).fetchone():
-                identity += '-'+str(time.time_ns())
-            db.execute("INSERT INTO jobs VALUES (?,?,'queued',?,?,NULL,NULL,0,NULL)",
-                       (identity, encoded, spec['priority'], time.time()))
-        if lane:
-            db.execute('INSERT OR IGNORE INTO notices(job,lane) VALUES (?,?)',
-                       (identity, str(Path(lane).resolve())))
-    signal_queue(home)
     start(home)
+    encoded = json.dumps(spec, sort_keys=True)
+    key = hashlib.sha256(encoded.encode()).hexdigest()
+    home = Path(home)
+    with (home/'submit.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        tasks = json.loads(client(home, 'status', '--json'))['tasks']
+        for identity, task in tasks.items():
+            if task['label'] == key and 'Done' not in task['status']:
+                raise RuntimeError('key already queued: '+key+' (Pueue '+identity+')')
+        command = shlex.join([sys.executable, '-m', 'tools.queue', 'run', key, '--home', str(home)])
+        identity = client(home, 'add', '--stashed', '--print-task-id', '--group',
+                          spec.get('group', 'heavy'), '--priority', spec['priority'],
+                          '--label', key, '--working-directory', ROOT, command).strip()
+        atomic(home/key/'request.json', json.dumps(dict(spec, task=identity, key=key,
+                                                       lane=str(lane) if lane else None)))
+        client(home, 'enqueue', identity)
     return identity
 
 
@@ -111,222 +110,81 @@ def submit_rung(args, *, root=ROOT, home=HOME):
         if getattr(args, name) is not None:
             argv += ['--'+name, str(getattr(args, name).resolve())]
     spec = dict(snapshot=str(source), python=sys.executable, source_state=str(source.parent/'source-state.json'),
-                argv=argv, priority=10+int(args.rung.split('-', 1)[0]))
+                argv=argv, priority=100-int(args.rung.split('-', 1)[0]))
     identity = submit(spec, home=home, lane=args.lane)
     print(json.dumps(dict(job=identity, state='submitted', snapshot=str(source),
                           receipt=str(Path(home)/identity), lane=str(args.lane) if args.lane else None)))
     return 0
 
 
-def start(home=HOME):
-    """The kernel-held executor lock prevents duplicate dispatchers."""
+def run(key, home=HOME):
     home = Path(home)
-    with (home/'executor.log').open('ab') as log:
-        subprocess.Popen([sys.executable, '-m', 'tools.queue', 'serve', '--home', str(home)],
-                         cwd=ROOT, stdin=subprocess.DEVNULL, stdout=log, stderr=log,
-                         start_new_session=True)
-
-
-def legacy_processes():
-    """Count live old-path resource users without signalling or restarting them."""
-    candidates = {}
-    signatures = (b'compile-source', b'tools.aot.build', b'tools.eval measure',
-                  b'qemu-system-', b'ld.lld', b'census_export.py')
-    for path in Path('/proc').iterdir():
-        if not path.name.isdigit():
-            continue
-        try:
-            argv = (path/'cmdline').read_bytes().replace(b'\0', b' ')
-            if any(term in argv for term in signatures):
-                stat = (path/'stat').read_text().rsplit(')', 1)[1].split()
-                candidates[int(path.name)] = int(stat[1])
-        except (FileNotFoundError, ProcessLookupError):
-            continue
-    # Only topmost matching processes consume a slot; descendants share it.
-    return {pid: process_identity(pid) for pid in candidates
-            if candidates[pid] not in candidates}
-
-
-def resources_ready():
-    memory = subprocess.check_output(['free', '-g'], text=True)
-    available = int(memory.splitlines()[1].split()[-1])
-    disk = os.statvfs('/workspaces')
-    scratch = os.statvfs('/var/tmp')
-    return (available >= 12 and disk.f_bavail*disk.f_frsize >= 20*GIB
-            and scratch.f_bavail*scratch.f_frsize >= 15*GIB), memory
-
-
-def notify(db, home):
-    """An outbox remains pending until the lane acknowledges its durable notice."""
-    for row in db.execute("SELECT key,result FROM jobs WHERE state='finished'").fetchall():
-        directory = Path(home)/row['key']
-        directory.mkdir(exist_ok=True)
-        receipt = directory/'receipt.json'
-        if not receipt.exists():
-            temporary = receipt.with_suffix('.tmp')
-            temporary.write_text(row['result']+'\n')
-            temporary.replace(receipt)
-    for row in db.execute("""SELECT notices.job, notices.lane, jobs.result
-                            FROM notices JOIN jobs ON job=key
-                            WHERE delivered=0 AND state='finished'""").fetchall():
-        lane = Path(row['lane'])
-        lane.mkdir(parents=True, exist_ok=True)
-        notice = lane/('job-'+row['job']+'.json')
-        if not notice.exists():
-            temporary = notice.with_suffix('.tmp')
-            temporary.write_text(row['result']+'\n')
-            temporary.replace(notice)
-
-
-def wait(job, lane, *, home=HOME):
-    """Block in the kernel, then acknowledge; no periodic model/CLI polling."""
-    lane = Path(lane)
-    lane.mkdir(parents=True, exist_ok=True)
-    fd = event_watch(lane)
-    with database(home) as db:
-        db.execute('INSERT OR IGNORE INTO notices(job,lane) VALUES (?,?)',
-                   (job, str(lane.resolve())))
-    signal_queue(home)
-    start(home)
-    try:
+    spec = json.loads((home/key/'request.json').read_text())
+    trial = home/key/'trials'/spec['task']
+    trial.mkdir(parents=True, exist_ok=True)
+    with (home/key/'run.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
         while True:
-            with database(home) as db:
-                row = db.execute('SELECT result FROM jobs WHERE key=? AND state=\'finished\'',
-                                 (job,)).fetchone()
-                if row:
-                    db.execute('UPDATE notices SET delivered=1 WHERE job=? AND lane=?',
-                               (job, str(lane.resolve())))
-                    return json.loads(row['result'])
+            memory = subprocess.check_output(['free', '-g'], text=True)
+            free = int(memory.splitlines()[1].split()[-1])
+            disk = os.statvfs('/workspaces')
+            # Old-path jobs finish unchanged and consume the heavy slot too.
+            processes = subprocess.check_output(['ps', '-eo', 'args='], text=True)
+            legacy = any(any(word in line for word in
+                         ('compile-source', 'tools.aot.build', 'qemu-system-', 'ld.lld',
+                          'tools.eval measure')) for line in processes.splitlines())
+            if free >= 12 and disk.f_bavail*disk.f_frsize >= 20*GIB and not legacy:
+                break
+            time.sleep(30)
+        atomic(trial/'memory.txt', memory)
+        argv = list(spec['argv'])
+        for name, path in [('work', home/key/'work'), ('raw', trial/'raw')]:
+            if '--'+name not in argv:
+                argv += ['--'+name, str(path)]
+        argv += ['--queue-job', str(trial)]
+        command = [spec['python'], '-m', 'tools.eval', 'measure', *argv]
+        with (trial/'worker.log').open('ab') as log:
+            return subprocess.call(command, cwd=spec['snapshot'], stdout=log,
+                                   stderr=log, stdin=subprocess.DEVNULL,
+                                   env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1'))
+
+
+def callback(identity, home=HOME):
+    home = Path(home)
+    task = json.loads(client(home, 'status', '--json'))['tasks'][str(identity)]
+    key = task.get('label')
+    if not key or not (home/key/'request.json').exists():
+        return
+    spec = json.loads((home/key/'request.json').read_text())
+    receipt = dict(job=str(identity), key=key, snapshot=spec['snapshot'], task={name: task.get(name) for name in
+                   ('command', 'path', 'group', 'priority', 'status')},
+                   ended=time.time(), returncode=0 if 'Success' in str(task['status']) else 1)
+    text = json.dumps(receipt)+'\\n'
+    atomic(home/key/'trials'/str(identity)/'receipt.json', text)
+    if spec.get('lane'):
+        atomic(Path(spec['lane'])/('job-'+str(identity)+'.json'), text)
+    return receipt
+
+
+def wait(identity, lane, *, home=HOME):
+    start(home)
+    directory = Path(lane)
+    directory.mkdir(parents=True, exist_ok=True)
+    libc = ctypes.CDLL(None, use_errno=True)
+    fd = libc.inotify_init1(os.O_CLOEXEC)
+    if fd < 0:
+        raise OSError(ctypes.get_errno(), 'inotify')
+    try:
+        if libc.inotify_add_watch(fd, os.fsencode(directory), 0x80 | 0x100) < 0:
+            raise OSError(ctypes.get_errno(), 'watch completion')
+        client(home, 'wait', '--quiet', identity)
+        path = directory/('job-'+str(identity)+'.json')
+        # A daemon can die after recording Done but before dispatching its hook.
+        if not path.exists():
+            callback(identity, home)
+        while not path.exists():
             select.select([fd], [], [])
             os.read(fd, 65536)
+        return json.loads(path.read_text())
     finally:
         os.close(fd)
-
-
-def serve(home=HOME):
-    home = Path(home)
-    db = database(home)
-    lock = (home/'executor.lock').open('a')
-    try:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except BlockingIOError:
-        return
-    fd = event_watch(home)
-    children = {}
-    try:
-        while True:
-            active = []
-            for row in db.execute("SELECT * FROM jobs WHERE state='running'").fetchall():
-                pid = row['pid']
-                live = process_identity(pid)
-                if live is not None and live == row['process']:
-                    active.append(pid)
-                    continue
-                with db:
-                    updated = db.execute(
-                        "UPDATE jobs SET state='queued',pid=NULL,process=NULL "
-                        "WHERE key=? AND state='running' AND pid=? AND process IS ?",
-                        (row['key'], pid, row['process'])).rowcount
-                if not updated:
-                    continue  # A terminal receipt won the race.
-                # A dead worker can leave descendants. Identify only this
-                # request's children, never a subsequently reused process group.
-                marker = ('EBPFOS_QUEUE_JOB='+row['key']).encode()
-                for process in Path('/proc').iterdir():
-                    if not process.name.isdigit():
-                        continue
-                    handle = None
-                    try:
-                        handle = os.pidfd_open(int(process.name))
-                        if marker in (process/'environ').read_bytes().split(b'\0'):
-                            signal.pidfd_send_signal(handle, signal.SIGKILL)
-                    except (FileNotFoundError, ProcessLookupError):
-                        pass
-                    finally:
-                        if handle is not None:
-                            os.close(handle)
-                child = children.pop(pid, None)
-                if child:
-                    child.wait()
-            notify(db, home)
-            legacy = legacy_processes()
-            own_groups = set(active)
-            # Ignore this executor and workers already counted in the table.
-            for pid, stamp in list(legacy.items()):
-                try:
-                    own = os.getpgid(pid) in own_groups
-                except ProcessLookupError:
-                    own = True
-                if pid == os.getpid() or pid in own_groups or own or stamp is None:
-                    del legacy[pid]
-            ready, memory = resources_ready()
-            pending = db.execute("SELECT * FROM jobs WHERE state='queued' ORDER BY priority,submitted LIMIT 1").fetchone()
-            if pending and not active and not legacy and ready:
-                directory = home/pending['key']
-                directory.mkdir(exist_ok=True)
-                (directory/'memory.txt').write_text(memory)
-                with (directory/'worker.log').open('ab') as log:
-                    child = subprocess.Popen([sys.executable, '-m', 'tools.queue', 'worker',
-                                              pending['key'], '--home', str(home)],
-                                             cwd=ROOT, stdout=log, stderr=log, stdin=subprocess.PIPE,
-                                             start_new_session=True)
-                children[child.pid] = child
-                with db:
-                    db.execute("UPDATE jobs SET state='running',pid=?,process=?,attempts=attempts+1 WHERE key=?",
-                               (child.pid, process_identity(child.pid), pending['key']))
-                child.stdin.write(b'1')
-                child.stdin.close()
-                active.append(child.pid)
-            watched = []
-            try:
-                for pid in set(active) | set(legacy):
-                    try:
-                        watched.append(os.pidfd_open(pid))
-                    except ProcessLookupError:
-                        pass
-                # Timeouts retry resource availability, never job completion or
-                # lane wakeups. Process exits and submissions wake immediately.
-                select.select([fd, *watched], [], [], 30 if pending else None)
-                try:
-                    os.read(fd, 65536)
-                except BlockingIOError:
-                    pass
-            finally:
-                for descriptor in watched:
-                    os.close(descriptor)
-    finally:
-        os.close(fd)
-        db.close()
-        lock.close()
-
-
-def worker(identity, home=HOME):
-    """Run the existing recipe in its frozen tree; publish one terminal receipt."""
-    home = Path(home)
-    db = database(home)
-    # A pipe hands the committed claim to the child without a startup race.
-    if sys.stdin.buffer.read(1) != b'1':
-        return
-    row = db.execute('SELECT * FROM jobs WHERE key=?', (identity,)).fetchone()
-    spec = json.loads(row['spec'])
-    started = time.time()
-    argv = list(spec['argv'])
-    if '--rung' in argv:
-        for name, suffix in [('work', 'work'), ('raw', 'raw')]:
-            if '--'+name not in argv:
-                argv += ['--'+name, str(home/identity/suffix)]
-        argv += ['--queue-job', str(home/identity)]
-    command = [spec.get('python', sys.executable), '-m', 'tools.eval', 'measure', *argv]
-    try:
-        env = dict(os.environ, EBPFOS_QUEUE_JOB=identity, PYTHONDONTWRITEBYTECODE='1')
-        rc = subprocess.call(command, cwd=spec['snapshot'], env=env, stdin=subprocess.DEVNULL)
-        receipt = dict(job=identity, command=command, snapshot=spec['snapshot'],
-                       started=started, ended=time.time(), returncode=rc,
-                       attempt=row['attempts'], source_state=spec.get('source_state'),
-                       first_failure=str(home/identity/'worker.log') if rc else None)
-        with db:
-            db.execute("UPDATE jobs SET state='finished',result=? WHERE key=?",
-                       (json.dumps(receipt), identity))
-        signal_queue(home)
-    finally:
-        db.close()

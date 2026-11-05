@@ -23,58 +23,6 @@ class Measurement(unittest.TestCase):
 
 
 
-    def test_queue_recovers_killed_worker_and_delivers_without_polling(self):
-        import multiprocessing
-        import os
-        import signal
-        import threading
-        from tools import queue
-        with tempfile.TemporaryDirectory() as directory:
-            home = Path(directory)/'queue'
-            lane = Path(directory)/'lane'
-            spec = dict(snapshot=str(measure.ROOT), argv=['--help'], priority=11)
-            with patch.object(queue, 'start'):
-                key = queue.submit(spec, home=home, lane=lane)
-                self.assertEqual(queue.submit(spec, home=home, lane=lane), key)
-            # Interrupt a real worker at its pre-execution claim pipe. The
-            # surviving table is reopened by a newly started executor.
-            child = subprocess.Popen([sys.executable, '-m', 'tools.queue', 'worker',
-                                      key, '--home', str(home)], stdin=subprocess.PIPE)
-            with queue.database(home) as db:
-                db.execute("UPDATE jobs SET state='running',pid=?,process=?,attempts=1",
-                           (child.pid, queue.process_identity(child.pid)))
-            orphan = subprocess.Popen(['sleep', '60'],
-                                      env=dict(os.environ, EBPFOS_QUEUE_JOB=key))
-            os.kill(child.pid, signal.SIGKILL)
-            child.wait()
-            result = []
-            listener = threading.Thread(target=lambda: result.append(queue.wait(key, lane, home=home)))
-            with patch.object(queue, 'legacy_processes', return_value={}), \
-                    patch.object(queue, 'resources_ready', return_value=(True, 'host-control')):
-                executor = multiprocessing.get_context('fork').Process(target=queue.serve, args=(home,))
-                executor.start()
-            with patch.object(queue, 'start'):
-                listener.start()
-                # Wait acquires its subscription before blocking; the executor
-                # is already event-driven and does not need another launch.
-            try:
-                listener.join(20)
-                self.assertFalse(listener.is_alive(), 'no completion event')
-                self.assertEqual(result[0]['returncode'], 0)
-                self.assertEqual(orphan.wait(timeout=5), -signal.SIGKILL)
-                with patch.object(queue, 'start'):
-                    self.assertNotEqual(queue.submit(spec, home=home, lane=lane), key)
-                with queue.database(home) as db:
-                    self.assertEqual(db.execute('SELECT attempts FROM jobs WHERE key=?', (key,)).fetchone()[0], 2)
-                    self.assertEqual(db.execute('SELECT delivered FROM notices WHERE job=?', (key,)).fetchone()[0], 1)
-                self.assertTrue((lane/('job-'+key+'.json')).exists())
-            finally:
-                executor.terminate()
-                executor.join(5)
-                if orphan.poll() is None:
-                    orphan.kill()
-                    orphan.wait()
-
     def test_ladder_resolves_all_configs_before_building_each_own_inventory(self):
         with tempfile.TemporaryDirectory() as directory:
             p=Path(directory);work=p/'build';inputs=p/'inputs';events=[]
