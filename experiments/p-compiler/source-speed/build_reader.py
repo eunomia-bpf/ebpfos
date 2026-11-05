@@ -26,7 +26,7 @@ def main():
     headers = ['tools/componentizer/native_set/source_static_functions.h',
                'tools/componentizer/native_set/source_static_variables.h']
     overlay = output.parent/'reader-overlay.json'
-    overlay.write_text(json.dumps(dict(version=0, roots=[
+    overlay.write_text(json.dumps(dict(version=0, **{'use-external-names': False}, roots=[
         dict(type='file', name=str(args.source_root.resolve()/name),
              **{'external-contents': str(ROOT/name)}) for name in headers]))+'\n')
     cxx = shlex.join(['clang++-18', '-ivfsoverlay', str(overlay)])
