@@ -175,3 +175,7 @@ packed-runtime-complete-kvm,fail-object-extern-section-before-publication,142.63
 native-extern-section-host,pass,17.19,results/link-runtime-extern-sections-20261105/host.xml
 native-extern-section-kvm-oracle-initial,fail-native-oracle-link,10.46,results/link-runtime-extern-sections-20261105/kvm.xml
 native-extern-section-private-callee-kvm,pass,27.159,results/link-runtime-extern-sections-20261105/kvm-final.xml
+native-extern-linux-exporter-packed-setup,fail-retained-exporter-needs-ordinary-elf,5.100827730260789,results/link-runtime-extern-sections-20261105/linux-probe/extern-kvm-previous-000/extern-kvm-status.json
+native-extern-linux-collector-setup,fail-relocatable-native-input-required,11.069188022986054,results/link-runtime-extern-sections-20261105/linux-probe/extern-kvm-previous-001/extern-kvm-status.json
+native-extern-linux-retained-compose,pass,6.793931405059993,results/link-runtime-extern-sections-20261105/linux-probe/extern-compose-status.json
+native-extern-linux-matching-kvm,pass-trusted-jit-export,8.296726749278605,results/link-runtime-extern-sections-20261105/linux-probe/extern-kvm-status.json
