@@ -26,5 +26,18 @@
   "paired_boots_planned": 5,
   "raw": "results/uc1-specialized/codegen/e2-*",
   "admission": "pending",
-  "performance": "not measured"
+  "performance": "not measured",
+  "reconstruction": {
+    "source": "/workspaces/uc1-inputs/codegen/kernel-source",
+    "config": "/workspaces/uc1-inputs/e4-policy/support/kernel.config",
+    "native_flags": "/workspaces/uc1-inputs/e4-policy/support/native-kcflags.txt",
+    "work": "/var/tmp/uc1-e2-objects",
+    "retained": "/workspaces/uc1-inputs/codegen/e2-chain",
+    "pahole": "/workspaces/IMAGE-inputs/pahole",
+    "jobs": 2,
+    "objects": [
+      "fs/read_write.o",
+      "mm/shmem.o"
+    ]
+  }
 }
