@@ -2400,3 +2400,62 @@ committed section runner --mode after --test component and a private --output.
 Before/after roots under /var/tmp/tree-review098 retain separate actual outcomes
 and raw guest receipts. Their data may retire after this extract is pushed;
 retained SECTION inputs and other lanes' scratch stay untouched.
+
+## BACKLOG-038: native function-provider assembly separation
+
+The approved omission is still present: globals-only constant extraction clears
+module assembly, while a function-provider link carries the native module's
+assembly into its BPF caller. Source46a6726951 extends the separation to every
+non-BPF function provider, using LLVM's existing target-triple classification.
+It clears only module assembly; function bodies and ordinary calls remain.
+BPF function providers retain their target assembly. The existing data-only
+constant extraction policy, including its assembly stripping, is unchanged;
+this avoids expanding data import into target-specific machine bodies. No
+opcode list, program refusal, validator, budget or runtime check is added.
+
+The new regression a1cf95d342 is KVM-only and listed in docs/testing.md. It
+reuses the existing source importer, section exporter, linker and Native/JIT
+comparison helpers. Clang produces both native and BPF provider IR. The native
+provider contains module-level ret, outside the C function body; the BPF
+provider has a valid target-assembly data section. Both pass through the same
+function importer and actual BPF assembler. An independent native object is
+built from the original C root/provider; its result is not derived from the
+importer's transformed IR. The test then performs real kernel JIT export and
+linked Native/JIT execution. Host registrations are unchanged; one needed
+positive KVM regression is added, with no deleted refusal test restored.
+
+| Focused result | Observation |
+|---|---|
+| Before fix | New regression fails in44.04s at the actual BPF assembler: leaked native ret; exit8; no guest started |
+| BPF provider control | Actual BPF emission succeeds and retains .BPF.provider.control before and after the fix |
+| Function provider after fix | New KVM regression passes in62.55s; export/native/JIT rc0 and matching stdout |
+| Existing constant-provider KVM case | Passes in27.30s; export/native/JIT rc0 and matching stdout |
+| Existing host boot-body/Native-call case | 1 pass in51.63s; new census/header integration compiles and runs |
+| Resource preflight |21GiB before reproducer;20GiB before function guest job;22GiB before constant guest job |
+
+The before result is a host compiler failure inside the selected guest test,
+not a failed or passing KVM run. It reproduces the exact missing function-path
+operation: the BPF-provider control has already assembled successfully, then
+the native-provider output fails on ret. After the generic fix, both compile;
+the native-body test and unchanged constant test each complete export and
+execution guests. Their existing Native/JIT assertions pass94 signed inputs
+for the body and100 for the constant. This qualifies finite imported code and
+its real export/link/execution, not universal equivalence or a full-image run.
+Times include tool builds/cache state and are not performance measurements.
+
+All implementation/test/document paths were clean before editing. The current
+functions.md authority points to docs/function-status.md, which records terminal
+A passes for accepted rung3 and rung4 cohorts. The active rung6 preparation is
+invoked with the already-built /workspaces/rung2-inputs/build/census-unit; that
+binary is neither rebuilt nor replaced here. The new header is compiled only
+into the focused private tools for this row. No active census/export Python
+module, worker scratch, kernel image or retained SECTION tool is modified.
+This does not qualify the new source change in the running full-image cohort.
+
+The committed section runner's provider selector uses the existing recipe and
+private EBPFOS_TEST_TOOLS root. Its docstring now describes selection without
+claiming that no KVM regression was added. Each long guest job is invoked
+separately; only completed runs with actual receipts are reported. Raw data is
+under /var/tmp/tree-backlog038 and may retire after this extract is pushed.
+Retained inputs and other lanes' scratch stay in place. No full make test,
+Source replay, kernel build or measurement is run.

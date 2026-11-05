@@ -1,7 +1,7 @@
 """Run existing section/component checks with their committed recipe environment.
 
 The narrow pytest options avoid the unrelated shared autouse tool build and
-the unrelated receipt-writer plugin. No new test is registered.
+the unrelated receipt-writer plugin. Selected checks live in the test module.
 """
 import argparse
 import json
