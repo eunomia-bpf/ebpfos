@@ -91,8 +91,6 @@ inline std::set<std::string> nativeDirectionSummaries(Module &module,
       if (preserves) {summaries.insert(name);changed=true;}
     }
   } while (changed);
-  if (std::getenv("EBPFOS_ASM_DF_TRACE"))
-    for (const auto &name:summaries) errs()<<"DF_SUMMARY\t"<<name<<'\n';
   return summaries;
 }
 
@@ -290,18 +288,6 @@ public:
         for (Instruction &instruction:*block) {
           before[&instruction]=state;
           DirectionFlag next=operation(instruction,state);
-          if (std::getenv("EBPFOS_ASM_DF_TRACE") && state==DirectionFlag::Clear && next==DirectionFlag::Unknown) {
-            // Printing an Instruction constructs a slot tracker for the huge
-            // linked module. A source location and target suffice here.
-            errs()<<"DF_LOST\t"<<function.getName()<<'\t'<<instruction.getOpcodeName();
-            if (auto *call=dyn_cast<CallBase>(&instruction)) {
-              if (auto *target=call->getCalledFunction()) errs()<<' '<<target->getName();
-              else if (auto *assembly=dyn_cast<InlineAsm>(call->getCalledOperand()))
-                errs()<<" asm "<<assembly->getConstraintString();
-              else errs()<<" indirect";
-            }
-            errs()<<'\n';
-          }
           state=next;
         }
         for (BasicBlock *successor:successors(block)) {
