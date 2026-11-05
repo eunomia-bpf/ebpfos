@@ -24,6 +24,7 @@ class SourceKeys:
         self.version = subprocess.check_output(['llvm-config-18', '--version'], text=True).strip()
         self.tools = {}
         self.files = {}
+        self.environments = {}
 
     def normalized(self, value):
         value = re.sub(r'/workspaces/store/toolchain/[0-9a-f]+/', '$TOOLCHAIN/', value)
@@ -38,13 +39,15 @@ class SourceKeys:
         if stamp in self.files:
             return self.files[stamp]
         from tools.eval.whole_image.cache import key
-        identity = key(dict(kind='clang-raw-source-tokens', input=self.cache.file(path),
+        identity = key(dict(kind='clang-raw-source-tokens-v2', input=self.cache.file(path),
                             llvm=self.version))
         saved = self.cache.read(identity)
         if saved is not None:
             result = saved[0]['tokens']
+            environment = saved[0]['environment']
         else:
             digest = hashlib.sha256()
+            environment = set()
             process = subprocess.Popen(
                 ['clang-18', '-cc1', '-std=c++17', '-dump-raw-tokens', '-x', 'c++', str(path)],
                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
@@ -61,12 +64,15 @@ class SourceKeys:
                 if kind != b'comment' and not (kind == b'unknown' and spelling.isspace()):
                     digest.update(len(token).to_bytes(8, 'little'))
                     digest.update(token)
+                    environment.update(value.decode() for value in re.findall(
+                        rb'(?:EBPFOS_|P_X86_)[A-Z0-9_]+', token))
                 buffer = b''
             process.stdout.close()
             if process.wait():
                 raise RuntimeError('Clang could not tokenize '+str(path))
             result = digest.hexdigest()
-            self.cache.put(identity, dict(kind='clang-raw-source-tokens', tokens=result))
+            self.cache.put(identity, dict(kind='clang-raw-source-tokens-v2', tokens=result))
+        self.environments[str(path)] = environment
         self.files[stamp] = result
         return result
 
@@ -145,9 +151,7 @@ class SourceKeys:
                     continue
                 actual = overlays.get(str(path), path)
                 files[self.normalized(str(path))] = self.tokens(actual)
-                if path.is_relative_to(self.work/'source') or path.is_relative_to(self.root):
-                    environment.update(re.findall(r'(?:getenv|env)\s*\(\s*"([A-Z][A-Z_0-9]+)"',
-                                                  actual.read_text(errors='replace')))
+                environment.update(self.environments[str(actual)])
         if any('libbpf.a' in arg for argv in selected for arg in argv):
             library = self.root/'kernel/tools/lib/bpf'
             for path in sorted(library.rglob('*')):
