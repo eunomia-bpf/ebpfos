@@ -1,5 +1,6 @@
 """Committed source capture and real offline cache recipe reuse (host controls)."""
 from pathlib import Path
+import json
 import subprocess
 import tempfile
 from types import SimpleNamespace
@@ -74,6 +75,39 @@ class JobSourceSnapshot(unittest.TestCase):
             with self.assertRaises(subprocess.CalledProcessError):
                 job_snapshot(root, revision, base/'failed', [bad])
             self.assertFalse((base/'failed').exists())
+            # A retained producer resumes at export without any Native/Source tool.
+            from tools.aot import rung
+            home = base/'queue'
+            trial = home/'producer'/'trials'/'1'
+            raw = trial/'raw'
+            raw.mkdir(parents=True)
+            inputs = trial.parents[1]/'work'
+            inputs.mkdir()
+            prior = dict(snapshot=str(source), argv=['--kernel-source', str(source/'kernel')])
+            (trial/'request.json').write_text(json.dumps(prior))
+            for stage in ('compile', 'prepare', 'pools'):
+                (raw/(stage+'-status.json')).write_text('{"returncode":0}')
+            args = SimpleNamespace(commit=revision, patch=[], kernel_patch=[],
+                kernel_source=root/'kernel', rung='01-minimal', jobs=2, out=base/'out',
+                raw=None, work=None, resume_from=trial, engine_image=base/'engine')
+            with patch('tools.jobs.submit', return_value=('42',trial/'next/request.json')) as submit:
+                rung.submit_rung(args, root=root, home=home)
+                argv = submit.call_args.args[0]['argv']
+                for name, expected in [('work',inputs),('raw',raw),('kernel-source',source/'kernel')]:
+                    self.assertEqual(argv[argv.index('--'+name)+1], str(expected))
+            (raw/'native-command.json').write_text(json.dumps(['--pahole',str(source/'encoder')]))
+            (inputs/'source-modules.json').write_text(json.dumps(['retained-input.bc']))
+            with patch('tools.eval.measure.run_step') as step, patch.object(rung,'configure',
+                    side_effect=AssertionError('producer must not rebuild')):
+                recipe = rung.rebuild('01-minimal', inputs, raw, source=source/'kernel',
+                    resume=True, resume_at='export', engine_image=base/'engine')
+                self.assertEqual([call.args[1] for call in step.call_args_list], ['A'])
+                command = step.call_args.args[2]
+                self.assertEqual(command[command.index('--kernel-image')+1],str(base/'engine'))
+                self.assertIn('--resume',command)
+                self.assertEqual(recipe['census'],str(inputs/'compiled'))
+                self.assertEqual(recipe['export_engine_image'],str(base/'engine'))
+                self.assertEqual(json.loads(Path(recipe['source_state']).read_text()),state)
             # The production source is read-only; restore fixture permissions only
             # so TemporaryDirectory can delete its own ended test outputs.
             for directory, dirs, files in __import__('os').walk(source):

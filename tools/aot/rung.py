@@ -39,8 +39,25 @@ def submit_rung(args, *, root=ROOT, home=None):
     source = Path(home).parent/'snapshots'/source_key/'source'
     argv = ['--rung', args.rung, '--jobs', str(args.jobs), '--out', str(args.out.resolve()),
             '--kernel-source', str(source/'kernel')]
+    if args.resume_from:
+        trial = args.resume_from.resolve()
+        previous = json.loads((trial/'request.json').read_text())
+        prior = previous['argv']
+        def argument(name, default):
+            return prior[prior.index('--'+name)+1] if '--'+name in prior else str(default)
+        inputs = argument('work', trial.parents[1]/'work')
+        raw = argument('raw', trial/'raw')
+        for stage in ('compile', 'prepare', 'pools'):
+            status = json.loads((Path(raw)/(stage+'-status.json')).read_text())
+            if status['returncode']:
+                raise RuntimeError('cannot resume export: '+stage+' did not complete')
+        argv[argv.index('--kernel-source')+1] = argument('kernel-source', Path(previous['snapshot'])/'kernel')
+        argv += ['--resume-at', 'export', '--work', inputs, '--raw', raw,
+                 '--resume-from', str(trial)]
+    if args.engine_image is not None:
+        argv += ['--engine-image', str(args.engine_image.resolve())]
     for name in ('raw', 'work'):
-        if getattr(args, name) is not None:
+        if getattr(args, name) is not None and '--'+name not in argv:
             argv += ['--'+name, str(getattr(args, name).resolve())]
     spec = dict(commit=revision, patches=[base64.b64encode(p).decode() for p in patches],
                 kernel_patches=[base64.b64encode(p).decode() for p in kernel_patches],
@@ -68,7 +85,8 @@ def configure(source, work, fragments):
 
 
 def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
-            fragments=(), resume=False, source_state=None, pahole=None):
+            fragments=(), resume=False, source_state=None, pahole=None,
+            resume_at=None, engine_image=None):
     """Build one configured source cohort through A; return its B measurement recipe."""
     from tools import toolchain
     from tools.eval.measure import run_step, retire_build_outputs
@@ -114,107 +132,119 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
             (provenance/(tree+'-drafts.patch.gz')).write_bytes(gzip.compress(patch))
         (provenance/'source-state.json').write_text(json.dumps(identity, indent=2)+'\n')
         return provenance
+    if resume_at == 'export':
+        source_state = json.loads((source.parent.parent/'source-state.json').read_text())
     provenance = capture_state("start")
     def step(stage, module, *args):
         run_step(raw, stage, [sys.executable, '-m', module, *map(str, args)], resume=resume)
-    config = inputs/'kernel.config'
-    if not (resume and config.exists()):
-        configure(source, work, fragments)
-        config.write_bytes((work/'.config').read_bytes())
-    # Kbuild uses the existing maintained encoder, built here from its pinned source.
-    if pahole is None:
-        run_step(raw, 'pahole', ['sh', str(ROOT/'scripts/build-pahole-globals.sh'),
-                               str(inputs/'pahole')], resume=resume, heavy=False)
-    encoder = Path(pahole).resolve() if pahole is not None else inputs/'pahole/build/pahole'
-    encoder_command = encoder if pahole is not None else ROOT/'scripts/pahole-globals.sh'
-    os.environ['PAHOLE_BINARY'] = str(encoder)
-    step('native', 'tools.aot.build', '--kernel-source', source, '--work', work,
-         '--inputs', inputs, '--config', config, '--native-ir', inputs/'linked-ir.bc',
-         '--pahole', encoder_command, '--native-only', '--jobs', jobs)
-    capture_state("native-built")
-    run_step(raw, "features", [sys.executable, str(ROOT/"tools/compiler.py"), "sections",
-             "capture-features", str(inputs/"native.bzImage"), str(inputs/"native.vmlinux"),
-             str(inputs)], resume=resume)
-    tools_built = resume and any(raw.glob('source-tools-built-*/source-state.json'))
-    if not tools_built:
-        compiler.KERNEL_BUILD = work
-        previous = raw/'compiler'
-        if previous.exists():
-            previous.rename(raw/('compiler-previous-'+str(len(list(raw.glob('compiler-previous-*')))).zfill(3)))
-        from tools.eval.whole_image.cache import Cache
-        compiler.CACHE = Cache(inputs/'cache', tools)
-        llvm = toolchain.path('libLLVM.so')
-        compiler.CACHE.context = dict(llvm=compiler.CACHE.file(llvm))
-        compiler.FROZEN_STAGES = None
-        try:
-            compiler.build_all(tools, raw/'compiler', jobs)
-        finally:
-            compiler.CACHE.close()
-            compiler.CACHE = None
-        for name_ in ('census-unit', 'constant-names', 'split', 'koperation-ids'):
-            toolchain.install(name_, tools/name_)
-        capture_state('tools-built')
-    # A completed source cohort keeps its original compiler binaries. This
-    # independent BTF reader also serves cohorts captured before it was built.
-    if not tools_built or not (tools/'native-functions').exists():
-        toolchain.install('native-functions', tools/'native-functions')
-    step('exporter', 'tools.aot.build_export', '--kernel-source', source, '--output', inputs/'exporter')
-    modules = json.loads((inputs/'source-modules.json').read_text())
-    inventories = []
-    for index, module in enumerate(modules):
-        inventory = inputs/'inventory'/str(index)
-        run_step(raw, 'inventory-'+str(index), [str(tools/'split'), '--input', module,
-                 '--out', str(inventory), '--selection-file', '/dev/null'], resume=resume)
-        inventories.append(str(inventory/'functions.tsv'))
-    run_step(raw, 'compile', list(map(str, [sys.executable, ROOT/'tools/compiler.py', 'whole-kernel', 'compile-source',
-         '--compiler', tools, '--native', inputs/'native.vmlinux', '--output', inputs/'compiled',
-         '--cache', inputs/'cache', '--jobs', jobs,
-         *[arg for module in modules for arg in ('--source', module)]])), resume=resume)
-    # Census consumes retained LLVM, not the Source backend's BPF objects.
-    retirement = raw/'retired-compiler-originals.json'
-    retired = json.loads(retirement.read_text()) if retirement.exists() else []
-    retired.extend(retire_build_outputs(dict(build_outputs=[
-        str(path) for path in (inputs/'compiled').glob('*/program.o')]), inputs/'receipts'))
-    retirement.write_text(json.dumps(sorted(set(retired)))+'\n')
-    run_step(raw, 'native-symbols', [str(tools/'native-functions'),
-             str(inputs/'native.vmlinux')], resume=resume, heavy=False)
-    # Source BTF does not describe compiler-private calling conventions.
-    # Reuse the original Native/Source planner's role authority; physical AOT
-    # entry sites do not turn a private body into a public call boundary.
-    if not (tools/'link-units').exists():
-        toolchain.install('link-units', tools/'link-units')
-    run_step(raw, 'native-entry-roles', [str(tools/'link-units'), modules[0],
-             str(inputs/'native.vmlinux'),
-             *[arg for module in modules[1:] for arg in ('--source-module', module)]], resume=resume)
-    roles = json.loads((raw/'native-entry-roles.log').read_text())['entries']
-    private = {entry['symbol'] for entry in roles if entry.get('private_to_holders')}
-    callable_names = set((raw/'native-symbols.log').read_text().splitlines())-private
-    namespace = inputs/'native-callable-symbols.txt'
-    namespace.write_text(''.join(name+'\n' for name in sorted(callable_names)))
-    step('prepare', 'tools.aot.census', '--census', inputs/'compiled',
-         '--native', inputs/'native.o', '--output', inputs/'prepared',
-         '--compiler', tools/'census-unit', '--codegen', tools/'bpf-codegen', '--jobs', jobs,
-         '--native-symbols', namespace)
-    run_step(raw, 'bindings', [str(tools/'koperation-ids'), str(inputs/'native.vmlinux'),
-                              str(inputs/'native.vmlinux')], resume=resume)
-    step('pools', 'tools.aot.prepare_image_inputs', '--inputs', inputs/'prepared',
-         '--names-tool', tools/'constant-names', '--bindings', raw/'bindings.log',
-         '--codegen', tools/'bpf-codegen', '--jobs', jobs)
-    # A failed pool stage keeps every IR input for retry. After its successful
-    # receipt, this cohort resumes at export; those later stages read BPF,
-    # pools and metadata. Original Native/optimizer inputs and lowered facts stay.
-    originals = [str(path) for parent, name_ in ((inputs/'compiled', 'source.bc'),
-                                                (inputs/'prepared', 'load.bc'))
-                 for path in parent.glob('*/'+name_)]
-    retired.extend(retire_build_outputs(dict(build_outputs=originals), inputs/'receipts'))
-    retirement.write_text(json.dumps(sorted(set(retired)))+'\n')
+    if resume_at == 'export':
+        config = inputs/'kernel.config'
+        original = json.loads((raw/'native-command.json').read_text())
+        encoder_command = Path(original[original.index('--pahole')+1])
+        os.environ['PAHOLE_BINARY'] = str(inputs/'pahole/build/pahole')
+        modules = json.loads((inputs/'source-modules.json').read_text())
+        inventories = [str(inputs/'inventory'/str(index)/'functions.tsv')
+                       for index in range(len(modules))]
+    else:
+        config = inputs/'kernel.config'
+        if not (resume and config.exists()):
+            configure(source, work, fragments)
+            config.write_bytes((work/'.config').read_bytes())
+        # Kbuild uses the existing maintained encoder, built here from its pinned source.
+        if pahole is None:
+            run_step(raw, 'pahole', ['sh', str(ROOT/'scripts/build-pahole-globals.sh'),
+                                   str(inputs/'pahole')], resume=resume, heavy=False)
+        encoder = Path(pahole).resolve() if pahole is not None else inputs/'pahole/build/pahole'
+        encoder_command = encoder if pahole is not None else ROOT/'scripts/pahole-globals.sh'
+        os.environ['PAHOLE_BINARY'] = str(encoder)
+        step('native', 'tools.aot.build', '--kernel-source', source, '--work', work,
+             '--inputs', inputs, '--config', config, '--native-ir', inputs/'linked-ir.bc',
+             '--pahole', encoder_command, '--native-only', '--jobs', jobs)
+        capture_state("native-built")
+        run_step(raw, "features", [sys.executable, str(ROOT/"tools/compiler.py"), "sections",
+                 "capture-features", str(inputs/"native.bzImage"), str(inputs/"native.vmlinux"),
+                 str(inputs)], resume=resume)
+        tools_built = resume and any(raw.glob('source-tools-built-*/source-state.json'))
+        if not tools_built:
+            compiler.KERNEL_BUILD = work
+            previous = raw/'compiler'
+            if previous.exists():
+                previous.rename(raw/('compiler-previous-'+str(len(list(raw.glob('compiler-previous-*')))).zfill(3)))
+            from tools.eval.whole_image.cache import Cache
+            compiler.CACHE = Cache(inputs/'cache', tools)
+            llvm = toolchain.path('libLLVM.so')
+            compiler.CACHE.context = dict(llvm=compiler.CACHE.file(llvm))
+            compiler.FROZEN_STAGES = None
+            try:
+                compiler.build_all(tools, raw/'compiler', jobs)
+            finally:
+                compiler.CACHE.close()
+                compiler.CACHE = None
+            for name_ in ('census-unit', 'constant-names', 'split', 'koperation-ids'):
+                toolchain.install(name_, tools/name_)
+            capture_state('tools-built')
+        # A completed source cohort keeps its original compiler binaries. This
+        # independent BTF reader also serves cohorts captured before it was built.
+        if not tools_built or not (tools/'native-functions').exists():
+            toolchain.install('native-functions', tools/'native-functions')
+        step('exporter', 'tools.aot.build_export', '--kernel-source', source, '--output', inputs/'exporter')
+        modules = json.loads((inputs/'source-modules.json').read_text())
+        inventories = []
+        for index, module in enumerate(modules):
+            inventory = inputs/'inventory'/str(index)
+            run_step(raw, 'inventory-'+str(index), [str(tools/'split'), '--input', module,
+                     '--out', str(inventory), '--selection-file', '/dev/null'], resume=resume)
+            inventories.append(str(inventory/'functions.tsv'))
+        run_step(raw, 'compile', list(map(str, [sys.executable, ROOT/'tools/compiler.py', 'whole-kernel', 'compile-source',
+             '--compiler', tools, '--native', inputs/'native.vmlinux', '--output', inputs/'compiled',
+             '--cache', inputs/'cache', '--jobs', jobs,
+             *[arg for module in modules for arg in ('--source', module)]])), resume=resume)
+        # Census consumes retained LLVM, not the Source backend's BPF objects.
+        retirement = raw/'retired-compiler-originals.json'
+        retired = json.loads(retirement.read_text()) if retirement.exists() else []
+        retired.extend(retire_build_outputs(dict(build_outputs=[
+            str(path) for path in (inputs/'compiled').glob('*/program.o')]), inputs/'receipts'))
+        retirement.write_text(json.dumps(sorted(set(retired)))+'\n')
+        run_step(raw, 'native-symbols', [str(tools/'native-functions'),
+                 str(inputs/'native.vmlinux')], resume=resume, heavy=False)
+        # Source BTF does not describe compiler-private calling conventions.
+        # Reuse the original Native/Source planner's role authority; physical AOT
+        # entry sites do not turn a private body into a public call boundary.
+        if not (tools/'link-units').exists():
+            toolchain.install('link-units', tools/'link-units')
+        run_step(raw, 'native-entry-roles', [str(tools/'link-units'), modules[0],
+                 str(inputs/'native.vmlinux'),
+                 *[arg for module in modules[1:] for arg in ('--source-module', module)]], resume=resume)
+        roles = json.loads((raw/'native-entry-roles.log').read_text())['entries']
+        private = {entry['symbol'] for entry in roles if entry.get('private_to_holders')}
+        callable_names = set((raw/'native-symbols.log').read_text().splitlines())-private
+        namespace = inputs/'native-callable-symbols.txt'
+        namespace.write_text(''.join(name+'\n' for name in sorted(callable_names)))
+        step('prepare', 'tools.aot.census', '--census', inputs/'compiled',
+             '--native', inputs/'native.o', '--output', inputs/'prepared',
+             '--compiler', tools/'census-unit', '--codegen', tools/'bpf-codegen', '--jobs', jobs,
+             '--native-symbols', namespace)
+        run_step(raw, 'bindings', [str(tools/'koperation-ids'), str(inputs/'native.vmlinux'),
+                                  str(inputs/'native.vmlinux')], resume=resume)
+        step('pools', 'tools.aot.prepare_image_inputs', '--inputs', inputs/'prepared',
+             '--names-tool', tools/'constant-names', '--bindings', raw/'bindings.log',
+             '--codegen', tools/'bpf-codegen', '--jobs', jobs)
+        # A failed pool stage keeps every IR input for retry. After its successful
+        # receipt, this cohort resumes at export; those later stages read BPF,
+        # pools and metadata. Original Native/optimizer inputs and lowered facts stay.
+        originals = [str(path) for parent, name_ in ((inputs/'compiled', 'source.bc'),
+                                                    (inputs/'prepared', 'load.bc'))
+                     for path in parent.glob('*/'+name_)]
+        retired.extend(retire_build_outputs(dict(build_outputs=originals), inputs/'receipts'))
+        retirement.write_text(json.dumps(sorted(set(retired)))+'\n')
     exported = inputs/'export'
     step('A', 'tools.aot.census_export', '--files', inputs/'prepared/export/files.json',
          '--constant-pools', inputs/'prepared/pools.json', '--driver', inputs/'exporter/image_export',
-         '--kernel-image', inputs/'native.bzImage', '--run', raw/'verification-kvm',
+         '--kernel-image', engine_image or inputs/'native.bzImage', '--run', raw/'verification-kvm',
          '--output', exported, '--native', inputs/'native.o',
          '--objtool', work/'tools/objtool/objtool', '--config', config, '--source-config', config,
-         *(['--memory-mib', '8192'] if level == 2 else []))
+         *(['--memory-mib', '8192'] if level == 2 else []),
+         *(['--resume'] if resume else []))
     capture_state('A-complete')
     # Keep the same workload as the published record; rebuild its disk bytes.
     block = inputs/'virtio-block.raw'
@@ -253,9 +283,14 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
                             config=str(config), manifest=str(exported/'manifest.json'),
                             pahole=str(encoder_command), link_only=True, jobs=jobs),
                   boot=boot, source_state=str(provenance/'source-state.json'),
-                  input_scope='Fresh source rebuild in '+str(inputs)+
+                  input_scope=('Retained producer stages; resumed export in ' if resume_at else
+                               'Fresh source rebuild in ')+str(inputs)+
                               '; source commits and concurrent drafts retained under '+str(raw)+
                               '. No canonical retained compiler, export or image is substituted.')
+    if resume_at:
+        recipe['resumed_at'] = resume_at
+    if engine_image:
+        recipe['export_engine_image'] = str(engine_image)
     (inputs/'measurement.json').write_text(json.dumps(recipe, indent=2)+'\n')
     return recipe
 

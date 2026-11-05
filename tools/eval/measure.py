@@ -1030,6 +1030,9 @@ def measurement_main(argv=None):
     parser.add_argument('--raw', type=Path)
     parser.add_argument('--resume', action='store_true', help='finish reporting the latest attempt; reuse recorded stage outcomes')
     parser.add_argument('--rung', help='configuration ladder rung; rebuild from source unless --config is supplied')
+    parser.add_argument('--resume-from', type=Path, help='resume export and measurement from a completed producer trial')
+    parser.add_argument('--resume-at', choices=['export'], help=argparse.SUPPRESS)
+    parser.add_argument('--engine-image', type=Path, help='explicit export engine for a retained producer cohort')
     parser.add_argument('--commit', default='HEAD', help='commit exported for a queued rung build')
     parser.add_argument('--patch', type=Path, action='append', default=[], help='source patch applied to the frozen commit')
     parser.add_argument('--kernel-patch', type=Path, action='append', default=[], help='patch applied to the pinned kernel')
@@ -1063,7 +1066,8 @@ def measurement_main(argv=None):
         raw = args.raw or ROOT/'results'/('repro-'+args.rung)
         config = rebuild(args.rung, args.work or Path('/workspaces/measure-inputs')/args.rung,
                          raw, jobs=args.jobs, source=args.kernel_source,
-                         resume=True, source_state=source_state)
+                         resume=True, source_state=source_state, resume_at=args.resume_at,
+                         engine_image=args.engine_image)
         return measure(config, args.out/'rungs'/args.rung/'rebuild.csv', raw)
     args.config = args.config or ROOT/'experiments/measure/ladder/config.json'
     config = json.loads(args.config.read_text())
