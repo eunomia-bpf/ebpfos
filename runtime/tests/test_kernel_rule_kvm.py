@@ -160,10 +160,13 @@ def test_task_entry_versions(request, tmp_path):
     assert image and output
     held = os.environ.get('EBPFOS_PLT_HELD') == '1'
     workers = os.environ.get('EBPFOS_PLT_WORKERS') == '1'
+    composites = os.environ.get('EBPFOS_PLT_COMPOSITES') == '1'
     names = ('controller', 'fixture.ko', 'body-hold.o', 'body-18.o') if held else (
         'controller', 'fixture.ko', 'body-101.o', 'body-201.o')
     if workers:
         names = ('controller', 'fixture.ko', 'body-101.o')
+    if composites:
+        names = ('controller', 'fixture.ko', 'body-101.o', 'body-201.o', 'body-other.o')
     files = {name: inputs / name for name in names}
     launch = '''/bin/busybox ln -s busybox /bin/sh
 /bin/busybox insmod /fixture.ko > /output/insmod.stdout 2> /output/insmod.stderr
@@ -190,6 +193,8 @@ exit "$rc"
         launch = launch.replace('L6_PLT_POC=1', 'L6_PLT_RETIRE=1')
     if workers:
         launch = launch.replace('L6_PLT_POC=1', 'L6_PLT_WORKERS=1')
+    if composites:
+        launch = launch.replace('L6_PLT_POC=1', 'L6_PLT_COMPOSITES=1'+(' L6_PLT_DATA_BASELINE=1' if os.environ.get('EBPFOS_PLT_DATA_BASELINE') else ''))
     guest(tmp_path, output, image, files, launch, 'task-entries', memory_mib=2048,
           timeout_seconds=1200, retire_staging=True, cpus=5 if held else 4,
           extra_qemu_args=('-cpu', 'host,pcid=off,la57=off'), kernel_args='pti=off')
@@ -201,6 +206,21 @@ exit "$rc"
         assert read(phase + '.rc').strip() == '0', read(phase + '.stderr')
     checks = list(csv.DictReader(io.StringIO(read('checks.csv'))))
     assert checks and all(row['passed'] == '1' for row in checks)
+    if composites:
+        rows = list(csv.DictReader(io.StringIO(read('composites.csv'))))
+        assert len(rows) == 259
+        threads = list(csv.DictReader(io.StringIO(read('composite-threads.csv'))))
+        assert len(threads) == len({row['tid'] for row in threads}) == 4
+        assert all(row['strict_pairs'] == '1000000' and int(row['load_pairs']) > 0
+                   and row['wrong'] == '0' for row in threads)
+        if not os.environ.get('EBPFOS_PLT_DATA_BASELINE'):
+            data_changes = [row for row in rows if row['operation'] not in ('new_body','restore_composite')]
+            assert all(row['first_reused'] == row['second_reused'] == '1' for row in data_changes)
+            new_body = next(row for row in rows if row['operation'] == 'new_body')
+            assert new_body['first_reused'] == '0' and new_body['second_reused'] == '1'
+        assert not any(marker in read('dmesg') for marker in
+                       ('BUG:', 'Oops:', 'WARNING:', 'Kernel panic'))
+        return
     if workers:
         rows = list(csv.DictReader(io.StringIO(read('workers.csv'))))
         assert len(rows) == 30

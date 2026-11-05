@@ -31,6 +31,8 @@
 #define L6_PLT_FILE 0x628
 #define L6_PLT_WORK 0x629
 #define L6_PLT_WORK_STATS 0x62a
+#define L6_PLT_OTHER_CALL 0x62b
+#define L6_PLT_OTHER_CODE 0x62c
 struct l6_plt_work {
  __u64 iterations, calls, wrong, flags, token, ns, execution;
  __u64 instructions, enabled, running, native_calls, selected_calls, other_calls;

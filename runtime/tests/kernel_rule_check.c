@@ -131,6 +131,7 @@ int main(void)
  if(getenv("L6_PLT_WORKERS"))return plt_worker_checks(types,btf);
  if(getenv("L6_PLT_POC"))return plt_checks(types,btf);
  if(getenv("L6_PLT_DISPATCH_COST"))return plt_dispatch_checks(types,btf,0);
+ if(getenv("L6_PLT_COMPOSITES"))return plt_composite_checks(types,btf);
  int type=btf__find_by_name_kind(types,"l6_methods",BTF_KIND_STRUCT),variable=btf__find_by_name_kind(types,"l6_original",BTF_KIND_VAR);
  check("methods_type",type>0,1);check("original_table",variable>0,1);
  const char *bodies[]={"l6_step_canary","l6_poll_canary"};uint64_t value[2];int programs[2];

@@ -325,6 +325,15 @@ of boot medians. `inspect_stubs` sends captured bytes to the system objdump
 and records task-context path counts in the existing `stubs.csv`. Its
 512-byte probe covers the measured 511-byte sixteen-version tree.
 
+The same task-entry function check has a composite mode through
+`EBPFOS_PLT_COMPOSITES=1`, prepared by the dated runner's
+`prepare_composites` step. It keeps two disjoint body choices active on four
+threads, forms their combined scope, records both entry/stub snapshots, then
+alternates selection and rollback under load. Each thread checks one million
+pairs of calls before the live phase. Introducing a different body is a
+separate phase. `--case composites` selects this mode; its reference route
+records code changes without requiring reuse.
+
 The PLT continuation worker measurement enables `CONFIG_IO_URING`,
 `CONFIG_KPROBES` and `CONFIG_KPROBE_EVENTS` in the same small image. It adds
 no production worker policy. `kernel_rule_plt_workers.h` counts native,

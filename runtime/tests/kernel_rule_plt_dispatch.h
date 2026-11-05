@@ -1,12 +1,12 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /* Dispatch-only controls reuse the rule loader, entry linker and probe. */
-static int plt_dispatch_rule(const pid_t *pids,unsigned n,int parent,unsigned selection)
+static int plt_task_choices(const pid_t *pids,const unsigned *choices,unsigned count)
 {
  struct bpf_insn insns[64];unsigned used=0;
  insns[used++]=INS(BPF_LDX|BPF_MEM|BPF_DW,2,1,offsetof(struct bpf_kernel_rule_ctx,task),0);
- for(unsigned i=0;i<=n;++i) {
-  insns[used++]=INS(BPF_JMP|BPF_JNE|BPF_K,2,0,2,i==n?parent:pids[i]);
-  insns[used++]=INS(BPF_ALU64|BPF_MOV|BPF_K,0,0,0,i==n?selection:i+1);
+ for(unsigned i=0;i<count;++i) {
+  insns[used++]=INS(BPF_JMP|BPF_JNE|BPF_K,2,0,2,pids[i]);
+  insns[used++]=INS(BPF_ALU64|BPF_MOV|BPF_K,0,0,0,choices[i]);
   insns[used++]=INS(BPF_JMP|BPF_EXIT,0,0,0,0);
  }
  insns[used++]=INS(BPF_ALU64|BPF_MOV|BPF_K,0,0,0,0);
@@ -14,6 +14,12 @@ static int plt_dispatch_rule(const pid_t *pids,unsigned n,int parent,unsigned se
  char log[65536]={};int fd=rt_kernel_rule_load(insns,used,log,sizeof(log),"dispatch_select");
  if(fd<0)fprintf(stderr,"%s",log);
  check("dispatch_rule_verified",fd>=0,1);return fd;
+}
+static int plt_dispatch_rule(const pid_t *pids,unsigned n,int parent,unsigned selection)
+{
+ pid_t ids[16];unsigned choices[16];
+ for(unsigned i=0;i<n;++i){ids[i]=pids[i];choices[i]=i+1;}
+ ids[n]=parent;choices[n]=selection;return plt_task_choices(ids,choices,n+1);
 }
 static void plt_dispatch_dump(int fd,unsigned versions,const char *mode)
 {
@@ -152,4 +158,153 @@ static int plt_dispatch_checks(struct btf *types,int btf,int stock)
   for(unsigned i=0;i<n;++i)close(programs[i]);
  }
  fclose(out);fclose(updates);close(fd);return 0;
+}
+
+/* A composite changes the binding tuple while both physical bodies stay live. */
+struct plt_composite_worker {
+ pthread_t thread;_Atomic int tid,ack,strict_done;
+ unsigned index;_Atomic unsigned token;
+ uint64_t strict_pairs,load_pairs,wrong;
+};
+static struct plt_composite_worker plt_composite_workers[4];
+static _Atomic int plt_composite_mode,plt_composite_generation;
+static void plt_composite_pair(struct plt_composite_worker *w,int fd)
+{
+ long first=ioctl(fd,L6_PLT_CALL,0),second=ioctl(fd,L6_PLT_OTHER_CALL,0);
+ w->wrong+=first!=(w->index&1?17:101);w->wrong+=second!=(w->index&1?301:17);
+}
+static void *plt_composite_worker(void *opaque)
+{
+ struct plt_composite_worker *w=opaque;int fd=object(),seen=0;
+ atomic_store(&w->tid,syscall(SYS_gettid));
+ while(atomic_load(&plt_composite_mode)!=4) {
+  int generation=atomic_load(&plt_composite_generation),mode=atomic_load(&plt_composite_mode);
+  if(generation!=seen) {
+   syscall(SYS_gettid);plt_composite_pair(w,fd);
+   struct l6_plt_code code={};check("composite_worker_token",ioctl(fd,L6_PLT_CODE,&code),0);
+   atomic_store(&w->token,code.token);seen=generation;atomic_store(&w->ack,generation);
+   if(mode==2) {
+    for(unsigned i=0;i<1000000;++i){plt_composite_pair(w,fd);++w->strict_pairs;}
+    atomic_store(&w->strict_done,1);
+   }
+  } else if(mode==3) {plt_composite_pair(w,fd);++w->load_pairs;}
+  else sched_yield();
+ }
+ close(fd);return NULL;
+}
+static void plt_composite_stage(int mode)
+{
+ atomic_store(&plt_composite_mode,mode);
+ int generation=atomic_fetch_add(&plt_composite_generation,1)+1;
+ for(unsigned i=0;i<4;++i)while(atomic_load(&plt_composite_workers[i].ack)!=generation)usleep(100);
+}
+static int plt_composite_rule(unsigned function,unsigned parent)
+{
+ pid_t pids[5];unsigned choices[5];
+ for(unsigned i=0;i<4;++i) {
+  pids[i]=atomic_load(&plt_composite_workers[i].tid);choices[i]=(i&1)==function;
+ }
+ pids[4]=getpid();choices[4]=parent;return plt_task_choices(pids,choices,5);
+}
+static struct l6_plt_code plt_composite_code(int fd,unsigned which,const char *phase)
+{
+ struct l6_plt_code code={};check("composite_code",ioctl(fd,which?L6_PLT_OTHER_CODE:L6_PLT_CODE,&code),0);
+ check("composite_code_read",code.error,0);
+ if(phase) {
+  char path[160];snprintf(path,sizeof(path),"/output/composite-%s-%u.bin",phase,which);
+  FILE *out=fopen(path,"wb");check("composite_code_file",!!out,1);
+  check("composite_code_write",fwrite(&code,1,sizeof(code),out),sizeof(code));fclose(out);
+ }
+ return code;
+}
+static void plt_composite_apply(FILE *out,int fd,int *links,int rules[2][3],unsigned *active,
+ unsigned first,unsigned second,unsigned round,const char *operation,
+ struct l6_plt_code *anchor,int data_only,int expect_reuse,const char *snapshot)
+{
+ unsigned wanted[]={first,second},updates=0;uint64_t start=plt_clock();
+ for(unsigned i=0;i<2;++i)if(active[i]!=wanted[i]) {
+  check("composite_update",rt_kernel_rule_update(links[i],rules[i][wanted[i]],rules[i][active[i]]),0);
+  active[i]=wanted[i];++updates;
+ }
+ uint64_t elapsed=plt_clock()-start;
+ check("composite_parent_first",ioctl(fd,L6_PLT_CALL,0),first==2?201:first?101:17);
+ check("composite_parent_second",ioctl(fd,L6_PLT_OTHER_CALL,0),second?301:17);
+ struct l6_plt_code a=plt_composite_code(fd,0,snapshot),b=plt_composite_code(fd,1,snapshot);
+ unsigned reuse_a=a.jump_address==anchor[0].jump_address,reuse_b=b.jump_address==anchor[1].jump_address;
+ if(data_only&&expect_reuse){check("composite_first_reuses_code",reuse_a,1);check("composite_second_reuses_code",reuse_b,1);}
+ fprintf(out,"%u,%s,%u,%llu,%u,%llu,%llu,%u,%u
+",round,operation,updates,
+  (unsigned long long)elapsed,a.token,(unsigned long long)a.jump_address,
+  (unsigned long long)b.jump_address,reuse_a,reuse_b);fflush(out);
+}
+
+static int plt_composite_checks(struct btf *types,int btf)
+{
+ int data_only=!getenv("L6_PLT_DATA_BASELINE"),fd=object();
+ unsigned targets[]={btf__find_by_name_kind(types,"l6_plt_target",BTF_KIND_FUNC),
+  btf__find_by_name_kind(types,"l6_plt_unrelated",BTF_KIND_FUNC)};
+ check("composite_targets",targets[0]>0&&targets[1]>0,1);
+ int programs[]={plt_body(btf,targets[0],101),plt_body(btf,targets[0],201),
+  plt_body_export("/body-other.o","l6_plt_unrelated","/output/body-other.log")};
+ for(unsigned i=0;i<4;++i) {
+  plt_composite_workers[i].index=i;
+  check("composite_thread_create",pthread_create(&plt_composite_workers[i].thread,NULL,
+   plt_composite_worker,&plt_composite_workers[i]),0);
+ }
+ for(unsigned i=0;i<4;++i)while(!atomic_load(&plt_composite_workers[i].tid))usleep(100);
+ struct bpf_kernel_rule_function functions[]={
+  {.btf_obj_fd=btf,.btf_id=targets[0],.prog_fd=programs[0]},
+  {.btf_obj_fd=btf,.btf_id=targets[0],.prog_fd=programs[1]},
+  {.btf_obj_fd=btf,.btf_id=targets[1],.prog_fd=programs[2]}};
+ struct bpf_kernel_rule_version versions[3]={};
+ for(unsigned i=0;i<3;++i)versions[i]=(struct bpf_kernel_rule_version){
+  .function_count=1,.function_btf_ids=(uintptr_t)&functions[i]};
+ int rules[2][3]={{plt_composite_rule(0,0),plt_composite_rule(0,1),plt_composite_rule(0,2)},
+  {plt_composite_rule(1,0),plt_composite_rule(1,1),-1}};
+ int links[]={rt_kernel_rule_link(rules[0][0],versions,2,0),
+  rt_kernel_rule_link(rules[1][0],versions+2,1,0)};
+ check("composite_first_link",links[0]>=0,1);check("composite_second_link",links[1]>=0,1);
+ plt_composite_stage(1);
+ struct l6_plt_code anchor[]={plt_composite_code(fd,0,"initial"),plt_composite_code(fd,1,"initial")};
+ check("composite_stubs_live",anchor[0].jump_address&&anchor[1].jump_address,1);
+ FILE *out=fopen("/output/composites.csv","w");check("composite_output",!!out,1);
+ fputs("round,operation,updates,nanoseconds,token,first_stub,second_stub,first_reused,second_reused
+",out);
+ unsigned active[]={0,0};
+ plt_composite_apply(out,fd,links,rules,active,1,1,0,"first_composite",anchor,data_only,1,"bound");
+ struct l6_plt_code combined=plt_composite_code(fd,0,NULL);
+ check("composite_new_tuple",combined.token!=atomic_load(&plt_composite_workers[0].token)&&
+  combined.token!=atomic_load(&plt_composite_workers[1].token)&&combined.token,1);
+ plt_composite_stage(2);
+ for(unsigned i=0;i<4;++i)while(!atomic_load(&plt_composite_workers[i].strict_done))usleep(100);
+ plt_composite_stage(3);
+ for(unsigned round=0;round<128;++round) {
+  plt_composite_apply(out,fd,links,rules,active,0,0,round,"rollback_composite",anchor,data_only,1,NULL);
+  plt_composite_apply(out,fd,links,rules,active,1,1,round,"select_composite",anchor,data_only,1,NULL);
+ }
+ plt_composite_code(fd,0,"after-stress");plt_composite_code(fd,1,"after-stress");
+ plt_composite_apply(out,fd,links,rules,active,2,1,0,"new_body",anchor,data_only,0,"new-body");
+ struct l6_plt_code changed=plt_composite_code(fd,0,NULL),unchanged=plt_composite_code(fd,1,NULL);
+ if(data_only){check("composite_new_body_changes_code",changed.jump_address!=anchor[0].jump_address,1);
+  check("composite_other_body_keeps_code",unchanged.jump_address,anchor[1].jump_address);}
+ plt_composite_apply(out,fd,links,rules,active,1,1,0,"restore_composite",anchor,0,0,"restored");
+ atomic_store(&plt_composite_mode,4);
+ FILE *workers=fopen("/output/composite-threads.csv","w");check("composite_workers_output",!!workers,1);
+ fputs("thread,tid,strict_pairs,load_pairs,wrong,token
+",workers);
+ for(unsigned i=0;i<4;++i) {
+  struct plt_composite_worker *w=&plt_composite_workers[i];
+  check("composite_thread_join",pthread_join(w->thread,NULL),0);
+  check("composite_strict_million",w->strict_pairs,1000000);check("composite_thread_results",w->wrong,0);
+  check("composite_load_active",w->load_pairs>0,1);
+  fprintf(workers,"%u,%d,%llu,%llu,%llu,%u
+",i,atomic_load(&w->tid),
+   (unsigned long long)w->strict_pairs,(unsigned long long)w->load_pairs,(unsigned long long)w->wrong,atomic_load(&w->token));
+ }
+ fclose(workers);fclose(out);
+ for(unsigned i=0;i<2;++i){check("composite_detach",bpf_link_detach(links[i]),0);close(links[i]);}
+ check("composite_final_first",ioctl(fd,L6_PLT_CALL,0),17);check("composite_final_second",ioctl(fd,L6_PLT_OTHER_CALL,0),17);
+ for(unsigned i=0;i<3;++i)close(programs[i]);
+ for(unsigned i=0;i<2;++i)for(unsigned j=0;j<3;++j)if(rules[i][j]>=0)close(rules[i][j]);
+ close(fd);return 0;
 }

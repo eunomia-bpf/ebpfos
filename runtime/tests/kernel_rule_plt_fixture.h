@@ -59,10 +59,10 @@ static long l6_plt_file_info(unsigned long argument)
  info.file_bytes=sizeof(*file);info.token=l6_plt_token();fdput(opened);
  return copy_to_user((void __user *)argument,&info,sizeof(info))?-EFAULT:0;
 }
-static long l6_plt_read_code(unsigned long argument)
+static long l6_plt_read_code(unsigned long argument, const void *entry)
 {
- struct l6_plt_code code={.entry_address=(unsigned long)l6_plt_target,.token=l6_plt_token()};
- code.error=copy_from_kernel_nofault(code.entry,l6_plt_target,sizeof(code.entry));
+ struct l6_plt_code code={.entry_address=(unsigned long)entry,.token=l6_plt_token()};
+ code.error=copy_from_kernel_nofault(code.entry,entry,sizeof(code.entry));
  if(!code.error)for(unsigned i=0;i+5<=sizeof(code.entry);++i)if(code.entry[i]==0xe9) {
   s32 relative;memcpy(&relative,code.entry+i+1,4);
   code.jump_address=code.entry_address+i+5+relative;
@@ -112,7 +112,9 @@ static long l6_plt_command(struct l6_object *object, unsigned number, unsigned l
  if (number == L6_PLT_WORK || number == L6_PLT_WORK_STATS) return l6_work_command(number,argument);
  if (number == L6_PLT_FILE) return l6_plt_file_info(argument);
  if (number == L6_PLT_STACK) return l6_plt_stacks(argument);
- if (number == L6_PLT_CODE) return l6_plt_read_code(argument);
+ if (number == L6_PLT_CODE) return l6_plt_read_code(argument,l6_plt_target);
+ if (number == L6_PLT_OTHER_CODE) return l6_plt_read_code(argument,l6_plt_unrelated);
+ if (number == L6_PLT_OTHER_CALL) return l6_plt_unrelated(7);
  if (number == L6_PLT_INFO) return l6_plt_pages(argument);
  if (number == L6_PLT_HOLD) return l6_plt_target(argument);
  if (number == L6_PLT_CALL) return l6_plt_target(7);

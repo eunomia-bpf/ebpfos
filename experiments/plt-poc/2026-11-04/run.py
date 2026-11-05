@@ -113,6 +113,19 @@ def prepare_dispatch(args):
             shutil.copyfile(args.inputs.parent/'dispatch/plt'/name, destination/name)
 
 
+def prepare_composites(args):
+    from runtime.link.pipeline import emit
+    ir, load, obj = (args.inputs/name for name in ('body-other.bc','body-other-load.bc','body-other.o'))
+    command(['clang-18','-target','bpf','-O2','-g','-emit-llvm',
+        '-DL6_PLT_SYMBOL=l6_plt_unrelated','-DL6_PLT_BIAS=294','-c',
+        str(ROOT/'runtime/tests/kernel_rule_plt_versions.bpf.c'),'-o',str(ir)],args.output/'other-ir.log')
+    command([str(args.function_inputs/'census-unit'),str(ir),'l6_plt_unrelated',str(load)],
+            args.output/'other-load.log')
+    emit(args.inputs,load,obj,codegen=str(args.function_inputs/'bpf-codegen'))
+    if args.paired_inputs:
+        shutil.copyfile(obj,args.paired_inputs/obj.name)
+
+
 def boots(args):
     records = []
     for boot in range(1, args.boots+1):
@@ -130,6 +143,10 @@ def boots(args):
             test = 'runtime/tests/test_kernel_rule_kvm.py::test_task_entry_versions'
             if args.case == 'workers':
                 env['EBPFOS_PLT_WORKERS'] = '1'
+            elif args.case == 'composites':
+                env['EBPFOS_PLT_COMPOSITES'] = '1'
+                if route == 'baseline':env['EBPFOS_PLT_DATA_BASELINE'] = '1'
+                else:env.pop('EBPFOS_PLT_DATA_BASELINE',None)
             elif args.case == 'dispatch':
                 env['EBPFOS_PLT_ROUTE'] = 'plt'
                 test = 'runtime/tests/test_kernel_rule_kvm.py::test_task_entry_dispatch_cost'
@@ -223,7 +240,7 @@ def collect_dispatch(args):
     output = args.output.resolve();cohort = str(output.relative_to(ROOT))
     groups = {};samples = unavailable = multiplexed = 0
     for path in sorted((output/'boots').glob('*/*/cost.csv.gz')):
-        route = 'plt_linear' if '-baseline' in str(path.parent.parent) else 'plt_balanced'
+        route = args.reference_label if '-baseline' in str(path.parent.parent) else args.candidate_label
         boot = {}
         with gzip.open(path, 'rt') as stream:
             for row in csv.DictReader(stream):
@@ -311,16 +328,18 @@ def collect(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('step', choices=('build', 'prepare_controller', 'prepare', 'prepare_version', 'prepare_dispatch', 'boots', 'collect', 'inspect_stubs'))
+    parser.add_argument('step', choices=('build', 'prepare_controller', 'prepare', 'prepare_version', 'prepare_dispatch', 'prepare_composites', 'boots', 'collect', 'inspect_stubs'))
     parser.add_argument('--inputs', type=Path, default=Path('/workspaces/plt-inputs/continuation'))
     parser.add_argument('--aot-inputs', type=Path, default=Path('/workspaces/AOTDEMO-inputs'))
     parser.add_argument('--output', type=Path, default=ROOT/'results/plt-poc-2026-11-04/workers-current')
     parser.add_argument('--scratch', type=Path, default=Path('/var/tmp/plt-poc'))
     parser.add_argument('--pahole', type=Path, default=Path('/workspaces/IMAGE-inputs/pahole'))
-    parser.add_argument('--case', choices=('workers', 'requests', 'dispatch'), default='workers')
+    parser.add_argument('--case', choices=('workers', 'requests', 'dispatch', 'composites'), default='workers')
     parser.add_argument('--paired-inputs', type=Path)
     parser.add_argument('--function-inputs', type=Path, default=Path('/workspaces/plt-inputs/function-inputs'))
     parser.add_argument('--boots', type=int, default=5)
+    parser.add_argument('--reference-label', default='plt_linear')
+    parser.add_argument('--candidate-label', default='plt_balanced')
     args = parser.parse_args()
     args.inputs.mkdir(parents=True, exist_ok=True)
     args.output.mkdir(parents=True, exist_ok=True)
