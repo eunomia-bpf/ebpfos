@@ -242,21 +242,6 @@ def rebuild(args):
                matches_recorded=digest == identity['compiler'].get(name)))
         return dict(tool=name, sha256=digest, resumed=False)
 
-    def _legacy_run(argv):
-        name = Path(argv[argv.index('-o') + 1]).name
-        target = build / name
-        if target.exists():
-            return dict(tool=name, sha256=hashlib.sha256(target.read_bytes()).hexdigest(), resumed=True)
-        actual = rewrite(argv, sources, build, args.libbpf)
-        q = subprocess.run(actual, cwd=ROOT, capture_output=True)
-        (args.out / (name + '.log.gz')).write_bytes(gzip.compress(
-            json.dumps(dict(argv=actual, returncode=q.returncode)).encode()+b'\n'+q.stdout+q.stderr))
-        q.check_returncode()
-        digest = hashlib.sha256(target.read_bytes()).hexdigest()
-        packed(args.out / (name + '-identity.json.gz'), dict(tool=name, sha256=digest,
-               recorded_sha256=identity['compiler'].get(name),
-               matches_recorded=digest == identity['compiler'].get(name)))
-        return dict(tool=name, sha256=digest, resumed=False)
     objects = [argv for argv in commands if '-c' in argv]
     for argv in objects:
         run(argv)

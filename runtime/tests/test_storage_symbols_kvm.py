@@ -5,10 +5,8 @@ from tools import toolchain
 import csv
 import gzip
 import io
-import json
 import os
 from pathlib import Path
-import subprocess
 
 import pytest
 from tests.toolchain import ROOT, WORK, libbpf
@@ -34,17 +32,6 @@ def test_storage_symbols(guest_arguments):
     here = Path(__file__).resolve().parent
     commands = []
 
-    def run(label, command, *, expected_failure=False, **kwargs):
-        command = list(map(str, command))
-        result = subprocess.run(command, capture_output=True, **kwargs)
-        commands.append(dict(label=label, argv=command, rc=result.returncode))
-        (out/'commands.json').write_text(json.dumps(commands, indent=2)+'\n')
-        (out/(label+'.log.gz')).write_bytes(gzip.compress(result.stdout+result.stderr))
-        if expected_failure:
-            assert result.returncode != 0
-        else:
-            result.check_returncode()
-        return result.stdout
     run = partial(run_labeled, commands=commands, out=out)
 
     native = work/'native'

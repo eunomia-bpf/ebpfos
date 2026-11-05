@@ -24,11 +24,6 @@ def build(work,out,compiler,jobs=4,selected_tools=None,source_root=None,source_r
         args=['cp',str(binary),str(tools/name)]
         q = run_logged(args, out / (name + '.log.gz'), check=False, status_key='returncode');q.check_returncode()
 
-    def _legacy_command(item):
-        name,unit,plugin=item
-        binary=toolchain.path('entry-bundle-'+name, source_root=root)
-        args=['cp',str(binary),str(tools/name)]
-        q=subprocess.run(args,capture_output=True);(out/(name+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=args,returncode=q.returncode)).encode()+b'\n'+q.stdout+q.stderr));q.check_returncode()
     tasks=[('entry-points','entry_points.cpp',False),('export-abi','export_abi.cpp',False),('prepare.so','elf_prepare.cpp',True),('image-link','image_link.cpp',False),('field-relocate','field_relocate.cpp',False),('compiled-imports','compiled_imports.cpp',False)]
     if selected_tools is not None:tasks=[item for item in tasks if item[0]in selected_tools]
     with ThreadPoolExecutor(max_workers=jobs)as pool:list(pool.map(command,tasks))

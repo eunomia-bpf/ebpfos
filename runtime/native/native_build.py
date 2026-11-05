@@ -1,10 +1,8 @@
 """Compile changed Linux C entries with their saved Kbuild recipe into a module."""
 from tools.common import run_logged
 import argparse
-import gzip
 import json
 import shlex
-import subprocess
 from pathlib import Path
 
 
@@ -152,11 +150,6 @@ def main(arguments=None):
         if r.returncode:
             raise RuntimeError(label+': '+r.stderr.decode(errors='replace')[-3000:])
 
-    def _legacy_run(label, argv, cwd=build):
-        argv = list(map(str, argv)); r = subprocess.run(argv, cwd=cwd, capture_output=True)
-        (out/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=argv, rc=r.returncode)).encode()+b'\n'+r.stdout+r.stderr))
-        if r.returncode:
-            raise RuntimeError(label+': '+r.stderr.decode(errors='replace')[-3000:])
     objects = []
     receipts = []
     root_names = a.roots.read_text().split()

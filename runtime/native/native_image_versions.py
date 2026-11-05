@@ -5,7 +5,6 @@ from tools import toolchain
 import argparse
 import gzip
 import json
-import subprocess
 import shutil
 from pathlib import Path
 
@@ -172,13 +171,6 @@ def complete(arguments=None):
         if result.returncode:raise RuntimeError(label+': '+result.stderr.decode(errors='replace')[-2500:])
         return result.stdout
 
-    def _legacy_run(label,command,**kwargs):
-        command=list(map(str,command));data=kwargs.pop('data',None)
-        result=subprocess.run(command,input=data,capture_output=True,cwd=kwargs.pop('cwd',ROOT),**kwargs)
-        (out/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=command,rc=result.returncode)).encode()+b'\n'+result.stdout+result.stderr))
-        print(label,result.returncode,flush=True)
-        if result.returncode:raise RuntimeError(label+': '+result.stderr.decode(errors='replace')[-2500:])
-        return result.stdout
     image=args.native_image.resolve()
     if args.type_native_source:
         image=source_type_metadata(args.base.resolve(),args.source.resolve(),image,
@@ -227,17 +219,6 @@ def main(arguments=None):
             raise RuntimeError(label+': '+result.stderr.decode(errors='replace')[-2500:])
         return result.stdout
 
-    def _legacy_run(label, command, **kwargs):
-        command = list(map(str, command))
-        data=kwargs.pop('data',None)
-        cwd=kwargs.pop('cwd',ROOT)
-        result = subprocess.run(command, capture_output=True, cwd=cwd,input=data,**kwargs)
-        (out/(label+'.log.gz')).write_bytes(gzip.compress(
-            json.dumps(dict(argv=command, rc=result.returncode)).encode()+b'\n'+result.stdout+result.stderr))
-        print(label, result.returncode, flush=True)
-        if result.returncode:
-            raise RuntimeError(label+': '+result.stderr.decode(errors='replace')[-2500:])
-        return result.stdout
 
     import shlex
     tool = work/'native-image-versions'

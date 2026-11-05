@@ -5,11 +5,9 @@ from tools import toolchain
 import csv
 import gzip
 import io
-import json
 import os
 from pathlib import Path
 import shutil
-import subprocess
 
 import pytest
 from tests.toolchain import libbpf
@@ -26,11 +24,6 @@ def test_readonly_profile(request,tmp_path,mode):
     output=output/('qualified-profile' if mode=='readonly' else mode+'-profile' if mode in ('nonnull','forwarded') else 'mandatory-profile' if source_only else 'readonly-profile');output.mkdir(parents=True,exist_ok=True)
     library=libbpf();commands=[]
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu']
-    def run(argv,env=None,expected=0):
-        argv=list(map(str,argv));result=subprocess.run(argv,env=env,capture_output=True,text=True)
-        commands.append(dict(argv=argv,rc=result.returncode,stdout=result.stdout,stderr=result.stderr))
-        (output/'commands.json').write_text(json.dumps(commands,indent=2))
-        assert result.returncode==expected,(argv,result.stdout,result.stderr)
     run = partial(run_recorded, commands=commands, record=output/'commands.json', check=False)
     source=output/'source.c';source.write_bytes((ROOT/'runtime/measure/readonly_profile.bpf.c').read_bytes())
     loader=tmp_path/'loader'

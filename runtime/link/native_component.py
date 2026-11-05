@@ -2,12 +2,10 @@
 from tools.common import run_logged
 import ctypes as C
 import errno
-import gzip
 import json
 import os
 from pathlib import Path
 import shutil
-import subprocess
 import sys
 import time
 
@@ -48,14 +46,6 @@ class NativeComponent:
             if result.returncode:
                 raise RuntimeError(label+': '+(result.stdout+result.stderr).decode(errors='replace')[-4000:])
 
-        def _legacy_run(label, command, **kwargs):
-            command = list(map(str, command))
-            result = subprocess.run(command, capture_output=True, **kwargs)
-            (work/(label+'.log.gz')).write_bytes(gzip.compress(
-                json.dumps(dict(argv=command, returncode=result.returncode)).encode()+
-                b'\n'+result.stdout+result.stderr))
-            if result.returncode:
-                raise RuntimeError(label+': '+(result.stdout+result.stderr).decode(errors='replace')[-4000:])
         roots = work/'roots.txt'
         roots.write_text(''.join(name+'\n' for name in sorted(set(component['members']) | set(component['entry_points']))))
         catalog = work/'component.json'

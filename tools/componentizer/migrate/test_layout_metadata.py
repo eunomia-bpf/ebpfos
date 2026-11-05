@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Retained source contracts must evolve with actual record layouts."""
 from tools.common import run_logged
-import argparse, gzip, json, subprocess, tempfile
+import argparse, json, tempfile
 from pathlib import Path
 
 def main():
@@ -13,12 +13,6 @@ def main():
   if (r.returncode==0)!=success:raise RuntimeError(r.stderr.decode())
   return r
 
- def _legacy_run(args,success=True):
-  nonlocal ordinal
-  ordinal+=1;args=list(map(str,args));r=subprocess.run(args,capture_output=True)
-  (a.out/f'{ordinal:02d}.log.gz').write_bytes(gzip.compress(json.dumps(dict(argv=args,returncode=r.returncode)).encode()+b'\n'+r.stdout+r.stderr))
-  if (r.returncode==0)!=success:raise RuntimeError(r.stderr.decode())
-  return r
  with tempfile.TemporaryDirectory(prefix='rt-layout-metadata-') as temporary:
   w=Path(temporary)
   (w/'types.h').write_text('struct record {unsigned a,b;};\nstruct tail {unsigned a,b;unsigned long long reserved;};\nstruct moved {unsigned long long reserved;unsigned b,a;};\n')

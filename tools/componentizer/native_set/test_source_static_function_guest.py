@@ -8,7 +8,6 @@ import gzip
 import io
 import json
 from pathlib import Path
-import subprocess
 
 import pytest
 from tools.aot.bind_koperations import prepare
@@ -28,14 +27,6 @@ def test_source_static_function_guest(guest_arguments):
     out.mkdir(parents=True, exist_ok=True)
     commands = []
 
-    def run(label, command):
-        command = list(map(str, command))
-        result = subprocess.run(command, capture_output=True)
-        commands.append(dict(label=label, argv=command, rc=result.returncode))
-        (out/'commands.json').write_text(json.dumps(commands, indent=2)+'\n')
-        (out/(label+'.log.gz')).write_bytes(gzip.compress(result.stdout+result.stderr))
-        result.check_returncode()
-        return result.stdout
     run = partial(run_labeled, commands=commands, out=out)
 
     bound = work/'bound.bc'

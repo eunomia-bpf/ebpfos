@@ -5,7 +5,6 @@ from tools import toolchain
 import gzip
 import json
 import shutil
-import subprocess
 from collections import defaultdict
 from pathlib import Path
 
@@ -169,11 +168,6 @@ def main(arguments=None):
         if q.returncode:
             raise RuntimeError(label+': '+q.stderr.decode(errors='replace')[-2500:])
 
-    def _legacy_run(label, command, cwd=None):
-        command = list(map(str, command)); q = subprocess.run(command, cwd=cwd, capture_output=True)
-        (out/(label+'.log.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=command, rc=q.returncode)).encode()+b'\n'+q.stdout+q.stderr))
-        if q.returncode:
-            raise RuntimeError(label+': '+q.stderr.decode(errors='replace')[-2500:])
 
     sources = [path.resolve() for path in a.source_ir]
     originals = [path.resolve() for path in a.original_ir]
