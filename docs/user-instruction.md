@@ -1521,3 +1521,9 @@ Recorded 2026-11-05. Lane SPEED reduces per-function process starts in the Sourc
 > workspace 磁盘扩大 100 gb, 其中 namei_ext 64 GiB、agent-check-restore-safety 38 GiB 删掉 这两个
 
 Recorded 2026-11-05. The memory rule was never enforced: only rung 1 went through the queue. REPRO opens the queue to every heavy job with a per-process limit. The volume goes to 552 GiB after the host cleanup (spark-manage docs/configuration-decisions/2026-11-05-ebpfos-workspace-volume-552gi.md).
+
+> 是不是删除之后都没有新的进展? 想办法看看有没有绕圈, 尽快有新的进展
+
+> 全量编译各编各的。 第 1 级、LIVE、UC1 各自跑全量 Source，每次 3–5 小时，还一起把内存挤爆了。禁止这样. 编译是不是有 lock? 全部共享一份编译? 另外改工具链能不重新编译的也不应该重新编译, 而不是全部缓存失效.
+
+Recorded 2026-11-05. Build-changing lanes paused until rung 1 passes on the current code; heavy jobs through the queue. engineering.md: one build per key, and unit keys that cover only the stages a unit runs. SPEED builds the shared unit store; no private whole-image Source (AGENTS.md).
