@@ -11,9 +11,6 @@
 #include "llvm/Support/SourceMgr.h"
 using namespace llvm;
 namespace {
-std::string file(DIFile *value) {
- return ebpfos::sourceFilePath(value->getDirectory(), value->getFilename());
-}
 int64_t integer(const json::Object &row,StringRef key) {
  auto value=row.getInteger(key);if(!value||*value<0)throw std::runtime_error("missing nonnegative geometry: "+key.str());return *value;
 }
@@ -56,7 +53,7 @@ bool matches(DIType *type,const json::Object &view,const json::Object &record) {
   if(node->getTag()!=dwarf::DW_TAG_structure_type&&node->getTag()!=dwarf::DW_TAG_union_type)return false;
   if(next==path->size())return dimension==dimensions->size()&&node->getFile()&&
     node->getName()==record.getString("name")&&node->getLine()==record.getInteger("line")&&
-    file(node->getFile())==record.getString("debug_file")&&offset==view.getInteger("offset_bits")&&
+    ebpfos::sourceFilePath(*(node->getFile()))==record.getString("debug_file")&&offset==view.getInteger("offset_bits")&&
     node->getSizeInBits()==uint64_t(integer(view,"bytes"))*8;
   DIDerivedType *member=nullptr;
   for(auto *value:node->getElements())if(auto *field=dyn_cast<DIDerivedType>(value))
@@ -83,7 +80,7 @@ int main(int argc,char **argv)try {
  std::map<DIGlobalVariable *,std::set<std::string>> sourceUnits;
  if(auto *units=module->getNamedMetadata("llvm.dbg.cu"))for(auto *node:units->operands())
   if(auto *unit=dyn_cast<DICompileUnit>(node))if(unit->getFile())
-   for(auto *expression:unit->getGlobalVariables())sourceUnits[expression->getVariable()].insert(file(unit->getFile()));
+   for(auto *expression:unit->getGlobalVariables())sourceUnits[expression->getVariable()].insert(ebpfos::sourceFilePath(*(unit->getFile())));
  std::map<std::string,unsigned> types;std::map<std::string,const json::Object *> sourceRecords,functions;json::Array records;
  for(auto &item:*flow->getArray("records")){auto &row=*item.getAsObject();auto id=string(row,"id");types.emplace(id,0);sourceRecords[id]=&row;}
  if(auto *rows=flow->getArray("functions"))for(auto &item:*rows){auto &row=*item.getAsObject();functions[string(row,"id")]=&row;}
@@ -102,7 +99,7 @@ int main(int argc,char **argv)try {
    for(auto *entry:info) {
     auto *source=entry->getVariable();if(!source->getFile()||!source->isDefinition()||
       source->getName()!=storage.getString("name")||source->getLine()!=storage.getInteger("line")||
-      file(source->getFile())!=storage.getString("debug_file"))continue;
+      ebpfos::sourceFilePath(*(source->getFile()))!=storage.getString("debug_file"))continue;
     if(auto unit=storage.getString("translation_unit"))if(!sourceUnits[source].count(unit->str()))continue;
     // Different function statics can share spelling and even a source line.
     auto *scope=dyn_cast_or_null<DILocalScope>(source->getScope());
@@ -114,7 +111,7 @@ int main(int argc,char **argv)try {
      if(found==functions.end())throw std::runtime_error("missing function-static source identity");
      auto &row=*found->second;
      if(!function->getFile()||function->getName()!=row.getString("name")||
-        function->getLine()!=row.getInteger("line")||file(function->getFile())!=row.getString("debug_file"))continue;
+        function->getLine()!=row.getInteger("line")||ebpfos::sourceFilePath(*(function->getFile()))!=row.getString("debug_file"))continue;
     }
     if(entry->getExpression()->getNumElements())throw std::runtime_error("fragmented original static storage");
     root=&global;rootType=source->getType();

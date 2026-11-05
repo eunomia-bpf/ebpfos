@@ -39,15 +39,6 @@ struct Image {
      !found->second[0].section.isText())throw std::runtime_error("nonunique text function: "+name);
   return found->second[0];
  }
- bool read(uint64_t address,void *out,uint64_t size,NativeEntryRegion region) {
-  for(auto &section:binary.getBinary()->sections()) {
-   if(section.isText()!=(region==NativeEntryRegion::Text))continue;
-   uint64_t begin=section.getAddress(),length=section.getSize();
-   if(address<begin||address-begin>length||size>length-(address-begin))continue;
-   auto contents=section.getContents();if(!contents)return false;
-   if(out)memcpy(out,contents->data()+address-begin,size);return true;
-  }return false;
- }
  unsigned prefix(const std::string &name) {
   auto &symbol=function(name);auto contents=symbol.section.getContents();
   if(!contents)throw std::runtime_error(toString(contents.takeError()));

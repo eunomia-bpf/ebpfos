@@ -5,7 +5,7 @@ belong to the removed instructions; JIT objects supply their own records.
 """
 from bisect import bisect_left, bisect_right
 import struct
-from tools.aot.elf import ELF, RELA
+from tools.aot.elf import ELF, RELA, XINDEX, ordinary_index
 from tools.aot.x86 import instruction_biases, relative_branches, relax_branches
 from tools.aot.alternatives import contains, erase_replacements, retired_replacements
 
@@ -426,7 +426,7 @@ def replace_entry_table(image, entry_sites, replaced):
     payload += b'\0'*(globals_at-len(payload)+16)+struct.pack('<I', len(sites))
     section = image.add_section('.rodata.ebpfos.native.entries', payload, flags=2, align=8)
     base = len(image.symbols)
-    image.symbols.append([0, 3, 0, section if section < 0xff00 else 0xffff, 0, 0])
+    image.symbols.append([0, 3, 0, section if ordinary_index(section) else XINDEX, 0, 0])
     image.symbol_sections.append(section)
     relocations_out = [RELA.pack(index*8, (symbol << 32)|1, addend)
                        for index, (symbol, addend, _) in enumerate(sites)]
@@ -441,7 +441,7 @@ def replace_entry_table(image, entry_sites, replaced):
         for index in indices[name]:
             symbol = image.symbols[index]
             symbol[1] = 0x11  # STB_GLOBAL, STT_OBJECT
-            symbol[3] = section if section < 0xff00 else 0xffff
+            symbol[3] = section if ordinary_index(section) else XINDEX
             symbol[4:6] = [at, size]
             image.symbol_sections[index] = section
 

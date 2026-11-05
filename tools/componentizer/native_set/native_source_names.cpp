@@ -18,14 +18,11 @@
 #include <tuple>
 using namespace llvm;
 using Identity=std::tuple<std::string,unsigned,std::string,std::string>;
-static std::string path(const DIFile *file) {
- return ebpfos::sourceFilePath(file);
-}
 static Identity identity(Function &function) {
  auto *scope=function.getSubprogram();
  if(!scope)return {};
- return {path(scope->getFile()),scope->getLine(),scope->getName().str(),
-         scope->getUnit()?path(scope->getUnit()->getFile()):""};
+ return {ebpfos::sourceFilePath(scope->getFile()),scope->getLine(),scope->getName().str(),
+         scope->getUnit()?ebpfos::sourceFilePath(scope->getUnit()->getFile()):""};
 }
 static bool complete(const Identity &key) {
  return !std::get<0>(key).empty()&&std::get<1>(key)&&

@@ -12,9 +12,6 @@
 #include "llvm/Support/raw_ostream.h"
 
 using namespace llvm;
-static std::string sourcePath(const DIFile *file) {
-  return ebpfos::sourceFilePath(file);
-}
 int main(int argc, char **argv) {
   if (argc != 3 && argc != 4) {
     errs() << "usage: native-abi-inventory POST_LTO_IR NATIVE_SET [IMAGE_BTF]\n";
@@ -60,9 +57,9 @@ int main(int argc, char **argv) {
       auto *scope = function->getSubprogram();
       if (scope) {
         row["source_name"] = scope->getName().str();
-        row["source_file"] = sourcePath(scope->getFile());
+        row["source_file"] = ebpfos::sourceFilePath(scope->getFile());
         row["source_line"] = int64_t(scope->getLine());
-        row["source_unit"] = sourcePath(scope->getUnit() ? scope->getUnit()->getFile() : nullptr);
+        row["source_unit"] = ebpfos::sourceFilePath(scope->getUnit() ? scope->getUnit()->getFile() : nullptr);
         if (scope->getType())
           row["source_arguments"] = int64_t(scope->getType()->getTypeArray().size()) - 1;
       }

@@ -111,15 +111,12 @@ def relocate_source_command(build, saved, argv, source_tree, *, preserve_identit
 
 
 
-def configured_command(build, command, *, source_root=None):
+def configured_command(build, command):
     argv = recipe_commands(build / command)[0]
     argv = [argument for argument in argv
             if not argument.startswith(("-Wp,-MMD,", "-Wp,-MD,", "-Wp,-MT,"))]
     if not argv or not Path(argv[0]).name.startswith("clang"):
         raise ValueError("configured source intake requires a Kbuild Clang command")
-    if source_root is not None:
-        source, argv = relocate_source_command(build, argv, argv, source_root)
-        argv[-1] = str(source)
     return argv
 
 

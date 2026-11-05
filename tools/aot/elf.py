@@ -25,6 +25,10 @@ RELA = struct.Struct('<QQq')
 XINDEX = 0xffff
 
 
+def ordinary_index(index):
+    return index < 0xff00 or index == XINDEX
+
+
 @dataclass
 class Section:
     header: list
@@ -121,7 +125,7 @@ class ELF:
     def functions(self):
         for index, sym in enumerate(self.symbols):
             section = self.symbol_sections[index]
-            ordinary = sym[3] < 0xff00 or sym[3] == XINDEX
+            ordinary = ordinary_index(sym[3])
             if ordinary and sym[1] & 15 == 2 and 0 < section < len(self.sections) and sym[5]:
                 yield index, self.symbol_name(sym), section, sym[4], sym[5]
 
@@ -164,7 +168,7 @@ class ELF:
                 words = list(struct.unpack('<' + 'I' * (len(section.data)//4), section.data))
                 words[1:] = [remap.get(n, n) for n in words[1:]]
                 section.data = struct.pack('<' + 'I' * len(words), *words)
-        self.symbol_sections = [remap.get(n, n) if sym[3] < 0xff00 or sym[3] == XINDEX else n
+        self.symbol_sections = [remap.get(n, n) if ordinary_index(sym[3]) else n
                                 for sym, n in zip(self.symbols, self.symbol_sections)]
         return remap
 
@@ -174,7 +178,7 @@ class ELF:
         # Encode section indices above SHN_LORESERVE through SHT_SYMTAB_SHNDX.
         extended = []
         for symbol, section in zip(self.symbols, self.symbol_sections):
-            ordinary = symbol[3] == XINDEX or symbol[3] < 0xff00
+            ordinary = ordinary_index(symbol[3])
             symbol[3] = XINDEX if ordinary and section >= 0xff00 else section
             extended.append(section if symbol[3] == XINDEX else 0)
         self.sections[self.symtab].data = b''.join(SYM.pack(*s) for s in self.symbols)

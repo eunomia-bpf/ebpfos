@@ -48,9 +48,6 @@ static int replay(int argc,char **argv,LLVMContext &context,Module *sharedSource
       origins[name->str()].emplace_back(function->str(),unit->str());
     }
   }
-  auto path=[](DIFile *file) {
-    return ebpfos::sourceFilePath(file);
-  };
   // Numeric linker suffixes and a common header name do not establish a
   // private function's identity. Both its owning C unit and definition must
   // match across the two original compiler modules. Later BTF import still
@@ -65,11 +62,11 @@ static int replay(int argc,char **argv,LLVMContext &context,Module *sharedSource
       if(body->isDeclaration() || !scope || !scope->getUnit() || scope->getName()!=name ||
           scope->getLine()!=native->getLine())return false;
       std::string suffix="/"+unit;
-      std::string sourceUnit=path(scope->getUnit()->getFile()),nativeUnit=path(native->getUnit()->getFile());
+      std::string sourceUnit=ebpfos::sourceFilePath(scope->getUnit()->getFile()),nativeUnit=ebpfos::sourceFilePath(native->getUnit()->getFile());
       if(!StringRef(sourceUnit).ends_with(suffix) || !StringRef(nativeUnit).ends_with(suffix))return false;
       std::string sourceRoot=sourceUnit.substr(0,sourceUnit.size()-unit.size());
       std::string nativeRoot=nativeUnit.substr(0,nativeUnit.size()-unit.size());
-      std::string sourceFile=path(scope->getFile()),nativeFile=path(native->getFile());
+      std::string sourceFile=ebpfos::sourceFilePath(scope->getFile()),nativeFile=ebpfos::sourceFilePath(native->getFile());
       if(!StringRef(sourceFile).starts_with(sourceRoot) || !StringRef(nativeFile).starts_with(nativeRoot) ||
           sourceFile.substr(sourceRoot.size())!=nativeFile.substr(nativeRoot.size()))return false;
     }

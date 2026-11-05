@@ -128,18 +128,15 @@ struct SourceTypes {
     return false;
   }
 };
-std::string filePath(DIFile *file) {
-  return ebpfos::sourceFilePath(file);
-}
 bool sameOrigin(Function &a,Function &b) {
   auto *x=a.getSubprogram(),*y=b.getSubprogram();
   return x && y && x->getUnit() && y->getUnit() && x->getName()==y->getName() &&
-    x->getLine()==y->getLine() && filePath(x->getFile())==filePath(y->getFile()) &&
-    filePath(x->getUnit()->getFile())==filePath(y->getUnit()->getFile());
+    x->getLine()==y->getLine() && ebpfos::sourceFilePath(x->getFile())==ebpfos::sourceFilePath(y->getFile()) &&
+    ebpfos::sourceFilePath(x->getUnit()->getFile())==ebpfos::sourceFilePath(y->getUnit()->getFile());
 }
 bool sameScope(DIScope *a,DIScope *b) {
   if(!a || !b || a->getMetadataID()!=b->getMetadataID() ||
-      filePath(a->getFile())!=filePath(b->getFile()))return false;
+      ebpfos::sourceFilePath(a->getFile())!=ebpfos::sourceFilePath(b->getFile()))return false;
   if(auto *x=dyn_cast<DICompileUnit>(a)) {
     auto *y=cast<DICompileUnit>(b);
     return x->getSourceLanguage()==y->getSourceLanguage();
@@ -205,7 +202,7 @@ bool sameVariable(GlobalVariable &a,GlobalVariable &b) {
     u->getLine()==v->getLine() && u->isLocalToUnit()==v->isLocalToUnit() &&
     u->getAlignInBits()==v->getAlignInBits() && !u->getStaticDataMemberDeclaration() &&
     !v->getStaticDataMemberDeclaration() && !u->getTemplateParams() && !v->getTemplateParams() &&
-    !filePath(u->getFile()).empty() && filePath(u->getFile())==filePath(v->getFile()) &&
+    !ebpfos::sourceFilePath(u->getFile()).empty() && ebpfos::sourceFilePath(u->getFile())==ebpfos::sourceFilePath(v->getFile()) &&
     sameScope(u->getScope(),v->getScope()) && u->getType() && v->getType() &&
     SourceTypes().equal(u->getType(),v->getType()) && SourceTypes().equal(u->getRawAnnotations(),v->getRawAnnotations());
 }

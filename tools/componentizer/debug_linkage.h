@@ -18,9 +18,12 @@ inline std::string sourceFilePath(llvm::StringRef directory, llvm::StringRef fil
   llvm::sys::path::remove_dots(result, true);
   return result.str().str();
 }
+inline std::string sourceFilePath(const llvm::DIFile &file) {
+  return sourceFilePath(file.getDirectory(), file.getFilename());
+}
 inline std::string sourceFilePath(const llvm::DIFile *file) {
   if (!file) return {};
-  return sourceFilePath(file->getDirectory(), file->getFilename());
+  return sourceFilePath(*file);
 }
 inline constexpr const char *SourceScopes = "ebpfos.source.scopes";
 inline constexpr const char *SourceScopeGaps = "ebpfos.source.scope.gaps";

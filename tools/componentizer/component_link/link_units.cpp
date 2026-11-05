@@ -39,17 +39,14 @@ using Source = std::tuple<std::string, unsigned, std::string>;
 // declaration or inlined member lives in a header. Static spellings alone
 // cannot select the configured owner.
 using Owner = std::tuple<std::string, std::string, Source>;
-static std::string path(StringRef directory, StringRef filename) {
- return ebpfos::sourceFilePath(directory, filename);
-}
 static Source source(const DISubprogram *scope) {
  if (!scope || !scope->getFile()) return {};
- return {path(scope->getFile()->getDirectory(),scope->getFile()->getFilename()),
+ return {ebpfos::sourceFilePath(scope->getFile()->getDirectory(),scope->getFile()->getFilename()),
   scope->getLine(),scope->getName().str()};
 }
 static std::string sourceUnitPath(const DISubprogram *scope) {
  auto *unit=scope?scope->getUnit():nullptr;auto *file=unit?unit->getFile():nullptr;
- return file?path(file->getDirectory(),file->getFilename()):std::string{};
+ return file?ebpfos::sourceFilePath(file->getDirectory(),file->getFilename()):std::string{};
 }
 static Source source(DWARFDie die) {
  // decl_file indexes belong to the declaration's CU, not the inline DIE's
@@ -62,7 +59,7 @@ static Source source(DWARFDie die) {
   die=origin;
  }
  const char *name=die.getShortName();
- return {path("",die.getDeclFile(DILineInfoSpecifier::FileLineInfoKind::AbsoluteFilePath)),
+ return {ebpfos::sourceFilePath("",die.getDeclFile(DILineInfoSpecifier::FileLineInfoKind::AbsoluteFilePath)),
   unsigned(die.getDeclLine()),name?name:""};
 }
 static bool known(const Source &s) {
@@ -374,7 +371,7 @@ int main(int argc,char **argv) {
  for(auto &unit:dwarf->compile_units()){
   const char *name=unit->getUnitDIE(false).getName(DINameKind::ShortName);
   const char *directory=unit->getCompilationDir();
-  compilationUnit=name?path(directory?directory:"",name):"";
+  compilationUnit=name?ebpfos::sourceFilePath(directory?directory:"",name):"";
   visit(unit->getUnitDIE(false),{},{},false);
  }
  // The inventory above owns its names, ranges and source identities. Do not
@@ -445,7 +442,7 @@ int main(int argc,char **argv) {
  std::map<std::string,std::set<Source>> inputDeclarations;
  auto recordSource=[&](const remarks::Argument &argument)->Source {
   std::set<Source> candidates;
-  std::string file=argument.Loc?path("",argument.Loc->SourceFilePath):"";
+  std::string file=argument.Loc?ebpfos::sourceFilePath("",argument.Loc->SourceFilePath):"";
   unsigned line=argument.Loc?argument.Loc->SourceLine:0;
   // A compiler record names LLVM globals in its own input module. The
   // definition's actual DISubprogram disambiguates equal C names in other
@@ -738,7 +735,7 @@ int main(int argc,char **argv) {
   auto *function=module->getFunction(name);auto *scope=function?function->getSubprogram():nullptr;
   auto *unit=scope?scope->getUnit():nullptr;auto *file=unit?unit->getFile():nullptr;
   if(!function||!file||!(function->hasLocalLinkage()||scope->isLocalToUnit()))continue;
-  auto owner=path(file->getDirectory(),file->getFilename());
+  auto owner=ebpfos::sourceFilePath(file->getDirectory(),file->getFilename());
   localUnits[name]=owner;representedUnits[key].insert(owner);
  }
  for(auto &[name,key]:roots){
