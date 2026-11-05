@@ -1,6 +1,6 @@
 """Bind an original source import against a real kernel and record both loads."""
 from functools import partial
-from tools.common import run_labeled
+from tools.common import run_logged as run_labeled
 from tools import toolchain
 import argparse
 import csv
@@ -27,23 +27,20 @@ def test_source_static_function_guest(guest_arguments):
     out.mkdir(parents=True, exist_ok=True)
     commands = []
 
-    run = partial(run_labeled, commands=commands, out=out)
+    run = partial(run_labeled, commands=commands, record=out / 'commands.json', newline='\n')
 
     bound = work/'bound.bc'
-    changed = run('bind', [toolchain.path('test-native_set-test_source_static_functions'),
-                          args.source.resolve(), args.native.resolve(), bound]).stdout
+    changed = run([toolchain.path('test-native_set-test_source_static_functions'), args.source.resolve(), args.native.resolve(), bound], out / ('bind' + '.log.gz'), label='bind').stdout
     assert int(changed) > 0
-    binding = run('koperation-bindings', [args.koperation_ids.resolve(),
-                                        args.source_btf.resolve(), args.native.resolve()]).stdout
+    binding = run([args.koperation_ids.resolve(), args.source_btf.resolve(), args.native.resolve()], out / ('koperation-bindings' + '.log.gz'), label='koperation-bindings').stdout
     bindings = {int(row['old_id']): {key: int(value) for key, value in row.items()}
                 for row in csv.DictReader(io.StringIO(binding.decode()))}
     files, launch = {}, ''
     for arm, source in [('before', args.source.resolve()), ('after', bound)]:
         folder = work/arm
         folder.mkdir(exist_ok=True)
-        run(arm+'-entry', [args.census_unit.resolve(), source, args.function, folder/'load.bc']).stdout
-        run(arm+'-codegen', [args.codegen.resolve(), '-mcpu=v4', '-stack-size-section',
-                            folder/'load.bc', '-o', folder/'program.o']).stdout
+        run([args.census_unit.resolve(), source, args.function, folder / 'load.bc'], out / (arm + '-entry' + '.log.gz'), label=arm + '-entry').stdout
+        run([args.codegen.resolve(), '-mcpu=v4', '-stack-size-section', folder / 'load.bc', '-o', folder / 'program.o'], out / (arm + '-codegen' + '.log.gz'), label=arm + '-codegen').stdout
         entry = dict(object=str(folder/'program.o'), program='__wk_load_test',
                      target=args.function, tier='auto')
         prepare([entry], bindings, folder/'load', codegen=args.codegen.resolve())

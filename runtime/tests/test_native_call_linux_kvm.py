@@ -11,7 +11,7 @@ import pytest
 from runtime.link.image import prepare
 from tests.toolchain import ROOT, libbpf
 from tools.kvm_guest import guest
-from tools.common import run_recorded
+from tools.common import run_logged as run_recorded
 
 
 @pytest.mark.guest
@@ -26,7 +26,7 @@ def test_linux_rcu_native_call(request, tmp_path, *, supplied=None, native=None,
     commands = []
 
     def run(argv):
-        result = run_recorded(argv, commands, output / 'commands.json', check=False, newline='\n')
+        result = run_recorded(argv, check=False, newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True)
         assert result.returncode == 0, commands[-1]
 
     library = libbpf()

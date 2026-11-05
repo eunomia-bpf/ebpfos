@@ -1,6 +1,6 @@
 """Compare expanded BPF zero counts against native C inside KVM."""
 from functools import partial
-from tools.common import run_labeled
+from tools.common import run_logged as run_labeled
 import sys
 from tools import toolchain
 import argparse
@@ -29,7 +29,7 @@ def test_bit_counts_guest(guest_arguments):
     here = Path(__file__).resolve().parent
     commands = []
 
-    run = partial(run_labeled, commands=commands, out=out)
+    run = partial(run_labeled, commands=commands, record=out / 'commands.json', newline='\n')
 
     flags = ['clang-18', '-O2', '-g', '-gdwarf-5', '-I'+str(here)]
     # Keep the same native bodies, with an LLVM function alias in the input
@@ -37,25 +37,20 @@ def test_bit_counts_guest(guest_arguments):
     fixture = work/'fixture.c'
     fixture.write_text((here/'bit_count_fixture.c').read_text()+
         '\nunsigned int pop64_alias(unsigned long) __attribute__((alias("pop64")));\n')
-    run('source', [*flags, '-emit-llvm', '-c', fixture, '-o', work / 'source.bc'])
+    run([*flags, '-emit-llvm', '-c', fixture, '-o', work / 'source.bc'], out / ('source' + '.log.gz'), label='source')
     lowering = toolchain.path('test-plan-x86_ir_pass-plugin')
-    run('lower', ['opt-18', '-load-pass-plugin=' + str(lowering),
-        '-passes=p-x86-lower,verify', work / 'source.bc', '-o', work / 'lowered.bc'])
+    run(['opt-18', '-load-pass-plugin=' + str(lowering), '-passes=p-x86-lower,verify', work / 'source.bc', '-o', work / 'lowered.bc'], out / ('lower' + '.log.gz'), label='lower')
     # Compare the same backend input as a module and as streamed function
     # units; run the reconstructed split product in the existing KVM control.
     units = work/'units'
     extractor = args.units.resolve() if args.units else toolchain.path('test-whole_kernel-batch_units')
-    run('split', [extractor, '--input', work/'lowered.bc',
-                  '--out', units])
+    run([extractor, '--input', work / 'lowered.bc', '--out', units], out / ('split' + '.log.gz'), label='split')
     with (units/'functions-0.tsv').open() as stream:
         rows = list(csv.DictReader(stream, delimiter='\t'))
-    run('join', ['llvm-link-18', *[units/(row['id']+'.bc') for row in rows],
-                 '-o', work/'split.bc'])
+    run(['llvm-link-18', *[units / (row['id'] + '.bc') for row in rows], '-o', work / 'split.bc'], out / ('join' + '.log.gz'), label='join')
     for label in ['lowered', 'split']:
-        run(label+'-codegen', [args.codegen.resolve(), '-mcpu=v4',
-                              work/(label+'.bc'), '-o', work/(label+'.o')])
-        run(label+'-text', ['llvm-objcopy-18', '--dump-section',
-                           '.text='+str(work/(label+'.text')), work/(label+'.o')])
+        run([args.codegen.resolve(), '-mcpu=v4', work / (label + '.bc'), '-o', work / (label + '.o')], out / (label + '-codegen' + '.log.gz'), label=label + '-codegen')
+        run(['llvm-objcopy-18', '--dump-section', '.text=' + str(work / (label + '.text')), work / (label + '.o')], out / (label + '-text' + '.log.gz'), label=label + '-text')
     assert (work/'lowered.text').read_bytes() == (work/'split.text').read_bytes()
     # Include storage and trusted source instruction forms in the byte
     # comparison without executing a synthetic per-CPU address in the guest.
@@ -71,24 +66,17 @@ __attribute__((noinline)) unsigned long percpu(void) {
     unsigned long x; asm volatile("movq %%gs:0, %0" : "=r"(x)); return x;
 }
 """)
-    run('forms-source', [*flags, '-emit-llvm', '-c', work/'forms.c', '-o', work/'forms.bc'])
-    run('forms-lower', ['opt-18', '-load-pass-plugin='+str(lowering),
-                       '-passes=p-x86-lower,verify', work/'forms.bc', '-o', work/'forms-lowered.bc'])
+    run([*flags, '-emit-llvm', '-c', work / 'forms.c', '-o', work / 'forms.bc'], out / ('forms-source' + '.log.gz'), label='forms-source')
+    run(['opt-18', '-load-pass-plugin=' + str(lowering), '-passes=p-x86-lower,verify', work / 'forms.bc', '-o', work / 'forms-lowered.bc'], out / ('forms-lower' + '.log.gz'), label='forms-lower')
     forms = work/'forms-units'
-    run('forms-split', [extractor, '--input', work/'forms.bc',
-                        '--out', forms])
+    run([extractor, '--input', work / 'forms.bc', '--out', forms], out / ('forms-split' + '.log.gz'), label='forms-split')
     with (forms/'functions-0.tsv').open() as stream:
         forms_rows = list(csv.DictReader(stream, delimiter='\t'))
-    run('forms-join', ['llvm-link-18', *[forms/(row['id']+'.bc') for row in forms_rows],
-                       '-o', work/'forms-split.bc'])
-    run('forms-split-lower', ['opt-18', '-load-pass-plugin='+str(lowering),
-                             '-passes=p-x86-lower,verify', work/'forms-split.bc',
-                             '-o', work/'forms-split-lowered.bc'])
+    run(['llvm-link-18', *[forms / (row['id'] + '.bc') for row in forms_rows], '-o', work / 'forms-split.bc'], out / ('forms-join' + '.log.gz'), label='forms-join')
+    run(['opt-18', '-load-pass-plugin=' + str(lowering), '-passes=p-x86-lower,verify', work / 'forms-split.bc', '-o', work / 'forms-split-lowered.bc'], out / ('forms-split-lower' + '.log.gz'), label='forms-split-lower')
     for label in ['forms-lowered', 'forms-split-lowered']:
-        run(label+'-codegen', [args.codegen.resolve(), '-mcpu=v4', work/(label+'.bc'),
-                              '-o', work/(label+'.o')])
-        run(label+'-text', ['llvm-objcopy-18', '--dump-section',
-                           '.text='+str(work/(label+'.text')), work/(label+'.o')])
+        run([args.codegen.resolve(), '-mcpu=v4', work / (label + '.bc'), '-o', work / (label + '.o')], out / (label + '-codegen' + '.log.gz'), label=label + '-codegen')
+        run(['llvm-objcopy-18', '--dump-section', '.text=' + str(work / (label + '.text')), work / (label + '.o')], out / (label + '-text' + '.log.gz'), label=label + '-text')
     assert (work/'forms-lowered.text').read_bytes() == (work/'forms-split-lowered.text').read_bytes()
     # Compare independently lowered/backend-compiled units too. Local BPF
     # calls use layout-relative offsets, so compare their called instruction
@@ -132,21 +120,19 @@ __attribute__((noinline)) unsigned long percpu(void) {
         name = row['function']
         lowered = work/(name+'-unit.bc')
         obj = work/(name+'-unit.o')
-        run(name+'-unit-lower', ['opt-18', '-load-pass-plugin='+str(lowering),
-            '-passes=p-x86-lower,verify', forms/(row['id']+'.bc'), '-o', lowered])
-        run(name+'-unit-codegen', [args.codegen.resolve(), '-mcpu=v4', lowered, '-o', obj])
+        run(['opt-18', '-load-pass-plugin=' + str(lowering), '-passes=p-x86-lower,verify', forms / (row['id'] + '.bc'), '-o', lowered], out / (name + '-unit-lower' + '.log.gz'), label=name + '-unit-lower')
+        run([args.codegen.resolve(), '-mcpu=v4', lowered, '-o', obj], out / (name + '-unit-codegen' + '.log.gz'), label=name + '-unit-codegen')
         assert body(whole, name) == body(ELF(obj, machine=247), name), name
     if args.before:
-        previous = run('before', [args.before.resolve(), work / 'lowered.bc', '-o', work / 'before.o'], check=False)
+        previous = run([args.before.resolve(), work / 'lowered.bc', '-o', work / 'before.o'], out / ('before' + '.log.gz'), check=False, label='before')
         assert previous.returncode != 0 and any(message in previous.stderr for message in
             [b'unimplemented opcode', b'Cannot select'])
-    run('entry', [*flags, '-target', 'bpf', '-I/usr/include/x86_64-linux-gnu',
-        '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', here / 'bit_count_program.c', '-o', work / 'entry.bc'])
-    run('link', ['llvm-link-18', work / 'split.bc', work / 'entry.bc', '-o', work / 'program.bc'])
+    run([*flags, '-target', 'bpf', '-I/usr/include/x86_64-linux-gnu', '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', here / 'bit_count_program.c', '-o', work / 'entry.bc'], out / ('entry' + '.log.gz'), label='entry')
+    run(['llvm-link-18', work / 'split.bc', work / 'entry.bc', '-o', work / 'program.bc'], out / ('link' + '.log.gz'), label='link')
     for cpu in ['v3', 'v4']:
-        run('codegen-' + cpu, [args.codegen.resolve(), '-mcpu=' + cpu, '-stack-size-section', work / 'program.bc', '-o', work / (cpu + '.o')])
-    run('native', [*flags, '-c', here / 'bit_count_fixture.c', '-o', work / 'native.o'])
-    run('driver', ['clang++-18', '-O2', '-static', toolchain.path('guest-tools-componentizer-whole_kernel-bit_count_driver.o'), work / 'native.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
+        run([args.codegen.resolve(), '-mcpu=' + cpu, '-stack-size-section', work / 'program.bc', '-o', work / (cpu + '.o')], out / ('codegen-' + cpu + '.log.gz'), label='codegen-' + cpu)
+    run([*flags, '-c', here / 'bit_count_fixture.c', '-o', work / 'native.o'], out / ('native' + '.log.gz'), label='native')
+    run(['clang++-18', '-O2', '-static', toolchain.path('guest-tools-componentizer-whole_kernel-bit_count_driver.o'), work / 'native.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'), label='driver')
     guest(work / 'guest', out, args.image.resolve(),
         {'driver': work / 'driver', 'v3.o': work / 'v3.o', 'v4.o': work / 'v4.o'},
         '/driver /v3.o /v4.o /output > /output/results.csv 2> /output/stderr\necho $? >/output/rc\n',

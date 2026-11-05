@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from tests.toolchain import libbpf
 from tools.kvm_guest import guest
-from tools.common import run_recorded
+from tools.common import run_logged as run_recorded
 
 ROOT=Path(__file__).resolve().parents[2]
 
@@ -22,12 +22,12 @@ def test_global_writes(request,tmp_path, *, global_writes_baseline_image=None):
               '-I/usr/include/x86_64-linux-gnu']
     commands=[]
     loader=tmp_path/'check'
-    run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/global_writes_check.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json', newline='\n')
+    run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/global_writes_check.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True)
     files={'check':loader};codegen=toolchain.path('test-whole_kernel-bpf_codegen')
     for case in range(11):
         bc=tmp_path/f'case-{case}.bc';obj=tmp_path/f'case-{case}.o'
-        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/tests/global_writes_entry.bpf.c', '-o', bc], commands, output / 'build.json', newline='\n')
-        run_recorded((['llc-18', '-mcpu=v4', '-filetype=obj'] if case in (2, 3) else [codegen]) + [bc, '-o', obj], commands, output / 'build.json', newline='\n')
+        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/tests/global_writes_entry.bpf.c', '-o', bc], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True)
+        run_recorded((['llc-18', '-mcpu=v4', '-filetype=obj'] if case in (2, 3) else [codegen]) + [bc, '-o', obj], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True)
         files[obj.name]=obj
     arms=[]
     if old:=global_writes_baseline_image:

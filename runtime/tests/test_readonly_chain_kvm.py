@@ -8,7 +8,7 @@ import pytest
 from tests.toolchain import libbpf
 from tools.aot.elf import btf_types
 from tools.kvm_guest import guest
-from tools.common import run_recorded
+from tools.common import run_logged as run_recorded
 ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.mark.guest
@@ -19,13 +19,13 @@ def test_readonly_chain(request,tmp_path, *, baseline=None):
     library=libbpf();commands=[]
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu']
     loader=tmp_path/'loader'
-    run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json')
+    run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands=commands, record=output / 'build.json', record_output=True, text=True)
     files={'loader':loader};source=output/'source.c';source.write_bytes((ROOT/'runtime/measure/readonly_chain.bpf.c').read_bytes())
     generator=toolchain.path('test-whole_kernel-bpf_codegen')
     for case in range(6):
         bc=tmp_path/f'case-{case}.bc';obj=tmp_path/f'case-{case}.o'
-        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', f'-DCASE={case}', *includes, '-emit-llvm', '-c', source, '-o', bc], commands, output / 'build.json')
-        run_recorded([generator, bc, '-o', obj], commands, output / 'build.json');files[obj.name]=obj
+        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', f'-DCASE={case}', *includes, '-emit-llvm', '-c', source, '-o', bc], commands=commands, record=output / 'build.json', record_output=True, text=True)
+        run_recorded([generator, bc, '-o', obj], commands=commands, record=output / 'build.json', record_output=True, text=True);files[obj.name]=obj
         if case in (0,1):
             types=btf_types(obj);tags={}
             for item in types.values():

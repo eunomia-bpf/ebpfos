@@ -1,6 +1,6 @@
 """Real source va_start, va_arg and va_copy agree across GP/stack boundaries."""
 from functools import partial
-from tools.common import run_labeled
+from tools.common import run_logged as run_labeled
 import sys
 from tools import toolchain
 import argparse
@@ -29,31 +29,29 @@ def test_native_varargs_guest(guest_arguments):
     here = Path(__file__).resolve().parent
     commands = []
 
-    run = partial(run_labeled, commands=commands, out=out)
+    run = partial(run_labeled, commands=commands, record=out / 'commands.json', newline='\n')
 
     flags = ['clang-18', '-O2', '-g', '-gdwarf-5', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387']
-    run('source', [*flags, '-emit-llvm', '-c', here / 'native_varargs_fixture.c', '-o', work / 'source.bc'])
+    run([*flags, '-emit-llvm', '-c', here / 'native_varargs_fixture.c', '-o', work / 'source.bc'], out / ('source' + '.log.gz'), label='source')
     units = toolchain.path('test-whole_kernel-batch_units')
-    run('extract', [units, '--input', work/'source.bc', '--out', work/'extracted',
-                    '--select-function=native_varargs'])
+    run([units, '--input', work / 'source.bc', '--out', work / 'extracted', '--select-function=native_varargs'], out / ('extract' + '.log.gz'), label='extract')
     with (work/'extracted/functions-0.tsv').open() as stream:
         row, = csv.DictReader(stream, delimiter='\t')
     unit = work/'extracted'/(row['id']+'.bc')
     # Extraction omits the unrelated license global; retain the fixture's
     # original declaration in a separate, ordinary LLVM input.
     (work/'license.c').write_text('char native_varargs_license[] __attribute__((section("license")))="GPL";\n')
-    run('license', [*flags, '-emit-llvm', '-c', work/'license.c', '-o', work/'license.bc'])
-    run('link-source', ['llvm-link-18', unit, work/'license.bc', '-o', work/'selected.bc'])
+    run([*flags, '-emit-llvm', '-c', work / 'license.c', '-o', work / 'license.bc'], out / ('license' + '.log.gz'), label='license')
+    run(['llvm-link-18', unit, work / 'license.bc', '-o', work / 'selected.bc'], out / ('link-source' + '.log.gz'), label='link-source')
     plugin = toolchain.path('test-plan-x86_ir_pass-plugin')
-    run('lower', ['opt-18', '-load-pass-plugin=' + str(plugin),
-        '-passes=p-x86-lower,default<O2>,verify', work / 'selected.bc', '-o', work / 'lowered.bc'])
+    run(['opt-18', '-load-pass-plugin=' + str(plugin), '-passes=p-x86-lower,default<O2>,verify', work / 'selected.bc', '-o', work / 'lowered.bc'], out / ('lower' + '.log.gz'), label='lower')
     if args.before:
-        run('before', [args.before.resolve(), work / 'lowered.bc', '-o', work / 'before.o'])
-    run('codegen', [args.codegen.resolve(), '-stack-size-section', work / 'lowered.bc', '-o', work / 'program.o'])
+        run([args.before.resolve(), work / 'lowered.bc', '-o', work / 'before.o'], out / ('before' + '.log.gz'), label='before')
+    run([args.codegen.resolve(), '-stack-size-section', work / 'lowered.bc', '-o', work / 'program.o'], out / ('codegen' + '.log.gz'), label='codegen')
     frame_file = work / 'frames.tsv'
     frame_file.write_text(''.join(f'{name}\t{size}\n' for name, size in frames(work / 'program.o').items()))
-    run('native', [*flags, '-DNATIVE_ORACLE', '-c', here / 'native_varargs_fixture.c', '-o', work / 'native.o'])
-    run('driver', ['clang++-18', '-O2', '-static', toolchain.path('guest-tools-componentizer-whole_kernel-native_varargs_driver.o'), work / 'native.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
+    run([*flags, '-DNATIVE_ORACLE', '-c', here / 'native_varargs_fixture.c', '-o', work / 'native.o'], out / ('native' + '.log.gz'), label='native')
+    run(['clang++-18', '-O2', '-static', toolchain.path('guest-tools-componentizer-whole_kernel-native_varargs_driver.o'), work / 'native.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'), label='driver')
     guest(work / 'guest', out, args.image.resolve(),
         {'driver': work / 'driver', 'program.o': work / 'program.o', 'frames.tsv': frame_file},
         '/driver /program.o /output/verifier /frames.tsv > /output/results.csv 2> /output/stderr\necho $? > /output/rc\n',

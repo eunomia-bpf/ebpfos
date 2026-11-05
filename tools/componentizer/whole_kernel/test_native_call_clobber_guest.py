@@ -1,6 +1,6 @@
 """A sixth argument survives a nested call that changes its native register."""
 from functools import partial
-from tools.common import run_labeled
+from tools.common import run_logged as run_labeled
 import sys
 from tools import toolchain
 import argparse
@@ -29,22 +29,21 @@ def test_native_call_clobber_guest(guest_arguments):
     here = Path(__file__).resolve().parent
     commands = []
 
-    run = partial(run_labeled, commands=commands, out=out)
+    run = partial(run_labeled, commands=commands, record=out / 'commands.json', newline='\n')
 
     flags = ['clang-18', '-O2', '-g', '-gdwarf-5', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387']
-    run('source', [*flags, '-emit-llvm', '-c', here / 'native_call_clobber_fixture.c', '-o', work / 'source.bc'])
+    run([*flags, '-emit-llvm', '-c', here / 'native_call_clobber_fixture.c', '-o', work / 'source.bc'], out / ('source' + '.log.gz'), label='source')
     plugin = toolchain.path('test-plan-x86_ir_pass-plugin')
-    run('lower', ['opt-18', '-load-pass-plugin=' + str(plugin),
-        '-passes=p-x86-lower,default<O2>,verify', work / 'source.bc', '-o', work / 'lowered.bc'])
+    run(['opt-18', '-load-pass-plugin=' + str(plugin), '-passes=p-x86-lower,default<O2>,verify', work / 'source.bc', '-o', work / 'lowered.bc'], out / ('lower' + '.log.gz'), label='lower')
     files = {}
     for arm in ['before', 'after']:
         obj = work / (arm + '.o')
-        run(arm, [getattr(args, arm).resolve(), '-stack-size-section', work / 'lowered.bc', '-o', obj])
+        run([getattr(args, arm).resolve(), '-stack-size-section', work / 'lowered.bc', '-o', obj], out / (arm + '.log.gz'), label=arm)
         frame_file = work / (arm + '.frames.tsv')
         frame_file.write_text(''.join(f'{name}\t{size}\n' for name, size in frames(obj).items()))
         files[arm + '.o'], files[arm + '.frames.tsv'] = obj, frame_file
-    run('native', [*flags, '-DNATIVE_ORACLE', '-c', here / 'native_call_clobber_fixture.c', '-o', work / 'native.o'])
-    run('driver', ['clang++-18', '-O2', '-static', toolchain.path('guest-tools-componentizer-whole_kernel-native_call_clobber_driver.o'), work / 'native.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
+    run([*flags, '-DNATIVE_ORACLE', '-c', here / 'native_call_clobber_fixture.c', '-o', work / 'native.o'], out / ('native' + '.log.gz'), label='native')
+    run(['clang++-18', '-O2', '-static', toolchain.path('guest-tools-componentizer-whole_kernel-native_call_clobber_driver.o'), work / 'native.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'), label='driver')
     files['driver'] = work / 'driver'
     launch = ''.join(f'/driver /{arm}.o /output/{arm} /{arm}.frames.tsv > /output/{arm}.csv 2> /output/{arm}.stderr\n'
                      f'echo $? > /output/{arm}.rc\n' for arm in ['before', 'after'])

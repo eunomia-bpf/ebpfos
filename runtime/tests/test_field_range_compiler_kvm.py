@@ -11,7 +11,7 @@ import pytest
 from tests.toolchain import libbpf
 from tools.aot.elf import btf_types
 from tools.kvm_guest import guest
-from tools.common import run_recorded
+from tools.common import run_logged as run_recorded
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -37,21 +37,21 @@ def test_field_range_compiler(request, tmp_path):
         folder.mkdir()
         source = ROOT / 'runtime/measure/field_range_source.bpf.c'
         flags = ['clang-18', '-target', 'bpf', '-O2', '-g', '-DCASE=' + str(case), *includes]
-        run_recorded([*flags, '-c', source, '-o', folder / 'reference.o'], commands, output / 'build.json')
-        run_recorded([*flags, '-emit-llvm', '-c', source, '-o', folder / 'source.bc'], commands, output / 'build.json')
+        run_recorded([*flags, '-c', source, '-o', folder / 'reference.o'], commands=commands, record=output / 'build.json', record_output=True, text=True)
+        run_recorded([*flags, '-emit-llvm', '-c', source, '-o', folder / 'source.bc'], commands=commands, record=output / 'build.json', record_output=True, text=True)
         env = dict(os.environ, EBPFOS_TYPE_BTF=str(folder / 'reference.o'))
-        run_recorded([units, '--input', folder / 'source.bc', '--out', folder / 'prepared', '--prepare', '--preserve-source-bodies'], commands, output / 'build.json', env=env)
-        run_recorded([units, '--input', folder / 'prepared/linked.bc', '--out', folder / 'units', '--select-function=control', '--direct-call-closure'], commands, output / 'build.json', env=env)
+        run_recorded([units, '--input', folder / 'source.bc', '--out', folder / 'prepared', '--prepare', '--preserve-source-bodies'], env=env, commands=commands, record=output / 'build.json', record_output=True, text=True)
+        run_recorded([units, '--input', folder / 'prepared/linked.bc', '--out', folder / 'units', '--select-function=control', '--direct-call-closure'], env=env, commands=commands, record=output / 'build.json', record_output=True, text=True)
         rows = list(csv.DictReader((folder / 'units/functions-0.tsv').open(), delimiter='\t'))
         index = next(row['id'] for row in rows if row['function'] == 'control')
-        run_recorded([driver, '--input', folder / 'units' / (index + '.bc'), '--entry', 'control', '--btf', folder / 'reference.o', '--out', folder / 'driven.bc'], commands, output / 'build.json', env=env)
+        run_recorded([driver, '--input', folder / 'units' / (index + '.bc'), '--entry', 'control', '--btf', folder / 'reference.o', '--out', folder / 'driven.bc'], env=env, commands=commands, record=output / 'build.json', record_output=True, text=True)
         obj = tmp_path / f'case-{case}.o'
-        run_recorded([codegen, folder / 'driven.bc', '-o', obj], commands, output / 'build.json', env=env)
+        run_recorded([codegen, folder / 'driven.bc', '-o', obj], env=env, commands=commands, record=output / 'build.json', record_output=True, text=True)
         tags = [t for t in btf_types(obj).values() if t['kind'] == 17 and t['name'].startswith('field:umax:')]
         assert [t['name'] for t in tags] == (['field:umax:7'] if case == 0 else ['field:umax:15'] if case == 1 else []), (case, tags)
         files[obj.name] = obj
     loader = tmp_path / 'loader'
-    run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json')
+    run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands=commands, record=output / 'build.json', record_output=True, text=True)
     files['loader'] = loader
     guest(tmp_path / 'guest', output, image.resolve(), files,
           '/loader --execute /case-0.o /case-1.o /case-2.o /case-3.o > /output/results.csv 2> /output/loader.log\n',

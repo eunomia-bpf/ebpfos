@@ -1,6 +1,6 @@
 """Read an initialized Linux flexible allocation in place, against native C."""
 from functools import partial
-from tools.common import run_labeled
+from tools.common import run_logged as run_labeled
 import sys
 from tools import toolchain
 import argparse
@@ -36,7 +36,7 @@ def test_flexible_native(guest_arguments):
     here = Path(__file__).resolve().parent
     commands = []
 
-    run = partial(run_labeled, commands=commands, out=out)
+    run = partial(run_labeled, commands=commands, record=out / 'commands.json', newline='\n')
 
     native = work / 'native'; native.mkdir(exist_ok=True)
     for name in ['flexible_native_reader.c', 'flexible_native_oracle.c']:
@@ -51,7 +51,7 @@ def test_flexible_native(guest_arguments):
         '\nCFLAGS_REMOVE_flexible_native_reader.o += -pg -mfentry\n')
     make = ['make', '-s', '-C', args.kernel_source.resolve(),
         'O=' + str(args.kernel_build.resolve()), 'LLVM=-18', 'M=' + str(native)]
-    run('oracle-module', [*make, 'CONFIG_DEBUG_INFO_BTF_MODULES=', '-j2', 'modules'])
+    run([*make, 'CONFIG_DEBUG_INFO_BTF_MODULES=', '-j2', 'modules'], out / ('oracle-module' + '.log.gz'), label='oracle-module')
     reader_make = [*make]
     reader_env = None
     if args.array:
@@ -62,34 +62,29 @@ def test_flexible_native(guest_arguments):
         reader_env['EBPFOS_SOURCE_ROOTS'] = str(roots)
         reader_make += ['KCFLAGS=-Xclang -load -Xclang ' + str(declarations) +
             ' -Xclang -add-plugin -Xclang ebpfos-source-declarations -fpass-plugin=' + str(boundaries)]
-    run('reader', [*reader_make, 'flexible_native_reader.ll'], env=reader_env)
-    run('reader-bitcode', ['llvm-as-18', native / 'flexible_native_reader.ll', '-o', work / 'reader.bc'])
-    run('select', ['llvm-extract-18', '--glob=' + args.symbol, args.source.resolve(), '-o', work / 'selected.bc'])
-    run('input', [toolchain.path('test-native_set-test_flexible_native_input'), work / 'selected.bc',
-        work / 'reader.bc', args.symbol, work / 'source.bc'])
+    run([*reader_make, 'flexible_native_reader.ll'], out / ('reader' + '.log.gz'), env=reader_env, label='reader')
+    run(['llvm-as-18', native / 'flexible_native_reader.ll', '-o', work / 'reader.bc'], out / ('reader-bitcode' + '.log.gz'), label='reader-bitcode')
+    run(['llvm-extract-18', '--glob=' + args.symbol, args.source.resolve(), '-o', work / 'selected.bc'], out / ('select' + '.log.gz'), label='select')
+    run([toolchain.path('test-native_set-test_flexible_native_input'), work / 'selected.bc', work / 'reader.bc', args.symbol, work / 'source.bc'], out / ('input' + '.log.gz'), label='input')
     storage = toolchain.path('test-native_set-kernel_global_storage_pass-plugin')
     command = ['opt-18', '-load-pass-plugin=' + str(storage),
         '-passes=ebpfos-native-kernel-globals,verify', work / 'source.bc']
     if args.before_image:
-        result = run('before-storage', [*command, '-o', work / 'before.bc'], check=False,
-            env={**os.environ, 'EBPFOS_NATIVE_IMAGE': str(args.before_image.resolve())})
+        result = run([*command, '-o', work / 'before.bc'], out / ('before-storage' + '.log.gz'), check=False, env={**os.environ, 'EBPFOS_NATIVE_IMAGE': str(args.before_image.resolve())}, label='before-storage')
         assert result.returncode == 0
         before_rows = json.loads(result.stdout)['bindings']
         assert any(row.get('symbol') == args.symbol and row['status'] == 'native symbol relocation'
             for row in before_rows)
-    result = json.loads(run('storage', [*command, '-o', work / 'bound.bc'],
-        env={**os.environ, 'EBPFOS_NATIVE_IMAGE': str((args.storage_image or args.vmlinux).resolve())}).stdout)
+    result = json.loads(run([*command, '-o', work / 'bound.bc'], out / ('storage' + '.log.gz'), env={**os.environ, 'EBPFOS_NATIVE_IMAGE': str((args.storage_image or args.vmlinux).resolve())}, label='storage').stdout)
     assert any(row.get('symbol') == args.symbol and row['status'] == ('native symbol relocation' if args.native_relocation else 'typed kernel symbol')
         for row in result['bindings'])
     flags = ['clang-18', '-O2', '-g', '-gdwarf-5', '-fshort-wchar', '-I/usr/include/x86_64-linux-gnu', '-I' + str(ROOT / 'kernel/tools/lib')]
-    run('entry', [*flags, '-target', 'bpf', '-emit-llvm', '-c', here / 'flexible_native_program.c',
-        '-o', work / 'entry.bc'])
-    run('link', ['llvm-link-18', work / 'bound.bc', work / 'entry.bc', '-o', work / 'linked.bc'])
+    run([*flags, '-target', 'bpf', '-emit-llvm', '-c', here / 'flexible_native_program.c', '-o', work / 'entry.bc'], out / ('entry' + '.log.gz'), label='entry')
+    run(['llvm-link-18', work / 'bound.bc', work / 'entry.bc', '-o', work / 'linked.bc'], out / ('link' + '.log.gz'), label='link')
     lowering = toolchain.path('test-plan-x86_ir_pass-plugin')
-    run('lower', ['opt-18', '-load-pass-plugin=' + str(lowering),
-        '-passes=p-x86-lower,default<O2>,verify', work / 'linked.bc', '-o', work / 'program.bc'])
-    run('codegen', [args.codegen.resolve(), '-stack-size-section', work / 'program.bc', '-o', work / 'program.o'])
-    run('driver', ['clang++-18', '-O2', '-static', toolchain.path('guest-tools-componentizer-native_set-flexible_native_driver.o'), libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
+    run(['opt-18', '-load-pass-plugin=' + str(lowering), '-passes=p-x86-lower,default<O2>,verify', work / 'linked.bc', '-o', work / 'program.bc'], out / ('lower' + '.log.gz'), label='lower')
+    run([args.codegen.resolve(), '-stack-size-section', work / 'program.bc', '-o', work / 'program.o'], out / ('codegen' + '.log.gz'), label='codegen')
+    run(['clang++-18', '-O2', '-static', toolchain.path('guest-tools-componentizer-native_set-flexible_native_driver.o'), libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'), label='driver')
     frame_file = work/'frames.tsv'
     frame_file.write_text(''.join(f'{name}\t{size}\n' for name,size in frames(work/'program.o').items()))
     guest(work / 'guest', out, args.image.resolve(), {'driver': work / 'driver',

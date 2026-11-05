@@ -11,7 +11,7 @@ from tools.aot.elf import ELF
 from tests.toolchain import libbpf
 from tools.kvm_guest import guest
 from tools.aot.elf import btf_types
-from tools.common import run_recorded
+from tools.common import run_logged as run_recorded
 ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.mark.guest
@@ -22,17 +22,17 @@ def test_record_readers(request,tmp_path, *, supplied=None):
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
               '-I/usr/include/x86_64-linux-gnu','-I'+str(tmp_path)]
     header=tmp_path/'header'
-    run_recorded(['cc', '-O2', *includes, ROOT / 'tools/componentizer/btf/btf_header.c', library, '-lelf', '-lz', '-lzstd', '-o', header], commands, output / 'build.json', newline='\n')
-    (tmp_path/'native_types.h').write_text(run_recorded([header, supplied, 'anon_inode_getfile', 'try_module_get'], commands, output / 'build.json', newline='\n').stdout)
+    run_recorded(['cc', '-O2', *includes, ROOT / 'tools/componentizer/btf/btf_header.c', library, '-lelf', '-lz', '-lzstd', '-o', header], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True)
+    (tmp_path/'native_types.h').write_text(run_recorded([header, supplied, 'anon_inode_getfile', 'try_module_get'], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True).stdout)
     loader=tmp_path/'check'
-    run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/record_readers_check.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json', newline='\n')
+    run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/record_readers_check.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True)
     emitter=toolchain.path('test-whole_kernel-test_record_readers');files={}
     for case in range(11):
         before=tmp_path/f'before-{case}.bc';after=tmp_path/f'after-{case}.bc'
-        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', '-funsigned-char', '-fno-inline', '-fno-delete-null-pointer-checks', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/tests/record_readers.bpf.c', '-o', before], commands, output / 'build.json', newline='\n')
-        run_recorded([emitter, before, supplied, after], commands, output / 'build.json', newline='\n')
+        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', '-funsigned-char', '-fno-inline', '-fno-delete-null-pointer-checks', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/tests/record_readers.bpf.c', '-o', before], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True)
+        run_recorded([emitter, before, supplied, after], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True)
         for arm,source in [('before',before),('after',after)]:
-            obj=tmp_path/f'{arm}-{case}.o';run_recorded(['llc-18', '-mcpu=v3', '-filetype=obj', source, '-o', obj], commands, output / 'build.json', newline='\n');files[(arm,case)]=obj
+            obj=tmp_path/f'{arm}-{case}.o';run_recorded(['llc-18', '-mcpu=v3', '-filetype=obj', source, '-o', obj], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True);files[(arm,case)]=obj
             tags=[t['name']for t in btf_types(obj).values()if t['kind']==17]
             if case in (0,1,2,3,4,10):assert ('arg:untrusted'in tags)==(arm=='after'),(case,arm,tags)
             if case==5:assert 'arg:untrusted'not in tags,tags
@@ -69,13 +69,13 @@ def test_record_reader_environment_path(request,tmp_path, *, supplied=None):
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
               '-I/usr/include/x86_64-linux-gnu','-I'+str(tmp_path)]
     header=tmp_path/'header'
-    run_recorded(['cc', '-O2', *includes, ROOT / 'tools/componentizer/btf/btf_header.c', library, '-lelf', '-lz', '-lzstd', '-o', header], commands, output / 'build.json', newline='\n')
-    (tmp_path/'native_types.h').write_text(run_recorded([header, supplied, 'anon_inode_getfile', 'try_module_get'], commands, output / 'build.json', newline='\n').stdout)
-    loader=tmp_path/'check';run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/record_readers_check.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json', newline='\n')
+    run_recorded(['cc', '-O2', *includes, ROOT / 'tools/componentizer/btf/btf_header.c', library, '-lelf', '-lz', '-lzstd', '-o', header], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True)
+    (tmp_path/'native_types.h').write_text(run_recorded([header, supplied, 'anon_inode_getfile', 'try_module_get'], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True).stdout)
+    loader=tmp_path/'check';run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/record_readers_check.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True)
     emitter=toolchain.path('test-whole_kernel-test_record_readers');driver=toolchain.path('test-whole_kernel-batch_driver');files={'check':loader}
     for case in(0,7):
         before=tmp_path/f'source-{case}.bc'
-        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', '-funsigned-char', '-fno-inline', '-fno-delete-null-pointer-checks', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/tests/record_readers.bpf.c', '-o', before], commands, output / 'build.json', newline='\n')
+        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', '-funsigned-char', '-fno-inline', '-fno-delete-null-pointer-checks', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/tests/record_readers.bpf.c', '-o', before], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True)
         packaged=tmp_path/f'package-{case}'
         compile_trusted([dict(ir=str(before),function='entry',target='entry',tier='auto')],
             packaged,driver=driver,codegen='llc-18',environment={'EBPFOS_TYPE_BTF':supplied})
@@ -84,8 +84,8 @@ def test_record_reader_environment_path(request,tmp_path, *, supplied=None):
                 shutil.copy2(receipt,output/(packaged.name+'-'+receipt.name))
         command=json.loads((packaged/'component-0.driver.json').read_text());assert '--btf'not in command
         after=tmp_path/f'after-{case}.bc';obj=tmp_path/f'case-{case}.o';prior=tmp_path/f'prior-{case}.o'
-        run_recorded([emitter, '--source-program', packaged / 'component-0.load.bc', 'entry', after], commands, output / 'build.json', newline='\n')
-        run_recorded(['llc-18', '-mcpu=v3', '-filetype=obj', before, '-o', prior], commands, output / 'build.json', newline='\n');run_recorded(['llc-18', '-mcpu=v3', '-filetype=obj', after, '-o', obj], commands, output / 'build.json', newline='\n')
+        run_recorded([emitter, '--source-program', packaged / 'component-0.load.bc', 'entry', after], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True)
+        run_recorded(['llc-18', '-mcpu=v3', '-filetype=obj', before, '-o', prior], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True);run_recorded(['llc-18', '-mcpu=v3', '-filetype=obj', after, '-o', obj], newline='\n', commands=commands, record=output / 'build.json', record_output=True, text=True)
         def instructions(path):return {s.name:s.data for s in ELF(path,machine=247).sections if s.header[2]&4}
         assert instructions(prior)==instructions(obj),case
         tags=[t['name']for t in btf_types(obj).values()if t['kind']==17];assert 'arg:untrusted'in tags,tags

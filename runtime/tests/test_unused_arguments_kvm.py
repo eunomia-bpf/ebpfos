@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 from tests.toolchain import libbpf
 from tools.kvm_guest import guest
-from tools.common import run_recorded
+from tools.common import run_logged as run_recorded
 from tools.aot.elf import sections as elf_sections
 ROOT=Path(__file__).resolve().parents[2]
 
@@ -14,19 +14,19 @@ def unused_objects(request,tmp_path_factory, *, supplied=None, generator=None):
     work=tmp_path_factory.mktemp('unused-arguments');output=request.config.getoption('--guest-results')/'unused-arguments'
     output.mkdir(parents=True,exist_ok=True);library=libbpf();commands=[]
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu','-I'+str(work)]
-    header=work/'header';run_recorded(['cc', '-O2', *includes, ROOT / 'tools/componentizer/btf/btf_header.c', library, '-lelf', '-lz', '-lzstd', '-o', header], commands, output / 'commands.json', newline='\n')
-    (work/'native_types.h').write_text(run_recorded([header, supplied, 'anon_inode_getfile', 'try_module_get'], commands, output / 'commands.json', newline='\n').stdout)
-    loader=work/'check';run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/record_readers_check.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'commands.json', newline='\n')
+    header=work/'header';run_recorded(['cc', '-O2', *includes, ROOT / 'tools/componentizer/btf/btf_header.c', library, '-lelf', '-lz', '-lzstd', '-o', header], newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True)
+    (work/'native_types.h').write_text(run_recorded([header, supplied, 'anon_inode_getfile', 'try_module_get'], newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True).stdout)
+    loader=work/'check';run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/record_readers_check.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True)
     files={'check':loader};
     if not generator:pytest.skip('set EBPFOS_UNUSED_ARGUMENT_CODEGEN to the production native-ABI BPF backend')
     for case in range(14):
         before=work/f'before-{case}.bc';bc=work/f'case-{case}.bc';obj=work/f'case-{case}.o'
-        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-Xclang', '-disable-llvm-passes', '-g', '-funsigned-char', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/tests/unused_arguments.bpf.c', '-o', before], commands, output / 'commands.json', newline='\n')
+        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-Xclang', '-disable-llvm-passes', '-g', '-funsigned-char', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/tests/unused_arguments.bpf.c', '-o', before], newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True)
         # Keep the real call and BTF signature: function-local simplification
         # removes unused spills without interprocedural constant specialization.
-        run_recorded(['opt-18', '-passes=function(mem2reg,instcombine,simplifycfg)', before, '-o', bc], commands, output / 'commands.json', newline='\n')
-        if case==13:run_recorded([generator, '-mcpu=v3', bc, '-o', obj], commands, output / 'commands.json', newline='\n')
-        else:run_recorded(['llc-18', '-mcpu=v3', '-filetype=obj', bc, '-o', obj], commands, output / 'commands.json', newline='\n')
+        run_recorded(['opt-18', '-passes=function(mem2reg,instcombine,simplifycfg)', before, '-o', bc], newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True)
+        if case==13:run_recorded([generator, '-mcpu=v3', bc, '-o', obj], newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True)
+        else:run_recorded(['llc-18', '-mcpu=v3', '-filetype=obj', bc, '-o', obj], newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True)
         files[f'case-{case}.o']=obj
     # Remove the only R2 producer in the real two-argument caller. The
     # callee ignores R2, but tracing helpers could copy its raw bits; callers
@@ -344,10 +344,10 @@ def test_required_callback_arguments(request, tmp_path, *, candidate=None, basel
                 '-I'+str(ROOT/'kernel/tools/lib'), '-I/usr/include/x86_64-linux-gnu']
     commands = []
     driver = tmp_path/'driver'
-    run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/native_call_check.c', library, '-lelf', '-lz', '-lzstd', '-o', driver], commands, output / 'commands.json', newline='\n')
+    run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/native_call_check.c', library, '-lelf', '-lz', '-lzstd', '-o', driver], newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True)
     if data_protocol:
         header=tmp_path/'header'
-        run_recorded(['cc', '-O2', *includes, ROOT / 'tools/componentizer/btf/btf_header.c', library, '-lelf', '-lz', '-lzstd', '-o', header], commands, output / 'commands.json', newline='\n')
+        run_recorded(['cc', '-O2', *includes, ROOT / 'tools/componentizer/btf/btf_header.c', library, '-lelf', '-lz', '-lzstd', '-o', header], newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True)
         supplied=os.environ['EBPFOS_UNUSED_ARGUMENT_BTF']
         (tmp_path/'task-native.h').write_bytes(subprocess.check_output([header,supplied,'wake_up_process']))
     source = tmp_path/'callback.c'
@@ -625,11 +625,11 @@ char LICENSE[] SEC("license") = "GPL";
     for case in cases:
         bc = tmp_path/f'case-{case}.bc'
         original = tmp_path/f'original-{case}.bc'
-        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', '-Xclang', '-disable-llvm-passes', *includes, *(['-funsigned-char'] if data_protocol and case >= 30 else []), f'-DCASE={case}', '-emit-llvm', '-c', source, '-o', original], commands, output / 'commands.json', newline='\n')
-        run_recorded(['opt-18', '-passes=function(mem2reg,instcombine,simplifycfg)', original, '-o', bc], commands, output / 'commands.json', newline='\n')
+        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', '-Xclang', '-disable-llvm-passes', *includes, *(['-funsigned-char'] if data_protocol and case >= 30 else []), f'-DCASE={case}', '-emit-llvm', '-c', source, '-o', original], newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True)
+        run_recorded(['opt-18', '-passes=function(mem2reg,instcombine,simplifycfg)', original, '-o', bc], newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True)
         for arm,codegen in [('before',baseline),('after',candidate)]:
             obj = tmp_path/f'{arm}-{case}.o'
-            run_recorded([codegen, bc, '-o', obj], commands, output / 'commands.json', newline='\n')
+            run_recorded([codegen, bc, '-o', obj], newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True)
             files[obj.name] = obj
     launch = ''
     for arm in ['before','after']:
@@ -720,10 +720,10 @@ def test_callback_owner_arguments(request, tmp_path, *, candidate=None, baseline
         '-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu']
     commands=[]
     header=tmp_path/'header'
-    run_recorded(['cc', '-O2', *includes, ROOT / 'tools/componentizer/btf/btf_header.c', library, '-lelf', '-lz', '-lzstd', '-o', header], commands, output / 'commands.json', newline='\n')
+    run_recorded(['cc', '-O2', *includes, ROOT / 'tools/componentizer/btf/btf_header.c', library, '-lelf', '-lz', '-lzstd', '-o', header], newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True)
     (tmp_path/'native.h').write_bytes(subprocess.check_output([header,supplied,'clockevents_tick_resume']))
     exporter=tmp_path/'exporter'
-    run_recorded(['cc', '-O2', '-static', '-ffunction-sections', '-fdata-sections', '-Wl,--gc-sections', *includes, '-I' + str(ROOT / 'kernel/include/uapi'), ROOT / 'runtime/aot/image_export.c', ROOT / 'runtime/link/entry_bpf.c', library, '-lelf', '-lz', '-lzstd', '-o', exporter], commands, output / 'commands.json', newline='\n')
+    run_recorded(['cc', '-O2', '-static', '-ffunction-sections', '-fdata-sections', '-Wl,--gc-sections', *includes, '-I' + str(ROOT / 'kernel/include/uapi'), ROOT / 'runtime/aot/image_export.c', ROOT / 'runtime/link/entry_bpf.c', library, '-lelf', '-lz', '-lzstd', '-o', exporter], newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True)
     source=tmp_path/'owner.c'
     source.write_text(r"""
 #include "native.h"
@@ -767,11 +767,11 @@ int clockevents_tick_resume(struct clock_event_device *dev ROLE) {
     cases=range(8 if callback_input else 6)
     for case in cases:
         bc=tmp_path/f'case-{case}.bc';load=tmp_path/f'load-{case}.bc'
-        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', *includes, f'-DCASE={case}', '-emit-llvm', '-c', source, '-o', bc], commands, output / 'commands.json', newline='\n')
+        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', *includes, f'-DCASE={case}', '-emit-llvm', '-c', source, '-o', bc], newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True)
         symbol='clockevents_exchange_device' if case>=6 else 'clockevents_tick_resume'
-        run_recorded([packager, '--native-entry', '.text.' + symbol, bc, symbol, load], commands, output / 'commands.json', newline='\n')
+        run_recorded([packager, '--native-entry', '.text.' + symbol, bc, symbol, load], newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True)
         for arm,codegen in [('before',baseline),('after',candidate)]:
-            obj=tmp_path/f'{arm}-{case}.o';run_recorded([codegen, load, '-o', obj], commands, output / 'commands.json', newline='\n')
+            obj=tmp_path/f'{arm}-{case}.o';run_recorded([codegen, load, '-o', obj], newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True)
             frame=tmp_path/f'{arm}-{case}.frames'
             frame.write_text(''.join(f'{n}\t{size}\n'for n,size in frames(obj).items()))
             plan=tmp_path/f'{arm}-{case}.tsv'
@@ -781,7 +781,7 @@ int clockevents_tick_resume(struct clock_event_device *dev ROLE) {
     # Check the actual compiled-call boundary too: NULL remains a valid
     # source input, while an initialized scalar is not a typed owner.
     check=tmp_path/'call-check'
-    run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/native_call_check.c', library, '-lelf', '-lz', '-lzstd', '-o', check], commands, output / 'commands.json', newline='\n')
+    run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/native_call_check.c', library, '-lelf', '-lz', '-lzstd', '-o', check], newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True)
     files['call-check']=check
     caller=tmp_path/'caller.c'
     caller.write_text(r'''
@@ -827,10 +827,10 @@ char LICENSE[] SEC("license") = "GPL";
 ''')
     for case in range(2):
         original=tmp_path/f'caller-original-{case}.bc';bc=tmp_path/f'caller-{case}.bc'
-        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', '-Xclang', '-disable-llvm-passes', *includes, *(['-DOPTIONAL_OWNER'] if optional_owner else []), *(['-DCALLBACK_JOIN'] if callback_joins else []), f'-DBAD_OWNER={case}', '-emit-llvm', '-c', caller, '-o', original], commands, output / 'commands.json', newline='\n')
-        run_recorded(['opt-18', '-passes=function(mem2reg,instcombine,simplifycfg)', original, '-o', bc], commands, output / 'commands.json', newline='\n')
+        run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', '-Xclang', '-disable-llvm-passes', *includes, *(['-DOPTIONAL_OWNER'] if optional_owner else []), *(['-DCALLBACK_JOIN'] if callback_joins else []), f'-DBAD_OWNER={case}', '-emit-llvm', '-c', caller, '-o', original], newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True)
+        run_recorded(['opt-18', '-passes=function(mem2reg,instcombine,simplifycfg)', original, '-o', bc], newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True)
         for arm,codegen in [('before',baseline),('after',candidate)]:
-            obj=tmp_path/f'{arm}-caller-{case}.o';run_recorded([codegen, bc, '-o', obj], commands, output / 'commands.json', newline='\n')
+            obj=tmp_path/f'{arm}-caller-{case}.o';run_recorded([codegen, bc, '-o', obj], newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True)
             files[obj.name]=obj
 
     if callback_input:
@@ -895,10 +895,10 @@ char LICENSE[] SEC("license")="GPL";
 """)
         for case in range(5):
             original=tmp_path/f'data-original-{case}.bc';bc=tmp_path/f'data-{case}.bc'
-            run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', '-Xclang', '-disable-llvm-passes', *includes, *(['-funsigned-char'] if callback_namespace else []), *(['-DCALLBACK_JOIN'] if callback_joins else []), *(['-DCALLBACK_FORWARD'] if callback_forward else []), f'-DINPUT_CASE={case}', '-emit-llvm', '-c', data_caller, '-o', original], commands, output / 'commands.json', newline='\n')
-            run_recorded(['opt-18', '-passes=function(mem2reg,instcombine,simplifycfg)', original, '-o', bc], commands, output / 'commands.json', newline='\n')
+            run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', '-Xclang', '-disable-llvm-passes', *includes, *(['-funsigned-char'] if callback_namespace else []), *(['-DCALLBACK_JOIN'] if callback_joins else []), *(['-DCALLBACK_FORWARD'] if callback_forward else []), f'-DINPUT_CASE={case}', '-emit-llvm', '-c', data_caller, '-o', original], newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True)
+            run_recorded(['opt-18', '-passes=function(mem2reg,instcombine,simplifycfg)', original, '-o', bc], newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True)
             for arm,codegen in [('before',baseline),('after',candidate)]:
-                obj=tmp_path/f'{arm}-data-{case}.o';run_recorded([codegen, bc, '-o', obj], commands, output / 'commands.json', newline='\n')
+                obj=tmp_path/f'{arm}-data-{case}.o';run_recorded([codegen, bc, '-o', obj], newline='\n', commands=commands, record=output / 'commands.json', record_output=True, text=True)
                 files[obj.name]=obj
         for arm in ['before','after']:
             launch+='/call-check '+' '.join(f'/{arm}-data-{case}.o' for case in range(5))

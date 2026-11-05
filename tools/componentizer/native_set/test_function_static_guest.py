@@ -1,6 +1,6 @@
 """Renamed C statics bind to and read the real native allocation."""
 from functools import partial
-from tools.common import run_labeled
+from tools.common import run_logged as run_labeled
 import sys
 from tools import toolchain
 import argparse
@@ -31,33 +31,27 @@ def test_function_static(guest_arguments):
     here = Path(__file__).resolve().parent
     commands = []
 
-    run = partial(run_labeled, commands=commands, out=out)
+    run = partial(run_labeled, commands=commands, record=out / 'commands.json', newline='\n')
 
     # The selected object retains the real C source debug declaration.
     # No source initializer is installed in program-private map storage.
-    run('select', ['llvm-extract-18', '--glob=' + args.symbol, args.source.resolve(), '-o', work / 'selected.bc'])
+    run(['llvm-extract-18', '--glob=' + args.symbol, args.source.resolve(), '-o', work / 'selected.bc'], out / ('select' + '.log.gz'), label='select')
     flags = ['clang-18', '-O2', '-g', '-gdwarf-5', '-fshort-wchar']
-    run('reader', [*flags, '-DPOOL_SIZE=' + str(args.extent), '-emit-llvm', '-c',
-        args.reader.resolve() if args.reader else here / 'function_static_reader.c', '-o', work / 'reader.bc'])
+    run([*flags, '-DPOOL_SIZE=' + str(args.extent), '-emit-llvm', '-c', args.reader.resolve() if args.reader else here / 'function_static_reader.c', '-o', work / 'reader.bc'], out / ('reader' + '.log.gz'), label='reader')
     fixture = toolchain.path('test-native_set-test_function_static_input')
-    run('rename', [fixture, work / 'selected.bc', work / 'reader.bc', args.symbol, work / 'source.bc'])
+    run([fixture, work / 'selected.bc', work / 'reader.bc', args.symbol, work / 'source.bc'], out / ('rename' + '.log.gz'), label='rename')
     storage = toolchain.path('test-native_set-kernel_global_storage_pass-plugin')
-    result = json.loads(run('production-storage', ['opt-18', '-load-pass-plugin=' + str(storage),
-        '-passes=ebpfos-native-kernel-globals,verify', work / 'source.bc', '-o', work / 'bound.bc'],
-        env={**os.environ, 'EBPFOS_NATIVE_IMAGE': str(args.vmlinux.resolve()),
-             'EBPFOS_TYPE_BTF': str(args.vmlinux.resolve())}).stdout)
+    result = json.loads(run(['opt-18', '-load-pass-plugin=' + str(storage), '-passes=ebpfos-native-kernel-globals,verify', work / 'source.bc', '-o', work / 'bound.bc'], out / ('production-storage' + '.log.gz'), env={**os.environ, 'EBPFOS_NATIVE_IMAGE': str(args.vmlinux.resolve()), 'EBPFOS_TYPE_BTF': str(args.vmlinux.resolve())}, label='production-storage').stdout)
     bound = [row for row in result['bindings'] if row['status'] == 'typed kernel symbol']
     assert len(bound) == 1 and bound[0]['symbol'] == args.symbol
     assert bound[0]['source_symbol'] == 'source_local_table'
-    run('oracle', [*flags, '-c', work / 'source.bc', '-o', work / 'oracle.o'])
-    run('entry', [*flags, '-I/usr/include/x86_64-linux-gnu', '-I' + str(ROOT / 'kernel/tools/lib'),
-        '-target', 'bpf', '-emit-llvm', '-c', here / 'function_static_program.c', '-o', work / 'entry.bc'])
-    run('link', ['llvm-link-18', work / 'bound.bc', work / 'entry.bc', '-o', work / 'linked.bc'])
+    run([*flags, '-c', work / 'source.bc', '-o', work / 'oracle.o'], out / ('oracle' + '.log.gz'), label='oracle')
+    run([*flags, '-I/usr/include/x86_64-linux-gnu', '-I' + str(ROOT / 'kernel/tools/lib'), '-target', 'bpf', '-emit-llvm', '-c', here / 'function_static_program.c', '-o', work / 'entry.bc'], out / ('entry' + '.log.gz'), label='entry')
+    run(['llvm-link-18', work / 'bound.bc', work / 'entry.bc', '-o', work / 'linked.bc'], out / ('link' + '.log.gz'), label='link')
     lowering = toolchain.path('test-plan-x86_ir_pass-plugin')
-    run('lower', ['opt-18', '-load-pass-plugin=' + str(lowering), '-passes=p-x86-lower,default<O2>,verify',
-        work / 'linked.bc', '-o', work / 'program.bc'])
-    run('codegen', [args.codegen.resolve(), '-stack-size-section', work / 'program.bc', '-o', work / 'program.o'])
-    run('driver', ['clang++-18', '-O2', '-static', toolchain.path('guest-tools-componentizer-native_set-function_static_driver.o'), work / 'oracle.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
+    run(['opt-18', '-load-pass-plugin=' + str(lowering), '-passes=p-x86-lower,default<O2>,verify', work / 'linked.bc', '-o', work / 'program.bc'], out / ('lower' + '.log.gz'), label='lower')
+    run([args.codegen.resolve(), '-stack-size-section', work / 'program.bc', '-o', work / 'program.o'], out / ('codegen' + '.log.gz'), label='codegen')
+    run(['clang++-18', '-O2', '-static', toolchain.path('guest-tools-componentizer-native_set-function_static_driver.o'), work / 'oracle.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'), label='driver')
     guest(work / 'guest', out, args.image.resolve(), {'driver': work / 'driver', 'program.o': work / 'program.o'},
         '/driver /program.o /output > /output/results.csv 2> /output/stderr\necho $? >/output/rc\n',
         'function-static', memory_mib=1024, timeout_seconds=180)

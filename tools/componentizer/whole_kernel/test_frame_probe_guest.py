@@ -1,6 +1,6 @@
 """Original frame observations compile through existing KOperations in KVM."""
 from functools import partial
-from tools.common import run_labeled
+from tools.common import run_logged as run_labeled
 import sys
 from tools import toolchain
 import argparse
@@ -29,25 +29,23 @@ def test_frame_probe_guest(guest_arguments):
     here = Path(__file__).resolve().parent
     commands = []
 
-    run = partial(run_labeled, commands=commands, out=out)
+    run = partial(run_labeled, commands=commands, record=out / 'commands.json', newline='\n')
 
     flags = ['clang-18', '-O2', '-g', '-gdwarf-5', '-fno-optimize-sibling-calls']
-    run('source', [*flags, '-emit-llvm', '-c', here / 'frame_probe.c', '-o', work / 'source.bc'])
+    run([*flags, '-emit-llvm', '-c', here / 'frame_probe.c', '-o', work / 'source.bc'], out / ('source' + '.log.gz'), label='source')
     # A raw address must not become a stack or object capability.
     negative = work / 'negative.c'
     negative.write_text('#include "frame_probe.h"\n'
         '__attribute__((section("syscall"))) int frame_dereference(struct frame_context *s) {'
         's->observations[0]=*(volatile unsigned long *)__builtin_frame_address(0);return 0;}\n'
         'char _license[] __attribute__((section("license")))="GPL";\n')
-    run('negative-source', [*flags, '-I' + str(here), '-emit-llvm', '-c', negative, '-o', work / 'negative.bc'])
+    run([*flags, '-I' + str(here), '-emit-llvm', '-c', negative, '-o', work / 'negative.bc'], out / ('negative-source' + '.log.gz'), label='negative-source')
     plugin = toolchain.path('test-plan-x86_ir_pass-plugin')
     for case in ['source', 'negative']:
-        run(case + '-lower', ['opt-18', '-load-pass-plugin=' + str(plugin),
-            '-passes=p-x86-lower,default<O2>,verify', work / (case + '.bc'), '-o', work / (case + '-bpf.bc')],
-            env={**os.environ, 'EBPFOS_TYPE_BTF': str(args.btf.resolve())})
-        run(case + '-codegen', [args.codegen.resolve(), '-stack-size-section', work / (case + '-bpf.bc'), '-o', work / (case + '.o')])
-    run('native', [*flags, '-DFRAME_NATIVE', '-c', here / 'frame_probe.c', '-o', work / 'native.o'])
-    run('driver', ['clang++-18', '-O2', '-static', toolchain.path('guest-tools-componentizer-whole_kernel-frame_probe_driver.o'), work / 'native.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
+        run(['opt-18', '-load-pass-plugin=' + str(plugin), '-passes=p-x86-lower,default<O2>,verify', work / (case + '.bc'), '-o', work / (case + '-bpf.bc')], out / (case + '-lower' + '.log.gz'), env={**os.environ, 'EBPFOS_TYPE_BTF': str(args.btf.resolve())}, label=case + '-lower')
+        run([args.codegen.resolve(), '-stack-size-section', work / (case + '-bpf.bc'), '-o', work / (case + '.o')], out / (case + '-codegen' + '.log.gz'), label=case + '-codegen')
+    run([*flags, '-DFRAME_NATIVE', '-c', here / 'frame_probe.c', '-o', work / 'native.o'], out / ('native' + '.log.gz'), label='native')
+    run(['clang++-18', '-O2', '-static', toolchain.path('guest-tools-componentizer-whole_kernel-frame_probe_driver.o'), work / 'native.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'), label='driver')
     guest(work / 'guest', out, args.image.resolve(),
         {'driver': work / 'driver', 'source.o': work / 'source.o', 'negative.o': work / 'negative.o'},
         '/driver /source.o /negative.o /output > /output/results.csv 2> /output/stderr\necho $? >/output/rc\n',

@@ -5,18 +5,63 @@ import gzip
 import json
 from pathlib import Path
 import subprocess
+import time
 
 
-def run_logged(argv, log, *, check=True, status_key=None, **kwargs):
-    """Capture a command and retain its combined output before checking status."""
+def run_logged(argv, log=None, *, commands=None, record=None, label=None,
+               record_output=False, rc_key='rc', newline='', indent=2,
+               compress=True, record_compressed=False, log_first=False,
+               status_key=None, json_log=False, mtime=None, announce=False,
+               time_key=None, check=True, expected=0, failure=None, **kwargs):
+    """Run a captured command and retain its existing output and ledger format."""
     argv = list(map(str, argv))
+    started = time.monotonic() if time_key is not None else None
     result = subprocess.run(argv, capture_output=True, **kwargs)
-    payload = result.stdout + result.stderr
-    if status_key is not None:
-        payload = json.dumps(dict(argv=argv, **{status_key: result.returncode})).encode()+b'\n'+payload
-    Path(log).write_bytes(gzip.compress(payload))
-    if check:
-        result.check_returncode()
+    elapsed = time.monotonic() - started if time_key is not None else None
+    if record_output or json_log:
+        stdout = result.stdout if isinstance(result.stdout, str) else result.stdout.decode(errors='replace')
+        stderr = result.stderr if isinstance(result.stderr, str) else result.stderr.decode(errors='replace')
+
+    def retain_log():
+        if log is None:
+            return
+        payload = result.stdout + result.stderr
+        if json_log:
+            payload = json.dumps(dict(argv=argv, **{rc_key: result.returncode}, stdout=stdout, stderr=stderr)).encode()
+        if status_key is not None:
+            payload = json.dumps(dict(argv=argv, **{status_key: result.returncode})).encode()+b'\n'+payload
+        if compress:
+            Path(log).write_bytes(gzip.compress(payload.encode() if isinstance(payload, str) else payload, mtime=mtime))
+        elif isinstance(payload, str):
+            Path(log).write_text(payload)
+        else:
+            Path(log).write_bytes(payload)
+
+    if log_first:
+        retain_log()
+    if commands is not None or record is not None:
+        row = dict(label=label) if label is not None else {}
+        row.update(argv=argv)
+        row[rc_key] = result.returncode
+        if time_key is not None:
+            row[time_key] = elapsed
+        if record_output:
+            row.update(stdout=stdout, stderr=stderr)
+        if commands is not None:
+            commands.append(row)
+        if record is not None:
+            payload = json.dumps(commands if commands is not None else row, indent=indent) + newline
+            if record_compressed:
+                Path(record).write_bytes(gzip.compress(payload.encode(), mtime=mtime))
+            else:
+                Path(record).write_text(payload)
+    if not log_first:
+        retain_log()
+    if announce:
+        print(label, result.returncode, flush=True)
+    if check and result.returncode != expected:
+        raise failure(result) if failure is not None else subprocess.CalledProcessError(
+            result.returncode, result.args, result.stdout, result.stderr)
     return result
 
 
