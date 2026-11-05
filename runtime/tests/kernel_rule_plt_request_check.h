@@ -69,6 +69,20 @@ static void *plt_request_thread(void *opaque)
  t->tid=syscall(SYS_gettid);char label[32];snprintf(label,sizeof(label),"thread_%u",t->index);
  plt_request_run(t->out,t->fd,label,t->selected,t->async,0);return NULL;
 }
+/* SEND_ZC allocates a shadow notification even if the socket's issue path
+ * later reports unsupported. This covers the second native allocator user. */
+static void plt_request_notification(void)
+{
+ int pair[2];check("request_notify_pair",socketpair(AF_UNIX,SOCK_STREAM,0,pair),0);
+ struct plt_ring ring=plt_ring_open(0);char data='x';
+ struct io_uring_sqe sqe={.opcode=IORING_OP_SEND_ZC,.fd=pair[0],
+  .addr=(uintptr_t)&data,.len=1,.user_data=7654321};
+ struct io_uring_cqe result;plt_ring_submit(&ring,&sqe,1,&result);
+ check("request_notify_identity",result.user_data,7654321);
+ FILE *out=fopen("/output/request-notification.csv","w");check("request_notify_output",!!out,1);
+ fprintf(out,"result,flags\n%d,%u\n",result.res,result.flags);fclose(out);
+ recv(pair[1],&data,1,MSG_DONTWAIT);close(pair[0]);close(pair[1]);plt_ring_close(&ring);
+}
 static int plt_request_checks(struct btf *types)
 {
  check("request_cpus",sched_getaffinity(0,sizeof(plt_request_cpus),&plt_request_cpus),0);
@@ -102,6 +116,7 @@ static int plt_request_checks(struct btf *types)
  plt_request_run(out,a,"file_selected",1,0,1);
  plt_request_run(out,b,"file_unselected",0,0,1);
  plt_request_run(out,a,"forced_async",1,1,1);
+ plt_request_notification();
  pthread_t threads[4];struct plt_request_thread work[4];
  for(unsigned i=0;i<4;++i) {
   work[i]=(struct plt_request_thread){out,i&1?b:a,!(i&1),!!(i&1),i,0};
