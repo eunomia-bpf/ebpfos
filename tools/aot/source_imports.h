@@ -9,6 +9,7 @@
 #include "llvm/Linker/Linker.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/SourceMgr.h"
+#include "llvm/TargetParser/Triple.h"
 #include "llvm/Transforms/IPO/ExtractGV.h"
 #include <set>
 
@@ -131,6 +132,10 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
       if (!path) continue;
       auto source = parseIRFile(*path, diagnostic, module->getContext());
       if (!source) { diagnostic.print("AOT source imports", errs()); return false; }
+      // Import the C body without its provider's native machine assembly.
+      // A BPF provider retains its own target assembly.
+      if (!Triple(source->getTargetTriple()).isBPF())
+        source->setModuleInlineAsm("");
       auto *definition = source->getFunction(essential);
       if (!definition || definition->isDeclaration() || !declaration ||
           !declaration->isDeclaration() ||
