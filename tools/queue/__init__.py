@@ -1,4 +1,5 @@
 """Thin Pueue adapter for frozen builds, resource admission and lane wake-up."""
+import base64
 import ctypes
 import fcntl
 import hashlib
@@ -9,7 +10,7 @@ import select
 import shlex
 import subprocess
 import sys
-import tempfile
+import uuid
 import time
 
 from tools.eval.function_table import atomic
@@ -74,18 +75,18 @@ def submit(spec, *, home=HOME, lane=None):
         for identity, task in tasks.items():
             if task['label'] == key and 'Done' not in task['status']:
                 raise RuntimeError('key already queued: '+key+' (Pueue '+identity+')')
-        command = shlex.join([sys.executable, '-m', 'tools.queue', 'run', key, '--home', str(home)])
+        request = home/key/'trials'/uuid.uuid4().hex/'request.json'
+        command = shlex.join([sys.executable, '-m', 'tools.queue', 'run', str(request), '--home', str(home)])
         identity = client(home, 'add', '--stashed', '--print-task-id', '--group',
                           spec.get('group', 'heavy'), '--priority', spec['priority'],
                           '--label', key, '--working-directory', ROOT, command).strip()
-        atomic(home/key/'request.json', json.dumps(dict(spec, task=identity, key=key,
+        atomic(request, json.dumps(dict(spec, task=identity, key=key,
                                                        lane=str(lane) if lane else None)))
         client(home, 'enqueue', identity)
     return identity
 
 
 def submit_rung(args, *, root=ROOT, home=HOME):
-    from tools.eval.whole_image.rebuild_snapshot import snapshot
     revision = subprocess.check_output(['git', 'rev-parse', args.commit],
                                        cwd=root, text=True).strip()
     patches = [Path(p).read_bytes() for p in args.patch]
@@ -102,41 +103,46 @@ def submit_rung(args, *, root=ROOT, home=HOME):
                    patches=[hashlib.sha256(p).hexdigest() for p in patches],
                    kernel_patches=[hashlib.sha256(p).hexdigest() for p in kernel_patches])
     source_key = hashlib.sha256(json.dumps(request, sort_keys=True).encode()).hexdigest()
-    source, state = snapshot(root, revision, Path(home).parent/'snapshots'/source_key,
-                             patches=patches, kernel_patches=kernel_patches)
+    source = Path(home).parent/'snapshots'/source_key/'source'
     argv = ['--rung', args.rung, '--jobs', str(args.jobs), '--out', str(args.out.resolve()),
             '--kernel-source', str(source/'kernel')]
     for name in ('raw', 'work'):
         if getattr(args, name) is not None:
             argv += ['--'+name, str(getattr(args, name).resolve())]
-    spec = dict(snapshot=str(source), python=sys.executable, source_state=str(source.parent/'source-state.json'),
+    spec = dict(commit=revision, patches=[base64.b64encode(p).decode() for p in patches],
+                kernel_patches=[base64.b64encode(p).decode() for p in kernel_patches],
+                snapshot=str(source), python=sys.executable, source_state=str(source.parent/'source-state.json'),
                 argv=argv, priority=100-int(args.rung.split('-', 1)[0]))
     identity = submit(spec, home=home, lane=args.lane)
     print(json.dumps(dict(job=identity, state='submitted', snapshot=str(source),
-                          receipt=str(Path(home)/identity), lane=str(args.lane) if args.lane else None)))
+                          receipt=str(task_request(json.loads(client(home, 'status', '--json'))['tasks'][identity]).parent/'receipt.json'), lane=str(args.lane) if args.lane else None)))
     return 0
 
 
-def run(key, home=HOME):
-    home = Path(home)
-    spec = json.loads((home/key/'request.json').read_text())
-    trial = home/key/'trials'/spec['task']
-    trial.mkdir(parents=True, exist_ok=True)
+def run(request, home=HOME):
+    from tools.eval.whole_image.rebuild_snapshot import snapshot
+    home, request = Path(home), Path(request)
+    spec = json.loads(request.read_text())
+    key, trial = spec['key'], request.parent
     with (home/key/'run.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         while True:
             memory = subprocess.check_output(['free', '-g'], text=True)
             free = int(memory.splitlines()[1].split()[-1])
             disk = os.statvfs('/workspaces')
+            scratch = os.statvfs('/var/tmp')
             # Old-path jobs finish unchanged and consume the heavy slot too.
             processes = subprocess.check_output(['ps', '-eo', 'args='], text=True)
             legacy = any(any(word in line for word in
                          ('compile-source', 'tools.aot.build', 'qemu-system-', 'ld.lld',
                           'tools.eval measure')) for line in processes.splitlines())
-            if free >= 12 and disk.f_bavail*disk.f_frsize >= 20*GIB and not legacy:
+            if free >= 12 and disk.f_bavail*disk.f_frsize >= 20*GIB and scratch.f_bavail*scratch.f_frsize >= 15*GIB and not legacy:
                 break
             time.sleep(30)
         atomic(trial/'memory.txt', memory)
+        snapshot(ROOT, spec['commit'], Path(spec['snapshot']).parent,
+                 patches=[base64.b64decode(p) for p in spec['patches']],
+                 kernel_patches=[base64.b64decode(p) for p in spec['kernel_patches']])
         argv = list(spec['argv'])
         for name, path in [('work', home/key/'work'), ('raw', trial/'raw')]:
             if '--'+name not in argv:
@@ -149,20 +155,27 @@ def run(key, home=HOME):
                                    env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1'))
 
 
-def callback(identity, home=HOME):
-    home = Path(home)
+def task_request(task):
+    argv = shlex.split(task['command'])
+    return Path(argv[argv.index('run')+1])
+
+
+def callback(identity, home=HOME, lane=None):
     task = json.loads(client(home, 'status', '--json'))['tasks'][str(identity)]
-    key = task.get('label')
-    if not key or not (home/key/'request.json').exists():
+    if not task.get('label'):
         return
-    spec = json.loads((home/key/'request.json').read_text())
-    receipt = dict(job=str(identity), key=key, snapshot=spec['snapshot'], task={name: task.get(name) for name in
+    request = task_request(task)
+    spec = json.loads(request.read_text())
+    receipt = dict(job=str(identity), key=spec['key'], snapshot=spec['snapshot'],
+                   task={name: task.get(name) for name in
                    ('command', 'path', 'group', 'priority', 'status')},
                    ended=time.time(), returncode=0 if 'Success' in str(task['status']) else 1)
-    text = json.dumps(receipt)+'\\n'
-    atomic(home/key/'trials'/str(identity)/'receipt.json', text)
-    if spec.get('lane'):
-        atomic(Path(spec['lane'])/('job-'+str(identity)+'.json'), text)
+    text = json.dumps(receipt)+chr(10)
+    atomic(request.parent/'receipt.json', text)
+    target = request.parent/'lane'
+    lane = lane or (target.read_text() if target.exists() else spec.get('lane'))
+    if lane:
+        atomic(Path(lane)/('job-'+str(identity)+'.json'), text)
     return receipt
 
 
@@ -177,11 +190,12 @@ def wait(identity, lane, *, home=HOME):
     try:
         if libc.inotify_add_watch(fd, os.fsencode(directory), 0x80 | 0x100) < 0:
             raise OSError(ctypes.get_errno(), 'watch completion')
-        client(home, 'wait', '--quiet', identity)
+        task = json.loads(client(home, 'status', '--json'))['tasks'][str(identity)]
+        atomic(task_request(task).parent/'lane', str(directory))
         path = directory/('job-'+str(identity)+'.json')
-        # A daemon can die after recording Done but before dispatching its hook.
-        if not path.exists():
-            callback(identity, home)
+        # Recover a completion whose native callback was interrupted.
+        if 'Done' in task['status'] and not path.exists():
+            callback(identity, home, directory)
         while not path.exists():
             select.select([fd], [], [])
             os.read(fd, 65536)
