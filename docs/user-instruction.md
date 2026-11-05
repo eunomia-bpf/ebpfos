@@ -1501,3 +1501,9 @@ Recorded 2026-11-05. LAYOUT clears outdated information from living documents; t
 > 你去设计一下完整的目录结构和开发框架, 包括编译框架和编译工具链? 确保只有一条, 工程化也做好. 这个最高优先级
 
 Recorded 2026-11-05. Design in docs/design/engineering.md.
+
+> 有没有不必要的自己造轮子
+
+> 按你说的去做. 大幅度减少重复的框架代码, 保持功能不变, 减少 70% 重复的, 让 assistant 去做
+
+Recorded 2026-11-05. The queue moves to Pueue and the toolchain to one CMake project (docs/design/engineering.md). A assistant lane removes duplicated framework code; the coordinator counts it.
