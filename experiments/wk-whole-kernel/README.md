@@ -68,7 +68,7 @@ Completed records use a checksummed zstd level-1 stream over the existing
 serial console when the frozen build includes `result-codec`. It runs after
 all loader children join; host transcoding retains gzip-tar raw archives and
 identical loader members. Older snapshots retain gzip. The [real KVM control
-and CSV](../../docs/history/wk-runs/wk-20261010T110731Z-result-compression.md)
+and CSV](../../archive/history/wk-runs/wk-20261010T110731Z-result-compression.md)
 record six byte-identical transfers and one actual named-body integration;
 scoped transport improvement is separate from whole-rerun latency.
 
@@ -189,7 +189,7 @@ both-arm analysis/CSV beside the L1 run's history record. Subsequent watch
 rounds use current compiler changes on L1. This measures the image/BTF delta,
 including other L1 additions, rather than isolating the typed-store rule.
 The sole controller subsequently adopted the verified [a79e8e343 descriptor
-image and CSV](../../docs/history/wk-runs/wk-typed-store-image-a79e8e343.md),
+image and CSV](../../archive/history/wk-runs/wk-typed-store-image-a79e8e343.md),
 with 46 generic operations and unchanged configuration/limits. Descriptor
 refreshes require fresh matching BTF compilation and verdicts; old numeric
 KOperation bindings are not relabeled. Reports retain the actual image in
