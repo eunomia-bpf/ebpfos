@@ -1,5 +1,5 @@
 """E4 real fio strided-read policy through the existing E7 scoped publisher."""
-import argparse, json, os, shutil, subprocess, sys, tarfile, urllib.request
+import argparse, csv, json, os, re, shutil, subprocess, sys, tarfile, urllib.request
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[4]
 sys.path.insert(0,str(ROOT))
@@ -62,8 +62,69 @@ def setup():
     shutil.rmtree(tree)
     print('E4 setup complete',flush=True)
 
+def package():
+    from tools.componentizer.native_set.compile_original_unit import frontend_command,without_source_declaration_plugin
+    from runtime.native.native_entries import source_type_command
+    from tools.componentizer.whole_kernel.compile_source import compile_source
+    from tools.aot.census import prepare as prepare_census
+    from runtime.link.image import prepare
+    target='page_cache_sync_ra';context=DATA/'support';build=SCRATCH/'build-support'
+    output=SCRATCH/'candidate';output.mkdir(exist_ok=True)
+    source=(ROOT/'kernel/mm/readahead.c').read_text()
+    start=source.index('void page_cache_sync_ra(');end=source.index('EXPORT_SYMBOL_GPL(page_cache_sync_ra);',start)
+    (output/'source.c').write_text(source[:start]+(HERE/'policy.c').read_text()+'\n'+source[end:])
+    argv=without_source_declaration_plugin(frontend_command(build,Path('mm/.readahead.o.cmd'),output/'source.bc',source=output/'source.c'))
+    argv=source_type_command(argv,[target],context/'source-declarations.so',output/'declarations')
+    command('policy-frontend',argv,cwd=build)
+    compiler=Path(CONFIG['compiler'])
+    command('policy-extract',[compiler/'units','--input',output/'source.bc','--out',output/'extracted','--native-pointer-results','--select-function='+target])
+    selected=next(r for r in csv.DictReader((output/'extracted/functions-0.tsv').open(),delimiter='\t') if r['function']==target)
+    record=compile_source(output/'extracted'/(selected['id']+'.bc'),compiler,context/'native.vmlinux',output/'compiled',jobs=2,cache=SCRATCH/'source-cache')
+    (RAW/'compilation.json').write_text(json.dumps(record,indent=2)+'\n')
+    prepare_census(output/'compiled',context/'native.o',output/'prepared',Path(CONFIG['packager']),compiler/'bpf-codegen',jobs=2)
+    entries=json.loads((output/'prepared/entries.json').read_text())
+    # Auto uses the existing normal load first and records any trusted retry.
+    prepare(entries,output/'package')
+    print('E4 package ready',flush=True)
+
+def measure():
+    import tempfile
+    from tools.kvm_guest import guest
+    command('controller-build',['clang-18','-O2','-static',HERE/'workload.c','-o',DATA/'controller'])
+    files={'controller':DATA/'controller','fio':DATA/'fio',
+           'image-link':Path('/workspaces/AOTDEMO-inputs/image-link')}
+    for line in subprocess.check_output(['ldd',str(DATA/'fio')],text=True).splitlines():
+        match=re.search(r'(/\S+)',line)
+        if match:files[match[1].lstrip('/')]=Path(match[1])
+    for path in (SCRATCH/'candidate/package').iterdir():
+        if path.is_file():files['candidate/'+path.name]=path.resolve()
+    for cycle in range(CONFIG['repetitions']):
+        for name in (('stock','support') if cycle%2==0 else ('support','stock')):
+            out=RAW/f'boot-{cycle:02d}-{name}';out.mkdir(exist_ok=True)
+            launch='''exec 2>/output/controller.stderr
+set -e
+/bin/busybox ln -s busybox /bin/sh
+/bin/busybox mkdir -p /data-a /data-b /sys/fs/cgroup
+/bin/busybox mount -t cgroup2 none /sys/fs/cgroup
+/bin/busybox mkdir /sys/fs/cgroup/a /sys/fs/cgroup/b
+/bin/busybox mount -t ext4 -o ro /dev/vda /data-a
+/bin/busybox mount -t ext4 -o ro /dev/vdb /data-b
+/bin/busybox cat /sys/block/vda/queue/read_ahead_kb > /output/read-ahead-kb
+set +e
+/controller '''+name+''' 1 > /output/controller.stdout
+echo $? > /output/controller.rc
+/bin/busybox dmesg > /output/dmesg
+'''
+            args=[]
+            for _ in range(2):args+=['-drive','if=virtio,format=raw,readonly=on,cache=none,file='+str(DATA/'disk.raw')]
+            command('memory-before-'+out.name,['free','-g'])
+            with tempfile.TemporaryDirectory(prefix='e4-guest-',dir=SCRATCH) as temporary:
+                guest(Path(temporary),out,DATA/name/'native.bzImage',files,launch,'guest',
+                      memory_mib=2048,extra_qemu_args=tuple(args),kernel_args='pti=off',retire_staging=True)
+            print(out.name+' complete',flush=True)
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('phase',choices=['setup'])
+    parser.add_argument('phase',choices=['setup','package','measure'])
     args=parser.parse_args()
-    {'setup':setup}[args.phase]()
+    {'setup':setup,'package':package,'measure':measure}[args.phase]()
