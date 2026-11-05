@@ -253,6 +253,24 @@ def pack_full(inputs, raw, scratch):
         '--pack-objects'], minimum_memory=12)
 
 
+def extern_probe(inputs, raw, scratch):
+    # Replay the actual failing boot-only holder without invoking its body.
+    # The exporter exercises object intake and JIT through the shared route.
+    recipe = json.loads((inputs/'full-compose.json').read_text())
+    recipe.update(changed_members=['zhaoxin_arch_events_quirk'])
+    (inputs/'extern-probe.json').write_text(json.dumps(recipe, indent=2)+'\n')
+    out = inputs/'extern-probe'
+    run_step(raw, 'extern-compose', [sys.executable, '-m', 'runtime.link.image_source',
+        '--config', str(inputs/'extern-probe.json'), '--out', str(out)], minimum_memory=12)
+    run_step(raw, 'extern-kvm', [sys.executable, '-m', 'tools.aot.export',
+        '--files', str(out/'files.json'), '--driver', str(inputs.parent/'exporter/image_export'),
+        '--kernel-image', str(inputs/'native.bzImage'), '--run', str(raw/'extern-kvm'),
+        '--output', str(out/'export'), '--native', str(inputs/'native.vmlinux'),
+        '--objtool', str(inputs.parent/'runtime-kbuild/tools/objtool/objtool'),
+        '--config', str(inputs/'kernel.config'), '--source-config', str(inputs/'kernel.config'),
+        '--memory-mib', '2048', '--cache', str(scratch/'extern-cache')], minimum_memory=12)
+
+
 def finish_full(inputs, raw, scratch):
     # A completed composition is reusable when only delivery needs repair.
     config = json.loads((inputs/'state-run.json').read_text())
@@ -266,7 +284,7 @@ def finish_full(inputs, raw, scratch):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('phase', choices=('host', 'native', 'finish_native', 'finite', 'full', 'compose_full', 'pack_full', 'finish_full'))
+    parser.add_argument('phase', choices=('host', 'native', 'finish_native', 'finite', 'full', 'compose_full', 'pack_full', 'extern_probe', 'finish_full'))
     parser.add_argument('--inputs', type=Path, default=Path('/workspaces/nums-inputs/build/runtime-native-ftrace'))
     parser.add_argument('--raw', type=Path, required=True)
     parser.add_argument('--scratch', type=Path, default=Path('/var/tmp/link-exception-decoder'))
