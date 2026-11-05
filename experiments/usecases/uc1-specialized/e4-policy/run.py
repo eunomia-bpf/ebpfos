@@ -17,10 +17,12 @@ def command(label,argv,**kw):
     result.check_returncode()
 
 def setup():
-    from tools.aot.build import build
+    from tools.kvm_guest import wait_for_guest_memory
     DATA.mkdir(parents=True,exist_ok=True);SCRATCH.mkdir(parents=True,exist_ok=True)
     stock=Path(CONFIG['stock_source']); support=Path(CONFIG['support_source'])
     for name,source in [('stock',stock),('support',support)]:
+        command(name+'-memory-before-build',['free','-g'])
+        wait_for_guest_memory('E4 '+name+' build',minimum=12)
         output=DATA/name;output.mkdir(exist_ok=True)
         work=SCRATCH/('build-'+name);work.mkdir(exist_ok=True)
         config=output/'requested.config'
