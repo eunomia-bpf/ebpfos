@@ -368,7 +368,6 @@
       "aot_build_number": 18
     },
     "remaining": {
-      "3": "pending",
       "4": "pending",
       "5": "pending"
     },
@@ -464,6 +463,397 @@
         "Counters observe covered callbacks; an inherited outer worker token is not claimed to have been reset. Ordinary user fput task_work still follows its task choice."
       ],
       "limit": "Queued-default guarantee remains a miss. This is one million target calls per callback/request, not one million separate worker requests."
+    },
+    "balanced_dispatch": {
+      "status": "miss: logarithmic dispatch works, but16 versions do not cost about the same as4",
+      "raw": "results/plt-poc-2026-11-04/balanced-dispatch-paired",
+      "reference": "Frozen request-aware PLT image #22 with linear comparisons",
+      "candidate": "Small AOTDEMO-derived image #24, native build #23",
+      "boots_per_route": 5,
+      "versions_including_native": [
+        2,
+        4,
+        16
+      ],
+      "trials_per_cell_per_boot": 8,
+      "iterations_per_trial": 1000000,
+      "samples": 3040,
+      "pmu_unavailable": 0,
+      "multiplexed_samples": 0,
+      "method": "Median of8 trials within each boot; median and range of5 boot medians; subtract same-body direct controls within each boot, or native for unselected.",
+      "costs": [
+        {
+          "route": "plt_balanced",
+          "condition": "v2/source_function/selected_first",
+          "metric": "overhead_instructions_per_call",
+          "unit": "instructions/call",
+          "samples": "5",
+          "value": "10.032720500000003",
+          "minimum": "10.018228500000006",
+          "maximum": "10.036150499999998"
+        },
+        {
+          "route": "plt_balanced",
+          "condition": "v2/source_function/selected_first",
+          "metric": "overhead_ns_per_call",
+          "unit": "ns/call",
+          "samples": "5",
+          "value": "1.7527545000000004",
+          "minimum": "1.6835325",
+          "maximum": "2.0692079999999997"
+        },
+        {
+          "route": "plt_balanced",
+          "condition": "v4/source_function/selected_first",
+          "metric": "overhead_instructions_per_call",
+          "unit": "instructions/call",
+          "samples": "5",
+          "value": "14.047896500000007",
+          "minimum": "14.021565500000001",
+          "maximum": "14.052885000000003"
+        },
+        {
+          "route": "plt_balanced",
+          "condition": "v4/source_function/selected_first",
+          "metric": "overhead_ns_per_call",
+          "unit": "ns/call",
+          "samples": "5",
+          "value": "2.984358500000001",
+          "minimum": "2.2604854999999997",
+          "maximum": "3.126492"
+        },
+        {
+          "route": "plt_balanced",
+          "condition": "v16/source_function/selected_first",
+          "metric": "overhead_instructions_per_call",
+          "unit": "instructions/call",
+          "samples": "5",
+          "value": "18.061672",
+          "minimum": "18.045682",
+          "maximum": "18.078724"
+        },
+        {
+          "route": "plt_balanced",
+          "condition": "v16/source_function/selected_first",
+          "metric": "overhead_ns_per_call",
+          "unit": "ns/call",
+          "samples": "5",
+          "value": "4.1331665",
+          "minimum": "4.008093",
+          "maximum": "4.5744985"
+        },
+        {
+          "route": "plt_balanced",
+          "condition": "v4/source_function/selected_last",
+          "metric": "overhead_instructions_per_call",
+          "unit": "instructions/call",
+          "samples": "5",
+          "value": "12.033391000000002",
+          "minimum": "12.0185705",
+          "maximum": "12.042531999999994"
+        },
+        {
+          "route": "plt_balanced",
+          "condition": "v4/source_function/selected_last",
+          "metric": "overhead_ns_per_call",
+          "unit": "ns/call",
+          "samples": "5",
+          "value": "2.0628240000000004",
+          "minimum": "1.9117734999999998",
+          "maximum": "2.7199944999999994"
+        },
+        {
+          "route": "plt_balanced",
+          "condition": "v16/source_function/selected_last",
+          "metric": "overhead_instructions_per_call",
+          "unit": "instructions/call",
+          "samples": "5",
+          "value": "16.0398315",
+          "minimum": "16.012802999999998",
+          "maximum": "16.050275000000003"
+        },
+        {
+          "route": "plt_balanced",
+          "condition": "v16/source_function/selected_last",
+          "metric": "overhead_ns_per_call",
+          "unit": "ns/call",
+          "samples": "5",
+          "value": "2.40784",
+          "minimum": "1.697731",
+          "maximum": "3.05718"
+        },
+        {
+          "route": "plt_balanced",
+          "condition": "v2/source_function/unselected",
+          "metric": "overhead_instructions_per_call",
+          "unit": "instructions/call",
+          "samples": "5",
+          "value": "11.035456499999999",
+          "minimum": "11.0308165",
+          "maximum": "11.380834"
+        },
+        {
+          "route": "plt_balanced",
+          "condition": "v2/source_function/unselected",
+          "metric": "overhead_ns_per_call",
+          "unit": "ns/call",
+          "samples": "5",
+          "value": "2.0804265000000006",
+          "minimum": "1.9865375000000007",
+          "maximum": "12.838355500000002"
+        },
+        {
+          "route": "plt_balanced",
+          "condition": "v4/source_function/unselected",
+          "metric": "overhead_instructions_per_call",
+          "unit": "instructions/call",
+          "samples": "5",
+          "value": "15.048846000000005",
+          "minimum": "15.044770999999997",
+          "maximum": "15.0603205"
+        },
+        {
+          "route": "plt_balanced",
+          "condition": "v4/source_function/unselected",
+          "metric": "overhead_ns_per_call",
+          "unit": "ns/call",
+          "samples": "5",
+          "value": "3.3562030000000003",
+          "minimum": "3.2656295",
+          "maximum": "3.451137"
+        },
+        {
+          "route": "plt_balanced",
+          "condition": "v16/source_function/unselected",
+          "metric": "overhead_instructions_per_call",
+          "unit": "instructions/call",
+          "samples": "5",
+          "value": "19.074698500000004",
+          "minimum": "19.061145499999995",
+          "maximum": "19.102466999999997"
+        },
+        {
+          "route": "plt_balanced",
+          "condition": "v16/source_function/unselected",
+          "metric": "overhead_ns_per_call",
+          "unit": "ns/call",
+          "samples": "5",
+          "value": "5.022212000000001",
+          "minimum": "3.8474005000000004",
+          "maximum": "5.521406"
+        },
+        {
+          "route": "plt_linear",
+          "condition": "v2/source_function/selected_first",
+          "metric": "overhead_instructions_per_call",
+          "unit": "instructions/call",
+          "samples": "5",
+          "value": "10.029103499999998",
+          "minimum": "10.011290500000001",
+          "maximum": "10.038010499999999"
+        },
+        {
+          "route": "plt_linear",
+          "condition": "v2/source_function/selected_first",
+          "metric": "overhead_ns_per_call",
+          "unit": "ns/call",
+          "samples": "5",
+          "value": "1.7658364999999998",
+          "minimum": "1.5308530000000005",
+          "maximum": "2.2128275000000004"
+        },
+        {
+          "route": "plt_linear",
+          "condition": "v4/source_function/selected_first",
+          "metric": "overhead_instructions_per_call",
+          "unit": "instructions/call",
+          "samples": "5",
+          "value": "10.022930000000002",
+          "minimum": "10.010085",
+          "maximum": "10.033264000000003"
+        },
+        {
+          "route": "plt_linear",
+          "condition": "v4/source_function/selected_first",
+          "metric": "overhead_ns_per_call",
+          "unit": "ns/call",
+          "samples": "5",
+          "value": "1.665635",
+          "minimum": "1.5509335000000002",
+          "maximum": "1.971872499999999"
+        },
+        {
+          "route": "plt_linear",
+          "condition": "v16/source_function/selected_first",
+          "metric": "overhead_instructions_per_call",
+          "unit": "instructions/call",
+          "samples": "5",
+          "value": "10.036227500000003",
+          "minimum": "10.028641500000006",
+          "maximum": "10.049108499999996"
+        },
+        {
+          "route": "plt_linear",
+          "condition": "v16/source_function/selected_first",
+          "metric": "overhead_ns_per_call",
+          "unit": "ns/call",
+          "samples": "5",
+          "value": "2.0691235000000003",
+          "minimum": "1.6394404999999996",
+          "maximum": "2.2238825"
+        },
+        {
+          "route": "plt_linear",
+          "condition": "v4/source_function/selected_last",
+          "metric": "overhead_instructions_per_call",
+          "unit": "instructions/call",
+          "samples": "5",
+          "value": "14.034627499999992",
+          "minimum": "14.023494",
+          "maximum": "14.044142000000008"
+        },
+        {
+          "route": "plt_linear",
+          "condition": "v4/source_function/selected_last",
+          "metric": "overhead_ns_per_call",
+          "unit": "ns/call",
+          "samples": "5",
+          "value": "2.3845345",
+          "minimum": "2.2164925",
+          "maximum": "2.7742389999999997"
+        },
+        {
+          "route": "plt_linear",
+          "condition": "v16/source_function/selected_last",
+          "metric": "overhead_instructions_per_call",
+          "unit": "instructions/call",
+          "samples": "5",
+          "value": "38.0846435",
+          "minimum": "38.078218",
+          "maximum": "38.098929000000005"
+        },
+        {
+          "route": "plt_linear",
+          "condition": "v16/source_function/selected_last",
+          "metric": "overhead_ns_per_call",
+          "unit": "ns/call",
+          "samples": "5",
+          "value": "5.954042000000001",
+          "minimum": "5.4251109999999985",
+          "maximum": "6.184964499999999"
+        },
+        {
+          "route": "plt_linear",
+          "condition": "v2/source_function/unselected",
+          "metric": "overhead_instructions_per_call",
+          "unit": "instructions/call",
+          "samples": "5",
+          "value": "11.023626999999998",
+          "minimum": "11.0227145",
+          "maximum": "11.051683"
+        },
+        {
+          "route": "plt_linear",
+          "condition": "v2/source_function/unselected",
+          "metric": "overhead_ns_per_call",
+          "unit": "ns/call",
+          "samples": "5",
+          "value": "2.0584395000000004",
+          "minimum": "1.8928749999999996",
+          "maximum": "2.7390950000000007"
+        },
+        {
+          "route": "plt_linear",
+          "condition": "v4/source_function/unselected",
+          "metric": "overhead_instructions_per_call",
+          "unit": "instructions/call",
+          "samples": "5",
+          "value": "15.040497999999992",
+          "minimum": "15.021808999999998",
+          "maximum": "15.04156"
+        },
+        {
+          "route": "plt_linear",
+          "condition": "v4/source_function/unselected",
+          "metric": "overhead_ns_per_call",
+          "unit": "ns/call",
+          "samples": "5",
+          "value": "2.6747414999999997",
+          "minimum": "2.6005665000000002",
+          "maximum": "3.1250875"
+        },
+        {
+          "route": "plt_linear",
+          "condition": "v16/source_function/unselected",
+          "metric": "overhead_instructions_per_call",
+          "unit": "instructions/call",
+          "samples": "5",
+          "value": "39.1007295",
+          "minimum": "39.0920815",
+          "maximum": "39.10246049999999"
+        },
+        {
+          "route": "plt_linear",
+          "condition": "v16/source_function/unselected",
+          "metric": "overhead_ns_per_call",
+          "unit": "ns/call",
+          "samples": "5",
+          "value": "6.0463485000000015",
+          "minimum": "5.7364825",
+          "maximum": "6.411021000000001"
+        }
+      ],
+      "decoded_stubs": {
+        "rows": 80,
+        "table": "experiments/plt-poc/2026-11-04/stubs.csv",
+        "decoder": "System GNU objdump on captured bytes, with recorded disassembly under the raw cohort.",
+        "linear_bytes": {
+          "2": 77,
+          "4": 103,
+          "16": 259
+        },
+        "balanced_bytes": {
+          "2": 77,
+          "4": 139,
+          "16": 511
+        },
+        "balanced_added_instructions": {
+          "2": {
+            "unselected": 11,
+            "selected_first": 10
+          },
+          "4": {
+            "unselected": 15,
+            "selected_first": 14,
+            "selected_last": 12
+          },
+          "16": {
+            "unselected": 19,
+            "selected_first": 18,
+            "selected_last": 16
+          }
+        },
+        "added_indirect_branches": 0,
+        "additional_stub_bytes_per_extra_version": 31,
+        "full_generator_header_lines": 314
+      },
+      "regressions": {
+        "thread_switch_context": "pass; results/plt-poc-2026-11-04/balanced-dispatch/thread-regression;10.66s",
+        "held_call_reclamation": "pass; results/plt-poc-2026-11-04/balanced-dispatch/held-regression;64 cases,4 held callers;50.93s"
+      },
+      "limits": [
+        "First-selected16-version median4.133ns versus4-version2.984ns; unselected5.022ns versus3.356ns. Both spreads are separated, so the same-cost target is a miss.",
+        "Last-selected16-version median improves from linear5.954ns to2.408ns, but first-selected regresses from linear2.069ns to4.133ns. This is a tradeoff, not an across-the-board speedup.",
+        "All alternative bodies are functionally exercised by child wakeups; only first/last selected positions are timed. No worst-case timing claim for every leaf.",
+        "The old at-most10-instruction/3ns criterion still misses for several paths. Small timing differences and outliers remain host noise.",
+        "Two-version instruction layout remains unchanged. Functions with no alternate binding still use the existing unpatched path; no new per-task/process data or Linux hooks are added in this step.",
+        "Stub text grows from103 to139 bytes at4 versions and259 to511 bytes at16. Temporary generation storage grows by16 bytes per alternative and is freed after publication.",
+        "This compares linear and balanced PLT, not a fresh stock/current-route cost cohort. Original accepted comparison rows remain historical.",
+        "The probe captures512 bytes; larger selectors and active hardware IBT are not measured here.",
+        "Shared-source builds include concurrent lane changes; same-body in-boot controls and captured byte paths support the dispatch comparison, not clean-source byte identity."
+      ],
+      "production_commit": "cac0f6b11",
+      "host_boot_id": "c0563a71-0de8-48b4-ac17-c576bc815757"
     }
   }
 }

@@ -316,6 +316,15 @@ EBPFOS_AOTDEMO_BTF=/workspaces/plt-inputs/timing/plt/aot.vmlinux \
   -q runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image
 ```
 
+The same committed experiment runner supports `--case dispatch` with
+`--paired-inputs` for an earlier prepared PLT image. `prepare_dispatch` reuses
+the admitted constant-return bodies in both input sets; each boot executes
+the existing 2/4/16-version matrix with eight million-call trials per cell.
+`collect` subtracts same-boot same-body controls and reports the median/range
+of boot medians. `inspect_stubs` sends captured bytes to the system objdump
+and records task-context path counts in the existing `stubs.csv`. Its
+512-byte probe covers the measured 511-byte sixteen-version tree.
+
 The PLT continuation worker measurement enables `CONFIG_IO_URING`,
 `CONFIG_KPROBES` and `CONFIG_KPROBE_EVENTS` in the same small image. It adds
 no production worker policy. `kernel_rule_plt_workers.h` counts native,
