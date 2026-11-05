@@ -123,8 +123,23 @@ echo $? > /output/controller.rc
                       memory_mib=2048,extra_qemu_args=tuple(args),kernel_args='pti=off',retire_staging=True)
             print(out.name+' complete',flush=True)
 
+def summarize():
+    rows=[]
+    for folder in sorted(RAW.glob('boot-*')):
+        _,cycle,kernel=folder.name.split('-')
+        output=folder/'guest/output'
+        for record in csv.DictReader((output/'device.csv').open()):
+            fio=json.loads((output/f"fio-{record['rep']}-{record['mode']}-{record['tenant']}.json").read_text())['jobs'][0]
+            rows.append(dict(cycle=cycle,kernel=kernel,**record,
+                fio_read_runtime_ms=fio['read']['runtime'],
+                fio_read_bytes=fio['read']['io_bytes'],fio_error=fio['error']))
+    with (RAW/'measurements.csv').open('w') as stream:
+        writer=csv.DictWriter(stream,fieldnames=list(rows[0]))
+        writer.writeheader();writer.writerows(rows)
+    print((RAW/'measurements.csv').read_text(),flush=True)
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('phase',choices=['setup','package','measure'])
+    parser.add_argument('phase',choices=['setup','package','measure','summarize'])
     args=parser.parse_args()
-    {'setup':setup,'package':package,'measure':measure}[args.phase]()
+    {'setup':setup,'package':package,'measure':measure,'summarize':summarize}[args.phase]()
