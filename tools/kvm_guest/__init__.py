@@ -7,7 +7,6 @@ lets ordinary controller cleanup signal the whole timeout/guest group.
 """
 import argparse
 import base64
-from concurrent.futures import ThreadPoolExecutor
 import gzip
 import hashlib
 import io

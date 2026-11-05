@@ -1,7 +1,6 @@
 """Read emitted-body scope facts over complete, saved compiled populations."""
 import argparse,csv,gzip,hashlib,json,subprocess
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor,as_completed
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))

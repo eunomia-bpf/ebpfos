@@ -6,7 +6,6 @@ recipes are read from Git rather than copied into another builder.
 """
 import argparse
 import ast
-from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os

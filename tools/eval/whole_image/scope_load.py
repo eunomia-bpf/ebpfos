@@ -3,7 +3,6 @@
 
 Verifier verdicts are read by the existing census result reader.
 """
-from concurrent.futures import ThreadPoolExecutor, as_completed
 import gzip
 import json
 from pathlib import Path

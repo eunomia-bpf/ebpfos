@@ -4,7 +4,6 @@ Only packaging and BPF emission are repeated. The retained lowered units are
 the compiler input; component membership and live entry eligibility are unused.
 """
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 import gzip
 import json
 import subprocess
