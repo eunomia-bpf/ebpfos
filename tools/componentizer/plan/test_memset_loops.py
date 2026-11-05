@@ -5,6 +5,8 @@ from pathlib import Path
 import subprocess
 import tempfile
 
+from tools import toolchain
+
 SOURCE = r'''
 #include <stddef.h>
 #define JOIN_(a,b) a##b
@@ -64,7 +66,7 @@ int main(void) {
 
 
 def main():
-    plugin = Path(os.environ.get('P_MEMSET_PLUGIN', '.build/p-x86-active/final.so')).resolve()
+    plugin = toolchain.path('test-plan-x86_ir_pass-plugin')
     with tempfile.TemporaryDirectory(prefix='p-memset-loops-') as directory:
         out = Path(directory)
         (out / 'source.c').write_text(SOURCE)

@@ -5,6 +5,8 @@ from pathlib import Path
 import subprocess
 import tempfile
 
+from tools import toolchain
+
 ROOT = Path(__file__).resolve().parents[3]
 SOURCE = r'''
 #include <stdint.h>
@@ -158,7 +160,7 @@ define {i64,ptr} @live_eax(ptr %p, i64 %n, i32 %v) {
 
 
 def main():
-    plugin = Path(os.environ.get('P_STOS_PLUGIN', '.build/p-x86-active/string-store-final.so')).resolve()
+    plugin = toolchain.path('test-plan-x86_ir_pass-plugin')
     with tempfile.TemporaryDirectory(prefix='p-string-store-') as temporary:
         work = Path(temporary)
         (work/'source.c').write_text(SOURCE)
