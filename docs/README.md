@@ -14,4 +14,4 @@ Start with the [current design](design/README.md), then the
 | Formal target and checked proofs | [Formal design](../formal/design.md), [Lean project](../formal/README.md), paper destination: `formal/paper/` |
 | Lessons | [Must read and topic catalog](lessons.md) |
 | Prior work and positioning | [Related work](related-work/positioning-2026-10-28.md) |
-| Earlier reasoning, results and retired routes | [History](history/README.md) |
+| Earlier reasoning, results and retired routes | [History](../archive/history/README.md) |

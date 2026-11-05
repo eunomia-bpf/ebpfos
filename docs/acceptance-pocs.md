@@ -4,7 +4,7 @@ The required properties remain in [design.md](design.md), with current decisions
 in [design/README.md](design/README.md) and dated changes in
 [design/changes.md](design/changes.md). Current results and claim limits are in
 [WK STATUS](../experiments/wk-whole-kernel/STATUS.md); earlier acceptance
-records are in [history](history/2026-10-27-acceptance-before-refresh.md).
+records are in [history](../archive/history/2026-10-27-acceptance-before-refresh.md).
 
 | Paper claim | Acceptance test |
 |---|---|

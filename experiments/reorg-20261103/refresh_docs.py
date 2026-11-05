@@ -116,6 +116,11 @@ def apply(plan):
     assert git("symbolic-ref", "--short", "HEAD").strip() == b"main"
     entries = tree()
     changes = dict(plan.get("edits", {}))
+    for path, replacements in plan.get("replacements", {}).items():
+        text = (ROOT / path).read_text()
+        for old, new in replacements:
+            text = text.replace(old, new)
+        changes[path] = text
     moves = dict(plan.get("moves", {}))
     expected = plan["expected"]
     skipped = {}
