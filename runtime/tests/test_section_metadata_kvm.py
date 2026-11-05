@@ -1270,7 +1270,6 @@ def test_guest_constant_import_executes_original_initializer(request, tmp_path):
     link(native, linked, tmp_path/'tiers.csv', replacements=exports)
     execute_pair(tmp_path, output, kernel, native, linked,
         '#include <stdio.h>\nextern long root(long);\n'
-        'unsigned long _copy_from_user(void *to,const void *from,unsigned long n){return 0;}\n'
         'int main(void){for(long x=-43;x<57;x++)if(root(x)!=x*13+99)return 1;'
         'puts("source constant agrees with original native initializer");return 0;}\n')
 
@@ -1302,6 +1301,7 @@ def test_in_place_guest_import_closure_executes_compiled_callees(request, tmp_pa
     link(native, linked, tmp_path/'tiers.csv', replacements=exports)
     execute_pair(tmp_path, output, kernel, native, linked,
         '#include <stdio.h>\nextern long root(long);\n'
+        'unsigned long _copy_from_user(void *to,const void *from,unsigned long n){return 0;}\n'
         'int main(void){for(long x=-41;x<53;x++)if(root(x)!=x*13+7)return 1;'
         'puts("compiled private-convention callee agrees with native");return 0;}\n')
 
