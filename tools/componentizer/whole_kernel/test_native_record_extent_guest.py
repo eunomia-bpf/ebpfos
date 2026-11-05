@@ -30,14 +30,6 @@ def test_native_record_extent_guest(guest_arguments):
     here=Path(__file__).resolve().parent
     commands=[]
     env={k:v for k,v in os.environ.items() if k!='EBPFOS_NATIVE_SOURCE_IR'}
-    def run(label,argv,selected=None):
-        argv=list(map(str,argv))
-        result=subprocess.run(argv,capture_output=True,env=env if selected is None else selected)
-        commands.append(dict(label=label,argv=argv,rc=result.returncode))
-        (out/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
-        (out/(label+'.log.gz')).write_bytes(gzip.compress(result.stdout+result.stderr))
-        result.check_returncode()
-        return result
     run = partial(run_labeled, commands=commands, out=out)
     native=work/'native';native.mkdir(exist_ok=True)
     source=native/'native_record_extent.c'

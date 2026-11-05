@@ -29,12 +29,6 @@ def test_native_va_list_guest(guest_arguments):
     here = Path(__file__).resolve().parent
     commands = []
 
-    def run(label, argv):
-        result = subprocess.run(list(map(str, argv)), capture_output=True)
-        commands.append(dict(label=label, argv=list(map(str, argv)), rc=result.returncode))
-        (out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
-        (out / (label + '.log.gz')).write_bytes(gzip.compress(result.stdout + result.stderr))
-        result.check_returncode()
     run = partial(run_labeled, commands=commands, out=out)
 
     flags = ['clang-18', '-O2', '-g', '-gdwarf-5']

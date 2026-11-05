@@ -26,12 +26,6 @@ def main(argv=None):
     source = ROOT/'tools/componentizer/native_set'
     commands = []
 
-    def run(label, argv, env=None):
-        argv = list(map(str, argv)); p = subprocess.run(argv, env=env, capture_output=True)
-        commands.append(dict(label=label, argv=argv, rc=p.returncode))
-        (raw/'commands.json').write_text(json.dumps(commands, indent=2)+'\n')
-        (raw/(label+'.log.gz')).write_bytes(gzip.compress(p.stdout+p.stderr))
-        p.check_returncode(); return p.stdout
     run = partial(run_labeled, commands=commands, out=raw)
 
     module = work/'module'; module.mkdir(exist_ok=True)

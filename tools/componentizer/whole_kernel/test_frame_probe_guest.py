@@ -29,13 +29,6 @@ def test_frame_probe_guest(guest_arguments):
     here = Path(__file__).resolve().parent
     commands = []
 
-    def run(label, argv, env=None):
-        result = subprocess.run(list(map(str, argv)), capture_output=True, env=env)
-        commands.append(dict(label=label, argv=list(map(str, argv)), rc=result.returncode))
-        (out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
-        (out / (label + '.log.gz')).write_bytes(gzip.compress(result.stdout + result.stderr))
-        result.check_returncode()
-        return result
     run = partial(run_labeled, commands=commands, out=out)
 
     flags = ['clang-18', '-O2', '-g', '-gdwarf-5', '-fno-optimize-sibling-calls']

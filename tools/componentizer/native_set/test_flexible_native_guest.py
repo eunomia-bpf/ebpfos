@@ -36,14 +36,6 @@ def test_flexible_native(guest_arguments):
     here = Path(__file__).resolve().parent
     commands = []
 
-    def run(label, argv, env=None, allow_failure=False):
-        result = subprocess.run(list(map(str, argv)), capture_output=True, env=env)
-        commands.append(dict(label=label, argv=list(map(str, argv)), rc=result.returncode))
-        (out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
-        (out / (label + '.log.gz')).write_bytes(gzip.compress(result.stdout + result.stderr))
-        if not allow_failure:
-            result.check_returncode()
-        return result
     run = partial(run_labeled, commands=commands, out=out)
 
     native = work / 'native'; native.mkdir(exist_ok=True)
