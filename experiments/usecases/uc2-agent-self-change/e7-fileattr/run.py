@@ -61,6 +61,8 @@ class JitObservation:
    stop=self.receive();row['stop_packet']=stop
    match=re.search(r'thread:([^;]+)',stop)
    if match:row['gdb_thread']=match[1];row['thread_reply']=self.request('Hg'+match[1])
+   # QEMU 8.2 KVM synchronizes CPU state in g, but not in p.
+   row['registers_reply']=self.request('g')
    register=self.request('p10');row['rip_reply']=register
    rip=int.from_bytes(bytes.fromhex(register),'little');row['rip']=rip
    row['instruction_reply']=self.request(f'm{rip:x},10')
