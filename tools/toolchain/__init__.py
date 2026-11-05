@@ -47,7 +47,16 @@ def configured(source_root=None, kernel_source=None, library=None, *,
         if clang_cpp is not None:
             command.append('-DCLANG_CPP_LIBRARY=' + clang_cpp)
         environment = None if compiler is None else dict(os.environ, CXX=compiler)
-        subprocess.run(command, check=True, stdout=sys.stderr, env=environment)
+        # The queue's source-state is the authority for an immutable tree.
+        # Mutable checkouts still recapture contents on every invocation.
+        state = root.parent / 'source-state.json'
+        frozen = state.is_file() and json.loads(state.read_text()).get('source') == str(root)
+        captured_archive = work / 'libbpf/libbpf.a'
+        same_archive = not archive or (captured_archive.is_file() and
+                       captured_archive.read_bytes() == Path(archive).read_bytes())
+        if not (frozen and kernel.resolve().is_relative_to(root) and
+                (work / 'build.ninja').is_file() and same_archive):
+            subprocess.run(command, check=True, stdout=sys.stderr, env=environment)
         yield work
 
 
