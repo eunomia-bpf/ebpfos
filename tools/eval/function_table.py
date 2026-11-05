@@ -185,8 +185,11 @@ def configured_receipts(root, *, importing=False):
         if lifecycle.get('state'):
             row.update(outcome=lifecycle['state'], lifecycle=lifecycle,
                        receipt=lifecycle['receipt'], first_failure='')
-        for name, version in context.get('versions', {}).items():
-            row['images'].append(dict(image=name, version=version))
+        # Paired B observations describe its guest images, not the export
+        # engine used by A in the same accepted input cohort.
+        if descriptor.get('observed_images'):
+            for name, version in context.get('versions', {}).items():
+                row['images'].append(dict(image=name, version=version))
         argv = command.get('argv', []) if isinstance(command, dict) else command
         for index, argument in enumerate(argv):
             if argument == '--kernel-image' and index+1 < len(argv):
@@ -332,7 +335,8 @@ def reference(path, root, output):
 def image_caption(row):
     images = row.get('images', [])
     commits = list(dict.fromkeys(image.get('kernel_commit', 'unrecorded') for image in images))
-    names = list(dict.fromkeys((image.get('version') or image.get('image', 'unrecorded')) for image in images))
+    names = list(dict.fromkeys(name for image in images
+                              if (name := image.get('version') or image.get('image')) not in (None, '', 'unrecorded')))
     return ', '.join(commits or ['unrecorded'])+(' / '+', '.join(names) if names else '')
 
 
@@ -391,8 +395,8 @@ def render(root, output, receipts):
         if row.get('raw'):
             evidence += ' / '+reference(row['raw'], root, output)
         scope = '; '.join(value for value in (row.get('cohort', ''), row.get('scope', '')) if value)
-        values = [label, outcome, scope, image_caption(row), commit,
-                  str(row.get('timestamp', 'unrecorded'))+' / '+str(row.get('seconds', 'unrecorded')),
+        timing = cell(row.get('timestamp'))+' / '+cell(row.get('seconds'))
+        values = [label, outcome, scope, image_caption(row), commit, timing,
                   row.get('input_use', 'unrecorded'), failure]
         lines.append('| '+' | '.join(cell(value) for value in values)+' | '+evidence+' |')
     return '\n'.join(lines)+'\n'

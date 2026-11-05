@@ -62,6 +62,7 @@
     {
       "nodeid": "tools/aot/test_rung.py::test_rung_aot_boot_matches_native[3]",
       "canonical": true,
+      "observed_images": true,
       "cohort": "Native36/AOT50 accepted cohort",
       "scope": "Original accepted full-source B; corrected replay is separate",
       "input_use": "retained",
@@ -99,7 +100,7 @@
     {
       "nodeid": "runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image",
       "cohort": "Retained component-AOT independent-container versions",
-      "scope": "Same retained component image, current reader and captured public UAPI; tested foreign conditional initializer recorded in the context receipt. Not full-source or Native2/AOT5 per-view acceptance.",
+      "scope": "Retained component image, tested reader and captured public UAPI; tested foreign conditional initializer recorded in the context receipt. Not full-source or Native2/AOT5 per-view acceptance.",
       "input_use": "retained",
       "status": "results/test-20261104T165453Z/status.json",
       "command": "results/test-20261104T165453Z/command.json",

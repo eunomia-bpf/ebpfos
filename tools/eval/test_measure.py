@@ -477,6 +477,9 @@ class Measurement(unittest.TestCase):
             selection.parent.mkdir(parents=True)
             accepted = dict(nodeid=item.nodeid, canonical=True, cohort='accepted cohort',
                             status=str((raw/'A-status.json').relative_to(root)))
+            context = root/'cohort-context.json'
+            context.write_text(json.dumps(dict(versions={'native': 'paired B guest version'})))
+            accepted['context'] = context.name
             cancelled = dict(nodeid='corrected-replay', label='Corrected replay',
                              cohort='different inputs', scope='no terminal A receipt',
                              lifecycle=dict(state='cancelled', authority='coordinator', receipt=str(selection)))
@@ -498,7 +501,9 @@ class Measurement(unittest.TestCase):
             functions.refresh(root)
             text = output.read_text()
             self.assertIn('Rung 4 A | passed | accepted cohort', text)
+            self.assertNotIn('paired B guest version', text)
             self.assertIn('Corrected replay | cancelled', text)
+            self.assertNotIn('/ None |', text)
             self.assertIn('Runtime finite control | passed', text)
             self.assertIn('complete runtime unqualified', text)
             self.assertIn('Runtime path | failed', text)
