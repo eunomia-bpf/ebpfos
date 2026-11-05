@@ -11,7 +11,7 @@ from tools.common import thread_map
 
 
 def code_sections(data):
-    image = ELF(data, relocatable=False, machine=None, load_symbols=False)
+    image = ELF(bytes(data), relocatable=False, machine=None, load_symbols=False)
     return {s.name: data[s.header[4]:s.header[4]+s.header[5]]
             for s in image.sections if s.header[2]&4}
 

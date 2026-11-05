@@ -32,7 +32,7 @@ def undefined(data):
     header=EHDR.unpack_from(data)
     if data[:6]!=b'\x7fELF\x02\x01' or header[1:3]!=(1,247) or header[11]!=64:
         raise ValueError('expected relocatable BPF ELF64')
-    image=ELF(data,relocatable=False,machine=None,load_symbols=False)
+    image=ELF(bytes(data),relocatable=False,machine=None,load_symbols=False)
     sections=[section.header for section in image.sections]
     strings=sections[header[13]];section_names=data[strings[4]:strings[4]+strings[5]]
     names=set()

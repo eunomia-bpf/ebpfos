@@ -122,7 +122,7 @@ def configure_scope_inputs(runner, build, raw):
 
 
 def global_bodies(obj):
-    image = ELF(obj, relocatable=False, machine=None, load_symbols=False)
+    image = ELF(bytes(obj), relocatable=False, machine=None, load_symbols=False)
     names = set()
     for index, section in enumerate(image.sections):
         if section.header[1] != 2:

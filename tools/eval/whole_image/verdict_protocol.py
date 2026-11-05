@@ -15,7 +15,7 @@ def btf_strings(obj):
         size, count, names = header[11:14]
         if size != 64 or not count or names >= count:
             return None
-        image = ELF(obj, relocatable=False, machine=None, load_symbols=False)
+        image = ELF(bytes(obj), relocatable=False, machine=None, load_symbols=False)
         sections = [section.header for section in image.sections]
         table = sections[names]
         strings = obj[table[4]:table[4]+table[5]]

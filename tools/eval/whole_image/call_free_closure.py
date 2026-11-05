@@ -15,7 +15,7 @@ def elf_root(obj,name):
         raise ValueError('unsupported ELF format')
     header=EHDR.unpack_from(obj);size,count,names=header[11:14]
     if size!=64 or not count or names>=count:raise ValueError('unsupported section layout')
-    image=ELF(obj,relocatable=False,machine=None,load_symbols=False)
+    image=ELF(bytes(obj),relocatable=False,machine=None,load_symbols=False)
     sections=[section.header for section in image.sections]
     def data(s):
         start,length=s[4:6]

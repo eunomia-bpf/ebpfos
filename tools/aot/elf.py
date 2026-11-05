@@ -212,7 +212,7 @@ class ELF:
 
 def sections(data):
     """Read raw section extents, including the editor's numeric headers."""
-    image = ELF(data, relocatable=False, machine=None, load_symbols=False)
+    image = ELF(bytes(data), relocatable=False, machine=None, load_symbols=False)
     return tuple(image.header), {s.name: (tuple(s.header), data[s.header[4]:s.header[4]+s.header[5]])
                                  for s in image.sections}
 

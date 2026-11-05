@@ -12,7 +12,7 @@ def exception_names(obj):
     if obj[:6]!=b'\x7fELF\x02\x01' or struct.unpack_from('<H',obj,18)[0]!=247:raise ValueError('expected little-endian ELF64 BPF object')
     header=EHDR.unpack_from(obj);size,count,names=header[11:14]
     if size!=64 or not count or names>=count:raise ValueError('unsupported section layout')
-    image=ELF(obj,relocatable=False,machine=None,load_symbols=False)
+    image=ELF(bytes(obj),relocatable=False,machine=None,load_symbols=False)
     sections=[section.header for section in image.sections]
     def data(s):
         if s[4]+s[5]>len(obj):raise ValueError('truncated section')
