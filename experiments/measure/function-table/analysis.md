@@ -61,6 +61,20 @@ The same [focused publication test](../../../results/measure-function-table/veri
 passes for this presentation change; no check is added or reconnected and
 no KVM execution is repeated.
 
+Partial receipts now qualify the displayed result as well as the scope
+column. Rung5 B is a functional recheck with full rung acceptance pending;
+its retained [validation receipt](../../../results/rung5-bpf/full-source/recheck-20261104T194933Z/B-validation.json)
+explicitly records no Source, export or rebuild. Rung5 A still has no
+independent receipt; its missing-receipt note describes the adopted rung4
+inputs and disappears when an independent receipt is available. The finite
+protocol, prepared-image live transaction, prepared-image per-scope control
+and finite global Source results likewise name their evidence extent.
+Raw outcomes, failure text and identities are preserved. Scope labels do not
+add acceptance conditions or change any six-number measurement. The expanded
+[focused test](../../../results/measure-function-table/partial-receipt-scope-junit.xml)
+passes for scoped pass/fail labels, unchanged raw status and later independent
+receipt handling. No KVM run was repeated.
+
 The generated page now leads with committed use-case results: E4 at
 `47fc477733`, E7 at `b4e3da86a8`, and the landed E1 support-native control at
 `0771248159`. Each row links configuration, original report, CSVs and raw

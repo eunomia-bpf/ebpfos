@@ -37,6 +37,10 @@ The same generated file leads with configured use-case records read through
 result, displays paired medians and ranges, and preserves experiment limits.
 Record commits are not substituted for missing tested checkout identities;
 policy/support-native and partial controls do not become whole-AOT results.
+Partial evidence qualifies the displayed result itself (for example,
+`functional recheck passed; full rung acceptance pending`). The raw verdict
+is preserved. Receipt-specific qualifiers stay with their input cohort;
+missing-receipt notes disappear when independent evidence arrives.
 The page is a local generated publication; commit its changed rows through
 the normal explicit-path Git workflow, without editing the results by hand.
 
