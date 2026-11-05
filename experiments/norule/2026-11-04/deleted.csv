@@ -1300,3 +1300,4 @@ tools/componentizer/migrate/contained_graph.cpp,main,readonly source/target valu
 tools/componentizer/migrate/contained_graph.cpp,main,union zero-state precondition,e6972cfd9f8206bcdcc76e56e6d2bd22b68588a6
 tools/componentizer/migrate/contained_graph.cpp,main,reverse migration requires default added-field value,e6972cfd9f8206bcdcc76e56e6d2bd22b68588a6
 tools/componentizer/btf/test_btf_cpp.py,main,ownership/type-version refusal-only assertions,e6972cfd9f8206bcdcc76e56e6d2bd22b68588a6
+tools/componentizer/btf/field_ownership.cpp,main,standalone field ownership/type-version checker disconnected,e22d46f644c48d06244981db72739da49ff496e2
