@@ -2274,3 +2274,47 @@ current KVM receipt and serial/export artifacts are under readonly-policy-unlock
 The finite qualification scratch was removed by the existing recipe. This test
 publishes no entry replacement, so it supplies no new M4 transaction count.
 The ABI-correct complete AOT and a finite publish/restore transaction are next.
+
+
+## Complete projected-formal class: matched finite AOT control (November 5 UTC)
+
+The corrected Native BTF identifies79 functions with97 projected private
+formals. All79 actual current Source units were already extracted by the
+complete Source job. The committed qualify_projected_formals.py recipe adds
+the existing hex_to_bin observer and follows the recorded callee graph for
+non-callable private providers:89 actual units, with no function-name remapping,
+handwritten Linux body, class cap or production policy change. Original inputs
+and the independently running full Source job remain unchanged.
+
+All89 units compile through the existing compiler. Existing census preparation
+passes144.711s, pool binding41.809s, actual Native KVM JIT/export61.543s and cold
+AOT link172.019s. The finite image boots and runs the configured before-phase
+BusyBox and virtio workloads. It is a class control with the remaining kernel
+native, not the complete rung image or a new M4 measurement.
+
+The actual live transaction then fails before publication:15 programs verified,
+74 trusted, publication error EPROTOTYPE(-91),0 entries published and0 restored.
+The existing KVM test fails20.80s pytest /21.262s outer. The kernel identifies
+ip4_addr_string as its first incompatible callable. Its six parameter chains
+match Native and final AOT, but its loaded result is the64-bit
+__ebpfos_address_result encoding while Native/AOT declare char*. ip4_string has
+the same result-encoding difference. Native and final AOT preserve the repaired
+cell_native_prefix third formal (__ebpfos_bits32, integer4bytes); its prepared
+program agrees. The formal repair was not reverted by cold linking. This does
+not establish successful cell publication because the batch never publishes.
+
+The retained Native kernel source predates NORULE removal of the callable
+prototype refusal. Current function_contract.h resolves the compiled function
+address without that prototype comparison. The next retry must refresh the
+Native/AOT cohort with the existing deletion; no new type exception, check or
+pointer-result metadata disguise was added. Full-image publication and rollback
+remain unqualified, and no complete transaction was started.
+
+An earlier full historical-export diagnostic failed at final link on old
+private .str.* identities absent from the rebuilt native cohort. Those symbols
+are present in original Native2. That mixed-version path supplies no compatible
+image or publication result and was not repaired with suffix aliases. Raw logs
+are under results/live-scope/current-rungs/historical-export-diagnostic/;
+matching class inputs, phase receipts, actual guest/serial and failed transaction
+are under projected-formals/. The class recipe removed its finite scratch on
+exit. Active Source scratch and the queued Kbuild work remain below15GB total.
