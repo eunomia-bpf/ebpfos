@@ -110,7 +110,20 @@ def import_completed(compiled, compiler, source_root, report, limit=None,
                     key=lambda pair: tuple(map(int, pair[0].split('_'))))[:limit])
     with gzip.open(compiled/'cache-metrics.json.gz', 'rt') as stream:
         identities = json.load(stream)['records']
-    started, imported, contexts = time.monotonic(), set(), []
+    contexts = []
+    for identity in identities:
+        try:
+            with ZipFile(legacy.path('records', identity, '.zip')) as archive:
+                record = json.loads(archive.read('record.json'))
+        except FileNotFoundError:
+            continue
+        context = record.get('recipe', {}).get('context')
+        if context is not None:
+            contexts.append(context)
+            break
+    started, imported = time.monotonic(), set()
+    extracted, input_rows = import_extractions(
+        compiled, compiler, cache, legacy, contexts, retain=None)
     complete = False
 
     def retain(identity):
@@ -133,15 +146,13 @@ def import_completed(compiled, compiler, source_root, report, limit=None,
                     record = json.loads(archive.read('record.json'))
             except FileNotFoundError:
                 continue
-            if record.get('origin') != str(compiled):
-                continue
             context = record.get('recipe', {}).get('context')
             if context is not None and context not in contexts:
                 contexts.append(context)
             if record.get('kind') != 'function-compilation':
                 continue
             saved = record['row']
-            index = str(saved['id'])
+            index = input_rows.get((saved['input_ir_hash'], saved['function']), str(saved['id']))
             expected = rows.get(index)
             if expected is None or index in imported or saved['function'] != expected['function']:
                 continue
@@ -175,7 +186,8 @@ def import_completed(compiled, compiler, source_root, report, limit=None,
                 print(json.dumps(dict(imported=len(imported))), flush=True)
             if imported == rows.keys():
                 break
-        extracted = import_extractions(compiled, compiler, cache, legacy, contexts, retain) if limit is None else 0
+        if limit is None:
+            extracted, _ = import_extractions(compiled, compiler, cache, legacy, contexts, retain)
         complete = True
     finally:
         (report/'import.json').write_text(json.dumps(dict(
@@ -192,8 +204,9 @@ def import_completed(compiled, compiler, source_root, report, limit=None,
 
 def import_extractions(compiled, compiler, cache, legacy, contexts, retain):
     """Reuse complete splits identified by their recorded original invocation."""
-    extracted = 0
-    for log in sorted(compiled.glob('extract*.log')):
+    extracted, input_rows = 0, {}
+    logs = sorted(compiled.glob('extract*.log'))
+    for module, log in enumerate(logs):
         argv = json.JSONDecoder().raw_decode(log.read_text())[0]['argv']
         source = Path(argv[argv.index('--input')+1])
         options = argv[argv.index('--out')+2:]
@@ -206,6 +219,13 @@ def import_extractions(compiled, compiler, cache, legacy, contexts, retain):
             if previous is None:
                 continue
             record, payload = previous
+            for row in record['rows']:
+                index = str(row['id'])
+                actual = str(module)+'_'+index if len(logs)>1 else index
+                input_rows[record['units'][index], row['function']] = actual
+            if retain is None:
+                extracted += 1
+                break
             for value in record['units'].values():
                 retain(value)
             current = key(dict(kind='source-function-units', input=source_hash,
@@ -214,7 +234,7 @@ def import_extractions(compiled, compiler, cache, legacy, contexts, retain):
             cache.put(current, record, payload)
             extracted += 1
             break
-    return extracted
+    return extracted, input_rows
 
 
 def main():
