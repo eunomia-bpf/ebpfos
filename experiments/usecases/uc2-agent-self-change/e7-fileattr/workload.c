@@ -5,6 +5,7 @@
 #include <sys/mman.h>
 #include <sys/wait.h>
 #include <sys/stat.h>
+#include <sys/mount.h>
 #include <linux/fs.h>
 #include <fcntl.h>
 #include <unistd.h>
@@ -172,10 +173,61 @@ static void witness(struct shared *v,int rule,int programs[2],pid_t owner){
  fclose(serial);fclose(log);v->park=0;while(v->parked)usleep(1000);
 }
 
+static void trace_setting(const char *name, const char *value)
+{
+ char *path=NULL;need(asprintf(&path,"/sys/kernel/tracing/%s",name)>=0,"trace path");
+ FILE *f=fopen(path,"w");need(f!=NULL,"trace setting");
+ need(fputs(value,f)>=0&&!fclose(f),"trace write");free(path);
+}
+static int trace_name_compare(const void *a,const void *b)
+{
+ return strcmp(*(char *const *)a,*(char *const *)b);
+}
+static void trace_workload(unsigned audits)
+{
+ if(mount("tracefs","/sys/kernel/tracing","tracefs",0,NULL)&&errno!=EBUSY)need(0,"tracefs");
+ trace_setting("tracing_on","0");trace_setting("current_tracer","function");
+ FILE *f=fopen("/verified.names","r");need(f!=NULL,"verified names");
+ char **names=NULL,*line=NULL;size_t count=0,capacity=0;ssize_t length;
+ while((length=getline(&line,&capacity,f))>=0){
+  line[strcspn(line,"\r\n")]=0;if(!*line)continue;
+  char **next=realloc(names,(count+1)*sizeof(*names));need(next!=NULL,"trace names");
+  names=next;names[count]=strdup(line);need(names[count]!=NULL,"trace name");count++;
+ }
+ fclose(f);qsort(names,count,sizeof(*names),trace_name_compare);
+ FILE *available=fopen("/sys/kernel/tracing/available_filter_functions","r");
+ FILE *filter=fopen("/sys/kernel/tracing/set_ftrace_filter","w");
+ FILE *selected=fopen("/output/reachability-filter.txt","w");
+ need(available&&filter&&selected,"trace filter");
+ while((length=getline(&line,&capacity,available))>=0){
+  line[strcspn(line," \t\r\n")]=0;char *key=line;
+  if(bsearch(&key,names,count,sizeof(*names),trace_name_compare)){
+   fprintf(filter,"%s\n",line);fprintf(selected,"%s\n",line);
+  }
+ }
+ fclose(available);need(!fclose(filter),"filter write");fclose(selected);
+ for(size_t i=0;i<count;i++)free(names[i]);free(names);free(line);
+ char pid[32];snprintf(pid,sizeof(pid),"%d",getpid());
+ trace_setting("set_ftrace_pid",pid);trace_setting("options/function-fork","1");
+ trace_setting("buffer_size_kb","8192");trace_setting("trace","");
+ trace_setting("tracing_on","1");
+ for(unsigned i=0;i<audits;i++)application(0,0);
+ trace_setting("tracing_on","0");
+ f=fopen("/sys/kernel/tracing/trace","r");
+ FILE *out=fopen("/output/reachability.trace","w");need(f&&out,"trace output");
+ char bytes[4096];size_t n;while((n=fread(bytes,1,sizeof(bytes),f)))fwrite(bytes,1,n,out);
+ fclose(f);fclose(out);
+ trace_setting("current_tracer","nop");trace_setting("set_ftrace_pid","");
+ trace_setting("options/function-fork","0");
+ printf("application_audits,%u\n",audits);
+}
+
+
 int main(int argc,char **argv){
  if(argc==4&&!strcmp(argv[1],"--hold")){char c='r';need(write(atoi(argv[2]),&c,1)==1,"ready");close(atoi(argv[2]));need(read(atoi(argv[3]),&c,1)==1,"hold");return 0;}
  need(!syscall(SYS_mount,"none","/sys/fs/cgroup","cgroup2",0,NULL),"cgroups");need(!mkdir("/sys/fs/cgroup/a",0755)&&!mkdir("/sys/fs/cgroup/b",0755),"groups");
  need(!mkdir("/data/e7-tree",0755),"tree");setup();application(1,0);
+ if(argc==3&&!strcmp(argv[1],"--trace")){join("a");trace_workload(strtoul(argv[2],NULL,10));return 0;}
  struct shared *v=mmap(NULL,sizeof(*v),PROT_READ|PROT_WRITE,MAP_SHARED|MAP_ANONYMOUS,-1,0);need(v!=MAP_FAILED,"shared");memset(v,0,sizeof(*v));
  pid_t pp=fork();need(pp>=0,"peer fork");if(!pp)peer(v);join("a");
  FILE *f=fopen("/output/selected.csv","w"),*t=fopen("/output/times.csv","w"),*app=fopen("/output/application.csv","w");need(f&&t&&app,"logs");

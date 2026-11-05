@@ -87,7 +87,7 @@ class JitObservation:
   except Exception as error:reply=str(error)
   self.sock.close();self.rows[-1]['detach_reply']=reply;self.save()
 
-p=argparse.ArgumentParser();p.add_argument('--proposal',type=Path,default=Path(__file__).with_name('proposal.c'));p.add_argument('--run',required=True);p.add_argument('--witness',action='store_true');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--proposal',type=Path,default=Path(__file__).with_name('proposal.c'));p.add_argument('--run',required=True);p.add_argument('--witness',action='store_true');p.add_argument('--trace',type=int,default=0);a=p.parse_args()
 base=Path('/workspaces/uc2-inputs/e7-workload');work=base/a.run;work.mkdir(exist_ok=True)
 out=ROOT/'results/uc2/e7-workload'/a.run;out.mkdir(parents=True,exist_ok=True)
 config=json.loads(Path(__file__).with_name('config.json').read_text());target=config['target'];context=Path(config['image_inputs']);compiler=Path(config['compiler'])
@@ -145,6 +145,13 @@ def serial(proc,data):
 
 run('scanner-build',['clang-18','-O2','-static','-Wall','-Wextra','-Werror','-D__force=','-I'+str(ROOT),'-I'+str(ROOT/'kernel/tools/include/uapi'),'-I'+str(ROOT/'kernel/include/uapi'),'-I'+str(ROOT/'kernel/tools/lib'),Path(__file__).with_name('workload.c'),ROOT/'runtime/link/kernel_rule.c',ROOT/'runtime/link/cgroup_rule.c',config['libbpf'],'-lelf','-lz','-lzstd','-o',work/'scanner'])
 files={'scanner':work/'scanner','image-link':context/'image-link','image-export':context/'build/image_export','lower.img':context/'lower.img','model-proposal.c':a.proposal,'lsattr':Path('/usr/bin/lsattr')}
+if a.trace:
+ receipt=ROOT/config['trace_receipt']
+ receipts=[receipt,*sorted(receipt.parent.glob(receipt.stem+'-[0-9][0-9][0-9].csv'))]
+ names={r['function'] for path in receipts for r in csv.DictReader(path.open()) if r.get('record')=='function' and r.get('verified')=='1'}
+ (work/'verified.names').write_text('\n'.join(sorted(names))+'\n')
+ files['verified.names']=work/'verified.names'
+ (out/'reachability.json').write_text(json.dumps(dict(receipts=list(map(str,receipts)),verified_names=len(names),application_audits=a.trace),indent=2))
 for line in run('lsattr-libraries',['ldd','/usr/bin/lsattr']).splitlines():
  m=re.search(r'(/\S+)',line)
  if m:files[m[1].lstrip('/')]=Path(m[1])
@@ -157,7 +164,7 @@ set -e
 /bin/busybox uname -a > /output/uname
 /bin/busybox cat /proc/kallsyms > /output/kallsyms
 set +e
-E7_TARGET={target} {'E7_WITNESS=1 ' if a.witness else ''}/scanner > /output/controller.stdout
+E7_TARGET={target} {'E7_WITNESS=1 ' if a.witness else ''}/scanner {'--trace '+str(a.trace) if a.trace else ''} > /output/controller.stdout
 rc=$?
 echo "$rc" > /output/controller.rc
 /bin/busybox dmesg > /output/dmesg
@@ -167,4 +174,4 @@ exit "$rc"
 extra=('-cpu','host,pcid=off,la57=off')
 if observer:extra+=('-gdb','unix:'+str(observer.path)+',server=on,wait=off')
 guest(scratch/a.run,out,context/'component-aot-fixed.bzImage',files,launch,'guest',memory_mib=2048,retire_staging=True,on_serial=serial,extra_qemu_args=extra,kernel_args='pti=off')
-print('E7_FINISHED',json.dumps(row),flush=True)
+print('E7_TRACE_FINISHED' if a.trace else 'E7_FINISHED',json.dumps(row),flush=True)
