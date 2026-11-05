@@ -392,9 +392,6 @@ def collect(args):
     if worker:
         metrics.append(('wrong', 'default_expectation_mismatches', 'calls'))
         notes += ' The wrong column counts legacy default-expectation mismatches, separately from out-of-set returns.'
-    if worker:
-        metrics.append(('wrong', 'default_expectation_mismatches', 'calls'))
-        notes += ' The wrong column counts legacy default-expectation mismatches, separately from out-of-set returns.'
     for (route, condition), data in sorted(groups.items()):
         iterations = int(data[0][1]['calls' if worker else 'iterations'])
         for source, metric, unit in metrics:
