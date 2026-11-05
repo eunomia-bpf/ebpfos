@@ -1,3 +1,4 @@
+from tools import toolchain
 """Permanent result descriptions preserve the existing program-lifetime ABI."""
 import csv
 import io
@@ -66,7 +67,7 @@ def test_readonly_kernel_results(tmp_path):
     source=tmp_path/'source.c';source.write_text(SOURCE)
     bc=tmp_path/'source.bc'
     subprocess.run(['clang-18','-target','bpf','-O2','-g','-fno-inline','-emit-llvm','-c',source,'-o',bc],check=True)
-    result=subprocess.run([build('whole_kernel/test_readonly_kernel_results.cpp'),bc],check=True,capture_output=True,text=True)
+    result=subprocess.run([toolchain.path('test-whole_kernel-test_readonly_kernel_results'),bc],check=True,capture_output=True,text=True)
     rows=list(csv.reader(io.StringIO(result.stdout)))
     phases=[{name:tag for phase,name,tag in rows if phase==str(index)}for index in range(2)]
     for tags in phases:

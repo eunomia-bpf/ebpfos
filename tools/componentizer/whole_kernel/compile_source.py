@@ -18,6 +18,7 @@ import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
+from tools import toolchain
 from tools.kvm_guest import wait_for_guest_memory
 from runtime.link.pipeline import PipelineBug
 
@@ -41,8 +42,7 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
                                          '/var/tmp/ebpfos-source-cache'), output)
     # Each command keys its actual IR, pass/backend binaries and options.
     # Include dynamically linked LLVM as part of the compiler build too.
-    llvm = Path(subprocess.check_output(['llvm-config-18', '--libdir'],
-                                       text=True).strip())/'libLLVM.so'
+    llvm = toolchain.path('libLLVM.so')
     cache.context = dict(llvm=cache.file(llvm))
     # The shared unit-result cache owns final IR/objects and logs. Retaining
     # every opt intermediate would multiply the image's storage footprint.

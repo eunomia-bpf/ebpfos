@@ -1,3 +1,4 @@
+from tools import toolchain
 """NULL contracts preserve source instructions and do not erase other results."""
 import csv
 import io
@@ -24,7 +25,7 @@ void *explicit_null(void){return 0;}
 ''')
     bc=tmp_path/'source.bc'
     subprocess.run(['clang-18','-target','bpf','-O2','-g','-fno-inline','-emit-llvm','-c',source,'-o',bc],check=True)
-    result=subprocess.run([build('whole_kernel/test_null_results.cpp'),bc],check=True,capture_output=True,text=True)
+    result=subprocess.run([toolchain.path('test-whole_kernel-test_null_results'),bc],check=True,capture_output=True,text=True)
     tags=dict(csv.reader(io.StringIO(result.stdout)))
     assert tags==dict(leaf='ret:null',forward='ret:null',opaque='ret:null',writing='ret:null',
                      explicit_other='ret:ro_mem:1',explicit_null='ret:null')

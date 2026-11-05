@@ -1,3 +1,4 @@
+from tools import toolchain
 """The production compiler selects E; native and BPF wait for the same producer."""
 import csv
 import gzip
@@ -36,7 +37,7 @@ def test_default_scope_compiler(request, tmp_path):
     run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', *includes, '-c', source, '-o', tmp_path / 'reference.o'], commands, output / 'build.json')
     run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', *includes, '-emit-llvm', '-c', source, '-o', tmp_path / 'source.bc'], commands, output / 'build.json')
     env = dict(os.environ, EBPFOS_TYPE_BTF=str(tmp_path / 'reference.o'))
-    units = build('whole_kernel/batch_units.cpp')
+    units = toolchain.path('test-whole_kernel-batch_units')
     run_recorded([units, '--input', tmp_path / 'source.bc', '--out', tmp_path / 'prepared', '--prepare', '--preserve-source-bodies'], commands, output / 'build.json', env=env)
     run_recorded([units, '--input', tmp_path / 'prepared/linked.bc', '--out', tmp_path / 'units', '--select-function=control', '--direct-call-closure'], commands, output / 'build.json', env=env)
     rows = list(csv.DictReader((tmp_path / 'units/functions-0.tsv').open(), delimiter='\t'))
@@ -44,15 +45,15 @@ def test_default_scope_compiler(request, tmp_path):
     unit = tmp_path / 'units' / (index + '.bc')
     manifest = tmp_path / 'records.tsv'
     manifest.write_text(''.join(f'{i}\t{name}\t{unit}\n' for i, name in enumerate(['control', 'wait_flag'])))
-    records = [json.loads(line) for line in run_recorded([build('scope/arguments.cpp'), '--records', manifest], commands, output / 'build.json').stdout.splitlines()]
+    records = [json.loads(line) for line in run_recorded([toolchain.path('test-scope-arguments'), '--records', manifest], commands, output / 'build.json').stdout.splitlines()]
     assert [r['verifier_scope_enabled'] for r in records] == [['E', 'F'], ['E', 'F']]
     assert [r['verifier_scope_options'] for r in records] == [[], ['E']]
-    run_recorded([build('whole_kernel/batch_driver.cpp'), '--input', unit, '--entry', 'control', '--btf', tmp_path / 'reference.o', '--out', tmp_path / 'driven.bc'], commands, output / 'build.json', env=env)
-    run_recorded([build('tests/default_scope_entry.cpp'), tmp_path / 'driven.bc', tmp_path / 'plain.bc'], commands, output / 'build.json')
+    run_recorded([toolchain.path('test-whole_kernel-batch_driver'), '--input', unit, '--entry', 'control', '--btf', tmp_path / 'reference.o', '--out', tmp_path / 'driven.bc'], commands, output / 'build.json', env=env)
+    run_recorded([toolchain.path('test-tests-default_scope_entry'), tmp_path / 'driven.bc', tmp_path / 'plain.bc'], commands, output / 'build.json')
     files = {}
     for arm, bitcode in [('plain', 'plain.bc'), ('tagged', 'driven.bc')]:
         obj = tmp_path / (arm + '.o')
-        run_recorded([build('whole_kernel/bpf_codegen.cpp'), tmp_path / bitcode, '-o', obj], commands, output / 'build.json', env=env)
+        run_recorded([toolchain.path('test-whole_kernel-bpf_codegen'), tmp_path / bitcode, '-o', obj], commands, output / 'build.json', env=env)
         tags = [t['name'] for t in btf_types(obj).values() if t['kind'] == 17 and t['name'] == 'loop:kernel_protocol']
         assert bool(tags) == (arm == 'tagged')
         files[obj.name] = obj

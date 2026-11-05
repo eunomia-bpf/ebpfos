@@ -1,3 +1,4 @@
+from tools import toolchain
 """Native and compiled readers use the same original boot capture cells."""
 import argparse
 import csv
@@ -24,26 +25,26 @@ def test_runtime_constants(guest_arguments):
     here = Path(__file__).resolve().parent
 
     run_logged(['clang-18', '-O2', '-g', '-gdwarf-5', '-DP_RUNTIME_UNIT', '-I' + str(args.headers.resolve()), '-emit-llvm', '-c', args.source.resolve(), '-o', work / 'source.bc'], out / ('source' + '.log.gz'), env=None)
-    native = build('whole_kernel/native_linkage_names.cpp', plugin=True)
+    native = toolchain.path('test-whole_kernel-native_linkage_names-plugin')
     run_logged(['opt-18', '-load-pass-plugin=' + str(native), '-passes=wk-native-linkage-names,verify', work / 'source.bc', '-o', work / 'native.bc'], out / ('native-preparation' + '.log.gz'), env=None)
-    units = build('whole_kernel/batch_units.cpp')
+    units = toolchain.path('test-whole_kernel-batch_units')
     run_logged([units, '--input', work / 'native.bc', '--out', work / 'units', '--select-function=p_runtime_native_word,p_runtime_native_shift'], out / ('extract-source' + '.log.gz'), env=None)
     roots = list(csv.DictReader((work / 'units/functions-0.tsv').open(), delimiter='\t'))
     assert {row['function'] for row in roots} == {'p_runtime_native_word', 'p_runtime_native_shift'}
     run_logged(['llvm-link-18', *[work / 'units' / (row['id'] + '.bc') for row in roots], '-o', work / 'extracted.bc'], out / ('link-source' + '.log.gz'), env=None)
-    lowering = build('plan/x86_ir_pass.cpp', plugin=True)
+    lowering = toolchain.path('test-plan-x86_ir_pass-plugin')
     run_logged(['opt-18', '-load-pass-plugin=' + str(lowering), '-passes=p-x86-lower,verify', work / 'extracted.bc', '-o', work / 'lowered.bc'], out / ('lower' + '.log.gz'), env=None)
     run_logged(['llvm-extract-18', '--func=p_runtime_native_word', '--func=p_runtime_native_shift', '--glob=__ebpfos_captured_runtime_ptr_p_runtime_value', '--glob=__ebpfos_captured_runtime_shift_p_runtime_shift', work / 'lowered.bc', '-o', work / 'selected.bc'], out / ('select' + '.log.gz'), env=None)
     if args.before:
         previous = run_logged([args.before.resolve(), work / 'selected.bc', args.vmlinux.resolve(), work / 'before.bc', '--require-bound'], out / ('before' + '.log.gz'), check=not True, env=None)
         assert previous.returncode == 6 and not (work / 'before.bc').exists()
-    binder = build('native_set/typed_kernel_globals.cpp')
+    binder = toolchain.path('test-native_set-typed_kernel_globals')
     rows = json.loads(run_logged([binder, work / 'selected.bc', args.vmlinux.resolve(), work / 'bound.bc', '--require-bound'], out / ('bind' + '.log.gz'), env=None).stdout)
     assert sum(row['status'] == 'typed kernel symbol' for row in rows) == 2
     # The production pass must also work when ordinary compiler types come
     # from detached BTF: ELF allocation/immutability facts come from the image.
     run_logged(['llvm-objcopy-18', '--dump-section=.BTF=' + str(work / 'native.btf'), args.vmlinux.resolve(), '/dev/null'], out / ('detached-types' + '.log.gz'), env=None)
-    storage = build('native_set/kernel_global_storage_pass.cpp', plugin=True)
+    storage = toolchain.path('test-native_set-kernel_global_storage_pass-plugin')
     command = ['opt-18', '-load-pass-plugin=' + str(storage),
         '-passes=ebpfos-native-kernel-globals,verify', work / 'selected.bc', '-o', work / 'production.bc']
     env = {key: value for key, value in os.environ.items() if key != 'EBPFOS_NATIVE_IMAGE'}

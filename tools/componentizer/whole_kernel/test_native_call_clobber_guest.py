@@ -1,3 +1,4 @@
+from tools import toolchain
 """A sixth argument survives a nested call that changes its native register."""
 import argparse
 import csv
@@ -34,7 +35,7 @@ def test_native_call_clobber_guest(guest_arguments):
 
     flags = ['clang-18', '-O2', '-g', '-gdwarf-5', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387']
     run('source', [*flags, '-emit-llvm', '-c', here / 'native_call_clobber_fixture.c', '-o', work / 'source.bc'])
-    plugin = build('plan/x86_ir_pass.cpp', plugin=True)
+    plugin = toolchain.path('test-plan-x86_ir_pass-plugin')
     run('lower', ['opt-18', '-load-pass-plugin=' + str(plugin),
         '-passes=p-x86-lower,default<O2>,verify', work / 'source.bc', '-o', work / 'lowered.bc'])
     files = {}

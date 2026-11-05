@@ -2,9 +2,7 @@
 compiler_command() {
 set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
-output=${1:?output executable required}
+output=${1:?output required}
 mkdir -p "$(dirname -- "$output")"
-${CXX:-clang++-18} "$root/tools/componentizer/operations_tables.cpp" \
- $(${LLVM_CONFIG:-llvm-config-18} --cxxflags --ldflags --libs --system-libs) \
- -std=c++17 -O1 -o "$output"
+PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}" "${PYTHON:-python3}" -m tools.toolchain operations-tables --output "$output"
 }

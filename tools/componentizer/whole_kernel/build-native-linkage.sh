@@ -2,9 +2,7 @@
 compiler_command() {
 set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
-output=${1:?output plugin required}
+output=${1:?output required}
 mkdir -p "$(dirname -- "$output")"
-${CXX:-clang++-18} "$root/tools/componentizer/whole_kernel/native_linkage_names.cpp" \
- $(${LLVM_CONFIG:-llvm-config-18} --cxxflags --ldflags --system-libs --libs core passes) \
- -std=c++17 -O1 -shared -fPIC -o "$output"
+PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}" "${PYTHON:-python3}" -m tools.toolchain native-linkage.so --output "$output"
 }

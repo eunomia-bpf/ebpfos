@@ -1,3 +1,4 @@
+from tools import toolchain
 """Read-only record arguments retain layout and never gain write authority."""
 import subprocess
 from tests.toolchain import build
@@ -30,7 +31,7 @@ def test_record_readers(tmp_path):
     common=['clang-18','-target','bpf','-O1','-g','-fno-inline','-fno-delete-null-pointer-checks']
     subprocess.run([*common,'-emit-llvm','-c',source,'-o',bc],check=True)
     subprocess.run([*common,'-c',source,'-o',obj],check=True)
-    emitter=build('whole_kernel/test_record_readers.cpp')
+    emitter=toolchain.path('test-whole_kernel-test_record_readers')
     run=subprocess.run([emitter,bc,obj],capture_output=True,text=True,check=True)
     assert set(run.stdout.splitlines())=={'scalar,1,arg:untrusted','pointer,1,arg:untrusted',
         'nullable,1,arg:untrusted','forward,1,arg:untrusted','explicit_role,1,arg:trusted'}
@@ -54,7 +55,7 @@ def test_record_readers(tmp_path):
     ll=tmp_path/'renamed.ll'
     subprocess.run(['llvm-dis-18',bc,'-o',ll],check=True)
     ll.write_text(ll.read_text().replace('@scalar(', '@scalar.clone('))
-    driver=build('whole_kernel/batch_driver.cpp');out=tmp_path/'driver.bc'
+    driver=toolchain.path('test-whole_kernel-batch_driver');out=tmp_path/'driver.bc'
     subprocess.run([driver,'--input',ll,'--entry','scalar.clone','--trusted-entry','--btf',obj,'--out',out],check=True)
     emitted=tmp_path/'emitted.ll';subprocess.run(['llvm-dis-18',out,'-o',emitted],check=True)
     assert 'arg:untrusted' in emitted.read_text()

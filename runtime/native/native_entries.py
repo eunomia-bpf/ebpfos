@@ -1,3 +1,4 @@
+from tools import toolchain
 """Reserve native entry instructions before Linux's ordinary native link."""
 import gzip
 import json
@@ -9,23 +10,16 @@ from pathlib import Path
 def source_entry_tool(work, helper, run):
     """Use the reservation reader to retain original C ABIs before native IPO."""
     work.mkdir(parents=True, exist_ok=True)
-    flags = shlex.split(subprocess.check_output(
-        ['llvm-config-18', '--cxxflags', '--ldflags', '--libs', '--system-libs'], text=True))
     tool = work/'reserve-entry-slots'
-    run('source-entry-abi-tool', ['clang++-18', '-O1', *flags, '-std=c++17',
-        '-fexceptions', helper/'reserve_entry_slots.cpp', '-o', tool])
+    toolchain.install('reserve-entry-slots', tool)
     return tool
 
 
 def source_type_tool(work, helper, run):
     """Retain selected definitions' actual C pointer types through Clang."""
     work.mkdir(parents=True, exist_ok=True)
-    flags=shlex.split(subprocess.check_output(
-        ['llvm-config-18','--cxxflags','--ldflags','--system-libs','--libs','core','passes'],text=True))
-    library=Path(subprocess.check_output(['llvm-config-18','--libdir'],text=True).strip())/'libclang-cpp.so.18.1'
     tool=work/'source-declarations.so'
-    run('source-type-tool',['clang++-18',*flags,'-O1','-std=c++17','-shared','-fPIC',
-        '-Wl,-z,defs',helper/'source_declarations.cpp',library,'-o',tool])
+    toolchain.install('source-declarations.so', tool)
     return tool
 
 

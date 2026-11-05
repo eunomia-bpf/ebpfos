@@ -1,3 +1,4 @@
+from tools import toolchain
 """Focused native/BPF comparisons using shared C and LLVM assembly inputs."""
 import argparse
 import csv
@@ -22,12 +23,8 @@ ROOT = Path(__file__).resolve().parents[3]
 def retarget(source, lowered, work):
     work.mkdir(parents=True, exist_ok=True)
     fixture = ROOT / 'runtime/tests/fixtures'
-    flags = shlex.split(subprocess.check_output(
-        ['llvm-config-18', '--cxxflags', '--ldflags', '--libs', 'core',
-         'irreader', 'bitwriter', '--system-libs'], text=True))
     adapter = work / 'retarget'
-    subprocess.run(['clang++-18', *flags, '-O0', '-std=c++17',
-                    fixture / 'inlineasm_retarget.cpp', '-o', adapter], check=True)
+    toolchain.install('inlineasm-retarget', adapter)
     subprocess.run([adapter, source, lowered], check=True)
 
 

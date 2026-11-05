@@ -1,3 +1,4 @@
+from tools import toolchain
 """Typed permanent results describe source storage without rewriting its uses."""
 import csv
 import io
@@ -33,7 +34,7 @@ def test_typed_readonly_results(tmp_path):
     source=tmp_path/'source.c';source.write_text(SOURCE)
     bc=tmp_path/'source.bc'
     subprocess.run(['clang-18','-target','bpf','-O2','-g','-fno-inline','-emit-llvm','-c',source,'-o',bc],check=True)
-    result=subprocess.run([build('whole_kernel/test_typed_readonly_results.cpp'),bc],check=True,capture_output=True,text=True)
+    result=subprocess.run([toolchain.path('test-whole_kernel-test_typed_readonly_results'),bc],check=True,capture_output=True,text=True)
     tags={name:tag for phase,name,tag in csv.reader(io.StringIO(result.stdout))}
     for name in ('root','maybe','forward','join','null_only'):
         assert tags[name]=='ret:ro_kernel_btf'

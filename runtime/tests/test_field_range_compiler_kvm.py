@@ -1,3 +1,4 @@
+from tools import toolchain
 """Check whole-source range emission before adding its verifier consumer."""
 import csv
 import gzip
@@ -28,8 +29,8 @@ def test_field_range_compiler(request, tmp_path):
                 '-I' + str(ROOT / 'kernel/tools/lib'), '-I/usr/include/x86_64-linux-gnu']
     commands = []
 
-    units, driver = build('whole_kernel/batch_units.cpp'), build('whole_kernel/batch_driver.cpp')
-    codegen = build('whole_kernel/bpf_codegen.cpp')
+    units, driver = toolchain.path('test-whole_kernel-batch_units'), toolchain.path('test-whole_kernel-batch_driver')
+    codegen = toolchain.path('test-whole_kernel-bpf_codegen')
     files = {}
     for case in range(4):
         folder = tmp_path / str(case)

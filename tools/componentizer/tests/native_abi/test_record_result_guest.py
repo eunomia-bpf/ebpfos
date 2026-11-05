@@ -1,3 +1,4 @@
+from tools import toolchain
 """Execute checked pointer fields in native record results in KVM."""
 import argparse
 import csv
@@ -21,13 +22,13 @@ def test_record_result_calls(guest_arguments):
     out.mkdir(parents=True, exist_ok=True)
     here = Path(__file__).resolve().parent
 
-    lowering = build('plan/x86_ir_pass.cpp', plugin=True)
+    lowering = toolchain.path('test-plan-x86_ir_pass-plugin')
     run_logged(['clang-18', '-O2', '-funsigned-char', '-Xclang', '-disable-llvm-passes', '-g', '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', here / 'record_result_program.c', '-o', work / 'source.bc'], out / ('source' + '.log.gz'))
     # Use the production native-global binder. Function-local optimization
     # keeps callers consuming the actual record result registers.
     run_logged(['opt-18', '-passes=function(sroa,instcombine,simplifycfg)', work / 'source.bc', '-o', work / 'optimized.bc'], out / ('optimize' + '.log.gz'))
     run_logged(['llvm-objcopy-18', '--dump-section=.BTF=' + str(work / 'native.btf'), args.kernel_build.resolve() / 'vmlinux', work / 'native.o'], out / ('native-btf' + '.log.gz'))
-    binder = build('native_set/typed_kernel_globals.cpp')
+    binder = toolchain.path('test-native_set-typed_kernel_globals')
     run_logged([binder, work / 'optimized.bc', work / 'native.btf', work / 'bound.bc'], out / ('bind' + '.log.gz'))
     run_logged(['opt-18', '-load-pass-plugin=' + str(lowering), '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'bound.bc', '-o', work / 'bpf.bc'], out / ('lower' + '.log.gz'))
     run_logged([args.codegen.resolve(), '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'], out / ('codegen' + '.log.gz'))

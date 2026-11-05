@@ -1,3 +1,4 @@
+from tools import toolchain
 """Aligned native context loads retain pointer identity and native byte values."""
 import csv
 import gzip
@@ -27,7 +28,7 @@ def test_context_slot(request,tmp_path,section,widths,execute):
     loader=tmp_path/'loader'
     run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/context_slot_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'commands.json')
     source=output/'source.c';source.write_bytes((ROOT/'runtime/measure/context_slot.bpf.c').read_bytes())
-    files={'loader':loader};generator=build('whole_kernel/bpf_codegen.cpp')
+    files={'loader':loader};generator=toolchain.path('test-whole_kernel-bpf_codegen')
     for case,width in [(case,width) for case in (0,1) for width in widths]+[(case,0)for case in (2,3,4,5)]:
         obj=tmp_path/f'case-{case}-{width}.o'
         run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', f'-DCASE={case}', f'-DSLOT={width}', '-DCONTEXT_SECTION="' + section + '"', *includes, '-emit-llvm', '-c', source, '-o', tmp_path / (obj.stem + '.bc')], commands, output / 'commands.json')

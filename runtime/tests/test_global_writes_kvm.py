@@ -1,3 +1,4 @@
+from tools import toolchain
 """Verified source stores retain native storage, bounds and function authority."""
 import csv
 import gzip
@@ -23,7 +24,7 @@ def test_global_writes(request,tmp_path):
     commands=[]
     loader=tmp_path/'check'
     run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/global_writes_check.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json', newline='\n')
-    files={'check':loader};codegen=build('whole_kernel/bpf_codegen.cpp')
+    files={'check':loader};codegen=toolchain.path('test-whole_kernel-bpf_codegen')
     for case in range(11):
         bc=tmp_path/f'case-{case}.bc';obj=tmp_path/f'case-{case}.o'
         run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/tests/global_writes_entry.bpf.c', '-o', bc], commands, output / 'build.json', newline='\n')

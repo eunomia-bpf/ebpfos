@@ -413,3 +413,85 @@ tool(owned-components OPT 1 EXCEPTIONS SHARED_BPF
 add_custom_target(toolchain ALL DEPENDS bpf-codegen source-control.so stack-records.so sections.so clamp.so fences.so kop-bindings.so assembly.so memory.so bounds.so cttz.so types.so kernel-globals.so abi.so subprograms.so returns.so induction.so loop-counts.so offsets.so scaled.so rounded.so identities.so roundtrips.so tables.so scalar-switches.so wide-integers.so asm-files.so units driver source-reader field-tool scope-callx scope-arguments loader result-codec compiled-calls linker function-sections.so aot-source-declarations.so namespace-private-bodies census-unit constant-names split koperation-ids native-functions native-linkage.so native-targets trusted-component link-units native-component native-version operations-tables reserve-entry-slots source-declarations.so source-boundaries.so source-context.so native-retention.so native-type-witnesses native-image-versions native-imports native-entry-bodies complete-table-entry-types native-version-btf native-context-contracts native-reference-contracts stock-scope-aliases apply-context-flags native-abi-inventory infer-user-contracts complete-global-vars finalize-linked-storage append-function-types prepare-global-vars append-storage-views binding-domains inlineasm-retarget core-fields side-fields object-fields link-migration layout-users.so layout-types static-roots owned-components)
 
 file(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/sdk.json" CONTENT "{\"libLLVM.so\":\"${LLVM_LIBRARY_DIRS}/libLLVM.so\",\"libclang-cpp.so.18.1\":\"${LLVM_LIBRARY_DIRS}/libclang-cpp.so.18.1\",\"libclang.so.1\":\"${LLVM_LIBRARY_DIRS}/libclang.so.1\"}")
+
+tool(test-aot-koperation_calls OPT 0 EXCEPTIONS SOURCES tools/aot/koperation_calls.cpp)
+
+tool(entry-bundle-entry-points OPT 2 EXCEPTIONS SHARED_BPF SOURCES tools/componentizer/component_link/entry_points.cpp tools/componentizer/btf/btf_model.cpp)
+
+tool(entry-bundle-export-abi OPT 2 EXCEPTIONS SHARED_BPF SOURCES tools/componentizer/component_link/export_abi.cpp tools/componentizer/btf/btf_model.cpp)
+
+tool(entry-bundle-prepare.so OPT 2 EXCEPTIONS SHARED_BPF PLUGIN OPTIONS -Wl,-z,defs SOURCES tools/componentizer/component_link/elf_prepare.cpp tools/componentizer/btf/btf_model.cpp)
+
+tool(entry-bundle-image-link OPT 2 EXCEPTIONS SHARED_BPF SOURCES tools/componentizer/component_link/image_link.cpp tools/componentizer/btf/btf_model.cpp)
+
+tool(entry-bundle-field-relocate OPT 2 EXCEPTIONS SHARED_BPF SOURCES tools/componentizer/component_link/field_relocate.cpp tools/componentizer/btf/btf_model.cpp)
+
+tool(entry-bundle-compiled-imports OPT 2 EXCEPTIONS SHARED_BPF SOURCES tools/componentizer/component_link/compiled_imports.cpp tools/componentizer/btf/btf_model.cpp)
+
+tool(legacy-split OPT 0 NO_BPF OPTIONS -g -rdynamic -Wl,-z,defs SOURCES tools/componentizer/whole_kernel/split.cpp )
+
+tool(compose-link OPT 0 NO_BPF OPTIONS -Wl,-z,defs SOURCES tools/componentizer/compose/link.cpp )
+
+tool(legacy-linker OPT 0 SHARED_BPF OPTIONS -Wall -Wextra -Wno-unused-parameter -Wl,-z,defs SOURCES tools/componentizer/component_link/link.cpp tools/componentizer/btf/btf_model.cpp)
+
+tool(legacy-subprograms.so OPT 0 PLUGIN SHARED_BPF OPTIONS -Wall -Wextra -Wno-unused-parameter -Wl,-z,defs SOURCES tools/componentizer/component_link/subprograms.cpp )
+
+tool(btf-versions OPT 2 SHARED_BPF SOURCES tools/componentizer/btf/btf_versions.cpp tools/componentizer/btf/btf_model.cpp)
+
+tool(version-pass OPT 2 SHARED_BPF SOURCES tools/componentizer/migrate/version_pass.cpp tools/componentizer/btf/btf_model.cpp)
+
+tool(btf-container.so OPT 2 PLUGIN SHARED_BPF OPTIONS -Wl,-z,defs SOURCES tools/componentizer/btf_container_pass.cpp )
+
+tool(btf-types.so OPT 2 PLUGIN SHARED_BPF OPTIONS -Wl,-z,defs SOURCES tools/componentizer/btf_type_pass.cpp )
+
+tool(source-return-types.so OPT 2 PLUGIN NO_BPF OPTIONS -Wl,-z,defs SOURCES tools/componentizer/source_return_types.cpp )
+
+tool(effect-field-writes OPT 2  SOURCES tools/componentizer/idioms/effect_field_writes.cpp )
+
+tool(semantics OPT 2 NO_BPF OPTIONS -Wall -Wextra -Werror -Wno-unused-parameter -Wl,-z,defs SOURCES tools/componentizer/imports/semantics.cpp )
+
+tool(spin-regions.so OPT 2 PLUGIN SHARED_BPF SOURCES tools/componentizer/imports/spin_regions.cpp )
+
+tool(asm-census OPT 2 NO_BPF SOURCES tools/componentizer/plan/asm_file_census.cpp )
+
+tool(asm-module-object OPT 2 NO_BPF SOURCES tools/componentizer/plan/asm_module_object.cpp )
+
+tool(asm-lift OPT 2 NO_BPF SOURCES tools/componentizer/plan/asm_file_lift.cpp )
+
+tool(x86-lower.so OPT 2 PLUGIN SHARED_BPF OPTIONS -Wl,-z,defs SOURCES tools/componentizer/plan/x86_ir_pass.cpp )
+
+tool(inventory.so OPT 0 PLUGIN NO_BPF SOURCES tools/componentizer/plan/inventory_pass.cpp )
+
+tool(write-type-aliases OPT 2 NO_BPF OPTIONS -fno-exceptions SOURCES tools/componentizer/scope/write_type_aliases.cpp )
+
+tool(read-contracts OPT 2 NO_BPF OPTIONS -Wall -Wextra -Wno-unused-parameter SOURCES tools/componentizer/scope/read_contracts.cpp )
+
+tool(loops OPT 2 NO_BPF OPTIONS -Wall -Wextra -Wno-unused-parameter SOURCES tools/componentizer/scope/loops.cpp )
+
+tool(roundtrip OPT 2 NO_BPF OPTIONS -Wall -Wextra -Wno-unused-parameter SOURCES tools/componentizer/scope/roundtrip.cpp )
+
+tool(legacy-scope-callx OPT 2 NO_BPF SOURCES tools/componentizer/scope/callx.cpp )
+
+tool(legacy-scope-arguments OPT 2 SHARED_BPF SOURCES tools/componentizer/scope/arguments.cpp )
+
+tool(typed-kernel-globals OPT 1 EXCEPTIONS LIBRARIES dw SOURCES tools/componentizer/native_set/typed_kernel_globals.cpp )
+
+tool(koperation-bindings OPT 2 NO_BPF OPTIONS -Wl,-z,defs SOURCES tools/componentizer/plan/koperation_bindings.cpp )
+
+tool(koperation-btf-id OPT 2 NO_LLVM SHARED_BPF OPTIONS -Wall -Wextra -Werror SOURCES tools/componentizer/plan/koperation_btf_id.c )
+
+
+tool(entry-points OPT 2 EXCEPTIONS SHARED_BPF SOURCES tools/componentizer/component_link/entry_points.cpp )
+
+tool(private-arguments OPT 2 EXCEPTIONS SHARED_BPF SOURCES tools/componentizer/component_link/private_arguments.cpp )
+
+
+tool(elf-link OPT 2 SHARED_BPF OPTIONS -Wall -Wextra -Wno-unused-parameter SOURCES tools/componentizer/component_link/elf_link.cpp tools/componentizer/btf/btf_model.cpp)
+
+tool(elf-prepare.so OPT 2 PLUGIN SHARED_BPF OPTIONS -Wall -Wextra -Wno-unused-parameter SOURCES tools/componentizer/component_link/elf_prepare.cpp )
+
+tool(legacy-compiled-imports OPT 2 NO_BPF OPTIONS -Wall -Wextra -Wno-unused-parameter SOURCES tools/componentizer/component_link/compiled_imports.cpp )
+
+tool(legacy-export-abi OPT 2 NO_BPF OPTIONS -Wall -Wextra -Wno-unused-parameter SOURCES tools/componentizer/component_link/export_abi.cpp )
+
+tool(import-readonly-bodies OPT 2 SHARED_BPF OPTIONS -Wall -Wextra -Wno-unused-parameter SOURCES tools/componentizer/component_link/import_readonly_bodies.cpp )

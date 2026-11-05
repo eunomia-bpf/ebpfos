@@ -1,3 +1,4 @@
+from tools import toolchain
 """Renamed C statics bind to and read the real native allocation."""
 import argparse
 import csv
@@ -41,9 +42,9 @@ def test_function_static(guest_arguments):
     flags = ['clang-18', '-O2', '-g', '-gdwarf-5', '-fshort-wchar']
     run('reader', [*flags, '-DPOOL_SIZE=' + str(args.extent), '-emit-llvm', '-c',
         args.reader.resolve() if args.reader else here / 'function_static_reader.c', '-o', work / 'reader.bc'])
-    fixture = build('native_set/test_function_static_input.cpp')
+    fixture = toolchain.path('test-native_set-test_function_static_input')
     run('rename', [fixture, work / 'selected.bc', work / 'reader.bc', args.symbol, work / 'source.bc'])
-    storage = build('native_set/kernel_global_storage_pass.cpp', plugin=True)
+    storage = toolchain.path('test-native_set-kernel_global_storage_pass-plugin')
     result = json.loads(run('production-storage', ['opt-18', '-load-pass-plugin=' + str(storage),
         '-passes=ebpfos-native-kernel-globals,verify', work / 'source.bc', '-o', work / 'bound.bc'],
         env={**os.environ, 'EBPFOS_NATIVE_IMAGE': str(args.vmlinux.resolve()),
@@ -55,7 +56,7 @@ def test_function_static(guest_arguments):
     run('entry', [*flags, '-I/usr/include/x86_64-linux-gnu', '-I' + str(ROOT / 'kernel/tools/lib'),
         '-target', 'bpf', '-emit-llvm', '-c', here / 'function_static_program.c', '-o', work / 'entry.bc'])
     run('link', ['llvm-link-18', work / 'bound.bc', work / 'entry.bc', '-o', work / 'linked.bc'])
-    lowering = build('plan/x86_ir_pass.cpp', plugin=True)
+    lowering = toolchain.path('test-plan-x86_ir_pass-plugin')
     run('lower', ['opt-18', '-load-pass-plugin=' + str(lowering), '-passes=p-x86-lower,default<O2>,verify',
         work / 'linked.bc', '-o', work / 'program.bc'])
     run('codegen', [args.codegen.resolve(), '-stack-size-section', work / 'program.bc', '-o', work / 'program.o'])

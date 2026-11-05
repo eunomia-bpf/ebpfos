@@ -1,3 +1,4 @@
+from tools import toolchain
 """Execute native-stack frames and retain precision and budget refusals."""
 import argparse
 import csv
@@ -25,8 +26,8 @@ def test_guest(guest_arguments):
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
     here = Path(__file__).resolve().parent
-    assembly = build('plan/x86_ir_pass.cpp', plugin=True)
-    codegen = build('whole_kernel/bpf_codegen.cpp')
+    assembly = toolchain.path('test-plan-x86_ir_pass-plugin')
+    codegen = toolchain.path('test-whole_kernel-bpf_codegen')
 
     run_logged(['clang-18', '-O2', '-g', '-emit-llvm', '-c', here / 'program.c', '-o', work / 'source.bc'], out / ('source' + '.log.gz'))
     run_logged(['opt-18', '-load-pass-plugin=' + str(assembly), '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'source.bc', '-o', work / 'bpf.bc'], out / ('lower' + '.log.gz'))

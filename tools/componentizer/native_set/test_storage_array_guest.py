@@ -1,3 +1,4 @@
+from tools import toolchain
 """Bind split array storage and compare mutable fixture cells in KVM."""
 import argparse
 import csv
@@ -28,21 +29,21 @@ def test_storage_array(guest_arguments):
     run_logged([*flags, '-DSTORAGE_ARRAY_EXECUTABLE', '-no-pie', source, '-o', work / 'native'], out / ('native' + '.log.gz'))
     run_logged([args.pahole.resolve(), '-j1', '--btf_features=var,global_var', '--btf_encode_detached=' + str(work / 'native.btf'), work / 'native'], out / ('native-btf' + '.log.gz'))
     run_logged(['llvm-objcopy-18', '--add-section=.BTF=' + str(work / 'native.btf'), work / 'native', work / 'native-image'], out / ('native-image' + '.log.gz'))
-    views = build('native_set/append_storage_views.cpp')
+    views = toolchain.path('test-native_set-append_storage_views')
     run_logged([views, work / 'native-image', work / 'storage.btf'], out / ('views' + '.log.gz'))
     run_logged(['llvm-objcopy-18', '--update-section=.BTF=' + str(work / 'storage.btf'), work / 'native-image', work / 'image'], out / ('image' + '.log.gz'))
     run_logged([*flags, '-emit-llvm', '-c', source, '-o', work / 'source.bc'], out / ('source' + '.log.gz'))
     if args.before:
         before = run_logged([args.before.resolve(), work / 'source.bc', work / 'image', work / 'before.bc', '--require-bound'], out / ('before' + '.log.gz'), check=not True)
         assert before.returncode == 6 and not (work / 'before.bc').exists()
-    binder = build('native_set/typed_kernel_globals.cpp')
+    binder = toolchain.path('test-native_set-typed_kernel_globals')
     bindings = json.loads(run_logged([binder, work / 'source.bc', work / 'image', work / 'bound.bc', '--require-bound'], out / ('bind' + '.log.gz')).stdout)
     assert sum(row['status'] == 'typed kernel symbol' for row in bindings) == 1
-    private_storage = build('native_set/test_array_private_storage.cpp')
+    private_storage = toolchain.path('test-native_set-test_array_private_storage')
     run_logged([private_storage, work / 'source.bc', work / 'bound.bc', work / 'private.bc'], out / ('fixture-storage' + '.log.gz'))
     run_logged([*flags, '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', here / 'storage_array_program.c', '-o', work / 'entry.bc'], out / ('entry' + '.log.gz'))
     run_logged(['llvm-link-18', work / 'private.bc', work / 'entry.bc', '-o', work / 'linked.bc'], out / ('link' + '.log.gz'))
-    lowering = build('plan/x86_ir_pass.cpp', plugin=True)
+    lowering = toolchain.path('test-plan-x86_ir_pass-plugin')
     run_logged(['opt-18', '-load-pass-plugin=' + str(lowering), '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'linked.bc', '-o', work / 'bpf.bc'], out / ('lower' + '.log.gz'))
     run_logged([args.codegen.resolve(), '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'], out / ('codegen' + '.log.gz'))
     run_logged([*flags, '-c', source, '-o', work / 'oracle.o'], out / ('oracle' + '.log.gz'))

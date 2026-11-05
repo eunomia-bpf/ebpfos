@@ -1,3 +1,4 @@
+from tools import toolchain
 """Component failures, private copies and tier attribution use real products."""
 import subprocess
 import pytest
@@ -33,14 +34,14 @@ def test_component_object_keeps_entries_and_private_members(tmp_path):
     failed = dict(id='function:missing', members=['unrelated', 'missing'],
                   entry_points=['unrelated'], replaceable=True)
     output = tmp_path/'output'
-    lowering = build('plan/x86_ir_pass.cpp', plugin=True)
+    lowering = toolchain.path('test-plan-x86_ir_pass-plugin')
     # Packaging diagnostic only; Native-ABI execution uses the production producer.
     options = dict(jobs=1, window=1, codegen='llc-18',
-        extractor=build('whole_kernel/trusted_component.cpp'),
+        extractor=toolchain.path('test-whole_kernel-trusted_component'),
         lowering=['opt-18', '-load-pass-plugin='+str(lowering), '-passes=p-x86-lower,verify',
                   '{input}', '-o', '{output}'],
         storage=['opt-18', '-passes=verify', '{input}', '-o', '{output}'],
-        driver=build('whole_kernel/batch_driver.cpp'), packager=build('component_link/native_component.cpp'))
+        driver=toolchain.path('test-whole_kernel-batch_driver'), packager=toolchain.path('test-component_link-native_component'))
     catalog = Components(dict(components=[component]))
     with patch('tools.kvm_guest.available_memory_gib', side_effect=[12, 11, 12]), \
          patch('tools.kvm_guest.time.sleep') as memory_wait:

@@ -1,3 +1,4 @@
+from tools import toolchain
 """Compile ordinary indirect calls and execute their field prototypes in KVM."""
 import argparse
 import csv
@@ -24,8 +25,8 @@ def test_guest(guest_arguments):
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
     source = ROOT / 'tools/componentizer/scope'
-    assembly = build('plan/x86_ir_pass.cpp', plugin=True)
-    codegen = build('whole_kernel/bpf_codegen.cpp')
+    assembly = toolchain.path('test-plan-x86_ir_pass-plugin')
+    codegen = toolchain.path('test-whole_kernel-bpf_codegen')
 
     run_logged(['clang-18', '-O2', '-g', '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', source / 'callx_test.bpf.c', '-o', work / 'source.bc'], out / ('source' + '.log.gz'))
     run_logged(['opt-18', '-load-pass-plugin=' + str(assembly), '-passes=p-x86-lower,verify', work / 'source.bc', '-o', work / 'bpf.bc'], out / ('lower' + '.log.gz'))

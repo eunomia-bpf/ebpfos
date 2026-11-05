@@ -1,14 +1,8 @@
-# Sourced by tools/compiler.py; arguments and $0 retain the original recipe.
+# Sourced by tools/compiler.py.
 compiler_command() {
-# SPDX-License-Identifier: GPL-2.0-only
 set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
-build=${1:?usage: build-btf-types.sh BUILD-DIRECTORY [LIBBPF-BUILD-DIRECTORY]}
-libbpf_build=${2:-"$root/.build/libbpf-syscall-probe/build"}
-mkdir -p "$build"
-clang++ -O2 -shared -fPIC $(llvm-config --cxxflags) -std=c++17 \
-  -I "$root/kernel/tools/lib" "$root/tools/componentizer/btf_type_pass.cpp" \
-  -L "$libbpf_build" -lbpf -Wl,-rpath,"$(realpath "$libbpf_build")" \
-  $(llvm-config --ldflags --system-libs --libs core passes) \
-  -Wl,-z,defs -o "$build/btf-types.so"
+output=${1:?output required}
+mkdir -p "$output"
+PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}" "${PYTHON:-python3}" -m tools.toolchain btf-types.so --output "$output/btf-types.so"
 }

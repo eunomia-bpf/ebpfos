@@ -1,3 +1,4 @@
+from tools import toolchain
 """Read-only record interfaces keep typed fields and reject write/trust escalation."""
 import csv
 import gzip
@@ -27,7 +28,7 @@ def test_record_readers(request,tmp_path):
     (tmp_path/'native_types.h').write_text(run_recorded([header, supplied, 'anon_inode_getfile', 'try_module_get'], commands, output / 'build.json', newline='\n').stdout)
     loader=tmp_path/'check'
     run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/record_readers_check.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json', newline='\n')
-    emitter=build('whole_kernel/test_record_readers.cpp');files={}
+    emitter=toolchain.path('test-whole_kernel-test_record_readers');files={}
     for case in range(11):
         before=tmp_path/f'before-{case}.bc';after=tmp_path/f'after-{case}.bc'
         run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', '-funsigned-char', '-fno-inline', '-fno-delete-null-pointer-checks', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/tests/record_readers.bpf.c', '-o', before], commands, output / 'build.json', newline='\n')
@@ -74,7 +75,7 @@ def test_record_reader_environment_path(request,tmp_path):
     run_recorded(['cc', '-O2', *includes, ROOT / 'tools/componentizer/btf/btf_header.c', library, '-lelf', '-lz', '-lzstd', '-o', header], commands, output / 'build.json', newline='\n')
     (tmp_path/'native_types.h').write_text(run_recorded([header, supplied, 'anon_inode_getfile', 'try_module_get'], commands, output / 'build.json', newline='\n').stdout)
     loader=tmp_path/'check';run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/record_readers_check.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json', newline='\n')
-    emitter=build('whole_kernel/test_record_readers.cpp');driver=build('whole_kernel/batch_driver.cpp');files={'check':loader}
+    emitter=toolchain.path('test-whole_kernel-test_record_readers');driver=toolchain.path('test-whole_kernel-batch_driver');files={'check':loader}
     for case in(0,7):
         before=tmp_path/f'source-{case}.bc'
         run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', '-funsigned-char', '-fno-inline', '-fno-delete-null-pointer-checks', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/tests/record_readers.bpf.c', '-o', before], commands, output / 'build.json', newline='\n')

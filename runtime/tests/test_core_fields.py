@@ -1,3 +1,4 @@
+from tools import toolchain
 """The compiler emits standard relocations and refuses escaping layouts."""
 import json
 import subprocess
@@ -6,7 +7,7 @@ from tests.toolchain import build
 
 
 def test_static_field_core(tmp_path):
-    tool=build('migrate/core_fields.cpp')
+    tool=toolchain.path('test-migrate-core_fields')
     common='''typedef unsigned long word;
 struct unrelated { word *pointer; }; struct unrelated untouched;
 word unrelated(void){return untouched.pointer!=0;}

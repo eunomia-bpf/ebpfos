@@ -1,3 +1,4 @@
+from tools import toolchain
 """Read an initialized Linux flexible allocation in place, against native C."""
 import argparse
 import csv
@@ -58,8 +59,8 @@ def test_flexible_native(guest_arguments):
     reader_make = [*make]
     reader_env = None
     if args.array:
-        declarations = build('native_set/source_declarations.cpp', plugin=True)
-        boundaries = build('native_set/source_boundaries.cpp', plugin=True)
+        declarations = toolchain.path('test-native_set-source_declarations-plugin')
+        boundaries = toolchain.path('test-native_set-source_boundaries-plugin')
         roots = work/'roots'; roots.write_text('flexible_read\n')
         reader_env = {key:value for key,value in os.environ.items() if not key.startswith('EBPFOS_')}
         reader_env['EBPFOS_SOURCE_ROOTS'] = str(roots)
@@ -68,9 +69,9 @@ def test_flexible_native(guest_arguments):
     run('reader', [*reader_make, 'flexible_native_reader.ll'], env=reader_env)
     run('reader-bitcode', ['llvm-as-18', native / 'flexible_native_reader.ll', '-o', work / 'reader.bc'])
     run('select', ['llvm-extract-18', '--glob=' + args.symbol, args.source.resolve(), '-o', work / 'selected.bc'])
-    run('input', [build('native_set/test_flexible_native_input.cpp'), work / 'selected.bc',
+    run('input', [toolchain.path('test-native_set-test_flexible_native_input'), work / 'selected.bc',
         work / 'reader.bc', args.symbol, work / 'source.bc'])
-    storage = build('native_set/kernel_global_storage_pass.cpp', plugin=True)
+    storage = toolchain.path('test-native_set-kernel_global_storage_pass-plugin')
     command = ['opt-18', '-load-pass-plugin=' + str(storage),
         '-passes=ebpfos-native-kernel-globals,verify', work / 'source.bc']
     if args.before_image:
@@ -88,7 +89,7 @@ def test_flexible_native(guest_arguments):
     run('entry', [*flags, '-target', 'bpf', '-emit-llvm', '-c', here / 'flexible_native_program.c',
         '-o', work / 'entry.bc'])
     run('link', ['llvm-link-18', work / 'bound.bc', work / 'entry.bc', '-o', work / 'linked.bc'])
-    lowering = build('plan/x86_ir_pass.cpp', plugin=True)
+    lowering = toolchain.path('test-plan-x86_ir_pass-plugin')
     run('lower', ['opt-18', '-load-pass-plugin=' + str(lowering),
         '-passes=p-x86-lower,default<O2>,verify', work / 'linked.bc', '-o', work / 'program.bc'])
     run('codegen', [args.codegen.resolve(), '-stack-size-section', work / 'program.bc', '-o', work / 'program.o'])

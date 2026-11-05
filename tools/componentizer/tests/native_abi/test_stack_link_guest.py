@@ -1,3 +1,4 @@
+from tools import toolchain
 """Link native stack-value entries and call their original symbols in KVM."""
 import argparse
 import csv
@@ -38,10 +39,10 @@ def test_stack_link(guest_arguments):
     for name, content in _fixture_sources.items():
         (here / name).write_bytes(content)
 
-    lowering = build('plan/x86_ir_pass.cpp', plugin=True)
-    memory_contracts = build('native_set/native_memory_contracts.cpp', plugin=True)
-    boundaries = build('native_set/source_boundaries.cpp', plugin=True)
-    declarations = build('native_set/source_declarations.cpp', plugin=True)
+    lowering = toolchain.path('test-plan-x86_ir_pass-plugin')
+    memory_contracts = toolchain.path('test-native_set-native_memory_contracts-plugin')
+    boundaries = toolchain.path('test-native_set-source_boundaries-plugin')
+    declarations = toolchain.path('test-native_set-source_declarations-plugin')
     # The native object and compiled source carry the same actual C type facts.
     # This is the existing source frontend, with no runtime witness objects.
     frontend = ['-Xclang', '-load', '-Xclang', str(declarations), '-Xclang', '-add-plugin',
@@ -64,7 +65,7 @@ def test_stack_link(guest_arguments):
         if label=='kernel': assert all(int(tag[3])==8 for tag in tags), tags
     run_logged(['clang-18', *source_frontend, '-O2', '-g', '-funsigned-char', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387', '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', here / 'stack_link.c', '-o', work / 'source.bc'], out / ('source' + '.log.gz'), env=None)
     run_logged(['llvm-objcopy-18', '--dump-section=.BTF=' + str(work / 'native.btf'), args.kernel_build.resolve() / 'vmlinux', work / 'native.o'], out / ('native-btf' + '.log.gz'), env=None)
-    binder = build('native_set/typed_kernel_globals.cpp')
+    binder = toolchain.path('test-native_set-typed_kernel_globals')
     run_logged([binder, work / 'source.bc', work / 'native.btf', work / 'bound.bc'], out / ('native-globals' + '.log.gz'), env=None)
     run_logged(['opt-18', '-load-pass-plugin=' + str(lowering), '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'bound.bc', '-o', work / 'bpf.bc'], out / ('lower' + '.log.gz'), env=None)
     if args.direct_entry:
@@ -79,14 +80,14 @@ def test_stack_link(guest_arguments):
         registry.write_text('NATIVE_FUNCTION(native_sleep_value, native_sleep_value, KF_SLEEPABLE)\n')
         direct = compile_trusted([dict(ir=str(work/'bpf.bc'), function=name, target=name, tier='auto')
             for name in [*native_names, '__x64_sys_getpgid']], work/'component',
-            driver=build('whole_kernel/batch_driver.cpp'), codegen=args.codegen.resolve(),
+            driver=toolchain.path('test-whole_kernel-batch_driver'), codegen=args.codegen.resolve(),
             environment={'EBPFOS_NATIVE_SET':str(registry)})
         (work/'program.o').write_bytes(Path(direct[0]['object']).read_bytes())
     else:
         run_logged([args.codegen.resolve(), '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'], out / ('codegen' + '.log.gz'), env=None)
     if args.direct_entry:
         run_logged(['clang-18', *source_frontend, '-O2', '-g', '-funsigned-char', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387', '-DP_STACK_IMPORTS', '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', here / 'stack_link.c', '-o', work / 'caller-source.bc'], out / ('caller-source' + '.log.gz'), env=None)
-        native_imports = build('btf_type_pass.cpp', plugin=True)
+        native_imports = toolchain.path('test-btf_type_pass-plugin')
         (work/'native-imports.def').write_text(''.join(
             f'NATIVE_FUNCTION({name}, {name}, 0)\n' for name in native_names))
         run_logged(['opt-18', '-load-pass-plugin=' + str(native_imports), '-passes=ebpfos-native-set,verify', work / 'caller-source.bc', '-o', work / 'caller-import.bc'], out / ('caller-import' + '.log.gz'), env={**os.environ, 'EBPFOS_TYPE_BTF': str(work / 'program.o'), 'EBPFOS_NATIVE_SET': str(work / 'native-imports.def')})

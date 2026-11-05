@@ -1,3 +1,4 @@
+from tools import toolchain
 """Execute record_pointer stack arguments through native kfunc and callx calls."""
 import argparse
 import csv
@@ -21,7 +22,7 @@ def test_record_pointer_calls(guest_arguments):
     out.mkdir(parents=True, exist_ok=True)
     here = Path(__file__).resolve().parent
 
-    lowering = build('plan/x86_ir_pass.cpp', plugin=True)
+    lowering = toolchain.path('test-plan-x86_ir_pass-plugin')
     run_logged(['clang-18', '-O2', '-g', '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', here / 'record_pointer_program.c', '-o', work / 'source.bc'], out / ('source' + '.log.gz'))
     run_logged(['opt-18', '-load-pass-plugin=' + str(lowering), '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'source.bc', '-o', work / 'bpf.bc'], out / ('lower' + '.log.gz'))
     run_logged([args.codegen.resolve(), '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'], out / ('codegen' + '.log.gz'))

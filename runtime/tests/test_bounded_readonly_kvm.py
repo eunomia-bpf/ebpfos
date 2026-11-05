@@ -1,3 +1,4 @@
+from tools import toolchain
 """Finite source offsets keep original indexed reads within checked regions."""
 import csv
 import gzip
@@ -29,7 +30,7 @@ def test_bounded_readonly(request,tmp_path):
     source=output/'source.c';source.write_bytes((ROOT/'runtime/measure/bounded_readonly.bpf.c').read_bytes())
     loader=tmp_path/'loader'
     run(['cc','-O2','-static',*includes,ROOT/'runtime/measure/owned_scalar_load.c',library,'-lelf','-lz','-lzstd','-o',loader])
-    plugin=output/'producer.so';shutil.copy2(build('btf_type_pass.cpp',plugin=True),plugin)
+    plugin=output/'producer.so';shutil.copy2(toolchain.path('test-btf_type_pass-plugin'),plugin)
     files={'loader':loader};baseline=os.environ.get('BPF_BOUNDED_READONLY_BASELINE')
     positive={0:11,1:11,4:9,5:5,6:9,9:32}
     for case in range(10):

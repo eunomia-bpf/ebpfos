@@ -1,3 +1,4 @@
+from tools import toolchain
 """Compare lowered native va_list operations with a real variadic C caller."""
 import argparse
 import csv
@@ -34,7 +35,7 @@ def test_native_va_list_guest(guest_arguments):
 
     flags = ['clang-18', '-O2', '-g', '-gdwarf-5']
     run('source', [*flags, '-emit-llvm', '-c', here / 'native_va_list_fixture.c', '-o', work / 'source.bc'])
-    plugin = build('plan/x86_ir_pass.cpp', plugin=True)
+    plugin = toolchain.path('test-plan-x86_ir_pass-plugin')
     run('lower', ['opt-18', '-load-pass-plugin=' + str(plugin),
         '-passes=p-x86-lower,default<O2>,verify', work / 'source.bc', '-o', work / 'lowered.bc'])
     run('codegen', [args.codegen.resolve(), '-stack-size-section', work / 'lowered.bc', '-o', work / 'program.o'])

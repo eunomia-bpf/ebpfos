@@ -1,3 +1,4 @@
+from tools import toolchain
 """Bind an original source import against a real kernel and record both loads."""
 import argparse
 import csv
@@ -36,7 +37,7 @@ def test_source_static_function_guest(guest_arguments):
         return result.stdout
 
     bound = work/'bound.bc'
-    changed = run('bind', [build('native_set/test_source_static_functions.cpp'),
+    changed = run('bind', [toolchain.path('test-native_set-test_source_static_functions'),
                           args.source.resolve(), args.native.resolve(), bound])
     assert int(changed) > 0
     binding = run('koperation-bindings', [args.koperation_ids.resolve(),

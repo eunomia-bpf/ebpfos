@@ -1,3 +1,4 @@
+from tools import toolchain
 """Load compiler-tagged scalar writes through actual kernel-BTF pointers."""
 import csv
 import gzip
@@ -40,9 +41,9 @@ def test_owned_native_compiler(request, tmp_path):
     compiler = [('-Wp,-MMD,' + str(tmp_path / 'source.d')) if arg.startswith('-Wp,-MMD,') else arg for arg in compiler]
     compiler.insert(1, '-emit-llvm')
     env = dict(os.environ, EBPFOS_TYPE_BTF=source_btf)
-    units = build('whole_kernel/batch_units.cpp')
-    types_plugin = build('btf_type_pass.cpp', plugin=True)
-    assembly_plugin = build('plan/x86_ir_pass.cpp', plugin=True)
+    units = toolchain.path('test-whole_kernel-batch_units')
+    types_plugin = toolchain.path('test-btf_type_pass-plugin')
+    assembly_plugin = toolchain.path('test-plan-x86_ir_pass-plugin')
     typed_cases = {}
     for case in range(3):
         folder = tmp_path / f'case-{case}'
@@ -57,8 +58,8 @@ def test_owned_native_compiler(request, tmp_path):
         run_recorded(['opt-18', '-load-pass-plugin=' + str(assembly_plugin), '-passes=p-x86-lower,verify', folder / 'units' / (index + '.bc'), '-o', folder / 'lowered.bc'], commands, output / 'build.json', env=env)
         typed_cases[case] = folder / 'typed.bc'
         run_recorded(['opt-18', '-load-pass-plugin=' + str(types_plugin), '-passes=ebpfos-btf-object-types,verify', folder / 'lowered.bc', '-o', typed_cases[case]], commands, output / 'build.json', env=env)
-    harness = build('tests/owned_native_entry.cpp')
-    codegen = build('whole_kernel/bpf_codegen.cpp')
+    harness = toolchain.path('test-tests-owned_native_entry')
+    codegen = toolchain.path('test-whole_kernel-bpf_codegen')
     files = {}
     for arm, case, tag in [('plain', 0, 0), ('tagged', 0, 1), ('pointer', 1, 1),
                            ('bounds', 2, 1), ('layout', 0, 2)]:

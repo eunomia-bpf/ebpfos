@@ -1,3 +1,4 @@
+from tools import toolchain
 """Real source va_start, va_arg and va_copy agree across GP/stack boundaries."""
 import argparse
 import csv
@@ -34,7 +35,7 @@ def test_native_varargs_guest(guest_arguments):
 
     flags = ['clang-18', '-O2', '-g', '-gdwarf-5', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387']
     run('source', [*flags, '-emit-llvm', '-c', here / 'native_varargs_fixture.c', '-o', work / 'source.bc'])
-    units = build('whole_kernel/batch_units.cpp')
+    units = toolchain.path('test-whole_kernel-batch_units')
     run('extract', [units, '--input', work/'source.bc', '--out', work/'extracted',
                     '--select-function=native_varargs'])
     with (work/'extracted/functions-0.tsv').open() as stream:
@@ -45,7 +46,7 @@ def test_native_varargs_guest(guest_arguments):
     (work/'license.c').write_text('char native_varargs_license[] __attribute__((section("license")))="GPL";\n')
     run('license', [*flags, '-emit-llvm', '-c', work/'license.c', '-o', work/'license.bc'])
     run('link-source', ['llvm-link-18', unit, work/'license.bc', '-o', work/'selected.bc'])
-    plugin = build('plan/x86_ir_pass.cpp', plugin=True)
+    plugin = toolchain.path('test-plan-x86_ir_pass-plugin')
     run('lower', ['opt-18', '-load-pass-plugin=' + str(plugin),
         '-passes=p-x86-lower,default<O2>,verify', work / 'selected.bc', '-o', work / 'lowered.bc'])
     if args.before:

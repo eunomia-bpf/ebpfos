@@ -1,3 +1,4 @@
+from tools import toolchain
 """Execute real compiler outputs made through the cancellable compilation queue."""
 import argparse
 import csv
@@ -26,8 +27,8 @@ def test_compile_queue(guest_arguments, source_failure):
     work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
     here=Path(__file__).resolve().parent
     compiler=work/'compiler';compiler.mkdir()
-    (compiler/'units').symlink_to(build('whole_kernel/batch_units.cpp'))
-    plugin=build('plan/x86_ir_pass.cpp',plugin=True)
+    (compiler/'units').symlink_to(toolchain.path('test-whole_kernel-batch_units'))
+    plugin=toolchain.path('test-plan-x86_ir_pass-plugin')
     source=work/'source.bc'
     run_logged(['clang-18', '-O2', '-g', '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', here / 'compile_queue_fixture.c', '-o', source], out / ('source' + '.log.gz'))
     units=work/'units';units.mkdir()

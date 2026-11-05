@@ -1,3 +1,4 @@
+from tools import toolchain
 """Build resident same-source native versions with the stock Linux image link."""
 import argparse
 import gzip
@@ -12,11 +13,8 @@ ROOT = Path(__file__).resolve().parents[2]
 def source_type_metadata(base,source,image,declarations,native_source,pahole,work,out,run):
     """Add data-only C declaration types to an existing stock machine object."""
     import shlex
-    flags=shlex.split(subprocess.check_output(
-        ['llvm-config-18','--cxxflags','--ldflags','--libs','--system-libs'],text=True))
     tool=work/'native-type-witnesses'
-    run('type-data-compiler',['clang++-18','-O1',*flags,'-std=c++17','-fexceptions',
-        ROOT/'tools/componentizer/native_set/native_type_witnesses.cpp','-o',tool])
+    toolchain.install('native-type-witnesses', tool)
     bitcode=work/'type-data.bc';aliases=out/'type-labels.tsv'
     run('type-data',[tool,declarations,native_source,image/'vmlinux.o',bitcode,
                      aliases,out/'type-declarations.json'])
@@ -49,12 +47,8 @@ def include_resident_entries(base, source, image, manifest, work, out, run,
                              *, inlining_records=None, body_object=None,entry_properties=None):
     """Bind provider entries too, using aliases after their reserved NOPs."""
     import shlex
-    flags=shlex.split(subprocess.check_output(
-        ['llvm-config-18','--cxxflags','--ldflags','--libs','--system-libs'],text=True))
     tool=work/'native-entry-bodies'
-    run('body-compiler',['clang++-18','-O1',*flags,'-std=c++17','-fexceptions',
-        '-I'+str(source/'tools/lib'),ROOT/'tools/componentizer/native_set/native_entry_bodies.cpp',
-        base/'tools/bpf/resolve_btfids/libbpf/libbpf.a','-lelf','-lz','-lzstd','-o',tool])
+    toolchain.install('native-entry-bodies', tool)
     contracts=work/'entry-bodies.btf';aliases=out/'body-aliases.tsv';expanded=out/'functions-ready.tsv'
     # The source manifest can itself be the usual readiness destination.
     original=work/'body-source-functions.tsv';shutil.copyfile(manifest,original)
@@ -87,24 +81,18 @@ def complete_contracts(base, source, work, out, run, *, table_ir=None,
     """Carry completed source ABI prototypes onto identical native bodies."""
     import importlib.util
     import shlex
-    flags=shlex.split(subprocess.check_output(
-        ['llvm-config-18','--cxxflags','--ldflags','--libs','--system-libs'],text=True))
     native_image=native_image or work/'image'
     native_ir=native_ir or work/'versions.bc'
     library=base/'tools/bpf/resolve_btfids/libbpf/libbpf.a'
     btf_input=native_image/'vmlinux';appended=0
     if table_ir:
         table_tool=work/'complete-table-entry-types'
-        run('table-type-compiler',['clang++-18','-O1',*flags,'-std=c++17','-fexceptions',
-            '-I'+str(source/'tools/lib'),ROOT/'tools/componentizer/native_set/complete_table_entry_types.cpp',
-            library,'-lelf','-lz','-lzstd','-o',table_tool])
+        toolchain.install('complete-table-entry-types', table_tool)
         btf_input=work/'native-table-types.btf'
         run('table-types',[table_tool,table_ir,native_image/'vmlinux',btf_input,out/'table-types.json'])
         appended=json.loads((out/'table-types.json').read_text())['added']
     tool=work/'native-version-btf'
-    run('contract-compiler',['clang++-18','-O1',*flags,'-std=c++17','-fexceptions',
-        '-I'+str(source/'tools/lib'),ROOT/'tools/componentizer/native_set/native_version_btf.cpp',
-        library,'-lelf','-lz','-lzstd','-o',tool])
+    toolchain.install('native-version-btf', tool)
     contracts=work/'native-versions.btf'
     run('source-contracts',[tool,native_ir,btf_input,
         out/'functions.tsv',contracts,out/'contract-copy.json',
@@ -144,9 +132,7 @@ def complete_contracts(base, source, work, out, run, *, table_ir=None,
         for record in (native_image/'inlining').glob('*.yaml'):
             (records/record.name).symlink_to(record.resolve())
     names=work/'native-version-names'
-    run('name-reader-compiler',['clang++-18','-O2','-I'+str(source/'tools/lib'),
-        ROOT/'tools/componentizer/native_set/native_version_names.cpp',library,
-        '-lelf','-lz','-lzstd','-o',names])
+    toolchain.install('native-version-names', names)
     run('name-readiness',[names,image/'vmlinux',out/'functions.tsv',
                           out/'functions-ready.tsv',out/'btf-names.csv'])
     return image
@@ -235,11 +221,8 @@ def main(arguments=None):
         return result.stdout
 
     import shlex
-    flags = shlex.split(subprocess.check_output(
-        ['llvm-config-18', '--cxxflags', '--ldflags', '--libs', '--system-libs'], text=True))
     tool = work/'native-image-versions'
-    run('compiler', ['clang++-18', '-O1', *flags, '-std=c++17', '-fexceptions',
-                     ROOT/'tools/componentizer/native_set/native_image_versions.cpp', '-o', tool])
+    toolchain.install('native-image-versions', tool)
     members = run('archive-members', ['llvm-ar-18', 't', context['archive']]).decode().splitlines()
     reserved = [Path(member) for member in members if Path(member).name == 'reserved.bc']
     def image_command(archive,image,raw):

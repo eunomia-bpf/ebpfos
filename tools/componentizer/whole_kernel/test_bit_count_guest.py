@@ -1,3 +1,4 @@
+from tools import toolchain
 """Compare expanded BPF zero counts against native C inside KVM."""
 import argparse
 import csv
@@ -41,13 +42,13 @@ def test_bit_counts_guest(guest_arguments):
     fixture.write_text((here/'bit_count_fixture.c').read_text()+
         '\nunsigned int pop64_alias(unsigned long) __attribute__((alias("pop64")));\n')
     run('source', [*flags, '-emit-llvm', '-c', fixture, '-o', work / 'source.bc'])
-    lowering = build('plan/x86_ir_pass.cpp', plugin=True)
+    lowering = toolchain.path('test-plan-x86_ir_pass-plugin')
     run('lower', ['opt-18', '-load-pass-plugin=' + str(lowering),
         '-passes=p-x86-lower,verify', work / 'source.bc', '-o', work / 'lowered.bc'])
     # Compare the same backend input as a module and as streamed function
     # units; run the reconstructed split product in the existing KVM control.
     units = work/'units'
-    extractor = args.units.resolve() if args.units else build('whole_kernel/batch_units.cpp')
+    extractor = args.units.resolve() if args.units else toolchain.path('test-whole_kernel-batch_units')
     run('split', [extractor, '--input', work/'lowered.bc',
                   '--out', units])
     with (units/'functions-0.tsv').open() as stream:

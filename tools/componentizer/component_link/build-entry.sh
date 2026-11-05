@@ -1,20 +1,11 @@
-# Sourced by tools/compiler.py; arguments and $0 retain the original recipe.
+# Sourced by tools/compiler.py.
 compiler_command() {
-# Build entry tools with their relative headers,then expose the names used by
-# the shared preparation pipeline without borrowing older alias targets.
 set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
-output=${1:?output directory required}
+output=${1:?output required}
 mkdir -p "$output"
-cxx=${CXX:-clang++-18}
-llvm_config=${LLVM_CONFIG:-llvm-config-18}
-kernel=${KERNEL_SRC:-$root/kernel}
-for source in entry_abi entry_points private_arguments process_version_router; do
- name=$(printf '%s' "$source" | tr _ -)
- "$cxx" "$root/tools/componentizer/component_link/$source.cpp" \
-  -I"$kernel/include/uapi" -I"$kernel/tools/lib" -I"$kernel/tools/include" \
-  $("$llvm_config" --cxxflags --ldflags --system-libs --libs core irreader support bitwriter passes ipo linker) \
-  -std=c++17 -fexceptions -O2 -l:libbpf.so.1 -lelf -lz -lzstd -o "$output/$name"
-done
-
+PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}" "${PYTHON:-python3}" -m tools.toolchain entry-abi --output "$output/entry-abi"
+PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}" "${PYTHON:-python3}" -m tools.toolchain entry-points --output "$output/entry-points"
+PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}" "${PYTHON:-python3}" -m tools.toolchain private-arguments --output "$output/private-arguments"
+PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}" "${PYTHON:-python3}" -m tools.toolchain process-version-router --output "$output/process-version-router"
 }

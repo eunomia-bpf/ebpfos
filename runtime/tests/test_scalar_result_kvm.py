@@ -1,3 +1,4 @@
+from tools import toolchain
 """Complete scalar result objects retain native bounds, lifetime and layout."""
 import csv
 import gzip
@@ -18,7 +19,7 @@ def test_scalar_results(request,tmp_path):
     supplied=os.environ.get('EBPFOS_SCALAR_RESULT_INPUTS')
     if not supplied:pytest.skip('set EBPFOS_SCALAR_RESULT_INPUTS to the source-built module and image-link')
     inputs=Path(supplied);output=request.config.getoption('--guest-results')/'scalar-results'
-    output.mkdir(parents=True,exist_ok=True);commands=[];library=libbpf();generator=build('whole_kernel/bpf_codegen.cpp')
+    output.mkdir(parents=True,exist_ok=True);commands=[];library=libbpf();generator=toolchain.path('test-whole_kernel-bpf_codegen')
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu','-I'+str(ROOT/'runtime/measure')]
     def compile(case,flag=None):
         stem=f'case-{case}'+('-'+flag if flag else'');bc=tmp_path/(stem+'.bc');obj=tmp_path/(stem+'.o')

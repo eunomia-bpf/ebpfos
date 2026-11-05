@@ -19,6 +19,8 @@ import time
 import traceback
 from datetime import datetime, timezone
 
+from tools import toolchain
+
 ROOT = Path(__file__).resolve().parents[3]
 HERE = ROOT / 'archive/experiments/wk-whole-kernel'
 from publication import submit, flush, published
@@ -235,7 +237,7 @@ def scoped(revision, parent, raw, build, kernel_build=None):
         ir=runner.digest(runner.CANONICAL/'linked-ir.bc'),source_btf=runner.digest(runner.CANONICAL/'vmlinux.btf'),
         source_table=runner.digest(Path(env['P_X86_TABLE'])) if 'P_X86_TABLE' in env else None,
         features=runner.digest(Path(env['EBPFOS_ASM_FILES_FEATURES'])) if 'EBPFOS_ASM_FILES_FEATURES' in env else None,
-        libbpf=runner.digest(library),llvm=runner.digest(Path(subprocess.check_output(['llvm-config-18','--libdir'],text=True).strip())/'libLLVM.so'))
+        libbpf=runner.digest(library),llvm=runner.digest(toolchain.path('libLLVM.so')))
     if getattr(runner, 'NATIVE_SET', None):
         runner.CACHE.context['native_set'] = runner.digest(build/'inputs/native-set.def')
     rows = {}

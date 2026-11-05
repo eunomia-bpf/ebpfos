@@ -1,3 +1,4 @@
+from tools import toolchain
 import shutil
 from tests.toolchain import build
 #!/usr/bin/env python3
@@ -17,8 +18,8 @@ def main():
     args = parser.parse_args()
     work = args.work.resolve()
     work.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(build('indirect/module_asm.cpp', plugin=True), work / 'module_asm.so')
-    shutil.copy2(build('indirect/test-module-asm.cpp'), work / 'check')
+    shutil.copy2(toolchain.path('test-indirect-module_asm-plugin'), work / 'module_asm.so')
+    shutil.copy2(toolchain.path('test-indirect-test-module-asm'), work / 'check')
     subprocess.run(['opt', '-load-pass-plugin=' + str(work / 'module_asm.so'),
                     '-passes=ebpfos-module-asm-return,verify',
                     HERE / 'fixtures/module_asm.ll', '-o', work / 'fixture.bc'], check=True)

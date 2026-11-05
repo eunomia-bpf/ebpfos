@@ -1,3 +1,4 @@
+from tools import toolchain
 import shutil
 from tests.toolchain import build
 """Compiler-artifact dependencies, including cached and archived WK objects."""
@@ -26,7 +27,7 @@ class CompiledCalls(unittest.TestCase):
         cls.temp = tempfile.TemporaryDirectory()
         cls.base = Path(cls.temp.name)
         cls.tool = cls.base/'compiled-calls'
-        shutil.copy2(build('whole_kernel/compiled_calls.cpp'), cls.tool)
+        shutil.copy2(toolchain.path('test-whole_kernel-compiled_calls'), cls.tool)
         ir = cls.base/'calls.ll'
         ir.write_text('''target triple = "bpf"
 @data = external global i64

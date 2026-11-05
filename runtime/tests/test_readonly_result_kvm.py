@@ -1,3 +1,4 @@
+from tools import toolchain
 """Checked buffer results retain bounds, read-only rights and stable storage."""
 import csv
 import gzip
@@ -27,7 +28,7 @@ def test_readonly_result(request,tmp_path):
     files={'loader':loader}
     source=output/'source.c'
     source.write_bytes((ROOT/'runtime/measure/readonly_result.bpf.c').read_bytes())
-    generator=build('whole_kernel/bpf_codegen.cpp')
+    generator=toolchain.path('test-whole_kernel-bpf_codegen')
     for case in range(13):
         bc=tmp_path/f'case-{case}.bc';obj=tmp_path/f'case-{case}.o'
         run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', f'-DCASE={case}', *includes, '-emit-llvm', '-c', source, '-o', bc], commands, output / 'build.json')

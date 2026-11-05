@@ -1,3 +1,4 @@
+from tools import toolchain
 import shutil
 from tests.toolchain import build
 #!/usr/bin/env python3
@@ -304,7 +305,7 @@ def main():
         flags = subprocess.check_output(
             ["llvm-config", "--cxxflags", "--ldflags", "--libs", "core", "passes", "mc", "mcparser"],
             text=True).split()
-        shutil.copy2(build('plan/x86_ir_pass.cpp', plugin=True), plugin)
+        shutil.copy2(toolchain.path('test-plan-x86_ir_pass-plugin'), plugin)
         (out / "native.ll").write_text(BODY.replace("@lift_", "@native_"))
         (out / "input.ll").write_text(BODY)
         (out / "table.tsv").write_text("")
@@ -316,7 +317,7 @@ def main():
             raise RuntimeError("a differential fixture remained inline assembly: " +
                                remaining[0])
         subprocess.run([str(arg) for arg in ('llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', out / 'lifted.ll', '-o', out / 'lifted.o')], check=True)
-        counts = build('whole_kernel/lower_cttz.cpp', plugin=True)
+        counts = toolchain.path('test-whole_kernel-lower_cttz-plugin')
         subprocess.run([str(arg) for arg in ('opt-18', '-load-pass-plugin=' + str(counts), '-passes=ebpfos-lower-cttz,verify', out / 'lifted.ll', '-o', out / 'bpf.bc')], check=True)
         subprocess.run([str(arg) for arg in ('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', out / 'bpf.bc', '-o', out / 'lifted-bpf.o')], check=True)
         (out / "harness.c").write_text(HARNESS)

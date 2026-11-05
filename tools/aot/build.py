@@ -7,6 +7,7 @@ import shlex
 import shutil
 import subprocess
 import tempfile
+from tools import toolchain
 from tools.kvm_guest import wait_for_guest_memory
 from tools.componentizer.native_set.compile_original_unit import recipe_commands
 
@@ -160,9 +161,8 @@ def build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fals
     if pahole:
         make.append('PAHOLE='+str(Path(pahole).resolve()))
     if not link_only:
-        compile_pass(ROOT/'tools/aot/function_sections.cpp', producer)
-        compile_pass(ROOT/'tools/componentizer/native_set/source_declarations.cpp',
-                     inputs/'source-declarations.so')
+        toolchain.install('function-sections.so', producer)
+        toolchain.install('aot-source-declarations.so', inputs/'source-declarations.so')
     # One prepared build serves multiple images. A retained-object link must
     # restore its requested configuration before Kbuild reads generated inputs.
     config_changed = Path(config).resolve() != work/'.config' and (
@@ -196,8 +196,7 @@ def build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fals
         shutil.copyfile(work/'arch/x86/boot/bzImage', inputs/'native.bzImage')
         if native_ir:
             namespace_tool = inputs/'namespace-private-bodies'
-            compile_pass(ROOT/'tools/componentizer/native_set/namespace_private_bodies.cpp', namespace_tool,
-                         plugin=False, libraries=('all',))
+            toolchain.install('namespace-private-bodies', namespace_tool)
             optimizer_inputs = []
             units = capture_native_sources(work, inputs/'native-units', namespace_tool,
                                            optimizer_inputs=optimizer_inputs)

@@ -1,3 +1,4 @@
+from tools import toolchain
 """Execute the sixth native argument across compiled, kfunc and field calls."""
 import argparse
 import csv
@@ -24,7 +25,7 @@ def test_guest(guest_arguments):
     out.mkdir(parents=True, exist_ok=True)
     here = Path(__file__).resolve().parent
 
-    assembly = build('plan/x86_ir_pass.cpp', plugin=True)
+    assembly = toolchain.path('test-plan-x86_ir_pass-plugin')
     run_logged(['clang-18', '-O2', '-g', '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', here / 'program.c', '-o', work / 'source.bc'], out / ('source' + '.log.gz'))
     run_logged(['opt-18', '-load-pass-plugin=' + str(assembly), '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'source.bc', '-o', work / 'bpf.bc'], out / ('lower' + '.log.gz'))
     run_logged([args.codegen.resolve(), work / 'bpf.bc', '-o', work / 'program.o'], out / ('codegen' + '.log.gz'))

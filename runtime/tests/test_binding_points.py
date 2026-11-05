@@ -1,3 +1,4 @@
+from tools import toolchain
 """Binding discovery follows types rather than a list of Linux interfaces."""
 import json
 from pathlib import Path
@@ -14,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def binding_tool():
     if not shutil.which('llvm-config-18') or not shutil.which('clang++-18'):
         pytest.skip('LLVM 18 is needed for the source reader')
-    return build('btf/binding_points.cpp')
+    return toolchain.path('test-btf-binding_points')
 
 
 def test_all_shapes_without_interface_names(binding_tool, tmp_path):

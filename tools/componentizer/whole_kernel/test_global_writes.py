@@ -1,3 +1,4 @@
+from tools import toolchain
 """Native symbol write facts stay local to actual source stores."""
 import subprocess
 from tests.toolchain import build
@@ -21,7 +22,7 @@ def test_global_writes(tmp_path):
     bc=tmp_path/'source.bc'
     subprocess.run(['clang-18','-target','bpf','-O1','-g','-fno-inline',
                     '-emit-llvm','-c',source,'-o',bc],check=True)
-    run=subprocess.run([build('whole_kernel/test_global_writes.cpp'),bc],
+    run=subprocess.run([toolchain.path('test-whole_kernel-test_global_writes'),bc],
                        check=True,capture_output=True,text=True)
     assert set(run.stdout.splitlines()) == {
         'writer,unrelated', 'writer,write:kernel_global:scalar:0:4',

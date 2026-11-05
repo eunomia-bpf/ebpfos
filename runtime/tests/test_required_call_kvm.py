@@ -1,3 +1,4 @@
+from tools import toolchain
 """Forward mandatory source memory requirements without changing instructions."""
 import csv
 import gzip
@@ -21,9 +22,9 @@ def test_required_call(request,tmp_path):
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu']
     loader=tmp_path/'loader';run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json', env=None)
     files={'loader':loader};source=output/'source.c';source.write_bytes((ROOT/'runtime/measure/required_call.bpf.c').read_bytes())
-    plugin=build('btf_type_pass.cpp',plugin=True)
+    plugin=toolchain.path('test-btf_type_pass-plugin')
     extracted=os.environ.get('BPF_REQUIRED_EXTRACTED')=='1'
-    splitter=build('idioms/writer_unit_test.cpp') if extracted else None
+    splitter=toolchain.path('test-idioms-writer_unit_test') if extracted else None
     baseline=os.environ.get('BPF_REQUIRED_BASELINE_PLUGIN')
     source_flags=['-DEXPLICIT_REQUIRED'] if os.environ.get('BPF_REQUIRED_EXPLICIT')=='1' else []
     arms=[('before',Path(baseline))] if baseline else []

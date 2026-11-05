@@ -1,3 +1,4 @@
+from tools import toolchain
 """Unannotated mandatory source reads impose checked read-only entry regions."""
 import csv
 import gzip
@@ -31,7 +32,7 @@ def test_mandatory_readonly(request,tmp_path):
     loader=tmp_path/'loader'
     run(['cc','-O2','-static',*includes,ROOT/'runtime/measure/owned_scalar_load.c',library,'-lelf','-lz','-lzstd','-o',loader])
     plugin=output/'producer.so'
-    shutil.copy2(build('btf_type_pass.cpp',plugin=True),plugin)
+    shutil.copy2(toolchain.path('test-btf_type_pass-plugin'),plugin)
     files={'loader':loader}
     baseline=os.environ.get('BPF_MANDATORY_READONLY_BASELINE')
     for case in range(6):

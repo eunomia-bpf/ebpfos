@@ -1,3 +1,4 @@
+from tools import toolchain
 """The shared compiler binds retained KOperation calls before instruction selection."""
 import csv
 import io
@@ -23,31 +24,7 @@ def emit_calls(folder, mode):
                       ''.join(f'unsigned long sample{i}(void){{return 32000;}}\n' for i in range(4)))
     seed = folder/'seed.bc'
     subprocess.run(['clang-18','-target','bpf','-O1','-g','-emit-llvm','-c',source,'-o',seed],check=True)
-    fixture = folder/'calls.cpp'
-    fixture.write_text('#include "'+str(ROOT/'tools/componentizer/plan/koperation_emitter.h')+'"\n'+r'''
-#include "llvm/IRReader/IRReader.h"
-#include "llvm/Support/SourceMgr.h"
-#include "llvm/Support/raw_ostream.h"
-int main(int argc,char **argv){
- llvm::LLVMContext context;llvm::SMDiagnostic error;
- auto module=llvm::parseIRFile(argv[1],error,context);if(!module)return 1;
- module->setDataLayout("e-m:e-p:64:64-i64:64-i128:128-n32:64-S128");
- unsigned index=0;bool guest=llvm::StringRef(argv[3])=="guest";
- for(llvm::Function &f:*module){if(f.isDeclaration())continue;
-  auto *scope=f.getSubprogram();f.deleteBody();f.setSubprogram(scope);
-  f.removeFnAttr(llvm::Attribute::Memory);f.removeFnAttr(llvm::Attribute::NoSync);
-  llvm::IRBuilder<> b(llvm::BasicBlock::Create(context,"entry",&f));
-  unsigned id=32000+index;uint64_t payload=index==1?(uint64_t(id)<<8)|3:
-    index==2?(uint64_t(id)<<24)|0xfedabc:id;
-  llvm::SmallVector<llvm::Value *> args;if(guest)args.push_back(b.getInt64(256));
-  auto *value=koperation_data::emitKoperation(b,id,payload,args,64);
-  b.CreateRet(b.CreateAdd(value,b.getInt64(32000)));++index;
- }
- std::error_code ec;llvm::raw_fd_ostream output(argv[2],ec);if(ec)return 1;
- module->print(output,nullptr);return 0;
-}
-''')
-    tool = build(str(fixture))
+    tool = toolchain.path('test-aot-koperation_calls')
     load = folder/'load.bc'
     subprocess.run([tool,seed,load,mode],check=True)
     return folder/'input.o'
@@ -88,7 +65,7 @@ def test_rebound_operation_exports_and_executes(request, tmp_path):
     bindings = {int(r['old_id']):{k:int(v) for k,v in r.items()}
                 for r in csv.DictReader(io.StringIO(table))}
     assert bindings[32000]['new_id'] and bindings[32000]['new_id'] != 32000
-    census = os.environ.get('KOP_BINDING_CENSUS_UNIT') or build('../aot/census_unit.cpp')
+    census = os.environ.get('KOP_BINDING_CENSUS_UNIT') or toolchain.path('test-aot-census_unit')
     source = tmp_path/'source.bc'
     (tmp_path/'load.bc').rename(source)
     subprocess.run([census,source,'bound_count',tmp_path/'load.bc'],check=True)
@@ -103,7 +80,7 @@ def test_rebound_operation_exports_and_executes(request, tmp_path):
     inputs.mkdir()
     (inputs/'entries.json').write_text(json.dumps([
         dict(object=str(bound),program=program,target='bound_count',tier='auto')]))
-    prepare_image_inputs(inputs,build('../aot/constant_names.cpp'),bindings,jobs=1,codegen=compiler)
+    prepare_image_inputs(inputs,toolchain.path('test-aot-constant_names'),bindings,jobs=1,codegen=compiler)
     entries = export_fixture(tmp_path,output,kernel,exporter,native,
         [dict(object=str(bound),program=program,target='bound_count',tier='auto')])
     assert any(e['function']=='bound_count' for e in entries)

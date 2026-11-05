@@ -1,3 +1,4 @@
+from tools import toolchain
 import shutil
 from tests.toolchain import build
 #!/usr/bin/env python3
@@ -101,9 +102,9 @@ def main():
     work.mkdir(parents=True, exist_ok=True)
     (work / 'table.tsv').write_text('')
     env = {**os.environ, 'P_X86_TABLE': str(work / 'table.tsv')}
-    shutil.copy2(build('indirect/module_asm.cpp', plugin=True), work / 'module_asm.so')
-    shutil.copy2(build('plan/x86_ir_pass.cpp', plugin=True), work / 'lifter.so')
-    shutil.copy2(build('indirect/test-stack-calls.cpp'), work / 'check')
+    shutil.copy2(toolchain.path('test-indirect-module_asm-plugin'), work / 'module_asm.so')
+    shutil.copy2(toolchain.path('test-plan-x86_ir_pass-plugin'), work / 'lifter.so')
+    shutil.copy2(toolchain.path('test-indirect-test-stack-calls'), work / 'check')
     (work / 'fixture.ll').write_text(fixture())
     subprocess.run(list(map(str, ('opt', '-load-pass-plugin=' + str(work / 'module_asm.so'), '-passes=ebpfos-module-asm-return,verify', work / 'fixture.ll', '-o', work / 'annotated.bc'))), check=True, cwd=ROOT, env=env)
     subprocess.run(list(map(str, (work / 'check', 'annotated', work / 'annotated.bc', work / 'annotated-copy.bc'))), check=True, cwd=ROOT, env=env)

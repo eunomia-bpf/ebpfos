@@ -1,3 +1,4 @@
+from tools import toolchain
 """Original scalar readers gain only upstream fault-safe read permission."""
 import csv
 import gzip
@@ -18,7 +19,7 @@ def test_primitive_readers(request,tmp_path):
               '-I/usr/include/x86_64-linux-gnu']
     loader=tmp_path/'check'
     run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/primitive_readers_check.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json', newline='\n')
-    emitter=build('whole_kernel/test_primitive_readers.cpp');files={}
+    emitter=toolchain.path('test-whole_kernel-test_primitive_readers');files={}
     for case in range(15):
         before=tmp_path/f'before-{case}.bc';after=tmp_path/f'after-{case}.bc'
         run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', '-fno-inline', '-fno-delete-null-pointer-checks', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/tests/primitive_readers.bpf.c', '-o', before], commands, output / 'build.json', newline='\n')

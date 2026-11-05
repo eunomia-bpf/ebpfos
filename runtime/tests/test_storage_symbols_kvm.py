@@ -1,3 +1,4 @@
+from tools import toolchain
 """Original kernel storage through runtime binding and AOT object linking."""
 import csv
 import gzip
@@ -47,7 +48,7 @@ def test_storage_symbols(guest_arguments):
     native.mkdir(exist_ok=True)
     for name in ['storage_symbols_fixture.c', 'storage_symbols_body.h']:
         (native/name).write_bytes((here/name).read_bytes())
-    native_producer = build('../aot/function_sections.cpp', plugin=True)
+    native_producer = toolchain.path('test-aot-function_sections-plugin')
     (native/'Makefile').write_text('obj-m := storage_symbols_fixture.o\n'
         'ccflags-y += -ffunction-sections -fdata-sections -fpass-plugin='+str(native_producer)+'\n'
         'CFLAGS_REMOVE_storage_symbols_fixture.o += -pg -mfentry\n')
@@ -64,10 +65,10 @@ def test_storage_symbols(guest_arguments):
     # unavailable coordinates must still reach ordinary symbol compilation.
     run('storage-type-object', ['llc-18', '-march=bpf', '-filetype=obj', work/'source.bc', '-o', work/'storage-types.o'])
     run('storage-type-data', ['llvm-objcopy-18', '--dump-section=.BTF='+str(work/'storage-types.btf'), work/'storage-types.o'])
-    storage_prepare = build('native_set/prepare_global_vars.cpp')
+    storage_prepare = toolchain.path('test-native_set-prepare_global_vars')
     run('prepare-storage-types', [storage_prepare, native/'storage_symbols_fixture.o',
         work/'storage-types.btf', '--typed-storage'])
-    completer = build('native_set/append_static_vars.cpp')
+    completer = toolchain.path('test-native_set-append_static_vars')
     run('retained-storage', [completer, native/'storage_symbols_fixture.o', work/'storage-types.btf',
         work/'retained-types.btf', '--retained-storage'])
     run('retained-storage-image', ['llvm-objcopy-18', '--add-section=.BTF='+str(work/'retained-types.btf'),
@@ -78,8 +79,7 @@ def test_storage_symbols(guest_arguments):
     source_ir = source_ir.replace(first, '@temporary.static.name')
     source_ir = source_ir.replace(second, first).replace('@temporary.static.name', second)
     (work/'source.ll').write_text(source_ir)
-    plugin = args.storage_plugin.resolve() if args.storage_plugin else build(
-        'native_set/kernel_global_storage_pass.cpp', plugin=True)
+    plugin = args.storage_plugin.resolve() if args.storage_plugin else toolchain.path('test-native_set-kernel_global_storage_pass-plugin')
     run('storage', ['opt-18', '-load-pass-plugin='+str(plugin),
                    '-passes=ebpfos-native-kernel-globals,verify', work/'source.ll', '-o', work/'bound.bc'],
         env={**os.environ, 'EBPFOS_NATIVE_IMAGE':str(work/'storage-image.o')})

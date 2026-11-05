@@ -1,3 +1,4 @@
+from tools import toolchain
 """Original frame observations compile through existing KOperations in KVM."""
 import argparse
 import csv
@@ -42,7 +43,7 @@ def test_frame_probe_guest(guest_arguments):
         's->observations[0]=*(volatile unsigned long *)__builtin_frame_address(0);return 0;}\n'
         'char _license[] __attribute__((section("license")))="GPL";\n')
     run('negative-source', [*flags, '-I' + str(here), '-emit-llvm', '-c', negative, '-o', work / 'negative.bc'])
-    plugin = build('plan/x86_ir_pass.cpp', plugin=True)
+    plugin = toolchain.path('test-plan-x86_ir_pass-plugin')
     for case in ['source', 'negative']:
         run(case + '-lower', ['opt-18', '-load-pass-plugin=' + str(plugin),
             '-passes=p-x86-lower,default<O2>,verify', work / (case + '.bc'), '-o', work / (case + '-bpf.bc')],

@@ -1,3 +1,4 @@
+from tools import toolchain
 """Keep linker addresses scalar while compiling all source uses unchanged."""
 import argparse,csv,gzip,io,subprocess
 from pathlib import Path
@@ -14,7 +15,7 @@ def test_kernel_symbol_addresses(guest_arguments):
     a=p.parse_args(guest_arguments);work,out=a.work.resolve(),a.out.resolve()
     work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
     here=Path(__file__).resolve().parent
-    binder=build('native_set/typed_kernel_globals.cpp');lower=build('plan/x86_ir_pass.cpp',plugin=True)
+    binder=toolchain.path('test-native_set-typed_kernel_globals');lower=toolchain.path('test-plan-x86_ir_pass-plugin')
     run_logged(['clang-18', '-O2', '-g', '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', here / 'kernel_symbol_fixture.c', '-o', work / 'source.bc'], out / ('source' + '.log.gz'))
     run_logged([binder, work / 'source.bc', a.vmlinux.resolve(), work / 'bound.bc', '--require-bound'], out / ('bind' + '.log.gz'))
     run_logged(['opt-18', '-load-pass-plugin=' + str(lower), '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'bound.bc', '-o', work / 'bpf.bc'], out / ('lower' + '.log.gz'))

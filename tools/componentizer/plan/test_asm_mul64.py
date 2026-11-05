@@ -1,3 +1,4 @@
+from tools import toolchain
 import shutil
 from tests.toolchain import build
 #!/usr/bin/env python3
@@ -61,7 +62,7 @@ def main():
         flags = subprocess.check_output(
             ["llvm-config", "--cxxflags", "--ldflags", "--libs",
              "core", "passes", "mc", "mcparser"], text=True).split()
-        shutil.copy2(build('plan/x86_ir_pass.cpp', plugin=True), out / 'pass.so')
+        shutil.copy2(toolchain.path('test-plan-x86_ir_pass-plugin'), out / 'pass.so')
         (out / "native.ll").write_text(IR.replace("@lift_", "@native_"))
         (out / "input.ll").write_text(IR)
         (out / "negative.ll").write_text(NEGATIVE)

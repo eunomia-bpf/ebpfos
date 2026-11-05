@@ -1,3 +1,4 @@
+from tools import toolchain
 """A fresh configured source set reaches the ordinary compiler without a census."""
 import json
 import csv
@@ -141,7 +142,7 @@ def test_current_stages_compile_the_source_set_with_its_own_native_layout(tmp_pa
     for name, source, _ in runner.PLUGINS:
         if name != 'asm-files':
             (compiler/(name+'.so')).symlink_to(build(source, plugin=True))
-    reader = build('whole_kernel/batch_units.cpp')
+    reader = toolchain.path('test-whole_kernel-batch_units')
     # Keep the real extractor's stdout open until its first completed unit
     # has actually compiled. An extract-everything-then-compile caller would
     # deadlock here; the deadline belongs only to this test fixture.
@@ -357,7 +358,7 @@ long second(long x) {
     ir, units = tmp_path/'source.bc', tmp_path/'units'
     subprocess.run(['clang-18', '-O1', '-g', '-gdwarf-4', '-emit-llvm', '-c',
                     source, '-o', ir], check=True)
-    subprocess.run([build('whole_kernel/batch_units.cpp'), '--input', ir,
+    subprocess.run([toolchain.path('test-whole_kernel-batch_units'), '--input', ir,
                     '--out', units], check=True)
     with (units/'functions-0.tsv').open() as stream:
         rows = list(csv.DictReader(stream, delimiter='\t'))
@@ -400,7 +401,7 @@ def test_ir_only_unit_cache_tracks_ir_compiler_options_and_not_unused_btf(tmp_pa
     from cache import Cache
 
     plugin = tmp_path/'source-control.so'
-    shutil.copyfile(build('whole_kernel/source_control.cpp', plugin=True), plugin)
+    shutil.copyfile(toolchain.path('test-whole_kernel-source_control-plugin'), plugin)
     ir = tmp_path/'unit.ll'
     original = 'define i64 @entry(i64 %x) { %y = add i64 %x, 7\n ret i64 %y }\n'
     ir.write_text(original)

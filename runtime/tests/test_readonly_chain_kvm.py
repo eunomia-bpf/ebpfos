@@ -1,3 +1,4 @@
+from tools import toolchain
 """Preserve checked result lifetimes without promoting borrowed arguments."""
 import csv
 import gzip
@@ -21,7 +22,7 @@ def test_readonly_chain(request,tmp_path):
     loader=tmp_path/'loader'
     run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json')
     files={'loader':loader};source=output/'source.c';source.write_bytes((ROOT/'runtime/measure/readonly_chain.bpf.c').read_bytes())
-    generator=build('whole_kernel/bpf_codegen.cpp')
+    generator=toolchain.path('test-whole_kernel-bpf_codegen')
     for case in range(6):
         bc=tmp_path/f'case-{case}.bc';obj=tmp_path/f'case-{case}.o'
         run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', f'-DCASE={case}', *includes, '-emit-llvm', '-c', source, '-o', bc], commands, output / 'build.json')

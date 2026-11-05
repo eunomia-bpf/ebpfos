@@ -1,3 +1,4 @@
+from tools import toolchain
 """Use a production-emitted field fact on an actual native module object."""
 import csv
 import gzip
@@ -43,14 +44,14 @@ def test_field_range_native(request, tmp_path):
     run_recorded(['clang-18', '-target', 'bpf', '-DBPF_SOURCE', '-O2', '-g', *includes, '-c', source, '-o', tmp_path / 'reference.o'], commands, output / 'build.json')
     run_recorded(['clang-18', '-target', 'bpf', '-DBPF_SOURCE', '-O2', '-g', *includes, '-emit-llvm', '-c', source, '-o', tmp_path / 'source.bc'], commands, output / 'build.json')
     env = dict(os.environ, EBPFOS_TYPE_BTF=str(tmp_path / 'reference.o'))
-    units = build('whole_kernel/batch_units.cpp')
+    units = toolchain.path('test-whole_kernel-batch_units')
     run_recorded([units, '--input', tmp_path / 'source.bc', '--out', tmp_path / 'prepared', '--prepare', '--preserve-source-bodies'], commands, output / 'build.json', env=env)
     run_recorded([units, '--input', tmp_path / 'prepared/linked.bc', '--out', tmp_path / 'units', '--select-function=control', '--direct-call-closure'], commands, output / 'build.json', env=env)
     rows = list(csv.DictReader((tmp_path / 'units/functions-0.tsv').open(), delimiter='\t'))
     index = next(row['id'] for row in rows if row['function'] == 'control')
-    run_recorded([build('whole_kernel/batch_driver.cpp'), '--input', tmp_path / 'units' / (index + '.bc'), '--entry', 'control', '--btf', tmp_path / 'reference.o', '--out', tmp_path / 'driven.bc'], commands, output / 'build.json', env=env)
-    harness = build('tests/field_native_entry.cpp')
-    codegen = build('whole_kernel/bpf_codegen.cpp')
+    run_recorded([toolchain.path('test-whole_kernel-batch_driver'), '--input', tmp_path / 'units' / (index + '.bc'), '--entry', 'control', '--btf', tmp_path / 'reference.o', '--out', tmp_path / 'driven.bc'], commands, output / 'build.json', env=env)
+    harness = toolchain.path('test-tests-field_native_entry')
+    codegen = toolchain.path('test-whole_kernel-bpf_codegen')
     files = {'field_range_native.ko': native / 'field_range_native.ko'}
     for tag in range(2):
         bitcode, obj = tmp_path / f'case-{tag}.bc', tmp_path / f'case-{tag}.o'

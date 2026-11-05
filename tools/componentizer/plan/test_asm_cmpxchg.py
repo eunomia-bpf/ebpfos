@@ -1,3 +1,4 @@
+from tools import toolchain
 from tests.compiler.ir import nonempty_assembly
 from tests.compiler.run_case import case_directory
 import shutil
@@ -148,11 +149,11 @@ def main():
         flags = subprocess.check_output(
             ["llvm-config", "--cxxflags", "--ldflags", "--libs",
              "core", "passes", "mc", "mcparser"], text=True).split()
-        shutil.copy2(build('plan/x86_ir_pass.cpp', plugin=True), out / 'pass.so')
+        shutil.copy2(toolchain.path('test-plan-x86_ir_pass-plugin'), out / 'pass.so')
         (out / "native.ll").write_text(IR.replace("@lift_", "@native_"))
         (out / "input.ll").write_text(IR)
         (out / "table.tsv").write_text("")
-        shutil.copy2(build('sections/pass.cpp', plugin=True), out / 'sections.so')
+        shutil.copy2(toolchain.path('test-sections-pass-plugin'), out / 'sections.so')
         subprocess.run([str(arg) for arg in ('llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', out / 'native.ll', '-o', out / 'native.o')], check=True)
         subprocess.run([str(arg) for arg in ('opt', '-load-pass-plugin=' + str(out / 'sections.so'), '-passes=u-section-conventions,verify', '-S', out / 'input.ll', '-o', out / 'sections.ll')], check=True)
         subprocess.run([str(arg) for arg in ('opt', '-load-pass-plugin=' + str(out / 'pass.so'), '-passes=p-x86-lower,verify', '-S', out / 'sections.ll', '-o', out / 'lifted.ll')], check=True, env=dict(os.environ, P_X86_TABLE=str(out / 'table.tsv')))

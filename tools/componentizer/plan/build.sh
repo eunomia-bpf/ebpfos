@@ -1,7 +1,8 @@
-# Sourced by tools/compiler.py; arguments and $0 retain the original recipe.
+# Sourced by tools/compiler.py.
 compiler_command() {
 set -eu
-out=${1:?usage: build.sh OUTPUT_SO}
-clang++ -std=c++17 -fPIC -shared tools/componentizer/plan/inventory_pass.cpp \
-  -o "$out" $(llvm-config --cxxflags --ldflags --libs core passes)
+root=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
+output=${1:?output required}
+mkdir -p "$(dirname -- "$output")"
+PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}" "${PYTHON:-python3}" -m tools.toolchain inventory.so --output "$output"
 }

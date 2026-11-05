@@ -1,3 +1,4 @@
+from tools import toolchain
 """Compile a local constant record without importing a nonexistent object."""
 import argparse
 import csv
@@ -30,10 +31,10 @@ def test_local_initializer(guest_arguments):
     if args.before:
         before = run_logged([args.before.resolve(), work / 'linked.bc', args.vmlinux.resolve(), work / 'before.bc', '--require-bound'], out / ('before' + '.log.gz'), check=not True)
         assert before.returncode == 6 and not (work / 'before.bc').exists()
-    binder = build('native_set/typed_kernel_globals.cpp')
+    binder = toolchain.path('test-native_set-typed_kernel_globals')
     bindings = json.loads(run_logged([binder, work / 'linked.bc', args.vmlinux.resolve(), work / 'bound.bc', '--require-bound'], out / ('bind' + '.log.gz')).stdout)
     assert sum(row.get('copies', 0) for row in bindings if row['status'] == 'constant local initializers') == 1
-    lowering = build('plan/x86_ir_pass.cpp', plugin=True)
+    lowering = toolchain.path('test-plan-x86_ir_pass-plugin')
     run_logged(['opt-18', '-load-pass-plugin=' + str(lowering), '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'bound.bc', '-o', work / 'bpf.bc'], out / ('lower' + '.log.gz'))
     run_logged([args.codegen.resolve(), '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'], out / ('codegen' + '.log.gz'))
     run_logged(['clang-18', '-O2', '-c', here / 'local_initializer_fixture.c', '-o', work / 'oracle.o'], out / ('oracle' + '.log.gz'))

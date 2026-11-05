@@ -33,7 +33,7 @@ def configure(source, work, fragments):
 def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
             fragments=(), resume=False, source_state=None, pahole=None):
     """Build one configured source cohort through A; return its B measurement recipe."""
-    from tools.aot.build import compile_pass
+    from tools import toolchain
     from tools.eval.measure import run_step, retire_build_outputs
     sys.path.insert(0, str(ROOT/'tools/eval/whole_image'))
     from tools.eval.whole_image import run as compiler
@@ -106,7 +106,7 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
             previous.rename(raw/('compiler-previous-'+str(len(list(raw.glob('compiler-previous-*')))).zfill(3)))
         from tools.eval.whole_image.cache import Cache
         compiler.CACHE = Cache(inputs/'cache', tools)
-        llvm = Path(subprocess.check_output(['llvm-config-18', '--libdir'], text=True).strip())/'libLLVM.so'
+        llvm = toolchain.path('libLLVM.so')
         compiler.CACHE.context = dict(llvm=compiler.CACHE.file(llvm))
         compiler.FROZEN_STAGES = None
         try:
@@ -114,24 +114,13 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
         finally:
             compiler.CACHE.close()
             compiler.CACHE = None
-        for name_, unit in [('census-unit', 'census_unit.cpp'), ('constant-names', 'constant_names.cpp'),
-                            ('split', '../componentizer/whole_kernel/split.cpp')]:
-            sdk = (['-I'+str(source/'tools/lib'), '-I'+str(source/'tools/include'),
-                    str(work/'tools/bpf/resolve_btfids/libbpf/libbpf.a'), '-lelf', '-lz', '-lzstd']
-                   if name_ == 'census-unit' else [])
-            compile_pass(ROOT/'tools/aot'/unit, tools/name_, plugin=False, libraries=('all',), extra_flags=sdk)
-        subprocess.run(['clang-18', '-O2', '-I'+str(source/'tools/lib'),
-                        '-I'+str(source/'tools/include/uapi'), str(ROOT/'tools/aot/koperation_ids.c'),
-                        str(work/'tools/bpf/resolve_btfids/libbpf/libbpf.a'),
-                        '-lelf', '-lz', '-lzstd', '-o', str(tools/'koperation-ids')], check=True)
+        for name_ in ('census-unit', 'constant-names', 'split', 'koperation-ids'):
+            toolchain.install(name_, tools/name_)
         capture_state('tools-built')
     # A completed source cohort keeps its original compiler binaries. This
     # independent BTF reader also serves cohorts captured before it was built.
     if not tools_built or not (tools/'native-functions').exists():
-        subprocess.run(['clang-18', '-O2', '-I'+str(source/'tools/lib'),
-                        '-I'+str(source/'tools/include/uapi'), str(ROOT/'tools/aot/native_functions.c'),
-                        str(work/'tools/bpf/resolve_btfids/libbpf/libbpf.a'),
-                        '-lelf', '-lz', '-lzstd', '-o', str(tools/'native-functions')], check=True)
+        toolchain.install('native-functions', tools/'native-functions')
     step('exporter', 'tools.aot.build_export', '--kernel-source', source, '--output', inputs/'exporter')
     modules = json.loads((inputs/'source-modules.json').read_text())
     inventories = []
@@ -156,8 +145,7 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
     # Reuse the original Native/Source planner's role authority; physical AOT
     # entry sites do not turn a private body into a public call boundary.
     if not (tools/'link-units').exists():
-        subprocess.run([sys.executable, ROOT/'tools/compiler.py', 'component-link',
-                        'build-link-units', tools/'link-units'], check=True)
+        toolchain.install('link-units', tools/'link-units')
     run_step(raw, 'native-entry-roles', [str(tools/'link-units'), modules[0],
              str(inputs/'native.vmlinux'),
              *[arg for module in modules[1:] for arg in ('--source-module', module)]], resume=resume)

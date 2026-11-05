@@ -16,23 +16,24 @@ PROJECT = ROOT / 'tools/componentizer/whole_kernel/llvm_bpf'
 
 
 @contextmanager
-def configured():
+def configured(source_root=None):
+    root = ROOT if source_root is None else Path(source_root).resolve()
     # Different source snapshots retain their own Ninja dependencies.
     source = os.environ.get('LLVM_BPF_SOURCE', 'auto')
-    work = HOME / hashlib.sha256((str(ROOT) + source).encode()).hexdigest()[:16]
+    work = HOME / hashlib.sha256((str(root) + source).encode()).hexdigest()[:16]
     work.mkdir(parents=True, exist_ok=True)
     with (work / 'build.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        subprocess.run(['cmake', '-S', str(PROJECT), '-B', str(work), '-G', 'Ninja',
+        subprocess.run(['cmake', '-S', str(PROJECT if source_root is None else root / "tools/componentizer/whole_kernel/llvm_bpf"), '-B', str(work), '-G', 'Ninja',
                         '-DCMAKE_CXX_COMPILER=clang++-18', '-DCMAKE_C_COMPILER=clang-18',
                         '-DLLVM_BPF_SOURCE=' + source, '-DCMAKE_SUPPRESS_REGENERATION=ON'],
                        check=True, stdout=sys.stderr)
         yield work
 
 
-def path(name):
+def path(name, *, source_root=None):
     """Build with Ninja, then retain the result for callers already using it."""
-    with configured() as work:
+    with configured(source_root) as work:
         sdk = json.loads((work / 'sdk.json').read_text())
         if name in sdk:
             return Path(sdk[name])
@@ -56,9 +57,9 @@ def path(name):
         return target
 
 
-def install(name, output):
+def install(name, output, *, source_root=None):
     """Retain the old named output without overwriting a borrowed inode."""
-    binary, output = path(name), Path(output)
+    binary, output = path(name, source_root=source_root), Path(output)
     if output.exists() and output.read_bytes() == binary.read_bytes():
         return False
     with tempfile.NamedTemporaryFile(dir=output.parent, delete=False) as stream:

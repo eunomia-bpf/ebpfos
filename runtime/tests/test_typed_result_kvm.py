@@ -1,3 +1,4 @@
+from tools import toolchain
 """Core read-only result records keep typed pointer fields and native lifetime."""
 import csv
 import gzip
@@ -18,7 +19,7 @@ def test_typed_results(request,tmp_path):
     supplied=os.environ.get('EBPFOS_TYPED_RESULT_INPUTS')
     if not supplied:pytest.skip('set EBPFOS_TYPED_RESULT_INPUTS to the source-built module and image-link')
     inputs=Path(supplied);output=request.config.getoption('--guest-results')/'typed-results'
-    output.mkdir(parents=True,exist_ok=True);commands=[];library=libbpf();generator=build('whole_kernel/bpf_codegen.cpp')
+    output.mkdir(parents=True,exist_ok=True);commands=[];library=libbpf();generator=toolchain.path('test-whole_kernel-bpf_codegen')
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu','-I'+str(ROOT/'runtime/measure'),'-I'+str(tmp_path)]
     header=tmp_path/'btf-header'
     run_recorded(['cc', '-O2', *includes, ROOT / 'tools/componentizer/btf/btf_header.c', library, '-lelf', '-lz', '-lzstd', '-o', header], commands, output / 'build.json')

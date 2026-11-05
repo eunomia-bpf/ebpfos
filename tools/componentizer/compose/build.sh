@@ -1,8 +1,8 @@
-# Sourced by tools/compiler.py; arguments and $0 retain the original recipe.
+# Sourced by tools/compiler.py.
 compiler_command() {
 set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
-clang++ "$root/tools/componentizer/compose/link.cpp" -o "${1:?output required}" \
-  $(llvm-config --cxxflags --ldflags --libs core irreader bitwriter linker transformutils) \
-  -Wl,-z,defs
+output=${1:?output required}
+mkdir -p "$(dirname -- "$output")"
+PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}" "${PYTHON:-python3}" -m tools.toolchain compose-link --output "$output"
 }

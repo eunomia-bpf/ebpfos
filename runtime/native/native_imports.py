@@ -1,3 +1,4 @@
+from tools import toolchain
 """Expose unchanged source functions through ordinary Linux GPL exports."""
 import gzip
 import json
@@ -27,9 +28,8 @@ def prepare_sources(functions, rows, base, source, work, out, tool_source, run, 
             direct.extend(item['variable'] for item in exports if item.get('owner')==row['function'])
     expected_exports={row.get('function',row.get('variable')) for row in exports}
     work.mkdir(parents=True,exist_ok=True)
-    flags=shlex.split(subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags','--libs','--system-libs'],text=True))
     tool=work/'native-imports'
-    run('native-import-tool',['clang++-18',*flags,'-std=c++17','-O1',tool_source,'-o',tool])
+    toolchain.install('native-imports', tool)
     imports=[];exported=[]
     for index,(member,names) in enumerate(sorted(groups.items())):
         target=source/member.with_suffix('.c')

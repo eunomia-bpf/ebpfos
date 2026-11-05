@@ -9,6 +9,7 @@ import sys
 
 import pytest
 
+from tools import toolchain
 from tools.aot import rung
 from tools.eval.whole_image import image_workloads as boot
 from tools.eval.measure import run_step
@@ -249,14 +250,13 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
     pool_failure = True
     reader_builds = []
     actual_step = measure.run_step
-    llvm_libdir = subprocess.check_output(['llvm-config-18', '--libdir'], text=True)
+    llvm_binary = toolchain.path('libLLVM.so')
 
     def output(argv, **options):
         if argv[0] == 'git':
             value = 'fixture\n' if argv[1] == 'rev-parse' else ''
             return value if options.get('text') else value.encode()
-        assert argv == ['llvm-config-18', '--libdir']
-        return llvm_libdir
+        raise AssertionError(argv)
 
     def configure(source, work, fragments):
         work.mkdir(parents=True)
@@ -335,13 +335,12 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
     monkeypatch.setattr(subprocess, 'check_output', output)
     monkeypatch.setattr(subprocess, 'run', execute)
     monkeypatch.setattr(rung, 'configure', configure)
-    def build_aot_tool(source, binary, **options):
-        assert binary.name != 'link-units'
+    def install_tool(name, binary, **options):
         binary.touch()
-        if binary.name == 'census-unit':
-            assert '-I'+str(tmp_path/'kernel/tools/lib') in options['extra_flags']
-            assert str(inputs/'build/tools/bpf/resolve_btfids/libbpf/libbpf.a') in options['extra_flags']
-    monkeypatch.setattr(build, 'compile_pass', build_aot_tool)
+        if name == 'link-units':
+            reader_builds.append(binary)
+    monkeypatch.setattr(toolchain, 'install', install_tool)
+    monkeypatch.setattr(toolchain, 'path', lambda name: llvm_binary)
     monkeypatch.setattr(compiler, 'build_all', build_tools)
     monkeypatch.setattr(measure, 'run_step', step)
     with pytest.raises(RuntimeError, match='pools exited 1'):
@@ -385,7 +384,10 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
         raise AssertionError('resume must retain the captured configuration')
     monkeypatch.setattr(rung, 'configure', refuse_reconfigure)
     monkeypatch.setattr(compiler, 'build_all', refuse_reconfigure)
-    monkeypatch.setattr(build, 'compile_pass', refuse_reconfigure)
+    def retained_tool(name, binary, **options):
+        assert name == 'link-units'
+        install_tool(name, binary)
+    monkeypatch.setattr(toolchain, 'install', retained_tool)
     resuming = True
     resumed = rung.rebuild('01-minimal', inputs, raw, source=tmp_path/'kernel', resume=True)
     assert resumed['link']['manifest'] == recipe['link']['manifest']
@@ -468,8 +470,7 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
         (native_work/('.'+name+'.o.cmd')).write_text('savedcmd_'+name+'.o := '+shlex.join(argv)+'\n')
     subprocess.run(['llvm-ar-18', 'rcsT', native_work/'vmlinux.a', *objects], check=True)
     namespace = captured/'namespace-private-bodies'
-    build.compile_pass(rung.ROOT/'tools/componentizer/native_set/namespace_private_bodies.cpp',
-                       namespace, plugin=False, libraries=('all',))
+    toolchain.install('namespace-private-bodies', namespace)
     observed = []
     modules = build.capture_native_sources(native_work, captured/'native-units', namespace, optimizer_inputs=observed)
     assert modules == [captured/'native-units/early.bc']

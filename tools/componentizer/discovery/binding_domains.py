@@ -1,3 +1,4 @@
+from tools import toolchain
 #!/usr/bin/env python3
 """Static F2 measurement; no compilation, verification or binding admission claim."""
 import argparse
@@ -171,10 +172,7 @@ def main():
 
     extractor = args.extractor.resolve() if args.extractor else work/'binding-domains'
     if not args.extractor and not args.resume:
-        flags = shlex.split(subprocess.check_output(['llvm-config-18', '--cxxflags', '--ldflags',
-                           '--system-libs', '--libs', 'core', 'irreader'], text=True))
-        run('build', ['clang++-18', '-O2', '-std=c++17', ROOT/'tools/componentizer/binding_domains.cpp',
-                      *flags, '-o', extractor], work/'build.stdout')
+        toolchain.install('binding-domains', extractor)
     graph_file = work/'graph.json'
     if not args.resume or args.extractor:
         run('extract', [extractor, args.ir.resolve()], graph_file)

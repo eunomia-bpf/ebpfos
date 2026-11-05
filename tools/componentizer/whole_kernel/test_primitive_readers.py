@@ -1,3 +1,4 @@
+from tools import toolchain
 """Original primitive reader contracts remain read-only and preserve source roles."""
 import subprocess
 from tests.toolchain import build
@@ -23,7 +24,7 @@ def test_primitive_readers(tmp_path):
     source=tmp_path/'source.c';source.write_text(SOURCE);bc=tmp_path/'source.bc'
     subprocess.run(['clang-18','-target','bpf','-O1','-g','-fno-inline',
                     '-fno-delete-null-pointer-checks','-emit-llvm','-c',source,'-o',bc],check=True)
-    run=subprocess.run([build('whole_kernel/test_primitive_readers.cpp'),bc],
+    run=subprocess.run([toolchain.path('test-whole_kernel-test_primitive_readers'),bc],
                        capture_output=True,text=True,check=True)
     assert set(run.stdout.splitlines())=={
         'byte,1,arg:untrusted','word,1,arg:untrusted','offset,1,arg:untrusted',

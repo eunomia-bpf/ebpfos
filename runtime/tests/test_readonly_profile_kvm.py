@@ -1,3 +1,4 @@
+from tools import toolchain
 """A single production emission checks read-only scalar byte profiles."""
 import csv
 import gzip
@@ -31,7 +32,7 @@ def test_readonly_profile(request,tmp_path,mode):
     source=output/'source.c';source.write_bytes((ROOT/'runtime/measure/readonly_profile.bpf.c').read_bytes())
     loader=tmp_path/'loader'
     run(['cc','-O2','-static',*includes,ROOT/'runtime/measure/owned_scalar_load.c',library,'-lelf','-lz','-lzstd','-o',loader])
-    plugin=output/'producer.so';shutil.copy2(build('btf_type_pass.cpp',plugin=True),plugin)
+    plugin=output/'producer.so';shutil.copy2(toolchain.path('test-btf_type_pass-plugin'),plugin)
     files={'loader':loader};baseline=os.environ.get(
         'BPF_QUALIFIED_PROFILE_BASELINE' if mode=='readonly' else
         'BPF_NONNULL_PROFILE_BASELINE' if mode=='nonnull' else

@@ -1,3 +1,4 @@
+from tools import toolchain
 """Export sectioned source bodies with the real kernel JIT, link and execute."""
 import gzip
 import json
@@ -34,13 +35,13 @@ def prepare_fixture(folder):
                     source, '-o', bitcode], check=True)
     units = folder/'units'
     units.mkdir()
-    subprocess.run([build('whole_kernel/split.cpp'), '--input='+str(bitcode), '--out='+str(units)], check=True)
+    subprocess.run([toolchain.path('test-whole_kernel-split'), '--input='+str(bitcode), '--out='+str(units)], check=True)
     entries = []
     for path in sorted(units.glob('*.bc')):
         text = subprocess.check_output(['llvm-dis-18', path, '-o', '-'], text=True)
         name = next(f'body_{i}' for i in range(len(FAMILIES)) if f'define dso_local i64 @body_{i}(' in text)
         load, obj = path.with_suffix('.load.bc'), path.with_suffix('.o')
-        subprocess.run([build('../aot/census_unit.cpp'), path, name, load], check=True)
+        subprocess.run([toolchain.path('test-aot-census_unit'), path, name, load], check=True)
         subprocess.run(['llc-18', '-mtriple=bpf', '-mcpu=v3', '-stack-size-section',
                         '-filetype=obj', load, '-o', obj], check=True)
         entries.append(dict(object=str(obj), program='__wk_load_test', target=name, tier='auto'))
@@ -101,12 +102,12 @@ def prepare_source_constant_pool(folder, *, control=False):
         rows.insert(0, dict(id='6', function='control', stage='compiled'))
     (census/'compilation.json').write_text(json.dumps(rows))
     prepared = folder/'constant-inputs'
-    compiler = os.environ.get('SECTION_CENSUS_COMPILER') or build('../aot/census_unit.cpp')
+    compiler = os.environ.get('SECTION_CENSUS_COMPILER') or toolchain.path('test-aot-census_unit')
     package(census, native, prepared, compiler, '/usr/bin/llc-18', jobs=1,
             providers=providers)
     assert providers.read_bytes() == provider_bytes
     assert not list(prepared.glob('*/providers.json'))
-    names = build('../aot/constant_names.cpp')
+    names = toolchain.path('test-aot-constant_names')
     codegen = pool_codegen()
     bind(prepared, names, {}, jobs=1, codegen=codegen)
     entries = json.loads((prepared/'entries.json').read_text())
@@ -176,7 +177,7 @@ module asm "ret"
     providers.write_text(json.dumps({'literal':str(provider), 'shared':str(provider)}))
     native = tmp_path/'native.txt'; native.write_text('')
     output = tmp_path/'resolved.bc'
-    subprocess.run([build('../aot/source_imports.cpp'), source, output, providers, native], check=True)
+    subprocess.run([toolchain.path('test-aot-source_imports'), source, output, providers, native], check=True)
     return source, provider, providers, native, output
 
 
@@ -368,7 +369,7 @@ def test_header_layout_refresh_keeps_current_native_fields(request, tmp_path, mo
         'unsigned long section_header_layout(struct header_record *p){return p->value+section_header_other(&p->first);}\n')
     flags = ['clang-18', '-O2', '-g', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387']
     versions = []
-    reader = build('whole_kernel/source_ownership.cpp')
+    reader = toolchain.path('test-whole_kernel-source_ownership')
     for label, declaration in [('old', 'unsigned long first,value;'),
                                 ('current', 'unsigned long first; union {unsigned long added[3];}; unsigned long value;')]:
         header.write_text('struct header_record {'+declaration+'};\n')
@@ -409,7 +410,7 @@ def test_header_layout_refresh_keeps_current_native_fields(request, tmp_path, mo
     assert all(row['stage'] == 'compiled' for row in rows)
     # Expose the same lowered source function, without a synthetic caller.
     # syscall test_run supplies a real kernel ctx allocation to this pointer ABI.
-    subprocess.run([build('whole_kernel/batch_driver.cpp'), '--input', unit/'lowered.bc',
+    subprocess.run([toolchain.path('test-whole_kernel-batch_driver'), '--input', unit/'lowered.bc',
                     '--entry', 'section_header_layout', '--trusted-entry', '--out', load], check=True)
     subprocess.run([codegen, '-stack-size-section', load, '-o', obj], check=True)
     prepared = tmp_path/'prepared'
@@ -462,9 +463,9 @@ unsigned long section_runtime_word(void) {
     flags = ['clang-18', '-O2', '-g', '-mno-sse', '-mno-sse2', '-mno-mmx', '-mno-80387']
     subprocess.run([*flags, '-c', source, '-o', native], check=True)
     subprocess.run([*flags, '-emit-llvm', '-c', source, '-o', original], check=True)
-    subprocess.run(['opt-18', '-load-pass-plugin='+str(build('plan/x86_ir_pass.cpp', plugin=True)),
+    subprocess.run(['opt-18', '-load-pass-plugin='+str(toolchain.path('test-plan-x86_ir_pass-plugin')),
                     '-passes=p-x86-lower,default<O2>,verify', original, '-o', lowered], check=True)
-    subprocess.run([build('../aot/census_unit.cpp'), lowered, 'section_runtime_word', load], check=True)
+    subprocess.run([toolchain.path('test-aot-census_unit'), lowered, 'section_runtime_word', load], check=True)
     subprocess.run([codegen, '-stack-size-section', load, '-o', obj], check=True)
     entries = export_fixture(tmp_path, output, kernel, supplied, native,
         [dict(object=str(obj), program='__wk_load_test', target='section_runtime_word', tier='auto')])
@@ -595,9 +596,9 @@ def test_trusted_source_keeps_native_context(request, tmp_path, native_kind):
             ('native.o', 'source.bc', 'lowered.bc', 'load.bc'))
         subprocess.run([*flags, '-c', source, '-o', native], check=True)
         subprocess.run([*flags, '-emit-llvm', '-c', source, '-o', bitcode], check=True)
-        subprocess.run(['opt-18', '-load-pass-plugin='+str(build('plan/x86_ir_pass.cpp', plugin=True)),
+        subprocess.run(['opt-18', '-load-pass-plugin='+str(toolchain.path('test-plan-x86_ir_pass-plugin')),
                         '-passes=p-x86-lower,default<O2>,verify', bitcode, '-o', lowered], check=True)
-        subprocess.run([build('../aot/census_unit.cpp'), lowered, target, load], check=True)
+        subprocess.run([toolchain.path('test-aot-census_unit'), lowered, target, load], check=True)
         subprocess.run([codegen, '-stack-size-section', load, '-o', obj], check=True)
     else:
         source.write_text('__attribute__((noinline)) long member(long x){return x+7;}\n'
@@ -712,8 +713,8 @@ def test_native_function_addresses_keep_symbol_relocations(request, tmp_path, ex
     (tmp_path/'address-without-prototype.ll').write_text(text.replace(declaration, stripped))
     subprocess.run(['llvm-as-18', tmp_path/'address-without-prototype.ll', '-o', original], check=True)
     retained = tmp_path/'retained.bc'
-    subprocess.run([build('../aot/census_unit.cpp'), original, 'native_address', retained], check=True)
-    subprocess.run([build('../aot/census_unit.cpp'), retained, 'native_address', load], check=True)
+    subprocess.run([toolchain.path('test-aot-census_unit'), original, 'native_address', retained], check=True)
+    subprocess.run([toolchain.path('test-aot-census_unit'), retained, 'native_address', load], check=True)
     subprocess.run(['llc-18', '-mtriple=bpf', '-stack-size-section', '-filetype=obj',
                     load, '-o', obj], check=True)
     subprocess.run(['clang-18', '-O2', '-g', '-ffunction-sections', '-c', source, '-o', native], check=True)
@@ -839,17 +840,17 @@ def test_changed_source_initializers_jit_link_and_execution(request, tmp_path):
                          f'!{metadata_id} = !{{ptr @source_metadata_state}}\n')
     subprocess.run(['llvm-as-18', annotated, '-o', bpf], check=True)
     units = tmp_path/'units'
-    subprocess.run([build('whole_kernel/batch_units.cpp'), '--input', bpf, '--out', units,
+    subprocess.run([toolchain.path('test-whole_kernel-batch_units'), '--input', bpf, '--out', units,
                     '--select-function=entry', '--direct-call-closure'], check=True)
     unit, = units.glob('*.bc')
     extracted = subprocess.check_output(['llvm-dis-18', unit, '-o', '-'], text=True)
     assert '!source.boundary' in extracted and '@source_metadata_state = external global i64' in extracted
     packaged = tmp_path/'load.bc'
-    subprocess.run([build('../aot/census_unit.cpp'), unit, 'entry', packaged], check=True)
+    subprocess.run([toolchain.path('test-aot-census_unit'), unit, 'entry', packaged], check=True)
     subprocess.run(['llc-18', '-mtriple=bpf', '-stack-size-section', '-filetype=obj',
                     packaged, '-o', obj], check=True)
     records = [json.loads(line) for line in subprocess.check_output(
-        [build('whole_kernel/source_ownership.cpp'), old, current], text=True).splitlines()]
+        [toolchain.path('test-whole_kernel-source_ownership'), old, current], text=True).splitlines()]
     prior = {r['function']: r for r in records if r['input'] == str(old)}
     changed = {r['function'] for r in records if r['input'] == str(current) and
                r['source_checksum'] != prior[r['function']]['source_checksum']}
@@ -907,9 +908,9 @@ def test_section_metadata_jit_link_and_execution(request, tmp_path):
         ('native.o','source.bc','lowered.bc','load.bc','program.o'))
     subprocess.run(['clang-18','-O2','-g','-ffunction-sections','-c',source,'-o',native],check=True)
     subprocess.run(['clang-18','-target','bpf','-O2','-g','-emit-llvm','-c',source,'-o',bitcode],check=True)
-    subprocess.run(['opt-18','-load-pass-plugin='+str(build('idioms/constant_loop_counts.cpp',plugin=True)),
+    subprocess.run(['opt-18','-load-pass-plugin='+str(toolchain.path('test-idioms-constant_loop_counts-plugin')),
         '-passes=ebpfos-scalar-computations,verify',bitcode,'-o',lowered],check=True)
-    subprocess.run([build('../aot/census_unit.cpp'),lowered,'scalar_boot',load],check=True)
+    subprocess.run([toolchain.path('test-aot-census_unit'),lowered,'scalar_boot',load],check=True)
     subprocess.run(['llc-18','-mtriple=bpf','-mcpu=v3','-stack-size-section','-filetype=obj',load,'-o',obj],check=True)
     origins=read_source_origins(obj)
     generated=[record for record in origins.values() if record['compiler_generated']]
@@ -922,7 +923,7 @@ def test_section_metadata_jit_link_and_execution(request, tmp_path):
     # cannot create new ones. All programs still load with the catalog join.
     placement=scalar/'native.elf'
     subprocess.run(['clang-18','-nostdlib','-no-pie','-Wl,-e,scalar_boot',native,'-o',placement],check=True)
-    catalog=json.loads(subprocess.check_output([build('component_link/link_units.cpp'),lowered,placement,'--components']))
+    catalog=json.loads(subprocess.check_output([toolchain.path('test-component_link-link_units'),lowered,placement,'--components']))
     entries=[dict(object=str(obj),program='__wk_load_test',target='scalar_boot',tier='auto',
         source_sections=['.init.text'],scope_records=dict(scalar_boot=dict(source_origins=origins)))]
     exported=export_fixture(scalar,scalar_output,kernel,supplied,native,entries,component_catalog=catalog)
@@ -950,7 +951,7 @@ def test_retained_mixed_lifetime_helper_jit_link_and_execution(request, tmp_path
     # Each independently packaged load sees only one caller. Its outlined
     # helper inherits init/ref text, but their final shared body is permanent.
     from tests.toolchain import build
-    compiler = os.environ.get('SECTION_SOURCE_COMPILER') or build('../aot/census_unit.cpp')
+    compiler = os.environ.get('SECTION_SOURCE_COMPILER') or toolchain.path('test-aot-census_unit')
     entries = []
     for name, family, value in [('boot', '.init.text', 11), ('resident', '.ref.text', 17)]:
         ir, load, program = (tmp_path/(name+suffix) for suffix in ('.ll', '.bc', '.o'))
@@ -1140,7 +1141,7 @@ def test_no_source_debug_info_exports_btf_and_calls_native(request, tmp_path):
     if not supplied or not codegen:
         pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER and WK_NATIVE_CODEGEN')
     compiler = (os.environ.get('SECTION_CENSUS_COMPILER') or os.environ.get('SECTION_SOURCE_COMPILER')
-                or build('../aot/census_unit.cpp'))
+                or toolchain.path('test-aot-census_unit'))
     source, load, obj = (tmp_path/n for n in ('source.ll', 'load.bc', 'program.o'))
     source.write_text('target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"\n'
         'target triple = "bpf"\n'
@@ -1181,7 +1182,7 @@ def test_guest_constant_import_executes_original_initializer(request, tmp_path):
     if not supplied or not codegen:
         pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER and WK_NATIVE_CODEGEN')
     compiler = (os.environ.get('SECTION_CENSUS_COMPILER') or os.environ.get('SECTION_SOURCE_COMPILER')
-                or build('../aot/census_unit.cpp'))
+                or toolchain.path('test-aot-census_unit'))
     _, provider, providers, native_names, resolved = prepare_source_constant_import(tmp_path)
     # One provider supplies both kinds of pending external. Data preparation
     # must not consume the function body needed by the following body import.
@@ -1195,7 +1196,7 @@ def test_guest_constant_import_executes_original_initializer(request, tmp_path):
                         'long root(long x){return literal[2]+retained_helper(x);}\n')
     subprocess.run(['clang-18', '-target', 'bpf', '-O1', '-g', '-S', '-emit-llvm',
                     source_c, '-o', source], check=True)
-    subprocess.run([build('../aot/source_imports.cpp'), source, resolved,
+    subprocess.run([toolchain.path('test-aot-source_imports'), source, resolved,
                     providers, native_names], check=True)
     # Compile the native oracle independently from C, including its original
     # initializer and callee, rather than reusing the composed LLVM body.
@@ -1237,8 +1238,8 @@ def test_in_place_guest_import_closure_executes_compiled_callees(request, tmp_pa
     native, units = prepare_opaque_source_units(tmp_path)
     component = dict(id='function:root', members=[row['function'] for row in json.loads(units.read_text())], entry_points=['root'],
                      entry_bindings=[dict(function='root', target='root')])
-    options = dict(units=units, linker=build('component_link/link.cpp'),
-        driver=build('whole_kernel/batch_driver.cpp'), packager=build('component_link/native_component.cpp'),
+    options = dict(units=units, linker=toolchain.path('test-component_link-link'),
+        driver=toolchain.path('test-whole_kernel-batch_driver'), packager=toolchain.path('test-component_link-native_component'),
         codegen=codegen)
     catalog = Components(dict(components=[component]))
     entries, exceptions = compile_components(catalog, None, tmp_path/'component', **options)
@@ -1288,12 +1289,12 @@ def test_optional_native_import_keeps_null_guard(request, tmp_path, kind):
     subprocess.run([*flags,'-emit-llvm','-c',source,'-o',original],check=True)
     plan=tmp_path/'component.json'
     plan.write_text(json.dumps(dict(members=['section_weak_import'],entry_points=['section_weak_import'])))
-    subprocess.run([build('whole_kernel/trusted_component.cpp'),original,plan,cut],check=True)
+    subprocess.run([toolchain.path('test-whole_kernel-trusted_component'),original,plan,cut],check=True)
     compiled=tmp_path/'compiled'
     rows=compile_source(cut,compiler,native,compiled,jobs=1)
     assert all(r['stage']=='compiled' for r in rows)
     unit=compiled/rows[0]['id']
-    subprocess.run([build('../aot/census_unit.cpp'),unit/'lowered.bc','section_weak_import',load],check=True)
+    subprocess.run([toolchain.path('test-aot-census_unit'),unit/'lowered.bc','section_weak_import',load],check=True)
     subprocess.run([codegen,'-stack-size-section',load,'-o',obj],check=True)
     entries=export_fixture(tmp_path,output,kernel,driver,native,
         [dict(object=str(obj),program='__wk_load_test',target='section_weak_import',tier='auto')])
@@ -1360,11 +1361,11 @@ unsigned long section_irq_region(unsigned long value){
     subprocess.run([os.environ.get('RT_NATIVE_PAHOLE','pahole'),'-J',native],check=True)
     subprocess.run([*flags,'-emit-llvm','-c',source,'-o',original],check=True)
     plan=tmp_path/'component.json';plan.write_text(json.dumps(dict(members=['section_irq_region'],entry_points=['section_irq_region'])))
-    subprocess.run([build('whole_kernel/trusted_component.cpp'),original,plan,cut],check=True)
+    subprocess.run([toolchain.path('test-whole_kernel-trusted_component'),original,plan,cut],check=True)
     compiled=tmp_path/'compiled';rows=compile_source(cut,compiler,native,compiled,jobs=1)
     assert all(r['stage']=='compiled' for r in rows)
     unit=compiled/rows[0]['id']
-    subprocess.run([build('../aot/census_unit.cpp'),unit/'lowered.bc','section_irq_region',load],check=True)
+    subprocess.run([toolchain.path('test-aot-census_unit'),unit/'lowered.bc','section_irq_region',load],check=True)
     text=subprocess.check_output(['llvm-dis-18',load,'-o','-'],text=True)
     assert 'asm sideeffect "cli"' in text and 'asm sideeffect "sti"' in text
     subprocess.run([codegen,'-stack-size-section',load,'-o',obj],check=True)
@@ -1380,7 +1381,7 @@ def test_native_provider_assembly_does_not_enter_bpf(request, tmp_path):
     if not supplied or not codegen:
         pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER and WK_NATIVE_CODEGEN')
     compiler = (os.environ.get('SECTION_CENSUS_COMPILER') or os.environ.get('SECTION_SOURCE_COMPILER')
-                or build('../aot/census_unit.cpp'))
+                or toolchain.path('test-aot-census_unit'))
     root_c, provider_c = tmp_path/'root.c', tmp_path/'provider.c'
     body = '__attribute__((noinline)) long imported_body(long x){return x*13;}\n'
     root_c.write_text('extern long imported_body(long);\n'
@@ -1401,7 +1402,7 @@ def test_native_provider_assembly_does_not_enter_bpf(request, tmp_path):
     subprocess.run(['ld.lld-18', '-r', *native_parts, '-o', native], check=True)
     names = tmp_path/'native.txt'; names.write_text('')
     providers = tmp_path/'providers.json'
-    importer = build('../aot/source_imports.cpp')
+    importer = toolchain.path('test-aot-source_imports')
     # A BPF provider owns its target assembly. Native and BPF providers reach
     # the same body importer; only the native assembly belongs to another ISA.
     control_c, control = tmp_path/'bpf-provider.c', tmp_path/'bpf-provider.bc'

@@ -1,3 +1,4 @@
+from tools import toolchain
 """Execute the retained native-source layout expressions as ordinary BPF."""
 import argparse
 import csv
@@ -42,13 +43,13 @@ def test_native_record_extent_guest(guest_arguments):
     run('native-source',['make','-s','-C',args.kernel_source.resolve(),
         'O='+str(args.kernel_build.resolve()),'LLVM=-18','M='+str(native),'native_record_extent.ll'])
     run('native-input',['llvm-as-18',native/'native_record_extent.ll','-o',work/'input.bc'])
-    plugin=build('whole_kernel/native_linkage_names.cpp',plugin=True)
+    plugin=toolchain.path('test-whole_kernel-native_linkage_names-plugin')
     run('native-link',['ld.lld-18','-r','--load-pass-plugin='+str(plugin),work/'input.bc',
         '-o',work/'native.o'],{**env,'EBPFOS_NATIVE_SOURCE_IR':str(work/'native-source.bc')})
     # Native DWARF/BTF must describe IPO's promoted register, while Source
     # retains its C owner and logical ABI independently.
     run('native-before',['ld.lld-18','-r',work/'input.bc','-o',work/'before.o'])
-    aot_plugin=build('../aot/function_sections.cpp',plugin=True)
+    aot_plugin=toolchain.path('test-aot-function_sections-plugin')
     run('aot-native-link',['ld.lld-18','-r','--save-temps',
         '--load-pass-plugin='+str(aot_plugin),work/'input.bc','-o',work/'aot.o'])
     for arm,expected in [('before',2),('native',1),('aot',1)]:
@@ -68,7 +69,7 @@ def test_native_record_extent_guest(guest_arguments):
         work/'data-only.bc','-o',work/'data-only.o'],
         {**env,'EBPFOS_NATIVE_SOURCE_IR':str(work/'native-source.bc')})
     assert (work/'native-source.bc').read_bytes()==captured
-    lowering=build('plan/x86_ir_pass.cpp',plugin=True)
+    lowering=toolchain.path('test-plan-x86_ir_pass-plugin')
     run('lower',['opt-18','-load-pass-plugin='+str(lowering),
         '-passes=p-x86-lower,verify',work/'aot.o.0.4.opt.bc','-o',work/'lowered.bc'])
     flags=['clang-18','-O2','-g','-gdwarf-5','-fshort-wchar']
@@ -76,7 +77,7 @@ def test_native_record_extent_guest(guest_arguments):
         '-I'+str(ROOT/'kernel/tools/lib'),'-emit-llvm','-c',here/'native_record_extent_program.c',
         '-o',work/'entry.bc'])
     run('link',['llvm-link-18',work/'lowered.bc',work/'entry.bc','-o',work/'linked.bc'])
-    subprograms=build('component_link/subprograms.cpp',plugin=True)
+    subprograms=toolchain.path('test-component_link-subprograms-plugin')
     run('exports',['opt-18','-mtriple=bpf','-load-pass-plugin='+str(subprograms),
         '-passes=ebpfos-component-subprograms,verify',work/'linked.bc','-o',work/'program.bc'])
     run('codegen',[args.codegen.resolve(),'-stack-size-section',work/'program.bc','-o',work/'program.o'])

@@ -1,3 +1,4 @@
+from tools import toolchain
 """Compile ownership from source, then verify and execute with its emitted tag."""
 import csv
 import gzip
@@ -35,16 +36,16 @@ def test_owned_type_compiler(request, tmp_path):
     run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', *includes, '-emit-llvm', '-c', source, '-o', bitcode], commands, output / 'build.json')
     env = dict(os.environ, EBPFOS_TYPE_BTF=str(before))
     prepared = tmp_path / 'prepared'
-    units = build('whole_kernel/batch_units.cpp')
+    units = toolchain.path('test-whole_kernel-batch_units')
     run_recorded([units, '--input', bitcode, '--out', prepared, '--prepare', '--preserve-source-bodies'], commands, output / 'build.json', env=env)
     extracted = tmp_path / 'units'
     run_recorded([units, '--input', prepared / 'linked.bc', '--out', extracted, '--select-function=control', '--direct-call-closure'], commands, output / 'build.json', env=env)
     inventory = list(csv.DictReader((extracted / 'functions-0.tsv').open(), delimiter='\t'))
     index = next(row['id'] for row in inventory if row['function'] == 'control')
     driven = tmp_path / 'driven.bc'
-    run_recorded([build('whole_kernel/batch_driver.cpp'), '--input', extracted / (index + '.bc'), '--entry', 'control', '--btf', before, '--out', driven], commands, output / 'build.json', env=env)
+    run_recorded([toolchain.path('test-whole_kernel-batch_driver'), '--input', extracted / (index + '.bc'), '--entry', 'control', '--btf', before, '--out', driven], commands, output / 'build.json', env=env)
     after = tmp_path / 'after.o'
-    run_recorded([build('whole_kernel/bpf_codegen.cpp'), driven, '-o', after], commands, output / 'build.json', env=env)
+    run_recorded([toolchain.path('test-whole_kernel-bpf_codegen'), driven, '-o', after], commands, output / 'build.json', env=env)
     loader = tmp_path / 'loader'
     run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json')
     guest(tmp_path / 'guest', output, image.resolve(),

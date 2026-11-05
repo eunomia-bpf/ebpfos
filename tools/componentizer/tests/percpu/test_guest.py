@@ -1,3 +1,4 @@
+from tools import toolchain
 """Execute the production per-CPU lowering on each of four guest CPUs."""
 import argparse
 import csv
@@ -25,9 +26,9 @@ def test_guest(guest_arguments):
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
     here = Path(__file__).resolve().parent
-    assembly = build('plan/x86_ir_pass.cpp', plugin=True)
-    bindings = build('idioms/koperation_bindings.cpp', plugin=True)
-    codegen = build('whole_kernel/bpf_codegen.cpp')
+    assembly = toolchain.path('test-plan-x86_ir_pass-plugin')
+    bindings = toolchain.path('test-idioms-koperation_bindings-plugin')
+    codegen = toolchain.path('test-whole_kernel-bpf_codegen')
 
     files = {}
     for mode in ['defined', 'external']:
