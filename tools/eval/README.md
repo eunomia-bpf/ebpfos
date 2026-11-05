@@ -24,6 +24,14 @@ replaced by a newer different-cohort diagnostic. The command imports only
 requested JSON members from retained raw archives into a small data cache;
 automatic test hooks reuse that cache. Finite runtime controls and retained
 component-container checks carry their scope, without whole-image promotion.
+Historical performance CSVs and their configurations are linked when the
+normalized performance function-check receipt is absent; recorded timings
+do not manufacture a test pass. Verified shares display the measured fraction,
+not the measurement job's pass verdict. Receipts predating `d5ace3408f` are
+marked `old rules, not comparable`; later reads of retained inputs without a
+recorded commit do not establish the new rules. Companion raw receipts may
+supply explicit identity, image and retained-input notes; repair/publication
+commits embedded in prose never fill a missing tested commit.
 The page is a local generated publication; commit its changed rows through
 the normal explicit-path Git workflow, without editing the results by hand.
 

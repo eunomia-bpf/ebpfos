@@ -38,6 +38,19 @@ or full-source per-view acceptance. [Cohort/scope regression](../../../results/m
 checks these joins, canonical selection, explicit cancellation, missing
 metadata and archive-cache refresh. No KVM execution is repeated.
 
+The operator's performance/table correction extends this same reader, with
+no new measurement or guest run. The performance row links retained rung1
+application, rung2 native/AOT and scoped use-case timing/comparison artifacts,
+and identifies missing function-check metadata instead of inventing a pass.
+Verified shares display fractions; receipts before the recorded NORULE
+boundary `d5ace3408f` say `old rules, not comparable`. Rung4 A/B and rung5 B
+use their existing acceptance/validation, owner and compressed guest-command
+receipts for timestamps, actual image identities and retained-input notes.
+Those receipts do not record exact tested repository or kernel commits, so
+those fields remain unrecorded. Repair hashes in input notes are not tested
+identities. The expanded existing focused publication test passes:
+[operator-fixes-junit.xml](../../../results/measure-function-table/operator-fixes-junit.xml).
+
 Limits: older receipts often omit tested commits, execution dates or freshness.
 Those fields remain unrecorded; current Git HEAD never fills a historical
 guest identity. Archives without an available per-check receipt are not read

@@ -431,7 +431,7 @@ class Measurement(unittest.TestCase):
             measured = root/'experiments/measure/rungs/01-minimal/today'
             measured.mkdir(parents=True)
             (measured/'result.json').write_text(json.dumps(dict(status='passed',
-                stage='verification', definition_image='native', raw=str(raw), timestamp='2026-11-07T00:00:00+00:00')))
+                stage='verification', definition_image='native', raw=str(raw), timestamp='2026-11-04T00:00:00+00:00')))
             (measured/'config.json').write_text(json.dumps(dict(measurement_rung='01-minimal')))
             (measured.parent/'today.csv').write_text('record,metric,value,cause\nsummary,definitions,2,\nsummary,verified,0,\n')
             functions.refresh(root)
@@ -532,6 +532,7 @@ class Measurement(unittest.TestCase):
             functions.refresh(root)
             self.assertIn('Performance baseline | timings recorded; function-check receipt missing', output.read_text())
             self.assertIn('tested commits, run elapsed time and input freshness unrecorded', output.read_text())
+            self.assertIn('Rung 1 verified share | 0/2; old rules, not comparable', output.read_text())
             self.assertEqual(functions.measurement_rules(root, dict(timestamp='2026-11-04T00:00:00+00:00')),
                              'old rules, not comparable')
             self.assertEqual(functions.measurement_rules(root, dict(timestamp='2026-11-07T00:00:00+00:00')),
