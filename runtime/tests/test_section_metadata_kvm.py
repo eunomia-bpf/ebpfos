@@ -185,11 +185,12 @@ def prepare_opaque_source_units(tmp_path):
     source = tmp_path/'opaque.c'
     source.write_text('struct opaque;\n'
         'extern unsigned long _copy_from_user(void *,const void *,unsigned long);\n'
+        'extern _Bool is_vmalloc_addr(const void *);\n'
         '__attribute__((noinline)) long helper(long x,struct opaque *p,_Bool b)'
         '{return x*13+(p?1:0)+(b?0:1);}\n'
         'static __attribute__((noinline)) long *stack_view(long * volatile *p){return *p;}\n'
         '__attribute__((noinline)) long *idle_view(void *p){return (long *)p+1;}\n'
-        'long root(long x){long value=x;long *slot=&value;return helper(*stack_view(&slot),0,1)+7+_copy_from_user(0,0,0);}\n')
+        'long root(long x){long value=x;long *slot=&value;return helper(*stack_view(&slot),0,1)+7+_copy_from_user(0,0,0)+is_vmalloc_addr(0);}\n')
     native = tmp_path/'native.o'
     subprocess.run(['clang-18','-O1','-g','-ffunction-sections','-c',source,'-o',native],check=True)
     debug = """
@@ -219,6 +220,7 @@ def prepare_opaque_source_units(tmp_path):
     caller = """declare !dbg !10 fastcc i64 @helper(i64, ptr, i1 zeroext)
 declare !dbg !23 ptr @stack_view(ptr)
 declare i64 @_copy_from_user(ptr, ptr, i64)
+declare zeroext i1 @is_vmalloc_addr(ptr)
 define i64 @root(i64 %x) !dbg !11 {
  %slot = alloca i64
  store i64 %x, ptr %slot
@@ -229,7 +231,10 @@ define i64 @root(i64 %x) !dbg !11 {
  %v = call fastcc i64 @helper(i64 %value, ptr null, i1 zeroext true), !dbg !12
  %r = add i64 %v, 7
  %copy = call i64 @_copy_from_user(ptr null, ptr null, i64 0), !dbg !12
- %sum = add i64 %r, %copy
+ %first = add i64 %r, %copy
+ %flag = call zeroext i1 @is_vmalloc_addr(ptr null), !dbg !12
+ %wide = zext i1 %flag to i64
+ %sum = add i64 %first, %wide
  ret i64 %sum
 }
 !10 = !DISubprogram(name: "helper", scope: !2, file: !2, line: 1, type: !7, spFlags: 0)
@@ -1301,6 +1306,7 @@ def test_in_place_guest_import_closure_executes_compiled_callees(request, tmp_pa
     execute_pair(tmp_path, output, kernel, native, linked,
         '#include <stdio.h>\nextern long root(long);\n'
         'unsigned long _copy_from_user(void *to,const void *from,unsigned long n){return 0;}\n'
+        '_Bool is_vmalloc_addr(const void *p){return 0;}\n'
         'int main(void){for(long x=-41;x<53;x++)if(root(x)!=x*13+7)return 1;'
         'puts("compiled private-convention callee agrees with native");return 0;}\n')
 
