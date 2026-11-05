@@ -2339,3 +2339,64 @@ the pre-edit recipe, not a passing execution. Raw data is under
 /var/tmp/tree-backlog032 and may retire after this extract is pushed; all
 retained SECTION inputs stay in place. The final code and recipe pass focused
 checks; no host-test count increase or full test invocation occurs.
+
+## REVIEW-098: remove the unused per-component resume layer
+
+The approved row still holds: no repository production caller enables
+compile_components(resume=True); only two tests use that lower cache. The
+existing compile_catalog owns completed-window reuse and interrupted-window
+archival/rebuild. Simply forwarding the flag would not reuse the interrupted
+component receipts, because the window owner first moves their entire directory.
+This row therefore takes the approved deletion alternative. Sourcee8142f039f
+removes the unused parameter, completion-result JSON writes and object-presence
+cache gate. The original per-component compile timing remains. Production
+component compilation is fresh as before, and the window resume implementation
+is unchanged. No new compiler/runtime/verifier check is added or restored.
+
+The existing host case keeps its completed-window reuse check and replaces the
+lower-cache-only block with an interrupted-window recovery: remove the window
+completion receipts, resume through the production owner, and require both its
+archived old object and fresh usable entry object. The obsolete result.json
+assertion is removed. The existing positive KVM case compiles its closure once,
+then performs its original actual export/link/execution; only the lower-cache
+mock/resume block is removed. No test registration is added or deleted.
+
+All three changed implementation/test paths were clean before editing and have
+only TREE changes. Current rung6 census work remains running; its protected
+production census/export/whole-image modules are untouched. The changed
+whole-image file is the focused test, not a production worker module. LIVE's
+native_entry_slots.h draft can enter the maintained C++ tool builder; that
+foreign path is not edited or staged and the source commit carries its owner
+handoff. These are focused checks of actual shared inputs, not a clean-tree
+whole-image claim.
+
+| Focused result | Observation |
+|---|---|
+| Existing host component case before | 1 pass in183.05s including cold tool builds |
+| Same host case after | 1 pass in6.96s; completed-window reuse and interrupted-window archive/rebuild pass |
+| Existing real KVM component case before | 1 pass in114.44s |
+| Same real KVM case after | 1 pass in45.81s |
+| Actual before/after guest receipts | Both kernel JIT exports rc0; both Native/JIT executable pairs rc0 and equal stdout |
+| Resource preflight |21GiB available before baseline guest job;17GiB before changed guest job |
+
+Both KVM checks compose actual opaque source units, retain the compiled helper,
+export through the real kernel JIT, link its emitted code and execute the
+original94 signed-input comparison against native. Each test uses two guests:
+export and Native/JIT execution. It qualifies that finite compiled closure,
+not live replacement, universal equivalence, a complete image or measurement.
+Timings include tool compilation/cache state and are not a speed comparison.
+
+Committed runner698e83ec98 extends the existing backlog032.py selector instead
+of copying a harness. Sourcee8142f039f lets it honor an explicitly supplied
+private EBPFOS_TEST_TOOLS root before recipe application, so the after job can
+reuse immutable before tools while compiling its own fresh test products. The
+runner and updated code were committed before their jobs. The section recipe's
+retained image/exporter/backend are unchanged. Focused pytest disables the
+unrelated global autouse build and receipt-writer plugin; no shared TEST output
+is rewritten. No full make test, Source job or measurement is run.
+
+Reproduce with the existing host component test under --noconftest, then the
+committed section runner --mode after --test component and a private --output.
+Before/after roots under /var/tmp/tree-review098 retain separate actual outcomes
+and raw guest receipts. Their data may retire after this extract is pushed;
+retained SECTION inputs and other lanes' scratch stay untouched.
