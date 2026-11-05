@@ -90,7 +90,7 @@ def package():
     prepare(entries,output/'package')
     print('E4 package ready',flush=True)
 
-def measure():
+def measure(witness=False):
     import tempfile
     from tools.kvm_guest import guest
     command('controller-build',['clang-18','-O2','-static',HERE/'workload.c','-o',DATA/'controller'])
@@ -101,9 +101,9 @@ def measure():
         if match:files[match[1].lstrip('/')]=Path(match[1])
     for path in (SCRATCH/'candidate/package').iterdir():
         if path.is_file():files['candidate/'+path.name]=path.resolve()
-    for cycle in range(CONFIG['repetitions']):
-        for name in (('stock','support') if cycle%2==0 else ('support','stock')):
-            out=RAW/f'boot-{cycle:02d}-{name}';out.mkdir(exist_ok=True)
+    for cycle in ([99] if witness else range(CONFIG['repetitions'])):
+        for name in (('support',) if witness else (('stock','support') if cycle%2==0 else ('support','stock'))):
+            out=RAW/(('witness' if witness else 'boot')+f'-{cycle:02d}-{name}');out.mkdir(exist_ok=True)
             launch='''exec 2>/output/controller.stderr
 set -e
 /bin/busybox ln -s busybox /bin/sh
@@ -118,6 +118,14 @@ set +e
 echo $? > /output/controller.rc
 /bin/busybox dmesg > /output/dmesg
 '''
+            if witness:
+                tracing='''/bin/busybox mount -t tracefs tracefs /trace
+echo __x64_sys_pread64 > /trace/set_ftrace_filter
+echo function > /trace/current_tracer
+echo 1 > /trace/events/readahead/page_cache_ra_unbounded/enable
+'''
+                launch=launch.replace('set +e\n/controller',tracing+'set +e\n/controller')
+                launch=launch.replace('/bin/busybox dmesg','echo 0 > /trace/tracing_on\n/bin/busybox cat /trace/trace > /output/readahead.trace\n/bin/busybox dmesg')
             args=[]
             for _ in range(2):args+=['-drive','if=virtio,format=raw,readonly=on,cache=none,file='+str(DATA/'disk.raw')]
             command('memory-before-'+out.name,['free','-g'])
@@ -143,6 +151,6 @@ def summarize():
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('phase',choices=['setup','assets','package','measure','summarize'])
+    parser.add_argument('phase',choices=['setup','assets','package','witness','measure','summarize'])
     args=parser.parse_args()
-    {'setup':setup,'assets':assets,'package':package,'measure':measure,'summarize':summarize}[args.phase]()
+    {'setup':setup,'assets':assets,'package':package,'witness':lambda:measure(True),'measure':measure,'summarize':summarize}[args.phase]()

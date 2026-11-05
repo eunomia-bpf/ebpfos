@@ -24,7 +24,8 @@ int main(int argc,char **argv){if(argc==4&&!strcmp(argv[1],"hold")){char c='r';w
   int release=-1;pid_t owner=-1;if(arm==2){owner=publish(rep,&release);if(owner<0){fclose(out);return 3;}}
   sync();int f=open("/proc/sys/vm/drop_caches",O_WRONLY);write(f,"3",1);close(f);
   struct counters before[2]={stats("vda"),stats("vdb")};uint64_t start=clock_ns();pid_t children[2]={fio("a",mode,rep),fio("b",mode,rep)};
-  int status[2];uint64_t elapsed[2]={};for(int finished=0;finished<2;finished++){int st;pid_t done=waitpid(-1,&st,0);unsigned i=done==children[0]?0:1;status[i]=st;elapsed[i]=clock_ns()-start;}
+  fprintf(stderr,"cell rep=%d mode=%s a_pid=%d b_pid=%d\n",rep,mode,children[0],children[1]);
+  int status[2];uint64_t elapsed[2]={};int remaining=2;while(remaining){for(unsigned i=0;i<2;i++)if(!elapsed[i]&&waitpid(children[i],&status[i],WNOHANG)==children[i]){elapsed[i]=clock_ns()-start;remaining--;}if(remaining)usleep(100);}
   while(stats("vda").inflight||stats("vdb").inflight)usleep(1000);
   struct counters after[2]={stats("vda"),stats("vdb")};
   for(unsigned i=0;i<2;i++)fprintf(out,"%d,%s,%c,%llu,%llu,%llu,%d\n",rep,mode,'a'+i,(unsigned long long)elapsed[i],after[i].ios-before[i].ios,after[i].sectors-before[i].sectors,status[i]);fflush(out);
