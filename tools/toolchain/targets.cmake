@@ -7,6 +7,9 @@ find_program(KERNEL_MAKE make REQUIRED)
 file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/libbpf")
 file(GLOB libbpf_sources "${KERNEL_SOURCE}/tools/lib/bpf/*.[ch]"
                            "${KERNEL_SOURCE}/tools/lib/bpf/*.map")
+add_executable(uapi-unifdef EXCLUDE_FROM_ALL "${KERNEL_SOURCE}/scripts/unifdef.c")
+set_target_properties(uapi-unifdef PROPERTIES
+  RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/scripts" OUTPUT_NAME unifdef)
 set(exported_headers)
 foreach(header linux/bpf.h linux/byteorder/big_endian.h linux/byteorder/little_endian.h)
   set(output "${CMAKE_BINARY_DIR}/uapi/${header}")
@@ -15,8 +18,8 @@ foreach(header linux/bpf.h linux/byteorder/big_endian.h linux/byteorder/little_e
     COMMAND "${CMAKE_COMMAND}" -E make_directory "${parent}"
     COMMAND sh "${KERNEL_SOURCE}/scripts/headers_install.sh"
             "${KERNEL_SOURCE}/include/uapi/${header}" "${output}"
-    WORKING_DIRECTORY "${KERNEL_SOURCE}"
-    DEPENDS "${KERNEL_SOURCE}/include/uapi/${header}"
+    WORKING_DIRECTORY "${CMAKE_BINARY_DIR}"
+    DEPENDS uapi-unifdef "${KERNEL_SOURCE}/include/uapi/${header}"
             "${KERNEL_SOURCE}/scripts/headers_install.sh" VERBATIM)
   list(APPEND exported_headers "${output}")
 endforeach()
