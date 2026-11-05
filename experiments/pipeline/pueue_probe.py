@@ -297,14 +297,70 @@ def adapter(args):
         client(root, 'shutdown')
 
 
+
+def export_replay(args):
+    import importlib.util, tempfile, tarfile, traceback
+    command = json.loads(args.command.read_text())[3:]
+    for option, value in [('--run', args.root/'run'), ('--output', args.root/'objects'),
+                          ('--kernel-image', args.kernel_image)]:
+        if value is not None:
+            command[command.index(option)+1] = str(value)
+    command = [arg for arg in command if arg != '--collect-only']
+    args.root.mkdir(parents=True, exist_ok=True)
+    if args.arm:
+        if args.guest_source:
+            spec = importlib.util.spec_from_file_location('tools.kvm_guest',
+                args.guest_source/'__init__.py', submodule_search_locations=[str(args.guest_source)])
+            module = importlib.util.module_from_spec(spec)
+            sys.modules['tools.kvm_guest'] = module
+            spec.loader.exec_module(module)
+        from tools.aot import export
+        sys.argv = ['tools.aot.export', *command]
+        export.main()
+        return
+    root = Path.cwd()
+    revisions = [('before', subprocess.check_output(['git','rev-parse',args.revision], text=True).strip()),
+                 ('current', subprocess.check_output(['git','rev-parse','HEAD'], text=True).strip())]
+    rows = []
+    with tempfile.TemporaryDirectory(prefix='repro-guest-replay-') as temporary:
+        for arm, revision in revisions:
+            destination = Path(temporary)/arm
+            destination.mkdir()
+            process = subprocess.Popen(['git','archive',revision,'tools/kvm_guest'], stdout=subprocess.PIPE)
+            try:
+                with tarfile.open(fileobj=process.stdout, mode='r|') as archive:
+                    archive.extractall(destination, filter='data')
+            finally:
+                process.stdout.close()
+                if process.wait():
+                    raise RuntimeError('guest source export failed')
+            argv = [sys.executable,'-m','experiments.pipeline.pueue_probe','export-replay',
+                '--arm','--root',str(args.root/arm),'--command',str(args.command.resolve()),
+                '--guest-source',str(destination/'tools/kvm_guest')]
+            if args.kernel_image:
+                argv += ['--kernel-image', str(args.kernel_image.resolve())]
+            with (args.root/(arm+'.log')).open('w') as log:
+                rc = subprocess.run(argv, stdout=log, stderr=subprocess.STDOUT).returncode
+            rows.append(dict(arm=arm, guest_commit=revision, returncode=rc))
+            (args.root/'comparison.json').write_text(json.dumps(rows,indent=2)+'\n')
+    print(json.dumps(rows))
+
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest='mode', required=True)
-    for mode in ('probe', 'task', 'callback', 'adapter', 'limit-task'):
+    for mode in ('probe', 'task', 'callback', 'adapter', 'limit-task', 'export-replay'):
         sub = modes.add_parser(mode)
         sub.add_argument('--root', type=Path, required=True)
         if mode in ('probe', 'adapter'):
             sub.add_argument('--raw', type=Path, required=True)
+        elif mode == 'export-replay':
+            sub.add_argument('--command', type=Path, required=True)
+            sub.add_argument('--kernel-image', type=Path)
+            sub.add_argument('--revision', default='a7dc517ece^')
+            sub.add_argument('--guest-source', type=Path)
+            sub.add_argument('--arm', action='store_true')
         elif mode == 'task':
             sub.add_argument('--label', required=True)
             sub.add_argument('--gate', type=Path)
