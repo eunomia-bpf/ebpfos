@@ -262,6 +262,9 @@ def extern_probe(inputs, raw, scratch):
     out = inputs/'extern-probe'
     run_step(raw, 'extern-compose', [sys.executable, '-m', 'runtime.link.image_source',
         '--config', str(inputs/'extern-probe.json'), '--out', str(out)], minimum_memory=12)
+    # This retained diagnostic exporter predates gzip object intake. Use the
+    # existing ordinary-ELF preparation mode; complete runtime stays packed.
+    prepare(json.loads((out/'entries.json').read_text()), out)
     run_step(raw, 'extern-kvm', [sys.executable, '-m', 'tools.aot.export',
         '--files', str(out/'files.json'), '--driver', str(inputs.parent/'exporter/image_export'),
         '--kernel-image', str(inputs/'native.bzImage'), '--run', str(raw/'extern-kvm'),
