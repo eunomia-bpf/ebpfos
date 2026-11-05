@@ -519,14 +519,24 @@ private:
     for(auto &global:module.globals())for(bool pathIdentity:{false,true})
       if(auto key=bindingKey(global,true,pathIdentity,true))requested.insert(*key);
       else for(auto &[key,unit]:anonymousOrigins(global,pathIdentity))requested.insert(key);
+    std::set<std::string> requestedFiles;
+    for(const auto &key:requested)requestedFiles.insert(std::get<0>(key));
     for(auto &unit:context->compile_units()) {
-      const char *name=unit->getUnitDIE(false).getName(DINameKind::ShortName);
+      auto root=unit->getUnitDIE();
+      const char *name=root.getName(DINameKind::ShortName);
       const char *directory=unit->getCompilationDir();
       auto unitIdentity=filePath(name?name:"",directory?directory:"").value_or("");
       nativeUnits.insert(unitIdentity);
       auto *line=context->getLineTableForUnit(unit.get());
       if(!line)continue;
       bool pathIdentity=!line->Prologue.ContentTypes.HasMD5;
+      // Keep the complete unit inventory, but materialize a DIE tree only
+      // when one of its source files can occur in an existing requested key.
+      bool relevant=false;
+      for(uint64_t index=0;index<=line->Prologue.FileNames.size();++index)
+        if(auto file=nativeFile(root,line,index,pathIdentity);
+            file && requestedFiles.count(*file)) {relevant=true;break;}
+      if(!relevant)continue;
       std::function<void(DWARFDie,unsigned)> visit=[&](DWARFDie die,unsigned depth) {
         if(depth>128)return;
         // Native and BPF frontends need not both emit a static variable's

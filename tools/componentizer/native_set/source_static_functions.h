@@ -5,6 +5,7 @@
 #include "llvm/DebugInfo/DWARF/DWARFDebugLine.h"
 #include "llvm/DebugInfo/DWARF/DWARFDie.h"
 #include "llvm/Object/ObjectFile.h"
+#include <algorithm>
 #include <functional>
 #include <map>
 #include <set>
@@ -30,6 +31,8 @@ inline unsigned bindSourceStaticFunctions(llvm::Module &module,const char *image
     if(function.isDeclaration() && !function.isIntrinsic())
       if(auto source=key(function.getSubprogram()))requested.insert(*source);
   if(requested.empty() || !image || !*image)return 0;
+  std::set<std::string> requestedFiles;
+  for(const auto &source:requested)requestedFiles.insert(std::get<0>(source));
   auto object=object::ObjectFile::createObjectFile(image);
   if(!object){consumeError(object.takeError());return 0;}
   std::map<std::string,uint64_t> symbols;
@@ -53,6 +56,12 @@ inline unsigned bindSourceStaticFunctions(llvm::Module &module,const char *image
   for(auto &unit:context->compile_units()) {
     auto *line=context->getLineTableForUnit(unit.get());
     if(!line || !line->Prologue.ContentTypes.HasMD5)continue;
+    // No declaration key can match a file absent from this line table.
+    // Leave unrelated compilation units' DIE trees lazy in LLVM.
+    if(std::none_of(line->Prologue.FileNames.begin(),line->Prologue.FileNames.end(),
+        [&](const auto &file) {
+          return requestedFiles.count(file.Checksum.digest().str().str());
+        }))continue;
     std::function<void(DWARFDie)> visit=[&](DWARFDie die) {
       if(die.getTag()==dwarf::DW_TAG_subprogram &&
           !dwarf::toUnsigned(die.find(dwarf::DW_AT_declaration),0)) {

@@ -97,16 +97,18 @@ def main():
         def normalized(row, variant):
             return {key: (str(value).replace(str(folders[variant]), '$OUTPUT')
                           if isinstance(value, str) else value)
-                    for key, value in row.items() if key != 'object'}
+                    for key, value in row.items() if key not in ('object', 'lowering_cache_key')}
         comparisons.append(dict(id=before['id'], function=before['function'],
             stage_before=before['stage'], stage_after=after['stage'],
-            object_equal=objects_equal, record_equal=normalized(before, 'separate') ==
+            object_equal=objects_equal, cache_key_equal=before.get('lowering_cache_key') ==
+                after.get('lowering_cache_key'), record_equal=normalized(before, 'separate') ==
                                                         normalized(after, 'combined')))
     result = dict(metrics=metrics, comparisons=comparisons)
     (args.output/'comparison.json').write_text(json.dumps(result, indent=2)+'\n')
     print(json.dumps(dict(units=len(comparisons),
         object_mismatches=sum(not row['object_equal'] for row in comparisons),
         record_mismatches=sum(not row['record_equal'] for row in comparisons),
+        cache_key_changes=sum(not row['cache_key_equal'] for row in comparisons),
         metrics=metrics)), flush=True)
 
 
