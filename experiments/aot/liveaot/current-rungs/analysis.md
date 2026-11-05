@@ -2318,3 +2318,53 @@ are under results/live-scope/current-rungs/historical-export-diagnostic/;
 matching class inputs, phase receipts, actual guest/serial and failed transaction
 are under projected-formals/. The class recipe removed its finite scratch on
 exit. Active Source scratch and the queued Kbuild work remain below15GB total.
+
+### Refreshed Native cohort and toolchain blockers, 2026-11-05 UTC
+
+The next finite control uses a newly built Native kernel with the already
+removed callable-prototype refusal. Its actual optimized LTO input, original
+frontend optimizer inputs and both non-LTO Source modules are retained under
+/workspaces/LIVEAOT-inputs/coherent-abi/current-native. The updated committed
+qualifier derives the projected-formal class and private-provider closure anew
+from this Native BTF and every Source module; it borrows neither earlier unit
+IDs nor earlier callable names. It also builds the existing observer module
+against the matching Kbuild output. Native feature capture boots successfully.
+
+All85 selected units compile. Preparation passes68.674s and pools11.465s.
+Real Native KVM JIT/export passes17.374s, producing104 manifest entries,
+including19 compiler-created additional functions. This remains a finite class
+control with the rest of Linux native; it supplies no M4 coverage number.
+
+The first cold-link attempt exposed strict C11 in the shared CMake tool helper:
+Linux's x86 decoder uses GNU typeof. Commit42dc49b571 restores GNU extensions
+for that existing target. The retry exposed uncaptured declared test sources
+outside the fixed capture glob. Commita736722d828 makes the existing tool()
+source loop capture each declared source directly. Both fixes preserve other
+lanes' CMake edits and add no guards. The subsequent retry configures CMake and
+builds the decoder successfully, then reaches the production AOT linker.
+
+That linker now fails on an additional export named
+__wk_btf_5f7072696e746b2e656270666f732e76612e30
+(the BTF spelling of _printk.ebpfos.va.0). Its entry-33-1.o defines show_ldttss,
+not that declared function. The analogous va.2 entry-33-2.o also defines
+show_ldttss. Symbol inspection establishes an identity mismatch; it does not
+establish that their instruction bytes are the same. Raw link-retry2.log and
+all104 exported objects remain under current-projected-formals. The next repair
+is the generic subprogram export/link identity path. No renaming workaround,
+new refusal, stale export substitution or complete transaction was added.
+The current AOT image did not finish linking, so live publication and rollback
+were not reached and no live count was measured.
+
+The obsolete Source compilation against the earlier refusal-containing Native
+cohort was stopped after its compiler children exited. Its partial diagnostic
+rows are retained as coherent-abi/superseded-source.partial.jsonl.gz; its queued
+and intermediate outputs are regenerable with the existing whole-kernel
+compile-source command, the earlier Native image/compiler and its retained
+source-modules.json. They were removed rather than extended into a stale image.
+Finished node-local Kbuild scratch is also rebuildable: tools.aot.build with
+--native-only, this frozen kernel.config and a separate disposable Native output
+restores the normal Kbuild scaffolding; retain this cohort's Native objects and
+restore native-initcalls.lds for its retained-object link. Its Source/Native,
+compiler, prepared inputs, observer module and successful exports remain on the
+Workspace volume. The two toolchain build fixes are qualified; full-image and
+per-scope publication/restoration remain pending.
