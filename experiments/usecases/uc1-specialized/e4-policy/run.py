@@ -90,7 +90,7 @@ def package():
     prepare(entries,output/'package')
     print('E4 package ready',flush=True)
 
-def measure(witness=False):
+def measure(witness=False,stock_preflight=False):
     import tempfile
     from tools.kvm_guest import guest
     command('controller-build',['clang-18','-O2','-static',HERE/'workload.c','-o',DATA/'controller'])
@@ -99,11 +99,11 @@ def measure(witness=False):
     for line in subprocess.check_output(['ldd',str(DATA/'fio')],text=True).splitlines():
         match=re.search(r'(/\S+)',line)
         if match:files[match[1].lstrip('/')]=Path(match[1])
-    for path in (SCRATCH/'candidate/package').iterdir():
+    for path in (SCRATCH/'candidate/package').glob('*'):
         if path.is_file():files['candidate/'+path.name]=path.resolve()
-    for cycle in ([99] if witness else range(CONFIG['repetitions'])):
-        for name in (('support',) if witness else (('stock','support') if cycle%2==0 else ('support','stock'))):
-            out=RAW/(('witness' if witness else 'boot')+f'-{cycle:02d}-{name}');out.mkdir(exist_ok=True)
+    for cycle in ([99] if witness else [98] if stock_preflight else range(CONFIG['repetitions'])):
+        for name in (('stock',) if stock_preflight else ('support',) if witness else (('stock','support') if cycle%2==0 else ('support','stock'))):
+            out=RAW/(('preflight' if stock_preflight else 'witness' if witness else 'boot')+f'-{cycle:02d}-{name}');out.mkdir(exist_ok=True)
             launch='''exec 2>/output/controller.stderr
 set -e
 /bin/busybox ln -s busybox /bin/sh
@@ -151,6 +151,6 @@ def summarize():
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('phase',choices=['setup','assets','package','witness','measure','summarize'])
+    parser.add_argument('phase',choices=['setup','assets','package','stock-preflight','witness','measure','summarize'])
     args=parser.parse_args()
-    {'setup':setup,'assets':assets,'package':package,'witness':lambda:measure(True),'measure':measure,'summarize':summarize}[args.phase]()
+    {'setup':setup,'assets':assets,'package':package,'stock-preflight':lambda:measure(stock_preflight=True),'witness':lambda:measure(True),'measure':measure,'summarize':summarize}[args.phase]()
