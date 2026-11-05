@@ -57,6 +57,9 @@ def assets():
     command('fio-configure',['./configure'],cwd=fio)
     command('fio-build',['make','-j4'],cwd=fio)
     shutil.copyfile(fio/'fio',DATA/'fio')
+    fixture()
+
+def fixture():
     tree=SCRATCH/'tree';tree.mkdir(exist_ok=True)
     # mke2fs -d represents an all-zero payload as holes. Keep actual data blocks.
     with (tree/'payload').open('wb') as stream:
@@ -155,6 +158,6 @@ def summarize():
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('phase',choices=['setup','support','assets','package','stock-preflight','witness','measure','summarize'])
+    parser.add_argument('phase',choices=['setup','support','assets','fixture','package','stock-preflight','witness','measure','summarize'])
     args=parser.parse_args()
-    {'setup':setup,'support':lambda:setup(('support',)),'assets':assets,'package':package,'stock-preflight':lambda:measure(stock_preflight=True),'witness':lambda:measure(True),'measure':measure,'summarize':summarize}[args.phase]()
+    {'setup':setup,'support':lambda:setup(('support',)),'assets':assets,'fixture':fixture,'package':package,'stock-preflight':lambda:measure(stock_preflight=True),'witness':lambda:measure(True),'measure':measure,'summarize':summarize}[args.phase]()
