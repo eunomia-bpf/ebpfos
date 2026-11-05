@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -19,7 +20,11 @@ def measure(command, folder):
     environment = dict(os.environ, EBPFOS_SOURCE_CACHE=str(folder/'cache'))
     peak_rss = peak_guests = 0
     started = time.monotonic()
-    with (folder/'command.log').open('wb') as log, (folder/'memory.csv').open('w') as memory:
+    # QMP's AF_UNIX path must fit 108 bytes; the queue's long TMPDIR cannot.
+    # Both benchmark arms use an owned short directory, leaving guest code alone.
+    with tempfile.TemporaryDirectory(prefix='speed-a-',dir='/var/tmp') as scratch, \
+            (folder/'command.log').open('wb') as log, (folder/'memory.csv').open('w') as memory:
+        environment['TMPDIR'] = scratch
         writer = csv.writer(memory)
         writer.writerow(['seconds','rss_bytes','guests'])
         with subprocess.Popen(command, cwd=ROOT, env=environment,
