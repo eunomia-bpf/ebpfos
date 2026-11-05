@@ -1301,3 +1301,20 @@ tools/componentizer/migrate/contained_graph.cpp,main,union zero-state preconditi
 tools/componentizer/migrate/contained_graph.cpp,main,reverse migration requires default added-field value,e6972cfd9f8206bcdcc76e56e6d2bd22b68588a6
 tools/componentizer/btf/test_btf_cpp.py,main,ownership/type-version refusal-only assertions,e6972cfd9f8206bcdcc76e56e6d2bd22b68588a6
 tools/componentizer/btf/field_ownership.cpp,main,standalone field ownership/type-version checker disconnected,e22d46f644c48d06244981db72739da49ff496e2
+runtime/link/component_version.c,member_types,native member cannot be entry member,6e90e7dabc99c1540bda85be6f4a1276fdd61d8f
+runtime/link/component_version.c,rt_component_version_create,duplicate member name,6e90e7dabc99c1540bda85be6f4a1276fdd61d8f
+runtime/link/component_version.c,rt_component_version_create,duplicate entry member,6e90e7dabc99c1540bda85be6f4a1276fdd61d8f
+runtime/link/component_version.c,rt_component_version_add_target,target member must be entry,6e90e7dabc99c1540bda85be6f4a1276fdd61d8f
+runtime/link/component_version.py,ComponentVersion._open,nested operations table path refusal,6e90e7dabc99c1540bda85be6f4a1276fdd61d8f
+runtime/link/btf_slots.h,rt_btf_storage_variable,duplicate named variable,6e90e7dabc99c1540bda85be6f4a1276fdd61d8f
+runtime/link/btf_slots.h,rt_btf_storage_variable,duplicate section variable,6e90e7dabc99c1540bda85be6f4a1276fdd61d8f
+runtime/link/btf_slots.h,rt_btf_storage_variable,duplicate global variable,6e90e7dabc99c1540bda85be6f4a1276fdd61d8f
+runtime/link/btf_slots.h,rt_btf_storage_variable,same-name local/base-image allocation refusal,6e90e7dabc99c1540bda85be6f4a1276fdd61d8f
+tools/componentizer/native_set/record_adapters.cpp,main,generated BTF value-size static assertion,6e90e7dabc99c1540bda85be6f4a1276fdd61d8f
+tools/componentizer/native_set/record_adapters.cpp,main,generated BTF value-size static assertion,6e90e7dabc99c1540bda85be6f4a1276fdd61d8f
+tools/componentizer/plan/ops_bindings.cpp,main,generated operations record/field size and offset assertions,6e90e7dabc99c1540bda85be6f4a1276fdd61d8f
+tools/componentizer/plan/ops_bindings.cpp,main,generated operations prototype compatibility assertion,6e90e7dabc99c1540bda85be6f4a1276fdd61d8f
+tools/componentizer/plan/ops_bindings.cpp,main,generated owner table/view type and overlap assertions,6e90e7dabc99c1540bda85be6f4a1276fdd61d8f
+tools/componentizer/migrate/contained_graph.cpp,walk,empty-union option admission gate,6e90e7dabc99c1540bda85be6f4a1276fdd61d8f
+tools/componentizer/migrate/test_contained_graph.py,main,"refusal assertions for default state, pointer zero, and const equality",6e90e7dabc99c1540bda85be6f4a1276fdd61d8f
+tools/componentizer/migrate/test_empty_union_graph.py,main,refusal assertions for union zero and const equality,6e90e7dabc99c1540bda85be6f4a1276fdd61d8f
