@@ -16,6 +16,43 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def submit_rung(args, *, root=ROOT, home=None):
+    import base64, hashlib
+    from tools.queue import HOME, submit
+    home = HOME if home is None else home
+    revision = subprocess.check_output(['git', 'rev-parse', args.commit],
+                                       cwd=root, text=True).strip()
+    patches = [Path(p).read_bytes() for p in args.patch]
+    if args.kernel_source.resolve() != (root/'kernel').resolve():
+        kernel = subprocess.check_output(['git', '-C', str(args.kernel_source),
+                                          'rev-parse', 'HEAD'], text=True).strip()
+        original = subprocess.check_output(['git', 'rev-parse', revision+':kernel'],
+                                           cwd=root, text=True).strip()
+        patches.append(('diff --git a/kernel b/kernel\nindex '+original+'..'+kernel+
+                        ' 160000\n--- a/kernel\n+++ b/kernel\n@@ -1 +1 @@\n-Subproject commit '+
+                        original+'\n+Subproject commit '+kernel+'\n').encode())
+    kernel_patches = [Path(p).read_bytes() for p in args.kernel_patch]
+    request = dict(commit=revision,
+                   patches=[hashlib.sha256(p).hexdigest() for p in patches],
+                   kernel_patches=[hashlib.sha256(p).hexdigest() for p in kernel_patches])
+    source_key = hashlib.sha256(json.dumps(request, sort_keys=True).encode()).hexdigest()
+    source = Path(home).parent/'snapshots'/source_key/'source'
+    argv = ['--rung', args.rung, '--jobs', str(args.jobs), '--out', str(args.out.resolve()),
+            '--kernel-source', str(source/'kernel')]
+    for name in ('raw', 'work'):
+        if getattr(args, name) is not None:
+            argv += ['--'+name, str(getattr(args, name).resolve())]
+    spec = dict(commit=revision, patches=[base64.b64encode(p).decode() for p in patches],
+                kernel_patches=[base64.b64encode(p).decode() for p in kernel_patches],
+                snapshot=str(source), python=sys.executable, source_state=str(source.parent/'source-state.json'),
+                argv=argv, priority=100-int(args.rung.split('-', 1)[0]))
+    identity, request = submit(spec, home=home)
+    print(json.dumps(dict(job=identity, state='submitted', snapshot=str(source),
+                          receipt=str(request.parent/'receipt.json'))))
+    return 0
+
+
+
 def configure(source, work, fragments):
     source, work = Path(source).resolve(), Path(work).resolve()
     work.mkdir(parents=True, exist_ok=True)
