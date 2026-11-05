@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Package compiler-selected resident bodies as one ordinary libbpf object.
 #include "../debug_linkage.h"
+#include "../native_import_names.h"
 #include "../../../runtime/link/entry_bpf.h"
 #include "private_subprograms.h"
 #include "llvm/BinaryFormat/Dwarf.h"
@@ -212,6 +213,8 @@ static int packageIR(const char *catalog, const char *input, const char *output)
     function.setSection(".ksyms");function.setDSOLocal(false);
     function.setVisibility(GlobalValue::DefaultVisibility);
     if (!function.hasExternalWeakLinkage()) function.setLinkage(GlobalValue::ExternalLinkage);
+    if (component_link::describePrivateSubprogram(function, true))
+      ebpfos::renameNativeImport(function, function.getName(), ebpfos::nativeImportTarget(function));
   }
   for (auto *function : resident) {
     if (!function->hasLocalLinkage()) continue;

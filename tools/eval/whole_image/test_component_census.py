@@ -117,6 +117,20 @@ def test_component_object_keeps_entries_and_private_members(tmp_path):
     assert 'section ".ksyms"' in boundary
     assert any(line.startswith('define ') and '@outlined_scalar(' in line
                for line in debug.splitlines())
+    # Assembly declarations can arrive without source DI. Reuse the physical
+    # declaration descriptor so the emitted import still has object BTF.
+    opaque = tmp_path/'opaque-import.ll'
+    opaque.write_text('target triple = "bpf"\n'
+        'declare i64 @native_without_debug(i64)\n'
+        'define i64 @root(i64 %x) section "component/root" {\n'
+        ' %r = call i64 @native_without_debug(i64 %x)\n ret i64 %r\n}\n')
+    selection.write_text(json.dumps(dict(members=['root'], entry_points=['root'])))
+    subprocess.run([options['packager'], '--ir', selection, opaque, packaged], check=True)
+    subprocess.run(['opt-18', '-passes=verify', packaged, '-disable-output'], check=True)
+    description = subprocess.check_output(['llvm-dis-18', packaged, '-o', '-'], text=True)
+    declaration = next(line for line in description.splitlines()
+                       if line.startswith('declare ') and '@native_without_debug(' in line)
+    assert '!dbg' in declaration and 'section ".ksyms"' in declaration
 
 
 def test_failed_member_makes_entire_component_native_and_retains_proof_failure():

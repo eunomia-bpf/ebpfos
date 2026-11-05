@@ -218,7 +218,7 @@ def prepare_opaque_source_units(tmp_path):
 """
     caller = """declare !dbg !10 fastcc i64 @helper(i64, ptr, i1 zeroext)
 declare !dbg !23 ptr @stack_view(ptr)
-declare !dbg !33 i64 @_copy_from_user(ptr, ptr, i64)
+declare i64 @_copy_from_user(ptr, ptr, i64)
 define i64 @root(i64 %x) !dbg !11 {
  %slot = alloca i64
  store i64 %x, ptr %slot
@@ -234,9 +234,6 @@ define i64 @root(i64 %x) !dbg !11 {
 }
 !10 = !DISubprogram(name: "helper", scope: !2, file: !2, line: 1, type: !7, spFlags: 0)
 !23 = !DISubprogram(name: "stack_view", scope: !2, file: !2, line: 3, type: !21, spFlags: 0)
-!33 = !DISubprogram(name: "_copy_from_user", scope: !2, file: !2, line: 1, type: !34, spFlags: 0)
-!34 = !DISubroutineType(types: !35)
-!35 = !{!3, !26, !26, !3}
 """
     provider = """define fastcc i64 @helper(i64 %x, ptr %p, i1 %b) !dbg !10 {
  %inline = call i64 @inline_add(i64 %x), !dbg !31
