@@ -214,3 +214,5 @@ replays all14 report tables and eight decoded roots from the same raw data;
 and compressed import failure remain separate from verifier outcomes.
 
 The October24 result-register replay repeated the `run.py` collision after a preparation refusal inserted RT helpers ahead of WK. Loading the census instruction counter and classifier from their explicit source files binds the intended helpers even when a caller has already cached an RT module by basename. The failed host traceback remains in `results/p-record-result-20261024/after.log`; no guest verdict is inferred from that attempt.
+
+The October29 A3b bisection setup repeated this with a new `tools/aot/bisect.py`: Kbuild ran the sibling `ld.py`, Python imported `random`, and `random` resolved its standard `bisect` import to that experiment runner. The resulting circular import stopped the host build before any guest. Rename the runner to `boot_bisect.py`; the raw traceback remains in `results/aotbisect-a3b/identity-build.log`. The repaired relink uses the captured native object and reaches boot-image compression. This setup failure is separate from the later native runtime-patch mismatch.

@@ -147,3 +147,10 @@ stale process-argument retention pin;24 host controls retain the unpublished
 successor behavior. The guard itself is unchanged.
 
 The [October26 scope preparation and CSVs](../../archive/experiments/compiler/p-verifier-scope-20261026/current-source/preparation/analysis.md) expose the same resource class inside focused argument readers. Two large readers end with SIGKILL; a completed reader reports a 7,601,944 KiB peak. This record has no host OOM attribution. Parsing retained output finds two truncated bitcode files, which remain raw with their diagnostics. Readers now process at most 256 units per process and reuse only parsed completed files or exact baseline inputs. The affected set comes from real imports, callbacks and event entries, while source closure stays separate. The sole WK census continues; these are option-class comparisons, not another full compiler census.
+
+The W2 completion census repeated the lost-session case: the yielded session
+could no longer be resumed and no census controller remained. Its completed
+rows and compiler inputs survived. The same run resumes through
+`run --resume-compilation`, with file-backed output and an independent process
+session; it does not create a second census or repeat completed compilation.
+`results/wk-20261029T024158Z/session-interruption.json.gz` retains the observation.

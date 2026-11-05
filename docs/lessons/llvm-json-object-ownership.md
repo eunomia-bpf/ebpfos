@@ -132,6 +132,14 @@ October24 [native assembly import discovery/CSV](../../archive/experiments/v-lin
 
 The [October27 V private-record epoch/CSVs](../../experiments/v-linking/private-record-epoch-20261027/analysis.md) repeats borrowed report storage in module-local names and exception messages. Own names with `.str()` and exceptions with `std::string(error.what())` before their inputs die; the malformed UTF-8 receipt remains a diagnostic. The corrected strict contract compares all 195 emitted functions, and its repeated reports parse before native compilation or KVM execution.
 
+F8's whole-image source join repeated the LLVM JSON borrowing error: an
+unresolved callee and a field-access operation retained StringRefs into function
+objects that were later moved. Serialization produced invalid UTF-8. Copy those
+strings, and own record names before inserting JSON fields. The failed output
+and corrected cross-unit source/CFG tests are in
+`results/formal-f8-derived/focused-source.log` and `focused-source-owned.log`.
+This fixes source metadata ownership; it grants no verifier or lifetime fact.
+
 LINK's binding reader repeated this failure while retaining optimized inline
 holders and source storage after releasing each LLVM module. Own record, global,
 holder and section names before keeping their JSON rows. The first host control

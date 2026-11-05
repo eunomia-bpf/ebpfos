@@ -12,6 +12,16 @@ KVM, its native `EX_TYPE_UACCESS` MOV oopsed at `native_load+0xf` on address
 zero. The two compiled programs had admitted, but their NULL input was never
 reached. Raw failure: `results/px3-untrusted-btf-faults-20261010-01/`.
 
+The same control mistake recurred during C6 on 2026-10-29. The native
+reference's NULL access oopsed despite a record pointing to the faulting
+instruction; the lookup diagnostic confirmed that record. Those failed
+controls remain in `results/asmjit/runtime-04/` through `runtime-06/`.
+Replacing NULL with the unmapped guard after a kernel `vmalloc` allocation
+let both native and JIT code take their ordinary type-1 fixup and return
+`-EFAULT` in `results/asmjit/runtime-07/`. That run completed the comparisons
+and exports, but its immediate module unload was busy; it is not evidence
+of clean teardown. The C6 report records the later lifecycle controls.
+
 ## Root cause
 
 The x86 `do_user_addr_fault` path checks SMAP for supervisor access to the
@@ -38,7 +48,7 @@ For P4 in [design.md](../design.md), preserve the source access protocol,
 address classification and exception continuation together. Use Linux's
 matching user/kernel access primitive when that is the source operation.
 Extending one successful kernel-address fixup to NULL would change its
-contract. No product verifier, JIT or KOperation was changed here.
+contract. The original P4 diagnostic changed no product verifier, JIT or KOperation.
 
 ## Notice it early
 

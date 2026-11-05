@@ -31,3 +31,14 @@ Record active clocksource, tick rate and quantization before interpreting a zero
 On October17 the [cold-inclusive horizon study](../../archive/experiments/eval/agent-evolution/task-agent-cold-horizon/preparation.md) exposed a launcher timeout fall-through:its ten1-second startup waits expired with tsc-early still active,but it launched the long controller anyway. Functional checks and12 graph releases passed;the strict before/after reader rejected tsc-early→tsc,so all timing from that attempt is excluded. The generic component launcher now waits up to60 seconds and skips workload launch unless its recorded initial clock is exactly tsc;the unchanged final readback still rejects later changes. This changes startup readiness only,not a verifier budget or clock implementation. Raw:`results/wk-task-agent-cold-horizon-20261017T143328Z/attempts/long-forward-clock-mismatch/`;the linked excluded-attempt CSV preserves real execution and the timing refusal.
 
 The October19 [equal-volume task-policy comparison](../../experiments/rt-live/groups-uniform-20261019-01-analysis.md) retains a distinct startup failure: native Linux could not calibrate TSC against PIT or HPET/PMTIMER, marked it unstable and stayed on HPET despite the requested reliable TSC. The existing60-second readiness loop skipped that workload; the compiled arm completed, but the entire pair receives no differential or timing credit. Six subsequent serial guest arms retain TSC before/after. Requested boot flags do not establish clock readiness. The existing strict check is unchanged; no verifier or timing budget changes. Raw:`results/rt-groups-uniform-20261019-01/observed/`.
+
+The October29 A3b bisection reused this timing policy for output comparisons.
+HPET selections exported `clock-not-ready` without launching BusyBox, and
+the first classifier incorrectly called them hangs. A completed archive
+did not mean the workload ran. Output-only bisection now requests
+`require_tsc=False`; ordinary timing callers retain the strict default and
+all runs still record their clocks. The paired KVM retry with both HPET
+bodies runs the four stable workloads and matches native Linux. Its timing
+fields support no cost claim. Original skipped archives and the corrected
+CSV classifications remain in `results/aotbisect-a3b/class-controls/`;
+the executed retry is in `results/aotbisect-a3b/output-clock-control/`.

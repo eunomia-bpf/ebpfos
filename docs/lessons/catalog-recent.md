@@ -13,3 +13,4 @@
 - [Private map ownership and userspace mappings](../../archive/lessons/component-map-mmap-ownership.md) — libbpf's implicit writable mapping blocked the first component program from owning its workspace.
 
 - [Lazy mm borrowers during kernel-half publication](../../archive/lessons/lazy-mm-kernel-half-publication.md) — A single mm user can still have kernel threads borrowing its kernel mappings.
+- [Removing the last rule still needs a mapping resolver](../../archive/lessons/view-removal-needs-cold-entry.md) — Restoring the syscall table alone bypassed L9's mapping rollback.

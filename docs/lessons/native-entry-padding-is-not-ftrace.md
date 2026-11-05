@@ -28,8 +28,9 @@ The [coalesced56-site class/CSVs](../../archive/experiments/p-asm-files/native-e
 
 The [RT link-gap repair](../../experiments/rt-live/link-gap-analysis.md) selected
 619 native slots, but three nocf_check bodies deliberately omitted ENDBR.
-The existing L1 reader rejected the complete table. Refuse NoCfCheck before
-changing attributes; do not weaken the reader's instruction contract. With
+The existing L1 reader rejected the complete table. The earlier NoCfCheck
+screen is superseded by the compiler-first rule and an offset-bearing table:
+reserve space independently of ENDBR and check the emitted slot at link time. With
 already-landed empty-fastcc support, the corrected current helper reserves629
 sites and all629 actual ENDBR/NOP prefixes match. Four selection tests and73
 host controls pass;90 newly reserved names switch and restore under separate

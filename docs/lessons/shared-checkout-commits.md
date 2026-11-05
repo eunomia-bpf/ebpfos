@@ -122,6 +122,15 @@ in this submodule. Checking its existing upstream and pushing
 `HEAD:refs/heads/ebpfos/v7.1.8` succeeds before the parent gitlink. No branch
 is created or switched; the failed push log remains in the raw evidence.
 
+W6’s source-import publication exposed a separate gitlink case in the same
+private-index helper. Committing the kernel pointer succeeded, then restoring
+the preserved index failed because the helper required a blob entry. A
+gitlink has mode `160000` and type `commit`. Apply the already-created commit to
+the shared index without touching worktree files, preserve foreign staged
+changes, and publish that commit once. The helper now retains either entry
+kind; the [real gitlink control](../../tools/eval/whole_image/test_owned_rows.py)
+also retains another staged path and dirty kernel work.
+
 A shared main checkout can have another lane’s paths staged or its push in flight. A plain commit after explicit staging can still include pre-existing staged work.
 
 SC's [regular clock check/CSV](../../experiments/sc-static-calls/NATIVE-REGULAR-20261012.md)
