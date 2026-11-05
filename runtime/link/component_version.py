@@ -520,8 +520,6 @@ class ComponentVersion:
         return ComponentLink(_check(function(self._open(), _text(module))), self.lib)
 
     def bind(self, *, scope='global', module=None, cgroup=None, epoch=False, state_families=(), context_contract=None):
-        if epoch and scope != 'global':
-            raise OSError(errno.EOPNOTSUPP, 'layout epochs require global binding')
         if scope == 'object':
             link_type = ComponentRuleLink if cgroup is not None else ComponentLink
             return link_type(_check(self.lib.rt_component_version_bind_objects(self._open(), _text(cgroup))), self.lib)

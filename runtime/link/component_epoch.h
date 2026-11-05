@@ -6,7 +6,7 @@ static int epoch_components(struct rt_component_version *const *versions,size_t 
  size_t total=0,at=0;
  
  for(size_t i=0;i<count;++i){
-  if(!versions[i]||versions[i]->table_count)return -EOPNOTSUPP;
+  if(!versions[i])return -EOPNOTSUPP;
   size_t entries=target_count(versions[i]);
   if(entries>UINT_MAX-total)return -E2BIG;
   total+=entries;
@@ -22,7 +22,6 @@ static int epoch_components(struct rt_component_version *const *versions,size_t 
                                      .fd=member->fd,.entry=1};
  }
  qsort(view->members,total,sizeof(*view->members),compare_member);
- for(size_t i=1;i<total;++i)if(!strcmp(view->members[i-1].name,view->members[i].name))return -EEXIST;
  return 0;
 }
 /* Order by the live journal, not component order or a newly supplied catalog.

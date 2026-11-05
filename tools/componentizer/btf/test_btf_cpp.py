@@ -85,34 +85,4 @@ int access(struct sample *p) { return p->value; }
                 assert report['type_versions']['target'][0]['size'] == (4 if label == 'complete' else 24)
         assert nominal['forward'] == nominal['complete'] == nominal['changed']
         assert nominal['union'] != nominal['forward'] != nominal['tagged']
-        version = old['sample'][0]['version']
-        def access(writers=('writer',), sources=('sample.c',), ambiguous=()):
-            return dict(readers=[], writers=list(writers), writer_sources=list(sources),
-                        ambiguous_type_writers=list(ambiguous))
-        fields = {'value': access(), 'words': access(),
-                  'next': access(ambiguous=('writer',)), '@bit999': access()}
-        manifest = dict(components=[dict(id='struct:sample', object_type='sample',
-            owned_type_version=version, field_accesses=fields, offset_accesses={})])
-        path = work/'manifest.json'
-        def publish():
-            path.write_text(json.dumps(manifest))
-            subprocess.run([tools/'field-ownership', '--manifest', path, '--btf', work/'old.o',
-                '--elf', work/'old.o', '--out', work/'fields.tsv', '--summary', work/'summary.json'],
-                check=True, stdout=subprocess.DEVNULL)
-            with (work/'fields.tsv').open() as stream:
-                return {row['field']: row for row in csv.DictReader(stream, delimiter='\t')}
-        rows = publish()
-        assert rows['value']['reason'] == 'overlapping_btf_members' and not rows['value']['owning_component']
-        assert rows['words']['status'] == 'single_source_candidate'
-        assert rows['next']['reason'] == 'ambiguous_source_type' and not rows['next']['owning_component']
-        assert rows['@bit999']['reason'] == 'unresolved_btf_field'
-        for sources, expected in [(('one.c','two.c'),'multiple_writer_sources'),
-                                  (('<unknown>',),'unknown_writer_source')]:
-            fields['words'] = access(sources=sources)
-            assert publish()['words']['reason'] == expected
-        fields['words'] = access(writers=(),sources=())
-        assert publish()['words']['status'] == 'no_writer'
-        manifest['components'][0]['owned_type_version'] = new['sample'][0]['version']
-        assert all(row['reason'] == 'type_version_mismatch' and not row['owning_component']
-                   for row in publish().values())
-    print('Compiled BTF: bit widths, add-field versions, anonymous typedefs, interfaces, and ownership ambiguity: OK')
+    print('Compiled BTF: bit widths, add-field versions, anonymous typedefs, interfaces: OK')

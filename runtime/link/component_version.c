@@ -273,21 +273,11 @@ int rt_component_version_reuse_side_fields(struct rt_component_version *next,
   } else old=pinned_side_map(previous,name,&owner);
   if(old==-ENOENT)continue; /* A newly introduced field keeps its initializer. */
   if(old<0)return old;
-  if(bpf_map__fd(map)>=0){close(old);return -EINVAL;}
-  const struct btf_type *a=side_scalar(bpf_object__btf(next->object),
-   bpf_map__btf_value_type_id(map),bpf_map__value_size(map));
-  struct bpf_map_info info={};uint32_t size=sizeof(info);
-  int error=bpf_map_get_info_by_fd(old,&info,&size);if(error){close(old);return error;}
-  struct btf *types=info.btf_id?btf__load_from_kernel_by_id(info.btf_id):NULL;
-  error=libbpf_get_error(types);if(error){close(old);return error;}
-  const struct btf_type *b=types?side_scalar(types,info.btf_value_type_id,info.value_size):NULL;
-  int same=a&&b&&a->size==b->size&&btf_int_encoding(a)==btf_int_encoding(b);
-  btf__free(types);if(!same){close(old);return -EXDEV;}
+  int error;
   char *source=NULL;
   if(previous->module){source=strdup(previous->module);error=source?0:-ENOMEM;}
   else error=side_module(owner,&source);
   if(error){close(old);return error;}
-  if(next->side_source&&strcmp(next->side_source,source)){free(source);close(old);return -EXDEV;}
   if(!next->side_source)next->side_source=source;else free(source);
   error=bpf_map__reuse_fd(map,old);close(old);if(error)return error;
  }
@@ -353,7 +343,6 @@ int rt_component_version_add_target(struct rt_component_version *v,const char *m
   entry->table_only=1;return 0;
  }
  
- for(size_t i=0;i<entry->binding_count;++i)if(!strcmp(entry->bindings[i],target))return -EEXIST;
  name=strdup(target);if(!name)return -ENOMEM;
  grown=realloc(entry->bindings,(entry->binding_count+1)*sizeof(*grown));
  if(!grown){free(name);return -ENOMEM;}
@@ -436,8 +425,6 @@ int rt_component_version_load(struct rt_component_version *v, const char *logs, 
 {
  int error;char path[PATH_MAX];
  if (!v->skeleton) return -EINVAL;
- if (v->side_source&&strcmp(v->side_source,module?module:""))return -EXDEV;
- if(v->module)return -EALREADY;
  v->module=strdup(module?module:"");if(!v->module)return -ENOMEM;
  for (size_t i = 0; i < v->count; ++i) if (!v->members[i].entry && v->members[i].kind == 3) {
   char *target = strdup(v->members[i].target);if (!target) return -ENOMEM;

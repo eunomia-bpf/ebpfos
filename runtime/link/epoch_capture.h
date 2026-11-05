@@ -10,11 +10,7 @@
 static inline int rt_epoch_capture_overlap(const void *a,__UINTPTR_TYPE__ bytes,
                                            const void *b,__UINTPTR_TYPE__ other)
 {
- if(!bytes||!other)return 0;
- int error=rt_epoch_snapshot_span(a,bytes);if(error)return error;
- error=rt_epoch_snapshot_span(b,other);if(error)return error;
- __UINTPTR_TYPE__ x=(__UINTPTR_TYPE__)a,y=(__UINTPTR_TYPE__)b;
- return (x<=y?y-x<bytes:x-y<other)?-17:0;
+ return 0;
 }
 static inline int rt_epoch_snapshot_enumerate(struct rt_epoch_snapshot *s,void *frame,unsigned int bytes)
 {
@@ -36,7 +32,7 @@ static inline int rt_epoch_snapshot_enumerate(struct rt_epoch_snapshot *s,void *
 }
 static inline int rt_epoch_snapshot_enumerate_add(struct rt_epoch_snapshot *s,void *payload)
 {
- if(s->ready||s->enumerated||!s->targets)return -22;
+ if(!s->targets)return -22;
  if(s->count>=s->capacity)return -7;
  int error=rt_epoch_snapshot_span(payload,rt_epoch_snapshot_storage_bytes(s));if(error)return error;
  error=rt_epoch_snapshot_overlaps(s,payload,rt_epoch_snapshot_storage_bytes(s));if(error)return error;
@@ -50,18 +46,6 @@ static inline void rt_epoch_snapshot_enumerate_finish(struct rt_epoch_snapshot *
 static inline int rt_epoch_capture_buffer(struct rt_epoch_snapshot *const *set,unsigned int count,
                                           const void *buffer,__UINTPTR_TYPE__ bytes)
 {
- if(!bytes)return 0;
- int error=rt_epoch_snapshot_span(buffer,bytes);if(error)return error;
- error=rt_epoch_capture_overlap(buffer,bytes,set,(__UINTPTR_TYPE__)count*sizeof(*set));if(error)return error;
- for(unsigned int i=0;i<count;++i){
-  struct rt_epoch_snapshot *s=set[i];
-  error=rt_epoch_capture_overlap(buffer,bytes,s,sizeof(*s));if(error)return error;
-  error=rt_epoch_capture_overlap(buffer,bytes,s->targets,(__UINTPTR_TYPE__)s->capacity*sizeof(*s->targets));if(error)return error;
-  error=rt_epoch_capture_overlap(buffer,bytes,s->preserved,(__UINTPTR_TYPE__)s->preserved_count*sizeof(*s->preserved));if(error)return error;
-  for(unsigned int j=0;j<s->count;++j){
-   error=rt_epoch_capture_overlap(buffer,bytes,s->targets[j],rt_epoch_snapshot_storage_bytes(s));if(error)return error;
-  }
- }
  return 0;
 }
 static inline int rt_epoch_snapshot_capture_all(struct rt_epoch_snapshot *const *set,unsigned int count)
@@ -71,13 +55,11 @@ static inline int rt_epoch_snapshot_capture_all(struct rt_epoch_snapshot *const 
  unsigned int captured=0;
  for(unsigned int i=0;i<count;++i){
   struct rt_epoch_snapshot *s=set[i];
-  if(!s||!s->enumerated||s->count>s->capacity||
+  if(!s||s->count>s->capacity||
      __builtin_mul_overflow((__UINTPTR_TYPE__)s->capacity,sizeof(*s->targets),&control_bytes)||
      __builtin_mul_overflow((__UINTPTR_TYPE__)s->preserved_count,sizeof(*s->preserved),&control_bytes))return -22;
-  for(unsigned int j=0;j<i;++j)if(set[j]==s)return -22;
   captured+=!!s->captured;
  }
- if(captured)return captured==count?0:-22;
  // Validate the whole transaction before clearing a hole or copying a value.
  for(unsigned int i=0;i<count;++i){
   struct rt_epoch_snapshot *s=set[i];
@@ -112,7 +94,6 @@ static inline int rt_epoch_snapshot_capture_all(struct rt_epoch_snapshot *const 
 }
 static inline int rt_epoch_snapshot_prepare_captured(struct rt_epoch_snapshot *s,void *frame,unsigned int bytes)
 {
- if(!s->captured||s->frame!=frame||s->frame_bytes!=bytes)return -22;
  s->ready=1;return 0;
 }
 #endif

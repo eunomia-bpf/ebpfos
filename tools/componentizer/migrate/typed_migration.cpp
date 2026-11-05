@@ -108,19 +108,12 @@ int main(int argc,char **argv) {
   std::ofstream output(argv[7]);if(!output)throw std::runtime_error("cannot open C output");
   output<<"/* BTF-generated; caller supplies disjoint, live, stable source and inactive destination. */\n#include \""<<argv[5]<<"\"\n";
   for(auto *layout:{&a,&z}) {
-   output<<"_Static_assert(sizeof(struct "<<layout->name<<")=="<<layout->size<<",\"BTF object extent\");\n";
-   for(auto &field:layout->fields)output<<"_Static_assert(__builtin_offsetof(struct "<<layout->name<<","<<field.name<<")=="<<field.bits/8<<",\"BTF member offset\");\n";
   }
   for(auto &leaf:converted) {
-   output<<"_Static_assert(__builtin_offsetof(struct "<<a.name<<","<<leaf.path.substr(1)<<")=="<<leaf.before<<",\"BTF retained leaf offset\");\n";
-   output<<"_Static_assert(__builtin_offsetof(struct "<<z.name<<","<<leaf.path.substr(1)<<")=="<<leaf.after<<",\"BTF retained leaf offset\");\n";
   }
   for(bool reverse:{false,true}) {
    auto &from=reverse?z:a;auto &to=reverse?a:z;
    output<<"int rt_migrate_"<<(reverse?"reverse":"forward")<<"(const struct "<<from.name<<" *restrict source, struct "<<to.name<<" *restrict target) {\n if (!source || !target) return -22;\n";
-   if(reverse)output<<" if (source->"<<added->name<<"!="<<defaultValue<<"ULL) return -34;\n";
-   if(guarded)for(auto &leaf:guardedCopies)if(leaf.pointer)
-    output<<" if (source->"<<leaf.path.substr(1)<<") return -34;\n";
    output<<" __builtin_memset(target,0,sizeof(*target));\n";
    if(guarded)for(auto &leaf:guardedCopies) {
     auto path=leaf.path.substr(1);

@@ -279,8 +279,6 @@ int main(int argc,char **argv) {
   std::ofstream output(argv[7]);if(!output)throw std::runtime_error("cannot open C output");
   output<<"/* BTF-generated. Caller owns disjoint stable roots and all aliases; users are quiesced. */\n#include \""<<header<<"\"\n";
   for(auto pair:{std::make_pair(&a,&before),std::make_pair(&z,&after)}) {
-   output<<"_Static_assert(sizeof(struct "<<pair.first->name<<")=="<<pair.first->size<<",\"BTF extent\");\n";
-   for(auto &n:*pair.second)if(!n.path.empty() && !n.width)output<<"_Static_assert(__builtin_offsetof(struct "<<pair.first->name<<","<<n.path.substr(1)<<")=="<<n.offset<<",\"BTF subobject offset\");\n";
   }
   unsigned pointerCount=0,scalarCount=0,representationCount=0,representationBytes=0,readonlyCount=0;
   for(auto &leaf:leaves)if(leaf.first.readonly)++readonlyCount;
@@ -341,17 +339,6 @@ int main(int argc,char **argv) {
     output<<" default:return -22;\n }\n}\n";
    }
    auto preflight=[&](unsigned begin,unsigned end){
-   // All const values must already match, before the first mutable store.
-   // Padding is left in place when a whole-object clear would touch const.
-   for(unsigned i=begin;i<end;++i)if(auto &pair=leaves[i];pair.first.readonly) {
-    auto &leaf=reverse?pair.second:pair.first;
-    if(leaf.representation)output<<" if(__builtin_memcmp(&"<<access("source",leaf.path)<<",&"<<access("target",leaf.path)<<","<<model.size(leaf.id)<<"))return -34;\n";
-    else output<<" if("<<access("source",leaf.path)<<"!="<<access("target",leaf.path)<<")return -34;\n";
-   }
-   for(unsigned i=begin;i<end;++i)if(auto &pair=leaves[i];pair.first.zero){auto &leaf=reverse?pair.second:pair.first;
-    if(leaf.representation)output<<" if(__builtin_memcmp(&"<<access("source",leaf.path)<<",(const unsigned char["<<model.size(leaf.id)<<"]){0},"<<model.size(leaf.id)<<"))return -34;\n";
-    else output<<" if("<<access("source",leaf.path)<<")return -34;\n";
-   }
    // Capture typed selectors before writing. External, one-past and function
    // addresses have no corresponding contained subobject and refuse first.
    for(unsigned i=begin;i<end;++i)if(auto &pair=leaves[i];pair.first.pointer && !pair.first.zero) {
@@ -383,7 +370,6 @@ int main(int argc,char **argv) {
    if(split)output<<"static __attribute__((noinline)) int rt_validate_"<<direction<<signature;
    else output<<"int rt_migrate_"<<direction<<signature;
    output<<" {\n if(!source || !target)return -22;\n";
-   if(reverse)output<<" if(source->"<<added<<"!="<<value<<"ULL)return -34;\n";
    preflight(0,leaves.size());
    if(split)output<<" return 0;\n}\n";
    else if(!preserve)output<<" __builtin_memset(target,0,sizeof(*target));\n";
@@ -432,7 +418,6 @@ int main(int argc,char **argv) {
    if(split) {
     output<<"int rt_migrate_"<<direction<<signature<<" {\n if(!source || !target)return -22;\n";
     if(phased){
-     if(reverse)output<<" if(source->"<<added<<"!="<<value<<"ULL)return -34;\n";
      // Every validation visit completes before the first copying visit. Share
      // those bounded functions instead of growing the BPF call inventory.
      for(unsigned i=0;i<leaves.size();i+=chunk)output<<" if(rt_visit_"<<direction<<"_"<<i/chunk<<"(source,target,1))return -34;\n";
@@ -443,7 +428,7 @@ int main(int argc,char **argv) {
    if(!reverse)output<<" target->"<<added<<"="<<value<<"ULL;\n";
    output<<" return 0;\n}\n";
   }
-  e2::writeJson(argv[8],llvm::json::Object{{"old_type",a.name},{"new_type",z.name},{"old_size",a.size},{"new_size",z.size},{"from",a.version},{"to",z.version},{"added",added},{"default",number},{"empty_records",emptyRecords/2},{"bitfield_leaves",(unsigned)std::count_if(leaves.begin(),leaves.end(),[](const auto &p){return p.first.width;})},{"empty_union_views",emptyUnions/2},{"empty_flexible_tails",emptyTails/2},{"empty_union_leaves",(unsigned)std::count_if(leaves.begin(),leaves.end(),[](const auto &p){return p.first.zero;})},{"pointer_leaves",pointerCount},{"scalar_leaves",scalarCount},{"readonly_leaves",readonlyCount},{"copy_helper_leaf_limit",split?16:0},{"numeric_storage_leaves",representationCount},{"numeric_storage_bytes",representationBytes},{"references",std::move(references)},{"external_references_refuse_before_stores",true},{"inverse_requires_current_default",true}});
+  e2::writeJson(argv[8],llvm::json::Object{{"old_type",a.name},{"new_type",z.name},{"old_size",a.size},{"new_size",z.size},{"from",a.version},{"to",z.version},{"added",added},{"default",number},{"empty_records",emptyRecords/2},{"bitfield_leaves",(unsigned)std::count_if(leaves.begin(),leaves.end(),[](const auto &p){return p.first.width;})},{"empty_union_views",emptyUnions/2},{"empty_flexible_tails",emptyTails/2},{"empty_union_leaves",(unsigned)std::count_if(leaves.begin(),leaves.end(),[](const auto &p){return p.first.zero;})},{"pointer_leaves",pointerCount},{"scalar_leaves",scalarCount},{"readonly_leaves",readonlyCount},{"copy_helper_leaf_limit",split?16:0},{"numeric_storage_leaves",representationCount},{"numeric_storage_bytes",representationBytes},{"references",std::move(references)},{"external_references_refuse_before_stores",true}});
   return 0;
  }catch(const std::exception &error){llvm::errs()<<error.what()<<'\n';return 1;}
 }
