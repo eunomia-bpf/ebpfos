@@ -41,7 +41,9 @@ def start(home=HOME):
             daemon=dict(callback='cd '+shlex.quote(str(ROOT))+' && '+callback))))
         state_path = home/'pueue/state.json'
         prior = json.loads(state_path.read_text()) if state_path.exists() else {}
-        subprocess.run(['pueued', '-c', str(home/'pueue.yml'), '-d'], check=True)
+        with (home/'pueued.log').open('ab') as log:
+            subprocess.run(['pueued', '-c', str(home/'pueue.yml'), '-d'], check=True,
+                           stdin=subprocess.DEVNULL, stdout=log, stderr=log)
         # pueued forks before its socket is ready.
         for attempt in range(100):
             try:
