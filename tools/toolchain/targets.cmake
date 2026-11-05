@@ -35,6 +35,7 @@ add_custom_command(OUTPUT "${CMAKE_BINARY_DIR}/libbpf/libbpf.a"
 endif()
 add_custom_target(libbpf DEPENDS "${CMAKE_BINARY_DIR}/libbpf/libbpf.a")
 add_custom_target(uapi DEPENDS ${exported_headers})
+add_dependencies(libbpf uapi)
 # CMake captures source contents before Ninja sees them. configure_file only
 # changes a captured file when its bytes change, including restored timestamps.
 set(TOOL_SOURCE "${CMAKE_BINARY_DIR}/source")
