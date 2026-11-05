@@ -39,9 +39,9 @@ def load(build,run,indices,number,work,cache=None,context=None,protocols=None,co
         files.update(FieldTables(run).stage(folder,indices,{i:files[str(i)+'.o']for i in indices},protocols))
     else:files.update(FieldTables(run).stage(folder,indices))
     ids=folder/'ids';ids.write_text('\n'.join(map(str,indices))+'\n');files['ids']=ids
-    one=folder/'one';one.write_text(ONE);files['one']=one
+    one=folder/'one';one.write_text(ONE.replace('packed_records=${2:-0}',f'packed_records={int(bool(packed_records))}'));files['one']=one
     launch=PREPARE
-    launch+=f'/bin/busybox xargs -P 4 -I {{}} /one {{}} {int(bool(packed_records))} < /ids\n'
+    launch+='/bin/busybox xargs -P 4 -n 1 /one < /ids\n'
     label='batch-'+str(number)
     guest(folder,run/'kvm',runner.image_binary(),files,launch,label,
           memory_mib=runner.GUEST_MEMORY_MB,timeout_seconds=1800,retire_staging=True)

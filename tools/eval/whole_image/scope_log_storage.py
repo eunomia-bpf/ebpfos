@@ -73,11 +73,11 @@ def main():
         '/bin/busybox dd if=/dev/zero bs=1048576 count=64 1>&2 2>/dev/null || exit 1\n'
         '/bin/busybox dd if=/dev/zero of="$2.verifier" bs=1048576 count=64 2>/dev/null || exit 1\n'
         '/bin/busybox echo \'{"transport_only":true,"payload_bytes":67108864}\' > "$2.json"\n')
-    one=work/'one';one.write_text(ONE.replace('/output','/output/records'))
+    one=work/'one';one.write_text(ONE.replace('packed_records=${2:-0}','packed_records=1').replace('/output','/output/records'))
     ids=work/'ids';ids.write_text('\n'.join(map(str,range(count)))+'\n')
     launch='''/bin/busybox mkdir /output/records
 /bin/busybox mount -t tmpfs -o size=384m tmpfs /output/records || exit 1
-/bin/busybox xargs -P 4 -I {} /one {} 1 < /ids
+/bin/busybox xargs -P 4 -n 1 /one < /ids
 /bin/busybox echo "$?" > /output/stress.rc
 /bin/busybox du -sk /output/records > /output/storage-kib
 '''
