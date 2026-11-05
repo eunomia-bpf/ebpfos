@@ -42,11 +42,41 @@ int main() {
   {Fixture f;f.regions[2].data.resize(7);refuse(f);}
   {Fixture f;f.regions[1].data.assign(4,0xff);refuse(f);}
   {Fixture f;f.regions[0].kind=NativeEntryRegion::Text;refuse(f);}
-  {Fixture f;f.regions[3].kind=NativeEntryRegion::Constant;refuse(f);}
-  {Fixture f;f.regions[3].data[0]=0x90;refuse(f);}
-  {Fixture f;f.regions[3].data[8]=0;refuse(f);}
-  {Fixture f;f.regions[3].data.resize(8);refuse(f);}
-  {Fixture f;f.regions[2].data.assign(8,0xff);refuse(f);}
+  {Fixture f;f.regions[3].kind=NativeEntryRegion::Constant;assert(f.run().empty());++controls;}
+  {Fixture f;f.regions[3].data[0]=0x90;assert(f.run().empty());++controls;}
+  {Fixture f;f.regions[3].data[8]=0;assert(f.run().empty());++controls;}
+  {Fixture f;f.regions[3].data.resize(8);assert(f.run().empty());++controls;}
+  // The original encoding comes from immutable metadata, not the jump
+  // currently installed in a reserved slot.
+  {Fixture f;
+   f.globals["ebpfos_native_entry_offsets"]={{0x1020,8}};
+   f.regions.push_back({0x1020,{0,0x40,0,0,0,0,0,0},NativeEntryRegion::Constant});
+   f.regions.push_back({0x4000,{4|ENTRY_NATIVE_CANONICAL_NOP},NativeEntryRegion::Constant});
+   f.regions[3].data[8]=0;
+   assert(f.run()==std::set<uint64_t>{0x3004});++controls;
+   f.regions[3].data[8]=8;assert(f.run().empty());++controls;
+  }
+  for(bool canonical:{false,true}) {
+   entry_native_slot slot{};slot.ip=0x1000;slot.target[0]=0x2000;slot.target[1]=0x3000;
+   slot.canonical_nop=canonical;
+   unsigned char code[5];
+   assert(entry_native_instruction(&slot,0,code));
+   assert(!std::memcmp(code,canonical?entry_native_emulation:entry_native_nop,5));
+   for(unsigned generation:{1u,2u}) {
+    assert(entry_native_instruction(&slot,generation,code));assert(code[0]==0xe9);
+   }
+   assert(entry_native_instruction(&slot,0,code));
+   assert(!std::memcmp(code,canonical?entry_native_emulation:entry_native_nop,5));++controls;
+  }
+  {Fixture f;f.regions[2].data.assign(8,0xff);assert(f.run().empty());++controls;}
+  // A body with no patch instruction cannot invalidate a different body.
+  {Fixture f;
+   f.regions[1].data[0]=2;
+   const unsigned char other[]={0,0x50,0,0,0,0,0,0};
+   f.regions[2].data.insert(f.regions[2].data.end(),other,other+8);
+   f.regions.push_back({0x5000,{0xc3},NativeEntryRegion::Text});
+   assert(f.run()==std::set<uint64_t>{0x3004});++controls;
+  }
   // Membership is a set. Repeated entries neither create authority nor add
   // sites; L1's ordinary membership scan has the same behavior.
   {Fixture f;f.regions[1].data[0]=2;auto a=f.regions[2].data;f.regions[2].data.insert(f.regions[2].data.end(),a.begin(),a.end());assert(f.run()==std::set<uint64_t>{0x3004});++controls;}
