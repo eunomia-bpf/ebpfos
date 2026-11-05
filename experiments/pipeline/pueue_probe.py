@@ -209,23 +209,88 @@ def probe(args):
     print(json.dumps(dict(raw=str(raw), observations=report)), flush=True)
 
 
+
+def limit_task(args):
+    import mmap, resource
+    limit = 20*1024**3
+    assert resource.getrlimit(resource.RLIMIT_AS) == (limit, limit)
+    with mmap.mmap(-1, 16*1024**3):
+        pass
+    try:
+        mmap.mmap(-1, 21*1024**3)
+    except OSError:
+        pass
+    else:
+        raise AssertionError('allocation exceeded address-space limit')
+    subprocess.run([sys.executable, '-c',
+        'import resource; assert resource.getrlimit(resource.RLIMIT_AS)==('+str(limit)+','+str(limit)+')'],
+        check=True)
+    print('20 GiB soft/hard and child inheritance; 16 GiB mapping fits; 21 GiB refused')
+
+
+def adapter(args):
+    from tools.jobs import client, start, submit
+    root, raw = args.root.resolve(), args.raw.resolve()
+    root.mkdir(parents=True, exist_ok=False)
+    raw.mkdir(parents=True, exist_ok=True)
+    def launch():
+        result = subprocess.run([sys.executable, '-m', 'tools.jobs', 'start',
+            '--home', str(root)], capture_output=True, text=True)
+        result.check_returncode()
+        assert not result.stderr, result.stderr
+    def receipt(request):
+        deadline = time.monotonic()+10
+        while not request.with_name('receipt.json').exists():
+            assert time.monotonic() < deadline, 'completion callback missing'
+            time.sleep(.05)
+        return json.loads(request.with_name('receipt.json').read_text())
+    try:
+        launch()
+        # Real CLI submission on the light group, without source export.
+        result = subprocess.run([sys.executable, '-m', 'tools.jobs', 'submit',
+            '--home', str(root), '--light', '--lane', 'REPRO',
+            '--cwd', str(Path.cwd()), '--', sys.executable, '-m',
+            'experiments.pipeline.pueue_probe', 'limit-task', '--root', str(root)],
+            check=True, capture_output=True, text=True)
+        first = json.loads(result.stdout)
+        client(root, 'wait', first['job'])
+        first_receipt = receipt(Path(first['receipt']).with_name('request.json'))
+        assert first_receipt['returncode'] == 0
+        # A vanished daemon leaves its socket behind, as at container loss.
+        pid = int(subprocess.check_output(['pgrep', '-f',
+            '^/usr/local/bin/pueued --config '+str(root/'pueue.yml')+'$'], text=True))
+        os.kill(pid, signal.SIGKILL)
+        launch()
+        identity, request = submit(dict(command=[sys.executable, '-m',
+            'experiments.pipeline.pueue_probe', 'limit-task', '--root', str(root)],
+            cwd=str(Path.cwd()), lane='REPRO', group='heavy', priority=1), home=root)
+        client(root, 'wait', identity)
+        second = receipt(request)
+        assert second['returncode'] == 0
+        (raw/'adapter.json').write_text(json.dumps(dict(first=first_receipt,
+            after_daemon_kill=second), indent=2)+'\n')
+        print('cold/stale-socket start without diagnostics; generic light/heavy, limits and post-restart callback: PASS')
+    finally:
+        client(root, 'shutdown')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest='mode', required=True)
-    for mode in ('probe', 'task', 'callback'):
+    for mode in ('probe', 'task', 'callback', 'adapter', 'limit-task'):
         sub = modes.add_parser(mode)
         sub.add_argument('--root', type=Path, required=True)
-        if mode == 'probe':
+        if mode in ('probe', 'adapter'):
             sub.add_argument('--raw', type=Path, required=True)
         elif mode == 'task':
             sub.add_argument('--label', required=True)
             sub.add_argument('--gate', type=Path)
-        else:
+        elif mode == 'callback':
             sub.add_argument('--task-id', required=True)
             sub.add_argument('--result', required=True)
             sub.add_argument('--exit-code', required=True)
     args = parser.parse_args()
-    globals()[args.mode](args)
+    globals()[args.mode.replace('-', '_')](args)
 
 
 if __name__ == '__main__':

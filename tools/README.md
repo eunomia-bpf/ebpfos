@@ -7,3 +7,17 @@ Start with [the job-to-module map](../docs/code-map.md) to find the implementati
 - [eval/](eval/README.md): evaluation commands and workload comparisons; command: `python3 -m tools.eval`.
 - [kvm_guest/](kvm_guest/): guest transport and process ownership.
 - [rt.py](rt.py): the command interface to [runtime/](../runtime/README.md).
+
+Every compile, export or guest command goes through Pueue:
+
+~~~sh
+python3 -m tools.jobs submit --heavy --lane NAME -- COMMAND ARGUMENTS...
+~~~
+
+Use `--light` for a focused job under 2 GiB. Heavy jobs share one slot.
+The command uses the current working directory; `--cwd /path/to/snapshot/source`
+selects an existing source snapshot instead. Each job and its descendants inherit
+an address-space limit of 20 GiB per process through `prlimit --as`.
+The submission prints the task ID and receipt path. Write that ID to the lane's
+existing `wait-job` file and end the turn; its loop uses `pueue wait` to resume it.
+`measure --rung` already submits itself, so invoke it directly.

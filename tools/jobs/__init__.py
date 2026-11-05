@@ -17,9 +17,10 @@ HOME = Path('/workspaces/store/queue')
 GIB = 1024 ** 3
 
 
-def client(home, *args):
+def client(home, *args, quiet=False):
     return subprocess.check_output(['pueue', '-c', str(Path(home)/'pueue.yml'),
-                                    *map(str, args)], text=True)
+                                    *map(str, args)], text=True,
+                                    stderr=subprocess.DEVNULL if quiet else None)
 
 
 def start(home=HOME):
@@ -27,7 +28,7 @@ def start(home=HOME):
     home.mkdir(parents=True, exist_ok=True)
     with file_lock(home/'submit.lock'):
         try:
-            client(home, 'status', '--json')
+            client(home, 'status', '--json', quiet=True)
             return
         except subprocess.CalledProcessError:
             pass
@@ -49,7 +50,7 @@ def start(home=HOME):
         # pueued forks before its socket is ready.
         for attempt in range(100):
             try:
-                client(home, 'status', '--json')
+                client(home, 'status', '--json', quiet=True)
                 break
             except subprocess.CalledProcessError:
                 time.sleep(.1)
@@ -78,7 +79,8 @@ def submit(spec, *, home=HOME):
             if task['label'] == key and 'Done' not in task['status']:
                 raise RuntimeError('key already queued: '+key+' (Pueue '+identity+')')
         request = home/key/'trials'/str(time.time_ns())/'request.json'
-        command = shlex.join([sys.executable, '-m', 'tools.jobs', 'run', str(request), '--home', str(home)])
+        command = shlex.join(['prlimit', '--as='+str(20*GIB)+':'+str(20*GIB), '--',
+                              sys.executable, '-m', 'tools.jobs', 'run', str(request), '--home', str(home)])
         identity = client(home, 'add', '--stashed', '--print-task-id', '--group',
                           spec.get('group', 'heavy'), '--priority', spec['priority'],
                           '--label', key, '--working-directory', ROOT, command).strip()
@@ -112,17 +114,21 @@ def run(request, home=HOME):
         with tempfile.NamedTemporaryFile(mode='w', dir=_atomic_path.parent, delete=False) as _atomic_stream:
             _atomic_stream.write(_atomic_text)
         os.replace(_atomic_stream.name, _atomic_path)
-        snapshot(ROOT, spec['commit'], Path(spec['snapshot']).parent,
-                 patches=[base64.b64decode(p) for p in spec['patches']],
-                 kernel_patches=[base64.b64decode(p) for p in spec['kernel_patches']])
-        argv = list(spec['argv'])
-        for name, path in [('work', home/key/'work'), ('raw', trial/'raw')]:
-            if '--'+name not in argv:
-                argv += ['--'+name, str(path)]
-        argv += ['--queue-job', str(trial)]
-        command = [spec['python'], '-m', 'tools.eval', 'measure', *argv]
+        if 'command' in spec:
+            command, cwd = spec['command'], spec['cwd']
+        else:
+            snapshot(ROOT, spec['commit'], Path(spec['snapshot']).parent,
+                     patches=[base64.b64decode(p) for p in spec['patches']],
+                     kernel_patches=[base64.b64decode(p) for p in spec['kernel_patches']])
+            argv = list(spec['argv'])
+            for name, path in [('work', home/key/'work'), ('raw', trial/'raw')]:
+                if '--'+name not in argv:
+                    argv += ['--'+name, str(path)]
+            argv += ['--queue-job', str(trial)]
+            command = [spec['python'], '-m', 'tools.eval', 'measure', *argv]
+            cwd = spec['snapshot']
         with (trial/'worker.log').open('ab') as log:
-            return subprocess.call(command, cwd=spec['snapshot'], stdout=log,
+            return subprocess.call(command, cwd=cwd, stdout=log,
                                    stderr=log, stdin=subprocess.DEVNULL,
                                    env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1'))
 
@@ -138,7 +144,7 @@ def callback(identity, home=HOME):
         return
     request = task_request(task)
     spec = json.loads(request.read_text())
-    receipt = dict(job=str(identity), key=spec['key'], snapshot=spec['snapshot'],
+    receipt = dict(job=str(identity), key=spec['key'], snapshot=spec.get('snapshot'), lane=spec.get('lane'),
                    task={name: task.get(name) for name in
                    ('command', 'path', 'group', 'priority', 'status')},
                    ended=time.time(), returncode=0 if 'Success' in str(task['status']) else 1)

@@ -1,16 +1,35 @@
-"""Pueue job start, callback adapter."""
+"""Submit commands to Pueue, or start jobs and their completion callback."""
 import argparse
+import json
 from pathlib import Path
-from . import HOME, callback, run, start
+from . import HOME, callback, run, start, submit
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['run', 'callback', 'start'])
-    parser.add_argument('job', nargs='?')
-    parser.add_argument('--home', type=Path, default=HOME)
+    actions = parser.add_subparsers(dest='action', required=True)
+    for action in ('run', 'callback', 'start', 'submit'):
+        sub = actions.add_parser(action)
+        sub.add_argument('--home', type=Path, default=HOME)
+        if action in ('run', 'callback'):
+            sub.add_argument('job')
+        elif action == 'submit':
+            group = sub.add_mutually_exclusive_group(required=True)
+            for name in ('heavy', 'light'):
+                group.add_argument('--'+name, dest='group', action='store_const', const=name)
+            sub.add_argument('--lane', required=True)
+            sub.add_argument('--cwd', type=Path, default=Path.cwd())
+            sub.add_argument('--priority', type=int, default=0)
+            sub.add_argument('command', nargs=argparse.REMAINDER)
     args = parser.parse_args()
-    if args.action == 'run':
+    if args.action == 'submit':
+        command = args.command[1:] if args.command[:1] == ['--'] else args.command
+        if not command:
+            parser.error('submit requires a command after --')
+        identity, request = submit(dict(command=command, cwd=str(args.cwd.resolve()),
+            lane=args.lane, group=args.group, priority=args.priority), home=args.home)
+        print(json.dumps(dict(job=identity, receipt=str(request.parent/'receipt.json'))))
+    elif args.action == 'run':
         return run(args.job, args.home)
     elif args.action == 'callback':
         callback(args.job, args.home)
