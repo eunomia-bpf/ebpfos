@@ -1,0 +1,5 @@
+phase,participant,selected_rule,program_id,identity,address,jit_body_bytes,stop_packet,rip,hardware_entry_hit,output_errors
+1,A,1,10,btf_function,0xffffffffa000014c,98,T05thread:01;,0xffffffffa000014c,1,0
+2,B,1,10,btf_function,0xffffffffa000014c,98,T02thread:01;,0xffffffff8186aed6,0,0
+3,A,0,10,btf_function,0xffffffffa000014c,98,T02thread:01;,0xffffffff8186aed6,0,0
+4,A,1,10,btf_function,0xffffffffa000014c,98,T05thread:01;,0xffffffffa000014c,1,0

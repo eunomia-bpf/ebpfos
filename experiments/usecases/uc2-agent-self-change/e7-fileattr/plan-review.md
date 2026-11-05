@@ -39,4 +39,6 @@ was running. The code now sends native Ctrl-C and consumes its stop reply before
 `D`, following [QEMU's all-stop handler](https://gitlab.com/qemu-project/qemu/-/raw/v8.2.2/gdbstub/gdbstub.c).
 The register choice follows [QEMU's x86-64 target description](https://raw.githubusercontent.com/qemu/qemu/v8.2.2/gdb-xml/i386-64bit.xml);
 packet operations use the [upstream GDB protocol](https://sourceware.org/gdb/current/onlinedocs/gdb.html/Packets.html).
-KVM capability and the actual observations remain to be established by the run.
+The completed gdb-witness-02 run establishes capability and the bounded observations; see result-review.md.
+
+The first real observer run exposed stale KVM registers: QEMU8.2.2 handle_get_reg reads cached state, whereas handle_read_all_regs calls cpu_synchronize_state. The observer now requests g before p10 and preserves both replies. The affected comparison was rerun in full; gdb-witness-01 earns no entry credit. This repairs the experiment observer without a product check.

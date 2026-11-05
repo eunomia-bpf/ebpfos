@@ -4,70 +4,102 @@
 
 Can a real coding agent improve its file metadata workload by changing an actually reached, already verified Linux function, through the compiler, normal verifier and scoped publisher, while a peer runs unchanged?
 
-**The compiler/normal-load/publication/workload/rollback path completed. No application gain is established.** The real lsattr application is slower in the median paired observation. This is a bounded use-case result, not a claim that arbitrary kernel changes are safe, a malicious-author boundary, or a stock-Linux speedup.
+**The path completes, and the changed JIT body is now directly observed in the selected scope. No application gain is established.** The real lsattr application is slightly slower in the median paired observation. This is a bounded use-case result, not arbitrary-change safety, a malicious-author boundary, or a stock-Linux speedup.
 
 ## Setup
 
-A function trace in the existing KVM per-scope image records exactly1,000 calls from workload PID71 to fileattr_fill_flags<-ext4_fileattr_get during1,000 FS_IOC_GETFLAGS calls. The first trace attempt used an incorrect trailing-space filter and stopped before its workload; trace2 fixes the filter and exits0. The published selection receipt is experiments/measure/rungs/01-minimal/2026-11-02-001.csv: this function compiled, ran as eBPF and verified. No25-target wait or W repair is involved.
+A function trace in the existing KVM per-scope image records exactly 1,000 calls from workload PID71 to fileattr_fill_flags<-ext4_fileattr_get during 1,000 FS_IOC_GETFLAGS calls. The initial trace used an incorrect trailing-space filter and stopped before its workload; trace2 fixes it and exits0. The published rung1 selection receipt is experiments/measure/rungs/01-minimal/2026-11-02-001.csv. That verified row selects the target; each candidate receives its own normal load. No W repair or target-list wait is involved.
 
-The retained AOTDEMO component-aot-fixed image is Linux7.1.8+ build#5, Oct31, with its matching vmlinux/native.o/Kbuild configuration. It already supports per-cgroup versions. The selected function's original body in this older image is native; its published rung1 receipt is from the separate Native49/AOT cohort and selects the target, not a claim about this image. The compiler profile is VERIFIER/rung1-current; current shared Python compiler/packager APIs drive it. A newer existing census-unit binary supplies the current source-object packaging interface; the old profile binary stopped at its obsolete command interface. These exact paths are in config.json/raw command records. These are retained compiler/image identities, not a pristine current-main kernel or a stock-Linux baseline. The normal verifier is the non-trusted BPF_PROG_LOAD path in this eBPFOS kernel; historical support/verifier changes and native callees remain in the trusted computing base.
+The retained AOTDEMO component-aot-fixed image is Linux7.1.8+ build#5, Oct31, with matching vmlinux/native.o/Kbuild inputs. It already supports per-cgroup versions. Its original target body is native; the published rung1 verified receipt belongs to the separate Native49/AOT cohort. The compiler profile is VERIFIER/rung1-current, driven by shared Python compiler/packager APIs. A newer retained census-unit binary supplies the source-object packaging interface. Exact paths are in config.json and raw commands. This is neither a pristine current-main kernel nor a stock-Linux baseline. “Normal verifier” means the non-trusted BPF_PROG_LOAD path of this retained eBPFOS kernel; historical support/verifier changes and native callees remain trusted.
 
-OMP18.16.0 fleet/local-small read the real source and the metadata-audit goal, investigated the actual flag definitions, wrote a C proposal and explanation, and ran its own arithmetic diagnostics. Its native fleet model ID is local-small, provider fleet. The observed mounted gateway base URL is the internal llm-gateway service; this E7 session did not establish a request to the public HTTPS endpoint. The raw session ID is01a1a81e-b8b4-706d-b6ec-14b61f6ab368. No model was asked for harmful code. The agent runs on the Workspace control plane and proposes for a guest workload tenant; this does not modify the model process's host kernel.
+OMP18.16.0 fleet/local-small read the real source and metadata-audit goal, investigated flag definitions, and wrote the C proposal and explanation. The actual native session is 01a1a81e-b8b4-706d-b6ec-14b61f6ab368. The observed gateway base is the internal llm-gateway service; this session does not establish a public HTTPS gateway request or a particular backend model. No harmful code was requested. The agent runs on the Workspace control plane and proposes for a guest tenant; the model process's host kernel is not modified.
 
-The candidate optimization replaces eight conditional updates of file_kattr.fsx_xflags with masked shifts and one store, preserving the other fields and the current flag mapping. The agent initially inverted its added BUILD_BUG_ON; the existing compiler refused that written draft with dontcall-error, and the agent corrected it itself. That is a compiler catch, not a verifier diagnosis of a memory/logic defect. The operator subsequently prohibited added checks and removed effects refusal: the added assertion was removed from the final proposal, and E7 no longer imports, calls, builds or runs verifier/. The ordinary Linux assertions in unrelated original functions remain unchanged. Old effects refusals are historical data only. A conditional-mask scratch draft and a assistant branch-hint diagnostic were not published or credited with gains.
+The proposal replaces eight conditional updates of file_kattr.fsx_xflags with masked shifts and one store, preserving the other fields and flag mapping. The agent initially inverted its added BUILD_BUG_ON; the existing compiler refused that written draft with dontcall-error, and the agent corrected it. That is a compiler catch, not a verifier diagnosis of a memory or logic defect. The operator then prohibited added checks: the assertion was removed from the final proposal. E7 does not import, call, build or run top-level verifier/, including the effects checker. Historical effects refusals remain historical. A conditional-mask scratch draft and a assistant branch-hint diagnostic were not published or credited with gains. proposals.csv distinguishes all of them.
 
-The guest source-submit process in cgroup A emits the exact committed proposal over the existing serial-artifact mechanism. The host uses the saved configured C frontend, shared compile_source/census preparation and normal-only exporter. The same object is subsequently loaded by image-link with --cgroup A; a verified cgroup rule selects it. BPF_LINK_UPDATE alternates original/selected predicates and closing the owner restores the original. No trusted retry is counted. No compiler/verifier/runtime admission rule or product wrapper was added.
+The cgroup A source-submit process sends the exact committed proposal through the existing serial artifact transport. The configured C frontend, shared compile_source/census preparation and normal-only exporter prepare it. image-link loads the same object and publishes it with --cgroup A. A verified cgroup rule selects the version. BPF_LINK_UPDATE alternates original/selected predicates, and closing the owner restores the original. No trusted retry receives verification credit. No compiler, verifier or runtime admission rule was added.
 
-A and a long-lived B peer share64ext4files and inherited open file descriptions. Half the files have NODUMP and 42 of 64 have NOATIME; ordinary extent flags remain. Both run real e2fsprogs lsattr -R and GETFLAGS/FSGETXATTR scans. Both keep working while source compilation/loading takes place. The workload compares complete lsattr output and metadata with its original observations. These are userspace experiment oracles, not production admission checks. The timing matrix has nine alternating-order pairs,20complete64-file application audits and262,144ioctls per cell, inside one boot. Tracing is absent during these timings.
+A and long-lived peer B share 64 ext4 files and inherited open file descriptions. Half the files have NODUMP and 42 of64 have NOATIME; ordinary extent flags remain. Both run real e2fsprogs lsattr -R plus GETFLAGS/FSGETXATTR scans. Both work during compilation/loading. Complete lsattr outputs and metadata are compared with original observations by userspace experiment oracles, not production admission checks.
 
-Code was committed before the new-policy runs: ba2276f821,2520d027ae and489e8ee0ad. The final raw run is results/uc2/e7-workload/mask-normal-03/. The single experiment adapter is run.py; earlier ad-hoc drivers were retired rather than retained under scratch/input paths.
+The completed run is results/uc2/e7-workload/gdb-witness-02/. Existing run.py, workload.c and proposal.c were committed before execution; observer commits are 93554c0ba8 and 9e6768ef61. Reproduce with:
+
+```sh
+python3 -u experiments/usecases/uc2-agent-self-change/e7-fileattr/run.py --witness --run <fresh-run-name>
+```
+
+Read free -g before starting a guest; this run had21GiB available. Guest memory was2GiB. No whole-image measurement was run.
+
+## Execution observation
+
+After normal admission and publication, the existing experiment adapter uses QEMU8.2.2's native GDB remote protocol and hardware execution breakpoint. Live program metadata identifies the exact fileattr_fill_flags BTF function in program10. Publisher fd75 independently reports prog_id10, prog_jited1 and verified_insns33. The publisher reports1verified/0trusted, and the live JIT metadata reports211total JIT bytes across2functions. The target body is98bytes at0xffffffffa000014c.
+
+The observer arms that entry on each phase, records the raw stop/RIP/bytes, removes it after the first hit or completed audit, and detaches before timings. B is parked outside its own diagnostic audit; A blocks while B audits. Participant attribution comes from these controlled phases, not the QEMU thread tag (a vCPU identity, not a Linux PID).
+
+| Controlled real lsattr audit | A rule | Stop | RIP at candidate entry | Output errors |
+|---|---:|---|---:|---:|
+| A, phase1 | selected | T05 trap | yes |0|
+| B, phase2 | selected | T02 manual stop after completed audit | no |0|
+| A, phase3 | original | T02 manual stop after completed audit | no |0|
+| A, phase4 | selected | T05 trap | yes |0|
+
+Both selected traps stop exactly at the BTF-resolved candidate entry with bytes f30f1efa0f1f4400000f1f00554889e5. The no-hit observations bound one complete64-file audit each; they do not prove universal noninterference or count all calls. witness.csv is the small extract; witness.json, live-programs.csv and publisher-fdinfo.txt retain raw correlation. Debugger detach returned OK. The subsequent timing matrix has nine alternating-order pairs,20complete audits and262,144ioctls per cell, with no debugger breakpoints attached.
+
+The first observer run, gdb-witness-01, had traps but inconsistent recorded RIP and earns no execution-witness credit. QEMU's single-register handler reads cached KVM state, while its all-register handler synchronizes it. The forward observer repair requests g before p10 and retains both raw replies. The affected matrix was rerun completely. This changes host experiment observation only, not admission or kernel execution rules. See the upstream [QEMU handlers](https://raw.githubusercontent.com/qemu/qemu/v8.2.2/gdbstub/gdbstub.c) and [x86-64 register description](https://raw.githubusercontent.com/qemu/qemu/v8.2.2/gdb-xml/i386-64bit.xml).
 
 ## Results
 
-| Observation | Result |
+| Observation, gdb-witness-02 | Result |
 |---|---:|
-| Candidate actual normal loads | Pass; initial load5 and publisher load10 |
-| Publisher counts |1verified,0trusted,0native,0pipeline bugs |
-| Compiled program instructions, original control -> candidate |235 ->211 |
-| Publication / restoration |1entry /1entry |
-| Controller / launch result |0 /0 |
-| Real application median paired selected/original time |1.286217 |
-| Real application original / selected median per20audits |54.861 /61.916ms |
-| Ioctl-loop median paired selected/original time |0.889210 |
-| Ioctl-loop original / selected median per262,144calls |42.474 /41.367ms |
-| Selected-process work during admission |6,147batches, each2,048checked ioctls plus1lsattr audit |
-| Peer checks, all phases / selected-phase label |13,791,232 /626,688ioctls |
-| Peer complete application audits |6,734 |
-| Observed selected / peer output errors |0 /0 |
-| Timed application audits |360 |
+| Normal verifier return code |0|
+| Publisher counts |1verified,0trusted,0native,0pipeline bugs|
+| Publication / restoration |1entry /1entry|
+| Controller / launch result |0 /0|
+| Candidate JIT size / target body size |211 /98bytes|
+| Publisher fdinfo verified_insns field |33|
+| Real application median paired selected/original time |1.026054|
+| Real application original / selected median per20audits |25.731 /26.422ms|
+| Faster selected application pairs |2of9|
+| Ioctl-loop median paired selected/original time |0.971483|
+| Ioctl-loop original / selected median per262,144calls |26.446 /26.042ms|
+| Faster selected ioctl pairs |6of9|
+| Selected work during admission |23,806batches|
+| Peer checked ioctls, all phases |47,036,416|
+| Peer selected-phase-labeled ioctls |694,272|
+| Peer regular application audits |22,967|
+| Additional controlled B audit |1|
+| Observed selected / peer output errors |0 /0|
+| Timed application audits |360|
 
-The application has three faster selected pairs of nine and is slower in the median paired observation. The loop has seven faster selected pairs of nine. Neither the lower instruction count nor the loop ratio proves an application benefit. Pair ratios and ratios of medians differ; the table explicitly labels them. The original and selected times move widely on this shared host. No time to first gain or amortization claim is available.
+Each admission-time batch contains1,024GETFLAGS,1,024FSGETXATTR and1lsattr audit. Peer phase labels are sampled before an entire scanner/application batch, which can straddle a rule update;694,272 is not exact wholly-selected exposure. The controlled peer pause is not a peer-latency result. No peer p50/p99 or E8 churn result is claimed.
 
-| Latency | Observation |
+| Latency, gdb-witness-02 | Observation |
 |---|---:|
-| C compile and packaging on host |24.917s |
-| Source submission -> first active metadata result |44.466s |
-| Publication owner launch -> ready |55.760ms |
-| Publication owner launch -> first metadata result |55.970ms |
-| Median of18 BPF_LINK_UPDATE calls |56.621us |
-| Rollback release -> owner exit |10.326ms |
+| Host C compile and packaging |35.189s|
+| Source submission -> first selected metadata result |39.582s|
+| Publication owner launch -> ready |46.936ms|
+| Publication owner launch -> first metadata result |47.136ms|
+| Median of18BPF_LINK_UPDATE calls |61.0815us|
+| Rollback release -> owner exit |0.841ms|
 
-Proposal-to-active includes source transport, compilation, packaging, initial normal load, object delivery and live publication through the first observed result. It excludes coding-agent generation, image/tool preparation, boot and initial file/oracle setup. Publication includes process launch and live load/link; rollback includes detach/retirement and owner wait. The restored selected process then checks65,536metadata calls; the peer completes three additional application/scanner batches in the restored phase. The selected process does not rerun a complete lsattr audit after detach, so its post-detach observation is the scanner. The working_during_admission_batches row in times.csv is a count, not nanoseconds.
+Proposal-to-active includes source transport, compilation, packaging, initial normal load, delivery and live publication through the first result. It excludes model generation, image/tool preparation, boot and initial oracle setup. Publication includes launch and live load/link. Rollback includes detach/retirement and owner wait. After detach A checks65,536metadata calls and one full lsattr audit; B completes7more regular scanner/application batches. working_during_admission_batches in times.csv is a count, not nanoseconds.
 
-The normal-only mask-normal-01 attempt stopped before verification because the outer agent's assertion-removal edit truncated the unrelated Linux translation-unit tail. That edit was repaired in a forward commit; it is not a naturally bad model proposal. Mask-normal-02 compiled and normally verified the final body and published it, then the optional fentry measurement hit a guest page fault in __arch_prepare_bpf_trampoline via arch_bpf_trampoline_size. This was removed, not repaired by adding a check; it does not diagnose the model proposal as defective. Earlier software/PMU sampling had too few samples for an execution witness, and kernel hardware breakpoints were unavailable in this image. Those diagnostics earn no gain or admission credit.
+The earlier completed mask-normal-03 application ratio was1.286217 and loop ratio0.889210. Host timing varies widely; neither that run nor this rerun establishes gain. Its235original/211candidate observations were previously mislabeled as BPF instruction counts: image_link.c prints jited_prog_len, so they are JIT byte lengths. That label is corrected in results.csv and the historical review. No source-only instruction reduction claim follows.
+
+## Failed and excluded work
+
+Mask-normal-01 stopped before verification because an outer assertion-removal edit truncated the unrelated Linux translation-unit tail. That forward-fixed editing failure is not a naturally bad model proposal. Mask-normal-02 normally verified and published, then optional fentry measurement faulted the retained guest in __arch_prepare_bpf_trampoline. That probe was removed rather than repaired with a new guard. Sparse sampling and unavailable in-guest hardware-breakpoint diagnostics earn no witness credit.
+
+A continuation coding request for vm_stat_account returned no C definition before its child was aborted. Its prompt's per-copied-VMA/frequency claims were unsupported: dup_mmap copies counters directly and uses the helper for VM_DONTCOPY subtraction. It earns no proposal, traced-workload or admission credit. Its unused static ranking helper was discarded. The completed observation reuses the actual model-written metadata proposal.
 
 ## Limits
 
-Normal verification establishes only what this retained verifier and its modeled call contracts enforce. It does not establish the correctness of the flag translation, shared algorithm invariants, locking, lifetime rules outside those contracts, or protection against malice. Effects refusal is not on the current path. No new unsafe proposal or negative fixture was authored.
+Normal verification establishes only what this retained verifier and modeled call contracts enforce. It does not prove flag-translation semantics, shared algorithm invariants, locking or lifetime rules outside those contracts, or protection from malice. Effects refusal is absent. No new unsafe proposal or negative fixture was authored, and no model-origin memory/locking/lifetime defect was diagnosed here. No defect-catching rate is claimed.
 
-The final run has actual normal-loader and publisher/restoration receipts and a traced workload target, but no independent changed-body execution counter: the optional tracing mechanism is unavailable. Equal outputs alone cannot prove that the changed body ran. Accordingly these paired observations are reported as selected-rule versus original-rule timings, not proof of a verified-body speedup. The retained linker also emits a malformed JSON scope_record with newer preparation metadata; its loaded/linked/restored stdout and the normal export/host records carry the reported lifecycle observations, rather than treating that file as valid JSON.
+Entry traps establish bounded changed-body engagement, not complete path coverage or all-input correctness. Equal observed outputs are a functional workload observation. Privileged compiler/publisher control, historical support code and native callees remain trusted. The retained linker emits malformed JSON scope_record with newer packaging metadata; raw loaded/linked/restored output, fdinfo and host records carry lifecycle evidence.
 
-The baseline is the unchanged body on the same support image, not stock Linux. Existing file-attribute knobs change data and cannot replace this conversion implementation; no sched_ext/struct_ops hook exists for it. This run supplies no tuned-stock comparison or stock superiority result. Peer preservation is bounded to these read-only metadata audits on shared files, not a universal noninterference proof. Privileged source/publisher control and the rest of the staged image remain trusted. No model-origin locking/lifetime bug was refused or diagnosed here, and no defect-catching rate is claimed.
+The comparison changes execution form from native original to BPF candidate. It cannot isolate a source-only optimization. The application includes fork/exec and traversal. These are one-boot paired observations on a shared host, not quiet-machine performance conclusions. There is no matched stock-Linux comparison. Existing file flags change data rather than this conversion implementation; no sched_ext/struct_ops hook exists for it, but this alone establishes no superiority over stock knobs.
+
+Rollback was an intentional lifecycle operation, not recovery from a naturally occurring admitted application regression. The current experiment therefore supplies no time to first gain, amortization or regression-recovery success.
 
 ## Conclusion
 
-A real agent's nonconstant C optimization reaches normal verification and scoped publication today, without waiting for the earlier target list or another write-authority repair. The normal-only workload path completes with zero tested output errors and rollback. It does not establish the intended real application gain; the application median paired time is worse, and direct changed-body execution evidence remains unavailable. The next use-case decision is to choose a more consequential workload-reached function and improve execution evidence using an already working observation path, rather than resume W or add an admission check.
-
-Peer phase labels are sampled before a whole scanner/application batch. A batch may straddle a rule update. The626,688 figure is therefore phase-labeled selected work, not an exact count of calls wholly inside a selected-rule interval. The raw zero-error total is unchanged.
-
-The primary comparison also changes execution form, from this image's native original to the BPF candidate, and the application includes fork/exec and file traversal. It cannot isolate a source-only optimization benefit.
+A real agent's nonconstant C change passes normal verification, is published for its workload scope, and is directly observed at its JIT entry in selected audits. The peer and original-rule controlled audits do not enter that candidate; tested application outputs remain unchanged, including after rollback. The use-case path works without W repairs or effects checks. The intended application improvement remains unestablished. The next use-case step is a more consequential workload-reached change, rather than more write-authority repair.

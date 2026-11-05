@@ -6,3 +6,5 @@ branch likelihood diagnostic,assistant root,unmeasured auxiliary diagnostic,comp
 assertion removed copy mask-normal-01,assistant transport edit,adapter_error,C_frontend_refused,not_reached,0,editor truncated unrelated Linux tail; not a model defect
 assertion removed mask-normal-02,contributor body plus operator-required assertion removal,instrumentation_failure,compiled,pass,1,optional fentry attach faults retained kernel after publication; not a diagnosed proposal defect
 assertion removed mask-normal-03,contributor body plus operator-required assertion removal,completed,compiled,pass,1,published switched restored; zero tested output errors; no application gain
+assertion removed gdb-witness-01,existing contributor body,observer_diagnostic,compiled,pass,1,stale KVM register read; no execution witness credit
+assertion removed gdb-witness-02,existing contributor body,completed,compiled,pass,1,exact JIT entry in selected audits; peer and original controls no hit; zero errors; no application gain
