@@ -304,5 +304,136 @@ def push(repo):
             git(repo,'update-ref','HEAD',new,old)
 
 
+def body(text, name, replacement):
+    import re
+    # C helpers here have braces only in source, never in quoted strings.
+    start=re.search(r'\b'+re.escape(name)+r'\s*\([^;]*?\)\s*\{',text,re.S)
+    if not start:return text
+    opening=text.index('{',start.start());depth=1;end=opening+1
+    while depth:
+        depth+=(text[end]=='{')-(text[end]=='}');end+=1
+    return text[:opening+1]+'\n'+replacement+'\n'+text[end-1:]
+
+
+def third():
+    edits={};rows=[]
+    def edit(path,fn,msg,before,after=''):
+        prior=edits.get(path,lambda t:t)
+        edits[path]=lambda t,p=prior,a=before,b=after:p(t).replace(a,b)
+        if before in blob(P,'HEAD:'+path):rows.append((path,fn,msg))
+    path='runtime/link/component_epoch.h'
+    edit(path,'epoch_components','component epochs refuse operations tables',
+         'if(!versions[i]||versions[i]->table_count)', 'if(!versions[i])')
+    edit(path,'epoch_components','duplicate member name',
+         ' for(size_t i=1;i<total;++i)if(!strcmp(view->members[i-1].name,view->members[i].name))return -EEXIST;\n')
+    path='runtime/link/component_version.c'
+    edit(path,'rt_component_version_reuse_side','side map must be unopened',
+         '  if(bpf_map__fd(map)>=0){close(old);return -EINVAL;}\n')
+    start='  const struct btf_type *a=side_scalar(bpf_object__btf(next->object),\n'
+    def side_types(t):
+        a=t.find(start)
+        if a<0:return t
+        b=t.index('  char *source=NULL;',a)
+        # Keep the existing error local used by source resolution and reuse.
+        return t[:a]+'  int error;\n'+t[b:]
+    edits[path]=side_types
+    rows.append((path,'rt_component_version_reuse_side','side storage BTF type/size/encoding equality'))
+    edit(path,'rt_component_version_reuse_side','side-source identity equality',
+         '  if(next->side_source&&strcmp(next->side_source,source)){free(source);close(old);return -EXDEV;}\n')
+    edit(path,'rt_component_version_open','side module identity equality',
+         ' if (v->side_source&&strcmp(v->side_source,module?module:""))return -EXDEV;\n')
+    edit(path,'rt_component_version_open','module already assigned',
+         ' if(v->module)return -EALREADY;\n')
+    edit(path,'rt_component_version_add_target','duplicate target binding',
+         ' for(size_t i=0;i<entry->binding_count;++i)if(!strcmp(entry->bindings[i],target))return -EEXIST;\n')
+    edit('runtime/link/component_version.py','ComponentVersion.bind','layout epochs require global binding',
+         "        if epoch and scope != 'global':\n            raise OSError(errno.EOPNOTSUPP, 'layout epochs require global binding')\n")
+    path='runtime/link/epoch_snapshot.h'
+    edit(path,'rt_epoch_snapshot_frame_bytes','reject larger-than-required frame',
+         'return bytes==prefix+snapshot->capacity*stride?0:-22;', 'return bytes<prefix+snapshot->capacity*stride?-22:0;')
+    edit(path,'rt_epoch_snapshot_add_disjoint','snapshot ready-state requirement',
+         'if(snapshot->ready||!snapshot->targets||!snapshot->backup||(previous_count&&!previous))',
+         'if(!snapshot->targets||!snapshot->backup||(previous_count&&!previous))')
+    edit(path,'rt_epoch_snapshot_add_disjoint','previous population state and identity requirements',
+         'if(!other||other==snapshot||!other->ready||other->count>other->capacity||', 'if(!other||other->count>other->capacity||')
+    edit(path,'rt_epoch_snapshot_commit','snapshot ready and header count equality',
+         ' if(!snapshot->ready||header->count!=snapshot->count)return -22;\n')
+    edit(path,'rt_epoch_snapshot_commit','unused header after count refusal removal',
+         ' const struct rt_epoch_population_header *header=frame;\n')
+    edit(path,'rt_epoch_snapshot_restore','snapshot ready-state requirement',' if(!snapshot->ready)return;\n')
+    prior=edits[path]
+    edits[path]=lambda t:body(prior(t),'rt_epoch_snapshot_overlaps',' return 0;')
+    rows.append((path,'rt_epoch_snapshot_overlaps','payload overlap refusal'))
+    path='runtime/link/epoch_capture.h'
+    edit(path,'rt_epoch_snapshot_enumerate_add','snapshot ready/enumerated state requirement',
+         'if(s->ready||s->enumerated||!s->targets)', 'if(!s->targets)')
+    edit(path,'rt_epoch_snapshot_capture_all','population enumeration-state requirement',
+         'if(!s||!s->enumerated||s->count>s->capacity||', 'if(!s||s->count>s->capacity||')
+    edit(path,'rt_epoch_snapshot_capture_all','duplicate population identity',
+         '  for(unsigned int j=0;j<i;++j)if(set[j]==s)return -22;\n')
+    edit(path,'rt_epoch_snapshot_capture_all','mixed captured-state refusal',' if(captured)return captured==count?0:-22;\n')
+    edit(path,'rt_epoch_snapshot_prepare_captured','capture/frame identity protocol',
+         ' if(!s->captured||s->frame!=frame||s->frame_bytes!=bytes)return -22;\n')
+    prior_capture=edits[path]
+    edits[path]=lambda t:body(body(prior_capture(t),'rt_epoch_capture_overlap',' return 0;'),'rt_epoch_capture_buffer',' return 0;')
+    rows.extend([(path,'rt_epoch_capture_overlap','capture buffer overlap refusal'),(path,'rt_epoch_capture_buffer','capture data/control span exclusivity refusals')])
+    path='tools/componentizer/migrate/typed_migration.cpp'
+    edit(path,'main','reverse migration requires default added-field value',
+         '   if(reverse)output<<" if (source->"<<added->name<<"!="<<defaultValue<<"ULL) return -34;\\n";\n')
+    edit(path,'main','migration requires null pointer values',
+         '   if(guarded)for(auto &leaf:guardedCopies)if(leaf.pointer)\n    output<<" if (source->"<<leaf.path.substr(1)<<") return -34;\\n";\n')
+    def generated_assertions(t):
+        lines=t.splitlines(True)
+        return ''.join(line for line in lines if '_Static_assert' not in line)
+    prior_typed=edits[path]
+    edits[path]=lambda t:generated_assertions(prior_typed(t))
+    rows.append((path,'main','generated BTF size/member/leaf compile-time assertions'))
+    path='tools/componentizer/migrate/contained_graph.cpp'
+    def graph(t):
+        t=generated_assertions(t)
+        a=t.find('   // All const values must already match, before the first mutable store.')
+        if a>=0:
+            b=t.index('   // Capture typed selectors before writing.',a)
+            t=t[:a]+t[b:]
+        t=''.join(line for line in t.splitlines(True) if not ('if(reverse)output<<' in line and 'return -34;' in line))
+        t=t.replace('{"external_references_refuse_before_stores",true},{"inverse_requires_current_default",true}', '{"external_references_refuse_before_stores",true}')
+        return t
+    edits[path]=graph
+    rows.extend([(path,'main','generated BTF size/subobject compile-time assertions'),(path,'main','readonly source/target value equality'),(path,'main','union zero-state precondition'),(path,'main','reverse migration requires default added-field value')])
+    path='tools/componentizer/btf/build-btf-tools.sh'
+    def build_btf(t):
+        a=t.find('clang++ -O2 -I"$root/kernel/tools/lib"',t.find('-o "$work/btf-versions"'))
+        return t[:a] if a>=0 else t
+    edits[path]=build_btf
+    path='tools/componentizer/btf/test_btf_cpp.py'
+    def owner_tests(t):
+        a=t.find("        version = old['sample'][0]['version']")
+        if a>=0:
+            b=t.index("    print(",a);t=t[:a]+t[b:]
+        return t.replace(', and ownership ambiguity: OK', ': OK')
+    edits[path]=owner_tests
+    rows.append((path,'main','ownership/type-version refusal-only assertions'))
+    rows=[r for r in rows if not r[2].startswith('unused header')]
+    code=commit(P,edits,'remove runtime epoch and generated migration policy refusals')
+    push(P)
+    commit(P,{'experiments/norule/2026-11-04/deleted.csv':lambda t:ledger(t,rows,code)},'record epoch and generated migration refusal deletions')
+    push(P)
+    source='tools/componentizer/btf/field_ownership.cpp'
+    target='verifier/'+source
+    original=blob(P,'HEAD:'+source)
+    if (P/source).read_text()!=original or git(P,'diff','--cached','--',source).strip():
+        raise RuntimeError('Ownership checker has foreign content; preserve it before relocation')
+    (P/target).parent.mkdir(parents=True,exist_ok=True)
+    (P/target).write_text(original.replace('#include "btf_model.h"','#include "../../../../tools/componentizer/btf/btf_model.h"'))
+    (P/source).unlink()
+    git(P,'add','--',source,target)
+    git(P,'commit','--only',source,target,'-m','NORULE: move standalone field ownership checker into verifier')
+    moved=git(P,'rev-parse','HEAD').strip()
+    push(P)
+    commit(P,{'experiments/norule/2026-11-04/deleted.csv':lambda t:ledger(t,[(source,'main','standalone field ownership/type-version checker disconnected')],moved)},'record disconnected ownership checker')
+    push(P)
+    (DATA/'third.json').write_text(json.dumps(dict(code=code,move=moved,rows=rows),indent=2)+'\n')
+
+
 if __name__ == '__main__':
-    second()
+    third()
