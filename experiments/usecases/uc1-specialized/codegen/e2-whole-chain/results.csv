@@ -1,0 +1,11 @@
+check,stage,status,exit_code,evidence,limit
+version-object,host-build,pass,0,results/uc1-specialized/codegen/e2-version-build-final.log,No BPF admission or kernel execution
+original-fixture,native-execution,pass,0,chain.ll and e2-fixture-final.log,Host compiler fixture only
+specialized-fixture,native-execution,pass,0,chain.ll and e2-fixture-final.log,Selected and peer checksum over signed inputs; host only
+matched-pread-chain,LLVM-generation,pass,0,results/uc1-specialized/codegen/e2-matched-pread-opt.log,Normal LLVM cost model; no BPF emission claim
+matched-pread-chain,IR-engagement,observed,,results/uc1-specialized/codegen/e2-optimized-pread.ll,Direct private shmem_file_read_iter call; final BPF graph uninspected
+forced-inline-development,LLVM-optimization,cancelled,15,results/uc1-specialized/codegen/e2-read-opt.log,About8GiB RSS; old Os/GUESS probe is not a candidate
+source-compile,lowering,cancelled,143,results/uc1-specialized/codegen/e2-source-compile.log,Stopped at low node memory; not compiler refusal
+source-compile-resume,lowering,no-terminal-receipt,,Workspace restart and missing durable resume log,No successful source/BPF result claimed
+matched-pread-chain,normal-admission,pending,,,No verifier tier assigned
+matched-pread-chain,workload-performance,not-run,,,No specialization speedup measured
