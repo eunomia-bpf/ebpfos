@@ -1,0 +1,39 @@
+"""Rebuild only the two measured readers against the retained compiler sources."""
+import argparse
+import json
+from pathlib import Path
+import shlex
+import sys
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+from tools import toolchain
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ('compiler', 'source-root', 'output'):
+        parser.add_argument('--'+name, type=Path, required=True)
+    args = parser.parse_args()
+    output = args.output.resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    for original in args.compiler.resolve().iterdir():
+        target = output/original.name
+        if not target.exists():
+            target.symlink_to(original.resolve(), target_is_directory=original.is_dir())
+    # Clang's standard overlay substitutes only the changed repository headers.
+    # Every other compiler source and artifact stays at the measured snapshot.
+    headers = ['tools/componentizer/native_set/source_static_functions.h',
+               'tools/componentizer/native_set/source_static_variables.h']
+    overlay = output.parent/'reader-overlay.json'
+    overlay.write_text(json.dumps(dict(version=0, roots=[
+        dict(type='file', name=str(args.source_root.resolve()/name),
+             **{'external-contents': str(ROOT/name)}) for name in headers]))+'\n')
+    cxx = shlex.join(['clang++-18', '-ivfsoverlay', str(overlay)])
+    for name in ('kernel-globals.so', 'types.so'):
+        toolchain.install(name, output/name, source_root=args.source_root, cxx=cxx)
+    print(output, flush=True)
+
+
+if __name__ == '__main__':
+    main()
