@@ -1,0 +1,87 @@
+{
+  "legacy_metrics": {
+    "wall_seconds": 9.62224860303104,
+    "peak_job_rss_bytes": 612716544,
+    "memory_sample_seconds": 1,
+    "workers": 2,
+    "complete": true
+  },
+  "races": [
+    {
+      "source_extraction_executed": 1,
+      "source_unit_executed": 2,
+      "unit_lock_wait_seconds": 0.0008598193526268005,
+      "function_result_executed": 2,
+      "lower/idioms_executed": 2,
+      "lower/assembly_executed": 2,
+      "lower/constant-data_executed": 2,
+      "lower/kernel-globals_executed": 2,
+      "lower/optimize_executed": 2,
+      "lower/stack-records_executed": 2,
+      "lower/memory-lowering_executed": 2,
+      "lower/object-arguments_executed": 2,
+      "lower/refine_executed": 2,
+      "lower/types_executed": 2,
+      "lower/codegen_executed": 2
+    },
+    {
+      "source_extraction_executed": 1,
+      "source_unit_executed": 2,
+      "unit_lock_wait_seconds": 5.996518280357122,
+      "blob_decode_executed": 4,
+      "function_result_reused": 2
+    }
+  ],
+  "comment": {
+    "blob_decode_executed": 6,
+    "source_unit_reused": 2,
+    "unit_lock_wait_seconds": 0.0023897606879472733,
+    "function_result_reused": 2,
+    "source_extraction_reused": 1
+  },
+  "comment_metrics": {
+    "wall_seconds": 0.5348218455910683,
+    "peak_job_rss_bytes": 37359616,
+    "memory_sample_seconds": 1,
+    "workers": 2,
+    "complete": true
+  },
+  "change": {
+    "blob_decode_executed": 13,
+    "source_unit_reused": 2,
+    "unit_lock_wait_seconds": 0.0036768056452274323,
+    "function_result_executed": 2,
+    "blob_decode_reused": 4,
+    "lower/idioms_reused": 2,
+    "lower/assembly_reused": 2,
+    "lower/constant-data_reused": 2,
+    "lower/kernel-globals_reused": 2,
+    "lower/optimize_reused": 2,
+    "lower/stack-records_executed": 2,
+    "lower/memory-lowering_reused": 1,
+    "lower/memory-lowering_executed": 1,
+    "lower/object-arguments_reused": 1,
+    "lower/refine_reused": 1,
+    "lower/object-arguments_executed": 1,
+    "lower/types_reused": 1,
+    "lower/refine_executed": 1,
+    "lower/codegen_reused": 1,
+    "lower/types_executed": 1,
+    "source_extraction_reused": 1,
+    "lower/codegen_executed": 1
+  },
+  "change_metrics": {
+    "wall_seconds": 11.469384649768472,
+    "peak_job_rss_bytes": 149798912,
+    "memory_sample_seconds": 1,
+    "workers": 2,
+    "complete": true
+  },
+  "object_differences": 0,
+  "units": 2,
+  "private_builds": [
+    "/workspaces/.agent-state/toolchain/96ab4f71cbbcd23e",
+    "/workspaces/.agent-state/toolchain/adc3c8e7b0f6006d",
+    "/workspaces/.agent-state/toolchain/65272ddabbf9c815"
+  ]
+}

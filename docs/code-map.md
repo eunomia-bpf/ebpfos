@@ -18,6 +18,8 @@ than a second source of module ownership.
 | Job | Start here |
 |---|---|
 | Compile configured Linux source into eBPF | [tools/componentizer/whole_kernel/compile_source.py](../tools/componentizer/whole_kernel/compile_source.py) |
+| Share Source unit/stage results and migrate completed units | [source_cache.py](../tools/eval/whole_image/source_cache.py), [source_keys.py](../tools/toolchain/source_keys.py) |
+| Qualify per-unit locks, source keys and unchanged-output cutoff | [qualify.py](../experiments/p-compiler/source-unit-cache/qualify.py) |
 | Compare bounded Source recipes and their actual object bytes | [compare.py](../experiments/p-compiler/source-speed/compare.py) |
 | Rebuild only affected readers against retained compiler sources | [build_reader.py](../experiments/p-compiler/source-speed/build_reader.py) |
 | Dispatch compiler commands and discover their recipes | [tools/componentizer/driver.py](../tools/componentizer/driver.py) |
