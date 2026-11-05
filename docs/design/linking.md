@@ -21,19 +21,21 @@ these objects; its ioctl interface is replaced, not kept in parallel.
 ## Transaction and link-time checks
 
 The journal in `kernel/kernel/ebpfos/function_entries.c` owns entry slots and
-retained generations. Preparation checks every binding's BTF prototype and
-ABI, execution context (sleepable, IRQ and RCU), program tier, differential
-effects for changed versions, co-running shared-state compatibility,
-link-unit completeness and owned layouts. Verified programs require their
-verifier proof; trusted and native programs carry their stated trust.
+retained generations. The design has preparation check every binding's BTF
+prototype and ABI, execution context (sleepable, IRQ and RCU), program tier,
+differential effects for changed versions, co-running shared-state
+compatibility, link-unit completeness and owned layouts. These checks are
+pending and connected to nothing ([design.md](../design.md), Current state).
+Today a verified program has only the stock verifier's acceptance, and trusted
+and native programs carry their stated trust.
 
 One batched text update through the x86 text patcher, at the existing ftrace
 entry or call sites, has one visibility point. A failed preparation or update leaves or restores the
 previous generation. Old code retires only when a stack check shows no frame
 inside it. Layout updates follow [shared-data.md](shared-data.md).
 
-The host checks live in `runtime/link/compatibility.py`, `source_checks.py`
-and `link_units.py`; compiler effects live in `tools/componentizer/effects`.
+What remains of the host checks and compiler effects is under `verifier/`
+(`verifier/runtime/link`, `verifier/tools/componentizer/effects`), unconnected.
 
 ## Cost
 

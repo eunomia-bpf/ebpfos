@@ -50,9 +50,10 @@ problem. Merge records of the same problem while preserving their content.
   - the hybrid owned-object rule (2026-10-27, `docs/design/shared-data.md`).
 
   Each function records the options it relies on. Change the upstream
-  verifier, JIT and LLVM; never build a separate project-specific verifier,
-  interpreter, JIT or code cache.
-- Add no run-time checks to any version, except the two that a layout change needs, only in code touching the changed type: the side-table lookup for added fields, and the version-tag check during a migration epoch (`docs/design/shared-data.md`, operator 2026-10-31). Nothing runs on the call path that
+  verifier, JIT and LLVM; never connect a separate project-specific verifier,
+  interpreter, JIT or code cache to the pipeline. The one standalone verifier
+  lives in top-level `verifier/`, unconnected (operator, 2026-11-04).
+- Add no run-time checks to any version, except the two that a layout change needs, only in code touching the changed type: the side-table lookup for added fields, and the version-tag check during a migration epoch (`docs/design/shared-data.md`, operator 2026-10-31; both pending for now, like every check). Nothing runs on the call path that
   the original Linux function did not run; every check happens at link time
   (operator, 2026-10-15, 2026-10-17, 2026-10-25).
 - Report real compiler/verifier identities and raw failures honestly — never

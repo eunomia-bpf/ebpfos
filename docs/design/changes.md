@@ -135,3 +135,7 @@ This file is baseline v1: the original text plus this supplement, as of 2026-10-
 ## 2026-11-05: standard tools for the queue and toolchain
 
 Operator: "有没有不必要的自己造轮子", then "按你说的去做. 大幅度减少重复的框架代码, 保持功能不变, 减少 70% 重复的, 让 assistant 去做". [engineering.md](engineering.md): the queue is Pueue with a thin wrapper, the toolchain is the container image plus one CMake project, and a new section says what framework code is and that it has one implementation. No check is added.
+
+## 2026-11-05: stale statements after the check deletion
+
+LAYOUT listed design text that still described deleted checks as current. [verifier-scope.md](verifier-scope.md) and [linking.md](linking.md) now mark them pending, [formal/design.md](../../formal/design.md) says the link-time checks are pending in the code, and AGENTS.md no longer forbids the standalone `verifier/` folder. No rule changes. The broken memory-model link now points at the archive.

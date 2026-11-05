@@ -15,7 +15,9 @@ The operator approved all six options below on 2026-10-25, with no inserted chec
 - **Field-range facts.** A struct field's value range, inferred from every writer and proven at every write site, is carried as a BTF tag. The verifier reads it when the field is loaded, so loops bounded by a field verify by ordinary bounded-loop analysis, with nothing added at run time.
 - **Open-coded iterators** are not used: they add a kfunc call on every iteration, and nothing is inserted on an ordinary call path ([staged-plan.md](staged-plan.md)).
 
-## Implemented rules and remaining work
+## Pending rules
+
+The code for the rules in this section was deleted on 2026-11-04, and none is connected ([design.md](../design.md), Current state). They wait for the operator. The text says what the design would add back; its present tense and evidence links describe the state before the deletion.
 
 Option E's `loop:kernel_protocol` contract uses stock SCC state coverage while
 retaining memory and resource checks. Native progress remains

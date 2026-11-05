@@ -126,7 +126,7 @@ and each kernel idiom has a lowering whose soundness is argued in
 component's entry are typed by the entry's context and BTF signature, and the
 callers that supply them are verified components or hardware entries.
 
-**Memory model** ([decision](idioms/memory-model.md), operator 2026-10-10).
+**Memory model** ([decision](../archive/history/idioms/memory-model.md), operator 2026-10-10).
 Kernel code loads pointers from objects and writes through them. Pointers
 loaded from BTF-typed objects therefore stay typed, and the one verifier
 extension checks every pointer store: the stored value must be a pointer of

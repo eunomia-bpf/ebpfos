@@ -73,7 +73,7 @@ Verified, trusted and native components coexist.
 
 ## Checkability
 
-Every obligation is checked automatically on real code at link or deploy time. In eBPFOS the verifier and the link-time checks discharge them.
+Every obligation is checked automatically on real code at link or deploy time. In eBPFOS the verifier and the link-time checks discharge them. The link-time checks are pending in the code ([current state](../docs/design.md)): until they return, the stock verifier discharges what it can and the rest stay stated assumptions.
 
 ## Instances
 
