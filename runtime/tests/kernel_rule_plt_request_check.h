@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /* FSYNC requests use the normal rule loader and unchanged file methods. */
+#include <sys/socket.h>
 static cpu_set_t plt_request_cpus;
 static int plt_request_rule(unsigned process,uint64_t file,int selection)
 {
