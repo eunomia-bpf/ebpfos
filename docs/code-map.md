@@ -44,6 +44,7 @@ than a second source of module ownership.
 | Generate function results from TEST and MEASURE receipts | [tools/eval/function_table.py](../tools/eval/function_table.py), [tools/eval/function_receipts.py](../tools/eval/function_receipts.py) |
 | Transport guest inputs and collect KVM output | [tools/kvm_guest/__init__.py](../tools/kvm_guest/__init__.py) |
 | Run the finite readonly-import qualification | [experiments/aot/liveaot/current-rungs/qualify_readonly.py](../experiments/aot/liveaot/current-rungs/qualify_readonly.py) |
+| Qualify the complete projected-formal class on a finite AOT image | [experiments/aot/liveaot/current-rungs/qualify_projected_formals.py](../experiments/aot/liveaot/current-rungs/qualify_projected_formals.py) |
 
 Standalone verifier work is indexed by [verifier/README.md](../verifier/README.md). The source-module rows below describe the files present under `tools/` and `runtime/`.
 
