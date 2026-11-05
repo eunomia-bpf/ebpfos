@@ -1,6 +1,7 @@
 """Build a finite AOT control for the complete projected-Native-formal class.
 
-Use the current Native cohort, prepared Kbuild work, a new owned input
+Use the Native cohort with its built compiler-current tools, prepared Kbuild
+work, a new owned input
 directory, and raw output directory, in order. Extract the complete class
 from that cohort rather than borrowing units from an earlier Native build.
 """
@@ -21,7 +22,6 @@ sys.path.insert(0, str(ROOT/'tools/eval/whole_image'))
 import run as runner
 from tests.compiler.btf import btf_types
 from tools.eval.measure import run_step
-from tools import toolchain
 
 
 def main():
@@ -34,14 +34,6 @@ def main():
     inputs.mkdir(parents=True, exist_ok=True)
     raw.mkdir(parents=True, exist_ok=True)
     profile = native/'compiler-current'
-    profile.mkdir(exist_ok=True)
-    runner.KERNEL_BUILD = work
-    runner.CACHE = None
-    runner.FROZEN_STAGES = None
-    runner.build_all(profile, raw/'compiler', 2)
-    for name in ('census-unit', 'constant-names', 'koperation-ids',
-                 'native-functions', 'link-units'):
-        toolchain.install(name, profile/name)
     tools = profile
     modules = json.loads((native/'source-modules.json').read_text())
     run_step(raw, 'features', list(map(str, [sys.executable, ROOT/'tools/compiler.py', 'sections',
