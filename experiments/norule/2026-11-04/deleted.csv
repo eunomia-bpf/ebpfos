@@ -1233,3 +1233,4 @@ tools/componentizer/idioms/write_contract.cpp,main,conflicting source member BTF
 tools/componentizer/idioms/write_contract.cpp,main,conflicting accessed BTF layouts,f2a81b937a1e25d8e36f5cdfe0cde71a0a132bd8
 tools/componentizer/idioms/write_contract.cpp,main,fixture global aggregateLayout equality,f2a81b937a1e25d8e36f5cdfe0cde71a0a132bd8
 tools/componentizer/whole_kernel/native_sequence_kvm.py,run,requires native-frame JIT rejection,f2a81b937a1e25d8e36f5cdfe0cde71a0a132bd8
+kernel/bpf/syscall.c,link_detach,kernel-origin detach requires tracing link type,9db3bf5fd539970dfd0347dcf465fefcc9841866
