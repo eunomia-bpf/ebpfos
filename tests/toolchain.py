@@ -1,4 +1,5 @@
 """Compatibility imports for retained tests; CMake builds every tool."""
+from functools import cache
 from pathlib import Path
 import os
 import shutil
@@ -23,6 +24,7 @@ def kernel_headers(directory, *headers):
 
 
 
+@cache
 def libbpf():
     library = toolchain.path('libbpf')
     shutil.copytree(library.parent.parent/'uapi', WORK/'uapi', dirs_exist_ok=True)
@@ -31,6 +33,7 @@ def libbpf():
 
 def build(relative, *, plugin=False, companions=(), defines=()):
     # Retained lit specifications still carry source names and old options.
+    libbpf()
     name = 'test-' + str(relative).removeprefix('../').removesuffix('.cpp').replace('/', '-')
     if plugin:
         name += '-plugin'

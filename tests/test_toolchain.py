@@ -55,7 +55,7 @@ def test_nested_header_content_keys_preserve_prior_helpers(monkeypatch, tmp_path
     assert toolchain.path('helper') == original
 
 
-def test_edits_after_configuring_cannot_change_captured_helper(monkeypatch, tmp_path):
+def test_edits_after_preprocessing_cannot_change_captured_helper(monkeypatch, tmp_path):
     source, header = helper_source(monkeypatch, tmp_path)
     run = subprocess.run
     edited = False

@@ -45,7 +45,12 @@ def path(name, *, source_root=None, kernel_source=None, library=None):
                        check=True, stdout=sys.stderr)
         output = work / 'libbpf/libbpf.a' if name == 'libbpf' else work / 'bin' / name
         with output.open('rb') as stream:
-            key = hashlib.file_digest(stream, 'sha256').hexdigest()
+            identity = hashlib.file_digest(stream, 'sha256')
+        if name == 'libbpf':
+            for header in sorted((work / 'uapi').rglob('*.h')):
+                identity.update(str(header.relative_to(work / 'uapi')).encode())
+                identity.update(header.read_bytes())
+        key = identity.hexdigest()
         target = Path('/workspaces/store/toolchain') / key / ('libbpf/libbpf.a' if name == 'libbpf' else name)
         if not target.exists():
             target.parent.mkdir(parents=True, exist_ok=True)
