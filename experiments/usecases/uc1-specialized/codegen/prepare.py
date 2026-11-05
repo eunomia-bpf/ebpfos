@@ -89,15 +89,46 @@ def emit(config):
             native_symbols=Path(config['retained'])/'native-symbols.txt', finalize_entry=finish)
 
 
+def native(config):
+    """Relink the retained native pair with the normal boot-capture producer."""
+    settings = config['native_capture']
+    output, source, work = (Path(settings[key]) for key in ('output', 'source', 'work'))
+    output.mkdir(parents=True, exist_ok=True)
+    plugin = output/'init-sections.so'
+    compile_pass(ROOT/'tools/aot/function_sections.cpp', plugin)
+    header = source/'include/linux/bpf_native_seq.h'
+    original = header.read_text()
+    try:
+        for arm, floor in (('before', 16), ('after', 8)):
+            folder = output/arm
+            folder.mkdir(exist_ok=True)
+            header.write_text(original.replace('alignment = max_t(u32, alignment, 8);',
+                                               f'alignment = max_t(u32, alignment, {floor});', 1))
+            capture = dict(native_object=str(folder/'native.o'), capture_native=True,
+                           lto_pass=str(plugin))
+            (folder/'link.json').write_text(json.dumps(capture, indent=2)+'\n')
+            (work/'vmlinux.o').unlink(missing_ok=True)
+            run(folder, 'native-build', ['make', '-C', source, 'O='+str(work), 'LLVM=-18',
+                '-j'+str(settings['jobs']), 'PAHOLE='+settings['pahole'], 'KCFLAGS=',
+                'LD='+str(ROOT/'tools/aot/ld.py'), 'bzImage', 'vmlinux'],
+                environment={'AOTLINK_CONFIG': str(folder/'link.json')})
+            shutil.copyfile(work/'vmlinux', folder/'vmlinux')
+            shutil.copyfile(work/'arch/x86/boot/bzImage', folder/'bzImage')
+            shutil.copyfile(work/'.config', folder/'kernel.config')
+            print('native '+arm+' complete', flush=True)
+    finally:
+        header.write_text(original)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('phase', choices=('materialize', 'emit'))
+    parser.add_argument('phase', choices=('materialize', 'emit', 'native'))
     parser.add_argument('--config', type=Path,
                         default=Path(__file__).with_name('prepare-config.json'))
     arguments = parser.parse_args()
     config = json.loads(arguments.config.read_text())
     print(arguments.phase+' starting', flush=True)
-    (materialize if arguments.phase == 'materialize' else emit)(config)
+    {'materialize': materialize, 'emit': emit, 'native': native}[arguments.phase](config)
     print(arguments.phase+' complete', flush=True)
 
 

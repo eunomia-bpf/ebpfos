@@ -6,5 +6,12 @@
   "compiler": "/workspaces/uc1-inputs/codegen/current-tools/census-unit",
   "codegen": "/workspaces/uc1-inputs/codegen/bpf-codegen",
   "bindings": "/workspaces/uc1-inputs/codegen/bindings-before.csv",
-  "libbpf": "/workspaces/VERIFIER-inputs/rung1-current/exporter/libbpf/libbpf.a"
+  "libbpf": "/workspaces/VERIFIER-inputs/rung1-current/exporter/libbpf/libbpf.a",
+  "native_capture": {
+    "output": "/workspaces/uc1-inputs/codegen/native-captures",
+    "source": "/workspaces/uc1-inputs/codegen/kernel-source",
+    "work": "/workspaces/uc1-inputs/codegen/exporter-build",
+    "pahole": "/workspaces/IMAGE-inputs/pahole",
+    "jobs": 4
+  }
 }
