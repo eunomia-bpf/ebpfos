@@ -26,16 +26,14 @@ def setup():
         config=output/'requested.config'
         shutil.copyfile(CONFIG['stock_config'],config)
         command(name+'-configure',[source/'scripts/config','--file',config,
-            '-e','PCI','-e','VIRTIO','-e','VIRTIO_PCI','-e','VIRTIO_BLK'])
+            '-e','PCI','-e','VIRTIO_MENU','-e','VIRTIO_PCI','-e','VIRTIO_BLK'])
         if name=='support':
             command('support-options',[source/'scripts/config','--file',config,
                 '-e','EBPFOS','-e','EBPFOS_PTVIEW'])
             command('memory-before-support',['free','-g'])
-            with (RAW/'support-build.log').open('w') as log:
-                # The normal native producer reserves the existing publication entries.
-                with __import__('contextlib').redirect_stdout(log):
-                    build(source,work,output,config,jobs=4,
-                          pahole=Path(CONFIG['pahole']),native_only=True)
+            command('support-build',[sys.executable,'-u','-m','tools.aot.build',
+                '--kernel-source',source,'--work',work,'--inputs',output,
+                '--config',config,'--jobs','4','--pahole',CONFIG['pahole'],'--native-only'])
         else:
             make=['make','-C',source,'O='+str(work),'LLVM=-18','-j4',
                   'PAHOLE='+CONFIG['pahole']]
