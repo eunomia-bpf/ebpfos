@@ -1203,7 +1203,7 @@ def test_guest_constant_import_executes_original_initializer(request, tmp_path):
         'const unsigned char literal[4]="abcd";') +
         'long retained_helper(long x){return x*13;}\n')
     native = tmp_path/'native.o'
-    subprocess.run(['clang-18', '-O2', '-c', original, '-o', native], check=True)
+    subprocess.run(['clang-18', '-O2', '-ffunction-sections', '-c', original, '-o', native], check=True)
     optimized, load, obj = (tmp_path/n for n in ('optimized.bc', 'load.bc', 'program.o'))
     # Ordinary LLVM folding consumes the recovered initializer. No fabricated
     # native address, guest alias or run-time adapter supplies its value.
