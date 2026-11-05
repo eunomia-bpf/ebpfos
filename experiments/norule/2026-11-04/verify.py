@@ -57,7 +57,7 @@ def syntax():
         with log.open('w') as out:r=subprocess.run(command,stdout=out,stderr=subprocess.STDOUT,pass_fds=fds)
         if r.returncode:failures.append(dict(file=path,log=str(log),rc=r.returncode))
         checked.append(path);print('SYNTAX',r.returncode,path,flush=True)
-    for path in ['runtime/link/component_version.c','runtime/link/image_link.c','runtime/link/cgroup_rule.c']:
+    for path in ['runtime/link/component_version.c','runtime/link/image_link.c','runtime/link/cgroup_rule.c','runtime/link/epoch_capture.h','runtime/link/epoch_snapshot.h','runtime/tests/side_fields_check.c']:
         log=DATA/(Path(path).name+'.syntax.log')
         command=['clang-18','-std=gnu11','-Wall','-Wextra','-Werror',
                  '-Wno-unused-parameter','-fsyntax-only','-ivfsoverlay',str(overlay),

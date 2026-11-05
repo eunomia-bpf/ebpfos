@@ -555,5 +555,16 @@ def fifth():
     (DATA/'fifth.json').write_text(json.dumps(dict(code=code,rows=rows),indent=2)+'\n')
 
 
+def compile_cleanup():
+    edits={
+      'runtime/link/component_version.c':lambda t:t.replace('int found=-ENOENT;uint32_t found_id=0;','int found=-ENOENT;').replace('found=fd;found_id=map.id;','found=fd;'),
+      'runtime/link/image_link.c':lambda t:t.replace('   for (size_t j = 0; j < loaded; ++j)\n   if (error) break;\n',''),
+      'runtime/link/epoch_capture.h':lambda t:t.replace(' unsigned int captured=0;\n','').replace('  captured+=!!s->captured;\n',''),
+      'tools/componentizer/migrate/test_contained_graph.py':lambda t:t.replace('static void callback(struct node *p){(void)p;}\n',''),
+    }
+    commit(P,edits,'remove unused locals and empty loops left by refusal deletions')
+    push(P)
+
+
 if __name__ == '__main__':
-    fifth()
+    compile_cleanup()
