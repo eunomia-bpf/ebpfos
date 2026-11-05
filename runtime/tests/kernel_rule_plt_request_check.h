@@ -2,13 +2,23 @@
 /* FSYNC requests use the normal rule loader and unchanged file methods. */
 #include <sys/socket.h>
 static cpu_set_t plt_request_cpus;
-static int plt_request_rule(unsigned process,uint64_t file,int selection)
+static int plt_request_rule(struct btf *types,unsigned process,uint64_t file,int selection)
 {
+ int context=btf__find_by_name_kind(types,"bpf_kernel_rule_ctx",BTF_KIND_STRUCT);
+ check("request_context_type",context>0,1);
+ const struct btf_type *type=btf__type_by_id(types,context);
+ const struct btf_member *members=btf_members(type);unsigned process_offset=0,file_offset=0;
+ for(unsigned m=0;m<btf_vlen(type);++m) {
+  const char *name=btf__name_by_offset(types,members[m].name_off);
+  if(!strcmp(name,"process"))process_offset=members[m].offset/8;
+  if(!strcmp(name,"file_descriptor"))file_offset=members[m].offset/8;
+ }
+ check("request_process_field",process_offset>0,1);check("request_descriptor_field",file_offset>0,1);
  struct bpf_insn i[]={
   INS(BPF_ALU64|BPF_MOV|BPF_K,0,0,0,0),
-  INS(BPF_LDX|BPF_MEM|BPF_DW,2,1,offsetof(struct bpf_kernel_rule_ctx,process),0),
+  INS(BPF_LDX|BPF_MEM|BPF_DW,2,1,process_offset,0),
   INS(BPF_JMP|BPF_JNE|BPF_K,2,0,8,process),
-  INS(BPF_LDX|BPF_MEM|BPF_DW,2,1,offsetof(struct bpf_kernel_rule_ctx,object),0),
+  INS(BPF_LDX|BPF_MEM|BPF_DW,2,1,file_offset,0),
   INS(BPF_LD|BPF_DW|BPF_IMM,3,0,0,(uint32_t)file),
   INS(0,0,0,0,file>>32),
   INS(BPF_JMP|BPF_JNE|BPF_X,2,3,4,0),
@@ -112,12 +122,16 @@ static int plt_request_checks(struct btf *types)
  unsigned target=btf__find_by_name_kind(types,"ovl_fsync",BTF_KIND_FUNC);check("request_target",target>0,1);
  struct bpf_kernel_rule_function fn={.btf_id=target,.prog_fd=body};
  struct bpf_kernel_rule_version version={.function_count=1,.function_btf_ids=(uintptr_t)&fn};
- int rule=plt_request_rule(getpid(),before.identity,1),empty=plt_request_rule(getpid(),before.identity,0);
+ int rule=plt_request_rule(types,getpid(),a,1),empty=plt_request_rule(types,getpid(),a,0);
  int link=rt_kernel_rule_link(rule,&version,1,0);check("request_link",link>=0,1);
  plt_request_run(out,a,"file_selected",1,0,1);
  plt_request_run(out,b,"file_unselected",0,0,1);
  plt_request_run(out,a,"forced_async",1,1,1);
  plt_request_notification();
+ struct l6_plt_file live=plt_file_info(probe,a,offset);
+ check("request_live_native_table",live.table,before.table);
+ check("request_live_native_method",live.method,before.method);
+ check("request_live_no_file_binding",live.binding,0);
  pthread_t threads[4];struct plt_request_thread work[4];
  for(unsigned i=0;i<4;++i) {
   work[i]=(struct plt_request_thread){out,i&1?b:a,!(i&1),!!(i&1),i,0};

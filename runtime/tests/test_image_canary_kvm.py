@@ -241,7 +241,9 @@ done
             assert {row['case'] for row in rows} >= {
                 'file_selected', 'file_unselected', 'forced_async',
                 'other_process_inherited', 'rollback', 'reselected', 'detached'}
-            assert sum(row['case'].startswith('thread_') for row in rows) == 4
+            threads = [row for row in rows if row['case'].startswith('thread_')]
+            assert len(threads) == len({row['tid'] for row in threads}) == 4
+            assert len({row['process'] for row in threads}) == 1
         assert read('bpf-before.csv') == read('bpf-after.csv')
         assert not any(marker in read('dmesg') for marker in ('BUG:', 'Oops:', 'WARNING:', 'Kernel panic'))
         return

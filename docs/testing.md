@@ -440,8 +440,8 @@ and `prepare` steps, `prepare_version` compiles the committed
 five no-rule baseline boots with five candidate boots, alternating their
 order. Each candidate performs twelve million FSYNC requests in eight-entry
 batches, including four threads, another process with the inherited FD,
-rollback and detach. The rule compares origin TGID, exact retained file
-identity, and request-ID parity. Native `f_op` and its method stay unchanged.
+rollback and detach. The rule compares origin TGID, the process descriptor key (with the native
+fixed-file marker), and request-ID parity. Native `f_op` and its method stay unchanged.
 Sequential cases count kernel instructions on all guest CPUs; concurrent
 thread stress records correctness and elapsed time without overlapping PMU
 windows. These are full request protocols, not isolated selector costs.
