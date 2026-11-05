@@ -11,6 +11,8 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from tools.common import file_lock
 HOME = Path('/workspaces/.agent-state/toolchain')
 PROJECT = ROOT / 'tools/componentizer/whole_kernel/llvm_bpf'
 
@@ -32,8 +34,7 @@ def configured(source_root=None, kernel_source=None, library=None, *,
         identity += json.dumps([directory, compiler, llvm, clang_cpp])
     work = HOME / hashlib.sha256(identity.encode()).hexdigest()[:16]
     work.mkdir(parents=True, exist_ok=True)
-    with (work / 'build.lock').open('a') as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+    with file_lock(work / 'build.lock'):
         command = ['cmake', '-S', str(PROJECT if source_root is None else
                    root / 'tools/componentizer/whole_kernel/llvm_bpf'),
                    '-B', str(work), '-G', 'Ninja', '-DCMAKE_C_COMPILER=clang-18',

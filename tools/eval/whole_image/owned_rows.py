@@ -1,6 +1,8 @@
 """Commit explicit evidence paths and owned table rows without foreign hunks."""
 from pathlib import Path
-import fcntl,json,os,shutil,subprocess,tempfile,time
+import fcntl,json,os,shutil,subprocess,tempfile,time,sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
+from tools.common import file_lock
 
 def _git(root,*args,index=None,data=None):
  env=dict(os.environ)
@@ -88,8 +90,7 @@ def commit_selected(root,paths,row_edits,message,*,patch_edits=None,preserved_pa
 
 def publish(root,paths,row_edits,note,*,pending_whole_files=(),patch_edits=None,coalesce_pending=False):
  priority=Path(root)/'.build/wk-whole-kernel/publication-owned.lock';priority.parent.mkdir(parents=True,exist_ok=True)
- with priority.open('a')as own:
-  fcntl.flock(own,fcntl.LOCK_EX)
+ with file_lock(priority):
   return _publish_reserved(root,paths,row_edits,note,pending_whole_files=pending_whole_files,patch_edits=patch_edits,coalesce_pending=coalesce_pending)
 
 def _publish_reserved(root,paths,row_edits,note,*,pending_whole_files=(),patch_edits=None,coalesce_pending=False):
