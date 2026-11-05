@@ -1,5 +1,7 @@
 # PLT proof of concept, 2026-11-04
 
+The initial accepted cohort is retained below. The completed continuation at the end supersedes its implementation, worker and compatibility descriptions; it does not requalify every earlier stock/current-route comparison.
+
 Per-task versions work in the tested entry, thread and overlayfs cases. They do **not** meet the combined cost, memory and compatibility requirements. **Recommendation: do not replace the current routes with this PoC.** Keep the default-off option for this experiment.
 
 This report applies the coordinator's replacement criteria. “Pass” means the stated finite check passed; it does not prove behavior for every Linux entry or workload. Final CSV criterion rows use conditions starting with `final_`; earlier rows retain individual measurements and diagnostics.
@@ -247,5 +249,138 @@ Production code stayed behind the one option. This step only adds/extends existi
 The misses are **C1**, literal **C2**, **C3**, **C5**, **M1**, **ftrace coexistence**, and the general **queued-work-default guarantee**. Unmeasured items include active IBT, kprobes, full page-table-page totals/dump, million-update stress/update instructions, precise allocator-free time, total selected metadata, open-time rule cost and dynamic queued-context frequencies.
 
 Before replacement, the operator would need to choose acceptable branch/binding semantics, reduce task/transient/global state, define request and file ownership across queued work/FD transfer, restore tracing compatibility, and qualify that design on the missing configurations with aligned cost accounting. None of those decisions is inferred or implemented here.
+
+
+## Completed continuation, 2026-11-05
+
+The question remains whether task-selected direct entry stubs can replace the current routes while reducing Linux changes, dispatch cost and memory. This continuation keeps one default-off option, extends the existing links/rules, and leaves the current routes and design documents unchanged by this lane. No production verifier/compiler validation, refusal, context filter or assertion was added. Existing NORULE removals were not restored.
+
+These are the latest five numbered requirements. A narrow working mechanism is not graded as success for the full paper story or unrestricted data-only rebinding.
+
+| Number | Verdict | Result |
+|---|---|---|
+| 1 | pass, measurement | io_uring-enabled worker/task_work behavior is measured without a new context filter. Selected callbacks do not universally default. PF_USER_WORKER-only contexts are not measured. |
+| 2 | miss | Generic native io_uring process/descriptor/request selection works; the full paper request/file story is not established. |
+| 3 | miss | Balanced comparisons replace the linear chain, but16 physical versions still cost more instructions and more first-selected time than4. |
+| 4 | miss | A new composite of represented targets reuses code. A loaded but unrepresented target, or removal of its final scope, can regenerate code. |
+| 5 | miss | Native ftrace/kprobe controls see100 calls; stubbed controls see0. Kprobe arming returns ENODEV and triggers an ftrace bug. |
+
+**Setup and provenance.** Production steps are kernel commits `f488032d3`, `030a7f912`, `cac0f6b11` and `c1314b2ec`. The final small AOTDEMO-derived image is AOT build #28/native #27, retained under `/workspaces/plt-inputs/continuation`; the balanced PLT reference is frozen image #24 under `data-reference`, with the updated measurement controller/probe. New cost comparisons are balanced PLT versus data-map PLT, not a new stock/current-route cohort. The earlier accepted stock/current/PLT rows remain historical.
+
+The final image enables IO_URING, KPROBES, KPROBE_EVENTS and KPROBES_ON_FTRACE. TASKS_RCU is already enabled in both paired images. PLT now selects TASKS_RCU for map lifetime; configurations that previously lacked it may gain ordinary Tasks RCU task fields, an unmeasured cost. The host boot ID remains `c0563a71-0de8-48b4-ac17-c576bc815757`. Shared-source builds preserve other lanes' edits; no clean-source byte-identity claim is made.
+
+**1. Worker contexts.** The rule implemented by existing dispatch is unchanged: interrupt/softirq and PF_KTHREAD entries default. Other callers use the task token; covered native io_uring boundaries temporarily borrow the captured request decision. There is no PF_IO_WORKER or PF_USER_WORKER exclusion, and generic user task_work is not a default-only context.
+
+Five final-image boots run five phases, six contexts and one million calls per context/phase:150M calls,100M native returns,50M selected returns, zero out-of-set returns. The selected and reselected phases each have the following results, per boot:
+
+| Context | Return in1M calls | Decision source |
+|---|---|---|
+| inline | selected101 | current task |
+| fput task_work | selected101 | current task, without an io_uring request override |
+| io-wq worker | selected101 | submitting request snapshot |
+| SQPOLL | native17 | captured consumer context is unselected by this rule |
+| normal io_uring task_work | selected101 | retained request snapshot |
+| local io_uring task_work | selected101 | retained request snapshot |
+
+No-rule, rollback and detached phases return native17. Both measured io_uring worker forms carry PF_IO_WORKER and PF_USER_WORKER (flags4210768); this does not measure a USER_WORKER-only task. SQPOLL's producer identity is not inferred from its consumer. Before request capture was added, inherited SQPOLL selection survived detach in the original worker experiment; the covered request-boundary override changes this measured case, not every possible worker callback.
+
+The raw `wrong` column compares callback results with a legacy default-only expectation. **40M callbacks disagree with that expectation**, separately from zero `other_calls`/out-of-set results. It is not evidence that all queued callbacks default, nor40M wrong binding-rule decisions: captured requests may intentionally select their body. The corrected CSV exports `default_expectation_mismatches` once per phase/context. Raw: `data-workers`; earlier behavior: `workers-current` and `request-aware-workers`.
+
+**2. Process, file and request.** Native `io_init_req` captures process TGID, descriptor slot (plus FIXED_FILE marker) and native `cqe.user_data`; the object identity is io_kiocb. The existing verified rule interface chooses the binding, retained across native prep, issue and normal/local/fallback request task_work callbacks. This is one generic owner-boundary mechanism for all functions reached there, with no per-function name cases.
+
+The five final-image boots pass60M real ovl_fsync requests:47.5M native,12.5M selected, zero wrong results. The protocol includes four threads with1M requests each, retained handles to the same inode, another process using an inherited handle, rollback/detach and baseline file-table/method/binding identities. The earlier five paired request boots compare against pre-capture PLT and also pass. These request runs are not a fresh repetition of every original F1/container or stock/current cost phase.
+
+It needs8 bytes per io_kiocb (248 to256 requested struct bytes),16 more bytes in the rule context (64 to80),16 temporary callback-state bytes and a72-byte canonical binding. Charged slab size and total selected-state memory are not measured. No process or file field is added by request capture. Its owner hooks and rule work also execute on the no-rule request path; absolute request times mix I/O, bodies, batching and shared-host effects and are not isolated selector costs.
+
+Descriptor slots are not persistent inode/path identities; fixed-file indices additionally need ring identity. SQPOLL observes the consumer rather than an arbitrary shared-ring producer. Synchronous syscall file scopes, application-protocol request identity and arbitrary derived work are not automatically carried. This is why the full-story verdict is a miss despite the working conjunction. The25-target source classification in `contexts.csv` remains a caller map: its historical omitted-propagation statements are superseded only at the covered io_uring boundaries. No per-target dynamic queued-work fractions or full paper E5 workload are claimed.
+
+**3. Dispatch cost.** Scope-ID linear comparisons were replaced by balanced range splits and direct leaves. The data-map version compares distinct physical target IDs, so duplicate composites no longer duplicate body cases. There is no indirect branch. Its bounds still grow logarithmically with physical versions.
+
+`data-dispatch-paired` has five alternating boots per route, eight trials per boot,1M calls per sample and3,040 PMU samples, all available and nonmultiplexed. Values below are medians [min,max] of five boot medians; added costs subtract same-boot same-body direct controls. Versions include native. Shared-host timing spreads matter; counters include small accounting differences.
+
+| Versions/path | Balanced ns | Balanced added instructions | Data-map ns | Data-map added instructions |
+|---|---:|---:|---:|---:|
+| 2/selected_first | 1.934 [1.755, 2.010] | 10.02 [10.01, 10.04] | 2.616 [1.912, 2.786] | 14.05 [14.01, 14.05] |
+| 2/unselected | 2.726 [2.011, 2.747] | 11.03 [11.03, 11.05] | 3.334 [3.079, 3.468] | 14.05 [14.05, 14.07] |
+| 4/selected_first | 2.969 [1.654, 3.996] | 14.04 [14.03, 14.07] | 3.383 [2.449, 4.000] | 16.06 [16.02, 16.07] |
+| 4/selected_last | 2.076 [1.942, 2.744] | 12.03 [12.02, 12.04] | 3.053 [2.294, 7.354] | 16.05 [16.01, 16.20] |
+| 4/unselected | 3.328 [3.193, 4.395] | 15.04 [15.03, 15.08] | 3.889 [2.979, 5.863] | 16.06 [16.05, 16.08] |
+| 16/selected_first | 4.079 [3.961, 8.082] | 18.07 [18.05, 18.17] | 4.831 [4.752, 5.311] | 20.08 [20.07, 20.09] |
+| 16/selected_last | 2.601 [2.363, 3.018] | 16.06 [16.04, 16.07] | 3.330 [2.806, 3.523] | 20.04 [20.03, 20.05] |
+| 16/unselected | 4.505 [4.207, 7.556] | 19.08 [19.06, 19.14] | 5.038 [4.964, 5.473] | 20.08 [20.06, 20.13] |
+
+First-selected data-map cost increases from3.383ns/16.06 instructions at4 versions to4.831ns/20.08 at16; their timing ranges are separated. Last-selected and unselected time ranges overlap across counts, so no decisive claim is made from their small timing differences. The four added instructions show the structural growth. The original at-most10-instruction/3ns requirement remains a miss. The balanced tree improves some long paths over the old linear chain but is not an across-the-board speedup.
+
+Functions without an alternate binding still get no selector or new dispatch instructions. This does not repair the original literal C2 miss in unrelated copy_process, nor requalify C1 or C5 against current/stock. Earlier accepted misses remain.
+
+**4. Binding in data.** A stable per-entry pointer publishes an immutable scope-ID to physical-case-ID map. Three extra lookup instructions, including two dependent loads, precede the direct-branch tree. Existing case IDs are preserved during publication; new task tokens follow the maps/text. Matching target sets transfer code leases and reuse the same executable allocation without entry text patching. New metadata and a temporary generation buffer are still allocated.
+
+`data-composites-paired` runs five boots per route, four threads,1M strict call pairs per thread and128 live select/rollback rounds per boot. Each route checks40M strict calls with zero wrong results; additional load calls are11,684,662 candidate and15,335,144 reference, also zero wrong. Workers select different function combinations. The new A+B composite gets its own task number while both99-byte selectors retain identical addresses and captured bytes through binding and repeated stress.
+
+A body already loaded but not represented in the selector still needs code on first binding: function0 changes to117 bytes, while function1 stays identical at99. Removal of a target's final scope can regenerate code asynchronously; the restored snapshot still has117 bytes, not its initial99. This is conditional data-only composite binding, not a general GOT replacement. With only direct jumps, data can select among encoded destinations; an arbitrary unencoded destination requires new code. Pre-encoding known targets could shift that work into registration but is not implemented here.
+
+| Operation | Balanced microseconds/update | Data-map microseconds/update |
+|---|---:|---:|
+| first_composite | 281.841 [237.474, 4211.850] | 176.859 [121.118, 472.602] |
+| select_composite | 122.835 [2.200, 128.136] | 122.690 [121.435, 123.530] |
+| rollback_composite | 120.674 [2.167, 127.228] | 123.993 [121.453, 127.203] |
+| new_body | 312.917 [306.291, 44566.151] | 353.688 [325.758, 52555.663] |
+| restore_composite | 123.563 [63.932, 132.883] | 155.173 [125.603, 242.455] |
+
+Each value is the median [min,max] of per-boot medians. Composite select/rollback phases contain two actual updates; new-body/restore phases contain one. Windows include BPF_LINK_UPDATE and lazy user-return binding, not just emitter CPU time. Repeated composite API times show no general win over the balanced reference. New-body median cost is353.688us with a52.556ms maximum. This fixture is not a fresh current-route C5 comparison.
+
+The non-RT generator formula is63+18*N bytes for N physical cases:99/135/351 bytes at2/4/16,18 per extra version. Composite captures confirm99 and117 bytes at2/3;4/16 byte counts are calculated here, not separately decoded. Calculated hot-path instruction increments14/16/20 agree with PMU deltas. No indirect branch or frame is emitted. Active hardware IBT and PREEMPT_RT were not newly exercised.
+
+Candidate BTF gives160 bytes for plt_image,104 for plt_entry,120 for the scope header and48 per function binding. Each immutable generation requests `160 + 16*(binding_count+1) + 4*(global_scope_ID_watermark+1)` bytes. Case capacity follows binding count, including duplicate targets. The free-ID pool retains scope records of `120 + 48*old_binding_count` bytes until reuse, without program/module leases. Observed candidate tokens stay at most4 in the composite test; that is not a general bound on global ID watermark or backlog.
+
+Maps and retired generations overlap until classic Tasks RCU grace periods. Entry references keep the map-pointer address alive, including older preempted stubs that loaded a newer map. Existing code/body quiescence handles executable retirement. The final-image thread/context regression passes (12.97s);64 held switch/rollback cases with four callers retain bodies before release and reclaim afterward (54.58s). These are finite stress, not deterministic suspension inside the lookup or allocator-free timestamp proofs.
+
+This step adds no custom task/process fields, but the original13 declared task-state bytes, transient notification storage and shared-view metadata remain. Requested sizes are not charged slab/code-pack totals. Large scope populations, map-cache effects and total live metadata are unmeasured; the earlier direct-map splitting limit remains. This is not a demonstrated universal memory win.
+
+**5. Entry tracing and compatibility.** Five completed real KVM boots use the same native entry symbol,100 calls per native/stubbed phase and fresh trace buffers. A selected blocked child keeps the selector live while the parent makes default-path calls through it.
+
+| Observation | Native median [min,max] | Stubbed median [min,max] |
+|---|---:|---:|
+| ftrace events/100 calls |100 [100,100]|0 [0,0]|
+| kprobe hits/100 calls |100 [100,100]|0 [0,0]|
+| kprobe definition errno |0 [0,0]|0 [0,0]|
+| kprobe enable errno |0 [0,0]|19 [19,19] (ENODEV)|
+
+Definition succeeds; **arming fails**. Each guest logs one ftrace bug: the native fentry record expects `0f 1f 44 00 00` but finds the selector's `e9` jump. Guest ftrace is disabled by this failure. Default-parent and selected-child return controls still pass after the attempt, and module teardown completes. The observation check passing does not mean compatibility passes. No entry coexistence fix was forced; the fentry site is already occupied by the dispatcher. INT3-only kprobes and kretprobes were not measured, so this is a result for the standard KPROBES_ON_FTRACE configuration, not all possible probe backends. Selected calls were functional controls, not a separately traced sample.
+
+Four IPI stack snapshots from the final-image held regression show BPF bodies and native command/ioctl/syscall callers. A frameless tail-jump selector contributes no frame. Unwinding with the interrupted IP inside generated selector bytes remains unmeasured. The unverified source header at `c1314b2ec` is390 physical lines; plt_generate itself is104 lines, including allocation/reference handling. No static verification of emitted selector bytes is claimed. Active hardware IBT was unavailable in the original host qualification; ENDBR preservation is not an IBT-active test.
+
+**Linux changes and old-route limits.** Request capture alone adds65 and deletes6 lines outside kernel/bpf, kernel/ebpfos and the JIT, exceeding the30-line budget. The original29-line L1 inventory is historical, not the current total. The incremental source delta in `030a7f912` is:
+
+| File | Added | Deleted |
+|---|---:|---:|
+| include/linux/ebpfos_task_rule.h |6|0|
+| include/linux/io_uring_types.h |3|0|
+| include/uapi/linux/bpf_kernel_rule.h |4|0|
+| io_uring/io_uring.c |30|0|
+| io_uring/tw.c |22|6|
+
+The initial removable-hook inventory remains a conservative65-line outside-core minimum, plus118 core syscall-backend lines and477 ptview implementation lines; none was removed. The default-off option and source gating retain the old routes. No fresh option-off boot was run for the continuation, and the original off-mode qualification is not exhaustive equivalence for all later shared-tree changes.
+
+The earlier stock/current/PLT C1, literal C2, C3, C5 and M1 misses are not repaired or regraded as passes here. Latest C3 remains a miss; the expanded request hooks also make the current L1 budget a miss. Total page-table-page accounting, charged live metadata, active IBT, request-ownership coverage outside the tested native boundaries, and worst-case/in-stub lifetime interleavings remain unmeasured.
+
+**Reproduction, exclusions and recovery.** Continuation job code is committed in `run.py` and the existing runtime modules; no legacy input-directory script is used. For example, with the recorded artifacts:
+
+```sh
+python experiments/plt-poc/2026-11-04/run.py boots --case tracing --boots 5   --output results/plt-poc-2026-11-04/tracing/qualified
+python experiments/plt-poc/2026-11-04/run.py collect --case tracing   --output results/plt-poc-2026-11-04/tracing/qualified
+```
+
+An existing output resumes recorded successful boots; a fresh cohort uses a new output path. The extractor records medians/ranges, errors and misses, and the CSV stays below1MB. Raw cohorts include `data-composites-paired`, `data-dispatch-paired`, `data-workers`, `data-requests` and `tracing/qualified`. `config.json` records input paths, commits, protocol details and limits.
+
+The first tracing setup attempt lacked a scratch parent and started no guest. The combined held/probe diagnostic (`tracing/kvm-2`) recorded the real tracing collision but then failed releasing a caller that had exited; its upstream MAY_GOTO hold is bounded to250ms. It is excluded from retirement qualification. The separate tracing protocol avoids that hold window and retains positive controls; the ftrace bug remains a reported miss.
+
+Workspace container OOM at07:13:14 UTC, November5, interrupted tracing boot3. Kubernetes restarted the existing container at07:13:19. Startup later failed on a disappearing transient snapshot file (restart at07:24:02), then missing dpkg temporary archives (restart at07:29:00). This lane did not restart the Workspace or remove foreign scratch. Existing apt/envbuilder startup recovered. Successful boots1 and2, inputs and source commits survived on the original PVC; boot3 partial output is preserved at `tracing/interrupted-boot-3`. The committed runner skips recorded successes and completed boots3-5 after recovery, on the same physical host.
+
+The interrupted/resumed editor commands also registered one worker metric twice. Commit `92af49dd11` removes that duplicate; re-extraction is idempotent and agrees with the raw40M default-expectation mismatches. No doubled80M value is used. Build/result-lock delays are not call latency. Completed scratch is removed after publication; frozen inputs remain for reproduction.
+
+**Recommendation.** Do not replace the current routes with this PoC. Keep the default-off route as a development candidate. It demonstrates thread-local function versions, live updates and useful request-owner propagation, and can move composite binding data outside code. Ownership coverage, many-version dispatch cost, task/transient/global state and the expanded Linux footprint still prevent the claimed general win; tracing adds a known compatibility failure.
+
+The revised misses are **2,3,4,5**; **1 passes the requested measurement, not a default-only worker guarantee**. Remaining work is to fit file/request ownership to the full paper workload, improve dispatch/state costs, integrate known-target registration/retirement if stronger code reuse is desired, and resolve or explicitly accept tracing limits. Further configuration/ownership qualification is required before replacement. No such product replacement or design change is inferred from this result.
 
 PoC done
