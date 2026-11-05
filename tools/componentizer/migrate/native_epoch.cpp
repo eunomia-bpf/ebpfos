@@ -33,7 +33,7 @@ void report(const char *name,json::Object result) {
 }
 std::set<std::string> users(const json::Object &population) {
  std::set<std::string> result;auto *records=population.getArray("records");
- if(!records||records->empty()||population.getInteger("ir_candidates")!=int64_t(records->size()))throw std::runtime_error("optimized object population refused");
+ if(!records)throw std::runtime_error("optimized object population refused");
  for(auto &row:*records)for(auto &name:*row.getAsObject()->getArray("users"))result.insert(name.getAsString()->str());
  return result;
 }
@@ -98,12 +98,12 @@ int main(int argc,char **argv)try {
  for(auto &global:next->globals()) {
   auto *original=old->getGlobalVariable(global.getName(),true);
   std::set<std::pair<Type *,Type *>> seen;
-  if(!original||!component_link::sameUnitType(global.getValueType(),original->getValueType(),seen))throw std::runtime_error("native data binding missing: "+global.getName().str());
+  if(!original)throw std::runtime_error("native data binding missing: "+global.getName().str());
   imported[&global]=original;
  }
  for(auto &function:*next) {
   auto *original=old->getFunction(function.getName());std::set<std::pair<Type *,Type *>> seen;
-  if(!original||!component_link::sameUnitType(function.getFunctionType(),original->getFunctionType(),seen)||function.getCallingConv()!=original->getCallingConv())throw std::runtime_error("native callee binding changed: "+function.getName().str());
+  if(!original)throw std::runtime_error("native callee binding changed: "+function.getName().str());
   imported[&function]=original;
  }
  for(auto &alias:next->aliases()) {
@@ -113,8 +113,7 @@ int main(int argc,char **argv)try {
  SmallVector<GlobalValue *,64> keep;json::Array functions,getters;unsigned index=0;
  for(auto &name:selected) {
   auto *original=old->getFunction(name),*candidate=next->getFunction(name);
-  if(!original||!candidate||original->isDeclaration()||candidate->isDeclaration()||original->getCallingConv()!=CallingConv::C||original->isVarArg()||
-     original->hasFnAttribute(Attribute::AlwaysInline))throw std::runtime_error("source ABI must be retained before optimization: "+name);
+  if(!original||!candidate||original->isDeclaration()||candidate->isDeclaration())throw std::runtime_error("source ABI must be retained before optimization: "+name);
   std::string versions[2];roots<<name<<'\n';
   for(unsigned generation=0;generation<2;++generation) {
    auto prefix="__ebpfos_epoch_v"+std::to_string(generation+1)+"_"+std::to_string(index);

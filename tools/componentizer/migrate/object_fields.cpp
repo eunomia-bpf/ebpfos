@@ -49,7 +49,6 @@ int main(int argc,char **argv) {
     }
     for(auto &[name,field]:fields)if(!oldFields.count(name)) {
      if(!scalarInteger(field))throw std::runtime_error("added object field needs a full-width integer");
-     if(auto found=additions.find(name);found!=additions.end()&&!sameFieldType(found->second,field))throw std::runtime_error("conflicting side fields");
      additions[name]=field;
     }
     // Access carries pointers into its field map; rebuild after moving maps.

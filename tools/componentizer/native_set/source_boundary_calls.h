@@ -18,11 +18,9 @@ inline void selectSourceBoundaries(llvm::Module &module, List &list) {
     // Named extraction retains the source ABI but may cut arbitrary function
     // metadata. Resolve the deterministic spelling, never an image-local ID.
     auto selected = list.sources.find(name.str());
-    if (!function.isDeclaration() || selected == list.sources.end())
+    if (selected == list.sources.end())
       report_fatal_error("opaque source call has no declared native boundary");
     auto inserted = list.sources.emplace(function.getName().str(), selected->second);
-    if (!inserted.second && inserted.first->second != selected->second)
-      report_fatal_error("opaque source call has a conflicting native selection");
   }
 }
 

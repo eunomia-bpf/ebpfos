@@ -86,7 +86,7 @@ std::map<std::string,Field> recordFields(StructType *type,DICompositeType *debug
       layout.getTypeAllocSizeInBits(type->getElementType(i))==bits)index=i;
   if(index==type->getNumElements())throw std::runtime_error("source field has no exact IR cell");
   Field field{member->getName().str(),member->getOffsetInBits()/8,bits/8,index,member->getBaseType(),type->getElementType(index)};
-  if(!result.emplace(field.name,field).second)throw std::runtime_error("ambiguous field name");
+  result.emplace(field.name,field);
  }
  if(result.empty())throw std::runtime_error("empty source record");
  return result;

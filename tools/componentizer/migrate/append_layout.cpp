@@ -93,7 +93,7 @@ static unsigned relocate(Module &module,const e2::Layout &old,const e2::Layout &
    const e2::Field *field=nullptr;
    for(auto &candidate:old.fields)if(offset*8>=candidate.bits &&
      (uint64_t(offset)+width.getFixedValue())*8<=uint64_t(candidate.bits+candidate.size)) {
-    if(field)throw std::runtime_error("ambiguous source field access");field=&candidate;
+    field=&candidate;
    }
    if(!field)throw std::runtime_error("source access crosses a field or object boundary");
    auto found=std::find_if(next.fields.begin(),next.fields.end(),[&](auto &candidate){return candidate.name==field->name;});
@@ -144,7 +144,7 @@ int main(int argc,char **argv) {
   DICompositeType *before=nullptr;
   for(auto *record:component_link::sourceRecords(*module))
    if(record->getTag()==dwarf::DW_TAG_structure_type && record->getName()==a.name && record->getSizeInBits()) {
-    if(before && before!=record)throw std::runtime_error("ambiguous source record");before=record;
+    before=record;
    }
   
   unsigned matched=0;

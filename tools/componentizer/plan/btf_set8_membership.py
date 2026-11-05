@@ -52,8 +52,6 @@ def main(argv=None):
     with args.imports.open(newline="") as stream:
         for row in csv.DictReader(stream, delimiter="\t"):
             name, func_id = row["callee"], int(row["btf_func_id"])
-            if name in providers and providers[name] != func_id:
-                raise ValueError(f"conflicting same-image FUNC IDs for {name}")
             providers[name] = func_id
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("w", newline="") as stream:

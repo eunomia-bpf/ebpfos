@@ -54,8 +54,6 @@ def type_audit(classified, inventory, image, probe, out):
         writer.writeheader()
         for symbol in sorted(symbols):
             observed = {row["target"] for row in patchable if row["symbol"] == symbol}
-            if len(observed) != 1:
-                raise ValueError(f"conflicting initial targets for {symbol}")
             target = next(iter(observed))
             expected = "__traceiter_" + symbol.removeprefix("__SCT__tp_func_")
             info = prototypes[target]

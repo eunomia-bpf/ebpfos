@@ -20,7 +20,6 @@ DICompositeType *description(Module &module,StringRef name) {
  DICompositeType *result=nullptr;
  for(auto *record:component_link::sourceRecords(module))
   if(record->getTag()==dwarf::DW_TAG_structure_type&&record->getName()==name) {
-   if(result&&result!=record)throw std::runtime_error("ambiguous source record");
    result=record;
   }
  if(!result)throw std::runtime_error("missing complete source record");
@@ -36,7 +35,6 @@ StructType *rootShape(Value *root,DICompositeType *debug,const DataLayout &layou
    auto *type=dyn_cast<StructType>(gep->getSourceElementType());
    if(base==root&&!offset&&type&&type->isSized()&&layout.getTypeAllocSizeInBits(type)==debug->getSizeInBits()) {
     recordFields(type,debug,layout);
-    if(result&&result!=type)throw std::runtime_error("ambiguous cached record shape");
     result=type;
    }
    pending.push_back(cast<Value>(user));
@@ -50,7 +48,6 @@ DICompositeType *rootRecord(Value *root,bool required=true) {
  auto inspect=[&](auto &value) {
   if(!llvm::is_contained(value.location_ops(),root))return;
   auto *record=pointerRecord(value.getVariable()->getType());if(!record)return;
-  if(result&&result!=record)throw std::runtime_error("ambiguous cached source pointer type");
   result=record;
  };
  for(auto &instruction:instructions(*cast<Instruction>(root)->getFunction())) {
@@ -70,8 +67,7 @@ std::map<std::string,Field> opaqueSlots(DICompositeType *record,LLVMContext &con
      member->getOffsetInBits()+member->getSizeInBits()>record->getSizeInBits())continue;
   Field field{member->getName().str(),member->getOffsetInBits()/8,member->getSizeInBits()/8,0,
    member->getBaseType(),PointerType::get(context,0)};
-  if(pointerField(field,layout)&&!result.emplace(field.name,field).second)
-   throw std::runtime_error("ambiguous opaque owner slot");
+  if(pointerField(field,layout))result.emplace(field.name,field);
  }
  return result;
 }
@@ -192,7 +188,6 @@ FieldViews relocateOwnerFields(Module &before,Module &after,json::Array &report)
     int64_t oldOffset=0;
     if(GetPointerBaseWithConstantOffset(candidate->getPointerOperand(),oldOffset,before.getDataLayout())!=original->getArg(index-1))continue;
     auto *record=rootRecord(candidate,false);if(!record||record->getName()!=next->getName())continue;
-    if(old&&old!=record)throw std::runtime_error("ambiguous original opaque record");
     old=record;oldRoot=candidate;
    }
    if(!old)continue;

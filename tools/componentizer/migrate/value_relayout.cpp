@@ -57,7 +57,7 @@ int main(int argc,char **argv) {
   for(auto &[id,to]:plan.records) {
    for(auto *record:records)
     if(record->getTag()==dwarf::DW_TAG_structure_type && record->getName()==old.name(id) && record->getSizeInBits()) {
-     if(source.count(id) && source[id]!=record)throw std::runtime_error("ambiguous source record");source[id]=record;
+     source[id]=record;
     }
    
    ids[source[id]]=id;

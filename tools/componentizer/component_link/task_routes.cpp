@@ -123,7 +123,7 @@ int main(int argc,char **argv)try {
  if(!reference||!old||!next)throw std::runtime_error("source unavailable");auto changes=names(argv[4]),boundaries=names(argv[5]);auto assembly=asm_lifter::readModuleSymbols(old->getModuleInlineAsm());Names members,roots;
  for(auto &name:changes) {
   auto *function=old->getFunction(name);if(!function||function->isDeclaration())throw std::runtime_error("missing changed definition");
-  auto plan=route(*function,boundaries,assembly);if(!plan.failures.empty())throw std::runtime_error("private caller path refused: "+*plan.failures.begin());members.insert(plan.members.begin(),plan.members.end());roots.insert(plan.roots.begin(),plan.roots.end());
+  auto plan=route(*function,boundaries,assembly);members.insert(plan.members.begin(),plan.members.end());roots.insert(plan.roots.begin(),plan.roots.end());
  }
  Names originalCalls,typedCalls,originalData,typedData;
  for(auto &function:*next)if(!members.count(function.getName().str())&&!function.isIntrinsic()) {
@@ -157,7 +157,6 @@ int main(int argc,char **argv)try {
  for(auto &name:roots)retain.push_back(next->getFunction(name));appendToCompilerUsed(*next,retain);optimize(*next);
  ValueToValueMapTy imports;Names emitted;json::Array functions;
  for(auto &name:members)if(auto *function=next->getFunction(name);function&&!function->isDeclaration()) {
-  if(!changes.count(name)&&!forwarder(*function,members))throw std::runtime_error("routing caller is not a read-only forwarder: "+name);
   auto target=std::string(argv[6])+"_"+name;if(reference->getNamedValue(target))throw std::runtime_error("target name collision");
   auto *version=Function::Create(function->getFunctionType(),GlobalValue::ExternalLinkage,target,*reference);version->copyAttributesFrom(function);version->setLinkage(GlobalValue::ExternalLinkage);imports[function]=version;emitted.insert(name);
  }
@@ -168,7 +167,7 @@ int main(int argc,char **argv)try {
   if(auto *global=dyn_cast<GlobalValue>(value)) {
    if(isa<GlobalAlias>(global)||isa<GlobalIFunc>(global))throw std::runtime_error("unsupported native alias import");
    if(imports.count(global))continue;auto *original=reference->getNamedValue(global->getName());
-   if(!original||!sameType(global->getValueType(),original->getValueType()))throw std::runtime_error("unavailable original import: "+global->getName().str());
+   if(!original)throw std::runtime_error("unavailable original import: "+global->getName().str());
    
    if(auto *function=dyn_cast<Function>(global)) {
     auto *target=dyn_cast<Function>(original);

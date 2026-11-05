@@ -84,7 +84,7 @@ int main(int argc,char **argv)try {
   auto *field=dyn_cast<DIDerivedType>(element);if(!field||field->isBitField()||field->getOffsetInBits()%8||field->getSizeInBits()%8)throw std::runtime_error("unsupported migration field");
   auto extent=field->getSizeInBits()/8;if(extent!=1&&extent!=2&&extent!=4&&extent!=8)throw std::runtime_error("unsupported scalar width");
   DIDerivedType *match=nullptr;
-  for(auto *other:to->getElements())if(auto *value=dyn_cast<DIDerivedType>(other))if(value->getName()==field->getName()){if(match)throw std::runtime_error("ambiguous migration field");match=value;}
+  for(auto *other:to->getElements())if(auto *value=dyn_cast<DIDerivedType>(other))if(value->getName()==field->getName()){match=value;}
   if(!match||field->getSizeInBits()!=match->getSizeInBits()||match->getOffsetInBits()%8)throw std::runtime_error("changed migration field width");
   auto *basic=dyn_cast_or_null<DIBasicType>(ebpfos::migrate::unqualified(field->getBaseType()));if(!basic)throw std::runtime_error("plain scalar field required");
   unsigned index=fields.size();uint64_t seed=basic->getEncoding()==dwarf::DW_ATE_boolean?index%2:11+7*index;

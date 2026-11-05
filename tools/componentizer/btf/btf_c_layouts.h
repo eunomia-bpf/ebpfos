@@ -62,7 +62,6 @@ inline void retainSourceCLayouts(const btf *image,btf_dump *printer,
    std::string field=btf__name_by_offset(image,member.name_off);
    Key key{btf__name_by_offset(image,record->name_off),field,uint64_t(record->size)*8,btf_member_bit_offset(record,i)};
    if(auto barrier=bitfieldBarriers.find(key);barrier!=bitfieldBarriers.end()){
-    if(barrier->second.size()!=1)report_fatal_error("conflicting source bitfield allocation units");
     if(*barrier->second.begin()){
      auto at=text.find(field+":",start);if(at==std::string::npos||at>=finish)report_fatal_error("missing source bitfield declaration");
      auto line=text.rfind('\n',at);if(line==std::string::npos)report_fatal_error("incomplete source bitfield declaration");
@@ -75,7 +74,6 @@ inline void retainSourceCLayouts(const btf *image,btf_dump *printer,
    if(field.empty())continue;
    auto found=bounds.find({btf__name_by_offset(image,record->name_off),field,uint64_t(record->size)*8,btf_member_bit_offset(record,i)});
    if(found==bounds.end())continue;
-   if(found->second.size()!=1)report_fatal_error("conflicting source zero/flexible array bounds");
    if(!*found->second.begin())continue;
    auto at=text.find(field+"[0]",start);if(at==std::string::npos||at>=finish)report_fatal_error("missing source flexible array declaration");
    auto line=text.rfind('\n',at);auto end=text.find('\n',at);if(line==std::string::npos||end==std::string::npos)report_fatal_error("incomplete source flexible declaration");

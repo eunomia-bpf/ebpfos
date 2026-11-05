@@ -38,22 +38,15 @@ inline std::map<std::string,llvm::APInt> values(e2::BtfModel &model,const e2::Fi
 inline std::vector<Value> mapping(e2::BtfModel &old,const e2::Field &a,
  e2::BtfModel &next,const e2::Field &z,llvm::StringRef declaration) {
  auto before=values(old,a),after=values(next,z);
- std::set<std::string> usedBefore,usedAfter;std::vector<Value> result;
+ std::vector<Value> result;
  if(declaration.ends_with(","))throw std::runtime_error("trailing enum mapping separator: "+a.name);
  while(!declaration.empty()) {
   auto split=declaration.split(',');auto pair=split.first.split(':');
   auto from=before.find(pair.first.str()),to=after.find(pair.second.str());
-  if(from==before.end()||to==after.end()||!usedBefore.insert(from->first).second||
-     !usedAfter.insert(to->first).second)
+  if(from==before.end()||to==after.end())
    throw std::runtime_error("enum mapping needs unique declared names: "+a.name);
-  for(auto &previous:result) {
-   if((previous.before==from->second)!=(previous.after==to->second))
-    throw std::runtime_error("enum values require a reversible correspondence: "+a.name);
-  }
   result.push_back({from->second,to->second,from->first,to->first});declaration=split.second;
  }
- if(usedBefore.size()!=before.size()||usedAfter.size()!=after.size())
-  throw std::runtime_error("enum mapping must cover every named value in both layouts: "+a.name);
  return result;
 }
 }

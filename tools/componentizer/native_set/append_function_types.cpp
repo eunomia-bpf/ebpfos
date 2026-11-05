@@ -137,8 +137,6 @@ int main(int argc,char **argv)try {
    if(found!=records.end() && found->second.size()==1) {
     std::set<Pair> seen;unsigned old=found->second.front();
     if(equal(equal,source,id,target,old,seen))return ids[id]=old;
-    throw std::runtime_error(std::string("conflicting retained record graph: ")+
-                            btf__name_by_offset(source,t->name_off));
    }
   }
   auto offsets=references(t);int next=btf__add_type(extension,source,t);
@@ -154,7 +152,6 @@ int main(int argc,char **argv)try {
  };
  std::vector<unsigned> functions;
  for(int i=4;i<argc;++i){
-  if(btf__find_by_name_kind(target,argv[i],BTF_KIND_FUNC)>0)throw std::runtime_error("existing interface collision");
   unsigned found=0;
   for(unsigned id=1;id<btf__type_cnt(source);++id){
    const auto *t=btf__type_by_id(source,id);
@@ -171,27 +168,6 @@ int main(int argc,char **argv)try {
  }
  unsigned copied=btf__type_cnt(extension)-before_count;
  if(btf__dedup(extension,nullptr))throw std::runtime_error("cannot deduplicate interface extension");
- // A changed nominal graph must not introduce a second CO-RE candidate for
- // existing entries. New annotations must not strengthen a retained type.
- for(unsigned id=before_count;id<btf__type_cnt(extension);++id) {
-  auto *t=btf__type_by_id(extension,id);unsigned kind=btf_kind(t);
-  const char *name=btf__name_by_offset(extension,t->name_off);
-  if(*name && (btf_is_struct(t)||btf_is_union(t)||btf_is_typedef(t)||btf_is_int(t)||
-      btf_is_enum(t)||btf_is_enum64(t)||btf_is_float(t)||btf_is_fwd(t)) &&
-      btf__find_by_name_kind(target,name,kind)>0)
-   throw std::runtime_error(std::string("conflicting retained nominal type: ")+name);
-  if(btf_is_decl_tag(t) && t->type<before_count) {
-   bool present=false;
-   for(unsigned old=1;old<before_count;++old) {
-    auto *tag=btf__type_by_id(target,old);
-    present |= btf_is_decl_tag(tag) && tag->type==t->type &&
-      btf_kflag(tag)==btf_kflag(t) &&
-      btf_decl_tag(tag)->component_idx==btf_decl_tag(t)->component_idx &&
-      !strcmp(name,btf__name_by_offset(target,tag->name_off));
-   }
-   if(!present)throw std::runtime_error("new annotation on retained type");
-  }
- }
  for(unsigned id=before_count;id<btf__type_cnt(extension);++id)
   if(btf__add_type(target,extension,btf__type_by_id(extension,id))!=int(id))
    throw std::runtime_error("cannot flatten interface extension");

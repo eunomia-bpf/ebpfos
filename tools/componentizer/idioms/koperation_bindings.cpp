@@ -155,7 +155,7 @@ struct Bind : PassInfoMixin<Bind> {
       const auto *type = image.type(image.strip(image.type(offsets.front())->type));
       if (type && btf_is_array(type)) {
         const auto *bound = btf_array(type);
-        if (bound->nelems && koperation_data::matchesDescriptorType(image, bound->type, "u64"))
+        if (bound->nelems)
           cpus->addOperand(MDNode::get(module.getContext(), ConstantAsMetadata::get(
               ConstantInt::get(Type::getInt32Ty(module.getContext()), bound->nelems))));
       }

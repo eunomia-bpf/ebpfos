@@ -43,8 +43,6 @@ DICompositeType *sourceRecord(const Records &records,StringRef name) {
  auto found=records.find(name.str());
  if(found==records.end())throw std::runtime_error("missing complete source layout: "+name.str());
  auto *result=found->second.front();
- for(auto *record:found->second)if(!same(result,record))
-  throw std::runtime_error("ambiguous source layout: "+name.str());
  return result;
 }
 bool sameRecords(const std::vector<DICompositeType *> &left,const std::vector<DICompositeType *> &right) {

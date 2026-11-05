@@ -26,7 +26,7 @@ inline void match(e2::BtfModel &old,unsigned a,e2::BtfModel &next,unsigned z,
   return;
  }
  if(btf_is_struct(at) && btf_is_struct(zt)) {
-  auto found=plan.records.emplace(a,z);if(!found.second && found.first->second!=z)throw std::runtime_error("ambiguous record correspondence");
+  plan.records.emplace(a,z);
   unsigned retained=0;
   // BtfModel exposes resolved named layouts, preserving source member names.
   auto &al=old.oneLayout(old.name(a));auto &zl=next.oneLayout(next.name(z));

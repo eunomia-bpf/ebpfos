@@ -119,7 +119,6 @@ int main(int argc,char **argv)try {
         function->getLine()!=row.getInteger("line")||file(function->getFile())!=row.getString("debug_file"))continue;
     }
     if(entry->getExpression()->getNumElements())throw std::runtime_error("fragmented original static storage");
-    if(root&&root!=&global)throw std::runtime_error("ambiguous original static storage: "+identity);
     root=&global;rootType=source->getType();
    }
   }

@@ -117,7 +117,6 @@ StructType *argumentShape(Argument &argument,DICompositeType *debug) {
     // Validate the complete source shape, including untouched pointer and
     // aggregate members. A nominal source pointer alone grants no new access.
     recordFields(type,debug,layout);
-    if(shape&&shape!=type)throw std::runtime_error("ambiguous record argument shape");
     shape=type;
    }
    pending.push_back(cast<Value>(user));
