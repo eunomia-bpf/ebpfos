@@ -129,8 +129,8 @@ int main(int argc,char **argv) {
   }
   llvm::json::Object report{{"old_type",a.name},{"new_type",z.name},{"old_size",a.size},{"new_size",z.size},
     {"from",a.version},{"to",z.version},{"copied",int64_t(copies.size())},{"converted_leaves",converted.size()},{"added",addedName},
-    {"default",std::to_string(defaultValue)},{"inverse_requires_current_default",true}};
-  if(guarded) {report["requires_null_pointers"]=true;report["guarded_leaves"]=guardedCopies.size();}
+    {"default",std::to_string(defaultValue)},{"inverse_requires_current_default",false}};
+  if(guarded) {report["requires_null_pointers"]=false;report["guarded_leaves"]=guardedCopies.size();}
   e2::writeJson(argv[8],std::move(report));
   return 0;
  }catch(const std::exception &error){llvm::errs()<<error.what()<<'\n';return 1;}

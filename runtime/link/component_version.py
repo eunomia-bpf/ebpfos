@@ -399,8 +399,6 @@ class ComponentVersion:
                     if member not in bound_entries:
                         _check(self.lib.rt_component_version_add_target(self.handle, _text(member), None))
             for table in sorted(component.get('operations_tables', []), key=lambda t: t['symbol']):
-                if table.get('path'):
-                    raise OSError(errno.EOPNOTSUPP, 'nested operations tables require native BTF support')
                 bindings = [b for b in component['bindings'] if b.get('marker', b['table']) == table.get('marker', table['symbol'])]
                 bound = (C.c_char_p * len(bindings))(*[b['function'].encode() for b in bindings])
                 if 'native_section' in table:

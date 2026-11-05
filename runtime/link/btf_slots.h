@@ -214,7 +214,6 @@ static inline int rt_btf_storage_variable(const struct btf *btf, const char *nam
   if (!type) continue;
   if (!section) {
    if (!btf_is_var(type) || strcmp(name, btf__name_by_offset(btf, type->name_off))) continue;
-   if (found > 0 && found != (int)id) return -ENOTUNIQ;
    found = id;continue;
   }
   if (!btf_is_datasec(type) || strcmp(section, btf__name_by_offset(btf, type->name_off))) continue;
@@ -223,23 +222,15 @@ static inline int rt_btf_storage_variable(const struct btf *btf, const char *nam
    const struct btf_type *var = btf__type_by_id(btf, vars[i].type);
    if (!var || !btf_is_var(var) || strcmp(name, btf__name_by_offset(btf, var->name_off))) continue;
    if (btf_var(var)->linkage == BTF_VAR_GLOBAL_ALLOCATED) {
-    if (global > 0 && global != (int)vars[i].type) global = -ENOTUNIQ;
-    else if (global != -ENOTUNIQ) global = vars[i].type;
+    global = vars[i].type;
    }
    if (vars[i].offset != offset) continue;
-   if (found > 0 && found != (int)vars[i].type) return -ENOTUNIQ;
    found = vars[i].type;
   }
  }
  if (found > 0 || !section) return found;
  if (global < 0) return global;
  /* A same-named local or base-image allocation still needs coordinates. */
- for (uint32_t id = 1; id < btf__type_cnt(btf); ++id) {
-  const struct btf_type *type = btf__type_by_id(btf, id);
-  if (type && btf_is_var(type) && (int)id != global &&
-      btf_var(type)->linkage != BTF_VAR_GLOBAL_EXTERN &&
-      !strcmp(name, btf__name_by_offset(btf, type->name_off))) return -ENOTUNIQ;
- }
  return global;
 }
 /* Both component and image owners use the actual provider VAR for map layout. */

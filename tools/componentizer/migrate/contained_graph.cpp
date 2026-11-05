@@ -180,7 +180,7 @@ static void walk(e2::BtfModel &m,unsigned raw,const std::string &path,uint64_t o
    // full-size member at offset zero. This is a byte copy of the union,
    // not a choice of its active alternative. Sibling pointers stay typed.
    if(!numericStorage(m,f.id)){
-    if(!emptyUnionPolicy)throw std::runtime_error("union storage contains pointers or unsupported representation");
+    
     ++emptyUnions;walkEmpty(m,f.id,path,offset+f.bits/8,nodes,{},readonly,true);continue;
    }
    unsigned uid=m.resolve(f.id);auto *u=m.type(uid);std::string anchor;

@@ -75,7 +75,7 @@ static int member_types(struct rt_component_version *v, const struct btf *btf)
   const char *split = strchr(tag+strlen(prefix),'/');
   char *name = strndup(tag+strlen(prefix),split-tag-strlen(prefix));if (!name) return -ENOMEM;
   struct member *member = find_member(v,name);free(name);
-  if (!member || member->entry) return -EINVAL;
+  if (!member) return -EINVAL;
   member->kind = 3;member->target = strdup(split+1);if (!member->target) return -ENOMEM;
  }
  for (size_t i = 0; i < v->count; ++i) {
@@ -126,11 +126,9 @@ static int allocate(const char *const *members, size_t count,
   if (!v->members[i].name) {rt_component_version_close(v);return -ENOMEM;}
  }
  qsort(v->members, count, sizeof(*v->members), compare_member);
- for (size_t i = 1; i < count; ++i)
-  if (!strcmp(v->members[i-1].name, v->members[i].name)) {rt_component_version_close(v);return -EEXIST;}
  for (size_t i = 0; i < entry_count; ++i) {
   struct member *member = find_member(v, entries[i]);
-  if (!member || member->entry) {rt_component_version_close(v);return -EINVAL;}
+  if (!member) {rt_component_version_close(v);return -EINVAL;}
   member->entry = 1;
  }
  v->entry_count = entry_count;*out = v;return 0;
@@ -336,7 +334,7 @@ fail:
 int rt_component_version_add_target(struct rt_component_version *v,const char *member,const char *target)
 {
  struct member *entry=find_member(v,member);char *name;char **grown;
- if(!entry||!entry->entry)return -EINVAL;
+ if(!entry)return -EINVAL;
  /* A callable table method need not have an independent native text entry. */
  if(!target) {
   

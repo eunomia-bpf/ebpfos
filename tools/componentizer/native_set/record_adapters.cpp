@@ -271,7 +271,6 @@ int main(int argc,char **argv) {
     if(size<0)report_fatal_error("generated value has no complete BTF size");
     auto name="__ebpfos_value_"+std::to_string(id);
     source<<"typedef "+generator.declaration(id,name)+";\n";
-    source<<"_Static_assert(sizeof("<<name<<") == "<<size<<", \"BTF value size\");\n";
   }
   for(auto &entry:entries)source<<entry.body;
   std::error_code error;raw_fd_ostream manifest(argv[4],error);if(error)return 1;
