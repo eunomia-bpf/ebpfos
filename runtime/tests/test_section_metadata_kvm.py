@@ -184,11 +184,12 @@ def prepare_opaque_source_units(tmp_path):
     """Typed retained packets normalize i1 without interpreting opaque data."""
     source = tmp_path/'opaque.c'
     source.write_text('struct opaque;\n'
+        'extern unsigned long _copy_from_user(void *,const void *,unsigned long);\n'
         '__attribute__((noinline)) long helper(long x,struct opaque *p,_Bool b)'
         '{return x*13+(p?1:0)+(b?0:1);}\n'
         'static __attribute__((noinline)) long *stack_view(long * volatile *p){return *p;}\n'
         '__attribute__((noinline)) long *idle_view(void *p){return (long *)p+1;}\n'
-        'long root(long x){long value=x;long *slot=&value;return helper(*stack_view(&slot),0,1)+7;}\n')
+        'long root(long x){long value=x;long *slot=&value;return helper(*stack_view(&slot),0,1)+7+_copy_from_user(0,0,0);}\n')
     native = tmp_path/'native.o'
     subprocess.run(['clang-18','-O1','-g','-ffunction-sections','-c',source,'-o',native],check=True)
     debug = """
@@ -217,6 +218,7 @@ def prepare_opaque_source_units(tmp_path):
 """
     caller = """declare !dbg !10 fastcc i64 @helper(i64, ptr, i1 zeroext)
 declare !dbg !23 ptr @stack_view(ptr)
+declare !dbg !33 i64 @_copy_from_user(ptr, ptr, i64)
 define i64 @root(i64 %x) !dbg !11 {
  %slot = alloca i64
  store i64 %x, ptr %slot
@@ -226,10 +228,15 @@ define i64 @root(i64 %x) !dbg !11 {
  %value = load i64, ptr %view
  %v = call fastcc i64 @helper(i64 %value, ptr null, i1 zeroext true), !dbg !12
  %r = add i64 %v, 7
- ret i64 %r
+ %copy = call i64 @_copy_from_user(ptr null, ptr null, i64 0), !dbg !12
+ %sum = add i64 %r, %copy
+ ret i64 %sum
 }
 !10 = !DISubprogram(name: "helper", scope: !2, file: !2, line: 1, type: !7, spFlags: 0)
 !23 = !DISubprogram(name: "stack_view", scope: !2, file: !2, line: 3, type: !21, spFlags: 0)
+!33 = !DISubprogram(name: "_copy_from_user", scope: !2, file: !2, line: 1, type: !34, spFlags: 0)
+!34 = !DISubroutineType(types: !35)
+!35 = !{!3, !26, !26, !3}
 """
     provider = """define fastcc i64 @helper(i64 %x, ptr %p, i1 %b) !dbg !10 {
  %inline = call i64 @inline_add(i64 %x), !dbg !31
@@ -1263,6 +1270,7 @@ def test_guest_constant_import_executes_original_initializer(request, tmp_path):
     link(native, linked, tmp_path/'tiers.csv', replacements=exports)
     execute_pair(tmp_path, output, kernel, native, linked,
         '#include <stdio.h>\nextern long root(long);\n'
+        'unsigned long _copy_from_user(void *to,const void *from,unsigned long n){return 0;}\n'
         'int main(void){for(long x=-43;x<57;x++)if(root(x)!=x*13+99)return 1;'
         'puts("source constant agrees with original native initializer");return 0;}\n')
 

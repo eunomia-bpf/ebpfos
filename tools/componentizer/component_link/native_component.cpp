@@ -205,6 +205,14 @@ static int packageIR(const char *catalog, const char *input, const char *output)
     function.deleteBody();function.setSection("");
     function.setLinkage(GlobalValue::ExternalLinkage);
   }
+  // Retained lowered units can still carry ordinary native declarations.
+  // Describe their existing boundary just as Source extraction does, so
+  // LLVM emits the extern DATASEC records consumed by libbpf.
+  for (auto &function : *module) if (function.isDeclaration() && !function.isIntrinsic()) {
+    function.setSection(".ksyms");function.setDSOLocal(false);
+    function.setVisibility(GlobalValue::DefaultVisibility);
+    if (!function.hasExternalWeakLinkage()) function.setLinkage(GlobalValue::ExternalLinkage);
+  }
   for (auto *function : resident) {
     if (!function->hasLocalLinkage()) continue;
     if (function->hasPrivateLinkage()) function->setLinkage(GlobalValue::InternalLinkage);

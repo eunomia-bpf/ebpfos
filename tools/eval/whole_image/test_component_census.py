@@ -95,9 +95,9 @@ def test_component_object_keeps_entries_and_private_members(tmp_path):
     # compile units reached through a callee inlined from another source file.
     inner, private = tmp_path/'inner.c', tmp_path/'private.c'
     inner.write_text('__attribute__((always_inline)) long inner(long x){return x+7;}')
-    private.write_text('extern long inner(long); '
+    private.write_text('extern long inner(long); extern long native_boundary(long); '
         'static __attribute__((noinline)) long helper(long x){return inner(x)*3;} '
-        '__attribute__((section("component/root"))) long root(long x){return helper(x)+1;}')
+        '__attribute__((section("component/root"))) long root(long x){return helper(x)+native_boundary(x);}')
     for source in (inner, private):
         subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm', '-c',
                         source, '-o', source.with_suffix('.bc')], check=True)
@@ -111,6 +111,9 @@ def test_component_object_keeps_entries_and_private_members(tmp_path):
     debug = subprocess.check_output(['llvm-dis-18', packaged, '-o', '-'], text=True)
     assert f'filename: "{inner}"' in debug and f'filename: "{private}"' in debug
     assert 'inlinedAt:' in debug
+    boundary = next(line for line in debug.splitlines()
+                    if line.startswith('declare ') and '@native_boundary(' in line)
+    assert 'section ".ksyms"' in boundary
 
 
 def test_failed_member_makes_entire_component_native_and_retains_proof_failure():
