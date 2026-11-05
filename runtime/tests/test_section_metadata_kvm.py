@@ -414,6 +414,7 @@ def test_header_layout_refresh_keeps_current_native_fields(request, tmp_path, mo
             if process.poll() is None:
                 os.killpg(process.pid, signal.SIGKILL)
             process.wait()
+    assert process.returncode == -signal.SIGKILL
     metrics = json.loads(metrics_path.read_text())
     assert metrics['complete'] is False
     assert metrics['peak_job_rss_bytes'] > 0
