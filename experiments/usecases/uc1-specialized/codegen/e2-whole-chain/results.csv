@@ -6,6 +6,6 @@ matched-pread-chain,LLVM-generation,pass,0,results/uc1-specialized/codegen/e2-ma
 matched-pread-chain,IR-engagement,observed,,results/uc1-specialized/codegen/e2-optimized-pread.ll,Direct private shmem_file_read_iter call; final BPF graph uninspected
 forced-inline-development,LLVM-optimization,cancelled,15,results/uc1-specialized/codegen/e2-read-opt.log,About8GiB RSS; old Os/GUESS probe is not a candidate
 source-compile,lowering,cancelled,143,results/uc1-specialized/codegen/e2-source-compile.log,Stopped at low node memory; not compiler refusal
-source-compile-resume,lowering,no-terminal-receipt,,Workspace restart and missing durable resume log,No successful source/BPF result claimed
+source-compile-resume,setup,failed,1,results/uc1-specialized/codegen/e2-source-compile-resume.log,Missing source-control.so in retained profile; no BPF emission or admission
 matched-pread-chain,normal-admission,pending,,,No verifier tier assigned
 matched-pread-chain,workload-performance,not-run,,,No specialization speedup measured
