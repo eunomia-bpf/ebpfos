@@ -1,5 +1,6 @@
 """Whole-image compilation and stock-KVM admission; Python only orchestrates."""
 from tools import toolchain
+from tools.common import thread_map
 import argparse
 import base64
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -425,9 +426,8 @@ def build_all(build, run, jobs):
                           timeout=1200 if name == 'bpf-codegen' else 600)
         if rc:
             raise RuntimeError(f'build {name}: {text[-2000:]}')
-    with ThreadPoolExecutor(max_workers=jobs) as pool:
-        futures = [pool.submit(build_one, item) for item in tasks]
-        for future in as_completed(futures):
+    with thread_map(build_one, tasks, jobs=jobs, futures=True) as completed_builds:
+        for future in completed_builds:
             future.result()
 
 
@@ -893,8 +893,8 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
                     if failed:
                         failed[0].result()
                 if rc: raise RuntimeError(f'extractor shard {index} range {start} exited {rc}')
-        with ThreadPoolExecutor(max_workers=shards) as extractors:
-            for f in as_completed([extractors.submit(shard, i) for i in range(shards)]): f.result()
+        with thread_map(shard, range(shards), jobs=shards, futures=True) as completed_shards:
+            for f in completed_shards: f.result()
         for f in as_completed(futures): f.result()
     if extraction_key:
         CACHE.count('extraction',False)
@@ -1342,10 +1342,10 @@ def verify_all(build, run, indices, rows, jobs, batch_size, guest_jobs=None):
         batches = [pending[i:i+size] for i in range(0, len(pending), size)]
         guests = guest_jobs or min(jobs, max(1, (os.cpu_count() or 1) // 4)); cpus = 4
         completed = set()
-        with ThreadPoolExecutor(max_workers=guests) as pool:
-            futures = [pool.submit(guest, build, run, b,
-                n if not attempt else f'retry-{attempt}-{n}', cpus) for n, b in enumerate(batches)]
-            for f in as_completed(futures):
+        with thread_map(lambda item: guest(build, run, item[1],
+                        item[0] if not attempt else f'retry-{attempt}-{item[0]}', cpus),
+                        enumerate(batches), jobs=guests, futures=True) as completed_guests:
+            for f in completed_guests:
                 try: results=f.result()
                 except GuestIncomplete as error:
                     print(f'guest boot/transport incomplete; raw serial retained; retry only missing loads: {error}',flush=True)

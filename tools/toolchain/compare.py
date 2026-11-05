@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'tools/eval/whole_image'))
 from tools import toolchain
+from tools.common import thread_map
 
 
 def historical(revision, relative, source_root, function=None):
@@ -260,8 +261,8 @@ def main():
             print(json.dumps(result), flush=True)
             return result
 
-        with ThreadPoolExecutor(max_workers=2) as pool:
-            results = list(pool.map(compare, sorted(specifications.items())))
+        with thread_map(compare, sorted(specifications.items()), jobs=2) as compared:
+            results = list(compared)
         (output / 'tests.json').write_text(json.dumps(results, indent=2) + '\n')
 
     production = historical('13be06041c^', 'tools/eval/whole_image/run.py', source)
