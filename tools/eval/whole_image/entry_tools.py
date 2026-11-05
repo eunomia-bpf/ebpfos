@@ -1,5 +1,5 @@
 """Build the existing component entry tools; retain their small source closure."""
-from tools.common import run_logged
+from tools.common import run_logged, thread_map
 from tools import toolchain
 from concurrent.futures import ThreadPoolExecutor
 import gzip, json, os, shutil, subprocess, tarfile
@@ -26,7 +26,7 @@ def build(work,out,compiler,jobs=4,selected_tools=None,source_root=None,source_r
 
     tasks=[('entry-points','entry_points.cpp',False),('export-abi','export_abi.cpp',False),('prepare.so','elf_prepare.cpp',True),('image-link','image_link.cpp',False),('field-relocate','field_relocate.cpp',False),('compiled-imports','compiled_imports.cpp',False)]
     if selected_tools is not None:tasks=[item for item in tasks if item[0]in selected_tools]
-    with ThreadPoolExecutor(max_workers=jobs)as pool:list(pool.map(command,tasks))
+    with thread_map(command, tasks, jobs=jobs) as results:list(results)
     for name,target in [('driver','driver'),('field-tool','field-tool'),('storage.so','kernel-globals.so'),('publication.so','types.so'),('linker','linker')]:
         link=tools/name
         if not link.exists():link.symlink_to(compiler.resolve()/target)
