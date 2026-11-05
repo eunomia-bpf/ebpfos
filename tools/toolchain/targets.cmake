@@ -35,20 +35,18 @@ add_custom_target(uapi DEPENDS ${exported_headers})
 # changes a captured file when its bytes change, including restored timestamps.
 set(TOOL_SOURCE "${CMAKE_BINARY_DIR}/source")
 file(GLOB_RECURSE tool_inputs CONFIGURE_DEPENDS
-  "${PROJECT_ROOT}/tools/componentizer/*.cpp" "${PROJECT_ROOT}/tools/componentizer/*.h"
-  "${PROJECT_ROOT}/tools/componentizer/*.c" "${PROJECT_ROOT}/tools/componentizer/*.inc"
-  "${PROJECT_ROOT}/tools/componentizer/*.def" "${PROJECT_ROOT}/tools/aot/*.cpp"
-  "${PROJECT_ROOT}/tools/aot/*.c" "${PROJECT_ROOT}/tools/aot/*.h"
-  "${PROJECT_ROOT}/runtime/*.cpp" "${PROJECT_ROOT}/runtime/*.h"
-  "${PROJECT_ROOT}/runtime/*.c" "${PROJECT_ROOT}/runtime/*.inc" "${PROJECT_ROOT}/runtime/*.def"
-  "${PROJECT_ROOT}/tests/typed-kernel-memory/*.cpp" "${PROJECT_ROOT}/tests/typed-pointer-stores/*.cpp")
+  "${PROJECT_ROOT}/tools/*.cpp" "${PROJECT_ROOT}/tools/*.h" "${PROJECT_ROOT}/tools/*.c"
+  "${PROJECT_ROOT}/tools/*.inc" "${PROJECT_ROOT}/tools/*.def"
+  "${PROJECT_ROOT}/runtime/*.cpp" "${PROJECT_ROOT}/runtime/*.h" "${PROJECT_ROOT}/runtime/*.c"
+  "${PROJECT_ROOT}/runtime/*.inc" "${PROJECT_ROOT}/runtime/*.def"
+  "${PROJECT_ROOT}/tests/*.cpp" "${PROJECT_ROOT}/tests/*.h" "${PROJECT_ROOT}/tests/*.c")
 foreach(input IN LISTS tool_inputs)
   file(RELATIVE_PATH relative "${PROJECT_ROOT}" "${input}")
   configure_file("${input}" "${TOOL_SOURCE}/${relative}" COPYONLY)
 endforeach()
 file(CREATE_LINK "${KERNEL_SOURCE}" "${TOOL_SOURCE}/kernel" SYMBOLIC)
 function(tool name)
-  cmake_parse_arguments(T "PLUGIN;EXCEPTIONS;STATIC;NO_LLVM;SHARED_BPF;NO_BPF" "OPT" "SOURCES;OPTIONS;DEFINES;LIBRARIES;INCLUDES" ${ARGN})
+  cmake_parse_arguments(T "PLUGIN;EXCEPTIONS;STATIC;NO_LLVM;SHARED_BPF;NO_BPF;OBJECT" "OPT" "SOURCES;OPTIONS;DEFINES;LIBRARIES;INCLUDES" ${ARGN})
   set(sources)
   foreach(source IN LISTS T_SOURCES)
     get_filename_component(input "${PROJECT_ROOT}/${source}" ABSOLUTE)
@@ -56,48 +54,59 @@ function(tool name)
     configure_file("${input}" "${TOOL_SOURCE}/${relative}" COPYONLY)
     list(APPEND sources "${TOOL_SOURCE}/${relative}")
   endforeach()
-  if(T_PLUGIN)
+  set(target "${name}")
+  if(T_OBJECT)
+    set(target "${name}-object")
+    add_library("${target}" OBJECT EXCLUDE_FROM_ALL ${sources})
+  elseif(T_PLUGIN)
     add_library("${name}" SHARED EXCLUDE_FROM_ALL ${sources})
-    set_target_properties("${name}" PROPERTIES PREFIX "" SUFFIX "" NO_SONAME ON DEFINE_SYMBOL "")
+    set_target_properties("${target}" PROPERTIES PREFIX "" SUFFIX "" NO_SONAME ON DEFINE_SYMBOL "")
   else()
     add_executable("${name}" EXCLUDE_FROM_ALL ${sources})
   endif()
-  add_dependencies("${name}" uapi)
+  add_dependencies("${target}" uapi)
   if(NOT T_NO_LLVM)
-    target_include_directories("${name}" SYSTEM PRIVATE ${LLVM_INCLUDE_DIRS})
+    target_include_directories("${target}" SYSTEM PRIVATE ${LLVM_INCLUDE_DIRS})
   endif()
-  target_include_directories("${name}" PRIVATE "${KERNEL_SOURCE}/tools/lib" ${T_INCLUDES})
+  target_include_directories("${target}" PRIVATE "${KERNEL_SOURCE}/tools/lib" ${T_INCLUDES})
   if(name MATCHES "^test-")
-    target_include_directories("${name}" PRIVATE "${CMAKE_BINARY_DIR}/uapi")
+    target_include_directories("${target}" PRIVATE "${CMAKE_BINARY_DIR}/uapi")
   endif()
-  target_compile_definitions("${name}" PRIVATE ${T_DEFINES})
-  target_compile_options("${name}" PRIVATE "-fmacro-prefix-map=${TOOL_SOURCE}=${PROJECT_ROOT}" -funwind-tables "-O${T_OPT}")
+  target_compile_definitions("${target}" PRIVATE ${T_DEFINES})
+  target_compile_options("${target}" PRIVATE "-fmacro-prefix-map=${TOOL_SOURCE}=${PROJECT_ROOT}" -funwind-tables "-O${T_OPT}")
   if(NOT T_NO_LLVM)
-    target_compile_definitions("${name}" PRIVATE ${LLVM_DEFINITIONS})
-    target_compile_options("${name}" PRIVATE -fno-exceptions)
-    target_link_libraries("${name}" PRIVATE LLVM)
+    target_compile_definitions("${target}" PRIVATE ${LLVM_DEFINITIONS})
+    target_compile_options("${target}" PRIVATE -fno-exceptions)
+    target_link_libraries("${target}" PRIVATE LLVM)
   endif()
   if(T_EXCEPTIONS)
-    target_compile_options("${name}" PRIVATE -fexceptions)
+    target_compile_options("${target}" PRIVATE -fexceptions)
   endif()
   foreach(option IN LISTS T_OPTIONS)
-    if(option MATCHES "^-Wl,|^-rdynamic$")
-      target_link_options("${name}" PRIVATE "${option}")
+    if(option MATCHES "^-Wl,|^-rdynamic$|^-pthread$|^-no-pie$")
+      target_link_options("${target}" PRIVATE "${option}")
     else()
-      target_compile_options("${name}" PRIVATE "${option}")
+      target_compile_options("${target}" PRIVATE "${option}")
     endif()
   endforeach()
   if(T_STATIC)
-    target_link_options("${name}" PRIVATE -static)
+    target_compile_options("${target}" PRIVATE -static)
+    target_link_options("${target}" PRIVATE -static)
   endif()
   if(T_SHARED_BPF)
-    target_link_libraries("${name}" PRIVATE -l:libbpf.so.1 elf z)
+    target_link_libraries("${target}" PRIVATE -l:libbpf.so.1 elf z)
   elseif(NOT T_NO_BPF)
-    add_dependencies("${name}" libbpf)
-    target_link_libraries("${name}" PRIVATE "${CMAKE_BINARY_DIR}/libbpf/libbpf.a" elf z zstd)
+    add_dependencies("${target}" libbpf)
+    target_link_libraries("${target}" PRIVATE "${CMAKE_BINARY_DIR}/libbpf/libbpf.a" elf z zstd)
   endif()
-  target_link_libraries("${name}" PRIVATE ${T_LIBRARIES})
-  set_target_properties("${name}" PROPERTIES SKIP_BUILD_RPATH ON C_STANDARD 11 C_STANDARD_REQUIRED ON C_EXTENSIONS OFF)
+  target_link_libraries("${target}" PRIVATE ${T_LIBRARIES})
+  set_target_properties("${target}" PROPERTIES SKIP_BUILD_RPATH ON C_STANDARD 11 C_STANDARD_REQUIRED ON C_EXTENSIONS OFF)
+  if(T_OBJECT)
+    add_custom_command(OUTPUT "${CMAKE_BINARY_DIR}/bin/${name}"
+      COMMAND "${CMAKE_COMMAND}" -E copy_if_different $<TARGET_OBJECTS:${target}> "${CMAKE_BINARY_DIR}/bin/${name}"
+      DEPENDS ${target} VERBATIM)
+    add_custom_target("${name}" DEPENDS "${CMAKE_BINARY_DIR}/bin/${name}")
+  endif()
   if(NOT name MATCHES "^test-")
     set_property(GLOBAL APPEND PROPERTY EBPFOS_TOOLCHAIN_TARGETS "${name}")
   endif()
@@ -614,7 +623,7 @@ tool(native-linkage.so OPT 1 PLUGIN NO_BPF
   SOURCES tools/componentizer/whole_kernel/native_linkage_names.cpp)
 tool(native-targets OPT 1 SHARED_BPF
   SOURCES tools/componentizer/whole_kernel/native_targets.cpp)
-tool(trusted-component OPT 1 NO_BPF
+tool(trusted-component OPT 1
   SOURCES tools/componentizer/whole_kernel/trusted_component.cpp)
 tool(link-units OPT 1 EXCEPTIONS NO_BPF
   SOURCES tools/componentizer/component_link/link_units.cpp)
@@ -850,6 +859,139 @@ add_custom_target(graph-fixture-source DEPENDS "${CMAKE_BINARY_DIR}/bin/graph-fi
 tool(kernel-symbol-fixture OPT 0 SHARED_BPF INCLUDES "${KERNEL_SOURCE}/tools/include" SOURCES tools/componentizer/native_set/test_kernel_symbol_addresses.cpp)
 
 tool(native-source-names OPT 2 NO_LLVM SOURCES tools/componentizer/native_set/native_source_names.cpp)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+tool(guest-tools-eval-whole_image-compile_queue_driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" SOURCES tools/eval/whole_image/compile_queue_driver.cpp)
+set_target_properties(guest-tools-eval-whole_image-compile_queue_driver.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+tool(guest-tools-componentizer-whole_kernel-bit_count_driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" SOURCES tools/componentizer/whole_kernel/bit_count_driver.cpp)
+set_target_properties(guest-tools-componentizer-whole_kernel-bit_count_driver.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+tool(guest-tools-componentizer-whole_kernel-native_varargs_driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" SOURCES tools/componentizer/whole_kernel/native_varargs_driver.cpp)
+set_target_properties(guest-tools-componentizer-whole_kernel-native_varargs_driver.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+tool(guest-tools-componentizer-whole_kernel-native_va_list_driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" SOURCES tools/componentizer/whole_kernel/native_va_list_driver.cpp)
+set_target_properties(guest-tools-componentizer-whole_kernel-native_va_list_driver.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+tool(guest-tools-componentizer-whole_kernel-native_call_clobber_driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" SOURCES tools/componentizer/whole_kernel/native_call_clobber_driver.cpp)
+set_target_properties(guest-tools-componentizer-whole_kernel-native_call_clobber_driver.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+tool(guest-tools-componentizer-whole_kernel-frame_probe_driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" SOURCES tools/componentizer/whole_kernel/frame_probe_driver.cpp)
+set_target_properties(guest-tools-componentizer-whole_kernel-frame_probe_driver.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+tool(guest-tools-componentizer-whole_kernel-native_record_extent_driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" SOURCES tools/componentizer/whole_kernel/native_record_extent_driver.cpp)
+set_target_properties(guest-tools-componentizer-whole_kernel-native_record_extent_driver.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+tool(guest-tools-componentizer-native_set-named_alias_driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" SOURCES tools/componentizer/native_set/named_alias_driver.cpp)
+set_target_properties(guest-tools-componentizer-native_set-named_alias_driver.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+tool(guest-tools-componentizer-native_set-storage_array_driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" SOURCES tools/componentizer/native_set/storage_array_driver.cpp)
+set_target_properties(guest-tools-componentizer-native_set-storage_array_driver.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+tool(guest-tools-componentizer-native_set-kernel_symbol_driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" SOURCES tools/componentizer/native_set/kernel_symbol_driver.cpp)
+set_target_properties(guest-tools-componentizer-native_set-kernel_symbol_driver.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+tool(guest-tools-componentizer-native_set-local_initializer_driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" SOURCES tools/componentizer/native_set/local_initializer_driver.cpp)
+set_target_properties(guest-tools-componentizer-native_set-local_initializer_driver.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+tool(guest-tools-componentizer-native_set-runtime_constant_driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" SOURCES tools/componentizer/native_set/runtime_constant_driver.cpp)
+set_target_properties(guest-tools-componentizer-native_set-runtime_constant_driver.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+tool(guest-tools-componentizer-native_set-flexible_native_driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" SOURCES tools/componentizer/native_set/flexible_native_driver.cpp)
+set_target_properties(guest-tools-componentizer-native_set-flexible_native_driver.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+tool(guest-tools-componentizer-native_set-encoded_value_driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" SOURCES tools/componentizer/native_set/encoded_value_driver.cpp)
+set_target_properties(guest-tools-componentizer-native_set-encoded_value_driver.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+tool(guest-tools-componentizer-native_set-function_static_driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" SOURCES tools/componentizer/native_set/function_static_driver.cpp)
+set_target_properties(guest-tools-componentizer-native_set-function_static_driver.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+tool(guest-tools-componentizer-tests-native_abi-stack_link_driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" "${KERNEL_SOURCE}/include/uapi" "${TOOL_SOURCE}/runtime/link" SOURCES tools/componentizer/tests/native_abi/stack_link_driver.cpp)
+set_target_properties(guest-tools-componentizer-tests-native_abi-stack_link_driver.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+tool(guest-tools-componentizer-tests-native_abi-driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC SOURCES tools/componentizer/tests/native_abi/driver.cpp)
+set_target_properties(guest-tools-componentizer-tests-native_abi-driver.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+tool(guest-tools-componentizer-tests-native_abi-record_pointer_driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" SOURCES tools/componentizer/tests/native_abi/record_pointer_driver.cpp)
+set_target_properties(guest-tools-componentizer-tests-native_abi-record_pointer_driver.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+tool(guest-tools-componentizer-tests-native_abi-stack_driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" SOURCES tools/componentizer/tests/native_abi/stack_driver.cpp)
+set_target_properties(guest-tools-componentizer-tests-native_abi-stack_driver.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+tool(guest-tools-componentizer-tests-native_abi-native_record_driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" SOURCES tools/componentizer/tests/native_abi/native_record_driver.cpp)
+set_target_properties(guest-tools-componentizer-tests-native_abi-native_record_driver.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+tool(guest-tools-componentizer-tests-native_abi-record_result_driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" SOURCES tools/componentizer/tests/native_abi/record_result_driver.cpp)
+set_target_properties(guest-tools-componentizer-tests-native_abi-record_result_driver.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+tool(guest-tools-componentizer-tests-native_abi-count_driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC SOURCES tools/componentizer/tests/native_abi/count_driver.cpp)
+set_target_properties(guest-tools-componentizer-tests-native_abi-count_driver.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+tool(guest-tools-componentizer-tests-native_abi-pointer_driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC SOURCES tools/componentizer/tests/native_abi/pointer_driver.cpp)
+set_target_properties(guest-tools-componentizer-tests-native_abi-pointer_driver.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+tool(guest-tools-componentizer-tests-native_abi-scalar_driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC SOURCES tools/componentizer/tests/native_abi/scalar_driver.cpp)
+set_target_properties(guest-tools-componentizer-tests-native_abi-scalar_driver.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+tool(guest-tools-componentizer-tests-native_abi-aggregate_driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC SOURCES tools/componentizer/tests/native_abi/aggregate_driver.cpp)
+set_target_properties(guest-tools-componentizer-tests-native_abi-aggregate_driver.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+tool(guest-tools-componentizer-tests-frames-driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC SOURCES tools/componentizer/tests/frames/driver.cpp)
+set_target_properties(guest-tools-componentizer-tests-frames-driver.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+tool(guest-tools-componentizer-tests-percpu-driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC SOURCES tools/componentizer/tests/percpu/driver.cpp)
+set_target_properties(guest-tools-componentizer-tests-percpu-driver.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/guest-tools-componentizer-component_link-test_native_entry_context.o-headers/linux")
+file(CREATE_LINK "${KERNEL_SOURCE}/include/linux/bpf_native_abi.h" "${CMAKE_BINARY_DIR}/guest-tools-componentizer-component_link-test_native_entry_context.o-headers/linux/bpf_native_abi.h" SYMBOLIC)
+
+file(READ "${KERNEL_SOURCE}/include/linux/bpf_native_seq.h" native_sequence_header)
+string(FIND "${native_sequence_header}" "/* runtime/link/native-sequence.md" native_sequence_boundary)
+string(SUBSTRING "${native_sequence_header}" 0 ${native_sequence_boundary} native_sequence_header)
+file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/guest-tools-componentizer-component_link-test_native_entry_context.o-headers/linux/bpf_native_seq.h"
+  CONTENT "${native_sequence_header}\n#endif\n" @ONLY)
+tool(guest-tools-componentizer-component_link-test_native_entry_context.o OPT 2 OBJECT NO_LLVM NO_BPF INCLUDES "${CMAKE_BINARY_DIR}/guest-tools-componentizer-component_link-test_native_entry_context.o-headers" "${CMAKE_BINARY_DIR}/uapi" SOURCES tools/componentizer/component_link/test_native_entry_context.cpp)
+
+tool(guest-tests-percpu-section-base-control.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${KERNEL_SOURCE}/tools/include" SOURCES tests/percpu-section-base/control.cpp)
+
+tool(guest-tests-constant-scalar-switches-control.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${KERNEL_SOURCE}/tools/include" SOURCES tests/constant-scalar-switches/control.cpp)
+set_target_properties(guest-tests-constant-scalar-switches-control.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+tool(guest-tests-constant-scalar-switches-control-NATIVE.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC OPTIONS -DNATIVE SOURCES tests/constant-scalar-switches/control.cpp)
+set_target_properties(guest-tests-constant-scalar-switches-control-NATIVE.o-object PROPERTIES CXX_EXTENSIONS ON)
+
+set_source_files_properties("${TOOL_SOURCE}/tools/componentizer/btf/btf_model.cpp" PROPERTIES COMPILE_OPTIONS -fexceptions)
 
 get_property(toolchain_tools GLOBAL PROPERTY EBPFOS_TOOLCHAIN_TARGETS)
 add_custom_target(toolchain ALL DEPENDS bpf-codegen pahole ${toolchain_tools})

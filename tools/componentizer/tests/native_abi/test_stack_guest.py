@@ -1,4 +1,5 @@
 """Execute native stack arguments and hidden result buffers in a real guest."""
+import sys
 from tools import toolchain
 import argparse
 import csv
@@ -33,7 +34,7 @@ def test_stack(guest_arguments):
     run_logged([args.codegen.resolve(), '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'], out / ('codegen' + '.log.gz'))
     entries = work / 'entries'
     entries.write_text('compiled7\ncompiled10\ncompiled_byval\ncompiled_rollback\ncompiled_sret\ncompiled_pairarg\ncompiled_packed\n')
-    run_logged(['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'), here / 'stack_driver.cpp', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'))
+    run_logged(['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'), toolchain.path('guest-tools-componentizer-tests-native_abi-stack_driver.o'), libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'))
     module = work / 'module'
     module.mkdir(exist_ok=True)
     for name in ['stack_module.c', 'types.h', 'stack_types.h']:

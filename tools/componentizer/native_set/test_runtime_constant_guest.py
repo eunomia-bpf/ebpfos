@@ -1,4 +1,5 @@
 """Native and compiled readers use the same original boot capture cells."""
+import sys
 from tools import toolchain
 import argparse
 import csv
@@ -66,7 +67,7 @@ def test_runtime_constants(guest_arguments):
     run_logged(['llvm-link-18', work / 'production.bc', work / 'entry.bc', '-o', work / 'program.bc'], out / ('link' + '.log.gz'), env=None)
     run_logged([args.codegen.resolve(), '-stack-size-section', work / 'program.bc', '-o', work / 'candidate.o'], out / ('codegen' + '.log.gz'), env=None)
     run_logged([*flags, '-target', 'bpf', '-DNATIVE_ORACLE', '-c', source, '-o', work / 'oracle.o'], out / ('oracle' + '.log.gz'), env=None)
-    run_logged(['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'), here / 'runtime_constant_driver.cpp', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'), env=None)
+    run_logged(['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'), toolchain.path('guest-tools-componentizer-native_set-runtime_constant_driver.o'), libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'), env=None)
     guest(work / 'guest', out, args.image.resolve(), {'driver': work / 'driver', 'candidate.o': work / 'candidate.o', 'oracle.o': work / 'oracle.o'},
         '/driver /oracle.o /candidate.o /output > /output/results.csv 2> /output/stderr\necho $? >/output/rc\n',
         'runtime-constants', memory_mib=1024, timeout_seconds=180)

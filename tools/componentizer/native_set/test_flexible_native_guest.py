@@ -1,4 +1,5 @@
 """Read an initialized Linux flexible allocation in place, against native C."""
+import sys
 from tools import toolchain
 import argparse
 import csv
@@ -93,9 +94,7 @@ def test_flexible_native(guest_arguments):
     run('lower', ['opt-18', '-load-pass-plugin=' + str(lowering),
         '-passes=p-x86-lower,default<O2>,verify', work / 'linked.bc', '-o', work / 'program.bc'])
     run('codegen', [args.codegen.resolve(), '-stack-size-section', work / 'program.bc', '-o', work / 'program.o'])
-    run('driver', ['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'),
-        '-I' + str(ROOT / 'kernel/tools/lib'), here / 'flexible_native_driver.cpp', libbpf(),
-        '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
+    run('driver', ['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'), toolchain.path('guest-tools-componentizer-native_set-flexible_native_driver.o'), libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
     frame_file = work/'frames.tsv'
     frame_file.write_text(''.join(f'{name}\t{size}\n' for name,size in frames(work/'program.o').items()))
     guest(work / 'guest', out, args.image.resolve(), {'driver': work / 'driver',

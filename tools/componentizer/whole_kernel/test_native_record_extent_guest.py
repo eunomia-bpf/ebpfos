@@ -1,4 +1,5 @@
 """Execute the retained native-source layout expressions as ordinary BPF."""
+import sys
 from tools import toolchain
 import argparse
 import csv
@@ -81,9 +82,7 @@ def test_native_record_extent_guest(guest_arguments):
     run('exports',['opt-18','-mtriple=bpf','-load-pass-plugin='+str(subprograms),
         '-passes=ebpfos-component-subprograms,verify',work/'linked.bc','-o',work/'program.bc'])
     run('codegen',[args.codegen.resolve(),'-stack-size-section',work/'program.bc','-o',work/'program.o'])
-    run('driver',['clang++-18','-O2','-static','-I'+str(WORK/'uapi'),
-        '-I'+str(ROOT/'kernel/tools/lib'),here/'native_record_extent_driver.cpp',work/'aot.o',
-        libbpf(),'-lelf','-lz','-lzstd','-o',work/'driver'])
+    run('driver',['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'), toolchain.path('guest-tools-componentizer-whole_kernel-native_record_extent_driver.o'), work / 'aot.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
     guest(work/'guest',out,args.image.resolve(),{'driver':work/'driver','program.o':work/'program.o'},
         '/driver /program.o /output/verifier > /output/results.csv 2> /output/stderr\n'
         'echo $? > /output/rc\n','native-record-extent',memory_mib=1024,timeout_seconds=180,

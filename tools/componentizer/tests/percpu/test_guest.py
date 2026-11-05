@@ -1,4 +1,5 @@
 """Execute the production per-CPU lowering on each of four guest CPUs."""
+import sys
 from tools import toolchain
 import argparse
 import csv
@@ -42,7 +43,7 @@ def test_guest(guest_arguments):
         run_logged(['opt-18', '-load-pass-plugin=' + str(bindings), '-load-pass-plugin=' + str(assembly), '-passes=ebpfos-koperation-bindings,p-x86-lower,p-x86-memory-lower,p-x86-require-lowered,verify', work / (mode + '-normalized.bc'), '-o', work / (mode + '-bpf.bc')], out / (mode + '-lower' + '.log.gz'), env=dict(os.environ, EBPFOS_TYPE_BTF=str(args.btf.resolve())))
         run_logged([codegen, work / (mode + '-bpf.bc'), '-o', work / (mode + '.o')], out / (mode + '-codegen' + '.log.gz'), env=None)
         files[mode + '.o'] = work / (mode + '.o')
-    run_logged(['clang++-18', '-O2', '-static', '-I' + str(ROOT / 'kernel/tools/lib'), here / 'driver.cpp', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'), env=None)
+    run_logged(['clang++-18', '-O2', '-static', '-I' + str(ROOT / 'kernel/tools/lib'), toolchain.path('guest-tools-componentizer-tests-percpu-driver.o'), libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'), env=None)
     files['driver'] = work / 'driver'
     launch = ''.join('/bin/busybox mkdir /output/' + mode + '\n/driver /' + mode + '.o /output/' + mode +
                      ' > /output/' + mode + '/results.csv 2> /output/' + mode + '/stderr\n'

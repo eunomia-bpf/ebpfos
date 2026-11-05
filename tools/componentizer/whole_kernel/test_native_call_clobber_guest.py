@@ -1,4 +1,5 @@
 """A sixth argument survives a nested call that changes its native register."""
+import sys
 from tools import toolchain
 import argparse
 import csv
@@ -46,9 +47,7 @@ def test_native_call_clobber_guest(guest_arguments):
         frame_file.write_text(''.join(f'{name}\t{size}\n' for name, size in frames(obj).items()))
         files[arm + '.o'], files[arm + '.frames.tsv'] = obj, frame_file
     run('native', [*flags, '-DNATIVE_ORACLE', '-c', here / 'native_call_clobber_fixture.c', '-o', work / 'native.o'])
-    run('driver', ['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'),
-        '-I' + str(ROOT / 'kernel/tools/lib'), here / 'native_call_clobber_driver.cpp', work / 'native.o',
-        libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
+    run('driver', ['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'), toolchain.path('guest-tools-componentizer-whole_kernel-native_call_clobber_driver.o'), work / 'native.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
     files['driver'] = work / 'driver'
     launch = ''.join(f'/driver /{arm}.o /output/{arm} /{arm}.frames.tsv > /output/{arm}.csv 2> /output/{arm}.stderr\n'
                      f'echo $? > /output/{arm}.rc\n' for arm in ['before', 'after'])

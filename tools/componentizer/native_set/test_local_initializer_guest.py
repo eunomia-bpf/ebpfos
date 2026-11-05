@@ -1,4 +1,5 @@
 """Compile a local constant record without importing a nonexistent object."""
+import sys
 from tools import toolchain
 import argparse
 import csv
@@ -38,7 +39,7 @@ def test_local_initializer(guest_arguments):
     run_logged(['opt-18', '-load-pass-plugin=' + str(lowering), '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'bound.bc', '-o', work / 'bpf.bc'], out / ('lower' + '.log.gz'))
     run_logged([args.codegen.resolve(), '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'], out / ('codegen' + '.log.gz'))
     run_logged(['clang-18', '-O2', '-c', here / 'local_initializer_fixture.c', '-o', work / 'oracle.o'], out / ('oracle' + '.log.gz'))
-    run_logged(['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'), here / 'local_initializer_driver.cpp', work / 'oracle.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'))
+    run_logged(['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'), toolchain.path('guest-tools-componentizer-native_set-local_initializer_driver.o'), work / 'oracle.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'))
     guest(work / 'guest', out, args.image.resolve(), {'driver': work / 'driver', 'program.o': work / 'program.o'},
           '/driver /program.o /output > /output/results.csv 2> /output/stderr\necho $? >/output/rc\n',
           'local-initializer', memory_mib=1024, timeout_seconds=180)

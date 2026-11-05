@@ -1,4 +1,5 @@
 """Keep linker addresses scalar while compiling all source uses unchanged."""
+import sys
 from tools import toolchain
 import argparse,csv,gzip,io,subprocess
 from pathlib import Path
@@ -20,7 +21,7 @@ def test_kernel_symbol_addresses(guest_arguments):
     run_logged([binder, work / 'source.bc', a.vmlinux.resolve(), work / 'bound.bc', '--require-bound'], out / ('bind' + '.log.gz'))
     run_logged(['opt-18', '-load-pass-plugin=' + str(lower), '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'bound.bc', '-o', work / 'bpf.bc'], out / ('lower' + '.log.gz'))
     run_logged([a.codegen.resolve(), '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'], out / ('codegen' + '.log.gz'))
-    run_logged(['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'), here / 'kernel_symbol_driver.cpp', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'))
+    run_logged(['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'), toolchain.path('guest-tools-componentizer-native_set-kernel_symbol_driver.o'), libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'))
     guest(work/'guest',out,a.image.resolve(),{'driver':work/'driver','program.o':work/'program.o'},'/driver /program.o /output > /output/results.csv 2> /output/stderr\necho $? >/output/rc\n','kernel-symbols',memory_mib=1024,timeout_seconds=180)
     raw=out/'kernel-symbols';assert gzip.decompress((raw/'rc.gz').read_bytes()).strip()==b'0'
     rows=list(csv.DictReader(io.StringIO(gzip.decompress((raw/'results.csv.gz').read_bytes()).decode())))

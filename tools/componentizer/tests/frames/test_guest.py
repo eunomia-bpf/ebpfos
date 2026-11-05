@@ -1,4 +1,5 @@
 """Execute native-stack frames and retain precision and budget refusals."""
+import sys
 from tools import toolchain
 import argparse
 import csv
@@ -35,7 +36,7 @@ def test_guest(guest_arguments):
     assert old.returncode and b'stack limit' in old.stderr
     run_logged([codegen, '-stack-size-section', work / 'bpf.bc', '-o', work / 'program.o'], out / ('codegen' + '.log.gz'))
     run_logged(['llvm-readelf-18', '--stack-sizes', work / 'program.o'], out / ('frames' + '.log.gz'))
-    run_logged(['clang++-18', '-O2', '-static', '-I' + str(ROOT / 'kernel/tools/lib'), here / 'driver.cpp', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'))
+    run_logged(['clang++-18', '-O2', '-static', '-I' + str(ROOT / 'kernel/tools/lib'), toolchain.path('guest-tools-componentizer-tests-frames-driver.o'), libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'))
     images = [('after', args.image)]
     if args.baseline_image:
         images.insert(0, ('before', args.baseline_image))

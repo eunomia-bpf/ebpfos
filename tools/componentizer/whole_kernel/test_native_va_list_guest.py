@@ -1,4 +1,5 @@
 """Compare lowered native va_list operations with a real variadic C caller."""
+import sys
 from tools import toolchain
 import argparse
 import csv
@@ -41,9 +42,7 @@ def test_native_va_list_guest(guest_arguments):
     run('codegen', [args.codegen.resolve(), '-stack-size-section', work / 'lowered.bc', '-o', work / 'program.o'])
     stack_size = frames(work / 'program.o')['native_va_lists']
     run('native', [*flags, '-DNATIVE_ORACLE', '-c', here / 'native_va_list_fixture.c', '-o', work / 'native.o'])
-    run('driver', ['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'),
-        '-I' + str(ROOT / 'kernel/tools/lib'), here / 'native_va_list_driver.cpp', work / 'native.o',
-        libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
+    run('driver', ['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'), toolchain.path('guest-tools-componentizer-whole_kernel-native_va_list_driver.o'), work / 'native.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
     guest(work / 'guest', out, args.image.resolve(),
         {'driver': work / 'driver', 'program.o': work / 'program.o'},
         f'/driver /program.o /output/verifier {stack_size} > /output/results.csv 2> /output/stderr\necho $? > /output/rc\n',

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """One canonical stock KVM control, not a whole-image runner."""
+from tools import toolchain
 import argparse
 import gzip
 import hashlib
@@ -42,11 +43,7 @@ def test_guest(guest_arguments):
         result.check_returncode()
 
     # Read the canonical BTF in place and extract only DATASEC-reachable types.
-    command('build', ['clang++-18', '-std=c++17', '-O2', '-static',
-        '-Ikernel/tools/lib', '-Ikernel/tools/include',
-        ROOT / 'tests/percpu-section-base/control.cpp',
-        args.canonical / 'libbpf-current-cc0b.a', '-lelf', '-lz', '-lzstd',
-        '-o', fs / 'control'])
+    command('build', ['clang++-18', '-std=c++17', '-O2', '-static', '-Ikernel/tools/lib', '-Ikernel/tools/include', toolchain.path('guest-tests-percpu-section-base-control.o'), args.canonical / 'libbpf-current-cc0b.a', '-lelf', '-lz', '-lzstd', '-o', fs / 'control'])
     command('prepare', [fs / 'control', 'prepare',
         args.canonical.resolve() / 'vmlinux.btf'], fs)
     for directory in ('bin', 'dev', 'proc'):

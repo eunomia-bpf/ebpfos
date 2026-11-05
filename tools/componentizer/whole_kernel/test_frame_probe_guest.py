@@ -1,4 +1,5 @@
 """Original frame observations compile through existing KOperations in KVM."""
+import sys
 from tools import toolchain
 import argparse
 import csv
@@ -50,9 +51,7 @@ def test_frame_probe_guest(guest_arguments):
             env={**os.environ, 'EBPFOS_TYPE_BTF': str(args.btf.resolve())})
         run(case + '-codegen', [args.codegen.resolve(), '-stack-size-section', work / (case + '-bpf.bc'), '-o', work / (case + '.o')])
     run('native', [*flags, '-DFRAME_NATIVE', '-c', here / 'frame_probe.c', '-o', work / 'native.o'])
-    run('driver', ['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'),
-        '-I' + str(ROOT / 'kernel/tools/lib'), here / 'frame_probe_driver.cpp', work / 'native.o',
-        libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
+    run('driver', ['clang++-18', '-O2', '-static', '-I' + str(WORK / 'uapi'), '-I' + str(ROOT / 'kernel/tools/lib'), toolchain.path('guest-tools-componentizer-whole_kernel-frame_probe_driver.o'), work / 'native.o', libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'])
     guest(work / 'guest', out, args.image.resolve(),
         {'driver': work / 'driver', 'source.o': work / 'source.o', 'negative.o': work / 'negative.o'},
         '/driver /source.o /negative.o /output > /output/results.csv 2> /output/stderr\necho $? >/output/rc\n',
