@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from tests.toolchain import build, libbpf
+from tests.toolchain import libbpf
 from tests.compiler.btf import btf_types
 from tools.kvm_guest import guest
 from tools.eval.whole_image.runtime_scopes import record_runtime_scopes

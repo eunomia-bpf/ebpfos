@@ -1,7 +1,6 @@
 from tools import toolchain
 """Native symbol write facts stay local to actual source stores."""
 import subprocess
-from tests.toolchain import build
 
 SOURCE = r'''
 extern int scalar __attribute__((section(".ksyms")));

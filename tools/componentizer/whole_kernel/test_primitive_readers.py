@@ -1,7 +1,6 @@
 from tools import toolchain
 """Original primitive reader contracts remain read-only and preserve source roles."""
 import subprocess
-from tests.toolchain import build
 
 SOURCE=r'''
 unsigned byte(const unsigned char *p) { return *p; }

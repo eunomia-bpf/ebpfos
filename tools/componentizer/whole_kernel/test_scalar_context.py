@@ -1,7 +1,6 @@
 from tools import toolchain
 """Only an original mandatory scalar output access supplies a source assumption."""
 import subprocess
-from tests.toolchain import build
 
 SOURCE=r'''
 void scalar(unsigned long *p) { *p=17; }

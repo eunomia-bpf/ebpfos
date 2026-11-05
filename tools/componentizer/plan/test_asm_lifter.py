@@ -1,6 +1,5 @@
 from tools import toolchain
 import shutil
-from tests.toolchain import build
 #!/usr/bin/env python3
 """Compare native x86 inline asm with the same module after MC opcode lifting.
 
@@ -302,9 +301,6 @@ def main():
     with tempfile.TemporaryDirectory(prefix="asm-lifter-") as directory:
         out = Path(directory)
         plugin = out / "pass.so"
-        flags = subprocess.check_output(
-            ["llvm-config", "--cxxflags", "--ldflags", "--libs", "core", "passes", "mc", "mcparser"],
-            text=True).split()
         shutil.copy2(toolchain.path('test-plan-x86_ir_pass-plugin'), plugin)
         (out / "native.ll").write_text(BODY.replace("@lift_", "@native_"))
         (out / "input.ll").write_text(BODY)

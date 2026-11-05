@@ -1,3 +1,4 @@
+from tools import toolchain
 #!/usr/bin/env python3
 """Differential test for the section-convention pass (U).
 
@@ -195,10 +196,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="sections-") as folder:
         folder = Path(folder)
         plugin = folder / "sections.so"
-        flags = subprocess.check_output(
-            ["llvm-config", "--cxxflags", "--ldflags", "--libs", "core", "passes"],
-            text=True).split()
-        subprocess.run([str(arg) for arg in ('clang++', '-fPIC', '-shared', SOURCE, '-o', plugin, *flags, '-Wl,-z,defs')], check=True)
+        plugin = toolchain.path('legacy-sections.so')
         (folder / "fixture.ll").write_text(FIXTURE)
         # Native side: the identical template with the function renamed and no
         # pass applied, so any divergence is the pass dropping semantics.

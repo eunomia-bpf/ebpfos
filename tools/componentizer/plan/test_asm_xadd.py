@@ -2,13 +2,11 @@ from tools import toolchain
 from tests.compiler.ir import nonempty_assembly
 from tests.compiler.run_case import case_directory
 import shutil
-from tests.toolchain import build
 #!/usr/bin/env python3
 """Check parsed XADD old-value and memory results against native x86."""
 from pathlib import Path
 import os
 import subprocess
-import tempfile
 
 ROOT = Path(__file__).resolve().parents[3]
 SOURCE = ROOT / "tools/componentizer/plan/x86_ir_pass.cpp"
@@ -79,9 +77,6 @@ int main(void) {
 def main():
     with case_directory() as directory:
         out = Path(directory)
-        flags = subprocess.check_output(
-            ["llvm-config", "--cxxflags", "--ldflags", "--libs",
-             "core", "passes", "mc", "mcparser"], text=True).split()
         shutil.copy2(toolchain.path('test-plan-x86_ir_pass-plugin'), out / 'pass.so')
         (out / "native.ll").write_text(IR.replace("@lift_", "@native_"))
         (out / "input.ll").write_text(IR)

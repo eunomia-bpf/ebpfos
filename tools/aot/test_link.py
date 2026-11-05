@@ -1,7 +1,8 @@
+from tools import toolchain
+import shutil
 """The identity link must retain local calls, data references and init tables."""
 from pathlib import Path
 import csv
-import shlex
 import subprocess
 import struct
 import pytest
@@ -486,8 +487,7 @@ void *old_sites[] __attribute__((section("__mcount_loc"))) = { target, caller };
 
 def test_clang_pass_splits_special_kernel_function_sections(tmp_path):
     plugin = tmp_path/'sections.so'
-    flags = shlex.split(subprocess.check_output(('llvm-config-18', '--cxxflags', '--ldflags', '--libs', 'core', 'passes'), text=True))
-    subprocess.check_output(('clang++-18', '-shared', '-fPIC', '-O2', str(Path(__file__).with_name('function_sections.cpp')), *flags, '-o', str(plugin)), text=True)
+    shutil.copy2(toolchain.path('function-sections.so'), plugin)
     source = tmp_path/'init.c'
     source.write_text('''
 __attribute__((section(".init.text"))) int boot_a(int x) { return x+1; }

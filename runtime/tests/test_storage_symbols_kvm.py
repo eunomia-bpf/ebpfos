@@ -9,7 +9,7 @@ from pathlib import Path
 import subprocess
 
 import pytest
-from tests.toolchain import ROOT, WORK, build, libbpf
+from tests.toolchain import ROOT, WORK, libbpf
 from tools.aot.elf import ELF
 from tools.aot.frames import frames
 from tools.aot.jit import finish

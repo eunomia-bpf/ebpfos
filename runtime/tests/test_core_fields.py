@@ -3,7 +3,6 @@ from tools import toolchain
 import json
 import subprocess
 
-from tests.toolchain import build
 
 
 def test_static_field_core(tmp_path):

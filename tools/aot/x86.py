@@ -2,18 +2,11 @@
 import ctypes
 from bisect import bisect_right
 from pathlib import Path
-import subprocess
+from tools import toolchain
 
 
 def build_decoder(source, work, output):
-    source, work = Path(source), Path(work)
-    wrapper = Path(__file__).with_name('x86_length.c')
-    subprocess.run(['clang-18', '-shared', '-fPIC', '-O2',
-                    '-I'+str(source/'tools/arch/x86/include'), '-I'+str(source/'tools/include'),
-                    '-I'+str(work/'tools/objtool/arch/x86/lib'), str(wrapper),
-                    str(source/'tools/arch/x86/lib/insn.c'), str(source/'tools/arch/x86/lib/inat.c'),
-                    '-o', str(output)], check=True)
-
+    toolchain.install('x86-decoder.so', output, kernel_source=source)
 
 def instruction_biases(tool, data, places):
     library = ctypes.CDLL(str(tool))

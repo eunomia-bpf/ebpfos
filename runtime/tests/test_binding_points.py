@@ -6,7 +6,6 @@ import shutil
 import subprocess
 
 import pytest
-from tests.toolchain import build
 
 ROOT = Path(__file__).resolve().parents[2]
 

@@ -1,6 +1,5 @@
 from tools import toolchain
 import shutil
-from tests.toolchain import build
 #!/usr/bin/env python3
 """MC wrapper proof, exclusions, native random differentials and BPF codegen."""
 import argparse

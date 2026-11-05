@@ -1,3 +1,4 @@
+from tools import toolchain
 #!/usr/bin/env python3
 """One typed-memory KVM control; never a whole-image batch."""
 import argparse
@@ -48,20 +49,9 @@ def test_guest(guest_arguments):
         if rc:
             raise RuntimeError(f'{label} failed: {rc}')
 
-    flags = subprocess.check_output(['llvm-config-18', '--cxxflags', '--ldflags',
-                                     '--system-libs', '--libs', 'core', 'irreader',
-                                     'bitwriter', 'transformutils'], text=True).split()
-    command('libbpf-build', ['make', '-C', ROOT / 'kernel/tools/lib/bpf',
-                            f'OUTPUT={a.build / "libbpf"}', '-j4'])
-    command('prepare-build', ['clang++-18', *flags, '-O1', '-Ikernel/tools/lib',
-                             ROOT / 'tests/typed-kernel-memory/prepare.cpp',
-                             a.build / 'libbpf/libbpf.a', '-lelf', '-lz', '-lzstd',
-                             '-o', a.build / 'prepare'])
-    command('control-build', ['clang++-18', '-std=c++17', '-O2', '-static',
-                              '-Ikernel/tools/lib', '-Ikernel/tools/include', '-Ikernel/include/uapi',
-                              ROOT / 'tests/typed-kernel-memory/control.cpp',
-                              a.build / 'libbpf/libbpf.a', '-lelf', '-lz', '-lzstd',
-                              '-o', a.build / 'control'])
+    toolchain.install('libbpf', a.build / 'libbpf/libbpf.a')
+    toolchain.install('typed-memory-prepare', a.build / 'prepare')
+    toolchain.install('typed-memory-control', a.build / 'control')
     cases = [
         ('chain-trusted', 'device_is_bound', 'trusted'),
         ('chain-untrusted', 'device_is_bound', 'untrusted'),

@@ -3,11 +3,10 @@ from tools import toolchain
 import csv
 import gzip
 import io
-import os
 from pathlib import Path
 
 import pytest
-from tests.toolchain import build, libbpf
+from tests.toolchain import libbpf
 from tests.compiler.btf import btf_types
 from tools.kvm_guest import guest
 from tools.common import run_recorded
@@ -15,7 +14,7 @@ from tools.common import run_recorded
 ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.mark.guest
-def test_readonly_native(request,tmp_path):
+def test_readonly_native(request,tmp_path, *, baseline=None):
     image=request.config.getoption('--kernel-image');output=request.config.getoption('--guest-results')
     if image is None or output is None:pytest.fail('provide --kernel-image and --guest-results')
     output=output/'readonly-native';output.mkdir(parents=True,exist_ok=True)
@@ -38,7 +37,6 @@ def test_readonly_native(request,tmp_path):
             assert tags['forward_bytes']==f'ret:ro_kernel_mem:{7 if case==1 else 17}',tags
         elif case==5:assert tags['native_bytes']=='ret:ro_kernel_mem:2048',tags
         elif case==7:assert tags['native_bytes']==tags['forward_bytes']=='ret:ro_kernel_mem:16',tags
-    baseline=os.environ.get('BPF_NATIVE_RESULT_BASELINE_IMAGE')
     arms=[('baseline',Path(baseline),False)] if baseline else []
     arms.append(('candidate',image,True))
     def rows(path):return list(csv.DictReader(io.StringIO(gzip.decompress(path.read_bytes()).decode())))

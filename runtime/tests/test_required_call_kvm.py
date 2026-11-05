@@ -7,14 +7,14 @@ import os
 from pathlib import Path
 
 import pytest
-from tests.toolchain import build,libbpf
+from tests.toolchain import libbpf
 from tools.kvm_guest import guest
 from tools.common import run_recorded
 
 ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.mark.guest
-def test_required_call(request,tmp_path):
+def test_required_call(request,tmp_path, *, baseline=None):
     image=request.config.getoption('--kernel-image');output=request.config.getoption('--guest-results')
     if image is None or output is None:pytest.fail('provide --kernel-image and --guest-results')
     output=output/'required-call';output.mkdir(parents=True,exist_ok=True)
@@ -25,7 +25,6 @@ def test_required_call(request,tmp_path):
     plugin=toolchain.path('test-btf_type_pass-plugin')
     extracted=os.environ.get('BPF_REQUIRED_EXTRACTED')=='1'
     splitter=toolchain.path('test-idioms-writer_unit_test') if extracted else None
-    baseline=os.environ.get('BPF_REQUIRED_BASELINE_PLUGIN')
     source_flags=['-DEXPLICIT_REQUIRED'] if os.environ.get('BPF_REQUIRED_EXPLICIT')=='1' else []
     arms=[('before',Path(baseline))] if baseline else []
     arms.append(('after',plugin))

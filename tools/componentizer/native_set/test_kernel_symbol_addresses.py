@@ -1,10 +1,10 @@
+from tools import toolchain
 #!/usr/bin/env python3
 """Exercise live address observations and publication refusals on host inputs."""
 import argparse
 import gzip
 import json
 from pathlib import Path
-import shlex
 import subprocess
 
 
@@ -69,10 +69,7 @@ tls_marker:
     run('image', ['clang-18', '-g', '-no-pie', '-Wl,--unique=.data.sentinel', a.out / 'image.c', a.out / 'symbols.S', '-o', image])
     run('relocatable', ['clang-18', '-c', a.out / 'symbols.S', '-o', a.out / 'relocatable.o'])
     generator = a.out / 'fixture-btf'
-    flags = shlex.split(subprocess.check_output(['llvm-config-18', '--cxxflags', '--ldflags', '--system-libs', '--libs', 'object', 'core'], text=True))
-    run('fixture-btf-build', ['clang++-18', *flags, '-std=c++17', '-I' + str(root / 'kernel/tools/lib'),
-        '-I' + str(root / 'kernel/tools/include'), Path(__file__).with_suffix('.cpp'),
-        '-l:libbpf.so.1', '-lelf', '-lz', '-o', generator])
+    toolchain.install('kernel-symbol-fixture', generator)
     types = a.out / 'types.btf'
     run('fixture-btf', [generator, types])
     run('attach-btf', ['llvm-objcopy-18', '--add-section', '.BTF=' + str(types), image])

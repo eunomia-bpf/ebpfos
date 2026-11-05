@@ -3,11 +3,10 @@ from tools import toolchain
 import csv
 import gzip
 import io
-import os
 from pathlib import Path
 
 import pytest
-from tests.toolchain import build, libbpf
+from tests.toolchain import libbpf
 from tools.kvm_guest import guest
 from tests.compiler.btf import btf_types
 from tools.common import run_recorded
@@ -15,7 +14,7 @@ from tools.common import run_recorded
 ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.mark.guest
-def test_readonly_result(request,tmp_path):
+def test_readonly_result(request,tmp_path, *, baseline=None):
     image=request.config.getoption('--kernel-image')
     output=request.config.getoption('--guest-results')
     if image is None or output is None:
@@ -35,7 +34,6 @@ def test_readonly_result(request,tmp_path):
         run_recorded([generator, bc, '-o', obj], commands, output / 'build.json');files[obj.name]=obj
         tags=[t['name'] for t in btf_types(obj).values() if t['kind']==17 and t['name'].startswith('ret:ro_mem:')]
         assert (not tags) if case in (9,10) else tags and (case>2 or tags==['ret:ro_mem:4']),tags
-    baseline=os.environ.get('BPF_RESULT_BASELINE_IMAGE')
     arms=[('baseline',Path(baseline),False)] if baseline else []
     arms.append(('candidate',image,True))
     for label,kernel,accepted in arms:
@@ -66,7 +64,7 @@ def test_readonly_result(request,tmp_path):
 
 
 @pytest.mark.guest
-def test_argument_results(request,tmp_path):
+def test_argument_results(request,tmp_path, *, generator=None, baseline=None):
     """Exact input-relative results preserve caller bounds and provenance."""
     image=request.config.getoption('--kernel-image')
     output=request.config.getoption('--guest-results')/'argument-results'
@@ -76,7 +74,6 @@ def test_argument_results(request,tmp_path):
     loader=tmp_path/'loader'
     run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json')
     files={'loader':loader}
-    generator=os.environ.get('EBPFOS_UNUSED_ARGUMENT_CODEGEN')
     if not generator:pytest.skip('set EBPFOS_UNUSED_ARGUMENT_CODEGEN to the production native-ABI backend')
     positive={13:2,22:2,23:7,24:7,25:2};negative=[14,15,16,17,18,19,21]
     for case in [*positive,*negative]:
@@ -89,7 +86,6 @@ def test_argument_results(request,tmp_path):
         run_recorded([generator, bc, '-o', obj], commands, output / 'build.json');files[obj.name]=obj
         tags=[t['name']for t in btf_types(obj).values()if t['kind']==17]
         assert any(tag.startswith('ret:arg:')for tag in tags),(case,tags)
-    baseline=os.environ.get('BPF_ARGUMENT_RESULT_BASELINE_IMAGE')
     arms=[('baseline',Path(baseline),False)]if baseline else[]
     arms.append(('candidate',image,True))
     for label,kernel,accepted in arms:
@@ -113,15 +109,13 @@ def test_argument_results(request,tmp_path):
 
 
 @pytest.mark.guest
-def test_boolean_results(request,tmp_path):
+def test_boolean_results(request,tmp_path, *, candidate=None, baseline=None):
     # Materialize the logical bit without granting a BTF byte-value range.
     output=request.config.getoption('--guest-results')/'boolean-results'
     output.mkdir(parents=True,exist_ok=True);library=libbpf();commands=[]
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
               '-I/usr/include/x86_64-linux-gnu']
-    candidate=os.environ.get('EBPFOS_UNUSED_ARGUMENT_CODEGEN')
     if not candidate:pytest.skip('set EBPFOS_UNUSED_ARGUMENT_CODEGEN to the production native-ABI backend')
-    baseline=os.environ.get('EBPFOS_RESULT_BASELINE_CODEGEN')
     arms=([('baseline',baseline,True)]if baseline else[])+[('candidate',candidate,True)]
     loader=tmp_path/'loader'
     run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json')
@@ -146,13 +140,12 @@ def test_boolean_results(request,tmp_path):
 
 
 @pytest.mark.guest
-def test_nullable_argument_results(request,tmp_path):
+def test_nullable_argument_results(request,tmp_path, *, generator=None, baseline=None):
     """A nullable borrow preserves its input's bounds and access rights."""
     output=request.config.getoption('--guest-results')/'nullable-argument-results'
     output.mkdir(parents=True,exist_ok=True);library=libbpf();commands=[]
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
               '-I/usr/include/x86_64-linux-gnu']
-    generator=os.environ.get('EBPFOS_UNUSED_ARGUMENT_CODEGEN')
     if not generator:pytest.skip('set EBPFOS_UNUSED_ARGUMENT_CODEGEN to the production native-ABI backend')
     loader=tmp_path/'loader'
     run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json')
@@ -165,7 +158,6 @@ def test_nullable_argument_results(request,tmp_path):
         run_recorded([generator, bc, '-o', obj], commands, output / 'build.json');files[obj.name]=obj
         assert any(t['kind']==17 and t['name'].startswith('ret:arg_or_null:')
                    for t in btf_types(obj).values()),case
-    baseline=os.environ.get('BPF_ARGUMENT_RESULT_BASELINE_IMAGE')
     arms=([('baseline',Path(baseline),False)]if baseline else[])
     arms.append(('candidate',request.config.getoption('--kernel-image'),True))
     for label,image,accepted in arms:

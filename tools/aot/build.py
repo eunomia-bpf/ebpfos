@@ -6,7 +6,6 @@ from pathlib import Path
 import shlex
 import shutil
 import subprocess
-import tempfile
 from tools import toolchain
 from tools.kvm_guest import wait_for_guest_memory
 from tools.componentizer.native_set.compile_original_unit import recipe_commands
@@ -18,25 +17,11 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def compile_pass(source, output, *, plugin=True, libraries=('core', 'passes'), extra_flags=()):
-    """Build an LLVM tool or pass, preserving unchanged Kbuild dependencies."""
-    output = Path(output)
-    flags = shlex.split(subprocess.check_output(
-        ['llvm-config-18', '--cxxflags', '--ldflags', '--libs', *libraries], text=True))
-    if '#include "clang/' in Path(source).read_text():
-        library=Path(subprocess.check_output(['llvm-config-18','--libdir'],text=True).strip())
-        flags += [str(library/'libclang-cpp.so.18.1')]
-    descriptor, name = tempfile.mkstemp(prefix=output.name+'.', suffix='.so', dir=output.parent)
-    os.close(descriptor)
-    temporary = Path(name)
-    try:
-        subprocess.run(['clang++-18', *(['-shared', '-fPIC'] if plugin else []), '-O2', str(source),
-                        *flags, *extra_flags, '-o', str(temporary)], check=True)
-        if output.exists() and output.read_bytes() == temporary.read_bytes():
-            return False
-        temporary.replace(output)
-        return True
-    finally:
-        temporary.unlink(missing_ok=True)
+    """Compatibility for retained jobs; the shared toolchain owns compilation."""
+    name = Path(source).stem.replace('_', '-')
+    if name == 'source-declarations':
+        name = 'aot-source-declarations'
+    return toolchain.install(name + ('.so' if plugin else ''), output)
 
 
 def compiler_flags(inputs, plugin, producer, link_only, native_ir=None):

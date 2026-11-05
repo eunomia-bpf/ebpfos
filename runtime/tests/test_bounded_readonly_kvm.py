@@ -10,13 +10,13 @@ import shutil
 import subprocess
 
 import pytest
-from tests.toolchain import build,libbpf
+from tests.toolchain import libbpf
 from tools.kvm_guest import guest
 
 ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.mark.guest
-def test_bounded_readonly(request,tmp_path):
+def test_bounded_readonly(request,tmp_path, *, baseline=None):
     image=request.config.getoption('--kernel-image');output=request.config.getoption('--guest-results')
     if image is None or output is None:pytest.fail('provide --kernel-image and --guest-results')
     output=output/'bounded-readonly';output.mkdir(parents=True,exist_ok=True)
@@ -31,7 +31,7 @@ def test_bounded_readonly(request,tmp_path):
     loader=tmp_path/'loader'
     run(['cc','-O2','-static',*includes,ROOT/'runtime/measure/owned_scalar_load.c',library,'-lelf','-lz','-lzstd','-o',loader])
     plugin=output/'producer.so';shutil.copy2(toolchain.path('test-btf_type_pass-plugin'),plugin)
-    files={'loader':loader};baseline=os.environ.get('BPF_BOUNDED_READONLY_BASELINE')
+    files={'loader':loader};
     positive={0:11,1:11,4:9,5:5,6:9,9:32}
     for case in range(10):
         original=tmp_path/f'case-{case}.bc';plain=tmp_path/f'plain-{case}.o';typed=tmp_path/f'typed-{case}.bc';obj=tmp_path/f'case-{case}.o'

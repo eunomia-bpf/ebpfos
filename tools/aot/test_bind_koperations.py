@@ -9,7 +9,7 @@ import subprocess
 
 import pytest
 
-from tests.toolchain import build, libbpf
+from tests.toolchain import libbpf
 from tools.aot.bind_koperations import relocate
 from tools.aot.elf import ELF
 from runtime.link.pipeline import PipelineBug
@@ -33,9 +33,8 @@ def emit_calls(folder, mode):
 
 
 @pytest.mark.guest
-def test_rebound_operation_exports_and_executes(request, tmp_path):
+def test_rebound_operation_exports_and_executes(request, tmp_path, *, target_btf=None):
     compiler = os.environ.get('WK_NATIVE_SEQUENCE_CODEGEN')
-    target_btf = os.environ.get('KOP_BINDING_TARGET_BTF')
     exporter = os.environ.get('KOP_BINDING_EXPORT_DRIVER')
     if not compiler or not exporter:
         pytest.skip('set WK_NATIVE_SEQUENCE_CODEGEN and KOP_BINDING_EXPORT_DRIVER')

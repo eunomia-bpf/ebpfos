@@ -1,6 +1,5 @@
 from tools import toolchain
 import shutil
-from tests.toolchain import build
 """Compiler-artifact dependencies, including cached and archived WK objects."""
 import csv
 import gzip

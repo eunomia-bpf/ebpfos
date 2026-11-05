@@ -10,13 +10,13 @@ import shutil
 import subprocess
 
 import pytest
-from tests.toolchain import build,libbpf
+from tests.toolchain import libbpf
 from tools.kvm_guest import guest
 
 ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.mark.guest
-def test_mandatory_readonly(request,tmp_path):
+def test_mandatory_readonly(request,tmp_path, *, baseline=None):
     image=request.config.getoption('--kernel-image');output=request.config.getoption('--guest-results')
     if image is None or output is None:pytest.fail('provide --kernel-image and --guest-results')
     output=output/'mandatory-readonly';output.mkdir(parents=True,exist_ok=True)
@@ -34,7 +34,6 @@ def test_mandatory_readonly(request,tmp_path):
     plugin=output/'producer.so'
     shutil.copy2(toolchain.path('test-btf_type_pass-plugin'),plugin)
     files={'loader':loader}
-    baseline=os.environ.get('BPF_MANDATORY_READONLY_BASELINE')
     for case in range(6):
         original=tmp_path/f'case-{case}.bc';plain=tmp_path/f'plain-{case}.o';typed=tmp_path/f'typed-{case}.bc';obj=tmp_path/f'case-{case}.o'
         run(['clang-18','-target','bpf','-O2','-g','-fno-delete-null-pointer-checks',f'-DCASE={case}',*includes,'-emit-llvm','-c',source,'-o',original])

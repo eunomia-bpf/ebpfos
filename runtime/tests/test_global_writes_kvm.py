@@ -3,10 +3,9 @@ from tools import toolchain
 import csv
 import gzip
 import io
-import os
 from pathlib import Path
 import pytest
-from tests.toolchain import build, libbpf
+from tests.toolchain import libbpf
 from tools.kvm_guest import guest
 from tools.common import run_recorded
 
@@ -14,7 +13,7 @@ ROOT=Path(__file__).resolve().parents[2]
 
 
 @pytest.mark.guest
-def test_global_writes(request,tmp_path):
+def test_global_writes(request,tmp_path, *, global_writes_baseline_image=None):
     image=request.config.getoption('--kernel-image')
     output=request.config.getoption('--guest-results')/'global-writes'
     output.mkdir(parents=True,exist_ok=True)
@@ -31,7 +30,7 @@ def test_global_writes(request,tmp_path):
         run_recorded((['llc-18', '-mcpu=v4', '-filetype=obj'] if case in (2, 3) else [codegen]) + [bc, '-o', obj], commands, output / 'build.json', newline='\n')
         files[obj.name]=obj
     arms=[]
-    if old:=os.environ.get('BPF_GLOBAL_WRITES_BASELINE_IMAGE'):
+    if old:=global_writes_baseline_image:
         arms.append(('baseline',Path(old),False))
     arms.append(('candidate',image,True))
     observed=[]

@@ -4,20 +4,18 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import shutil
 import pytest
 from tools.aot.elf import ELF
-from tests.toolchain import build,libbpf
+from tests.toolchain import libbpf
 from tools.kvm_guest import guest
 from tests.compiler.btf import btf_types
 from tools.common import run_recorded
 ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.mark.guest
-def test_record_readers(request,tmp_path):
-    supplied=os.environ.get('EBPFOS_RECORD_READER_BTF')
+def test_record_readers(request,tmp_path, *, supplied=None):
     if not supplied:pytest.skip('set EBPFOS_RECORD_READER_BTF to the prepared guest vmlinux')
     output=request.config.getoption('--guest-results')/'record-readers';output.mkdir(parents=True,exist_ok=True)
     library=libbpf();commands=[]
@@ -63,9 +61,8 @@ def test_record_readers(request,tmp_path):
                 assert reason in log,(case,log[-3500:])
 
 @pytest.mark.guest
-def test_record_reader_environment_path(request,tmp_path):
+def test_record_reader_environment_path(request,tmp_path, *, supplied=None):
     from runtime.link.image import compile_trusted
-    supplied=os.environ.get('EBPFOS_RECORD_READER_BTF')
     if not supplied:pytest.skip('set EBPFOS_RECORD_READER_BTF to the prepared guest vmlinux')
     output=request.config.getoption('--guest-results')/'record-reader-environment';output.mkdir(parents=True,exist_ok=True)
     library=libbpf();commands=[]

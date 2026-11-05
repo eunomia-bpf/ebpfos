@@ -1,3 +1,4 @@
+from tools import toolchain
 #!/usr/bin/env python3
 """One typed-memory KVM control; never a whole-image batch."""
 import argparse
@@ -52,31 +53,12 @@ def test_guest(guest_arguments):
         if rc:
             raise RuntimeError(f'{label} failed: {rc}')
 
-    flags = subprocess.check_output(['llvm-config-18', '--cxxflags', '--ldflags',
-                                     '--system-libs', '--libs', 'core', 'irreader',
-                                     'bitwriter', 'transformutils'], text=True).split()
     if not a.prepared:
-      command('libbpf-build', ['make', '-C', ROOT / 'kernel/tools/lib/bpf',
-                            f'OUTPUT={a.build / "libbpf"}/', '-j4'])
-      command('prepare-build', ['clang++-18', *flags, '-O1', '-Ikernel/tools/lib',
-                             ROOT / 'tests/typed-kernel-memory/prepare.cpp',
-                             a.build / 'libbpf/libbpf.a', '-lelf', '-lz', '-lzstd',
-                             '-o', a.build / 'prepare'])
-      command('field-authority-build', ['clang-18', '-std=c11', '-O2',
-                              '-Ikernel/tools/lib', '-Ikernel/tools/include', '-Ikernel/tools/include/uapi',
-                              '-c', ROOT / 'tools/componentizer/idioms/field_authority.c',
-                              '-o', a.build / 'field-authority.o'])
-      command('field-authority-load-build', ['clang-18', '-std=c11', '-O2',
-                              '-Ikernel/tools/lib', '-Ikernel/tools/include', '-Ikernel/tools/include/uapi',
-                              '-c', ROOT / 'tools/componentizer/idioms/field_authority_load.c',
-                              '-o', a.build / 'field-authority-load.o'])
-      command('control-build', ['clang++-18', '-std=c++17', '-O2', '-static',
-                              '-Ikernel/tools/lib', '-Ikernel/tools/include', '-Ikernel/include/uapi',
-                              ROOT / 'tests/typed-pointer-stores/control.cpp',
-                              a.build / 'field-authority.o',
-                              a.build / 'field-authority-load.o',
-                              a.build / 'libbpf/libbpf.a', '-lelf', '-lz', '-lzstd',
-                              '-o', a.build / 'control'])
+      toolchain.install('libbpf', a.build / 'libbpf/libbpf.a')
+      toolchain.install('typed-memory-prepare', a.build / 'prepare')
+      toolchain.install('field-authority.o', a.build / 'field-authority.o')
+      toolchain.install('field-authority-load.o', a.build / 'field-authority-load.o')
+      toolchain.install('typed-pointer-control', a.build / 'control')
     cases = [
         ('chain-trusted', 'device_is_bound', 'trusted'),
         ('chain-untrusted', 'device_is_bound', 'untrusted'),

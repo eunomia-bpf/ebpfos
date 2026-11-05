@@ -3,7 +3,6 @@ from tools import toolchain
 import csv
 import io
 import subprocess
-from tests.toolchain import build
 
 def test_null_results(tmp_path):
     source=tmp_path/'source.c';source.write_text('''

@@ -5,7 +5,7 @@ import gzip
 import io
 from pathlib import Path
 import pytest
-from tests.toolchain import build, libbpf
+from tests.toolchain import libbpf
 from tools.kvm_guest import guest
 from tools.common import run_recorded
 

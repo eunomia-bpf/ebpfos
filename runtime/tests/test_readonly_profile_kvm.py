@@ -10,7 +10,7 @@ import shutil
 import subprocess
 
 import pytest
-from tests.toolchain import build,libbpf
+from tests.toolchain import libbpf
 from tools.kvm_guest import guest
 
 ROOT=Path(__file__).resolve().parents[2]

@@ -3,7 +3,6 @@ from tools import toolchain
 import os
 import json
 from pathlib import Path
-import shlex
 import subprocess
 import tempfile
 
@@ -19,7 +18,6 @@ Path(config.test_exec_root).mkdir(exist_ok=True)
 root = Path(__file__).resolve().parents[2]
 import sys
 sys.path.insert(0, str(root))
-from tests.toolchain import build
 plugin = toolchain.path('test-idioms-constant_loop_counts-plugin')
 assembly = toolchain.path('test-plan-x86_ir_pass-plugin')
 config.environment['PYTHONPATH'] = str(root) + os.pathsep + str(root / 'tools/eval/whole_image')

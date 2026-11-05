@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from tests.toolchain import build, libbpf
+from tests.toolchain import libbpf
 from tests.compiler.btf import btf_types
 from tools.kvm_guest import guest
 from tools.common import run_recorded
@@ -18,11 +18,9 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 @pytest.mark.guest
-def test_owned_native_compiler(request, tmp_path):
+def test_owned_native_compiler(request, tmp_path, *, source_btf=None, kernel_build=None):
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')
-    source_btf = os.environ.get('BPF_OWNED_SOURCE_BTF')
-    kernel_build = os.environ.get('BPF_OWNED_KERNEL_BUILD')
     if image is None or output is None:
         pytest.fail('provide --kernel-image and --guest-results')
     if not source_btf or not kernel_build:

@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from tests.toolchain import ROOT, build, libbpf
+from tests.toolchain import ROOT, libbpf
 from tools.kvm_guest import guest
 from tools.common import run_logged
 

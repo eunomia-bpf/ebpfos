@@ -4,10 +4,9 @@ import csv
 import gzip
 import io
 import json
-import os
 from pathlib import Path
 import pytest
-from tests.toolchain import build,libbpf
+from tests.toolchain import libbpf
 from tools.kvm_guest import guest
 from runtime.link.image import prepare
 from tests.compiler.btf import btf_types
@@ -15,8 +14,7 @@ from tools.common import run_recorded
 ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.mark.guest
-def test_null_results(request,tmp_path):
-    supplied=os.environ.get('EBPFOS_NULL_RESULT_INPUTS')
+def test_null_results(request,tmp_path, *, supplied=None, baseline=None):
     if not supplied:pytest.skip('set EBPFOS_NULL_RESULT_INPUTS to the source-built module and image-link')
     inputs=Path(supplied);output=request.config.getoption('--guest-results')/'null-results'
     output.mkdir(parents=True,exist_ok=True);commands=[];library=libbpf();generator=toolchain.path('test-whole_kernel-bpf_codegen')
@@ -39,7 +37,6 @@ def test_null_results(request,tmp_path):
     program=compile(0,True);files['program.o']=program
     files['null-deref.o']=compile(9,True)
     loader=tmp_path/'loader';run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json');files['loader']=loader
-    baseline=os.environ.get('BPF_NULL_RESULT_BASELINE_IMAGE')
     if baseline:
         guest(tmp_path/'baseline',output,Path(baseline),{'loader':loader,'program.o':program},'/loader /program.o > /output/result.csv 2> /output/loader.log\n','baseline',memory_mib=2048,timeout_seconds=180,retire_staging=True)
         record=list(csv.DictReader(io.StringIO(gzip.decompress((output/'baseline/result.csv.gz').read_bytes()).decode())))[0]

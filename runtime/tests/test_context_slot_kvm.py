@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 
 import pytest
-from tests.toolchain import libbpf,build
+from tests.toolchain import libbpf
 from tools.kvm_guest import guest
 from tools.common import run_recorded
 ROOT=Path(__file__).resolve().parents[2]

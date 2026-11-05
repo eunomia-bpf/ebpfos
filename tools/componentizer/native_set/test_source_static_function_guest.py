@@ -9,7 +9,6 @@ from pathlib import Path
 import subprocess
 
 import pytest
-from tests.toolchain import build
 from tools.aot.bind_koperations import prepare
 from tools.kvm_guest import guest
 

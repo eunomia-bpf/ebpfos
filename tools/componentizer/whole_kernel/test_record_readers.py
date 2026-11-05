@@ -1,7 +1,6 @@
 from tools import toolchain
 """Read-only record arguments retain layout and never gain write authority."""
 import subprocess
-from tests.toolchain import build
 from runtime.link.image import compile_trusted
 
 SOURCE=r'''

@@ -3,7 +3,6 @@ from tools import toolchain
 import csv
 import io
 import subprocess
-from tests.toolchain import build
 
 SOURCE=r'''
 extern const char hex_asc[17] __attribute__((section(".ksyms")));

@@ -1,8 +1,8 @@
+from tools import toolchain
 """Compare the shared constant/dynamic overlap lowering with native memmove."""
 import gzip
 import os
 from pathlib import Path
-import shlex
 import subprocess
 
 import pytest
@@ -26,11 +26,7 @@ def test_memory_move(request, tmp_path):
     assert image and output
     output.mkdir(parents=True, exist_ok=True)
     fixture = ROOT/'runtime/tests/fixtures'
-    flags = shlex.split(subprocess.check_output(['llvm-config-18', '--cxxflags',
-        '--ldflags', '--libs', 'core', 'irreader', 'bitwriter', '--system-libs'], text=True))
-    adapter = tmp_path/'retarget'
-    subprocess.run(['clang++-18', *flags, '-std=c++17', '-O0',
-                    fixture/'inlineasm_retarget.cpp', '-o', adapter], check=True)
+    adapter = toolchain.path('inlineasm-retarget')
     source, lowered, loops = (tmp_path/name for name in ('source.bc', 'lowered.bc', 'loops.bc'))
     subprocess.run(['clang-18', '-x', 'c', '-O2', '-fno-stack-protector',
         '-fno-asynchronous-unwind-tables', '-emit-llvm', '-c',

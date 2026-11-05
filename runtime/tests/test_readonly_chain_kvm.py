@@ -3,17 +3,16 @@ from tools import toolchain
 import csv
 import gzip
 import io
-import os
 from pathlib import Path
 import pytest
-from tests.toolchain import build, libbpf
+from tests.toolchain import libbpf
 from tests.compiler.btf import btf_types
 from tools.kvm_guest import guest
 from tools.common import run_recorded
 ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.mark.guest
-def test_readonly_chain(request,tmp_path):
+def test_readonly_chain(request,tmp_path, *, baseline=None):
     image=request.config.getoption('--kernel-image');output=request.config.getoption('--guest-results')
     if image is None or output is None:pytest.fail('provide --kernel-image and --guest-results')
     output=output/'readonly-chain';output.mkdir(parents=True,exist_ok=True)
@@ -34,7 +33,6 @@ def test_readonly_chain(request,tmp_path):
                     tags[types[item['target']]['name']]=item['name']
             assert tags['leaf']=='ret:ro_mem:4',tags
             assert tags['middle']==tags['outer']==f'ret:ro_mem:{3 if case==1 else 4}',tags
-    baseline=os.environ.get('BPF_CHAIN_BASELINE_IMAGE')
     arms=[('baseline',Path(baseline),False)] if baseline else []
     arms.append(('candidate',image,True))
     for label,kernel,accepted in arms:

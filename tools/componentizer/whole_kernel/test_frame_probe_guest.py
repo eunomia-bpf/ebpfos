@@ -11,7 +11,7 @@ import re
 import subprocess
 
 import pytest
-from tests.toolchain import ROOT, WORK, build, libbpf
+from tests.toolchain import ROOT, WORK, libbpf
 from tools.kvm_guest import guest
 
 

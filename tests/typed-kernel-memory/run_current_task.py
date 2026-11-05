@@ -1,3 +1,4 @@
+from tools import toolchain
 #!/usr/bin/env python3
 """Two read-only four-vCPU canonical KVM guests; never a whole-image run."""
 import base64
@@ -33,20 +34,13 @@ def prepare(btf):
             subprocess.run(commands[-1]['argv'],stdout=log,stderr=subprocess.STDOUT,
                            cwd=ROOT,env=env,check=True)
         (OUT/'build-commands.json').write_text(json.dumps(commands,indent=2)+'\n')
-    def flags(*libs):
-        return subprocess.check_output(['llvm-config-18','--cxxflags','--ldflags',
-          '--system-libs','--libs',*libs],text=True).split()
     BUILD.mkdir(parents=True,exist_ok=True)
     (BUILD/'libbpf').mkdir(exist_ok=True)
-    run('libbpf',['make','-C',ROOT/'kernel/tools/lib/bpf',
-                 'OUTPUT='+str(BUILD/'libbpf')+'/', 'EXTRA_CFLAGS=-fPIC'])
+    toolchain.install('libbpf', BUILD / 'libbpf/libbpf.a')
     library=BUILD/'libbpf/libbpf.a'
     link=[library,'-lelf','-lz','-lzstd']
-    run('prepare-build',['clang++-18',*flags('core','irreader','bitwriter','transformutils'),
-        '-O1','-Ikernel/tools/lib',ROOT/'tests/typed-kernel-memory/prepare.cpp',*link,'-o',BUILD/'prepare'])
-    run('loader-build',['clang++-18','-std=c++17','-O2','-static','-Ikernel/tools/lib',
-        '-Ikernel/tools/include','-Ikernel/include/uapi',ROOT/'tests/typed-kernel-memory/current_task.cpp',
-        *link,'-o',BUILD/'control'])
+    toolchain.install('typed-memory-prepare', BUILD / 'prepare')
+    toolchain.install('typed-memory-current-task', BUILD / 'control')
     run('source-extract',['llvm-extract-18','--func=task_prio',
         canonical/'linked-ir.bc','-o',BUILD/'paired.source.bc'])
     run('native-prepare',[BUILD/'prepare',BUILD/'paired.source.bc','task_prio','native-task',BUILD/'native.bc'])

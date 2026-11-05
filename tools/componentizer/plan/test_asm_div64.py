@@ -1,3 +1,4 @@
+from tools import toolchain
 #!/usr/bin/env python3
 """Compare the MC DIV64r lift with native x86 divq on its defined domain."""
 from pathlib import Path
@@ -89,10 +90,8 @@ def main():
         args.out.mkdir(parents=True, exist_ok=True)
     with nullcontext(args.out) if args.out else tempfile.TemporaryDirectory(prefix="asm-div64-") as directory:
         out = Path(directory)
-        flags = subprocess.check_output(
-            ["llvm-config", "--cxxflags", "--ldflags", "--libs",
-             "core", "passes", "mc", "mcparser"], text=True).split()
-        subprocess.run([str(arg) for arg in ('clang++', '-fPIC', '-shared', PASS, '-o', out / 'pass.so', *flags, '-I' + str(ROOT / 'kernel/tools/lib'), '-l:libbpf.so.1', '-lelf', '-lz', '-Wl,-z,defs')], check=True)
+        import shutil
+        shutil.copy2(toolchain.path('legacy-x86.so'), out/'pass.so')
         (out / "native.ll").write_text(IR.replace("@lift_", "@native_"))
         (out / "input.ll").write_text(IR)
         (out / "negative.ll").write_text(NEGATIVE)

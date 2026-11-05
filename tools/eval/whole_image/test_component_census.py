@@ -4,7 +4,6 @@ import subprocess
 import pytest
 
 from runtime.link.components import Components
-from tests.toolchain import build
 from tools.eval.whole_image.component_census import compile_catalog, failed_member, function_rows, load_verdict, refresh_attribution
 
 

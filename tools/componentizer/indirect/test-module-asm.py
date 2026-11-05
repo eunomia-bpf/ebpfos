@@ -1,6 +1,5 @@
 from tools import toolchain
 import shutil
-from tests.toolchain import build
 #!/usr/bin/env python3
 """Host diagnostic for LLVM MC module-assembly return effects (no KVM claim)."""
 import argparse

@@ -16,17 +16,13 @@ if [ -z "$bindings" ] || [ ! -f "$core_bindings" ]; then
   # Use the lifter's MC catalog even before the compiler driver has built
   # its plugin. Older supplied manifests also use this compiler-emitted
   # required baseline; their optional manifest remains the caller's input.
-  clang++ -O2 "$root/tools/componentizer/plan/koperation_bindings.cpp" \
-    -o "$scratch/bindings" \
-    $(llvm-config --cxxflags --ldflags --libs core passes mc mcparser x86) -Wl,-z,defs
+  PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}" "${PYTHON:-python3}" -m tools.toolchain koperation-bindings --output "$scratch/bindings"
   "$scratch/bindings" "$scratch"
   if [ -z "$bindings" ]; then bindings=$scratch/btf-bindings.tsv; fi
   core_bindings=$scratch/core-btf-bindings.tsv
 fi
 "$root/kernel/scripts/extract-vmlinux" "$image" > "$scratch/vmlinux"
-cc -O2 -Wall -Wextra -Werror -I "$root/kernel/tools/lib" \
-  -o "$scratch/btf-id" "$root/tools/componentizer/plan/koperation_btf_id.c" \
-  -l:libbpf.so.1 -lelf -lz
+PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}" "${PYTHON:-python3}" -m tools.toolchain koperation-btf-id --output "$scratch/btf-id"
 tab=$(printf '\t')
 while IFS="$tab" read -r operation descriptor; do
   [ "$operation" != operation ] || continue

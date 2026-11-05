@@ -3,7 +3,6 @@ from tools import toolchain
 import csv
 import io
 import subprocess
-from tests.toolchain import build
 
 SOURCE=r'''
 struct mixed { unsigned flags; const unsigned *pointer; };

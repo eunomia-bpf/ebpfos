@@ -17,7 +17,6 @@ from tools.aot.link import link
 from tools.aot.place_sections import place
 from tools.aot.prepare import prepare as prepare_export
 from tools.aot.sections import load_sections, read_entry_program
-from tests.toolchain import build
 from tools.kvm_guest import guest
 
 
@@ -675,7 +674,7 @@ int main(int argc,char **argv) {
 @pytest.mark.guest
 @pytest.mark.parametrize("export_cli", [False, True])
 @pytest.mark.parametrize("native_operand", ["address", "call", "device-table"])
-def test_native_function_addresses_keep_symbol_relocations(request, tmp_path, export_cli, native_operand):
+def test_native_function_addresses_keep_symbol_relocations(request, tmp_path, export_cli, native_operand, *, section_kernel_config=None, section_objtool=None):
     supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
     if not supplied:
         pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER to the current image_export driver')
@@ -721,7 +720,7 @@ def test_native_function_addresses_keep_symbol_relocations(request, tmp_path, ex
     entries = [dict(object=str(obj), program='__wk_load_test', target='native_address', tier='auto')]
     if export_cli:
         import sys
-        config, objtool = os.environ.get('SECTION_KERNEL_CONFIG'), os.environ.get('SECTION_OBJTOOL')
+        config, objtool = section_kernel_config, section_objtool
         if not config or not objtool:
             pytest.skip('set SECTION_KERNEL_CONFIG and SECTION_OBJTOOL for the canonical export CLI')
         files = prepare_inputs(tmp_path, entries)
@@ -1316,10 +1315,8 @@ def test_optional_native_import_keeps_null_guard(request, tmp_path, kind):
 
 
 @pytest.mark.guest
-def test_retained_native_dispatcher_exports_all_callee_bindings(request, tmp_path):
-    control=os.environ.get('SECTION_DISPATCHER_CONTROL')
+def test_retained_native_dispatcher_exports_all_callee_bindings(request, tmp_path, *, control=None, native=None):
     driver=os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
-    native=os.environ.get('SECTION_NATIVE_OBJECT')
     if not control or not driver or not native:
         pytest.skip('set SECTION_DISPATCHER_CONTROL, SECTION_SYMBOL_EXPORT_DRIVER and SECTION_NATIVE_OBJECT')
     control=Path(control)

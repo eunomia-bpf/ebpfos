@@ -9,7 +9,7 @@ import shutil
 
 import pytest
 
-from tests.toolchain import build, libbpf
+from tests.toolchain import libbpf
 from tests.compiler.btf import btf_types
 from tools.kvm_guest import guest
 from tools.common import run_recorded
@@ -18,11 +18,9 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 @pytest.mark.guest
-def test_field_range_native(request, tmp_path):
+def test_field_range_native(request, tmp_path, *, kernel_build=None, kernel_source=None):
     image = request.config.getoption('--kernel-image')
     output = request.config.getoption('--guest-results')
-    kernel_build = os.environ.get('BPF_FIELD_KERNEL_BUILD')
-    kernel_source = os.environ.get('BPF_FIELD_KERNEL_SOURCE')
     if image is None or output is None:
         pytest.fail('provide --kernel-image and --guest-results')
     if not kernel_build or not kernel_source:

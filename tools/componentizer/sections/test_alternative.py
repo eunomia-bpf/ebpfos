@@ -1,3 +1,4 @@
+from tools import toolchain
 #!/usr/bin/env python3
 """Exercise x86 alt_instr feature and inverted-feature selection natively."""
 from pathlib import Path
@@ -200,12 +201,7 @@ def run_aux_case(folder, plugin, present):
 def main():
     with tempfile.TemporaryDirectory(prefix="alt-instr-") as temporary:
         folder = Path(temporary)
-        flags = subprocess.check_output(
-            ["llvm-config", "--cxxflags", "--ldflags", "--libs", "core", "passes"],
-            text=True).split()
-        plugin = folder / "sections.so"
-        subprocess.run(["clang++", "-fPIC", "-shared", str(SOURCE),
-                        "-o", str(plugin), *flags, "-Wl,-z,defs"], check=True)
+        plugin = toolchain.path('legacy-sections.so')
         run_case(folder, plugin, "(4*32+23)", 1, 22)
         run_case(folder, plugin, "(4*32+23)", 0, 11)
         run_case(folder, plugin, "(((1 << 0) << 16) $| ((4*32+23)))", 0, 22)

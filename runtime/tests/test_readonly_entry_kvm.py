@@ -4,10 +4,9 @@ import csv
 import io
 import gzip
 import json
-import os
 from pathlib import Path
 import pytest
-from tests.toolchain import build,libbpf
+from tests.toolchain import libbpf
 from runtime.link.image import prepare
 from tools.kvm_guest import guest
 from tests.compiler.btf import btf_types
@@ -15,14 +14,14 @@ from tools.common import run_recorded
 ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.mark.guest
-def test_readonly_entry(request,tmp_path):
-    run_readonly_entry(request,tmp_path,os.environ.get('EBPFOS_READONLY_ENTRY_INPUTS'))
+def test_readonly_entry(request,tmp_path, *, readonly_entry_inputs=None):
+    run_readonly_entry(request,tmp_path,readonly_entry_inputs)
 
 @pytest.mark.guest
-def test_readonly_offset_entry(request,tmp_path):
-    run_readonly_entry(request,tmp_path,os.environ.get('EBPFOS_READONLY_OFFSET_INPUTS'),offsets=True)
+def test_readonly_offset_entry(request,tmp_path, *, readonly_offset_inputs=None):
+    run_readonly_entry(request,tmp_path,readonly_offset_inputs,offsets=True)
 
-def run_readonly_entry(request,tmp_path,supplied,offsets=False):
+def run_readonly_entry(request,tmp_path,supplied,offsets=False, *, baseline=None, readonly_offset_baseline_codegen=None):
     if not supplied:pytest.skip('set EBPFOS_READONLY_ENTRY_INPUTS to the source-built module and image-link')
     inputs=Path(supplied);image=request.config.getoption('--kernel-image');output=request.config.getoption('--guest-results')/('readonly-offset'if offsets else'readonly-entry')
     output.mkdir(parents=True,exist_ok=True);library=libbpf();generator=toolchain.path('test-whole_kernel-bpf_codegen');commands=[]
@@ -53,9 +52,9 @@ def run_readonly_entry(request,tmp_path,supplied,offsets=False):
         bc=tmp_path/'invalid-offset.bc';obj=tmp_path/'invalid-offset.o'
         run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', '-funsigned-char', '-DPROGRAM_ENTRY', '-DINVALID_OFFSET', *includes, '-emit-llvm', '-c', ROOT / 'runtime/measure/readonly_entry.bpf.c', '-o', bc], commands, output / 'build.json')
         run_recorded([generator, '-mcpu=v3', bc, '-o', obj], commands, output / 'build.json');files['invalid-offset.o']=obj
-    baseline=os.environ.get('BPF_READONLY_ENTRY_BASELINE_IMAGE');before_obj=program_obj
+    before_obj=program_obj
     if offsets:
-        prior=os.environ.get('BPF_READONLY_OFFSET_BASELINE_CODEGEN')
+        prior=readonly_offset_baseline_codegen
         assert prior,'set BPF_READONLY_OFFSET_BASELINE_CODEGEN to the preceding production compiler'
         before_obj=tmp_path/'before.o';run_recorded([prior, '-mcpu=v3', program_bc, '-o', before_obj], commands, output / 'build.json')
         tags={t['name']for t in btf_types(before_obj).values()if t['kind']==17}

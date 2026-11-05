@@ -16,24 +16,26 @@ PROJECT = ROOT / 'tools/componentizer/whole_kernel/llvm_bpf'
 
 
 @contextmanager
-def configured(source_root=None):
+def configured(source_root=None, kernel_source=None):
     root = ROOT if source_root is None else Path(source_root).resolve()
     # Different source snapshots retain their own Ninja dependencies.
     source = os.environ.get('LLVM_BPF_SOURCE', 'auto')
-    work = HOME / hashlib.sha256((str(root) + source).encode()).hexdigest()[:16]
+    kernel = root / 'kernel' if kernel_source is None else Path(kernel_source).resolve()
+    work = HOME / hashlib.sha256((str(root) + source + (str(kernel) if kernel != root / 'kernel' else '')).encode()).hexdigest()[:16]
     work.mkdir(parents=True, exist_ok=True)
     with (work / 'build.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         subprocess.run(['cmake', '-S', str(PROJECT if source_root is None else root / "tools/componentizer/whole_kernel/llvm_bpf"), '-B', str(work), '-G', 'Ninja',
                         '-DCMAKE_CXX_COMPILER=clang++-18', '-DCMAKE_C_COMPILER=clang-18',
-                        '-DLLVM_BPF_SOURCE=' + source, '-DCMAKE_SUPPRESS_REGENERATION=ON'],
+                        '-DLLVM_BPF_SOURCE=' + source, '-DKERNEL_SOURCE=' + str(kernel),
+                        '-DCMAKE_SUPPRESS_REGENERATION=ON'],
                        check=True, stdout=sys.stderr)
         yield work
 
 
-def path(name, *, source_root=None):
+def path(name, *, source_root=None, kernel_source=None):
     """Build with Ninja, then retain the result for callers already using it."""
-    with configured(source_root) as work:
+    with configured(source_root, kernel_source) as work:
         sdk = json.loads((work / 'sdk.json').read_text())
         if name in sdk:
             return Path(sdk[name])
@@ -57,9 +59,9 @@ def path(name, *, source_root=None):
         return target
 
 
-def install(name, output, *, source_root=None):
+def install(name, output, *, source_root=None, kernel_source=None):
     """Retain the old named output without overwriting a borrowed inode."""
-    binary, output = path(name, source_root=source_root), Path(output)
+    binary, output = path(name, source_root=source_root, kernel_source=kernel_source), Path(output)
     if output.exists() and output.read_bytes() == binary.read_bytes():
         return False
     with tempfile.NamedTemporaryFile(dir=output.parent, delete=False) as stream:
