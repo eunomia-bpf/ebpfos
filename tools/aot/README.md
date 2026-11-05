@@ -99,7 +99,7 @@ older objects using their original source IR and actual helper callers.
 `ld.py` wraps the relocatable `vmlinux.o` link, before the kernel's existing
 objtool command. Set `AOTLINK_CONFIG` to a JSON file naming `native_object`,
 `tiers_csv` and `counts_json`, and pass its absolute path as Kbuild's `LD`.
-Other invocations go directly to `ld.lld-18` (override with `AOTLINK_LD`).
+Other invocations go directly to `ld.lld-18`.
 Use an IBT or LTO configuration, which already uses `vmlinux.o` for the final
 kernel link. The build keeps the normal kallsyms, BTF and boot compression.
 

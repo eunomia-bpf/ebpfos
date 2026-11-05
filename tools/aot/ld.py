@@ -22,7 +22,6 @@ from tools.kvm_guest import wait_for_guest_memory
 
 def main():
     args = sys.argv[1:]
-    real_ld = os.environ.get('AOTLINK_LD', 'ld.lld-18')
     output = args[args.index('-o')+1] if '-o' in args else None
     if output and (output.startswith(('.tmp_vmlinux', 'vmlinux'))):
         wait_for_guest_memory()
@@ -30,7 +29,7 @@ def main():
     config = json.loads(Path(os.environ['AOTLINK_CONFIG']).read_text()) if selected else {}
     if not config.get('reuse_native'):
         with tempfile.TemporaryDirectory(prefix='aot-native-link-', dir='/var/tmp') as temporary:
-            result = subprocess.run([real_ld,
+            result = subprocess.run(['ld.lld-18',
                 *(['--load-pass-plugin='+config['lto_pass']] if config.get('lto_pass') else []),
                 *(['--save-temps', '--opt-remarks-passes', 'inline',
                    '--opt-remarks-filename', str(Path(config['native_ir']).with_suffix('.opt.yaml'))]
