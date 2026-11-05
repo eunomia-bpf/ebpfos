@@ -140,6 +140,8 @@ def extend_image_catalog(catalog,image,report,pending,probe,registrar,out):
  """
  names={r['function']for r in report if r['status']=='missing_checked_declaration'}-pending
  if not names:return catalog.read_text()
+ # The registrar reads the real image BTF. A separate probe cannot remove
+ # requests before that decision; retain its argument for old CLI recipes.
  requested=out/'prototype-requests.txt';requested.write_text(''.join(n+'\n'for n in sorted(names)))
  extended=out/'prototype-catalog.def'
  command=list(map(str,[registrar,requested,catalog,image,image,extended]))
@@ -181,8 +183,8 @@ def main(arguments=None):
  parser=argparse.ArgumentParser(description=__doc__)
  for name in ['base','catalog','image','out']:parser.add_argument('--'+name,type=Path,required=True)
  for name in ['refusals','objects','context-report']:parser.add_argument('--'+name,type=Path,action='append',default=[])
- parser.add_argument('--function-probe',type=Path,help='shared BTF function probe; select ordinary scalar/pointer calls only')
- parser.add_argument('--register-prototypes',type=Path,help='shared register-boundary tool; request missing ordinary live image prototypes')
+ parser.add_argument('--function-probe',type=Path,help='legacy probe argument; the registrar reads image BTF directly')
+ parser.add_argument('--register-prototypes',type=Path,help='shared register-boundary tool; request missing live image prototypes')
  args=parser.parse_args(arguments)
  target=prepare_imports(args.base,args.catalog,args.refusals,args.image,args.out,
      args.objects,args.context_report,args.function_probe,args.register_prototypes)

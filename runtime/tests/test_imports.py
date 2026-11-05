@@ -11,16 +11,12 @@ class Imports(unittest.TestCase):
    catalog.write_text(original)
    report=[dict(function=n,status='missing_checked_declaration')for n in ['ordinary','wide','missing','pending']]
    report.append(dict(function='component',status='component_body_required'))
-   def probe(tool,image,names,receipt):
-    self.assertEqual(names,{'ordinary','wide','missing'})
-    return {n:dict(status='abi_shape',abi_signature=s)for n,s in [
-        ('ordinary','i32 (ptr)'),('wide','void (ptr, ptr, ptr, ptr, ptr, ptr)')]}
    def register(command,**kwargs):
-    self.assertEqual(Path(command[1]).read_text(),'ordinary\nwide\n')
+    self.assertEqual(Path(command[1]).read_text(),'missing\nordinary\nwide\n')
     self.assertEqual(Path(command[2]).read_text(),original)
     Path(command[-1]).write_text(original+'NATIVE_FUNCTION(ordinary, ordinary, KF_DESTRUCTIVE)\n')
     return subprocess.CompletedProcess(command,0,stdout='{}',stderr='')
-   with patch('runtime.link.imports.probe_call_abis',side_effect=probe),patch('runtime.link.imports.subprocess.run',side_effect=register):
+   with patch('runtime.link.imports.probe_call_abis',side_effect=AssertionError('registrar owns prototype lookup')),patch('runtime.link.imports.subprocess.run',side_effect=register):
     result=extend_image_catalog(catalog,root/'image',report,{'pending'},'probe','registrar',root)
    self.assertTrue(result.startswith(original));self.assertIn('ordinary, ordinary',result)
    self.assertEqual(catalog.read_text(),original)
