@@ -196,19 +196,7 @@ int rt_component_version_open(const char *path, const char *const *members, size
 fail:
  rt_component_version_close(v);return error;
 }
-static const struct btf_type *side_scalar(const struct btf *btf,uint32_t id,uint32_t bytes)
-{
- const struct btf_type *section=btf__type_by_id(btf,id);
- if(!section||!btf_is_datasec(section)||btf_vlen(section)!=1)return NULL;
- const struct btf_var_secinfo *cell=btf_var_secinfos(section);
- const struct btf_type *variable=btf__type_by_id(btf,cell->type);
- if(!variable||!btf_is_var(variable)||cell->offset||cell->size!=bytes)return NULL;
- int resolved=btf__resolve_type(btf,variable->type);
- const struct btf_type *scalar=resolved>0?btf__type_by_id(btf,resolved):NULL;
- if(!scalar||!btf_is_int(scalar)||scalar->size!=cell->size||btf_int_offset(scalar)||
-    btf_int_bits(scalar)!=scalar->size*8)return NULL;
- return scalar;
-}
+
 /* Pinned programs retain their used maps. Recover the complete DATASEC
  * name from map BTF; kernel map names alone are truncated to 15 bytes.
  */
