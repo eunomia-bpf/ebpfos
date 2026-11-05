@@ -291,6 +291,15 @@
     "actual_linux_kernel": "/workspaces/nums-inputs/build/runtime-native-ftrace/native.bzImage",
     "scope": "Generic native extern section normalization passes focused retained-component host/KVM execution and the actual failing Linux component's trusted JIT export in the matching ftrace guest. Complete matching ftrace runtime awaits recomposition with the corrected packager."
   },
+  "retained_helper_closure_20261105": {
+    "raw": "results/link-runtime-global-helpers-20261105",
+    "prior_full_transaction": "results/link-runtime-extern-sections-20261105/full",
+    "source_member_probe": "native_calibrate_tsc",
+    "matching_inputs": "/workspaces/nums-inputs/build/runtime-native-ftrace",
+    "host": "tools/eval/whole_image/test_component_census.py::test_component_object_keeps_entries_and_private_members",
+    "kvm": "runtime/tests/test_section_metadata_kvm.py::test_in_place_guest_import_closure_executes_compiled_callees",
+    "scope": "Reachable global helper definitions and native declaration prototypes survive final packaging. Focused host/KVM execution and actual Linux holders' JIT export pass. Complete matching runtime publication remains pending."
+  },
   "native1_ftrace_global_probe_20261104": {
     "raw": "results/link-native1-ftrace-20261104",
     "inputs": "/workspaces/nums-inputs/build/runtime-native-ftrace",

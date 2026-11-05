@@ -179,3 +179,13 @@ native-extern-linux-exporter-packed-setup,fail-retained-exporter-needs-ordinary-
 native-extern-linux-collector-setup,fail-relocatable-native-input-required,11.069188022986054,results/link-runtime-extern-sections-20261105/linux-probe/extern-kvm-previous-001/extern-kvm-status.json
 native-extern-linux-retained-compose,pass,6.793931405059993,results/link-runtime-extern-sections-20261105/linux-probe/extern-compose-status.json
 native-extern-linux-matching-kvm,pass-trusted-jit-export,8.296726749278605,results/link-runtime-extern-sections-20261105/linux-probe/extern-kvm-status.json
+native-extern-complete-recomposition,pass,11027.616991147399,results/link-runtime-extern-sections-20261105/full/full-compose-status.json
+native-extern-complete-runtime,fail-global-compiler-helper-import,106.68249243684113,results/link-runtime-extern-sections-20261105/full/full-runtime-status.json
+global-compiler-helper-host,pass,24.35,results/link-runtime-global-helpers-20261105/host.xml
+global-compiler-helper-kvm-initial,fail-fixture-call-debug-location,1.79,results/link-runtime-global-helpers-20261105/kvm.xml
+global-compiler-helper-kvm,pass,26.90,results/link-runtime-global-helpers-20261105/kvm-final.xml
+global-helper-linux-probe-initial,fail-separate-native-declaration-prototype,31.112127289175987,results/link-runtime-global-helpers-20261105/linux-probe/extern-kvm-previous-000/extern-kvm-status.json
+native-declaration-prototype-host,pass,12.13,results/link-runtime-global-helpers-20261105/host-final.xml
+native-declaration-prototype-kvm,pass,19.40,results/link-runtime-global-helpers-20261105/kvm-native-proto.xml
+retained-helper-linux-compose,pass,11.36651415284723,results/link-runtime-global-helpers-20261105/linux-probe/extern-compose-status.json
+retained-helper-linux-matching-kvm,pass-trusted-jit-export,17.963056945241988,results/link-runtime-global-helpers-20261105/linux-probe/extern-kvm-status.json
