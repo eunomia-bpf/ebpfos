@@ -8,6 +8,8 @@ from pathlib import Path
 import re
 import shutil
 import tarfile
+import time
+from contextlib import nullcontext
 import sys
 from collections import defaultdict
 from zipfile import ZIP_STORED, ZipFile
@@ -183,30 +185,38 @@ class RawDirectory:
 
 
 def bundle_raw(path):
-    """Keep gzip bytes unchanged while removing small-file block overhead."""
+    """Merge resumed logs, keeping preceding bytes in an older archive."""
     path = Path(path)
     if not path.is_dir(): return
     target = path.with_name(path.name + '.zip')
     temporary = target.with_name(target.name + '.tmp')
-    if target.exists():
-        # An interrupted directory deletion can leave a subset of the source.
-        # Keep the complete published bundle rather than replacing it with
-        # that subset. Refuse deletion if any remaining file differs.
-        with ZipFile(target) as archive:
-            bad = archive.testzip()
-            if bad is not None: raise RuntimeError(f'raw bundle CRC failure: {path}/{bad}')
-            for member in path.rglob('*'):
-                if member.is_file() and archive.read(member.relative_to(path).as_posix()) != member.read_bytes():
-                    raise RuntimeError(f'raw bundle member changed: {member}')
-        shutil.rmtree(path)
-        return
+    members = {member.relative_to(path).as_posix(): member
+               for member in sorted(path.rglob('*')) if member.is_file()}
     try:
-        with ZipFile(temporary, 'w', compression=ZIP_STORED) as archive:
-            for member in sorted(path.rglob('*')):
-                if member.is_file(): archive.write(member, member.relative_to(path).as_posix())
+        with ZipFile(target) if target.exists() else nullcontext(None) as previous:
+            if previous is not None:
+                bad = previous.testzip()
+                if bad is not None: raise RuntimeError(f'raw bundle CRC failure: {path}/{bad}')
+                names = set(previous.namelist())
+                if all(name in names and previous.read(name) == member.read_bytes()
+                       for name, member in members.items()):
+                    # Interrupted directory removal left an unchanged subset.
+                    shutil.rmtree(path)
+                    return
+            with ZipFile(temporary, 'w', compression=ZIP_STORED) as archive:
+                if previous is not None:
+                    for member in previous.infolist():
+                        if member.filename not in members:
+                            archive.writestr(member, previous.read(member))
+                for name, member in members.items():
+                    archive.write(member, name)
         with ZipFile(temporary) as archive:
             bad = archive.testzip()
             if bad is not None: raise RuntimeError(f'raw bundle CRC failure: {path}/{bad}')
+        if target.exists():
+            # The old attempts remain available after publishing the merged
+            # archive. A hard link retains them without copying their bytes.
+            os.link(target, path.with_name(path.name+f'-previous-{time.time_ns()}.zip'))
         temporary.replace(target)
         shutil.rmtree(path)
     finally:

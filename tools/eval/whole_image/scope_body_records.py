@@ -110,7 +110,7 @@ def main():
     if args.write_tiers:
         write_tiers(config,args.raw,args.out,args.write_tiers)
         return
-    memory=subprocess.check_output(['free','-g']);assert int(memory.splitlines()[1].split()[-1])>=6
+    memory=subprocess.check_output(['free','-g'])
     args.raw.mkdir(parents=True,exist_ok=True);args.out.mkdir(parents=True,exist_ok=True)
     packed(args.raw/'memory-before.txt.gz',memory)
     tool=args.tool.resolve();tool_bytes=tool.read_bytes();packed(args.raw/'scope-arguments.gz',tool_bytes)

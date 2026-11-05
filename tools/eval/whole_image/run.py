@@ -1019,7 +1019,7 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
                     build/'linker','--compiled-units','--units',table,'--members',memberfile,
                     '--entry',row['function'],'--out',linked,'--graph',folder/'graph.tsv'],
                     logs/'compiled-dependencies.gz',inputs,
-                    {'unit':linked,'graph':folder/'graph.tsv'})
+                    {'unit':linked,'graph':folder/'graph.tsv'}, timeout=None)
                 if rc:
                     row.update(verification='link_failure',verifier_class='component_link',
                                verifier_message=message(text))
@@ -1072,7 +1072,7 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
             rc, text = cached_command('link/source',
                 [build/'linker', '--input', prepared, '--members', memberfile,
                 '--entry', row['function'], '--out', folder/'source.bc', '--graph', folder/'graph.tsv'], logs/'source.gz',
-                {'image-unit':prepared,'members':memberfile}, {'unit':folder/'source.bc','graph':folder/'graph.tsv'})
+                {'image-unit':prepared,'members':memberfile}, {'unit':folder/'source.bc','graph':folder/'graph.tsv'}, timeout=None)
         failure_stage = 'source'
         if not rc:
             # All source members are global except helpers the existing compiler
@@ -1502,10 +1502,6 @@ def run_once(args):
     if inline_input:
         CACHE.context['native_inline'] = digest(inline_input)
     print(f'run {run}; compiler '+('snapshot '+str(snapshot) if snapshot else 'source '+key[:12]),flush=True)
-    # A long build/preparation phase already owns a results directory. Give
-    # it an explicitly incomplete analysis/extract before producing raw logs.
-    from evidence import publish as publish_evidence
-    if not getattr(args,'functions_file',None):publish_evidence(ROOT/'results', [run])
     if snapshot:
         from single_pass_benchmark import restore
         FROZEN_STAGES = restore(build,snapshot,getattr(args,'plugin_replacements',{}))
@@ -1670,7 +1666,11 @@ def record_scope_inputs(build, run, rows):
 
 
 def finish_run(args, run, build, prepared, original, inventory, rows, key):
-    record_scope_inputs(build, run, rows)
+    from tools.eval.whole_image.scope_results import recover_context, recover_authority
+    # A load retry retains the exact image and emitted units. Compilation
+    # invalidates this observation before changing any of those units.
+    if not (getattr(args, 'resume', None) and recover_context(run, rows)):
+        record_scope_inputs(build, run, rows)
     from compiled_calls import retain
     inventory = retain(sys.modules[__name__], build, run, inventory, rows)
     if CACHE is not None: CACHE.release_completed_phase()
@@ -1678,20 +1678,18 @@ def finish_run(args, run, build, prepared, original, inventory, rows, key):
     # source-authority generation and load preparation/KVM can delay it.
     from retention import bundle_raw
     bundle_raw(run/'compile')
-    if not args.limit and CACHE is not None:
-        from compiler_checkpoint import publish_checkpoint
-        publish_checkpoint(run, {row['function'] for row in original}, inventory, rows,
-                           CACHE.snapshot())
     # Only WK analyzes the prepared image for its own L1 load. The compiler
     # emits destination authority, not nonnull/value/lifetime assumptions.
     # Frozen older snapshots have no field-tool and retain their measured
     # interface; a new source build supplies both tool and loading adapter.
-    if KERNEL_BUILD and (build/'field-tool').is_file() and not (run/'field-authority.tsv.gz').is_file():
-        from field_metadata import generate as generate_field_metadata
-        generate_field_metadata(sys.modules[__name__],build,run,prepared,discard=True)
     if KERNEL_BUILD and (build/'field-tool').is_file():
-        from terminal_authority import supplement as supplement_terminal_authority
-        supplement_terminal_authority(sys.modules[__name__],build,run,rows.values(),jobs=args.jobs)
+        recovered = getattr(args, 'resume', None) and recover_authority(run, rows)
+        if not (run/'field-authority.tsv.gz').is_file():
+            from field_metadata import generate as generate_field_metadata
+            generate_field_metadata(sys.modules[__name__],build,run,prepared,discard=True)
+        if not recovered:
+            from terminal_authority import supplement as supplement_terminal_authority
+            supplement_terminal_authority(sys.modules[__name__],build,run,rows.values(),jobs=args.jobs)
     load_jobs = args.load_jobs or args.jobs
     print(f'load preparation workers {load_jobs}; compiler/KVM workers {args.jobs}', flush=True)
     targets=None
@@ -1756,6 +1754,18 @@ def recover_preparation(run, row, raw=None):
             with gzip.open(io.BytesIO(data),'rt') as stream:
                 command = json.loads(stream.readline()); text = stream.read()
         except (OSError, EOFError, ValueError): continue
+        if command['rc'] in {-9, 124}:
+            # A stopped host compiler did not decide whether the function
+            # can link. Retain that attempt and let the compiler try again.
+            archive = run/'preparation-retries'/str(time.time_ns())/str(index)
+            archive.parent.mkdir(parents=True, exist_ok=True)
+            current = run/'link'/str(index)
+            if current.is_dir():
+                shutil.move(str(current), str(archive))
+            else:
+                archive.mkdir()
+                (archive/(stage+'.gz')).write_bytes(data)
+            return False
         if command['rc']:
             row.update(verification='link_failure',
                 verifier_class='component_link' if stage in {'compiled-dependencies','source','driver'} else 'linked_'+stage,
@@ -1995,6 +2005,8 @@ def resume_compilation(args):
     """Finish an interrupted compile with its retained compiler and real rows."""
     global CACHE, FROZEN_STAGES
     run = args.resume_compilation.resolve()
+    from tools.eval.whole_image.scope_results import invalidate_context
+    invalidate_context(run)
     previous_failure = run/'batch-failure.json.gz'
     if previous_failure.exists():
         previous_failure.rename(run/f'compilation-recovery-failure-{time.time_ns()}.json.gz')
@@ -2137,11 +2149,6 @@ def main():
                     # The emitted-call join requires every terminal compile
                     # row. Retain that completed phase across report repairs.
                     resume_after_failure = failed_run
-                from evidence import publish
-                if not getattr(args,'functions_file',None):
-                    try: publish(ROOT/'results',[failed_run])
-                    except RuntimeError as publication:
-                        print(f'analysis/CSV publication failed; raw retained: {publication}',flush=True)
             if not args.watch: raise
             print((f'waiting for required inputs; no new run created: {error}' if missing_inputs
                    else f'batch failed; diagnostics retained: {error}'), flush=True)

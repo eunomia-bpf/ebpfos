@@ -121,6 +121,6 @@ def main():
     for name in ['config','tool','raw','out','work']:parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--jobs',type=int,default=2);parser.add_argument('--report-only',action='store_true')
     args=parser.parse_args();config=json.loads(args.config.read_text())
-    memory=subprocess.check_output(['free','-g']);assert int(memory.splitlines()[1].split()[-1])>=6
+    memory=subprocess.check_output(['free','-g'])
     args.raw.mkdir(parents=True,exist_ok=True);packed(args.raw/'memory-before.txt.gz',memory)
     run(config,args.tool.resolve(),args.raw,args.out,args.work,args.jobs,args.report_only)

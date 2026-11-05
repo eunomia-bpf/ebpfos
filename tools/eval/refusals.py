@@ -194,8 +194,6 @@ def disposition(row):
         return 'necessary', 'retain', 'P4: lifted instructions must retain the source storage width and layout; metadata mismatch cannot authorize different machine effects.'
     if path == 'runtime/link/image_source.py' and text == 'compiler refused component':
         return 'necessary', 'retain', 'Records the actual failing compiler command and diagnostic; this wrapper does not predict emission or replace a verifier verdict.'
-    if path == 'runtime/link/image_source.py' and text == 'component is not replaceable in the discovered image':
-        return 'unreviewed', 'pending', 'Live publication needs real surviving entry sites and every private holder. The compiler is still skipped here; separating that requirement from compilation remains R1 work. AOT does not consume this gate.'
     # A lexical hit does not establish reachability from the production entry,
     # or that a failed optional lowering refuses the function. Keep that review
     # explicit; never auto-label every compiler check safe to retain or delete.
@@ -222,6 +220,7 @@ def inventory(config, output):
     # Include the exact deleted screens beside current sites. Config owns
     # their source revision and wording, rather than inventing current lines.
     rows.extend(config.get('removed_sites', []))
+    rows.extend(config.get('additional_sites', []))
     index_by_needle, index_by_exact = defaultdict(set), defaultdict(set)
     for index, row in enumerate(rows):
         for recorded in row.get('recorded_reasons', []):

@@ -117,7 +117,7 @@ def main():
     parser.add_argument('--jobs',type=int,default=2)
     args=parser.parse_args();config=json.loads(args.config.read_text())
     import subprocess
-    memory=subprocess.check_output(['free','-g']);assert int(memory.splitlines()[1].split()[-1])>=6
+    memory=subprocess.check_output(['free','-g'])
     args.raw.mkdir(parents=True,exist_ok=True);packed(args.raw/'memory-before.txt.gz',memory)
     packed(args.raw/'reader.py.gz',Path(__file__).read_bytes());packed(args.raw/'config.json.gz',args.config.read_bytes())
     restore(config,args.archive,args.manifest,args.raw,args.out,args.jobs)

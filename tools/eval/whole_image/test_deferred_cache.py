@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from runtime.link.pipeline import PipelineBug
 from cache import Cache, content
 import run
 
@@ -57,7 +58,7 @@ class DeferredStages(unittest.TestCase):
         work = self.root/'failed'; work.mkdir()
         with patch.object(run, 'CACHE', self.cache), patch.object(run, 'stages', return_value=self.stages), \
              patch.object(run, 'environment', return_value={}), patch.object(run, 'invoke', refuse):
-            self.assertEqual(run.lower(self.build, self.source, work, work/'logs'),
-                             ('types', 'actual refusal', None))
+            with self.assertRaises(PipelineBug):
+                run.lower(self.build, self.source, work, work/'logs')
         self.assertFalse(self.cache.deferred)
         self.assertFalse((work/'types.bc').exists())

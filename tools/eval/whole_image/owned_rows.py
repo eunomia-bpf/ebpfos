@@ -73,7 +73,7 @@ def commit_selected(root,paths,row_edits,message,*,patch_edits=None,preserved_pa
    # remain in the preserved cached index,including their stat information.
    entry=_git(root,'ls-tree',commit,'--',path).decode().strip()
    if entry:
-    mode,kind,tail=entry.split(' ',2);oid,name=tail.split('\t',1);assert kind=='blob'and name==path
+    mode,kind,tail=entry.split(' ',2);oid,name=tail.split('\t',1);assert kind in {'blob','commit'}and name==path
     _git(root,'update-index','--add','--cacheinfo',mode+','+oid+','+path,index=preserved)
    else:_git(root,'update-index','--force-remove','--',path,index=preserved)
   os.replace(preserved,gitdir/'index')

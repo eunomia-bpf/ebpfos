@@ -23,6 +23,103 @@ from report import compiler_cause, dependency_rank, compiled_binding_rank, previ
 
 
 
+class Results(unittest.TestCase):
+
+
+
+
+
+
+
+
+
+
+    def test_resumed_logs_merge_new_members_and_preserve_changed_attempts(self):
+        from zipfile import ZipFile
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/'compile'; path.mkdir()
+            first, changed, extra = (gzip.compress(value) for value in [b'old attempt', b'rebuilt attempt', b'new pass'])
+            (path/'changed.gz').write_bytes(first); (path/'retained.gz').write_bytes(first)
+            bundle_raw(path)
+            path.mkdir(); (path/'changed.gz').write_bytes(changed); (path/'new.gz').write_bytes(extra)
+            bundle_raw(path)
+            with RawDirectory(path) as raw:
+                self.assertEqual(raw.read('changed.gz'), changed)
+                self.assertEqual(raw.read('retained.gz'), first)
+                self.assertEqual(raw.read('new.gz'), extra)
+            older, = Path(tmp).glob('compile-previous-*.zip')
+            with ZipFile(older) as raw:
+                self.assertEqual(raw.read('changed.gz'), first)
+            self.assertFalse(path.exists())
+
+    def test_host_resource_stop_is_retained_and_retried_instead_of_reused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for index, status in [(1, 124), (2, -9)]:
+                logs = folder/'link'/str(index); logs.mkdir(parents=True)
+                data = gzip.compress((json.dumps(dict(rc=status))+'\ncompiler still working\n').encode())
+                (logs/'compiled-dependencies.gz').write_bytes(data)
+                row = dict(id=index, verification='pending')
+                self.assertFalse(run.recover_preparation(folder, row))
+                self.assertEqual(row['verification'], 'pending')
+                self.assertFalse(logs.exists())
+                retained = list((folder/'preparation-retries').glob('*/'+str(index)+'/compiled-dependencies.gz'))
+                self.assertEqual(len(retained), 1)
+                self.assertEqual(retained[0].read_bytes(), data)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 def extraction(tool):
