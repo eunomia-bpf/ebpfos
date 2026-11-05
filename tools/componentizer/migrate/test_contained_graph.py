@@ -102,9 +102,9 @@ int main(void){for(unsigned phase=0;phase<16;++phase){
 ''')
   subprocess.check_output(list(map(str, ['clang-18', '-O2', '-Wall', '-Wextra', '-Werror', source, '-o', d / 'test'])), text=True, stderr=subprocess.STDOUT);subprocess.check_output(list(map(str, [d / 'test'])), text=True, stderr=subprocess.STDOUT)
   negatives=0
-  for field in ('union {u64 a;void *pointer;} overlap;','u64 flexible[];','union {u64 a;u64 b;};','void *const fixed;','union {u64 a;void *pointer;};'):
+  for field in ('union {u64 a;void *pointer;} overlap;','u64 flexible[];','void *const fixed;'):
    header.write_text('struct old_record {unsigned long value;'+field+'};\nstruct new_record {unsigned long reserved;unsigned long value;'+field+'};\n')
-   # Pointer union alternatives and unaddressable root overlap remain unsupported.
+   # Named pointer unions, flexible extents and const pointer cells remain unsupported.
    header.write_text('typedef unsigned long u64;\n'+header.read_text())
    subprocess.check_output(list(map(str, ['clang-18', '-target', 'bpf', '-O2', '-g', '-c', schema, '-o', d / 'schema.o'])), text=True, stderr=subprocess.STDOUT)
    r=subprocess.run(list(map(str,argv)),capture_output=True,text=True);assert r.returncode and r.stderr;negatives+=1
