@@ -6,7 +6,7 @@ types remain separate from permissions, and metadata presence is not a tier.
 from functools import partial
 import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from tools.common import run_logged
 import argparse
 from contextlib import ExitStack

@@ -3,7 +3,7 @@
 from functools import partial
 import sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.common import run_logged
 import sys
 from tools import toolchain
