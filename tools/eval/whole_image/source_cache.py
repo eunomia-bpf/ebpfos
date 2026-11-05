@@ -1,10 +1,14 @@
 """Durable per-unit/stage compilation reuse, enabled explicitly during qualification."""
 import hashlib
 import json
+import sys
+import time
+from contextlib import contextmanager
 from pathlib import Path
 
 from tools.common import file_lock
-from tools.eval.whole_image.cache import Cache, key
+sys.path.insert(0, str(Path(__file__).parent))
+from cache import Cache, key
 from tools.toolchain.source_keys import SourceKeys
 
 ROOT = Path('/workspaces/store/source-units')
@@ -41,8 +45,13 @@ class SourceCache(Cache):
         path.parent.mkdir(parents=True, exist_ok=True)
         return file_lock(path)
 
+    @contextmanager
     def unit_lock(self, input_hash, pipeline):
-        return self.keyed_lock(key(dict(unit=input_hash, pipeline=pipeline)))
+        started = time.monotonic()
+        with self.keyed_lock(key(dict(unit=input_hash, pipeline=pipeline))):
+            with self.lock:
+                self.counts['unit_lock_wait_seconds'] += time.monotonic()-started
+            yield
 
     def command(self, recipe, argv, *args, **kwargs):
         if recipe['kind'].startswith('lower/'):

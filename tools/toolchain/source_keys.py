@@ -90,6 +90,10 @@ class SourceKeys:
         parsed = []
         for command in commands:
             argv = shlex.split(command)
+            while argv and argv[0] in (':','&&'):
+                argv.pop(0)
+            while argv and argv[-1] in (':','&&'):
+                argv.pop()
             if '-o' in argv:
                 output = argv[argv.index('-o')+1]
                 parsed.append((output, argv))
