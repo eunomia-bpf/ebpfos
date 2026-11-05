@@ -272,6 +272,15 @@
     "guest_memory_mib": 2048,
     "scope": "Canonicalize inherited native Code Model flags for compiled BPF units. Actual failed component composes; existing host and private-callee KVM checks pass. Complete retry active, no full acceptance or measurement."
   },
+  "packed_runtime_delivery_20261105": {
+    "raw": "results/link-runtime-packed-delivery-20261105",
+    "complete_composition_raw": "results/link-kop-first-decoder-20261104",
+    "inputs": "/workspaces/nums-inputs/build/runtime-native-ftrace",
+    "producer_plan": "/workspaces/nums-inputs/build/runtime-native-ftrace/full-composed/image.tsv",
+    "producer_files": "/workspaces/nums-inputs/build/runtime-native-ftrace/full-composed/files.json",
+    "guest_memory_mib": 2048,
+    "scope": "Existing packed-object route and producer delivery manifest; focused host and finite matching global KVM pass. Complete composition passes; packed full guest next fails on missing extern DATASEC membership before publication. No coverage measurement or complete runtime acceptance."
+  },
   "native1_ftrace_global_probe_20261104": {
     "raw": "results/link-native1-ftrace-20261104",
     "inputs": "/workspaces/nums-inputs/build/runtime-native-ftrace",

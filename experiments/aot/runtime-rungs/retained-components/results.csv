@@ -165,3 +165,10 @@ compiled-bpf-code-model-kvm-setup-initial,fail,7.10,results/link-runtime-code-mo
 compiled-bpf-code-model-host,pass,27.91,results/link-runtime-code-model-20261105/host-final.json
 compiled-bpf-code-model-linux-component,pass,,results/link-runtime-code-model-20261105/component-replay.json
 compiled-bpf-code-model-private-callee-kvm,pass,39.77,results/link-runtime-code-model-20261105/kvm-final.xml
+packed-runtime-complete-composition,pass,19871.709534202702,results/link-kop-first-decoder-20261104/full-compose-status.json
+raw-runtime-staging,manually-interrupted-scratch-budget,679.3743117367849,results/link-kop-first-decoder-20261104/full-runtime-status.json
+packed-runtime-delivery-host,pass,10.16,results/link-runtime-packed-delivery-20261105/host.xml
+packed-runtime-prepare,pass,1430.6358607467264,results/link-runtime-packed-delivery-20261105/full-pack-status.json
+packed-runtime-global-sequence-kvm,pass,8.361091217957437,results/link-runtime-packed-delivery-20261105/finite/sequence-kvm-status.json
+packed-runtime-global-state-kvm,pass,22.868453568778932,results/link-runtime-packed-delivery-20261105/finite/state-kvm-status.json
+packed-runtime-complete-kvm,fail-object-extern-section-before-publication,142.63758975546807,results/link-runtime-packed-delivery-20261105/full-runtime-status.json
