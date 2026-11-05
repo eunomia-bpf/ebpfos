@@ -162,7 +162,7 @@ def task_request(task):
 
 def callback(identity, home=HOME, lane=None):
     task = json.loads(client(home, 'status', '--json'))['tasks'][str(identity)]
-    if not task.get('label'):
+    if not task.get('label') or 'Done' not in task['status']:
         return
     request = task_request(task)
     spec = json.loads(request.read_text())
@@ -192,6 +192,7 @@ def wait(identity, lane, *, home=HOME):
             raise OSError(ctypes.get_errno(), 'watch completion')
         task = json.loads(client(home, 'status', '--json'))['tasks'][str(identity)]
         atomic(task_request(task).parent/'lane', str(directory))
+        task = json.loads(client(home, 'status', '--json'))['tasks'][str(identity)]
         path = directory/('job-'+str(identity)+'.json')
         # Recover a completion whose native callback was interrupted.
         if 'Done' in task['status'] and not path.exists():
