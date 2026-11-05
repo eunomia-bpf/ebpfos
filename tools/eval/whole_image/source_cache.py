@@ -29,8 +29,13 @@ class SourceCache(Cache):
             return key(self.sources.tool(name))
         return self.file(path)
 
+    def keyed_lock(self, identity):
+        path = self.path('locks', identity, '.lock')
+        path.parent.mkdir(parents=True, exist_ok=True)
+        return file_lock(path)
+
     def unit_lock(self, input_hash, pipeline):
-        return file_lock(self.root/'locks'/(key(dict(unit=input_hash, pipeline=pipeline))+'.lock'))
+        return self.keyed_lock(key(dict(unit=input_hash, pipeline=pipeline)))
 
     def command(self, recipe, argv, *args, **kwargs):
         if recipe['kind'].startswith('lower/'):
@@ -39,10 +44,10 @@ class SourceCache(Cache):
                       if str(arg).startswith('-load-pass-plugin=')]
             descriptors = {name:self.sources.tool(name) for name in tools}
             used = {name for tool in descriptors.values() for name in tool['environment']}
-            recipe = dict(recipe, binaries=descriptors, context=self.context,
+            recipe = dict(recipe, binaries={name:key(value) for name,value in descriptors.items()}, context=self.context,
                           environment={name:value for name,value in recipe['environment'].items()
                                        if name in used})
-        with file_lock(self.root/'locks'/(key(recipe)+'.lock')):
+        with self.keyed_lock(key(recipe)):
             return super().command(recipe, argv, *args, **kwargs)
 
 
