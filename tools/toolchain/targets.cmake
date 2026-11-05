@@ -795,7 +795,7 @@ add_custom_target(graph-fixture-source DEPENDS "${CMAKE_BINARY_DIR}/bin/graph-fi
 
 tool(kernel-symbol-fixture OPT 0 SHARED_BPF INCLUDES "${KERNEL_SOURCE}/tools/include" SOURCES tools/componentizer/native_set/test_kernel_symbol_addresses.cpp)
 
-tool(native-source-names OPT 2 NO_LLVM SOURCES tools/componentizer/native_set/native_source_names.cpp)
+tool(native-source-names OPT 2 SOURCES tools/componentizer/native_set/native_source_names.cpp)
 
 tool(guest-tools-eval-whole_image-compile_queue_driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" SOURCES tools/eval/whole_image/compile_queue_driver.cpp)
 set_target_properties(guest-tools-eval-whole_image-compile_queue_driver.o-object PROPERTIES CXX_EXTENSIONS ON)

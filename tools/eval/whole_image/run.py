@@ -414,89 +414,27 @@ def flags(libs):
 
 def build_all(build, run, jobs):
     library = libbpf_archive()
-    includes = ['-I', ROOT/'kernel/tools/lib', '-I', ROOT/'kernel/tools/include']
-    def build_one(name, source, libs, plugin=False, static=False):
-        argv = ['clang++-18', '-O2', *(flags(libs) if libs else []), '-std=c++17', *includes]
-        if name == 'bpf-codegen':
-            # Keep the upstream LLVM target and its native ABI in the ordinary
-            # compiler build. The installed SDK supplies the remaining LLVM.
-            backend = TOOLS/'whole_kernel/llvm_bpf'
-            command = [sys.executable, ROOT/'tools/compiler.py', 'whole-kernel',
-                'build-native-backend', build/name, 'auto', build/'llvm-bpf', str(jobs)]
-            dep_argv = [*argv, '-MM', '-MT', 'output', source]
-            raw = subprocess.check_output(list(map(str,dep_argv)), text=True,stderr=subprocess.DEVNULL)
-            dependencies = list(map(Path,shlex.split(raw.replace('\\\n',' ').split(':',1)[1])))
-            dependencies += list(backend.glob('*')) + [ROOT/'tools/compiler.py',
-                TOOLS/'whole_kernel/build-native-backend.sh']
-            dependencies = [path for path in dependencies if path.is_file()]
-            rc, text = cached_command('build/'+name, command, run/'build'/f'{name}.gz',
-                {str(path):path for path in dependencies}, {'binary':build/name}, timeout=1200)
-            if rc: raise RuntimeError(f'build {name}: {text[-2000:]}')
-            return
-        extra = []
-        if name == 'loader':
-            for unit in ('field_authority', 'field_authority_load'):
-                csource = TOOLS/'idioms'/f'{unit}.c'
-                cobject = build/f'{unit}.o'
-                cc = ['clang-18', '-O2', '-std=c11', *includes,
-                      '-I', ROOT/'kernel/tools/include/uapi', '-c', csource, '-o', cobject]
-                raw = subprocess.check_output(list(map(str,[*cc[:-2], '-MM', '-MT', 'output'])),
-                    text=True, stderr=subprocess.DEVNULL)
-                cdeps = list(map(Path,shlex.split(raw.replace('\\\n',' ').split(':',1)[1])))
-                inputs = {str(path):path for path in cdeps}
-                rc, text = cached_command('build/'+unit, cc, run/'build'/f'{unit}.gz',
-                    inputs, {'object':cobject}, timeout=600, dependencies=[library])
-                if rc: raise RuntimeError(f'build {unit}: {text[-2000:]}')
-                extra.append(cobject)
-            argv += ['-I', ROOT/'kernel/tools/include/uapi']
-        if plugin: argv += ['-shared', '-fPIC', '-Wl,-z,defs']
-        if name == 'asm-files.so': argv += ['-DEBPFOS_ASM_BATCH_PLUGIN']
-        if static: argv += ['-static']
-        argv += [source]
-        argv += ['-l:libbpf.so.1'] if plugin else [library]
-        argv += ['-lzstd', '-lz'] if name == 'result-codec' else ['-lelf', '-lz', '-lzstd']
-        argv += [*extra, '-o', build/name]
-        dependencies = []
-        if CACHE is not None:
-            dep_argv = [*argv[:-2], '-MM', '-MT', 'output']
-            raw = subprocess.check_output(list(map(str,dep_argv)), text=True,stderr=subprocess.DEVNULL)
-            dependencies = list(map(Path,shlex.split(raw.replace('\\\n',' ').split(':',1)[1])))
-        rc, text = cached_command('build/'+name, argv, run/'build'/f'{name}.gz',
-            {str(p):p for p in dependencies}, {'binary':build/name}, timeout=600,
-            dependencies=[library, *extra])
-        if rc: raise RuntimeError(f'build {name}: {text[-2000:]}')
-    tasks = [(n+'.so', TOOLS/s, libs, True, False) for n, s, libs in PLUGINS]
-    tasks += [
-        ('bpf-codegen', TOOLS/'whole_kernel/bpf_codegen.cpp', 'all', False, False),
-        ('units', TOOLS/'whole_kernel/batch_units.cpp', 'core irreader bitwriter transformutils ipo mc mcparser x86', False, False),
-        ('driver', TOOLS/'whole_kernel/batch_driver.cpp', 'core irreader bitwriter', False, False),
-        ('source-reader', TOOLS/'whole_kernel/source_ownership.cpp', 'core irreader bitreader support', False, False),
-        ('loader', TOOLS/'whole_kernel/batch_load.cpp', '', False, True),
-        ('field-tool', TOOLS/'idioms/field_write_table.cpp', 'core irreader analysis', False, False),
-        ('scope-callx', TOOLS/'scope/callx.cpp', 'core irreader bitwriter', False, False),
-        ('scope-arguments', TOOLS/'scope/arguments.cpp', 'core irreader bitwriter analysis', False, False),
-        ('result-codec', TOOLS/'whole_kernel/result_codec.cpp', '', False, True),
-        ('compiled-calls', TOOLS/'whole_kernel/compiled_calls.cpp', '', False, False),
-        ('linker', TOOLS/'component_link/link.cpp', 'core irreader bitwriter transformutils ipo linker passes', False, False),
-    ]
-    # The existing linker includes the ownership BTF implementation separately.
-    tasks = [t for t in tasks if t[0] != 'linker']
+    tasks = [(name + '.so', name + '.so') for name, _, _ in PLUGINS]
+    tasks += [(name, name) for name in (
+        'bpf-codegen', 'units', 'driver', 'source-reader', 'loader', 'field-tool',
+        'scope-callx', 'scope-arguments', 'result-codec', 'compiled-calls', 'linker')]
+    tasks += [('field_authority.o', 'field-authority.o'),
+              ('field_authority_load.o', 'field-authority-load.o')]
+    environment = dict(os.environ, CMAKE_BUILD_PARALLEL_LEVEL=str(jobs),
+                       PYTHONPATH=str(ROOT) + os.pathsep + os.environ.get('PYTHONPATH', ''))
+    def build_one(item):
+        name, target = item
+        command = [sys.executable, '-m', 'tools.toolchain', target,
+                   '--source-root', ROOT, '--library', library, '--output', build/name]
+        label = name.removesuffix('.o') if name.startswith('field_authority') else name
+        rc, text = invoke(command, run/'build'/f'{label}.gz', environment,
+                          timeout=1200 if name == 'bpf-codegen' else 600)
+        if rc:
+            raise RuntimeError(f'build {name}: {text[-2000:]}')
     with ThreadPoolExecutor(max_workers=jobs) as pool:
-        futures = [pool.submit(build_one, *t) for t in tasks]
-        for f in as_completed(futures): f.result()
-    argv = ['clang++-18', '-O2', *flags('core irreader bitwriter transformutils ipo linker passes'),
-        '-std=c++17', *includes, TOOLS/'component_link/link.cpp', ROOT/'tools/componentizer/btf/btf_model.cpp',
-        library, '-lelf', '-lz', '-lzstd', '-o', build/'linker']
-    dependencies = []
-    if CACHE is not None:
-        sources = [TOOLS/'component_link/link.cpp',ROOT/'tools/componentizer/btf/btf_model.cpp']
-        for source in sources:
-            dep_argv = [arg for arg in argv[:-2] if arg not in sources] + [source,'-MM','-MT','output']
-            raw = subprocess.check_output(list(map(str,dep_argv)),text=True,stderr=subprocess.DEVNULL)
-            dependencies += list(map(Path,shlex.split(raw.replace('\\\n',' ').split(':',1)[1])))
-    rc, text = cached_command('build/linker', argv, run/'build/linker.gz',
-        {str(p):p for p in dependencies}, {'binary':build/'linker'}, timeout=600,dependencies=[library])
-    if rc: raise RuntimeError(text[-2000:])
+        futures = [pool.submit(build_one, item) for item in tasks]
+        for future in as_completed(futures):
+            future.result()
 
 
 def prepare_scope_source(args, build, run, source):

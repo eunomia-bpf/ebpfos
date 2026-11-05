@@ -12,7 +12,7 @@ import subprocess
 import tempfile
 
 
-PREFIXES = ('tools', 'runtime/link', 'runtime/tests',
+PREFIXES = ('tools', 'runtime', 'tests', 'experiments/eval/livepatch-tty-20261024/control.cpp',
             'archive/experiments/wk-whole-kernel', 'archive/experiments/p-asm-files', 'archive/experiments/rt-live')
 SOURCE_SUFFIXES = {'.c', '.cc', '.cpp', '.h', '.inc', '.def', '.py', '.sh'}
 
