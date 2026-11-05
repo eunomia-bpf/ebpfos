@@ -1,6 +1,6 @@
 {
   "date": "2026-11-04",
-  "deleted_or_disconnected_rules": 1218,
+  "deleted_or_disconnected_rules": 1221,
   "remaining_added_policy_refusals": 0,
   "retained_actual_kernel_error_sites": [
     {
@@ -572,7 +572,7 @@
     },
     {
       "file": "kernel/bpf/verifier.c",
-      "line": 19430,
+      "line": 19393,
       "function": "check_global_subprog_return_code",
       "code": "return -EACCES;",
       "context": "if (!result && !i) {\n\t\t\tif (is_pointer_value(env, BPF_REG_0)) {\n\t\t\t\tverbose(env, \"R%d leaks addr as return value\\n\", BPF_REG_0);\n\t\t\t\treturn -EACCES;",
@@ -581,7 +581,7 @@
     },
     {
       "file": "kernel/bpf/verifier.c",
-      "line": 19435,
+      "line": 19398,
       "function": "check_global_subprog_return_code",
       "code": "return -EINVAL;",
       "context": "if (reg->type != SCALAR_VALUE) {\n\t\t\t\tverbose(env, \"At subprogram exit the register R0 is not a scalar value (%s)\\n\",\n\t\t\t\t\treg_type_str(env, reg->type));\n\t\t\t\treturn -EINVAL;",
@@ -590,7 +590,7 @@
     },
     {
       "file": "kernel/bpf/verifier.c",
-      "line": 20494,
+      "line": 20457,
       "function": "__check_pseudo_btf_id",
       "code": "return -ENOENT;",
       "context": "if (IS_ERR(weak) || *weak) {\n\t\t\tverbose(env, \"ldimm64 failed to find the address for kernel symbol '%s'.\\n\",\n\t\t\t\tsym_name);\n\t\t\treturn -ENOENT;",
@@ -599,7 +599,7 @@
     },
     {
       "file": "kernel/bpf/verifier.c",
-      "line": 21268,
+      "line": 21231,
       "function": "convert_pseudo_ld_imm64",
       "code": "return -ENOMEM;",
       "context": "if (!*ids) {\n\t\t\t\t*ids = kvcalloc(insn_cnt, sizeof(**ids), GFP_KERNEL_ACCOUNT);\n\t\t\t\tif (!*ids)\n\t\t\t\t\treturn -ENOMEM;",
@@ -608,7 +608,7 @@
     },
     {
       "file": "kernel/bpf/verifier.c",
-      "line": 21276,
+      "line": 21239,
       "function": "convert_pseudo_ld_imm64",
       "code": "return -ENOMEM;",
       "context": "if (!addresses) {\n\t\t\t\taddresses = kvcalloc(BITS_TO_LONGS(insn_cnt), sizeof(*addresses), GFP_KERNEL_ACCOUNT);\n\t\t\t\tif (!addresses)\n\t\t\t\t\treturn -ENOMEM;",
@@ -1328,6 +1328,11 @@
       "subject": "NORULE: preserve stock Linux R0 returns on the ordinary BPF path"
     },
     {
+      "repository": "kernel",
+      "commit": "f4de1fe8cc79665194df8ef301d59f1d673e1086",
+      "subject": "NORULE: remove remaining indirect context and nonnull contract refusals"
+    },
+    {
       "repository": "parent",
       "commit": "db48562a26499e08dedca71bca11bb9579343a63",
       "subject": "NORULE: record first two refusal deletions and update kernel"
@@ -1796,16 +1801,31 @@
       "repository": "parent",
       "commit": "4017611003b3d5b15c6fe393fc73b1bec3423777",
       "subject": "NORULE: preserve stock Linux R0 returns on the ordinary BPF path and record deleted rules"
+    },
+    {
+      "repository": "parent",
+      "commit": "0cafe4be035604df3acb2a3b047e792414e7d450",
+      "subject": "NORULE: record completed refusal removal and passing minimal kernel build"
+    },
+    {
+      "repository": "parent",
+      "commit": "5ecb61a955c41b1a5f5d69399e5dacb02ee67249",
+      "subject": "NORULE: remove remaining indirect context and nonnull contract refusals and record deleted rules"
+    },
+    {
+      "repository": "parent",
+      "commit": "45f9fc9205363a300b30d18f263ab817ad191a02",
+      "subject": "NORULE: integrate concurrent updates"
     }
   ],
   "build": {
-    "commit": "c23c1837d9e6309d22e8a1bfefdcb2f5e2c87636",
+    "commit": "f4de1fe8cc79665194df8ef301d59f1d673e1086",
     "existing_configuration": "/workspaces/nums-inputs/build/repaired-native/kernel.config",
     "command": "make O=/var/tmp/norule-kbuild-20261104-qPcEAs/out LLVM=-18 -j4 bzImage",
     "exit_code": 0,
     "image": "/var/tmp/norule-kbuild-20261104-qPcEAs/out/arch/x86/boot/bzImage",
     "log": "/var/tmp/norule-kbuild-20261104-qPcEAs/final-build.log",
-    "scratch_kib": 2561572
+    "scratch_kib": 2561560
   },
   "syntax": {
     "python_files": 43,
@@ -1829,11 +1849,11 @@
   },
   "eval_or_measurements_run": false,
   "counting_unit": "Unique file/function/refusal-text ledger entry; repeated template instantiations are counted once; disconnected standalone checking modules have module entries.",
-  "production_rule_records": 1185,
+  "production_rule_records": 1188,
   "removed_test_records": 33,
   "design_categories_are_labels_only": true,
   "held_rules": 0,
-  "audited_parent_commit": "ec6c4ae72ae761fc9525f734514bd4b00bdef92d",
+  "audited_parent_commit": "1b679f9aec4f4f5756880bdc01399f04f4e5ce70",
   "remaining_actual_errors_note": "Retained operation failure exits: hardware/configuration unavailability, missing input or symbol, input decoding, allocation failure, or an unimplemented backend encoding.",
   "production_references_to_verifier": [],
   "worktree_reapplication": {
@@ -1924,7 +1944,7 @@
     },
     {
       "file": "runtime/link/image_source.py",
-      "line": 126,
+      "line": 111,
       "statement": "raise RuntimeError(f'source extraction failed: {extracted_status[ordinal]}; see {out}/extract.log')",
       "reason": "An actual filesystem, allocation, runtime, or compiler/backend operation failed; its existing error is propagated."
     },
@@ -9178,7 +9198,7 @@
     "benchmarks",
     "tools.eval"
   ],
-  "last_kernel_deletion_commit": "3f609d32da9282600139b60f73d83efb5a537348",
+  "last_kernel_deletion_commit": "f4de1fe8cc79665194df8ef301d59f1d673e1086",
   "preserved_stock_return_checks": {
     "file": "kernel/bpf/verifier.c",
     "function": "check_global_subprog_return_code",
