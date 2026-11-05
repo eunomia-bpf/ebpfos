@@ -34,13 +34,16 @@ KVM guests with host CPU and 8192 MiB memory. The sole Kbuild directory is
 | --- | --- | --- |
 | Coherent native capture and focused engine control | Pass | `coherent-native-capture-status.json`, `engine-kvm-status.json` |
 | Source compilation, census composition and final emission | Pass | `compile-06-full/0-status.json` through `3-status.json` |
-| Complete function A | Failed after 36485.430 s | `A-junit.xml` |
+| First complete function A, Native48 | Failed after 36485.430 s | `A-junit.xml` |
 | Full export stage | Failed after 8498.816521 s | `native48-first-attempt/4-status.json` |
 | Strong native data imports | Device-table aliases unresolved before verification | `verification-kvm-matched-jit/batch-000/run/export.stderr.gz`, `batch-012/run/export.stderr.gz` |
 | Guest completion | Separate guests lacked completion receipts under the existing 1200 s deadline | `batch-005.log`, `batch-007.log`, `batch-009.log` |
 | Existing symbol-retention repair | Actual native object passes the committed system-map transformation | `device-symbols-retained.map`, `device-symbols-filtered.map` |
 | Native49 host relink | Build returned 0; image unqualified because BTF was disabled | `native-symbol-relink.log`, `native49-without-encoder.config` |
-| Function B | Not run; full export manifest absent | No B acceptance receipt |
+| Native50 device-table and source-pool KVM controls | Pass | `engine-symbols-junit.xml`, `engine-symbols-pools-junit.xml` |
+| Complete corrected Native50 export and function A | Pass; JUnit suite 6454.156 s | `compile-06-full/4-status.json`, `A-native50-resumed-junit.xml` |
+| First function B host snapshot | Failed before image link; required CMake assets absent | `B-native50-junit.xml`, `link-06-full/0-previous-000/0.log` |
+| Function B acceptance | Pending; no successful AOT boot receipt yet | No B acceptance receipt |
 
 Paths in the table are relative to `results/rung6-full/full-source`; batch paths
 are under `compile-06-full/verification-kvm-matched-jit`.
@@ -62,27 +65,62 @@ guest output supplies the specific cause.
 The first relink then exposed an unavailable borrowed pahole path. Kbuild's
 configuration sync set `PAHOLE_VERSION=0` and disabled BTF while still producing
 build 49. Its BTF binding command returned 2. That image was never used in KVM.
-The saved full configuration and a durable canonical global-VAR encoder must
-be restored before another matched-engine qualification.
+The saved full configuration and a durable canonical global-VAR encoder were
+restored for Native50. The canonical modified pahole v1.31 executable is retained
+under `native-symbols/pahole-global-vars`, with no dependency on the disappeared
+borrowed build. The complete saved configuration matches again, including BTF.
+The existing device-table relocation and Source-pool KVM controls both pass.
+
+Native50 has different BTF IDs, so the existing binding and final-emission stage
+ran again for the entire retained corpus. Source and census were reused. Fresh
+matched-engine guests then completed the full export, including both previously
+unresolved device-table aliases and the earlier long-running guest cases, using
+the uniformly enlarged existing 3600 s guest deadline. The final manifest is
+`native-symbols/image/full-export-matched-jit/manifest.json`. No per-function
+filter, initializer copy, fallback or new check was added.
+
+The earlier Native50 owner disappeared without a terminal receipt. Its cause is
+unestablished; the resumed check recollected its completed guests and finished
+the remaining work. Coordinator pauses at 12:41:31–12:47:01 and
+13:22:01–13:29:31 are disk throttling, not compiler/verifier failures. Their raw
+journals remain separate. The operator-confirmed 07:13 container OOM killed a
+queued encoder-installation attempt; it happened after the original Native48 A
+had already failed. Those failures are not reattributed to OOM.
+
+The resumed A uses committed host sources `c0109d0675` and its actual KVM receipts.
+Its snapshot-relative pytest node ID is mapped by the existing receipt-selection
+configuration to the documented A row; the verdict comes from JUnit. The
+existing focused receipt-selection unit passes. No handwritten verdict or new
+report generator is introduced.
+
+The first B invocation uses the complete manifest but stops while configuring
+the decoder toolchain: the host-code snapshot omitted test and experiment assets
+referenced by CMake. This is an IMAGE input-capture failure before linking or
+booting. The replacement capture includes the committed supporting source trees
+as a class. B still requires an actual successful image link and paired boot.
 
 ## Limits
 
-Successful preparation and individual export guests do not establish A. The
+Successful preparation and individual export guests did not establish the first A. The
 incomplete guest receipts do not identify a compiler or verifier refusal, an
 OOM, or a particular body responsible for the deadline. No coordinator pause
-was recorded for those guests. There is no complete export manifest and no
-AOT boot result for this attempt. Verification measurements remain with MEASURE.
+was recorded for those original guests. The corrected Native50 invocation now
+establishes complete load/JIT export A; it does not establish execution of every
+body or B. Verification measurements remain with MEASURE.
 
 Source originals are archived; consumed derived copies are retired, and
-prepared load IR is compressed in place. The exact recovery instructions are
+consumed prepared load IR and BPF input copies exclusive to already collected
+guests are retired. Every remaining-plan input was excluded from the latter
+selection. The exact recovery instructions are
 in the configuration's raw retention receipts. Restore the necessary IR before
-replaying compilation, census or binding; completed preparation receipts alone
-do not recreate retired files. Emitted objects, sidecars, native inputs and raw
-guest failures remain available.
+replaying compilation, census, binding or recollecting retired BPF inputs;
+completed preparation receipts alone do not recreate retired files. Final JIT
+exports, constant pools, sidecars, native inputs and raw guest evidence remain.
 
 ## Conclusion
 
-The first full Source-to-load invocation failed A, and B remains open. The next
-run reuses the emitted corpus with a qualified symbol-retaining native engine
-and a uniformly enlarged existing guest deadline. It must produce a complete
-fresh export before the AOT image is linked and compared with native.
+The first Native48 invocation failed. Reusing the existing generic symbol
+retention fix, restoring the qualified global-VAR encoder and rebinding all
+units to matched Native50 completes A. B remains open after a host snapshot
+capture failure; the complete manifest is ready for the corrected capture's
+production link and native/AOT comparison.

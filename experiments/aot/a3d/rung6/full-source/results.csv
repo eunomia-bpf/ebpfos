@@ -4,10 +4,18 @@ matching native feature capture,pass,46.353775165975094,results/rung6-full/full-
 existing source-pool engine KVM control,pass,183.6021203910932,results/rung6-full/full-source/engine-kvm-status.json,Outer elapsed includes lock wait; pytest reports 41.72 s; focused control only
 Source compilation,pass,7222.265606378205,results/rung6-full/full-source/compile-06-full/0-status.json,Preparation only
 census composition and emission,pass,17216.359317492694,results/rung6-full/full-source/compile-06-full/1-status.json,Preparation only
-KOperation ID bindings,pass,1.1976539213210344,results/rung6-full/full-source/compile-06-full/2-status.json,Preparation only
-pool and final BPF emission,pass,3546.549749485217,results/rung6-full/full-source/compile-06-full/3-status.json,Preparation only
+KOperation ID bindings,pass,1.1976539213210344,results/rung6-full/full-source/native48-first-attempt/2-status.json,Preparation only
+pool and final BPF emission,pass,3546.549749485217,results/rung6-full/full-source/native48-first-attempt/3-status.json,Preparation only
 complete KVM export,failed,8498.816520978697,results/rung6-full/full-source/native48-first-attempt/4-status.json,Unresolved device-table aliases and guests lacking completion receipts; no complete manifest
 rung6 function A,failed,36485.430,results/rung6-full/full-source/A-junit.xml,Real complete invocation; no whole-corpus load success
 device-table system-map diagnostic,pass,,results/rung6-full/full-source/device-symbols-retained.map,Actual native.o alias survives the committed filter and disappears under the older frozen filter; host diagnostic
 Native49 symbol-retention relink,unqualified,,results/rung6-full/full-source/native-symbol-relink.log,Host build returned 0 but unavailable encoder silently disabled BTF; no KVM execution
 rung6 function B,not run,,,Complete export manifest absent
+Native50 retained-symbol engine qualification,pass,31.32,results/rung6-full/full-source/engine-symbols-junit.xml,Existing real KVM device-table address relocation control; complete saved configuration and BTF restored with durable canonical encoder
+Native50 source-pool image-link qualification,pass,36.49,results/rung6-full/full-source/engine-symbols-pools-junit.xml,Existing real KVM constant-pool emission and image-link control
+Native48-to-Native50 ID bindings,pass,0.1107485881075263,results/rung6-full/full-source/compile-06-full/2-status.json,All compiled units rebound; unchanged Source/census retained
+Native50 pool and final BPF emission,pass,6043.621549922042,results/rung6-full/full-source/compile-06-full/3-status.json,Complete emission before fresh matched-engine export
+Native50 complete KVM export,pass,6452.059119028039,results/rung6-full/full-source/compile-06-full/4-status.json,Includes recollection of completed matched-engine guests and coordinator disk pauses; original failed Native48 attempt remains separate
+rung6 function A Native50,pass,6454.156,results/rung6-full/full-source/A-native50-resumed-junit.xml,Actual resumed function check with retained Source/census and complete corrected KVM export; JUnit suite elapsed; no every-body execution or AOT boot claim
+rung6 function B initial host capture,failed,233.902,results/rung6-full/full-source/B-native50-junit.xml,Before image link: incomplete code snapshot omitted CMake-referenced assets; no compiler/verifier or guest failure
+existing receipt selection unit,pass,29.09,results/rung6-full/full-source/function-receipt-selection-unit.log,Existing configured JUnit alias selection behavior; no new test or report generator; local snapshot table refresh lacked docs catalog

@@ -91,6 +91,25 @@
   },
   "receipts": [
     {
+      "nodeid": "tools/aot/test_rung.py::test_rung_source_compiles_and_loads[6]",
+      "executed_nodeid": "results/rung6-full/full-source/native50-resume/source/tools/aot/test_rung.py::test_rung_source_compiles_and_loads[6]",
+      "cohort": "Full configured Source corpus; qualified Native50 engine",
+      "scope": "Retained Source/census; whole-corpus Native50 ID rebinding/emission and complete KVM load/JIT export. No AOT boot claim from A.",
+      "junit": "results/rung6-full/full-source/A-native50-resumed-junit.xml",
+      "context": "results/function-checks/2026-11-05T114821.351024+0000/360d4d7dbfce71ea.json",
+      "image_receipts": ["results/rung6-full/full-source/compile-06-full/verification-kvm-native-symbols/batch-007/run-command.json.gz"],
+      "raw": "results/rung6-full/full-source"
+    },
+    {
+      "nodeid": "tools/aot/test_rung.py::test_rung_aot_boot_matches_native[6]",
+      "executed_nodeid": "results/rung6-full/full-source/native50-boot/source/tools/aot/test_rung.py::test_rung_aot_boot_matches_native[6]",
+      "cohort": "Native50 full export; incomplete host-code snapshot diagnostic",
+      "scope": "Stopped before image link: the captured host sources omitted CMake-referenced test/experiment assets. No guest boot or compiler/verifier refusal.",
+      "junit": "results/rung6-full/full-source/B-native50-junit.xml",
+      "context": "results/function-checks/2026-11-05T134001.049806+0000/fbfe1d265ae1afc5.json",
+      "raw": "results/rung6-full/full-source"
+    },
+    {
       "nodeid": "tools/aot/test_rung.py::test_rung_source_compiles_and_loads[1]",
       "canonical": true,
       "cohort": "Native49/AOT51 accepted cohort",
