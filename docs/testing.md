@@ -188,6 +188,12 @@ the data needed by A and B; it does not establish a completed rung.
 Set `SECTION_CENSUS_COMPILER` to the deployed `census-unit` when qualifying
 a retained recipe; the existing fixture otherwise builds the current source.
 
+`runtime/tests/test_section_metadata_kvm.py::test_native_provider_assembly_does_not_enter_bpf`
+imports a Clang-native function provider without carrying its machine assembly
+into BPF, while retaining and assembling a BPF provider's target assembly.
+It uses the section recipe's exporter/backend and compiler selection, then
+exports, links and compares the imported body with an independent native build.
+
 The existing `runtime/tests/test_aot_jit_kvm.py::test_aot_jit_export` guards
 singleton function-address and direct recursive-call relocations, including
 bounded execution of its call control. The actual rung source check also

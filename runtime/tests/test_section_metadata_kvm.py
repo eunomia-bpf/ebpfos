@@ -1360,3 +1360,67 @@ unsigned long section_irq_region(unsigned long value){
     entries=export_fixture(tmp_path,output,request.config.getoption('--kernel-image'),driver,native,
         [dict(object=str(obj),program='__wk_load_test',target='section_irq_region',tier='auto')])
     assert any(e['function']=='section_irq_region' and e['section']=='.init.text.section_irq_region' for e in entries)
+
+
+@pytest.mark.guest
+def test_native_provider_assembly_does_not_enter_bpf(request, tmp_path):
+    supplied = os.environ.get('SECTION_SYMBOL_EXPORT_DRIVER')
+    codegen = os.environ.get('WK_NATIVE_CODEGEN')
+    if not supplied or not codegen:
+        pytest.skip('set SECTION_SYMBOL_EXPORT_DRIVER and WK_NATIVE_CODEGEN')
+    compiler = (os.environ.get('SECTION_CENSUS_COMPILER') or os.environ.get('SECTION_SOURCE_COMPILER')
+                or build('../aot/census_unit.cpp'))
+    root_c, provider_c = tmp_path/'root.c', tmp_path/'provider.c'
+    body = '__attribute__((noinline)) long imported_body(long x){return x*13;}\n'
+    root_c.write_text('extern long imported_body(long);\n'
+        'long root(long x){return imported_body(x)+7;}\n')
+    provider_c.write_text('__asm__("ret");\n'+body)
+    root, provider = tmp_path/'root.bc', tmp_path/'provider.bc'
+    subprocess.run(['clang-18', '-target', 'bpf', '-O1', '-g', '-emit-llvm', '-c',
+                    root_c, '-o', root], check=True)
+    subprocess.run(['clang-18', '-O1', '-g', '-emit-llvm', '-c', provider_c,
+                    '-o', provider], check=True)
+    native_parts = []
+    for source in (root_c, provider_c):
+        obj = source.with_suffix('.native.o')
+        subprocess.run(['clang-18', '-O2', '-g', '-ffunction-sections', '-c', source,
+                        '-o', obj], check=True)
+        native_parts.append(obj)
+    native = tmp_path/'native.o'
+    subprocess.run(['ld.lld-18', '-r', *native_parts, '-o', native], check=True)
+    names = tmp_path/'native.txt'; names.write_text('')
+    providers = tmp_path/'providers.json'
+    importer = build('../aot/source_imports.cpp')
+    # A BPF provider owns its target assembly. Native and BPF providers reach
+    # the same body importer; only the native assembly belongs to another ISA.
+    control_c, control = tmp_path/'bpf-provider.c', tmp_path/'bpf-provider.bc'
+    assembly = '.pushsection .BPF.provider.control,"",@progbits\n.byte 7\n.popsection'
+    control_c.write_text('__asm__('+json.dumps(assembly)+');\n'+body)
+    subprocess.run(['clang-18', '-target', 'bpf', '-O1', '-g', '-emit-llvm', '-c',
+                    control_c, '-o', control], check=True)
+    for label, source in (('bpf', control), ('native', provider)):
+        providers.write_text(json.dumps({'imported_body': str(source)}))
+        resolved = tmp_path/(label+'-resolved.bc')
+        subprocess.run([importer, root, resolved, providers, names], check=True)
+        direct = tmp_path/(label+'-direct.o')
+        # Let the actual BPF assembler decide whether the imported module is
+        # usable; no opcode filter or production validation precedes it.
+        subprocess.run([codegen, '-stack-size-section', '-filetype=obj', resolved,
+                        '-o', direct], check=True)
+        if label == 'bpf':
+            assert any(section.name == '.BPF.provider.control'
+                       for section in ELF(direct, machine=247).sections)
+    load, obj = tmp_path/'load.bc', tmp_path/'program.o'
+    subprocess.run([compiler, tmp_path/'native-resolved.bc', 'root', load], check=True)
+    subprocess.run([codegen, '-stack-size-section', '-filetype=obj', load, '-o', obj], check=True)
+    output = request.config.getoption('--guest-results')/'native-provider-assembly'
+    output.mkdir(parents=True, exist_ok=True)
+    kernel = request.config.getoption('--kernel-image')
+    exports = export_fixture(tmp_path, output, kernel, supplied, native,
+        [dict(object=str(obj), program='__wk_load_test', target='root', tier='auto')])
+    linked = tmp_path/'linked.o'
+    link(native, linked, tmp_path/'tiers.csv', replacements=exports)
+    execute_pair(tmp_path, output, kernel, native, linked,
+        '#include <stdio.h>\nextern long root(long);\n'
+        'int main(void){for(long x=-41;x<53;x++)if(root(x)!=x*13+7)return 1;'
+        'puts("native provider body agrees with original native");return 0;}\n')

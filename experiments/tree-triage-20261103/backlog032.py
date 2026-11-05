@@ -40,7 +40,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--mode', choices=('before', 'after'), required=True)
     parser.add_argument('--census-compiler', type=Path)
-    parser.add_argument('--test', choices=('no-debug', 'constant', 'component'))
+    parser.add_argument('--test', choices=('no-debug', 'constant', 'component', 'provider'))
     args = parser.parse_args()
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -56,7 +56,9 @@ def main():
     options = GuestOptions(args.mode)
     tests = ('test_no_source_debug_info_exports_btf_and_calls_native',
              'test_guest_constant_import_executes_original_initializer')
-    if args.test == 'component':
+    if args.test == 'provider':
+        tests = ('test_native_provider_assembly_does_not_enter_bpf',)
+    elif args.test == 'component':
         tests = ('test_in_place_guest_import_closure_executes_compiled_callees',)
     elif args.test:
         tests = (tests[args.test == 'constant'],)
