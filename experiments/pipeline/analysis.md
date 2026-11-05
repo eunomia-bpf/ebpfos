@@ -46,3 +46,35 @@ priority order and callback execution. It does not establish container restart
 behaviour, callback delivery through the assistant adapter, production per-key lock
 recovery, source snapshot integration, or any rung A/B verdict. The running old
 rung was untouched; its numbers are not accepted as the new pipeline's result.
+
+## Generic commands and unattended recovery, 2026-11-05
+
+Implementation `4be3b5b1a5` adds `tools.jobs submit --heavy|--light --lane NAME -- COMMAND...`,
+with `--cwd` selecting the caller's current tree or an existing snapshot. Pueue
+continues to own groups, priorities, scheduling and completion. Every newly
+submitted wrapper runs under `prlimit --as=21474836480:21474836480`, inherited by
+the command and its children; the heavy group still has one slot.
+
+The reported Rust backtrace was reproduced by the expected pre-start client
+status probe when no configuration/socket existed. The client printed
+?Backtrace omitted? and startup then succeeded; no daemon panic was reproduced.
+Only these availability probes are now quiet. Actual daemon launch and recovery
+errors still fail, and daemon output remains in `pueued.log`.
+
+The committed adapter probe `8d4af9566e` ran real light and heavy commands with
+Pueue 4.0.4. It verified both soft/hard limits and inheritance into a child,
+mapped 16 GiB successfully, and observed an attempted 21 GiB mapping fail
+without consuming that amount of physical memory. It refused a duplicate
+pending key. After killing only its isolated daemon and task process group,
+the probe invoked the same `tools.jobs start` used by the coordinator's
+restart hook: the same task ID ran again and the normal callback published its
+successful receipt. Both cold and stale-socket starts completed without stderr.
+Raw receipts and command output are under
+`results/pipeline-pueue/command-recovery-20261105/`. The isolated daemon was
+stopped afterward; production jobs were untouched.
+
+This is automated daemon/worker-loss recovery, not another container restart or
+a complete rung acceptance. Task 3 did resume after the actual container loss,
+but that startup was manual; it later failed at export A. The coordinator's
+existing restart hook now starts the daemon, and a full unattended container
+restart plus rung A/B acceptance remains unproven.

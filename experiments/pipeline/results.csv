@@ -8,3 +8,7 @@ priority,high20 then middle10 then low0,results/pipeline-pueue/recovered/events.
 postrestart_callback,task2 Success exit0 callback process,results/pipeline-pueue/recovered/events.jsonl,assistant wake adapter untested
 cleanup,own isolated daemon shutdown,results/pipeline-pueue/recovered/commands.jsonl,production jobs untouched
 deadline,completed 2026-11-05T03:52:40.922Z,results/pipeline-pueue/recovered/observations.json,missed 02:41UTC deadline
+generic_command_limits,light and heavy: soft/hard20GiB inherited by child;16GiB fits;21GiB refused,results/pipeline-pueue/command-recovery-20261105/adapter.json,virtual allocation probe;not a 16GiB guest boot
+quiet_start,cold and stale-socket startup stderr empty,results/pipeline-pueue/command-recovery-20261105/adapter.json,expected client availability error suppressed;daemon errors retained
+key_dedupe,pending key refused,results/pipeline-pueue/command-recovery-20261105/adapter.json,native Pueue task label plus wrapper submit lock
+automatic_worker_recovery,daemon and worker killed;start restored same task ID;callback Success,results/pipeline-pueue/command-recovery-20261105/adapter.json,isolated automated recovery;not another container restart
