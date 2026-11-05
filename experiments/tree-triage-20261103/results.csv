@@ -183,3 +183,6 @@ BACKLOG-038,native function-provider reproducer,EXPECTED BEFORE FAIL44.04s at re
 BACKLOG-038,function-provider separation after,PASS new KVM-only regression62.55s; valid BPF provider assembly retained; actual export and Native/JIT executions rc0 with equal stdout;20GiB available,/var/tmp/tree-backlog038/after and after.log (retire after published extract)
 BACKLOG-038,existing source-constant KVM regression,PASS1 existing case27.30s; actual export and Native/JIT executions rc0 with equal stdout;22GiB available,/var/tmp/tree-backlog038/constants and constants.log (retire after published extract)
 BACKLOG-038,existing current-builder host packaging case,PASS1 existing case51.63s; host registrations unchanged; one KVM-only regression added and indexed,/var/tmp/tree-backlog038/host-case.log (retire after published extract)
+BACKLOG-019,baseline existing bit-count KVM,1 passed in 153.20s; v3=4096/0 errors; v4=4096/0 errors; guest rc=0,/var/tmp/tree-backlog019/baseline/raw/bit-counts
+BACKLOG-019,shared traversal bit-count KVM,1 passed in 17.95s; lddw CALL/EXIT boundary controls passed; v3=4096/0 errors; v4=4096/0 errors; guest rc=0,/var/tmp/tree-backlog019/after/raw/bit-counts
+BACKLOG-019,scope,no new test registrations or production checks; retained SECTION kernel/backend; source 2d9cd86d47,experiments/tree-triage-20261103/backlog032.py

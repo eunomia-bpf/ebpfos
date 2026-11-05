@@ -2459,3 +2459,49 @@ separately; only completed runs with actual receipts are reported. Raw data is
 under /var/tmp/tree-backlog038 and may retire after this extract is pushed.
 Retained inputs and other lanes' scratch stay in place. No full make test,
 Source replay, kernel build or measurement is run.
+
+### BACKLOG-019 — one BPF instruction-length walk
+
+Question: does the independent-unit bit-count comparison use the same complete
+BPF instruction boundaries as the existing closure reader? The former walked
+8 bytes even for 16-byte lddw and scanned callee EXIT bytes at that same stride.
+Approved row BACKLOG-019 still held; all selected paths were clean. Rung 3/4 A
+receipts were terminal. The active rung 6 source process uses a supplied frozen
+census binary, while helper_closure is reached by separate helper/object-closure
+commands, not that worker chain. LIVE native-entry and REPRO run/retention drafts
+were left with their owners.
+
+Change: `helper_closure.instruction_words` owns the existing 8/16-byte traversal;
+`call_offsets` and the existing bit-count body/callee comparison consume it.
+The existing call classification and refusal behavior are unchanged. No compiler,
+verifier or runtime check is added, and nothing imports top-level verifier/.
+The existing KVM test includes positive boundary controls whose lddw immediate
+halves spell CALL and EXIT; the body comparison still covers independently
+lowered storage, native assembly and per-CPU forms. No host or guest test
+registration was added. The experiment runner reuses the section recipe's
+retained image/backend and private tool builds. Its result initialization was
+corrected in cba4e4933d before any run; no failed runner execution is claimed.
+
+Setup: current-source x86 lowering plugin and batch-unit extractor built through
+tests.toolchain into /var/tmp/tree-backlog019/tools; retained
+/workspaces/SECTION-inputs/native.bzImage and
+/workspaces/SECTION-inputs/source-refresh-compiler/bpf-codegen. The existing
+bit_count_fixture.c is compiled separately as native C and BPF. Actual KVM runs
+compare both v3 and v4 BPF against the original native results. Both arms use the
+committed backlog032.py --mode after --test bit-count entry; the first is the
+unmodified production baseline, not the runner's historical skip mode.
+
+| Arm | Focused result | Native/BPF comparison | Guest rc |
+| --- | --- | --- | --- |
+| Baseline | 1 passed, 153.20 s | v3 and v4 each 4096 inputs, 0 errors | 0 |
+| 2d9cd86d47 | 1 passed, 17.95 s | v3 and v4 each 4096 inputs, 0 errors | 0 |
+
+All recorded host compilation commands completed successfully. Baseline builds
+were reused in the second arm; the elapsed times are not a performance claim.
+Available memory was 18 GiB before the baseline invocation (17 at test setup),
+14 GiB before/at the second invocation. Own scratch was 38 MiB after both jobs.
+Raw commands, verifier logs, serial and guest CSVs were under the owned
+/var/tmp/tree-backlog019/{baseline,after}; the small extracts are retained in
+results.csv. This is focused instruction-decoding and real bit-count KVM
+qualification, not a whole-image rebuild, current-image acceptance or coverage
+measurement. Own raw data is removed only after this extract is pushed.
