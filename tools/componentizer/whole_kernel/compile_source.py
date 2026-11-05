@@ -4,10 +4,11 @@ This produces compiler inputs for AOT export, without measuring image coverage
 or assigning a tier. The production verifier/JIT loader decides those later.
 """
 import argparse
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 from contextlib import ExitStack
 import csv
 import json
+from itertools import islice
 import os
 from pathlib import Path
 import subprocess
@@ -282,11 +283,17 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
     try:
         with (output/'compilation.partial.jsonl').open('wb', buffering=0) as checkpoint:
             with ThreadPoolExecutor(max_workers=jobs) as pool:
-                pending = {pool.submit(one, row): index for index, row in enumerate(
-                    previous if previous is not None else units())}
-                for completed in as_completed(pending):
-                    row = completed.result()
-                    records[pending[completed]] = row
+                rows = enumerate(previous if previous is not None else units())
+                pending = {pool.submit(one, row): index
+                           for index, row in islice(rows, jobs)}
+                while pending:
+                    completed, _ = wait(pending, return_when=FIRST_COMPLETED)
+                    for future in completed:
+                        records[pending.pop(future)] = future.result()
+                        # Consume another unit only after a worker completes.
+                        # Extraction and queued work share the worker window.
+                        for index, row in islice(rows, 1):
+                            pending[pool.submit(one, row)] = index
         complete = True
     finally:
         finished.set()

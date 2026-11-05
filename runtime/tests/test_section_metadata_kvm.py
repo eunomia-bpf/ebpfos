@@ -419,6 +419,23 @@ def test_header_layout_refresh_keeps_current_native_fields(request, tmp_path, mo
     assert metrics['complete'] is False
     assert metrics['peak_job_rss_bytes'] > 0
     assert not (interrupted/'compilation.json').exists()
+    # Consume each real compiler result before extracting the next unit.
+    from concurrent.futures import ThreadPoolExecutor
+    from tools.componentizer.whole_kernel import compile_source as source_pipeline
+    class StreamingPool(ThreadPoolExecutor):
+        uncollected = set()
+        def submit(self, *args, **kwargs):
+            assert not self.uncollected
+            future = super().submit(*args, **kwargs)
+            self.uncollected.add(future)
+            result = future.result
+            def collect(*args, **kwargs):
+                value = result(*args, **kwargs)
+                self.uncollected.remove(future)
+                return value
+            future.result = collect
+            return future
+    monkeypatch.setattr(source_pipeline, 'ThreadPoolExecutor', StreamingPool)
     rows = compile_source(modules, compiler, native, compiled, jobs=1)
     assert all(row['stage'] == 'compiled' for row in rows)
     metrics = json.loads((compiled/'compilation-metrics.json').read_text())
