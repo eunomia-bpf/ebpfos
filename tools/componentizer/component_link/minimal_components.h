@@ -311,7 +311,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   sourceUnits.insert(module.getSourceFileName());
  for(auto *unit:module.debug_compile_units()) {
   auto *file=unit->getFile();if(!file)continue;
-  sourceUnits.insert(path(file->getDirectory(),file->getFilename()));
+  sourceUnits.insert(ebpfos::sourceFilePath(file->getDirectory(),file->getFilename()));
  }
  std::set<std::string> neededNames;
  for(auto id:needed)neededNames.insert(nodes[id].name);
