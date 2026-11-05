@@ -378,7 +378,7 @@
       "function": "btf_populate_kfunc_set",
       "code": "return -E2BIG;",
       "context": "}\n\n\t\tif (add_filter && hook_filter->nr_filters == BTF_KFUNC_FILTER_MAX_CNT) {\n\t\t\treturn -E2BIG;",
-      "reason": "The same kfunc-filter table limit exists in Linux v7.1.8; it is a preserved stock check.",
+      "reason": "This condition is present in Linux v7.1.8. R0 return checks apply only on the ordinary BPF path; Native result checks remain deleted.",
       "stock_check_preserved": true
     },
     {
@@ -572,7 +572,25 @@
     },
     {
       "file": "kernel/bpf/verifier.c",
-      "line": 20483,
+      "line": 19430,
+      "function": "check_global_subprog_return_code",
+      "code": "return -EACCES;",
+      "context": "if (!result && !i) {\n\t\t\tif (is_pointer_value(env, BPF_REG_0)) {\n\t\t\t\tverbose(env, \"R%d leaks addr as return value\\n\", BPF_REG_0);\n\t\t\t\treturn -EACCES;",
+      "reason": "This condition is present in Linux v7.1.8. R0 return checks apply only on the ordinary BPF path; Native result checks remain deleted.",
+      "stock_check_preserved": true
+    },
+    {
+      "file": "kernel/bpf/verifier.c",
+      "line": 19435,
+      "function": "check_global_subprog_return_code",
+      "code": "return -EINVAL;",
+      "context": "if (reg->type != SCALAR_VALUE) {\n\t\t\t\tverbose(env, \"At subprogram exit the register R0 is not a scalar value (%s)\\n\",\n\t\t\t\t\treg_type_str(env, reg->type));\n\t\t\t\treturn -EINVAL;",
+      "reason": "This condition is present in Linux v7.1.8. R0 return checks apply only on the ordinary BPF path; Native result checks remain deleted.",
+      "stock_check_preserved": true
+    },
+    {
+      "file": "kernel/bpf/verifier.c",
+      "line": 20494,
       "function": "__check_pseudo_btf_id",
       "code": "return -ENOENT;",
       "context": "if (IS_ERR(weak) || *weak) {\n\t\t\tverbose(env, \"ldimm64 failed to find the address for kernel symbol '%s'.\\n\",\n\t\t\t\tsym_name);\n\t\t\treturn -ENOENT;",
@@ -581,7 +599,7 @@
     },
     {
       "file": "kernel/bpf/verifier.c",
-      "line": 21257,
+      "line": 21268,
       "function": "convert_pseudo_ld_imm64",
       "code": "return -ENOMEM;",
       "context": "if (!*ids) {\n\t\t\t\t*ids = kvcalloc(insn_cnt, sizeof(**ids), GFP_KERNEL_ACCOUNT);\n\t\t\t\tif (!*ids)\n\t\t\t\t\treturn -ENOMEM;",
@@ -590,7 +608,7 @@
     },
     {
       "file": "kernel/bpf/verifier.c",
-      "line": 21265,
+      "line": 21276,
       "function": "convert_pseudo_ld_imm64",
       "code": "return -ENOMEM;",
       "context": "if (!addresses) {\n\t\t\t\taddresses = kvcalloc(BITS_TO_LONGS(insn_cnt), sizeof(*addresses), GFP_KERNEL_ACCOUNT);\n\t\t\t\tif (!addresses)\n\t\t\t\t\treturn -ENOMEM;",
@@ -1305,6 +1323,11 @@
       "subject": "NORULE: remove remaining tracing replacement protocol preflights"
     },
     {
+      "repository": "kernel",
+      "commit": "c23c1837d9e6309d22e8a1bfefdcb2f5e2c87636",
+      "subject": "NORULE: preserve stock Linux R0 returns on the ordinary BPF path"
+    },
+    {
       "repository": "parent",
       "commit": "db48562a26499e08dedca71bca11bb9579343a63",
       "subject": "NORULE: record first two refusal deletions and update kernel"
@@ -1763,16 +1786,26 @@
       "repository": "parent",
       "commit": "beadaeb46a72b50bd353157f6474a8f420ed8b18",
       "subject": "NORULE: remove remaining tracing replacement protocol preflights and record deleted rules"
+    },
+    {
+      "repository": "parent",
+      "commit": "238f6af1df73697a2103fd79d63f8789d666ebb2",
+      "subject": "NORULE: record completed refusal removal and passing minimal kernel build"
+    },
+    {
+      "repository": "parent",
+      "commit": "4017611003b3d5b15c6fe393fc73b1bec3423777",
+      "subject": "NORULE: preserve stock Linux R0 returns on the ordinary BPF path and record deleted rules"
     }
   ],
   "build": {
-    "commit": "3f609d32da9282600139b60f73d83efb5a537348",
+    "commit": "c23c1837d9e6309d22e8a1bfefdcb2f5e2c87636",
     "existing_configuration": "/workspaces/nums-inputs/build/repaired-native/kernel.config",
     "command": "make O=/var/tmp/norule-kbuild-20261104-qPcEAs/out LLVM=-18 -j4 bzImage",
     "exit_code": 0,
     "image": "/var/tmp/norule-kbuild-20261104-qPcEAs/out/arch/x86/boot/bzImage",
     "log": "/var/tmp/norule-kbuild-20261104-qPcEAs/final-build.log",
-    "scratch_kib": 2561560
+    "scratch_kib": 2561572
   },
   "syntax": {
     "python_files": 43,
@@ -1800,7 +1833,7 @@
   "removed_test_records": 33,
   "design_categories_are_labels_only": true,
   "held_rules": 0,
-  "audited_parent_commit": "e8142f039f8650d45ff4056f2c3e1b5245fe8017",
+  "audited_parent_commit": "ec6c4ae72ae761fc9525f734514bd4b00bdef92d",
   "remaining_actual_errors_note": "Retained operation failure exits: hardware/configuration unavailability, missing input or symbol, input decoding, allocation failure, or an unimplemented backend encoding.",
   "production_references_to_verifier": [],
   "worktree_reapplication": {
@@ -9139,11 +9172,21 @@
     }
   ],
   "retained_tool_diagnostics_note": "Actual input/backend errors and declines of optional lowering remain. Optional pattern-match declines preserve the Native/source fallback and do not refuse program loading. Evaluation and correctness-test assertions are outside this admission-error catalog.",
-  "scratch_total_kib": 2634520,
+  "scratch_total_kib": 2635396,
   "not_run": [
     "KVM workloads",
     "benchmarks",
     "tools.eval"
   ],
-  "last_kernel_deletion_commit": "3f609d32da9282600139b60f73d83efb5a537348"
+  "last_kernel_deletion_commit": "3f609d32da9282600139b60f73d83efb5a537348",
+  "preserved_stock_return_checks": {
+    "file": "kernel/bpf/verifier.c",
+    "function": "check_global_subprog_return_code",
+    "baseline": "25c76bea853d",
+    "scope": "ordinary BPF R0 only; existing Native result path excluded",
+    "checks": [
+      "R0 pointer leak",
+      "R0 scalar result"
+    ]
+  }
 }
