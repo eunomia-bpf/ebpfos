@@ -1,5 +1,15 @@
 # A frozen compiler build omitted headers and flattened their paths
 
+The [November5 host-suite comparison](../../results/test-main-20261105T0829Z/failures.md)
+repeats this trap with a compiler-only capture used as a host-test SDK. Its
+headers were present, but tests also read `verifier.c` and `function_entries.c`,
+configure all four rungs through the Kconfig/Makefile tree and tinyconfig seeds,
+and build objtool through its x86 decoder and generator inputs. Missing those
+same-pin dependencies caused eight setup failures. Supplying them from kernel
+`9fd47abf4d` made all eight pass without changing a test or production code;
+the original logs and focused retries remain separate from real failures.
+The compiler capture alone is not a complete host-suite input closure.
+
 TEST's [October31 function checks](../../experiments/testclean/analysis.md)
 repeat the input-coherence problem in the ABI fixture. Run
 `results/test-20261031T213017Z/` ends with guest status 7 at selected-program
