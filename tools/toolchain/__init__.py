@@ -18,9 +18,9 @@ PROJECT = ROOT / 'tools/componentizer/whole_kernel/llvm_bpf'
 
 @contextmanager
 def configured(source_root=None, kernel_source=None, library=None, *,
-               library_dir=None, cxx=None, llvm_config=None, clang_cpp_library=None, bpf_source=None):
+               library_dir=None, cxx=None, llvm_config=None, clang_cpp_library=None, bpf_source='auto'):
     root = ROOT if source_root is None else Path(source_root).resolve()
-    source = os.environ.get('LLVM_BPF_SOURCE', 'auto') if bpf_source is None else str(bpf_source)
+    source = str(bpf_source)
     kernel = root / 'kernel' if kernel_source is None else Path(kernel_source).resolve()
     archive = '' if library is None else str(Path(library).resolve())
     directory = '' if library_dir is None else str(Path(library_dir).resolve())
@@ -40,13 +40,11 @@ def configured(source_root=None, kernel_source=None, library=None, *,
                    '-DLLVM_BPF_SOURCE=' + source, '-DKERNEL_SOURCE=' + str(kernel),
                    '-DINPUT_LIBBPF_ARCHIVE=' + archive, '-DINPUT_LIBBPF_DIRECTORY=' + directory,
                    '-DCMAKE_SUPPRESS_REGENERATION=ON']
-        if compiler is None:
-            command.append('-DCMAKE_CXX_COMPILER=clang++-18')
+        command.append('-DCMAKE_CXX_COMPILER=' + (compiler or 'clang++-18'))
         if llvm is not None:
             command.append('-DLLVM_DIR=' + llvm)
         if clang_cpp is not None:
             command.append('-DCLANG_CPP_LIBRARY=' + clang_cpp)
-        environment = None if compiler is None else dict(os.environ, CXX=compiler)
         # The queue's source-state is the authority for an immutable tree.
         # Mutable checkouts still recapture contents on every invocation.
         state = root.parent / 'source-state.json'
@@ -56,12 +54,12 @@ def configured(source_root=None, kernel_source=None, library=None, *,
                        captured_archive.read_bytes() == Path(archive).read_bytes())
         if not (frozen and kernel.resolve().is_relative_to(root) and
                 (work / 'build.ninja').is_file() and same_archive):
-            subprocess.run(command, check=True, stdout=sys.stderr, env=environment)
+            subprocess.run(command, check=True, stdout=sys.stderr)
         yield work
 
 
 def path(name, *, source_root=None, kernel_source=None, library=None,
-         library_dir=None, cxx=None, llvm_config=None, clang_cpp_library=None, bpf_source=None):
+         library_dir=None, cxx=None, llvm_config=None, clang_cpp_library=None, bpf_source='auto'):
     """Build with Ninja, then retain the result for callers already using it."""
     with configured(source_root, kernel_source, library, library_dir=library_dir,
                     cxx=cxx, llvm_config=llvm_config, clang_cpp_library=clang_cpp_library,
@@ -95,7 +93,7 @@ def path(name, *, source_root=None, kernel_source=None, library=None,
 
 
 def install(name, output, *, source_root=None, kernel_source=None, library=None,
-            library_dir=None, cxx=None, llvm_config=None, clang_cpp_library=None, bpf_source=None):
+            library_dir=None, cxx=None, llvm_config=None, clang_cpp_library=None, bpf_source='auto'):
     """Retain the old named output without overwriting a borrowed inode."""
     binary = path(name, source_root=source_root, kernel_source=kernel_source, library=library,
                   library_dir=library_dir, cxx=cxx, llvm_config=llvm_config,

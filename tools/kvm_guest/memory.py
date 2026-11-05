@@ -60,9 +60,7 @@ def cpio_entry(name, data, mode=0o100755):
     return prefix+b'\0'*(-len(prefix)%4)+data+b'\0'*(-len(data)%4)
 
 
-def prepare(argv, *, transport=None):
-    if transport is None:
-        transport = os.environ.get('KVM_EXPORT_TRANSPORT', 'ram')
+def prepare(argv, *, transport='ram'):
     if '-initrd' not in argv:
         return None
     initrd = Path(argv[argv.index('-initrd')+1]).resolve()
