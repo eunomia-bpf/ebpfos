@@ -2,6 +2,7 @@
 from contextlib import contextmanager
 import fcntl
 import hashlib
+import json
 import os
 from pathlib import Path
 import shutil
@@ -17,12 +18,14 @@ PROJECT = ROOT / 'tools/componentizer/whole_kernel/llvm_bpf'
 @contextmanager
 def configured():
     # Different source snapshots retain their own Ninja dependencies.
-    work = HOME / hashlib.sha256(str(ROOT).encode()).hexdigest()[:16]
+    source = os.environ.get('LLVM_BPF_SOURCE', 'auto')
+    work = HOME / hashlib.sha256((str(ROOT) + source).encode()).hexdigest()[:16]
     work.mkdir(parents=True, exist_ok=True)
     with (work / 'build.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         subprocess.run(['cmake', '-S', str(PROJECT), '-B', str(work), '-G', 'Ninja',
-                        '-DCMAKE_CXX_COMPILER=clang++-18', '-DCMAKE_C_COMPILER=clang-18'],
+                        '-DCMAKE_CXX_COMPILER=clang++-18', '-DCMAKE_C_COMPILER=clang-18',
+                        '-DLLVM_BPF_SOURCE=' + source, '-DCMAKE_SUPPRESS_REGENERATION=ON'],
                        check=True, stdout=sys.stderr)
         yield work
 
@@ -30,6 +33,9 @@ def configured():
 def path(name):
     """Build with Ninja, then retain the result for callers already using it."""
     with configured() as work:
+        sdk = json.loads((work / 'sdk.json').read_text())
+        if name in sdk:
+            return Path(sdk[name])
         subprocess.run(['cmake', '--build', str(work), '--target', name],
                        check=True, stdout=sys.stderr)
         output = work / 'libbpf/libbpf.a' if name == 'libbpf' else work / 'bin' / name

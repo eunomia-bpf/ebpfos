@@ -7,60 +7,71 @@ import subprocess
 
 import pytest
 
-from tests import toolchain
+from tools import toolchain
 
 
 def helper_source(monkeypatch, tmp_path):
-    archive = tmp_path / 'libbpf.a'
-    subprocess.run(['ar', 'rcs', archive], check=True)
-    monkeypatch.setattr(toolchain, 'libbpf', lambda: archive)
-    monkeypatch.setattr(toolchain, 'WORK', tmp_path / 'cache')
+    monkeypatch.setattr(toolchain, 'ROOT', tmp_path)
+    monkeypatch.setattr(toolchain, 'PROJECT', tmp_path)
+    monkeypatch.setattr(toolchain, 'HOME', tmp_path / 'cache')
     source = tmp_path / 'helper.cpp'
     header = tmp_path / 'value.h'
     nested = tmp_path / 'nested.h'
     source.write_text('#include "value.h"\n#ifndef OFFSET\n#define OFFSET 0\n#endif\nint main() { return VALUE + OFFSET; }\n')
     header.write_text('#include "nested.h"\n')
     nested.write_text('#define VALUE 3\n')
+    (tmp_path / 'CMakeLists.txt').write_text("""
+cmake_minimum_required(VERSION 3.20)
+project(Helper LANGUAGES C CXX)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+foreach(name helper.cpp value.h nested.h)
+  configure_file("${CMAKE_SOURCE_DIR}/${name}" "${CMAKE_BINARY_DIR}/source/${name}" COPYONLY)
+endforeach()
+add_executable(helper "${CMAKE_BINARY_DIR}/source/helper.cpp")
+add_executable(helper-offset "${CMAKE_BINARY_DIR}/source/helper.cpp")
+target_compile_definitions(helper-offset PRIVATE OFFSET=2)
+file(WRITE "${CMAKE_BINARY_DIR}/sdk.json" "{}")
+""")
     return source, nested
 
 
 def test_nested_header_content_keys_preserve_prior_helpers(monkeypatch, tmp_path):
     source, header = helper_source(monkeypatch, tmp_path)
-    original = toolchain.build(str(source))
+    original = toolchain.path('helper')
     assert subprocess.run([original]).returncode == 3
-    assert toolchain.build(str(source)) == original
+    assert toolchain.path('helper') == original
     # Equal sizes and restored nanosecond timestamps defeated the old cache.
     stamp = header.stat()
     header.write_text('#define VALUE 7\n')
     os.utime(header, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
-    changed = toolchain.build(str(source))
+    changed = toolchain.path('helper')
     assert changed != original
     assert subprocess.run([changed]).returncode == 7
     assert subprocess.run([original]).returncode == 3
-    configured = toolchain.build(str(source), defines=('OFFSET=2',))
+    configured = toolchain.path('helper-offset')
     assert configured != changed
     assert subprocess.run([configured]).returncode == 9
     header.write_text('#define VALUE 3\n')
-    assert toolchain.build(str(source)) == original
+    assert toolchain.path('helper') == original
 
 
-def test_edits_after_preprocessing_cannot_change_captured_helper(monkeypatch, tmp_path):
+def test_edits_after_configuring_cannot_change_captured_helper(monkeypatch, tmp_path):
     source, header = helper_source(monkeypatch, tmp_path)
     run = subprocess.run
     edited = False
 
     def edit_before_compile(command, **options):
         nonlocal edited
-        if not edited and any(str(arg).endswith('.ii') for arg in command) and '-E' not in command:
+        if not edited and '--build' in command:
             header.write_text('#define VALUE 7\n')
             edited = True
         return run(command, **options)
 
     monkeypatch.setattr(subprocess, 'run', edit_before_compile)
-    captured = toolchain.build(str(source))
+    captured = toolchain.path('helper')
     assert edited
     assert run([captured]).returncode == 3
-    changed = toolchain.build(str(source))
+    changed = toolchain.path('helper')
     assert changed != captured
     assert run([changed]).returncode == 7
     assert run([captured]).returncode == 3
@@ -74,9 +85,9 @@ def test_content_keyed_helpers_execute_independently_in_kvm(request, monkeypatch
     output = request.config.getoption('--guest-results')
     assert image and output
     source, header = helper_source(monkeypatch, tmp_path)
-    original = toolchain.build(str(source))
+    original = toolchain.path('helper')
     header.write_text('#define VALUE 7\n')
-    changed = toolchain.build(str(source))
+    changed = toolchain.path('helper')
     assert changed != original
     files = {'original': original, 'changed': changed}
     for binary in [original, changed]:

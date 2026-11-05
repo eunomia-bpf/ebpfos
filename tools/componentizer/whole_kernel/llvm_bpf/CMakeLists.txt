@@ -3,6 +3,7 @@ project(BPFCompiler LANGUAGES C CXX)
 find_package(LLVM 18.1 REQUIRED CONFIG)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 get_filename_component(PROJECT_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../../.." ABSOLUTE)
 include("${PROJECT_ROOT}/tools/toolchain/targets.cmake")
 function(bpf_backend)
@@ -92,6 +93,10 @@ target_include_directories(bpf-codegen PRIVATE "${PROJECT_ROOT}/kernel/tools/lib
 target_link_libraries(bpf-codegen PRIVATE "-Wl,--start-group"
                       LLVMModifiedBPFTarget ${core_libraries} "-Wl,--end-group"
                       "${CMAKE_CURRENT_BINARY_DIR}/libbpf/libbpf.a" elf z zstd)
+target_compile_options(LLVMModifiedBPFTarget PRIVATE -O3)
+target_compile_definitions(LLVMModifiedBPFTarget PRIVATE NDEBUG)
+target_compile_options(bpf-codegen PRIVATE -O3)
+target_compile_definitions(bpf-codegen PRIVATE NDEBUG)
 add_dependencies(bpf-codegen libbpf)
 set_target_properties(bpf-codegen PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 
