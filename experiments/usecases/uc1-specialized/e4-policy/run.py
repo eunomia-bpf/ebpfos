@@ -68,6 +68,8 @@ def fio_guest():
                                 if 'CONFIG_HAVE_TIMERFD_CREATE' not in line))
         shutil.copyfile(path,RAW/('fio-guest-'+name))
     command('fio-guest-clean',['make','clean'],cwd=source)
+    for name in ('config-host.h','config-host.mak'):
+        shutil.copyfile(RAW/('fio-guest-'+name),source/name)
     command('fio-guest-build',['make','-j4'],cwd=source)
     shutil.copyfile(source/'fio',DATA/'fio')
     print('fio target build ready',flush=True)
