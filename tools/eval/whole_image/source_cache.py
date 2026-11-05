@@ -186,6 +186,8 @@ def import_completed(compiled, compiler, source_root, report, limit=None,
             normalized = packed.get((saved['input_ir_hash'],saved['function'],saved['compiler_stage']))
             if normalized is not None and normalized.get('unit') == outputs.get('unit'):
                 outputs = dict(normalized)
+            else:
+                normalized = None
             with cache.unit_lock(saved['input_ir_hash'], outcomes.prefixes[-1]):
                 if 'unit' in outputs:
                     retain(outputs['unit'])

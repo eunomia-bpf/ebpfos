@@ -3,8 +3,11 @@ import argparse
 import csv
 import filecmp
 import gzip
+import io
+from itertools import zip_longest
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -80,9 +83,18 @@ def compare(serial, parallel):
                 differences.append(before.name+'/'+leaf)
         for leaf in ('loads.csv.gz','objects.csv.gz'):
             path = Path('run')/before.name/'run/objects'/leaf
-            left,right = [gzip.decompress((folder/path).read_bytes()) for folder in (serial,parallel)]
-            if left != right:
-                differences.append(before.name+'/'+leaf)
+            with gzip.open(serial/path,'rt') as left_file, gzip.open(parallel/path,'rt') as right_file:
+                left_rows, right_rows = csv.DictReader(left_file), csv.DictReader(right_file)
+                if left_rows.fieldnames != right_rows.fieldnames:
+                    differences.append(before.name+'/'+leaf+':header')
+                for left,right in zip_longest(left_rows,right_rows):
+                    for row in (left,right):
+                        if row is not None and 'rejection' in row:
+                            row['rejection'] = re.sub(r'(?m)^verification time [0-9]+ usec$',
+                                'verification time <elapsed> usec', row['rejection'])
+                    if left != right:
+                        differences.append(before.name+'/'+leaf)
+                        break
     return differences
 
 
@@ -91,11 +103,19 @@ def main():
     parser.add_argument('--receipt',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--baseline',type=Path)
+    parser.add_argument('--compare-only',action='store_true')
     parser.add_argument('--count',type=int)
     parser.add_argument('--batch-size',type=int,default=512)
     parser.add_argument('--jobs',type=int,default=2)
     args = parser.parse_args()
     root = args.output.resolve()
+    if args.compare_only:
+        report = json.loads((root/'comparison.json').read_text())
+        report['differences'] = compare(root/'serial',root/'parallel')
+        report['timing_normalization'] = 'verification time N usec only; raw logs retained'
+        (root/'comparison.json').write_text(json.dumps(report,indent=2)+'\n')
+        print(json.dumps(report),flush=True)
+        raise SystemExit(bool(report['differences']))
     root.mkdir(parents=True,exist_ok=False)
     original = json.loads(args.receipt.read_text())['command']
     value = lambda name: original[original.index('--'+name)+1]
@@ -120,6 +140,7 @@ def main():
     if '--constant-pools' in original:
         flags += ['--constant-pools',value('constant-pools')]
     report = dict(receipt=str(args.receipt),units=len(lines),jobs=args.jobs,
+                  timing_normalization='verification time N usec only; raw logs retained',
                   batch_size=args.batch_size,cases={})
     serial = args.baseline.resolve() if args.baseline else root/'serial'
     parallel = root/'parallel'
