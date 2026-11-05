@@ -1,7 +1,7 @@
-"""Run the two existing section checks with their committed recipe environment.
+"""Run existing section/component checks with their committed recipe environment.
 
 The narrow pytest options avoid the unrelated shared autouse tool build and
-TEST's pending receipt-writer plugin. No new test is registered.
+the unrelated receipt-writer plugin. No new test is registered.
 """
 import argparse
 import json
@@ -40,7 +40,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--mode', choices=('before', 'after'), required=True)
     parser.add_argument('--census-compiler', type=Path)
-    parser.add_argument('--test', choices=('no-debug', 'constant'))
+    parser.add_argument('--test', choices=('no-debug', 'constant', 'component'))
     args = parser.parse_args()
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -55,7 +55,9 @@ def main():
     options = GuestOptions(args.mode)
     tests = ('test_no_source_debug_info_exports_btf_and_calls_native',
              'test_guest_constant_import_executes_original_initializer')
-    if args.test:
+    if args.test == 'component':
+        tests = ('test_in_place_guest_import_closure_executes_compiled_callees',)
+    elif args.test:
         tests = (tests[args.test == 'constant'],)
     arguments = ['--noconftest', '-o', 'addopts=--import-mode=importlib --tb=short -ra',
                  '-q', '-s', '--kernel-image', recipe['kernel_image'],
