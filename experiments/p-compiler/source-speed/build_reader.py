@@ -1,6 +1,8 @@
 """Rebuild only the two measured readers against the retained compiler sources."""
 import argparse
 import json
+import os
+import shutil
 from pathlib import Path
 import shlex
 import sys
@@ -29,7 +31,14 @@ def main():
     overlay.write_text(json.dumps(dict(version=0, **{'use-external-names': False}, roots=[
         dict(type='file', name=str(args.source_root.resolve()/name),
              **{'external-contents': str(ROOT/name)}) for name in headers]))+'\n')
-    cxx = shlex.join(['clang++-18', '-ivfsoverlay', str(overlay)])
+    compiler = output.parent/'clang++-18'
+    if not compiler.exists():
+        compiler.symlink_to(shutil.which('clang++-18'))
+    # Give this diagnostic build its own toolchain identity and let CMake
+    # consume its ordinary initial CXXFLAGS; no compiler wrapper is needed.
+    os.environ['CXXFLAGS'] = (os.environ.get('CXXFLAGS', '')+' '+
+                             shlex.join(['-ivfsoverlay', str(overlay)])).strip()
+    cxx = str(compiler)
     for name in ('kernel-globals.so', 'types.so'):
         toolchain.install(name, output/name, source_root=args.source_root, cxx=cxx)
     print(output, flush=True)
