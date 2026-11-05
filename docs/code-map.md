@@ -1203,14 +1203,12 @@ Each row names an existing source module. Search the job, data type, pass name o
 |---|---|
 | Generate a new BTF struct version by appending one unsigned integer field. Growing an embedded value would also require relayout of its parent. | [add_btf_field.c](../tools/componentizer/migrate/add_btf_field.c) |
 | Evolve an argument-owned source record from BTF. Tail addition preserves addresses; a prefix addition relocates each retained scalar memory access. Direct calls retain the complete object base, so every changed callee maps its own fields exactly once. Escapes, dynamic addresses and by-value users are refused rather than receiving an… | [append_layout.cpp](../tools/componentizer/migrate/append_layout.cpp) |
-| Provide build core fields implementation. | [build-core-fields.sh](../tools/componentizer/migrate/build-core-fields.sh) |
 | Provide build layout fields implementation. | [build-layout-fields.sh](../tools/componentizer/migrate/build-layout-fields.sh) |
 | Provide build layout types implementation. | [build-layout-types.sh](../tools/componentizer/migrate/build-layout-types.sh) |
 | Provide build layout users implementation. | [build-layout-users.sh](../tools/componentizer/migrate/build-layout-users.sh) |
 | Provide build link migration implementation. | [build-link-migration.sh](../tools/componentizer/migrate/build-link-migration.sh) |
 | Provide build object fields implementation. | [build-object-fields.sh](../tools/componentizer/migrate/build-object-fields.sh) |
 | Provide build owned components implementation. | [build-owned-components.sh](../tools/componentizer/migrate/build-owned-components.sh) |
-| Provide build side fields implementation. | [build-side-fields.sh](../tools/componentizer/migrate/build-side-fields.sh) |
 | Provide build static roots implementation. | [build-static-roots.sh](../tools/componentizer/migrate/build-static-roots.sh) |
 | Provide build version pass implementation. | [build-version-pass.sh](../tools/componentizer/migrate/build-version-pass.sh) |
 | Migrate a closed, by-value object graph. Pointer equality selects a BTF subobject; no pointer bits, offset integers or unchecked addresses are copied. | [contained_graph.cpp](../tools/componentizer/migrate/contained_graph.cpp) |
