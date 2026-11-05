@@ -61,6 +61,11 @@ def probe(args):
     def run(*argv, timeout=30):
         actual = ['pueue', '-c', str(config), *map(str, argv)]
         result = subprocess.run(actual, capture_output=True, text=True, timeout=timeout)
+        if argv[:2] == ('status', '--json') and result.returncode == 0:
+            data = json.loads(result.stdout)
+            for value in data.get('tasks', {}).values():
+                value.pop('envs', None)
+            result.stdout = json.dumps(data)
         transcript.write(json.dumps(dict(argv=actual, returncode=result.returncode,
                          stdout=result.stdout, stderr=result.stderr))+'\n')
         transcript.flush()
@@ -143,7 +148,19 @@ def probe(args):
             report['gate_has_reader_after_restart'] = True
             os.write(fd, b'\n'*64)
             os.close(fd)
+        wait_event(lambda row: row['event'] == 'task_end' and row['pid'] == started['pid'])
+        # Pueue 4.0.4 restores interrupted tasks as Killed and pauses the group.
+        # Record native state first; explicit recovery below is separate evidence.
+        run('restart', '--in-place', running_id)
+        run('start', '--group', 'heavy')
+        restarted = wait_event(lambda row: row['event'] == 'task_start' and
+            row.get('label') == 'running-at-kill' and row['pid'] != started['pid'])
+        with gate.open('wb', buffering=0) as stream:
+            stream.write(b'\n')
+        for task_id in (running_id, queued_id):
+            wait_event(lambda row: row['event'] == 'callback' and row.get('task_id') == task_id)
         run('wait', '--group', 'heavy')
+        report['explicitly_restarted_task_pid'] = restarted['pid']
         observe('restored-finished')
         # A new completion proves the callback process runs after daemon restart.
         post_id = add('post-restart')
