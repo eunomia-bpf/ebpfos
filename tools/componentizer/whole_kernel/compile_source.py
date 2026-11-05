@@ -5,7 +5,7 @@ or assigning a tier. The production verifier/JIT loader decides those later.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
-from contextlib import ExitStack
+from contextlib import ExitStack, nullcontext
 import csv
 import json
 from itertools import islice
@@ -84,87 +84,89 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
             identity = key(dict(kind='source-function-units', input=source_hash,
                                 reader=reader_hash, context=cache.context,
                                 input_name=None if shared_units else str(source), options=['--native-pointer-results', *extract_options]))
-            saved = cache.read(identity)
-            restored_ids = set()
-            if saved is not None:
-                record, _ = saved
-                for item in record['rows']:
-                    row = dict(item)
-                    original_id = row['id']
-                    if len(sources) != 1:
-                        row['id'] = f'{index}_{original_id}'
-                    row['input'] = output/row['id']/'source.bc'
-                    try:
-                        data = cache.read_blob(record['units'][original_id])
-                    except (InvalidBlob, FileNotFoundError):
-                        cache.count('source_extraction_invalid', False)
-                        break
-                    cache.atomic(row['input'], lambda temporary: temporary.write_bytes(data))
-                    restored_ids.add(original_id)
-                    cache.count('source_unit', True)
-                    yield row
-                else:
-                    cache.count('source_extraction', True)
-                    continue
-            cache.count('source_extraction', False)
-            if extracted_root is None:
-                extracted_root = Path(tempfile.mkdtemp(
-                    prefix='compiler-source-', dir=os.environ.get('TMPDIR', '/var/tmp')))
-            extracted = extracted_root if len(sources) == 1 else extracted_root/str(index)
-            snapshot, unit_hashes = [], {}
-            command = [str(compiler/'units'), '--input', str(source), '--out', str(extracted),
-                       '--native-pointer-results', *extract_options]
-            log = output/('extract.log' if len(sources) == 1 else f'extract-{index}.log')
-            with log.open('w') as stream, ExitStack() as resources:
-                stream.write(json.dumps(dict(argv=command))+'\n')
-                stream.flush()
-                process = resources.enter_context(subprocess.Popen(
-                    command, stdout=subprocess.PIPE, stderr=stream, text=True))
-                resources.enter_context(process.stdout)
-                manifest = None
-                # The shared extractor flushes a manifest row, closes its
-                # bitcode output, then announces that unit on stdout. Compile
-                # it immediately with the existing worker pool, rather than
-                # postponing every compiler result until extraction finishes.
-                for ready in process.stdout:
-                    stream.write(ready)
+            # Readers share the same extraction key as well as unit results.
+            with cache.keyed_lock(identity) if shared_units else nullcontext():
+                saved = cache.read(identity)
+                restored_ids = set()
+                if saved is not None:
+                    record, _ = saved
+                    for item in record['rows']:
+                        row = dict(item)
+                        original_id = row['id']
+                        if len(sources) != 1:
+                            row['id'] = f'{index}_{original_id}'
+                        row['input'] = output/row['id']/'source.bc'
+                        try:
+                            data = cache.read_blob(record['units'][original_id])
+                        except (InvalidBlob, FileNotFoundError):
+                            cache.count('source_extraction_invalid', False)
+                            break
+                        cache.atomic(row['input'], lambda temporary: temporary.write_bytes(data))
+                        restored_ids.add(original_id)
+                        cache.count('source_unit', True)
+                        yield row
+                    else:
+                        cache.count('source_extraction', True)
+                        continue
+                cache.count('source_extraction', False)
+                if extracted_root is None:
+                    extracted_root = Path(tempfile.mkdtemp(
+                        prefix='compiler-source-', dir=os.environ.get('TMPDIR', '/var/tmp')))
+                extracted = extracted_root if len(sources) == 1 else extracted_root/str(index)
+                snapshot, unit_hashes = [], {}
+                command = [str(compiler/'units'), '--input', str(source), '--out', str(extracted),
+                           '--native-pointer-results', *extract_options]
+                log = output/('extract.log' if len(sources) == 1 else f'extract-{index}.log')
+                with log.open('w') as stream, ExitStack() as resources:
+                    stream.write(json.dumps(dict(argv=command))+'\n')
                     stream.flush()
-                    if manifest is None:
-                        manifest = csv.DictReader(resources.enter_context(
-                            (extracted/'functions-0.tsv').open()), delimiter='\t')
-                    row = next(manifest)
-                    snapshot.append(dict(row))
-                    original = extracted/(row['id']+'.bc')
-                    data = original.read_bytes()
-                    unit_hashes[row['id']] = cache.blob(data)
-                    cache.count('source_unit', False)
-                    if row['id'] in restored_ids:
-                        continue  # Repair the split without recompiling restored rows twice.
-                    if len(sources) != 1:
-                        row['id'] = f'{index}_{row["id"]}'
-                    # A ready unit can wait behind the entire extraction in
-                    # the worker queue. Own its bytes in the run directory
-                    # before submission; scratch may disappear while it waits.
-                    # Use the bytes already read for the content cache, so no
-                    # second scratch read is needed after publication.
-                    row['input'] = output/row['id']/'source.bc'
-                    cache.atomic(row['input'], lambda temporary: temporary.write_bytes(data))
-                    original.unlink(missing_ok=True)
-                    yield row
-                code = process.wait()
-                if code:
-                    # One failed module must not prevent independent source
-                    # modules from reaching the compiler. Keep the original
-                    # failure and partial rows; never publish a complete split
-                    # or successful final manifest for this source set.
-                    if extraction_failure is None:
-                        extraction_failure = subprocess.CalledProcessError(code, command)
-                    continue
-            # Publish only a complete split made from these actual inputs.
-            # A failed/interrupted extractor cannot stand in for later units.
-            if cache.file(source) == source_hash and (cache.identify(compiler/'units') if shared_units else cache.file(compiler/'units')) == reader_hash:
-                cache.put(identity, dict(kind='source-function-units', rows=snapshot,
-                          units=unit_hashes, origin=str(output)), {})
+                    process = resources.enter_context(subprocess.Popen(
+                        command, stdout=subprocess.PIPE, stderr=stream, text=True))
+                    resources.enter_context(process.stdout)
+                    manifest = None
+                    # The shared extractor flushes a manifest row, closes its
+                    # bitcode output, then announces that unit on stdout. Compile
+                    # it immediately with the existing worker pool, rather than
+                    # postponing every compiler result until extraction finishes.
+                    for ready in process.stdout:
+                        stream.write(ready)
+                        stream.flush()
+                        if manifest is None:
+                            manifest = csv.DictReader(resources.enter_context(
+                                (extracted/'functions-0.tsv').open()), delimiter='\t')
+                        row = next(manifest)
+                        snapshot.append(dict(row))
+                        original = extracted/(row['id']+'.bc')
+                        data = original.read_bytes()
+                        unit_hashes[row['id']] = cache.blob(data)
+                        cache.count('source_unit', False)
+                        if row['id'] in restored_ids:
+                            continue  # Repair the split without recompiling restored rows twice.
+                        if len(sources) != 1:
+                            row['id'] = f'{index}_{row["id"]}'
+                        # A ready unit can wait behind the entire extraction in
+                        # the worker queue. Own its bytes in the run directory
+                        # before submission; scratch may disappear while it waits.
+                        # Use the bytes already read for the content cache, so no
+                        # second scratch read is needed after publication.
+                        row['input'] = output/row['id']/'source.bc'
+                        cache.atomic(row['input'], lambda temporary: temporary.write_bytes(data))
+                        original.unlink(missing_ok=True)
+                        yield row
+                    code = process.wait()
+                    if code:
+                        # One failed module must not prevent independent source
+                        # modules from reaching the compiler. Keep the original
+                        # failure and partial rows; never publish a complete split
+                        # or successful final manifest for this source set.
+                        if extraction_failure is None:
+                            extraction_failure = subprocess.CalledProcessError(code, command)
+                        continue
+                # Publish only a complete split made from these actual inputs.
+                # A failed/interrupted extractor cannot stand in for later units.
+                if cache.file(source) == source_hash and (cache.identify(compiler/'units') if shared_units else cache.file(compiler/'units')) == reader_hash:
+                    cache.put(identity, dict(kind='source-function-units', rows=snapshot,
+                              units=unit_hashes, origin=str(output)), {})
         if extraction_failure is not None:
             raise extraction_failure
 
