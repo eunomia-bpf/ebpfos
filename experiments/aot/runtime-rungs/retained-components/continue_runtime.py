@@ -257,7 +257,10 @@ def extern_probe(inputs, raw, scratch, members=None):
     # Replay the actual failing boot-only holder without invoking its body.
     # The exporter exercises object intake and JIT through the shared route.
     recipe = json.loads((inputs/'full-compose.json').read_text())
-    recipe.update(changed_members=members or ['zhaoxin_arch_events_quirk'])
+    os.environ['EBPFOS_TEST_TOOLS'] = str(scratch/'tools')
+    from tests.toolchain import build
+    recipe.update(changed_members=members or ['zhaoxin_arch_events_quirk'],
+        packager=str(build('component_link/native_component.cpp')))
     (inputs/'extern-probe.json').write_text(json.dumps(recipe, indent=2)+'\n')
     out = inputs/'extern-probe'
     run_step(raw, 'extern-compose', [sys.executable, '-m', 'runtime.link.image_source',
