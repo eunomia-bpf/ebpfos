@@ -32,10 +32,10 @@ kernel/            pinned Linux fork, a submodule
 configs/           rungs/<name>.toml plus the Kconfig fragments they name
 tools/
   __main__.py      the one command line
-  toolchain/       builds and locates every tool; versions.toml pins them
+  toolchain/       one CMake project for every tool we compile; path(name) locates any tool
   pipeline/        the stages, stage keys and receipts
   store/           content-addressed outputs and garbage collection
-  queue/           the one job queue and its resource rules
+  queue/           thin wrapper over Pueue: submit, job start, resource rules, wake-up
   guest/           the one KVM launcher
   compiler/        source to BPF objects: passes, plugins, backend (was tools/componentizer)
   image/           export, placement, link into the boot image (was tools/aot)
@@ -65,7 +65,7 @@ Outside the repository:
 
 | Stage | Input | Output | Today |
 |---|---|---|---|
-| `toolchain` | `versions.toml`, compiler sources | every tool, by name | `compile_pass`, `whole_kernel/build*.sh`, `tests/toolchain.py` |
+| `toolchain` | container image, CMake project, compiler sources | every tool, by name | `compile_pass`, `whole_kernel/build*.sh`, `tests/toolchain.py` |
 | `config` | rung file, kernel commit | `kernel.config` | `tools/aot/rung.py` |
 | `native` | config, kernel | native image, optimized IR, BTF, source modules | `tools/aot/build.py --native-only` |
 | `source` | native output, toolchain | one lowered unit per function | `whole-kernel compile-source` |
@@ -92,7 +92,7 @@ Outside the repository:
 
 ## The toolchain
 
-`tools/toolchain/versions.toml` pins LLVM and Clang 18.1.3, the modified BPF target archive, pahole, libbpf, bpftool and the BusyBox build. `python3 -m tools toolchain` builds everything once, under one key, into the store. Code gets a tool only through `toolchain.path("name")`. Tests use the same tools as production. Nothing else compiles a pass or plugin or calls `llvm-config`.
+We do not write a builder. `.devcontainer/Dockerfile` pins what comes from outside: LLVM and Clang 18.1.3, CMake, Ninja, pahole, and Pueue by version and checksum. Everything we compile ourselves (passes, plugins, helpers, the modified BPF target) is one CMake project, grown from the existing `tools/componentizer/whole_kernel/llvm_bpf/CMakeLists.txt` and built with Ninja. libbpf and bpftool come from the pinned kernel tree (`make bpftool`), and BusyBox from a pinned source with its own Makefile. `python3 -m tools toolchain` runs that once, under one key, into the store. Code gets a tool only through `toolchain.path("name")`. Tests use the same tools as production. Nothing else compiles a pass or plugin or calls `llvm-config`.
 
 ## The command line
 
@@ -112,12 +112,26 @@ python3 -m tools gc
 
 Every verb that uses real resources (`toolchain`, `build`, `test function`, `measure`, `run`) submits a job to one executor and returns. During migration the old commands forward to it.
 
-- The queue is a small persistent job table, so it survives a container restart: jobs are deduplicated by key, a job whose process is gone is requeued, and completion notices are not lost.
-- **Heavy** (a whole-image stage or more than 8 GB): one at a time, in priority order. Priority is the operator's: the use cases, then the next unfinished rung, then the rest.
-- **Light** (a focused replay under 2 GB): several at once, within limits on total CPU, memory and disk. A timing trial runs with nothing heavy beside it.
-- Memory, disk and scratch rules live here and nowhere else. They replace the memory rule in AGENTS.md, the 15 GB rule, vol-throttle and the lock file. Jobs already running are counted, not restarted.
-- When a job ends, the queue writes its receipt and wakes the lane that submitted it. A lane ends its turn after submitting.
-- A second machine, if there is one, is another queue worker. Nothing else changes.
+The executor is Pueue. `tools/queue` is a thin wrapper around it, not a job system.
+
+- Pueue keeps the queue on disk, so it survives a container restart. At daemon start the wrapper requeues a job that was running.
+- **Heavy** (a whole-image stage or more than 8 GB): Pueue group `heavy`, limit one, in priority order. Priority is the operator's: the use cases, then the next unfinished rung, then the rest.
+- **Light** (a focused replay under 2 GB): group `light`, with a fixed limit. A timing trial runs in `heavy` with `light` paused.
+- A job's key is its stage key. A key already queued is not submitted twice, and a key already in the store ends at once with no work.
+- Memory, disk and scratch rules live in the wrapper and nowhere else. Before it does any work, a job waits until the memory and disk it needs are free, which also counts jobs started on the old path. These rules replace the memory rule in AGENTS.md, the 15 GB rule, vol-throttle and the lock file.
+- When a job ends, Pueue's callback writes its receipt and wakes the lane that submitted it. A lane ends its turn after submitting.
+- A second machine, if there is one, runs its own daemon and the wrapper chooses between them. Nothing else changes.
+
+## Framework code
+
+Operator, 2026-11-05: "按你说的去做. 大幅度减少重复的框架代码, 保持功能不变, 减少 70% 重复的, 让 assistant 去做"
+
+Framework code is everything that is not the research: how a step hashes, writes a file, runs a command, runs workers, starts a guest, reads an ELF or BTF file, or is invoked. Prefer a standard tool or the standard library, then one shared implementation. There is no second implementation. Behaviour stays the same.
+
+- ELF and BTF are read through one module, on `llvm-readelf` or pyelftools and `bpftool`. A hand-written reader stays only where a whole-image batch would be too slow with those, and then there is one.
+- Guests start only through `tools/kvm_guest`. It stays; it already runs export and boot.
+- The store and stage keys stay ours, because ccache and sccache cover one compile call and Nix keys inherit upstream. Stages stay a plain list of functions, because Ninja decides by timestamps.
+- Lowering, the backend, export and link are the research, not framework.
 
 ## Tests and results
 
@@ -134,9 +148,9 @@ One helper, `python3 -m tools publish PATHS`, commits only the named paths with 
 
 The risk is weeks of infrastructure before the 2026-11-22 freeze, so value comes first and moves come late. Each step ends with its acceptance. Jobs already running finish on the old path, and their accepted results are imported.
 
-1. **Queue and snapshots around the existing command.** `measure --rung` runs through the queue from a source snapshot, with durable jobs and one set of resource rules. Accepted when rung 1 runs this way, survives a killed worker, and a lane is woken at the end with no polling. From here on, no lane starts a heavy job outside the queue.
+1. **Queue and snapshots around the existing command.** `measure --rung` runs through Pueue from a source snapshot, with durable jobs and one set of resource rules. Accepted when rung 1 runs this way, survives a killed worker, and a lane is woken at the end with no polling. From here on, no lane starts a heavy job outside the queue.
 2. **Store.** Stage outputs and unit-level reuse on the store. Accepted when rung 1 A and B pass from one command on an empty store, and running it again finishes in under a minute with no work done.
-3. **Toolchain.** `tools/toolchain` builds every tool once. Accepted when each current tool comes from it and the rung 1 tests pass with those tools.
+3. **Toolchain.** One CMake project builds every tool we compile, once. Accepted when each current tool comes from it and the rung 1 tests pass with those tools.
 4. **All rungs.** Rung files for 1 to 6 on the same path, each with its check coverage recorded. Accepted when each runs from one command, with new numbers and a failure table by class from `measure`. This is the re-measure after the deleted checks.
 5. **Experiments.** Focused replays and the two use cases run on this path. `/workspaces/*-inputs` stop growing.
 6. **Move.** One short window with lanes quiet: `git mv` into the layout above, paths updated in the same commit.
