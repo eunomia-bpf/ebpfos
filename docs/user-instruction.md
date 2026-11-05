@@ -1511,3 +1511,7 @@ Recorded 2026-11-05. The queue moves to Pueue and the toolchain to one CMake pro
 > 磁盘能扩大吗? ... 以后要提交的必须要提交或者删除, 不允许留在, 现在去盘点和提交
 
 Recorded 2026-11-05. AGENTS.md carries the rule. Lane DIRTY commits or deletes the uncommitted paths, saving each deleted draft first.
+
+> 现在在 Source 编译，已跑 52 分钟，A/B 还没到 干嘛编译这么久? 以后编译是不是要加速?
+
+Recorded 2026-11-05. Lane SPEED reduces per-function process starts in the Source stage, with byte-identical objects.
