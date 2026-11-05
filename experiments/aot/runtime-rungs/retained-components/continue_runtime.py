@@ -239,6 +239,12 @@ def full(inputs, raw, scratch):
     finish_full(inputs, raw, scratch)
 
 
+def pack_full(inputs, raw, scratch):
+    run_step(raw, 'full-pack', [sys.executable, '-m', 'runtime.link.image',
+        str(inputs/'full-composed/entries.json'), '--out', str(inputs/'full-composed'),
+        '--pack-objects'], minimum_memory=12)
+
+
 def finish_full(inputs, raw, scratch):
     # A completed composition is reusable when only delivery needs repair.
     config = json.loads((inputs/'state-run.json').read_text())
@@ -252,7 +258,7 @@ def finish_full(inputs, raw, scratch):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('phase', choices=('host', 'native', 'finish_native', 'finite', 'full', 'finish_full'))
+    parser.add_argument('phase', choices=('host', 'native', 'finish_native', 'finite', 'full', 'pack_full', 'finish_full'))
     parser.add_argument('--inputs', type=Path, default=Path('/workspaces/nums-inputs/build/runtime-native-ftrace'))
     parser.add_argument('--raw', type=Path, required=True)
     parser.add_argument('--scratch', type=Path, default=Path('/var/tmp/link-exception-decoder'))
