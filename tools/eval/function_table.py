@@ -28,13 +28,6 @@ def load(path):
         return None
 
 
-def atomic(path, text):
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(mode='w', dir=path.parent, delete=False) as stream:
-        temporary = Path(stream.name)
-        stream.write(text)
-    temporary.replace(path)
 
 
 def git_state(root):

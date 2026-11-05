@@ -21,10 +21,6 @@ def written(path):
                 if r['btf_id'] != '0'}
 
 
-def digest(path):
-    opener = gzip.open if path.suffix == '.gz' else open
-    with opener(path, 'rb') as stream:
-        return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
 def main():

@@ -141,12 +141,6 @@ def recovered_global_paths(graph, native_edges):
     return seeds
 
 
-def digest(path):
-    result = hashlib.sha256()
-    with path.open('rb') as stream:
-        for block in iter(lambda: stream.read(1024 * 1024), b''):
-            result.update(block)
-    return result.hexdigest()
 
 
 def main():

@@ -10,7 +10,6 @@ import sys
 import time
 import tempfile
 
-from tools.eval.function_table import atomic
 from tools.common import file_lock
 
 ROOT = Path(__file__).resolve().parents[2]

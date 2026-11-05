@@ -10,7 +10,7 @@ import tempfile
 
 import pytest
 
-from tools.eval.function_table import ACTIVE, ROOT, atomic, git_state, refresh_after_receipt
+from tools.eval.function_table import ACTIVE, ROOT, git_state, refresh_after_receipt
 
 
 @pytest.hookimpl(hookwrapper=True)
