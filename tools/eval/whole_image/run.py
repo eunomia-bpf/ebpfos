@@ -80,10 +80,8 @@ PLUGINS = [
 
 
 def digest(path):
-    h = hashlib.sha256()
     with Path(path).open('rb') as stream:
-        for block in iter(lambda: stream.read(1 << 20), b''): h.update(block)
-    return h.hexdigest()
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
 def image_btf():
