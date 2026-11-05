@@ -127,7 +127,8 @@ def prepare_composites(args):
 
 
 def boots(args):
-    records = []
+    record_file = args.output/"boots.json"
+    records = json.loads(record_file.read_text()) if record_file.exists() else []
     for boot in range(1, args.boots+1):
         routes = [('candidate', args.inputs)]
         if args.paired_inputs:
@@ -135,6 +136,9 @@ def boots(args):
             if boot % 2:
                 routes.reverse()
         for route, inputs in routes:
+            if any(record["boot"] == boot and record["route"] == route and record["rc"] == 0 for record in records):
+                print(args.case.upper(), "already completed", boot, route, flush=True)
+                continue
             wait_for_guest_memory('PLT '+args.case+' KVM', minimum=12)
             out = args.output/'boots'/(str(boot)+'-'+route if args.paired_inputs else str(boot))
             out.mkdir(parents=True, exist_ok=True)
@@ -385,6 +389,9 @@ def collect(args):
                ('native_calls' if worker else 'native_returns', 'native_returns', 'calls'),
                ('selected_calls' if worker else 'selected_returns', 'selected_returns', 'calls'),
                ('other_calls' if worker else 'wrong', 'unexpected_returns', 'calls')]
+    if worker:
+        metrics.append(('wrong', 'default_expectation_mismatches', 'calls'))
+        notes += ' The wrong column counts legacy default-expectation mismatches, separately from out-of-set returns.'
     for (route, condition), data in sorted(groups.items()):
         iterations = int(data[0][1]['calls' if worker else 'iterations'])
         for source, metric, unit in metrics:
@@ -416,6 +423,7 @@ def main():
     parser.add_argument('--reference-label', default='plt_linear')
     parser.add_argument('--candidate-label', default='plt_balanced')
     args = parser.parse_args()
+    args.scratch.mkdir(parents=True, exist_ok=True)
     args.inputs.mkdir(parents=True, exist_ok=True)
     args.output.mkdir(parents=True, exist_ok=True)
     globals()[args.step](args)
