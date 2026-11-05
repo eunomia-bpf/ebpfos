@@ -2486,3 +2486,54 @@ final manifest is needed. Finished owned node scratch is removed. Next is
 that complete Source/AOT build, then the unlocked complete transaction with
 at least12GB available. Full-image publication/restoration, per-scope selection
 and a new whole-transaction peak remain unmeasured.
+
+
+## Preserve interrupted Source memory receipts, 2026-11-05
+
+The matching full Source build resumed through the existing CLI with its
+16-worker default and22GB available. It completed2391 units, all compiled,
+before the Workspace container was OOM-killed at07:13:14UTC. The container
+restarted at07:13:19UTC, retaining the same Pod/PVC. No complete AOT transaction
+had started and no final compilation manifest was published. The root job
+was already paused after available memory fell to3GB; its active compiler
+children were allowed to finish. A subsequent sample showed11GB available.
+Other substantial jobs were active, but these observations do not establish
+the exact trigger or causal attribution. The Source aggregate peak is unknown.
+The local infrastructure incident is recorded in
+agent-sight/server-manage, incident-logs/2026-11-05-ebpfos-workspace-oom.md.
+
+Node Ready and Workspace execution recovered without a host reboot or manual
+restart. The declared Workspace bootstrap restored its toolchain; no host,
+Pod, storage, permission, scheduling or resource configuration was changed by
+LIVE. Source inputs, compiler snapshots and completed Source journal remain
+on the PVC. The interrupted journal and container termination facts are
+retained under results/live-scope/current-rungs/peak-receipt.
+
+The existing compile_source RSS observer previously retained its peak only
+in RAM, writing compilation-metrics.json in the finalizer. The OOM therefore
+removed the observation needed to diagnose the attempt. Commit1ca3bf23a4
+moves that same writer into the existing observer, atomically replacing the
+same JSON file after each one-second sample and taking a final sample on
+normal/error completion. The schema, sample interval and compiler decisions
+are unchanged. No check, refusal, resource cap, new report path or module is
+added. The interrupted record remains explicitly complete=false.
+
+The existing header-layout KVM check now starts the real compiler CLI in a
+fresh output directory, waits for its first atomic receipt, then kills its
+own process group. Commit570da0693a requires an actual SIGKILL return code,
+so an ordinary CLI error cannot satisfy this control. The receipt survives
+with complete=false and peak_job_rss_bytes27267072. Normal compilation and
+its retained-IR retry also pass; the final retry receipt has complete=true,
+peak_job_rss_bytes48394240 and wall_seconds0.083219. These are one-second
+sampled RSS observations for this focused control, not a full Source or
+transaction peak. The two current Native header layouts and the actual
+compiled execution agree in KVM. The existing test passes27.62s; no test
+node was added. Independent read-only review finds no remaining blocker after
+the SIGKILL assertion; production growth is five lines and test growth25.
+
+Finished owned node scratch is removed. This step repairs interruption
+evidence, not the OOM's unestablished cause or a measured memory reduction.
+Next is resuming the complete matching Source build from its keyed journal,
+then full AOT preparation/export/link and the unlocked complete transaction
+with at least12GB available before each heavy phase. Full-image publication,
+restoration, per-scope selection and the M4 definition number remain pending.
