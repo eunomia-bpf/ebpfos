@@ -173,6 +173,27 @@ def boots(args):
             print(args.case.upper(), records[-1], flush=True)
 
 
+def disassemble_capture(args, path):
+    captured = gzip.decompress(path.read_bytes())
+    entry,base,token,error = struct.unpack_from('<QQIi',captured)
+    binary = args.scratch/'disassembly'/(path.parent.parent.name+'-'+path.name.removesuffix('.gz'))
+    binary.parent.mkdir(parents=True,exist_ok=True);binary.write_bytes(captured[40:552])
+    log = path.with_name(path.name.replace('.bin.gz','.disassembly.txt'))
+    command(['objdump','-D','-b','binary','-m','i386:x86-64','--insn-width=16',
+             '--adjust-vma='+str(base),str(binary)],log)
+    code = {};end = base
+    for line in log.read_text().splitlines():
+        parts = line.split(chr(9))
+        if len(parts)<3:continue
+        address = int(parts[0].strip().rstrip(':'),16)
+        raw = bytes.fromhex(parts[1]);operation = parts[2].strip().split(None,1)
+        mnemonic = operation[0];operands = operation[1] if len(operation)>1 else ''
+        if mnemonic == 'int3':end = address;break
+        code[address] = (mnemonic,operands,address+len(raw));end = address+len(raw)
+    binary.unlink()
+    return captured,base,token,code,end
+
+
 def inspect_stubs(args):
     """Count task paths from captured bytes decoded by the system objdump."""
     output = args.output.resolve();cohort = str(output.relative_to(ROOT))
@@ -184,22 +205,7 @@ def inspect_stubs(args):
         mode = path.name.split('-',2)[2].split('.')[0]
         if mode not in ('unselected','selected_first','selected_last'):continue
         versions = int(path.name.split('-')[1][1:])
-        captured = gzip.decompress(path.read_bytes())
-        entry,base,token,error = struct.unpack_from('<QQIi',captured)
-        binary = args.scratch/'disassembly'/(path.parent.parent.name+'-'+path.name.removesuffix('.gz'))
-        binary.parent.mkdir(parents=True,exist_ok=True);binary.write_bytes(captured[40:552])
-        log = path.with_name(path.name.replace('.bin.gz','.disassembly.txt'))
-        command(['objdump','-D','-b','binary','-m','i386:x86-64','--insn-width=16',
-                 '--adjust-vma='+str(base),str(binary)],log)
-        code = {};end = base
-        for line in log.read_text().splitlines():
-            parts = line.split(chr(9))
-            if len(parts)<3:continue
-            address = int(parts[0].strip().rstrip(':'),16)
-            raw = bytes.fromhex(parts[1]);operation = parts[2].strip().split(None,1)
-            mnemonic = operation[0];operands = operation[1] if len(operation)>1 else ''
-            if mnemonic == 'int3':end = address;break
-            code[address] = (mnemonic,operands,address+len(raw));end = address+len(raw)
+        captured,base,token,code,end = disassemble_capture(args,path)
         pc = base;count = indirect = 0;zero = True;carry = False
         while pc in code:
             mnemonic,operands,next_pc = code[pc];count += 1
@@ -218,7 +224,6 @@ def inspect_stubs(args):
             token=token,case_position=0 if mode=='unselected' else 1 if mode=='selected_first' else versions-1,
             live_cases=versions-1,emitted_bytes=end-base,added_path_instructions=count,
             added_indirect_branches=indirect))
-        binary.unlink()
     with table.open('w',newline='') as stream:
         writer=csv.DictWriter(stream,fieldnames=fields,lineterminator=chr(10))
         writer.writeheader();writer.writerows(rows)
@@ -281,10 +286,53 @@ def collect_dispatch(args):
                           multiplexed=multiplexed,overheads=summary),indent=2))
 
 
+def collect_composites(args):
+    output = args.output.resolve();cohort = str(output.relative_to(ROOT))
+    groups = {};totals = dict(strict_calls=0,load_calls=0,wrong=0,boots=0)
+    def add(route,condition,metric,unit,value):
+        groups.setdefault((route,condition,metric,unit),[]).append(value)
+    for folder in sorted((output/'boots').glob('*/task-entries')):
+        route = args.reference_label if '-baseline' in folder.parent.name else args.candidate_label
+        totals['boots'] += 1
+        with gzip.open(folder/'composites.csv.gz','rt') as stream:events=list(csv.DictReader(stream))
+        for operation in sorted({row['operation'] for row in events}):
+            rows = [row for row in events if row['operation']==operation]
+            add(route,operation,'roundtrip_ns','ns',statistics.median(int(row['nanoseconds']) for row in rows))
+            add(route,operation,'ns_per_update','ns/update',statistics.median(int(row['nanoseconds'])/int(row['updates']) for row in rows))
+            for which in ('first','second'):
+                add(route,operation,which+'_anchor_reuse_fraction','fraction',statistics.mean(int(row[which+'_reused']) for row in rows))
+        with gzip.open(folder/'composite-threads.csv.gz','rt') as stream:threads=list(csv.DictReader(stream))
+        totals['strict_calls'] += sum(int(row['strict_pairs'])*2 for row in threads)
+        totals['load_calls'] += sum(int(row['load_pairs'])*2 for row in threads)
+        totals['wrong'] += sum(int(row['wrong']) for row in threads)
+        add(route,'threads','wrong_returns','calls',sum(int(row['wrong']) for row in threads))
+        add(route,'scope_ids','maximum_observed_id','id',max([int(row['token']) for row in events]+[int(row['token']) for row in threads]))
+        for which in (0,1):
+            original = disassemble_capture(args,folder/('composite-initial-'+str(which)+'.bin.gz'))
+            for phase in ('initial','bound','after-stress','new-body','restored'):
+                decoded = original if phase=='initial' else disassemble_capture(args,folder/('composite-'+phase+'-'+str(which)+'.bin.gz'))
+                blob,base,token,code,end = decoded
+                condition=phase+'/function'+str(which)
+                add(route,condition,'captured_code_bytes','bytes',end-base)
+                add(route,condition,'same_stub_address','bool',int(base==original[1]))
+                add(route,condition,'same_captured_code','bool',int(blob[40:40+end-base]==original[0][40:40+original[4]-original[1]]))
+                add(route,condition,'indirect_branches','instructions',sum(m.startswith(('j','call')) and '*' in o for m,o,_ in code.values()))
+    rows=[]
+    for (route,condition,metric,unit),values in sorted(groups.items()):
+        rows.append(dict(kind='continuation_composite',route=route,condition=condition,metric=metric,unit=unit,
+            samples=len(values),iterations=128 if condition.endswith('_composite') and condition!='first_composite' else 1,
+            value=statistics.median(values),minimum=min(values),maximum=max(values),status='measured',
+            raw=cohort+'/boots',notes='Per-boot medians then median/range across boots. API rounds include lazy user-return binding; phase update counts differ. Anchor reuse alone is not a code-generation counter. Whole-code comparisons use captured extent. cohort='+cohort))
+    write_results(cohort,rows)
+    print(json.dumps(dict(cohort=cohort,totals=totals),indent=2))
+
+
 def collect(args):
     """Extract the paired protocol's measured values, preserving older cohorts."""
     if args.case == 'dispatch':
         return collect_dispatch(args)
+    if args.case == 'composites':
+        return collect_composites(args)
     output = args.output.resolve()
     cohort = str(output.relative_to(ROOT))
     worker = args.case == 'workers'
