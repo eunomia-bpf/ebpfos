@@ -1495,3 +1495,9 @@ Recorded 2026-11-04. MEASURE extends tools/eval to generate the function table f
 > 旧的一些过时信息要不清理?
 
 Recorded 2026-11-05. LAYOUT clears outdated information from living documents; the coordinator tidied the skill and old lane directories.
+
+> 是不是有很多在准备什么和编译? 这部分是不是耗费很多 时间和 token? 不是标准化或者争用也带来问题?
+
+> 你去设计一下完整的目录结构和开发框架, 包括编译框架和编译工具链? 确保只有一条, 工程化也做好. 这个最高优先级
+
+Recorded 2026-11-05. Design in docs/design/engineering.md.
