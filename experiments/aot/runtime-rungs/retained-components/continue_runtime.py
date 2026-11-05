@@ -180,7 +180,7 @@ def finite(inputs, raw, scratch):
         heavy=False)
     entries = json.loads((inputs/'decoder-composed/entries.json').read_text())
     live = inputs/'decoder-sequence-live'
-    prepare([e for e in entries if e['target']=='seq_putc'], live/'core')
+    prepare([e for e in entries if e['target']=='seq_putc'], live/'core', pack_objects=True)
     (live/'module').mkdir(parents=True, exist_ok=True)
     shutil.copyfile(inputs/'sequence-observer/image_source_fixture.ko', live/'module/image_source_fixture.ko')
     shutil.copyfile(inputs/'image-link', live/'image-link')
@@ -193,7 +193,7 @@ def finite(inputs, raw, scratch):
         '-q', 'runtime/tests/test_image_source_kvm.py::test_image_source', '--tb=short'],
         env=environment, minimum_memory=12)
     state = inputs/'decoder-state-live'
-    prepare([e for e in entries if e['target']=='__x64_sys_umask'], state)
+    prepare([e for e in entries if e['target']=='__x64_sys_umask'], state, pack_objects=True)
     config = json.loads((inputs/'state-run.json').read_text())
     config['bundle'] = str(state)
     (inputs/'decoder-state-run.json').write_text(json.dumps(config, indent=2)+'\n')

@@ -193,7 +193,7 @@ def prepare_components(catalog, entries, native, out, *, target_resolver=None,
     (out/'entries.json').write_text(json.dumps(entries, indent=2)+'\n')
     if entries:
         from tools.aot.frames import frames
-        prepare(entries, out, frame_reader=frames)
+        prepare(entries, out, frame_reader=frames, pack_objects=True)
     return entries, native
 
 

@@ -56,6 +56,21 @@ def test_component_object_keeps_entries_and_private_members(tmp_path):
     assert 'unrelated' not in symbols
     assert [entry['target'] for entry in entries] == ['first', 'second']
     assert {entry['census_component_index'] for entry in entries} == {0}
+    prepared = tmp_path/'runtime'
+    prepared.mkdir()
+    (prepared/'old-object.o').symlink_to(entries[0]['object'])
+    image_source.prepare_components(catalog, entries, native, prepared)
+    delivery = json.loads((prepared/'files.json').read_text())
+    assert 'object-0.o.gz' in delivery and 'old-object.o' not in delivery
+    assert 'image.tsv' in delivery and 'functions.tsv' in delivery
+    import gzip
+    runtime_object = tmp_path/'runtime.o'
+    runtime_object.write_bytes(gzip.decompress((prepared/'object-0.o.gz').read_bytes()))
+    runtime_sections = subprocess.check_output(['llvm-readelf-18', '-SW', runtime_object], text=True)
+    assert 'component/first' in runtime_sections and 'component/second' in runtime_sections
+    assert '.BTF' in runtime_sections and '.debug_info' not in runtime_sections
+    assert all(line.split('\t')[0] == 'object-0.o.gz'
+               for line in (prepared/'image.tsv').read_text().splitlines())
     # A completed window is reused explicitly, without invoking extraction or
     # lowering again. It keeps its original global component ordinal.
     resumed, refused = compile_catalog(catalog, ir, output, jobs=1, window=1, resume=True)

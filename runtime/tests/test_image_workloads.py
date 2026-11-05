@@ -49,7 +49,7 @@ def test_cycles_compare_with_their_own_native_output(monkeypatch, tmp_path):
                   bundle=str(bundle), coverage='host_orchestration_fixture', cycles=2, keep_native=True, block_inputs=True,
                   baseline_arms={'reference': {}}, workloads=[dict(name='sample', argv=['true'],
                       timing_csv='measurement.csv', elapsed_field='wall_ns', operations=1)])
-    for mode in ('directory', 'manifest', 'expanded', 'empty-manifest'):
+    for mode in ('directory', 'manifest', 'expanded', 'empty-manifest', 'prepared'):
         observed.clear()
         selected = dict(config)
         if mode != 'directory':
@@ -62,6 +62,8 @@ def test_cycles_compare_with_their_own_native_output(monkeypatch, tmp_path):
             selected['files_manifest'] = str(empty)
         elif mode == 'expanded':
             selected['files'] = {'image/program.o': str(bundle/'program.o')}
+        elif mode == 'prepared':
+            (bundle/'files.json').write_text(declared.read_text())
         rows, comparisons = image_workloads.run(
             selected, tmp_path/('raw-'+mode), tmp_path/('work-'+mode))
         assert observed == ['c00-native', 'c00-linked', 'c00-reference',

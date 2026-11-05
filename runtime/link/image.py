@@ -307,11 +307,13 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
         path = Path(entry['object']).resolve(strict=True)
         objects.setdefault(path, []).append(entry)
     lines, tables = [], []
+    runtime_files = {}
     names = {path: f'object-{index}.o'+('.gz' if pack_objects else '')
              for index, path in enumerate(objects)}
     for index, (path, group) in enumerate(objects.items()):
         obj = names[path]
         destination = out / obj
+        runtime_files[obj] = str(destination)
         if pack_objects:
             pack_object(path, destination)
         elif destination.resolve() == path:
@@ -338,6 +340,7 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
             frames = f'frames-{index}.tsv'
             (out / frames).unlink(missing_ok=True)
             (out / frames).write_text(''.join(f'{name}\t{size}\n' for name, size in sorted(sizes.items())))
+            runtime_files[frames] = str(out / frames)
         for entry in group:
             fields = [obj, entry['program'], entry['target'], entry['tier'], frames]
             if not entry.get('text_target', True):
@@ -384,6 +387,13 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
                 members.append((name, '-', '-', refusal['reason'], '-', 'null'))
     (out/'functions.tsv').unlink(missing_ok=True)
     (out/'functions.tsv').write_text(''.join('\t'.join(row)+'\n' for row in sorted(set(members))))
+    # Delivery follows the prepared transaction, even when its directory also
+    # retains original compiler objects, diagnostics or an older preparation.
+    for name in ('image.tsv', 'functions.tsv', 'operations.tsv'):
+        runtime_files[name] = str(out / name)
+    if authorities:
+        runtime_files['field-authority.tsv'] = str(authority)
+    (out/'files.json').write_text(json.dumps(runtime_files, indent=2)+'\n')
     return plan
 
 

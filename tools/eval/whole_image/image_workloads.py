@@ -60,11 +60,14 @@ def run(config, raw, work):
         # that exact selection and keep them out of native comparison arms.
         declared = {name: path for name, path in files.items() if name.startswith('image/')}
         files = {name: path for name, path in files.items() if name not in declared}
-        if config.get('files_manifest'):
-            prepared = json.loads(Path(config['files_manifest']).read_text())
+        manifest = config.get('files_manifest')
+        if not manifest and not declared and (bundle/'files.json').is_file():
+            manifest = bundle/'files.json'
+        if manifest:
+            prepared = json.loads(Path(manifest).read_text())
             declared.update({'image/'+name: Path(path).resolve()
                              for name, path in prepared.items()})
-        if config.get('files_manifest') or declared:
+        if manifest or declared:
             transaction_files.update(declared)
         else:
             transaction_files.update({'image/'+path.name: path for path in bundle.iterdir() if path.is_file()})
