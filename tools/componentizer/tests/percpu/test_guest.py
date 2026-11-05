@@ -1,5 +1,5 @@
-from tools import toolchain
 """Execute the production per-CPU lowering on each of four guest CPUs."""
+from tools import toolchain
 import argparse
 import csv
 import gzip

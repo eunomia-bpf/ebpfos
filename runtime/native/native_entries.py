@@ -1,8 +1,8 @@
-from tools import toolchain
 """Reserve native entry instructions before Linux's ordinary native link."""
+import sys
+from tools import toolchain
 import gzip
 import json
-import shlex
 import subprocess
 from pathlib import Path
 
@@ -11,7 +11,7 @@ def source_entry_tool(work, helper, run):
     """Use the reservation reader to retain original C ABIs before native IPO."""
     work.mkdir(parents=True, exist_ok=True)
     tool = work/'reserve-entry-slots'
-    toolchain.install('reserve-entry-slots', tool)
+    run('source-entry-abi-tool', [sys.executable, '-m', 'tools.toolchain', 'reserve-entry-slots', '--output', tool])
     return tool
 
 
@@ -19,7 +19,7 @@ def source_type_tool(work, helper, run):
     """Retain selected definitions' actual C pointer types through Clang."""
     work.mkdir(parents=True, exist_ok=True)
     tool=work/'source-declarations.so'
-    toolchain.install('source-declarations.so', tool)
+    run('source-type-tool', [sys.executable, '-m', 'tools.toolchain', 'source-declarations.so', '--output', tool])
     return tool
 
 

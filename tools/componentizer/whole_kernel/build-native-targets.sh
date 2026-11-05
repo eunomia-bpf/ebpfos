@@ -4,5 +4,10 @@ set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
 output=${1:?output required}
 mkdir -p "$(dirname -- "$output")"
-PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}" "${PYTHON:-python3}" -m tools.toolchain native-targets --output "$output"
+if [ -n "${LIBBPF_ARCHIVE:-}" ]; then
+  set -- --library "$LIBBPF_ARCHIVE"
+else
+  set --
+fi
+PYTHONPATH="$root${PYTHONPATH:+:$PYTHONPATH}" "${PYTHON:-python3}" -m tools.toolchain native-targets --output "$output" "$@"
 }

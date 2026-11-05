@@ -1,7 +1,7 @@
-from tools import toolchain
-import shutil
 #!/usr/bin/env python3
 """Compare parsed MUL64r lowering with native x86 mulq."""
+from tools import toolchain
+import shutil
 from pathlib import Path
 import os
 import subprocess

@@ -1,5 +1,5 @@
-from tools import toolchain
 """Compile a local constant record without importing a nonexistent object."""
+from tools import toolchain
 import argparse
 import csv
 import gzip

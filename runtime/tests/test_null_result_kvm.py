@@ -1,5 +1,5 @@
-from tools import toolchain
 """Checked NULL results cross native entries without granting memory access."""
+from tools import toolchain
 import csv
 import gzip
 import io

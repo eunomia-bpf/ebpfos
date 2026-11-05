@@ -1,5 +1,5 @@
-from tools import toolchain
 """Preserve checked result lifetimes without promoting borrowed arguments."""
+from tools import toolchain
 import csv
 import gzip
 import io

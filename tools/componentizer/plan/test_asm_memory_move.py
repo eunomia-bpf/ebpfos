@@ -1,8 +1,8 @@
+#!/usr/bin/env python3
+"""Differentially check MC-lifted ordinary x86 memory stores."""
 from tools import toolchain
 from tests.compiler.run_case import case_directory
 import shutil
-#!/usr/bin/env python3
-"""Differentially check MC-lifted ordinary x86 memory stores."""
 from pathlib import Path
 import os
 import subprocess

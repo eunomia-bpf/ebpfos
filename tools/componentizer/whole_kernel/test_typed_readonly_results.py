@@ -1,5 +1,5 @@
-from tools import toolchain
 """Typed permanent results describe source storage without rewriting its uses."""
+from tools import toolchain
 import csv
 import io
 import subprocess

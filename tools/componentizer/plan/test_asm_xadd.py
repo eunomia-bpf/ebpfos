@@ -1,9 +1,9 @@
+#!/usr/bin/env python3
+"""Check parsed XADD old-value and memory results against native x86."""
 from tools import toolchain
 from tests.compiler.ir import nonempty_assembly
 from tests.compiler.run_case import case_directory
 import shutil
-#!/usr/bin/env python3
-"""Check parsed XADD old-value and memory results against native x86."""
 from pathlib import Path
 import os
 import subprocess

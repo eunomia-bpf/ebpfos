@@ -1,5 +1,5 @@
-from tools import toolchain
 """Renamed C statics bind to and read the real native allocation."""
+from tools import toolchain
 import argparse
 import csv
 import gzip

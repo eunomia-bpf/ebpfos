@@ -1,5 +1,5 @@
-from tools import toolchain
 """Execute pointer stack arguments through native kfunc and callx calls."""
+from tools import toolchain
 import argparse
 import csv
 import gzip

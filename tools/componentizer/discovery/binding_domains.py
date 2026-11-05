@@ -1,6 +1,7 @@
-from tools import toolchain
 #!/usr/bin/env python3
 """Static F2 measurement; no compilation, verification or binding admission claim."""
+import sys
+from tools import toolchain
 import argparse
 from collections import Counter, defaultdict, deque
 import csv
@@ -9,7 +10,6 @@ import hashlib
 import json
 from pathlib import Path
 import re
-import shlex
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -172,7 +172,7 @@ def main():
 
     extractor = args.extractor.resolve() if args.extractor else work/'binding-domains'
     if not args.extractor and not args.resume:
-        toolchain.install('binding-domains', extractor)
+        run('build', [sys.executable, '-m', 'tools.toolchain', 'binding-domains', '--output', extractor], work/'build.stdout')
     graph_file = work/'graph.json'
     if not args.resume or args.extractor:
         run('extract', [extractor, args.ir.resolve()], graph_file)

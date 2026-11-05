@@ -1,5 +1,6 @@
-from tools import toolchain
 """Build resident same-source native versions with the stock Linux image link."""
+import sys
+from tools import toolchain
 import argparse
 import gzip
 import json
@@ -14,7 +15,7 @@ def source_type_metadata(base,source,image,declarations,native_source,pahole,wor
     """Add data-only C declaration types to an existing stock machine object."""
     import shlex
     tool=work/'native-type-witnesses'
-    toolchain.install('native-type-witnesses', tool)
+    run('type-data-compiler', [sys.executable, '-m', 'tools.toolchain', 'native-type-witnesses', '--output', tool])
     bitcode=work/'type-data.bc';aliases=out/'type-labels.tsv'
     run('type-data',[tool,declarations,native_source,image/'vmlinux.o',bitcode,
                      aliases,out/'type-declarations.json'])
@@ -48,7 +49,7 @@ def include_resident_entries(base, source, image, manifest, work, out, run,
     """Bind provider entries too, using aliases after their reserved NOPs."""
     import shlex
     tool=work/'native-entry-bodies'
-    toolchain.install('native-entry-bodies', tool)
+    run('body-compiler', [sys.executable, '-m', 'tools.toolchain', 'native-entry-bodies', '--output', tool, '--kernel-source', source, '--library', base/'tools/bpf/resolve_btfids/libbpf/libbpf.a'])
     contracts=work/'entry-bodies.btf';aliases=out/'body-aliases.tsv';expanded=out/'functions-ready.tsv'
     # The source manifest can itself be the usual readiness destination.
     original=work/'body-source-functions.tsv';shutil.copyfile(manifest,original)
@@ -87,12 +88,12 @@ def complete_contracts(base, source, work, out, run, *, table_ir=None,
     btf_input=native_image/'vmlinux';appended=0
     if table_ir:
         table_tool=work/'complete-table-entry-types'
-        toolchain.install('complete-table-entry-types', table_tool)
+        run('table-type-compiler', [sys.executable, '-m', 'tools.toolchain', 'complete-table-entry-types', '--output', table_tool, '--kernel-source', source, '--library', base/'tools/bpf/resolve_btfids/libbpf/libbpf.a'])
         btf_input=work/'native-table-types.btf'
         run('table-types',[table_tool,table_ir,native_image/'vmlinux',btf_input,out/'table-types.json'])
         appended=json.loads((out/'table-types.json').read_text())['added']
     tool=work/'native-version-btf'
-    toolchain.install('native-version-btf', tool)
+    run('contract-compiler', [sys.executable, '-m', 'tools.toolchain', 'native-version-btf', '--output', tool, '--kernel-source', source, '--library', base/'tools/bpf/resolve_btfids/libbpf/libbpf.a'])
     contracts=work/'native-versions.btf'
     run('source-contracts',[tool,native_ir,btf_input,
         out/'functions.tsv',contracts,out/'contract-copy.json',
@@ -132,7 +133,7 @@ def complete_contracts(base, source, work, out, run, *, table_ir=None,
         for record in (native_image/'inlining').glob('*.yaml'):
             (records/record.name).symlink_to(record.resolve())
     names=work/'native-version-names'
-    toolchain.install('native-version-names', names)
+    run('name-reader-compiler', [sys.executable, '-m', 'tools.toolchain', 'native-version-names', '--output', names])
     run('name-readiness',[names,image/'vmlinux',out/'functions.tsv',
                           out/'functions-ready.tsv',out/'btf-names.csv'])
     return image
@@ -222,7 +223,7 @@ def main(arguments=None):
 
     import shlex
     tool = work/'native-image-versions'
-    toolchain.install('native-image-versions', tool)
+    run('compiler', [sys.executable, '-m', 'tools.toolchain', 'native-image-versions', '--output', tool])
     members = run('archive-members', ['llvm-ar-18', 't', context['archive']]).decode().splitlines()
     reserved = [Path(member) for member in members if Path(member).name == 'reserved.bc']
     def image_command(archive,image,raw):

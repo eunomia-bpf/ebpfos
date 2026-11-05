@@ -1,7 +1,7 @@
-from tools import toolchain
-import shutil
 #!/usr/bin/env python3
 """Compare parsed ADD/ADC carry chains with native x86."""
+from tools import toolchain
+import shutil
 from pathlib import Path
 import os
 import subprocess

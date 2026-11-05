@@ -1,5 +1,5 @@
-from tools import toolchain
 """NULL contracts preserve source instructions and do not erase other results."""
+from tools import toolchain
 import csv
 import io
 import subprocess

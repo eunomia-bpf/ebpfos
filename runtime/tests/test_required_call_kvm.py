@@ -1,5 +1,5 @@
-from tools import toolchain
 """Forward mandatory source memory requirements without changing instructions."""
+from tools import toolchain
 import csv
 import gzip
 import io

@@ -1,5 +1,5 @@
-from tools import toolchain
 """Only an original mandatory scalar output access supplies a source assumption."""
+from tools import toolchain
 import subprocess
 
 SOURCE=r'''

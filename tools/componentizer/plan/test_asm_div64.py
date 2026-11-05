@@ -1,6 +1,6 @@
-from tools import toolchain
 #!/usr/bin/env python3
 """Compare the MC DIV64r lift with native x86 divq on its defined domain."""
+from tools import toolchain
 from pathlib import Path
 from contextlib import nullcontext
 import argparse

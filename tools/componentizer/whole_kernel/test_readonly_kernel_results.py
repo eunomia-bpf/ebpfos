@@ -1,5 +1,5 @@
-from tools import toolchain
 """Permanent result descriptions preserve the existing program-lifetime ABI."""
+from tools import toolchain
 import csv
 import io
 import subprocess

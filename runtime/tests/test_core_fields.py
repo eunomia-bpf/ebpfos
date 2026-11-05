@@ -1,5 +1,5 @@
-from tools import toolchain
 """The compiler emits standard relocations and refuses escaping layouts."""
+from tools import toolchain
 import json
 import subprocess
 

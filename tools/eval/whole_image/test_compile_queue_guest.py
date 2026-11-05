@@ -1,5 +1,5 @@
-from tools import toolchain
 """Execute real compiler outputs made through the cancellable compilation queue."""
+from tools import toolchain
 import argparse
 import csv
 import gzip

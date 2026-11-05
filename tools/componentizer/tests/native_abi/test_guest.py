@@ -1,5 +1,5 @@
-from tools import toolchain
 """Execute the sixth native argument across compiled, kfunc and field calls."""
+from tools import toolchain
 import argparse
 import csv
 import gzip

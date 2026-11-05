@@ -1,5 +1,5 @@
-from tools import toolchain
 """Bind split array storage and compare mutable fixture cells in KVM."""
+from tools import toolchain
 import argparse
 import csv
 import gzip

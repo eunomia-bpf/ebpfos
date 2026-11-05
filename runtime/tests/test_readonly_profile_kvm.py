@@ -1,5 +1,5 @@
-from tools import toolchain
 """A single production emission checks read-only scalar byte profiles."""
+from tools import toolchain
 import csv
 import gzip
 import io

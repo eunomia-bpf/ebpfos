@@ -58,12 +58,9 @@ if(NOT EXISTS "${LLVM_BPF_SOURCE}/BPF.td")
   message(FATAL_ERROR "Set LLVM_BPF_SOURCE to the patched upstream LLVM BPF target directory")
 endif()
 find_program(LLVM_TABLEGEN NAMES llvm-tblgen-18 REQUIRED)
-include_directories(SYSTEM ${LLVM_INCLUDE_DIRS})
-include_directories("${LLVM_BPF_SOURCE}" "${CMAKE_CURRENT_BINARY_DIR}"
-                    "${PROJECT_ROOT}/kernel/tools/lib"
-                    "${PROJECT_ROOT}/tools/componentizer")
-add_definitions(${LLVM_DEFINITIONS})
-add_compile_options(-fno-exceptions)
+set(backend_includes "${LLVM_BPF_SOURCE}" "${CMAKE_CURRENT_BINARY_DIR}"
+                     "${PROJECT_ROOT}/kernel/tools/lib"
+                     "${PROJECT_ROOT}/tools/componentizer")
 set(table_names AsmMatcher AsmWriter CallingConv DAGISel DisassemblerTables
                 InstrInfo MCCodeEmitter RegisterInfo SubtargetInfo GlobalISel RegisterBank)
 set(table_actions asm-matcher asm-writer callingconv dag-isel disassembler
@@ -97,6 +94,12 @@ target_compile_options(LLVMModifiedBPFTarget PRIVATE -O3)
 target_compile_definitions(LLVMModifiedBPFTarget PRIVATE NDEBUG)
 target_compile_options(bpf-codegen PRIVATE -O3)
 target_compile_definitions(bpf-codegen PRIVATE NDEBUG)
+foreach(target LLVMModifiedBPFTarget bpf-codegen)
+  target_include_directories(${target} SYSTEM PRIVATE ${LLVM_INCLUDE_DIRS})
+  target_include_directories(${target} PRIVATE ${backend_includes})
+  target_compile_definitions(${target} PRIVATE ${LLVM_DEFINITIONS})
+  target_compile_options(${target} PRIVATE -fno-exceptions)
+endforeach()
 add_dependencies(bpf-codegen libbpf)
 set_target_properties(bpf-codegen PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 

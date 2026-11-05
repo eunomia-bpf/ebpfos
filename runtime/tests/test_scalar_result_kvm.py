@@ -1,5 +1,5 @@
-from tools import toolchain
 """Complete scalar result objects retain native bounds, lifetime and layout."""
+from tools import toolchain
 import csv
 import gzip
 import io

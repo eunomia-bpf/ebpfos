@@ -1,5 +1,5 @@
-from tools import toolchain
 """Unannotated mandatory source reads impose checked read-only entry regions."""
+from tools import toolchain
 import csv
 import gzip
 import io

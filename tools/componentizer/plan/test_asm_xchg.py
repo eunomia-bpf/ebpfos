@@ -1,9 +1,9 @@
+#!/usr/bin/env python3
+"""Compare MC-lifted XCHG memory exchanges with native x86 instructions."""
 from tools import toolchain
 from tests.compiler.ir import nonempty_assembly
 from tests.compiler.run_case import case_directory
 import shutil
-#!/usr/bin/env python3
-"""Compare MC-lifted XCHG memory exchanges with native x86 instructions."""
 from pathlib import Path
 import os
 import subprocess

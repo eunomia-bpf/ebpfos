@@ -1,5 +1,5 @@
-from tools import toolchain
 """Link native stack-value entries and call their original symbols in KVM."""
+from tools import toolchain
 import argparse
 import csv
 import gzip

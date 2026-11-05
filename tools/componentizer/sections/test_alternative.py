@@ -1,6 +1,6 @@
-from tools import toolchain
 #!/usr/bin/env python3
 """Exercise x86 alt_instr feature and inverted-feature selection natively."""
+from tools import toolchain
 from pathlib import Path
 import os
 import subprocess

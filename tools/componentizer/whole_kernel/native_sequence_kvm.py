@@ -1,11 +1,10 @@
-from tools import toolchain
 """Focused native/BPF comparisons using shared C and LLVM assembly inputs."""
+from tools import toolchain
 import argparse
 import csv
 from datetime import datetime, timezone
 import gzip
 from pathlib import Path
-import shlex
 import shutil
 import subprocess
 import tempfile

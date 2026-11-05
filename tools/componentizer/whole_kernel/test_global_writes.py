@@ -1,5 +1,5 @@
-from tools import toolchain
 """Native symbol write facts stay local to actual source stores."""
+from tools import toolchain
 import subprocess
 
 SOURCE = r'''

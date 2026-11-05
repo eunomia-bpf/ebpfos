@@ -1,6 +1,6 @@
-from tools import toolchain
 #!/usr/bin/env python3
 """One typed-memory KVM control; never a whole-image batch."""
+from tools import toolchain
 import argparse
 import base64
 import gzip
@@ -49,9 +49,9 @@ def test_guest(guest_arguments):
         if rc:
             raise RuntimeError(f'{label} failed: {rc}')
 
-    toolchain.install('libbpf', a.build / 'libbpf/libbpf.a')
-    toolchain.install('typed-memory-prepare', a.build / 'prepare')
-    toolchain.install('typed-memory-control', a.build / 'control')
+    command('libbpf-build', [sys.executable, '-m', 'tools.toolchain', 'libbpf', '--output', a.build / 'libbpf/libbpf.a'])
+    command('prepare-build', [sys.executable, '-m', 'tools.toolchain', 'typed-memory-prepare', '--output', a.build / 'prepare'])
+    command('control-build', [sys.executable, '-m', 'tools.toolchain', 'typed-memory-control', '--output', a.build / 'control'])
     cases = [
         ('chain-trusted', 'device_is_bound', 'trusted'),
         ('chain-untrusted', 'device_is_bound', 'untrusted'),

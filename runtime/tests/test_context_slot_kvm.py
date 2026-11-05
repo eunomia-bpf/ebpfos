@@ -1,5 +1,5 @@
-from tools import toolchain
 """Aligned native context loads retain pointer identity and native byte values."""
+from tools import toolchain
 import csv
 import gzip
 import io

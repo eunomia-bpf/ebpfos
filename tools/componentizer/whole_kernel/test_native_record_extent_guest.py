@@ -1,5 +1,5 @@
-from tools import toolchain
 """Execute the retained native-source layout expressions as ordinary BPF."""
+from tools import toolchain
 import argparse
 import csv
 import gzip

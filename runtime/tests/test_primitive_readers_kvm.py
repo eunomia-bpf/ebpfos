@@ -1,5 +1,5 @@
-from tools import toolchain
 """Original scalar readers gain only upstream fault-safe read permission."""
+from tools import toolchain
 import csv
 import gzip
 import io

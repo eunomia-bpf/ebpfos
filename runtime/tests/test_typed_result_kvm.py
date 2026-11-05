@@ -1,5 +1,5 @@
-from tools import toolchain
 """Core read-only result records keep typed pointer fields and native lifetime."""
+from tools import toolchain
 import csv
 import gzip
 import io

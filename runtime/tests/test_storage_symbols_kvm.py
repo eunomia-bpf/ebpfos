@@ -1,5 +1,5 @@
-from tools import toolchain
 """Original kernel storage through runtime binding and AOT object linking."""
+from tools import toolchain
 import csv
 import gzip
 import io

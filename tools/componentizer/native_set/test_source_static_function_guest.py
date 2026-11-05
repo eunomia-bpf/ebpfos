@@ -1,5 +1,5 @@
-from tools import toolchain
 """Bind an original source import against a real kernel and record both loads."""
+from tools import toolchain
 import argparse
 import csv
 import gzip

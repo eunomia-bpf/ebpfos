@@ -1,5 +1,5 @@
-from tools import toolchain
 """Checked buffer results retain bounds, read-only rights and stable storage."""
+from tools import toolchain
 import csv
 import gzip
 import io

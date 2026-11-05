@@ -1,9 +1,9 @@
+#!/usr/bin/env python3
+"""Compare native x86 CMPXCHG with MC-lifted LLVM IR on matched memory."""
 from tools import toolchain
 from tests.compiler.ir import nonempty_assembly
 from tests.compiler.run_case import case_directory
 import shutil
-#!/usr/bin/env python3
-"""Compare native x86 CMPXCHG with MC-lifted LLVM IR on matched memory."""
 from pathlib import Path
 import os
 import subprocess

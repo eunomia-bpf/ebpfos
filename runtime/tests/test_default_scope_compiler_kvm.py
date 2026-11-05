@@ -1,5 +1,5 @@
-from tools import toolchain
 """The production compiler selects E; native and BPF wait for the same producer."""
+from tools import toolchain
 import csv
 import gzip
 import io

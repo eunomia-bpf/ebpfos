@@ -1,7 +1,7 @@
-from tools import toolchain
-import shutil
 #!/usr/bin/env python3
 """MC wrapper proof, exclusions, native random differentials and BPF codegen."""
+from tools import toolchain
+import shutil
 import argparse
 import csv
 import os

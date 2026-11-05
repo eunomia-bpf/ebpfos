@@ -1,5 +1,5 @@
-from tools import toolchain
 """Compare the shared constant/dynamic overlap lowering with native memmove."""
+from tools import toolchain
 import gzip
 import os
 from pathlib import Path

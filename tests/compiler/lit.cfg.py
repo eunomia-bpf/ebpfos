@@ -1,5 +1,5 @@
-from tools import toolchain
 """LLVM pass tests run by make test."""
+from tools import toolchain
 import os
 import json
 from pathlib import Path

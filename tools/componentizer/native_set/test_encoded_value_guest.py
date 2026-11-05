@@ -1,5 +1,5 @@
-from tools import toolchain
 """Execute storage-width normalization against separate native C in KVM."""
+from tools import toolchain
 import argparse
 import csv
 import gzip

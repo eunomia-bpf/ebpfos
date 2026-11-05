@@ -1,6 +1,6 @@
+"""Compiler-artifact dependencies, including cached and archived WK objects."""
 from tools import toolchain
 import shutil
-"""Compiler-artifact dependencies, including cached and archived WK objects."""
 import csv
 import gzip
 import io

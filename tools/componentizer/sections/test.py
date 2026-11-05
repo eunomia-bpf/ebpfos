@@ -1,4 +1,3 @@
-from tools import toolchain
 #!/usr/bin/env python3
 """Differential test for the section-convention pass (U).
 
@@ -15,6 +14,7 @@ The first two compare the original and selected templates on the host.
 Fault accesses remain explicit source operations until their idiom is proved.
 Host comparisons are diagnostics; they establish no KVM admission or execution.
 """
+from tools import toolchain
 from pathlib import Path
 import os
 import subprocess

@@ -1,5 +1,5 @@
-from tools import toolchain
 """The shared compiler binds retained KOperation calls before instruction selection."""
+from tools import toolchain
 import csv
 import io
 import os

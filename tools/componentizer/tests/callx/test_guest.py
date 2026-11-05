@@ -1,5 +1,5 @@
-from tools import toolchain
 """Compile ordinary indirect calls and execute their field prototypes in KVM."""
+from tools import toolchain
 import argparse
 import csv
 import gzip

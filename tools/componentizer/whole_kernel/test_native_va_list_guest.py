@@ -1,5 +1,5 @@
-from tools import toolchain
 """Compare lowered native va_list operations with a real variadic C caller."""
+from tools import toolchain
 import argparse
 import csv
 import gzip

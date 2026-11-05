@@ -1,5 +1,5 @@
-from tools import toolchain
 """Finite source offsets keep original indexed reads within checked regions."""
+from tools import toolchain
 import csv
 import gzip
 import io

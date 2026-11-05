@@ -1,5 +1,5 @@
-from tools import toolchain
 """Load compiler-tagged scalar writes through actual kernel-BTF pointers."""
+from tools import toolchain
 import csv
 import gzip
 import io

@@ -1,5 +1,5 @@
-from tools import toolchain
 """Verified source stores retain native storage, bounds and function authority."""
+from tools import toolchain
 import csv
 import gzip
 import io

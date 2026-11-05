@@ -1,5 +1,5 @@
-from tools import toolchain
 """Binding discovery follows types rather than a list of Linux interfaces."""
+from tools import toolchain
 import json
 from pathlib import Path
 import shutil

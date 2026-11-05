@@ -1,6 +1,6 @@
-from tools import toolchain
 #!/usr/bin/env python3
 """Exercise live address observations and publication refusals on host inputs."""
+from tools import toolchain
 import argparse
 import gzip
 import json

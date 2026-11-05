@@ -1,5 +1,5 @@
-from tools import toolchain
 """A sixth argument survives a nested call that changes its native register."""
+from tools import toolchain
 import argparse
 import csv
 import gzip

@@ -1,5 +1,5 @@
-from tools import toolchain
 """Keep linker addresses scalar while compiling all source uses unchanged."""
+from tools import toolchain
 import argparse,csv,gzip,io,subprocess
 from pathlib import Path
 import pytest

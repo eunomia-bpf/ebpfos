@@ -1,5 +1,5 @@
-from tools import toolchain
 """Native and compiled readers use the same original boot capture cells."""
+from tools import toolchain
 import argparse
 import csv
 import gzip

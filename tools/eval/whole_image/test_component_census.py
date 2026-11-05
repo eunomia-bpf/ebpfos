@@ -1,5 +1,5 @@
-from tools import toolchain
 """Component failures, private copies and tier attribution use real products."""
+from tools import toolchain
 import subprocess
 import pytest
 

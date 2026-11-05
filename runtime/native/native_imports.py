@@ -1,8 +1,8 @@
-from tools import toolchain
 """Expose unchanged source functions through ordinary Linux GPL exports."""
+import sys
+from tools import toolchain
 import gzip
 import json
-import shlex
 import shutil
 import subprocess
 from collections import defaultdict
@@ -29,7 +29,7 @@ def prepare_sources(functions, rows, base, source, work, out, tool_source, run, 
     expected_exports={row.get('function',row.get('variable')) for row in exports}
     work.mkdir(parents=True,exist_ok=True)
     tool=work/'native-imports'
-    toolchain.install('native-imports', tool)
+    run('native-import-tool', [sys.executable, '-m', 'tools.toolchain', 'native-imports', '--output', tool])
     imports=[];exported=[]
     for index,(member,names) in enumerate(sorted(groups.items())):
         target=source/member.with_suffix('.c')

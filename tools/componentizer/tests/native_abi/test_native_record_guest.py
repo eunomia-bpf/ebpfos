@@ -1,5 +1,5 @@
-from tools import toolchain
 """Execute prototype-typed native record results through kfuncs and callx in KVM."""
+from tools import toolchain
 import argparse
 import csv
 import gzip

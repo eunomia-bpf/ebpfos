@@ -1,5 +1,5 @@
-from tools import toolchain
 """Execute native stack arguments and hidden result buffers in a real guest."""
+from tools import toolchain
 import argparse
 import csv
 import gzip

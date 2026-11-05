@@ -1,5 +1,5 @@
-from tools import toolchain
 """A fresh configured source set reaches the ordinary compiler without a census."""
+from tools import toolchain
 import json
 import csv
 import os

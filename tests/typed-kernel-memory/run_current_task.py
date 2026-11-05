@@ -1,6 +1,6 @@
-from tools import toolchain
 #!/usr/bin/env python3
 """Two read-only four-vCPU canonical KVM guests; never a whole-image run."""
+from tools import toolchain
 import base64
 import argparse
 import gzip
@@ -36,11 +36,11 @@ def prepare(btf):
         (OUT/'build-commands.json').write_text(json.dumps(commands,indent=2)+'\n')
     BUILD.mkdir(parents=True,exist_ok=True)
     (BUILD/'libbpf').mkdir(exist_ok=True)
-    toolchain.install('libbpf', BUILD / 'libbpf/libbpf.a')
+    run('libbpf', [sys.executable, '-m', 'tools.toolchain', 'libbpf', '--output', BUILD / 'libbpf/libbpf.a'])
     library=BUILD/'libbpf/libbpf.a'
     link=[library,'-lelf','-lz','-lzstd']
-    toolchain.install('typed-memory-prepare', BUILD / 'prepare')
-    toolchain.install('typed-memory-current-task', BUILD / 'control')
+    run('prepare-build', [sys.executable, '-m', 'tools.toolchain', 'typed-memory-prepare', '--output', BUILD / 'prepare'])
+    run('loader-build', [sys.executable, '-m', 'tools.toolchain', 'typed-memory-current-task', '--output', BUILD / 'control'])
     run('source-extract',['llvm-extract-18','--func=task_prio',
         canonical/'linked-ir.bc','-o',BUILD/'paired.source.bc'])
     run('native-prepare',[BUILD/'prepare',BUILD/'paired.source.bc','task_prio','native-task',BUILD/'native.bc'])

@@ -1,5 +1,5 @@
-from tools import toolchain
 """Read-only record interfaces keep typed fields and reject write/trust escalation."""
+from tools import toolchain
 import csv
 import gzip
 import io

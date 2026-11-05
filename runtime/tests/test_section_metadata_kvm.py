@@ -1,5 +1,5 @@
-from tools import toolchain
 """Export sectioned source bodies with the real kernel JIT, link and execute."""
+from tools import toolchain
 import gzip
 import json
 import os

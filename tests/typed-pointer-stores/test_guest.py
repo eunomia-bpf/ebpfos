@@ -1,6 +1,6 @@
-from tools import toolchain
 #!/usr/bin/env python3
 """One typed-memory KVM control; never a whole-image batch."""
+from tools import toolchain
 import argparse
 import base64
 import gzip
@@ -54,11 +54,11 @@ def test_guest(guest_arguments):
             raise RuntimeError(f'{label} failed: {rc}')
 
     if not a.prepared:
-      toolchain.install('libbpf', a.build / 'libbpf/libbpf.a')
-      toolchain.install('typed-memory-prepare', a.build / 'prepare')
-      toolchain.install('field-authority.o', a.build / 'field-authority.o')
-      toolchain.install('field-authority-load.o', a.build / 'field-authority-load.o')
-      toolchain.install('typed-pointer-control', a.build / 'control')
+      command('libbpf-build', [sys.executable, '-m', 'tools.toolchain', 'libbpf', '--output', a.build / 'libbpf/libbpf.a'])
+      command('prepare-build', [sys.executable, '-m', 'tools.toolchain', 'typed-memory-prepare', '--output', a.build / 'prepare'])
+      command('field-authority-build', [sys.executable, '-m', 'tools.toolchain', 'field-authority.o', '--output', a.build / 'field-authority.o'])
+      command('field-authority-load-build', [sys.executable, '-m', 'tools.toolchain', 'field-authority-load.o', '--output', a.build / 'field-authority-load.o'])
+      command('control-build', [sys.executable, '-m', 'tools.toolchain', 'typed-pointer-control', '--output', a.build / 'control'])
     cases = [
         ('chain-trusted', 'device_is_bound', 'trusted'),
         ('chain-untrusted', 'device_is_bound', 'untrusted'),

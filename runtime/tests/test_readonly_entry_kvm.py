@@ -1,5 +1,5 @@
-from tools import toolchain
 """Permanent read-only results cross real native entries without map lifetimes."""
+from tools import toolchain
 import csv
 import io
 import gzip

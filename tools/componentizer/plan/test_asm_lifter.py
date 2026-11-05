@@ -1,5 +1,3 @@
-from tools import toolchain
-import shutil
 #!/usr/bin/env python3
 """Compare native x86 inline asm with the same module after MC opcode lifting.
 
@@ -7,6 +5,8 @@ Every fixture is a real inline-asm template the lifter accepts; the native
 module is the identical template with the function renamed, so a mismatch is a
 defect in the lifter, reported with the exact failing input.
 """
+from tools import toolchain
+import shutil
 from pathlib import Path
 import os
 import subprocess

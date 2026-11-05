@@ -1,5 +1,5 @@
-from tools import toolchain
 """Compile ownership from source, then verify and execute with its emitted tag."""
+from tools import toolchain
 import csv
 import gzip
 import io

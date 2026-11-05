@@ -1,6 +1,6 @@
+"""The identity link must retain local calls, data references and init tables."""
 from tools import toolchain
 import shutil
-"""The identity link must retain local calls, data references and init tables."""
 from pathlib import Path
 import csv
 import subprocess

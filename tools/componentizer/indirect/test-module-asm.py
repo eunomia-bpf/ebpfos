@@ -1,7 +1,7 @@
-from tools import toolchain
-import shutil
 #!/usr/bin/env python3
 """Host diagnostic for LLVM MC module-assembly return effects (no KVM claim)."""
+from tools import toolchain
+import shutil
 import argparse
 import os
 from pathlib import Path

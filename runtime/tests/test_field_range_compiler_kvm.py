@@ -1,5 +1,5 @@
-from tools import toolchain
 """Check whole-source range emission before adding its verifier consumer."""
+from tools import toolchain
 import csv
 import gzip
 import io

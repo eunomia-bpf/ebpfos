@@ -1,5 +1,5 @@
-from tools import toolchain
 """Read an initialized Linux flexible allocation in place, against native C."""
+from tools import toolchain
 import argparse
 import csv
 import gzip

@@ -1,5 +1,5 @@
-from tools import toolchain
 """Checked results retain in-place permanent kernel data, never init storage."""
+from tools import toolchain
 import csv
 import gzip
 import io

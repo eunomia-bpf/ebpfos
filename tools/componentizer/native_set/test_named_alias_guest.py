@@ -1,5 +1,5 @@
-from tools import toolchain
 """Bind a named object retained with anonymous ConstantMerge debug data."""
+from tools import toolchain
 import argparse
 import csv
 import gzip
