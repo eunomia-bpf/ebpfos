@@ -159,3 +159,9 @@ retired-resume-recipe-selected-source,pass,2.009923261590302,results/link-runtim
 retired-resume-recipe-composition,pass,8.988748439587653,results/link-runtime-legacy-recipe-20261105/compose-status.json
 retired-resume-recipe-global-sequence,pass,44.18544923327863,results/link-runtime-legacy-recipe-20261105/sequence-kvm-status.json
 retired-resume-recipe-global-state,pass,41.02757965680212,results/link-runtime-legacy-recipe-20261105/state-kvm-status.json
+compiled-bpf-code-model-before,fail,6396.745047726668,results/link-kop-first-decoder-20261104/full-compose-previous-001/full-compose-status.json
+compiled-bpf-code-model-host-initial,fail,34.10,results/link-runtime-code-model-20261105/host-before.log
+compiled-bpf-code-model-kvm-setup-initial,fail,7.10,results/link-runtime-code-model-20261105/kvm.xml
+compiled-bpf-code-model-host,pass,27.91,results/link-runtime-code-model-20261105/host-final.json
+compiled-bpf-code-model-linux-component,pass,,results/link-runtime-code-model-20261105/component-replay.json
+compiled-bpf-code-model-private-callee-kvm,pass,39.77,results/link-runtime-code-model-20261105/kvm-final.xml

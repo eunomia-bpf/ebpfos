@@ -548,6 +548,11 @@ static std::unique_ptr<Module> readUnits(LLVMContext &context,
     pipeline.run(*unit, modules);
     modules.clear();
     if(CompiledUnits) {
+      // Native PI/kernel address models have already been lowered. BPF
+      // composition uses one bytecode model across those source units.
+      if (Triple(unit->getTargetTriple()).isBPF())
+        unit->setModuleFlag(Module::Override, "Code Model", ConstantAsMetadata::get(
+            ConstantInt::get(Type::getInt32Ty(context), CodeModel::Small)));
       // A .ksyms declaration already denotes a kernel symbol, even when
       // another selected source unit implements the same symbol. Preserve
       // that binding across LLVM's declaration/definition coalescing. Only

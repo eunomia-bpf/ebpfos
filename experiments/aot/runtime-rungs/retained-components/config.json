@@ -264,6 +264,14 @@
     "guest_memory_mib": 2048,
     "scope": "Discard the retired lower-level resume recipe field; normal compilation and finite global KVM publication/restoration pass. Complete Source/catalog pass; full component composition retry active without the test lock, with 12GiB preflight. No complete acceptance or measurement."
   },
+  "compiled_bpf_code_model_20261105": {
+    "raw": "results/link-runtime-code-model-20261105",
+    "complete_raw": "results/link-kop-first-decoder-20261104",
+    "inputs": "/workspaces/nums-inputs/build/runtime-native-ftrace",
+    "guest_kernel": "/workspaces/nums-inputs/build/runtime-native/native.bzImage",
+    "guest_memory_mib": 2048,
+    "scope": "Canonicalize inherited native Code Model flags for compiled BPF units. Actual failed component composes; existing host and private-callee KVM checks pass. Complete retry active, no full acceptance or measurement."
+  },
   "native1_ftrace_global_probe_20261104": {
     "raw": "results/link-native1-ftrace-20261104",
     "inputs": "/workspaces/nums-inputs/build/runtime-native-ftrace",

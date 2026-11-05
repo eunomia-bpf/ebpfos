@@ -648,3 +648,24 @@ The existing image-source command now discards that retired configuration field 
 | Global state publication/detach and native workload parity | Pass,41.0276s outer invocation | same run, `state-kvm-status.json`, `state-kvm/comparison.csv` |
 
 Limits and conclusion: retained recipes no longer stop the runtime route at the retired option, and the complete retry has entered real component compilation using the completed Source/catalog outputs. The repeated finite checks remain finite; they do not establish complete publication or inline-holder closure. The complete retry is still running, and no full KVM pass or measurement is claimed. The original native/Source capture, final lowered units, objects and diagnostics are retained; regenerable per-unit extraction copies were retired after their Source job finished. LIVE retains AOT live replacement and MEASURE retains the six numbers.
+
+## Native code-model flags in compiled BPF composition, 2026-11-05
+
+Question: can the runtime compose successfully emitted BPF bodies from main-kernel and position-independent startup Source without treating their inherited native code models as incompatible bytecode?
+
+Setup: the complete matching Native1-derived run passes Source emission and catalog discovery, then enters real retained-unit composition after the legacy-recipe repair. The next actual failure is LLVM's `linking module flags 'Code Model': IDs have conflicting values`: `early_setup_idt` joins `__pi_startup_64_load_idt` and `native_load_idt`, whose successful BPF products originate in different native code models. The failure is in composition; no guest load or publication is inferred.
+
+The existing component linker now sets the module flag to the same small code model for every compiled BPF unit before linking. It uses LLVM's existing flag replacement API, not an additional compatibility test. Native IR linking and the original native capture remain unchanged. A first attempt using the generic code-model setter leaves the flag conflict in place; the focused host fixture and guest setup both expose it. Replacing the actual module flag fixes both. No verifier, compiler refusal, runtime invocation check, limit or function-specific production exception is added.
+
+The existing function-unit host case now includes BPF units carrying different native model flags. The existing retained private-callee KVM fixture likewise carries differing flags and still checks real exported/JIT execution against separately compiled native code. Its guest uses2048MiB after a fresh12GiB preflight. An exact host replay of the previously failing Linux component also succeeds using the retained lowered units. It does not execute privileged early IDT setup in the guest.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Complete composition after recipe repair | LLVM module-flag conflict,6396.7450s | `results/link-kop-first-decoder-20261104/full-compose-previous-001/`, retained `component-8213/compose.log` |
+| Initial generic-setter host control | Same conflict,34.10s lit window | `results/link-runtime-code-model-20261105/host-before.log` |
+| Initial guest setup | Same composition error before KVM,7.10s pytest window | same run, `kvm.xml` |
+| Flag replacement, focused host case | Pass,27.91s lit window | same run, `host-final.json` |
+| Actual previously failing Linux component | Composition passes | same run, `component-replay.json` |
+| Flag replacement, real retained private-callee KVM | Pass,39.77s pytest window; native/JIT results agree | same run, `kvm-final.xml`, `kvm-final/guest-import-closure/` |
+
+Limits and conclusion: native machine-code model differences no longer prevent compiled BPF composition. The failing real component and focused native/JIT execution pass, and the sole complete retry is active again without the test lock. Complete loading, global publication and inline-holder closure remain pending; no complete acceptance or measurement is claimed. Final lowered units and composed objects remain available. Standalone Source backend objects can be regenerated with the existing `--reemit-codegen` path; their retirement recipe is retained under the owned input rebuild directory. A separate shared staged design-file conflict currently prevents pushing the latest local commits; the Git helper leaves that protected file and foreign edits intact.

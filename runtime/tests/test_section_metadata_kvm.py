@@ -265,7 +265,9 @@ declare i64 @inline_add(i64) alwaysinline
     for name,body in [('root',caller),('helper',provider),('stack_view',pointer),('idle_view',idle)]:
         folder=compiled/name;folder.mkdir()
         ir=folder/'input.ll';ir.write_text('target triple = "bpf"\n'
-            'target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"\n'+body+debug)
+            'target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"\n'+body+
+            debug.replace('!llvm.module.flags = !{!1}', '!llvm.module.flags = !{!1, !32}')+
+            '!32 = !{i32 1, !"Code Model", i32 '+('1' if name=='root' else '2')+'}\n')
         subprocess.run(['llvm-as-18',ir,'-o',folder/'lowered.bc'],check=True)
     # A real second compile unit is inlined into the private member before
     # component packaging, as happens in the retained kernel products.
