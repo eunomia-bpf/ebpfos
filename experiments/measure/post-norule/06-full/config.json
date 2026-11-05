@@ -1,6 +1,7 @@
 {
   "staged": true,
   "measurement_rung": "06-full",
+  "input_use": "retained",
   "definitions_manifest": "/workspaces/measure-inputs/build/full-source-20261105/06-full/preparation.json",
   "census": "/workspaces/IMAGE-inputs/build/rung6-source-aot/test_rung_source_compiles_and_0/build/compiled",
   "native_vmlinux": "/workspaces/IMAGE-inputs/06-full/current/native-global-vars.vmlinux",

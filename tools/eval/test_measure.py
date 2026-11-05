@@ -569,6 +569,14 @@ class Measurement(unittest.TestCase):
         self.assertEqual(next(row['evidence'] for row in grouped if row['failure_class'] == 'missing_current_compile_receipt'), 'unrecorded')
         self.assertEqual(next(row['definitions'] for row in grouped if row['failure_class'] == 'jit_errno_95'), 1)
         self.assertEqual(measure.failure_classes([dict(function='f', tier='unknown', cause='image_not_measured')]), [])
+        from tools.eval import function_table
+        token = function_table.ACTIVE.set(dict(repository={}, observations=[dict(kind='stage', input_use='fresh')]))
+        try:
+            identity = function_table.measurement_identity()
+            self.assertEqual(identity['stage_use'], 'fresh')
+            self.assertNotIn('input_use', identity)
+        finally:
+            function_table.ACTIVE.reset(token)
         mismatch = list(measure.definition_rows([dict(id='0', function='f', source_mismatch=True)],
                         dict(f=dict(compiled=True)), [dict(function='f', tier='verified')], {}, booted=True))[0]
         self.assertEqual(mismatch['tier'], 'unknown')

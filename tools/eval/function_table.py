@@ -428,7 +428,7 @@ def measurement_identity():
         return {}
     return dict(repository=state.get('repository', {}),
                 images=[event for event in state['observations'] if event['kind'] == 'guest'],
-                input_use='+'.join(sorted({event['input_use'] for event in state['observations']
+                stage_use='+'.join(sorted({event['input_use'] for event in state['observations']
                                           if 'input_use' in event})) or 'unrecorded')
 
 

@@ -956,6 +956,10 @@ def publish_measurement(config, output, raw, rows, status, error, stage, definit
                    completed_items=completed or [], timestamp=datetime.now(timezone.utc).isoformat())
     from tools.eval.function_table import measurement_identity
     receipt.update(measurement_identity())
+    # Running a fresh metadata command does not rebuild its supplied image,
+    # compiler census or compiled bodies. Cohort freshness is explicit input
+    # metadata; command reuse is recorded separately as stage_use.
+    receipt['input_use'] = config.get('input_use', 'unrecorded')
     runtime_receipt = report/'stages/runtime/result.json'
     if (config.get('runtime') or config.get('live')) and runtime_receipt.exists():
         receipt['runtime_status'] = json.loads(runtime_receipt.read_text())['status']

@@ -71,6 +71,9 @@ failures and unavailable per-definition evidence are distinguished in the
 CSV and analysis. Unattempted boot/live stages are not counted as failures;
 whole-stage command errors remain in `result.json`. This adds no admission
 condition and does not change the six numbers or their counting rules.
+The config's `input_use` records declared cohort freshness (`retained`, `fresh`
+or `unrecorded`). A freshly executed DWARF read does not make a retained
+cohort fresh; command reuse is recorded separately in `stage_use`.
 Raw commands and KVM output stay under `results/measure-<date>/`. The command
 runs again that day only after another schedule item is marked done.
 `--resume` completes reporting the latest attempt using saved stage outcomes;
