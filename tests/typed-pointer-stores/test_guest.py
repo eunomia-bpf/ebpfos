@@ -14,6 +14,7 @@ import time
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from kvm_guest import GuestProcess
+from kvm_guest.command import qemu_command
 
 
 import pytest
@@ -191,10 +192,7 @@ def test_guest(guest_arguments):
                                   cwd=fs, input=listing, capture_output=True, check=True).stdout
         initrd = a.build / (label + '.initramfs.gz')
         initrd.write_bytes(gzip.compress(archive, compresslevel=1))
-        argv = list(map(str, ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host', '-smp', '4',
-                             '-m', '1024', '-kernel', image, '-initrd', initrd,
-                             '-append', 'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init',
-                             '-nographic', '-no-reboot']))
+        argv = qemu_command(image, initrd)
         serial = a.out / (label + '.serial.log')
         with serial.open('w') as log:
             process = GuestProcess(argv, timeout=180, stdout=log, stderr=subprocess.STDOUT)

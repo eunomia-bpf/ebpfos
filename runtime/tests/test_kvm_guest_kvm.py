@@ -12,6 +12,7 @@ import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.kvm_guest import GuestProcess
+from tools.kvm_guest.command import qemu_command
 from runtime.tests.test_kvm_guest import alive, until
 
 
@@ -53,10 +54,8 @@ echo LIFECYCLE_READY
                               input=listing, cwd=fs, capture_output=True, check=True).stdout
         initrd = args.build / (mode + '.gz')
         initrd.write_bytes(gzip.compress(cpio, compresslevel=1))
-        argv = list(map(str, ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host',
-            '-m', '512', '-smp', '1', '-kernel', args.image.resolve(), '-initrd', initrd.resolve(),
-            '-append', 'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init',
-            '-nographic', '-no-reboot']))
+        argv = qemu_command(args.image.resolve(), initrd.resolve(),
+            options=('-enable-kvm', '-cpu', 'host', '-m', '512', '-smp', '1'))
         path = args.out / (mode + '.serial.log')
         pidfile = args.build / 'controller.pid'
         launched = argv

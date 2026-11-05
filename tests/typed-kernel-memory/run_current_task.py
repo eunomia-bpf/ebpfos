@@ -17,6 +17,7 @@ import time
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from kvm_guest import GuestProcess
+from kvm_guest.command import qemu_command
 BUILD = ROOT / '.build/u-current-task-control'
 OUT = ROOT / 'results/u-current-task-control-20261010'
 IMAGE = Path('/workspaces/canonical/20261006-2d3e88d9f/image.bzImage')
@@ -84,10 +85,7 @@ def guest(label):
                              cwd=fs, input=listing, capture_output=True, check=True).stdout
     initrd = BUILD / (label + '.initramfs.gz')
     initrd.write_bytes(gzip.compress(archive, compresslevel=1))
-    argv = list(map(str, ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host', '-smp', '4',
-                          '-m', '1024', '-kernel', IMAGE if label=='native' else BPF_IMAGE, '-initrd', initrd,
-                          '-append', 'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init',
-                          '-nographic', '-no-reboot']))
+    argv = qemu_command(IMAGE if label == 'native' else BPF_IMAGE, initrd)
     (OUT / (label + '-command.json')).write_text(json.dumps(argv))
     serial = OUT / (label + '.serial')
     with serial.open('wb') as stream:

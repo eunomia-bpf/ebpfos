@@ -43,7 +43,7 @@ than a second source of module ownership.
 | Queue frozen source builds and deliver durable completion events | [tools/queue](../tools/queue/) |
 | Run the declared measurement pipeline | [tools/eval/measure.py](../tools/eval/measure.py) |
 | Generate function results from TEST and MEASURE receipts | [tools/eval/function_table.py](../tools/eval/function_table.py), [tools/eval/function_receipts.py](../tools/eval/function_receipts.py) |
-| Transport guest inputs and collect KVM output | [tools/kvm_guest/__init__.py](../tools/kvm_guest/__init__.py) |
+| Build QEMU commands, transport guest inputs and collect KVM output | [tools/kvm_guest/](../tools/kvm_guest/), with shared commands in `command.py` |
 | Run the finite readonly-import qualification | [experiments/aot/liveaot/current-rungs/qualify_readonly.py](../experiments/aot/liveaot/current-rungs/qualify_readonly.py) |
 | Qualify the complete projected-formal class on a finite AOT image | [experiments/aot/liveaot/current-rungs/qualify_projected_formals.py](../experiments/aot/liveaot/current-rungs/qualify_projected_formals.py) |
 
@@ -2110,3 +2110,5 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Launch a bounded guest: python3 -m tools.kvm_guest. | [__main__.py](../tools/kvm_guest/__main__.py) |
 | Hold an immutable result archive while QEMU exports its physical pages. | [export.c](../tools/kvm_guest/export.c) |
 | QEMU physical-memory result export; no guest disk or network driver. | [memory.py](../tools/kvm_guest/memory.py) |
+
+- `tools/toolchain/`: the shared CMake/Ninja host-tool targets and `path(name)` locator; the modified BPF target remains in `tools/componentizer/whole_kernel/llvm_bpf/`.

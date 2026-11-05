@@ -17,6 +17,7 @@ import io
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / 'tools'))
 from kvm_guest import GuestProcess
+from kvm_guest.command import qemu_command
 
 
 def digest(path):
@@ -72,10 +73,7 @@ def main(argv=None):
                              cwd=fs, input=listing, capture_output=True, check=True).stdout
     initrd = work / (args.label + '.initramfs.gz')
     initrd.write_bytes(gzip.compress(archive, compresslevel=1))
-    argv = ['qemu-system-x86_64', '-enable-kvm', '-cpu', 'host', '-smp', '4',
-            '-m', '1024', '-kernel', str(args.image.resolve()), '-initrd', str(initrd),
-            '-append', 'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 init=/init',
-            '-nographic', '-no-reboot']
+    argv = qemu_command(args.image.resolve(), initrd)
     serial = raw / (args.label + '.serial.log')
     start = time.monotonic()
     with serial.open('w') as stream:
