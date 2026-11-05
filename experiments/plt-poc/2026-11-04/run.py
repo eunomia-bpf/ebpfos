@@ -155,8 +155,66 @@ def boots(args):
             print(args.case.upper(), records[-1], flush=True)
 
 
+def write_results(cohort, additions):
+    master = Path(__file__).with_name('results.csv')
+    with master.open(newline='') as stream:
+        reader = csv.DictReader(stream)
+        fields = reader.fieldnames
+        rows = [row for row in reader if 'cohort='+cohort not in row['notes']]
+    with master.open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator=chr(10))
+        writer.writeheader();writer.writerows(rows+additions)
+
+
+def collect_dispatch(args):
+    output = args.output.resolve();cohort = str(output.relative_to(ROOT))
+    groups = {};samples = unavailable = multiplexed = 0
+    for path in sorted((output/'boots').glob('*/*/cost.csv.gz')):
+        route = 'plt_linear' if '-baseline' in str(path.parent.parent) else 'plt_balanced'
+        boot = {}
+        with gzip.open(path, 'rt') as stream:
+            for row in csv.DictReader(stream):
+                samples += 1;unavailable += int(row['perf_error']) != 0
+                multiplexed += row['enabled'] != row['running']
+                for source, metric in [('nanoseconds','ns_per_call'),
+                                       ('retired_instructions','instructions_per_call')]:
+                    key = (row['case'],row['mode'],int(row['versions']),metric)
+                    value = None if source == 'retired_instructions' and int(row['perf_error']) else int(row[source])/int(row['iterations'])
+                    boot.setdefault(key,[]).append(value)
+        medians = {key: None if None in values else statistics.median(values)
+                   for key,values in boot.items()}
+        for key,value in medians.items():
+            groups.setdefault((route,*key),[]).append(value)
+        for case in ('source_function','unrelated_function'):
+            for mode in ('unselected','selected_first','selected_last'):
+                control = ('direct_first' if mode == 'selected_first' else 'direct_last') if case == 'source_function' and mode != 'unselected' else 'native'
+                for versions in (2,4,16):
+                    for metric in ('ns_per_call','instructions_per_call'):
+                        selected = (case,mode,versions,metric);direct = (case,control,versions,metric)
+                        if selected not in medians or direct not in medians:continue
+                        value = None if medians[selected] is None or medians[direct] is None else medians[selected]-medians[direct]
+                        groups.setdefault((route,case,mode,versions,'overhead_'+metric),[]).append(value)
+    rows = [];summary = []
+    for (route,case,mode,versions,metric),values in sorted(groups.items()):
+        measured = None not in values
+        row = dict(kind='continuation_dispatch',route=route,condition='v'+str(versions)+'/'+case+'/'+mode,
+            metric=metric,unit='ns/call' if metric.endswith('ns_per_call') else 'instructions/call',
+            samples=len(values),iterations=1000000,value=statistics.median(values) if measured else '',
+            minimum=min(values) if measured else '',maximum=max(values) if measured else '',
+            status='measured' if measured else 'not measured',raw=cohort+'/boots',
+            notes='Median of eight trials within each boot, then median/range of boot medians. Overheads subtract same-boot same-body direct controls, or native for unselected/unrelated. Shared host. cohort='+cohort)
+        rows.append(row)
+        if case == 'source_function' and metric.startswith('overhead_'):
+            summary.append({key:row[key] for key in ('route','condition','metric','value','minimum','maximum')})
+    write_results(cohort, rows)
+    print(json.dumps(dict(cohort=cohort,samples=samples,pmu_unavailable=unavailable,
+                          multiplexed=multiplexed,overheads=summary),indent=2))
+
+
 def collect(args):
     """Extract the paired protocol's measured values, preserving older cohorts."""
+    if args.case == 'dispatch':
+        return collect_dispatch(args)
     output = args.output.resolve()
     cohort = str(output.relative_to(ROOT))
     worker = args.case == 'workers'
@@ -173,11 +231,7 @@ def collect(args):
                 totals['native'] += int(row['native_calls' if worker else 'native_returns'])
                 totals['selected'] += int(row['selected_calls' if worker else 'selected_returns'])
                 totals['wrong'] += int(row['other_calls' if worker else 'wrong'])
-    master = Path(__file__).with_name('results.csv')
-    with master.open(newline='') as stream:
-        reader = csv.DictReader(stream)
-        fields = reader.fieldnames
-        rows = [row for row in reader if 'cohort='+cohort not in row['notes']]
+    rows = []
     notes = ('Absolute instrumented callback-loop costs; different native/BPF bodies. '
              if worker else 'Batch64 real FSYNC requests; different native/BPF bodies. ')
     notes += 'Whole-guest kernel PMU; shared host; not isolated dispatch overhead. cohort='+cohort
@@ -197,9 +251,7 @@ def collect(args):
                 minimum=min(values) if measured else '', maximum=max(values) if measured else '',
                 status=('pass' if max(values) == 0 else 'miss') if metric == 'unexpected_returns' else ('measured' if measured else 'not measured'),
                 raw=cohort+'/boots', notes=notes))
-    with master.open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator=chr(10))
-        writer.writeheader();writer.writerows(rows)
+    write_results(cohort, rows)
     print(json.dumps(dict(cohort=cohort, cells=sum(len(v) for v in groups.values()),
                           groups=len(groups), totals=totals), indent=2))
 
