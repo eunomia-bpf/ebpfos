@@ -1,7 +1,6 @@
 """Thin Pueue adapter for frozen builds, resource admission and lane wake-up."""
 import base64
 import ctypes
-import fcntl
 import hashlib
 import json
 import os
@@ -29,7 +28,7 @@ def client(home, *args):
 def start(home=HOME):
     home = Path(home)
     home.mkdir(parents=True, exist_ok=True)
-    with file_lock(home/'submit.lock') as lock:
+    with file_lock(home/'submit.lock'):
         try:
             return json.loads(client(home, 'status', '--json'))
         except subprocess.CalledProcessError:
@@ -71,7 +70,7 @@ def submit(spec, *, home=HOME, lane=None):
     encoded = json.dumps(spec, sort_keys=True)
     key = hashlib.sha256(encoded.encode()).hexdigest()
     home = Path(home)
-    with file_lock(home/'submit.lock') as lock:
+    with file_lock(home/'submit.lock'):
         tasks = json.loads(client(home, 'status', '--json'))['tasks']
         for identity, task in tasks.items():
             if task['label'] == key and 'Done' not in task['status']:
@@ -125,7 +124,7 @@ def run(request, home=HOME):
     home, request = Path(home), Path(request)
     spec = json.loads(request.read_text())
     key, trial = spec['key'], request.parent
-    with file_lock(home/key/'run.lock') as lock:
+    with file_lock(home/key/'run.lock'):
         while True:
             memory = subprocess.check_output(['free', '-g'], text=True)
             free = int(memory.splitlines()[1].split()[-1])

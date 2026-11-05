@@ -3,7 +3,6 @@ import argparse
 import ast
 from contextvars import ContextVar
 import csv
-import fcntl
 import gzip
 import json
 import os
@@ -493,7 +492,7 @@ def refresh(root=ROOT, output=None, *, importing=False):
     output = Path(output) if output else root/'docs/function-status.md'
     lock = root/'.build/function-table.lock'
     lock.parent.mkdir(parents=True, exist_ok=True)
-    with file_lock(lock) as stream:
+    with file_lock(lock):
         text = render(root, output, read_receipts(root, importing=importing))
         if not output.exists() or output.read_text() != text:
             atomic(output, text)

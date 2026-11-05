@@ -78,7 +78,7 @@ def save(path, state):
 def locked(root):
     path = state_path(root)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with file_lock(path.with_suffix('.lock')) as stream:
+    with file_lock(path.with_suffix('.lock')):
         yield path
 
 

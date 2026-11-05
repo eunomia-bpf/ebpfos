@@ -1,4 +1,4 @@
-"""Shared command output and managed worker maps."""
+"""Shared host I/O and worker lifetimes."""
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 import gzip

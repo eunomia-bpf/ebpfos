@@ -5,7 +5,6 @@ Each command can name a different committed source revision. Canonical inputs
 are borrowed; only source trees and generated tools occupy node scratch.
 """
 import argparse
-import fcntl
 import gzip
 import hashlib
 import io
@@ -91,7 +90,7 @@ def snapshot(root, revision, destination, patches=(), kernel_patches=()):
             os.chmod(directory, 0o700)
         shutil.rmtree(path)
 
-    with file_lock(destination.with_name(destination.name+'.lock')) as lock:
+    with file_lock(destination.with_name(destination.name+'.lock')):
         if destination.exists():
             existing = json.loads((destination/'source-state.json').read_text())
             if existing != state:

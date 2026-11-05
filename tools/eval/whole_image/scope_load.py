@@ -4,7 +4,6 @@
 Verifier verdicts are read by the existing census result reader.
 """
 from concurrent.futures import ThreadPoolExecutor, as_completed
-import fcntl
 import gzip
 import json
 from pathlib import Path
@@ -76,7 +75,7 @@ def load(build,run,indices,number,work,cache=None,context=None,protocols=None,co
 def verify(build,run,indices,rows,work,jobs=2,batch_size=32):
     # Preparation and a ready-object reader may overlap. Serialize only the
     # guest/cache phase so the final join can reuse finished loads.
-    with file_lock(run/'scope-load.lock')as lock:
+    with file_lock(run/'scope-load.lock'):
         return verify_locked(build,run,indices,rows,work,jobs,batch_size)
 
 

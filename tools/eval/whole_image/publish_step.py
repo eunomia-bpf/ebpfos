@@ -1,6 +1,5 @@
 """Publish an explicit verified WK selection through the shared Git workflow."""
 import argparse
-import fcntl
 import gzip
 import hashlib
 import json

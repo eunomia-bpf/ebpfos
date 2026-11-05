@@ -1,7 +1,6 @@
 """Component BPF objects, global entry links and verified selection rules."""
 import ctypes as C
 import errno
-import fcntl
 from functools import cache
 import os
 import json
@@ -20,7 +19,7 @@ def build_library(work, *, kernel_source=None):
     bpf.mkdir(exist_ok=True)
     archive = bpf/'libbpf.a'
     library = work/'libcomponent.so'
-    with file_lock(work/'build.lock') as lock:
+    with file_lock(work/'build.lock'):
         # SDK copies can retain timestamps older than objects from another SDK.
         subprocess.run(['make', '-B', '-s', '-C', kernel/'tools/lib/bpf',
                         'OUTPUT='+str(bpf)+'/', 'EXTRA_CFLAGS=-fPIC', str(archive)], check=True)
