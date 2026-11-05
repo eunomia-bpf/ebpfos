@@ -130,12 +130,14 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     # Census partitioning must preserve the same pre-load source metadata.
     from types import SimpleNamespace
     from tools.aot import census_export
+    collected = []
     def export_batch(command, **kwargs):
+        collected.append('--collect-only' in command)
         manifest = Path(command[command.index('--files')+1])
         batch = json.loads(manifest.read_text())
         assert Path(batch[authority.name]).read_bytes() == authority.read_bytes()
         destination = Path(command[command.index('--output')+1])
-        destination.mkdir()
+        destination.mkdir(exist_ok=True)
         (destination/'manifest.json').write_text('[]')
         return subprocess.CompletedProcess(command, 0)
     with monkeypatch.context() as patch:
@@ -146,7 +148,17 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
                        collect_only=False, resume=False, memory_mib=2048, timeout_seconds=1200)
         options.update({name: tmp_path/name for name in
                         ['native','driver','kernel_image','objtool','config','source_config']})
+        options['kernel_image'].write_bytes(b'original engine')
         census_export.run(SimpleNamespace(**options))
+        assert collected and not any(collected)
+        collected.clear()
+        options['resume'] = True
+        census_export.run(SimpleNamespace(**options))
+        assert collected and all(collected)
+        collected.clear()
+        options['kernel_image'].write_bytes(b'repaired engine')
+        census_export.run(SimpleNamespace(**options))
+        assert collected and not any(collected)
 
 
 def test_current_source_results_feed_the_existing_aot_packager(tmp_path):

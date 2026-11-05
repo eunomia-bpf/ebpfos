@@ -1,5 +1,6 @@
 """Admit and export a census in bounded build guests, then join its manifests."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -25,6 +26,8 @@ def run(args):
     bodies = {}
     for _, name, section, offset, _ in native.functions():
         bodies.setdefault(name, set()).add((section, offset))
+    with args.kernel_image.open('rb') as stream:
+        engine = hashlib.file_digest(stream, 'sha256').hexdigest()
     manifests, failures = {}, []
     for start in range(0, len(plan), args.batch_size):
         label = f'batch-{start // args.batch_size:03d}'
@@ -51,8 +54,10 @@ def run(args):
         if batch_pools:
             (folder/'pools.json').write_text(json.dumps(batch_pools)+'\n')
             command.extend(['--constant-pools', str(folder/'pools.json')])
-        timing_path = args.run/label/'timing.json'
-        completed = timing_path.is_file() and 'guest_seconds' in json.loads(timing_path.read_text())
+        receipt_path = folder/'receipt.json'
+        identity = dict(command=list(command), engine=engine)
+        previous = json.loads(receipt_path.read_text()) if receipt_path.exists() else {}
+        completed = previous == dict(identity, returncode=0) and (folder/'objects/manifest.json').is_file()
         collect = args.collect_only or (args.resume and completed)
         if args.resume and not collect and (args.run/label).exists():
             # A cancelled extraction can contain export.rc before the object
@@ -67,8 +72,11 @@ def run(args):
         log_name = label+('-collect.log' if collect else '.log')
         with (args.run/log_name).open('w') as stream:
             rc = subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT).returncode
+        temporary = receipt_path.with_suffix('.json.new')
+        temporary.write_text(json.dumps(dict(identity, returncode=rc))+'\n')
+        temporary.replace(receipt_path)
         if rc:
-            failures.append(dict(batch=label, rc=rc))
+            failures.append(dict(batch=label, rc=rc, log=str(args.run/log_name)))
         else:
             for entry in json.loads((folder/'objects/manifest.json').read_text()):
                 # Only aliases at the same native address share a body. A
@@ -80,9 +88,9 @@ def run(args):
                 if old is None or (old['tier'] == 'trusted' and entry['tier'] == 'verified'):
                     manifests[key] = entry
         (args.output/'transport-failures.json').write_text(json.dumps(failures, indent=2)+'\n')
-        print(label, 'complete' if not rc else 'transport failed', flush=True)
+        print(label, 'complete' if not rc else 'failed; see '+str(args.run/log_name), flush=True)
     if failures:
-        raise RuntimeError('incomplete export guests; see transport-failures.json')
+        raise RuntimeError('incomplete export batches; see transport-failures.json')
     temporary = args.output/'manifest.json.new'
     temporary.write_text(json.dumps(list(manifests.values()), indent=2)+'\n')
     temporary.replace(manifest)
