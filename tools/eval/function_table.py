@@ -144,7 +144,12 @@ def archive_members(root, descriptors, *, importing=False):
                         if members <= selected.keys():
                             break
             saved = dict(archive_stamp=stamp, members=selected)
-            atomic(cache, json.dumps(saved, indent=2)+'\n')
+            _atomic_path, _atomic_text = cache, json.dumps(saved, indent=2)+'\n'
+            _atomic_path = Path(_atomic_path)
+            _atomic_path.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile(mode='w', dir=_atomic_path.parent, delete=False) as _atomic_stream:
+                _atomic_stream.write(_atomic_text)
+            os.replace(_atomic_stream.name, _atomic_path)
         if saved.get('archive_stamp') == stamp:
             documents.update({name+'::'+member: data for member, data in saved.get('members', {}).items()})
     return documents
@@ -496,7 +501,12 @@ def refresh(root=ROOT, output=None, *, importing=False):
     with file_lock(lock):
         text = render(root, output, read_receipts(root, importing=importing))
         if not output.exists() or output.read_text() != text:
-            atomic(output, text)
+            _atomic_path, _atomic_text = output, text
+            _atomic_path = Path(_atomic_path)
+            _atomic_path.parent.mkdir(parents=True, exist_ok=True)
+            with tempfile.NamedTemporaryFile(mode='w', dir=_atomic_path.parent, delete=False) as _atomic_stream:
+                _atomic_stream.write(_atomic_text)
+            os.replace(_atomic_stream.name, _atomic_path)
 
 
 def refresh_after_receipt(root=ROOT):

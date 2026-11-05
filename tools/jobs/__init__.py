@@ -8,6 +8,7 @@ import shlex
 import subprocess
 import sys
 import time
+import tempfile
 
 from tools.eval.function_table import atomic
 from tools.common import file_lock
@@ -33,9 +34,14 @@ def start(home=HOME):
             pass
         callback = shlex.join([sys.executable, '-m', 'tools.jobs', 'callback',
                                '{{ id }}', '--home', str(home)])
-        atomic(home/'pueue.yml', json.dumps(dict(
+        _atomic_path, _atomic_text = home/'pueue.yml', json.dumps(dict(
             shared=dict(pueue_directory=str(home/'pueue'), runtime_directory=str(home/'pueue')),
-            daemon=dict(callback='cd '+shlex.quote(str(ROOT))+' && '+callback))))
+            daemon=dict(callback='cd '+shlex.quote(str(ROOT))+' && '+callback)))
+        _atomic_path = Path(_atomic_path)
+        _atomic_path.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(mode='w', dir=_atomic_path.parent, delete=False) as _atomic_stream:
+            _atomic_stream.write(_atomic_text)
+        os.replace(_atomic_stream.name, _atomic_path)
         state_path = home/'pueue/state.json'
         prior = json.loads(state_path.read_text()) if state_path.exists() else {}
         with (home/'pueued.log').open('ab') as log:
@@ -77,7 +83,12 @@ def submit(spec, *, home=HOME):
         identity = client(home, 'add', '--stashed', '--print-task-id', '--group',
                           spec.get('group', 'heavy'), '--priority', spec['priority'],
                           '--label', key, '--working-directory', ROOT, command).strip()
-        atomic(request, json.dumps(dict(spec, task=identity, key=key)))
+        _atomic_path, _atomic_text = request, json.dumps(dict(spec, task=identity, key=key))
+        _atomic_path = Path(_atomic_path)
+        _atomic_path.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(mode='w', dir=_atomic_path.parent, delete=False) as _atomic_stream:
+            _atomic_stream.write(_atomic_text)
+        os.replace(_atomic_stream.name, _atomic_path)
         client(home, 'enqueue', identity)
     return identity, request
 
@@ -96,7 +107,12 @@ def run(request, home=HOME):
             if free >= 12 and disk.f_bavail*disk.f_frsize >= 20*GIB and scratch.f_bavail*scratch.f_frsize >= 15*GIB:
                 break
             time.sleep(30)
-        atomic(trial/'memory.txt', memory)
+        _atomic_path, _atomic_text = trial/'memory.txt', memory
+        _atomic_path = Path(_atomic_path)
+        _atomic_path.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(mode='w', dir=_atomic_path.parent, delete=False) as _atomic_stream:
+            _atomic_stream.write(_atomic_text)
+        os.replace(_atomic_stream.name, _atomic_path)
         snapshot(ROOT, spec['commit'], Path(spec['snapshot']).parent,
                  patches=[base64.b64decode(p) for p in spec['patches']],
                  kernel_patches=[base64.b64decode(p) for p in spec['kernel_patches']])
@@ -128,5 +144,10 @@ def callback(identity, home=HOME):
                    ('command', 'path', 'group', 'priority', 'status')},
                    ended=time.time(), returncode=0 if 'Success' in str(task['status']) else 1)
     text = json.dumps(receipt)+chr(10)
-    atomic(request.parent/'receipt.json', text)
+    _atomic_path, _atomic_text = request.parent/'receipt.json', text
+    _atomic_path = Path(_atomic_path)
+    _atomic_path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(mode='w', dir=_atomic_path.parent, delete=False) as _atomic_stream:
+        _atomic_stream.write(_atomic_text)
+    os.replace(_atomic_stream.name, _atomic_path)
     return receipt

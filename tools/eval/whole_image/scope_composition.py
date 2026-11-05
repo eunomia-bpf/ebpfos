@@ -4,6 +4,7 @@ No compiler census, verifier, loading or publication. F's original source
 types remain separate from permissions, and metadata presence is not a tier.
 """
 import argparse
+from contextlib import ExitStack
 import csv
 import gzip
 import hashlib
@@ -72,18 +73,19 @@ def main():
     names = json.loads(Path(config['names']).read_text())
     changes = json.load((out/'C.json').open()); combined = json.load((out/'EC.json').open())
     if changes != combined: raise ValueError('E metadata changed C selection or interface report')
-    comparison = dict(source_functions=len(E), C_changed_calls=combined['changed_calls'],
-        C_native_entries=combined['native_entries'],
-        E_before=sum(row['E_present'] for row in E.values()),
-        E_after=sum(row['E_present'] for row in EC.values()),
-        E_lost=sum(row['E_present'] and not EC[name]['E_present'] for name,row in E.items()),
-        E_added=sum(row['E_present'] and not E[name]['E_present'] for name,row in EC.items()),
-        E_after_C_declared=sum(row['E_declared'] for row in late.values()),
-        source_type_pairs_before=len(before), source_type_pairs_after=len(after),
-        source_type_pairs_lost=len(before-after), source_type_pairs_added=len(after-before),
-        E_bitcode_matches_previous=digest(work/'E.bc') == digest(Path(config['previous_E'])),
-        field_authority_matches_previous=digest(work/'fields.tsv') == digest(Path(config['original_fields'])),
-        verifier_runs=0)
+    with ExitStack() as hash_inputs:
+        comparison = dict(source_functions=len(E), C_changed_calls=combined['changed_calls'],
+            C_native_entries=combined['native_entries'],
+            E_before=sum(row['E_present'] for row in E.values()),
+            E_after=sum(row['E_present'] for row in EC.values()),
+            E_lost=sum(row['E_present'] and not EC[name]['E_present'] for name,row in E.items()),
+            E_added=sum(row['E_present'] and not E[name]['E_present'] for name,row in EC.items()),
+            E_after_C_declared=sum(row['E_declared'] for row in late.values()),
+            source_type_pairs_before=len(before), source_type_pairs_after=len(after),
+            source_type_pairs_lost=len(before-after), source_type_pairs_added=len(after-before),
+            E_bitcode_matches_previous=hashlib.file_digest(hash_inputs.enter_context((work/'E.bc').open('rb')), 'sha256').hexdigest() == hashlib.file_digest(hash_inputs.enter_context((gzip.open if Path(config['previous_E']).suffix == '.gz' else open)(Path(config['previous_E']), 'rb')), 'sha256').hexdigest(),
+            field_authority_matches_previous=hashlib.file_digest(hash_inputs.enter_context((work/'fields.tsv').open('rb')), 'sha256').hexdigest() == hashlib.file_digest(hash_inputs.enter_context((gzip.open if Path(config['original_fields']).suffix == '.gz' else open)(Path(config['original_fields']), 'rb')), 'sha256').hexdigest(),
+            verifier_runs=0)
     (out/'comparison.json').write_text(json.dumps(comparison, indent=2))
     rows = []
     for cohort, selected in names.items():

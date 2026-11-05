@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import time
+import tempfile
 
 import pytest
 
@@ -81,7 +82,12 @@ def finish(item, state, before):
             image['version'] = gzip.decompress(version.read_bytes()).decode(errors='replace').strip()
     key = hashlib.sha256(item.nodeid.encode()).hexdigest()[:16]
     receipt = ROOT/'results/function-checks'/state['timestamp'].replace(':', '')/(key+'.json')
-    atomic(receipt, json.dumps(state, indent=2)+'\n')
+    _atomic_path, _atomic_text = receipt, json.dumps(state, indent=2)+'\n'
+    _atomic_path = Path(_atomic_path)
+    _atomic_path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(mode='w', dir=_atomic_path.parent, delete=False) as _atomic_stream:
+        _atomic_stream.write(_atomic_text)
+    os.replace(_atomic_stream.name, _atomic_path)
 
 
 @pytest.hookimpl(hookwrapper=True)

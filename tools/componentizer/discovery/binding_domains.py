@@ -4,6 +4,7 @@ import sys
 from tools import toolchain
 import argparse
 from collections import Counter, defaultdict, deque
+from contextlib import ExitStack
 import csv
 import gzip
 import hashlib
@@ -238,10 +239,13 @@ def main():
         writer.writerows(rows)
     assert args.csv.stat().st_size <= 1000000, 'extract exceeds report limit'
     summary['machine_edges'] = len(native)
-    summary['inputs'] = {name: dict(path=str(path.resolve()), sha256=digest(path))
-                         for name, path in [('ir', args.ir), ('inventory', args.inventory),
-                                            *([('image', args.image)] if args.image else [])]}
-    summary['extractor_sha256'] = digest(extractor)
+    with ExitStack() as hash_inputs:
+        summary['inputs'] = {name: dict(path=str(path.resolve()), sha256=hashlib.file_digest(
+            hash_inputs.enter_context(path.open('rb')), 'sha256').hexdigest())
+                             for name, path in [('ir', args.ir), ('inventory', args.inventory),
+                                                *([('image', args.image)] if args.image else [])]}
+        summary['extractor_sha256'] = hashlib.file_digest(
+            hash_inputs.enter_context(extractor.open('rb')), 'sha256').hexdigest()
     summary['kvm_runs'] = 0
     (out/'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     for relative in ['tools/componentizer/discovery/binding_domains.py', 'tools/componentizer/binding_domains.cpp']:
