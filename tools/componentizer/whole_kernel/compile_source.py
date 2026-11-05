@@ -71,7 +71,8 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
     target.unlink(missing_ok=True)
     target.symlink_to(Path(native).resolve())
     from compile_results import CompileResults
-    outcomes = (CompileResults(runner, compiler, identify=cache.identify if shared_units else None) if previous is None and
+    outcomes = (CompileResults(runner, compiler, identify=cache.identify if shared_units else None,
+        checkpoint=runner.stages(compiler, None, None)[-1][0] if shared_units else 'memory-lowering') if previous is None and
                 runner.stages(compiler, None, None) else None)
     def units():
         # Read cached units without starting another whole-image extractor.
@@ -218,7 +219,13 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
                 stage, message = cached['compiler_stage'], cached['compiler_message']
                 obj = folder/'program.o' if cached['compiled'] else None
             else:
-                stage, message, obj = runner.lower(compiler, source, folder, folder/'logs', planned, combine=not shared_units)
+                remaining = planned
+                if shared_units and outcomes is not None:
+                    prefix = outcomes.resume(input_hash, folder, folder/'logs')
+                    if prefix is not None:
+                        source, remaining = prefix
+                        cache.materialize(source)
+                stage, message, obj = runner.lower(compiler, source, folder, folder/'logs', remaining, combine=not shared_units)
         except PipelineBug as error:
             # Retain an actual compiler failure without cancelling unrelated
             # definitions or turning this preparation bug into a native tier.

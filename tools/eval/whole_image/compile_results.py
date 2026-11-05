@@ -8,7 +8,7 @@ from cache import InvalidBlob, transient_failure, key
 
 
 class CompileResults:
-    def __init__(self, runner, build, *, identify=None):
+    def __init__(self, runner, build, *, identify=None, checkpoint='memory-lowering'):
         self.runner, self.cache = runner, runner.CACHE
         self.stages = runner.stages(build, None, None)
         self.dependencies = {}
@@ -50,7 +50,7 @@ class CompileResults:
         self.legacy_prefixes = [key(dict(pipeline=pipeline[:n], context=self.cache.context))
                                for n in range(1, len(pipeline)+1)]
         self.checkpoint = next((n for n, (stage, _, _) in enumerate(self.stages)
-                                if stage == 'memory-lowering'), None)
+                                if stage == checkpoint), None)
 
     def stable(self):
         return all(self.identify(path) == identity
@@ -195,5 +195,12 @@ class CompileResults:
         if unit_bytes is not None:
             outputs['unit'] = store(unit_bytes)
         identity = self.identity(row['input_ir_hash'], self.prefixes[count-1])
-        return self.cache.put(identity, dict(kind='function-compilation', row=row,
+        saved = self.cache.put(identity, dict(kind='function-compilation', row=row,
                                      outputs=outputs, origin=str(self.cache.run)), payload)
+        if saved and terminal == 'codegen' and outputs.get('unit') and self.checkpoint == len(self.stages)-1:
+            # A backend-only edit resumes the actual retained final LLVM input.
+            self.cache.put(self.prefix_identity(row['input_ir_hash']),
+                dict(kind='function-lowering-prefix', outputs=dict(unit=outputs['unit']),
+                     origin=str(self.cache.run)),
+                {name+'.gz':payload[name+'.gz'] for name, _, _ in self.stages})
+        return saved

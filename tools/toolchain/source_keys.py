@@ -22,12 +22,14 @@ class SourceKeys:
         else:
             self.work = Path(work)
         self.version = subprocess.check_output(['llvm-config-18', '--version'], text=True).strip()
+        self.commands = None
         self.tools = {}
         self.files = {}
         self.environments = {}
 
     def normalized(self, value):
         value = re.sub(r'/workspaces/store/toolchain/[0-9a-f]+/', '$TOOLCHAIN/', value)
+        value = re.sub(r'/native-BPF-[0-9a-f]+/', '/native-BPF/', value)
         for prefix, label in [(self.work/'source', '$SOURCE'),
                               (self.root, '$SOURCE'), (self.work, '$BUILD')]:
             value = value.replace(str(prefix), label)
@@ -104,19 +106,18 @@ class SourceKeys:
             result = dict(upstream=name, version=self.version, environment=[])
             self.tools[name] = result
             return result
-        commands = subprocess.check_output(
-            ['ninja', '-C', str(self.work), '-t', 'commands', name], text=True).splitlines()
-        parsed = []
-        for command in commands:
-            argv = shlex.split(command)
-            while argv and argv[0] in (':','&&'):
-                argv.pop(0)
-            while argv and argv[-1] in (':','&&'):
-                argv.pop()
-            if '-o' in argv:
-                output = argv[argv.index('-o')+1]
-                parsed.append((output, argv))
-        outputs = dict(parsed)
+        if self.commands is None:
+            # Ninja supplies archive outputs and expands its response files.
+            # Parsing only "-o" misses the backend's static-library sources.
+            database = json.loads(subprocess.check_output(
+                ['ninja', '-C', str(self.work), '-t', 'compdb', '-x'], text=True))
+            self.commands = {row['output']: shlex.split(row['command']) for row in database}
+            for argv in self.commands.values():
+                while argv and argv[0] in (':', '&&'):
+                    argv.pop(0)
+                while argv and argv[-1] in (':', '&&'):
+                    argv.pop()
+        outputs = self.commands
         selected, pending, visited = [], ['bin/'+name], set()
         while pending:
             output = pending.pop()

@@ -86,7 +86,7 @@ class SourceCache(Cache):
 
 
 def import_completed(compiled, compiler, source_root, report, limit=None,
-                     legacy_cache=None, native=None):
+                     legacy_cache=None, native=None, reuse_report=None):
     """Stream historical terminal receipts and blobs without invoking LLVM."""
     import resource
     import run as runner
@@ -102,7 +102,20 @@ def import_completed(compiled, compiler, source_root, report, limit=None,
     image = runner.KERNEL_BUILD/'vmlinux'
     image.unlink(missing_ok=True)
     image.symlink_to(Path(native or compiled.parent/'native.vmlinux').resolve())
-    outcomes = CompileResults(runner, compiler, identify=cache.identify)
+    outcomes = CompileResults(runner, compiler, identify=cache.identify,
+        checkpoint=runner.stages(compiler, None, None)[-1][0])
+    packed = {}
+    if reuse_report is not None:
+        # An explicit migration of the same frozen compiler can reuse objects
+        # already normalized by the first import rather than stripping again.
+        with gzip.open(Path(reuse_report)/'cache-metrics.json.gz', 'rt') as stream:
+            previous_ids = json.load(stream)['records']
+        for identity in previous_ids:
+            previous = cache.read(identity)
+            if previous is not None and previous[0].get('kind') == 'function-compilation':
+                record = previous[0]
+                row = record['row']
+                packed[row['input_ir_hash'], row['function'], row['compiler_stage']] = record['outputs']
     with (compiled/'compilation.partial.jsonl').open() as stream:
         rows = {row['id']:row for row in map(json.loads, stream)}
     if limit is not None:
@@ -168,11 +181,15 @@ def import_completed(compiled, compiler, source_root, report, limit=None,
             if previous is None:
                 continue
             record, logs = previous
+            saved = dict(saved, id=index)
             outputs = dict(record['outputs'])
+            normalized = packed.get((saved['input_ir_hash'],saved['function'],saved['compiler_stage']))
+            if normalized is not None and normalized.get('unit') == outputs.get('unit'):
+                outputs = dict(normalized)
             with cache.unit_lock(saved['input_ir_hash'], outcomes.prefixes[-1]):
                 if 'unit' in outputs:
                     retain(outputs['unit'])
-                if saved['compiled']:
+                if saved['compiled'] and normalized is None:
                     obj = report/'object.o'
                     try:
                         pack_object(legacy.path('blobs', outputs['object'], '.gz'),
@@ -246,9 +263,11 @@ def main():
     parser.add_argument('--report', type=Path, required=True)
     parser.add_argument('--legacy-cache', type=Path)
     parser.add_argument('--native', type=Path)
+    parser.add_argument('--reuse-report', type=Path,
+                        help='reuse normalized blobs from the same frozen compiler import')
     parser.add_argument('--limit', type=int, help='small migration qualification sample')
     args = parser.parse_args()
-    import_completed(args.import_completed, args.compiler, args.source_root, args.report, args.limit, args.legacy_cache, args.native)
+    import_completed(args.import_completed, args.compiler, args.source_root, args.report, args.limit, args.legacy_cache, args.native, args.reuse_report)
 
 
 if __name__ == '__main__':
