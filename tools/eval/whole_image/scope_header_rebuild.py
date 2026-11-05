@@ -4,14 +4,16 @@ Unchanged tools remain the archived binaries. The two source trees are inputs;
 this controller never rewrites source or changes the recorded compiler flags.
 """
 import argparse
-from tools.common import thread_map
-from concurrent.futures import ThreadPoolExecutor
 import gzip
 import json
 from pathlib import Path
 import re
 import subprocess
 import time
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from tools.common import thread_map
 
 
 def includes(path, needle, seen):

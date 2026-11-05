@@ -5,8 +5,6 @@ failures, source closure obligations and unmatched census objects remain visible
 This is a class experiment, not a second whole-image census or an admission gate.
 """
 import argparse
-from tools.common import thread_map
-from concurrent.futures import ThreadPoolExecutor
 import csv
 import gzip
 import shutil
@@ -17,6 +15,7 @@ import threading
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from tools.common import thread_map
 
 import run as runner
 from scope_object_report import code_sections

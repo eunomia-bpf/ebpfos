@@ -4,8 +4,6 @@ Keep original source/compiled closures, authority and actual driver inputs.
 Preparation stops remain distinct from verifier attempts and admissions.
 """
 import argparse
-from tools.common import thread_map
-from concurrent.futures import ThreadPoolExecutor
 import csv
 import gzip
 import json
@@ -15,6 +13,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from tools.common import thread_map
 
 import run as runner
 from linked_authority import emit
