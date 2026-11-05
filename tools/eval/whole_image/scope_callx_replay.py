@@ -1,6 +1,5 @@
 """Compile retained units with the register-call ABI and compare saved objects."""
 import argparse,gzip,hashlib,json,subprocess,threading
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from tools.common import thread_map
 

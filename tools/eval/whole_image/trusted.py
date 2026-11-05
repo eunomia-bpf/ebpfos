@@ -4,7 +4,6 @@ This reuses the census's final lowered IR. It performs no safety census and
 does not convert compilation success into a load or execution claim.
 """
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 import csv
 import gzip
 import json

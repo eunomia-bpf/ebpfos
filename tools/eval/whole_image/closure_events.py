@@ -1,7 +1,6 @@
 """Inventory declared exception-entry obligations without inferring reachability."""
 from pathlib import Path
 from collections import defaultdict
-from concurrent.futures import ThreadPoolExecutor
 import argparse,csv,gzip,hashlib,json,struct,sys
 from tools.common import thread_map
 sys.path.insert(0,str(Path(__file__).resolve().parent))

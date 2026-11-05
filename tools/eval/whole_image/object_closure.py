@@ -1,7 +1,6 @@
 """Audit emitted call closures using exact P9 objects and actual kernel receipts."""
 from pathlib import Path
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
 import argparse,csv,gzip,hashlib,json,sys
 from tools.common import thread_map
 sys.path.insert(0,str(Path(__file__).resolve().parent))

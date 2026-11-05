@@ -5,7 +5,6 @@ unassessed by this audit; a failed audit is not a compiler/verifier rejection.
 """
 from pathlib import Path
 import argparse,csv,gzip,hashlib,io,json,re,struct,subprocess,sys,tempfile
-from concurrent.futures import ThreadPoolExecutor
 from tools.common import thread_map
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from cache import Cache,verdict_key

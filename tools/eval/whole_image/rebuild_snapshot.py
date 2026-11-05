@@ -6,7 +6,6 @@ are borrowed; only source trees and generated tools occupy node scratch.
 """
 import argparse
 import fcntl
-from concurrent.futures import ThreadPoolExecutor
 import gzip
 import hashlib
 import io

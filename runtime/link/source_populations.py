@@ -1,6 +1,5 @@
 """Read nominal private C record populations from configured kernel recipes."""
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 import csv
 import gzip
 import json

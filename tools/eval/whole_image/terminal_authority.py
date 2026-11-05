@@ -5,7 +5,6 @@ import hashlib
 import io
 import json
 from pathlib import Path
-from concurrent.futures import ThreadPoolExecutor
 from tools.common import thread_map
 
 

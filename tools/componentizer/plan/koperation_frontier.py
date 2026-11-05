@@ -1,7 +1,6 @@
 """Report C++ provider inventories against saved lowering/operation metadata."""
 import argparse
 import collections
-import concurrent.futures
 import csv
 import os
 import pathlib

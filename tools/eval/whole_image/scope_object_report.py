@@ -1,6 +1,5 @@
 """Compare complete per-function compiler output; infer no verifier gain."""
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 import csv
 import gzip
 import json

@@ -1,7 +1,6 @@
 """Extract compiler, tier and KVM results for the C record result class."""
 import argparse
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
 import csv
 import gzip
 import io

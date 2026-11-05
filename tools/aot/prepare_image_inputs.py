@@ -1,6 +1,5 @@
 """Prepare pools and target KOperation bindings in one reusable input directory."""
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 import csv
 import json
 from pathlib import Path

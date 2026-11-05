@@ -1,7 +1,6 @@
 """Inventory BUG/WARN callsite flags in saved component LLVM IR."""
 import argparse
 import collections
-import concurrent.futures
 import csv
 import gzip
 import os

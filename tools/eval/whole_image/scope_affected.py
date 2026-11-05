@@ -4,7 +4,6 @@ Unchanged compiled units and all of their imported providers reuse the
 baseline's independent body verdict. Source-graph closure stays separate.
 """
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 import csv
 import gzip
 import json

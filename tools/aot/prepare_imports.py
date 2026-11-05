@@ -1,6 +1,5 @@
 """Resolve compiled callees absent from the producer's native BTF namespace."""
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import subprocess

@@ -5,7 +5,6 @@ backend refusal keeps a component native, including its private members.
 The result lists both executable entries and the explicit native exceptions.
 """
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 import csv
 import json
 from pathlib import Path

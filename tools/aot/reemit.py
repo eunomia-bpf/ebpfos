@@ -6,7 +6,6 @@ The producer's files remain untouched and the new inputs survive retirement
 of the producer directory.
 """
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from pathlib import Path

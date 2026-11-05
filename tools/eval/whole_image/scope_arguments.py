@@ -5,7 +5,6 @@ pipeline is unchanged; generated variants remain on node scratch.
 """
 import argparse
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
 import csv
 import gzip
 import json

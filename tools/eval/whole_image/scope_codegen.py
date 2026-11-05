@@ -6,7 +6,6 @@ An unchanged-IR control distinguishes compiler roundtrip differences from
 the scope variant's effects.
 """
 import argparse
-from concurrent.futures import ThreadPoolExecutor
 import csv
 import gzip
 import hashlib
