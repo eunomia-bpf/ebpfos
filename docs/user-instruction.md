@@ -1491,3 +1491,7 @@ Recorded 2026-11-04. AGENTS.md now keeps scripts out of `*-inputs` and `/var/tmp
 > 数据是不是要有一个自动产生的框架? 不是每一次手动写? 功能为啥没有推进 ... 这些是什么会是?
 
 Recorded 2026-11-04. MEASURE extends tools/eval to generate the function table from receipts.
+
+> 旧的一些过时信息要不清理?
+
+Recorded 2026-11-05. LAYOUT clears outdated information from living documents; the coordinator tidied the skill and old lane directories.
