@@ -3,6 +3,7 @@ from pathlib import Path
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 import argparse,csv,gzip,hashlib,json,struct,sys
+from tools.common import thread_map
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from cache import Cache
 
@@ -44,7 +45,7 @@ def measure(source,audit,out):
         identity=inputs[str(r['id'])];obj=cache.read_blob(identity);facts=exception_names(obj)
         if not facts['targets']:raise ValueError('claimed exception stop has no declared targets')
         return dict(function=r['function'],id=r['id'],object_SHA256=identity,**facts)
-    with ThreadPoolExecutor()as pool:facts=list(pool.map(one,selected))
+    with thread_map(one, selected) as mapped_results:facts=list(mapped_results)
     names=defaultdict(set)
     for row in facts:
         for name in row['targets']:names[name].add(row['function'])

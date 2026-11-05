@@ -11,6 +11,7 @@ import gzip
 import json
 from pathlib import Path
 import subprocess
+from tools.common import thread_map
 
 
 def read_rows(path, fields=None):
@@ -61,8 +62,8 @@ def scan(config, work, raw, mode):
             argv=argv, returncode=result.returncode)).encode(), mtime=0))
         result.check_returncode()
         return [json.loads(line) for line in result.stdout.splitlines()]
-    with ThreadPoolExecutor(max_workers=jobs) as pool:
-        scans = [row for shard_rows in pool.map(shard, range(jobs)) for row in shard_rows]
+    with thread_map(shard, range(jobs), jobs=jobs) as mapped_results:
+        scans = [row for shard_rows in mapped_results for row in shard_rows]
     return originals, scans
 
 

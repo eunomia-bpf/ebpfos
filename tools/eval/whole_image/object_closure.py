@@ -3,6 +3,7 @@ from pathlib import Path
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import argparse,csv,gzip,hashlib,json,sys
+from tools.common import thread_map
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from cache import Cache,verdict_key
 from call_free_closure import complete_loaded
@@ -119,8 +120,8 @@ def measure(source,out,jobs=4,raw_subdir=None,reuse_from=()):
             record['status']=str(error)or type(error).__name__
             return record,None,None
     proofs=[];records=[];replays=[]
-    with ThreadPoolExecutor(max_workers=jobs)as pool:
-        for i,(record,proof,replay)in enumerate(pool.map(one,selected),1):
+    with thread_map(one, selected, jobs=jobs) as mapped_results:
+        for i,(record,proof,replay)in enumerate(mapped_results,1):
             records.append(record)
             if proof:proofs.append(proof);replays.append(replay)
             if i%100==0:print(json.dumps(dict(examined=i,total=len(selected),established_current_emitted_closures=len(proofs))),flush=True)

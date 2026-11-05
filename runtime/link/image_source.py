@@ -16,6 +16,7 @@ from .components import Components
 from .image import compile_trusted, prepare
 from .pipeline import BackendFailure, run, stage
 from tools.kvm_guest import wait_for_guest_memory
+from tools.common import thread_map
 
 
 def compilation_entries(component):
@@ -158,8 +159,8 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, stor
     entries, native = [], []
     # Each compiler owns its directory; merge results in catalog order so
     # scheduling cannot change program order or native exception records.
-    with ThreadPoolExecutor(max_workers=jobs) as pool:
-        for compiled, refusal in pool.map(compile_component, enumerate(catalog.list())):
+    with thread_map(compile_component, enumerate(catalog.list()), jobs=jobs) as mapped_results:
+        for compiled, refusal in mapped_results:
             entries.extend(compiled)
             if refusal is not None:
                 native.append(refusal)

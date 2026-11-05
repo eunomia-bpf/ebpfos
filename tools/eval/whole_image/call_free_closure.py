@@ -6,6 +6,7 @@ unassessed by this audit; a failed audit is not a compiler/verifier rejection.
 from pathlib import Path
 import argparse,csv,gzip,hashlib,io,json,re,struct,subprocess,sys,tempfile
 from concurrent.futures import ThreadPoolExecutor
+from tools.common import thread_map
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from cache import Cache,verdict_key
 
@@ -161,7 +162,7 @@ def measure(source,out,scratch,jobs):
         except (ValueError,FileNotFoundError,KeyError,struct.error)as error:
             record['status']='unavailable audit evidence: '+str(error)
         return record,proof
-    with ThreadPoolExecutor(max_workers=jobs)as pool:results=list(pool.map(one,selected))
+    with thread_map(one, selected, jobs=jobs) as mapped_results:results=list(mapped_results)
     records=[r for r,_ in results];proofs=[p for _,p in results]
     table(out,'functions',records)
     accepted=[r for r in records if r['closure_complete']]

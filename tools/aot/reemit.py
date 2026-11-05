@@ -15,6 +15,7 @@ import shutil
 from runtime.link.pipeline import BackendFailure, emit, run
 from tools.aot.boot_scope import scopes
 from tools.aot.link import write_tiers
+from tools.common import thread_map
 
 
 PREPARATION_FIELDS = ('id', 'function', 'native_sections', 'status', 'error')
@@ -66,8 +67,8 @@ def reemit(prepared, native, source_sections, codegen, output, jobs=2, selection
         entry['object'] = str(obj)
         return record, entry if rc == 0 else None
 
-    with ThreadPoolExecutor(max_workers=jobs) as workers:
-        results = list(workers.map(one, entries))
+    with thread_map(one, entries, jobs=jobs) as mapped_results:
+        results = list(mapped_results)
     (output/'codegen-results.json').write_text(json.dumps([r for r, _ in results], indent=2)+'\n')
     (output/'entries.json').write_text(json.dumps([e for _, e in results if e], indent=2)+'\n')
     records = [dict(id=r['id'], function=r['function'],

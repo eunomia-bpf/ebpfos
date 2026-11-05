@@ -14,6 +14,7 @@ import json
 from pathlib import Path
 import subprocess
 from tools.aot.elf import ELF
+from tools.common import thread_map
 
 
 def sections(data):
@@ -78,7 +79,7 @@ def main():
         (raw/f'{mode}-codegen'/(index+'.json.gz')).write_bytes(gzip.compress(json.dumps(dict(receipt=receipt,argv=command,roundtrip_argv=roundtrip_command,control_argv=control_command,diagnostic=stderr.decode(errors='replace'))).encode(),mtime=0))
         if not same and candidate:(raw/f'{mode}-codegen'/(index+'.o.gz')).write_bytes(gzip.compress(candidate,mtime=0))
         return receipt
-    with ThreadPoolExecutor(max_workers=a.jobs)as pool:rows=list(pool.map(compare,scans))
+    with thread_map(compare, scans, jobs=a.jobs) as mapped_results:rows=list(mapped_results)
     columns=list(rows[0])
     for offset in range(0,len(rows),4000):
         with(report/f'{mode}-codegen-{offset//4000:02d}.csv').open('w')as stream:

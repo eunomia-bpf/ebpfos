@@ -14,6 +14,7 @@ import tempfile
 
 from scope_object_report import code_sections
 from scope_codegen import sections
+from tools.common import thread_map
 
 
 def replay(args):
@@ -49,8 +50,8 @@ def replay(args):
                 (args.out / (index + '.o.gz')).write_bytes(gzip.compress(after))
             return result
     args.scratch.mkdir(parents=True, exist_ok=True)
-    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        results = list(pool.map(one, chosen))
+    with thread_map(one, chosen, jobs=args.jobs) as mapped_results:
+        results = list(mapped_results)
     with (args.raw / 'replay.csv').open('w') as stream:
         writer = csv.DictWriter(stream, fieldnames=list(results[0]) if results else ['id'],lineterminator='\n')
         writer.writeheader(); writer.writerows(results)

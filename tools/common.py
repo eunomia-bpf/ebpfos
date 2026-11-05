@@ -1,4 +1,6 @@
-"""Command output formats shared by host tools and guest controls."""
+"""Shared command output and managed worker maps."""
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 import gzip
 import json
 from pathlib import Path
@@ -24,3 +26,14 @@ def run_recorded(argv, commands, record, *, newline='', check=True, **kwargs):
     if check:
         result.check_returncode()
     return result
+
+
+@contextmanager
+def thread_map(function, items, *, jobs=None):
+    """Map in input order and wait for workers when the consumer leaves."""
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        results = pool.map(function, items)
+        try:
+            yield results
+        finally:
+            results.close()

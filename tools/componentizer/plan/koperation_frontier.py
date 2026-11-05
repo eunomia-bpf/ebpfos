@@ -6,6 +6,7 @@ import csv
 import os
 import pathlib
 import subprocess
+from tools.common import thread_map
 
 
 KEY = ("kind", "asm_or_intrinsic_b64", "constraints_b64", "signature_b64",
@@ -67,11 +68,11 @@ def main(argv=None):
     known = table_rules(args.baseline)
     operations = recorded_operations(args.recorded_koperations, known)
     forms = collections.defaultdict(lambda: {"sites": 0, "providers": set()})
-    with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-        provider_root = args.providers.resolve().parent / "providers"
-        for source, records in pool.map(lambda row: scan(row, args.plugin.resolve(),
-                                                         provider_root, out),
-                                        providers):
+    provider_root = args.providers.resolve().parent / "providers"
+    with thread_map(
+            lambda row: scan(row, args.plugin.resolve(), provider_root, out),
+            providers, jobs=args.workers) as mapped_results:
+        for source, records in mapped_results:
             for record in records:
                 if len(record) != 7:
                     raise ValueError(f"malformed inventory record from {source}: {record}")

@@ -6,6 +6,7 @@ import io
 import json
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
+from tools.common import thread_map
 
 
 HEADER = ['function', 'btf_id', 'offset', 'size']
@@ -84,8 +85,8 @@ def supplement(runner, build, raw, rows, jobs=1):
 
     merged = set(original)
     records = []
-    with ThreadPoolExecutor(max_workers=max(1, jobs)) as pool:
-        for own, record in pool.map(analyze, selected):
+    with thread_map(analyze, selected, jobs=max(1, jobs)) as mapped_results:
+        for own, record in mapped_results:
             merged.update(own)
             records.append(record)
     # Per-object verdict protocols hash row bytes in order. Preserve every

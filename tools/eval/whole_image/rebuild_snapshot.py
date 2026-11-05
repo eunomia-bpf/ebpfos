@@ -18,6 +18,7 @@ import shutil
 import subprocess
 import tarfile
 import tempfile
+from tools.common import thread_map
 
 ROOT = Path(__file__).resolve().parents[3]
 SOURCE = re.compile(r'/workspaces/repository/\.build/.*?/sources/([0-9a-f]{40})/')
@@ -246,8 +247,8 @@ def rebuild(args):
     objects = [argv for argv in commands if '-c' in argv]
     for argv in objects:
         run(argv)
-    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        results = list(pool.map(run, [argv for argv in commands if '-c' not in argv]))
+    with thread_map(run, [argv for argv in commands if '-c' not in argv], jobs=args.jobs) as mapped_results:
+        results = list(mapped_results)
     # Capture generated tools compressed, independently of future scratch loss.
     for target in build.iterdir():
         if target.is_file():

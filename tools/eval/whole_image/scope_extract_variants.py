@@ -10,6 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 import shutil
 import time
 import os
+from tools.common import thread_map
 
 
 def main():
@@ -82,8 +83,8 @@ def main():
                     (bad/(index+'.json.gz')).write_bytes(gzip.compress(json.dumps(dict(argv=q.args,
                         returncode=q.returncode,stderr=q.stderr.decode(errors='replace'))).encode(),mtime=0))
                 return index if not q.returncode else None
-            with ThreadPoolExecutor(max_workers=a.jobs)as pool:
-                reusable={index for index in pool.map(valid,sorted(selected))if index is not None}
+            with thread_map(valid, sorted(selected), jobs=a.jobs) as mapped_results:
+                reusable={index for index in mapped_results if index is not None}
         missing=[]
         for name in sorted(selected):
             index=str(by[name]['id']);receipt=a.baseline/'rows'/(index+'.json.gz')
@@ -129,8 +130,8 @@ def main():
                     target.unlink(missing_ok=True);os.link(previous,target);unit.unlink()
                 else:shutil.move(str(unit),target)
             return rows
-        with ThreadPoolExecutor(max_workers=a.jobs)as pool:
-            for rows in pool.map(extract,range(len(batches))):records.update({row['id']:row for row in rows})
+        with thread_map(extract, range(len(batches)), jobs=a.jobs) as mapped_results:
+            for rows in mapped_results:records.update({row['id']:row for row in rows})
         with(folder/'functions-0.tsv').open('w')as stream:
             rows=[records[str(by[name]['id'])]for name in sorted(selected)]
             writer=csv.DictWriter(stream,list(rows[0]),delimiter='\t',lineterminator='\n');writer.writeheader();writer.writerows(rows)

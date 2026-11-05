@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 import struct
 from native_dependencies import ebpf_callees
+from tools.common import thread_map
 
 
 def closed_functions(inventory, compiled):
@@ -70,7 +71,7 @@ def affected(baseline,objects,inputs,option,jobs=4):
             return row['function'],set()
         symbols=undefined(gzip.decompress(path.read_bytes()))&names
         return row['function'],symbols|events.get(row['function'],set())
-    with ThreadPoolExecutor(max_workers=jobs)as pool:graph=dict(pool.map(read,inventory))
+    with thread_map(read, inventory, jobs=jobs) as mapped_results:graph=dict(mapped_results)
     reverse={name:set()for name in names}
     for name,targets in graph.items():
         for target in targets:reverse[target].add(name)

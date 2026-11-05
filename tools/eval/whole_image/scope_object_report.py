@@ -8,6 +8,7 @@ from pathlib import Path
 import struct
 
 from scope_codegen import sections
+from tools.common import thread_map
 
 
 def code_sections(data):
@@ -50,7 +51,7 @@ def main():
                 old,new=sections(before),sections(actual)
                 record['changed_sections']=';'.join(sorted(k for k in old.keys()|new.keys()if old.get(k)!=new.get(k)))
             return record
-        with ThreadPoolExecutor(max_workers=a.jobs)as pool:rows=list(pool.map(compare,baseline.values()))
+        with thread_map(compare, baseline.values(), jobs=a.jobs) as mapped_results:rows=list(mapped_results)
         with gzip.open(a.raw/(option+'-objects.jsonl.gz'),'wt')as stream:
             for row in rows:stream.write(json.dumps(row,sort_keys=True)+'\n')
         by_name={r['function']:r for r in rows}

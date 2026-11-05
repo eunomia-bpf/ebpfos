@@ -10,6 +10,7 @@ from pathlib import Path
 import subprocess
 
 from scope_native_report import parts, reason, write
+from tools.common import thread_map
 
 
 def main():
@@ -44,8 +45,8 @@ def main():
         if {r['function'] for r in observations} != {r['function'] for r in batch}:
             raise ValueError('incomplete emitted scope readback')
         return observations
-    with ThreadPoolExecutor(max_workers=config.get('jobs', 6)) as pool:
-        for observations in pool.map(read_scopes, range(0, len(compiled), 256)):
+    with thread_map(read_scopes, range(0, len(compiled), 256), jobs=config.get('jobs', 6)) as mapped_results:
+        for observations in mapped_results:
             scopes.update((r['function'], r) for r in observations)
     functions = []
     for name in sorted(before):

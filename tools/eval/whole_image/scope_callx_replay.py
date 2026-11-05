@@ -2,6 +2,7 @@
 import argparse,gzip,hashlib,json,subprocess,threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from tools.common import thread_map
 
 
 def main():
@@ -48,7 +49,7 @@ def main():
         for path in folder.iterdir():path.unlink()
         folder.rmdir()
     if (raw/'functions.jsonl').exists():parser.error('use a new raw directory for each replay')
-    with ThreadPoolExecutor(max_workers=config.get('jobs',4)) as pool:list(pool.map(one,rows))
+    with thread_map(one, rows, jobs=config.get('jobs',4)) as mapped_results:list(mapped_results)
     summary=[]
     for label,names in cohorts.items():
         subset=[r for r in results if r['function'] in set(names)]

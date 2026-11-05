@@ -11,6 +11,7 @@ from tools.aot.bind_koperations import relocate
 from tools.aot.constant_pools import pool
 from tools.aot.frames import frames
 from tools.aot.prepare import prepare as prepare_export
+from tools.common import thread_map
 
 
 def prepare_entry(entry, bindings, *, codegen):
@@ -43,9 +44,8 @@ def prepare(inputs, names_tool, bindings, jobs=4, *, codegen=None):
     inputs = Path(inputs).resolve()
     entries = json.loads((inputs/'entries.json').read_text())
     codegen = codegen or Path(names_tool).resolve().parent/'bpf-codegen'
-    with ThreadPoolExecutor(max_workers=jobs) as workers:
-        updated = list(workers.map(
-            lambda entry: prepare_entry(entry, bindings, codegen=codegen), entries))
+    with thread_map(lambda entry: prepare_entry(entry, bindings, codegen=codegen), entries, jobs=jobs) as mapped_results:
+        updated = list(mapped_results)
     (inputs/'entries.json').write_text(json.dumps(updated, indent=2)+'\n')
     (inputs/'pools.json').write_text(json.dumps({entry['object']: entry['constant_pool']
         for entry in updated if entry.get('constant_pool')}, indent=2)+'\n')

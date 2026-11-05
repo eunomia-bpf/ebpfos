@@ -9,6 +9,7 @@ from runtime.link.image import prepare as prepare_image
 from tools.aot.frames import frames
 from tools.aot.prepare import prepare as prepare_export
 from tools.aot.link import write_tiers
+from tools.common import thread_map
 
 
 def main():
@@ -68,8 +69,8 @@ def main():
         temporary_record.replace(record_path)
         return {**entry, 'object': str(obj)}, record
 
-    with ThreadPoolExecutor(max_workers=args.jobs) as workers:
-        results = list(workers.map(one, entries))
+    with thread_map(one, entries, jobs=args.jobs) as mapped_results:
+        results = list(mapped_results)
     updated = [entry for entry, _ in results]
     write_tiers(args.output/'imports.csv', [row for _, row in results])
     (args.output/'entries.json').write_text(json.dumps(updated, indent=2)+'\n')

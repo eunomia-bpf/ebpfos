@@ -10,6 +10,7 @@ import time
 
 from runtime.native.native_build import compiler_command, recipe_commands
 from runtime.link.link_units import transactions, units
+from tools.common import thread_map
 
 
 def user_units(record, inventory, source_root, canonical_root):
@@ -114,8 +115,8 @@ def main(arguments=None):
                     output=str(destination), seconds=time.monotonic()-began)
 
     outcomes = []
-    with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        for result in pool.map(parse, enumerate(jobs)):
+    with thread_map(parse, enumerate(jobs), jobs=args.workers) as mapped_results:
+        for result in mapped_results:
             outcomes.append(result)
             if len(outcomes) % 20 == 0:
                 print(json.dumps(dict(completed=len(outcomes), total=len(jobs),

@@ -7,6 +7,7 @@ import gzip
 import os
 from pathlib import Path
 import subprocess
+from tools.common import thread_map
 
 
 BUGFLAG_WARNING = 1  # kernel/include/asm-generic/bug.h
@@ -53,10 +54,9 @@ def main(argv=None):
     args.out.mkdir(parents=True, exist_ok=True)
     with args.coverage.open(newline="") as stream:
         candidates = list(csv.DictReader(stream, delimiter="\t"))
-    with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
-        scanned = list(pool.map(lambda row: scan(row, args.components.resolve(),
-                                                   args.plugin.resolve(), args.out.resolve()),
-                                candidates))
+    with thread_map(lambda row: scan(row, args.components.resolve(),
+                                                   args.plugin.resolve(), args.out.resolve()), candidates, jobs=args.workers) as mapped_results:
+        scanned = list(mapped_results)
     stops = {row["component"]: row["stop_reason"] for row in candidates}
     sites = []
     for name, records in scanned:
