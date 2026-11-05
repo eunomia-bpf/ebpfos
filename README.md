@@ -14,30 +14,9 @@ verification coverage and live-update acceptance are separate results.
 
 ## Current results
 
-As of 2026-11-03, the configuration ladder has these results:
+The [generated function table](docs/function-status.md) records receipt-backed A/B verdicts, verified shares, runtime and live-replacement results, their tested cohorts and raw evidence. [Result locations](docs/results-index.md) link to the owning experiments; [implementation work](docs/implementation.md) records current assignments.
 
-| Configuration | Compiled bodies load/export in KVM (A) | AOT boot matches native workloads (B) |
-|---|---|---|
-| Minimal | Pass | Pass: Native49/AOT51; BusyBox, virtio block and console |
-| Networking | Pass | Pass: Native42/AOT45; preceding workloads plus networking |
-| Filesystems | Original export passes; complete current-JIT export refresh running | AOT47 failed with a misbound recursive call; boot comparison awaits the refreshed manifest |
-| Isolation | Native37 full-source compilation and matching export-engine preparation running; A pending | Pending |
-| BPF subsystem, full configuration | Not completed in the priority sequence | Not completed |
-
-See the [minimal](experiments/aot/a3d/rung1/analysis.md) and
-[network](experiments/aot/a3d/rung2/analysis.md) reports for exact inputs and
-limits. Focused live-replacement and scoped-version controls pass, but current
-full-image live publication/restoration remains open. Paired
-[performance results](experiments/perf/2026-11-02-rung1/analysis.md) are supporting
-measurements on retained images, with shared-host and PCID limits.
-
-The [results index](docs/results-index.md) identifies each report's scope;
-[implementation status](docs/implementation.md) tracks the remaining work.
-The live A/B rung table is
-`/workspaces/.agent-state/full-test/functions.md` in the owning Workspace.
-Rung4 preparation is recorded in its [current configuration](experiments/aot/a3d/rung4/config.json);
-it does not establish A or B acceptance. Historical prepared-image demonstrations
-are not substitutes for this ladder.
+The [measurement definition](docs/measurement.md) describes the six numbers. Retained cohort results and fresh-source runs keep their own input identities and limits. Additional project checks are developed separately under [verifier/](verifier/README.md); the current integration state is recorded in [design.md](docs/design.md#verification) and [AGENTS.md](AGENTS.md).
 
 ## Build and test
 
@@ -59,17 +38,10 @@ export PYTHON=/workspaces/.agent-state/full-test/venv/bin/python
 make test
 ```
 
-This command uses the default source rebuild without `--config`; the retained
-[ladder recipe](experiments/measure/ladder/config.json) describes the same
-pipeline for existing cohorts. The latest fresh reproduction stopped during Source compilation when a
-queued scratch input disappeared; it has no complete Source manifest or A/B
-result. The [reproduction record](experiments/aot/a3d/repro/analysis.md)
-retains that failure. The results above belong to their reported image pairs.
+This command uses the default source rebuild without `--config`. The [ladder recipe](experiments/measure/ladder/config.json) records retained-cohort inputs. Reproduction attempts and their limits are recorded in the [reproduction analysis](experiments/aot/a3d/repro/analysis.md); current receipt-backed results are in the [generated table](docs/function-status.md).
 
 In the shared Workspace, MEASURE owns the rebuild/measurement command and TEST
-owns the serialized `make test` run. Existing reproduction and rung jobs are
-active: use the owner and work directory recorded in the live rung table,
-without launching another build into the same inputs. Follow
+owns the serialized `make test` run. Use the current owner and work directory recorded in [implementation work](docs/implementation.md) and the existing run configuration. Follow
 [AGENTS.md](AGENTS.md) for the shared-node memory check before a large build.
 The [function-check documentation](docs/testing.md#function-checks) and
 [test configuration](experiments/testclean/config.json) select retained A/B

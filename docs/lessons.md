@@ -2,20 +2,17 @@
 
 ## Must read
 
-Start with these lessons for the current work. The grouped catalog below is a reference, not a reading assignment. Recurrences belong in the existing lesson; add a file only for a genuinely new problem.
+Start with these operational lessons for the current work. Historical compiler and verification lessons record the behavior of their original cohorts; current check integration is specified by [AGENTS.md](../AGENTS.md) and [verifier/README.md](../verifier/README.md). The grouped catalog below is a reference, not a reading assignment. Recurrences belong in the existing lesson; add a file only for a genuinely new problem.
 
 - [Shared checkout commits](lessons/shared-checkout-commits.md) — Process: explicit paths do not isolate foreign hunks within a shared file, and a failed ownership check must stop its dependent commit.
 - [Shared index maintenance](../archive/lessons/shared-index-maintenance.md#shared-document-rewrite-lost-entries) — Process: edit the live index by hand and preserve other lanes' entries.
 - [Whole-image course correction](../archive/lessons/whole-image-course-correction.md) — Process: pilots and documents support the whole-image compiler loop but do not replace it.
-- [One whole-image batch](lessons/duplicate-image-batches.md) — Process: WK owns full runs; other lanes use focused checks rather than duplicate readers and guests.
-- [Expected admission gain](../archive/lessons/zero-gain-probes.md) — Process: derive affected functions and remaining barriers from WK rows before testing a rule.
 - [Regressions first](../archive/lessons/regressions-before-new-rules.md) — Process: recover lost admissions before adding more compiler rules.
 - [Typed memory-model obligations](../archive/lessons/typed-memory-model.md) — Verification: field permission alone cannot establish stored-value type, lifetime or the current function's write authority.
 - [Runtime fallback](../archive/lessons/native-fallback.md) — Verification: matching output through native fallback does not establish static admission or compiled execution.
 - [Function and type safety units](../archive/lessons/function-type-safety-units.md) — Verification: component names cannot define write authority or layout compatibility.
 - [Source completion versus loop caps](../archive/lessons/loop-caps-short-io.md) — Verification: a compiler work limit cannot justify truncating Linux I/O, retries or cleanup.
 - [Synthetic entry contracts](../archive/lessons/synthetic-entry-memory.md) — Verification: NULL and bounded map arguments prove only the fixture's contract.
-- [Write authority before verification](../archive/lessons/field-write-authority-after-verification.md) — Verification: post-load metadata cannot constrain the program already checked.
 - [Per-function compilation](../archive/lessons/per-function-compilation.md) — Compilation: measure own-body failures separately while retaining real callees and complete closure obligations.
 - [C++ product passes](../archive/lessons/product-generators.md) — Compilation: source and IR transformations belong in LLVM and BTF compiler passes rather than Python or regex generators.
 - [MC lifting versus assembly spelling](../archive/lessons/exact-text-assembly.md) — Lifting: decode instructions and kernel sections rather than matching template text.

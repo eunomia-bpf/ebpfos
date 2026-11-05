@@ -40,17 +40,21 @@ Rungs 5 and 6 are extra and do not block submission.
 
 ## Milestones
 
-| # | Milestone | Paper claim | Evidence required | Status |
-|---|---|---|---|---|
-| M1 | Rung 1, the minimal BusyBox kernel: the AOT image boots, every compiled definition runs as eBPF, and outputs match native | "Linux boots running eBPF" | The rung-1 six numbers; TEST function check (B) passing; the KVM run id | Mostly reached: A and B pass on Native49/AOT51, and numbers are published (baf73e9a40): 21,236 definitions, 21,236 compiled, 21,236 running, 2,042 verified, 0 native. Open: live-replaceable; the runtime path fails |
-| M2 | Rung 1: the verified share reaches the threshold | The size of the verified tier, which carries the safety claim | Six numbers with verified separate from trusted; verifier logs for trusted functions | Open: 9.6% verified on rung 1. Threshold, set by the coordinator under the operator's delegation: first 30% with a 50% stretch on 2026-11-03, then lowered the same day because a uniform 250-function sample did not establish 30% (experiments/verifier/2026-11-03-reachable). Now at least 15% of running definitions on rung 1 at the freeze, planning 17% (14.7-21.2% across scopes, conditional on the storage, pointer, extent, BTF, return, provider-import and write-scope repairs landing and composing), with 26% as the stretch. The paper reports the actual share either way |
-| M3 | Rungs 2 to 4 (network, filesystems, containers) boot with matching outputs | Real subsystems are covered | Per-rung six numbers; checks (A) and (B) per rung | Open: rungs 2 and 3 pass A and B (Native42/AOT45, Native36/AOT50), with numbers published; rung 3 verified 744 of 27,387 is under investigation; rung 4 Source is running |
-| M4 | On the AOT image: live replacement, and different versions per container over shared data | Live evolution and per-scope versions | Live-replaceable count; switch and rollback times; the per-scope KVM check | Open: mechanism shown on the startup and full-configuration AOT images (LIVEAOT, AOTDEMO); the AOT51 live-entry check returns -2 before publication |
-| M5 | Performance against native: microbenchmarks, application workloads, and view-switch cost | Performance close to native | Timed runs on the same hardware and inputs; PCID-capable host for view switching | Open: first rung-1 results in experiments/perf/2026-11-02-rung1, on a shared host without PCID |
-| M6 | The full configuration (rung 6) boots | Whole-kernel coverage (stretch) | Rung-6 six numbers and KVM run | Open: the full-configuration AOT link boots, but its bodies are not yet compiled in |
-| M7 | The formal results map to the implementation | Formal guarantees | For each theorem F1 to F6, the mechanism and code it covers | Open: proofs exist; formal/mapping.md covers most of F1, and F2 to F6 are not mapped |
-| M8 | Kernel functions specialized automatically per file, process or request, with a measured gain on real workloads | Automatic, statically admitted specialization of ordinary Linux internals, with no added dispatch | Paired KVM runs against stock and AOT on real workloads, tier of each specialized function; experiments/usecases/uc1-specialized | Open: all five bodies so far are trusted and none beats stock; the CODEGEN lane works on AOT cost first |
-| M9 | Real kernel changes can be admitted and bound to one scope | A process can change kernel code for its own scope after static admission. Admission catches bugs, not malice | The 103 real fix pairs as the benchmark: post-fix versions admitted, pre-fix versions refused because of the defect; non-interference run; switch and rollback times; experiments/usecases/uc2-agent-self-change | Open: path works on small syscalls; 0 of 103 pairs separate the defect so far; the ADMIT lane works on the limits |
+M2 retains the coordinator-set freeze target recorded on 2026-11-03: at least 15% of running rung-1 definitions, with 26% as the stretch. The measured share comes from the named cohort in the generated function table.
+
+| # | Milestone | Paper claim | Evidence required  |
+|---|---|---|--- |
+| M1 | Rung 1, the minimal BusyBox kernel: the AOT image boots, every compiled definition runs as eBPF, and outputs match native | "Linux boots running eBPF" | The rung-1 six numbers; TEST function check (B) passing; the KVM run id  |
+| M2 | Rung 1: the verified share reaches the threshold | The size of the verified tier, which carries the safety claim | Six numbers with verified separate from trusted; verifier logs for trusted functions  |
+| M3 | Rungs 2 to 4 (network, filesystems, containers) boot with matching outputs | Real subsystems are covered | Per-rung six numbers; checks (A) and (B) per rung  |
+| M4 | On the AOT image: live replacement, and different versions per container over shared data | Live evolution and per-scope versions | Live-replaceable count; switch and rollback times; the per-scope KVM check  |
+| M5 | Performance against native: microbenchmarks, application workloads, and view-switch cost | Performance close to native | Timed runs on the same hardware and inputs; PCID-capable host for view switching  |
+| M6 | The full configuration (rung 6) boots | Whole-kernel coverage (stretch) | Rung-6 six numbers and KVM run  |
+| M7 | The formal results map to the implementation | Formal guarantees | For each theorem F1 to F6, the mechanism and code it covers  |
+| M8 | Kernel functions specialized automatically per file, process or request, with a measured gain on real workloads | Automatic, statically admitted specialization of ordinary Linux internals, with no added dispatch | Paired KVM runs against stock and AOT on real workloads, tier of each specialized function; experiments/usecases/uc1-specialized  |
+| M9 | Real kernel changes can be admitted and bound to one scope | A process can change kernel code for its own scope after static admission. Admission catches bugs, not malice | The 103 real fix pairs as the benchmark: post-fix versions admitted, pre-fix versions refused because of the defect; non-interference run; switch and rollback times; experiments/usecases/uc2-agent-self-change  |
+
+Current verdicts and measured shares are in the [generated function table](function-status.md); use the named cohort and raw receipt when filling a milestone card. [Implementation work](implementation.md) records the active assignments. The milestone criteria above describe paper goals; added-check integration follows [AGENTS.md](../AGENTS.md) and [the current design state](design.md#verification).
 
 ## Card template
 

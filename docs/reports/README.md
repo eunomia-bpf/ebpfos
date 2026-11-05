@@ -1,19 +1,5 @@
 # Reports
 
-The coordinator writes these reports from `git log`, the hourly checks and each lane's last report.
+The coordinator writes dated daily and ISO-week summaries from the committed work and lane reports. Finished summaries are retained under [archive/reports/](../../archive/reports/), grouped by `daily/` and `weekly/`.
 
-- `daily/YYYY-MM-DD.md`: one report per UTC day, written shortly after the day ends. Each lists:
-  - the headline numbers;
-  - what each lane landed;
-  - incidents;
-  - decisions, with the commits that record them;
-  - open problems.
-- `weekly/YYYY-Www.md`: one report per ISO week (Monday to Sunday, UTC), written after the week ends. Each covers:
-  - how the headline numbers changed;
-  - main results;
-  - incidents;
-  - decisions;
-  - open problems;
-  - the plan for the next week.
-
-Reports are summaries. They do not replace `user-instruction.md` (operator statements), `design.md` (the design) or the experiment analyses.
+Current receipt-backed results are in [function-status.md](../function-status.md); current assignments are in [implementation.md](../implementation.md). A dated summary records its observation window and keeps the limits of its cited experiments.
