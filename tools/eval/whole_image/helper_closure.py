@@ -6,14 +6,22 @@ from cache import Cache,verdict_key
 from call_free_closure import elf_root,source_leaf,dependency_leaf
 
 
-def call_offsets(code):
-    result=[];at=0
+def instruction_words(code):
+    """Yield byte offsets and complete BPF instructions, including lddw."""
+    at=0
     while at<len(code):
-        op,registers=code[at:at+2]
+        size=16 if code[at]==0x18 else 8
+        yield at,code[at:at+size]
+        at+=size
+
+
+def call_offsets(code):
+    result=[]
+    for at,instruction in instruction_words(code):
+        op,registers=instruction[:2]
         if op&0xf0==0x80 and op&7 in [5,6]:
             if op!=0x85 or registers>>4!=1:raise ValueError('non-subprogram call retained')
             result.append(at)
-        at+=16 if op==0x18 else 8
     return result
 
 

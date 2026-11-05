@@ -2006,7 +2006,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Select diagnostic roots with their real eBPF callee closure. | [function_selection.py](../tools/eval/whole_image/function_selection.py) |
 | Freeze the coordinator's observed headline drop and subsequent checked gains. | [headline_attribution.py](../tools/eval/whole_image/headline_attribution.py) |
 | Explain named link and witness gains/losses against published headline values. | [headline_changes.py](../tools/eval/whole_image/headline_changes.py) |
-| Read-only closure audit of actual globally admitted roots and real helpers. | [helper_closure.py](../tools/eval/whole_image/helper_closure.py) |
+| Shared BPF instruction traversal and read-only closure audit of actual globally admitted roots and real helpers. | [helper_closure.py](../tools/eval/whole_image/helper_closure.py) |
 | Classify saved open-census stops; never assert facts or issue verifier loads. | [hint_triage.py](../tools/eval/whole_image/hint_triage.py) |
 | Keep scoped hub measurements beside, and distinct from, full-run totals. | [hub_board.py](../tools/eval/whole_image/hub_board.py) |
 | Scoped, pushed-rule hub feedback; the separate full watcher stays running. | [hub_checks.py](../tools/eval/whole_image/hub_checks.py) |

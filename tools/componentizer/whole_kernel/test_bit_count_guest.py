@@ -98,23 +98,34 @@ __attribute__((noinline)) unsigned long percpu(void) {
     # bodies and clear only that placement displacement in the diagnostic.
     from tools.aot.elf import ELF
     import struct
+    from tools.eval.whole_image.helper_closure import instruction_words, call_offsets
+    # Immediate halves can spell EXIT or CALL bytes without being instructions.
+    wide_exit = struct.pack('<BBhi', 0x18, 1, 0, 7) + struct.pack('<BBhi', 0x95, 0, 0, 0)
+    wide_call = struct.pack('<BBhi', 0x18, 2, 0, 9) + struct.pack('<BBhi', 0x85, 0x10, 0, 0)
+    call = struct.pack('<BBhi', 0x85, 0x10, 0, 1)
+    exit_ = struct.pack('<BBhi', 0x95, 0, 0, 0)
+    encoded = wide_exit + wide_call + call + exit_
+    assert list(instruction_words(encoded)) == [
+        (0, wide_exit), (16, wide_call), (32, call), (40, exit_)]
+    assert call_offsets(encoded) == [32]
+
     whole = ELF(work/'forms-lowered.o', machine=247)
     def body(image, name):
         _, _, section, start, size = next(row for row in image.functions() if row[1] == name)
         text = image.sections[section].data
         def instructions(begin, end):
             result = []
-            for offset in range(begin, end, 8):
-                instruction = text[offset:offset+8]
+            for relative, instruction in instruction_words(text[begin:end]):
+                offset = begin + relative
                 if instruction[0] == 0x85 and instruction[1] >> 4 == 1:
                     target = offset+8+8*struct.unpack_from('<i', instruction, 4)[0]
                     # This fixture's generated private assembly helper has a
                     # straight body; its first exit marks the function end.
-                    stop = target
-                    while stop < len(text) and text[stop] != 0x95:
-                        stop += 8
-                    assert stop < len(text)
-                    callee = instructions(target, stop+8)
+                    stop = next((target + at + len(word)
+                        for at, word in instruction_words(text[target:])
+                        if word[0] == 0x95), None)
+                    assert stop is not None
+                    callee = instructions(target, stop)
                     result.append((instruction[:4]+b'\0'*4, callee))
                 else:
                     result.append(instruction)
