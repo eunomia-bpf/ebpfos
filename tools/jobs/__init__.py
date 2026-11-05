@@ -68,7 +68,7 @@ def start(home=HOME):
             client(home, 'start', '--group', group)
 
 
-def submit(spec, *, home=HOME):
+def submit(spec, *, home=HOME, after=()):
     start(home)
     encoded = json.dumps(spec, sort_keys=True)
     key = hashlib.sha256(encoded.encode()).hexdigest()
@@ -83,7 +83,8 @@ def submit(spec, *, home=HOME):
                               sys.executable, '-m', 'tools.jobs', 'run', str(request), '--home', str(home)])
         identity = client(home, 'add', '--stashed', '--print-task-id', '--group',
                           spec.get('group', 'heavy'), '--priority', spec['priority'],
-                          '--label', key, '--working-directory', ROOT, command).strip()
+                          '--label', key, '--working-directory', ROOT,
+                          *[arg for identity in after for arg in ('--after', identity)], command).strip()
         _atomic_path, _atomic_text = request, json.dumps(dict(spec, task=identity, key=key))
         _atomic_path = Path(_atomic_path)
         _atomic_path.parent.mkdir(parents=True, exist_ok=True)

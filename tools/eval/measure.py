@@ -1033,6 +1033,7 @@ def measurement_main(argv=None):
     parser.add_argument('--resume-from', type=Path, help='resume export and measurement from a completed producer trial')
     parser.add_argument('--resume-at', choices=['export'], help=argparse.SUPPRESS)
     parser.add_argument('--engine-image', type=Path, help='explicit export engine for a retained producer cohort')
+    parser.add_argument('--after', type=int, action='append', default=[], help='Pueue task that must succeed before this build')
     parser.add_argument('--commit', default='HEAD', help='commit exported for a queued rung build')
     parser.add_argument('--patch', type=Path, action='append', default=[], help='source patch applied to the frozen commit')
     parser.add_argument('--kernel-patch', type=Path, action='append', default=[], help='patch applied to the pinned kernel')

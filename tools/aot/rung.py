@@ -63,7 +63,7 @@ def submit_rung(args, *, root=ROOT, home=None):
                 kernel_patches=[base64.b64encode(p).decode() for p in kernel_patches],
                 snapshot=str(source), python=sys.executable, source_state=str(source.parent/'source-state.json'),
                 argv=argv, priority=100-int(args.rung.split('-', 1)[0]))
-    identity, request = submit(spec, home=home)
+    identity, request = submit(spec, home=home, after=args.after)
     print(json.dumps(dict(job=identity, state='submitted', snapshot=str(source),
                           receipt=str(request.parent/'receipt.json'))))
     return 0

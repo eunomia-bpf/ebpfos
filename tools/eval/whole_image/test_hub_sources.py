@@ -89,7 +89,7 @@ class JobSourceSnapshot(unittest.TestCase):
                 (raw/(stage+'-status.json')).write_text('{"returncode":0}')
             args = SimpleNamespace(commit=revision, patch=[], kernel_patch=[],
                 kernel_source=root/'kernel', rung='01-minimal', jobs=2, out=base/'out',
-                raw=None, work=None, resume_from=trial, engine_image=base/'engine')
+                raw=None, work=None, resume_from=trial, engine_image=base/'engine', after=[])
             with patch('tools.jobs.submit', return_value=('42',trial/'next/request.json')) as submit:
                 rung.submit_rung(args, root=root, home=home)
                 argv = submit.call_args.args[0]['argv']

@@ -20,6 +20,7 @@ def main():
             sub.add_argument('--lane', required=True)
             sub.add_argument('--cwd', type=Path, default=Path.cwd())
             sub.add_argument('--priority', type=int, default=0)
+            sub.add_argument('--after', type=int, action='append', default=[])
             sub.add_argument('command', nargs=argparse.REMAINDER)
     args = parser.parse_args()
     if args.action == 'submit':
@@ -27,7 +28,7 @@ def main():
         if not command:
             parser.error('submit requires a command after --')
         identity, request = submit(dict(command=command, cwd=str(args.cwd.resolve()),
-            lane=args.lane, group=args.group, priority=args.priority), home=args.home)
+            lane=args.lane, group=args.group, priority=args.priority), home=args.home, after=args.after)
         print(json.dumps(dict(job=identity, receipt=str(request.parent/'receipt.json'))))
     elif args.action == 'run':
         return run(args.job, args.home)
