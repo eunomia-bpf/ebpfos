@@ -9,6 +9,10 @@ import json
 from pathlib import Path
 
 import subprocess
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from functools import partial
+from tools.common import run_logged
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -16,6 +20,7 @@ def run(label, command, expected=0):
     with (args.out / (label + '.log')).open('w') as log:
         rc = subprocess.run(list(map(str, command)), stdout=log, stderr=subprocess.STDOUT).returncode
     assert rc == expected, (label, rc, expected)
+run = partial(run_logged, stream=True, check=__debug__, failure=lambda result, label, expected: AssertionError((label, result.returncode, expected)))
 
 pairs = 0
 
@@ -58,18 +63,15 @@ __attribute__((noinline)) struct oversized oversized_result(unsigned long long x
   return (struct oversized){{x,x,x,x,x,x}};
 }
 ''')
-    run('source', ['clang-18', '-O2', '-g', '-emit-llvm', '-c', source, '-o', args.out / 'source.bc'])
+    run(['clang-18', '-O2', '-g', '-emit-llvm', '-c', source, '-o', args.out / 'source.bc'], args.out / ('source' + '.log'), label='source', expected=0)
     for name in ('pointer_result', 'float_result', 'oversized_result'):
-        run(name, [args.driver, '--native', '--input', args.out / 'source.bc',
-                   '--entry', name, '--out', args.out / (name + '.bc')], expected=2)
+        run([args.driver, '--native', '--input', args.out / 'source.bc', '--entry', name, '--out', args.out / (name + '.bc')], args.out / (name + '.log'), label=name, expected=2)
     for name in ('integer_compact', 'integer_seed', 'sret_result', 'integer_observe', 'integer_compact_masked'):
         entry = 'integer_compact' if name == 'integer_compact_masked' else name
         domain = ['--scalar-argument-mask=1=15', '--scalar-argument-mask=2=7'] if name.endswith('_masked') else []
-        run(name, [args.driver, '--native', '--input', args.out / 'source.bc',
-                   '--entry', entry, *domain, '--out', args.out / (name + '.bc')])
+        run([args.driver, '--native', '--input', args.out / 'source.bc', '--entry', entry, *domain, '--out', args.out / (name + '.bc')], args.out / (name + '.log'), label=name, expected=0)
         library = (args.out / (name + '.so')).resolve()
-        run(name + '-build', ['clang-18', '-O2', '-fPIC', '-shared',
-                             args.out / (name + '.bc'), '-o', library])
+        run(['clang-18', '-O2', '-fPIC', '-shared', args.out / (name + '.bc'), '-o', library], args.out / (name + '-build' + '.log'), label=name + '-build', expected=0)
         call = ctypes.CDLL(str(library)).__v_scalar_driver
         call.argtypes = [ctypes.POINTER(ctypes.c_uint64)]
         call.restype = ctypes.c_int
@@ -96,18 +98,11 @@ __attribute__((noinline)) struct oversized oversized_result(unsigned long long x
                     pairs += 1
     for label, domain in [('unknown_argument', ['--scalar-argument-mask=999=15']),
                           ('duplicate_argument', ['--scalar-argument-mask=0=15', '--scalar-argument-mask=0=7'])]:
-        run(label, [args.driver, '--native', '--input', args.out / 'source.bc',
-                    '--entry', 'integer_seed', *domain, '--out', args.out / (label + '.bc')], expected=1)
-    run('unused_pointer', [args.driver, '--native', '--input', args.out / 'source.bc',
-                           '--entry', 'pointer_scalar', '--out', args.out / 'unused-pointer.bc'])
-    run('pointer_argument', [args.driver, '--native', '--input', args.out / 'source.bc',
-                            '--entry', 'pointer_scalar', '--scalar-argument-mask=0=15',
-                            '--out', args.out / 'pointer-argument.bc'], expected=1)
-    run('global_word', [args.driver, '--native', '--input', args.out / 'source.bc',
-                       '--entry', 'global_bit', '--scalar-global-word=diagnostic_word=1',
-                       '--scalar-argument-mask=0=63', '--out', args.out / 'global-word.bc'])
-    run('global_word_build', ['clang-18', '-O2', '-fPIC', '-shared',
-                             args.out / 'global-word.bc', '-o', args.out / 'global-word.so'])
+        run([args.driver, '--native', '--input', args.out / 'source.bc', '--entry', 'integer_seed', *domain, '--out', args.out / (label + '.bc')], args.out / (label + '.log'), label=label, expected=1)
+    run([args.driver, '--native', '--input', args.out / 'source.bc', '--entry', 'pointer_scalar', '--out', args.out / 'unused-pointer.bc'], args.out / ('unused_pointer' + '.log'), label='unused_pointer', expected=0)
+    run([args.driver, '--native', '--input', args.out / 'source.bc', '--entry', 'pointer_scalar', '--scalar-argument-mask=0=15', '--out', args.out / 'pointer-argument.bc'], args.out / ('pointer_argument' + '.log'), label='pointer_argument', expected=1)
+    run([args.driver, '--native', '--input', args.out / 'source.bc', '--entry', 'global_bit', '--scalar-global-word=diagnostic_word=1', '--scalar-argument-mask=0=63', '--out', args.out / 'global-word.bc'], args.out / ('global_word' + '.log'), label='global_word', expected=0)
+    run(['clang-18', '-O2', '-fPIC', '-shared', args.out / 'global-word.bc', '-o', args.out / 'global-word.so'], args.out / ('global_word_build' + '.log'), label='global_word_build', expected=0)
     global_call = ctypes.CDLL(str((args.out / 'global-word.so').resolve())).__v_scalar_driver
     global_call.argtypes = [ctypes.POINTER(ctypes.c_uint64)]
     global_call.restype = ctypes.c_int
@@ -120,17 +115,11 @@ __attribute__((noinline)) struct oversized oversized_result(unsigned long long x
     for label, options in [('unknown_global', ['missing=1']),
                            ('bad_global_word', ['diagnostic_word=5']),
                            ('duplicate_global', ['diagnostic_word=1', 'diagnostic_word=2'])]:
-        run(label, [args.driver, '--native', '--input', args.out / 'source.bc',
-                    '--entry', 'global_bit', *['--scalar-global-word=' + x for x in options],
-                    '--out', args.out / (label + '.bc')], expected=1)
+        run([args.driver, '--native', '--input', args.out / 'source.bc', '--entry', 'global_bit', *['--scalar-global-word=' + x for x in options], '--out', args.out / (label + '.bc')], args.out / (label + '.log'), label=label, expected=1)
     for name,global_name in [('multiple_read','multiple_scalars'),('padded_read','padded_scalar')]:
-        run(name, [args.driver, '--native', '--input', args.out/'source.bc',
-                   '--entry', name, '--scalar-global-word='+global_name+'=1',
-                   '--out', args.out/(name+'.bc')], expected=1)
-    run('wrapped_scalar', [args.driver, '--native', '--input', args.out/'source.bc',
-                          '--entry', 'wrapped_read', '--scalar-global-word=wrapped_scalar=1',
-                          '--out', args.out/'wrapped.bc'])
-    run('wrapped_build', ['clang-18','-O2','-shared','-fPIC',args.out/'wrapped.bc','-o',args.out/'wrapped.so'])
+        run([args.driver, '--native', '--input', args.out / 'source.bc', '--entry', name, '--scalar-global-word=' + global_name + '=1', '--out', args.out / (name + '.bc')], args.out / (name + '.log'), label=name, expected=1)
+    run([args.driver, '--native', '--input', args.out / 'source.bc', '--entry', 'wrapped_read', '--scalar-global-word=wrapped_scalar=1', '--out', args.out / 'wrapped.bc'], args.out / ('wrapped_scalar' + '.log'), label='wrapped_scalar', expected=0)
+    run(['clang-18', '-O2', '-shared', '-fPIC', args.out / 'wrapped.bc', '-o', args.out / 'wrapped.so'], args.out / ('wrapped_build' + '.log'), label='wrapped_build', expected=0)
     wrapped_call=ctypes.CDLL(str((args.out/'wrapped.so').resolve())).__v_scalar_driver
     wrapped_call.argtypes=[ctypes.POINTER(ctypes.c_uint64)]
     wrapped_call.restype=ctypes.c_int
@@ -141,11 +130,10 @@ __attribute__((noinline)) struct oversized oversized_result(unsigned long long x
     mixed = args.out / 'other-unit.c'
     mixed.write_text('extern volatile unsigned long long diagnostic_word;\n'
                      'unsigned long long mixed_cu_leaf(void){return diagnostic_word;}\n')
-    run('mixed_source', ['clang-18','-O2','-g','-emit-llvm','-c',mixed,'-o',args.out/'other-unit.bc'])
-    run('mixed_link', ['llvm-link-18',args.out/'source.bc',args.out/'other-unit.bc','-o',args.out/'mixed.bc'])
-    run('mixed_driver', [args.driver,'--native','--input',args.out/'mixed.bc','--entry','mixed_cu_leaf',
-                         '--scalar-global-word=diagnostic_word=1','--out',args.out/'mixed-driver.bc'])
-    run('mixed_build', ['clang-18','-O2','-shared','-fPIC',args.out/'mixed-driver.bc','-o',args.out/'mixed.so'])
+    run(['clang-18', '-O2', '-g', '-emit-llvm', '-c', mixed, '-o', args.out / 'other-unit.bc'], args.out / ('mixed_source' + '.log'), label='mixed_source', expected=0)
+    run(['llvm-link-18', args.out / 'source.bc', args.out / 'other-unit.bc', '-o', args.out / 'mixed.bc'], args.out / ('mixed_link' + '.log'), label='mixed_link', expected=0)
+    run([args.driver, '--native', '--input', args.out / 'mixed.bc', '--entry', 'mixed_cu_leaf', '--scalar-global-word=diagnostic_word=1', '--out', args.out / 'mixed-driver.bc'], args.out / ('mixed_driver' + '.log'), label='mixed_driver', expected=0)
+    run(['clang-18', '-O2', '-shared', '-fPIC', args.out / 'mixed-driver.bc', '-o', args.out / 'mixed.so'], args.out / ('mixed_build' + '.log'), label='mixed_build', expected=0)
     mixed_call=ctypes.CDLL(str((args.out/'mixed.so').resolve())).__v_scalar_driver
     mixed_call.argtypes=[ctypes.POINTER(ctypes.c_uint64)]
     mixed_call.restype=ctypes.c_int

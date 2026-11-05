@@ -5,6 +5,8 @@ Linux's link, BTF, initcall, compression and boot-header tools remain in use.
 """
 import argparse
 import sys
+from functools import partial
+from tools.common import run_logged
 from tools import toolchain
 import gzip
 import json
@@ -332,6 +334,7 @@ def main(argv=None):
         if result.returncode:
             raise RuntimeError(result.stderr.decode(errors="replace")[-2000:])
         return result.stdout
+    run = partial(run_logged, commands=commands, argv_key='command', record_cwd=True, compress='named', record_compressed='named', log_first=True, announce=True, failure=lambda result, label, expected: RuntimeError(result.stderr.decode(errors='replace')[-2000:]))
 
     def saved(path):
         return shlex.split((base / path).read_text().splitlines()[0].split(":=", 1)[1].replace("$(pound)", "#"))
@@ -348,10 +351,8 @@ def main(argv=None):
             retained = original / name if (original / name).exists() else base / name
             (output / name).symlink_to(retained, target_is_directory=retained.is_dir())
         encoder = output / "apply-context-flags"
-        run("native-context-tool", [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'apply-context-flags',
-            '--kernel-source', source, '--output', encoder])
-        run("native-context-flags", [encoder, output / "vmlinux",
-            args.native_context_contracts.resolve(), output / "native-context-flags.json"])
+        run([sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'apply-context-flags', '--kernel-source', source, '--output', encoder], raw / ('native-context-tool' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='native-context-tool', env=None, input=None, cwd=output, timeout=1800).stdout
+        run([encoder, output / 'vmlinux', args.native_context_contracts.resolve(), output / 'native-context-flags.json'], raw / ('native-context-flags' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='native-context-flags', env=None, input=None, cwd=output, timeout=1800).stdout
         registry = output / "native-list/linux/ebpfos_native_set.def"
         registry.parent.mkdir(parents=True)
         registry.write_bytes(args.native_set.read_bytes())
@@ -386,7 +387,7 @@ def main(argv=None):
     command.insert(1, "-I" + str(source / "tools/bpf/resolve_btfids"))
     command[command.index("-o") + 1] = str(resolver / "main.o")
     command[-1] = str(resolver_source / "main.c")
-    run("native-resolver-object", command)
+    run(command, raw / ('native-resolver-object' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='native-resolver-object', env=None, input=None, cwd=output, timeout=1800).stdout
     command = saved("tools/bpf/resolve_btfids/.resolve_btfids-in.o.cmd")
     pipe = command.index("|")
     if command[0] != "printf" or command[pipe + 1] != "xargs" or command[1].count("%s") != 1:
@@ -398,10 +399,8 @@ def main(argv=None):
     members = [str(resolver / "main.o") if name == original_main else name for name in members]
     command = command[pipe + 2:]
     command[command.index("-o") + 1] = str(resolver / "resolve_btfids-in.o")
-    run("native-resolver-objects", [*command, *members])
-    run("native-resolver-link", ["clang-18", resolver / "resolve_btfids-in.o", "-o", resolver / "resolve_btfids",
-        base / "tools/bpf/resolve_btfids/libbpf/libbpf.a",
-        base / "tools/bpf/resolve_btfids/libsubcmd/libsubcmd.a", "-lelf", "-lz"])
+    run([*command, *members], raw / ('native-resolver-objects' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='native-resolver-objects', env=None, input=None, cwd=output, timeout=1800).stdout
+    run(['clang-18', resolver / 'resolve_btfids-in.o', '-o', resolver / 'resolve_btfids', base / 'tools/bpf/resolve_btfids/libbpf/libbpf.a', base / 'tools/bpf/resolve_btfids/libsubcmd/libsubcmd.a', '-lelf', '-lz'], raw / ('native-resolver-link' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='native-resolver-link', env=None, input=None, cwd=output, timeout=1800).stdout
     if args.machine_object:
         (output / "vmlinux.o").symlink_to(args.machine_object.resolve())
     else:
@@ -412,7 +411,7 @@ def main(argv=None):
             command[-1] = str(source / ("kernel/ebpfos/" + name + ".c"))
             if name == "native_inline":
                 command[-1:-1] = [item for header in args.inline_header for item in ("-include", header)]
-            run(name + "-object", command)
+            run(command, raw / (name + '-object' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label=name + '-object', env=None, input=None, cwd=output, timeout=1800).stdout
 
         extra_objects = [path.resolve() for path in args.extra_object]
         if args.prototype_set:
@@ -425,7 +424,7 @@ def main(argv=None):
             command[command.index("-o") + 1] = str(prototype)
             command[-1] = str(Path(__file__).resolve().with_name("header_prototype_capture.c"))
             command[-1:-1] = [item for header in args.prototype_header for item in ("-include", header)]
-            run("header-prototypes-object", command)
+            run(command, raw / ('header-prototypes-object' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='header-prototypes-object', env=None, input=None, cwd=output, timeout=1800).stdout
             extra_objects.append(prototype)
         archive = args.archive.resolve() if args.archive else base / "vmlinux.a"
         def retained_members(path):
@@ -449,7 +448,7 @@ def main(argv=None):
 
         members = retained_members(archive)
         members.extend(str(path) for path in extra_objects if str(path) not in members)
-        run("thin-archive", ["llvm-ar-18", "cDPrST", "vmlinux.a", *members])
+        run(['llvm-ar-18', 'cDPrST', 'vmlinux.a', *members], raw / ('thin-archive' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='thin-archive', env=None, input=None, cwd=output, timeout=1800).stdout
         order_archive = "vmlinux.a"
         if args.initcall_archive:
             # Linux's ordering script indexes counters within each original object.
@@ -458,16 +457,14 @@ def main(argv=None):
             ordered = retained_members(args.initcall_archive.resolve())
             ordered.extend(map(str, extra_objects))
             order_archive = "initcall-order.a"
-            run("initcall-order-archive", ["llvm-ar-18", "cDPrST", order_archive,
-                                          *dict.fromkeys(ordered)])
-        initcalls = run("initcall-order", ["perl", source / "scripts/generate_initcall_order.pl", order_archive],
-                        env={**os.environ, "NM": "llvm-nm-18", "objtree": str(output), "PARALLELISM": "1"})
+            run(['llvm-ar-18', 'cDPrST', order_archive, *dict.fromkeys(ordered)], raw / ('initcall-order-archive' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='initcall-order-archive', env=None, input=None, cwd=output, timeout=1800).stdout
+        initcalls = run(['perl', source / 'scripts/generate_initcall_order.pl', order_archive], raw / ('initcall-order' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='initcall-order', env={**os.environ, 'NM': 'llvm-nm-18', 'objtree': str(output), 'PARALLELISM': '1'}, input=None, cwd=output, timeout=1800).stdout
         if args.retained_initcalls:
             import importlib.util
             spec = importlib.util.spec_from_file_location("retained_initcalls", Path(__file__).with_name("retained_initcalls.py"))
             helper = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(helper)
-            symbols = run("retained-initcall-symbols", ["llvm-nm-18", "--defined-only", "vmlinux.a"])
+            symbols = run(['llvm-nm-18', '--defined-only', 'vmlinux.a'], raw / ('retained-initcall-symbols' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='retained-initcall-symbols', env=None, input=None, cwd=output, timeout=1800).stdout
             ordered, audit = helper.retained_order(args.retained_initcalls.read_text(), symbols.decode())
             initcalls = ordered.encode()
             with gzip.open(raw / "retained-initcalls.json.gz", "wt") as stream:
@@ -478,21 +475,13 @@ def main(argv=None):
         for record in inlining.glob('*.yaml'):
             record.unlink()
         lto_output="resolved.bc" if args.resolution_only else "vmlinux.o"
-        run("lto-link", ["ld.lld-18", "-m", "elf_x86_64", "-mllvm",
-                         "-import-instr-limit=5", "-z", "noexecstack", "-r", "-o", lto_output,
-                         "-T", ".tmp_initcalls.lds", "--whole-archive", "vmlinux.a", "--no-whole-archive",
-                         "--start-group", "--end-group", "--opt-remarks-filename",
-                         inlining / "inline.yaml", "--opt-remarks-format", "yaml",
-                         "--opt-remarks-passes", "(inline|always-inline)",
-                         *(["--save-temps=resolution","--lto-O0","--plugin-opt=emit-llvm"] if args.resolution_only else
-                           ["--save-temps=resolution","--lto-O"+str(args.lto_opt)] if args.save_link_resolution else
-                           ["--lto-O"+str(args.lto_opt)])])
+        run(['ld.lld-18', '-m', 'elf_x86_64', '-mllvm', '-import-instr-limit=5', '-z', 'noexecstack', '-r', '-o', lto_output, '-T', '.tmp_initcalls.lds', '--whole-archive', 'vmlinux.a', '--no-whole-archive', '--start-group', '--end-group', '--opt-remarks-filename', inlining / 'inline.yaml', '--opt-remarks-format', 'yaml', '--opt-remarks-passes', '(inline|always-inline)', *(['--save-temps=resolution', '--lto-O0', '--plugin-opt=emit-llvm'] if args.resolution_only else ['--save-temps=resolution', '--lto-O' + str(args.lto_opt)] if args.save_link_resolution else ['--lto-O' + str(args.lto_opt)])], raw / ('lto-link' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='lto-link', env=None, input=None, cwd=output, timeout=1800).stdout
         if args.resolution_only or args.save_link_resolution:
             (raw/"link-resolution.txt.gz").write_bytes(gzip.compress((output/(lto_output+".resolution.txt")).read_bytes()))
         if args.resolution_only:
             print("Stock link resolution ready; no machine image",flush=True)
             return
-        run("objtool", configured_objtool_command(base, "vmlinux.o"))
+        run(configured_objtool_command(base, 'vmlinux.o'), raw / ('objtool' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='objtool', env=None, input=None, cwd=output, timeout=1800).stdout
     retain_inlining_records(args.inlining_record, output, raw, replace=bool(args.machine_object))
     flags = {}
     for mode, path in (("c", "kernel/ebpfos/.native_set.o.cmd"), ("asm", "arch/x86/kernel/.head_64.o.cmd")):
@@ -511,10 +500,9 @@ def main(argv=None):
           ('CONFIG_BASIC_MODVERSIONS','-b'),('CONFIG_EXTENDED_MODVERSIONS','-x'),
           ('CONFIG_MODULE_SRCVERSION_ALL','-a')] if configuration.get(name)=='y']
         if configuration.get('CONFIG_SECTION_MISMATCH_WARN_ONLY')!='y':options.append('-E')
-        run("native-export-modpost", [base / "scripts/mod/modpost", *options,"-o", "vmlinux.symvers", "vmlinux.o"])
+        run([base / 'scripts/mod/modpost', *options, '-o', 'vmlinux.symvers', 'vmlinux.o'], raw / ('native-export-modpost' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='native-export-modpost', env=None, input=None, cwd=output, timeout=1800).stdout
         (output / ".vmlinux.export.o").unlink()
-        run("native-export-object", [*flags['c'], "-fno-lto", "-c", output / ".vmlinux.export.c",
-                                    "-o", output / ".vmlinux.export.o"])
+        run([*flags['c'], '-fno-lto', '-c', output / '.vmlinux.export.c', '-o', output / '.vmlinux.export.o'], raw / ('native-export-object' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='native-export-object', env=None, input=None, cwd=output, timeout=1800).stdout
     wrapper = output / "configured-cc.py"
     wrapper.write_text("""#!/usr/bin/env python3
 import json, subprocess, sys
@@ -535,29 +523,24 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
         # new small native unit must not replace unrelated complete pointees
         # with the forward declarations emitted by its DWARF producer.
         appender = output / "native-resolver/append-function-types"
-        run("interface-types-tool", [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'append-function-types',
-            '--kernel-source', source, '--output', appender])
+        run([sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'append-function-types', '--kernel-source', source, '--output', appender], raw / ('interface-types-tool' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='interface-types-tool', env=None, input=None, cwd=output, timeout=1800).stdout
         retained_btf = output / "native-interface-types.btf"
-        run("interface-types", [appender, args.btf_source, args.interface_btf,
-            retained_btf, *args.interface_function])
+        run([appender, args.btf_source, args.interface_btf, retained_btf, *args.interface_function], raw / ('interface-types' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='interface-types', env=None, input=None, cwd=output, timeout=1800).stdout
         args.btf_source = retained_btf
     global_vars = output / "native-resolver/prepare-global-vars"
     encoder_source = ("complete-global-vars" if args.storage_btf else
                       "append-storage-views" if args.btf_source else "prepare-global-vars")
-    run("global-vars-tool", [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), encoder_source,
-            '--kernel-source', source, '--output', global_vars])
+    run([sys.executable, Path(toolchain.__file__).with_name('__main__.py'), encoder_source, '--kernel-source', source, '--output', global_vars], raw / ('global-vars-tool' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='global-vars-tool', env=None, input=None, cwd=output, timeout=1800).stdout
     storage_completer = None
     if args.typed_globals:
         storage_completer = output / "native-resolver/complete-global-vars"
-        run("complete-global-vars-tool", [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'complete-global-vars',
-            '--kernel-source', source, '--output', storage_completer])
+        run([sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'complete-global-vars', '--kernel-source', source, '--output', storage_completer], raw / ('complete-global-vars-tool' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='complete-global-vars-tool', env=None, input=None, cwd=output, timeout=1800).stdout
         if args.storage_source is None:
             args.storage_source = capture_storage_declarations(flags["c"], source, output, run)
     native_contracts = None
     if args.native_body_ir:
         contract_tool = output / "native-resolver/infer-user-contracts"
-        run("native-user-contracts-tool", [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'infer-user-contracts',
-            '--kernel-source', source, '--output', contract_tool])
+        run([sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'infer-user-contracts', '--kernel-source', source, '--output', contract_tool], raw / ('native-user-contracts-tool' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='native-user-contracts-tool', env=None, input=None, cwd=output, timeout=1800).stdout
         native_contracts = (contract_tool, args.native_body_ir, args.native_set,
                             output / "native-address-contracts")
     pahole = output / "configured-pahole.py"
@@ -583,61 +566,47 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
         retained_resolver.chmod(0o755)
         environment["RESOLVE_BTFIDS"] = str(retained_resolver)
         environment["VMLINUX_PERCPU_LAYOUT"] = "0"
-    run("linux-final-link", [source / "scripts/link-vmlinux.sh", "ld.lld-18",
-                            "-m elf_x86_64 -mllvm -import-instr-limit=5 -z noexecstack",
-                            "-z max-page-size=0x200000 --build-id=sha1 --orphan-handling=warn", "vmlinux.unstripped"], env=environment)
+    run([source / 'scripts/link-vmlinux.sh', 'ld.lld-18', '-m elf_x86_64 -mllvm -import-instr-limit=5 -z noexecstack', '-z max-page-size=0x200000 --build-id=sha1 --orphan-handling=warn', 'vmlinux.unstripped'], raw / ('linux-final-link' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='linux-final-link', env=environment, input=None, cwd=output, timeout=1800).stdout
     context_source = args.native_context_contracts.resolve() if args.native_context_contracts else None
     reference_ir = args.native_reference_ir or args.native_body_ir
     effective_registry = args.native_set
     if args.source_context_effects:
         source_context_tool = output / "native-resolver/native-context-contracts"
-        run("native-source-context-tool", [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'native-context-contracts',
-            '--kernel-source', source, '--output', source_context_tool])
+        run([sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'native-context-contracts', '--kernel-source', source, '--output', source_context_tool], raw / ('native-source-context-tool' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='native-source-context-tool', env=None, input=None, cwd=output, timeout=1800).stdout
         effective_registry = output / "native-source-contexts.def"
         context_source = output / "native-source-contexts.json"
-        run("native-source-contexts", [source_context_tool, args.source_context_ir or reference_ir, output / "vmlinux.unstripped",
-            args.native_set, "-", effective_registry, context_source, *args.source_context_effects])
+        run([source_context_tool, args.source_context_ir or reference_ir, output / 'vmlinux.unstripped', args.native_set, '-', effective_registry, context_source, *args.source_context_effects], raw / ('native-source-contexts' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='native-source-contexts', env=None, input=None, cwd=output, timeout=1800).stdout
     if reference_ir:
         reference_tool = output / "native-resolver/native-reference-contracts"
-        run("native-reference-tool", [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'native-reference-contracts',
-            '--kernel-source', source, '--output', reference_tool])
+        run([sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'native-reference-contracts', '--kernel-source', source, '--output', reference_tool], raw / ('native-reference-tool' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='native-reference-tool', env=None, input=None, cwd=output, timeout=1800).stdout
         if context_source is None:
             context_source = output / "native-reference-input.json"
             context_source.write_text(json.dumps(dict(required_contexts=[])))
         reference_report = output / "native-reference-contracts.json"
-        run("native-reference-contracts", [reference_tool, reference_ir, output / "vmlinux.unstripped",
-            effective_registry, context_source, output / "native-reference-contracts.def", reference_report])
+        run([reference_tool, reference_ir, output / 'vmlinux.unstripped', effective_registry, context_source, output / 'native-reference-contracts.def', reference_report], raw / ('native-reference-contracts' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='native-reference-contracts', env=None, input=None, cwd=output, timeout=1800).stdout
         context_source = reference_report
         effective_registry = output / "native-reference-contracts.def"
     if context_source:
         context_tool = output / "native-resolver/apply-context-flags"
-        run("native-context-tool", [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'apply-context-flags',
-            '--kernel-source', source, '--output', context_tool])
-        run("native-context-flags", [context_tool, output / "vmlinux.unstripped",
-            context_source, output / "native-context-flags.json"])
+        run([sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'apply-context-flags', '--kernel-source', source, '--output', context_tool], raw / ('native-context-tool' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='native-context-tool', env=None, input=None, cwd=output, timeout=1800).stdout
+        run([context_tool, output / 'vmlinux.unstripped', context_source, output / 'native-context-flags.json'], raw / ('native-context-flags' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='native-context-flags', env=None, input=None, cwd=output, timeout=1800).stdout
     # Keep the generated source/release registry beside the image. Precomputed
     # contract callers still supply their corresponding registry as input.
     (output / "native-list/linux/ebpfos_native_set.def").write_bytes(effective_registry.read_bytes())
     if args.stock_source_effects:
         scope_tool = output / "native-resolver/stock-scope-aliases"
-        run("stock-scope-tool", [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'stock-scope-aliases',
-            '--kernel-source', source, '--output', scope_tool])
-        run("stock-source-scopes", [scope_tool, reference_ir, output / "vmlinux.unstripped",
-            effective_registry, output / "stock-source-scopes.json", output / "stock-source-scopes-report.json",
-            *args.stock_source_effects])
+        run([sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'stock-scope-aliases', '--kernel-source', source, '--output', scope_tool], raw / ('stock-scope-tool' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='stock-scope-tool', env=None, input=None, cwd=output, timeout=1800).stdout
+        run([scope_tool, reference_ir, output / 'vmlinux.unstripped', effective_registry, output / 'stock-source-scopes.json', output / 'stock-source-scopes-report.json', *args.stock_source_effects], raw / ('stock-source-scopes' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='stock-source-scopes', env=None, input=None, cwd=output, timeout=1800).stdout
     # Kallsyms grows .rodata after the pahole input was linked. Rebind only
     # allocation coordinates against this final ELF; preserve nominal IDs and
     # the allocated .BTF span before compression or symbol stripping.
     linked_storage = output / "native-resolver/finalize-linked-storage"
-    run("linked-storage-tool", [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'finalize-linked-storage',
-            '--kernel-source', source, '--output', linked_storage])
+    run([sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'finalize-linked-storage', '--kernel-source', source, '--output', linked_storage], raw / ('linked-storage-tool' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='linked-storage-tool', env=None, input=None, cwd=output, timeout=1800).stdout
     final_btf = output / ".tmp-final-storage.btf"
-    run("linked-storage-coordinates", [linked_storage, output / "vmlinux.unstripped",
-        output / "vmlinux.unstripped", final_btf])
-    run("linked-storage-embed", ["llvm-objcopy-18", "--update-section", ".BTF=" + str(final_btf),
-        "vmlinux.unstripped"])
-    run("linux-vmlinux", ["llvm-objcopy-18", "--set-section-flags", ".modinfo=noload", "vmlinux.unstripped", "vmlinux"])
-    run("linux-strip-modinfo", ["llvm-objcopy-18", "--remove-section=.modinfo", "vmlinux"])
+    run([linked_storage, output / 'vmlinux.unstripped', output / 'vmlinux.unstripped', final_btf], raw / ('linked-storage-coordinates' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='linked-storage-coordinates', env=None, input=None, cwd=output, timeout=1800).stdout
+    run(['llvm-objcopy-18', '--update-section', '.BTF=' + str(final_btf), 'vmlinux.unstripped'], raw / ('linked-storage-embed' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='linked-storage-embed', env=None, input=None, cwd=output, timeout=1800).stdout
+    run(['llvm-objcopy-18', '--set-section-flags', '.modinfo=noload', 'vmlinux.unstripped', 'vmlinux'], raw / ('linux-vmlinux' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='linux-vmlinux', env=None, input=None, cwd=output, timeout=1800).stdout
+    run(['llvm-objcopy-18', '--remove-section=.modinfo', 'vmlinux'], raw / ('linux-strip-modinfo' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='linux-strip-modinfo', env=None, input=None, cwd=output, timeout=1800).stdout
     package_boot_image(base, source, output, run, saved, dependencies)
     with gzip.open(raw / "native-link-script.py.gz", "wb") as stream:
         stream.write(Path(__file__).read_bytes())

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """One canonical stock KVM control, not a whole-image runner."""
+from functools import partial
+from tools.common import run_logged
 from tools import toolchain
 import argparse
 import gzip
@@ -41,11 +43,11 @@ def test_guest(guest_arguments):
         row['returncode'] = result.returncode
         (args.out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
         result.check_returncode()
+    command = partial(run_logged, stream=True, commands=commands, rc_key='returncode', record_cwd=True, record_at='start', newline='\n')
 
     # Read the canonical BTF in place and extract only DATASEC-reachable types.
-    command('build', ['clang++-18', '-O2', '-static', toolchain.path('guest-tests-percpu-section-base-control.o'), args.canonical / 'libbpf-current-cc0b.a', '-lelf', '-lz', '-lzstd', '-o', fs / 'control'])
-    command('prepare', [fs / 'control', 'prepare',
-        args.canonical.resolve() / 'vmlinux.btf'], fs)
+    command(['clang++-18', '-O2', '-static', toolchain.path('guest-tests-percpu-section-base-control.o'), args.canonical / 'libbpf-current-cc0b.a', '-lelf', '-lz', '-lzstd', '-o', fs / 'control'], args.out / ('build' + '.log'), record=args.out / 'commands.json', label='build', cwd=ROOT)
+    command([fs / 'control', 'prepare', args.canonical.resolve() / 'vmlinux.btf'], args.out / ('prepare' + '.log'), record=args.out / 'commands.json', label='prepare', cwd=fs)
     for directory in ('bin', 'dev', 'proc'):
         (fs / directory).mkdir(exist_ok=True)
     shutil.copy2('/bin/busybox', fs / 'bin/busybox')

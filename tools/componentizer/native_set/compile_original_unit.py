@@ -11,6 +11,10 @@ import os
 from pathlib import Path
 import shlex
 import subprocess
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from functools import partial
+from tools.common import run_logged
 
 
 def without_source_declaration_plugin(flags, *, arguments=None):
@@ -193,15 +197,13 @@ def main(argv=None):
             raise RuntimeError(result.stderr.decode(errors="replace")[-2000:])
         if result.stdout:
             print(result.stdout.decode(errors="replace"), end="", flush=True)
+    run = partial(run_logged, commands=commands, label_key='stage', record_compressed=True, log_first=True, echo=True, failure=lambda result, label, expected: RuntimeError(result.stderr.decode(errors='replace')[-2000:]))
 
     preserve_source(build, args.command, output / "source.bc", args.source_plugin,
                     run, source=args.source, source_root=args.source_tree,
                     context_plugin=args.source_plugin.resolve().with_name("source-context.so")
                     if scopes.is_file() else None)
-    run("import-source-calls", [
-        "opt-18", "-load-pass-plugin=" + str(args.native_plugin.resolve()),
-        "-passes=ebpfos-native-global-declarations,ebpfos-native-set,default<O2>,ebpfos-native-set,verify",
-        output / "source.bc", "-o", output / "native.bc"])
+    run(['opt-18', '-load-pass-plugin=' + str(args.native_plugin.resolve()), '-passes=ebpfos-native-global-declarations,ebpfos-native-set,default<O2>,ebpfos-native-set,verify', output / 'source.bc', '-o', output / 'native.bc'], evidence / ('import-source-calls' + '.log.gz'), record=evidence / 'source-unit-commands.json.gz', label='import-source-calls', cwd=build, env=environment, timeout=180)
     for name in ("source.bc", "native.bc"):
         (evidence / (name + ".gz")).write_bytes(
             gzip.compress((output / name).read_bytes()))

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Two read-only four-vCPU canonical KVM guests; never a whole-image run."""
+from functools import partial
+from tools.common import run_logged
 from tools import toolchain
 import base64
 import argparse
@@ -34,23 +36,21 @@ def prepare(btf):
             subprocess.run(commands[-1]['argv'],stdout=log,stderr=subprocess.STDOUT,
                            cwd=ROOT,env=env,check=True)
         (OUT/'build-commands.json').write_text(json.dumps(commands,indent=2)+'\n')
+    run = partial(run_logged, stream=True, commands=commands, rc_key=None, record_at='start', record_success_only=True, newline='\n', failure=lambda result, label, expected: subprocess.CalledProcessError(result.returncode, result.args, output=result.stdout, stderr=result.stderr))
     BUILD.mkdir(parents=True,exist_ok=True)
     (BUILD/'libbpf').mkdir(exist_ok=True)
-    run('libbpf', [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'libbpf', '--output', BUILD / 'libbpf/libbpf.a'])
+    run([sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'libbpf', '--output', BUILD / 'libbpf/libbpf.a'], OUT / ('libbpf' + '.log'), record=OUT / 'build-commands.json', label='libbpf', env=None, cwd=ROOT)
     library=BUILD/'libbpf/libbpf.a'
     link=[library,'-lelf','-lz','-lzstd']
-    run('prepare-build', [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'typed-memory-prepare', '--output', BUILD / 'prepare'])
-    run('loader-build', [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'typed-memory-current-task', '--output', BUILD / 'control'])
-    run('source-extract',['llvm-extract-18','--func=task_prio',
-        canonical/'linked-ir.bc','-o',BUILD/'paired.source.bc'])
-    run('native-prepare',[BUILD/'prepare',BUILD/'paired.source.bc','task_prio','native-task',BUILD/'native.bc'])
-    run('native-opt',['opt-18','-passes=default<O2>,globaldce,verify',BUILD/'native.bc','-o',BUILD/'native.opt.bc'])
-    run('native-build',['clang-18','-O2','-static',BUILD/'native.opt.bc','-o',BUILD/'native'])
-    run('source-prepare',[BUILD/'prepare',BUILD/'paired.source.bc','task_prio','current-kop-inline',BUILD/'source-control.bc'],
-        dict(os.environ,EBPFOS_TYPE_BTF=str(btf)))
-    run('source-opt',['opt-18','-passes=default<O2>,globaldce,verify',
-        BUILD/'source-control.bc','-o',BUILD/'kop.opt.bc'])
-    run('source-codegen',['llc-18','-march=bpf','-mcpu=v3','-filetype=obj',BUILD/'kop.opt.bc','-o',BUILD/'kop.o'])
+    run([sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'typed-memory-prepare', '--output', BUILD / 'prepare'], OUT / ('prepare-build' + '.log'), record=OUT / 'build-commands.json', label='prepare-build', env=None, cwd=ROOT)
+    run([sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'typed-memory-current-task', '--output', BUILD / 'control'], OUT / ('loader-build' + '.log'), record=OUT / 'build-commands.json', label='loader-build', env=None, cwd=ROOT)
+    run(['llvm-extract-18', '--func=task_prio', canonical / 'linked-ir.bc', '-o', BUILD / 'paired.source.bc'], OUT / ('source-extract' + '.log'), record=OUT / 'build-commands.json', label='source-extract', env=None, cwd=ROOT)
+    run([BUILD / 'prepare', BUILD / 'paired.source.bc', 'task_prio', 'native-task', BUILD / 'native.bc'], OUT / ('native-prepare' + '.log'), record=OUT / 'build-commands.json', label='native-prepare', env=None, cwd=ROOT)
+    run(['opt-18', '-passes=default<O2>,globaldce,verify', BUILD / 'native.bc', '-o', BUILD / 'native.opt.bc'], OUT / ('native-opt' + '.log'), record=OUT / 'build-commands.json', label='native-opt', env=None, cwd=ROOT)
+    run(['clang-18', '-O2', '-static', BUILD / 'native.opt.bc', '-o', BUILD / 'native'], OUT / ('native-build' + '.log'), record=OUT / 'build-commands.json', label='native-build', env=None, cwd=ROOT)
+    run([BUILD / 'prepare', BUILD / 'paired.source.bc', 'task_prio', 'current-kop-inline', BUILD / 'source-control.bc'], OUT / ('source-prepare' + '.log'), record=OUT / 'build-commands.json', label='source-prepare', env=dict(os.environ, EBPFOS_TYPE_BTF=str(btf)), cwd=ROOT)
+    run(['opt-18', '-passes=default<O2>,globaldce,verify', BUILD / 'source-control.bc', '-o', BUILD / 'kop.opt.bc'], OUT / ('source-opt' + '.log'), record=OUT / 'build-commands.json', label='source-opt', env=None, cwd=ROOT)
+    run(['llc-18', '-march=bpf', '-mcpu=v3', '-filetype=obj', BUILD / 'kop.opt.bc', '-o', BUILD / 'kop.o'], OUT / ('source-codegen' + '.log'), record=OUT / 'build-commands.json', label='source-codegen', env=None, cwd=ROOT)
 
 
 def guest(label):

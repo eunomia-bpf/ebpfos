@@ -4,6 +4,10 @@ import argparse
 import json
 from pathlib import Path
 import subprocess
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from functools import partial
+from tools.common import run_logged
 
 HERE = Path(__file__).resolve().parent
 CALL = ('%result = call i64 asm sideeffect "call saved_call", '
@@ -27,11 +31,10 @@ def main():
         commands.append({'label': label, 'argv': argv, 'returncode': status})
         (out / 'commands.json').write_text(json.dumps(commands, indent=2) + '\n')
         assert status == expected, (label, status, (out / (label + '.log')).read_text())
+    run = partial(run_logged, stream=True, commands=commands, rc_key='returncode', newline='\n', check=__debug__, failure=lambda result, label, expected: AssertionError((label, result.returncode, (out / (label + '.log')).read_text())))
 
-    run('assemble', ['llvm-mc-18', '-triple=x86_64-pc-linux-gnu', '-filetype=obj',
-        HERE / 'fixtures/asm_calls.S', '-o', out / 'calls.o'])
-    run('effect-ir', ['clang-18', '-O2', '-fPIC', '-emit-llvm', '-c',
-        HERE / 'fixtures/asm_call_effect.c', '-o', out / 'effect.bc'])
+    run(['llvm-mc-18', '-triple=x86_64-pc-linux-gnu', '-filetype=obj', HERE / 'fixtures/asm_calls.S', '-o', out / 'calls.o'], out / ('assemble' + '.log'), record=out / 'commands.json', label='assemble', expected=0)
+    run(['clang-18', '-O2', '-fPIC', '-emit-llvm', '-c', HERE / 'fixtures/asm_call_effect.c', '-o', out / 'effect.bc'], out / ('effect-ir' + '.log'), record=out / 'commands.json', label='effect-ir', expected=0)
     (out / 'symbols.txt').write_text('saved_call\n')
 
     def asm(text):
@@ -120,20 +123,17 @@ def main():
     for name, source, success in cases:
         (out / (name + '.ll')).write_text('target triple = "x86_64-pc-linux-gnu"\n' +
             'declare void @call_effect()\n' + source)
-        run(name + '-ir', ['llvm-as-18', out / (name + '.ll'), '-o', out / (name + '-caller.bc')])
-        run(name + '-link', ['llvm-link-18', out / (name + '-caller.bc'), out / 'effect.bc',
-            '-o', out / (name + '-input.bc')])
-        run(name + '-lift', [args.lifter.resolve(), out / (name + '-input.bc'), out / 'calls.o',
-            out / 'symbols.txt', out / (name + '.bc'), out / (name + '.json'), '--no-inline'],
-            0 if success else 3)
-        run(name + '-verify', ['opt-18', '-passes=verify', '-disable-output', out / (name + '.bc')])
+        run(['llvm-as-18', out / (name + '.ll'), '-o', out / (name + '-caller.bc')], out / (name + '-ir' + '.log'), record=out / 'commands.json', label=name + '-ir', expected=0)
+        run(['llvm-link-18', out / (name + '-caller.bc'), out / 'effect.bc', '-o', out / (name + '-input.bc')], out / (name + '-link' + '.log'), record=out / 'commands.json', label=name + '-link', expected=0)
+        run([args.lifter.resolve(), out / (name + '-input.bc'), out / 'calls.o', out / 'symbols.txt', out / (name + '.bc'), out / (name + '.json'), '--no-inline'], out / (name + '-lift' + '.log'), record=out / 'commands.json', label=name + '-lift', expected=0 if success else 3)
+        run(['opt-18', '-passes=verify', '-disable-output', out / (name + '.bc')], out / (name + '-verify' + '.log'), record=out / 'commands.json', label=name + '-verify', expected=0)
         record = json.loads((out / (name + '.json')).read_text())['functions'][0]
         assert record['lifted'] == success and record['direction_flag_clear_on_entry'] == success, record
         if not success:
             assert 'direction flag' in record['failure'], record
             assert record['rebound_single_call_sites'] == 0, record
         else:
-            run(name + '-dis', ['llvm-dis-18', out / (name + '.bc'), '-o', out / (name + '-output.ll')])
+            run(['llvm-dis-18', out / (name + '.bc'), '-o', out / (name + '-output.ll')], out / (name + '-dis' + '.log'), record=out / 'commands.json', label=name + '-dis', expected=0)
             lowered = (out / (name + '-output.ll')).read_text()
             assert 'call i64 @saved_call(i64 %seed)' in lowered, lowered
             assert 'call void @call_effect()' in lowered, lowered

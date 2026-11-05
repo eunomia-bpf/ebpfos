@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Static F2 measurement; no compilation, verification or binding admission claim."""
 import sys
+from functools import partial
+from tools.common import run_logged
 from tools import toolchain
 import argparse
 from collections import Counter, defaultdict, deque
@@ -164,13 +166,14 @@ def main():
         commands.append(dict(label=label, argv=argv, rc=process.returncode, stderr=process.stderr.decode(errors='replace')))
         (out/'commands.json.gz').write_bytes(gzip.compress(json.dumps(commands).encode()))
         process.check_returncode()
+    run = partial(run_logged, stream=True, commands=commands, record_output='stderr', record_compressed=True, indent=None)
 
     extractor = args.extractor.resolve() if args.extractor else work/'binding-domains'
     if not args.extractor and not args.resume:
-        run('build', [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'binding-domains', '--output', extractor], work/'build.stdout')
+        run([sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'binding-domains', '--output', extractor], work / 'build.stdout', record=out / 'commands.json.gz', label='build', stderr=subprocess.PIPE)
     graph_file = work/'graph.json'
     if not args.resume or args.extractor:
-        run('extract', [extractor, args.ir.resolve()], graph_file)
+        run([extractor, args.ir.resolve()], graph_file, record=out / 'commands.json.gz', label='extract', stderr=subprocess.PIPE)
     graph = json.loads(graph_file.read_text())
     with gzip.open(out/'graph.json.gz', 'wb') as target, graph_file.open('rb') as source:
         import shutil
@@ -179,7 +182,7 @@ def main():
     if args.image:
         machine = work/'machine.txt'
         if not args.resume:
-            run('machine', ['llvm-objdump-18', '-d', '--no-show-raw-insn', args.image.resolve()], machine)
+            run(['llvm-objdump-18', '-d', '--no-show-raw-insn', args.image.resolve()], machine, record=out / 'commands.json.gz', label='machine', stderr=subprocess.PIPE)
         with machine.open() as stream:
             native = set(machine_edges(stream))
         (out/'machine-edges.json.gz').write_bytes(gzip.compress(json.dumps(sorted(native)).encode()))

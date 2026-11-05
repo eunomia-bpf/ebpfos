@@ -1,4 +1,6 @@
 """Measure a real exported kernel function through native/livepatch/ftrace."""
+from functools import partial
+from tools.common import run_logged
 from tools import toolchain
 import argparse
 import csv
@@ -30,6 +32,7 @@ def main():
     def command(label,argv):
         argv=list(map(str,argv));q=subprocess.run(argv,cwd=ROOT,env=env,capture_output=True)
         packed(r/(label+'-command.json.gz'),dict(argv=argv,returncode=q.returncode));packed(r/(label+'.log.gz'),q.stdout+q.stderr);q.check_returncode()
+    command = partial(run_logged, rc_key='returncode', label_key=None, record_compressed=True, indent=None)
     original=(image.parent/'source/lib/math/int_sqrt.c').read_bytes()
     (w/'original-source.c').write_bytes(original);packed(r/'original-source.c.gz',original)
     live='''#include <linux/module.h>
@@ -52,8 +55,8 @@ module_init(start);module_exit(stop);MODULE_LICENSE("GPL");MODULE_INFO(livepatch
              'call_live.c':live.encode(),'call_trampoline.c':trampoline.encode()}
     for name,data in sources.items():(w/name).write_bytes(data);packed(r/(name+'.gz'),data)
     (w/'Makefile').write_text('obj-m += call_probe.o call_live.o call_trampoline.o\n')
-    command('modules',['make','-C',image,'LLVM=-18','LLVM_IAS=1','M='+str(w),'-j2','modules'])
-    command('control',[sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'baseline-livepatch-control', '--output', w/'control'])
+    command(['make', '-C', image, 'LLVM=-18', 'LLVM_IAS=1', 'M=' + str(w), '-j2', 'modules'], r / ('modules' + '.log.gz'), record=r / ('modules' + '-command.json.gz'), label='modules', cwd=ROOT, env=env)
+    command([sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'baseline-livepatch-control', '--output', w / 'control'], r / ('control' + '.log.gz'), record=r / ('control' + '-command.json.gz'), label='control', cwd=ROOT, env=env)
     files={'control':w/'control',**{name+'.ko':w/(name+'.ko')for name in ['call_probe','call_live','call_trampoline']}}
     steps=[]
     for cycle in range(a.cycles):

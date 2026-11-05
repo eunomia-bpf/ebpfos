@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """One typed-memory KVM control; never a whole-image batch."""
+from functools import partial
+from tools.common import run_logged
 from tools import toolchain
 import argparse
 import base64
@@ -52,13 +54,14 @@ def test_guest(guest_arguments):
         (a.out / 'commands.json').write_text(json.dumps(commands, indent=2))
         if rc:
             raise RuntimeError(f'{label} failed: {rc}')
+    command = partial(run_logged, stream=True, commands=commands, record_at='start', failure=lambda result, label, expected: RuntimeError(f'{label} failed: {result.returncode}'))
 
     if not a.prepared:
-      command('libbpf-build', [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'libbpf', '--output', a.build / 'libbpf/libbpf.a'])
-      command('prepare-build', [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'typed-memory-prepare', '--output', a.build / 'prepare'])
-      command('field-authority-build', [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'field-authority.o', '--output', a.build / 'field-authority.o'])
-      command('field-authority-load-build', [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'field-authority-load.o', '--output', a.build / 'field-authority-load.o'])
-      command('control-build', [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'typed-pointer-control', '--output', a.build / 'control'])
+      command([sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'libbpf', '--output', a.build / 'libbpf/libbpf.a'], a.out / ('libbpf-build' + '.log'), record=a.out / 'commands.json', label='libbpf-build', env=None, cwd=ROOT)
+      command([sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'typed-memory-prepare', '--output', a.build / 'prepare'], a.out / ('prepare-build' + '.log'), record=a.out / 'commands.json', label='prepare-build', env=None, cwd=ROOT)
+      command([sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'field-authority.o', '--output', a.build / 'field-authority.o'], a.out / ('field-authority-build' + '.log'), record=a.out / 'commands.json', label='field-authority-build', env=None, cwd=ROOT)
+      command([sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'field-authority-load.o', '--output', a.build / 'field-authority-load.o'], a.out / ('field-authority-load-build' + '.log'), record=a.out / 'commands.json', label='field-authority-load-build', env=None, cwd=ROOT)
+      command([sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'typed-pointer-control', '--output', a.build / 'control'], a.out / ('control-build' + '.log'), record=a.out / 'commands.json', label='control-build', env=None, cwd=ROOT)
     cases = [
         ('chain-trusted', 'device_is_bound', 'trusted'),
         ('chain-untrusted', 'device_is_bound', 'untrusted'),
@@ -77,12 +80,9 @@ def test_guest(guest_arguments):
     env = dict(os.environ, EBPFOS_TYPE_BTF=str(a.btf))
     source = a.build / 'selected.source.bc'
     if not source.exists():
-        command('source-extract', ['llvm-extract-18',
-                              *['--func=' + n for n in sorted({n for _, n, _ in cases})],
-                              a.canonical / 'linked-ir.bc', '-o', source])
+        command(['llvm-extract-18', *['--func=' + n for n in sorted({n for _, n, _ in cases})], a.canonical / 'linked-ir.bc', '-o', source], a.out / ('source-extract' + '.log'), record=a.out / 'commands.json', label='source-extract', env=None, cwd=ROOT)
     typed = a.build / 'selected.described.bc'
-    command('source-describe', ['opt-18', '-load-pass-plugin', a.types_plugin,
-                               '-passes=ebpfos-btf-types', source, '-o', typed], env)
+    command(['opt-18', '-load-pass-plugin', a.types_plugin, '-passes=ebpfos-btf-types', source, '-o', typed], a.out / ('source-describe' + '.log'), record=a.out / 'commands.json', label='source-describe', env=env, cwd=ROOT)
     compilation_failures = []
     compiled_cases = []
     for label, name, mode in cases:
@@ -93,48 +93,37 @@ def test_guest(guest_arguments):
             # This analysis does not insert a destination NULL check.
             array_source = a.build / 'field-source-array.bc'
             field_source = a.build / 'field-source-described.bc'
-            command('field-array-describe', [a.build / 'prepare', typed, name,
-                                           'array-fields', array_source])
-            command('field-array-types', ['opt-18', '-load-pass-plugin', a.types_plugin,
-                                         '-passes=ebpfos-btf-types', array_source,
-                                         '-o', field_source], env)
+            command([a.build / 'prepare', typed, name, 'array-fields', array_source], a.out / ('field-array-describe' + '.log'), record=a.out / 'commands.json', label='field-array-describe', env=None, cwd=ROOT)
+            command(['opt-18', '-load-pass-plugin', a.types_plugin, '-passes=ebpfos-btf-types', array_source, '-o', field_source], a.out / ('field-array-types' + '.log'), record=a.out / 'commands.json', label='field-array-types', env=env, cwd=ROOT)
         if a.field_tool:
-            command(label + '-fields', [a.field_tool.resolve(), '--input', source, '--btf', a.btf,
-                    '--table', a.out / (label + '.scalars.tsv'), '--report', a.out / (label + '.sites.tsv'),
-                    '--load-table', a.build / (label + '.fields')], env)
+            command([a.field_tool.resolve(), '--input', source, '--btf', a.btf, '--table', a.out / (label + '.scalars.tsv'), '--report', a.out / (label + '.sites.tsv'), '--load-table', a.build / (label + '.fields')], a.out / (label + '-fields' + '.log'), record=a.out / 'commands.json', label=label + '-fields', env=env, cwd=ROOT)
             shutil.copy2(a.build / (label + '.fields'), a.out / (label + '.fields'))
         else:
-            command(label + '-fields', [a.build / 'prepare', field_source, name, 'fields-named', a.build / (label + '.fields')], env)
+            command([a.build / 'prepare', field_source, name, 'fields-named', a.build / (label + '.fields')], a.out / (label + '-fields' + '.log'), record=a.out / 'commands.json', label=label + '-fields', env=env, cwd=ROOT)
         if a.prepared:
             compiled_cases.append((label,name,mode))
             continue
         # Candidate typed-pointer model: preserve source pointer loads. The
         # normal scalar-memory read outlining is deliberately not this model.
-        command(label + '-prepare', [a.build / 'prepare', source, name, mode, a.build / (label + '.bc')])
-        command(label + '-opt', ['opt-18', '-passes=default<O2>,globaldce,verify',
-                                a.build / (label + '.bc'), '-o', a.build / (label + '.opt.bc')])
+        command([a.build / 'prepare', source, name, mode, a.build / (label + '.bc')], a.out / (label + '-prepare' + '.log'), record=a.out / 'commands.json', label=label + '-prepare', env=None, cwd=ROOT)
+        command(['opt-18', '-passes=default<O2>,globaldce,verify', a.build / (label + '.bc'), '-o', a.build / (label + '.opt.bc')], a.out / (label + '-opt' + '.log'), record=a.out / 'commands.json', label=label + '-opt', env=None, cwd=ROOT)
         try:
-            command(label + '-llc', ['llc-18', '-march=bpf', '-filetype=obj',
-                                    a.build / (label + '.opt.bc'), '-o', a.build / (label + '.o')])
+            command(['llc-18', '-march=bpf', '-filetype=obj', a.build / (label + '.opt.bc'), '-o', a.build / (label + '.o')], a.out / (label + '-llc' + '.log'), record=a.out / 'commands.json', label=label + '-llc', env=None, cwd=ROOT)
         except RuntimeError:
             compilation_failures.append({'case': label, 'stage': 'llc',
                                          'log': label + '-llc.log'})
             continue
         compiled_cases.append((label, name, mode))
     if not a.prepared:
-      command('native-prepare', [a.build / 'prepare', source, 'device_is_bound',
-                               'native', a.build / 'native.bc'])
-      command('native-build', ['clang-18', '-O2', '-static', a.build / 'native.bc', '-o', a.build / 'native'])
-      command('native-lru-prepare', [a.build / 'prepare', source, '__bpf_lru_node_move_to_free',
-                                   'native-export', a.build / 'native-lru.bc'])
-      command('native-lru-build', ['clang-18', '-O2', '-static', a.build / 'native-lru.bc',
-                                  ROOT / 'tests/typed-pointer-stores/native_lists.c', '-o', a.build / 'native-lists'])
+      command([a.build / 'prepare', source, 'device_is_bound', 'native', a.build / 'native.bc'], a.out / ('native-prepare' + '.log'), record=a.out / 'commands.json', label='native-prepare', env=None, cwd=ROOT)
+      command(['clang-18', '-O2', '-static', a.build / 'native.bc', '-o', a.build / 'native'], a.out / ('native-build' + '.log'), record=a.out / 'commands.json', label='native-build', env=None, cwd=ROOT)
+      command([a.build / 'prepare', source, '__bpf_lru_node_move_to_free', 'native-export', a.build / 'native-lru.bc'], a.out / ('native-lru-prepare' + '.log'), record=a.out / 'commands.json', label='native-lru-prepare', env=None, cwd=ROOT)
+      command(['clang-18', '-O2', '-static', a.build / 'native-lru.bc', ROOT / 'tests/typed-pointer-stores/native_lists.c', '-o', a.build / 'native-lists'], a.out / ('native-lru-build' + '.log'), record=a.out / 'commands.json', label='native-lru-build', env=None, cwd=ROOT)
 
     # Rebuild the native driver on a prepared retry: the source initializer
     # may have changed even though the selected canonical IR has not.
     if a.prepared:
-      command('native-lru-build', ['clang-18', '-O2', '-static', a.build / 'native-lru.bc',
-                                  ROOT / 'tests/typed-pointer-stores/native_lists.c', '-o', a.build / 'native-lists'])
+      command(['clang-18', '-O2', '-static', a.build / 'native-lru.bc', ROOT / 'tests/typed-pointer-stores/native_lists.c', '-o', a.build / 'native-lists'], a.out / ('native-lru-build' + '.log'), record=a.out / 'commands.json', label='native-lru-build', env=None, cwd=ROOT)
 
     if a.prepare_only:
         print('Prepared selected functions; no KVM guest started.')

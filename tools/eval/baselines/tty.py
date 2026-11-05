@@ -12,6 +12,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
+from functools import partial
+from tools.common import run_logged
 from tools.kvm_guest import guest
 
 
@@ -34,17 +36,16 @@ def run(args):
         packed(raw / (label + '-command.json.gz'), dict(argv=argv, returncode=result.returncode))
         packed(raw / (label + '.log.gz'), result.stdout + result.stderr)
         result.check_returncode()
+    command = partial(run_logged, rc_key='returncode', label_key=None, record_compressed=True, indent=None)
     modules = work / 'modules'
-    command('livepatch-build', [sys.executable, legacy / 'modules.py', '--work', modules,
-                              '--image', image, '--out', raw / 'modules'])
+    command([sys.executable, legacy / 'modules.py', '--work', modules, '--image', image, '--out', raw / 'modules'], raw / ('livepatch-build' + '.log.gz'), record=raw / ('livepatch-build' + '-command.json.gz'), label='livepatch-build', cwd=ROOT, env=dict(os.environ, PATH=str(args.pahole.parent) + os.pathsep + os.environ['PATH']))
     for name in ['tty_trampoline.c']:
         data = Path(__file__).with_name(name).read_bytes()
         (modules / name).write_bytes(data)
         packed(raw / (name + '.gz'), data)
     with (modules / 'Makefile').open('a') as stream:
         stream.write('obj-m += tty_trampoline.o\n')
-    command('trampoline-build', ['make', '-C', image, 'LLVM=-18', 'LLVM_IAS=1',
-                                'M=' + str(modules), '-j2', 'modules'])
+    command(['make', '-C', image, 'LLVM=-18', 'LLVM_IAS=1', 'M=' + str(modules), '-j2', 'modules'], raw / ('trampoline-build' + '.log.gz'), record=raw / ('trampoline-build' + '-command.json.gz'), label='trampoline-build', cwd=ROOT, env=dict(os.environ, PATH=str(args.pahole.parent) + os.pathsep + os.environ['PATH']))
     control = (legacy / 'control.cpp').read_text()
     # Reuse its job clock and module syscalls, without livepatch transition
     # polling for a trampoline whose registration completes in finit_module.
@@ -63,8 +64,7 @@ def run(args):
     (work / 'control.cpp').write_text(control)
     packed(raw / 'control.cpp.gz', control.encode())
     for name, path in [('control', work / 'control.cpp'), ('probe', legacy / 'probe.cpp')]:
-        command(name + '-build', ['clang++-18', '-O2', '-Wall', '-Wextra', '-Werror',
-                                 '-static', path, '-o', work / name])
+        command(['clang++-18', '-O2', '-Wall', '-Wextra', '-Werror', '-static', path, '-o', work / name], raw / (name + '-build' + '.log.gz'), record=raw / (name + '-build' + '-command.json.gz'), label=name + '-build', cwd=ROOT, env=dict(os.environ, PATH=str(args.pahole.parent) + os.pathsep + os.environ['PATH']))
     packed(raw / 'probe.cpp.gz', (legacy / 'probe.cpp').read_bytes())
     packed(raw / 'probe-included.cpp.gz', (legacy.parent / 'stable-tty-process-20261024/probe.cpp').read_bytes())
     files = {'control': work / 'control', 'probe': work / 'probe',
