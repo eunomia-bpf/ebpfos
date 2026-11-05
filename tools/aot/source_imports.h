@@ -46,59 +46,21 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
         if (!isa<Function>(value) && !value->isDeclarationForLinker()) return objectSource;
     return providers ? providers->getString(name) : std::nullopt;
   };
+  struct PendingImport {
+    bool constant;
+    std::string name, essential;
+    std::optional<StringRef> path;
+  };
   std::set<std::string> attempted;
   bool progress = true;
   while (progress) {
     progress = false;
-    SmallVector<std::string, 16> constants;
-    for (GlobalVariable &global : module->globals())
-      if (global.isDeclaration() && !global.use_empty() &&
-          provider(global.getName()) &&
-          !attempted.count(global.getName().str()))
-        constants.push_back(global.getName().str());
-    for (auto &name : constants) {
-      attempted.insert(name);
-      auto *declaration = module->getGlobalVariable(name, true);
-      if (!declaration || !declaration->isDeclaration()) continue;
-      auto source = parseIRFile(*provider(name), diagnostic, module->getContext());
-      if (!source) { diagnostic.print("AOT source constants", errs()); return false; }
-      auto *definition = source->getGlobalVariable(name, true);
-      // Only the original LLVM definition can permit another allocation.
-      // Named or mutable storage retains its ordinary native binding.
-      if (!definition || !ebpfos::permitsConstantPoolCopy(*definition)) continue;
-      // A constant provider supplies data, never native machine bodies or
-      // compiler flags governing such bodies. Preserve address-significant
-      // dependencies as declarations instead of copying their allocation.
-      source->setModuleInlineAsm("");
-      for (Function &function : *source) function.deleteBody();
-      SmallVector<std::string, 16> copied;
-      for (GlobalVariable &global : source->globals()) {
-        if (!ebpfos::permitsConstantPoolCopy(global)) global.setInitializer(nullptr);
-        else {
-          copied.push_back(global.getName().str());
-          if (auto *pending = module->getGlobalVariable(global.getName(), true))
-            if (pending->isDeclaration()) pending->setSection(global.getSection());
-        }
-        global.setLinkage(GlobalValue::ExternalLinkage);
-        global.setComdat(nullptr);
-      }
-      if (auto *flags = source->getModuleFlagsMetadata()) source->eraseNamedMetadata(flags);
-      ebpfos::native_set::normalizeNativeFunctionAddressNames(*source);
-      if (Linker::linkModules(*module, std::move(source), Linker::Flags::LinkOnlyNeeded))
-        return false;
-      auto *resolved = module->getGlobalVariable(name, true);
-      if (!resolved || !resolved->hasInitializer()) return false;
-      for (auto &constant : copied)
-        if (auto *global = module->getGlobalVariable(constant, true))
-          if (global->hasInitializer()) {
-            global->setLinkage(GlobalValue::InternalLinkage);
-            global->setUnnamedAddr(GlobalValue::UnnamedAddr::Global);
-          }
-      if (imported) *imported = true;
-      errs() << "linked source constant: " << name << '\n';
-      progress = true;
+    SmallVector<PendingImport, 16> pending;
+    for (GlobalVariable &global : module->globals()) {
+      auto name = global.getName().str();
+      if (!global.isDeclaration() || global.use_empty() || attempted.count(name)) continue;
+      if (auto path = provider(name)) pending.push_back({true, name, name, path});
     }
-    SmallVector<std::string, 16> missing;
     for (Function &function : *module) {
       if (!function.isDeclaration() || function.isIntrinsic()) continue;
       auto name = function.getName().str();
@@ -114,69 +76,114 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
                         function.hasFnAttribute("ebpfos.asm.register-abi");
       if ((!native.count(name) || privateABI) &&
           (privateABI || !(function.getSection() == ".ksyms" && native.count(essential))) &&
-          !attempted.count(name))
-        missing.push_back(function.getName().str());
-    }
-    for (auto &name : missing) {
-      attempted.insert(name);
-      // One retained module can supply several pending declarations.
-      // LinkOnlyNeeded may have resolved this one with an earlier callee.
-      auto *declaration = module->getFunction(name);
-      if (declaration && !declaration->isDeclaration()) continue;
-      StringRef essential = name;
-      auto path = provider(essential);
-      if (!path) {
-        essential = ebpfos::nativeEssentialName(name);
-        path = provider(essential);
+          !attempted.count(name)) {
+        auto body = name;
+        auto path = provider(body);
+        if (!path) {
+          body = essential;
+          path = provider(body);
+        }
+        pending.push_back({false, name, body, path});
       }
-      if (!path) continue;
-      auto source = parseIRFile(*path, diagnostic, module->getContext());
-      if (!source) { diagnostic.print("AOT source imports", errs()); return false; }
-      // Import the C body without its provider's native machine assembly.
-      // A BPF provider retains its own target assembly.
-      if (!Triple(source->getTargetTriple()).isBPF())
-        source->setModuleInlineAsm("");
-      auto *definition = source->getFunction(essential);
-      if (!definition || definition->isDeclaration() || !declaration ||
-          !declaration->isDeclaration() ||
-          definition->getFunctionType() != declaration->getFunctionType() ||
-          definition->getCallingConv() != declaration->getCallingConv()) {
-        errs() << "AOT pipeline bug: source import ABI differs: " << name << '\n';
+    }
+    for (auto &item : pending) {
+      auto &name = item.name;
+      attempted.insert(name);
+      // Earlier providers can already resolve or remove a pending external.
+      if (item.constant) {
+        auto *declaration = module->getGlobalVariable(name, true);
+        if (!declaration || !declaration->isDeclaration()) continue;
+      } else {
+        auto *declaration = module->getFunction(name);
+        if (!declaration || !declaration->isDeclaration()) continue;
+      }
+      if (!item.path) continue;
+      auto source = parseIRFile(*item.path, diagnostic, module->getContext());
+      if (!source) {
+        diagnostic.print(item.constant ? "AOT source constants" : "AOT source imports", errs());
         return false;
       }
-      SmallVector<Function *, 4> callers;
-      for (Function &function : *source)
-        if (function.getName().starts_with("__wk_load_test")) callers.push_back(&function);
-      for (Function *function : callers) {
-        if (!function->use_empty()) return false;
-        function->eraseFromParent();
+      // Data imports carry no machine bodies. Function imports retain BPF
+      // module assembly, while a native provider's assembly stays native.
+      if (item.constant || !Triple(source->getTargetTriple()).isBPF())
+        source->setModuleInlineAsm("");
+      SmallVector<std::string, 16> copied;
+      if (item.constant) {
+        auto *definition = source->getGlobalVariable(name, true);
+        // Only the original LLVM definition can permit another allocation.
+        // Named or mutable storage retains its ordinary native binding.
+        if (!definition || !ebpfos::permitsConstantPoolCopy(*definition)) continue;
+        // A constant provider supplies data, never native machine bodies or
+        // compiler flags governing such bodies. Preserve address-significant
+        // dependencies as declarations instead of copying their allocation.
+        for (Function &function : *source) function.deleteBody();
+        for (GlobalVariable &global : source->globals()) {
+          if (!ebpfos::permitsConstantPoolCopy(global)) global.setInitializer(nullptr);
+          else {
+            copied.push_back(global.getName().str());
+            if (auto *pending = module->getGlobalVariable(global.getName(), true))
+              if (pending->isDeclaration()) pending->setSection(global.getSection());
+          }
+          global.setLinkage(GlobalValue::ExternalLinkage);
+          global.setComdat(nullptr);
+        }
+        if (auto *flags = source->getModuleFlagsMetadata()) source->eraseNamedMetadata(flags);
+      } else {
+        auto *declaration = module->getFunction(name);
+        StringRef essential = item.essential;
+        auto *definition = source->getFunction(essential);
+        if (!definition || definition->isDeclaration() || !declaration ||
+            !declaration->isDeclaration() ||
+            definition->getFunctionType() != declaration->getFunctionType() ||
+            definition->getCallingConv() != declaration->getCallingConv()) {
+          errs() << "AOT pipeline bug: source import ABI differs: " << name << '\n';
+          return false;
+        }
+        SmallVector<Function *, 4> callers;
+        for (Function &function : *source)
+          if (function.getName().starts_with("__wk_load_test")) callers.push_back(&function);
+        for (Function *function : callers) {
+          if (!function->use_empty()) return false;
+          function->eraseFromParent();
+        }
+        if (auto *license = source->getNamedGlobal("__wk_license")) {
+          if (!license->use_empty()) return false;
+          license->eraseFromParent();
+        }
+        // The caller can retain unused source initializers as witnesses. A
+        // composed callee's native storage declaration must not bind to such
+        // a private copy merely because LLVM prefers a definition at link.
+        for (GlobalVariable &global : source->globals()) {
+          if (!global.isDeclaration() || global.getSection() != ".ksyms") continue;
+          auto *witness = module->getGlobalVariable(global.getName(), true);
+          if (!witness || !witness->hasInitializer()) continue;
+          witness->setInitializer(nullptr);
+          witness->setLinkage(global.getLinkage());
+          witness->copyAttributesFrom(&global);
+          witness->setComdat(nullptr);
+          witness->clearMetadata();
+          witness->copyMetadata(&global, 0);
+        }
+        if (name != essential) definition->setName(name);
       }
-      if (auto *license = source->getNamedGlobal("__wk_license")) {
-        if (!license->use_empty()) return false;
-        license->eraseFromParent();
-      }
-      // The caller can retain unused source initializers as witnesses. A
-      // composed callee's native storage declaration must not bind to such
-      // a private copy merely because LLVM prefers a definition at link.
-      for (GlobalVariable &global : source->globals()) {
-        if (!global.isDeclaration() || global.getSection() != ".ksyms") continue;
-        auto *witness = module->getGlobalVariable(global.getName(), true);
-        if (!witness || !witness->hasInitializer()) continue;
-        witness->setInitializer(nullptr);
-        witness->setLinkage(global.getLinkage());
-        witness->copyAttributesFrom(&global);
-        witness->setComdat(nullptr);
-        witness->clearMetadata();
-        witness->copyMetadata(&global, 0);
-      }
-      if (name != essential) definition->setName(name);
       ebpfos::native_set::normalizeNativeFunctionAddressNames(*source);
       if (Linker::linkModules(*module, std::move(source), Linker::Flags::LinkOnlyNeeded))
         return false;
-      auto *resolved = module->getFunction(name);
-      if (!resolved || resolved->isDeclaration()) return false;
+      if (item.constant) {
+        auto *resolved = module->getGlobalVariable(name, true);
+        if (!resolved || !resolved->hasInitializer()) return false;
+        for (auto &constant : copied)
+          if (auto *global = module->getGlobalVariable(constant, true))
+            if (global->hasInitializer()) {
+              global->setLinkage(GlobalValue::InternalLinkage);
+              global->setUnnamedAddr(GlobalValue::UnnamedAddr::Global);
+            }
+      } else {
+        auto *resolved = module->getFunction(name);
+        if (!resolved || resolved->isDeclaration()) return false;
+      }
       if (imported) *imported = true;
-      errs() << "linked census body: " << name << '\n';
+      errs() << (item.constant ? "linked source constant: " : "linked census body: ") << name << '\n';
       progress = true;
     }
   }
