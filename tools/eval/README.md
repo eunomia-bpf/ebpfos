@@ -32,6 +32,11 @@ marked `old rules, not comparable`; later reads of retained inputs without a
 recorded commit do not establish the new rules. Companion raw receipts may
 supply explicit identity, image and retained-input notes; repair/publication
 commits embedded in prose never fill a missing tested commit.
+The same generated file leads with configured use-case records read through
+`git show` at their publication commits. It links each configuration and raw
+result, displays paired medians and ranges, and preserves experiment limits.
+Record commits are not substituted for missing tested checkout identities;
+policy/support-native and partial controls do not become whole-AOT results.
 The page is a local generated publication; commit its changed rows through
 the normal explicit-path Git workflow, without editing the results by hand.
 

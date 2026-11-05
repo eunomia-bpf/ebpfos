@@ -61,6 +61,23 @@ The same [focused publication test](../../../results/measure-function-table/veri
 passes for this presentation change; no check is added or reconnected and
 no KVM execution is repeated.
 
+The generated page now leads with committed use-case results: E4 at
+`47fc477733`, E7 at `b4e3da86a8`, and the landed E1 support-native control at
+`0771248159`. Each row links configuration, original report, CSVs and raw
+execution evidence, and names its record commit separately from tested
+checkout identity. E4 and E1 read the producers' committed paired summaries;
+E7 displays median/minimum/maximum selected/original ratios from its committed
+paired cells, excluding unmatched preflight/rollback observations. These are
+performance statistics, not new six-number coverage measurements.
+
+The page explicitly identifies E4 as a handwritten policy on a support-native
+kernel rather than whole AOT, retains its default-stock reversal and peer
+latency cost, labels E7's lack of application gain, and leaves E1's AOT arm
+pending. All rows carry shared-host and scope limits. The existing
+[focused test](../../../results/measure-function-table/use-case-records-junit.xml)
+passes with fixed-commit reads, summary selection, paired spreads and
+unmatched-observation controls. No compiler, verifier or guest was rerun.
+
 Limits: older receipts often omit tested commits, execution dates or freshness.
 Those fields remain unrecorded; current Git HEAD never fills a historical
 guest identity. Archives without an available per-check receipt are not read
