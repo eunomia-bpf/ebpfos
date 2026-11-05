@@ -60,6 +60,33 @@ static void plt_capture(const char *input,const char *output)
  while((count=fread(buf,1,sizeof(buf),src)))fwrite(buf,1,count,dst);
  fprintf(dst,"\nread_errno=%d\n",ferror(src)?errno:0);fclose(src);fclose(dst);
 }
+static void plt_probe_write(FILE *out,const char *name,const char *value)
+{
+ char path[160];snprintf(path,sizeof(path),"/sys/kernel/tracing/%s",name);
+ int flags=O_WRONLY;if(!strcmp(name,"trace"))flags|=O_TRUNC;
+ int f=open(path,flags),error=errno;ssize_t result=-1;
+ if(f>=0){result=write(f,value,strlen(value));error=errno;close(f);}
+ fprintf(out,"%s,%ld,%d\n",name,(long)result,result<0?error:0);
+}
+static void plt_kprobe_probe(int fd,const char *label)
+{
+ char output[160];snprintf(output,sizeof(output),"/output/kprobe-%s-status.csv",label);
+ FILE *out=fopen(output,"w");check("kprobe_status_output",!!out,1);
+ fputs("operation,result,errno\n",out);
+ plt_probe_write(out,"tracing_on","0");plt_probe_write(out,"current_tracer","nop");
+ plt_probe_write(out,"trace","");
+ plt_probe_write(out,"kprobe_events","p:plt_poc l6_plt_target");
+ plt_probe_write(out,"events/kprobes/plt_poc/enable","1");
+ plt_probe_write(out,"tracing_on","1");
+ for(unsigned i=0;i<100;++i)ioctl(fd,L6_PLT_CALL,0);
+ plt_probe_write(out,"tracing_on","0");
+ plt_probe_write(out,"events/kprobes/plt_poc/enable","0");
+ snprintf(output,sizeof(output),"/output/kprobe-%s.txt",label);
+ plt_capture("/sys/kernel/tracing/trace",output);
+ snprintf(output,sizeof(output),"/output/kprobe-%s-profile.txt",label);
+ plt_capture("/sys/kernel/tracing/kprobe_profile",output);
+ plt_probe_write(out,"kprobe_events","-:plt_poc");fclose(out);
+}
 static void plt_trace_probe(int fd,const char *label)
 {
  mkdir("/sys/kernel/tracing",0755);
@@ -84,6 +111,7 @@ static void plt_trace_probe(int fd,const char *label)
   int f=open(path,O_WRONLY);if(f>=0){const char *v=i==1?"nop":"0";write(f,v,strlen(v));close(f);}
  }
  fclose(out);
+ if(getenv("L6_PLT_KPROBES"))plt_kprobe_probe(fd,label);
 }
 static int plt_retire_checks(struct btf *types,int btf)
 {

@@ -190,7 +190,7 @@ echo "$rc" > /output/rmmod.rc
 exit "$rc"
 '''
     if held:
-        launch = launch.replace('L6_PLT_POC=1', 'L6_PLT_RETIRE=1')
+        launch = launch.replace('L6_PLT_POC=1', 'L6_PLT_RETIRE=1'+(' L6_PLT_KPROBES=1' if os.environ.get('EBPFOS_PLT_KPROBES') else ''))
     if workers:
         launch = launch.replace('L6_PLT_POC=1', 'L6_PLT_WORKERS=1')
     if composites:
@@ -234,6 +234,13 @@ exit "$rc"
                        ('BUG:', 'Oops:', 'WARNING:', 'Kernel panic'))
         return
     if held:
+        if os.environ.get('EBPFOS_PLT_KPROBES'):
+            native = [line.split() for line in read('kprobe-native-profile.txt').splitlines() if 'plt_poc' in line]
+            assert len(native) == 1 and int(native[0][1]) == 100
+            for phase in ('native', 'stubbed'):
+                status = list(csv.DictReader(io.StringIO(read('kprobe-'+phase+'-status.csv'))))
+                assert len(status) == 9
+                read('kprobe-'+phase+'.txt')
         rows = list(csv.DictReader(io.StringIO(read('held-retirement.csv'))))
         assert len(rows) == 64 and {row['mode'] for row in rows} == {'in_link', 'retirement'}
         assert {row['operation'] for row in rows} == {'switch', 'rollback'}
