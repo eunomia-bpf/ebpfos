@@ -42,7 +42,7 @@ class SourceKeys:
         identity = key(dict(kind='clang-raw-source-tokens-v3', input=self.cache.file(path),
                             llvm=self.version))
         saved = self.cache.read(identity)
-        if saved is not None:
+        if saved is not None and 'environment' in saved[0]:
             result = saved[0]['tokens']
             environment = saved[0]['environment']
         else:
@@ -71,7 +71,9 @@ class SourceKeys:
             if process.wait():
                 raise RuntimeError('Clang could not tokenize '+str(path))
             result = digest.hexdigest()
-            self.cache.put(identity, dict(kind='clang-raw-source-tokens-v3', tokens=result))
+            environment = sorted(environment)
+            self.cache.put(identity, dict(kind='clang-raw-source-tokens-v3',
+                                          tokens=result, environment=environment))
         self.environments[str(path)] = environment
         self.files[stamp] = result
         return result
