@@ -1,0 +1,5 @@
+variant,units,workers,wall_seconds,peak_job_rss_bytes,object_differences,function_result_differences,compiler_cache_key_changes
+separate,256,2,498.8411482386291,1847140352,0,0,0
+one-opt-invalid,256,2,431.64748219028115,1828139008,14,0,0
+two-opt,256,2,583.2269328869879,1390518272,0,0,0
+two-opt-lazy-native-dies,256,2,387.02198735810816,2127015936,0,0,256

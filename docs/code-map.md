@@ -18,6 +18,8 @@ than a second source of module ownership.
 | Job | Start here |
 |---|---|
 | Compile configured Linux source into eBPF | [tools/componentizer/whole_kernel/compile_source.py](../tools/componentizer/whole_kernel/compile_source.py) |
+| Compare bounded Source recipes and their actual object bytes | [compare.py](../experiments/p-compiler/source-speed/compare.py) |
+| Rebuild only affected readers against retained compiler sources | [build_reader.py](../experiments/p-compiler/source-speed/build_reader.py) |
 | Dispatch compiler commands and discover their recipes | [tools/componentizer/driver.py](../tools/componentizer/driver.py) |
 | Extract and assemble source-function units | [tools/componentizer/whole_kernel/batch_units.cpp](../tools/componentizer/whole_kernel/batch_units.cpp) |
 | Lower x86 inline assembly and KOperations | [tools/componentizer/plan/x86_ir_pass.cpp](../tools/componentizer/plan/x86_ir_pass.cpp) |

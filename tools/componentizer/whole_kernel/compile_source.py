@@ -210,7 +210,7 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
                 stage, message = cached['compiler_stage'], cached['compiler_message']
                 obj = folder/'program.o' if cached['compiled'] else None
             else:
-                stage, message, obj = runner.lower(compiler, source, folder, folder/'logs', planned)
+                stage, message, obj = runner.lower(compiler, source, folder, folder/'logs', planned, combine=True)
         except PipelineBug as error:
             # Retain an actual compiler failure without cancelling unrelated
             # definitions or turning this preparation bug into a native tier.
