@@ -253,11 +253,11 @@ def pack_full(inputs, raw, scratch):
         '--pack-objects'], minimum_memory=12)
 
 
-def extern_probe(inputs, raw, scratch):
+def extern_probe(inputs, raw, scratch, members=None):
     # Replay the actual failing boot-only holder without invoking its body.
     # The exporter exercises object intake and JIT through the shared route.
     recipe = json.loads((inputs/'full-compose.json').read_text())
-    recipe.update(changed_members=['zhaoxin_arch_events_quirk'])
+    recipe.update(changed_members=members or ['zhaoxin_arch_events_quirk'])
     (inputs/'extern-probe.json').write_text(json.dumps(recipe, indent=2)+'\n')
     out = inputs/'extern-probe'
     run_step(raw, 'extern-compose', [sys.executable, '-m', 'runtime.link.image_source',
@@ -291,11 +291,15 @@ def main():
     parser.add_argument('--inputs', type=Path, default=Path('/workspaces/nums-inputs/build/runtime-native-ftrace'))
     parser.add_argument('--raw', type=Path, required=True)
     parser.add_argument('--scratch', type=Path, default=Path('/var/tmp/link-exception-decoder'))
+    parser.add_argument('--member', action='append', help='Source member whose holders the extern probe loads')
     args = parser.parse_args()
     args.raw = args.raw.resolve()
     args.raw.mkdir(parents=True, exist_ok=True)
     args.scratch.mkdir(parents=True, exist_ok=True)
-    globals()[args.phase](args.inputs, args.raw, args.scratch)
+    if args.phase == 'extern_probe':
+        extern_probe(args.inputs, args.raw, args.scratch, args.member)
+    else:
+        globals()[args.phase](args.inputs, args.raw, args.scratch)
 
 
 if __name__ == '__main__':

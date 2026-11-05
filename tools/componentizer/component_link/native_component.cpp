@@ -137,9 +137,9 @@ static int packageIR(const char *catalog, const char *input, const char *output)
   // bodies must not be emitted as unrelated resident subprograms.
   std::set<Function *> programs;
   for (auto &[name,function] : roots) programs.insert(function);
-  // Lowering can add private subprograms after component discovery. Keep
-  // their complete reachable closure; these definitions have no native
-  // import to fall back to. Other component bodies still stay outside.
+  // Lowering adds subprograms after component discovery, including globals
+  // with independently described scalar arguments. Keep every reachable
+  // definition in the compiler product through final packaging.
   std::set<Function *> resident = programs;
   for (auto &name : members)
     if (auto *function = module->getFunction(name); function && !function->isDeclaration())
@@ -155,7 +155,7 @@ static int packageIR(const char *catalog, const char *input, const char *output)
       Value *value = operands.pop_back_val();
       if (!visited.insert(value).second) continue;
       if (auto *callee = dyn_cast<Function>(value->stripPointerCastsAndAliases())) {
-        if (!callee->isDeclaration() && callee->hasLocalLinkage() && resident.insert(callee).second)
+        if (!callee->isDeclaration() && resident.insert(callee).second)
           pending.push_back(callee);
       } else if (auto *constant = dyn_cast<Constant>(value)) {
         for (auto &operand : constant->operands()) operands.push_back(operand.get());
