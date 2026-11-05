@@ -6,17 +6,46 @@ find_program(KERNEL_MAKE make REQUIRED)
 file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/libbpf")
 file(GLOB libbpf_sources "${PROJECT_ROOT}/kernel/tools/lib/bpf/*.[ch]"
                            "${PROJECT_ROOT}/kernel/tools/lib/bpf/*.map")
+set(exported_headers)
+foreach(header linux/bpf.h linux/byteorder/big_endian.h linux/byteorder/little_endian.h)
+  set(output "${CMAKE_BINARY_DIR}/uapi/${header}")
+  get_filename_component(parent "${output}" DIRECTORY)
+  add_custom_command(OUTPUT "${output}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${parent}"
+    COMMAND sh "${PROJECT_ROOT}/kernel/scripts/headers_install.sh"
+            "${PROJECT_ROOT}/kernel/include/uapi/${header}" "${output}"
+    WORKING_DIRECTORY "${PROJECT_ROOT}/kernel"
+    DEPENDS "${PROJECT_ROOT}/kernel/include/uapi/${header}"
+            "${PROJECT_ROOT}/kernel/scripts/headers_install.sh" VERBATIM)
+  list(APPEND exported_headers "${output}")
+endforeach()
 add_custom_command(OUTPUT "${CMAKE_BINARY_DIR}/libbpf/libbpf.a"
   COMMAND "${KERNEL_MAKE}" -s -C "${PROJECT_ROOT}/kernel/tools/lib/bpf"
-          "OUTPUT=${CMAKE_BINARY_DIR}/libbpf/" "EXTRA_CFLAGS=-fPIC"
+          "OUTPUT=${CMAKE_BINARY_DIR}/libbpf/" "EXTRA_CFLAGS=-fPIC -I${CMAKE_BINARY_DIR}/uapi"
           "${CMAKE_BINARY_DIR}/libbpf/libbpf.a"
-  DEPENDS ${libbpf_sources} VERBATIM)
+  DEPENDS ${libbpf_sources} ${exported_headers} VERBATIM)
 add_custom_target(libbpf DEPENDS "${CMAKE_BINARY_DIR}/libbpf/libbpf.a")
+add_custom_target(uapi DEPENDS ${exported_headers})
+# CMake captures source contents before Ninja sees them. configure_file only
+# changes a captured file when its bytes change, including restored timestamps.
+set(TOOL_SOURCE "${CMAKE_BINARY_DIR}/source")
+file(GLOB_RECURSE tool_inputs CONFIGURE_DEPENDS
+  "${PROJECT_ROOT}/tools/componentizer/*.cpp" "${PROJECT_ROOT}/tools/componentizer/*.h"
+  "${PROJECT_ROOT}/tools/componentizer/*.c" "${PROJECT_ROOT}/tools/componentizer/*.inc"
+  "${PROJECT_ROOT}/tools/componentizer/*.def" "${PROJECT_ROOT}/tools/aot/*.cpp"
+  "${PROJECT_ROOT}/tools/aot/*.c" "${PROJECT_ROOT}/tools/aot/*.h"
+  "${PROJECT_ROOT}/runtime/tests/fixtures/*.cpp" "${PROJECT_ROOT}/runtime/tests/fixtures/*.h")
+foreach(input IN LISTS tool_inputs)
+  file(RELATIVE_PATH relative "${PROJECT_ROOT}" "${input}")
+  configure_file("${input}" "${TOOL_SOURCE}/${relative}" COPYONLY)
+endforeach()
 function(tool name)
   cmake_parse_arguments(T "PLUGIN;EXCEPTIONS;STATIC;NO_LLVM;SHARED_BPF;NO_BPF" "OPT" "SOURCES;OPTIONS;DEFINES;LIBRARIES;INCLUDES" ${ARGN})
   set(sources)
   foreach(source IN LISTS T_SOURCES)
-    list(APPEND sources "${PROJECT_ROOT}/${source}")
+    get_filename_component(input "${PROJECT_ROOT}/${source}" ABSOLUTE)
+    file(RELATIVE_PATH relative "${PROJECT_ROOT}" "${input}")
+    list(APPEND sources "${TOOL_SOURCE}/${relative}")
   endforeach()
   if(T_PLUGIN)
     add_library("${name}" SHARED EXCLUDE_FROM_ALL ${sources})
@@ -24,11 +53,12 @@ function(tool name)
   else()
     add_executable("${name}" EXCLUDE_FROM_ALL ${sources})
   endif()
+  add_dependencies("${name}" uapi)
   target_include_directories("${name}" SYSTEM PRIVATE ${LLVM_INCLUDE_DIRS})
   target_include_directories("${name}" PRIVATE "${PROJECT_ROOT}/kernel/tools/lib"
-    "${PROJECT_ROOT}/kernel/tools/include" "${PROJECT_ROOT}/kernel/tools/include/uapi" ${T_INCLUDES})
+    "${CMAKE_BINARY_DIR}/uapi" "${PROJECT_ROOT}/kernel/tools/include" "${PROJECT_ROOT}/kernel/tools/include/uapi" ${T_INCLUDES})
   target_compile_definitions("${name}" PRIVATE ${LLVM_DEFINITIONS} ${T_DEFINES})
-  target_compile_options("${name}" PRIVATE -funwind-tables "-O${T_OPT}")
+  target_compile_options("${name}" PRIVATE "-fmacro-prefix-map=${TOOL_SOURCE}=${PROJECT_ROOT}" -funwind-tables "-O${T_OPT}")
   if(NOT T_NO_LLVM)
     target_compile_options("${name}" PRIVATE -fno-exceptions)
     target_link_libraries("${name}" PRIVATE LLVM)

@@ -32,12 +32,14 @@ def path(name):
     with configured() as work:
         subprocess.run(['cmake', '--build', str(work), '--target', name],
                        check=True, stdout=sys.stderr)
-        output = work / 'bin' / name
+        output = work / 'libbpf/libbpf.a' if name == 'libbpf' else work / 'bin' / name
         with output.open('rb') as stream:
             key = hashlib.file_digest(stream, 'sha256').hexdigest()
-        target = Path('/workspaces/store/toolchain') / key / name
+        target = Path('/workspaces/store/toolchain') / key / ('libbpf/libbpf.a' if name == 'libbpf' else name)
         if not target.exists():
             target.parent.mkdir(parents=True, exist_ok=True)
+            if name == 'libbpf':
+                shutil.copytree(work / 'uapi', target.parent.parent / 'uapi', dirs_exist_ok=True)
             with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as stream:
                 temporary = Path(stream.name)
             try:
@@ -48,13 +50,32 @@ def path(name):
         return target
 
 
+def install(name, output):
+    """Retain the old named output without overwriting a borrowed inode."""
+    binary, output = path(name), Path(output)
+    if output.exists() and output.read_bytes() == binary.read_bytes():
+        return False
+    with tempfile.NamedTemporaryFile(dir=output.parent, delete=False) as stream:
+        temporary = Path(stream.name)
+    try:
+        shutil.copy2(binary, temporary)
+        os.replace(temporary, output)
+    finally:
+        temporary.unlink(missing_ok=True)
+    return True
+
+
 def main(arguments=None):
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('name', nargs='?')
+    parser.add_argument('--output', type=Path)
     args = parser.parse_args(arguments)
     if args.name:
-        print(path(args.name))
+        if args.output is None:
+            print(path(args.name))
+        else:
+            install(args.name, args.output)
     else:
         with configured() as work:
             subprocess.run(['cmake', '--build', str(work)], check=True)
