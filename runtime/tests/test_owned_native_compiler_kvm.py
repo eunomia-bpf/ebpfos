@@ -71,7 +71,7 @@ def test_owned_native_compiler(request, tmp_path, *, source_btf=None, kernel_bui
         assert tagged == bool(tag), arm
         files[obj.name] = obj
     binder = tmp_path / 'field.o'
-    run_recorded([sys.executable, '-m', 'tools.toolchain', 'field-authority-host-plain.o', '--output', binder], commands, output / 'build.json')
+    run_recorded([sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'field-authority-host-plain.o', '--output', binder], commands, output / 'build.json')
     loader = tmp_path / 'loader'
     run_recorded(['clang++-18', '-std=c++17', '-O2', '-static', *includes, toolchain.path('guest-runtime-measure-owned_native_load.o'), binder, library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json')
     files['loader'] = loader

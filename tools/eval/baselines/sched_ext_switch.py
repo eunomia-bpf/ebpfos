@@ -1,4 +1,5 @@
 """Measure upstream sched_ext attach/detach intervals with saved inputs."""
+from tools import toolchain
 import argparse
 import csv
 import gzip
@@ -36,7 +37,7 @@ def main():
     loader.write_bytes(gzip.decompress((source / 'scx_simple.gz').read_bytes()))
     loader.chmod(0o755)
     controller = work / 'switch'
-    argv = [sys.executable, '-m', 'tools.toolchain', 'baseline-sched-ext-switch', '--output', str(controller)]
+    argv = [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'baseline-sched-ext-switch', '--output', str(controller)]
     compiled = subprocess.run(argv, capture_output=True)
     packed(raw / 'compile.json.gz', dict(argv=argv, returncode=compiled.returncode))
     packed(raw / 'compile.log.gz', compiled.stdout + compiled.stderr)

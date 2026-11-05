@@ -29,7 +29,7 @@ def prepare_sources(functions, rows, base, source, work, out, tool_source, run, 
     expected_exports={row.get('function',row.get('variable')) for row in exports}
     work.mkdir(parents=True,exist_ok=True)
     tool=work/'native-imports'
-    run('native-import-tool', [sys.executable, '-m', 'tools.toolchain', 'native-imports', '--output', tool])
+    run('native-import-tool', [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'native-imports', '--output', tool])
     imports=[];exported=[]
     for index,(member,names) in enumerate(sorted(groups.items())):
         target=source/member.with_suffix('.c')

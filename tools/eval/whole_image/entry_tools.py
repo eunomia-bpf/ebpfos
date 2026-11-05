@@ -19,7 +19,7 @@ def build(work,out,compiler,jobs=4,selected_tools=None,source_root=None,source_r
             p=source/name;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(root/name,p);archive.add(p,arcname=name,recursive=False)
     def command(item):
         name,unit,plugin=item
-        args=[sys.executable, '-m', 'tools.toolchain', 'entry-bundle-'+name,
+        args=[sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'entry-bundle-'+name,
               '--source-root', str(root), '--output', str(tools/name)]
         q = run_logged(args, out / (name + '.log.gz'), check=False, status_key='returncode');q.check_returncode()
 

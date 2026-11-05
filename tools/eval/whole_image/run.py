@@ -1,4 +1,5 @@
 """Whole-image compilation and stock-KVM admission; Python only orchestrates."""
+from tools import toolchain
 import argparse
 import base64
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -417,7 +418,7 @@ def build_all(build, run, jobs):
                        PYTHONPATH=str(ROOT) + os.pathsep + os.environ.get('PYTHONPATH', ''))
     def build_one(item):
         name, target = item
-        command = [sys.executable, '-m', 'tools.toolchain', target,
+        command = [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), target,
                    '--source-root', ROOT, '--library', library, '--output', build/name]
         label = name.removesuffix('.o') if name.startswith('field_authority') else name
         rc, text = invoke(command, run/'build'/f'{label}.gz', environment,

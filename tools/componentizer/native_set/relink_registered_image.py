@@ -4,6 +4,8 @@ This is an incremental native-image diagnostic, not a whole-image eBPF batch.
 Linux's link, BTF, initcall, compression and boot-header tools remain in use.
 """
 import argparse
+import sys
+from tools import toolchain
 import gzip
 import json
 import os
@@ -346,11 +348,8 @@ def main(argv=None):
             retained = original / name if (original / name).exists() else base / name
             (output / name).symlink_to(retained, target_is_directory=retained.is_dir())
         encoder = output / "apply-context-flags"
-        flags = shlex.split(subprocess.check_output(
-            ["llvm-config-18", "--cxxflags", "--ldflags", "--system-libs", "--libs", "object"], text=True))
-        run("native-context-tool", ["clang++-18", *flags, "-O1", "-std=c++17",
-            "-I" + str(source / "tools/lib"), Path(__file__).resolve().with_name("apply_context_flags.cpp"),
-            "-l:libbpf.so.1", "-lelf", "-lz", "-o", encoder])
+        run("native-context-tool", [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'apply-context-flags',
+            '--kernel-source', source, '--output', encoder])
         run("native-context-flags", [encoder, output / "vmlinux",
             args.native_context_contracts.resolve(), output / "native-context-flags.json"])
         registry = output / "native-list/linux/ebpfos_native_set.def"
@@ -536,42 +535,29 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
         # new small native unit must not replace unrelated complete pointees
         # with the forward declarations emitted by its DWARF producer.
         appender = output / "native-resolver/append-function-types"
-        run("interface-types-tool", ["clang++-18", "-O1", "-std=c++17", "-I" + str(btf_include),
-            Path(__file__).resolve().with_name("append_function_types.cpp"),
-            "-l:libbpf.so.1", "-lelf", "-lz", "-o", appender])
+        run("interface-types-tool", [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'append-function-types',
+            '--kernel-source', source, '--output', appender])
         retained_btf = output / "native-interface-types.btf"
         run("interface-types", [appender, args.btf_source, args.interface_btf,
             retained_btf, *args.interface_function])
         args.btf_source = retained_btf
     global_vars = output / "native-resolver/prepare-global-vars"
-    encoder_source = ("append_static_vars.cpp" if args.storage_btf else
-                      "append_storage_views.cpp" if args.btf_source else "prepare_global_vars.cpp")
-    compiler_flags = shlex.split(subprocess.check_output(
-        ["llvm-config-18", "--cxxflags", "--ldflags", "--system-libs", "--libs", "object"],
-        text=True)) if args.storage_btf else []
-    run("global-vars-tool", ["clang++-18", *compiler_flags, *(["-O2"] if args.storage_btf else []), "-std=c++17", "-I" + str(btf_include),
-        Path(__file__).resolve().with_name(encoder_source),
-        "-l:libbpf.so.1", "-lelf", "-lz", *(["-ldw"] if args.storage_btf else []), "-o", global_vars])
+    encoder_source = ("complete-global-vars" if args.storage_btf else
+                      "append-storage-views" if args.btf_source else "prepare-global-vars")
+    run("global-vars-tool", [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), encoder_source,
+            '--kernel-source', source, '--output', global_vars])
     storage_completer = None
     if args.typed_globals:
         storage_completer = output / "native-resolver/complete-global-vars"
-        storage_flags = shlex.split(subprocess.check_output(
-            ["llvm-config-18", "--cxxflags", "--ldflags", "--system-libs", "--libs", "object", "--link-shared"],
-            text=True))
-        run("complete-global-vars-tool", ["clang++-18", *storage_flags, "-O2", "-std=c++17",
-            "-I" + str(btf_include), Path(__file__).resolve().with_name("append_static_vars.cpp"),
-            "-l:libbpf.so.1", "-lelf", "-lz", "-ldw", "-o", storage_completer])
+        run("complete-global-vars-tool", [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'complete-global-vars',
+            '--kernel-source', source, '--output', storage_completer])
         if args.storage_source is None:
             args.storage_source = capture_storage_declarations(flags["c"], source, output, run)
     native_contracts = None
     if args.native_body_ir:
         contract_tool = output / "native-resolver/infer-user-contracts"
-        contract_flags = shlex.split(subprocess.check_output(
-            ["llvm-config-18", "--cxxflags", "--ldflags", "--system-libs", "--libs", "core", "irreader"],
-            text=True))
-        run("native-user-contracts-tool", ["clang++-18", *contract_flags, "-O1", "-std=c++17",
-            "-I" + str(btf_include), Path(__file__).resolve().with_name("infer_user_contracts.cpp"),
-            "-l:libbpf.so.1", "-lelf", "-lz", "-o", contract_tool])
+        run("native-user-contracts-tool", [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'infer-user-contracts',
+            '--kernel-source', source, '--output', contract_tool])
         native_contracts = (contract_tool, args.native_body_ir, args.native_set,
                             output / "native-address-contracts")
     pahole = output / "configured-pahole.py"
@@ -605,22 +591,16 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
     effective_registry = args.native_set
     if args.source_context_effects:
         source_context_tool = output / "native-resolver/native-context-contracts"
-        source_context_flags = shlex.split(subprocess.check_output(
-            ["llvm-config-18", "--cxxflags", "--ldflags", "--system-libs", "--libs", "core", "irreader", "object"], text=True))
-        run("native-source-context-tool", ["clang++-18", *source_context_flags, "-O1", "-std=c++17",
-            "-I" + str(btf_include), Path(__file__).resolve().with_name("native_context_contracts.cpp"),
-            "-l:libbpf.so.1", "-lelf", "-lz", "-o", source_context_tool])
+        run("native-source-context-tool", [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'native-context-contracts',
+            '--kernel-source', source, '--output', source_context_tool])
         effective_registry = output / "native-source-contexts.def"
         context_source = output / "native-source-contexts.json"
         run("native-source-contexts", [source_context_tool, args.source_context_ir or reference_ir, output / "vmlinux.unstripped",
             args.native_set, "-", effective_registry, context_source, *args.source_context_effects])
     if reference_ir:
         reference_tool = output / "native-resolver/native-reference-contracts"
-        reference_flags = shlex.split(subprocess.check_output(
-            ["llvm-config-18", "--cxxflags", "--ldflags", "--system-libs", "--libs", "core", "irreader", "object"], text=True))
-        run("native-reference-tool", ["clang++-18", *reference_flags, "-O1", "-std=c++17",
-            "-I" + str(btf_include), Path(__file__).resolve().with_name("native_reference_contracts.cpp"),
-            "-l:libbpf.so.1", "-lelf", "-lz", "-o", reference_tool])
+        run("native-reference-tool", [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'native-reference-contracts',
+            '--kernel-source', source, '--output', reference_tool])
         if context_source is None:
             context_source = output / "native-reference-input.json"
             context_source.write_text(json.dumps(dict(required_contexts=[])))
@@ -631,11 +611,8 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
         effective_registry = output / "native-reference-contracts.def"
     if context_source:
         context_tool = output / "native-resolver/apply-context-flags"
-        context_flags = shlex.split(subprocess.check_output(
-            ["llvm-config-18", "--cxxflags", "--ldflags", "--system-libs", "--libs", "object"], text=True))
-        run("native-context-tool", ["clang++-18", *context_flags, "-O1", "-std=c++17",
-            "-I" + str(btf_include), Path(__file__).resolve().with_name("apply_context_flags.cpp"),
-            "-l:libbpf.so.1", "-lelf", "-lz", "-o", context_tool])
+        run("native-context-tool", [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'apply-context-flags',
+            '--kernel-source', source, '--output', context_tool])
         run("native-context-flags", [context_tool, output / "vmlinux.unstripped",
             context_source, output / "native-context-flags.json"])
     # Keep the generated source/release registry beside the image. Precomputed
@@ -643,11 +620,8 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
     (output / "native-list/linux/ebpfos_native_set.def").write_bytes(effective_registry.read_bytes())
     if args.stock_source_effects:
         scope_tool = output / "native-resolver/stock-scope-aliases"
-        scope_flags = shlex.split(subprocess.check_output(
-            ["llvm-config-18", "--cxxflags", "--ldflags", "--system-libs", "--libs", "core", "irreader", "object"], text=True))
-        run("stock-scope-tool", ["clang++-18", *scope_flags, "-O1", "-std=c++17",
-            "-I" + str(btf_include), Path(__file__).resolve().with_name("stock_scope_aliases.cpp"),
-            "-l:libbpf.so.1", "-lelf", "-lz", "-o", scope_tool])
+        run("stock-scope-tool", [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'stock-scope-aliases',
+            '--kernel-source', source, '--output', scope_tool])
         run("stock-source-scopes", [scope_tool, reference_ir, output / "vmlinux.unstripped",
             effective_registry, output / "stock-source-scopes.json", output / "stock-source-scopes-report.json",
             *args.stock_source_effects])
@@ -655,12 +629,8 @@ raise SystemExit(subprocess.call(flags['c' if '-x' in args else 'asm'] + args))
     # allocation coordinates against this final ELF; preserve nominal IDs and
     # the allocated .BTF span before compression or symbol stripping.
     linked_storage = output / "native-resolver/finalize-linked-storage"
-    linked_flags = shlex.split(subprocess.check_output(
-        ["llvm-config-18", "--cxxflags", "--ldflags", "--system-libs", "--libs", "object", "--link-shared"],
-        text=True))
-    run("linked-storage-tool", ["clang++-18", *linked_flags, "-O2", "-std=c++17",
-        "-I" + str(btf_include), Path(__file__).resolve().with_name("finalize_linked_storage.cpp"),
-        "-l:libbpf.so.1", "-lelf", "-lz", "-o", linked_storage])
+    run("linked-storage-tool", [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'finalize-linked-storage',
+            '--kernel-source', source, '--output', linked_storage])
     final_btf = output / ".tmp-final-storage.btf"
     run("linked-storage-coordinates", [linked_storage, output / "vmlinux.unstripped",
         output / "vmlinux.unstripped", final_btf])

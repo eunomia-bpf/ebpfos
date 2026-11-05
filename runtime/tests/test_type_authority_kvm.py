@@ -39,7 +39,7 @@ def test_type_authority_default(request, tmp_path):
         result.check_returncode()
 
     binder = tmp_path / 'field-authority.o'
-    build([sys.executable, '-m', 'tools.toolchain', 'field-authority-host-plain.o', '--output', binder])
+    build([sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'field-authority-host-plain.o', '--output', binder])
     loader = tmp_path / 'loader'
     build(['clang++-18', '-std=c++17', '-O2', '-static', *includes,
            toolchain.path('guest-runtime-measure-type_authority_load.o'), binder, library,

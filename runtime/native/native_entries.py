@@ -11,7 +11,7 @@ def source_entry_tool(work, helper, run):
     """Use the reservation reader to retain original C ABIs before native IPO."""
     work.mkdir(parents=True, exist_ok=True)
     tool = work/'reserve-entry-slots'
-    run('source-entry-abi-tool', [sys.executable, '-m', 'tools.toolchain', 'reserve-entry-slots', '--output', tool])
+    run('source-entry-abi-tool', [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'reserve-entry-slots', '--output', tool])
     return tool
 
 
@@ -19,7 +19,7 @@ def source_type_tool(work, helper, run):
     """Retain selected definitions' actual C pointer types through Clang."""
     work.mkdir(parents=True, exist_ok=True)
     tool=work/'source-declarations.so'
-    run('source-type-tool', [sys.executable, '-m', 'tools.toolchain', 'source-declarations.so', '--output', tool])
+    run('source-type-tool', [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'source-declarations.so', '--output', tool])
     return tool
 
 

@@ -1,4 +1,5 @@
 """Build and run the upstream scx_simple scheduler against native CFS/EEVDF."""
+from tools import toolchain
 import argparse
 import gzip
 import json
@@ -70,7 +71,7 @@ def main():
     # Preserve the upstream policy source and loader; no eBPFOS policy rewrite.
     for name in ['scx_simple.c', 'scx_simple.bpf.c']:
         packed(r / (name + '.gz'), (a.source / 'tools/sched_ext' / name).read_bytes())
-    command('control-build', [sys.executable, '-m', 'tools.toolchain', 'baseline-livepatch-control', '--output', w / 'control'])
+    command('control-build', [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'baseline-livepatch-control', '--output', w / 'control'])
     files = {'scx_simple': w / 'scx_simple', 'control': w / 'control'}
     launch = '''/bin/busybox dd if=/dev/zero of=/tmp/input bs=1048576 count=16 2>/output/input.log
 /bin/busybox cat > /tmp/work.sh <<'WORK'

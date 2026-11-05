@@ -167,7 +167,7 @@ def main():
 
     extractor = args.extractor.resolve() if args.extractor else work/'binding-domains'
     if not args.extractor and not args.resume:
-        run('build', [sys.executable, '-m', 'tools.toolchain', 'binding-domains', '--output', extractor], work/'build.stdout')
+        run('build', [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'binding-domains', '--output', extractor], work/'build.stdout')
     graph_file = work/'graph.json'
     if not args.resume or args.extractor:
         run('extract', [extractor, args.ir.resolve()], graph_file)

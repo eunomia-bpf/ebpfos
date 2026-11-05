@@ -36,11 +36,11 @@ def prepare(btf):
         (OUT/'build-commands.json').write_text(json.dumps(commands,indent=2)+'\n')
     BUILD.mkdir(parents=True,exist_ok=True)
     (BUILD/'libbpf').mkdir(exist_ok=True)
-    run('libbpf', [sys.executable, '-m', 'tools.toolchain', 'libbpf', '--output', BUILD / 'libbpf/libbpf.a'])
+    run('libbpf', [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'libbpf', '--output', BUILD / 'libbpf/libbpf.a'])
     library=BUILD/'libbpf/libbpf.a'
     link=[library,'-lelf','-lz','-lzstd']
-    run('prepare-build', [sys.executable, '-m', 'tools.toolchain', 'typed-memory-prepare', '--output', BUILD / 'prepare'])
-    run('loader-build', [sys.executable, '-m', 'tools.toolchain', 'typed-memory-current-task', '--output', BUILD / 'control'])
+    run('prepare-build', [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'typed-memory-prepare', '--output', BUILD / 'prepare'])
+    run('loader-build', [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'typed-memory-current-task', '--output', BUILD / 'control'])
     run('source-extract',['llvm-extract-18','--func=task_prio',
         canonical/'linked-ir.bc','-o',BUILD/'paired.source.bc'])
     run('native-prepare',[BUILD/'prepare',BUILD/'paired.source.bc','task_prio','native-task',BUILD/'native.bc'])

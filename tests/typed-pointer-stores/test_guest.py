@@ -54,11 +54,11 @@ def test_guest(guest_arguments):
             raise RuntimeError(f'{label} failed: {rc}')
 
     if not a.prepared:
-      command('libbpf-build', [sys.executable, '-m', 'tools.toolchain', 'libbpf', '--output', a.build / 'libbpf/libbpf.a'])
-      command('prepare-build', [sys.executable, '-m', 'tools.toolchain', 'typed-memory-prepare', '--output', a.build / 'prepare'])
-      command('field-authority-build', [sys.executable, '-m', 'tools.toolchain', 'field-authority.o', '--output', a.build / 'field-authority.o'])
-      command('field-authority-load-build', [sys.executable, '-m', 'tools.toolchain', 'field-authority-load.o', '--output', a.build / 'field-authority-load.o'])
-      command('control-build', [sys.executable, '-m', 'tools.toolchain', 'typed-pointer-control', '--output', a.build / 'control'])
+      command('libbpf-build', [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'libbpf', '--output', a.build / 'libbpf/libbpf.a'])
+      command('prepare-build', [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'typed-memory-prepare', '--output', a.build / 'prepare'])
+      command('field-authority-build', [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'field-authority.o', '--output', a.build / 'field-authority.o'])
+      command('field-authority-load-build', [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'field-authority-load.o', '--output', a.build / 'field-authority-load.o'])
+      command('control-build', [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), 'typed-pointer-control', '--output', a.build / 'control'])
     cases = [
         ('chain-trusted', 'device_is_bound', 'trusted'),
         ('chain-untrusted', 'device_is_bound', 'untrusted'),
