@@ -101,8 +101,6 @@ def main():
     work.mkdir(parents=True, exist_ok=True)
     (work / 'table.tsv').write_text('')
     env = {**os.environ, 'P_X86_TABLE': str(work / 'table.tsv')}
-    def run(*args):
-        subprocess.run(list(map(str, args)), check=True, cwd=ROOT, env=env)
     shutil.copy2(build('indirect/module_asm.cpp', plugin=True), work / 'module_asm.so')
     shutil.copy2(build('plan/x86_ir_pass.cpp', plugin=True), work / 'lifter.so')
     shutil.copy2(build('indirect/test-stack-calls.cpp'), work / 'check')

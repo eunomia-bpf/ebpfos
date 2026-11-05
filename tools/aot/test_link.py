@@ -11,9 +11,6 @@ from tools.aot.link import identity, link
 from tools.aot.manifest import manifest
 
 
-def execute(*args):
-    return subprocess.check_output(args, text=True)
-
 
 @pytest.mark.parametrize('reader', ['displaced', 'all-displaced', 'native-code',
                                    'native-data', 'named-object', 'retained-section', 'gap'])

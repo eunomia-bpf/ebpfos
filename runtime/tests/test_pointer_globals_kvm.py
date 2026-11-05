@@ -2,10 +2,8 @@
 import csv
 import gzip
 import io
-import json
 import os
 from pathlib import Path
-import subprocess
 import pytest
 from tests.toolchain import libbpf
 from tools.kvm_guest import guest
@@ -19,10 +17,6 @@ def test_pointer_globals(request,tmp_path):
     btf=Path(os.environ['EBPFOS_POINTER_GLOBALS_BTF'])
     output=request.config.getoption('--guest-results')/'pointer-globals'
     output.mkdir(parents=True,exist_ok=True);library=libbpf();commands=[]
-    def run(cmd):
-        cmd=list(map(str,cmd));p=subprocess.run(cmd,capture_output=True,text=True)
-        commands.append(dict(argv=cmd,rc=p.returncode,stdout=p.stdout,stderr=p.stderr))
-        (output/'build.json').write_text(json.dumps(commands,indent=2)+'\n');p.check_returncode();return p.stdout
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu','-I'+str(tmp_path)]
     header=tmp_path/'header'
     run_recorded(['cc', '-O2', *includes, ROOT / 'tools/componentizer/btf/btf_header.c', library, '-lelf', '-lz', '-lzstd', '-o', header], commands, output / 'build.json', newline='\n')

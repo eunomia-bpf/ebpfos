@@ -5,7 +5,6 @@ import io
 import json
 import os
 from pathlib import Path
-import subprocess
 import shutil
 import pytest
 from tools.aot.elf import ELF
@@ -23,10 +22,6 @@ def test_record_readers(request,tmp_path):
     library=libbpf();commands=[]
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
               '-I/usr/include/x86_64-linux-gnu','-I'+str(tmp_path)]
-    def run(argv):
-        argv=list(map(str,argv));r=subprocess.run(argv,capture_output=True,text=True)
-        commands.append(dict(argv=argv,rc=r.returncode,stdout=r.stdout,stderr=r.stderr))
-        (output/'build.json').write_text(json.dumps(commands,indent=2)+'\n');r.check_returncode();return r.stdout
     header=tmp_path/'header'
     run_recorded(['cc', '-O2', *includes, ROOT / 'tools/componentizer/btf/btf_header.c', library, '-lelf', '-lz', '-lzstd', '-o', header], commands, output / 'build.json', newline='\n')
     (tmp_path/'native_types.h').write_text(run_recorded([header, supplied, 'anon_inode_getfile', 'try_module_get'], commands, output / 'build.json', newline='\n').stdout)
@@ -75,10 +70,6 @@ def test_record_reader_environment_path(request,tmp_path):
     library=libbpf();commands=[]
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
               '-I/usr/include/x86_64-linux-gnu','-I'+str(tmp_path)]
-    def run(argv):
-        argv=list(map(str,argv));r=subprocess.run(argv,capture_output=True,text=True)
-        commands.append(dict(argv=argv,rc=r.returncode,stdout=r.stdout,stderr=r.stderr))
-        (output/'build.json').write_text(json.dumps(commands,indent=2)+'\n');r.check_returncode();return r.stdout
     header=tmp_path/'header'
     run_recorded(['cc', '-O2', *includes, ROOT / 'tools/componentizer/btf/btf_header.c', library, '-lelf', '-lz', '-lzstd', '-o', header], commands, output / 'build.json', newline='\n')
     (tmp_path/'native_types.h').write_text(run_recorded([header, supplied, 'anon_inode_getfile', 'try_module_get'], commands, output / 'build.json', newline='\n').stdout)

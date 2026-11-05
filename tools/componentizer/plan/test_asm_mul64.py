@@ -54,9 +54,6 @@ int main(void) {
 '''
 
 
-def run(*args, **kwargs):
-    subprocess.run([str(arg) for arg in args], check=True, **kwargs)
-
 
 def main():
     with tempfile.TemporaryDirectory(prefix="asm-mul64-") as directory:

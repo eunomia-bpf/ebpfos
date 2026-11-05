@@ -4,7 +4,6 @@ import csv
 import gzip
 import io
 from pathlib import Path
-import subprocess
 import pytest
 from tests.toolchain import ROOT, build, libbpf
 from tools.kvm_guest import guest
@@ -21,11 +20,6 @@ def test_scalar_calls(guest_arguments):
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
     here = Path(__file__).resolve().parent
-
-    def run(name, argv):
-        result = subprocess.run(list(map(str, argv)), capture_output=True)
-        (out / (name + '.log.gz')).write_bytes(gzip.compress(result.stdout + result.stderr))
-        result.check_returncode()
 
     lowering = build('plan/x86_ir_pass.cpp', plugin=True)
     run_logged(['clang-18', '-O2', '-g', '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', here / 'scalar_program.c', '-o', work / 'source.bc'], out / ('source' + '.log.gz'))

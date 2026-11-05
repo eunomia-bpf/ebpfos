@@ -3,7 +3,6 @@
 import argparse,json,subprocess,tempfile
 from pathlib import Path
 
-def run(argv):return subprocess.check_output(list(map(str,argv)),text=True,stderr=subprocess.STDOUT)
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--tool',type=Path,required=True);a=p.parse_args();tool=a.tool.resolve()
  with tempfile.TemporaryDirectory(prefix='rt-contained-graph-') as directory:

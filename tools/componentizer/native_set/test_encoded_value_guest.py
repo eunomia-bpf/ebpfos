@@ -6,7 +6,6 @@ import io
 import json
 import re
 from pathlib import Path
-import subprocess
 import pytest
 from tests.toolchain import ROOT, WORK, build, libbpf
 from tools.kvm_guest import guest
@@ -23,12 +22,6 @@ def test_encoded_storage_values(guest_arguments):
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
     here = Path(__file__).resolve().parent
-
-    def run(label, argv):
-        result = subprocess.run(list(map(str, argv)), capture_output=True)
-        (out / (label + '.log.gz')).write_bytes(gzip.compress(result.stdout + result.stderr))
-        result.check_returncode()
-        return result
 
     source = here / 'encoded_value_fixture.c'
     flags = ['clang-18', '-O2', '-g', '-gdwarf-5']

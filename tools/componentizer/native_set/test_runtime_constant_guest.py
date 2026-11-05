@@ -6,7 +6,6 @@ import io
 import json
 import os
 from pathlib import Path
-import subprocess
 import pytest
 from tests.toolchain import ROOT, WORK, build, libbpf
 from tools.kvm_guest import guest
@@ -23,13 +22,6 @@ def test_runtime_constants(guest_arguments):
     work, out = args.work.resolve(), args.out.resolve()
     work.mkdir(parents=True, exist_ok=True);out.mkdir(parents=True, exist_ok=True)
     here = Path(__file__).resolve().parent
-
-    def run(label, argv, failed=False, env=None):
-        result = subprocess.run(list(map(str, argv)), capture_output=True, env=env)
-        (out / (label + '.log.gz')).write_bytes(gzip.compress(result.stdout + result.stderr))
-        if not failed:
-            result.check_returncode()
-        return result
 
     run_logged(['clang-18', '-O2', '-g', '-gdwarf-5', '-DP_RUNTIME_UNIT', '-I' + str(args.headers.resolve()), '-emit-llvm', '-c', args.source.resolve(), '-o', work / 'source.bc'], out / ('source' + '.log.gz'), env=None)
     native = build('whole_kernel/native_linkage_names.cpp', plugin=True)

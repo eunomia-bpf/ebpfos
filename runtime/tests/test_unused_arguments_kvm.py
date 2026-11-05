@@ -14,9 +14,6 @@ def unused_objects(request,tmp_path_factory):
     work=tmp_path_factory.mktemp('unused-arguments');output=request.config.getoption('--guest-results')/'unused-arguments'
     output.mkdir(parents=True,exist_ok=True);library=libbpf();commands=[]
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu','-I'+str(work)]
-    def run(argv):
-        argv=list(map(str,argv));r=subprocess.run(argv,capture_output=True,text=True)
-        commands.append(dict(argv=argv,rc=r.returncode,stdout=r.stdout,stderr=r.stderr));(output/'commands.json').write_text(json.dumps(commands,indent=2)+'\n');r.check_returncode();return r.stdout
     header=work/'header';run_recorded(['cc', '-O2', *includes, ROOT / 'tools/componentizer/btf/btf_header.c', library, '-lelf', '-lz', '-lzstd', '-o', header], commands, output / 'commands.json', newline='\n')
     (work/'native_types.h').write_text(run_recorded([header, supplied, 'anon_inode_getfile', 'try_module_get'], commands, output / 'commands.json', newline='\n').stdout)
     loader=work/'check';run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/record_readers_check.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'commands.json', newline='\n')
@@ -356,13 +353,6 @@ def test_required_callback_arguments(request, tmp_path):
     includes = ['-I'+str(library.parent.parent/'uapi'),
                 '-I'+str(ROOT/'kernel/tools/lib'), '-I/usr/include/x86_64-linux-gnu']
     commands = []
-    def run(argv):
-        argv = list(map(str, argv))
-        result = subprocess.run(argv, capture_output=True, text=True)
-        commands.append(dict(argv=argv, rc=result.returncode,
-                             stdout=result.stdout, stderr=result.stderr))
-        (output/'commands.json').write_text(json.dumps(commands, indent=2)+'\n')
-        result.check_returncode()
     driver = tmp_path/'driver'
     run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/native_call_check.c', library, '-lelf', '-lz', '-lzstd', '-o', driver], commands, output / 'commands.json', newline='\n')
     if data_protocol:
@@ -745,11 +735,6 @@ def test_callback_owner_arguments(request, tmp_path):
     library=libbpf();includes=['-I'+str(library.parent.parent/'uapi'),
         '-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu']
     commands=[]
-    def run(argv):
-        argv=list(map(str,argv));r=subprocess.run(argv,capture_output=True,text=True)
-        commands.append(dict(argv=argv,rc=r.returncode,stdout=r.stdout,stderr=r.stderr))
-        (output/'commands.json').write_text(json.dumps(commands,indent=2)+'\n')
-        r.check_returncode()
     header=tmp_path/'header'
     run_recorded(['cc', '-O2', *includes, ROOT / 'tools/componentizer/btf/btf_header.c', library, '-lelf', '-lz', '-lzstd', '-o', header], commands, output / 'commands.json', newline='\n')
     (tmp_path/'native.h').write_bytes(subprocess.check_output([header,supplied,'clockevents_tick_resume']))

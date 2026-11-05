@@ -29,11 +29,6 @@ def test_guest(guest_arguments):
     bindings = build('idioms/koperation_bindings.cpp', plugin=True)
     codegen = build('whole_kernel/bpf_codegen.cpp')
 
-    def run(name, argv, env=None):
-        result = subprocess.run(list(map(str, argv)), env=env, capture_output=True)
-        (out / (name + '.log.gz')).write_bytes(gzip.compress(result.stdout + result.stderr))
-        result.check_returncode()
-
     files = {}
     for mode in ['defined', 'external']:
         flags = ['-DEXTERNAL_OFFSET'] if mode == 'external' else []

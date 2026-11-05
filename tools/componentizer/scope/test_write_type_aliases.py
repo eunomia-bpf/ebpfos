@@ -4,7 +4,6 @@ import argparse
 import csv
 import json
 from pathlib import Path
-import subprocess
 from tools.common import run_recorded
 
 SOURCE = '''
@@ -23,13 +22,6 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args(); out = args.out.resolve(); out.mkdir(parents=True, exist_ok=True)
     commands = []
-
-    def run(argv):
-        result = subprocess.run(list(map(str, argv)), capture_output=True, text=True)
-        commands.append(dict(argv=result.args, rc=result.returncode,
-                             stdout=result.stdout, stderr=result.stderr))
-        (out/'commands.json').write_text(json.dumps(commands, indent=2))
-        result.check_returncode()
 
     (out/'source.c').write_text(SOURCE)
     run_recorded(['clang-18', '-g', '-O1', '-Xclang', '-disable-llvm-passes', '-emit-llvm', '-c', out / 'source.c', '-o', out / 'frontend.bc'], commands, out / 'commands.json')

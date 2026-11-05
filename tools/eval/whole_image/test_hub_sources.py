@@ -1,6 +1,4 @@
 """Committed source capture and real offline cache recipe reuse (host controls)."""
-import gzip
-import json
 from pathlib import Path
 import subprocess
 import tempfile
@@ -54,10 +52,6 @@ class JobSourceSnapshot(unittest.TestCase):
             base = Path(temporary)
             root = base/'repository'
             root.mkdir()
-            def git(repository, *args, data=None):
-                return subprocess.check_output(['git', '-C', str(repository),
-                    '-c', 'user.name=Snapshot test', '-c', 'user.email=snapshot@example.invalid',
-                    *args], input=data)
             for repository in (root, root/'kernel'):
                 repository.mkdir(exist_ok=True)
                 subprocess.check_output(['git', '-C', str(repository), '-c', 'user.name=Snapshot test', '-c', 'user.email=snapshot@example.invalid', *('init', '-q', '-b', 'main')], input=None)

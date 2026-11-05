@@ -147,9 +147,6 @@ CASES = [
     (93, "apic_ipi_cpu_ordinary_import_filtered", "reject", "calling kernel function"),
 ]
 
-def command(argv, **kwargs):
-    subprocess.run(list(map(str, argv)), check=True, **kwargs)
-
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)

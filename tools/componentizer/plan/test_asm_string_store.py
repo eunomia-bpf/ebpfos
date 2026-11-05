@@ -156,9 +156,6 @@ define {i64,ptr} @live_eax(ptr %p, i64 %n, i32 %v) {
 '''
 
 
-def run(*args, **kwargs):
-    return subprocess.run(list(map(str, args)), check=True, **kwargs)
-
 
 def main():
     plugin = Path(os.environ.get('P_STOS_PLUGIN', '.build/p-x86-active/string-store-final.so')).resolve()

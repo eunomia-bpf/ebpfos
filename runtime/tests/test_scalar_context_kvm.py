@@ -2,10 +2,8 @@
 import csv
 import gzip
 import io
-import json
 import os
 from pathlib import Path
-import subprocess
 import pytest
 from tests.toolchain import libbpf
 from tools.kvm_guest import guest
@@ -20,10 +18,6 @@ def test_scalar_context(request,tmp_path):
     inputs=Path(supplied);output=request.config.getoption('--guest-results')/'scalar-context'
     output.mkdir(parents=True,exist_ok=True);library=libbpf();commands=[]
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu']
-    def run(argv):
-        argv=list(map(str,argv));result=subprocess.run(argv,capture_output=True,text=True)
-        commands.append(dict(argv=argv,rc=result.returncode,stdout=result.stdout,stderr=result.stderr))
-        (output/'build.json').write_text(json.dumps(commands,indent=2)+'\n');result.check_returncode()
     loader=tmp_path/'check'
     run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/scalar_context_check.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json', newline='\n')
     files={'check':loader}

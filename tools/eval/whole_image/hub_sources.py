@@ -53,9 +53,6 @@ class Snapshot:
         return current if current.exists() else self.root / 'experiments/wk-whole-kernel/run.py'
 
 
-def _git(repository, *args, input_bytes=None):
-    return subprocess.check_output(['git', '-C', str(repository), *args], input=input_bytes)
-
 
 def snapshot(repository, revision='HEAD', store=None):
     """Capture an exact commit, refusing to overwrite a different private tree.

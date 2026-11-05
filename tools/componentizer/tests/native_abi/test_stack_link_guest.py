@@ -6,7 +6,6 @@ import io
 import os
 import re
 from pathlib import Path
-import subprocess
 import pytest
 from tests.toolchain import ROOT, WORK, build, libbpf
 from tools.kvm_guest import guest
@@ -38,11 +37,6 @@ def test_stack_link(guest_arguments):
     here.mkdir(exist_ok=True)
     for name, content in _fixture_sources.items():
         (here / name).write_bytes(content)
-
-    def run(name, argv, *, env=None):
-        result = subprocess.run(list(map(str, argv)), capture_output=True, env=env)
-        (out / (name + '.log.gz')).write_bytes(gzip.compress(result.stdout + result.stderr))
-        result.check_returncode()
 
     lowering = build('plan/x86_ir_pass.cpp', plugin=True)
     memory_contracts = build('native_set/native_memory_contracts.cpp', plugin=True)

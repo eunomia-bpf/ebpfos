@@ -13,9 +13,6 @@ SECTION = re.compile(r"^\s*\[\s*\d+\]\s+\.BTF_ids\s+\S+\s+([0-9a-f]+)\s+([0-9a-f
 SYMBOL = re.compile(r"^([0-9a-f]+)\s+([0-9a-f]+)\s+\S\s+(__BTF_ID__set8__\S+)$", re.M)
 
 
-def command(*args):
-    return subprocess.run(args, capture_output=True, text=True, check=True).stdout
-
 
 def membership(image):
     section = SECTION.search(subprocess.run(('readelf', '-SW', str(image)), capture_output=True, text=True, check=True).stdout)

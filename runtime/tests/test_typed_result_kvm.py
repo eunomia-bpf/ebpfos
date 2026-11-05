@@ -5,7 +5,6 @@ import io
 import json
 import os
 from pathlib import Path
-import subprocess
 import pytest
 from tests.toolchain import build,libbpf
 from tools.kvm_guest import guest
@@ -21,9 +20,6 @@ def test_typed_results(request,tmp_path):
     inputs=Path(supplied);output=request.config.getoption('--guest-results')/'typed-results'
     output.mkdir(parents=True,exist_ok=True);commands=[];library=libbpf();generator=build('whole_kernel/bpf_codegen.cpp')
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu','-I'+str(ROOT/'runtime/measure'),'-I'+str(tmp_path)]
-    def run(argv):
-        argv=list(map(str,argv));r=subprocess.run(argv,capture_output=True,text=True)
-        commands.append(dict(argv=argv,rc=r.returncode,stdout=r.stdout,stderr=r.stderr));(output/'build.json').write_text(json.dumps(commands,indent=2));r.check_returncode();return r.stdout
     header=tmp_path/'btf-header'
     run_recorded(['cc', '-O2', *includes, ROOT / 'tools/componentizer/btf/btf_header.c', library, '-lelf', '-lz', '-lzstd', '-o', header], commands, output / 'build.json')
     (tmp_path/'native_types.h').write_text(run_recorded([header, inputs / 'current/vmlinux', 'anon_inode_getfile', 'try_module_get'], commands, output / 'build.json').stdout)

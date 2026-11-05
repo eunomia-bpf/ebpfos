@@ -2,9 +2,7 @@
 import csv
 import gzip
 import io
-import json
 from pathlib import Path
-import subprocess
 import pytest
 from tests.toolchain import build, libbpf
 from tools.kvm_guest import guest
@@ -18,10 +16,6 @@ def test_primitive_readers(request,tmp_path):
     output.mkdir(parents=True,exist_ok=True);library=libbpf();commands=[]
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
               '-I/usr/include/x86_64-linux-gnu']
-    def run(argv):
-        argv=list(map(str,argv));result=subprocess.run(argv,capture_output=True,text=True)
-        commands.append(dict(argv=argv,rc=result.returncode,stdout=result.stdout,stderr=result.stderr))
-        (output/'build.json').write_text(json.dumps(commands,indent=2)+'\n');result.check_returncode()
     loader=tmp_path/'check'
     run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/tests/primitive_readers_check.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json', newline='\n')
     emitter=build('whole_kernel/test_primitive_readers.cpp');files={}

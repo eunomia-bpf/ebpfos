@@ -14,12 +14,13 @@ def run_logged(argv, log, *, check=True, **kwargs):
     return result
 
 
-def run_recorded(argv, commands, record, *, newline='', **kwargs):
+def run_recorded(argv, commands, record, *, newline='', check=True, **kwargs):
     """Retain the existing text command ledger, including a failed command."""
     argv = list(map(str, argv))
     result = subprocess.run(argv, capture_output=True, text=True, **kwargs)
     commands.append(dict(argv=argv, rc=result.returncode,
                          stdout=result.stdout, stderr=result.stderr))
     Path(record).write_text(json.dumps(commands, indent=2) + newline)
-    result.check_returncode()
+    if check:
+        result.check_returncode()
     return result

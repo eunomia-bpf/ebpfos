@@ -62,9 +62,6 @@ int main(void) {
 '''
 
 
-def run(*args, **kwargs):
-    subprocess.run(list(map(str, args)), check=True, **kwargs)
-
 
 def main():
     plugin = Path(os.environ.get('P_MEMCPY_PLUGIN', '.build/p-x86-active/lifter.so')).resolve()

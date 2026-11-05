@@ -2,10 +2,8 @@
 import csv
 import gzip
 import io
-import json
 import os
 from pathlib import Path
-import subprocess
 import pytest
 from tests.toolchain import build, libbpf
 from tests.compiler.btf import btf_types
@@ -20,10 +18,6 @@ def test_readonly_chain(request,tmp_path):
     output=output/'readonly-chain';output.mkdir(parents=True,exist_ok=True)
     library=libbpf();commands=[]
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu']
-    def run(argv):
-        argv=list(map(str,argv));r=subprocess.run(argv,capture_output=True,text=True)
-        commands.append(dict(argv=argv,rc=r.returncode,stdout=r.stdout,stderr=r.stderr))
-        (output/'build.json').write_text(json.dumps(commands,indent=2));r.check_returncode()
     loader=tmp_path/'loader'
     run_recorded(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands, output / 'build.json')
     files={'loader':loader};source=output/'source.c';source.write_bytes((ROOT/'runtime/measure/readonly_chain.bpf.c').read_bytes())

@@ -6,7 +6,6 @@ import io
 import json
 import re
 from pathlib import Path
-import subprocess
 import pytest
 from tests.toolchain import ROOT, WORK, build, libbpf
 from tools.kvm_guest import guest
@@ -24,13 +23,6 @@ def test_named_alias(guest_arguments):
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
     here = Path(__file__).resolve().parent
-
-    def run(label, argv, failed=False):
-        result = subprocess.run(list(map(str, argv)), capture_output=True)
-        (out / (label + '.log.gz')).write_bytes(gzip.compress(result.stdout + result.stderr))
-        if not failed:
-            result.check_returncode()
-        return result
 
     source = here / 'named_alias_fixture.c'
     flags = ['clang-18', '-O0', '-fsigned-char', '-g', '-gdwarf-5']

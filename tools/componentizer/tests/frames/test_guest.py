@@ -28,13 +28,6 @@ def test_guest(guest_arguments):
     assembly = build('plan/x86_ir_pass.cpp', plugin=True)
     codegen = build('whole_kernel/bpf_codegen.cpp')
 
-    def run(name, argv, expected=True):
-        result = subprocess.run(list(map(str, argv)), capture_output=True)
-        (out / (name + '.log.gz')).write_bytes(gzip.compress(result.stdout + result.stderr))
-        if expected:
-            result.check_returncode()
-        return result
-
     run_logged(['clang-18', '-O2', '-g', '-emit-llvm', '-c', here / 'program.c', '-o', work / 'source.bc'], out / ('source' + '.log.gz'))
     run_logged(['opt-18', '-load-pass-plugin=' + str(assembly), '-passes=p-x86-lower,always-inline,globaldce,verify', work / 'source.bc', '-o', work / 'bpf.bc'], out / ('lower' + '.log.gz'))
     old = run_logged([codegen, '--bpf-stack-size=512', work / 'bpf.bc', '-o', work / 'limited.o'], out / ('compiler-512' + '.log.gz'), check=False)

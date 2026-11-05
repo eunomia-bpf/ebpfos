@@ -141,9 +141,6 @@ int main(void) {
 '''
 
 
-def run(*argv, **kwargs):
-    subprocess.run([str(arg) for arg in argv], check=True, **kwargs)
-
 
 def main():
     with case_directory() as directory:

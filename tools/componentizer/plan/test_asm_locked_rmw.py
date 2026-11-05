@@ -30,9 +30,6 @@ def main():
         (out/'source.ll').write_text(source)
         (out/'native.ll').write_text(source.replace('@lift_','@native_'))
 
-        def run(*argv,**kwargs):
-            return subprocess.run(list(map(str,argv)),check=True,env=env,**kwargs)
-
         result=subprocess.run(list(map(str, ('opt-18', '-load-pass-plugin=' + str(args.plugin.resolve()), '-passes=p-x86-lower,verify', '-S', out / 'source.ll', '-o', out / 'lowered.ll'))), check=True, env=env, capture_output=True, text=True)
         print(result.stderr,end='')
         text=(out/'lowered.ll').read_text()

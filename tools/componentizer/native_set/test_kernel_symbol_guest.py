@@ -14,9 +14,6 @@ def test_kernel_symbol_addresses(guest_arguments):
     a=p.parse_args(guest_arguments);work,out=a.work.resolve(),a.out.resolve()
     work.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
     here=Path(__file__).resolve().parent
-    def run(label,args):
-        result=subprocess.run(list(map(str,args)),capture_output=True)
-        (out/(label+'.log.gz')).write_bytes(gzip.compress(result.stdout+result.stderr));result.check_returncode()
     binder=build('native_set/typed_kernel_globals.cpp');lower=build('plan/x86_ir_pass.cpp',plugin=True)
     run_logged(['clang-18', '-O2', '-g', '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', here / 'kernel_symbol_fixture.c', '-o', work / 'source.bc'], out / ('source' + '.log.gz'))
     run_logged([binder, work / 'source.bc', a.vmlinux.resolve(), work / 'bound.bc', '--require-bound'], out / ('bind' + '.log.gz'))

@@ -34,10 +34,6 @@ def snapshot(root, revision, destination, patches=(), kernel_patches=()):
     root, destination = Path(root).resolve(), Path(destination).resolve()
     destination.parent.mkdir(parents=True, exist_ok=True)
 
-    def git(repository, *args, data=None, env=None):
-        return subprocess.check_output(['git', '-C', str(repository), *args],
-                                       input=data, env=env)
-
     def patched_tree(repository, commit, files):
         records = []
         with tempfile.TemporaryDirectory(prefix='ebpfos-index-') as temporary:

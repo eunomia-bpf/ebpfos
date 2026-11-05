@@ -89,9 +89,6 @@ int main(void) {
 '''
 
 
-def run(*args, **kwargs):
-    subprocess.run(list(map(str, args)), check=True, **kwargs)
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)

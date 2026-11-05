@@ -2,10 +2,8 @@
 import csv
 import gzip
 import io
-import json
 import os
 from pathlib import Path
-import subprocess
 
 import pytest
 
@@ -29,14 +27,6 @@ def test_field_range_compiler(request, tmp_path):
     includes = ['-I' + str(library.parent.parent / 'uapi'),
                 '-I' + str(ROOT / 'kernel/tools/lib'), '-I/usr/include/x86_64-linux-gnu']
     commands = []
-
-    def run(arguments, **options):
-        result = subprocess.run(list(map(str, arguments)), capture_output=True, text=True, **options)
-        commands.append(dict(argv=list(map(str, arguments)), rc=result.returncode,
-                             stdout=result.stdout, stderr=result.stderr))
-        (output / 'build.json').write_text(json.dumps(commands, indent=2))
-        result.check_returncode()
-        return result
 
     units, driver = build('whole_kernel/batch_units.cpp'), build('whole_kernel/batch_driver.cpp')
     codegen = build('whole_kernel/bpf_codegen.cpp')

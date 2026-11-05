@@ -5,7 +5,6 @@ import gzip
 import json
 import os
 from pathlib import Path
-import subprocess
 import pytest
 from tests.toolchain import build,libbpf
 from runtime.link.image import prepare
@@ -29,9 +28,6 @@ def run_readonly_entry(request,tmp_path,supplied,offsets=False):
     files={'fixture.ko':inputs/'module/readonly_entry_native.ko','image-link':inputs/'image-link'}
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu','-I'+str(ROOT/'runtime/measure')]
     if offsets:includes.append('-DBOUNDED_OFFSET')
-    def run(argv):
-        argv=list(map(str,argv));r=subprocess.run(argv,capture_output=True,text=True)
-        commands.append(dict(argv=argv,rc=r.returncode,stdout=r.stdout,stderr=r.stderr));(output/'build.json').write_text(json.dumps(commands,indent=2));r.check_returncode()
     for case in range(10):
         bc=tmp_path/f'case-{case}.bc';obj=tmp_path/f'case-{case}.o'
         run_recorded(['clang-18', '-target', 'bpf', '-O2', '-g', '-funsigned-char', f'-DCASE={case}', *includes, '-emit-llvm', '-c', ROOT / 'runtime/measure/readonly_entry.bpf.c', '-o', bc], commands, output / 'build.json')

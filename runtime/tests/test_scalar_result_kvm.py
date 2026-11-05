@@ -5,7 +5,6 @@ import io
 import json
 import os
 from pathlib import Path
-import subprocess
 import pytest
 from tests.toolchain import build,libbpf
 from tools.kvm_guest import guest
@@ -21,9 +20,6 @@ def test_scalar_results(request,tmp_path):
     inputs=Path(supplied);output=request.config.getoption('--guest-results')/'scalar-results'
     output.mkdir(parents=True,exist_ok=True);commands=[];library=libbpf();generator=build('whole_kernel/bpf_codegen.cpp')
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),'-I/usr/include/x86_64-linux-gnu','-I'+str(ROOT/'runtime/measure')]
-    def run(argv):
-        argv=list(map(str,argv));r=subprocess.run(argv,capture_output=True,text=True)
-        commands.append(dict(argv=argv,rc=r.returncode,stdout=r.stdout,stderr=r.stderr));(output/'build.json').write_text(json.dumps(commands,indent=2));r.check_returncode()
     def compile(case,flag=None):
         stem=f'case-{case}'+('-'+flag if flag else'');bc=tmp_path/(stem+'.bc');obj=tmp_path/(stem+'.o')
         run_recorded(['clang-18', '-target', 'bpf', '-O2', '-Xclang', '-disable-llvm-passes', '-g', '-funsigned-char', f'-DCASE={case}', *(['-D' + flag] if flag else []), *includes, '-emit-llvm', '-c', ROOT / 'runtime/measure/scalar_result.bpf.c', '-o', bc], commands, output / 'build.json')

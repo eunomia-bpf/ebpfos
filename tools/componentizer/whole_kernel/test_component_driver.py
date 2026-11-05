@@ -7,7 +7,6 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--driver',type=Path,required=True);p.add_argument('--btf',type=Path,required=True)
     a=p.parse_args();env=dict(os.environ,EBPFOS_TYPE_BTF=str(a.btf.resolve()))
-    def run(args):return subprocess.check_output(list(map(str,args)),env=env,stderr=subprocess.STDOUT,text=True)
     with tempfile.TemporaryDirectory(prefix='component-driver-') as directory:
         w=Path(directory);source=w/'source.c';bc=w/'source.bc';output=w/'component.bc'
         source.write_text('__attribute__((noinline)) unsigned leaf(unsigned x) { return x+7; }\n__attribute__((noinline)) unsigned caller(unsigned x) { return leaf(x)^31; }\n')

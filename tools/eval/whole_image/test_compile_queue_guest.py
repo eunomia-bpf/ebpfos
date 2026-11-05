@@ -28,10 +28,6 @@ def test_compile_queue(guest_arguments, source_failure):
     compiler=work/'compiler';compiler.mkdir()
     (compiler/'units').symlink_to(build('whole_kernel/batch_units.cpp'))
     plugin=build('plan/x86_ir_pass.cpp',plugin=True)
-    def execute(label,argv):
-        result=subprocess.run(list(map(str,argv)),capture_output=True)
-        (out/(label+'.log.gz')).write_bytes(gzip.compress(result.stdout+result.stderr))
-        result.check_returncode()
     source=work/'source.bc'
     run_logged(['clang-18', '-O2', '-g', '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', here / 'compile_queue_fixture.c', '-o', source], out / ('source' + '.log.gz'))
     units=work/'units';units.mkdir()
