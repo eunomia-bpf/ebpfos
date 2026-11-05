@@ -42,7 +42,7 @@ def load(build,run,indices,number,work,cache=None,context=None,protocols=None,co
     one=folder/'one';one.write_text(ONE);files['one']=one
     launch=PREPARE
     if packed_records:launch+='export EBPFOS_PACK_RECORDS=1\n'
-    launch+='/bin/busybox xargs -P 4 -n 1 /one < /ids\n'
+    launch+=f'/bin/busybox xargs -P 4 -I {{}} /one {{}} {int(bool(packed_records))} < /ids\n'
     label='batch-'+str(number)
     guest(folder,run/'kvm',runner.image_binary(),files,launch,label,
           memory_mib=runner.GUEST_MEMORY_MB,timeout_seconds=1800,retire_staging=True)

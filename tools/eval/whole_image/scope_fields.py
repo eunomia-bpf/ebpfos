@@ -69,6 +69,7 @@ elif [ -f /$1.fields-extra.gz ]; then
  /bin/busybox gzip -dc /$1.fields-extra.gz >> "$fields" || exit 1
 fi
 id=$1
+packed_records=${2:-${EBPFOS_PACK_RECORDS:-0}}
 compact_retries() {
  for row in /output/$id.log-*.json /output/$id.level1-log-*.json; do
   [ -f "$row" ] || continue
@@ -81,7 +82,7 @@ compact_retries() {
   else /bin/busybox rm -f "$log.gz.tmp"; fi
  done
 }
-if [ "${EBPFOS_PACK_RECORDS:-0}" = 1 ]; then
+if [ "$packed_records" = 1 ]; then
  (while [ ! -f /output/$id.loader-done ]; do compact_retries; /bin/busybox sleep 1; done) &
  watcher=$!
  (set -o pipefail; /loader /$id.o /output/$id $fields 2>&1 | /bin/busybox gzip -c > /output/$id.libbpf.gz)
@@ -95,7 +96,7 @@ else
  result=$?
 fi
 if [ "$fields" = "/output/$1.fields" ]; then /bin/busybox rm -f "$fields"; fi
-if [ "${EBPFOS_PACK_RECORDS:-0}" = 1 ] && [ -f /output/$id.json ] && [ -f /output/$id.verifier ]; then
+if [ "$packed_records" = 1 ] && [ -f /output/$id.json ] && [ -f /output/$id.verifier ]; then
  set --
  for file in /output/$id.*; do
   case "$file" in *.records.tmp|*.records.tar.gz) continue;; esac
