@@ -111,6 +111,9 @@ def main():
         cache_key_changes=sum(not row['cache_key_equal'] for row in comparisons),
         metrics=metrics)), flush=True)
 
+    if any(not row['object_equal'] or not row['record_equal'] for row in comparisons):
+        raise SystemExit('Source object or record comparison failed')
+
 
 if __name__ == '__main__':
     main()

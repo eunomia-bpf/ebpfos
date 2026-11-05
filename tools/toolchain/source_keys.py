@@ -39,7 +39,7 @@ class SourceKeys:
         if stamp in self.files:
             return self.files[stamp]
         from tools.eval.whole_image.cache import key
-        identity = key(dict(kind='clang-raw-source-tokens-v3', input=self.cache.file(path),
+        identity = key(dict(kind='clang-raw-source-tokens-v4', input=self.cache.file(path),
                             llvm=self.version))
         saved = self.cache.read(identity)
         if saved is not None and 'environment' in saved[0]:
@@ -52,6 +52,10 @@ class SourceKeys:
                 ['clang-18', '-cc1', '-std=c++17', '-dump-raw-tokens', '-x', 'c++', str(path)],
                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
             buffer = b''
+            directive, spaced = None, False
+            def add(token):
+                digest.update(len(token).to_bytes(8, 'little'))
+                digest.update(token)
             for line in process.stdout:
                 buffer += line
                 if b'\tLoc=<' not in line:
@@ -61,18 +65,33 @@ class SourceKeys:
                 token = body[:ending+1]
                 kind = token.split(b' ', 1)[0]
                 spelling = token[token.find(b"'")+1:-1]
-                if kind != b'comment' and not (kind == b'unknown' and spelling.isspace()):
-                    digest.update(len(token).to_bytes(8, 'little'))
-                    digest.update(token)
+                if kind == b'comment':
+                    spaced = True
+                elif kind == b'unknown' and spelling.isspace():
+                    if b'\n' in spelling and directive is not None:
+                        add(b'directive-end')
+                        directive = None
+                    spaced = True
+                else:
+                    if kind == b'hash' and b'[StartOfLine]' in body:
+                        directive = []
+                        add(b'directive-start')
+                    elif directive is not None:
+                        # Whitespace before a macro's '(' changes its meaning.
+                        if directive[:1] == [b'define'] and len(directive) == 2 and kind == b'l_paren':
+                            add(b'object-macro' if spaced else b'function-macro')
+                        directive.append(spelling)
+                    add(token)
                     environment.update(value.decode() for value in re.findall(
                         rb'\b(?:EBPFOS_|P_X86_)[A-Z0-9_]+\b', token))
+                    spaced = False
                 buffer = b''
             process.stdout.close()
             if process.wait():
                 raise RuntimeError('Clang could not tokenize '+str(path))
             result = digest.hexdigest()
             environment = sorted(environment)
-            self.cache.put(identity, dict(kind='clang-raw-source-tokens-v3',
+            self.cache.put(identity, dict(kind='clang-raw-source-tokens-v4',
                                           tokens=result, environment=environment))
         self.environments[str(path)] = environment
         self.files[stamp] = result
