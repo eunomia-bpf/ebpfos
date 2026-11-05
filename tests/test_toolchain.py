@@ -23,28 +23,41 @@ def helper_source(monkeypatch, tmp_path):
     (tmp_path / 'CMakeLists.txt').write_text("""
 cmake_minimum_required(VERSION 3.20)
 project(Helper LANGUAGES C CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 foreach(name helper.cpp value.h nested.h)
   configure_file("${CMAKE_SOURCE_DIR}/${name}" "${CMAKE_BINARY_DIR}/source/${name}" COPYONLY)
 endforeach()
-add_executable(helper "${CMAKE_BINARY_DIR}/source/helper.cpp")
-add_executable(helper-offset "${CMAKE_BINARY_DIR}/source/helper.cpp")
-target_compile_definitions(helper-offset PRIVATE OFFSET=2)
+set(PROJECT_ROOT "${CMAKE_SOURCE_DIR}")
+set(TOOL_SOURCE "${CMAKE_BINARY_DIR}/source")
+file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+add_custom_target(uapi)
+include("@TOOL_FACTORY@")
+tool(helper-part.o OPT 0 OBJECT NO_LLVM NO_BPF SOURCES helper.cpp)
+tool(helper-offset-part.o OPT 0 OBJECT NO_LLVM NO_BPF DEFINES OFFSET=2 SOURCES helper.cpp)
+add_executable(helper $<TARGET_OBJECTS:helper-part.o-object>)
+add_executable(helper-offset $<TARGET_OBJECTS:helper-offset-part.o-object>)
+add_dependencies(helper helper-part.o)
+add_dependencies(helper-offset helper-offset-part.o)
 file(WRITE "${CMAKE_BINARY_DIR}/sdk.json" "{}")
-""")
+""".replace("@TOOL_FACTORY@", str(Path(toolchain.__file__).with_name("tool.cmake"))))
     return source, nested
 
 
 def test_nested_header_content_keys_preserve_prior_helpers(monkeypatch, tmp_path):
     source, header = helper_source(monkeypatch, tmp_path)
     original = toolchain.path('helper')
+    original_object = toolchain.path('helper-part.o')
     assert subprocess.run([original]).returncode == 3
     assert toolchain.path('helper') == original
+    assert toolchain.path('helper-part.o') == original_object
     # Equal sizes and restored nanosecond timestamps defeated the old cache.
     stamp = header.stat()
     header.write_text('#define VALUE 7\n')
     os.utime(header, ns=(stamp.st_atime_ns, stamp.st_mtime_ns))
     changed = toolchain.path('helper')
+    assert toolchain.path('helper-part.o') != original_object
     assert changed != original
     assert subprocess.run([changed]).returncode == 7
     assert subprocess.run([original]).returncode == 3
