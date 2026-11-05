@@ -59,6 +59,19 @@ def assets():
     shutil.copyfile(fio/'fio',DATA/'fio')
     fixture()
 
+def fio_guest():
+    """Select fio's existing poll helper for the TIMERFD=n target kernels."""
+    source=SCRATCH/'fio-3.36'
+    for name in ('config-host.h','config-host.mak'):
+        path=source/name
+        path.write_text(''.join(line for line in path.read_text().splitlines(True)
+                                if 'CONFIG_HAVE_TIMERFD_CREATE' not in line))
+        shutil.copyfile(path,RAW/('fio-guest-'+name))
+    command('fio-guest-clean',['make','clean'],cwd=source)
+    command('fio-guest-build',['make','-j4'],cwd=source)
+    shutil.copyfile(source/'fio',DATA/'fio')
+    print('fio target build ready',flush=True)
+
 def fixture():
     tree=SCRATCH/'tree';tree.mkdir(exist_ok=True)
     # mke2fs -d represents an all-zero payload as holes. Keep actual data blocks.
@@ -158,6 +171,6 @@ def summarize():
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('phase',choices=['setup','support','assets','fixture','package','stock-preflight','witness','measure','summarize'])
+    parser.add_argument('phase',choices=['setup','support','assets','fio-guest','fixture','package','stock-preflight','witness','measure','summarize'])
     args=parser.parse_args()
-    {'setup':setup,'support':lambda:setup(('support',)),'assets':assets,'fixture':fixture,'package':package,'stock-preflight':lambda:measure(stock_preflight=True),'witness':lambda:measure(True),'measure':measure,'summarize':summarize}[args.phase]()
+    {'setup':setup,'support':lambda:setup(('support',)),'assets':assets,'fio-guest':fio_guest,'fixture':fixture,'package':package,'stock-preflight':lambda:measure(stock_preflight=True),'witness':lambda:measure(True),'measure':measure,'summarize':summarize}[args.phase]()
