@@ -18,4 +18,4 @@ def assert_same_ir(left, right):
     import subprocess
     def printed(path):
         return subprocess.check_output(['llvm-dis-18', str(path), '-o', '-'], text=True).splitlines()[1:]
-    assert printed(left) == printed(right), (left, right)
+    assert subprocess.check_output(['llvm-dis-18', str(left), '-o', '-'], text=True).splitlines()[1:] == subprocess.check_output(['llvm-dis-18', str(right), '-o', '-'], text=True).splitlines()[1:], (left, right)

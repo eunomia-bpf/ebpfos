@@ -36,7 +36,7 @@ def git(*args):
 
 
 def rule_change(before, after):
-    paths = git('diff', '--name-only', before, after).splitlines()
+    paths = subprocess.check_output(['git', '-C', str(ROOT), *('diff', '--name-only', before, after)], text=True).strip().splitlines()
     return [p for p in paths if
             (p.startswith(('tools/componentizer/', 'tools/componentizer/btf/')) and
              Path(p).suffix in {'.c', '.cpp', '.h', '.inc', '.def'}) or
@@ -48,7 +48,7 @@ def rule_change(before, after):
 
 def pushed_events(cursor):
     # Reflog keeps pushes that arrive while a scoped guest/build is in flight.
-    revisions = git('reflog', 'show', '--format=%H', 'refs/remotes/origin/main').splitlines()
+    revisions = subprocess.check_output(['git', '-C', str(ROOT), *('reflog', 'show', '--format=%H', 'refs/remotes/origin/main')], text=True).strip().splitlines()
     events = []
     for revision in revisions:
         if revision == cursor: break
@@ -550,7 +550,7 @@ def retire_ready_scopes():
 def watch(parent):
     state=ROOT/'.build/wk-hub-checks-state.json'
     saved=json.loads(state.read_text()) if state.exists() else {}
-    cursor=saved.get('cursor',git('rev-parse','refs/remotes/origin/main'))
+    cursor=saved.get('cursor',subprocess.check_output(['git', '-C', str(ROOT), *('rev-parse', 'refs/remotes/origin/main')], text=True).strip())
     incomplete=saved.get('incomplete',[])
     completed=saved.get('last_completed')
     guest_context=saved.get('guest_context')
@@ -606,5 +606,5 @@ def main():
         with file_lock(ROOT/'.build/wk-hub-checks.lock', fcntl.LOCK_EX|fcntl.LOCK_NB):
             watch(args.parent.resolve())
     else:
-        revision=git('rev-parse',args.revision or 'refs/remotes/origin/main');subprocess.run(['git','merge-base','--is-ancestor',revision,'refs/remotes/origin/main'],cwd=ROOT,check=True)
+        revision=subprocess.check_output(['git', '-C', str(ROOT), *('rev-parse', args.revision or 'refs/remotes/origin/main')], text=True).strip();subprocess.run(['git','merge-base','--is-ancestor',revision,'refs/remotes/origin/main'],cwd=ROOT,check=True)
         check(revision,latest_prepared_parent(args.parent.resolve()),args.kernel_build.resolve() if args.kernel_build else None)

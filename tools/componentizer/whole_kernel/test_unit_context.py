@@ -64,9 +64,9 @@ def main():
         assert data('changed', False) != data('unrelated', False), 'actual contract change was erased'
         def printed(label, shared):
             return subprocess.check_output(['llvm-dis-18', '-o', '-'], input=data(label, shared))
-        assert printed('before', False) == printed('before', True)
-        assert printed('unrelated', False) == printed('unrelated', True)
-        text = printed('before', False)
+        assert subprocess.check_output(['llvm-dis-18', '-o', '-'], input=data('before', False)) == subprocess.check_output(['llvm-dis-18', '-o', '-'], input=data('before', True))
+        assert subprocess.check_output(['llvm-dis-18', '-o', '-'], input=data('unrelated', False)) == subprocess.check_output(['llvm-dis-18', '-o', '-'], input=data('unrelated', True))
+        text = subprocess.check_output(['llvm-dis-18', '-o', '-'], input=data('before', False))
         for retained in (b'!ebpfos.percpu.source', b'!source.contract', b'!source.read',
                          b'!source.return', b'!llvm.module.flags', b'"source.attribute"',
                          b'!ebpfos.percpu.symbol', b'!ebpfos.percpu.initializer',

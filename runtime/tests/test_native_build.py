@@ -22,17 +22,17 @@ class NativeSource(unittest.TestCase):
     def extract(self, source, root='entry', native=None, imports=None, partial=False):
         (self.root/'input.c').write_text(source)
         (self.root/'roots').write_text(root+'\n')
-        q = self.run_command('clang-18', '-O2', '-g', '-emit-llvm', '-Xclang', '-disable-llvm-passes', '-c', self.root/'input.c', '-o', self.root/'source.bc')
+        q = subprocess.run(list(map(str, ('clang-18', '-O2', '-g', '-emit-llvm', '-Xclang', '-disable-llvm-passes', '-c', self.root / 'input.c', '-o', self.root / 'source.bc'))), capture_output=True)
         self.assertEqual(q.returncode, 0, q.stderr)
-        q = self.run_command(self.tool, 'prepare-part' if partial else 'prepare', self.root/'source.bc', self.root/'roots', 'version', self.root/'prepared.bc', self.root/'prepare.json',*([native] if native else []),*([imports] if imports else []))
+        q = subprocess.run(list(map(str, (self.tool, 'prepare-part' if partial else 'prepare', self.root / 'source.bc', self.root / 'roots', 'version', self.root / 'prepared.bc', self.root / 'prepare.json', *([native] if native else []), *([imports] if imports else [])))), capture_output=True)
         if q.returncode:
             return q, ''
-        q = self.run_command('opt-18', '-passes=default<O2>', self.root/'prepared.bc', '-o', self.root/'optimized.bc')
+        q = subprocess.run(list(map(str, ('opt-18', '-passes=default<O2>', self.root / 'prepared.bc', '-o', self.root / 'optimized.bc'))), capture_output=True)
         self.assertEqual(q.returncode, 0, q.stderr)
-        q = self.run_command(self.tool, 'extract-part' if partial else 'extract', self.root/'optimized.bc', self.root/'roots', 'version', self.root/'extracted.bc', self.root/'extract.json')
+        q = subprocess.run(list(map(str, (self.tool, 'extract-part' if partial else 'extract', self.root / 'optimized.bc', self.root / 'roots', 'version', self.root / 'extracted.bc', self.root / 'extract.json'))), capture_output=True)
         if q.returncode:
             return q, ''
-        q = self.run_command('opt-18', '-passes=globaldce,strip-dead-prototypes', '-S', self.root/'extracted.bc', '-o', self.root/'final.ll')
+        q = subprocess.run(list(map(str, ('opt-18', '-passes=globaldce,strip-dead-prototypes', '-S', self.root / 'extracted.bc', '-o', self.root / 'final.ll'))), capture_output=True)
         self.assertEqual(q.returncode, 0, q.stderr)
         return q, (self.root/'final.ll').read_text()
 
@@ -40,9 +40,9 @@ class NativeSource(unittest.TestCase):
         reserver=build('native_set/reserve_entry_slots.cpp')
         (self.root/'original.c').write_text(source)
         (self.root/'roots').write_text(roots+'\n')
-        q=self.run_command('clang-18','-O2','-g','-emit-llvm','-c',self.root/'original.c','-o',self.root/'original.bc')
+        q=subprocess.run(list(map(str, ('clang-18', '-O2', '-g', '-emit-llvm', '-c', self.root / 'original.c', '-o', self.root / 'original.bc'))), capture_output=True)
         self.assertEqual(q.returncode,0,q.stderr)
-        q=self.run_command(reserver,self.root/'original.bc',self.root/'roots',self.root/'native.bc')
+        q=subprocess.run(list(map(str, (reserver, self.root / 'original.bc', self.root / 'roots', self.root / 'native.bc'))), capture_output=True)
         self.assertEqual(q.returncode,0,q.stderr)
         return self.root/'native.bc'
 
@@ -62,9 +62,9 @@ class NativeSource(unittest.TestCase):
         self.assertEqual(q.returncode,0,q.stderr)
         self.assertRegex(ir,r'@shared = external')
         (self.root/'main.c').write_text('extern volatile int shared;int version_0(void);int main(void){if(version_0()!=7)return 1;shared=31;return version_0()!=31;}')
-        q=self.run_command('clang-18',self.root/'native.bc',self.root/'final.ll',self.root/'main.c','-o',self.root/'check')
+        q=subprocess.run(list(map(str, ('clang-18', self.root / 'native.bc', self.root / 'final.ll', self.root / 'main.c', '-o', self.root / 'check'))), capture_output=True)
         self.assertEqual(q.returncode,0,q.stderr)
-        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+        self.assertEqual(subprocess.run(list(map(str, (self.root / 'check',))), capture_output=True).returncode,0)
 
 
     def public_callback_text(self):
@@ -93,9 +93,9 @@ class NativeSource(unittest.TestCase):
     def prepare_padding_ir(self,text,edit,private=False):
         native=self.native_reference(text)
         source=self.root/'input.c';source.write_text(text)
-        q=self.run_command('clang-18','-O2','-g','-Xclang','-disable-llvm-passes','-S','-emit-llvm','-c',source,'-o',self.root/'source.ll')
+        q=subprocess.run(list(map(str, ('clang-18', '-O2', '-g', '-Xclang', '-disable-llvm-passes', '-S', '-emit-llvm', '-c', source, '-o', self.root / 'source.ll'))), capture_output=True)
         self.assertEqual(q.returncode,0,q.stderr)
-        q=self.run_command('llvm-dis-18',native,'-o',self.root/'native.ll')
+        q=subprocess.run(list(map(str, ('llvm-dis-18', native, '-o', self.root / 'native.ll'))), capture_output=True)
         self.assertEqual(q.returncode,0,q.stderr)
         for name in ['source','native']:
             p=self.root/(name+'.ll');ir=p.read_text();line=next(l for l in ir.splitlines()if l.startswith(('@shared =','@__ebpfos_native_import_shared =')) and ' alias ' not in l)
@@ -104,7 +104,7 @@ class NativeSource(unittest.TestCase):
             p.write_text(ir.replace(line,changed))
         request=dict(variable='shared',alias='__ebpfos_native_import_shared',owner='entry') if private else dict(variable='shared',alias='shared')
         imports=self.root/'imports.json';imports.write_text(json.dumps(dict(imports=[request])))
-        return self.run_command(self.tool,'prepare',self.root/'source.ll',self.root/'roots','version',self.root/'prepared.bc',self.root/'prepare.json',self.root/'native.ll',imports)
+        return subprocess.run(list(map(str, (self.tool, 'prepare', self.root / 'source.ll', self.root / 'roots', 'version', self.root / 'prepared.bc', self.root / 'prepare.json', self.root / 'native.ll', imports))), capture_output=True)
 
 
 
@@ -199,9 +199,9 @@ class NativeSource(unittest.TestCase):
         self.assertIn('@__ebpfos_native_import_helper',ir)
         self.assertEqual(json.loads((self.root/'prepare.json').read_text())['native_imports_bound'],1)
         (self.root/'main.c').write_text('int entry(int),version_0(int); void set_shared(int); int main(void){if(entry(2)!=27||version_0(2)!=28)return 1;set_shared(11);return entry(2)!=39||version_0(2)!=40;}')
-        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check')
+        q=subprocess.run(list(map(str, ('clang-18', native, self.root / 'final.ll', self.root / 'main.c', '-o', self.root / 'check'))), capture_output=True)
         self.assertEqual(q.returncode,0,q.stderr)
-        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+        self.assertEqual(subprocess.run(list(map(str, (self.root / 'check',))), capture_output=True).returncode,0)
 
     def exported_import_fixture(self, declaration='int x'):
         source='static volatile int shared=7;void set_shared(int x){shared=x;}static __attribute__((noinline)) int helper('+declaration+'){return shared+x;}int entry(int x){return helper(x)*3;}extern typeof(helper) __ebpfos_native_import_helper __attribute__((alias("helper")));'
@@ -291,8 +291,8 @@ class NativeSource(unittest.TestCase):
         q,ir=self.extract(source.replace('shared.bins[1];','shared.bins[1]+1;').replace('shared[1].bins[1];','shared[1].bins[1]+1;'),native=native,imports=imports)
         self.assertEqual(q.returncode,0,q.stderr);self.assertIn('@__ebpfos_native_import_shared = external',ir);self.assertNotIn('@shared =',ir)
         (self.root/'main.c').write_text('long entry(int),version_0(int),read_shared(void);void set_shared(long);int main(void){if(version_0(1)!=24||read_shared()!=13)return 1;set_shared(100);return entry(2)!=117||version_0(0)!=123||read_shared()!=110;}')
-        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check');self.assertEqual(q.returncode,0,q.stderr)
-        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+        q=subprocess.run(list(map(str, ('clang-18', native, self.root / 'final.ll', self.root / 'main.c', '-o', self.root / 'check'))), capture_output=True);self.assertEqual(q.returncode,0,q.stderr)
+        self.assertEqual(subprocess.run(list(map(str, (self.root / 'check',))), capture_output=True).returncode,0)
 
 
     def padded_private_record(self):
@@ -356,7 +356,7 @@ class NativeSource(unittest.TestCase):
     def check_private_data_compilation_unit(self,text, *, evidence=None):
         text='#line 1 "shared-record.h"\n'+text
         source,native,imports=self.record_fixture(text)
-        q=self.run_command('llvm-dis-18',native,'-o',self.root/'native.ll')
+        q=subprocess.run(list(map(str, ('llvm-dis-18', native, '-o', self.root / 'native.ll'))), capture_output=True)
         self.assertEqual(q.returncode,0,q.stderr)
         # Preserve the first unit's definition and source declaration while
         # moving its linker names out of the way for a second header instance.
@@ -365,9 +365,9 @@ class NativeSource(unittest.TestCase):
         (self.root/'right.ll').write_text(ir)
         other=text.replace('entry(void)','other_entry(void)').replace('set_shared(unsigned long','other_set(unsigned long')
         (self.root/'other.c').write_text(other)
-        q=self.run_command('clang-18','-g','-O2','-emit-llvm','-c',self.root/'other.c','-o',self.root/'other.bc')
+        q=subprocess.run(list(map(str, ('clang-18', '-g', '-O2', '-emit-llvm', '-c', self.root / 'other.c', '-o', self.root / 'other.bc'))), capture_output=True)
         self.assertEqual(q.returncode,0,q.stderr)
-        q=self.run_command('llvm-link-18',self.root/'right.ll',self.root/'other.bc','-o',self.root/'wrong-unit.bc')
+        q=subprocess.run(list(map(str, ('llvm-link-18', self.root / 'right.ll', self.root / 'other.bc', '-o', self.root / 'wrong-unit.bc'))), capture_output=True)
         self.assertEqual(q.returncode,0,q.stderr)
         q,_=self.extract(source,native=self.root/'wrong-unit.bc',imports=imports)
         if evidence:
@@ -391,7 +391,7 @@ class NativeSource(unittest.TestCase):
     def callback_image(self, source):
         (self.root/'image.c').write_text(source)
         native=self.root/'constant-image.bc'
-        q=self.run_command('clang-18','-O2','-g','-emit-llvm','-c',self.root/'image.c','-o',native)
+        q=subprocess.run(list(map(str, ('clang-18', '-O2', '-g', '-emit-llvm', '-c', self.root / 'image.c', '-o', native))), capture_output=True)
         self.assertEqual(q.returncode,0,q.stderr)
         return native
 
@@ -410,9 +410,9 @@ class NativeSource(unittest.TestCase):
         self.assertEqual(q.returncode,0,q.stderr)
         self.assertEqual(json.loads((self.root/'prepare.json').read_text())['private_native_table_entries'],1)
         (self.root/'main.c').write_text('struct ops{int(*method)(int*,int);};extern const struct ops methods;int version_0(int*,int);int main(void){int x=2;return methods.method(&x,3)!=37||version_0(&x,3)!=38;}')
-        q=self.run_command('clang-18',native,self.root/'final.ll',self.root/'main.c','-o',self.root/'check')
+        q=subprocess.run(list(map(str, ('clang-18', native, self.root / 'final.ll', self.root / 'main.c', '-o', self.root / 'check'))), capture_output=True)
         self.assertEqual(q.returncode,0,q.stderr)
-        self.assertEqual(self.run_command(self.root/'check').returncode,0)
+        self.assertEqual(subprocess.run(list(map(str, (self.root / 'check',))), capture_output=True).returncode,0)
 
 
 
@@ -429,7 +429,7 @@ class NativeSource(unittest.TestCase):
     def test_static_native_fastcc_is_not_called_as_c(self):
         source='static __attribute__((used,noinline)) int entry(int a,int b){return a*17+b;}'
         native=self.native_reference(source)
-        q=self.run_command('llvm-dis-18',native,'-o','-');self.assertEqual(q.returncode,0,q.stderr)
+        q=subprocess.run(list(map(str, ('llvm-dis-18', native, '-o', '-'))), capture_output=True);self.assertEqual(q.returncode,0,q.stderr)
         (self.root/'wrong.ll').write_bytes(q.stdout.replace(b'define internal ',b'define internal fastcc ',1))
         q,_=self.extract(source,native=self.root/'wrong.ll')
         self.assertNotEqual(q.returncode,0)
@@ -452,26 +452,26 @@ class NativeSource(unittest.TestCase):
         for part, source in enumerate(sources):
             base = self.root/str(part)
             base.with_suffix('.c').write_text(source)
-            q = self.run_command('clang-18', '-O2', '-g', '-DFACTOR='+str(part+1), '-emit-llvm', '-Xclang', '-disable-llvm-passes', '-c', base.with_suffix('.c'), '-o', base.with_suffix('.bc'))
+            q = subprocess.run(list(map(str, ('clang-18', '-O2', '-g', '-DFACTOR=' + str(part + 1), '-emit-llvm', '-Xclang', '-disable-llvm-passes', '-c', base.with_suffix('.c'), '-o', base.with_suffix('.bc')))), capture_output=True)
             self.assertEqual(q.returncode, 0, q.stderr)
-            q = self.run_command(self.tool, 'prepare-part', base.with_suffix('.bc'), self.root/'roots', 'version', base.with_suffix('.prepared.bc'), base.with_suffix('.prepare.json'))
+            q = subprocess.run(list(map(str, (self.tool, 'prepare-part', base.with_suffix('.bc'), self.root / 'roots', 'version', base.with_suffix('.prepared.bc'), base.with_suffix('.prepare.json')))), capture_output=True)
             self.assertEqual(q.returncode, 0, q.stderr)
-            q = self.run_command('opt-18', '-passes=default<O2>', base.with_suffix('.prepared.bc'), '-o', base.with_suffix('.optimized.bc'))
+            q = subprocess.run(list(map(str, ('opt-18', '-passes=default<O2>', base.with_suffix('.prepared.bc'), '-o', base.with_suffix('.optimized.bc')))), capture_output=True)
             self.assertEqual(q.returncode, 0, q.stderr)
-            q = self.run_command(self.tool, 'extract-part', base.with_suffix('.optimized.bc'), self.root/'roots', 'version', base.with_suffix('.extracted.bc'), base.with_suffix('.json'))
+            q = subprocess.run(list(map(str, (self.tool, 'extract-part', base.with_suffix('.optimized.bc'), self.root / 'roots', 'version', base.with_suffix('.extracted.bc'), base.with_suffix('.json')))), capture_output=True)
             self.assertEqual(q.returncode, 0, q.stderr)
             receipts.append(json.loads(base.with_suffix('.json').read_text()))
-            q = self.run_command('opt-18', '-passes=globaldce,strip-dead-prototypes', base.with_suffix('.extracted.bc'), '-o', base.with_suffix('.final.bc'))
+            q = subprocess.run(list(map(str, ('opt-18', '-passes=globaldce,strip-dead-prototypes', base.with_suffix('.extracted.bc'), '-o', base.with_suffix('.final.bc')))), capture_output=True)
             self.assertEqual(q.returncode, 0, q.stderr)
-            q = self.run_command('clang-18', '-c', base.with_suffix('.final.bc'), '-o', base.with_suffix('.o'))
+            q = subprocess.run(list(map(str, ('clang-18', '-c', base.with_suffix('.final.bc'), '-o', base.with_suffix('.o')))), capture_output=True)
             self.assertEqual(q.returncode, 0, q.stderr)
             objects.append(base.with_suffix('.o'))
         entries = complete_entries(receipts, ['entry','helper'])
         self.assertEqual([r['target'] for r in entries], ['version_0','version_1'])
         (self.root/'main.c').write_text('int shared=5; int unchanged(int x){return x+15;} int helper(int x){return 1000;} int version_0(int); int version_1(int); int main(void){return version_0(2)!=37 || version_1(2)!=10;}\n')
-        q = self.run_command('clang-18', self.root/'main.c', *objects, '-o', self.root/'check')
+        q = subprocess.run(list(map(str, ('clang-18', self.root / 'main.c', *objects, '-o', self.root / 'check'))), capture_output=True)
         self.assertEqual(q.returncode, 0, q.stderr)
-        self.assertEqual(self.run_command(self.root/'check').returncode, 0)
+        self.assertEqual(subprocess.run(list(map(str, (self.root / 'check',))), capture_output=True).returncode, 0)
 
 
 

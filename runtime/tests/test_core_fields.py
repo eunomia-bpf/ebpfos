@@ -20,13 +20,13 @@ word unrelated(void){return untouched.pointer!=0;}
     old=source('old','word value;word other;')
     new=source('new','word other;word value;')
     def lower(input):return subprocess.run([tool,old,input,tmp_path/'out.bc',tmp_path/'report.json'],capture_output=True,text=True)
-    result=lower(new);assert result.returncode==0,result.stderr
+    result=subprocess.run([tool, old, new, tmp_path / 'out.bc', tmp_path / 'report.json'], capture_output=True, text=True);assert result.returncode==0,result.stderr
     report=json.loads((tmp_path/'report.json').read_text())
     assert {row['field']for row in report['relocations']}=={'value','other'}
     # The real BPF backend must accept the intrinsic/type graph; KVM tests
     # exercise libbpf's live relocation and the resulting native aliases.
     subprocess.run(['llc-18','-march=bpf','-mcpu=v3','-filetype=obj',tmp_path/'out.bc','-o',tmp_path/'out.o'],check=True)
     escaped=source('escaped','word other;word value;','struct object *escape(void){return &state;}\n')
-    result=lower(escaped);assert result.returncode and 'escaping' in result.stderr
+    result=subprocess.run([tool, old, escaped, tmp_path / 'out.bc', tmp_path / 'report.json'], capture_output=True, text=True);assert result.returncode and 'escaping' in result.stderr
     widened=source('changed','word other;unsigned value;')
-    result=lower(widened);assert result.returncode and 'migration' in result.stderr
+    result=subprocess.run([tool, old, widened, tmp_path / 'out.bc', tmp_path / 'report.json'], capture_output=True, text=True);assert result.returncode and 'migration' in result.stderr
