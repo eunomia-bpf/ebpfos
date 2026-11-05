@@ -130,7 +130,7 @@ def apply(plan):
         print(json.dumps(dict(move=path, bare_name=Path(path).name, readers=evidence)), flush=True)
         if path in live:
             skipped[path] = "running process argument"
-        if any(p.startswith("tools/") for p in evidence):
+        if any(p.startswith("tools/") and path in (ROOT / p).read_text(errors="replace") for p in evidence):
             skipped[path] = "current tool reader"
     moves = {p: q for p, q in moves.items() if p not in skipped}
     changes = {p: value for p, value in changes.items() if p not in skipped}
