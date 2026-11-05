@@ -320,7 +320,7 @@ def collect_composites(args):
     rows=[]
     for (route,condition,metric,unit),values in sorted(groups.items()):
         rows.append(dict(kind='continuation_composite',route=route,condition=condition,metric=metric,unit=unit,
-            samples=len(values),iterations=128 if condition.endswith('_composite') and condition!='first_composite' else 1,
+            samples=len(values),iterations=128 if condition in ('select_composite','rollback_composite') else 1,
             value=statistics.median(values),minimum=min(values),maximum=max(values),status='measured',
             raw=cohort+'/boots',notes='Per-boot medians then median/range across boots. API rounds include lazy user-return binding; phase update counts differ. Anchor reuse alone is not a code-generation counter. Whole-code comparisons use captured extent. cohort='+cohort))
     write_results(cohort,rows)
