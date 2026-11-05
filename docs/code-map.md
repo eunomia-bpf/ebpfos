@@ -804,7 +804,6 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Native type-identity controls, including image-local wrapper names. | [test_field_relocate.cpp](../tools/componentizer/component_link/test_field_relocate.cpp) |
 | Build a source-IR fixture, then observe returned bytes/nullness without exporting address bits. Kernel function instructions remain unchanged. | [test_finite_data_result_fixture.cpp](../tools/componentizer/component_link/test_finite_data_result_fixture.cpp) |
 | One INTEGER-record ABI family and independent raw-word state oracle. | [test_integer_record_abi.c](../tools/componentizer/component_link/test_integer_record_abi.c) |
-| Exercise the actual cold closure walk, including callback and loader edges. | [test_native_entry_context.cpp](../tools/componentizer/component_link/test_native_entry_context.cpp) |
 | Exercise test native entry pointees controls; entry points `main`, `stream`. | [test_native_entry_pointees.cpp](../tools/componentizer/component_link/test_native_entry_pointees.cpp) |
 | Exercise test native entry slots controls; entry points `main`. | [test_native_entry_slots.cpp](../tools/componentizer/component_link/test_native_entry_slots.cpp) |
 | One family: fixed-count read-only comparisons through the actual image body. | [test_native_readonly_bodies.c](../tools/componentizer/component_link/test_native_readonly_bodies.c) |
@@ -1779,13 +1778,6 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Exercise observe controls; entry points `observe`. | [observe.h](../tools/componentizer/tests/protocol_loops/observe.h) |
 | Exercise program controls; entry points `entry`. | [program.c](../tools/componentizer/tests/protocol_loops/program.c) |
 | Paired KVM diagnostics for the proposed generic protocol-loop contract. | [test_guest.py](../tools/componentizer/tests/protocol_loops/test_guest.py) |
-
-### tools/componentizer/tests/type_authority
-
-| Job | Module |
-|---|---|
-| Load-only comparison of exact-field and source-type authority. No program in this diagnostic is attached, test-run or published. | [driver.cpp](../tools/componentizer/tests/type_authority/driver.cpp) |
-| Load-only fixtures: these programs are never attached or executed. | [program.c](../tools/componentizer/tests/type_authority/program.c) |
 
 ### tools/componentizer/whole_kernel
 
