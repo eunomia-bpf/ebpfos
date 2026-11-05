@@ -368,7 +368,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Exercise kernel rule plt fixture controls; entry points `l6_plt_cpu_stack`, `l6_plt_timer`, `l6_plt_thread`. | [kernel_rule_plt_fixture.h](../runtime/tests/kernel_rule_plt_fixture.h) |
 | Read the actual hardware root. No mapping is installed or split. | [kernel_rule_plt_pages.h](../runtime/tests/kernel_rule_plt_pages.h) |
 | Exercise kernel rule plt probe controls. | [kernel_rule_plt_probe.c](../runtime/tests/kernel_rule_plt_probe.c) |
-| Held callers, next-user-return retirement, ftrace and optional kprobe entry compatibility through the existing rule interfaces. | [kernel_rule_plt_retire.h](../runtime/tests/kernel_rule_plt_retire.h) |
+| Entry tracing compatibility and held-caller next-user-return retirement through the existing rule interfaces. | [kernel_rule_plt_retire.h](../runtime/tests/kernel_rule_plt_retire.h) |
 | Exercise kernel rule plt versions.bpf controls; entry points `hold`, `load`. | [kernel_rule_plt_versions.bpf.c](../runtime/tests/kernel_rule_plt_versions.bpf.c) |
 | Exercise layout callback check controls; entry points `check`, `probe`, `main`. | [layout_callback_check.c](../runtime/tests/layout_callback_check.c) |
 | Exercise layout callback fixture controls; entry points `cb_dispose_a`, `cb_observe`. | [layout_callback_fixture.c](../runtime/tests/layout_callback_fixture.c) |

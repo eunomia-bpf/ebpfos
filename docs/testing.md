@@ -228,7 +228,7 @@ Argument/result fixture modes and their backend requirements are documented
 beside the [existing tests](../runtime/tests/test_readonly_result_kvm.py).
 
 The opt-in task-entry mode has a focused check at
-`runtime/tests/test_kernel_rule_kvm.py::test_task_entry_versions`. Optional `EBPFOS_PLT_HELD=1 EBPFOS_PLT_KPROBES=1` records native/stubbed ftrace and kprobe hits, registration errors and cleanup, using 100 calls per tracing phase. Native kprobe hits are the positive control; a stubbed-entry rejection is reported rather than asserted as desired behavior. Prepare the
+`runtime/tests/test_kernel_rule_kvm.py::test_task_entry_versions`. Optional `EBPFOS_PLT_TRACING=1` records native/stubbed ftrace and kprobe hits, registration errors and cleanup outside the held-body expiry window, using 100 calls per tracing phase. Native kprobe hits are the positive control; a stubbed-entry rejection is reported rather than asserted as desired behavior. Prepare the
 existing `kernel_rule_fixture.c` module against the supplied PLT image, and
 compile `kernel_rule_check.c` with pthreads and the normal link libraries.
 Compile `kernel_rule_plt_versions.bpf.c` twice with `L6_PLT_BIAS=94` and `194`

@@ -111,7 +111,25 @@ static void plt_trace_probe(int fd,const char *label)
   int f=open(path,O_WRONLY);if(f>=0){const char *v=i==1?"nop":"0";write(f,v,strlen(v));close(f);}
  }
  fclose(out);
- if(getenv("L6_PLT_KPROBES"))plt_kprobe_probe(fd,label);
+ if(getenv("L6_PLT_TRACING"))plt_kprobe_probe(fd,label);
+}
+static int plt_tracing_checks(struct btf *types,int btf)
+{
+ unsigned target=btf__find_by_name_kind(types,"l6_plt_target",BTF_KIND_FUNC);
+ check("trace_target",target>0,1);int fd=object(),body=plt_body(btf,target,18);
+ plt_trace_probe(fd,"native");
+ pid_t pids[1];int to[1][2],from[1][2];plt_dispatch_children(fd,1,pids,to,from);
+ int rule=plt_dispatch_rule(pids,1,getpid(),0);
+ struct bpf_kernel_rule_function fn={.btf_obj_fd=btf,.btf_id=target,.prog_fd=body};
+ struct bpf_kernel_rule_version version={.function_count=1,.function_btf_ids=(uintptr_t)&fn};
+ int link=rt_kernel_rule_link(rule,&version,1,0);check("trace_rule_link",link>=0,1);
+ plt_dispatch_wake(1,to,from,1);check("trace_unselected_before",ioctl(fd,L6_PLT_CALL,0),17);
+ plt_trace_probe(fd,"stubbed");
+ check("trace_unselected_after",ioctl(fd,L6_PLT_CALL,0),17);plt_dispatch_wake(1,to,from,1);
+ check("trace_detach",bpf_link_detach(link),0);close(link);plt_dispatch_wake(1,to,from,0);
+ check("trace_child_quit",write(to[0][1],"q",1),1);int status;
+ check("trace_child_reaped",waitpid(pids[0],&status,0),pids[0]);check("trace_child_exit",status,0);
+ close(to[0][1]);close(from[0][0]);close(rule);close(body);close(fd);return 0;
 }
 static int plt_retire_checks(struct btf *types,int btf)
 {

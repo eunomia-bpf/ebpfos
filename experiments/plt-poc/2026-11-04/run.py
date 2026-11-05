@@ -143,6 +143,8 @@ def boots(args):
             test = 'runtime/tests/test_kernel_rule_kvm.py::test_task_entry_versions'
             if args.case == 'workers':
                 env['EBPFOS_PLT_WORKERS'] = '1'
+            elif args.case == 'tracing':
+                env['EBPFOS_PLT_TRACING'] = '1'
             elif args.case == 'composites':
                 env['EBPFOS_PLT_COMPOSITES'] = '1'
                 if route == 'baseline':env['EBPFOS_PLT_DATA_BASELINE'] = '1'
@@ -327,8 +329,33 @@ def collect_composites(args):
     print(json.dumps(dict(cohort=cohort,totals=totals),indent=2))
 
 
+def collect_tracing(args):
+    output=args.output.resolve();cohort=str(output.relative_to(ROOT));groups={}
+    def add(condition,metric,value):groups.setdefault((condition,metric),[]).append(value)
+    for folder in sorted((output/'boots').glob('*/task-entries')):
+        def read(name):return gzip.decompress((folder/(name+'.gz')).read_bytes()).decode()
+        for phase in ('native','stubbed'):
+            add(phase,'ftrace_events',sum('l6_plt_target <-' in line for line in read('ftrace-'+phase+'.txt').splitlines()))
+            profile=next(line.split() for line in read('kprobe-'+phase+'-profile.txt').splitlines() if 'plt_poc' in line)
+            add(phase,'kprobe_hits',int(profile[1]));add(phase,'kprobe_missed',int(profile[2]))
+            status=list(csv.DictReader(read('kprobe-'+phase+'-status.csv').splitlines()))
+            for operation,metric in [('kprobe_events','kprobe_registration_errno'),('events/kprobes/plt_poc/enable','kprobe_enable_errno')]:
+                add(phase,metric,int(next(row for row in status if row['operation']==operation)['errno']))
+        add('guest','ftrace_bugs',read('dmesg').count('[ ftrace bug ]'))
+    rows=[]
+    for (condition,metric),values in sorted(groups.items()):
+        expected=100 if metric in ('ftrace_events','kprobe_hits') else 0
+        rows.append(dict(kind='continuation_tracing',route='plt_data',condition=condition,metric=metric,unit='events' if 'events' in metric or 'hits' in metric else 'count',
+            samples=len(values),iterations=100,value=statistics.median(values),minimum=min(values),maximum=max(values),
+            status='pass' if all(value==expected for value in values) else 'miss',raw=cohort+'/boots',
+            notes='Native positive control and unselected calls through a stub kept live by a selected child. Probes use the native entry symbol. Report arming failure and ftrace bug; no production coexistence fix. cohort='+cohort))
+    write_results(cohort,rows);print(json.dumps(rows,indent=2))
+
+
 def collect(args):
     """Extract the paired protocol's measured values, preserving older cohorts."""
+    if args.case == 'tracing':
+        return collect_tracing(args)
     if args.case == 'dispatch':
         return collect_dispatch(args)
     if args.case == 'composites':
@@ -382,7 +409,7 @@ def main():
     parser.add_argument('--output', type=Path, default=ROOT/'results/plt-poc-2026-11-04/workers-current')
     parser.add_argument('--scratch', type=Path, default=Path('/var/tmp/plt-poc'))
     parser.add_argument('--pahole', type=Path, default=Path('/workspaces/IMAGE-inputs/pahole'))
-    parser.add_argument('--case', choices=('workers', 'requests', 'dispatch', 'composites'), default='workers')
+    parser.add_argument('--case', choices=('workers', 'requests', 'dispatch', 'composites', 'tracing'), default='workers')
     parser.add_argument('--paired-inputs', type=Path)
     parser.add_argument('--function-inputs', type=Path, default=Path('/workspaces/plt-inputs/function-inputs'))
     parser.add_argument('--boots', type=int, default=5)

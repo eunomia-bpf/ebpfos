@@ -159,10 +159,13 @@ def test_task_entry_versions(request, tmp_path):
     output = request.config.getoption('--guest-results')
     assert image and output
     held = os.environ.get('EBPFOS_PLT_HELD') == '1'
+    tracing = os.environ.get('EBPFOS_PLT_TRACING') == '1'
     workers = os.environ.get('EBPFOS_PLT_WORKERS') == '1'
     composites = os.environ.get('EBPFOS_PLT_COMPOSITES') == '1'
     names = ('controller', 'fixture.ko', 'body-hold.o', 'body-18.o') if held else (
         'controller', 'fixture.ko', 'body-101.o', 'body-201.o')
+    if tracing:
+        names = ('controller', 'fixture.ko', 'body-18.o')
     if workers:
         names = ('controller', 'fixture.ko', 'body-101.o')
     if composites:
@@ -190,7 +193,9 @@ echo "$rc" > /output/rmmod.rc
 exit "$rc"
 '''
     if held:
-        launch = launch.replace('L6_PLT_POC=1', 'L6_PLT_RETIRE=1'+(' L6_PLT_KPROBES=1' if os.environ.get('EBPFOS_PLT_KPROBES') else ''))
+        launch = launch.replace('L6_PLT_POC=1', 'L6_PLT_RETIRE=1')
+    if tracing:
+        launch = launch.replace('L6_PLT_POC=1', 'L6_PLT_TRACING=1')
     if workers:
         launch = launch.replace('L6_PLT_POC=1', 'L6_PLT_WORKERS=1')
     if composites:
@@ -233,14 +238,17 @@ exit "$rc"
         assert not any(marker in read('dmesg') for marker in
                        ('BUG:', 'Oops:', 'WARNING:', 'Kernel panic'))
         return
+    if tracing:
+        native = [line.split() for line in read('kprobe-native-profile.txt').splitlines() if 'plt_poc' in line]
+        assert len(native) == 1 and int(native[0][1]) == 100
+        for phase in ('native', 'stubbed'):
+            status = list(csv.DictReader(io.StringIO(read('kprobe-'+phase+'-status.csv'))))
+            assert len(status) == 9
+            read('kprobe-'+phase+'.txt')
+        assert sum('l6_plt_target <-' in line for line in read('ftrace-native.txt').splitlines()) == 100
+        assert not any(marker in read('dmesg') for marker in ('BUG:', 'Oops:', 'WARNING:', 'Kernel panic'))
+        return
     if held:
-        if os.environ.get('EBPFOS_PLT_KPROBES'):
-            native = [line.split() for line in read('kprobe-native-profile.txt').splitlines() if 'plt_poc' in line]
-            assert len(native) == 1 and int(native[0][1]) == 100
-            for phase in ('native', 'stubbed'):
-                status = list(csv.DictReader(io.StringIO(read('kprobe-'+phase+'-status.csv'))))
-                assert len(status) == 9
-                read('kprobe-'+phase+'.txt')
         rows = list(csv.DictReader(io.StringIO(read('held-retirement.csv'))))
         assert len(rows) == 64 and {row['mode'] for row in rows} == {'in_link', 'retirement'}
         assert {row['operation'] for row in rows} == {'switch', 'rollback'}

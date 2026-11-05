@@ -127,6 +127,7 @@ int main(void)
  struct btf *types=btf__parse_split("/sys/kernel/btf/kernel_rule_fixture",base);
  check("module_types",libbpf_get_error(types),0);
  int btf=module_btf();check("module_btf_fd",btf>=0,1);
+ if(getenv("L6_PLT_TRACING"))return plt_tracing_checks(types,btf);
  if(getenv("L6_PLT_RETIRE"))return plt_retire_checks(types,btf);
  if(getenv("L6_PLT_WORKERS"))return plt_worker_checks(types,btf);
  if(getenv("L6_PLT_POC"))return plt_checks(types,btf);
