@@ -1507,3 +1507,7 @@ Recorded 2026-11-05. Design in docs/design/engineering.md.
 > 按你说的去做. 大幅度减少重复的框架代码, 保持功能不变, 减少 70% 重复的, 让 assistant 去做
 
 Recorded 2026-11-05. The queue moves to Pueue and the toolchain to one CMake project (docs/design/engineering.md). A assistant lane removes duplicated framework code; the coordinator counts it.
+
+> 磁盘能扩大吗? ... 以后要提交的必须要提交或者删除, 不允许留在, 现在去盘点和提交
+
+Recorded 2026-11-05. AGENTS.md carries the rule. Lane DIRTY commits or deletes the uncommitted paths, saving each deleted draft first.
