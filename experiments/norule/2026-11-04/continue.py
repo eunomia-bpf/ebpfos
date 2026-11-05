@@ -290,5 +290,19 @@ def second():
     (DATA/'second.json').write_text(json.dumps(dict(code=code,rows=rows,kernel=git(K,'rev-parse','HEAD').strip()),indent=2)+'\n')
 
 
+def push(repo):
+    while True:
+        result=subprocess.run(['git','-C',str(repo),'push','origin','HEAD'])
+        if not result.returncode:return
+        branch=git(repo,'symbolic-ref','--short','HEAD').strip()
+        git(repo,'fetch','origin',branch)
+        old=git(repo,'rev-parse','HEAD').strip()
+        remote=git(repo,'rev-parse','origin/'+branch).strip()
+        if subprocess.run(['git','-C',str(repo),'merge-base','--is-ancestor',remote,old]).returncode:
+            tree=git(repo,'merge-tree','--write-tree',old,remote).splitlines()[0]
+            new=git(repo,'commit-tree',tree,'-p',old,'-p',remote,'-m','NORULE: integrate concurrent updates without changing foreign work').strip()
+            git(repo,'update-ref','HEAD',new,old)
+
+
 if __name__ == '__main__':
     second()
