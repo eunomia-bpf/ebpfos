@@ -1,4 +1,5 @@
 """Compare complete per-function compiler output; infer no verifier gain."""
+from tools.aot.elf import ELF
 import argparse
 import csv
 import gzip
@@ -11,6 +12,12 @@ from tools.common import thread_map
 
 
 def code_sections(data):
+    image = ELF(data, relocatable=False, machine=None, load_symbols=False)
+    return {s.name: data[s.header[4]:s.header[4]+s.header[5]]
+            for s in image.sections if s.header[2]&4}
+
+
+def _legacy_code_sections(data):
     offset=struct.unpack_from('<Q',data,40)[0]
     stride,count,names=struct.unpack_from('<HHH',data,58)
     headers=[struct.unpack_from('<IIQQQQIIQQ',data,offset+i*stride)for i in range(count)]

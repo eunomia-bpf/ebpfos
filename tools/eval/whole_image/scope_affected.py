@@ -3,6 +3,7 @@
 Unchanged compiled units and all of their imported providers reuse the
 baseline's independent body verdict. Source-graph closure stays separate.
 """
+from tools.aot.elf import ELF, EHDR
 import argparse
 import csv
 import gzip
@@ -29,6 +30,28 @@ def closed_functions(inventory, compiled):
 
 
 def undefined(data):
+    header=EHDR.unpack_from(data)
+    if data[:6]!=b'\x7fELF\x02\x01' or header[1:3]!=(1,247) or header[11]!=64:
+        raise ValueError('expected relocatable BPF ELF64')
+    image=ELF(data,relocatable=False,machine=None,load_symbols=False)
+    sections=[section.header for section in image.sections]
+    strings=sections[header[13]];section_names=data[strings[4]:strings[4]+strings[5]]
+    names=set()
+    for index,table in enumerate(sections):
+        section_name=section_names[table[0]:].split(b'\0',1)[0]
+        if section_name==b'.ebpfos.exceptions':
+            payload=data[table[4]:table[4]+table[5]]
+            for value in payload.replace(b'\0',b'\n').splitlines():
+                if value:names.add(value.decode())
+        if table[1]!=2:continue
+        if table[9]!=24:raise ValueError('unexpected symbol table stride')
+        strings=sections[table[6]];text=data[strings[4]:strings[4]+strings[5]]
+        for name,_,_,section,_,_ in image.symbol_entries(index):
+            if name and not section:names.add(text[name:text.index(b'\0',name)].decode())
+    return names
+
+
+def _legacy_undefined(data):
     header=struct.unpack_from('<16sHHIQQQIHHHHHH',data)
     if data[:6]!=b'\x7fELF\x02\x01' or header[1:3]!=(1,247) or header[11]!=64:
         raise ValueError('expected relocatable BPF ELF64')

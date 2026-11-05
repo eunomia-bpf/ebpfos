@@ -6,7 +6,7 @@ from pathlib import Path
 import struct
 import subprocess
 
-from tests.compiler.btf import btf_types
+from tools.aot.elf import btf_types
 from tests.compiler.btf import storage_size
 
 SOURCE=r'''

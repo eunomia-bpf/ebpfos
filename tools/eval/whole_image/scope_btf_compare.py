@@ -3,6 +3,7 @@
 A successful comparison supplies an explicit checked type-ID bijection. This
 does not compare verifier results or prove compiler/source equivalence.
 """
+from tools.aot.elf import BTF_HEADER, btf_records, btf_extensions
 import argparse
 from collections import Counter, defaultdict
 import gzip
@@ -15,6 +16,48 @@ from scope_codegen import sections
 
 
 def types(data):
+    magic, version, flags, header, offset, length, strings_offset, strings_length = BTF_HEADER.unpack_from(data)
+    if (magic, version, flags) != (0xeb9f, 1, 0):
+        raise ValueError('expected BTF version 1, little endian, no flags')
+    strings = data[header+strings_offset:header+strings_offset+strings_length]
+    def name(offset):
+        if offset >= len(strings):
+            raise ValueError('invalid BTF string offset')
+        end = strings.index(0, offset)
+        return strings[offset:end].hex()
+    strings, records, position = btf_records(data)
+    strings = strings[:strings_length]
+    end = header+offset+length
+    rows = [((0, '', 0, 0, ()), ())]  # void is a real reference target
+    for string, info, target, raw_payload in records:
+        kind, count = (info >> 24) & 31, info & 65535
+        payload = list(struct.unpack('<'+'I'*(len(raw_payload)//4), raw_payload))
+        edges = []
+        if kind in (2, 8, 9, 10, 11, 12, 13, 14, 17, 18):
+            edges.append(target)
+            target = 0
+        if kind == 3:
+            edges.extend(payload[:2]); payload[:2] = [0, 0]
+        if kind in (4, 5):
+            for index in range(count):
+                payload[3*index] = name(payload[3*index])
+                edges.append(payload[3*index+1]); payload[3*index+1] = 0
+        if kind in (6, 13, 19):
+            stride = 3 if kind == 19 else 2
+            for index in range(count):
+                payload[stride*index] = name(payload[stride*index])
+                if kind == 13:
+                    edges.append(payload[2*index+1]); payload[2*index+1] = 0
+        if kind == 15:
+            for index in range(count):
+                edges.append(payload[3*index]); payload[3*index] = 0
+        rows.append(((kind, name(string), info, target, tuple(payload)), tuple(edges)))
+    if position != end or any(edge >= len(rows) for _, edges in rows for edge in edges):
+        raise ValueError('invalid BTF type range or reference')
+    return rows
+
+
+def _legacy_types(data):
     magic, version, flags, header, offset, length, strings_offset, strings_length = struct.unpack_from('<HBBIIIII', data)
     if (magic, version, flags) != (0xeb9f, 1, 0):
         raise ValueError('expected BTF version 1, little endian, no flags')
@@ -165,8 +208,8 @@ def main():
     data = [value['.BTF'] for value in elf]
     result = compare(*(types(value) for value in data))
     if result['exact_bijection']:
-        before_ext = extensions(elf[0].get('.BTF.ext'), data[0], result['mapping'])
-        after_ext = extensions(elf[1].get('.BTF.ext'), data[1])
+        before_ext = btf_extensions(elf[0].get('.BTF.ext'), data[0], result['mapping'])
+        after_ext = btf_extensions(elf[1].get('.BTF.ext'), data[1])
         result.update(BTF_extensions_equal=before_ext == after_ext,
                       BTF_extension_records={kind: sum(len(records) for label, _, records in (before_ext or []) if label == kind)
                                              for kind in ['func', 'line', 'core']})

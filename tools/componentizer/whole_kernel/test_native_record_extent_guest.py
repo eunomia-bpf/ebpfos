@@ -14,7 +14,7 @@ import subprocess
 import pytest
 from tests.toolchain import ROOT, WORK, libbpf
 from tools.kvm_guest import guest
-from tests.compiler.btf import btf_types
+from tools.aot.elf import btf_types
 
 
 @pytest.mark.guest

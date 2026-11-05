@@ -1,4 +1,5 @@
 """Scoped, pushed-rule hub feedback; the separate full watcher stays running."""
+from tools.aot.elf import ELF
 import argparse
 import csv
 import fcntl
@@ -122,6 +123,19 @@ def configure_scope_inputs(runner, build, raw):
 
 
 def global_bodies(obj):
+    image = ELF(obj, relocatable=False, machine=None, load_symbols=False)
+    names = set()
+    for index, section in enumerate(image.sections):
+        if section.header[1] != 2:
+            continue
+        strings = image.sections[section.header[6]].data
+        for name, info, _, section_index, _, size in image.symbol_entries(index):
+            if info&15 == 2 and info>>4 in (1, 2) and section_index and size:
+                names.add(strings[name:strings.index(b'\0', name)].decode())
+    return names-{'__wk_load_test'}
+
+
+def _legacy_global_bodies(obj):
     header=struct.unpack_from('<16sHHIQQQIHHHHHH',obj)
     sections=[struct.unpack_from('<IIQQQQIIQQ',obj,header[6]+i*header[11]) for i in range(header[12])]
     names=set()

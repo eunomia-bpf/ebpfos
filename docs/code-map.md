@@ -124,7 +124,7 @@ from source compilation to native-section replacement.
 | Evaluation baselines | `tools/eval/baselines/` | Native and other baseline workloads used by evaluation. |
 | Guest transport | `tools/kvm_guest/` | Shared guest execution, console transport and owned process cleanup. |
 | Upstream kernel implementation | `kernel/kernel/ebpfos/`, upstream verifier/JIT/libbpf locations in `kernel/` | Kernel-side entry replacement and the actual verifier, JIT and BPF interfaces. Ordinary CALL and MOV-store exception metadata stays in the core verifier/fixups/x86 JIT; neither uses a multi-instruction or zero-byte KOperation descriptor. REP MOVSB/MOVSQ descriptors emit one instruction with fixed RDI/RSI/RCX inputs; their post-effect exception metadata retains partial progress. The submodule is pinned. |
-| Compiler integration tests | `tests/compiler/` | Compiler fixtures, cases and integration controls; `btf.py` owns shared test ELF/BTF inspection and storage extents. |
+| Compiler integration tests | `tests/compiler/` | Compiler fixtures, cases and integration controls; `btf.py` owns test storage extents; ELF/BTF inspection comes from `tools/aot/elf.py`. |
 | Function behavior fixtures | Other directories in `tests/` | Existing layout, task, pointer, object, file, socket and operation behavior checks. |
 
 ## Where a change is checked
@@ -607,7 +607,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Prepare an already lowered census unit for build-time admission and export. | [census_unit.cpp](../tools/aot/census_unit.cpp) |
 | Identify constants whose source explicitly permits private copies. | [constant_names.cpp](../tools/aot/constant_names.cpp) |
 | Bind address-insignificant source constants to final-image ELF data pools. | [constant_pools.py](../tools/aot/constant_pools.py) |
-| Small ELF64 relocatable editor used by the AOT section linker. | [elf.py](../tools/aot/elf.py) |
+| Shared pyelftools ELF reads, bpftool BTF inspection and the AOT relocatable editor. | [elf.py](../tools/aot/elf.py) |
 | Export a focused source-function batch through the image's verifier and JIT. | [export.py](../tools/aot/export.py) |
 | Read LLVM's ELF stack-size metadata without starting readelf per unit. | [frames.py](../tools/aot/frames.py) |
 | Clang -ffunction-sections does not split explicitly placed kernel bodies. | [function_sections.cpp](../tools/aot/function_sections.cpp) |

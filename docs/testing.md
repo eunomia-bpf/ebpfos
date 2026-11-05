@@ -1,6 +1,8 @@
 # Tests
 
-Install `requirements-test.txt` in the Python environment used by Make. The
+Install `requirements-test.txt` in the Python environment used by Make. BTF
+inspection uses `bpftool` on PATH or `kernel/tools/bpf/bpftool/bpftool`
+(built with `make -C kernel/tools/bpf/bpftool`). The
 host needs LLVM/Clang 18 and its AST development headers (`libclang-18-dev`), FileCheck 18, a C compiler, libelf and zlib development
 headers, and pahole with BTF global-variable support (the retained environment uses 1.31). Shared pytest setup builds its compiler tools and PIC
 libbpf from this checkout under `/var/tmp/orgt-test-tools/`; compiler dependency

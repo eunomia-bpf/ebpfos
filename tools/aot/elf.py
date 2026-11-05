@@ -7,7 +7,16 @@ No instruction decoding or code generation happens here.
 from dataclasses import dataclass
 from pathlib import Path
 import gzip
+import io
+import json
 import struct
+import shutil
+import subprocess
+import tempfile
+
+from elftools.elf.elffile import ELFFile
+from elftools.elf import enums
+from elftools.common.exceptions import ELFError
 
 EHDR = struct.Struct('<16sHHIQQQIHHHHHH')
 SHDR = struct.Struct('<IIQQQQIIQQ')
@@ -25,6 +34,65 @@ class Section:
 
 class ELF:
     def __init__(self, path, *, relocatable=True, machine=62, load_symbols=True):
+        data = path if isinstance(path, bytes) else Path(path).read_bytes()
+        if data.startswith(b'\x1f\x8b'):
+            data = gzip.decompress(data)
+        self._reader = reader = ELFFile(io.BytesIO(data))
+        h = reader.header
+        self.header = [data[:16], enums.ENUM_E_TYPE.get(h.e_type, h.e_type),
+                       enums.ENUM_E_MACHINE.get(h.e_machine, h.e_machine),
+                       {'EV_NONE': 0, 'EV_CURRENT': 1}.get(h.e_version, h.e_version),
+                       h.e_entry, h.e_phoff, h.e_shoff, h.e_flags, h.e_ehsize,
+                       h.e_phentsize, h.e_phnum, h.e_shentsize, h.e_shnum, h.e_shstrndx]
+        if (self.header[0][:6] != b'\x7fELF\x02\x01' or
+                (machine is not None and self.header[2] != machine) or
+                (relocatable and (self.header[1] != 1 or self.header[5])) or
+                self.header[11] != SHDR.size):
+            raise ValueError('AOT linking needs little-endian x86-64 ET_REL')
+        self.shstr = reader.get_shstrndx()
+        section_types = {key: value for name, values in vars(enums).items()
+                         if name.startswith('ENUM_SH_TYPE_') for key, value in values.items()}
+        self.sections = []
+        for section in reader.iter_sections():
+            h = section.header
+            header = [h.sh_name, section_types.get(h.sh_type, h.sh_type), h.sh_flags,
+                      h.sh_addr, h.sh_offset, h.sh_size, h.sh_link, h.sh_info,
+                      h.sh_addralign, h.sh_entsize]
+            payload = b'' if header[1] in (0, 8) else data[h.sh_offset:h.sh_offset+h.sh_size]
+            self.sections.append(Section(header, payload))
+        names = self.sections[self.shstr].data
+        for section in self.sections:
+            section.name = self.string(names, section.header[0])
+        if not load_symbols:
+            return
+        self.symtab = next(i for i, s in enumerate(self.sections) if s.header[1] == 2)
+        self.symbols = list(self.symbol_entries(self.symtab))
+        self.extended = next((i for i, s in enumerate(self.sections)
+                              if s.header[1] == 18 and s.header[6] == self.symtab), None)
+        extended = reader.get_section(self.extended) if self.extended is not None else None
+        self.symbol_sections = [extended.get_section_index(i) if sym[3] == XINDEX else sym[3]
+                                for i, sym in enumerate(self.symbols)]
+
+    def symbol_entries(self, index):
+        """Retain numeric editor fields while pyelftools reads each symbol."""
+        table = self._reader.get_section(index)
+        data = self.sections[index].data
+        for i, symbol in enumerate(table.iter_symbols()):
+            s = symbol.entry
+            binding = enums.ENUM_ST_INFO_BIND.get(s.st_info.bind, s.st_info.bind)
+            kind = enums.ENUM_ST_INFO_TYPE.get(s.st_info.type, s.st_info.type)
+            # Keep reserved st_other bits too; the editor must roundtrip bytes.
+            yield [s.st_name, binding << 4 | kind, data[i*table['sh_entsize']+5],
+                   enums.ENUM_ST_SHNDX.get(s.st_shndx, s.st_shndx), s.st_value, s.st_size]
+
+    def relocation_entries(self, index):
+        """Read relocation fields through the standard parser."""
+        for relocation in self._reader.get_section(index).iter_relocations():
+            entry = relocation.entry
+            yield ((entry.r_offset, entry.r_info, entry.r_addend) if 'r_addend' in entry
+                   else (entry.r_offset, entry.r_info))
+
+    def _legacy_init(self, path, *, relocatable=True, machine=62, load_symbols=True):
         data = path if isinstance(path, bytes) else Path(path).read_bytes()
         # Prepared runtime objects use gzip transport; their ELF contents and
         # metadata are identical to the plain inputs accepted by the loader.
@@ -175,3 +243,105 @@ class ELF:
         output.extend(b''.join(SHDR.pack(*s.header) for s in self.sections))
         output[:EHDR.size] = EHDR.pack(*self.header)
         Path(path).write_bytes(output)
+
+
+def sections(data):
+    """Read raw section extents, including the editor's numeric headers."""
+    image = ELF(data, relocatable=False, machine=None, load_symbols=False)
+    return tuple(image.header), {s.name: (tuple(s.header), data[s.header[4]:s.header[4]+s.header[5]])
+                                 for s in image.sections}
+
+
+BTF_HEADER = struct.Struct('<HBBIIIII')
+
+
+def btf_records(data):
+    """Use bpftool/libbpf to delimit types; retain their original wire fields.
+
+    Raw payloads and string offsets are part of the existing fixture/report
+    interface. bpftool's JSON identifies record extents without reimplementing
+    BTF type parsing in Python.
+    """
+    header = BTF_HEADER.unpack_from(data)
+    strings = data[header[3]+header[6]:]
+    with tempfile.NamedTemporaryFile() as stream:
+        stream.write(data)
+        stream.flush()
+        metadata = btf_dump(stream.name)
+    position = header[3]+header[4]
+    rows = []
+    for item in metadata:
+        size = {'INT': 4, 'ARRAY': 12, 'VAR': 4, 'DECL_TAG': 4}.get(item['kind'], 0)
+        for field, stride in [('members', 12), ('values', 12 if item['kind'] == 'ENUM64' else 8),
+                              ('params', 8), ('vars', 12)]:
+            if field in item:
+                size = stride*len(item[field])
+        spelling, info, target = struct.unpack_from('<III', data, position)
+        rows.append((spelling, info, target, data[position+12:position+12+size]))
+        position += 12+size
+    return strings, rows, position
+
+
+def btf_types(path):
+    """Keep the compiler fixtures' exact raw-payload type interface."""
+    data = sections(Path(path).read_bytes())[1]['.BTF'][1]
+    strings, records, _ = btf_records(data)
+    return {i: dict(name=strings[name:strings.index(0, name)].decode(),
+                    kind=(info >> 24) & 31, count=info & 0xffff,
+                    target=target, payload=payload)
+            for i, (name, info, target, payload) in enumerate(records, 1)}
+
+
+def btf_extensions(data, btf, mapping=None):
+    """Resolve BTF.ext type/string references; retain record and section order."""
+    if data is None:
+        return None
+    magic, version, flags, header = struct.unpack_from('<HBBI', data)
+    if (magic, version, flags) != (0xeb9f, 1, 0) or header not in (24, 32):
+        raise ValueError('unsupported BTF.ext header')
+    btf_header = struct.unpack_from('<I', btf, 4)[0]
+    strings_offset, strings_length = struct.unpack_from('<II', btf, 16)
+    strings = btf[btf_header+strings_offset:btf_header+strings_offset+strings_length]
+    def name(offset):
+        return strings[offset:strings.index(0, offset)].hex()
+    rows = []
+    for index, (kind, size) in enumerate([('func', 8), ('line', 16), ('core', 16)]):
+        if 8+8*index >= header:
+            break
+        offset, length = struct.unpack_from('<II', data, 8+8*index)
+        if not length:
+            continue
+        position, end = header+offset, header+offset+length
+        stride = struct.unpack_from('<I', data, position)[0]
+        position += 4
+        if stride != size:
+            raise ValueError('unsupported BTF.ext record size')
+        while position < end:
+            section, count = struct.unpack_from('<II', data, position)
+            position += 8
+            records = []
+            for _ in range(count):
+                values = list(struct.unpack_from('<'+'I'*(size//4), data, position))
+                position += size
+                if kind in ('func', 'core') and mapping is not None:
+                    values[1] = mapping[values[1]]
+                if kind == 'line':
+                    values[1], values[2] = name(values[1]), name(values[2])
+                elif kind == 'core':
+                    values[2] = name(values[2])
+                records.append(values)
+            rows.append((kind, name(section), records))
+        if position != end:
+            raise ValueError('invalid BTF.ext record range')
+    return rows
+
+
+
+def btf_dump(path, base=None):
+    """Read ordinary or split BTF with the repository's bpftool/libbpf."""
+    tool = shutil.which('bpftool') or Path(__file__).resolve().parents[2]/'kernel/tools/bpf/bpftool/bpftool'
+    command = [str(tool), '-j']
+    if base is not None:
+        command += ['-B', str(base)]
+    return json.loads(subprocess.check_output(
+        [*command, 'btf', 'dump', 'file', str(path), 'format', 'raw']))['types']

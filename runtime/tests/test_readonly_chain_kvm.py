@@ -6,7 +6,7 @@ import io
 from pathlib import Path
 import pytest
 from tests.toolchain import libbpf
-from tests.compiler.btf import btf_types
+from tools.aot.elf import btf_types
 from tools.kvm_guest import guest
 from tools.common import run_recorded
 ROOT=Path(__file__).resolve().parents[2]

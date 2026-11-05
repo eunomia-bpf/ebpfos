@@ -1,4 +1,5 @@
 """Scope offline verdict receipts to authority rows named by the loaded ELF."""
+from tools.aot.elf import ELF, EHDR, BTF_HEADER, ELFError
 import gzip
 import struct
 
@@ -6,6 +7,35 @@ from cache import content
 
 
 def btf_strings(obj):
+    """A conservative superset of loaded function names; unknown ELF falls back."""
+    try:
+        if obj[:6] != b'\x7fELF\x02\x01':
+            return None
+        header = EHDR.unpack_from(obj)
+        size, count, names = header[11:14]
+        if size != 64 or not count or names >= count:
+            return None
+        image = ELF(obj, relocatable=False, machine=None, load_symbols=False)
+        sections = [section.header for section in image.sections]
+        table = sections[names]
+        strings = obj[table[4]:table[4]+table[5]]
+        for section in sections:
+            if strings[section[0]:].split(b'\0', 1)[0] != b'.BTF':
+                continue
+            data = obj[section[4]:section[4]+section[5]]
+            magic, version, flags, header, _, _, start, length = BTF_HEADER.unpack_from(data)
+            if magic != 0xeb9f or version != 1 or flags or header < 24:
+                return None
+            begin = header+start
+            if begin+length > len(data):
+                return None
+            return set(data[begin:begin+length].split(b'\0'))
+    except (struct.error, IndexError, ValueError, ELFError):
+        pass
+    return None
+
+
+def _legacy_btf_strings(obj):
     """A conservative superset of loaded function names; unknown ELF falls back."""
     try:
         if obj[:6] != b'\x7fELF\x02\x01':

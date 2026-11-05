@@ -54,6 +54,7 @@ RUN apt-get update \
         python3 \
         python3-jsonschema \
         python3-pip \
+        python3-pyelftools \
         python3-venv \
         qemu-system-x86 \
         qemu-utils \

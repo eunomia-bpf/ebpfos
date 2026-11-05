@@ -2,6 +2,7 @@
 """Describe compressed native integer cells without inventing source decoding."""
 import argparse,gzip,json,subprocess,struct,shutil
 from pathlib import Path
+from tools.aot.elf import ELF
 
 SOURCE='''static int ordinary;
 static int inverse=1;
@@ -41,14 +42,14 @@ def main():
   run(case+'-native',['clang-18','-g','-O2','-gdwarf-5','-no-pie',source,'-o',folder/'native'])
   if case=='wrong-extent':
    # Change only the actual ELF symbol size; never run this invalid fixture.
-   native=bytearray((folder/'native').read_bytes());header=struct.unpack_from('<16sHHIQQQIHHHHHH',native,0);table,entry,count=header[6],header[11],header[12]
-   sections=[struct.unpack_from('<IIQQQQIIQQ',native,table+i*entry)for i in range(count)];changed=0
-   for area in sections:
+   native=bytearray((folder/'native').read_bytes());image=ELF(bytes(native),relocatable=False,machine=None,load_symbols=False);changed=0
+   for index,section in enumerate(image.sections):
+    area=section.header
     if area[1]!=2:continue
-    strings=sections[area[6]];names=native[strings[4]:strings[4]+strings[5]]
-    for off in range(area[4],area[4]+area[5],area[9]):
-     name=struct.unpack_from('<I',native,off)[0];end=names.index(0,name)
-     if names[name:end]==b'ordinary':struct.pack_into('<Q',native,off+16,2);changed+=1
+    strings=image.sections[area[6]].data
+    for i,symbol in enumerate(image.symbol_entries(index)):
+     name=symbol[0];end=strings.index(0,name)
+     if strings[name:end]==b'ordinary':struct.pack_into('<Q',native,area[4]+i*area[9]+16,2);changed+=1
    assert changed==1;(folder/'native').write_bytes(native)
   run(case+'-types',[a.reader.resolve(),'vocabulary',folder/'native',case,folder/'old.btf'])
   run(case+'-image',['llvm-objcopy-18','--add-section=.BTF='+str(folder/'old.btf'),folder/'native',folder/'image'])

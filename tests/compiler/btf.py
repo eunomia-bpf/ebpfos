@@ -1,4 +1,6 @@
 """ELF/BTF inspection and storage extents used by compiler fixture assertions."""
+from tools.aot.elf import btf_types as read_btf_types
+from tools.aot.elf import sections as elf_sections
 import struct
 
 
@@ -22,6 +24,11 @@ VARIABLE = {4, 5, 6, 13, 15, 19}
 
 def sections(data):
     assert data[:6] == b'\x7fELF\x02\x01'
+    return elf_sections(data)
+
+
+def _legacy_sections(data):
+    assert data[:6] == b'\x7fELF\x02\x01'
     header = struct.unpack_from('<16sHHIQQQIHHHHHH', data)
     start, size, count, names_index = header[6], header[11], header[12], header[13]
     entries = [struct.unpack_from('<IIQQQQIIQQ', data, start + size*i)
@@ -36,6 +43,10 @@ def sections(data):
 
 
 def btf_types(path):
+    return read_btf_types(path)
+
+
+def _legacy_btf_types(path):
     btf = sections(path.read_bytes())[1]['.BTF'][1]
     _, _, _, header, type_off, type_len, str_off, _ = struct.unpack_from('<HBBIIIII', btf)
     strings, result = btf[header + str_off:], {}

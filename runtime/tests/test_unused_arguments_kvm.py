@@ -5,6 +5,7 @@ import pytest
 from tests.toolchain import libbpf
 from tools.kvm_guest import guest
 from tools.common import run_recorded
+from tools.aot.elf import sections as elf_sections
 ROOT=Path(__file__).resolve().parents[2]
 
 @pytest.fixture(scope='module')
@@ -32,11 +33,9 @@ def unused_objects(request,tmp_path_factory, *, supplied=None, generator=None):
     # must still establish definite initialization. This unsafe object is
     # loaded only, never executed.
     data=bytearray(files['case-9.o'].read_bytes())
-    offset=struct.unpack_from('<Q',data,40)[0]
-    stride,count,names=struct.unpack_from('<HHH',data,58)
-    headers=[struct.unpack_from('<IIQQQQIIQQ',data,offset+i*stride)for i in range(count)]
-    strings=headers[names];strings=data[strings[4]:strings[4]+strings[5]]
-    section=next(h for h in headers if strings[h[0]:].split(b'\0')[0]==b'syscall')
+    _,entries=elf_sections(bytes(data))
+    headers=[value[0] for value in entries.values()]
+    section=entries['syscall'][0]
     producers=[i for i in range(section[4],section[4]+section[5],8)if data[i:i+8]==b'\x79\x12\x00\x00\x00\x00\x00\x00']
     assert len(producers)==1,producers
     data[producers[0]+1]=0x10 # load R0 instead, leaving incoming R2 unset
