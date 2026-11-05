@@ -112,7 +112,7 @@ def native(inputs, raw, scratch):
         '--kernel-source', str(source), '--work', str(inputs.parent/'runtime-kbuild'),
         '--inputs', str(inputs), '--config', str(inputs/'requested.config'),
         '--pahole', '/workspaces/ebpfos-p-inputs/c4/native-encoder/pahole',
-        '--native-ir', str(inputs/'linked-ir.bc'), '--native-only', '--jobs', '8'],
+        '--native-ir', str(inputs/'linked-ir.bc'), '--native-only', '--jobs', '6'],
         minimum_memory=12)
 
 
@@ -268,7 +268,7 @@ def extern_probe(inputs, raw, scratch):
     run_step(raw, 'extern-kvm', [sys.executable, '-m', 'tools.aot.export',
         '--files', str(out/'files.json'), '--driver', str(inputs.parent/'exporter/image_export'),
         '--kernel-image', str(inputs/'native.bzImage'), '--run', str(raw/'extern-kvm'),
-        '--output', str(out/'export'), '--native', str(inputs/'native.vmlinux'),
+        '--output', str(out/'export'), '--native', str(inputs/'native.o'),
         '--objtool', str(inputs.parent/'runtime-kbuild/tools/objtool/objtool'),
         '--config', str(inputs/'kernel.config'), '--source-config', str(inputs/'kernel.config'),
         '--memory-mib', '2048', '--cache', str(scratch/'extern-cache')], minimum_memory=12)
