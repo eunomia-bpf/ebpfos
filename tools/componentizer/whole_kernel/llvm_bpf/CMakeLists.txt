@@ -89,7 +89,7 @@ target_include_directories(bpf-codegen PRIVATE "${PROJECT_ROOT}/kernel/tools/lib
                            "${PROJECT_ROOT}/kernel/tools/include/uapi")
 target_link_libraries(bpf-codegen PRIVATE "-Wl,--start-group"
                       LLVMModifiedBPFTarget ${core_libraries} "-Wl,--end-group"
-                      "${CMAKE_CURRENT_BINARY_DIR}/libbpf/libbpf.a" elf z zstd)
+                      "${CMAKE_CURRENT_BINARY_DIR}/libbpf-native/libbpf.a" elf z zstd)
 target_compile_options(LLVMModifiedBPFTarget PRIVATE -O3)
 target_compile_definitions(LLVMModifiedBPFTarget PRIVATE NDEBUG)
 target_compile_options(bpf-codegen PRIVATE -O3)
@@ -101,7 +101,7 @@ foreach(target LLVMModifiedBPFTarget bpf-codegen)
   target_compile_definitions(${target} PRIVATE ${LLVM_DEFINITIONS})
   target_compile_options(${target} PRIVATE -fno-exceptions)
 endforeach()
-add_dependencies(bpf-codegen libbpf)
+add_dependencies(bpf-codegen libbpf-native)
 set_target_properties(bpf-codegen PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 
 endfunction()

@@ -6,8 +6,6 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 find_program(KERNEL_MAKE make REQUIRED)
 file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/libbpf" "${CMAKE_BINARY_DIR}/bin")
-file(GLOB libbpf_sources "${KERNEL_SOURCE}/tools/lib/bpf/*.[ch]"
-                           "${KERNEL_SOURCE}/tools/lib/bpf/*.map")
 add_executable(uapi-unifdef EXCLUDE_FROM_ALL "${KERNEL_SOURCE}/scripts/unifdef.c")
 set_target_properties(uapi-unifdef PROPERTIES
   RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/scripts" OUTPUT_NAME unifdef)
@@ -24,16 +22,25 @@ foreach(header linux/bpf.h linux/byteorder/big_endian.h linux/byteorder/little_e
             "${KERNEL_SOURCE}/scripts/headers_install.sh" VERBATIM)
   list(APPEND exported_headers "${output}")
 endforeach()
-if(INPUT_LIBBPF_ARCHIVE)
-  configure_file("${INPUT_LIBBPF_ARCHIVE}" "${CMAKE_BINARY_DIR}/libbpf/libbpf.a" COPYONLY)
-else()
-add_custom_command(OUTPUT "${CMAKE_BINARY_DIR}/libbpf/libbpf.a"
-  COMMAND "${KERNEL_MAKE}" -s -C "${KERNEL_SOURCE}/tools/lib/bpf"
-          "OUTPUT=${CMAKE_BINARY_DIR}/libbpf/" "EXTRA_CFLAGS=-fPIC -I${CMAKE_BINARY_DIR}/uapi"
-          "${CMAKE_BINARY_DIR}/libbpf/libbpf.a"
-  DEPENDS ${libbpf_sources} ${exported_headers} VERBATIM)
-endif()
-add_custom_target(libbpf DEPENDS "${CMAKE_BINARY_DIR}/libbpf/libbpf.a")
+# Keep the test/plugin PIC recipe and the upstream native-tool recipe distinct.
+# The upstream Makefile owns dependency discovery and incremental compilation.
+foreach(variant libbpf libbpf-native)
+  set(directory "${CMAKE_BINARY_DIR}/${variant}")
+  file(MAKE_DIRECTORY "${directory}")
+  if(INPUT_LIBBPF_ARCHIVE)
+    configure_file("${INPUT_LIBBPF_ARCHIVE}" "${directory}/libbpf.a" COPYONLY)
+    add_custom_target(${variant} DEPENDS "${directory}/libbpf.a")
+  else()
+    set(flags)
+    if(variant STREQUAL "libbpf")
+      set(flags "EXTRA_CFLAGS=-fPIC -I${CMAKE_BINARY_DIR}/uapi")
+    endif()
+    add_custom_target(${variant}
+      COMMAND "${KERNEL_MAKE}" -s -C "${KERNEL_SOURCE}/tools/lib/bpf"
+              "OUTPUT=${directory}/" ${flags} "${directory}/libbpf.a"
+      BYPRODUCTS "${directory}/libbpf.a" VERBATIM)
+  endif()
+endforeach()
 add_custom_target(uapi DEPENDS ${exported_headers})
 add_dependencies(libbpf uapi)
 # CMake captures source contents before Ninja sees them. configure_file only
@@ -556,8 +563,10 @@ tool(native-functions OPT 2 NO_LLVM
   SOURCES tools/aot/native_functions.c)
 tool(native-linkage.so OPT 1 PLUGIN NO_BPF
   SOURCES tools/componentizer/whole_kernel/native_linkage_names.cpp)
-tool(native-targets OPT 1 SHARED_BPF
+tool(native-targets OPT 1 NO_BPF
   SOURCES tools/componentizer/whole_kernel/native_targets.cpp)
+add_dependencies(native-targets libbpf-native)
+target_link_libraries(native-targets PRIVATE "${CMAKE_BINARY_DIR}/libbpf-native/libbpf.a" elf z zstd)
 tool(trusted-component OPT 1
   SOURCES tools/componentizer/whole_kernel/trusted_component.cpp)
 tool(link-units OPT 1 EXCEPTIONS NO_BPF
@@ -570,7 +579,7 @@ tool(operations-tables OPT 1 NO_BPF
   SOURCES tools/componentizer/operations_tables.cpp)
 tool(reserve-entry-slots OPT 1 EXCEPTIONS NO_BPF
   SOURCES tools/componentizer/native_set/reserve_entry_slots.cpp)
-tool(source-declarations.so OPT 1 PLUGIN NO_BPF OPTIONS -Wl,-z,defs LIBRARIES "${CLANG_CPP_LIBRARY}"
+tool(source-declarations.so OPT 1 PLUGIN NO_BPF OPTIONS -Wl,-z,defs LIBRARIES "${CLANG_CPP_LIBRARY}" INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/native_set/source_declarations.cpp)
 tool(source-boundaries.so OPT 1 PLUGIN SHARED_BPF OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/native_set/source_boundaries.cpp)

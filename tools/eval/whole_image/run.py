@@ -419,7 +419,9 @@ def build_all(build, run, jobs):
     def build_one(item):
         name, target = item
         command = [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), target,
-                   '--source-root', ROOT, '--library', library, '--output', build/name]
+                   '--source-root', ROOT, '--output', build/name]
+        if target != 'bpf-codegen':
+            command += ['--library', library]
         label = name.removesuffix('.o') if name.startswith('field_authority') else name
         rc, text = invoke(command, run/'build'/f'{label}.gz', environment,
                           timeout=1200 if name == 'bpf-codegen' else 600)

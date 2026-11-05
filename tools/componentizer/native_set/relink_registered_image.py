@@ -94,23 +94,12 @@ def capture_storage_declarations(flags, source, output, run):
     # plugin. This capture has no native-body selection job; use only the
     # declaration plugins below, just as we clear the native environment.
     flags = metadata_compiler_flags(flags)
-    tools = Path(__file__).resolve().parent
     plugins = output / "storage-declarations"
     plugins.mkdir()
-    llvm = shlex.split(subprocess.check_output(
-        ["llvm-config-18", "--cxxflags", "--ldflags", "--system-libs",
-         "--libs", "core", "passes"], text=True))
-    library = Path(subprocess.check_output(
-        ["llvm-config-18", "--libdir"], text=True).strip()) / "libclang-cpp.so.18.1"
-    for name, libraries in (
-        ("source-declarations", [library]),
-        ("source-boundaries", ["-l:libbpf.so.1", "-lelf", "-lz"]),
-    ):
-        run(name + "-tool", ["clang++-18", *llvm, "-O1", "-std=c++17",
-            "-shared", "-fPIC", "-Wl,-z,defs", "-I" + str(source / "tools/lib"),
-            "-I" + str(source / "tools/include"),
-            tools / (name.replace("-", "_") + ".cpp"), *libraries,
-            "-o", plugins / (name + ".so")])
+    for name in ("source-declarations", "source-boundaries"):
+        run(name + "-tool", [sys.executable,
+            Path(toolchain.__file__).with_name('__main__.py'), name + ".so",
+            "--kernel-source", source, "--output", plugins / (name + ".so")])
     destination = plugins / "source.bc"
     environment = {key: value for key, value in os.environ.items()
                    if not key.startswith("EBPFOS_")}
