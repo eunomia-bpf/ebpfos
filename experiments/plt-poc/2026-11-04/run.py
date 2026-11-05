@@ -198,7 +198,7 @@ def collect_dispatch(args):
     for (route,case,mode,versions,metric),values in sorted(groups.items()):
         measured = None not in values
         row = dict(kind='continuation_dispatch',route=route,condition='v'+str(versions)+'/'+case+'/'+mode,
-            metric=metric,unit='ns/call' if metric.endswith('ns_per_call') else 'instructions/call',
+            metric=metric,unit='instructions/call' if 'instructions' in metric else 'ns/call',
             samples=len(values),iterations=1000000,value=statistics.median(values) if measured else '',
             minimum=min(values) if measured else '',maximum=max(values) if measured else '',
             status='measured' if measured else 'not measured',raw=cohort+'/boots',
