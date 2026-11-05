@@ -52,7 +52,6 @@ class GuestIncomplete(RuntimeError):
 
 
 PLUGINS = [
-    ('source-control', 'whole_kernel/source_control.cpp', 'core passes'),
     ('stack-records', 'idioms/stack_record_choices.cpp', 'core analysis passes scalaropts transformutils'),
     ('sections', 'sections/pass.cpp', 'core analysis passes mc mcparser x86'),
     ('clamp', 'idioms/user_pointer_clamp.cpp', 'core passes mc mcparser x86'),
@@ -601,10 +600,7 @@ def stages(build, source, work):
     from runtime.link.pipeline import optimizer_stages
     early = ['loop-counts', 'sections', 'clamp', 'fences']
     object_types = 'ebpfos-btf-object-types' if KERNEL_BUILD else 'ebpfos-btf-types'
-    # Diagnose retained undefined control before any transformation can erase
-    # it. As a real pipeline stage its binary/pass also invalidates cached
-    # lowering prefixes and verdicts made without this source check.
-    return [('source-control', ['source-control'], 'ebpfos-source-control,verify')] + ([('native-boundary', ['types'], 'ebpfos-native-set,verify')] if NATIVE_SET else []) + [
+    return ([('native-boundary', ['types'], 'ebpfos-native-set,verify')] if NATIVE_SET else []) + [
         ('idioms', early, 'ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify'),
         ('assembly', ['kop-bindings', 'assembly'], 'ebpfos-koperation-bindings,p-x86-lower,verify'),
         *optimizer_stages(),
@@ -720,12 +716,6 @@ def lower_pipeline(build, source, work, logdir, planned):
 def lowering_environment(build, passes):
     """Give source-frame import passes their real retained inline bodies."""
     env = environment()
-    if passes == 'ebpfos-source-control,verify':
-        # This pass reads IR only. Do not make its unchanged unit depend on
-        # another rung's BTF or assembly tables, which it never consumes.
-        for name in ('EBPFOS_STATIC_CALL_BTF', 'EBPFOS_TYPE_BTF',
-                     'EBPFOS_ASM_FILES_FEATURES', 'P_X86_TABLE'):
-            env.pop(name, None)
     if 'ebpfos-native-set' in passes.split(',') and 'EBPFOS_NATIVE_INLINE_IR' not in env:
         inline = native_inline_ir(build)
         if inline is not None:

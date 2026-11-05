@@ -179,21 +179,6 @@ unsigned invalid_source(unsigned x) { return x+9; }
         subprocess.run(['clang-18', '-O2', '-g', '-gdwarf-4', *flags,
                         '-c', source, '-o', output], check=True)
     subprocess.run([os.environ.get('RT_NATIVE_PAHOLE', 'pahole'), '-J', native], check=True)
-    # Supply invalid control directly in the compiler input. Native C
-    # optimization can erase undefined control before the source pass sees it.
-    text = subprocess.check_output(['llvm-dis-18', ir, '-o', '-'], text=True)
-    start = text.rfind('define ', 0, text.index('@invalid_source('))
-    begin = text.index('{', start)
-    end = text.index('\n}', begin)
-    location = re.findall(r'!dbg !\d+', text[begin:end])[-1]
-    text = text[:begin+1]+f'''
-  br i1 poison, label %yes, label %no, {location}
-yes:
-  ret i32 1, {location}
-no:
-  ret i32 2, {location}
-'''+text[end:]
-    subprocess.run(['llvm-as-18', '-o', ir], input=text, text=True, check=True)
     output = tmp_path/'compiled'
     subprocess.run([sys.executable, root/'tools/compiler.py', 'whole-kernel', 'compile-source', '--source', ir,
                     '--compiler', compiler, '--native', native, '--output', output],
@@ -201,7 +186,7 @@ no:
     rows = json.loads((output/'compilation.json').read_text())
     assert {row['function']: row['stage'] for row in rows} == {
         'read_value': 'compiled', 'setup_value': 'compiled',
-        'invalid_source': 'source-control'}
+        'invalid_source': 'compiled'}
     completed = [row for row in rows if row['stage'] == 'compiled']
     assert all((output/row['id']/'lowered.bc').is_file() for row in completed)
     assert all({p.name for p in (output/row['id']).glob('*.bc')} ==
@@ -222,14 +207,11 @@ no:
         return {row['id']: row for row in map(json.loads,
             (output/'compilation.partial.jsonl').read_text().splitlines())}
     assert checkpoint_rows() == {row['id']: row for row in rows}
-    failed = next(row for row in rows if row['function'] == 'invalid_source')
-    assert failed['object'] == ''
-    assert (output/failed['id']/'logs/source-control.pipeline-bug.json').is_file()
     assert (output/'native-image/vmlinux').resolve() == native
     assert (compiler/'vmlinux').read_bytes() == b'old image is not this source layout'
 
     # A backend-only repair must not replay extraction or source passes. The
-    # earlier source rejection remains visible while all emitted bodies are
+    # emitted bodies are
     # rebuilt from their actual retained backend inputs.
     extractor_text = extractor.read_text()
     extractor.unlink()
@@ -251,7 +233,7 @@ no:
     # lowerings stay intact, while unfinished units reach the full pipeline.
     lowered = output/completed[0]['id']/'lowered.bc'
     retained = lowered.read_bytes()
-    source_receipt = output/completed[0]['id']/'logs/source-control.gz'
+    source_receipt = output/completed[0]['id']/'logs/idioms.gz'
     source_stamp = source_receipt.stat().st_mtime_ns
     unfinished = output/completed[1]['id']
     (unfinished/'lowered.bc').unlink()
@@ -322,7 +304,7 @@ no:
     old = next(row for row in prior if row['function'] == 'read_value')
     old_unit = output/old['id']
     old_lowered = (old_unit/'lowered.bc').read_bytes()
-    old_stamp = (old_unit/'logs/source-control.gz').stat().st_mtime_ns
+    old_stamp = (old_unit/'logs/idioms.gz').stat().st_mtime_ns
     updated = subprocess.check_output(['llvm-dis-18', ir, '-o', '-'], text=True)
     assert 'load i64,' in updated
     updated = updated.replace('load i64,', 'load volatile i64,', 1)
@@ -337,7 +319,7 @@ no:
     assert changed['id'] == old['id'] and changed['stage'] == 'compiled'
     assert changed['lowering_cache_key'] != old['lowering_cache_key']
     assert (old_unit/'lowered.bc').read_bytes() != old_lowered
-    assert (old_unit/'logs/source-control.gz').stat().st_mtime_ns != old_stamp
+    assert (old_unit/'logs/idioms.gz').stat().st_mtime_ns != old_stamp
 
 
 def test_extracted_local_types_and_shared_globals_keep_source_meaning(tmp_path):
@@ -390,56 +372,6 @@ int main(void) {
     executable = tmp_path/'compare'
     subprocess.run(['clang-18', main, native, *objects, '-o', executable], check=True)
     subprocess.run([executable], check=True)
-
-
-def test_ir_only_unit_cache_tracks_ir_compiler_options_and_not_unused_btf(tmp_path, monkeypatch):
-    """Real opt runs distinguish reusable source checks from changed inputs."""
-    import shutil
-    from tools.componentizer.whole_kernel import compile_source as producer
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'eval/whole_image'))
-    import run as runner
-    from cache import Cache
-
-    plugin = tmp_path/'source-control.so'
-    shutil.copyfile(toolchain.path('test-whole_kernel-source_control-plugin'), plugin)
-    ir = tmp_path/'unit.ll'
-    original = 'define i64 @entry(i64 %x) { %y = add i64 %x, 7\n ret i64 %y }\n'
-    ir.write_text(original)
-    first, second = tmp_path/'rung-one.btf', tmp_path/'rung-two.btf'
-    first.write_bytes(b'first layout');second.write_bytes(b'second layout')
-    native = [first]
-    monkeypatch.setattr(runner, 'environment', lambda: dict(os.environ,
-        EBPFOS_TYPE_BTF=str(native[0]), EBPFOS_STATIC_CALL_BTF=str(first)))
-    cache = Cache(tmp_path/'cache', tmp_path/'run')
-    cache.context = {}
-    monkeypatch.setattr(runner, 'CACHE', cache)
-    passes = 'ebpfos-source-control,verify'
-
-    def check(number, options=passes):
-        output, log = tmp_path/f'{number}.bc', tmp_path/f'{number}.gz'
-        rc, _ = runner.cached_command('lower/source-control',
-            ['opt-18', '-load-pass-plugin='+str(plugin), '-passes='+options,
-             ir, '-o', output], log, {'unit':ir}, {'unit':output},
-            runner.lowering_environment(tmp_path, options))
-        assert rc == 0
-        return output.read_bytes()
-    try:
-        expected = check(0)
-        native[0] = second
-        assert check(1) == expected
-        assert cache.counts['lower/source-control_reused'] == 1
-        ir.write_text(original.replace(', 7', ', 9'))
-        assert check(2) != expected
-        assert cache.counts['lower/source-control_executed'] == 2
-        # Appending an ELF byte preserves this plugin's behavior while changing
-        # its build content, so a stale result cannot satisfy this invocation.
-        plugin.write_bytes(plugin.read_bytes()+b'\0')
-        check(3)
-        assert cache.counts['lower/source-control_executed'] == 3
-        check(4, options='ebpfos-source-control,verify,verify')
-        assert cache.counts['lower/source-control_executed'] == 4
-    finally:
-        cache.close()
 
 
 @pytest.mark.parametrize('multiple_modules', [False, True])

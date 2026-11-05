@@ -363,7 +363,6 @@ foreach(source IN ITEMS
   tools/componentizer/sections/pass.cpp
   tools/componentizer/whole_kernel/lower_cttz.cpp
   tools/componentizer/whole_kernel/native_linkage_names.cpp
-  tools/componentizer/whole_kernel/source_control.cpp
   tools/componentizer/abi/abi_debug_pass.cpp
   tools/componentizer/btf_container_pass.cpp
   tools/componentizer/component_link/elf_prepare.cpp
@@ -469,8 +468,6 @@ foreach(source IN ITEMS
 endforeach()
 
 # Production tools use their original optimization and linkage choices.
-tool(source-control.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
-  SOURCES tools/componentizer/whole_kernel/source_control.cpp)
 tool(stack-records.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/idioms/stack_record_choices.cpp)
 tool(sections.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
