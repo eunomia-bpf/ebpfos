@@ -7,7 +7,7 @@
 #ifndef CASE
 #define CASE 0
 #endif
-#if CASE == 6 || CASE == 14
+#if CASE == 6 || CASE == 14 || CASE >= 19
 #define OWNED
 #elif CASE == 17
 #define OWNED __attribute__((btf_decl_tag("owned_type:other")))
@@ -33,7 +33,7 @@ int control(void *ctx)
 {
 #if CASE == 10
  struct union_object *p = bpf_obj_new_impl(bpf_core_type_id_local(struct union_object), 0);
-#elif CASE == 12
+#elif CASE == 12 || CASE == 23
  struct lock_object *p = bpf_obj_new_impl(bpf_core_type_id_local(struct lock_object), 0);
 #else
  struct object *p = bpf_obj_new_impl(bpf_core_type_id_local(struct object), 0);
@@ -78,6 +78,27 @@ int control(void *ctx)
  if (q) result = q->value;
 #elif CASE == 16
  p->pointer = (void *)p;
+#elif CASE == 19
+ __u32 index = bpf_get_prandom_u32() & 3;
+ p->array[0] = p->array[1] = p->array[2] = p->array[3] = 7;
+ result = *(volatile __u64 *)&p->array[index];
+#elif CASE == 20
+ __u32 index = bpf_get_prandom_u32() & 7;
+ result = *(volatile __u64 *)&p->array[index];
+#elif CASE == 21
+ __u32 index = bpf_get_prandom_u32() & 1;
+ result = *(volatile __u64 *)((char *)p + 8 + index * 8);
+#elif CASE == 22
+ __u32 index = bpf_get_prandom_u32() & 3;
+ bpf_obj_drop_impl(p, 0);
+ return *(volatile __u64 *)&p->array[index];
+#elif CASE == 23
+ __u32 index = bpf_get_prandom_u32() & 1;
+ result = *(volatile __u32 *)((char *)p + index * 4);
+#elif CASE == 24
+ __u32 index = bpf_get_prandom_u32() & 1;
+ struct node *q = *(struct node *volatile *)((char *)p + 8 + index * 8);
+ if (q) result = q->value;
 #else
 #error Unknown control
 #endif

@@ -39,21 +39,22 @@ def test_owned_scalar_rule(request, tmp_path):
            ROOT / 'runtime/measure/owned_scalar_load.c', library,
            '-lelf', '-lz', '-lzstd', '-o', loader])
     files = {'loader': loader}
-    for case in range(19):
+    for case in range(25):
         obj = tmp_path / f'case-{case}.o'
         build(['clang-18', '-target', 'bpf', '-O2', '-g', '-DCASE=' + str(case),
                '-I/usr/include/x86_64-linux-gnu',
                '-I' + str(ROOT / 'kernel/tools/lib'), '-c',
                ROOT / 'runtime/measure/owned_scalar.bpf.c', '-o', obj])
         files[obj.name] = obj
-    launch = '/loader --execute ' + ' '.join(f'/case-{i}.o' for i in range(19))
+    launch = '/loader --execute ' + ' '.join(f'/case-{i}.o' for i in range(25))
     launch += ' > /output/results.csv 2> /output/loader.log\n'
     guest(tmp_path / 'guest', output, image.resolve(), files, launch, 'run',
           memory_mib=2048, timeout_seconds=240, retire_staging=True)
     rows = list(csv.DictReader(io.StringIO(gzip.decompress(
         (output / 'run/results.csv.gz').read_bytes()).decode())))
-    expected = {0: 7, 1: 7, 2: 7, 7: 0, 9: 7, 10: 0, 15: 0}
-    assert len(rows) == 19
+    # NORULE removed the pointer-store refusal; case 16 is a positive control.
+    expected = {0: 7, 1: 7, 2: 7, 7: 0, 9: 7, 10: 0, 15: 0, 16: 0, 19: 7}
+    assert len(rows) == 25
     for case, row in enumerate(rows):
         assert row['case'] == f'/case-{case}.o'
         assert (row['loaded'] == '1') == (case in expected), row
