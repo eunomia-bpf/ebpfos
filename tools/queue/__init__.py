@@ -163,9 +163,17 @@ def serve(home=HOME):
             active = []
             for row in db.execute("SELECT * FROM jobs WHERE state='running'").fetchall():
                 pid = row['pid']
-                if process_identity(pid) == row['process']:
+                live = process_identity(pid)
+                if live is not None and live == row['process']:
                     active.append(pid)
                     continue
+                with db:
+                    updated = db.execute(
+                        "UPDATE jobs SET state='queued',pid=NULL,process=NULL "
+                        "WHERE key=? AND state='running' AND pid=? AND process IS ?",
+                        (row['key'], pid, row['process'])).rowcount
+                if not updated:
+                    continue  # A terminal receipt won the race.
                 # A dead worker can leave descendants. Identify only this
                 # request's children, never a subsequently reused process group.
                 marker = ('EBPFOS_QUEUE_JOB='+row['key']).encode()
@@ -184,16 +192,17 @@ def serve(home=HOME):
                 child = children.pop(pid, None)
                 if child:
                     child.wait()
-                with db:
-                    db.execute("UPDATE jobs SET state='queued',pid=NULL,process=NULL WHERE key=?",
-                               (row['key'],))
             notify(db, home)
             legacy = legacy_processes()
             own_groups = set(active)
             # Ignore this executor and workers already counted in the table.
-            legacy = {pid: stamp for pid, stamp in legacy.items()
-                      if pid != os.getpid() and pid not in own_groups
-                      and os.getpgid(pid) not in own_groups and stamp is not None}
+            for pid, stamp in list(legacy.items()):
+                try:
+                    own = os.getpgid(pid) in own_groups
+                except ProcessLookupError:
+                    own = True
+                if pid == os.getpid() or pid in own_groups or own or stamp is None:
+                    del legacy[pid]
             ready, memory = resources_ready()
             pending = db.execute("SELECT * FROM jobs WHERE state='queued' ORDER BY priority,submitted LIMIT 1").fetchone()
             if pending and not active and not legacy and ready:
