@@ -1,12 +1,12 @@
 """Real Clang/LLVM controls for native source entry extraction (host diagnostics)."""
 import json
-import os
 import re
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 from runtime.native.native_build import complete_entries
+from tests.toolchain import build
 
 
 class NativeSource(unittest.TestCase):
@@ -14,9 +14,7 @@ class NativeSource(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
-        self.tool = os.environ.get('RT_NATIVE_VERSION_EXTRACTOR')
-        if not self.tool:
-            self.skipTest('set RT_NATIVE_VERSION_EXTRACTOR to the compiled LLVM tool')
+        self.tool = build('component_link/native_version.cpp')
 
     def run_command(self, *argv):
         return subprocess.run(list(map(str, argv)), capture_output=True)
@@ -39,8 +37,7 @@ class NativeSource(unittest.TestCase):
         return q, (self.root/'final.ll').read_text()
 
     def native_reference(self, source, roots='entry'):
-        reserver=os.environ.get('RT_NATIVE_ENTRY_RESERVER')
-        if not reserver:self.skipTest('set RT_NATIVE_ENTRY_RESERVER to the compiled native image reservation tool')
+        reserver=build('native_set/reserve_entry_slots.cpp')
         (self.root/'original.c').write_text(source)
         (self.root/'roots').write_text(roots+'\n')
         q=self.run_command('clang-18','-O2','-g','-emit-llvm','-c',self.root/'original.c','-o',self.root/'original.bc')
