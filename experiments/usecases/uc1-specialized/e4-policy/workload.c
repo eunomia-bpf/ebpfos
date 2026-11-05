@@ -19,7 +19,7 @@ static pid_t fio(const char *tenant,const char *mode,int rep){pid_t p=fork();if(
 int main(int argc,char **argv){if(argc==4&&!strcmp(argv[1],"hold")){char c='r';write(atoi(argv[2]),&c,1);close(atoi(argv[2]));read(atoi(argv[3]),&c,1);return 0;}
  int support=argc>1&&!strcmp(argv[1],"support");int repetitions=argc>2?atoi(argv[2]):5;
  FILE *out=fopen("/output/device.csv","w");fputs("rep,mode,tenant,elapsed_ns,read_ios,read_sectors,exit_status\n",out);
- for(int rep=0;rep<repetitions;rep++)for(int step=0;step<(support?3:2);step++){
+ for(int offset=0;offset<repetitions;offset++)for(int step=0;step<(support?3:2);step++){int rep=offset+(argc>3?atoi(argv[3]):0);
   int arm=(rep+step)%(support?3:2);const char *mode=arm==0?"default":arm==1?"random":"scoped";
   int release=-1;pid_t owner=-1;if(arm==2){owner=publish(rep,&release);if(owner<0){fclose(out);return 3;}}
   sync();int f=open("/proc/sys/vm/drop_caches",O_WRONLY);write(f,"3",1);close(f);

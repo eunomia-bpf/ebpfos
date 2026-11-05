@@ -111,7 +111,7 @@ set -e
 /bin/busybox mount -t ext4 -o ro /dev/vdb /data-b
 /bin/busybox cat /sys/block/vda/queue/read_ahead_kb > /output/read-ahead-kb
 set +e
-/controller '''+name+''' 1 > /output/controller.stdout
+/controller '''+name+''' 1 '''+str(cycle)+''' > /output/controller.stdout
 echo $? > /output/controller.rc
 /bin/busybox dmesg > /output/dmesg
 '''
