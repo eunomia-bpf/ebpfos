@@ -264,6 +264,16 @@ obeys it and restore the generic version before the assumption changes. Normal
 verifier and link admission still apply. See the UC1 experiment for the controlled
 workload and its verified/trusted distinction.
 
+`--constant-field=FUNCTION:ARGUMENT:BYTE_OFFSET:GLOBAL` substitutes uses of a
+scoped pointer-field load with the original global address. This is a recorded
+producer assumption, not an inferred invariant or admission rule. Original
+loads remain for LLVM to optimize, preserving volatile/atomic source effects.
+`--inline-chain=ROOT` (repeatable) keeps those entry ABIs while internalizing
+other definitions in the prepared private chain for ordinary LLVM inlining.
+Supply the actual callee definitions and operations-table initializer. The
+publisher still owns assumption validity, scope binding and retirement; no
+validation, runtime guard or wrapper is generated.
+
 `runtime-contract ... --storage-section SECTION` adds actual ELF section
 layout to the existing publication contract. `--storage-section all` selects
 writable `.data`/`.bss` sections and their named subsections. libbpf fills actual
