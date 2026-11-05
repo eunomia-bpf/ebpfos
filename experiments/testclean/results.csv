@@ -127,6 +127,7 @@ test-20261031T224034Z,complete private inline Source holder transaction on AOT i
 test-20261031T224034Z,complete private inline Source holder transaction on native image,pass,19.31,results/test-20261031T224034Z/holders-native.xml,Same prepared direct-entry holders and expected version outputs; genuine verified/trusted receipts retained
 test-20261031T224507Z,requested committed coherent ABI fixture rerun by PCTX,pass,50.25,results/test-20261031T224507Z/run.log,Committed cec98530ff inputs; later provider drafts separated; failed normal-symbol controls pass; no duplicate TEST guest
 test-20261031T224701Z,published private Native scalar-storage contract KVM by VERIFIER,pass,38.79,results/test-20261031T224701Z/run.log,971c43b24e; volatile-local provider normally verifies after generic producer repair; existing footprint and publication negatives retained
+test-20261031T231115Z,published typed pointer and bitfield record ABI KVM by VERIFIER,pass,48.91,results/test-20261031T231115Z/run.log,4a37586526; register/stack entry caller callx verified; scalar and NULL pointer carriers rejected without execution
 verifier-rung1-current,rung1-Native49-production-source,pass,3691.2691,results/verifier-rung1-current/all-source-status.json,
 verifier-rung1-current,rung1-Native49-preparation,pass,970.8726,results/verifier-rung1-current/1-status.json,
 verifier-rung1-current,rung1-Native49-binding,pass,429.9546,results/verifier-rung1-current/3-status.json,

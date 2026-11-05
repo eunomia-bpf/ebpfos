@@ -809,6 +809,24 @@ pre-cleanup suite are unchanged. No whole-suite verdict is claimed while that
 run is active.
 
 
+VERIFIER's next published compiler rule, `4a37586526`, preserves a typed
+pointer word beside named integer bitfields. Its existing complete ABI
+function check passes in real KVM in 48.91 seconds on the matching #46 image.
+Register and stack forms normally verify and execute through Native,
+component and field-call routes. Scalar-address and NULL pointer carriers
+reach the actual callx verifier and reject with -13; they are not executed.
+Original row, missing-program, context and publication assertions remain.
+
+TEST retains that actual execution as `results/test-20261031T231115Z/` with
+central log/terminal status, without a duplicate guest. The pointer-first
+layout is the guest check; reverse placement is a host ABI control. The
+bitfield word is fully occupied, so this is not a new padding permission,
+pointer-result lifetime rule or arbitrary pointer-union proof. A previously
+queued invocation was cancelled before a test child started; only the
+completed `kvm-final` execution supports this result. Full integration remains
+active and its separate host-model/default-compiler failures stay recorded.
+
+
 **Question.** Can a rung's compile/load result be reported separately from its
 AOT build/boot result, while consuming the same compiled outputs and shared cache?
 
