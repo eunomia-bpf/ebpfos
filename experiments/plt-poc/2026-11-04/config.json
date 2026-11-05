@@ -1,6 +1,6 @@
 {
   "question": "Can task-selected direct entry stubs improve Linux changes, time and memory over syscall tables and per-mm views?",
-  "state": "Completed PoC measurements; final report records misses and unmeasured limits.",
+  "state": "Original report accepted; continuation through data binding measured; tracing and final continuation report pending.",
   "workspace": "yunwei356/ebpfos-dev",
   "inputs": "/workspaces/plt-inputs",
   "scratch": "/var/tmp/plt-poc",
@@ -367,10 +367,9 @@
       "native_build_number": 17,
       "aot_build_number": 18
     },
-    "remaining": {
-      "4": "pending",
-      "5": "pending"
-    },
+    "remaining": [
+      "Tracing and kprobes on a stubbed entry, followed by the single final continuation report and recommendation."
+    ],
     "request_selection": {
       "status": "pass within native io_uring request boundaries; full paper E5 not established",
       "production_commit": "030a7f912",
@@ -854,6 +853,114 @@
       ],
       "production_commit": "cac0f6b11",
       "host_boot_id": "c0563a71-0de8-48b4-ac17-c576bc815757"
+    },
+    "data_binding": {
+      "status": "pass for composites of represented target bodies; miss for arbitrary new targets without new code",
+      "production_commit": "c1314b2ec",
+      "candidate": "Small AOTDEMO-derived image #28, native #27; CONFIG_EBPFOS_PLT remains default off",
+      "candidate_inputs": "/workspaces/plt-inputs/continuation",
+      "reference": "Frozen balanced PLT image #24 with freshly rebuilt measurement controller and probe, not stock or the current ptview route",
+      "reference_inputs": "/workspaces/plt-inputs/data-reference",
+      "host_boot_ids": [
+        "c0563a71-0de8-48b4-ac17-c576bc815757"
+      ],
+      "mechanism": "Each entry owns a published immutable scope-ID to physical-case map. Stubs load the map and branch directly through a balanced tree of distinct live target addresses. Matching physical target sets reuse executable code and code leases; new maps precede new task tokens.",
+      "scope_ids": "Released IDs are recycled after scope ownership ends. Maps remain dense through the global scope-ID watermark, including asynchronous retirement backlog.",
+      "lifetime": "Entry references keep the map-pointer address alive. Classic Tasks RCU protects map readers, including involuntarily preempted older stubs loading newer maps. Existing stub/body quiescence retains executable code. Ftrace reservation ends at logical unlink/native restoration, independently of metadata reclamation.",
+      "tasks_rcu": "CONFIG_TASKS_RCU=y in both measured images. PLT now selects it; other configurations may gain standard Tasks RCU task fields, which were not measured here.",
+      "paired_composites": {
+        "raw": "results/plt-poc-2026-11-04/data-composites-paired",
+        "boots_per_route": 5,
+        "threads": 4,
+        "strict_pairs_per_thread": 1000000,
+        "switch_rollback_rounds_per_boot": 128,
+        "phases_per_boot": 259,
+        "counts": {
+          "baseline": {
+            "strict_calls": 40000000,
+            "load_calls": 15335144,
+            "wrong": 0
+          },
+          "candidate": {
+            "strict_calls": 40000000,
+            "load_calls": 11684662,
+            "wrong": 0
+          }
+        },
+        "code_reuse": "Both addresses and all captured code bytes stay identical for first composite, repeated select and rollback in all candidate boots. A new body changes its affected selector; the other selector stays identical.",
+        "observed_maximum_scope_id": {
+          "candidate": [
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "reference": [
+            11,
+            13,
+            12,
+            7,
+            11
+          ]
+        },
+        "costs": "results.csv continuation_composite rows: per-boot medians, then median and range across five boots; actual update counts are recorded in raw phases."
+      },
+      "paired_dispatch": {
+        "raw": "results/plt-poc-2026-11-04/data-dispatch-paired",
+        "boots_per_route": 5,
+        "iterations_per_sample": 1000000,
+        "samples": 3040,
+        "pmu_unavailable": 0,
+        "multiplexed": 0,
+        "costs": "results.csv continuation_dispatch rows with this raw cohort; same-body controls and eight trials per boot.",
+        "verdict": "Many-version same-cost target remains a miss. Data lookup adds three instructions, including two dependent loads, before physical-case dispatch. The original ten-instruction/three-nanosecond target also misses."
+      },
+      "stub": {
+        "bytes_at_physical_versions": {
+          "2": 99,
+          "4": 135,
+          "16": 351
+        },
+        "bytes_per_extra_physical_version": 18,
+        "added_indirect_branches": 0,
+        "full_header_lines": 390,
+        "scope": "Non-RT image. Stubs exist only for entries with an alternate live binding. PREEMPT_RT and active hardware IBT are not newly measured.",
+        "calculated_added_instructions": {
+          "2": 14,
+          "4": 16,
+          "16": 20
+        },
+        "instruction_count_method": "Emitted-path calculation, corroborated by the measured PMU deltas; the data-map decoder was not walked using a task scope ID.",
+        "byte_count_method": "Non-RT generator formula 63+18*physical_case_count. Composite captures confirm99 bytes for2 and117 for3;135 and351 are calculated for4 and16, not separately decoded here."
+      },
+      "memory": {
+        "plt_image_header_bytes": 160,
+        "plt_entry_bytes": 104,
+        "scope_header_bytes": 120,
+        "function_binding_bytes": 48,
+        "per_generation_requested_bytes": "160 + 16*(binding_count+1) + 4*(global_scope_id_watermark+1); case storage capacity follows bindings, including duplicate targets, not just distinct bodies.",
+        "recycled_scope_requested_bytes": "120 + 48*retired_binding_count retained per free ID record until reuse; no program or module lease remains in that record.",
+        "custom_task_fields_added_in_this_step": 0,
+        "process_fields_added_in_this_step": 0,
+        "limits": "Requested object sizes from candidate BTF, not charged slab/pack sizes or total live memory. Retired generations overlap until grace periods; map/table cache effects and large scope populations remain unmeasured. Existing JIT mapping-split limits remain."
+      },
+      "regressions": {
+        "thread_switch_context": "pass; results/plt-poc-2026-11-04/data-binding/thread-regression;12.97s",
+        "held_call_reclamation": "pass; results/plt-poc-2026-11-04/data-binding/held-regression;64 cases,4 callers;54.58s",
+        "workers": "pass measurement; results/plt-poc-2026-11-04/data-workers;5 boots,150M calls,100M native,50M selected,zero unexpected",
+        "requests": "pass within existing native io_uring boundaries; results/plt-poc-2026-11-04/data-requests;5 boots,60M requests,47.5M native,12.5M selected,zero unexpected"
+      },
+      "limits": [
+        "Targets already loaded but not represented in the entry selector still require code generation on first binding. Fixed direct jumps encode destinations; arbitrary new target addresses cannot be supplied only through data while retaining zero indirect branches.",
+        "Repeated composite updates avoid executable allocation, code generation and entry text patching when the physical target set matches. Metadata and a temporary generation buffer are still allocated. API timing does not show a general update-speed win over the balanced selector.",
+        "Full paper request/file identity coverage remains limited as recorded in request_selection. Worker behavior remains as recorded after request capture; no worker-context filter was added.",
+        "No new verifier/runtime/compiler validation, refusal, context guard or production assertion. Changes are confined to kernel/ebpfos and its default-off Kconfig option; current routes and design documents remain unchanged by this step.",
+        "Finite stress establishes the measured cases, not a proof of all reclamation interleavings. Shared-source builds preserve concurrent lane edits; no clean-source byte-identity claim.",
+        "Initial preflight failed on the probe command range. A second preflight raced fixture preparation; both excluded. Clean preflight passed before the paired cohort. Earlier image #26 was not booted after the entry-lifetime correction.",
+        "Coder SSH lost connectivity and hit its API rate limit during the cohort. Node and container stayed running without restart; existing jobs continued. Kubernetes exec into the same Workspace recovered status. Host-side result-lock waits are not dispatch costs.",
+        "Removing the final scope for a physical target can also regenerate code during asynchronous cleanup. The restored function0 snapshot still has117 bytes; it is not back to its initial99-byte selector at that sample."
+      ]
     }
   }
 }
