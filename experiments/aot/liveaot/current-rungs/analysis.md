@@ -2431,3 +2431,58 @@ Source compilation belonged to a different, refusal-containing Native cohort
 and cannot establish this number. At closure the node reports8GB available;
 no larger job was started below the operator's floor. The full-image and
 per-scope results remain pending.
+
+
+## Retained Source ELF storage, 2026-11-05
+
+The matching complete Source build started with16GB available and the existing
+16-worker default, without the test lock. Its first645 completed units all
+compiled. The volume had only17GB free. Reading every completed ELF finds
+207,925,736 bytes of files, including188,536,903 bytes of DWARF and DWARF
+relocation payload (90.7%),16,831,216 bytes of BTF/relocation payload and549,924
+allocated payload bytes. This is a partial real-Linux corpus, not a projected
+full-image size. The owned producer was stopped deliberately (143) before
+continuing that redundant retention; no compiler rejection or OOM is claimed.
+Its completed journal is retained in raw-source-elf/full-source.partial.jsonl.gz.
+No final compilation manifest or full-image receipt was produced.
+
+Commit234cd85765 extends the existing pack_object implementation to retain
+uncompressed ELF when requested. Successful compile_source outcomes, including
+restored outcomes, use that operation before retention/cache publication.
+It removes DWARF with the same upstream llvm-objcopy --strip-debug operation
+already used for runtime packing. Source and lowered bitcode remain intact;
+the existing AOT preparation reads those and emits its own packaged programs.
+The raw ELF format, code, BTF, symbols, stack and source-origin records remain
+available. There is no new check, refusal, wrapper, pipeline or test count.
+
+The existing tier transaction test now compares compact raw ELF with the
+already-qualified decompressed packed ELF, verifies in-place idempotence,
+and actually loads the raw compact object. Its fixture ELF changes from9648
+to5728 bytes; retained code/BTF/stack section comparisons pass. The first
+invocation used request-native, whose module BTF is disabled: it returned-2
+before loading/publication. An older module-enabled cohort could publish and
+restore but its older loader wrote the current function metadata incorrectly,
+so JSON parsing failed. With that retained module-enabled Native/fixture and
+the current retained loader, the existing success test passes8.97s: two entry
+sites published/restored, publication/restoration errors0, pipeline_bugs0.
+These environment retries add no production workaround.
+
+The existing header-layout KVM check exercises compile_source and its retained
+IR retry; the existing real-Linux test_source_live_replace[aot-entry] also
+passes. Together they take75.33s. The latter publishes57 entry sites and
+restores all57 in one transaction, with30 verified/55 trusted loaded programs,
+publication/restoration errors0 and pipeline_bugs0. Its observer and configured
+workload comparisons pass. This remains the finite projected-formal class;
+it is not the full-image live-replaceable definition number. An independent
+read-only review of234cd85765 finds no blocking correctness or scope issue;
+net code/test growth is14 lines across three existing files.
+
+Raw logs, storage observations and actual guest receipts are under
+results/live-scope/current-rungs/raw-source-elf. Completed Source units and
+logs remain in coherent-abi/request-full/compiled for the existing
+compile-source --reemit-codegen continuation against request-native's three
+captured Source modules. Re-extraction regenerates queued inputs; no synthetic
+final manifest is needed. Finished owned node scratch is removed. Next is
+that complete Source/AOT build, then the unlocked complete transaction with
+at least12GB available. Full-image publication/restoration, per-scope selection
+and a new whole-transaction peak remain unmeasured.
