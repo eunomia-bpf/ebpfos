@@ -20,7 +20,6 @@
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/MemoryBuffer.h"
-#include "llvm/Support/Path.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/raw_ostream.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
@@ -50,11 +49,7 @@ static int replay(int argc,char **argv,LLVMContext &context,Module *sharedSource
     }
   }
   auto path=[](DIFile *file) {
-    SmallString<256> name(file ? file->getFilename() : StringRef());
-    if(file && !sys::path::is_absolute(name)) {
-      name=file->getDirectory();sys::path::append(name,file->getFilename());
-    }
-    sys::path::remove_dots(name,true);return name.str().str();
+    return ebpfos::sourceFilePath(file);
   };
   // Numeric linker suffixes and a common header name do not establish a
   // private function's identity. Both its owning C unit and definition must

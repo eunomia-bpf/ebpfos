@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "debug_linkage.h"
 #include "clang/Basic/CodeGenOptions.h"
 #include "clang/Frontend/CompilerInstance.h"
 #include "llvm/ADT/STLExtras.h"
@@ -15,7 +16,7 @@ inline llvm::json::Object sourceIdentity(clang::CompilerInstance &compiler,
  // Configured commands run in their build directory. A relative header name
  // must not later be resolved in the linker's unrelated working directory.
  if(!actual.empty())llvm::sys::fs::make_absolute(actual);
- llvm::sys::path::remove_dots(actual,true);auto debug=actual;
+ actual=ebpfos::sourceFilePath("",actual);auto debug=actual;
  for(auto &mapping:llvm::reverse(compiler.getCodeGenOpts().DebugPrefixMap))
   if(llvm::sys::path::replace_path_prefix(debug,mapping.first,mapping.second))break;
  llvm::json::Object result{{"name",name.str()},{"file",actual.str().str()},

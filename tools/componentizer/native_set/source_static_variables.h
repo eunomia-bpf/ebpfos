@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "../debug_linkage.h"
 #include "static_data_identity.h"
 #include "program_storage.h"
 #include "llvm/DebugInfo/DWARF/DWARFContext.h"
@@ -43,15 +44,11 @@ private:
   std::set<std::string> nativeUnits;
   bool loaded=false;
   static std::optional<std::string> filePath(llvm::StringRef name,llvm::StringRef directory) {
-    using namespace llvm;
     if(name.empty())return {};
-    SmallString<256> path(name);
-    if(!sys::path::is_absolute(path)) {
-      path=directory;sys::path::append(path,name);
-    }
-    if(!sys::path::is_absolute(path))return {};
-    sys::path::remove_dots(path,true);return "path:"+path.str().str();
-  }
+    auto path=ebpfos::sourceFilePath(directory, name);
+    if(!llvm::sys::path::is_absolute(path))return {};
+    return "path:"+path;
+}
   static std::optional<std::string> sourceFile(llvm::DIFile *file,bool pathIdentity) {
     using namespace llvm;
     if(!file || file->getFilename().empty())return {};

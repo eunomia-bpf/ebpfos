@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Bind configured C storage geometry to its original LLVM allocations.
+#include "../debug_linkage.h"
 #include "../btf/btf_model.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
@@ -7,14 +8,11 @@
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/Verifier.h"
 #include "llvm/IRReader/IRReader.h"
-#include "llvm/Support/Path.h"
 #include "llvm/Support/SourceMgr.h"
 using namespace llvm;
 namespace {
 std::string file(DIFile *value) {
- SmallString<256> path(value->getFilename());
- if(!sys::path::is_absolute(path)){path=value->getDirectory();sys::path::append(path,value->getFilename());}
- sys::path::remove_dots(path,true);return path.str().str();
+ return ebpfos::sourceFilePath(value->getDirectory(), value->getFilename());
 }
 int64_t integer(const json::Object &row,StringRef key) {
  auto value=row.getInteger(key);if(!value||*value<0)throw std::runtime_error("missing nonnegative geometry: "+key.str());return *value;

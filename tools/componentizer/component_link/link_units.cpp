@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Source declarations and their surviving native copies, without BPF admission.
+#include "../debug_linkage.h"
 #include "../native_import_names.h"
 #include "native_entry_slots.h"
 #include "../native_set/native_alias.h"
@@ -39,10 +40,7 @@ using Source = std::tuple<std::string, unsigned, std::string>;
 // cannot select the configured owner.
 using Owner = std::tuple<std::string, std::string, Source>;
 static std::string path(StringRef directory, StringRef filename) {
- SmallString<256> result;
- if (!sys::path::is_absolute(filename)) result = directory;
- sys::path::append(result, filename);sys::path::remove_dots(result, true);
- return result.str().str();
+ return ebpfos::sourceFilePath(directory, filename);
 }
 static Source source(const DISubprogram *scope) {
  if (!scope || !scope->getFile()) return {};

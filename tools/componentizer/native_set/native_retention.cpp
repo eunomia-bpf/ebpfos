@@ -2,6 +2,7 @@
 // Keep declared native entries callable with their original source C ABI.
 // The initialized address table prevents native IPO from dropping argument
 // slots. It adds no call, body adapter, dispatcher or executed check.
+#include "../debug_linkage.h"
 #include "native_boundary_addresses.h"
 #include "native_memory_contracts.h"
 #include "llvm/Passes/PassBuilder.h"
@@ -9,7 +10,6 @@
 #include "llvm/Support/ErrorHandling.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/MemoryBuffer.h"
-#include "llvm/Support/Path.h"
 #include <cstdlib>
 
 using namespace llvm;
@@ -35,15 +35,13 @@ struct NativeRetention : PassInfoMixin<NativeRetention> {
     }
     auto file = [&](const DIFile *source) {
       if (!source) return std::string();
-      SmallString<256> name;
-      if (!sys::path::is_absolute(source->getFilename())) name = source->getDirectory();
-      sys::path::append(name, source->getFilename()); sys::path::remove_dots(name, true);
+      std::string name=ebpfos::sourceFilePath(source->getDirectory(), source->getFilename());
       StringRef spelling(name);
       const char *tree = std::getenv("EBPFOS_NATIVE_SOURCE_TREE");
       const char *reference = std::getenv("EBPFOS_NATIVE_REFERENCE_TREE");
       if (tree && reference && spelling.consume_front(tree) && spelling.starts_with("/"))
         return std::string(reference) + spelling.str();
-      return name.str().str();
+      return name;
     };
     auto selected = ebpfos::native_set::read(path);
     for (auto at = selected.entries.begin(); at != selected.entries.end();) {

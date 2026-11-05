@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Join source definitions by their declaration and compilation unit, not a
 // linker-assigned numeric suffix. All renaming precedes native code generation.
+#include "../debug_linkage.h"
 #include <llvm/Bitcode/BitcodeWriter.h>
 #include <llvm/IR/DebugInfoMetadata.h>
 #include <llvm/IR/Module.h>
@@ -9,7 +10,6 @@
 #include "native_alias.h"
 #include <llvm/Support/FileSystem.h>
 #include <llvm/Support/JSON.h>
-#include <llvm/Support/Path.h>
 #include <llvm/Support/SourceMgr.h>
 #include <fstream>
 #include <map>
@@ -19,11 +19,7 @@
 using namespace llvm;
 using Identity=std::tuple<std::string,unsigned,std::string,std::string>;
 static std::string path(const DIFile *file) {
- if(!file)return {};
- SmallString<256> result;
- if(!sys::path::is_absolute(file->getFilename()))result=file->getDirectory();
- sys::path::append(result,file->getFilename());sys::path::remove_dots(result,true);
- return result.str().str();
+ return ebpfos::sourceFilePath(file);
 }
 static Identity identity(Function &function) {
  auto *scope=function.getSubprogram();

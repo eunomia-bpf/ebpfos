@@ -2,6 +2,8 @@
 // Keep emitted BTF callable visibility consistent with LLVM internalization.
 #pragma once
 #include "llvm/ADT/DenseMap.h"
+#include "llvm/ADT/SmallString.h"
+#include "llvm/Support/Path.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/IR/DebugProgramInstruction.h"
 #include "llvm/IR/InstIterator.h"
@@ -9,6 +11,17 @@
 #include <optional>
 
 namespace ebpfos {
+inline std::string sourceFilePath(llvm::StringRef directory, llvm::StringRef filename) {
+  llvm::SmallString<256> result;
+  if (!llvm::sys::path::is_absolute(filename)) result = directory;
+  llvm::sys::path::append(result, filename);
+  llvm::sys::path::remove_dots(result, true);
+  return result.str().str();
+}
+inline std::string sourceFilePath(const llvm::DIFile *file) {
+  if (!file) return {};
+  return sourceFilePath(file->getDirectory(), file->getFilename());
+}
 inline constexpr const char *SourceScopes = "ebpfos.source.scopes";
 inline constexpr const char *SourceScopeGaps = "ebpfos.source.scope.gaps";
 struct SourceOwnershipGaps {

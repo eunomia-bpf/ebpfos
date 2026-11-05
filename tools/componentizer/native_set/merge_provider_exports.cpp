@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Replay generated exports into their owning native LLVM unit before final
 // optimization. Import no second copy of the unit's original code or data.
+#include "../debug_linkage.h"
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/DebugInfoMetadata.h"
@@ -11,7 +12,6 @@
 #include "llvm/Linker/Linker.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/JSON.h"
-#include "llvm/Support/Path.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Transforms/Utils/ModuleUtils.h"
 #include "../plan/asm_module_symbols.h"
@@ -129,12 +129,7 @@ struct SourceTypes {
   }
 };
 std::string filePath(DIFile *file) {
-  if(!file)return {};
-  SmallString<256> path(file->getFilename());
-  if(!sys::path::is_absolute(path)) {
-    path=file->getDirectory();sys::path::append(path,file->getFilename());
-  }
-  sys::path::remove_dots(path,true);return path.str().str();
+  return ebpfos::sourceFilePath(file);
 }
 bool sameOrigin(Function &a,Function &b) {
   auto *x=a.getSubprogram(),*y=b.getSubprogram();

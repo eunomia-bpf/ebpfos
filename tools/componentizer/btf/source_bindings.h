@@ -7,7 +7,6 @@
 #include "llvm/IR/DebugInfoMetadata.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
-#include "llvm/Support/Path.h"
 #include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/Support/JSON.h"
 #ifdef EBPFOS_BTF_BINDINGS
@@ -130,11 +129,8 @@ public:
   auto fields=sourceScopeFields(record);if(!fields)return nullptr;
   auto path=[](StringRef directory,StringRef filename) {
    if(filename.empty())return std::string();
-   SmallString<256> result;
-   if(!sys::path::is_absolute(filename))result=directory;
-   sys::path::append(result,filename);sys::path::remove_dots(result,true);
-   return result.str().str();
-  };
+   return ebpfos::sourceFilePath(directory, filename);
+};
   return json::Object{{"file",path(fields->directory,fields->filename)},{"line",fields->line},
    {"name",fields->name.str()},{"linkage_name",fields->linkageName.str()},
    {"unit",path(fields->unitDirectory,fields->unitFilename)}};

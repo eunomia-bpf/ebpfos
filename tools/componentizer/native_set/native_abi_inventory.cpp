@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Read the physical native entries after LTO. This is an inventory, not a
 // registration decision: debug information alone does not prove an ABI.
+#include "../debug_linkage.h"
 #include "declarations.h"
 #include "native_entry_convention.h"
 #include "integer_record_result.h"
@@ -8,16 +9,11 @@
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/SourceMgr.h"
-#include "llvm/Support/Path.h"
 #include "llvm/Support/raw_ostream.h"
 
 using namespace llvm;
 static std::string sourcePath(const DIFile *file) {
-  if (!file) return {};
-  SmallString<256> path;
-  if (!sys::path::is_absolute(file->getFilename())) path = file->getDirectory();
-  sys::path::append(path, file->getFilename()); sys::path::remove_dots(path, true);
-  return path.str().str();
+  return ebpfos::sourceFilePath(file);
 }
 int main(int argc, char **argv) {
   if (argc != 3 && argc != 4) {
