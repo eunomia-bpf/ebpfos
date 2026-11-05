@@ -313,6 +313,11 @@ class Cache:
         self.command_outputs = os.environ.get('EBPFOS_WK_CACHE_POLICY', 'full') != 'terminal'
         self.retained_commands = set()
 
+        # A producer may finish an output after the command that wrote it, for
+        # example by dropping sections no consumer needs. The transformed bytes
+        # are what a hit restores, so one file keeps one identity per run.
+        self.output_transforms = {}
+
     def file(self, path):
         path = Path(path)
         with self.lock:
@@ -543,6 +548,9 @@ class Cache:
         self.count(name, False)
         self.discard_deferred(outputs.values())
         rc, text = invoke(argv, log, env, timeout, input_bytes)
+        transform = self.output_transforms.get(name)
+        if transform is not None and not rc:
+            for path in outputs.values(): transform(Path(path))
         if not keep_outputs and outputs and not rc:
             return rc, text
         # Resource failures are not deterministic compiler results.

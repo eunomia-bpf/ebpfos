@@ -495,7 +495,7 @@ with (out/'functions-0.tsv').open('w') as stream:
     # recover the published source list after the scratch tree disappeared.
     with ThreadPoolExecutor(max_workers=1) as host:
         future = host.submit(producer.compile_source, sources, compiler, native,
-                             output, jobs=1, cache=tmp_path/'cache')
+                             output, jobs=3, cache=tmp_path/'cache')
         try:
             assert queued.wait(10), 'fixture units were not queued'
             shutil.rmtree(scratch)

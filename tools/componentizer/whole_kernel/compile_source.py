@@ -49,6 +49,10 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
     # every opt intermediate would multiply the image's storage footprint.
     cache.command_outputs = False
     cache.retained_commands = {'lower/codegen'}
+    # Consumers read code, symbols, BTF and stack records; DWARF stays in the
+    # source bitcode. Strip before the record stores the object, so a hit and a
+    # fresh build restore the same bytes instead of retaining both copies.
+    cache.output_transforms = {'lower/codegen': lambda path: pack_object(path, path, compress=False)}
     runner.CACHE = cache
     jobs = jobs or len(os.sched_getaffinity(0))
     runner.BPF_CPU = 'v4'
@@ -211,9 +215,8 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
             # Retain an actual compiler failure without cancelling unrelated
             # definitions or turning this preparation bug into a native tier.
             stage, message, obj = str(error).split(':', 1)[0], str(error), None
-        if obj:
-            # Retain raw ELF/BTF for consumers; DWARF stays in source bitcode.
-            pack_object(obj, obj, compress=False)
+        # The codegen record strips DWARF while it stores, so a fresh build
+        # and a cache hit hand consumers the same single object file.
         if planned and not restored and stage in ('compiled', 'codegen'):
             lowered = runner.final_lowered_unit(folder, planned)
             lowered.replace(folder/'lowered.bc')
