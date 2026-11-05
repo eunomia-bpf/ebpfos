@@ -1,4 +1,8 @@
-# Current full-configuration native workload control
+# Retained full-configuration native workload control
+
+The later matched Source-to-KVM attempt is recorded in
+[full-source/analysis.md](full-source/analysis.md). This report retains the
+earlier native-only control and its original input scope.
 
 ## Question
 

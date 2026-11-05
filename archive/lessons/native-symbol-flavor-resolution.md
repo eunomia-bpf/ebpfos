@@ -76,6 +76,16 @@ focused actual JIT/export and final address comparison pass under
 `results/section/device-symbols-kvm`; this does not establish the pending full
 configured AOT boot.
 
+The [rung6 full-source attempt](../../experiments/aot/a3d/rung6/full-source/analysis.md)
+repeats this with an otherwise coherent native/LLVM capture: its frozen build
+scripts still contained the older symbol filters. Global-VAR metadata and the
+correct native-callee layout did not recover names removed before boot. The
+actual native object retained the cstate and uncore table aliases, while the
+guest could not resolve them. Reuse the committed final-packaging and system-map
+repair in the captured producer source, then relink the matching oracle and
+export engine. A successful native object build alone supplies no guest lookup
+result.
+
 Rung-1 AOT packaging also found address-taken original definitions emitted as
 local BPF subprogram references. A translated body does not change Linux's
 original function identity: reuse the shared address-import lowering for the

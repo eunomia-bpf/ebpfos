@@ -46,6 +46,16 @@ under `results/p-native-objects-20261013/`; configuration matches the prior
 image. This is a dependency-retention recurrence, not a compiler or verifier
 failure or a per-entry differential.
 
+The [rung6 full-source relink](../../experiments/aot/a3d/rung6/full-source/analysis.md)
+repeats unavailable encoder inputs after a long preparation run. Its borrowed
+pahole path was gone; Kbuild synced `PAHOLE_VERSION` to zero and disabled BTF,
+then completed the host image without reporting a failed build. The binding
+tool exposed the absent BTF before any KVM run. Preserve that host-only attempt,
+restore the saved configuration and retain the canonical global-VAR encoder
+and its dependencies in the owning lane's durable inputs. System pahole 1.25
+does not provide the recorded feature recipe. Host link success remains separate
+from matching-engine qualification and whole-image acceptance.
+
 The October17 [task-entry run/CSVs](../../experiments/rt-live/task-views-analysis.md)
 repeats the retired-encoder trap: system v1.25 rejects the configured BTF
 features, while the rebuilt pinned v1.31/static-storage encoder works. Fresh

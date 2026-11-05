@@ -1,0 +1,13 @@
+check,verdict,seconds,raw,limits
+coherent Native48 and LTO capture,pass,788.2186774676666,results/rung6-full/full-source/coherent-native-capture-status.json,Host preparation; saved full feature configuration
+matching native feature capture,pass,46.353775165975094,results/rung6-full/full-source/features-status.json,Real KVM prerequisite; no full A or B verdict
+existing source-pool engine KVM control,pass,183.6021203910932,results/rung6-full/full-source/engine-kvm-status.json,Outer elapsed includes lock wait; pytest reports 41.72 s; focused control only
+Source compilation,pass,7222.265606378205,results/rung6-full/full-source/compile-06-full/0-status.json,Preparation only
+census composition and emission,pass,17216.359317492694,results/rung6-full/full-source/compile-06-full/1-status.json,Preparation only
+KOperation ID bindings,pass,1.1976539213210344,results/rung6-full/full-source/compile-06-full/2-status.json,Preparation only
+pool and final BPF emission,pass,3546.549749485217,results/rung6-full/full-source/compile-06-full/3-status.json,Preparation only
+complete KVM export,failed,8498.816520978697,results/rung6-full/full-source/native48-first-attempt/4-status.json,Unresolved device-table aliases and guests lacking completion receipts; no complete manifest
+rung6 function A,failed,36485.430,results/rung6-full/full-source/A-junit.xml,Real complete invocation; no whole-corpus load success
+device-table system-map diagnostic,pass,,results/rung6-full/full-source/device-symbols-retained.map,Actual native.o alias survives the committed filter and disappears under the older frozen filter; host diagnostic
+Native49 symbol-retention relink,unqualified,,results/rung6-full/full-source/native-symbol-relink.log,Host build returned 0 but unavailable encoder silently disabled BTF; no KVM execution
+rung6 function B,not run,,,Complete export manifest absent
