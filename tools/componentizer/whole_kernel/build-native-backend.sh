@@ -6,5 +6,5 @@ if [ "$#" -lt 3 ]; then
   return 2
 fi
 compiler_root=$(CDPATH='' cd -- "$(dirname -- "$0")/../../.." && pwd)
-PYTHONPATH="$compiler_root${PYTHONPATH:+:$PYTHONPATH}" CMAKE_BUILD_PARALLEL_LEVEL="${4:-2}" LLVM_BPF_SOURCE="$2" "${PYTHON:-python3}" -m tools.toolchain bpf-codegen --output "$1"
+PYTHONPATH="$compiler_root${PYTHONPATH:+:$PYTHONPATH}" CMAKE_BUILD_PARALLEL_LEVEL="${4:-2}" "${PYTHON:-python3}" -m tools.toolchain bpf-codegen --output "$1" --bpf-source "$2"
 }

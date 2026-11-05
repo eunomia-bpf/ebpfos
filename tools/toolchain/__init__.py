@@ -18,9 +18,9 @@ PROJECT = ROOT / 'tools/componentizer/whole_kernel/llvm_bpf'
 
 @contextmanager
 def configured(source_root=None, kernel_source=None, library=None, *,
-               library_dir=None, cxx=None, llvm_config=None, clang_cpp_library=None):
+               library_dir=None, cxx=None, llvm_config=None, clang_cpp_library=None, bpf_source=None):
     root = ROOT if source_root is None else Path(source_root).resolve()
-    source = os.environ.get('LLVM_BPF_SOURCE', 'auto')
+    source = os.environ.get('LLVM_BPF_SOURCE', 'auto') if bpf_source is None else str(bpf_source)
     kernel = root / 'kernel' if kernel_source is None else Path(kernel_source).resolve()
     archive = '' if library is None else str(Path(library).resolve())
     directory = '' if library_dir is None else str(Path(library_dir).resolve())
@@ -61,10 +61,11 @@ def configured(source_root=None, kernel_source=None, library=None, *,
 
 
 def path(name, *, source_root=None, kernel_source=None, library=None,
-         library_dir=None, cxx=None, llvm_config=None, clang_cpp_library=None):
+         library_dir=None, cxx=None, llvm_config=None, clang_cpp_library=None, bpf_source=None):
     """Build with Ninja, then retain the result for callers already using it."""
     with configured(source_root, kernel_source, library, library_dir=library_dir,
-                    cxx=cxx, llvm_config=llvm_config, clang_cpp_library=clang_cpp_library) as work:
+                    cxx=cxx, llvm_config=llvm_config, clang_cpp_library=clang_cpp_library,
+                    bpf_source=bpf_source) as work:
         sdk = json.loads((work / 'sdk.json').read_text())
         if name in sdk:
             return Path(sdk[name])
@@ -94,11 +95,11 @@ def path(name, *, source_root=None, kernel_source=None, library=None,
 
 
 def install(name, output, *, source_root=None, kernel_source=None, library=None,
-            library_dir=None, cxx=None, llvm_config=None, clang_cpp_library=None):
+            library_dir=None, cxx=None, llvm_config=None, clang_cpp_library=None, bpf_source=None):
     """Retain the old named output without overwriting a borrowed inode."""
     binary = path(name, source_root=source_root, kernel_source=kernel_source, library=library,
                   library_dir=library_dir, cxx=cxx, llvm_config=llvm_config,
-                  clang_cpp_library=clang_cpp_library)
+                  clang_cpp_library=clang_cpp_library, bpf_source=bpf_source)
     output = Path(output)
     if output.exists() and output.read_bytes() == binary.read_bytes():
         return False
@@ -119,6 +120,7 @@ def main(arguments=None):
     parser.add_argument('--output', type=Path)
     parser.add_argument('--kernel-source', type=Path)
     parser.add_argument('--source-root', type=Path)
+    parser.add_argument('--bpf-source', default=os.environ.get('LLVM_BPF_SOURCE', 'auto'))
     parser.add_argument('--library', type=Path)
     parser.add_argument('--library-dir', type=Path)
     parser.add_argument('--cxx')
@@ -127,7 +129,8 @@ def main(arguments=None):
     args = parser.parse_args(arguments)
     options = dict(source_root=args.source_root, kernel_source=args.kernel_source,
                    library=args.library, library_dir=args.library_dir, cxx=args.cxx,
-                   llvm_config=args.llvm_config, clang_cpp_library=args.clang_cpp_library)
+                   llvm_config=args.llvm_config, clang_cpp_library=args.clang_cpp_library,
+                   bpf_source=args.bpf_source)
     if args.name:
         if args.output is None:
             print(path(args.name, **options))

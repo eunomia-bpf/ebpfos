@@ -44,7 +44,7 @@ def owned_exec(parent, argv, *, direct=False):
             from .memory import prepare, supervise
         else:
             from memory import prepare, supervise
-        prepared=prepare(argv)
+        prepared=prepare(argv, transport=os.environ.get('KVM_EXPORT_TRANSPORT', 'ram'))
         if prepared is not None:
             raise SystemExit(supervise(prepared))
     os.execvp(argv[0], argv)

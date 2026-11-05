@@ -60,7 +60,9 @@ def cpio_entry(name, data, mode=0o100755):
     return prefix+b'\0'*(-len(prefix)%4)+data+b'\0'*(-len(data)%4)
 
 
-def prepare(argv):
+def prepare(argv, *, transport=None):
+    if transport is None:
+        transport = os.environ.get('KVM_EXPORT_TRANSPORT', 'ram')
     if '-initrd' not in argv:
         return None
     initrd = Path(argv[argv.index('-initrd')+1]).resolve()
@@ -75,7 +77,7 @@ def prepare(argv):
         script = result.stdout.decode()
     framing = None
     if '/wk-export ' not in script:
-        if os.environ.get('KVM_EXPORT_TRANSPORT','ram')=='serial':return None
+        if transport=='serial':return None
         pattern = r'echo (WK_RESULTS|RT_COMPONENT_RESULTS)_BEGIN\n([^\n]+)\necho \1_END'
         found = re.search(pattern, script)
         if not found:
@@ -86,14 +88,14 @@ def prepare(argv):
             target = '/tmp/wk-fast-export.bin'
             replacement = ('/bin/busybox mkdir -p /tmp\n(set -o pipefail; '+command.rsplit(' | ',1)[0]+
                            ' > '+target+') || exit 1\n'+ram_export(target,
-                           None if os.environ.get('KVM_EXPORT_TRANSPORT')=='compare' else framing))
+                           None if transport=='compare' else framing))
         elif command.startswith('/bin/busybox base64 '):
             target = shlex.split(command)[2]
             replacement = ram_export(target,
-                None if os.environ.get('KVM_EXPORT_TRANSPORT')=='compare' else framing)
+                None if transport=='compare' else framing)
         else:
             return None
-        if os.environ.get('KVM_EXPORT_TRANSPORT')=='compare':
+        if transport=='compare':
             serial=serial_export(target, framing)
             position=replacement.index('rt_export_hash=')
             replacement=replacement[:position]+serial+replacement[position:]
