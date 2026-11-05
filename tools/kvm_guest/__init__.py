@@ -34,7 +34,8 @@ def owned_exec(parent, argv, *, direct=False):
     if libc.prctl(1, signal.SIGKILL, 0, 0, 0) != 0:  # PR_SET_PDEATHSIG
         raise OSError(ctypes.get_errno(), 'PR_SET_PDEATHSIG')
     # This launcher is read afresh even by already-running controllers.
-    wait_for_guest_memory(argv=argv)
+    if needs_guest_memory(argv):
+        wait_for_guest_memory(argv=argv)
     if os.getppid() != original:
         raise RuntimeError('guest controller exited while establishing ownership')
     if not direct and Path(argv[0]).name == 'qemu-system-x86_64':
@@ -53,6 +54,12 @@ def available_memory_gib():
     for line in Path('/proc/meminfo').read_text().splitlines():
         if line.startswith('MemAvailable:'):return int(line.split()[1])//(1024*1024)
     raise RuntimeError('MemAvailable is unavailable')
+
+
+def needs_guest_memory(argv):
+    # The outer launcher wraps timeout and another launcher. Ordinary host
+    # lifecycle controls do not allocate guest RAM or need the KVM budget.
+    return any(Path(arg).name == 'qemu-system-x86_64' for arg in argv)
 
 
 def wait_for_guest_memory(label='KVM start', *, argv=(), minimum=6):
@@ -84,7 +91,8 @@ class GuestProcess(subprocess.Popen):
     def __init__(self, argv, *, timeout, **kwargs):
         if not math.isfinite(timeout) or timeout <= 0:
             raise ValueError('guest timeout must be positive and finite')
-        wait_for_guest_memory(argv=argv)
+        if needs_guest_memory(argv):
+            wait_for_guest_memory(argv=argv)
         launcher = [sys.executable, str(Path(__file__).resolve()), '--owned-exec']
         command = [*launcher, str(os.getpid()), 'timeout', '--signal=TERM',
                    '--kill-after=5s', f'{timeout}s', *launcher, '0',

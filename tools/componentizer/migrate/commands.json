@@ -1,4 +1,5 @@
 {
+  "build-static-roots": {"kind":"shell","shell":"sh","source":"build-static-roots.sh"},
   "build-owned-components": {"kind":"shell","shell":"sh","source":"build-owned-components.sh"},
   "build-layout-users": {"kind":"shell","shell":"sh","source":"build-layout-users.sh"},
   "build-link-migration": {

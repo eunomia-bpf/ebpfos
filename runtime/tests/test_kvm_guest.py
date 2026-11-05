@@ -29,6 +29,13 @@ def until(predicate, seconds=10):
         time.sleep(.02)
 
 
+def pid_record_ready(path):
+    try:
+        return path.read_text().endswith('\n')
+    except FileNotFoundError:
+        return False
+
+
 class GuestLifecycle(unittest.TestCase):
     def test_warm_launcher_waits_before_starting_timeout(self):
         from unittest.mock import patch
@@ -49,11 +56,15 @@ class GuestLifecycle(unittest.TestCase):
              patch('tools.kvm_guest.time.sleep') as sleep:
             wait_for_guest_memory('host compiler', minimum=12)
             sleep.assert_called_once_with(10)
-        with tempfile.TemporaryDirectory(dir='/var/tmp') as tmp:
+        with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
             memory = folder/'meminfo'
             marker = folder/'started'
             script = folder/'kvm_guest.py'
+            qemu = folder/'qemu-system-x86_64'
+            qemu.write_text('#!'+sys.executable+'\nfrom pathlib import Path\n'
+                            f'Path({str(marker)!r}).write_text("started")\n')
+            qemu.chmod(0o755)
             source = (Path(__file__).resolve().parents[2]/'tools/kvm_guest/__init__.py').read_text()
             source = source.replace("Path('/proc/meminfo')", f'Path({str(memory)!r})')
             source = source.replace('time.sleep(10)', 'time.sleep(.01)')
@@ -63,9 +74,7 @@ class GuestLifecycle(unittest.TestCase):
             # when their imported GuestProcess has no memory-start check.
             command = [sys.executable, str(script), '--owned-exec', str(os.getpid()),
                        'timeout', '--signal=TERM', '--kill-after=5s', '2s',
-                       sys.executable, str(script), '--owned-exec', '0',
-                       sys.executable, '-c',
-                       f'from pathlib import Path; Path({str(marker)!r}).write_text("started")']
+                       sys.executable, str(script), '--owned-exec-direct', '0', str(qemu)]
             child = subprocess.Popen(command, stdout=subprocess.PIPE,
                                      stderr=subprocess.PIPE, start_new_session=True)
             try:
@@ -97,11 +106,11 @@ class GuestLifecycle(unittest.TestCase):
                 f'sys.path.insert(0,{str(Path(__file__).resolve().parents[2])!r}); '
                 'from tools.kvm_guest import GuestProcess; '
                 f'p=GuestProcess([sys.executable,"-c",'
-                f'"import os,time; from pathlib import Path; Path({str(pidfile)!r}).write_text(str(os.getpid())); time.sleep(60)"],timeout=60); '
+                f'"import os,time; from pathlib import Path; Path({str(pidfile)!r}).write_text(str(os.getpid()) + chr(10)); time.sleep(60)"],timeout=60); '
                 'p.wait()')
             controller = subprocess.Popen([sys.executable, '-c', controller_code])
             try:
-                until(pidfile.exists)
+                until(lambda: pid_record_ready(pidfile))
                 guest_pid = int(pidfile.read_text())
                 # timeout is the direct parent of the guest.
                 timeout_pid = int(Path(f'/proc/{guest_pid}/status').read_text().split('PPid:')[1].split()[0])
@@ -115,14 +124,14 @@ class GuestLifecycle(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             pidfile = Path(tmp) / 'pid'
             code = ('import os,time; from pathlib import Path; '
-                    f'Path({str(pidfile)!r}).write_text(str(os.getpid())); '
+                    f'Path({str(pidfile)!r}).write_text(str(os.getpid()) + chr(10)); '
                     'time.sleep(60)')
             argv = [sys.executable, str(Path(__file__).resolve().parents[2]/'tools/kvm_guest/__init__.py'),
                     '--timeout', '60', sys.executable, '-c', code]
             # The trailing command keeps the shell as the real controller.
             controller = subprocess.Popen(['sh', '-c', shlex.join(argv) + '; :'])
             try:
-                until(pidfile.exists)
+                until(lambda: pid_record_ready(pidfile))
                 guest_pid = int(pidfile.read_text())
                 timeout_pid = int(Path(f'/proc/{guest_pid}/status').read_text()
                                   .split('PPid:')[1].split()[0])
@@ -137,7 +146,7 @@ class GuestLifecycle(unittest.TestCase):
             pidfile = Path(tmp) / 'pid'
             child = GuestProcess(['sh', '-c', f'sleep 60 & echo $! > {pidfile}; wait'], timeout=60)
             try:
-                until(pidfile.exists)
+                until(lambda: pid_record_ready(pidfile))
                 descendant = int(pidfile.read_text())
                 child.terminate(); child.wait(timeout=5)
                 until(lambda: not alive(descendant))
