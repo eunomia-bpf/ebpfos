@@ -25,6 +25,8 @@ def main():
     parser.add_argument('--count', type=int, default=256)
     parser.add_argument('--start', type=int, default=0)
     parser.add_argument('--jobs', type=int, default=2)
+    parser.add_argument('--baseline', type=Path, help='retain an already measured separate-path run')
+    parser.add_argument('--select', help='comma-separated real unit IDs for a focused replay')
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     popen, lower, invoke = subprocess.Popen, runner.lower, runner.invoke
@@ -32,12 +34,24 @@ def main():
 
     def selected(command, *a, **kw):
         if str(command[0]) == str(args.compiler.resolve()/'units'):
-            command = [*command, '--start='+str(args.start), '--count='+str(args.count)]
+            selection = (['--select='+args.select] if args.select else
+                         ['--start='+str(args.start), '--count='+str(args.count)])
+            command = [*command, *selection]
         return popen(command, *a, **kw)
 
     records, metrics = {}, {}
+    folders = {variant: args.output/variant for variant in ('separate', 'combined')}
+    if args.baseline:
+        folders['separate'] = args.baseline.resolve()
     for variant in ('separate', 'combined'):
-        folder = args.output/variant
+        folder = folders[variant]
+        if variant == 'separate' and args.baseline:
+            records[variant] = json.loads((folder/'compilation.json').read_text())
+            if args.select:
+                selected_ids = set(args.select.split(','))
+                records[variant] = [row for row in records[variant] if row['id'] in selected_ids]
+            metrics[variant] = json.loads((folder/'compilation-metrics.json').read_text())
+            continue
         seconds = defaultdict(float)
         lock = threading.Lock()
 
@@ -81,7 +95,7 @@ def main():
         objects_equal = (Path(before['object']).read_bytes() == Path(after['object']).read_bytes()
                          if before['object'] and after['object'] else before['object'] == after['object'])
         def normalized(row, variant):
-            return {key: (str(value).replace(str(args.output/variant), '$OUTPUT')
+            return {key: (str(value).replace(str(folders[variant]), '$OUTPUT')
                           if isinstance(value, str) else value)
                     for key, value in row.items() if key != 'object'}
         comparisons.append(dict(id=before['id'], function=before['function'],

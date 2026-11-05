@@ -681,7 +681,8 @@ def lower_pipeline(build, source, work, logdir, planned):
     plugins = dict.fromkeys(p for _, names, _ in planned for p in names)
     # Preserve each module/function pass-manager boundary. The O2 extension
     # plugins keep their original registration order (memory, cttz, returns).
-    passes = ','.join('module('+passes+')' for _, _, passes in planned)
+    # Separate opt invocations started every stage with fresh analyses.
+    passes = ','.join('module('+passes+'),invalidate<all>' for _, _, passes in planned)
     output = final_lowered_unit(work, planned)
     command = ['opt-18', *['-load-pass-plugin='+str(build/(p+'.so')) for p in plugins],
                '-passes='+passes, source, '-o', output]
