@@ -1,0 +1,11 @@
+image,symbol,elf_bytes,clear_primitive_bytes_equal
+native,kernel_init_pages,64,
+native,__clear_pages_unrolled,58,True
+native,copy_mm,315,
+native,copy_process,3936,
+native,handle_mm_fault,6816,
+aot,kernel_init_pages,169,
+aot,__clear_pages_unrolled,58,True
+aot,copy_mm,440,
+aot,copy_process,4856,
+aot,handle_mm_fault,9238,

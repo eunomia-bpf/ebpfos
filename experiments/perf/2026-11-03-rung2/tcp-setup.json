@@ -1,0 +1,36 @@
+{
+  "observed_utc": "2026-11-03T03:37:12.387790+00:00",
+  "upstream": {
+    "netperf": "afc51ff9764741da4ed6702651fba9d9c23f8557",
+    "lmbench": "27b43aeec9dc0bb45f420388c78e42dde4c23bf0"
+  },
+  "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "host_boot_id": "c0563a71-0de8-48b4-ac17-c576bc815757",
+  "cpu": "AMD EPYC 7R12 48-Core Processor",
+  "visible_cpus": "16",
+  "host_peer": [
+    "/workspaces/perf-inputs/2026-11-03-rung2/tools/netserver",
+    "-D",
+    "-4",
+    "-L",
+    "127.0.0.1",
+    "-p",
+    "12865"
+  ],
+  "netperf_build": "./autogen.sh; ./configure LDFLAGS=-static; make -j4",
+  "lmbench_build": "make -C src CC=gcc O=../bin/perf CFLAGS=\"-O2 -static -fcommon -I/var/tmp/perf-upstream-20261103/tirpc/usr/include/tirpc\" LDLIBS=-lm ../bin/perf/lat_proc ../bin/perf/hello",
+  "lmbench_id": "$Id$",
+  "benchmark_sources_modified": false,
+  "kernel_built": false,
+  "plan_review": "Fresh reviewer admitted the plan; host control listener-only binding and sample-share interpretation corrected before preflight. No remaining blockers.",
+  "completed_preflight_generated_retirement": {
+    "observed_utc": "2026-11-03T03:56:11.568072+00:00",
+    "bytes": 2834,
+    "files": 12,
+    "roots": [
+      "/workspaces/perf-inputs/2026-11-03-rung2/preflight-tcp",
+      "/workspaces/perf-inputs/2026-11-03-rung2/preflight-perf-2026-11-03-process",
+      "/workspaces/perf-inputs/2026-11-03-rung2/count-preflight"
+    ]
+  }
+}

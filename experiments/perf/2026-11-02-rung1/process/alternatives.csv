@@ -1,0 +1,5 @@
+image,symbol,site_offset,feature,flags,instruction_bytes,replacement_bytes,replacement
+native,kernel_init_pages,44,112,0,7,7,48c1e903f348ab
+native,kernel_init_pages,44,297,0,7,2,f3aa
+aot,kernel_init_pages,99,112,0,7,7,48c1e903f348ab
+aot,kernel_init_pages,99,297,0,7,2,f3aa

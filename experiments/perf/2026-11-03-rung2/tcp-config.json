@@ -1,0 +1,405 @@
+{
+  "workloads": [
+    {
+      "name": "busybox-batch256",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/busybox-batch256.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "i=0; while [ \"$i\" -lt 256 ]; do /bin/busybox sh -c 'echo EBPFOS | /bin/busybox cat; /bin/busybox printf '\"'\"'3\\n1\\n2\\n'\"'\"' | /bin/busybox sort -n'; i=$((i+1)); done"
+      ],
+      "operations": 256,
+      "unit": "complete-job"
+    },
+    {
+      "name": "virtio-batch256",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/virtio-batch256.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "i=0; while [ \"$i\" -lt 256 ]; do /bin/busybox sh -ec 'test -c /dev/hvc0; /bin/busybox printf EBPFOS-VIRTIO-CONSOLE > /dev/hvc0; test -b /dev/vda; /bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null; /bin/busybox printf '\"'\"'db2df387283d23e1200249f339996ae9b5c42942b20f832789b7efeebefd2ae2  /tmp/block-head\\n'\"'\"' | /bin/busybox sha256sum -c -; /bin/busybox cat /sys/block/vda/size'; i=$((i+1)); done"
+      ],
+      "operations": 256,
+      "unit": "complete-job"
+    },
+    {
+      "name": "openssl-file-cycle",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/openssl-file-cycle.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "i=0; while [ \"$i\" -lt 32 ]; do /openssl enc -aes-256-ctr -K 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f -iv 000102030405060708090a0b0c0d0e0f -in /corpus.txt -out /tmp/encrypted; /bin/busybox cmp /cipher.expected /tmp/encrypted; /openssl enc -d -aes-256-ctr -K 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f -iv 000102030405060708090a0b0c0d0e0f -in /tmp/encrypted -out /tmp/decrypted; /bin/busybox cmp /corpus.txt /tmp/decrypted; echo openssl-ok; i=$((i+1)); done"
+      ],
+      "operations": 32,
+      "unit": "application-job"
+    },
+    {
+      "name": "git-no-index-diff",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/git-no-index-diff.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "i=0; while [ \"$i\" -lt 8 ]; do rc=0; /git diff --no-index --numstat -- /corpus.txt /modified.expected > /tmp/diff.stdout || rc=$?; echo \"$rc\" >> /output/git-diff.returncodes; test \"$rc\" = 1; /bin/busybox awk -F '\\t' 'NR==1 && NF==3 && $1==9376 && $2==9376 {ok=1} END {exit !(ok && NR==1)}' /tmp/diff.stdout; /bin/busybox cat /tmp/diff.stdout; i=$((i+1)); done"
+      ],
+      "operations": 8,
+      "unit": "application-job"
+    },
+    {
+      "name": "bzip2-roundtrip",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/bzip2-roundtrip.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "i=0; while [ \"$i\" -lt 4 ]; do /bin/busybox bzip2 -c /corpus.txt > /tmp/corpus.bz2; /bin/busybox bunzip2 -c /tmp/corpus.bz2 > /tmp/bunzip.out; /bin/busybox cmp /corpus.txt /tmp/bunzip.out; echo bzip2-ok; i=$((i+1)); done"
+      ],
+      "operations": 4,
+      "unit": "application-job"
+    },
+    {
+      "name": "gzip-roundtrip",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/gzip-roundtrip.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "i=0; while [ \"$i\" -lt 8 ]; do /bin/busybox gzip -nc /corpus.txt > /tmp/app.gz; /bin/busybox gzip -dc /tmp/app.gz > /tmp/app.out; /bin/busybox cmp /corpus.txt /tmp/app.out; echo gzip-ok; i=$((i+1)); done"
+      ],
+      "operations": 8,
+      "unit": "complete-job"
+    },
+    {
+      "name": "archive-tree",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/archive-tree.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "i=0; while [ \"$i\" -lt 4 ]; do /bin/busybox tar -cf /tmp/app.tar -C /app-tree .; /bin/busybox rm -rf /tmp/app-unpack; /bin/busybox mkdir /tmp/app-unpack; /bin/busybox tar -xf /tmp/app.tar -C /tmp/app-unpack; /bin/busybox diff -r /app-tree /tmp/app-unpack; echo archive-ok; i=$((i+1)); done"
+      ],
+      "operations": 4,
+      "unit": "complete-job"
+    },
+    {
+      "name": "sort-uniq",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/sort-uniq.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "i=0; while [ \"$i\" -lt 8 ]; do /bin/busybox sort /corpus.txt > /tmp/app.sorted; /bin/busybox cmp /sorted.expected /tmp/app.sorted; /bin/busybox uniq -c /tmp/app.sorted | /bin/busybox awk '{rows++;total+=$1} END {if(rows!=4096 || total!=65536) exit 1; print rows,total}'; i=$((i+1)); done"
+      ],
+      "operations": 8,
+      "unit": "complete-job"
+    },
+    {
+      "name": "log-query",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/log-query.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "i=0; while [ \"$i\" -lt 8 ]; do /bin/busybox awk '$2==\"status=500\" {count++; bytes+=substr($3,7)} END {print count,bytes}' /corpus.txt > /tmp/app.query; /bin/busybox cmp /query.expected /tmp/app.query; /bin/busybox cat /tmp/app.query; i=$((i+1)); done"
+      ],
+      "operations": 8,
+      "unit": "complete-job"
+    },
+    {
+      "name": "http",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/http.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "/bin/busybox mkdir -p /tmp/perf-http; echo ebpfos-http-roundtrip > /tmp/perf-http/index.html; /bin/busybox ifconfig lo 127.0.0.1 up; /bin/busybox httpd -p 127.0.0.1:8080 -h /tmp/perf-http; trap '/bin/busybox killall httpd 2>/dev/null || :' EXIT; /bin/busybox wget -q -O /tmp/perf-http/fetched http://127.0.0.1:8080/index.html; /bin/busybox cmp /tmp/perf-http/index.html /tmp/perf-http/fetched; echo http-ok"
+      ]
+    },
+    {
+      "name": "http-bulk",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/http-bulk.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "/bin/busybox ifconfig lo 127.0.0.1 up\n/bin/busybox httpd -p 127.0.0.1:18081 -h /www\ntrap '/bin/busybox killall httpd 2>/dev/null || :' EXIT\ni=0\nwhile [ \"$i\" -lt 8 ]; do\n /bin/busybox wget -q -O /tmp/download http://127.0.0.1:18081/payload\n /bin/busybox cmp /www/payload /tmp/download\n i=$((i+1))\ndone\necho HTTP-8x8MiB-OK\n"
+      ],
+      "operations": 8,
+      "unit": "8MiB-response"
+    },
+    {
+      "name": "http-small-batch",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/http-small-batch.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "/bin/busybox ifconfig lo 127.0.0.1 up\n/bin/busybox mkdir -p /tmp/http-batch\n/bin/busybox printf 'ebpfos-http-roundtrip\\n' > /tmp/http-batch/index.html\n/bin/busybox httpd -p 127.0.0.1:18082 -h /tmp/http-batch\ntrap '/bin/busybox killall httpd 2>/dev/null || :' EXIT\ni=0\nwhile [ \"$i\" -lt 64 ]; do\n /bin/busybox wget -q -O /tmp/small-response http://127.0.0.1:18082/\n /bin/busybox cmp /tmp/http-batch/index.html /tmp/small-response\n i=$((i+1))\ndone\necho HTTP-64x22bytes-OK\n"
+      ],
+      "operations": 64,
+      "unit": "22-byte-response"
+    },
+    {
+      "name": "tcp-loopback-stream",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/tcp-loopback-stream.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "/netserver -4 -L 127.0.0.1 -p 12866 > /output/tcp-loopback-stream.server 2>&1\ntrap '/bin/busybox killall netserver 2>/dev/null || :' EXIT\n/bin/busybox cat /proc/net/dev > /output/tcp-loopback-stream.net-before\n/netperf -4 -H 127.0.0.1 -p 12866 -P 0 -l -1073741824 -t TCP_STREAM -f m -- -o THROUGHPUT,THROUGHPUT_UNITS,ELAPSED_TIME,LOCAL_BYTES_SENT,REMOTE_BYTES_RECVD,LOCAL_SEND_CALLS,REMOTE_RECV_CALLS,REQUEST_SIZE,RESPONSE_SIZE,MEAN_LATENCY,MIN_LATENCY,MAX_LATENCY,P50_LATENCY,P99_LATENCY,STDDEV_LATENCY > /output/tcp-loopback-stream.netperf 2> /output/tcp-loopback-stream.netperf.stderr\n/bin/busybox cat /proc/net/dev > /output/tcp-loopback-stream.net-after\n/bin/busybox awk -F ',' 'NR==1 {if ($1+0>0 && $3+0>0) ok=1} END {exit !(ok && NR==1)}' /output/tcp-loopback-stream.netperf\necho tcp-loopback-stream-ok\n"
+      ],
+      "netperf_command": [
+        "/netperf",
+        "-4",
+        "-H",
+        "127.0.0.1",
+        "-p",
+        "12866",
+        "-P",
+        "0",
+        "-l",
+        "-1073741824",
+        "-t",
+        "TCP_STREAM",
+        "-f",
+        "m",
+        "--",
+        "-o",
+        "THROUGHPUT,THROUGHPUT_UNITS,ELAPSED_TIME,LOCAL_BYTES_SENT,REMOTE_BYTES_RECVD,LOCAL_SEND_CALLS,REMOTE_RECV_CALLS,REQUEST_SIZE,RESPONSE_SIZE,MEAN_LATENCY,MIN_LATENCY,MAX_LATENCY,P50_LATENCY,P99_LATENCY,STDDEV_LATENCY"
+      ],
+      "route": "loopback",
+      "metric": "Mbit/s",
+      "operations": 1073741824
+    },
+    {
+      "name": "tcp-loopback-rr",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/tcp-loopback-rr.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "/netserver -4 -L 127.0.0.1 -p 12866 > /output/tcp-loopback-rr.server 2>&1\ntrap '/bin/busybox killall netserver 2>/dev/null || :' EXIT\n/bin/busybox cat /proc/net/dev > /output/tcp-loopback-rr.net-before\n/netperf -4 -H 127.0.0.1 -p 12866 -P 0 -l -65536 -t TCP_RR -j -- -o THROUGHPUT,THROUGHPUT_UNITS,ELAPSED_TIME,LOCAL_BYTES_SENT,REMOTE_BYTES_RECVD,LOCAL_SEND_CALLS,REMOTE_RECV_CALLS,REQUEST_SIZE,RESPONSE_SIZE,MEAN_LATENCY,MIN_LATENCY,MAX_LATENCY,P50_LATENCY,P99_LATENCY,STDDEV_LATENCY -r 1,1 > /output/tcp-loopback-rr.netperf 2> /output/tcp-loopback-rr.netperf.stderr\n/bin/busybox cat /proc/net/dev > /output/tcp-loopback-rr.net-after\n/bin/busybox awk -F ',' 'NR==1 {if ($1+0>0 && $3+0>0) ok=1} END {exit !(ok && NR==1)}' /output/tcp-loopback-rr.netperf\necho tcp-loopback-rr-ok\n"
+      ],
+      "netperf_command": [
+        "/netperf",
+        "-4",
+        "-H",
+        "127.0.0.1",
+        "-p",
+        "12866",
+        "-P",
+        "0",
+        "-l",
+        "-65536",
+        "-t",
+        "TCP_RR",
+        "-j",
+        "--",
+        "-o",
+        "THROUGHPUT,THROUGHPUT_UNITS,ELAPSED_TIME,LOCAL_BYTES_SENT,REMOTE_BYTES_RECVD,LOCAL_SEND_CALLS,REMOTE_RECV_CALLS,REQUEST_SIZE,RESPONSE_SIZE,MEAN_LATENCY,MIN_LATENCY,MAX_LATENCY,P50_LATENCY,P99_LATENCY,STDDEV_LATENCY",
+        "-r",
+        "1,1"
+      ],
+      "route": "loopback",
+      "metric": "transactions/s and usec request/response",
+      "operations": 65536
+    },
+    {
+      "name": "tcp-virtio-stream",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/tcp-virtio-stream.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "/bin/busybox cat /proc/net/dev > /output/tcp-virtio-stream.net-before\n/netperf -4 -H 10.0.2.2 -p 12865 -P 0 -l -1073741824 -t TCP_STREAM -f m -- -o THROUGHPUT,THROUGHPUT_UNITS,ELAPSED_TIME,LOCAL_BYTES_SENT,REMOTE_BYTES_RECVD,LOCAL_SEND_CALLS,REMOTE_RECV_CALLS,REQUEST_SIZE,RESPONSE_SIZE,MEAN_LATENCY,MIN_LATENCY,MAX_LATENCY,P50_LATENCY,P99_LATENCY,STDDEV_LATENCY > /output/tcp-virtio-stream.netperf 2> /output/tcp-virtio-stream.netperf.stderr\n/bin/busybox cat /proc/net/dev > /output/tcp-virtio-stream.net-after\n/bin/busybox awk -F ',' 'NR==1 {if ($1+0>0 && $3+0>0) ok=1} END {exit !(ok && NR==1)}' /output/tcp-virtio-stream.netperf\necho tcp-virtio-stream-ok\n"
+      ],
+      "netperf_command": [
+        "/netperf",
+        "-4",
+        "-H",
+        "10.0.2.2",
+        "-p",
+        "12865",
+        "-P",
+        "0",
+        "-l",
+        "-1073741824",
+        "-t",
+        "TCP_STREAM",
+        "-f",
+        "m",
+        "--",
+        "-o",
+        "THROUGHPUT,THROUGHPUT_UNITS,ELAPSED_TIME,LOCAL_BYTES_SENT,REMOTE_BYTES_RECVD,LOCAL_SEND_CALLS,REMOTE_RECV_CALLS,REQUEST_SIZE,RESPONSE_SIZE,MEAN_LATENCY,MIN_LATENCY,MAX_LATENCY,P50_LATENCY,P99_LATENCY,STDDEV_LATENCY"
+      ],
+      "route": "virtio",
+      "metric": "Mbit/s",
+      "operations": 1073741824
+    },
+    {
+      "name": "tcp-virtio-rr",
+      "argv": [
+        "/bin/busybox",
+        "time",
+        "-f",
+        "%e,%U,%S,%w,%c,%F,%R",
+        "-o",
+        "/output/tcp-virtio-rr.metrics",
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "/bin/busybox cat /proc/net/dev > /output/tcp-virtio-rr.net-before\n/netperf -4 -H 10.0.2.2 -p 12865 -P 0 -l -65536 -t TCP_RR -j -- -o THROUGHPUT,THROUGHPUT_UNITS,ELAPSED_TIME,LOCAL_BYTES_SENT,REMOTE_BYTES_RECVD,LOCAL_SEND_CALLS,REMOTE_RECV_CALLS,REQUEST_SIZE,RESPONSE_SIZE,MEAN_LATENCY,MIN_LATENCY,MAX_LATENCY,P50_LATENCY,P99_LATENCY,STDDEV_LATENCY -r 1,1 > /output/tcp-virtio-rr.netperf 2> /output/tcp-virtio-rr.netperf.stderr\n/bin/busybox cat /proc/net/dev > /output/tcp-virtio-rr.net-after\n/bin/busybox awk -F ',' 'NR==1 {if ($1+0>0 && $3+0>0) ok=1} END {exit !(ok && NR==1)}' /output/tcp-virtio-rr.netperf\necho tcp-virtio-rr-ok\n"
+      ],
+      "netperf_command": [
+        "/netperf",
+        "-4",
+        "-H",
+        "10.0.2.2",
+        "-p",
+        "12865",
+        "-P",
+        "0",
+        "-l",
+        "-65536",
+        "-t",
+        "TCP_RR",
+        "-j",
+        "--",
+        "-o",
+        "THROUGHPUT,THROUGHPUT_UNITS,ELAPSED_TIME,LOCAL_BYTES_SENT,REMOTE_BYTES_RECVD,LOCAL_SEND_CALLS,REMOTE_RECV_CALLS,REQUEST_SIZE,RESPONSE_SIZE,MEAN_LATENCY,MIN_LATENCY,MAX_LATENCY,P50_LATENCY,P99_LATENCY,STDDEV_LATENCY",
+        "-r",
+        "1,1"
+      ],
+      "route": "virtio",
+      "metric": "transactions/s and usec request/response",
+      "operations": 65536
+    }
+  ],
+  "extra_qemu_args": [
+    "-device",
+    "virtio-serial-pci",
+    "-chardev",
+    "null,id=rungconsole",
+    "-device",
+    "virtconsole,chardev=rungconsole",
+    "-drive",
+    "if=virtio,format=raw,file=/workspaces/perf-inputs/2026-11-03-rung2/virtio-block.raw,readonly=on",
+    "-netdev",
+    "user,id=rungnet",
+    "-device",
+    "virtio-net-pci,netdev=rungnet"
+  ],
+  "memory_mib": 2048,
+  "timeout_seconds": 1800,
+  "native_image": "/workspaces/perf-inputs/2026-11-03-rung2/native.bzImage",
+  "aot_image": "/workspaces/perf-inputs/2026-11-03-rung2/aot.bzImage",
+  "inputs": "/workspaces/IMAGE-inputs/02-network-current-v6/aot-inputs",
+  "scope": "Current matched network native oracle versus complete source-backed AOT image after production export/link; no identity substitution or selected-body image.",
+  "mode": "aot",
+  "cycles": 5,
+  "files": {
+    "www/payload": "/workspaces/perf-inputs/2026-11-03-rung2/payload.bin",
+    "corpus.txt": "/workspaces/perf-inputs/2026-11-02-rung1/applications/corpus.txt",
+    "modified.expected": "/workspaces/perf-inputs/2026-11-02-rung1/applications/extended/modified.expected",
+    "openssl": "/workspaces/perf-inputs/2026-11-02-rung1/applications/extended/openssl",
+    "lib/x86_64-linux-gnu/libssl.so.3": "/workspaces/perf-inputs/2026-11-02-rung1/applications/extended/lib/x86_64-linux-gnu/libssl.so.3",
+    "lib/x86_64-linux-gnu/libcrypto.so.3": "/workspaces/perf-inputs/2026-11-02-rung1/applications/extended/lib/x86_64-linux-gnu/libcrypto.so.3",
+    "lib/x86_64-linux-gnu/libc.so.6": "/workspaces/perf-inputs/2026-11-02-rung1/applications/extended/lib/x86_64-linux-gnu/libc.so.6",
+    "lib64/ld-linux-x86-64.so.2": "/workspaces/perf-inputs/2026-11-02-rung1/applications/extended/lib64/ld-linux-x86-64.so.2",
+    "git": "/workspaces/perf-inputs/2026-11-02-rung1/applications/extended/git",
+    "lib/x86_64-linux-gnu/libpcre2-8.so.0": "/workspaces/perf-inputs/2026-11-02-rung1/applications/extended/lib/x86_64-linux-gnu/libpcre2-8.so.0",
+    "lib/x86_64-linux-gnu/libz.so.1": "/workspaces/perf-inputs/2026-11-02-rung1/applications/extended/lib/x86_64-linux-gnu/libz.so.1",
+    "cipher.expected": "/workspaces/perf-inputs/2026-11-02-rung1/applications/extended/cipher.expected",
+    "sorted.expected": "/workspaces/perf-inputs/2026-11-02-rung1/applications/sorted.expected",
+    "query.expected": "/workspaces/perf-inputs/2026-11-02-rung1/applications/query.expected",
+    "tree.tar": "/workspaces/perf-inputs/2026-11-02-rung1/applications/tree.tar",
+    "low-level": "/workspaces/perf-inputs/2026-11-02-rung1/applications/low-level",
+    "netperf": "/workspaces/perf-inputs/2026-11-03-rung2/tools/netperf",
+    "netserver": "/workspaces/perf-inputs/2026-11-03-rung2/tools/netserver"
+  },
+  "setup": [
+    "/bin/busybox ifconfig lo 127.0.0.1 up",
+    "/bin/busybox ifconfig eth0 10.0.2.15 netmask 255.255.255.0 up",
+    "/bin/busybox readlink /sys/class/net/eth0/device/driver > /output/eth0-driver",
+    "/bin/busybox mkdir /app-tree",
+    "/bin/busybox tar -xf /tree.tar -C /app-tree"
+  ]
+}
