@@ -1,5 +1,5 @@
 """E4 real fio strided-read policy through the existing E7 scoped publisher."""
-import argparse, csv, json, os, re, shutil, subprocess, sys, tarfile, urllib.request
+import argparse, csv, gzip, io, json, os, re, shutil, subprocess, sys, tarfile, urllib.request
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[4]
 sys.path.insert(0,str(ROOT))
@@ -127,9 +127,9 @@ def summarize():
     rows=[]
     for folder in sorted(RAW.glob('boot-*')):
         _,cycle,kernel=folder.name.split('-')
-        output=folder/'guest/output'
-        for record in csv.DictReader((output/'device.csv').open()):
-            fio=json.loads((output/f"fio-{record['rep']}-{record['mode']}-{record['tenant']}.json").read_text())['jobs'][0]
+        output=folder/'guest'
+        for record in csv.DictReader(io.StringIO(gzip.decompress((output/'device.csv.gz').read_bytes()).decode())):
+            fio=json.loads(gzip.decompress((output/f"fio-{record['rep']}-{record['mode']}-{record['tenant']}.json.gz").read_bytes()))['jobs'][0]
             rows.append(dict(cycle=cycle,kernel=kernel,**record,
                 fio_read_runtime_ms=fio['read']['runtime'],
                 fio_read_bytes=fio['read']['io_bytes'],fio_error=fio['error']))
