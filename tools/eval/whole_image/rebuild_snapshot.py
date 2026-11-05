@@ -5,19 +5,155 @@ Each command can name a different committed source revision. Canonical inputs
 are borrowed; only source trees and generated tools occupy node scratch.
 """
 import argparse
+import fcntl
 from concurrent.futures import ThreadPoolExecutor
 import gzip
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import re
 import shutil
 import subprocess
 import tarfile
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[3]
 SOURCE = re.compile(r'/workspaces/repository/\.build/.*?/sources/([0-9a-f]{40})/')
+
+
+def snapshot(root, revision, destination, patches=(), kernel_patches=()):
+    """Export immutable job sources and return ``(source_path, source_state)``.
+
+    Patch files are read once and applied to private Git indexes, never to the
+    shared checkout. Submodules come from their recorded commits, recursively.
+    The dedicated destination is published only after all sources are ready;
+    reentry accepts the same inputs and never repairs a live source tree.
+    """
+    root, destination = Path(root).resolve(), Path(destination).resolve()
+    destination.parent.mkdir(parents=True, exist_ok=True)
+
+    def git(repository, *args, data=None, env=None):
+        return subprocess.check_output(['git', '-C', str(repository), *args],
+                                       input=data, env=env)
+
+    def patched_tree(repository, commit, files):
+        records = []
+        with tempfile.TemporaryDirectory(prefix='ebpfos-index-') as temporary:
+            env = dict(os.environ, GIT_INDEX_FILE=str(Path(temporary)/'index'))
+            git(repository, 'read-tree', commit, env=env)
+            for index, path in enumerate(files):
+                data = Path(path).read_bytes()
+                git(repository, 'apply', '--cached', '--whitespace=nowarn', '-', data=data, env=env)
+                records.append((dict(sha256=hashlib.sha256(data).hexdigest(), bytes=len(data)), data))
+            tree = git(repository, 'write-tree', env=env).decode().strip()
+        return tree, records
+
+    commit = git(root, 'rev-parse', '--verify', '--end-of-options', str(revision)+'^{commit}').decode().strip()
+    tree, parent_patches = patched_tree(root, commit, patches)
+    entries = []
+
+    def collect(repository, commit, tree, prefix):
+        entries.append(dict(path=prefix, commit=commit, tree=tree))
+        for row in git(repository, 'ls-tree', '-rz', tree).split(b'\0'):
+            if not row:
+                continue
+            header, name = row.split(b'\t', 1)
+            mode, kind, oid = header.split()
+            if mode != b'160000':
+                continue
+            name, oid = os.fsdecode(name), oid.decode()
+            child = repository/name
+            child_tree = oid+'^{tree}'
+            child_patches = []
+            if not prefix and name == 'kernel':
+                child_tree, child_patches = patched_tree(child, oid, kernel_patches)
+            child_tree = git(child, 'rev-parse', child_tree).decode().strip()
+            collect(child, oid, child_tree, str(Path(prefix)/name))
+            if not prefix and name == 'kernel':
+                kernel_records.extend(child_patches)
+
+    kernel_records = []
+    collect(root, commit, tree, '')
+    if kernel_patches and not any(row['path'] == 'kernel' for row in entries):
+        raise ValueError('kernel patches require a pinned kernel submodule')
+    request = dict(repository=dict(commit=commit, tree=tree,
+                   patches=[row for row, data in parent_patches]),
+                   submodules=entries[1:],
+                   kernel_patches=[row for row, data in kernel_records])
+    state = dict(schema=1, **request, source=str(destination/'source'),
+                 generated=str(destination/'generated'))
+    kernel = next((row for row in entries if row['path'] == 'kernel'), None)
+    if kernel:
+        state['kernel'] = dict(kernel, patches=request['kernel_patches'])
+
+    def discard(path):
+        # Only our unpublished staging directory; never traverse output links.
+        for directory, dirs, files in os.walk(path):
+            os.chmod(directory, 0o700)
+        shutil.rmtree(path)
+
+    with destination.with_name(destination.name+'.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if destination.exists():
+            existing = json.loads((destination/'source-state.json').read_text())
+            if existing != state:
+                raise ValueError('snapshot destination already has different inputs: '+str(destination))
+            return destination/'source', existing
+        prefix = '.'+destination.name+'.snapshot-'
+        for leftover in destination.parent.glob(prefix+'*'):
+            if leftover.is_dir() and not leftover.is_symlink():
+                discard(leftover)
+        temporary = Path(tempfile.mkdtemp(prefix=prefix, dir=destination.parent))
+        try:
+            source = temporary/'source'
+            source.mkdir()
+            for entry in entries:
+                repository = root/entry['path']
+                target = source/entry['path']
+                target.mkdir(parents=True, exist_ok=True)
+                process = subprocess.Popen(['git', '-C', str(repository), 'archive', entry['tree']],
+                                           stdout=subprocess.PIPE)
+                try:
+                    with tarfile.open(fileobj=process.stdout, mode='r|') as archive:
+                        archive.extractall(target, filter='data')
+                finally:
+                    process.stdout.close()
+                    status = process.wait()
+                if status:
+                    raise subprocess.CalledProcessError(status, process.args)
+            for label, records in [('repository', parent_patches), ('kernel', kernel_records)]:
+                for index, (record, data) in enumerate(records):
+                    path = temporary/'patches'/label/(str(index)+'.patch')
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(data)
+            generated = temporary/'generated'
+            generated.mkdir()
+            for name in ('.build', 'results'):
+                path = source/name
+                output = generated/name
+                if path.exists() or path.is_symlink():
+                    path.rename(output)
+                else:
+                    output.mkdir()
+                path.symlink_to(destination/'generated'/name, target_is_directory=True)
+            for directory, dirs, files in os.walk(source, followlinks=False):
+                for name in files:
+                    path = Path(directory)/name
+                    if not path.is_symlink():
+                        path.chmod(path.stat().st_mode & ~0o222)
+                os.chmod(directory, Path(directory).stat().st_mode & ~0o222)
+            (temporary/'source-state.json').write_text(json.dumps(state, indent=2)+'\n')
+            (temporary/'source-state.json').chmod(0o444)
+            if (temporary/'patches').exists():
+                for path in (temporary/'patches').rglob('*'):
+                    path.chmod(0o555 if path.is_dir() else 0o444)
+            temporary.rename(destination)
+        finally:
+            if temporary.exists():
+                discard(temporary)
+    return destination/'source', state
 
 
 def read(path):
