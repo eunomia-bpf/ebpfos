@@ -2537,3 +2537,38 @@ Next is resuming the complete matching Source build from its keyed journal,
 then full AOT preparation/export/link and the unlocked complete transaction
 with at least12GB available before each heavy phase. Full-image publication,
 restoration, per-scope selection and the M4 definition number remain pending.
+
+
+## Stream Source submissions through active workers, 2026-11-05
+
+The Source controller submitted the entire extractor iterator to the executor
+before collecting any completed result. The executor restricted active threads,
+but its pending-future dictionary and queued row arguments grew with the whole
+corpus. Commit df96a8d2fb consumes another extracted unit only after collecting
+a completed worker result. The existing worker count supplies the submission
+window; no compiler decision, refusal, input selection or default changes.
+Every input is still attempted, and final rows retain extraction order.
+
+The existing header-layout Source KVM check now observes executor submissions
+with one worker and requires the preceding result to have been collected. It
+uses the real compiler, repeats the retained-IR retry, checks the surviving
+SIGKILL receipt and executes the compiled layout in real KVM. It passes37.45s.
+The first invocation failed during pytest setup because the owned basetemp
+parent did not exist; creating that data directory allowed the unchanged test
+to run. Raw receipts are under results/live-scope/current-rungs/source-worker-stream.
+The final retry sampled RSS44929024 bytes; the interrupted receipt sampled
+RSS27295744 bytes. These tiny controls do not establish a whole-image peak
+or explain the operator-reported17.7GB Python victims at06:17/06:28UTC.
+The Workspace cannot read dmesg, and no retained host-PID mapping identifies
+those victims as LIVE. Attribution remains unknown.
+
+Workspace startup was complete before this test: the Coder agent and toolchain
+were running and no envbuilder/package installer remained. No complete Source
+job was started in this step. The operator now requires LIVE whole-image
+Source invocations to use at most six workers, with at least12GB available
+before starting beside rung1. Its queue-owned eight-worker job was untouched.
+Owned test scratch is removed after retaining the receipts. The production
+diff adds seven net lines in the existing module; the existing test adds17.
+No test node, compiler check or new execution layer was added. Next is the
+matching full Source continuation with --jobs6, followed by full AOT export
+and the actual publication/restoration transaction. Full-image M4 remains pending.
