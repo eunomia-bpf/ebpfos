@@ -4143,3 +4143,45 @@ rung6 to release the test lock). Two repairs are mine, stated above
 Conclusion: the launcher regression is closed by DEDUP, both real defects are
 fixed and pushed, and no failure from this window remains unattributed. Handed
 off with raw evidence; own scratch under `/var/tmp` holds no shared state.
+
+## Stripped-IR comparisons and the loop progress guard, November 5
+
+Question: do the three IR-preservation host fixtures and the remaining lit case
+share one cause, and is it a compiler change? `rebaseDebugSubprogram` writes
+`ebpfos.source.scopes`/`ebpfos.source.scope.gaps` beside the revised scope
+(`bb86fb9528`, 11-03 18:26), and plain function metadata survives
+`StripDebugInfo`. All four checks compare a whole module whose only difference
+is that bookkeeping, so the three fixtures abort and `scope/loops.cpp` reports
+its own emitted contract stale on the repeat pass. `test_readonly_kernel_results`
+had already cleared both records (`333ade69fc`), which is the existing
+convention; `ebpfos::stripSourceScopeRecords` now holds it in one place and the
+four comparisons use it. `166012004a`.
+
+Setup: committed main, pinned kernel `9fd47abf4d`, shared toolchain build
+directory. The loops case is not new: `before-lit-failures.log` shows the same
+exit-3 refusal for the same command before DEDUP, and the retained old and new
+`test-scope-loops` binaries reject the same input pair identically, so no newer
+compiler change is needed to explain it. The three fixtures were routed to LIVE
+`234cd85765` in the earlier extract; that routing is corrected there.
+
+| Check | Result | Evidence |
+|---|---|---|
+| Three fixtures before the repair | 3 failed, assertion `executable(*module)==original` / `before==code(*module)` | `followup-20261105T1235Z/ir-preservation.log` |
+| Four fixtures after | 4 passed | `followup-20261105T1235Z/ir-preservation-fixed.log` |
+| Loop-contract lit case after | pass | `followup-20261105T1235Z/loops-case-fixed.log` |
+| Full compiler lit suite | 56 of 56 | `followup-20261105T1235Z/lit-final.log` |
+| `test_compile_class.py`, scope and whole-image host tests | 9 passed, 21 passed | same directory |
+| Full toolchain build | 148 targets, no new warnings | `followup-20261105T1235Z/toolchain-build.log` |
+
+Limits: this is a host-side metadata-comparison repair; it adds no check and
+changes no compiled kernel behavior. The two `aot-view`/`runtime-view` guest
+failures stay retained-input limitations (the bundle disables `CONFIG_CGROUPS`)
+and `aot-entry` stays LIVE's publication work: `transaction.json` reports
+`publication_attempted=true, publication_error=-91, restoration_error=0,
+pipeline_bugs=0, linked_entries=0` with 15 verified and 74 trusted loads, the
+same EPROTOTYPE class already recorded in the LIVE analysis. No guest run was
+repeated here.
+
+Conclusion: one generic convention fixes four host checks, the compiler suite is
+green again, and the remaining three guest failures keep their earlier LIVE
+attribution.
