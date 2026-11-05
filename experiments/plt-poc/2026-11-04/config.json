@@ -368,10 +368,102 @@
       "aot_build_number": 18
     },
     "remaining": {
-      "2": "pending",
       "3": "pending",
       "4": "pending",
       "5": "pending"
+    },
+    "request_selection": {
+      "status": "pass within native io_uring request boundaries; full paper E5 not established",
+      "production_commit": "030a7f912",
+      "raw": "results/plt-poc-2026-11-04/requests-fd-paired",
+      "baseline": "Preserved PLT image #18 before request capture, not stock or the current ptview route",
+      "candidate": "Small AOTDEMO-derived PLT image #22, native build #21",
+      "boots_per_route": 5,
+      "batch": 64,
+      "requests_per_case": 1000000,
+      "candidate_cases_per_boot": 12,
+      "candidate_requests": 60000000,
+      "reference_requests": 5000000,
+      "candidate_native_returns": 47500000,
+      "candidate_selected_returns": 12500000,
+      "unexpected_returns": 0,
+      "threads": 4,
+      "calls_per_thread_per_boot": 1000000,
+      "host_boot_id": "c0563a71-0de8-48b4-ac17-c576bc815757",
+      "pmu_samples": 45,
+      "pmu_errors": 0,
+      "multiplexed_samples": 0,
+      "thread_pmu_windows_not_measured": 20,
+      "pmu_scope": "Whole-guest kernel instructions, excluding user/hypervisor, not an isolated path count",
+      "paired_no_rule_time_delta_ns_per_request": {
+        "median": -197.421962,
+        "minimum": -1140.412116,
+        "maximum": 841.187409,
+        "interpretation": "Shared-host noise; no speedup claim"
+      },
+      "key": {
+        "process": "Kernel TGID of native SQE initializer; task remains its TID",
+        "file_descriptor": "Native descriptor slot, with FIXED_FILE bit shifted by32; U64_MAX for opcodes without native needs_file",
+        "request": "Native cqe.user_data in existing context.binding",
+        "object": "Native io_kiocb identity, not a file address"
+      },
+      "scope": "Capture before native prep; borrow the retained decision for prep, issue and normal/local/fallback request task_work callbacks",
+      "lifetime": "One request lease through native completion cleanup; callback lease permits request recycling during callback; canonical cache owns a reference until rule change",
+      "native_file_operations": "File table, method and per-file binding identities remain at baseline during and after selection",
+      "memory": {
+        "request_before_bytes": 248,
+        "request_after_bytes": 256,
+        "request_added_bytes": 8,
+        "rule_context_bytes": 80,
+        "rule_context_extension_bytes": 16,
+        "temporary_boundary_state_bytes": 16,
+        "canonical_binding_bytes": 72,
+        "per_process_added_bytes": 0,
+        "per_file_added_bytes": 0,
+        "charged_slab_size": "not measured: sysfs io_kiocb attributes absent in both images"
+      },
+      "regressions": {
+        "thread_switch_context": "pass; results/plt-poc-2026-11-04/requests-fd/thread-regression;10.18s",
+        "held_call_reclamation": "pass; results/plt-poc-2026-11-04/requests-fd/held-regression;64 cases,4 held callers;55.00s"
+      },
+      "limits": [
+        "Descriptor-slot semantics are not persistent inode/pathname selection. Fixed-file tables additionally need ring identity to distinguish identical indices.",
+        "SQPOLL captures its native consumer context; the shared-ring producer identity is not observed.",
+        "Application-protocol request identity, synchronous syscall file scopes, and arbitrary derived queued work are not automatically propagated. This does not establish the complete paper E5 workload.",
+        "Native notification shadow requests receive no submitting decision and use NULL/default at covered boundaries; SEND_ZC cleanup was exercised with result-95 and notification flag2, not successful zero-copy transfer.",
+        "Existing interrupt/PF_KTHREAD default dispatch remains. No worker-flag filter, validation policy or new refusal is added.",
+        "Allocation/publication failure relaxes to native choice; it was not fault-injected. A task choice can remain native until another notification.",
+        "Rule evaluation and ownership hooks add per-request work even with no rule. Cost rows are complete request protocols and different native/BPF bodies, not pure selector overhead.",
+        "Rollback/detach costs may include asynchronous stub retirement; first selected requests include lazy publication.",
+        "All kernel changes are option-gated, including original off-mode task_work dispatch. No fresh option-off boot was run in this step.",
+        "Shared-source build includes concurrent lane changes; tested image #22 identifies the execution evidence, not clean-source byte identity."
+      ],
+      "preflight": {
+        "raw": "results/plt-poc-2026-11-04/requests-fd-batch64-preflight",
+        "status": "pass;12M requests",
+        "excluded_timeout": "results/plt-poc-2026-11-04/requests-fd-preflight: original eight-entry protocol exceeded600s",
+        "baseline_batch_evidence": "Eight-entry baseline139182.751345ns/request;64-entry baseline14582.953035ns/request; one-million-request diagnostic runs, excluded from paired cohort"
+      }
+    },
+    "worker_measurement_after_request_capture": {
+      "status": "pass, measured limit",
+      "raw": "results/plt-poc-2026-11-04/request-aware-workers",
+      "boots": 5,
+      "counted_calls": 150000000,
+      "native_calls": 100000000,
+      "selected_calls": 50000000,
+      "other_calls": 0,
+      "pmu_samples": 150,
+      "pmu_errors": 0,
+      "multiplexed_samples": 0,
+      "observations": [
+        "No-rule, rollback and detached callback cells all run native17.",
+        "Selected/reselected fput task_work, inline, io-wq and normal/local request task_work run BPF101.",
+        "SQPOLL callback cells always run native17 because the captured consumer TID does not match this rule, not because of a worker filter.",
+        "PF_IO_WORKER and PF_USER_WORKER are both set on tested io-wq and SQPOLL tasks; USER_WORKER-only execution is not measured.",
+        "Counters observe covered callbacks; an inherited outer worker token is not claimed to have been reset. Ordinary user fput task_work still follows its task choice."
+      ],
+      "limit": "Queued-default guarantee remains a miss. This is one million target calls per callback/request, not one million separate worker requests."
     }
   }
 }

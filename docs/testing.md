@@ -344,16 +344,20 @@ and `prepare` steps, `prepare_version` compiles the committed
 `image_canary_version.c` through the existing BTF/census/codegen path.
 `boots` reuses the container function check with prepared inputs. It compares
 five no-rule baseline boots with five candidate boots, alternating their
-order. Each candidate performs twelve million FSYNC requests in eight-entry
+order. Each candidate performs twelve million FSYNC requests in 64-entry
 batches, including four threads, another process with the inherited FD,
-rollback and detach. The rule compares origin TGID, the process descriptor key (with the native
-fixed-file marker), and request-ID parity. Native `f_op` and its method stay unchanged.
+rollback and detach. The rule compares the native SQE initializer's TGID, the
+process descriptor key (with the native fixed-file marker), and request-ID
+parity. Native `f_op` and its method stay unchanged.
 Sequential cases count kernel instructions on all guest CPUs; concurrent
 thread stress records correctness and elapsed time without overlapping PMU
 windows. These are full request protocols, not isolated selector costs.
+The key denotes a descriptor slot, not a persistent inode or pathname;
+fixed-file indices need a ring identity to distinguish different tables.
 File lookups performed inside an opcode, SQPOLL's unobserved producer, and
 queued work outside the native request remain limits. No worker-context
-filter or production validation is added.
+filter or production validation is added. The runner's `collect` step writes
+medians and ranges into the existing experiment CSV, preserving earlier cohorts.
 
 The additional paired callback and record-reader fixture modes are defined in
 [runtime/tests/test_unused_arguments_kvm.py](../runtime/tests/test_unused_arguments_kvm.py)
