@@ -32,7 +32,6 @@ def pytest_configure(config):
         'RT_NATIVE_ENTRY_RESERVER': 'native_set/reserve_entry_slots.cpp',
         'RT_NATIVE_ENTRY_BODIES': 'native_set/native_entry_bodies.cpp',
         'RT_NATIVE_VERSION_EXTRACTOR': 'component_link/native_version.cpp',
-        'RT_SOURCE_EFFECTS_READER': 'effects/source_effects.cpp',
         'RT_NATIVE_IMPORT_GENERATOR': 'native_set/native_imports.cpp',
         'RT_NATIVE_IMAGE_VERSIONS': 'native_set/native_image_versions.cpp',
         'RT_NATIVE_VERSION_BTF': 'native_set/native_version_btf.cpp',
@@ -40,8 +39,6 @@ def pytest_configure(config):
         'RT_NATIVE_TYPE_WITNESSES': 'native_set/native_type_witnesses.cpp',
         'RT_NATIVE_TABLE_TYPES': 'native_set/complete_table_entry_types.cpp',
         'RT_NOMINAL_POPULATION': 'migrate/nominal_population.cpp',
-        'RT_EPOCH_EQUIVALENCE': 'migrate/epoch_equivalence.cpp',
-        'RT_NATIVE_EPOCH': 'migrate/native_epoch.cpp',
         'RT_STATIC_POPULATION': 'migrate/static_population.cpp',
         'RT_TASK_ROUTES': 'component_link/task_routes.cpp',
         'RT_SOURCE_POPULATION': 'migrate/source_population.cpp',
@@ -56,8 +53,7 @@ def pytest_configure(config):
     for variable, relative in sources.items():
         if variable not in os.environ:
             plugin = variable in ('RT_SOURCE_POPULATION', 'RT_NATIVE_SOURCE_DECLARATIONS') or variable in ('ASM_INLINE_PLUGIN', 'ASM_FILE_BATCH_PLUGIN', 'ASM_PROGRESS_PLUGIN')
-            options = dict(companions=('migrate/epoch_equivalence.cpp',),
-                           defines=('EBPFOS_EPOCH_EQUIVALENCE_LIBRARY',)) if variable == 'RT_NATIVE_EPOCH' else {}
+            options = {}
             if variable in ('ASM_FILE_BATCH_PLUGIN', 'ASM_PROGRESS_PLUGIN'):
                 options = dict(defines=('EBPFOS_ASM_BATCH_PLUGIN',))
             os.environ[variable] = str(build(relative, plugin=plugin, **options))
