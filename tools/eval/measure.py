@@ -1030,6 +1030,11 @@ def measurement_main(argv=None):
     parser.add_argument('--raw', type=Path)
     parser.add_argument('--resume', action='store_true', help='finish reporting the latest attempt; reuse recorded stage outcomes')
     parser.add_argument('--rung', help='configuration ladder rung; rebuild from source unless --config is supplied')
+    parser.add_argument('--commit', default='HEAD', help='commit exported for a queued rung build')
+    parser.add_argument('--patch', type=Path, action='append', default=[], help='source patch applied to the frozen commit')
+    parser.add_argument('--kernel-patch', type=Path, action='append', default=[], help='patch applied to the pinned kernel')
+    parser.add_argument('--lane', type=Path, help='durable completion notice directory for the submitting lane')
+    parser.add_argument('--queue-job', type=Path, help=argparse.SUPPRESS)
     parser.add_argument('--work', type=Path, help='persistent rebuild inputs (default: /workspaces/measure-inputs/RUNG)')
     parser.add_argument('--jobs', type=int, default=2, help='parallel rebuild workers')
     parser.add_argument('--kernel-source', type=Path, default=ROOT/'kernel')
@@ -1051,10 +1056,15 @@ def measurement_main(argv=None):
     if args.ladder:
         return measure_ladder(args.ladder, args.out, raw=args.raw, resume=args.resume)
     if args.rung and args.config is None:
+        if args.queue_job is None:
+            from tools.queue import submit_rung
+            return submit_rung(args)
         from tools.aot.rung import rebuild
+        source_state = json.loads((Path(__file__).resolve().parents[2].parent/'source-state.json').read_text())
         raw = args.raw or ROOT/'results'/('repro-'+args.rung)
         config = rebuild(args.rung, args.work or Path('/workspaces/measure-inputs')/args.rung,
-                         raw, jobs=args.jobs, source=args.kernel_source)
+                         raw, jobs=args.jobs, source=args.kernel_source,
+                         resume=True, source_state=source_state)
         return measure(config, args.out/'rungs'/args.rung/'rebuild.csv', raw)
     args.config = args.config or ROOT/'experiments/measure/ladder/config.json'
     config = json.loads(args.config.read_text())

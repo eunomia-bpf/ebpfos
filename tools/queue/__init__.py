@@ -64,16 +64,58 @@ def signal_queue(home):
 
 def submit(spec, *, home=HOME, lane=None):
     """Deduplicate a frozen request; return immediately with its durable key."""
-    identity = hashlib.sha256(json.dumps(spec, sort_keys=True).encode()).hexdigest()
+    encoded = json.dumps(spec, sort_keys=True)
+    identity = hashlib.sha256(encoded.encode()).hexdigest()
     with database(home) as db:
-        db.execute("INSERT OR IGNORE INTO jobs VALUES (?,?,'queued',?,?,NULL,NULL,0,NULL)",
-                   (identity, json.dumps(spec), spec['priority'], time.time()))
+        db.execute('BEGIN IMMEDIATE')
+        active = db.execute("SELECT key FROM jobs WHERE spec=? AND state IN ('queued','running')",
+                            (encoded,)).fetchone()
+        if active:
+            identity = active['key']
+        else:
+            if db.execute('SELECT key FROM jobs WHERE key=?', (identity,)).fetchone():
+                identity += '-'+str(time.time_ns())
+            db.execute("INSERT INTO jobs VALUES (?,?,'queued',?,?,NULL,NULL,0,NULL)",
+                       (identity, encoded, spec['priority'], time.time()))
         if lane:
             db.execute('INSERT OR IGNORE INTO notices(job,lane) VALUES (?,?)',
                        (identity, str(Path(lane).resolve())))
     signal_queue(home)
     start(home)
     return identity
+
+
+def submit_rung(args, *, root=ROOT, home=HOME):
+    from tools.eval.whole_image.rebuild_snapshot import snapshot
+    revision = subprocess.check_output(['git', 'rev-parse', args.commit],
+                                       cwd=root, text=True).strip()
+    patches = [Path(p).read_bytes() for p in args.patch]
+    if args.kernel_source.resolve() != (root/'kernel').resolve():
+        kernel = subprocess.check_output(['git', '-C', str(args.kernel_source),
+                                          'rev-parse', 'HEAD'], text=True).strip()
+        original = subprocess.check_output(['git', 'rev-parse', revision+':kernel'],
+                                           cwd=root, text=True).strip()
+        patches.append(('diff --git a/kernel b/kernel\nindex '+original+'..'+kernel+
+                        ' 160000\n--- a/kernel\n+++ b/kernel\n@@ -1 +1 @@\n-Subproject commit '+
+                        original+'\n+Subproject commit '+kernel+'\n').encode())
+    kernel_patches = [Path(p).read_bytes() for p in args.kernel_patch]
+    request = dict(commit=revision,
+                   patches=[hashlib.sha256(p).hexdigest() for p in patches],
+                   kernel_patches=[hashlib.sha256(p).hexdigest() for p in kernel_patches])
+    source_key = hashlib.sha256(json.dumps(request, sort_keys=True).encode()).hexdigest()
+    source, state = snapshot(root, revision, Path(home).parent/'snapshots'/source_key,
+                             patches=patches, kernel_patches=kernel_patches)
+    argv = ['--rung', args.rung, '--jobs', str(args.jobs), '--out', str(args.out.resolve()),
+            '--kernel-source', str(source/'kernel')]
+    for name in ('raw', 'work'):
+        if getattr(args, name) is not None:
+            argv += ['--'+name, str(getattr(args, name).resolve())]
+    spec = dict(snapshot=str(source), python=sys.executable, source_state=str(source.parent/'source-state.json'),
+                argv=argv, priority=10+int(args.rung.split('-', 1)[0]))
+    identity = submit(spec, home=home, lane=args.lane)
+    print(json.dumps(dict(job=identity, state='submitted', snapshot=str(source),
+                          receipt=str(Path(home)/identity), lane=str(args.lane) if args.lane else None)))
+    return 0
 
 
 def start(home=HOME):
@@ -116,6 +158,14 @@ def resources_ready():
 
 def notify(db, home):
     """An outbox remains pending until the lane acknowledges its durable notice."""
+    for row in db.execute("SELECT key,result FROM jobs WHERE state='finished'").fetchall():
+        directory = Path(home)/row['key']
+        directory.mkdir(exist_ok=True)
+        receipt = directory/'receipt.json'
+        if not receipt.exists():
+            temporary = receipt.with_suffix('.tmp')
+            temporary.write_text(row['result']+'\n')
+            temporary.replace(receipt)
     for row in db.execute("""SELECT notices.job, notices.lane, jobs.result
                             FROM notices JOIN jobs ON job=key
                             WHERE delivered=0 AND state='finished'""").fetchall():
@@ -137,6 +187,7 @@ def wait(job, lane, *, home=HOME):
         db.execute('INSERT OR IGNORE INTO notices(job,lane) VALUES (?,?)',
                    (job, str(lane.resolve())))
     signal_queue(home)
+    start(home)
     try:
         while True:
             with database(home) as db:
@@ -259,12 +310,20 @@ def worker(identity, home=HOME):
     row = db.execute('SELECT * FROM jobs WHERE key=?', (identity,)).fetchone()
     spec = json.loads(row['spec'])
     started = time.time()
-    command = [sys.executable, '-m', 'tools.eval', 'measure', *spec['argv']]
+    argv = list(spec['argv'])
+    if '--rung' in argv:
+        for name, suffix in [('work', 'work'), ('raw', 'raw')]:
+            if '--'+name not in argv:
+                argv += ['--'+name, str(home/identity/suffix)]
+        argv += ['--queue-job', str(home/identity)]
+    command = [spec.get('python', sys.executable), '-m', 'tools.eval', 'measure', *argv]
     try:
         env = dict(os.environ, EBPFOS_QUEUE_JOB=identity, PYTHONDONTWRITEBYTECODE='1')
         rc = subprocess.call(command, cwd=spec['snapshot'], env=env, stdin=subprocess.DEVNULL)
         receipt = dict(job=identity, command=command, snapshot=spec['snapshot'],
-                       started=started, ended=time.time(), returncode=rc)
+                       started=started, ended=time.time(), returncode=rc,
+                       attempt=row['attempts'], source_state=spec.get('source_state'),
+                       first_failure=str(home/identity/'worker.log') if rc else None)
         with db:
             db.execute("UPDATE jobs SET state='finished',result=? WHERE key=?",
                        (json.dumps(receipt), identity))

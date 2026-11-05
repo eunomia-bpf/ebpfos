@@ -40,6 +40,7 @@ than a second source of module ownership.
 | Replace native sections during the normal image link | [tools/aot/ld.py](../tools/aot/ld.py) |
 | Export verifier/JIT output for AOT linking | [runtime/aot/image_export.c](../runtime/aot/image_export.c) |
 | Run native/AOT workload comparisons | [tools/eval/whole_image/image_workloads.py](../tools/eval/whole_image/image_workloads.py) |
+| Queue frozen source builds and deliver durable completion events | [tools/queue](../tools/queue/) |
 | Run the declared measurement pipeline | [tools/eval/measure.py](../tools/eval/measure.py) |
 | Generate function results from TEST and MEASURE receipts | [tools/eval/function_table.py](../tools/eval/function_table.py), [tools/eval/function_receipts.py](../tools/eval/function_receipts.py) |
 | Transport guest inputs and collect KVM output | [tools/kvm_guest/__init__.py](../tools/kvm_guest/__init__.py) |
@@ -2025,7 +2026,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Reuse source-graph closures across mutually recursive functions. | [reachability.py](../tools/eval/whole_image/reachability.py) |
 | Replay closure claims from captured LLVM views, without cache or ELF parser. | [read_call_free_closure.py](../tools/eval/whole_image/read_call_free_closure.py) |
 | Replay real-helper closure evidence from LLVM output; no cache/ELF parser. | [read_helper_closure.py](../tools/eval/whole_image/read_helper_closure.py) |
-| Rebuild a retired compiler from its actual per-tool build commands. | [rebuild_snapshot.py](../tools/eval/whole_image/rebuild_snapshot.py) |
+| Freeze commit and patch inputs for queued builds; rebuild historical compiler commands. | [rebuild_snapshot.py](../tools/eval/whole_image/rebuild_snapshot.py) |
 | Cross retained compiler snapshots with the historical and current recipes. | [regression_matrix.py](../tools/eval/whole_image/regression_matrix.py) |
 | Retain actual typed inputs for regressions before generated-unit retirement. | [regression_sources.py](../tools/eval/whole_image/regression_sources.py) |
 | Reports only: join M2 idiom candidates and derive current-batch closures. | [report.py](../tools/eval/whole_image/report.py) |

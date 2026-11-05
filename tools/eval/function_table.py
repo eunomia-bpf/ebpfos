@@ -37,6 +37,9 @@ def atomic(path, text):
 
 
 def git_state(root):
+    frozen = Path(root).parent/'source-state.json'
+    if frozen.exists():
+        return json.loads(frozen.read_text())['repository']
     def git(*args):
         result = subprocess.run(['git', '-C', str(root), *args], capture_output=True, text=True)
         return result.stdout.strip() if result.returncode == 0 else 'unrecorded'
@@ -417,7 +420,9 @@ def refresh(root=ROOT, output=None, *, importing=False):
 def refresh_after_receipt(root=ROOT):
     # Reporting must never turn a compiler, guest or test result into a refusal.
     try:
-        refresh(root)
+        frozen = Path(root).parent/'source-state.json'
+        output = Path(root)/'.build/function-status.md' if frozen.exists() else None
+        refresh(root, output=output)
     except Exception as error:
         print('function-table reporting: '+str(error), file=sys.stderr)
 
