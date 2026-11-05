@@ -765,6 +765,7 @@ string(SHA256 pahole_patch_key "${pahole_patch_contents}")
 ExternalProject_Add(pahole
   PREFIX "${CMAKE_BINARY_DIR}/pahole-${pahole_patch_key}"
   GIT_REPOSITORY https://github.com/acmel/dwarves.git GIT_TAG v1.31 GIT_SHALLOW TRUE
+  UPDATE_DISCONNECTED TRUE
   PATCH_COMMAND patch --batch -p1 -i "${PROJECT_ROOT}/tools/componentizer/native_set/pahole-static-storage.patch"
     COMMAND patch --batch -p1 -i "${PROJECT_ROOT}/tools/componentizer/native_set/pahole-native-abi.patch"
     COMMAND patch --batch -p1 -i "${PROJECT_ROOT}/tools/componentizer/native_set/pahole-linkage-name.patch"
@@ -921,6 +922,10 @@ add_custom_command(OUTPUT "${CMAKE_BINARY_DIR}/bin/field-authority-host-plain.o"
   DEPFILE "${CMAKE_BINARY_DIR}/field-authority-host-plain.d" VERBATIM)
 add_custom_target(field-authority-host-plain.o DEPENDS "${CMAKE_BINARY_DIR}/bin/field-authority-host-plain.o")
 
+
+tool(guest-tools-componentizer-native_set-test_integer_record_kvm.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC
+  SOURCES tools/componentizer/native_set/test_integer_record_kvm.cpp)
+set_target_properties(guest-tools-componentizer-native_set-test_integer_record_kvm.o-object PROPERTIES CXX_EXTENSIONS ON)
 
 get_property(toolchain_tools GLOBAL PROPERTY EBPFOS_TOOLCHAIN_TARGETS)
 add_custom_target(toolchain ALL DEPENDS bpf-codegen pahole ${toolchain_tools})

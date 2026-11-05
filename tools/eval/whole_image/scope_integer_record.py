@@ -11,6 +11,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
+from tools import toolchain
 from tools.kvm_guest import guest
 from tools.common import run_labeled
 
@@ -70,7 +71,7 @@ def main(argv=None):
                     work/'bpf.bc', '-o', work/'test.bpf.o']).stdout
     library = Path(config['kernel_build'])/'tools/bpf/resolve_btfids/libbpf/libbpf.a'
     run('loader', ['clang++-18', '-O2', '-static', '-I'+str(ROOT/'kernel/tools/lib'),
-                   source/'test_integer_record_kvm.cpp', library, '-lelf', '-lz', '-lzstd', '-o', work/'probe']).stdout
+                   toolchain.path('guest-tools-componentizer-native_set-test_integer_record_kvm.o'), library, '-lelf', '-lz', '-lzstd', '-o', work/'probe']).stdout
     for mode in ['before', 'after']:
         memory = subprocess.check_output(['free', '-g'], text=True)
         (raw/(mode+'-memory.txt')).write_text(memory)
