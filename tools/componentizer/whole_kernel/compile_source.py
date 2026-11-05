@@ -83,7 +83,7 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
             reader_hash = cache.identify(compiler/'units') if shared_units else cache.file(compiler/'units')
             identity = key(dict(kind='source-function-units', input=source_hash,
                                 reader=reader_hash, context=cache.context,
-                                input_name=str(source), options=['--native-pointer-results']))
+                                input_name=None if shared_units else str(source), options=['--native-pointer-results']))
             saved = cache.read(identity)
             restored_ids = set()
             if saved is not None:

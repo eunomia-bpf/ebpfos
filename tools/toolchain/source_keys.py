@@ -39,7 +39,7 @@ class SourceKeys:
         if stamp in self.files:
             return self.files[stamp]
         from tools.eval.whole_image.cache import key
-        identity = key(dict(kind='clang-raw-source-tokens-v2', input=self.cache.file(path),
+        identity = key(dict(kind='clang-raw-source-tokens-v3', input=self.cache.file(path),
                             llvm=self.version))
         saved = self.cache.read(identity)
         if saved is not None:
@@ -65,13 +65,13 @@ class SourceKeys:
                     digest.update(len(token).to_bytes(8, 'little'))
                     digest.update(token)
                     environment.update(value.decode() for value in re.findall(
-                        rb'(?:EBPFOS_|P_X86_)[A-Z0-9_]+', token))
+                        rb'\b(?:EBPFOS_|P_X86_)[A-Z0-9_]+\b', token))
                 buffer = b''
             process.stdout.close()
             if process.wait():
                 raise RuntimeError('Clang could not tokenize '+str(path))
             result = digest.hexdigest()
-            self.cache.put(identity, dict(kind='clang-raw-source-tokens-v2', tokens=result))
+            self.cache.put(identity, dict(kind='clang-raw-source-tokens-v3', tokens=result))
         self.environments[str(path)] = environment
         self.files[stamp] = result
         return result
