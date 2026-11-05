@@ -2614,12 +2614,23 @@ unquoted, so the transaction JSON is not parseable and the check fails at
 `json.loads`; that receipt defect is in the older loader, not the pair.
 
 Neither the current loader nor the test is at fault on the documented pair:
-the pair's kernels implement a rule-link ABI that current committed source
-no longer targets. The Nov 4 `plt-inputs/timing/current` pair
-(`CONFIG_CGROUPS=y`, `CONFIG_EBPFOS_PTVIEW=y`) fails earlier, at the retained
-entry surface (`/proc/entry_link_source` absent from its fixture), with and
-without `target_fd`, so the ABI split is only observable on a pair that both
-binds a cgroup scope and exposes the retained entry surface.
+the pair's kernels implement a rule-link ABI that current committed source no
+longer targets. A post-ABI pair confirms it. The Nov 4
+`plt-inputs/timing/current` kernels (#6/#7, Nov 4 08:38/08:42, after
+`66de86a57`) have `CONFIG_CGROUPS=y` and `CONFIG_EBPFOS_PTVIEW=y`; run with
+the committed loader that sends `function_flags 0` and
+`--cgroup /sys/fs/cgroup/canary`, `aot-view` publishes and restores 2 entries
+with `pipeline_bugs 0` (`#7`). The same pair with the same loader fails
+`runtime-view` at `-EOPNOTSUPP` because its native side rejects
+`hex_to_bin` with `R1 invalid mem access 'mem_or_null'` and publishes no
+verified entry; that is a different cohort gap and does not touch the rule
+ABI. The pair's own fixture carries no `/proc/entry_link_source`, so these
+runs supplied the Oct-30 `entry_link_source` fixture from
+`/workspaces/LIVEAOT-inputs/fixture.ko`; both use the same `7.1.8+ SMP
+preempt mod_unload` vermagic and identical busybox output.
+
+So the ABI split is real, is fixed by the kernels rather than by either
+client, and the committed loader matches a post-ABI kernel.
 
 The third cause is `[aot-entry]`. The projected-formals AOT image (#3, Nov 5
 01:20) still carries the "compiled callable is incompatible" refusal deleted

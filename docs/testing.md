@@ -187,11 +187,13 @@ kernels are from 30 Oct 2026, before kernel `5e741d1bb` (31 Oct) made
 removed `BPF_KERNEL_RULE_SCOPED_FUNCTIONS`; the current loader therefore
 reaches publication and gets `-EINVAL`, with linked entries 0. Both views pass
 (linked 2, restored 2) only when the loader sends the retired flag bit and a
-zero `target_fd`. Refreshing that pair to a kernel at or after those two
-commits is the remaining step; the pair's own loader publishes, but writes an
-unparseable transaction receipt. These existing checks exercise continuing
-selected workers, an unselected peer, matching workloads and rollback.
-Full-producer acceptance remains a separate function result.
+zero `target_fd`. A Nov-4 pair (`plt-inputs/timing/current`) at or after
+`66de86a57` publishes and restores 2 entries with the committed loader, so the
+committed client matches a current kernel and only the retained pair needs
+rebuilding. The pair's own loader publishes, but writes an unparseable
+transaction receipt. These existing checks exercise continuing selected
+workers, an unselected peer, matching workloads and rollback. Full-producer
+acceptance remains a separate function result.
 
 Host pytest and lit cases follow the shared item budget in [AGENTS.md](../AGENTS.md).
 The current discovery rules are in `pytest.ini` and `tests/compiler/cases.json`;

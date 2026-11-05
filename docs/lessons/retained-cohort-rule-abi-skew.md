@@ -27,9 +27,19 @@ committed source, which now sends neither.
 The same trap covers the older loader kept beside a pair: the pair's own
 Oct-30 `image-link` publishes and restores 2 entries, but it writes the staged
 `functions.tsv` scope suffix unquoted, so `json.loads` on the transaction
-receipt fails at column ~1025 with a bare `__pi___startup_64` token. A receipt
-that does not parse is not a rejection and not a pass; the publication it
-witnessed is real.
+receipt fails at column ~1025 with a bare `__pi___startup_64` token. A
+receipt that does not parse is not a rejection and not a pass; the
+publication it witnessed is real.
+
+The classification that resolves it: run the same committed client against a
+kernel at or after the ABI commits. On the Nov-4
+`plt-inputs/timing/current` pair, the committed loader with
+`function_flags 0` and `--cgroup` publishes and restores 2 entries on
+`aot-view`, so the client matches the current kernel and the errno belongs to
+the retained pair. Compare the kernel build string in `kernel.log` and the
+`vermagic` of both fixtures before trusting either side: the Nov-4 pair's own
+fixture carries no `/proc/entry_link_source`, and the Oct-30 fixture runs on
+both with the same `7.1.8+ SMP preempt mod_unload` vermagic.
 
 Evidence: `results/live-scope/current-rungs/retained-control-causes-20261105/`
 (matrix legs `guest-matrix-*`, old loader `guest-documented-oct30loader`,
