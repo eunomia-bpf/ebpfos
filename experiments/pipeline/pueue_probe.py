@@ -1,0 +1,215 @@
+"""Observe real isolated Pueue restart, scheduling and completion callbacks."""
+import argparse
+import json
+import os
+from pathlib import Path
+import select
+import shlex
+import signal
+import subprocess
+import sys
+import time
+
+
+def emit(root, event, **values):
+    row = dict(event=event, time_ns=time.time_ns(), pid=os.getpid(), **values)
+    data = (json.dumps(row)+'\n').encode()
+    fd = os.open(root/'events.jsonl', os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
+    try:
+        os.write(fd, data)
+    finally:
+        os.close(fd)
+    with (root/'events.fifo').open('wb', buffering=0) as stream:
+        stream.write(data)
+
+
+def task(args):
+    emit(args.root, 'task_start', label=args.label)
+    if args.gate:
+        with args.gate.open('rb', buffering=0) as stream:
+            stream.read(1)
+    emit(args.root, 'task_end', label=args.label)
+
+
+def callback(args):
+    emit(args.root, 'callback', task_id=args.task_id, result=args.result,
+         exit_code=args.exit_code)
+
+
+def probe(args):
+    root, raw = args.root.resolve(), args.raw.resolve()
+    root.mkdir(parents=True, exist_ok=False)
+    raw.mkdir(parents=True, exist_ok=True)
+    script = Path(__file__).resolve()
+    fifo = root/'events.fifo'
+    os.mkfifo(fifo)
+    events_fd = os.open(fifo, os.O_RDWR | os.O_NONBLOCK)
+    events, pending = [], b''
+    config = root/'pueue.json'
+    cb = shlex.join([sys.executable, str(script), 'callback', '--root', str(root),
+                    '--task-id', '{{ id }}', '--result', '{{ result }}',
+                    '--exit-code', '{{ exit_code }}'])
+    config.write_text(json.dumps(dict(shared=dict(pueue_directory=str(root/'data'),
+        runtime_directory=str(root/'data'), unix_socket_path=str(root/'data/pueue.socket')),
+        daemon=dict(callback=cb))))
+    transcript = (raw/'commands.jsonl').open('a')
+    daemon = None
+    daemon_log = None
+    all_pids = set()
+    report = dict(started=time.time(), source=str(script), root=str(root))
+
+    def run(*argv, timeout=30):
+        actual = ['pueue', '-c', str(config), *map(str, argv)]
+        result = subprocess.run(actual, capture_output=True, text=True, timeout=timeout)
+        transcript.write(json.dumps(dict(argv=actual, returncode=result.returncode,
+                         stdout=result.stdout, stderr=result.stderr))+'\n')
+        transcript.flush()
+        result.check_returncode()
+        return result.stdout
+
+    def observe(name):
+        data = json.loads(run('status', '--json'))
+        (raw/(name+'.json')).write_text(json.dumps(data, indent=2)+'\n')
+        return data
+
+    def start_daemon(label):
+        nonlocal daemon, daemon_log
+        daemon_log = (raw/(label+'.log')).open('wb')
+        daemon = subprocess.Popen(['pueued', '-c', str(config)],
+                                  stdout=daemon_log, stderr=subprocess.STDOUT)
+        # Local readiness, not a model polling loop or a job completion watcher.
+        deadline = time.monotonic()+30
+        while True:
+            result = subprocess.run(['pueue', '-c', str(config), 'status', '--json'],
+                                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            if result.returncode == 0:
+                return
+            if daemon.poll() is not None or time.monotonic() >= deadline:
+                raise RuntimeError('isolated daemon did not become ready')
+            time.sleep(0.05)
+
+    def wait_event(predicate):
+        nonlocal pending
+        deadline = time.monotonic()+30
+        while True:
+            for row in events:
+                if predicate(row):
+                    return row
+            ready, _, _ = select.select([events_fd], [], [], max(0, deadline-time.monotonic()))
+            if not ready:
+                raise TimeoutError('probe event did not arrive; inspect retained raw events')
+            pending += os.read(events_fd, 65536)
+            while b'\n' in pending:
+                row, pending = pending.split(b'\n', 1)
+                value = json.loads(row)
+                events.append(value)
+                if value['event'] == 'task_start':
+                    all_pids.add(value['pid'])
+
+    def add(label, priority=0, gate=None):
+        command = [sys.executable, str(script), 'task', '--root', str(root), '--label', label]
+        if gate:
+            command += ['--gate', str(gate)]
+        return run('add', '--group', 'heavy', '--priority', priority,
+                   '--label', label, '--print-task-id', shlex.join(command)).strip()
+
+    try:
+        report['pueue_version'] = subprocess.check_output(['pueue', '--version'], text=True).strip()
+        report['pueued_version'] = subprocess.check_output(['pueued', '--version'], text=True).strip()
+        start_daemon('daemon-before')
+        run('group', 'add', 'heavy')
+        run('parallel', '--group', 'heavy', '1')
+        gate = root/'release.fifo'
+        os.mkfifo(gate)
+        running_id = add('running-at-kill', gate=gate)
+        started = wait_event(lambda row: row.get('label') == 'running-at-kill' and row['event'] == 'task_start')
+        queued_id = add('queued-at-kill')
+        report.update(running_id=running_id, queued_id=queued_id, old_task_pid=started['pid'])
+        observe('before-kill')
+        killed_pid = daemon.pid
+        os.kill(killed_pid, signal.SIGKILL)
+        report['daemon_kill_returncode'] = daemon.wait()
+        daemon_log.close()
+        report['old_task_alive_after_kill'] = Path('/proc/'+str(started['pid'])).exists()
+        start_daemon('daemon-after')
+        report['restored'] = observe('after-restart')
+        report['old_task_alive_after_restart'] = Path('/proc/'+str(started['pid'])).exists()
+        # Release only this probe's orphan/restarted reader(s), never any real job.
+        try:
+            fd = os.open(gate, os.O_WRONLY | os.O_NONBLOCK)
+        except OSError:
+            report['gate_has_reader_after_restart'] = False
+        else:
+            report['gate_has_reader_after_restart'] = True
+            os.write(fd, b'\n'*64)
+            os.close(fd)
+        run('wait', '--group', 'heavy')
+        observe('restored-finished')
+        # A new completion proves the callback process runs after daemon restart.
+        post_id = add('post-restart')
+        wait_event(lambda row: row['event'] == 'callback' and row.get('task_id') == post_id)
+        run('wait', '--group', 'heavy')
+        report['post_restart_callback_task_id'] = post_id
+        run('pause', '--group', 'heavy', '--wait')
+        ids = {label: add(label, priority) for label, priority in
+               [('priority-low', 0), ('priority-high', 20), ('priority-middle', 10)]}
+        observe('priority-queued')
+        run('start', '--group', 'heavy')
+        for task_id in ids.values():
+            wait_event(lambda row: row['event'] == 'callback' and row.get('task_id') == task_id)
+        run('wait', '--group', 'heavy')
+        observe('final')
+        report['priority_ids'] = ids
+        report['priority_start_order'] = [row['label'] for row in events
+            if row['event'] == 'task_start' and row.get('label', '').startswith('priority-')]
+        report['completed'] = True
+    except Exception as error:
+        report['error'] = repr(error)
+        raise
+    finally:
+        report['ended'] = time.time()
+        (raw/'observations.json').write_text(json.dumps(report, indent=2)+'\n')
+        if (root/'events.jsonl').exists():
+            (raw/'events.jsonl').write_bytes((root/'events.jsonl').read_bytes())
+        if daemon is not None and daemon.poll() is None:
+            try:
+                run('shutdown')
+                daemon.wait(timeout=10)
+            except Exception:
+                daemon.terminate()
+                daemon.wait(timeout=10)
+        for pid in all_pids:
+            try:
+                command = Path('/proc/'+str(pid)+'/cmdline').read_bytes()
+                if str(script).encode() in command and str(root).encode() in command:
+                    os.kill(pid, signal.SIGTERM)
+            except (ProcessLookupError, FileNotFoundError):
+                pass
+        if daemon_log:
+            daemon_log.close()
+        transcript.close()
+        os.close(events_fd)
+    print(json.dumps(dict(raw=str(raw), observations=report)), flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    modes = parser.add_subparsers(dest='mode', required=True)
+    for mode in ('probe', 'task', 'callback'):
+        sub = modes.add_parser(mode)
+        sub.add_argument('--root', type=Path, required=True)
+        if mode == 'probe':
+            sub.add_argument('--raw', type=Path, required=True)
+        elif mode == 'task':
+            sub.add_argument('--label', required=True)
+            sub.add_argument('--gate', type=Path)
+        else:
+            sub.add_argument('--task-id', required=True)
+            sub.add_argument('--result', required=True)
+            sub.add_argument('--exit-code', required=True)
+    args = parser.parse_args()
+    globals()[args.mode](args)
+
+
+if __name__ == '__main__':
+    main()
