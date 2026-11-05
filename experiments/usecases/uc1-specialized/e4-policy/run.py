@@ -16,11 +16,12 @@ def command(label,argv,**kw):
         result=subprocess.run(argv,stdout=log,stderr=subprocess.STDOUT,**kw)
     result.check_returncode()
 
-def setup():
+def setup(names=('stock','support')):
     from tools.kvm_guest import wait_for_guest_memory
     DATA.mkdir(parents=True,exist_ok=True);SCRATCH.mkdir(parents=True,exist_ok=True)
     stock=Path(CONFIG['stock_source']); support=Path(CONFIG['support_source'])
-    for name,source in [('stock',stock),('support',support)]:
+    for name in names:
+        source=stock if name=='stock' else support
         command(name+'-memory-before-build',['free','-g'])
         wait_for_guest_memory('E4 '+name+' build',minimum=12)
         output=DATA/name;output.mkdir(exist_ok=True)
@@ -154,6 +155,6 @@ def summarize():
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('phase',choices=['setup','assets','package','stock-preflight','witness','measure','summarize'])
+    parser.add_argument('phase',choices=['setup','support','assets','package','stock-preflight','witness','measure','summarize'])
     args=parser.parse_args()
-    {'setup':setup,'assets':assets,'package':package,'stock-preflight':lambda:measure(stock_preflight=True),'witness':lambda:measure(True),'measure':measure,'summarize':summarize}[args.phase]()
+    {'setup':setup,'support':lambda:setup(('support',)),'assets':assets,'package':package,'stock-preflight':lambda:measure(stock_preflight=True),'witness':lambda:measure(True),'measure':measure,'summarize':summarize}[args.phase]()
