@@ -26,7 +26,7 @@ from runtime.link.image import pack_object
 
 
 def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=False,
-                   cache=None):
+                   cache=None, unit_source_root=None):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'eval/whole_image'))
     import run as runner
     sources = [source] if isinstance(source, (str, Path)) else source
@@ -40,14 +40,20 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
                       if reemit_codegen and previous is None and partial.is_file() else {})
     (output/'compilation.json').unlink(missing_ok=True)
     from cache import Cache, InvalidBlob, key
-    cache = Cache(cache or '/var/tmp/ebpfos-source-cache', output)
+    shared_units = unit_source_root is not None
+    if shared_units:
+        from tools.eval.whole_image.source_cache import SourceCache
+        cache = SourceCache(output, unit_source_root)
+    else:
+        cache = Cache(cache or '/var/tmp/ebpfos-source-cache', output)
     # Each command keys its actual IR, pass/backend binaries and options.
     # Include dynamically linked LLVM as part of the compiler build too.
-    llvm = toolchain.path('libLLVM.so')
-    cache.context = dict(llvm=cache.file(llvm))
+    if not shared_units:
+        llvm = toolchain.path('libLLVM.so')
+        cache.context = dict(llvm=cache.file(llvm))
     # The shared unit-result cache owns final IR/objects and logs. Retaining
     # every opt intermediate would multiply the image's storage footprint.
-    cache.command_outputs = False
+    cache.command_outputs = shared_units
     cache.retained_commands = {'lower/codegen'}
     # Consumers read code, symbols, BTF and stack records; DWARF stays in the
     # source bitcode. Strip before the record stores the object, so a hit and a
@@ -65,7 +71,7 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
     target.unlink(missing_ok=True)
     target.symlink_to(Path(native).resolve())
     from compile_results import CompileResults
-    outcomes = (CompileResults(runner, compiler) if previous is None and
+    outcomes = (CompileResults(runner, compiler, identify=cache.identify if shared_units else None) if previous is None and
                 runner.stages(compiler, None, None) else None)
     def units():
         # Read cached units without starting another whole-image extractor.
@@ -74,7 +80,7 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
         extraction_failure = None
         for index, source in enumerate(sources):
             source_hash = cache.file(source)
-            reader_hash = cache.file(compiler/'units')
+            reader_hash = cache.identify(compiler/'units') if shared_units else cache.file(compiler/'units')
             identity = key(dict(kind='source-function-units', input=source_hash,
                                 reader=reader_hash, context=cache.context,
                                 input_name=str(source), options=['--native-pointer-results']))
@@ -156,14 +162,14 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
                     continue
             # Publish only a complete split made from these actual inputs.
             # A failed/interrupted extractor cannot stand in for later units.
-            if cache.file(source) == source_hash and cache.file(compiler/'units') == reader_hash:
+            if cache.file(source) == source_hash and (cache.identify(compiler/'units') if shared_units else cache.file(compiler/'units')) == reader_hash:
                 cache.put(identity, dict(kind='source-function-units', rows=snapshot,
                           units=unit_hashes, origin=str(output)), {})
         if extraction_failure is not None:
             raise extraction_failure
 
     wait_for_guest_memory('AOT source class')
-    def one(row):
+    def compile_one(row):
         saved = completed_rows.get(row['id'])
         if saved is not None and saved['function'] == row['function'] and outcomes is not None:
             # Reuse the existing source/pass identity, excluding only the
@@ -210,7 +216,7 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
                 stage, message = cached['compiler_stage'], cached['compiler_message']
                 obj = folder/'program.o' if cached['compiled'] else None
             else:
-                stage, message, obj = runner.lower(compiler, source, folder, folder/'logs', planned, combine=True)
+                stage, message, obj = runner.lower(compiler, source, folder, folder/'logs', planned, combine=not shared_units)
         except PipelineBug as error:
             # Retain an actual compiler failure without cancelling unrelated
             # definitions or turning this preparation bug into a native tier.
@@ -247,6 +253,12 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
         # iterator is still extracting later units. No shared text buffer.
         checkpoint.write((json.dumps(result)+'\n').encode())
         return result
+
+    def one(row):
+        if shared_units and outcomes is not None:
+            with cache.unit_lock(cache.file(row['input']), outcomes.prefixes[-1]):
+                return compile_one(row)
+        return compile_one(row)
 
     records = {}
     # Keep actual completed outcomes when a controller is interrupted. The
@@ -322,11 +334,13 @@ def main(argv=None):
     parser.add_argument('--jobs', type=int, help='compiler processes (default: available CPUs)')
     parser.add_argument('--cache', type=Path, default=os.environ.get('EBPFOS_SOURCE_CACHE'),
                         help='shared content cache (default: EBPFOS_SOURCE_CACHE or /var/tmp/ebpfos-source-cache)')
+    parser.add_argument('--unit-source-root', type=Path,
+                        help='qualify the shared unit store against these retained compiler sources; default stays unchanged')
     parser.add_argument('--reemit-codegen', action='store_true',
                         help='rerun every completed backend attempt on its retained lowered input')
     args = parser.parse_args(argv)
     compile_source(args.source, args.compiler, args.native, args.output, args.jobs,
-                   args.reemit_codegen, args.cache)
+                   args.reemit_codegen, args.cache, args.unit_source_root)
 
 
 if __name__ == '__main__':

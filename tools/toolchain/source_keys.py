@@ -1,0 +1,156 @@
+"""Content keys for the sources and flags actually linked into a tool.
+
+Ninja owns the build graph. Clang owns C/C++ lexing; comment/position changes
+therefore do not invalidate compiler units. Binary bytes are not code keys.
+"""
+import hashlib
+import json
+from pathlib import Path
+import re
+import shlex
+import subprocess
+
+from tools import toolchain
+
+
+class SourceKeys:
+    def __init__(self, source_root, cache, work=None):
+        self.root, self.cache = Path(source_root).resolve(), cache
+        if work is None:
+            with toolchain.configured(source_root=self.root) as configured:
+                self.work = configured
+        else:
+            self.work = Path(work)
+        self.version = subprocess.check_output(['llvm-config-18', '--version'], text=True).strip()
+        self.tools = {}
+        self.files = {}
+
+    def normalized(self, value):
+        value = re.sub(r'/workspaces/store/toolchain/[0-9a-f]+/', '$TOOLCHAIN/', value)
+        for prefix, label in [(self.work/'source', '$SOURCE'),
+                              (self.root, '$SOURCE'), (self.work, '$BUILD')]:
+            value = value.replace(str(prefix), label)
+        return value
+
+    def tokens(self, path):
+        path = Path(path)
+        stamp = (str(path), path.stat().st_mtime_ns, path.stat().st_size)
+        if stamp in self.files:
+            return self.files[stamp]
+        from tools.eval.whole_image.cache import key
+        identity = key(dict(kind='clang-raw-source-tokens', input=self.cache.file(path),
+                            llvm=self.version))
+        saved = self.cache.read(identity)
+        if saved is not None:
+            result = saved[0]['tokens']
+        else:
+            digest = hashlib.sha256()
+            process = subprocess.Popen(
+                ['clang-18', '-cc1', '-dump-raw-tokens', '-x', 'c++', str(path)],
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            buffer = b''
+            for line in process.stdout:
+                buffer += line
+                if b'\tLoc=<' not in line:
+                    continue
+                body = buffer.rsplit(b'\tLoc=<', 1)[0]
+                ending = body.rfind(b"'\t")
+                token = body[:ending+1]
+                kind = token.split(b' ', 1)[0]
+                spelling = token[token.find(b"'")+1:-1]
+                if kind != b'comment' and not (kind == b'unknown' and spelling.isspace()):
+                    digest.update(len(token).to_bytes(8, 'little'))
+                    digest.update(token)
+                buffer = b''
+            process.stdout.close()
+            if process.wait():
+                raise RuntimeError('Clang could not tokenize '+str(path))
+            result = digest.hexdigest()
+            self.cache.put(identity, dict(kind='clang-raw-source-tokens', tokens=result))
+        self.files[stamp] = result
+        return result
+
+    def tool(self, name):
+        if name in self.tools:
+            return self.tools[name]
+        if name in ('opt-18', 'llc-18', 'llvm-objcopy-18'):
+            result = dict(upstream=name, version=self.version, environment=[])
+            self.tools[name] = result
+            return result
+        commands = subprocess.check_output(
+            ['ninja', '-C', str(self.work), '-t', 'commands', name], text=True).splitlines()
+        parsed = []
+        for command in commands:
+            argv = shlex.split(command)
+            if '-o' in argv:
+                output = argv[argv.index('-o')+1]
+                parsed.append((output, argv))
+        outputs = dict(parsed)
+        selected, pending = [], ['bin/'+name]
+        while pending:
+            output = pending.pop()
+            argv = outputs.get(output)
+            if argv is None:
+                continue
+            selected.append(argv)
+            pending.extend(arg for arg in argv if arg.endswith(('.o', '.a', '.so')) and arg in outputs)
+        if not selected:
+            raise RuntimeError('No Ninja compilation recipe for '+name)
+        files, flags = {}, []
+        environment = set()
+        for argv in selected:
+            overlays = {}
+            for index, arg in enumerate(argv[:-1]):
+                if arg == '-ivfsoverlay':
+                    for entry in json.loads(Path(argv[index+1]).read_text())['roots']:
+                        if entry.get('type') == 'file':
+                            overlays[entry['name']] = Path(entry['external-contents'])
+            normalized = []
+            skip = False
+            for arg in argv:
+                if skip:
+                    skip = False
+                    continue
+                if arg in ('-o', '-MF', '-MT', '-ivfsoverlay'):
+                    skip = True
+                    continue
+                normalized.append(self.normalized(arg))
+            normalized[0] = Path(normalized[0]).name
+            flags.append(normalized)
+            if '-c' not in argv:
+                continue
+            source = Path(argv[argv.index('-c')+1])
+            target = argv[argv.index('-o')+1]
+            dependencies = subprocess.check_output(
+                ['ninja', '-C', str(self.work), '-t', 'deps', target], text=True)
+            headers = [Path(line.strip()) for line in dependencies.splitlines() if line.startswith('    /')]
+            if not headers:
+                # Dependency discovery only; this never builds the tool.
+                command = argv[:]
+                for option in ('-o', '-MF', '-MT'):
+                    if option in command:
+                        index = command.index(option)
+                        del command[index:index+2]
+                command = [arg for arg in command if arg not in ('-c', '-MD')]
+                dependency_file = subprocess.check_output([*command, '-M'], cwd=self.work, text=True)
+                headers = [Path(value) for value in shlex.split(
+                    dependency_file.replace('\\\n', ' ')).copy()[1:]]
+            for path in set([source, *headers]):
+                if not path.is_absolute():
+                    path = self.work/path
+                if not path.is_file():
+                    continue
+                actual = overlays.get(str(path), path)
+                files[self.normalized(str(path))] = self.tokens(actual)
+                if path.is_relative_to(self.work/'source') or path.is_relative_to(self.root):
+                    environment.update(re.findall(r'(?:getenv|env)\s*\(\s*"([A-Z][A-Z_0-9]+)"',
+                                                  actual.read_text(errors='replace')))
+        if any('libbpf.a' in arg for argv in selected for arg in argv):
+            library = self.root/'kernel/tools/lib/bpf'
+            for path in sorted(library.rglob('*')):
+                if path.is_file() and path.suffix in ('.c', '.h'):
+                    files[self.normalized(str(path))] = self.tokens(path)
+        result = dict(source=files, flags=flags, llvm=self.version,
+                      environment=sorted(environment))
+        self.tools[name] = result
+        return result

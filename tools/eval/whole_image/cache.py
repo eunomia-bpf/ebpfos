@@ -334,10 +334,13 @@ class Cache:
             # Independent unit reads must not serialize every worker behind
             # the cache's metadata lock. A concurrent first read of the same
             # immutable input may hash it twice; publication still shares it.
-            identity = content(path.read_bytes())
+            identity = self.file_content(path)
             with self.lock:
                 identity = self.files.setdefault(stamp, identity)
         return identity
+
+    def file_content(self, path):
+        return content(path.read_bytes())
 
     def defer(self, path, identity, data, mode=None):
         """Retain an already validated offline output until a producer needs it."""

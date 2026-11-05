@@ -8,14 +8,15 @@ from cache import InvalidBlob, transient_failure, key
 
 
 class CompileResults:
-    def __init__(self, runner, build):
+    def __init__(self, runner, build, *, identify=None):
         self.runner, self.cache = runner, runner.CACHE
         self.stages = runner.stages(build, None, None)
         self.dependencies = {}
+        self.identify = identify or self.cache.file
 
         def binary(path):
             path = Path(path)
-            identity = self.cache.file(path)
+            identity = self.identify(path)
             self.dependencies[path] = identity
             return path.name, identity
 
@@ -52,7 +53,7 @@ class CompileResults:
                                 if stage == 'memory-lowering'), None)
 
     def stable(self):
-        return all(self.cache.file(path) == identity
+        return all(self.identify(path) == identity
                    for path, identity in self.dependencies.items())
 
     def prefix_identity(self, input_hash):
