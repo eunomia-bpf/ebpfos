@@ -8,6 +8,8 @@
 using namespace llvm;
 static std::string code(Module &module) {
  auto copy=CloneModule(module);StripDebugInfo(*copy);
+ // Source ownership is compiler bookkeeping, separate from executable IR.
+ ebpfos::stripSourceScopeRecords(*copy);
  std::string text;raw_string_ostream stream(text);copy->print(stream,nullptr);return text;
 }
 static void show(Module &module,unsigned phase) {

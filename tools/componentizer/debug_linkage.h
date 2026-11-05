@@ -8,6 +8,7 @@
 #include "llvm/IR/DebugProgramInstruction.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
+#include "llvm/IR/Module.h"
 #include <optional>
 
 namespace ebpfos {
@@ -102,6 +103,17 @@ inline void retainSourceScopes(llvm::Function &target,const llvm::Function &sour
       MDString::get(context,std::to_string(gaps.withoutLocation)),
       MDString::get(context,std::to_string(gaps.withoutScope)),
       MDString::get(context,gaps.unavailable?"1":"0")}));
+  }
+}
+
+// A rebased function carries its source ownership beside the executable body,
+// and these records survive StripDebugInfo. A comparison that ignores debug
+// information must drop them too, or compiler bookkeeping looks like a change
+// in the executable code.
+inline void stripSourceScopeRecords(llvm::Module &module) {
+  for (llvm::Function &function : module) {
+    function.setMetadata(SourceScopes, nullptr);
+    function.setMetadata(SourceScopeGaps, nullptr);
   }
 }
 // Remap local scopes without cloning source types, compile units or SSA values.

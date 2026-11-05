@@ -13,10 +13,7 @@ using namespace llvm;
 static std::string code(Module &module) {
  auto copy=CloneModule(module);StripDebugInfo(*copy);
  // Source ownership is compiler bookkeeping, separate from executable IR.
- for(Function &function:*copy) {
-  function.setMetadata("ebpfos.source.scopes",nullptr);
-  function.setMetadata("ebpfos.source.scope.gaps",nullptr);
- }
+ ebpfos::stripSourceScopeRecords(*copy);
  std::string text;raw_string_ostream stream(text);copy->print(stream,nullptr);return text;
 }
 static void show(Module &module,unsigned phase) {

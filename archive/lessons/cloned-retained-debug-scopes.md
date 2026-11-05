@@ -298,3 +298,18 @@ RT sleeping-frame follow-up (2026-10-17): a callable ELF wrapper can inherit its
 The October19 [variadic boundary follow-on/CSVs](../experiments/p-asm-files/variadic-bindings-20261019/analysis.md) retains distinct clone scope objects but still loses four original native FUNC records:the private va_state prototype and the genuine C prototype share the same DWARF function name. Native ELF instructions remain present. Rebase the disposable clone’s debug name,linkage and retained variables before changing its ABI. Allfour complete original graphs return;all114 prior interface graphs/flags retain,and137 native bodies are byte-identical. Sixteen family controls and12,288 KVM return/store pairs pass. Metadata identity affects interface availability;it supplies no caller locking or lifetime proof.
 
 The [V cgroup-entry intake and CSVs](../../experiments/v-linking/cgroup-entry-20261027/analysis.md) repeat the missing zero-argument syscall-wrapper FUNC in a freshly linked Clang/LLD 18.1.3 image: getpid/getppid exist in ELF but have no BTF FUNC records. The first KVM guest stops at intake before creating a link. L6 repeats this in `results/latebind-l6/kvm-{6,7}/`: converting libbpf's negative lookup to an unsigned ID before testing it hid the intake error until link creation. Test the signed lookup result before using it as an ID. The final interface controls use getpgid/getsid, whose actual FUNC and register-frame prototypes are retained. No prototype is guessed, no record is appended, and no missing-alias coverage gain is claimed; the existing generic table-entry completion route remains the appropriate image preparation step.
+
+## Source-scope records outlive debug stripping, 2026-11-05
+
+`rebaseDebugSubprogram` records a function's source ownership in
+`ebpfos.source.scopes`/`ebpfos.source.scope.gaps` before installing the revised
+scope (`bb86fb9528`). Plain function metadata survives `StripDebugInfo`, so a host
+fixture comparing the whole module before and after its pass saw those records
+appear and aborted on its "executable IR unchanged" assertion: `test_global_writes`,
+`test_null_results` and `test_typed_readonly_results` failed this way from 11-03,
+while `test_readonly_kernel_results` had already cleared both records in its
+comparison copy (`333ade69fc`). `ebpfos::stripSourceScopeRecords` is now that one
+convention; a pass is still checked for unchanged instructions, but the comparison
+ignores bookkeeping instead of asserting on it. These three failures were routed to
+the object-packing commit `234cd85765` in
+`results/test-main-20261105T0829Z/failures.md`, which is not their cause.

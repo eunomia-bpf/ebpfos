@@ -12,6 +12,8 @@ int main(int argc,char **argv) {
   auto module=parseIRFile(argv[1],error,context);assert(module);
   auto executable=[](Module &module) {
     auto copy=CloneModule(module);StripDebugInfo(*copy);
+    // Source ownership is compiler bookkeeping, separate from executable IR.
+    ebpfos::stripSourceScopeRecords(*copy);
     std::string text;raw_string_ostream output(text);copy->print(output,nullptr);
     return text;
   };

@@ -38,6 +38,9 @@ static Code code(Function &function) {
 static std::string progressCode(Module &module) {
   auto copy = CloneModule(module);
   StripDebugInfo(*copy);
+  // Source ownership records survive debug stripping; they are bookkeeping,
+  // not part of the loop's source module identity.
+  ebpfos::stripSourceScopeRecords(*copy);
   copy->setModuleIdentifier("protocol-progress"); copy->setSourceFileName("");
   DenseMap<MDNode *, MDNode *> normalizedLoops;
   for (auto &function : *copy) {
