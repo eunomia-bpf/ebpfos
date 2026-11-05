@@ -1,6 +1,5 @@
 """Real ELF/skeleton controls; kernel execution is in the KVM companion."""
 import errno
-import os
 from pathlib import Path
 import subprocess
 
@@ -9,7 +8,7 @@ import pytest
 from runtime.link.component_version import ComponentVersion, build_library
 
 ROOT = Path(__file__).resolve().parents[2]
-KERNEL = Path(os.environ.get('RT_COMPONENT_SDK', str(ROOT/'kernel')))
+KERNEL = ROOT/'kernel'
 COMPONENT = dict(id='operations:test', members=['rt_component_a', 'rt_component_b'],
                  entry_points=['rt_component_a', 'rt_component_b'])
 
