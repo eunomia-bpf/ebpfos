@@ -620,11 +620,14 @@ def stages(build, source, work):
     ] if NATIVE_SET else [])
 
 
-def lower(build, source, work, logdir, planned=None, stage_complete=None):
+def lower(build, source, work, logdir, planned=None, stage_complete=None, *, combine=False):
     if planned is None: planned = stages(build, source, work)
     intermediates = [work/(name+'.bc') for name, _, _ in planned]
     try:
-        result = lower_stages(build, source, work, logdir, planned, stage_complete)
+        if combine and planned and stage_complete is None:
+            result = lower_pipeline(build, source, work, logdir, planned)
+        else:
+            result = lower_stages(build, source, work, logdir, planned, stage_complete)
         if CACHE is not None and result[2] is not None:
             # These are consumed by the existing compilation/preparation
             # callers. Earlier cache hits need only their validated hashes.
@@ -670,6 +673,39 @@ def lower_stages(build, source, work, logdir, planned, stage_complete=None):
     rc, text = emit_unit('lower/codegen', build, current, output,
                          logdir/'codegen.gz', defer_outputs=True)
     return ('codegen', text, None) if rc else ('compiled', '', output)
+
+
+
+def lower_pipeline(build, source, work, logdir, planned):
+    """Run consecutive LLVM stages once; replay failures for stage attribution."""
+    plugins = dict.fromkeys(p for _, names, _ in planned for p in names)
+    # Preserve each module/function pass-manager boundary. The O2 extension
+    # plugins keep their original registration order (memory, cttz, returns).
+    passes = ','.join('module('+passes+')' for _, _, passes in planned)
+    output = final_lowered_unit(work, planned)
+    command = ['opt-18', *['-load-pass-plugin='+str(build/(p+'.so')) for p in plugins],
+               '-passes='+passes, source, '-o', output]
+    log = logdir/'pipeline.gz'
+    if CACHE is not None:
+        CACHE.materialize(source)
+    try:
+        rc, text = invoke(command, log, lowering_environment(
+            build, ','.join(passes for _, _, passes in planned)), timeout=None)
+    except OSError:
+        return lower_stages(build, source, work, logdir, planned)
+    if rc:
+        output.unlink(missing_ok=True)
+        return lower_stages(build, source, work, logdir, planned)
+    # Terminal outcome storage consumes a receipt for every logical stage.
+    # Each receipt names the actual combined command, never a fictitious
+    # per-stage invocation. Preserve its diagnostics in the shared receipt.
+    receipt = log.read_bytes()
+    for stage, _, _ in planned:
+        (logdir/(stage+'.gz')).write_bytes(receipt)
+    output_object = work/'program.o'
+    rc, text = emit_unit('lower/codegen', build, output, output_object,
+                         logdir/'codegen.gz', defer_outputs=True)
+    return ('codegen', text, None) if rc else ('compiled', '', output_object)
 
 
 def lowering_environment(build, passes):
