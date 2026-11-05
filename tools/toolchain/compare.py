@@ -16,6 +16,8 @@ import shlex
 import subprocess
 import sys
 import tempfile
+import tarfile
+import io
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -36,7 +38,7 @@ def historical(revision, relative, source_root, function=None):
     return namespace
 
 
-def compare_shells(source, output):
+def compare_shells(source, output, only=()):
     recipes = output / 'source'
     shutil.copytree(source, recipes, symlinks=True, dirs_exist_ok=True)
     archive = toolchain.path('libbpf', source_root=source)
@@ -62,6 +64,9 @@ def compare_shells(source, output):
             current = script.read_bytes()
             if b'-m tools.toolchain ' not in current or b'compiler_command()' not in current:
                 continue
+            name = inventory.parent.name + '-' + operation
+            if only and name not in only:
+                continue
             relative = str(script.relative_to(recipes))
             old = subprocess.run(['git', 'show', '13be06041c^:' + relative], cwd=ROOT,
                                  capture_output=True)
@@ -83,12 +88,27 @@ def compare_shells(source, output):
         '13be06041c^:scripts/build-pahole-globals.sh'], cwd=ROOT))
     commands.append(('pahole', None, 'scripts/build-pahole-globals.sh',
                      [str(output / 'pahole')]))
+    if only:
+        commands = [item for item in commands if item[0] in only]
+    history = subprocess.check_output(['git', 'archive', '13be06041c^', 'tools', 'scripts'], cwd=ROOT)
+    with tarfile.open(fileobj=io.BytesIO(history)) as archive_tree:
+        for member in archive_tree.getmembers():
+            if not member.isfile() or Path(member.name).suffix not in ('.py', '.sh', '.json'):
+                continue
+            target = recipes / member.name
+            if target not in originals:
+                originals[target] = target.read_bytes() if target.exists() else None
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(archive_tree.extractfile(member).read())
     snapshots = {}
     results = []
     for phase in ('old', 'new'):
         if phase == 'new':
             for script, contents in originals.items():
-                script.write_bytes(contents)
+                if contents is None:
+                    script.unlink()
+                else:
+                    script.write_bytes(contents)
         for name, area, operation, arguments in commands:
             log = output / (name + '-' + phase + '.log')
             with log.open('w') as stream:
@@ -157,7 +177,7 @@ def compare_aot(source, output):
                 node.func.attr == 'run' and node.args and isinstance(node.args[0], ast.List) and
                 node.args[0].elts and isinstance(node.args[0].elts[0], ast.Constant) and
                 node.args[0].elts[0].value == 'clang-18'):
-            exec(compile(ast.Module(body=[ast.Expr(node)], type_ignores=[]), '<original-rung-command>', 'exec'), namespace)
+            exec(compile(ast.fix_missing_locations(ast.Module(body=[ast.Expr(node)], type_ignores=[])), '<original-rung-command>', 'exec'), namespace)
     decoder = toolchain.path('x86-decoder.so', source_root=source)
     with toolchain.configured(source_root=source) as configured:
         tables = work / 'tools/objtool/arch/x86/lib/inat-tables.c'
@@ -182,12 +202,13 @@ def main():
     parser.add_argument('--source-root', type=Path, default=ROOT)
     parser.add_argument('--shells', action='store_true', help='compare the original shell entrypoints')
     parser.add_argument('--aot', action='store_true', help='compare the original AOT build helpers')
+    parser.add_argument('--only', action='append', default=[], help='repeat a named shell entrypoint')
     args = parser.parse_args()
     output = args.out.resolve()
     output.mkdir(parents=True, exist_ok=True)
     source = args.source_root.resolve()
     if args.shells:
-        compare_shells(source, output)
+        compare_shells(source, output, args.only)
         return
     if args.aot:
         compare_aot(source, output)
