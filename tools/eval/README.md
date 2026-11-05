@@ -65,6 +65,12 @@ the paired outputs match, it reads tiers from the final ELF's embedded table.
 The dated CSV starts with the six summary records and native causes, followed
 by one `record=function` row per C definition. Numbered CSV parts stay below
 1 MB. A directory with the same date holds config, status and the PoC report.
+Each stage also writes `failure-classes.csv`, using those same original
+definition rows and existing cause strings, sorted largest first. Observed
+failures and unavailable per-definition evidence are distinguished in the
+CSV and analysis. Unattempted boot/live stages are not counted as failures;
+whole-stage command errors remain in `result.json`. This adds no admission
+condition and does not change the six numbers or their counting rules.
 Raw commands and KVM output stay under `results/measure-<date>/`. The command
 runs again that day only after another schedule item is marked done.
 `--resume` completes reporting the latest attempt using saved stage outcomes;

@@ -1,0 +1,18 @@
+{
+  "source": "/workspaces/aotinit-inputs/source",
+  "work": "/workspaces/measure-inputs/build",
+  "inputs": "/workspaces/measure-inputs/build/full-source-20261105",
+  "raw": "measure-full-source-20261105-inventory",
+  "rungs": [
+    {
+      "name": "06-full",
+      "native_config": "/workspaces/IMAGE-inputs/06-full/current/kernel.config",
+      "native_image": "/workspaces/IMAGE-inputs/06-full/current/native.bzImage",
+      "native_vmlinux": "/workspaces/IMAGE-inputs/06-full/current/native-global-vars.vmlinux",
+      "source_modules": "/workspaces/IMAGE-inputs/06-full/current/source-modules.json",
+      "inventory_tool": "/workspaces/measure-inputs/compiler/split",
+      "commands": {},
+      "census": "/workspaces/IMAGE-inputs/build/rung6-source-aot/test_rung_source_compiles_and_0/build/compiled"
+    }
+  ]
+}

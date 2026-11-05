@@ -316,6 +316,35 @@ def summary_rows(rows, status):
     return result
 
 
+def failure_classes(rows, *, include_live=False):
+    """Group the existing per-definition causes without assigning new tiers."""
+    groups = {}
+    unavailable = {'missing_current_compile_receipt', 'source definition binding mismatch',
+                   'no_prepared_source_body', 'missing_recorded_diagnostic'}
+    for row in rows:
+        entries = []
+        compiler = row.get('compiler_cause', '')
+        if compiler:
+            entries.append(('compilation', compiler))
+        cause = row.get('cause', '')
+        if row.get('tier') in ('native', 'trusted') and cause and cause != compiler:
+            entries.append(('loading', cause))
+        if include_live and row.get('live_cause') and row['live_cause'] != 'retired_init_text':
+            entries.append(('replacement', row['live_cause']))
+        for phase, cause in set(entries):
+            # Missing records describe the evidence, not a compiler/verifier
+            # rejection. Unattempted boot/live stages are not body failures.
+            evidence = ('unrecorded' if cause in unavailable or cause.startswith('missing_') else 'observed')
+            key = (phase, cause, evidence)
+            group = groups.setdefault(key, dict(phase=phase, failure_class=cause,
+                                                evidence=evidence, definitions=0, examples=[]))
+            group['definitions'] += 1
+            if len(group['examples']) < 3:
+                group['examples'].append(row['function'])
+    return [dict(group, examples='; '.join(group['examples'])) for group in
+            sorted(groups.values(), key=lambda group: (-group['definitions'], group['phase'], group['failure_class']))]
+
+
 def publication_outcome(row):
     """Keep missing evidence distinct from an observed incomplete transaction."""
     causes = []
@@ -918,6 +947,9 @@ def publish_measurement(config, output, raw, rows, status, error, stage, definit
     combined = [dict(path=path, record='summary', step_seconds=seconds, **r) for r in summary]
     combined += [dict(path=path, record='function', status=status, **r) for r in rows]
     write_tiers(output, [{key: r.get(key, '') for key in fields} for r in combined])
+    failures = failure_classes(rows, include_live=bool(config.get('live') or config.get('runtime')))
+    write_tiers(report/'failure-classes.csv', [dict(row, raw=str(raw)) for row in failures],
+                fieldnames=['phase', 'failure_class', 'evidence', 'definitions', 'examples', 'raw'])
     receipt = dict(status=status, stage=stage, error=error, raw=str(raw),
                    definition_image=definition_image,
                    step_seconds=seconds,
@@ -945,6 +977,18 @@ def publish_measurement(config, output, raw, rows, status, error, stage, definit
              '| Measure | Definitions |', '|---|---:|']
     for row in summary:
         lines.append('| '+row['metric']+(' / '+row['cause'] if row['cause'] else '')+' | '+str(row['value'] if row['value'] != '' else 'unknown')+' |')
+    lines += ['', 'Failure classes come from these same per-definition rows, using the shared cause labels. '
+              'Each class counts original C definitions, not exported copies. Classes are sorted largest first. '
+              '[Complete class table](failure-classes.csv). Stage-wide errors remain in result.json; '
+              'unattempted stages are not failures.']
+    for evidence, title in [('observed', 'Observed failures'), ('unrecorded', 'Unavailable per-definition evidence')]:
+        selected = [row for row in failures if row['evidence'] == evidence]
+        lines += ['', title+':', '', '| Phase | Class | Definitions | Examples |', '|---|---|---:|---|']
+        for row in selected:
+            values = [row['phase'], row['failure_class'], row['definitions'], row['examples']]
+            lines.append('| '+' | '.join(str(value).replace('|', '\\|').replace('\n', ' ') for value in values)+' |')
+        if not selected:
+            lines.append('| — | None recorded at this stage | — | — |')
     lines += ['', ('Result: '+status+'. '+error).rstrip(), '',
               'Limits: installed eBPF from boot is image placement, not a call witness for every body. Missing compile or same-image live-publication evidence is unknown. Trusted code has no verifier safety claim. Other coverage reports are diagnostics with different inputs and counting units.']
     if diagnostic:

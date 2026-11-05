@@ -562,6 +562,13 @@ class Measurement(unittest.TestCase):
         self.assertEqual([r['metric'] for r in summary], ['definitions', 'compiled',
             'running_ebpf_from_boot', 'verified', 'live_replaceable', 'native'])
         self.assertEqual(summary[-1]['value'], 2)
+        grouped = measure.failure_classes([*rows, dict(rows[0], id='extra', function='another'),
+            dict(function='unrecorded', tier='unknown', compiler_cause='missing_current_compile_receipt')])
+        self.assertEqual(grouped[0]['failure_class'], 'compiler:codegen')
+        self.assertEqual(grouped[0]['definitions'], 2)
+        self.assertEqual(next(row['evidence'] for row in grouped if row['failure_class'] == 'missing_current_compile_receipt'), 'unrecorded')
+        self.assertEqual(next(row['definitions'] for row in grouped if row['failure_class'] == 'jit_errno_95'), 1)
+        self.assertEqual(measure.failure_classes([dict(function='f', tier='unknown', cause='image_not_measured')]), [])
         mismatch = list(measure.definition_rows([dict(id='0', function='f', source_mismatch=True)],
                         dict(f=dict(compiled=True)), [dict(function='f', tier='verified')], {}, booted=True))[0]
         self.assertEqual(mismatch['tier'], 'unknown')

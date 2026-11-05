@@ -1,0 +1,20 @@
+{
+  "staged": true,
+  "measurement_rung": "06-full",
+  "definitions_manifest": "/workspaces/measure-inputs/build/full-source-20261105/06-full/preparation.json",
+  "census": "/workspaces/IMAGE-inputs/build/rung6-source-aot/test_rung_source_compiles_and_0/build/compiled",
+  "native_vmlinux": "/workspaces/IMAGE-inputs/06-full/current/native-global-vars.vmlinux",
+  "native_source_root": "/workspaces/aotinit-inputs/source",
+  "inventory_source_root": "aotinit-inputs/source",
+  "input_scope": "Full configured C source cohort from IMAGE's completed Source0. This publishes compilation-stage fields only. IMAGE's sole preparation/A continuation remains active; no compilation, preparation, export, link or guest is repeated. Verification, boot, native placement and runtime/live publication are unmeasured here. These retained inputs are measured after NORULE completion, but are not a new post-removal/current-main build or a causal removal comparison.",
+  "kernel_identity": "Retained coherent full-configuration image/object/IR from /workspaces/aotinit-inputs/source, captured 2026-11-04 under /workspaces/IMAGE-inputs/06-full/current. The definition image is its global-VAR BTF metadata variant. No clean kernel commit or post-removal image identity is asserted.",
+  "compiler_identity": "IMAGE's qualified retained /workspaces/asm-inputs/build/rung2-compiler-global-types profile. Actual complete Source command and status are results/rung6-full/full-source/compile-06-full/0-command.json and 0-status.json. This is not a recompile with the current shared compiler source.",
+  "source_receipts": [
+    "results/rung6-full/full-source/compile-06-full/0-command.json",
+    "results/rung6-full/full-source/compile-06-full/0-status.json",
+    "results/rung6-full/full-source/coherent-native-capture-command.json",
+    "results/rung6-full/full-source/coherent-native-capture-status.json"
+  ],
+  "norule_completion_record": "experiments/norule/2026-11-04/result.json",
+  "inventory_recipe": "experiments/measure/post-norule/06-full/inventory.json"
+}
