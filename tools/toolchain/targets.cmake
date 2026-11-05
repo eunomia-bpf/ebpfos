@@ -469,57 +469,57 @@ foreach(source IN ITEMS
 endforeach()
 
 # Production tools use their original optimization and linkage choices.
-tool(source-control.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
+tool(source-control.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/whole_kernel/source_control.cpp)
-tool(stack-records.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
+tool(stack-records.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/idioms/stack_record_choices.cpp)
-tool(sections.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
+tool(sections.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/sections/pass.cpp)
-tool(clamp.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
+tool(clamp.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/idioms/user_pointer_clamp.cpp)
-tool(fences.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
+tool(fences.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/idioms/hardware_fences.cpp)
-tool(kop-bindings.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
+tool(kop-bindings.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/idioms/koperation_bindings.cpp)
-tool(assembly.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
+tool(assembly.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/plan/x86_ir_pass.cpp)
-tool(memory.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
+tool(memory.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/idioms/memory_loops.cpp)
-tool(bounds.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
+tool(bounds.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/idioms/coupled_bounds.cpp)
-tool(cttz.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
+tool(cttz.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/whole_kernel/lower_cttz.cpp)
-tool(types.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
+tool(types.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/btf_type_pass.cpp)
-tool(kernel-globals.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
+tool(kernel-globals.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/native_set/kernel_global_storage_pass.cpp)
-tool(abi.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
+tool(abi.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/abi/abi_debug_pass.cpp)
-tool(subprograms.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
+tool(subprograms.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/whole_kernel/subprograms.cpp)
-tool(returns.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
+tool(returns.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/source_return_types.cpp)
-tool(induction.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
+tool(induction.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/idioms/pointer_induction.cpp)
-tool(loop-counts.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
+tool(loop-counts.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/idioms/constant_loop_counts.cpp)
-tool(offsets.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
+tool(offsets.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/idioms/constant_pointer_offsets.cpp)
-tool(scaled.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
+tool(scaled.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/idioms/scaled_nonzero_guards.cpp)
-tool(rounded.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
+tool(rounded.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/idioms/rounded_indices.cpp)
-tool(identities.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
+tool(identities.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/idioms/pointer_identities.cpp)
-tool(roundtrips.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
+tool(roundtrips.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/idioms/guarded_integer_roundtrips.cpp)
-tool(tables.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
+tool(tables.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/idioms/constant_table_loads.cpp)
-tool(scalar-switches.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
+tool(scalar-switches.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/idioms/constant_scalar_switches.cpp)
-tool(wide-integers.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
+tool(wide-integers.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/idioms/wide_integer.cpp)
-tool(asm-files.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF OPTIONS -Wl,-z,defs -DEBPFOS_ASM_BATCH_PLUGIN INCLUDES "${KERNEL_SOURCE}/tools/include"
+tool(asm-files.so OPT 2 PLUGIN EXCEPTIONS SHARED_BPF LIBRARIES zstd OPTIONS -Wl,-z,defs -DEBPFOS_ASM_BATCH_PLUGIN INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/plan/asm_file_batch.cpp)
 tool(units OPT 2 EXCEPTIONS INCLUDES "${KERNEL_SOURCE}/tools/include"
   SOURCES tools/componentizer/whole_kernel/batch_units.cpp)
