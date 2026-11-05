@@ -1,0 +1,151 @@
+"""Compare serial and concurrent guests on one retained rung export batch."""
+import argparse
+import csv
+import filecmp
+import gzip
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+
+
+def measure(command, folder):
+    folder.mkdir(parents=True, exist_ok=False)
+    environment = dict(os.environ, EBPFOS_SOURCE_CACHE=str(folder/'cache'))
+    peak_rss = peak_guests = 0
+    started = time.monotonic()
+    with (folder/'command.log').open('wb') as log, (folder/'memory.csv').open('w') as memory:
+        writer = csv.writer(memory)
+        writer.writerow(['seconds','rss_bytes','guests'])
+        with subprocess.Popen(command, cwd=ROOT, env=environment,
+                              stdout=log, stderr=subprocess.STDOUT) as process:
+            while process.poll() is None:
+                # procps supplies only IDs, resident sizes and executable names.
+                table = {}
+                for line in subprocess.check_output(
+                        ['ps','-e','-o','pid=,ppid=,rss=,comm='],text=True).splitlines():
+                    pid, parent, rss, name = line.split(None,3)
+                    table[int(pid)] = (int(parent),int(rss)*1024,name)
+                selected = {process.pid}
+                while True:
+                    children = {pid for pid,row in table.items() if row[0] in selected}
+                    if children <= selected:
+                        break
+                    selected.update(children)
+                rss = sum(table[pid][1] for pid in selected if pid in table)
+                guests = sum(table[pid][2].startswith('qemu-system') for pid in selected if pid in table)
+                peak_rss, peak_guests = max(peak_rss,rss), max(peak_guests,guests)
+                writer.writerow([time.monotonic()-started,rss,guests])
+                memory.flush()
+                time.sleep(1)
+            returncode = process.wait()
+    timing = dict(returncode=returncode, wall_seconds=time.monotonic()-started,
+                  peak_job_rss_bytes=peak_rss, peak_guests=peak_guests)
+    (folder/'benchmark.json').write_text(json.dumps(timing,indent=2)+'\n')
+    return timing
+
+
+def normalized(value, folder):
+    return json.dumps(value,sort_keys=True).replace(str(folder.resolve()),'$RUN')
+
+
+def compare(serial, parallel):
+    differences = []
+    serial_manifest = json.loads((serial/'objects/manifest.json').read_text())
+    parallel_manifest = json.loads((parallel/'objects/manifest.json').read_text())
+    if normalized(serial_manifest,serial) != normalized(parallel_manifest,parallel):
+        differences.append('manifest')
+    if len(serial_manifest)==len(parallel_manifest):
+        for before,after in zip(serial_manifest,parallel_manifest,strict=True):
+            if not filecmp.cmp(before['object'],after['object'],shallow=False):
+                differences.append('object:'+before['function'])
+            if 'data' in before and 'data' in after and not filecmp.cmp(
+                    before['data'],after['data'],shallow=False):
+                differences.append('data:'+before['function'])
+    for before in sorted((serial/'objects').glob('batch-*')):
+        after = parallel/'objects'/before.name
+        for leaf in ('receipt.json','objects/functions.csv'):
+            left,right = (before/leaf).read_text(),(after/leaf).read_text()
+            if left.replace(str(serial),'$RUN') != right.replace(str(parallel),'$RUN'):
+                differences.append(before.name+'/'+leaf)
+        for leaf in ('loads.csv.gz','objects.csv.gz'):
+            path = Path('run')/before.name/'run/objects'/leaf
+            left,right = [gzip.decompress((folder/path).read_bytes()) for folder in (serial,parallel)]
+            if left != right:
+                differences.append(before.name+'/'+leaf)
+    return differences
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--receipt',type=Path,required=True)
+    parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--baseline',type=Path)
+    parser.add_argument('--count',type=int)
+    parser.add_argument('--batch-size',type=int,default=512)
+    parser.add_argument('--jobs',type=int,default=2)
+    args = parser.parse_args()
+    root = args.output.resolve()
+    root.mkdir(parents=True,exist_ok=False)
+    original = json.loads(args.receipt.read_text())['command']
+    value = lambda name: original[original.index('--'+name)+1]
+    files = json.loads(Path(value('files')).read_text())
+    lines = Path(files['image.tsv']).read_text().splitlines()
+    if args.count is not None:
+        lines = lines[:args.count]
+    selected = root/'inputs'
+    selected.mkdir()
+    (selected/'image.tsv').write_text('\n'.join(lines)+'\n')
+    wanted = {'field-authority.tsv'} & files.keys()
+    for line in lines:
+        row = line.split('\t')
+        wanted.update(name for name in (row[0],row[4]) if name!='-')
+    files = {name:files[name] for name in wanted}
+    files['image.tsv'] = str(selected/'image.tsv')
+    (selected/'files.json').write_text(json.dumps(files,indent=2)+'\n')
+    flags = []
+    for name in ('driver','kernel-image','native','objtool','config','source-config',
+                 'memory-mib','timeout-seconds'):
+        flags += ['--'+name,value(name)]
+    if '--constant-pools' in original:
+        flags += ['--constant-pools',value('constant-pools')]
+    report = dict(receipt=str(args.receipt),units=len(lines),jobs=args.jobs,
+                  batch_size=args.batch_size,cases={})
+    serial = args.baseline.resolve() if args.baseline else root/'serial'
+    parallel = root/'parallel'
+    try:
+        for name,folder,jobs in (('serial',serial,1),('parallel',parallel,args.jobs)):
+            if name=='serial' and args.baseline:
+                timing = json.loads((folder/'benchmark.json').read_text())
+            else:
+                command = [sys.executable,'-m','tools.aot.census_export',
+                    '--files',str(selected/'files.json'),'--run',str(folder/'run'),
+                    '--output',str(folder/'objects'),'--jobs',str(jobs),
+                    '--batch-size',str(args.batch_size),*flags]
+                timing = measure(command,folder)
+            report['cases'][name] = timing
+            if timing['returncode']:
+                raise RuntimeError(name+' export failed; see '+str(folder/'command.log'))
+        report['differences'] = compare(serial,parallel)
+        if report['differences']:
+            raise RuntimeError('export comparison differs: '+str(report['differences'][:10]))
+        if report['cases']['parallel']['peak_guests']<2:
+            raise RuntimeError('parallel run did not overlap two guests')
+    finally:
+        (root/'comparison.json').write_text(json.dumps(report,indent=2)+'\n')
+        with (root/'results.csv').open('w') as stream:
+            writer = csv.DictWriter(stream,['case','returncode','wall_seconds',
+                                            'peak_job_rss_bytes','peak_guests'])
+            writer.writeheader()
+            for name,timing in report['cases'].items():
+                writer.writerow(dict(case=name,**timing))
+    print(json.dumps(report),flush=True)
+
+
+if __name__=='__main__':
+    main()
