@@ -40,7 +40,12 @@ def compare_shells(source, output):
         if not link.is_symlink():
             link.symlink_to('/usr/lib/x86_64-linux-gnu/libbpf.so.1')
     commands = []
-    originals = {}
+    project = recipes / 'tools/componentizer/whole_kernel/llvm_bpf/CMakeLists.txt'
+    originals = {project: project.read_bytes()}
+    project.write_bytes(subprocess.check_output(['git', 'show',
+        '13be06041c^:tools/componentizer/whole_kernel/llvm_bpf/CMakeLists.txt'], cwd=ROOT))
+    with toolchain.configured(source_root=source) as work:
+        backend = next(work.glob('native-BPF-*/BPF.td')).parent
     for inventory in sorted((recipes / 'tools/componentizer').glob('*/commands.json')):
         for operation, entry in json.loads(inventory.read_text()).items():
             if entry['kind'] != 'shell':
@@ -48,8 +53,6 @@ def compare_shells(source, output):
             script = inventory.parent / entry['source']
             current = script.read_bytes()
             if b'-m tools.toolchain ' not in current or b'compiler_command()' not in current:
-                continue
-            if entry['source'] == 'build-native-backend.sh':
                 continue
             relative = str(script.relative_to(recipes))
             old = subprocess.run(['git', 'show', '13be06041c^:' + relative], cwd=ROOT,
@@ -61,6 +64,8 @@ def compare_shells(source, output):
             name = inventory.parent.name + '-' + operation
             destination = output / name
             arguments = [str(destination)]
+            if entry['source'] == 'build-native-backend.sh':
+                arguments += [str(backend), str(output / 'backend-build'), '2']
             if b'${2:?libbpf static archive required}' in current:
                 arguments.append(str(archive))
             commands.append((name, inventory.parent.name.replace('_', '-'), operation, arguments))
