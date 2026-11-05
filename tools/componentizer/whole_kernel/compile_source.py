@@ -253,7 +253,8 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
     finished = threading.Event()
     def observe_memory():
         nonlocal peak_rss
-        while not finished.is_set():
+        while True:
+            final = finished.is_set()
             pending, seen, rss = [os.getpid()], set(), 0
             while pending:
                 pid = pending.pop()
@@ -268,6 +269,13 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
                 except (FileNotFoundError, ProcessLookupError):
                     pass
             peak_rss = max(peak_rss, rss)
+            temporary = output/'compilation-metrics.json.new'
+            temporary.write_text(json.dumps(dict(
+                wall_seconds=time.monotonic()-started, peak_job_rss_bytes=peak_rss,
+                memory_sample_seconds=1, workers=jobs, complete=complete), indent=2)+'\n')
+            temporary.replace(output/'compilation-metrics.json')
+            if final:
+                break
             finished.wait(1)
     observer = threading.Thread(target=observe_memory, daemon=True)
     observer.start()
@@ -283,9 +291,6 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
     finally:
         finished.set()
         observer.join()
-        (output/'compilation-metrics.json').write_text(json.dumps(dict(
-            wall_seconds=time.monotonic()-started, peak_job_rss_bytes=peak_rss,
-            memory_sample_seconds=1, workers=jobs, complete=complete), indent=2)+'\n')
         cache.close(complete=complete)
         runner.CACHE = None
 

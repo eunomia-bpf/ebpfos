@@ -397,8 +397,32 @@ def test_header_layout_refresh_keeps_current_native_fields(request, tmp_path, mo
     compiled = tmp_path/'compiled'
     modules=[tmp_path/'current.bc',tmp_path/'other.bc']
     monkeypatch.setenv('EBPFOS_NATIVE_BODY_IR', str(tmp_path/'other.bc'))
+    # A hard stop must leave the observed peak without running a finalizer.
+    import signal
+    import sys
+    import time
+    interrupted = tmp_path/'interrupted'
+    command = [sys.executable, str(ROOT/'tools/compiler.py'), 'whole-kernel', 'compile-source',
+               '--compiler', str(compiler), '--native', str(native), '--output', str(interrupted),
+               '--jobs', '1', *[arg for module in modules for arg in ('--source', str(module))]]
+    metrics_path = interrupted/'compilation-metrics.json'
+    with subprocess.Popen(command, start_new_session=True) as process:
+        try:
+            while not metrics_path.exists() and process.poll() is None:
+                time.sleep(.01)
+        finally:
+            if process.poll() is None:
+                os.killpg(process.pid, signal.SIGKILL)
+            process.wait()
+    metrics = json.loads(metrics_path.read_text())
+    assert metrics['complete'] is False
+    assert metrics['peak_job_rss_bytes'] > 0
+    assert not (interrupted/'compilation.json').exists()
     rows = compile_source(modules, compiler, native, compiled, jobs=1)
     assert all(row['stage'] == 'compiled' for row in rows)
+    metrics = json.loads((compiled/'compilation-metrics.json').read_text())
+    assert metrics['complete'] is True and metrics['peak_job_rss_bytes'] > 0
+    assert not (compiled/'compilation-metrics.json.new').exists()
     checkpoint = [json.loads(line) for line in (compiled/'compilation.partial.jsonl').read_text().splitlines()]
     assert {row['id']: row for row in checkpoint} == {row['id']: row for row in rows}
     unit = compiled/next(row['id'] for row in rows if row['function']=='section_header_layout')
