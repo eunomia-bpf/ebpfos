@@ -78,11 +78,17 @@ Outside the repository:
 
 `python3 -m tools.eval measure --rung 01-minimal` already drives most of this as one command. It is the base: its steps become these stages, and other routes move onto it or are removed.
 
-**Stage key.** The hash of the stage name, the content of the code that implements it, its configuration, the keys of its input stages and the toolchain key. A documentation change rebuilds nothing. A `verifier.c` change rebuilds `native` and what depends on its output, but `source` reuses each unit whose own input hash is unchanged. The existing content-addressed cache (`tools/eval/whole_image/cache.py`) is the starting point.
+**Stage key.** The hash of the stage name, the code that implements it, its configuration, the tools it actually uses and the digests of the input files it actually reads. It does not inherit upstream keys, so a rebuilt stage with an unchanged output stops the rebuild there. A documentation change rebuilds nothing. A `verifier.c` change rebuilds `native` and the engine, and `source` reuses each unit whose lowered input, target flags and lowering code are unchanged. Numeric addresses bind late, in `bind` and `link`. `export` is keyed by the exact engine: its kernel build, configuration, BTF and guest target. `link` takes the export's digest as input, so a mismatched pair cannot be assembled; no check is needed. The existing content-addressed cache (`tools/eval/whole_image/cache.py`) is the starting point.
 
-**Receipts.** Each stage writes `receipt.json` beside its output: key, commits, inputs, command, start and end, exit status, first failure. `function-table` and `measure` read only these.
+**Source snapshots.** A job builds from a commit plus optional patch files, exported read-only for that job, never from the shared checkout. Other lanes' edits cannot change a running job.
 
-**A lane's experiment** uses the same stages with a changed input: a kernel patch, a compiler change, or a function list for a focused replay. It gets its own keys and shares everything unchanged. There is no second recipe for an experiment.
+**Atomic outputs.** A stage writes into a temporary directory, then a checksummed manifest, then renames it into the store under a per-key lock. An interrupted job leaves nothing under the key; its leftovers are removed on restart.
+
+**Receipts.** Each stage writes `receipt.json` with its output: key, commits, inputs, tools, command, start and end, exit status, first failure, what it covered and what it excluded. `function-table` and `measure` read only these.
+
+**Build outputs and trials differ.** Compiled artifacts are cached. Boot comparisons and timings are observations: each trial is fresh, with its own identity, repetition count, host conditions and paired order, and is never answered from the cache.
+
+**A lane's experiment** uses the same stages with changed inputs, each a tracked argument: kernel patch, compiler change, runtime change, engine, compiler flags, workload, measurement settings, or a function list. A focused replay computes only what those functions need. It shares everything unchanged. There is no second recipe for an experiment.
 
 ## The toolchain
 
@@ -104,11 +110,12 @@ python3 -m tools gc
 
 ## The queue
 
-`python3 -m tools build` and `measure` submit a job and return.
+Every verb that uses real resources (`toolchain`, `build`, `test function`, `measure`, `run`) submits a job to one executor and returns. During migration the old commands forward to it.
 
+- The queue is a small persistent job table, so it survives a container restart: jobs are deduplicated by key, a job whose process is gone is requeued, and completion notices are not lost.
 - **Heavy** (a whole-image stage or more than 8 GB): one at a time, in priority order. Priority is the operator's: the use cases, then the next unfinished rung, then the rest.
-- **Light** (a focused replay under 2 GB): several at once.
-- Memory, disk and scratch rules live here and nowhere else. They replace the memory rule in AGENTS.md, the 15 GB rule, vol-throttle and the lock file.
+- **Light** (a focused replay under 2 GB): several at once, within limits on total CPU, memory and disk. A timing trial runs with nothing heavy beside it.
+- Memory, disk and scratch rules live here and nowhere else. They replace the memory rule in AGENTS.md, the 15 GB rule, vol-throttle and the lock file. Jobs already running are counted, not restarted.
 - When a job ends, the queue writes its receipt and wakes the lane that submitted it. A lane ends its turn after submitting.
 - A second machine, if there is one, is another queue worker. Nothing else changes.
 
@@ -117,22 +124,22 @@ python3 -m tools gc
 - Function checks read images from the store by key. They do not name paths.
 - `docs/function-status.md` is generated from receipts. Nobody edits it.
 - `experiments/<name>/` gets an analysis only when a result changes a function row or a paper number.
-- Raw output lives with its stage in the store. Garbage collection keeps accepted cohorts and the latest of each rung, under a fixed budget.
+- Raw output lives with its stage in the store. Garbage collection pins accepted cohorts, whatever a paper number cites, and everything a queued or running job needs, and removes the rest oldest first under a fixed budget.
 
 ## Git
 
-One helper, `python3 -m tools publish PATHS`, commits only the named paths with a private index, pushes, and updates those paths in the shared worktree. This ends lanes reading stale files after another lane's commit.
+One helper, `python3 -m tools publish PATHS`, commits only the named paths with a private index and pushes, one publisher at a time. It updates those paths in the shared worktree only where they have no other lane's edit. This ends lanes reading stale files after another lane's commit without overwriting anyone's work.
 
 ## Migration
 
-Each step ends with its acceptance. Rung 6, LINK's complete run and other jobs already running finish on the old path, and their accepted results are imported.
+The risk is weeks of infrastructure before the 2026-11-22 freeze, so value comes first and moves come late. Each step ends with its acceptance. Jobs already running finish on the old path, and their accepted results are imported.
 
-1. **Toolchain.** `tools/toolchain` builds every tool once. Accepted when the current build of each tool comes from it and the rung 1 tests pass with those tools.
-2. **Pipeline and store.** The stages from `measure --rung` run on the store. Accepted when rung 1 A and B pass from one command on an empty store, and running it again finishes in under a minute with no work done.
-3. **All rungs.** Rung files for 1 to 6 on the same path. Accepted when each runs from `python3 -m tools build <rung>`, with new numbers and a failure table by class from `measure`. This is the re-measure that follows the deleted checks.
-4. **Queue.** Accepted when lanes submit jobs and are woken, and the old lock, guard and memory rules are gone.
-5. **Move.** One short window with lanes quiet: `git mv` into the layout above, paths updated in the same commit.
-6. **Remove.** Accepted when these searches outside the owning module find nothing: `compile_pass`, `qemu-system`, `llvm-config`, `-inputs`, `EBPFOS_`, and when `tools.eval` and `tools/compiler.py` have no public commands left.
-7. **Lanes.** Every lane's task text uses only these commands. `/workspaces/*-inputs` are removed.
+1. **Queue and snapshots around the existing command.** `measure --rung` runs through the queue from a source snapshot, with durable jobs and one set of resource rules. Accepted when rung 1 runs this way, survives a killed worker, and a lane is woken at the end with no polling. From here on, no lane starts a heavy job outside the queue.
+2. **Store.** Stage outputs and unit-level reuse on the store. Accepted when rung 1 A and B pass from one command on an empty store, and running it again finishes in under a minute with no work done.
+3. **Toolchain.** `tools/toolchain` builds every tool once. Accepted when each current tool comes from it and the rung 1 tests pass with those tools.
+4. **All rungs.** Rung files for 1 to 6 on the same path, each with its check coverage recorded. Accepted when each runs from one command, with new numbers and a failure table by class from `measure`. This is the re-measure after the deleted checks.
+5. **Experiments.** Focused replays and the two use cases run on this path. `/workspaces/*-inputs` stop growing.
+6. **Move.** One short window with lanes quiet: `git mv` into the layout above, paths updated in the same commit.
+7. **Remove.** Old commands, routes and `EBPFOS_` variables go once their consumers have moved and been run on the new path. `/workspaces/*-inputs` are removed.
 
-Compiler and image work by other lanes holds at the step 5 window. From step 2 on, no lane starts a new private build.
+Steps 1 and 2 are the priority. Steps 6 and 7 may follow the freeze if steps 1 to 5 use the time.
