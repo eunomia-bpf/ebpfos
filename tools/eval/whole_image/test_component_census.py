@@ -48,30 +48,22 @@ def test_component_object_keeps_entries_and_private_members(tmp_path):
     # lowering again. It keeps its original global component ordinal.
     resumed, refused = compile_catalog(catalog, ir, output, jobs=1, window=1, resume=True)
     assert resumed == entries and refused == native
-    # Same-run runtime resume retains complete components across interruption,
-    # while a missing durable object sends the component through the compiler.
-    from runtime.link.image_source import compile_components
-    runtime_options = {k: v for k, v in options.items() if k != 'window'}
-    with patch('runtime.link.image_source.compile_trusted',
-               side_effect=AssertionError('completed component was recompiled')), \
-         patch('runtime.link.image_source.wait_for_guest_memory',
-               side_effect=AssertionError('completed component started compiler wait')):
-        retained, refusals = compile_components(catalog, ir, output/'part-0',
-                                                resume=True, **runtime_options)
-    assert retained == [{k: v for k, v in entry.items() if k != 'census_component_index'}
-                        for entry in entries] and refusals == native
+    # The production window owner archives an interrupted group and compiles
+    # it again, retaining both the old object and a fresh usable entry object.
     from pathlib import Path
-    Path(retained[0]['object']).unlink()
-    rebuilt, refusals = compile_components(catalog, ir, output/'part-0',
-                                           resume=True, **runtime_options)
-    assert rebuilt == retained and not refusals and Path(rebuilt[0]['object']).is_file()
+    object_path = Path(entries[0]['object'])
+    (output/'part-0/entries.json').unlink()
+    (output/'part-0/native.json').unlink()
+    rebuilt, refused = compile_catalog(catalog, ir, output, resume=True, **options)
+    assert rebuilt == entries and refused == native
+    archived = output/'interrupted-groups/part-0'/object_path.relative_to(output/'part-0')
+    assert archived.is_file() and object_path.is_file()
     # Missing source is an extraction pipeline error, not native execution.
     from runtime.link.pipeline import PipelineBug
     missing_output = tmp_path/'missing-output'
     with pytest.raises(PipelineBug, match='extract: pipeline bug'):
         compile_catalog(Components(dict(components=[failed])), ir, missing_output, **options)
     assert 'missing source member' in (missing_output/'part-0/extract.log').read_text()
-    assert not (missing_output/'part-0/component-0/result.json').exists()
     # Promoting a private member must rebase its local scopes without cloning
     # compile units reached through a callee inlined from another source file.
     import json

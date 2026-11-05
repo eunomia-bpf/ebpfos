@@ -48,10 +48,11 @@ def main():
     # Qualify what the recipe supplies, without accidental ambient tools.
     for name in ('SECTION_SYMBOL_EXPORT_DRIVER', 'WK_NATIVE_CODEGEN', 'SECTION_CENSUS_COMPILER'):
         os.environ.pop(name, None)
+    test_tools = os.environ.get('EBPFOS_TEST_TOOLS', str(out/'tools'))
     os.environ.update(recipe['test_environment'])
     if args.census_compiler is not None:
         os.environ['SECTION_CENSUS_COMPILER'] = str(args.census_compiler.resolve())
-    os.environ['EBPFOS_TEST_TOOLS'] = str(out/'tools')
+    os.environ['EBPFOS_TEST_TOOLS'] = test_tools
     options = GuestOptions(args.mode)
     tests = ('test_no_source_debug_info_exports_btf_and_calls_native',
              'test_guest_constant_import_executes_original_initializer')

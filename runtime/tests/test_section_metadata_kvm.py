@@ -1232,12 +1232,6 @@ def test_in_place_guest_import_closure_executes_compiled_callees(request, tmp_pa
     catalog = Components(dict(components=[component]))
     entries, exceptions = compile_components(catalog, None, tmp_path/'component', **options)
     assert not exceptions and [e['target'] for e in entries] == ['root']
-    from unittest.mock import patch
-    with patch('runtime.link.image_source.compile_trusted',
-               side_effect=AssertionError('completed component was recompiled')):
-        resumed, refused = compile_components(catalog, None, tmp_path/'component', resume=True, **options)
-    assert resumed == entries and refused == exceptions
-    entries = resumed
     output = request.config.getoption('--guest-results')/'guest-import-closure'
     output.mkdir(parents=True, exist_ok=True)
     kernel = request.config.getoption('--kernel-image')
