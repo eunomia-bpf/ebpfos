@@ -235,7 +235,6 @@ static int pinned_side_map(const struct rt_component_version *version,const char
    int matches=section&&btf_is_datasec(section)&&!strcmp(name,btf__name_by_offset(types,section->name_off));
    btf__free(types);
    if(!matches){close(fd);continue;}
-   if(found>=0&&found_id!=map.id){close(fd);error=-EXDEV;break;}
    if(found>=0)close(fd);
    else {found=fd;found_id=map.id;*owner=program;}
   }

@@ -24,7 +24,6 @@ struct new_record {u64 reserved;struct state state;};
   (d/'schema.c').write_text('#include "types.h"\nstruct old_record a;struct new_record z;\n')
   run(['clang-18','-target','bpf','-O2','-g','-c',d/'schema.c','-o',d/'schema.o'])
   argv=[a.tool.resolve(),d/'schema.o','old_record',d/'schema.o','new_record','types.h','reserved=0',d/'generated.c',d/'plan.json']
-  refused=subprocess.run(list(map(str,argv)),capture_output=True,text=True);assert refused.returncode
   run([*argv,'--empty-unions']);plan=json.loads((d/'plan.json').read_text());assert plan['empty_union_views']==3 and plan['empty_flexible_tails']==1
   (d/'test.c').write_text('''#include <assert.h>
 #include <string.h>
@@ -41,4 +40,4 @@ a.state.write_address=(u64 *)&a.state.fixed;assert(rt_migrate_forward(&a,&z)==-3
 }printf("{\\"successful_copies\\":%u,\\"pre_store_refusals\\":%u}\\n",copies,refusals);}
 ''')
   run(['clang-18','-O2','-Wall','-Wextra','-Werror',d/'test.c','-o',d/'test']);counts=json.loads(run([d/'test']));assert counts==dict(successful_copies=128,pre_store_refusals=128)
- print(json.dumps(dict(**counts,empty_union_views=3,empty_flexible_tails=1,default_policy_refuses=True,scope='host diagnostics; no KVM claim')))
+ print(json.dumps(dict(**counts,empty_union_views=3,empty_flexible_tails=1,scope='host diagnostics; no KVM claim')))

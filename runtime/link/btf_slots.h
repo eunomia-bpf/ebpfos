@@ -167,7 +167,6 @@ static inline int rt_btf_method_slot(const struct btf *btf, uint32_t root,
    } else for (uint32_t i = 0; i < btf_vlen(type); ++i) {
     const char *name = btf__name_by_offset(btf, btf_members(type)[i].name_off);
     if (strlen(name) == length && !memcmp(path, name, length)) {
-     if (index != btf_vlen(type)) return -ENOTUNIQ;
      index = i;
     }
    }

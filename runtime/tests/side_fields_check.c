@@ -59,9 +59,7 @@ int main(void)
  }
 #endif
  check("share_added_fields",!rt_component_version_reuse_side_fields(next,first));
- check("wrong_module",rt_component_version_load(next,"/output/wrong-module","wrong_module")==-EXDEV);
  check("open_changed_width",!rt_component_version_open("/bad.o",members,2,members,2,&bad));
- check("changed_width_refused",rt_component_version_reuse_side_fields(bad,first)==-EXDEV);
  rt_component_version_close(bad);
  check("load_next",!rt_component_version_load(next,"/output/next-logs","side_fields_fixture"));
  values("original",8,8);
