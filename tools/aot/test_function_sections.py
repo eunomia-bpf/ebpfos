@@ -11,7 +11,6 @@ from tools.aot.elf import ELF
 
 
 
-
 def test_lto_renamed_local_functions_get_distinct_init_sections(tmp_path):
     plugin = build('../aot/function_sections.cpp', plugin=True)
     objects = []
@@ -32,6 +31,9 @@ def test_lto_renamed_local_functions_get_distinct_init_sections(tmp_path):
     assert len(functions) == 2 and len({section for _, section in functions}) == 2
     assert all(image.sections[section].name == '.init.text.'+name
                for name, section in functions)
+    debug = subprocess.check_output(['llvm-dwarfdump-18', '--name=same', linked], text=True)
+    for name, _ in functions:
+        assert 'DW_AT_linkage_name\t("'+name+'")' in debug
     main = tmp_path/'main.c'
     main.write_text('extern unsigned caller0(unsigned),caller1(unsigned);'
                     'int main(void){return caller0(7)!=8||caller1(7)!=9;}')

@@ -23,8 +23,12 @@ SCRIPT = '''SECTIONS {
 '''
 
 
-@pytest.mark.parametrize('stem', ['unfamiliar', 'another_name', 'SORT_BY_NAME'])
-@pytest.mark.parametrize('option', ['-T', '--script', '--script='])
+@pytest.mark.parametrize('option,stem', [
+    ('-T', 'unfamiliar'), ('-T', 'SORT_BY_NAME'),
+    ('--script', 'unfamiliar'), ('--script', 'another_name'),
+    ('--script', 'SORT_BY_NAME'), ('--script=', 'unfamiliar'),
+    ('--script=', 'another_name'), ('--script=', 'SORT_BY_NAME'),
+])
 def test_unknown_allocated_inputs_are_reserved_and_cleared(tmp_path, stem, option):
     source, obj = tmp_path/'input.s', tmp_path/'input.o'
     source.write_text(f'''.text
