@@ -373,6 +373,7 @@ class Measurement(unittest.TestCase):
                 '| Function | Marked KVM test | Scope |\n'
                 '| Compile per rung (A) | `tools/aot/test_rung.py::test_rung_source_compiles_and_loads` | corpus |\n'
                 '| Performance baseline | `tools/aot/test_rung.py::test_native_aot_performance_baseline` | timings |\n'
+                '| Verification | `runtime/tests/test_default_scope_compiler_kvm.py::test_default_scope_compiler` | finite protocol |\n'
                 '| Runtime path | `runtime/tests/test_aot_live_kvm.py::test_source_live_replace[runtime-view]` | live |\n')
             output = root/'docs/function-status.md'
             functions.refresh(root)
@@ -555,6 +556,15 @@ class Measurement(unittest.TestCase):
             self.assertIn('unrecorded / actual-image', text)
             self.assertNotIn('paired B guest version', text)
             self.assertIn('2026-11-04T20:00:00+00:00', text)
+            # A fixture pass names its property and pending design checks;
+            # reporting context supplements, rather than replaces, raw scope.
+            verification = 'runtime/tests/test_default_scope_compiler_kvm.py::test_default_scope_compiler'
+            selected['row_scopes'] = {verification: 'Finite E-tag protocol control. Design checks are pending; not a safety claim.'}
+            selection.write_text(json.dumps(selected))
+            text = functions.render(root, output, [dict(nodeid=verification, outcome='passed',
+                                    scope='tagged/native return-value agreement', receipt='raw.json')])
+            self.assertIn('Verification | passed | tagged/native return-value agreement; Finite E-tag protocol control.', text)
+            self.assertIn('Design checks are pending; not a safety claim.', text)
 
     def test_failed_boot_and_missing_compile_receipt_are_unknown(self):
         rows = list(measure.definition_rows([dict(id='0', function='f')], {},

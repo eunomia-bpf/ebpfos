@@ -479,7 +479,8 @@ def render(root, output, receipts):
             evidence += ' / '+reference(row['raw'], root, output)
         for path in dict.fromkeys(row.get('evidence', [])):
             evidence += ' / '+reference(path, root, output)
-        scope = '; '.join(value for value in (row.get('cohort', ''), row.get('scope', '')) if value)
+        scope = '; '.join(dict.fromkeys(value for value in
+                         (row.get('cohort', ''), row.get('scope', ''), row_scopes.get(nodeid, '')) if value))
         timing = cell(row.get('timestamp'))+' / '+cell(row.get('seconds'))
         values = [label, outcome, scope, image_caption(row), commit, timing,
                   row.get('input_use', 'unrecorded'), failure]

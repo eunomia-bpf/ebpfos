@@ -51,6 +51,16 @@ those fields remain unrecorded. Repair hashes in input notes are not tested
 identities. The expanded existing focused publication test passes:
 [operator-fixes-junit.xml](../../../results/measure-function-table/operator-fixes-junit.xml).
 
+The Verification row now names the finite E-tag source-protocol property and
+states that design checks are pending, so the receipt's test pass carries no
+general safety claim. Its retained [raw results](../../../results/test-20261105T002641Z/default-scope-compiler/run/results.csv.gz)
+record the plain program not loaded, with native and tagged programs both
+returning 7. The renderer appends configured property/limit descriptions to
+existing receipt scopes, preserving the test outcome and tested identities.
+The same [focused publication test](../../../results/measure-function-table/verification-scope-junit.xml)
+passes for this presentation change; no check is added or reconnected and
+no KVM execution is repeated.
+
 Limits: older receipts often omit tested commits, execution dates or freshness.
 Those fields remain unrecorded; current Git HEAD never fills a historical
 guest identity. Archives without an available per-check receipt are not read

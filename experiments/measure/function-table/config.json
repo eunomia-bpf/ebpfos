@@ -22,6 +22,7 @@
     "results/perf-2026-11-03-rung2.tar.gz"
   ],
   "row_scopes": {
+    "runtime/tests/test_default_scope_compiler_kvm.py::test_default_scope_compiler": "Finite source-protocol control: compiler-generated E tagging, untagged-program load rejection, and tagged/native return-value agreement. Design checks are pending; this receipt is not a general safety claim.",
     "runtime/tests/test_aot_live_kvm.py::test_source_live_replace[runtime-view]": "Configured producer runtime transaction; finite global Source evidence is reported separately below"
   },
   "receipts": [
