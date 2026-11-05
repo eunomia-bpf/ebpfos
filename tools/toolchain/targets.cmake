@@ -1363,6 +1363,7 @@ add_custom_command(OUTPUT "${CMAKE_BINARY_DIR}/inat-tables.c"
           "${KERNEL_SOURCE}/tools/arch/x86/lib/x86-opcode-map.txt" VERBATIM)
 add_custom_target(x86-inat DEPENDS "${CMAKE_BINARY_DIR}/inat-tables.c")
 tool(x86-decoder.so OPT 2 PLUGIN NO_LLVM NO_BPF SOURCES tools/aot/x86_length.c)
+set_property(TARGET x86-decoder.so PROPERTY C_EXTENSIONS ON)
 target_sources(x86-decoder.so PRIVATE "${KERNEL_SOURCE}/tools/arch/x86/lib/insn.c" "${KERNEL_SOURCE}/tools/arch/x86/lib/inat.c")
 target_include_directories(x86-decoder.so PRIVATE "${KERNEL_SOURCE}/tools/arch/x86/include" "${CMAKE_BINARY_DIR}")
 add_dependencies(x86-decoder.so x86-inat)
