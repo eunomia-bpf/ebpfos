@@ -171,7 +171,7 @@ class CompileResults:
         self.cache.count('function_result', False)
         return None
 
-    def save(self, row, object_bytes, unit_bytes, logs, *, from_files=False):
+    def save(self, row, object_bytes, unit_bytes, logs, *, from_files=False, blob_outputs=None):
         terminal = 'codegen' if row['compiled'] else row['compiler_stage']
         names = [stage for stage, _, _ in self.stages] + ['codegen']
         if terminal not in names:
@@ -188,9 +188,9 @@ class CompileResults:
         # during compilation. The ordinary stage caches enforce this too.
         if not self.stable():
             return False
-        outputs = {}
+        outputs = dict(blob_outputs or {})
         store = self.cache.blob_file if from_files else self.cache.blob
-        if row['compiled']:
+        if row['compiled'] and 'object' not in outputs:
             outputs['object'] = store(object_bytes)
         if unit_bytes is not None:
             outputs['unit'] = store(unit_bytes)

@@ -1,10 +1,16 @@
 """Durable per-unit/stage compilation reuse, enabled explicitly during qualification."""
+import ast
+import gzip
 import hashlib
+import inspect
+import os
+import shutil
 import json
 import sys
 import time
 from contextlib import contextmanager
 from pathlib import Path
+from zipfile import ZipFile
 
 from tools.common import file_lock
 sys.path.insert(0, str(Path(__file__).parent))
@@ -23,6 +29,12 @@ class SourceCache(Cache):
                              if manifest is not None and manifest.is_file() else {})
         self.context = dict(llvm_version=self.sources.version)
         self.command_outputs = True
+        self.tool_keys = {}
+        from runtime.link.image import pack_object
+        body = ast.parse(inspect.getsource(pack_object))
+        if isinstance(body.body[0].body[0], ast.Expr):
+            body.body[0].body.pop(0)  # Documentation does not package objects.
+        self.packaging = ast.dump(body, include_attributes=False)
 
     def file_content(self, path):
         with Path(path).open('rb') as stream:
@@ -32,12 +44,18 @@ class SourceCache(Cache):
         return self.blob_file(path)
 
     def tool(self, name):
-        return self.tool_sources[name] if name in self.tool_sources else self.sources.tool(name)
+        descriptor = self.tool_sources[name] if name in self.tool_sources else self.sources.tool(name)
+        if name in ('bpf-codegen', 'llc-18'):
+            descriptor = dict(descriptor, packaging=self.packaging,
+                              objcopy=self.sources.tool('llvm-objcopy-18'))
+        return descriptor
 
     def identify(self, path):
         name = Path(path).name
         if name in ('opt-18', 'llc-18', 'bpf-codegen', 'units') or name.endswith('.so'):
-            return key(self.tool(name))
+            if name not in self.tool_keys:
+                self.tool_keys[name] = key(self.tool(name))
+            return self.tool_keys[name]
         return self.file(path)
 
     def keyed_lock(self, identity):
@@ -60,70 +78,143 @@ class SourceCache(Cache):
                       if str(arg).startswith('-load-pass-plugin=')]
             descriptors = {name:self.tool(name) for name in tools}
             used = {name for tool in descriptors.values() for name in tool['environment']}
-            recipe = dict(recipe, binaries={name:key(value) for name,value in descriptors.items()}, context=self.context,
+            recipe = dict(recipe, binaries={name:self.identify(name) for name in descriptors}, context=self.context,
                           environment={name:value for name,value in recipe['environment'].items()
                                        if name in used})
         with self.keyed_lock(key(recipe)):
             return super().command(recipe, argv, *args, **kwargs)
 
 
-def import_completed(compiled, compiler, source_root, report, limit=None):
-    """Stream completed Source records; do not invoke opt or code generation."""
+def import_completed(compiled, compiler, source_root, report, limit=None,
+                     legacy_cache=None, native=None):
+    """Stream historical terminal receipts and blobs without invoking LLVM."""
     import resource
-    import json
-    import time
-    import sys
-    sys.path.insert(0, str(Path(__file__).parent))
     import run as runner
     from tools.eval.whole_image.compile_results import CompileResults
+    from runtime.link.image import pack_object
     compiled, compiler, report = map(Path, (compiled, compiler, report))
-    cache = SourceCache(report, source_root)
-    runner.CACHE, runner.BPF_CPU = cache, 'v4'
-    runner.KERNEL_BUILD, runner.FROZEN_STAGES = compiled/'native-image', None
+    cache = SourceCache(report, source_root, compiler=compiler)
+    legacy = Cache(legacy_cache or compiled.parent/'cache', report/'legacy-records')
+    legacy.writes_disabled = True
+    runner.CACHE, runner.BPF_CPU, runner.FROZEN_STAGES = cache, 'v4', None
+    runner.KERNEL_BUILD = report/'native-image'
+    runner.KERNEL_BUILD.mkdir(parents=True, exist_ok=True)
+    image = runner.KERNEL_BUILD/'vmlinux'
+    image.unlink(missing_ok=True)
+    image.symlink_to(Path(native or compiled.parent/'native.vmlinux').resolve())
     outcomes = CompileResults(runner, compiler, identify=cache.identify)
-    started, imported, missing = time.monotonic(), 0, 0
+    with (compiled/'compilation.partial.jsonl').open() as stream:
+        rows = {row['id']:row for row in map(json.loads, stream)}
+    if limit is not None:
+        rows = dict(sorted(rows.items(),
+                    key=lambda pair: tuple(map(int, pair[0].split('_'))))[:limit])
+    with gzip.open(compiled/'cache-metrics.json.gz', 'rt') as stream:
+        identities = json.load(stream)['records']
+    started, imported, contexts = time.monotonic(), set(), []
     complete = False
+
+    def retain(identity):
+        cache.pin([identity])
+        target = cache.path('blobs', identity, '.gz')
+        if not target.exists():
+            def copy(temporary):
+                source = legacy.path('blobs', identity, '.gz')
+                try:
+                    os.link(source, temporary)
+                except OSError:
+                    shutil.copyfile(source, temporary)
+            cache.atomic(target, copy)
+        cache.blobs.add(identity)
+
     try:
-        with (compiled/'compilation.partial.jsonl').open() as stream:
-            for index, line in enumerate(stream):
-                if limit is not None and index >= limit:
-                    break
-                row = json.loads(line)
-                folder = compiled/row['id']
-                source = folder/'source.bc'
-                unit, obj = folder/'lowered.bc', folder/'program.o'
-                if not source.exists() or (row['stage'] == 'compiled' and not obj.exists()):
-                    missing += 1
-                    continue
-                input_hash = cache.file(source)
-                with cache.unit_lock(input_hash, outcomes.prefixes[-1]):
-                    terminal = 'codegen' if row['stage'] == 'compiled' else row['stage']
-                    names = [stage for stage, _, _ in outcomes.stages]+['codegen']
-                    if terminal not in names:
-                        missing += 1
-                        continue
-                    logs = {name+'.gz': (folder/'logs'/(name+'.gz')).read_bytes()
-                            for name in names[:names.index(terminal)+1]}
-                    saved = dict(id=row['id'], function=row['function'],
-                        compiled=row['stage']=='compiled', compiler_stage=row['stage'],
-                        compiler_message=row['error'], instructions=None, admitted=False,
-                        verification='pending', shared_state_external=True,
-                        input_ir_hash=input_hash)
-                    if outcomes.save(saved, obj if saved['compiled'] else None,
-                            unit if unit.exists() else None, logs, from_files=True):
-                        imported += 1
-                if (imported+missing)%256 == 0:
-                    print(json.dumps(dict(imported=imported, missing=missing)), flush=True)
+        for identity in identities:
+            try:
+                with ZipFile(legacy.path('records', identity, '.zip')) as archive:
+                    record = json.loads(archive.read('record.json'))
+            except FileNotFoundError:
+                continue
+            if record.get('origin') != str(compiled):
+                continue
+            context = record.get('recipe', {}).get('context')
+            if context is not None and context not in contexts:
+                contexts.append(context)
+            if record.get('kind') != 'function-compilation':
+                continue
+            saved = record['row']
+            index = str(saved['id'])
+            expected = rows.get(index)
+            if expected is None or index in imported or saved['function'] != expected['function']:
+                continue
+            if saved['compiler_stage'] != expected['stage']:
+                continue
+            terminal = 'codegen' if saved['compiled'] else saved['compiler_stage']
+            if terminal not in [stage for stage, _, _ in outcomes.stages]+['codegen']:
+                continue
+            unit = compiled/index/'lowered.bc'
+            if unit.is_file() and record['outputs'].get('unit') != cache.file(unit):
+                continue
+            previous = legacy.read(identity)
+            if previous is None:
+                continue
+            record, logs = previous
+            outputs = dict(record['outputs'])
+            with cache.unit_lock(saved['input_ir_hash'], outcomes.prefixes[-1]):
+                if 'unit' in outputs:
+                    retain(outputs['unit'])
+                if saved['compiled']:
+                    obj = report/'object.o'
+                    try:
+                        pack_object(legacy.path('blobs', outputs['object'], '.gz'),
+                                    obj, compress=False)
+                        outputs['object'] = cache.blob_file(obj)
+                    finally:
+                        obj.unlink(missing_ok=True)
+                if outcomes.save(saved, None, None, logs, blob_outputs=outputs):
+                    imported.add(index)
+            if len(imported)%256 == 0:
+                print(json.dumps(dict(imported=len(imported))), flush=True)
+            if imported == rows.keys():
+                break
+        extracted = import_extractions(compiled, compiler, cache, legacy, contexts, retain) if limit is None else 0
         complete = True
     finally:
-        report.mkdir(parents=True, exist_ok=True)
         (report/'import.json').write_text(json.dumps(dict(
-            imported=imported, missing=missing, complete=complete,
+            imported=len(imported), missing=len(rows.keys()-imported), complete=complete,
             wall_seconds=time.monotonic()-started, source=str(compiled),
-            peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024), indent=2)+'\n')
+            peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024),
+            indent=2)+'\n')
+        legacy.close()
         cache.close(complete=complete)
         runner.CACHE = None
-    return imported
+    print(json.dumps(dict(imported=len(imported), extraction_records=extracted)), flush=True)
+    return len(imported)
+
+
+def import_extractions(compiled, compiler, cache, legacy, contexts, retain):
+    """Reuse complete splits identified by their recorded original invocation."""
+    extracted = 0
+    for log in sorted(compiled.glob('extract*.log')):
+        argv = json.JSONDecoder().raw_decode(log.read_text())[0]['argv']
+        source = Path(argv[argv.index('--input')+1])
+        options = argv[argv.index('--out')+2:]
+        source_hash = cache.file(source)
+        for context in contexts:
+            old = key(dict(kind='source-function-units', input=source_hash,
+                reader=legacy.file(compiler/'units'), context=context,
+                input_name=str(source), options=options))
+            previous = legacy.read(old)
+            if previous is None:
+                continue
+            record, payload = previous
+            for value in record['units'].values():
+                retain(value)
+            current = key(dict(kind='source-function-units', input=source_hash,
+                reader=cache.identify(compiler/'units'), context=cache.context,
+                input_name=None, options=options))
+            cache.put(current, record, payload)
+            extracted += 1
+            break
+    return extracted
 
 
 def main():
@@ -133,9 +224,11 @@ def main():
     parser.add_argument('--compiler', type=Path, required=True)
     parser.add_argument('--source-root', type=Path, required=True)
     parser.add_argument('--report', type=Path, required=True)
+    parser.add_argument('--legacy-cache', type=Path)
+    parser.add_argument('--native', type=Path)
     parser.add_argument('--limit', type=int, help='small migration qualification sample')
     args = parser.parse_args()
-    import_completed(args.import_completed, args.compiler, args.source_root, args.report, args.limit)
+    import_completed(args.import_completed, args.compiler, args.source_root, args.report, args.limit, args.legacy_cache, args.native)
 
 
 if __name__ == '__main__':
