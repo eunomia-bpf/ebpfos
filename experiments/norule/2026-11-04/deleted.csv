@@ -1392,3 +1392,6 @@ verifier/tools/componentizer/effects/derived_resource_flow.h,resourceFlow,source
 verifier/tools/componentizer/effects/derived_resource_flow.h,resourceFlow,source returns have different resource effects,02e3bf925f9f3dcee6ca04f46d32b488cfe925e3,differential_effects
 verifier/tools/componentizer/effects/derived_resource_flow.h,resourceFlow,no source return state,02e3bf925f9f3dcee6ca04f46d32b488cfe925e3,differential_effects
 tools/componentizer/native_set/derived_resource_summary.h,module,production resource metadata dependency on verifier/ disconnected,02e3bf925f9f3dcee6ca04f46d32b488cfe925e3,
+kernel/bpf/syscall.c,bpf_tracing_link_update,tracing link with a retained target program refuses replacement,3f609d32da9282600139b60f73d83efb5a537348,compiled_argument_contract
+kernel/bpf/trampoline.c,bpf_trampoline_detach_link,"Tasks RCU, tracing-only, sleepability and attachment allow-list preflight",3f609d32da9282600139b60f73d83efb5a537348,
+kernel/bpf/trampoline.c,bpf_trampoline_update_link,"Tasks RCU, tracing-only and attachment allow-list preflight",3f609d32da9282600139b60f73d83efb5a537348,
