@@ -8,7 +8,7 @@ vmlinux=${2:?matching vmlinux required}
 run=${3:?result directory required}
 mkdir -p "$run"
 run=$(CDPATH='' cd -- "$run" && pwd)
-make -C "$repo" bpftool BPFTOOL_OUT="$run/bpftool"
+make -C "$repo/kernel/tools/bpf/bpftool" OUTPUT="$run/bpftool/" -j"$(nproc)"
 mkdir -p "$run/rootfs/bin" "$run/rootfs/proc" "$run/rootfs/sys" "$run/rootfs/dev"
 "$run/bpftool/bpftool" btf dump file "$vmlinux" format c > "$run/vmlinux.h"
 clang-18 -target bpf -D__TARGET_ARCH_x86 -O2 -g -Wno-missing-declarations \
