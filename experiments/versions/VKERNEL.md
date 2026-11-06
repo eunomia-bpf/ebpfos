@@ -29,3 +29,56 @@ Scope: kernel integration, its gitlink, this record, and eligible private kernel
 ## State
 
 Initial audit and plan committed before implementation. No new kernel or campaign acceptance yet. Exact integration changes, validation, archival decisions and handoff will be recorded below as completed.
+
+
+## Landed selection
+
+Canonical kernel: `8c4e45075c52f4533980ffc1257f278d74049dd6`, pushed on `ebpfos/v7.1.8`. This forward integration record is a child of81cbe1a0f1; production sources are identical. No rung6-required implementation is missing from81, so no old overlay or forbidden check was copied back. The only kernel diff is its README provenance paragraph.
+
+Verified donor ancestry: cd88892a5,2145f9d7f,953da4cd2,d8428df79,e78ef91c9,9fd47abf4,eb0ffa4a6. Effective code retains flexible descs[] with per-call krealloc, ref.rodata wildcard, native NOP size, native entries, request transfer, missing-callable-BTF handling and removed project checks. Current exception encoding and variadic ABI remain paired with current tools. The old callx-only engine lacks e78ef91c9 and remains historical.
+
+Validation: correct branches and clean starting trees; donor ancestry and whitespace checks pass; production-source diff from81 is empty. No redundant build was started for this documentation-only integration record. Fresh A/B acceptance belongs to the exact REPRO campaign.
+
+## Kernel-tree disposition
+
+| Root under /workspaces unless absolute | Identity and disposition |
+|---|---|
+| repository/kernel | Sole development tree, canonical pushed commit above |
+| store/snapshots/752954ecf8a83234e6d032f9af152084efbbed39faecbfb2b7098b157e6dc6fc/source/kernel | Clean81; preserve active31 and pinned32 |
+| store/snapshots/ea568bb826991d85fe51093870f932c8df0521dd455db5370f1f99c40d426297/source/kernel | Manifest cac0f6b114976b2f9f204e91ceb560261b8229de; retained task3 lineage |
+| store/engines/callx-81cbe1a0/snapshot/source/kernel | 030a plus callx patch; diagnostic/failed-run requests cite it; keep |
+| nums-inputs/build/runtime-source-ftrace | Kept retained-components/config.json:306 cites it; keep |
+| uc1-inputs/stock-source | Kept uc1-specialized/config.json:74,stock-build.json:5 cite it; keep |
+| uc1-inputs/codegen/kernel-source | Declared af64aef8427a36e96eb2b1fa9ee3165cfee23129; e2-whole-chain/config.json:31 cites it; keep |
+| uc2-inputs/validator-current/kernel-source | Kept real-bug CSVs cite it; keep |
+| .agent-state/dedup2-check-tests/62b8d1623c25c36b8670d27ba4101ec254fb699c/kernel | Partial snapshot, parent gitlink cac0f6b114; archival citation scan pending |
+| .agent-state/dedup2-check-settings/293f124c1f4eb6ec6555ee68a1fad85649237d6a/kernel | Partial snapshot, parent gitlink9fd47abf4; archival citation scan pending |
+| rung1-inputs/build/rung4-export-source/native-entry-source | Cited nine-file rung4/6 overlay; keep |
+| ptview-inputs/overlay | Preserve kept view-image lineage |
+| .agent-state/assistant/dirty-deleted-20261105/kernel-initial | Saved original changes; keep |
+| /var/tmp/bis-234cd85765/kernel | Empty partial directories |
+| /tmp/ebpfos-dirty-kernel | Output points canonical source; historical9fd47abf4-dirty release, exact patch unknown |
+| /tmp/ebpfos-dirty-kernel-scalar-test | Test fixtures |
+| /var/tmp/live-request-link,/var/tmp/uc1-e2-objects | Output links to canonical/UC1 sources |
+| /var/tmp/LIVE-ctl-20261105/{build-oct30,oct30build},/var/tmp/r6fix | Partial outputs/external fixture |
+
+AOTDEMO/build/source,LIVEAOT/build/source,nums/build/kbuild/source,repro/build/source are canonical aliases, not other versions. SDK/output links resolve to frozen roots above. IMAGE-inputs resolves to rung1-inputs. No private Git repository/commit was found in these roots; eight unique uncommitted overlay contents survive. Remote branch ebpfos/rung3-frozen-singleton preserves2262783ff outside main ancestry; retain historical evidence.
+
+## Retained native images
+
+Expand each suffix as /workspaces/GROUP-inputs/SUFFIX/native.bzImage; dot means root. These40 products are historical results. Exact built commit/patch remains unknown except receipt-mapped cohorts above; today's source symlink does not identify an old image.
+
+| Group | Every suffix |
+|---|---|
+| AOTDEMO | . |
+| LIVEAOT | .;scoped-rung1;coherent-abi/request-native;coherent-abi/native |
+| TEST | rungs/01-minimal;rungs/02-network;rung1-native49-aot-pass |
+| measure | staged-rungs/03-filesystems;staged-rungs/04-isolation;staged-rungs/05-bpf;staged-rungs/06-full |
+| nums | build/live-inputs;build/repaired-native;build/runtime-native;build/runtime-native-ftrace;build/runtime-ftrace |
+| perf | 2026-11-02-rung1;2026-11-03-rung2 |
+| repro | .;features-extable-before |
+| rung1 | 01-minimal-dynamic-control;02-network-dynamic-matched;02-network-current-v6;03-filesystems-dynamic-matched;06-full/native-symbols;06-full;06-full/current;06-full/export-kernel-native-entry;export-guest;02-network;01-minimal-empty-control;04-isolation-dynamic-matched;04-isolation-dynamic-matched/export-kernel-native-entry;04-isolation-dynamic-matched/export-kernel-matched;contract-guest;dynamic-callee-guest |
+| uc1 | e4-policy/stock;e4-policy/support |
+| uc2 | validator-current |
+
+Also preserve rung1/06-full/native-symbols/native49-no-btf.bzImage (failed qualification), ptview-inputs/bzImage (marker765d0570f91dbc992406fa83b8534f383e6f3583), ptview-pcid-inputs/bzImage and perf-inputs/2026-11-02-rung1/view/bzImage (markerf49e4002861a9e364005abf5bbb3a8ec94350035; local patches unresolved).
