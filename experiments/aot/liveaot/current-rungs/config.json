@@ -29,5 +29,14 @@
   "scoped_rung2_native_inputs": "/workspaces/LIVEAOT-inputs/scoped-rung2-recorded",
   "scoped_rung2_native_receipt": "results/live-scope/scoped-rung2-recorded/optimizer-retention.json",
   "scoped_rung2_workload_authority": "experiments/aot/a3d/rung2/config.json",
-  "scoped_rung2_state": "Recorded whole Native capture and matching network oracle passed; Source expansion deferred for corrected Native2 full transaction"
+  "scoped_rung2_state": "Recorded whole Native capture and matching network oracle passed; Source expansion deferred for corrected Native2 full transaction",
+  "runtime_unpadded_control": {
+    "tested_commit": "f7d19b5452eb05c6c28c7524c754f6104824bf73",
+    "kernel_commit": "c65db3fee440bc747438ee4dbc09ff209a32c388",
+    "native_receipt": "results/function-runtime-unpadded/native-raw/shared-native.json",
+    "config": "results/function-runtime-unpadded/config.json",
+    "raw": "results/function-runtime-unpadded/kvm",
+    "receipt": "results/function-checks/2026-11-06T192712.702370+0000/ef4a4c8704a48c24.json",
+    "scope": "Finite Source task-view transaction; Native entry has no function-tracing reservation; not whole-image acceptance"
+  }
 }

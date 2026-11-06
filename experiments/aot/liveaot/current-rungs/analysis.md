@@ -2728,4 +2728,14 @@ Queue job 364 ran runtime-view on current root 497efb408b, kernel 8752fd5b818c a
 
 The cause was generic task-view publication: bpf_entry_text_location returns a reserved/ftrace slot, and task_view_prepare skipped ordinary unpadded Native entries when that lookup returned zero. The transaction could therefore report publication while retaining only graph leases for that root. This was not a remaining loader-ABI or BTF-name failure.
 
-Kernel c65db3fee removes that reservation requirement for private task-view pages. An unpadded body uses its actual Native entry, preserving an IBT landing pad where present. The private copy receives the existing direct jump and normal view retirement restores the Native mapping; global text patching and its reservations are unchanged. No verifier, compiler or call-path check was added. The existing byte, continuing-worker, peer, output and rollback assertions remain intact. Rebuilt-image KVM qualification is pending.
+Kernel c65db3fee removes that reservation requirement for private task-view pages. An unpadded body uses its actual Native entry, preserving an IBT landing pad where present. The private copy receives the existing direct jump and normal view retirement restores the Native mapping; global text patching and its reservations are unchanged. No verifier, compiler or call-path check was added. The existing byte, continuing-worker, peer, output and rollback assertions remain intact. Rebuilt-image KVM qualification follows below.
+
+Queue job 372 rebuilt the existing minimal configuration through the shared Native store on kernel c65db3fee, with FUNCTION_TRACER disabled through Kconfig so original Native entries have no tracing reservation. Queue job 378 then ran the unchanged runtime-view function assertions on root f7d19b5452. The fresh SDK observer is prepared with Kbuild modules_prepare and its recorded release; no cached observer module or extra entry padding supplies this result.
+
+| Generated Runtime path verdict | Raw evidence |
+|---|---|
+| passed | results/function-runtime-unpadded/kvm; results/function-checks/2026-11-06T192712.702370+0000/ef4a4c8704a48c24.json |
+
+The continuing selected worker observed the original, replacement jump and restored entry. The unselected peer retained original bytes and results through every phase, and the retained BusyBox/virtio workloads matched across publication and rollback. The existing per-copy publication/restoration receipt assertions passed. The prior silent omission of unpadded entries is resolved in the task-view page path.
+
+This remains a finite Source transaction on the diagnostic Native image. It establishes no whole-image runtime closure, global unpadded entry patching, PLT-mode behavior or additional verifier admission. The campaign A/B and full suites retain their separate owners.
