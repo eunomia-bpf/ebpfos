@@ -31,6 +31,14 @@ This retains that trial's completed Native and Source outputs, plus preparation
 and pools when present. `--engine-image /path/to/image` records a separately repaired export
 engine; it does not change which source cohort the compiled objects represent.
 
+After a host-tool failure, the same tool stage can be resumed separately through
+`python3 -m tools.aot.rung --prepare-tools --kernel-source SNAPSHOT/kernel
+--source-root SNAPSHOT --source-state SNAPSHOT/../source-state.json
+--work COHORT/build --inputs COHORT --out TRIAL/raw --jobs 16` in a queued job.
+It installs shared artifacts into the cohort and records tool-stage completion
+only after every required tool succeeds. Restarting the original frozen rung
+then reuses Native and the completed tool stage without changing its sources.
+
 Snapshots hard-link immutable files by Git object identity; generated outputs
 stay writable and separate. Completed jobs remove their unreferenced snapshot
 and private temporary directory. `python3 -m tools.jobs gc --dry-run` lists

@@ -125,6 +125,23 @@ class JobSourceSnapshot(unittest.TestCase):
                     resume=True, resume_at='export', to='export'))
                 self.assertEqual([call.args[1] for call in step.call_args_list], ['A'])
             # Immutable exports share file data, while generated results do not.
+            # A resumed tool stage records success only after materialization.
+            tool_raw = base/'tool-stage'
+            tool_raw.mkdir()
+            command = ['rung', '--prepare-tools', '--kernel-source', str(source/'kernel'),
+                       '--work', str(inputs/'build'), '--inputs', str(inputs), '--out', str(tool_raw),
+                       '--source-root', str(source), '--source-state', str(destination/'source-state.json')]
+            with patch('sys.argv', command), patch.object(rung, 'prepare_tools',
+                    side_effect=RuntimeError('actual tool failure')):
+                with self.assertRaisesRegex(RuntimeError, 'actual tool failure'):
+                    rung.main()
+            self.assertFalse(list(tool_raw.glob('source-tools-built-*')))
+            with patch('sys.argv', command), patch.object(rung, 'prepare_tools') as materialize:
+                rung.main()
+                self.assertEqual(materialize.call_args.kwargs['source_root'], source)
+            completed = list(tool_raw.glob('source-tools-built-*/source-state.json'))
+            self.assertEqual(len(completed), 1)
+            self.assertEqual(json.loads(completed[0].read_text()), state)
             shared, _ = job_snapshot(root, revision, base/'snapshots'/'ended',payloads[:1],payloads[1:])
             active, _ = job_snapshot(root, revision, base/'snapshots'/'active')
             native_only, _ = job_snapshot(root, revision, base/'snapshots'/'native-only')

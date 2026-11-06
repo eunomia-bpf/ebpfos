@@ -406,10 +406,11 @@ def undefined_symbols(object_bytes, object_path, log):
 
 
 
-def build_all(build, run, jobs):
+def build_all(build, run, jobs, *, source_root=None):
+    source_root = ROOT if source_root is None else Path(source_root).resolve()
     # Plugins need the shared toolchain's PIC archive. Kbuild's native-only
     # resolve_btfids archive contains TLS relocations a shared object cannot use.
-    library = toolchain.path('libbpf')
+    library = toolchain.path('libbpf', source_root=source_root)
     tasks = [(name + '.so', name + '.so') for name, _, _ in PLUGINS]
     tasks += [(name, name) for name in (
         'bpf-codegen', 'units', 'driver', 'source-reader', 'loader', 'field-tool',
@@ -421,7 +422,7 @@ def build_all(build, run, jobs):
     def build_one(item):
         name, target = item
         command = [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), target,
-                   '--source-root', ROOT, '--output', build/name]
+                   '--source-root', source_root, '--output', build/name]
         if target != 'bpf-codegen':
             command += ['--library', library]
         label = name.removesuffix('.o') if name.startswith('field_authority') else name

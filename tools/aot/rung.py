@@ -16,6 +16,44 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def source_receipt(raw, label, state):
+    import time
+    provenance = Path(raw)/('source-'+label+'-'+str(time.time_ns()))
+    provenance.mkdir(parents=True)
+    if state is not None:
+        (provenance/'source-state.json').write_text(json.dumps(state, indent=2)+'\n')
+    return provenance
+
+
+def prepare_tools(inputs, raw, jobs=2, *, work=None, source_root=None):
+    """Materialize the rung's tool stage from the shared toolchain store."""
+    from tools import toolchain
+    from tools.eval.whole_image.cache import Cache
+    sys.path.insert(0, str(ROOT/'tools/eval/whole_image'))
+    from tools.eval.whole_image import run as compiler
+    inputs, raw = Path(inputs), Path(raw)
+    tools = inputs/'compiler'
+    tools.mkdir(parents=True, exist_ok=True)
+    raw.mkdir(parents=True, exist_ok=True)
+    options = {} if source_root is None else dict(source_root=source_root)
+    compiler.KERNEL_BUILD = Path(work) if work is not None else inputs/'build'
+    previous = raw/'compiler'
+    if previous.exists():
+        previous.rename(raw/('compiler-previous-'+str(len(list(raw.glob('compiler-previous-*')))).zfill(3)))
+    compiler.CACHE = Cache(inputs/'cache', tools)
+    llvm = toolchain.path('libLLVM.so', **options)
+    compiler.CACHE.context = dict(llvm=compiler.CACHE.file(llvm))
+    compiler.FROZEN_STAGES = None
+    try:
+        compiler.build_all(tools, raw/'compiler', jobs, **options)
+    finally:
+        compiler.CACHE.close()
+        compiler.CACHE = None
+    for name in ('census-unit', 'constant-names', 'split', 'koperation-ids', 'native-functions'):
+        toolchain.install(name, tools/name, **options)
+    return tools
+
+
 def submit_rung(args, *, root=ROOT, home=None):
     import base64, hashlib
     from tools.jobs import HOME, submit
@@ -115,12 +153,9 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
     fragments.extend(Path(path).resolve() for path in additional_fragments)
     # Preserve exact drafts, rather than presenting HEAD as the built source.
     def capture_state(label):
-        import time
         identity = {}
-        provenance = raw/('source-'+label+'-'+str(time.time_ns()))
-        provenance.mkdir()
+        provenance = source_receipt(raw, label, source_state)
         if source_state is not None:
-            (provenance/'source-state.json').write_text(json.dumps(source_state, indent=2)+'\n')
             return provenance
         for tree, repository in [('repository', ROOT), ('kernel', source)]:
             identity[tree] = dict(
@@ -171,26 +206,11 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
                  str(inputs)], resume=resume)
         tools_built = resume and any(raw.glob('source-tools-built-*/source-state.json'))
         if not tools_built:
-            compiler.KERNEL_BUILD = work
-            previous = raw/'compiler'
-            if previous.exists():
-                previous.rename(raw/('compiler-previous-'+str(len(list(raw.glob('compiler-previous-*')))).zfill(3)))
-            from tools.eval.whole_image.cache import Cache
-            compiler.CACHE = Cache(inputs/'cache', tools)
-            llvm = toolchain.path('libLLVM.so')
-            compiler.CACHE.context = dict(llvm=compiler.CACHE.file(llvm))
-            compiler.FROZEN_STAGES = None
-            try:
-                compiler.build_all(tools, raw/'compiler', jobs)
-            finally:
-                compiler.CACHE.close()
-                compiler.CACHE = None
-            for name_ in ('census-unit', 'constant-names', 'split', 'koperation-ids'):
-                toolchain.install(name_, tools/name_)
+            prepare_tools(inputs, raw, jobs, work=work)
             capture_state('tools-built')
         # A completed source cohort keeps its original compiler binaries. This
         # independent BTF reader also serves cohorts captured before it was built.
-        if not tools_built or not (tools/'native-functions').exists():
+        if not (tools/'native-functions').exists():
             toolchain.install('native-functions', tools/'native-functions')
         step('exporter', 'tools.aot.build_export', '--kernel-source', source, '--output', inputs/'exporter')
         modules = json.loads((inputs/'source-modules.json').read_text())
@@ -312,6 +332,8 @@ def main():
     parser.add_argument('--fragment', type=Path, action='append',
                         help='ordered config fragments; defaults to the minimal AOT rung')
     parser.add_argument('--rebuild', help='prepare a complete source rung through KVM export')
+    parser.add_argument('--prepare-tools', action='store_true', help='resume only the shared tool stage and record its completion')
+    parser.add_argument('--source-root', type=Path, help='frozen source export for tool preparation')
     parser.add_argument('--inputs', type=Path, help='cohort inputs for --rebuild')
     parser.add_argument('--out', type=Path, help='raw execution output for --rebuild')
     parser.add_argument('--jobs', type=int, default=2)
@@ -320,6 +342,11 @@ def main():
                         help='recorded source state for a committed source export')
     parser.add_argument('--pahole', type=Path, help='reuse the cohort BTF encoder')
     args = parser.parse_args()
+    if args.prepare_tools:
+        prepare_tools(args.inputs, args.out, args.jobs, work=args.work,
+                      source_root=args.source_root)
+        source_receipt(args.out, 'tools-built', json.loads(args.source_state.read_text()))
+        return
     if args.rebuild:
         rebuild(args.rebuild, args.inputs, args.out, jobs=args.jobs,
                 source=args.kernel_source, work=args.work,

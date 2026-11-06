@@ -77,7 +77,7 @@ def test_nested_header_content_keys_preserve_prior_helpers(monkeypatch, tmp_path
     from tools.eval.whole_image import run as compiler
     with monkeypatch.context() as context:
         calls = []
-        context.setattr(toolchain, 'path', lambda name: original)
+        context.setattr(toolchain, 'path', lambda name, **options: original)
         def failed_build(command, log, environment, *, timeout):
             calls.append(command)
             assert timeout is None

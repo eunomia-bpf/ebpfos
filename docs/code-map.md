@@ -47,7 +47,7 @@ than a second source of module ownership.
 | Export verifier/JIT output for AOT linking, with optional forked load workers and ordered records | [runtime/aot/image_export.c](../runtime/aot/image_export.c) |
 | Run native/AOT workload comparisons | [tools/eval/whole_image/image_workloads.py](../tools/eval/whole_image/image_workloads.py) |
 | Admit keyed builds through Pueue and retain completion receipts | [tools/jobs](../tools/jobs/) |
-| Run the declared measurement pipeline | [tools/eval/measure.py](../tools/eval/measure.py) |
+| Run the declared measurement pipeline | [tools/eval/measure.py](../tools/eval/measure.py); [rung.py](../tools/aot/rung.py) prepares its shared host-tool stage and can resume that stage for a frozen cohort. |
 | Generate function results from TEST/MEASURE receipts and use-case summaries from committed experiment records | [tools/eval/function_table.py](../tools/eval/function_table.py), [tools/eval/function_receipts.py](../tools/eval/function_receipts.py) |
 | Build QEMU commands, transport guest inputs and collect KVM output | [tools/kvm_guest/](../tools/kvm_guest/), with shared commands in `command.py` |
 | Run the finite readonly-import qualification | [experiments/aot/liveaot/current-rungs/qualify_readonly.py](../experiments/aot/liveaot/current-rungs/qualify_readonly.py) |

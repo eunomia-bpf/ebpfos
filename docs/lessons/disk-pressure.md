@@ -20,6 +20,17 @@ budget and stopping before the next target on an actual compiler/linker error.
 The shared toolchain command can also build a selected target group under one
 configuration lock, retaining the same per-tool artifacts for frozen workers.
 
+Preparing those artifacts alone did not finish the frozen rung's tool stage:
+its older descriptor-cache recipe still ran every tool invocation through the
+same lock and hit further offsets.so/returns.so deadlines. The existing rung
+tool materializer is now callable as a stage, taking the frozen source root
+explicitly. It installs each shared artifact at the cohort's expected name and
+records tools-built only after the complete tool set succeeds. The original
+frozen rung then resumes at its actual completed tool checkpoint. A host
+control preserves the absence of that checkpoint after a tool failure and the
+original source-state record after successful preparation; no failed build is
+promoted and no snapshot is edited.
+
 The [rung-1 source input transport](../../experiments/aot/a3d/rung1/source-inputs/analysis.md)
 finds a separate boot-input limit: QEMU rejects the complete BPF input initrd
 before Linux starts. The shared guest loader now stages AOT inputs on a
