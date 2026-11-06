@@ -71,7 +71,8 @@ def console_watch(argv, seconds):
                     except subprocess.TimeoutExpired:
                         child.kill(); child.wait()
                     return 124
-        return child.wait()
+        code = child.wait()
+        return 128 - code if code < 0 else code
     finally:
         child.stdout.close()
         if child.poll() is None:
