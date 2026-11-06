@@ -140,9 +140,16 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         destination.mkdir(exist_ok=True)
         (destination/'manifest.json').write_text('[]')
         return subprocess.CompletedProcess(command, 0)
+    class ExportProcess:
+        def __init__(self, command, **kwargs):
+            self.returncode = export_batch(command, **kwargs).returncode
+        def wait(self, **kwargs):
+            return self.returncode
+        def terminate(self):
+            pass
     with monkeypatch.context() as patch:
         patch.setattr(census_export, 'ELF', lambda _, **options: SimpleNamespace(functions=lambda: []))
-        patch.setattr(census_export.subprocess, 'run', export_batch)
+        patch.setattr(census_export.subprocess, 'Popen', ExportProcess)
         options = dict(files=output/'files.json', output=tmp_path/'batches',
                        run=tmp_path/'batch-logs', constant_pools=None, batch_size=1,
                        collect_only=False, resume=False, memory_mib=2048, timeout_seconds=1200)
@@ -151,6 +158,34 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         options['kernel_image'].write_bytes(b'original engine')
         census_export.run(SimpleNamespace(**options))
         assert collected and not any(collected)
+        # A later batch fails while the first one is still loading. The
+        # scheduler must stop its sibling instead of waiting in plan order.
+        from threading import Event
+        entered, stopped = Event(), Event()
+        class FailingProcess:
+            def __init__(self, command, **kwargs):
+                self.first = Path(command[command.index('--output')+1]).parent.name == 'batch-000'
+            def wait(self, **kwargs):
+                if self.first:
+                    entered.set()
+                    assert stopped.wait(5), 'failed batch left its sibling running'
+                    return -15
+                assert entered.wait(5)
+                return 7
+            def terminate(self):
+                stopped.set()
+        patch.setattr(census_export.subprocess, 'Popen', FailingProcess)
+        patch.setattr(census_export, 'guest_capacity', lambda _: 2)
+        multiple = dict(json.loads((output/'files.json').read_text()))
+        plan = tmp_path/'two-batches.tsv'
+        plan.write_text(Path(multiple['image.tsv']).read_text()*2)
+        multiple['image.tsv'] = str(plan)
+        supplied = tmp_path/'two-batches.json';supplied.write_text(json.dumps(multiple))
+        options.update(files=supplied, output=tmp_path/'failed-batches',
+                       run=tmp_path/'failed-logs', jobs=2, resume=False)
+        with pytest.raises(RuntimeError, match='batch-001'):
+            census_export.run(SimpleNamespace(**options))
+        assert stopped.is_set()
         collected.clear()
         options['resume'] = True
         census_export.run(SimpleNamespace(**options))
