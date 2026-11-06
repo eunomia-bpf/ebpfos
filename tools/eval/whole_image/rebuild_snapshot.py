@@ -148,8 +148,11 @@ def snapshot(root, revision, destination, patches=(), kernel_patches=()):
                 target = source/entry['path']
                 target.mkdir(parents=True, exist_ok=True)
                 blobs = dict(source_files(repository,entry['tree']))
-                process = subprocess.Popen(['git', '-C', str(repository), 'archive', entry['tree']],
-                                           stdout=subprocess.PIPE)
+                command = ['git', '-C', str(repository), 'archive', entry['tree']]
+                if not entry['path']:
+                    # The historical archive/ tree is never a build input.
+                    command += ['--', '.', ':(exclude)archive']
+                process = subprocess.Popen(command, stdout=subprocess.PIPE)
                 try:
                     with tarfile.open(fileobj=process.stdout, mode='r|') as archive:
                         for member in archive:
