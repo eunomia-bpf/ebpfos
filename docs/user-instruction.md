@@ -1567,3 +1567,7 @@ Recorded 2026-11-06. A kernel change recompiles only the units whose bytes chang
 > 干嘛要自己做一大堆编译链路和 key? 呼吁用现有的成熟工具?
 
 Recorded 2026-11-06. Kernel side: Kbuild's own incremental build in a fixed per-configuration tree with ccache replaces a fresh build per Native identity (REPRO). Per-function stages: Bazel actions with a bazel-remote cache replace our unit store, source-token tool keys, budget ledger, locks and worker pool (SPEED). Function rows other than rungs 1-6 have no lane under the three-lane limit.
+
+> SPEED 没必要做了吧? 去检查功能?
+
+Recorded 2026-11-06. SPEED stops the Source speed work and the Bazel migration and becomes the function lane (prefix "FUNC: "): runtime path, live replacement and rollback, per-scope versions, BTF binding publication, full-configuration AOT link and the native call boundary, each through its real KVM check on current main, first failure fixed for its whole class. The Bazel step in docs/design/engineering.md waits until the function rows move.
