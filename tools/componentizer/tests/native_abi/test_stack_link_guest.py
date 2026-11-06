@@ -178,8 +178,6 @@ def test_stack_link(guest_arguments, tmp_path):
                 assert row['callx_tier']=='trusted'
 
     if args.direct_entry:
-        controls = list(csv.DictReader(io.StringIO(gzip.decompress((data/'controls.csv.gz').read_bytes()).decode())))
-        assert controls and all(row['passed'] == '1' for row in controls)
         contexts = list(csv.DictReader(io.StringIO(gzip.decompress((data/'sleepable.csv.gz').read_bytes()).decode())))
         assert contexts and all(row['passed'] == '1' for row in contexts)
         callx_context=list(csv.DictReader(io.StringIO(gzip.decompress((data/'callx-context.csv.gz').read_bytes()).decode())))
@@ -190,8 +188,6 @@ def test_stack_link(guest_arguments, tmp_path):
         assert linked_symbols and all(row['passed']=='1' for row in linked_symbols)
         symbols=list(csv.DictReader(io.StringIO(gzip.decompress((data/'symbol-callx.csv.gz').read_bytes()).decode())))
         assert symbols and all(row['passed']=='1' for row in symbols)
-        tails=list(csv.DictReader(io.StringIO(gzip.decompress((data/'unused-tail.csv.gz').read_bytes()).decode())))
-        assert tails and all(row['passed']=='1'for row in tails)
 
     for path in data.glob('*.verifier.gz'):
         assert b'verifier bug' not in gzip.decompress(path.read_bytes())

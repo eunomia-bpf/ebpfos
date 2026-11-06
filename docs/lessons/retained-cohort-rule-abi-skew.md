@@ -186,3 +186,20 @@ failure and the first-page refusal; KVM confirmation needs the fixed kernel.
 Raw evidence is retained in
 results/function-runtime-20261106/native-boundary-entry-trace/native_abi/
 native-entry-stack (kernel.log.gz, entry-trace-setup.gz and entry-trace.gz).
+
+
+The zero-core-ftrace current-kernel replay (job 293) passes module loading and
+executes the C native/component/callx cases, then faults in the legacy
+load-only controls. Symbolization places the write at the named incoming
+stack initialization in do_check_common: an ABI prefix larger than the
+declared physical incoming area underflows its stack-slot index. Initialize
+the intersection of those two regions; this changes no admission rule or
+physical frame layout. Raw evidence remains in
+results/function-ftrace-empty-core/kvm-core-callers.
+
+Those synthetic invalid-contract and context-refusal controls still demand
+the checks removed by the operator on November 4. They are disconnected
+from the active native ABI function checks. The ordinary C execution,
+publication, rollback and scoped syscall result comparisons remain; the
+syscall observer now also records its actual return value. A function pass
+does not establish the deferred contract checks.

@@ -1749,7 +1749,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Exercise scalar module controls. | [scalar_module.c](../tools/componentizer/tests/native_abi/scalar_module.c) |
 | Exercise scalar program controls; entry points `native7`, `native10`, `native7zero`. | [scalar_program.c](../tools/componentizer/tests/native_abi/scalar_program.c) |
 | Exercise stack controls; entry points `compiled_int_result`, `compiled_void`, `native_int_result`. | [stack.c](../tools/componentizer/tests/native_abi/stack.c) |
-| Real global contracts: these controls exercise the kernel's argument and output checks, with no trusted-load exemption and no executed bad program. | [stack_controls.h](../tools/componentizer/tests/native_abi/stack_controls.h) |
+| Shared eBPF instruction constructor for native ABI guest drivers. | [stack_controls.h](../tools/componentizer/tests/native_abi/stack_controls.h) |
 | Exercise stack driver controls; entry points `main`. | [stack_driver.cpp](../tools/componentizer/tests/native_abi/stack_driver.cpp) |
 | Exercise stack link controls. | [stack_link.c](../tools/componentizer/tests/native_abi/stack_link.c) |
 | Exercise stack link driver controls; entry points `prepare_native_frames`, `module_btf`, `atomic_load`. | [stack_link_driver.cpp](../tools/componentizer/tests/native_abi/stack_link_driver.cpp) |
