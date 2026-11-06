@@ -1,5 +1,6 @@
 """Prepare selected A regressions with the shared compiler and a committed snapshot."""
 import argparse
+import csv
 import json
 from pathlib import Path
 import subprocess
@@ -52,7 +53,10 @@ def main():
     with bindings.open('w') as stream:
         subprocess.run([str(compiler/'koperation-ids'), str(native/'native.vmlinux'),
                         str(native/'native.vmlinux')], stdout=stream, check=True)
-    bind(out/'prepared', compiler/'constant-names', bindings, jobs=1,
+    with bindings.open() as stream:
+        binding_rows = {int(row['old_id']): {key:int(value) for key,value in row.items()}
+                        for row in csv.DictReader(stream)}
+    bind(out/'prepared', compiler/'constant-names', binding_rows, jobs=1,
          codegen=compiler/'bpf-codegen')
     files = json.loads((out/'prepared/export/files.json').read_text())
     plan = Path(files['image.tsv']).read_text().splitlines()
