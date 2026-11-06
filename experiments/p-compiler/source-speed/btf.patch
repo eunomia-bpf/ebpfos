@@ -1,0 +1,196 @@
+--- a/tools/componentizer/btf_image.h
++++ b/tools/componentizer/btf_image.h
+@@ -8,0 +9,3 @@
++#include "llvm/ADT/StringMap.h"
++#include <array>
++#include <memory>
+@@ -23 +26,10 @@
+-  std::map<std::pair<unsigned, std::string>, std::vector<unsigned>> index;
++  std::array<std::vector<unsigned>,BTF_KIND_ENUM64+1> kinds;
++  mutable std::map<unsigned,llvm::StringMap<std::vector<unsigned>>> index;
++  // Source inputs remain immutable for one opt invocation. Mutable BTF
++  // producers keep constructing an independent BTF directly.
++  static std::shared_ptr<BTF> read(const char *path) {
++    static std::map<std::string,std::shared_ptr<BTF>> images;
++    auto &image=images[path];
++    if(!image)image=std::make_shared<BTF>(path);
++    return image;
++  }
+@@ -35 +47 @@
+-      index[{btf_kind(type(id)), name(id)}].push_back(id);
++      kinds[btf_kind(type(id))].push_back(id);
+@@ -156,2 +168,4 @@
+-    auto found = index.find({kind, spelling.str()});
+-    return found == index.end() ? std::vector<unsigned>{} : found->second;
++    auto [where,fresh]=index.try_emplace(kind);
++    if(fresh)for(unsigned id:kinds[kind])where->second[name(id)].push_back(id);
++    auto found=where->second.find(spelling);
++    return found==where->second.end() ? std::vector<unsigned>{} : found->second;
+--- a/tools/componentizer/btf_image_types.h
++++ b/tools/componentizer/btf_image_types.h
+@@ -29 +29 @@
+-  std::map<std::string,native_set::StaticDataIdentities> storageImages;
++  std::shared_ptr<ebpfos::BTF> imageOwner;
+@@ -32,3 +32,4 @@
+-    return storageImages.try_emplace(path ? path : "",path).first->second;
+-  }
+-  ebpfos::BTF image;
++    return native_set::StaticDataIdentities::read(path);
++  }
++  ebpfos::BTF &image;
++  std::string error;
+@@ -39 +40 @@
+-  std::map<unsigned,unsigned> alignmentCache;
++  std::map<unsigned,unsigned> alignmentCache,directAlignments;
+@@ -44,0 +46,2 @@
++  std::set<unsigned> wrapperKinds;
++  bool indexedPointers=false;
+@@ -46 +49,3 @@
+-  ImageTypes(const char *path, const DataLayout &dl, bool required=true) : image(path), layout(dl) {
++  ImageTypes(const char *path, const DataLayout &dl, bool required=true, bool writable=false)
++      : imageOwner(writable ? std::make_shared<ebpfos::BTF>(path) : ebpfos::BTF::read(path)),
++        image(*imageOwner), layout(dl) {
+@@ -48 +53,2 @@
+-      if(required)report_fatal_error(Twine(image.error));
++      error=image.error;
++      if(required)report_fatal_error(Twine(error));
+@@ -52,2 +58,2 @@
+-      image.error="BTF and LLVM pointer storage sizes differ";
+-      if(required)report_fatal_error(Twine(image.error));
++      error="BTF and LLVM pointer storage sizes differ";
++      if(required)report_fatal_error(Twine(error));
+@@ -56,2 +62 @@
+-    std::map<unsigned,unsigned> directAlignments;
+-    for (unsigned id=1; id<btf__type_cnt(image.data); ++id) {
++    for (unsigned id:image.kinds[BTF_KIND_DECL_TAG]) {
+@@ -61 +66 @@
+-        if(alignment && alignment!=~0u) {
++        if(alignment) {
+@@ -63,2 +68,4 @@
+-          if(!fresh && where->second!=alignment)declarationTags.insert(type->type);
+-          continue;
++          if(!fresh && where->second!=alignment) {
++            where->second=~0u;declarationTags.insert(type->type);
++          }
++          if(alignment!=~0u)continue;
+@@ -75,6 +82,10 @@
+-      if (btf_is_ptr(type)) pointers.push_back(id);
+-      if (btf_is_ptr(type) || btf_is_const(type) || btf_is_volatile(type) ||
+-          btf_is_restrict(type)) wrappers[{btf_kind(type),type->type}].push_back(id);
+-    }
+-    for (unsigned id:pointers)
+-      recordPointers[image.strip(image.type(id)->type)].push_back(id);
++    }
++    pointers=image.kinds[BTF_KIND_PTR];
++  }
++  const auto &recordPointerIndex() {
++    if(!indexedPointers) {
++      for(unsigned id:pointers)
++        recordPointers[image.strip(image.type(id)->type)].push_back(id);
++      indexedPointers=true;
++    }
++    return recordPointers;
+@@ -84 +95,12 @@
+-    if(fresh)where->second=cell_abi_type_alignment(image.data,id);
++    if(fresh) {
++      unsigned next=id,value=~0u;
++      for(unsigned depth=0;depth<64;++depth) {
++        auto *type=image.type(next);if(!type)break;
++        auto tag=directAlignments.find(next);
++        if(tag!=directAlignments.end()) {value=tag->second;break;}
++        if(btf_is_typedef(type) || btf_is_const(type) || btf_is_volatile(type) ||
++            btf_is_restrict(type))next=type->type;
++        else {value=0;break;}
++      }
++      where->second=value;
++    }
+@@ -121 +143 @@
+-  bool valid() const { return image.data && image.error.empty(); }
++  bool valid() const { return image.data && error.empty(); }
+@@ -151,0 +174,3 @@
++    if(wrapperKinds.insert(kind).second)
++      for(unsigned id:image.kinds[kind])
++        wrappers[{kind,image.type(id)->type}].push_back(id);
+@@ -397,2 +422,3 @@
+-      auto found=recordPointers.find(id);
+-      if(found==recordPointers.end())continue;
++      const auto &records=recordPointerIndex();
++      auto found=records.find(id);
++      if(found==records.end())continue;
+--- a/tools/componentizer/native_set/static_data_identity.h
++++ b/tools/componentizer/native_set/static_data_identity.h
+@@ -4,0 +5 @@
++#include <memory>
+@@ -22,0 +24,6 @@
++  static const StaticDataIdentities &read(const char *path) {
++    static std::map<std::string,std::unique_ptr<StaticDataIdentities>> images;
++    auto &image=images[path ? path : ""];
++    if(!image)image=std::make_unique<StaticDataIdentities>(path);
++    return *image;
++  }
+--- a/tools/componentizer/native_set/native_symbol_relocations.h
++++ b/tools/componentizer/native_set/native_symbol_relocations.h
+@@ -17 +17 @@
+-  StaticDataIdentities allocations(imagePath);
++  const auto &allocations=StaticDataIdentities::read(imagePath);
+@@ -113 +113 @@
+-    } else unavailable=types.image.error;
++    } else unavailable=types.error;
+--- a/tools/componentizer/btf/btf_object_layout.h
++++ b/tools/componentizer/btf/btf_object_layout.h
+@@ -213 +213 @@
+-    auto found=types.recordPointers.find(id);if(found==types.recordPointers.end())continue;
++    auto found=types.recordPointerIndex().find(id);if(found==types.recordPointerIndex().end())continue;
+--- a/tools/componentizer/native_set/forwarded_trusted_arguments.h
++++ b/tools/componentizer/native_set/forwarded_trusted_arguments.h
+@@ -295,2 +295,2 @@
+-          auto found=types.recordPointers.find(enclosing);
+-          if(found==types.recordPointers.end())continue;
++          auto found=types.recordPointerIndex().find(enclosing);
++          if(found==types.recordPointerIndex().end())continue;
+--- a/tools/componentizer/native_set/append_variable_types.cpp
++++ b/tools/componentizer/native_set/append_variable_types.cpp
+@@ -14 +14 @@
+- ebpfos::ImageTypes types(argv[2],module->getDataLayout());if(!types.image.data)return 3;
++ ebpfos::ImageTypes types(argv[2],module->getDataLayout(),true,/*writable=*/true);if(!types.image.data)return 3;
+--- a/tools/componentizer/native_set/infer_user_contracts.cpp
++++ b/tools/componentizer/native_set/infer_user_contracts.cpp
+@@ -35 +35 @@
+- ImageTypes types(argv[2],module->getDataLayout());if(!types.image.data)return 3;
++ ImageTypes types(argv[2],module->getDataLayout(),true,/*writable=*/true);if(!types.image.data)return 3;
+--- a/tools/componentizer/component_link/atomic_rcu_regions.h
++++ b/tools/componentizer/component_link/atomic_rcu_regions.h
+@@ -19 +19 @@
+-  ebpfos::BTF image(path);if(!image.data)return 0;
++  auto &image=*ebpfos::BTF::read(path);if(!image.data)return 0;
+--- a/tools/componentizer/native_set/source_static_variables.h
++++ b/tools/componentizer/native_set/source_static_variables.h
+@@ -518,0 +519,6 @@
++    std::set<std::string> requestedUnits;
++    bool allUnits=false;
++    auto request=[&](const Key &key,const std::string &unit) {
++      requested.insert(key);
++      if(unit.empty())allUnits=true;else requestedUnits.insert(unit);
++    };
+@@ -520,2 +526,2 @@
+-      if(auto key=bindingKey(global,true,pathIdentity,true))requested.insert(*key);
+-      else for(auto &[key,unit]:anonymousOrigins(global,pathIdentity))requested.insert(key);
++      if(auto key=bindingKey(global,true,pathIdentity,true))request(*key,sourceUnit(global));
++      else for(auto &[key,unit]:anonymousOrigins(global,pathIdentity))request(key,unit);
+@@ -524 +530 @@
+-    for(auto &unit:context->compile_units()) {
++    auto identity=[&](auto &unit) {
+@@ -528,2 +534,11 @@
+-      auto unitIdentity=filePath(name?name:"",directory?directory:"").value_or("");
+-      nativeUnits.insert(unitIdentity);
++      return filePath(name?name:"",directory?directory:"").value_or("");
++    };
++    for(auto &unit:context->compile_units())nativeUnits.insert(identity(unit));
++    for(const auto &unit:requestedUnits)if(!nativeUnits.count(unit))allUnits=true;
++    for(auto &unit:context->compile_units()) {
++      auto unitIdentity=identity(unit);
++      // A known C unit selects its own instance. DWARF 4 has no file
++      // digests, so unrelated units cannot affect checksum-key fallback.
++      // Keep all DWARF 5 units and unknown membership on the original walk.
++      if(!allUnits && !requestedUnits.count(unitIdentity) && unit->getVersion()<5)continue;
++      auto root=unit->getUnitDIE();

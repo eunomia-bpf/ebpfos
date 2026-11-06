@@ -17,6 +17,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('compiler', 'source-root', 'output'):
         parser.add_argument('--'+name, type=Path, required=True)
+    parser.add_argument('--candidate', action='store_true', help='apply the committed BTF candidate overlay')
     parser.add_argument('--btf', action='store_true', help='build the measured BTF readers')
     parser.add_argument('--profile', action='store_true', help='LLVM time trace of BTF setup')
     args = parser.parse_args()
@@ -35,37 +36,47 @@ def main():
                    'tools/componentizer/btf_image_types.h',
                    'tools/componentizer/native_set/static_data_identity.h']
     replacements = {name: ROOT/name for name in headers}
+    if args.candidate:
+        candidate = output.parent/'candidate'
+        patch = Path(__file__).with_name('btf.patch')
+        headers = [line[6:] for line in patch.read_text().splitlines() if line.startswith('--- a/')]
+        for name in headers:
+            target=candidate/name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT/name,target)
+            replacements[name]=target
+        subprocess.run(['patch','--batch','-s','-p1','-d',str(candidate),'-i',str(patch)],check=True)
     if args.profile:
         headers += ['tools/componentizer/native_set/source_static_functions.h',
                     'tools/componentizer/native_set/source_static_variables.h',
                     'tools/componentizer/native_set/typed_kernel_globals.h',
                     'tools/componentizer/native_set/native_symbol_relocations.h']
-        replacements.update({name: ROOT/name for name in headers})
+        for name in headers: replacements.setdefault(name, ROOT/name)
         scopes = {
-            headers[0]: [
+            'tools/componentizer/btf_image.h': [
                 ('explicit BTF(const char *path) {', 'BTF.constructor'),
             ],
-            headers[1]: [
+            'tools/componentizer/btf_image_types.h': [
                 ('layout(dl) {', 'ImageTypes.constructor'),
                 ('unsigned abiAlignment(unsigned id) {', 'ImageTypes.abiAlignment'),
                 ('unsigned fromDebug(DIType *type) {', 'ImageTypes.fromDebug'),
             ],
-            headers[2]: [
+            'tools/componentizer/native_set/static_data_identity.h': [
                 ('explicit StaticDataIdentities(const char *path) {', 'StaticDataIdentities.constructor'),
             ],
         }
         scopes.update({
-            headers[3]: [('inline unsigned bindSourceStaticFunctions(llvm::Module &module,const char *image) {', 'SourceStaticFunctions')],
-            headers[4]: [('void load(llvm::Module &module) {', 'SourceStaticVariables.load')],
-            headers[5]: [('const char *imagePath,StorageMatches storageMatches) {', 'importTypedKernelGlobals')],
-            headers[6]: [('const char *imagePath, bool preserveConstantPools = false) {', 'importNativeSymbolRelocations')],
+            'tools/componentizer/native_set/source_static_functions.h': [('inline unsigned bindSourceStaticFunctions(llvm::Module &module,const char *image) {', 'SourceStaticFunctions')],
+            'tools/componentizer/native_set/source_static_variables.h': [('void load(llvm::Module &module) {', 'SourceStaticVariables.load')],
+            'tools/componentizer/native_set/typed_kernel_globals.h': [('const char *imagePath,StorageMatches storageMatches) {', 'importTypedKernelGlobals')],
+            'tools/componentizer/native_set/native_symbol_relocations.h': [('const char *imagePath, bool preserveConstantPools = false) {', 'importNativeSymbolRelocations')],
         })
         for name in headers:
-            text = (ROOT/name).read_text()
-            for signature, label in scopes[name]:
+            text = replacements[name].read_text()
+            for signature, label in scopes.get(name, []):
                 assert signature in text, signature
                 text = text.replace(signature, signature+' llvm::TimeTraceScope trace("'+label+'");', 1)
-            if name == headers[0]:
+            if name == 'tools/componentizer/btf_image.h':
                 text = text.replace('data = btf__parse(path, nullptr);',
                     'data = [&] { llvm::TimeTraceScope trace("BTF.parse"); return btf__parse(path, nullptr); }();')
             target = output.parent/'profile'/name
@@ -94,9 +105,10 @@ def main():
                    for name in headers]))+'\n')
         subprocess.run(['ninja', '-C', str(work), '-t', 'clean',
                         'kernel-globals.so', 'types.so'], check=True)
+    names = ['kernel-globals.so', 'types.so'] + (['subprograms.so'] if args.candidate else [])
     with toolchain.configured(source_root=args.source_root, cxx=cxx) as work:
-        toolchain._build_many(['kernel-globals.so', 'types.so'], work)
-        for name in ('kernel-globals.so', 'types.so'):
+        toolchain._build_many(names, work)
+        for name in names:
             (output/name).unlink(missing_ok=True)
             toolchain._install(work/'bin'/name, output/name)
     (output.parent/'build-work.txt').write_text(str(work)+'\n')
