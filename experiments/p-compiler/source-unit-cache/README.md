@@ -1,8 +1,9 @@
 # Shared Source unit cache qualification
 
-The candidate is opt-in through compile-source's --unit-source-root. Its
-cache is /workspaces/store/source-units; production's default remains unchanged
-while REPRO qualifies rung 1 A/B.
+The shared store is the production default as of 53dc515a6b. Every ordinary
+compile-source call uses /workspaces/store/source-units with per-unit and
+per-stage locks. --unit-source-root selects retained compiler sources when a
+diagnostic needs them; no environment override is needed for production.
 
 qualify.py selects two real rung 1 units: trace_raw_output_initcall_start and
 __probestub_initcall_start. Three private builds wrap the existing
@@ -30,14 +31,24 @@ work. File hashing and blob publication stream rather than retaining whole
 objects in Python. Unit locks share terminal work; stage locks share individual
 commands even across different terminal pipeline keys.
 
-The 256-unit production/candidate byte comparison was submitted as queue job 6
-(receipt key 13de1630463b9387a52ecdda54654fc2378e42ca06eb9a6b5fae0f0e5723d025).
-That comparison and task 3 migration are separate from this two-unit proof.
-Task 3's raw source.bc/program.o files have been removed; lowered.bc, logs and
-prepared objects remain. Its original terminal cache receipt was absent from
-both the job cache and the current /var/tmp cache when inspected. Migration must
-recover the original records or reuse retained lowering IR; it must not silently
-report those missing raw files as imported.
+Queue job 6 compared 256 real units: zero object-byte differences and zero
+per-function record differences. compilation-metrics.json reports 498.608 s
+for the fused baseline and 520.131 s for the checkpointed cold candidate.
+A warm imported replay took 2.878 s, reused all 256 units, and executed no LLVM
+or backend commands, with zero object or record differences.
+
+Task 3 migration recovered its terminal receipts and compressed cache blobs.
+It imported all 21,209 units with zero missing entries; original object bytes
+were normalized with the same production pack_object operation. The latest
+fine-key reindex reused that import without recompiling or restripping:
+168.364 s and peak RSS 255,750,144 bytes. Reports are at
+/workspaces/store/source-import-fine-keys/import.json and
+/workspaces/store/source-store-warm-256/comparison.json. Retain task 3's original
+cache and inputs until the campaign replacement exists.
+
+A backend-only CPU flag probe restored the final LLVM prefix for both real
+units and executed codegen twice, with zero LLVM stages. Its metrics report
+5.294 s at /workspaces/store/source-backend-flag-proof/backend.json.
 
 TOOLBUILD's retained replay report is also not a pass: 12/37 production tools
 match and 25 differ. For abi.so, the same-size ELFs differ in build-id, relocation,
