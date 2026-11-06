@@ -93,3 +93,26 @@ old receiver explains the bad user address. The valid receipt and real guest
 failure are under `results/function-runtime-20261106/per-scope-shared-loader`.
 Do not repair the historical receipt or use the old loader to claim that
 current-main scoped publication passed.
+
+
+The native call-boundary replay reaches the same retained-kernel boundary.
+Job 205 runs current-main compiler and driver on accepted Native50. Entry
+publication and native/component calls execute, then the caller of an empty
+record argument fails with 'malformed void argument'. The caller IR still
+contains the original zero-sized record in its debug prototype; it is not a
+lost C type. Native50's btf_distill_native_func_proto machine code returns
+EINVAL when the argument size is zero. Current main already contains kernel
+commit de76c6c4e, which represents NO_CLASS arguments without a tracing
+argument slot. Its variadic layout handling also postdates this image.
+Another compiler or verifier change cannot update a retained running kernel.
+
+The freshly relinked full AOT image used by job 204 instead returns
+EOPNOTSUPP at entry publication. Native50's successful publication separates
+that AOT failure from the current client and module preparation, but does not
+identify the AOT cause. Preserve both failures. The native boundary row stays
+failed until the complete check executes on the accepted current-rung image;
+do not omit empty-record or variadic cases to qualify the older image.
+
+Evidence: results/function-runtime-20261106/native-boundary-native50-control
+and results/function-runtime-20261106/native-boundary-source-btf, including
+the guest results, caller verifier logs and generated function receipts.
