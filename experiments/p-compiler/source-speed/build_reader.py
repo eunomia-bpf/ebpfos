@@ -59,8 +59,7 @@ def main():
                     'data = [&] { llvm::TimeTraceScope trace("BTF.parse"); return btf__parse(path, nullptr); }();')
             target = output.parent/'profile'/name
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text('#include "llvm/Support/TimeProfiler.h"
-'+text)
+            target.write_text('#include "llvm/Support/TimeProfiler.h"\n'+text)
             replacements[name] = target
     overlay = output.parent/'reader-overlay.json'
     overlay.write_text(json.dumps(dict(version=0, **{'use-external-names': False}, roots=[
@@ -89,8 +88,7 @@ def main():
         for name in ('kernel-globals.so', 'types.so'):
             (output/name).unlink(missing_ok=True)
             toolchain._install(work/'bin'/name, output/name)
-    (output.parent/'build-work.txt').write_text(str(work)+'
-')
+    (output.parent/'build-work.txt').write_text(str(work)+'\n')
     print(output, flush=True)
 
 
