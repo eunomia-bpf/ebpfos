@@ -52,7 +52,8 @@ def main():
                     'tools/componentizer/native_set/source_static_variables.h',
                     'tools/componentizer/native_set/typed_kernel_globals.h',
                     'tools/componentizer/native_set/native_symbol_relocations.h',
-                    'tools/componentizer/btf/btf_debug_types.h']
+                    'tools/componentizer/btf/btf_debug_types.h',
+                    'tools/componentizer/btf_type_pass.cpp']
         headers = list(dict.fromkeys(headers))
         for name in headers: replacements.setdefault(name, ROOT/name)
         scopes = {
@@ -80,6 +81,26 @@ def main():
             for signature, label in scopes.get(name, []):
                 assert signature in text, signature
                 text = text.replace(signature, signature+' llvm::TimeTraceScope trace("'+label+'");', 1)
+            if name == 'tools/componentizer/btf_type_pass.cpp':
+                start=text.index('struct TypeRecovery :')
+                stop=text.index('// Without an argument contract',start)
+                body=text[start:stop]
+                boundaries=[
+                    ('    unsigned restoredNativeCalls=', 'early'),
+                    ('    auto &context=module.getContext();DIBuilder debug(module,true);', 'descriptions'),
+                    ('    for (Function &function:module) {', 'functions'),
+                    ('    // Finish retained parameter nodes before annotating ordinary BPF calls.', 'trusted'),
+                    ('    unsigned objectParameters=0;', 'objects'),
+                    ('    unsigned pointerDifferences=', 'operations'),
+                    ('    unsigned unused=0,callTypes=', 'calls'),
+                    ('    globalReads+=', 'globals'),
+                ]
+                for marker,label in boundaries:
+                    assert marker in body,marker
+                    timer=('    std::optional<llvm::TimeTraceScope> phase;'+chr(10) if label=='early' else '')
+                    timer+='    phase.reset();phase.emplace("TypeRecovery.'+label+'");'+chr(10)
+                    body=body.replace(marker,timer+marker,1)
+                text=text[:start]+body+text[stop:]
             if name == 'tools/componentizer/btf/btf_debug_types.h':
                 text = text.replace('invalidGraph(id,seen)',
                     '[&] { llvm::TimeTraceScope trace("DebugTypes.invalidGraph"); return invalidGraph(id,seen); }()')
