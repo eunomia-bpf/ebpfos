@@ -97,7 +97,7 @@ Outside the repository:
 
 ## The toolchain
 
-We do not write a builder. `.devcontainer/Dockerfile` pins what comes from outside: LLVM and Clang 18.1.3, CMake, Ninja, pahole, and Pueue by version and checksum. Everything we compile ourselves (passes, plugins, helpers, the modified BPF target) is one CMake project, grown from the existing `tools/componentizer/whole_kernel/llvm_bpf/CMakeLists.txt` and built with Ninja. libbpf and bpftool come from the pinned kernel tree (`make bpftool`), and BusyBox from a pinned source with its own Makefile. `python3 -m tools toolchain` runs that once, under one key, into the store. Code gets a tool only through `toolchain.path("name")`. Tests use the same tools as production. Nothing else compiles a pass or plugin or calls `llvm-config`.
+We do not write a builder. `.devcontainer/Dockerfile` pins what comes from outside: LLVM and Clang 18.1.3, CMake, Ninja, pahole, and Pueue by version and checksum. Everything we compile ourselves (passes, plugins, helpers, the modified BPF target) is one CMake project, grown from the existing `tools/componentizer/whole_kernel/llvm_bpf/CMakeLists.txt` and built with Ninja. libbpf and bpftool come from the pinned kernel tree (`make bpftool`), and BusyBox from a pinned source with its own Makefile. Ninja decides what to rebuild from its own dependency files, and ccache makes a new snapshot's build cheap; we compute no tool keys ourselves (operator, 2026-11-06: "工具链干嘛不是用成熟的? 我们自己做有必要吗? 实在不行用 make?"). `python3 -m tools toolchain` runs that build in the store. Code gets a tool only through `toolchain.path("name")`. Tests use the same tools as production. Nothing else compiles a pass or plugin or calls `llvm-config`.
 
 ## The command line
 

@@ -1539,3 +1539,9 @@ Recorded 2026-11-05. The heavy group runs two jobs, a compile beside a KVM stage
 > 可以加人
 
 Recorded 2026-11-05. Lanes VKERNEL and VTOOLS inventory the kernel and toolchain versions and propose one base built on the last passing version; AGENTS.md and engineering.md forbid more than one version.
+
+> 需要有至少一个 lane 在 workspace 里面跑, 持续推进, 剩下的本地跑.
+
+> 工具链干嘛不是用成熟的? 我们自己做有必要吗? 实在不行用 make?
+
+Recorded 2026-11-06. REPRO runs in the Workspace. The tool stage stalled because tools/toolchain computed its own per-tool keys by walking directories; it moves to CMake and Ninja with ccache, and the key code is deleted.
