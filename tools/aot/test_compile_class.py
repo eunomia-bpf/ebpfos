@@ -26,13 +26,16 @@ def test_failed_extraction_keeps_later_modules_and_original_failure(tmp_path, mo
 from pathlib import Path
 import os, signal, sys
 source = Path(sys.argv[sys.argv.index('--input')+1])
-out = Path(sys.argv[sys.argv.index('--out')+1]);out.mkdir(parents=True)
+out = Path(sys.argv[sys.argv.index('--out')+1]);out.mkdir(parents=True,exist_ok=True)
+shard = int(sys.argv[sys.argv.index('--shard')+1])
 with (Path({str(tmp_path/'attempts')!r})).open('a') as stream:
     stream.write(source.name+'\\n')
-with (out/'functions-0.tsv').open('w') as stream:
-    stream.write('id\\tfunction\\n0\\t'+source.stem+'\\n');stream.flush()
-    (out/'0.bc').write_bytes(source.read_bytes())
-    print('0', flush=True)
+with (out/('functions-'+str(shard)+'.tsv')).open('w') as stream:
+    stream.write('id\\tfunction\\n');stream.flush()
+    if shard == 0:
+        stream.write('0\\t'+source.stem+'\\n');stream.flush()
+        (out/'0.bc').write_bytes(source.read_bytes())
+        print('0', flush=True)
 if source.stem.startswith('failed'):
     print('original extraction failure: '+source.name, file=sys.stderr, flush=True)
     if {failure_code} < 0: os.kill(os.getpid(), -{failure_code})
@@ -43,7 +46,7 @@ if source.stem.startswith('failed'):
     for source in sources:source.write_bytes(b'controller test input, not executable IR')
     native = tmp_path/'native';native.write_bytes(b'controller native input')
     monkeypatch.setattr(runner, 'stages', lambda *args: [])
-    def lower(compiler, source, folder, logs, stages):
+    def lower(compiler, source, folder, logs, stages, **options):
         obj = folder/'program.o';obj.write_bytes(b'controller result, not executable code')
         return 'compiled', '', obj
     monkeypatch.setattr(runner, 'lower', lower)
@@ -51,7 +54,7 @@ if source.stem.startswith('failed'):
     for attempt in range(2):
         with pytest.raises(subprocess.CalledProcessError) as failure:
             producer.compile_source(sources, compiler, native, output,
-                                    jobs=2, cache=tmp_path/'cache')
+                                    jobs=2, cache=tmp_path/'cache', unit_source_root=None)
         assert failure.value.returncode == failure_code
         assert failure.value.cmd[failure.value.cmd.index('--input')+1] == str(sources[0])
         rows = [json.loads(line) for line in (output/'compilation.partial.jsonl').read_text().splitlines()]
@@ -63,8 +66,8 @@ if source.stem.startswith('failed'):
         assert 'original extraction failure: failed-last.bc' in (output/'extract-2.log').read_text()
     # Only the successfully completed independent split is reusable. Both
     # interrupted splits must run again, even though they emitted a unit.
-    assert (tmp_path/'attempts').read_text().splitlines() == [
-        'failed-first.bc', 'independent.bc', 'failed-last.bc', 'failed-first.bc', 'failed-last.bc']
+    assert sorted((tmp_path/'attempts').read_text().splitlines()) == sorted(2 * [
+        'failed-first.bc', 'independent.bc', 'failed-last.bc', 'failed-first.bc', 'failed-last.bc'])
 
 
 @pytest.mark.parametrize('multiple_modules', [False, True])
@@ -82,13 +85,22 @@ def test_checkpoint_records_completed_units_while_an_earlier_unit_runs(tmp_path,
     reader = compiler/'units'
     reader.write_text(f'''#!{sys.executable}
 from pathlib import Path
-import sys
+import sys, time
 source = Path(sys.argv[sys.argv.index('--input')+1])
 out = Path(sys.argv[sys.argv.index('--out')+1]);out.mkdir(parents=True,exist_ok=True)
+shard = int(sys.argv[sys.argv.index('--shard')+1])
+shards = int(sys.argv[sys.argv.index('--shards')+1])
+marker = Path({str(tmp_path/'readers')!r});marker.mkdir(exist_ok=True)
+(marker/(source.stem+'-'+str(shard))).touch()
+deadline = time.monotonic()+10
+while len(list(marker.glob(source.stem+'-*'))) != shards:
+    if time.monotonic()>deadline:raise SystemExit('readers did not start concurrently')
+    time.sleep(.01)
 names = [source.stem] if {multiple_modules} else ['first','second']
-with (out/'functions-0.tsv').open('w') as stream:
+with (out/('functions-'+str(shard)+'.tsv')).open('w') as stream:
     stream.write('id\\tfunction\\n')
     for index, name in enumerate(names):
+        if index % shards != shard:continue
         stream.write(str(index)+'\\t'+name+'\\n');stream.flush()
         (out/(str(index)+'.bc')).write_bytes(b'retained controller fixture')
         print(index, flush=True)
@@ -100,7 +112,7 @@ with (out/'functions-0.tsv').open('w') as stream:
     for source in sources:source.write_bytes(b'source fixture')
     release = threading.Event()
     monkeypatch.setattr(runner, 'stages', lambda *args: [])
-    def lower(compiler, source, folder, logs, stages):
+    def lower(compiler, source, folder, logs, stages, **options):
         if folder.name in ('0', '0_0'):
             assert release.wait(10), 'test fixture was not released'
         obj = folder/'program.o'
@@ -109,7 +121,7 @@ with (out/'functions-0.tsv').open('w') as stream:
     monkeypatch.setattr(runner, 'lower', lower)
     with ThreadPoolExecutor(max_workers=1) as host:
         future = host.submit(producer.compile_source, sources, compiler, native,
-                             output, jobs=2, cache=tmp_path/'cache')
+                             output, jobs=2, cache=tmp_path/'cache', unit_source_root=None)
         try:
             deadline = time.monotonic()+5  # Fixture deadline, never a compiler limit.
             while time.monotonic() < deadline:
@@ -123,6 +135,38 @@ with (out/'functions-0.tsv').open('w') as stream:
         finally:
             release.set()
         assert [row['function'] for row in future.result(timeout=10)] == ['first', 'second']
+
+    # Worker count does not change the extraction key or manifest order.
+    # A one-reader replay must restore the two-reader split without starting
+    # the barrier-controlled extractor again.
+    original = (output/'compilation.json').read_bytes()
+    producer.compile_source(sources, compiler, native, output, jobs=1,
+                            cache=tmp_path/'cache', unit_source_root=None)
+    assert (output/'compilation.json').read_bytes() == original
+    metrics = json.loads(__import__('gzip').decompress((output/'cache-metrics.json.gz').read_bytes()))
+    assert metrics['operations']['source_extraction_reused'] == len(sources)
+    if not multiple_modules:
+        # A worker error closes the streaming iterator before waiting for the
+        # readers. Neither reader may outlive this failed controller.
+        reader.write_text(reader.read_text()+"\nimport time; time.sleep(30)\n")
+        children = []
+        popen = subprocess.Popen
+        def start(*args, **options):
+            process = popen(*args, **options)
+            children.append(process)
+            return process
+        def fail(*args, **options):
+            raise RuntimeError('compiler worker fixture failed')
+        with monkeypatch.context() as scoped:
+            scoped.setattr(producer.subprocess, 'Popen', start)
+            scoped.setattr(runner, 'lower', fail)
+            with pytest.raises(RuntimeError, match='compiler worker fixture failed'):
+                producer.compile_source(sources, compiler, native, output, jobs=2,
+                                        cache=tmp_path/'cache', unit_source_root=None)
+        assert len(children) == 2 and all(p.returncode == -9 for p in children)
+        from tools.eval.whole_image.test_batch import extraction
+        extraction(toolchain.path('test-whole_kernel-batch_units'))
+
 
 
 def test_current_stages_compile_the_source_set_with_its_own_native_layout(tmp_path, monkeypatch):

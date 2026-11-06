@@ -11,6 +11,7 @@ import json
 from itertools import islice
 import os
 from pathlib import Path
+from queue import Queue, Full
 import subprocess
 import sys
 import tempfile
@@ -117,52 +118,90 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
                 command = [str(compiler/'units'), '--input', str(source), '--out', str(extracted),
                            '--native-pointer-results', *extract_options]
                 log = output/('extract.log' if len(sources) == 1 else f'extract-{index}.log')
-                with log.open('w') as stream, ExitStack() as resources:
-                    stream.write(json.dumps(dict(argv=command))+'\n')
-                    stream.flush()
-                    process = resources.enter_context(subprocess.Popen(
-                        command, stdout=subprocess.PIPE, stderr=stream, text=True,
-                        env=runner.environment()))
-                    resources.enter_context(process.stdout)
-                    manifest = None
-                    # The shared extractor flushes a manifest row, closes its
-                    # bitcode output, then announces that unit on stdout. Compile
-                    # it immediately with the existing worker pool, rather than
-                    # postponing every compiler result until extraction finishes.
-                    for ready in process.stdout:
-                        stream.write(ready)
-                        stream.flush()
-                        if manifest is None:
-                            manifest = csv.DictReader(resources.enter_context(
-                                (extracted/'functions-0.tsv').open()), delimiter='\t')
-                        row = next(manifest)
-                        snapshot.append(dict(row))
-                        original = extracted/(row['id']+'.bc')
-                        data = original.read_bytes()
-                        unit_hashes[row['id']] = cache.blob(data)
-                        cache.count('source_unit', False)
-                        if row['id'] in restored_ids:
-                            continue  # Repair the split without recompiling restored rows twice.
-                        if len(sources) != 1:
-                            row['id'] = f'{index}_{row["id"]}'
-                        # A ready unit can wait behind the entire extraction in
-                        # the worker queue. Own its bytes in the run directory
-                        # before submission; scratch may disappear while it waits.
-                        # Use the bytes already read for the content cache, so no
-                        # second scratch read is needed after publication.
-                        row['input'] = output/row['id']/'source.bc'
-                        cache.atomic(row['input'], lambda temporary: temporary.write_bytes(data))
-                        original.unlink(missing_ok=True)
-                        yield row
-                    code = process.wait()
-                    if code:
-                        # One failed module must not prevent independent source
-                        # modules from reaching the compiler. Keep the original
-                        # failure and partial rows; never publish a complete split
-                        # or successful final manifest for this source set.
-                        if extraction_failure is None:
-                            extraction_failure = subprocess.CalledProcessError(code, command)
+                ready_units = Queue(maxsize=jobs)
+                cancelled = threading.Event()
+                readers, reader_lock = set(), threading.Lock()
+                def publish(item):
+                    while not cancelled.is_set():
+                        try:
+                            ready_units.put(item, timeout=.1)
+                            return
+                        except Full:
+                            pass
+                def extract(shard):
+                    argv = [*command, '--shard', str(shard), '--shards', str(jobs)]
+                    try:
+                        with reader_lock:
+                            stream.write(json.dumps(dict(argv=argv))+'\n')
+                            stream.flush()
+                        with subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=stream,
+                                text=True, env=runner.environment()) as process:
+                            with reader_lock:
+                                readers.add(process)
+                                if cancelled.is_set():
+                                    process.kill()
+                            try:
+                                with process.stdout, ExitStack() as resources:
+                                    table = None
+                                    for ready in process.stdout:
+                                        if cancelled.is_set():
+                                            break
+                                        with reader_lock:
+                                            stream.write(ready)
+                                            stream.flush()
+                                        if table is None:
+                                            table = csv.DictReader(resources.enter_context(
+                                                (extracted/f'functions-{shard}.tsv').open()), delimiter='\t')
+                                        publish(next(table))
+                                code = process.wait()
+                                return subprocess.CalledProcessError(code, argv) if code else None
+                            finally:
+                                with reader_lock:
+                                    readers.discard(process)
+                                if process.poll() is None:
+                                    process.kill()
+                    finally:
+                        publish(None)
+                # Each existing reader selects disjoint inventory IDs. Its
+                # flushed row/closed bitcode streams into the same bounded
+                # compiler window; units and extraction keys stay unchanged.
+                with log.open('w') as stream, ThreadPoolExecutor(max_workers=jobs) as extractors:
+                    futures = [extractors.submit(extract, shard) for shard in range(jobs)]
+                    try:
+                        finished_readers = 0
+                        while finished_readers < jobs:
+                            row = ready_units.get()
+                            if row is None:
+                                finished_readers += 1
+                                continue
+                            snapshot.append(dict(row))
+                            original = extracted/(row['id']+'.bc')
+                            data = original.read_bytes()
+                            unit_hashes[row['id']] = cache.blob(data)
+                            cache.count('source_unit', False)
+                            original.unlink(missing_ok=True)
+                            if row['id'] in restored_ids:
+                                continue
+                            if len(sources) != 1:
+                                row['id'] = f'{index}_{row["id"]}'
+                            row['input'] = output/row['id']/'source.bc'
+                            cache.atomic(row['input'], lambda temporary: temporary.write_bytes(data))
+                            yield row
+                        for future in futures:
+                            failure = future.result()
+                            if failure is not None and extraction_failure is None:
+                                extraction_failure = failure
+                    finally:
+                        cancelled.set()
+                        with reader_lock:
+                            for process in readers:
+                                if process.poll() is None:
+                                    process.kill()
+                    if any(future.result() is not None for future in futures):
+                        # Keep completed units and independent source modules,
+                        # but never publish an interrupted extraction as whole.
                         continue
+                snapshot.sort(key=lambda row: int(row['id']))
                 # Publish only a complete split made from these actual inputs.
                 # A failed/interrupted extractor cannot stand in for later units.
                 if cache.file(source) == source_hash and (cache.identify(compiler/'units') if shared_units else cache.file(compiler/'units')) == reader_hash:
@@ -306,8 +345,11 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
     observer.start()
     try:
         with (output/'compilation.partial.jsonl').open('wb', buffering=0) as checkpoint:
-            with ThreadPoolExecutor(max_workers=jobs) as pool:
-                rows = enumerate(previous if previous is not None else units())
+            with ThreadPoolExecutor(max_workers=jobs) as pool, ExitStack() as resources:
+                inputs = iter(previous) if previous is not None else units()
+                if previous is None:
+                    resources.callback(inputs.close)
+                rows = enumerate(inputs)
                 pending = {pool.submit(one, row): index
                            for index, row in islice(rows, jobs)}
                 while pending:
@@ -326,6 +368,8 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
         runner.CACHE = None
 
     records = [records[index] for index in sorted(records)]
+    if previous is None:
+        records.sort(key=lambda row: tuple(map(int, row['id'].split('_'))))
     temporary = output/'compilation.json.new'
     temporary.write_text(json.dumps(records, indent=2)+'\n')
     temporary.replace(output/'compilation.json')

@@ -160,6 +160,27 @@ void write_shared(long n) { shared = n; }
                 '--start','4','--count','2','--shard',str(shard),'--shards','2'],text=True)
             extracted.extend(map(int,data.split()))
         assert sorted(extracted) == [0,1,2,3,4], extracted
+        # Production readers split the same inventory concurrently; selecting
+        # a different shard must not alter a unit's metadata or bitcode bytes.
+        from concurrent.futures import ThreadPoolExecutor
+        for flags in ([], ['--native-pointer-results'], ['--direct-call-closure']):
+            suffix = str(len(flags)) + ('closure' if '--direct-call-closure' in flags else '')
+            serial = tmp/('serial-'+suffix)
+            subprocess.run([tool, '--input', tmp/'source.bc', '--out', serial, *flags],
+                           check=True, stdout=subprocess.PIPE)
+            parallel = tmp/('parallel-'+suffix)
+            def shard(index):
+                subprocess.run([tool, '--input', tmp/'source.bc', '--out', parallel,
+                    '--shard', str(index), '--shards', '4', *flags], check=True,
+                    stdout=subprocess.PIPE)
+            with ThreadPoolExecutor(max_workers=4) as readers:
+                list(readers.map(shard, range(4)))
+            assert {p.name:p.read_bytes() for p in serial.glob('*.bc')} == {
+                p.name:p.read_bytes() for p in parallel.glob('*.bc')}
+            tables = [row for path in parallel.glob('functions-*.tsv')
+                      for row in csv.DictReader(path.open(), delimiter='\t')]
+            assert sorted(tables, key=lambda row:int(row['id'])) == list(
+                csv.DictReader((serial/'functions-0.tsv').open(), delimiter='\t'))
         for index, opcode in [(3,'load i64'),(4,'store i64')]:
             subprocess.run(['opt-18','-passes=default<O2>',tmp/'units'/f'{index}.bc','-o',tmp/f'optimized-{index}.bc'],check=True)
             text = subprocess.check_output(['llvm-dis-18',tmp/f'optimized-{index}.bc','-o','-'],text=True)

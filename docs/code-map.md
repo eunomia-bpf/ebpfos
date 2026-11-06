@@ -1810,7 +1810,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Provide build source image implementation. | [build-source-image.sh](../tools/componentizer/whole_kernel/build-source-image.sh) |
 | Provide build trusted component implementation. | [build-trusted-component.sh](../tools/componentizer/whole_kernel/build-trusted-component.sh) |
 | Provide build implementation. | [build.sh](../tools/componentizer/whole_kernel/build.sh) |
-| Build configured source through the shared upstream compiler pipeline. | [compile_source.py](../tools/componentizer/whole_kernel/compile_source.py) |
+| Build configured source with parallel disjoint-ID readers feeding the shared unit store and compiler workers. | [compile_source.py](../tools/componentizer/whole_kernel/compile_source.py) |
 | Retain direct-call and hardware-event dependencies introduced by compilation. | [compiled_calls.cpp](../tools/componentizer/whole_kernel/compiled_calls.cpp) |
 | Select a whole-image source class for rebuilding retained component outputs. | [component_rebuild_inventory.cpp](../tools/componentizer/whole_kernel/component_rebuild_inventory.cpp) |
 | Select source protocols before extraction or native imports remove their original loops. E assumes native progress; it proves no termination theorem and changes no executable instruction. F is the verifier's default policy, recorded separately from options actually used by this function. | [default_scope.h](../tools/componentizer/whole_kernel/default_scope.h) |
