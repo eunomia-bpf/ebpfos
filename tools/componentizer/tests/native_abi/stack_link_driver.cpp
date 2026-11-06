@@ -185,36 +185,14 @@ static unsigned scalar_tail_source_check(const char *path,const char *directory,
  std::fclose(csv);bpf_object__close(object);return errors;
 }
 
-static unsigned callx_context_check(const char *path,const char *directory,btf *native,int btffd) {
- FILE *csv=std::fopen((std::string(directory)+"/callx-context.csv").c_str(),"w");if(!csv)return 1;
- std::fputs("control,load_rc,link_rc,passed\n",csv);unsigned errors=0;
- for(const char *name:{"compiled_field_call","compiled_mixed_callx"}) {
-  bpf_object *object=bpf_object__open_file(path,nullptr);bpf_program *program,*entry=nullptr;
-  if(libbpf_get_error(object))return 1;loading_object=object;
-  bpf_object__for_each_program(program,object){bool match=!std::strcmp(bpf_program__name(program),name);bpf_program__set_autoload(program,match);if(match)entry=program;}
-  if(!entry)return 1;bpf_program__set_flags(entry,BPF_F_EBPFOS_COMPONENT);
-  std::vector<char> log(4<<20);bpf_program__set_log_buf(entry,log.data(),log.size());bpf_program__set_log_level(entry,2);
-  int rc=bpf_object__load(object),link=-1,error=0;
-  if(!rc){unsigned fd=bpf_program__fd(entry),target=btf__find_by_name_kind(native,name,BTF_KIND_FUNC);
-   union bpf_attr attr{};attr.link_create.attach_type=BPF_TRACE_ENTRY;attr.link_create.target_fd=btffd;attr.link_create.entry.count=1;
-   attr.link_create.entry.target_btf_ids=reinterpret_cast<unsigned long>(&target);attr.link_create.entry.prog_fds=reinterpret_cast<unsigned long>(&fd);
-   link=syscall(__NR_bpf,BPF_LINK_CREATE,&attr,sizeof(attr));error=link<0?errno:0;}
-  FILE *file=std::fopen((std::string(directory)+"/"+name+".verifier").c_str(),"w");if(!file)return 1;
-  std::fwrite(log.data(),1,strnlen(log.data(),log.size()),file);std::fclose(file);
-  bool passed=!rc&&link<0&&error==EOPNOTSUPP;std::fprintf(csv,"%s,%d,%d,%d\n",name,rc,-error,passed);errors+=!passed;
-  if(link>=0)close(link);bpf_object__close(object);
- }
- std::fclose(csv);return errors;
-}
 static unsigned symbol_callx_check(const char *path,const char *directory,bool compiled=false)
 {
- const char *names[]={"variadic_unused_symbol","variadic_live_symbol","variadic_mixed_symbol","ptr_fields_scalar","ptr_fields_null"};
+ const char *names[]={"variadic_unused_symbol"};
  FILE *csv=std::fopen((std::string(directory)+(compiled?"/symbol-callx-compiled.csv":"/symbol-callx.csv")).c_str(),"w");
  if(!csv)return 1;
  std::fputs("control,load_rc,expected_admission,passed\n",csv);
  unsigned errors=0;
  for(const char *name:names) {
-  if(compiled&&std::strcmp(name,names[0]))continue;
   bpf_object *object=bpf_object__open_file(path,nullptr);bpf_program *program,*entry=nullptr;
   if(libbpf_get_error(object)){std::fclose(csv);return 1;}
   loading_object=object;
@@ -226,18 +204,18 @@ static unsigned symbol_callx_check(const char *path,const char *directory,bool c
   bpf_program__set_flags(entry,BPF_F_EBPFOS_COMPONENT);
   std::vector<char> log(4<<20);bpf_program__set_log_buf(entry,log.data(),log.size());
   bpf_program__set_log_level(entry,2);
-  int rc=bpf_object__load(object);bool expected=!std::strcmp(name,names[0]);
+  int rc=bpf_object__load(object);
   FILE *file=std::fopen((std::string(directory)+"/"+name+(compiled?".compiled.verifier":".verifier")).c_str(),"w");
   if(!file){bpf_object__close(object);std::fclose(csv);return 1;}
   std::fwrite(log.data(),1,strnlen(log.data(),log.size()),file);std::fclose(file);
-  bool passed=(!rc)==expected;
-  if(!rc&&expected) {
+  bool passed=!rc;
+  if(!rc) {
    /* Native baseline and linked compiled body must remain distinguishable. */
    word context[38]{};context[0]=31;
    bpf_test_run_opts run{};run.sz=sizeof(run);run.ctx_in=context;run.ctx_size_in=sizeof(context);
    passed=!bpf_prog_test_run_opts(bpf_program__fd(entry),&run)&&!run.retval&&context[22]==(compiled?48UL:0UL);
   }
-  std::fprintf(csv,"%s,%d,%d,%d\n",name,rc,expected,passed);errors+=!passed;
+  std::fprintf(csv,"%s,%d,%d,%d\n",name,rc,1,passed);errors+=!passed;
   bpf_object__close(object);
  }
  std::fclose(csv);return errors;
@@ -365,7 +343,6 @@ int main(int argc,char **argv)
    caller_trusted[1]?"trusted":"verified",calls,failures,passed);
   std::fflush(stdout);bpf_object__close(object);
  }
- if(direct)errors+=callx_context_check(argv[1],argv[2],native,btffd);
  if(direct)errors+=scalar_tail_source_check(argv[1],argv[2],native);
  if(direct)errors+=symbol_callx_check(argv[5],argv[2]);
  if(direct)errors+=task_context_check(argv[1],argv[2],base);

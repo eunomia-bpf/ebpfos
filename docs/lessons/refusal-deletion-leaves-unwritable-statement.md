@@ -31,3 +31,14 @@ before the fix, where each must report exactly the known break. Forcing every
 config symbol on at once to compile everything manufactures false redefinition
 errors (`ebpfos_ptview_text_poke`, `ebpfos_prog_native_result2`), because a
 declaration may be gated in a header; gate one object at a time.
+
+
+The native-boundary KVM replay in job 299 finds another side effect lost
+with a refusal: task_view_slot formerly marked the selected syscall through
+test_and_set_bit. Removing that conditional also removed the mark. The
+prepared view contained its replacement address, but ebpfos_rule_task_copy
+iterated an empty selected bitmap, so successful publication still executed
+the native syscall. Restore the __set_bit write on each matched syscall;
+do not restore the uniqueness refusal. The function check keeps its actual
+syscall result and rollback comparisons. Evidence:
+results/function-ftrace-empty-core/kvm-physical-incoming.
