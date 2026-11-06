@@ -35,5 +35,5 @@ Snapshots hard-link immutable files by Git object identity; generated outputs
 stay writable and separate. Completed jobs remove their unreferenced snapshot
 and private temporary directory. `python3 -m tools.jobs gc --dry-run` lists
 retirement candidates; `python3 -m tools.jobs gc` retires them. Active tasks,
-the latest completed Source cohort for each rung, accepted rung jobs and JSON
+the latest completed Native and Source cohorts for each rung, accepted rung jobs and JSON
 path references under `/workspaces/store/pins/` keep their dependencies.

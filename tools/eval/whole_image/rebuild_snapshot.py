@@ -359,10 +359,12 @@ def gc(home=None, *, dry_run=False):
             records.append(record)
             if active or (success and argv and '--to' not in argv):
                 kept.append(record)
-            status = raw/'compile-status.json'
-            if argv and '--resume-at' not in argv and status.exists() and not json.loads(status.read_text())['returncode']:
+            if argv and '--resume-at' not in argv:
                 rung = argv[argv.index('--rung')+1]
-                producers[rung] = record
+                for stage in ('native', 'compile'):
+                    status = raw/(stage+'-status.json')
+                    if status.exists() and not json.loads(status.read_text())['returncode']:
+                        producers[rung, stage] = record
         kept.extend(producers.values())
         def paths(value):
             if isinstance(value,dict):

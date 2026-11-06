@@ -1,5 +1,16 @@
 # Shared disk filled with duplicate inputs and raw runs
 
+The November6 frozen campaign reached Native and feature capture, then failed
+while linking compiler plugins against Kbuild's non-PIC libbpf. Queue GC kept
+only completed Source, so it deleted tasks50 and51's successful Native outputs
+before retry. The same retention mechanism now keeps each rung's latest
+successful Native and Source stages independently. The existing snapshot/GC
+host control covers failed jobs with Native only, alongside retained Source,
+active jobs and removable failed jobs with no completed stage. The compiler's
+tool builder now obtains PIC libbpf from the shared toolchain; frozen jobs can
+use that same artifact at their existing default source-archive path. This is
+host recovery evidence, not a corpus verifier/JIT or AOT boot verdict.
+
 The [rung-1 source input transport](../../experiments/aot/a3d/rung1/source-inputs/analysis.md)
 finds a separate boot-input limit: QEMU rejects the complete BPF input initrd
 before Linux starts. The shared guest loader now stages AOT inputs on a

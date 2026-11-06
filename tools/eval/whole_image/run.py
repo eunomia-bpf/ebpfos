@@ -407,7 +407,9 @@ def undefined_symbols(object_bytes, object_path, log):
 
 
 def build_all(build, run, jobs):
-    library = libbpf_archive()
+    # Plugins need the shared toolchain's PIC archive. Kbuild's native-only
+    # resolve_btfids archive contains TLS relocations a shared object cannot use.
+    library = toolchain.path('libbpf')
     tasks = [(name + '.so', name + '.so') for name, _, _ in PLUGINS]
     tasks += [(name, name) for name in (
         'bpf-codegen', 'units', 'driver', 'source-reader', 'loader', 'field-tool',

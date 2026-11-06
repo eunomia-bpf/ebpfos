@@ -127,6 +127,7 @@ class JobSourceSnapshot(unittest.TestCase):
             # Immutable exports share file data, while generated results do not.
             shared, _ = job_snapshot(root, revision, base/'snapshots'/'ended',payloads[:1],payloads[1:])
             active, _ = job_snapshot(root, revision, base/'snapshots'/'active')
+            native_only, _ = job_snapshot(root, revision, base/'snapshots'/'native-only')
             self.assertEqual((source/'source.c').stat().st_ino,(shared/'source.c').stat().st_ino)
             self.assertNotEqual((source/'source.c').stat().st_ino,(active/'source.c').stat().st_ino)
             self.assertNotEqual((source/'results/input.txt').stat().st_ino,(shared/'results/input.txt').stat().st_ino)
@@ -135,7 +136,8 @@ class JobSourceSnapshot(unittest.TestCase):
             for identity, key_, snapshot_, status in [
                 ('1','producer',source,{'Done':{'result':{'Failed':1}}}),
                 ('2','ended',shared,{'Done':{'result':{'Failed':1}}}),
-                ('3','active',active,{'Running':{}})]:
+                ('3','active',active,{'Running':{}}),
+                ('4','native-only',native_only,{'Done':{'result':{'Failed':1}}})]:
                 saved = home/key_/'trials'/'1'/'request.json'
                 saved.parent.mkdir(parents=True,exist_ok=True)
                 cohort = home/key_/'work'
@@ -143,6 +145,10 @@ class JobSourceSnapshot(unittest.TestCase):
                 scratch = base/'scratch'/key_
                 scratch.mkdir(parents=True)
                 spec = dict(key=key_,snapshot=str(snapshot_),argv=['--rung','01-minimal'],scratch=str(scratch))
+                if key_ == 'native-only':
+                    spec['argv'] = ['--rung','02-network']
+                    (saved.parent/'raw').mkdir()
+                    (saved.parent/'raw/native-status.json').write_text('{"returncode":0}')
                 saved.write_text(json.dumps(spec))
                 tasks[identity] = dict(label=key_,status=status,
                     command='python -m tools.jobs run '+str(saved))
@@ -153,6 +159,8 @@ class JobSourceSnapshot(unittest.TestCase):
                 gc(home)
             self.assertTrue(source.exists())
             self.assertTrue(active.exists())
+            self.assertTrue(native_only.exists())
+            self.assertTrue((home/'native-only/work').exists())
             self.assertFalse(shared.parent.exists())
             self.assertFalse((home/'ended/work').exists())
             self.assertTrue((home/'producer/work').exists())
@@ -160,6 +168,6 @@ class JobSourceSnapshot(unittest.TestCase):
             self.assertTrue((base/'scratch/active').exists())
             # The production source is read-only; restore fixture permissions only
             # so TemporaryDirectory can delete its own ended test outputs.
-            for captured in (source,active):
+            for captured in (source,active,native_only):
                 for directory, dirs, files in __import__('os').walk(captured):
                     Path(directory).chmod(0o700)
