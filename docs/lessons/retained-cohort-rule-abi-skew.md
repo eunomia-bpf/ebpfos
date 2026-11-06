@@ -55,3 +55,26 @@ identify the pair's kernel date and diff the loader's ABI-dependent lines
 against the kernel changes in that interval before treating it as a
 replacement or test defect. Rebuilding the pair is the fix; a locally patched
 loader only identifies the cause.
+
+The current-client replay on retained Native50 also exposes a metadata gap,
+independent of the old scoped-link ABI. Job 183 builds the observer with the
+image SDK and pahole 1.31 and builds the loader from current main. It boots,
+loads the compiled programs, then fails before publication because the native
+BTF has no FUNC for `__pi_startup_64_load_idt`. The native ELF still has that
+text symbol. The same name is absent from both retained Native50 BTF files
+(`native.vmlinux` and `native-global-vars.vmlinux`), while the old LIVEAOT
+native BTF contains it. This is not an unresolved ELF symbol or a verifier
+failure.
+
+The retained full rung-6 producer's `prepared/entries.json` also declares that
+target with `text_target: true`, so using the complete producer would not
+repair this binding. Its `source_sections` names resident text; absence of a
+BTF FUNC does not establish that the body was retired. Do not drop the entry,
+mark it table-only, invent a target ID, or accept a transaction that never
+published it. The image producer must preserve the source function contracts
+for the native entries it publishes. REPRO owns that image-generation path;
+the function lane retains this failure until a matching image can execute it.
+
+Evidence: `results/function-runtime-20261106/native50-current-loader` and its
+generated Runtime path receipt in `docs/function-status.md`. The native oracle
+is a separate existing control; passing it does not pass runtime publication.
