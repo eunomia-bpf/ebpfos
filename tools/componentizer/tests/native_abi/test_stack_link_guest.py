@@ -8,6 +8,7 @@ import io
 import os
 import re
 from pathlib import Path
+from runtime.native.native_build import additional_symbols
 import pytest
 from tests.toolchain import ROOT, WORK, libbpf
 from tools.kvm_guest import guest
@@ -122,8 +123,11 @@ def test_stack_link(guest_arguments, tmp_path):
     for name in ['stack_module.c', 'types.h', 'stack_types.h']:
         (module / name).write_bytes((here / name).read_bytes())
     (module / 'Makefile').write_bytes((here / 'StackMakefile').read_bytes())
+    additional = additional_symbols(args.kernel_build.resolve()/'vmlinux.symvers',
+                                    args.kernel_build.resolve()/'Module.symvers',
+                                    module/'sdk.symvers')
     run_logged(['make', '-C', args.kernel_build.resolve(), 'LLVM=-18', 'M=' + str(module),
-                'KBUILD_EXTRA_SYMBOLS=' + str(args.kernel_build.resolve() / 'vmlinux.symvers'), '-j2', 'KCFLAGS=' + ' '.join([*frontend, '-fpass-plugin=' + str(memory_contracts)]), 'modules'] + (['PAHOLE=' + str(args.pahole.resolve())] if args.pahole else []), out / ('module' + '.log.gz'), env=None)
+                'KBUILD_EXTRA_SYMBOLS=' + str(additional), '-j2', 'KCFLAGS=' + ' '.join([*frontend, '-fpass-plugin=' + str(memory_contracts)]), 'modules'] + (['PAHOLE=' + str(args.pahole.resolve())] if args.pahole else []), out / ('module' + '.log.gz'), env=None)
     guest(work / 'guest', out, args.image.resolve(),
           {'driver': work / 'driver', 'program.o': work / 'program.o', 'fixture.ko': module / 'p_native_stack.ko',
            **({'callers.o': work/'callers.o','callx.o': work/'callx.o', 'frames.tsv': frame_file} if args.direct_entry else {})},

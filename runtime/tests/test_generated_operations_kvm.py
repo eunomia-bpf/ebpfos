@@ -5,6 +5,7 @@ import io
 import json
 import os
 from pathlib import Path
+from runtime.native.native_build import additional_symbols
 import subprocess
 import shlex
 
@@ -178,9 +179,11 @@ def test_generated_operations(request,tmp_path,mode):
         (module/'Makefile').write_bytes((inputs/'Makefile').read_bytes())
         (module/'operations_entry_body.c').write_bytes(
             Path(__file__).with_name('operations_entry_fixture.c').read_bytes())
+        additional = additional_symbols(build/'vmlinux.symvers',
+                                        build/'Module.symvers', module/'sdk.symvers')
         command = ['make', '-C', root/'kernel', 'O='+str(build),
                    'LLVM=-18', 'M='+str(module),
-                   'KBUILD_EXTRA_SYMBOLS='+str(build/'vmlinux.symvers'),
+                   'KBUILD_EXTRA_SYMBOLS='+str(additional),
                    'KCFLAGS=-I'+str(root/'kernel/kernel/ebpfos'), 'modules']
         if os.environ.get('RT_NATIVE_PAHOLE'):
             command.append('PAHOLE='+os.environ['RT_NATIVE_PAHOLE'])

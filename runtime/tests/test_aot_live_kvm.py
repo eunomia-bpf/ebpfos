@@ -4,6 +4,7 @@ import gzip
 import json
 import os
 from pathlib import Path
+from runtime.native.native_build import additional_symbols
 import shlex
 import struct
 import subprocess
@@ -44,9 +45,12 @@ def test_source_live_replace(request, tmp_path, mode):
         # Retained output Makefiles can point at a retired source directory.
         # External Kbuild uses the SDK read-only with the pinned source tree.
         kernel_source = Path(__file__).resolve().parents[2]/'kernel'
+        additional = additional_symbols(Path(kernel_build)/'vmlinux.symvers',
+                                        Path(kernel_build)/'Module.symvers',
+                                        module/'sdk.symvers')
         make = ['make', '-C', str(kernel_source), 'O='+kernel_build,
                 'LLVM=-18', 'M='+str(module.resolve()),
-                'KBUILD_EXTRA_SYMBOLS='+str(Path(kernel_build)/'vmlinux.symvers')]
+                'KBUILD_EXTRA_SYMBOLS='+str(additional)]
         if document.get('pahole'):
             make.append('PAHOLE='+document['pahole'])
         subprocess.run([*make, 'modules'], check=True)
