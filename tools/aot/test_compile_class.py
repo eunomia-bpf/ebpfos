@@ -304,7 +304,8 @@ unsigned invalid_source(unsigned x) { return x+9; }
     assert metrics['operations']['function_result_reused'] == len(rows)
     assert metrics['operations']['source_extraction_reused'] == 1
     assert metrics['operations']['source_unit_reused'] == len(rows)
-    assert (tmp_path/'extractions').read_text().splitlines() == ['split']
+    readers = len(os.sched_getaffinity(0))
+    assert (tmp_path/'extractions').read_text().splitlines() == ['split'] * readers
     # Corrupt a later cached source unit after the first row can be restored.
     # Regenerate the split and repair the blob without scheduling that first
     # row twice, or hiding the original invalid bytes.
@@ -320,7 +321,7 @@ unsigned invalid_source(unsigned x) { return x+9; }
     repaired = json.loads(gzip.decompress((output/'cache-metrics.json.gz').read_bytes()))
     assert repaired['operations']['source_extraction_invalid_executed'] == 1
     assert repaired['operations']['source_unit_reused'] == 1
-    assert (tmp_path/'extractions').read_text().splitlines() == ['split', 'split']
+    assert (tmp_path/'extractions').read_text().splitlines() == ['split'] * (2 * readers)
     assert len((output/'compilation.partial.jsonl').read_text().splitlines()) == len(rows)
     assert list((output/'invalid-cache-outputs').glob('*/observation.json.gz'))
     assert all(path.read_bytes() == data for path, data in originals.items())
@@ -435,10 +436,13 @@ from pathlib import Path
 import sys
 source = Path(sys.argv[sys.argv.index('--input')+1])
 out = Path(sys.argv[sys.argv.index('--out')+1]);out.mkdir(parents=True,exist_ok=True)
+shard = int(sys.argv[sys.argv.index('--shard')+1])
+shards = int(sys.argv[sys.argv.index('--shards')+1])
 names = [source.stem] if {multiple_modules} else ['first','second','third']
-with (out/'functions-0.tsv').open('w') as stream:
+with (out/('functions-'+str(shard)+'.tsv')).open('w') as stream:
     stream.write('id\\tfunction\\n')
     for index,name in enumerate(names):
+        if index % shards != shard:continue
         stream.write(str(index)+'\\t'+name+'\\n');stream.flush()
         (out/(str(index)+'.bc')).write_bytes(name.encode())
         print(index,flush=True)
@@ -453,8 +457,9 @@ with (out/'functions-0.tsv').open('w') as stream:
         submitted = 0
         def submit(self, *args, **kwargs):
             future = super().submit(*args, **kwargs)
-            self.submitted += 1
-            if self.submitted == 3: queued.set()
+            if args[0].__name__ == 'one':
+                self.submitted += 1
+                if self.submitted == 3: queued.set()
             return future
     monkeypatch.setattr(producer, 'ThreadPoolExecutor', Queue)
     monkeypatch.setattr(runner, 'stages', lambda *args: [])
