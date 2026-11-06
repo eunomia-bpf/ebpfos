@@ -306,6 +306,8 @@ def export_replay(args):
         if value is not None:
             command[command.index(option)+1] = str(value)
     command = [arg for arg in command if arg != '--collect-only']
+    if args.timeout_seconds is not None:
+        command[command.index('--timeout-seconds')+1] = str(args.timeout_seconds)
     args.root.mkdir(parents=True, exist_ok=True)
     if args.arm:
         if args.guest_source:
@@ -321,9 +323,15 @@ def export_replay(args):
                 lines = launch.splitlines()
                 monitor = (
                     '(while :; do /bin/busybox sleep 10; echo REPRO_EXPORT_PROGRESS >/dev/console; '
-                    '/bin/busybox tail -n 1 /output/objects/loads.csv >/dev/console 2>&1; '
-                    'for p in $(/bin/busybox pidof image_export); do '
-                    '/bin/busybox cat /proc/$p/stack >/dev/console 2>&1; done; done) &\n'
+                    '/bin/busybox grep -E '+shlex.quote('^[a-zA-Z0-9_.$-]+,(verified|trusted|native|pipeline_bug),')+
+                    ' /output/objects/loads.csv | /bin/busybox tail -n 1 >/dev/console; '
+                    '/bin/busybox ps >/dev/console 2>&1; '
+                    'for comm in /proc/[0-9]*/comm; do '
+                    'read -r name < "$comm"; [ "$name" = image_export ] || continue; '
+                    'p=$(/bin/busybox dirname "$comm"); echo "$p" >/dev/console; '
+                    'for info in stat syscall wchan stack; do echo "$info" >/dev/console; '
+                    '/bin/busybox cat "$p/$info" >/dev/console 2>&1; done; done; '
+                    '/bin/busybox tail -n 8 /output/export.stderr >/dev/console 2>&1; done) &\n'
                     'repro_watch=$!\n')
                 traced = monitor+lines[0]+'\nrepro_rc=$?\nkill "$repro_watch"\n'+(
                     'echo "$repro_rc" > /output/export.rc\n')+'\n'.join(lines[2:])+'\n'
@@ -357,6 +365,8 @@ def export_replay(args):
                 argv += ['--kernel-image', str(args.kernel_image.resolve())]
             if args.progress:
                 argv += ['--progress']
+            if args.timeout_seconds is not None:
+                argv += ['--timeout-seconds', str(args.timeout_seconds)]
             with (args.root/(arm+'.log')).open('w') as log:
                 rc = subprocess.run(argv, stdout=log, stderr=subprocess.STDOUT).returncode
             rows.append(dict(arm=arm, guest_commit=revision, returncode=rc))
@@ -433,6 +443,7 @@ def main():
             sub.add_argument('--arm', action='store_true')
             sub.add_argument('--only', choices=['before','current'])
             sub.add_argument('--progress', action='store_true')
+            sub.add_argument('--timeout-seconds', type=int)
         elif mode == 'task':
             sub.add_argument('--label', required=True)
             sub.add_argument('--gate', type=Path)
