@@ -51,7 +51,8 @@ def main():
         headers += ['tools/componentizer/native_set/source_static_functions.h',
                     'tools/componentizer/native_set/source_static_variables.h',
                     'tools/componentizer/native_set/typed_kernel_globals.h',
-                    'tools/componentizer/native_set/native_symbol_relocations.h']
+                    'tools/componentizer/native_set/native_symbol_relocations.h',
+                    'tools/componentizer/btf/btf_debug_types.h']
         headers = list(dict.fromkeys(headers))
         for name in headers: replacements.setdefault(name, ROOT/name)
         scopes = {
@@ -78,6 +79,9 @@ def main():
             for signature, label in scopes.get(name, []):
                 assert signature in text, signature
                 text = text.replace(signature, signature+' llvm::TimeTraceScope trace("'+label+'");', 1)
+            if name == 'tools/componentizer/btf/btf_debug_types.h':
+                text = text.replace('invalidGraph(id,seen)',
+                    '[&] { llvm::TimeTraceScope trace("DebugTypes.invalidGraph"); return invalidGraph(id,seen); }()')
             if name == 'tools/componentizer/btf_image.h':
                 text = text.replace('data = btf__parse(path, nullptr);',
                     'data = [&] { llvm::TimeTraceScope trace("BTF.parse"); return btf__parse(path, nullptr); }();')

@@ -246,3 +246,22 @@
 @@ -211 +211 @@
 -    for(auto [flag,index,name]:types.image.storageDeclTags[ids[0]])
 +    for(auto [flag,index,name]:types.image.declTags(ids[0]))
+--- a/tools/componentizer/btf/btf_debug_types.h
++++ b/tools/componentizer/btf/btf_debug_types.h
+@@ -15 +15,2 @@
+-  std::set<unsigned> invalid;
++  std::set<unsigned> invalid,invalidGraphs;
++  std::map<unsigned,size_t> validGraphEpoch;
+@@ -98,2 +99,10 @@
+-      std::set<unsigned> seen;
+-      if (!nested && !invalid.empty() && invalidGraph(id,seen))supported=false;
++      if(!nested && !invalid.empty()) {
++        if(invalidGraphs.count(id))supported=false;
++        else if(validGraphEpoch[id]!=invalid.size()) {
++          std::set<unsigned> seen;
++          if(invalidGraph(id,seen)) {invalidGraphs.insert(id);supported=false;}
++          // A completed negative traversal proves every visited node at this
++          // epoch. Publish only after the walk: backedges alone prove nothing.
++          else for(unsigned node:seen)validGraphEpoch[node]=invalid.size();
++        }
++      }
