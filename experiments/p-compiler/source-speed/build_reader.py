@@ -36,6 +36,11 @@ def main():
                    'tools/componentizer/native_set/static_data_identity.h']
     replacements = {name: ROOT/name for name in headers}
     if args.profile:
+        headers += ['tools/componentizer/native_set/source_static_functions.h',
+                    'tools/componentizer/native_set/source_static_variables.h',
+                    'tools/componentizer/native_set/typed_kernel_globals.h',
+                    'tools/componentizer/native_set/native_symbol_relocations.h']
+        replacements.update({name: ROOT/name for name in headers})
         scopes = {
             headers[0]: [
                 ('explicit BTF(const char *path) {', 'BTF.constructor'),
@@ -49,6 +54,12 @@ def main():
                 ('explicit StaticDataIdentities(const char *path) {', 'StaticDataIdentities.constructor'),
             ],
         }
+        scopes.update({
+            headers[3]: [('inline unsigned bindSourceStaticFunctions(llvm::Module &module,const char *image) {', 'SourceStaticFunctions')],
+            headers[4]: [('void load(llvm::Module &module) {', 'SourceStaticVariables.load')],
+            headers[5]: [('const char *imagePath,StorageMatches storageMatches) {', 'importTypedKernelGlobals')],
+            headers[6]: [('const char *imagePath, bool preserveConstantPools = false) {', 'importNativeSymbolRelocations')],
+        })
         for name in headers:
             text = (ROOT/name).read_text()
             for signature, label in scopes[name]:
