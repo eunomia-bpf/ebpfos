@@ -158,3 +158,10 @@ Protected configured roots are 01b19c42b89e91ad (kept frame-revisit command and 
 Independent read-only review of the retirement script found no blocking data-loss or scope issue. Its live-use observation is instantaneous, so the citation/dependency audit remains necessary. No unit-test fixture or compiler/runtime/verifier check was added.
 
 The current committed shared toolchain now has tools.toolchain.key and source-recipe per-target keys (d94f1ad9cb), superseding the implementation observation in the earlier table. VKERNEL published exact selection parent 627c951ba5f3e6159ef3bab6f787e7bd8eb69d10, kernel 8c4e45075c52f4533980ffc1257f278d74049dd6, logical toolchain 8f095c155286eaee1c805e769cd431a5a5b4ae4cc84851cea6461ebcee8ea650 with default flags. This lane's documentation and archival commits do not change that compiler source/profile. REPRO should keep one selected campaign rather than replay for documentation-only commits.
+
+
+## Executed archival, 2026-11-06T01:07:54Z
+
+The committed operation d0ccedb80276ff950eb21e524f90fe12879ce6ad archived all 32 selected directories. Every original path is absent and every backup directory is present. The exact source-to-backup mappings and timestamps are in /workspaces/.agent-state/assistant/version-removed-20261105/VTOOLS-retirement.jsonl. Restore is a same-volume rename from each recorded backup to its recorded source; original internal symlink strings are preserved for that restoration. No retained result or referenced profile was removed. The protected sources/builds and later-created roots remain in place.
+
+The operation was independently reviewed, parsed before commit, committed and pushed before execution. Operational validation checks the actual directory locations, not a compiler/runtime/verifier gate. Additional same-target store cache retirement remains under citation audit; it does not change the selected compiler sources or require a second campaign.
