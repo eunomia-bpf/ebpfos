@@ -1,4 +1,4 @@
-"""Replay real cached exports through old/current collectors without a guest."""
+"""Replay real cached or retained guest exports through old/current collectors."""
 import argparse
 import ast
 import gzip
@@ -20,13 +20,14 @@ def worker(args):
     from tools.aot import export
     receipt = json.loads(args.producer.read_text())
     command = receipt["command"][:]
+    producer_run = Path(command[command.index("--run")+1])
     def set_option(name, value):
         command[command.index("--"+name)+1] = str(value)
     folder = args.output/"objects/batch-000"
     folder.mkdir(parents=True, exist_ok=True)
     set_option("run", args.output/"run/batch-000")
     set_option("output", folder/"objects")
-    command += ["--cache", str(args.cache)]
+    command += ["--cache", str(args.output/"cache" if args.replay_raw else args.cache)]
     if args.revision:
         text = subprocess.check_output(["git", "show", args.revision+":tools/aot/export.py"], cwd=ROOT)
         tree = ast.parse(text)
@@ -51,17 +52,21 @@ def worker(args):
         exec(compile(ast.Module(body=[method],type_ignores=[]),"baseline-cache","exec"),namespace)
         cache.Cache.file_content = namespace["file_content"]
 
-    def no_guest(*unused, **settings):
-        raise AssertionError("warm qualification found a miss; no guest was started")
+    replays = []
+    def no_guest(work, out, image, inputs, launch, label, **settings):
+        if not args.replay_raw:
+            raise AssertionError("warm qualification found a miss; no guest was started")
+        shutil.copytree(producer_run/label, out/label)
+        replays.append(str(producer_run/label))
     export.guest = no_guest
     sys.argv = [str(ROOT/"tools/aot/export.py"), *command[3:]]
     export.main()
-    (folder/"receipt.json").write_text(json.dumps(dict(receipt, command=command, returncode=0))+chr(10))
+    (folder/"receipt.json").write_text(json.dumps(dict(receipt, command=command, returncode=0, replayed_from=str(args.producer), replay_mode="raw" if args.replay_raw else "cache"))+chr(10))
     shutil.copyfile(folder/"objects/manifest.json", args.output/"objects/manifest.json")
     metrics = json.loads(gzip.decompress(
         (args.output/"run/batch-000/verdict-cache/cache-metrics.json.gz").read_bytes()))
     operations = metrics["operations"]
-    if operations.get("aot_verdict_executed", 0):
+    if not args.replay_raw and operations.get("aot_verdict_executed", 0):
         raise AssertionError("warm qualification executed an export")
     (args.output/"operations.json").write_text(json.dumps(operations, indent=2)+chr(10))
 
@@ -73,19 +78,22 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--baseline", default="faadff59908bc7dfc7d75515bbcd58edabc4ed85")
     parser.add_argument("--worker", action="store_true")
+    parser.add_argument("--replay-raw", action="store_true", help="copy retained actual guest outputs instead of loading any programs")
     parser.add_argument("--revision")
     args = parser.parse_args()
     if args.worker:
         worker(args)
         return
     args.output.mkdir(parents=True, exist_ok=False)
-    report = dict(producer=str(args.producer), baseline=args.baseline, cases={})
+    report = dict(producer=str(args.producer), baseline=args.baseline, replay_raw=args.replay_raw, cases={})
     try:
         for label, revision in (("baseline",args.baseline),("streamed",None)):
             folder = args.output/label
             command = [sys.executable, str(Path(__file__).resolve()), "--worker",
                        "--producer", str(args.producer), "--cache", str(args.cache),
                        "--output", str(folder)]
+            if args.replay_raw:
+                command += ["--replay-raw"]
             if revision:
                 command += ["--revision",revision]
             timing = comparison.measure(command, folder)
