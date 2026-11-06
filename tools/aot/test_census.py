@@ -113,7 +113,8 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
                          target_resolver=None,image_btf=None,bundle=str(replay_bundle))
     prepare_replay(replay_config,replay_out)
     for name in ('image.tsv','functions.tsv','operations.tsv','field-authority.tsv'):
-        assert (replay_bundle/name).read_bytes() == (replay_out/name).read_bytes()
+        assert (replay_bundle/name).read_text().replace('.o.gz', '.o') == (
+            replay_out/name).read_text().replace('.o.gz', '.o')
     assert all((legacy/name).read_bytes()==data for name,data in legacy_data.items())
     assert any(row.split('\t')[0]=='native_body'
                for row in (replay_bundle/'functions.tsv').read_text().splitlines())

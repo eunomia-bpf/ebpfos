@@ -168,10 +168,6 @@ def run(args):
         status='failed' if failures else 'passed', failures=failures), indent=2)+'\n')
     if failures:
         raise RuntimeError('export batches failed; see '+str(args.output/'receipt.json'))
-    # The manifest holds every exported function; failed batches stay out of it.
-    if failures:
-        raise RuntimeError(f'{len(failures)} export batch(es) failed; see '
-                           +str(args.output/'transport-failures.json'))
 
 
 def main():
