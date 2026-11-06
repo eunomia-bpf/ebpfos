@@ -1,3 +1,4 @@
 case,returncode,wall_seconds,peak_job_rss_bytes,peak_guests
 serial,0,213.71502238698304,1027932160,1
 parallel,0,120.01267227716744,1255485440,1
+four_load_workers,0,127.16032267734408,1272393728,1

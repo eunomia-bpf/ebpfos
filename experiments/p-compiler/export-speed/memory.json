@@ -1,0 +1,32 @@
+{
+  "producer": "/workspaces/store/export-speed-load-pool/qualification-128-four/parallel/objects/batch-000/receipt.json",
+  "baseline": "faadff59908bc7dfc7d75515bbcd58edabc4ed85",
+  "replay_raw": true,
+  "cases": {
+    "baseline": {
+      "returncode": 0,
+      "wall_seconds": 6.038344860076904,
+      "peak_job_rss_bytes": 509972480,
+      "peak_guests": 0,
+      "operations": {
+        "aot_verdict_executed": 128
+      }
+    },
+    "streamed": {
+      "returncode": 0,
+      "wall_seconds": 6.036611715331674,
+      "peak_job_rss_bytes": 94310400,
+      "peak_guests": 0,
+      "operations": {
+        "aot_verdict_executed": 128
+      }
+    }
+  },
+  "differences": [],
+  "cache_records": 126,
+  "cache_key_differences": 0,
+  "cache_record_differences": 0,
+  "implementation": "b21240fae9365b11409cc4c2f4fd972e50b1df52",
+  "harness": "921b9573ad8d181b112c4e0b29bb0eec3b0292eb",
+  "normalization": "run paths only for cache record origin; no result fields omitted"
+}

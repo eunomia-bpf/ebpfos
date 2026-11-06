@@ -39,3 +39,48 @@ This does not prove a full-rung time or qualify the new campaign kernel.
 The retained full-batch replay stopped on independent missing native bindings,
 and REPRO has separately observed verifier-state OOM. Those failures are not
 hidden by the loader pool. Current acceptance remains with REPRO and TEST.
+
+## Collector memory
+
+The next cost was retaining complete data that the host did not need.
+Native symbol consumers copied the whole ELF and every section, even DWARF.
+The verdict collector decoded complete CSV batches, retained every restored
+body and log, repeatedly published the same guest logs, and built complete
+CSV strings again. These paths are now streamed or limited to one object;
+the native metadata reader loads only symbol/string/index tables.
+
+Light job79 passed 41 existing export, ELF link/editor and cache tests.
+A warm replay found 126 hits and two original non-cacheable records:
+task_view_free and task_view_release_work had verified_error=-28 and final
+load_error=0. The test refused to launch a guest. Cache eligibility did not
+change, and these retained diagnostic verdicts are not campaign results.
+
+Light job81 replayed the actual retained KVM outputs for all 128 units through
+the old and new host collectors, with fresh diagnostic caches. No programs
+were loaded. The existing aot_verdict_executed counter counts misses in this
+replay, not new BPF executions. Both paths produced identical final objects,
+function records, manifests and receipt result fields. The 126 eligible
+cache keys and records also match after normalizing only their run origins.
+
+| Host replay | Seconds | Peak RSS bytes | New guests |
+| --- | ---: | ---: | ---: |
+| Old collector | 6.038 | 509972480 | 0 |
+| Streaming collector | 6.037 | 94310400 | 0 |
+
+Peak RSS falls about 81.5 percent in this sample. This establishes bounded
+per-object payload handling, not attribution of the historical 17.7 GB PID:
+that process's identity is still unknown. Metadata remains proportional to the
+batch's number of functions and symbols; it does not retain whole native
+debug sections or all verifier text and restored bodies.
+
+The four-worker actual KVM probe also passed byte and record comparison:
+127.160 s, 1272393728 peak RSS bytes, four overlapping load workers. It did not
+improve on two workers here, so the default remains two. Measurements used a
+shared host, not an isolated timing environment. The two- and four-worker
+load windows were about 98 s; further host micro-optimization is not the
+dominant load-time opportunity in this cohort.
+
+Raw memory comparison: /workspaces/store/export-collector-stream-128-raw.
+Four-worker comparison: /workspaces/store/export-speed-load-pool/qualification-128-four.
+The running campaign snapshots, kernel pins, imported task3 producers and
+their tools were not changed.

@@ -1,0 +1,3 @@
+case,wall_seconds,peak_job_rss_bytes,peak_guests
+baseline,6.038344860076904,509972480,0
+streamed,6.036611715331674,94310400,0
