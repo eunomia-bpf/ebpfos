@@ -1561,3 +1561,9 @@ Recorded 2026-11-06. The 70% framework-code target and its hourly count are remo
 > 只要编译器和内核没改，Source 几分钟就能恢复，每一轮修复从几小时缩到几十分钟。编译器和内核改了是不是很多也不应该重新编译
 
 Recorded 2026-11-06. A kernel change recompiles only the units whose bytes change; a compiler change reruns only the changed stage, and later stages restore wherever its output bytes are unchanged. Today a kernel change still invalidates every unit, because units embed the store/native/<identity>/build and store/kernel/<tree id>/ paths, and every verifier fix is a kernel change. REPRO makes unit bytes independent of those paths; SPEED proves the compiler-side cutoff.
+
+> 功能在做吗
+
+> 干嘛要自己做一大堆编译链路和 key? 呼吁用现有的成熟工具?
+
+Recorded 2026-11-06. Kernel side: Kbuild's own incremental build in a fixed per-configuration tree with ccache replaces a fresh build per Native identity (REPRO). Per-function stages: Bazel actions with a bazel-remote cache replace our unit store, source-token tool keys, budget ledger, locks and worker pool (SPEED). Function rows other than rungs 1-6 have no lane under the three-lane limit.
