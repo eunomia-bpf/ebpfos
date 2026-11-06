@@ -36,9 +36,29 @@ def test_compile_queue(guest_arguments, source_failure):
                 '-I' + str(library.parent), '-emit-llvm', '-c', here / 'compile_queue_fixture.c',
                 '-o', source], out / ('source' + '.log.gz'))
     units=work/'units';units.mkdir()
+    producers = []
+    def execute(label, command, source, output):
+        log = out/(label+'.log.gz')
+        if not source_failure:
+            run_logged(command, log)
+            return
+        cache = pipeline.CACHE
+        recipe = dict(kind='fixture-'+label.split('-')[0], input=cache.file(source),
+                      binary=cache.file(command[0]), plugin=cache.file(plugin))
+        def invoke(argv, log, *unused):
+            producers.append(label)
+            result = run_logged(argv, log)
+            # The actual compiler diagnostic is retained without a status
+            # frame, matching historical command records. On replay the saved
+            # command's real return code supplies the missing frame.
+            body = result.stdout or b''
+            if isinstance(body, str): body = body.encode()
+            log.write_bytes(gzip.compress(body))
+            return result.returncode, body.decode(errors='replace')
+        cache.command(recipe, command, log, {'unit':output}, invoke)
     def lower(build,source,folder,logs):
-        run_logged(['opt-18', '-load-pass-plugin=' + str(plugin), '-passes=p-x86-lower,always-inline,globaldce,verify', source, '-o', folder / 'bpf.bc'], out / ('lower-' + folder.name + '.log.gz'))
-        run_logged([args.codegen.resolve(), '-stack-size-section', folder / 'bpf.bc', '-o', folder / 'program.o'], out / ('codegen-' + folder.name + '.log.gz'))
+        execute('lower-'+folder.name, ['opt-18', '-load-pass-plugin=' + str(plugin), '-passes=p-x86-lower,always-inline,globaldce,verify', source, '-o', folder / 'bpf.bc'], source, folder/'bpf.bc')
+        execute('codegen-'+folder.name, [args.codegen.resolve(), '-stack-size-section', folder / 'bpf.bc', '-o', folder / 'program.o'], folder/'bpf.bc', folder/'program.o')
         return 'compiled','',folder/'program.o'
     # Only the stage recipe is fixture-sized. Extraction, bounded submission,
     # row/output publication and cleanup execute the production queue.
@@ -50,9 +70,13 @@ def test_compile_queue(guest_arguments, source_failure):
         # actual completed objects while retaining the first original error
         # and an incomplete source-set manifest.
         with patch.object(pipeline,'lower',side_effect=lambda compiler,source,folder,logs,stages,**options:lower(compiler,source,folder,logs)),patch.object(pipeline,'stages',return_value=[]):
-            with pytest.raises(subprocess.CalledProcessError) as failure:
-                compile_source([invalid, source, invalid], compiler, source, compiled,
-                               jobs=2, cache=work/'cache')
+            for attempt in range(2):
+                before = len(producers)
+                with pytest.raises(subprocess.CalledProcessError) as failure:
+                    compile_source([invalid, source, invalid], compiler, source, compiled,
+                                   jobs=2, cache=work/'cache')
+                if attempt:
+                    assert len(producers) == before, 'cached legacy logs recompiled valid units'
         assert failure.value.cmd[failure.value.cmd.index('--input')+1] == str(invalid)
         assert failure.value.returncode != 0
         assert not (compiled/'compilation.json').exists()
