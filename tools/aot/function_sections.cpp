@@ -22,13 +22,12 @@ struct NativeLinkageNames : PassInfoMixin<NativeLinkageNames> {
   explicit NativeLinkageNames(bool finalLTO = false) : finalLTO(finalLTO) {}
   PreservedAnalyses run(Module &M, ModuleAnalysisManager &) {
     bool changed = false;
-    // LTO's private-symbol names use the originating module identity. Remap
-    // it before LTO sees it, as well as the DIFile paths mapped by Clang.
+    // Keep source identity stable. The module identifier remains LTO's
+    // real output stem: save-temps writes artifacts using that identifier.
     if (std::getenv("EBPFOS_NATIVE_SOURCE_TREE")) {
       auto file=ebpfos::debugSourcePath(M.getSourceFileName());
       changed |= file!=M.getSourceFileName();
       M.setSourceFileName(file);
-      M.setModuleIdentifier(file);
     }
     if (finalLTO)
       for (Function &F : M) changed |= component_link::normalizePrivateParameters(F);

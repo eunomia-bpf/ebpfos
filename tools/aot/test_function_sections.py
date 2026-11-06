@@ -11,7 +11,9 @@ from tools.aot.elf import ELF
 
 
 
-def test_lto_renamed_local_functions_get_distinct_init_sections(tmp_path):
+def test_lto_renamed_local_functions_get_distinct_init_sections(tmp_path, monkeypatch):
+    monkeypatch.setenv('EBPFOS_NATIVE_SOURCE_TREE', str(tmp_path))
+    monkeypatch.setenv('EBPFOS_NATIVE_BUILD_TREE', str(tmp_path))
     plugin = build('../aot/function_sections.cpp', plugin=True)
     objects = []
     for i in range(2):
@@ -23,7 +25,7 @@ def test_lto_renamed_local_functions_get_distinct_init_sections(tmp_path):
                         '-fpass-plugin='+str(plugin), '-c', source, '-o', obj], check=True)
         objects.append(obj)
     linked = tmp_path/'linked.o'
-    subprocess.run(['ld.lld-18', '-r', '--load-pass-plugin='+str(plugin),
+    subprocess.run(['ld.lld-18', '-r', '--save-temps', '--load-pass-plugin='+str(plugin),
                     *objects, '-o', linked], check=True)
     image = ELF(linked)
     functions = [(name, section) for _, name, section, _, _ in image.functions()
