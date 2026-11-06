@@ -132,12 +132,12 @@ def main():
                  'config', 'source-config'):
         parser.add_argument('--'+name, type=Path, required=True)
     parser.add_argument('--constant-pools', type=Path)
-    parser.add_argument('--jobs', type=int, default=1,
+    parser.add_argument('--jobs', type=int, default=0,
                         help='parallel batch guests; 0 sizes from available memory')
     parser.add_argument('--batch-size', type=int, default=2048)
     parser.add_argument('--memory-mib', type=int, default=4096)
     parser.add_argument('--cpus', type=int, default=4)
-    parser.add_argument('--load-jobs', type=int, default=1,
+    parser.add_argument('--load-jobs', type=int, default=2,
                         help='concurrent object loads per guest; 0 uses its online CPUs')
     parser.add_argument('--timeout-seconds', type=int, default=1200)
     parser.add_argument('--collect-only', action='store_true')

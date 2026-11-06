@@ -183,8 +183,7 @@ def main():
                     '--files',str(selected/'files.json'),'--run',str(folder/'run'),
                     '--output',str(folder/'objects'),'--jobs',str(jobs),
                     '--batch-size',str(args.batch_size),*flags]
-                if name=='parallel' and args.load_jobs != 1:
-                    command += ['--load-jobs',str(args.load_jobs)]
+                command += ['--load-jobs',str(args.load_jobs if name=='parallel' else 1)]
                 timing = measure(command,folder)
             report['cases'][name] = timing
             if timing['returncode']:
@@ -202,7 +201,7 @@ def main():
         (root/'comparison.json').write_text(json.dumps(report,indent=2)+'\n')
         with (root/'results.csv').open('w') as stream:
             writer = csv.DictWriter(stream,['case','returncode','wall_seconds',
-                                            'peak_job_rss_bytes','peak_guests'])
+                                            'peak_job_rss_bytes','peak_guests'],lineterminator=chr(10))
             writer.writeheader()
             for name,timing in report['cases'].items():
                 writer.writerow(dict(case=name,**timing))

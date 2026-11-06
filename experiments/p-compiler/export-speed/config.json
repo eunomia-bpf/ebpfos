@@ -1,0 +1,12 @@
+{
+  "implementation": "372606747f915aaf27bd9f4a31fc1ad99c9e0039",
+  "comparison": "92182949f01b7ffe012d26d6194050cf308f7762",
+  "source_receipt": "/workspaces/store/queue/7fda2809678bcfb523deed2e2bea9a9fea0e16baa438b47652e9c9d94a6f18f1/work/export/batch-000/receipt.json",
+  "engine": "912361840e0aa5edb58b83433c51dd9fb0cbbc95f61232bdc93285750907a48b",
+  "cohort": "retained task3 rung1 diagnostic; not the new campaign",
+  "units": 128,
+  "memory_mib": 1024,
+  "cpus": 4,
+  "load_jobs": 2,
+  "result": "/workspaces/store/export-speed-load-pool/qualification-128/comparison.json"
+}
