@@ -156,8 +156,8 @@ def submit_rung(args, *, root=ROOT, home=None):
             return prior[prior.index('--'+name)+1] if '--'+name in prior else str(default)
         inputs = argument('work', trial.parents[1]/'work')
         raw = argument('raw', trial/'raw')
-        status = json.loads((Path(raw)/'compile-status.json').read_text())
-        if status['returncode']:
+        status = Path(raw)/'compile-status.json'
+        if status.exists() and json.loads(status.read_text())['returncode']:
             raise RuntimeError('cannot resume: Source did not complete')
         resume_at = 'export' if all(
             (Path(raw)/(stage+'-status.json')).exists() and
@@ -176,7 +176,8 @@ def submit_rung(args, *, root=ROOT, home=None):
     spec = dict(commit=revision, patches=[base64.b64encode(p).decode() for p in patches],
                 kernel_patches=[base64.b64encode(p).decode() for p in kernel_patches],
                 snapshot=str(source), python=sys.executable, source_state=str(source.parent/'source-state.json'),
-                argv=argv, priority=100-int(args.rung.split('-', 1)[0]))
+                argv=argv, group='kvm' if args.resume_from else 'heavy',
+                priority=100-int(args.rung.split('-', 1)[0]))
     identity, request = submit(spec, home=home, after=args.after)
     print(json.dumps(dict(job=identity, state='submitted', snapshot=str(source),
                           receipt=str(request.parent/'receipt.json'))))

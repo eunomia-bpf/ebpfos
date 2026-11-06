@@ -18,7 +18,7 @@ def main():
             sub.add_argument('job')
         elif action == 'submit':
             group = sub.add_mutually_exclusive_group(required=True)
-            for name in ('heavy', 'light'):
+            for name in ('heavy', 'light', 'kvm'):
                 group.add_argument('--'+name, dest='group', action='store_const', const=name)
             sub.add_argument('--lane', required=True)
             sub.add_argument('--cwd', type=Path, default=Path.cwd())

@@ -146,6 +146,9 @@ class Caching(unittest.TestCase):
 
 
     def test_empty_cached_output_reexecutes_its_producer_and_repairs_blob(self):
+        # A killed publisher once left this accounting file empty. Recover
+        # from actual allocations before writing another compiler result.
+        self.cache.budget.state.write_text('')
         output=self.root/'output';log=self.root/'log.gz';calls=[]
         recipe=dict(kind='pass',input='actual source')
         def invoke(*args):

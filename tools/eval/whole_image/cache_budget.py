@@ -53,7 +53,10 @@ class Budget:
             return
         with (self.root / 'budget.lock').open('a') as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
-            used = json.loads(self.state.read_text())['bytes'] if self.state.exists() else self.measure()
+            try:
+                used = json.loads(self.state.read_text())['bytes']
+            except (FileNotFoundError, json.JSONDecodeError):
+                used = self.measure()
             old = target.stat().st_size if target.exists() else 0
             size = temporary.stat().st_size
             if used + size - old > self.limit:
@@ -62,4 +65,6 @@ class Budget:
                 raise CacheCapacityError('offline cache capacity reached; no compiler or verifier rejection inferred')
             os.replace(temporary, target)
             # The budget lock serializes all cache publishers.
-            self.state.write_text(json.dumps(dict(bytes=used + size - old, limit=self.limit)))
+            state = self.state.with_suffix('.json.tmp')
+            state.write_text(json.dumps(dict(bytes=used + size - old, limit=self.limit)))
+            os.replace(state, self.state)

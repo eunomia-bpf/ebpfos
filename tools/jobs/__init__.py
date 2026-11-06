@@ -29,6 +29,11 @@ def start(home=HOME):
     with file_lock(home/'submit.lock'):
         try:
             client(home, 'status', '--json', quiet=True)
+            groups = json.loads(client(home, 'group', '--json'))
+            if 'kvm' not in groups:
+                client(home, 'group', 'add', 'kvm')
+                client(home, 'parallel', '--group', 'kvm', 1)
+                client(home, 'start', '--group', 'kvm')
             return
         except subprocess.CalledProcessError:
             pass
@@ -57,14 +62,14 @@ def start(home=HOME):
         else:
             raise RuntimeError('pueued did not open its socket')
         groups = json.loads(client(home, 'group', '--json'))
-        for group, limit in [('heavy', 2), ('light', 2)]:
+        for group, limit in [('heavy', 1), ('light', 2), ('kvm', 1)]:
             if group not in groups:
                 client(home, 'group', 'add', group)
             client(home, 'parallel', '--group', group, limit)
         for identity, task in prior.get('tasks', {}).items():
             if 'Running' in task['status']:
                 client(home, 'restart', '--in-place', identity)
-        for group in ('heavy', 'light'):
+        for group in ('heavy', 'light', 'kvm'):
             client(home, 'start', '--group', group)
 
 

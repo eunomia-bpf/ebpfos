@@ -102,6 +102,15 @@ class JobSourceSnapshot(unittest.TestCase):
                 argv = submit.call_args.args[0]['argv']
                 for name, expected in [('work',inputs),('raw',raw),('kernel-source',source/'kernel')]:
                     self.assertEqual(argv[argv.index('--'+name)+1], str(expected))
+                self.assertEqual(submit.call_args.args[0]['group'], 'kvm')
+            # A+B can be queued before its Source producer completes; Pueue
+            # owns that dependency, while argv pins the producer's inputs.
+            (raw/'compile-status.json').unlink()
+            args.after = [41]
+            with patch('tools.jobs.submit', return_value=('42',trial/'next/request.json')) as submit:
+                rung.submit_rung(args, root=root, home=home)
+                self.assertEqual(submit.call_args.kwargs['after'], [41])
+            (raw/'compile-status.json').write_text('{"returncode":0}')
             args.to = 'source'
             (raw/'pools-status.json').unlink()
             with patch('tools.jobs.submit', return_value=('43',trial/'next/request.json')) as submit:

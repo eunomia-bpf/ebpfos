@@ -55,6 +55,11 @@ Native uses `/workspaces/store/kernel/<kernel-tree>/`, a read-only Git archive,
 so debug paths remain stable when the repository snapshot changes or is retired.
 Guest inputs use the shared virtio disk stream; callers do not select an input
 transport. The guest finds that disk by its serial and extracts with direct I/O.
+The campaign uses one CPU slot (`heavy`) and one guest slot (`kvm`). Queue a
+rung with `--to source`, then queue its `--resume-from SOURCE_TRIAL --after ID`
+continuation; that continuation uses `kvm`. The next rung's Source depends on
+the preceding Source task, so compilation and A+B can overlap. Both classes
+use the heavy resource admission limits; small diagnostics remain in `light`.
 Light jobs require 2 GiB available RAM and 2 GiB free disk/scratch; heavy jobs
 retain their 12/20/15 GiB requirements. Completed Source/pool cohorts retain
 their required products while GC retires duplicate frontend dumps and pre-pool
