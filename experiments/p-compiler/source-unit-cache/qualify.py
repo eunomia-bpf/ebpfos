@@ -68,8 +68,27 @@ def main():
     for name in ('source','compiler','source-root','native','output'):
         parser.add_argument('--'+name,type=Path,required=True)
     parser.add_argument('--case',type=Path)
+    parser.add_argument('--backend-cpu',help='exercise a backend-only flag edit')
     args=parser.parse_args()
     args.output=args.output.resolve()
+    if args.backend_cpu:
+        from unittest.mock import patch
+        import run as runner
+        original = runner.codegen_flags
+        def flags():
+            return ['-mcpu='+args.backend_cpu if flag.startswith('-mcpu=') else flag
+                    for flag in original()]
+        with patch.object(runner, 'codegen_flags', flags):
+            rows, counts, metrics = case(args,args.output,args.compiler)
+        executed = {name:value for name,value in counts.items()
+                    if name.startswith('lower/') and name.endswith('_executed')}
+        assert executed == {'lower/codegen_executed':2},counts
+        assert counts.get('function_prefix_reused') == 2,counts
+        report = dict(cpu=args.backend_cpu,operations=counts,metrics=metrics,
+                      stages=[row['stage'] for row in rows])
+        (args.output/'backend.json').write_text(json.dumps(report,indent=2)+'\n')
+        print(json.dumps(report),flush=True)
+        return
     if args.case:
         case(args,args.case,args.compiler)
         return
