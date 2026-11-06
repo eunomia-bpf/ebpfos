@@ -1,12 +1,13 @@
 """Admit and export a census in bounded build guests, then join its manifests."""
 import argparse
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import hashlib
 import json
 from pathlib import Path
 import subprocess
 import shutil
 import sys
+from threading import Event, Lock
 
 from tools.kvm_guest import available_memory_gib
 from tools.aot.elf import ELF
@@ -41,6 +42,7 @@ def run(args):
     with args.kernel_image.open('rb') as stream:
         engine = hashlib.file_digest(stream, 'sha256').hexdigest()
     manifests, failures = {}, []
+    children, lock, stopping = set(), Lock(), Event()
     def batch(start):
         label = f'batch-{start // args.batch_size:03d}'
         folder = args.output/label
@@ -87,7 +89,16 @@ def run(args):
         (folder/('collect-command.json' if collect else 'command.json')).write_text(json.dumps(command)+'\n')
         log_name = label+('-collect.log' if collect else '.log')
         with (args.run/log_name).open('w') as stream:
-            rc = subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT).returncode
+            with lock:
+                if stopping.is_set():
+                    return label, folder, -15, log_name
+                process = subprocess.Popen(command, stdout=stream, stderr=subprocess.STDOUT)
+                children.add(process)
+            try:
+                rc = process.wait()
+            finally:
+                with lock:
+                    children.discard(process)
         temporary = receipt_path.with_suffix('.json.new')
         temporary.write_text(json.dumps(dict(identity, returncode=rc))+'\n')
         temporary.replace(receipt_path)
@@ -99,7 +110,22 @@ def run(args):
     executor = ThreadPoolExecutor(max_workers=workers) if workers > 1 else None
     try:
         starts = range(0, len(plan), args.batch_size)
-        results = executor.map(batch, starts) if executor else map(batch, starts)
+        if executor:
+            futures = [executor.submit(batch, start) for start in starts]
+            results = []
+            # Notice a failed later batch immediately, even while an earlier
+            # batch still works. Join successful results in plan order below.
+            for future in as_completed(futures):
+                result = future.result()
+                label, folder, rc, log_name = result
+                if rc:
+                    failures.append(dict(batch=label, rc=rc, log=str(args.run/log_name)))
+                    (args.output/'transport-failures.json').write_text(json.dumps(failures, indent=2)+'\n')
+                    raise RuntimeError('export batch failed; see '+str(args.run/log_name))
+                results.append(result)
+            results.sort(key=lambda result: result[0])
+        else:
+            results = map(batch, starts)
         # Ordered collection retains deterministic native-alias selection.
         for label, folder, rc, log_name in results:
             if rc:
@@ -120,6 +146,16 @@ def run(args):
                 raise RuntimeError('export batch failed; see '+str(args.run/log_name))
     finally:
         if executor is not None:
+            stopping.set()
+            with lock:
+                active = list(children)
+                for process in active:
+                    process.terminate()
+            for process in active:
+                try:
+                    process.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    process.kill(); process.wait()
             executor.shutdown(wait=True, cancel_futures=True)
     temporary = args.output/'manifest.json.new'
     temporary.write_text(json.dumps(list(manifests.values()), indent=2)+'\n')
