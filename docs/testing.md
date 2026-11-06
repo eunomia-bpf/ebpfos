@@ -175,6 +175,11 @@ explicit `minimum_memory=12` option. Completed command receipts are reused
 before waiting; actual new heavy stages use the shared memory helper. Other
 stage callers retain their existing default behavior.
 
+The full-configuration link check reuses the configured producer's Native
+inputs and Kbuild directory, links with the pinned kernel source, and writes
+the candidate image to its test directory. Its workload recipe may reference
+the producer's existing JSON rather than duplicate that configuration.
+
 The shared KVM function launcher includes its input files in the standard
 initramfs. Retained images need no virtio block driver to receive a test's
 inputs. Cpio output is streamed through gzip on the host instead of buffering

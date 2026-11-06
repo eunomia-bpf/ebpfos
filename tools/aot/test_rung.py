@@ -81,17 +81,24 @@ def test_full_configuration_aot_boot(tmp_path, guest_arguments):
     supplied = config['full_build']
     raw = output/'full-configuration'
     raw.mkdir(parents=True, exist_ok=True)
-    # Reuse the production Kbuild/link/objtool/BTF/boot-compression path.
-    # Its output is the AOT image passed to the workload runner below.
+    # Keep the accepted producer read-only; relink its Native inputs with
+    # current main through the normal Kbuild/objtool/BTF/compression path.
+    inputs = tmp_path/'full-inputs'
+    inputs.mkdir()
+    for name in ('native.o', 'native.vmlinux', 'native-kcflags.txt'):
+        (inputs/name).symlink_to((Path(supplied['inputs'])/name).resolve())
     with (raw/'build.log').open('w') as log:
         subprocess.run([sys.executable, '-m', 'tools.aot.build',
-                        '--kernel-source', supplied['kernel_source'],
-                        '--work', supplied['work'], '--inputs', supplied['inputs'],
+                        '--kernel-source', str(rung.ROOT/'kernel'),
+                        '--work', supplied['work'], '--inputs', str(inputs),
                         '--config', supplied['config'], '--jobs', str(supplied.get('jobs', 2)),
                         '--manifest', config['full_link']['manifest'],
                         '--pahole', supplied['pahole'], '--link-only'],
                        cwd=rung.ROOT, stdout=log, stderr=subprocess.STDOUT, check=True)
-    boot.run({**config['full_configuration'], 'cycles': 1},
+    recipe = config['full_configuration']
+    if isinstance(recipe, str):
+        recipe = json.loads(Path(recipe).read_text())
+    boot.run({**recipe, 'aot_image': str(inputs/'aot.bzImage'), 'cycles': 1},
              raw, tmp_path/'boots')
 
 

@@ -713,26 +713,7 @@
       ]
     }
   },
-  "full_configuration": {
-    "native_image": "/workspaces/SECTION-inputs/native.bzImage",
-    "aot_image": "/workspaces/TEST-inputs/full-configuration/aot.bzImage",
-    "cycles": 1,
-    "memory_mib": 2048,
-    "timeout_seconds": 180,
-    "mode": "jit",
-    "files": {},
-    "workloads": [
-      {
-        "name": "busybox",
-        "argv": [
-          "/bin/busybox",
-          "sh",
-          "-c",
-          "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
-        ]
-      }
-    ]
-  },
+  "full_configuration": "results/rung6-full/full-source/workloads-symbols.json",
   "performance": {
     "native_image": "/workspaces/TEST-inputs/rung1-native49-aot-pass/native.bzImage",
     "aot_image": "/workspaces/TEST-inputs/rung1-native49-aot-pass/aot.bzImage",
@@ -763,21 +744,13 @@
     "block_inputs": true
   },
   "full_link": {
-    "native_object": "/workspaces/SECTION-inputs/native.o",
-    "tiers_csv": "/workspaces/SECTION-inputs/tiers.csv",
-    "counts_json": "/workspaces/SECTION-inputs/counts.json",
-    "reuse_native": true,
-    "manifest": "/workspaces/IMAGE-inputs/section-handoff/manifest.json",
-    "btf_ids_tool": "/workspaces/SECTION-inputs/btf-ids",
-    "btf_image": "/workspaces/SECTION-inputs/native.vmlinux",
-    "x86_decoder": "/workspaces/SECTION-inputs/native-insn.so"
+    "manifest": "/workspaces/IMAGE-inputs/06-full/native-symbols/image/full-export-matched-jit/manifest.json"
   },
   "full_build": {
-    "kernel_source": "/workspaces/aotall-inputs/source",
-    "work": "/workspaces/TEST-inputs/build",
-    "inputs": "/workspaces/TEST-inputs/full-configuration",
-    "config": "/workspaces/SECTION-inputs/kernel.config",
-    "pahole": "/workspaces/IMAGE-inputs/pahole",
+    "work": "/workspaces/IMAGE-inputs/build",
+    "inputs": "/workspaces/IMAGE-inputs/06-full/native-symbols",
+    "config": "/workspaces/IMAGE-inputs/06-full/native-symbols/kernel.config",
+    "pahole": "/workspaces/IMAGE-inputs/06-full/native-symbols/pahole-global-vars",
     "jobs": 2
   }
 }
