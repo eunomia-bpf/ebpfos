@@ -1545,3 +1545,9 @@ Recorded 2026-11-05. Lanes VKERNEL and VTOOLS inventory the kernel and toolchain
 > 工具链干嘛不是用成熟的? 我们自己做有必要吗? 实在不行用 make?
 
 Recorded 2026-11-06. REPRO runs in the Workspace. The tool stage stalled because tools/toolchain computed its own per-tool keys by walking directories; it moves to CMake and Ninja with ccache, and the key code is deleted.
+
+> 一直中文, 不要英文
+
+> 3.5 小时太慢, 能不能并行加速 Source 编译? 能不能你自己去看看帮忙解决一些问题?
+
+Recorded 2026-11-06. The coordinator measured Source: the Workspace's 16 cores are saturated; per-unit time is in the types stage (TypeRecovery, 58%) and kernel-globals (KernelGlobalStorage, 20%), not process start. Units carried their task's build path, so the shared unit store never served another task; rungs 88/89 on the old in-task Native were stopped and REPRO requeues rung 1 alone on the shared Native layout (781f1c2bfc). SPEED takes the two hot passes.
