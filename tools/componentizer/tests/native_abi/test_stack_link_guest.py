@@ -126,7 +126,7 @@ def test_stack_link(guest_arguments, tmp_path):
     additional = additional_symbols(args.kernel_build.resolve()/'vmlinux.symvers',
                                     args.kernel_build.resolve()/'Module.symvers',
                                     module/'sdk.symvers')
-    run_logged(['make', '-C', args.kernel_build.resolve(), 'LLVM=-18', 'M=' + str(module),
+    run_logged(['make', '-C', ROOT / 'kernel', 'O=' + str(args.kernel_build.resolve()), 'LLVM=-18', 'M=' + str(module),
                 'KBUILD_EXTRA_SYMBOLS=' + str(additional), '-j2', 'KCFLAGS=' + ' '.join([*frontend, '-fpass-plugin=' + str(memory_contracts)]), 'modules'] + (['PAHOLE=' + str(args.pahole.resolve())] if args.pahole else []), out / ('module' + '.log.gz'), env=None)
     guest(work / 'guest', out, args.image.resolve(),
           {'driver': work / 'driver', 'program.o': work / 'program.o', 'fixture.ko': module / 'p_native_stack.ko',

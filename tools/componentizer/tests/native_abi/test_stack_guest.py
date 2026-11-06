@@ -40,7 +40,7 @@ def test_stack(guest_arguments):
     for name in ['stack_module.c', 'types.h', 'stack_types.h']:
         (module / name).write_bytes((here / name).read_bytes())
     (module / 'Makefile').write_bytes((here / 'StackMakefile').read_bytes())
-    run_logged(['make', '-C', args.kernel_build.resolve(), 'LLVM=-18', 'M=' + str(module), '-j2', 'modules'] + (['PAHOLE=' + str(args.pahole.resolve())] if args.pahole else []), out / ('module' + '.log.gz'))
+    run_logged(['make', '-C', ROOT / 'kernel', 'O=' + str(args.kernel_build.resolve()), 'LLVM=-18', 'M=' + str(module), '-j2', 'modules'] + (['PAHOLE=' + str(args.pahole.resolve())] if args.pahole else []), out / ('module' + '.log.gz'))
     guest(work / 'guest', out, args.image.resolve(),
           {'driver': work / 'driver', 'program.o': work / 'program.o', 'fixture.ko': module / 'p_native_stack.ko'},
           '/bin/busybox insmod /fixture.ko > /output/module.log 2>&1\n'

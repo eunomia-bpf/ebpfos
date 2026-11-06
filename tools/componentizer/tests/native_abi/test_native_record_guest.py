@@ -33,7 +33,7 @@ def test_native_record_calls(guest_arguments):
     for name in ['native_record_module.c', 'types.h', 'stack_types.h', 'native_record.h', 'record_result.h']:
         (module / name).write_bytes((here / name).read_bytes())
     (module / 'Makefile').write_bytes((here / 'NativeRecordMakefile').read_bytes())
-    run_logged(['make', '-C', args.kernel_build.resolve(), 'LLVM=-18', 'M=' + str(module), 'PAHOLE=' + str(args.pahole.resolve()), 'PAHOLE_FLAGS=--btf_gen_optimized --skip_encoding_btf_inconsistent_proto', '-j2', 'modules'], out / ('module' + '.log.gz'))
+    run_logged(['make', '-C', ROOT / 'kernel', 'O=' + str(args.kernel_build.resolve()), 'LLVM=-18', 'M=' + str(module), 'PAHOLE=' + str(args.pahole.resolve()), '-j2', 'modules'], out / ('module' + '.log.gz'))
     guest(work / 'guest', out, args.image.resolve(),
           {'driver': work / 'driver', 'program.o': work / 'program.o', 'fixture.ko': module / 'p_native_record.ko'},
           '/bin/busybox insmod /fixture.ko > /output/module.log 2>&1\n'
