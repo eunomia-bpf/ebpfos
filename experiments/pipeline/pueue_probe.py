@@ -308,6 +308,8 @@ def export_replay(args):
     command = [arg for arg in command if arg != '--collect-only']
     if args.timeout_seconds is not None:
         command[command.index('--timeout-seconds')+1] = str(args.timeout_seconds)
+    if args.memory_mib is not None:
+        command[command.index('--memory-mib')+1] = str(args.memory_mib)
     args.root.mkdir(parents=True, exist_ok=True)
     if args.arm:
         if args.guest_source:
@@ -389,6 +391,8 @@ def export_replay(args):
                 argv += ['--progress']
             if args.timeout_seconds is not None:
                 argv += ['--timeout-seconds', str(args.timeout_seconds)]
+            if args.memory_mib is not None:
+                argv += ['--memory-mib', str(args.memory_mib)]
             with (args.root/(arm+'.log')).open('w') as log:
                 rc = subprocess.run(argv, stdout=log, stderr=subprocess.STDOUT).returncode
             rows.append(dict(arm=arm, guest_commit=revision, returncode=rc))
@@ -466,6 +470,7 @@ def main():
             sub.add_argument('--only', choices=['before','current'])
             sub.add_argument('--progress', action='store_true')
             sub.add_argument('--timeout-seconds', type=int)
+            sub.add_argument('--memory-mib', type=int)
         elif mode == 'task':
             sub.add_argument('--label', required=True)
             sub.add_argument('--gate', type=Path)
