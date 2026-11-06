@@ -26,6 +26,7 @@ class SourceKeys:
         self.tools = {}
         self.files = {}
         self.environments = {}
+        self.recipe_key = None
 
     def normalized(self, value):
         value = re.sub(r'/workspaces/store/toolchain/[0-9a-f]+/', '$TOOLCHAIN/', value)
@@ -106,6 +107,28 @@ class SourceKeys:
             result = dict(upstream=name, version=self.version, environment=[])
             self.tools[name] = result
             return result
+        from tools.eval.whole_image.cache import key
+        if self.recipe_key is None:
+            self.recipe_key = key(dict(source=toolchain.key(source_root=self.root),
+                recipe=self.normalized((self.work/'build.ninja').read_text())))
+        identity = key(dict(kind='tool-source-descriptor-v1', recipe=self.recipe_key, tool=name))
+        saved = self.cache.read(identity)
+        if saved is not None:
+            self.tools[name] = saved[0]
+            return saved[0]
+        # A reused executable may leave this snapshot with no generated headers.
+        # Ninja owns those prerequisites; materialize headers, never the tool.
+        targets = subprocess.check_output(
+            ['ninja', '-C', str(self.work), '-t', 'targets', 'all'], text=True)
+        headers = []
+        for line in targets.splitlines():
+            target, separator, rule = line.rpartition(': ')
+            path = Path(target)
+            if separator and rule == 'CUSTOM_COMMAND' and not path.is_absolute() and (
+                    path.suffix in ('.h', '.inc')) and not (self.work/path).exists():
+                headers.append(target)
+        if headers:
+            subprocess.run(['cmake', '--build', str(self.work), '--target', *headers], check=True)
         if self.commands is None:
             # Ninja supplies archive outputs and expands its response files.
             # Parsing only "-o" misses the backend's static-library sources.
@@ -186,4 +209,5 @@ class SourceKeys:
         result = dict(source=files, flags=flags, llvm=self.version,
                       environment=sorted(environment))
         self.tools[name] = result
+        self.cache.put(identity, result)
         return result
