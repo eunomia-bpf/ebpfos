@@ -12,6 +12,8 @@
 #include <time.h>
 #include "export.h"
 
+static FILE *progress;
+
 /* CSV quoting preserves multiline verifier text without parsing it in C. */
 static void csv_text(FILE *file, const char *text)
 {
@@ -28,6 +30,7 @@ static int export_object(struct object *object, const char *directory,
                          FILE *loads, FILE *records, unsigned diagnostic_arm, FILE *timing)
 {
  int rc, result = 0;
+	if (progress) fprintf(progress, "AOT load begin %s\n", object->path);
 	struct timespec started, finished;
 	if (timing) clock_gettime(CLOCK_MONOTONIC, &started);
 	rc = load_object(object);
@@ -65,6 +68,7 @@ static int export_object(struct object *object, const char *directory,
 	 * maps and userspace BTF before admitting the next census function. */
 	bpf_object__close(object->bpf); object->bpf = NULL;
 	free(object->data); object->data = NULL;
+	if (progress) fprintf(progress, "AOT load complete %s rc=%d\n", object->path, rc);
  return result;
 }
 
@@ -152,6 +156,8 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
 
 int main(int argc, char **argv)
 {
+	progress = fopen("/dev/console", "we");
+	if (progress) setvbuf(progress, NULL, _IONBF, 0);
 	char path[2048];
 	struct rlimit original;
 	struct btf *types = NULL;

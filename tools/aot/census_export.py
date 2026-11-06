@@ -139,7 +139,8 @@ def main():
     parser.add_argument('--cpus', type=int, default=4)
     parser.add_argument('--load-jobs', type=int, default=2,
                         help='concurrent object loads per guest; 0 uses its online CPUs')
-    parser.add_argument('--timeout-seconds', type=int, default=1200)
+    parser.add_argument('--timeout-seconds', type=int, default=600,
+                        help='stop after this many seconds without console output')
     parser.add_argument('--collect-only', action='store_true')
     parser.add_argument('--resume', action='store_true',
                         help='finish completed guest outputs and run only unfinished batches')

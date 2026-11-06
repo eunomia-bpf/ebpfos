@@ -363,7 +363,8 @@ def main():
     parser.add_argument('--cpus', type=int, default=4)
     parser.add_argument('--load-jobs', type=int, default=1,
                         help='concurrent object loads inside each guest; 0 uses its online CPUs')
-    parser.add_argument('--timeout-seconds', type=int, default=1200)
+    parser.add_argument('--timeout-seconds', type=int, default=600,
+                        help='stop after this many seconds without console output')
     parser.add_argument('--constant-pools', type=Path,
                         help='build-only data sidecars by object path or exported program label')
     parser.add_argument('--sites', type=Path,

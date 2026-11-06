@@ -57,6 +57,6 @@ def test_stack(guest_arguments):
 
     if not args.trusted:
         controls = list(csv.DictReader(io.StringIO(gzip.decompress((data / 'controls.csv.gz').read_bytes()).decode())))
-        assert len(controls) == 13 and all(row['passed'] == '1' for row in controls)
+        assert len(controls) == 14 and all(row['passed'] == '1' for row in controls)
     for path in data.glob('*.verifier.gz'):
         assert b'verifier bug' not in gzip.decompress(path.read_bytes())

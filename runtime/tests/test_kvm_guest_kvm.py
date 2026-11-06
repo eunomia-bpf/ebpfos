@@ -46,7 +46,8 @@ def test_guest_lifecycle(request, tmp_path, mode):
 /bin/busybox uname -a
 echo LIFECYCLE_READY
 '''
-        script += ('/bin/busybox sync\n/bin/busybox sleep 1\n/bin/busybox poweroff -f\n'
+        script += ('for n in 1 2 3 4 5; do echo LIFECYCLE_PROGRESS "$n"; /bin/busybox sleep 1; done\n'
+                   '/bin/busybox sync\n/bin/busybox poweroff -f\n'
                    if mode == 'poweroff' else 'while :; do /bin/busybox sleep 1; done\n')
         (fs / 'init').write_text(script); (fs / 'init').chmod(0o755)
         listing = subprocess.check_output(['find', '.', '-print0'], cwd=fs)
@@ -68,7 +69,7 @@ echo LIFECYCLE_READY
             launched = [sys.executable, '-c', code]
         with path.open('w') as log:
             started = time.monotonic()
-            process = GuestProcess(launched, timeout=20 if mode == 'timeout' else 60,
+            process = GuestProcess(launched, timeout=3 if mode == 'poweroff' else 20 if mode == 'timeout' else 60,
                                    stdout=log, stderr=subprocess.STDOUT)
             try:
                 until(lambda: 'LIFECYCLE_READY' in path.read_text(), seconds=18)
@@ -79,10 +80,13 @@ echo LIFECYCLE_READY
                     guest_pid = int(Path(f'/proc/{timeout_pid}/task/{timeout_pid}/children').read_text().split()[0])
                     os.kill(controller_pid, 9)
                     until(lambda: not alive(guest_pid) and not alive(timeout_pid))
-                rc = process.shutdown() if mode == 'poweroff' else process.wait(timeout=65)
+                rc = process.shutdown(grace=8) if mode == 'poweroff' else process.wait(timeout=65)
                 expected = (0, 143) if mode == 'poweroff' else (124,) if mode == 'timeout' else (137, -9,)
                 if mode == 'poweroff' and 'reboot: Power' not in path.read_text():
                     raise RuntimeError('guest did not reach its power-off request')
+                if mode == 'poweroff':
+                    assert time.monotonic()-started > 5
+                    assert 'LIFECYCLE_PROGRESS 5' in path.read_text()
                 if rc not in expected:
                     raise RuntimeError(f'{mode}: exit {rc}, expected {expected}')
                 observations.append(dict(mode=mode, rc=rc,

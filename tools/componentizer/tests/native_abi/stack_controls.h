@@ -12,15 +12,16 @@ static unsigned stack_controls(const char *directory,bool native_entries=false)
 {
  const char *names[]={"argument_valid","argument_missing","argument_pointer",
                       "incoming_below_area","outgoing_above_area",
-                      "result_valid","result_missing_word","result_wrong_address","result_pointer_word","result_privileged_uninitialized_input_alias","pointer_sixth_valid","pointer_sixth_out_of_bounds","result_size_rounding_overflow"};
+                      "result_valid","result_missing_word","result_wrong_address","result_pointer_word","result_privileged_uninitialized_input_alias","pointer_sixth_valid","pointer_sixth_out_of_bounds","result_size_rounding_overflow","optimized_source_only_argument"};
  unsigned errors=0;
  FILE *csv=std::fopen((std::string(directory)+"/controls.csv").c_str(),"w");if(!csv)return 1;
  std::fputs("control,load_rc,expected_admission,passed\n",csv);
- for(unsigned variant=0;variant<13;variant++) {
-  bool pointer6=variant==10||variant==11,result=variant>=5&&!pointer6;
-  bool expected=variant==0||variant==5||variant==9||variant==10;
+ for(unsigned variant=0;variant<14;variant++) {
+  bool pointer6=variant==10||variant==11,result=variant>=5&&variant!=13&&!pointer6;
+  bool expected=variant==0||variant==5||variant==9||variant==10||variant==13;
   btf *types=btf__new_empty();if(libbpf_get_error(types))return 1;
   int word=btf__add_int(types,"unsigned long",8,0),pointer=btf__add_ptr(types,0);
+  int narrow=btf__add_int(types,"unsigned int",4,0);
   int word_pointer=btf__add_ptr(types,word);
   int record=btf__add_struct(types,"abi_result",variant==12?0xfffffffcU:24);
   for(unsigned i=0;i<3;i++)btf__add_field(types,i==0?"a":i==1?"b":"c",word,i*64,0);
@@ -28,14 +29,20 @@ static unsigned stack_controls(const char *directory,bool native_entries=false)
   int root=btf__add_func(types,"abi_root",BTF_FUNC_GLOBAL,root_proto);
   int callee_proto=btf__add_func_proto(types,result?record:word);
   for(unsigned i=0;i<(result?1U:pointer6?6U:7U);i++)
-   btf__add_func_param(types,"value",variant==9||(pointer6&&i==5)?word_pointer:word);
+   btf__add_func_param(types,"value",variant==13&&i==6?narrow:variant==9||(pointer6&&i==5)?word_pointer:word);
   int callee=btf__add_func(types,"abi_member",BTF_FUNC_GLOBAL,callee_proto);
   if(variant==9||pointer6)btf__add_decl_tag(types,"arg:nonnull",callee,pointer6?5:0);
-  btf__add_decl_tag(types,pointer6?"bpf:stack-args:0:0:8:8":result?"bpf:stack-args:0:0:24:8":"bpf:stack-args:0:8:0:8",root,-1);
-  btf__add_decl_tag(types,result||pointer6?"bpf:stack-args:0:0:0:8":"bpf:stack-args:8:0:0:8",callee,-1);
+  btf__add_decl_tag(types,variant==13?"bpf:stack-args:0:0:0:8":pointer6?"bpf:stack-args:0:0:8:8":result?"bpf:stack-args:0:0:24:8":"bpf:stack-args:0:8:0:8",root,-1);
+  btf__add_decl_tag(types,result||pointer6||variant==13?"bpf:stack-args:0:0:0:8":"bpf:stack-args:8:0:0:8",callee,-1);
   if(btf__load_into_kernel(types)){btf__free(types);return 1;}
   std::vector<bpf_insn> code;
-  if(pointer6) {
+  if(variant==13) {
+   // The source prototype still has seven formals after optimization has
+   // eliminated the stack argument. Exercise global entry initialization.
+   for(unsigned i=0;i<6;i++)code.push_back(stack_insn(0xb7,i==5?12:1+i,0,0,i+1));
+   code.insert(code.end(),{stack_insn(0x85,0,1,0,2),stack_insn(0xb7,0),stack_insn(0x95),
+                          stack_insn(0xb7,0,0,0,17),stack_insn(0x95)});
+  } else if(pointer6) {
    code={stack_insn(0xb7,0,0,0,7),stack_insn(0x7b,10,0,-8)};
    for(unsigned i=0;i<5;i++)code.push_back(stack_insn(0xb7,1+i,0,0,i+1));
    code.insert(code.end(),{stack_insn(0xbf,12,10),stack_insn(0x07,12,0,0,variant==10?-8:0),
@@ -65,7 +72,7 @@ static unsigned stack_controls(const char *directory,bool native_entries=false)
    if(variant==4)code[7].off=8;
   }
   bpf_func_info functions[2]{};functions[0].type_id=root;
-  functions[1].type_id=callee;functions[1].insn_off=pointer6?12:variant==9?7:result?6:11;
+  functions[1].type_id=callee;functions[1].insn_off=variant==13?9:pointer6?12:variant==9?7:result?6:11;
   std::vector<char> log(1<<20);bpf_prog_load_opts options{};options.sz=sizeof(options);
   options.prog_flags=BPF_F_SLEEPABLE;options.prog_btf_fd=btf__fd(types);
   options.func_info=functions;options.func_info_cnt=2;options.func_info_rec_size=sizeof(bpf_func_info);

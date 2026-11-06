@@ -1,10 +1,5 @@
 #!/usr/bin/env python3
-"""Bound a Linux test guest independently of its Python controller.
-
-Both GNU timeout and the guest set PR_SET_PDEATHSIG before exec. No Python
-preexec_fn runs in a forked, possibly threaded controller. A private session
-lets ordinary controller cleanup signal the whole timeout/guest group.
-"""
+"""Own a Linux test guest and stop it after console inactivity."""
 import argparse
 import base64
 import gzip
@@ -20,11 +15,12 @@ import math
 import os
 from pathlib import Path
 import signal
+import selectors
 import subprocess
 import sys
 
 
-def owned_exec(parent, argv, *, direct=False):
+def owned_exec(parent, argv, *, direct=False, idle=None):
     original = os.getppid()
     if original == 1 or (parent and original != parent):
         raise RuntimeError('guest controller exited before launcher startup')
@@ -33,6 +29,8 @@ def owned_exec(parent, argv, *, direct=False):
         raise OSError(ctypes.get_errno(), 'PR_SET_PDEATHSIG')
     if os.getppid() != original:
         raise RuntimeError('guest controller exited while establishing ownership')
+    if idle is not None:
+        raise SystemExit(console_watch(argv, idle))
     if not direct and Path(argv[0]).name == 'qemu-system-x86_64':
         sys.path.insert(0,str(Path(__file__).resolve().parent))
         if __package__:
@@ -45,6 +43,41 @@ def owned_exec(parent, argv, *, direct=False):
     os.execvp(argv[0], argv)
 
 
+def console_watch(argv, seconds):
+    """Forward every console byte; only silence consumes the time allowance."""
+    launcher = [sys.executable, str(Path(__file__).resolve()), '--owned-exec',
+                str(os.getpid())]
+    child = subprocess.Popen([*launcher, *argv], stdout=subprocess.PIPE,
+                             stderr=subprocess.STDOUT)
+    last_output = time.monotonic()
+    try:
+        with selectors.DefaultSelector() as selector:
+            selector.register(child.stdout, selectors.EVENT_READ)
+            while child.poll() is None or selector.get_map():
+                ready = selector.select(min(.5, max(0, seconds - (time.monotonic() - last_output))))
+                for key, _ in ready:
+                    data = os.read(key.fd, 65536)
+                    if not data:
+                        selector.unregister(key.fileobj)
+                        continue
+                    last_output = time.monotonic()
+                    sys.stdout.buffer.write(data)
+                    sys.stdout.buffer.flush()
+                if child.poll() is None and time.monotonic() - last_output >= seconds:
+                    print(f'guest console inactive for {seconds:g}s', file=sys.stderr, flush=True)
+                    child.terminate()
+                    try:
+                        child.wait(timeout=5)
+                    except subprocess.TimeoutExpired:
+                        child.kill(); child.wait()
+                    return 124
+        return child.wait()
+    finally:
+        child.stdout.close()
+        if child.poll() is None:
+            child.kill(); child.wait()
+
+
 def available_memory_gib():
     for line in Path('/proc/meminfo').read_text().splitlines():
         if line.startswith('MemAvailable:'):return int(line.split()[1])//(1024*1024)
@@ -52,15 +85,13 @@ def available_memory_gib():
 
 
 class GuestProcess(subprocess.Popen):
-    """Popen-compatible guest with a required, independent wall timeout."""
+    """Popen-compatible guest with an independent console inactivity timeout."""
 
     def __init__(self, argv, *, timeout, **kwargs):
         if not math.isfinite(timeout) or timeout <= 0:
             raise ValueError('guest timeout must be positive and finite')
-        launcher = [sys.executable, str(Path(__file__).resolve()), '--owned-exec']
-        command = [*launcher, str(os.getpid()), 'timeout', '--signal=TERM',
-                   '--kill-after=5s', f'{timeout}s', *launcher, '0',
-                   *map(str, argv)]
+        command = [sys.executable, str(Path(__file__).resolve()), '--idle-timeout',
+                   str(timeout), str(os.getpid()), *map(str, argv)]
         self.host_reclaimed = False
         super().__init__(command, start_new_session=True, **kwargs)
 
@@ -144,7 +175,7 @@ fi
         archive, None if transport=='compare' else 'RT_COMPONENT_RESULTS')
 
 
-def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),kernel_args="",timeout_seconds=1800,retire_staging=False,on_serial=None,require_tsc=True,cpus=4):
+def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),kernel_args="",timeout_seconds=600,retire_staging=False,on_serial=None,require_tsc=True,cpus=4):
     from tools.eval.function_table import observe
     from tools.kvm_guest.command import qemu_command
     observe('guest', image=str(image), raw=str(out), label=label,
@@ -216,9 +247,9 @@ echo RT_COMPONENT_COMPLETE
     packed(out/(label+'-command.json.gz'),json.dumps(dict(argv=args,image_sha256=hashlib.sha256(image.read_bytes()).hexdigest())).encode())
     serial=fs.parent/'serial.log'
     with serial.open('wb') as stream:
-        process=GuestProcess(args,timeout=timeout_seconds,stdout=stream,stderr=subprocess.STDOUT,stdin=subprocess.PIPE if on_serial else None);start=time.monotonic();serial_offset=0
+        process=GuestProcess(args,timeout=timeout_seconds,stdout=stream,stderr=subprocess.STDOUT,stdin=subprocess.PIPE if on_serial else None);serial_offset=0
         try:
-            while process.poll() is None and time.monotonic()-start<timeout_seconds:
+            while process.poll() is None:
                 with serial.open('rb') as source:
                     if on_serial:
                         source.seek(serial_offset);new=source.read();serial_offset=source.tell()
@@ -331,13 +362,13 @@ def main():
 
 
 def cli():
-    if len(sys.argv) >= 4 and sys.argv[1] == '--timeout':
+    if len(sys.argv) >= 4 and sys.argv[1] in ('--timeout', '--idle-timeout'):
         seconds = float(sys.argv[2])
         if not math.isfinite(seconds) or seconds <= 0:
             raise SystemExit('guest timeout must be positive and finite')
-        owned_exec(os.getppid(), ['timeout', '--signal=TERM', '--kill-after=5s',
-            f'{seconds}s', sys.executable, str(Path(__file__).resolve()),
-            '--owned-exec', '0', *sys.argv[3:]])
+        explicit = sys.argv[1] == '--idle-timeout'
+        owned_exec(int(sys.argv[3]) if explicit else os.getppid(),
+                   sys.argv[4:] if explicit else sys.argv[3:], idle=seconds)
     elif len(sys.argv) >= 4 and sys.argv[1] in ('--owned-exec','--owned-exec-direct'):
         owned_exec(int(sys.argv[2]), sys.argv[3:],direct=sys.argv[1]=='--owned-exec-direct')
     elif '--config' in sys.argv or sys.argv[1:] in (['--help'], ['-h']):

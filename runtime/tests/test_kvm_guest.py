@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Host diagnostics for guest timeout, parent death and group cleanup."""
+"""Host diagnostics for console inactivity, parent death and group cleanup."""
 import os
 from pathlib import Path
 import signal
@@ -53,7 +53,7 @@ class GuestLifecycle(unittest.TestCase):
                 try:
                     until(lambda: pid_record_ready(pidfile))
                     guest_pid = int(pidfile.read_text())
-                    # timeout is the direct parent of the guest.
+                    # The console watcher is the direct parent of the guest.
                     timeout_pid = int(Path(f'/proc/{guest_pid}/status').read_text().split('PPid:')[1].split()[0])
                     controller.kill(); controller.wait(timeout=5)
                     until(lambda: not alive(guest_pid) and not alive(timeout_pid))
@@ -86,6 +86,18 @@ class GuestLifecycle(unittest.TestCase):
                     controller.kill(); controller.wait()
 
     def test_cleanup_signals_guest_group(self):
+        # Active output outlives the silence allowance, including output
+        # without newlines. Once it stops, the independent watcher expires.
+        code = ('import os,time; '
+                '[(os.write(1,b"."),time.sleep(.1)) for _ in range(12)]; '
+                'time.sleep(60)')
+        started = time.monotonic()
+        with GuestProcess([sys.executable, '-c', code], timeout=.4,
+                          stdout=subprocess.PIPE) as active:
+            output, _ = active.communicate(timeout=10)
+        self.assertEqual(output, b'.'*12)
+        self.assertEqual(active.returncode, 124)
+        self.assertGreater(time.monotonic() - started, 1.3)
         with tempfile.TemporaryDirectory() as tmp:
             pidfile = Path(tmp) / 'pid'
             child = GuestProcess(['sh', '-c', f'sleep 60 & echo $! > {pidfile}; wait'], timeout=60)
