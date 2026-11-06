@@ -26,7 +26,7 @@ from runtime.link.image import pack_object
 
 
 def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=False,
-                   cache=None, unit_source_root=None, extract_options=()):
+                   cache=None, unit_source_root=toolchain.ROOT, extract_options=()):
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'eval/whole_image'))
     import run as runner
     sources = [source] if isinstance(source, (str, Path)) else source
@@ -344,8 +344,8 @@ def main(argv=None):
     parser.add_argument('--jobs', type=int, help='compiler processes (default: available CPUs)')
     parser.add_argument('--cache', type=Path, default=os.environ.get('EBPFOS_SOURCE_CACHE'),
                         help='shared content cache (default: EBPFOS_SOURCE_CACHE or /var/tmp/ebpfos-source-cache)')
-    parser.add_argument('--unit-source-root', type=Path,
-                        help='qualify the shared unit store against these retained compiler sources; default stays unchanged')
+    parser.add_argument('--unit-source-root', type=Path, default=toolchain.ROOT,
+                        help='compiler sources for shared unit identities (default: this source tree)')
     parser.add_argument('--reemit-codegen', action='store_true',
                         help='rerun every completed backend attempt on its retained lowered input')
     args = parser.parse_args(argv)
