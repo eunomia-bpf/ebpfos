@@ -17,6 +17,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('compiler', 'source-root', 'output'):
         parser.add_argument('--'+name, type=Path, required=True)
+    parser.add_argument('--btf', action='store_true', help='build the measured BTF readers')
+    parser.add_argument('--profile', action='store_true', help='LLVM time trace of BTF setup')
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
@@ -28,10 +30,42 @@ def main():
     # Every other compiler source and artifact stays at the measured snapshot.
     headers = ['tools/componentizer/native_set/source_static_functions.h',
                'tools/componentizer/native_set/source_static_variables.h']
+    if args.btf or args.profile:
+        headers = ['tools/componentizer/btf_image.h',
+                   'tools/componentizer/btf_image_types.h',
+                   'tools/componentizer/native_set/static_data_identity.h']
+    replacements = {name: ROOT/name for name in headers}
+    if args.profile:
+        scopes = {
+            headers[0]: [
+                ('explicit BTF(const char *path) {', 'BTF.constructor'),
+            ],
+            headers[1]: [
+                ('layout(dl) {', 'ImageTypes.constructor'),
+                ('unsigned abiAlignment(unsigned id) {', 'ImageTypes.abiAlignment'),
+                ('unsigned fromDebug(DIType *type) {', 'ImageTypes.fromDebug'),
+            ],
+            headers[2]: [
+                ('explicit StaticDataIdentities(const char *path) {', 'StaticDataIdentities.constructor'),
+            ],
+        }
+        for name in headers:
+            text = (ROOT/name).read_text()
+            for signature, label in scopes[name]:
+                assert signature in text, signature
+                text = text.replace(signature, signature+' llvm::TimeTraceScope trace("'+label+'");', 1)
+            if name == headers[0]:
+                text = text.replace('data = btf__parse(path, nullptr);',
+                    'data = [&] { llvm::TimeTraceScope trace("BTF.parse"); return btf__parse(path, nullptr); }();')
+            target = output.parent/'profile'/name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text('#include "llvm/Support/TimeProfiler.h"
+'+text)
+            replacements[name] = target
     overlay = output.parent/'reader-overlay.json'
     overlay.write_text(json.dumps(dict(version=0, **{'use-external-names': False}, roots=[
         dict(type='file', name=str(args.source_root.resolve()/name),
-             **{'external-contents': str(ROOT/name)}) for name in headers]))+'\n')
+             **{'external-contents': str(replacements[name])}) for name in headers]))+'\n')
     compiler = output.parent/'clang++-18'
     if not compiler.exists():
         compiler.symlink_to(shutil.which('clang++-18'))
@@ -45,13 +79,18 @@ def main():
         # those include paths too, retaining every other captured header.
         overlay.write_text(json.dumps(dict(version=0, **{'use-external-names': False},
             roots=[dict(type='file', name=str(base/name),
-                        **{'external-contents': str(ROOT/name)})
+                        **{'external-contents': str(replacements[name])})
                    for base in (args.source_root.resolve(), work/'source')
                    for name in headers]))+'\n')
         subprocess.run(['ninja', '-C', str(work), '-t', 'clean',
                         'kernel-globals.so', 'types.so'], check=True)
-    for name in ('kernel-globals.so', 'types.so'):
-        toolchain.install(name, output/name, source_root=args.source_root, cxx=cxx)
+    with toolchain.configured(source_root=args.source_root, cxx=cxx) as work:
+        toolchain._build_many(['kernel-globals.so', 'types.so'], work)
+        for name in ('kernel-globals.so', 'types.so'):
+            (output/name).unlink(missing_ok=True)
+            toolchain._install(work/'bin'/name, output/name)
+    (output.parent/'build-work.txt').write_text(str(work)+'
+')
     print(output, flush=True)
 
 
