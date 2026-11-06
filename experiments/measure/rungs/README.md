@@ -12,3 +12,11 @@ input handoffs are experiments/aot/a3c/measure-handoff.md and
 experiments/aot/a3/measure-handoff.md. No reached-rung input recipe is yet
 published. This index reports no denominator, counts or completion for an
 unreached rung. Run the same generic measurement command as each is reached.
+
+The 2026-11 re-measure uses the one kernel selected in campaign.json for all
+six rungs. REPRO owns this selection and advances it only for a campaign fix.
+The toolchain key is not selected yet; SPEED supplies the source-and-flags
+key before the campaign starts. All six rungs then use that same key.
+Earlier exports made with the older Native kernel plus a repaired engine are
+diagnostics, not results of this campaign. A resume retains its producer's
+kernel and tools; it does not turn that producer into the new campaign.
