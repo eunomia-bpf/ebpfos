@@ -56,7 +56,7 @@ inline unsigned bindSourceStaticFunctions(llvm::Module &module,const char *image
   std::set<Key> unresolved;
   for(auto &unit:context->compile_units()) {
     DWARFDebugLine::LineTable files;
-    auto *line=sourceLineTable(*context,*unit,files);
+    auto *line=sourceLinePrologue(*context,*unit,files);
     if(!line || !line->Prologue.ContentTypes.HasMD5)continue;
     // No declaration key can match a file absent from this line table.
     // Leave unrelated compilation units' DIE trees lazy in LLVM.

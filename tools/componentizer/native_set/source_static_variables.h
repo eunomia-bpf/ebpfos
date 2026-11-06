@@ -529,7 +529,9 @@ private:
       auto unitIdentity=filePath(name?name:"",directory?directory:"").value_or("");
       nativeUnits.insert(unitIdentity);
       DWARFDebugLine::LineTable files;
-      auto *line=sourceLineTable(*context,*unit,files);
+      auto *line=sourceLinePrologue(*context,*unit,files);
+      // Pre-DWARF-5 line programs can append path identities after the prologue.
+      if(line && line->Prologue.getVersion()<5)line=context->getLineTableForUnit(unit.get());
       if(!line)continue;
       bool pathIdentity=!line->Prologue.ContentTypes.HasMD5;
       // Keep the complete unit inventory, but materialize a DIE tree only

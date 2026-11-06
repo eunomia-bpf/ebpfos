@@ -70,7 +70,7 @@ class EncodedStorageValues {
     }
     for(auto &unit:context->compile_units()) {
       DWARFDebugLine::LineTable files;
-      auto *line=sourceLineTable(*context,*unit,files);
+      auto *line=sourceLinePrologue(*context,*unit,files);
       std::function<void(DWARFDie,unsigned)> visit=[&](DWARFDie die,unsigned depth) {
         if(depth>128)return;
         if(auto key=SourceStaticVariables::nativeKey(die,line);key && requested.count(*key)) {

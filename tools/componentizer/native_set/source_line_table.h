@@ -7,13 +7,12 @@
 
 namespace ebpfos::native_set {
 // Declaration matching needs file identities, never the address/line matrix.
-// DWARF 5 puts the complete file table in the prologue. Older line programs
-// can append files with DW_LNE_define_file and still use LLVM's full parser.
-inline const llvm::DWARFDebugLine::LineTable *sourceLineTable(
+// Checksum matching needs only this prologue: old DW_LNE_define_file entries
+// have no MD5. Path-based matching of older DWARF still uses the full parser.
+inline const llvm::DWARFDebugLine::LineTable *sourceLinePrologue(
     llvm::DWARFContext &context,llvm::DWARFUnit &unit,
     llvm::DWARFDebugLine::LineTable &files) {
   using namespace llvm;
-  if(unit.getVersion()<5)return context.getLineTableForUnit(&unit);
   auto offset=dwarf::toSectionOffset(unit.getUnitDIE().find(dwarf::DW_AT_stmt_list));
   if(!offset)return nullptr;
   uint64_t position=*offset+unit.getLineTableOffset();
@@ -24,7 +23,6 @@ inline const llvm::DWARFDebugLine::LineTable *sourceLineTable(
     context.getWarningHandler()(std::move(error));
     return nullptr;
   }
-  if(files.Prologue.getVersion()<5)return context.getLineTableForUnit(&unit);
   return &files;
 }
 } // namespace ebpfos::native_set
