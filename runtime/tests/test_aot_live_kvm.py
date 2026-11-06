@@ -12,6 +12,7 @@ import pytest
 
 from runtime.link.image import prepare, pack_object
 from tools.kvm_guest import guest
+from tests.toolchain import ROOT, libbpf
 
 
 @pytest.mark.function_check
@@ -55,9 +56,20 @@ def test_source_live_replace(request, tmp_path, mode):
     resources = document.get('runtime', rung) if full else rung
     placement = {}
     if mode != 'native':
-        loader = inputs/'image-link'
-        if not loader.is_file():
-            loader = inputs/'build/image-link'
+        # Images and compiler products may be retained; the client under
+        # test must come from this checkout, including its kernel UAPI.
+        library = libbpf()
+        loader = tmp_path/'image-link'
+        subprocess.run(['cc', '-O2', '-static', '-std=gnu11',
+                        '-D__EXPORTED_HEADERS__',
+                        '-I'+str(library.parent.parent/'uapi'),
+                        '-I'+str(ROOT/'kernel/tools/lib'),
+                        '-I'+str(ROOT/'kernel/tools/include/uapi'),
+                        '-I'+str(ROOT/'kernel/include/uapi'),
+                        *[str(ROOT/'runtime/link'/name) for name in
+                          ('image_link.c', 'entry_bpf.c', 'kernel_rule.c', 'cgroup_rule.c')],
+                        str(library), '-lelf', '-lz', '-lzstd', '-lpthread',
+                        '-o', str(loader)], check=True)
         files['image-link'] = loader
         if full:
             entries = json.loads(producer_entries.read_text())
