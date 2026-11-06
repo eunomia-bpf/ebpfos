@@ -40,7 +40,7 @@ def btf_stages(args):
         rows = []
         for stage, plugins, passes in planned:
             measured = stage in ('kernel-globals', 'types')
-            if before:
+            if before and not args.full_btf_pipeline:
                 if not measured: continue
                 current = work/'input.bc'
                 with gzip.open(args.baseline/index/(stage+'-input.bc.gz'), 'rb') as stream:
@@ -110,6 +110,7 @@ def main():
     parser.add_argument('--unit-source-root', type=Path, help='compare the opt-in shared unit cache')
     parser.add_argument('--baseline', type=Path, help='retain an already measured separate-path run')
     parser.add_argument('--select', help='comma-separated real unit IDs for a focused replay')
+    parser.add_argument('--full-btf-pipeline', action='store_true', help='compare after replaying the complete unit pipeline')
     parser.add_argument('--btf-stages', action='store_true', help='retain and compare each BTF stage')
     args = parser.parse_args()
     if args.btf_stages:
