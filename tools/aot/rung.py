@@ -157,9 +157,7 @@ def submit_rung(args, *, root=ROOT, home=None):
         inputs = argument('work', trial.parents[1]/'work')
         raw = argument('raw', trial/'raw')
         status = Path(raw)/'compile-status.json'
-        if status.exists() and json.loads(status.read_text())['returncode']:
-            raise RuntimeError('cannot resume: Source did not complete')
-        resume_at = 'export' if all(
+        resume_at = 'source' if status.exists() and json.loads(status.read_text())['returncode'] else 'export' if all(
             (Path(raw)/(stage+'-status.json')).exists() and
             json.loads((Path(raw)/(stage+'-status.json')).read_text())['returncode'] == 0
             for stage in ('prepare', 'pools')) else 'corpus'
@@ -176,7 +174,7 @@ def submit_rung(args, *, root=ROOT, home=None):
     spec = dict(commit=revision, patches=[base64.b64encode(p).decode() for p in patches],
                 kernel_patches=[base64.b64encode(p).decode() for p in kernel_patches],
                 snapshot=str(source), python=sys.executable, source_state=str(source.parent/'source-state.json'),
-                argv=argv, group='kvm' if args.resume_from else 'heavy',
+                argv=argv, group='kvm' if args.resume_from and resume_at != 'source' else 'heavy',
                 priority=100-int(args.rung.split('-', 1)[0]))
     identity, request = submit(spec, home=home, after=args.after)
     print(json.dumps(dict(job=identity, state='submitted', snapshot=str(source),
@@ -302,6 +300,7 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
             run_step(raw, 'inventory-'+str(index), [str(tools/'split'), '--input', module,
                      '--out', str(inventory), '--selection-file', '/dev/null'], resume=resume)
             inventories.append(str(inventory/'functions.tsv'))
+    if not resume_at or resume_at == 'source':
         run_step(raw, 'compile', list(map(str, [sys.executable, ROOT/'tools/compiler.py', 'whole-kernel', 'compile-source',
              '--compiler', tools, '--native', inputs/'native.vmlinux', '--output', inputs/'compiled',
              '--cache', inputs/'cache', '--jobs', jobs,

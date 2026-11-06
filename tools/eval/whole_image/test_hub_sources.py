@@ -111,6 +111,13 @@ class JobSourceSnapshot(unittest.TestCase):
                 rung.submit_rung(args, root=root, home=home)
                 self.assertEqual(submit.call_args.kwargs['after'], [41])
             (raw/'compile-status.json').write_text('{"returncode":0}')
+            (raw/'compile-status.json').write_text('{"returncode":1}')
+            with patch('tools.jobs.submit', return_value=('42',trial/'next/request.json')) as submit:
+                rung.submit_rung(args, root=root, home=home)
+                spec = submit.call_args.args[0]
+                self.assertEqual(spec['argv'][spec['argv'].index('--resume-at')+1], 'source')
+                self.assertEqual(spec['group'], 'heavy')
+            (raw/'compile-status.json').write_text('{"returncode":0}')
             args.to = 'source'
             (raw/'pools-status.json').unlink()
             with patch('tools.jobs.submit', return_value=('43',trial/'next/request.json')) as submit:

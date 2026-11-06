@@ -1030,7 +1030,7 @@ def measurement_main(argv=None):
     parser.add_argument('--resume', action='store_true', help='finish reporting the latest attempt; reuse recorded stage outcomes')
     parser.add_argument('--rung', help='configuration ladder rung; rebuild from source unless --config is supplied')
     parser.add_argument('--resume-from', type=Path, help='resume export and measurement from a completed producer trial')
-    parser.add_argument('--resume-at', choices=['corpus', 'export'], help=argparse.SUPPRESS)
+    parser.add_argument('--resume-at', choices=['source', 'corpus', 'export'], help=argparse.SUPPRESS)
     parser.add_argument('--to', choices=['source', 'export'], help='stop after Source or A export; retain stages for --resume-from')
     parser.add_argument('--engine-image', type=Path, help='explicit export engine for a retained producer cohort')
     parser.add_argument('--after', type=int, action='append', default=[], help='Pueue task that must succeed before this build')
