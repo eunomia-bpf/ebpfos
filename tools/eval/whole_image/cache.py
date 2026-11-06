@@ -740,3 +740,7 @@ def main():
                     if not result['bounded']: raise SystemExit('protected cache inputs exceed size bound')
                     return
             time.sleep(30)
+
+
+if __name__ == '__main__':
+    main()
