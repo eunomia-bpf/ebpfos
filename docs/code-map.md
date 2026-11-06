@@ -1865,7 +1865,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Original frame observations compile through existing KOperations in KVM. | [test_frame_probe_guest.py](../tools/componentizer/whole_kernel/test_frame_probe_guest.py) |
 | A changed source body must not inherit an earlier emission's permission. | [test_global_writes.cpp](../tools/componentizer/whole_kernel/test_global_writes.cpp) |
 | Native symbol write facts stay local to actual source stores. | [test_global_writes.py](../tools/componentizer/whole_kernel/test_global_writes.py) |
-| Lazy extraction retains exact selected IR, source contracts and inventory IDs. | [test_lazy_units.py](../tools/componentizer/whole_kernel/test_lazy_units.py) |
+| Lazy extraction byte/metadata controls, plus real Source-window comparison against retained serial units. | [test_lazy_units.py](../tools/componentizer/whole_kernel/test_lazy_units.py) |
 | Exact linker aliases keep one mutable object across extraction and O2. | [test_linker_data_aliases.py](../tools/componentizer/whole_kernel/test_linker_data_aliases.py) |
 | A sixth argument survives a nested call that changes its native register. | [test_native_call_clobber_guest.py](../tools/componentizer/whole_kernel/test_native_call_clobber_guest.py) |
 | Native C parameters carry their actual alignment, even when the program is loaded through the tracing replacement carrier or can sleep. | [test_native_context_alignment.cpp](../tools/componentizer/whole_kernel/test_native_context_alignment.cpp) |

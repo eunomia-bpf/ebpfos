@@ -2,6 +2,9 @@
 """Lazy extraction retains exact selected IR, source contracts and inventory IDs."""
 import argparse
 import csv
+import gzip
+import json
+import time
 import os
 import re
 from pathlib import Path
@@ -35,11 +38,60 @@ word root(word n, struct node *p) {
 '''
 
 
-def main():
+def qualify_source(args):
+    """Compare a real parallel Source window with its retained serial inputs."""
+    from tools.componentizer.whole_kernel.compile_source import compile_source
+    output = args.output.resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    started = time.monotonic()
+    rows = compile_source(args.source, args.compiler, args.native, output/'compiled',
+        jobs=args.jobs, extract_options=('--start', str(args.start), '--count', str(args.count)))
+    comparisons = []
+    for row in rows:
+        parallel = output/'compiled'/row['id']/'source.bc'
+        serial = args.baseline/(args.baseline_prefix+row['id'])/'source.bc'
+        comparisons.append(dict(id=row['id'], function=row['function'],
+                                matched=parallel.read_bytes() == serial.read_bytes()))
+    metrics = json.loads(gzip.decompress((output/'compiled/cache-metrics.json.gz').read_bytes()))
+    memory = json.loads((output/'compiled/compilation-metrics.json').read_text())
+    operations = {name: value for name, value in metrics['operations'].items()
+                  if name.startswith(('source_unit_', 'source_extraction_', 'function_result_'))}
+    result = dict(source=str(args.source), baseline=str(args.baseline),
+        start=args.start, count=args.count, jobs=args.jobs,
+        wall_seconds=time.monotonic()-started, peak_job_rss_bytes=memory['peak_job_rss_bytes'],
+        operations=operations, comparisons=comparisons)
+    (output/'result.json').write_text(json.dumps(result, indent=2)+'\n')
+    with (output/'units.csv').open('w') as stream:
+        writer = csv.DictWriter(stream, ['id', 'function', 'matched'], lineterminator='\n')
+        writer.writeheader();writer.writerows(comparisons)
+    for row in comparisons:
+        if not row['matched']:
+            for label, source in [('parallel', output/'compiled'/row['id']/'source.bc'),
+                    ('serial', args.baseline/(args.baseline_prefix+row['id'])/'source.bc')]:
+                subprocess.run(['llvm-dis-18', source, '-o', output/(label+'.ll')], check=True)
+            raise AssertionError('parallel Source bytes differ: '+row['function']+'; see '+str(output))
+    assert len(rows) == args.count, 'requested Source window is incomplete'
+    print(json.dumps({key:value for key,value in result.items() if key != 'comparisons'}), flush=True)
+
+
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tool', type=Path, required=True)
     parser.add_argument('--before', type=Path, help='compare an earlier extractor on identical inputs')
-    args = parser.parse_args()
+    parser.add_argument('--source', type=Path, help='qualify a window of a retained real Source module')
+    parser.add_argument('--compiler', type=Path)
+    parser.add_argument('--native', type=Path)
+    parser.add_argument('--baseline', type=Path, help='retained serial compilation input directory')
+    parser.add_argument('--baseline-prefix', default='0_', help='serial module ID prefix')
+    parser.add_argument('--output', type=Path)
+    parser.add_argument('--jobs', type=int, default=len(os.sched_getaffinity(0)))
+    parser.add_argument('--start', type=int, default=0)
+    parser.add_argument('--count', type=int, default=256)
+    args = parser.parse_args(argv)
+    if args.source is not None:
+        if any(getattr(args, name) is None for name in ('compiler', 'native', 'baseline', 'output')):
+            parser.error('--source needs --compiler, --native, --baseline and --output')
+        return qualify_source(args)
     tool = args.tool.resolve()
     with tempfile.TemporaryDirectory(prefix='wk-lazy-units-') as tmp:
         work = Path(tmp)
@@ -305,3 +357,7 @@ define i64 @patch_root() {
             products.append(unit.read_bytes())
         assert products[0]==products[1],'runtime patch dependencies depend on lazy input'
         print('runtime patch source and boot capture PASS',flush=True)
+
+
+if __name__ == "__main__":
+    main()
