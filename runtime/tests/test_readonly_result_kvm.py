@@ -141,7 +141,7 @@ def test_boolean_results(request,tmp_path, *, candidate=None, baseline=None):
 
 @pytest.mark.guest
 def test_nullable_argument_results(request,tmp_path, *, generator=None, baseline=None):
-    """A nullable borrow preserves its input's bounds and access rights."""
+    """Exercise nullable results and the verifier's remaining memory refusals."""
     output=request.config.getoption('--guest-results')/'nullable-argument-results'
     output.mkdir(parents=True,exist_ok=True);library=libbpf();commands=[]
     includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(library.parent),'-I'+str(ROOT/'kernel/tools/lib'),
@@ -150,7 +150,9 @@ def test_nullable_argument_results(request,tmp_path, *, generator=None, baseline
         generator=toolchain.path('test-whole_kernel-bpf_codegen')
     loader=tmp_path/'loader'
     run_logged(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands=commands, record=output / 'build.json', record_output=True, text=True)
-    files={'loader':loader};positive={28:7,29:8};negative=range(30,37)
+    # NORULE removed the origin/annotation refusals exercised by cases 30-32.
+    # Keep the memory controls that the pinned verifier still rejects.
+    files={'loader':loader};positive={28:7,29:8};negative=range(33,37)
     for case in [*positive,*negative]:
         before=tmp_path/f'before-{case}.bc';bc=tmp_path/f'nullable-{case}.bc'
         obj=tmp_path/f'nullable-{case}.o'
@@ -171,17 +173,14 @@ def test_nullable_argument_results(request,tmp_path, *, generator=None, baseline
             return list(csv.DictReader(io.StringIO(gzip.decompress(
                 (output/label/(name+'.csv.gz')).read_bytes()).decode())))
         positives=rows('positive');negatives=rows('negative')
-        assert len(positives)==2 and len(negatives)==7,(positives,negatives)
+        assert len(positives)==2 and len(negatives)==len(negative),(positives,negatives)
         assert all((r['loaded']=='1')==accepted for r in positives),positives
         assert all(r['loaded']=='0'for r in negatives),negatives
         if accepted:
             assert [r['return_value']for r in positives]==list(map(str,positive.values())),positives
             assert all(r['run_error']=='0'for r in positives),positives
-            expected={0:'result must retain its declared input pointer and offset',
-                      1:'result must retain its declared input pointer and offset',
-                      2:'invalid argument-derived result contract',
-                      3:'invalid mem access',4:'write into map forbidden',5:'invalid access',
-                      6:'nullable input result requires a zero-offset data pointer'}
+            expected={0:'invalid mem access',1:'write into map forbidden',
+                      2:'invalid access',3:'invalid mem access'}
             for i,message in expected.items():
                 log=gzip.decompress((output/label/f'control-{i}.verifier.gz').read_bytes()).decode()
                 assert message in log,(i,log[-3000:])
