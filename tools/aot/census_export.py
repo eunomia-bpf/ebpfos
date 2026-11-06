@@ -7,7 +7,8 @@ from pathlib import Path
 import subprocess
 import shutil
 import sys
-from threading import Event, Lock
+from threading import Lock
+import gzip
 
 from tools.kvm_guest import available_memory_gib
 from tools.aot.elf import ELF
@@ -42,7 +43,7 @@ def run(args):
     with args.kernel_image.open('rb') as stream:
         engine = hashlib.file_digest(stream, 'sha256').hexdigest()
     manifests, failures = {}, []
-    children, lock, stopping = set(), Lock(), Event()
+    children, lock = set(), Lock()
     def batch(start):
         label = f'batch-{start // args.batch_size:03d}'
         folder = args.output/label
@@ -90,8 +91,6 @@ def run(args):
         log_name = label+('-collect.log' if collect else '.log')
         with (args.run/log_name).open('w') as stream:
             with lock:
-                if stopping.is_set():
-                    return label, folder, -15, log_name
                 process = subprocess.Popen(command, stdout=stream, stderr=subprocess.STDOUT)
                 children.add(process)
             try:
@@ -107,29 +106,38 @@ def run(args):
     capacity = guest_capacity(args.memory_mib)
     workers = min(getattr(args, 'jobs', 1) or capacity, capacity)
     print('export batch workers:', workers, flush=True)
-    executor = ThreadPoolExecutor(max_workers=workers) if workers > 1 else None
+    executor = ThreadPoolExecutor(max_workers=workers)
     try:
         starts = range(0, len(plan), args.batch_size)
-        if executor:
-            futures = [executor.submit(batch, start) for start in starts]
-            results = []
-            # Notice a failed later batch immediately, even while an earlier
-            # batch still works. Join successful results in plan order below.
-            for future in as_completed(futures):
-                result = future.result()
-                label, folder, rc, log_name = result
-                if rc:
-                    failures.append(dict(batch=label, rc=rc, log=str(args.run/log_name)))
-                    (args.output/'transport-failures.json').write_text(json.dumps(failures, indent=2)+'\n')
-                    raise RuntimeError('export batch failed; see '+str(args.run/log_name))
-                results.append(result)
-            results.sort(key=lambda result: result[0])
-        else:
-            results = map(batch, starts)
+        futures = {executor.submit(batch, start): start for start in starts}
+        results = []
+        for future in as_completed(futures):
+            start = futures[future]
+            try:
+                results.append(future.result())
+            except Exception as error:
+                label = f'batch-{start // args.batch_size:03d}'
+                log_name = label+'.log'
+                with (args.run/log_name).open('a') as stream:
+                    stream.write(str(error)+'\n')
+                results.append((label, args.output/label, 1, log_name))
+        results.sort(key=lambda result: result[0])
         # Ordered collection retains deterministic native-alias selection.
         for label, folder, rc, log_name in results:
             if rc:
-                failures.append(dict(batch=label, rc=rc, log=str(args.run/log_name)))
+                active = set()
+                serial = args.run/label/'run-serial.log.gz'
+                if serial.exists():
+                    for line in gzip.decompress(serial.read_bytes()).decode(errors='replace').splitlines():
+                        if line.startswith('AOT load begin '):
+                            active.add(line.split()[3])
+                        elif line.startswith('AOT load complete '):
+                            active.discard(line.split()[3])
+                lines = (folder/'image.tsv').read_text().splitlines()
+                failed_objects = active or {line.split('\t')[0] for line in lines}
+                failures.extend(dict(batch=label, rc=rc, object=obj,
+                    functions=[line.split('\t')[2] for line in lines if line.split('\t')[0] == obj],
+                    log=str(args.run/log_name), serial=str(serial)) for obj in sorted(failed_objects))
             else:
                 for entry in json.loads((folder/'objects/manifest.json').read_text()):
                     # Only aliases at the same native address share a body. A
@@ -142,24 +150,28 @@ def run(args):
                         manifests[key] = entry
             (args.output/'transport-failures.json').write_text(json.dumps(failures, indent=2)+'\n')
             print(label, 'complete' if not rc else 'failed; see '+str(args.run/log_name), flush=True)
-            if rc:
-                raise RuntimeError('export batch failed; see '+str(args.run/log_name))
     finally:
-        if executor is not None:
-            stopping.set()
-            with lock:
-                active = list(children)
-                for process in active:
-                    process.terminate()
+        with lock:
+            active = list(children)
             for process in active:
-                try:
-                    process.wait(timeout=5)
-                except subprocess.TimeoutExpired:
-                    process.kill(); process.wait()
-            executor.shutdown(wait=True, cancel_futures=True)
+                process.terminate()
+        for process in active:
+            try:
+                process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                process.kill(); process.wait()
+        executor.shutdown(wait=True, cancel_futures=True)
     temporary = args.output/'manifest.json.new'
     temporary.write_text(json.dumps(list(manifests.values()), indent=2)+'\n')
     temporary.replace(manifest)
+    (args.output/'receipt.json').write_text(json.dumps(dict(
+        status='failed' if failures else 'passed', failures=failures), indent=2)+'\n')
+    if failures:
+        raise RuntimeError('export batches failed; see '+str(args.output/'receipt.json'))
+    # The manifest holds every exported function; failed batches stay out of it.
+    if failures:
+        raise RuntimeError(f'{len(failures)} export batch(es) failed; see '
+                           +str(args.output/'transport-failures.json'))
 
 
 def main():
@@ -173,7 +185,7 @@ def main():
     parser.add_argument('--batch-size', type=int, default=2048)
     parser.add_argument('--memory-mib', type=int, default=4096)
     parser.add_argument('--cpus', type=int, default=4)
-    parser.add_argument('--load-jobs', type=int, default=2,
+    parser.add_argument('--load-jobs', type=int, default=0,
                         help='concurrent object loads per guest; 0 uses its online CPUs')
     parser.add_argument('--timeout-seconds', type=int, default=600,
                         help='stop after this many seconds without console output')

@@ -159,21 +159,23 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         census_export.run(SimpleNamespace(**options))
         assert collected and not any(collected)
         # A later batch fails while the first one is still loading. The
-        # scheduler must stop its sibling instead of waiting in plan order.
+        # scheduler must let the first batch finish and retain both failures.
         from threading import Event
-        entered, stopped = Event(), Event()
+        entered, failed, finished = Event(), Event(), Event()
         class FailingProcess:
             def __init__(self, command, **kwargs):
                 self.first = Path(command[command.index('--output')+1]).parent.name == 'batch-000'
             def wait(self, **kwargs):
                 if self.first:
                     entered.set()
-                    assert stopped.wait(5), 'failed batch left its sibling running'
-                    return -15
+                    assert failed.wait(5), 'later batch never ran'
+                    finished.set()
+                    return 7
                 assert entered.wait(5)
+                failed.set()
                 return 7
             def terminate(self):
-                stopped.set()
+                raise AssertionError('one batch failure must not cancel other batches')
         patch.setattr(census_export.subprocess, 'Popen', FailingProcess)
         patch.setattr(census_export, 'guest_capacity', lambda _: 2)
         multiple = dict(json.loads((output/'files.json').read_text()))
@@ -184,9 +186,13 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         original_options = dict(options)
         options.update(files=supplied, output=tmp_path/'failed-batches',
                        run=tmp_path/'failed-logs', jobs=2, resume=False)
-        with pytest.raises(RuntimeError, match='batch-001'):
+        with pytest.raises(RuntimeError, match='receipt.json'):
             census_export.run(SimpleNamespace(**options))
-        assert stopped.is_set()
+        assert finished.is_set()
+        receipt = json.loads((options['output']/'receipt.json').read_text())
+        assert {row['batch'] for row in receipt['failures']} == {'batch-000', 'batch-001'}
+        assert all(row['object'] and row['functions'] and row['log'] for row in receipt['failures'])
+        assert json.loads((options['output']/'manifest.json').read_text()) == []
         options = original_options
         patch.setattr(census_export.subprocess, 'Popen', ExportProcess)
         collected.clear()
