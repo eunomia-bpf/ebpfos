@@ -12,14 +12,20 @@
 +  // producers keep constructing an independent BTF directly.
 +  static std::shared_ptr<BTF> read(const char *path) {
 +    static std::map<std::string,std::shared_ptr<BTF>> images;
-+    auto &image=images[path];
++    auto &image=images[path ? path : ""];
 +    if(!image)image=std::make_shared<BTF>(path);
 +    return image;
 +  }
-@@ -35 +47 @@
+@@ -25,0 +38,5 @@
++  const auto &declTags(unsigned id) const {
++    static const std::set<std::tuple<bool,int32_t,std::string>> empty;
++    auto found=storageDeclTags.find(id);
++    return found==storageDeclTags.end() ? empty : found->second;
++  }
+@@ -35 +52 @@
 -      index[{btf_kind(type(id)), name(id)}].push_back(id);
 +      kinds[btf_kind(type(id))].push_back(id);
-@@ -156,2 +168,4 @@
+@@ -156,2 +173,4 @@
 -    auto found = index.find({kind, spelling.str()});
 -    return found == index.end() ? std::vector<unsigned>{} : found->second;
 +    auto [where,fresh]=index.try_emplace(kind);
@@ -194,3 +200,23 @@
 +      // Keep all DWARF 5 units and unknown membership on the original walk.
 +      if(!allUnits && !requestedUnits.count(unitIdentity) && unit->getVersion()<5)continue;
 +      auto root=unit->getUnitDIE();
+--- a/tools/componentizer/idioms/percpu_symbol_types.h
++++ b/tools/componentizer/idioms/percpu_symbol_types.h
+@@ -26 +26 @@
+-     for(auto [flag,index,name]:types.image.storageDeclTags[functions[0]])
++     for(auto [flag,index,name]:types.image.declTags(functions[0]))
+--- a/tools/componentizer/native_set/global_object_uses.h
++++ b/tools/componentizer/native_set/global_object_uses.h
+@@ -83 +83 @@
+-  for(auto [flag,index,name]:types.image.storageDeclTags[ids[0]]) {
++  for(auto [flag,index,name]:types.image.declTags(ids[0])) {
+--- a/tools/componentizer/native_set/cpu_pointer_reads.h
++++ b/tools/componentizer/native_set/cpu_pointer_reads.h
+@@ -119 +119 @@
+-  for(auto [type,index,name]:types.image.storageDeclTags[ids[0]])
++  for(auto [type,index,name]:types.image.declTags(ids[0]))
+--- a/tools/componentizer/native_set/cpu_storage_calls.h
++++ b/tools/componentizer/native_set/cpu_storage_calls.h
+@@ -211 +211 @@
+-    for(auto [flag,index,name]:types.image.storageDeclTags[ids[0]])
++    for(auto [flag,index,name]:types.image.declTags(ids[0]))
