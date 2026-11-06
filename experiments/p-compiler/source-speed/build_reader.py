@@ -87,6 +87,16 @@ def main():
                 body=text[start:stop]
                 boundaries=[
                     ('    unsigned restoredNativeCalls=', 'early'),
+                    ('    component_link::inlineNativeReadonlyBodies(module,true,&types);', 'inline'),
+                    ('    unsigned stockReads=', 'stock'),
+                    ('    unsigned globalIdentities=', 'global-identities'),
+                    ('    unsigned representationReaders=', 'representations'),
+                    ('    unsigned scalarObjectWriters=', 'writers'),
+                    ('    auto storeRoots=', 'store-roots'),
+                    ('    unsigned bulkStoreWidths=', 'bulk'),
+                    ('    unsigned fieldStoreWidths=', 'widths'),
+                    ('    unsigned globalReads=', 'global-reads'),
+                    ('    unsigned initializerWitnesses=', 'witnesses'),
                     ('    auto &context=module.getContext();DIBuilder debug(module,true);', 'descriptions'),
                     ('    for (Function &function:module) {', 'functions'),
                     ('    // Finish retained parameter nodes before annotating ordinary BPF calls.', 'trusted'),
