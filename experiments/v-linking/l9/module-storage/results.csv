@@ -4,3 +4,4 @@ repository-encoder,allocated-table-retained,,results/autobind-l9/module-storage/
 ELF-DWARF-allocation-unit,pass,1.07,results/autobind-l9/module-storage/unit.log
 table-and-function-mapping-KVM,verified-and-restored,9.35,results/autobind-l9/module-storage/kvm.log
 current-main-module-storage,passed,,results/function-runtime-20261106/btf-publication-current-kernel
+unpadded-module-382,failed,,results/function-runtime-unpadded/btf-publication

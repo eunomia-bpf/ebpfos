@@ -60,3 +60,11 @@ of a module that supplies the first ftrace sites in an empty-core image.
 This is the retained module-storage input's focused function check on current
 kernel code. It does not establish the additional complete/private-holder
 inputs, deferred contract checks, whole-image live coverage or campaign A/B.
+
+## Untraced module entry lookup, 2026-11-06
+
+Queue job 382 ran the same function check on root 685c8879cf and the c65db3fee Native configuration without FUNCTION_TRACER. Its generated BTF binding publication verdict is failed. The provider rebuilt successfully but insmod returned ERANGE before the controller or publication executed. Raw evidence is results/function-runtime-unpadded/btf-publication and receipt results/function-checks/2026-11-06T194619.267225+0000/799ebe87ea2292d3.json.
+
+The provider initialization observes its original entry through ebpfos_ptview_entry. That exported cold API still returned only ebpfos_ftrace_entry, yielding zero on a normal untraced body; ebpfos_ptview_read_native therefore read an invalid address. The previous task-view publisher fix had not updated this API. This is not a BTF allocation loss or an actual publication refusal.
+
+Kernel 3f43a7820 moves the existing private-view entry calculation into the shared Native helper and uses it for both publication and the exported page-view entry query. Ftrace locations are retained where present; otherwise the actual entry follows any IBT landing pad. Existing provider observations and function assertions remain unchanged, and no runtime, compiler or verifier check is added. Qualification on a rebuilt matching image is pending.
