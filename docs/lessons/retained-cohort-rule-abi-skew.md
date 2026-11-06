@@ -106,8 +106,10 @@ commit de76c6c4e, which represents NO_CLASS arguments without a tracing
 argument slot. Its variadic layout handling also postdates this image.
 Another compiler or verifier change cannot update a retained running kernel.
 
-The freshly relinked full AOT image used by job 204 instead returns
-EOPNOTSUPP at entry publication. Native50's successful publication separates
+The full AOT image used by jobs 204 and 280 instead returns EOPNOTSUPP
+at entry publication. Job 280 confirms that the current pinned-source module
+loads successfully after the generic module-BTF repair; the generated row
+now records the subsequent driver failure rather than module load failure. Native50's successful publication separates
 that AOT failure from the current client and module preparation, but does not
 identify the AOT cause. Preserve both failures. The native boundary row stays
 failed until the complete check executes on the accepted current-rung image;
