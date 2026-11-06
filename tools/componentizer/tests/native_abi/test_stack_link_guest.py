@@ -13,6 +13,7 @@ import pytest
 from tests.toolchain import ROOT, WORK, libbpf
 from tools.kvm_guest import guest
 from tools.aot.elf import ELF
+from elftools.elf.elffile import ELFFile
 from tools.common import run_logged
 
 # The test body and its C fixture belong to one collected input set. A later
@@ -127,7 +128,16 @@ def test_stack_link(guest_arguments, tmp_path):
     additional = additional_symbols(args.kernel_build.resolve()/'vmlinux.symvers',
                                     args.kernel_build.resolve()/'Module.symvers',
                                     module/'sdk.symvers')
-    make = ['make', '-C', ROOT / 'kernel', 'O=' + str(args.kernel_build.resolve()), 'LLVM=-18']
+    # Source exports and Git checkouts can have different SCM suffixes.
+    # Keep the release of the actual SDK image when preparing its headers.
+    with (args.kernel_build.resolve() / 'vmlinux').open('rb') as stream:
+        native = ELFFile(stream)
+        banner = native.get_section_by_name('.symtab').get_symbol_by_name('linux_banner')[0]
+        section = native.get_section(banner['st_shndx'])
+        stream.seek(section['sh_offset'] + banner['st_value'] - section['sh_addr'])
+        release = stream.read(banner['st_size']).split()[2].decode()
+    make = ['make', '-C', ROOT / 'kernel', 'O=' + str(args.kernel_build.resolve()),
+            'LLVM=-18', 'KERNELRELEASE=' + release]
     # A Native-only SDK has not built modules yet. Kbuild prepares its
     # generated module linker script before the external fixture is linked.
     run_logged([*make, 'modules_prepare'], out / 'module-prepare.log.gz', env=None)
