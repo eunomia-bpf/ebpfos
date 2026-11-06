@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include "source_line_table.h"
 #include "../native_import_names.h"
 #include "llvm/DebugInfo/DWARF/DWARFContext.h"
 #include "llvm/DebugInfo/DWARF/DWARFDebugLine.h"
@@ -54,7 +55,8 @@ inline unsigned bindSourceStaticFunctions(llvm::Module &module,const char *image
   std::map<Key,std::set<std::string>> matches;
   std::set<Key> unresolved;
   for(auto &unit:context->compile_units()) {
-    auto *line=context->getLineTableForUnit(unit.get());
+    DWARFDebugLine::LineTable files;
+    auto *line=sourceLineTable(*context,*unit,files);
     if(!line || !line->Prologue.ContentTypes.HasMD5)continue;
     // No declaration key can match a file absent from this line table.
     // Leave unrelated compilation units' DIE trees lazy in LLVM.

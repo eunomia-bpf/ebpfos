@@ -1,4 +1,4 @@
-"""Rebuild only the two measured readers against the retained compiler sources."""
+"""Rebuild only the measured readers against the retained compiler sources."""
 import argparse
 import json
 import os
@@ -27,7 +27,9 @@ def main():
     # Clang's standard overlay substitutes only the changed repository headers.
     # Every other compiler source and artifact stays at the measured snapshot.
     headers = ['tools/componentizer/native_set/source_static_functions.h',
-               'tools/componentizer/native_set/source_static_variables.h']
+               'tools/componentizer/native_set/source_static_variables.h',
+               'tools/componentizer/native_set/encoded_storage_values.h',
+               'tools/componentizer/native_set/source_line_table.h']
     overlay = output.parent/'reader-overlay.json'
     overlay.write_text(json.dumps(dict(version=0, **{'use-external-names': False}, roots=[
         dict(type='file', name=str(args.source_root.resolve()/name),
