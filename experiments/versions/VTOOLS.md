@@ -144,3 +144,17 @@ rung1-inputs 的11个编号 cohort：
 6. 本轮提交和推送完成验证的源变更，使用指定commit_selected。REPRO从ready精确身份排队rung1 A/B及2–6；本lane引起的失败即时前向修复，不将构建或提交当作A/B通过。
 
 状态：计划已记录，执行进行中，尚未发布ready或声称新A/B通过。工具链新增的现有key接口以实际提交内容为准，清理前表是00:42–00:57 UTC历史观察。
+
+## Citation audit and executable retirement selection
+
+The execution audit inspected 18,573 kept command/receipt/source-state/config/source JSON files and their specifically named JSON.gz variants, plus 116 toolchain/build-input/profile/compiler metadata files. It also inspected tracked references, queued requests, process cwd/exe/fd/maps and store symlink dependencies. No raw result was modified.
+
+The exact 32 uncited inactive candidates are the CANDIDATES list in [retire_toolchains.py](retire_toolchains.py): one queued-input-retention compiler copy, four historical diagnostic source/test trees, and 27 obsolete CMake roots. The committed script rechecks live processes and nonterminal queue requests, preserves existing backups and records every rename under the operator's requested removal archive. It never falls back to copy/delete.
+
+Seventeen compiler profiles remain protected by precise kept citations: all twelve rung1 profiles, UNITS/compiler, repro/compiler, and three coherent-ABI LIVE profiles. The latter are directly cited by source/roles commands, projected-formals commands and request-projected-formals commands, respectively; a parent-path inference was not used to protect them.
+
+Protected configured roots are 01b19c42b89e91ad (kept frame-revisit command and current source), b2be13806b132125 (kept queue abi object request), and 85e241f49193491d (kept queue libbpf requests). Their dependent source trees remain: toolchain-comparison.run.bMgbiw, snapshot be6d0183 and results/test-functions-after-rung6-20261105T044657Z/committed-main. New roots created after the thirty-root inventory are not candidates.
+
+Independent read-only review of the retirement script found no blocking data-loss or scope issue. Its live-use observation is instantaneous, so the citation/dependency audit remains necessary. No unit-test fixture or compiler/runtime/verifier check was added.
+
+The current committed shared toolchain now has tools.toolchain.key and source-recipe per-target keys (d94f1ad9cb), superseding the implementation observation in the earlier table. VKERNEL published exact selection parent 627c951ba5f3e6159ef3bab6f787e7bd8eb69d10, kernel 8c4e45075c52f4533980ffc1257f278d74049dd6, logical toolchain 8f095c155286eaee1c805e769cd431a5a5b4ae4cc84851cea6461ebcee8ea650 with default flags. This lane's documentation and archival commits do not change that compiler source/profile. REPRO should keep one selected campaign rather than replay for documentation-only commits.
