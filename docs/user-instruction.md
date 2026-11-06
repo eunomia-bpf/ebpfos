@@ -1587,3 +1587,9 @@ Recorded 2026-11-06. Builds stay plain: one fixed build directory per configurat
 > 路径改写、Bazel 迁移都不做了；逐函数编译继续用现有的单元缓存。目录固定以后，没改的函数会直接从缓存里复用。单元缓存是什么? bazel 迁移是啥? 不是 ninja 吗?
 
 Recorded 2026-11-06. REPRO deletes the ledger and store cap, the guest-memory waits, the per-job address-space limit and fixed build-step timeouts in one commit; the queue's admission is the only memory and disk check. ed577d8dd8 stays; the fixed per-configuration directories are not built. The per-function Source step runs as a Python driver with the unit store; replacing it with Ninja (one rule per function in a fixed directory) is proposed for after rung 1 passes.
+
+> 为啥 A 之前可以, 现在没通过? 也要拍一个新的去对比?
+
+> 之前没统计到的 约 150 GB 刚找到大概的去处：/workspaces 下面还留着十几个旧 lane 的私有输入目录（IMAGE-inputs、TEST-inputs、rung1-inputs、uc1/uc2-inputs、perf-inputs 等），以及 ebpfos-archive清理掉
+
+Recorded 2026-11-06. The archived rung 1 A pass was a Native49/AOT51 cohort on an unrecorded older commit; current A fails on one hung load (265 batch-000, object-906.o) and one guest kernel fault (136 batch-003). A temporary local lane ABISECT compares those functions with the last version that loaded them and fixes the breaking change for its class; REPRO makes A run every batch. The old /workspaces/*-inputs and ebpfos-archive are archived to um760 and removed.
