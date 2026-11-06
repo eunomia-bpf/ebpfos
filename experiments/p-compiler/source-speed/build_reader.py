@@ -69,6 +69,7 @@ def main():
             ],
         }
         scopes.update({
+            'tools/componentizer/btf/btf_debug_types.h': [('DIType *get(unsigned id) {', 'DebugTypes.get')],
             'tools/componentizer/native_set/source_static_functions.h': [('inline unsigned bindSourceStaticFunctions(llvm::Module &module,const char *image) {', 'SourceStaticFunctions')],
             'tools/componentizer/native_set/source_static_variables.h': [('void load(llvm::Module &module) {', 'SourceStaticVariables.load')],
             'tools/componentizer/native_set/typed_kernel_globals.h': [('const char *imagePath,StorageMatches storageMatches) {', 'importTypedKernelGlobals')],
@@ -111,7 +112,7 @@ def main():
                    for name in headers]))+'\n')
         if not args.controls:
             subprocess.run(['ninja', '-C', str(work), '-t', 'clean',
-                            'kernel-globals.so', 'types.so'], check=True)
+                            'kernel-globals.so', 'types.so', 'subprograms.so'], check=True)
     names = ['kernel-globals.so', 'types.so'] + (['subprograms.so'] if args.candidate else [])
     controls = ['native_set/test_global_identities.cpp', 'component_link/test_native_entry_pointees.cpp',
                 'native_set/append_static_vars.cpp', 'native_set/test_encoded_storage.cpp',
