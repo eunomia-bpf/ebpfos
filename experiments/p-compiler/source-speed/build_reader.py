@@ -52,6 +52,7 @@ def main():
                     'tools/componentizer/native_set/source_static_variables.h',
                     'tools/componentizer/native_set/typed_kernel_globals.h',
                     'tools/componentizer/native_set/native_symbol_relocations.h']
+        headers = list(dict.fromkeys(headers))
         for name in headers: replacements.setdefault(name, ROOT/name)
         scopes = {
             'tools/componentizer/btf_image.h': [
