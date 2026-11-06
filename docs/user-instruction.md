@@ -1571,3 +1571,7 @@ Recorded 2026-11-06. Kernel side: Kbuild's own incremental build in a fixed per-
 > SPEED 没必要做了吧? 去检查功能?
 
 Recorded 2026-11-06. SPEED stops the Source speed work and the Bazel migration and becomes the function lane (prefix "FUNC: "): runtime path, live replacement and rollback, per-scope versions, BTF binding publication, full-configuration AOT link and the native call boundary, each through its real KVM check on current main, first failure fixed for its whole class. The Bazel step in docs/design/engineering.md waits until the function rows move.
+
+> 为啥要账本? 为啥要 正在做"单元字节与路径无关"：用编译器的 -ffile-prefix-map 和 Kbuild 固定的构建时间戳，读文件的地方用一个函数映射回真实目录。已改 19 个文件，还没提交。做完后改 verifier 只重编那一个文件，各 rung 之间相同的单元也能互相复用。?
+
+Recorded 2026-11-06. The store ledger (cache_budget.py, budget.json) is deleted: the store is on the Workspace volume, the queue checks disk and GC removes old outputs. Path-independent units come from building each configuration in one fixed place, updated in place, not from rewriting and mapping paths; the 19-file normalization is dropped.
