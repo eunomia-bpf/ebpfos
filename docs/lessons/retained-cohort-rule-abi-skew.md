@@ -150,3 +150,19 @@ a matching accepted image can execute it.
 Evidence: results/function-runtime-20261106/native-boundary-pinned-sdk-source/
 native_abi/native-entry-stack, especially kernel.log.gz, results.csv.gz and
 module.rc.gz. The receipt-generated Native call boundary row remains failed.
+
+
+Job 278 reproduces the runtime target failure on clean current main
+3b503619c7. The Native50 ELF has the resident local symbol
+__pi_startup_64_load_idt, while its DWARF subprogram at that exact address
+still names startup_64_load_idt. Kbuild's startup objcopy rule prefixes ELF
+symbols without rewriting DWARF names. Neither spelling has a FUNC in the
+retained image BTF. This narrows the metadata loss to renamed native
+function descriptions rather than missing machine code or a loader errno.
+
+Main already has the generic unique-address fallback in pahole patch
+4a937d47ce. Re-encoding detached BTF from this retained ELF with the current
+shared encoder can distinguish that existing producer repair from another
+encoder defect; it cannot change the running guest's BTF or qualify runtime
+publication. The failed current-main receipt is retained under
+results/function-runtime-20261106/runtime-current-main-3b5036.
