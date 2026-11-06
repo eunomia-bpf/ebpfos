@@ -50,6 +50,7 @@ than a second source of module ownership.
 | Run the declared measurement pipeline | [tools/eval/measure.py](../tools/eval/measure.py); [rung.py](../tools/aot/rung.py) prepares its shared host-tool stage and can resume that stage for a frozen cohort. |
 | Generate function results from TEST/MEASURE receipts and use-case summaries from committed experiment records | [tools/eval/function_table.py](../tools/eval/function_table.py), [tools/eval/function_receipts.py](../tools/eval/function_receipts.py) |
 | Build QEMU commands, transport guest inputs and collect KVM output | [tools/kvm_guest/](../tools/kvm_guest/), with shared commands in `command.py` |
+| Refresh the existing per-scope Native configuration using the shared Native store | [experiments/aot/aotdemo/rebuild_native.py](../experiments/aot/aotdemo/rebuild_native.py) |
 | Run the finite readonly-import qualification | [experiments/aot/liveaot/current-rungs/qualify_readonly.py](../experiments/aot/liveaot/current-rungs/qualify_readonly.py) |
 | Qualify the complete projected-formal class on a finite AOT image | [experiments/aot/liveaot/current-rungs/qualify_projected_formals.py](../experiments/aot/liveaot/current-rungs/qualify_projected_formals.py) |
 
