@@ -6,6 +6,7 @@ import csv
 import gzip
 import io
 import json
+import shutil
 from pathlib import Path
 import subprocess
 from unittest.mock import patch
@@ -44,7 +45,8 @@ def test_compile_queue(guest_arguments, source_failure):
             return
         cache = pipeline.CACHE
         recipe = dict(kind='fixture-'+label.split('-')[0], input=cache.file(source),
-                      binary=cache.file(command[0]), plugin=cache.file(plugin))
+                      binary=cache.file(shutil.which(str(command[0])) or command[0]),
+                      plugin=cache.file(plugin))
         def invoke(argv, log, *unused):
             producers.append(label)
             result = run_logged(argv, log)
