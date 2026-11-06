@@ -183,8 +183,15 @@ class CompileResults:
             return False
         count = names.index(terminal)+1
         payload = {name+'.gz': logs[name+'.gz'] for name in names[:count]}
-        exits = [json.loads(gzip.decompress(payload[name+'.gz']).split(b'\n', 1)[0])['rc']
-                 for name in names[:count]]
+        try:
+            exits = [json.loads(gzip.decompress(payload[name+'.gz']).split(b'\n', 1)[0])['rc']
+                     for name in names[:count]]
+        except (ValueError, KeyError, TypeError):
+            # A retained prefix may predate command-log framing. Keep the
+            # actual compiler outcome and raw logs even when no complete
+            # reusable result can be published from that old receipt.
+            self.cache.count('function_result_log_invalid', False)
+            return False
         if any(exits[:-1]) or transient_failure(exits[-1], gzip.decompress(payload[terminal+'.gz']).decode(errors='replace')):
             return False
         if bool(exits[-1] == 0) != bool(row['compiled']):

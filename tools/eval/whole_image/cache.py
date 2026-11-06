@@ -570,10 +570,21 @@ class Cache:
             except (InvalidBlob,FileNotFoundError):
                 with self.lock: self.counts['invalid_cached_output'] += 1
             else:
+                diagnostic = gzip.decompress(payload['log.gz'])
+                packed_log = payload['log.gz']
+                try:
+                    json.loads(diagnostic.split(b'\n', 1)[0])['rc']
+                except (ValueError, KeyError, TypeError):
+                    # Historical command logs can be unframed. The saved
+                    # command result owns its exit code; preserve the original
+                    # bytes as the diagnostic, rather than parsing them as JSON.
+                    diagnostic = (json.dumps(dict(rc=record['rc'],
+                        cached_origin=record.get('origin')))+'\n').encode()+diagnostic
+                    packed_log = gzip.compress(diagnostic)
                 Path(log).parent.mkdir(parents=True, exist_ok=True)
-                Path(log).write_bytes(payload['log.gz'])
+                Path(log).write_bytes(packed_log)
                 self.count(name, True)
-                return record['rc'], gzip.decompress(payload['log.gz']).decode(errors='replace').split('\n', 1)[1]
+                return record['rc'], diagnostic.decode(errors='replace').split('\n', 1)[1]
         self.count(name, False)
         self.discard_deferred(outputs.values())
         rc, text = invoke(argv, log, env, timeout, input_bytes)

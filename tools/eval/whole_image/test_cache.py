@@ -1,5 +1,6 @@
 """Cache invalidation and reuse must preserve real compiler/stock evidence."""
 import gzip
+import json
 from contextlib import ExitStack
 from types import SimpleNamespace
 from pathlib import Path
@@ -166,6 +167,27 @@ class Caching(unittest.TestCase):
         self.assertEqual(gzip.decompress(evidence.read_bytes()),b'')
         self.cache.command(recipe,[],log,{'unit':output},invoke)
         self.assertEqual(calls,[1,1])
+        # Old command records can retain a raw diagnostic rather than a JSON
+        # status line. Reuse the real saved command result without rerunning.
+        record, payload = self.cache.read(key(recipe))
+        legacy = b'old compiler diagnostic without a status line\n'
+        payload['log.gz'] = gzip.compress(legacy)
+        self.cache.put(key(recipe), record, payload)
+        rc, diagnostic = self.cache.command(recipe,[],log,{'unit':output},invoke)
+        self.assertEqual((rc, diagnostic), (0, legacy.decode()))
+        self.assertEqual(calls,[1,1])
+        header, body = gzip.decompress(log.read_bytes()).split(b'\n', 1)
+        self.assertEqual(json.loads(header)['rc'], 0)
+        self.assertEqual(body, legacy)
+        # Malformed old prefix logs must not turn a successfully compiled
+        # function into a controller exception while recording its outcome.
+        from compile_results import CompileResults
+        result = object.__new__(CompileResults)
+        result.stages = [('pass', [], '')]
+        result.cache = self.cache
+        self.assertFalse(result.save(dict(compiled=True), b'object', b'unit',
+            {'pass.gz':gzip.compress(b''), 'codegen.gz':log.read_bytes()}))
+        self.assertEqual(self.cache.counts['function_result_log_invalid_executed'], 1)
 
 
 
