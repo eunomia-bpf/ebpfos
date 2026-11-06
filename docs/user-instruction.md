@@ -1551,3 +1551,9 @@ Recorded 2026-11-06. REPRO runs in the Workspace. The tool stage stalled because
 > 3.5 小时太慢, 能不能并行加速 Source 编译? 能不能你自己去看看帮忙解决一些问题?
 
 Recorded 2026-11-06. The coordinator measured Source: the Workspace's 16 cores are saturated; per-unit time is in the types stage (TypeRecovery, 58%) and kernel-globals (KernelGlobalStorage, 20%), not process start. Units carried their task's build path, so the shared unit store never served another task; rungs 88/89 on the old in-task Native were stopped and REPRO requeues rung 1 alone on the shared Native layout (781f1c2bfc). SPEED takes the two hot passes.
+
+> 代码去重不需要做了
+
+> 重点是确保功能往前推进是吧? 怎么加速?
+
+Recorded 2026-11-06. The 70% framework-code target and its hourly count are removed; approved duplicate-code cleanups (REVIEW-111, 114, 117) were withdrawn (114 had already landed as 38ac5bf84a). All lane time goes to function rows: rung 1 Source, A and B first.
