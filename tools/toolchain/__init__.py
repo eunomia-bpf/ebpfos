@@ -15,6 +15,16 @@ sys.path.insert(0, str(ROOT))
 from tools.common import file_lock
 HOME = Path('/workspaces/.agent-state/toolchain')
 PROJECT = ROOT / 'tools/componentizer/whole_kernel/llvm_bpf'
+CCACHE = shutil.which('ccache')
+
+
+def _environment():
+    """ccache keeps compiled objects across build folders; Ninja decides what to rebuild."""
+    environment = dict(os.environ)
+    if CCACHE:
+        environment.update(CCACHE_DIR='/workspaces/store/ccache', CCACHE_BASEDIR='/workspaces',
+                           CCACHE_NOHASHDIR='1', CCACHE_MAXSIZE='20G')
+    return environment
 
 
 @contextmanager
@@ -41,6 +51,8 @@ def configured(source_root=None, kernel_source=None, library=None, *,
                    '-DLLVM_BPF_SOURCE=' + source, '-DKERNEL_SOURCE=' + str(kernel),
                    '-DINPUT_LIBBPF_ARCHIVE=' + archive, '-DINPUT_LIBBPF_DIRECTORY=' + directory,
                    '-DCMAKE_SUPPRESS_REGENERATION=ON']
+        if CCACHE:
+            command += ['-DCMAKE_C_COMPILER_LAUNCHER=' + CCACHE, '-DCMAKE_CXX_COMPILER_LAUNCHER=' + CCACHE]
         command.append('-DCMAKE_CXX_COMPILER=' + (compiler or 'clang++-18'))
         if llvm is not None:
             command.append('-DLLVM_DIR=' + llvm)
@@ -55,7 +67,7 @@ def configured(source_root=None, kernel_source=None, library=None, *,
                        captured_archive.read_bytes() == Path(archive).read_bytes())
         if not (frozen and kernel.resolve().is_relative_to(root) and
                 (work / 'build.ninja').is_file() and same_archive):
-            subprocess.run(command, check=True, stdout=sys.stderr)
+            subprocess.run(command, check=True, stdout=sys.stderr, env=_environment())
         yield work
 
 
@@ -96,31 +108,6 @@ def key(source_root=None, kernel_source=None, **flags):
     return identity.hexdigest()
 
 
-def _tool_key(name, root, work):
-    from tools.eval.whole_image.cache import Cache, key as content_key
-    from tools.toolchain.source_keys import SourceKeys
-    cache = Cache('/workspaces/store/source-units', work)
-    sources = SourceKeys(root, cache, work)
-    if name == 'libbpf':
-        kernel = Path(next(line.split('=', 1)[1] for line in
-            (work/'CMakeCache.txt').read_text().splitlines() if line.startswith('KERNEL_SOURCE:')))
-        files = {}
-        for directory in ('tools/lib/bpf', 'tools/include', 'include/uapi'):
-            for path in sorted((kernel/directory).rglob('*')):
-                if path.is_file() and path.suffix in ('.c', '.h'):
-                    files[str(path.relative_to(kernel))] = sources.tokens(path)
-        descriptor = dict(source=files, flags=['make', '-fPIC'], llvm=sources.version)
-    elif name == 'pahole':
-        recipe = (Path(root)/'tools/toolchain/targets.cmake').read_text()
-        recipe = recipe[recipe.index('include(ExternalProject)'):recipe.index('file(READ', recipe.index('EXCLUDE_FROM_ALL TRUE)'))]
-        patches = {path.name:path.read_text() for path in
-            (Path(root)/'tools/componentizer/native_set').glob('pahole-*.patch')}
-        descriptor = dict(recipe=recipe, patches=patches, llvm=sources.version)
-    else:
-        descriptor = sources.tool(name)
-    return content_key(descriptor)
-
-
 def path(name, *, source_root=None, kernel_source=None, library=None,
          library_dir=None, cxx=None, llvm_config=None, clang_cpp_library=None, bpf_source='auto'):
     """Build with Ninja, then retain the result for callers already using it."""
@@ -130,36 +117,14 @@ def path(name, *, source_root=None, kernel_source=None, library=None,
         sdk = json.loads((work / 'sdk.json').read_text())
         if name in sdk:
             return Path(sdk[name])
-        root = ROOT if source_root is None else Path(source_root).resolve()
-        return _shared_path(name, root, work)
+        return _build(name, work)
 
 
-def _shared_path(name, root, work):
-    source_key = _tool_key(name, root, work)
-    target = Path('/workspaces/store/toolchain') / source_key / ('libbpf/libbpf.a' if name == 'libbpf' else name)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with file_lock(target.parent / (name.replace('/', '_')+'.lock')):
-        return _build(name, work, target)
-
-
-def _build(name, work, target):
-    if target.exists():
-        return target
+def _build(name, work):
+    """Ninja rebuilds the target only when its inputs changed. configured() holds the folder's lock."""
     subprocess.run(['cmake', '--build', str(work), '--target', name],
-                   check=True, stdout=sys.stderr)
-    output = work / 'libbpf/libbpf.a' if name == 'libbpf' else work / 'bin' / name
-    if not target.exists():
-        target.parent.mkdir(parents=True, exist_ok=True)
-        if name == 'libbpf':
-            shutil.copytree(work / 'uapi', target.parent.parent / 'uapi', dirs_exist_ok=True)
-        with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as stream:
-            temporary = Path(stream.name)
-        try:
-            shutil.copy2(output, temporary)
-            os.replace(temporary, target)
-        finally:
-            temporary.unlink(missing_ok=True)
-    return target
+                   check=True, stdout=sys.stderr, env=_environment())
+    return work / 'libbpf/libbpf.a' if name == 'libbpf' else work / 'bin' / name
 
 def install(name, output, *, source_root=None, kernel_source=None, library=None,
             library_dir=None, cxx=None, llvm_config=None, clang_cpp_library=None, bpf_source='auto'):
@@ -216,5 +181,5 @@ def main(arguments=None):
                 names = sorted({line.strip()[4:] for line in query.splitlines()
                                 if line.strip().startswith('bin/')} | {'pahole'})
             for name in names:
-                _shared_path(name, args.source_root or ROOT, work)
+                _build(name, work)
     return 0
