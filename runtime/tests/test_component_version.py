@@ -5,6 +5,7 @@ import subprocess
 
 import pytest
 
+from tools import toolchain
 from runtime.link.component_version import ComponentVersion, build_library
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -211,6 +212,6 @@ int main(void) {
     binary = tmp_path/'provider'
     subprocess.run(['clang-18','-std=gnu11','-Wall','-Wextra','-Werror',
         '-I'+str(ROOT),'-I'+str(KERNEL/'tools/include/uapi'),'-I'+str(KERNEL/'include/uapi'),'-I'+str(KERNEL/'tools/lib'),
-        path,work/'library/libbpf/libbpf.a',
+        path,toolchain.path('libbpf', kernel_source=KERNEL),
         '-lelf','-lz','-lzstd','-o',binary],check=True)
     subprocess.run([binary],check=True)

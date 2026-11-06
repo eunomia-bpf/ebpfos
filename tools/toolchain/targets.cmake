@@ -959,14 +959,18 @@ foreach(name export image_export)
 endforeach()
 
 foreach(name smoke symbols)
-  tool(${name}.bpf.o OPT 2 OBJECT NO_LLVM NO_BPF
-    OPTIONS -target bpf -mllvm -bpf-stack-size=32768 -g
-            "-fdebug-prefix-map=${TOOL_SOURCE}=${PROJECT_ROOT}"
-            "-fdebug-compilation-dir=${PROJECT_ROOT}"
-    INCLUDES "${CMAKE_BINARY_DIR}/libbpf-native" "${KERNEL_SOURCE}/tools/include/uapi"
-             /usr/include/x86_64-linux-gnu
-    SOURCES runtime/aot/${name}.bpf.c)
-  add_dependencies(${name}.bpf.o libbpf-native)
+  set(output "${CMAKE_BINARY_DIR}/bin/${name}.bpf.o")
+  add_custom_command(OUTPUT "${output}"
+    COMMAND "${CMAKE_C_COMPILER}" -target bpf -mllvm -bpf-stack-size=32768 -O2 -g
+            "-I${KERNEL_SOURCE}/tools/lib" "-I${CMAKE_BINARY_DIR}/libbpf-native"
+            "-I${KERNEL_SOURCE}/tools/include/uapi" -I/usr/include/x86_64-linux-gnu
+            -MD -MF "${CMAKE_BINARY_DIR}/${name}.d"
+            -c "${PROJECT_ROOT}/runtime/aot/${name}.bpf.c" -o "${output}"
+    WORKING_DIRECTORY "${PROJECT_ROOT}"
+    DEPENDS libbpf-native "${TOOL_SOURCE}/runtime/aot/${name}.bpf.c"
+    DEPFILE "${CMAKE_BINARY_DIR}/${name}.d" VERBATIM)
+  add_custom_target(${name}.bpf.o DEPENDS "${output}")
+  set_property(GLOBAL APPEND PROPERTY EBPFOS_TOOLCHAIN_TARGETS "${name}.bpf.o")
 endforeach()
 
 get_property(toolchain_tools GLOBAL PROPERTY EBPFOS_TOOLCHAIN_TARGETS)
