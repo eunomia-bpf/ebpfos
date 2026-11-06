@@ -134,3 +134,19 @@ path. Do not add another pointer check or omit the function binding to make
 the old image pass. The full publication check needs an image containing
 that existing fix. Its raw panic is retained in
 results/function-runtime-20261106/btf-publication-current-coordinates/image/run-serial.log.gz.
+
+
+The pinned-source native ABI replay (job 259, d53b732d61) reaches the same
+retained-image fault after module preparation succeeds. Its native/component
+and callx cases execute before the sleepable-context control publishes a
+syscall root together with a module callback. The callback is not in the
+syscall table, so the November-4 image takes the old out-of-range slot and
+faults in bpf_entry_code_get with the same 0xcccccccccccccccc pointer. This is
+not a remaining module BTF failure. Current main already contains e98264657;
+changing the compiler, removing the callback control, or rerunning the same
+image cannot validate that kernel fix. Retain the complete failed check until
+a matching accepted image can execute it.
+
+Evidence: results/function-runtime-20261106/native-boundary-pinned-sdk-source/
+native_abi/native-entry-stack, especially kernel.log.gz, results.csv.gz and
+module.rc.gz. The receipt-generated Native call boundary row remains failed.
