@@ -311,6 +311,29 @@ def export_replay(args):
     if args.memory_mib is not None:
         command[command.index('--memory-mib')+1] = str(args.memory_mib)
     args.root.mkdir(parents=True, exist_ok=True)
+    if args.entries and not args.arm:
+        from tools.aot.prepare import pool_labels
+        first, last = map(int, args.entries.split(':'))
+        files = json.loads(Path(command[command.index('--files')+1]).read_text())
+        selected = args.root/'selected'
+        selected.mkdir()
+        lines = Path(files['image.tsv']).read_text().splitlines()[first:last]
+        wanted = {'field-authority.tsv'} & files.keys()
+        for line in lines:
+            row = line.split('\t')
+            wanted.update(name for name in (row[0],row[4]) if name != '-')
+        (selected/'image.tsv').write_text('\n'.join(lines)+'\n')
+        files = {name:files[name] for name in wanted}
+        files['image.tsv'] = str((selected/'image.tsv').resolve())
+        (selected/'files.json').write_text(json.dumps(files))
+        command[command.index('--files')+1] = str((selected/'files.json').resolve())
+        if '--constant-pools' in command:
+            index = command.index('--constant-pools')+1
+            pools = pool_labels(json.loads(Path(command[index]).read_text()), range(first,last))
+            (selected/'pools.json').write_text(json.dumps(pools))
+            command[index] = str((selected/'pools.json').resolve())
+        args.command = selected/'command.json'
+        args.command.write_text(json.dumps([sys.executable,'-m','tools.aot.export',*command]))
     if args.arm:
         if args.guest_source:
             spec = importlib.util.spec_from_file_location('tools.kvm_guest',
@@ -471,6 +494,7 @@ def main():
             sub.add_argument('--progress', action='store_true')
             sub.add_argument('--timeout-seconds', type=int)
             sub.add_argument('--memory-mib', type=int)
+            sub.add_argument('--entries', help='diagnostic window FIRST:STOP in the stored plan')
         elif mode == 'task':
             sub.add_argument('--label', required=True)
             sub.add_argument('--gate', type=Path)
