@@ -1,0 +1,35 @@
+{
+  "status": "rejected",
+  "candidate": "91631ab467852e75bf753bda75d48929b8057010",
+  "queue_build": 96,
+  "queue_comparison": 97,
+  "units": 256,
+  "object_differences": 0,
+  "function_result_differences": 0,
+  "final_ir_differences": 0,
+  "metrics": {
+    "baseline": {
+      "wall_seconds": 498.6081093158573,
+      "peak_job_rss_bytes": 1361592320,
+      "memory_sample_seconds": 1,
+      "workers": 2,
+      "complete": true
+    },
+    "candidate": {
+      "wall_seconds": 490.52040496096015,
+      "peak_job_rss_bytes": 2073255936,
+      "memory_sample_seconds": 1,
+      "workers": 2,
+      "complete": true
+    }
+  },
+  "raw_comparison": "/workspaces/store/source-file-table-256/comparison-v2/comparison.json",
+  "native_cu_versions": {
+    "DWARF4": 1010
+  },
+  "inspected_ir_without_checksums": [
+    "0",
+    "200"
+  ],
+  "llvm_dump_facility": "opt-18 -print-after=invalidate<all> -ir-dump-directory=DIR"
+}

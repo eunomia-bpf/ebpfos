@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include "source_line_table.h"
 #include "source_static_variables.h"
 #include "scalar_storage_expression.h"
 #include "llvm/IR/IRBuilder.h"
@@ -69,8 +68,7 @@ class EncodedStorageValues {
       if(auto key=SourceStaticVariables::sourceKey(source,true,global.getName()))requested.insert(*key);
     }
     for(auto &unit:context->compile_units()) {
-      DWARFDebugLine::LineTable files;
-      auto *line=sourceLinePrologue(*context,*unit,files);
+      auto *line=context->getLineTableForUnit(unit.get());
       std::function<void(DWARFDie,unsigned)> visit=[&](DWARFDie die,unsigned depth) {
         if(depth>128)return;
         if(auto key=SourceStaticVariables::nativeKey(die,line);key && requested.count(*key)) {

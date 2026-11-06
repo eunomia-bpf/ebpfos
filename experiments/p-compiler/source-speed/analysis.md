@@ -63,22 +63,38 @@ That sample was stopped and excluded from these results. The corrected build
 covers both retained and build-captured paths; it completed the final 256-unit
 comparison above. Earlier bootstrap interruptions produced no accepted metrics.
 
+A later prologue-only reader candidate (91631ab467, light queue jobs 96/97)
+also produced byte-identical objects, final LLVM inputs and function outcomes
+for all 256 units. Its existing compilation-metrics.json reports 490.520405
+seconds and peak job RSS 2,073,255,936 bytes. The retained original-reader
+comparison is 498.608109 seconds; the earlier lazy-reader sample was
+387.021987 seconds. These shared-host windows do not establish an additional
+speedup. The candidate is rejected and its production changes are removed.
+
+The native input has 1,010 DWARF 4 compile units. Inspected source IR units 0
+and 200 have no DIFile checksums. Checksum-only readers can use a prologue,
+but the relevant path-based reader must retain older line programs' appended
+file names. The candidate parsed a prologue before that complete parse and
+did not remove this cost. The first version's interrupted sample (job 95)
+is excluded. prologue.json records the completed comparison and input limits.
+
 ## Remaining work and limits
 
 This is a bounded sample, not a whole-image byte-equivalence or KVM claim.
-Timing windows on a shared machine have scheduling noise. Production source
-compilation now selects the verified combined path; rebuilt compilers also
-receive the native-reader improvement.
+Timing windows on a shared machine have scheduling noise. The original
+combined-path proof preceded the shared stage cache: the legacy path uses the
+verified combined opt pipeline, while the shared store currently uses separate
+stage commands to retain early cutoff. Combining those commands must preserve
+stage checkpoints and failure replay. LLVM's standard opt IR dump directory can
+save stage boundaries; integrating that facility remains pending.
 
-The next identified cost is decoding the entire DWARF address/line matrix even
-though these readers use only the file-table prologue. LLVM's standard prologue
-parser can avoid those rows; that change remains pending. The upstream
-[LLVM DWARF context implementation](https://github.com/llvm/llvm-project/blob/llvmorg-18.1.8/llvm/lib/DebugInfo/DWARF/DWARFContext.cpp#L371)
-shows the full line-table parsing currently used.
+The native-reader improvement that keeps unrelated DIE trees lazy remains.
+The prologue candidate does not change it. LLVM's
+[DWARF context implementation](https://github.com/llvm/llvm-project/blob/llvmorg-18.1.8/llvm/lib/DebugInfo/DWARF/DWARFContext.cpp#L371)
+confirms that getLineTableForUnit invokes the complete line-table parser.
 
-A/export is outside this step. Its current census exporter runs serial batches
-(default 2048 entries), starts a guest export per batch and retains guest_seconds
-for resume. No A/export job or modification was made.
+A/export concurrency and collector-memory results now live in
+[the export experiment](../export-speed/analysis.md).
 
 Disposable sample inputs, compiler aliases, diagnostic caches and private
 comparison build trees are removed after retaining the small evidence files.

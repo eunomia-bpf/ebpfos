@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
-#include "source_line_table.h"
 #include "../debug_linkage.h"
 #include "static_data_identity.h"
 #include "program_storage.h"
@@ -528,10 +527,7 @@ private:
       const char *directory=unit->getCompilationDir();
       auto unitIdentity=filePath(name?name:"",directory?directory:"").value_or("");
       nativeUnits.insert(unitIdentity);
-      DWARFDebugLine::LineTable files;
-      auto *line=sourceLinePrologue(*context,*unit,files);
-      // Pre-DWARF-5 line programs can append path identities after the prologue.
-      if(line && line->Prologue.getVersion()<5)line=context->getLineTableForUnit(unit.get());
+      auto *line=context->getLineTableForUnit(unit.get());
       if(!line)continue;
       bool pathIdentity=!line->Prologue.ContentTypes.HasMD5;
       // Keep the complete unit inventory, but materialize a DIE tree only
