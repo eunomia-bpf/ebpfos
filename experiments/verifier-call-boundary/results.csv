@@ -226,3 +226,4 @@ rung1_v6_complete_kvm_export,pass,results/rung1-minimal/native49-frame-memory/ex
 rung1_v6_production_aot_link,pass,results/rung1-minimal/native49-frame-memory/function-check/link-01-minimal/0-status.json
 rung1_v6_actual_native_aot_workloads,match,results/rung1-minimal/native49-frame-memory/function-check/boot-01-minimal/comparison.csv
 superseded_node_scratch_cleanup,4281966592_exclusive_bytes_freed,results/verifier-node-cleanup-20261101/cleanup.json
+current_main_empty_core_native_boundary,passed,results/function-ftrace-empty-core/kvm-verified-callx

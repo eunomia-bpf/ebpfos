@@ -2838,3 +2838,33 @@ superseded scratch without moving it into the workspace. The small ledger
 `results/verifier-node-cleanup-20261101/cleanup.json` accounts for exclusive
 physical blocks and outside hardlinks. Active Source/preparation/export,
 cited inputs/results and the shared source cache remain untouched.
+
+
+## Current-main function replay, 2026-11-06
+
+The question is whether ordinary C native/component/callx calls and their
+rollback work when the core has no ftrace sites and a later module supplies
+the first sites. The existing function configuration is rebuilt from kernel
+8752fd5b818cd94165a4feae23d3c6a9118397f4 with standard Kbuild
+CC_FLAGS_FTRACE= for built-ins; the fixture uses normal module instrumentation.
+This is a diagnostic Native image, not an accepted rung or a whole-image AOT
+result. The SDK and image are under results/function-ftrace-empty-core.
+
+The current replay uses the shared CMake tools and the existing marked KVM
+test. The exact generated result is the Native call boundary row in
+[the function table](../../docs/function-status.md); raw execution and receipts
+are under results/function-ftrace-empty-core/kvm-verified-callx. The CSV
+entry below is copied from that generated verdict.
+
+The repairs keep empty-core ftrace initialization and module record ownership
+usable, extend the existing direct-call journal to core text, preserve the
+image release during SDK preparation, initialize only incoming stack bytes
+that exist, and restore syscall selection marks lost with a removed refusal.
+The guest observes compiled C results through native/component/callx callers,
+then original results after rollback; the scoped syscall observer also checks
+its selected result and restoration.
+
+Deferred native-contract rejection controls are disconnected. The receipt
+keeps the actual load tiers, including verified callx admissions. This function
+execution does not prove the deferred contract checks, whole-image semantics,
+or the accepted campaign's A/B result.
