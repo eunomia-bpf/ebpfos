@@ -189,8 +189,10 @@ def export_units(files, args, block_inputs):
     cpu = next((line for line in Path('/proc/cpuinfo').read_text().splitlines()
                 if line.startswith('flags')), '')
     context = (cache.file(args.kernel_image), cache.file(args.native), cache.file(args.driver))
-    settings = dict(consumer='aot-export-v1', memory_mib=args.memory_mib, cpus=4,
+    settings = dict(consumer='aot-export-v1', memory_mib=args.memory_mib, cpus=getattr(args, 'cpus', 4),
                     cpu=cpu, config=cache.file(args.config), extras=extra)
+    if getattr(args, 'load_jobs', 1) != 1:
+        settings['load_jobs'] = args.load_jobs
     keys, restored, pending = {}, {}, []
     def read_csv(path):
         return list(csv.DictReader(io.StringIO(gzip.decompress(path.read_bytes()).decode())))
@@ -224,11 +226,12 @@ def export_units(files, args, block_inputs):
                 selected = args.run/'pending-image.tsv'
                 selected.write_text(''.join('\t'.join(plan[i])+'\n' for i in pending))
                 supplied['image.tsv'] = selected
-            launch = '/image_export /image.tsv /output/objects > /output/export.stdout 2> /output/export.stderr\necho $? > /output/export.rc\n/bin/busybox dmesg > /output/kernel.log\n'
+            load_option = ' '+str(args.load_jobs) if getattr(args, 'load_jobs', 1) != 1 else ''
+            launch = '/image_export /image.tsv /output/objects'+load_option+' > /output/export.stdout 2> /output/export.stderr\necho $? > /output/export.rc\n/bin/busybox dmesg > /output/kernel.log\n'
             with tempfile.TemporaryDirectory(prefix='aot-a1-guest-', dir=os.environ.get('TMPDIR','/var/tmp')) as temporary:
                 guest(Path(temporary), args.run, args.kernel_image, supplied, launch, 'run',
                       memory_mib=args.memory_mib, timeout_seconds=args.timeout_seconds,
-                      retire_staging=True, block_inputs=block_inputs)
+                      retire_staging=True, block_inputs=block_inputs, cpus=getattr(args, 'cpus', 4))
             # An incomplete guest or failed exporter is never a cache receipt.
             rc = int(gzip.decompress((raw/'export.rc.gz').read_bytes()))
             if rc:
@@ -330,6 +333,9 @@ def main():
     parser.add_argument('--cache', type=Path, default=os.environ.get('EBPFOS_SOURCE_CACHE'), help='shared content cache, as for compile-source')
     parser.add_argument('--collect-only', action='store_true')
     parser.add_argument('--memory-mib', type=int, default=2048)
+    parser.add_argument('--cpus', type=int, default=4)
+    parser.add_argument('--load-jobs', type=int, default=1,
+                        help='concurrent object loads inside each guest; 0 uses its online CPUs')
     parser.add_argument('--timeout-seconds', type=int, default=1200)
     parser.add_argument('--constant-pools', type=Path,
                         help='build-only data sidecars by object path or exported program label')

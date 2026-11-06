@@ -43,8 +43,8 @@ than a second source of module ownership.
 | Submit commit and patch snapshots for rung builds | [tools/aot/rung.py](../tools/aot/rung.py) |
 | Build source-matched native and AOT images | [tools/aot/build.py](../tools/aot/build.py) |
 | Replace native sections during the normal image link | [tools/aot/ld.py](../tools/aot/ld.py) |
-| Compare serial and parallel guest exports on retained rung inputs | [compare.py](../experiments/p-compiler/export-speed/compare.py) |
-| Export verifier/JIT output for AOT linking | [runtime/aot/image_export.c](../runtime/aot/image_export.c) |
+| Compare serial, concurrent guests and concurrent in-guest loads on retained rung inputs | [compare.py](../experiments/p-compiler/export-speed/compare.py) |
+| Export verifier/JIT output for AOT linking, with optional forked load workers and ordered records | [runtime/aot/image_export.c](../runtime/aot/image_export.c) |
 | Run native/AOT workload comparisons | [tools/eval/whole_image/image_workloads.py](../tools/eval/whole_image/image_workloads.py) |
 | Admit keyed builds through Pueue and retain completion receipts | [tools/jobs](../tools/jobs/) |
 | Run the declared measurement pipeline | [tools/eval/measure.py](../tools/eval/measure.py) |

@@ -6,6 +6,10 @@
 #include "../link/image_link.c"
 #undef main
 #include <sys/stat.h>
+#include <sys/mman.h>
+#include <sys/wait.h>
+#include <stdatomic.h>
+#include <time.h>
 #include "export.h"
 
 /* CSV quoting preserves multiline verifier text without parsing it in C. */
@@ -17,6 +21,133 @@ static void csv_text(FILE *file, const char *text)
   fputc(*p, file);
  }
  fputc('"', file);
+}
+
+
+static int export_object(struct object *object, const char *directory,
+                         FILE *loads, FILE *records, unsigned diagnostic_arm, FILE *timing)
+{
+ int rc, result = 0;
+	struct timespec started, finished;
+	if (timing) clock_gettime(CLOCK_MONOTONIC, &started);
+	rc = load_object(object);
+	if (timing) {
+		clock_gettime(CLOCK_MONOTONIC, &finished);
+		csv_text(timing, object->path);
+		fprintf(timing, ",%ld,%llu,%llu\n", (long)getpid(),
+			(unsigned long long)started.tv_sec*1000000000+started.tv_nsec,
+			(unsigned long long)finished.tv_sec*1000000000+finished.tv_nsec);
+	}
+	for (size_t i = 0; i < count; i++) {
+		if (entries[i].object != object) continue;
+		fprintf(loads, "%s,%s,%d,%d,entry-%zu,%u,", entries[i].target,
+			rc ? object->native_error ? "native" : "pipeline_bug" : entries[i].tier == BPF_PROG_TIER_VERIFIED ? diagnostic_arm ? "diagnostic_pass" : "verified" : "trusted",
+			rc, entries[i].verified_error, i, entries[i].rejection_log_level);
+   csv_text(loads, entries[i].rejection);
+   if (diagnostic_arm) { fputc(',', loads); csv_text(loads, entries[i].verification); }
+   fputc('\n', loads);
+	}
+	fflush(loads);
+	if (rc) {
+		fprintf(stderr, "%s: load %s: %d\n", object->native_error ? "JIT failure" : "pipeline bug", object->path, rc);
+		if (!object->native_error) result = 1;
+	}
+	for (size_t i = 0; i < count; i++) {
+		if (entries[i].object != object) continue;
+		char label[64];
+		snprintf(label, sizeof(label), "entry-%zu", i);
+		if (!rc && !diagnostic_arm && aot_export_fd(entries[i].fd, label, directory, records)) result = 1;
+		free(entries[i].rejection); entries[i].rejection = NULL;
+		free(entries[i].verification); entries[i].verification = NULL;
+		free(entries[i].sizes); entries[i].sizes = NULL;
+	}
+	/* Export owns no live version. Release each object's kernel programs,
+	 * maps and userspace BTF before admitting the next census function. */
+	bpf_object__close(object->bpf); object->bpf = NULL;
+	free(object->data); object->data = NULL;
+ return result;
+}
+
+static int join_part(FILE *output, const char *directory, const char *kind, size_t index)
+{
+ char path[2048], buffer[16384];
+ snprintf(path, sizeof(path), "%s/.%s-%zu.csv", directory, kind, index);
+ FILE *input = fopen(path, "r");
+ if (!input) return 1;
+ size_t length;
+ while ((length = fread(buffer, 1, sizeof(buffer), input)))
+  if (fwrite(buffer, 1, length, output) != length) {fclose(input);return 1;}
+ int error = ferror(input);
+ fclose(input);
+ if (!error) unlink(path);
+ return error;
+}
+
+/* Forked workers keep the production loader's mutable libbpf state private.
+ * Their object exports have unique entry labels; join CSV parts in plan order. */
+static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
+                           FILE *records, unsigned diagnostic_arm)
+{
+ size_t length = 0;
+ for (struct object *object = objects; object; object = object->next) ++length;
+ if (!length) return 0;
+ if (jobs > length) jobs = length;
+ struct object **units = calloc(length, sizeof(*units));
+ pid_t *children = calloc(jobs, sizeof(*children));
+ struct work { _Atomic size_t next; _Atomic int result; };
+ struct work *work = mmap(NULL, sizeof(*work), PROT_READ|PROT_WRITE,
+                         MAP_SHARED|MAP_ANONYMOUS, -1, 0);
+ if (!units || !children || work == MAP_FAILED) return 1;
+ atomic_init(&work->next, 0);atomic_init(&work->result, 0);
+ size_t index = 0;
+ for (struct object *object = objects; object; object = object->next) units[index++] = object;
+ fprintf(stderr, "export load workers: %u\n", jobs);
+ fflush(NULL);
+ unsigned started = 0;
+ for (; started < jobs; ++started) {
+  pid_t child = fork();
+  if (child < 0) {atomic_store(&work->result, 1);break;}
+  if (!child) {
+   fclose(loads);fclose(records);
+   while ((index = atomic_fetch_add(&work->next, 1)) < length) {
+    char path[2048];
+    snprintf(path, sizeof(path), "%s/.loads-%zu.csv", directory, index);
+    FILE *part_loads = fopen(path, "w");
+    snprintf(path, sizeof(path), "%s/.objects-%zu.csv", directory, index);
+    FILE *part_records = fopen(path, "w");
+    snprintf(path, sizeof(path), "%s/.timing-%zu.csv", directory, index);
+    FILE *timing = fopen(path, "w");
+    if (!part_loads || !part_records || !timing) {atomic_store(&work->result, 1);break;}
+    if (export_object(units[index], directory, part_loads, part_records, diagnostic_arm, timing))
+     atomic_store(&work->result, 1);
+    if (fclose(part_loads) | fclose(part_records) | fclose(timing))
+     atomic_store(&work->result, 1);
+   }
+   fflush(NULL);
+   _exit(0);
+  }
+  children[started] = child;
+ }
+ for (unsigned i = 0; i < started; ++i) {
+  int status;
+  pid_t child;
+  do {child = waitpid(children[i], &status, 0);} while (child < 0 && errno == EINTR);
+  if (child < 0 || !WIFEXITED(status) || WEXITSTATUS(status)) atomic_store(&work->result, 1);
+ }
+ char path[2048];
+ snprintf(path, sizeof(path), "%s/workers.csv", directory);
+ FILE *timing = fopen(path, "w");
+ if (timing) fprintf(timing, "object,worker,load_started_ns,load_finished_ns\n");
+ else atomic_store(&work->result, 1);
+ for (index = 0; index < length; ++index) {
+  if (join_part(loads, directory, "loads", index) ||
+      join_part(records, directory, "objects", index)) atomic_store(&work->result, 1);
+  if (timing && join_part(timing, directory, "timing", index)) atomic_store(&work->result, 1);
+ }
+ if (timing && fclose(timing)) atomic_store(&work->result, 1);
+ int result = atomic_load(&work->result);
+ munmap(work, sizeof(*work));free(units);free(children);
+ return result;
 }
 
 int main(int argc, char **argv)
@@ -40,8 +171,8 @@ int main(int argc, char **argv)
   free(line); fclose(command_line);
  }
 
-	if (argc != 3) {
-		fprintf(stderr, "usage: %s plan.tsv output-directory\n", argv[0]);
+	if (argc != 3 && argc != 4) {
+		fprintf(stderr, "usage: %s plan.tsv output-directory [load-jobs]\n", argv[0]);
 		return 2;
 	}
 	mkdir(argv[2], 0755);
@@ -67,36 +198,11 @@ int main(int argc, char **argv)
 	/* Export does not attach programs. Native component entry contexts still
 	 * use their source BTF arguments; changing them to syscall contexts would
 	 * replace typed native pointers with unrelated syscall-buffer arguments. */
-	for (struct object *object = objects; object; object = object->next) {
-		rc = load_object(object);
-		for (size_t i = 0; i < count; i++) {
-			if (entries[i].object != object) continue;
-			fprintf(loads, "%s,%s,%d,%d,entry-%zu,%u,", entries[i].target,
-				rc ? object->native_error ? "native" : "pipeline_bug" : entries[i].tier == BPF_PROG_TIER_VERIFIED ? diagnostic_arm ? "diagnostic_pass" : "verified" : "trusted",
-				rc, entries[i].verified_error, i, entries[i].rejection_log_level);
-   csv_text(loads, entries[i].rejection);
-   if (diagnostic_arm) { fputc(',', loads); csv_text(loads, entries[i].verification); }
-   fputc('\n', loads);
-		}
-		fflush(loads);
-		if (rc) {
-			fprintf(stderr, "%s: load %s: %d\n", object->native_error ? "JIT failure" : "pipeline bug", object->path, rc);
-			if (!object->native_error) result = 1;
-		}
-		for (size_t i = 0; i < count; i++) {
-			if (entries[i].object != object) continue;
-			char label[64];
-			snprintf(label, sizeof(label), "entry-%zu", i);
-			if (!rc && !diagnostic_arm && aot_export_fd(entries[i].fd, label, argv[2], records)) result = 1;
-			free(entries[i].rejection); entries[i].rejection = NULL;
-			free(entries[i].verification); entries[i].verification = NULL;
-			free(entries[i].sizes); entries[i].sizes = NULL;
-		}
-		/* Export owns no live version. Release each object's kernel programs,
-		 * maps and userspace BTF before admitting the next census function. */
-		bpf_object__close(object->bpf); object->bpf = NULL;
-		free(object->data); object->data = NULL;
-	}
+	unsigned jobs = argc == 4 ? strtoul(argv[3], NULL, 10) : 1;
+	if (!jobs) jobs = sysconf(_SC_NPROCESSORS_ONLN);
+	if (jobs > 1) result = export_parallel(jobs, argv[2], loads, records, diagnostic_arm);
+	else for (struct object *object = objects; object; object = object->next)
+		result |= export_object(object, argv[2], loads, records, diagnostic_arm, NULL);
 	fclose(loads);
 	btf__free(types);
 	fclose(records);

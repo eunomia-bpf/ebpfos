@@ -11,7 +11,6 @@ import re
 from pathlib import Path
 import subprocess
 import sys
-import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -23,11 +22,7 @@ def measure(command, folder):
     environment = dict(os.environ, EBPFOS_SOURCE_CACHE=str(folder/'cache'))
     peak_rss = peak_guests = 0
     started = time.monotonic()
-    # QMP's AF_UNIX path must fit 108 bytes; the queue's long TMPDIR cannot.
-    # Both benchmark arms use an owned short directory, leaving guest code alone.
-    with tempfile.TemporaryDirectory(prefix='speed-a-',dir='/var/tmp') as scratch, \
-            (folder/'command.log').open('wb') as log, (folder/'memory.csv').open('w') as memory:
-        environment['TMPDIR'] = scratch
+    with (folder/'command.log').open('wb') as log, (folder/'memory.csv').open('w') as memory:
         writer = csv.writer(memory)
         writer.writerow(['seconds','rss_bytes','guests'])
         with subprocess.Popen(command, cwd=ROOT, env=environment,
@@ -79,6 +74,16 @@ def compare(serial, parallel):
         after = parallel/'objects'/before.name
         for leaf in ('receipt.json','objects/functions.csv'):
             left,right = (before/leaf).read_text(),(after/leaf).read_text()
+            if leaf == 'receipt.json':
+                policies = []
+                for text in (left, right):
+                    receipt = json.loads(text)
+                    command = receipt['command']
+                    if '--load-jobs' in command:
+                        index = command.index('--load-jobs')
+                        del command[index:index+2]
+                    policies.append(json.dumps(receipt, sort_keys=True))
+                left,right = policies
             if left.replace(str(serial),'$RUN') != right.replace(str(parallel),'$RUN'):
                 differences.append(before.name+'/'+leaf)
         for leaf in ('loads.csv.gz','objects.csv.gz'):
@@ -103,6 +108,10 @@ def main():
     parser.add_argument('--receipt',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--baseline',type=Path)
+    parser.add_argument('--driver',type=Path,help='same exporter binary for both arms')
+    parser.add_argument('--memory-mib',type=int)
+    parser.add_argument('--load-jobs',type=int,default=1,
+                        help='parallel arm object-load workers inside each guest')
     parser.add_argument('--compare-only',action='store_true')
     parser.add_argument('--count',type=int)
     parser.add_argument('--batch-size',type=int,default=512)
@@ -136,10 +145,12 @@ def main():
     flags = []
     for name in ('driver','kernel-image','native','objtool','config','source-config',
                  'memory-mib','timeout-seconds'):
-        flags += ['--'+name,value(name)]
+        setting = str(args.driver.resolve()) if name=='driver' and args.driver else (
+            str(args.memory_mib) if name=='memory-mib' and args.memory_mib else value(name))
+        flags += ['--'+name,setting]
     if '--constant-pools' in original:
         flags += ['--constant-pools',value('constant-pools')]
-    report = dict(receipt=str(args.receipt),units=len(lines),jobs=args.jobs,
+    report = dict(receipt=str(args.receipt),units=len(lines),jobs=args.jobs,load_jobs=args.load_jobs,
                   timing_normalization='verification time N usec only; raw logs retained',
                   batch_size=args.batch_size,cases={})
     serial = args.baseline.resolve() if args.baseline else root/'serial'
@@ -153,6 +164,8 @@ def main():
                     '--files',str(selected/'files.json'),'--run',str(folder/'run'),
                     '--output',str(folder/'objects'),'--jobs',str(jobs),
                     '--batch-size',str(args.batch_size),*flags]
+                if name=='parallel' and args.load_jobs != 1:
+                    command += ['--load-jobs',str(args.load_jobs)]
                 timing = measure(command,folder)
             report['cases'][name] = timing
             if timing['returncode']:
@@ -160,8 +173,24 @@ def main():
         report['differences'] = compare(serial,parallel)
         if report['differences']:
             raise RuntimeError('export comparison differs: '+str(report['differences'][:10]))
-        if report['cases']['parallel']['peak_guests']<2:
+        if args.jobs>1 and report['cases']['parallel']['peak_guests']<2:
             raise RuntimeError('parallel run did not overlap two guests')
+        if args.load_jobs>1:
+            events, workers = [], set()
+            for path in (parallel/'run').glob('batch-*/run/objects/workers.csv.gz'):
+                with gzip.open(path,'rt') as stream:
+                    for row in csv.DictReader(stream):
+                        workers.add(row['worker'])
+                        events += [(int(row['load_started_ns']),1),(int(row['load_finished_ns']),-1)]
+            active = peak = 0
+            for _,change in sorted(events):
+                active += change
+                peak = max(peak,active)
+            report['parallel_load_workers'] = len(workers)
+            report['parallel_loads_peak'] = peak
+            if peak<2:
+                raise RuntimeError('parallel run did not overlap object admissions')
+
     finally:
         (root/'comparison.json').write_text(json.dumps(report,indent=2)+'\n')
         with (root/'results.csv').open('w') as stream:

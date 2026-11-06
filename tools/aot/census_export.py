@@ -63,6 +63,10 @@ def run(args):
                    '--native', str(args.native), '--objtool', str(args.objtool),
                    '--config', str(args.config), '--source-config', str(args.source_config),
                    '--memory-mib', str(args.memory_mib), '--timeout-seconds', str(args.timeout_seconds)]
+        if getattr(args, 'load_jobs', 1) != 1:
+            command.extend(['--load-jobs', str(args.load_jobs)])
+        if getattr(args, 'cpus', 4) != 4:
+            command.extend(['--cpus', str(args.cpus)])
         if batch_pools:
             (folder/'pools.json').write_text(json.dumps(batch_pools)+'\n')
             command.extend(['--constant-pools', str(folder/'pools.json')])
@@ -132,6 +136,9 @@ def main():
                         help='parallel batch guests; 0 sizes from available memory')
     parser.add_argument('--batch-size', type=int, default=2048)
     parser.add_argument('--memory-mib', type=int, default=4096)
+    parser.add_argument('--cpus', type=int, default=4)
+    parser.add_argument('--load-jobs', type=int, default=1,
+                        help='concurrent object loads per guest; 0 uses its online CPUs')
     parser.add_argument('--timeout-seconds', type=int, default=1200)
     parser.add_argument('--collect-only', action='store_true')
     parser.add_argument('--resume', action='store_true',
