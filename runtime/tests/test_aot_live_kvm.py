@@ -48,12 +48,15 @@ def test_source_live_replace(request, tmp_path, mode):
         additional = additional_symbols(Path(kernel_build)/'vmlinux.symvers',
                                         Path(kernel_build)/'Module.symvers',
                                         module/'sdk.symvers')
+        release = (Path(kernel_build)/'include/generated/utsrelease.h').read_text().split('"')[1]
         make = ['make', '-C', str(kernel_source), 'O='+kernel_build,
-                'LLVM=-18', 'M='+str(module.resolve()),
-                'KBUILD_EXTRA_SYMBOLS='+str(additional)]
+                'LLVM=-18', 'KERNELRELEASE='+release]
         if document.get('pahole'):
             make.append('PAHOLE='+document['pahole'])
-        subprocess.run([*make, 'modules'], check=True)
+        # Native-only SDKs have not generated the external module linker script.
+        subprocess.run([*make, 'modules_prepare'], check=True)
+        subprocess.run([*make, 'M='+str(module.resolve()),
+                        'KBUILD_EXTRA_SYMBOLS='+str(additional), 'modules'], check=True)
         files['fixture.ko'] = module/'entry_link_fixture.ko'
     producer_entries = inputs/'entries.json'
     full = producer_entries.is_file()
