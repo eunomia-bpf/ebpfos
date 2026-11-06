@@ -175,7 +175,7 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
     return manifest
 
 
-def export_units(files, args, block_inputs):
+def export_units(files, args):
     """Reuse complete object loads, with their verifier result and JIT exports."""
     from collections import Counter
     from tools.eval.whole_image.cache import Cache, InvalidBlob, verdict_key
@@ -233,7 +233,7 @@ def export_units(files, args, block_inputs):
             with tempfile.TemporaryDirectory(prefix='aot-a1-guest-', dir=os.environ.get('TMPDIR','/var/tmp')) as temporary:
                 guest(Path(temporary), args.run, args.kernel_image, supplied, launch, 'run',
                       memory_mib=args.memory_mib, timeout_seconds=args.timeout_seconds,
-                      retire_staging=True, block_inputs=block_inputs, cpus=getattr(args, 'cpus', 4))
+                      retire_staging=True, cpus=getattr(args, 'cpus', 4))
             # An incomplete guest or failed exporter is never a cache receipt.
             rc = int(gzip.decompress((raw/'export.rc.gz').read_bytes()))
             if rc:
@@ -381,10 +381,7 @@ def main():
         files = {name: Path(path) for name, path in json.loads(args.files.read_text()).items()}
         memory = subprocess.check_output(['free', '-g'], text=True)
         (args.run/'memory.txt').write_text(memory)
-        values = config_values(args.config)
-        block_inputs = all(values.get(option) == 'y' for option in
-                           ('CONFIG_BLOCK', 'CONFIG_VIRTIO_PCI', 'CONFIG_VIRTIO_BLK'))
-        export_units(files, args, block_inputs)
+        export_units(files, args)
         timing['guest_seconds'] = time.monotonic() - before
     before = time.monotonic()
     from tools.aot.prepare import pool_labels

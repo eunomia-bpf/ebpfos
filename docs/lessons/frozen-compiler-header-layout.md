@@ -1,5 +1,11 @@
 # A frozen compiler build omitted headers and flattened their paths
 
+Task114 repeated the generated-header trap before its compile-queue KVM
+control: the kernel's tracked `bpf_helpers.h` includes generated
+`bpf_helper_defs.h`. The fixture now uses the shared libbpf build's generated
+include directory as well as the frozen kernel headers. The original compiler
+error remains in `results/repro-cleanup-781f1c2bfc/`; it is not a guest verdict.
+
 The [November5 host-suite comparison](../../results/test-main-20261105T0829Z/failures.md)
 repeats this trap with a compiler-only capture used as a host-test SDK. Its
 headers were present, but tests also read `verifier.c` and `function_entries.c`,

@@ -127,7 +127,7 @@ from source compilation to native-section replacement.
 | Evaluation operations | `tools/eval/` | Evaluation subcommands and their existing libraries. The measuring lane owns `measure`. |
 | Whole-image evaluation | `tools/eval/whole_image/` | Coordinate compiler/load outcomes, source cohorts, workload comparisons, retained results and publication. |
 | Evaluation baselines | `tools/eval/baselines/` | Native and other baseline workloads used by evaluation. |
-| Guest transport | `tools/kvm_guest/` | Shared guest execution, console transport and owned process cleanup. |
+| Guest transport | `tools/kvm_guest/` | Shared guest execution, input streaming from the serial-named read-only virtio disk, console transport and owned process cleanup. |
 | Upstream kernel implementation | `kernel/kernel/ebpfos/`, upstream verifier/JIT/libbpf locations in `kernel/` | Kernel-side entry replacement and the actual verifier, JIT and BPF interfaces. Ordinary CALL and MOV-store exception metadata stays in the core verifier/fixups/x86 JIT; neither uses a multi-instruction or zero-byte KOperation descriptor. REP MOVSB/MOVSQ descriptors emit one instruction with fixed RDI/RSI/RCX inputs; their post-effect exception metadata retains partial progress. The submodule is pinned. |
 | Compiler integration tests | `tests/compiler/` | Compiler fixtures, cases and integration controls; `btf.py` owns test storage extents; ELF/BTF inspection comes from `tools/aot/elf.py`. |
 | Function behavior fixtures | Other directories in `tests/` | Existing layout, task, pointer, object, file, socket and operation behavior checks. |

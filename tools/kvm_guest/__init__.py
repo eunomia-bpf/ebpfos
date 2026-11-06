@@ -179,16 +179,10 @@ fi
         archive, None if transport=='compare' else 'RT_COMPONENT_RESULTS')
 
 
-def stage_inputs(fs, files, *, block=False, qemu_args=()):
-    """Stage all files in the rootfs or on a read-only virtio disk."""
+def stage_inputs(fs, files, *, qemu_args=()):
+    """Stream inputs from the read-only virtio disk found by its serial."""
     fs = Path(fs)
     args = list(qemu_args)
-    if not block:
-        for name, source in files.items():
-            (fs/name).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source, fs/name)
-            (fs/name).chmod(0o755)
-        return '', args
     archive = fs.parent/'inputs.tar'
     with tarfile.open(archive, 'w', dereference=True) as output:
         for name, source in files.items():
@@ -262,7 +256,7 @@ fi
                     'virtio-blk-pci,drive=ebpfos-inputs,serial=ebpfos-inputs']
 
 
-def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),kernel_args="",timeout_seconds=1800,retire_staging=False,on_serial=None,require_tsc=True,cpus=4,block_inputs=False):
+def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),kernel_args="",timeout_seconds=1800,retire_staging=False,on_serial=None,require_tsc=True,cpus=4):
     from tools.eval.function_table import observe
     from tools.kvm_guest.command import qemu_command
     observe('guest', image=str(image), raw=str(out), label=label,
@@ -270,7 +264,7 @@ def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=()
     fs=work/(label+'-guest/fs');fs.mkdir(parents=True)
     for name in ['bin','dev','proc','sys','output','trace','tmp']:(fs/name).mkdir()
     shutil.copyfile('/bin/busybox',fs/'bin/busybox');(fs/'bin/busybox').chmod(0o755)
-    input_script, input_args = stage_inputs(fs, files, block=block_inputs,
+    input_script, input_args = stage_inputs(fs, files,
                                          qemu_args=list(map(str,extra_qemu_args)))
     clock_wait = '''
 # TSC calibration may still be completing when PID1 starts.
@@ -325,7 +319,7 @@ echo RT_COMPONENT_COMPLETE
                 raise subprocess.CalledProcessError(archive.returncode,archive.args,stderr=errors.read())
     # Both arms use the same explicit clock contract. Check actual before/after
     # readbacks as well; forcing a clock is not a cross-CPU synchronization proof.
-    args=qemu_command(image,initrd,'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init'+(' rootfstype=ramfs' if block_inputs else '')+(' '+kernel_args if kernel_args else ''),
+    args=qemu_command(image,initrd,'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs'+(' '+kernel_args if kernel_args else ''),
         options=('-enable-kvm','-cpu','host','-smp',str(cpus),'-m',str(memory_mib)),extra_qemu_args=input_args)
     packed(out/(label+'-command.json.gz'),json.dumps(dict(argv=args,image_sha256=hashlib.sha256(image.read_bytes()).hexdigest())).encode())
     serial=fs.parent/'serial.log'
@@ -372,8 +366,7 @@ echo RT_COMPONENT_COMPLETE
         shutil.rmtree(fs)
         initrd.unlink()
         serial.unlink()
-        if block_inputs:
-            (fs.parent/'inputs.tar').unlink()
+        (fs.parent/'inputs.tar').unlink()
 
 
 

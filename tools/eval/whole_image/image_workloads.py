@@ -131,7 +131,6 @@ def run(config, raw, work):
             guest(work/label, raw, Path(image), arm_files, '\n'.join(launch)+'\n', label,
                   memory_mib=config.get('memory_mib', 2048), timeout_seconds=config.get('timeout_seconds', 300),
                   retire_staging=True, require_tsc=require_tsc,
-                  block_inputs=config.get('block_inputs', False),
                   kernel_args=config.get('kernel_args', ''), extra_qemu_args=qemu_args)
 
             def read(name):

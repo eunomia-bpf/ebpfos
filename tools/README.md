@@ -53,6 +53,8 @@ Native build. AOT links serialize in the retained Kbuild folder while each
 request keeps its own Source/preparation products and fresh guest trials.
 Native uses `/workspaces/store/kernel/<kernel-tree>/`, a read-only Git archive,
 so debug paths remain stable when the repository snapshot changes or is retired.
+Guest inputs use the shared virtio disk stream; callers do not select an input
+transport. The guest finds that disk by its serial and extracts with direct I/O.
 Light jobs require 2 GiB available RAM and 2 GiB free disk/scratch; heavy jobs
 retain their 12/20/15 GiB requirements. Completed Source/pool cohorts retain
 their required products while GC retires duplicate frontend dumps and pre-pool

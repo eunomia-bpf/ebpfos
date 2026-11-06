@@ -194,13 +194,7 @@ def test_empty_export_requires_success_or_a_real_jit_verdict(tmp_path, tier, err
         assert records[0]['reason'] == 'jit_errno_-95'
 
 
-@pytest.mark.parametrize('drivers,block', [
-    ('# CONFIG_BLOCK is not set\n', False),
-    ('CONFIG_BLOCK=y\nCONFIG_VIRTIO_PCI=y\nCONFIG_VIRTIO_BLK=m\n', False),
-    ('CONFIG_BLOCK=y\nCONFIG_VIRTIO_PCI=m\nCONFIG_VIRTIO_BLK=y\n', False),
-    ('CONFIG_BLOCK=y\nCONFIG_VIRTIO_PCI=y\nCONFIG_VIRTIO_BLK=y\n', True),
-])
-def test_export_cli_preserves_inputs_without_guest_block_drivers(tmp_path, monkeypatch, drivers, block):
+def test_export_cli_forwards_inputs_to_shared_guest_transport(tmp_path, monkeypatch):
     import json
     import sys
     from tools.aot import export
@@ -212,13 +206,13 @@ def test_export_cli_preserves_inputs_without_guest_block_drivers(tmp_path, monke
     plan.write_text('source.o\troot\troot\tauto\t-\n')
     files = {'source.o': str(obj), 'image.tsv': str(plan)}
     (tmp_path/'files.json').write_text(json.dumps(files))
-    config = tmp_path/'config'; config.write_text(drivers)
+    config = tmp_path/'config'; config.write_text('CONFIG_BLOCK=y\n')
     seen = []
-    def export_units(inputs, args, block_inputs):
+    def export_units(inputs, args):
         assert inputs['source.o'] == obj and inputs['image.tsv'] == plan
         assert args.driver == tmp_path/'driver'
         assert memory_minimums == [12]
-        seen.append(block_inputs)
+        seen.append(inputs)
     monkeypatch.setattr(export, 'export_units', export_units)
     memory_minimums = []
     monkeypatch.setattr(export, 'wait_for_guest_memory',
@@ -232,7 +226,7 @@ def test_export_cli_preserves_inputs_without_guest_block_drivers(tmp_path, monke
         argv += ['--'+flag, str(path)]
     monkeypatch.setattr(sys, 'argv', argv)
     export.main()
-    assert seen == [block]
+    assert seen == [{'source.o': obj, 'image.tsv': plan}]
     assert memory_minimums == [12]
 
 
@@ -274,7 +268,7 @@ def test_cached_aot_verdicts_track_objects_settings_and_plan_positions(tmp_path,
     monkeypatch.setattr(export, 'guest', guest)
     def run(name):
         args.run = tmp_path/name;args.run.mkdir()
-        export.export_units(files, args, False)
+        export.export_units(files, args)
         return json.loads(gzip.decompress((args.run/'verdict-cache/cache-metrics.json.gz').read_bytes()))['operations']
     assert run('first')['aot_verdict_executed'] == 2
     plan.write_text('\n'.join(reversed(lines))+'\n')
@@ -341,7 +335,7 @@ def test_aot_verdict_cache_kvm(request, tmp_path, monkeypatch):
         return launch(*arguments, **options)
     monkeypatch.setattr(export, 'guest', observed)
     args.run.mkdir()
-    export.export_units(files, args, False)
+    export.export_units(files, args)
     assert gzip.decompress((args.run/'run/export.rc.gz').read_bytes()).strip() == b'0'
     import csv
     import io
@@ -364,7 +358,7 @@ def test_aot_verdict_cache_kvm(request, tmp_path, monkeypatch):
         assert list(ELF(data).functions())
     plan.write_text('\n'.join(reversed(rows))+'\n')
     args.run = output/'warm';args.run.mkdir()
-    export.export_units(files, args, False)
+    export.export_units(files, args)
     assert len(boots) == 1
     warm = {p.name:gzip.decompress(p.read_bytes()) for p in (args.run/'run/objects').glob('*.o.gz')}
     assert sorted(cold.values()) == sorted(warm.values())
@@ -381,14 +375,14 @@ def test_aot_verdict_cache_kvm(request, tmp_path, monkeypatch):
     assert list((args.run/'run').glob('cached-*-export.stderr.gz'))
     monkeypatch.setenv('EBPFOS_WK_CACHE_POLICY', 'read-only')
     args.run = output/'read-only-warm';args.run.mkdir()
-    export.export_units(files, args, False)
+    export.export_units(files, args)
     assert len(boots) == 1
     reused = {p.name:gzip.decompress(p.read_bytes()) for p in (args.run/'run/objects').glob('*.o.gz')}
     assert sorted(cold.values()) == sorted(reused.values())
     assert retained_logs(output/'cold') == retained_logs(args.run)
     args.cache = tmp_path/'read-only-cache'
     args.run = output/'read-only-cold';args.run.mkdir()
-    export.export_units(files, args, False)
+    export.export_units(files, args)
     assert len(boots) == 2
     emitted = {p.name:gzip.decompress(p.read_bytes()) for p in (args.run/'run/objects').glob('*.o.gz')}
     assert emitted and all(list(ELF(data).functions()) for data in emitted.values())

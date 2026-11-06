@@ -27,7 +27,6 @@ def test_cycles_compare_with_their_own_native_output(monkeypatch, tmp_path):
         assert ('--cgroup /sys/fs/cgroup/canary' in launch) == (mode != 'directory' and label.endswith('-linked'))
         assert ('image/analysis.bin' in files) == (mode == 'directory' and label.endswith('-linked'))
         assert ('image/functions.tsv' in files) == label.endswith('-linked')
-        assert kwargs['block_inputs'] is True
         out = raw/label
         out.mkdir()
         for name, data in {'launch.rc': '0', 'sample.rc': '0',
@@ -46,7 +45,7 @@ def test_cycles_compare_with_their_own_native_output(monkeypatch, tmp_path):
     declared = tmp_path/'files.json'
     declared.write_text(json.dumps({'program.o': str(bundle/'program.o')}))
     config = dict(kernel_image=str(tmp_path/'image'), loader=str(tmp_path/'loader'),
-                  bundle=str(bundle), coverage='host_orchestration_fixture', cycles=2, keep_native=True, block_inputs=True,
+                  bundle=str(bundle), coverage='host_orchestration_fixture', cycles=2, keep_native=True,
                   baseline_arms={'reference': {}}, workloads=[dict(name='sample', argv=['true'],
                       timing_csv='measurement.csv', elapsed_field='wall_ns', operations=1)])
     for mode in ('directory', 'manifest', 'expanded', 'empty-manifest', 'prepared'):
@@ -82,7 +81,6 @@ def test_console_mismatch_fails_even_when_workload_streams_match(monkeypatch, tm
     corrupt = False
 
     def guest(work, raw, image, files, launch, label, **kwargs):
-        assert kwargs['block_inputs'] is False
         folder = raw/label
         folder.mkdir()
         for name, data in {'launch.rc': '0', 'sample.rc': '0',

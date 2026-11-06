@@ -31,7 +31,10 @@ def test_compile_queue(guest_arguments, source_failure):
     (compiler/'units').symlink_to(toolchain.path('test-whole_kernel-batch_units'))
     plugin=toolchain.path('test-plan-x86_ir_pass-plugin')
     source=work/'source.bc'
-    run_logged(['clang-18', '-O2', '-g', '-I' + str(ROOT / 'kernel/tools/lib'), '-emit-llvm', '-c', here / 'compile_queue_fixture.c', '-o', source], out / ('source' + '.log.gz'))
+    library = libbpf()
+    run_logged(['clang-18', '-O2', '-g', '-I' + str(ROOT / 'kernel/tools/lib'),
+                '-I' + str(library.parent), '-emit-llvm', '-c', here / 'compile_queue_fixture.c',
+                '-o', source], out / ('source' + '.log.gz'))
     units=work/'units';units.mkdir()
     def lower(build,source,folder,logs):
         run_logged(['opt-18', '-load-pass-plugin=' + str(plugin), '-passes=p-x86-lower,always-inline,globaldce,verify', source, '-o', folder / 'bpf.bc'], out / ('lower-' + folder.name + '.log.gz'))
@@ -67,7 +70,7 @@ def test_compile_queue(guest_arguments, source_failure):
         obj = ((compiled/rows[i]['id']/'program.o').read_bytes() if source_failure else
                gzip.decompress((out/'compile/objects'/(str(i)+'.o.gz')).read_bytes()))
         (objects/(str(i)+'.o')).write_bytes(obj)
-    run_logged(['clang++-18', '-O2', '-static', toolchain.path('guest-tools-eval-whole_image-compile_queue_driver.o'), libbpf(), '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'))
+    run_logged(['clang++-18', '-O2', '-static', toolchain.path('guest-tools-eval-whole_image-compile_queue_driver.o'), library, '-lelf', '-lz', '-lzstd', '-o', work / 'driver'], out / ('driver' + '.log.gz'))
     guest(work/'guest',out,args.image.resolve(),{'driver':work/'driver',**{'objects/'+p.name:p for p in objects.iterdir()}},'/driver /objects /output > /output/results.csv 2> /output/stderr\necho $? > /output/rc\n','compile-queue',memory_mib=1024,timeout_seconds=180)
     raw=out/'compile-queue'
     assert gzip.decompress((raw/'rc.gz').read_bytes()).strip()==b'0'
