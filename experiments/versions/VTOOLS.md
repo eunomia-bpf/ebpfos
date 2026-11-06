@@ -197,7 +197,7 @@ The selected627c toolchain resolves per-target source-descriptor keys. The old b
 | Preserved warm pointer target |1| a852e846 retained with toolchain-warm-path.txt |
 | Preserved kept-result symlink targets |28| Full input/result/build closure audit; retained fixture/compiler aliases remain valid |
 
-The reference audit covered18,685 specified metadata files and102,465 symlinks with zero traversal errors; it refreshed live process and active/queued request references at2026-11-06T01:28:00Z. The two then-active artifact keys were new nonbaseline keys, not candidates. Exact362 keys are the committed LEGACY_KEYS data in retire_toolchains.py; the full classification with artifacts/references is the Windows audit data C:/Users/10678/AppData/Local/Temp/VTOOLS-legacy-retirement-candidates-20261105.json. The single Source-control test key is classified by its retired recipe, not falsely called a byte-key match. All removals retain backups and receipt mappings; the script rechecks live use immediately before its fixed selection.
+The reference audit covered18,685 specified metadata files and102,465 symlinks with zero traversal errors; it refreshed live process and active/queued request references at2026-11-06T01:28:00Z. The two then-active artifact keys were new nonbaseline keys, not candidates. Exact362 keys are the committed LEGACY_KEYS data in retire_toolchains.py; the full classification with artifacts/references is the committed audit data [VTOOLS-legacy-retirement-candidates-20261105.json](VTOOLS-legacy-retirement-candidates-20261105.json). The single Source-control test key is classified by its retired recipe, not falsely called a byte-key match. All removals retain backups and receipt mappings; the script rechecks live use immediately before its fixed selection.
 
 ## Identity-order defect found during exact handoff verification
 
@@ -224,3 +224,18 @@ The committed operation completed all498 distinct archival paths:32 old profile/
 REPRO consumed the handoff: tasks50-55 all name repository627c951ba5f3e6159ef3bab6f787e7bd8eb69d10, kernel8c4e45075c52f4533980ffc1257f278d74049dd6 and shared source snapshot e75cd583e6bc2e5a39d771287c7f698c56aa229a12d88a3bd3dcdf97db96ce80. Canonical normalized compiler key remains8f095c155286eaee1c805e769cd431a5a5b4ae4cc84851cea6461ebcee8ea650 with default flags. It was recomputed from the actual frozen bytes using the repaired path enumeration and matched exactly. The old frozen Python helper may still report92307c... as its descriptor-cache namespace; the precise ordering cause is recorded above. Current workers/snapshots were not patched or restarted. Metadata repairs on main and the selected-source campaign are explicitly distinguished; no unexecuted newer source is claimed to have passed.
 
 The requested one-version rule was already present in AGENTS.md and was not duplicated. This lane's table, plan, implementation, focused tests, archival execution and exact ready note are complete. End-to-end acceptance remains with REPRO: real rung1 A/B first, followed by separately retained later-rung receipts. A running or queued job is not acceptance. A new failure attributable to this lane is repaired forward rather than hidden, reverted or deferred.
+
+
+## Committed audit artifacts and lane closure
+
+The original Windows temporary reports now reside beside this report, with their original report contents and observation times preserved; Windows BOM/CRLF encoding is normalized to UTF-8/LF for the repository:
+
+| Artifact | Historical scope |
+|---|---|
+| [Initial version table and plan](VTOOLS-version-report-20261105.md) | Initial read-only analysis, before the operator authorized execution; its approval wording is historical and superseded by the completed execution above |
+| [Toolchain store inventory](VTOOLS-store-toolchain-20261105.tsv) | All 402 roots observed at the inventory window; subsequent disposition is recorded above |
+| [CMake build roots](VTOOLS-build-roots-20261105.tsv) | 30 observed build roots and source/kernel identities |
+| [Private compiler and scratch inventory](VTOOLS-private-and-scratch-20261105.tsv) | 217 observed copies, aliases, fixtures and scratch entries, with citations and initial disposition |
+| [Final retirement classification](VTOOLS-legacy-retirement-candidates-20261105.json) | Exact 362 final candidates plus protected references and audit provenance; its original Windows baseline_file records the historical capture location |
+
+The Git/export identity-order repair remains in main at2693e1d2563c7b23eb1f389ccf912c1621a320fa. The selected frozen source normalizes to8f095c155286eaee1c805e769cd431a5a5b4ae4cc84851cea6461ebcee8ea650; old helper92307c is the documented path-ordering observation. No selected source, kernel, compiler flags, running worker or snapshot is changed by this report migration. The ready record retains repository627c951ba5f3e6159ef3bab6f787e7bd8eb69d10/kernel8c4e45075c52f4533980ffc1257f278d74049dd6/default flags. REPRO owns campaign observation and A/B receipts. VTOOLS stops after this committed migration.
