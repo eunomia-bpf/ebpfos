@@ -13,6 +13,8 @@ import subprocess
 import sys
 import time
 
+csv.field_size_limit(sys.maxsize)
+
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 
@@ -103,6 +105,20 @@ def compare(serial, parallel):
     return differences
 
 
+def load_overlap(folder):
+    events, workers = [], set()
+    for path in (folder/'run').glob('batch-*/run/objects/workers.csv.gz'):
+        with gzip.open(path,'rt') as stream:
+            for row in csv.DictReader(stream):
+                workers.add(row['worker'])
+                events += [(int(row['load_started_ns']),1),(int(row['load_finished_ns']),-1)]
+    active = peak = 0
+    for _,change in sorted(events):
+        active += change
+        peak = max(peak,active)
+    return dict(parallel_load_workers=len(workers),parallel_loads_peak=peak)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--receipt',type=Path,required=True)
@@ -122,9 +138,12 @@ def main():
         report = json.loads((root/'comparison.json').read_text())
         report['differences'] = compare(root/'serial',root/'parallel')
         report['timing_normalization'] = 'verification time N usec only; raw logs retained'
+        if report.get('load_jobs',1)>1:
+            report.update(load_overlap(root/'parallel'))
         (root/'comparison.json').write_text(json.dumps(report,indent=2)+'\n')
         print(json.dumps(report),flush=True)
-        raise SystemExit(bool(report['differences']))
+        raise SystemExit(bool(report['differences']) or (
+            report.get('load_jobs',1)>1 and report['parallel_loads_peak']<2))
     root.mkdir(parents=True,exist_ok=False)
     original = json.loads(args.receipt.read_text())['command']
     value = lambda name: original[original.index('--'+name)+1]
@@ -176,21 +195,9 @@ def main():
         if args.jobs>1 and report['cases']['parallel']['peak_guests']<2:
             raise RuntimeError('parallel run did not overlap two guests')
         if args.load_jobs>1:
-            events, workers = [], set()
-            for path in (parallel/'run').glob('batch-*/run/objects/workers.csv.gz'):
-                with gzip.open(path,'rt') as stream:
-                    for row in csv.DictReader(stream):
-                        workers.add(row['worker'])
-                        events += [(int(row['load_started_ns']),1),(int(row['load_finished_ns']),-1)]
-            active = peak = 0
-            for _,change in sorted(events):
-                active += change
-                peak = max(peak,active)
-            report['parallel_load_workers'] = len(workers)
-            report['parallel_loads_peak'] = peak
-            if peak<2:
+            report.update(load_overlap(parallel))
+            if report['parallel_loads_peak']<2:
                 raise RuntimeError('parallel run did not overlap object admissions')
-
     finally:
         (root/'comparison.json').write_text(json.dumps(report,indent=2)+'\n')
         with (root/'results.csv').open('w') as stream:
