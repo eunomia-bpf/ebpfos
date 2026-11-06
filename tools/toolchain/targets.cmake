@@ -850,7 +850,7 @@ set_target_properties(guest-tools-componentizer-native_set-encoded_value_driver.
 tool(guest-tools-componentizer-native_set-function_static_driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" SOURCES tools/componentizer/native_set/function_static_driver.cpp)
 set_target_properties(guest-tools-componentizer-native_set-function_static_driver.o-object PROPERTIES CXX_EXTENSIONS ON)
 
-tool(guest-tools-componentizer-tests-native_abi-stack_link_driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" "${KERNEL_SOURCE}/include/uapi" "${TOOL_SOURCE}/runtime/link" SOURCES tools/componentizer/tests/native_abi/stack_link_driver.cpp)
+tool(guest-tools-componentizer-tests-native_abi-stack_link_driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC INCLUDES "${CMAKE_BINARY_DIR}/uapi" "${KERNEL_SOURCE}/include/uapi" "${KERNEL_SOURCE}/kernel/ebpfos" "${TOOL_SOURCE}/runtime/link" SOURCES tools/componentizer/tests/native_abi/stack_link_driver.cpp)
 set_target_properties(guest-tools-componentizer-tests-native_abi-stack_link_driver.o-object PROPERTIES CXX_EXTENSIONS ON)
 
 tool(guest-tools-componentizer-tests-native_abi-driver.o OPT 2 OBJECT NO_LLVM NO_BPF STATIC SOURCES tools/componentizer/tests/native_abi/driver.cpp)
