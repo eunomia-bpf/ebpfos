@@ -154,6 +154,7 @@ def configured_receipts(root, *, importing=False):
     """Cohort selection is input metadata, never a hand-authored test verdict."""
     descriptors = sources(root)
     archived = archive_members(root, descriptors, importing=importing)
+    junit = {}
     def document(reference):
         return archived.get(reference) if '::' in reference else load(root/reference) if reference else None
     for descriptor in descriptors:
@@ -173,8 +174,10 @@ def configured_receipts(root, *, importing=False):
                              command.get('utc', 'unrecorded') if isinstance(command, dict) else 'unrecorded')))),
                    receipt=status_ref, seconds=None, outcome='no receipt', first_failure='')
         if descriptor.get('junit'):
-            cases = list(junit_rows(root/descriptor['junit']))
-            matched = next((case for case in cases if case['nodeid'] == descriptor['executed_nodeid']), None)
+            name = descriptor['junit']
+            if name not in junit:
+                junit[name] = {case['nodeid']:case for case in junit_rows(root/name)}
+            matched = junit[name].get(descriptor['executed_nodeid'])
             if matched:
                 identity = row['repository']
                 row.update(matched, nodeid=descriptor['nodeid'], receipt=descriptor['junit'])

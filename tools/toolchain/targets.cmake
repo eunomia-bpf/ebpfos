@@ -934,5 +934,40 @@ tool(guest-tools-componentizer-native_set-test_integer_record_kvm.o OPT 2 OBJECT
   SOURCES tools/componentizer/native_set/test_integer_record_kvm.cpp)
 set_target_properties(guest-tools-componentizer-native_set-test_integer_record_kvm.o-object PROPERTIES CXX_EXTENSIONS ON)
 
+# Runtime loaders use the same SDK and incremental archive targets as tools.
+tool(libcomponent.so OPT 2 PLUGIN NO_LLVM
+  OPTIONS -g -Wall -Wextra -Werror
+          "-fdebug-prefix-map=${TOOL_SOURCE}=${PROJECT_ROOT}"
+          "-fdebug-compilation-dir=${PROJECT_ROOT}"
+  INCLUDES "${KERNEL_SOURCE}/tools/include/uapi" "${KERNEL_SOURCE}/include/uapi"
+  LIBRARIES pthread
+  SOURCES runtime/link/component_version.c runtime/link/kernel_rule.c
+          runtime/link/cgroup_rule.c runtime/link/entry_bpf.c)
+set_target_properties(libcomponent.so PROPERTIES C_STANDARD 11 C_EXTENSIONS ON)
+
+foreach(name export image_export)
+  set(inputs "runtime/aot/${name}.c")
+  if(name STREQUAL "image_export")
+    list(APPEND inputs runtime/link/entry_bpf.c)
+  endif()
+  tool(${name} OPT 2 NO_LLVM NO_BPF STATIC
+    OPTIONS -Wall -ffunction-sections -fdata-sections -Wl,--gc-sections
+    INCLUDES "${KERNEL_SOURCE}/tools/include/uapi" "${KERNEL_SOURCE}/include/uapi"
+    LIBRARIES "${CMAKE_BINARY_DIR}/libbpf-native/libbpf.a" elf z zstd
+    SOURCES ${inputs})
+  add_dependencies(${name} libbpf-native)
+endforeach()
+
+foreach(name smoke symbols)
+  tool(${name}.bpf.o OPT 2 OBJECT NO_LLVM NO_BPF
+    OPTIONS -target bpf -mllvm -bpf-stack-size=32768 -g
+            "-fdebug-prefix-map=${TOOL_SOURCE}=${PROJECT_ROOT}"
+            "-fdebug-compilation-dir=${PROJECT_ROOT}"
+    INCLUDES "${CMAKE_BINARY_DIR}/libbpf-native" "${KERNEL_SOURCE}/tools/include/uapi"
+             /usr/include/x86_64-linux-gnu
+    SOURCES runtime/aot/${name}.bpf.c)
+  add_dependencies(${name}.bpf.o libbpf-native)
+endforeach()
+
 get_property(toolchain_tools GLOBAL PROPERTY EBPFOS_TOOLCHAIN_TARGETS)
 add_custom_target(toolchain ALL DEPENDS bpf-codegen pahole ${toolchain_tools})

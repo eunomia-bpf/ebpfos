@@ -48,7 +48,6 @@ def pytest_runtest_protocol(item, nextitem):
             os.environ['EBPFOS_FUNCTION_EVENTS'] = previous_journal
         try:
             finish(item, state, before)
-            refresh_after_receipt()
         except Exception as error:
             # A broken report is diagnostic, not a new test failure condition.
             item.config.get_terminal_writer().line('function receipt reporting: '+str(error))
@@ -101,7 +100,7 @@ def pytest_runtest_makereport(item, call):
                                    failure=str(report.longrepr) if report.failed else ''))
 
 
+@pytest.hookimpl(hookwrapper=True, tryfirst=True)
 def pytest_sessionfinish(session, exitstatus):
-    # A focused TEST run can finish after an older producer wrote its legacy
-    # receipt. Refresh those rows too, without rerunning either check.
+    yield  # JUnit and the other session writers finish before the one scan.
     refresh_after_receipt()

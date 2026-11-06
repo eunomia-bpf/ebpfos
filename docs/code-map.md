@@ -18,7 +18,7 @@ than a second source of module ownership.
 | Job | Start here |
 |---|---|
 | Compile configured Linux source into eBPF | [tools/componentizer/whole_kernel/compile_source.py](../tools/componentizer/whole_kernel/compile_source.py) |
-| Share Source unit/stage results and migrate completed units | [source_cache.py](../tools/eval/whole_image/source_cache.py), [source_keys.py](../tools/toolchain/source_keys.py) |
+| Share Source unit/stage results using actual Ninja source dependencies; migrate completed units | [source_cache.py](../tools/eval/whole_image/source_cache.py), [source_keys.py](../tools/toolchain/source_keys.py) |
 | Qualify per-unit locks, source keys and unchanged-output cutoff | [qualify.py](../experiments/p-compiler/source-unit-cache/qualify.py) |
 | Compare bounded Source recipes and their actual object bytes | [compare.py](../experiments/p-compiler/source-speed/compare.py) |
 | Rebuild only affected readers against retained compiler sources | [build_reader.py](../experiments/p-compiler/source-speed/build_reader.py) |
@@ -604,7 +604,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Bind materialized BTF IDs to the final image, never to the build guest. | [btf.py](../tools/aot/btf.py) |
 | Resolve A1's symbolic scalar IDs with the image's ordinary libbpf reader. | [btf_ids.c](../tools/aot/btf_ids.c) |
 | Build native and AOT kernels with the normal Kbuild link and objtool steps. | [build.py](../tools/aot/build.py) |
-| Build the A1 guest drivers against the producer kernel's own userspace SDK. | [build_export.py](../tools/aot/build_export.py) |
+| Build A1 guest artifacts together through CMake against the producer kernel's userspace SDK. | [build_export.py](../tools/aot/build_export.py) |
 | Carry the census compiler's bound runtime captures into its AOT manifest. | [capture_sites.py](../tools/aot/capture_sites.py) |
 | Prepare original function bodies from shared compiler results for AOT export. | [census.py](../tools/aot/census.py) |
 | Admit and export a census in bounded build guests, then join its manifests. | [census_export.py](../tools/aot/census_export.py) |
@@ -1925,7 +1925,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Census and evaluation command; calculation and orchestration live in libraries. | [cli.py](../tools/eval/cli.py) |
 | Library handlers exposed by the evaluation command. | [commands.py](../tools/eval/commands.py) |
 | Generate the documented function table from receipts without executing checks. | [function_table.py](../tools/eval/function_table.py) |
-| Record existing pytest function checks and refresh the generated table. | [function_receipts.py](../tools/eval/function_receipts.py) |
+| Record pytest function checks; refresh the table once after session writers finish. | [function_receipts.py](../tools/eval/function_receipts.py) |
 | Use the eval libraries' command-line module names in pytest too. | [conftest.py](../tools/eval/conftest.py) |
 | Measure one AOT image; compiler and loading decisions belong to AOTALL. | [measure.py](../tools/eval/measure.py) |
 | Run and extract the focused L8 KVM comparison; raw output stays in results/. | [ptview.py](../tools/eval/ptview.py) |

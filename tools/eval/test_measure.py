@@ -614,6 +614,22 @@ class Measurement(unittest.TestCase):
             text = functions.render(root, output, [dict(nodeid=source5, outcome='passed', receipt='new-A.json')])
             self.assertIn('Rung 5 A | passed', text)
             self.assertNotIn('Adopted rung4 A; no independent rung5 receipt', text)
+            with patch.object(function_receipts, 'ROOT', root), patch.object(
+                    function_receipts, 'git_state', return_value={}), patch.object(
+                    function_receipts, 'finish'), patch.object(
+                    function_receipts, 'refresh_after_receipt') as refreshed:
+                item = SimpleNamespace(nodeid='scope::test_once', get_closest_marker=lambda name: True)
+                protocol = function_receipts.pytest_runtest_protocol(item, None)
+                next(protocol)
+                with self.assertRaises(StopIteration):
+                    next(protocol)
+                refreshed.assert_not_called()
+                finish = function_receipts.pytest_sessionfinish(None, 0)
+                next(finish)
+                refreshed.assert_not_called()
+                with self.assertRaises(StopIteration):
+                    next(finish)
+                refreshed.assert_called_once_with()
 
     def test_failed_boot_and_missing_compile_receipt_are_unknown(self):
         rows = list(measure.definition_rows([dict(id='0', function='f')], {},

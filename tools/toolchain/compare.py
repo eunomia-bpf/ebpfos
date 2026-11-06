@@ -196,17 +196,65 @@ def compare_aot(source, output):
     (output / 'aot.json').write_text(json.dumps(results, indent=2) + '\n')
 
 
+
+def compare_runtime(source, output):
+    """Compare migrated runtime artifacts; do not load any BPF program."""
+    import time
+    from elftools.elf.elffile import ELFFile
+    from tools.aot.build_export import build
+    from runtime.link.component_version import build_library
+    before, after = output/'old', output/'cmake'
+    before.mkdir(exist_ok=True)
+    revision = '6e4d070a75fa31659b5f2f71f6be334241cf165d'
+    started = time.monotonic()
+    historical(revision, 'tools/aot/build_export.py', source)['build'](source/'kernel', before)
+    historical(revision, 'runtime/link/component_version.py', source)['build_library'](
+        before/'component', kernel_source=source/'kernel')
+    baseline_seconds = time.monotonic()-started
+    started = time.monotonic()
+    build(source/'kernel', after)
+    build_library(after/'component', kernel_source=source/'kernel')
+    cold_seconds = time.monotonic()-started
+    names = ['export', 'image_export', 'smoke.bpf.o', 'symbols.bpf.o', 'component/libcomponent.so']
+    def sections(path):
+        with path.open('rb') as stream:
+            return {section.name:hashlib.sha256(section.data()).hexdigest()
+                    for section in ELFFile(stream).iter_sections()}
+    rows = []
+    for name in names:
+        old, new = before/name, after/name
+        a, b = sections(old), sections(new)
+        rows.append(dict(artifact=name, identical=old.read_bytes()==new.read_bytes(),
+                         different_sections=sorted(key for key in a.keys()|b.keys()
+                                                   if a.get(key)!=b.get(key))))
+    stamps = {name:(after/name).stat().st_mtime_ns for name in names}
+    inodes = {name:(after/name).stat().st_ino for name in names}
+    started = time.monotonic()
+    build(source/'kernel', after)
+    build_library(after/'component', kernel_source=source/'kernel')
+    report = dict(baseline_seconds=baseline_seconds, cold_seconds=cold_seconds,
+                  warm_seconds=time.monotonic()-started, artifacts=rows,
+                  warm_files_unchanged=all((after/name).stat().st_mtime_ns==stamps[name]
+                                          and (after/name).stat().st_ino==inodes[name] for name in names))
+    (output/'runtime.json').write_text(json.dumps(report,indent=2)+chr(10))
+    print(json.dumps(report),flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', required=True, type=Path)
     parser.add_argument('--source-root', type=Path, default=ROOT)
     parser.add_argument('--shells', action='store_true', help='compare the original shell entrypoints')
+    parser.add_argument('--runtime', action='store_true', help='compare the runtime export and component build helpers')
     parser.add_argument('--aot', action='store_true', help='compare the original AOT build helpers')
     parser.add_argument('--only', action='append', default=[], help='repeat a named shell entrypoint')
     args = parser.parse_args()
     output = args.out.resolve()
     output.mkdir(parents=True, exist_ok=True)
     source = args.source_root.resolve()
+    if args.runtime:
+        compare_runtime(source, output)
+        return
     if args.shells:
         compare_shells(source, output, args.only)
         return

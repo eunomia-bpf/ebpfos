@@ -408,9 +408,6 @@ def undefined_symbols(object_bytes, object_path, log):
 
 def build_all(build, run, jobs, *, source_root=None):
     source_root = ROOT if source_root is None else Path(source_root).resolve()
-    # Plugins need the shared toolchain's PIC archive. Kbuild's native-only
-    # resolve_btfids archive contains TLS relocations a shared object cannot use.
-    library = toolchain.path('libbpf', source_root=source_root)
     tasks = [(name + '.so', name + '.so') for name, _, _ in PLUGINS]
     tasks += [(name, name) for name in (
         'bpf-codegen', 'units', 'driver', 'source-reader', 'loader', 'field-tool',
@@ -419,24 +416,17 @@ def build_all(build, run, jobs, *, source_root=None):
               ('field_authority_load.o', 'field-authority-load.o')]
     environment = dict(os.environ, CMAKE_BUILD_PARALLEL_LEVEL=str(jobs),
                        PYTHONPATH=str(ROOT) + os.pathsep + os.environ.get('PYTHONPATH', ''))
-    def build_group(items, with_library):
-        command = [sys.executable, Path(toolchain.__file__).with_name('__main__.py'),
-                   '--source-root', source_root]
-        if with_library:
-            command += ['--library', library]
-        for _, target in items:
-            command += ['--target', target]
-        label = 'tools' if with_library else 'bpf-codegen'
-        rc, text = invoke(command, run/'build'/f'{label}.gz', environment, timeout=None)
-        if rc:
-            raise RuntimeError(f'build {label}: {text[-2000:]}')
-        for name, target in items:
-            toolchain.install(target, build/name, source_root=source_root,
-                              library=library if with_library else None)
-    # Ninja builds each group's targets in parallel under the folder's lock.
-    # A compiler or linker failure stops before the next group starts.
-    build_group([item for item in tasks if item[1] == 'bpf-codegen'], False)
-    build_group([item for item in tasks if item[1] != 'bpf-codegen'], True)
+    command = [sys.executable, Path(toolchain.__file__).with_name('__main__.py'),
+               '--source-root', source_root, '--output', build]
+    for _, target in tasks:
+        command += ['--target', target]
+    rc, text = invoke(command, run/'build/tools.gz', environment, timeout=None)
+    if rc:
+        raise RuntimeError(f'build tools: {text[-2000:]}')
+    for name, target in tasks:
+        if name != target:
+            (build/target).replace(build/name)
+
 
 
 def prepare_scope_source(args, build, run, source):

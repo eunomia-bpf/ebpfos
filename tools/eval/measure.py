@@ -1003,8 +1003,6 @@ def publish_measurement(config, output, raw, rows, status, error, stage, definit
                   'The completed stages are published; unavailable later stages remain unknown.')
     lines += ['', 'Conclusion: '+conclusion, '']
     (report/'analysis.md').write_text('\n'.join(line.rstrip() for line in lines))
-    from tools.eval.function_table import refresh_after_receipt
-    refresh_after_receipt(ROOT)
     return 0 if status == 'passed' and receipt.get('runtime_status') != 'failed' and receipt.get('live_status') != 'failed' else 1
 
 

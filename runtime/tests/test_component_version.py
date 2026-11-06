@@ -51,7 +51,7 @@ def test_rebuilding_library_preserves_open_object_mapping(artifacts):
     with ComponentVersion(COMPONENT, work/'same.o', library=library) as version:
         inode = library.stat().st_ino
         build_library(library.parent, kernel_source=KERNEL)
-        assert library.stat().st_ino != inode
+        assert library.stat().st_ino == inode
         assert len(version.programs()) == 2
 
 

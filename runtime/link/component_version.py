@@ -6,7 +6,7 @@ import os
 import json
 from pathlib import Path
 import subprocess
-from tools.common import file_lock
+from tools import toolchain
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -15,24 +15,8 @@ def build_library(work, *, kernel_source=None):
     work = Path(work).resolve()
     kernel = Path(kernel_source).resolve() if kernel_source else ROOT/'kernel'
     work.mkdir(parents=True, exist_ok=True)
-    bpf = work/'libbpf'
-    bpf.mkdir(exist_ok=True)
-    archive = bpf/'libbpf.a'
     library = work/'libcomponent.so'
-    with file_lock(work/'build.lock'):
-        # SDK copies can retain timestamps older than objects from another SDK.
-        subprocess.run(['make', '-B', '-s', '-C', kernel/'tools/lib/bpf',
-                        'OUTPUT='+str(bpf)+'/', 'EXTRA_CFLAGS=-fPIC', str(archive)], check=True)
-        temporary = work/('libcomponent.'+str(os.getpid())+'.so')
-        subprocess.run(['clang-18', '-O2', '-g', '-std=gnu11', '-shared', '-fPIC',
-                        '-Wall', '-Wextra', '-Werror',
-                        '-I'+str(kernel/'tools/include/uapi'),
-                        '-I'+str(kernel/'include/uapi'),
-                        '-I'+str(kernel/'tools/lib'), ROOT/'runtime/link/component_version.c',
-                        ROOT/'runtime/link/kernel_rule.c', ROOT/'runtime/link/cgroup_rule.c',
-                        ROOT/'runtime/link/entry_bpf.c',
-                        archive, '-lelf', '-lz', '-lzstd', '-lpthread', '-o', temporary], check=True)
-        os.replace(temporary, library)
+    toolchain.install('libcomponent.so', library, kernel_source=kernel)
     return library
 
 

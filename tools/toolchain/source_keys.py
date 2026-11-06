@@ -27,7 +27,6 @@ class SourceKeys:
         self.tools = {}
         self.files = {}
         self.environments = {}
-        self.recipe_key = None
 
     def normalized(self, value):
         value = re.sub(r'/workspaces/store/toolchain/[0-9a-f]+/', '$TOOLCHAIN/', value)
@@ -108,15 +107,6 @@ class SourceKeys:
             result = dict(upstream=name, version=self.version, environment=[])
             self.tools[name] = result
             return result
-        from tools.eval.whole_image.cache import key
-        if self.recipe_key is None:
-            self.recipe_key = key(dict(source=toolchain.key(source_root=self.root),
-                recipe=self.normalized((self.work/'build.ninja').read_text())))
-        identity = key(dict(kind='tool-source-descriptor-v2', recipe=self.recipe_key, tool=name))
-        saved = self.cache.read(identity)
-        if saved is not None:
-            self.tools[name] = saved[0]
-            return saved[0]
         # A reused executable may leave this snapshot with no generated headers.
         # Ninja owns those prerequisites; materialize headers, never the tool.
         targets = subprocess.check_output(
@@ -142,6 +132,8 @@ class SourceKeys:
                     argv.pop(0)
                 while argv and argv[-1] in (':', '&&'):
                     argv.pop()
+                if argv and Path(argv[0]).name == 'ccache':
+                    argv.pop(0)  # A transparent launcher is not a pass flag.
         outputs = self.commands
         selected, pending, visited = [], ['bin/'+name], set()
         while pending:
@@ -213,5 +205,4 @@ class SourceKeys:
         result = dict(source=files, flags=flags, llvm=self.version,
                       environment=sorted(environment))
         self.tools[name] = result
-        self.cache.put(identity, result)
         return result

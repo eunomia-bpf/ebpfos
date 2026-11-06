@@ -1,5 +1,6 @@
 """Tools build in their CMake/Ninja folder: Ninja rebuilds only what changed."""
 import shutil
+from contextlib import closing
 from pathlib import Path
 import subprocess
 
@@ -57,15 +58,44 @@ def test_key_ignores_checkout_location(monkeypatch, tmp_path):
 
 
 def test_ninja_rebuilds_only_after_a_change(monkeypatch, tmp_path):
-    _, nested = helper_source(monkeypatch, tmp_path)
+    source, nested = helper_source(monkeypatch, tmp_path)
     built = toolchain.path('helper')
     assert subprocess.run([built]).returncode == 3
     stamp = built.stat().st_mtime_ns
     assert toolchain.path('helper') == built
     assert built.stat().st_mtime_ns == stamp
-    nested.write_text('#define VALUE 7\n')
+    from tools.toolchain.source_keys import SourceKeys
+    from tools.eval.whole_image.cache import Cache
+    with toolchain.configured() as work, closing(Cache(tmp_path/'records', tmp_path/'run')) as records:
+        def descriptor():
+            return SourceKeys(tmp_path, records, work=work).tool('helper')
+        monkeypatch.setattr(toolchain, 'key', lambda **kw: pytest.fail('whole-tree key used'))
+        initial = descriptor()
+        assert all(Path(command[0]).name != 'ccache' for command in initial['flags'])
+        (source.parent/'unrelated.py').write_text('unrelated = 1')
+        (source.parent/'unrelated.cpp').write_text('int unrelated;')
+        assert descriptor() == initial
+        nested.write_text('#define VALUE 3'+chr(10)+'// only a comment'+chr(10))
+    with toolchain.configured() as work, closing(Cache(tmp_path/'records', tmp_path/'run')) as records:
+        assert SourceKeys(tmp_path, records, work=work).tool('helper') == initial
+        nested.write_text('#define VALUE 7'+chr(10))
+    with toolchain.configured() as work, closing(Cache(tmp_path/'records', tmp_path/'run')) as records:
+        changed = SourceKeys(tmp_path, records, work=work).tool('helper')
+        assert changed != initial and changed['flags'] == initial['flags']
     assert toolchain.path('helper') == built
     assert subprocess.run([built]).returncode == 7
+    published = tmp_path/'published'
+    calls = []
+    build_many = toolchain._build_many
+    def batch(names, work):
+        calls.append(list(names))
+        return build_many(names, work)
+    monkeypatch.setattr(toolchain, '_build_many', batch)
+    assert toolchain.main(['--target', 'helper', '--target', 'helper-part.o',
+                           '--output', str(published)]) == 0
+    assert calls == [['helper', 'helper-part.o']]
+    assert subprocess.run([published/'helper']).returncode == 7
+    assert (published/'helper-part.o').is_file()
 
 
 def test_build_all_stops_at_the_first_failure(monkeypatch, tmp_path):

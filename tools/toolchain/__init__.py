@@ -138,6 +138,10 @@ def install(name, output, *, source_root=None, kernel_source=None, library=None,
     binary = path(name, source_root=source_root, kernel_source=kernel_source, library=library,
                   library_dir=library_dir, cxx=cxx, llvm_config=llvm_config,
                   clang_cpp_library=clang_cpp_library, bpf_source=bpf_source)
+    return _install(binary, output)
+
+
+def _install(binary, output):
     output = Path(output)
     if output.exists() and output.read_bytes() == binary.read_bytes():
         return False
@@ -187,4 +191,9 @@ def main(arguments=None):
                 names = sorted({line.strip()[4:] for line in query.splitlines()
                                 if line.strip().startswith('bin/')} | {'pahole'})
             _build_many(names, work)
+            if args.output is not None:
+                args.output.mkdir(parents=True, exist_ok=True)
+                for name in names:
+                    binary = work/'libbpf/libbpf.a' if name == 'libbpf' else work/'bin'/name
+                    _install(binary, args.output/name)
     return 0
