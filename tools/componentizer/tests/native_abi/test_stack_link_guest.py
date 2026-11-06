@@ -127,7 +127,11 @@ def test_stack_link(guest_arguments, tmp_path):
     additional = additional_symbols(args.kernel_build.resolve()/'vmlinux.symvers',
                                     args.kernel_build.resolve()/'Module.symvers',
                                     module/'sdk.symvers')
-    run_logged(['make', '-C', ROOT / 'kernel', 'O=' + str(args.kernel_build.resolve()), 'LLVM=-18', 'M=' + str(module),
+    make = ['make', '-C', ROOT / 'kernel', 'O=' + str(args.kernel_build.resolve()), 'LLVM=-18']
+    # A Native-only SDK has not built modules yet. Kbuild prepares its
+    # generated module linker script before the external fixture is linked.
+    run_logged([*make, 'modules_prepare'], out / 'module-prepare.log.gz', env=None)
+    run_logged([*make, 'M=' + str(module),
                 'KBUILD_EXTRA_SYMBOLS=' + str(additional), '-j2', 'KCFLAGS=' + ' '.join([*frontend, '-fpass-plugin=' + str(memory_contracts)]), 'modules'] + (['PAHOLE=' + str(args.pahole.resolve())] if args.pahole else []), out / ('module' + '.log.gz'), env=None)
     trace_setup = trace_finish = ''
     if args.trace_entry:
