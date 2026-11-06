@@ -177,7 +177,9 @@ class JobSourceSnapshot(unittest.TestCase):
                 ('1','producer',source,{'Done':{'result':{'Failed':1}}}),
                 ('2','ended',shared,{'Done':{'result':{'Failed':1}}}),
                 ('3','active',active,{'Running':{}}),
-                ('4','native-only',native_only,{'Done':{'result':{'Failed':1}}})]:
+                ('4','native-only',native_only,{'Done':{'result':{'Failed':1}}}),
+                ('5','accepted',shared,{'Done':{'result':'Success'}}),
+                ('6','removed',shared,None)]:
                 saved = home/key_/'trials'/'1'/'request.json'
                 saved.parent.mkdir(parents=True,exist_ok=True)
                 cohort = home/key_/'work'
@@ -189,9 +191,16 @@ class JobSourceSnapshot(unittest.TestCase):
                     spec['argv'] = ['--rung','02-network']
                     (saved.parent/'raw').mkdir()
                     (saved.parent/'raw/native-status.json').write_text('{"returncode":0}')
+                if key_ == 'active':
+                    spec['argv'] += ['--engine-image', str(home/'producer/work/native.o')]
                 saved.write_text(json.dumps(spec))
+                if status is None:
+                    continue  # Pueue no longer lists this finished job.
                 tasks[identity] = dict(label=key_,status=status,
                     command='python -m tools.jobs run '+str(saved))
+            pins = base/'pins'
+            pins.mkdir()
+            (pins/'cohort.json').write_text(json.dumps(dict(work=str(home/'native-only/work'))))
             with patch('tools.jobs.client',return_value=json.dumps(dict(tasks=tasks))):
                 scratch = home/'producer/work/build/frontend.bc'
                 scratch.parent.mkdir()
@@ -199,7 +208,9 @@ class JobSourceSnapshot(unittest.TestCase):
                 product = home/'producer/work/native.o'
                 product.write_bytes(b'retained Native product')
                 candidates = gc(home,dry_run=True)
-                self.assertIn(str(scratch), candidates)
+                self.assertNotIn(str(scratch), candidates)
+                self.assertIn(str(home/'accepted/work'), candidates)
+                self.assertIn(str(home/'removed/work'), candidates)
                 self.assertIn(str(shared.parent),candidates)
                 self.assertTrue(shared.exists())
                 gc(home)
@@ -211,7 +222,21 @@ class JobSourceSnapshot(unittest.TestCase):
             self.assertFalse((home/'ended/work').exists())
             self.assertTrue((home/'producer/work').exists())
             self.assertTrue(product.exists())
-            self.assertFalse(scratch.exists())
+            self.assertTrue(scratch.exists())
+            for key_ in ('ended', 'accepted', 'removed'):
+                self.assertFalse((home/key_/'work').exists())
+                self.assertTrue((home/key_/'trials/1/request.json').exists())
+            # Once its consumer drops the reference, even the latest producer
+            # is rebuildable; the shared unit store and receipt remain.
+            saved = home/'active/trials/1/request.json'
+            spec = json.loads(saved.read_text())
+            spec['argv'] = spec['argv'][:-2]
+            saved.write_text(json.dumps(spec))
+            with patch('tools.jobs.client', return_value=json.dumps(dict(tasks=tasks))):
+                gc(home)
+            self.assertFalse((home/'producer/work').exists())
+            self.assertTrue((home/'producer/trials/1/request.json').exists())
+            self.assertTrue((home/'native-only/work').exists())
             self.assertFalse((base/'scratch/producer').exists())
             self.assertTrue((base/'scratch/active').exists())
             # A light job can run on a node with4GiB available and3GiB free

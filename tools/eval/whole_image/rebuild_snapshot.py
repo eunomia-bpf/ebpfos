@@ -235,7 +235,7 @@ def snapshot(root, revision, destination, patches=(), kernel_patches=()):
 
 
 def gc(home=None, *, dry_run=False):
-    """Retain active jobs, completed producer stages and accepted rung results."""
+    """Retain live dependencies and pinned cohorts; retire ended job work."""
     from tools.eval.whole_image.cache import gc_guard
     from tools.jobs import HOME, client, task_request
     home = Path(home or HOME)
@@ -243,37 +243,29 @@ def gc(home=None, *, dry_run=False):
     removed = []
     with file_lock(home/'submit.lock'), gc_guard(store, exclusive=True):
         tasks = json.loads(client(home,'status','--json'))['tasks']
-        records, producers, kept = [], {}, []
-        for identity, task in tasks.items():
-            if not task.get('label'):
-                continue
-            request = task_request(task)
-            if not request.exists():
-                continue
+        records, kept = [], []
+        live_requests = {task_request(task): task for task in tasks.values()
+                         if task.get('label')}
+        # Removed Pueue tasks still have receipts and rebuildable work. Walk
+        # requests rather than keeping their orphaned folders forever.
+        for request in home.glob('*/trials/*/request.json'):
             spec = json.loads(request.read_text())
-            argv = spec.get('argv',[])
+            argv = spec.get('argv', [])
             def argument(name, default):
                 return Path(argv[argv.index('--'+name)+1]) if '--'+name in argv else default
-            work = argument('work',home/spec['key']/'work')
-            raw = argument('raw',request.parent/'raw')
-            active = 'Done' not in task['status']
+            work = argument('work', home/spec['key']/'work')
+            raw = argument('raw', request.parent/'raw')
+            task = live_requests.get(request)
+            active = task is not None and 'Done' not in task['status']
             with (home/spec['key']/'run.lock').open('a') as lock:
                 try:
-                    fcntl.flock(lock,fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
                 except BlockingIOError:
                     active = True
-            success = isinstance(task['status'],dict) and task['status'].get('Done',{}).get('result') == 'Success'
-            record = dict(spec=spec,work=work,raw=raw,request=request,active=active)
+            record = dict(spec=spec, work=work, raw=raw, request=request, active=active)
             records.append(record)
-            if active or (success and argv and '--to' not in argv):
+            if active:
                 kept.append(record)
-            if argv and '--resume-at' not in argv:
-                rung = argv[argv.index('--rung')+1]
-                for stage in ('native', 'compile'):
-                    status = raw/(stage+'-status.json')
-                    if status.exists() and not json.loads(status.read_text())['returncode']:
-                        producers[rung, stage] = record
-        kept.extend(producers.values())
         def paths(value):
             if isinstance(value,dict):
                 for child in value.values(): yield from paths(child)
@@ -283,17 +275,8 @@ def gc(home=None, *, dry_run=False):
                 value = value.split('=',1)[-1]
                 if value.startswith('/'): yield Path(value)
         protected = {record['work'] for record in kept}
-        active_paths = {path for record in records if record['active']
-                        for path in paths(record['spec'])}
         for record in kept:
-            protected.update(paths(dict(record['spec'],scratch=None)))
-            shared = record['raw']/'shared-native.json'
-            if shared.exists():
-                dependencies = json.loads(shared.read_text())
-                protected.update(paths(dependencies))
-                command = Path(dependencies['work']).parent/'raw/native-command.json'
-                if command.exists():
-                    protected.update(paths(json.loads(command.read_text())))
+            protected.update(paths(dict(record['spec'], scratch=None)))
         for pin in (store/'pins').glob('*.json'):
             protected.update(paths(json.loads(pin.read_text())))
         def pinned(path):
@@ -305,6 +288,13 @@ def gc(home=None, *, dry_run=False):
             for record in records:
                 if record['work'] == home/record['spec']['key']/'work' and pinned(record['work']):
                     protected.update(paths(dict(record['spec'],scratch=None)))
+                    shared = record['raw']/'shared-native.json'
+                    if shared.exists():
+                        dependencies = json.loads(shared.read_text())
+                        protected.update(paths(dependencies))
+                        command = Path(dependencies['work']).parent/'raw/native-command.json'
+                        if command.exists():
+                            protected.update(paths(json.loads(command.read_text())))
             if len(protected) == before:
                 break
         candidates = list((store/'snapshots').glob('*/source-state.json'))
@@ -315,30 +305,6 @@ def gc(home=None, *, dry_run=False):
             if path.exists() and not pinned(path):
                 removed.append(str(path))
                 if not dry_run: discard(path)
-        # Once Source and pools are retained, later stages consume products,
-        # not Kbuild's duplicate frontend dumps or pre-pool BPF/IR scratch.
-        retired_work = set()
-        for record in records:
-            if record['active']:
-                continue
-            statuses = [record['raw']/(stage+'-status.json') for stage in ('compile', 'pools')]
-            if not all(path.exists() and not json.loads(path.read_text())['returncode']
-                       for path in statuses):
-                continue
-            work = record['work']
-            if work in retired_work:
-                continue
-            if any(path == work or path.is_relative_to(work) for path in active_paths):
-                continue
-            retired_work.add(work)
-            scratch = (path for path in (work/'build').rglob('*') if path.is_file()
-                       and (path.suffix in ('.bc', '.ll', '.i', '.s') or path.name.endswith('.opt.yaml')))
-            from itertools import chain
-            for path in chain(scratch, (work/'compiled').glob('*/program.o'),
-                              (work/'compiled').glob('*/source.bc')):
-                if not pinned(path):
-                    removed.append(str(path))
-                    if not dry_run: path.unlink(missing_ok=True)
         for blob in (store/'snapshot-files').glob('*/*'):
             if blob.is_file() and blob.stat().st_nlink == 1:
                 removed.append(str(blob))
