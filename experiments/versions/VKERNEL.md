@@ -47,12 +47,12 @@ Validation: correct branches and clean starting trees; donor ancestry and whites
 | store/snapshots/752954ecf8a83234e6d032f9af152084efbbed39faecbfb2b7098b157e6dc6fc/source/kernel | Clean81; preserve active31 and pinned32 |
 | store/snapshots/ea568bb826991d85fe51093870f932c8df0521dd455db5370f1f99c40d426297/source/kernel | Manifest cac0f6b114976b2f9f204e91ceb560261b8229de; retained task3 lineage |
 | store/engines/callx-81cbe1a0/snapshot/source/kernel | 030a plus callx patch; diagnostic/failed-run requests cite it; keep |
-| nums-inputs/build/runtime-source-ftrace | Kept retained-components/config.json:306 cites it; keep |
-| uc1-inputs/stock-source | Kept uc1-specialized/config.json:74,stock-build.json:5 cite it; keep |
-| uc1-inputs/codegen/kernel-source | Declared af64aef8427a36e96eb2b1fa9ee3165cfee23129; e2-whole-chain/config.json:31 cites it; keep |
-| uc2-inputs/validator-current/kernel-source | Kept real-bug CSVs cite it; keep |
-| .agent-state/dedup2-check-tests/62b8d1623c25c36b8670d27ba4101ec254fb699c/kernel | Partial snapshot, parent gitlink cac0f6b114; archival citation scan pending |
-| .agent-state/dedup2-check-settings/293f124c1f4eb6ec6555ee68a1fad85649237d6a/kernel | Partial snapshot, parent gitlink9fd47abf4; archival citation scan pending |
+| nums-inputs/build/runtime-source-ftrace | Kept retained-components/config.json:306 cites it; archived, original citation alias preserved |
+| uc1-inputs/stock-source | Kept uc1-specialized/config.json:74,stock-build.json:5 cite it; archived, original citation alias preserved |
+| uc1-inputs/codegen/kernel-source | Declared af64aef8427a36e96eb2b1fa9ee3165cfee23129; e2-whole-chain/config.json:31 cites it; archived, original citation alias preserved |
+| uc2-inputs/validator-current/kernel-source | Kept real-bug CSVs cite it; archived, original citation alias preserved |
+| .agent-state/dedup2-check-tests/62b8d1623c25c36b8670d27ba4101ec254fb699c/kernel | Partial snapshot, parent gitlink cac0f6b114; archived, unreferenced original path removed |
+| .agent-state/dedup2-check-settings/293f124c1f4eb6ec6555ee68a1fad85649237d6a/kernel | Partial snapshot, parent gitlink9fd47abf4; archived, original citation alias preserved |
 | rung1-inputs/build/rung4-export-source/native-entry-source | Cited nine-file rung4/6 overlay; keep |
 | ptview-inputs/overlay | Preserve kept view-image lineage |
 | .agent-state/assistant/dirty-deleted-20261105/kernel-initial | Saved original changes; keep |
@@ -82,3 +82,23 @@ Expand each suffix as /workspaces/GROUP-inputs/SUFFIX/native.bzImage; dot means 
 | uc2 | validator-current |
 
 Also preserve rung1/06-full/native-symbols/native49-no-btf.bzImage (failed qualification), ptview-inputs/bzImage (marker765d0570f91dbc992406fa83b8534f383e6f3583), ptview-pcid-inputs/bzImage and perf-inputs/2026-11-02-rung1/view/bzImage (markerf49e4002861a9e364005abf5bbb3a8ec94350035; local patches unresolved).
+
+
+## Completed archival and REPRO handoff
+
+At2026-11-06T01:07:31Z, the six source trees marked archived above moved into `/workspaces/.agent-state/claude/version-removed-20261105/VKERNEL/` followed by their original absolute paths. Five original paths resolve to those archived trees; the unreferenced dedup2-check-tests kernel path was removed. These are historical receipt inputs, not additional development sources. No source bytes were deleted.
+
+Before moving: live process cwd/fd/command paths and all queue request metadata had no consumers of the six roots. A targeted scan of125268 metadata/result files found three external settings references, whose absolute paths remain valid through its archive alias. Four full-source roots also retain the tracked citations listed above. No running or stashed job was stopped or changed.
+
+After moving: all six entry/file/byte counts, symbolic-link spellings and resolution states, root mode/uid/gid/mtime match their recorded before state. Both partial snapshots retain their33 preexisting broken links unchanged. All four full sources retain readable Makefiles and JIT sources. Exact roots, evidence and before/after summaries are in `VKERNEL/{cleanup-manifest.md,source-before.jsonl,source-after.jsonl}` under the removal directory. Initial partial-tree tar backups have readable Makefiles. The bis wrapper is a canonical source alias and remains unchanged.
+
+Canonical source, active/protected store snapshots, callx diagnostic engine, rung6 overlay and all kept results/images are preserved. VTOOLS owns compiler/toolchain cleanup; its files and other lanes' source edits were not included in these commits.
+
+Published `/workspaces/.agent-state/claude/version-ready.md` selects exactly:
+
+- Repository: `627c951ba5f3e6159ef3bab6f787e7bd8eb69d10`.
+- Kernel: `8c4e45075c52f4533980ffc1257f278d74049dd6`.
+- Toolchain campaign key: `8f095c155286eaee1c805e769cd431a5a5b4ae4cc84851cea6461ebcee8ea650`.
+- Flags: `{}`; `LLVM_BPF_SOURCE=auto`; LLVM18.1.3. No CPU-v3 diagnostic override or private exporter/compiler.
+
+The key was recomputed after the pin landed. The pushed parent tree names the pushed kernel. The ready record instructs REPRO to capture that Git commit without dirty patches, use the matching pipeline, and run queued rung1 A/B then rungs2-6. Later documentation-only archival records do not retarget this selected execution version. A/B acceptance remains pending, and any regression is fixed forward. No passing outcome is inferred from this handoff.
