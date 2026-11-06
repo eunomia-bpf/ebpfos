@@ -125,15 +125,34 @@
 +      if(found==records.end())continue;
 --- a/tools/componentizer/native_set/static_data_identity.h
 +++ b/tools/componentizer/native_set/static_data_identity.h
-@@ -4,0 +5 @@
+@@ -3,0 +4 @@
++#include "llvm/DebugInfo/DWARF/DWARFContext.h"
+@@ -4,0 +6 @@
 +#include <memory>
-@@ -22,0 +24,6 @@
+@@ -21,0 +24,2 @@
++  std::optional<llvm::object::OwningBinary<llvm::object::ObjectFile>> nativeImage;
++  mutable std::unique_ptr<llvm::DWARFContext> debugInfo;
+@@ -22,0 +27,12 @@
 +  static const StaticDataIdentities &read(const char *path) {
 +    static std::map<std::string,std::unique_ptr<StaticDataIdentities>> images;
 +    auto &image=images[path ? path : ""];
 +    if(!image)image=std::make_unique<StaticDataIdentities>(path);
 +    return *image;
 +  }
++  const auto *image() const { return nativeImage ? &*nativeImage : nullptr; }
++  llvm::DWARFContext *dwarf() const {
++    if(!nativeImage)return nullptr;
++    if(!debugInfo)debugInfo=llvm::DWARFContext::create(*nativeImage->getBinary());
++    return debugInfo.get();
++  }
+@@ -26,3 +42,4 @@
+-    auto image=object::ObjectFile::createObjectFile(path);
+-    if(!image){consumeError(image.takeError());return;}
+-    auto *elf=dyn_cast<object::ELFObjectFileBase>(image->getBinary());
++    auto object=object::ObjectFile::createObjectFile(path);
++    if(!object){consumeError(object.takeError());return;}
++    nativeImage.emplace(std::move(*object));
++    auto *elf=dyn_cast<object::ELFObjectFileBase>(nativeImage->getBinary());
 --- a/tools/componentizer/native_set/native_symbol_relocations.h
 +++ b/tools/componentizer/native_set/native_symbol_relocations.h
 @@ -17 +17 @@
@@ -171,6 +190,13 @@
 +  auto &image=*ebpfos::BTF::read(path);if(!image.data)return 0;
 --- a/tools/componentizer/native_set/source_static_variables.h
 +++ b/tools/componentizer/native_set/source_static_variables.h
+@@ -513,3 +513,3 @@
+-    auto object=object::ObjectFile::createObjectFile(path);
+-    if(!object){consumeError(object.takeError());return;}
+-    auto context=DWARFContext::create(*object->getBinary());
++    const auto &image=StaticDataIdentities::read(path);
++    const auto *object=image.image();if(!object)return;
++    auto *context=image.dwarf();
 @@ -518,0 +519,6 @@
 +    std::set<std::string> requestedUnits;
 +    bool allUnits=false;
