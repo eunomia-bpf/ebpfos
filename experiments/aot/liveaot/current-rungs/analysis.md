@@ -2698,3 +2698,26 @@ The Nov-4 row uses `plt-inputs/timing/current` kernels with the Oct-30
 `entry_link_source` fixture and a busybox-only workload. It establishes the
 rule-ABI classification only: that pair's native image rejects `hex_to_bin`,
 so `during.bin` equals `before.bin` and no live-replacement pass is claimed.
+
+
+## Current-kernel finite AOT view, 2026-11-06
+
+The retained finite LIVEAOT manifest is relinked by tools.aot.build --link-only
+against Native kernel 8752fd5b818cd94165a4feae23d3c6a9118397f4,
+using the current shared encoder and Kbuild directory. The retained manifest
+and its compiled objects are unchanged. The resulting diagnostic AOT image
+and configuration are under results/function-current-scoped; no whole-image
+Source compilation or campaign acceptance is claimed.
+
+The current-main test rebuilds its observer against that SDK, uses the
+current shared loader and initramfs inputs, and observes continuing worker
+and peer streams during publication and rollback. Configured BusyBox and
+virtio workload comparisons remain enabled. The generated aot-view row in
+[the function table](../../../../docs/function-status.md) owns the verdict;
+raw output is results/function-current-scoped/aot-view.
+
+This resolves the old scoped-loader ABI mismatch on the finite control.
+It does not establish whole-image live replacement. The existing per-scope
+container check additionally requires namespaces, ext4, overlayfs and a JIT
+ovl_fsync; those features are absent from this diagnostic Native configuration.
+Its matching retained function configuration must be refreshed separately.
