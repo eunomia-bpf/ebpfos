@@ -32,6 +32,7 @@ def main():
 
     sys.path.insert(0, str(args.source_root))
     from tools.aot.rung import prepare_tools
+    from tools.aot.build_export import build as build_export
     from tools.componentizer.whole_kernel.compile_source import compile_source
     from tools.aot.census import prepare
     from tools.aot.prepare_image_inputs import prepare as bind
@@ -40,6 +41,7 @@ def main():
     raw = out/'prepare'
     raw.mkdir(exist_ok=True)
     compiler = prepare_tools(out, raw, source_root=args.source_root)
+    build_export(args.source_root/'kernel', out/'exporter')
     # One selected extraction uses the production Source cache and lowering.
     compile_source(native/'linked-ir.bc', compiler, native/'native.vmlinux',
         out/'compiled', jobs=1, unit_source_root=args.source_root,
