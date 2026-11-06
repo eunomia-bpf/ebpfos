@@ -11,6 +11,7 @@ import shlex
 import pytest
 from tools.kvm_guest import guest
 from tools import toolchain
+from tools.common import run_logged
 
 
 @pytest.mark.guest
@@ -165,6 +166,26 @@ def test_generated_operations(request,tmp_path,mode):
         for directory in (['image'] if constant_results else ['image','bad-image','conflict-image'] if mode in ('image','callbacks','contexts','prototypes','unions','nulls') else ['image','missing-target-image','bad-target-image'] if mode=='bindings' else ['image']):
             for path in (inputs/directory).iterdir():
                 if path.is_file():files[directory+'/'+path.name]=path
+
+    kernel_build = os.environ.get('RT_KERNEL_BUILD')
+    if kernel_build:
+        root = Path(__file__).resolve().parents[2]
+        build = Path(kernel_build).resolve()
+        module = tmp_path/'fixture'
+        module.mkdir()
+        # Retain the fixture recipe's case flags, but rebuild its C ABI
+        # against the selected image SDK rather than reusing another .ko.
+        (module/'Makefile').write_bytes((inputs/'Makefile').read_bytes())
+        (module/'operations_entry_body.c').write_bytes(
+            Path(__file__).with_name('operations_entry_fixture.c').read_bytes())
+        command = ['make', '-C', root/'kernel', 'O='+str(build),
+                   'LLVM=-18', 'M='+str(module),
+                   'KBUILD_EXTRA_SYMBOLS='+str(build/'vmlinux.symvers'),
+                   'KCFLAGS=-I'+str(root/'kernel/kernel/ebpfos'), 'modules']
+        if os.environ.get('RT_NATIVE_PAHOLE'):
+            command.append('PAHOLE='+os.environ['RT_NATIVE_PAHOLE'])
+        run_logged(command, raw/'module.log.gz', env=None)
+        files['fixture.ko'] = module/'operations_entry_fixture.ko'
 
     if initializer_view:files['syscall.o']=inputs/('syscall-table.o' if syscall_table else 'syscall.o')
     if syscall_table:

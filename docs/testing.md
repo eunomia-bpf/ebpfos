@@ -197,6 +197,13 @@ checks use the shared CMake `image-link` target from the current checkout and
 kernel UAPI, as do the per-scope and BTF publication checks by default. A loader
 binary retained beside an image is not the client under test.
 
+Generated-operations checks can also receive `RT_KERNEL_BUILD` for the
+selected image SDK and `RT_NATIVE_PAHOLE` for its BTF encoder. They rebuild
+the fixture from current source using the retained Makefile's case flags,
+rather than transporting a module built for another kernel configuration.
+Split BTF rebasing does not repair a different `struct module` C layout.
+
+
 The retained live controls use different image pairs. For `aot-entry`, set
 `EBPFOS_LIVEAOT_CONFIG=/workspaces/TEST-inputs/live-entry-control.json`. For
 `runtime-view` and `aot-view`, set
