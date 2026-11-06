@@ -20,16 +20,18 @@ class CompileResults:
             self.dependencies[path] = identity
             return path.name, identity
 
-        def settings(passes):
+        def settings(passes, binaries):
             environment = (runner.lowering_environment(build, passes)
-                           if hasattr(runner, 'lowering_environment') else runner.environment())
+                           if passes is not None and hasattr(runner, 'lowering_environment') else runner.environment())
+            if hasattr(self.cache, 'stage_environment'):
+                environment = self.cache.stage_environment(environment, binaries)
             return {name: binary(value)[1] if Path(value).is_file() else value
                     for name, value in environment.items()
                     if name.startswith(('EBPFOS_', 'P_X86_'))}
         opt = binary(shutil.which('opt-18'))
         pipeline = [dict(stage=stage, binary=opt,
                          plugins=[binary(build/(name+'.so')) for name in plugins],
-                         passes=passes, environment=settings(passes))
+                         passes=passes, environment=settings(passes, [build/(name+'.so') for name in plugins]))
                     for stage, plugins, passes in self.stages]
         # A terminal result owns both the ELF and its retained IR. Earlier
         # receipts saved types.bc even when later passes changed the program,
@@ -38,6 +40,9 @@ class CompileResults:
                                            else shutil.which('llc-18')),
                              retained_ir_stage=self.stages[-1][0],
                              argv=getattr(runner,'codegen_flags',lambda:['-mtriple=bpf','-mcpu=v3','-filetype=obj'])()))
+        if hasattr(self.cache, 'stage_environment'):
+            pipeline[-1]['environment'] = settings(None, [
+                runner.codegen_binary(build) if hasattr(runner, 'codegen_binary') else shutil.which('llc-18')])
         # Lowering consumes the actual IR, plugins, BTF/settings and LLVM.
         # The verifier image and loader's static archive enter the load key;
         # they are not read by opt/llc and cannot change this saved output.

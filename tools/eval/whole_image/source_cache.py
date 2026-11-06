@@ -71,6 +71,10 @@ class SourceCache(Cache):
                 self.counts['unit_lock_wait_seconds'] += time.monotonic()-started
             yield
 
+    def stage_environment(self, environment, binaries):
+        used = {name for path in binaries for name in self.tool(Path(path).name)['environment']}
+        return {name:value for name,value in environment.items() if name in used}
+
     def command(self, recipe, argv, *args, **kwargs):
         if recipe['kind'].startswith('lower/'):
             tools = [Path(str(argv[0])).name]
