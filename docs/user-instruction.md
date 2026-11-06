@@ -1557,3 +1557,7 @@ Recorded 2026-11-06. The coordinator measured Source: the Workspace's 16 cores a
 > 重点是确保功能往前推进是吧? 怎么加速?
 
 Recorded 2026-11-06. The 70% framework-code target and its hourly count are removed; approved duplicate-code cleanups (REVIEW-111, 114, 117) were withdrawn (114 had already landed as 38ac5bf84a). All lane time goes to function rows: rung 1 Source, A and B first.
+
+> 只要编译器和内核没改，Source 几分钟就能恢复，每一轮修复从几小时缩到几十分钟。编译器和内核改了是不是很多也不应该重新编译
+
+Recorded 2026-11-06. A kernel change recompiles only the units whose bytes change; a compiler change reruns only the changed stage, and later stages restore wherever its output bytes are unchanged. Today a kernel change still invalidates every unit, because units embed the store/native/<identity>/build and store/kernel/<tree id>/ paths, and every verifier fix is a kernel change. REPRO makes unit bytes independent of those paths; SPEED proves the compiler-side cutoff.
