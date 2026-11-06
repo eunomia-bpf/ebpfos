@@ -42,10 +42,7 @@ def test_component_object_keeps_entries_and_private_members(tmp_path):
         storage=['opt-18', '-passes=verify', '{input}', '-o', '{output}'],
         driver=toolchain.path('test-whole_kernel-batch_driver'), packager=toolchain.path('test-component_link-native_component'))
     catalog = Components(dict(components=[component]))
-    with patch('tools.kvm_guest.available_memory_gib', side_effect=[12, 11, 12]), \
-         patch('tools.kvm_guest.time.sleep') as memory_wait:
-        entries, native = compile_catalog(catalog, ir, output, **options)
-    memory_wait.assert_called_once_with(10)
+    entries, native = compile_catalog(catalog, ir, output, **options)
     assert len(entries) == 2 and len({entry['object'] for entry in entries}) == 1
     assert not native
     sections = subprocess.check_output(['llvm-readelf-18', '-SW', entries[0]['object']], text=True)

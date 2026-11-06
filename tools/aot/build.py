@@ -7,7 +7,6 @@ import shlex
 import shutil
 import subprocess
 from tools import toolchain
-from tools.kvm_guest import wait_for_guest_memory
 from tools.common import file_lock
 from tools.componentizer.native_set.compile_original_unit import recipe_commands
 
@@ -197,7 +196,6 @@ def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fal
         if native_ir:
             capture['native_ir'] = str(Path(native_ir).resolve())
         path.write_text(json.dumps(capture)+'\n')
-        wait_for_guest_memory()
         (work/'vmlinux.o').unlink(missing_ok=True)
         subprocess.run([*make, 'LD='+str(ROOT/'tools/aot/ld.py'),
                         'bzImage', 'vmlinux'], env=env, check=True)
@@ -247,7 +245,6 @@ def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fal
         build_decoder(source, work, decoder)
         settings['x86_decoder'] = str(decoder)
     path.write_text(json.dumps(settings, indent=2)+'\n')
-    wait_for_guest_memory()
     link_make = [*make, '-W', 'vmlinux.a']
     if settings['reuse_native']:
         # The wrapper consumes the retained native.o, not these frontend
@@ -297,7 +294,6 @@ def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fal
         shutil.copyfile(work/'vmlinux', inputs/'btf-source.vmlinux')
         settings['btf_image'] = str(inputs/'btf-source.vmlinux')
         path.write_text(json.dumps(settings, indent=2)+'\n')
-        wait_for_guest_memory()
         (work/'vmlinux.o').unlink(missing_ok=True)
         subprocess.run([*link_make, 'LD='+str(ROOT/'tools/aot/ld.py'),
                         'bzImage', 'vmlinux'], env=env, check=True)

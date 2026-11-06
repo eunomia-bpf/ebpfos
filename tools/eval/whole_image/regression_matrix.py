@@ -107,7 +107,7 @@ def archived_orchestration(name):
     text = source.read_text()
     # Only orchestration is overlaid; the archived compiler is untouched.
     text = text.replace('tools.eval.whole_image', 'tools.whole_image')
-    for helper in ('function_selection.py', 'scratch_space.py', 'cache_budget.py'):
+    for helper in ('function_selection.py', 'scratch_space.py'):
         text = text.replace('tools/eval/whole_image/' + helper, 'tools/whole_image/' + helper)
     text = text.replace('tools/eval/whole_image', 'archive/experiments/wk-whole-kernel')
     text = text.replace('Path(__file__).resolve().parents[3]',
@@ -137,7 +137,7 @@ def framework(config,work):
         # Only diagnostic selection/orchestration is overlaid; product sources
         # remain the exact entry-framework archive consumed by the fresh census.
         overlays=['experiments/wk-whole-kernel/run.py','experiments/wk-whole-kernel/report.py','experiments/wk-whole-kernel/cache.py','tools/whole_image/function_selection.py',
-                  'tools/whole_image/scratch_space.py','tools/whole_image/cache_budget.py',
+                  'tools/whole_image/scratch_space.py',
                   'tools/whole_image/work_pool.py']
         for name in overlays:
             p=target/name;p.parent.mkdir(parents=True,exist_ok=True)
@@ -158,7 +158,7 @@ def framework(config,work):
     # Carry already-verified batch resource/selection repairs into a resumed
     # archived framework; its product compiler/runtime sources stay frozen.
     for name in ['experiments/wk-whole-kernel/run.py','experiments/wk-whole-kernel/report.py','experiments/wk-whole-kernel/cache.py','tools/whole_image/function_selection.py',
-                 'tools/whole_image/scratch_space.py','tools/whole_image/cache_budget.py',
+                 'tools/whole_image/scratch_space.py',
                  'tools/whole_image/work_pool.py']:
         (target/name).parent.mkdir(parents=True,exist_ok=True)
         (target/name).write_text(archived_orchestration('tools/eval/whole_image/' + Path(name).name))

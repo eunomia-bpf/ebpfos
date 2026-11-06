@@ -42,7 +42,6 @@ if source.stem.startswith('failed'):
     sources = [tmp_path/(name+'.bc') for name in ('failed-first', 'independent', 'failed-last')]
     for source in sources:source.write_bytes(b'controller test input, not executable IR')
     native = tmp_path/'native';native.write_bytes(b'controller native input')
-    monkeypatch.setattr(producer, 'wait_for_guest_memory', lambda *args: None)
     monkeypatch.setattr(runner, 'stages', lambda *args: [])
     def lower(compiler, source, folder, logs, stages):
         obj = folder/'program.o';obj.write_bytes(b'controller result, not executable code')
@@ -100,7 +99,6 @@ with (out/'functions-0.tsv').open('w') as stream:
                (('first', 'second') if multiple_modules else ('source',))]
     for source in sources:source.write_bytes(b'source fixture')
     release = threading.Event()
-    monkeypatch.setattr(producer, 'wait_for_guest_memory', lambda *args: None)
     monkeypatch.setattr(runner, 'stages', lambda *args: [])
     def lower(compiler, source, folder, logs, stages):
         if folder.name in ('0', '0_0'):
@@ -415,7 +413,6 @@ with (out/'functions-0.tsv').open('w') as stream:
             if self.submitted == 3: queued.set()
             return future
     monkeypatch.setattr(producer, 'ThreadPoolExecutor', Queue)
-    monkeypatch.setattr(producer, 'wait_for_guest_memory', lambda *args: None)
     monkeypatch.setattr(runner, 'stages', lambda *args: [])
     def lower(compiler, source, folder, logs, stages):
         assert release.wait(10), 'test fixture worker was not released'

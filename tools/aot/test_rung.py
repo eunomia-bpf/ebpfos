@@ -153,15 +153,10 @@ def test_rung_enables_requested_features_in_kernel_kconfig(tmp_path, level):
 
 
 def test_compile_to_load_recipe_consumes_current_outputs(tmp_path, monkeypatch):
-    from tools import kvm_guest
-    waits = []
-    monkeypatch.setattr(kvm_guest, 'wait_for_guest_memory',
-                        lambda label, **options: waits.append(options['minimum']))
     monkeypatch.setattr('tools.eval.measure.memory_record', lambda *args: None)
     small = tmp_path/'small'
     small.mkdir()
     run_step(small, 'control', [sys.executable, '-c', 'pass'])
-    assert waits == []
     work = tmp_path/'build'
     work.mkdir()
     blocker = tmp_path/'unavailable'
@@ -196,12 +191,10 @@ def test_compile_to_load_recipe_consumes_current_outputs(tmp_path, monkeypatch):
         test_rung_source_compiles_and_loads(tmp_path, ['--config', str(config),
                                                    '--out', str(tmp_path/'raw')], 1)
     assert calls.read_text() == 'compile\n'
-    assert waits == [12, 12]
     blocker.unlink()
     test_rung_source_compiles_and_loads(tmp_path, ['--config', str(config),
                                                '--out', str(tmp_path/'raw')], 1)
     assert calls.read_text() == 'compile\n'
-    assert waits == [12, 12, 12]
     previous = tmp_path/'raw/compile-fixture/1-previous-000/1-status.json'
     assert json.loads(previous.read_text())['returncode'] == 7
     assert not boots
@@ -209,7 +202,6 @@ def test_compile_to_load_recipe_consumes_current_outputs(tmp_path, monkeypatch):
     test_rung_aot_boot_matches_native(tmp_path, ['--config', str(config),
                                               '--out', str(tmp_path/'raw')], 1)
     assert len(boots) == 1
-    assert waits == [12, 12, 12, 12]
 
 
 @pytest.mark.parametrize('timed', [False, True])
@@ -436,7 +428,6 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
     (retained/'native.o').write_bytes(b'retained source input')
     (retained/'native-kcflags.txt').write_text('-ffunction-sections\n')
     (retained/'counts.json').write_text('{}')
-    monkeypatch.setattr(build, 'wait_for_guest_memory', lambda: None)
     build.build(source, prepared, retained, prepared/'.config', link_only=True)
     assert subprocess.check_output(['ar', 't', early/'lib.a']) == b'member.o\n'
     assert not (prepared/'vmlinux.a').exists()
@@ -499,7 +490,6 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
                                      native_ir=str(captured/'linked-ir.bc'))))
     monkeypatch.chdir(native_work)
     monkeypatch.setenv('AOTLINK_CONFIG', str(config))
-    monkeypatch.setattr(ld, 'wait_for_guest_memory', lambda: None)
     monkeypatch.setattr(sys, 'argv', ['ld.py', '-r', '-o', 'vmlinux.o', *map(str, objects)])
     assert ld.main() == 0
     lto_input = subprocess.check_output(['llvm-dis-18', captured/'linked-ir.preopt.bc', '-o', '-'], text=True)

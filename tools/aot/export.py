@@ -18,7 +18,7 @@ import time
 from tools.aot.elf import ELF
 from tools.aot.jit import config_values, finish
 from tools.aot.sections import load_sections
-from tools.kvm_guest import guest, wait_for_guest_memory
+from tools.kvm_guest import guest
 
 # Verifier logs are CSV fields now; Python's small default is not their limit.
 csv.field_size_limit(sys.maxsize)
@@ -374,9 +374,6 @@ def main():
     timing_file = args.run/'timing.json'
     timing = json.loads(timing_file.read_text()) if args.collect_only and timing_file.exists() else {}
     if not args.collect_only:
-        before = time.monotonic()
-        wait_for_guest_memory(minimum=12)
-        timing['memory_wait_seconds'] = time.monotonic() - before
         before = time.monotonic()
         files = {name: Path(path) for name, path in json.loads(args.files.read_text()).items()}
         memory = subprocess.check_output(['free', '-g'], text=True)

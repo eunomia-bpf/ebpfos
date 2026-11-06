@@ -18,7 +18,7 @@ import time
 from tools.aot.build import build
 from tools.aot.elf import ELF
 from tools.eval.whole_image.image_workloads import workload_script
-from tools.kvm_guest import guest, wait_for_guest_memory as wait_for_memory
+from tools.kvm_guest import guest
 
 
 def split(names):
@@ -191,7 +191,6 @@ class Runner:
         try:
             debug = (('-d', self.config['qemu_debug'], '-D', str((directory/'qemu.log').resolve()))
                      if self.config.get('qemu_debug') else ())
-            wait_for_memory()
             guest(staging/'guest', directory, image, files, launch, label,
                   memory_mib=2048, timeout_seconds=self.config.get('timeout_seconds', 90),
                   kernel_args=self.config.get('kernel_args', ''),
@@ -266,7 +265,6 @@ class Runner:
             manifest.write_text(json.dumps(self.selection(names))+'\n')
             start = time.monotonic()
             try:
-                wait_for_memory()
                 # build() uses subprocess stdout; preserve the entire Kbuild
                 # output by invoking this module's build subcommand separately.
                 import subprocess

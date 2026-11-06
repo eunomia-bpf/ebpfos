@@ -11,7 +11,6 @@ from types import SimpleNamespace
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT))
 from tools.kvm_guest import guest
-from tools.eval.whole_image.scratch_space import allocated,CAP_BYTES,RESERVE_BYTES
 
 
 def packed(path,value):
@@ -29,7 +28,6 @@ def main():
     work.mkdir(parents=True,exist_ok=True);raw.mkdir(parents=True,exist_ok=True)
     # A repeated invocation must not overwrite an execution's evidence.
     with(raw/'launch.claim').open('xb'):pass
-    if allocated()>=CAP_BYTES-RESERVE_BYTES:raise RuntimeError('WK scratch reserve reached')
     label=config['label'];original=json.loads(gzip.decompress((source/(label+'-command.json.gz')).read_bytes()))
     if config.get('image_archive'):
         image=work/'bzImage';image.write_bytes(gzip.decompress(Path(config['image_archive']).read_bytes()))

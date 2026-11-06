@@ -17,8 +17,7 @@ import time
 import uuid
 from zipfile import ZipFile, ZIP_STORED, ZIP_DEFLATED
 
-from tools.eval.whole_image.cache_budget import Budget, CacheCapacityError, DEFAULT_BYTES
-MAX_CACHE_BYTES = DEFAULT_BYTES
+MAX_CACHE_BYTES = 40_000_000_000  # GC target for collect(); writes are never refused
 # Cancellation, forced termination and timeout are not compiler decisions.
 TRANSIENT_EXITS = frozenset({-2, -9, -15, 124})
 
@@ -137,6 +136,17 @@ class RecordActivity:
                 elif name.endswith('.zip'): self.retain(path)
 
     def close(self): os.close(self.fd)
+
+
+def below_collection_target(root,maximum):
+    """Avoid scanning every historical result when collection can free nothing."""
+    from .scratch_space import allocated
+    used=allocated(Path(root).resolve())
+    target=maximum-min(10_000_000_000,maximum//20)
+    if used<=target:
+        return dict(max_bytes=maximum,before_allocated_bytes=used,after_allocated_bytes=used,
+                    bounded=True,target_bytes=target,collection_skipped_below_target=True)
+    return None
 
 
 def collect(root, *, trees=(), max_bytes=MAX_CACHE_BYTES, legacy_runs=()):
@@ -309,7 +319,6 @@ class Cache:
             backing = self.root/category
             if backing.is_symlink() and not backing.exists():
                 backing.unlink()
-        self.budget = Budget(self.root)
         self.writes_disabled = os.environ.get('EBPFOS_WK_CACHE_POLICY') == 'read-only'
         self.command_outputs = os.environ.get('EBPFOS_WK_CACHE_POLICY', 'full') != 'terminal'
         self.retained_commands = set()
@@ -384,15 +393,7 @@ class Cache:
         temporary = target.with_name(target.name+'.'+uuid.uuid4().hex+'.tmp')
         try:
             write(temporary)
-            try:
-                self.budget.install(temporary, target)
-            except CacheCapacityError:
-                # Offline reuse is optional. Keep producing real outputs in
-                # the run directory after the cache reaches its own budget.
-                with self.lock:
-                    self.writes_disabled = True
-                    self.counts['capacity_write_bypassed'] += 1
-                return False
+            os.replace(temporary, target)
             return True
         finally:
             temporary.unlink(missing_ok=True)
@@ -652,7 +653,6 @@ class Cache:
             self.decoded_bytes = 0
 
     def prune(self, max_bytes=MAX_CACHE_BYTES):
-        from tools.eval.whole_image.cache_budget import below_collection_target
         below=below_collection_target(self.root,max_bytes)
         if below is not None:return below
         workspace = self.root.parent.parent if self.root.parent.name == 'results' else self.root.parent

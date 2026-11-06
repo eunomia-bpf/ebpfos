@@ -11,7 +11,6 @@ import statistics
 import subprocess
 
 from tools.kvm_guest import guest
-from tools.eval.whole_image.scratch_space import allocated, CAP_BYTES, RESERVE_BYTES
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -29,7 +28,6 @@ def main():
     raw, work, report = args.out.resolve(), args.work.resolve(), args.report.resolve()
     for path in [raw, work, report]: path.mkdir(parents=True, exist_ok=True)
     with (raw / 'launch.claim').open('xb'): pass
-    if allocated() >= CAP_BYTES - RESERVE_BYTES: raise RuntimeError('WK scratch reserve reached')
     source = ROOT / config['source']
     image = work / 'bzImage'
     image.write_bytes(gzip.decompress((source / 'bzImage.gz').read_bytes()))

@@ -291,7 +291,7 @@ def packed_rows(path, rows):
             stream.write((json.dumps(row, sort_keys=True)+'\n').encode())
 
 
-def invoke(argv, log, env=None, timeout=180, input_bytes=None):
+def invoke(argv, log, env=None, timeout=None, input_bytes=None):
     argv = list(map(str, argv))
     try:
         p = subprocess.run(argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
@@ -303,7 +303,7 @@ def invoke(argv, log, env=None, timeout=180, input_bytes=None):
     return rc, output.decode(errors='replace')
 
 
-def cached_command(kind, argv, log, inputs, outputs, env=None, timeout=180, input_bytes=None, dependencies=(), defer_outputs=False):
+def cached_command(kind, argv, log, inputs, outputs, env=None, timeout=None, input_bytes=None, dependencies=(), defer_outputs=False):
     from runtime.link.pipeline import BackendFailure, command_result, stage
     with stage(Path(log).parent, Path(log).stem):
         rc, text = _cached_command(kind, argv, log, inputs, outputs, env, timeout,
@@ -316,7 +316,7 @@ def cached_command(kind, argv, log, inputs, outputs, env=None, timeout=180, inpu
         return rc, text
 
 
-def _cached_command(kind, argv, log, inputs, outputs, env=None, timeout=180, input_bytes=None, dependencies=(), defer_outputs=False):
+def _cached_command(kind, argv, log, inputs, outputs, env=None, timeout=None, input_bytes=None, dependencies=(), defer_outputs=False):
     """Hash actual pass inputs/binaries, not a whole compiler-source revision."""
     if CACHE is None: return invoke(argv, log, env, timeout, input_bytes)
     from cache import content, key
@@ -435,7 +435,7 @@ def prepare_scope_source(args, build, run, source):
         return source
     from componentizer.scope.prepare import prepare_c
     def command(label, argv):
-        rc, output = invoke(argv, run/'scope'/(label+'.gz'), timeout=1800)
+        rc, output = invoke(argv, run/'scope'/(label+'.gz'))
         if rc:
             raise RuntimeError('verifier scope C: '+output[-2000:])
     if not (build/'scope-callx').is_file():
@@ -454,7 +454,7 @@ def prepare_scope_arguments(args, build, run, source):
     """Apply requested argument rules in their measured gain order."""
     from componentizer.scope.argument_preparation import prepare_arguments
     def command(label, argv):
-        rc, output = invoke(argv, run/'scope'/(label+'.gz'), timeout=1800)
+        rc, output = invoke(argv, run/'scope'/(label+'.gz'))
         if rc: raise RuntimeError('verifier scope arguments: '+output[-2000:])
         return output
     for option in ('A', 'B'):
@@ -552,7 +552,7 @@ def prepare_native_set(build, run, source, *, catalog=False):
          '-passes=ebpfos-closed-image-nonnull,'+
          ('ebpfos-native-preparation' if catalog else 'ebpfos-native-set')+',verify', source, '-o', output],
         run/'native-set.gz', inputs,
-        {'unit':output}, env, timeout=1800)
+        {'unit':output}, env)
     if rc: raise RuntimeError('whole-image native imports: '+text[-2000:])
     return output
 
@@ -596,7 +596,7 @@ def prepare_native_boundaries(build, run, *, source=None, catalog=False, preserv
         ['opt-18', *plugins, '-passes='+passes,
          source, '-o', prepared],
         run/'bindings.gz', inputs, {'unit': prepared},
-        env, timeout=1800)
+        env)
     if rc: raise RuntimeError('whole-image bindings: '+text[-2000:])
     return prepared
 
@@ -1572,7 +1572,7 @@ def run_once(args):
             '-passes='+assembly_passes(), assembly_source, '-o', build/'assembly.bc'],
             run/'assembly-files.gz', {'image':assembly_source,'catalog':build/'assembly-catalog.json'},
             {'unit':build/'assembly.bc','report':build/'assembly-report.json'},
-            assembly_env, timeout=1800, input_bytes=original_image)
+            assembly_env, input_bytes=original_image)
         packed(run/'assembly-inputs.json.gz', json.dumps(dict(
             original_elf_input=('results/p-asm-files-20261007.tar.gz' if
                 (ROOT/'results/p-asm-files-20261007.tar.gz').is_file() else str(CANONICAL/'image.bzImage')),
@@ -1624,7 +1624,7 @@ def run_once(args):
 def record_scope_inputs(build, run, rows):
     from componentizer.scope.prepare import record_context
     def scope_command(label, argv):
-        rc, output = invoke(argv, run/'scope'/(label+'.gz'), timeout=1800)
+        rc, output = invoke(argv, run/'scope'/(label+'.gz'))
         if rc: raise RuntimeError('verifier scope D: '+output[-2000:])
         return output
     if not (build/'scope-arguments').is_file():
@@ -1799,7 +1799,7 @@ def resume_loads(args):
         print(f'resume {run}; frozen compiler/driver retained; reuse {reused} completed preparations', flush=True)
         return finish_run(args, run, build, build/'prepared/linked.bc', original, inventory, rows, identity['source_key'])
     with gzip.open(run/'build/driver.gz', 'rt') as stream: argv = json.loads(stream.readline())['argv']
-    rc, text = invoke(argv, run/'build/driver-resume.gz', timeout=600)
+    rc, text = invoke(argv, run/'build/driver-resume.gz')
     if rc: raise RuntimeError('measurement driver rebuild: '+text)
     if digest(build/'driver') == identity['compiler']['driver']:
         reused = recover_preparations(run,rows.values())

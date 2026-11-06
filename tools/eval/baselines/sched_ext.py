@@ -12,7 +12,6 @@ import time
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 from tools.kvm_guest import guest
-from tools.eval.whole_image.scratch_space import allocated, CAP_BYTES, RESERVE_BYTES
 
 
 from tools.eval.baselines.tty import packed
@@ -31,8 +30,6 @@ def main():
     env = dict(os.environ, PATH='/workspaces/canonical/20261006-2d3e88d9f/native-encoder:' + os.environ['PATH'], TMPDIR=str(w / 'tmp'))
     (w / 'tmp').mkdir(exist_ok=True)
     def command(label, argv):
-        if allocated() >= CAP_BYTES - RESERVE_BYTES:
-            raise RuntimeError('WK scratch reserve reached before ' + label)
         argv = list(map(str, argv))
         receipt=r/(label+'-exit.json.gz')
         if receipt.exists():

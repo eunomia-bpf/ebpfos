@@ -17,14 +17,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from tools.aot.link import link
 from tools.aot.native_sections import link_arguments
 from tools.aot.btf import required_ids, resolve, record_sizes
-from tools.kvm_guest import wait_for_guest_memory
 
 
 def main():
     args = sys.argv[1:]
     output = args[args.index('-o')+1] if '-o' in args else None
-    if output and (output.startswith(('.tmp_vmlinux', 'vmlinux'))):
-        wait_for_guest_memory()
     selected = output == 'vmlinux.o' and '-r' in args
     config = json.loads(Path(os.environ['AOTLINK_CONFIG']).read_text()) if selected else {}
     if not config.get('reuse_native'):

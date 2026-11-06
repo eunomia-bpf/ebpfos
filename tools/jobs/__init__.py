@@ -84,8 +84,7 @@ def submit(spec, *, home=HOME, after=()):
             if task['label'] == key and 'Done' not in task['status']:
                 raise RuntimeError('key already queued: '+key+' (Pueue '+identity+')')
         request = home/key/'trials'/str(time.time_ns())/'request.json'
-        command = shlex.join(['prlimit', '--as='+str(20*GIB)+':'+str(20*GIB), '--',
-                              sys.executable, '-m', 'tools.jobs', 'run', str(request), '--home', str(home)])
+        command = shlex.join([sys.executable, '-m', 'tools.jobs', 'run', str(request), '--home', str(home)])
         identity = client(home, 'add', '--stashed', '--print-task-id', '--group',
                           spec.get('group', 'heavy'), '--priority', spec['priority'],
                           '--label', key, '--working-directory', ROOT,

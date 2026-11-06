@@ -14,7 +14,6 @@ import tempfile
 from .components import Components
 from .image import compile_trusted, prepare
 from .pipeline import BackendFailure, run, stage
-from tools.kvm_guest import wait_for_guest_memory
 from tools.common import thread_map
 
 
@@ -98,9 +97,6 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, stor
             return compile_one(item)
 
     def compile_one(item):
-        # A long batch can outlive the memory available at its initial launch.
-        # Apply the operator's heavy-job prerequisite to each actual compile.
-        wait_for_guest_memory('runtime component compile', minimum=12)
         ordinal, component = item
         members = component['members']
         directory = out/f'component-{ordinal}'

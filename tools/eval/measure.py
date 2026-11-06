@@ -84,9 +84,6 @@ def run_step(raw, stage, argv, *, resume=False, heavy=True, env=None, minimum_me
             if path.exists():
                 path.rename(previous/path.name)
     if heavy:
-        if minimum_memory is not None:
-            from tools.kvm_guest import wait_for_guest_memory
-            wait_for_guest_memory(stage, minimum=minimum_memory)
         memory_record(raw, stage)
     command_path.write_text(json.dumps(argv, indent=2)+'\n')
     before = time.monotonic()

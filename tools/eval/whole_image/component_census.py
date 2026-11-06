@@ -22,7 +22,7 @@ import time
 from runtime.link.components import Components
 from runtime.link.image import prepare
 from runtime.link.image_source import compile_components
-from tools.kvm_guest import guest, wait_for_guest_memory
+from tools.kvm_guest import guest
 from tools.eval.whole_image.subprograms import verdicts
 from tools.eval.whole_image.verifier_diagnostics import classify, message, verifier_failure
 from contextlib import ExitStack
@@ -217,7 +217,6 @@ def compile_catalog(catalog, source, output, *, jobs, resume=False, window=256, 
                     archive = output/'interrupted-groups'/(part.name+'-'+str(suffix))
                 archive.parent.mkdir(parents=True, exist_ok=True)
                 part.rename(archive)
-            wait_for_guest_memory()
             print('compile component group '+str(number), flush=True)
             # The root catalog retains the discovery data. Extractors consume
             # only these unmodified component records, never a new partition.

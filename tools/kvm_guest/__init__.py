@@ -17,7 +17,6 @@ import tarfile
 import time
 import ctypes
 import math
-import re
 import os
 from pathlib import Path
 import signal
@@ -32,9 +31,6 @@ def owned_exec(parent, argv, *, direct=False):
     libc = ctypes.CDLL(None, use_errno=True)
     if libc.prctl(1, signal.SIGKILL, 0, 0, 0) != 0:  # PR_SET_PDEATHSIG
         raise OSError(ctypes.get_errno(), 'PR_SET_PDEATHSIG')
-    # This launcher is read afresh even by already-running controllers.
-    if needs_guest_memory(argv):
-        wait_for_guest_memory(argv=argv)
     if os.getppid() != original:
         raise RuntimeError('guest controller exited while establishing ownership')
     if not direct and Path(argv[0]).name == 'qemu-system-x86_64':
@@ -55,43 +51,12 @@ def available_memory_gib():
     raise RuntimeError('MemAvailable is unavailable')
 
 
-def needs_guest_memory(argv):
-    # The outer launcher wraps timeout and another launcher. Ordinary host
-    # lifecycle controls do not allocate guest RAM or need the KVM budget.
-    return any(Path(arg).name == 'qemu-system-x86_64' for arg in argv)
-
-
-def wait_for_guest_memory(label='KVM start', *, argv=(), minimum=6):
-    arguments = list(map(str, argv))
-    qemu = next((index for index, arg in enumerate(arguments)
-                 if Path(arg).name == 'qemu-system-x86_64'), None)
-    if qemu is not None:
-        options = arguments[qemu+1:]
-        memory = None
-        for index, option in enumerate(options):
-            if option == '-m' and index+1 < len(options): memory = options[index+1]
-            elif option.startswith('-m='): memory = option[3:]
-        if memory is not None:
-            fields = memory.split(',')
-            size = next((field[5:] for field in fields if field.startswith('size=')), fields[0])
-            parsed = re.fullmatch(r'([0-9]+(?:\.[0-9]+)?)([BKMGTPE]?)', size, re.I)
-            if parsed:
-                unit = (parsed[2] or 'M').upper()
-                if float(parsed[1]) * 1024**'BKMGTPE'.index(unit) > 8*1024**3:
-                    minimum = max(minimum, 12)
-    while (available:=available_memory_gib())<minimum:
-        print(f'{label} waiting: {available} GiB available; repository minimum is {minimum}',flush=True)
-        time.sleep(10)
-
-
 class GuestProcess(subprocess.Popen):
     """Popen-compatible guest with a required, independent wall timeout."""
 
     def __init__(self, argv, *, timeout, **kwargs):
         if not math.isfinite(timeout) or timeout <= 0:
             raise ValueError('guest timeout must be positive and finite')
-        if needs_guest_memory(argv):
-            wait_for_guest_memory(argv=argv)
         launcher = [sys.executable, str(Path(__file__).resolve()), '--owned-exec']
         command = [*launcher, str(os.getpid()), 'timeout', '--signal=TERM',
                    '--kill-after=5s', f'{timeout}s', *launcher, '0',

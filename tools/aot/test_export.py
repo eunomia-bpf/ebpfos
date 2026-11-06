@@ -211,12 +211,8 @@ def test_export_cli_forwards_inputs_to_shared_guest_transport(tmp_path, monkeypa
     def export_units(inputs, args):
         assert inputs['source.o'] == obj and inputs['image.tsv'] == plan
         assert args.driver == tmp_path/'driver'
-        assert memory_minimums == [12]
         seen.append(inputs)
     monkeypatch.setattr(export, 'export_units', export_units)
-    memory_minimums = []
-    monkeypatch.setattr(export, 'wait_for_guest_memory',
-                        lambda **options: memory_minimums.append(options['minimum']))
     monkeypatch.setattr(export, 'collect', lambda *args, **kwargs: [])
     argv = ['export', '--files', str(tmp_path/'files.json')]
     for flag, path in [('driver', tmp_path/'driver'), ('kernel-image', tmp_path/'bzImage'),
@@ -227,7 +223,6 @@ def test_export_cli_forwards_inputs_to_shared_guest_transport(tmp_path, monkeypa
     monkeypatch.setattr(sys, 'argv', argv)
     export.main()
     assert seen == [{'source.o': obj, 'image.tsv': plan}]
-    assert memory_minimums == [12]
 
 
 def test_cached_aot_verdicts_track_objects_settings_and_plan_positions(tmp_path, monkeypatch):

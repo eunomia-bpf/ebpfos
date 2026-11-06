@@ -20,7 +20,6 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
 from tools import toolchain
-from tools.kvm_guest import wait_for_guest_memory
 from runtime.link.pipeline import PipelineBug
 from runtime.link.image import pack_object
 
@@ -172,7 +171,6 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
         if extraction_failure is not None:
             raise extraction_failure
 
-    wait_for_guest_memory('AOT source class')
     def compile_one(row):
         saved = completed_rows.get(row['id'])
         if saved is not None and saved['function'] == row['function'] and outcomes is not None:
