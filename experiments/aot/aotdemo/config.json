@@ -51,5 +51,16 @@
   "report": "experiments/aot/aotdemo/analysis.md",
   "test_handoff": "/workspaces/.agent-state/ebpfos-lanes/TEST/resume-msg.md",
   "image_scope": "SECTION configuration extended for containers; startup class and original overlay fsync in AOT eBPF; not a repeat of the full SECTION AOT cohort",
-  "partial_source_status": "Extra full-source extraction and suffix attempt interrupted; retained only as incomplete diagnostic inputs; no compiler memory fix landed"
+  "partial_source_status": "Extra full-source extraction and suffix attempt interrupted; retained only as incomplete diagnostic inputs; no compiler memory fix landed",
+  "current_control": {
+    "tested_commit": "ee9a14b5d0d88994e19b3ab3e60a1fde93b42684",
+    "kernel_commit": "8752fd5b818cd94165a4feae23d3c6a9118397f4",
+    "native_receipt": "results/function-per-scope/native-raw/shared-native.json",
+    "source": "results/function-per-scope/native/source-compiled",
+    "export": "results/function-per-scope/jit",
+    "aot": "results/function-per-scope/aot",
+    "raw": "results/function-per-scope/per-scope-current-kernel",
+    "receipt": "results/function-checks/2026-11-06T184758.409268+0000/25d38dcd8bc17ca9.json",
+    "scope": "Existing per-scope configuration refreshed through shared Native; finite original ovl_fsync AOT replacement; not whole-image campaign acceptance"
+  }
 }

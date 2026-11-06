@@ -108,3 +108,17 @@ was removed. No coverage measurement is claimed.
 pass in KVM with the original exercised component already running as AOT
 eBPF, over shared pages and a shared lower object, using the existing entry,
 rule, retained-handle and per-view mechanisms.
+
+## Current-main rerun, 2026-11-06
+
+The question is whether the existing shared-page container/version control still works with the current loader and kernel, without the obsolete scoped-link ABI. Queue job 352 ran the unchanged function check on root commit ee9a14b5d0 and kernel 8752fd5b818c.
+
+The existing configuration was rebuilt through the shared Native store (receipt in results/function-per-scope/native-raw/shared-native.json). Its matching captured IR supplied original Linux ovl_fsync through the shared Source compiler. Job 349 exported it through the actual guest verifier/JIT; its pointer-provenance rejection remains recorded and the emitted body is trusted. Job 350 linked that body with the matching Native through the production link-only path. Startup bodies remain native in this focused image.
+
+| Generated function-table result | Evidence |
+|---|---|
+| prepared-image per-scope control passed; full-configuration coverage unestablished | results/function-per-scope/per-scope-current-kernel; function receipt 2026-11-06T184758.409268+0000/25d38dcd8bc17ca9.json |
+
+The check confirms actual AOT placement before exercising both live container versions, independent selection and rollback, shared lower-page identity, and resource retirement. Its complete existing assertions passed. This repairs the historical prepared-image control failure caused by its obsolete kernel ABI; no compatibility probing or refusal was added.
+
+The result is bounded to this prepared configuration and workload. It is not accepted full-configuration AOT coverage or a replacement for the campaign A/B run. The trusted original body is not reported as verified.
