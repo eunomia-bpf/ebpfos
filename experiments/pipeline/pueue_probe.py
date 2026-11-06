@@ -335,7 +335,29 @@ def export_replay(args):
                     'repro_watch=$!\n')
                 traced = monitor+lines[0]+'\nrepro_rc=$?\nkill "$repro_watch"\n'+(
                     'echo "$repro_rc" > /output/export.rc\n')+'\n'.join(lines[2:])+'\n'
-                return original_guest(work,out,image,files,traced,label,**options)
+                def registers(process, serial):
+                    from tools.kvm_guest.memory import QMP
+                    pending = [process.pid]
+                    while pending:
+                        pid = pending.pop()
+                        proc = Path('/proc')/str(pid)
+                        try:
+                            argv = [v.decode() for v in (proc/'cmdline').read_bytes().split(b'\0') if v]
+                            pending.extend((proc/'task'/str(pid)/'children').read_text().split())
+                            if not argv or Path(argv[0]).name != 'qemu-system-x86_64' or '-qmp' not in argv:
+                                continue
+                            socket = argv[argv.index('-qmp')+1].split(',',1)[0].removeprefix('unix:')
+                            qmp = QMP(socket)
+                            try:
+                                sample = qmp.command('human-monitor-command',
+                                    {'command-line':'info registers -a'})
+                            finally:
+                                qmp.close()
+                            with (out/'registers.jsonl').open('a') as log:
+                                log.write(json.dumps(dict(time=time.time(),registers=sample))+'\n')
+                        except (FileNotFoundError, ProcessLookupError):
+                            continue
+                return original_guest(work,out,image,files,traced,label,on_serial=registers,**options)
             export.guest = progress_guest
         sys.argv = ['tools.aot.export', *command]
         export.main()
