@@ -168,3 +168,21 @@ shared encoder can distinguish that existing producer repair from another
 encoder defect; it cannot change the running guest's BTF or qualify runtime
 publication. The failed current-main receipt is retained under
 results/function-runtime-20261106/runtime-current-main-3b5036.
+
+
+Job 284 identifies the AOT entry-path failure before any tracing can start.
+The boot log reports 'ftrace: No functions to be traced?'; tracefs reports
+FUNCTION TRACING IS CORRUPTED and rejects function-graph setup with ENODEV.
+The linked image has equal __start_mcount_loc and __stop_mcount_loc symbols.
+The AOT linker correctly removes records for replaced native instructions;
+keeping those obsolete addresses would describe different machine code.
+
+The kernel must accept an empty built-in ftrace record set and initialize its
+record list when the first instrumented module arrives. Module unload and
+init-text reclamation must also handle deleting that first list node, without
+assuming a permanent core page precedes every module. This is a generic
+empty-image/module lifecycle case. The kernel fix removes the empty-table
+failure and the first-page refusal; KVM confirmation needs the fixed kernel.
+Raw evidence is retained in
+results/function-runtime-20261106/native-boundary-entry-trace/native_abi/
+native-entry-stack (kernel.log.gz, entry-trace-setup.gz and entry-trace.gz).
