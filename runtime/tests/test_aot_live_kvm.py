@@ -43,10 +43,12 @@ def test_source_live_replace(request, tmp_path, mode):
         # Retained output Makefiles can point at a retired source directory.
         # External Kbuild uses the SDK read-only with the pinned source tree.
         kernel_source = Path(__file__).resolve().parents[2]/'kernel'
-        subprocess.run(['make', '-C', str(kernel_source), 'O='+kernel_build,
-                        'LLVM=-18', 'M='+str(module.resolve()),
-                        'KBUILD_EXTRA_SYMBOLS='+str(Path(kernel_build)/'vmlinux.symvers'),
-                        'modules'], check=True)
+        make = ['make', '-C', str(kernel_source), 'O='+kernel_build,
+                'LLVM=-18', 'M='+str(module.resolve()),
+                'KBUILD_EXTRA_SYMBOLS='+str(Path(kernel_build)/'vmlinux.symvers')]
+        if document.get('pahole'):
+            make.append('PAHOLE='+document['pahole'])
+        subprocess.run([*make, 'modules'], check=True)
         files['fixture.ko'] = module/'entry_link_fixture.ko'
     producer_entries = inputs/'entries.json'
     full = producer_entries.is_file()

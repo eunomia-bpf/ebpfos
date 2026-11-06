@@ -181,7 +181,8 @@ current observer module against that SDK before booting the selected image.
 Kbuild receives the pinned kernel source and the SDK output directory explicitly,
 so a retained output Makefile need not keep a retired source directory alive.
 The SDK supplies generated headers and exported symbols, keeping the observer's
-kernel release and configuration with its producer.
+kernel release and configuration with its producer. The configured `pahole`
+encoder is also passed to Kbuild for module BTF generation.
 
 The retained live controls use different image pairs. For `aot-entry`, set
 `EBPFOS_LIVEAOT_CONFIG=/workspaces/TEST-inputs/live-entry-control.json`. For
