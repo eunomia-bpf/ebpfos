@@ -11,6 +11,15 @@ tool builder now obtains PIC libbpf from the shared toolchain; frozen jobs can
 use that same artifact at their existing default source-archive path. This is
 host recovery evidence, not a corpus verifier/JIT or AOT boot verdict.
 
+Task53 then exposed a tool-build deadline that counted waiting for the one
+CMake configuration lock. Sixteen submitted tool processes shared that lock;
+an empty-output subprograms.so receipt ended at600seconds with BATCH_TIMEOUT,
+after the corrected assembly.so link succeeded. The driver now invokes targets
+sequentially without that outer deadline, letting Ninja use the job's worker
+budget and stopping before the next target on an actual compiler/linker error.
+The shared toolchain command can also build a selected target group under one
+configuration lock, retaining the same per-tool artifacts for frozen workers.
+
 The [rung-1 source input transport](../../experiments/aot/a3d/rung1/source-inputs/analysis.md)
 finds a separate boot-input limit: QEMU rejects the complete BPF input initrd
 before Linux starts. The shared guest loader now stages AOT inputs on a

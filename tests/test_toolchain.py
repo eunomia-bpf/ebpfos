@@ -68,11 +68,24 @@ def test_nested_header_content_keys_preserve_prior_helpers(monkeypatch, tmp_path
     subprocess.run(['git', '-C', str(tracked), 'add', 'tools'], check=True)
     shutil.copytree(tracked / 'tools', exported / 'tools')
     assert toolchain.key(source_root=tracked) == toolchain.key(source_root=exported)
+    assert toolchain.main(['--target', 'helper', '--target', 'helper-part.o']) == 0
     original = toolchain.path('helper')
     original_object = toolchain.path('helper-part.o')
     assert subprocess.run([original]).returncode == 3
     assert toolchain.path('helper') == original
     assert toolchain.path('helper-part.o') == original_object
+    from tools.eval.whole_image import run as compiler
+    with monkeypatch.context() as context:
+        calls = []
+        context.setattr(toolchain, 'path', lambda name: original)
+        def failed_build(command, log, environment, *, timeout):
+            calls.append(command)
+            assert timeout is None
+            return 1, 'actual first build failure'
+        context.setattr(compiler, 'invoke', failed_build)
+        with pytest.raises(RuntimeError, match='actual first build failure'):
+            compiler.build_all(tmp_path/'outputs', tmp_path/'logs', 2)
+        assert len(calls) == 1
     # Equal sizes and restored nanosecond timestamps defeated the old cache.
     stamp = header.stat()
     header.write_text('#define VALUE 7\n')
@@ -119,6 +132,7 @@ def test_content_keyed_helpers_execute_independently_in_kvm(request, monkeypatch
     output = request.config.getoption('--guest-results')
     assert image and output
     source, header = helper_source(monkeypatch, tmp_path)
+    assert toolchain.main(['--target', 'helper', '--target', 'helper-part.o']) == 0
     original = toolchain.path('helper')
     header.write_text('#define VALUE 7\n')
     changed = toolchain.path('helper')
@@ -132,7 +146,7 @@ def test_content_keyed_helpers_execute_independently_in_kvm(request, monkeypatch
           '/original\necho $? > /output/original.rc\n'
           '/changed\necho $? > /output/changed.rc\n'
           '/original\necho $? > /output/original-again.rc\n',
-          'helpers', memory_mib=2048, timeout_seconds=180,
+          'helpers', memory_mib=1024, timeout_seconds=180,
           retire_staging=True, require_tsc=False)
     for name, expected in [('original', b'3'), ('changed', b'7'), ('original-again', b'3')]:
         assert gzip.decompress((output / 'helpers' / (name + '.rc.gz')).read_bytes()).strip() == expected

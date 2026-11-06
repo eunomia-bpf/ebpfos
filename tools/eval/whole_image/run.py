@@ -426,12 +426,14 @@ def build_all(build, run, jobs):
             command += ['--library', library]
         label = name.removesuffix('.o') if name.startswith('field_authority') else name
         rc, text = invoke(command, run/'build'/f'{label}.gz', environment,
-                          timeout=1200 if name == 'bpf-codegen' else 600)
+                          timeout=None)
         if rc:
             raise RuntimeError(f'build {name}: {text[-2000:]}')
-    with thread_map(build_one, tasks, jobs=jobs, futures=True) as completed_builds:
-        for future in completed_builds:
-            future.result()
+    # Each invocation holds the same CMake configuration lock. Let Ninja
+    # parallelize compilation instead of timing out queued lock waiters.
+    # An actual compiler/linker failure stops before starting another target.
+    for item in tasks:
+        build_one(item)
 
 
 def prepare_scope_source(args, build, run, source):

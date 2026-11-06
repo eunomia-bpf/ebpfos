@@ -184,6 +184,7 @@ def main(arguments=None):
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('name', nargs='?')
+    parser.add_argument('--target', action='append', default=[], help='build selected targets together under the shared configuration lock')
     parser.add_argument('--output', type=Path)
     parser.add_argument('--print-key', action='store_true', help='print the sources/flags campaign key without building')
     parser.add_argument('--kernel-source', type=Path)
@@ -208,9 +209,12 @@ def main(arguments=None):
             install(args.name, args.output, **options)
     else:
         with configured(**options) as work:
-            query = subprocess.check_output(['ninja', '-C', str(work), '-t', 'query', 'toolchain'], text=True)
-            names = sorted({line.strip()[4:] for line in query.splitlines()
-                            if line.strip().startswith('bin/')} | {'pahole'})
+            if args.target:
+                names = sorted(set(args.target))
+            else:
+                query = subprocess.check_output(['ninja', '-C', str(work), '-t', 'query', 'toolchain'], text=True)
+                names = sorted({line.strip()[4:] for line in query.splitlines()
+                                if line.strip().startswith('bin/')} | {'pahole'})
             for name in names:
                 _shared_path(name, args.source_root or ROOT, work)
     return 0
