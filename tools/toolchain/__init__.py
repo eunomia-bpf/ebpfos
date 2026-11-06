@@ -71,8 +71,7 @@ def key(source_root=None, kernel_source=None, **flags):
             return [base/name for name in subprocess.check_output(
                 ['git', '-C', str(base), 'ls-files', '-z']).decode().split(chr(0)) if name]
         return sorted(path for path in base.rglob('*') if path.is_file())
-    recipes = '
-'.join(path.read_text() for path in (root/'tools/toolchain').glob('*.cmake'))
+    recipes = ''.join(path.read_text() for path in (root/'tools/toolchain').glob('*.cmake'))
     experiment_sources = set(re.findall(r'experiments/[^\s\";)]+\.(?:cpp|c|h)', recipes))
     for base, label in ((root, ''), (kernel, 'kernel/')):
         for path in sources(base):
