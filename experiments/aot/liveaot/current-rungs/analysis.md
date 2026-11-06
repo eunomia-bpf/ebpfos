@@ -2721,3 +2721,11 @@ It does not establish whole-image live replacement. The existing per-scope
 container check additionally requires namespaces, ext4, overlayfs and a JIT
 ovl_fsync; those features are absent from this diagnostic Native configuration.
 Its matching retained function configuration must be refreshed separately.
+
+## Unpadded Native task-view publication, 2026-11-06
+
+Queue job 364 ran runtime-view on current root 497efb408b, kernel 8752fd5b818c and the retained matching Native diagnostic image. The current encoder resolved the former missing startup BTF name and the guest transaction completed. The generated Runtime path row remains failed: the selected continuing worker observed unchanged original hex_to_bin entry instructions instead of the replacement branch. The peer and before/after controls remained unchanged.
+
+The cause was generic task-view publication: bpf_entry_text_location returns a reserved/ftrace slot, and task_view_prepare skipped ordinary unpadded Native entries when that lookup returned zero. The transaction could therefore report publication while retaining only graph leases for that root. This was not a remaining loader-ABI or BTF-name failure.
+
+Kernel c65db3fee removes that reservation requirement for private task-view pages. An unpadded body uses its actual Native entry, preserving an IBT landing pad where present. The private copy receives the existing direct jump and normal view retirement restores the Native mapping; global text patching and its reservations are unchanged. No verifier, compiler or call-path check was added. The existing byte, continuing-worker, peer, output and rollback assertions remain intact. Rebuilt-image KVM qualification is pending.
