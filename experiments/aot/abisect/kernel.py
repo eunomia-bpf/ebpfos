@@ -5,7 +5,8 @@ import os
 from pathlib import Path
 import subprocess
 
-from tools.aot.rung import shared_native
+from tools import toolchain
+from tools.aot.rung import ROOT, shared_native
 from tools.eval.whole_image.rebuild_snapshot import kernel_source
 
 
@@ -13,7 +14,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--kernel-commit', required=True)
     parser.add_argument('--config', type=Path, required=True)
-    parser.add_argument('--encoder', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--jobs', type=int, default=16)
     args = parser.parse_args()
@@ -27,12 +27,14 @@ def main():
     inputs, raw = out/'inputs', out/'build'
     inputs.mkdir(parents=True, exist_ok=True)
     raw.mkdir(parents=True, exist_ok=True)
+    encoder = out/'pahole'
+    toolchain.install('pahole', encoder)
     state = dict(kernel=dict(commit=commit, tree=tree), source=str(source),
-                 config=str(args.config.resolve()), encoder=str(args.encoder.resolve()))
+                 config=str(args.config.resolve()), encoder=str(encoder))
     (out/'source-state.json').write_text(json.dumps(state, indent=2)+'\n')
-    os.environ['PAHOLE_BINARY'] = str(args.encoder.resolve())
+    os.environ['PAHOLE_BINARY'] = str(encoder)
     shared_native(source, inputs, raw, [args.config.resolve()], state,
-                  args.encoder.resolve(), args.jobs)
+                  encoder, args.jobs, encoder_command=ROOT/'scripts/pahole-globals.sh')
     return 0
 
 
