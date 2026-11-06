@@ -3,6 +3,7 @@ from contextlib import contextmanager
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -70,11 +71,14 @@ def key(source_root=None, kernel_source=None, **flags):
             return [base/name for name in subprocess.check_output(
                 ['git', '-C', str(base), 'ls-files', '-z']).decode().split(chr(0)) if name]
         return sorted(path for path in base.rglob('*') if path.is_file())
+    recipes = '
+'.join(path.read_text() for path in (root/'tools/toolchain').glob('*.cmake'))
+    experiment_sources = set(re.findall(r'experiments/[^\s\";)]+\.(?:cpp|c|h)', recipes))
     for base, label in ((root, ''), (kernel, 'kernel/')):
         for path in sources(base):
             relative = path.relative_to(base).as_posix()
             if base == root:
-                selected = relative.startswith(('tools/', 'runtime/', 'tests/', 'experiments/'))
+                selected = relative.startswith(('tools/', 'runtime/', 'tests/')) or relative in experiment_sources
             else:
                 selected = relative.startswith(('tools/', 'include/uapi/')) or relative in (
                     'scripts/unifdef.c', 'scripts/headers_install.sh')
@@ -84,6 +88,8 @@ def key(source_root=None, kernel_source=None, **flags):
                 identity.update((label+relative).encode()+bytes([0]))
                 with path.open('rb') as stream:
                     identity.update(hashlib.file_digest(stream, 'sha256').digest())
+    flags = {name:value for name,value in flags.items()
+             if value is not None and not (name == 'bpf_source' and value == 'auto')}
     normalized = json.dumps(flags, sort_keys=True, default=str).replace(str(kernel), '$KERNEL').replace(str(root), '$SOURCE')
     identity.update(normalized.encode())
     identity.update(subprocess.check_output(['llvm-config-18', '--version']))
@@ -125,33 +131,35 @@ def path(name, *, source_root=None, kernel_source=None, library=None,
         if name in sdk:
             return Path(sdk[name])
         root = ROOT if source_root is None else Path(source_root).resolve()
-        source_key = _tool_key(name, root, work)
-        target = Path('/workspaces/store/toolchain') / source_key / ('libbpf/libbpf.a' if name == 'libbpf' else name)
-        target.parent.mkdir(parents=True, exist_ok=True)
-        # Source-identical tools across snapshots share one build and artifact.
-        with file_lock(target.parent / (name.replace('/', '_')+'.lock')):
-            return _build(name, work, target)
+        return _shared_path(name, root, work)
+
+
+def _shared_path(name, root, work):
+    source_key = _tool_key(name, root, work)
+    target = Path('/workspaces/store/toolchain') / source_key / ('libbpf/libbpf.a' if name == 'libbpf' else name)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with file_lock(target.parent / (name.replace('/', '_')+'.lock')):
+        return _build(name, work, target)
 
 
 def _build(name, work, target):
-        if target.exists():
-            return target
-        subprocess.run(['cmake', '--build', str(work), '--target', name],
-                       check=True, stdout=sys.stderr)
-        output = work / 'libbpf/libbpf.a' if name == 'libbpf' else work / 'bin' / name
-        if not target.exists():
-            target.parent.mkdir(parents=True, exist_ok=True)
-            if name == 'libbpf':
-                shutil.copytree(work / 'uapi', target.parent.parent / 'uapi', dirs_exist_ok=True)
-            with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as stream:
-                temporary = Path(stream.name)
-            try:
-                shutil.copy2(output, temporary)
-                os.replace(temporary, target)
-            finally:
-                temporary.unlink(missing_ok=True)
+    if target.exists():
         return target
-
+    subprocess.run(['cmake', '--build', str(work), '--target', name],
+                   check=True, stdout=sys.stderr)
+    output = work / 'libbpf/libbpf.a' if name == 'libbpf' else work / 'bin' / name
+    if not target.exists():
+        target.parent.mkdir(parents=True, exist_ok=True)
+        if name == 'libbpf':
+            shutil.copytree(work / 'uapi', target.parent.parent / 'uapi', dirs_exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as stream:
+            temporary = Path(stream.name)
+        try:
+            shutil.copy2(output, temporary)
+            os.replace(temporary, target)
+        finally:
+            temporary.unlink(missing_ok=True)
+    return target
 
 def install(name, output, *, source_root=None, kernel_source=None, library=None,
             library_dir=None, cxx=None, llvm_config=None, clang_cpp_library=None, bpf_source='auto'):
@@ -200,5 +208,9 @@ def main(arguments=None):
             install(args.name, args.output, **options)
     else:
         with configured(**options) as work:
-            subprocess.run(['cmake', '--build', str(work)], check=True)
+            query = subprocess.check_output(['ninja', '-C', str(work), '-t', 'query', 'toolchain'], text=True)
+            names = sorted({line.strip()[4:] for line in query.splitlines()
+                            if line.strip().startswith('bin/')} | {'pahole'})
+            for name in names:
+                _shared_path(name, args.source_root or ROOT, work)
     return 0
