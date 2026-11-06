@@ -78,3 +78,18 @@ the function lane retains this failure until a matching image can execute it.
 Evidence: `results/function-runtime-20261106/native50-current-loader` and its
 generated Runtime path receipt in `docs/function-status.md`. The native oracle
 is a separate existing control; passing it does not pass runtime publication.
+
+
+The current shared-loader per-scope replay (job 191) reaches the same ABI
+boundary on the retained Oct-31 AOTDEMO image. Its receipt is valid JSON:
+program loading succeeds and `publication_attempted` is true, but publication
+returns `-EFAULT`. The owning recipe records kernel
+`69d81c4f186ef361df0bd9c1e1663b56e9d6c0e0`. That kernel's UAPI requires
+`BPF_KERNEL_RULE_SCOPED_FUNCTIONS` to interpret `function_btf_ids` as function
+records; without it, the receiver expects separate ID and program-FD arrays.
+Current UAPI instead always uses function records, reserves the flag field as
+zero, and leaves `function_prog_fds` zero. Sending that current packet to the
+old receiver explains the bad user address. The valid receipt and real guest
+failure are under `results/function-runtime-20261106/per-scope-shared-loader`.
+Do not repair the historical receipt or use the old loader to claim that
+current-main scoped publication passed.
