@@ -301,18 +301,26 @@ def test_current_source_results_feed_the_existing_aot_packager(tmp_path):
     assert previous.read_bytes() == original
 
 
-def test_source_pass_failure_cannot_publish_a_partial_rung(tmp_path):
+def test_source_pass_failure_is_recorded_without_blocking_independent_functions(tmp_path):
     source = tmp_path/'native.c'
-    source.write_text('int boot(void) { return 17; }\n')
+    source.write_text('int boot(void) { return 17; }\nint failed(void) { return 23; }\n')
     subprocess.run(['clang-18', '-c', source, '-o', tmp_path/'native.o'], check=True)
     compiled, output = tmp_path/'compiled', tmp_path/'prepared'
     compiled.mkdir(); output.mkdir()
+    (compiled/'7').mkdir()
+    lowered = tmp_path/'lowered.c'
+    lowered.write_text('int boot(void) { return 17; }\n')
+    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm', '-c',
+                    lowered, '-o', compiled/'7/lowered.bc'], check=True)
     (compiled/'compilation.json').write_text(json.dumps([
-        dict(id='7', function='boot', stage='assembly')]))
-    (output/'entries.json').write_text('[]\n')
-    with pytest.raises(RuntimeError, match='before backend emission'):
-        prepare(compiled, tmp_path/'native.o', output, tmp_path/'unused', tmp_path/'unused')
-    assert not (output/'entries.json').exists()
+        dict(id='7', function='boot', stage='compiled'),
+        dict(id='8', function='failed', stage='assembly')]))
+    records = prepare(compiled, tmp_path/'native.o', output, build('../aot/census_unit.cpp'),
+                      Path('/usr/bin/llc-18'))
+    assert {row['function']:row['status'] for row in records} == {
+        'boot':'prepared', 'failed':'lowering_failed'}
+    assert [entry['target'] for entry in json.loads((output/'entries.json').read_text())] == ['boot']
+    assert (output/'export/files.json').is_file()
 
 
 @pytest.mark.parametrize('returncode', [1])

@@ -12,6 +12,7 @@ BPFTOOL_OUT ?= $(BUILD_ROOT)/bpftool
 BPFTOOL ?= $(BPFTOOL_OUT)/bpftool
 LIBBPF_OUT ?= $(BUILD_ROOT)/libbpf
 JOBS ?= $(shell nproc)
+RUNG ?= 01-minimal
 RESULTS ?= $(ROOT)/results
 RUN_ID ?= kvm-$(shell date -u +%Y%m%dT%H%M%SZ)
 PYTHON ?= python3
@@ -47,20 +48,20 @@ check-submodule:
 	}
 
 kernel-image: check-submodule
-	@KERNEL_OUT="$(KERNEL_OUT)" ./scripts/build-kernel-image.sh "$(KERNEL)" "$(JOBS)"
+	@$(PYTHON) -m tools.eval measure --rung "$(RUNG)" --kernel-source "$(KERNEL)" --jobs "$(JOBS)"
 
 bpftool: check-submodule
 	@mkdir -p "$(BPFTOOL_OUT)"
-	@$(MAKE) -C "$(KERNEL)/tools/bpf/bpftool" OUTPUT="$(BPFTOOL_OUT)/" -j"$(JOBS)"
+	@$(PYTHON) -m tools.jobs submit --light --lane "$(LANE)" -- make -C "$(KERNEL)/tools/bpf/bpftool" OUTPUT="$(BPFTOOL_OUT)/" -j"$(JOBS)"
 
 libbpf: check-submodule
 	@mkdir -p "$(LIBBPF_OUT)"
-	@$(MAKE) -C "$(KERNEL)/tools/lib/bpf" OUTPUT="$(LIBBPF_OUT)/" -j"$(JOBS)"
+	@$(PYTHON) -m tools.jobs submit --light --lane "$(LANE)" -- make -C "$(KERNEL)/tools/lib/bpf" OUTPUT="$(LIBBPF_OUT)/" -j"$(JOBS)"
 
 # Fresh outputs start at tinyconfig + configs/busybox-minimal.config.
 # Existing outputs retain their supplied configuration and incremental build.
 busybox-kernel: check-submodule
-	@KERNEL_OUT="$(KERNEL_OUT)" ./scripts/build-busybox-kernel.sh "$(KERNEL)" "$(JOBS)"
+	@$(PYTHON) -m tools.eval measure --rung "$(RUNG)" --kernel-source "$(KERNEL)" --jobs "$(JOBS)"
 
 # The general Lean project also builds independently of this repository.
 LAKE ?= $(if $(wildcard /workspaces/elan/bin/lake),/workspaces/elan/bin/lake,lake)

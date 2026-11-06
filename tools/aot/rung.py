@@ -12,8 +12,79 @@ import sys
 import tarfile
 from pathlib import Path
 import subprocess
+from tools.common import file_lock
 
 ROOT = Path(__file__).resolve().parents[2]
+STORE = Path('/workspaces/store')
+
+
+def shared_native(source, inputs, raw, fragments, state, encoder, jobs, *, encoder_command=None):
+    """Reuse config/Native by consumed inputs, independently of a queue request."""
+    import inspect
+    import shutil
+    import tempfile
+    from tools import toolchain
+    from tools.eval.measure import run_step
+    from tools.eval.whole_image.cache import key
+    from tools.eval.whole_image.publication import digest
+    kernel = state['kernel']['tree']
+    encoder_command = encoder if encoder_command is None else encoder_command
+    llvm = dict(version=subprocess.check_output(['clang-18', '--version'], text=True),
+                clang=digest(Path(shutil.which('clang-18')).read_bytes()),
+                linker=digest(Path(shutil.which('ld.lld-18')).read_bytes()),
+                library=digest(toolchain.path('libLLVM.so').read_bytes()))
+    config_key = key(dict(kernel=kernel, llvm=llvm, fragments=[p.read_text() for p in fragments],
+                          recipe=inspect.getsource(configure)))
+    config_stage = STORE/'config'/config_key
+    config_stage.mkdir(parents=True, exist_ok=True)
+    config = config_stage/'kernel.config'
+    with file_lock(config_stage/'lock'):
+        if not config.exists():
+            with tempfile.TemporaryDirectory(dir=config_stage) as temporary:
+                generated = configure(source, Path(temporary), fragments)
+                shutil.copyfile(generated, config.with_suffix('.tmp'))
+                config.with_suffix('.tmp').replace(config)
+    tools = {name: toolchain.path(name) for name in (
+        'function-sections.so', 'aot-source-declarations.so', 'namespace-private-bodies')}
+    recipe = {name: digest((ROOT/name).read_bytes()) for name in (
+        'tools/aot/build.py', 'tools/aot/ld.py', 'tools/aot/native_sections.py',
+        'tools/componentizer/native_set/compile_original_unit.py')}
+    identity = key(dict(kernel=kernel, config=config.read_text(), recipe=recipe,
+                        tools={name:digest(path.read_bytes()) for name,path in tools.items()},
+                        encoder=digest(encoder.read_bytes()),
+                        encoder_recipe=digest(encoder_command.read_bytes()),
+                        llvm=llvm,
+                        flags=['LLVM=-18', 'native-only', 'native-ir']))
+    stage = STORE/'native'/identity
+    stage.mkdir(parents=True, exist_ok=True)
+    products, work = stage/'products', stage/'build'
+    (stage/'raw').mkdir(exist_ok=True)
+    with file_lock(stage/'lock'):
+        status = stage/'raw/native-status.json'
+        if not status.exists() or json.loads(status.read_text())['returncode']:
+            run_step(stage/'raw', 'native', [sys.executable, '-m', 'tools.aot.build',
+                '--kernel-source', str(source), '--work', str(work), '--inputs', str(products),
+                '--config', str(config), '--native-ir', str(products/'linked-ir.bc'),
+                '--pahole', str(encoder_command), '--native-only', '--jobs', str(jobs)], resume=True)
+    for path in products.iterdir():
+        target = inputs/path.name
+        if path.name in ('link.json', 'native-kcflags.txt', 'kernel.config'):
+            target.unlink(missing_ok=True)
+            shutil.copyfile(path, target)
+        else:
+            if target.is_dir() and not target.is_symlink():
+                target.rename(inputs/(path.name+'.previous-native-'+identity))
+            else:
+                target.unlink(missing_ok=True)
+            target.symlink_to(path, target_is_directory=path.is_dir())
+    for path in (stage/'raw').glob('native-*'):
+        target = raw/path.name
+        if not target.exists(): target.symlink_to(path)
+    if (stage/'raw/native.log').exists() and not (raw/'native.log').exists():
+        (raw/'native.log').symlink_to(stage/'raw/native.log')
+    (raw/'shared-native.json').write_text(json.dumps(dict(key=identity, config_key=config_key,
+        products=str(products), work=str(work)))+'\n')
+    return inputs/'kernel.config', work
 
 
 def source_receipt(raw, label, state):
@@ -174,6 +245,8 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
         return provenance
     if resume_at:
         source_state = json.loads((source.parent.parent/'source-state.json').read_text())
+        if (raw/'shared-native.json').exists():
+            work = Path(json.loads((raw/'shared-native.json').read_text())['work'])
     provenance = capture_state("start")
     def step(stage, module, *args):
         run_step(raw, stage, [sys.executable, '-m', module, *map(str, args)], resume=resume)
@@ -187,7 +260,7 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
                        for index in range(len(modules))]
     else:
         config = inputs/'kernel.config'
-        if not (resume and config.exists()):
+        if source_state is None and not (resume and config.exists()):
             configure(source, work, fragments)
             config.write_bytes((work/'.config').read_bytes())
         # Kbuild uses the existing maintained encoder, built here from its pinned source.
@@ -197,9 +270,14 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
         encoder = Path(pahole).resolve() if pahole is not None else inputs/'pahole/build/pahole'
         encoder_command = encoder if pahole is not None else ROOT/'scripts/pahole-globals.sh'
         os.environ['PAHOLE_BINARY'] = str(encoder)
-        step('native', 'tools.aot.build', '--kernel-source', source, '--work', work,
-             '--inputs', inputs, '--config', config, '--native-ir', inputs/'linked-ir.bc',
-             '--pahole', encoder_command, '--native-only', '--jobs', jobs)
+        if source_state is not None and ((raw/'shared-native.json').exists() or
+                not (resume and (raw/'native-status.json').exists())):
+            config, work = shared_native(source, inputs, raw, fragments, source_state, encoder, jobs,
+                                         encoder_command=encoder_command)
+        else:
+            step('native', 'tools.aot.build', '--kernel-source', source, '--work', work,
+                 '--inputs', inputs, '--config', config, '--native-ir', inputs/'linked-ir.bc',
+                 '--pahole', encoder_command, '--native-only', '--jobs', jobs)
         capture_state("native-built")
         run_step(raw, "features", [sys.executable, str(ROOT/"tools/compiler.py"), "sections",
                  "capture-features", str(inputs/"native.bzImage"), str(inputs/"native.vmlinux"),
@@ -329,34 +407,26 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--kernel-source', type=Path, required=True)
     parser.add_argument('--work', type=Path, required=True)
-    parser.add_argument('--fragment', type=Path, action='append',
-                        help='ordered config fragments; defaults to the minimal AOT rung')
     parser.add_argument('--rebuild', help='prepare a complete source rung through KVM export')
     parser.add_argument('--prepare-tools', action='store_true', help='resume only the shared tool stage and record its completion')
     parser.add_argument('--source-root', type=Path, help='frozen source export for tool preparation')
     parser.add_argument('--inputs', type=Path, help='cohort inputs for --rebuild')
     parser.add_argument('--out', type=Path, help='raw execution output for --rebuild')
     parser.add_argument('--jobs', type=int, default=2)
-    parser.add_argument('--resume', action='store_true')
     parser.add_argument('--source-state', type=Path,
                         help='recorded source state for a committed source export')
-    parser.add_argument('--pahole', type=Path, help='reuse the cohort BTF encoder')
     args = parser.parse_args()
     if args.prepare_tools:
         prepare_tools(args.inputs, args.out, args.jobs, work=args.work,
                       source_root=args.source_root)
         source_receipt(args.out, 'tools-built', json.loads(args.source_state.read_text()))
         return
-    if args.rebuild:
-        rebuild(args.rebuild, args.inputs, args.out, jobs=args.jobs,
-                source=args.kernel_source, work=args.work,
-                fragments=args.fragment or (), resume=args.resume,
-                source_state=json.loads(args.source_state.read_text())
-                if args.source_state else None, pahole=args.pahole)
-        return
-    fragments = args.fragment or [ROOT/'configs/busybox-minimal.config',
-                                  ROOT/'configs/aot-minimal.config']
-    configure(args.kernel_source, args.work, [p.resolve() for p in fragments])
+    command = [sys.executable, '-m', 'tools.eval', 'measure', '--rung',
+               args.rebuild or '01-minimal', '--kernel-source', str(args.kernel_source),
+               '--jobs', str(args.jobs), '--work', str(args.inputs or args.work)]
+    if args.out:
+        command += ['--raw', str(args.out)]
+    return subprocess.call(command, cwd=ROOT)
 
 
 if __name__ == '__main__':

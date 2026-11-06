@@ -101,13 +101,16 @@ def run(request, home=HOME):
     home, request = Path(home), Path(request)
     spec = json.loads(request.read_text())
     key, trial = spec['key'], request.parent
+    minimum_memory, minimum_disk, minimum_scratch = (
+        (2, 2, 2) if spec.get('group') == 'light' else (12, 20, 15))
     with file_lock(home/key/'run.lock'):
         while True:
             memory = subprocess.check_output(['free', '-g'], text=True)
             free = int(memory.splitlines()[1].split()[-1])
             disk = os.statvfs('/workspaces')
             scratch = os.statvfs('/var/tmp')
-            if free >= 12 and disk.f_bavail*disk.f_frsize >= 20*GIB and scratch.f_bavail*scratch.f_frsize >= 15*GIB:
+            if (free >= minimum_memory and disk.f_bavail*disk.f_frsize >= minimum_disk*GIB
+                    and scratch.f_bavail*scratch.f_frsize >= minimum_scratch*GIB):
                 break
             time.sleep(30)
         _atomic_path, _atomic_text = trial/'memory.txt', memory

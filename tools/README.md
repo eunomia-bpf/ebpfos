@@ -45,3 +45,14 @@ and private temporary directory. `python3 -m tools.jobs gc --dry-run` lists
 retirement candidates; `python3 -m tools.jobs gc` retires them. Active tasks,
 the latest completed Native and Source cohorts for each rung, accepted rung jobs and JSON
 path references under `/workspaces/store/pins/` keep their dependencies.
+
+Config and Native products are shared under `/workspaces/store/config/` and
+`/workspaces/store/native/` by their consumed kernel/config/compiler inputs.
+Queue request IDs and unrelated repository commits do not select another
+Native build. AOT links serialize in the retained Kbuild folder while each
+request keeps its own Source/preparation products and fresh guest trials.
+Light jobs require 2 GiB available RAM and 2 GiB free disk/scratch; heavy jobs
+retain their 12/20/15 GiB requirements. Completed Source/pool cohorts retain
+their required products while GC retires duplicate frontend dumps and pre-pool
+intermediates. The old kernel build scripts and root build targets submit to
+the same queued rung command.

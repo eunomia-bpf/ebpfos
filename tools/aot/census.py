@@ -49,10 +49,6 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
     if compilation.is_file():
         rows = json.loads(compilation.read_text())
         failures = [row for row in rows if row['stage'] not in ('compiled', 'codegen')]
-        if failures:
-            for name in ('entries.json', 'manifest.json'):
-                (output/name).unlink(missing_ok=True)
-            raise RuntimeError('AOT source preparation failed before backend emission; see '+str(compilation))
         # A stage name alone cannot distinguish an emission refusal from a
         # missing backend, bad input or interrupted process at that stage.
         # Reuse the producer's retained command result before omitting a body.
@@ -184,7 +180,12 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
             native_symbols = default_symbols
     with thread_map(package, selected, jobs=jobs) as packaged:
         results = list(packaged)
-    records = [record for record, _ in results]
+    records = [dict(id=row['id'], function=row['function'],
+                    native_sections=';'.join(functions.get(row['function'], [])),
+                    status='lowering_failed', error=row.get('error') or row['stage'])
+               for row in (failures if compilation.is_file() else [])
+               if selection is None or row['function'] in selection]
+    records += [record for record, _ in results]
     entries = [{**entry, 'source_sections': sorted(set(functions.get(entry['target'], []))),
                 'text_target': entry['target'] in callable_functions,
                 'scope_records': {entry['target']: dict(source_origins=read_source_origins(entry['object']))}}

@@ -8,6 +8,7 @@ import shutil
 import subprocess
 from tools import toolchain
 from tools.kvm_guest import wait_for_guest_memory
+from tools.common import file_lock
 from tools.componentizer.native_set.compile_original_unit import recipe_commands
 
 from tools.aot.btf import required_ids, resolve
@@ -142,7 +143,14 @@ def capture_native_sources(work, output, namespace_tool, *, optimizer_inputs=Non
     return modules
 
 
-def build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=False,
+def build(source, work, inputs, config, **options):
+    work = Path(work).resolve()
+    work.mkdir(parents=True, exist_ok=True)
+    with file_lock(work/'.kernel-link.lock'):
+        return _build(source, work, inputs, config, **options)
+
+
+def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=False,
           function_pass=None, pahole=None, native_ir=None, native_only=False):
     source, work, inputs = (Path(p).resolve() for p in (source, work, inputs))
     work.mkdir(parents=True, exist_ok=True)

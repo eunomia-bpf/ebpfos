@@ -31,6 +31,17 @@ control preserves the absence of that checkpoint after a tool failure and the
 original source-state record after successful preparation; no failed build is
 promoted and no snapshot is edited.
 
+The follow-up cleanup separates Native/config products from request IDs:
+kernel/config/compiler/encoder inputs select one retained Native build, and
+AOT links serialize in its Kbuild folder. Host controls reuse it across
+different request/document identities and rebuild for a changed config.
+Completed Source/pool producers can retire duplicate frontend dumps and
+pre-pool objects; active consumers and explicitly pinned files remain.
+The same host control retains Native products while deleting a regenerable
+frontend file. A4GiB/3GiB free-memory/storage control also admits a light job
+without inheriting the heavy job's12/20/15GiB requirements. These are host
+framework controls, not current-campaign A/B acceptance.
+
 The [rung-1 source input transport](../../experiments/aot/a3d/rung1/source-inputs/analysis.md)
 finds a separate boot-input limit: QEMU rejects the complete BPF input initrd
 before Linux starts. The shared guest loader now stages AOT inputs on a

@@ -1,39 +1,9 @@
-"""Build scoped compiler tools from committed sources using existing P9 recipes.
-
-Only small compiler inputs are archived. Canonical IR, BTF and images remain
-at their original paths. The caller owns the build/results directories and
-publication; this module neither starts a whole-image run nor publishes one.
-"""
+"""Compatibility adapters for compiler consumers of the shared source snapshots."""
 import ast
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
 import subprocess
-import tempfile
-
-
-PREFIXES = ('tools', 'runtime', 'tests', 'experiments/eval/livepatch-tty-20261024/control.cpp',
-            'experiments/p-asm-files',
-            'archive/experiments/wk-whole-kernel', 'archive/experiments/p-asm-files', 'archive/experiments/rt-live')
-SOURCE_SUFFIXES = {'.c', '.cc', '.cpp', '.h', '.inc', '.def', '.py', '.sh'}
-
-
-def compiler_inputs(repository, revision):
-    """Select committed build inputs once, including every tracked tool asset."""
-    tree = subprocess.check_output(['git', '-C', str(repository), *('ls-tree', '-rz', revision, '--', *PREFIXES)], input=None)
-    entries = []
-    for record in tree.split(b'\0'):
-        if not record:
-            continue
-        metadata, raw_name = record.split(b'\t', 1)
-        name = raw_name.decode()
-        mode, _, blob = metadata.split()
-        if not (name.startswith('tools/') or Path(name).suffix in SOURCE_SUFFIXES):
-            continue
-        if mode not in (b'100644', b'100755', b'120000'):
-            raise ValueError('unsupported committed compiler source kind: ' + name)
-        entries.append((name, int(mode, 8), blob))
-    return entries
 
 
 # These are execution/pass inputs, not inputs to compiling the host tools.
@@ -56,85 +26,13 @@ class Snapshot:
 
 
 def snapshot(repository, revision='HEAD', store=None):
-    """Capture an exact commit, refusing to overwrite a different private tree.
-
-    The returned runner and its sibling Python modules belong to that commit.
-    A fresh controller process can import them by adding runner.parent to its
-    sys.path; importing over already loaded live siblings would mix revisions.
-    """
-    repository = Path(repository).resolve()
-    revision = subprocess.check_output(['git', '-C', str(repository), *('rev-parse', '--verify', '--end-of-options', str(revision) + '^{commit}')], input=None).decode().strip()
-    store = Path(store) if store is not None else repository / '.build/wk-hub-source'
-    store.mkdir(parents=True, exist_ok=True)
-    # Leave earlier, smaller source captures intact for active consumers.
-    store = store / 'compiler-package-v3'
-    store.mkdir(parents=True, exist_ok=True)
-    target = store / revision
-    entries = compiler_inputs(repository, revision)
-    if not entries:
-        raise ValueError('commit contains no compiler source inputs')
-    # Read the Git blobs directly: archive export-subst/export-ignore attributes
-    # must not change committed compiler bytes or silently omit a header.
-    blobs = subprocess.check_output(['git', '-C', str(repository), *('cat-file', '--batch')], input=b''.join((blob + b'\n' for _, _, blob in entries)))
-    names = [name for name, _, _ in entries]
-    def same_input(current, expected):
-        if current.is_symlink() != expected.is_symlink():
-            return False
-        if expected.is_symlink():
-            return current.readlink() == expected.readlink()
-        return current.is_file() and current.read_bytes() == expected.read_bytes()
-    with tempfile.TemporaryDirectory(prefix='.capture-', dir=store) as temporary:
-        private = Path(temporary)
-        offset = 0
-        for name, mode, blob in entries:
-            end = blobs.index(b'\n', offset)
-            actual, kind, size = blobs[offset:end].split()
-            if actual != blob or kind != b'blob':
-                raise ValueError('not a committed source blob: ' + name)
-            offset = end + 1
-            size = int(size)
-            path = private / name
-            path.parent.mkdir(parents=True, exist_ok=True)
-            data = blobs[offset:offset + size]
-            if mode == 0o120000:
-                # Preserve the source alias and its relative include layout;
-                # do not follow the live worktree or duplicate its owner.
-                path.symlink_to(data.decode())
-            else:
-                path.write_bytes(data)
-                path.chmod(mode & 0o777)
-            offset += size + 1
-        if target.exists():
-            # Do not replace a snapshot another controller may be consuming.
-            for name in names:
-                current = target / name
-                if not same_input(current, private / name):
-                    raise ValueError('existing compiler snapshot differs: ' + str(current))
-        else:
-            try:
-                private.rename(target)
-            except OSError:
-                # A concurrent identical capture may have won the rename.
-                if not target.is_dir():
-                    raise
-                for name in names:
-                    current = target / name
-                    if not same_input(current, private / name):
-                        raise ValueError('concurrent compiler snapshot differs: ' + str(current))
-    kernel = target / 'kernel'
-    expected = repository / 'kernel'
-    if kernel.is_symlink():
-        if kernel.readlink() != expected:
-            raise ValueError('compiler snapshot kernel link differs: ' + str(kernel))
-    elif kernel.exists():
-        raise ValueError('refusing to overwrite compiler snapshot kernel: ' + str(kernel))
-    else:
-        try:
-            kernel.symlink_to(expected, target_is_directory=True)
-        except FileExistsError:
-            if not kernel.is_symlink() or kernel.readlink() != expected:
-                raise
-    return Snapshot(revision, target.resolve())
+    """Compatibility result shape over the one queued source exporter."""
+    from tools.eval.whole_image.rebuild_snapshot import snapshot as capture
+    revision = subprocess.check_output(
+        ['git', '-C', str(repository), 'rev-parse', revision], text=True).strip()
+    source, _ = capture(repository, revision,
+        Path('/workspaces/store/snapshots')/revision)
+    return Snapshot(revision, source)
 
 
 def assembly_passes(runner):

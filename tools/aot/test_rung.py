@@ -507,3 +507,49 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
     assert re.search(r'Callee:\s+callee\b', (captured/'linked-ir.opt.yaml').read_text())
     assert (captured/'linked-ir.bc').is_file() and (captured/'native.o').is_file()
     assert not list(native_work.glob('vmlinux.o.*.bc'))
+
+    # Native/config reuse is independent of the queue request and repository
+    # documentation commit; actual config/tool changes still rebuild it.
+    monkeypatch.undo()
+    monkeypatch.setattr(rung, 'STORE', tmp_path/'store')
+    native_calls, config_calls = [], []
+    fragment = tmp_path/'native-fragment.config'
+    fragment.write_text('CONFIG_FIXTURE=y\n')
+    binary = tmp_path/'native-tool'
+    binary.write_bytes(b'actual tool bytes')
+    monkeypatch.setattr(toolchain, 'path', lambda name: binary)
+    def cached_config(source, work, fragments):
+        config_calls.append(work)
+        work.mkdir(parents=True, exist_ok=True)
+        (work/'.config').write_text(''.join(path.read_text() for path in fragments))
+        return work/'.config'
+    def cached_native(raw, stage, argv, **options):
+        native_calls.append(argv)
+        products = Path(argv[argv.index('--inputs')+1])
+        products.mkdir(parents=True)
+        config = Path(argv[argv.index('--config')+1])
+        for name in ('native.bzImage', 'native.o', 'linked-ir.bc'):
+            (products/name).write_bytes(config.read_bytes())
+        (products/'kernel.config').write_bytes(config.read_bytes())
+        (products/'native-kcflags.txt').write_text('retained flags\n')
+        (products/'source-modules.json').write_text(json.dumps([str(products/'linked-ir.bc')]))
+        (products/'link.json').write_text('{}')
+        (raw/'native-status.json').write_text('{"returncode":0}')
+    monkeypatch.setattr(rung, 'configure', cached_config)
+    monkeypatch.setattr(measure, 'run_step', cached_native)
+    state = dict(kernel=dict(tree='same-kernel-tree'), repository=dict(commit='docs-before'))
+    views = []
+    for name, jobs in [('first-request',2), ('second-request',16)]:
+        target, raw = tmp_path/name, tmp_path/(name+'-raw')
+        target.mkdir(); raw.mkdir()
+        views.append(rung.shared_native(tmp_path/'kernel', target, raw, [fragment], state, binary, jobs))
+        state['repository']['commit'] = 'docs-after'
+    assert len(native_calls) == len(config_calls) == 1
+    assert views[0][1] == views[1][1]
+    assert (tmp_path/'first-request/native.bzImage').samefile(tmp_path/'second-request/native.bzImage')
+    fragment.write_text('CONFIG_FIXTURE_CHANGED=y\n')
+    target, raw = tmp_path/'third-request', tmp_path/'third-raw'
+    target.mkdir(); raw.mkdir()
+    third = rung.shared_native(tmp_path/'kernel', target, raw, [fragment], state, binary, 2)
+    assert len(native_calls) == len(config_calls) == 2
+    assert third[1] != views[0][1]

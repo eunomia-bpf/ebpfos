@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import patch
 
 from cache import Cache
-from hub_sources import assembly_passes, Snapshot, build_all, build_sources, normalized_build_recipe, snapshot, compiler_inputs
+from hub_sources import assembly_passes, Snapshot, build_all, build_sources, normalized_build_recipe, snapshot
 import run
 
 
@@ -170,7 +170,13 @@ class JobSourceSnapshot(unittest.TestCase):
                 tasks[identity] = dict(label=key_,status=status,
                     command='python -m tools.jobs run '+str(saved))
             with patch('tools.jobs.client',return_value=json.dumps(dict(tasks=tasks))):
+                scratch = home/'producer/work/build/frontend.bc'
+                scratch.parent.mkdir()
+                scratch.write_bytes(b'regenerable frontend intermediate')
+                product = home/'producer/work/native.o'
+                product.write_bytes(b'retained Native product')
                 candidates = gc(home,dry_run=True)
+                self.assertIn(str(scratch), candidates)
                 self.assertIn(str(shared.parent),candidates)
                 self.assertTrue(shared.exists())
                 gc(home)
@@ -181,8 +187,25 @@ class JobSourceSnapshot(unittest.TestCase):
             self.assertFalse(shared.parent.exists())
             self.assertFalse((home/'ended/work').exists())
             self.assertTrue((home/'producer/work').exists())
+            self.assertTrue(product.exists())
+            self.assertFalse(scratch.exists())
             self.assertFalse((base/'scratch/producer').exists())
             self.assertTrue((base/'scratch/active').exists())
+            # A light job can run on a node with4GiB available and3GiB free
+            # disk/scratch; the previous heavy-only admission delayed it.
+            from tools import jobs
+            request = home/'light/trials/1/request.json'
+            request.parent.mkdir(parents=True)
+            request.write_text(json.dumps(dict(key='light', group='light',
+                command=['true'], cwd=str(root), scratch=str(base/'light-scratch'))))
+            with patch.object(jobs.subprocess, 'check_output', return_value=
+                    'total used free shared cache available\nMem: 31 1 1 0 25 4\n'), \
+                 patch.object(jobs.os, 'statvfs', return_value=SimpleNamespace(
+                    f_bavail=3*jobs.GIB, f_frsize=1)), \
+                 patch.object(jobs.time, 'sleep', side_effect=AssertionError('light must start')), \
+                 patch.object(jobs.subprocess, 'call', return_value=0) as execute:
+                self.assertEqual(jobs.run(request, home), 0)
+                execute.assert_called_once()
             # The production source is read-only; restore fixture permissions only
             # so TemporaryDirectory can delete its own ended test outputs.
             for captured in (source,active,native_only):

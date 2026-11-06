@@ -108,7 +108,7 @@ from source compilation to native-section replacement.
 
 | Module | Path | Responsibility |
 |---|---|---|
-| AOT configuration and native builds | `tools/aot/rung.py`, `build.py`, `kernel_config.sh` | Resolve Kbuild configurations; share kernel image entry-point configuration reuse; retain matching native/source inputs. |
+| AOT configuration and native builds | `tools/aot/rung.py`, `build.py`, `kernel_config.sh` | Reuse config and Native products by kernel/config/compiler inputs across requests; serialize links in the shared Kbuild folder; retain matching Native/source inputs. |
 | AOT image link | `tools/aot/link.py`, `ld.py`, `place_sections.py`, `native_sections.py` | Substitute emitted function sections through the ordinary kernel image link. |
 | AOT compiler support | Remaining `tools/aot/` passes and utilities | Prepare constants, function sections, patch/unwind records and import diagnostics. |
 | AOT export runtime | `runtime/aot/` | Build-time loader/JIT export, runtime capture and native execution controls. |
@@ -2012,7 +2012,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Reuse source-graph closures across mutually recursive functions. | [reachability.py](../tools/eval/whole_image/reachability.py) |
 | Replay closure claims from captured LLVM views, without cache or ELF parser. | [read_call_free_closure.py](../tools/eval/whole_image/read_call_free_closure.py) |
 | Replay real-helper closure evidence from LLVM output; no cache/ELF parser. | [read_helper_closure.py](../tools/eval/whole_image/read_helper_closure.py) |
-| Freeze commit and patch inputs for queued builds; rebuild historical compiler commands. | [rebuild_snapshot.py](../tools/eval/whole_image/rebuild_snapshot.py) |
+| Export queued and compiler snapshots through one implementation; collect snapshots and regenerable completed-stage intermediates. | [rebuild_snapshot.py](../tools/eval/whole_image/rebuild_snapshot.py); historical compiler-command replay is retired under [archive/tools/rebuild_compiler.py](../archive/tools/rebuild_compiler.py). |
 | Cross retained compiler snapshots with the historical and current recipes. | [regression_matrix.py](../tools/eval/whole_image/regression_matrix.py) |
 | Retain actual typed inputs for regressions before generated-unit retirement. | [regression_sources.py](../tools/eval/whole_image/regression_sources.py) |
 | Reports only: join M2 idiom candidates and derive current-batch closures. | [report.py](../tools/eval/whole_image/report.py) |
