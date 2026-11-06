@@ -258,7 +258,6 @@ echo RT_COMPONENT_COMPLETE
         shutil.rmtree(fs)
         initrd.unlink()
         serial.unlink()
-        (fs.parent/'inputs.tar').unlink()
 
 
 
