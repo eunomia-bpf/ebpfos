@@ -181,11 +181,14 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         plan.write_text(Path(multiple['image.tsv']).read_text()*2)
         multiple['image.tsv'] = str(plan)
         supplied = tmp_path/'two-batches.json';supplied.write_text(json.dumps(multiple))
+        original_options = dict(options)
         options.update(files=supplied, output=tmp_path/'failed-batches',
                        run=tmp_path/'failed-logs', jobs=2, resume=False)
         with pytest.raises(RuntimeError, match='batch-001'):
             census_export.run(SimpleNamespace(**options))
         assert stopped.is_set()
+        options = original_options
+        patch.setattr(census_export.subprocess, 'Popen', ExportProcess)
         collected.clear()
         options['resume'] = True
         census_export.run(SimpleNamespace(**options))
