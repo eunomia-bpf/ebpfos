@@ -176,8 +176,9 @@ def configured_receipts(root, *, importing=False):
         if descriptor.get('junit'):
             name = descriptor['junit']
             if name not in junit:
-                junit[name] = {case['nodeid']:case for case in junit_rows(root/name)}
-            matched = junit[name].get(descriptor['executed_nodeid'])
+                junit[name] = list(junit_rows(root/name))
+            matched = next((case for case in junit[name]
+                            if case['nodeid'] == descriptor['executed_nodeid']), None)
             if matched:
                 identity = row['repository']
                 row.update(matched, nodeid=descriptor['nodeid'], receipt=descriptor['junit'])

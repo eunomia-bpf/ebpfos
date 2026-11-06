@@ -937,8 +937,6 @@ set_target_properties(guest-tools-componentizer-native_set-test_integer_record_k
 # Runtime loaders use the same SDK and incremental archive targets as tools.
 tool(libcomponent.so OPT 2 PLUGIN NO_LLVM
   OPTIONS -g -Wall -Wextra -Werror
-          "-fdebug-prefix-map=${TOOL_SOURCE}=${PROJECT_ROOT}"
-          "-fdebug-compilation-dir=${PROJECT_ROOT}"
   INCLUDES "${KERNEL_SOURCE}/tools/include/uapi" "${KERNEL_SOURCE}/include/uapi"
   LIBRARIES pthread
   SOURCES runtime/link/component_version.c runtime/link/kernel_rule.c

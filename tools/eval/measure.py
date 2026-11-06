@@ -1018,7 +1018,8 @@ def main(argv=None):
         return measurement_main(argv)
     finally:
         ACTIVE.reset(token)
-        refresh_after_receipt(ROOT)
+        if ACTIVE.get() is None and not os.environ.get('EBPFOS_FUNCTION_EVENTS'):
+            refresh_after_receipt(ROOT)
 
 
 def measurement_main(argv=None):

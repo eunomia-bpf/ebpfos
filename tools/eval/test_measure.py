@@ -630,6 +630,18 @@ class Measurement(unittest.TestCase):
                 with self.assertRaises(StopIteration):
                     next(finish)
                 refreshed.assert_called_once_with()
+            with patch.object(measure, 'measurement_main', return_value=0), patch.object(
+                    functions, 'git_state', return_value={}), patch.object(
+                    functions, 'refresh_after_receipt') as refreshed, patch.dict(
+                    'os.environ', {'EBPFOS_FUNCTION_EVENTS': ''}):
+                owner = functions.ACTIVE.set({})
+                try:
+                    self.assertEqual(measure.main([]), 0)
+                    refreshed.assert_not_called()
+                finally:
+                    functions.ACTIVE.reset(owner)
+                self.assertEqual(measure.main([]), 0)
+                refreshed.assert_called_once_with(measure.ROOT)
 
     def test_failed_boot_and_missing_compile_receipt_are_unknown(self):
         rows = list(measure.definition_rows([dict(id='0', function='f')], {},
