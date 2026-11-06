@@ -25,13 +25,16 @@ _fixture_sources['function_layout.h'] = (ROOT / 'kernel/kernel/ebpfos/function_l
 
 @pytest.mark.guest
 @pytest.mark.function_check
-def test_stack_link(guest_arguments):
+def test_stack_link(guest_arguments, tmp_path):
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in ['work', 'out', 'image', 'kernel-build', 'codegen']:
+    for name in ['out', 'image', 'kernel-build']:
         parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--work', type=Path, default=tmp_path)
+    parser.add_argument('--codegen', type=Path)
     parser.add_argument("--pahole", type=Path)
     parser.add_argument('--direct-entry', action='store_true')
     args = parser.parse_args(guest_arguments)
+    args.codegen = args.codegen or toolchain.path('bpf-codegen')
     work, out = args.work.resolve(), args.out.resolve()
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
