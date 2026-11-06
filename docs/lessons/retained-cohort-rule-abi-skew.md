@@ -116,3 +116,21 @@ do not omit empty-record or variadic cases to qualify the older image.
 Evidence: results/function-runtime-20261106/native-boundary-native50-control
 and results/function-runtime-20261106/native-boundary-source-btf, including
 the guest results, caller verifier logs and generated function receipts.
+
+
+The matching ftrace SDK replay also separates preparation from kernel
+publication. Job 241 loads the rebuilt module, but its retained operations
+sidecar still names the old local allocation offset. a723c39d1f refreshes
+those coordinates from the rebuilt provider ELF. Job 244 then reaches the
+actual rule-link syscall and the retained November-4 kernel faults in
+bpf_entry_code_get with a 0xcccccccccccccccc pointer.
+
+This follows the non-syscall task-view bug already fixed by kernel e98264657
+on November 5. The old task_view_slot returns NR_syscalls for an address
+absent from the syscall table; task_view_prepare treats that positive value
+as a real slot and writes beyond the table before retaining the program
+graph. Current main returns -ENOENT and keeps such bindings on the text-view
+path. Do not add another pointer check or omit the function binding to make
+the old image pass. The full publication check needs an image containing
+that existing fix. Its raw panic is retained in
+results/function-runtime-20261106/btf-publication-current-coordinates/image/run-serial.log.gz.
