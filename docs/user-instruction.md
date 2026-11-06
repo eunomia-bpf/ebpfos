@@ -1575,3 +1575,9 @@ Recorded 2026-11-06. SPEED stops the Source speed work and the Bazel migration a
 > 为啥要账本? 为啥要 正在做"单元字节与路径无关"：用编译器的 -ffile-prefix-map 和 Kbuild 固定的构建时间戳，读文件的地方用一个函数映射回真实目录。已改 19 个文件，还没提交。做完后改 verifier 只重编那一个文件，各 rung 之间相同的单元也能互相复用。?
 
 Recorded 2026-11-06. The store ledger (cache_budget.py, budget.json) is deleted: the store is on the Workspace volume, the queue checks disk and GC removes old outputs. Path-independent units come from building each configuration in one fixed place, updated in place, not from rewriting and mapping paths; the 19-file normalization is dropped.
+
+> 就不能正常编译吗? 别那么复杂?
+
+> 功能最优先?
+
+Recorded 2026-11-06. Builds stay plain: one fixed build directory per configuration and make decides; the ledger is deleted; path rewriting and the Bazel step are dropped; the existing unit store stays as it is. Lanes work on function rows first: REPRO rung 1 A/B and its failures, SPEED the non-rung rows, TEST the function checks.
