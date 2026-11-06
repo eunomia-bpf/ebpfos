@@ -1593,3 +1593,9 @@ Recorded 2026-11-06. REPRO deletes the ledger and store cap, the guest-memory wa
 > 之前没统计到的 约 150 GB 刚找到大概的去处：/workspaces 下面还留着十几个旧 lane 的私有输入目录（IMAGE-inputs、TEST-inputs、rung1-inputs、uc1/uc2-inputs、perf-inputs 等），以及 ebpfos-archive清理掉
 
 Recorded 2026-11-06. The archived rung 1 A pass was a Native49/AOT51 cohort on an unrecorded older commit; current A fails on one hung load (265 batch-000, object-906.o) and one guest kernel fault (136 batch-003). A temporary local lane ABISECT compares those functions with the last version that loaded them and fixes the breaking change for its class; REPRO makes A run every batch. The old /workspaces/*-inputs and ebpfos-archive are archived to um760 and removed.
+
+> * `rung1-inputs` 32 GB、`nums-inputs` 32 GB； * `LIVEAOT-inputs` 28 GB、`link-inputs`：FUNC 的在线替换和运行时检查直接用它们当输入； * `uc1/uc2-inputs`、`repro-inputs`、`TEST-inputs`、`AOTDEMO-inputs`。 这些是最新的吗? 干嘛用这些?
+
+> 应该清理掉, 然后统一用生成的?
+
+Recorded 2026-11-06. None of them is current: they are private inputs of lanes from before the one-version decision (old live-AOT and demo images, old link builds, old per-rung cohorts; link-inputs already says RETIRED). FUNC had borrowed retained images for function checks because the current version had no complete image yet; those results are rechecked on the image of rung 1 run 351. All jobs and checks now take inputs only from the store and the repository, and the old directories are archived on um760 and removed.
