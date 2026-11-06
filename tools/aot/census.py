@@ -1,7 +1,7 @@
 """Prepare original function bodies from shared compiler results for AOT export.
 
-Only packaging and BPF emission are repeated. The retained lowered units are
-the compiler input; component membership and live entry eligibility are unused.
+The retained lowered units supply roots and imported providers directly.
+Only the final load ABI and BPF emission are prepared here.
 """
 import argparse
 import gzip
@@ -167,15 +167,29 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         return record, entry
 
     if providers is None:
-        # Restore all native ABIs before another body imports a provider.
-        with thread_map(lambda row: package(row, standalone=True), selected, jobs=jobs) as packaged:
-            standalone = [record for record, _ in packaged]
-        if any(record['status'] != 'prepared' for record in standalone):
-            write_tiers(output/'preparation.csv', standalone, fieldnames=PREPARATION_FIELDS)
-            raise PipelineBug('AOT packaging pipeline bug; see '+str(output/'preparation.csv'))
-        providers = output/'providers.json'
-        providers.write_text(json.dumps({row['function']: str(output/str(row['id'])/'load.bc')
-                                         for row in selected}, indent=2)+'\n')
+        if compilation.is_file() and not reuse_prepared and not reuse_lowered:
+            # A provider already has lowered Source IR. Restore its load ABI
+            # in the importing compiler process instead of packaging every
+            # unit, writing it, then reading Source and packaging it again.
+            providers = output/'source-providers.json'
+            providers.write_text(json.dumps(dict(source_root=str(census.resolve()), units={
+                row['function']: [str(row['id']),
+                    (functions[row['function']][0]
+                     if len(set(functions[row['function']])) == 1 else '')
+                    if row['function'] in functions else None]
+                for row in selected}), indent=2)+'\n')
+        else:
+            # Retained preparations and historical compressed units supply
+            # their existing canonical provider modules.
+            with thread_map(lambda row: package(row, standalone=True), selected, jobs=jobs) as packaged:
+                standalone = [record for record, _ in packaged]
+            if any(record['status'] != 'prepared' for record in standalone):
+                write_tiers(output/'preparation.csv', standalone, fieldnames=PREPARATION_FIELDS)
+                raise PipelineBug('AOT packaging pipeline bug; see '+str(output/'preparation.csv'))
+            providers = output/'providers.json'
+        (output/'providers.json').write_text(json.dumps({
+            row['function']: str(output/str(row['id'])/'load.bc')
+            for row in selected}, indent=2)+'\n')
         if native_symbols is None:
             native_symbols = default_symbols
     with thread_map(package, selected, jobs=jobs) as packaged:

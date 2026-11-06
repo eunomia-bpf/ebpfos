@@ -12,6 +12,7 @@
 #include "llvm/TargetParser/Triple.h"
 #include "llvm/Transforms/IPO/ExtractGV.h"
 #include <set>
+#include <functional>
 
 namespace aot {
 // A generated callee absent from native Linux is supplied by its retained
@@ -19,7 +20,9 @@ namespace aot {
 // the verifier and JIT then see the actual bodies and ordinary call ABI.
 inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *providers,
                               const std::set<std::string> &native,
-                              bool *imported = nullptr, llvm::StringRef objectSource = {}) {
+                              bool *imported = nullptr, llvm::StringRef objectSource = {},
+                              std::function<std::unique_ptr<llvm::Module>(llvm::StringRef,
+                                  llvm::StringRef)> loadProvider = {}) {
   using namespace llvm;
   auto *module = &target;
   ebpfos::native_set::normalizeNativeFunctionAddressNames(target);
@@ -40,16 +43,24 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
     if (!definitions) objects.reset();
   }
   if (!providers && !objects) return true;
-  auto provider = [&](StringRef name) -> std::optional<StringRef> {
+  auto provider = [&](StringRef name) -> std::optional<std::string> {
     if (objects)
       if (auto *value = objects->getNamedValue(name))
-        if (!isa<Function>(value) && !value->isDeclarationForLinker()) return objectSource;
-    return providers ? providers->getString(name) : std::nullopt;
+        if (!isa<Function>(value) && !value->isDeclarationForLinker()) return objectSource.str();
+    if (!providers) return std::nullopt;
+    if (auto *units = providers->getObject("units"))
+      if (auto *unit = units->getArray(name)) {
+        SmallString<256> path(*providers->getString("source_root"));
+        sys::path::append(path, *(*unit)[0].getAsString(), "lowered.bc");
+        return path.str().str();
+      }
+    if (auto path = providers->getString(name)) return path->str();
+    return std::nullopt;
   };
   struct PendingImport {
     bool constant;
     std::string name, essential;
-    std::optional<StringRef> path;
+    std::optional<std::string> path;
   };
   std::set<std::string> attempted;
   bool progress = true;
@@ -98,7 +109,8 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
         if (!declaration || !declaration->isDeclaration()) continue;
       }
       if (!item.path) continue;
-      auto source = parseIRFile(*item.path, diagnostic, module->getContext());
+      auto source = loadProvider && !item.constant ? loadProvider(*item.path, item.essential) :
+          parseIRFile(*item.path, diagnostic, module->getContext());
       if (!source) {
         diagnostic.print(item.constant ? "AOT source constants" : "AOT source imports", errs());
         return false;

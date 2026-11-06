@@ -112,111 +112,20 @@ static Function *retainRegisterEntries(Module &module, Function &root, bool nati
   return entry;
 }
 
-int main(int argc, char **argv) {
-  std::optional<json::Value> providers;
-  std::set<std::string> native;
-  std::string nativeNames, objectSource;
-  if (argc >= 7 && StringRef(argv[1]) == "--imports") {
-    auto input = MemoryBuffer::getFile(argv[2]);
-    if (!input) return 2;
-    auto parsed = json::parse((*input)->getBuffer());
-    if (!parsed || !parsed->getAsObject()) return 2;
-    providers = std::move(*parsed);
-    nativeNames = argv[3];
-    argc -= 3; argv += 3;
-  }
-  if (argc >= 7 && StringRef(argv[1]) == "--source-objects") {
-    objectSource = argv[2]; nativeNames = argv[3];
-    argc -= 3; argv += 3;
-  }
-  if (!nativeNames.empty()) {
-    std::ifstream names(nativeNames);
-    if (!names) return 2;
-    for (std::string name; std::getline(names, name);) native.insert(name);
-  }
-  bool nativeEntry = argc > 1 && StringRef(argv[1]) == "--native-entry";
-  std::string nativeSection;
-  if (nativeEntry) {
-    if (argc < 3) return 2;
-    nativeSection = argv[2]; --argc; --argc; ++argv; ++argv;
-  }
-  bool refreshSymbols = argc == 5 && StringRef(argv[1]) == "--refresh-symbols";
-  bool refreshImports = argc == 5 && StringRef(argv[1]) == "--refresh-imports";
-  bool capturesOnly = argc == 5 && StringRef(argv[1]) == "--captures";
-  bool bindingsOnly = argc == 5 && StringRef(argv[1]) == "--bindings";
-  if (capturesOnly || bindingsOnly || refreshSymbols || refreshImports) { --argc; ++argv; }
-  if (argc != 4) {
-    errs() << "census-unit LOWERED_BC FUNCTION OUTPUT_BC\n";
-    return 2;
-  }
-  LLVMContext context;
-  SMDiagnostic diagnostic;
-  auto module = parseIRFile(argv[1], diagnostic, context);
-  if (!module) { diagnostic.print(argv[0], errs()); return 2; }
-  auto *root = module->getFunction(argv[2]);
-  if (!root || root->isDeclaration() || !Triple(module->getTargetTriple()).isBPF())
-    return 2;
-  if (bindingsOnly) {
-    std::error_code error;
-    raw_fd_ostream output(argv[3], error);
-    if (error) return 2;
-    if (auto *table = module->getNamedMetadata("ebpfos.koperation.bindings"))
-      for (MDNode *row : table->operands()) {
-        auto *name = row->getNumOperands() == 2 ? dyn_cast<MDString>(row->getOperand(0)) : nullptr;
-        auto *id = name ? mdconst::dyn_extract<ConstantInt>(row->getOperand(1)) : nullptr;
-        if (!name || !id || id->getBitWidth() != 32) return 1;
-        output << id->getZExtValue() << '\t' << name->getString() << '\n';
-      }
-    return 0;
-  }
-  if (refreshSymbols && llvm::none_of(*module, [](Function &function) {
-        return function.hasFnAttribute("ebpfos.symbol.results");
-      })) return 3;
-  SmallVector<Constant *, 32> captureWork{root};
-  SmallPtrSet<Constant *, 32> captureSeen;
-  std::set<std::string> captures;
-  SmallVector<StringRef, 32> kinds;
-  context.getMDKindNames(kinds);
-  auto foundKind = llvm::find(kinds, "ebpfos.runtime.capture");
-  std::optional<unsigned> captureKind;
-  if (foundKind != kinds.end()) captureKind = foundKind - kinds.begin();
-  while (!captureWork.empty()) {
-    Constant *value = captureWork.pop_back_val();
-    if (!captureSeen.insert(value).second) continue;
-    if (auto *function = dyn_cast<Function>(value)) {
-      for (BasicBlock &block : *function)
-        for (Instruction &instruction : block)
-          for (Value *operand : instruction.operands())
-            if (auto *constant = dyn_cast<Constant>(operand)) captureWork.push_back(constant);
-    } else {
-      if (auto *global = dyn_cast<GlobalVariable>(value))
-        if (auto *record = captureKind ? global->getMetadata(*captureKind) : nullptr)
-          if (record->getNumOperands() == 2) {
-            auto *group = dyn_cast<MDString>(record->getOperand(0));
-            auto *status = dyn_cast<MDString>(record->getOperand(1));
-            if (group && status && status->getString() == "bound")
-              captures.insert(group->getString().str());
-          }
-      for (Value *operand : value->operands())
-        if (auto *constant = dyn_cast<Constant>(operand)) captureWork.push_back(constant);
-    }
-  }
-  if (capturesOnly) {
-    std::error_code error;
-    raw_fd_ostream output(argv[3], error);
-    if (error) return 2;
-    json::Array groups;
-    for (auto &name : captures) groups.push_back(name);
-    output << json::Value(std::move(groups)) << '\n';
-    return 0;
-  }
+// The root and an imported Source provider use exactly the same packaging.
+// Providers are prepared in memory only when a caller actually needs them.
+static std::unique_ptr<Module> packageModule(std::unique_ptr<Module> module,
+    StringRef function, bool nativeEntry, StringRef nativeSection,
+    const std::set<std::string> &native, StringRef objectSource,
+    const json::Object *providers, bool refreshImports = false, bool *unchanged = nullptr) {
+  auto *root = module->getFunction(function);
   // A retained admission object can supply already compiled callees. Its old
   // build-only caller is regenerated after all physical ABI restoration.
   SmallVector<Function *, 4> admissionCallers;
   for (Function &function : *module)
     if (function.getName().starts_with("__wk_load_test")) admissionCallers.push_back(&function);
   for (Function *function : admissionCallers) {
-    if (!function->use_empty()) return 1;
+    if (!function->use_empty()) return nullptr;
     function->eraseFromParent();
   }
   SmallVector<Function *, 16> functions;
@@ -224,27 +133,44 @@ int main(int argc, char **argv) {
   for (Function *function : functions)
     if (!aot::restoreCursorResult(*function)) {
       errs() << "unrestored native cursor ABI: " << function->getName() << '\n';
-      return 1;
+      return nullptr;
     }
   functions.clear();
   for (Function &function : *module) functions.push_back(&function);
   for (Function *function : functions)
     if (!aot::restoreIntegerResult(*function)) {
       errs() << "unrestored native aggregate result ABI: " << function->getName() << '\n';
-      return 1;
+      return nullptr;
     }
   functions.clear();
   for (Function &function : *module) functions.push_back(&function);
   for (Function *function : functions)
     if (!aot::restoreSymbolResult(*function)) {
       errs() << "unrestored native finite pointer result ABI: " << function->getName() << '\n';
-      return 1;
+      return nullptr;
     }
-  root = module->getFunction(argv[2]);
+  root = module->getFunction(function);
   bool imported = false;
-  if (!aot::linkSourceImports(*module, providers ? providers->getAsObject() : nullptr,
-                              native, &imported, objectSource)) return 1;
-  if (refreshImports && !imported) return 3;
+  auto loadProvider = [&](StringRef path, StringRef name) -> std::unique_ptr<Module> {
+    SMDiagnostic diagnostic;
+    auto source = parseIRFile(path, diagnostic, module->getContext());
+    if (!source) { diagnostic.print("AOT source provider", errs()); return nullptr; }
+    auto *units = providers ? providers->getObject("units") : nullptr;
+    auto *unit = units ? units->getArray(name) : nullptr;
+    if (!unit) return source;
+    SmallString<256> original(*providers->getString("source_root"));
+    sys::path::append(original, *(*unit)[0].getAsString(), "source.bc");
+    auto section = (*unit)[1].getAsString();
+    return packageModule(std::move(source), name, bool(section), section.value_or(""),
+                         native, sys::fs::exists(original) ? StringRef(original) : StringRef(),
+                         nullptr);
+  };
+  if (!aot::linkSourceImports(*module, providers, native, &imported, objectSource,
+                              loadProvider)) return nullptr;
+  if (refreshImports && !imported) {
+    *unchanged = true;
+    return module;
+  }
   retainPositionIndependence(*module);
   root = retainRegisterEntries(*module, *root, nativeEntry);
   if (nativeEntry && !nativeSection.empty() && !root->hasFnAttribute(ebpfos::NativeSection))
@@ -345,7 +271,114 @@ int main(int argc, char **argv) {
     origins.emplace_back(function.getName().str(),output.str());
   }
   ebpfos::emitNativeRecords(*module,".BPF.source_origins",origins);
-  if (verifyModule(*module, &errs())) return 1;
+  if (verifyModule(*module, &errs())) return nullptr;
+  return module;
+}
+
+int main(int argc, char **argv) {
+  std::optional<json::Value> providers;
+  std::set<std::string> native;
+  std::string nativeNames, objectSource;
+  if (argc >= 7 && StringRef(argv[1]) == "--imports") {
+    auto input = MemoryBuffer::getFile(argv[2]);
+    if (!input) return 2;
+    auto parsed = json::parse((*input)->getBuffer());
+    if (!parsed || !parsed->getAsObject()) return 2;
+    providers = std::move(*parsed);
+    nativeNames = argv[3];
+    argc -= 3; argv += 3;
+  }
+  if (argc >= 7 && StringRef(argv[1]) == "--source-objects") {
+    objectSource = argv[2]; nativeNames = argv[3];
+    argc -= 3; argv += 3;
+  }
+  if (!nativeNames.empty()) {
+    std::ifstream names(nativeNames);
+    if (!names) return 2;
+    for (std::string name; std::getline(names, name);) native.insert(name);
+  }
+  bool nativeEntry = argc > 1 && StringRef(argv[1]) == "--native-entry";
+  std::string nativeSection;
+  if (nativeEntry) {
+    if (argc < 3) return 2;
+    nativeSection = argv[2]; --argc; --argc; ++argv; ++argv;
+  }
+  bool refreshSymbols = argc == 5 && StringRef(argv[1]) == "--refresh-symbols";
+  bool refreshImports = argc == 5 && StringRef(argv[1]) == "--refresh-imports";
+  bool capturesOnly = argc == 5 && StringRef(argv[1]) == "--captures";
+  bool bindingsOnly = argc == 5 && StringRef(argv[1]) == "--bindings";
+  if (capturesOnly || bindingsOnly || refreshSymbols || refreshImports) { --argc; ++argv; }
+  if (argc != 4) {
+    errs() << "census-unit LOWERED_BC FUNCTION OUTPUT_BC\n";
+    return 2;
+  }
+  LLVMContext context;
+  SMDiagnostic diagnostic;
+  auto module = parseIRFile(argv[1], diagnostic, context);
+  if (!module) { diagnostic.print(argv[0], errs()); return 2; }
+  auto *root = module->getFunction(argv[2]);
+  if (!root || root->isDeclaration() || !Triple(module->getTargetTriple()).isBPF())
+    return 2;
+  if (bindingsOnly) {
+    std::error_code error;
+    raw_fd_ostream output(argv[3], error);
+    if (error) return 2;
+    if (auto *table = module->getNamedMetadata("ebpfos.koperation.bindings"))
+      for (MDNode *row : table->operands()) {
+        auto *name = row->getNumOperands() == 2 ? dyn_cast<MDString>(row->getOperand(0)) : nullptr;
+        auto *id = name ? mdconst::dyn_extract<ConstantInt>(row->getOperand(1)) : nullptr;
+        if (!name || !id || id->getBitWidth() != 32) return 1;
+        output << id->getZExtValue() << '\t' << name->getString() << '\n';
+      }
+    return 0;
+  }
+  if (refreshSymbols && llvm::none_of(*module, [](Function &function) {
+        return function.hasFnAttribute("ebpfos.symbol.results");
+      })) return 3;
+  SmallVector<Constant *, 32> captureWork{root};
+  SmallPtrSet<Constant *, 32> captureSeen;
+  std::set<std::string> captures;
+  SmallVector<StringRef, 32> kinds;
+  context.getMDKindNames(kinds);
+  auto foundKind = llvm::find(kinds, "ebpfos.runtime.capture");
+  std::optional<unsigned> captureKind;
+  if (foundKind != kinds.end()) captureKind = foundKind - kinds.begin();
+  while (!captureWork.empty()) {
+    Constant *value = captureWork.pop_back_val();
+    if (!captureSeen.insert(value).second) continue;
+    if (auto *function = dyn_cast<Function>(value)) {
+      for (BasicBlock &block : *function)
+        for (Instruction &instruction : block)
+          for (Value *operand : instruction.operands())
+            if (auto *constant = dyn_cast<Constant>(operand)) captureWork.push_back(constant);
+    } else {
+      if (auto *global = dyn_cast<GlobalVariable>(value))
+        if (auto *record = captureKind ? global->getMetadata(*captureKind) : nullptr)
+          if (record->getNumOperands() == 2) {
+            auto *group = dyn_cast<MDString>(record->getOperand(0));
+            auto *status = dyn_cast<MDString>(record->getOperand(1));
+            if (group && status && status->getString() == "bound")
+              captures.insert(group->getString().str());
+          }
+      for (Value *operand : value->operands())
+        if (auto *constant = dyn_cast<Constant>(operand)) captureWork.push_back(constant);
+    }
+  }
+  if (capturesOnly) {
+    std::error_code error;
+    raw_fd_ostream output(argv[3], error);
+    if (error) return 2;
+    json::Array groups;
+    for (auto &name : captures) groups.push_back(name);
+    output << json::Value(std::move(groups)) << '\n';
+    return 0;
+  }
+  bool unchanged = false;
+  module = packageModule(std::move(module), argv[2], nativeEntry, nativeSection,
+                         native, objectSource, providers ? providers->getAsObject() : nullptr,
+                         refreshImports, &unchanged);
+  if (!module) return 1;
+  if (unchanged) return 3;
   std::error_code error;
   raw_fd_ostream output(argv[3], error);
   if (error) return 2;

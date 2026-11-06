@@ -815,6 +815,27 @@ def test_retained_package_closes_new_source_providers(tmp_path, refresh_symbols)
     helper_row, = [line.split('\t') for line in (automatic/'image.tsv').read_text().splitlines()
                    if line.split('\t')[2] == 'helper']
     assert helper_row[-2:] == ['0', 'table']
+    # Compare direct Source providers with the previous two-pass packaging.
+    # The latter first writes every provider, even when nobody imports it.
+    reference = folder/'reference'
+    reference.mkdir()
+    canonical = {}
+    for index, name, section in [('7', 'root', '.text.root'),
+                                  ('8', 'helper', '.noinstr.text.helper')]:
+        provider = reference/(name+'.bc')
+        subprocess.run([compiler, '--native-entry', section,
+                        folder/'census'/index/'lowered.bc', name, provider], check=True)
+        canonical[name] = str(provider)
+    table = reference/'providers.json';table.write_text(json.dumps(canonical))
+    prepare(folder/'census', native, reference/'prepared', compiler,
+            '/usr/bin/llc-18', jobs=1, native_symbols=boundary, providers=table)
+    for index in ['7', '8']:
+        for name in ['load.bc', 'program.o']:
+            assert (automatic/index/name).read_bytes() == (reference/'prepared'/index/name).read_bytes()
+    assert (automatic/'preparation.csv').read_bytes() == (reference/'prepared/preparation.csv').read_bytes()
+    # The automatic provider list remains the canonical public output.
+    assert json.loads((automatic/'providers.json').read_text()) == {
+        'root': str(automatic/'7/load.bc'), 'helper': str(automatic/'8/load.bc')}
 
 
 def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path):

@@ -100,10 +100,15 @@ def prepare_source_constant_pool(folder, *, control=False):
         (other/'source.bc').hardlink_to(unit/'source.bc')
         rows.insert(0, dict(id='6', function='control', stage='compiled'))
     (census/'compilation.json').write_text(json.dumps(rows))
-    prepared = folder/'constant-inputs'
+    reference = folder/'constant-reference'
     compiler = os.environ.get('SECTION_CENSUS_COMPILER') or toolchain.path('test-aot-census_unit')
-    package(census, native, prepared, compiler, '/usr/bin/llc-18', jobs=1,
+    package(census, native, reference, compiler, '/usr/bin/llc-18', jobs=1,
             providers=providers)
+    prepared = folder/'constant-inputs'
+    package(census, native, prepared, compiler, '/usr/bin/llc-18', jobs=1)
+    for row in rows:
+        for name in ['load.bc', 'program.o']:
+            assert (prepared/row['id']/name).read_bytes() == (reference/row['id']/name).read_bytes()
     assert providers.read_bytes() == provider_bytes
     assert not list(prepared.glob('*/providers.json'))
     names = toolchain.path('test-aot-constant_names')

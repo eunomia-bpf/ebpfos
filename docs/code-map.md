@@ -606,7 +606,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Build native and AOT kernels with the normal Kbuild link and objtool steps. | [build.py](../tools/aot/build.py) |
 | Build A1 guest artifacts together through CMake against the producer kernel's userspace SDK. | [build_export.py](../tools/aot/build_export.py) |
 | Carry the census compiler's bound runtime captures into its AOT manifest. | [capture_sites.py](../tools/aot/capture_sites.py) |
-| Prepare original function bodies from shared compiler results for AOT export. | [census.py](../tools/aot/census.py) |
+| Prepare AOT load bodies directly from Source results; import providers from retained lowered IR on demand, without a full preliminary packaging pass. | [census.py](../tools/aot/census.py) |
 | Admit and export a census in bounded build guests, then join its manifests. | [census_export.py](../tools/aot/census_export.py) |
 | Rank all AOT census failures by the phase that actually refused a body. | [census_report.py](../tools/aot/census_report.py) |
 | Prepare an already lowered census unit for build-time admission and export. | [census_unit.cpp](../tools/aot/census_unit.cpp) |
