@@ -846,6 +846,13 @@ struct NativeSet : PassInfoMixin<NativeSet> {
       // call/address use still goes through every ordinary check below.
       if(source->isDeclaration() && source->hasZeroLiveUses())continue;
       auto ids=types.image.find(BTF_KIND_FUNC,mapping.second);
+      // Compiled BTF may retain both the C declaration and its physical
+      // parameter view. Select with the same ABI match used below rather
+      // than rejecting a callable solely because its name has both views.
+      if(ids.size()>1)llvm::erase_if(ids,[&](unsigned id) {
+        auto *candidate=types.image.type(id);
+        return !matches(types,*source,types.image.type(candidate->type),true);
+      });
       if(ids.size()!=1)fail(mapping.second,"missing or ambiguous matching-image FUNC");
       auto *native=types.image.type(ids[0]);auto *proto=types.image.type(native->type);
       unsigned named=0;bool variadic=false;
