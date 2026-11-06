@@ -87,6 +87,77 @@ static int join_part(FILE *output, const char *directory, const char *kind, size
  return error;
 }
 
+enum { EXPORT_MAX_WORKERS = 64, EXPORT_HUNG_SECONDS = 300 };
+
+/* Shared between the parent and its forked load workers. Each worker
+ * publishes the object it is loading and when it started, so the parent can
+ * tell which object a stopped or silent worker was holding. */
+struct export_work {
+ _Atomic size_t next;
+ _Atomic int result;
+ _Atomic size_t current[EXPORT_MAX_WORKERS];
+ _Atomic long since[EXPORT_MAX_WORKERS];
+};
+
+static long monotonic_seconds(void)
+{
+ struct timespec now;
+ clock_gettime(CLOCK_MONOTONIC, &now);
+ return now.tv_sec;
+}
+
+static FILE *part_file(const char *directory, const char *kind, size_t index)
+{
+ char path[2048];
+ snprintf(path, sizeof(path), "%s/.%s-%zu.csv", directory, kind, index);
+ return fopen(path, "w");
+}
+
+static void export_worker(struct export_work *work, unsigned slot, struct object **units,
+                          size_t length, const char *directory, unsigned diagnostic_arm)
+{
+ size_t index;
+ while ((index = atomic_fetch_add(&work->next, 1)) < length) {
+  FILE *part_loads = part_file(directory, "loads", index);
+  FILE *part_records = part_file(directory, "objects", index);
+  FILE *timing = part_file(directory, "timing", index);
+  if (!part_loads || !part_records || !timing) {atomic_store(&work->result, 1);break;}
+  atomic_store(&work->since[slot], monotonic_seconds());
+  atomic_store(&work->current[slot], index);
+  if (export_object(units[index], directory, part_loads, part_records, diagnostic_arm, timing))
+   atomic_store(&work->result, 1);
+  atomic_store(&work->current[slot], SIZE_MAX);
+  if (fclose(part_loads) | fclose(part_records) | fclose(timing))
+   atomic_store(&work->result, 1);
+ }
+ fflush(NULL);
+ _exit(0);
+}
+
+/* A load that never returned, or whose worker died, is that object's failed
+ * load, recorded like any other; the batch continues with the next object. */
+static void record_stopped_load(struct export_work *work, struct object *object, size_t index,
+                                const char *directory, unsigned diagnostic_arm, const char *reason)
+{
+ FILE *part_loads = part_file(directory, "loads", index);
+ FILE *part_records = part_file(directory, "objects", index);
+ FILE *timing = part_file(directory, "timing", index);
+ if (part_loads) {
+  for (size_t i = 0; i < count; i++) {
+   if (entries[i].object != object) continue;
+   fprintf(part_loads, "%s,pipeline_bug,%d,0,entry-%zu,0,", entries[i].target, -ETIME, i);
+   csv_text(part_loads, reason);
+   if (diagnostic_arm) { fputc(',', part_loads); csv_text(part_loads, ""); }
+   fputc('\n', part_loads);
+  }
+  if (fclose(part_loads)) atomic_store(&work->result, 1);
+ }
+ if (part_records) fclose(part_records);
+ if (timing) fclose(timing);
+ atomic_store(&work->result, 1);
+ if (progress) fprintf(progress, "AOT load stopped %s: %s\n", object->path, reason);
+}
+
 /* Forked workers keep the production loader's mutable libbpf state private.
  * Their object exports have unique entry labels; join CSV parts in plan order. */
 static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
@@ -97,12 +168,16 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
  if (!length) return 0;
  if (jobs > length) jobs = length;
  struct object **units = calloc(length, sizeof(*units));
- pid_t *children = calloc(jobs, sizeof(*children));
- struct work { _Atomic size_t next; _Atomic int result; };
- struct work *work = mmap(NULL, sizeof(*work), PROT_READ|PROT_WRITE,
-                         MAP_SHARED|MAP_ANONYMOUS, -1, 0);
+ if (jobs > EXPORT_MAX_WORKERS) jobs = EXPORT_MAX_WORKERS;
+ pid_t *children = calloc(EXPORT_MAX_WORKERS, sizeof(*children));
+ long stopped_at[EXPORT_MAX_WORKERS] = {0};
+ struct export_work *work = mmap(NULL, sizeof(*work), PROT_READ|PROT_WRITE,
+                                 MAP_SHARED|MAP_ANONYMOUS, -1, 0);
  if (!units || !children || work == MAP_FAILED) return 1;
  atomic_init(&work->next, 0);atomic_init(&work->result, 0);
+ for (unsigned slot = 0; slot < EXPORT_MAX_WORKERS; ++slot) {
+  atomic_init(&work->current[slot], SIZE_MAX);atomic_init(&work->since[slot], 0);
+ }
  size_t index = 0;
  for (struct object *object = objects; object; object = object->next) units[index++] = object;
  fprintf(stderr, "export load workers: %u\n", jobs);
@@ -113,30 +188,63 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
   if (child < 0) {atomic_store(&work->result, 1);break;}
   if (!child) {
    fclose(loads);fclose(records);
-   while ((index = atomic_fetch_add(&work->next, 1)) < length) {
-    char path[2048];
-    snprintf(path, sizeof(path), "%s/.loads-%zu.csv", directory, index);
-    FILE *part_loads = fopen(path, "w");
-    snprintf(path, sizeof(path), "%s/.objects-%zu.csv", directory, index);
-    FILE *part_records = fopen(path, "w");
-    snprintf(path, sizeof(path), "%s/.timing-%zu.csv", directory, index);
-    FILE *timing = fopen(path, "w");
-    if (!part_loads || !part_records || !timing) {atomic_store(&work->result, 1);break;}
-    if (export_object(units[index], directory, part_loads, part_records, diagnostic_arm, timing))
-     atomic_store(&work->result, 1);
-    if (fclose(part_loads) | fclose(part_records) | fclose(timing))
-     atomic_store(&work->result, 1);
-   }
-   fflush(NULL);
-   _exit(0);
+   export_worker(work, started, units, length, directory, diagnostic_arm);
   }
   children[started] = child;
  }
- for (unsigned i = 0; i < started; ++i) {
+ /* Reap workers. A worker silent on one object for EXPORT_HUNG_SECONDS, or
+  * one that died while loading, loses only that object: record it, stop the
+  * worker and start a replacement for the remaining objects. A stopped worker
+  * that cannot leave the kernel is not waited for. */
+ for (;;) {
   int status;
-  pid_t child;
-  do {child = waitpid(children[i], &status, 0);} while (child < 0 && errno == EINTR);
-  if (child < 0 || !WIFEXITED(status) || WEXITSTATUS(status)) atomic_store(&work->result, 1);
+  pid_t child = waitpid(-1, &status, WNOHANG);
+  if (child < 0 && errno == EINTR) continue;
+  int replace = 0;
+  if (child > 0) {
+   unsigned slot = 0;
+   while (slot < started && children[slot] != child) ++slot;
+   if (slot == started) continue;
+   size_t held = atomic_exchange(&work->current[slot], SIZE_MAX);
+   if (!stopped_at[slot]) {
+    if (held != SIZE_MAX) {
+     char reason[96];
+     snprintf(reason, sizeof(reason), "load worker ended during this load (%s %d)",
+              WIFSIGNALED(status) ? "signal" : "exit",
+              WIFSIGNALED(status) ? WTERMSIG(status) : WEXITSTATUS(status));
+     record_stopped_load(work, units[held], held, directory, diagnostic_arm, reason);
+     replace = 1;
+    } else if (!WIFEXITED(status) || WEXITSTATUS(status)) atomic_store(&work->result, 1);
+   }
+   children[slot] = 0;
+  }
+  unsigned active = 0;
+  long now = monotonic_seconds();
+  for (unsigned slot = 0; slot < started; ++slot) {
+   if (!children[slot] || stopped_at[slot]) continue;
+   size_t held = atomic_load(&work->current[slot]);
+   if (held != SIZE_MAX && now - atomic_load(&work->since[slot]) >= EXPORT_HUNG_SECONDS) {
+    char reason[96];
+    snprintf(reason, sizeof(reason), "load did not return within %d s", EXPORT_HUNG_SECONDS);
+    record_stopped_load(work, units[held], held, directory, diagnostic_arm, reason);
+    atomic_store(&work->current[slot], SIZE_MAX);
+    kill(children[slot], SIGKILL);
+    stopped_at[slot] = now;
+    replace = 1;
+    continue;
+   }
+   ++active;
+  }
+  if (replace && atomic_load(&work->next) < length && started < EXPORT_MAX_WORKERS) {
+   pid_t replacement = fork();
+   if (replacement < 0) atomic_store(&work->result, 1);
+   else if (!replacement) {
+    fclose(loads);fclose(records);
+    export_worker(work, started, units, length, directory, diagnostic_arm);
+   } else {children[started++] = replacement;++active;}
+  }
+  if (!active) break;
+  if (!child) sleep(1);
  }
  char path[2048];
  snprintf(path, sizeof(path), "%s/workers.csv", directory);
