@@ -108,7 +108,7 @@ from source compilation to native-section replacement.
 
 | Module | Path | Responsibility |
 |---|---|---|
-| AOT configuration and native builds | `tools/aot/rung.py`, `build.py`, `kernel_config.sh` | Reuse config and Native products by kernel/config/compiler inputs across requests; serialize links in the shared Kbuild folder; retain matching Native/source inputs. |
+| AOT configuration and native builds | `tools/aot/rung.py`, `build.py`, `kernel_config.sh` | Reuse config and Native products by kernel/config/compiler inputs across requests; build from the read-only kernel-tree export in `store/kernel/`; serialize links in the shared Kbuild folder; retain matching Native/source inputs. |
 | AOT image link | `tools/aot/link.py`, `ld.py`, `place_sections.py`, `native_sections.py` | Substitute emitted function sections through the ordinary kernel image link. |
 | AOT compiler support | Remaining `tools/aot/` passes and utilities | Prepare constants, function sections, patch/unwind records and import diagnostics. |
 | AOT export runtime | `runtime/aot/` | Build-time loader/JIT export, runtime capture and native execution controls. |

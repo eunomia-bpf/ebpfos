@@ -49,7 +49,7 @@ def shared_native(source, inputs, raw, fragments, state, encoder, jobs, *, encod
     recipe = {name: digest((ROOT/name).read_bytes()) for name in (
         'tools/aot/build.py', 'tools/aot/ld.py', 'tools/aot/native_sections.py',
         'tools/componentizer/native_set/compile_original_unit.py')}
-    identity = key(dict(kernel=kernel, config=config.read_text(), recipe=recipe,
+    identity = key(dict(kernel=kernel, kernel_source=str(source), config=config.read_text(), recipe=recipe,
                         tools={name:digest(path.read_bytes()) for name,path in tools.items()},
                         encoder=digest(encoder.read_bytes()),
                         encoder_recipe=digest(encoder_command.read_bytes()),
@@ -247,6 +247,9 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
         source_state = json.loads((source.parent.parent/'source-state.json').read_text())
         if (raw/'shared-native.json').exists():
             work = Path(json.loads((raw/'shared-native.json').read_text())['work'])
+    if source_state is not None and (not resume_at or (raw/'shared-native.json').exists()):
+        from tools.eval.whole_image.rebuild_snapshot import kernel_source
+        source = kernel_source(Path('/workspaces/repository/kernel'), source_state['kernel']['tree'])
     provenance = capture_state("start")
     def step(stage, module, *args):
         run_step(raw, stage, [sys.executable, '-m', module, *map(str, args)], resume=resume)

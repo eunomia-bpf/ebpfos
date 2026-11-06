@@ -42,6 +42,14 @@ frontend file. A4GiB/3GiB free-memory/storage control also admits a light job
 without inheriting the heavy job's12/20/15GiB requirements. These are host
 framework controls, not current-campaign A/B acceptance.
 
+Native units also embed their Kbuild directory in DIFile and source-scope
+metadata. Request-local Native builds therefore made otherwise identical
+units miss the shared Source cache. Native now builds in its shared cell,
+from a read-only `/workspaces/store/kernel/<tree>/` archive; debug-info readers
+can reopen kernel files after the producing repository snapshot is retired.
+The second queued rung run must still demonstrate function-result reuse;
+stable paths alone are not evidence of that acceptance.
+
 The [rung-1 source input transport](../../experiments/aot/a3d/rung1/source-inputs/analysis.md)
 finds a separate boot-input limit: QEMU rejects the complete BPF input initrd
 before Linux starts. The shared guest loader now stages AOT inputs on a

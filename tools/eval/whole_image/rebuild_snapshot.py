@@ -33,6 +33,38 @@ def source_files(repository, tree):
                 yield os.fsdecode(name), mode.decode()+'-'+oid.decode()
 
 
+def kernel_source(repository, tree, store=Path('/workspaces/store/kernel')):
+    """Keep debug-info source paths stable across repository snapshots."""
+    target = Path(store)/tree
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with file_lock(target.with_suffix('.lock')):
+        if target.is_dir():
+            return target
+        temporary = Path(tempfile.mkdtemp(prefix='.'+tree+'-', dir=target.parent))
+        try:
+            process = subprocess.Popen(['git', '-C', str(repository), 'archive', tree],
+                                       stdout=subprocess.PIPE)
+            try:
+                with tarfile.open(fileobj=process.stdout, mode='r|') as archive:
+                    archive.extractall(temporary, filter='data')
+            finally:
+                process.stdout.close()
+                status = process.wait()
+            if status:
+                raise subprocess.CalledProcessError(status, process.args)
+            for directory, dirs, files in os.walk(temporary):
+                for name in files:
+                    path = Path(directory)/name
+                    if not path.is_symlink():
+                        path.chmod(path.stat().st_mode & ~0o222)
+                os.chmod(directory, Path(directory).stat().st_mode & ~0o222)
+            temporary.rename(target)
+        finally:
+            if temporary.exists():
+                discard(temporary)
+    return target
+
+
 
 def snapshot(root, revision, destination, patches=(), kernel_patches=()):
     """Export immutable job sources and return ``(source_path, source_state)``.

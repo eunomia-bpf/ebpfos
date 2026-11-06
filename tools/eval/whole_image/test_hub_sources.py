@@ -58,6 +58,13 @@ class JobSourceSnapshot(unittest.TestCase):
             self.assertEqual((source/'source.c').read_text(), 'patched parent\n')
             self.assertEqual((source/'kernel/source.c').read_text(), 'patched kernel\n')
             self.assertEqual(state['kernel']['commit'], pinned)
+            from tools.eval.whole_image.rebuild_snapshot import kernel_source
+            canonical = kernel_source(root/'kernel', state['kernel']['tree'], base/'store/kernel')
+            self.assertEqual(canonical.name, state['kernel']['tree'])
+            self.assertEqual((canonical/'source.c').read_text(), 'patched kernel\n')
+            self.assertEqual((canonical/'source.c').stat().st_mode & 0o222, 0)
+            self.assertEqual(kernel_source(root/'kernel', state['kernel']['tree'],
+                                           base/'store/kernel'), canonical)
             self.assertFalse((source/'.git').exists())
             self.assertEqual((source/'source.c').stat().st_mode & 0o222, 0)
             self.assertEqual(source.stat().st_mode & 0o222, 0)
