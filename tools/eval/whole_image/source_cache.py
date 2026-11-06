@@ -1,7 +1,6 @@
 """Durable per-unit/stage compilation reuse, enabled explicitly during qualification."""
 import ast
 import gzip
-import hashlib
 import inspect
 import os
 import shutil
@@ -35,10 +34,6 @@ class SourceCache(Cache):
         if isinstance(body.body[0].body[0], ast.Expr):
             body.body[0].body.pop(0)  # Documentation does not package objects.
         self.packaging = ast.dump(body, include_attributes=False)
-
-    def file_content(self, path):
-        with Path(path).open('rb') as stream:
-            return hashlib.file_digest(stream, 'sha256').hexdigest()
 
     def store_output(self, path):
         return self.blob_file(path)

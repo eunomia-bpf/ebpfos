@@ -4,6 +4,7 @@ Section indices and relocation symbol indices are retained. This matters for
 kernel patch tables, debug information, objtool records and local symbols.
 No instruction decoding or code generation happens here.
 """
+from contextlib import ExitStack
 from dataclasses import dataclass
 from pathlib import Path
 import gzip
@@ -37,46 +38,56 @@ class Section:
 
 
 class ELF:
-    def __init__(self, path, *, relocatable=True, machine=62, load_symbols=True):
-        data = path if isinstance(path, bytes) else Path(path).read_bytes()
-        if data.startswith(b'\x1f\x8b'):
-            data = gzip.decompress(data)
-        reader = ELFFile(io.BytesIO(data))
-        self._structs = reader.structs
-        h = reader.header
-        self.header = [data[:16], enums.ENUM_E_TYPE.get(h.e_type, h.e_type),
-                       enums.ENUM_E_MACHINE.get(h.e_machine, h.e_machine),
-                       {'EV_NONE': 0, 'EV_CURRENT': 1}.get(h.e_version, h.e_version),
-                       h.e_entry, h.e_phoff, h.e_shoff, h.e_flags, h.e_ehsize,
-                       h.e_phentsize, h.e_phnum, h.e_shentsize, h.e_shnum, h.e_shstrndx]
-        if (self.header[0][:6] != b'\x7fELF\x02\x01' or
-                (machine is not None and self.header[2] != machine) or
-                (relocatable and (self.header[1] != 1 or self.header[5])) or
-                self.header[11] != SHDR.size):
-            raise ValueError('AOT linking needs little-endian x86-64 ET_REL')
-        self.shstr = reader.get_shstrndx()
-        section_types = {key: value for name, values in vars(enums).items()
-                         if name.startswith('ENUM_SH_TYPE_') for key, value in values.items()}
-        self.sections = []
-        for section in reader.iter_sections():
-            h = section.header
-            header = [h.sh_name, section_types.get(h.sh_type, h.sh_type), h.sh_flags,
-                      h.sh_addr, h.sh_offset, h.sh_size, h.sh_link, h.sh_info,
-                      h.sh_addralign, h.sh_entsize]
-            payload = b'' if header[1] in (0, 8) else data[h.sh_offset:h.sh_offset+h.sh_size]
-            self.sections.append(Section(header, payload))
-        names = self.sections[self.shstr].data
-        for section in self.sections:
-            section.name = self.string(names, section.header[0])
-        if not load_symbols:
-            return
-        self.symtab = next(i for i, s in enumerate(self.sections) if s.header[1] == 2)
-        self.symbols = list(self.symbol_entries(self.symtab))
-        self.extended = next((i for i, s in enumerate(self.sections)
-                              if s.header[1] == 18 and s.header[6] == self.symtab), None)
-        extended = reader.get_section(self.extended) if self.extended is not None else None
-        self.symbol_sections = [extended.get_section_index(i) if sym[3] == XINDEX else sym[3]
-                                for i, sym in enumerate(self.symbols)]
+    def __init__(self, path, *, relocatable=True, machine=62, load_symbols=True, load_data=True):
+        with ExitStack() as sources:
+            stream = io.BytesIO(path) if isinstance(path, bytes) else sources.enter_context(Path(path).open('rb'))
+            magic = stream.read(2)
+            stream.seek(0)
+            if magic == bytes([31,139]):
+                stream = sources.enter_context(gzip.GzipFile(fileobj=stream))
+                if load_data:
+                    stream = io.BytesIO(stream.read())
+            reader = ELFFile(stream)
+            stream.seek(0)
+            ident = stream.read(16)
+            self._structs = reader.structs
+            h = reader.header
+            self.header = [ident, enums.ENUM_E_TYPE.get(h.e_type, h.e_type),
+                           enums.ENUM_E_MACHINE.get(h.e_machine, h.e_machine),
+                           {'EV_NONE': 0, 'EV_CURRENT': 1}.get(h.e_version, h.e_version),
+                           h.e_entry, h.e_phoff, h.e_shoff, h.e_flags, h.e_ehsize,
+                           h.e_phentsize, h.e_phnum, h.e_shentsize, h.e_shnum, h.e_shstrndx]
+            if (self.header[0][:6] != b'\x7fELF\x02\x01' or
+                    (machine is not None and self.header[2] != machine) or
+                    (relocatable and (self.header[1] != 1 or self.header[5])) or
+                    self.header[11] != SHDR.size):
+                raise ValueError('AOT linking needs little-endian x86-64 ET_REL')
+            self.shstr = reader.get_shstrndx()
+            section_types = {key: value for name, values in vars(enums).items()
+                             if name.startswith('ENUM_SH_TYPE_') for key, value in values.items()}
+            self.sections = []
+            for section in reader.iter_sections():
+                h = section.header
+                header = [h.sh_name, section_types.get(h.sh_type, h.sh_type), h.sh_flags,
+                          h.sh_addr, h.sh_offset, h.sh_size, h.sh_link, h.sh_info,
+                          h.sh_addralign, h.sh_entsize]
+                payload = b''
+                if header[1] not in (0, 8) and (load_data or header[1] in (2, 3, 18)):
+                    stream.seek(h.sh_offset)
+                    payload = stream.read(h.sh_size)
+                self.sections.append(Section(header, payload))
+            names = self.sections[self.shstr].data
+            for section in self.sections:
+                section.name = self.string(names, section.header[0])
+            if not load_symbols:
+                return
+            self.symtab = next(i for i, s in enumerate(self.sections) if s.header[1] == 2)
+            self.symbols = list(self.symbol_entries(self.symtab))
+            self.extended = next((i for i, s in enumerate(self.sections)
+                                  if s.header[1] == 18 and s.header[6] == self.symtab), None)
+            extended = reader.get_section(self.extended) if self.extended is not None else None
+            self.symbol_sections = [extended.get_section_index(i) if sym[3] == XINDEX else sym[3]
+                                    for i, sym in enumerate(self.symbols)]
 
     def symbol_entries(self, index):
         """Retain numeric editor fields while pyelftools reads each symbol."""

@@ -341,7 +341,8 @@ class Cache:
         return identity
 
     def file_content(self, path):
-        return content(path.read_bytes())
+        with Path(path).open('rb') as stream:
+            return hashlib.file_digest(stream, 'sha256').hexdigest()
 
     def defer(self, path, identity, data, mode=None):
         """Retain an already validated offline output until a producer needs it."""

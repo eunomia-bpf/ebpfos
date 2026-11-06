@@ -141,7 +141,7 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         (destination/'manifest.json').write_text('[]')
         return subprocess.CompletedProcess(command, 0)
     with monkeypatch.context() as patch:
-        patch.setattr(census_export, 'ELF', lambda _: SimpleNamespace(functions=lambda: []))
+        patch.setattr(census_export, 'ELF', lambda _, **options: SimpleNamespace(functions=lambda: []))
         patch.setattr(census_export.subprocess, 'run', export_batch)
         options = dict(files=output/'files.json', output=tmp_path/'batches',
                        run=tmp_path/'batch-logs', constant_pools=None, batch_size=1,

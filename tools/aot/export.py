@@ -1,5 +1,8 @@
 """Export a focused source-function batch through the image's verifier and JIT."""
 import argparse
+from contextlib import ExitStack
+from itertools import groupby
+import shutil
 import errno
 import csv
 import gzip
@@ -19,6 +22,11 @@ from tools.kvm_guest import guest, wait_for_guest_memory
 
 # Verifier logs are CSV fields now; Python's small default is not their limit.
 csv.field_size_limit(sys.maxsize)
+
+
+def csv_rows(path):
+    with gzip.open(path, 'rt', encoding='utf-8', newline='') as stream:
+        yield from csv.DictReader(stream)
 
 
 def source_layout(source_config, image_config):
@@ -47,17 +55,17 @@ def collect(raw, output, native, tool, config, sites=None, constant_pools=None, 
 def _collect(raw, output, native, tool, config, sites=None, constant_pools=None, sections=None,
              derived_sections=None):
     output.mkdir(parents=True, exist_ok=True)
-    rows = list(csv.DictReader(io.StringIO(gzip.decompress(
-        (raw/'run/objects/objects.csv.gz').read_bytes()).decode())))
-    loads = list(csv.DictReader(io.StringIO(gzip.decompress(
-        (raw/'run/objects/loads.csv.gz').read_bytes()).decode())))
-    for row in loads:
+    rows = list(csv_rows(raw/'run/objects/objects.csv.gz'))
+    from tools.eval.whole_image.verifier_diagnostics import classify, verifier_failure
+    rejections, native_records = {}, []
+    for row in csv_rows(raw/'run/objects/loads.csv.gz'):
         if row['tier'] not in ('verified', 'trusted', 'native') or (
                 (row['tier'] == 'native') != (int(row['load_error']) < 0)):
             raise RuntimeError('AOT load failed without a JIT verdict: '+str(row))
-    from tools.eval.whole_image.verifier_diagnostics import classify, verifier_failure
-    rejections = {}
-    for row in loads:
+        if row['tier'] == 'native':
+            native_records.append(dict(function=row['function'], program='', index='',
+                                       load_tier='native', export_errno='', object='',
+                                       reason='jit_errno_'+row['load_error']))
         if row['tier'] != 'trusted':
             continue
         log = row.get('rejection', '')
@@ -70,18 +78,13 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
     # A source member can also be exported as another unit's subprogram.
     # Prefer an actual accepted export over a trusted copy of the same body.
     rows.sort(key=lambda row: (row['error'] != '0', row['tier'] != '0'))
-    image = ELF(native)
+    image = ELF(native, load_data=False)
     sites = sites or {}
     constant_pools = constant_pools or {}
     functions = {}
     for index, name, section, offset, size in image.functions():
         functions.setdefault(name, []).append((index, section, offset, size))
-    manifest, records, extra, retained_pools = [], [], {}, {}
-    for row in loads:
-        if row['tier'] == 'native':
-            records.append(dict(function=row['function'], program='', index='',
-                                load_tier='native', export_errno='', object='',
-                                reason='jit_errno_'+row['load_error']))
+    manifest, records, extra, retained_pools = [], native_records, {}, {}
     used_bodies, used_names = set(), set()
     for row in rows:
         name = row['function']
@@ -193,9 +196,7 @@ def export_units(files, args, block_inputs):
                     cpu=cpu, config=cache.file(args.config), extras=extra)
     if getattr(args, 'load_jobs', 1) != 1:
         settings['load_jobs'] = args.load_jobs
-    keys, restored, pending = {}, {}, []
-    def read_csv(path):
-        return list(csv.DictReader(io.StringIO(gzip.decompress(path.read_bytes()).decode())))
+    keys, restored, pending, validated = {}, {}, [], set()
     raw = args.run/'run'
     complete = False
     try:
@@ -209,17 +210,18 @@ def export_units(files, args, block_inputs):
             if saved is not None:
                 record, payload = saved
                 try:
-                    bodies = {name:cache.read_blob(value) for name,value in record['outputs'].items()}
-                    logs = {name:cache.read_blob(value) for name,value in record.get('logs', {}).items()}
+                    for value in [*record['outputs'].values(), *record.get('logs', {}).values()]:
+                        if value not in validated:
+                            cache.read_blob(value)
+                            validated.add(value)
                 except (InvalidBlob, FileNotFoundError):
                     saved = None
                 else:
-                    restored[obj] = (record, bodies, logs)
+                    restored[obj] = identity
             cache.count('aot_verdict', saved is not None)
             if saved is None:
                 pending.extend(indices)
         pending.sort()
-        fresh_objects, fresh_loads = [], []
         if pending:
             supplied = dict(files, image_export=args.driver)
             if len(pending) != len(plan):
@@ -236,81 +238,106 @@ def export_units(files, args, block_inputs):
             rc = int(gzip.decompress((raw/'export.rc.gz').read_bytes()))
             if rc:
                 return
-            fresh_objects = read_csv(raw/'objects/objects.csv.gz')
-            fresh_loads = read_csv(raw/'objects/loads.csv.gz')
-            # Labels are positions in the submitted plan, not function IDs.
-            # Rebind file names only; exported instructions stay untouched.
-            bodies = {}
-            for row in fresh_objects:
-                local = int(row['program'].removeprefix('entry-'))
-                row['program'] = 'entry-'+str(pending[local])
-                if row['file']:
-                    data = (raw/'objects'/(row['file']+'.gz')).read_bytes()
-                    row['file'] = row['program']+'-'+row['index']+'.o'
-                    bodies[row['file']] = data
-            for row in fresh_loads:
-                if row.get('program'):
-                    local = int(row['program'].removeprefix('entry-'))
-                    row['program'] = 'entry-'+str(pending[local])
-            for name, data in bodies.items():
-                (raw/'objects'/(name+'.gz')).write_bytes(data)
-            for obj, indices in groups.items():
-                if obj in restored or any(targets[plan[i][2]] != 1 for i in indices):
-                    continue
-                names = {plan[i][2] for i in indices}
-                loads = [dict(row) for row in fresh_loads if row['function'] in names]
-                if len(loads) != len(indices) or any(
-                        row['tier'] not in ('verified', 'trusted', 'native') or
-                        int(row['load_error']) in (-4, -11, -12) or
-                        int(row['verified_error']) in (-4, -11, -12, -28) for row in loads):
-                    continue
-                slots = {'entry-'+str(i): str(n) for n,i in enumerate(indices)}
-                rows = [dict(row) for row in fresh_objects if row['program'] in slots]
-                if any(row['error'] != '0' and row.get('jit_error') != '1' for row in rows):
-                    continue
-                outputs = {}
-                for row in rows:
-                    slot = slots[row['program']]
-                    row['program'] = slot
-                    if row['file']:
-                        data = gzip.decompress(bodies[row['file']])
-                        row['file'] = slot+'-'+row['index']+'.o'
-                        outputs[row['file']] = cache.blob(data)
-                for row in loads:
-                    if row.get('program'):
-                        row['program'] = slots[row['program']]
-                cache.put(keys[obj], dict(kind='aot-verdict-export', outputs=outputs,
-                    objects=rows, loads=loads, origin=str(args.run),
-                    logs={name:cache.blob((raw/name).read_bytes()) for name in
-                          ('export.stdout.gz', 'export.stderr.gz', 'kernel.log.gz')
-                          if (raw/name).is_file()}), {})
         raw.mkdir(parents=True, exist_ok=True)
-        (raw/'objects').mkdir(exist_ok=True)
-        for obj, (record, bodies, logs) in restored.items():
-            for name, data in logs.items():
-                (raw/('cached-'+record['logs'][name]+'-'+name)).write_bytes(data)
-            indices = groups[obj]
-            for saved in record['loads']:
-                row = dict(saved)
-                if row.get('program'):
+        folder = raw/'objects'
+        folder.mkdir(exist_ok=True)
+        fields = dict(objects=['program','index','function','tier','error','file','bytes','jit_error'],
+                      loads=['function','tier','load_error','verified_error','program','verifier_log_level','rejection'])
+        with ExitStack() as streams:
+            writers = {}
+            for name in fields:
+                stream = streams.enter_context(gzip.open(folder/(name+'.csv.gz.new'), 'wt', encoding='utf-8', newline=''))
+                writer = csv.DictWriter(stream, fields[name], lineterminator=chr(10), extrasaction='ignore')
+                writer.writeheader()
+                writers[name] = writer
+            if pending:
+                fresh = list(csv_rows(folder/'objects.csv.gz'))
+                by_object = {}
+                # Stage compressed bodies before sparse plan-label renaming:
+                # a later local label may equal an earlier destination label.
+                with tempfile.TemporaryDirectory(prefix='body-labels-', dir=folder) as staging:
+                    for row in fresh:
+                        if row['file']:
+                            (folder/(row['file']+'.gz')).rename(Path(staging)/(row['file']+'.gz'))
+                    for row in fresh:
+                        local = int(row['program'].removeprefix('entry-'))
+                        index = pending[local]
+                        row['program'] = 'entry-'+str(index)
+                        if row['file']:
+                            source = Path(staging)/(row['file']+'.gz')
+                            row['file'] = row['program']+'-'+row['index']+'.o'
+                            source.rename(folder/(row['file']+'.gz'))
+                        writers['objects'].writerow(row)
+                        by_object.setdefault(plan[index][0], []).append(row)
+                owners = {row[2]:row[0] for row in plan}
+                def mapped_loads():
+                    for row in csv_rows(folder/'loads.csv.gz'):
+                        if row.get('program'):
+                            local = int(row['program'].removeprefix('entry-'))
+                            row['program'] = 'entry-'+str(pending[local])
+                        yield row
+                def owner(row):
+                    return (plan[int(row['program'].removeprefix('entry-'))][0]
+                            if row.get('program') else owners.get(row['function']))
+                log_blobs = None
+                for obj, batch in groupby(mapped_loads(), owner):
+                    loads = list(batch)  # One object's verifier text, never the whole batch.
+                    writers['loads'].writerows(loads)
+                    indices = groups.get(obj, [])
+                    if not indices or obj in restored or any(targets[plan[i][2]] != 1 for i in indices):
+                        continue
+                    if len(loads) != len(indices) or any(
+                            row['tier'] not in ('verified', 'trusted', 'native') or
+                            int(row['load_error']) in (-4, -11, -12) or
+                            int(row['verified_error']) in (-4, -11, -12, -28) for row in loads):
+                        continue
+                    slots = {'entry-'+str(i):str(n) for n,i in enumerate(indices)}
+                    rows = [dict(row) for row in by_object.get(obj, [])]
+                    if any(row['error'] != '0' and row.get('jit_error') != '1' for row in rows):
+                        continue
+                    outputs = {}
+                    for row in rows:
+                        slot = slots[row['program']]
+                        row['program'] = slot
+                        if row['file']:
+                            with gzip.open(folder/(row['file']+'.gz'),'rb') as source, (
+                                    tempfile.NamedTemporaryFile(dir=args.run)) as unpacked:
+                                shutil.copyfileobj(source, unpacked)
+                                unpacked.flush()
+                                row['file'] = slot+'-'+row['index']+'.o'
+                                outputs[row['file']] = cache.blob_file(unpacked.name)
+                    for row in loads:
+                        if row.get('program'):
+                            row['program'] = slots[row['program']]
+                    if log_blobs is None:
+                        log_blobs = {name:cache.blob_file(raw/name) for name in
+                            ('export.stdout.gz','export.stderr.gz','kernel.log.gz') if (raw/name).is_file()}
+                    cache.put(keys[obj], dict(kind='aot-verdict-export', outputs=outputs,
+                        objects=rows, loads=loads, origin=str(args.run), logs=log_blobs), {})
+            written_logs = set()
+            for obj, identity in restored.items():
+                record, _ = cache.read(identity)
+                for name, value in record.get('logs', {}).items():
+                    if (name, value) not in written_logs:
+                        (raw/('cached-'+value+'-'+name)).write_bytes(cache.read_blob(value))
+                        written_logs.add((name, value))
+                indices = groups[obj]
+                for saved in record['loads']:
+                    row = dict(saved)
+                    if row.get('program'):
+                        row['program'] = 'entry-'+str(indices[int(row['program'])])
+                    writers['loads'].writerow(row)
+                for saved in record['objects']:
+                    row = dict(saved)
                     row['program'] = 'entry-'+str(indices[int(row['program'])])
-                fresh_loads.append(row)
-            for saved in record['objects']:
-                row = dict(saved)
-                row['program'] = 'entry-'+str(indices[int(row['program'])])
-                if row['file']:
-                    data = bodies[row['file']]
-                    row['file'] = row['program']+'-'+row['index']+'.o'
-                    (raw/'objects'/(row['file']+'.gz')).write_bytes(gzip.compress(data))
-                fresh_objects.append(row)
-        for name, rows, fields in [('objects', fresh_objects,
-                ['program','index','function','tier','error','file','bytes','jit_error']),
-                ('loads', fresh_loads, ['function','tier','load_error','verified_error','program','verifier_log_level','rejection'])]:
-            text = io.StringIO()
-            writer = csv.DictWriter(text, fields, lineterminator='\n', extrasaction='ignore')
-            writer.writeheader();writer.writerows(rows)
-            (raw/'objects'/(name+'.csv.gz')).write_bytes(gzip.compress(text.getvalue().encode()))
-        (raw/'export.rc.gz').write_bytes(gzip.compress(b'0\n'))
+                    if row['file']:
+                        data = cache.read_packed_blob(record['outputs'][row['file']])
+                        row['file'] = row['program']+'-'+row['index']+'.o'
+                        (folder/(row['file']+'.gz')).write_bytes(data)
+                    writers['objects'].writerow(row)
+        for name in fields:
+            (folder/(name+'.csv.gz.new')).replace(folder/(name+'.csv.gz'))
+        (raw/'export.rc.gz').write_bytes(gzip.compress(bytes([48,10])))
         complete = True
     finally:
         cache.close(complete)

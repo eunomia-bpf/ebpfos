@@ -34,7 +34,7 @@ def run(args):
     pools = json.loads(args.constant_pools.read_text()) if args.constant_pools else {}
     pools = pool_labels(files, pools)
     plan = Path(files['image.tsv']).read_text().splitlines()
-    native = ELF(args.native)
+    native = ELF(args.native, load_data=False)
     bodies = {}
     for _, name, section, offset, _ in native.functions():
         bodies.setdefault(name, set()).add((section, offset))
