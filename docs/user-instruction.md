@@ -1531,3 +1531,11 @@ Recorded 2026-11-05. Build-changing lanes paused until rung 1 passes on the curr
 > A 是什么? 别的有啥可以并行的?
 
 Recorded 2026-11-05. The heavy group runs two jobs, a compile beside a KVM stage. Rungs 2 to 6 compile their Source while rung 1 runs A; SPEED parallelizes the export; TEST runs the host tests now.
+
+> 其他还有没有啥可以去并行在同一个工具链上面做的? 工具链和代码没有很多个版本吧?
+
+> 你要确保把不对的都清理一下, 最后只留下一个版本, 并且明确记录禁止很多版本. 分析一下哪个版本是最新的最好的合理的, 如果很多的版本包含我们需要的设计的组件, 就把他们合并到一起. 你去看看, 重点是之前跑通的是什么版本, 要在这个上面改. 可以并行去做几个任务
+
+> 可以加人
+
+Recorded 2026-11-05. Lanes VKERNEL and VTOOLS inventory the kernel and toolchain versions and propose one base built on the last passing version; AGENTS.md and engineering.md forbid more than one version.

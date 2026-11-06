@@ -91,6 +91,8 @@ Outside the repository:
 
 **Build outputs and trials differ.** Compiled artifacts are cached. Boot comparisons and timings are observations: each trial is fresh, with its own identity, repetition count, host conditions and paired order, and is never answered from the cache.
 
+**One version.** The repository main, the kernel commit it pins and the toolchain key are the only version. A pass is recorded against that version, and a change builds on the version that last ran through (operator, 2026-11-05: "最后只留下一个版本, 并且明确记录禁止很多版本 ... 重点是之前跑通的是什么版本, 要在这个上面改").
+
 **A lane's experiment** uses the same stages with changed inputs, each a tracked argument: kernel patch, compiler change, runtime change, engine, compiler flags, workload, measurement settings, or a function list. A focused replay computes only what those functions need. It shares everything unchanged. There is no second recipe for an experiment.
 
 ## The toolchain
