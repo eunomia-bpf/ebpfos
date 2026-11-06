@@ -12,6 +12,7 @@
 | rung2 Native42/AOT45 | 未捕获；8124df8b52 仅发布证据 | global-types profile；callback-repaired census packager。内核基底 34d129c5dd1d，含共享工作树改动 | results/rung2-network.tar.gz::rung2-network/current-v6/function-check-function-address/{A-status.json,B-status.json}，A0/B0，5.933695s/220.019208s。网络 cohort |
 | rung3 Native36/AOT50 | 未捕获；3923879950/e3ec637463 仅 A/B 证据发布 | 同 global-types profile、rung2 census；匹配 export engine49；完整内核提交未知 | results/rung3-filesystems/full-source/rung3-acceptance.json；2026-11-03T22:39:16Z，A0/B0。文件系统 cohort |
 | rung4 Native37/AOT46 | 未捕获；8a0ed85d41 仅发布证据 | 同 global-types profile、global-VAR BTF；匹配 engine44；完整内核提交未知 | results/rung4-isolation/full-source/rung4-acceptance.json；2026-11-04T18:40:13Z，A0/B0。boot-04-isolation/00-{native,aot}/version.gz 确认 37/46 |
+| rung5 Native37/AOT46 | No separately captured host commit or A5 build | Adopts rung4 identical configuration and actual A4; same Native37/AOT46 manifest | results/rung5-bpf/full-source/rung5-acceptance.json, 2026-11-04T19:38:03Z; separate canonical B pass 24.041252s. This is shared-A adoption, not a separately executed A5 |
 | rung6 Native50/AOT51 | A c0109d06753f86ee5e4383e03739b95f6b01cdf9；B 29818ac126df274682ddb9597924a7df2efb80fa；两份 snapshot drafts 均空 | Source global-types；独立 rung2 census；canonical pahole-global-vars。Native50 在 /workspaces/rung1-inputs/06-full/native-symbols。冻结内核 /workspaces/aotinit-inputs/source 无 Git 元数据，完整提交未知 | results/rung6-full/full-source/{native50-resume,native50-boot-complete}/source-state.json；A-native50-resumed-junit.xml、B-native50-complete-junit.xml。最完整的已通过保存配置；不是当前 main 的新 Source 重建 |
 | 当前仓库/构建输出 | 2026-11-06T00:54:46Z main d94f1ad9cb44807ec4b0a10c674bcc647311c0fc；kernel 81cbe1a0f17b0f99d658a25dc9a7abd9e1d3f38b | main 对应 CMake 构建位置 /workspaces/.agent-state/toolchain/01b19c42b89e91ad；位置 key 不是提交或整套二进制身份 | rung6 历史 pass 不资格化此 main/kernel。B snapshot 对比 llvm_bpf 目录 13 个文件字节相同，CMakeLists.txt 不同；目录外的 Source/packager/编排也已修改 |
 
@@ -172,3 +173,43 @@ The operation was independently reviewed, parsed before commit, committed and pu
 The follow-up audit inspected 18,682 targeted kept metadata files, 80 compilation/manifest records, tracked and queue references, live uses and source symlinks. The four old stack-records.so keys added to retire_toolchains.py have no citations or live users; each directory holds only that artifact. The exact selected-profile descriptor is records/5f/5f33c2e68d5ba3d508a23481ba0087ebd811626d9c860359056558e0a329b844.zip. It identifies current stack-records.so key b04f04bc0cb314d83016e5b9e056dcc4a220f97966e4ffecc3221ba9d0901803 and only repository source tools/componentizer/idioms/stack_record_choices.cpp; that source and its recipes are unchanged by later SPEED work. The other duplicated targets lack an unambiguous selected-state cached descriptor and remain protected instead of guessed away. Distinct targets, mixed test/units directories and the cited libbpf/uapi roots remain.
 
 The exact 100 compiler-source-* names are committed in SCRATCH_NAMES. They have no current tracked/kept-receipt/queue/compilation-manifest or live references. Their historical eight cited names are absent and not selected. Existing node scratch occupies about20MB, so this is a light data archival operation, not a build/job. Across the node/PVC filesystems, copytree(symlinks=True) must finish before removing the scratch source. Copy failure preserves the original. Workspace candidates continue using atomic same-volume rename. Source-to-backup mappings remain in the same retirement receipt; originals can be restored from the backup paths. No source compiler or native images are regenerated.
+
+
+## Executed scratch and old-artifact archival
+
+Commit19f52eb3cd019bdd67319182596f74b2fee10f87 completed the next104 items: four old stack-records artifacts and100 exact node scratch directories. Together with the initial32, all136 unique originals are absent and all136 backup directories exist. Scratch was copied completely across filesystems before deletion; restoration of scratch is by copy, while the36 PVC entries restore by rename. The receipt keeps every original-to-backup mapping and observed outcome. Cited producer inputs, profiles, current stack artifact, mixed store roots, kernel trees and new cache roots remain intact.
+
+A read-only computation through the existing SourceKeys API produced97 target descriptors for the01b default/no-supplied-library graph. All503 tracked dependency paths match selected627c/kernel8c4e byte-for-byte after resolving one committed source alias; generated bpf_helper_defs.h is recorded as generated. No target depends on the later image_export.c changes. This map does not exhaust supplied-library variants and is not used as permission to erase them. Two old bins have no current recipe: source-control.so and test-whole_kernel-source_control-plugin. Nothing was compiled or measured by this metadata inspection.
+
+The selected-source handoff remains627c/key8f095 as the ready record explicitly states. Later SPEED concurrency changes are outside that fixed selection. No new VTOOLS compiler implementation or compiler/verifier/runtime check was introduced.
+
+
+## Final baseline-cache selection
+
+The selected627c toolchain resolves per-target source-descriptor keys. The old byte-addressed cache namespace is not selected by that implementation. The final audit classified the original402 baseline roots by the already-existing byte-content provenance scheme, not by a new compiler/startup/acceptance check. New source-descriptor roots created after that inventory are excluded.
+
+| Baseline402 disposition | Count | Basis |
+|---|---:|---|
+| Already archived stack artifact roots |4| Previous committed operation |
+| Final exact archival candidates |362|361 obsolete byte-addressed single artifacts plus58b6e6c9 retired Source-control test target with no current recipe |
+| Preserved mixed roots |5| units+test or libbpf+uapi; no partial-directory guessing |
+| Preserved single roots cited by kept metadata |2|0f9dd9ac5068ab93aec01df1ed0f9a02a414425c2dd8937299a1820b4de3a136 and ce5b980737b2f52d9f0f4deee89cfba38db0969762c26bb9ea8bd524611fe704 |
+| Preserved warm pointer target |1| a852e846 retained with toolchain-warm-path.txt |
+| Preserved kept-result symlink targets |28| Full input/result/build closure audit; retained fixture/compiler aliases remain valid |
+
+The reference audit covered18,685 specified metadata files and102,465 symlinks with zero traversal errors; it refreshed live process and active/queued request references at2026-11-06T01:28:00Z. The two then-active artifact keys were new nonbaseline keys, not candidates. Exact362 keys are the committed LEGACY_KEYS data in retire_toolchains.py; the full classification with artifacts/references is the Windows audit data C:/Users/10678/AppData/Local/Temp/VTOOLS-legacy-retirement-candidates-20261105.json. The single Source-control test key is classified by its retired recipe, not falsely called a byte-key match. All removals retain backups and receipt mappings; the script rechecks live use immediately before its fixed selection.
+
+## Identity-order defect found during exact handoff verification
+
+The canonical Git sources and the REPRO frozen source contain identical selected membership:1,405 parent files and6,112 kernel files. Git lists complete relative names in lexical order, but the old fallback sorted Path components. For example, can.h precedes can/bcm.h in Git but follows that directory under Path ordering. This alone produced raw frozen key92307c44cf082970419f311e597f83c3ed6231637112271e112be0d3d5bb1579 instead of canonical8f095c155286eaee1c805e769cd431a5a5b4ae4cc84851cea6461ebcee8ea650. No extra/missing/generated file or compiler-body divergence was found.
+
+The existing key.sources fallback now sorts complete relative POSIX names. Direct recomputation over the actual e75cd frozen bytes yields the original canonical8f095 key. This is an enumeration/descriptor-cache-namespace repair; no verifier/compiler/runtime refusal, catalog, gate or second pipeline is introduced. The existing content-key test node was extended to compare a real Git fixture and its export without.git using the observed can.h/can/bcm.h ordering case. Active REPRO source627c and kernel8c4e remain untouched; its old Python copy may report923 as its cache namespace, which does not imply a second compiler implementation.
+
+
+## Object-descriptor dependency repair and focused validation
+
+The focused tests exposed a real dependency-graph omission: Ninja compdb keyed the object compilation by a relative path, while its copy command named the same object by an absolute path containing/./. The old traversal failed to connect them and produced an object descriptor with source={} even though the executable descriptor had all three sources. A changed nested header therefore incorrectly reused helper-part.o. The existing SourceKeys now normalizes both graph output keys and object/library dependency arguments relative to the Ninja work directory. Descriptor-cache kind v2 prevents reuse of the old incomplete v1 records. This changes cache dependency identity, not compiler passes, flags, verifier rules or generated-code checks.
+
+The existing fixture now places authored compiler inputs under tools/ like the real profile and delegates the same _build function to temporary local artifacts, so a warmed global cache cannot bypass the intended compilation/mutation observation. All original behavioral assertions remain and no test node was added. Before the graph repair, the corrected fixture showed1failed/1passed; after repair the two focused non-KVM tests passed in4.05s (one existing guest test deselected). An initial run also exposed the obsolete fixture's out-of-profile input and cold-cache assumptions; those failures were not hidden or relabeled as passing. The Git/export identity assertion passes as well.
+
+REPRO50-55 have consumed the ready record and use one exact parent627c/source snapshot e75cd, with kernel8c4e. Existing frozen workers are not interrupted or modified. Their v1 metadata/cache namespace is historical; the metadata fixes on main are forward-only. There is no evidence that the old object-descriptor defect affected the historical accepted A/B receipts, and no acceptance of an unexecuted new version is inferred from these host tests.

@@ -2,6 +2,7 @@
 import gzip
 import os
 import re
+import shutil
 from pathlib import Path
 import subprocess
 
@@ -14,9 +15,19 @@ def helper_source(monkeypatch, tmp_path):
     monkeypatch.setattr(toolchain, 'ROOT', tmp_path)
     monkeypatch.setattr(toolchain, 'PROJECT', tmp_path)
     monkeypatch.setattr(toolchain, 'HOME', tmp_path / 'cache')
-    source = tmp_path / 'helper.cpp'
-    header = tmp_path / 'value.h'
-    nested = tmp_path / 'nested.h'
+    tools = tmp_path / 'tools'
+    tools.mkdir()
+    source = tools / 'helper.cpp'
+    header = tools / 'value.h'
+    nested = tools / 'nested.h'
+    build = toolchain._build
+
+    def retain_local(name, work, target):
+        retained = tmp_path / 'artifacts' / target.relative_to('/workspaces/store/toolchain')
+        retained.parent.mkdir(parents=True, exist_ok=True)
+        return build(name, work, retained)
+
+    monkeypatch.setattr(toolchain, '_build', retain_local)
     source.write_text('#include "value.h"\n#ifndef OFFSET\n#define OFFSET 0\n#endif\nint main() { return VALUE + OFFSET; }\n')
     header.write_text('#include "nested.h"\n')
     nested.write_text('#define VALUE 3\n')
@@ -27,15 +38,15 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 foreach(name helper.cpp value.h nested.h)
-  configure_file("${CMAKE_SOURCE_DIR}/${name}" "${CMAKE_BINARY_DIR}/source/${name}" COPYONLY)
+  configure_file("${CMAKE_SOURCE_DIR}/tools/${name}" "${CMAKE_BINARY_DIR}/source/tools/${name}" COPYONLY)
 endforeach()
 set(PROJECT_ROOT "${CMAKE_SOURCE_DIR}")
 set(TOOL_SOURCE "${CMAKE_BINARY_DIR}/source")
 file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 add_custom_target(uapi)
 include("@TOOL_FACTORY@")
-tool(helper-part.o OPT 0 OBJECT NO_LLVM NO_BPF SOURCES helper.cpp)
-tool(helper-offset-part.o OPT 0 OBJECT NO_LLVM NO_BPF DEFINES OFFSET=2 SOURCES helper.cpp)
+tool(helper-part.o OPT 0 OBJECT NO_LLVM NO_BPF SOURCES tools/helper.cpp)
+tool(helper-offset-part.o OPT 0 OBJECT NO_LLVM NO_BPF DEFINES OFFSET=2 SOURCES tools/helper.cpp)
 add_executable(helper $<TARGET_OBJECTS:helper-part.o-object>)
 add_executable(helper-offset $<TARGET_OBJECTS:helper-offset-part.o-object>)
 add_dependencies(helper helper-part.o)
@@ -47,6 +58,16 @@ file(WRITE "${CMAKE_BINARY_DIR}/sdk.json" "{}")
 
 def test_nested_header_content_keys_preserve_prior_helpers(monkeypatch, tmp_path):
     source, header = helper_source(monkeypatch, tmp_path)
+    tracked, exported = tmp_path / 'tracked', tmp_path / 'exported'
+    # Git orders can.h before can/bcm.h using the complete relative path.
+    for name in ('tools/can.h', 'tools/can/bcm.h'):
+        path = tracked / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text('int identity;\n')
+    subprocess.run(['git', 'init', '-q', str(tracked)], check=True, capture_output=True)
+    subprocess.run(['git', '-C', str(tracked), 'add', 'tools'], check=True)
+    shutil.copytree(tracked / 'tools', exported / 'tools')
+    assert toolchain.key(source_root=tracked) == toolchain.key(source_root=exported)
     original = toolchain.path('helper')
     original_object = toolchain.path('helper-part.o')
     assert subprocess.run([original]).returncode == 3

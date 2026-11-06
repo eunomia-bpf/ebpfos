@@ -5,6 +5,7 @@ therefore do not invalidate compiler units. Binary bytes are not code keys.
 """
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shlex
@@ -111,7 +112,7 @@ class SourceKeys:
         if self.recipe_key is None:
             self.recipe_key = key(dict(source=toolchain.key(source_root=self.root),
                 recipe=self.normalized((self.work/'build.ninja').read_text())))
-        identity = key(dict(kind='tool-source-descriptor-v1', recipe=self.recipe_key, tool=name))
+        identity = key(dict(kind='tool-source-descriptor-v2', recipe=self.recipe_key, tool=name))
         saved = self.cache.read(identity)
         if saved is not None:
             self.tools[name] = saved[0]
@@ -134,7 +135,8 @@ class SourceKeys:
             # Parsing only "-o" misses the backend's static-library sources.
             database = json.loads(subprocess.check_output(
                 ['ninja', '-C', str(self.work), '-t', 'compdb', '-x'], text=True))
-            self.commands = {row['output']: shlex.split(row['command']) for row in database}
+            self.commands = {os.path.relpath(self.work / row['output'], self.work):
+                             shlex.split(row['command']) for row in database}
             for argv in self.commands.values():
                 while argv and argv[0] in (':', '&&'):
                     argv.pop(0)
@@ -151,7 +153,9 @@ class SourceKeys:
             if argv is None:
                 continue
             selected.append(argv)
-            pending.extend(arg for arg in argv if arg.endswith(('.o', '.a', '.so')) and arg in outputs and arg != output)
+            dependencies = (os.path.relpath(self.work / arg, self.work)
+                            for arg in argv if arg.endswith(('.o', '.a', '.so')))
+            pending.extend(arg for arg in dependencies if arg in outputs and arg != output)
         if not selected:
             raise RuntimeError('No Ninja compilation recipe for '+name)
         files, flags = {}, []
