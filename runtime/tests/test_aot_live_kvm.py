@@ -26,13 +26,23 @@ def test_source_live_replace(request, tmp_path, mode):
     config = Path(configured) if configured else (Path(__file__).resolve().parents[2]/
                                                 'experiments/aot/a3d/rung1/config.json')
     document = json.loads(config.read_text())
-    rung = document.get('boot', document)
+    rung = document.get('boot', document.get('B_workloads', document))
     if isinstance(rung, str):
         rung = json.loads(Path(rung).read_text())
     output = request.config.getoption('--guest-results')/mode
     image_name = 'aot' if mode.startswith('aot') else 'native'
     image = Path(rung[image_name+'_image']) if configured else inputs/(image_name+'.bzImage')
     files = {'fixture.ko': inputs/'fixture.ko', **rung.get('files', {})}
+    kernel_build = document.get('kernel_work')
+    if kernel_build:
+        module = tmp_path/'observer'
+        module.mkdir()
+        source = Path(__file__).with_name('entry_link_fixture.c')
+        (module/source.name).symlink_to(source)
+        (module/'Makefile').write_text('obj-m := entry_link_fixture.o'+chr(10))
+        subprocess.run(['make', '-C', kernel_build, 'LLVM=-18',
+                        'M='+str(module.resolve()), 'modules'], check=True)
+        files['fixture.ko'] = module/'entry_link_fixture.ko'
     producer_entries = inputs/'entries.json'
     full = producer_entries.is_file()
     resources = document.get('runtime', rung) if full else rung

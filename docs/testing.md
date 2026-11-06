@@ -175,6 +175,11 @@ explicit `minimum_memory=12` option. Completed command receipts are reused
 before waiting; actual new heavy stages use the shared memory helper. Other
 stage callers retain their existing default behavior.
 
+A producer configuration selected through `EBPFOS_LIVEAOT_CONFIG` reuses its
+`B_workloads` boot recipe and `kernel_work` SDK. The live checks compile the
+current observer module against that SDK before booting the selected image.
+This keeps the observer's kernel release and configuration with its producer.
+
 The retained live controls use different image pairs. For `aot-entry`, set
 `EBPFOS_LIVEAOT_CONFIG=/workspaces/TEST-inputs/live-entry-control.json`. For
 `runtime-view` and `aot-view`, set
