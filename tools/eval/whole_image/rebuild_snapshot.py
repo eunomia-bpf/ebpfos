@@ -280,7 +280,8 @@ def gc(home=None, *, dry_run=False):
         for pin in (store/'pins').glob('*.json'):
             protected.update(paths(json.loads(pin.read_text())))
         def pinned(path):
-            return any(reference == path or reference.is_relative_to(path) for reference in protected)
+            return any(reference == path or reference.is_relative_to(path) or path.is_relative_to(reference)
+                       for reference in protected)
         # A live replay can reference an older cohort's work through its argv.
         # Keep that cohort's source dependencies too.
         while True:

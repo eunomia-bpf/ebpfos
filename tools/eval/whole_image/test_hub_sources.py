@@ -200,7 +200,7 @@ class JobSourceSnapshot(unittest.TestCase):
                     command='python -m tools.jobs run '+str(saved))
             pins = base/'pins'
             pins.mkdir()
-            (pins/'cohort.json').write_text(json.dumps(dict(work=str(home/'native-only/work'))))
+            (pins/'cohort.json').write_text(json.dumps(dict(cohort=str(home/'native-only'))))
             with patch('tools.jobs.client',return_value=json.dumps(dict(tasks=tasks))):
                 scratch = home/'producer/work/build/frontend.bc'
                 scratch.parent.mkdir()
