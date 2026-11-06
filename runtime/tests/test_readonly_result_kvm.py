@@ -144,9 +144,10 @@ def test_nullable_argument_results(request,tmp_path, *, generator=None, baseline
     """A nullable borrow preserves its input's bounds and access rights."""
     output=request.config.getoption('--guest-results')/'nullable-argument-results'
     output.mkdir(parents=True,exist_ok=True);library=libbpf();commands=[]
-    includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(ROOT/'kernel/tools/lib'),
+    includes=['-I'+str(library.parent.parent/'uapi'),'-I'+str(library.parent),'-I'+str(ROOT/'kernel/tools/lib'),
               '-I/usr/include/x86_64-linux-gnu']
-    if not generator:pytest.skip('set EBPFOS_UNUSED_ARGUMENT_CODEGEN to the production native-ABI backend')
+    if generator is None:
+        generator=toolchain.path('test-whole_kernel-bpf_codegen')
     loader=tmp_path/'loader'
     run_logged(['cc', '-O2', '-static', *includes, ROOT / 'runtime/measure/owned_scalar_load.c', library, '-lelf', '-lz', '-lzstd', '-o', loader], commands=commands, record=output / 'build.json', record_output=True, text=True)
     files={'loader':loader};positive={28:7,29:8};negative=range(30,37)
