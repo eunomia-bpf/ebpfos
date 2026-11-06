@@ -246,3 +246,43 @@
 @@ -211 +211 @@
 -    for(auto [flag,index,name]:types.image.storageDeclTags[ids[0]])
 +    for(auto [flag,index,name]:types.image.declTags(ids[0]))
+--- a/tools/componentizer/component_link/native_readonly_bodies.h
++++ b/tools/componentizer/component_link/native_readonly_bodies.h
+@@ -136,0 +137,26 @@
++  // Hoist only necessary conditions already required by reader()/describe().
++  // A matching native body has this same physical function type. Its debug
++  // pointer must describe the image BTF and satisfy bufferDescription(), so a
++  // pointer to a record/array/pointer cannot become a scalar byte-buffer here.
++  // Memory effects and the complete source/body proof still run on that body.
++  static bool candidate(const llvm::Function &callee,ebpfos::ImageTypes &image) {
++    auto *result=callee.getReturnType();
++    if(callee.isVarArg() || result->isPointerTy() || !scalar(result,true))return false;
++    auto ids=image.image.find(BTF_KIND_FUNC,callee.getName());
++    if(ids.size()!=1 || image.hasFunctionArgumentContracts(ids.front()))return false;
++    auto *proto=image.image.type(image.image.type(ids.front())->type);
++    if(!proto || !btf_is_func_proto(proto) || btf_vlen(proto)!=callee.arg_size())return false;
++    for(const auto &arg:callee.args()) {
++      if(!scalar(arg.getType()))return false;
++      auto param=btf_params(proto)[arg.getArgNo()];
++      if(llvm::StringRef(btf__name_by_offset(image.image.data,param.name_off)).contains("__"))return false;
++      if(!arg.getType()->isPointerTy())continue;
++      if(arg.getType()->getPointerAddressSpace())return false;
++      auto *pointer=image.image.type(image.image.strip(param.type));
++      if(!pointer || !btf_is_ptr(pointer))return false;
++      unsigned id=image.image.strip(pointer->type);
++      auto *target=image.image.type(id);
++      if(id && (!target || !btf_is_int(target) || target->size>8))return false;
++    }
++    return true;
++  }
+@@ -203 +229 @@
+-  bool calls=false;
++  llvm::SmallPtrSet<llvm::Function *,16> callees;
+@@ -206,2 +232,3 @@
+-      if(auto *callee=call->getCalledFunction();callee && callee->isDeclaration() && !callee->isIntrinsic())calls=true;
+-  if(!calls)return 0;
++      if(auto *callee=call->getCalledFunction();callee && callee->isDeclaration() && !callee->isIntrinsic())
++        callees.insert(callee);
++  if(callees.empty())return 0;
+@@ -213,0 +241 @@
++  if(llvm::none_of(callees,[&](auto *callee){return NativeReadonlyBodies::candidate(*callee,*types);}))return 0;
