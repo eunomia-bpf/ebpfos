@@ -13,6 +13,7 @@ import pytest
 from tools.kvm_guest import guest
 from tools import toolchain
 from tools.common import run_logged
+from tools.aot.elf import ELF
 
 
 @pytest.mark.guest
@@ -189,6 +190,28 @@ def test_generated_operations(request,tmp_path,mode):
             command.append('PAHOLE='+os.environ['RT_NATIVE_PAHOLE'])
         run_logged(command, raw/'module.log.gz', env=None)
         files['fixture.ko'] = module/'operations_entry_fixture.ko'
+
+        # The retained plan names allocations in the old provider. Rebuilds
+        # can reorder its local data even with the same source declarations.
+        native = ELF(files['fixture.ko'], load_data=False)
+        allocations = {native.symbol_name(symbol):
+                       (native.sections[section].name,
+                        symbol[4]-native.sections[section].header[3])
+                       for symbol, section in zip(native.symbols, native.symbol_sections)
+                       if symbol[1] & 15 == 1 and isinstance(section, int)
+                       and 0 < section < len(native.sections)}
+        for name, source in list(files.items()):
+            if Path(name).name != 'operations.tsv':
+                continue
+            rows = [line.split(chr(9)) for line in source.read_text().splitlines()]
+            for row in rows:
+                if len(row) == 7:
+                    section, offset = allocations[row[1]]
+                    row[5], row[6] = section, str(offset)
+            refreshed = tmp_path/'provider-bindings'/name
+            refreshed.parent.mkdir(parents=True, exist_ok=True)
+            refreshed.write_text(''.join(chr(9).join(row)+chr(10) for row in rows))
+            files[name] = refreshed
 
     if initializer_view:files['syscall.o']=inputs/('syscall-table.o' if syscall_table else 'syscall.o')
     if syscall_table:

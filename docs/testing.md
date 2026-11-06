@@ -201,7 +201,7 @@ Generated-operations checks can also receive `RT_KERNEL_BUILD` for the
 selected image SDK and `RT_NATIVE_PAHOLE` for its BTF encoder. They rebuild
 the fixture from current source using the retained Makefile's case flags,
 rather than transporting a module built for another kernel configuration.
-Split BTF rebasing does not repair a different `struct module` C layout.
+Split BTF rebasing does not repair a different `struct module` C layout. Rebuilt providers also refresh the retained operations sidecars from their actual ELF allocation coordinates; old local offsets do not identify the new layout.
 
 
 The retained live controls use different image pairs. For `aot-entry`, set
