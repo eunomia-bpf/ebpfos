@@ -17,6 +17,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('compiler', 'source-root', 'output'):
         parser.add_argument('--'+name, type=Path, required=True)
+    parser.add_argument('--controls', action='store_true', help='run existing BTF/storage host controls')
     parser.add_argument('--candidate', action='store_true', help='apply the committed BTF candidate overlay')
     parser.add_argument('--btf', action='store_true', help='build the measured BTF readers')
     parser.add_argument('--profile', action='store_true', help='LLVM time trace of BTF setup')
@@ -103,15 +104,34 @@ def main():
                         **{'external-contents': str(replacements[name])})
                    for base in (args.source_root.resolve(), work/'source')
                    for name in headers]))+'\n')
-        subprocess.run(['ninja', '-C', str(work), '-t', 'clean',
-                        'kernel-globals.so', 'types.so'], check=True)
+        if not args.controls:
+            subprocess.run(['ninja', '-C', str(work), '-t', 'clean',
+                            'kernel-globals.so', 'types.so'], check=True)
     names = ['kernel-globals.so', 'types.so'] + (['subprograms.so'] if args.candidate else [])
+    controls = ['native_set/test_global_identities.cpp', 'component_link/test_native_entry_pointees.cpp',
+                'native_set/append_static_vars.cpp', 'native_set/test_encoded_storage.cpp',
+                'native_set/typed_kernel_globals.cpp', 'idioms/test_container_vocabulary.cpp']
+    if args.controls:
+        names = ['test-'+p.removesuffix('.cpp').replace('/', '-') for p in controls]
+        os.environ['CMAKE_BUILD_PARALLEL_LEVEL']='2'
     with toolchain.configured(source_root=args.source_root, cxx=cxx) as work:
         toolchain._build_many(names, work)
         for name in names:
             (output/name).unlink(missing_ok=True)
             toolchain._install(work/'bin'/name, output/name)
     (output.parent/'build-work.txt').write_text(str(work)+'\n')
+    if args.controls:
+        from unittest.mock import patch
+        import runpy
+        artifacts = {p: output/name for p,name in zip(controls,names)}
+        fixture = output.parent/'fixtures'
+        fixture.mkdir(exist_ok=True)
+        for p in controls[:2]:
+            subprocess.run([str(artifacts[p]),str(fixture)],check=True)
+        module = runpy.run_path(str(ROOT/'tools/componentizer/native_set/test_native_memory_contracts.py'))
+        with patch('tests.toolchain.build', side_effect=lambda source, **kw: artifacts[source]):
+            module['test_scalar_fragment_read_contract'](fixture)
+        print('BTF/storage existing host controls passed',flush=True)
     print(output, flush=True)
 
 
