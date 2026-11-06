@@ -126,6 +126,12 @@ def _build(name, work):
                    check=True, stdout=sys.stderr, env=_environment())
     return work / 'libbpf/libbpf.a' if name == 'libbpf' else work / 'bin' / name
 
+def _build_many(names, work):
+    """One Ninja invocation, so independent targets compile in parallel."""
+    subprocess.run(['cmake', '--build', str(work), '--target', *names],
+                   check=True, stdout=sys.stderr, env=_environment())
+
+
 def install(name, output, *, source_root=None, kernel_source=None, library=None,
             library_dir=None, cxx=None, llvm_config=None, clang_cpp_library=None, bpf_source='auto'):
     """Retain the old named output without overwriting a borrowed inode."""
@@ -180,6 +186,5 @@ def main(arguments=None):
                 query = subprocess.check_output(['ninja', '-C', str(work), '-t', 'query', 'toolchain'], text=True)
                 names = sorted({line.strip()[4:] for line in query.splitlines()
                                 if line.strip().startswith('bin/')} | {'pahole'})
-            for name in names:
-                _build(name, work)
+            _build_many(names, work)
     return 0

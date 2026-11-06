@@ -419,22 +419,24 @@ def build_all(build, run, jobs, *, source_root=None):
               ('field_authority_load.o', 'field-authority-load.o')]
     environment = dict(os.environ, CMAKE_BUILD_PARALLEL_LEVEL=str(jobs),
                        PYTHONPATH=str(ROOT) + os.pathsep + os.environ.get('PYTHONPATH', ''))
-    def build_one(item):
-        name, target = item
-        command = [sys.executable, Path(toolchain.__file__).with_name('__main__.py'), target,
-                   '--source-root', source_root, '--output', build/name]
-        if target != 'bpf-codegen':
+    def build_group(items, with_library):
+        command = [sys.executable, Path(toolchain.__file__).with_name('__main__.py'),
+                   '--source-root', source_root]
+        if with_library:
             command += ['--library', library]
-        label = name.removesuffix('.o') if name.startswith('field_authority') else name
-        rc, text = invoke(command, run/'build'/f'{label}.gz', environment,
-                          timeout=None)
+        for _, target in items:
+            command += ['--target', target]
+        label = 'tools' if with_library else 'bpf-codegen'
+        rc, text = invoke(command, run/'build'/f'{label}.gz', environment, timeout=None)
         if rc:
-            raise RuntimeError(f'build {name}: {text[-2000:]}')
-    # Each invocation holds the same CMake configuration lock. Let Ninja
-    # parallelize compilation instead of timing out queued lock waiters.
-    # An actual compiler/linker failure stops before starting another target.
-    for item in tasks:
-        build_one(item)
+            raise RuntimeError(f'build {label}: {text[-2000:]}')
+        for name, target in items:
+            toolchain.install(target, build/name, source_root=source_root,
+                              library=library if with_library else None)
+    # Ninja builds each group's targets in parallel under the folder's lock.
+    # A compiler or linker failure stops before the next group starts.
+    build_group([item for item in tasks if item[1] == 'bpf-codegen'], False)
+    build_group([item for item in tasks if item[1] != 'bpf-codegen'], True)
 
 
 def prepare_scope_source(args, build, run, source):
