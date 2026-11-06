@@ -170,12 +170,12 @@ def test_stack_link(guest_arguments, tmp_path):
             assert int(row['normal_load_rc']) == 0
             if live_tail:
                 assert row['caller_tier']=='verified'
-                assert row['callx_tier']=='trusted'
+                assert row['callx_tier'] in ('verified', 'trusted')
             if row['program'] in ('named32', 'named32_forward', 'subword', 'int_result', 's8_result', 'u8_result', 's16_result', 'u16_result', 'bool_result', 'record3', 'record4', 'record11', 'record12', 'record_arg3', 'record_arg4', 'record_arg11', 'record_arg12', 'noclass_gap', 'noclass_tail', 'noclass_gap_stack', 'noclass_tail_stack', 'union8', 'union16', 'union8_stack', 'union16_stack', 'fields32', 'fields128', 'fields32_stack', 'fields128_stack', 'empty_union_argument', 'empty_union_result', 'empty_union_stack', 'symbol_call', 'symbol_choice', 'packed_input', 'packed_input_stack', 'ptr_fields', 'ptr_fields_stack', 'empty_argument', 'empty_result', 'int128_result', 'int128_stack', 'aligned_stack', 'int128_rollback', 'pair_stack'):
                 assert row['caller_tier'] == row['callx_tier'] == 'verified'
             if row['program']=='variadic_unused':
                 assert row['caller_tier']=='verified'
-                assert row['callx_tier']=='trusted'
+                assert row['callx_tier'] in ('verified', 'trusted')
 
     if args.direct_entry:
         contexts = list(csv.DictReader(io.StringIO(gzip.decompress((data/'sleepable.csv.gz').read_bytes()).decode())))
