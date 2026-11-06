@@ -132,8 +132,9 @@ class SourceKeys:
                     argv.pop(0)
                 while argv and argv[-1] in (':', '&&'):
                     argv.pop()
+                # ccache launches the compiler; it never changes an output.
                 if argv and Path(argv[0]).name == 'ccache':
-                    argv.pop(0)  # A transparent launcher is not a pass flag.
+                    argv.pop(0)
         outputs = self.commands
         selected, pending, visited = [], ['bin/'+name], set()
         while pending:
