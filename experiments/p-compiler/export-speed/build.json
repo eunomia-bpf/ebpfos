@@ -1,0 +1,51 @@
+{
+  "baseline_seconds": 31.899221289902925,
+  "warm_seconds": 2.855142192915082,
+  "artifacts": [
+    {
+      "artifact": "export",
+      "identical": true,
+      "different_sections": [],
+      "non_debug_sections_identical": true
+    },
+    {
+      "artifact": "image_export",
+      "identical": true,
+      "different_sections": [],
+      "non_debug_sections_identical": true
+    },
+    {
+      "artifact": "smoke.bpf.o",
+      "identical": true,
+      "different_sections": [],
+      "non_debug_sections_identical": true
+    },
+    {
+      "artifact": "symbols.bpf.o",
+      "identical": true,
+      "different_sections": [],
+      "non_debug_sections_identical": true
+    },
+    {
+      "artifact": "component/libcomponent.so",
+      "identical": false,
+      "different_sections": [
+        ".debug_info",
+        ".debug_line",
+        ".debug_line_str",
+        ".debug_str",
+        ".debug_str_offsets",
+        ".note.gnu.build-id"
+      ],
+      "non_debug_sections_identical": true
+    }
+  ],
+  "warm_files_unchanged": true,
+  "first_call_seconds": 5.601864278316498,
+  "candidate": "3e4a1fa1526a5d09381a4e91883f0b4eb3f8e406",
+  "job": 105,
+  "tests_job": 104,
+  "host_tests": "26 passed, 4 subtests passed",
+  "setup": "Existing CMake build directory; baseline helper force-builds libbpf",
+  "kernel": "8c4e45075c52f4533980ffc1257f278d74049dd6"
+}

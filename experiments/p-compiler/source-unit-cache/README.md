@@ -54,3 +54,20 @@ TOOLBUILD's retained replay report is also not a pass: 12/37 production tools
 match and 25 differ. For abi.so, the same-size ELFs differ in build-id, relocation,
 text, symbol and string sections, including symbol order. These differences still
 need explanation and correction before claiming tool byte equality.
+
+
+The 2026-11-06 key review found that the whole-tree toolchain hash keyed only
+a descriptor memo, not unit recipes; its source suffix list also excluded
+Python. This was one tree scan per Source invocation, not per function.
+That memo is removed. Each tool descriptor now reads Ninja's actual
+compilation dependencies and flags; the transparent ccache launcher is omitted.
+Existing tests exercise unrelated Python/C++ edits, a header comment, a real
+used-header edit, and one batch build that publishes two targets.
+
+memo.json records two actual rung 1 units before and after unrelated reporting
+Python edits (light jobs 103/106). The initial replay reused both LLVM prefixes
+and emitted two backend objects; both matched the retained baseline. After the
+Python edits, both complete unit results were reused, with zero LLVM or backend
+commands and zero object/record differences. compilation-metrics.json reports
+1.690 seconds; the broader cache elapsed time, including identity setup, is
+18.141 seconds. This is a two-unit dependency proof, not a whole-image timing.

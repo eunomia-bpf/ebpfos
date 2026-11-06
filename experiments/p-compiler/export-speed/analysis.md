@@ -84,3 +84,38 @@ Raw memory comparison: /workspaces/store/export-collector-stream-128-raw.
 Four-worker comparison: /workspaces/store/export-speed-load-pool/qualification-128-four.
 The running campaign snapshots, kernel pins, imported task3 producers and
 their tools were not changed.
+
+
+## Incremental runtime builds and job-end reports
+
+The build review found two remaining ad-hoc builders: build_export built its
+own libbpf plus four artifacts, and component_version forced make -B before
+relinking its library. Both now select existing CMake/Ninja SDK targets.
+build_all's earlier batch build still called install per target, which built
+each target again. Its one CLI call now builds and publishes all targets.
+Ninja owns independent compilation, including PIC/native libbpf dependencies.
+
+Light job 104 passed 26 existing host tests and four subtests. The first run's
+one failure was a harness still naming the removed private archive; it now
+uses the shared libbpf target. Receipt hooks retain per-function records but
+scan JUnit/measurement folders once at the outer job's completion, after the
+session writers finish. Nested measurement calls defer to that owner.
+Configured references to the same JUnit file share one parse per refresh.
+
+Light job 105 compared all five runtime artifacts against the committed old
+helpers on the same kernel (build.json). export, image_export, smoke.bpf.o and
+symbols.bpf.o are byte-identical. An initial use of the generic C object recipe
+added BPF unwind metadata; the final CMake command preserves the old BPF flags.
+
+libcomponent.so differs only in .debug_info, .debug_line, .debug_line_str,
+.debug_str, .debug_str_offsets and the GNU build-id. Every other ELF section,
+including code, data, symbols and relocations, matches byte for byte.
+The debug paths refer to CMake's captured sources/build directory. This is
+not a claim that that library's complete ELF bytes match.
+
+The retained old helper took 31.899 seconds; the first CMake helper calls took
+5.602 seconds and the repeated calls 2.855 seconds. The CMake directory already
+contained earlier qualification outputs, so the first call is not a clean
+toolchain build comparison. Repeated calls left every artifact's inode and
+mtime unchanged. No BPF program or new guest was loaded by this diagnostic.
+Raw outputs: /workspaces/store/runtime-cmake-comparison-final.

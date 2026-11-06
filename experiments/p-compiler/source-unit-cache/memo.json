@@ -1,0 +1,47 @@
+{
+  "candidate": "3e4a1fa1526a5d09381a4e91883f0b4eb3f8e406",
+  "jobs": [
+    103,
+    106
+  ],
+  "units": [
+    "trace_raw_output_initcall_start",
+    "__probestub_initcall_start"
+  ],
+  "cases": {
+    "source-key-cutoff-2": {
+      "metrics": {
+        "wall_seconds": 14.778939705342054,
+        "peak_job_rss_bytes": 39755776,
+        "memory_sample_seconds": 1,
+        "workers": 2,
+        "complete": true
+      },
+      "cache_elapsed_seconds": 78.62652459554374,
+      "operations": {
+        "source_unit_reused": 2,
+        "function_result_executed": 2,
+        "function_prefix_reused": 2,
+        "lower/codegen_executed": 2,
+        "source_extraction_reused": 1
+      }
+    },
+    "source-key-after-python-2": {
+      "metrics": {
+        "wall_seconds": 1.6897462978959084,
+        "peak_job_rss_bytes": 40144896,
+        "memory_sample_seconds": 1,
+        "workers": 2,
+        "complete": true
+      },
+      "cache_elapsed_seconds": 18.141477417200804,
+      "operations": {
+        "source_unit_reused": 2,
+        "function_result_reused": 2,
+        "source_extraction_reused": 1
+      }
+    }
+  },
+  "object_differences": 0,
+  "function_record_differences": 0
+}

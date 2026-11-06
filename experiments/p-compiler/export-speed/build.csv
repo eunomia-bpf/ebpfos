@@ -1,0 +1,6 @@
+artifact,identical,non_debug_sections_identical,different_sections
+export,True,True,
+image_export,True,True,
+smoke.bpf.o,True,True,
+symbols.bpf.o,True,True,
+component/libcomponent.so,False,True,.debug_info;.debug_line;.debug_line_str;.debug_str;.debug_str_offsets;.note.gnu.build-id
