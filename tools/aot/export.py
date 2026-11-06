@@ -47,18 +47,33 @@ def collect(raw, output, native, tool, config, sites=None, constant_pools=None, 
     with stage(output, "aot-export"):
         from runtime.link.pipeline import command_result
         export_rc = int(gzip.decompress((raw/'run/export.rc.gz').read_bytes()))
-        command_result(export_rc, ['image_export'])
-        return _collect(raw, output, native, tool, config, sites, constant_pools, sections,
-                        derived_sections)
+        partial = bool(export_rc) and (raw/'run/objects/loads.csv.gz').is_file()
+        if not partial:
+            command_result(export_rc, ['image_export'])
+        manifest = _collect(raw, output, native, tool, config, sites, constant_pools, sections,
+                            derived_sections, partial=partial)
+        if partial:
+            raise RuntimeError('image_export reported failed loads; exported objects kept, see '
+                               + str(Path(output)/'failures.json'))
+        return manifest
 
 
 def _collect(raw, output, native, tool, config, sites=None, constant_pools=None, sections=None,
-             derived_sections=None):
+             derived_sections=None, partial=False):
     output.mkdir(parents=True, exist_ok=True)
+    failures = []
     rows = list(csv_rows(raw/'run/objects/objects.csv.gz'))
     from tools.eval.whole_image.verifier_diagnostics import classify, verifier_failure
     rejections, native_records = {}, []
     for row in csv_rows(raw/'run/objects/loads.csv.gz'):
+        if partial and row['tier'] == 'pipeline_bug':
+            # The function stays native in the image; its failed load is reported.
+            failures.append(dict(function=row['function'], program=row.get('program', ''),
+                                 load_error=int(row['load_error']), reason=row.get('rejection', '')))
+            native_records.append(dict(function=row['function'], program='', index='',
+                                       load_tier='native', export_errno='', object='',
+                                       reason='pipeline_bug_'+row['load_error']))
+            continue
         if row['tier'] not in ('verified', 'trusted', 'native') or (
                 (row['tier'] == 'native') != (int(row['load_error']) < 0)):
             raise RuntimeError('AOT load failed without a JIT verdict: '+str(row))
@@ -75,6 +90,8 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
             log_level=int(row['verifier_log_level']) if row.get('verifier_log_level') else None,
             instruction=instruction, cause=cause,
             **{'class': classify(cause) if log else 'unrecorded'})
+    if partial:
+        (output/'failures.json').write_text(json.dumps(failures, indent=2)+'\n')
     # A source member can also be exported as another unit's subprogram.
     # Prefer an actual accepted export over a trusted copy of the same body.
     rows.sort(key=lambda row: (row['error'] != '0', row['tier'] != '0'))
@@ -197,6 +214,7 @@ def export_units(files, args):
     if getattr(args, 'load_jobs', 1) != 1:
         settings['load_jobs'] = args.load_jobs
     keys, restored, pending, validated = {}, {}, [], set()
+    loader_rc = 0
     raw = args.run/'run'
     complete = False
     try:
@@ -236,8 +254,11 @@ def export_units(files, args):
                       retire_staging=True, cpus=getattr(args, 'cpus', 4))
             # An incomplete guest or failed exporter is never a cache receipt.
             rc = int(gzip.decompress((raw/'export.rc.gz').read_bytes()))
-            if rc:
+            # A loader that finished every object wrote a row for each; its
+            # failed loads do not discard the objects it exported.
+            if rc and not (raw/'objects/loads.csv.gz').is_file():
                 return
+            loader_rc = rc
         raw.mkdir(parents=True, exist_ok=True)
         folder = raw/'objects'
         folder.mkdir(exist_ok=True)
@@ -337,7 +358,7 @@ def export_units(files, args):
                     writers['objects'].writerow(row)
         for name in fields:
             (folder/(name+'.csv.gz.new')).replace(folder/(name+'.csv.gz'))
-        (raw/'export.rc.gz').write_bytes(gzip.compress(bytes([48,10])))
+        (raw/'export.rc.gz').write_bytes(gzip.compress(f'{loader_rc}\n'.encode()))
         complete = True
     finally:
         cache.close(complete)

@@ -1068,7 +1068,11 @@ def measurement_main(argv=None):
                          engine_image=args.engine_image, to=args.to)
         if args.to:
             return 0
-        return measure(config, args.out/'rungs'/args.rung/'rebuild.csv', raw)
+        status = measure(config, args.out/'rungs'/args.rung/'rebuild.csv', raw)
+        if config.get('export_failures'):
+            print('A failed; B ran on the exported part. See '+config['export_failures'], flush=True)
+            return status or 1
+        return status
     args.config = args.config or ROOT/'experiments/measure/ladder/config.json'
     config = json.loads(args.config.read_text())
     if 'rungs' in config:

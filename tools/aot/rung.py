@@ -352,13 +352,21 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
         retired.extend(retire_build_outputs(dict(build_outputs=originals), inputs/'receipts'))
         retirement.write_text(json.dumps(sorted(set(retired)))+'\n')
     exported = inputs/'export'
-    step('A', 'tools.aot.census_export', '--files', inputs/'prepared/export/files.json',
-         '--constant-pools', inputs/'prepared/pools.json', '--driver', inputs/'exporter/image_export',
-         '--kernel-image', engine_image or inputs/'native.bzImage', '--run', raw/'verification-kvm',
-         '--output', exported, '--native', inputs/'native.o',
-         '--objtool', work/'tools/objtool/objtool', '--config', config, '--source-config', config,
-         *(['--memory-mib', '8192'] if level == 2 else []),
-         *(['--resume'] if resume else []))
+    export_failures = None
+    try:
+        step('A', 'tools.aot.census_export', '--files', inputs/'prepared/export/files.json',
+             '--constant-pools', inputs/'prepared/pools.json', '--driver', inputs/'exporter/image_export',
+             '--kernel-image', engine_image or inputs/'native.bzImage', '--run', raw/'verification-kvm',
+             '--output', exported, '--native', inputs/'native.o',
+             '--objtool', work/'tools/objtool/objtool', '--config', config, '--source-config', config,
+             *(['--memory-mib', '8192'] if level == 2 else []),
+             *(['--resume'] if resume else []))
+    except RuntimeError:
+        # B runs on the image built from what A exported; a function A
+        # could not load stays native. The rung still reports A as failed.
+        if not (exported/'manifest.json').is_file():
+            raise
+        export_failures = str(exported/'receipt.json')
     capture_state('A-complete')
     if to == 'export':
         return None
@@ -405,6 +413,8 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
                               '. No canonical retained compiler, export or image is substituted.')
     if resume_at:
         recipe['resumed_at'] = resume_at
+    if export_failures:
+        recipe['export_failures'] = export_failures
     if engine_image:
         recipe['export_engine_image'] = str(engine_image)
     (inputs/'measurement.json').write_text(json.dumps(recipe, indent=2)+'\n')

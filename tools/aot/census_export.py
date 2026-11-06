@@ -124,7 +124,14 @@ def run(args):
         results.sort(key=lambda result: result[0])
         # Ordered collection retains deterministic native-alias selection.
         for label, folder, rc, log_name in results:
-            if rc:
+            partial = rc and all((folder/'objects'/name).is_file()
+                                 for name in ('manifest.json', 'failures.json'))
+            if partial:
+                failures.extend(dict(batch=label, rc=rc, function=item['function'],
+                                     program=item['program'], load_error=item['load_error'],
+                                     reason=item['reason'], log=str(args.run/log_name))
+                                for item in json.loads((folder/'objects/failures.json').read_text()))
+            if rc and not partial:
                 active = set()
                 serial = args.run/label/'run-serial.log.gz'
                 if serial.exists():
