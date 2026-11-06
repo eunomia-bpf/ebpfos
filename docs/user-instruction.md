@@ -1581,3 +1581,9 @@ Recorded 2026-11-06. The store ledger (cache_budget.py, budget.json) is deleted:
 > 功能最优先?
 
 Recorded 2026-11-06. Builds stay plain: one fixed build directory per configuration and make decides; the ledger is deleted; path rewriting and the Bazel step are dropped; the existing unit store stays as it is. Lanes work on function rows first: REPRO rung 1 A/B and its failures, SPEED the non-rung rows, TEST the function checks.
+
+> budget.json 是共享单元库自己记的"已经写了多少字节"，超过上限就拒绝写入。别的莫名其妙的检查啥的都清理掉吧?
+
+> 路径改写、Bazel 迁移都不做了；逐函数编译继续用现有的单元缓存。目录固定以后，没改的函数会直接从缓存里复用。单元缓存是什么? bazel 迁移是啥? 不是 ninja 吗?
+
+Recorded 2026-11-06. REPRO deletes the ledger and store cap, the guest-memory waits, the per-job address-space limit and fixed build-step timeouts in one commit; the queue's admission is the only memory and disk check. ed577d8dd8 stays; the fixed per-configuration directories are not built. The per-function Source step runs as a Python driver with the unit store; replacing it with Ninja (one rule per function in a fixed directory) is proposed for after rung 1 passes.
