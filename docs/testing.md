@@ -178,7 +178,10 @@ stage callers retain their existing default behavior.
 A producer configuration selected through `EBPFOS_LIVEAOT_CONFIG` reuses its
 `B_workloads` boot recipe and `kernel_work` SDK. The live checks compile the
 current observer module against that SDK before booting the selected image.
-This keeps the observer's kernel release and configuration with its producer.
+Kbuild receives the pinned kernel source and the SDK output directory explicitly,
+so a retained output Makefile need not keep a retired source directory alive.
+The SDK supplies generated headers and exported symbols, keeping the observer's
+kernel release and configuration with its producer.
 
 The retained live controls use different image pairs. For `aot-entry`, set
 `EBPFOS_LIVEAOT_CONFIG=/workspaces/TEST-inputs/live-entry-control.json`. For
