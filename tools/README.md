@@ -53,6 +53,13 @@ Native build. AOT links serialize in the retained Kbuild folder while each
 request keeps its own Source/preparation products and fresh guest trials.
 Native uses `/workspaces/store/kernel/<kernel-tree>/`, a read-only Git archive,
 so debug paths remain stable when the repository snapshot changes or is retired.
+Native debug/macro paths and module identities use `/ebpfos/source` and
+`/ebpfos/build`; the shared debug-path accessor maps these to the job's actual
+roots when reopening files. Reproducible Kbuild timestamps avoid unrelated
+version-string changes. Source's Native dependency records canonical BTF
+types/prototypes/tags and variable linkage; code bytes and final addresses
+belong to the existing export/link identities. `--to native` retains a Native
+cohort for the committed incremental-identity experiment before Source work.
 Guest inputs use the shared virtio disk stream; callers do not select an input
 transport. The guest finds that disk by its serial and extracts with direct I/O.
 The campaign uses one CPU slot (`heavy`) and one guest slot (`kvm`). Queue a

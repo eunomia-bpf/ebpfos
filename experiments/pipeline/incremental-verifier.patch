@@ -1,0 +1,12 @@
+diff --git a/kernel/bpf/verifier.c b/kernel/bpf/verifier.c
+--- a/kernel/bpf/verifier.c
++++ b/kernel/bpf/verifier.c
+@@ -21826,7 +21826,7 @@ static void print_verification_stats(struct bpf_verifier_env *env)
+ 	int i;
+ 
+ 	if (env->log.level & BPF_LOG_STATS) {
+-		verbose(env, "verification time %lld usec\n",
++		verbose(env, "verification time %lld microsec\n",
+ 			div_u64(env->verification_time, 1000));
+ 		verbose(env, "stack depth ");
+ 		for (i = 0; i < env->subprog_cnt; i++) {

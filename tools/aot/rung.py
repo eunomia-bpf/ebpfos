@@ -281,6 +281,8 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
                  '--inputs', inputs, '--config', config, '--native-ir', inputs/'linked-ir.bc',
                  '--pahole', encoder_command, '--native-only', '--jobs', jobs)
         capture_state("native-built")
+        if to == 'native':
+            return None
         run_step(raw, "features", [sys.executable, str(ROOT/"tools/compiler.py"), "sections",
                  "capture-features", str(inputs/"native.bzImage"), str(inputs/"native.vmlinux"),
                  str(inputs)], resume=resume)

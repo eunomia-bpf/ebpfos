@@ -70,6 +70,7 @@ static cl::list<unsigned> Select("select", cl::CommaSeparated,
 static cl::list<std::string> SelectFunctions("select-function", cl::CommaSeparated,
     cl::desc("Extract only these function names from this input module"));
 static cl::opt<bool> Inventory("inventory", cl::init(false));
+static cl::opt<bool> SourceIdentities("source-identities", cl::init(false));
 static cl::opt<bool> Prepare("prepare", cl::init(false));
 static cl::opt<bool> NativePointerResults("native-pointer-results", cl::init(false),
     cl::desc("Keep native pointer returns and all their uses before optimization for AOT"));
@@ -469,7 +470,9 @@ int main(int argc, char **argv) {
   }
   raw_fd_ostream manifest(Out + "/functions-" + std::to_string(Shard) + ".tsv", ec);
   if (ec) { errs() << ec.message(); return 1; }
-  manifest << "id\tfunction\tcallees\tindirect\tassembly\tnative_callees\tnative_entry\n";
+  manifest << "id\tfunction\tcallees\tindirect\tassembly\tnative_callees\tnative_entry";
+  if(SourceIdentities)manifest << "\tsource_unit";
+  manifest << '\n';
   component_link::CodeDependencies dependencies;
   SharedTypeMetadata sharedTypes;
   whole_kernel::AssemblyDeclarations assemblyDeclarations;
@@ -514,7 +517,13 @@ int main(int argc, char **argv) {
     manifest << '\t' << indirect << '\t' << assembly << '\t';
     first=true;
     for (auto &name:nativeCalls) {if(!first)manifest << ',';manifest << name;first=false;}
-    manifest << '\t' << '\n'; manifest.flush();
+    manifest << '\t';
+    if(SourceIdentities) {
+      auto *scope=root.getSubprogram();
+      auto *unit=scope && scope->getUnit()?scope->getUnit()->getFile():nullptr;
+      manifest << '\t' << (unit?ebpfos::debugSourcePath(ebpfos::sourceFilePath(unit)):"");
+    }
+    manifest << '\n'; manifest.flush();
     if (Inventory) continue;
     auto unit = std::make_unique<Module>(source->getModuleIdentifier(), context);
     unit->setDataLayout(source->getDataLayout()); unit->setTargetTriple(source->getTargetTriple());

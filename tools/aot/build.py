@@ -32,7 +32,7 @@ def compile_pass(source, output, *, plugin=True, libraries=('core', 'passes'), e
     return toolchain.install(name + ('.so' if plugin else ''), output, **options)
 
 
-def compiler_flags(inputs, plugin, producer, link_only, native_ir=None):
+def compiler_flags(inputs, plugin, producer, link_only, native_ir=None, *, source=None, work=None):
     recipe = inputs/'native-kcflags.txt'
     if link_only:
         # Retained inputs may predate entry reservations. Keep their build
@@ -47,11 +47,14 @@ def compiler_flags(inputs, plugin, producer, link_only, native_ir=None):
                if native_ir else '')
     flags = ('-ffunction-sections '+capture+' '.join(frontend)+' '+
              ' '.join('-fpass-plugin='+str(path) for path in passes))
+    if source is not None and work is not None:
+        flags += (' -ffile-prefix-map='+str(source)+'=/ebpfos/source'
+                  ' -ffile-prefix-map='+str(work)+'=/ebpfos/build')
     recipe.write_text(flags+'\n')
     return flags
 
 
-def capture_native_sources(work, output, namespace_tool, *, optimizer_inputs=None):
+def capture_native_sources(work, output, namespace_tool, *, optimizer_inputs=None, environment=None):
     """Retain original optimizer inputs and C units omitted by full LTO."""
     work, output = Path(work).resolve(), Path(output).resolve()
     output.mkdir(parents=True, exist_ok=True)
@@ -125,8 +128,10 @@ def capture_native_sources(work, output, namespace_tool, *, optimizer_inputs=Non
             args = [('-Wp,-MMD,'+str(original)+'.d') if arg.startswith('-Wp,-MMD,')
                     else arg for arg in args]
             with original.with_suffix('.log').open('w') as log:
-                subprocess.run(args, cwd=work, stdout=log, stderr=subprocess.STDOUT, check=True)
-            subprocess.run([namespace_tool, '--prefix', original, prefix, renamed], check=True)
+                subprocess.run(args, cwd=work, stdout=log, stderr=subprocess.STDOUT,
+                               check=True, env=environment)
+            subprocess.run([namespace_tool, '--prefix', original, prefix, renamed],
+                           check=True, env=environment)
             modules.append(renamed)
             return
         # A native relocatable link can combine ordinary C and assembly units.
@@ -176,10 +181,14 @@ def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fal
             line in (work/'.config').read_text() for line in
             ('CONFIG_LTO_CLANG_FULL=y\n', 'CONFIG_LTO_CLANG_THIN=y\n')):
         raise ValueError('Use an IBT or LTO configuration: the final link must consume vmlinux.o')
-    make.append('KCFLAGS='+compiler_flags(inputs, plugin, producer, link_only, native_ir))
+    make.append('KCFLAGS='+compiler_flags(inputs, plugin, producer, link_only, native_ir,
+                                         source=source, work=work))
     native = inputs/'native.o'
     path = inputs/'link.json'
-    env = dict(os.environ, AOTLINK_CONFIG=str(path))
+    env = dict(os.environ, AOTLINK_CONFIG=str(path), SOURCE_DATE_EPOCH='0',
+               KBUILD_BUILD_TIMESTAMP='1970-01-01 00:00:00 +0000',
+               KBUILD_BUILD_USER='ebpfos', KBUILD_BUILD_HOST='ebpfos', KBUILD_BUILD_VERSION='1',
+               EBPFOS_NATIVE_SOURCE_TREE=str(source), EBPFOS_NATIVE_BUILD_TREE=str(work))
     if not link_only:
         # Save the relocatable native input before objtool mutates it, while
         # allowing the original native link to continue without replacement.
@@ -199,7 +208,7 @@ def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fal
             toolchain.install('namespace-private-bodies', namespace_tool)
             optimizer_inputs = []
             units = capture_native_sources(work, inputs/'native-units', namespace_tool,
-                                           optimizer_inputs=optimizer_inputs)
+                                           optimizer_inputs=optimizer_inputs, environment=env)
             capture['native_inline_inputs'] = dict(source_archive=str(work/'vmlinux.a'),
                 frontend=optimizer_inputs, lto=dict(
                     input=str(Path(native_ir).resolve().with_suffix('.preopt.bc')),

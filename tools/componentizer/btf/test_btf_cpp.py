@@ -44,6 +44,16 @@ int access(struct sample *p) { return p->value; }
             # Consumers need a JSON-only stdout stream, with diagnostics separate.
             assert read_btf(obj, elf=obj, tool=tools/'btf-versions') == outputs[-1]
         old, new = (item['type_versions'] for item in outputs)
+        def source_identity(path):
+            return json.loads(subprocess.check_output([tools/'btf-versions', '--btf', path,
+                '--elf', path, '--source-cache', '--out', '-'], text=True))
+        original_identity = source_identity(work/'old.o')
+        assert original_identity != source_identity(work/'new.o')
+        changed = work/'changed.c'
+        changed.write_text(source.replace('ADDED', '').replace('return p->value;', 'return p->value + 1;'))
+        subprocess.run(['clang', '-target', 'bpf', '-g', '-O2', '-c', changed,
+                        '-o', work/'changed.o'], check=True)
+        assert original_identity == source_identity(work/'changed.o')
         assert old['sample'][0]['version'] != new['sample'][0]['version']
         assert old['wrapped'] == new['wrapped']
         assert old['bits'][0]['fields'][0][3] == 16

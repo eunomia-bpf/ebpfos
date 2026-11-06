@@ -2,6 +2,7 @@
 """Lazy extraction retains exact selected IR, source contracts and inventory IDs."""
 import argparse
 import csv
+import os
 import re
 from pathlib import Path
 import subprocess
@@ -42,6 +43,38 @@ def main():
     tool = args.tool.resolve()
     with tempfile.TemporaryDirectory(prefix='wk-lazy-units-') as tmp:
         work = Path(tmp)
+        from tools import toolchain
+        from tools.aot.build import compiler_flags
+        plugin = toolchain.path('function-sections.so')
+        frontend = toolchain.path('aot-source-declarations.so')
+        stable_units = []
+        for label, value in [('before', 7), ('relocated', 7), ('changed', 8)]:
+            tree, build = work/label/'kernel', work/label/'build'
+            tree.mkdir(parents=True);build.mkdir()
+            (build/'source-declarations.so').symlink_to(frontend)
+            (tree/'stable.c').write_text('const char *location(void) { return __FILE__; }\n'
+                'static long local(long n) { return n + 3; }\n'
+                'long stable(long n) { return local(n) + 1; }\n'
+                'extern long verifier(void); long caller(void) { return verifier(); }\n')
+            (tree/'verifier.c').write_text('long verifier(void) { return '+str(value)+'; }\n')
+            import shlex
+            flags = shlex.split(compiler_flags(build, plugin, plugin, False,
+                source=tree, work=build))
+            environment = dict(os.environ, SOURCE_DATE_EPOCH='0',
+                EBPFOS_NATIVE_SOURCE_TREE=str(tree), EBPFOS_NATIVE_BUILD_TREE=str(build))
+            for name in ('stable', 'verifier'):
+                subprocess.run(['clang-18', '-O1', '-g', '-emit-llvm', '-c',
+                    *flags, tree/(name+'.c'), '-o', build/(name+'.bc')],
+                    cwd=build, env=environment, check=True)
+            subprocess.run(['llvm-link-18', build/'stable.bc', build/'verifier.bc',
+                '-o', build/'linked.bc'], check=True)
+            subprocess.run([tool, '--input', build/'linked.bc', '--out', build/'units',
+                '--select-function=stable,location,caller'], check=True, stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE, env=environment)
+            rows = list(csv.DictReader((build/'units/functions-0.tsv').open(), delimiter='\t'))
+            stable_units.append({row['function']:(build/'units'/(row['id']+'.bc')).read_bytes()
+                                 for row in rows})
+        assert stable_units[0] == stable_units[1] == stable_units[2], 'unchanged source unit differs across roots/kernel edits'
         (work/'source.c').write_text(SOURCE)
         (work/'aliases.c').write_text(SOURCE + '''
 word alias(word) __attribute__((alias("helper")));

@@ -20,7 +20,9 @@ ROOT = Path('/workspaces/store/source-units')
 
 
 class SourceCache(Cache):
-    def __init__(self, run, source_root, *, root=ROOT, work=None, compiler=None):
+    def __init__(self, run, source_root, *, root=ROOT, work=None, compiler=None, native=None):
+        self.native = Path(native).resolve() if native is not None else None
+        self.native_keys = {}
         super().__init__(root, run)
         self.sources = SourceKeys(source_root, self, work)
         manifest = Path(compiler)/'source-keys.json' if compiler is not None else None
@@ -38,6 +40,18 @@ class SourceCache(Cache):
     def store_output(self, path):
         return self.blob_file(path)
 
+    def native_identity(self):
+        content = self.file(self.native)
+        if content not in self.native_keys:
+            from tools import toolchain
+            import subprocess
+            reader = toolchain.path('btf-versions')
+            projection = json.loads(subprocess.check_output([
+                reader, '--btf', self.native, '--elf', self.native,
+                '--source-cache', '--out', '-'], text=True))
+            self.native_keys[content] = key(dict(source_native_types=projection))
+        return self.native_keys[content]
+
     def tool(self, name):
         descriptor = self.tool_sources[name] if name in self.tool_sources else self.sources.tool(name)
         if name in ('bpf-codegen', 'llc-18'):
@@ -46,6 +60,8 @@ class SourceCache(Cache):
         return descriptor
 
     def identify(self, path):
+        if self.native is not None and Path(path).resolve() == self.native:
+            return self.native_identity()
         name = Path(path).name
         if name in ('opt-18', 'llc-18', 'bpf-codegen', 'units') or name.endswith('.so'):
             if name not in self.tool_keys:
@@ -68,7 +84,8 @@ class SourceCache(Cache):
 
     def stage_environment(self, environment, binaries):
         used = {name for path in binaries for name in self.tool(Path(path).name)['environment']}
-        return {name:value for name,value in environment.items() if name in used}
+        return {name:value for name,value in environment.items() if name in used and
+                name not in ('EBPFOS_NATIVE_SOURCE_TREE', 'EBPFOS_NATIVE_BUILD_TREE')}
 
     def command(self, recipe, argv, *args, **kwargs):
         if recipe['kind'].startswith('lower/'):
@@ -79,7 +96,10 @@ class SourceCache(Cache):
             used = {name for tool in descriptors.values() for name in tool['environment']}
             recipe = dict(recipe, binaries={name:self.identify(name) for name in descriptors}, context=self.context,
                           environment={name:value for name,value in recipe['environment'].items()
-                                       if name in used})
+                                       if name in used and name not in (
+                                           'EBPFOS_NATIVE_SOURCE_TREE', 'EBPFOS_NATIVE_BUILD_TREE')})
+            if self.native is not None and 'EBPFOS_TYPE_BTF' in recipe['environment']:
+                recipe['environment']['EBPFOS_TYPE_BTF'] = self.native_identity()
         with self.keyed_lock(key(recipe)):
             return super().command(recipe, argv, *args, **kwargs)
 

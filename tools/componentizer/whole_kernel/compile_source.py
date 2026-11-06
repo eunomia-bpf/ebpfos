@@ -43,7 +43,7 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
     shared_units = unit_source_root is not None
     if shared_units:
         from tools.eval.whole_image.source_cache import SourceCache
-        cache = SourceCache(output, unit_source_root, compiler=compiler)
+        cache = SourceCache(output, unit_source_root, compiler=compiler, native=native)
     else:
         cache = Cache(cache or '/var/tmp/ebpfos-source-cache', output)
     # Each command keys its actual IR, pass/backend binaries and options.
@@ -122,7 +122,8 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
                     stream.write(json.dumps(dict(argv=command))+'\n')
                     stream.flush()
                     process = resources.enter_context(subprocess.Popen(
-                        command, stdout=subprocess.PIPE, stderr=stream, text=True))
+                        command, stdout=subprocess.PIPE, stderr=stream, text=True,
+                        env=runner.environment()))
                     resources.enter_context(process.stdout)
                     manifest = None
                     # The shared extractor flushes a manifest row, closes its

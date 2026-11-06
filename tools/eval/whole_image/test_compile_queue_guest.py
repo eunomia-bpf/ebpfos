@@ -49,7 +49,7 @@ def test_compile_queue(guest_arguments, source_failure):
         # Real extractor failures bracket an independent valid module. Keep
         # actual completed objects while retaining the first original error
         # and an incomplete source-set manifest.
-        with patch.object(pipeline,'lower',side_effect=lambda compiler,source,folder,logs,stages:lower(compiler,source,folder,logs)),patch.object(pipeline,'stages',return_value=[]):
+        with patch.object(pipeline,'lower',side_effect=lambda compiler,source,folder,logs,stages,**options:lower(compiler,source,folder,logs)),patch.object(pipeline,'stages',return_value=[]):
             with pytest.raises(subprocess.CalledProcessError) as failure:
                 compile_source([invalid, source, invalid], compiler, source, compiled,
                                jobs=2, cache=work/'cache')

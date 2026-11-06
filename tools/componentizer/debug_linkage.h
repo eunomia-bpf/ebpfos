@@ -10,13 +10,39 @@
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/IR/Module.h"
 #include <optional>
+#include <cstdlib>
+#include <utility>
+#include "llvm/Support/FileSystem.h"
 
 namespace ebpfos {
+inline std::string debugSourcePath(llvm::StringRef path) {
+  llvm::SmallString<256> result(path);
+  if (!result.empty()) llvm::sys::fs::make_absolute(result);
+  llvm::sys::path::remove_dots(result, true);
+  for (auto [prefix, variable] : {
+      std::pair{"/ebpfos/source", "EBPFOS_NATIVE_SOURCE_TREE"},
+      std::pair{"/ebpfos/build", "EBPFOS_NATIVE_BUILD_TREE"}}) {
+    llvm::StringRef suffix(result);
+    if (const char *root=std::getenv(variable))
+      if (suffix.consume_front(root) && (suffix.empty() || suffix.starts_with("/")))
+        return std::string(prefix)+suffix.str();
+  }
+  return result.str().str();
+}
 inline std::string sourceFilePath(llvm::StringRef directory, llvm::StringRef filename) {
   llvm::SmallString<256> result;
   if (!llvm::sys::path::is_absolute(filename)) result = directory;
   llvm::sys::path::append(result, filename);
   llvm::sys::path::remove_dots(result, true);
+  // Debug identities use reproducible virtual roots. Only filesystem users
+  // translate them back; no real job root is written into a debug record.
+  for (auto [prefix, variable] : {
+      std::pair{"/ebpfos/source", "EBPFOS_NATIVE_SOURCE_TREE"},
+      std::pair{"/ebpfos/build", "EBPFOS_NATIVE_BUILD_TREE"}}) {
+    llvm::StringRef suffix(result);
+    if (suffix.consume_front(prefix) && (suffix.empty() || suffix.starts_with("/")))
+      if (const char *root=std::getenv(variable)) return std::string(root)+suffix.str();
+  }
   return result.str().str();
 }
 inline std::string sourceFilePath(const llvm::DIFile &file) {

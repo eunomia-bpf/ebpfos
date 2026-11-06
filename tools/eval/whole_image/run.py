@@ -478,6 +478,13 @@ def environment():
            if name not in ('EBPFOS_NATIVE_SET', 'EBPFOS_NATIVE_INLINE_IR', 'EBPFOS_NATIVE_REGISTRY')}
     env['EBPFOS_TYPE_BTF'] = str(image_btf())
     if KERNEL_BUILD:
+        link = image_btf().resolve().with_name('link.json')
+        if link.is_file():
+            inline = json.loads(link.read_text()).get('native_inline_inputs', {})
+            if inline.get('source_archive'):
+                native_build = Path(inline['source_archive']).parent
+                env.update(EBPFOS_NATIVE_BUILD_TREE=str(native_build),
+                           EBPFOS_NATIVE_SOURCE_TREE=str((native_build/'source').resolve()))
         features = image_btf().resolve().with_name('feature-bits.tsv')
         env.pop('EBPFOS_ASM_FILES_FEATURES', None)
         # The assembler requests a capture when an alternative needs it.

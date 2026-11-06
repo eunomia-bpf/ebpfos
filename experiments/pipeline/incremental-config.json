@@ -1,0 +1,7 @@
+{
+  "question": "Does a verifier-body edit preserve every other rung-1 unit and its Source recipe identity?",
+  "rung": "01-minimal",
+  "kernel_patch": "incremental-verifier.patch",
+  "comparison": "python3 -m experiments.pipeline.incremental_source",
+  "limits": "Native and unit/recipe identity qualification precedes the full shared-store Source reuse trial and real A/B; no admission or proof is inferred from byte equality."
+}

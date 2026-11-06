@@ -50,6 +50,17 @@ can reopen kernel files after the producing repository snapshot is retired.
 The second queued rung run must still demonstrate function-result reuse;
 stable paths alone are not evidence of that acceptance.
 
+Kernel changes also change the shared build cell. Native therefore maps
+both real roots to fixed debug/macro prefixes, normalizes module filenames
+before LTO assigns private names, and fixes Kbuild's timestamp/user/host
+inputs. Filesystem consumers resolve the virtual paths through the shared
+debug-path accessor. Source cache keys use the existing C++ BTF model's
+type/prototype/tag/variable-linkage projection rather than unrelated native
+instruction bytes or final addresses; full image identity still keys A/B.
+The tracked incremental-verifier experiment compares every other unit and
+the production Source recipe keys before any expensive reuse trial. Its
+complete rung-1 acceptance is pending until the queued experiment executes.
+
 The [rung-1 source input transport](../../experiments/aot/a3d/rung1/source-inputs/analysis.md)
 finds a separate boot-input limit: QEMU rejects the complete BPF input initrd
 before Linux starts. The shared guest loader now stages AOT inputs on a
