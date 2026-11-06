@@ -11,6 +11,7 @@ import struct
 import pytest
 
 from tools.kvm_guest import guest
+from tools import toolchain
 from runtime.link.image import prepare
 from runtime.link.pipeline import emit
 from tools.aot.sections import read_entry_program
@@ -91,7 +92,7 @@ def test_per_scope_versions_on_aot_image(request, tmp_path, *, aotdemo_iteration
     probe = tmp_path/'probe'
     subprocess.run(['clang-18', '-O2', '-static', '-Wall', '-Wextra', '-Werror',
                     str(Path(__file__).with_name('image_canary_probe.c')), '-o', probe], check=True)
-    files = {'probe': probe, 'image-link': Path(os.environ.get('EBPFOS_AOTDEMO_LINKER', inputs/'image-link')), 'lower.img': inputs/'lower.img'}
+    files = {'probe': probe, 'image-link': Path(os.environ['EBPFOS_AOTDEMO_LINKER']) if 'EBPFOS_AOTDEMO_LINKER' in os.environ else toolchain.path('image-link'), 'lower.img': inputs/'lower.img'}
     files.update({'image/'+p.name: p for p in plan.parent.iterdir()})
     launch = '''exec 2>/output/demo.stderr
 set -e
@@ -266,7 +267,7 @@ def test_image_canary(request, tmp_path):
     if not supplied:
         pytest.skip('set EBPFOS_IMAGE_LINK_INPUTS to prepared image-link inputs')
     inputs = Path(supplied)
-    files = {'image-link': inputs/'image-link', 'probe': inputs/'canary-probe'}
+    files = {'image-link': toolchain.path('image-link'), 'probe': inputs/'canary-probe'}
     for path in (inputs/'canary').iterdir():
         files['image/'+path.name] = path
     source_probe = (inputs/'source-probe').is_file()

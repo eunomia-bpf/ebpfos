@@ -935,6 +935,13 @@ tool(guest-tools-componentizer-native_set-test_integer_record_kvm.o OPT 2 OBJECT
 set_target_properties(guest-tools-componentizer-native_set-test_integer_record_kvm.o-object PROPERTIES CXX_EXTENSIONS ON)
 
 # Runtime loaders use the same SDK and incremental archive targets as tools.
+tool(image-link OPT 2 NO_LLVM STATIC
+  OPTIONS -std=gnu11
+  DEFINES __EXPORTED_HEADERS__
+  INCLUDES "${CMAKE_BINARY_DIR}/uapi" "${KERNEL_SOURCE}/tools/include/uapi" "${KERNEL_SOURCE}/include/uapi"
+  LIBRARIES pthread
+  SOURCES runtime/link/image_link.c runtime/link/entry_bpf.c
+          runtime/link/kernel_rule.c runtime/link/cgroup_rule.c)
 tool(libcomponent.so OPT 2 PLUGIN NO_LLVM
   OPTIONS -g -Wall -Wextra -Werror
   INCLUDES "${KERNEL_SOURCE}/tools/include/uapi" "${KERNEL_SOURCE}/include/uapi"

@@ -10,6 +10,7 @@ import shlex
 
 import pytest
 from tools.kvm_guest import guest
+from tools import toolchain
 
 
 @pytest.mark.guest
@@ -137,20 +138,20 @@ def test_generated_operations(request,tmp_path,mode):
     if mode=='function_views':
         files={'controller':inputs/'controller','fixture.ko':inputs/'fixture.ko',
                'first.o':inputs/'v_ops_step-330.o','next.o':inputs/'v_ops_step-3330.o',
-               'image-link':inputs/'image-link'}
+               'image-link':toolchain.path('image-link')}
         for path in (inputs/'image').iterdir():
             if path.is_file():files['image/'+path.name]=path
     if mode=='storage_identity':
         files={'controller':inputs/'controller','fixture.ko':inputs/'fixture.ko',
-               'profile.o':inputs/'profile.o','lower.img':inputs/'lower.img','image-link':inputs/'image-link',
+               'profile.o':inputs/'profile.o','lower.img':inputs/'lower.img','image-link':toolchain.path('image-link'),
                'profile-image/object-0.o':inputs/'profile.o','profile-image/object-1.o':inputs/'profile.o'}
     if mode in ('linux_work','linux_work_view'):
-        files={'controller':inputs/'controller','fixture.ko':inputs/'fixture.ko','image-link':inputs/'image-link'}
+        files={'controller':inputs/'controller','fixture.ko':inputs/'fixture.ko','image-link':toolchain.path('image-link')}
         for path in (inputs/'image').iterdir():
             if path.is_file():files['image/'+path.name]=path
     if mode=='section_storage':
         files={'controller':inputs/'controller','fixture.ko':inputs/'fixture.ko',
-               'first.o':inputs/'first.o','image-link':inputs/'image-link'}
+               'first.o':inputs/'first.o','image-link':toolchain.path('image-link')}
         for path in (inputs/'image').iterdir():
             if path.is_file():files['image/'+path.name]=path
     if mode=='objects':files['bpftool']=inputs/'bpftool'
@@ -160,7 +161,7 @@ def test_generated_operations(request,tmp_path,mode):
         files['renamed-scoped.o']=inputs/'renamed-scoped.o'
         files['renamed-step.o']=inputs/'renamed-step.o'
     if mode in ('image','dynamic','bindings','callbacks','contexts','prototypes','unions','nulls'):
-        files={'controller':inputs/'controller','fixture.ko':inputs/'fixture.ko','image-link':inputs/'image-link'}
+        files={'controller':inputs/'controller','fixture.ko':inputs/'fixture.ko','image-link':toolchain.path('image-link')}
         for directory in (['image'] if constant_results else ['image','bad-image','conflict-image'] if mode in ('image','callbacks','contexts','prototypes','unions','nulls') else ['image','missing-target-image','bad-target-image'] if mode=='bindings' else ['image']):
             for path in (inputs/directory).iterdir():
                 if path.is_file():files[directory+'/'+path.name]=path
