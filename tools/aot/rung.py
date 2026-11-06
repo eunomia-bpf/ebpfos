@@ -148,6 +148,8 @@ def submit_rung(args, *, root=ROOT, home=None):
     source = Path(home).parent/'snapshots'/source_key/'source'
     argv = ['--rung', args.rung, '--jobs', str(args.jobs), '--out', str(args.out.resolve()),
             '--kernel-source', str(source/'kernel')]
+    if getattr(args, 'resume', False):
+        argv.append('--resume')
     if args.resume_from:
         trial = args.resume_from.resolve()
         previous = json.loads((trial/'request.json').read_text())
