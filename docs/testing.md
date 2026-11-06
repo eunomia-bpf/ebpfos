@@ -175,6 +175,11 @@ explicit `minimum_memory=12` option. Completed command receipts are reused
 before waiting; actual new heavy stages use the shared memory helper. Other
 stage callers retain their existing default behavior.
 
+The shared KVM function launcher includes its input files in the standard
+initramfs. Retained images need no virtio block driver to receive a test's
+inputs. Cpio output is streamed through gzip on the host instead of buffering
+the complete uncompressed archive.
+
 A producer configuration selected through `EBPFOS_LIVEAOT_CONFIG` reuses its
 `B_workloads` boot recipe and `kernel_work` SDK. The live checks compile the
 current observer module against that SDK before booting the selected image.

@@ -144,83 +144,6 @@ fi
         archive, None if transport=='compare' else 'RT_COMPONENT_RESULTS')
 
 
-def stage_inputs(fs, files, *, qemu_args=()):
-    """Stream inputs from the read-only virtio disk found by its serial."""
-    fs = Path(fs)
-    args = list(qemu_args)
-    archive = fs.parent/'inputs.tar'
-    with tarfile.open(archive, 'w', dereference=True) as output:
-        for name, source in files.items():
-            info = output.gettarinfo(str(source), arcname=name)
-            info.mode = 0o755
-            with Path(source).open('rb') as stream:
-                output.addfile(info, stream)
-    # Locate this disk by its virtio serial; Linux assigns device names.
-    script = r'''rt_input_device=
-for rt_input_block in /sys/class/block/*; do
- [ -r "$rt_input_block/serial" ] || continue
- read -r rt_input_serial < "$rt_input_block/serial"
- if [ "$rt_input_serial" = ebpfos-inputs ]; then
-  rt_input_device=/dev/${rt_input_block##*/}
-  break
- fi
-done
-if [ -z "$rt_input_device" ]; then
- echo "guest input disk is unavailable"
- /bin/busybox poweroff -f
- exit 1
-fi
-# Extraction retains the payload in ramfs; buffered reads also retain the
-# whole input disk in guest cache. Stream direct I/O instead of duplicating it.
-rt_input_block_size=$(/bin/busybox blockdev --getbsz "$rt_input_device")
-# BusyBox aligns its buffer only for reads at least one native page long.
-# Read this guest's AT_PAGESZ rather than assuming the host's page size.
-rt_input_page_size=$(
- /bin/busybox od -An -t u8 -w16 /proc/self/auxv |
- while read -r rt_aux_key rt_aux_value; do
-  if [ "$rt_aux_key" = 6 ]; then echo "$rt_aux_value"; break; fi
- done
-)
-rt_input_block_size=$(( (rt_input_page_size + rt_input_block_size - 1) / rt_input_block_size * rt_input_block_size ))
-if ! (
- set -o pipefail
- /bin/busybox dd if="$rt_input_device" iflag=direct bs="$rt_input_block_size" |
- (
-  /bin/busybox tar -xf - -C /
-  rt_input_extract_status=$?
-  # Consume archive padding so normal tar EOF cannot give dd a SIGPIPE.
-  /bin/busybox cat > /dev/null
-  exit "$rt_input_extract_status"
- )
-); then
- echo "guest input archive extraction failed"
- /bin/busybox poweroff -f
- exit 1
-fi
-'''
-    drive = {'driver': 'raw', 'node-name': 'ebpfos-inputs', 'read-only': True,
-             'file': {'driver': 'file', 'filename': str(archive), 'read-only': True}}
-    # QEMU instantiates explicit devices before implicit -drive devices.
-    # Reify the existing virtio drives after the original explicit devices,
-    # then append our input disk, preserving the workload's Linux disk names.
-    devices = []
-    for index, argument in enumerate(args[:-1]):
-        if argument != '-drive':
-            continue
-        options = args[index+1].replace(',,', '\0').split(',')
-        if 'if=virtio' not in options:
-            continue
-        options[options.index('if=virtio')] = 'if=none'
-        identity = next((item[3:] for item in options if item.startswith('id=')), None)
-        if identity is None:
-            identity = 'ebpfos-workload-drive-'+str(index)
-            options.append('id='+identity)
-        args[index+1] = ','.join(options).replace('\0', ',,')
-        devices.extend(['-device', 'virtio-blk-pci,drive='+identity])
-    return script, [*args, *devices, '-blockdev', json.dumps(drive), '-device',
-                    'virtio-blk-pci,drive=ebpfos-inputs,serial=ebpfos-inputs']
-
-
 def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=(),kernel_args="",timeout_seconds=1800,retire_staging=False,on_serial=None,require_tsc=True,cpus=4):
     from tools.eval.function_table import observe
     from tools.kvm_guest.command import qemu_command
@@ -229,8 +152,12 @@ def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=()
     fs=work/(label+'-guest/fs');fs.mkdir(parents=True)
     for name in ['bin','dev','proc','sys','output','trace','tmp']:(fs/name).mkdir()
     shutil.copyfile('/bin/busybox',fs/'bin/busybox');(fs/'bin/busybox').chmod(0o755)
-    input_script, input_args = stage_inputs(fs, files,
-                                         qemu_args=list(map(str,extra_qemu_args)))
+    for name, source in files.items():
+        target = fs/name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+        target.chmod(0o755)
+    input_args = list(map(str, extra_qemu_args))
     clock_wait = '''
 # TSC calibration may still be completing when PID1 starts.
 attempt=0
@@ -256,7 +183,7 @@ fi
 /bin/busybox mount -t proc proc /proc
 /bin/busybox mount -t sysfs sysfs /sys
 /bin/busybox dmesg -n 1
-'''+clock_wait+input_script+'''
+'''+clock_wait+'''
 /bin/busybox cat /proc/cmdline > /output/cmdline
 /bin/busybox cat /sys/devices/system/clocksource/clocksource0/current_clocksource > /output/clock-before
 '''+controller+'''
