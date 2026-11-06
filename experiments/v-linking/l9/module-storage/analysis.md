@@ -38,3 +38,25 @@ This is a focused module and holder test. Complete automatic binding, mutable-ho
 ## Conclusion
 
 The apparent module storage defect was a prepared-producer mismatch. The existing repository encoder supplies the missing BTF allocation, and the normal table-plus-function transaction now executes the verified caller holder with address preservation and rollback. The added table-page observation prevents a function-only mapping from passing this function check.
+
+
+## Current-main replay, 2026-11-06
+
+The existing constant-results function check now uses kernel
+8752fd5b818cd94165a4feae23d3c6a9118397f4 and the current shared CMake
+encoder and loader. Its SDK is results/function-ftrace-empty-core/current-native-build;
+its image is the matching diagnostic Native build with no built-in ftrace
+sites. The fixture is rebuilt from current source with the retained case
+flags, and preparation refreshes allocation coordinates from that provider.
+
+The generated BTF binding publication row in
+[the function table](../../../../docs/function-status.md) owns the verdict.
+Raw execution, table/function observations, transaction and module retirement
+are retained under results/function-runtime-20261106/btf-publication-current-kernel.
+The existing check retains Native addresses and code bytes, observes selected
+and restored results, and requires module unload. This also exercises release
+of a module that supplies the first ftrace sites in an empty-core image.
+
+This is the retained module-storage input's focused function check on current
+kernel code. It does not establish the additional complete/private-holder
+inputs, deferred contract checks, whole-image live coverage or campaign A/B.
