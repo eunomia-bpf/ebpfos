@@ -34,6 +34,7 @@ def test_stack_link(guest_arguments, tmp_path):
     parser.add_argument('--codegen', type=Path)
     parser.add_argument("--pahole", type=Path)
     parser.add_argument('--direct-entry', action='store_true')
+    parser.add_argument('--trace-entry', action='store_true', help='record cold entry-link function returns with Linux function_graph')
     args = parser.parse_args(guest_arguments)
     args.codegen = args.codegen or toolchain.path('bpf-codegen')
     work, out = args.work.resolve(), args.out.resolve()
@@ -128,14 +129,18 @@ def test_stack_link(guest_arguments, tmp_path):
                                     module/'sdk.symvers')
     run_logged(['make', '-C', ROOT / 'kernel', 'O=' + str(args.kernel_build.resolve()), 'LLVM=-18', 'M=' + str(module),
                 'KBUILD_EXTRA_SYMBOLS=' + str(additional), '-j2', 'KCFLAGS=' + ' '.join([*frontend, '-fpass-plugin=' + str(memory_contracts)]), 'modules'] + (['PAHOLE=' + str(args.pahole.resolve())] if args.pahole else []), out / ('module' + '.log.gz'), env=None)
+    trace_setup = trace_finish = ''
+    if args.trace_entry:
+        trace_setup = '{ /bin/busybox mount -t tracefs tracefs /trace;\necho 0 > /trace/tracing_on;\necho function_graph > /trace/current_tracer;\necho "bpf_entry_link_create entry_prepare bpf_entry_program_address entry_switch entry_call_scan" > /trace/set_ftrace_filter;\necho bpf_entry_link_create > /trace/set_graph_function;\necho funcgraph-retval > /trace/trace_options;\necho 1 > /trace/tracing_on; } > /output/entry-trace-setup 2>&1\n'
+        trace_finish = 'echo 0 > /trace/tracing_on\n/bin/busybox cat /trace/trace > /output/entry-trace\necho nop > /trace/current_tracer\n'
     guest(work / 'guest', out, args.image.resolve(),
           {'driver': work / 'driver', 'program.o': work / 'program.o', 'fixture.ko': module / 'p_native_stack.ko',
            **({'callers.o': work/'callers.o','callx.o': work/'callx.o', 'frames.tsv': frame_file} if args.direct_entry else {})},
           '/bin/busybox insmod /fixture.ko > /output/module.log 2>&1\n'
           'echo $? > /output/module.rc\n'
           '/bin/busybox dmesg > /output/module.dmesg 2>&1\n'
-          '/driver /program.o /output' + (' --direct-entry /callers.o /callx.o /frames.tsv' if args.direct_entry else '') +
-          ' > /output/results.csv 2> /output/stderr\necho $? > /output/rc\n',
+          + trace_setup + '/driver /program.o /output' + (' --direct-entry /callers.o /callx.o /frames.tsv' if args.direct_entry else '') +
+          ' > /output/results.csv 2> /output/stderr\necho $? > /output/rc\n' + trace_finish,
           'native-entry-stack', memory_mib=1024, timeout_seconds=180, retire_staging=True)
     data = out / 'native-entry-stack'
     assert gzip.decompress((data / 'module.rc.gz').read_bytes()).strip() == b'0'
