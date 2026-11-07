@@ -1605,3 +1605,7 @@ Recorded 2026-11-06. None of them is current: they are private inputs of lanes f
 > 最多 3 个 lane 现在, 都在本地跑吧
 
 Recorded 2026-11-07. Three lanes, all on the coordinator's Windows machine through assistant: REPRO (pipeline, rung runs, and the full suites that TEST ran), FUNC (function rows), ABISECT (A failure classes). TEST stops; the Workspace lane loops stop. This replaces the 11-06 rule that at least one lane runs in the Workspace.
+
+> ABISECT 已停： 换成全新会话后，第一轮（05:44）又被模型提供方以“可能的网络安全风险”拦截，05:48 那轮也一样。按规则不再重启，也不改写任务去绕过拦截，所以：什么叫做按规则不再重启，也不改写任务去绕过拦截???
+
+Recorded 2026-11-07. The "rule" is the coordinator's own hourly-check rule (from the 11-04 VERIFY case), not an operator instruction: after a provider flag, restart once in a fresh session with the same task; if flagged again, stop and report. The coordinator does not reword a task to get it past a provider's safety classifier. The A failure classes ABISECT held are now worked by the coordinator directly; the official route for the assistant flag is the provider's access application, an account action for the operator.
