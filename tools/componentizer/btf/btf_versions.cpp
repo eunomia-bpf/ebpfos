@@ -3,6 +3,7 @@
 #include "llvm/Support/CommandLine.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/IR/DebugInfoMetadata.h"
+#include "llvm/BinaryFormat/Dwarf.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IR/TypeFinder.h"
@@ -28,7 +29,12 @@ static e2::Json unitRoots() {
   std::function<void(Metadata *)> visit=[&](Metadata *metadata) {
     if(!metadata || !seen.insert(metadata).second || isa<DICompileUnit>(metadata) ||
        isa<DIFile>(metadata))return;
-    if(auto *text=dyn_cast<MDString>(metadata))names.insert(sourceName(text->getString()));
+    if(auto *type=dyn_cast<DIType>(metadata);type && type->getTag()!=dwarf::DW_TAG_member)
+      names.insert(sourceName(type->getName()));
+    if(auto *function=dyn_cast<DISubprogram>(metadata)) {
+      names.insert(sourceName(function->getName()));
+      names.insert(sourceName(function->getLinkageName()));
+    }
     if(auto *node=dyn_cast<MDNode>(metadata))
       for(auto &operand:node->operands())visit(operand.get());
   };

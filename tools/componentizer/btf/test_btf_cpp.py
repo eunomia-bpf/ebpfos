@@ -63,7 +63,8 @@ int access(struct sample *p) { return p->value; }
                         '-o', work/'changed.o'], check=True)
         assert original_identity == source_identity(work/'changed.o')
         # A pointee's layout is in the unit closure even though its pointer
-        # shape is nominal. An unrelated record change must remain reusable.
+        # shape is nominal. A local variable named after an unrelated record
+        # does not reference that BTF type or invalidate this unit.
         from tools.eval.whole_image.source_cache import SourceCache
         from tools.eval.whole_image.cache import Cache
         cache = object.__new__(SourceCache)
@@ -72,7 +73,7 @@ int access(struct sample *p) { return p->value; }
         try:
             identities = {}
             for label, body in [('used', 'int probe(struct sample *p) { return p->value; }'),
-                                ('unrelated', 'int probe(struct bits *p) { return p->asid; }')]:
+                                ('unrelated', 'int probe(struct bits *p) { int sample = p->asid; asm volatile("" : "+r"(sample)); return sample; }')]:
                 unit = work/(label+'.bc')
                 c = work/(label+'.c')
                 c.write_text(source.replace('ADDED', '').split('struct sample object;')[0]+body)
