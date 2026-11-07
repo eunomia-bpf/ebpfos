@@ -1,6 +1,7 @@
 """Committed source capture and real offline cache recipe reuse (host controls)."""
 from pathlib import Path
 import json
+import fcntl
 import subprocess
 import tempfile
 from types import SimpleNamespace
@@ -198,13 +199,22 @@ class JobSourceSnapshot(unittest.TestCase):
                     continue  # Pueue no longer lists this finished job.
                 tasks[identity] = dict(label=key_,status=status,
                     command='python -m tools.jobs run '+str(saved))
-            for label in ('active', 'ended'):
+            for label in ('active', 'ended', 'building'):
                 build = base/'native'/label/'build'
                 build.mkdir(parents=True)
                 (build/'frontend.bc').write_bytes(b'regenerable Native build')
                 kernel = base/'kernel'/label
                 kernel.mkdir(parents=True)
                 (kernel/'source.c').write_text('retained kernel source')
+            building_raw = base/'native/building/raw'
+            building_raw.mkdir()
+            (building_raw/'native-command.json').write_text(json.dumps([
+                '--kernel-source',str(base/'kernel/building')]))
+            building_lock = (base/'native/building/lock').open('a')
+            self.addCleanup(building_lock.close)
+            fcntl.flock(building_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            live_kernel = base/'kernel'/json.loads((active.parent/'source-state.json').read_text())['kernel']['tree']
+            live_kernel.mkdir()
             producer_raw = home/'producer/trials/1/raw'
             producer_raw.mkdir(exist_ok=True)
             (producer_raw/'shared-native.json').write_text(json.dumps(dict(
@@ -229,6 +239,10 @@ class JobSourceSnapshot(unittest.TestCase):
                 self.assertIn(str(shared.parent),candidates)
                 self.assertTrue(shared.exists())
                 gc(home)
+            self.assertTrue((base/'native/building/build').exists())
+            self.assertTrue((base/'kernel/building').exists())
+            self.assertTrue(live_kernel.exists())
+            building_lock.close()
             self.assertTrue((base/'native/active/build').exists())
             self.assertTrue((base/'kernel/active').exists())
             self.assertFalse((base/'native/ended/build').exists())
@@ -254,6 +268,9 @@ class JobSourceSnapshot(unittest.TestCase):
             with patch('tools.jobs.client', return_value=json.dumps(dict(tasks=tasks))):
                 gc(home)
             self.assertFalse((home/'producer/work').exists())
+            self.assertFalse((base/'native/building/build').exists())
+            self.assertFalse((base/'kernel/building').exists())
+            self.assertTrue(live_kernel.exists())
             self.assertFalse((base/'native/active/build').exists())
             self.assertFalse((base/'kernel/active').exists())
             self.assertTrue((home/'producer/trials/1/request.json').exists())

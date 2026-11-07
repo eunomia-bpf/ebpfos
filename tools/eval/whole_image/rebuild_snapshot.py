@@ -299,6 +299,23 @@ def gc(home=None, *, dry_run=False):
             if len(protected) == before:
                 break
         candidates = list((store/'snapshots').glob('*/source-state.json'))
+        for state_path in candidates:
+            if pinned(state_path.parent):
+                state = json.loads(state_path.read_text())
+                if 'kernel' in state:
+                    protected.add(store/'kernel'/state['kernel']['tree'])
+        for stage in (store/'native').glob('*'):
+            lock_path = stage/'lock'
+            if not lock_path.exists():
+                continue
+            with lock_path.open('a') as lock:
+                try:
+                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    protected.add(stage/'build')
+                    command = stage/'raw/native-command.json'
+                    if command.exists():
+                        protected.update(paths(json.loads(command.read_text())))
         targets = {record['work'] for record in records
                    if record['work'].parent.parent == home and record['work'].name == 'work'}
         targets.update(state.parent for state in candidates if not pinned(state.parent))
@@ -308,7 +325,16 @@ def gc(home=None, *, dry_run=False):
         for path in sorted(targets):
             if path.exists() and not pinned(path):
                 removed.append(str(path))
-                if not dry_run: discard(path)
+                if path.parent.parent == store/'native' and path.name == 'build':
+                    with (path.parent/'lock').open('a') as lock:
+                        try:
+                            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                        except BlockingIOError:
+                            removed.pop()
+                            continue
+                        if not dry_run: discard(path)
+                elif not dry_run:
+                    discard(path)
         for blob in (store/'snapshot-files').glob('*/*'):
             if blob.is_file() and blob.stat().st_nlink == 1:
                 removed.append(str(blob))
