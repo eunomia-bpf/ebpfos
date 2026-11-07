@@ -5,7 +5,7 @@
 # edit in progress never reaches a running job (tree run 512 of 2026-11-07
 # failed importing a half-edited tools/kvm_guest). One job at a time holds
 # TREE/.lock.
-# usage: pipeline_run.sh TREE OUT TARGET...
+# usage: [REV=commit] pipeline_run.sh TREE OUT TARGET...  (REV defaults to main)
 set -eu
 tree=$1
 shared=/workspaces/repository
@@ -18,6 +18,6 @@ if [ ! -d "$pipeline" ]; then
   rmdir "$pipeline/kernel"
   ln -s "$shared/kernel" "$pipeline/kernel"
 fi
-git -C "$pipeline" checkout -q --detach "$(git -C "$shared" rev-parse main)"
+git -C "$pipeline" checkout -q --detach "$(git -C "$shared" rev-parse "${REV:-main}")"
 echo "pipeline at $(git -C "$pipeline" log --oneline -1)"
 exec sh "$pipeline/experiments/edit-loop/tree_steps.sh" "$@"
