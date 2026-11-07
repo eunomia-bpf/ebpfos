@@ -1,4 +1,4 @@
-"""Generate the BTF publication fixture from a shared Native SDK and repository C."""
+"""Prepare and exercise BTF publication in the persistent configuration tree."""
 import argparse
 import json
 import os
@@ -26,6 +26,7 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--jobs', type=int, default=2)
     parser.add_argument('--check-only', action='store_true')
+    parser.add_argument('--check', action='store_true', help='run the KVM function check after preparation')
     parser.add_argument('--fragment', type=Path)
     args = parser.parse_args()
     out = args.out.resolve()
@@ -53,13 +54,15 @@ def main():
     native = Path(sdk['products'])
     encoder = Path(state['encoder'])
     os.environ['PAHOLE_BINARY'] = str(encoder)
-    if args.check_only:
+    def check():
         return subprocess.call([sys.executable, '-m', 'pytest', '--guest',
             '--kernel-image='+str(native/'native.bzImage'), '--guest-results='+str(out/'kvm'),
             '--junitxml='+str(out/'kvm.xml'), '-q',
             'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[constant_results]'],
             cwd=ROOT, env={**os.environ, 'RT_CONSTANT_RESULT_INPUTS':str(out),
                 'RT_NATIVE_PAHOLE':str(ROOT/'scripts/pahole-globals.sh')})
+    if args.check_only:
+        return check()
     producer = out/'producer.json'
     producer.write_text(json.dumps(dict(state=state, sdk=sdk), indent=2)+chr(10))
     pin = Path('/workspaces/store/pins/function-btf-publication.json')
@@ -125,6 +128,8 @@ def main():
         ROOT/'runtime/link/kernel_rule.c', ROOT/'runtime/link/cgroup_rule.c',
         library, '-lelf', '-lz', '-lzstd', '-o', out/'controller'])
     print(json.dumps(dict(inputs=str(out), native=str(native/'native.bzImage'), sdk=str(build))))
+    if args.check:
+        return check()
 
 
 if __name__ == '__main__':
