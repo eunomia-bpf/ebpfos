@@ -1,7 +1,6 @@
 """Retain actual typed inputs for regressions before generated-unit retirement."""
 import csv
 import gzip
-import hashlib
 import json
 from pathlib import Path
 from zipfile import ZIP_STORED, ZipFile
@@ -41,11 +40,10 @@ def capture(raw, previous, rows, prior_roots, regressed=()):
                     previous_own_admitted=bool(prior[name]['admitted']),
                     current_compiled=bool(row['compiled']),
                     current_own_admitted=bool(row['admitted']),
-                    member=member, status='missing', ir_sha256='',
-                    previous_retained_status=source.get('status', 'unavailable'),
-                    previous_retained_admitted_ir_sha256=source.get('ir_sha256', ''))
+                    member=member, status='missing',
+                    previous_retained_status=source.get('status', 'unavailable'))
                 if data is not None:
-                    record.update(status='retained', ir_sha256=hashlib.sha256(gzip.decompress(data)).hexdigest())
+                    record.update(status='retained')
                     archive.writestr(member, data)
                 records.append(record)
             archive.writestr('manifest.json', json.dumps(records, sort_keys=True))
@@ -64,8 +62,8 @@ def capture(raw, previous, rows, prior_roots, regressed=()):
 
 
 FIELDS = ['function', 'triggers', 'previous_own_admitted', 'current_compiled',
-          'current_own_admitted', 'member', 'status', 'ir_sha256',
-          'previous_retained_status', 'previous_retained_admitted_ir_sha256']
+          'current_own_admitted', 'member', 'status',
+          'previous_retained_status']
 
 
 def publish(raw, previous, output):

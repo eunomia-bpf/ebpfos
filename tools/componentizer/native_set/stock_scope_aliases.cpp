@@ -14,10 +14,10 @@ using namespace llvm;
 namespace {
 bool sourceMatches(DISubprogram *scope,const json::Object &fact) {
  if(!scope || !scope->getFile())return false;
- auto name=fact.getString("function"),digest=fact.getString("source_md5");
- auto line=fact.getInteger("line");auto checksum=scope->getFile()->getChecksum();
- return name && digest && line && scope->getName()==*name && scope->getLine()==*line &&
-   checksum && checksum->Kind==DIFile::CSK_MD5 && checksum->Value==*digest;
+ auto name=fact.getString("function"),unit=fact.getString("source_unit");
+ auto line=fact.getInteger("line");
+ return name && unit && line && scope->getName()==*name && scope->getLine()==*line &&
+   scope->getFile()->getFilename()==*unit;
 }
 }
 int main(int argc,char **argv) {
@@ -43,10 +43,10 @@ int main(int argc,char **argv) {
    auto *fact=value.getAsObject();auto *forward=fact?fact->getObject("forwarding_scope"):nullptr;
    auto name=fact?fact->getString("function"):std::nullopt;if(!forward || !name)continue;
    auto ids=image.find(BTF_KIND_FUNC,*name);if(ids.size()!=1 || !flags.count(ids[0]))continue;
-   auto source=forward->getString("function"),digest=forward->getString("source_md5"),path=forward->getString("file");
-   auto configured=forward->getString("configured_body_sha256");
-   auto line=forward->getInteger("line");if(!source || !digest || !path || !line)return 3;
-   if(!configured || configured->size()!=64 || configured->find_first_not_of("0123456789abcdef")!=StringRef::npos) {
+   auto source=forward->getString("function"),unit=forward->getString("source_unit"),path=forward->getString("file");
+   auto configured=forward->getString("source_body");
+   auto line=forward->getInteger("line");if(!source || !unit || !path || !line)return 3;
+   if(!configured) {
     refused.push_back(json::Object{{"source_function",source->str()},{"reason","missing configured source body"}});continue;
    }
    auto *function=module->getFunction(*name);auto *type=image.type(image.type(ids[0])->type);
@@ -60,10 +60,10 @@ int main(int argc,char **argv) {
    if(!reason.empty()) {
     refused.push_back(json::Object{{"stock_function",name->str()},{"source_function",source->str()},{"reason",reason}});continue;
    }
-   candidates[{source->str(),digest->str(),*line}].emplace(name->str()+":"+configured->str(),json::Object{
+   candidates[{source->str(),unit->str(),*line}].emplace(name->str()+":"+configured->str(),json::Object{
     {"source_kind",forward->getString("kind").value_or("function").str()},
-    {"source_function",source->str()},{"source_md5",digest->str()},{"source_line",*line},
-    {"source_file",path->str()},{"source_body_sha256",configured->str()},{"stock_function",name->str()},{"stock_btf_id",ids[0]},
+    {"source_function",source->str()},{"source_unit",unit->str()},{"source_line",*line},
+    {"source_file",path->str()},{"source_body",configured->str()},{"stock_function",name->str()},{"stock_btf_id",ids[0]},
     {"stock_flags",flags.at(ids[0])}});
   }
  }

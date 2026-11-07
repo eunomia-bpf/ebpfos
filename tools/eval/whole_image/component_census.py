@@ -8,7 +8,6 @@ from collections import Counter, defaultdict
 import argparse
 import csv
 import gzip
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -397,9 +396,9 @@ def run(config, output, *, image, jobs=2, batch_size=32, resume=False):
             image=str(image), jobs=jobs, batch_size=batch_size), indent=2)+'\n')
     if not resume:
         with ExitStack() as hash_inputs:
-            identity = dict(image_sha256=hashlib.file_digest(hash_inputs.enter_context(Path(image).open('rb')), 'sha256').hexdigest(), source_ir_sha256=hashlib.file_digest(hash_inputs.enter_context(Path(source).open('rb')), 'sha256').hexdigest(),
-                            catalog_sha256=hashlib.file_digest(hash_inputs.enter_context(Path(catalog_path).open('rb')), 'sha256').hexdigest(),
-                            compiler={name: dict(path=str(recipe[name]), sha256=hashlib.file_digest(hash_inputs.enter_context(Path(recipe[name]).open('rb')), 'sha256').hexdigest())
+            identity = dict(
+
+                            compiler={name: dict(path=str(recipe[name]))
                                       for name in ('extractor', 'driver', 'packager', 'codegen') if name in recipe},
                             llvm=subprocess.check_output(['llc-18', '--version'], text=True))
         (output/'identity.json').write_text(json.dumps(identity, indent=2)+'\n')

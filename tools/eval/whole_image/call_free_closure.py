@@ -5,10 +5,10 @@ unassessed by this audit; a failed audit is not a compiler/verifier rejection.
 """
 from tools.aot.elf import ELF, EHDR, ELFError
 from pathlib import Path
-import argparse,csv,gzip,hashlib,io,json,re,struct,subprocess,sys,tempfile
+import argparse,csv,gzip,io,json,re,struct,subprocess,sys,tempfile
 from tools.common import thread_map
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from cache import Cache,verdict_key
+from retention import retained_loads, load_records
 
 def elf_root(obj,name):
     if obj[:6]!=b'\x7fELF\x02\x01' or struct.unpack_from('<H',obj,18)[0]!=247:
@@ -114,24 +114,19 @@ def measure(source,out,scratch,jobs):
     with gzip.open(source/'functions.tsv.gz','rt')as f:dependencies={r['function']:r for r in csv.DictReader(f,delimiter='\t')}
     with gzip.open(source/'per-function.jsonl.gz','rt')as f:rows=[json.loads(line)for line in f]
     selected=[r for r in rows if r['function']in inventory and source_leaf(inventory[r['function']])and r.get('compiled')and r.get('admitted')and r.get('own_body_verdict')=='admitted'and r.get('global_root_verified')]
-    inputs={}
-    for path in sorted((source/'batches').glob('*/verdict-cache-inputs.json.gz')):
-        record=json.loads(gzip.decompress(path.read_bytes()))
-        for index in record['objects']:inputs[int(index)]=(path,record)
-    cache=Cache(root/'results/wk-cache',raw);tool=Path('/usr/bin/llvm-objdump-18')
+    inputs=retained_loads(source, (row['id'] for row in selected))
     def one(row):
         name,index=row['function'],row['id'];record=dict(function=name,id=index,compiled=1,own_body_admitted=1,complete_object_admitted=int(complete_loaded(row)),load_rc=row.get('rc'),closure_complete=0,status='not established by call-free audit')
         proof=dict(function=name,id=index)
         try:
-            path,context=inputs[index];identity=context['objects'][str(index)]
-            obj=cache.read_blob(identity)
-            expected=verdict_key(obj,context['image'],context['btf'],context['loader'],context.get('object_protocols',{}).get(str(index),context['protocol']))
-            if expected!=row['verdict_cache_key']:raise ValueError('loaded-object/verdict recipe mismatch')
-            saved=cache.read(expected)
-            if saved is None:raise ValueError('actual verifier receipt unavailable')
-            header,payload=saved;load=json.loads(payload['json'])
-            record.update(load_object_SHA256=identity,verdict_cache_key=expected,verdict_origin=header['origin']['run'],verdict_input=str(path.relative_to(root)))
-            proof.update(load=load,load_object_SHA256=identity)
+            path,payload=inputs[index]
+            object_path=path.parent.parent/'load-objects'/f'{index}.o.gz'
+            obj=gzip.decompress(object_path.read_bytes())
+            key=str(path)+':'+str(index)
+            recipe=dict(object=str(object_path),archive=str(path),index=index)
+            load=json.loads(payload['json'])
+            record.update(verdict_key=key,verdict_origin=str(path.parent.parent),verdict_input=str(path.relative_to(root)))
+            proof.update(load=load,load_object=str(object_path))
             if load['rc']or not complete_loaded(row):
                 record.update(complete_object_admitted=0,status='own body admitted; complete load rejected; no closure credit')
                 return record,proof
@@ -140,10 +135,10 @@ def measure(source,out,scratch,jobs):
             message=("('"+spelling+"') is safe for any args that match its prototype").encode()
             if message not in payload['verifier']:
                 raise ValueError('positive named global-body verdict unavailable')
-            proof.update(verifier_global_line=next(line.decode()for line in payload['verifier'].splitlines()if message in line),verifier_global_name=spelling,verdict_cache_key=expected,verdict_recipe=dict(object=identity,image=context['image'],btf=context['btf'],loader=context['loader'],protocol=context.get('object_protocols',{}).get(str(index),context['protocol'])))
+            proof.update(verifier_global_line=next(line.decode()for line in payload['verifier'].splitlines()if message in line),verifier_global_name=spelling,verdict_key=key,verdict_recipe=recipe)
             shape=elf_root(obj,name)
-            record.update(load_object_SHA256=identity,verdict_cache_key=expected,verdict_origin=header['origin']['run'],verdict_input=str(path.relative_to(root)),**{k:v for k,v in shape.items()if k!='code_hex'})
-            proof.update(shape=shape,load_object_SHA256=identity,verifier_SHA256=hashlib.sha256(payload['verifier']).hexdigest(),source_facts=inventory[name],source_dependencies=dependencies.get(name),load=load)
+            record.update(verdict_key=key,verdict_origin=str(path.parent.parent),verdict_input=str(path.relative_to(root)),**{k:v for k,v in shape.items()if k!='code_hex'})
+            proof.update(shape=shape,source_facts=inventory[name],source_dependencies=dependencies.get(name),load=load)
             if any(shape[k]for k in ['call_instructions','function_values','function_relocations','exception_bytes','implicit_packet_loads']):
                 record['status']='call/function-value/exception edge retained; no closure credit'
             elif not dependency_leaf(dependencies.get(name)):

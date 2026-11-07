@@ -130,7 +130,7 @@ def main():
         ('contract-cli-wide-refused', 'wide', False, False),
         ('contract-cli-extension', 'wide', True, True),
     ]:
-        argv = [sys.executable, str(ROOT / 'tools/compiler.py'), 'effects', 'contract', '--old', out / 'old.json',
+        argv = [sys.executable, '-c', 'from verifier.tools.componentizer.effects.contract import main;main()', '--old', out / 'old.json',
                 '--new', out / (candidate + '.json')]
         if declaration:
             argv += ['--extensions', out / 'extensions.json']
@@ -146,7 +146,7 @@ def main():
         ('runtime-cli-resident-extension', True, True, True),
     ]:
         candidate = 'narrow' if name == 'runtime-cli-narrow' else 'wide'
-        argv = [sys.executable, ROOT / 'tools/rt.py', 'compatibility', '--old', out / 'old.bc',
+        argv = [sys.executable, '-c', 'from verifier.runtime.link.compatibility import main;main()', '--old', out / 'old.bc',
                 '--new', out / (candidate + '.bc'), '--reader', args.reader.resolve(), '--shared-state',
                 '--function', 'entry', '--function', 'release', '--out', out / name]
         if declaration:
@@ -304,7 +304,7 @@ int entry(struct state *p,struct state *q,unsigned long x) {
         check('guard-never-skips-' + name, candidate, False, original=original)
     for name, expected in [('guard-complete-update', True), ('guard-partial-update', False)]:
         destination = out / (name + '-runtime')
-        run(name + '-runtime', [sys.executable, ROOT / 'tools/rt.py', 'compatibility', '--old', out / 'guard-old.bc',
+        run(name + '-runtime', [sys.executable, '-c', 'from verifier.runtime.link.compatibility import main;main()', '--old', out / 'guard-old.bc',
             '--new', out / (name + '.bc'), '--reader', args.reader.resolve(), '--shared-state', '--complete-effects', '--function', 'entry',
             '--out', destination], expected_rc=0 if expected else 1)
         receipt = json.loads((destination / 'comparison.json').read_text())

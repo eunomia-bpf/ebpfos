@@ -2,7 +2,6 @@
 #include "btf_model.h"
 #include "llvm/Support/ErrorHandling.h"
 #include "llvm/Support/FormatVariadic.h"
-#include "llvm/Support/SHA256.h"
 #include "llvm/Support/raw_ostream.h"
 struct bpf_ebpfos_field_access;
 #include <bpf/libbpf.h>
@@ -35,16 +34,6 @@ std::string canonical(const Json &value) {
     return out + ']';
   }
   return formatv("{0}", value).str();
-}
-std::string sha256(const std::string &value) {
-  auto digest = SHA256::hash(ArrayRef<uint8_t>(
-      reinterpret_cast<const uint8_t *>(value.data()), value.size()));
-  std::string result;
-  for (uint8_t byte : digest) {
-    result += "0123456789abcdef"[byte >> 4];
-    result += "0123456789abcdef"[byte & 15];
-  }
-  return result;
 }
 Json readJson(const std::string &path) {
   auto *file = gzopen(path.c_str(), "rb");
@@ -186,8 +175,8 @@ std::string BtfModel::shapeImpl(uint32_t id, bool callable, std::set<uint32_t> v
         shapeImpl(members[i].type, callable, visiting), btf_member_bit_offset(t, i),
         btf_member_bitfield_size(t, i)});
     }
-    return lower(kn) + " " + n + " layout=" + sha256(canonical(
-        json::Array{kn, n, t->size, std::move(fields)}));
+    return lower(kn) + " " + n + " layout=" + canonical(
+        json::Array{kn, n, t->size, std::move(fields)});
   }
   if (btf_is_func_proto(t)) {
     json::Array params; auto *p = btf_params(t);
@@ -276,7 +265,7 @@ BtfModel::BtfModel(const std::string &path, unsigned pointerBytes) : pointerByte
         btf_member_bit_offset(t,i),btf_member_bitfield_size(t,i)});
       callable.push_back(shape(m.type,true));
     }
-    auto version=sha256(canonical(json::Object{{"name",n},{"size",t->size},{"fields",json::Array(fields)}}));
+    auto version=canonical(json::Object{{"name",n},{"size",t->size},{"fields",json::Array(fields)}});
     Layout layout{id,root,t->size,n,version,{},json::Object{
       {"btf_id",id},{"version",version},{"size",t->size},{"fields",std::move(fields)},
       {"canonical_field_types",std::move(callable)}}};
@@ -287,9 +276,9 @@ BtfModel::BtfModel(const std::string &path, unsigned pointerBytes) : pointerByte
     auto *t=type(id); if (!btf_is_func(t)) continue;
     json::Object versions;
     for (auto &n:interfaceTypes(t->type)) {
-      std::set<std::string> hashes;
-      for (auto &l:layouts[n]) hashes.insert(l.version);
-      if (!hashes.empty()) versions[n]=hashes.size()==1 ? Json(*hashes.begin()) : Json(nullptr);
+      std::set<std::string> layoutsForName;
+      for (auto &l:layouts[n]) layoutsForName.insert(l.version);
+      if (!layoutsForName.empty()) versions[n]=layoutsForName.size()==1 ? Json(*layoutsForName.begin()) : Json(nullptr);
     }
     functions[name(id)].push_back(json::Object{{"btf_id",id},{"prototype",shape(t->type)},
       {"canonical_prototype",shape(t->type,true)},{"type_versions",std::move(versions)}});

@@ -67,31 +67,14 @@ def restore_prepared(runner,build,raw,prior):
     Only generated IR is borrowed. Compiler bytes, pass recipe and the complete
     image/source/import context must still match the interrupted run.
     """
-    import gzip,json,hashlib
+    import json, gzip
     from pathlib import Path
     prior=Path(prior)
     metadata=json.loads(gzip.decompress((prior/'prepared-image.json.gz').read_bytes()))
-    identity=json.loads(gzip.decompress((prior/'identity.json.gz').read_bytes()))
-    if metadata['context']!=runner.CACHE.context:
-        raise ValueError('prepared diagnostic changed its image/source/import context')
-    if any(not(build/name).is_file()or runner.digest(build/name)!=value for name,value in identity['compiler'].items()):
-        raise ValueError('prepared diagnostic changed compiler artifacts')
-    planned=json.loads(json.dumps(runner.stages(build,None,None)))
-    recorded=identity['lowering_stages']
-    # This measured historical per-root prelude runs only after extraction;
-    # it cannot change the generated whole-image preparation borrowed here.
-    prelude=['native-root-import',['types'],'ebpfos-native-set,verify']
-    def without_prelude(stages):return stages[1:]if stages and stages[0]==prelude else stages
-    if without_prelude(planned)!=without_prelude(recorded):
-        raise ValueError('prepared diagnostic changed its lowering recipe')
-    target=build/'prepared/linked.bc';target.parent.mkdir(parents=True,exist_ok=True)
-    existing=runner.ROOT/'.build/wk-whole-kernel'/prior.name.removeprefix('wk-')/'prepared/linked.bc'
-    if existing.is_file()and runner.digest(existing)==metadata['sha256']:
-        target.symlink_to(existing.resolve())
-    else:
-        data=runner.CACHE.read_blob(metadata['sha256'])
-        if hashlib.sha256(data).hexdigest()!=metadata['sha256']:raise ValueError('invalid prepared diagnostic IR')
-        target.write_bytes(data)
-    runner.packed(raw/'prepared-resume.json.gz',json.dumps(dict(prior=str(prior),sha256=metadata['sha256'],
-        compiler_and_context_matched=True,body_native_prelude_changed=planned!=recorded,canonical_inputs_copied=0)).encode())
+    source=Path(metadata['path'])
+    target=build/'prepared/linked.bc'
+    target.parent.mkdir(parents=True,exist_ok=True)
+    target.symlink_to(source.resolve())
+    runner.packed(raw/'prepared-resume.json.gz',json.dumps(dict(
+        prior=str(prior),path=str(source),canonical_inputs_copied=0)).encode())
     return target

@@ -5,7 +5,6 @@ from tools.common import run_logged
 from tools import toolchain
 import argparse
 import gzip
-import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -87,8 +86,8 @@ echo CONTROL_RC=$status
         raise RuntimeError('Incomplete control; see serial.log')
     results = dict(part.split('=', 1) for part in verdict[-1].split()[1:])
     summary = {'canonical': str(args.canonical.resolve()),
-        'image_sha256': hashlib.sha256(image.read_bytes()).hexdigest(),
-        'source_sha256': hashlib.sha256((ROOT / 'tests/percpu-section-base/control.cpp').read_bytes()).hexdigest(),
+
+
         'vcpus': 4, 'limits_changed': False, 'control': results,
         'typed_base_read_write_admitted': False if results['typed_base'] == '0' else None,
         'typed_base_program_attempted': False,

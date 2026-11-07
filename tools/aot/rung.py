@@ -18,75 +18,6 @@ ROOT = Path(__file__).resolve().parents[2]
 STORE = Path('/workspaces/store')
 
 
-def shared_native(source, inputs, raw, fragments, state, encoder, jobs, *, encoder_command=None):
-    """Reuse config/Native by consumed inputs, independently of a queue request."""
-    import inspect
-    import shutil
-    import tempfile
-    from tools import toolchain
-    from tools.eval.measure import run_step
-    from tools.eval.whole_image.cache import key
-    from tools.eval.whole_image.publication import digest
-    kernel = state['kernel']['tree']
-    encoder_command = encoder if encoder_command is None else encoder_command
-    llvm = dict(version=subprocess.check_output(['clang-18', '--version'], text=True),
-                clang=digest(Path(shutil.which('clang-18')).read_bytes()),
-                linker=digest(Path(shutil.which('ld.lld-18')).read_bytes()),
-                library=digest(toolchain.path('libLLVM.so').read_bytes()))
-    config_key = key(dict(kernel=kernel, llvm=llvm, fragments=[p.read_text() for p in fragments],
-                          recipe=inspect.getsource(configure)))
-    config_stage = STORE/'config'/config_key
-    config_stage.mkdir(parents=True, exist_ok=True)
-    config = config_stage/'kernel.config'
-    with file_lock(config_stage/'lock'):
-        if not config.exists():
-            with tempfile.TemporaryDirectory(dir=config_stage) as temporary:
-                generated = configure(source, Path(temporary), fragments)
-                shutil.copyfile(generated, config.with_suffix('.tmp'))
-                config.with_suffix('.tmp').replace(config)
-    tools = {name: toolchain.path(name) for name in (
-        'function-sections.so', 'aot-source-declarations.so', 'namespace-private-bodies')}
-    recipe = {name: digest((ROOT/name).read_bytes()) for name in (
-        'tools/aot/build.py', 'tools/aot/ld.py', 'tools/aot/native_sections.py',
-        'tools/componentizer/native_set/compile_original_unit.py')}
-    identity = key(dict(kernel=kernel, kernel_source=str(source), config=config.read_text(), recipe=recipe,
-                        tools={name:digest(path.read_bytes()) for name,path in tools.items()},
-                        encoder=digest(encoder.read_bytes()),
-                        encoder_recipe=digest(encoder_command.read_bytes()),
-                        llvm=llvm,
-                        flags=['LLVM=-18', 'native-only', 'native-ir']))
-    stage = STORE/'native'/identity
-    stage.mkdir(parents=True, exist_ok=True)
-    products, work = stage/'products', stage/'build'
-    (stage/'raw').mkdir(exist_ok=True)
-    with file_lock(stage/'lock'):
-        status = stage/'raw/native-status.json'
-        if not status.exists() or json.loads(status.read_text())['returncode']:
-            run_step(stage/'raw', 'native', [sys.executable, '-m', 'tools.aot.build',
-                '--kernel-source', str(source), '--work', str(work), '--inputs', str(products),
-                '--config', str(config), '--native-ir', str(products/'linked-ir.bc'),
-                '--pahole', str(encoder_command), '--native-only', '--jobs', str(jobs)], resume=True)
-    for path in products.iterdir():
-        target = inputs/path.name
-        if path.name in ('link.json', 'native-kcflags.txt', 'kernel.config'):
-            target.unlink(missing_ok=True)
-            shutil.copyfile(path, target)
-        else:
-            if target.is_dir() and not target.is_symlink():
-                target.rename(inputs/(path.name+'.previous-native-'+identity))
-            else:
-                target.unlink(missing_ok=True)
-            target.symlink_to(path, target_is_directory=path.is_dir())
-    for path in (stage/'raw').glob('native-*'):
-        target = raw/path.name
-        if not target.exists(): target.symlink_to(path)
-    if (stage/'raw/native.log').exists() and not (raw/'native.log').exists():
-        (raw/'native.log').symlink_to(stage/'raw/native.log')
-    (raw/'shared-native.json').write_text(json.dumps(dict(key=identity, config_key=config_key,
-        products=str(products), work=str(work)))+'\n')
-    return inputs/'kernel.config', work
-
-
 def source_receipt(raw, label, state):
     import time
     provenance = Path(raw)/('source-'+label+'-'+str(time.time_ns()))
@@ -99,7 +30,6 @@ def source_receipt(raw, label, state):
 def prepare_tools(inputs, raw, jobs=2, *, work=None, source_root=None):
     """Materialize the rung's tool stage from the shared toolchain store."""
     from tools import toolchain
-    from tools.eval.whole_image.cache import Cache
     sys.path.insert(0, str(ROOT/'tools/eval/whole_image'))
     from tools.eval.whole_image import run as compiler
     inputs, raw = Path(inputs), Path(raw)
@@ -111,22 +41,16 @@ def prepare_tools(inputs, raw, jobs=2, *, work=None, source_root=None):
     previous = raw/'compiler'
     if previous.exists():
         previous.rename(raw/('compiler-previous-'+str(len(list(raw.glob('compiler-previous-*')))).zfill(3)))
-    compiler.CACHE = Cache(inputs/'cache', tools)
-    llvm = toolchain.path('libLLVM.so', **options)
-    compiler.CACHE.context = dict(llvm=compiler.CACHE.file(llvm))
     compiler.FROZEN_STAGES = None
-    try:
-        compiler.build_all(tools, raw/'compiler', jobs, **options)
-    finally:
-        compiler.CACHE.close()
-        compiler.CACHE = None
+    compiler.build_all(tools, raw/'compiler', jobs, **options)
     for name in ('census-unit', 'constant-names', 'split', 'koperation-ids', 'native-functions'):
         toolchain.install(name, tools/name, **options)
     return tools
 
 
 def submit_rung(args, *, root=ROOT, home=None):
-    import base64, hashlib
+    import base64
+    import time
     from tools.jobs import HOME, submit
     home = HOME if home is None else home
     revision = subprocess.check_output(['git', 'rev-parse', args.commit],
@@ -141,11 +65,7 @@ def submit_rung(args, *, root=ROOT, home=None):
                         ' 160000\n--- a/kernel\n+++ b/kernel\n@@ -1 +1 @@\n-Subproject commit '+
                         original+'\n+Subproject commit '+kernel+'\n').encode())
     kernel_patches = [Path(p).read_bytes() for p in args.kernel_patch]
-    request = dict(commit=revision,
-                   patches=[hashlib.sha256(p).hexdigest() for p in patches],
-                   kernel_patches=[hashlib.sha256(p).hexdigest() for p in kernel_patches])
-    source_key = hashlib.sha256(json.dumps(request, sort_keys=True).encode()).hexdigest()
-    source = Path(home).parent/'snapshots'/source_key/'source'
+    source = Path(home).parent/'snapshots'/('request-'+str(time.time_ns()))/'source'
     argv = ['--rung', args.rung, '--jobs', str(args.jobs), '--out', str(args.out.resolve()),
             '--kernel-source', str(source/'kernel')]
     if getattr(args, 'resume', False):
@@ -264,7 +184,7 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
                        for index in range(len(modules))]
     else:
         config = inputs/'kernel.config'
-        if source_state is None and not (resume and config.exists()):
+        if not (resume and config.exists()):
             configure(source, work, fragments)
             config.write_bytes((work/'.config').read_bytes())
         # Kbuild uses the existing maintained encoder, built here from its pinned source.
@@ -274,14 +194,9 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
         encoder = Path(pahole).resolve() if pahole is not None else inputs/'pahole/build/pahole'
         encoder_command = encoder if pahole is not None else ROOT/'scripts/pahole-globals.sh'
         os.environ['PAHOLE_BINARY'] = str(encoder)
-        if source_state is not None and ((raw/'shared-native.json').exists() or
-                not (resume and (raw/'native-status.json').exists())):
-            config, work = shared_native(source, inputs, raw, fragments, source_state, encoder, jobs,
-                                         encoder_command=encoder_command)
-        else:
-            step('native', 'tools.aot.build', '--kernel-source', source, '--work', work,
-                 '--inputs', inputs, '--config', config, '--native-ir', inputs/'linked-ir.bc',
-                 '--pahole', encoder_command, '--native-only', '--jobs', jobs)
+        step('native', 'tools.aot.build', '--kernel-source', source, '--work', work,
+             '--inputs', inputs, '--config', config, '--native-ir', inputs/'linked-ir.bc',
+             '--pahole', encoder_command, '--native-only', '--jobs', jobs)
         capture_state("native-built")
         if to == 'native':
             return None
@@ -307,7 +222,7 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
     if not resume_at or resume_at == 'source':
         run_step(raw, 'compile', list(map(str, [sys.executable, ROOT/'tools/compiler.py', 'whole-kernel', 'compile-source',
              '--compiler', tools, '--native', inputs/'native.vmlinux', '--output', inputs/'compiled',
-             '--cache', inputs/'cache', '--jobs', jobs,
+             '--jobs', jobs,
              *[arg for module in modules for arg in ('--source', module)]])), resume=resume)
     if to == 'source':
         capture_state('source-complete')

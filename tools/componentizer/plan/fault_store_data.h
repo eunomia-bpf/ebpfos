@@ -24,21 +24,13 @@ inline void emitFaultStoreData(StringRef directory) {
     header+="#define "+name+"_NATIVE { "+cBytes(bytes)+" }\n";
     header+="#define "+name+"_INSN "+std::to_string(setup.size())+"\n";
     header+="#define "+name+"_FIXUP "+std::to_string(fixup)+"\n";
-    for (unsigned type:{1U,3U}) {
-      std::string semantics=(streaming?"fault-ntstore":"fault-store")+std::to_string(width)+
-          "-typed-v1:single-"+(streaming?opcode:std::string("MOVmr"))+";";
-      if (streaming) semantics+="non-temporal-write;ordering-requires-source-fence;";
-      semantics+="Linux-exception-data="+std::to_string(type)+";typed-destination-footprint="+std::to_string(width/8)+";";
-      semantics+="store-low-register-bits-on-success;u64=0;*u32-status=0-on-success-or-1-on-fault;source-registers-and-flags-preserved";
-      header+="#define "+name+"_SHA256_"+std::to_string(type)+" { "+cBytes(digest(semantics))+" }\n";
-    }
+
   }
   write(directory,"koperation_fault_store.generated.h",header);
   auto fence=encode("sfence");
   if (fence.size()!=1 || fence[0].opcode!="SFENCE") report_fatal_error("store fence must be one SFENCE");
-  std::string semantics="sfence-v1:single-SFENCE;orders-prior-stores-before-later-stores;source-registers-and-flags-preserved;u64=0";
+
   write(directory,"koperation_sfence.generated.h",banner()+
-      "#define EBPFOS_SFENCE_NATIVE { "+cBytes(nativeBytes("sfence\nmovl $0,%eax"))+" }\n"+
-      "#define EBPFOS_SFENCE_SHA256 { "+cBytes(digest(semantics))+" }\n");
+      "#define EBPFOS_SFENCE_NATIVE { "+cBytes(nativeBytes("sfence\nmovl $0,%eax"))+" }\n");
 }
 } // namespace koperation_data

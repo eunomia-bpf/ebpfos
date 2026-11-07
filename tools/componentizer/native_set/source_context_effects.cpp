@@ -14,7 +14,6 @@
 #include "clang/Lex/Lexer.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/JSON.h"
-#include "llvm/Support/MD5.h"
 #include "llvm/Support/MemoryBuffer.h"
 #include <cstdlib>
 #include <map>
@@ -90,10 +89,9 @@ class Consumer:public ASTConsumer,public RecursiveASTVisitor<Consumer> {
   std::shared_ptr<State> state;CompilerInstance &compiler;llvm::json::Array functions;
   std::set<std::string> calls;
   std::vector<Event> markers;
-  std::map<unsigned,std::string> fileHashes;
   ebpfos::native_set::ConfiguredSource configured;
   std::set<std::string> configuredNames;
-  struct MacroAlias {std::string source,target,digest,body;unsigned line;};
+  struct MacroAlias {std::string source,target,unit,body;unsigned line;};
   std::vector<MacroAlias> macroAliases;
   std::vector<MacroAlias> rcuAliases;
   std::map<const FunctionDecl *,int> rcuEffects;
@@ -108,7 +106,7 @@ class Consumer:public ASTConsumer,public RecursiveASTVisitor<Consumer> {
         !definition->getReturnType()->isVoidType())return 0;
     auto &sm=compiler.getSourceManager();auto where=sm.getExpansionLoc(definition->getLocation());
     for(auto &alias:rcuAliases)if(alias.source==definition->getName() &&
-        alias.line==sm.getSpellingLineNumber(where) && alias.digest==digest(where) &&
+        alias.line==sm.getSpellingLineNumber(where) && alias.unit==unit(where) &&
         alias.body==configured.body(const_cast<FunctionDecl *>(definition))) {
       int effect=alias.target=="bpf_rcu_read_lock"?1:-1;
       if(found->second && found->second!=effect){found->second=0;return 0;}
@@ -120,14 +118,9 @@ class Consumer:public ASTConsumer,public RecursiveASTVisitor<Consumer> {
     if(auto *label=f->getAttr<AsmLabelAttr>())return label->getLabel().str();
     return f->getNameAsString();
   }
-  std::string digest(SourceLocation location) {
-    auto &sm=compiler.getSourceManager();auto file=sm.getFileID(sm.getExpansionLoc(location));
-    auto &value=fileHashes[file.getHashValue()];
-    if(value.empty()) {
-      llvm::MD5 hash;hash.update(sm.getBufferData(file));llvm::MD5::MD5Result result;hash.final(result);
-      llvm::SmallString<32> text;llvm::MD5::stringifyResult(result,text);value=text.str().str();
-    }
-    return value;
+  std::string unit(SourceLocation location) {
+    auto &sm=compiler.getSourceManager();
+    return sm.getFilename(sm.getExpansionLoc(location)).str();
   }
   const MacroScope *macroScope(Stmt *statement) {
     if(!isa<DoStmt>(statement) && !isa<CompoundStmt>(statement) && !isa<GCCAsmStmt>(statement))return nullptr;
@@ -146,14 +139,14 @@ class Consumer:public ASTConsumer,public RecursiveASTVisitor<Consumer> {
     auto identity=configured.body(wrapper,statement,configured.macroConfiguration(macro->info));if(identity.empty())return nullptr;
     auto &sm=compiler.getSourceManager();auto where=sm.getSpellingLoc(macro->definition);
     return llvm::json::Object{{"kind","macro"},{"function",macro->name},{"file",sm.getFilename(where).str()},
-      {"line",sm.getSpellingLineNumber(where)},{"source_md5",digest(where)},{"configured_body_sha256",identity}};
+      {"line",sm.getSpellingLineNumber(where)},{"source_unit",unit(where)},{"source_body",identity}};
   }
   void retainMacros(FunctionDecl *owner,Stmt *&statement) {
     if(!statement)return;
     if(auto *macro=macroScope(statement)) {
       for(auto &alias:macroAliases) {
         auto &sm=compiler.getSourceManager();auto where=sm.getSpellingLoc(macro->definition);
-        if(alias.source!=macro->name || alias.line!=sm.getSpellingLineNumber(where) || alias.digest!=digest(where))continue;
+        if(alias.source!=macro->name || alias.line!=sm.getSpellingLineNumber(where) || alias.unit!=unit(where))continue;
         auto identity=configured.body(owner,statement,configured.macroConfiguration(macro->info));
         if(alias.body!=identity) {
           llvm::errs()<<"stock-source-macro: defer "<<alias.source<<" in "<<owner->getName()<<" configured="<<identity<<'\n';
@@ -176,8 +169,8 @@ class Consumer:public ASTConsumer,public RecursiveASTVisitor<Consumer> {
         } locals(function);locals.TraverseStmt(statement);
         function->setBody(CompoundStmt::Create(context,{statement},FPOptionsOverride(),location,statement->getEndLoc()));
         function->addAttr(AlwaysInlineAttr::CreateImplicit(context));
-        function->addAttr(BTFDeclTagAttr::CreateImplicit(context,"ebpfos.source.macro:"+alias.source+":"+alias.digest+":"+std::to_string(alias.line)));
-        function->addAttr(BTFDeclTagAttr::CreateImplicit(context,"ebpfos.source.body.sha256:"+alias.body));
+        function->addAttr(BTFDeclTagAttr::CreateImplicit(context,"ebpfos.source.macro:"+alias.source+":"+alias.unit+":"+std::to_string(alias.line)));
+        function->addAttr(BTFDeclTagAttr::CreateImplicit(context,"ebpfos.source.body:"+alias.body));
         unit->addDecl(function);
         // Adding an AST declaration alone does not notify Clang's codegen
         // consumer: it otherwise emits an unresolved external declaration.
@@ -209,8 +202,8 @@ class Consumer:public ASTConsumer,public RecursiveASTVisitor<Consumer> {
         !compiler.getASTContext().hasSameType(wrapper->getType(),callee->getType()))return forwardingMacro(wrapper);
     auto &sm=compiler.getSourceManager();auto where=sm.getExpansionLoc(callee->getLocation());
     return llvm::json::Object{{"function",symbol(callee)},{"file",sm.getFilename(where).str()},
-      {"line",sm.getSpellingLineNumber(where)},{"source_md5",digest(where)},
-      {"configured_body_sha256",configured.body(callee)}};
+      {"line",sm.getSpellingLineNumber(where)},{"source_unit",unit(where)},
+      {"source_body",configured.body(callee)}};
   }
 public:
   Consumer(std::shared_ptr<State> s,CompilerInstance &c):state(std::move(s)),compiler(c),configured(c) {
@@ -220,29 +213,26 @@ public:
       auto *aliases=object?object->getArray("aliases"):nullptr;if(!aliases)llvm::report_fatal_error("invalid stock source scopes");
       for(auto &value:*aliases)if(auto *row=value.getAsObject())if(auto name=row->getString("source_function")) {
         if(row->getString("source_kind")=="macro") {
-          auto target=row->getString("stock_function"),digest=row->getString("source_md5"),body=row->getString("source_body_sha256");auto line=row->getInteger("source_line");
-          if(!target || !digest || !body || !line)llvm::report_fatal_error("invalid stock macro scope");
-          macroAliases.push_back({name->str(),target->str(),digest->str(),body->str(),unsigned(*line)});
+          auto target=row->getString("stock_function"),unit=row->getString("source_unit"),body=row->getString("source_body");auto line=row->getInteger("source_line");
+          if(!target || !unit || !body || !line)llvm::report_fatal_error("invalid stock macro scope");
+          macroAliases.push_back({name->str(),target->str(),unit->str(),body->str(),unsigned(*line)});
         } else {
           configuredNames.insert(name->str());
-          auto target=row->getString("stock_function"),digest=row->getString("source_md5"),body=row->getString("source_body_sha256");auto line=row->getInteger("source_line");
-          if(target && digest && body && line && *line>0 &&
-              digest->size()==32 && digest->find_first_not_of("0123456789abcdef")==llvm::StringRef::npos &&
-              body->size()==64 && body->find_first_not_of("0123456789abcdef")==llvm::StringRef::npos &&
+          auto target=row->getString("stock_function"),unit=row->getString("source_unit"),body=row->getString("source_body");auto line=row->getInteger("source_line");
+          if(target && unit && body && line && *line>0 &&
               (*target=="bpf_rcu_read_lock" || *target=="bpf_rcu_read_unlock"))
-            rcuAliases.push_back({name->str(),target->str(),digest->str(),body->str(),unsigned(*line)});
+            rcuAliases.push_back({name->str(),target->str(),unit->str(),body->str(),unsigned(*line)});
         }
       }
     }
   }
   bool HandleTopLevelDecl(DeclGroupRef declarations)override {
-    configured.remember(declarations);
     struct Identities:RecursiveASTVisitor<Identities> {
       Consumer &owner;Identities(Consumer &o):owner(o){}
       bool VisitFunctionDecl(FunctionDecl *function) {
         if(!function->doesThisDeclarationHaveABody() || !owner.configuredNames.count(function->getNameAsString()))return true;
-        auto digest=owner.configured.body(function);if(!digest.empty())function->addAttr(BTFDeclTagAttr::CreateImplicit(
-            function->getASTContext(),"ebpfos.source.body.sha256:"+digest));
+        auto unit=owner.configured.body(function);if(!unit.empty())function->addAttr(BTFDeclTagAttr::CreateImplicit(
+            function->getASTContext(),"ebpfos.source.body:"+unit));
         return true;
       }
     } identities(*this);
@@ -335,7 +325,7 @@ public:
     functions.push_back(llvm::json::Object{{"function",symbol(f)},{"source_name",f->getNameAsString()},
         {"file",sm.getFilename(location).str()},{"line",sm.getSpellingLineNumber(location)},
         {"translation_unit",sourceUnit},{"function_type",ebpfos::contexts::type(f->getASTContext(),f->getType())},
-        {"source_md5",digest(location)},{"internal",f->getStorageClass()==SC_Static},
+        {"source_unit",unit(location)},{"internal",f->getStorageClass()==SC_Static},
         {"forwarding_scope",forwardingScope(f)},
         {"calls",std::move(edges)},{"effects",std::move(effects)},{"annotations",std::move(annotations)},
         {"rcu_call_sites",std::move(rcu.calls)},{"derived_cfg",ebpfos::contexts::resourceCFG(f,functionMarkers)}});

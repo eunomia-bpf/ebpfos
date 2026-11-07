@@ -11,14 +11,13 @@ inline void emitWrmsrData(StringRef directory) {
   unsigned fixup=bytes.size();
   auto output=nativeBytes("movl %r8d,%eax");
   bytes.append(output.begin(),output.end());
-  std::string semantics="wrmsr-safe-v1:single-WRMSR;ECX=u32-index;EDX:EAX=u64-value;";
-  semantics+="Linux-EX_TYPE_WRMSR_SAFE;u32-status=0-on-success-or-minus-EIO-on-fault;";
-  semantics+="source-registers-and-flags-preserved-except-encoded-error-on-fault";
+
+
+
   write(directory,"koperation_wrmsr.generated.h",banner()+
       "#define EBPFOS_WRMSR_NATIVE { "+cBytes(bytes)+" }\n"+
       "#define EBPFOS_WRMSR_INSN "+std::to_string(setup.size())+"\n"+
-      "#define EBPFOS_WRMSR_FIXUP "+std::to_string(fixup)+"\n"+
-      "#define EBPFOS_WRMSR_SHA256 { "+cBytes(digest(semantics))+" }\n");
+      "#define EBPFOS_WRMSR_FIXUP "+std::to_string(fixup)+"\n");
 
   // Split the scalar input with MOVs through a balanced private stack slot.
   // SHR would change the source arithmetic flags before the faulting opcode.
@@ -31,15 +30,14 @@ inline void emitWrmsrData(StringRef directory) {
   unchecked.append(success.begin(),success.end());
   unsigned uncheckedFixup=unchecked.size();
   unchecked.append(output.begin(),output.end());
-  std::string uncheckedSemantics="wrmsr-unchecked-v1:single-WRMSR;ECX=u32-index;EDX:EAX=u64-value;";
-  uncheckedSemantics+="Linux-EX_TYPE_WRMSR=8;shared-once-warning-and-stack-handler;";
-  uncheckedSemantics+="u32-private-status=0-on-success-or-1-on-fault;";
-  uncheckedSemantics+="no-source-error-register-assignment;source-full-AX-DX-unchanged;";
-  uncheckedSemantics+="arithmetic-flags-preserved;balanced-native-stack-ABI";
+
+
+
+
+
   write(directory,"koperation_wrmsr_unchecked.generated.h",banner()+
       "#define EBPFOS_WRMSR_UNCHECKED_NATIVE { "+cBytes(unchecked)+" }\n"+
       "#define EBPFOS_WRMSR_UNCHECKED_INSN "+std::to_string(uncheckedSetup.size())+"\n"+
-      "#define EBPFOS_WRMSR_UNCHECKED_FIXUP "+std::to_string(uncheckedFixup)+"\n"+
-      "#define EBPFOS_WRMSR_UNCHECKED_SHA256 { "+cBytes(digest(uncheckedSemantics))+" }\n");
+      "#define EBPFOS_WRMSR_UNCHECKED_FIXUP "+std::to_string(uncheckedFixup)+"\n");
 }
 } // namespace koperation_data

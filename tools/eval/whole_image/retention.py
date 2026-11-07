@@ -338,3 +338,14 @@ def _prune_locked(results, publisher):
             keep.update({'admitted-sources.zip', 'admitted-sources-summary.json.gz'})
         removed.extend(retire_published_payload(directory, keep))
     return removed
+
+def retained_loads(source, indices):
+    """Read selected real guest records beside their named load objects."""
+    wanted = set(indices)
+    result = {}
+    for path in sorted([*Path(source).glob('kvm/*.tar.gz'),
+                        *Path(source).glob('batches/*/kvm/*.tar.gz')]):
+        for index, payload in load_records(path):
+            if index in wanted:
+                result[index] = (path, payload)
+    return result

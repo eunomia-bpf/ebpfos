@@ -1,8 +1,8 @@
 """Read-only closure audit of actual globally admitted roots and real helpers."""
 from pathlib import Path
-import argparse,csv,gzip,hashlib,json,subprocess,sys
+import argparse,csv,gzip,json,subprocess,sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from cache import Cache,verdict_key
+from retention import retained_loads, load_records
 from call_free_closure import elf_root,source_leaf,dependency_leaf
 
 
@@ -100,17 +100,16 @@ def measure(source,out):
     source=source.resolve();out.mkdir(parents=True,exist_ok=True);raw=source/'helper-closure';raw.mkdir(exist_ok=True)
     prior=json.loads(gzip.decompress((source/'call-free-closure/proofs.json.gz').read_bytes()))
     selected=[p for p in prior if p.get('shape')and p['shape']['call_instructions']and not p['shape']['exception_bytes']]
-    cache=Cache(root/'results/wk-cache',raw);proofs=[];records=[]
+    proofs=[];records=[]
     for p in selected:
         row=dict(function=p['function'],id=p['id'],compiled=1,own_body_admitted=1,closure_complete=0,real_helper_bodies=0,status='not established')
         try:
-            obj=cache.read_blob(p['load_object_SHA256']);recipe=p['verdict_recipe']
-            key=verdict_key(obj,recipe['image'],recipe['btf'],recipe['loader'],recipe['protocol'])
-            if key!=p['verdict_cache_key']:raise ValueError('actual loaded-object recipe mismatch')
-            saved=cache.read(key)
-            if saved is None:raise ValueError('actual verifier receipt unavailable')
-            payload=saved[1];proof=audit(obj,p,json.loads(payload['json']),payload['verifier'].decode())
-            proof.update(load_object_SHA256=p['load_object_SHA256'],verdict_cache_key=key,verdict_recipe=recipe,verifier_SHA256=hashlib.sha256(payload['verifier']).hexdigest())
+            recipe=p['verdict_recipe']
+            obj=gzip.decompress(Path(recipe['object']).read_bytes())
+            payload=next(payload for index,payload in load_records(Path(recipe['archive']))
+                         if index==p['id'])
+            proof=audit(obj,p,json.loads(payload['json']),payload['verifier'].decode())
+            proof.update(verdict_recipe=recipe,load_object=recipe['object'])
             proofs.append(proof);row.update(closure_complete=1,real_helper_bodies=len(proof['bodies'])-1,status='real global callees closed in the exact admitted object')
         except(ValueError,KeyError,FileNotFoundError)as error:row['status']=str(error)
         records.append(row)

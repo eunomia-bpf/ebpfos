@@ -3,17 +3,18 @@ import csv
 import io
 import subprocess
 
-from tools.aot.elf import ELF
+from tools.aot.elf import ELF, object_input
 
 TABLE_TYPES = {'__bug_table': 'bug_entry', '.altinstructions': 'alt_instr',
                '__jump_table': 'jump_entry', '__ex_table': 'exception_table_entry',
                '.static_call_sites': 'static_call_site'}
 
 
-def required_ids(entries):
+def required_ids(entries, *, loaded_inputs=None):
+    loaded_inputs = {} if loaded_inputs is None else loaded_inputs
     names = set()
     for entry in entries or []:
-        obj = ELF(entry['object'])
+        obj = object_input(entry['object'], loaded_inputs)
         for symbol, section in zip(obj.symbols, obj.symbol_sections):
             name = obj.symbol_name(symbol)
             if section == 0 and name.startswith('__ebpfos_btf_id_'):

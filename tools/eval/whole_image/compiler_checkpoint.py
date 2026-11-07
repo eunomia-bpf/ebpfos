@@ -61,19 +61,11 @@ def publish_checkpoint(run, original_names, inventory, rows, metrics):
         return
     data, saved = record(run, original_names, inventory, rows, metrics)
     fields = ('id', 'function', 'compiled', 'compiler_stage', 'compiler_message',
-              'compiler_cause', 'compiler_diagnostic', 'input_ir_hash', 'instructions')
+              'compiler_cause', 'compiler_diagnostic', 'input_ir', 'instructions')
     packed_rows(run/'compilation-only.jsonl.gz',
         ({field: row.get(field) for field in fields} for row in sorted(saved, key=lambda row: row['id'])))
     packed(run/'compiler-checkpoint.py.gz', Path(__file__).read_bytes())
     packed(run/'compiler-checkpoint.json.gz', json.dumps(data, sort_keys=True).encode())
-    # Share immutable CAS bytes before the single phase submission. Paths and
-    # decoded inputs remain available; raw evidence stays until pushed.
-    from cache_input_links import link_inputs
-    links = link_inputs(run)
-    if any(links.values()):
-        data['cache_input_links'] = links
-        packed(run/'compiler-checkpoint.json.gz', json.dumps(data, sort_keys=True).encode())
-        packed(run/'cache-input-links.py.gz', Path(__file__).with_name('cache_input_links.py').read_bytes())
     from evidence import publish
     try:
         pushed = publish(run.parent, [run])

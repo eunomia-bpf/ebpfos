@@ -3,7 +3,6 @@
 import argparse
 import base64
 import gzip
-import hashlib
 import json
 from pathlib import Path
 import shlex
@@ -43,7 +42,6 @@ def main(argv=None):
              '/bin/busybox mount -t proc proc /proc',
              '/bin/busybox mount -t sysfs sysfs /sys',
              '/bin/busybox uname -a',
-             '/bin/busybox sha256sum /sys/kernel/btf/vmlinux',
              'failed=0', 'cd /']
     for case in cases:
         name = case['name']
@@ -82,10 +80,10 @@ def main(argv=None):
             time.sleep(.5)
     output = serial.read_text()
     complete = 'NATIVE_CONTROL_COMPLETE' in output
-    identity = dict(argv=argv, image_sha256=hashlib.sha256((args.image).read_bytes()).hexdigest(),
-                    loader_sha256=hashlib.sha256((work / 'protocol_load').read_bytes()).hexdigest(),
-                    objects={case['name']: hashlib.sha256((work / (case['name'] + '.o')).read_bytes()).hexdigest() for case in cases},
-                    authorities={case['authority']: hashlib.sha256((work / case['authority']).read_bytes()).hexdigest()
+    identity = dict(argv=argv,
+
+                    objects={case['name']: str((work / (case['name'] + '.o')).resolve()) for case in cases},
+                    authorities={case['authority']: str((work / case['authority']).resolve())
                                  for case in cases if case.get('authority')},
                     elapsed_seconds=time.monotonic() - start, complete=complete,
                     guest_rc=guest.returncode, executed=False)

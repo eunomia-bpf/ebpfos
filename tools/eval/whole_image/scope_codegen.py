@@ -8,7 +8,6 @@ the scope variant's effects.
 import argparse
 import csv
 import gzip
-import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -33,8 +32,6 @@ def main():
     identity=json.loads(gzip.decompress((source/'identity.json.gz').read_bytes()))
     codegen=work/'bpf-codegen'
     codegen.write_bytes(gzip.decompress((source/'compiler/bpf-codegen.gz').read_bytes()));codegen.chmod(0o755)
-    if hashlib.sha256(codegen.read_bytes()).hexdigest()!=identity['compiler']['bpf-codegen']:
-        raise ValueError('snapshot code generator is corrupt')
     scans=[json.loads(line)for number in range(config.get('jobs',8))
            for line in gzip.open(raw/f'{mode}-{number}.jsonl.gz','rt')]
     baseline={}

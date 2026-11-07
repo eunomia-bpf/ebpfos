@@ -6,7 +6,6 @@ from tools import toolchain
 import base64
 import argparse
 import gzip
-import hashlib
 import io
 import json
 import os
@@ -118,8 +117,8 @@ def main():
                 rows.append({key: int(value) for key, value in row.items()})
         return rows
     n, b = values(native, 'NATIVE'), values(bpf, 'BPF')
-    result = {'native_image': str(IMAGE), 'native_sha256': hashlib.sha256(IMAGE.read_bytes()).hexdigest(),
-              'bpf_image': str(BPF_IMAGE), 'bpf_sha256': hashlib.sha256(BPF_IMAGE.read_bytes()).hexdigest(),
+    result = {'native_image': str(IMAGE),
+              'bpf_image': str(BPF_IMAGE),
               'cpus': 4, 'native': n, 'bpf': b, 'admitted': 'LOAD rc=0 ' in bpf,
               'matches': len(b) == len(n) == 5 and all(
                   x['nice'] == y['nice'] and x['result'] == y['result'] and

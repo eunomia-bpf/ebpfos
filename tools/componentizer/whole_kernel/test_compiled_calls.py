@@ -15,7 +15,6 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT/'tools/eval/whole_image'))
 import compiled_calls as compiled_calls
-from cache import Cache
 from reachability import Reachability
 import run as run
 
@@ -140,7 +139,7 @@ define i64 @other() { ret i64 1 }
             'id\tcallees\tnative_callees\n1\tasm_exc_invalid_op,exc_invalid_op,exc_page_fault\t\n')
 
     def test_union_retains_source_binding_and_unknown_target_obligations(self):
-        with patch.object(run, 'CACHE', None):
+        with patch.object(run, 'CACHE', None, create=True):
             joined = self.retain()
         self.assertEqual(joined[0]['callees'], 'actual,binding,source')
         self.assertEqual(joined[0]['indirect'], '1')
@@ -154,26 +153,8 @@ define i64 @other() { ret i64 1 }
         with gzip.open(self.run/'functions.tsv.gz', 'rt') as stream:
             self.assertEqual(list(csv.DictReader(stream, delimiter='\t')), joined)
 
-    def test_cache_and_archived_objects_retain_same_graph(self):
-        cache = Cache(self.base/'cache', self.run)
-        self.addCleanup(cache.close)
-        cache.context = {'llvm': 'compiler artifact test'}
-        with patch.object(run, 'CACHE', cache):
-            cold = self.retain()
-            with ZipFile(self.run/'objects.zip', 'w') as archive:
-                archive.writestr('1.o.gz', self.object)
-            (self.run/'objects/1.o.gz').unlink()
-            with patch.object(run, 'invoke', wraps=run.invoke) as invoke:
-                archived = self.retain()
-                warm = self.retain()
-                self.assertEqual(invoke.call_count, 0)
-        self.assertEqual(cold, archived)
-        self.assertEqual(cold, warm)
-        self.assertEqual((self.run/'source-functions.tsv.gz').read_bytes(), self.source)
-        self.assertFalse(list(self.build.glob('compiled-calls-*')))
-
     def test_changed_object_replaces_late_edges_but_keeps_source(self):
-        with patch.object(run, 'CACHE', None):
+        with patch.object(run, 'CACHE', None, create=True):
             self.inventory = self.retain()  # A resumed run reads the joined graph.
             ir = self.base/'empty.ll'
             ir.write_text('target triple = "bpf"\ndefine i64 @caller() { ret i64 0 }\n')
@@ -189,7 +170,7 @@ define i64 @other() { ret i64 1 }
 
     def test_failed_scan_cannot_publish_closed_graph(self):
         (self.run/'objects/1.o.gz').write_bytes(b'bad ELF')
-        with patch.object(run, 'CACHE', None), self.assertRaises(RuntimeError):
+        with patch.object(run, 'CACHE', None, create=True), self.assertRaises(RuntimeError):
             self.retain()
         self.assertEqual((self.run/'functions.tsv.gz').read_bytes(), self.source)
         self.assertFalse((self.run/'compiled-calls.tsv.gz').exists())

@@ -5,7 +5,7 @@ belong to the removed instructions; JIT objects supply their own records.
 """
 from bisect import bisect_left, bisect_right
 import struct
-from tools.aot.elf import ELF, RELA, XINDEX, ordinary_index
+from tools.aot.elf import ELF, RELA, XINDEX, ordinary_index, object_input
 from tools.aot.x86 import instruction_biases, relative_branches, relax_branches
 from tools.aot.alternatives import contains, erase_replacements, retired_replacements
 
@@ -446,12 +446,13 @@ def replace_entry_table(image, entry_sites, replaced):
             image.symbol_sections[index] = section
 
 
-def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtime_captures=None):
+def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtime_captures=None, loaded_inputs=None):
     """entries: native symbol name -> JIT object path; returns replaced names.
 
     Aliases share the same new body. Native entry padding stays before its
     original symbol; no native body or executable adapter remains at the entry.
     """
+    loaded_inputs = {} if loaded_inputs is None else loaded_inputs
     separate_function_sections(image, entries, decoder)
     native, by_section, names = {}, {}, {}
     for index, name, section, offset, size in image.functions():
@@ -466,7 +467,7 @@ def replace_functions(image, entries, *, record_sizes=None, decoder=None, runtim
             raise ValueError('Native function is absent or ambiguous: '+name)
         index, section, prefix, _ = choices[0]
         aliases = [body for body in by_section[section] if body[2] == prefix]
-        jit = ELF(path)
+        jit = object_input(path, loaded_inputs)
         roots = [(i, s, o, size) for i, n, s, o, size in jit.functions() if n == name]
         if len(roots) != 1 or roots[0][2] != 0:
             raise ValueError('JIT object must define its original function at offset zero: '+name)

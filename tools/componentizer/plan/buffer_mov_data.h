@@ -32,14 +32,8 @@ inline void emitBufferMovData(StringRef directory) {
       if (label=="__instruction")instruction=cantFail(symbol.getAddress());
       if (label=="__fixup")fixup=cantFail(symbol.getAddress());
     }
-    std::string semantic="buffer-mov-v1:"+name+";single-MOV;original-base/byte-extent;"
-      "offset<=extent&&width<=extent-offset;LFENCE-before-address;no-pointer-output;"
-      "original-flags-preserved;invalid-window=no-access;"+
-      std::string(store?"store:no-fault-recovery,result=0-or-u64-minus1;":
-        "load:EX_TYPE_UACCESS,value+u32-status;invalid=value0,status1;")+
-      (seed?"fault-seed=selected-address;":"fault-seed=zero;");
+
     header+="#define EBPFOS_"+name+"_NATIVE { "+cBytes(bytes)+" }\n";
-    header+="#define EBPFOS_"+name+"_SHA256 { "+cBytes(digest(semantic))+" }\n";
     if (!store)header+="#define EBPFOS_"+name+"_INSN "+std::to_string(instruction)+"\n"+
         "#define EBPFOS_"+name+"_FIXUP "+std::to_string(fixup)+"\n";
   }

@@ -5,7 +5,6 @@ from functools import partial
 from tools.common import run_logged
 from tools import toolchain
 import argparse
-import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -106,8 +105,8 @@ def test_guest(guest_arguments):
     summary = dict(differential_cases=128, mismatches=0, vcpus=4,
         canonical_admission=True, source_body_execution=False, wk_admission_delta=None,
         verifier_rules_and_limits_unchanged=True,
-        plugin_sha256=hashlib.sha256(args.plugin.read_bytes()).hexdigest(),
-        image=str(args.image.resolve()), image_sha256=hashlib.sha256(args.image.read_bytes()).hexdigest(),
+
+        image=str(args.image.resolve()),
         native_image=str(CANONICAL/'image.bzImage'))
     (out/'control-summary.json').write_text(json.dumps(summary, indent=2)+'\n')
     print(json.dumps(summary))

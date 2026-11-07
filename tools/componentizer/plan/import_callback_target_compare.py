@@ -3,7 +3,6 @@
 import argparse
 import collections
 import csv
-import hashlib
 from pathlib import Path
 import re
 import subprocess
@@ -74,13 +73,12 @@ def main(argv=None):
             rows.append({key: member[key] for key in
                          ("consumer", "provider", "callee", "pointee", "member", "alias")} |
                         {"kind": kind, "target": name, "depth": depth, "status": status,
-                         "consumer_sha256": hashlib.sha256(left.encode()).hexdigest() if left else "",
-                         "provider_sha256": hashlib.sha256(right.encode()).hexdigest() if right else ""})
+                         })
             if kind == "typedef" and status == "definition_match" and depth < 2:
                 for nested_kind, nested_name in NAMED.findall(left):
                     pending.append((nested_kind, nested_name, depth + 1))
     fields = ("consumer", "provider", "callee", "pointee", "member", "alias",
-              "kind", "target", "depth", "status", "consumer_sha256", "provider_sha256")
+              "kind", "target", "depth", "status")
     with (args.out / "callback-target-checks.tsv").open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields, delimiter="\t",
                                 lineterminator="\n")

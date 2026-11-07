@@ -35,7 +35,7 @@ def verifier_image_label(run):
         with gzip.open(path, 'rt') as stream: identity = json.load(stream)
         if identity.get('kernel_build'):
             image = identity['input']['image.bzImage']
-            label = f'Canonical LLVM 18.1.3 IR; Linux L1 verifier, image SHA256 `{image[:12]}` KVM, limits unchanged. '
+            label = f'Canonical LLVM 18.1.3 IR; Linux L1 verifier, image `{image[:12]}` KVM, limits unchanged. '
     note = verifier_limitation(run, identity)
     return label + (note['text']+' ' if note else '')
 

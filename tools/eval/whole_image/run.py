@@ -7,7 +7,6 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import csv
 from datetime import datetime, timezone
 import gzip
-import hashlib
 import io
 import json
 import os
@@ -38,7 +37,6 @@ NATIVE_SET = None
 NATIVE_REGISTRY = None
 FROZEN_STAGES = None
 BPF_CPU = None
-CACHE = None
 NATIVE_PREPARATION_SET = None
 PRESERVE_SOURCE_BODIES = True
 PREPARATION_LINKER_MAP = None
@@ -80,10 +78,8 @@ PLUGINS = [
 ]
 
 
-def digest(path):
-    with Path(path).open('rb') as stream:
-        return hashlib.file_digest(stream, 'sha256').hexdigest()
-
+def file_path(path):
+    return str(Path(path).resolve())
 
 def image_btf():
     return KERNEL_BUILD/'vmlinux' if KERNEL_BUILD else CANONICAL/'vmlinux.btf'
@@ -188,66 +184,25 @@ def configure_image(args, identity=None):
     if identity is not None:
         if PRESERVE_SOURCE_BODIES!=bool(identity.get('preserve_source_bodies')):
             raise RuntimeError('resume requires the recorded source-body preparation recipe')
-        if PREPARATION_LINKER_MAP is not None and digest(PREPARATION_LINKER_MAP)!=identity['input'].get('linker.map'):
+        if PREPARATION_LINKER_MAP is not None and file_path(PREPARATION_LINKER_MAP)!=identity['input'].get('linker.map'):
             raise RuntimeError('resume requires the recorded preparation linker map')
         # Numeric KOperation IDs in completed objects belong to this BTF/image.
         # Changing the image requires compilation, not replaying stale objects.
         for name, path in [('vmlinux.btf', image_btf()), ('image.bzImage', image_binary())]:
-            if digest(path) != identity['input'][name]:
+            if file_path(path) != identity['input'][name]:
                 raise RuntimeError('resume requires the recorded descriptor BTF and image; recompile for a different kernel')
         recorded = identity['input'].get('native-set.def')
-        if (digest(NATIVE_SET) if NATIVE_SET else None) != recorded:
+        if (file_path(NATIVE_SET) if NATIVE_SET else None) != recorded:
             raise RuntimeError('resume requires the recorded native-set list; use a fresh preparation for changed native entries')
-        if (digest(NATIVE_PREPARATION_SET) if NATIVE_PREPARATION_SET else None) != identity['input'].get('native-preparation.def'):
+        if (file_path(NATIVE_PREPARATION_SET) if NATIVE_PREPARATION_SET else None) != identity['input'].get('native-preparation.def'):
             raise RuntimeError('resume requires the recorded global preparation boundary')
         inline = native_inline_ir()
-        if identity['input'].get('native-inline.bc') != (digest(inline) if inline else None):
+        if identity['input'].get('native-inline.bc') != (file_path(inline) if inline else None):
             raise RuntimeError('resume requires the recorded original inline bodies; recompile after changing them')
 
 
 def source_key():
-    try:
-        return _source_key()
-    except FileNotFoundError as error:
-        raise PreparationInputsMissing([Path(error.filename)]) from error
-
-
-def _source_key():
-    h = hashlib.sha256()
-    sources = [p for p in TOOLS.rglob('*') if p.suffix in {'.c', '.cpp', '.h'}]
-    # The linker also compiles this implementation outside componentizer.
-    # Its build recipe already hashes both files; the watcher must see them
-    # before that recipe can rebuild and invalidate affected preparations.
-    sources += [ROOT/'tools/componentizer/btf'/name for name in ('btf_model.cpp', 'btf_model.h')]
-    sources += [TOOLS/'scope/prepare.py', TOOLS/'scope/argument_preparation.py',
-                ROOT/'runtime/link/pipeline.py']
-    for p in sorted(sources):
-        h.update(str(p.relative_to(ROOT)).encode()); h.update(p.read_bytes())
-    for p in sorted(CODE.glob('*.py')): h.update(p.read_bytes())
-    if NATIVE_SET:
-        h.update(digest(NATIVE_SET).encode())
-        if NATIVE_PREPARATION_SET:
-            h.update(digest(NATIVE_PREPARATION_SET).encode())
-        inline = native_inline_ir()
-        if inline:
-            h.update(digest(inline).encode())
-    # Assembly input preparation is outside this directory. Its retained
-    # source objects restore relocation/constant metadata lost by stripped
-    # extents; changed preparation must reach the next image snapshot.
-    for p in [ROOT/'experiments/p-asm-files'/name for name in ('prepare-batch.py','rebind-objects.cpp','image_input.py')]:
-        h.update(p.read_bytes())
-    catalog = ROOT/'experiments/p-asm-files/canonical-catalog.csv'
-    if catalog.is_file(): h.update(catalog.read_bytes())
-    assembly_objects=CANONICAL/'assembly-source-objects.tar.gz'
-    if assembly_objects.exists():h.update(digest(assembly_objects).encode())
-    for p in [image_btf(), image_binary(), libbpf_archive(), *[CANONICAL/name for name in
-            ['linked-ir.bc','vmlinux.btf','linker.map']]]:
-        h.update(digest(p).encode())
-    env = environment()
-    for name in ('P_X86_TABLE', 'EBPFOS_ASM_FILES_FEATURES'):
-        h.update(name.encode())
-        if name in env: h.update(digest(Path(env[name])).encode())
-    return h.hexdigest()
+    return subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
 
 
 def packed(path, data):
@@ -256,32 +211,7 @@ def packed(path, data):
 
 
 def packed_compiler_output(path, data, share=False):
-    """Reuse the cache's validated compression of this actual compiled output."""
-    if CACHE is None:
-        return packed(path, data)
-    from cache import InvalidBlob
-    identity = CACHE.blob(data)
-    def preserve_raw():
-        CACHE.atomic(path, lambda temporary: temporary.write_bytes(gzip.compress(data, compresslevel=6)))
-    if not CACHE.path('blobs', identity, '.gz').is_file():
-        return preserve_raw()
-    try:
-        body = CACHE.read_packed_blob(identity)
-    except (InvalidBlob, FileNotFoundError):
-        # The producer's real bytes are available here. Preserve damaged
-        # cache evidence and repair it; never substitute an older output.
-        try:
-            body = CACHE.read_packed_blob(CACHE.blob(data))
-        except (InvalidBlob, FileNotFoundError):
-            return preserve_raw()
-    if share:
-        # These files become later compilation and guest inputs. Node-cache
-        # eviction must not remove them; replace any old symlink atomically.
-        CACHE.atomic(path, lambda temporary: temporary.write_bytes(body))
-        return
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(body)
-
+    packed(path, data)
 
 def packed_rows(path, rows):
     """Publish large per-function rows without retaining the encoded table."""
@@ -317,75 +247,11 @@ def cached_command(kind, argv, log, inputs, outputs, env=None, timeout=None, inp
 
 
 def _cached_command(kind, argv, log, inputs, outputs, env=None, timeout=None, input_bytes=None, dependencies=(), defer_outputs=False):
-    """Hash actual pass inputs/binaries, not a whole compiler-source revision."""
-    if CACHE is None: return invoke(argv, log, env, timeout, input_bytes)
-    from cache import content, key
-    argv = list(map(str, argv))
-    names = {str(path):'$INPUT:'+label for label,path in inputs.items()}
-    names.update({str(path):'$OUTPUT:'+label for label,path in outputs.items()})
-    def normalized(arg):
-        if arg in names: return names[arg]
-        if arg.startswith('-load-pass-plugin='): return '-load-pass-plugin='+Path(arg.split('=',1)[1]).name
-        return arg
-    binaries = [Path(shutil.which(argv[0]) or argv[0]), *map(Path, dependencies)]
-    binaries += [Path(arg.split('=',1)[1]) for arg in argv if arg.startswith('-load-pass-plugin=')]
-    settings = {}
-    for name,value in (env or {}).items():
-        if name.startswith(('EBPFOS_', 'P_X86_')):
-            settings[name] = normalized(value)
-            if value not in names and Path(value).is_file(): settings[name] = CACHE.file(value)
-    recipe = dict(kind=kind, argv=[normalized(arg) for arg in argv],
-                  inputs={label:CACHE.file(path) for label,path in inputs.items()},
-                  binaries={str(p) if p not in dependencies else p.name:CACHE.file(p) for p in binaries},
-                  context=({name:value for name, value in CACHE.context.items()
-                            if name not in ('image', 'libbpf')}
-                           if kind.startswith('lower/') or kind in {'link/source', 'link/driver', 'link/codegen'}
-                           else CACHE.context), environment=settings,
-                  stdin=content(input_bytes) if input_bytes is not None else None)
-    recipe['argv'][0] = Path(argv[0]).name
-    # Build paths differ between runs; binaries are identified by content.
-    recipe['binaries'] = [(p.name,CACHE.file(p)) for p in binaries]
-    expected = {str(p):CACHE.file(p) for p in [*inputs.values(), *binaries]}
-    def unchanged():
-        return all(CACHE.file(path)==identity for path,identity in expected.items())
-    def materialized_invoke(*args):
-        for path in inputs.values(): CACHE.materialize(path)
-        return invoke(*args)
-    legacy = dict(recipe, context=CACHE.context)
-    if (legacy != recipe and CACHE.read(key(recipe)) is None
-            and CACHE.read(key(legacy)) is not None):
-        result = CACHE.command(legacy, argv, log, outputs, materialized_invoke, env, timeout,
-                               input_bytes, unchanged, defer_outputs=defer_outputs)
-        # command validated/restored the old receipt (or repaired a bad blob).
-        # Publish its alias only for this exact current consumed-input recipe.
-        saved = CACHE.read(key(legacy))
-        if saved is not None and unchanged(): CACHE.put(key(recipe), *saved)
-        return result
-    return CACHE.command(recipe, argv, log, outputs, materialized_invoke, env, timeout,
-                         input_bytes, unchanged, defer_outputs=defer_outputs)
-
+    return invoke(argv, log, env, timeout, input_bytes)
 
 def undefined_symbols(object_bytes, object_path, log):
     """Reuse the real ELF symbol query before materializing a warm leaf."""
-    from cache import content, key
     tool = Path(shutil.which('llvm-nm-18'))
-    recipe = dict(kind='leaf-undefined-symbols', object=content(object_bytes),
-                  tool=CACHE.file(tool) if CACHE is not None else digest(tool),
-                  # llvm-nm consumes the ELF and its shared LLVM library;
-                  # guest image/BTF context belongs to the later load key.
-                  context={name:CACHE.context[name] for name in ('llvm',)
-                           if name in CACHE.context} if CACHE is not None else {},
-                  flags=['--undefined-only'])
-    identity = key(recipe)
-    if CACHE is not None:
-        saved = CACHE.read(identity)
-        if saved is not None:
-            _, payload = saved
-            Path(log).parent.mkdir(parents=True, exist_ok=True)
-            Path(log).write_bytes(payload['log.gz'])
-            CACHE.count('leaf_symbols', True)
-            return payload['stdout'].decode()
-        CACHE.count('leaf_symbols', False)
     object_path = Path(object_path)
     object_path.parent.mkdir(parents=True, exist_ok=True)
     object_path.write_bytes(object_bytes)
@@ -396,9 +262,6 @@ def undefined_symbols(object_bytes, object_path, log):
     if measured.returncode:
         raise subprocess.CalledProcessError(measured.returncode, argv,
                                             measured.stdout, measured.stderr)
-    if CACHE is not None and CACHE.file(tool) == recipe['tool']:
-        CACHE.put(identity, dict(kind='leaf-undefined-symbols', recipe=recipe),
-                  {'stdout': measured.stdout, 'log.gz': Path(log).read_bytes()})
     # Stderr remains evidence, rather than becoming an apparent undefined
     # symbol and changing the existing stdout-only leaf-routing decision.
     return measured.stdout.decode()
@@ -443,7 +306,7 @@ def prepare_scope_source(args, build, run, source):
                                     'build-callx', build/'scope-callx'])
     packed(run/'compiler/scope-callx.gz', (build/'scope-callx').read_bytes())
     packed(run/'scope/compiler.json.gz', json.dumps(dict(
-        tool='scope-callx', sha256=digest(build/'scope-callx'))).encode())
+        tool='scope-callx', path=file_path(build/'scope-callx'))).encode())
     result = prepare_c(source, build/'scope-callx', build/'scope', command)
     report = result['report']
     packed(run/'scope'/(report.name+'.gz'), report.read_bytes())
@@ -463,7 +326,7 @@ def prepare_scope_arguments(args, build, run, source):
             command('build-scope-arguments', ['python3', str(ROOT / 'tools/compiler.py'), 'scope', 'build', build/'scope-arguments'])
         packed(run/'compiler/scope-arguments.gz', (build/'scope-arguments').read_bytes())
         packed(run/'scope/arguments-compiler.json.gz', json.dumps(dict(
-            tool='scope-arguments', sha256=digest(build/'scope-arguments'))).encode())
+            tool='scope-arguments', path=file_path(build/'scope-arguments'))).encode())
         result = prepare_arguments(option, source, image_btf(), build/'scope-arguments',
                                    build/'scope', command)
         packed(run/'scope'/(result['report'].name+'.gz'), result['report'].read_bytes())
@@ -520,15 +383,7 @@ def inventory_table(build, source, directory, log, kind):
     """Reuse the reader's exact table; output directories do not affect its IR."""
     reader = build/'units'
     argv = [reader, '--input', source, '--out', directory, '--inventory']
-    if CACHE is None:
-        result = invoke(argv, log)
-    else:
-        recipe = dict(kind=kind, input=CACHE.file(source), reader=CACHE.file(reader),
-                      options=['--inventory'], context=CACHE.context)
-        result = CACHE.command(recipe, argv, log,
-            {'inventory':directory/'functions-0.tsv'}, invoke,
-            validate=lambda: CACHE.file(source)==recipe['input'] and
-                             CACHE.file(reader)==recipe['reader'])
+    result = invoke(argv, log)
     return result
 
 
@@ -623,25 +478,11 @@ def stages(build, source, work):
 
 
 def lower(build, source, work, logdir, planned=None, stage_complete=None, *, combine=False):
-    if planned is None: planned = stages(build, source, work)
-    intermediates = [work/(name+'.bc') for name, _, _ in planned]
-    try:
-        if combine and planned and stage_complete is None:
-            result = lower_pipeline(build, source, work, logdir, planned)
-        else:
-            result = lower_stages(build, source, work, logdir, planned, stage_complete)
-        if CACHE is not None and result[2] is not None:
-            # These are consumed by the existing compilation/preparation
-            # callers. Earlier cache hits need only their validated hashes.
-            if planned:
-                CACHE.materialize(work/'types.bc')
-                CACHE.materialize(final_lowered_unit(work, planned))
-            CACHE.materialize(result[2])
-        return result
-    finally:
-        if CACHE is not None:
-            CACHE.discard_deferred([source, *intermediates, work/'program.o'])
-
+    if planned is None:
+        planned = stages(build, source, work)
+    if combine and planned and stage_complete is None:
+        return lower_pipeline(build, source, work, logdir, planned)
+    return lower_stages(build, source, work, logdir, planned, stage_complete)
 
 def final_lowered_unit(work, planned):
     """Retain the IR actually passed to codegen, including late checked edges."""
@@ -697,8 +538,7 @@ def lower_pipeline(build, source, work, logdir, planned):
         command = ['opt-18', *['-load-pass-plugin='+str(build/(p+'.so')) for p in plugins],
                    '-passes='+passes, current, '-o', output]
         log = logdir/(group[-1][0]+'-pipeline.gz')
-        if CACHE is not None:
-            CACHE.materialize(current)
+        pass
         try:
             rc, text = invoke(command, log, lowering_environment(
                 build, ','.join(passes for _, _, passes in group)), timeout=None)
@@ -743,19 +583,8 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
             if row.get('compiler_stage') != 'native_entry'}; lock = threading.Lock()
     cached = frozenset(rows)
     from scratch import unit_directory
-    work = unit_directory(build, CACHE.root if CACHE is not None else None)
+    work = unit_directory(build)
     names = {int(r['id']): r['function'] for r in inventory}
-    extraction_key = None; source_units = {}
-    outcomes = None
-    if CACHE is not None:
-        from cache import key
-        import importlib
-        import compile_results
-        outcomes = importlib.reload(compile_results).CompileResults(sys.modules[__name__], build)
-        extraction_key = key(dict(kind='extraction', input=CACHE.file(prepared),
-            reader=CACHE.file(build/'units'), inventory=inventory, limit=limit, context=CACHE.context))
-        prior = CACHE.read(extraction_key)
-        if prior: source_units = prior[0]['units']
     def compile_one(index, extracted_bytes=None):
         folder = work/str(index)
         source = work/f'{index}.bc'
@@ -763,36 +592,18 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
         created_source = extracted_bytes is None
         logdir = run/'compile'/str(index)
         try:
-            input_hash = None
-            if CACHE is not None:
-                input_hash = CACHE.blob(source.read_bytes() if extracted_bytes is None else extracted_bytes)
-                with lock: source_units[str(index)] = input_hash
-            row = outcomes.restore(input_hash,index,names[index],run) if outcomes is not None else None
-            if row is None:
-                folder.mkdir(exist_ok=True); created_folder = True
-                resumed = outcomes.resume(input_hash, folder, logdir) if outcomes is not None else None
-                if resumed is None and extracted_bytes is not None:
-                    source.write_bytes(extracted_bytes); created_source = True
-                if outcomes is not None and outcomes.checkpoint is not None:
-                    actual_source, planned = resumed if resumed is not None else (source, outcomes.stages)
-                    stage, text, obj = lower(build, actual_source, folder, logdir, planned,
-                                            outcomes.capture_prefix(input_hash, logdir))
-                else:
-                    stage, text, obj = lower(build, source, folder, logdir)
-                row = dict(id=index, function=names[index], compiled=bool(obj), compiler_stage=stage,
-                           compiler_message=message(text), instructions=None, admitted=False, verification='pending',
-                           shared_state_external=True)
-                if input_hash: row['input_ir_hash'] = input_hash
-                object_bytes = unit_bytes = None
-                if obj:
-                    row['instructions'] = instruction_count(obj, names[index])
-                    object_bytes = obj.read_bytes()
-                    unit_bytes = final_lowered_unit(folder, stages(build, None, None)).read_bytes()
-                    packed_compiler_output(run/'objects'/f'{index}.o.gz', object_bytes, share=True)
-                    packed_compiler_output(run/'units'/f'{index}.bc.gz', unit_bytes, share=True)
-                if outcomes is not None:
-                    logs = {path.name:path.read_bytes() for path in logdir.glob('*.gz')}
-                    outcomes.save(row,object_bytes,unit_bytes,logs)
+            folder.mkdir(exist_ok=True); created_folder = True
+            if extracted_bytes is not None:
+                source.write_bytes(extracted_bytes); created_source = True
+            stage, text, obj = lower(build, source, folder, logdir)
+            row = dict(id=index, function=names[index], compiled=bool(obj), compiler_stage=stage,
+                       compiler_message=message(text), instructions=None, admitted=False,
+                       verification='pending', shared_state_external=True)
+            if obj:
+                row['instructions'] = instruction_count(obj, names[index])
+                packed_compiler_output(run/'objects'/f'{index}.o.gz', obj.read_bytes(), share=True)
+                packed_compiler_output(run/'units'/f'{index}.bc.gz',
+                    final_lowered_unit(folder, stages(build, None, None)).read_bytes(), share=True)
             with lock:
                 rows[index] = row
                 if len(rows) % 100 == 0: print(f'compiled attempts {len(rows)}/{len(inventory)}; emitted {sum(r["compiled"] for r in rows.values())}', flush=True)
@@ -822,29 +633,17 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
                 failed.append(future)
                 stop_readers()
 
-    def submit(index, source_hash=None):
+    def submit(index):
         with lock:
             if failed:
                 failed[0].result()
-        data = CACHE.read_blob(source_hash) if source_hash is not None else None
-        future = compilers.submit(compile_one, index, data)
+        future = compilers.submit(compile_one, index)
         future.add_done_callback(completed)
         with lock:
             futures.append(future)
 
     with ThreadPoolExecutor(max_workers=jobs) as compilers:
         futures = []
-        if extraction_key and prior:
-            CACHE.count('extraction',True)
-            for index in names:
-                if index in cached: continue
-                # Validate the saved extracted input in memory. A terminal
-                # hit needs neither an IR file nor a working directory; only
-                # a miss materializes the actual input for compiler tools.
-                submit(index, source_units[str(index)])
-            for f in as_completed(futures): f.result()
-            CACHE.snapshot()
-            return rows
         def shard(index):
             # LLVMContext keeps uniqued cloned debug metadata until destroyed.
             # Fresh readers bound that growth; reparsing costs seconds rather
@@ -892,10 +691,6 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
         with thread_map(shard, range(shards), jobs=shards, futures=True) as completed_shards:
             for f in completed_shards: f.result()
         for f in as_completed(futures): f.result()
-    if extraction_key:
-        CACHE.count('extraction',False)
-        CACHE.put(extraction_key,dict(kind='extraction',units=source_units))
-        CACHE.snapshot()
     return rows
 
 
@@ -920,15 +715,7 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
     Reachability = importlib.reload(importlib.import_module('reachability')).Reachability
     reach = Reachability(graph)
     out = build/'loads'; out.mkdir(exist_ok=True)
-    outcomes = None
-    if CACHE is not None:
-        # The sole watcher reloads run at its completed replay boundary.
-        # Refresh these stateless helpers too: an already imported class
-        # otherwise retains its earlier API and cache exception type.
-        import importlib
-        import preparation_results
-        importlib.reload(importlib.import_module('compile_results'))
-        outcomes = importlib.reload(preparation_results).PreparationResults(sys.modules[__name__], build)
+    pass
     def assemble(index):
         row = rows[index]
         if not row['compiled']:
@@ -1008,26 +795,6 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
             object_bytes = gzip.decompress((run/'objects'/f'{index}.o.gz').read_bytes())
             standalone = not undefined_symbols(object_bytes, unit_object, logs/'symbols.gz').strip()
             created_folder = folder.exists()
-        preparation_key = None
-        failure_keys = None
-        if outcomes is not None:
-            from cache import content
-            if standalone:
-                if source_bytes is None:
-                    source_bytes = gzip.decompress((run/'units'/f'{index}.bc.gz').read_bytes())
-                input_hash = content(source_bytes)
-            else:
-                input_hash = CACHE.file(prepared)
-            preparation_key = outcomes.identity(input_hash, row['function'], members, standalone)
-            if outcomes.restore(preparation_key, index, run):
-                row.update(verification='ready', preparation_cached=True,
-                           preparation_cache_key=preparation_key)
-                if created_folder: shutil.rmtree(folder)
-                return
-            failure_keys = outcomes.failure_identities(input_hash, row['function'], members, standalone)
-            if outcomes.restore_failure(failure_keys, index, run, row):
-                if created_folder: shutil.rmtree(folder)
-                return
         if not created_folder: folder.mkdir(exist_ok=True)
         if standalone:
             # Use the real compiled leaf, or retain ordinary unresolved symbols
@@ -1075,15 +842,9 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
                 object_bytes = obj.read_bytes()
                 packed_compiler_output(run/'load-objects'/f'{index}.o.gz', object_bytes, share=True)
                 row['verification'] = 'ready'
-                if outcomes is not None:
-                    outcomes.save(preparation_key, object_bytes,
-                                  {path.name:path.read_bytes() for path in logs.glob('*.gz')})
             else:
                 row.update(verification='link_failure', verifier_class='linked_'+stage, verifier_message=message(text))
                 failure_stage = stage
-        if outcomes is not None and row['verification'] == 'link_failure':
-            outcomes.save_failure(failure_keys, failure_stage, row,
-                                  {path.name:path.read_bytes() for path in logs.glob('*.gz')})
         shutil.rmtree(folder)
     selected_indices = tuple(rows if indices is None else indices)
     from tools.eval.whole_image.work_pool import results as work_results
@@ -1217,18 +978,7 @@ echo WK_COMPLETE
     with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as archive:
         contents = {m.name.removeprefix('./'): archive.extractfile(m).read() for m in archive if m.isfile()}
         results = completed_load_records(contents, indices)
-        if CACHE is not None:
-            from cache import verdict_key
-            from verdict_protocol import VerdictProtocols
-            context = (CACHE.context['image'], CACHE.context['btf'], CACHE.file(build/'loader'),
-                       load_protocol(run, cpus=cpus, memory_mb=GUEST_MEMORY_MB))
-            protocols = VerdictProtocols(run, context[3])
-            context = (*context[:3], protocols.full)
-            for index in results:
-                obj = gzip.decompress((run/'load-objects'/f'{index}.o.gz').read_bytes())
-                identity = verdict_key(obj,*context[:3],protocols.for_object(obj, index))
-                CACHE.save_verdict(identity,{kind:contents[f'{index}.{kind}'] for kind in ('json','verifier','libbpf')},
-                                   dict(run=str(run),archive=f'{number}.tar.gz',load_id=index))
+        pass
     missing = sorted(set(indices)-results.keys())
     if missing:
         packed(run/'kvm'/f'{number}.missing.json.gz', json.dumps(dict(
@@ -1291,48 +1041,14 @@ def load_protocol(run, cpus=4, memory_mb=GUEST_MEMORY_MB):
                     guest_memory_mb=memory_mb)
     fields = run/'field-authority.tsv.gz'
     if fields.is_file():
-        protocol['field_authority_sha256'] = hashlib.sha256(gzip.decompress(fields.read_bytes())).hexdigest()
+        protocol['field_authority'] = str(fields.resolve())
     return protocol
 
 
 def verify_all(build, run, indices, rows, jobs, batch_size, guest_jobs=None):
     pending = list(indices)
     keys = {}; reused = {}; objects = {}
-    if CACHE is not None:
-        from cache import read_verdict, write_packed_records
-        from verdict_protocol import VerdictProtocols
-        context = (CACHE.context['image'], CACHE.context['btf'], CACHE.file(build/'loader'),
-                   load_protocol(run, memory_mb=GUEST_MEMORY_MB))
-        protocols = VerdictProtocols(run, context[3])
-        context = (*context[:3], protocols.full)
-        object_protocols = {}
-        for index in pending:
-            obj = gzip.decompress((run/'load-objects'/f'{index}.o.gz').read_bytes())
-            protocol = protocols.for_object(obj, index)
-            object_protocols[str(index)] = protocol
-            previous = None if 'linked_field_authority_sha256' in protocol else context[3]
-            identity, saved = read_verdict(CACHE,obj,*context[:3],protocol,previous); keys[index] = identity
-            from cache import content
-            objects[str(index)] = content(obj)
-            if saved:
-                record, payload, packed_record = saved
-                reused[index] = packed_record
-                measured = json.loads(payload['json'])
-                apply_verdict(rows[index],measured,payload['verifier'].decode(errors='replace'),
-                              payload['libbpf'].decode(errors='replace'))
-                rows[index].update(verdict_cached=True,verdict_cache_key=identity,
-                                   verdict_cache_origin=record['origin'])
-                if record.get('measurement_limit'):
-                    rows[index]['verdict_cache_measurement_limit'] = record['measurement_limit']
-                    CACHE.count('stock_load_limited', True)
-            CACHE.count('stock_load',saved is not None)
-        if reused: write_packed_records(run/'kvm/cached.tar.gz',reused)
-        packed(run/'verdict-cache-inputs.json.gz',json.dumps(dict(objects=objects,
-            image=context[0],btf=context[1],loader=context[2],protocol=context[3],
-            object_protocols=object_protocols)).encode())
-        pending = [index for index in pending if index not in reused]
-        print(f'stock verdict cache: {len(reused)} reused; {len(pending)} need KVM',flush=True)
-        CACHE.snapshot()
+    pass
     for attempt in range(2):
         size = batch_size if not attempt else 1
         batches = [pending[i:i+size] for i in range(0, len(pending), size)]
@@ -1348,13 +1064,13 @@ def verify_all(build, run, indices, rows, jobs, batch_size, guest_jobs=None):
                     continue
                 for index, measured in results.items():
                     raw = measured.pop('verifier_log'); libbpf = measured.pop('libbpf_log')
-                    if CACHE is not None: rows[index]['verdict_cache_key'] = keys[index]
+                    pass
                     apply_verdict(rows[index], measured, raw, libbpf)
                     completed.add(index)
                 print(f'KVM batch complete; admitted {sum(r["admitted"] for r in rows.values())}', flush=True)
         pending = [index for index in pending if index not in completed]
         if not pending:
-            if CACHE is not None: CACHE.snapshot()
+            pass
             return
         if not attempt: print(f'retry {len(pending)} loaders missing records in individual guests', flush=True)
     raise RuntimeError(f'loaders still missing records after individual guest retry: {pending}')
@@ -1423,7 +1139,7 @@ def require_preparation_inputs():
 
 
 def run_once(args):
-    global FROZEN_STAGES, CACHE
+    global FROZEN_STAGES
     if not getattr(args, 'limit', 0) and not getattr(args, 'functions_file', None) and not getattr(args, 'compiler_snapshot', None):
         from tools.eval.whole_image.component_census import run_from_args
         run_from_args(args)
@@ -1457,31 +1173,11 @@ def run_once(args):
         if inline:
             inline_input = native_inline_ir(build)
             capture_native_inline(run, inline_input)
-    from cache import Cache
-    CACHE = Cache(ROOT/'results/wk-cache',run)
     env = environment()
-    CACHE.context = dict(image=digest(image_binary()),btf=digest(image_btf()),
-        ir=digest(CANONICAL/'linked-ir.bc'),source_btf=digest(CANONICAL/'vmlinux.btf'),
-        source_table=digest(Path(env['P_X86_TABLE'])) if 'P_X86_TABLE' in env else None,
-        features=digest(Path(env['EBPFOS_ASM_FILES_FEATURES'])) if 'EBPFOS_ASM_FILES_FEATURES' in env else None,
-        libbpf=digest(libbpf_archive()),
-        llvm=digest(Path(subprocess.check_output(['llvm-config-18','--libdir'],text=True).strip())/'libLLVM.so'))
-    if PRESERVE_SOURCE_BODIES:CACHE.context['preserve_source_bodies']=True
-    if PREPARATION_LINKER_MAP is not None:CACHE.context['preparation_linker_map']=digest(PREPARATION_LINKER_MAP)
-    if native_input:
-        CACHE.context['native_set'] = digest(native_input)
-        if NATIVE_PREPARATION_SET:
-            CACHE.context['native_preparation_set'] = digest(preparation_input)
-    if inline_input:
-        CACHE.context['native_inline'] = digest(inline_input)
     print(f'run {run}; compiler '+('snapshot '+str(snapshot) if snapshot else 'source '+key[:12]),flush=True)
     if snapshot:
         from single_pass_benchmark import restore
         FROZEN_STAGES = restore(build,snapshot,getattr(args,'plugin_replacements',{}))
-        from cache import key as cache_key
-        key = cache_key(dict(compiler={p.name:digest(p) for p in build.iterdir() if p.is_file()},
-                             context=CACHE.context,stages=FROZEN_STAGES))
-        print(f'frozen compiler artifacts {key[:12]}',flush=True)
     else: build_all(build, run, args.jobs)
     if getattr(args, 'verifier_scope', []):
         from componentizer.scope.prepare import direct_stages
@@ -1497,12 +1193,12 @@ def run_once(args):
     if rc: raise RuntimeError('source debug names: '+names[-2000:])
     packed(run/'function-debug-names.tsv.gz', names.encode())
     linker_map = preparation_linker_map(snapshot)
-    identities = {name: digest(CANONICAL/name) for name in ['linked-ir.bc', 'vmlinux.btf', 'image.bzImage']}
+    identities = {name: file_path(CANONICAL/name) for name in ['linked-ir.bc', 'vmlinux.btf', 'image.bzImage']}
     for name, variable in [('p-source-table.tsv', 'P_X86_TABLE'), ('feature-bits.tsv', 'EBPFOS_ASM_FILES_FEATURES')]:
-        if variable in env: identities[name] = digest(Path(env[variable]))
-    if linker_map is not None: identities['linker.map'] = digest(linker_map)
+        if variable in env: identities[name] = file_path(Path(env[variable]))
+    if linker_map is not None: identities['linker.map'] = file_path(linker_map)
     identities['source_btf'] = identities['vmlinux.btf']
-    identities.update({'vmlinux.btf': digest(image_btf()), 'image.bzImage': digest(image_binary())})
+    identities.update({'vmlinux.btf': file_path(image_btf()), 'image.bzImage': file_path(image_binary())})
     if not KERNEL_BUILD:
         packed(run/'verifier-limitation.json.gz', json.dumps(dict(
             image=identities['image.bzImage'],
@@ -1511,15 +1207,15 @@ def run_once(args):
                  'canonical-image verdicts do not establish upstream-stock admission.'
         )).encode())
     if native_input:
-        identities['native-set.def'] = digest(native_input)
+        identities['native-set.def'] = file_path(native_input)
         if NATIVE_REGISTRY:
-            identities['native-registry.def'] = digest(NATIVE_REGISTRY)
+            identities['native-registry.def'] = file_path(NATIVE_REGISTRY)
             packed(run/'native-registry.def.gz', NATIVE_REGISTRY.read_bytes())
         if NATIVE_PREPARATION_SET:
-            identities['native-preparation.def'] = digest(preparation_input)
+            identities['native-preparation.def'] = file_path(preparation_input)
     if inline_input:
-        identities['native-inline.bc'] = digest(inline_input)
-    compiler = {p.name: digest(p) for p in build.iterdir() if p.is_file()}
+        identities['native-inline.bc'] = file_path(inline_input)
+    compiler = {p.name: file_path(p) for p in build.iterdir() if p.is_file()}
     for p in build.iterdir():
         if p.is_file(): packed(run/'compiler'/(p.name+'.gz'), p.read_bytes())
     configuration_delta = {}
@@ -1551,7 +1247,7 @@ def run_once(args):
         prepared=restore_prepared(sys.modules[__name__],build,run,args.prepared_snapshot.resolve())
     elif reuse_snapshot:
         from single_pass_benchmark import restore_prepared
-        prepared = restore_prepared(build, run, snapshot, CACHE)
+        prepared = restore_prepared(build, run, snapshot)
     else:
         rc, text = invoke(['python3', ROOT/'experiments/p-asm-files/prepare-batch.py',
             '--out', build/'assembly-catalog.json'], run/'assembly-catalog.gz')
@@ -1576,7 +1272,7 @@ def run_once(args):
         packed(run/'assembly-inputs.json.gz', json.dumps(dict(
             original_elf_input=('results/p-asm-files-20261007.tar.gz' if
                 (ROOT/'results/p-asm-files-20261007.tar.gz').is_file() else str(CANONICAL/'image.bzImage')),
-            elf_sha256=hashlib.sha256(original_image).hexdigest(), catalog_sha256=digest(build/'assembly-catalog.json'))).encode())
+            catalog=str(build/'assembly-catalog.json'))).encode())
         del original_image
         if rc: raise RuntimeError('whole-image file assembly: '+text[-2000:])
         if assembly_source != CANONICAL/'linked-ir.bc': assembly_source.unlink()
@@ -1589,13 +1285,8 @@ def run_once(args):
         argv = [build/'units','--input',prepared,'--out',build/'prepared','--prepare']
         if PRESERVE_SOURCE_BODIES:argv+=['--preserve-source-bodies']
         if linker_map is not None: argv += ['--linker-map',linker_map]
-        if CACHE is None: rc,text = invoke(argv,run/'prepare.gz')
-        if CACHE is not None:
-            # --out names a directory, but only the derived linked unit is a result.
-            recipe = dict(kind='image/prepare',input=CACHE.file(prepared),reader=CACHE.file(build/'units'),
-                          linker_map=CACHE.file(linker_map) if linker_map is not None else None,
-                          context=CACHE.context)
-            rc,text = CACHE.command(recipe,argv,run/'prepare.gz',{'unit':build/'prepared/linked.bc'},invoke)
+        rc,text = invoke(argv,run/'prepare.gz')
+        pass
         if rc: raise RuntimeError(text)
         prepared.unlink(); prepared = build/'prepared/linked.bc'
     if reuse_snapshot or getattr(args, 'prepared_snapshot', None):
@@ -1615,7 +1306,7 @@ def run_once(args):
     elif args.limit: inventory = inventory[:args.limit]
     packed(run/'functions.tsv.gz', (build/'inventory/functions-0.tsv').read_bytes())
     packed(run/'prepared-image.json.gz', json.dumps(dict(
-        sha256=CACHE.file(prepared), context=CACHE.context,
+        path=str(prepared.resolve()),
         bytes=prepared.stat().st_size)).encode())
     rows = compile_all(build, run, prepared, inventory, args.jobs, args.limit)
     return finish_run(args, run, build, prepared, original, inventory, rows, key)
@@ -1631,7 +1322,7 @@ def record_scope_inputs(build, run, rows):
         scope_command('build-scope-arguments', ['python3', str(ROOT / 'tools/compiler.py'), 'scope', 'build', build/'scope-arguments'])
     packed(run/'compiler/scope-arguments.gz', (build/'scope-arguments').read_bytes())
     packed(run/'scope/arguments-compiler.json.gz', json.dumps(dict(
-        tool='scope-arguments', sha256=digest(build/'scope-arguments'))).encode())
+        tool='scope-arguments', path=file_path(build/'scope-arguments'))).encode())
     records = record_context(build, run, image_btf(), rows, scope_command)
     packed_rows(run/'scope/context-records.jsonl.gz', records)
     for index, row in rows.items():
@@ -1646,7 +1337,7 @@ def finish_run(args, run, build, prepared, original, inventory, rows, key):
         record_scope_inputs(build, run, rows)
     from compiled_calls import retain
     inventory = retain(sys.modules[__name__], build, run, inventory, rows)
-    if CACHE is not None: CACHE.release_completed_phase()
+    pass
     # Compilation has joined every worker. Publish its own feedback before
     # source-authority generation and load preparation/KVM can delay it.
     from retention import bundle_raw
@@ -1674,7 +1365,7 @@ def finish_run(args, run, build, prepared, original, inventory, rows, key):
     assemble_all(build, run, prepared, inventory, rows, load_jobs,indices=targets)
     indices = [i for i,r in rows.items() if r['verification'] == 'ready'and(targets is None or i in targets)]
     print(f'compiled {sum(r["compiled"] for r in rows.values())}; stock-load candidates {len(indices)}', flush=True)
-    if CACHE is not None: CACHE.release_completed_phase()
+    pass
     verify_all(build, run, indices, rows, args.jobs, args.batch_size,
                guest_jobs=getattr(args, 'guest_jobs', None))
     bundle_raw(run/'link')
@@ -1694,10 +1385,7 @@ def finish_run(args, run, build, prepared, original, inventory, rows, key):
     if not args.limit and not getattr(args, 'retain_build', False):
         from retention import prune
         for path in prune(ROOT/'results'): print(f'removed completed batch artifact {path}', flush=True)
-    if CACHE is not None:
-        metrics = CACHE.snapshot(True)
-        print(f'incremental batch seconds {metrics["elapsed_seconds"]:.1f}; {metrics["operations"]}',flush=True)
-        CACHE.close(True); CACHE.prune()
+    pass
     print(f'complete {run}', flush=True)
     if not getattr(args, 'retain_build', False): shutil.rmtree(build)
     return key
@@ -1755,7 +1443,7 @@ def recover_preparations(run, rows):
 
 def resume_loads(args):
     """Recover a completed compilation phase after a batch-driver repair."""
-    global FROZEN_STAGES, CACHE
+    global FROZEN_STAGES
     run = args.resume.resolve()
     build = ROOT/'.build/wk-whole-kernel'/run.name.removeprefix('wk-')
     with gzip.open(run/'identity.json.gz', 'rt') as stream: identity = json.load(stream)
@@ -1786,22 +1474,16 @@ def resume_loads(args):
         rows[index].update(admitted=False, verification='pending')
     shutil.rmtree(build/'loads', ignore_errors=True)
     old_driver = (build/'driver').read_bytes()
-    if (run/'compiled-calls.tsv.gz').is_file() and digest(build/'driver') == identity['compiler']['driver']:
+    if (run/'compiled-calls.tsv.gz').is_file() and file_path(build/'driver') == identity['compiler']['driver']:
         # A reporting failure after the complete compile join needs no fresh
         # driver or compiler. Restore the offline cache lease and clock too.
-        from cache import Cache
-        with gzip.open(run/'cache-metrics.json.gz', 'rt') as stream: metrics = json.load(stream)
-        with gzip.open(run/'prepared-image.json.gz', 'rt') as stream: prepared_context = json.load(stream)
-        CACHE = Cache(ROOT/'results/wk-cache', run)
-        CACHE.context = prepared_context['context']
-        CACHE.restore_accounting(metrics)
         reused = recover_preparations(run,rows.values())
         print(f'resume {run}; frozen compiler/driver retained; reuse {reused} completed preparations', flush=True)
         return finish_run(args, run, build, build/'prepared/linked.bc', original, inventory, rows, identity['source_key'])
     with gzip.open(run/'build/driver.gz', 'rt') as stream: argv = json.loads(stream.readline())['argv']
     rc, text = invoke(argv, run/'build/driver-resume.gz')
     if rc: raise RuntimeError('measurement driver rebuild: '+text)
-    if digest(build/'driver') == identity['compiler']['driver']:
+    if file_path(build/'driver') == identity['compiler']['driver']:
         reused = recover_preparations(run,rows.values())
         print(f'resume {run}; unchanged measurement driver; reuse {reused} completed preparations',flush=True)
         return finish_run(args, run, build, build/'prepared/linked.bc', original, inventory, rows, identity['source_key'])
@@ -1819,33 +1501,19 @@ def resume_loads(args):
         with gzip.open(repair, 'rt') as stream: repair_reason = json.load(stream)['reason']
     identity.setdefault('batch_repairs', []).append(dict(
         stage='load preparation', reason=repair_reason,
-        old_driver=identity['compiler']['driver'], new_driver=digest(build/'driver'),
+        old_driver=identity['compiler']['driver'], new_driver=file_path(build/'driver'),
         git=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(), raw=str(partial.relative_to(ROOT))))
-    identity['compiler']['driver'] = digest(build/'driver')
+    identity['compiler']['driver'] = file_path(build/'driver')
     identity.setdefault('measurement_protocol',dict(verifier_log_level=1))['section_layout'] = 'ordinary BPF sections'
     packed(run/'identity.json.gz', json.dumps(identity).encode())
     print(f'resume {run}; completed compiler rows {len(rows)}', flush=True)
     return finish_run(args, run, build, build/'prepared/linked.bc', original, inventory, rows, identity['source_key'])
 
 
-def restore_cached_verdict_metadata(row, inputs):
-    """Restore cache accounting and the existing object/image audit key."""
-    from cache import key
-    index = str(row['id'])
-    row.update(verdict_cached=True,verdict_cache_key=key(dict(
-        object=inputs['objects'][index],image=inputs['image'],btf=inputs['btf'],
-        loader=inputs['loader'],protocol=inputs.get('object_protocols',{}).get(index,inputs['protocol']))))
-    if row.get('errno') == 28 and row.get('stage') == 'load':
-        row['verdict_cache_measurement_limit'] = 'verifier log capacity (ENOSPC)'
-
-
 def recover_saved_load_archives(run, rows, recovered):
     """Keep complete saved cache/guest triplets without issuing new loads."""
     from retention import load_records
     eligible = {index for index,row in rows.items() if row['verification'] == 'ready'}
-    cache_inputs = None
-    if (run/'verdict-cache-inputs.json.gz').exists():
-        with gzip.open(run/'verdict-cache-inputs.json.gz','rt') as stream: cache_inputs=json.load(stream)
     for number, archive in enumerate(sorted(run.glob('interrupted-kvm-*/*.tar.gz'))):
         complete = set(); incomplete = False
         try:
@@ -1877,9 +1545,6 @@ def recover_saved_load_archives(run, rows, recovered):
             apply_verdict(rows[index],json.loads(contents['json']),
                           contents['verifier'].decode(errors='replace'),
                           contents['libbpf'].decode(errors='replace'))
-            if archive.name == 'cached.tar.gz':
-                if cache_inputs is None: raise RuntimeError('cached verdict recovery requires saved object/image inputs')
-                restore_cached_verdict_metadata(rows[index],cache_inputs)
             recovered.add(index)
 
 
@@ -1976,7 +1641,7 @@ def resume_report(args):
 
 def resume_compilation(args):
     """Finish an interrupted compile with its retained compiler and real rows."""
-    global CACHE, FROZEN_STAGES
+    global FROZEN_STAGES
     run = args.resume_compilation.resolve()
     from tools.eval.whole_image.scope_results import invalidate_context
     invalidate_context(run)
@@ -1994,20 +1659,7 @@ def resume_compilation(args):
     validate_options(args)
     from single_pass_benchmark import restore
     FROZEN_STAGES = restore(build, run, {})
-    from cache import Cache
-    CACHE = Cache(ROOT/'results/wk-cache', run)
-    CACHE.context = prepared_record['context']
-    prepared = build/'resumed-prepared.bc'
-    try:
-        prepared.write_bytes(CACHE.read_blob(prepared_record['sha256']))
-    except FileNotFoundError:
-        # The bounded cache can omit this derived input while the active
-        # build still retains its original producer output.
-        prepared = next((path for path in build.rglob('*.bc')
-                         if path.stat().st_size == prepared_record['bytes'] and
-                         CACHE.file(path) == prepared_record['sha256']), None)
-        if prepared is None:
-            raise FileNotFoundError('retained prepared compilation input is missing')
+    prepared = Path(prepared_record['path'])
     with gzip.open(run/'functions.tsv.gz', 'rt') as stream:
         inventory = list(csv.DictReader(stream, delimiter='\t'))
     original = list(csv.DictReader((build/'original/functions-0.tsv').open(), delimiter='\t'))
@@ -2022,7 +1674,6 @@ def resume_compilation(args):
 
 
 def main():
-    global CACHE
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--kernel-build', type=Path, help='explicit alternate L1 build for descriptor BTF and stock KVM; fresh runs default to the canonical image, resumes retain their recorded image')
     p.add_argument("--bpf-cpu",choices=("v3","v4"),help="BPF ISA; new L1 builds default to v4, canonical and legacy resumes to v3")
@@ -2093,9 +1744,6 @@ def main():
                 # rounds must adopt compiler fixes rather than freeze forever.
                 args.compare_stock = None
                 args.compiler_snapshot = None
-            if args.watch and not getattr(args, 'component_census_mode', False):
-                from single_pass_benchmark import pending
-                pending(args, sys.modules[__name__])
         except Exception as error:
             if isinstance(error,PreparationInputsMissing): missing_inputs = error.paths
             elif isinstance(error,FileNotFoundError) and error.filename:
@@ -2103,25 +1751,9 @@ def main():
                 if NATIVE_SET: selected.append(NATIVE_SET)
                 if Path(error.filename) in selected:
                     missing_inputs = [path for path in selected if not path.is_file()]
-            if CACHE is None:
-                # Missing or mismatching restored inputs before setup must
-                # not discard a requested recovery and start a fresh cohort.
-                resume_after_failure = args.resume
-                verification_after_failure = args.resume_verification
-            if CACHE is not None:
-                failed_run = CACHE.run
-                packed(failed_run/'batch-failure.json.gz',json.dumps(dict(
-                    failure=dict(type=type(error).__name__,message=str(error)),complete=False)).encode())
-                CACHE.close(False); CACHE = None
-                # per-function is written only after all planned KVM batches
-                # join. A report/audit failure must preserve that work rather
-                # than starting another expensive full image on a source edit.
-                if (failed_run/'per-function.jsonl.gz').is_file():
-                    args.resume_report = failed_run
-                elif (failed_run/'compiled-calls.tsv.gz').is_file():
-                    # The emitted-call join requires every terminal compile
-                    # row. Retain that completed phase across report repairs.
-                    resume_after_failure = failed_run
+            resume_after_failure = args.resume
+            verification_after_failure = args.resume_verification
+            pass
             if not args.watch: raise
             print((f'waiting for required inputs; no new run created: {error}' if missing_inputs
                    else f'batch failed; diagnostics retained: {error}'), flush=True)

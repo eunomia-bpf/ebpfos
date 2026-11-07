@@ -95,7 +95,7 @@ def publish(root,paths,row_edits,note,*,pending_whole_files=(),patch_edits=None,
 
 def _publish_reserved(root,paths,row_edits,note,*,pending_whole_files=(),patch_edits=None,coalesce_pending=False):
  """Publish selected changes after recovering any pending push."""
- from publication import locked,save,state_path,_push,digest
+ from publication import locked,save,state_path,_push,contents
  root=Path(root);patch_edits=patch_edits or{}
  with locked(root)as phase:
   state=json.loads(phase.read_text());now=time.time()
@@ -110,7 +110,7 @@ def _publish_reserved(root,paths,row_edits,note,*,pending_whole_files=(),patch_e
    for name,expected in state.get('paths',{}).items():
     if name in selected or name in patch_edits or(name in rows and name not in pending_whole_files):continue
     source=root/name
-    if (expected is None and source.exists())or(expected is not None and(not source.is_file()or digest(source.read_bytes())!=expected)):
+    if (expected is None and source.exists())or(expected is not None and(not source.is_file()or contents(source.read_bytes())!=expected)):
      raise RuntimeError('WK pending publication changed before coalescing: '+name)
     selected.add(name);rows.pop(name,None)
    notes=list(state.get('notes',[]))
@@ -120,12 +120,12 @@ def _publish_reserved(root,paths,row_edits,note,*,pending_whole_files=(),patch_e
   expected={}
   for path in sorted(set(selected)|set(rows)|set(patch_edits)):
    present=_git(root,'ls-tree','--name-only',commit,'--',path)
-   expected[path]=digest(_git(root,'show',commit+':'+path))if present else None
+   expected[path]=contents(_git(root,'show',commit+':'+path))if present else None
   for name in selected:state.setdefault('paths',{})[name]=expected[name]
   for name in set(rows)|set(patch_edits):
    # A formerly queued shared document must not later publish foreign rows.
    # Explicit whole-file owners (e.g.the WK census status) retain their
    # newer outside-line data with its actual live hash.
-   if name in pending_whole_files:state.setdefault('paths',{})[name]=digest((root/name).read_bytes())
+   if name in pending_whole_files:state.setdefault('paths',{})[name]=contents((root/name).read_bytes())
    else:state.setdefault('paths',{}).pop(name,None)
   state['committed']=dict(commit=commit,paths=expected,notes=notes);state['last']=now;save(phase,state);return _push(root,phase,state,now)

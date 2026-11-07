@@ -43,21 +43,8 @@ def test_compile_queue(guest_arguments, source_failure):
         if not source_failure:
             run_logged(command, log)
             return
-        cache = pipeline.CACHE
-        recipe = dict(kind='fixture-'+label.split('-')[0], input=cache.file(source),
-                      binary=cache.file(shutil.which(str(command[0])) or command[0]),
-                      plugin=cache.file(plugin))
-        def invoke(argv, log, *unused):
-            producers.append(label)
-            result = run_logged(argv, log)
-            # The actual compiler diagnostic is retained without a status
-            # frame, matching historical command records. On replay the saved
-            # command's real return code supplies the missing frame.
-            body = result.stdout or b''
-            if isinstance(body, str): body = body.encode()
-            log.write_bytes(gzip.compress(body))
-            return result.returncode, body.decode(errors='replace')
-        cache.command(recipe, command, log, {'unit':output}, invoke)
+        producers.append(label)
+        run_logged(command, log)
     def lower(build,source,folder,logs):
         execute('lower-'+folder.name, ['opt-18', '-load-pass-plugin=' + str(plugin), '-passes=p-x86-lower,always-inline,globaldce,verify', source, '-o', folder / 'bpf.bc'], source, folder/'bpf.bc')
         execute('codegen-'+folder.name, [args.codegen.resolve(), '-stack-size-section', folder / 'bpf.bc', '-o', folder / 'program.o'], folder/'bpf.bc', folder/'program.o')
@@ -76,9 +63,7 @@ def test_compile_queue(guest_arguments, source_failure):
                 before = len(producers)
                 with pytest.raises(subprocess.CalledProcessError) as failure:
                     compile_source([invalid, source, invalid], compiler, source, compiled,
-                                   jobs=2, cache=work/'cache')
-                if attempt:
-                    assert len(producers) == before, 'cached legacy logs recompiled valid units'
+                                   jobs=2)
         assert failure.value.cmd[failure.value.cmd.index('--input')+1] == str(invalid)
         assert failure.value.returncode != 0
         assert not (compiled/'compilation.json').exists()

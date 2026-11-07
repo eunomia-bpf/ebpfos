@@ -120,7 +120,7 @@ int main(int argc,char **argv) {
     assert(btf__add_decl_tag(c,"context_release:additional",cf,-1)>0);
    }
    // Non-context compiler metadata is not a calling requirement.
-   assert(btf__add_decl_tag(c,"ebpfos.source.body.sha256:test",cf,-1)>0);
+   assert(btf__add_decl_tag(c,"ebpfos.source.body:test",cf,-1)>0);
    bool expected=mode==0 || ((mode==1||mode==3) &&
                  ebpfos::component_link::entryContextPrecondition(contract));
    assert(cell_context_requirements(n,btf__type_by_id(n,nf),c,btf__type_by_id(c,cf))==expected);

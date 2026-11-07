@@ -6,7 +6,6 @@ from tools import toolchain
 import argparse
 import base64
 import gzip
-import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -140,8 +139,8 @@ def test_guest(guest_arguments):
                'differential_match': len(nrows) == 64 and nrows == brows,
                'compilation_failures': compilation_failures,
                'canonical': str(a.canonical), 'candidate_image': str(a.image),
-               'candidate_sha256': hashlib.sha256(a.image.read_bytes()).hexdigest(),
-               'native_image_sha256': hashlib.sha256((a.canonical / 'image.bzImage').read_bytes()).hexdigest(),
+
+
                'vcpus': 4, 'verifier_rules_changed': False, 'limits_changed': False,
                'scope': 'typed-memory candidate, canonical leaf reads executed on private diagnostic kernel objects'}
     (a.out / 'commands.json').write_text(json.dumps(commands, indent=2))

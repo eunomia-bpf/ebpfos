@@ -102,10 +102,6 @@ python3 tests/typed-kernel-memory/run_current_task.py \
   --out results/u-current-task-control-20261010/core-test-run
 ```
 
-Canonical native image hash is unchanged above; the follow-up image SHA256 is
-`75fbd5d403be282215979348837e673c047eae4cf8a7dd75704af9770156ae5d`.
-Both use canonical configuration SHA256
-`758a32380d2a6aa473041b4ddf06d448bfc3982d3e40f20d168f6f666c10e906`.
 Four-vCPU KVM admits the inlined body in **four processed instructions**:
 `R0=trusted_ptr_task_struct()`, then `*(u32 *)(r0 +108)` and subtract 100.
 Exported JIT bytes contain one GS-relative MOV and the source field read;

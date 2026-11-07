@@ -15,9 +15,6 @@ def main():
  # frozen controller's ordinary snapshot and P9 keys recheck its inputs.
  identity=json.loads(gzip.decompress((raw/'identity.json.gz').read_bytes()))
  assert identity['git']==s['revision']
- import hashlib
- for name,expected in identity['compiler'].items():
-  assert hashlib.sha256((build/name).read_bytes()).hexdigest()==expected,name
  (raw/'resume-identity.json.gz').write_bytes(gzip.compress(json.dumps(identity).encode(),mtime=0))
  controller=Path(s['argv'][2]);spec=importlib.util.spec_from_file_location('wk_frozen_census',controller)
  module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)

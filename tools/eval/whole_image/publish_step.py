@@ -1,7 +1,6 @@
 """Publish an explicit verified WK selection through the shared Git workflow."""
 import argparse
 import gzip
-import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -25,7 +24,7 @@ def verify_selection(root, selection):
                 if [line for line in lines if line.startswith(prefix)] != [wanted]:
                     raise ValueError('Verified owned row changed: ' + path + ' ' + prefix)
             continue
-        actual = hashlib.sha256(source.read_bytes()).hexdigest() if source.exists() else None
+        actual = source.read_text() if source.exists() else None
         if actual != expected:
             raise ValueError('Verified selection changed: ' + path)
 

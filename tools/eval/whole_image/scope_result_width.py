@@ -5,7 +5,6 @@ This measures compiler output, without inferring a verifier admission.
 import argparse
 import csv
 import gzip
-import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -27,7 +26,7 @@ def main():
     binary=a.codegen.resolve();rows=[]
     for index,(name,path)in units.items():
         if before[index]['function']!=name or after[index]['function']!=name:raise ValueError('function mismatch')
-        changed=before[index]['output_SHA256']!=after[index]['output_SHA256']
+        changed=Path(before[index]['output']).read_bytes()!=Path(after[index]['output']).read_bytes()
         rc=0
         if changed:
             unit=a.work/(index+'.bc');obj=a.work/(index+'.o')
@@ -35,7 +34,7 @@ def main():
             argv=[str(binary),'-mtriple=bpf','-mcpu=v4','-filetype=obj',str(unit),'-o',str(obj)]
             q=subprocess.run(argv,capture_output=True);rc=q.returncode
             receipt=dict(argv=argv,returncode=rc,stdout=q.stdout.decode(errors='replace'),
-                stderr=q.stderr.decode(errors='replace'),input_SHA256=hashlib.sha256(unit.read_bytes()).hexdigest())
+                stderr=q.stderr.decode(errors='replace'))
             (a.raw/(index+'.json.gz')).write_bytes(gzip.compress(json.dumps(receipt).encode(),mtime=0))
             if not rc:(a.raw/(index+'.o.gz')).write_bytes(gzip.compress(obj.read_bytes(),mtime=0))
             unit.unlink();obj.unlink(missing_ok=True)
@@ -46,7 +45,7 @@ def main():
         name='functions.csv'if len(rows)<=4000 else f'functions-{start//4000:02d}.csv'
         with(a.report/name).open('w')as stream:
             w=csv.DictWriter(stream,list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows[start:start+4000])
-    identity=dict(codegen_SHA256=hashlib.sha256(binary.read_bytes()).hexdigest(),
+    identity=dict(
         functions=len(rows),changed=sum(r['normalization_changed']for r in rows),
         compiler_losses=sum(not r['compiled']for r in rows),admission_gain_measured=False)
     (a.raw/'summary.json.gz').write_bytes(gzip.compress(json.dumps(identity).encode(),mtime=0))

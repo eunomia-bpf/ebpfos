@@ -52,14 +52,11 @@ def qualify_source(args):
         serial = args.baseline/(args.baseline_prefix+row['id'])/'source.bc'
         comparisons.append(dict(id=row['id'], function=row['function'],
                                 matched=parallel.read_bytes() == serial.read_bytes()))
-    metrics = json.loads(gzip.decompress((output/'compiled/cache-metrics.json.gz').read_bytes()))
     memory = json.loads((output/'compiled/compilation-metrics.json').read_text())
-    operations = {name: value for name, value in metrics['operations'].items()
-                  if name.startswith(('source_unit_', 'source_extraction_', 'function_result_'))}
     result = dict(source=str(args.source), baseline=str(args.baseline),
         start=args.start, count=args.count, jobs=args.jobs,
         wall_seconds=time.monotonic()-started, peak_job_rss_bytes=memory['peak_job_rss_bytes'],
-        operations=operations, comparisons=comparisons)
+        comparisons=comparisons)
     (output/'result.json').write_text(json.dumps(result, indent=2)+'\n')
     with (output/'units.csv').open('w') as stream:
         writer = csv.DictWriter(stream, ['id', 'function', 'matched'], lineterminator='\n')

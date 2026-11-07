@@ -85,7 +85,7 @@ inline J::Object stateProtocol(llvm::StringRef record,const std::vector<SourceRe
    // An opaque source operation is not inferred from its display name.
    // Identical original source can retain its existing mixed-trust premise;
    // changed opaque source cannot acquire a new lifetime/locking proof.
-   row["opaque_source_md5"]=f.source->getString("source_md5").value_or("").str();
+   row["opaque_source_unit"]=f.source->getString("source_unit").value_or("").str();
    complete=false;errors.push_back("opaque source lifetime or value: "+f.id);
   }
   std::string text;llvm::raw_string_ostream out(text);out<<J::Value(std::move(row));encoded.insert(text);

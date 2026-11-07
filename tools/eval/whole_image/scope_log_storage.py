@@ -2,7 +2,6 @@
 import argparse
 import csv
 import gzip
-import hashlib
 import io
 import json
 from pathlib import Path
@@ -25,8 +24,6 @@ def packed_record(index,rows):
 
 
 def check_retry_records(path,size):
-    expected=hashlib.sha256()
-    for _ in range(size//(1<<20)):expected.update(bytes(1<<20))
     found=set()
     with tarfile.open(path,'r:gz')as outer:
         for member in outer:
@@ -37,7 +34,7 @@ def check_retry_records(path,size):
                 for entry in inner:
                     if entry.name!=f'{index}.log-8388608.verifier.gz':continue
                     raw=gzip.decompress(inner.extractfile(entry).read())
-                    if len(raw)!=size or hashlib.sha256(raw).digest()!=expected.digest():raise ValueError('retry log bytes changed')
+                    if len(raw)!=size or raw.strip(b'\0'):raise ValueError('retry log bytes changed')
                     found.add(index)
     return found
 
@@ -85,14 +82,12 @@ def main():
         'record-storage',memory_mib=4096,timeout_seconds=1800,retire_staging=True)
     output=raw/'kvm/record-storage'
     if int(gzip.decompress((output/'stress.rc.gz').read_bytes())):raise RuntimeError('synthetic writer failed')
-    zero=hashlib.sha256()
-    for _ in range(64):zero.update(bytes(1024*1024))
-    expected_hash=zero.hexdigest();seen=set()
+    seen=set()
     for index,rows in load_records(raw/'kvm/record-storage-output.tar.gz'):
         if not json.loads(rows['json']).get('transport_only'):raise ValueError('unexpected fixture payload')
-        if len(rows['verifier'])!=size or hashlib.sha256(rows['verifier']).hexdigest()!=expected_hash:
+        if len(rows['verifier'])!=size or rows['verifier'].strip(b'\0'):
             raise ValueError('synthetic bytes changed')
-        if len(rows['libbpf'])!=size or hashlib.sha256(rows['libbpf']).hexdigest()!=expected_hash:raise ValueError('stderr bytes changed')
+        if len(rows['libbpf'])!=size or rows['libbpf'].strip(b'\0'):raise ValueError('stderr bytes changed')
         seen.add(index)
     if seen!=set(range(count)):raise ValueError('synthetic output records missing')
     if check_retry_records(raw/'kvm/record-storage-output.tar.gz',size)!=seen:raise ValueError('retry logs missing')

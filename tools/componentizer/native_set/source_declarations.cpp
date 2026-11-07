@@ -10,7 +10,6 @@
 #include "clang/Frontend/CompilerInstance.h"
 #include "clang/Frontend/FrontendPluginRegistry.h"
 #include "llvm/ADT/SmallString.h"
-#include "llvm/Support/MD5.h"
 #include <algorithm>
 #include <cstdint>
 #include <fstream>
@@ -300,12 +299,9 @@ public:
    if(definitionsOnly) {
     // Retain the actual C function-pointer type, including aggregate returns
     // and used pointer parameters. Each TU keeps its own source declaration.
-    llvm::MD5 digest;auto &manager=context.getSourceManager();
-    digest.update(manager.getBufferName(manager.getLocForStartOfFile(manager.getMainFileID())));
-    digest.update(llvm::StringRef("\0",1));digest.update(function->getName());
-    llvm::MD5::MD5Result result;digest.final(result);llvm::SmallString<32> text;
-    llvm::MD5::stringifyResult(result,text);
-    name="__ebpfos_source_function_type_"+text.str().str();
+    auto &manager=context.getSourceManager();
+    name="__ebpfos_source_function_type_"+
+         manager.getFilename(function->getLocation()).str()+"__"+function->getNameAsString();
    }
    auto witnessType=definitionsOnly?context.getConstType(type):type;
    auto *witness=VarDecl::Create(context,context.getTranslationUnitDecl(),location,

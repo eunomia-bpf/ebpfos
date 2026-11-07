@@ -3,7 +3,6 @@
 import argparse
 import csv
 import gzip
-import hashlib
 import json
 from pathlib import Path
 import sys
@@ -111,7 +110,6 @@ def test_guest(guest_arguments):
         plain_protocol_equal=True, finite_annotated_equal=True,
         automatically_annotated_loop_objects=5 if args.scope_tool else 0,
         section=args.section, load_only=args.load_only,
-        **({'socket_sha256': hashlib.sha256((work / 'plain.text').read_bytes()).hexdigest()}
-           if args.section == 'socket' else {}),
-        section_sha256=hashlib.sha256((work / 'plain.text').read_bytes()).hexdigest()), indent=2))
+        **({}
+           if args.section == 'socket' else {})), indent=2))
     print(json.dumps(dict(kvm_runs=len(args.arms), loads=len(rows), execution=len(executions))))

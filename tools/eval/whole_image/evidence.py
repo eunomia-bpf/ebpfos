@@ -82,7 +82,7 @@ def detailed_render(name, data):
         identity=data.get('identity.json.gz',{})
         if identity:
             writer.writerow(['pending verification context','kernel_build',identity.get('kernel_build') or 'canonical image','path','identity.json.gz'])
-            writer.writerow(['pending verification context','image_sha256',identity.get('input',{}).get('image.bzImage',''),'image','identity.json.gz'])
+            writer.writerow(['pending verification context','image',identity.get('input',{}).get('image.bzImage',''),'image','identity.json.gz'])
         for metric in ['attempted','compiled','inventory']:
             if metric in progress:writer.writerow(['partial compilation',metric,progress[metric],'functions','progress.json.gz'])
         control=data.get('evidence-control.json.gz')
@@ -123,7 +123,7 @@ def detailed_render(name, data):
               'or a completed incremental rerun time. No entry execution is claimed.\n\n')
         if identity:
             text+=(f'Recorded verification guest: `{identity.get("kernel_build") or "canonical image"}`, '
-                   f'image SHA256 `{identity.get("input",{}).get("image.bzImage", "unavailable")}`. '
+                   f'image `{identity.get("input",{}).get("image.bzImage", "unavailable")}`. '
                    'This is the selected guest context, not evidence of a completed KVM load.\n\n')
         if progress:text+=f'The retained progress snapshot records {progress.get("attempted")} attempts and {progress.get("compiled")} emitted bodies out of {progress.get("inventory")} original/auxiliary inventory entries.\n\n'
         if checkpoint:
@@ -197,9 +197,6 @@ def detailed_render(name, data):
                                       'observations','report-recovery.json.gz')
         for name in recovery.get('next_run_missing_inputs',[]):
             row('next run input blocker',name,'absent','input','report-recovery.json.gz')
-        if recovery.get('next_run_original_elf_sha256'):
-            row('next run input blocker','original assembly ELF',recovery['next_run_original_elf_sha256'],
-                'SHA256','report-recovery.json.gz')
         for metric,value in recovery.get('after_batch_cache_gc',{}).items():
             row('after-batch cache collection',metric,value,'bytes',
                 'report-recovery/after-batch-gc.json.gz')
@@ -225,8 +222,8 @@ def detailed_render(name, data):
         for arm in ('stock','l1'):
             for metric,value in comparison[arm+'_counts'].items():
                 row(arm+' kernel comparison',metric,value,source='kernel-comparison.json.gz')
-            row(arm+' kernel comparison','image_sha256',comparison[arm+'_image'],'image', 'kernel-comparison.json.gz')
-            row(arm+' kernel comparison','btf_sha256',comparison[arm+'_btf'],'BTF', 'kernel-comparison.json.gz')
+            row(arm+' kernel comparison','image',comparison[arm+'_image'],'image', 'kernel-comparison.json.gz')
+            row(arm+' kernel comparison','btf',comparison[arm+'_btf'],'BTF', 'kernel-comparison.json.gz')
         for metric,change in comparison['changes'].items():
             row('L1 minus stock',metric,change['net'],source='kernel-comparison.json.gz')
             for direction in ('gained','lost'):
@@ -341,7 +338,6 @@ def detailed_render(name, data):
     if recovery and recovery.get('next_run_missing_inputs'):
         text += ('Next-run preparation is blocked by absent inputs: '+', '.join(
             '`'+name+'`' for name in recovery['next_run_missing_inputs'])+'. '
-            'The original assembly ELF is SHA256 `'+recovery['next_run_original_elf_sha256']+'`. '
             'Thirty distinct canonical ELF candidates were checked without finding those bytes. '
             'The watcher waits for input restoration before creating another run or compiling tools; '
             'the completed measurements above are unaffected.\n\n')
@@ -355,7 +351,7 @@ def detailed_render(name, data):
     if identity:
         llvm = identity.get('llvm','not recorded').splitlines()[0]
         image = identity.get('input',{}).get('image.bzImage','not recorded')
-        text += f'Compiler: {llvm}. Recorded verifier image SHA256: `{image}`; '
+        text += f'Compiler: {llvm}. Recorded verifier image: `{image}`; '
         text += f'kernel build override: `{identity.get("kernel_build")}`. '
         text += 'The raw identity and KVM logs record the actual measurement inputs.\n\n'
     if limitation:

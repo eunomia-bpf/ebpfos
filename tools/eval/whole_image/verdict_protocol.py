@@ -3,7 +3,6 @@ from tools.aot.elf import ELF, EHDR, BTF_HEADER, ELFError
 import gzip
 import struct
 
-from cache import content
 
 
 def btf_strings(obj):
@@ -42,10 +41,10 @@ class VerdictProtocols:
         self.rows = None
         path = run/'field-authority.tsv.gz'
         if not path.is_file():
-            self.full.pop('field_authority_sha256', None)
+            self.full.pop('field_authority', None)
             return
         data = gzip.decompress(path.read_bytes())
-        self.full['field_authority_sha256'] = content(data)
+        self.full['field_authority'] = str(path.resolve())
         if b'\0' in data:
             return
         rows = []
@@ -78,7 +77,7 @@ class VerdictProtocols:
                 # This exact sidecar also goes to the guest. Do not migrate a
                 # verdict measured with only the older prepared-source table.
                 return dict(self.for_object(obj),
-                    linked_field_authority_sha256=content(gzip.decompress(local.read_bytes())))
+                    linked_field_authority=str(local.resolve()))
         if self.rows is None:
             return self.full
         names = btf_strings(obj)
@@ -89,5 +88,5 @@ class VerdictProtocols:
         matched = {index: line for name in names
                    for index, line in self.rows.get(name, ())}
         selected = b''.join(matched[index] for index in sorted(matched))
-        return dict(self.full, field_authority_sha256=content(selected),
+        return dict(self.full, field_authority_rows=[line.decode().rstrip() for line in selected.splitlines()],
                     field_authority_scope='object BTF names')

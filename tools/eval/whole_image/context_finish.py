@@ -1,6 +1,6 @@
 """Archive the scoped compiler inputs and replay body/entry reporting independently."""
 from pathlib import Path
-import gzip,hashlib,json,os,stat,subprocess,sys,tempfile,zipfile
+import gzip,json,os,stat,subprocess,sys,tempfile,zipfile
 ROOT=Path(__file__).resolve().parents[3]
 sys.path.insert(0,str(ROOT))
 from runtime.measure.measurement import table
@@ -29,7 +29,7 @@ def main():
   for p in borrowed:assert z.read('borrowed-compiler-tools/'+p.name)==p.read_bytes()
   members=len(z.namelist())
  table(out,'archives',[dict(archive=str(archive.relative_to(ROOT)),members=members,bytes=archive.stat().st_size,actual_regular_member_readbacks=len(files),actual_symlink_readbacks=len(links),CRC='pass',canonical_copies=0)])
- table(out,'compiler-inputs',[dict(input=str(p),sha256=hashlib.sha256(p.read_bytes()).hexdigest(),bytes=p.stat().st_size,retained_member='borrowed-compiler-tools/'+p.name)for p in borrowed])
+ table(out,'compiler-inputs',[dict(input=str(p),bytes=p.stat().st_size,retained_member='borrowed-compiler-tools/'+p.name)for p in borrowed])
  checks=[]
  with tempfile.TemporaryDirectory(prefix='context-replay-',dir=work)as temporary,zipfile.ZipFile(archive)as z:
   temp=Path(temporary);repository=temp/'repository';result=temp/'tables';result.mkdir()

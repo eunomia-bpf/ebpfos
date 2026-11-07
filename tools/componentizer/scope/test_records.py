@@ -2,7 +2,6 @@
 """Scope metadata is not an admission verdict or a proof of absent options."""
 import argparse
 import gzip
-import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -31,14 +30,14 @@ declare i64 @external()
         names = ['absent', 'empty', 'composed', 'unknown', 'nonstring']
         manifest = root/'manifest.tsv'
         manifest.write_text(''.join(f'{i}\t{name}\t{source}\n' for i, name in enumerate(names)))
-        digest = hashlib.sha256(source.read_bytes()).hexdigest()
+        digest = source.read_bytes()
         before = set(root.iterdir())
         command = [str(args.tool.resolve()), '--records', str(manifest)]
         rows = [json.loads(line) for line in subprocess.check_output(command, text=True).splitlines()]
         assert [(r['id'], r['function']) for r in rows] == [(str(i), n) for i, n in enumerate(names)]
         assert [r['scope_record_status'] for r in rows] == ['absent', 'recorded', 'recorded', 'invalid', 'invalid']
         assert [r['verifier_scope_options'] for r in rows] == [None, [], list('ABCDEF'), None, None]
-        assert hashlib.sha256(source.read_bytes()).hexdigest() == digest
+        assert source.read_bytes() == digest
         assert set(root.iterdir()) == before
         for name in ['external', 'missing']:
             manifest.write_text(f'0\t{name}\t{source}\n')

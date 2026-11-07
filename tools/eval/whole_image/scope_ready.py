@@ -46,10 +46,10 @@ def main():
     work.mkdir(parents=True,exist_ok=True);a.report.mkdir(parents=True,exist_ok=True)
     identity=json.load(gzip.open(raw/'identity.json.gz','rt'))
     runner.KERNEL_BUILD=a.kernel_build.resolve()
-    if runner.digest(runner.KERNEL_BUILD/'arch/x86/boot/bzImage')!=identity['image']['image.bzImage']:
+    if runner.file_path(runner.KERNEL_BUILD/'arch/x86/boot/bzImage')!=identity['image']['image.bzImage']:
         raise ValueError('measurement image changed')
     build=a.build.resolve()
-    if runner.digest(build/'loader')!=identity['compiler']['loader']:raise ValueError('loader changed')
+    if runner.file_path(build/'loader')!=identity['compiler']['loader']:raise ValueError('loader changed')
     with gzip.open(source/'function-debug-names.tsv.gz','rt')as stream:
         configure_names(list(csv.reader(stream,delimiter='\t')))
     with gzip.open(source/'compilation-only.jsonl.gz','rt')as stream:

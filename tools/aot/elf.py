@@ -90,15 +90,10 @@ class ELF:
                                     for i, sym in enumerate(self.symbols)]
 
     def symbol_entries(self, index):
-        """Retain numeric editor fields while pyelftools reads each symbol."""
+        """Decode the ELF64 symbol wire fields without constructing parser objects."""
         table = self.sections[index]
         for offset in range(0, len(table.data), table.header[9]):
-            s = self._structs.Elf_Sym.parse(table.data[offset:offset+SYM.size])
-            binding = enums.ENUM_ST_INFO_BIND.get(s.st_info.bind, s.st_info.bind)
-            kind = enums.ENUM_ST_INFO_TYPE.get(s.st_info.type, s.st_info.type)
-            # Keep reserved st_other bits too; the editor must roundtrip bytes.
-            yield [s.st_name, binding << 4 | kind, table.data[offset+5],
-                   enums.ENUM_ST_SHNDX.get(s.st_shndx, s.st_shndx), s.st_value, s.st_size]
+            yield list(SYM.unpack_from(table.data, offset))
 
     def relocation_entries(self, index):
         """Read relocation fields through the standard parser."""
@@ -223,6 +218,15 @@ class ELF:
         output.extend(b''.join(SHDR.pack(*s.header) for s in self.sections))
         output[:EHDR.size] = EHDR.pack(*self.header)
         Path(path).write_bytes(output)
+
+
+
+def object_input(path, loaded):
+    """Read an immutable JIT input once for this link's BTF/import/replace phases."""
+    name = str(path)
+    if name not in loaded:
+        loaded[name] = ELF(path)
+    return loaded[name]
 
 
 def sections(data):

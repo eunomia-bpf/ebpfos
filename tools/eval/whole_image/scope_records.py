@@ -3,7 +3,6 @@ import argparse
 from collections import Counter
 import csv
 import gzip
-import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -50,7 +49,7 @@ def main():
         selected = {int(p.name.split('.')[0]): p for p in paths}
         manifest = args.work/(label+'.tsv')
         manifest.write_text(''.join(f'{i}\t{inventory[i]}\t{p}\n' for i, p in selected.items()))
-        before = {i: hashlib.sha256(p.read_bytes()).hexdigest() for i, p in selected.items()}
+        before = {i: p.read_bytes() for i, p in selected.items()}
         command = [str(args.tool.resolve()), '--records', str(manifest.resolve())]
         result = subprocess.run(command, capture_output=True)
         (args.raw/(label+'.jsonl.gz')).write_bytes(gzip.compress(result.stdout, mtime=0))
@@ -60,7 +59,7 @@ def main():
         rows = [json.loads(line) for line in result.stdout.splitlines()]
         if [(int(r['id']), r['function']) for r in rows] != [(i, inventory[i]) for i in selected]:
             raise ValueError('metadata report changed the selected function inventory')
-        if any(hashlib.sha256(p.read_bytes()).hexdigest() != before[i] for i, p in selected.items()):
+        if any(p.read_bytes() != before[i] for i, p in selected.items()):
             raise ValueError('input changed during metadata read')
         records = [dict(id=int(r['id']), function=r['function'],
             unit_kind='original' if r['function'] in originals else 'helper',
@@ -83,13 +82,13 @@ def main():
                 invalid_records=sum(r['scope_record_status']=='invalid' for r in subset),
                 input_bytes_unchanged=True, final_tier_recorded=False,
                 admission_measured=False, binding_measured=False))
-        inputs.extend(dict(label=label, id=i, function=inventory[i], path=str(p), SHA256=before[i])
+        inputs.extend(dict(label=label, id=i, function=inventory[i], path=str(p))
                       for i, p in selected.items())
         print(json.dumps(dict(label=label, units=len(rows), input_bytes_unchanged=True)), flush=True)
     table(args.out/'results.csv', summaries); table(args.out/'frozen.csv', frozen_rows)
     packed(args.raw/'inputs.json.gz', inputs)
     config = dict(source=str(args.source), frozen=str(args.frozen), units=args.units,
-        tool=str(args.tool), tool_SHA256=hashlib.sha256(args.tool.read_bytes()).hexdigest(),
+        tool=str(args.tool),
         raw=str(args.raw), input_units=len(inputs), kernel_body_compilations=0, KVM_runs=0,
         whole_image_gain_measured=False, final_tiers_recorded=False)
     (args.out/'config.json').write_text(json.dumps(config, indent=2)+'\n')

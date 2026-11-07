@@ -1,6 +1,5 @@
 """Export immutable queued source snapshots and retire unneeded build data."""
 import fcntl
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -85,7 +84,7 @@ def snapshot(root, revision, destination, patches=(), kernel_patches=()):
             for index, path in enumerate(files):
                 data = path if isinstance(path, bytes) else Path(path).read_bytes()
                 subprocess.check_output(['git', '-C', str(repository), *('apply', '--cached', '--whitespace=nowarn', '-')], input=data, env=env)
-                records.append((dict(sha256=hashlib.sha256(data).hexdigest(), bytes=len(data)), data))
+                records.append((dict(name=f'patch-{index:03d}.patch', bytes=len(data)), data))
             tree = subprocess.check_output(['git', '-C', str(repository), *('write-tree',)], input=None, env=env).decode().strip()
         return tree, records
 
@@ -129,8 +128,7 @@ def snapshot(root, revision, destination, patches=(), kernel_patches=()):
 
     store = Path('/workspaces/store') if destination.is_relative_to('/workspaces/store') else (destination.parent.parent if destination.parent.name == 'snapshots' else destination.parent)
     pool = store/'snapshot-files'
-    from tools.eval.whole_image.cache import gc_guard
-    with gc_guard(store), file_lock(destination.with_name(destination.name+'.lock')):
+    with file_lock(store/'gc.lock'), file_lock(destination.with_name(destination.name+'.lock')):
 
         if destination.exists():
             existing = json.loads((destination/'source-state.json').read_text())
@@ -236,12 +234,11 @@ def snapshot(root, revision, destination, patches=(), kernel_patches=()):
 
 def gc(home=None, *, dry_run=False):
     """Retain live dependencies and pinned cohorts; retire ended job work."""
-    from tools.eval.whole_image.cache import gc_guard
     from tools.jobs import HOME, client, task_request
     home = Path(home or HOME)
     store = home.parent
     removed = []
-    with file_lock(home/'submit.lock'), gc_guard(store, exclusive=True):
+    with file_lock(home/'submit.lock'), file_lock(store/'gc.lock'):
         tasks = json.loads(client(home,'status','--json'))['tasks']
         records, kept = [], []
         live_requests = {task_request(task): task for task in tasks.values()

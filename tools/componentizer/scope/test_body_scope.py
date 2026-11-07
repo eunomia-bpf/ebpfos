@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Exercise closed scalar/stack scope facts using real LLVM inputs."""
-import argparse,gzip,hashlib,json,subprocess,tempfile
+import argparse,gzip,json,subprocess,tempfile
 from pathlib import Path
 
 
@@ -88,7 +88,7 @@ define i64 @bad_cycle_b(i64 %x) { %v = call i64 @bad_cycle_a(i64 %x)
                'caller_pointer','stack_escape','mixed_stack','task','caller_task','indirect','assembly','annotated',
                'caller_annotated','recursive_a','recursive_b','bad_cycle_a','bad_cycle_b']
         packed=work/'bodies.ll.gz';packed.write_bytes(gzip.compress(source.read_bytes(),mtime=0))
-        before=hashlib.sha256(packed.read_bytes()).hexdigest()
+        before=packed.read_bytes()
         manifest=work/'inputs.tsv';manifest.write_text(''.join(
             f'{index}\t{name}\t{packed}\n' for index,name in enumerate(names)))
         rows=[json.loads(line) for line in subprocess.check_output(
@@ -106,6 +106,6 @@ define i64 @bad_cycle_b(i64 %x) { %v = call i64 @bad_cycle_a(i64 %x)
         assert by['task']['scope_closed_scalar_stop']=='unlisted_intrinsic'
         assert by['numeric_pointer']['scope_closed_scalar_stop']=='nonprivate_memory'
         assert by['annotated']['verifier_scope_options']==['D']
-        assert hashlib.sha256(packed.read_bytes()).hexdigest()==before
+        assert packed.read_bytes()==before
         assert not list(work.glob('*.bc'))
     print('26 LLVM body controls: private stack, closed/aliased calls, cycles, unsupported callee propagation, context/native/indirect calls and shared memory; input bytes unchanged')

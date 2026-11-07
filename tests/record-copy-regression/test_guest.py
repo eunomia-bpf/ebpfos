@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Run only the copy_irq_alloc_info regression and its separate native oracle."""
 import argparse
-import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -59,8 +58,8 @@ def test_guest(guest_arguments):
             differences=0, source_bytes_unchanged=True, null_cases=256,
             scoped_original_admission_restored=1, wk_admission_delta=None,
             stock_rules_or_limits_changed=False, whole_image_run_launched=False,
-            image=str(args.image.resolve()), image_sha256=hashlib.file_digest(hash_inputs.enter_context((args.image).open('rb')), 'sha256').hexdigest(),
-            native_image=str(args.native_image.resolve()), native_image_sha256=hashlib.file_digest(hash_inputs.enter_context((args.native_image).open('rb')), 'sha256').hexdigest(),
-            objects={name: hashlib.file_digest(hash_inputs.enter_context((build / name).open('rb')), 'sha256').hexdigest() for name in ('baseline.o', 'fixed.o', 'execution.o')})
+            image=str(args.image.resolve()),
+            native_image=str(args.native_image.resolve()),
+            objects={name: str((build / name).resolve()) for name in ('baseline.o', 'fixed.o', 'execution.o')})
     (out / 'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     print(json.dumps(summary))

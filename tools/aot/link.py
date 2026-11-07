@@ -7,7 +7,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-from tools.aot.elf import ELF
+from tools.aot.elf import ELF, object_input
 from tools.aot.replace import replace_functions, separate_function_sections
 
 
@@ -53,7 +53,8 @@ def read_tiers(path):
     return rows
 
 
-def link(source, output, record, *, census=None, replacements=None, btf_ids=None, record_sizes=None, decoder=None):
+def link(source, output, record, *, census=None, replacements=None, btf_ids=None, record_sizes=None, decoder=None, loaded_inputs=None):
+    loaded_inputs = {} if loaded_inputs is None else loaded_inputs
     # Resolve shared data groups with the ordinary ELF linker before editing
     # function sections. Data is never compiled by this metadata editor.
     pools = sorted({entry['data'] for entry in replacements or [] if entry.get('data')})
@@ -79,7 +80,7 @@ def link(source, output, record, *, census=None, replacements=None, btf_ids=None
             # An earlier collection's absence flag is not a link-time limit.
             # Bind this body through the ordinary replacement path below.
             continue
-        jit = ELF(entry['object'])
+        jit = object_input(entry['object'], loaded_inputs)
         roots = [f for f in jit.functions() if f[1] == name]
         if len(roots) != 1 or roots[0][3] != 0:
             raise ValueError('Additional object must define its original function: '+name)
@@ -167,7 +168,7 @@ def link(source, output, record, *, census=None, replacements=None, btf_ids=None
             row['offline_tier'] = next(iter(values)) if len(values) == 1 else ''
     # Read-only image data: no checks or counters run.
     if objects:
-        replace_functions(image, objects, record_sizes=record_sizes, decoder=decoder,
+        replace_functions(image, objects, record_sizes=record_sizes, decoder=decoder, loaded_inputs=loaded_inputs,
                           runtime_captures={entry['function']: entry.get('runtime_captures', [])
                                             for entry in replacements or []})
         # Aliases of a replaced body have the same tier and the new size.
@@ -201,13 +202,14 @@ def main():
     args = parser.parse_args()
     entries = json.loads(args.manifest.read_text()) if args.manifest else None
     from tools.aot.btf import required_ids, resolve, record_sizes
-    names = required_ids(entries)
+    loaded_inputs = {}
+    names = required_ids(entries, loaded_inputs=loaded_inputs)
     if names and not (args.btf_image and args.btf_tool):
         parser.error('Materialized BTF IDs need --btf-image and --btf-tool')
     ids = resolve(args.btf_tool, args.btf_image, names)
     widths = record_sizes(args.btf_tool, args.btf_image) if args.btf_image and args.btf_tool else None
     print(json.dumps(link(args.native, args.output, args.tiers, census=args.census,
-                          replacements=entries, btf_ids=ids, record_sizes=widths, decoder=args.x86_decoder)))
+                          replacements=entries, btf_ids=ids, record_sizes=widths, decoder=args.x86_decoder, loaded_inputs=loaded_inputs)))
 
 
 if __name__ == '__main__':

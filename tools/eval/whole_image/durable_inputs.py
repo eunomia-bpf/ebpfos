@@ -7,17 +7,6 @@ import shutil
 import tempfile
 
 
-def retain_blob(cache, identity, target, data):
-    # Cache lookup already validated the decoded producer bytes. Reuse its
-    # compression when present; eviction must never remove a run's input.
-    from cache import InvalidBlob
-    try:
-        packed = cache.read_packed_blob(identity)
-    except (InvalidBlob, FileNotFoundError):
-        packed = gzip.compress(data, mtime=0)
-    cache.atomic(target, lambda temporary: temporary.write_bytes(packed))
-
-
 def completed_rows(run):
     """Reuse terminal failures and successes whose actual outputs still exist."""
     run = Path(run)

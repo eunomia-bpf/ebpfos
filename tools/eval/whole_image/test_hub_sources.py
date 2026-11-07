@@ -9,7 +9,6 @@ import unittest
 
 from unittest.mock import patch
 
-from cache import Cache
 from hub_sources import assembly_passes, Snapshot, build_all, build_sources, normalized_build_recipe, snapshot
 import run
 

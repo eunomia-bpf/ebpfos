@@ -1,5 +1,5 @@
 """Compile retained units with the register-call ABI and compare saved objects."""
-import argparse,gzip,hashlib,json,subprocess,threading
+import argparse,gzip,json,subprocess,threading
 from pathlib import Path
 from tools.common import thread_map
 
@@ -27,7 +27,6 @@ def main():
             original=gzip.decompress((source/'units'/(index+'.bc.gz')).read_bytes())
             saved=gzip.decompress((source/'objects'/(index+'.o.gz')).read_bytes())
             (folder/'source.bc').write_bytes(original)
-            result['input_sha256']=hashlib.sha256(original).hexdigest()
             for argv in [[config['callx'],str(folder/'source.bc'),str(folder/'after.bc'),str(folder/'scope.json')],
                          [config['codegen'],'-mtriple=bpf','-mcpu='+config.get('cpu','v4'),'-filetype=obj',str(folder/'after.bc'),'-o',str(folder/'after.o')]]:
                 process=subprocess.run(argv,capture_output=True)
@@ -36,7 +35,7 @@ def main():
             result['stop']='compiler'
             if len(commands)==2 and commands[-1]['rc']==0:
                 actual=(folder/'after.o').read_bytes();report=json.loads((folder/'scope.json').read_text())
-                result.update(compiled_after=True,ELF_equal=actual==saved,preserved_calls=report['preserved_calls'],stop='compiled',saved_sha256=hashlib.sha256(saved).hexdigest(),after_sha256=hashlib.sha256(actual).hexdigest())
+                result.update(compiled_after=True,ELF_equal=actual==saved,preserved_calls=report['preserved_calls'],stop='compiled',)
                 if actual!=saved:
                     for leaf in ['source.bc','after.bc','after.o']:(raw/(index+'-'+leaf+'.gz')).write_bytes(gzip.compress((folder/leaf).read_bytes()))
         except (OSError,ValueError) as error:result['diagnostic']=str(error)

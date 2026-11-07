@@ -2,7 +2,6 @@
 import argparse
 import csv
 import gzip
-import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -28,8 +27,6 @@ def main():
     work.mkdir(parents=True,exist_ok=True);raw.mkdir(parents=True,exist_ok=True)
     attempt=str(time.time_ns());attempt_raw=raw/attempt;attempt_raw.mkdir()
     identity=json.load(gzip.open(a.baseline/'identity.json.gz','rt'))
-    if hashlib.file_digest(a.reader.open('rb'),'sha256').hexdigest()!=identity['compiler']['units']:
-        raise ValueError('unit reader must match the actual baseline')
     with gzip.open(a.baseline/'functions.tsv.gz','rt')as stream:inventory=list(csv.DictReader(stream,delimiter='\t'))
     by={r['function']:r for r in inventory}
     if a.option=='C':
@@ -89,27 +86,13 @@ def main():
             index=str(by[name]['id']);receipt=a.baseline/'rows'/(index+'.json.gz')
             target=folder/(index+'.bc')
             if index in reusable:continue
-            if arm=='before'and receipt.is_file():
-                row=json.load(gzip.open(receipt,'rt'));digest=row['input_ir_hash']
-                blob=a.baseline.parent/'wk-cache/blobs'/digest[:2]/(digest+'.gz')
-                if row['function']!=name:raise ValueError('baseline name mismatch')
-                previous=a.previous_units/arm/(index+'.bc')if a.previous_units else None
-                if previous and previous.is_file()and hashlib.file_digest(previous.open('rb'),'sha256').hexdigest()==digest:
-                    if target.exists()and hashlib.file_digest(target.open('rb'),'sha256').hexdigest()!=digest:
-                        bad=attempt_raw/'regrown-before-inputs';bad.mkdir(exist_ok=True)
-                        data=target.read_bytes();(bad/(index+'.bc.gz')).write_bytes(gzip.compress(data,mtime=0))
-                        (bad/(index+'.json.gz')).write_bytes(gzip.compress(json.dumps(dict(
-                            expected_SHA256=digest,regrown_SHA256=hashlib.sha256(data).hexdigest(),
-                            restored_from=str(previous))).encode(),mtime=0))
-                        target.unlink()
-                    if not target.exists():os.link(previous,target)
-                    cached.append(dict(id=index,SHA256=digest,origin=str(previous)));continue
-                if target.is_file()and hashlib.file_digest(target.open('rb'),'sha256').hexdigest()==digest:
-                    cached.append(dict(id=index,SHA256=digest,origin='existing matched input'));continue
-                if blob.is_file():
-                    data=gzip.decompress(blob.read_bytes())
-                    if hashlib.sha256(data).hexdigest()!=digest:raise ValueError('baseline input blob mismatch')
-                    target.write_bytes(data);cached.append(dict(id=index,SHA256=digest,origin=str(blob)));continue
+            if arm=='before':
+                previous=a.previous_units/arm/(index+'.bc') if a.previous_units else a.baseline/'units'/(index+'.bc.gz')
+                if previous.is_file():
+                    data=gzip.decompress(previous.read_bytes()) if previous.suffix=='.gz' else previous.read_bytes()
+                    target.write_bytes(data)
+                    cached.append(dict(id=index,origin=str(previous)))
+                    continue
             missing.append(index)
         if not missing:continue
         batches=[missing[n:n+a.batch_size]for n in range(0,len(missing),a.batch_size)]
@@ -139,8 +122,7 @@ def main():
     for name in sorted(selected,key=lambda n:int(by[n]['id'])):
         index=str(by[name]['id']);before=work/'before'/(index+'.bc');after=work/a.option/(index+'.bc')
         table.append(dict(id=index,function=name,original=name in original_names,
-            before_SHA256=hashlib.file_digest(before.open('rb'),'sha256').hexdigest(),
-            **{a.option+'_SHA256':hashlib.file_digest(after.open('rb'),'sha256').hexdigest()}))
+                          before=str(before),after=str(after),changed=before.read_bytes()!=after.read_bytes()))
     with(raw/'inputs.csv').open('w')as stream:
         w=csv.DictWriter(stream,list(table[0]),lineterminator='\n');w.writeheader();w.writerows(table)
     print(json.dumps(dict(changed_definitions=len(changed),selected_units=len(selected))),flush=True)

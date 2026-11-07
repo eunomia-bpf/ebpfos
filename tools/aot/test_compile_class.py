@@ -54,7 +54,7 @@ if source.stem.startswith('failed'):
     for attempt in range(2):
         with pytest.raises(subprocess.CalledProcessError) as failure:
             producer.compile_source(sources, compiler, native, output,
-                                    jobs=2, cache=tmp_path/'cache', unit_source_root=None)
+                                    jobs=2)
         assert failure.value.returncode == failure_code
         assert failure.value.cmd[failure.value.cmd.index('--input')+1] == str(sources[0])
         rows = [json.loads(line) for line in (output/'compilation.partial.jsonl').read_text().splitlines()]
@@ -64,10 +64,8 @@ if source.stem.startswith('failed'):
         assert json.loads((output/'compilation-metrics.json').read_text())['complete'] is False
         assert 'original extraction failure: failed-first.bc' in (output/'extract-0.log').read_text()
         assert 'original extraction failure: failed-last.bc' in (output/'extract-2.log').read_text()
-    # Only the successfully completed independent split is reusable. Both
-    # interrupted splits must run again, even though they emitted a unit.
-    assert sorted((tmp_path/'attempts').read_text().splitlines()) == sorted(2 * [
-        'failed-first.bc', 'independent.bc', 'failed-last.bc', 'failed-first.bc', 'failed-last.bc'])
+    assert sorted((tmp_path/'attempts').read_text().splitlines()) == sorted(4 * [
+        'failed-first.bc', 'independent.bc', 'failed-last.bc'])
 
 
 @pytest.mark.parametrize('multiple_modules', [False, True])
@@ -121,7 +119,7 @@ with (out/('functions-'+str(shard)+'.tsv')).open('w') as stream:
     monkeypatch.setattr(runner, 'lower', lower)
     with ThreadPoolExecutor(max_workers=1) as host:
         future = host.submit(producer.compile_source, sources, compiler, native,
-                             output, jobs=2, cache=tmp_path/'cache', unit_source_root=None)
+                             output, jobs=2)
         try:
             deadline = time.monotonic()+5  # Fixture deadline, never a compiler limit.
             while time.monotonic() < deadline:
@@ -136,15 +134,6 @@ with (out/('functions-'+str(shard)+'.tsv')).open('w') as stream:
             release.set()
         assert [row['function'] for row in future.result(timeout=10)] == ['first', 'second']
 
-    # Worker count does not change the extraction key or manifest order.
-    # A one-reader replay must restore the two-reader split without starting
-    # the barrier-controlled extractor again.
-    original = (output/'compilation.json').read_bytes()
-    producer.compile_source(sources, compiler, native, output, jobs=1,
-                            cache=tmp_path/'cache', unit_source_root=None)
-    assert (output/'compilation.json').read_bytes() == original
-    metrics = json.loads(__import__('gzip').decompress((output/'cache-metrics.json.gz').read_bytes()))
-    assert metrics['operations']['source_extraction_reused'] == len(sources)
     if not multiple_modules:
         # A worker error closes the streaming iterator before waiting for the
         # readers. Neither reader may outlive this failed controller.
@@ -162,7 +151,7 @@ with (out/('functions-'+str(shard)+'.tsv')).open('w') as stream:
             scoped.setattr(runner, 'lower', fail)
             with pytest.raises(RuntimeError, match='compiler worker fixture failed'):
                 producer.compile_source(sources, compiler, native, output, jobs=2,
-                                        cache=tmp_path/'cache', unit_source_root=None)
+                                        )
         assert len(children) == 2 and all(p.returncode == -9 for p in children)
         from tools.eval.whole_image.test_batch import extraction
         extraction(toolchain.path('test-whole_kernel-batch_units'))
@@ -174,7 +163,6 @@ def test_current_stages_compile_the_source_set_with_its_own_native_layout(tmp_pa
     sys.path.insert(0, str(root/'tools/eval/whole_image'))
     import run as runner
 
-    monkeypatch.setenv('EBPFOS_SOURCE_CACHE', str(tmp_path/'cache'))
     scratch = tmp_path/'scratch'
     scratch.mkdir()
     monkeypatch.setenv('TMPDIR', str(scratch))
@@ -236,15 +224,6 @@ unsigned invalid_source(unsigned x) { return x+9; }
     sources = [output/row['id']/'source.bc' for row in rows]
     assert all(path.is_file() and not path.is_symlink() for path in sources)
     originals = {path: path.read_bytes() for path in sources}
-    # The unit cache retains reusable source, final IR and backend objects;
-    # successful opt intermediates must not become another per-rung build.
-    import hashlib
-    retained = [*sources, *[output/r['id']/'lowered.bc' for r in completed],
-                *[Path(r['object']) for r in completed]]
-    expected_blobs = {hashlib.sha256(path.read_bytes()).hexdigest() for path in retained}
-    assert {path.stem for path in (tmp_path/'cache/blobs').glob('*/*.gz')} <= expected_blobs
-    snapshot = tmp_path/'retained-source.bc'
-    snapshot.hardlink_to(sources[0])
     def checkpoint_rows():
         return {row['id']: row for row in map(json.loads,
             (output/'compilation.partial.jsonl').read_text().splitlines())}
@@ -257,8 +236,6 @@ unsigned invalid_source(unsigned x) { return x+9; }
     # rebuilt from their actual retained backend inputs.
     extractor_text = extractor.read_text()
     extractor.unlink()
-    for row in completed:
-        Path(row['object']).unlink()
     subprocess.run([sys.executable, root/'tools/compiler.py', 'whole-kernel',
                     'compile-source', '--source', ir, '--compiler', compiler,
                     '--native', native, '--output', output, '--reemit-codegen'],
@@ -270,99 +247,6 @@ unsigned invalid_source(unsigned x) { return x+9; }
     extractor.write_text(extractor_text)
     extractor.chmod(0o755)
 
-    # An interrupted producer may have only some completed journal rows.
-    # Use the same backend-repair path and cached source list: completed
-    # lowerings stay intact, while unfinished units reach the full pipeline.
-    lowered = output/completed[0]['id']/'lowered.bc'
-    retained = lowered.read_bytes()
-    source_receipt = output/completed[0]['id']/'logs/idioms.gz'
-    source_stamp = source_receipt.stat().st_mtime_ns
-    unfinished = output/completed[1]['id']
-    (unfinished/'lowered.bc').unlink()
-    Path(completed[1]['object']).unlink()
-    (output/'compilation.json').unlink()
-    checkpoint = output/'compilation.partial.jsonl'
-    checkpoint.write_text(''.join(json.dumps(row)+'\n' for row in rows
-                                   if row['id'] != completed[1]['id']))
-    subprocess.run([sys.executable, root/'tools/compiler.py', 'whole-kernel',
-                    'compile-source', '--source', ir, '--compiler', compiler,
-                    '--native', native, '--output', output, '--reemit-codegen'],
-                   cwd=root, check=True, timeout=45)
-    resumed = json.loads((output/'compilation.json').read_text())
-    assert {r['function']:r['stage'] for r in resumed} == {r['function']:r['stage'] for r in rows}
-    assert lowered.read_bytes() == retained
-    assert source_receipt.stat().st_mtime_ns == source_stamp
-    assert checkpoint_rows() == {row['id']: row for row in resumed}
-    extractor.write_text(extractor_text)
-    extractor.chmod(0o755)
-    subprocess.run([sys.executable, root/'tools/compiler.py', 'whole-kernel',
-                    'compile-source', '--source', ir, '--compiler', compiler,
-                    '--native', native, '--output', output],
-                   cwd=root, check=True, timeout=45)
-    import gzip
-    metrics = json.loads(gzip.decompress((output/'cache-metrics.json.gz').read_bytes()))
-    assert metrics['operations']['function_result_reused'] == len(rows)
-    assert metrics['operations']['source_extraction_reused'] == 1
-    assert metrics['operations']['source_unit_reused'] == len(rows)
-    readers = len(os.sched_getaffinity(0))
-    assert (tmp_path/'extractions').read_text().splitlines() == ['split'] * readers
-    # Corrupt a later cached source unit after the first row can be restored.
-    # Regenerate the split and repair the blob without scheduling that first
-    # row twice, or hiding the original invalid bytes.
-    import hashlib
-    identity = hashlib.sha256(originals[sources[1]]).hexdigest()
-    blob = tmp_path/'cache/blobs'/identity[:2]/(identity+'.gz')
-    assert blob.is_file()
-    blob.write_bytes(b'corrupt source input cache fixture')
-    subprocess.run([sys.executable, root/'tools/compiler.py', 'whole-kernel',
-                    'compile-source', '--source', ir, '--compiler', compiler,
-                    '--native', native, '--output', output],
-                   cwd=root, check=True, timeout=45)
-    repaired = json.loads(gzip.decompress((output/'cache-metrics.json.gz').read_bytes()))
-    assert repaired['operations']['source_extraction_invalid_executed'] == 1
-    assert repaired['operations']['source_unit_reused'] == 1
-    assert (tmp_path/'extractions').read_text().splitlines() == ['split'] * (2 * readers)
-    assert len((output/'compilation.partial.jsonl').read_text().splitlines()) == len(rows)
-    assert list((output/'invalid-cache-outputs').glob('*/observation.json.gz'))
-    assert all(path.read_bytes() == data for path, data in originals.items())
-    assert not snapshot.samefile(sources[0])
-    assert snapshot.read_bytes() == originals[sources[0]]
-    # AUDIT-009: cleaning regenerable extraction must leave every reusable
-    # source and backend input readable in the requested output directory.
-    import shutil
-    for extraction in scratch.glob('compiler-source-*'):
-        shutil.rmtree(extraction)
-    assert all(path.read_bytes() == data for path, data in originals.items())
-    for row in completed:
-        subprocess.run(['opt-18', '-passes=verify', output/row['id']/'source.bc',
-                        '-disable-output'], check=True)
-    subprocess.run([sys.executable, root/'tools/compiler.py', 'whole-kernel',
-                    'compile-source', '--source', ir, '--compiler', compiler,
-                    '--native', native, '--output', output, '--reemit-codegen'],
-                   cwd=root, check=True, timeout=45)
-
-    # The partial journal cannot select an old lowering just because the
-    # source still exposes the same function ID and name.
-    prior = json.loads((output/'compilation.json').read_text())
-    old = next(row for row in prior if row['function'] == 'read_value')
-    old_unit = output/old['id']
-    old_lowered = (old_unit/'lowered.bc').read_bytes()
-    old_stamp = (old_unit/'logs/idioms.gz').stat().st_mtime_ns
-    updated = subprocess.check_output(['llvm-dis-18', ir, '-o', '-'], text=True)
-    assert 'load i64,' in updated
-    updated = updated.replace('load i64,', 'load volatile i64,', 1)
-    subprocess.run(['llvm-as-18', '-o', ir], input=updated, text=True, check=True)
-    (output/'compilation.json').unlink()
-    subprocess.run([sys.executable, root/'tools/compiler.py', 'whole-kernel',
-                    'compile-source', '--source', ir, '--compiler', compiler,
-                    '--native', native, '--output', output, '--reemit-codegen'],
-                   cwd=root, check=True, timeout=45)
-    changed = next(row for row in json.loads((output/'compilation.json').read_text())
-                   if row['function'] == 'read_value')
-    assert changed['id'] == old['id'] and changed['stage'] == 'compiled'
-    assert changed['lowering_cache_key'] != old['lowering_cache_key']
-    assert (old_unit/'lowered.bc').read_bytes() != old_lowered
-    assert (old_unit/'logs/idioms.gz').stat().st_mtime_ns != old_stamp
 
 
 def test_extracted_local_types_and_shared_globals_keep_source_meaning(tmp_path):
@@ -463,34 +347,24 @@ with (out/('functions-'+str(shard)+'.tsv')).open('w') as stream:
             return future
     monkeypatch.setattr(producer, 'ThreadPoolExecutor', Queue)
     monkeypatch.setattr(runner, 'stages', lambda *args: [])
-    def lower(compiler, source, folder, logs, stages):
+    def lower(compiler, source, folder, logs, stages, **options):
         assert release.wait(10), 'test fixture worker was not released'
         obj = folder/'program.o'; obj.write_bytes(source.read_bytes())
         return 'compiled', '', obj
     monkeypatch.setattr(runner, 'lower', lower)
     output = tmp_path/'compiled'
-    # Also exercise cached extraction: no second extractor may be required to
-    # recover the published source list after the scratch tree disappeared.
     with ThreadPoolExecutor(max_workers=1) as host:
         future = host.submit(producer.compile_source, sources, compiler, native,
-                             output, jobs=3, cache=tmp_path/'cache')
+                             output, jobs=3)
         try:
             assert queued.wait(10), 'fixture units were not queued'
             shutil.rmtree(scratch)
         finally:
             release.set()
         rows = future.result(timeout=10)
-    # Keep the extractor content identity; a cache hit must not execute it.
-    popen = subprocess.Popen
-    def cached_only(argv, *args, **kwargs):
-        assert str(argv[0]) != str(reader), 'complete extraction should have been cached'
-        return popen(argv, *args, **kwargs)
-    monkeypatch.setattr(producer.subprocess, 'Popen', cached_only)
-    assert producer.compile_source(sources, compiler, native, output,
-                                   jobs=1, cache=tmp_path/'cache') == rows
     assert [row['function'] for row in rows] == ['first','second','third']
     assert all((output/row['id']/'source.bc').read_bytes() == row['function'].encode()
                and Path(row['object']).read_bytes() == row['function'].encode() for row in rows)
-    assert [json.loads(line) for line in
-            (output/'compilation.partial.jsonl').read_text().splitlines()] == rows
+    assert sorted((json.loads(line) for line in
+            (output/'compilation.partial.jsonl').read_text().splitlines()), key=lambda row: row['id']) == rows
     assert json.loads((output/'compilation-metrics.json').read_text())['complete'] is True

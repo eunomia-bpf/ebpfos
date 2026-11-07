@@ -7,7 +7,6 @@ import argparse
 from collections import Counter
 import csv
 import gzip
-import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -51,6 +50,6 @@ def main():
         candidate_compiled_functions=sum(bool(r['candidate_arguments'])and r['compiled']for r in compact),
         candidate_uncompiled_stages=dict(Counter(r['compiler_stage']for r in compact if r['candidate_arguments']and not r['compiled'])),
         auxiliary_functions=len(all_rows)-len(rows),
-        statuses=dict(Counter(r['status']for r in compact)),source_IR_sha256=hashlib.file_digest(a.source.open('rb'),'sha256').hexdigest(),
+        statuses=dict(Counter(r['status']for r in compact)),
         admission_gain_measured=False,default_pipeline_changed=False,new_KVM_runs=0)
     (raw/(mode+'-source-summary.json.gz')).write_bytes(gzip.compress(json.dumps(summary).encode(),mtime=0));print(json.dumps(summary),flush=True)

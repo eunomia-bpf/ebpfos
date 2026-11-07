@@ -21,7 +21,6 @@ struct Layout {
   llvm::json::Object json;
 };
 std::string canonical(const Json &value);
-std::string sha256(const std::string &value);
 Json readJson(const std::string &path);
 void writeJson(const std::string &path, const Json &value);
 unsigned elfPointerSize(const std::string &path);

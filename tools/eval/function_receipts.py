@@ -1,10 +1,10 @@
 """Observe TEST's existing function_check runs; add no test or product gate."""
 from datetime import datetime, timezone
 import gzip
-import hashlib
 import json
 import os
 from pathlib import Path
+from urllib.parse import quote
 import time
 import tempfile
 
@@ -21,7 +21,7 @@ def pytest_runtest_protocol(item, nextitem):
     started = datetime.now(timezone.utc).isoformat()
     state = dict(producer='pytest:function_check', nodeid=item.nodeid, timestamp=started,
                  observations=[], phases=[], images=[])
-    key = hashlib.sha256(item.nodeid.encode()).hexdigest()[:16]
+    key = quote(item.nodeid, safe='[]_-')
     receipt = ROOT/'results/function-checks'/started.replace(':', '')/(key+'.json')
     journal = receipt.with_suffix('.jsonl')
     previous_journal = os.environ.get('EBPFOS_FUNCTION_EVENTS')
@@ -79,7 +79,7 @@ def finish(item, state, before):
         version = Path(image['raw'])/image['label']/'version.gz'
         if version.is_file():
             image['version'] = gzip.decompress(version.read_bytes()).decode(errors='replace').strip()
-    key = hashlib.sha256(item.nodeid.encode()).hexdigest()[:16]
+    key = quote(item.nodeid, safe='[]_-')
     receipt = ROOT/'results/function-checks'/state['timestamp'].replace(':', '')/(key+'.json')
     _atomic_path, _atomic_text = receipt, json.dumps(state, indent=2)+'\n'
     _atomic_path = Path(_atomic_path)

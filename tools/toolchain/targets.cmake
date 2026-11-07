@@ -763,14 +763,8 @@ target_include_directories(x86-decoder.so PRIVATE "${KERNEL_SOURCE}/tools/arch/x
 add_dependencies(x86-decoder.so x86-inat)
 
 include(ExternalProject)
-set(pahole_patch_contents "")
-foreach(name pahole-static-storage.patch pahole-native-abi.patch pahole-linkage-name.patch)
-  file(READ "${PROJECT_ROOT}/tools/componentizer/native_set/${name}" contents)
-  string(APPEND pahole_patch_contents "${contents}")
-endforeach()
-string(SHA256 pahole_patch_key "${pahole_patch_contents}")
 ExternalProject_Add(pahole
-  PREFIX "${CMAKE_BINARY_DIR}/pahole-${pahole_patch_key}"
+  PREFIX "${CMAKE_BINARY_DIR}/pahole"
   GIT_REPOSITORY https://github.com/acmel/dwarves.git GIT_TAG v1.31 GIT_SHALLOW TRUE
   UPDATE_DISCONNECTED TRUE
   PATCH_COMMAND patch --batch -p1 -i "${PROJECT_ROOT}/tools/componentizer/native_set/pahole-static-storage.patch"

@@ -20,13 +20,8 @@ inline void emitBufferStosData(StringRef directory) {
                  reinterpret_cast<const uint8_t *>(contents.data()+contents.size()));
   }
   if (bytes.empty())report_fatal_error("buffer STOS recipe has no text");
-  const std::string semantic="buffer-stosb-v1:single-REP-STOSB;"
-      "destination-readable-and-writable-extent=size;"
-      "offset<=size&&count<=size-offset;LFENCE-before-selected-address;invalid-window=no-access,u64=-1;"
-      "valid-window=destination+offset,count,low-byte(value),u64=0;"
-      "no-pointer-output;original-flags-preserved;internal-DF=0;no-fault-handler";
+
   write(directory,"koperation_buffer_stos.generated.h",banner()+
-      "#define EBPFOS_BUFFER_STOSB_NATIVE { "+cBytes(bytes)+" }\n"+
-      "#define EBPFOS_BUFFER_STOSB_SHA256 { "+cBytes(digest(semantic))+" }\n");
+      "#define EBPFOS_BUFFER_STOSB_NATIVE { "+cBytes(bytes)+" }\n");
 }
 } // namespace koperation_data

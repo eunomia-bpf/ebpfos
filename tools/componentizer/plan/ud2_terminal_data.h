@@ -12,7 +12,6 @@ inline void emitUd2TerminalData(StringRef directory) {
       "original-unreachable;no-source-bug-recovery-alternative-records;"
       "hardware-entry-and-compiled-Linux-handler-remain-dependencies";
   write(directory,"koperation_ud2_terminal.generated.h",banner()+
-      "#define EBPFOS_UD2_TERMINAL_NATIVE { "+cBytes(instruction[0].bytes)+" }\n"+
-      "#define EBPFOS_UD2_TERMINAL_SHA256 { "+cBytes(digest(semantics))+" }\n");
+      "#define EBPFOS_UD2_TERMINAL_NATIVE { "+cBytes(instruction[0].bytes)+" }\n");
 }
 } // namespace koperation_data

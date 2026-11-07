@@ -283,7 +283,7 @@ def test_extended_section_indices(tmp_path):
     subprocess.check_output(('ld.lld-18', '-r', str(output), '-o', str(tmp_path / 'relinked.o')), text=True)
 
 
-def test_compiler_subprogram_is_linked_with_its_original_caller(tmp_path):
+def test_compiler_subprogram_is_linked_with_its_original_caller(tmp_path, monkeypatch):
     source = tmp_path/'source.c'
     source.write_text('int original(int x) { return x+1; }\n'
                       '__attribute__((used)) static const int secret=11;\n')
@@ -306,7 +306,25 @@ def test_compiler_subprogram_is_linked_with_its_original_caller(tmp_path):
     subprocess.check_output(('clang-18', '-c', str(source), '-o', str(sidecar)), text=True)
     entries[0]['data'] = str(sidecar)
     output = tmp_path/'image.o'
-    counts = link(native, output, tmp_path/'tiers.csv', replacements=entries)
+    from collections import Counter
+    from tools.aot.btf import required_ids
+    reads = Counter()
+    original_init = ELF.__init__
+    def counted(self, path, **kwargs):
+        reads[str(path)] += 1
+        original_init(self, path, **kwargs)
+    loaded = {}
+    with monkeypatch.context() as shared:
+        shared.setattr(ELF, '__init__', counted)
+        required_ids(entries, loaded_inputs=loaded)
+        before = {name: ([tuple(symbol) for symbol in obj.symbols],
+                         [(tuple(section.header),section.data,section.name) for section in obj.sections])
+                  for name,obj in loaded.items()}
+        counts = link(native, output, tmp_path/'tiers.csv', replacements=entries, loaded_inputs=loaded)
+    assert all(reads[entry['object']] == 1 for entry in entries)
+    assert before == {name: ([tuple(symbol) for symbol in obj.symbols],
+                             [(tuple(section.header),section.data,section.name) for section in obj.sections])
+                      for name,obj in loaded.items()}
     assert counts['mode'] == 'jit'
     source.write_text('extern int original(int); extern int (*callback)(int); '
                       'int main(void) { return original(4) != 42 || callback != original || callback(4) != 42; }')

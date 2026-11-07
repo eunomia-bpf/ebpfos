@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """A lazy function must retain its real compilation unit; unknowns stay unknown."""
-import hashlib,json,subprocess,sys,tempfile
+import re,json,subprocess,sys,tempfile
 from pathlib import Path
 
 def main():
@@ -12,21 +12,24 @@ def main():
   for source,flags in [(debug,['-g']), (plain,[])]:
    subprocess.run(['clang-18','-O0','-emit-llvm','-c',*flags,str(source),'-o',str(source.with_suffix('.bc'))],check=True)
   unit=root/'linked.bc';subprocess.run(['llvm-link-18',str(debug.with_suffix('.bc')),str(plain.with_suffix('.bc')),'-o',str(unit)],check=True)
-  before=hashlib.sha256(unit.read_bytes()).digest()
+  before=unit.read_bytes()
   rows={r['function']:r for r in map(json.loads,subprocess.check_output([str(tool),str(unit)],text=True).splitlines())}
   assert set(rows)=={'owned','unknown'},rows
   assert Path(rows['owned']['unit']).name=='owner.c'and Path(rows['owned']['source']).name=='owner.c',rows
-  expected=hashlib.md5(debug.read_bytes()).hexdigest()
+  def compiler_checksum(path):
+   ir=subprocess.check_output(['llvm-dis-18',path,'-o','-'],text=True)
+   return re.search(r'filename: "[^"]*owner.c"[^\n]*checksum: "([0-9a-f]+)"',ir)[1]
+  expected=compiler_checksum(unit)
   assert rows['owned']['source_checksum']==rows['owned']['unit_checksum']==expected,rows
   assert rows['unknown']['unit']==rows['unknown']['source']=='<invalid>',rows
   assert rows['unknown']['source_checksum']==rows['unknown']['unit_checksum']=='',rows
-  assert hashlib.sha256(unit.read_bytes()).digest()==before
+  assert unit.read_bytes()==before
   # The checksum describes the compiled definition, even after its source
   # path changes. It must not silently read today's file for an older body.
   debug.write_text('extern int external(int);\nint owned(int n) { return external(n)+1; }\n')
   subprocess.run(['clang-18','-O0','-g','-emit-llvm','-c',str(debug),'-o',str(root/'fresh.bc')],check=True)
   fresh=json.loads(subprocess.check_output([str(tool),str(root/'fresh.bc')],text=True))
-  assert fresh['source_checksum']==hashlib.md5(debug.read_bytes()).hexdigest()!=expected
+  assert fresh['source_checksum']==compiler_checksum(root/'fresh.bc')!=expected
   old={r['function']:r for r in map(json.loads,subprocess.check_output([str(tool),str(unit)],text=True).splitlines())}
   assert old['owned']['source_checksum']==expected
   # Header/configuration changes can move fields without changing the C

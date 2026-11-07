@@ -7,7 +7,6 @@ Indirect and external calls remain explicitly unresolved in this projection.
 import argparse
 import csv
 import gzip
-import hashlib
 import io
 import json
 from pathlib import Path
@@ -136,8 +135,7 @@ def main():
             compiled_reaches_indirect_call=sum(bool(r['compiled'] and r['reaches_source_indirect_call']) for r in subset)))
     write(args.out/'counts.csv', scopes)
     sources = [args.inventory, *census_paths, args.ledger, args.busybox, args.scheduler]
-    write(args.out/'inputs.csv', [dict(path=str(path), bytes=path.stat().st_size,
-        sha256=hashlib.sha256(path.read_bytes()).hexdigest()) for path in sources])
+    write(args.out/'inputs.csv', [dict(path=str(path), bytes=path.stat().st_size) for path in sources])
     receipt = dict(scope='source worklist; no loaded-object dependency or closure verdict',
         original_edges=sum(len(list(filter(None, r['callees'].split(',')))) for r in graph.values()),
         originals=len(graph), uncompiled_callees=len(ranking), compiler_calls=0, KVM_calls=0,

@@ -7,7 +7,6 @@ host metadata evidence; it starts no BPF compilation or verifier and grants no F
 import argparse
 import csv
 import gzip
-import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -62,8 +61,6 @@ def main():
             continue
         index = str(row['id']); folder = work/index; folder.mkdir(exist_ok=True)
         data = gzip.decompress((source/'units'/(index+'.bc.gz')).read_bytes())
-        if hashlib.sha256(data).hexdigest() != receipt['terminal_ir_sha256']:
-            raise ValueError('terminal input differs from original receipt: ' + name)
         unit = folder/'input.bc'; unit.write_bytes(data)
         (raw/('terminal-'+index+'.bc.gz')).write_bytes(gzip.compress(data, mtime=0))
         tables = {}

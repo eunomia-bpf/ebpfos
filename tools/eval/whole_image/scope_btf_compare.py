@@ -8,7 +8,6 @@ from tools.aot.elf import btf_extensions as extensions
 import argparse
 from collections import Counter, defaultdict
 import gzip
-import hashlib
 import json
 from pathlib import Path
 import struct
@@ -127,7 +126,7 @@ def main():
     else:
         result['BTF_extensions_equal'] = None
     result.update(before=str(args.before), after=str(args.after),
-                  BTF_SHA256=[hashlib.sha256(value).hexdigest() for value in data],
+
                   raw_BTF_equal=data[0] == data[1], verifier_outcomes_compared=False)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_bytes(gzip.compress(json.dumps(result).encode(), mtime=0))

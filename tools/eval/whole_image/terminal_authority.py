@@ -1,7 +1,6 @@
 """Supplement source write declarations with checked terminal-source footprints."""
 import csv
 import gzip
-import hashlib
 import io
 import json
 from pathlib import Path
@@ -74,7 +73,7 @@ def supplement(runner, build, raw, rows, jobs=1):
             own = {item for item in emitted if item[0] == name}
             additions = own-original
             return own, dict(id=index, function=name,
-                terminal_ir_sha256=hashlib.sha256(data).hexdigest(),
+
                 own_rows=len(own), added_rows=len(additions),
                 other_function_rows_omitted=len(emitted-own))
         finally:

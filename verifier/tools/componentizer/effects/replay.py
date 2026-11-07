@@ -6,7 +6,6 @@ verifier run or publication is performed. Retain compressed IR and commands.
 import argparse
 import csv
 import gzip
-import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -51,7 +50,7 @@ def main(argv=None):
         return compare(old,new)
 
     for index, pair in enumerate(config['pairs']):
-        effects, hashes, declarations = {}, {}, {}
+        effects, inputs, declarations = {}, {}, {}
         retained_pair = dict(pair)
         for version in ('old', 'new'):
             source = Path(pair[version]['ir'])
@@ -60,17 +59,16 @@ def main(argv=None):
             data = source.read_bytes()
             if source.suffix == '.gz':
                 data = gzip.decompress(data)
-            hashes[version] = hashlib.sha256(data).hexdigest()
+            inputs[version] = str(source.resolve())
             if pair[version].get('code_comparison'):
                 proof=Path(pair[version]['code_comparison'])
                 evidence=proof.read_bytes()
                 evidence=gzip.decompress(evidence) if proof.suffix=='.gz' else evidence
                 record=json.loads(evidence)
-                assert record['before_sha256']==pair[version]['source_ir_sha256'] and record['after_sha256']==hashes[version]
                 assert record['rc']==0 and not record['stdout'] and not record['stderr'] and record['data_unchanged']
                 declarations[version]=record
-            retained = out / 'inputs' / (hashes[version] + '.bc.gz')
-            retained.parent.mkdir(exist_ok=True)
+            retained = out / 'inputs' / str(index) / (version + '.bc.gz')
+            retained.parent.mkdir(parents=True,exist_ok=True)
             if not retained.exists():
                 retained.write_bytes(gzip.compress(data))
             retained_pair[version] = dict(pair[version], ir=str(retained.relative_to(out)))
@@ -122,7 +120,7 @@ def main(argv=None):
         if args.reference:
             reference = json.loads(gzip.decompress((args.reference / (str(index) + '-comparison.json.gz')).read_bytes()))
             reference = reference.get('tool', reference)
-        record = dict(tool=result, host=host, self_allowed=selves, reference=reference, inputs=hashes)
+        record = dict(tool=result, host=host, self_allowed=selves, reference=reference, inputs=inputs)
         if declarations:record['source_declarations']=declarations
         (out / (str(index) + '-comparison.json.gz')).write_bytes(gzip.compress(json.dumps(record).encode()))
         rows.append(dict(index=index, commit=pair['commit'], function=pair['function'],

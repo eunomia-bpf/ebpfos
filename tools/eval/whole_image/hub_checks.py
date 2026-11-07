@@ -164,51 +164,36 @@ def prepare(runner, captured, build, raw, parent):
     packed(raw/'assembly-report.json.gz', (build/'assembly-report.json').read_bytes())
     bound = runner.prepare_call_bindings(build, raw)
     output = build/'prepared/linked.bc'
-    recipe=dict(kind='image/prepare',input=runner.CACHE.file(bound),reader=runner.CACHE.file(build/'units'),
-                linker_map=runner.CACHE.file(runner.CANONICAL/'linker.map'),context=runner.CACHE.context)
-    rc, text = runner.CACHE.command(recipe,
+    rc, text = runner.invoke(
         [build/'units','--input',bound,'--out',build/'prepared','--prepare',
-         '--linker-map',runner.CANONICAL/'linker.map'], raw/'prepare.gz', {'unit':output},runner.invoke,timeout=600)
+         '--linker-map',runner.CANONICAL/'linker.map'], raw/'prepare.gz',timeout=600)
     if rc: raise RuntimeError('source unit preparation: '+text[-2000:])
     return output
 
 
 def compile_selected(runner, build, raw, prepared, inventory, names, rows):
-    from compile_results import CompileResults
     indices = {x['function']:int(x['id']) for x in inventory}
     names = sorted(set(names)-{x['function'] for x in rows.values()})
     if not names: return
     work = build/'source-units'; work.mkdir(exist_ok=True)
     outputs = {str(indices[n]):work/(str(indices[n])+'.bc') for n in names}
-    recipe=dict(kind='hubs/extraction',input=runner.CACHE.file(prepared),reader=runner.CACHE.file(build/'units'),
-                functions=names,context=runner.CACHE.context)
-    rc, text = runner.CACHE.command(recipe,
+    rc, text = runner.invoke(
         [build/'units','--input',prepared,'--out',work,'--select-function='+','.join(names)],
-        raw/'extraction'/('selection-'+str(len(rows))+'.gz'), outputs,runner.invoke,timeout=600)
+        raw/'extraction'/('selection-'+str(len(rows))+'.gz'),timeout=600)
     if rc: raise RuntimeError('selected extraction: '+text[-2000:])
-    outcomes = CompileResults(runner, build)
     for name in names:
         index = indices[name]; source = work/(str(index)+'.bc')
-        input_hash = runner.CACHE.blob(source.read_bytes())
-        row = outcomes.restore(input_hash, index, name, raw)
-        if row is None:
-            folder = work/str(index); folder.mkdir(exist_ok=True)
-            logs = raw/'compile'/str(index)
-            resumed = outcomes.resume(input_hash, folder, logs)
-            actual_source, planned = resumed if resumed else (source, outcomes.stages)
-            stage, text, obj = runner.lower(build, actual_source, folder, logs, planned,
-                                            outcomes.capture_prefix(input_hash, logs))
-            row = dict(id=index,function=name,compiled=bool(obj),compiler_stage=stage,
-                       compiler_message=runner.message(text),instructions=None,admitted=False,
-                       verification='pending',shared_state_external=True,input_ir_hash=input_hash)
-            object_bytes = unit_bytes = None
-            if obj:
-                row['instructions'] = runner.instruction_count(obj, name)
-                object_bytes = obj.read_bytes(); unit_bytes = (folder/'types.bc').read_bytes()
-                runner.packed_compiler_output(raw/'objects'/f'{index}.o.gz', object_bytes)
-                runner.packed_compiler_output(raw/'units'/f'{index}.bc.gz', unit_bytes)
-            outcomes.save(row, object_bytes, unit_bytes, {p.name:p.read_bytes() for p in logs.glob('*.gz')})
-            shutil.rmtree(folder)
+        folder = work/str(index); folder.mkdir(exist_ok=True)
+        logs = raw/'compile'/str(index)
+        stage, text, obj = runner.lower(build, source, folder, logs)
+        row = dict(id=index,function=name,compiled=bool(obj),compiler_stage=stage,
+                   compiler_message=runner.message(text),instructions=None,admitted=False,
+                   verification='pending',shared_state_external=True)
+        if obj:
+            row['instructions'] = runner.instruction_count(obj, name)
+            runner.packed_compiler_output(raw/'objects'/f'{index}.o.gz', obj.read_bytes())
+            runner.packed_compiler_output(raw/'units'/f'{index}.bc.gz',
+                runner.final_lowered_unit(folder,runner.stages(build,None,None)).read_bytes())
         row.update(admitted=False,own_body_verdict='not_checked' if row['compiled'] else 'not_compiled',verification='pending' if row['compiled'] else 'not_compiled')
         rows[index] = row
         runner.packed_rows(raw/'per-function.jsonl.gz',sorted(rows.values(),key=lambda x:x['id']))
@@ -222,22 +207,20 @@ def scoped(revision, parent, raw, build, kernel_build=None):
     sys.path.insert(0,str(captured.runner.parent))
     runner = importlib.import_module('run')
     runner.ROOT = ROOT
-    from cache import Cache
     from compiled_calls import retain
     from report import refresh_preparation_failures, enrich_compiler_failures, cause, complete_functions
     identity = read(parent/'identity.json.gz')
     runner.configure_image(argparse.Namespace(kernel_build=kernel_build or identity['kernel_build']),
                            None if kernel_build else identity)
     library = configure_scope_inputs(runner, build, raw)
-    runner.CACHE = Cache(ROOT/'results/wk-cache', raw)
     env = runner.environment()
-    runner.CACHE.context = dict(image=runner.digest(runner.image_binary()),btf=runner.digest(runner.image_btf()),
-        ir=runner.digest(runner.CANONICAL/'linked-ir.bc'),source_btf=runner.digest(runner.CANONICAL/'vmlinux.btf'),
-        source_table=runner.digest(Path(env['P_X86_TABLE'])) if 'P_X86_TABLE' in env else None,
-        features=runner.digest(Path(env['EBPFOS_ASM_FILES_FEATURES'])) if 'EBPFOS_ASM_FILES_FEATURES' in env else None,
-        libbpf=runner.digest(library),llvm=runner.digest(toolchain.path('libLLVM.so')))
+    context = dict(image=runner.file_path(runner.image_binary()),btf=runner.file_path(runner.image_btf()),
+        ir=runner.file_path(runner.CANONICAL/'linked-ir.bc'),source_btf=runner.file_path(runner.CANONICAL/'vmlinux.btf'),
+        source_table=runner.file_path(Path(env['P_X86_TABLE'])) if 'P_X86_TABLE' in env else None,
+        features=runner.file_path(Path(env['EBPFOS_ASM_FILES_FEATURES'])) if 'EBPFOS_ASM_FILES_FEATURES' in env else None,
+        libbpf=runner.file_path(library),llvm=runner.file_path(toolchain.path('libLLVM.so')))
     if getattr(runner, 'NATIVE_SET', None):
-        runner.CACHE.context['native_set'] = runner.digest(build/'inputs/native-set.def')
+        context['native_set'] = runner.file_path(build/'inputs/native-set.def')
     rows = {}
     try:
         build_all(runner,captured,ROOT,build,raw,4)
@@ -255,25 +238,24 @@ def scoped(revision, parent, raw, build, kernel_build=None):
             graph = {x['function']:x for x in inventory}
             if source_closure(graph) <= {x['function'] for x in rows.values()}: break
         else: raise RuntimeError('compiled dependency closure did not settle')
-        compiler = {p.name:runner.digest(p) for p in build.iterdir() if p.is_file() and (p.name.endswith('.so') or p.name in {'units','driver','linker','loader','field-tool','result-codec','compiled-calls'})}
+        compiler = {p.name:runner.file_path(p) for p in build.iterdir() if p.is_file() and (p.name.endswith('.so') or p.name in {'units','driver','linker','loader','field-tool','result-codec','compiled-calls'})}
         inputs=dict(identity['input'])
-        for name in ('linked-ir.bc','linker.map'):inputs[name]=runner.digest(runner.CANONICAL/name)
+        for name in ('linked-ir.bc','linker.map'):inputs[name]=runner.file_path(runner.CANONICAL/name)
         for name, variable in [('p-source-table.tsv', 'P_X86_TABLE'), ('feature-bits.tsv', 'EBPFOS_ASM_FILES_FEATURES')]:
             inputs.pop(name, None)
-            if variable in env: inputs[name] = runner.digest(Path(env[variable]))
-        inputs['source_btf']=runner.CACHE.context['source_btf']
-        inputs['vmlinux.btf']=runner.CACHE.context['btf']
-        inputs['image.bzImage']=runner.CACHE.context['image']
-        inputs['libbpf.a']=runner.CACHE.context['libbpf']
-        from cache import key
+            if variable in env: inputs[name] = runner.file_path(Path(env[variable]))
+        inputs['source_btf']=context['source_btf']
+        inputs['vmlinux.btf']=context['btf']
+        inputs['image.bzImage']=context['image']
+        inputs['libbpf.a']=context['libbpf']
         measured_identity = dict(identity,input=inputs,git=revision,compiler=compiler,lowering_stages=runner.stages(build,None,None),scope='selected hubs and required real callee units',kernel_build=str(runner.KERNEL_BUILD),parent_source_key=identity['source_key'])
         if kernel_build:
             from kernel_comparison import configuration_delta
             measured_identity['kernel_configuration_delta']=configuration_delta(runner.CANONICAL/'kernel.config',runner.KERNEL_BUILD/'.config')
-        measured_identity['source_key']=key(dict(revision=revision,compiler=compiler,context=runner.CACHE.context,stages=measured_identity['lowering_stages']))
+        measured_identity['source_key']=revision
         measured_identity['compiler_snapshot']=None
         packed(raw/'identity.json.gz',measured_identity)
-        packed(raw/'prepared-image.json.gz',dict(sha256=runner.CACHE.file(prepared),context=runner.CACHE.context,bytes=prepared.stat().st_size))
+        packed(raw/'prepared-image.json.gz',dict(path=str(prepared.resolve()),bytes=prepared.stat().st_size))
         rc,names = runner.cached_command('image/source-names',[build/'driver','--input',runner.CANONICAL/'linked-ir.bc','--out','/dev/null','--source-names'],raw/'source-names.gz',{'unit':runner.CANONICAL/'linked-ir.bc'}, {})
         if rc: raise RuntimeError(names)
         runner.packed(raw/'function-debug-names.tsv.gz',names.encode())
@@ -332,19 +314,18 @@ def scoped(revision, parent, raw, build, kernel_build=None):
                 closure_graph[root['function']]['indirect']='1'
         closed=complete_functions(list(rows.values()),closure_graph)
         runner.packed_rows(raw/'per-function.jsonl.gz',sorted(rows.values(),key=lambda x:x['id']))
-        result=dict(scope_names=list(HUBS),revision=revision,parent=str(parent.relative_to(ROOT)),rows=board_rows,required_real_units=len(rows),compiled=sum(x['compiled'] for x in rows.values()),admitted=sum(x['admitted'] for x in rows.values()),closure_complete=len(closed),closed_names=sorted(closed),named_subprograms=named,operations=dict(runner.CACHE.counts),image=measured_identity['input']['image.bzImage'],btf=measured_identity['input']['vmlinux.btf'],loader=compiler['loader'],protocol=runner.load_protocol(raw),entries_executed=False)
+        result=dict(scope_names=list(HUBS),revision=revision,parent=str(parent.relative_to(ROOT)),rows=board_rows,required_real_units=len(rows),compiled=sum(x['compiled'] for x in rows.values()),admitted=sum(x['admitted'] for x in rows.values()),closure_complete=len(closed),closed_names=sorted(closed),named_subprograms=named,image=measured_identity['input']['image.bzImage'],btf=measured_identity['input']['vmlinux.btf'],loader=compiler['loader'],protocol=runner.load_protocol(raw),entries_executed=False)
         packed(raw/'result.json.gz',result)
         print('hub scoped result',json.dumps(result),flush=True)
     finally:
         runner.packed_rows(raw/'per-function.jsonl.gz',sorted(rows.values(),key=lambda x:x['id']))
         # Hub receipts must not consume the full-run completed-manifest quota.
-        runner.CACHE.close(False)
+        pass
 
 
 def audit_scoped(runner,build,raw,rows,ready,identity):
     """Audit actual triplets and exact receipts without another guest."""
     from retention import load_records
-    from cache import verdict_key
     from subprograms import collect_evidence
     import copy
     recovered=copy.deepcopy(rows);seen=set();cached_receipts=0
@@ -354,18 +335,11 @@ def audit_scoped(runner,build,raw,rows,ready,identity):
             if index in seen:raise RuntimeError('duplicate scoped load evidence')
             seen.add(index)
             runner.apply_verdict(recovered[index],json.loads(payload['json']),payload['verifier'].decode(errors='replace'),payload['libbpf'].decode(errors='replace'))
-            obj=gzip.decompress((raw/'load-objects'/f'{index}.o.gz').read_bytes())
-            key=verdict_key(obj,identity['input']['image.bzImage'],identity['input']['vmlinux.btf'],identity['compiler']['loader'],runner.load_protocol(raw))
-            saved=runner.CACHE.read_packed_record(key)
-            # Fresh raw triplets remain execution evidence even when policy
-            # deliberately leaves a resource/measurement failure uncached.
-            if key!=rows[index]['verdict_cache_key'] or (saved is not None and saved[1]!=payload):raise RuntimeError('scoped receipt differs from actual load evidence')
-            cached_receipts+=saved is not None
     if seen!=set(ready):raise RuntimeError('missing scoped load triplets')
     collect_evidence(recovered.values())
     for index,row in rows.items():
         if row['admitted']!=recovered[index]['admitted'] or row['own_body_verdict']!=recovered[index]['own_body_verdict']:raise RuntimeError('scoped own-body evidence differs')
-    packed(raw/'audit.json.gz',dict(complete_triplets=len(seen),exact_keys=len(seen),exact_receipts=cached_receipts,uncached_raw_triplets=len(seen)-cached_receipts,own_body_evidence_matches=True,kvm_calls=0))
+    packed(raw/'audit.json.gz',dict(complete_triplets=len(seen),own_body_evidence_matches=True,kvm_calls=0))
 
 
 def hub_comparison(previous, current):
@@ -461,7 +435,7 @@ def publish(raw, revision, error=None, pending=False):
     if pending:writer.writerow(['incomplete check','','state','running; no completed measurement'])
     extract.write_text(buffer.getvalue());packed(raw/'key-data.csv.gz',extract.read_bytes())
     summary=(f"Checks {result.get('required_real_units')} required real source units: {result.get('compiled')} emit, {result.get('admitted')} own bodies admit, {result.get('closure_complete')} recorded closures complete. " if result else 'The scoped controller has no completed measurement. ')
-    image_note=f"Verifier image SHA256 `{result['image']}`. " if result.get('image') else ''
+    image_note=f"Verifier image `{result['image']}`. " if result.get('image') else ''
     summary+=image_note
     delta_note=''
     if comparison is not None:
@@ -537,7 +511,7 @@ def retire_ready_scopes():
         if not (raw/'scope-closed.json.gz').is_file():
             continue
         paths = {f'docs/history/wk-runs/{raw.name}.{suffix}':
-                 __import__('hashlib').sha256((ROOT/f'docs/history/wk-runs/{raw.name}.{suffix}').read_bytes()).hexdigest()
+                 (ROOT/f'docs/history/wk-runs/{raw.name}.{suffix}').read_text()
                  for suffix in ('md','csv')
                  if (ROOT/f'docs/history/wk-runs/{raw.name}.{suffix}').is_file()}
         if len(paths)==2 and published(ROOT,paths):

@@ -86,20 +86,8 @@ def apply_compiler_pairs(rows, pairs, option, load_outcome):
             if outcome['compiled'] or outcome['stage'] != after['compiler_stage']:
                 raise ValueError('saved compiler outcome differs from pair: '+name)
             after['compiler_message'] = outcome['diagnostic']
-            # Cached pairs can omit the diagnostic while naming the exact
-            # baseline input they reused. Empty text alone must not replace a
-            # recorded cause with a bare stage, or borrow a different input's
-            # earlier failure after a lowering exposes the next one.
-            same_input = (outcome.get('reused_from') and before.get('input_ir_hash')
-                          and outcome.get('input_SHA256') == before['input_ir_hash']
-                          and after['compiler_stage'] == before['compiler_stage'])
-            if not outcome['diagnostic'] and same_input:
-                for field in ('compiler_message', 'compiler_cause', 'compiler_diagnostic'):
-                    if field in before:
-                        after[field] = before[field]
-            else:
-                after['compiler_cause'], after['compiler_diagnostic'] = compiler_cause(
-                    after, outcome['diagnostic'])
+            after['compiler_cause'], after['compiler_diagnostic'] = compiler_cause(
+                after, outcome['diagnostic'])
         by_name[name] = after
     return [by_name[row['function']] for row in rows]
 

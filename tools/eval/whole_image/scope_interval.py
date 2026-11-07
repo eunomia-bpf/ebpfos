@@ -11,7 +11,6 @@ from collections import Counter
 import copy
 import csv
 import gzip
-import hashlib
 import json
 import io
 import os
@@ -129,39 +128,33 @@ def before_state(index, compiled, loaded, refusals, proofs, completed=None):
 def readback(config, changed, raw):
     """Read exact saved cache triplets and their original complete KVM archives."""
     import run as runner
-    from cache import verdict_key
+    from retention import retained_loads
     from retention import load_records
     from verdict_protocol import VerdictProtocols
-    cache = Path(config.get('cache', 'results/wk-cache'))
     output = []; wanted = {}; archive_details = []
     for option, case in config['options'].items():
         directory = Path(case['raw']); identity = read(directory/'identity.json.gz')
-        protocol = runner.load_protocol(directory, memory_mb=4096)
-        protocols = VerdictProtocols(directory, protocol)
+        inputs=retained_loads(directory, (row['id'] for row in changed if row['option']==option))
         for saved in [r for r in changed if r['option'] == option]:
             index = saved['id']
-            obj = gzip.decompress((directory/'load-objects'/f'{index}.o.gz').read_bytes())
-            key = verdict_key(obj, identity['image']['image.bzImage'], identity['image']['vmlinux.btf'],
-                              identity['compiler']['loader'], protocols.for_object(obj, index))
-            path = cache/'records'/key[:2]/(key+'.zip')
-            data = path.read_bytes()
-            with ZipFile(io.BytesIO(data)) as archive:
-                receipt = json.loads(archive.read('record.json'))
-                payload = {name: archive.read(name) for name in ['json', 'verifier', 'libbpf']}
+            archive_path,payload=inputs[index]
+            buffer=io.BytesIO()
+            with ZipFile(buffer,'w') as archive:
+                for name,body in payload.items():archive.writestr(name,body)
+            data=buffer.getvalue()
             row = dict(id=index, function=saved['function'], compiled=True)
             runner.apply_verdict(row, json.loads(payload['json']), payload['verifier'].decode(errors='replace'),
                                  payload['libbpf'].decode(errors='replace'))
             if row['rc'] != saved['rc'] or row['own_body_verdict'] != saved['own_body_verdict']:
                 raise ValueError('direct raw outcome differs: '+option+' '+str(index))
-            origin = receipt['origin']; archive_path = Path(origin['run'])/'kvm'/origin['archive']
-            wanted.setdefault(archive_path, {})[int(origin['load_id'])] = payload
+            wanted.setdefault(archive_path, {})[int(index)] = payload
             destination = raw/'raw-readback'/option/(str(index)+'.zip')
             destination.parent.mkdir(parents=True, exist_ok=True); destination.write_bytes(data)
             output.append(dict(option=option, id=index, function=saved['function'], raw_rc=row['rc'],
                 raw_own_body_verdict=row['own_body_verdict'], saved_rc=saved['rc'],
                 saved_own_body_verdict=saved['own_body_verdict'], outcomes_equal=True,
                 saved_load_class=saved['load_class'], current_load_class=row.get('load_verifier_class'),
-                new_KVM_runs=0, archive=str(archive_path), copied_zip_SHA256=hashlib.sha256(data).hexdigest()))
+                new_KVM_runs=0, archive=str(archive_path)))
     for path, targets in wanted.items():
         found = set()
         for index, payload in load_records(path):
@@ -180,8 +173,7 @@ def readback(config, changed, raw):
         if not destination.exists():
             os.link(path, destination)
         archive_details.append(dict(path=str(path), command_path=str(command), command=actual,
-            selected_ids=sorted(targets), complete_archive_decoded=True,
-            SHA256=hashlib.sha256(path.read_bytes()).hexdigest()))
+            selected_ids=sorted(targets), complete_archive_decoded=True))
     packed(raw/'raw-readback.json.gz', output); packed(raw/'original-archives.json.gz', archive_details)
     return output, len(archive_details)
 
@@ -218,7 +210,7 @@ def main():
         baseline_paths += [source/leaf for leaf in
                            ['summary.json.gz', 'per-function.jsonl.gz', 'auxiliary-functions.jsonl.gz']]
     for path in baseline_paths:
-        inputs.append(dict(path=str(path), SHA256=hashlib.sha256(path.read_bytes()).hexdigest()))
+        inputs.append(dict(path=str(path)))
     for option, case in config['options'].items():
         directory = Path(case['raw']); start, end = case['first'], case['last']
         previous = set(); selected = set(); measurements = []
@@ -242,7 +234,7 @@ def main():
             packed(raw/'batches'/batch/'rows.json.gz', outcome)
             for leaf in ['functions.jsonl.gz', 'selection.jsonl.gz', 'summary.json.gz']:
                 path = folder/leaf
-                inputs.append(dict(path=str(path), SHA256=hashlib.sha256(path.read_bytes()).hexdigest()))
+                inputs.append(dict(path=str(path)))
             for row in outcome:
                 index = int(row['id']); before = before_state(index, compiled, loaded, refusals, proofs, completed)
                 if row['function'] != compiled[index]['function']:
@@ -301,7 +293,7 @@ def main():
     packed(raw/'baseline-proofs.json.gz', list(proofs.values()))
     checked, archives = readback(config, changes, raw) if args.readback else ([], 0)
     if args.readback:
-        table(report/'raw-readback.csv', [{k: v for k, v in row.items() if k not in ['archive', 'copied_zip_SHA256']}
+        table(report/'raw-readback.csv', [{k: v for k, v in row.items() if k not in ['archive']}
                                          for row in checked])
     (report/'config.json').write_text(json.dumps(dict(config, raw=str(raw), baseline_loads=len(loaded),
         duplicate_baseline_records=duplicate, compiler_calls=0, new_KVM_runs=0,

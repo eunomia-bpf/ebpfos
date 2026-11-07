@@ -1,6 +1,6 @@
 """Use the shared source pipeline to distinguish body admission from entry refusal."""
 from pathlib import Path
-import csv,gzip,hashlib,json,subprocess,sys,time
+import csv,gzip,json,subprocess,sys,time
 ROOT=Path(__file__).resolve().parents[3]
 from context_readmission import retained_image
 
@@ -20,7 +20,7 @@ def main():
   record=dict(id=ident,function=row['function'],source=str(source))
   manifest.append(record)
   compiled.append(dict(record,ready=True,stage='compiled body; entry refused',object=str(obj),fields=str(fields),
-                       elf_sha256=hashlib.sha256(obj.read_bytes()).hexdigest(),authority_sha256=hashlib.sha256(fields.read_bytes()).hexdigest()))
+                       ))
  path=work/'body-manifest.json.gz';path.write_bytes(gzip.compress(json.dumps(manifest).encode(),mtime=0))
  (destination/'compiled.json.gz').write_bytes(gzip.compress(json.dumps(compiled).encode(),mtime=0))
  image,retained=retained_image()

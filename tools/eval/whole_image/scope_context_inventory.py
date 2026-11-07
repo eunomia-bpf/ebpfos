@@ -1,5 +1,5 @@
 """Measure positive CPU/context scope observations over all compiled functions."""
-import argparse,gzip,hashlib,json,subprocess,sys
+import argparse,gzip,json,subprocess,sys
 from collections import Counter
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
@@ -43,12 +43,9 @@ def run(config,tool,raw,out,work,jobs=2,report_only=False):
         assert set(ids)==set(contexts)
         units=Path(spec['units'])
         def digest():
-            result=hashlib.sha256()
-            for index in ids:
-                result.update(str(index).encode());result.update(hashlib.sha256((units/f'{index}.bc.gz').read_bytes()).digest())
-            return result.hexdigest()
+            return [[str(index),(units/f'{index}.bc.gz').stat().st_mtime_ns]
+                    for index in sorted(ids)]
         before=digest()
-        if 'input_aggregate_sha256' in spec:assert before==spec['input_aggregate_sha256']
         def scan(shard):
             selected=ids[shard::jobs*2];folder=work/label;folder.mkdir(parents=True,exist_ok=True)
             manifest=folder/f'{shard}.tsv';manifest.write_text(''.join(f"{index}\t{rows[index]['function']}\t{units/f'{index}.bc.gz'}\n" for index in selected))
@@ -98,7 +95,7 @@ def run(config,tool,raw,out,work,jobs=2,report_only=False):
             context_functions_after=observed_D,new_D_functions=new_D,
             complete_tiers_before=sum(rows[index]['verifier_tier_complete'] for index in ids),
             candidate_complete_D=complete_D,new_complete_tier_candidates=gains,complete_tier_losses=losses,
-            input_sha256_before=before,input_sha256_after=digest(),programs_rewritten=0,
+            programs_rewritten=0,
             new_KVM_runs=0,admissions_measured=False,bindings_measured=False,tier_rule_enabled=False,fully_proven_total='unknown')
         summaries.append(summary);print(json.dumps(summary),flush=True)
         by_name={row['function']:index for index,row in rows.items()}

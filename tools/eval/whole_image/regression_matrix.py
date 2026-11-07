@@ -7,7 +7,6 @@ Diagnostic cells never update the whole-image count.
 import argparse
 import csv
 import gzip
-import hashlib
 import io
 import json
 import os
@@ -67,7 +66,7 @@ def snapshot(base,destination,source,image,native,unit_prelude=()):
         target=folder/path.name
         if not target.exists():target.symlink_to(path.resolve())
     identity=read(base/'identity.json.gz')
-    identity['compiler']={p.name.removesuffix('.gz'):hashlib.sha256(gzip.decompress(p.read_bytes())).hexdigest()
+    identity['compiler']={p.name.removesuffix('.gz'):str(p.resolve())
                           for p in folder.glob('*.gz')}
     identity['lowering_stages']=[*unit_prelude,*recipe(source,image,native)]
     packed(destination/'identity.json.gz',identity)
@@ -83,9 +82,9 @@ def entry_compiler(config,work,out):
     binaries={}
     for archive in (source/'compiler').glob('*.gz'):
         data=gzip.decompress(archive.read_bytes());target=destination/archive.name.removesuffix('.gz')
-        if not target.exists()or hashlib.sha256(target.read_bytes()).digest()!=hashlib.sha256(data).digest():
+        if not target.exists()or target.read_bytes()!=data:
             target.write_bytes(data);target.chmod(0o755)
-        binaries[target.name]=hashlib.sha256(data).hexdigest()
+        binaries[target.name]=str(target.resolve())
     if not binaries:raise ValueError('entry framework has no retained compiler support tools')
     packed(out/'entry-compiler.json.gz',dict(source_run=str(source),compiler=binaries,
         scope='fixed entry-support tools in every body-compiler/image cell'))

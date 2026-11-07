@@ -2,7 +2,6 @@
 
 import argparse
 import csv
-import hashlib
 from pathlib import Path
 import shlex
 import shutil
@@ -56,11 +55,9 @@ def main(argv=None):
         optimized = folder / "linked.o.0.4.opt.bc"
         if not optimized.exists():
             raise RuntimeError(f"no optimized IR for {module}")
-        with optimized.open('rb') as hash_input:
-            rows.append((module, str(optimized), hashlib.file_digest(hash_input, 'sha256').hexdigest(),
-                         ",".join(members)))
+        rows.append((module, str(optimized), ",".join(members)))
         print(f"{module}: {optimized}", flush=True)
     with (out / "modules.tsv").open("w", newline="") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
-        writer.writerow(("module", "optimized_ir", "sha256", "members"))
+        writer.writerow(("module", "optimized_ir", "members"))
         writer.writerows(rows)

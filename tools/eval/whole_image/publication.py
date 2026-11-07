@@ -1,7 +1,6 @@
 """One durable WK publication phase across all background publishers."""
 from contextlib import contextmanager
 import fcntl
-import hashlib
 import json
 import os
 import shutil
@@ -55,8 +54,8 @@ def git(root, *args):
     raise RuntimeError('WK phase publication failed: '+(result.stdout+result.stderr).decode(errors='replace'))
 
 
-def digest(data):
-    return hashlib.sha256(data).hexdigest()
+def contents(data):
+    return data.decode()
 
 
 def relative_name(root, name):
@@ -93,7 +92,7 @@ def published(root, paths, revision='origin/main'):
             actual = git(root, 'show', revision+':'+path)
         except RuntimeError:
             return False
-        if hashlib.sha256(actual).hexdigest() != expected:
+        if actual.decode() != expected:
             return False
     return True
 
@@ -241,7 +240,7 @@ def _flush(root, path, state, now, completed_run=None):
         if expected is None:
             unchanged = not source.exists()
         else:
-            unchanged = source.is_file() and hashlib.sha256(source.read_bytes()).hexdigest() == expected
+            unchanged = source.is_file() and source.read_text() == expected
         if not unchanged:
             raise RuntimeError('WK pending publication changed before batching: '+name)
     selected = sorted(paths)
@@ -298,7 +297,7 @@ def submit_locked(root, path, paths, *, completed_run=None, now=None, note=None,
         source = root/name
         if source.suffix == '.csv' and source.stat().st_size > 1_000_000:
             raise ValueError('WK evidence CSV exceeds 1 MB: '+name)
-        requested[name] = hashlib.sha256(source.read_bytes()).hexdigest()
+        requested[name] = source.read_text()
     state.setdefault('paths', {}).update(requested)
     if note and note not in state.setdefault('notes', []):
         state['notes'].append(note)

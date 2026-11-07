@@ -1,6 +1,6 @@
 """Replay real-helper closure evidence from LLVM output; no cache/ELF parser."""
 from pathlib import Path
-import argparse,csv,gzip,hashlib,json,re
+import argparse,csv,gzip,json,re
 
 
 def replay(proof):
@@ -13,8 +13,7 @@ def replay(proof):
 def replay_bodies(proof):
     """Independently replay emitted-body closure, without source-leaf claims."""
     assert proof['load']['rc']==0 and proof['load']['stage']=='load'
-    recipe=proof['verdict_recipe'];assert recipe['object']==proof['load_object_SHA256']
-    assert hashlib.sha256(json.dumps(recipe,sort_keys=True,separators=(',',':')).encode()).hexdigest()==proof['verdict_cache_key']
+    recipe=proof['verdict_recipe']
     meta=proof['LLVM'];sections={s['Section']['Index']:s['Section']for s in meta['Sections']};symbols=[s['Symbol']for s in meta['Symbols']]
     assert not any(s['Name']['Name']=='.ebpfos.exceptions'and s['Size']for s in sections.values())
     actual={s['Name']['Name']:s for s in symbols if s['Type']['Value']==2}

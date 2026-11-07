@@ -54,7 +54,7 @@ def affected(baseline,objects,inputs,option,jobs=4):
     with gzip.open(baseline/'functions.tsv.gz','rt')as stream:inventory=list(csv.DictReader(stream,delimiter='\t'))
     names={r['function']for r in inventory};by_id={r['id']:r['function']for r in inventory}
     with inputs.open()as stream:manifest=list(csv.DictReader(stream))
-    changed={r['function']for r in manifest if r['before_SHA256']!=r[option+'_SHA256']}
+    changed={r['function']for r in manifest if r['changed']=='True'}
     with gzip.open(baseline/'compilation-only.jsonl.gz','rt')as stream:
         required={str(row['id'])for line in stream if(row:=json.loads(line))['compiled']and row['function']not in changed}
     # Event entries have no ordinary call relocation. Keep those actual

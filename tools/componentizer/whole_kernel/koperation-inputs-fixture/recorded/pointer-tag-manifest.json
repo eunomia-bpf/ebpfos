@@ -28,7 +28,6 @@
       "BPF_STX_MEM(BPF_DW, BPF_REG_3, BPF_REG_4, 0)"
     ],
     "semantic": "ptr-tag-parts-v1:pointer-out=pointer-in;flags-out=flags-in&1",
-    "semantic_sha256": "41a5c5124fe1602d11c8e92d28b96547b26546a84553a780fce65160d5b86be3",
     "signature": "ptr(ptr pointer,u64 flags,u64 *flags_out)",
     "source_requirement": "separate_typed_pointer_and_scalar_flags"
   },
@@ -61,7 +60,6 @@
       "BPF_STX_MEM(BPF_DW, BPF_REG_3, BPF_REG_4, 0)"
     ],
     "semantic": "ptr-tag-parts-v1:pointer-out=pointer-in;flags-out=flags-in&3",
-    "semantic_sha256": "039c5845d9d8644e65fb57bbde3f30c94b4e18f1bf3ded33821f9902d1130d52",
     "signature": "ptr(ptr pointer,u64 flags,u64 *flags_out)",
     "source_requirement": "separate_typed_pointer_and_scalar_flags"
   },
@@ -94,7 +92,6 @@
       "BPF_STX_MEM(BPF_DW, BPF_REG_3, BPF_REG_4, 0)"
     ],
     "semantic": "ptr-tag-parts-v1:pointer-out=pointer-in;flags-out=flags-in&7",
-    "semantic_sha256": "5a6eef793afb9651bdcfffe9e287b77d26faad0763c7cd9067313a30f948f3cc",
     "signature": "ptr(ptr pointer,u64 flags,u64 *flags_out)",
     "source_requirement": "separate_typed_pointer_and_scalar_flags"
   }

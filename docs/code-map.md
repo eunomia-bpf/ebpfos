@@ -18,7 +18,6 @@ than a second source of module ownership.
 | Job | Start here |
 |---|---|
 | Compile configured Linux source into eBPF | [tools/componentizer/whole_kernel/compile_source.py](../tools/componentizer/whole_kernel/compile_source.py) |
-| Share Source unit/stage results using actual Ninja source dependencies; migrate completed units | [source_cache.py](../tools/eval/whole_image/source_cache.py), [source_keys.py](../tools/toolchain/source_keys.py) |
 | Qualify per-unit locks, source keys and unchanged-output cutoff | [qualify.py](../experiments/p-compiler/source-unit-cache/qualify.py) |
 | Compare bounded Source recipes and their actual object bytes | [compare.py](../experiments/p-compiler/source-speed/compare.py) |
 | Rebuild only affected readers against retained compiler sources | [build_reader.py](../experiments/p-compiler/source-speed/build_reader.py) |
@@ -1956,18 +1955,14 @@ Each row names an existing source module. Search the job, data type, pass name o
 |---|---|
 | Named loss triage from completed, comparable original-function tables. | [admission_losses.py](../tools/eval/whole_image/admission_losses.py) |
 | Keep admitted typed IR as compressed runtime inputs, separate from build units. | [admitted_sources.py](../tools/eval/whole_image/admitted_sources.py) |
-| Real KVM cache controls; bounded timing, never a whole-image speed claim. | [benchmark_cache.py](../tools/eval/whole_image/benchmark_cache.py) |
 | Join canonical BusyBox trace names to measured whole-image closure flags. | [busybox_coverage.py](../tools/eval/whole_image/busybox_coverage.py) |
-| Content-addressed experiment outputs, never a runtime/verifier code cache. | [cache.py](../tools/eval/whole_image/cache.py) |
 | Bound offline cache writes after the observed node-scratch eviction. | [cache_budget.py](../tools/eval/whole_image/cache_budget.py) |
-| Share immutable compression only when the run keeps its own file reference. | [cache_input_links.py](../tools/eval/whole_image/cache_input_links.py) |
 | Audit call-free source leaves against their actual admitted ELF and receipt. | [call_free_closure.py](../tools/eval/whole_image/call_free_closure.py) |
 | Compare immutable named prefixes, preserving own and complete-load stops. | [checkpoint_delta.py](../tools/eval/whole_image/checkpoint_delta.py) |
 | Short canonical census headline; counts and cause examples live in CSV. | [closed_status.py](../tools/eval/whole_image/closed_status.py) |
 | Inventory declared exception-entry obligations without inferring reachability. | [closure_events.py](../tools/eval/whole_image/closure_events.py) |
 | Provide compile queue driver implementation; entry points `main`. | [compile_queue_driver.cpp](../tools/eval/whole_image/compile_queue_driver.cpp) |
 | Provide compile queue fixture implementation; entry points `queued0`, `queued1`, `queued2`. | [compile_queue_fixture.c](../tools/eval/whole_image/compile_queue_fixture.c) |
-| Reuse terminal offline compilation outcomes without restoring every stage. | [compile_results.py](../tools/eval/whole_image/compile_results.py) |
 | Retain emitted call data for historical diagnostics without load screening. | [compiled_calls.py](../tools/eval/whole_image/compiled_calls.py) |
 | Publish joined compiler outcomes before load preparation, without new tools. | [compiler_checkpoint.py](../tools/eval/whole_image/compiler_checkpoint.py) |
 | Compile and measure the compiler's components in KVM. | [component_census.py](../tools/eval/whole_image/component_census.py) |
@@ -1996,7 +1991,6 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Prepare a verifier-first image transaction in bounded component batches. | [image_tiers.py](../tools/eval/whole_image/image_tiers.py) |
 | Compare workloads in separate native, AOT or entry-linked KVM boots. | [image_workloads.py](../tools/eval/whole_image/image_workloads.py) |
 | Join audited stock/L1 measurements without reusing image-local bindings. | [kernel_comparison.py](../tools/eval/whole_image/kernel_comparison.py) |
-| Switch the sole controller at a completed stock boundary, freezing that arm. | [kernel_transition.py](../tools/eval/whole_image/kernel_transition.py) |
 | Keep the coordinator's link headline independent of application trial counts. | [link_headline.py](../tools/eval/whole_image/link_headline.py) |
 | Declare source writes after linking, scoped to the actual loaded object. | [linked_authority.py](../tools/eval/whole_image/linked_authority.py) |
 | Read saved KVM verdicts and a read-only canonical LLVM module census. | [module_readiness.py](../tools/eval/whole_image/module_readiness.py) |
@@ -2008,7 +2002,6 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Commit explicit evidence paths and owned table rows without foreign hunks. | [owned_rows.py](../tools/eval/whole_image/owned_rows.py) |
 | Refresh named deltas and emitted closure using existing P9 artifacts only. | [prefix_refresh.py](../tools/eval/whole_image/prefix_refresh.py) |
 | Derive cause-first clusters and matched closure movement from frozen snapshots. | [prefix_report.py](../tools/eval/whole_image/prefix_report.py) |
-| Reuse finished offline load preparation without restoring intermediate IR. | [preparation_results.py](../tools/eval/whole_image/preparation_results.py) |
 | Build a committed generic kernel without the shared checkout's private fixtures. | [prepare_l1_image.py](../tools/eval/whole_image/prepare_l1_image.py) |
 | One durable WK publication phase across all background publishers. | [publication.py](../tools/eval/whole_image/publication.py) |
 | Publish an explicit verified WK selection through the shared Git workflow. | [publish_step.py](../tools/eval/whole_image/publish_step.py) |
@@ -2020,7 +2013,6 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Cross retained compiler snapshots with the historical and current recipes. | [regression_matrix.py](../tools/eval/whole_image/regression_matrix.py) |
 | Retain actual typed inputs for regressions before generated-unit retirement. | [regression_sources.py](../tools/eval/whole_image/regression_sources.py) |
 | Reports only: join M2 idiom candidates and derive current-batch closures. | [report.py](../tools/eval/whole_image/report.py) |
-| Recover exact archived source units and retain them outside the offline cache. | [restore_unit_inputs.py](../tools/eval/whole_image/restore_unit_inputs.py) |
 | Resume a frozen census after a reporting failure, retaining compiled bytes. | [resume_open_image.py](../tools/eval/whole_image/resume_open_image.py) |
 | Keep generated compressed phase inputs ahead of legacy source pruning. | [retain_link_inputs.py](../tools/eval/whole_image/retain_link_inputs.py) |
 | Retain consumed comparison/cache inputs after published raw retirement. | [retention.py](../tools/eval/whole_image/retention.py) |
@@ -2072,24 +2064,21 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Compare source-authority collectors on a class of saved terminal units. | [scope_terminal_authority.py](../tools/eval/whole_image/scope_terminal_authority.py) |
 | Place regenerable compilation work beside an explicitly relocated cache. | [scratch.py](../tools/eval/whole_image/scratch.py) |
 | WK's regenerable node-disk storage; compressed evidence stays durable. | [scratch_space.py](../tools/eval/whole_image/scratch_space.py) |
-| Import complete real KVM records while their measured objects still exist. | [seed_cache.py](../tools/eval/whole_image/seed_cache.py) |
 | Sequential full-image single-pass replay after the first cache bootstrap. | [single_pass_benchmark.py](../tools/eval/whole_image/single_pass_benchmark.py) |
 | Rank original-IR dependencies without changing open-boundary verdicts. | [source_dependency_frontier.py](../tools/eval/whole_image/source_dependency_frontier.py) |
 | Attribute stock global-function checks separately from the whole load. | [subprograms.py](../tools/eval/whole_image/subprograms.py) |
 | Supplement source write declarations with checked terminal-source footprints. | [terminal_authority.py](../tools/eval/whole_image/terminal_authority.py) |
-| Publish and share closed compiler inputs while a frozen full run continues. | [terminal_retention.py](../tools/eval/whole_image/terminal_retention.py) |
 | Observed batch hazards: closure propagation, diagnostic attribution, extraction. | [test_batch.py](../tools/eval/whole_image/test_batch.py) |
 | Cache invalidation and reuse must preserve real compiler/stock evidence. | [test_cache.py](../tools/eval/whole_image/test_cache.py) |
 | Execute real compiler outputs made through the cancellable compilation queue. | [test_compile_queue_guest.py](../tools/eval/whole_image/test_compile_queue_guest.py) |
 | Component failures, private copies and tier attribution use real products. | [test_component_census.py](../tools/eval/whole_image/test_component_census.py) |
-| Validated cached stages need disk input only when their successor executes. | [test_deferred_cache.py](../tools/eval/whole_image/test_deferred_cache.py) |
 | Committed source capture and real offline cache recipe reuse (host controls). | [test_hub_sources.py](../tools/eval/whole_image/test_hub_sources.py) |
 | Real local-Git controls for the observed concurrent shared-row trap. | [test_owned_rows.py](../tools/eval/whole_image/test_owned_rows.py) |
 | Project saved census outcomes by explicitly recorded verifier options A-F. | [tiers.py](../tools/eval/whole_image/tiers.py) |
 | Prepare trusted bytecode and compare optional LLVM frame metadata. | [trusted.py](../tools/eval/whole_image/trusted.py) |
 | Scope offline verdict receipts to authority rows named by the loaded ELF. | [verdict_protocol.py](../tools/eval/whole_image/verdict_protocol.py) |
 | Stateless classification of retained verifier diagnostics; no load policy. | [verifier_diagnostics.py](../tools/eval/whole_image/verifier_diagnostics.py) |
-| Stream the independent-body census to real KVM and RT, using WK's P9 caches. | [whole_open.py](../tools/eval/whole_image/whole_open.py) |
+| Stream the independent-body census to real KVM and RT, retaining named artifacts. | [whole_open.py](../tools/eval/whole_image/whole_open.py) |
 | Bound unfinished work and retire intermediates even on input loss. | [work_pool.py](../tools/eval/whole_image/work_pool.py) |
 
 ### tools/kvm_guest

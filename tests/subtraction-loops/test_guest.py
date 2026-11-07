@@ -2,7 +2,6 @@
 """Only tk_xtime_add: stock admission and a separate native-state oracle."""
 import argparse
 import gzip
-import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -68,7 +67,6 @@ def test_guest(guest_arguments):
         mismatches=0, whole_state_bytes=640, scoped_original_gain=1, wk_gain=None,
         stock_verifier_rules_or_limits_changed=False, whole_image_run_launched=False,
         loads=loads, native_image=str(CANONICAL/'image.bzImage'),
-        compiled_image=str(args.image.resolve()),
-        compiled_image_sha256=hashlib.sha256(args.image.read_bytes()).hexdigest())
+        compiled_image=str(args.image.resolve()))
     (out/'summary.json').write_text(json.dumps(summary, indent=2)+'\n')
     print(json.dumps(summary))

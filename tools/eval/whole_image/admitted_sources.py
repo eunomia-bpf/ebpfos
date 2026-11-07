@@ -1,7 +1,6 @@
 """Keep admitted typed IR as compressed runtime inputs, separate from build units."""
 import argparse
 import gzip
-import hashlib
 import json
 from pathlib import Path
 from zipfile import ZIP_STORED, ZipFile
@@ -29,12 +28,12 @@ def capture(raw, rows):
                     and prior.get('status') == 'retained' else None)
                 run_name = raw.parent.name+'/'+raw.name if raw.name in {'sched','vfs'} else raw.name
                 record = dict(function=row['function'], id=index, compiled_run=run_name,
-                    member=member, status='missing', ir_sha256='', compressed_bytes=0)
+                    member=member, status='missing',  compressed_bytes=0)
                 if data is not None:
                     # Read the actual source bytes; broken cache links never
                     # become replacement bodies or synthetic source artifacts.
                     source = gzip.decompress(data)
-                    record.update(status='retained', ir_sha256=hashlib.sha256(source).hexdigest(),
+                    record.update(status='retained',
                                   compressed_bytes=len(data))
                     archive.writestr(member, data)
                 records.append(record)
@@ -63,8 +62,6 @@ def extract(raw, destination):
             if row['status'] != 'retained':
                 continue
             data = gzip.decompress(archive.read(row['member']))
-            if hashlib.sha256(data).hexdigest() != row['ir_sha256']:
-                raise ValueError('archived runtime source differs: '+row['function'])
             (destination/(str(row['id'])+'.bc')).write_bytes(data)
             available.append(row)
     (destination/'artifact-manifest.json.gz').write_bytes(

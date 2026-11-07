@@ -2,10 +2,10 @@
 from tools.aot.elf import ELF, EHDR
 from pathlib import Path
 from collections import defaultdict
-import argparse,csv,gzip,hashlib,json,struct,sys
+import argparse,csv,gzip,json,struct,sys
 from tools.common import thread_map
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from cache import Cache
+from retention import retained_loads, load_records
 
 
 def exception_names(obj):
@@ -38,14 +38,13 @@ def measure(source,audit,out):
     root=Path(__file__).resolve().parents[3];sys.path.insert(0,str(root));from runtime.measure.measurement import table,table_rows
     raw=source/'object-closure/cause-split/events';raw.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
     selected=[r for r in table_rows(audit,'functions')if r['status']=='exception-entry dependency retained']
-    inputs={}
-    for p in source.glob('batches/*/verdict-cache-inputs.json.gz'):
-        context=json.loads(gzip.decompress(p.read_bytes()));inputs.update(context['objects'])
-    cache=Cache(root/'results/wk-cache',raw)
+    inputs=retained_loads(source, (int(row['id']) for row in selected))
     def one(r):
-        identity=inputs[str(r['id'])];obj=cache.read_blob(identity);facts=exception_names(obj)
+        path,payload=inputs[int(r['id'])]
+        object_path=path.parent.parent/'load-objects'/(str(r['id'])+'.o.gz')
+        obj=gzip.decompress(object_path.read_bytes());facts=exception_names(obj)
         if not facts['targets']:raise ValueError('claimed exception stop has no declared targets')
-        return dict(function=r['function'],id=r['id'],object_SHA256=identity,**facts)
+        return dict(function=r['function'],id=r['id'],**facts)
     with thread_map(one, selected) as mapped_results:facts=list(mapped_results)
     names=defaultdict(set)
     for row in facts:
@@ -53,7 +52,7 @@ def measure(source,audit,out):
     with gzip.open(source/'per-function.jsonl.gz','rt')as f:source_rows={r['function']:r for r in map(json.loads,f)}
     with(root/'experiments/m2-busybox-set/canonical-executed.tsv').open()as f:bb={r['function']for r in csv.DictReader(f,delimiter='\t')}
     table(out,'declared-event-targets',[dict(event_entry=name,objects_declaring_entry=len(roots),BusyBox_objects_declaring_entry=len(roots&bb),source_original_present=int(name in source_rows),source_original_compiled=int(source_rows.get(name,{}).get('compiled',False)),source_original_own_admitted=int(source_rows.get(name,{}).get('own_body_verdict')=='admitted'),scope='whole-object declarations,not proved root-reachable edges or independent event-entry admission')for name,roots in sorted(names.items(),key=lambda kv:(-len(kv[1]),kv[0]))])
-    table(out,'declared-event-functions',[dict(function=r['function'],id=r['id'],BusyBox=int(r['function']in bb),declared_entries=';'.join(r['targets']),object_SHA256=r['object_SHA256'],scope='whole-object metadata; no root reachability claim')for r in facts])
+    table(out,'declared-event-functions',[dict(function=r['function'],id=r['id'],BusyBox=int(r['function']in bb),declared_entries=';'.join(r['targets']),scope='whole-object metadata; no root reachability claim')for r in facts])
     table(out,'event-counts',[dict(objects_examined=len(facts),BusyBox_objects_examined=sum(r['function']in bb for r in facts),distinct_declared_event_entries=len(names),new_compiler_calls=0,new_KVM_calls=0,new_admissions=0,new_closures=0,new_links=0)])
     (raw/'facts.json.gz').write_bytes(gzip.compress(json.dumps(facts).encode(),mtime=0));(raw/'reader.py.gz').write_bytes(gzip.compress(Path(__file__).read_bytes(),mtime=0))
     return dict(objects=len(facts),event_entries=len(names),raw=str(raw))

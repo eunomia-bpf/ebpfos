@@ -9,7 +9,6 @@
 #include "llvm/Analysis/CaptureTracking.h"
 #include "llvm/Analysis/MemorySSA.h"
 #include "llvm/Support/Base64.h"
-#include "llvm/Support/SHA256.h"
 #include "llvm/ADT/SmallString.h"
 #include "llvm/IR/Mangler.h"
 #include "llvm/ADT/StringExtras.h"
@@ -314,9 +313,9 @@ struct Graph {
       } else {out<<"unresolved_symbol:"<<global->getName();}
       records[global->getName().str()]=std::move(record);
     }
-    SHA256 digest;digest.update(function.getParent()->getModuleInlineAsm());
-    for(auto &entry:records) {digest.update(entry.first);digest.update(entry.second);}
-    auto bytes=digest.final();return symbolCache[root]=toHex(bytes,true);
+    std::string definition=function.getParent()->getModuleInlineAsm();
+    for(auto &entry:records)definition+=entry.first+":"+entry.second;
+    return symbolCache[root]=definition;
   }
   std::string constant(const Value *value) {
     std::string result=local(value,function);std::vector<const Value *> todo{value};std::set<const Value *> seen;

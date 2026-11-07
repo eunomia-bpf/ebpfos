@@ -7,7 +7,6 @@ import argparse
 from contextlib import ExitStack
 import csv
 import gzip
-import hashlib
 import json
 from pathlib import Path
 import time
@@ -67,8 +66,8 @@ def main():
             E_after_C_declared=sum(row['E_declared'] for row in late.values()),
             source_type_pairs_before=len(before), source_type_pairs_after=len(after),
             source_type_pairs_lost=len(before-after), source_type_pairs_added=len(after-before),
-            E_bitcode_matches_previous=hashlib.file_digest(hash_inputs.enter_context((work/'E.bc').open('rb')), 'sha256').hexdigest() == hashlib.file_digest(hash_inputs.enter_context((gzip.open if Path(config['previous_E']).suffix == '.gz' else open)(Path(config['previous_E']), 'rb')), 'sha256').hexdigest(),
-            field_authority_matches_previous=hashlib.file_digest(hash_inputs.enter_context((work/'fields.tsv').open('rb')), 'sha256').hexdigest() == hashlib.file_digest(hash_inputs.enter_context((gzip.open if Path(config['original_fields']).suffix == '.gz' else open)(Path(config['original_fields']), 'rb')), 'sha256').hexdigest(),
+            E_bitcode_matches_previous=hash_inputs.enter_context((work/'E.bc').open('rb')) .read() == hash_inputs.enter_context((gzip.open if Path(config['previous_E']).suffix == '.gz' else open)(Path(config['previous_E']), 'rb')) .read(),
+            field_authority_matches_previous=hash_inputs.enter_context((work/'fields.tsv').open('rb')) .read() == hash_inputs.enter_context((gzip.open if Path(config['original_fields']).suffix == '.gz' else open)(Path(config['original_fields']), 'rb')) .read(),
             verifier_runs=0)
     (out/'comparison.json').write_text(json.dumps(comparison, indent=2))
     rows = []

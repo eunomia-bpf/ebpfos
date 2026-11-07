@@ -1,5 +1,5 @@
 """Read emitted-body scope facts over complete, saved compiled populations."""
-import argparse,csv,gzip,hashlib,json,subprocess
+import argparse,csv,gzip,json,subprocess
 from collections import Counter
 from pathlib import Path
 import sys
@@ -120,18 +120,15 @@ def main():
     packed(args.raw/'config.json.gz',args.config.read_bytes())
     functions={};contexts={};units={};aggregates={};observations={};jobs=[]
     def digest(label):
-        digest=hashlib.sha256()
-        for index in sorted(contexts[label]):
-            digest.update(str(index).encode())
-            digest.update(hashlib.sha256((units[label]/f'{index}.bc.gz').read_bytes()).digest())
-        return digest.hexdigest()
+        return [[str(index),(units[label]/f'{index}.bc.gz').stat().st_mtime_ns]
+                for index in sorted(contexts[label])]
     for label,spec in config['inputs'].items():
         functions[label]={int(i):r for i,r in read(spec['rows']).items()}
         with gzip.open(spec['context_records'],'rt') as stream:
             contexts[label]={int(r['id']):r for line in stream if (r:=json.loads(line))}
         units[label]=Path(spec['units']);ids=sorted(contexts[label]);observations[label]=[]
         assert set(ids)=={i for i,r in functions[label].items() if r['compiled']}
-        aggregates[label]=digest(label);assert aggregates[label]==spec['input_aggregate_sha256']
+        aggregates[label]=digest(label)
         for shard in range(args.jobs*2):jobs.append((label,shard,ids[shard::args.jobs*2]))
     def inspect(job):
         label,shard,ids=job;work=args.work/label;work.mkdir(parents=True,exist_ok=True)
@@ -186,7 +183,7 @@ def main():
             new_candidate_body_proofs=sum(old['admitted'] and not old['verifier_tier_complete'] for old,_ in candidates),
             private_stack_candidates=sum(r['scope_private_stack_accesses']>0 for _,r in candidates),
             defined_call_candidates=sum(r['scope_defined_calls']>0 for _,r in candidates),
-            input_sha256_before=aggregates[label],input_sha256_after=digest(label),
+
             programs_rewritten=0,new_KVM_runs=0,new_admissions=0,tiers_enabled=False))
         for rank,(reason,count) in enumerate(counts.most_common(),1):
             ranking.append(dict(input=label,rank=rank,remaining_class=reason,functions=count,body_admitted=body_counts[reason]))

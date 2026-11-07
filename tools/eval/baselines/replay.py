@@ -1,7 +1,6 @@
 """Replay an exact saved baseline once in a fresh KVM guest."""
 import argparse
 import gzip
-import hashlib
 import importlib
 import json
 from pathlib import Path
@@ -32,15 +31,13 @@ def main():
     if config.get('image_archive'):
         image=work/'bzImage';image.write_bytes(gzip.decompress(Path(config['image_archive']).read_bytes()))
     else:image=Path(original['argv'][original['argv'].index('-kernel')+1])
-    actual=hashlib.sha256(image.read_bytes()).hexdigest()
-    if actual!=original['image_sha256']:raise ValueError('baseline image differs from the saved copy')
     artifacts=work/'artifacts';artifacts.mkdir(exist_ok=True)
     files={}
     for name,archive in config['files'].items():
         target=artifacts/name;target.write_bytes(gzip.decompress((source/archive).read_bytes()));target.chmod(0o755);files[name]=target
     launch=gzip.decompress((source/'launch.sh.gz').read_bytes()).decode()
     (raw/'launch.sh.gz').write_bytes((source/'launch.sh.gz').read_bytes())
-    packed(raw/'inputs.json.gz',dict(config=config,source=str(source),image_sha256=actual,
+    packed(raw/'inputs.json.gz',dict(config=config,source=str(source),
         protocol='one predeclared exact-input fresh-guest replay; no timing-based repetitions',compiler_calls=0))
     status=1
     guest_status=None

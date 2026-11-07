@@ -3,7 +3,6 @@ import argparse
 import fcntl
 from datetime import datetime,timezone
 import gzip
-import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -60,7 +59,7 @@ def compiler_key(revision):
     data=subprocess.check_output(['git','ls-tree','-rz',revision,'--','tools/componentizer',
         'tools/componentizer/btf','tools/eval/whole_image','archive/experiments/wk-whole-kernel','experiments/wk-busybox-open/scoped.py',
         'experiments/p-asm-files','archive/experiments/p-asm-files','tools/kvm_guest','tools/kvm_guest.py'],cwd=ROOT)
-    return hashlib.sha256(b'\0'.join(compiler_entries(data))).hexdigest()
+    return b'\0'.join(compiler_entries(data)).decode()
 
 def refresh_ready(started, now, interval, previous_key, current_key):
     return now >= started + interval and current_key != previous_key

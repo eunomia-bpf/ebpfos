@@ -6,7 +6,6 @@
 #include <llvm/IRReader/IRReader.h>
 #include <llvm/Support/JSON.h>
 #include <llvm/Support/MemoryBuffer.h>
-#include <llvm/Support/SHA256.h>
 #include <llvm/ADT/StringExtras.h>
 #include <llvm/Support/SourceMgr.h>
 #include <fstream>
@@ -50,8 +49,7 @@ static std::string remainder(Module &module) {
   module.setModuleIdentifier("scope-record-comparison");
   std::string text;raw_string_ostream output(text);
   module.print(output,nullptr,true);output.flush();
-  auto digest=SHA256::hash(ArrayRef<uint8_t>(reinterpret_cast<const uint8_t *>(text.data()),text.size()));
-  return toHex(digest,true);
+  return text;
 }
 
 int main(int argc,char **argv) {
@@ -77,12 +75,12 @@ int main(int argc,char **argv) {
     if(!a||!b||a->isDeclaration()||b->isDeclaration())return 4;
     auto *oldRecord=a->getMetadata("ebpfos.verifier.scope"),*newRecord=b->getMetadata("ebpfos.verifier.scope");
     auto oldDescription=describe(oldRecord),newDescription=describe(newRecord);
-    auto oldHash=remainder(*before),newHash=remainder(*after);
+    auto oldIR=remainder(*before),newIR=remainder(*after);
     outs()<<json::Value(json::Object{{"id",id},{"function",name},
       {"before_record_present",oldRecord!=nullptr},{"after_record_present",newRecord!=nullptr},
       {"before_record",std::move(oldDescription)},{"after_record",std::move(newDescription)},
-      {"remaining_IR_SHA256_before",oldHash},{"remaining_IR_SHA256_after",newHash},
-      {"remaining_IR_equal",oldHash==newHash}})<<'\n';outs().flush();
+      {"before_input",beforePath},{"after_input",afterPath},
+      {"remaining_IR_equal",oldIR==newIR}})<<'\n';outs().flush();
   }
   return manifest.eof()?0:5;
 }

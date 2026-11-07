@@ -11,14 +11,13 @@ inline void emitRdmsrData(StringRef directory) {
   unsigned fixup=bytes.size();
   auto output=nativeBytes("shlq $32,%rdx\norq %rdx,%rax\nmovl %r8d,(%rsi)");
   bytes.append(output.begin(),output.end());
-  std::string semantics="rdmsr-safe-v1:single-RDMSR;ECX=u32-index;";
-  semantics+="Linux-EX_TYPE_RDMSR_SAFE;u64=EDX:EAX-on-success-or-zero-on-fault;";
-  semantics+="*typed-u32-status=0-on-success-or-minus-EIO-on-fault;source-flags-preserved";
+
+
+
   write(directory,"koperation_rdmsr.generated.h",banner()+
       "#define EBPFOS_RDMSR_NATIVE { "+cBytes(bytes)+" }\n"+
       "#define EBPFOS_RDMSR_INSN "+std::to_string(setup.size())+"\n"+
-      "#define EBPFOS_RDMSR_FIXUP "+std::to_string(fixup)+"\n"+
-      "#define EBPFOS_RDMSR_SHA256 { "+cBytes(digest(semantics))+" }\n");
+      "#define EBPFOS_RDMSR_FIXUP "+std::to_string(fixup)+"\n");
 
   // Type 9 retains Linux's shared once-warning and original stack handler.
   // A private status distinguishes the fault edge without assigning a source
@@ -32,15 +31,14 @@ inline void emitRdmsrData(StringRef directory) {
   auto uncheckedOutput=nativeBytes(
       "pushq %rax\nmovl %edx,4(%rsp)\npopq %rax\nmovl %r8d,(%rsi)");
   unchecked.append(uncheckedOutput.begin(),uncheckedOutput.end());
-  std::string uncheckedSemantics="rdmsr-unchecked-v1:single-RDMSR;ECX=u32-index;";
-  uncheckedSemantics+="Linux-EX_TYPE_RDMSR=9;shared-once-warning-and-stack-handler;";
-  uncheckedSemantics+="u64=EDX:EAX-on-success-or-zero-on-fault;full-AX-DX-cleared-on-fault;";
-  uncheckedSemantics+="*typed-u32-private-status=0-on-success-or-1-on-fault;";
-  uncheckedSemantics+="no-source-error-register-assignment;arithmetic-flags-preserved;balanced-native-stack-ABI";
+
+
+
+
+
   write(directory,"koperation_rdmsr_unchecked.generated.h",banner()+
       "#define EBPFOS_RDMSR_UNCHECKED_NATIVE { "+cBytes(unchecked)+" }\n"+
       "#define EBPFOS_RDMSR_UNCHECKED_INSN "+std::to_string(uncheckedSetup.size())+"\n"+
-      "#define EBPFOS_RDMSR_UNCHECKED_FIXUP "+std::to_string(uncheckedFixup)+"\n"+
-      "#define EBPFOS_RDMSR_UNCHECKED_SHA256 { "+cBytes(digest(uncheckedSemantics))+" }\n");
+      "#define EBPFOS_RDMSR_UNCHECKED_FIXUP "+std::to_string(uncheckedFixup)+"\n");
 }
 } // namespace koperation_data

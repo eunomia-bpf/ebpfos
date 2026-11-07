@@ -18,21 +18,17 @@ sys.path.insert(0,str(CODE));sys.path.insert(0,str(ROOT))
 import run as runner
 from scope_fields import FieldTables,PREPARE,ONE
 from tools.kvm_guest import guest
-from cache import Cache, read_verdict, verdict_key, write_packed_records
 from verdict_protocol import VerdictProtocols
 from retention import load_records
 
 
-def load(build,run,indices,number,work,cache=None,context=None,protocols=None,compact_fields=True,packed_logs=False,packed_records=True):
+def load(build,run,indices,number,work,protocols=None,compact_fields=True,packed_logs=False,packed_records=True):
     folder=work/str(number);folder.mkdir(parents=True,exist_ok=True)
     files={'loader':build/'loader'}
-    keys={}
     for index in indices:
         obj=folder/(str(index)+'.o')
         obj.write_bytes(gzip.decompress((run/'load-objects'/(str(index)+'.o.gz')).read_bytes()))
         files[obj.name]=obj
-        if cache is not None:
-            keys[index]=verdict_key(obj.read_bytes(),*context,protocols.for_object(obj.read_bytes(),index))
     if compact_fields:
         if protocols is None:protocols=VerdictProtocols(run,{})
         files.update(FieldTables(run).stage(folder,indices,{i:files[str(i)+'.o']for i in indices},protocols))
@@ -45,27 +41,21 @@ def load(build,run,indices,number,work,cache=None,context=None,protocols=None,co
     guest(folder,run/'kvm',runner.image_binary(),files,launch,label,
           memory_mib=runner.GUEST_MEMORY_MB,timeout_seconds=1800,retire_staging=True)
     output=run/'kvm'/label
-    results={};wanted=set(indices);saved={}
+    results={};wanted=set(indices)
     try:
         for index,payload in load_records(run/'kvm'/(label+'-output.tar.gz')):
             if index not in wanted:continue
             decoded=runner.completed_load_records({f'{index}.{kind}':data for kind,data in payload.items()},[index])
             if index not in decoded:continue
             result=decoded[index]
-            if packed_logs or cache is not None:
+            if packed_logs:
                 verifier=gzip.compress(payload['verifier'],compresslevel=1);libbpf=gzip.compress(payload['libbpf'],compresslevel=1)
-                if cache is not None:saved[index]=(payload['json'],verifier,libbpf)
                 if packed_logs:
                     result.pop('verifier_log');result.pop('libbpf_log')
                     result.update(verifier_log_gz=verifier,libbpf_log_gz=libbpf)
             results[index]=result
     except(OSError,EOFError,tarfile.TarError)as error:
         raise RuntimeError('invalid guest record archive; raw retained: '+str(error))from error
-    # Commit cache evidence only after the outer archive/footer also decoded.
-    if cache is not None:
-        for index,(data,verifier,libbpf)in saved.items():
-            cache.save_verdict(keys[index],dict(json=data,verifier=gzip.decompress(verifier),libbpf=gzip.decompress(libbpf)),
-                dict(run=str(run),archive=label+'-output.tar.gz',load_id=index))
     shutil.rmtree(folder)
     return results
 
@@ -80,36 +70,14 @@ def verify(build,run,indices,rows,work,jobs=2,batch_size=32):
 def verify_locked(build,run,indices,rows,work,jobs,batch_size):
     (run/'kvm').mkdir(exist_ok=True)
     session=uuid.uuid4().hex
-    identity=json.load(gzip.open(run/'identity.json.gz','rt'))
-    context=(identity['image']['image.bzImage'],identity['image']['vmlinux.btf'],runner.digest(build/'loader'))
-    protocol=runner.load_protocol(run,memory_mb=runner.GUEST_MEMORY_MB)
-    protocols=VerdictProtocols(run,protocol)
-    with CacheSession(run)as cache:
-        reused={}
-        for index in indices:
-            obj=gzip.decompress((run/'load-objects'/f'{index}.o.gz').read_bytes())
-            key,saved=read_verdict(cache,obj,*context,protocols.for_object(obj,index))
-            if saved:
-                record,payload,packed=saved;reused[index]=packed
-                runner.apply_verdict(rows[index],json.loads(payload['json']),
-                    payload['verifier'].decode(errors='replace'),payload['libbpf'].decode(errors='replace'))
-                rows[index].update(verdict_cached=True,verdict_cache_key=key,verdict_cache_origin=record['origin'])
-        if reused:write_packed_records(run/'kvm'/('cached-'+session+'.tar.gz'),reused)
-        pending=[index for index in indices if index not in reused]
-        print('scope verdicts:',len(reused),'reused;',len(pending),'need KVM',flush=True)
-        fresh=verify_pending(build,run,pending,rows,work,jobs,batch_size,session,cache,context,protocols)
-        summary=dict(inputs=len(indices),reused=len(reused),fresh_verdicts=fresh)
-        (run/'kvm'/('verification-'+session+'.json.gz')).write_bytes(gzip.compress(json.dumps(summary).encode(),mtime=0))
-        return summary
+    protocols=VerdictProtocols(run,runner.load_protocol(run,memory_mb=runner.GUEST_MEMORY_MB))
+    fresh=verify_pending(build,run,indices,rows,work,jobs,batch_size,session,protocols)
+    summary=dict(inputs=len(indices),fresh_verdicts=fresh)
+    (run/'kvm'/('verification-'+session+'.json.gz')).write_bytes(gzip.compress(json.dumps(summary).encode(),mtime=0))
+    return summary
 
 
-class CacheSession:
-    def __init__(self,run):self.cache=Cache(ROOT/'results/wk-cache',run)
-    def __enter__(self):return self.cache
-    def __exit__(self,*exception):self.cache.close(not any(exception))
-
-
-def verify_pending(build,run,indices,rows,work,jobs,batch_size,session,cache,context,protocols):
+def verify_pending(build,run,indices,rows,work,jobs,batch_size,session,protocols):
     pending=list(indices)
     completed=set()
     for attempt in range(2):
@@ -117,7 +85,7 @@ def verify_pending(build,run,indices,rows,work,jobs,batch_size,session,cache,con
         batches=[pending[n:n+size]for n in range(0,len(pending),size)]
         done=set()
         with thread_map(lambda item: load(build,run,item[1],f'{session}-{attempt}-{item[0]}',
-                                         work,cache,context,protocols,packed_logs=True),
+                                         work,protocols=protocols,packed_logs=True),
                         enumerate(batches), jobs=jobs, futures=True) as completed_batches:
             for future in completed_batches:
                 try:results=future.result()
@@ -129,7 +97,6 @@ def verify_pending(build,run,indices,rows,work,jobs,batch_size,session,cache,con
                         libbpf=gzip.decompress(measured.pop('libbpf_log_gz')).decode(errors='replace')
                     else:raw=measured.pop('verifier_log');libbpf=measured.pop('libbpf_log')
                     runner.apply_verdict(rows[index],measured,raw,libbpf);done.add(index);completed.add(index)
-                    rows[index]['verdict_cached']=False
                 print('scope KVM loads completed',len(done),'/',len(pending),flush=True)
         pending=[index for index in pending if index not in done]
         if not pending:return len(completed)

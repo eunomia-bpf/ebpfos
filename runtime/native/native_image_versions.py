@@ -110,10 +110,9 @@ def complete_contracts(base, source, work, out, run, *, table_ir=None,
             '--output',image,'--raw',out/'contract-image']
         for record in sorted((native_image/'inlining').glob('*.yaml')):command+=['--inlining-record',record]
         run('contract-relink',command)
-        import hashlib
         original=(native_image/'vmlinux.o').read_bytes();linked=(image/'vmlinux.o').read_bytes()
         (out/'machine-object.json').write_text(json.dumps(dict(same_machine_object=original==linked,
-            bytes=len(original),sha256=hashlib.sha256(original).hexdigest(),
+            bytes=len(original),
             scope='unchanged native aggregate; final symbol relocations may differ'))+'\n')
     elif copied['updated_functions']:
         image=work/'contract-image';image.mkdir()

@@ -1,10 +1,10 @@
 """Audit emitted call closures using exact P9 objects and actual kernel receipts."""
 from pathlib import Path
 from collections import Counter
-import argparse,csv,gzip,hashlib,json,sys
+import argparse,csv,gzip,json,sys
 from tools.common import thread_map
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from cache import Cache,verdict_key
+from retention import retained_loads, load_records
 from call_free_closure import complete_loaded
 from helper_closure import audit_bodies
 from read_helper_closure import replay_bodies
@@ -17,35 +17,6 @@ def closure_scopes(root,inventory,previous,accepted):
     with(root/'experiments/m2-busybox-set/canonical-executed.tsv').open()as f:busybox={r['function']for r in csv.DictReader(f,delimiter='\t')}
     assert (len(sched),len(vfs),len(busybox))==(827,1684,1012)
     return [dict(scope=label,original_functions=len(names),reused_same_receipt_closures=len(previous&names),freshly_audited_emitted_closures=len(accepted&names),current_emitted_closures=len((previous|accepted)&names),scope_note='canonical source-unit cut; exact current artifact/recipe only; no new linked artifact or native entry credit')for label,names in [('whole image',set(inventory)),('kernel/sched',sched),('VFS fs/*.c',vfs),('BusyBox',busybox)]]
-
-
-def prior_proofs(sources):
-    """Index successful capsules, never name-only credit from another epoch."""
-    result={}
-    for source in sources:
-        paths=[source/'call-free-closure/proofs.json.gz',source/'helper-closure/proofs.json.gz',
-               source/'object-closure/proofs.json.gz',*sorted((source/'object-closure').glob('*/proofs.json.gz'))]
-        for path in paths:
-            if not path.is_file():continue
-            for proof in json.loads(gzip.decompress(path.read_bytes())):
-                # Failed singleton audits also retain diagnostic capsules.
-                # Only successes have their independent LLVM readback.
-                if not proof.get('LLVM')or not proof.get('verdict_cache_key'):continue
-                result[(proof['function'],proof['verdict_cache_key'])]=(proof,path)
-    return result
-
-
-def reusable(proof,function,recipe,load,verifier):
-    return (proof.get('function')==function and proof.get('verdict_recipe')==recipe
-            and proof.get('load_object_SHA256')==recipe['object']
-            and load.get('rc')==0 and load.get('stage')=='load'
-            and proof.get('verifier_SHA256')==hashlib.sha256(verifier).hexdigest())
-
-
-def reused_readback(function,helpers):
-    return dict(function=function,closed_bodies=helpers+1,real_helpers=helpers,
-                result='same actual loaded object/recipe and exact global-verdict receipt',
-                new_compiler_calls=0,new_KVM_calls=0)
 
 
 def published_rows(source):
@@ -82,36 +53,20 @@ def measure(source,out,jobs=4,raw_subdir=None,reuse_from=()):
     with gzip.open(source/'functions.tsv.gz','rt')as f:
         dependencies={r['function']:r for r in csv.DictReader(f,delimiter='\t')}
     rows,snapshot=published_rows(source)
-    prior=prior_proofs([source,*map(Path,reuse_from)])
     selected=[r for r in rows if r['function']in inventory and complete_loaded(r)and r.get('own_body_verdict')=='admitted']
-    inputs={}
-    for p in sorted((source/'batches').glob('*/verdict-cache-inputs.json.gz')):
-        context=json.loads(gzip.decompress(p.read_bytes()))
-        for index in context['objects']:inputs[int(index)]=(p,context)
-    cache=Cache(root/'results/wk-cache',raw)
+    inputs=retained_loads(source, (row['id'] for row in selected))
     def one(row):
         name,index=row['function'],row['id']
         record=dict(function=name,id=index,compiled=1,own_body_admitted=1,complete_load_admitted=1,emitted_closure_complete=0,reused_same_receipt=0,real_helpers=0,root_bytes=0,status='not established')
         try:
-            path,context=inputs[index];identity=context['objects'][str(index)]
-            obj=cache.read_blob(identity)
-            recipe=dict(object=identity,image=context['image'],btf=context['btf'],loader=context['loader'],protocol=context.get('object_protocols',{}).get(str(index),context['protocol']))
-            key=verdict_key(obj,recipe['image'],recipe['btf'],recipe['loader'],recipe['protocol'])
-            if key!=row['verdict_cache_key']:raise ValueError('actual loaded-object recipe mismatch')
-            saved=cache.read(key)
-            if saved is None:raise ValueError('actual verifier receipt unavailable')
-            header,payload=saved
+            path,payload=inputs[index]
+            object_path=path.parent.parent/'load-objects'/f'{index}.o.gz'
+            obj=gzip.decompress(object_path.read_bytes())
+            key=str(path)+':'+str(index)
+            recipe=dict(object=str(object_path),archive=str(path),index=index)
             load=json.loads(payload['json'])
-            old=prior.get((name,key))
-            if old and reusable(old[0],name,recipe,load,payload['verifier']):
-                proof=dict(old[0]);bodies=proof.get('bodies')
-                record.update(emitted_closure_complete=1,reused_same_receipt=1,real_helpers=len(bodies)-1 if bodies else 0,
-                    root_bytes=bodies[name]['shape']['root_bytes']if bodies else proof['shape']['root_bytes'],
-                    status='same loaded object and exact admitted verifier receipt; prior closure audit reused')
-                proof.update(reused_closure_capsule=str(old[1].relative_to(root)))
-                return record,proof,reused_readback(name,record['real_helpers'])
             proof=audit_bodies(obj,dict(function=name,source_facts=inventory[name],source_dependencies=dependencies[name]),load,payload['verifier'].decode())
-            proof.update(load_object_SHA256=identity,verdict_cache_key=key,verdict_recipe=recipe,verifier_SHA256=hashlib.sha256(payload['verifier']).hexdigest(),verdict_origin=header['origin']['run'],verdict_input=str(path.relative_to(root)),scope='emitted artifact closure after normal compiler lowering; no source-callee independence or linked-artifact claim')
+            proof.update(verdict_key=key,verdict_recipe=recipe,verdict_origin=str(path.parent.parent),verdict_input=str(path.relative_to(root)),scope='emitted artifact closure after normal compiler lowering; no source-callee independence or linked-artifact claim')
             independent=replay_bodies(proof)
             record.update(emitted_closure_complete=1,real_helpers=len(proof['bodies'])-1,root_bytes=proof['bodies'][name]['shape']['root_bytes'],status='actual emitted graph closed; independent LLVM replay agrees')
             return record,proof,independent

@@ -6,7 +6,6 @@ ordinary source outlining may retain its actual generated helpers.
 from collections import Counter
 import csv
 import gzip
-import hashlib
 import io
 import json
 from pathlib import Path
@@ -138,7 +137,7 @@ def measure(runner,args,build,raw,prepared,inventory,rows,by_name,roots,identity
         raw/'source-names.gz',{'unit':runner.CANONICAL/'linked-ir.bc'}, {})
     if rc:raise RuntimeError(names[-2000:])
     configure_names(line.split('\t') for line in names.splitlines())
-    identity['compiler']={p.name:runner.digest(p) for p in build.iterdir()
+    identity['compiler']={p.name:runner.file_path(p) for p in build.iterdir()
         if p.is_file() and (p.suffix=='.so' or p.name in {'bpf-codegen','units','driver','loader','linker','field-tool'})}
     runner.packed(raw/'identity.json.gz',json.dumps(identity).encode())
     # Scheduler first supplies a useful first handoff, then every remaining
@@ -175,6 +174,5 @@ def measure(runner,args,build,raw,prepared,inventory,rows,by_name,roots,identity
         runner.packed_rows(raw/'per-function.jsonl.gz',sorted(rows.values(),key=lambda r:r['id']))
         counts=publish(runner,args,raw,identity,rows,roots,number,list(current.values()))
         print('OPEN_IMAGE_CHECKPOINT '+json.dumps(counts,sort_keys=True),flush=True)
-        runner.CACHE.release_completed_phase()
     runner.packed(raw/'result.json.gz',json.dumps(counts).encode())
     return counts

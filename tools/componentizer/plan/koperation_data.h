@@ -16,7 +16,6 @@
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/Path.h"
-#include "llvm/Support/SHA256.h"
 #include "llvm/Support/FormatVariadic.h"
 #include <vector>
 #include <map>
@@ -86,9 +85,6 @@ inline std::string cBytes(ArrayRef<uint8_t> bytes) {
     out << "0x" << hex(bytes.slice(i, 1));
   }
   return result;
-}
-inline std::array<uint8_t, 32> digest(StringRef semantic) {
-  return SHA256::hash(arrayRefFromStringRef(semantic));
 }
 inline std::string banner() {
   return "/* SPDX-License-Identifier: GPL-2.0-only */\n"
@@ -196,7 +192,7 @@ inline ArrayRef<EncodedInstruction> opcodeEncodings() {
     std::vector<EncodedInstruction> result;
     for (const auto &row : opcodeRecipes()) {
       auto encoded = encode(row.instruction);
-      
+
       result.push_back(std::move(encoded[0]));
     }
     return result;
@@ -451,9 +447,9 @@ inline void emitOpcodes(StringRef directory) {
   for (const auto &row : opcodeRecipes())
     out << "\tEBPFOS_KOP_OPCODE_" << row.id << " = " << index++ << ",\n";
   out << "};\nenum ebpfos_kop_opcode_proof_kind {\n\tEBPFOS_KOP_PROOF_RETURN_ZERO = 1,\n\tEBPFOS_KOP_PROOF_TYPED_EFFECT = 2,\n};\n"
-      << "struct ebpfos_kop_opcode_spec {\n\tconst char *opcode;\n\tu8 native_len;\n\tu8 native[48];\n\tu8 semantic_sha256[SHA256_DIGEST_SIZE];\n\tu8 proof_kind;\n\tu8 proof_len;\n\tstruct bpf_insn proof[16];\n};\n"
+      << "struct ebpfos_kop_opcode_spec {\n\tconst char *opcode;\n\tu8 native_len;\n\tu8 native[48];\n\tu8 proof_kind;\n\tu8 proof_len;\n\tstruct bpf_insn proof[16];\n};\n"
       << "static const struct ebpfos_kop_opcode_spec ebpfos_kop_opcode_specs[] = {\n";
-  report << "recipe_id\tmc_opcode\tabi_asm\tinstruction_hex\tnative_hex\tproof\tsemantic_sha256\tkfunc_name\tkfunc_abi\tsource_requirement\thost_guard\n";
+  report << "recipe_id\tmc_opcode\tabi_asm\tinstruction_hex\tnative_hex\tproof\tkfunc_name\tkfunc_abi\tsource_requirement\thost_guard\n";
   for (unsigned i = 0; i < opcodeRecipes().size(); ++i) {
     const auto &row = opcodeRecipes()[i];
     const auto &instruction = opcodeEncodings()[i];
@@ -463,27 +459,25 @@ inline void emitOpcodes(StringRef directory) {
     SmallVector<std::pair<unsigned,unsigned>> reads;
     if (row.fixedRecordRead) {
       StringRef shape=row.abi;
-      
-      auto parts=shape.split('{');unsigned size,next=0;
-      if (parts.first.getAsInteger(10,size)) report_fatal_error("invalid record proof size");
-      SmallVector<StringRef> fields;parts.second.split(fields,';');
+
+      SmallVector<StringRef> fields;
+      shape.split('{').second.split('}').first.split(fields,';');
       for (StringRef field:fields) {
-        auto part=field.split(':');unsigned offset;
+        auto part=field.split(':');unsigned offset=0;
+        part.first.getAsInteger(10,offset);
         unsigned bits=StringSwitch<unsigned>(part.second).Case("u8",8).Case("u16",16)
             .Case("u32",32).Case("u64",64).Default(0);
-        
+
         // Packed record operands may have any byte alignment. Ordinary
         // byte loads apply the normal read checks without scalar alignment.
         for (unsigned byte=0;byte<bits/8;++byte) reads.push_back({offset+byte,8});
-        next+=bits/8;
       }
-      
+
     }
     unsigned proofLength=reads.size()+1;
     lengths << "#define EBPFOS_KOP_PROOF_LEN_" << row.id << " " << proofLength << '\n';
     out << "\t{\n\t\t.opcode = \"" << row.opcode << "\",\n\t\t.native_len = " << native.size()
-        << ",\n\t\t.native = { " << cBytes(native) << " },\n\t\t.semantic_sha256 = { " << cBytes(digest(row.semantic))
-        << " },\n\t\t.proof_kind = EBPFOS_KOP_PROOF_" << (pause ? "RETURN_ZERO" : "TYPED_EFFECT")
+        << ",\n\t\t.native = { " << cBytes(native) << " },\n\t\t.proof_kind = EBPFOS_KOP_PROOF_" << (pause ? "RETURN_ZERO" : "TYPED_EFFECT")
         << ",\n\t\t.proof_len = " << proofLength << ",\n\t\t.proof = { ";
     for (auto [offset,bits]:reads)
       out << "BPF_LDX_MEM(BPF_" << (bits==8?"B":bits==16?"H":bits==32?"W":"DW")
@@ -491,7 +485,7 @@ inline void emitOpcodes(StringRef directory) {
     out << (pause ? "BPF_MOV64_IMM(BPF_REG_0, 0)" : "BPF_RAW_INSN(BPF_JMP | BPF_CALL, 0, BPF_PSEUDO_KFUNC_CALL, 0, 0)")
         << " },\n\t},\n";
     report << row.id << '\t' << row.opcode << '\t' << row.instruction << '\t' << hex(instruction.bytes)
-           << '\t' << hex(native) << '\t' << (pause ? "return_zero" : "typed_effect") << '\t' << hex(digest(row.semantic))
+           << '\t' << hex(native) << '\t' << (pause ? "return_zero" : "typed_effect")
            << "\tbpf_ebpfos_kop_" << row.kfunc << '\t' << row.abi << '\t' << row.requirement << '\t' << row.guard << '\n';
   }
   out << "};\n" << proofLengths << "#ifdef CONFIG_X86\n#define EBPFOS_KOP_HOST_RDTSCP boot_cpu_has(X86_FEATURE_RDTSCP)\n#define EBPFOS_KOP_HOST_RDSEED boot_cpu_has(X86_FEATURE_RDSEED)\n#define EBPFOS_KOP_HOST_CLFLUSH boot_cpu_has(X86_FEATURE_CLFLUSH)\n#else\n#define EBPFOS_KOP_HOST_RDTSCP false\n#define EBPFOS_KOP_HOST_RDSEED false\n#define EBPFOS_KOP_HOST_CLFLUSH false\n#endif\n";
@@ -567,14 +561,14 @@ inline void emitAtomic(StringRef directory, unsigned bits) {
   std::string text = banner(); raw_string_ostream out(text);
   out << "enum ebpfos_kop_" << family << "_op {\n";
   for (unsigned i=0;i<owned.size();++i) out << "\tEBPFOS_KOP_" << StringRef(family).upper() << '_' << StringRef(owned[i][0]).upper() << " = " << i+1 << ",\n";
-  out << "};\nstruct ebpfos_kop_" << family << "_spec {\n\tu8 op;\n\tu8 native_len;\n\tu8 native[12];\n\tu8 semantic_sha256[SHA256_DIGEST_SIZE];\n};\nstatic const struct ebpfos_kop_" << family << "_spec ebpfos_kop_" << family << "_specs[] = {\n";
+  out << "};\nstruct ebpfos_kop_" << family << "_spec {\n\tu8 op;\n\tu8 native_len;\n\tu8 native[12];\n};\nstatic const struct ebpfos_kop_" << family << "_spec ebpfos_kop_" << family << "_specs[] = {\n";
   for (unsigned i=0;i<owned.size();++i) {
     const auto &row=owned[i];
     std::string semantic="kop-"+family+"-v1:"+row[0]+":seqcst:"+row[1];
     auto native=nativeBytes(row[2]);
     if (native.size()>12) report_fatal_error("atomic native exceeds descriptor");
     out << "\t/* " << semantic << " */\n\t{\n\t\t.op = " << i+1 << ", .native_len = " << native.size()
-        << ",\n\t\t.native = { " << cBytes(native) << " },\n\t\t.semantic_sha256 = { " << cBytes(digest(semantic)) << " },\n\t},\n";
+        << ",\n\t\t.native = { " << cBytes(native) << " },\n\t},\n";
   }
   out << "};\n"; write(directory, "koperation_"+family+".generated.h", text);
 }
@@ -593,19 +587,19 @@ inline void emitBits(StringRef directory) {
   std::string text=banner(); raw_string_ostream out(text);
   out << "enum ebpfos_kop_bit64_op {\n";
   for (unsigned i=0;i<std::size(rows);++i) out << "\tEBPFOS_KOP_BIT64_" << rows[i].name.upper() << " = " << i+1 << ",\n";
-  out << "};\nstruct ebpfos_kop_bit64_spec {\n\tu8 op;\n\tu8 native_len;\n\tu8 native[17];\n\tu8 semantic_sha256[SHA256_DIGEST_SIZE];\n};\nstatic const struct ebpfos_kop_bit64_spec ebpfos_kop_bit64_specs[] = {\n";
+  out << "};\nstruct ebpfos_kop_bit64_spec {\n\tu8 op;\n\tu8 native_len;\n\tu8 native[17];\n};\nstatic const struct ebpfos_kop_bit64_spec ebpfos_kop_bit64_specs[] = {\n";
   for (unsigned i=0;i<std::size(rows);++i) {
     std::string semantic="kop-bit64-v1:"+rows[i].name.str()+":"+rows[i].meaning.str();
     auto native=nativeBytes(rows[i].assembly);
     if (native.size()>17) report_fatal_error("bit native exceeds descriptor");
     out << "\t/* " << semantic << " */\n\t{\n\t\t.op = " << i+1 << ", .native_len = " << native.size()
-        << ",\n\t\t.native = { " << cBytes(native) << " },\n\t\t.semantic_sha256 = { " << cBytes(digest(semantic)) << " },\n\t},\n";
+        << ",\n\t\t.native = { " << cBytes(native) << " },\n\t},\n";
   }
   out << "};\n"; write(directory, "koperation_bit64.generated.h", text);
 }
 
 inline std::string macro(StringRef name, StringRef semantic, ArrayRef<uint8_t> bytes, bool prefix=false) {
-  return "/* "+semantic.str()+" */\n#define EBPFOS_KOP_"+name.str()+"_SEMANTIC_SHA256 { "+cBytes(digest(semantic))+" }\n#define EBPFOS_KOP_"+name.str()+ (prefix ? "_NATIVE_PREFIX" : "_NATIVE_BYTES")+" { "+cBytes(bytes)+" }\n";
+  return "/* "+semantic.str()+" */\n#define EBPFOS_KOP_"+name.str()+(prefix ? "_NATIVE_PREFIX" : "_NATIVE_BYTES")+" { "+cBytes(bytes)+" }\n";
 }
 inline void emitNarrowExchanges(StringRef directory) {
   std::string text = banner();
@@ -635,7 +629,7 @@ inline void emitNarrowExchanges(StringRef directory) {
     text += macro("LOCKED_XCHG" + width, semantic, native);
     manifest.push_back(json::Object{{"width", bits}, {"native", hex(native)},
         {"instructions", std::move(encoded)}, {"semantic", semantic},
-        {"semantic_sha256", hex(digest(semantic))},
+
         {"signature", "u32(u" + width + "*,u32)"}});
   }
   write(directory, "koperation_locked_xchg.generated.h", text);
@@ -750,7 +744,7 @@ inline Expected<const PointerTagRecipe *> bindPointerTagMCInstruction(
 
 inline void emitPointerTags(StringRef directory) {
   std::string text=banner(); raw_string_ostream out(text);
-  out << "struct ebpfos_ptr_tag_spec {\n\tu8 mask, native_len;\n\tu8 native[15], digest[SHA256_DIGEST_SIZE];\n\tstruct bpf_insn proof[4];\n};\nstatic const struct ebpfos_ptr_tag_spec ebpfos_ptr_tag_specs[] = {\n";
+  out << "struct ebpfos_ptr_tag_spec {\n\tu8 mask, native_len;\n\tu8 native[15];\n\tstruct bpf_insn proof[4];\n};\nstatic const struct ebpfos_ptr_tag_spec ebpfos_ptr_tag_specs[] = {\n";
   json::Array manifest;
   for (const auto &row : pointerTagRecipes()) {
     const auto &native = row.native;
@@ -760,11 +754,11 @@ inline void emitPointerTags(StringRef directory) {
     json::Array encoded;
     for (const auto &instruction : row.instructions)
       encoded.push_back(json::Object{{"opcode",instruction.opcode},{"encoding",hex(instruction.bytes)}});
-    out << "\t{\n\t\t.mask = " << mask << ",\n\t\t.native_len = " << native.size() << ",\n\t\t.native = { " << cBytes(native) << " },\n\t\t.digest = { " << cBytes(digest(semantic)) << " },\n\t\t.proof = { ";
+    out << "\t{\n\t\t.mask = " << mask << ",\n\t\t.native_len = " << native.size() << ",\n\t\t.native = { " << cBytes(native) << " },\n\t\t.proof = { ";
     json::Array proofJson;
     for (unsigned i=0;i<proof.size();++i) { if (i) out << ", "; out << proof[i]; proofJson.push_back(proof[i]); }
     out << " },\n\t},\n";
-    manifest.push_back(json::Object{{"mask",mask},{"opcode","AND64ri8"},{"native",hex(native)},{"instructions",std::move(encoded)},{"semantic",semantic},{"semantic_sha256",hex(digest(semantic))},{"signature","ptr(ptr pointer,u64 flags,u64 *flags_out)"},{"source_requirement",row.requirement},{"proof",std::move(proofJson)}});
+    manifest.push_back(json::Object{{"mask",mask},{"opcode","AND64ri8"},{"native",hex(native)},{"instructions",std::move(encoded)},{"semantic",semantic},{"signature","ptr(ptr pointer,u64 flags,u64 *flags_out)"},{"source_requirement",row.requirement},{"proof",std::move(proofJson)}});
   }
   out << "};\n";
   write(directory,"pointer_tag.generated.h",text);

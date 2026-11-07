@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Check D reports, real helper IDs and propagation without rewriting inputs."""
-import argparse,gzip,hashlib,json,subprocess,tempfile
+import argparse,gzip,json,subprocess,tempfile
 from pathlib import Path
 
 
@@ -22,7 +22,7 @@ unsigned long name_only(unsigned long value) { return cpu_named(value); }
         subprocess.run(['clang-18','-target','bpf','-O1','-g','-emit-llvm','-c',str(source),'-o',str(bc)],check=True)
         packed=w/'source.bc.gz';packed.write_bytes(gzip.compress(bc.read_bytes()))
         manifest=w/'manifest.tsv';manifest.write_text(''.join(f'{i}\t{name}\t{packed}\n'for i,name in enumerate(['selected','forward','plain','cpu_named','name_only'])))
-        before={p:hashlib.sha256(p.read_bytes()).hexdigest()for p in [bc,packed]}
+        before={p:p.read_bytes()for p in [bc,packed]}
         reports=[]
         for mode in ['D','D-record','D-record']:
             output=w/str(len(reports));output.mkdir()
@@ -36,7 +36,7 @@ unsigned long name_only(unsigned long value) { return cpu_named(value); }
             assert by['plain']['D_context_sources']==[]
             assert all(row['D_metadata_functions']==0 and 'output'not in row for row in rows)
             assert not any(output.iterdir())
-            assert {p:hashlib.sha256(p.read_bytes()).hexdigest()for p in before}==before
+            assert {p:p.read_bytes()for p in before}==before
             reports.append([{k:v for k,v in row.items()if k!='mode'}for row in rows])
         assert reports[0]==reports[1]==reports[2]
     print('D: real this_cpu_ptr helper; direct-call propagation; plain and CPU-name-only roots excluded; both report modes repeat without bitcode output or input changes')

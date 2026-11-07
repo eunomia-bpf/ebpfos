@@ -11,7 +11,6 @@ import sys
 import time
 from kernel_comparison import configuration_delta
 from contextlib import ExitStack
-import hashlib
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
@@ -147,12 +146,9 @@ def main():
             raise RuntimeError('generic image configuration differs from canonical; request not queued')
         command(['make', '-C', str(source / 'tools/lib/bpf'), '-j' + str(args.jobs)], 'libbpf-build')
         state['libbpf_archive'] = str(source / 'tools/lib/bpf/libbpf.a')
-        with ExitStack() as hash_inputs:
-            state['libbpf_sha256'] = hashlib.file_digest(hash_inputs.enter_context((Path(state['libbpf_archive'])).open('rb')), 'sha256').hexdigest()
         command([*make, 'bzImage'], 'image-build')
         with ExitStack() as hash_inputs:
-            state.update(state='built', image_sha256=hashlib.file_digest(hash_inputs.enter_context((image / 'arch/x86/boot/bzImage').open('rb')), 'sha256').hexdigest(),
-                         btf_sha256=hashlib.file_digest(hash_inputs.enter_context((image / 'vmlinux').open('rb')), 'sha256').hexdigest())
+            state.update(state='built', )
         marker = ROOT / '.build/wk-whole-kernel' / ('guest-refresh.json' if state.get('refresh') else 'kernel-transition.json')
         temporary = marker.with_suffix('.new.json')
         temporary.write_text(json.dumps(dict(kernel_build=str(image), pin=pin), sort_keys=True))

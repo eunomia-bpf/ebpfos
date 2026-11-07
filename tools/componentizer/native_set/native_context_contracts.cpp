@@ -14,7 +14,7 @@
 using namespace llvm;using namespace ebpfos::native_set;
 namespace {
 struct Source {
- std::string name,file,digest;unsigned line=0;
+ std::string name,file,unit;unsigned line=0;
  bool maySleep=false,requiresRcu=false,localRcu=false,ambiguous=false;
  std::set<std::string> calls;json::Array obligations;
  std::set<std::string> unprotectedRcuCalls;
@@ -49,10 +49,10 @@ int main(int argc,char **argv) {
   for(auto &value:*input.getAsArray()) {
    auto *o=value.getAsObject();if(!o || !o->getString("function") || !o->getString("file") || !o->getInteger("line"))return 3;
    auto name=o->getString("function")->str();auto &s=sources[name];
-   auto digest=o->getString("source_md5");if(!digest)return 3;
-   if(!s.name.empty() && (s.digest!=*digest || s.line!=*o->getInteger("line")))s.ambiguous=true;
+   auto unit=o->getString("source_unit");if(!unit)return 3;
+   if(!s.name.empty() && (s.unit!=*unit || s.line!=*o->getInteger("line")))s.ambiguous=true;
    s.name=name;s.file=o->getString("file")->str();s.line=*o->getInteger("line");
-   s.digest=digest->str();
+   s.unit=unit->str();
    if(auto *calls=o->getArray("calls"))for(auto &call:*calls)if(auto n=call.getAsString())s.calls.insert(n->str());
    // Inventories without a call-site proof cannot use the presence of an
    // unrelated local scope to erase an entry requirement.
@@ -95,9 +95,8 @@ int main(int argc,char **argv) {
  auto matchedSource=[&](DISubprogram *scope)->Source * {
   if(!scope || !scope->getFile())return nullptr;
   auto found=sources.find(scope->getName().str());if(found==sources.end())return nullptr;
-  auto &s=found->second;auto checksum=scope->getFile()->getChecksum();
-  return !s.ambiguous && s.line==scope->getLine() && checksum &&
-      checksum->Kind==DIFile::CSK_MD5 && checksum->Value==s.digest?&s:nullptr;
+  auto &s=found->second;
+  return !s.ambiguous && s.line==scope->getLine() && scope->getFile()->getFilename()==s.unit?&s:nullptr;
  };
  auto marked=[&](DISubprogram *scope,bool rcu) {
   auto *s=matchedSource(scope);return s && (rcu?s->requiresRcu:s->maySleep);
@@ -182,7 +181,7 @@ int main(int argc,char **argv) {
    if(auto *s=matchedSource(source->getSubprogram()))matched.insert(s);
   for(auto *s:matched)if(!s->obligations.empty())pendingContracts.push_back(json::Object{
       {"function",name},{"source_function",s->name},{"file",s->file},
-      {"line",s->line},{"source_md5",s->digest},{"registration_permitted",false},
+      {"line",s->line},{"source_unit",s->unit},{"registration_permitted",false},
       {"obligations",json::Array(s->obligations)}});
   bool sourceRcu=rcuBindings.count(name);
   for(auto *source:sourceFunctions[name]) {

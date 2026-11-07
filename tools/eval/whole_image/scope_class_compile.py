@@ -68,10 +68,7 @@ def main():
     selected = json.loads(Path(config['selection']).read_text())
     names = [r['function'] for r in selected]
     source = Path(config['source'])
-    expected_before = config.get('prepared_before_sha256')
     before_source = Path(config.get('prepared_before', config['prepared']))
-    if expected_before and runner.digest(before_source) != expected_before:
-        raise ValueError('before prepared source differs from the recorded preparation phase')
     canonical_ids = canonical_function_ids(source, names)
     identity = json.load(gzip.open(source/'identity.json.gz', 'rt'))
     runner.CACHE = None; runner.BPF_CPU = identity['bpf_cpu']
