@@ -106,6 +106,9 @@ def prepare_source_constant_pool(folder, *, control=False):
             providers=providers)
     prepared = folder/'constant-inputs'
     package(census, native, prepared, compiler, '/usr/bin/llc-18', jobs=1)
+    # Resume the completed preparation before loading its actual objects.
+    package(census, native, prepared, compiler, '/usr/bin/llc-18', jobs=1,
+            reuse_prepared=prepared)
     for row in rows:
         for name in ['load.bc', 'program.o']:
             assert (prepared/row['id']/name).read_bytes() == (reference/row['id']/name).read_bytes()
