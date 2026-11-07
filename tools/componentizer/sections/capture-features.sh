@@ -9,7 +9,9 @@ run=${3:?result directory required}
 mkdir -p "$run"
 run=$(CDPATH='' cd -- "$run" && pwd)
 mkdir -p "$run/bpftool"
-make -C "$repo/kernel/tools/bpf/bpftool" OUTPUT="$run/bpftool/" -j"$(nproc)"
+# Retained compiler depfiles can name generated headers relative to an old
+# source build. Resolve them in this same output tree without clearing it.
+make -C "$repo/kernel/tools/bpf/bpftool" OUTPUT="$run/bpftool/" \n  VPATH="$run/bpftool" -j"$(nproc)"
 mkdir -p "$run/rootfs/bin" "$run/rootfs/proc" "$run/rootfs/sys" "$run/rootfs/dev"
 "$run/bpftool/bpftool" btf dump file "$vmlinux" format c > "$run/vmlinux.h"
 clang-18 -target bpf -D__TARGET_ARCH_x86 -O2 -g -Wno-missing-declarations \
