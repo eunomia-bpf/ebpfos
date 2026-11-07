@@ -678,6 +678,13 @@ int main(int argc,char **argv) {
   else if(physical&&reservations.count(address+4)){site=address+4;kind="reserved_instruction";}
   else if(physical&&reservations.count(address)){site=address;kind="reserved_instruction";}
   else if(physical){auto i=ftrace.lower_bound(address);if(i!=ftrace.end()&&*i-address<=4){site=*i;kind="ftrace";}}
+  if(kind=="missing_entry"&&taskView&&physical) {
+   // Private page copies can replace original instructions without a reservation.
+   kind="native_instruction";site=address;
+   uint32_t instruction=0;
+   nativeRead(*placement,address,&instruction,sizeof(instruction),NativeEntryRegion::Text);
+   if(instruction==0xfa1e0ff3)site+=4;
+  }
   json::Object entry{{"symbol",n.name},{"address",int64_t(address)},
    {"size",int64_t(physical?physical->size:0)},{"section",n.section},{"site",int64_t(site)},{"entry_kind",kind}};
   // Module lookup can establish the public ABI of global/weak definitions.

@@ -143,7 +143,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
  for(unsigned id=0;id<nodes.size();++id) {
   bool patchable=nodes[id].body&&!nodes[id].definitions.empty(),hasEntry=false;
   for(auto &symbol:nodes[id].definitions) {
-   bool textAvailable=kinds[symbol]=="ftrace"||kinds[symbol]=="reserved_instruction";
+   bool textAvailable=kinds[symbol]=="ftrace"||kinds[symbol]=="reserved_instruction"||kinds[symbol]=="native_instruction";
    // A syscall-table binding does not patch ordinary direct callers or
    // another callback table. Those callers still own their private copies.
    patchable&=textAvailable;
@@ -210,7 +210,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
     if(!ownedTable) {
      if(nodes[id].definitions.empty())unbound.insert(nodes[id].name);
      for(auto &symbol:nodes[id].definitions)
-      if(kinds[symbol]!="ftrace"&&kinds[symbol]!="reserved_instruction"&&
+      if(kinds[symbol]!="ftrace"&&kinds[symbol]!="reserved_instruction"&&kinds[symbol]!="native_instruction"&&
          !(taskView&&kinds[symbol]=="syscall"))unbound.insert(symbol);
     }
    }
@@ -228,7 +228,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   // instead of silently switching only the available copies.
   for(auto &holder:nativeHolders) {
    members.insert(holder);entryNames.insert(holder);
-   if(kinds[holder]!="ftrace"&&kinds[holder]!="reserved_instruction"&&
+   if(kinds[holder]!="ftrace"&&kinds[holder]!="reserved_instruction"&&kinds[holder]!="native_instruction"&&
       !(taskView&&kinds[holder]=="syscall"))unbound.insert(holder);
   }
   if(members.empty())continue;
@@ -284,7 +284,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
     // Callable identity is independent of whether its native body has a
     // text entry. Table-only methods still need their real BTF prototypes.
     callableBindings.push_back(json::Object{{"function",nodes[id].name},{"target",target}});
-    if(!ownedTable&&(kinds[target]=="ftrace"||kinds[target]=="reserved_instruction"||
+    if(!ownedTable&&(kinds[target]=="ftrace"||kinds[target]=="reserved_instruction"||kinds[target]=="native_instruction"||
        (taskView&&kinds[target]=="syscall")))
      entryBindings.push_back(json::Object{{"function",nodes[id].name},{"target",target}});
    }

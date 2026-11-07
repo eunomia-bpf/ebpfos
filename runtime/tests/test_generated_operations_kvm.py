@@ -83,7 +83,7 @@ def test_generated_operations(request,tmp_path,mode):
     if constant_results:
         catalog=json.loads((inputs/'catalog.json').read_text())
         entry=next(e for e in catalog['entries'] if e['symbol']=='v_ops_constant_result')
-        assert entry['entry_kind']=='ftrace'
+        assert entry['entry_kind'] in ('ftrace', 'reserved_instruction', 'native_instruction')
         member=next(f for f in catalog['functions'] if f['function']=='v_ops_constant_result')
         assert 'v_ops_step' in member['native_copies']
         holders=[c for c in catalog['components'] if {'v_ops_constant_result','v_ops_step'} <= set(c['members'])]

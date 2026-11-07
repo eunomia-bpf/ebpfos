@@ -1,0 +1,97 @@
+"""Generate the BTF publication fixture from a shared Native SDK and repository C."""
+import argparse
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(ROOT))
+from tools import toolchain
+from tools.aot.rung import prepare_tools
+from tools.componentizer.native_set.compile_original_unit import frontend_command
+from tools.componentizer.whole_kernel.compile_source import compile_source
+from runtime.link.components import Components
+from runtime.link.image_source import compile_components
+from runtime.link.pipeline import run
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--native-job', type=Path, required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--jobs', type=int, default=2)
+    parser.add_argument('--check-only', action='store_true')
+    args = parser.parse_args()
+    native_job, out = args.native_job.resolve(), args.out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    state = json.loads((native_job/'source-state.json').read_text())
+    sdk = json.loads((native_job/'build/shared-native.json').read_text())
+    source, build = Path(state['source']), Path(sdk['work'])
+    native = Path(sdk['products'])
+    encoder = Path(state['encoder'])
+    os.environ['PAHOLE_BINARY'] = str(encoder)
+    if args.check_only:
+        return subprocess.call([sys.executable, '-m', 'pytest', '--guest',
+            '--kernel-image='+str(native/'native.bzImage'), '--guest-results='+str(out/'kvm'),
+            '--junitxml='+str(out/'kvm.xml'), '-q',
+            'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[constant_results]'],
+            cwd=ROOT, env={**os.environ, 'RT_CONSTANT_RESULT_INPUTS':str(out),
+                'RT_KERNEL_BUILD':str(build),
+                'RT_NATIVE_PAHOLE':str(ROOT/'scripts/pahole-globals.sh')})
+    (out/'producer.json').write_text(json.dumps(dict(state=state, sdk=sdk), indent=2)+chr(10))
+    module = out/'module'
+    module.mkdir(exist_ok=True)
+    (module/'operations_entry_body.c').write_bytes((ROOT/'runtime/tests/operations_entry_fixture.c').read_bytes())
+    (module/'Makefile').write_text(chr(10).join([
+        'obj-m := operations_entry_fixture.o',
+        'operations_entry_fixture-y := operations_entry_body.o',
+        'ccflags-y += -DV_OPS_CONSTANT_RESULT -DV_OPS_NO_OWNER -DV_OPS_FUNCTION_VIEW_TEST', '']))
+    shutil.copyfile(module/'Makefile', out/'Makefile')
+    release = (build/'include/generated/utsrelease.h').read_text().split('"')[1]
+    make = ['make', '-C', source, 'O='+str(build), 'LLVM=-18',
+            'KERNELRELEASE='+release, 'PAHOLE='+str(ROOT/'scripts/pahole-globals.sh')]
+    run(out, 'module-prepare', [*make, 'modules_prepare'])
+    run(out, 'module', [*make, 'M='+str(module),
+        'KCFLAGS=-I'+str(source/'kernel/ebpfos'), 'modules'])
+    shutil.copyfile(module/'operations_entry_fixture.ko', out/'fixture.ko')
+    original, selected = out/'original.bc', out/'selected.bc'
+    command = '.operations_entry_body.o.cmd'
+    run(out, 'original-source', frontend_command(module, command, original), cwd=build)
+    run(out, 'selected-source', [*frontend_command(module, command, selected),
+                                '-DV_OPS_SELECTED_SOURCE'], cwd=build)
+    # Discovery reads a linked model; the actual provider loaded by KVM is
+    # the untouched Kbuild module. Bindings retain names and provider offsets.
+    model = out/'native.elf'
+    run(out, 'native-model', ['ld.lld-18', '--unresolved-symbols=ignore-all',
+        '--emit-relocs', '-e', '0', '-Ttext=0xffffffffc0000000',
+        out/'fixture.ko', '-o', model])
+    reader = toolchain.path('link-units')
+    catalog = Components.discover(original, model, work=out/'discovery',
+        reader=reader, task_view=True, changed_members=['v_ops_constant_result'])
+    catalog.write(out/'catalog.json')
+    compiler = prepare_tools(out, out/'tools', args.jobs, work=build)
+    selected_components = [c for c in catalog.list()
+        if 'v_ops_constant_result' in c['members']+c.get('source_functions', [])]
+    members = sorted({m for c in selected_components for m in c['members']})
+    compile_source(selected, compiler, model, out/'compiled', jobs=args.jobs,
+                   extract_options=['--select-function='+','.join(members)])
+    compile_components(catalog, None, out/'image', units=out/'compiled/compilation.json',
+        linker=compiler/'linker', driver=compiler/'driver',
+        packager=toolchain.path('native-component'), codegen=compiler/'bpf-codegen',
+        native_image=model, image_btf=model, jobs=args.jobs,
+        changed_members=['v_ops_constant_result'],
+        environment={'EBPFOS_TYPE_BTF':str(model)})
+    library = toolchain.path('libbpf')
+    run(out, 'controller', ['clang-18', '-O2', '-static', '-pthread',
+        '-I'+str(ROOT/'kernel/tools/lib'), '-I'+str(library.parent.parent/'uapi'),
+        ROOT/'runtime/tests/operations_entry_check.c', ROOT/'runtime/link/entry_bpf.c',
+        ROOT/'runtime/link/kernel_rule.c', ROOT/'runtime/link/cgroup_rule.c',
+        library, '-lelf', '-lz', '-lzstd', '-o', out/'controller'])
+    print(json.dumps(dict(inputs=str(out), native=str(native/'native.bzImage'), sdk=str(build))))
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
