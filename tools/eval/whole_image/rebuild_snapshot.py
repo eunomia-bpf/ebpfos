@@ -302,6 +302,8 @@ def gc(home=None, *, dry_run=False):
         targets = {record['work'] for record in records
                    if record['work'].parent.parent == home and record['work'].name == 'work'}
         targets.update(state.parent for state in candidates if not pinned(state.parent))
+        targets.update((store/'native').glob('*/build'))
+        targets.update(path for path in (store/'kernel').glob('*') if path.is_dir())
         for path in sorted(targets):
             if path.exists() and not pinned(path):
                 removed.append(str(path))

@@ -198,6 +198,21 @@ class JobSourceSnapshot(unittest.TestCase):
                     continue  # Pueue no longer lists this finished job.
                 tasks[identity] = dict(label=key_,status=status,
                     command='python -m tools.jobs run '+str(saved))
+            for label in ('active', 'ended'):
+                build = base/'native'/label/'build'
+                build.mkdir(parents=True)
+                (build/'frontend.bc').write_bytes(b'regenerable Native build')
+                kernel = base/'kernel'/label
+                kernel.mkdir(parents=True)
+                (kernel/'source.c').write_text('retained kernel source')
+            producer_raw = home/'producer/trials/1/raw'
+            producer_raw.mkdir(exist_ok=True)
+            (producer_raw/'shared-native.json').write_text(json.dumps(dict(
+                work=str(base/'native/active/build'))))
+            native_raw = base/'native/active/raw'
+            native_raw.mkdir()
+            (native_raw/'native-command.json').write_text(json.dumps([
+                '--kernel-source',str(base/'kernel/active')]))
             pins = base/'pins'
             pins.mkdir()
             (pins/'cohort.json').write_text(json.dumps(dict(cohort=str(home/'native-only'))))
@@ -214,6 +229,10 @@ class JobSourceSnapshot(unittest.TestCase):
                 self.assertIn(str(shared.parent),candidates)
                 self.assertTrue(shared.exists())
                 gc(home)
+            self.assertTrue((base/'native/active/build').exists())
+            self.assertTrue((base/'kernel/active').exists())
+            self.assertFalse((base/'native/ended/build').exists())
+            self.assertFalse((base/'kernel/ended').exists())
             self.assertTrue(source.exists())
             self.assertTrue(active.exists())
             self.assertTrue(native_only.exists())
@@ -235,6 +254,8 @@ class JobSourceSnapshot(unittest.TestCase):
             with patch('tools.jobs.client', return_value=json.dumps(dict(tasks=tasks))):
                 gc(home)
             self.assertFalse((home/'producer/work').exists())
+            self.assertFalse((base/'native/active/build').exists())
+            self.assertFalse((base/'kernel/active').exists())
             self.assertTrue((home/'producer/trials/1/request.json').exists())
             self.assertTrue((home/'native-only/work').exists())
             self.assertFalse((base/'scratch/producer').exists())
