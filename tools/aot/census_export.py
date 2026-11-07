@@ -1,5 +1,6 @@
 """Admit and export a census in bounded build guests, then join its manifests."""
 import argparse
+from types import SimpleNamespace
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
 from pathlib import Path
@@ -56,6 +57,7 @@ def _run(args):
         folder = args.output/label
         folder.mkdir(exist_ok=True)
         lines = [plan[index] for index in indices]
+        old_lines = (folder/'image.tsv').read_text().splitlines() if (folder/'image.tsv').is_file() else []
         inputs = ({'field-authority.tsv': files['field-authority.tsv']}
                   if 'field-authority.tsv' in files else {})
         for index, line in enumerate(lines):
@@ -80,6 +82,21 @@ def _run(args):
         if batch_pools:
             write_if_changed(folder/'pools.json', json.dumps(batch_pools)+'\n')
             command.extend(['--constant-pools', str(folder/'pools.json')])
+        persistent = getattr(args, 'verifier_inputs', None) is not None and not args.collect_only
+        incremental = None
+        if persistent:
+            from tools.aot.export import reload_plan, save_verdicts
+            options = SimpleNamespace(**vars(args))
+            options.run, options.output = args.run/label, folder/'objects'
+            options.previous_plan = old_lines
+            options.constant_pools = folder/'pools.json' if batch_pools else None
+            incremental = reload_plan(inputs, options)
+            if not incremental['changed'] and (folder/'objects/manifest.json').is_file():
+                save_verdicts(options, incremental)
+                previous = json.loads((folder/'receipt.json').read_text()) if (folder/'receipt.json').exists() else {}
+                return label, folder, previous.get('returncode', 0), label+'.log'
+            write_if_changed(folder/'reload.json', json.dumps(incremental, indent=2)+'\n')
+            command.extend(['--reload-plan', str(folder/'reload.json')])
         receipt_path = folder/'receipt.json'
         identity = dict(command=list(command))
         previous = json.loads(receipt_path.read_text()) if receipt_path.exists() else {}
@@ -87,7 +104,7 @@ def _run(args):
             # In a persistent tree, refused or stopped loads are the batch's
             # verdicts (objects/failures.json), kept like any made target.
             getattr(args, 'verifier_inputs', None) is not None and (folder/'objects/failures.json').is_file()))
-        completed = {key: value for key, value in previous.items() if key != 'returncode'} == identity and recorded
+        completed = not persistent and {key: value for key, value in previous.items() if key != 'returncode'} == identity and recorded
         if completed:
             stamp = receipt_path.stat().st_mtime
             # The plan and pools are inputs too: they change when the batch's
@@ -104,7 +121,7 @@ def _run(args):
             if all(path.stat().st_mtime <= stamp for path in collection_sources if path.exists()):
                 return label, folder, previous['returncode'], label+'.log'
         collect = args.collect_only or ((args.resume or getattr(args, 'verifier_inputs', None) is not None) and completed)
-        if (args.resume or getattr(args, 'verifier_inputs', None) is not None) and not collect and (args.run/label).exists():
+        if (args.resume or getattr(args, 'verifier_inputs', None) is not None) and not collect and not persistent and (args.run/label).exists():
             # A cancelled extraction can contain export.rc before the object
             # files have arrived. Preserve it and run the unfinished guest.
             suffix = 0

@@ -132,7 +132,7 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     # Census partitioning must preserve the same pre-load source metadata.
     from types import SimpleNamespace
     from tools.aot import census_export
-    collected = []
+    collected, submitted = [], []
     def export_batch(command, **kwargs):
         collected.append('--collect-only' in command)
         manifest = Path(command[command.index('--files')+1])
@@ -141,6 +141,32 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         destination = Path(command[command.index('--output')+1])
         destination.mkdir(exist_ok=True)
         (destination/'manifest.json').write_text('[]')
+        if '--collect-only' not in command:
+            raw = Path(command[command.index('--run')+1])/'run'
+            (raw/'objects').mkdir(parents=True, exist_ok=True)
+            planned = Path(batch['image.tsv']).read_text().splitlines()
+            labels = ['entry-'+str(i) for i in range(len(planned))]
+            pending = list(range(len(planned)))
+            kept = []
+            if '--reload-plan' in command:
+                update = json.loads(Path(command[command.index('--reload-plan')+1]).read_text())
+                labels, pending = update['labels'], update['pending']
+                submitted.append(pending)
+                if (raw/'objects/loads.csv.gz').exists():
+                    from tools.aot.export import csv_rows
+                    keep = set(labels) - {labels[i] for i in pending}
+                    kept = [row for row in csv_rows(raw/'objects/loads.csv.gz') if row['program'] in keep]
+            fresh = [dict(function=planned[i].split('\t')[2], program=labels[i],
+                          tier='trusted' if planned[i].split('\t')[2] == 'trusted_fixture' else 'verified')
+                     for i in pending]
+            (raw/'objects/loads.csv.gz').write_bytes(gzip.compress((
+                'function,tier,program\n'+''.join(row['function']+','+row['tier']+','+row['program']+'\n'
+                for row in kept+fresh)).encode()))
+            (raw/'export.rc.gz').write_bytes(gzip.compress(b'0\n'))
+        if '--reload-plan' in command:
+            from tools.aot.export import save_verdicts
+            update = json.loads(Path(command[command.index('--reload-plan')+1]).read_text())
+            save_verdicts(SimpleNamespace(run=Path(command[command.index('--run')+1])), update)
         return subprocess.CompletedProcess(command, 0)
     class ExportProcess:
         def __init__(self, command, **kwargs):
@@ -272,6 +298,46 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         assert sorted(folder.name for folder in batches.glob('batch-*')) == ['batch-000', 'batch-001']
         assert [line.split('\t')[0] for line in (batches/'batch-000/image.tsv').read_text().splitlines()] == [
             'object-0_5.o', 'object-0_7.o']
+
+
+        # Per-object receipts split verified/trusted dependencies. A verifier
+        # edit reloads only verified; a trusted object edit reloads that one.
+        mixed = dict(numbered)
+        mixed_rows = []
+        for number, function in ((5, 'verified_fixture'), (7, 'trusted_fixture')):
+            name = f'object-0_{number}.o'
+            path = tmp_path/name; path.write_bytes(b'original object')
+            mixed[name] = str(path)
+            mixed_rows.append('\t'.join([name, function, function, *row[3:]]))
+        mixed_plan = tmp_path/'mixed.tsv';mixed_plan.write_text('\n'.join(mixed_rows)+'\n')
+        mixed['image.tsv'] = str(mixed_plan)
+        supplied = tmp_path/'mixed.json';supplied.write_text(json.dumps(mixed))
+        options.update(files=supplied, output=tmp_path/'mixed-batches', run=tmp_path/'mixed-logs', verifier_inputs=[verifier])
+        submitted.clear()
+        census_export.run(SimpleNamespace(**options))
+        assert submitted == [[0, 1]]
+        submitted.clear()
+        census_export.run(SimpleNamespace(**options))
+        assert submitted == []
+        verifier.write_bytes(b'edited verifier')
+        census_export.run(SimpleNamespace(**options))
+        assert submitted == [[0]]
+        submitted.clear()
+        Path(mixed['object-0_7.o']).write_bytes(b'edited trusted object')
+        census_export.run(SimpleNamespace(**options))
+        assert submitted == [[1]]
+        state = options['run']/'batch-000/verdicts.json'
+        verdicts = json.loads(state.read_text())['objects']
+        assert verdicts['object-0_5.o']['tier'] == 'verified'
+        assert verdicts['object-0_7.o']['tier'] == 'trusted'
+        assert verdicts['object-0_7.o']['inputs'][mixed['object-0_7.o']] == Path(mixed['object-0_7.o']).stat().st_mtime_ns
+        submitted.clear()
+        # Removing the first object keeps the second object's stable label.
+        mixed_plan.write_text(mixed_rows[1]+'\n')
+        census_export.run(SimpleNamespace(**options))
+        assert submitted == [[]]
+        verdicts = json.loads(state.read_text())['objects']
+        assert set(verdicts) == {'object-0_7.o'} and verdicts['object-0_7.o']['program'] == 'entry-1'
 
 
 def test_current_source_results_feed_the_existing_aot_packager(tmp_path):
@@ -1082,18 +1148,71 @@ def qualify_type_names(work):
         assert baseline.with_suffix('.o').read_bytes() == rebound.with_suffix('.o').read_bytes()
     assert numbers[0] != numbers[1]
     assert named[0] == named[1]
-    # Native BTF renumbering must not schedule lowering; changed Source must.
-    tree = work/'make'
-    paths = [tree/'src/0_16.bc', tree/'compiler/bpf-codegen',
-             tree/'units/0_16/result.json', tree/'inputs/native.btf']
-    stamp = time.time()-60
-    for index, path in enumerate(paths):
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text('make dependency fixture\n')
-        when = stamp+(2 if index == 2 else 3 if index == 3 else 1)
-        os.utime(path, (when, when))
-    query = ['make', '--question', '-f', Path(__file__).parents[2]/'tools/aot/units.mk',
-             'T='+str(tree), paths[2]]
-    assert subprocess.run(query).returncode == 0
-    os.utime(paths[0], (stamp+4, stamp+4))
-    assert subprocess.run(query).returncode == 1
+    qualify_stage_make(work/'make')
+
+
+def qualify_stage_make(work):
+    """Real make/opt edges stop at equal bytes, retain failures, and resume."""
+    from tools.aot import lower_unit
+    work.mkdir()
+    source = work/'src/0_16.bc'
+    source.parent.mkdir()
+    original = work/'source.ll'
+    original.write_text('target triple = "bpf"\n'
+                        'target datalayout = "e-m:e-p:64:64-i64:64-i128:128-n32:64-S128"\n'
+                        'define i64 @body(i64 %x) { %y = add i64 %x, 0\n ret i64 %y }\n')
+    subprocess.run(['llvm-as-18', original, '-o', source], check=True)
+    # The fixture borrows the already installed tools; no compiler copy/build.
+    compiler = Path('/workspaces/store/trees/edit-loop-native/compiler')
+    native = compiler.parent/'inputs/native.vmlinux'
+    lower_unit.make_rules(work, compiler, native, planned=[
+        ('first', [], 'verify'), ('late', ['abi'], 'ebpfos-abi-debug'),
+        ('type-names', [], 'verify')])
+    make = ['make', '--no-print-directory', '-f', work/'units/stages.mk',
+            'T='+str(work), 'C='+str(compiler), 'NATIVE='+str(native), 'PYTHON='+__import__('sys').executable]
+    unit = work/'units/0_16'
+    target = unit/'result.json'
+    def build(*options):
+        subprocess.run([*make, *map(str, options), target], check=True, stdout=subprocess.DEVNULL)
+    def stamps():
+        return {name: (unit/(name+'.stamp')).stat().st_mtime_ns
+                for name in ('first', 'late', 'type-names', 'codegen')}
+    build()
+    before = stamps()
+    product = (unit/'program.o').read_bytes(), (unit/'program.o').stat().st_mtime_ns
+    build()
+    assert stamps() == before
+    # A newer Native BTF is absent from every lowering edge.
+    (work/'inputs').mkdir()
+    (work/'inputs/native.btf').write_bytes(b'new numbering')
+    build()
+    assert stamps() == before
+    build('-W', compiler/'abi.so')
+    after = stamps()
+    assert after['late'] != before['late']
+    assert {k: v for k, v in after.items() if k != 'late'} == {k: v for k, v in before.items() if k != 'late'}
+    assert product == ((unit/'program.o').read_bytes(), (unit/'program.o').stat().st_mtime_ns)
+    build()
+    assert stamps() == after
+    # A changed late output runs only the tail, without replaying the source pass.
+    recipe = work/'units/late.recipe.json'
+    definition = json.loads(recipe.read_text())
+    definition['passes'] = 'instcombine'
+    lower_unit.write_if_changed(recipe, json.dumps(definition)+'\n')
+    build()
+    changed = stamps()
+    assert changed['first'] == after['first']
+    assert all(changed[name] != after[name] for name in ('late', 'type-names', 'codegen'))
+    # A pass refusal remains an ordinary per-unit outcome, and can recover.
+    definition['passes'] = 'no-such-pass'
+    lower_unit.write_if_changed(recipe, json.dumps(definition)+'\n')
+    build()
+    assert json.loads(target.read_text())['stage'] == 'late'
+    failed = stamps()
+    build()
+    assert stamps() == failed
+    definition['passes'] = 'instcombine'
+    lower_unit.write_if_changed(recipe, json.dumps(definition)+'\n')
+    build()
+    assert json.loads(target.read_text())['stage'] == 'compiled'
+    assert stamps()['first'] == changed['first']

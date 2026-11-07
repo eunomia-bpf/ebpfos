@@ -40,10 +40,16 @@ def source_layout(source_config, image_config):
 
 
 def collect(raw, output, native, tool, config, sites=None, constant_pools=None, sections=None,
-            derived_sections=None):
+            derived_sections=None, *, reuse_programs=None, labels=None):
     from runtime.link.pipeline import stage
     Path(output).mkdir(parents=True, exist_ok=True)
-    (Path(output)/'manifest.json').unlink(missing_ok=True)
+    previous = Path(output)/'manifest.json'
+    retained = json.loads(previous.read_text()) if reuse_programs is not None and previous.is_file() else []
+    previous.unlink(missing_ok=True)
+    if labels:
+        def relabel(values):
+            return {labels[int(key.removeprefix('entry-'))]: value for key, value in (values or {}).items()}
+        constant_pools, sections, derived_sections = map(relabel, (constant_pools, sections, derived_sections))
     with stage(output, "aot-export"):
         from runtime.link.pipeline import command_result
         export_rc = int(gzip.decompress((raw/'run/export.rc.gz').read_bytes()))
@@ -51,7 +57,7 @@ def collect(raw, output, native, tool, config, sites=None, constant_pools=None, 
         if not partial:
             command_result(export_rc, ['image_export'])
         manifest = _collect(raw, output, native, tool, config, sites, constant_pools, sections,
-                            derived_sections, partial=partial)
+                            derived_sections, partial=partial, reuse_programs=reuse_programs, retained=retained)
         if partial:
             raise RuntimeError('image_export reported failed loads; exported objects kept, see '
                                + str(Path(output)/'failures.json'))
@@ -59,7 +65,7 @@ def collect(raw, output, native, tool, config, sites=None, constant_pools=None, 
 
 
 def _collect(raw, output, native, tool, config, sites=None, constant_pools=None, sections=None,
-             derived_sections=None, partial=False):
+             derived_sections=None, partial=False, reuse_programs=None, retained=()):
     output.mkdir(parents=True, exist_ok=True)
     failures = []
     rows = list(csv_rows(raw/'run/objects/objects.csv.gz'))
@@ -105,10 +111,16 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
     for index, name, section, offset, size in image.functions():
         functions.setdefault(name, []).append((index, section, offset, size))
     manifest, records, extra, retained_pools = [], native_records, {}, {}
+    reuse_programs = reuse_programs or set()
+    for entry in retained:
+        program = Path(entry['object']).stem.rsplit('-', 1)[0]
+        if entry.get('data') and program in constant_pools:
+            retained_pools[Path(constant_pools[program]).resolve()] = entry['data']
+    refreshed_pools = set()
     used_bodies, used_names = set(), set()
     # The exported objects of each program whose entry is in the image, the
     # private symbols of its subprograms and the entry's section family.
-    programs, private, families = {}, {}, {}
+    programs, private, families, made_programs = {}, {}, {}, set()
     scope = Path(output).parent.name.replace('-', '_')
     for row in rows:
         name = row['function']
@@ -150,7 +162,9 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
         destination = output/(row['program']+'-'+row['index']+'.o')
         if not reason:
             source = output/('raw-'+destination.name)
-            source.write_bytes(gzip.decompress((raw/'run/objects'/(row['file']+'.gz')).read_bytes()))
+            reuse = row['program'] in reuse_programs and destination.is_file()
+            if not reuse:
+                source.write_bytes(gzip.decompress((raw/'run/objects'/(row['file']+'.gz')).read_bytes()))
             native_section = image.sections[selected].name if selected is not None else '.text.'+symbol
             source_section = (sections or {}).get(row['program'], {}).get(name)
             from tools.aot.place_sections import body_section, section_family
@@ -167,7 +181,9 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
                     native_section = body_section(family, symbol)
             else:
                 families[row['program']] = section_family(native_section)
-            finish(source, destination, mapped, section=native_section)
+            if not reuse:
+                finish(source, destination, mapped, section=native_section)
+                made_programs.add(row['program'])
             programs.setdefault(row['program'], []).append(destination)
             if subprogram:
                 private.setdefault(row['program'], {})[name] = symbol
@@ -187,11 +203,19 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
                     from tools.aot.reemit import pin
                     pool = Path(constant_pools[row['program']]).resolve()
                     if pool not in retained_pools:
-                        retained = output/('constants-'+str(len(retained_pools))+'.o')
-                        if not retained.exists() or not retained.samefile(pool):
-                            retained.unlink(missing_ok=True)
-                            pin(pool, retained)
-                        retained_pools[pool] = str(retained.resolve())
+                        retained_pools[pool] = str((output/('constants-'+row['program']+'.o')).resolve())
+                    retained_pool = Path(retained_pools[pool])
+                    current_pool = retained_pool.is_file() and (
+                        retained_pool.stat().st_mtime_ns >= pool.stat().st_mtime_ns and
+                        retained_pool.stat().st_size == pool.stat().st_size)
+                    if pool not in refreshed_pools and not current_pool:
+                        # Replace a hard-linked sidecar atomically. Never truncate
+                        # the producer, nor rewrite an unrelated object's pool.
+                        with tempfile.TemporaryDirectory(prefix='aot-pool-', dir=output) as scratch:
+                            staged = Path(scratch)/'pool.o'
+                            pin(pool, staged)
+                            staged.replace(retained_pool)
+                        refreshed_pools.add(pool)
                     entry['data'] = retained_pools[pool]
                 if choices:
                     manifest.append(entry)
@@ -210,37 +234,154 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
     manifest.extend(extra.values())
     # Calls between a program's functions name its subprograms privately.
     for program, names in private.items():
+        if program not in made_programs:
+            continue
         flags = [f'--redefine-sym={old}={new}' for old, new in names.items()]
         for destination in programs[program]:
             subprocess.run(['llvm-objcopy-18', *flags, str(destination)], check=True)
     (output/'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
-    if records:
-        with (output/'functions.csv').open('w') as stream:
-            writer = csv.DictWriter(stream, records[0], lineterminator='\n')
-            writer.writeheader(); writer.writerows(records)
+    with (output/'functions.csv').open('w') as stream:
+        fields = list(records[0]) if records else ['function', 'program', 'index', 'load_tier',
+                                                   'export_errno', 'object', 'reason']
+        writer = csv.DictWriter(stream, fields, lineterminator='\n')
+        writer.writeheader(); writer.writerows(records)
     return manifest
+
+
+def input_times(paths):
+    return {str(path): Path(path).stat().st_mtime_ns for path in paths if Path(path).exists()}
+
+
+def reload_plan(files, args):
+    """Object verdict dependencies; verifier changes do not affect trusted JITs."""
+    from tools.aot.prepare import pool_labels
+    rows = [line.split('\t') for line in Path(files['image.tsv']).read_text().splitlines()]
+    state_path = args.run/'verdicts.json'
+    old = json.loads(state_path.read_text()) if state_path.is_file() else {}
+    raw = args.run/'run'
+    loads = list(csv_rows(raw/'objects/loads.csv.gz')) if (raw/'objects/loads.csv.gz').is_file() else []
+    tiers = {row.get('program'): row['tier'] for row in loads if row.get('program')}
+    by_function = {}
+    for row in loads:
+        if row.get('program'):
+            by_function.setdefault(row['function'], []).append(row['program'])
+    prior = old.get('objects', {})
+    legacy_rows = {line.split('\t')[0]: line.split('\t') for line in getattr(args, 'previous_plan', [])}
+    labels_used = set(tiers) | {entry['program'] for entry in prior.values()}
+    next_label = max((int(label.removeprefix('entry-')) for label in labels_used), default=-1)+1
+    stamp = (raw/'export.rc.gz').stat().st_mtime_ns if (raw/'export.rc.gz').is_file() else 0
+    pools = pool_labels({name: str(path) for name, path in files.items()},
+                        json.loads(args.constant_pools.read_text()) if args.constant_pools else {})
+    verifier = input_times(args.verifier_inputs)
+    collection = input_times([args.objtool, Path(__file__).with_name('jit.py')])
+    collection_changed = (collection != old['collection'] if old else
+                          any(value > stamp for value in collection.values()))
+    objects, labels, pending = {}, [], []
+    for index, row in enumerate(rows):
+        name = row[0]
+        previous = prior.get(name)
+        candidates = by_function.get(row[2], [])
+        label = previous['program'] if previous else candidates[0] if len(candidates) == 1 else None
+        if label is None or label in labels:
+            label, next_label = 'entry-'+str(next_label), next_label+1
+        labels.append(label)
+        sources = [files[name], args.driver, args.config, args.source_config]
+        sources += [files[row[4]]] if row[4] != '-' else []
+        sources += [files['field-authority.tsv']] if 'field-authority.tsv' in files else []
+        sources += [pools['entry-'+str(index)]] if 'entry-'+str(index) in pools else []
+        times = input_times(sources)
+        tier = tiers.get(label, previous.get('tier') if previous else None)
+        same = (previous['inputs'] == times and previous['plan'] == row if previous else
+                not old and bool(tier) and legacy_rows.get(name) == row and
+                all(value <= stamp for value in times.values()))
+        changed_verifier = (previous.get('verifier') != verifier if previous else
+                            any(value > stamp for value in verifier.values()))
+        if not same or (tier == 'verified' and changed_verifier):
+            pending.append(index)
+        objects[name] = previous if previous and index not in pending else dict(
+            program=label, plan=row, inputs=times, verifier=verifier)
+    reuse = [] if collection_changed else [label for i, label in enumerate(labels) if i not in pending]
+    return dict(pending=pending, labels=labels, reuse=reuse,
+                state=dict(objects=objects, collection=collection),
+                changed=bool(pending) or collection_changed or
+                (set(objects) != set(prior) if old else set(labels) != set(tiers)))
+
+
+def save_verdicts(args, plan):
+    from tools.aot.census_export import write_if_changed
+    loads = args.run/'run/objects/loads.csv.gz'
+    tiers = {row.get('program'): row['tier'] for row in csv_rows(loads)} if loads.is_file() else {}
+    for entry in plan['state']['objects'].values():
+        if entry['program'] in tiers:
+            entry['tier'] = tiers[entry['program']]
+    write_if_changed(args.run/'verdicts.json', json.dumps(plan['state'], indent=2)+'\n')
 
 
 def export_units(files, args):
     """Load every planned object in one guest; keep its verifier result and JIT exports."""
     plan = [line.split('\t') for line in files['image.tsv'].read_text().splitlines()]
-    pending = list(range(len(plan)))
+    incremental = json.loads(args.reload_plan.read_text()) if getattr(args, 'reload_plan', None) else None
+    pending = incremental['pending'] if incremental else list(range(len(plan)))
+    labels = incremental['labels'] if incremental else ['entry-'+str(i) for i in range(len(plan))]
+    # Collection may need refreshing even when the load itself is reusable.
+    retained = set(labels) - {labels[i] for i in pending} if incremental else set()
     loader_rc = 0
     raw = args.run/'run'
+    old_rows = {name: [row for row in csv_rows(raw/'objects'/(name+'.csv.gz'))
+                       if row.get('program') in retained]
+                for name in ('objects', 'loads')} if incremental and (raw/'objects/loads.csv.gz').exists() else {}
     if pending:
         supplied = dict(files, image_export=args.driver)
         load_option = ' '+str(args.load_jobs) if getattr(args, 'load_jobs', 1) != 1 else ''
         launch = '/image_export /image.tsv /output/objects'+load_option+' > /output/export.stdout 2> /output/export.stderr\necho $? > /output/export.rc\n/bin/busybox dmesg > /output/kernel.log\n'
         with tempfile.TemporaryDirectory(prefix='aot-a1-guest-', dir=os.environ.get('TMPDIR','/var/tmp')) as temporary:
-            guest(Path(temporary), args.run, args.kernel_image, supplied, launch, 'run',
-                  memory_mib=args.memory_mib, timeout_seconds=args.timeout_seconds,
-                  retire_staging=True, cpus=getattr(args, 'cpus', 4))
-        rc = int(gzip.decompress((raw/'export.rc.gz').read_bytes()))
-        # A loader that finished every object wrote a row for each; its
-        # failed loads do not discard the objects it exported.
-        if rc and not (raw/'objects/loads.csv.gz').is_file():
-            return
-        loader_rc = rc
+            scratch = Path(temporary)
+            if incremental:
+                subset = scratch/'image.tsv'
+                subset.write_text(''.join('\t'.join(plan[index])+'\n' for index in pending))
+                supplied = {name: path for name, path in supplied.items() if name in {
+                    'field-authority.tsv', 'image_export', *[plan[i][0] for i in pending],
+                    *[plan[i][4] for i in pending]}}
+                supplied['image.tsv'] = subset
+            capture = scratch/'capture'
+            try:
+                guest(scratch, capture, args.kernel_image, supplied, launch, 'run',
+                      memory_mib=args.memory_mib, timeout_seconds=args.timeout_seconds,
+                      retire_staging=True, cpus=getattr(args, 'cpus', 4))
+            except BaseException:
+                # Keep the failed guest's evidence without disturbing cached
+                # raw verdicts or the JIT bodies that other objects still use.
+                if capture.exists():
+                    shutil.move(capture, args.run/('failed-load-'+str(time.time_ns())))
+                raise
+            fresh_raw = capture/'run'
+            rc = int(gzip.decompress((fresh_raw/'export.rc.gz').read_bytes()))
+            if rc and not (fresh_raw/'objects/loads.csv.gz').is_file():
+                raise RuntimeError('image_export did not record its load outcomes')
+            loader_rc = rc
+            fresh_rows = {name: list(csv_rows(fresh_raw/'objects'/(name+'.csv.gz')))
+                          for name in ('objects', 'loads')}
+            # Map guest-local labels to stable per-object labels before moving
+            # any body: a changed object cannot overwrite a retained sibling.
+            raw.joinpath('objects').mkdir(parents=True, exist_ok=True)
+            for row in fresh_rows['objects']:
+                local = int(row['program'].removeprefix('entry-'))
+                row['program'] = labels[pending[local]]
+                if row['file']:
+                    source = fresh_raw/'objects'/(row['file']+'.gz')
+                    row['file'] = row['program']+'-'+row['index']+'.o'
+                    target = raw/'objects'/(row['file']+'.gz')
+                    if source != target:
+                        shutil.copyfile(source, target)
+            for row in fresh_rows['loads']:
+                if row.get('program'):
+                    local = int(row['program'].removeprefix('entry-'))
+                    row['program'] = labels[pending[local]]
+            for source in capture.glob('*.gz'):
+                shutil.copyfile(source, args.run/source.name)
+            for source in fresh_raw.glob('*.gz'):
+                if source.name != 'export.rc.gz':
+                    shutil.copyfile(source, raw/source.name)
     raw.mkdir(parents=True, exist_ok=True)
     folder = raw/'objects'
     folder.mkdir(exist_ok=True)
@@ -253,30 +394,11 @@ def export_units(files, args):
             writer = csv.DictWriter(stream, fields[name], lineterminator=chr(10), extrasaction='ignore')
             writer.writeheader()
             writers[name] = writer
-        if pending:
-            fresh = list(csv_rows(folder/'objects.csv.gz'))
-            # Stage compressed bodies before plan-label renaming: a later local
-            # label may equal an earlier destination label.
-            with tempfile.TemporaryDirectory(prefix='body-labels-', dir=folder) as staging:
-                for row in fresh:
-                    if row['file']:
-                        (folder/(row['file']+'.gz')).rename(Path(staging)/(row['file']+'.gz'))
-                for row in fresh:
-                    local = int(row['program'].removeprefix('entry-'))
-                    index = pending[local]
-                    row['program'] = 'entry-'+str(index)
-                    if row['file']:
-                        source = Path(staging)/(row['file']+'.gz')
-                        row['file'] = row['program']+'-'+row['index']+'.o'
-                        source.rename(folder/(row['file']+'.gz'))
-                    writers['objects'].writerow(row)
-            def mapped_loads():
-                for row in csv_rows(folder/'loads.csv.gz'):
-                    if row.get('program'):
-                        local = int(row['program'].removeprefix('entry-'))
-                        row['program'] = 'entry-'+str(pending[local])
-                    yield row
-            writers['loads'].writerows(mapped_loads())
+        for name in fields:
+            rows = old_rows.get(name, []) + (fresh_rows[name] if pending else [])
+            writers[name].writerows(rows)
+    if any(row['tier'] == 'pipeline_bug' for row in old_rows.get('loads', [])):
+        loader_rc = loader_rc or 1
     for name in fields:
         (folder/(name+'.csv.gz.new')).replace(folder/(name+'.csv.gz'))
     (raw/'export.rc.gz').write_bytes(gzip.compress(f'{loader_rc}\n'.encode()))
@@ -297,6 +419,7 @@ def main():
     parser.add_argument('--source-config', type=Path, required=True,
                         help='configuration used to compile the source BPF inputs')
     parser.add_argument('--collect-only', action='store_true')
+    parser.add_argument('--reload-plan', type=Path, help='persistent object verdict dependencies')
     parser.add_argument('--memory-mib', type=int, default=2048)
     parser.add_argument('--cpus', type=int, default=4)
     parser.add_argument('--load-jobs', type=int, default=1,
@@ -317,17 +440,28 @@ def main():
         files = {name: Path(path) for name, path in json.loads(args.files.read_text()).items()}
         memory = subprocess.check_output(['free', '-g'], text=True)
         (args.run/'memory.txt').write_text(memory)
-        export_units(files, args)
+        try:
+            export_units(files, args)
+        except BaseException:
+            (args.output/'manifest.json').unlink(missing_ok=True)
+            raise
         timing['guest_seconds'] = time.monotonic() - before
     before = time.monotonic()
     from tools.aot.prepare import pool_labels
     pools = pool_labels(json.loads(args.files.read_text()),
                         json.loads(args.constant_pools.read_text()) if args.constant_pools else {})
-    manifest = collect(args.run, args.output, args.native, args.objtool, args.config,
-                       json.loads(args.sites.read_text()) if args.sites else None,
-                       pools,
-                       load_sections(json.loads(args.files.read_text())),
-                       load_sections(json.loads(args.files.read_text()), '.BPF.derived_sections'))
+    incremental = json.loads(args.reload_plan.read_text()) if args.reload_plan else None
+    try:
+        manifest = collect(args.run, args.output, args.native, args.objtool, args.config,
+                           json.loads(args.sites.read_text()) if args.sites else None,
+                           pools,
+                           load_sections(json.loads(args.files.read_text())),
+                           load_sections(json.loads(args.files.read_text()), '.BPF.derived_sections'),
+                           reuse_programs=set(incremental['reuse']) if incremental else None,
+                           labels=incremental['labels'] if incremental else None)
+    finally:
+        if incremental and (args.output/'manifest.json').is_file():
+            save_verdicts(args, incremental)
     timing['finish_seconds'] = time.monotonic() - before
     (args.run/'timing.json').write_text(json.dumps(timing, indent=2)+'\n')
     print(json.dumps(dict(objects=len(manifest), manifest=str(args.output/'manifest.json'))))

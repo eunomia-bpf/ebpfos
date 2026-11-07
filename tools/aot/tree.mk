@@ -100,7 +100,8 @@ $(IN)/prepared/pools.json: $(IN)/prepared/preparation.csv $(RAW)/bindings.log $(
 # A. Failed loads are listed in export/receipt.json; a function A could not
 # load stays native, and B runs on what A exported. A verdict depends on the
 # object, the loader and the kernel's verifier and JIT, not on the rest of the
-# kernel: census_export reloads only batches with a newer input.
+# kernel. Each object's input times and last tier select its reload: a
+# verifier edit reloads verified objects; trusted JIT outputs stay made.
 VERIFIER := $(wildcard $(T)/build/kernel/bpf/built-in.a $(T)/build/arch/x86/net/built-in.a)
 export: $(IN)/export/manifest.json
 $(IN)/export/manifest.json: $(IN)/prepared/pools.json $(IN)/exporter/image_export $(VERIFIER) $(IN)/native.o \

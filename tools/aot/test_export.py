@@ -56,7 +56,7 @@ def test_actual_jit_export_refusal_keeps_the_native_body(tmp_path, jit_error):
         with pytest.raises(PipelineBug):collect(tmp_path/'raw', output, native, None, None)
 
 
-def test_subprograms_stay_private_to_their_program(tmp_path):
+def test_subprograms_stay_private_to_their_program(tmp_path, monkeypatch):
     # Two programs carry their own copies of one subprogram name, which LLVM
     # specialized differently in each (tree B run of 2026-11-07: every
     # printk of compiled code printed one unit's format).
@@ -78,7 +78,7 @@ def test_subprograms_stay_private_to_their_program(tmp_path):
     objects.mkdir(parents=True)
     (objects.parent/'export.rc.gz').write_bytes(gzip.compress(b'0\n'))
     (objects/'loads.csv.gz').write_bytes(gzip.compress(
-        b'function,tier,load_error,verified_error\nfirst,verified,0,0\nsecond,verified,0,0\n'))
+        b'function,tier,load_error,verified_error,program\nfirst,verified,0,0,entry-0\nsecond,verified,0,0,entry-1\n'))
     rows = ['program,index,function,tier,error,file,bytes']
     for program, entry, value in (('entry-0', 'first', 1), ('entry-1', 'second', 2)):
         for index, (name, body) in enumerate(((entry, 'call helper\nret'),
@@ -118,6 +118,47 @@ def test_subprograms_stay_private_to_their_program(tmp_path):
         # The helper lives as long as its entry: init text with an init entry.
         family = '.init.text' if entry == 'first' else '.text'
         assert family+'.'+helper in {section.name for section in ELF(by_name[helper]['object']).sections}
+
+
+    # Reload only the second object through the production transport/merge.
+    # The first root and private helper must retain bytes AND timestamps.
+    import csv, io, json
+    from types import SimpleNamespace
+    from tools.aot import export
+    unchanged = {entry['object']: (Path(entry['object']).read_bytes(), Path(entry['object']).stat().st_mtime_ns)
+                 for entry in entries if entry['function'] == 'first' or entry['function'].endswith('_entry_0')}
+    plan = tmp_path/'image.tsv'
+    plan.write_text('first.o\tfirst\tfirst\tauto\t-\nsecond.o\tsecond\tsecond\tauto\t-\n')
+    update = tmp_path/'reload.json'
+    update.write_text(json.dumps(dict(pending=[1], labels=['entry-0','entry-1'], reuse=['entry-0'])))
+    def changed_guest(scratch, capture, image, files, *args, **kwargs):
+        assert Path(files['image.tsv']).read_text() == 'second.o\tsecond\tsecond\tauto\t-\n'
+        assert 'first.o' not in files and 'second.o' in files
+        destination = capture/'run/objects'
+        destination.mkdir(parents=True)
+        (destination.parent/'export.rc.gz').write_bytes(gzip.compress(b'0\n'))
+        for name in ('objects', 'loads'):
+            source_rows = list(export.csv_rows(objects/(name+'.csv.gz')))
+            selected = [dict(row, program='entry-0') for row in source_rows if row['program'] == 'entry-1']
+            table = io.StringIO()
+            writer = csv.DictWriter(table, source_rows[0].keys(), lineterminator='\n')
+            writer.writeheader(); writer.writerows(selected)
+            (destination/(name+'.csv.gz')).write_bytes(gzip.compress(table.getvalue().encode()))
+            if name == 'objects':
+                for row in selected:
+                    (destination/(row['file']+'.gz')).write_bytes((objects/(row['file']+'.gz')).read_bytes())
+    monkeypatch.setattr(export, 'guest', changed_guest)
+    export.export_units({'image.tsv': plan, 'first.o': native, 'second.o': native},
+                        SimpleNamespace(run=tmp_path/'raw', reload_plan=update, driver=tool/'objtool',
+                                        kernel_image=native, memory_mib=2048, timeout_seconds=60))
+    again = collect(tmp_path/'raw', tmp_path/'objects', native, tool/'objtool', config,
+                    reuse_programs={'entry-0'}, labels=['entry-0','entry-1'])
+    assert unchanged == {path: (Path(path).read_bytes(), Path(path).stat().st_mtime_ns) for path in unchanged}
+    assert {entry['function'] for entry in again} == set(by_name)
+    for name, label in (('first', 'entry_0'), ('second', 'entry_1')):
+        helper, = [entry['function'] for entry in again if entry['function'].startswith('helper__') and entry['function'].endswith('_'+label)]
+        entry = next(entry for entry in again if entry['function'] == name)
+        assert symbols(entry, '--undefined-only') == [helper]
 
 
 def test_census_root_absent_from_native_still_enters_the_image(tmp_path):
