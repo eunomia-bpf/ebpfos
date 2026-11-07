@@ -18,6 +18,7 @@ import tempfile
 import zlib
 
 from tools.aot.frames import frames
+from tools.aot.lower_unit import point
 from .components import source_identity
 from .pipeline import emit, run, stage
 
@@ -274,12 +275,12 @@ def pack_object(path, destination, *, compress=True):
             except (OSError, EOFError, zlib.error):
                 pass
         if not reused:
-            if destination.is_symlink():
-                destination.unlink()
-            with stripped.open('rb') as source, destination.open('wb') as output:
+            pending = destination.with_name(destination.name+'.new')
+            with stripped.open('rb') as source, pending.open('wb') as output:
                 with gzip.GzipFile(filename='', mode='wb', fileobj=output,
                                    compresslevel=1, mtime=0) as packed:
                     shutil.copyfileobj(source, packed)
+            os.replace(pending, destination)
 
 
 def prepare(entries, out, *, frame_reader=frames, pack_objects=False, component_catalog=None):
@@ -329,8 +330,7 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
         else:
             # Re-preparing a transaction replaces its old staged object, even
             # when the previous producer was retired or its snapshot was local.
-            destination.unlink(missing_ok=True)
-            destination.symlink_to(path)
+            point(destination, path)
         frames = '-'
         if any(e['tier'] in ('trusted', 'auto') for e in group):
             # The table belongs to its object and is read again only when the
@@ -354,8 +354,7 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
             # compiler table matters only when trusted loading needs it;
             # the kernel can also consume complete native BTF frame records.
             frames = f'frames-{keys[path]}.tsv'
-            (out / frames).unlink(missing_ok=True)
-            (out / frames).symlink_to(table)
+            point(out / frames, table)
             runtime_files[frames] = str(out / frames)
         for entry in group:
             fields = [obj, entry['program'], entry['target'], entry['tier'], frames]
@@ -372,9 +371,9 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
                 tables.append('\t'.join(row) + '\n')
     # Rights belong to the original image, never inferred from proposed writes.
     authority = out/'field-authority.tsv'
-    if not authorities:
-        authority.unlink(missing_ok=True)
-    elif next(iter(authorities)) != authority:
+    # Without authorities files.json names no authority file; one left from
+    # an earlier preparation is never read.
+    if authorities and next(iter(authorities)) != authority:
         pending = authority.with_name(authority.name+'.new')
         shutil.copyfile(next(iter(authorities)), pending)
         pending.replace(authority)

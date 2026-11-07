@@ -25,8 +25,6 @@ def tier_table(rows, *, fieldnames=None):
 
 def write_tiers(path, rows, *, fieldnames=None):
     path = Path(path)
-    for old in path.parent.glob(path.stem+'-[0-9][0-9][0-9]'+path.suffix):
-        old.unlink()
     header = tier_table(rows[:1], fieldnames=fieldnames).splitlines(keepends=True)[0]
     chunks, current, size = [], [header], len(header.encode())
     for row in rows:
@@ -41,6 +39,11 @@ def write_tiers(path, rows, *, fieldnames=None):
     for index, data in enumerate(chunks):
         destination = path if not index else path.with_name(f'{path.stem}-{index:03d}{path.suffix}')
         destination.write_text(data)
+    # Chunks past this table's last one keep only the header: no rows, and
+    # nothing is deleted.
+    for old in path.parent.glob(path.stem+'-[0-9][0-9][0-9]'+path.suffix):
+        if int(old.stem.rsplit('-', 1)[1]) >= len(chunks):
+            old.write_text(header)
 
 
 def read_tiers(path):

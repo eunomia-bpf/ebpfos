@@ -10,6 +10,7 @@ import json
 import os
 import sys
 import tempfile
+import threading
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -21,10 +22,7 @@ def runner(tree, native):
     import run
     image = Path(tree)/'native-image'
     image.mkdir(parents=True, exist_ok=True)
-    link = image/'vmlinux'
-    if not link.is_symlink() or os.readlink(link) != str(native):
-        link.unlink(missing_ok=True)
-        link.symlink_to(native)
+    point(image/'vmlinux', native)
     run.BPF_CPU, run.FROZEN_STAGES, run.KERNEL_BUILD = 'v4', None, image
     return run
 
@@ -36,6 +34,23 @@ def replace_if_changed(new, old):
         return False
     os.replace(new, old)
     return True
+
+
+def point(link, target):
+    """Make link a symbolic link to target in one rename; an equal link stays."""
+    link, target = Path(link), str(target)
+    if link.is_symlink() and os.readlink(link) == target:
+        return
+    pending = link.with_name(f'.{link.name}.{os.getpid()}.{threading.get_ident()}')
+    pending.symlink_to(target)
+    os.replace(pending, link)
+
+
+def set_aside(path):
+    """Move an output that no longer holds to <name>.previous; nothing is deleted."""
+    path = Path(path)
+    if path.exists() or path.is_symlink():
+        os.replace(path, path.with_name(path.name+'.previous'))
 
 
 def write_if_changed(path, text):
@@ -70,10 +85,7 @@ def lower_stage(compiler, native, source, unit, name, recipe, run=None):
     if previous:
         result = json.loads((unit/(previous+'.json')).read_text())
     else:
-        link = unit/'source.bc'
-        if not link.is_symlink() or os.readlink(link) != os.path.relpath(source, unit):
-            link.unlink(missing_ok=True)
-            link.symlink_to(os.path.relpath(source, unit))
+        point(unit/'source.bc', os.path.relpath(source, unit))
         result = dict(stage='ready', error='')
     if result['stage'] == 'ready':
         with tempfile.TemporaryDirectory(dir=unit, prefix='.stage-') as scratch:

@@ -219,7 +219,7 @@ unsigned invalid_source(unsigned x) { return x+9; }
         'invalid_source': 'compiled'}
     completed = [row for row in rows if row['stage'] == 'compiled']
     assert all((output/row['id']/'lowered.bc').is_file() for row in completed)
-    assert all({p.name for p in (output/row['id']).glob('*.bc')} ==
+    assert all({p.name for p in (output/row['id']).glob('*.bc')} >=
                {'source.bc', 'lowered.bc'} for row in completed)
     sources = [output/row['id']/'source.bc' for row in rows]
     assert all(path.is_file() and not path.is_symlink() for path in sources)

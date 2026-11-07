@@ -6,6 +6,7 @@ Only the final load ABI and BPF emission are prepared here.
 import argparse
 import gzip
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -16,9 +17,9 @@ from tools.aot.elf import ELF
 from tools.aot.frames import frames
 from tools.aot.sections import read_entry_program, read_source_origins
 from tools.aot.prepare import prepare as prepare_export
-from tools.aot.reemit import PREPARATION_FIELDS, pin
+from tools.aot.reemit import PREPARATION_FIELDS
 from tools.aot.link import read_tiers, write_tiers
-from tools.aot.lower_unit import replace_if_changed
+from tools.aot.lower_unit import point, publish, replace_if_changed, set_aside
 
 
 def bitcode_names(*paths):
@@ -77,9 +78,10 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
             providers=None, native_symbols=None, selection=None, finalize_entry=None):
     census, output = Path(census), Path(output).resolve()
     output.mkdir(parents=True, exist_ok=True)
-    for artifact in ('manifest.json',):
-        (output/artifact).unlink(missing_ok=True)
-    (output/'entries.json').unlink(missing_ok=True)
+    # A run in progress or failed publishes no entries: the last ones move
+    # aside, and the next success writes them again.
+    for artifact in ('manifest.json', 'entries.json'):
+        set_aside(output/artifact)
     image = ELF(native)
     functions = {}
     for _, name, section, _, _ in image.functions():
@@ -152,36 +154,34 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         if reusable:
             previous_source = (Path(reuse_prepared)/str(index)/'source.bc').resolve()
             if source != previous_source:
-                source.unlink(missing_ok=True)
-                source.symlink_to(previous_source)
+                point(source, previous_source)
             if not refresh_symbols and not source_imports:
                 previous_load = (Path(reuse_prepared)/str(index)/load.name).resolve()
                 if load != previous_load:
-                    load.unlink(missing_ok=True)
-                    load.symlink_to(previous_load)
+                    point(load, previous_load)
                 if not reemit_codegen:
                     previous_object = (Path(reuse_prepared)/str(index)/obj.name).resolve()
                     if obj != previous_object:
-                        obj.unlink(missing_ok=True)
-                        obj.symlink_to(previous_object)
+                        point(obj, previous_object)
                     record['status'] = 'prepared'
                     entry = dict(object=str(obj), program=read_entry_program(obj), target=name, tier='auto')
                     return record, finalize_entry(entry) if finalize_entry is not None else entry
         elif reuse_lowered:
-            source.symlink_to((Path(reuse_lowered)/str(index)/'source.bc').resolve())
+            point(source, (Path(reuse_lowered)/str(index)/'source.bc').resolve())
+        elif compilation.is_file():
+            # A link to the lowered unit; equal bytes keep the file and time.
+            publish((census/str(index)/'lowered.bc').resolve(), source)
         else:
-            source.unlink(missing_ok=True)
-            if compilation.is_file():
-                pin(census/str(index)/'lowered.bc', source)
-            else:
-                source.write_bytes(gzip.decompress((census/'units'/f'{index}.bc.gz').read_bytes()))
-        (folder/'inputs.json').unlink(missing_ok=True)
+            pending = folder/'source.new.bc'
+            pending.write_bytes(gzip.decompress((census/'units'/f'{index}.bc.gz').read_bytes()))
+            os.replace(pending, source)
+        # inputs.json stays: it is older than the inputs that brought this
+        # package here, so it is not current until a success rewrites it.
         try:
             if not (reusable and not refresh_symbols and not source_imports):
                 # Providers read each other's canonical load.bc. Publish a
                 # completed module atomically, including an in-place refresh.
                 next_load = folder/'load.tmp.bc'
-                next_load.unlink(missing_ok=True)
                 command = [compiler, '--type-btf', type_btf,
                            *(['--imports', source_providers, source_symbols] if source_providers else []),
                            *(['--source-objects', original, source_symbols] if original.is_file() else []),
@@ -195,13 +195,11 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
                 if rc == 3:
                     previous_load = (Path(reuse_prepared)/str(index)/load.name).resolve()
                     if load != previous_load:
-                        load.unlink(missing_ok=True)
-                        load.symlink_to(previous_load)
+                        point(load, previous_load)
                     if not reemit_codegen:
                         previous_object = (Path(reuse_prepared)/str(index)/obj.name).resolve()
                         if obj != previous_object:
-                            obj.unlink(missing_ok=True)
-                            obj.symlink_to(previous_object)
+                            point(obj, previous_object)
                         record['status'] = 'prepared'
                         entry = dict(object=str(obj), program=read_entry_program(obj), target=name, tier='auto')
                         return record, finalize_entry(entry) if finalize_entry is not None else entry
@@ -214,8 +212,6 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         if standalone:
             record['status'] = 'prepared'
             return record, None
-        # Binding must retain the refreshed compiler body on its next pass.
-        (folder/'compiled.o').unlink(missing_ok=True)
         try:
             emitted = folder/'program.new.o'
             emit(folder, load, emitted, codegen=codegen, environment={'TMPDIR': '/var/tmp'},
@@ -255,8 +251,8 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
             with thread_map(lambda row: package(row, standalone=True), selected, jobs=jobs) as packaged:
                 standalone = [record for record, _ in packaged]
             if any(record['status'] != 'prepared' for record in standalone):
-                write_tiers(output/'preparation.csv', standalone, fieldnames=PREPARATION_FIELDS)
-                raise PipelineBug('AOT packaging pipeline bug; see '+str(output/'preparation.csv'))
+                write_tiers(output/'preparation-failed.csv', standalone, fieldnames=PREPARATION_FIELDS)
+                raise PipelineBug('AOT packaging pipeline bug; see '+str(output/'preparation-failed.csv'))
             providers = output/'providers.json'
         (output/'providers.json').write_text(json.dumps({
             row['function']: str(output/str(row['id'])/'load.bc')
@@ -284,14 +280,14 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
     if authority.is_file():
         for entry in entries:
             entry['field_authority'] = str(authority)
-    write_tiers(output/'preparation.csv', records, fieldnames=PREPARATION_FIELDS)
     packaging_bugs = [record for record in records if record['status'] in ('package_failed', 'pipeline_bug')]
     if packaging_bugs:
         # Preserve every diagnostic, but never publish a partial body set as
         # if packaging failures were backend/JIT decisions to remain native.
-        for name in ('entries.json', 'manifest.json'):
-            (output/name).unlink(missing_ok=True)
-        raise PipelineBug('AOT packaging pipeline bug; see '+str(output/'preparation.csv'))
+        # preparation.csv keeps its time, so make runs census again.
+        write_tiers(output/'preparation-failed.csv', records, fieldnames=PREPARATION_FIELDS)
+        raise PipelineBug('AOT packaging pipeline bug; see '+str(output/'preparation-failed.csv'))
+    write_tiers(output/'preparation.csv', records, fieldnames=PREPARATION_FIELDS)
     (output/'entries.json').write_text(json.dumps(entries, indent=2)+'\n')
     if entries:
         prepare_image(entries, output, frame_reader=frames)

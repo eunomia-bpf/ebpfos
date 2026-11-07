@@ -44,7 +44,8 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
     assert (retained/authority.name).read_bytes() == authority.read_bytes()
     entries[0].pop('field_authority')
     prepare_image(entries, retained)
-    assert not (retained/authority.name).exists()
+    # Without an authority the plan names none; the earlier file is not read.
+    assert 'field-authority.tsv' not in json.loads((retained/'files.json').read_text())
     # Retrying the same plan can select a newly retained compiler object.
     # Replace stale links (including dangling ones) and preserve local inputs.
     staged = retained/'object-0.o'
@@ -615,7 +616,10 @@ def test_packaging_bug_retains_diagnostics_without_publishing_partial_image(tmp_
     with pytest.raises(RuntimeError, match='AOT packaging pipeline bug'):
         prepare(census, tmp_path/'native.o', output, compiler, tmp_path/'unused-codegen')
     assert not (output/'entries.json').exists()
-    assert list(csv.DictReader((output/'preparation.csv').open()))[0]['status'] == 'package_failed'
+    # The diagnostics go to preparation-failed.csv; preparation.csv is not
+    # written, so make runs census again.
+    assert list(csv.DictReader((output/'preparation-failed.csv').open()))[0]['status'] == 'package_failed'
+    assert not (output/'preparation.csv').exists()
     assert 'unrestored native finite pointer result ABI' in (output/'0/package.log').read_text()
 
 
@@ -1061,7 +1065,6 @@ def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path
     providers = tmp_path/'providers.json'
     providers.write_text(json.dumps({'helper':str(output/'7/load.bc')}))
     for _ in range(2):
-        os.link(output/'7/program.o', output/'7/compiled.o')
         prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
                 '/usr/bin/llc-18', reuse_prepared=output,
                 providers=providers, native_symbols=tmp_path/'native-functions.txt')
@@ -1069,7 +1072,6 @@ def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path
         assert any(line.startswith('define ') and '@helper(' in line
                    for line in text.splitlines())
         assert not (output/'7/load.tmp.bc').exists()
-        assert not (output/'7/compiled.o').exists()
     # The same reusable directory also supports a no-change refresh. The
     # first one records what each package was made from, as make needs.
     prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
@@ -1149,7 +1151,8 @@ def test_empty_result_retires_previous_table_chunks(tmp_path, fieldnames):
     write_tiers(path, rows, fieldnames=fieldnames)
     assert list(tmp_path.glob('results-*.csv'))
     write_tiers(path, [], fieldnames=fieldnames)
-    assert not list(tmp_path.glob('results-*.csv'))
+    # Earlier chunks keep only the header: no rows, and nothing is deleted.
+    assert all(chunk.read_text() == 'id,status\n' for chunk in tmp_path.glob('results-*.csv'))
     assert read_tiers(path) == []
     if fieldnames:
         assert path.read_text() == 'id,status\n'

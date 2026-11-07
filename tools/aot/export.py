@@ -16,6 +16,7 @@ import tempfile
 import time
 
 from tools.aot.elf import ELF
+from tools.aot.lower_unit import set_aside
 from tools.aot.jit import config_values, finish
 from tools.aot.sections import load_sections
 from tools.kvm_guest import guest
@@ -45,7 +46,9 @@ def collect(raw, output, native, tool, config, sites=None, constant_pools=None, 
     Path(output).mkdir(parents=True, exist_ok=True)
     previous = Path(output)/'manifest.json'
     retained = json.loads(previous.read_text()) if reuse_programs is not None and previous.is_file() else []
-    previous.unlink(missing_ok=True)
+    # Until this collection finishes the batch has no manifest; the last one
+    # moves aside and nothing is deleted.
+    set_aside(previous)
     if labels:
         def relabel(values):
             return {labels[int(key.removeprefix('entry-'))]: value for key, value in (values or {}).items()}
@@ -458,7 +461,7 @@ def main():
         try:
             export_units(files, args)
         except BaseException:
-            (args.output/'manifest.json').unlink(missing_ok=True)
+            set_aside(args.output/'manifest.json')
             raise
         timing['guest_seconds'] = time.monotonic() - before
     before = time.monotonic()

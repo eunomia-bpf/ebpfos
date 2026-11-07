@@ -54,8 +54,12 @@ def extract(tree, units_tool, native, modules, jobs):
                     rows.append(dict(row, name=name, module=index))
     names = {row['name'] for row in rows}
     removed = [path for path in sources.glob('*.bc') if path.stem not in names]
+    # A unit no longer in the image moves out of the unit set into removed/;
+    # nothing is deleted.
+    if removed:
+        (sources/'removed').mkdir(exist_ok=True)
     for path in removed:
-        path.unlink()
+        os.replace(path, sources/'removed'/path.name)
     rows.sort(key=lambda row: row['name'])
     write_if_changed(sources/'ids.json', json.dumps(ids, indent=1, sort_keys=True)+'\n')
     write_if_changed(sources/'index.json', json.dumps(rows, indent=1)+'\n')

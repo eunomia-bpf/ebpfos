@@ -37,7 +37,7 @@ def sync(tree, kernel):
             signatures[name] = None
     state = dict(kernel=str(kernel), head=head, dirty=signatures)
     destination.mkdir(parents=True, exist_ok=True)
-    command = ['rsync', '-rlc']
+    command = ['rsync', '-rlcp']
     if previous.get('kernel') != str(kernel):
         # Adopt the existing rsync tree once. Subsequent syncs only inspect
         # Git's changed paths; no generated build output is removed.
@@ -55,14 +55,9 @@ def sync(tree, kernel):
             if source.exists() or source.is_symlink():
                 present.append(name)
             elif target.exists() or target.is_symlink():
-                target.unlink()
-                parent = target.parent
-                while parent != destination:
-                    try:
-                        parent.rmdir()
-                    except OSError:
-                        break
-                    parent = parent.parent
+                aside = tree/'raw/kernel-removed'/head/name
+                aside.parent.mkdir(parents=True, exist_ok=True)
+                os.replace(target, aside)
         if present:
             subprocess.run([*command, '--from0', '--files-from=-', str(kernel)+'/',
                             str(destination)+'/'], input=b''.join(os.fsencode(name)+b'\0'

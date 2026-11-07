@@ -60,10 +60,8 @@ def prepare(inputs, names_tool, bindings, jobs=4, *, codegen=None, bindings_path
     (inputs/'entries.json').write_text(json.dumps(updated, indent=2)+'\n')
     (inputs/'pools.json').write_text(json.dumps({entry['object']: entry['constant_pool']
         for entry in updated if entry.get('constant_pool')}, indent=2)+'\n')
-    # These are generated plan aliases. A prior retained preparation may have
-    # materialized them while retiring an older input tree.
-    for path in inputs.glob('object-*.o'):
-        path.unlink()
+    # Plan aliases are replaced in one rename by prepare_image; an alias of a
+    # removed unit stays and nothing names it.
     prepare_image(updated, inputs, frame_reader=frames)
     prepare_export(inputs, inputs/'export')
 
