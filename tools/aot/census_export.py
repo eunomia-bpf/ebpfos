@@ -248,9 +248,10 @@ def main():
     parser.add_argument('--collect-only', action='store_true')
     parser.add_argument('--resume', action='store_true',
                         help='finish completed guest outputs and run only unfinished batches')
+    parser.add_argument('--jit-inputs', type=Path, nargs='*',
+                        help='persistent tree: JIT engine inputs invalidate every load tier')
     parser.add_argument('--verifier-inputs', type=Path, nargs='*',
-                        help='persistent tree: rerun a batch only when its objects, the loader '
-                             'or these files are newer than its receipt')
+                        help='persistent tree: verifier changes reload only previously verified objects')
     args = parser.parse_args()
     if min(args.batch_size, args.memory_mib, args.timeout_seconds) <= 0:
         parser.error('batch size, memory and timeout must be positive')

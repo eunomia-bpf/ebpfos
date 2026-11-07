@@ -275,6 +275,7 @@ def reload_plan(files, args):
     pools = pool_labels({name: str(path) for name, path in files.items()},
                         json.loads(args.constant_pools.read_text()) if args.constant_pools else {})
     verifier = input_times(args.verifier_inputs)
+    jit = input_times(getattr(args, 'jit_inputs', None) or [])
     collection = input_times([args.objtool, Path(__file__).with_name('jit.py')])
     collection_changed = (collection != old['collection'] if old else
                           any(value > stamp for value in collection.values()))
@@ -300,10 +301,16 @@ def reload_plan(files, args):
                 all(value <= stamp for value in times.values()))
         changed_verifier = (previous.get('verifier') != verifier if previous else
                             any(value > stamp for value in verifier.values()))
-        if not same or (tier == 'verified' and changed_verifier):
+        # Old object receipts recorded the containing engine archives. Use
+        # that object's epoch: another object's later export is no evidence
+        # that this object's JIT body was refreshed.
+        jit_stamp = max(previous.get('verifier', {}).values(), default=0) if previous else stamp
+        changed_jit = (previous['jit'] != jit if previous and 'jit' in previous else
+                       any(value > jit_stamp for value in jit.values()))
+        if not same or changed_jit or (tier == 'verified' and changed_verifier):
             pending.append(index)
-        objects[name] = previous if previous and index not in pending else dict(
-            program=label, plan=row, inputs=times, verifier=verifier)
+        objects[name] = dict(previous, jit=jit) if previous and index not in pending else dict(
+            program=label, plan=row, inputs=times, verifier=verifier, jit=jit)
     reuse = [] if collection_changed else [label for i, label in enumerate(labels) if i not in pending]
     return dict(pending=pending, labels=labels, reuse=reuse,
                 state=dict(objects=objects, collection=collection),

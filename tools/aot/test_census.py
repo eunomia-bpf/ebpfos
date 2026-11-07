@@ -157,7 +157,8 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
                     keep = set(labels) - {labels[i] for i in pending}
                     kept = [row for row in csv_rows(raw/'objects/loads.csv.gz') if row['program'] in keep]
             fresh = [dict(function=planned[i].split('\t')[2], program=labels[i],
-                          tier='trusted' if planned[i].split('\t')[2] == 'trusted_fixture' else 'verified')
+                          tier={'trusted_fixture':'trusted', 'native_fixture':'native',
+                                'failed_fixture':'pipeline_bug'}.get(planned[i].split('\t')[2], 'verified'))
                      for i in pending]
             (raw/'objects/loads.csv.gz').write_bytes(gzip.compress((
                 'function,tier,program\n'+''.join(row['function']+','+row['tier']+','+row['program']+'\n'
@@ -360,6 +361,57 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         adopted = json.loads((options['run']/'batch-000/verdicts.json').read_text())['objects']
         assert {entry['program'] for entry in adopted.values()} == {'entry-0','entry-1'}
         assert all(entry['tier'] == 'trusted' for entry in adopted.values())
+
+        # JIT code changes invalidate all attempted tiers, while a verifier
+        # edit still reloads only verified programs and a no-op writes nothing.
+        jit = tmp_path/'core.o'; jit.write_bytes(b'original JIT')
+        engine = dict(mixed)
+        engine_rows = []
+        for number, function in enumerate(('verified_fixture', 'trusted_fixture',
+                                            'native_fixture', 'failed_fixture')):
+            name = f'object-0_{number}.o'
+            path = tmp_path/name; path.write_bytes(b'engine fixture')
+            engine[name] = str(path)
+            engine_rows.append('\t'.join([name, function, function, *row[3:]]))
+        engine_plan = tmp_path/'engine.tsv'; engine_plan.write_text('\n'.join(engine_rows)+'\n')
+        engine['image.tsv'] = str(engine_plan)
+        supplied = tmp_path/'engine.json'; supplied.write_text(json.dumps(engine))
+        options.update(files=supplied, output=tmp_path/'engine-batches', run=tmp_path/'engine-logs',
+                       verifier_inputs=[verifier], jit_inputs=[jit])
+        submitted.clear()
+        census_export.run(SimpleNamespace(**options))
+        assert submitted == [[0, 1, 2, 3]]
+        submitted.clear()
+        verifier.write_bytes(b'verifier-only edit')
+        census_export.run(SimpleNamespace(**options))
+        assert submitted == [[0]]
+        submitted.clear()
+        # Migrate old per-object receipts after a sibling has loaded later.
+        # A batch-wide export timestamp cannot certify a retained JIT body.
+        state = options['run']/'batch-000/verdicts.json'
+        old_state = json.loads(state.read_text())
+        for entry in old_state['objects'].values():
+            entry.pop('jit')
+        state.write_text(json.dumps(old_state)+'\n')
+        jit.write_bytes(b'changed JIT')
+        raw_stamp = options['run']/'batch-000/run/export.rc.gz'
+        later = jit.stat().st_mtime_ns + 1_000_000
+        os.utime(raw_stamp, ns=(later, later))
+        census_export.run(SimpleNamespace(**options))
+        assert submitted == [[0, 1, 2, 3]]
+        submitted.clear()
+        jit.write_bytes(b'another JIT edit')
+        census_export.run(SimpleNamespace(**options))
+        assert submitted == [[0, 1, 2, 3]]
+        submitted.clear()
+        snapshot = {str(path): (path.read_bytes(), path.stat().st_mtime_ns)
+                    for folder in (options['output'], options['run'])
+                    for path in folder.rglob('*') if path.is_file()}
+        census_export.run(SimpleNamespace(**options))
+        assert not submitted
+        assert snapshot == {str(path): (path.read_bytes(), path.stat().st_mtime_ns)
+                            for folder in (options['output'], options['run'])
+                            for path in folder.rglob('*') if path.is_file()}
 
 
 def test_current_source_results_feed_the_existing_aot_packager(tmp_path):

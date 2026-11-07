@@ -101,17 +101,18 @@ $(IN)/prepared/pools.json: $(IN)/prepared/preparation.csv $(RAW)/bindings.log $(
 # load stays native, and B runs on what A exported. A verdict depends on the
 # object, the loader and the kernel's verifier and JIT, not on the rest of the
 # kernel. Each object's input times and last tier select its reload: a
-# verifier edit reloads verified objects; trusted JIT outputs stay made.
-VERIFIER := $(wildcard $(T)/build/kernel/bpf/built-in.a $(T)/build/arch/x86/net/built-in.a)
+# verifier edit reloads verified objects; a JIT edit retries every tier.
+VERIFIER := $(wildcard $(T)/build/kernel/bpf/built-in.a)
+JIT := $(wildcard $(T)/build/kernel/bpf/core.o $(T)/build/arch/x86/net/*.o)
 export: $(IN)/export/manifest.json
-$(IN)/export/manifest.json: $(IN)/prepared/pools.json $(IN)/exporter/image_export $(VERIFIER) $(IN)/native.o \
+$(IN)/export/manifest.json: $(IN)/prepared/pools.json $(IN)/exporter/image_export $(VERIFIER) $(JIT) $(IN)/native.o \
     tools/aot/export.py tools/aot/census_export.py tools/aot/jit.py
 	$(PYTHON) -m tools.aot.census_export --files $(IN)/prepared/export/files.json \
 	  --constant-pools $(IN)/prepared/pools.json --driver $(IN)/exporter/image_export \
 	  --kernel-image $(IN)/native.bzImage --run $(RAW)/verification-kvm --output $(IN)/export \
 	  --native $(IN)/native.o --objtool $(T)/build/tools/objtool/objtool \
 	  --config $(T)/kernel.config --source-config $(T)/kernel.config \
-	  --verifier-inputs $(VERIFIER) \
+	  --verifier-inputs $(VERIFIER) --jit-inputs $(JIT) \
 	  || test -f $@
 	touch $@
 
