@@ -1599,3 +1599,9 @@ Recorded 2026-11-06. The archived rung 1 A pass was a Native49/AOT51 cohort on a
 > 应该清理掉, 然后统一用生成的?
 
 Recorded 2026-11-06. None of them is current: they are private inputs of lanes from before the one-version decision (old live-AOT and demo images, old link builds, old per-rung cohorts; link-inputs already says RETIRED). FUNC had borrowed retained images for function checks because the current version had no complete image yet; those results are rechecked on the image of rung 1 run 351. All jobs and checks now take inputs only from the store and the repository, and the old directories are archived on um760 and removed.
+
+> 看看情况?
+
+> 最多 3 个 lane 现在, 都在本地跑吧
+
+Recorded 2026-11-07. Three lanes, all on the coordinator's Windows machine through assistant: REPRO (pipeline, rung runs, and the full suites that TEST ran), FUNC (function rows), ABISECT (A failure classes). TEST stops; the Workspace lane loops stop. This replaces the 11-06 rule that at least one lane runs in the Workspace.
