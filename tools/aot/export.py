@@ -307,6 +307,10 @@ def reload_plan(files, args):
         jit_stamp = max(previous.get('verifier', {}).values(), default=0) if previous else stamp
         changed_jit = (previous['jit'] != jit if previous and 'jit' in previous else
                        any(value > jit_stamp for value in jit.values()))
+        # A stopped load stays recorded until its object, the verifier or the
+        # JIT changes: the stalls seen so far repeat on the same objects, and
+        # retrying them would add their full time limit to every run (audit
+        # 2026-11-07 F26, decided).
         if not same or changed_jit or (tier == 'verified' and changed_verifier):
             pending.append(index)
         objects[name] = dict(previous, jit=jit) if previous and index not in pending else dict(

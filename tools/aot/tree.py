@@ -100,16 +100,17 @@ def inventory(tree):
                        check=True, stdout=subprocess.DEVNULL)
 
 
-def recipe(tree, rung, jobs):
+def recipe(tree, rung, jobs, workload_path=None):
     """The B recipe that tools.eval.measure links and boots, as tools/aot/rung.py writes it."""
     inputs, kernel, exported = tree/'inputs', tree/'kernel', tree/'inputs/export'
     level = LEVELS.index(rung)+1
+    workload_path = workload_path or ROOT/'experiments/aot/a3d'/('rung'+str(level))/'config.json'
     block = inputs/'virtio-block.raw'
     if not block.is_file():
         with block.open('wb') as stream:
             stream.write(b'EBPFOS rung 1 virtio block\n')
             stream.truncate(1048576)
-    workload = json.loads((ROOT/'experiments/aot/a3d'/('rung'+str(level))/'config.json').read_text())
+    workload = json.loads(Path(workload_path).read_text())
     workload['extra_qemu_args'] = [arg.replace('/workspaces/rung1-inputs/virtio-block.raw', str(block))
                                    for arg in workload['extra_qemu_args']]
     if workload.get('filesystem_image_setup') or 'native-subsystems' in workload.get('files', {}):
@@ -148,13 +149,14 @@ def main():
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--kernel', type=Path, default=ROOT/'kernel')
     parser.add_argument('--rung', default='01-minimal')
+    parser.add_argument('--workload', type=Path, help="the rung's workload; default experiments/aot/a3d/rungN/config.json")
     parser.add_argument('--jobs', type=int, default=16)
     args = parser.parse_args()
     tree = args.tree.resolve()
     if args.step == 'sync':
         sync(tree, args.kernel)
     elif args.step == 'recipe':
-        recipe(tree, args.rung, args.jobs)
+        recipe(tree, args.rung, args.jobs, args.workload)
     else:
         {'roles': roles, 'callable': callable_symbols, 'inventory': inventory}[args.step](tree)
 

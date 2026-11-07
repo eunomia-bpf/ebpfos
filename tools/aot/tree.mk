@@ -20,6 +20,9 @@
 
 PYTHON ?= python3
 JOBS ?= 16
+# The rung and its workload; the recipe depends on both (audit 2026-11-07 F28).
+RUNG ?= 01-minimal
+WORKLOAD ?= experiments/aot/a3d/rung$(patsubst 0%,%,$(firstword $(subst -, ,$(RUNG))))/config.json
 KERNEL ?= kernel
 IN := $(T)/inputs
 RAW := $(T)/raw
@@ -140,8 +143,8 @@ $(IN)/export/bound-manifest.json: $(IN)/export/manifest.json $(IN)/native.o $(C)
 
 $(IN)/export/batches.json: $(IN)/export/manifest.json ;
 
-$(IN)/measurement.json: $(IN)/export/bound-manifest.json $(IN)/inventory.stamp $(IN)/export/batches.json tools/aot/tree.py
-	$(PYTHON) -m tools.aot.tree recipe --tree $(T) --jobs $(JOBS)
+$(IN)/measurement.json: $(IN)/export/bound-manifest.json $(IN)/inventory.stamp $(IN)/export/batches.json tools/aot/tree.py $(WORKLOAD)
+	$(PYTHON) -m tools.aot.tree recipe --tree $(T) --jobs $(JOBS) --rung $(RUNG) --workload $(WORKLOAD)
 	touch $@
 
 # B: link the AOT image and compare its boot with native. A boot is an
