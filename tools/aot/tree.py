@@ -122,7 +122,10 @@ def recipe(tree, rung, jobs):
                         status=subprocess.check_output(['git', 'status', '--porcelain'], cwd=path, text=True))
              for name, path in (('repository', ROOT), ('kernel', ROOT/'kernel'))}
     write_if_changed(tree/'raw/source-state.json', json.dumps(state, indent=2)+'\n')
-    records = [str(p) for p in sorted(exported.glob('batch-*/objects/functions.csv'))]
+    active = json.loads((exported/'batches.json').read_text()) if (exported/'batches.json').is_file() else \
+        sorted(path.parent.parent.name for path in exported.glob('batch-*/objects/functions.csv'))
+    records = [str(exported/label/'objects/functions.csv') for label in active
+               if (exported/label/'objects/functions.csv').is_file()]
     result = dict(staged=True, measurement_rung=rung,
                   definitions=[str(inputs/'inventory'/str(i)/'functions.tsv') for i in range(len(modules(tree)))],
                   census=str(tree/'units'), native_vmlinux=str(inputs/'native.vmlinux'),

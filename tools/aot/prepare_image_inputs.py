@@ -24,11 +24,15 @@ def prepare_entry(entry, bindings, *, codegen, bindings_path=None):
     source = Path(entry['object'])
     folder = source.parent
     obj, sidecar, record = folder/'bound.o', folder/'constants.o', folder/'bound.json'
-    inputs = [folder/'load.bc', source, Path(codegen), *([Path(bindings_path)] if bindings_path else [])]
+    code = [Path(__file__), Path(__file__).with_name('bind_koperations.py'),
+            Path(__file__).with_name('constant_pools.py')]
+    inputs = [folder/'load.bc', source, Path(codegen), *code, *([Path(bindings_path)] if bindings_path else [])]
+    # The pool mapping comes from this object alone, never from an earlier
+    # entry (audit 2026-11-07 F23).
+    entry = {key: value for key, value in entry.items() if key != 'constant_pool'}
     if record.is_file() and obj.is_file() and all(
             path.stat().st_mtime <= record.stat().st_mtime for path in inputs):
         return {**entry, **json.loads(record.read_text())}
-    record.unlink(missing_ok=True)
     # Target IDs and pool names are re-emitted from the retained load.bc.
     # The existing BPF object is never an input to this binding step.
     with_pools, bound, constants = folder/'pools.tmp.o', folder/'bound.tmp.o', folder/'constants.tmp.o'

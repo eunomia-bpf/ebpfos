@@ -111,6 +111,9 @@ def _install(binary, output):
         temporary = Path(stream.name)
     try:
         shutil.copy2(binary, temporary)
+        # Changed bytes take the install time, so make sees a newer tool
+        # than the outputs it made before (audit 2026-11-07 F31).
+        os.utime(temporary)
         os.replace(temporary, output)
     finally:
         temporary.unlink(missing_ok=True)

@@ -85,9 +85,11 @@ def _link_mode(work, mode=None):
 
 
 def _refresh(source, target):
-    """Copy only when the source is newer, as make would; an unchanged target keeps its time."""
+    """Copy unless the target is this source's copy (copy2 keeps the time), so
+    an unchanged target keeps its time and any other source is copied, older
+    ones too (audit 2026-11-07 F31)."""
     source, target = Path(source), Path(target)
-    if (target.is_file() and target.stat().st_mtime >= source.stat().st_mtime
+    if (target.is_file() and target.stat().st_mtime_ns == source.stat().st_mtime_ns
             and target.stat().st_size == source.stat().st_size):
         return
     shutil.copy2(source, target)

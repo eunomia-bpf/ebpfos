@@ -264,7 +264,8 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         if native_symbols is None:
             native_symbols = default_symbols
         if compilation.is_file() and not reuse_lowered:
-            inputs = Inputs(census, native_symbols, providers, (compiler, codegen, type_btf))
+            code = [Path(__file__), Path(__file__).parents[2]/'runtime/link/pipeline.py']
+            inputs = Inputs(census, native_symbols, providers, (compiler, codegen, type_btf, *code))
     with thread_map(package, selected, jobs=jobs) as packaged:
         results = list(packaged)
     records = [dict(id=row['id'], function=row['function'],

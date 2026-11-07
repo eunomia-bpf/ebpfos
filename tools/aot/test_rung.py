@@ -389,7 +389,7 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
                 (unit/name).write_bytes(name.encode())
         elif executing_stage == 'prepare':
             assert (unit/'source.bc').exists() and (unit/'lowered.bc').exists()
-            assert not (unit/'program.o').exists()
+            # The compile stage keeps its object: nothing is deleted to rebuild it.
             prepared.mkdir(parents=True)
             (prepared/'source.bc').hardlink_to(unit/'lowered.bc')
             (prepared/'load.bc').write_bytes(b'packaged original bindings')

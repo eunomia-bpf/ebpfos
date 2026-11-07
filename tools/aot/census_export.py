@@ -159,6 +159,10 @@ def _run(args):
         groups = {}
         for index, number in enumerate(numbers):
             groups.setdefault((int(number[1]) if numbered else index) // args.batch_size, []).append(index)
+        # The active batches; folders of batches that no longer exist stay
+        # untouched and out of the evidence (audit 2026-11-07 F25).
+        write_if_changed(args.output/'batches.json',
+                         json.dumps([f'batch-{key:03d}' for key in sorted(groups)])+'\n')
         futures = {executor.submit(batch, f'batch-{key:03d}', indices): f'batch-{key:03d}'
                    for key, indices in sorted(groups.items())}
         results = []

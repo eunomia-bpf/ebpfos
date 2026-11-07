@@ -90,7 +90,11 @@ $(IN)/native-callable-symbols.txt: $(RAW)/native-symbols.log $(RAW)/native-entry
 	$(PYTHON) -m tools.aot.tree callable --tree $(T)
 	touch $@
 
-$(IN)/prepared/preparation.csv: $(T)/units/compilation.json $(wildcard $(T)/units/*/lowered.bc) $(IN)/native.o $(IN)/native.btf $(IN)/native-callable-symbols.txt $(C)/census-unit $(C)/bpf-codegen
+# Each step also depends on its own code (audit 2026-11-07 F05).
+CENSUS_CODE := tools/aot/census.py tools/aot/sections.py tools/aot/reemit.py runtime/link/pipeline.py
+POOLS_CODE := tools/aot/prepare_image_inputs.py tools/aot/bind_koperations.py tools/aot/constant_pools.py \
+  tools/aot/frames.py tools/aot/prepare.py runtime/link/image.py
+$(IN)/prepared/preparation.csv: $(T)/units/compilation.json $(wildcard $(T)/units/*/lowered.bc) $(IN)/native.o $(IN)/native.btf $(IN)/native-callable-symbols.txt $(C)/census-unit $(C)/bpf-codegen $(CENSUS_CODE)
 	$(PYTHON) -m tools.aot.census --census $(T)/units --native $(IN)/native.o --output $(IN)/prepared \
 	  --compiler $(C)/census-unit --codegen $(C)/bpf-codegen --jobs $(JOBS) \
 	  --native-symbols $(IN)/native-callable-symbols.txt \
@@ -102,7 +106,7 @@ $(RAW)/bindings.log: $(IN)/native.vmlinux $(C)/koperation-ids
 	$(C)/koperation-ids $(IN)/native.vmlinux $(IN)/native.vmlinux > $@.new
 	cmp -s $@.new $@ || mv $@.new $@
 
-$(IN)/prepared/pools.json: $(IN)/prepared/preparation.csv $(RAW)/bindings.log $(C)/constant-names $(C)/bpf-codegen
+$(IN)/prepared/pools.json: $(IN)/prepared/preparation.csv $(RAW)/bindings.log $(C)/constant-names $(C)/bpf-codegen $(POOLS_CODE)
 	$(PYTHON) -m tools.aot.prepare_image_inputs --inputs $(IN)/prepared --names-tool $(C)/constant-names \
 	  --bindings $(RAW)/bindings.log --codegen $(C)/bpf-codegen --jobs $(JOBS)
 	touch $@
@@ -130,11 +134,13 @@ $(IN)/inventory.stamp: $(IN)/source-modules.json $(IN)/linked-ir.bc $(C)/split
 	$(PYTHON) -m tools.aot.tree inventory --tree $(T)
 	touch $@
 
-$(IN)/export/bound-manifest.json: $(IN)/export/manifest.json $(IN)/native.o $(C)/census-unit
+$(IN)/export/bound-manifest.json: $(IN)/export/manifest.json $(IN)/native.o $(C)/census-unit tools/aot/capture_sites.py
 	$(PYTHON) -m tools.aot.capture_sites --native $(IN)/native.o --prepared $(IN)/prepared \
 	  --manifest $(IN)/export/manifest.json --compiler $(C)/census-unit --output $@
 
-$(IN)/measurement.json: $(IN)/export/bound-manifest.json $(IN)/inventory.stamp
+$(IN)/export/batches.json: $(IN)/export/manifest.json ;
+
+$(IN)/measurement.json: $(IN)/export/bound-manifest.json $(IN)/inventory.stamp $(IN)/export/batches.json tools/aot/tree.py
 	$(PYTHON) -m tools.aot.tree recipe --tree $(T) --jobs $(JOBS)
 	touch $@
 

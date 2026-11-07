@@ -187,7 +187,7 @@ def separate_function_sections(image, selected, decoder=None):
         by_name.setdefault(name, []).append((index, section, offset, size))
         by_section.setdefault(section, []).append((index, name, offset, size))
     groups = {}
-    for name in selected:
+    for name in sorted(selected):
         choices = by_name.get(name, ())
         if len(choices) != 1:
             continue  # The replacement's ordinary symbol resolution reports it.
@@ -201,7 +201,7 @@ def separate_function_sections(image, selected, decoder=None):
     original_data = [section.data for section in original_sections]
     records = [(rel, relocations(rel)) for rel in original_sections if rel.header[1] == 4]
     ranges, translations, branches, fields = {}, {}, {}, {}
-    for section, bodies in groups.items():
+    for section, bodies in sorted(groups.items()):
         code = image.sections[section]
         ranges[section] = []
         for start, (name, size) in sorted(bodies.items()):
