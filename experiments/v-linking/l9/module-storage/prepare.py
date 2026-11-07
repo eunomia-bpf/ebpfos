@@ -1,5 +1,6 @@
 """Prepare and exercise BTF publication in the persistent configuration tree."""
 import argparse
+from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
@@ -56,12 +57,21 @@ def main():
     encoder = Path(state['encoder'])
     os.environ['PAHOLE_BINARY'] = str(encoder)
     def check():
+        raw = out/'kvm'/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
         return subprocess.call([sys.executable, '-m', 'pytest', '--guest',
-            '--kernel-image='+str(native/'native.bzImage'), '--guest-results='+str(out/'kvm'),
-            '--junitxml='+str(out/'kvm.xml'), '-q',
+            '--kernel-image='+str(native/'native.bzImage'), '--guest-results='+str(raw),
+            '--junitxml='+str(raw/'junit.xml'), '-q',
             'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[constant_results]'],
             cwd=ROOT, env={**os.environ, 'RT_CONSTANT_RESULT_INPUTS':str(out),
                 'RT_NATIVE_PAHOLE':str(ROOT/'scripts/pahole-globals.sh')})
+    library = toolchain.path('libbpf')
+    run(out, 'controller', ['clang-18', '-O2', '-static', '-pthread',
+        '-I'+str(ROOT/'kernel/tools/lib'), '-I'+str(library.parent.parent/'uapi'),
+        '-I'+str(source/'include/uapi'),
+        ROOT/'runtime/tests/generated_operations_check.c',
+        ROOT/'runtime/link/component_version.c', ROOT/'runtime/link/entry_bpf.c',
+        ROOT/'runtime/link/kernel_rule.c', ROOT/'runtime/link/cgroup_rule.c',
+        library, '-lelf', '-lz', '-lzstd', '-o', out/'controller'])
     if args.check_only:
         return check()
     producer = out/'producer.json'
@@ -141,13 +151,6 @@ def main():
         native_image=model, image_btf=model, jobs=args.jobs,
         changed_members=['v_ops_constant_result'],
         environment={'EBPFOS_TYPE_BTF':str(model)})
-    library = toolchain.path('libbpf')
-    run(out, 'controller', ['clang-18', '-O2', '-static', '-pthread',
-        '-I'+str(ROOT/'kernel/tools/lib'), '-I'+str(library.parent.parent/'uapi'),
-        '-I'+str(source/'include/uapi'),
-        ROOT/'runtime/tests/operations_entry_check.c', ROOT/'runtime/link/entry_bpf.c',
-        ROOT/'runtime/link/kernel_rule.c', ROOT/'runtime/link/cgroup_rule.c',
-        library, '-lelf', '-lz', '-lzstd', '-o', out/'controller'])
     print(json.dumps(dict(inputs=str(out), native=str(native/'native.bzImage'), sdk=str(build))))
     if args.check:
         return check()
