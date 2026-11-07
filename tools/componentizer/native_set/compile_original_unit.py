@@ -126,6 +126,12 @@ def frontend_command(build, command, output, *, source=None, source_root=None,
                      preserve_identity=False):
     """Replay the configured optimized Source frontend with its path identity."""
     argv = configured_command(build, command)
+    # The replay chooses an IR output elsewhere. Clang's saved preprocessing
+    # intermediate would move the compile-unit filename beside that output,
+    # breaking its identity with the actual Kbuild provider's DWARF unit.
+    argv = [argument for argument in argv
+            if argument not in ("-save-temps", "--save-temps") and
+            not argument.startswith(("-save-temps=", "--save-temps="))]
     if source_root is not None:
         relocated, argv = relocate_source_command(build, argv, argv, source_root,
                                                   preserve_identity=preserve_identity)
