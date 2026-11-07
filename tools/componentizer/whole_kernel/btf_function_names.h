@@ -3,7 +3,6 @@
 #pragma once
 #include "../debug_linkage.h"
 #include "llvm/IR/Module.h"
-#include <map>
 namespace wk {
 inline std::string btfFunctionName(llvm::StringRef symbol) {
   std::string name = "__wk_btf_";
@@ -13,17 +12,6 @@ inline std::string btfFunctionName(llvm::StringRef symbol) {
   }
   return name;
 }
-inline void renameBtfFunction(llvm::Function &function, const std::string &name) {
-    auto *scope = function.getSubprogram();
-    auto *revised = llvm::DISubprogram::getDistinct(function.getContext(),
-        scope->getScope(), name, name, scope->getFile(), scope->getLine(),
-        scope->getType(), scope->getScopeLine(), scope->getContainingType(),
-        scope->getVirtualIndex(), scope->getThisAdjustment(), scope->getFlags(),
-        scope->getSPFlags(), scope->getUnit(), scope->getTemplateParams(),
-        scope->getDeclaration(), nullptr, scope->getThrownTypes(),
-        scope->getAnnotations(), scope->getTargetFuncName());
-    ebpfos::rebaseDebugSubprogram(function, revised);
-}
 inline bool nameBtfFunctions(llvm::Module &module, bool nativeExports = false) {
   bool changed = false;
   for (llvm::Function &function : module) {
@@ -31,7 +19,14 @@ inline bool nameBtfFunctions(llvm::Module &module, bool nativeExports = false) {
     if (function.isDeclaration() || !scope || (nativeExports && function.hasLocalLinkage())) continue;
     std::string name = nativeExports ? function.getName().str() : btfFunctionName(function.getName());
     if (scope->getName() == name && scope->getLinkageName() == name) continue;
-    renameBtfFunction(function, name);
+    auto *revised = llvm::DISubprogram::getDistinct(module.getContext(),
+        scope->getScope(), name, name, scope->getFile(), scope->getLine(),
+        scope->getType(), scope->getScopeLine(), scope->getContainingType(),
+        scope->getVirtualIndex(), scope->getThisAdjustment(), scope->getFlags(),
+        scope->getSPFlags(), scope->getUnit(), scope->getTemplateParams(),
+        scope->getDeclaration(), nullptr, scope->getThrownTypes(),
+        scope->getAnnotations(), scope->getTargetFuncName());
+    ebpfos::rebaseDebugSubprogram(function, revised);
     changed = true;
   }
   return changed;
@@ -40,20 +35,28 @@ inline bool nameBtfFunctions(llvm::Module &module, bool nativeExports = false) {
 // linker gives them distinct names, but the BTF names each unit gave them can
 // collide, and the JIT names a call target by its BTF name (tree B run of
 // 2026-11-07: one program held 25 different _printk.ebpfos.va.0). Colliding
-// local functions take their distinct IR names.
+// local functions take their distinct IR names. Appended here so the earlier
+// definitions, and the tools that use only them, keep their bytes.
 inline bool distinctBtfFunctions(llvm::Module &module) {
-  std::map<std::string, unsigned> uses;
+  llvm::StringMap<unsigned> uses;
   for (llvm::Function &function : module)
     if (auto *scope = function.getSubprogram(); scope && !function.isDeclaration())
-      ++uses[scope->getName().str()];
+      ++uses[scope->getName()];
   bool changed = false;
   for (llvm::Function &function : module) {
     auto *scope = function.getSubprogram();
     if (function.isDeclaration() || !scope || !function.hasLocalLinkage() ||
-        uses[scope->getName().str()] < 2) continue;
+        uses.lookup(scope->getName()) < 2) continue;
     std::string name = btfFunctionName(function.getName());
     if (scope->getName() == name) continue;
-    renameBtfFunction(function, name);
+    auto *revised = llvm::DISubprogram::getDistinct(module.getContext(),
+        scope->getScope(), name, name, scope->getFile(), scope->getLine(),
+        scope->getType(), scope->getScopeLine(), scope->getContainingType(),
+        scope->getVirtualIndex(), scope->getThisAdjustment(), scope->getFlags(),
+        scope->getSPFlags(), scope->getUnit(), scope->getTemplateParams(),
+        scope->getDeclaration(), nullptr, scope->getThrownTypes(),
+        scope->getAnnotations(), scope->getTargetFuncName());
+    ebpfos::rebaseDebugSubprogram(function, revised);
     changed = true;
   }
   return changed;
