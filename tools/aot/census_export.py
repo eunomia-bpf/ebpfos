@@ -75,10 +75,20 @@ def run(args):
             command.extend(['--constant-pools', str(folder/'pools.json')])
         receipt_path = folder/'receipt.json'
         identity = dict(command=list(command), engine=engine)
+        if args.verifier_inputs is not None:
+            # A persistent tree: the receipt time is the batch's verdict time.
+            # The batch loads again only when an object, frame, the loader or
+            # a verifier input is newer, as make decides for its targets.
+            identity = dict(command=list(command))
         previous = json.loads(receipt_path.read_text()) if receipt_path.exists() else {}
         completed = previous == dict(identity, returncode=0) and (folder/'objects/manifest.json').is_file()
-        collect = args.collect_only or (args.resume and completed)
-        if args.resume and not collect and (args.run/label).exists():
+        if completed and args.verifier_inputs is not None:
+            stamp = receipt_path.stat().st_mtime
+            sources = [Path(path) for name, path in inputs.items() if name != 'image.tsv']
+            sources += [args.driver, *args.verifier_inputs]
+            completed = all(path.stat().st_mtime <= stamp for path in sources if path.exists())
+        collect = args.collect_only or ((args.resume or args.verifier_inputs is not None) and completed)
+        if (args.resume or args.verifier_inputs is not None) and not collect and (args.run/label).exists():
             # A cancelled extraction can contain export.rc before the object
             # files have arrived. Preserve it and run the unfinished guest.
             suffix = 0
@@ -195,6 +205,9 @@ def main():
     parser.add_argument('--collect-only', action='store_true')
     parser.add_argument('--resume', action='store_true',
                         help='finish completed guest outputs and run only unfinished batches')
+    parser.add_argument('--verifier-inputs', type=Path, nargs='*',
+                        help='persistent tree: rerun a batch only when its objects, the loader '
+                             'or these files are newer than its receipt')
     args = parser.parse_args()
     if min(args.batch_size, args.memory_mib, args.timeout_seconds) <= 0:
         parser.error('batch size, memory and timeout must be positive')

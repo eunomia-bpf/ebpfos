@@ -92,14 +92,18 @@ $(IN)/prepared/pools.json: $(IN)/prepared/preparation.csv $(RAW)/bindings.log $(
 	touch $@
 
 # A. Failed loads are listed in export/receipt.json; a function A could not
-# load stays native, and B runs on what A exported.
+# load stays native, and B runs on what A exported. A verdict depends on the
+# object, the loader and the kernel's verifier and JIT, not on the rest of the
+# kernel: census_export reloads only batches with a newer input.
+VERIFIER := $(wildcard $(T)/build/kernel/bpf/built-in.a $(T)/build/arch/x86/net/built-in.a)
 export: $(IN)/export/manifest.json
-$(IN)/export/manifest.json: $(IN)/prepared/pools.json $(IN)/exporter/image_export $(IN)/native.bzImage $(IN)/native.o
+$(IN)/export/manifest.json: $(IN)/prepared/pools.json $(IN)/exporter/image_export $(VERIFIER) $(IN)/native.o
 	$(PYTHON) -m tools.aot.census_export --files $(IN)/prepared/export/files.json \
 	  --constant-pools $(IN)/prepared/pools.json --driver $(IN)/exporter/image_export \
 	  --kernel-image $(IN)/native.bzImage --run $(RAW)/verification-kvm --output $(IN)/export \
 	  --native $(IN)/native.o --objtool $(T)/build/tools/objtool/objtool \
 	  --config $(T)/kernel.config --source-config $(T)/kernel.config \
+	  --verifier-inputs $(VERIFIER) \
 	  || test -f $@
 	touch $@
 
