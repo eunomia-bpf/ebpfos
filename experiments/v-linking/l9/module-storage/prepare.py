@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 from tools import toolchain
 from tools.aot.rung import prepare_tools, shared_native
+from tools.eval.whole_image.rebuild_snapshot import kernel_source
 from tools.componentizer.native_set.compile_original_unit import frontend_command
 from tools.componentizer.whole_kernel.compile_source import compile_source
 from runtime.link.components import Components
@@ -34,7 +35,9 @@ def main():
     else:
         state = json.loads((native_job/'source-state.json').read_text())
         sdk = json.loads((native_job/'build/shared-native.json').read_text())
-    source, build = Path(state['source']), Path(sdk['work'])
+    source = kernel_source(ROOT/'kernel', state['kernel']['tree'])
+    state['source'] = str(source)
+    build = Path(sdk['work'])
     native = Path(sdk['products'])
     encoder = Path(state['encoder'])
     os.environ['PAHOLE_BINARY'] = str(encoder)
