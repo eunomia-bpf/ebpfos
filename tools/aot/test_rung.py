@@ -294,6 +294,34 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
     before = snapshot()
     sync(tree, kernel)
     assert snapshot() == before
+    # One parsed module feeds both workers; the driver keeps stable unit
+    # files and emits no bitcode for units identical to the previous run.
+    from tools.aot.extract_units import extract
+    extractor = toolchain.path('units')
+    ir = tmp_path/'extract.ll'
+    from tools.componentizer.whole_kernel.test_lazy_units import SOURCE
+    source = tmp_path/'extract.c'
+    source.write_text(SOURCE+'\nint first(void) { return 1; }\nint second(void) { return 2; }\n')
+    subprocess.run(['clang-18', '-O1', '-g', '-S', '-emit-llvm', source, '-o', ir], check=True)
+    native = tmp_path/'extract.o'
+    subprocess.run(['clang-18', '-c', ir, '-o', native], check=True)
+    serial = tmp_path/'serial'; serial.mkdir()
+    subprocess.run([extractor, '--input', ir, '--out', serial, '--native-pointer-results'],
+                   capture_output=True, check=True)
+    persistent = tmp_path/'extraction'; persistent.mkdir()
+    extract(persistent, extractor, native, [ir], 2)
+    table = json.loads((persistent/'src/index.json').read_text())
+    retained = {row['function']: persistent/'src'/(row['name']+'.bc') for row in table}
+    for row in table:
+        assert retained[row['function']].read_bytes() == (serial/(row['id']+'.bc')).read_bytes()
+    unchanged = {name: (path.read_bytes(), path.stat().st_mtime_ns) for name,path in retained.items()}
+    extract(persistent, extractor, native, [ir], 2)
+    assert unchanged == {name: (path.read_bytes(), path.stat().st_mtime_ns) for name,path in retained.items()}
+    assert not list((persistent/'src.staging').glob('*/*.bc'))
+    ir.write_text(ir.read_text().replace('ret i32 2', 'ret i32 3'))
+    extract(persistent, extractor, native, [ir], 2)
+    assert (retained['first'].read_bytes(), retained['first'].stat().st_mtime_ns) == unchanged['first']
+    assert retained['second'].read_bytes() != unchanged['second'][0]
     from tools.aot import build
     from tools.eval import measure
     monkeypatch.syspath_prepend(str(rung.ROOT/'tools/eval/whole_image'))

@@ -9,9 +9,7 @@ import csv
 import filecmp
 import json
 import os
-import shutil
 import subprocess
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from tools.aot.lower_unit import runner, write_if_changed
@@ -21,21 +19,15 @@ def extract(tree, units_tool, native, modules, jobs):
     run = runner(tree, native)
     sources, staging = tree/'src', tree/'src.staging'
     sources.mkdir(parents=True, exist_ok=True)
-    # The staging copy is this extraction's own scratch, not a build output.
-    shutil.rmtree(staging, ignore_errors=True)
-
-    def shard(task):
-        index, module, part = task
+    for index, module in enumerate(modules):
         out = staging/str(index)
         out.mkdir(parents=True, exist_ok=True)
-        with (out/f'extract-{part}.log').open('w') as log:
+        with (out/'extract.log').open('w') as log:
             subprocess.run([str(units_tool), '--input', str(module), '--out', str(out),
-                            '--native-pointer-results', '--shard', str(part), '--shards', str(jobs)],
+                            '--native-pointer-results', '--jobs', str(jobs),
+                            '--existing-units', str(sources), '--source-module-index', str(index)],
                            stdout=subprocess.DEVNULL, stderr=log, env=run.environment(), check=True)
 
-    tasks = [(index, module, part) for index, module in enumerate(modules) for part in range(jobs)]
-    with ThreadPoolExecutor(max_workers=jobs) as pool:
-        list(pool.map(shard, tasks))
     # A unit keeps its number for as long as its function exists. Names are
     # module_number, as before: they reach BTF names through constant pools,
     # which accept only identifier characters.
@@ -43,7 +35,7 @@ def extract(tree, units_tool, native, modules, jobs):
     next_id = max(ids.values(), default=-1)+1
     rows, changed = [], 0
     for index, _ in enumerate(modules):
-        for table in sorted((staging/str(index)).glob('functions-*.tsv')):
+        for table in sorted(staging/str(index)/f'functions-{part}.tsv' for part in range(jobs)):
             with table.open() as stream:
                 for row in csv.DictReader(stream, delimiter='\t'):
                     key = f'{index}:{row["function"]}'
@@ -51,7 +43,10 @@ def extract(tree, units_tool, native, modules, jobs):
                         ids[key], next_id = next_id, next_id+1
                     name = f'{index}_{ids[key]}'
                     staged, target = staging/str(index)/(row['id']+'.bc'), sources/(name+'.bc')
-                    if target.is_file() and filecmp.cmp(staged, target, shallow=False):
+                    unchanged = row.pop('unchanged', '0') == '1'
+                    if unchanged:
+                        pass
+                    elif target.is_file() and filecmp.cmp(staged, target, shallow=False):
                         staged.unlink()
                     else:
                         os.replace(staged, target)
@@ -64,7 +59,6 @@ def extract(tree, units_tool, native, modules, jobs):
     rows.sort(key=lambda row: row['name'])
     write_if_changed(sources/'ids.json', json.dumps(ids, indent=1, sort_keys=True)+'\n')
     write_if_changed(sources/'index.json', json.dumps(rows, indent=1)+'\n')
-    shutil.rmtree(staging, ignore_errors=True)
     print(json.dumps(dict(units=len(rows), changed=changed, removed=len(removed))))
 
 

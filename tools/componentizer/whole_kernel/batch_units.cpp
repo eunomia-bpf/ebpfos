@@ -51,6 +51,8 @@
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/ErrorHandling.h"
 #include "llvm/Support/Process.h"
+#include "llvm/Support/JSON.h"
+#include "llvm/Support/MemoryBuffer.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Transforms/IPO/GlobalDCE.h"
 #include "llvm/Transforms/IPO/StripSymbols.h"
@@ -59,10 +61,16 @@
 #include <set>
 #include <fstream>
 #include <sys/resource.h>
+#include <sys/wait.h>
+#include <unistd.h>
+#include <cerrno>
+#include <map>
 using namespace llvm;
 static cl::opt<std::string> Input("input", cl::Required), Out("out", cl::Required);
 static cl::opt<std::string> LinkerMap("linker-map", cl::init(""));
 static cl::opt<unsigned> Shard("shard", cl::init(0)), Shards("shards", cl::init(1));
+static cl::opt<unsigned> Jobs("jobs", cl::init(1)), SourceModule("source-module-index", cl::init(0));
+static cl::opt<std::string> ExistingUnits("existing-units", cl::init(""));
 static cl::opt<unsigned> Limit("limit", cl::init(0));
 static cl::opt<unsigned> Start("start", cl::init(0)), Count("count", cl::init(0));
 static cl::list<unsigned> Select("select", cl::CommaSeparated,
@@ -468,10 +476,51 @@ int main(int argc, char **argv) {
     if (ec) return 1;
     WriteBitcodeToFile(*source, stream); finishOutput(stream);
   }
+  // Parse and prepare the module once, then give each worker a COW view.
+  // LLVM contexts remain process-local; legacy --shard invocations still work.
+  std::map<std::string, std::string> existingUnits;
+  if (!ExistingUnits.empty()) {
+    auto buffer = MemoryBuffer::getFile(ExistingUnits + "/index.json");
+    if (buffer) {
+      auto document = json::parse((*buffer)->getBuffer());
+      if (!document) { logAllUnhandledErrors(document.takeError(), errs()); return 1; }
+      if (auto *rows = document->getAsArray()) for (auto &value : *rows)
+        if (auto *row = value.getAsObject())
+          if (row->getInteger("module") == SourceModule)
+            if (auto name = row->getString("function"))
+              if (auto file = row->getString("name"))
+                existingUnits[name->str()] = ExistingUnits + "/" + file->str() + ".bc";
+    }
+  }
+  if (Jobs > 1 && !Inventory) {
+    SmallVector<pid_t> children;
+    bool worker = false;
+    int result = 0;
+    unsigned base = Shard, stride = Shards;
+    outs().flush(); errs().flush();
+    for (unsigned part = 0; part < Jobs; ++part) {
+      pid_t child = fork();
+      if (child < 0) { errs() << "cannot fork extraction worker\n"; result = 1; break; }
+      if (!child) { Shard = base + part * stride; Shards = stride * Jobs; worker = true; break; }
+      children.push_back(child);
+    }
+    if (!worker) {
+      for (pid_t child : children) {
+        int status = 0;
+        pid_t waited;
+        do { waited = waitpid(child, &status, 0); } while (waited < 0 && errno == EINTR);
+        if (waited < 0 || !WIFEXITED(status)) result = 1;
+        else if (WEXITSTATUS(status)) result = WEXITSTATUS(status);
+      }
+      outs().flush(); errs().flush();
+      sys::Process::Exit(result, /*NoCleanup=*/true);
+    }
+  }
   raw_fd_ostream manifest(Out + "/functions-" + std::to_string(Shard) + ".tsv", ec);
   if (ec) { errs() << ec.message(); return 1; }
   manifest << "id\tfunction\tcallees\tindirect\tassembly\tnative_callees\tnative_entry";
   if(SourceIdentities)manifest << "\tsource_unit";
+  if (!ExistingUnits.empty()) manifest << "\tunchanged";
   manifest << '\n';
   component_link::CodeDependencies dependencies;
   SharedTypeMetadata sharedTypes;
@@ -523,7 +572,10 @@ int main(int argc, char **argv) {
       auto *unit=scope && scope->getUnit()?scope->getUnit()->getFile():nullptr;
       manifest << '\t' << (unit?ebpfos::debugSourcePath(ebpfos::sourceFilePath(unit)):"");
     }
-    manifest << '\n'; manifest.flush();
+    if (ExistingUnits.empty() || Inventory) {
+      if (!ExistingUnits.empty()) manifest << "\t0";
+      manifest << '\n'; manifest.flush();
+    }
     if (Inventory) continue;
     auto unit = std::make_unique<Module>(source->getModuleIdentifier(), context);
     unit->setDataLayout(source->getDataLayout()); unit->setTargetTriple(source->getTargetTriple());
@@ -686,10 +738,29 @@ int main(int argc, char **argv) {
       unit->getOrInsertNamedMetadata("llvm.dbg.cu")->addOperand(description);
     StripDeadDebugInfoPass().run(*unit, analyses);
     
-    raw_fd_ostream stream(Out + "/" + std::to_string(index) + ".bc", ec);
-    if (ec) return 1;
-    if (!writeUnit(*unit, stream)) return 1;
-    stream.close();
+    if (ExistingUnits.empty()) {
+      raw_fd_ostream stream(Out + "/" + std::to_string(index) + ".bc", ec);
+      if (ec) return 1;
+      if (!writeUnit(*unit, stream)) return 1;
+      stream.close();
+    } else {
+      SmallVector<char, 0> bytes;
+      raw_svector_ostream encoded(bytes);
+      if (!writeUnit(*unit, encoded)) return 1;
+      bool unchanged = false;
+      auto found = existingUnits.find(root.getName().str());
+      if (found != existingUnits.end()) {
+        auto previous = MemoryBuffer::getFile(found->second);
+        unchanged = previous && (*previous)->getBuffer() == StringRef(bytes.data(), bytes.size());
+      }
+      if (!unchanged) {
+        raw_fd_ostream stream(Out + "/" + std::to_string(index) + ".bc", ec);
+        if (ec) return 1;
+        stream.write(bytes.data(), bytes.size());
+        stream.close();
+      }
+      manifest << '\t' << unsigned(unchanged) << '\n'; manifest.flush();
+    }
     outs() << index << '\n'; outs().flush();
   }
   // Deleted native source bodies still have original names in NativeSet's
@@ -710,7 +781,10 @@ int main(int argc, char **argv) {
       if ((Limit && index >= Limit) || index < Start || (Count && index - Start >= Count) || index % Shards != Shard) continue;
       if (!Select.empty() && !llvm::is_contained(Select,index)) continue;
       if (!selectedFunctions.empty() && !selectedFunctions.count(name->getString().str())) continue;
-      manifest<<index<<'\t'<<name->getString()<<"\t\t0\t0\t\t"<<symbol->getString()<<'\n';
+      manifest<<index<<'\t'<<name->getString()<<"\t\t0\t0\t\t"<<symbol->getString();
+      if (SourceIdentities) manifest << '\t';
+      if (!ExistingUnits.empty()) manifest << "\t0";
+      manifest << '\n';
     }
   }
   rusage usage{};
