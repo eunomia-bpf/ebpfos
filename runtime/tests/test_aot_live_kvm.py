@@ -35,7 +35,8 @@ def test_source_live_replace(request, tmp_path, mode):
     image_name = 'aot' if mode.startswith('aot') else 'native'
     image = Path(rung[image_name+'_image']) if configured else inputs/(image_name+'.bzImage')
     files = {'fixture.ko': inputs/'fixture.ko', **rung.get('files', {})}
-    kernel_build = document.get('kernel_work')
+    link = document.get('link', {})
+    kernel_build = document.get('kernel_work') or link.get('work')
     if kernel_build:
         module = tmp_path/'observer'
         module.mkdir()
@@ -44,15 +45,16 @@ def test_source_live_replace(request, tmp_path, mode):
         (module/'Makefile').write_text('obj-m := entry_link_fixture.o'+chr(10))
         # Retained output Makefiles can point at a retired source directory.
         # External Kbuild uses the SDK read-only with the pinned source tree.
-        kernel_source = Path(__file__).resolve().parents[2]/'kernel'
+        kernel_source = Path(link.get('kernel_source', Path(__file__).resolve().parents[2]/'kernel'))
         additional = additional_symbols(Path(kernel_build)/'vmlinux.symvers',
                                         Path(kernel_build)/'Module.symvers',
                                         module/'sdk.symvers')
         release = (Path(kernel_build)/'include/generated/utsrelease.h').read_text().split('"')[1]
         make = ['make', '-C', str(kernel_source), 'O='+kernel_build,
                 'LLVM=-18', 'KERNELRELEASE='+release]
-        if document.get('pahole'):
-            make.append('PAHOLE='+document['pahole'])
+        pahole = document.get('pahole') or link.get('pahole')
+        if pahole:
+            make.append('PAHOLE='+pahole)
         # Native-only SDKs have not generated the external module linker script.
         subprocess.run([*make, 'modules_prepare'], check=True)
         subprocess.run([*make, 'M='+str(module.resolve()),
