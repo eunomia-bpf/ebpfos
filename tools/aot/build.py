@@ -53,6 +53,15 @@ def compiler_flags(inputs, plugin, producer, link_only, native_ir=None, *, sourc
     return flags
 
 
+def _refresh(source, target):
+    """Copy only when the source is newer, as make would; an unchanged target keeps its time."""
+    source, target = Path(source), Path(target)
+    if (target.is_file() and target.stat().st_mtime >= source.stat().st_mtime
+            and target.stat().st_size == source.stat().st_size):
+        return
+    shutil.copy2(source, target)
+
+
 def capture_native_sources(work, output, namespace_tool, *, optimizer_inputs=None, environment=None):
     """Retain original optimizer inputs and C units omitted by full LTO."""
     work, output = Path(work).resolve(), Path(output).resolve()
@@ -88,7 +97,7 @@ def capture_native_sources(work, output, namespace_tool, *, optimizer_inputs=Non
             retained = output/relative
             retained.parent.mkdir(parents=True, exist_ok=True)
             command = retained.with_suffix('.cmd')
-            shutil.copyfile(path.with_name('.'+path.name+'.cmd'), command)
+            _refresh(path.with_name('.'+path.name+'.cmd'), command)
             observed = dict(object=str(relative), symbol_prefix=prefix, command=str(command),
                             input=None, remarks=None)
             if optimizer_inputs is not None:
@@ -99,8 +108,8 @@ def capture_native_sources(work, output, namespace_tool, *, optimizer_inputs=Non
                 produced = (work/args[index+1]).resolve()
                 original_input = retained.with_suffix('.preopt.bc')
                 remarks = retained.with_suffix('.opt.yaml')
-                shutil.copyfile(produced.with_suffix('.bc'), original_input)
-                shutil.copyfile(produced.with_suffix('.opt.yaml'), remarks)
+                _refresh(produced.with_suffix('.bc'), original_input)
+                _refresh(produced.with_suffix('.opt.yaml'), remarks)
                 observed.update(input=str(original_input), remarks=str(remarks))
                 # Native objects and required optimizer inputs are retained.
                 # Preprocessed text and generated assembly are only scratch.
@@ -117,6 +126,9 @@ def capture_native_sources(work, output, namespace_tool, *, optimizer_inputs=Non
                 if not renamed.is_file():
                     raise FileNotFoundError(renamed)
                 modules.append(renamed)
+                return
+            if renamed.is_file() and renamed.stat().st_mtime >= path.stat().st_mtime:
+                modules.append(renamed)  # Kbuild did not rebuild this object
                 return
             args[index+1] = str(original)
             # This existing Source replay must not overwrite or masquerade
@@ -200,8 +212,8 @@ def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fal
         # tree keeps the native object and IR it captured last time.
         subprocess.run([*make, 'LD='+str(ROOT/'tools/aot/ld.py'),
                         'bzImage', 'vmlinux'], env=env, check=True)
-        shutil.copyfile(work/'vmlinux', inputs/'native.vmlinux')
-        shutil.copyfile(work/'arch/x86/boot/bzImage', inputs/'native.bzImage')
+        _refresh(work/'vmlinux', inputs/'native.vmlinux')
+        _refresh(work/'arch/x86/boot/bzImage', inputs/'native.bzImage')
         if native_ir:
             namespace_tool = inputs/'namespace-private-bodies'
             toolchain.install('namespace-private-bodies', namespace_tool)
@@ -216,9 +228,11 @@ def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fal
             # Keep separate native compilation models. In particular, early
             # position-independent C must not inherit the main code model.
             modules = [str(Path(native_ir).resolve()), *map(str, units)]
-            (inputs/'source-modules.json').write_text(json.dumps(modules, indent=2)+'\n')
+            listing = json.dumps(modules, indent=2)+'\n'
+            if not (inputs/'source-modules.json').is_file() or (inputs/'source-modules.json').read_text() != listing:
+                (inputs/'source-modules.json').write_text(listing)
         if native_only:
-            shutil.copyfile(work/'.config', inputs/'kernel.config')
+            _refresh(work/'.config', inputs/'kernel.config')
             return dict(native_image=str(inputs/'native.bzImage'))
     legacy = work/'vmlinux.native.o'
     if link_only and not native.exists() and legacy.is_file():
