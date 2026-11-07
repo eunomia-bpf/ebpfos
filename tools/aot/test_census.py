@@ -845,7 +845,7 @@ def test_retained_package_closes_new_source_providers(tmp_path, refresh_symbols)
         'root': str(automatic/'7/load.bc'), 'helper': str(automatic/'8/load.bc')}
 
 
-def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path):
+def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path, monkeypatch):
     native, previous, output = prepare_retained_source_provider(tmp_path)
     # The live provider names the canonical module being refreshed. A reader
     # must see either complete version, never a truncated writer output.
@@ -863,6 +863,9 @@ def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path
         assert not (output/'7/compiled.o').exists()
     # The same reusable directory also supports a no-change refresh.
     original = (output/'7/program.o').read_bytes()
+    def unexpected_package(*args, **kwargs):
+        raise AssertionError('a completed preparation must not rerun its compiler')
+    monkeypatch.setattr('tools.aot.census.run', unexpected_package)
     prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
             '/usr/bin/llc-18', reuse_prepared=output)
     assert (output/'7/program.o').read_bytes() == original

@@ -337,7 +337,9 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
         step('prepare', 'tools.aot.census', '--census', inputs/'compiled',
              '--native', inputs/'native.o', '--output', inputs/'prepared',
              '--compiler', tools/'census-unit', '--codegen', tools/'bpf-codegen', '--jobs', jobs,
-             '--native-symbols', namespace)
+             '--native-symbols', namespace,
+             *(['--reuse-prepared', inputs/'prepared'] if resume and
+               (inputs/'prepared/preparation.csv').is_file() else []))
         run_step(raw, 'bindings', [str(tools/'koperation-ids'), str(inputs/'native.vmlinux'),
                                   str(inputs/'native.vmlinux')], resume=resume)
         step('pools', 'tools.aot.prepare_image_inputs', '--inputs', inputs/'prepared',

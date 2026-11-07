@@ -46,6 +46,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
     callable_functions = (set(Path(native_symbols).read_text().splitlines())
                           if native_symbols is not None else native_functions)
     compilation = census/'compilation.json'
+    supplied_providers = providers is not None
     if compilation.is_file():
         rows = json.loads(compilation.read_text())
         failures = [row for row in rows if row['stage'] not in ('compiled', 'codegen')]
@@ -82,6 +83,8 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         original = census/str(index)/'source.bc'
         source_imports = bool(source_providers) or original.is_file()
         reusable = previous.get(str(index), {}).get('status') == 'prepared'
+        if reusable and not refresh_symbols and not supplied_providers:
+            source_imports = False
         # A supplied source closure changes the compiler input even when the
         # root's retained package succeeded. Reuse its source, then link those
         # definitions and emit again instead of returning the old object.
@@ -167,7 +170,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         return record, entry
 
     if providers is None:
-        if compilation.is_file() and not reuse_prepared and not reuse_lowered:
+        if compilation.is_file() and not reuse_lowered:
             # A provider already has lowered Source IR. Restore its load ABI
             # in the importing compiler process instead of packaging every
             # unit, writing it, then reading Source and packaging it again.
