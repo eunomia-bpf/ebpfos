@@ -141,9 +141,6 @@ def main():
                         **{'external-contents': str(replacements[name])})
                    for base in (args.source_root.resolve(), work/'source')
                    for name in headers]))+'\n')
-        if not args.controls:
-            subprocess.run(['ninja', '-C', str(work), '-t', 'clean',
-                            'kernel-globals.so', 'types.so', 'subprograms.so'], check=True)
     names = ['kernel-globals.so', 'types.so'] + (['subprograms.so'] if args.candidate else [])
     controls = ['native_set/test_global_identities.cpp', 'component_link/test_native_entry_pointees.cpp',
                 'native_set/append_static_vars.cpp', 'native_set/test_encoded_storage.cpp',
@@ -154,7 +151,6 @@ def main():
     with toolchain.configured(source_root=args.source_root, cxx=cxx) as work:
         toolchain._build_many(names, work)
         for name in names:
-            (output/name).unlink(missing_ok=True)
             toolchain._install(work/'bin'/name, output/name)
     (output.parent/'build-work.txt').write_text(str(work)+'\n')
     if args.controls:

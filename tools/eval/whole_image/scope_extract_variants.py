@@ -109,8 +109,8 @@ def main():
                 unit=part/(row['id']+'.bc');target=folder/(row['id']+'.bc')
                 previous=a.previous_units/arm/unit.name if a.previous_units else None
                 if previous and previous.is_file()and unit.read_bytes()==previous.read_bytes():
-                    target.unlink(missing_ok=True);os.link(previous,target);unit.unlink()
-                else:shutil.move(str(unit),target)
+                    shutil.copy2(previous,target)
+                else:shutil.copy2(unit,target)
             return rows
         with thread_map(extract, range(len(batches)), jobs=a.jobs) as mapped_results:
             for rows in mapped_results:records.update({row['id']:row for row in rows})

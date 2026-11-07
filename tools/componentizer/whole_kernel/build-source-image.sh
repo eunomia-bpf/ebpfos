@@ -17,13 +17,9 @@ native_ld="${LD:-ld.lld-18} --load-pass-plugin=$native_plugin"
 if [ -n "$source_link_flags" ]; then native_ld="$native_ld $source_link_flags"; fi
 if [ "$config" != "$build/.config" ]; then cp "$config" "$build/.config"; fi
 make -s -C "$source_dir" O="$build" LLVM="${LLVM:--18}" olddefconfig
-# Kbuild can reuse vmlinux.unstripped when only the PAHOLE environment changes.
-# This command selects the encoder for a fresh image, so regenerate final BTF
-# and resolve its IDs together instead of copying cached encoder output.
-rm -f "$build/vmlinux.o" "$build/vmlinux.unstripped" "$build/vmlinux" "$inputs/linked-ir.bc.new"
 # Keep Kbuild's architecture linker flags, including LOAD alignment.
 make -s -C "$source_dir" O="$build" LLVM="${LLVM:--18}" \
- EBPFOS_NATIVE_SOURCE_IR="$inputs/linked-ir.bc.new" \
+ EBPFOS_NATIVE_SOURCE_IR="$inputs/linked-ir.bc" \
  LD="$native_ld" PAHOLE="${PAHOLE:-pahole}" \
  -j"${JOBS:-4}" vmlinux
 # Modules and the decompressor have their own links. They must not replace
@@ -38,7 +34,6 @@ cp "$build/.config" "$inputs/kernel.config"
 ${OBJCOPY:-llvm-objcopy-18} --dump-section ".BTF=$inputs/vmlinux.btf" "$build/vmlinux" /dev/null
 # A caller-supplied older preparation plugin need not implement capture.
 if [ -n "$source_link_flags" ]; then
- cp "$build/vmlinux.o.0.4.opt.bc" "$inputs/linked-ir.bc.new"
+ cp "$build/vmlinux.o.0.4.opt.bc" "$inputs/linked-ir.bc"
 fi
-mv "$inputs/linked-ir.bc.new" "$inputs/linked-ir.bc"
 }

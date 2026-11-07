@@ -80,7 +80,6 @@ def emit(config):
         entry = prepare_entry(entry, bindings, codegen=Path(config['codegen']))
         folder = Path(entry['object']).parent
         run(folder, 'strip-debug', ['llvm-strip-18', '--strip-debug', entry['object']])
-        (folder/'load.bc').unlink()
         return entry
 
     prepare(config['retained'], config['native'], config['output'], compiler,
@@ -108,7 +107,6 @@ def native(config):
             capture = dict(native_object=str(folder/'native.o'), capture_native=True,
                            lto_pass=str(plugin))
             (folder/'link.json').write_text(json.dumps(capture, indent=2)+'\n')
-            (work/'vmlinux.o').unlink(missing_ok=True)
             run(folder, 'native-build', ['make', '-C', source, 'O='+str(work), 'LLVM=-18',
                 '-j'+str(settings['jobs']), 'PAHOLE='+settings['pahole'], 'KCFLAGS=',
                 'LD='+str(ROOT/'tools/aot/ld.py'), 'bzImage', 'vmlinux'],

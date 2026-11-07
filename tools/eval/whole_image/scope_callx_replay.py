@@ -44,8 +44,6 @@ def main():
             results.append(result)
             with (raw/'functions.jsonl').open('a') as stream:stream.write(json.dumps(result)+'\n')
             if len(results)%100==0:print('compiled',len(results),'of',len(rows),flush=True)
-        for path in folder.iterdir():path.unlink()
-        folder.rmdir()
     if (raw/'functions.jsonl').exists():parser.error('use a new raw directory for each replay')
     with thread_map(one, rows, jobs=config.get('jobs',4)) as mapped_results:list(mapped_results)
     summary=[]

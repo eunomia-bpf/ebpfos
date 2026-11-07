@@ -91,14 +91,6 @@ def entry_compiler(config,work,out):
     return destination
 
 
-def retire_providers(work,out):
-    """These are decoded copies of retained source outputs, never raw evidence."""
-    providers=Path(work)/'entries/providers'
-    if providers.exists():
-        shutil.rmtree(providers)
-        packed(Path(out)/'provider-retirement.json.gz',dict(at=time.time(),path=str(providers),
-            scope='regenerable provider IR/objects only; compressed source and execution evidence retained'))
-
 
 def archived_orchestration(name):
     """Retained framework archives keep the source layout they recorded."""
@@ -395,7 +387,6 @@ def main():
         report(config,a.out,a.report)
         if rc:
             state.update(phase='entry arm failed; raw retained',returncode=rc);packed(a.out/'state.json.gz',serial(state));return rc
-        retire_providers(a.work/label,cell)
     state.update(phase='matrix completed',returncode=0);packed(a.out/'state.json.gz',serial(state));report(config,a.out,a.report)
     if config.get('then_census'):
         if report(config,a.out,a.report)['measured']!=800:raise RuntimeError('matrix has unmeasured outcomes; retain them before starting the census')

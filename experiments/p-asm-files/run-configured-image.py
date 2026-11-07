@@ -36,7 +36,6 @@ def recover_stock(wk, build, run, rows):
             saved = run/'kvm'/(folder.name+'-interrupted.serial.gz')
             wk.packed(saved, (folder/'serial.log').read_bytes())
             serials.append(saved)
-        shutil.rmtree(folder)
     for serial in serials:
         try:
             with gzip.open(serial, 'rt') as stream: text = stream.read()
@@ -100,12 +99,9 @@ def finish(args, wk, build, run, original, inventory, rows):
     retention.prune = lambda _: []
     summary = report.publish(run, final, inventory, 0, auxiliary)
     wk.audit_results(run)
-    for name in ['objects', 'units', 'load-objects']: shutil.rmtree(run/name, ignore_errors=True)
     for name in ['compile', 'rows', 'link']: retention.bundle_raw(run/name)
-    shutil.rmtree(build)
     with tarfile.open(run.with_suffix('.tar.gz'), 'w:gz') as archive:
         archive.add(run, arcname=run.name)
-    shutil.rmtree(run)
     print(json.dumps({k: summary[k] for k in ['compiled', 'admitted', 'closure_complete', 'auxiliary']}), flush=True)
     print(f'complete {run.with_suffix(".tar.gz")}', flush=True)
     subprocess.run(['python3', ROOT/'experiments/p-asm-files/publish-configured-image.py',
@@ -248,10 +244,8 @@ def main():
             '-passes=ebpfos-static-call-lower,ebpfos-indirect-lower,verify',
             build/'assembly.bc', '-o', build/'bindings.bc'], 'bindings.gz',
             env=wk.environment(), timeout=1800, image_parse=True)
-    (build/'assembly.bc').unlink()
     invoke([build/'units', '--input', build/'bindings.bc', '--out', build/'prepared',
             '--prepare'], 'prepare.gz', image_parse=True)
-    (build/'bindings.bc').unlink()
     prepared = build/'prepared/linked.bc'
     invoke([build/'units', '--input', prepared, '--out', build/'inventory',
             '--inventory'], 'prepared-inventory.gz', image_parse=True)

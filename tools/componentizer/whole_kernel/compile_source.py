@@ -13,6 +13,7 @@ import os
 from pathlib import Path
 from queue import Queue, Full
 import subprocess
+import shutil
 import sys
 import threading
 import time
@@ -34,7 +35,6 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
     output.mkdir(parents=True, exist_ok=True)
     manifest = output/'compilation.json'
     previous = json.loads(manifest.read_text()) if reemit_codegen and manifest.is_file() else None
-    (output/'compilation.json').unlink(missing_ok=True)
     jobs = jobs or len(os.sched_getaffinity(0))
     runner.BPF_CPU = 'v4'
     runner.FROZEN_STAGES = None
@@ -115,7 +115,6 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
                             continue
                         original = extracted/(row['id']+'.bc')
                         data = original.read_bytes()
-                        original.unlink(missing_ok=True)
                         if len(sources) != 1:
                             row['id'] = f'{index}_{row["id"]}'
                         row['input'] = output/row['id']/'source.bc'
@@ -153,7 +152,7 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
             # or earlier LLVM transformations after a backend-only repair.
             source = folder/'lowered.bc'
             if not source.exists():
-                runner.final_lowered_unit(folder, planned).replace(source)
+                shutil.copy2(runner.final_lowered_unit(folder, planned), source)
             stamp = str(time.time_ns())
             for name in ('codegen.gz', 'codegen.pipeline-bug.json'):
                 log = folder/'logs'/name
@@ -170,13 +169,7 @@ def compile_source(source, compiler, native, output, jobs=None, reemit_codegen=F
             pack_object(obj, obj, compress=False)
         if planned and stage in ('compiled', 'codegen'):
             lowered = runner.final_lowered_unit(folder, planned)
-            lowered.replace(folder/'lowered.bc')
-        names = [name for name, _, _ in planned]
-        keep = names[-1] if stage == 'codegen' and names else (
-            names[names.index(stage)-1] if stage in names and names.index(stage) else None)
-        for name in names:
-            if name != keep:
-                (folder/(name+'.bc')).unlink(missing_ok=True)
+            shutil.copy2(lowered, folder/'lowered.bc')
         result = dict(id=row['id'], function=row['function'], stage=stage,
                       object=str(obj) if obj else '', error=message)
         checkpoint.write((json.dumps(result)+'\n').encode())

@@ -250,8 +250,3 @@ def supervise(prepared):
             with console.open('rb')as source,gzip.open(folder/'console.log.gz','wb')as target:
                 while chunk:=source.read(1<<20):target.write(chunk)
             console.unlink()
-            # These are only the appended boot overlay and its host-built
-            # helper. Original inputs and raw exports remain with the caller.
-            (initrd.parent/'fast-initramfs.gz').unlink(missing_ok=True)
-            (initrd.parent/'wk-export').unlink(missing_ok=True)
-            (initrd.parent/'virtio-export.bin').unlink(missing_ok=True)

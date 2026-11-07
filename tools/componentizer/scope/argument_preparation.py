@@ -10,8 +10,6 @@ def prepare_arguments(option, source, image_btf, tool, out, command):
     out.mkdir(parents=True, exist_ok=True)
     target = out/(option+'-source.bc')
     report = out/(option+'.jsonl')
-    target.unlink(missing_ok=True)
-    report.unlink(missing_ok=True)
     output = command('verifier-scope-'+option,
                      [tool, '--image', image_btf, source, option, target])
     records = [json.loads(line) for line in output.splitlines()]

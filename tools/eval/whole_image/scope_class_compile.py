@@ -124,7 +124,6 @@ def main():
             with lock:
                 records.append(record); save(raw/'compilation.json', records)
                 print(mode, name, stage, flush=True)
-            shutil.rmtree(folder)
             return record
         with thread_map(compile_one, names, jobs=config.get('jobs', 2)) as mapped_results:
             list(mapped_results)

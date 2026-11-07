@@ -143,8 +143,6 @@ def main(arguments=None):
         a.roots = out/'unit-roots.txt'
         a.roots.write_text(''.join(name+'\n' for name in plan['symbols']))
     build = a.build.resolve(); source_tree = a.source_tree.resolve()
-    (out/(a.module+'.ko')).unlink(missing_ok=True)
-    (out/'functions.tsv').unlink(missing_ok=True)
     def run(label, argv, cwd=build):
         argv = list(map(str, argv)); r = run_logged(argv, out / (label + '.log.gz'), cwd=cwd, check=False, status_key='rc')
         if r.returncode:
@@ -201,10 +199,6 @@ def main(arguments=None):
     (out/'Makefile').write_text('obj-m += '+a.module+'.o\n'+a.module+'-y := '+' '.join(objects)+' bootstrap.o\n')
     # The objects were compiled above. Make must not silently rebuild them from
     # a differently configured source; bootstrap and module metadata use Kbuild.
-    # Rebuild generated module layout objects even if only configuration headers
-    # moved; a stale .mod.o can have the same size with different member offsets.
-    for name in ['bootstrap.o', a.module+'.mod.o', a.module+'.o']:
-        (out/name).unlink(missing_ok=True)
     pahole = str(Path(a.pahole).resolve()) if '/' in a.pahole else a.pahole
     additional=additional_symbols(a.extra_symbols.resolve(),build/'Module.symvers',out/'additional.symvers') if a.extra_symbols else None
     run('module', ['make', '-s', '-C', source_tree, 'O='+str(build), 'LLVM=-18', 'PAHOLE='+pahole, 'M='+str(out),

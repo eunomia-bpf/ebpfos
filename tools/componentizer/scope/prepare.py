@@ -12,8 +12,6 @@ def prepare_c(source, tool, out, command):
     source, out = Path(source), Path(out)
     out.mkdir(parents=True, exist_ok=True)
     compiled, report = out/'C-source.bc', out/'C.json'
-    for path in (compiled, report):
-        path.unlink(missing_ok=True)
     command('verifier-scope-C', [tool, source, compiled, report])
     result = json.loads(report.read_text())
     return dict(source=compiled, report=report,

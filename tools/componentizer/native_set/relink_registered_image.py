@@ -475,8 +475,8 @@ def main(argv=None):
           ('CONFIG_MODULE_SRCVERSION_ALL','-a')] if configuration.get(name)=='y']
         if configuration.get('CONFIG_SECTION_MISMATCH_WARN_ONLY')!='y':options.append('-E')
         run([base / 'scripts/mod/modpost', *options, '-o', 'vmlinux.symvers', 'vmlinux.o'], raw / ('native-export-modpost' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='native-export-modpost', env=None, input=None, cwd=output, timeout=1800).stdout
-        (output / ".vmlinux.export.o").unlink()
-        run([*flags['c'], '-fno-lto', '-c', output / '.vmlinux.export.c', '-o', output / '.vmlinux.export.o'], raw / ('native-export-object' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='native-export-object', env=None, input=None, cwd=output, timeout=1800).stdout
+        run([*flags['c'], '-fno-lto', '-c', output / '.vmlinux.export.c', '-o', output / '.vmlinux.export.o.new'], raw / ('native-export-object' + '.log.gz'), record=raw / 'native-link-commands.json.gz', label='native-export-object', env=None, input=None, cwd=output, timeout=1800).stdout
+        (output/'.vmlinux.export.o.new').replace(output/'.vmlinux.export.o')
     wrapper = output / "configured-cc.py"
     wrapper.write_text("""#!/usr/bin/env python3
 import json, subprocess, sys

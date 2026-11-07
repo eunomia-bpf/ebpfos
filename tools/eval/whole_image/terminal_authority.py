@@ -58,28 +58,22 @@ def supplement(runner, build, raw, rows, jobs=1):
         data = gzip.decompress((raw/'units'/f'{index}.bc.gz').read_bytes())
         source.write_bytes(data)
         fields, scalar, sites = (folder/n for n in ['fields.tsv', 'scalar.tsv', 'sites.tsv'])
-        try:
-            rc, text = runner.cached_command('unit/terminal-field-authority', [
-                build/'field-tool', '--input', source, '--btf', btf,
-                '--table', scalar, '--report', sites, '--load-table', fields],
-                logs/f'{index}.gz', {'unit': source, 'btf': btf},
-                {'fields': fields, 'scalar': scalar, 'sites': sites}, timeout=600)
-            if rc:
-                raise RuntimeError('terminal write authority: '+text[-2000:])
-            emitted = declarations(fields.read_bytes())
-            # Unit-local generated helpers may have equal spellings across
-            # independently compiled roots. Their names are relocated later;
-            # do not combine their permissions under that shared spelling.
-            own = {item for item in emitted if item[0] == name}
-            additions = own-original
-            return own, dict(id=index, function=name,
-
-                own_rows=len(own), added_rows=len(additions),
-                other_function_rows_omitted=len(emitted-own))
-        finally:
-            for path in [source, fields, scalar, sites]:
-                path.unlink(missing_ok=True)
-            folder.rmdir()
+        rc, text = runner.cached_command('unit/terminal-field-authority', [
+            build/'field-tool', '--input', source, '--btf', btf,
+            '--table', scalar, '--report', sites, '--load-table', fields],
+            logs/f'{index}.gz', {'unit': source, 'btf': btf},
+            {'fields': fields, 'scalar': scalar, 'sites': sites}, timeout=600)
+        if rc:
+            raise RuntimeError('terminal write authority: '+text[-2000:])
+        emitted = declarations(fields.read_bytes())
+        # Unit-local generated helpers may have equal spellings across
+        # independently compiled roots. Their names are relocated later;
+        # do not combine their permissions under that shared spelling.
+        own = {item for item in emitted if item[0] == name}
+        additions = own-original
+        return own, dict(id=index, function=name,
+            own_rows=len(own), added_rows=len(additions),
+            other_function_rows_omitted=len(emitted-own))
 
     merged = set(original)
     records = []

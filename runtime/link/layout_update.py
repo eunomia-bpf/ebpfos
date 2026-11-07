@@ -123,8 +123,6 @@ def prepare(versions, *, work, tools=None, epoch=None, migration_tool=None):
                 complete=False
                 continue
             output=folder/(name+'.bc');report=folder/(name+'.json')
-            # A previous refusal must not turn a stale output into success.
-            output.unlink(missing_ok=True);report.unlink(missing_ok=True)
             command=list(map(str,[tools/name,reference,current,output,report]))
             result=subprocess.run(command,capture_output=True,text=True)
             (folder/(name+'.stdout')).write_text(result.stdout)

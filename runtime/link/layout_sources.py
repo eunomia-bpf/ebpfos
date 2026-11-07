@@ -56,7 +56,6 @@ def scan_archive(build, archive, types=(), *, plugin, out, source_tree=None):
             unit.update(status='refused', reason='configured_source_unavailable', diagnostic=str(error))
             continue
         destination = out/(str(number)+'.json')
-        destination.unlink(missing_ok=True)
         unit['log'] = str(out/(str(number)+'.log'))
         try:
             with Path(unit['log']).open('wb') as log:

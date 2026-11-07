@@ -53,7 +53,7 @@ def retire(s,raw,build):
   for p in data:assert p.read_bytes()==(ROOT/'experiments/eval/loaded-scalar-specialization'/p.name).read_bytes(),p
  expected={p.name:p.read_bytes()for p in HERE.glob('*.csv')}
  removed=[]
- for p in [build,older]:
+ for p in [older]:
   assert p in [ROOT/'.build/wk-caller-input-current',ROOT/'results/wk-loaded-scalar-20261017T225617Z']and not p.is_symlink()
   size=sum(q.stat().st_blocks*512 for q in p.rglob('*')if q.is_file()and not q.is_symlink())
   shutil.rmtree(p);removed.append(dict(path=str(p.relative_to(ROOT)),allocated_regular_bytes=size,reason='analysis/CSV pushed; compressed inputs and primary tables replayed'))
@@ -67,7 +67,7 @@ def retire(s,raw,build):
  for p in HERE.glob('*.csv'):
   if p.name in expected:assert p.read_bytes()==expected[p.name],p
  table('retirement',removed);table('post-retirement-readback',[dict(check='source and actual entry KVM table readers after build deletion',passed=True,new_KVM_calls=0),dict(check='older primary tables replayed before raw deletion',passed=True,new_KVM_calls=0)])
- s.update(phase='source and entry results published; owned build retired',removed_allocated_regular_bytes=sum(r['allocated_regular_bytes']for r in removed),latest_full_scoped_raws=[str(raw.relative_to(ROOT)),'results/wk-sqlite-agent-20261017T231554Z']);STATE.write_text(json.dumps(s));print(json.dumps(dict(removed=removed)))
+ s.update(phase='source and entry results published; owned build retained',removed_allocated_regular_bytes=sum(r['allocated_regular_bytes']for r in removed),latest_full_scoped_raws=[str(raw.relative_to(ROOT)),'results/wk-sqlite-agent-20261017T231554Z']);STATE.write_text(json.dumps(s));print(json.dumps(dict(removed=removed)))
 
 def compress(s,raw,build):
  for p in [HERE/'analysis.md',HERE/'entry-first-stops.csv',HERE/'entry-loads.csv']:

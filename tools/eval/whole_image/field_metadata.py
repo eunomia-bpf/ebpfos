@@ -4,7 +4,7 @@ This orchestrates the compiler tool; it infers no property and grants no read
 capability. Legacy frozen tools keep their original authority-only interface.
 """
 def generate(runner, build, raw, prepared, *, complete_image=False,
-             timeout=600, discard=False):
+             timeout=600):
     tool=build/'field-tool'
     rc,interface=runner.cached_command('image/field-interface',[tool,'--help'],
         raw/'field-interface.gz',{}, {},timeout=60)
@@ -42,6 +42,4 @@ def generate(runner, build, raw, prepared, *, complete_image=False,
             pending=destination.with_name(destination.name+'.tmp')
             runner.packed(pending,path.read_bytes());pending.replace(destination)
         else:runner.packed(destination,path.read_bytes())
-    if discard:
-        for path in outputs.values():path.unlink()
     return outputs

@@ -68,7 +68,6 @@ def fio_guest():
         path.write_text(''.join(line for line in path.read_text().splitlines(True)
                                 if 'CONFIG_HAVE_TIMERFD_CREATE' not in line))
         shutil.copyfile(path,RAW/('fio-guest-'+name))
-    command('fio-guest-clean',['make','clean'],cwd=source)
     for name in ('config-host.h','config-host.mak'):
         shutil.copyfile(RAW/('fio-guest-'+name),source/name)
     command('fio-guest-build',['make','-j4'],cwd=source)
@@ -85,7 +84,6 @@ def fixture():
     command('disk-size',['truncate','-s','320M',image])
     command('filesystem',['mkfs.ext4','-q','-F','-d',tree,image])
     command('filesystem-stat',['debugfs','-R','stat /payload',image])
-    shutil.rmtree(tree)
     print('E4 setup complete',flush=True)
 
 def package():

@@ -107,7 +107,6 @@ def main():
                     row['callees']=next(csv.DictReader(stream, delimiter='\t'))['callees']
             else:
                 row['dependency_error']=result.stderr.decode(errors='replace')
-        shutil.rmtree(work)
         return row
 
     rows=[]

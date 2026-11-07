@@ -56,7 +56,6 @@ def load(build,run,indices,number,work,protocols=None,compact_fields=True,packed
             results[index]=result
     except(OSError,EOFError,tarfile.TarError)as error:
         raise RuntimeError('invalid guest record archive; raw retained: '+str(error))from error
-    shutil.rmtree(folder)
     return results
 
 

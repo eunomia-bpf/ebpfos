@@ -1,14 +1,8 @@
-"""Bound unfinished work and retire intermediates even on input loss."""
+"""Bound unfinished work while retaining compiler intermediates."""
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 
-def results(items, worker, cleanup, jobs):
-    def run(item):
-        try:
-            return worker(item)
-        finally:
-            cleanup(item)
-
+def results(items, worker, jobs):
     remaining = iter(items)
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         pending = set()
@@ -17,7 +11,7 @@ def results(items, worker, cleanup, jobs):
                 item = next(remaining)
             except StopIteration:
                 return
-            pending.add(pool.submit(run, item))
+            pending.add(pool.submit(worker, item))
         for _ in range(jobs):
             submit()
         try:

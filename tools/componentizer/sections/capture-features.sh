@@ -76,8 +76,5 @@ with (run / "feature-bits.tsv").open("w") as output:
     for i in range(24 * 32):
         output.write(f"{i}\t{words[i // 32] >> (i % 32) & 1}\tguest\n")
 print("captured 768 guest feature and bug bits")
-(run / "vmlinux.h").unlink()
-(run / "initramfs.cpio.gz").unlink()
-shutil.rmtree(run / "rootfs")
 PY
 }

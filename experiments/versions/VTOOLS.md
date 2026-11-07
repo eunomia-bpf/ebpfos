@@ -150,7 +150,7 @@ rung1-inputs 的11个编号 cohort：
 
 The execution audit inspected 18,573 kept command/receipt/source-state/config/source JSON files and their specifically named JSON.gz variants, plus 116 toolchain/build-input/profile/compiler metadata files. It also inspected tracked references, queued requests, process cwd/exe/fd/maps and store symlink dependencies. No raw result was modified.
 
-The exact 32 uncited inactive candidates are the CANDIDATES list in [retire_toolchains.py](retire_toolchains.py): one queued-input-retention compiler copy, four historical diagnostic source/test trees, and 27 obsolete CMake roots. The committed script rechecks live processes and nonterminal queue requests, preserves existing backups and records every rename under the operator's requested removal archive. It never falls back to copy/delete.
+The exact 32 uncited inactive candidates are the CANDIDATES list in [retire_toolchains.py](https://github.com/eunomia-bpf/ebpfos/blob/0741f4abbe84d38cb2570c01bad87a942a48c7f5/experiments/versions/retire_toolchains.py): one queued-input-retention compiler copy, four historical diagnostic source/test trees, and 27 obsolete CMake roots. The committed script rechecks live processes and nonterminal queue requests, preserves existing backups and records every rename under the operator's requested removal archive. It never falls back to copy/delete.
 
 Seventeen compiler profiles remain protected by precise kept citations: all twelve rung1 profiles, UNITS/compiler, repro/compiler, and three coherent-ABI LIVE profiles. The latter are directly cited by source/roles commands, projected-formals commands and request-projected-formals commands, respectively; a parent-path inference was not used to protect them.
 

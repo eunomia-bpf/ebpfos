@@ -247,9 +247,9 @@ def main(arguments=None):
     run('versions', [tool, reserved[0], args.functions.resolve(), versioned,
                      out/'functions.tsv', out/'versions.json',*resolution])
     archive = work/'native.a'
-    archive.unlink(missing_ok=True)
-    run('archive', ['llvm-ar-18', 'cDPrST', archive,
-                    *[versioned if Path(member) == reserved[0] else member for member in members]])
+    objects = [versioned if Path(member) == reserved[0] else member for member in members]
+    recipe = 'createthin '+str(archive)+'\n'+''.join('addmod '+str(member)+'\n' for member in objects)+'save\nend\n'
+    run('archive', ['llvm-ar-18', '-M'], data=recipe.encode())
     command=image_command(archive,work/'image',out/'image')
     if args.resolve_weak:command+=['--save-link-resolution']
     run('image', command)

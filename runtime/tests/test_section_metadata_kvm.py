@@ -136,14 +136,10 @@ def prepare_source_constant_pool(folder, *, control=False):
     bind(prepared, names, {}, jobs=1, codegen=codegen)
     assert all(path.read_bytes() == data for path, data in expected.items())
     assert all(not (path.parent/'compiled.o').exists() for path in objects)
-    # Pool binding is the last IR consumer. Exercise the owning rung's same
-    # retirement API, then rebuild the actual downstream plans without IR.
-    from tools.eval.measure import retire_build_outputs
-    retired = [str(path) for parent, name in ((census, 'source.bc'),
-                                             (prepared, 'load.bc'))
-               for path in parent.glob('*/'+name)]
-    assert retire_build_outputs(dict(build_outputs=retired), folder/'receipts') == retired
-    assert all(not Path(path).exists() for path in retired)
+    # Downstream plans use the retained compiler inputs without rebuilding.
+    retained = [path for parent, name in ((census, 'source.bc'), (prepared, 'load.bc'))
+                for path in parent.glob('*/'+name)]
+    assert all(path.is_file() for path in retained)
     assert (unit/'lowered.bc').exists()
     from runtime.link.image import prepare as prepare_image
     from tools.aot.frames import frames

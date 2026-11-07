@@ -184,6 +184,3 @@ try:
         shutil.copy2(path, out/path.name)
 finally:
     with tarfile.open(str(out)+'.tar.gz','w:gz') as archive: archive.add(out, arcname=out.name)
-    for mode in ('native','canonical','bpf','readonly'):
-        shutil.rmtree(build/('fs-'+mode), ignore_errors=True)
-        (build/(mode+'-initramfs.gz')).unlink(missing_ok=True)

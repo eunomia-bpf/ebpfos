@@ -55,12 +55,13 @@ def compile_components(catalog, source, out, *, extractor=None, lowering=(), sto
         # A shared source body can occur in several independent objects. Select
         # every holder before preparing the single entry transaction.
         catalog = Components({**catalog.catalog, 'components': selected})
-    with tempfile.TemporaryDirectory(prefix='wk-source-', dir='/var/tmp') as work:
-        return _compile_components(catalog, source, out, Path(work), extractor=extractor,
-            lowering=lowering, storage=storage, driver=driver, packager=packager,
-            codegen=codegen, environment=environment, target_resolver=target_resolver,
-            image_btf=image_btf, jobs=jobs, require_all=changed_members is not None,
-            units=units, linker=linker)
+    work = Path(out).resolve()/'source'
+    work.mkdir(parents=True, exist_ok=True)
+    return _compile_components(catalog, source, out, work, extractor=extractor,
+        lowering=lowering, storage=storage, driver=driver, packager=packager,
+        codegen=codegen, environment=environment, target_resolver=target_resolver,
+        image_btf=image_btf, jobs=jobs, require_all=changed_members is not None,
+        units=units, linker=linker)
 
 
 def _compile_components(catalog, source, out, work, *, extractor, lowering, storage,
@@ -68,7 +69,6 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, stor
                         units, linker):
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
-    (out/'image.tsv').unlink(missing_ok=True)
     description = out/'catalog.json'
     catalog.write(description)
     if units is None:
@@ -148,7 +148,6 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, stor
             for path in scratch.iterdir() if scratch.exists() else ():
                 if path.suffix != '.bc':
                     shutil.copyfile(path, directory/path.name)
-            shutil.rmtree(scratch)
         return compiled, refusal
 
     entries, native = [], []
@@ -173,7 +172,6 @@ def prepare_components(catalog, entries, native, out, *, target_resolver=None,
     """
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
-    (out/'image.tsv').unlink(missing_ok=True)
     native = list(native)
     catalog.write(out/'catalog.json')
     (out/'programs.json').write_text(json.dumps(entries, indent=2)+'\n')

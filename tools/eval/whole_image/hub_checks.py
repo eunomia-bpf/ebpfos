@@ -197,7 +197,6 @@ def compile_selected(runner, build, raw, prepared, inventory, names, rows):
         row.update(admitted=False,own_body_verdict='not_checked' if row['compiled'] else 'not_compiled',verification='pending' if row['compiled'] else 'not_compiled')
         rows[index] = row
         runner.packed_rows(raw/'per-function.jsonl.gz',sorted(rows.values(),key=lambda x:x['id']))
-        source.unlink()
         print('hub compile',name,row['compiled'],row['compiler_stage'],flush=True)
 
 
@@ -498,7 +497,6 @@ def check(revision,parent,kernel_build=None):
         print(error,flush=True)
     packed(raw/'scope-closed.json.gz', dict(revision=revision,error=error))
     pushed = publish(raw,revision,error)
-    shutil.rmtree(build)
     if pushed:
         retain_scope_manifests(raw)
         retire_scope(raw)

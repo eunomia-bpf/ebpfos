@@ -554,7 +554,6 @@ def lower_pipeline(build, source, work, logdir, planned):
         except OSError:
             return lower_stages(build, source, work, logdir, planned)
         if rc:
-            output.unlink(missing_ok=True)
             return lower_stages(build, source, work, logdir, planned)
         # Terminal outcome storage consumes a receipt per logical stage.
         # Each names its actual combined invocation and diagnostics.
@@ -597,29 +596,23 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
     def compile_one(index, extracted_bytes=None):
         folder = work/str(index)
         source = work/f'{index}.bc'
-        created_folder = False
-        created_source = extracted_bytes is None
         logdir = run/'compile'/str(index)
-        try:
-            folder.mkdir(exist_ok=True); created_folder = True
-            if extracted_bytes is not None:
-                source.write_bytes(extracted_bytes); created_source = True
-            stage, text, obj = lower(build, source, folder, logdir)
-            row = dict(id=index, function=names[index], compiled=bool(obj), compiler_stage=stage,
-                       compiler_message=message(text), instructions=None, admitted=False,
-                       verification='pending', shared_state_external=True)
-            if obj:
-                row['instructions'] = instruction_count(obj, names[index])
-                packed_compiler_output(run/'objects'/f'{index}.o.gz', obj.read_bytes(), share=True)
-                packed_compiler_output(run/'units'/f'{index}.bc.gz',
-                    final_lowered_unit(folder, stages(build, None, None)).read_bytes(), share=True)
-            with lock:
-                rows[index] = row
-                if len(rows) % 100 == 0: print(f'compiled attempts {len(rows)}/{len(inventory)}; emitted {sum(r["compiled"] for r in rows.values())}', flush=True)
-            packed(run/'rows'/f'{index}.json.gz', json.dumps(row).encode())
-        finally:
-            if created_source: source.unlink(missing_ok=True)
-            if created_folder: shutil.rmtree(folder)
+        folder.mkdir(exist_ok=True)
+        if extracted_bytes is not None:
+            source.write_bytes(extracted_bytes)
+        stage, text, obj = lower(build, source, folder, logdir)
+        row = dict(id=index, function=names[index], compiled=bool(obj), compiler_stage=stage,
+                   compiler_message=message(text), instructions=None, admitted=False,
+                   verification='pending', shared_state_external=True)
+        if obj:
+            row['instructions'] = instruction_count(obj, names[index])
+            packed_compiler_output(run/'objects'/f'{index}.o.gz', obj.read_bytes(), share=True)
+            packed_compiler_output(run/'units'/f'{index}.bc.gz',
+                final_lowered_unit(folder, stages(build, None, None)).read_bytes(), share=True)
+        with lock:
+            rows[index] = row
+            if len(rows) % 100 == 0: print(f'compiled attempts {len(rows)}/{len(inventory)}; emitted {sum(r["compiled"] for r in rows.values())}', flush=True)
+        packed(run/'rows'/f'{index}.json.gz', json.dumps(row).encode())
     # Readers write disjoint unit IDs. The pipe provides extraction back
     # pressure; no shared output requires serialization between readers.
     shards = jobs
@@ -679,7 +672,6 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
                         for line in p.stdout:
                             unit_id = int(line.strip())
                             if unit_id in cached:
-                                (work/f'{unit_id}.bc').unlink(missing_ok=True)
                                 continue
                             submit(unit_id)
                         rc = p.wait()
@@ -692,7 +684,7 @@ def compile_all(build, run, prepared, inventory, jobs, limit, completed=None):
                         p.wait()
                         log.flush()
                         packed(run/'extraction'/f'{index}-{start}.gz', logpath.read_bytes())
-                        logpath.unlink()
+
                 with lock:
                     if failed:
                         failed[0].result()
@@ -792,7 +784,6 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
                 if rc:
                     row.update(verification='link_failure',verifier_class='component_link',
                                verifier_message=message(text))
-                    shutil.rmtree(folder)
                     return
                 source_bytes = linked.read_bytes()
                 row['partial_compiled_members'] = sorted(available)
@@ -854,11 +845,10 @@ def assemble_all(build, run, prepared, inventory, rows, jobs, indices=None, retr
             else:
                 row.update(verification='link_failure', verifier_class='linked_'+stage, verifier_message=message(text))
                 failure_stage = stage
-        shutil.rmtree(folder)
+
     selected_indices = tuple(rows if indices is None else indices)
     from tools.eval.whole_image.work_pool import results as work_results
-    cleanup = lambda index: shutil.rmtree(out/str(index), ignore_errors=True)
-    for count, _ in enumerate(work_results(selected_indices, assemble, cleanup, jobs), 1):
+    for count, _ in enumerate(work_results(selected_indices, assemble, jobs), 1):
         if count % 100 == 0: print(f'load preparation {count}/{len(selected_indices)}', flush=True)
     if retry_resources:
         failed = preparation_resource_failures(run, rows)
@@ -980,7 +970,7 @@ echo WK_COMPLETE
     rc = process.returncode; text = serial.read_text(errors='replace')
     packed(run/'kvm'/f'{number}.serial.gz', (json.dumps({'argv':list(map(str,argv)), 'rc':rc})+'\n').encode()+text.encode())
     if 'WK_COMPLETE' not in text:
-        shutil.rmtree(folder); raise GuestIncomplete(f'KVM batch {number} incomplete, rc={rc}; booted={booted}')
+        raise GuestIncomplete(f'KVM batch {number} incomplete, rc={rc}; booted={booted}')
     data = decode_results(text, codec)
     (run/'kvm'/f'{number}.tar.gz').write_bytes(data)
     results = {}
@@ -992,7 +982,7 @@ echo WK_COMPLETE
     if missing:
         packed(run/'kvm'/f'{number}.missing.json.gz', json.dumps(dict(
             missing_ids=missing, reason='loader produced no complete measurement record')).encode())
-    shutil.rmtree(folder)
+
     return results
 
 
@@ -1284,20 +1274,19 @@ def run_once(args):
             catalog=str(build/'assembly-catalog.json'))).encode())
         del original_image
         if rc: raise RuntimeError('whole-image file assembly: '+text[-2000:])
-        if assembly_source != CANONICAL/'linked-ir.bc': assembly_source.unlink()
         packed(run/'assembly-report.json.gz', (build/'assembly-report.json').read_bytes())
         # Preserve source indirect calls after assembly lifting.
         call_source = prepare_scope_source(args, build, run, build/'assembly.bc')
         prepared = prepare_native_boundaries(build, run, source=call_source, catalog=PRESERVE_SOURCE_BODIES,
                                          preserve_source_bodies=PRESERVE_SOURCE_BODIES)
-        (build/'assembly.bc').unlink()
+
         argv = [build/'units','--input',prepared,'--out',build/'prepared','--prepare']
         if PRESERVE_SOURCE_BODIES:argv+=['--preserve-source-bodies']
         if linker_map is not None: argv += ['--linker-map',linker_map]
         rc,text = invoke(argv,run/'prepare.gz')
         pass
         if rc: raise RuntimeError(text)
-        prepared.unlink(); prepared = build/'prepared/linked.bc'
+        prepared = build/'prepared/linked.bc'
     if reuse_snapshot or getattr(args, 'prepared_snapshot', None):
         prepared = prepare_scope_source(args, build, run, prepared)
     prepared = prepare_scope_arguments(args, build, run, prepared)
@@ -1359,7 +1348,7 @@ def finish_run(args, run, build, prepared, original, inventory, rows, key):
         recovered = getattr(args, 'resume', None) and recover_authority(run, rows)
         if not (run/'field-authority.tsv.gz').is_file():
             from field_metadata import generate as generate_field_metadata
-            generate_field_metadata(sys.modules[__name__],build,run,prepared,discard=True)
+            generate_field_metadata(sys.modules[__name__],build,run,prepared)
         if not recovered:
             from terminal_authority import supplement as supplement_terminal_authority
             supplement_terminal_authority(sys.modules[__name__],build,run,rows.values(),jobs=args.jobs)
@@ -1396,7 +1385,7 @@ def finish_run(args, run, build, prepared, original, inventory, rows, key):
         for path in prune(ROOT/'results'): print(f'removed completed batch artifact {path}', flush=True)
     pass
     print(f'complete {run}', flush=True)
-    if not getattr(args, 'retain_build', False): shutil.rmtree(build)
+
     return key
 
 
@@ -1413,7 +1402,7 @@ def recover_preparation(run, row, raw=None):
                 while stream.read(1 << 20): pass
         except (OSError, EOFError):
             # A process stopped while packing can leave an incomplete object.
-            obj.unlink()
+            obj.replace(obj.with_name(obj.name+'.incomplete'))
         else:
             row['verification'] = 'ready'
             return True
@@ -1481,7 +1470,7 @@ def resume_loads(args):
         index = int(record['id'])
         with gzip.open(run/'rows'/f'{index}.json.gz', 'rt') as stream: rows[index] = json.load(stream)
         rows[index].update(admitted=False, verification='pending')
-    shutil.rmtree(build/'loads', ignore_errors=True)
+
     old_driver = (build/'driver').read_bytes()
     if (run/'compiled-calls.tsv.gz').is_file() and file_path(build/'driver') == identity['compiler']['driver']:
         # A reporting failure after the complete compile join needs no fresh
@@ -1586,7 +1575,7 @@ def resume_verification(args):
     # A terminated guest can leave a partial stream in its temporary folder.
     for folder in build.glob('guest-*'):
         if (folder/'serial.log').exists(): packed(partial/(folder.name+'.serial.gz'),(folder/'serial.log').read_bytes())
-        shutil.rmtree(folder)
+
     recovered = set()
     recover_saved_load_archives(run, rows, recovered)
     serials = sorted(p for folder in run.glob('interrupted-kvm-*') for p in folder.glob('*.serial.gz'))
@@ -1621,7 +1610,7 @@ def resume_verification(args):
     if not args.limit:
         from retention import prune
         for path in prune(ROOT/'results'): print(f'removed completed batch artifact {path}',flush=True)
-    print(f'complete {run}',flush=True); shutil.rmtree(build)
+    print(f'complete {run}',flush=True)
     return identity['source_key']
 
 

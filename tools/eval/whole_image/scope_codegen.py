@@ -47,7 +47,7 @@ def main():
         if variant:
             target=work/(index+'.o');command=[str(codegen),'-mtriple=bpf','-mcpu='+identity.get('bpf_cpu','v4'),'-filetype=obj',variant,'-o',str(target)]
             q=subprocess.run(command,capture_output=True);rc=q.returncode;stderr=q.stdout+q.stderr
-            candidate=target.read_bytes()if not rc else b'';target.unlink(missing_ok=True)
+            candidate=target.read_bytes()if not rc else b''
         else:candidate=original
         same=not rc and original==candidate
         differences=[]
@@ -61,12 +61,11 @@ def main():
             roundtrip_bc=work/(index+'-roundtrip.bc')
             roundtrip_command=['opt-18','-passes=no-op-module',str(control_bc),'-o',str(roundtrip_bc)]
             q=subprocess.run(roundtrip_command,capture_output=True);q.check_returncode()
-            control_bc.unlink();roundtrip_bc.rename(control_bc)
+            roundtrip_bc.replace(control_bc)
             control_command=[str(codegen),'-mtriple=bpf','-mcpu='+identity.get('bpf_cpu','v4'),'-filetype=obj',str(control_bc),'-o',str(control_obj)]
             q=subprocess.run(control_command,capture_output=True);control_rc=q.returncode
             stderr+=q.stdout+q.stderr
             control_equal=not control_rc and control_obj.read_bytes()==candidate
-            control_bc.unlink();control_obj.unlink(missing_ok=True)
         receipt=dict(id=index,function=row['function'],option=mode,variant_emitted=bool(variant),
             codegen_executed=bool(variant),codegen_rc=rc,compiled_ELF_equal=same,control_codegen_rc=control_rc,
             variant_equals_control=control_equal,changed_sections=';'.join(differences),baseline_own_body=baseline[index][1],

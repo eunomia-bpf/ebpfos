@@ -71,7 +71,6 @@ def btf_stages(args):
             if measured: rows.append(row)
             if result.returncode:
                 return dict(id=index, failed_stage=stage, stages=rows)
-            if current.parent==work: current.unlink(missing_ok=True)
             current = output
         logs = work/'logs'
         logs.mkdir(exist_ok=True)
@@ -81,7 +80,6 @@ def btf_stages(args):
         if before and not rc:
             record['object_equal'] = (work/'program.o').read_bytes()==(
                 args.baseline/index/'program.o').read_bytes()
-        if current.parent==work: current.unlink(missing_ok=True)
         return record
 
     started = time.monotonic()
@@ -107,7 +105,6 @@ def main():
     parser.add_argument('--count', type=int, default=256)
     parser.add_argument('--start', type=int, default=0)
     parser.add_argument('--jobs', type=int, default=2)
-    parser.add_argument('--unit-source-root', type=Path, help='compare the opt-in shared unit cache')
     parser.add_argument('--baseline', type=Path, help='retain an already measured separate-path run')
     parser.add_argument('--select', help='comma-separated real unit IDs for a focused replay')
     parser.add_argument('--full-btf-pipeline', action='store_true', help='compare after replaying the complete unit pipeline')
@@ -158,8 +155,7 @@ def main():
                     seconds['pack_object'] += time.monotonic()-started
 
         def lowering(*a, **kw):
-            kw['combine'] = (variant == 'separate' if args.unit_source_root
-                             else variant == 'combined')
+            kw['combine'] = variant == 'combined'
             return lower(*a, **kw)
 
         # Selection is a diagnostic-only extractor option. Production Source
@@ -167,14 +163,10 @@ def main():
         with patch.object(runner, 'lower', lowering), patch.object(runner, 'invoke', timed), patch.object(
                 source_module, 'pack_object', packing):
             records[variant] = compile_source(args.source, args.compiler, args.native,
-                folder, args.jobs, cache=folder/'cache',
-                unit_source_root=args.unit_source_root if variant == 'combined' else None,
+                folder, args.jobs,
                 extract_options=selection)
         metrics[variant] = json.loads((folder/'compilation-metrics.json').read_text())
         metrics[variant]['command_seconds'] = dict(seconds)
-        # These are disposable diagnostic caches, never the shared store.
-        if (folder/'cache').exists():
-            shutil.rmtree(folder/'cache')
 
     comparisons = []
     for before, after in zip(records['separate'], records['combined'], strict=True):

@@ -30,7 +30,6 @@ def main(argv=None):
                               "-passes=p-call-abi-pack,verify", "-S", str(source),
                               "-o", str(packed)], capture_output=True, text=True)
         (folder / "pack.log").write_text(opt.stdout + opt.stderr)
-        source.unlink()
         count = re.search(r"P_CALL_ABI_PACK functions=(\d+) calls=(\d+)", opt.stderr)
         codegen = "not_run"
         remaining = "-"
@@ -42,7 +41,6 @@ def main(argv=None):
             codegen = "bpf_elf" if result.returncode == 0 else "failed"
             remaining = "yes" if "too many arguments" in result.stderr else "no"
             (folder / "packed.ll.gz").write_bytes(gzip.compress(packed.read_bytes()))
-            packed.unlink()
         rows.append((str(component), opt.returncode, count[1] if count else "-",
                      count[2] if count else "-", codegen, remaining))
     with (args.out / "trial.tsv").open("w", newline="") as stream:

@@ -42,8 +42,6 @@ def build(args):
     capture.write_text(json.dumps(dict(native_object=str(args.inputs/'native.o'),
         capture_native=True, lto_pass=str(args.aot_inputs/'init-sections.so')))+'\n')
     env = dict(os.environ, AOTLINK_CONFIG=str(capture), AOTLINK_LD='ld.lld-18')
-    # Force capture from current objects, rather than reuse a prior native link.
-    (work/'vmlinux.o').unlink(missing_ok=True)
     command(base+['LD='+str(ROOT/'tools/aot/ld.py'), '-j2', 'bzImage', 'vmlinux'],
             args.output/'native-build.log', env)
     for source, name in [(work/'vmlinux', 'native.vmlinux'),
@@ -80,7 +78,6 @@ def prepare(args):
         'PAHOLE='+str(args.pahole), 'KBUILD_EXTRA_SYMBOLS='+str(exports), '-j2', 'modules'],
         args.output/'module-build.log')
     shutil.copyfile(scratch/'kernel_rule_fixture.ko', args.inputs/'fixture.ko')
-    shutil.rmtree(scratch)
 
 
 def prepare_version(args):
@@ -174,8 +171,6 @@ def boots(args):
                 records.append(dict(boot=boot, route=route, rc=0, seconds=time.time()-start))
             finally:
                 (args.output/'boots.json').write_text(json.dumps(records, indent=2)+chr(10))
-                if scratch.exists():
-                    shutil.rmtree(scratch)
             print(args.case.upper(), records[-1], flush=True)
 
 
@@ -196,7 +191,6 @@ def disassemble_capture(args, path):
         mnemonic = operation[0];operands = operation[1] if len(operation)>1 else ''
         if mnemonic == 'int3':end = address;break
         code[address] = (mnemonic,operands,address+len(raw));end = address+len(raw)
-    binary.unlink()
     return captured,base,token,code,end
 
 

@@ -58,9 +58,6 @@ def main(argv=None):
     args = parser.parse_args(argv)
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
-    # Reusing a legacy report directory must not leave its generated policy
-    # table beside the new diagnostic output.
-    (out / "merged-asm-table.tsv").unlink(missing_ok=True)
     with args.providers.open() as stream:
         providers = [row for row in csv.DictReader(stream, delimiter="\t")
                      if row["status"] == "compiled"]

@@ -71,5 +71,3 @@ try:
 finally:
     with tarfile.open(args.out.with_name(args.out.name+'.tar.gz'), 'w:gz') as archive:
         archive.add(args.out, arcname=args.out.name)
-    shutil.rmtree(args.build)
-    shutil.rmtree(args.out)

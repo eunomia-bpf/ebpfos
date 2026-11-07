@@ -36,7 +36,6 @@ def prepare(original_ir, documents, *, work, tool=None):
         subprocess.run(['python3', ROOT/'tools/compiler.py', 'migrate',
                         'build-static-roots', tool], check=True)
     output=work/'populations.bc';report=work/'populations.json'
-    output.unlink(missing_ok=True);report.unlink(missing_ok=True)
     subprocess.run([Path(tool).resolve(), Path(original_ir).resolve(), source, output, report], check=True)
     receipt=json.loads(report.read_text())
     for record in derived['records']:

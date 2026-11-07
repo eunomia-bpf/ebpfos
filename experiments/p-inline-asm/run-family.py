@@ -970,4 +970,3 @@ finally:
         artifact=build/name
         if artifact.is_file():shutil.copy2(artifact,out/name)
     with tarfile.open(str(out)+'.tar.gz','w:gz') as archive:archive.add(out,arcname=out.name)
-    shutil.rmtree(build)

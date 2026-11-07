@@ -37,7 +37,6 @@ def main():
                 stderr=q.stderr.decode(errors='replace'))
             (a.raw/(index+'.json.gz')).write_bytes(gzip.compress(json.dumps(receipt).encode(),mtime=0))
             if not rc:(a.raw/(index+'.o.gz')).write_bytes(gzip.compress(obj.read_bytes(),mtime=0))
-            unit.unlink();obj.unlink(missing_ok=True)
         rows.append(dict(id=index,function=name,before_normalized=int(before[index]['normalized']),
             after_normalized=int(after[index]['normalized']),normalization_changed=changed,
             codegen_executed=changed,codegen_rc=rc,compiled=rc==0,new_KVM_runs=0))

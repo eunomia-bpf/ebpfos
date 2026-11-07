@@ -521,25 +521,6 @@ def compare_diagnostics(spec, output):
     return result
 
 
-def retire_build_outputs(rung, target):
-    """Retain stage receipts before removing explicitly declared build outputs."""
-    retired = []
-    for name in rung.get('build_outputs', []):
-        output = Path(name)
-        if output == target:
-            raise ValueError('build output cannot be the retained inventory directory')
-        if output.is_dir() and not output.is_symlink():
-            saved = target/'stage-receipts'/output.name
-            for record in output.iterdir():
-                if record.is_file() and record.suffix in {'.json', '.csv'}:
-                    saved.mkdir(parents=True, exist_ok=True)
-                    shutil.copy2(record, saved/record.name)
-            shutil.rmtree(output)
-        elif output.exists() or output.is_symlink():
-            output.unlink()
-        retired.append(str(output))
-    return retired
-
 
 def prepare_ladder(path, *, inventory_only=False):
     """Prepare every configuration through the shared build/compiler tools."""
@@ -681,11 +662,13 @@ def prepare_ladder(path, *, inventory_only=False):
             result['error'] = str(error)
             print(str(error),file=sys.stderr,flush=True)
         receipt.write_text(json.dumps(result,indent=2)+'\n')
-        if completed and rung.get('build_outputs'):
-            result['retired_build_outputs'] = retire_build_outputs(rung, inputs/rung['name'])
-            receipt.write_text(json.dumps(result,indent=2)+'\n')
     return int(failed)
 
+
+
+def retire_build_outputs(rung, target):
+    """Keep the rung interface; build outputs remain in their owning tree."""
+    return []
 
 def compile_inputs(path):
     """Run the existing whole-image compiler without starting verifier guests."""

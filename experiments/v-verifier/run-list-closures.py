@@ -440,8 +440,6 @@ def main():
 
     def guest(mode):
         fs = build / "rootfs"
-        if fs.exists():
-            shutil.rmtree(fs)
         for directory in ("bin", "dev", "proc", "sys"):
             (fs / directory).mkdir(parents=True, exist_ok=True)
         shutil.copy2("/bin/busybox", fs / "bin/busybox")
@@ -533,8 +531,6 @@ echo V_CLOSURE_RC=$status
     (run / "per-function.json").write_text(json.dumps(per_function, indent=2) + "\n")
     (run / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary), flush=True)
-    shutil.rmtree(build / "rootfs")
-    (build / "initramfs.gz").unlink()
 
 
 if __name__ == "__main__":

@@ -67,26 +67,20 @@ def emit(directory, source, output, *, codegen, environment=None, name='codegen'
     records stay, and DWARF remains in the retained LLVM input.
     """
     output = Path(output)
-    # Re-emission must not truncate a previous producer through a hard link.
-    output.unlink(missing_ok=True)
-    try:
-        command = [codegen, *(flags if flags is not None else
-                              [*codegen_flags(), '-stack-size-section']), source, '-o', output]
-        if execute is None:
-            result = run(directory, name, command, environment=environment, backend=True)
-        else:
-            # Evaluation supplies its content cache executor. It uses the same
-            # command construction, emission boundary and partial-output cleanup.
-            with stage(directory, name):
-                rc, diagnostic = execute(command)
-                command_result(rc, command, backend=True, output=diagnostic)
-                result = rc, diagnostic
-        if strip_debug:
-            subprocess.run(['llvm-objcopy-18', '--strip-debug', str(output)], check=True)
-        return result
-    except Exception:
-        output.unlink(missing_ok=True)
-        raise
+    pending = output.with_name(output.name+'.new')
+    command = [codegen, *(flags if flags is not None else
+                          [*codegen_flags(), '-stack-size-section']), source, '-o', pending]
+    if execute is None:
+        result = run(directory, name, command, environment=environment, backend=True)
+    else:
+        with stage(directory, name):
+            rc, diagnostic = execute(command)
+            command_result(rc, command, backend=True, output=diagnostic)
+            result = rc, diagnostic
+    if strip_debug:
+        subprocess.run(['llvm-objcopy-18', '--strip-debug', str(pending)], check=True)
+    pending.replace(output)
+    return result
 
 
 def run(directory, name, command, *, environment=None, backend=False, success_codes=(0,), cwd=None):

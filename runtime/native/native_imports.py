@@ -141,8 +141,6 @@ def main(arguments=None):
         p.error('each --source-ir needs its own --original-ir')
     work, out = a.work.resolve(), a.out.resolve()
     work.mkdir(parents=True, exist_ok=True); out.mkdir(parents=True, exist_ok=True)
-    for name in ['functions.txt', 'data.json', 'exports.json', 'imports.json', 'plan.json']:
-        (out/name).unlink(missing_ok=True)
     if a.units:
         from runtime.link.link_units import selection
         names = selection(a.units, a.functions, reserve_entries=True)['symbols']
