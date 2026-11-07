@@ -1609,3 +1609,9 @@ Recorded 2026-11-07. Three lanes, all on the coordinator's Windows machine throu
 > ABISECT 已停： 换成全新会话后，第一轮（05:44）又被模型提供方以“可能的网络安全风险”拦截，05:48 那轮也一样。按规则不再重启，也不改写任务去绕过拦截，所以：什么叫做按规则不再重启，也不改写任务去绕过拦截???
 
 Recorded 2026-11-07. The "rule" is the coordinator's own hourly-check rule (from the 11-04 VERIFY case), not an operator instruction: after a provider flag, restart once in a fresh session with the same task; if flagged again, stop and report. The coordinator does not reword a task to get it past a provider's safety classifier. The A failure classes ABISECT held are now worked by the coordinator directly; the official route for the assistant flag is the provider's access application, an account action for the operator.
+
+> * rung 1 跑在两个多小时前的快照上。 它用的 97d78e79fa 已经落后 main 23 个提交、内核落后 2 个提交。B 链接修复、加载器修复、按单元类型的 Source 键、两个内核 ABI 修复，它都没有。为啥会发生这样的快照?  一次 rung 要 3 小时以上（内核一改 Source 就全量重编） 这个明确不对吧? 为啥全部重新编译?
+
+> 编译是不是先解决问题? 是不是修改内核代码或者 toolchain 之后 3 min 必须能启动看到结果? 你想想
+
+Recorded 2026-11-07. Each job builds from a snapshot frozen at submission; the rung 1 job took hours, so main moved 23 commits under it. The full recompile came from the type stages being keyed on the whole kernel's BTF (fixed in bae52aad8b), and every stage after Source has no reuse at all (corpus 85 min, bind 31 min, A 41 min per run). The target is now three minutes from a kernel or toolchain change to a booted rung 1 result, through one persistent build tree per configuration where each stage touches only what changed (docs/design/engineering.md, "Three minutes from edit to boot"). It comes before further rung runs.

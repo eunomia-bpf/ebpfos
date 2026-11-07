@@ -25,6 +25,23 @@ Measured on 2026-11-04:
 4. **Waiting costs nothing.** A finished job wakes the lane. No model call polls.
 5. **Generated, not written.** Verdicts and numbers come from receipts.
 
+## Three minutes from edit to boot
+
+Operator, 2026-11-07: "编译是不是先解决问题? 是不是修改内核代码或者 toolchain 之后 3 min 必须能启动看到结果? 你想想"
+
+Measured on rung 1 (runs 353 and 402): native 338 s; source 763 s when every unit was reused and 5,816 s after a kernel type change (the type stages were keyed on the whole kernel's BTF until bae52aad8b); corpus 5,094 s; bind 1,870 s; export (A) 2,448 s; link and boot (B) about 180 s. Every stage after source redoes all 21,000 units on every run, so any change costs about three hours, although almost nothing changed. A job that long runs on a snapshot that main has left behind by the time it reaches A and B.
+
+**Target.** After a change to the kernel or the toolchain, rung 1 boots with the change and shows its result within three minutes. This comes before more rung runs: a loop of minutes is what lets every other fix be checked.
+
+**How.** Build like a kernel developer: one persistent build tree per configuration, updated in place from main, where each stage touches only what changed.
+- `native`: Kbuild incremental in that tree; only changed files recompile. If the LTO relink alone exceeds the budget, use LLVM's ThinLTO cache.
+- `source`, `corpus`, `bind`: one Ninja edge per unit and stage in that tree. Ninja reruns the edges whose inputs changed, and `restat` stops at an unchanged output. Unchanged units are neither restored nor copied. The unit store remains the shared cache that fills a new tree; it is not the loop.
+- `export` (A): only objects whose bytes or verifier inputs changed load, in one guest with parallel loads; every other verdict stays.
+- `link` and `boot` (B): relink with the changed objects and boot.
+- A toolchain change reruns its stage for each unit it applies to as batched work per process, not one process per unit and stage; later stages run only for units whose output changed.
+
+Frozen per-job snapshots stay for acceptance runs and measurement. The edit loop uses the persistent tree.
+
 ## Directory layout
 
 ```
