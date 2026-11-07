@@ -5,15 +5,16 @@
 # (tree B run of 2026-11-07: the AOT image printed nothing).
 # usage: early_boot.sh BZIMAGE VMLINUX OUT [SECONDS [STACK]]
 set -u
-image=$1 vmlinux=$2 out=$3 seconds=${4:-90} stack=${5:-}
+image=$(realpath "$1") vmlinux=$2 out=$3 seconds=${4:-90} stack=${5:-}
 mkdir -p "$out"
 # The printk buffer keeps every message even when no console printed it.
 log=$(nm -S "$vmlinux" | awk '$4 == "__log_buf" { print "0x" $1, "0x" $2 }')
 { sleep "$seconds"; echo "info registers -a"; echo "x/160gx ${stack:-0xffffffff82203b00}"; sleep 1;
-  echo "info registers"; echo "memsave ${log% *} $((${log#* })) $out/log_buf.bin"; sleep 2; echo quit; } |
-  qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 2048 -kernel "$image" \
+  echo "info registers"; echo "memsave ${log% *} $((${log#* })) log_buf.bin"; sleep 2; echo quit; } |
+  # The monitor reads a leading '/' in a file name as division: name it relative to OUT.
+  (cd "$out" && qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 2048 -kernel "$image" \
     -append "console=ttyS0 earlyprintk=serial,ttyS0,115200 ignore_loglevel nokaslr panic=-1" \
-    -display none -no-reboot -serial "file:$out/serial.log" -monitor stdio > "$out/monitor.log" 2>&1
+    -display none -no-reboot -serial file:serial.log -monitor stdio > monitor.log 2>&1)
 grep -o 'RIP=[0-9a-f]*' "$out/monitor.log" | cut -d= -f2 | while read -r rip; do
   echo "$rip $(addr2line -f -e "$vmlinux" "0x$rip" | head -1)"
 done > "$out/rips.txt"
