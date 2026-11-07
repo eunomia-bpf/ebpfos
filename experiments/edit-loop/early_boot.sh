@@ -3,11 +3,11 @@
 # CPU's registers and the boot CPU's stack, and name the function of each code
 # address. For an image that hangs before its console (tree B run of
 # 2026-11-07: the AOT image printed nothing).
-# usage: early_boot.sh BZIMAGE VMLINUX OUT [SECONDS]
+# usage: early_boot.sh BZIMAGE VMLINUX OUT [SECONDS [STACK]]
 set -u
-image=$1 vmlinux=$2 out=$3 seconds=${4:-90}
+image=$1 vmlinux=$2 out=$3 seconds=${4:-90} stack=${5:-}
 mkdir -p "$out"
-{ sleep "$seconds"; echo "info registers -a"; echo "x/256gx \$rsp"; sleep 1;
+{ sleep "$seconds"; echo "info registers -a"; echo "x/160gx ${stack:-0xffffffff82203b00}"; sleep 1;
   echo "info registers"; sleep 2; echo quit; } |
   qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 2048 -kernel "$image" \
     -append "console=ttyS0 earlyprintk=serial,ttyS0,115200 ignore_loglevel nokaslr panic=-1" \
