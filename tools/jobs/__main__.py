@@ -1,8 +1,9 @@
 """Submit commands to Pueue, or start jobs and their completion callback."""
 import argparse
 import json
+import subprocess
 from pathlib import Path
-from . import HOME, callback, run, start, submit
+from . import HOME, ROOT, callback, run, start, submit
 from tools.eval.whole_image.rebuild_snapshot import gc
 
 
@@ -22,6 +23,7 @@ def main():
                 group.add_argument('--'+name, dest='group', action='store_const', const=name)
             sub.add_argument('--lane', required=True)
             sub.add_argument('--cwd', type=Path, default=Path.cwd())
+            sub.add_argument('--commit', help='run in a queued frozen snapshot of this commit')
             sub.add_argument('--priority', type=int, default=0)
             sub.add_argument('--after', type=int, action='append', default=[])
             sub.add_argument('command', nargs=argparse.REMAINDER)
@@ -30,8 +32,14 @@ def main():
         command = args.command[1:] if args.command[:1] == ['--'] else args.command
         if not command:
             parser.error('submit requires a command after --')
-        identity, request = submit(dict(command=command, cwd=str(args.cwd.resolve()),
-            lane=args.lane, group=args.group, priority=args.priority), home=args.home, after=args.after)
+        spec = dict(command=command, cwd=str(args.cwd.resolve()),
+                    lane=args.lane, group=args.group, priority=args.priority)
+        if args.commit:
+            commit = subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse',
+                                              args.commit+'^{commit}'], text=True).strip()
+            source = args.home.parent/'snapshots'/commit/'source'
+            spec.update(commit=commit, snapshot=str(source), cwd=str(source))
+        identity, request = submit(spec, home=args.home, after=args.after)
         print(json.dumps(dict(job=identity, receipt=str(request.parent/'receipt.json'))))
     elif args.action == 'gc':
         print(json.dumps(gc(args.home,dry_run=args.dry_run)))

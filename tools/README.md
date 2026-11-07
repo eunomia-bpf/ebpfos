@@ -15,8 +15,10 @@ python3 -m tools.jobs submit --heavy --lane NAME -- COMMAND ARGUMENTS...
 ~~~
 
 Use `--light` for a focused job under 2 GiB. Heavy jobs use the shared group resource rules.
-The command uses the current working directory; `--cwd /path/to/snapshot/source`
-selects an existing source snapshot instead. Each job and its descendants inherit
+The command uses the current working directory. Add `--commit HEAD` to record
+the commit and export its frozen source when the worker starts, after the queue
+retains the reference. `--cwd /path/to/snapshot/source` selects an existing
+source snapshot instead. Each job and its descendants inherit
 an address-space limit of 20 GiB per process through `prlimit --as`.
 The submission prints the task ID and receipt path. Write that ID to the lane's
 existing `wait-job` file and end the turn; its loop uses `pueue wait` to resume it.

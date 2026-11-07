@@ -123,12 +123,13 @@ def run(request, home=HOME):
         with tempfile.NamedTemporaryFile(mode='w', dir=_atomic_path.parent, delete=False) as _atomic_stream:
             _atomic_stream.write(_atomic_text)
         os.replace(_atomic_stream.name, _atomic_path)
+        if 'snapshot' in spec:
+            snapshot(ROOT, spec['commit'], Path(spec['snapshot']).parent,
+                     patches=[base64.b64decode(p) for p in spec.get('patches', [])],
+                     kernel_patches=[base64.b64decode(p) for p in spec.get('kernel_patches', [])])
         if 'command' in spec:
             command, cwd = spec['command'], spec['cwd']
         else:
-            snapshot(ROOT, spec['commit'], Path(spec['snapshot']).parent,
-                     patches=[base64.b64decode(p) for p in spec['patches']],
-                     kernel_patches=[base64.b64decode(p) for p in spec['kernel_patches']])
             argv = list(spec['argv'])
             for name, path in [('work', home/key/'work'), ('raw', trial/'raw')]:
                 if '--'+name not in argv:

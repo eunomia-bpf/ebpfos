@@ -280,20 +280,38 @@ class JobSourceSnapshot(unittest.TestCase):
             # A light job can run on a node with4GiB available and3GiB free
             # disk/scratch; the previous heavy-only admission delayed it.
             from tools import jobs
+            from tools.jobs import __main__ as cli
+            with patch.object(cli, 'ROOT', root), patch.object(cli, 'submit',
+                    return_value=('44',home/'light/trials/1/request.json')) as queued, \
+                 patch('sys.argv',['jobs','submit','--home',str(home),'--light',
+                    '--lane','PIPELINE','--commit',revision,'--','true']):
+                cli.main()
+                frozen_spec = queued.call_args.args[0]
+                self.assertEqual(frozen_spec['commit'], revision)
+                queued_source = Path(frozen_spec['snapshot'])
+                self.assertEqual(frozen_spec['cwd'], str(queued_source))
+                self.assertFalse(queued_source.exists())
             request = home/'light/trials/1/request.json'
             request.parent.mkdir(parents=True)
-            request.write_text(json.dumps(dict(key='light', group='light',
-                command=['true'], cwd=str(root), scratch=str(base/'light-scratch'))))
-            with patch.object(jobs.subprocess, 'check_output', return_value=
-                    'total used free shared cache available\nMem: 31 1 1 0 25 4\n'), \
+            request.write_text(json.dumps(dict(frozen_spec,key='light',
+                scratch=str(base/'light-scratch'))))
+            check_output = jobs.subprocess.check_output
+            def observed(argv, *args, **kwargs):
+                if argv[0] == 'free':
+                    return 'total used free shared cache available\nMem: 31 1 1 0 25 4\n'
+                return check_output(argv, *args, **kwargs)
+            with patch.object(jobs, 'ROOT', root), \
+                 patch.object(jobs.subprocess, 'check_output', side_effect=observed), \
                  patch.object(jobs.os, 'statvfs', return_value=SimpleNamespace(
                     f_bavail=3*jobs.GIB, f_frsize=1)), \
                  patch.object(jobs.time, 'sleep', side_effect=AssertionError('light must start')), \
                  patch.object(jobs.subprocess, 'call', return_value=0) as execute:
                 self.assertEqual(jobs.run(request, home), 0)
                 execute.assert_called_once()
+                self.assertEqual(execute.call_args.kwargs['cwd'], str(queued_source))
+                self.assertEqual((queued_source/'source.c').read_text(), 'committed\n')
             # The production source is read-only; restore fixture permissions only
             # so TemporaryDirectory can delete its own ended test outputs.
-            for captured in (source,active,native_only):
+            for captured in (source,active,native_only,queued_source):
                 for directory, dirs, files in __import__('os').walk(captured):
                     Path(directory).chmod(0o700)
