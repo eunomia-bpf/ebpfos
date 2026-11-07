@@ -883,14 +883,31 @@ def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path
                    for line in text.splitlines())
         assert not (output/'7/load.tmp.bc').exists()
         assert not (output/'7/compiled.o').exists()
-    # The same reusable directory also supports a no-change refresh.
+    # The same reusable directory also supports a no-change refresh. The
+    # first one records what each package was made from, as make needs.
+    prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
+            '/usr/bin/llc-18', reuse_prepared=output)
+    assert (output/'7/inputs.json').is_file()
     original = (output/'7/program.o').read_bytes()
+    from tools.aot import census as census_module
+    packager = census_module.run
     def unexpected_package(*args, **kwargs):
         raise AssertionError('a completed preparation must not rerun its compiler')
     monkeypatch.setattr('tools.aot.census.run', unexpected_package)
     prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
             '/usr/bin/llc-18', reuse_prepared=output)
     assert (output/'7/program.o').read_bytes() == original
+    # A newer unit packages again, like a make target with a newer input.
+    later = (output/'7/inputs.json').stat().st_mtime+60
+    os.utime(tmp_path/'census/7/lowered.bc', (later, later))
+    packaged = []
+    def counted_package(*args, **kwargs):
+        packaged.append(args)
+        return packager(*args, **kwargs)
+    monkeypatch.setattr('tools.aot.census.run', counted_package)
+    prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
+            '/usr/bin/llc-18', reuse_prepared=output)
+    assert packaged
 
 
 @pytest.mark.parametrize('input_state', ['missing', 'source-empty', 'backend-refused'])

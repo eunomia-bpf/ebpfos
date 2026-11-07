@@ -20,6 +20,57 @@ from tools.aot.reemit import PREPARATION_FIELDS, pin
 from tools.aot.link import read_tiers, write_tiers
 
 
+def bitcode_names(*paths):
+    """Every symbol name of these modules. The packager consults native and
+    provider bindings only for names its input and output modules hold."""
+    names = set()
+    for path in paths:
+        names.update(subprocess.run(['llvm-nm-18', '--format=just-symbols', str(path)],
+                                    capture_output=True, text=True, check=True).stdout.split())
+    return names
+
+
+class Inputs:
+    """What one package was made from, compared as make compares a target.
+
+    A package is current when its record is newer than its own unit, every
+    provider unit it can import and the tools, and every name it holds still
+    has the same native and provider binding (docs/design/engineering.md,
+    "Three minutes from edit to boot").
+    """
+
+    def __init__(self, census, native_symbols, providers, tools):
+        self.census, self.tools = Path(census), [Path(tool) for tool in tools]
+        self.native = set(Path(native_symbols).read_text().splitlines())
+        self.units = json.loads(Path(providers).read_text()).get('units', {})
+
+    def bindings(self, names):
+        return {name: [name in self.native, self.units.get(name)] for name in sorted(names)}
+
+    def record(self, folder, index, entry, source, load):
+        bindings = self.bindings(bitcode_names(source, load))
+        (folder/'inputs.json').write_text(json.dumps(dict(entry=entry, bindings=bindings))+'\n')
+
+    def current(self, folder, index, entry):
+        record = folder/'inputs.json'
+        if not record.is_file():
+            return False
+        recorded = json.loads(record.read_text())
+        if recorded['entry'] != entry or self.bindings(recorded['bindings']) != recorded['bindings']:
+            return False
+        stamp = record.stat().st_mtime
+        units = {str(index)} | {binding[1][0] for binding in recorded['bindings'].values() if binding[1]}
+        for path in [*self.tools, *(self.census/unit/name for unit in sorted(units)
+                                    for name in ('lowered.bc', 'source.bc'))]:
+            if not path.exists():
+                if path.name == 'source.bc':
+                    continue  # a unit without native source objects
+                return False
+            if path.stat().st_mtime > stamp:
+                return False
+        return True
+
+
 def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=False,
             reuse_lowered=None, reuse_prepared=None, refresh_symbols=False, reemit_codegen=False,
             providers=None, native_symbols=None, selection=None, finalize_entry=None):
@@ -70,6 +121,10 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
     if native_symbols is None:
         default_symbols.write_text('\n'.join(sorted(native_functions))+'\n')
     previous = {row['id']: row for row in read_tiers(Path(reuse_prepared)/'preparation.csv')} if reuse_prepared else {}
+    inputs = None
+
+    def native_entry(name):
+        return (functions[name][0] if len(set(functions[name])) == 1 else '') if name in functions else None
 
     def package(row, standalone=False):
         index, name = row['id'], row['function']
@@ -83,6 +138,8 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         original = census/str(index)/'source.bc'
         source_imports = bool(source_providers) or original.is_file()
         reusable = previous.get(str(index), {}).get('status') == 'prepared'
+        if reusable and inputs is not None:
+            reusable = inputs.current(Path(reuse_prepared)/str(index), index, native_entry(name))
         if reusable and not refresh_symbols and not supplied_providers:
             source_imports = False
         # A supplied source closure changes the compiler input even when the
@@ -114,6 +171,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
                 pin(census/str(index)/'lowered.bc', source)
             else:
                 source.write_bytes(gzip.decompress((census/'units'/f'{index}.bc.gz').read_bytes()))
+        (folder/'inputs.json').unlink(missing_ok=True)
         try:
             if not (reusable and not refresh_symbols and not source_imports):
                 # Providers read each other's canonical load.bc. Publish a
@@ -166,6 +224,8 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
             record.update(status='pipeline_bug', error=str(error))
             return record, None
         record['status'] = 'prepared'
+        if inputs is not None:
+            inputs.record(folder, index, native_entry(name), source, load)
         # Duplicate local names need a source-unit binding at final link. Keep
         # each census unit as an independent load rather than merging callers.
         return record, entry
@@ -196,6 +256,8 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
             for row in selected}, indent=2)+'\n')
         if native_symbols is None:
             native_symbols = default_symbols
+        if compilation.is_file() and not reuse_lowered:
+            inputs = Inputs(census, native_symbols, providers, (compiler, codegen))
     with thread_map(package, selected, jobs=jobs) as packaged:
         results = list(packaged)
     records = [dict(id=row['id'], function=row['function'],
