@@ -15,14 +15,14 @@ import shutil
 import subprocess
 import tempfile
 
-from elftools.elf.elffile import ELFFile
-from elftools.elf import enums
 from elftools.common.exceptions import ELFError
 
 EHDR = struct.Struct('<16sHHIQQQIHHHHHH')
 SHDR = struct.Struct('<IIQQQQIIQQ')
 SYM = struct.Struct('<IBBHQQ')
 RELA = struct.Struct('<QQq')
+REL = struct.Struct('<QQ')
+WORD = struct.Struct('<I')
 XINDEX = 0xffff
 
 
@@ -47,34 +47,32 @@ class ELF:
                 stream = sources.enter_context(gzip.GzipFile(fileobj=stream))
                 if load_data:
                     stream = io.BytesIO(stream.read())
-            reader = ELFFile(stream)
-            stream.seek(0)
-            ident = stream.read(16)
-            self._structs = reader.structs
-            h = reader.header
-            self.header = [ident, enums.ENUM_E_TYPE.get(h.e_type, h.e_type),
-                           enums.ENUM_E_MACHINE.get(h.e_machine, h.e_machine),
-                           {'EV_NONE': 0, 'EV_CURRENT': 1}.get(h.e_version, h.e_version),
-                           h.e_entry, h.e_phoff, h.e_shoff, h.e_flags, h.e_ehsize,
-                           h.e_phentsize, h.e_phnum, h.e_shentsize, h.e_shnum, h.e_shstrndx]
-            if (self.header[0][:6] != b'\x7fELF\x02\x01' or
-                    (machine is not None and self.header[2] != machine) or
+            # The ELF64 header and section table are read with struct, as
+            # write() encodes them (audit 2026-11-07 F32: a general parser
+            # took 758 of 866 seconds of one AOT link).
+            ident = stream.read(EHDR.size)
+            if len(ident) < EHDR.size or ident[:6] != b'\x7fELF\x02\x01':
+                raise ValueError('AOT linking needs little-endian x86-64 ET_REL')
+            self.header = list(EHDR.unpack(ident))
+            if ((machine is not None and self.header[2] != machine) or
                     (relocatable and (self.header[1] != 1 or self.header[5])) or
                     self.header[11] != SHDR.size):
                 raise ValueError('AOT linking needs little-endian x86-64 ET_REL')
-            self.shstr = reader.get_shstrndx()
-            section_types = {key: value for name, values in vars(enums).items()
-                             if name.startswith('ENUM_SH_TYPE_') for key, value in values.items()}
+            table, first = b'', [0]*10
+            if self.header[6]:
+                stream.seek(self.header[6])
+                first = SHDR.unpack(stream.read(SHDR.size))
+                stream.seek(self.header[6])
+                table = stream.read((self.header[12] or first[5])*SHDR.size)
+            # SHN_XINDEX: the index is in the first section header's link.
+            self.shstr = first[6] if self.header[13] == XINDEX else self.header[13]
             self.sections = []
-            for section in reader.iter_sections():
-                h = section.header
-                header = [h.sh_name, section_types.get(h.sh_type, h.sh_type), h.sh_flags,
-                          h.sh_addr, h.sh_offset, h.sh_size, h.sh_link, h.sh_info,
-                          h.sh_addralign, h.sh_entsize]
+            for header in SHDR.iter_unpack(table):
+                header = list(header)
                 payload = b''
                 if header[1] not in (0, 8) and (load_data or header[1] in (2, 3, 18)):
-                    stream.seek(h.sh_offset)
-                    payload = stream.read(h.sh_size)
+                    stream.seek(header[4])
+                    payload = stream.read(header[5])
                 self.sections.append(Section(header, payload))
             names = self.sections[self.shstr].data
             for section in self.sections:
@@ -85,24 +83,25 @@ class ELF:
             self.symbols = list(self.symbol_entries(self.symtab))
             self.extended = next((i for i, s in enumerate(self.sections)
                                   if s.header[1] == 18 and s.header[6] == self.symtab), None)
-            extended = reader.get_section(self.extended) if self.extended is not None else None
-            self.symbol_sections = [extended.get_section_index(i) if sym[3] == XINDEX else sym[3]
+            extended = self.sections[self.extended].data if self.extended is not None else b''
+            self.symbol_sections = [WORD.unpack_from(extended, 4*i)[0] if sym[3] == XINDEX else sym[3]
                                     for i, sym in enumerate(self.symbols)]
 
     def symbol_entries(self, index):
         """Decode the ELF64 symbol wire fields without constructing parser objects."""
         table = self.sections[index]
+        if table.header[9] == SYM.size:
+            yield from map(list, SYM.iter_unpack(table.data))
+            return
         for offset in range(0, len(table.data), table.header[9]):
             yield list(SYM.unpack_from(table.data, offset))
 
     def relocation_entries(self, index):
-        """Read relocation fields through the standard parser."""
+        """Decode ELF64 Rela (r_offset, r_info, r_addend) or Rel (r_offset, r_info) entries."""
         section = self.sections[index]
-        parser = self._structs.Elf_Rela if section.header[1] == 4 else self._structs.Elf_Rel
+        wire = RELA if section.header[1] == 4 else REL
         for offset in range(0, len(section.data), section.header[9]):
-            entry = parser.parse(section.data[offset:offset+section.header[9]])
-            yield ((entry.r_offset, entry.r_info, entry.r_addend) if 'r_addend' in entry
-                   else (entry.r_offset, entry.r_info))
+            yield wire.unpack_from(section.data, offset)
 
     @classmethod
     def empty(cls):

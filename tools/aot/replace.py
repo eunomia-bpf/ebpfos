@@ -30,8 +30,7 @@ REGENERATED = {'.static_call_sites', '.return_sites', '.retpoline_sites',
 def relocations(section):
     if len(section.data) % RELA.size:
         raise ValueError('Malformed ELF RELA section: '+section.name)
-    return [list(RELA.unpack_from(section.data, n))
-            for n in range(0, len(section.data), RELA.size)]
+    return list(map(list, RELA.iter_unpack(section.data)))
 
 
 def remap_addrsig(data, symbols):
