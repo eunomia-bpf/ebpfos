@@ -3,6 +3,7 @@
   "output": "docs/function-status.md",
   "row_declarations": "docs/testing.md",
   "sources": ["results/function-checks/*/*.json", "documented-check JUnit XML", "saved rung function-check command/status pairs", "experiments/measure/**/result.json", "use-case CSVs at configured record commits"],
+  "function_receipts": ["experiments/v-linking/l9/module-storage/current-receipt.json"],
   "runs_compiler_or_guest": false,
   "rules_boundary": {
     "commit": "d5ace3408fdac86a65f199c8ac8a86a712ef52a3",

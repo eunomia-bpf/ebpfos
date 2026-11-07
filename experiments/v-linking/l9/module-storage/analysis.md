@@ -68,3 +68,32 @@ Queue job 382 ran the same function check on root 685c8879cf and the c65db3fee N
 The provider initialization observes its original entry through ebpfos_ptview_entry. That exported cold API still returned only ebpfos_ftrace_entry, yielding zero on a normal untraced body; ebpfos_ptview_read_native therefore read an invalid address. The previous task-view publisher fix had not updated this API. This is not a BTF allocation loss or an actual publication refusal.
 
 Kernel 3f43a7820 moves the existing private-view entry calculation into the shared Native helper and uses it for both publication and the exported page-view entry query. Ftrace locations are retained where present; otherwise the actual entry follows any IBT landing pad. Existing provider observations and function assertions remain unchanged, and no runtime, compiler or verifier check is added. Qualification on a rebuilt matching image is pending.
+
+## Current-main phobos replay, 2026-11-07
+
+The complete `constant_results` function check passes on phobos-vt in Pueue
+job 14, run `20261107T221939784161Z`, testing repository `dca0aa8cf6` and
+pinned kernel `8c001aa8f`. Native, the module, its BTF model and selected
+Source are generated in the persistent `/workspaces/store/trees/edit-loop-native`
+configuration tree. The command and compact original pytest receipt are in
+`config.json` and `current-receipt.json`; raw output remains in the run directory
+recorded there. The earlier prepared-image failures remain historical evidence.
+
+Preparation now supplies the actual optimizer input and remarks, preserves
+provider global/weak bindings in its analysis ELF, and discovers the complete
+text/table holder transaction. Source replay omits saved-preprocessor
+intermediates whose relocated output path changed the compile-unit identity.
+The correct generated-operations observer records the intended one-member
+update: selected values 337/49 and restored values 37/49. The matching profile
+enables module unload. Kbuild CONFIG dependencies use the kernel object tree;
+module metadata also depends on its configuration, so a changed profile cannot
+reuse a module with the old vermagic. No output is deleted to rebuild it.
+
+The existing KVM check passes module load, publication, direct/table results,
+original entry bytes and table addresses, private mapping observations, rollback,
+module unload and the correspondence of every prepared source/caller/program
+copy to its publication receipt. Scalar entry programs verify; ioctl holders
+use the trusted tier after their actual stock-verifier rejection. This is a
+finite fixture and complete requested-holder transaction, not whole-image live
+coverage, M4 acceptance, a verified-only transaction or M9 bug detection. No new
+verifier, runtime or compiler check is added.

@@ -14,5 +14,27 @@
   "compiler_pipeline": "results/autobind-l9/module-storage/compile-config.json",
   "controller_command": "results/autobind-l9/module-storage/controller-command.json",
   "publication": "automatically derived table binding plus function entry, per-view kernel mapping",
-  "status": "focused verified module publication passes; L9 remains open"
+  "status": "focused verified module publication passes; L9 remains open",
+  "current_main": {
+    "workspace": "yunwei356/ebpfos-phobos",
+    "node": "phobos-vt",
+    "repository_commit": "dca0aa8cf67b50020c5526739c2dbc5241cb220e",
+    "kernel_commit": "8c001aa8fbba74fdd0d236c1ea4c709c9a40d610",
+    "tree": "/workspaces/store/trees/edit-loop-native",
+    "receipt": "experiments/v-linking/l9/module-storage/current-receipt.json",
+    "raw": "/workspaces/store/trees/edit-loop-native/usecases/btf-publication/kvm/20261107T221939784161Z",
+    "prepare": [
+      "/usr/bin/python3",
+      "experiments/v-linking/l9/module-storage/prepare.py",
+      "--tree",
+      "/workspaces/store/trees/edit-loop-native",
+      "--out",
+      "/workspaces/store/trees/edit-loop-native/usecases/btf-publication",
+      "--fragment",
+      "experiments/v-linking/l9/module-storage/kernel.config",
+      "--jobs",
+      "16",
+      "--check"
+    ]
+  }
 }
