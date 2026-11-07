@@ -22,7 +22,8 @@ from runtime.native.native_build import additional_symbols
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--native-job', type=Path, required=True)
+    parser.add_argument('--native-job', type=Path, required=True,
+                        help='store Native job or previously prepared fixture directory')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--jobs', type=int, default=2)
     parser.add_argument('--check-only', action='store_true')
@@ -30,8 +31,9 @@ def main():
     args = parser.parse_args()
     native_job, out = args.native_job.resolve(), args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
-    if args.check_only:
-        saved = json.loads((out/'producer.json').read_text())
+    if args.check_only or (native_job/'producer.json').is_file():
+        producer = (out if args.check_only else native_job)/'producer.json'
+        saved = json.loads(producer.read_text())
         state, sdk = saved['state'], saved['sdk']
     else:
         state = json.loads((native_job/'source-state.json').read_text())
@@ -96,6 +98,8 @@ def main():
         out/'fixture.ko', '-o', model])
     # The linked discovery model has independent type IDs; KVM keeps the
     # original module with Kbuild's split BTF against this Native kernel.
+    run(out, 'model-btf-reset', ['llvm-objcopy-18',
+        '--remove-section=.BTF', '--remove-section=.BTF.base', model])
     run(out, 'model-btf', [ROOT/'scripts/pahole-globals.sh', '-J', model])
     reader = toolchain.path('link-units')
     catalog = Components.discover(original, model, work=out/'discovery',
