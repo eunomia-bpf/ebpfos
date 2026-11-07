@@ -200,7 +200,32 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         collected.clear()
         options['resume'] = True
         census_export.run(SimpleNamespace(**options))
-        assert collected and all(collected)
+        assert not collected
+        snapshot = {str(path): (path.read_bytes(), path.stat().st_mtime_ns)
+                    for path in options['output'].rglob('*') if path.is_file()}
+        census_export.run(SimpleNamespace(**options))
+        assert not collected
+        assert snapshot == {str(path): (path.read_bytes(), path.stat().st_mtime_ns)
+                            for path in options['output'].rglob('*') if path.is_file()}
+        # A collector input change needs recollection, not another guest.
+        # Its new outputs then become the next unchanged made batch.
+        for name in ('native', 'objtool', 'config', 'source_config'):
+            options[name].write_bytes(b'changed collection input')
+            collected.clear()
+            census_export.run(SimpleNamespace(**options))
+            assert collected and all(collected)
+            collected.clear()
+            census_export.run(SimpleNamespace(**options))
+            assert not collected
+        # An orchestration error must retire a stale joined success, while
+        # leaving each made batch available for the next attempt.
+        with monkeypatch.context() as broken:
+            def invalid_native(*args, **kwargs):
+                raise RuntimeError('invalid native fixture')
+            broken.setattr(census_export, 'ELF', invalid_native)
+            with pytest.raises(RuntimeError, match='invalid native fixture'):
+                census_export.run(SimpleNamespace(**options))
+            assert not (options['output']/'manifest.json').exists()
         collected.clear()
         options['kernel_image'].write_bytes(b'repaired engine')
         census_export.run(SimpleNamespace(**options))
@@ -220,7 +245,7 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         for loads in (True, False):
             collected.clear()
             census_export.run(SimpleNamespace(**options))
-            assert collected and all(not done for done in collected) == loads
+            assert (collected and not any(collected)) if loads else not collected
         later = time.time()+60
         os.utime(verifier, (later, later))
         collected.clear()

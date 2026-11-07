@@ -132,3 +132,14 @@ $(IN)/measurement.json: $(IN)/export/bound-manifest.json $(IN)/inventory.stamp
 boot: $(IN)/measurement.json
 	$(PYTHON) -m tools.eval.measure --config $(IN)/measurement.json --out $(T)/measure \
 	  --raw $(RAW)/measure-$$(date -u +%Y%m%dT%H%M%SZ)
+
+# Profile the same retained-input link used by ld.py, discarding only the
+# diagnostic image bytes. Native/AOT build outputs remain untouched.
+.PHONY: profile-link
+profile-link:
+	mkdir -p $(RAW)/profile-link
+	$(PYTHON) -m cProfile -o $(RAW)/profile-link/link.prof -m tools.aot.link \
+	  --native $(IN)/native.o --output /dev/null --tiers $(RAW)/profile-link/tiers.csv \
+	  --manifest $(IN)/export/bound-manifest.json --btf-image $(IN)/native.vmlinux \
+	  --btf-tool $(IN)/btf-ids --x86-decoder $(IN)/native-insn.so
+	$(PYTHON) -c 'import pstats,sys; pstats.Stats(sys.argv[1]).strip_dirs().sort_stats("cumulative").print_stats(35)' $(RAW)/profile-link/link.prof

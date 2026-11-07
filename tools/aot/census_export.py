@@ -26,11 +26,21 @@ def guest_capacity(memory_mib):
 
 
 def run(args):
+    try:
+        failures = _run(args)
+    except BaseException:
+        # A failed orchestration did not produce a current joined result.
+        # Do not leave an earlier successful manifest for the make caller.
+        (args.output/'manifest.json').unlink(missing_ok=True)
+        raise
+    if failures:
+        raise RuntimeError('export batches failed; see '+str(args.output/'receipt.json'))
+
+
+def _run(args):
     args.output.mkdir(parents=True, exist_ok=True)
-    # A previous or partially successful run is not a complete image input.
-    # Individual batch manifests remain available for collection and resume.
+    # Keep unchanged verdicts and their times, including the joined manifest.
     manifest = args.output/'manifest.json'
-    manifest.unlink(missing_ok=True)
     args.run.mkdir(parents=True, exist_ok=True)
     files = json.loads(args.files.read_text())
     pools = json.loads(args.constant_pools.read_text()) if args.constant_pools else {}
@@ -56,7 +66,7 @@ def run(args):
         write_if_changed(folder/'image.tsv', '\n'.join(lines)+'\n')
         inputs['image.tsv'] = str((folder/'image.tsv').resolve())
         batch_pools = pool_labels(pools, indices)
-        (folder/'files.json').write_text(json.dumps(inputs, indent=2)+'\n')
+        write_if_changed(folder/'files.json', json.dumps(inputs, indent=2)+'\n')
         command = [sys.executable, '-m', 'tools.aot.export', '--files', str(folder/'files.json'),
                    '--driver', str(args.driver), '--kernel-image', str(args.kernel_image),
                    '--run', str(args.run/label), '--output', str(folder/'objects'),
@@ -82,9 +92,17 @@ def run(args):
             stamp = receipt_path.stat().st_mtime
             # The plan and pools are inputs too: they change when the batch's
             # members change.
-            sources = [Path(path) for path in inputs.values()] + [folder/'pools.json']
+            sources = [Path(path) for path in inputs.values()] + [folder/'pools.json', folder/'files.json']
             sources += [args.kernel_image, args.driver, *(getattr(args, 'verifier_inputs', None) or [])]
             completed = all(path.stat().st_mtime <= stamp for path in sources if path.exists())
+        if completed and not args.collect_only and (args.resume or getattr(args, 'verifier_inputs', None) is not None):
+            # Collection runs objtool/objcopy and rewrites every JIT object.
+            # A made batch already has those outputs: do not recollect it.
+            collection_sources = [args.native, args.objtool, args.config, args.source_config,
+                                  Path(__file__).with_name('export.py'),
+                                  Path(__file__).with_name('jit.py')]
+            if all(path.stat().st_mtime <= stamp for path in collection_sources if path.exists()):
+                return label, folder, previous['returncode'], label+'.log'
         collect = args.collect_only or ((args.resume or getattr(args, 'verifier_inputs', None) is not None) and completed)
         if (args.resume or getattr(args, 'verifier_inputs', None) is not None) and not collect and (args.run/label).exists():
             # A cancelled extraction can contain export.rc before the object
@@ -170,7 +188,6 @@ def run(args):
                     old = manifests.get(key)
                     if old is None or (old['tier'] == 'trusted' and entry['tier'] == 'verified'):
                         manifests[key] = entry
-            (args.output/'transport-failures.json').write_text(json.dumps(failures, indent=2)+'\n')
             print(label, 'complete' if not rc else 'failed; see '+str(args.run/log_name), flush=True)
     finally:
         with lock:
@@ -183,13 +200,11 @@ def run(args):
             except subprocess.TimeoutExpired:
                 process.kill(); process.wait()
         executor.shutdown(wait=True, cancel_futures=True)
-    temporary = args.output/'manifest.json.new'
-    temporary.write_text(json.dumps(list(manifests.values()), indent=2)+'\n')
-    temporary.replace(manifest)
-    (args.output/'receipt.json').write_text(json.dumps(dict(
+    write_if_changed(args.output/'transport-failures.json', json.dumps(failures, indent=2)+'\n')
+    write_if_changed(manifest, json.dumps(list(manifests.values()), indent=2)+'\n')
+    write_if_changed(args.output/'receipt.json', json.dumps(dict(
         status='failed' if failures else 'passed', failures=failures), indent=2)+'\n')
-    if failures:
-        raise RuntimeError('export batches failed; see '+str(args.output/'receipt.json'))
+    return failures
 
 
 def write_if_changed(path, text):
