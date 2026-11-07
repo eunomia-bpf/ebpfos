@@ -6,6 +6,7 @@ existing shared toolchain; the coordinator's build tree is read-only here.
 import argparse
 import json
 import sys
+import time
 from pathlib import Path
 from unittest.mock import patch
 
@@ -14,6 +15,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT/'tools/eval/whole_image'))
 import run
 from tools import toolchain
+from tools.aot import lower_unit
 from runtime.link.pipeline import emit, run as command
 
 
@@ -36,25 +38,36 @@ def qualify(tree, output):
     run.CACHE, run.BPF_CPU, run.FROZEN_STAGES = None, 'v4', None
     run.NATIVE_SET, run.KERNEL_BUILD = None, natives[0].parent
     report = {}
-    with patch.object(run, 'invoke', invoke):
+    # Keep runner() from changing the coordinator's shared native-image link.
+    with patch.object(run, 'invoke', invoke), patch.object(lower_unit, 'runner', lambda *_: run):
         for label, native, symbolic in [('baseline', natives[0], False),
                                          ('native', natives[0], True),
                                          ('aot', natives[1], True)]:
             work = output/label
             (work/'logs').mkdir(parents=True, exist_ok=True)
-            planned = run.stages(compiler, source, work)
-            if symbolic:
-                planned.append(('type-names', ['types'], 'ebpfos-btf-type-names,verify'))
+            started = time.perf_counter()
             with patch.object(run, 'image_btf', lambda: native):
-                stage, error, obj = run.lower(compiler, source, work, work/'logs', planned, combine=True)
+                if symbolic:
+                    lower_unit.lower(compiler, native, source, work)
+                    result = json.loads((work/'result.json').read_text())
+                    stage, error, obj = result['stage'], result['error'], work/'program.o'
+                    lowered = work/'lowered.bc'
+                else:
+                    planned = run.stages(compiler, source, work)
+                    stage, error, obj = run.lower(compiler, source, work, work/'logs', planned, combine=True)
+                    lowered = run.final_lowered_unit(work, planned)
             assert stage == 'compiled', (label, stage, error)
-            lowered = run.final_lowered_unit(work, planned)
-            report[label] = {'lowered': str(lowered), 'object': str(obj)}
+            report[label] = {'lowered': str(lowered), 'object': str(obj),
+                             'lower_seconds': time.perf_counter()-started}
             load = work/'load.bc'
+            started = time.perf_counter()
             command(work, 'package', [packager, '--type-btf', natives[0],
                                       lowered, function, load])
+            report[label]['package_seconds'] = time.perf_counter()-started
+            started = time.perf_counter()
             emit(work, load, work/'packaged.o', codegen=compiler/'bpf-codegen',
                  strip_debug=True)
+            report[label]['emit_seconds'] = time.perf_counter()-started
     report['identical_lowered'] = (Path(report['native']['lowered']).read_bytes()
                                    == Path(report['aot']['lowered']).read_bytes())
     report['identical_current_object'] = ((output/'baseline/packaged.o').read_bytes()

@@ -22,7 +22,9 @@ class TypeNames {
     auto name=image.name(id);
     unsigned kind=btf_kind(type);
     json::Array row{kind,name};
-    if (!outer && !name.empty()) return row;
+    if (!outer && !name.empty() &&
+        (btf_is_composite(type) || btf_is_fwd(type) || btf_is_int(type) ||
+         btf_is_enum(type) || btf_is_enum64(type) || btf_is_float(type))) return row;
     auto cycle=llvm::find(active,id);
     if (cycle!=active.end()) return json::Array{"back",int64_t(active.end()-cycle)};
     active.push_back(id);

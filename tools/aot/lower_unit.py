@@ -59,7 +59,7 @@ def lower(compiler, native, source, unit):
         work = Path(scratch)
         (work/'logs').mkdir()
         planned = run.stages(compiler, source, work)
-        planned.append(('type-names', ['types'], 'ebpfos-btf-type-names,verify'))
+        planned.append(('type-names', ['types'], 'ebpfos-btf-type-names'))
         try:
             stage, message, obj = run.lower(compiler, source, work, work/'logs', planned, combine=True)
         except PipelineBug as error:

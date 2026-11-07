@@ -955,6 +955,17 @@ def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path
     prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
             '/usr/bin/llc-18', reuse_prepared=output)
     assert packaged
+    # With an unchanged Source, a newer Native BTF must rebind the package.
+    stamp = (output/'7/inputs.json').stat().st_mtime
+    os.utime(tmp_path/'census/7/lowered.bc', (stamp-1, stamp-1))
+    packaged.clear()
+    prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
+            '/usr/bin/llc-18', reuse_prepared=output)
+    assert not packaged
+    os.utime(native, (stamp+1, stamp+1))
+    prepare(tmp_path/'census', native, output, build('../aot/census_unit.cpp'),
+            '/usr/bin/llc-18', reuse_prepared=output)
+    assert packaged
 
 
 @pytest.mark.parametrize('input_state', ['missing', 'source-empty', 'backend-refused'])
@@ -1009,33 +1020,51 @@ def qualify_type_names(work):
     work.mkdir()
     plugin = build('btf_type_pass.cpp', plugin=True)
     packager = build('../aot/census_unit.cpp')
-    from tools import toolchain
     import ctypes
     btf = ctypes.CDLL('libbpf.so.1')
     btf.btf__parse.argtypes = [ctypes.c_char_p, ctypes.c_void_p]
     btf.btf__parse.restype = ctypes.c_void_p
     btf.btf__find_by_name_kind.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_int]
     btf.btf__free.argtypes = [ctypes.c_void_p]
+    btf.btf__new_empty.restype = ctypes.c_void_p
+    btf.btf__add_int.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_int, ctypes.c_int]
+    btf.btf__add_btf.argtypes = [ctypes.c_void_p, ctypes.c_void_p]
+    btf.btf__raw_data.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_uint32)]
+    btf.btf__raw_data.restype = ctypes.c_void_p
     source = work/'source.c'
-    source.write_text('struct sample { int value; struct sample *next; };\n'
+    source.write_text('enum choice { zero, one };\n'
+                      'struct sample { union { int value; unsigned alias; }; struct sample *next; '
+                      'const int *values; enum choice choices[2]; };\n'
                       'int probe(struct sample *p) { return p->value; }\n')
     ir = work/'source.ll'
     subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-S', '-emit-llvm',
                     source, '-o', ir], check=True)
     named, numbers = [], []
-    for label, prefix in [('old', ''), ('new', 'struct unrelated { long pad; }; struct unrelated first;\n')]:
+    for label in ('old', 'new'):
         native_c, native = work/(label+'.c'), work/(label+'.o')
-        native_c.write_text(prefix+source.read_text())
+        native_c.write_text(source.read_text())
         subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-c', native_c, '-o', native], check=True)
         data = btf.btf__parse(os.fsencode(native), None)
+        if label == 'new':
+            shifted = btf.btf__new_empty()
+            assert btf.btf__add_int(shifted, b'unrelated', 4, 1) > 0
+            assert btf.btf__add_btf(shifted, data) > 0
+            btf.btf__free(data)
+            data = shifted
+            size = ctypes.c_uint32()
+            raw = btf.btf__raw_data(data, ctypes.byref(size))
+            native = work/'shifted.btf'
+            native.write_bytes(ctypes.string_at(raw, size.value))
         number = btf.btf__find_by_name_kind(data, b'sample', 4)
+        field = btf.btf__find_by_name_kind(data, b'int', 1)
         btf.btf__free(data)
-        assert number > 0
+        assert number > 0 and field > 0
         numbers.append(number)
         text = ir.read_text().replace('ptr noundef', 'ptr noundef "ebpfos.btf.pointee"="'+str(number)+'"', 1)
         # Exercise both ID operands of access metadata while preserving its offset.
-        text = re.sub(r'(load i32[^\n]+)', r'\1, !ebpfos.btf.access !1000000', text, count=1)
-        text += '!1000000 = !{i64 '+str(number)+', i64 0, i64 '+str(number)+'}\n'
+        text = re.sub(r'(load i32[^\n]+)', r'\1, !ebpfos.btf.access !1000000, !ebpfos.btf.pointee !1000001', text, count=1)
+        text += '!1000000 = !{i64 '+str(number)+', i64 7, i64 '+str(field)+'}\n'
+        text += '!1000001 = !{i64 '+str(number)+', i64 -3}\n'
         original = work/(label+'.ll')
         original.write_text(text)
         symbolic = work/(label+'.bc')
@@ -1045,11 +1074,26 @@ def qualify_type_names(work):
         named.append(symbolic.read_bytes())
         baseline, rebound = work/(label+'-baseline.bc'), work/(label+'-rebound.bc')
         subprocess.run([packager, original, 'probe', baseline], check=True)
-        subprocess.run([packager, '--type-btf', native, symbolic, 'probe', rebound], check=True)
-        assert baseline.read_bytes() == rebound.read_bytes()
+        subprocess.run([packager, '--type-btf', native, '--refresh-imports', symbolic, 'probe', rebound], check=True)
+        subprocess.run(['llvm-diff-18', baseline, rebound], check=True)
         for path in (baseline, rebound):
             subprocess.run(['llc-18', '-mtriple=bpf', '-filetype=obj', path,
                             '-o', path.with_suffix('.o')], check=True)
         assert baseline.with_suffix('.o').read_bytes() == rebound.with_suffix('.o').read_bytes()
     assert numbers[0] != numbers[1]
     assert named[0] == named[1]
+    # Native BTF renumbering must not schedule lowering; changed Source must.
+    tree = work/'make'
+    paths = [tree/'src/0_16.bc', tree/'compiler/bpf-codegen',
+             tree/'units/0_16/result.json', tree/'inputs/native.btf']
+    stamp = time.time()-60
+    for index, path in enumerate(paths):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text('make dependency fixture\n')
+        when = stamp+(2 if index == 2 else 3 if index == 3 else 1)
+        os.utime(path, (when, when))
+    query = ['make', '--question', '-f', Path(__file__).parents[2]/'tools/aot/units.mk',
+             'T='+str(tree), paths[2]]
+    assert subprocess.run(query).returncode == 0
+    os.utime(paths[0], (stamp+4, stamp+4))
+    assert subprocess.run(query).returncode == 1
