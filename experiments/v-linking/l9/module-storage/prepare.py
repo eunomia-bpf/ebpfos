@@ -123,8 +123,10 @@ def main():
     # A single rebuilt provider supplies the model and every publication offset.
     # check-only uses that same provider rather than making another module.
     reader = toolchain.path('link-units')
+    # This transaction publishes the complete text/table holders. Narrow
+    # per-view caller planning would absorb the text entry into its ops table.
     catalog = Components.discover(original, model, work=out/'discovery',
-        reader=reader, task_view=True, changed_members=['v_ops_constant_result'],
+        reader=reader, task_view=True,
         remarks=['--inline-input', module/'operations_entry_body.opt.yaml', optimizer_input])
     catalog.write(out/'catalog.json')
     compiler = prepare_tools(out, out/'tools', args.jobs, work=build)
