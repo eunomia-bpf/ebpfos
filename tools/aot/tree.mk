@@ -29,7 +29,7 @@ endif
 all: export
 
 sync:
-	rsync -rlc --delete --exclude=.git $(KERNEL)/ $(T)/kernel/
+	$(PYTHON) -m tools.aot.tree sync --tree $(T) --kernel $(KERNEL)
 
 native:
 	PAHOLE_BINARY=$(T)/pahole $(PYTHON) -m tools.aot.build --kernel-source $(T)/kernel --work $(T)/build \

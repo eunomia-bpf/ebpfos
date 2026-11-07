@@ -1,6 +1,7 @@
 """Small steps of the persistent rung tree (tools/aot/tree.mk) that need the module list."""
 import argparse
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -9,6 +10,65 @@ from tools.aot.lower_unit import write_if_changed
 
 ROOT = Path(__file__).resolve().parents[2]
 LEVELS = ['01-minimal', '02-network', '03-filesystems', '04-isolation', '05-bpf', '06-full']
+
+
+def sync(tree, kernel):
+    """Use Git's delta, including restored dirty paths, rather than scan the tree."""
+    kernel = kernel.resolve()
+    destination = tree/'kernel'
+    state_path = tree/'sync.json'
+    previous = json.loads(state_path.read_text()) if state_path.is_file() else {}
+
+    def git(*args):
+        return subprocess.check_output(['git', *args], cwd=kernel)
+
+    def paths(*args):
+        return {os.fsdecode(path) for path in git(*args).split(b'\0') if path}
+
+    head = git('rev-parse', 'HEAD').decode().strip()
+    dirty = paths('diff', '--name-only', '--no-renames', '-z', 'HEAD')
+    dirty |= paths('ls-files', '--others', '--exclude-standard', '-z')
+    signatures = {}
+    for name in sorted(dirty):
+        try:
+            stat = (kernel/name).lstat()
+            signatures[name] = [stat.st_mode, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns]
+        except FileNotFoundError:
+            signatures[name] = None
+    state = dict(kernel=str(kernel), head=head, dirty=signatures)
+    destination.mkdir(parents=True, exist_ok=True)
+    command = ['rsync', '-rlc']
+    if previous.get('kernel') != str(kernel):
+        # Adopt the existing rsync tree once. Subsequent syncs only inspect
+        # Git's changed paths; no generated build output is removed.
+        subprocess.run([*command, '--delete', '--exclude=.git', str(kernel)+'/',
+                        str(destination)+'/'], check=True)
+    else:
+        old_dirty = previous['dirty']
+        changed = paths('diff', '--name-only', '--no-renames', '-z', previous['head'], head)
+        changed |= dirty | set(old_dirty)
+        changed = {name for name in changed if name not in old_dirty or
+                   name not in signatures or old_dirty[name] != signatures[name]}
+        present = []
+        for name in sorted(changed):
+            source, target = kernel/name, destination/name
+            if source.exists() or source.is_symlink():
+                present.append(name)
+            elif target.exists() or target.is_symlink():
+                target.unlink()
+                parent = target.parent
+                while parent != destination:
+                    try:
+                        parent.rmdir()
+                    except OSError:
+                        break
+                    parent = parent.parent
+        if present:
+            subprocess.run([*command, '--from0', '--files-from=-', str(kernel)+'/',
+                            str(destination)+'/'], input=b''.join(os.fsencode(name)+b'\0'
+                                                                 for name in present), check=True)
+    if state != previous:
+        write_if_changed(state_path, json.dumps(state, indent=2)+'\n')
 
 
 def modules(tree):
@@ -81,13 +141,16 @@ def recipe(tree, rung, jobs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('step', choices=['roles', 'callable', 'inventory', 'recipe'])
+    parser.add_argument('step', choices=['sync', 'roles', 'callable', 'inventory', 'recipe'])
     parser.add_argument('--tree', type=Path, required=True)
+    parser.add_argument('--kernel', type=Path, default=ROOT/'kernel')
     parser.add_argument('--rung', default='01-minimal')
     parser.add_argument('--jobs', type=int, default=16)
     args = parser.parse_args()
     tree = args.tree.resolve()
-    if args.step == 'recipe':
+    if args.step == 'sync':
+        sync(tree, args.kernel)
+    elif args.step == 'recipe':
         recipe(tree, args.rung, args.jobs)
     else:
         {'roles': roles, 'callable': callable_symbols, 'inventory': inventory}[args.step](tree)

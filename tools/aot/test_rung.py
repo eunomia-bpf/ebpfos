@@ -237,6 +237,63 @@ def test_clock_requirement_follows_actual_workload(tmp_path, monkeypatch, timed)
 
 
 def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypatch):
+    # Exercise the persistent tree's Git sync with a real repository. A
+    # repeated dirty sync writes nothing; commit/revert/delete/rename all
+    # preserve the untouched build inputs and their times.
+    from tools.aot.tree import sync
+    kernel, tree = tmp_path/'source-kernel', tmp_path/'persistent'
+    kernel.mkdir()
+    def git(*args):
+        return subprocess.check_output(['git', '-c', 'user.name=fixture', '-c',
+                                        'user.email=fixture@example.invalid', *args], cwd=kernel)
+    git('init', '-q')
+    for name in ('keep.c', 'edit.c', 'gone.c', 'rename me.c'):
+        (kernel/name).write_text(name+' original\n')
+    git('add', '.')
+    git('commit', '-qm', 'initial')
+    sync(tree, kernel)
+    target = tree/'kernel'
+    keep = (target/'keep.c').stat().st_mtime_ns
+    (kernel/'edit.c').write_text('dirty edit\n')
+    (kernel/'new file.c').write_text('untracked\n')
+    (kernel/'gone.c').unlink()
+    sync(tree, kernel)
+    assert (target/'edit.c').read_text() == 'dirty edit\n'
+    assert (target/'new file.c').read_text() == 'untracked\n'
+    assert not (target/'gone.c').exists()
+    def snapshot():
+        return {str(path.relative_to(tree)): (path.read_bytes() if path.is_file() else None,
+                                             path.stat().st_mtime_ns)
+                for path in [tree, *tree.rglob('*')]}
+    before = snapshot()
+    sync(tree, kernel)
+    assert snapshot() == before
+    # Committing an already synced edit also leaves its destination alone.
+    edit_time = (target/'edit.c').stat().st_mtime_ns
+    git('add', 'edit.c')
+    git('commit', '-qm', 'committed edit')
+    sync(tree, kernel)
+    assert (target/'edit.c').stat().st_mtime_ns == edit_time
+    git('restore', 'gone.c')
+    (kernel/'new file.c').unlink()
+    git('mv', 'rename me.c', 'renamed.c')
+    (kernel/'keep.c').write_text('committed change\n')
+    git('add', 'keep.c')
+    git('commit', '-qm', 'rename and modify')
+    sync(tree, kernel)
+    assert (target/'gone.c').is_file() and not (target/'new file.c').exists()
+    assert not (target/'rename me.c').exists() and (target/'renamed.c').is_file()
+    assert (target/'keep.c').read_text() == 'committed change\n'
+    assert (target/'keep.c').stat().st_mtime_ns != keep
+    # Restoring a tracked dirty file must copy the committed bytes back.
+    (kernel/'edit.c').write_text('temporary edit\n')
+    sync(tree, kernel)
+    git('restore', 'edit.c')
+    sync(tree, kernel)
+    assert (target/'edit.c').read_text() == 'dirty edit\n'
+    before = snapshot()
+    sync(tree, kernel)
+    assert snapshot() == before
     from tools.aot import build
     from tools.eval import measure
     monkeypatch.syspath_prepend(str(rung.ROOT/'tools/eval/whole_image'))
