@@ -193,175 +193,64 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
 
 
 def export_units(files, args):
-    """Reuse complete object loads, with their verifier result and JIT exports."""
-    from collections import Counter
-    from tools.eval.whole_image.cache import Cache, InvalidBlob, verdict_key
-    cache = Cache(args.cache or '/var/tmp/ebpfos-source-cache', args.run/'verdict-cache')
+    """Load every planned object in one guest; keep its verifier result and JIT exports."""
     plan = [line.split('\t') for line in files['image.tsv'].read_text().splitlines()]
-    groups = {}
-    for index, row in enumerate(plan):
-        groups.setdefault(row[0], []).append(index)
-    targets = Counter(row[2] for row in plan)
-    object_inputs = set(groups)
-    frame_inputs = {row[4] for row in plan}
-    extra = {name:cache.file(path) for name,path in files.items()
-             if name not in object_inputs | frame_inputs | {'image.tsv'}}
-    cpu = next((line for line in Path('/proc/cpuinfo').read_text().splitlines()
-                if line.startswith('flags')), '')
-    context = (cache.file(args.kernel_image), cache.file(args.native), cache.file(args.driver))
-    settings = dict(consumer='aot-export-v1', memory_mib=args.memory_mib, cpus=getattr(args, 'cpus', 4),
-                    cpu=cpu, config=cache.file(args.config), extras=extra)
-    if getattr(args, 'load_jobs', 1) != 1:
-        settings['load_jobs'] = args.load_jobs
-    keys, restored, pending, validated = {}, {}, [], set()
+    pending = list(range(len(plan)))
     loader_rc = 0
     raw = args.run/'run'
-    complete = False
-    try:
-        for obj, indices in groups.items():
-            protocol = dict(settings, entries=[
-                [*plan[i][1:4], cache.file(files[plan[i][4]]) if plan[i][4] in files else plan[i][4],
-                 *plan[i][5:]] for i in indices])
-            identity = verdict_key(Path(files[obj]).read_bytes(), *context, protocol)
-            keys[obj] = identity
-            saved = cache.read(identity)
-            if saved is not None:
-                record, payload = saved
-                try:
-                    for value in [*record['outputs'].values(), *record.get('logs', {}).values()]:
-                        if value not in validated:
-                            cache.read_blob(value)
-                            validated.add(value)
-                except (InvalidBlob, FileNotFoundError):
-                    saved = None
-                else:
-                    restored[obj] = identity
-            cache.count('aot_verdict', saved is not None)
-            if saved is None:
-                pending.extend(indices)
-        pending.sort()
-        if pending:
-            supplied = dict(files, image_export=args.driver)
-            if len(pending) != len(plan):
-                selected = args.run/'pending-image.tsv'
-                selected.write_text(''.join('\t'.join(plan[i])+'\n' for i in pending))
-                supplied['image.tsv'] = selected
-            load_option = ' '+str(args.load_jobs) if getattr(args, 'load_jobs', 1) != 1 else ''
-            launch = '/image_export /image.tsv /output/objects'+load_option+' > /output/export.stdout 2> /output/export.stderr\necho $? > /output/export.rc\n/bin/busybox dmesg > /output/kernel.log\n'
-            with tempfile.TemporaryDirectory(prefix='aot-a1-guest-', dir=os.environ.get('TMPDIR','/var/tmp')) as temporary:
-                guest(Path(temporary), args.run, args.kernel_image, supplied, launch, 'run',
-                      memory_mib=args.memory_mib, timeout_seconds=args.timeout_seconds,
-                      retire_staging=True, cpus=getattr(args, 'cpus', 4))
-            # An incomplete guest or failed exporter is never a cache receipt.
-            rc = int(gzip.decompress((raw/'export.rc.gz').read_bytes()))
-            # A loader that finished every object wrote a row for each; its
-            # failed loads do not discard the objects it exported.
-            if rc and not (raw/'objects/loads.csv.gz').is_file():
-                return
-            loader_rc = rc
-        raw.mkdir(parents=True, exist_ok=True)
-        folder = raw/'objects'
-        folder.mkdir(exist_ok=True)
-        fields = dict(objects=['program','index','function','tier','error','file','bytes','jit_error'],
-                      loads=['function','tier','load_error','verified_error','program','verifier_log_level','rejection'])
-        with ExitStack() as streams:
-            writers = {}
-            for name in fields:
-                stream = streams.enter_context(gzip.open(folder/(name+'.csv.gz.new'), 'wt', encoding='utf-8', newline=''))
-                writer = csv.DictWriter(stream, fields[name], lineterminator=chr(10), extrasaction='ignore')
-                writer.writeheader()
-                writers[name] = writer
-            if pending:
-                fresh = list(csv_rows(folder/'objects.csv.gz'))
-                by_object = {}
-                # Stage compressed bodies before sparse plan-label renaming:
-                # a later local label may equal an earlier destination label.
-                with tempfile.TemporaryDirectory(prefix='body-labels-', dir=folder) as staging:
-                    for row in fresh:
-                        if row['file']:
-                            (folder/(row['file']+'.gz')).rename(Path(staging)/(row['file']+'.gz'))
-                    for row in fresh:
-                        local = int(row['program'].removeprefix('entry-'))
-                        index = pending[local]
-                        row['program'] = 'entry-'+str(index)
-                        if row['file']:
-                            source = Path(staging)/(row['file']+'.gz')
-                            row['file'] = row['program']+'-'+row['index']+'.o'
-                            source.rename(folder/(row['file']+'.gz'))
-                        writers['objects'].writerow(row)
-                        by_object.setdefault(plan[index][0], []).append(row)
-                owners = {row[2]:row[0] for row in plan}
-                def mapped_loads():
-                    for row in csv_rows(folder/'loads.csv.gz'):
-                        if row.get('program'):
-                            local = int(row['program'].removeprefix('entry-'))
-                            row['program'] = 'entry-'+str(pending[local])
-                        yield row
-                def owner(row):
-                    return (plan[int(row['program'].removeprefix('entry-'))][0]
-                            if row.get('program') else owners.get(row['function']))
-                log_blobs = None
-                for obj, batch in groupby(mapped_loads(), owner):
-                    loads = list(batch)  # One object's verifier text, never the whole batch.
-                    writers['loads'].writerows(loads)
-                    indices = groups.get(obj, [])
-                    if not indices or obj in restored or any(targets[plan[i][2]] != 1 for i in indices):
-                        continue
-                    if len(loads) != len(indices) or any(
-                            row['tier'] not in ('verified', 'trusted', 'native') or
-                            int(row['load_error']) in (-4, -11, -12) or
-                            int(row['verified_error']) in (-4, -11, -12, -28) for row in loads):
-                        continue
-                    slots = {'entry-'+str(i):str(n) for n,i in enumerate(indices)}
-                    rows = [dict(row) for row in by_object.get(obj, [])]
-                    if any(row['error'] != '0' and row.get('jit_error') != '1' for row in rows):
-                        continue
-                    outputs = {}
-                    for row in rows:
-                        slot = slots[row['program']]
-                        row['program'] = slot
-                        if row['file']:
-                            with gzip.open(folder/(row['file']+'.gz'),'rb') as source, (
-                                    tempfile.NamedTemporaryFile(dir=args.run)) as unpacked:
-                                shutil.copyfileobj(source, unpacked)
-                                unpacked.flush()
-                                row['file'] = slot+'-'+row['index']+'.o'
-                                outputs[row['file']] = cache.blob_file(unpacked.name)
-                    for row in loads:
-                        if row.get('program'):
-                            row['program'] = slots[row['program']]
-                    if log_blobs is None:
-                        log_blobs = {name:cache.blob_file(raw/name) for name in
-                            ('export.stdout.gz','export.stderr.gz','kernel.log.gz') if (raw/name).is_file()}
-                    cache.put(keys[obj], dict(kind='aot-verdict-export', outputs=outputs,
-                        objects=rows, loads=loads, origin=str(args.run), logs=log_blobs), {})
-            written_logs = set()
-            for obj, identity in restored.items():
-                record, _ = cache.read(identity)
-                for name, value in record.get('logs', {}).items():
-                    if (name, value) not in written_logs:
-                        (raw/('cached-'+value+'-'+name)).write_bytes(cache.read_blob(value))
-                        written_logs.add((name, value))
-                indices = groups[obj]
-                for saved in record['loads']:
-                    row = dict(saved)
-                    if row.get('program'):
-                        row['program'] = 'entry-'+str(indices[int(row['program'])])
-                    writers['loads'].writerow(row)
-                for saved in record['objects']:
-                    row = dict(saved)
-                    row['program'] = 'entry-'+str(indices[int(row['program'])])
-                    if row['file']:
-                        data = cache.read_packed_blob(record['outputs'][row['file']])
-                        row['file'] = row['program']+'-'+row['index']+'.o'
-                        (folder/(row['file']+'.gz')).write_bytes(data)
-                    writers['objects'].writerow(row)
+    if pending:
+        supplied = dict(files, image_export=args.driver)
+        load_option = ' '+str(args.load_jobs) if getattr(args, 'load_jobs', 1) != 1 else ''
+        launch = '/image_export /image.tsv /output/objects'+load_option+' > /output/export.stdout 2> /output/export.stderr\necho $? > /output/export.rc\n/bin/busybox dmesg > /output/kernel.log\n'
+        with tempfile.TemporaryDirectory(prefix='aot-a1-guest-', dir=os.environ.get('TMPDIR','/var/tmp')) as temporary:
+            guest(Path(temporary), args.run, args.kernel_image, supplied, launch, 'run',
+                  memory_mib=args.memory_mib, timeout_seconds=args.timeout_seconds,
+                  retire_staging=True, cpus=getattr(args, 'cpus', 4))
+        rc = int(gzip.decompress((raw/'export.rc.gz').read_bytes()))
+        # A loader that finished every object wrote a row for each; its
+        # failed loads do not discard the objects it exported.
+        if rc and not (raw/'objects/loads.csv.gz').is_file():
+            return
+        loader_rc = rc
+    raw.mkdir(parents=True, exist_ok=True)
+    folder = raw/'objects'
+    folder.mkdir(exist_ok=True)
+    fields = dict(objects=['program','index','function','tier','error','file','bytes','jit_error'],
+                  loads=['function','tier','load_error','verified_error','program','verifier_log_level','rejection'])
+    with ExitStack() as streams:
+        writers = {}
         for name in fields:
-            (folder/(name+'.csv.gz.new')).replace(folder/(name+'.csv.gz'))
-        (raw/'export.rc.gz').write_bytes(gzip.compress(f'{loader_rc}\n'.encode()))
-        complete = True
-    finally:
-        cache.close(complete)
+            stream = streams.enter_context(gzip.open(folder/(name+'.csv.gz.new'), 'wt', encoding='utf-8', newline=''))
+            writer = csv.DictWriter(stream, fields[name], lineterminator=chr(10), extrasaction='ignore')
+            writer.writeheader()
+            writers[name] = writer
+        if pending:
+            fresh = list(csv_rows(folder/'objects.csv.gz'))
+            # Stage compressed bodies before plan-label renaming: a later local
+            # label may equal an earlier destination label.
+            with tempfile.TemporaryDirectory(prefix='body-labels-', dir=folder) as staging:
+                for row in fresh:
+                    if row['file']:
+                        (folder/(row['file']+'.gz')).rename(Path(staging)/(row['file']+'.gz'))
+                for row in fresh:
+                    local = int(row['program'].removeprefix('entry-'))
+                    index = pending[local]
+                    row['program'] = 'entry-'+str(index)
+                    if row['file']:
+                        source = Path(staging)/(row['file']+'.gz')
+                        row['file'] = row['program']+'-'+row['index']+'.o'
+                        source.rename(folder/(row['file']+'.gz'))
+                    writers['objects'].writerow(row)
+            def mapped_loads():
+                for row in csv_rows(folder/'loads.csv.gz'):
+                    if row.get('program'):
+                        local = int(row['program'].removeprefix('entry-'))
+                        row['program'] = 'entry-'+str(pending[local])
+                    yield row
+            writers['loads'].writerows(mapped_loads())
+    for name in fields:
+        (folder/(name+'.csv.gz.new')).replace(folder/(name+'.csv.gz'))
+    (raw/'export.rc.gz').write_bytes(gzip.compress(f'{loader_rc}\n'.encode()))
 
 
 def main():
@@ -378,7 +267,6 @@ def main():
     parser.add_argument('--config', type=Path, required=True)
     parser.add_argument('--source-config', type=Path, required=True,
                         help='configuration used to compile the source BPF inputs')
-    parser.add_argument('--cache', type=Path, default=os.environ.get('EBPFOS_SOURCE_CACHE'), help='shared content cache, as for compile-source')
     parser.add_argument('--collect-only', action='store_true')
     parser.add_argument('--memory-mib', type=int, default=2048)
     parser.add_argument('--cpus', type=int, default=4)
