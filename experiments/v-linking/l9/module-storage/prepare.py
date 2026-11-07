@@ -17,6 +17,7 @@ from tools.componentizer.whole_kernel.compile_source import compile_source
 from runtime.link.components import Components
 from runtime.link.image_source import compile_components
 from runtime.link.pipeline import run
+from runtime.native.native_build import additional_symbols
 
 
 def main():
@@ -58,7 +59,12 @@ def main():
             cwd=ROOT, env={**os.environ, 'RT_CONSTANT_RESULT_INPUTS':str(out),
                 'RT_KERNEL_BUILD':str(build),
                 'RT_NATIVE_PAHOLE':str(ROOT/'scripts/pahole-globals.sh')})
-    (out/'producer.json').write_text(json.dumps(dict(state=state, sdk=sdk), indent=2)+chr(10))
+    producer = out/'producer.json'
+    producer.write_text(json.dumps(dict(state=state, sdk=sdk), indent=2)+chr(10))
+    pin = Path('/workspaces/store/pins/function-btf-publication.json')
+    pin.parent.mkdir(parents=True, exist_ok=True)
+    pin.unlink(missing_ok=True)
+    pin.symlink_to(producer)
     module = out/'module'
     module.mkdir(exist_ok=True)
     (module/'operations_entry_body.c').write_bytes((ROOT/'runtime/tests/operations_entry_fixture.c').read_bytes())
@@ -71,20 +77,26 @@ def main():
     make = ['make', '-C', source, 'O='+str(build), 'LLVM=-18',
             'KERNELRELEASE='+release, 'PAHOLE='+str(ROOT/'scripts/pahole-globals.sh')]
     run(out, 'module-prepare', [*make, 'modules_prepare'])
+    additional = additional_symbols(build/'vmlinux.symvers',
+                                    build/'Module.symvers', module/'sdk.symvers')
     run(out, 'module', [*make, 'M='+str(module),
+        'KBUILD_EXTRA_SYMBOLS='+str(additional),
         'KCFLAGS=-I'+str(source/'kernel/ebpfos'), 'modules'])
     shutil.copyfile(module/'operations_entry_fixture.ko', out/'fixture.ko')
     original, selected = out/'original.bc', out/'selected.bc'
     command = '.operations_entry_body.o.cmd'
-    run(out, 'original-source', frontend_command(module, command, original), cwd=build)
+    run(out, 'original-source', frontend_command(module, command, original), cwd=module)
     run(out, 'selected-source', [*frontend_command(module, command, selected),
-                                '-DV_OPS_SELECTED_SOURCE'], cwd=build)
+                                '-DV_OPS_SELECTED_SOURCE'], cwd=module)
     # Discovery reads a linked model; the actual provider loaded by KVM is
     # the untouched Kbuild module. Bindings retain names and provider offsets.
     model = out/'native.elf'
     run(out, 'native-model', ['ld.lld-18', '--unresolved-symbols=ignore-all',
         '--emit-relocs', '-e', '0', '-Ttext=0xffffffffc0000000',
         out/'fixture.ko', '-o', model])
+    # The linked discovery model has independent type IDs; KVM keeps the
+    # original module with Kbuild's split BTF against this Native kernel.
+    run(out, 'model-btf', [ROOT/'scripts/pahole-globals.sh', '-J', model])
     reader = toolchain.path('link-units')
     catalog = Components.discover(original, model, work=out/'discovery',
         reader=reader, task_view=True, changed_members=['v_ops_constant_result'])
