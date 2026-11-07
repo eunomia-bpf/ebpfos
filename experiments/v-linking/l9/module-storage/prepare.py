@@ -57,6 +57,9 @@ def main():
     encoder = Path(state['encoder'])
     os.environ['PAHOLE_BINARY'] = str(encoder)
     def check():
+        # Only the constant-result member and its holders change; the sibling
+        # method retains its native value throughout this transaction.
+        (out/'selected-values.json').write_text(json.dumps([337, 49])+chr(10))
         raw = out/'kvm'/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
         return subprocess.call([sys.executable, '-m', 'pytest', '--guest',
             '--kernel-image='+str(native/'native.bzImage'), '--guest-results='+str(raw),
