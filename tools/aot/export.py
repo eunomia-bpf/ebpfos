@@ -107,9 +107,9 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
         functions.setdefault(name, []).append((index, section, offset, size))
     manifest, records, extra, retained_pools = [], native_records, {}, {}
     used_bodies, used_names = set(), set()
-    # The exported objects of each program whose entry is in the image, and
-    # the private symbols of its subprograms.
-    programs, private = {}, {}
+    # The exported objects of each program whose entry is in the image, the
+    # private symbols of its subprograms and the entry's section family.
+    programs, private, families = {}, {}, {}
     scope = hashlib.sha256(str(Path(output).resolve()).encode()).hexdigest()[:8]
     for row in rows:
         name = row['function']
@@ -154,9 +154,15 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
             source.write_bytes(gzip.decompress((raw/'run/objects'/(row['file']+'.gz')).read_bytes()))
             native_section = image.sections[selected].name if selected is not None else '.text.'+symbol
             source_section = (sections or {}).get(row['program'], {}).get(name)
+            from tools.aot.place_sections import body_section, section_family
             if source_section is not None:
-                from tools.aot.place_sections import body_section
                 native_section = body_section(source_section, symbol)
+            if subprogram:
+                # Only its entry calls it: it has the entry's lifetime and
+                # placement, as derived helpers take their callers' family.
+                native_section = body_section(families[row['program']], symbol)
+            else:
+                families[row['program']] = section_family(native_section)
             finish(source, destination, mapped, section=native_section)
             programs.setdefault(row['program'], []).append(destination)
             if subprogram:

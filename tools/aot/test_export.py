@@ -69,7 +69,8 @@ def test_subprograms_stay_private_to_their_program(tmp_path):
     tool.mkdir()
     subprocess.run(['make', '-s', '-C', root/'kernel/tools/objtool', 'O='+str(tool), '-j2'], check=True)
     source = tmp_path/'native.c'
-    source.write_text('int first(void) { return 1; }\nint second(void) { return 2; }\n')
+    source.write_text('__attribute__((section(".init.text"))) int first(void) { return 1; }\n'
+                      'int second(void) { return 2; }\n')
     native = tmp_path/'native.o'
     subprocess.run(['clang-18', '-ffunction-sections', '-fno-asynchronous-unwind-tables',
                     '-c', source, '-o', native], check=True)
@@ -114,6 +115,9 @@ def test_subprograms_stay_private_to_their_program(tmp_path):
         helper, = [name for name in helpers if name.endswith('_'+program)]
         assert symbols(by_name[entry], '--undefined-only') == [helper]
         assert symbols(by_name[helper], '--defined-only') == [helper]
+        # The helper lives as long as its entry: init text with an init entry.
+        family = '.init.text' if entry == 'first' else '.text'
+        assert family+'.'+helper in {section.name for section in ELF(by_name[helper]['object']).sections}
 
 
 def test_census_root_absent_from_native_still_enters_the_image(tmp_path):
