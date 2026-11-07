@@ -158,9 +158,14 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
             if source_section is not None:
                 native_section = body_section(source_section, symbol)
             if subprogram:
-                # Only its entry calls it: it has the entry's lifetime and
-                # placement, as derived helpers take their callers' family.
-                native_section = body_section(families[row['program']], symbol)
+                # Only its entry calls it. A compiler-created subprogram takes
+                # the entry's family, as derived helpers take their callers';
+                # a source copy keeps its own section (.ref.text may refer to
+                # init data) unless its entry is init text, which bounds
+                # every call.
+                family = families[row['program']]
+                if source_section is None or family.startswith('.init.text'):
+                    native_section = body_section(family, symbol)
             else:
                 families[row['program']] = section_family(native_section)
             finish(source, destination, mapped, section=native_section)
