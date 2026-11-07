@@ -16,7 +16,7 @@ import tempfile
 import time
 
 from tools.aot.elf import ELF
-from tools.aot.lower_unit import set_aside
+from tools.aot.outputs import set_aside
 from tools.aot.jit import config_values, finish
 from tools.aot.sections import load_sections
 from tools.kvm_guest import guest

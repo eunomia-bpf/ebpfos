@@ -12,7 +12,8 @@ import os
 import subprocess
 from pathlib import Path
 
-from tools.aot.lower_unit import runner, write_if_changed
+from tools.aot.lower_stage import runner
+from tools.aot.outputs import write_if_changed
 
 
 def extract(tree, units_tool, native, modules, jobs):

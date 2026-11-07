@@ -19,7 +19,7 @@ from tools.aot.sections import read_entry_program, read_source_origins
 from tools.aot.prepare import prepare as prepare_export
 from tools.aot.reemit import PREPARATION_FIELDS
 from tools.aot.link import read_tiers, write_tiers
-from tools.aot.lower_unit import point, publish, replace_if_changed, set_aside
+from tools.aot.outputs import point, publish, replace_if_changed, set_aside
 
 
 def bitcode_names(*paths):

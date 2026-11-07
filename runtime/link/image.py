@@ -18,7 +18,7 @@ import tempfile
 import zlib
 
 from tools.aot.frames import frames
-from tools.aot.lower_unit import point
+from tools.aot.outputs import point
 from .components import source_identity
 from .pipeline import emit, run, stage
 

@@ -5,123 +5,12 @@ stage. Equal output bytes keep their file and time, so later stages see no
 change (docs/design/engineering.md, "Three minutes from edit to boot").
 """
 import argparse
-import filecmp
 import json
 import os
-import sys
-import tempfile
-import threading
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-
-
-def runner(tree, native):
-    """The existing lowering code, without its content cache."""
-    sys.path.insert(0, str(ROOT/'tools/eval/whole_image'))
-    import run
-    image = Path(tree)/'native-image'
-    image.mkdir(parents=True, exist_ok=True)
-    point(image/'vmlinux', native)
-    run.BPF_CPU, run.FROZEN_STAGES, run.KERNEL_BUILD = 'v4', None, image
-    return run
-
-
-def replace_if_changed(new, old):
-    """Keep the old file and its time when the bytes are equal."""
-    if old.is_file() and not old.is_symlink() and filecmp.cmp(new, old, shallow=False):
-        new.unlink()
-        return False
-    os.replace(new, old)
-    return True
-
-
-def point(link, target):
-    """Make link a symbolic link to target in one rename; an equal link stays."""
-    link, target = Path(link), str(target)
-    if link.is_symlink() and os.readlink(link) == target:
-        return
-    pending = link.with_name(f'.{link.name}.{os.getpid()}.{threading.get_ident()}')
-    pending.symlink_to(target)
-    os.replace(pending, link)
-
-
-def set_aside(path):
-    """Move an output that no longer holds to <name>.previous; nothing is deleted."""
-    path = Path(path)
-    if path.exists() or path.is_symlink():
-        os.replace(path, path.with_name(path.name+'.previous'))
-
-
-def write_if_changed(path, text):
-    with tempfile.NamedTemporaryFile('w', dir=path.parent, delete=False) as stream:
-        stream.write(text)
-    replace_if_changed(Path(stream.name), path)
-
-
-def stages(run, compiler):
-    return [*run.stages(compiler, None, None, granular=True),
-            ('type-names', ['types'], 'ebpfos-btf-type-names')]
-
-
-def publish(source, target):
-    """Retain an output without copying it or truncating another reader's inode."""
-    with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as stream:
-        temporary = Path(stream.name)
-    temporary.unlink()
-    temporary.hardlink_to(source)
-    replace_if_changed(temporary, target)
-
-
-def lower_stage(compiler, native, source, unit, name, recipe, run=None):
-    """Run one make edge, including the existing failure/diagnostic outcome."""
-    from runtime.link.image import pack_object
-    from runtime.link.pipeline import PipelineBug
-    run = run or runner(unit.parent.parent, native)
-    unit.mkdir(parents=True, exist_ok=True)
-    logs = unit/'logs'
-    logs.mkdir(exist_ok=True)
-    previous = recipe['previous']
-    if previous:
-        result = json.loads((unit/(previous+'.json')).read_text())
-    else:
-        point(unit/'source.bc', os.path.relpath(source, unit))
-        result = dict(stage='ready', error='')
-    if result['stage'] == 'ready':
-        with tempfile.TemporaryDirectory(dir=unit, prefix='.stage-') as scratch:
-            output = Path(scratch)/('program.o' if name == 'codegen' else name+'.bc')
-            try:
-                if name == 'codegen':
-                    rc, text = run.emit_unit('lower/codegen', compiler, source, output,
-                                             logs/'codegen.gz')
-                else:
-                    rc, text = run.cached_command('lower/'+name,
-                        ['opt-18', *['-load-pass-plugin='+str(compiler/(plugin+'.so'))
-                                    for plugin in recipe['plugins']],
-                         '-passes='+recipe['passes'], source, '-o', output],
-                        logs/(name+'.gz'), {'unit': source}, {'unit': output},
-                        run.lowering_environment(compiler, recipe['passes']), timeout=None)
-            except PipelineBug as error:
-                rc, text = 1, str(error)
-            if rc:
-                result = dict(stage=name, error=text)
-                publish(source, unit/'failed-input.bc')
-            else:
-                if name == 'codegen':
-                    pack_object(output, output, compress=False)
-                replace_if_changed(output, unit/output.name)
-                if name == 'type-names':
-                    publish(unit/output.name, unit/'lowered.bc')
-                result = dict(stage='ready', error='')
-    if name == 'codegen':
-        result = dict(id=unit.name,
-                      stage='compiled' if result['stage'] == 'ready' else result['stage'],
-                      object=str(unit/'program.o') if result['stage'] == 'ready' else '',
-                      error=result['error'])
-    write_if_changed(unit/('result.json' if name == 'codegen' else name+'.json'),
-                     json.dumps(result, indent=2)+'\n')
-    # Completion time belongs to the make edge, never to an unchanged product.
-    (unit/(name+'.stamp')).touch()
+from tools.aot.outputs import write_if_changed
+from tools.aot.lower_stage import lower_stage, runner, stages
 
 
 def make_rules(tree, compiler, native, planned=None):
@@ -143,7 +32,7 @@ def make_rules(tree, compiler, native, planned=None):
                   prefix+previous+'.json $$(wildcard $(T)/units/$$*/'+previous+'.bc)')
         tools = '$(C)/bpf-codegen' if name == 'codegen' else ' '.join('$(C)/'+p+'.so' for p in plugins)
         features = ' $(FEATURES)' if name == 'assembly' else ''
-        lines += [prefix+name+'.stamp: '+inputs+' '+str(recipe)+' '+tools+features+' '+str(Path(__file__)),
+        lines += [prefix+name+'.stamp: '+inputs+' '+str(recipe)+' '+tools+features+' '+str(Path(__file__).with_name('lower_stage.py')),
                   '\t@$(PYTHON) -m tools.aot.lower_unit --compiler $(C) --native $(NATIVE) --source '+
                   ('$(T)/src/$*.bc' if previous is None else '$(@D)/'+previous+'.bc')+
                   ' --unit $(@D) --stage '+name]

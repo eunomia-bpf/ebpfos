@@ -9,7 +9,7 @@ from runtime.link.image import prepare as prepare_image
 from tools.aot.bind_koperations import relocate
 from tools.aot.constant_pools import pool
 from tools.aot.frames import frames
-from tools.aot.lower_unit import replace_if_changed
+from tools.aot.outputs import replace_if_changed
 from tools.aot.prepare import prepare as prepare_export
 from tools.common import thread_map
 
