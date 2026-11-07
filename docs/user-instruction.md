@@ -1699,3 +1699,23 @@ Recorded 2026-11-07 19:45Z. ebpfos-phobos was rebuilt privileged (spark-manage E
 > 另外一个 workspace应该并行搞一个不太一样的, 这样不需要两边同步? 你想想? 我们整体功能还差? usecase 还差?
 
 Recorded 2026-11-07 19:55Z. will: job 516 had stopped at make tools (one named toolchain folder served two source paths); af731ea9a4 gives each checkout its own tool folder and job 517 runs. Split: will runs the whole-image pipeline (rung 1 B, verified share, rungs 2 to 4, edit-loop speed); phobos-vt runs the runtime and use-case line (BTF binding publication failure, live replacement and per-scope versions on the image, M9 fix pairs, use-case reruns), sharing only code through git. ebpfos-phobos has main and kernel e63a91bb3. Within the three-lane limit, the NOHASH slot becomes the phobos-vt USECASE lane when its pipeline-path cleanup is done.
+
+> 现在改动任何东西对手不需要重新编译吧? 工具链里面也没任何 rm, 确保
+
+> 我的要求要明确记录
+
+> dyn link 和 componet 咋设计的?
+
+Recorded 2026-11-07 20:10Z. A read-only assistant audit found 32 places where the tree still reads undeclared inputs, rewrites equal outputs or redoes whole-image work (scratchpad lc/AUDIT/report.md); the findings went to NOHASH (now also every deletion of outputs in the toolchain and pipeline), SPEED and BTFNAME. The build requirements are numbered in docs/design/engineering.md ("Operator requirements for the build") and AGENTS.md forbids deleting outputs in the toolchain and pipeline.
+
+> 审查之后不需要分, 你自己帮忙确保都做掉吧
+
+> 你自己继续做啥你也想想? 确保编译流程顺畅迭代快速没有等待对吧
+
+> 这些你自己都做掉
+
+> 我逐一盯到完成并核对你自己来做, 不要叫人
+
+> 别人负责实际的代码吗? 讲讲分工>
+
+Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself and closes each in experiments/edit-loop/audit-20261107.md after testing it and running the tree. BTFNAME and SPEED take one wrap-up turn (commit finished edits, delete unfinished ones) and stop; their remaining work is the coordinator's. NOHASH continues hash and output-deletion cleanup outside tools/aot, tools/toolchain, experiments/edit-loop and the pahole scripts. A lane for the phobos-vt runtime and use-case line starts once they stop.

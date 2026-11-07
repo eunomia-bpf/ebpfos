@@ -42,6 +42,24 @@ Measured on rung 1 (runs 353 and 402): native 338 s; source 763 s when every uni
 
 Frozen per-job snapshots stay for acceptance runs and measurement. The edit loop uses the persistent tree.
 
+## Operator requirements for the build
+
+Each line is the operator's requirement in their words, with the date; the
+coordinator applies it to every stage, and AGENTS.md carries the rules lanes
+follow.
+
+1. Three minutes from a kernel or toolchain edit to a booted result (2026-11-07: "是不是修改内核代码或者 toolchain 之后 3 min 必须能启动看到结果?").
+2. Fast builds on will first, easy development (2026-11-07: "先确保 will 上快速构建, 开发容易开发").
+3. One build system, make, with make's own dependency rules (2026-11-07: "都用 make, 统一 make", "是用 make 自己的写以来方式吧").
+4. Nothing is ever built from scratch (2026-11-07: "严禁任何场景从头构建").
+5. No script deletes anything to rebuild it, and the toolchain contains no rm (2026-11-07: "任何脚本也都不应该删掉东西重新构建", "工具链里面也没任何 rm, 确保").
+6. Our own content-hash caches are deleted, and no sha256 or other hash of our own appears; only tools' own hashes stay (2026-11-07: "我们自己写的一套按内容哈希的缓存全部删掉", "是不是要严格禁止出现任何 sha256 / hash, 除非是工具本身自带的? 不要做任何无意义的", "sha256 要去清理").
+7. A change recompiles only what it changes: stages are decoupled so an edit does not recompile everything (2026-11-07: "一定要耦合和重新编译? 不应该吧", "我觉得不应该这样重新编译这么多次, 你看看是不是能进一步解耦", "现在改动任何东西都不需要重新编译吧?").
+8. A verifier change reloads only the programs it can change (2026-11-07: "verifier 改了也不需要重新加载所有的, 先确保能跑").
+9. No private Workspace or private build or compile directory for a lane (2026-11-07: "要写进去禁止 lane 创建每个 lane 私有的 workspace 或者编译目录对吧").
+10. Two Workspaces work on different lines that need no synchronization: will on the whole-image pipeline, phobos-vt on the runtime and use cases (2026-11-07: "另外一个 workspace应该并行搞一个不太一样的, 这样不需要两边同步?").
+11. The operator's requirements are recorded explicitly (2026-11-07: "我的要求要明确记录"): verbatim in docs/user-instruction.md, as a numbered requirement here, and as a rule in AGENTS.md.
+
 ## Directory layout
 
 ```
