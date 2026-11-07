@@ -10,7 +10,6 @@
 #include <string.h>
 #include <unistd.h>
 typedef uint8_t u8;
-#define SHA256_DIGEST_SIZE 32
 #include "koperation_opcode.generated.h"
 
 struct intrinsic_result {

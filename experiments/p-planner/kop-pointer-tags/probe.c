@@ -13,7 +13,6 @@
 #include <unistd.h>
 #include <linux/filter.h>
 typedef uint8_t u8;
-#define SHA256_DIGEST_SIZE 32
 #include "pointer_tag.generated.h"
 
 #define I(C,D,S,O,V) ((struct bpf_insn){.code=C,.dst_reg=D,.src_reg=S,.off=O,.imm=V})
