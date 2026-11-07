@@ -124,7 +124,7 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
             resume_at=None, engine_image=None, to=None):
     """Build one configured source cohort through A; return its B measurement recipe."""
     from tools import toolchain
-    from tools.eval.measure import run_step, retire_build_outputs
+    from tools.eval.measure import run_step
     sys.path.insert(0, str(ROOT/'tools/eval/whole_image'))
     from tools.eval.whole_image import run as compiler
     inputs, raw, source = (Path(p).resolve() for p in (inputs, raw, source))
@@ -228,12 +228,6 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
         capture_state('source-complete')
         return None
     if resume_at != 'export':
-        # Census consumes retained LLVM, not the Source backend's BPF objects.
-        retirement = raw/'retired-compiler-originals.json'
-        retired = json.loads(retirement.read_text()) if retirement.exists() else []
-        retired.extend(retire_build_outputs(dict(build_outputs=[
-            str(path) for path in (inputs/'compiled').glob('*/program.o')]), inputs/'receipts'))
-        retirement.write_text(json.dumps(sorted(set(retired)))+'\n')
         run_step(raw, 'native-symbols', [str(tools/'native-functions'),
                  str(inputs/'native.vmlinux')], resume=resume, heavy=False)
         # Source BTF does not describe compiler-private calling conventions.
@@ -260,14 +254,6 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
         step('pools', 'tools.aot.prepare_image_inputs', '--inputs', inputs/'prepared',
              '--names-tool', tools/'constant-names', '--bindings', raw/'bindings.log',
              '--codegen', tools/'bpf-codegen', '--jobs', jobs)
-        # A failed pool stage keeps every IR input for retry. After its successful
-        # receipt, this cohort resumes at export; those later stages read BPF,
-        # pools and metadata. Original Native/optimizer inputs and lowered facts stay.
-        originals = [str(path) for parent, name_ in ((inputs/'compiled', 'source.bc'),
-                                                    (inputs/'prepared', 'load.bc'))
-                     for path in parent.glob('*/'+name_)]
-        retired.extend(retire_build_outputs(dict(build_outputs=originals), inputs/'receipts'))
-        retirement.write_text(json.dumps(sorted(set(retired)))+'\n')
     exported = inputs/'export'
     export_failures = None
     try:

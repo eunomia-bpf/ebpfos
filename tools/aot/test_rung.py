@@ -400,8 +400,8 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
                 return subprocess.CompletedProcess(argv, 1)
             (prepared/'program.o').write_bytes(b'bound BPF')
         elif executing_stage == 'A':
-            assert not (prepared/'load.bc').exists()
-            assert not (unit/'source.bc').exists()
+            # The IR inputs stay after pools: nothing is retired (audit F29).
+            assert (prepared/'load.bc').exists() and (unit/'source.bc').exists()
             assert (unit/'lowered.bc').read_bytes() == b'lowered.bc'
             assert (prepared/'program.o').read_bytes() == b'bound BPF'
             assert (inputs/'linked-ir.bc').read_bytes() == b'original configured Native module'
@@ -429,7 +429,8 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
         rung.rebuild('01-minimal', inputs, raw, source=tmp_path/'kernel')
     assert (inputs/'compiled/7/source.bc').exists()
     assert (inputs/'prepared/7/load.bc').exists()
-    assert not (inputs/'compiled/7/program.o').exists()
+    # Build outputs stay: nothing is retired or deleted (audit 2026-11-07 F29).
+    assert (inputs/'compiled/7/program.o').exists()
     assert executions == dict(compile=1, prepare=1, pools=1)
     # Actual stage receipts retry only failed pools, retaining its IR until it
     # succeeds; a completed resume then needs no retired intermediate.
@@ -437,9 +438,7 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
     resuming = True
     recipe = rung.rebuild('01-minimal', inputs, raw, source=tmp_path/'kernel', resume=True)
     assert executions == dict(compile=1, prepare=1, pools=2, A=1)
-    retired = json.loads((raw/'retired-compiler-originals.json').read_text())
-    assert set(retired) == {str(inputs/'compiled/7/program.o'),
-                            str(inputs/'compiled/7/source.bc'), str(inputs/'prepared/7/load.bc')}
+    assert not (raw/'retired-compiler-originals.json').exists()
     assert calls['features'][3:] == ['capture-features', str(inputs/'native.bzImage'),
                                     str(inputs/'native.vmlinux'), str(inputs)]
     compile_argv = calls['compile']
@@ -474,7 +473,7 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
     resumed = rung.rebuild('01-minimal', inputs, raw, source=tmp_path/'kernel', resume=True)
     assert resumed['link']['manifest'] == recipe['link']['manifest']
     assert executions == dict(compile=1, prepare=1, pools=2, A=1)
-    assert json.loads((raw/'retired-compiler-originals.json').read_text()) == retired
+    assert not (raw/'retired-compiler-originals.json').exists()
     assert len(reader_builds) == 1
     (inputs/'compiler/link-units').unlink()
     rung.rebuild('01-minimal', inputs, raw, source=tmp_path/'kernel', resume=True)

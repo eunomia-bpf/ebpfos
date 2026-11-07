@@ -666,10 +666,6 @@ def prepare_ladder(path, *, inventory_only=False):
 
 
 
-def retire_build_outputs(rung, target):
-    """Keep the rung interface; build outputs remain in their owning tree."""
-    return []
-
 def compile_inputs(path):
     """Run the existing whole-image compiler without starting verifier guests."""
     spec = json.loads(Path(path).read_text())
