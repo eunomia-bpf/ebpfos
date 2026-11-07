@@ -369,7 +369,7 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
     # No second noinstr rule: the existing census owns its section handling.
     assert (inputs/'native-callable-symbols.txt').read_text() == 'noinstr\npublic\n'
     assert calls['A'][calls['A'].index('--output')+1] == str(inputs/'export')
-    assert recipe['link']['manifest'] == str(inputs/'export/manifest.json')
+    assert recipe['link']['manifest'] == str(inputs/'export/bound-manifest.json')
     assert recipe['link']['work'] == str(inputs/'build')
     assert recipe['boot']['native_image'] == str(inputs/'native.bzImage')
     assert recipe['boot']['aot_image'] == str(inputs/'aot.bzImage')

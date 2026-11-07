@@ -372,6 +372,12 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
     capture_state('A-complete')
     if to == 'export':
         return None
+    # A's JIT objects carry only the runtime patch sites they emit; the link
+    # also needs the census compiler's bound captures for each exported body.
+    bound = exported/'bound-manifest.json'
+    step('captures', 'tools.aot.capture_sites', '--native', inputs/'native.o',
+         '--prepared', inputs/'prepared', '--manifest', exported/'manifest.json',
+         '--compiler', tools/'census-unit', '--output', bound)
     # Keep the same workload as the published record; rebuild its disk bytes.
     block = inputs/'virtio-block.raw'
     with block.open('wb') as stream:
@@ -406,7 +412,7 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
                   verification_records=[str(p) for p in sorted(exported.glob('batch-*/objects/functions.csv'))],
                   export_records=[str(p) for p in sorted(exported.glob('batch-*/objects/functions.csv'))],
                   link=dict(kernel_source=str(source), work=str(work), inputs=str(inputs),
-                            config=str(config), manifest=str(exported/'manifest.json'),
+                            config=str(config), manifest=str(bound),
                             pahole=str(encoder_command), link_only=True, jobs=jobs),
                   boot=boot, source_state=str(provenance/'source-state.json'),
                   input_scope=('Retained producer stages; resumed export in ' if resume_at else
