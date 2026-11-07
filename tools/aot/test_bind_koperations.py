@@ -80,6 +80,7 @@ def test_rebound_operation_exports_and_executes(request, tmp_path, *, target_btf
     (inputs/'entries.json').write_text(json.dumps([
         dict(object=str(bound),program=program,target='bound_count',tier='auto')]))
     prepare_image_inputs(inputs,toolchain.path('test-aot-constant_names'),bindings,jobs=1,codegen=compiler)
+    bound = Path(json.loads((inputs/'entries.json').read_text())[0]['object'])
     entries = export_fixture(tmp_path,output,kernel,exporter,native,
         [dict(object=str(bound),program=program,target='bound_count',tier='auto')])
     assert any(e['function']=='bound_count' for e in entries)

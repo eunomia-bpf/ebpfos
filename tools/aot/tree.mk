@@ -84,7 +84,7 @@ $(IN)/prepared/preparation.csv: $(T)/units/compilation.json $(wildcard $(T)/unit
 $(RAW)/bindings.log: $(IN)/native.vmlinux $(C)/koperation-ids
 	mkdir -p $(RAW)
 	$(C)/koperation-ids $(IN)/native.vmlinux $(IN)/native.vmlinux > $@.new
-	mv $@.new $@
+	cmp -s $@.new $@ && rm $@.new || mv $@.new $@
 
 $(IN)/prepared/pools.json: $(IN)/prepared/preparation.csv $(RAW)/bindings.log $(C)/constant-names $(C)/bpf-codegen
 	$(PYTHON) -m tools.aot.prepare_image_inputs --inputs $(IN)/prepared --names-tool $(C)/constant-names \

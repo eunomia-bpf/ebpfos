@@ -18,6 +18,7 @@ from tools.aot.sections import read_entry_program, read_source_origins
 from tools.aot.prepare import prepare as prepare_export
 from tools.aot.reemit import PREPARATION_FIELDS, pin
 from tools.aot.link import read_tiers, write_tiers
+from tools.aot.lower_unit import replace_if_changed
 
 
 def bitcode_names(*paths):
@@ -202,7 +203,8 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
                         entry = dict(object=str(obj), program=read_entry_program(obj), target=name, tier='auto')
                         return record, finalize_entry(entry) if finalize_entry is not None else entry
                 else:
-                    next_load.replace(load)
+                    # Unchanged bytes keep the file and its time for make.
+                    replace_if_changed(next_load, load)
         except PipelineBug as error:
             record.update(status='package_failed', error=str(error))
             return record, None
@@ -212,8 +214,10 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         # Binding must retain the refreshed compiler body on its next pass.
         (folder/'compiled.o').unlink(missing_ok=True)
         try:
-            emit(folder, load, obj, codegen=codegen, environment={'TMPDIR': '/var/tmp'},
+            emitted = folder/'program.new.o'
+            emit(folder, load, emitted, codegen=codegen, environment={'TMPDIR': '/var/tmp'},
                  strip_debug=True)
+            replace_if_changed(emitted, obj)
             entry = dict(object=str(obj), program=read_entry_program(obj), target=name, tier='auto')
             if finalize_entry is not None:
                 entry = finalize_entry(entry)

@@ -9,41 +9,49 @@ from runtime.link.image import prepare as prepare_image
 from tools.aot.bind_koperations import relocate
 from tools.aot.constant_pools import pool
 from tools.aot.frames import frames
+from tools.aot.lower_unit import replace_if_changed
 from tools.aot.prepare import prepare as prepare_export
 from tools.common import thread_map
 
 
-def prepare_entry(entry, bindings, *, codegen):
-    """Finish one emitted entry while its retained LLVM input is available."""
-    obj = Path(entry['object'])
-    folder = obj.parent
+def prepare_entry(entry, bindings, *, codegen, bindings_path=None):
+    """Finish one emitted entry while its retained LLVM input is available.
+
+    Made like a make target: bound.o and constants.o change only when their
+    bytes do, and bound.json, newer than every input, makes them current
+    (docs/design/engineering.md, "Three minutes from edit to boot").
+    """
+    source = Path(entry['object'])
+    folder = source.parent
+    obj, sidecar, record = folder/'bound.o', folder/'constants.o', folder/'bound.json'
+    inputs = [folder/'load.bc', source, Path(codegen), *([Path(bindings_path)] if bindings_path else [])]
+    if record.is_file() and obj.is_file() and all(
+            path.stat().st_mtime <= record.stat().st_mtime for path in inputs):
+        return {**entry, **json.loads(record.read_text())}
+    record.unlink(missing_ok=True)
     # Target IDs and pool names are re-emitted from the retained load.bc.
     # The existing BPF object is never an input to this binding step.
-    with_pools, bound = folder/'pools.tmp.o', folder/'bound.tmp.o'
-    sidecar = folder/'constants.o'
-    for path in (with_pools, bound):
+    with_pools, bound, constants = folder/'pools.tmp.o', folder/'bound.tmp.o', folder/'constants.tmp.o'
+    for path in (with_pools, bound, constants):
         path.unlink(missing_ok=True)
-    relocate(obj, bound, bindings, codegen=codegen, pool_namespace=folder.name)
-    present = pool(bound, with_pools, sidecar)
-    # An unchanged result is a link to an input. Retain its actual inode
-    # before dropping temporary names, including after an interrupted run.
-    retained = folder/'program.tmp.o'
-    retained.unlink(missing_ok=True)
-    os.link(with_pools.resolve(), retained)
-    retained.replace(obj)
-    # POSIX rename keeps both names when they already share an inode.
-    retained.unlink(missing_ok=True)
-    for path in (with_pools, bound):
-        path.unlink()
-    return {**entry, 'object': str(obj),
-            **({'constant_pool': str(sidecar)} if present else {})}
+    relocate(source, bound, bindings, codegen=codegen, pool_namespace=folder.name)
+    present = pool(bound, with_pools, constants)
+    replace_if_changed(with_pools.resolve(), obj)
+    if present:
+        replace_if_changed(constants, sidecar)
+    for path in (with_pools, bound, constants):
+        path.unlink(missing_ok=True)
+    result = {'object': str(obj), **({'constant_pool': str(sidecar)} if present else {})}
+    record.write_text(json.dumps(result)+'\n')
+    return {**entry, **result}
 
 
-def prepare(inputs, names_tool, bindings, jobs=4, *, codegen=None):
+def prepare(inputs, names_tool, bindings, jobs=4, *, codegen=None, bindings_path=None):
     inputs = Path(inputs).resolve()
     entries = json.loads((inputs/'entries.json').read_text())
     codegen = codegen or Path(names_tool).resolve().parent/'bpf-codegen'
-    with thread_map(lambda entry: prepare_entry(entry, bindings, codegen=codegen), entries, jobs=jobs) as mapped_results:
+    with thread_map(lambda entry: prepare_entry(entry, bindings, codegen=codegen, bindings_path=bindings_path),
+                    entries, jobs=jobs) as mapped_results:
         updated = list(mapped_results)
     (inputs/'entries.json').write_text(json.dumps(updated, indent=2)+'\n')
     (inputs/'pools.json').write_text(json.dumps({entry['object']: entry['constant_pool']
@@ -65,7 +73,8 @@ def main():
     args = parser.parse_args()
     bindings = {int(row['old_id']): {key: int(value) for key, value in row.items()}
                 for row in csv.DictReader(args.bindings.open())}
-    prepare(args.inputs, args.names_tool, bindings, args.jobs, codegen=args.codegen)
+    prepare(args.inputs, args.names_tool, bindings, args.jobs, codegen=args.codegen,
+            bindings_path=args.bindings)
 
 
 if __name__ == '__main__':

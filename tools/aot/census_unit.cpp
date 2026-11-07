@@ -256,6 +256,7 @@ static std::unique_ptr<Module> packageModule(std::unique_ptr<Module> module,
       }
   StripDeadDebugInfoPass().run(*module, analyses);
   wk::nameBtfFunctions(*module, true);
+  wk::distinctBtfFunctions(*module);
   // The upstream JIT reads the source placement itself; the host collector
   // must not be the first place where an init body acquires its lifetime.
   // Name generated BTF functions first so outlined helpers carry it too.
