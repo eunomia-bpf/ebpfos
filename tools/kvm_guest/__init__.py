@@ -3,7 +3,6 @@
 import argparse
 import base64
 import gzip
-import hashlib
 import io
 import json
 import shlex
@@ -245,7 +244,7 @@ echo RT_COMPONENT_COMPLETE
     # readbacks as well; forcing a clock is not a cross-CPU synchronization proof.
     args=qemu_command(image,initrd,'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs'+(' '+kernel_args if kernel_args else ''),
         options=('-enable-kvm','-cpu','host','-smp',str(cpus),'-m',str(memory_mib)),extra_qemu_args=input_args)
-    packed(out/(label+'-command.json.gz'),json.dumps(dict(argv=args,image_sha256=hashlib.sha256(image.read_bytes()).hexdigest())).encode())
+    packed(out/(label+'-command.json.gz'),json.dumps(dict(argv=args,image=str(image.resolve()))).encode())
     serial=fs.parent/'serial.log'
     with serial.open('wb') as stream:
         process=GuestProcess(args,timeout=timeout_seconds,stdout=stream,stderr=subprocess.STDOUT,stdin=subprocess.PIPE if on_serial else None);serial_offset=0

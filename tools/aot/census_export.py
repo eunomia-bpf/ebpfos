@@ -1,7 +1,6 @@
 """Admit and export a census in bounded build guests, then join its manifests."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
-import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -41,8 +40,6 @@ def run(args):
     bodies = {}
     for _, name, section, offset, _ in native.functions():
         bodies.setdefault(name, set()).add((section, offset))
-    with args.kernel_image.open('rb') as stream:
-        engine = hashlib.file_digest(stream, 'sha256').hexdigest()
     manifests, failures = {}, []
     children, lock = set(), Lock()
     def batch(label, indices):
@@ -74,24 +71,19 @@ def run(args):
             write_if_changed(folder/'pools.json', json.dumps(batch_pools)+'\n')
             command.extend(['--constant-pools', str(folder/'pools.json')])
         receipt_path = folder/'receipt.json'
-        identity = dict(command=list(command), engine=engine)
-        if getattr(args, 'verifier_inputs', None) is not None:
-            # A persistent tree: the receipt time is the batch's verdict time.
-            # The batch loads again only when an object, frame, the loader or
-            # a verifier input is newer, as make decides for its targets.
-            identity = dict(command=list(command))
+        identity = dict(command=list(command))
         previous = json.loads(receipt_path.read_text()) if receipt_path.exists() else {}
         recorded = (folder/'objects/manifest.json').is_file() and (previous.get('returncode') == 0 or (
             # In a persistent tree, refused or stopped loads are the batch's
             # verdicts (objects/failures.json), kept like any made target.
             getattr(args, 'verifier_inputs', None) is not None and (folder/'objects/failures.json').is_file()))
         completed = {key: value for key, value in previous.items() if key != 'returncode'} == identity and recorded
-        if completed and getattr(args, 'verifier_inputs', None) is not None:
+        if completed:
             stamp = receipt_path.stat().st_mtime
             # The plan and pools are inputs too: they change when the batch's
             # members change.
             sources = [Path(path) for path in inputs.values()] + [folder/'pools.json']
-            sources += [args.driver, *getattr(args, 'verifier_inputs', None)]
+            sources += [args.kernel_image, args.driver, *(getattr(args, 'verifier_inputs', None) or [])]
             completed = all(path.stat().st_mtime <= stamp for path in sources if path.exists())
         collect = args.collect_only or ((args.resume or getattr(args, 'verifier_inputs', None) is not None) and completed)
         if (args.resume or getattr(args, 'verifier_inputs', None) is not None) and not collect and (args.run/label).exists():

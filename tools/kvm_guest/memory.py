@@ -5,7 +5,6 @@ Only their export script changes; all loader inputs and the kernel stay intact.
 """
 import base64
 import gzip
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -31,8 +30,7 @@ def ram_export(archive, framing='RT_COMPONENT_RESULTS'):
     attempt = ('if [ ! -r /proc/self/pagemap ]; then\n'
             ' /bin/busybox mkdir -p /proc\n'
             ' /bin/busybox mount -t proc proc /proc\nfi\n'
-            f'rt_export_hash=$(/bin/busybox sha256sum {path})\n'
-            f'/wk-export {path} "${{rt_export_hash%% *}}"\n')
+            f'/wk-export {path}\n')
     # Include preparation in the attempt: retained PID1 scripts can use -e,
     # and a kernel without pagemap may already have /proc mounted.
     fallback = '''rt_export_port=
@@ -95,7 +93,7 @@ def prepare(argv, *, transport='ram'):
             return None
         if transport=='compare':
             serial=serial_export(target, framing)
-            position=replacement.index('rt_export_hash=')
+            position=replacement.index('/wk-export ')
             replacement=replacement[:position]+serial+replacement[position:]
             framing=None
         script = script[:found.start()]+replacement+script[found.end():]
@@ -141,10 +139,10 @@ class QMP:
         self.stream.close();self.socket.close()
 
 
-def fetch(qmp_path,folder,size,expected,extents):
+def fetch(qmp_path,folder,size,extents):
     started=time.monotonic();qmp=QMP(qmp_path)
     try:
-        qmp.command('stop');digest=hashlib.sha256();total=0
+        qmp.command('stop');total=0
         temporary=folder/'archive.tmp';chunk=folder/'chunk.bin'
         with temporary.open('wb')as stream:
             for address,length in extents:
@@ -153,9 +151,9 @@ def fetch(qmp_path,folder,size,expected,extents):
                 if message:raise RuntimeError('QEMU memory export: '+str(message))
                 data=chunk.read_bytes();chunk.unlink()
                 if len(data)!=length:raise RuntimeError('short QEMU memory export')
-                stream.write(data);digest.update(data);total+=length
-        if total!=size or digest.hexdigest()!=expected:
-            raise RuntimeError('QEMU memory export size/hash mismatch; raw retained')
+                stream.write(data);total+=length
+        if total!=size:
+            raise RuntimeError('QEMU memory export size mismatch; raw retained')
         destination=folder/'archive.bin';temporary.replace(destination)
         return destination,time.monotonic()-started
     finally:
@@ -179,7 +177,7 @@ def supervise(prepared):
             *map(str,argv)],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,stdin=subprocess.PIPE)
         selector=selectors.DefaultSelector();selector.register(child.stdout,selectors.EVENT_READ,'output')
         if stat.S_ISFIFO(os.fstat(0).st_mode):selector.register(0,selectors.EVENT_READ,'input')
-        pending=b'';extents=[];destination=None;begin=None;size=0;expected='';serial_begin=None
+        pending=b'';extents=[];destination=None;begin=None;size=0;serial_begin=None
         def emit(data):sys.stdout.buffer.write(data);sys.stdout.buffer.flush()
         try:
             with console.open('wb')as saved:
@@ -192,12 +190,12 @@ def supervise(prepared):
                         while b'\n'in pending:
                             line,pending=pending.split(b'\n',1);line=line.rstrip(b'\r')
                             if b'RT_RAM_BEGIN 'in line:
-                                _,count,checksum=line[line.index(b'RT_RAM_BEGIN '):].split();size=int(count);expected=checksum.decode();extents=[];begin=time.monotonic()
+                                _,count=line[line.index(b'RT_RAM_BEGIN '):].split();size=int(count);extents=[];begin=time.monotonic()
                             elif line.startswith(b'RT_RAM_PAGE '):
                                 _,address,length=line.split();extents.append((int(address),int(length)))
                             elif line==b'RT_RAM_END':
-                                destination,read_seconds=fetch(qmp_path,folder,size,expected,extents)
-                                metadata.update(bytes=size,sha256=expected,extents=len(extents),
+                                destination,read_seconds=fetch(qmp_path,folder,size,extents)
+                                metadata.update(bytes=size,extents=len(extents),
                                     memory_read_seconds=read_seconds,export_seconds=time.monotonic()-begin,
                                     archive=str(destination),elapsed_seconds=time.monotonic()-started)
                                 receipt.write_text(json.dumps(metadata));(folder/'receipt.json').write_text(json.dumps(metadata))

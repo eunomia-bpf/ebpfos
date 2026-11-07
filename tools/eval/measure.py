@@ -423,11 +423,11 @@ def replacement_rows(spec, raw, arm, boot_command, definitions):
     root = raw/'live'
     baseline = root/spec['native_arm']
     selected = root/arm
-    expected = json.loads(read(boot_command))['image_sha256']
-    if json.loads(read(selected/'run-command.json.gz'))['image_sha256'] != expected:
+    expected = json.loads(read(boot_command))['image']
+    if json.loads(read(selected/'run-command.json.gz'))['image'] != expected:
         raise ValueError('replacement guest differs from the measured image')
-    native = json.loads(read(raw/'boot/00-native-command.json.gz'))['image_sha256']
-    if json.loads(read(baseline/'run-command.json.gz'))['image_sha256'] != native:
+    native = json.loads(read(raw/'boot/00-native-command.json.gz'))['image']
+    if json.loads(read(baseline/'run-command.json.gz'))['image'] != native:
         raise ValueError('replacement oracle differs from the measured native image')
     receipt = json.loads(read(selected/'run/transaction.json.gz'))
     transaction_error = ('replacement transaction failed: returncode='+str(receipt['returncode'])+

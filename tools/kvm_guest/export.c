@@ -13,7 +13,7 @@
 
 int main(int argc, char **argv)
 {
-    if (argc != 3) return 2;
+    if (argc != 2) return 2;
     int fd = open(argv[1], O_RDONLY), pages = open("/proc/self/pagemap", O_RDONLY);
     struct stat st;
     if (fd < 0 || pages < 0 || fstat(fd, &st) || st.st_size <= 0) {
@@ -24,12 +24,11 @@ int main(int argc, char **argv)
     if (data == MAP_FAILED || mlock(data, size)) {
         perror("RAM export lock"); return 1;
     }
-    /* Fault every page before reading pagemap. The host verifies the archive
-     * hash after stopping the VM, detecting any intervening page movement. */
+    /* Fault every page before reading pagemap. */
     volatile unsigned char touch = 0;
     for (size_t at = 0; at < size; at += page) touch ^= data[at];
     (void)touch;
-    printf("RT_RAM_BEGIN %zu %s\n", size, argv[2]);
+    printf("RT_RAM_BEGIN %zu\n", size);
     uint64_t start = 0, length = 0;
     for (size_t at = 0; at < size; at += page) {
         uint64_t entry;

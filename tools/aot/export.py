@@ -6,7 +6,6 @@ import shutil
 import errno
 import csv
 import gzip
-import hashlib
 import io
 import json
 import os
@@ -110,7 +109,7 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
     # The exported objects of each program whose entry is in the image, the
     # private symbols of its subprograms and the entry's section family.
     programs, private, families = {}, {}, {}
-    scope = hashlib.sha256(str(Path(output).resolve()).encode()).hexdigest()[:8]
+    scope = Path(output).parent.name.replace('-', '_')
     for row in rows:
         name = row['function']
         subprogram = row['index'] != '0'

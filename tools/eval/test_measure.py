@@ -194,10 +194,10 @@ class Measurement(unittest.TestCase):
             def put(path,data):
                 target=raw/path;target.parent.mkdir(parents=True,exist_ok=True)
                 target.write_bytes(gzip.compress(data if isinstance(data,bytes) else json.dumps(data).encode()))
-            put('boot/00-native-command.json.gz',dict(image_sha256='native'))
-            put('boot/00-aot-command.json.gz',dict(image_sha256='aot'))
+            put('boot/00-native-command.json.gz',dict(image='native'))
+            put('boot/00-aot-command.json.gz',dict(image='aot'))
             for arm,image in [('native','native'),('aot-view','aot')]:
-                put('live/'+arm+'/run-command.json.gz',dict(image_sha256=image))
+                put('live/'+arm+'/run-command.json.gz',dict(image=image))
                 put('live/'+arm+'/run/launch.rc.gz',b'0\n')
                 put('live/'+arm+'/run/during.bin.gz',b'different-prefix!'+b'source output')
                 put('live/'+arm+'/run/during.stderr.gz',b'')
@@ -297,10 +297,10 @@ class Measurement(unittest.TestCase):
             put('live/aot-view/run/transaction.json.gz',receipt)
             put('live/aot-view/run/during.stderr.gz',b'workload warning')
             with self.assertRaisesRegex(RuntimeError,'output mismatch'):measure.replacement_rows(*args)
-            put('live/aot-view/run-command.json.gz',dict(image_sha256='another-image'))
+            put('live/aot-view/run-command.json.gz',dict(image='another-image'))
             with self.assertRaisesRegex(ValueError,'measured image'):measure.replacement_rows(*args)
-            put('live/aot-view/run-command.json.gz',dict(image_sha256='aot'))
-            put('live/native/run-command.json.gz',dict(image_sha256='another-native'))
+            put('live/aot-view/run-command.json.gz',dict(image='aot'))
+            put('live/native/run-command.json.gz',dict(image='another-native'))
             with self.assertRaisesRegex(ValueError,'measured native'):measure.replacement_rows(*args)
 
     def test_live_stage_preserves_boot_result_and_reports_paths_independently(self):

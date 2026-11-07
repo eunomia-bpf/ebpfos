@@ -45,7 +45,6 @@ chmod +x "$run/rootfs/init"
 test -e "$run/rootfs/dev/console" || mknod "$run/rootfs/dev/console" c 5 1
 test -e "$run/rootfs/dev/null" || mknod "$run/rootfs/dev/null" c 1 3
 (cd "$run/rootfs" && find . -print | cpio -o -H newc 2> "$run/cpio.log" | gzip -1 > "$run/initramfs.cpio.gz")
-sha256sum "$image" > "$run/kernel-image.sha256"
 set +e
 python3 "$repo/tools/kvm_guest/command.py" 600 "$image" "$run/initramfs.cpio.gz" \
   'console=ttyS0 init=/init panic=-1' -enable-kvm -machine q35 -cpu host -smp 4 -m 2048 \
@@ -54,7 +53,6 @@ rc=$?
 set -e
 printf '%s\n' "$rc" > "$run/qemu-exit-code.txt"
 python3 - "$run" "$image" <<'PY'
-import hashlib
 import pathlib
 import re
 import shutil

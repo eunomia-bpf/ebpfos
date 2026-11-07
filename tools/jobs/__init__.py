@@ -1,6 +1,5 @@
 """Thin Pueue adapter for frozen builds, resource admission and lane wake-up."""
 import base64
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -75,14 +74,10 @@ def start(home=HOME):
 
 def submit(spec, *, home=HOME, after=()):
     start(home)
-    encoded = json.dumps(spec, sort_keys=True)
-    key = hashlib.sha256(encoded.encode()).hexdigest()
     home = Path(home)
     with file_lock(home/'submit.lock'):
         tasks = json.loads(client(home, 'status', '--json'))['tasks']
-        for identity, task in tasks.items():
-            if task['label'] == key and 'Done' not in task['status']:
-                raise RuntimeError('key already queued: '+key+' (Pueue '+identity+')')
+        key = 'job-'+str(max((int(identity) for identity in tasks), default=-1)+1)
         request = home/key/'trials'/str(time.time_ns())/'request.json'
         command = shlex.join([sys.executable, '-m', 'tools.jobs', 'run', str(request), '--home', str(home)])
         identity = client(home, 'add', '--stashed', '--print-task-id', '--group',
@@ -90,7 +85,7 @@ def submit(spec, *, home=HOME, after=()):
                           '--label', key, '--working-directory', ROOT,
                           *[arg for identity in after for arg in ('--after', identity)], '--', command).strip()
         _atomic_path, _atomic_text = request, json.dumps(dict(spec, task=identity, key=key, cleanup=True,
-            scratch=str(Path('/var/tmp/ebpfos')/hashlib.sha256(str(request).encode()).hexdigest()[:32])))
+            scratch=str(Path('/var/tmp/ebpfos')/key)))
         _atomic_path = Path(_atomic_path)
         _atomic_path.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.NamedTemporaryFile(mode='w', dir=_atomic_path.parent, delete=False) as _atomic_stream:
