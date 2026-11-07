@@ -74,7 +74,6 @@ if len(matches) != 24 or set(words) != set(range(24)):
     raise SystemExit("missing or duplicate feature words")
 with (run / "feature-bits.tsv").open("w") as output:
     output.write("# boot_cpu_data.x86_capability, 4-vCPU matching guest\n")
-    output.write(f"# image_sha256={hashlib.sha256(image.read_bytes()).hexdigest()}\n")
     output.write("# cpu_count=4\n")
     for i in range(24 * 32):
         output.write(f"{i}\t{words[i // 32] >> (i % 32) & 1}\tguest\n")
