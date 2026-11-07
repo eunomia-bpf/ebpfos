@@ -127,11 +127,15 @@ def link(source, output, record, *, census=None, replacements=None, btf_ids=None
         raise ValueError('Native object has no nonempty executable function definitions')
     for name, value in (btf_ids or {}).items():
         image.add_absolute(name, value)
-    tiers, objects = {}, {}
+    tiers, objects, sections_of = {}, {}, {}
+    # One index, not one scan of every function per entry: a full image has
+    # tens of thousands of entries.
+    for _, symbol, sec, _, _ in functions:
+        sections_of.setdefault(symbol, set()).add(sec)
     for entry in replacements or []:
         name, tier = entry['function'], entry['tier']
         objects[name] = entry['object']
-        choices = {sec for _, symbol, sec, _, _ in functions if symbol == name}
+        choices = sections_of.get(name, set())
         if len(choices) != 1:
             raise ValueError('AOT manifest has an absent or ambiguous native function: '+name)
         section = next(iter(choices))
@@ -141,9 +145,8 @@ def link(source, output, record, *, census=None, replacements=None, btf_ids=None
     # otherwise the merge silently restores the old machine section name.
     for entry in replacements or []:
         if entry.get('section'):
-            for _, name, section, _, _ in functions:
-                if name == entry['function']:
-                    image.sections[section].name = entry['section']
+            for section in sections_of.get(entry['function'], ()):
+                image.sections[section].name = entry['section']
     rows = []
     for _, name, section, offset, size in functions:
         if section not in selected:
