@@ -48,9 +48,17 @@ int main(void) {
     # while only a real ftrace record acquires tracing ownership.
     resolver = definition((ROOT/'kernel/kernel/ebpfos/function_entries.c').read_text(),
                           'unsigned long bpf_entry_text_location(')
+    view_entry = definition((ROOT/'kernel/kernel/ebpfos/function_native.h').read_text(),
+                            'static inline unsigned long ebpfos_view_entry(')
+    observer_entry = definition((ROOT/'kernel/kernel/ebpfos/ptview.c').read_text(),
+                                'unsigned long ebpfos_ptview_entry(')
     source.write_text(r'''
 #include <assert.h>
 #include <stdbool.h>
+#include <stdint.h>
+typedef uint32_t u32;
+#define ENDBR_INSN_SIZE 4
+static bool is_endbr(u32 *instruction) {return *instruction==0xfa1e0ff3;}
 struct module {bool noinstr;};
 static unsigned long trace, core, module_site;
 static bool entry_module_noinstr(struct module *m, unsigned long a) {return m && m->noinstr;}
@@ -58,7 +66,7 @@ static unsigned long ebpfos_ftrace_entry(unsigned long a) {return trace;}
 static unsigned long entry_native_location(unsigned long a, bool *c) {*c=true;return core;}
 static unsigned long entry_module_native_location(struct module *m, unsigned long a, bool *c)
 {*c=true;return module_site;}
-''' + resolver + r'''
+''' + resolver + view_entry + observer_entry + r'''
 int main(void) {
  bool f=true,c=true;struct module module={};
  trace=104;core=204;module_site=304;
@@ -70,6 +78,14 @@ int main(void) {
  assert(!bpf_entry_text_location(&module,300,&f,&c) && !f && !c);
  trace=0;core=0;
  assert(!bpf_entry_text_location(0,100,&f,&c) && !f);
+ /* Private views and their observers also support original instructions.
+  * Global text mutation above still requires its reserved entry location. */
+ u32 entry[]={0x00ffff8d,0xfa1e0ff3,0x90909090};
+ unsigned long plain=(unsigned long)&entry[0], ibt=(unsigned long)&entry[1];
+ assert(ebpfos_ptview_entry(plain)==plain);
+ assert(ebpfos_ptview_entry(ibt)==ibt+4);
+ trace=104;
+ assert(ebpfos_ptview_entry(plain)==104);
  return 0;
 }
 ''')
