@@ -340,6 +340,28 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         assert set(verdicts) == {'object-0_7.o'} and verdicts['object-0_7.o']['program'] == 'entry-1'
 
 
+        # Legacy batches can contain distinct objects with one function name.
+        # Their original plan labels adopt trusted outputs without a guest.
+        legacy_plan = tmp_path/'legacy.tsv'
+        legacy_rows = []
+        for line in mixed_rows:
+            fields = line.split('\t'); fields[1:3] = ['trusted_fixture']*2
+            legacy_rows.append('\t'.join(fields))
+        legacy_plan.write_text('\n'.join(legacy_rows)+'\n')
+        legacy_files = dict(mixed, **{'image.tsv':str(legacy_plan)})
+        supplied = tmp_path/'legacy.json'; supplied.write_text(json.dumps(legacy_files))
+        options.update(files=supplied, output=tmp_path/'legacy-batches', run=tmp_path/'legacy-logs', verifier_inputs=None)
+        census_export.run(SimpleNamespace(**options))
+        verifier.write_bytes(b'new verifier after legacy exports')
+        options['verifier_inputs'] = [verifier]
+        collected.clear(); submitted.clear()
+        census_export.run(SimpleNamespace(**options))
+        assert not collected and not submitted
+        adopted = json.loads((options['run']/'batch-000/verdicts.json').read_text())['objects']
+        assert {entry['program'] for entry in adopted.values()} == {'entry-0','entry-1'}
+        assert all(entry['tier'] == 'trusted' for entry in adopted.values())
+
+
 def test_current_source_results_feed_the_existing_aot_packager(tmp_path):
     source = tmp_path/'native.c'
     source.write_text('static __attribute__((always_inline)) inline long source_add(long x) { x^=x>>1; x^=x<<2; x^=x>>4; x^=x<<8; x^=x>>16; return x+17; }\n'
@@ -1209,6 +1231,12 @@ def qualify_stage_make(work):
     build()
     assert json.loads(target.read_text())['stage'] == 'late'
     failed = stamps()
+    # A unit failing on its first run has no stale bitcode to fall through.
+    (work/'src/0_17.bc').hardlink_to(source)
+    fresh = work/'units/0_17'
+    subprocess.run([*make, fresh/'result.json'], check=True, stdout=subprocess.DEVNULL)
+    assert json.loads((fresh/'result.json').read_text())['stage'] == 'late'
+    assert not (fresh/'late.bc').exists() and not (fresh/'program.o').exists()
     build()
     assert stamps() == failed
     definition['passes'] = 'instcombine'

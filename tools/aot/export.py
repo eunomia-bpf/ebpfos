@@ -267,6 +267,8 @@ def reload_plan(files, args):
             by_function.setdefault(row['function'], []).append(row['program'])
     prior = old.get('objects', {})
     legacy_rows = {line.split('\t')[0]: line.split('\t') for line in getattr(args, 'previous_plan', [])}
+    legacy_labels = {line.split('\t')[0]: 'entry-'+str(index)
+                     for index, line in enumerate(getattr(args, 'previous_plan', []))}
     labels_used = set(tiers) | {entry['program'] for entry in prior.values()}
     next_label = max((int(label.removeprefix('entry-')) for label in labels_used), default=-1)+1
     stamp = (raw/'export.rc.gz').stat().st_mtime_ns if (raw/'export.rc.gz').is_file() else 0
@@ -281,7 +283,9 @@ def reload_plan(files, args):
         name = row[0]
         previous = prior.get(name)
         candidates = by_function.get(row[2], [])
-        label = previous['program'] if previous else candidates[0] if len(candidates) == 1 else None
+        label = previous['program'] if previous else legacy_labels.get(name)
+        if label is None and len(candidates) == 1:
+            label = candidates[0]
         if label is None or label in labels:
             label, next_label = 'entry-'+str(next_label), next_label+1
         labels.append(label)

@@ -276,9 +276,13 @@ def test_extended_section_indices(tmp_path):
         elf.add_section('.empty', b'')
     selected = {sec for _, _, sec, _, _ in elf.functions()}
     elf.move_sections(selected)
+    elf.add_absolute('__fixture_absolute', 0xfedcba9876543210)
+    elf.symbols[-1][2] = 0x80  # retain reserved st_other bits as wire data
     output = tmp_path/'extended.o'
     elf.write(output)
     reread = ELF(output)
+    absolute, = [symbol for symbol in reread.symbols if reread.symbol_name(symbol) == '__fixture_absolute']
+    assert absolute[2] == 0x80 and absolute[3] == 0xfff1 and absolute[4] == 0xfedcba9876543210
     assert all(sec >= 0xff00 for _, _, sec, _, _ in reread.functions())
     subprocess.check_output(('ld.lld-18', '-r', str(output), '-o', str(tmp_path / 'relinked.o')), text=True)
 
