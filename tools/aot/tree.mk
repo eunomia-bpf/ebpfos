@@ -70,29 +70,41 @@ $(T)/units/compilation.json: FORCE $(T)/features.stamp
 	$(UNITS) -j$(JOBS) all
 FORCE:
 
-# The Native BTF section, replaced only when its bytes change (tree runs of
-# 2026-11-07: units lowered against an older Native carried shifted IDs).
-$(IN)/native.btf: $(IN)/native.vmlinux
-	llvm-objcopy-18 -O binary --only-section=.BTF $< $@.new
-	cmp -s $@.new $@ || mv $@.new $@
+# Facts read from the Native image. Each one is replaced only when its bytes
+# change; a stamp records that the read ran, and the fact's rule has an empty
+# recipe, so make reads its actual time: an equal fact keeps its old time and
+# wakes nothing, and the read does not run again until the image changes
+# (audit 2026-11-07 F20, F21).
+$(RAW)/native.btf.stamp: $(IN)/native.vmlinux
+	mkdir -p $(RAW)
+	llvm-objcopy-18 -O binary --only-section=.BTF $< $(IN)/native.btf.new
+	cmp -s $(IN)/native.btf.new $(IN)/native.btf || mv $(IN)/native.btf.new $(IN)/native.btf
+	touch $@
+$(IN)/native.btf: $(RAW)/native.btf.stamp ;
 
 EXPORTER_SOURCES := $(wildcard runtime/aot/*.c runtime/aot/*.h runtime/link/*.c runtime/link/*.h)
 $(IN)/exporter/image_export: $(EXPORTER_SOURCES)
 	$(PYTHON) -m tools.aot.build_export --kernel-source $(T)/kernel --output $(IN)/exporter
 
-$(RAW)/native-symbols.log: $(IN)/native.vmlinux $(C)/native-functions
+$(RAW)/native-symbols.stamp: $(IN)/native.vmlinux $(C)/native-functions
 	mkdir -p $(RAW)
-	$(C)/native-functions $(IN)/native.vmlinux > $@.new
-	mv $@.new $@
+	$(C)/native-functions $(IN)/native.vmlinux > $(RAW)/native-symbols.log.new
+	cmp -s $(RAW)/native-symbols.log.new $(RAW)/native-symbols.log || mv $(RAW)/native-symbols.log.new $(RAW)/native-symbols.log
+	touch $@
+$(RAW)/native-symbols.log: $(RAW)/native-symbols.stamp ;
 
-$(RAW)/native-entry-roles.log: $(IN)/linked-ir.bc $(IN)/source-modules.json $(IN)/native.vmlinux $(C)/link-units
+$(RAW)/native-entry-roles.stamp: $(IN)/linked-ir.bc $(IN)/source-modules.json $(IN)/native.vmlinux $(C)/link-units
 	mkdir -p $(RAW)
-	$(PYTHON) -m tools.aot.tree roles --tree $(T) > $@.new
-	mv $@.new $@
+	$(PYTHON) -m tools.aot.tree roles --tree $(T) > $(RAW)/native-entry-roles.log.new
+	cmp -s $(RAW)/native-entry-roles.log.new $(RAW)/native-entry-roles.log || mv $(RAW)/native-entry-roles.log.new $(RAW)/native-entry-roles.log
+	touch $@
+$(RAW)/native-entry-roles.log: $(RAW)/native-entry-roles.stamp ;
 
-$(IN)/native-callable-symbols.txt: $(RAW)/native-symbols.log $(RAW)/native-entry-roles.log
+# tree callable writes the table only when it changes.
+$(RAW)/native-callable.stamp: $(RAW)/native-symbols.log $(RAW)/native-entry-roles.log
 	$(PYTHON) -m tools.aot.tree callable --tree $(T)
 	touch $@
+$(IN)/native-callable-symbols.txt: $(RAW)/native-callable.stamp ;
 
 # Each step also depends on its own code (audit 2026-11-07 F05).
 CENSUS_CODE := tools/aot/census.py tools/aot/sections.py tools/aot/reemit.py runtime/link/pipeline.py
@@ -105,10 +117,12 @@ $(IN)/prepared/preparation.csv: $(T)/units/compilation.json $(wildcard $(T)/unit
 	  $(if $(wildcard $(IN)/prepared/preparation.csv),--reuse-prepared $(IN)/prepared)
 	touch $@
 
-$(RAW)/bindings.log: $(IN)/native.vmlinux $(C)/koperation-ids
+$(RAW)/bindings.stamp: $(IN)/native.vmlinux $(C)/koperation-ids
 	mkdir -p $(RAW)
-	$(C)/koperation-ids $(IN)/native.vmlinux $(IN)/native.vmlinux > $@.new
-	cmp -s $@.new $@ || mv $@.new $@
+	$(C)/koperation-ids $(IN)/native.vmlinux $(IN)/native.vmlinux > $(RAW)/bindings.log.new
+	cmp -s $(RAW)/bindings.log.new $(RAW)/bindings.log || mv $(RAW)/bindings.log.new $(RAW)/bindings.log
+	touch $@
+$(RAW)/bindings.log: $(RAW)/bindings.stamp ;
 
 $(IN)/prepared/pools.json: $(IN)/prepared/preparation.csv $(RAW)/bindings.log $(C)/constant-names $(C)/bpf-codegen $(POOLS_CODE)
 	$(PYTHON) -m tools.aot.prepare_image_inputs --inputs $(IN)/prepared --names-tool $(C)/constant-names \
