@@ -1633,3 +1633,11 @@ Recorded 2026-11-07 07:50Z. Decision: one persistent build tree per rung configu
 > 严禁任何场景从头构建. 我们自己写的一套按内容哈希的缓存全部删掉
 
 Recorded 2026-11-07 08:00Z. A second eBPFOS Workspace is created on phobos-vt (48 GB memory, 24 cores, a few hundred GB disk); will and phobos-vt work together. No build starts from scratch: each configuration has one persistent tree that make updates in place; outputs already built are kept and reused, never discarded for a fresh build. The home-made content-hash caches (unit store and keys, and the stores and keys built the same way) are removed, code and data, in favor of the persistent tree, make and standard tools such as ccache.
+
+> 任何脚本也都不应该删掉东西重新构建
+
+> make 的方案是啥? 解释一下? 是用 make 自己的写以来方式吧
+
+> 要写进去禁止 lane 创建每个 lane 私有的 workspace 或者编译目录对吧, 继续搞
+
+Recorded 2026-11-07 08:30Z. AGENTS.md now forbids private Workspaces and private build or compile directories, building from scratch, and scripts that delete outputs to rebuild them. The make plan uses make's own dependency rules (targets, prerequisites, timestamps): one persistent tree per configuration, Kbuild for Native, pattern rules for the per-unit stages, move-if-change so an unchanged output stops the rebuild, A for changed objects, relink and boot.
