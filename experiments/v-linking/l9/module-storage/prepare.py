@@ -10,6 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 from tools import toolchain
+from tools.aot.elf import ELF
 from tools.aot.rung import prepare_tools
 from tools.componentizer.native_set.compile_original_unit import frontend_command
 from tools.componentizer.whole_kernel.compile_source import compile_source
@@ -85,10 +86,14 @@ def main():
                                     build/'Module.symvers', module/'sdk.symvers')
     run(out, 'module', [*make, 'M='+str(module),
         'KBUILD_EXTRA_SYMBOLS='+str(additional),
-        'KCFLAGS=-I'+str(source/'kernel/ebpfos'), 'modules'])
+        'KCFLAGS=-I'+str(source/'kernel/ebpfos')+
+        ' -save-temps=obj -fsave-optimization-record -foptimization-record-passes=inline', 'modules'])
     shutil.copyfile(module/'operations_entry_fixture.ko', out/'fixture.ko')
     original, selected = out/'original.bc', out/'selected.bc'
+    optimizer_input = out/'original.preopt.bc'
     command = '.operations_entry_body.o.cmd'
+    run(out, 'original-input', [*frontend_command(module, command, optimizer_input),
+        '-Xclang', '-disable-llvm-passes'], cwd=module)
     run(out, 'original-source', frontend_command(module, command, original), cwd=module)
     run(out, 'selected-source', [*frontend_command(module, command, selected),
                                 '-DV_OPS_SELECTED_SOURCE'], cwd=module)
@@ -98,6 +103,18 @@ def main():
     run(out, 'native-model', ['ld.lld-18', '--unresolved-symbols=ignore-all',
         '--emit-relocs', '-e', '0', '-Ttext=0xffffffffc0000000',
         out/'fixture.ko', '-o', model])
+    # lld localizes hidden globals in the executable analysis model. Preserve
+    # the actual provider's public/weak ABI, leaving its private symbols local.
+    provider = ELF(out/'fixture.ko', load_data=False)
+    public, weak = [], []
+    for symbol, section in zip(provider.symbols, provider.symbol_sections):
+        binding = symbol[1] >> 4
+        name = provider.symbol_name(symbol)
+        if section and binding in (1, 2) and name:
+            public.append('--globalize-symbol='+name)
+            if binding == 2:
+                weak.append('--weaken-symbol='+name)
+    run(out, 'model-symbols', ['llvm-objcopy-18', *public, *weak, model])
     # The linked discovery model has independent type IDs; KVM keeps the
     # original module with Kbuild's split BTF against this Native kernel.
     run(out, 'model-btf-reset', ['llvm-objcopy-18',
@@ -107,7 +124,8 @@ def main():
     # check-only uses that same provider rather than making another module.
     reader = toolchain.path('link-units')
     catalog = Components.discover(original, model, work=out/'discovery',
-        reader=reader, task_view=True, changed_members=['v_ops_constant_result'])
+        reader=reader, task_view=True, changed_members=['v_ops_constant_result'],
+        remarks=['--inline-input', module/'operations_entry_body.opt.yaml', optimizer_input])
     catalog.write(out/'catalog.json')
     compiler = prepare_tools(out, out/'tools', args.jobs, work=build)
     selected_components = [c for c in catalog.list()
