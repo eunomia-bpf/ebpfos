@@ -5,6 +5,8 @@
 # (tree B run of 2026-11-07: the AOT image printed nothing). A panic hangs
 # (panic=0), so its registers and buffer stay readable.
 # usage: early_boot.sh BZIMAGE VMLINUX OUT [SECONDS [STACK]]
+# QEMU_ARGS adds QEMU options, for example port I/O traces:
+#   QEMU_ARGS="-trace enable=cpu_out -trace enable=cpu_in"
 set -u
 image=$(realpath "$1") vmlinux=$2 out=$3 seconds=${4:-90} stack=${5:-}
 mkdir -p "$out"
@@ -15,7 +17,7 @@ log=$(nm -S "$vmlinux" | awk '$4 == "__log_buf" { print "0x" $1, "0x" $2 }')
   # The monitor reads a leading '/' in a file name as division: name it relative to OUT.
   (cd "$out" && qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 2048 -kernel "$image" \
     -append "console=ttyS0 earlyprintk=serial,ttyS0,115200 ignore_loglevel nokaslr panic=0" \
-    -display none -no-reboot -serial file:serial.log -monitor stdio > monitor.log 2>&1)
+    -display none -no-reboot -serial file:serial.log -monitor stdio ${QEMU_ARGS:-} > monitor.log 2>&1)
 grep -o 'RIP=[0-9a-f]*' "$out/monitor.log" | cut -d= -f2 | while read -r rip; do
   echo "$rip $(addr2line -f -e "$vmlinux" "0x$rip" | head -1)"
 done > "$out/rips.txt"
