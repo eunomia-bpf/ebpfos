@@ -1615,3 +1615,7 @@ Recorded 2026-11-07. The "rule" is the coordinator's own hourly-check rule (from
 > 编译是不是先解决问题? 是不是修改内核代码或者 toolchain 之后 3 min 必须能启动看到结果? 你想想
 
 Recorded 2026-11-07. Each job builds from a snapshot frozen at submission; the rung 1 job took hours, so main moved 23 commits under it. The full recompile came from the type stages being keyed on the whole kernel's BTF (fixed in bae52aad8b), and every stage after Source has no reuse at all (corpus 85 min, bind 31 min, A 41 min per run). The target is now three minutes from a kernel or toolchain change to a booted rung 1 result, through one persistent build tree per configuration where each stage touches only what changed (docs/design/engineering.md, "Three minutes from edit to boot"). It comes before further rung runs.
+
+> 你自己来接手, 停掉所有 lane, 你看看到底是啥原因这么慢? 去把这个修掉, 然后推进功能复现啥的
+
+Recorded 2026-11-07 06:30Z. All lanes are stopped (REPRO and FUNC local loops have STOP files; ABISECT was already stopped); the coordinator works directly. First finding: each A corpus object carried about 730 KB of DWARF beside 10 KB of code, BTF and stack records, and every stage writes per-unit files to a volume that writes small files at about 4 MB/s under load; c1f302549c strips DWARF from A objects. Stale rung jobs 429 and 473 were stopped and rung 1 resubmitted on c1f302549c (job 476).
