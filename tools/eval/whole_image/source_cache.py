@@ -24,6 +24,7 @@ class SourceCache(Cache):
         self.native = Path(native).resolve() if native is not None else None
         self.native_keys = {}
         self.native_projection = None
+        self.native_content = None
         self.btf_reader = None
         super().__init__(root, run)
         self.sources = SourceKeys(source_root, self, work)
@@ -47,12 +48,15 @@ class SourceCache(Cache):
         import subprocess
         if self.btf_reader is None:
             self.btf_reader = toolchain.path('btf-versions')
-        if self.native_projection is None:
-            with self.keyed_lock(key(dict(source_native=self.file(self.native)))):
-                if self.native_projection is None:
+        content = self.file(self.native)
+        if self.native_projection is None or getattr(self, 'native_content', None) != content:
+            with self.keyed_lock(key(dict(source_native=content))):
+                if self.native_projection is None or getattr(self, 'native_content', None) != content:
                     self.native_projection = json.loads(subprocess.check_output([
                         self.btf_reader, '--btf', self.native, '--elf', self.native,
                         '--source-cache', '--out', '-'], text=True))
+                    self.native_content = content
+                    self.native_keys.clear()
         projection = self.native_projection
         if unit is None:
             # Only the exact same Native may migrate a pre-closure receipt.

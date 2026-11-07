@@ -152,13 +152,14 @@ def qualify_cache(args):
     reports = []
     caches = [SourceCache(work/label, toolchain.ROOT, compiler=args.compiler, native=native)
               for label,native in [('before',args.native_before),('after',args.native_after)]]
-    image = work/'native-image'; image.mkdir(exist_ok=True)
-    (image/'vmlinux').symlink_to(args.native_after.resolve())
-    runner.KERNEL_BUILD, runner.BPF_CPU = image, 'v4'
+    runner.BPF_CPU = 'v4'
     runner.FROZEN_STAGES = None
     try:
         outcomes = []
-        for cache in caches:
+        for label, cache, native in zip(('before','after'),caches,(args.native_before,args.native_after)):
+            image = work/label/'native-image'; image.mkdir(parents=True,exist_ok=True)
+            (image/'vmlinux').symlink_to(native.resolve())
+            runner.KERNEL_BUILD = image
             runner.CACHE = cache
             outcomes.append(CompileResults(runner,args.compiler,identify=cache.identify,
                 checkpoint=runner.stages(args.compiler,None,None)[-1][0]))
