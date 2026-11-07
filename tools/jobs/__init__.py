@@ -167,7 +167,6 @@ def callback(identity, home=HOME):
     with tempfile.NamedTemporaryFile(mode='w', dir=_atomic_path.parent, delete=False) as _atomic_stream:
         _atomic_stream.write(_atomic_text)
     os.replace(_atomic_stream.name, _atomic_path)
-    from tools.eval.whole_image.rebuild_snapshot import gc
-    if spec.get('cleanup'):
-        gc(home)
+    # A finished job keeps its work: nothing is deleted to be rebuilt later
+    # (operator, 2026-11-07: "任何脚本也都不应该删掉东西重新构建").
     return receipt

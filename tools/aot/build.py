@@ -196,7 +196,8 @@ def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fal
         if native_ir:
             capture['native_ir'] = str(Path(native_ir).resolve())
         path.write_text(json.dumps(capture)+'\n')
-        (work/'vmlinux.o').unlink(missing_ok=True)
+        # Kbuild relinks vmlinux.o only when an input changed; an unchanged
+        # tree keeps the native object and IR it captured last time.
         subprocess.run([*make, 'LD='+str(ROOT/'tools/aot/ld.py'),
                         'bzImage', 'vmlinux'], env=env, check=True)
         shutil.copyfile(work/'vmlinux', inputs/'native.vmlinux')
