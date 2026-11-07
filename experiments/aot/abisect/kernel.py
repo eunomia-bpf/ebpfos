@@ -33,8 +33,11 @@ def main():
                  config=str(args.config.resolve()), encoder=str(encoder))
     (out/'source-state.json').write_text(json.dumps(state, indent=2)+'\n')
     os.environ['PAHOLE_BINARY'] = str(encoder)
-    shared_native(source, inputs, raw, [args.config.resolve()], state,
+    _, work = shared_native(source, inputs, raw, [args.config.resolve()], state,
                   encoder, args.jobs, encoder_command=ROOT/'scripts/pahole-globals.sh')
+    objtool = inputs/'objtool'
+    objtool.unlink(missing_ok=True)
+    objtool.symlink_to(work/'tools/objtool/objtool')
     return 0
 
 
