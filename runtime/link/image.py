@@ -7,6 +7,7 @@ records supply trusted frames; no bound is guessed from BPF instructions.
 import argparse
 import gzip
 import json
+import os
 import shutil
 from pathlib import Path
 import subprocess
@@ -325,21 +326,29 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
             destination.symlink_to(path)
         frames = '-'
         if any(e['tier'] in ('trusted', 'auto') for e in group):
-            try:
-                sizes = frame_reader(path)
-            except (ValueError, KeyError, IndexError, TypeError, StopIteration,
-                    struct.error, FileNotFoundError, subprocess.CalledProcessError) as error:
-                # This legacy table is optional for normal verification and
-                # for C4's complete BTF frame contracts. Never retain partial
-                # or guessed sizes after a decoder failure.
-                print(f'{path}: legacy compiler frames unavailable: {error}', file=sys.stderr)
-                sizes = {}
+            # The table belongs to its object and is read again only when the
+            # object is newer, as make would: an unchanged object keeps its
+            # table and its time, so the batches loading it stay current.
+            table = path.parent/(path.name+'.frames.tsv')
+            if not os.access(path.parent, os.W_OK):
+                table = out/f'frames-{index}.table.tsv'
+            if not table.is_file() or table.stat().st_mtime < path.stat().st_mtime:
+                try:
+                    sizes = frame_reader(path)
+                except (ValueError, KeyError, IndexError, TypeError, StopIteration,
+                        struct.error, FileNotFoundError, subprocess.CalledProcessError) as error:
+                    # This legacy table is optional for normal verification and
+                    # for C4's complete BTF frame contracts. Never retain partial
+                    # or guessed sizes after a decoder failure.
+                    print(f'{path}: legacy compiler frames unavailable: {error}', file=sys.stderr)
+                    sizes = {}
+                table.write_text(''.join(f'{name}\t{size}\n' for name, size in sorted(sizes.items())))
             # Normal verification computes its own frame sizes. An empty
             # compiler table matters only when trusted loading needs it;
             # the kernel can also consume complete native BTF frame records.
             frames = f'frames-{index}.tsv'
             (out / frames).unlink(missing_ok=True)
-            (out / frames).write_text(''.join(f'{name}\t{size}\n' for name, size in sorted(sizes.items())))
+            (out / frames).symlink_to(table)
             runtime_files[frames] = str(out / frames)
         for entry in group:
             fields = [obj, entry['program'], entry['target'], entry['tier'], frames]

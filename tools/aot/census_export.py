@@ -56,7 +56,7 @@ def run(args):
             for name in (fields[0], fields[4]):
                 if name != '-':
                     inputs[name] = files[name]
-        (folder/'image.tsv').write_text('\n'.join(lines)+'\n')
+        write_if_changed(folder/'image.tsv', '\n'.join(lines)+'\n')
         inputs['image.tsv'] = str((folder/'image.tsv').resolve())
         batch_pools = pool_labels(pools, range(start, start + len(lines)))
         (folder/'files.json').write_text(json.dumps(inputs, indent=2)+'\n')
@@ -71,7 +71,7 @@ def run(args):
         if getattr(args, 'cpus', 4) != 4:
             command.extend(['--cpus', str(args.cpus)])
         if batch_pools:
-            (folder/'pools.json').write_text(json.dumps(batch_pools)+'\n')
+            write_if_changed(folder/'pools.json', json.dumps(batch_pools)+'\n')
             command.extend(['--constant-pools', str(folder/'pools.json')])
         receipt_path = folder/'receipt.json'
         identity = dict(command=list(command), engine=engine)
@@ -88,7 +88,9 @@ def run(args):
         completed = {key: value for key, value in previous.items() if key != 'returncode'} == identity and recorded
         if completed and getattr(args, 'verifier_inputs', None) is not None:
             stamp = receipt_path.stat().st_mtime
-            sources = [Path(path) for name, path in inputs.items() if name != 'image.tsv']
+            # The plan and pools are inputs too: they change when the batch's
+            # members change.
+            sources = [Path(path) for path in inputs.values()] + [folder/'pools.json']
             sources += [args.driver, *getattr(args, 'verifier_inputs', None)]
             completed = all(path.stat().st_mtime <= stamp for path in sources if path.exists())
         collect = args.collect_only or ((args.resume or getattr(args, 'verifier_inputs', None) is not None) and completed)
@@ -189,6 +191,12 @@ def run(args):
         status='failed' if failures else 'passed', failures=failures), indent=2)+'\n')
     if failures:
         raise RuntimeError('export batches failed; see '+str(args.output/'receipt.json'))
+
+
+def write_if_changed(path, text):
+    """Keep an unchanged batch input and its time, as make needs."""
+    if not path.is_file() or path.read_text() != text:
+        path.write_text(text)
 
 
 def main():
