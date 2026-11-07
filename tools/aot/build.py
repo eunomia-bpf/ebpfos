@@ -46,11 +46,34 @@ def compiler_flags(inputs, plugin, producer, link_only, native_ir=None, *, sourc
                if native_ir else '')
     flags = ('-ffunction-sections '+capture+' '.join(frontend)+' '+
              ' '.join('-fpass-plugin='+str(path) for path in passes))
+    # Kbuild reruns a command when its text changes. The plugins' newest time
+    # is part of the text, so a changed plugin recompiles what it compiles
+    # (audit 2026-11-07 F03); an unchanged plugin keeps every object.
+    tools = [Path(path) for path in (*passes, inputs/'source-declarations.so') if Path(path).exists()]
+    if tools:
+        flags += ' -D__EBPFOS_PLUGIN_EPOCH='+str(max(int(tool.stat().st_mtime) for tool in tools))
     if source is not None and work is not None:
         flags += (' -ffile-prefix-map='+str(source)+'=/ebpfos/source'
                   ' -ffile-prefix-map='+str(work)+'=/ebpfos/build')
     recipe.write_text(flags+'\n')
     return flags
+
+
+def _relink(work):
+    """Make Kbuild link vmlinux.o again: the previous one moves aside and
+    nothing is deleted (operator, 2026-11-07: "工具链里面也没任何 rm")."""
+    current = Path(work)/'vmlinux.o'
+    if current.exists():
+        os.replace(current, current.with_name('vmlinux.o.previous'))
+
+
+def _link_tools(work, tools):
+    """The Native link runs the LTO plugin, ld.py and pahole, which Kbuild does
+    not list: when one is newer than vmlinux.o, link again (audit F03, F09)."""
+    current = Path(work)/'vmlinux.o'
+    newest = max((Path(tool).stat().st_mtime for tool in tools if tool and Path(tool).is_file()), default=0)
+    if current.exists() and newest > current.stat().st_mtime:
+        _relink(work)
 
 
 def _link_mode(work, mode=None):
@@ -221,7 +244,9 @@ def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fal
         # link replaces sections in the same vmlinux.o, so after one the
         # native link runs again.
         if _link_mode(work) != 'native':
-            (work/'vmlinux.o').unlink(missing_ok=True)
+            _relink(work)
+        _link_tools(work, [capture['lto_pass'], ROOT/'tools/aot/ld.py',
+                           os.environ.get('PAHOLE_BINARY', '')])
         subprocess.run([*make, 'LD='+str(ROOT/'tools/aot/ld.py'),
                         'bzImage', 'vmlinux'], env=env, check=True)
         _link_mode(work, 'native')
@@ -312,7 +337,7 @@ def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fal
         link_make += [*old_inputs, 'MAKE='+shlex.join([make[0], *old_inputs])]
     # The manifest/JSON contents are not Kbuild prerequisites. Force the
     # wrapper to consume this invocation's inputs even when LD is unchanged.
-    (work/'vmlinux.o').unlink(missing_ok=True)
+    _relink(work)
     _link_mode(work, 'aot')
     subprocess.run([*link_make, 'LD='+str(ROOT/'tools/aot/ld.py'),
                     'bzImage', 'vmlinux'], env=env, check=True)
@@ -323,7 +348,7 @@ def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fal
         shutil.copyfile(work/'vmlinux', inputs/'btf-source.vmlinux')
         settings['btf_image'] = str(inputs/'btf-source.vmlinux')
         path.write_text(json.dumps(settings, indent=2)+'\n')
-        (work/'vmlinux.o').unlink(missing_ok=True)
+        _relink(work)
         subprocess.run([*link_make, 'LD='+str(ROOT/'tools/aot/ld.py'),
                         'bzImage', 'vmlinux'], env=env, check=True)
         counts = json.loads((inputs/'counts.json').read_text())

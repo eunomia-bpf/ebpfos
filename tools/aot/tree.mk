@@ -12,6 +12,11 @@
 #
 # A step whose output comes out byte-identical keeps the old file and time, so
 # later rules do not rerun. Nothing here deletes an output to rebuild it.
+#
+# Each named step reaches the steps before it (audit 2026-11-07 F08): boot runs
+# export, export runs units, units runs native and tools, native runs sync and
+# installs pahole. Each one is make-incremental inside, so an unchanged step
+# costs its check only.
 
 PYTHON ?= python3
 JOBS ?= 16
@@ -26,17 +31,22 @@ $(error set T to the build tree)
 endif
 
 .PHONY: all sync native tools features units export
-all: export
+all: boot
 
 sync:
 	$(PYTHON) -m tools.aot.tree sync --tree $(T) --kernel $(KERNEL)
 
-native:
+# pahole is a compiler tool of the tree: tools installs it, and the Native link
+# that runs it depends on it (audit F09).
+$(T)/pahole: FORCE
+	$(PYTHON) -m tools.toolchain pahole --output $@
+
+native: sync $(T)/pahole
 	PAHOLE_BINARY=$(T)/pahole $(PYTHON) -m tools.aot.build --kernel-source $(T)/kernel --work $(T)/build \
 	  --inputs $(IN) --config $(T)/kernel.config --native-ir $(IN)/linked-ir.bc \
 	  --pahole scripts/pahole-globals.sh --native-only --jobs $(JOBS)
 
-tools:
+tools: $(T)/pahole
 	$(UNITS) tools
 
 # The capture boots the native image. Its table replaces the old one only when
@@ -50,7 +60,7 @@ $(T)/features.stamp: $(IN)/native.bzImage $(IN)/native.vmlinux
 
 # units.mk decides which units to lower; compilation.json changes only when a
 # unit's result does.
-units: $(T)/units/compilation.json
+units: native tools $(T)/units/compilation.json
 $(T)/units/compilation.json: FORCE $(T)/features.stamp
 	$(UNITS) extract
 	$(UNITS) -j$(JOBS) all
@@ -60,7 +70,7 @@ FORCE:
 # 2026-11-07: units lowered against an older Native carried shifted IDs).
 $(IN)/native.btf: $(IN)/native.vmlinux
 	llvm-objcopy-18 -O binary --only-section=.BTF $< $@.new
-	cmp -s $@.new $@ && rm $@.new || mv $@.new $@
+	cmp -s $@.new $@ || mv $@.new $@
 
 EXPORTER_SOURCES := $(wildcard runtime/aot/*.c runtime/aot/*.h runtime/link/*.c runtime/link/*.h)
 $(IN)/exporter/image_export: $(EXPORTER_SOURCES)
@@ -90,7 +100,7 @@ $(IN)/prepared/preparation.csv: $(T)/units/compilation.json $(wildcard $(T)/unit
 $(RAW)/bindings.log: $(IN)/native.vmlinux $(C)/koperation-ids
 	mkdir -p $(RAW)
 	$(C)/koperation-ids $(IN)/native.vmlinux $(IN)/native.vmlinux > $@.new
-	cmp -s $@.new $@ && rm $@.new || mv $@.new $@
+	cmp -s $@.new $@ || mv $@.new $@
 
 $(IN)/prepared/pools.json: $(IN)/prepared/preparation.csv $(RAW)/bindings.log $(C)/constant-names $(C)/bpf-codegen
 	$(PYTHON) -m tools.aot.prepare_image_inputs --inputs $(IN)/prepared --names-tool $(C)/constant-names \
@@ -104,7 +114,7 @@ $(IN)/prepared/pools.json: $(IN)/prepared/preparation.csv $(RAW)/bindings.log $(
 # verifier edit reloads verified objects; a JIT edit retries every tier.
 VERIFIER := $(wildcard $(T)/build/kernel/bpf/built-in.a)
 JIT := $(wildcard $(T)/build/kernel/bpf/core.o $(T)/build/arch/x86/net/*.o)
-export: $(IN)/export/manifest.json
+export: units $(IN)/export/manifest.json
 $(IN)/export/manifest.json: $(IN)/prepared/pools.json $(IN)/exporter/image_export $(VERIFIER) $(JIT) $(IN)/native.o \
     tools/aot/export.py tools/aot/census_export.py tools/aot/jit.py
 	$(PYTHON) -m tools.aot.census_export --files $(IN)/prepared/export/files.json \
@@ -131,7 +141,7 @@ $(IN)/measurement.json: $(IN)/export/bound-manifest.json $(IN)/inventory.stamp
 # B: link the AOT image and compare its boot with native. A boot is an
 # observation, so every request runs it again.
 .PHONY: boot
-boot: $(IN)/measurement.json
+boot: export $(IN)/measurement.json
 	$(PYTHON) -m tools.eval.measure --config $(IN)/measurement.json --out $(T)/measure \
 	  --raw $(RAW)/measure-$$(date -u +%Y%m%dT%H%M%SZ)
 

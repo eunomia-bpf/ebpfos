@@ -1,11 +1,12 @@
 #!/bin/sh
-# Run tree targets with the committed pipeline code. Lanes edit the shared
-# checkout in place; a tree job imports its tools from TREE/pipeline, a
-# worktree moved to the shared repository's main when the job starts, so an
-# edit in progress never reaches a running job (tree run 512 of 2026-11-07
-# failed importing a half-edited tools/kvm_guest). One job at a time holds
-# TREE/.lock.
-# usage: [REV=commit] pipeline_run.sh TREE OUT TARGET...  (REV defaults to main)
+# Run tree targets with committed pipeline code and a committed kernel. Lanes
+# edit the shared checkout in place; a tree job imports its tools from
+# TREE/pipeline, a worktree moved to REV when the job starts, and builds the
+# kernel commit REV records, from TREE/pipeline/kernel, a worktree of the
+# kernel repository (audit 2026-11-07 F04, F19). An edit in progress never
+# reaches a running job. One job at a time holds TREE/.lock.
+# usage: [REV=commit] pipeline_run.sh TREE OUT [TARGET...]  (REV defaults to
+# main; the targets default to boot, which reaches every stage)
 set -eu
 tree=$1
 shared=/workspaces/repository
@@ -13,11 +14,21 @@ pipeline=$tree/pipeline
 exec 9> "$tree/.lock"
 flock 9
 if [ ! -d "$pipeline" ]; then
-  git -C "$shared" worktree add -q --detach "$pipeline" main
-  # The kernel is the shared submodule checkout; sync copies its changes.
-  rmdir "$pipeline/kernel"
-  ln -s "$shared/kernel" "$pipeline/kernel"
+  git -C "$shared" worktree add -q --detach "$pipeline" "${REV:-main}"
 fi
 git -C "$pipeline" checkout -q --detach "$(git -C "$shared" rev-parse "${REV:-main}")"
-echo "pipeline at $(git -C "$pipeline" log --oneline -1)"
-exec sh "$pipeline/experiments/edit-loop/tree_steps.sh" "$@"
+kernel=$(git -C "$pipeline" rev-parse HEAD:kernel)
+if [ -L "$pipeline/kernel" ] || [ ! -e "$pipeline/kernel/.git" ]; then
+  # The kernel checkout is the submodule's own worktree at the recorded commit.
+  # The earlier link or empty submodule folder moves aside; nothing is deleted.
+  mkdir -p "$tree/raw"
+  [ -e "$pipeline/kernel" ] || [ -L "$pipeline/kernel" ] && \
+    mv "$pipeline/kernel" "$tree/raw/pipeline-kernel-before.$(date -u +%Y%m%dT%H%M%SZ)"
+  git -C "$shared/kernel" worktree add -q --detach "$pipeline/kernel" "$kernel"
+fi
+git -C "$pipeline/kernel" checkout -q --detach "$kernel"
+echo "pipeline at $(git -C "$pipeline" log --oneline -1), kernel at $(git -C "$pipeline/kernel" log --oneline -1)"
+out=$2
+shift 2
+[ $# -gt 0 ] || set -- boot
+exec sh "$pipeline/experiments/edit-loop/tree_steps.sh" "$tree" "$out" "$@"
