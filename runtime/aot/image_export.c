@@ -106,6 +106,15 @@ static long monotonic_seconds(void)
  return now.tv_sec;
 }
 
+/* CPU time a load worker has used, including the verifier inside bpf(). */
+static long worker_cpu_ms(pid_t pid)
+{
+ clockid_t clock;
+ struct timespec used;
+ if (clock_getcpuclockid(pid, &clock) || clock_gettime(clock, &used)) return -1;
+ return used.tv_sec*1000+used.tv_nsec/1000000;
+}
+
 static FILE *part_file(const char *directory, const char *kind, size_t index)
 {
  char path[2048];
@@ -171,6 +180,7 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
  if (jobs > EXPORT_MAX_WORKERS) jobs = EXPORT_MAX_WORKERS;
  pid_t *children = calloc(EXPORT_MAX_WORKERS, sizeof(*children));
  long stopped_at[EXPORT_MAX_WORKERS] = {0};
+ long cpu_ms[EXPORT_MAX_WORKERS] = {0}, busy_at[EXPORT_MAX_WORKERS] = {0}, beat = 0;
  struct export_work *work = mmap(NULL, sizeof(*work), PROT_READ|PROT_WRITE,
                                  MAP_SHARED|MAP_ANONYMOUS, -1, 0);
  if (!units || !children || work == MAP_FAILED) return 1;
@@ -192,10 +202,12 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
   }
   children[started] = child;
  }
- /* Reap workers. A worker silent on one object for EXPORT_HUNG_SECONDS, or
-  * one that died while loading, loses only that object: record it, stop the
-  * worker and start a replacement for the remaining objects. A stopped worker
-  * that cannot leave the kernel is not waited for. */
+ /* Reap workers. A worker that used no CPU on one object for
+  * EXPORT_HUNG_SECONDS, or one that died while loading, loses only that
+  * object: record it, stop the worker and start a replacement for the
+  * remaining objects. A load that keeps using CPU (a long verification) runs
+  * to its end. A stopped worker that cannot leave the kernel is not waited
+  * for. Active loads are reported every minute so the console stays live. */
  for (;;) {
   int status;
   pid_t child = waitpid(-1, &status, WNOHANG);
@@ -220,12 +232,20 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
   }
   unsigned active = 0;
   long now = monotonic_seconds();
+  int report = progress && now - beat >= 60;
+  if (report) beat = now;
   for (unsigned slot = 0; slot < started; ++slot) {
    if (!children[slot] || stopped_at[slot]) continue;
    size_t held = atomic_load(&work->current[slot]);
-   if (held != SIZE_MAX && now - atomic_load(&work->since[slot]) >= EXPORT_HUNG_SECONDS) {
+   long used = worker_cpu_ms(children[slot]);
+   if (used != cpu_ms[slot]) {cpu_ms[slot] = used;busy_at[slot] = now;}
+   long since = atomic_load(&work->since[slot]);
+   if (held != SIZE_MAX && report && now - since >= 60)
+    fprintf(progress, "AOT load active %s: %ld s, %ld ms CPU\n", units[held]->path, now - since, used);
+   long idle = now - (busy_at[slot] > since ? busy_at[slot] : since);
+   if (held != SIZE_MAX && idle >= EXPORT_HUNG_SECONDS) {
     char reason[96];
-    snprintf(reason, sizeof(reason), "load did not return within %d s", EXPORT_HUNG_SECONDS);
+    snprintf(reason, sizeof(reason), "load used no CPU for %d s", EXPORT_HUNG_SECONDS);
     record_stopped_load(work, units[held], held, directory, diagnostic_arm, reason);
     atomic_store(&work->current[slot], SIZE_MAX);
     kill(children[slot], SIGKILL);
@@ -243,6 +263,7 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
     export_worker(work, started, units, length, directory, diagnostic_arm);
    } else {children[started++] = replacement;++active;}
   }
+  if (report) fflush(progress);
   if (!active) break;
   if (!child) sleep(1);
  }
