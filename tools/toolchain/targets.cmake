@@ -767,7 +767,10 @@ ExternalProject_Add(pahole
   PREFIX "${CMAKE_BINARY_DIR}/pahole"
   GIT_REPOSITORY https://github.com/acmel/dwarves.git GIT_TAG v1.31 GIT_SHALLOW TRUE
   UPDATE_DISCONNECTED TRUE
-  PATCH_COMMAND patch --batch -p1 -i "${PROJECT_ROOT}/tools/componentizer/native_set/pahole-static-storage.patch"
+  # A changed patch applies again to the pinned release: git restores the
+  # files the patches touched, then all patches apply (audit 2026-11-07 F13).
+  PATCH_COMMAND git checkout -- .
+    COMMAND patch --batch -p1 -i "${PROJECT_ROOT}/tools/componentizer/native_set/pahole-static-storage.patch"
     COMMAND patch --batch -p1 -i "${PROJECT_ROOT}/tools/componentizer/native_set/pahole-native-abi.patch"
     COMMAND patch --batch -p1 -i "${PROJECT_ROOT}/tools/componentizer/native_set/pahole-linkage-name.patch"
   CMAKE_ARGS -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF
@@ -775,6 +778,13 @@ ExternalProject_Add(pahole
   INSTALL_COMMAND "${CMAKE_COMMAND}" -E copy_if_different <BINARY_DIR>/pahole "${CMAKE_BINARY_DIR}/bin/pahole"
   BUILD_BYPRODUCTS "${CMAKE_BINARY_DIR}/bin/pahole"
   EXCLUDE_FROM_ALL TRUE)
+# With UPDATE_DISCONNECTED the build runs the patch_disconnected step.
+foreach(step patch patch_disconnected)
+  ExternalProject_Add_StepDependencies(pahole ${step}
+    "${PROJECT_ROOT}/tools/componentizer/native_set/pahole-static-storage.patch"
+    "${PROJECT_ROOT}/tools/componentizer/native_set/pahole-native-abi.patch"
+    "${PROJECT_ROOT}/tools/componentizer/native_set/pahole-linkage-name.patch")
+endforeach()
 
 file(READ "${PROJECT_ROOT}/tools/componentizer/component_link/test_pointer_graph_fixture.cpp" graph_source_text)
 string(REGEX REPLACE "}[\r\n ]*$" "  return 0;\n}\n" graph_source_text "${graph_source_text}")
