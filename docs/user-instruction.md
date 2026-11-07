@@ -1627,3 +1627,9 @@ Recorded 2026-11-07 07:40Z. Measured: node will is a QEMU virtual machine whose 
 > 正确的做法是一个持久的构建目录，加上按单元的依赖关系（像 make/Ninja 那样）：没变的单元一个进程都不起、一个字节都不写。都用 make, 统一 make 可以吗? 这个你现在就去做? 缓存键刚换了规则（bae52aad8b），旧缓存全部作废，这一次只能全量编。缓存键是啥? 为啥我们自己做的规则?
 
 Recorded 2026-11-07 07:50Z. Decision: one persistent build tree per rung configuration, driven by make throughout: Kbuild for Native as today, and GNU make pattern rules for the per-unit stages (extraction writes only changed units; each unit stage reruns only when its inputs are newer), then A for changed objects, link and boot. The home-made unit keys and store were built because every job built in a fresh snapshot directory, where make's incremental rebuild could not apply; with a persistent tree they are not needed. The coordinator starts this now.
+
+> phobos-vt 也起一个 workspace, 占据 48 gb 内存, 24 核, 几百gb 磁盘, 然后 will 和 phobos-vt 一起搞.
+
+> 严禁任何场景从头构建. 我们自己写的一套按内容哈希的缓存全部删掉
+
+Recorded 2026-11-07 08:00Z. A second eBPFOS Workspace is created on phobos-vt (48 GB memory, 24 cores, a few hundred GB disk); will and phobos-vt work together. No build starts from scratch: each configuration has one persistent tree that make updates in place; outputs already built are kept and reused, never discarded for a fresh build. The home-made content-hash caches (unit store and keys, and the stores and keys built the same way) are removed, code and data, in favor of the persistent tree, make and standard tools such as ccache.
