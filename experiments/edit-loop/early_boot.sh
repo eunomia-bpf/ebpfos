@@ -6,7 +6,7 @@
 # (panic=0), so its registers and buffer stay readable.
 # usage: early_boot.sh BZIMAGE VMLINUX OUT [SECONDS [STACK]]
 # QEMU_ARGS adds QEMU options, for example port I/O traces:
-#   QEMU_ARGS="-trace enable=cpu_out -trace enable=cpu_in"
+#   QEMU_ARGS="-trace enable=apm_io_write -trace enable=memory_region_ops_read"
 set -u
 image=$(realpath "$1") vmlinux=$2 out=$3 seconds=${4:-90} stack=${5:-}
 mkdir -p "$out"
