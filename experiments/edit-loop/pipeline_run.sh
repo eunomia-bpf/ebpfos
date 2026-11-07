@@ -11,25 +11,31 @@ set -eu
 tree=$1
 shared=/workspaces/repository
 pipeline=$tree/pipeline
+stamp=$(date -u +%Y%m%dT%H%M%SZ)
 exec 9> "$tree/.lock"
 flock 9
+mkdir -p "$tree/raw"
 if [ ! -d "$pipeline" ]; then
   git -C "$shared" worktree add -q --detach "$pipeline" "${REV:-main}"
 fi
-if ! git -C "$pipeline" diff --quiet; then
+# The kernel checkout is the submodule's own worktree at the recorded commit.
+# An earlier link moves aside first, since git refuses a link at a submodule
+# path; nothing is deleted.
+if [ -L "$pipeline/kernel" ]; then
+  mv "$pipeline/kernel" "$tree/raw/pipeline-kernel-before.$stamp"
+fi
+if ! git -C "$pipeline" diff --quiet -- . ':!kernel'; then
   # A run writes its reports into this checkout (docs/function-status.md).
   # They are kept as a diff in raw before the checkout moves.
-  mkdir -p "$tree/raw"
-  git -C "$pipeline" diff > "$tree/raw/pipeline-local.$(date -u +%Y%m%dT%H%M%SZ).diff"
+  git -C "$pipeline" diff -- . ':!kernel' > "$tree/raw/pipeline-local.$stamp.diff"
 fi
 git -C "$pipeline" checkout -q -f --detach "$(git -C "$shared" rev-parse "${REV:-main}")"
 kernel=$(git -C "$pipeline" rev-parse HEAD:kernel)
-if [ -L "$pipeline/kernel" ] || [ ! -e "$pipeline/kernel/.git" ]; then
-  # The kernel checkout is the submodule's own worktree at the recorded commit.
-  # The earlier link or empty submodule folder moves aside; nothing is deleted.
-  mkdir -p "$tree/raw"
-  [ -e "$pipeline/kernel" ] || [ -L "$pipeline/kernel" ] && \
-    mv "$pipeline/kernel" "$tree/raw/pipeline-kernel-before.$(date -u +%Y%m%dT%H%M%SZ)"
+if [ ! -e "$pipeline/kernel/.git" ]; then
+  # An empty submodule folder moves aside as well.
+  if [ -e "$pipeline/kernel" ]; then
+    mv "$pipeline/kernel" "$tree/raw/pipeline-kernel-folder.$stamp"
+  fi
   git -C "$shared/kernel" worktree add -q --detach "$pipeline/kernel" "$kernel"
 fi
 git -C "$pipeline/kernel" checkout -q --detach "$kernel"
