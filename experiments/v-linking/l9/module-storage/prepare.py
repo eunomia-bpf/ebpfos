@@ -10,8 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 from tools import toolchain
-from tools.aot.rung import prepare_tools, shared_native
-from tools.eval.whole_image.rebuild_snapshot import kernel_source
+from tools.aot.rung import prepare_tools
 from tools.componentizer.native_set.compile_original_unit import frontend_command
 from tools.componentizer.whole_kernel.compile_source import compile_source
 from runtime.link.components import Components
@@ -22,11 +21,8 @@ from runtime.native.native_build import additional_symbols
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    native_input = parser.add_mutually_exclusive_group(required=True)
-    native_input.add_argument('--native-job', type=Path,
-                              help='store Native job or previously prepared fixture directory')
-    native_input.add_argument('--tree', type=Path,
-                              help='persistent configuration tree; update Native in place with make')
+    parser.add_argument('--tree', type=Path, required=True,
+                        help='persistent configuration tree; update Native in place with make')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--jobs', type=int, default=2)
     parser.add_argument('--check-only', action='store_true')
@@ -34,9 +30,8 @@ def main():
     args = parser.parse_args()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
-    tree = args.tree.resolve() if args.tree else None
-    native_job = args.native_job.resolve() if args.native_job else None
-    if tree and not args.check_only:
+    tree = args.tree.resolve()
+    if not args.check_only:
         make = ['make', '-f', 'tools/aot/tree.mk', 'T='+str(tree),
                 'JOBS='+str(args.jobs)]
         run(out, 'native-sync', [*make, 'sync'])
@@ -49,29 +44,15 @@ def main():
             ['git', '-C', ROOT/'kernel', 'rev-parse', 'HEAD'], text=True).strip()),
             encoder=str(tree/'pahole'))
         sdk = dict(work=str(tree/'build'), products=str(tree/'inputs'))
-    elif args.check_only or (native_job/'producer.json').is_file():
-        producer = (out if args.check_only else native_job)/'producer.json'
-        saved = json.loads(producer.read_text())
-        state, sdk = saved['state'], saved['sdk']
     else:
-        state = json.loads((native_job/'source-state.json').read_text())
-        sdk = json.loads((native_job/'build/shared-native.json').read_text())
-    source = tree/'kernel' if tree else kernel_source(
-        Path('/workspaces/repository/kernel'), state['kernel']['tree'])
+        saved = json.loads((out/'producer.json').read_text())
+        state, sdk = saved['state'], saved['sdk']
+    source = tree/'kernel'
     state['source'] = str(source)
     build = Path(sdk['work'])
     native = Path(sdk['products'])
     encoder = Path(state['encoder'])
     os.environ['PAHOLE_BINARY'] = str(encoder)
-    if args.fragment and not tree:
-        profile = out/'native-profile'
-        inputs, raw = profile/'inputs', profile/'build'
-        inputs.mkdir(parents=True, exist_ok=True)
-        raw.mkdir(parents=True, exist_ok=True)
-        shared_native(source, inputs, raw, [native/'kernel.config', args.fragment.resolve()],
-            state, encoder, args.jobs, encoder_command=ROOT/'scripts/pahole-globals.sh')
-        sdk = json.loads((raw/'shared-native.json').read_text())
-        native, build = Path(sdk['products']), Path(sdk['work'])
     if args.check_only:
         return subprocess.call([sys.executable, '-m', 'pytest', '--guest',
             '--kernel-image='+str(native/'native.bzImage'), '--guest-results='+str(out/'kvm'),
