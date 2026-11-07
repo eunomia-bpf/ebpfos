@@ -124,6 +124,7 @@ def main():
     library = toolchain.path('libbpf')
     run(out, 'controller', ['clang-18', '-O2', '-static', '-pthread',
         '-I'+str(ROOT/'kernel/tools/lib'), '-I'+str(library.parent.parent/'uapi'),
+        '-I'+str(source/'include/uapi'),
         ROOT/'runtime/tests/operations_entry_check.c', ROOT/'runtime/link/entry_bpf.c',
         ROOT/'runtime/link/kernel_rule.c', ROOT/'runtime/link/cgroup_rule.c',
         library, '-lelf', '-lz', '-lzstd', '-o', out/'controller'])
