@@ -8,14 +8,15 @@
 #   tools     compiler tools from the shared Ninja build
 #   units     Source units (tools/aot/units.mk)
 #   export    preparation, pools and A for what changed upstream
-#   boot      B: link the AOT image and compare its boot with native
+#   aot       the AOT image, linked again only when its inputs change
+#   boot      B: compare the AOT image's boot with native
 #
 # A step whose output comes out byte-identical keeps the old file and time, so
 # later rules do not rerun. Nothing here deletes an output to rebuild it.
 #
 # Each named step reaches the steps before it (audit 2026-11-07 F08): boot runs
-# export, export runs units, units runs native and tools, native runs sync and
-# installs pahole. Each one is make-incremental inside, so an unchanged step
+# aot, aot runs export, export runs units, units runs native and tools, native
+# runs sync and installs pahole. Each one is make-incremental inside, so an unchanged step
 # costs its check only.
 
 PYTHON ?= python3
@@ -33,7 +34,7 @@ ifeq ($(T),)
 $(error set T to the build tree)
 endif
 
-.PHONY: all sync native tools features units export
+.PHONY: all sync native tools features units export aot
 all: boot
 
 sync:
@@ -147,10 +148,23 @@ $(IN)/measurement.json: $(IN)/export/bound-manifest.json $(IN)/inventory.stamp $
 	$(PYTHON) -m tools.aot.tree recipe --tree $(T) --jobs $(JOBS) --rung $(RUNG) --workload $(WORKLOAD)
 	touch $@
 
-# B: link the AOT image and compare its boot with native. A boot is an
-# observation, so every request runs it again.
+# The AOT image. It is linked again when the Native object, A's objects, the
+# configuration, pahole or the link code change; otherwise a boot reuses it
+# (audit 2026-11-07 F12, F18). The link uses the tree's pahole, as the Native
+# link does.
+LINK_CODE := tools/aot/build.py tools/aot/ld.py tools/aot/link.py tools/aot/replace.py tools/aot/elf.py \
+  tools/aot/btf.py tools/aot/btf_ids.c tools/aot/x86.py tools/aot/alternatives.py tools/aot/native_sections.py
+aot: export $(IN)/aot.vmlinux
+$(IN)/aot.vmlinux: $(IN)/export/bound-manifest.json $(IN)/native.o $(IN)/native.vmlinux $(T)/kernel.config \
+    $(T)/pahole $(LINK_CODE)
+	PAHOLE_BINARY=$(T)/pahole $(PYTHON) -m tools.aot.build --kernel-source $(T)/kernel --work $(T)/build \
+	  --inputs $(IN) --config $(T)/kernel.config --manifest $(IN)/export/bound-manifest.json \
+	  --pahole scripts/pahole-globals.sh --link-only --jobs $(JOBS)
+
+# B: compare the AOT image's boot with native. A boot is an observation, so
+# every request runs it again.
 .PHONY: boot
-boot: export $(IN)/measurement.json
+boot: aot $(IN)/measurement.json
 	$(PYTHON) -m tools.eval.measure --config $(IN)/measurement.json --out $(T)/measure \
 	  --raw $(RAW)/measure-$$(date -u +%Y%m%dT%H%M%SZ)
 

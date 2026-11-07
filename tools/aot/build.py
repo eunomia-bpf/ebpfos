@@ -67,13 +67,19 @@ def _relink(work):
         os.replace(current, current.with_name('vmlinux.o.previous'))
 
 
-def _link_tools(work, tools):
+def _link_tools(work, tools, reference=None):
     """The Native link runs the LTO plugin, ld.py and pahole, which Kbuild does
-    not list: when one is newer than vmlinux.o, link again (audit F03, F09)."""
+    not list: when one is newer than the last Native link (vmlinux.o, or after
+    an AOT link the captured native.o), link again (audit F03, F09, F12)."""
     current = Path(work)/'vmlinux.o'
+    reference = Path(reference) if reference else current
     newest = max((Path(tool).stat().st_mtime for tool in tools if tool and Path(tool).is_file()), default=0)
-    if current.exists() and newest > current.stat().st_mtime:
+    if current.exists() and (not reference.exists() or newest > reference.stat().st_mtime):
         _relink(work)
+
+
+def _stamp(path):
+    return path.stat().st_mtime_ns if path.exists() else None
 
 
 def _link_mode(work, mode=None):
@@ -242,18 +248,31 @@ def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fal
             capture['native_ir'] = str(Path(native_ir).resolve())
         path.write_text(json.dumps(capture)+'\n')
         # Kbuild relinks vmlinux.o only when an input changed; an unchanged
-        # tree keeps the native object and IR it captured last time. An AOT
-        # link replaces sections in the same vmlinux.o, so after one the
-        # native link runs again.
-        if _link_mode(work) != 'native':
+        # tree keeps the native object and IR it captured last time.
+        mode = _link_mode(work)
+        if mode not in ('native', 'aot'):
             _relink(work)
         _link_tools(work, [capture['lto_pass'], ROOT/'tools/aot/ld.py',
-                           os.environ.get('PAHOLE_BINARY', '')])
-        subprocess.run([*make, 'LD='+str(ROOT/'tools/aot/ld.py'),
-                        'bzImage', 'vmlinux'], env=env, check=True)
-        _link_mode(work, 'native')
-        _refresh(work/'vmlinux', inputs/'native.vmlinux')
-        _refresh(work/'arch/x86/boot/bzImage', inputs/'native.bzImage')
+                           os.environ.get('PAHOLE_BINARY', '')], native if mode == 'aot' else None)
+        native_make = [*make, 'LD='+str(ROOT/'tools/aot/ld.py'), 'bzImage', 'vmlinux']
+        outputs = [work/'vmlinux.o', work/'vmlinux', work/'arch/x86/boot/bzImage']
+        before = [_stamp(output) for output in outputs]
+        subprocess.run(native_make, env=env, check=True)
+        after = [_stamp(output) for output in outputs]
+        # After an AOT link the tree's vmlinux.o is the AOT one. Kbuild keeps
+        # it when no Native input changed since, and then the Native outputs
+        # in inputs/ are current: no Native link runs (audit 2026-11-07 F12).
+        # When Kbuild kept it but remade the final images, those came from the
+        # AOT vmlinux.o, so the Native link runs again.
+        relinked = not (mode == 'aot' and before[0] is not None and after[0] == before[0])
+        if not relinked and after != before:
+            _relink(work)
+            subprocess.run(native_make, env=env, check=True)
+            relinked = True
+        if relinked:
+            _link_mode(work, 'native')
+            _refresh(work/'vmlinux', inputs/'native.vmlinux')
+            _refresh(work/'arch/x86/boot/bzImage', inputs/'native.bzImage')
         if native_ir:
             namespace_tool = inputs/'namespace-private-bodies'
             toolchain.install('namespace-private-bodies', namespace_tool)
@@ -290,11 +309,11 @@ def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fal
         names = required_ids(json.loads(Path(manifest).read_text()))
     if manifest:
         tool = inputs/'btf-ids'
-        subprocess.run(['clang-18', '-O2', '-I'+str(source/'tools/lib'),
-                        '-I'+str(source/'tools/include/uapi'),
-                        str(ROOT/'tools/aot/btf_ids.c'),
-                        str(work/'tools/bpf/resolve_btfids/libbpf/libbpf.a'),
-                        '-lelf', '-lz', '-lzstd', '-o', str(tool)], check=True)
+        tool_sources = [ROOT/'tools/aot/btf_ids.c', work/'tools/bpf/resolve_btfids/libbpf/libbpf.a']
+        if not tool.is_file() or max(path.stat().st_mtime for path in tool_sources) > tool.stat().st_mtime:
+            subprocess.run(['clang-18', '-O2', '-I'+str(source/'tools/lib'),
+                            '-I'+str(source/'tools/include/uapi'), *map(str, tool_sources),
+                            '-lelf', '-lz', '-lzstd', '-o', str(tool)], check=True)
         settings.update(btf_ids_tool=str(tool), btf_image=str(inputs/'native.vmlinux'))
         decoder = inputs/'native-insn.so'
         build_decoder(source, work, decoder)

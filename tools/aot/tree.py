@@ -132,9 +132,6 @@ def recipe(tree, rung, jobs, workload_path=None):
                   census=str(tree/'units'), native_vmlinux=str(inputs/'native.vmlinux'),
                   native_source_root=str(kernel), inventory_source_root='/'.join(kernel.parts[-2:]),
                   verification_records=records, export_records=records,
-                  link=dict(kernel_source=str(kernel), work=str(tree/'build'), inputs=str(inputs),
-                            config=str(tree/'kernel.config'), manifest=str(exported/'bound-manifest.json'),
-                            pahole=str(ROOT/'scripts/pahole-globals.sh'), link_only=True, jobs=jobs),
                   boot=boot, source_state=str(tree/'raw/source-state.json'),
                   input_scope='Persistent build tree '+str(tree)+', updated in place by tools/aot/tree.mk.')
     receipt = exported/'receipt.json'
