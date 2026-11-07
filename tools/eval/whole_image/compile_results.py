@@ -48,12 +48,20 @@ class CompileResults:
         # they are not read by opt/llc and cannot change this saved output.
         context = {name:value for name, value in self.cache.context.items()
                    if name not in ('image', 'libbpf')}
+        legacy_context = context if getattr(self.cache, 'native', None) is not None else self.cache.context
+        self.legacy_prefixes = [key(dict(pipeline=pipeline[:n], context=legacy_context))
+                                for n in range(1, len(pipeline)+1)]
+        self.unit_types = set()
+        if getattr(self.cache, 'native', None) is not None:
+            for entry in pipeline:
+                if 'EBPFOS_TYPE_BTF' in entry.get('environment', {}):
+                    entry['environment']['EBPFOS_TYPE_BTF'] = '$UNIT_BTF'
+            self.unit_types = {n for n in range(len(pipeline)) if any(
+                '$UNIT_BTF' == entry.get('environment', {}).get('EBPFOS_TYPE_BTF')
+                for entry in pipeline[:n+1])}
         self.prefixes = [key(dict(pipeline=pipeline[:n], context=context))
                          for n in range(1, len(pipeline)+1)]
-        # Read the previous recipe only under this exact current context,
-        # then migrate validated receipts; a key cleanup is not a cold rerun.
-        self.legacy_prefixes = [key(dict(pipeline=pipeline[:n], context=self.cache.context))
-                               for n in range(1, len(pipeline)+1)]
+        self.type_prefixes = {self.prefixes[n] for n in self.unit_types}
         self.checkpoint = next((n for n, (stage, _, _) in enumerate(self.stages)
                                 if stage == checkpoint), None)
 
@@ -62,8 +70,7 @@ class CompileResults:
                    for path, identity in self.dependencies.items())
 
     def prefix_identity(self, input_hash):
-        return key(dict(kind='function-lowering-prefix', input=input_hash,
-                        pipeline=self.prefixes[self.checkpoint]))
+        return self.identity(input_hash, self.prefixes[self.checkpoint], kind='function-lowering-prefix')
 
     def capture_prefix(self, input_hash, logdir):
         """Save the actual successful prefix before deferred outputs are released."""
@@ -117,8 +124,11 @@ class CompileResults:
         self.cache.count('function_prefix', True)
         return source, self.stages[self.checkpoint+1:]
 
-    def identity(self, input_hash, prefix):
-        return key(dict(kind='function-compilation', input=input_hash, pipeline=prefix))
+    def identity(self, input_hash, prefix, *, kind='function-compilation'):
+        recipe = dict(kind=kind, input=input_hash, pipeline=prefix)
+        if prefix in self.type_prefixes:
+            recipe['native_types'] = self.cache.native_identity(input_hash)
+        return key(recipe)
 
     def restore(self, input_hash, index, function, result, *, raw_outputs=None, logdir=None):
         if not self.stable():
@@ -129,7 +139,7 @@ class CompileResults:
         for prefix, legacy_prefix in reversed(list(zip(self.prefixes, self.legacy_prefixes))):
             identity = self.identity(input_hash, prefix)
             saved = self.cache.read(identity)
-            legacy = self.identity(input_hash, legacy_prefix)
+            legacy = key(dict(kind='function-compilation', input=input_hash, pipeline=legacy_prefix))
             migrated = saved is None and legacy != identity
             if migrated:
                 saved = self.cache.read(legacy)

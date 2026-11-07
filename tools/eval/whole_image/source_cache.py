@@ -23,6 +23,8 @@ class SourceCache(Cache):
     def __init__(self, run, source_root, *, root=ROOT, work=None, compiler=None, native=None):
         self.native = Path(native).resolve() if native is not None else None
         self.native_keys = {}
+        self.native_projection = None
+        self.btf_reader = None
         super().__init__(root, run)
         self.sources = SourceKeys(source_root, self, work)
         manifest = Path(compiler)/'source-keys.json' if compiler is not None else None
@@ -40,17 +42,43 @@ class SourceCache(Cache):
     def store_output(self, path):
         return self.blob_file(path)
 
-    def native_identity(self):
-        content = self.file(self.native)
-        if content not in self.native_keys:
-            from tools import toolchain
-            import subprocess
-            reader = toolchain.path('btf-versions')
-            projection = json.loads(subprocess.check_output([
-                reader, '--btf', self.native, '--elf', self.native,
-                '--source-cache', '--out', '-'], text=True))
-            self.native_keys[content] = key(dict(source_native_types=projection))
-        return self.native_keys[content]
+    def native_identity(self, unit=None):
+        from tools import toolchain
+        import subprocess
+        if self.btf_reader is None:
+            self.btf_reader = toolchain.path('btf-versions')
+        if self.native_projection is None:
+            with self.keyed_lock(key(dict(source_native=self.file(self.native)))):
+                if self.native_projection is None:
+                    self.native_projection = json.loads(subprocess.check_output([
+                        self.btf_reader, '--btf', self.native, '--elf', self.native,
+                        '--source-cache', '--out', '-'], text=True))
+        projection = self.native_projection
+        if unit is None:
+            # Only the exact same Native may migrate a pre-closure receipt.
+            return key(dict(source_native_types=dict(source_types=projection['source_types'])))
+        if unit not in self.native_keys:
+            identity = key(dict(kind='source-type-roots', input=unit,
+                                reader=self.file(self.btf_reader)))
+            saved = self.read(identity)
+            if saved is None:
+                roots = json.loads(subprocess.check_output([
+                    self.btf_reader, '--source-unit', '-', '--out', '-'],
+                    input=self.read_blob(unit)))['source_roots']
+                self.put(identity, dict(kind='source-type-roots', roots=roots))
+            else:
+                roots = saved[0]['roots']
+            pending = [node for name in roots for node in projection['roots'].get(name, [])]
+            reached = set()
+            while pending:
+                node = str(pending.pop())
+                if node in reached:
+                    continue
+                reached.add(node)
+                pending.extend(projection['graph'][node]['references'])
+            self.native_keys[unit] = key(dict(source_native_types=sorted({
+                projection['graph'][node]['shape'] for node in reached})))
+        return self.native_keys[unit]
 
     def tool(self, name):
         descriptor = self.tool_sources[name] if name in self.tool_sources else self.sources.tool(name)
@@ -99,7 +127,13 @@ class SourceCache(Cache):
                                        if name in used and name not in (
                                            'EBPFOS_NATIVE_SOURCE_TREE', 'EBPFOS_NATIVE_BUILD_TREE')})
             if self.native is not None and 'EBPFOS_TYPE_BTF' in recipe['environment']:
-                recipe['environment']['EBPFOS_TYPE_BTF'] = self.native_identity()
+                legacy = dict(recipe, environment=dict(recipe['environment'],
+                              EBPFOS_TYPE_BTF=self.native_identity()))
+                recipe['environment']['EBPFOS_TYPE_BTF'] = self.native_identity(recipe['inputs']['unit'])
+                if self.read(key(recipe)) is None:
+                    saved = self.read(key(legacy))
+                    if saved is not None:
+                        self.put(key(recipe), *saved)
         with self.keyed_lock(key(recipe)):
             return super().command(recipe, argv, *args, **kwargs)
 
