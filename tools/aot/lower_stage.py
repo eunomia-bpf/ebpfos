@@ -4,13 +4,14 @@ Each unit's stage rules (tools/aot/lower_unit.py make_rules) depend on this
 file, its recipe, its compiler tools and its input: an edit elsewhere in the
 lowering driver does not lower every unit again.
 """
+import filecmp
 import json
 import os
 import sys
 import tempfile
 from pathlib import Path
 
-from tools.aot.outputs import point, publish, replace_if_changed, write_if_changed
+from tools.aot.outputs import point, publish, replace_if_changed, share, write_if_changed
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -67,7 +68,14 @@ def lower_stage(compiler, native, source, unit, name, recipe, run=None):
             else:
                 if name == 'codegen':
                     pack_object(output, output, compress=False)
-                replace_if_changed(output, unit/output.name)
+                    replace_if_changed(output, unit/output.name)
+                elif filecmp.cmp(output, source, shallow=False):
+                    # A stage that leaves the module unchanged shares its
+                    # input's file: one copy per unit, where each of the
+                    # retained stages would otherwise hold its own.
+                    share(source, unit/output.name)
+                else:
+                    replace_if_changed(output, unit/output.name)
                 if name == 'type-names':
                     publish(unit/output.name, unit/'lowered.bc')
                 result = dict(stage='ready', error='')

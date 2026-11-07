@@ -38,6 +38,19 @@ def set_aside(path):
         os.replace(path, path.with_name(path.name+'.previous'))
 
 
+def share(source, target):
+    """Make target the same file as source (a hard link) in one rename.
+
+    For an output whose bytes equal its input's: the tree keeps one copy, and
+    the output carries the input's time."""
+    source, target = Path(source), Path(target)
+    if target.exists() and os.path.samefile(source, target):
+        return
+    pending = target.with_name(f'.{target.name}.{os.getpid()}.{threading.get_ident()}')
+    os.link(source, pending)
+    os.replace(pending, target)
+
+
 def write_if_changed(path, text):
     with tempfile.NamedTemporaryFile('w', dir=path.parent, delete=False) as stream:
         stream.write(text)
