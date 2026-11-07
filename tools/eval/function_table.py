@@ -406,7 +406,10 @@ def measurement_receipts(root):
 def read_receipts(root, *, importing=False):
     receipts = (list(legacy_receipts(root))+list(junit_receipts(root))+
                 list(measurement_receipts(root))+list(performance_evidence(root)))
-    for path in (root/'results/function-checks').glob('*/*.json'):
+    configuration = load(root/'experiments/measure/function-table/config.json') or {}
+    paths = [*(root/'results/function-checks').glob('*/*.json'),
+             *(root/path for path in configuration.get('function_receipts', []))]
+    for path in paths:
         data = load(path)
         if isinstance(data, dict) and data.get('producer') == 'pytest:function_check':
             receipts.append(dict(data, receipt=str(path), order=path.stat().st_mtime))
