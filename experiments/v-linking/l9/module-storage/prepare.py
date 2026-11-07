@@ -35,7 +35,7 @@ def main():
     else:
         state = json.loads((native_job/'source-state.json').read_text())
         sdk = json.loads((native_job/'build/shared-native.json').read_text())
-    source = kernel_source(ROOT/'kernel', state['kernel']['tree'])
+    source = kernel_source(Path('/workspaces/repository/kernel'), state['kernel']['tree'])
     state['source'] = str(source)
     build = Path(sdk['work'])
     native = Path(sdk['products'])
