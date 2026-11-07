@@ -375,15 +375,18 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
     if not authorities:
         authority.unlink(missing_ok=True)
     elif next(iter(authorities)) != authority:
-        authority.unlink(missing_ok=True)
-        shutil.copyfile(next(iter(authorities)), authority)
+        pending = authority.with_name(authority.name+'.new')
+        shutil.copyfile(next(iter(authorities)), pending)
+        pending.replace(authority)
     plan = out / 'image.tsv'
     # Older replay bundles linked metadata to their producer. Replace these
     # owned outputs instead of writing through those links into old inputs.
-    plan.unlink(missing_ok=True)
-    plan.write_text(''.join(lines))
-    (out/'operations.tsv').unlink(missing_ok=True)
-    (out/'operations.tsv').write_text(''.join(tables))
+    pending = plan.with_name(plan.name+'.new')
+    pending.write_text(''.join(lines))
+    pending.replace(plan)
+    pending = out/'operations.tsv.new'
+    pending.write_text(''.join(tables))
+    pending.replace(out/'operations.tsv')
     # A private source member can occur in several component objects. Keep
     # those copies so the transaction reports the weakest resident tier once
     # per function, rather than counting entry programs as source functions.
@@ -401,8 +404,9 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
         for refusal in json.loads(native.read_text()):
             for name in refusal['members']:
                 members.append((name, '-', '-', refusal['reason'], '-', 'null'))
-    (out/'functions.tsv').unlink(missing_ok=True)
-    (out/'functions.tsv').write_text(''.join('\t'.join(row)+'\n' for row in sorted(set(members))))
+    pending = out/'functions.tsv.new'
+    pending.write_text(''.join('\t'.join(row)+'\n' for row in sorted(set(members))))
+    pending.replace(out/'functions.tsv')
     # Delivery follows the prepared transaction, even when its directory also
     # retains original compiler objects, diagnostics or an older preparation.
     for name in ('image.tsv', 'functions.tsv', 'operations.tsv'):

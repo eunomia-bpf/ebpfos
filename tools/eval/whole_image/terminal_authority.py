@@ -97,5 +97,4 @@ def supplement(runner, build, raw, rows, jobs=1):
         compiler_body_calls=0, kvm_calls=0)
     (raw/'terminal-field-authority.json.gz').write_bytes(gzip.compress(
         json.dumps(dict(summary=summary, units=records), sort_keys=True).encode(), mtime=0))
-    work.rmdir()
     return summary
