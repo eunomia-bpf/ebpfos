@@ -16,7 +16,13 @@ flock 9
 if [ ! -d "$pipeline" ]; then
   git -C "$shared" worktree add -q --detach "$pipeline" "${REV:-main}"
 fi
-git -C "$pipeline" checkout -q --detach "$(git -C "$shared" rev-parse "${REV:-main}")"
+if ! git -C "$pipeline" diff --quiet; then
+  # A run writes its reports into this checkout (docs/function-status.md).
+  # They are kept as a diff in raw before the checkout moves.
+  mkdir -p "$tree/raw"
+  git -C "$pipeline" diff > "$tree/raw/pipeline-local.$(date -u +%Y%m%dT%H%M%SZ).diff"
+fi
+git -C "$pipeline" checkout -q -f --detach "$(git -C "$shared" rev-parse "${REV:-main}")"
 kernel=$(git -C "$pipeline" rev-parse HEAD:kernel)
 if [ -L "$pipeline/kernel" ] || [ ! -e "$pipeline/kernel/.git" ]; then
   # The kernel checkout is the submodule's own worktree at the recorded commit.
