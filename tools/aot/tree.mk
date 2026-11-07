@@ -48,9 +48,13 @@ $(T)/features.stamp: $(IN)/native.bzImage $(IN)/native.vmlinux
 	cmp -s $(T)/features.new/feature-bits.tsv $(IN)/feature-bits.tsv || cp $(T)/features.new/feature-bits.tsv $(IN)/feature-bits.tsv
 	touch $@
 
-units: $(T)/features.stamp
+# units.mk decides which units to lower; compilation.json changes only when a
+# unit's result does.
+units: $(T)/units/compilation.json
+$(T)/units/compilation.json: FORCE $(T)/features.stamp
 	$(UNITS) extract
 	$(UNITS) -j$(JOBS) all
+FORCE:
 
 EXPORTER_SOURCES := $(wildcard runtime/aot/*.c runtime/aot/*.h runtime/link/*.c runtime/link/*.h)
 $(IN)/exporter/image_export: $(EXPORTER_SOURCES)
@@ -70,7 +74,7 @@ $(IN)/native-callable-symbols.txt: $(RAW)/native-symbols.log $(RAW)/native-entry
 	$(PYTHON) -m tools.aot.tree callable --tree $(T)
 	touch $@
 
-$(IN)/prepared/preparation.csv: $(T)/units/compilation.json $(IN)/native.o $(IN)/native-callable-symbols.txt $(C)/census-unit $(C)/bpf-codegen
+$(IN)/prepared/preparation.csv: $(T)/units/compilation.json $(wildcard $(T)/units/*/lowered.bc) $(IN)/native.o $(IN)/native-callable-symbols.txt $(C)/census-unit $(C)/bpf-codegen
 	$(PYTHON) -m tools.aot.census --census $(T)/units --native $(IN)/native.o --output $(IN)/prepared \
 	  --compiler $(C)/census-unit --codegen $(C)/bpf-codegen --jobs $(JOBS) \
 	  --native-symbols $(IN)/native-callable-symbols.txt \

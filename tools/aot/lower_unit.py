@@ -104,8 +104,8 @@ def collect(units, sources):
     """compilation.json for preparation, in the order of the stable names."""
     names = sorted(path.stem for path in Path(sources).glob('*.bc'))
     records = [json.loads((Path(units)/name/'result.json').read_text()) for name in names]
+    # Unchanged results keep the table's time, so preparation does not rerun.
     write_if_changed(Path(units)/'compilation.json', json.dumps(records, indent=2)+'\n')
-    os.utime(Path(units)/'compilation.json')
 
 
 def tools(compiler, native):
