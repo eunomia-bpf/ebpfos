@@ -1,6 +1,7 @@
 """AOT packaging keeps boot bodies and their native call operands intact."""
 import subprocess
 import json
+import time
 import csv
 import gzip
 import os
@@ -202,6 +203,27 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         assert collected and all(collected)
         collected.clear()
         options['kernel_image'].write_bytes(b'repaired engine')
+        census_export.run(SimpleNamespace(**options))
+        assert collected and not any(collected)
+        # A persistent tree keeps a batch's recorded load failures: unchanged
+        # inputs collect again, and a newer verifier input loads again.
+        class PartialProcess(ExportProcess):
+            def __init__(self, command, **kwargs):
+                super().__init__(command, **kwargs)
+                (Path(command[command.index('--output')+1])/'failures.json').write_text('[]')
+                self.returncode = 1
+        patch.setattr(census_export.subprocess, 'Popen', PartialProcess)
+        verifier = tmp_path/'verifier.a'
+        verifier.write_bytes(b'verifier')
+        options.update(output=tmp_path/'tree-batches', run=tmp_path/'tree-logs',
+                       resume=False, verifier_inputs=[verifier])
+        for loads in (True, False):
+            collected.clear()
+            census_export.run(SimpleNamespace(**options))
+            assert collected and all(not done for done in collected) == loads
+        later = time.time()+60
+        os.utime(verifier, (later, later))
+        collected.clear()
         census_export.run(SimpleNamespace(**options))
         assert collected and not any(collected)
 

@@ -81,7 +81,11 @@ def run(args):
             # a verifier input is newer, as make decides for its targets.
             identity = dict(command=list(command))
         previous = json.loads(receipt_path.read_text()) if receipt_path.exists() else {}
-        completed = previous == dict(identity, returncode=0) and (folder/'objects/manifest.json').is_file()
+        recorded = (folder/'objects/manifest.json').is_file() and (previous.get('returncode') == 0 or (
+            # In a persistent tree, refused or stopped loads are the batch's
+            # verdicts (objects/failures.json), kept like any made target.
+            getattr(args, 'verifier_inputs', None) is not None and (folder/'objects/failures.json').is_file()))
+        completed = {key: value for key, value in previous.items() if key != 'returncode'} == identity and recorded
         if completed and getattr(args, 'verifier_inputs', None) is not None:
             stamp = receipt_path.stat().st_mtime
             sources = [Path(path) for name, path in inputs.items() if name != 'image.tsv']
