@@ -8,23 +8,12 @@ import argparse
 import filecmp
 import json
 import os
-import re
 import shutil
 import sys
 import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SAFE = set('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.')
-
-
-def unit_name(module, function):
-    """Module index and function name; other characters become -xHH."""
-    return f'{module}-' + ''.join(c if c in SAFE else '-x%02x' % ord(c) for c in function)
-
-
-def unit_function(name):
-    return re.sub(r'-x([0-9a-f]{2})', lambda m: chr(int(m.group(1), 16)), name.split('-', 1)[1])
 
 
 def runner(tree, native):
@@ -93,7 +82,7 @@ def lower(compiler, native, source, unit):
         logs.mkdir(exist_ok=True)
         for path in (work/'logs').glob('*'):
             replace_if_changed(path, logs/path.name)
-    result = dict(id=unit.name, function=unit_function(unit.name), stage=stage,
+    result = dict(id=unit.name, stage=stage,
                   object=str(unit/'program.o') if obj is not None else '', error=message)
     write_if_changed(unit/'result.json', json.dumps(result, indent=2)+'\n')
     # make compares this target's time with its prerequisites.
@@ -101,9 +90,11 @@ def lower(compiler, native, source, unit):
 
 
 def collect(units, sources):
-    """compilation.json for preparation, in the order of the stable names."""
+    """compilation.json for preparation, with each unit's function from the extraction index."""
+    functions = {row['name']: row['function'] for row in json.loads((Path(sources)/'index.json').read_text())}
     names = sorted(path.stem for path in Path(sources).glob('*.bc'))
-    records = [json.loads((Path(units)/name/'result.json').read_text()) for name in names]
+    records = [dict(json.loads((Path(units)/name/'result.json').read_text()), function=functions[name])
+               for name in names]
     # Unchanged results keep the table's time, so preparation does not rerun.
     write_if_changed(Path(units)/'compilation.json', json.dumps(records, indent=2)+'\n')
 

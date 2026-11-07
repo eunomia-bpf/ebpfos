@@ -14,7 +14,7 @@ import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from tools.aot.lower_unit import runner, unit_name, write_if_changed
+from tools.aot.lower_unit import runner, write_if_changed
 
 
 def extract(tree, units_tool, native, modules, jobs):
@@ -36,12 +36,20 @@ def extract(tree, units_tool, native, modules, jobs):
     tasks = [(index, module, part) for index, module in enumerate(modules) for part in range(jobs)]
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         list(pool.map(shard, tasks))
+    # A unit keeps its number for as long as its function exists. Names are
+    # module_number, as before: they reach BTF names through constant pools,
+    # which accept only identifier characters.
+    ids = json.loads((sources/'ids.json').read_text()) if (sources/'ids.json').is_file() else {}
+    next_id = max(ids.values(), default=-1)+1
     rows, changed = [], 0
     for index, _ in enumerate(modules):
         for table in sorted((staging/str(index)).glob('functions-*.tsv')):
             with table.open() as stream:
                 for row in csv.DictReader(stream, delimiter='\t'):
-                    name = unit_name(index, row['function'])
+                    key = f'{index}:{row["function"]}'
+                    if key not in ids:
+                        ids[key], next_id = next_id, next_id+1
+                    name = f'{index}_{ids[key]}'
                     staged, target = staging/str(index)/(row['id']+'.bc'), sources/(name+'.bc')
                     if target.is_file() and filecmp.cmp(staged, target, shallow=False):
                         staged.unlink()
@@ -54,6 +62,7 @@ def extract(tree, units_tool, native, modules, jobs):
     for path in removed:
         path.unlink()
     rows.sort(key=lambda row: row['name'])
+    write_if_changed(sources/'ids.json', json.dumps(ids, indent=1, sort_keys=True)+'\n')
     write_if_changed(sources/'index.json', json.dumps(rows, indent=1)+'\n')
     shutil.rmtree(staging, ignore_errors=True)
     print(json.dumps(dict(units=len(rows), changed=changed, removed=len(removed))))
