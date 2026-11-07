@@ -1,0 +1,95 @@
+# One rung in one persistent build tree, with make's own dependency rules
+# (docs/design/engineering.md, "Three minutes from edit to boot").
+#
+#   make -f tools/aot/tree.mk T=<tree> [KERNEL=<kernel checkout>] [JOBS=16] <target>
+#
+#   sync      copy changed kernel files into T/kernel; unchanged files keep their time
+#   native    Kbuild in T/build, which relinks only when a source changed
+#   tools     compiler tools from the shared Ninja build
+#   units     Source units (tools/aot/units.mk)
+#   export    preparation, pools and A for what changed upstream
+#
+# A step whose output comes out byte-identical keeps the old file and time, so
+# later rules do not rerun. Nothing here deletes an output to rebuild it.
+
+PYTHON ?= python3
+JOBS ?= 16
+KERNEL ?= kernel
+IN := $(T)/inputs
+RAW := $(T)/raw
+C := $(T)/compiler
+UNITS := $(MAKE) -f tools/aot/units.mk T=$(T)
+
+ifeq ($(T),)
+$(error set T to the build tree)
+endif
+
+.PHONY: all sync native tools features units export
+all: export
+
+sync:
+	rsync -rlc --delete --exclude=.git $(KERNEL)/ $(T)/kernel/
+
+native:
+	PAHOLE_BINARY=$(T)/pahole $(PYTHON) -m tools.aot.build --kernel-source $(T)/kernel --work $(T)/build \
+	  --inputs $(IN) --config $(T)/kernel.config --native-ir $(IN)/linked-ir.bc \
+	  --pahole scripts/pahole-globals.sh --native-only --jobs $(JOBS)
+
+tools:
+	$(UNITS) tools
+
+# The capture boots the native image. Its table replaces the old one only when
+# the bytes differ; the stamp records that the capture ran.
+features: $(T)/features.stamp
+$(T)/features.stamp: $(IN)/native.bzImage $(IN)/native.vmlinux
+	mkdir -p $(T)/features.new
+	$(PYTHON) tools/compiler.py sections capture-features $(IN)/native.bzImage $(IN)/native.vmlinux $(T)/features.new
+	cmp -s $(T)/features.new/feature-bits.tsv $(IN)/feature-bits.tsv || cp $(T)/features.new/feature-bits.tsv $(IN)/feature-bits.tsv
+	touch $@
+
+units: $(T)/features.stamp
+	$(UNITS) extract
+	$(UNITS) -j$(JOBS) all
+
+EXPORTER_SOURCES := $(wildcard runtime/aot/*.c runtime/aot/*.h runtime/link/*.c runtime/link/*.h)
+$(IN)/exporter/image_export: $(EXPORTER_SOURCES)
+	$(PYTHON) -m tools.aot.build_export --kernel-source $(T)/kernel --output $(IN)/exporter
+
+$(RAW)/native-symbols.log: $(IN)/native.vmlinux $(C)/native-functions
+	mkdir -p $(RAW)
+	$(C)/native-functions $(IN)/native.vmlinux > $@.new
+	mv $@.new $@
+
+$(RAW)/native-entry-roles.log: $(IN)/linked-ir.bc $(IN)/source-modules.json $(IN)/native.vmlinux $(C)/link-units
+	mkdir -p $(RAW)
+	$(PYTHON) -m tools.aot.tree roles --tree $(T) > $@.new
+	mv $@.new $@
+
+$(IN)/native-callable-symbols.txt: $(RAW)/native-symbols.log $(RAW)/native-entry-roles.log
+	$(PYTHON) -m tools.aot.tree callable --tree $(T)
+	touch $@
+
+$(IN)/prepared/preparation.csv: $(T)/units/compilation.json $(IN)/native.o $(IN)/native-callable-symbols.txt $(C)/census-unit $(C)/bpf-codegen
+	$(PYTHON) -m tools.aot.census --census $(T)/units --native $(IN)/native.o --output $(IN)/prepared \
+	  --compiler $(C)/census-unit --codegen $(C)/bpf-codegen --jobs $(JOBS) \
+	  --native-symbols $(IN)/native-callable-symbols.txt \
+	  $(if $(wildcard $(IN)/prepared/preparation.csv),--reuse-prepared $(IN)/prepared)
+	touch $@
+
+$(RAW)/bindings.log: $(IN)/native.vmlinux $(C)/koperation-ids
+	mkdir -p $(RAW)
+	$(C)/koperation-ids $(IN)/native.vmlinux $(IN)/native.vmlinux > $@.new
+	mv $@.new $@
+
+$(IN)/prepared/pools.json: $(IN)/prepared/preparation.csv $(RAW)/bindings.log $(C)/constant-names $(C)/bpf-codegen
+	$(PYTHON) -m tools.aot.prepare_image_inputs --inputs $(IN)/prepared --names-tool $(C)/constant-names \
+	  --bindings $(RAW)/bindings.log --codegen $(C)/bpf-codegen --jobs $(JOBS)
+	touch $@
+
+export: $(IN)/export/manifest.json
+$(IN)/export/manifest.json: $(IN)/prepared/pools.json $(IN)/exporter/image_export $(IN)/native.bzImage $(IN)/native.o
+	$(PYTHON) -m tools.aot.census_export --files $(IN)/prepared/export/files.json \
+	  --constant-pools $(IN)/prepared/pools.json --driver $(IN)/exporter/image_export \
+	  --kernel-image $(IN)/native.bzImage --run $(RAW)/verification-kvm --output $(IN)/export \
+	  --native $(IN)/native.o --objtool $(T)/build/tools/objtool/objtool \
+	  --config $(T)/kernel.config --source-config $(T)/kernel.config
