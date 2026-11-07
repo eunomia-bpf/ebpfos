@@ -133,8 +133,8 @@ class JobSourceSnapshot(unittest.TestCase):
                     side_effect=AssertionError('producer must not rebuild')):
                 recipe = rung.rebuild('01-minimal', inputs, raw, source=source/'kernel',
                     resume=True, resume_at='export', engine_image=base/'engine')
-                self.assertEqual([call.args[1] for call in step.call_args_list], ['A'])
-                command = step.call_args.args[2]
+                self.assertEqual([call.args[1] for call in step.call_args_list], ['A', 'captures'])
+                command = step.call_args_list[0].args[2]
                 self.assertEqual(command[command.index('--kernel-image')+1],str(base/'engine'))
                 self.assertIn('--resume',command)
                 self.assertEqual(recipe['census'],str(inputs/'compiled'))

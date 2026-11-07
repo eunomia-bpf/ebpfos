@@ -16,6 +16,7 @@ def main():
     parser.add_argument('tools', type=Path, nargs='?')
     parser.add_argument('--compiled', type=Path)
     parser.add_argument('--compiler', type=Path)
+    parser.add_argument('--source-root', type=Path)
     parser.add_argument('--native-before', type=Path)
     parser.add_argument('--native-after', type=Path)
     parser.add_argument('--results', type=Path)
@@ -150,7 +151,7 @@ def qualify_cache(args):
     selected = available[::max(1,len(available)//8)][:8]
     assert selected, 'campaign has no completed sample yet'
     reports = []
-    caches = [SourceCache(work/label, toolchain.ROOT, compiler=args.compiler, native=native)
+    caches = [SourceCache(work/label, args.source_root or toolchain.ROOT, compiler=args.compiler, native=native)
               for label,native in [('before',args.native_before),('after',args.native_after)]]
     runner.BPF_CPU = 'v4'
     runner.FROZEN_STAGES = None
@@ -158,6 +159,7 @@ def qualify_cache(args):
         outcomes = []
         for label, cache, native in zip(('before','after'),caches,(args.native_before,args.native_after)):
             image = work/label/'native-image'; image.mkdir(parents=True,exist_ok=True)
+            (image/'vmlinux').unlink(missing_ok=True)
             (image/'vmlinux').symlink_to(native.resolve())
             runner.KERNEL_BUILD = image
             runner.CACHE = cache
@@ -166,6 +168,12 @@ def qualify_cache(args):
         for row in selected:
             source = args.compiled/row['id']
             identity = caches[1].blob_file(source/'source.bc')
+            from tools.eval.whole_image.cache import key
+            legacy = key(dict(kind='function-compilation',input=identity,
+                              pipeline=outcomes[1].legacy_prefixes[-2]))
+            (work/'prefixes.json').write_text(json.dumps(dict(function=row['function'],
+                expected_legacy=row['lowering_cache_key'],actual_legacy=legacy,
+                source_root=str(args.source_root or toolchain.ROOT)),indent=2)+'\n')
             projected = [cache.native_identity(identity) for cache in caches]
             restored = work/'restored'/row['id']
             outputs = dict(object=restored/'program.o',unit=restored/'lowered.bc')
