@@ -51,10 +51,16 @@ $(T)/features.stamp: $(IN)/native.bzImage $(IN)/native.vmlinux
 # units.mk decides which units to lower; compilation.json changes only when a
 # unit's result does.
 units: $(T)/units/compilation.json
-$(T)/units/compilation.json: FORCE $(T)/features.stamp
+$(T)/units/compilation.json: FORCE $(T)/features.stamp $(IN)/native.btf
 	$(UNITS) extract
 	$(UNITS) -j$(JOBS) all
 FORCE:
+
+# The Native BTF section, replaced only when its bytes change (tree runs of
+# 2026-11-07: units lowered against an older Native carried shifted IDs).
+$(IN)/native.btf: $(IN)/native.vmlinux
+	llvm-objcopy-18 -O binary --only-section=.BTF $< $@.new
+	cmp -s $@.new $@ && rm $@.new || mv $@.new $@
 
 EXPORTER_SOURCES := $(wildcard runtime/aot/*.c runtime/aot/*.h runtime/link/*.c runtime/link/*.h)
 $(IN)/exporter/image_export: $(EXPORTER_SOURCES)
