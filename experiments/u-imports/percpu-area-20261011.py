@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """One section-base control; WK alone runs whole-image admission."""
-import csv,gzip,hashlib,importlib.util,io,json,re,sys
+import csv,gzip,importlib.util,io,json,re,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 BUILD=ROOT/'.build/u-percpu-area'
@@ -27,8 +27,8 @@ def main():
  identities=[]
  for label,path in [('candidate_image',image),('candidate_vmlinux',ROOT/'.build/u-percpu-symbols/kernel/vmlinux'),
                    ('native_image',native),('matrix',BUILD/'matrix'),('native_driver',BUILD/'native')]:
-  identities.append(dict(label=label,path=str(path),sha256=hashlib.file_digest(path.open('rb'),'sha256').hexdigest()))
- packed(out/'identities.json.gz',json.dumps(identities,indent=2).encode());write('identities',identities,['label','path','sha256'])
+  identities.append(dict(label=label,path=str(path)))
+ packed(out/'identities.json.gz',json.dumps(identities,indent=2).encode());write('identities',identities,['label','path'])
  candidate=helper.guest('candidate-'+tag,image,
   '/bin/busybox mkdir -p /sys\n/bin/busybox mount -t sysfs sysfs /sys\ncd /output\n'+
   '/matrix > matrix.txt 2>&1\necho $? > matrix.rc\n'+

@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """KVM linker-storage compiler fixture; no Linux source coverage."""
 import argparse
-import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -69,7 +68,7 @@ def main():
     for path in (Path(__file__), HERE / 'closure_fixture_kvm.py', HERE / 'linker_storage_driver.c',
                  HERE / 'list_closure_runner.c', IDIOMS / 'linker_storage.cpp', source, script):
         shutil.copy2(path, out / path.name)
-    (out / 'identities.json').write_text(json.dumps({str(path): hashlib.sha256(path.read_bytes()).hexdigest()
+    (out / 'identities.json').write_text(json.dumps({str(path): str((path).resolve())
         for path in (image, lower, abi, selector, library, build / 'closure.o',
                      ROOT / 'kernel/kernel/bpf/verifier.c')}, indent=2) + '\n')
     native = run_guest(ROOT, out, build, image, 'native', 'linker_storage_driver', [1024, 1024], commands)

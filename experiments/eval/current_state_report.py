@@ -27,7 +27,7 @@ def main():
         assert s['functions'] == 1 and s['errors'] == 0
         if not s['native']:
             assert "prog '__wk_load_component': BPF program load failed: -EACCES" in text(root/'controller.log.gz')
-        images.add(json.loads(text(path))['image_sha256'])
+        images.add(json.loads(text(path))['image'])
         observation, repetition = path.parent.parent.name, path.parent.name
         key = dict(observation=observation, repetition=repetition, arm=arm)
         for r in rows(root/'workloads.csv.gz'):
@@ -79,7 +79,7 @@ def main():
     write(HERE/'overhead/current-state-observer-cost.csv', distortion)
     write(HERE/'switching/current-state-summary.csv', publications)
     write(HERE/'safety/current-state-controls.csv', controls)
-    summary.update(dict(image_sha256=next(iter(images)), controls=controls, ratios=ratios, observer_distortion=distortion,
+    summary.update(dict( controls=controls, ratios=ratios, observer_distortion=distortion,
                         publications=publications, timed_memory_pairs=sum(int(r['rounds']) for r in memory),
                         timed_mprotect_calls=sum(int(r['mprotect_calls']) for r in memory), fork_cow_checks=len(memory), **counters))
     print(json.dumps(summary, indent=2))

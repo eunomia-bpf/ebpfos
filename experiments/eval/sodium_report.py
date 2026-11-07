@@ -34,7 +34,7 @@ def main():
     for configuration in ['locked','unlocked']:
         extracted,summary=extract(a.raw,configuration);summaries[configuration]=summary
         assert len(summary['outcomes'])==6 and all(r['functions']==1 and r['status']=='complete' for r in summary['outcomes'])
-        images.update(r['image_sha256'] for r in summary['outcomes'])
+        images.update(r['image'] for r in summary['outcomes'])
         for path in sorted(extracted.glob('*/*.csv')):
             relative=path.relative_to(extracted)
             destination=str(relative).replace('live-record-','sodium-')
@@ -78,7 +78,7 @@ def main():
     for destination,data in [('usefulness/sodium-method.csv',methods),('usefulness/sodium-states.csv',states),('safety/sodium-access.csv',access),('safety/sodium-survivors.csv',survivors),('coverage/sodium-survivor-calls.csv',survivor_calls),('coverage/sodium-phase-calls.csv',phase_calls),('switching/sodium-work-order.csv',work_order)]:write(HERE/destination,data)
     active=[r for r in survivors if r['attempted']=='1']
     ordinary=[r for r in combined['usefulness/sodium-benefit.csv'] if r['group'].startswith('ordinary')]
-    print(json.dumps(dict(image_sha256=next(iter(images)),configurations=summaries,fixed_jobs=sum(s['fixed_jobs'] for s in summaries.values()),transactions=sum(s['record_transactions'] for s in summaries.values()),cow_snapshots=sum(s['snapshots'] for s in summaries.values()),entry_checks=sum(s['entry_checks'] for s in summaries.values()),active_faulty_refusals=sum(s['active_refusals'] for s in summaries.values()),access_fault_tests=len(access),transactions_after_rejection=sum(int(r['transactions_after'])-int(r['transactions_before']) for r in active),cow_snapshots_after_rejection=sum(int(r['snapshots_after'])-int(r['snapshots_before']) for r in active),ordinary_benefit=ordinary,methods=methods,survivor_calls=survivor_calls),indent=2))
+    print(json.dumps(dict(configurations=summaries,fixed_jobs=sum(s['fixed_jobs'] for s in summaries.values()),transactions=sum(s['record_transactions'] for s in summaries.values()),cow_snapshots=sum(s['snapshots'] for s in summaries.values()),entry_checks=sum(s['entry_checks'] for s in summaries.values()),active_faulty_refusals=sum(s['active_refusals'] for s in summaries.values()),access_fault_tests=len(access),transactions_after_rejection=sum(int(r['transactions_after'])-int(r['transactions_before']) for r in active),cow_snapshots_after_rejection=sum(int(r['snapshots_after'])-int(r['snapshots_before']) for r in active),ordinary_benefit=ordinary,methods=methods,survivor_calls=survivor_calls),indent=2))
 
 
 def rows_plain(path):

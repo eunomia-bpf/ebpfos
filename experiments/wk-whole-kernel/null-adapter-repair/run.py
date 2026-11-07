@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Scope saved original units; production LLVM pass selects checked NULL entries."""
 from pathlib import Path
-import argparse,concurrent.futures,csv,gzip,hashlib,importlib.util,json,os,re,subprocess,sys,tempfile,zipfile
+import argparse,concurrent.futures,csv,gzip,importlib.util,json,os,re,subprocess,sys,tempfile,zipfile
 from datetime import datetime,timezone
 ROOT=Path(__file__).resolve().parents[3]
 HERE=Path(__file__).resolve().parent
@@ -12,7 +12,6 @@ ACTIVE=ROOT/'.build/wk-whole-kernel/wk-open-image-20261018T032107Z'
 FROZEN=ACTIVE/'sources/e98bb0237fc343adeb66ee1a3af148ac85b7f790'
 
 def unpack(p):return json.loads(gzip.decompress(p.read_bytes()))
-def sha(data):return hashlib.sha256(data).hexdigest()
 def pack(p,data):
  p.parent.mkdir(parents=True,exist_ok=True)
  if not isinstance(data,bytes):data=json.dumps(data,sort_keys=True).encode()
@@ -48,7 +47,7 @@ def scan():
    found=re.search(r'@([^ (]+)\(',line)
    if found and found[1]in names:calls.append(found[1])
   if not calls:return None
-  return dict(id=index,function=row['function'],batch=batch,source_own=row['own_body_verdict'],native_calls=';'.join(sorted(set(calls))),source_unit_sha256=sha(data))
+  return dict(id=index,function=row['function'],batch=batch,source_own=row['own_body_verdict'],native_calls=';'.join(sorted(set(calls))))
  with concurrent.futures.ThreadPoolExecutor(max_workers=8)as workers:
   candidates=[x for x in workers.map(one,rows.items())if x]
  candidates.sort(key=lambda x:x['id'])
@@ -108,25 +107,25 @@ def prepare():
    target=raw/'link'/str(load_id)/'field-authority.tsv.gz';target.parent.mkdir(parents=True,exist_ok=True)
    target.write_bytes((CURRENT/'batches'/f'{batch:04d}'/'link'/str(index)/'field-authority.tsv.gz').read_bytes())
    pack(raw/'derived'/f'{index}-{arm}.bc.gz',derived.read_bytes());pack(raw/'load-objects'/f'{load_id}.o.gz',obj.read_bytes())
-   controls.append(dict(load_id=load_id,id=index,function=row['function'],batch=batch,arm=arm,source_own=row['own_body_verdict'],source_unit_sha256=sha(source.read_bytes()),reconciled_sha256=sha(adapted.read_bytes()),object_sha256=sha(obj.read_bytes()),null_calls_projected=sum(int(x)for x in re.findall(rb'"native_null_formals":(\d+)',output)),root_interface_unchanged=True,checked_adapter_calls=sum('__ebpfos_native_null_'in l and 'call 'in l for l in lowered.splitlines())))
+   controls.append(dict(load_id=load_id,id=index,function=row['function'],batch=batch,arm=arm,source_own=row['own_body_verdict'],null_calls_projected=sum(int(x)for x in re.findall(rb'"native_null_formals":(\d+)',output)),root_interface_unchanged=True,checked_adapter_calls=sum('__ebpfos_native_null_'in l and 'call 'in l for l in lowered.splitlines())))
    load_id+=1
  table('host-controls',controls)
  (raw/'field-authority.tsv.gz').write_bytes((CURRENT/'field-authority.tsv.gz').read_bytes())
- pack(raw/'identity.json.gz',dict(base=identity,changed_header='tools/componentizer/native_set/null_formal_calls.h',header_sha256=sha((BUILD/'sources/componentizer/native_set/null_formal_calls.h').read_bytes()),before_plugin_sha256=sha((ACTIVE/'types.so').read_bytes()),after_plugin_sha256=sha((BUILD/'types.so').read_bytes()),published_contracts=True))
+ pack(raw/'identity.json.gz',dict(base=identity,changed_header='tools/componentizer/native_set/null_formal_calls.h',published_contracts=True))
  pack(raw/'host/host-controls.gz',command(raw,'host-controls',[BUILD/'test-null',BUILD]))
  state['phase']='paired published-interface objects prepared; KVM pending';STATE.write_text(json.dumps(state));print(json.dumps(state),flush=True)
 
 def verify():
  state=json.loads(STATE.read_text());raw=Path(state['raw'])
  sys.path.insert(0,str(FROZEN/'tools/eval/whole_image'));import run as runner
- from cache import Cache
- identity=unpack(CURRENT/'identity.json.gz');runner.KERNEL_BUILD=Path(identity['kernel_build']);runner.BPF_CPU='v4';runner.CACHE=Cache(ROOT/'results/wk-cache',raw);runner.CACHE.context=identity['input']
+ identity=unpack(CURRENT/'identity.json.gz');runner.KERNEL_BUILD=Path(identity['kernel_build']);runner.BPF_CPU='v4';
  controls=list(csv.DictReader((HERE/'host-controls.csv').open()))
  rows={int(r['load_id']):dict(id=int(r['load_id']),function=r['function'],compiled=True,compiler_stage='compiled',admitted=False,own_body_verdict='not_checked',verification='ready',arm=r['arm'],source_id=int(r['id']))for r in controls}
  try:
   runner.verify_all(BUILD,raw,list(rows),rows,1,64)
   pack(raw/'per-function.jsonl.gz',b''.join(json.dumps(r,sort_keys=True).encode()+b'\n'for r in rows.values()))
- finally:runner.CACHE.close(False)
+ finally:
+  pass
  state['phase']='paired KVM receipt collection complete';STATE.write_text(json.dumps(state));print(json.dumps(state),flush=True)
 
 if __name__=='__main__':

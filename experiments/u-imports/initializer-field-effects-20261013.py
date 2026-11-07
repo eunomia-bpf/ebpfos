@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Source slot forwarding, original allocator scope and separate Linux."""
-import argparse,csv,gzip,hashlib,importlib.util,json,os,re,subprocess,sys
+import argparse,csv,gzip,importlib.util,json,os,re,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 B=ROOT/'.build/u-initializer-field-effects'
@@ -44,16 +44,16 @@ def tables():
  sources.update({n:CORE/(n+'-final-driver.bc') for n in CORES})
  receipts=[]
  for name,source in sources.items():
-  digest=hashlib.sha256(source.read_bytes()).hexdigest();btf=B/'fixture.o' if name=='fixture' else IMAGE/'vmlinux'
+  original=source.read_bytes();btf=B/'fixture.o' if name=='fixture' else IMAGE/'vmlinux'
   for arm,tool in [('before',B/'before-field-tool'),('after',B/'field-tool')]:
    run(name+'-'+arm,[tool,'--input',source,'--btf',btf,'--table',B/(name+'-'+arm+'.scalar'),
     '--load-table',B/(name+'-'+arm+'.fields'),'--report',B/(name+'-'+arm+'.sites'),
     '--pointer-table',B/(name+'-'+arm+'.writers'),'--nullability',B/(name+'-'+arm+'.facts'),
     '--postconditions',B/(name+'-'+arm+'.postconditions'),'--construction-calls',B/(name+'-'+arm+'.calls')])
-  assert hashlib.sha256(source.read_bytes()).hexdigest()==digest
+  assert source.read_bytes()==original
   for kind in ['scalar','fields','sites','writers','facts','postconditions','calls']:
    assert (B/(name+'-before.'+kind)).read_bytes()==(B/(name+'-after.'+kind)).read_bytes(),(name,kind)
-  receipts.append(dict(name=name,path=str(source),sha256=digest))
+  receipts.append(dict(name=name,path=str(source)))
  (R/'inputs.json.gz').write_bytes(gzip.compress(json.dumps(receipts).encode()))
 def controls():
  import shlex

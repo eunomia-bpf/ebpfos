@@ -2,7 +2,6 @@
 """Scoped clock regression with original source progress captured early."""
 import csv
 import gzip
-import hashlib
 import json
 from pathlib import Path
 import re
@@ -40,7 +39,7 @@ identities={}
 for label,path in [('source',BUILD/'extracted/6433.bc'),('loop_plugin',BUILD/'loop-counts.so'),
                   ('l1_image',ROOT/'.build/u-image-nonnull/image/arch/x86/boot/bzImage'),
                   ('native_image',Path('/workspaces/canonical/20261006-2d3e88d9f/image.bzImage'))]:
-    identities[label]=hashlib.sha256(path.read_bytes()).hexdigest()
+    identities[label]=str(path.resolve())
 (RAW/'identities.json.gz').write_bytes(gzip.compress(json.dumps(identities).encode()))
 with (ROOT/'experiments/u-imports/clock-progress-20261012.csv').open('w') as output:
     writer=csv.writer(output,lineterminator='\n');writer.writerow(['kind','case','rc','processed','states','count','detail'])

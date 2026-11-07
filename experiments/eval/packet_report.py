@@ -20,7 +20,7 @@ def main():
     images=set();outputs=defaultdict(set)
     for command in sorted(a.raw.rglob('*-command.json.gz')):
         arm=command.name.removesuffix('-command.json.gz');base=command.parent/arm;group=str(command.parent.relative_to(a.raw));key=dict(group=group,arm=arm)
-        cmd=json.loads(text(command));images.add(cmd['image_sha256']);assert '-enable-kvm'in cmd['argv']and cmd['argv'].count('-serial')==2
+        cmd=json.loads(text(command));images.add(cmd['argv'][cmd['argv'].index('-kernel')+1]);assert '-enable-kvm'in cmd['argv']and cmd['argv'].count('-serial')==2
         s=json.loads(text(base/'summary.json.gz'));assert int(text(base/'controller.rc.gz'))==s['errors']==0 and s['functions']==4 and s['observed']==0
         assert bool(s['native'])==(arm=='native')
         assert [text(base/('clock-'+c+'.gz')).strip()for c in ['before','after']]==['tsc','tsc']
@@ -105,7 +105,7 @@ def main():
             ds=[int(r['duration_ns'])for r in rs if r['arm']==arm]
             ratios.append(dict(group=group,arm=arm,workload=name,native_samples=len(baseline),compiled_samples=len(ds),native_median_ns=median(baseline),compiled_median_ns=median(ds),compiled_over_native=median(ds)/median(baseline)))
     for category,suffix,data in [('switching','events',packets),('switching','distributions',distributions),('switching','requests',requests),('switching','request-io',request_io),('switching','summary',publication),('switching','heartbeat',heartbeats),('switching','cases',cases),('switching','loads',loads),('safety','completions',completed),('safety','checks',checks),('safety','admissions',admissions),('safety','peer',peers),('overhead','workloads',jobs),('overhead','ratios',ratios)]:write(HERE/category/('packet-'+suffix+'.csv'),data)
-    print(json.dumps(dict(image_sha256=next(iter(images)),completions=completed,jobs=len(jobs),packets=len(packets),bytes_checked=sum(int(r['packet_bytes'])for r in packets),entry_checks=sum(r['entry_checks']for r in completed),concurrent_packets=sum(r['phase']=='concurrent'for r in packets),loaded_requests=len(request_io),requests_overlapping_packets=sum(r['overlapping_packets']>0 for r in request_io),publications=publication,concurrent_distributions=[r for r in distributions if r['phase']=='concurrent'],ratios=ratios,peers=peers),indent=2))
+    print(json.dumps(dict(completions=completed,jobs=len(jobs),packets=len(packets),bytes_checked=sum(int(r['packet_bytes'])for r in packets),entry_checks=sum(r['entry_checks']for r in completed),concurrent_packets=sum(r['phase']=='concurrent'for r in packets),loaded_requests=len(request_io),requests_overlapping_packets=sum(r['overlapping_packets']>0 for r in request_io),publications=publication,concurrent_distributions=[r for r in distributions if r['phase']=='concurrent'],ratios=ratios,peers=peers),indent=2))
 
 
 if __name__=='__main__':main()

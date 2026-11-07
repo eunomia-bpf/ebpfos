@@ -13,7 +13,7 @@ import time
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 sys.path.insert(1,str(ROOT/'experiments/wk-module-cut'))
-from publication import digest,published,submit
+from publication import contents,published,submit
 CANONICAL_ROOT=Path('/workspaces/canonical')
 
 
@@ -56,7 +56,7 @@ def wait_for_publication(state):
                 submit(ROOT,[str(p.relative_to(ROOT)) for p in retained])
                 module_inputs_published=True
             paths=[p for p in output.iterdir() if p.is_file()]
-            evidence={str(p.relative_to(ROOT)):digest(p.read_bytes()) for p in paths}
+            evidence={str(p.relative_to(ROOT)):contents(p.read_bytes()) for p in paths}
             if published(ROOT,evidence):return evidence
         time.sleep(30)
 
@@ -75,7 +75,7 @@ def carry_native_inline(previous, work, raw, image):
     target.parent.mkdir(parents=True,exist_ok=True)
     if borrowed:target.symlink_to(source.resolve())
     else:target.write_bytes(data)
-    receipt=dict(source=str(source),destination=str(target),bytes=len(data),sha256=digest(data))
+    receipt=dict(source=str(source),destination=str(target),bytes=len(data))
     packed(Path(raw)/'native-inline-handoff.json.gz',receipt)
     return receipt
 
@@ -111,7 +111,7 @@ def launch(state,revision,evidence):
     image_view=build/'image';image_view.symlink_to(image)
     carry_native_inline(previous,build/'sched',raw,image)
     definition=inputs.get('definition',state['definition'])
-    image_sha=inputs.get('image_sha256',state['image_sha256'])
+    image_path=inputs.get('image',state['image'])
     compile_jobs=inputs.get('compile_jobs',state.get('compile_jobs',4))
     load_jobs=inputs.get('load_jobs',state.get('load_jobs',4))
     parent=ROOT/'.build/wk-whole-kernel'/(name+'-run.py')
@@ -120,7 +120,7 @@ def launch(state,revision,evidence):
     controller.write_bytes(subprocess.check_output(['git','show',revision+':experiments/wk-busybox-open/scoped.py'],cwd=ROOT))
     with (Path(state['output'])/'counts.csv').open() as stream:
         baseline=next(row for row in csv.DictReader(stream) if row['module']=='kernel/sched')
-    rows=[dict(metric=key,value=value) for key,value in dict(compiler=revision,image=image_sha,
+    rows=[dict(metric=key,value=value) for key,value in dict(compiler=revision,image=image_path,
         baseline_compiled=baseline['compiled'],baseline_own_body=baseline['own_body_admitted'],
         baseline_closure=baseline['closure_complete'],registry_source=registration_report or str((raw/'registry.json.gz').resolve()),functions=827,compiled='pending',own_body='pending',
         closure='pending',compile_workers=compile_jobs,load_preparation_workers=load_jobs,canonical_inputs_copied=0).items()]
@@ -128,11 +128,11 @@ def launch(state,revision,evidence):
         writer=csv.DictWriter(stream,fieldnames=['metric','value'],lineterminator='\n');writer.writeheader();writer.writerows(rows)
     registration_evidence=(f'Native registration evidence is the published RT KVM report `{registration_report}`; its retired raw serial log is not reconstructed.'
         if registration_report else f'Native registry metadata reuses the measured bootstrap at `{(raw/"registry.json.gz").resolve()}`.')
-    (output/'setup.md').write_text(f'''# Scheduler compiler follow-up\n\nAll827 scheduler originals are selected on committed compiler `{revision}`, using registered image `{image_sha}` and four-CPU/4-GiB verifier configuration. Compilation, own-body and closure are pending. [Setup counts](setup.csv). The audited and pushed predecessor is [{Path(state['output']).name}](../{Path(state['output']).name}/analysis.md).\n\nThis follow-up starts only after that result's analysis/CSV push and generated-unit retirement. It measures the queued compiler/native-boundary changes with content-addressed stage/verdict caches; a changed image requires fresh matching-image verdicts. No duplicate scheduler or whole-image batch. Outside calls remain checked native kfuncs, inside calls need real compiled bodies, and limits stay unchanged. Canonical inputs and registered image are borrowed, never copied. Real-entry execution and per-call cost receive no credit from admission loads.\n\nRaw: `results/{name}/`. {registration_evidence} No fresh registration boot is claimed. The completed publisher will add paired counts, first stops, cause classes/mechanisms and physical load readback.\n''')
+    (output/'setup.md').write_text(f'''# Scheduler compiler follow-up\n\nAll827 scheduler originals are selected on committed compiler `{revision}`, using registered image `{image_path}` and four-CPU/4-GiB verifier configuration. Compilation, own-body and closure are pending. [Setup counts](setup.csv). The audited and pushed predecessor is [{Path(state['output']).name}](../{Path(state['output']).name}/analysis.md).\n\nThis follow-up starts only after that result's analysis/CSV push and generated-unit retirement. It measures the queued compiler/native-boundary changes with content-addressed stage/verdict caches; a changed image requires fresh matching-image verdicts. No duplicate scheduler or whole-image batch. Outside calls remain checked native kfuncs, inside calls need real compiled bodies, and limits stay unchanged. Canonical inputs and registered image are borrowed, never copied. Real-entry execution and per-call cost receive no credit from admission loads.\n\nRaw: `results/{name}/`. {registration_evidence} No fresh registration boot is claimed. The completed publisher will add paired counts, first stops, cause classes/mechanisms and physical load readback.\n''')
     next_state=dict(state,name=name,build=str(build),raw=str(raw),output=str(output),revision=revision,
                     compile_jobs=compile_jobs,load_jobs=load_jobs,
                     previous_output=state['output'],previous_raw=state['raw'],image=str(image_view),
-                    definition=definition,image_sha256=image_sha,
+                    definition=definition,
                     provider_image=inputs.get('provider_image',state.get('provider_image',str(image))))
     next_state.pop('next_inputs',None)
     if registration_report:next_state['registration_report']=registration_report
@@ -160,8 +160,8 @@ def launch(state,revision,evidence):
 def next_revision(state, requested, watch=False):
     selected=coalesced_revision(state['revision'] if watch else requested)
     while (watch and selected==state['revision'] and
-           state.get('next_inputs',{}).get('image_sha256',state.get('image_sha256'))
-           ==state.get('image_sha256')):
+           state.get('next_inputs',{}).get('image',state.get('image'))
+           ==state.get('image')):
         time.sleep(30)
         selected=coalesced_revision(state['revision'])
     return selected

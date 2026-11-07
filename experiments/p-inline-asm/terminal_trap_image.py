@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Guarded private family-image build, followed by a fixture-free relink."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -23,8 +22,6 @@ output.mkdir(parents=True, exist_ok=True); raw.mkdir(parents=True, exist_ok=True
 record = dict(source=str(source), fixture_free=args.fixture_free)
 changed = {}
 
-def sha(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 def save():
     (raw / (args.label + '-command.json')).write_text(json.dumps(record, indent=2) + '\n')
@@ -65,16 +62,15 @@ try:
     replace('kernel/ebpfos/Makefile', makefile)
     record['argv'] = ['make', '-C', str(source), 'O=' + str(output), 'LLVM=-18',
         'PAHOLE=' + str(args.pahole.resolve()), '-j4', 'bzImage']
-    record['source_hashes'] = {relative: sha(source / relative) for relative in changed}
+    record['sources'] = {relative: str(source / relative) for relative in changed}
     save()
     with (raw / (args.label + '-build.log')).open('wb') as log:
         process = subprocess.run(record['argv'], stdout=log, stderr=subprocess.STDOUT)
     record['returncode'] = process.returncode
     process.check_returncode()
     image = output / 'arch/x86/boot/bzImage'
-    record.update(image_path=str(image), image_sha256=sha(image),
-        image_bytes=image.stat().st_size, vmlinux_sha256=sha(output / 'vmlinux'),
-        config_sha256=sha(output / '.config'))
+    record.update(image_path=str(image),
+        image_bytes=image.stat().st_size, )
 finally:
     restored = {}
     for relative, (before, used) in changed.items():

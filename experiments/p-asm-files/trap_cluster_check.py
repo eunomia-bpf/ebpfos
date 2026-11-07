@@ -64,13 +64,13 @@ def main():
             path.symlink_to(target)
     source=wkbuild/'prepared/linked.bc'
     context=dict(wk_run=str(wk), revision=captured.revision,
-        prepared_ir=str(source), prepared_ir_sha256=runner.digest(source),
+        prepared_ir=str(source),
         selected_functions=[row['function'] for row in selected],
         lowering_stages=runner.FROZEN_STAGES,
-        plugins={name:runner.digest(tools/(name+'.so')) for name in sorted(plugins)},
-        reader_sha256=runner.digest(args.dependency_reader),
-        image=str(runner.image_binary()), image_sha256=runner.digest(runner.image_binary()),
-        btf=str(runner.image_btf()), btf_sha256=runner.digest(runner.image_btf()),
+        plugins={name:runner.file_path(tools/(name+'.so')) for name in sorted(plugins)},
+
+        image=str(runner.image_binary()),
+        btf=str(runner.image_btf()),
         llvm=identity['llvm'], admission_measured=False,
         limitation='Prepared units and non-P plugins belong to the recorded WK context; no object is loaded.')
     (raw/'context.json').write_text(json.dumps(context, indent=2)+'\n')
@@ -87,11 +87,11 @@ def main():
         name=old['function']; index=inventory[name]['id']
         unit=units/(index+'.bc'); work=build/index; work.mkdir(exist_ok=True)
         logs=raw/'compile'/index; logs.mkdir(parents=True, exist_ok=True)
-        input_hash=runner.digest(unit)
+        input_path=runner.file_path(unit)
         (logs/'input.bc.gz').write_bytes(gzip.compress(unit.read_bytes(), mtime=0))
         stage,text,obj=runner.lower(tools, unit, work, logs)
-        row=dict(id=index, function=name, input_ir_hash=input_hash,
-            same_wk_input=input_hash==old['input_ir_hash'], compiled=bool(obj),
+        row=dict(id=index, function=name, input_ir=input_path,
+            same_wk_input=input_path==old['input_ir'], compiled=bool(obj),
             compiler_stage=stage, compiler_message=runner.message(text),
             instructions=runner.instruction_count(obj, name) if obj else None,
             callees='', admission_measured=False)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Reuse the GS instruction-family control; only two canonical bodies are touched."""
-import csv,gzip,hashlib,importlib.util,io,json,re,sys
+import csv,gzip,importlib.util,io,json,re,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 BUILD=ROOT/'.build/u-gs-logical'
@@ -53,7 +53,7 @@ def archive(tag):
  data['candidate_vmlinux_elf']=data.pop('candidate_btf',data.get('candidate_vmlinux_elf'))
  for name,p in [('current_bindings',BUILD/'tools/kop-bindings.so'),
                 ('baseline_bindings',ROOT/'.build/u-gs-arithmetic/tools/kop-bindings.so'),('driver',BUILD/'driver')]:
-  data[name]=dict(path=str(p),sha256=hashlib.file_digest(p.open('rb'),'sha256').hexdigest())
+  data[name]=dict(path=str(p))
  packed(out/'identity.json.gz',json.dumps(data,indent=2).encode())
 def extract(tag):
  out=RAW/tag;prefix=ROOT/'experiments/u-imports/percpu-logical-20261011'
@@ -72,7 +72,7 @@ def extract(tag):
  write('differential',[dict(cpu=cpu,records=sum(int(x['cpu'])==cpu for x in left),differences=sum(x!=y for x,y in zip(left,right) if int(x['cpu'])==cpu),raw=str(out.relative_to(ROOT))) for cpu in range(4)],['cpu','records','differences','raw'])
  write('host',json.loads((BUILD/'host-final-2/summary.json').read_text()),['case','source_sites','operations','expected','llvm_verified'])
  identity=json.loads(gzip.decompress((out/'identity.json.gz').read_bytes()))
- write('identities',[dict(label=k,**v) for k,v in identity.items()],['label','path','sha256'])
+ write('identities',[dict(label=k,**v) for k,v in identity.items()],['label','path'])
  selected=json.loads((BUILD/'selected.json').read_text())
  for row in selected:
   row['raw']=str(out.relative_to(ROOT));row['admitted']='unmeasured'

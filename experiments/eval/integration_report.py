@@ -28,13 +28,13 @@ def main():
         rcfile = root / 'controller.rc.gz'
         if not rcfile.exists():
             outcomes.append(dict(**key, status='incomplete', controller_rc='', functions='', errors='',
-                                 entry_checks=0, image_sha256=command['image_sha256']))
+                                 entry_checks=0))
             continue
         rc = int(text(rcfile))
         loads.extend(dict(**key, **r) for r in rows(root / 'loads.csv.gz'))
         if not summary.exists():
             outcomes.append(dict(**key, status='setup-failed', controller_rc=rc, functions='', errors='',
-                                 entry_checks=0, image_sha256=command['image_sha256']))
+                                 entry_checks=0))
             assert rc != 0
             continue
         s = json.loads(text(summary))
@@ -43,7 +43,7 @@ def main():
         assert all(r['matched'] == '1' for r in bs)
         assert [text(root / ('clock-' + phase + '.gz')).strip() for phase in ['before', 'after']] == ['tsc', 'tsc']
         outcomes.append(dict(**key, status='complete', controller_rc=rc, functions=s['functions'],
-                             errors=s['errors'], entry_checks=len(bs), image_sha256=command['image_sha256']))
+                             errors=s['errors'], entry_checks=len(bs)))
         for r in rows(root / 'checks.csv.gz'):
             assert r['passed'] == '1', (root, r)
             if not r['check'].startswith('read-native'):

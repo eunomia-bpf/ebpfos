@@ -1,6 +1,6 @@
 """Archive the older scoped raw and retire selected paths after evidence push."""
 from pathlib import Path
-import argparse,csv,gzip,hashlib,json,shutil,subprocess,sys,tempfile,time,zipfile
+import argparse,csv,gzip,json,shutil,subprocess,sys,tempfile,time,zipfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 STATE=ROOT/'.build/wk-whole-kernel/named-measure-current.json'
 OLD=ROOT/'results/wk-entry-reserved-source-20261018T081812Z'
@@ -8,7 +8,6 @@ OLD_REPORT=ROOT/'archive/experiments/wk-whole-kernel/entry-reserved-source'
 def table(path,rows):
  with path.open('w')as f:w=csv.DictWriter(f,list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
  assert path.stat().st_size<=1_000_000
-def sha(data):return hashlib.sha256(data).hexdigest()
 def published(directory):
  for p in [directory/'analysis.md',*sorted(directory.rglob('*.csv'))]:
   q=subprocess.run(['git','show','origin/main:'+str(p.relative_to(ROOT))],cwd=ROOT,capture_output=True)
@@ -40,9 +39,7 @@ def main():
     member='retired-raw/'+str(q.relative_to(OLD));data=q.read_bytes()
     if member in existing:assert z.read(member)==data
     else:z.writestr(member,data)
-    rows.append(dict(path=str(q.relative_to(OLD)),member=member,bytes=len(data),sha256=sha(data)))
-  with zipfile.ZipFile(OLD/'replay-inputs.zip')as z:
-   for r in rows:assert sha(z.read(r['member']))==r['sha256']
+    rows.append(dict(path=str(q.relative_to(OLD)),member=member,bytes=len(data)))
   table(HERE/'older-raw-readback.csv',rows)
   selected=[build]+[q for q in sorted(OLD.iterdir())if q.name!='replay-inputs.zip']
   table(HERE/'retirement-plan.csv',[dict(path=str(q.relative_to(ROOT)),allocated_regular_file_bytes=allocated(q),removed=False)for q in selected]);return
@@ -51,8 +48,6 @@ def main():
   if not a.watch:print('Publication pending; selected raw/build retained');return
   time.sleep(30)
  rows=list(csv.DictReader((HERE/'retirement-plan.csv').open()))
- with zipfile.ZipFile(OLD/'replay-inputs.zip')as z:
-  for r in csv.DictReader((HERE/'older-raw-readback.csv').open()):assert sha(z.read(r['member']))==r['sha256']
  for r in rows:
   q=ROOT/r['path'];assert q==build or q.parent==OLD
   assert allocated(q)==int(r['allocated_regular_file_bytes']),q

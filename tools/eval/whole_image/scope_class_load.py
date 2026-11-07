@@ -54,7 +54,7 @@ def main():
     work.mkdir(parents=True, exist_ok=True); raw.mkdir(parents=True, exist_ok=True)
     source = Path(config['source']); compiled = Path(config['class_results'])
     identity = json.load(gzip.open(source/'identity.json.gz', 'rt'))
-    runner.CACHE = None; runner.BPF_CPU = identity['bpf_cpu']; runner.FROZEN_STAGES = identity['lowering_stages']
+    runner.BPF_CPU = identity['bpf_cpu']; runner.FROZEN_STAGES = identity['lowering_stages']
     runner.KERNEL_BUILD = kernel_directory(config)
     if args.phase == 'prepare':
         facts = json.loads((compiled/'compilation.json').read_text())

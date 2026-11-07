@@ -3,7 +3,6 @@
 import argparse
 import base64
 import gzip
-import hashlib
 import json
 import shutil
 import subprocess
@@ -434,9 +433,9 @@ def main():
     for path in (canonical / "image.bzImage", canonical / "linked-ir.bc",
                  canonical / "vmlinux", canonical / "kernel.config", library,
                  ROOT / "kernel/kernel/bpf/verifier.c"):
-        identities[str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
-    identities[str(image)] = hashlib.sha256(image.read_bytes()).hexdigest()
-    identities[str(btf)] = hashlib.sha256(btf.read_bytes()).hexdigest()
+        identities[str(path)] = str(path.resolve())
+    identities[str(image)] = str(image.resolve())
+    identities[str(btf)] = str(btf.resolve())
     (run / "input-identities.json").write_text(json.dumps(identities, indent=2) + "\n")
 
     def guest(mode):

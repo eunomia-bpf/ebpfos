@@ -18,11 +18,11 @@ def main():
     memory=re.search(r' mem_available_kib=(\d+)$',match);progress_rows.append(dict(**key,sequence=sequence,stage=match[:memory.start()]if memory else match,mem_available_kib=memory[1]if memory else''))
   if not summary.exists():
    serial=command_path.parent/(arm+'-serial.log.gz');progress=re.findall(r'EV_PROGRESS ([^\r\n]+)',text(serial))if serial.exists()else[]
-   complete.append(dict(**key,status='incomplete'if rc==''else'controller-failed',controller_rc=rc,bindings='',native='',errors='',entry_byte_checks=0,clock='',image_sha256=command['image_sha256'],last_progress=progress[-1]if progress else''));continue
+   complete.append(dict(**key,status='incomplete'if rc==''else'controller-failed',controller_rc=rc,bindings='',native='',errors='',entry_byte_checks=0,clock='',last_progress=progress[-1]if progress else''));continue
   s=json.loads(text(summary));assert rc==0 and s['errors']==0,(root,s)
   for phase in ['before','after']:assert text(root/('clock-'+phase+'.gz')).strip()=='tsc'
   key['bindings']=s['functions'];byte_rows=rows(root/'entry-bytes.csv.gz');assert all(r['matched']=='1'for r in byte_rows)
-  complete.append(dict(group=group,arm=arm,guest_memory_mib=ram,status='complete',controller_rc=rc,bindings=s['functions'],native=s['native'],errors=s['errors'],entry_byte_checks=len(byte_rows),clock='tsc',image_sha256=command['image_sha256'],last_progress=''))
+  complete.append(dict(group=group,arm=arm,guest_memory_mib=ram,status='complete',controller_rc=rc,bindings=s['functions'],native=s['native'],errors=s['errors'],entry_byte_checks=len(byte_rows),clock='tsc',last_progress=''))
   for r in rows(root/'checks.csv.gz'):
    assert r['passed']=='1',(root,r)
    if not r['check'].startswith('read-native'):checks.append(dict(**key,**r))

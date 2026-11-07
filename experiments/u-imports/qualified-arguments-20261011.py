@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Global argument address-space counterexamples; no whole-image admission run."""
-import csv,gzip,hashlib,importlib.util,io,re,sys
+import csv,gzip,importlib.util,io,re,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 BUILD=ROOT/'.build/u-qualified-arguments'
@@ -33,7 +33,7 @@ def main():
   assert len(outputs[0])==len(outputs[1])==4128 and outputs[0]==outputs[1]
   assert all(r['errors']==r['outside']=='0' for out in outputs for r in out)
   table('differential',[dict(arm=arm,function='__acpi_release_global_lock',sequential_pairs=4096,concurrent_rounds=32,concurrent_calls_per_arm=8192,differences=0,raw=str(RAW.relative_to(ROOT)))])
-  table('identities',[dict(arm=arm,path=str(p),sha256=hashlib.file_digest(p.open('rb'),'sha256').hexdigest()) for p in [image,Path('/workspaces/canonical/20261006-2d3e88d9f/image.bzImage'),old/'native',old/'bpf',old/'new.o',old/'retries/1841.bc']])
+  table('identities',[dict(arm=arm,path=str(p)) for p in [image,Path('/workspaces/canonical/20261006-2d3e88d9f/image.bzImage'),old/'native',old/'bpf',old/'new.o',old/'retries/1841.bc']])
   for p in [old/'native',old/'bpf',old/'new.o',old/'retries/1841.bc']:pack('differential-artifacts/'+p.name,p.read_bytes())
   pack('runner.py',Path(__file__).read_bytes());print('4096 pairs and 32 four-CPU rounds match',flush=True);return
  mode='component' if primitive else 'fixed' if arm in ['production','lifetime-matrix','landed-matrix'] else arm
@@ -45,7 +45,7 @@ def main():
   message='; '.join(l for l in log.splitlines() if any(x in l for x in ['processed ','invalid ','access user','access percpu','safe for any','incompatible address space','qualified pointer','modeled global lifetime','modeled lifetime cannot','Caller passes','pointer store:','type=rcu','R2 type=','not registered','field authority','cannot write','prohibited','expected to be','not a BTF pointer']))
   rows.append(dict(arm=arm,case=name,admitted=int(admitted),errno=int(error),executed=0,message=message,raw=str(RAW.relative_to(ROOT))+'/'+arm+'-outputs.tar.gz'))
  if rows:table('verdicts',rows)
- table('identities',[dict(arm=arm,path=str(p),sha256=hashlib.file_digest(p.open('rb'),'sha256').hexdigest()) for p in [image,kernel/'vmlinux',kernel/'.config',control]])
+ table('identities',[dict(arm=arm,path=str(p)) for p in [image,kernel/'vmlinux',kernel/'.config',control]])
  source='global_lifetimes.cpp' if lifetime else 'qualified_primitives.cpp' if primitive else 'qualified_arguments.cpp'
  pack(arm+'-source.cpp',(ROOT/'tests/typed-kernel-memory'/source).read_bytes());pack(arm+'-control',control.read_bytes());pack(arm+'-configuration',(kernel/'.config').read_bytes());pack('runner.py',Path(__file__).read_bytes())
  print(result.get('cases.txt',b'').decode(),result.get('cases.rc'),flush=True)

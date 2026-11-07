@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read retained first stops, guest logs and focused driver parent controls."""
 from collections import Counter
-import csv,gzip,hashlib,json,re
+import csv,gzip,json,re
 from pathlib import Path
 import sys
 ROOT=Path(__file__).resolve().parents[2]
@@ -67,7 +67,7 @@ def main():
   assert selected[0]['source_hash']==selected[1]['source_hash'] and all(r['rc']==0 for r in selected)
   texts=[gzip.decompress((RAW/(rev+'-'+name+'.ll.gz')).read_bytes()).decode() for rev in [old,new]]
   bodies=[function(t,name) for t in texts];entries=[function(t,'__wk_load_test') for t in texts]
-  controls.append(dict(function=name,parent=selected[0]['revision'],commit=selected[1]['revision'],source_sha256=selected[0]['source_hash'],body_ir_equal=bodies[0]==bodies[1],entry_ir_equal=entries[0]==entries[1],parent_entry=entries[0],commit_entry=entries[1],compiler_calls=2,kvm_calls=0))
+  controls.append(dict(function=name,parent=selected[0]['revision'],commit=selected[1]['revision'],body_ir_equal=bodies[0]==bodies[1],entry_ir_equal=entries[0]==entries[1],parent_entry=entries[0],commit_entry=entries[1],compiler_calls=2,kvm_calls=0))
  table('regression-driver-controls.csv',controls)
  assert len(rows)==145 and sum(r['lost_admission'] for r in rows)==15
  print('regressions',len(rows),'lost admissions',sum(r['lost_admission'] for r in rows),'driver controls',len(controls),'equal bodies',sum(r['body_ir_equal'] for r in controls))

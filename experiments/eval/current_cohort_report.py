@@ -18,7 +18,7 @@ def main():
         arm=command.name.removesuffix('-command.json.gz');root=command.parent/arm;group=str(command.parent.relative_to(a.raw));key=dict(group=group,arm=arm)
         summary=json.loads(text(root/'summary.json.gz'));rc=int(text(root/'controller.rc.gz'))
         assert rc==summary['errors']==0 and summary['functions']==count
-        images.add(json.loads(text(command))['image_sha256'])
+        images.add(json.loads(text(command))['image'])
         assert [text(root/('clock-'+part+'.gz')).strip()for part in ['before','after']]==['tsc','tsc']
         patches=rows(root/'entry-bytes.csv.gz');assert all(r['matched']=='1'and None not in r for r in patches)
         selection=rows(root/'coverage.csv.gz');assert len(selection)==count
@@ -97,7 +97,7 @@ def main():
     for path,data in [('coverage/current-cohort-entries.csv',list(entries.values())),('coverage/current-cohort-modules.csv',modules),('coverage/current-cohort-phases.csv',phases),('coverage/current-cohort-attachments.csv',attachments),('coverage/current-cohort-misses.csv',misses),('overhead/current-cohort-workloads.csv',jobs),('overhead/current-cohort-ratios.csv',ratios),('overhead/current-cohort-spans.csv',spans),('overhead/current-cohort-comparisons.csv',comparisons),('overhead/current-cohort-exclusions.csv',exclusions),('safety/current-cohort-completions.csv',completed),('safety/current-cohort-checks.csv',checks),('safety/current-cohort-admissions.csv',admissions),('switching/current-cohort-requests.csv',requests),('switching/current-cohort-loads.csv',loads),('switching/current-cohort-summary.csv',publication),('switching/current-cohort-disruption.csv',gaps)]:write(HERE/path,data)
     for workload,data in job_calls.items():write(HERE/('coverage/current-cohort-'+workload+'-calls.csv'),data)
     observed=[r for r in entries.values()if r['first_fixed_calls']+r['second_fixed_calls']>0];busybox=[r for r in entries.values()if r['first_busybox_calls']+r['second_busybox_calls']>0]
-    print(json.dumps(dict(image_sha256=next(iter(images)),completions=completed,fixed_jobs=len(jobs),installed_functions=count,installed_canonical=sum(r['canonical_BusyBox_member']for r in entries.values()),observed_compiled=len(observed),observed_compiled_canonical=sum(r['canonical_BusyBox_member']for r in observed),observed_busybox=len(busybox),modules=modules,new_arrivals=[entries[n]for n in ['get_next_ino','has_pid_permissions']],comparisons=comparisons,exclusions=exclusions,ratios=ratios,publications=publication,entry_checks=sum(r['entry_checks']for r in completed),observer_misses=misses),indent=2))
+    print(json.dumps(dict(completions=completed,fixed_jobs=len(jobs),installed_functions=count,installed_canonical=sum(r['canonical_BusyBox_member']for r in entries.values()),observed_compiled=len(observed),observed_compiled_canonical=sum(r['canonical_BusyBox_member']for r in observed),observed_busybox=len(busybox),modules=modules,new_arrivals=[entries[n]for n in ['get_next_ino','has_pid_permissions']],comparisons=comparisons,exclusions=exclusions,ratios=ratios,publications=publication,entry_checks=sum(r['entry_checks']for r in completed),observer_misses=misses),indent=2))
 
 
 if __name__=='__main__':main()

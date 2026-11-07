@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Selected source-call effects, real allocator callers and separate Linux."""
-import argparse,csv,gzip,hashlib,importlib.util,json,subprocess,sys
+import argparse,csv,gzip,importlib.util,json,subprocess,sys
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -51,19 +51,19 @@ def prepare():
  sources.update({name:(CORE/(name+'-final-driver.bc'),IMAGE/'vmlinux') for name in CORES})
  receipts=[]
  for name,(source,btf) in sources.items():
-  digest=hashlib.sha256(source.read_bytes()).hexdigest()
+  original=source.read_bytes()
   for arm,tool in [('before',BEFORE),('after',B/'field-tool')]:
    args=[tool,'--input',source,'--btf',btf,'--table',B/(name+'-'+arm+'.scalar'),
     '--load-table',B/(name+'-'+arm+'.fields'),'--report',B/(name+'-'+arm+'.sites'),
     '--pointer-table',B/(name+'-'+arm+'.writers'),'--nullability',B/(name+'-'+arm+'.facts'),
     '--postconditions',B/(name+'-'+arm+'.postconditions')]
    run(name+'-'+arm,args)
-  assert hashlib.sha256(source.read_bytes()).hexdigest()==digest
+  assert source.read_bytes()==original
   for kind in ['scalar','fields','sites','writers','facts']:
    assert (B/(name+'-before.'+kind)).read_bytes()==(B/(name+'-after.'+kind)).read_bytes(),(name,kind)
   if name in CORES:
    assert (B/(name+'-after.fields')).read_bytes()==(CORE/(name+'-final.fields')).read_bytes(),name
-  receipts.append(dict(name=name,source=str(source),sha256=digest,
+  receipts.append(dict(name=name,source=str(source),
    before=read(B/(name+'-before.postconditions')),after=read(B/(name+'-after.postconditions'))))
  (R/'selected-summaries.json.gz').write_bytes(gzip.compress(json.dumps(receipts).encode()))
  print(json.dumps({r['name']:{'before':len(r['before']),'after':len(r['after'])} for r in receipts}))

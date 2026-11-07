@@ -7,7 +7,6 @@ import subprocess
 import shlex
 from pathlib import Path
 import tarfile
-import hashlib
 import os
 from image_input import read_original_elf
 
@@ -38,11 +37,7 @@ def restore_source_objects(archive_path, store):
             objects[relative] = archive.extractfile(member).read()
     if not objects:
         raise ValueError(f'source-object archive contains no source-objects/*.o: {archive_path}')
-    identity = hashlib.sha256()
-    for relative, data in sorted(objects.items()):
-        identity.update(relative.as_posix().encode()+b'\0')
-        identity.update(hashlib.sha256(data).digest())
-    folder = Path(store)/identity.hexdigest()
+    folder = Path(store)/archive_path.name.removesuffix('.tar.gz')
     for relative, data in objects.items():
         target = folder/relative
         target.parent.mkdir(parents=True, exist_ok=True)

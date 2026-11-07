@@ -3,7 +3,6 @@
 import argparse
 import base64
 import gzip
-import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -82,7 +81,7 @@ def main():
                  *([PLAN / 'asm_direction_flag.h'] if args.source_df_caller else []),
                  PLAN / 'fixtures/asm_calls.S', PLAN / 'fixtures/asm_call_effect.c'):
         shutil.copy2(path, out / path.name)
-    (out / 'identities.json').write_text(json.dumps({str(path): hashlib.sha256(path.read_bytes()).hexdigest()
+    (out / 'identities.json').write_text(json.dumps({str(path): str((path).resolve())
         for path in (image, lifter, abi, selector, library, build / 'closure.o',
                      ROOT / 'kernel/kernel/bpf/verifier.c')}, indent=2) + '\n')
 

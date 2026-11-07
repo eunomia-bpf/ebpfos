@@ -96,7 +96,7 @@ def resume_preparation_runner(runner, path=None):
     source=path.read_bytes();tree=ast.parse(source,filename=str(path))
     node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='assemble_all')
     exec(compile(ast.Module(body=[node],type_ignores=[]),str(path),'exec'),runner.__dict__)
-    return dict(path=str(path),sha256=runner.digest(path),scope='host load preparation only; frozen compiler tools unchanged')
+    return dict(path=str(path),scope='host load preparation only; frozen compiler tools unchanged')
 
 
 def resume_guest_runner(runner, path):
@@ -105,7 +105,7 @@ def resume_guest_runner(runner, path):
     tree=ast.parse(path.read_bytes(),filename=str(path))
     node=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='guest')
     exec(compile(ast.Module(body=[node],type_ignores=[]),str(path),'exec'),runner.__dict__)
-    return dict(path=str(path),sha256=runner.digest(path),scope='guest archive transport only; exact loader inputs unchanged')
+    return dict(path=str(path),scope='guest archive transport only; exact loader inputs unchanged')
 
 
 def definition_line(row):
@@ -237,8 +237,6 @@ def measure(args):
     resumed_guest=resume_guest_runner(runner,guest_source) if guest_source else None
     runner.ROOT=ROOT
     runner.configure_image(argparse.Namespace(kernel_build=args.kernel_build,native_set=args.native_set))
-    from cache import Cache, content, key
-    from compile_results import CompileResults
     from native_dependencies import ebpf_callees, native_rows
     from report import cause, owner, refresh_preparation_failures, enrich_compiler_failures, complete_functions
     from compiled_calls import retain
@@ -275,33 +273,30 @@ def measure(args):
     admitted=set()
     definition(provided,build/'inputs/native-set.def',excluded=roots)
     packed(raw/'preparation-native.def.gz',(build/'inputs/native-set.def').read_bytes())
-    runner.CACHE=Cache(ROOT/'results/wk-cache',raw)
-    if resumed is not None and 'cache-metrics.json.gz' in resumed:
-        runner.CACHE.restore_accounting(json.loads(gzip.decompress(resumed['cache-metrics.json.gz'])))
-    runner.CACHE.context=dict(image=runner.digest(runner.image_binary()),btf=runner.digest(runner.image_btf()),
-        ir=runner.digest(runner.CANONICAL/'linked-ir.bc'),source_btf=runner.digest(runner.CANONICAL/'vmlinux.btf'),
-        source_table=runner.digest(runner.CANONICAL/'p-source-table.tsv'),features=runner.digest(runner.CANONICAL/'feature-bits.tsv'),
-        libbpf=runner.digest(library),llvm=runner.digest(Path(subprocess.check_output(['llvm-config-18','--libdir'],text=True).strip())/'libLLVM.so'),
-        native_set=runner.digest(args.native_set),preparation_native_set=runner.digest(build/'inputs/native-set.def'))
+    input_context=dict(image=runner.file_path(runner.image_binary()),btf=runner.file_path(runner.image_btf()),
+        ir=runner.file_path(runner.CANONICAL/'linked-ir.bc'),source_btf=runner.file_path(runner.CANONICAL/'vmlinux.btf'),
+        source_table=runner.file_path(runner.CANONICAL/'p-source-table.tsv'),features=runner.file_path(runner.CANONICAL/'feature-bits.tsv'),
+        libbpf=runner.file_path(library),llvm=runner.file_path(Path(subprocess.check_output(['llvm-config-18','--libdir'],text=True).strip())/'libLLVM.so'),
+        native_set=runner.file_path(args.native_set),preparation_native_set=runner.file_path(build/'inputs/native-set.def'))
     identity=dict(scope=('20965 independent original bodies; all outside original callees checked native' if whole_open else
         args.module_name+' module cut; outside original functions native only' if module_mode else
         '1012 original BusyBox roots and necessary real callee units'),git=captured.revision,
         kernel_build=str(runner.KERNEL_BUILD),native_set=str(args.native_set),kernel_configuration_delta=config_delta,
         bpf_cpu=runner.codegen_flags()[1].split('=',1)[1] if hasattr(runner,'codegen_flags') else 'v3',
-        input=dict(runner.CACHE.context),guest_cpus=4,guest_memory_mb=runner.GUEST_MEMORY_MB,entries_executed=False)
+        input=dict(input_context),guest_cpus=4,guest_memory_mb=runner.GUEST_MEMORY_MB,entries_executed=False)
     if resumed_host:identity['host_load_preparation']=resumed_host
     if resumed_guest:identity['host_guest_transport']=resumed_guest
     load_jobs=args.load_jobs or args.jobs
     identity['load_preparation_workers']=load_jobs
     inline=runner.native_inline_ir(build)
     if inline:
-        identity['input']['native-inline.bc']=runner.digest(inline)
+        identity['input']['native-inline.bc']=runner.file_path(inline)
         if hasattr(runner,'capture_native_inline'):
             runner.capture_native_inline(raw,inline)
         elif not inline.resolve().is_relative_to(runner.CANONICAL.parent.resolve()):
             packed(raw/'native-inline.bc.gz',inline.read_bytes())
     if args.inventory_reader:
-        identity['inventory_reader']=dict(path=str(args.inventory_reader.resolve()),sha256=runner.digest(args.inventory_reader))
+        identity['inventory_reader']=dict(path=str(args.inventory_reader.resolve()))
     packed(raw/'identity.json.gz',identity)
     rows={};state=threading.local();original_environment=runner.environment
     def environment():
@@ -389,21 +384,16 @@ def measure(args):
                     unit={r['function']:r for r in csv.DictReader((folder/'inventory/functions-0.tsv').open(),delimiter='\t')}
                     if name not in unit or unit[name].get('native_entry'):raise RuntimeError('native pass removed measured root: '+name)
                     own_graph=dict(unit[name],id=str(index))
-                    runner.CACHE.materialize(native)
-                    source_bytes=native.read_bytes();input_hash=runner.CACHE.blob(source_bytes)
-                    outcomes=CompileResults(runner,build);row=outcomes.restore(input_hash,index,name,raw)
-                    if row is None:
-                        stage,text,obj=compiled_lower(build,native,folder,logs)
-                        row=dict(id=index,function=name,compiled=bool(obj),compiler_stage=stage,compiler_message=runner.message(text),
-                            instructions=runner.instruction_count(obj,name) if obj else None,admitted=False,verification='pending' if obj else 'not_compiled')
-                        row['input_ir_hash']=input_hash
-                        object_bytes=unit_bytes=None
-                        if obj:
-                            object_bytes=obj.read_bytes()
-                            unit_bytes=runner.final_lowered_unit(folder,runner.stages(build,None,None)).read_bytes()
-                            runner.packed_compiler_output(raw/'objects'/f'{index}.o.gz',object_bytes)
-                            runner.packed_compiler_output(raw/'units'/f'{index}.bc.gz',unit_bytes)
-                        outcomes.save(row,object_bytes,unit_bytes,{p.name:p.read_bytes() for p in logs.glob('*.gz')})
+                    stage,text,obj=compiled_lower(build,native,folder,logs)
+                    row=dict(id=index,function=name,compiled=bool(obj),compiler_stage=stage,compiler_message=runner.message(text),
+                        instructions=runner.instruction_count(obj,name) if obj else None,admitted=False,verification='pending' if obj else 'not_compiled')
+                    row['input_ir']=str(native)
+                    object_bytes=unit_bytes=None
+                    if obj:
+                        object_bytes=obj.read_bytes()
+                        unit_bytes=runner.final_lowered_unit(folder,runner.stages(build,None,None)).read_bytes()
+                        runner.packed_compiler_output(raw/'objects'/f'{index}.o.gz',object_bytes)
+                        runner.packed_compiler_output(raw/'units'/f'{index}.bc.gz',unit_bytes)
                     if (module_mode or whole_open) and row['compiled']:
                         # Check the exact retained IR supplied to codegen, on
                         # both fresh compilation and terminal-cache restores.
@@ -484,10 +474,10 @@ def measure(args):
         for path in [fields,scalar,sites]:packed(raw/(path.name+'.gz'),path.read_bytes())
         from terminal_authority import supplement as supplement_terminal_authority
         supplement_terminal_authority(runner,build,raw,rows.values(),jobs=args.jobs)
-        compiler={p.name:runner.digest(p) for p in build.iterdir() if p.is_file() and (p.suffix=='.so' or p.name in {'bpf-codegen','units','driver','loader','linker','compiled-calls','field-tool'})}
-        if args.inventory_reader:compiler['inventory-reader']=runner.digest(args.inventory_reader)
-        identity.update(compiler=compiler,source_key=key(dict(compiler=compiler,context=runner.CACHE.context)),lowering_stages=runner.stages(build,None,None))
-        identity['input'].update({'image.bzImage':runner.CACHE.context['image'],'vmlinux.btf':runner.CACHE.context['btf']})
+        compiler={p.name:runner.file_path(p) for p in build.iterdir() if p.is_file() and (p.suffix=='.so' or p.name in {'bpf-codegen','units','driver','loader','linker','compiled-calls','field-tool'})}
+        if args.inventory_reader:compiler['inventory-reader']=runner.file_path(args.inventory_reader)
+        identity.update(compiler=compiler,source_key=captured.revision,lowering_stages=runner.stages(build,None,None))
+        identity['input'].update({'image.bzImage':input_context['image'],'vmlinux.btf':input_context['btf']})
         packed(raw/'identity.json.gz',identity)
         def lower_link(build_,source,folder,logs,planned=None,stage_complete=None):
             index=int(logs.name)
@@ -549,7 +539,6 @@ def measure(args):
         print('scoped result joined',sum(r['admitted'] for r in root_rows),sum(r['closure_complete'] for r in root_rows),flush=True)
     finally:
         runner.packed_rows(raw/'per-function.jsonl.gz',sorted(rows.values(),key=lambda r:r['id']))
-        runner.CACHE.close(False)
 
 
 if __name__=='__main__':

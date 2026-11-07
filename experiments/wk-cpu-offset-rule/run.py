@@ -5,7 +5,6 @@ from concurrent.futures import ThreadPoolExecutor
 import copy
 import csv
 import gzip
-import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -17,7 +16,6 @@ import zipfile
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools/eval/whole_image'))
 import run as runner
-from cache import Cache
 from native_dependencies import available_compiled_members
 from subprograms import configure_names,collect_evidence,source_name
 from hub_checks import global_bodies
@@ -42,7 +40,7 @@ def main():
     with gzip.open(B/'functions.tsv.gz','rt')as f:inventory=list(csv.DictReader(f,delimiter='\t'))
     graph={r['function']:r for r in inventory};ids={r['function']:int(r['id'])for r in inventory}
     for r in rows.values():
-        for field in ['own_body_evidence','subprogram_verdicts','verdict_cached','verdict_cache_key','loaded_global_bodies_not_admitted']:r.pop(field,None)
+        for field in ['own_body_evidence','subprogram_verdicts','verdict_cached','loaded_global_bodies_not_admitted']:r.pop(field,None)
         r.update(admitted=False,own_body_verdict='native'if r.get('native_entry')else'not_checked'if r['compiled']else'not_compiled')
         if r['compiled']:r['verification']='not_checked'
     selected={int(r['id'])for r in index};before={int(r['id']):r for r in read(B/'result.json.gz')['root_rows']}
@@ -58,11 +56,11 @@ def main():
     types=W/'callsite-types.json';types.write_bytes(gzip.decompress((B/'source-callsite-types.json.gz').read_bytes()));runner.SOURCE_CALLSITE_TYPES=SourceCallsiteTypes(types)
     original_environment=runner.environment
     runner.environment=lambda:dict(original_environment(),EBPFOS_NATIVE_SET=str(runner.NATIVE_SET))
-    runner.CACHE=Cache(ROOT/'results/wk-cache',O)
-    runner.CACHE.context=read(a.staged_units/'source-record.json.gz')['record']['recipe']['context']
+
+
     runner.ROOT=ROOT
     measured=copy.deepcopy(identity);measured.update(scope='actual per-CPU arithmetic failure class; compiled provider composition',baseline=str(B),compiler_delta='none; retained baseline units'if a.baseline_units_only else'tables.so only',entries_executed=False)
-    measured['compiler']=dict(identity['compiler'],**{'tables.so':hashlib.sha256(a.tables.read_bytes()).hexdigest()})
+    measured['compiler']=dict(identity['compiler'],**{'tables.so':str((a.tables).resolve())})
     pack(O/'identity.json.gz',measured);pack(O/'controller.json.gz',dict(argv=sys.argv,selected_functions=len(selected),jobs=a.jobs,guest_cpus=4,guest_memory_mb=4096))
     (W/'tables.so').write_bytes(a.tables.read_bytes())if a.tables.resolve()!=W/'tables.so'else None
     planned=identity['lowering_stages'][2:]
@@ -80,9 +78,9 @@ def main():
         stage,text,obj=runner.lower_stages(W,source,folder,O/'compile'/str(i),planned)
         if obj is None:
             rows[i].update(compiled=False,compiler_stage=stage,compiler_message=runner.message(text),verification='not_compiled');return
-        terminal=runner.final_lowered_unit(folder,planned);runner.CACHE.materialize(terminal);runner.CACHE.materialize(obj)
+        terminal=runner.final_lowered_unit(folder,planned);
         pack(O/'units'/f'{i}.bc.gz',terminal.read_bytes());pack(O/'objects'/f'{i}.o.gz',obj.read_bytes())
-        rows[i].update(compiled=True,compiler_stage='compiled',compiler_message='',verification='pending',input_ir_hash=item['assembly_sha256'])
+        rows[i].update(compiled=True,compiler_stage='compiled',compiler_message='',verification='pending',input_ir=item['path'])
     try:
         if not a.baseline_units_only:
             with ThreadPoolExecutor(a.jobs)as pool:
@@ -132,6 +130,6 @@ def main():
         result=dict(roots=len(selected),compiled=sum(rows[i]['compiled']for i in selected),own_body_admitted=sum(rows[i]['admitted']for i in selected),closure_complete=sum(rows[i]['closure_complete']for i in selected),ready=len(ready),new_links=0,root_rows=[rows[i]for i in sorted(selected)])
         pack(O/'result.json.gz',result);print(json.dumps({k:v for k,v in result.items()if k!='root_rows'}),flush=True)
     finally:
-        runner.packed_rows(O/'per-function.jsonl.gz',sorted(rows.values(),key=lambda r:r['id']));runner.CACHE.close(False)
+        runner.packed_rows(O/'per-function.jsonl.gz',sorted(rows.values(),key=lambda r:r['id']));
 
 if __name__=='__main__':main()

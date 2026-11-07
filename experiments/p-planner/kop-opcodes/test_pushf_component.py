@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Real-guest registration regression; no product code generation."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -61,7 +60,7 @@ def main():
                '-kernel', str(image), '-initrd', str(initramfs), '-append',
                'console=ttyS0 init=/init panic=-1', '-nographic', '-no-reboot']
     (out / 'commands.json').write_text(json.dumps([compile_command, command], indent=2)+'\n')
-    (out / 'image.sha256').write_text(hashlib.file_digest(image.open('rb'), 'sha256').hexdigest()+'\n')
+    (out / 'image-path.txt').write_text(str((image).resolve())+'\n')
     with (out / 'guest.log').open('w') as log:
         result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT)
     text = (out / 'guest.log').read_text()

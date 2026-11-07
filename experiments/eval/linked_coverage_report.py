@@ -88,7 +88,7 @@ def main():
         data['completions'].append(dict(arm=arm, native=s['native'],
             installed=0 if s['native'] else len(labels), selected_functions=len(labels),
             controller_errors=s['errors'], checks=len(checks), entry_checks=len(patches),
-            counter_attachments=len(attached), image_sha256=command['image_sha256']))
+            counter_attachments=len(attached)))
         for r in rows(base, 'hits.csv'):
             value = int(r['entries'])
             prefix = 'native' if r['version'] == '0' else 'first' if r['version'] == '1' else 'second'
@@ -134,7 +134,7 @@ def main():
                     for r in rows(base, stem + '.load-attempts.csv'):
                         data['attempts'].append(dict(function=name, version=version, **r))
     assert all(len(values) == 1 for values in outputs.values())
-    assert len({r['image_sha256'] for r in data['completions']}) == 1
+    assert len({r['image'] for r in data['completions']}) == 1
     modules = []
     for module in sorted({r['module'] for r in entries.values()}):
         rs = [r for r in entries.values() if r['module'] == module]

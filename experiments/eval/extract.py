@@ -51,7 +51,7 @@ def main():
   completed=read(root/'concurrent-workload.log.gz').count('EV_BLOCK_OK ')
   safety.append(dict(arm=arm,check='complete-concurrent-busybox-blocks',result=completed,expected='reported',passed=''))
   command=json.loads(read(raw/(arm+'-command.json.gz')))
-  identities.append(dict(arm=arm,image_sha256=command['image_sha256'],guest_version=read(root/'version.gz').strip(),clock='tsc',vcpus=4,memory_mib=2048,subprogram_cap_from_prior_RT=2048,upstream_subprogram_cap=256))
+  identities.append(dict(arm=arm,guest_version=read(root/'version.gz').strip(),clock='tsc',vcpus=4,memory_mib=2048,subprogram_cap_from_prior_RT=2048,upstream_subprogram_cap=256))
  for job,cases in outputs.items():
   baseline=next(body for arm,body in cases if arm=='native-plain')
   assert all(body==baseline for arm,body in cases),(job,'output differs')

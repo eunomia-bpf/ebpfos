@@ -2,7 +2,6 @@
 import argparse
 import csv
 import gzip
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -10,8 +9,6 @@ import subprocess
 import tempfile
 
 from tools import toolchain
-from tools.aot.rung import prepare_tools
-from tools.eval.whole_image.source_cache import SourceCache
 
 
 def extract(inputs, raw, output):
@@ -39,9 +36,10 @@ def extract(inputs, raw, output):
                             unit = directory/(row['id']+'.bc')
                             data = unit.read_bytes()
                             identity = str(index)+':'+row['function']
-                            records[identity] = dict(hash=hashlib.sha256(data).hexdigest(),
-                                                     source=row['source_unit'])
-                            unit.unlink()
+                            target = output/'units'/str(index)/unit.name
+                            target.parent.mkdir(parents=True, exist_ok=True)
+                            target.write_bytes(data)
+                            records[identity] = dict(path=str(target), source=row['source_unit'])
                     if process.wait():
                         raise RuntimeError('unit extraction failed; see '+str(log.name))
                 finally:
@@ -52,25 +50,7 @@ def extract(inputs, raw, output):
                         manifest.close()
     with gzip.open(output/'units.json.gz', 'wt') as stream:
         json.dump(records, stream, sort_keys=True)
-    # Use the same recipe identities as actual Source, not a parallel cache.
-    prepare_tools(inputs, output/'tools', work=work, source_root=toolchain.ROOT)
-    import sys
-    sys.path.insert(0, str(toolchain.ROOT/'tools/eval/whole_image'))
-    import run as runner
-    from compile_results import CompileResults
-    cache = SourceCache(output/'cache', toolchain.ROOT, compiler=inputs/'compiler',
-                        native=inputs/'native.vmlinux')
-    try:
-        runner.CACHE, runner.FROZEN_STAGES, runner.BPF_CPU = cache, None, 'v4'
-        runner.KERNEL_BUILD = output/'native-image'
-        runner.KERNEL_BUILD.mkdir()
-        (runner.KERNEL_BUILD/'vmlinux').symlink_to((inputs/'native.vmlinux').resolve())
-        prefixes = CompileResults(runner, inputs/'compiler', identify=cache.identify).prefixes
-    finally:
-        cache.close()
-        runner.CACHE = None
-    (output/'pipeline-prefixes.json').write_text(json.dumps(prefixes)+'\n')
-    return records, prefixes
+    return records
 
 
 def main():
@@ -86,20 +66,18 @@ def main():
         output = args.out/label
         output.mkdir()
         results.append(extract(inputs, raw, output))
-    (before, old_pipeline), (after, new_pipeline) = results
+    before, after = results
     unrelated = {name: row for name, row in before.items()
                  if not row['source'].endswith('/'+args.changed_file)}
-    first = next((name for name, row in unrelated.items() if after.get(name) != row), None)
+    first = next((name for name, row in unrelated.items() if name not in after or Path(row['path']).read_bytes() != Path(after[name]['path']).read_bytes()), None)
     summary = dict(unit_bytes_equal=first is None, first_difference=first,
-                   pipeline_keys_equal=old_pipeline == new_pipeline,
                    changed_file=args.changed_file)
     (args.out/'comparison.json').write_text(json.dumps(summary, indent=2)+'\n')
     with (args.out/'results.csv').open('w', newline='') as stream:
         writer = csv.writer(stream)
         writer.writerow(['control', 'passed'])
         writer.writerow(['unrelated_unit_bytes', first is None])
-        writer.writerow(['source_recipe_keys', old_pipeline == new_pipeline])
-    if first is not None or old_pipeline != new_pipeline:
+    if first is not None:
         if first is not None:
             index, function = first.split(':', 1)
             extractor = toolchain.path('units')

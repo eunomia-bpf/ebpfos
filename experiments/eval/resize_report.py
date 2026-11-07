@@ -28,7 +28,7 @@ def main():
         base = command.parent / arm
         group = str(command.parent.relative_to(a.raw))
         key = dict(group=group, arm=arm)
-        cmd = json.loads(text(command)); images.add(cmd['image_sha256'])
+        cmd = json.loads(text(command)); images.add(cmd['argv'][cmd['argv'].index('-kernel')+1])
         assert '-enable-kvm' in cmd['argv']
         summary = json.loads(text(base / 'summary.json.gz'))
         native = arm.startswith('native')
@@ -186,7 +186,7 @@ def main():
     write(HERE/'coverage/resize-cases.csv', coverage)
     write(HERE/'overhead/resize-job-ratios.csv', job_ratios)
     write(HERE/'safety/resize-entries.csv', [dict(function=k[0], module=k[1], version=k[2], matched_observations=n) for k,n in sorted(entry_counts.items())])
-    print(json.dumps(dict(image_sha256=next(iter(images)), guests=8, jobs=len(data['workloads']), healthy_admissions=len(data['admissions']), entry_checks=sum(r['entry_checks'] for r in data['completions']), commands=len(data['cases'])//12, cases=len(data['cases']), updates=sum(int(r['updates']) for r in data['cases']), cow_checks=sum(int(r['cow_checks']) for r in data['cases']), access_faults=len(data['access']), created=sum(int(r['created']) for r in data['cleanup']), freed=sum(int(r['freed']) for r in data['cleanup']), active_refusals=len(data['refusals']), after_refusal_updates=sum(int(r['updates']) for r in data['cases'] if r['phase']=='after-refusal'), recovery_updates=sum(int(r['updates']) for r in data['cases'] if r['phase']=='recovery'), loaded_requests=len(data['overlap']), intersecting_requests=sum(r['intersecting_case_loops']>0 for r in data['overlap']), counter_totals=data['totals'], observer_misses=data['misses'], coverage=coverage, benefit=benefit, job_ratios=job_ratios, heartbeat=data['heartbeat']), indent=2))
+    print(json.dumps(dict( guests=8, jobs=len(data['workloads']), healthy_admissions=len(data['admissions']), entry_checks=sum(r['entry_checks'] for r in data['completions']), commands=len(data['cases'])//12, cases=len(data['cases']), updates=sum(int(r['updates']) for r in data['cases']), cow_checks=sum(int(r['cow_checks']) for r in data['cases']), access_faults=len(data['access']), created=sum(int(r['created']) for r in data['cleanup']), freed=sum(int(r['freed']) for r in data['cleanup']), active_refusals=len(data['refusals']), after_refusal_updates=sum(int(r['updates']) for r in data['cases'] if r['phase']=='after-refusal'), recovery_updates=sum(int(r['updates']) for r in data['cases'] if r['phase']=='recovery'), loaded_requests=len(data['overlap']), intersecting_requests=sum(r['intersecting_case_loops']>0 for r in data['overlap']), counter_totals=data['totals'], observer_misses=data['misses'], coverage=coverage, benefit=benefit, job_ratios=job_ratios, heartbeat=data['heartbeat']), indent=2))
 
 
 if __name__ == '__main__': main()

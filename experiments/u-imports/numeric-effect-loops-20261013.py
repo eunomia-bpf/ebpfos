@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Four scoped originals; ordinary source effects through stock iterators."""
-import argparse,csv,gzip,hashlib,importlib.util,json,os,re,subprocess,sys
+import argparse,csv,gzip,importlib.util,json,os,re,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];B=ROOT/'.build/u-numeric-effect-loops';R=ROOT/'results/u-numeric-effect-loops-20261013'
 CORE=ROOT/'.build/u-core-loop-progress';P=CORE/'frozen-products';IMAGE=ROOT/'.build/p-native-source-prototypes-20261013/image'
@@ -18,7 +18,7 @@ def prepare():
  receipts=[]
  for name in CORES:
   source=CORE/name/'memory-lowering.bc';directory=B/name;directory.mkdir(exist_ok=True)
-  receipts.append(dict(name=name,path=str(source),sha256=hashlib.sha256(source.read_bytes()).hexdigest()))
+  receipts.append(dict(name=name,path=str(source)))
   for arm,plugin in [('before',B/'before.so'),('after',B/'loop-counts.so')]:
    stage,plugins,passes=next(x for x in IDENTITY['lowering_stages'] if x[0]=='refine');output=directory/(arm+'.bc')
    run(name+'-'+arm,['opt-18',*['-load-pass-plugin='+str(plugin if p=='loop-counts' else P/(p+'.so')) for p in plugins],'-passes='+passes,source,'-o',output])

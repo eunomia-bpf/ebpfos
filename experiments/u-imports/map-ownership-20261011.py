@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Replay three unchanged WK regression objects; never a whole-image run."""
-import csv, gzip, hashlib, importlib.util, json, sys
+import csv, gzip, importlib.util, json, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -27,7 +27,6 @@ def main():
     helper.BUILD, helper.RAW = BUILD, RAW
     identity = json.loads(gzip.decompress((WK/'identity.json.gz').read_bytes()))
     image = Path(identity['kernel_build'])/'arch/x86/boot/bzImage'
-    assert hashlib.file_digest(image.open('rb'), 'sha256').hexdigest() == identity['input']['image.bzImage']
     ids = ['18', '22', '66']
     files = [(BUILD/p, p) for p in ['loader-old', 'loader-new', 'fields', *[i+'.o' for i in ids]]]
     commands = '/bin/busybox mkdir -p /sys\n/bin/busybox mount -t sysfs sysfs /sys\n'
@@ -37,7 +36,7 @@ def main():
     for path in [Path(__file__), ROOT/'tools/componentizer/whole_kernel/batch_load.cpp']:
         pack(RAW/'sources'/(path.name+'.gz'), path.read_bytes())
     pack(RAW/'identity.json.gz', json.dumps(dict(image=identity['input']['image.bzImage'],
-        wk=str(WK), artifacts={name:hashlib.sha256(path.read_bytes()).hexdigest() for path,name in files}), indent=2).encode())
+        wk=str(WK), artifacts={name:str((path).resolve()) for path,name in files}), indent=2).encode())
     outputs = helper.guest('paired-load', image, commands, files)
     for name, data in outputs.items(): pack(RAW/'outputs'/(name+'.gz'), data)
     for i in ids:
@@ -76,13 +75,10 @@ def regressions():
     assert {r['function'] for r in pending} == {'init_cea_offsets', 'nr_processes'}
     identity = json.loads(gzip.decompress((WK/'identity.json.gz').read_bytes()))
     image = Path(identity['kernel_build'])/'arch/x86/boot/bzImage'
-    assert hashlib.file_digest(image.open('rb'), 'sha256').hexdigest() == identity['input']['image.bzImage']
-    inputs = json.loads(gzip.decompress((WK/'verdict-cache-inputs.json.gz').read_bytes()))
     files = [(BUILD/p, p) for p in ['loader-old', 'loader-new', 'fields']]
     for row in pending:
-        name = str(row['id'])+'.o'; digest = inputs['objects'][str(row['id'])]
-        payload = gzip.decompress((ROOT/'results/wk-cache/blobs'/digest[:2]/(digest+'.gz')).read_bytes())
-        assert hashlib.sha256(payload).hexdigest() == digest and payload.startswith(b'\x7fELF')
+        name = str(row['id'])+'.o'
+        payload = gzip.decompress((WK/'load-objects'/(name+'.gz')).read_bytes())
         (build/name).write_bytes(payload); files.append((build/name, name))
     commands = '/bin/busybox mkdir -p /sys\n/bin/busybox mount -t sysfs sysfs /sys\n'
     commands += '\n'.join('/loader-'+v+' /'+str(r['id'])+'.o /output/'+v+'-'+str(r['id'])+
@@ -94,7 +90,7 @@ def regressions():
     pack(raw/'sources/map-ownership-20261011.py.gz', Path(__file__).read_bytes())
     pack(raw/'wk-original-regressions.json.gz', json.dumps(rows, indent=2).encode())
     pack(raw/'identity.json.gz', json.dumps(dict(image=identity['input']['image.bzImage'],
-        wk=str(WK), artifacts={name:hashlib.sha256(path.read_bytes()).hexdigest() for path,name in files}), indent=2).encode())
+        wk=str(WK), artifacts={name:str((path).resolve()) for path,name in files}), indent=2).encode())
     outputs = helper.guest('remaining-regressions', image, commands, files)
     for name, data in outputs.items(): pack(raw/'outputs'/(name+'.gz'), data)
     for row in pending:

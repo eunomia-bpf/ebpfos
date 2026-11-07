@@ -23,14 +23,14 @@ def main():
         key = dict(group=str(command_path.parent.relative_to(raw)), arm=arm)
         command = json.loads(text(command_path)); rcfile = root / 'controller.rc.gz'
         if not rcfile.exists():
-            complete.append(dict(**key, status='incomplete', controller_rc='', functions='', errors='', entry_checks=0, image_sha256=command['image_sha256'])); continue
+            complete.append(dict(**key, status='incomplete', controller_rc='', functions='', errors='', entry_checks=0)); continue
         rc = int(text(rcfile)); summary = root / 'summary.json.gz'
         if not summary.exists():
-            complete.append(dict(**key, status='setup-failed', controller_rc=rc, functions='', errors='', entry_checks=0, image_sha256=command['image_sha256'])); continue
+            complete.append(dict(**key, status='setup-failed', controller_rc=rc, functions='', errors='', entry_checks=0)); continue
         s = json.loads(text(summary)); assert rc == s['errors'] == 0, (root, s)
         assert [text(root / ('clock-' + phase + '.gz')).strip() for phase in ['before', 'after']] == ['tsc', 'tsc']
         bs = rows(root / 'entry-bytes.csv.gz'); assert all(r['matched'] == '1' for r in bs)
-        complete.append(dict(**key, status='complete', controller_rc=rc, functions=s['functions'], errors=s['errors'], entry_checks=len(bs), image_sha256=command['image_sha256']))
+        complete.append(dict(**key, status='complete', controller_rc=rc, functions=s['functions'], errors=s['errors'], entry_checks=len(bs)))
         for r in rows(root / 'checks.csv.gz'):
             assert r['passed'] == '1', (root, r)
             if not r['check'].startswith('read-native'): checks.append(dict(**key, **r))

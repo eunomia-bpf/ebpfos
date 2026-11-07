@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Publish the owned completed strict cut, then retire only its generated inputs."""
 from pathlib import Path
-import argparse,csv,gzip,hashlib,importlib.util,io,json,re,shutil,subprocess,sys,tarfile,time
+import argparse,csv,gzip,importlib.util,io,json,re,shutil,subprocess,sys,tarfile,time
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 STATE=ROOT/'.build/wk-whole-kernel/scheduler-bulk-bindings-current.json'
-sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from publication import locked,git,submit_locked,digest
+sys.path.insert(0,str(ROOT/'tools/eval/whole_image'));from publication import locked,git,submit_locked,contents
 import linked_coverage as coverage
 
 def read(p):return json.loads(gzip.decompress(p.read_bytes()))
@@ -69,7 +69,7 @@ def finish(wait=False):
    s.update(phase='strict result queued for shared WK publication; raw retained');STATE.write_text(json.dumps(s));return
  s.update(phase='strict cut complete; all analysis/extracts pushed; retirement pending',result_commit=result_commit);STATE.write_text(json.dumps(s))
  # Immutable evidence excludes the live join,whose membership keeps refreshing.
- evidence={str(p.relative_to(ROOT)):digest(p.read_bytes())for p in HERE.rglob('*')if p.is_file()and p.suffix in ['.md','.csv']and 'gap'not in p.relative_to(HERE).parts}
+ evidence={str(p.relative_to(ROOT)):contents(p.read_bytes())for p in HERE.rglob('*')if p.is_file()and p.suffix in ['.md','.csv']and 'gap'not in p.relative_to(HERE).parts}
  spec=importlib.util.spec_from_file_location('scoped_retirement',ROOT/'experiments/wk-busybox-open/publish_scoped.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
  # Pass no build to the generic helper:the child raw is called 'sched',and
  # basename-derived controller cleanup would not identify this owned parent.

@@ -30,7 +30,7 @@ def main():
    for phase in ['before','after']:assert text(arm_root/('clock-'+phase+'.gz')).strip()=='tsc'
    summaries.append(dict(group=label,arm=arm,functions=s['functions'],native=s['native'],errors=s['errors']))
    command=json.loads(text(directory/(arm+'-command.json.gz')))
-   identity.append(dict(group=label,arm=arm,image_sha256=command['image_sha256'],guest_version=text(arm_root/'version.gz').strip(),clock='tsc',vcpus=4,memory_mib=2048))
+   identity.append(dict(group=label,arm=arm,guest_version=text(arm_root/'version.gz').strip(),clock='tsc',vcpus=4,memory_mib=2048))
    for r in rows(arm_root/'checks.csv.gz'):
     assert r['passed']=='1',(label,arm,r)
     if not r['check'].startswith(('observer-','read-native')):checks.append(dict(group=label,arm=arm,**r))

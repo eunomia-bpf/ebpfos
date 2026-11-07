@@ -1,4 +1,4 @@
-"""Generated input locations must depend on object bytes, not run directories."""
+"""Source archives retain their original objects under readable archive names."""
 import importlib.util
 import io
 from pathlib import Path
@@ -25,12 +25,15 @@ class SourceInputs(unittest.TestCase):
             b=self.archive(root/'second.tar.gz',list(reversed(objects)))
             folder,count=prepare.restore_source_objects(a,root/'inputs')
             again,n=prepare.restore_source_objects(b,root/'inputs')
-            self.assertEqual((folder,count),(again,n))
+            self.assertEqual((folder.name,again.name),('first','second'))
+            self.assertEqual(count,n)
             self.assertEqual(count,2)
-            for name,data in objects:self.assertEqual((folder/name).read_bytes(),data)
+            for name,data in objects:
+                self.assertEqual((folder/name).read_bytes(),data)
+                self.assertEqual((again/name).read_bytes(),data)
             self.assertFalse(list(folder.rglob('*.tmp')))
 
-    def test_changed_bytes_or_relative_name_get_distinct_input_locations(self):
+    def test_named_archives_retain_their_own_objects(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             variants=[[('a.o',b'original')],[('a.o',b'changed!')],[('b.o',b'original')]]

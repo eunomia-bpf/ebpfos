@@ -2,7 +2,7 @@
 """Focused instruction-family replay; frozen tools are prepared beside this script.
 No whole-image run. Matching-image BTF supplies the original CPU-number offset.
 """
-import csv,gzip,hashlib,importlib.util,json,os,subprocess,sys
+import csv,gzip,importlib.util,json,os,subprocess,sys
 from pathlib import Path
 R=Path(__file__).resolve().parents[2];B=R/'.build/u-cpu-bindings-next';T=B/'tools';K=R/'.build/wk-typed-store-abcf8e9b6/image';RAW=R/'results/u-cpu-bindings-20261011'
 def run(label,args,env=None):

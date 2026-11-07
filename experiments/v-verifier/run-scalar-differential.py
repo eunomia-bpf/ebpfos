@@ -3,7 +3,6 @@
 import argparse
 import base64
 import gzip
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -262,7 +261,7 @@ def main():
         current = a.build / 'packets.bc'
     # WK can retire its temporary compiler after this command completes.
     # Record the actually selected plugin while it is still being consumed.
-    plugin_sha256 = hashlib.sha256(a.plugin.read_bytes()).hexdigest()
+
     command('bpf-export-linkage', ['opt-18', '-mtriple=bpf', '-load-pass-plugin', a.plugin,
         '-passes=ebpfos-component-subprograms,verify', current,
         '-o', a.build / 'fixed.bc'])
@@ -363,20 +362,18 @@ echo V_SCALAR_RC=$status
         'input_seed_stride': a.input_seed_stride,
         'scalar_global_words': a.scalar_global_word,
         'linker_map': str(a.linker_map.resolve()) if a.linker_map else None,
-        'linker_map_sha256': hashlib.sha256(a.linker_map.read_bytes()).hexdigest() if a.linker_map else None,
+
         'native_source': str(a.control_source or (a.canonical / 'linked-ir.bc')),
         'native_control_bitcode': str(a.native_control_bitcode) if a.native_control_bitcode else None,
         'native_scalar_global_inputs': [dict(global_name=value.split('=',1)[0],
-            path=value.split('=',1)[1],
-            sha256=hashlib.sha256(Path(value.split('=',1)[1]).read_bytes()).hexdigest())
+            path=value.split('=',1)[1])
             for value in a.native_scalar_global_input],
         'bpf_unit': str(a.bpf_unit) if a.bpf_unit else None,
         'bpf_control_bitcode': str(a.bpf_control_bitcode) if a.bpf_control_bitcode else None,
-        'image': str(a.image), 'image_sha256': hashlib.sha256(a.image.read_bytes()).hexdigest(),
+        'image': str(a.image),
         'native_image': str(a.native_image or a.image),
-        'native_image_sha256': hashlib.sha256((a.native_image or a.image).read_bytes()).hexdigest(),
-        'compiler': subprocess.check_output(['llc-18', '--version'], text=True),
-        'plugin_sha256': plugin_sha256}
+
+        'compiler': subprocess.check_output(['llc-18', '--version'], text=True)}
     (a.out / 'comparison.json').write_text(json.dumps(result, indent=2) + '\n')
     print(json.dumps({'entry': a.entry, 'paired_cases': a.cases, 'differences': differences,
                       'distinct_results': len(result['distinct_results'])}))

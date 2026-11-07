@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """One touched canonical SRCU body; WK owns all whole-image runs."""
-import csv,gzip,hashlib,importlib.util,json,shlex,subprocess,sys
+import csv,gzip,importlib.util,json,shlex,subprocess,sys
 from pathlib import Path
 R=Path(__file__).resolve().parents[2]; B=R/'.build/u-srcu-authority'; RAW=R/'results/u-srcu-authority-20261011'; RAW.mkdir(exist_ok=True)
 T=R/'.build/u-cpu-bindings-next/tools'; K=R/'.build/wk-typed-store-5c4c21634/image'
@@ -46,7 +46,7 @@ with Path(str(P)+'-verdicts.csv').open('w',newline='') as f:
  writer=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator='\n');writer.writeheader();writer.writerows(rows)
 paths=[T/'field-tool',B/'field-tool',T/'loader',T/'driver',B/'program.o',W/'types.bc',R/'.build/u-cpu-bindings-next/selected/54.bc',K/'arch/x86/boot/bzImage',K/'vmlinux']
 with Path(str(P)+'-identities.csv').open('w',newline='') as f:
- writer=csv.writer(f,lineterminator='\n');writer.writerow(['path','sha256']);writer.writerows((str(p),hashlib.file_digest(p.open('rb'),'sha256').hexdigest()) for p in paths)
+ writer=csv.writer(f,lineterminator='\n');writer.writerow(['path']);writer.writerows((str(p),) for p in paths)
 fieldrows=[]
 for arm in ['before','after']:
  for r in csv.DictReader((B/(arm+'-sites.tsv')).open(),delimiter='\t'):fieldrows.append(dict(scope='host source write analysis',arm=arm,**r))

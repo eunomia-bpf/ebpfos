@@ -62,7 +62,7 @@ def report(raw, output):
             assert int(text(base / 'controller.rc.gz')) == summary['errors'] == 0
             assert summary['functions'] == len(names)
             assert text(base / 'clock-before.gz').strip() == text(base / 'clock-after.gz').strip() == 'tsc'
-            images.add(command['image_sha256'])
+            images.add(command['argv'][command['argv'].index('-kernel')+1])
             prefix = dict(repetition=repetition.name, arm=arm)
             coverage = rows(base / 'coverage.csv.gz')
             assert {r['function'] for r in coverage} == names
@@ -101,8 +101,7 @@ def report(raw, output):
                              controller_errors=summary['errors'], healthy_body_loads=len(body_loads),
                              entry_byte_checks=len(entry_checks), passed_checks=len(safety), jobs=len(workload),
                              span_samples=sum(bool(r['ns']) for r in samples),
-                             observer_recursion_misses=sum(int(r['recursion_misses']) for r in loss),
-                             image_sha256=command['image_sha256']))
+                             observer_recursion_misses=sum(int(r['recursion_misses']) for r in loss)))
     assert arms and len(images) == 1 and all(len(values) == 1 for values in outputs.values())
     selected = {r['function'] for r in cohorts if r['observed_selection'] == '1'}
     for repetition in sorted({r['repetition'] for r in arms}):

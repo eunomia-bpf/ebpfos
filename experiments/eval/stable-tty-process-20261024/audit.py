@@ -17,7 +17,7 @@ def audit(report):
     clear=b'\ttermios->c_cflag &= ~(CBAUD << IBSHIFT);\n'
     assert fixed.replace(clear,b'',1)==before and fixed.count(clear)==1
     assert b'+\ttermios->c_cflag &= ~(CBAUD << IBSHIFT);'in gzip.decompress((intake[2]/'stable.patch.gz').read_bytes())
-    verified=read(intake[2]/'pipeline/verified.json.gz');assert len(verified)==2 and len({x['elf_sha256']for x in verified})==2
+    verified=read(intake[2]/'pipeline/verified.json.gz');assert len(verified)==2 and len({x['path']for x in verified})==2
     for x in verified:
         v=x['verdict'];assert v['rc']==0 and v['admitted']and v['load_verification']=='admitted'and not v['verifier_log_full']
         row=next(r for r in rows if r['kind']=='body'and r['version']==x['version']);assert row['value']=='1'and row['detail']=='instruction slots='+str(v['load_instructions'])

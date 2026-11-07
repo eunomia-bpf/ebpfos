@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Extend a verified native registry with original live APIs for module cuts."""
-import csv,gzip,hashlib,json,os,re,shlex,subprocess,sys,time
+import csv,gzip,json,os,re,shlex,subprocess,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools'))
@@ -47,9 +47,9 @@ def main():
   rc=guest.shutdown(grace=5)
  text=log.read_bytes();packed(raw/'registry.serial.log.gz',text)
  groups=[dict(count=int(n),registration=int(rc)) for n,rc in re.findall(rb'native kfunc set: count=(\d+) registration=(-?\d+)',text)]
- result=dict(argv=argv,rc=rc,complete=b'MODULE_REGISTRY_COMPLETE' in text,seconds=time.monotonic()-started,groups=groups,ids=sum(x['count'] for x in groups),image_sha256=hashlib.sha256(kernel.read_bytes()).hexdigest(),compiler_calls=0,bpf_loads=0)
+ result=dict(argv=argv,rc=rc,complete=b'MODULE_REGISTRY_COMPLETE' in text,seconds=time.monotonic()-started,groups=groups,ids=sum(x['count'] for x in groups),compiler_calls=0,bpf_loads=0)
  packed(raw/'registry.json.gz',result)
  if not result['complete'] or not groups or any(g['registration'] for g in groups):raise RuntimeError('registry bootstrap incomplete: inspect compressed serial')
- state.update(image=str(image),definition=str(work/'module-native.def'),image_sha256=result['image_sha256'],registered_ids=result['ids'],additional=len(selected),unavailable=metadata['failed']);(ROOT/'.build/wk-whole-kernel/scheduler-cut-current.json').write_text(json.dumps(state,indent=2)+'\n')
+ state.update(image=str(image),definition=str(work/'module-native.def'),registered_ids=result['ids'],additional=len(selected),unavailable=metadata['failed']);(ROOT/'.build/wk-whole-kernel/scheduler-cut-current.json').write_text(json.dumps(state,indent=2)+'\n')
  print('native registry verified',result['ids'],'additional',len(selected),'unavailable',metadata['failed'],flush=True)
 if __name__=='__main__':main()

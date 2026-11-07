@@ -35,7 +35,6 @@ chmod +x "$out/rootfs/init"
 test -e "$out/rootfs/dev/console" || mknod "$out/rootfs/dev/console" c 5 1
 test -e "$out/rootfs/dev/null" || mknod "$out/rootfs/dev/null" c 1 3
 (cd "$out/rootfs" && find . -print | cpio -o -H newc 2> "$out/cpio.log" | gzip -1 > "$out/initramfs.cpio.gz")
-sha256sum "$image" > "$out/kernel-image.sha256"
 set +e
 python3 "$root/tools/kvm_guest/__init__.py" --timeout 240 qemu-system-x86_64 -enable-kvm -machine q35 -cpu host -smp 4 -m 2048 \
 	-device isa-debug-exit,iobase=0xf4,iosize=0x04 \

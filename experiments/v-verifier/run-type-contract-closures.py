@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Preserve original small type closures and all compiler failures; no execution claim."""
 import argparse
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -197,7 +196,7 @@ def main():
     if args.type_btf:
         paths.append(args.type_btf)
     (out / 'input-identities.json').write_text(json.dumps(
-        {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}, indent=2) + '\n')
+        {str(p): str((p).resolve()) for p in paths}, indent=2) + '\n')
     print((out / 'summary.json').read_text(), end='')
 
 

@@ -16,7 +16,7 @@ def main():
     p.add_argument('--raw', type=Path, required=True)
     a = p.parse_args()
     summary = json.loads(subprocess.check_output([sys.executable, str(HERE/'live_records_report.py'), '--raw', str(a.raw), '--prefix', 'refusal', '--after-refusal']))
-    assert len({r['image_sha256'] for r in summary['outcomes']}) == 1
+    assert len({r['image'] for r in summary['outcomes']}) == 1
     survivors, calls, order, records = [], [], [], []
     for command in sorted(a.raw.rglob('*-command.json.gz')):
         arm = command.name.removesuffix('-command.json.gz'); root = command.parent/arm

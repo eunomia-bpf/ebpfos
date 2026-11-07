@@ -3,7 +3,6 @@
 import argparse
 import base64
 import gzip
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -138,7 +137,7 @@ try:
         args.libbpf.resolve(), '-lelf', '-lz', '-lzstd', '-o', build / 'runner'])
     for name in ('driver.bc', 'lifted.bc', 'closure.o', 'runner'):
         shutil.copy2(build / name, out / (prefix + name))
-    context = dict(artifacts={str(path): hashlib.sha256(path.read_bytes()).hexdigest()
+    context = dict(artifacts={str(path): str((path).resolve())
         for path in (image, btf, args.plugin.resolve(), args.bindings_plugin.resolve(),
                      build / 'closure.o', build / 'runner')},
         observable='safe-child exit; fatal-child wait status, trap #6, error 0; IP/flags retained separately',

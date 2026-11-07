@@ -3,7 +3,6 @@
 import argparse
 import base64
 import gzip
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -51,11 +50,6 @@ def run(label, argv, **kwargs):
     with (out/(label+'.log')).open('wb') as log:
         subprocess.run(argv, stdout=log, stderr=subprocess.STDOUT, check=True, **kwargs)
 
-def digest(path):
-    h = hashlib.sha256()
-    with path.open('rb') as stream:
-        for block in iter(lambda: stream.read(1 << 20), b''): h.update(block)
-    return h.hexdigest()
 
 def guest(mode, image, readonly_rejection=False, scalar_rejection=False):
     fs = build/('fs-'+mode)
@@ -185,7 +179,7 @@ try:
         readonly_write_rejected=bool(args.readonly_control),
         scalar_dereference_rejected=bool(args.scalar_control),
         whole_image_admission_delta=None,
-        inputs={k:dict(path=str(v),sha256=digest(v)) for k,v in inputs.items()}), indent=2)+'\n')
+        inputs={k:dict(path=str(v)) for k,v in inputs.items()}), indent=2)+'\n')
     for path in (source, build/'canonical.o', build/'bpf.o'):
         shutil.copy2(path, out/path.name)
 finally:

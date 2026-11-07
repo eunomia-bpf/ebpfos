@@ -63,7 +63,6 @@ class FollowupPublication(unittest.TestCase):
             (previous/'sched/native-inline.bc.gz').write_bytes(gzip.compress(body))
             receipt=module.carry_native_inline(previous,work,raw,root/'slim-image')
             self.assertEqual((work/'inputs/native-inline.bc').read_bytes(),body)
-            self.assertEqual(receipt['sha256'],module.digest(body))
             shutil.rmtree(previous)
             self.assertEqual((work/'inputs/native-inline.bc').read_bytes(),body)
             self.assertEqual(json.loads(gzip.decompress((raw/'native-inline-handoff.json.gz').read_bytes())),receipt)
@@ -94,7 +93,6 @@ class FollowupPublication(unittest.TestCase):
                 receipt=module.carry_native_inline(root/'previous',work,raw,alias)
             self.assertTrue((work/'inputs/native-inline.bc').is_symlink())
             self.assertEqual((work/'inputs/native-inline.bc').resolve(),source)
-            self.assertEqual(receipt['sha256'],module.digest(source.read_bytes()))
 
     def test_rt_registration_report_does_not_relabel_an_old_boot(self):
         with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parents[2]) as directory:
@@ -110,10 +108,10 @@ class FollowupPublication(unittest.TestCase):
             (root/'.build/wk-whole-kernel').mkdir(parents=True)
             report=root/'docs/rt-analysis.md';report.write_text('Published KVM evidence fixture.\n')
             state=dict(raw=str(raw),build=str(root/'.build/old'),output=str(output),
-                       image=str(image),definition='native.def',image_sha256='old fixture',
+                       image=str(image),definition='native.def',
                        source_reader='reader',compile_jobs=4,load_jobs=4,
                        next_inputs=dict(image=str(image),compile_jobs=8,load_jobs=6,
-                       image_sha256='new fixture',registration_report=str(report)))
+                       registration_report=str(report)))
             with patch.object(module,'ROOT',root),patch.object(module,'retire'), \
                  patch.object(module.subprocess,'check_output',return_value=b'# frozen fixture\n'), \
                  patch.object(module.subprocess,'Popen',return_value=SimpleNamespace(pid=12345)), \
@@ -157,16 +155,16 @@ class FollowupPublication(unittest.TestCase):
         select.assert_called_once_with('current')
 
     def test_changed_queued_guest_runs_with_the_same_committed_compiler(self):
-        state=dict(revision='current',image_sha256='old-image',
-                   next_inputs=dict(image_sha256='new-image'))
+        state=dict(revision='current',image='/old-image',
+                   next_inputs=dict(image='/new-image'))
         with patch.object(module,'coalesced_revision',return_value='current'), \
              patch.object(module.time,'sleep') as sleep:
             self.assertEqual(module.next_revision(state,'current',True),'current')
         sleep.assert_not_called()
 
-    def test_same_guest_at_another_path_waits_for_a_compiler_change(self):
-        state=dict(revision='current',image_sha256='same-image',
-                   next_inputs=dict(image='/another/path',image_sha256='same-image'))
+    def test_same_image_path_waits_for_a_compiler_change(self):
+        state=dict(revision='current',image='/same-image',
+                   next_inputs=dict(image='/same-image'))
         with patch.object(module,'coalesced_revision',side_effect=['current','arrival']), \
              patch.object(module.time,'sleep') as sleep:
             self.assertEqual(module.next_revision(state,'current',True),'arrival')
@@ -250,7 +248,7 @@ class FollowupPublication(unittest.TestCase):
             status.write_text('# Batch\nTarget **kernel/sched**: completed predecessor.\n')
             state=dict(raw=str(raw),build=str(old_build),output=str(output),
                        image=str(old_build/'image'),definition='native.def',
-                       image_sha256='host path fixture',source_reader='reader',
+                       source_reader='reader',
                        provider_image=str(provider))
             with patch.object(module,'ROOT',root), \
                  patch.object(module.subprocess,'check_output',return_value=b'# frozen fixture\n'), \

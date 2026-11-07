@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Focused qualification controls; no whole-image compiler or admission run."""
-import csv,gzip,hashlib,importlib.util,json,re,sys
+import csv,gzip,importlib.util,json,re,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 BUILD=ROOT/'.build/u-qualified-loads'
@@ -28,7 +28,7 @@ def main():
   message='; '.join(l for l in log.splitlines() if any(x in l for x in ['processed ','invalid ','access user','access percpu','expected=','Caller passes','only read','safe for any','destination is not writable','incompatible address space']))
   rows.append(dict(arm=arm,case=name,qualification=qualifier,admitted=int(admitted),errno=int(error),executed=0,message=message,raw=str(RAW.relative_to(ROOT))+'/'+arm+'-outputs.tar.gz'))
  write(arm,rows)
- identity=[dict(arm=arm,path=str(p),sha256=hashlib.file_digest(p.open('rb'),'sha256').hexdigest()) for p in [image,BUILD/'control']]
+ identity=[dict(arm=arm,path=str(p)) for p in [image,BUILD/'control']]
  write(arm+'-identities',identity)
  assert outputs['cases.rc'].strip()==b'0' and len(rows)==(2 if arm=='product' else 20),(outputs['cases.rc'],len(rows))
 if __name__=='__main__':main()

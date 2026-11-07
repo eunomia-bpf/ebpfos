@@ -74,7 +74,7 @@ def render(intakes, process, native, destination, native_history=()):
                 guests.append(serial)
                 add('guest', serial, metric='completion_marker',
                     value=int(b'WK_COMPLETE' in data or b'RT_COMPONENT_COMPLETE' in data),
-                    detail='image='+metadata.get('image_sha256', metadata['argv'][metadata['argv'].index('-kernel')+1]))
+                    detail='image='+metadata['argv'][metadata['argv'].index('-kernel')+1])
     installed = sum(bool(row['functions'][0].get('applied')) for row in links)
     for metric, value in [('new_call_prices',0),('new_agent_decisions',0),('new_credit_ns',0),
                           ('process_versions_installed',installed),('KVM_attempts',len(guests)),('livepatch_measured',0)]:

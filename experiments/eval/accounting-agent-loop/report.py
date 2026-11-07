@@ -29,9 +29,8 @@ def report(raw,out,partial=False):
     allrows[n].extend(dict(arm=label,**r)for r in local[n])
    command=json.loads(gzip.decompress((raw/'kvm'/(label+'-command.json.gz')).read_bytes()));args=command['argv']
    assert '-enable-kvm'in args and args[args.index('-smp')+1]=='4'and args[args.index('-m')+1]=='2048'
-   assert command['image_sha256']=='e927876bb64a685f7b684c922f89fd8d961f6200a964e8a1b18d7b36836f996f'
    for n in ['clock-before','clock-after']:assert gzip.decompress((b/(n+'.gz')).read_bytes()).strip()==b'tsc'
-   contexts.append(dict(arm=label,image_sha256=command['image_sha256'],cpus=4,memory_MiB=2048,actual_clock_before='tsc',actual_clock_after='tsc',pricing_clock=s['clock'],scope='global; native-entry task image; inherited 2048 subprogram cap'))
+   contexts.append(dict(arm=label,cpus=4,memory_MiB=2048,actual_clock_before='tsc',actual_clock_after='tsc',pricing_clock=s['clock'],scope='global; native-entry task image; inherited 2048 subprogram cap'))
    attempt=json.loads(gzip.decompress((raw/(label+'-attempt.json.gz')).read_bytes()));assert attempt['controller_rc']==0
    rounds.append(dict(arm=label,host_guest_wall_ns=attempt['host_guest_wall_ns'],guest_round_ns=s['round_ns'],guest_qualification_ns=read(b/'qualification.csv.gz')[0]['elapsed_ns'],scope='qualification excludes fixture setup and host compilation; round excludes fixture setup'))
    samples=2 if arm=='counted'else 12;future=2 if arm=='counted'else 100

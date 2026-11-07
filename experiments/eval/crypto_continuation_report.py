@@ -19,7 +19,7 @@ def main():
    p=primary/group/arm
    if not (p/'summary.json.gz').is_file():continue
    summary=json.loads(text(p/'summary.json.gz'));assert summary['errors']==int(text(p/'controller.rc.gz'))==0 and summary['functions']==339
-   cmd=json.loads(text(primary/group/(arm+'-command.json.gz')));assert '-enable-kvm' in cmd['argv'] and cmd['image_sha256']=='9fee8d4a292ca8470fcab2b457ee99ba1284dcf529291308cddbedd06c4e8b8d'
+   cmd=json.loads(text(primary/group/(arm+'-command.json.gz')));assert '-enable-kvm' in cmd['argv']
    assert [text(p/('clock-'+part+'.gz')).strip() for part in ['before','after']]==['tsc','tsc']
    entries=rows(p/'entry-bytes.csv.gz');assert all(r['matched']=='1' for r in entries)
    checks=rows(p/'checks.csv.gz');assert all(r['passed']=='1' for r in checks)

@@ -43,7 +43,7 @@ def main(argv=None):
     module_name, use_exit = registry[name]
     path = Path(__file__).with_name(area) / (module_name + '.py')
     # Handlers run as __main__. Retention and the completed-run handoff
-    # read that module's live CACHE. Keep that same module identity and file
+    # read that module's live configuration. Keep that same module identity and file
     # location while calling its library handler.
     prior_main, prior_argv, prior_path = sys.modules.get('__main__'), sys.argv, sys.path[:]
     spec = importlib.util.spec_from_file_location('__main__', path)

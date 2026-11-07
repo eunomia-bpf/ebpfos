@@ -2,7 +2,6 @@
 """Focused original object address proof and separate-native KVM execution."""
 from pathlib import Path
 import gzip
-import hashlib
 import importlib.util
 import json
 import random
@@ -97,7 +96,7 @@ def main(source_name='image_address_equality_source.c', label='address-equality'
     if native['native.csv'] != candidate['bpf.csv']:
         raise RuntimeError('separate-native differential mismatch')
     print(label.upper().replace('-', '_') + '_DIFFERENTIAL matches=2048 separate_native=1')
-    identities = {name: hashlib.file_digest(path.open('rb'), 'sha256').hexdigest()
+    identities = {name: str((path).resolve())
         for name, path in [('candidate_image', image), ('native_image', native_image),
                            ('fixture', BUILD / 'fixture.o')]}
     (RAW / 'identities.json.gz').write_bytes(gzip.compress(json.dumps(identities).encode()))

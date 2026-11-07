@@ -24,7 +24,7 @@ def main():
         key = dict(observation=group, repetition=repetition, arm=arm)
         summary = json.loads(text(root/'summary.json.gz'))
         assert int(text(root/'controller.rc.gz')) == 0 and summary['errors'] == 0 and summary['functions'] == 1
-        images.add(json.loads(text(command))['image_sha256'])
+        images.add(json.loads(text(command))['image'])
         entry = rows(root/'entry-bytes.csv.gz')
         assert all(r['matched'] == '1' for r in entry)
         assert [text(root/('clock-'+part+'.gz')).strip() for part in ['before', 'after']] == ['tsc', 'tsc']
@@ -122,7 +122,7 @@ def main():
         publications.append(dict(observation=observation, repetition=repetition, kind=kind, requests=len(values), median_ns=median(values), p99_ns=percentile(values, .99), maximum_ns=max(values)))
     coverage = [dict(**{k:r[k] for k in ['observation','repetition','arm','version']}, function='vfs_statx_path', observed_entries=r['entries'], paired_spans=r['total']) for r in exclusions]
     for path, data in [('overhead/statx-spans.csv', spans), ('overhead/statx-comparisons.csv', comparisons), ('overhead/statx-exclusions.csv', exclusions), ('overhead/statx-loops.csv', loops), ('overhead/statx-ratios.csv', ratios), ('overhead/statx-workloads.csv', jobs), ('overhead/statx-job-ratios.csv', job_ratios), ('overhead/statx-observer-cost.csv', distortion), ('coverage/statx-calls.csv', coverage), ('coverage/statx-observer-misses.csv', misses), ('safety/statx-completions.csv', completions), ('safety/statx-checks.csv', checks), ('safety/statx-admissions.csv', admissions), ('switching/statx-requests.csv', switches), ('switching/statx-loads.csv', loads), ('switching/statx-disruption.csv', gaps), ('switching/statx-summary.csv', publications)]: write(HERE/path, data)
-    print(json.dumps(dict(image_sha256=next(iter(images)), completions=completions, jobs=len(jobs), timed_statx_calls=sum(int(r['calls']) for r in loops), calibration_calls=sum(int(r['validation_calls']) for r in loops), spans=spans, comparisons=comparisons, exclusions=exclusions, ratios=ratios, job_ratios=job_ratios, observer_distortion=distortion, publications=publications, cold_faulty_refusals=sum(r['check']=='faulty-real-replacement-rejected' for r in checks), total_entry_checks=sum(r['entry_byte_checks'] for r in completions)), indent=2))
+    print(json.dumps(dict( completions=completions, jobs=len(jobs), timed_statx_calls=sum(int(r['calls']) for r in loops), calibration_calls=sum(int(r['validation_calls']) for r in loops), spans=spans, comparisons=comparisons, exclusions=exclusions, ratios=ratios, job_ratios=job_ratios, observer_distortion=distortion, publications=publications, cold_faulty_refusals=sum(r['check']=='faulty-real-replacement-rejected' for r in checks), total_entry_checks=sum(r['entry_byte_checks'] for r in completions)), indent=2))
 
 
 if __name__ == '__main__': main()

@@ -2,7 +2,6 @@
 """Focused argument contracts and a separate-native KVM differential."""
 from pathlib import Path
 import gzip
-import hashlib
 import importlib.util
 import json
 import random
@@ -81,7 +80,7 @@ def main():
         raise RuntimeError('separate-native differential mismatch')
     print(candidate['matrix.txt'].decode(), end='')
     print('IMAGE_NONNULL_DIFFERENTIAL matches=2048 separate_native=1')
-    identities = {name: hashlib.file_digest(path.open('rb'), 'sha256').hexdigest()
+    identities = {name: str((path).resolve())
         for name, path in [('candidate_image', image),
             ('candidate_vmlinux', BUILD / 'image/vmlinux'),
             ('native_image', CANONICAL / 'image.bzImage'),

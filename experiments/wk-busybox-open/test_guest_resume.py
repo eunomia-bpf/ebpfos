@@ -15,11 +15,11 @@ class GuestResume(unittest.TestCase):
                               "def guest(): return SENTINEL\n")
             lower=object();protocol=object();sentinel=object()
             runner=SimpleNamespace(lower=lower,load_protocol=protocol,SENTINEL=sentinel,
-                                   digest=lambda path:'actual transport bytes')
+                                   file_path=lambda path:str(path))
             receipt=resume_guest_runner(runner,source)
             self.assertIs(runner.guest(),sentinel)
             self.assertIs(runner.lower,lower)
             self.assertIs(runner.load_protocol,protocol)
-            self.assertEqual(receipt['sha256'],'actual transport bytes')
+            self.assertEqual(receipt['path'],str(source.resolve()))
 
 if __name__=='__main__':unittest.main()

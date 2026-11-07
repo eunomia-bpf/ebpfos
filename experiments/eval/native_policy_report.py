@@ -28,7 +28,7 @@ def main():
         assert [text(root/('clock-'+phase+'.gz')).strip() for phase in ['before', 'after']] == ['tsc', 'tsc']
         command = json.loads(text(path.with_name(case+'-command.json.gz')))
         bs = rows(root/'entry-bytes.csv.gz'); assert all(r['matched'] == '1' for r in bs)
-        complete.append(dict(**key, controller_rc=rc, errors=summary['errors'], candidate_names=summary['functions'], installed_entries=0 if native else summary['functions'], entry_checks=len(bs), image_sha256=command['image_sha256']))
+        complete.append(dict(**key, controller_rc=rc, errors=summary['errors'], candidate_names=summary['functions'], installed_entries=0 if native else summary['functions'], entry_checks=len(bs)))
         for r in rows(root/'checks.csv.gz'):
             assert r['passed'] == '1', (root, r)
             if not r['check'].startswith('read-native'): checks.append(dict(**key, **r))

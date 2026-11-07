@@ -53,8 +53,7 @@ def main():
         assert summary['errors'] == int(read(base, 'controller.rc')) == 0, base
         assert read(base, 'clock-before').strip() == read(base, 'clock-after').strip() == 'tsc'
         command = json.loads(read(base.parent, arm + '-command.json'))
-        collections['completions'].append(dict(**meta, **summary, controller_rc=0,
-                                              image_sha256=command['image_sha256']))
+        collections['completions'].append(dict(**meta, **summary, controller_rc=0))
         for collection, filename in [('checks', 'checks.csv'), ('entries', 'entry-bytes.csv'),
                                      ('requests', 'switch.csv'), ('loads', 'loads.csv'),
                                      ('jobs', 'workloads.csv'), ('misses', 'observer-misses.csv')]:
@@ -128,7 +127,7 @@ def main():
     assert all(r['matched'] == '1' for r in collections['entries'])
     assert all(int(r['recursion_misses']) == 0 for r in collections['misses'])
     assert all(int(r['rc']) == 0 for r in collections['jobs'])
-    assert len({r['image_sha256'] for r in collections['completions']}) == 1
+    assert len({r['image'] for r in collections['completions']}) == 1
     assert all(len(values) == 1 for values in outputs.values())
     summary = dict(guests=8, jobs=len(collections['jobs']),
                    checks=len(collections['checks']), entry_checks=len(collections['entries']),

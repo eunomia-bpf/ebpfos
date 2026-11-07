@@ -2,7 +2,6 @@
 """Focused ordinary-memory bitwise retry control; WK owns the full run."""
 import csv
 import gzip
-import hashlib
 import importlib.util
 import io
 import json
@@ -122,7 +121,7 @@ def main():
            ROOT/'.build/u-percpu-area-effects/tools/memory.so',BUILD/'tools/memory.so',
            ROOT/'.build/u-percpu-symbols/driver',ROOT/'.build/u-atomic-retry/replay/loader',
            BUILD/'native',BUILD/'bpf',BUILD/'old.o',BUILD/'new.o',BUILD/'invalid.o',BUILD/'retries/1841.bc']
-    identities=[dict(path=str(p),sha256=hashlib.file_digest(p.open('rb'),'sha256').hexdigest()) for p in paths]
+    identities=[dict(path=str(p)) for p in paths]
     packed(RAW/'identities.json.gz',json.dumps(identities,indent=2).encode())
     print(json.dumps(dict(verdicts=rows,differential=differential)),flush=True)
 

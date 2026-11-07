@@ -17,9 +17,9 @@ def main():
   command=json.loads(text(command_path));key=dict(group=group,arm=arm,primary=int(primary))
   rcfile=root/'controller.rc.gz';summary=root/'summary.json.gz'
   if not summary.exists():
-   outcomes.append(dict(**key,status='incomplete',controller_rc=text(rcfile).strip()if rcfile.exists()else'',functions='',errors='',entry_checks=0,entry_matches=0,image_sha256=command['image_sha256']));continue
+   outcomes.append(dict(**key,status='incomplete',controller_rc=text(rcfile).strip()if rcfile.exists()else'',functions='',errors='',entry_checks=0,entry_matches=0));continue
   s=json.loads(text(summary));rc=int(text(rcfile));ok=rc==0 and s['errors']==0;key['functions']=s['functions']
-  bs=rows(root/'entry-bytes.csv.gz');outcomes.append(dict(**key,status='complete'if ok else'controller-failed',controller_rc=rc,errors=s['errors'],entry_checks=len(bs),entry_matches=sum(r['matched']=='1'for r in bs),image_sha256=command['image_sha256']))
+  bs=rows(root/'entry-bytes.csv.gz');outcomes.append(dict(**key,status='complete'if ok else'controller-failed',controller_rc=rc,errors=s['errors'],entry_checks=len(bs),entry_matches=sum(r['matched']=='1'for r in bs)))
   bytechecks.extend(dict(**key,**r)for r in bs)
   if primary and ok:assert all(r['matched']=='1'for r in bs)
   assert [text(root/('clock-'+phase+'.gz')).strip()for phase in ['before','after']]==['tsc','tsc']

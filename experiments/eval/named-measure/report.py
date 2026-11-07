@@ -8,7 +8,7 @@ def report(raw,out):
  for b in sorted((raw/'kvm').iterdir()):
   if not b.is_dir():continue
   command=json.loads(gzip.decompress((raw/'kvm'/(b.name+'-command.json.gz')).read_bytes()));args=command['argv']
-  contexts.append(dict(arm=b.name,image_sha256=command['image_sha256'],cpus=args[args.index('-smp')+1],memory_MiB=args[args.index('-m')+1],clock='CLOCK_MONOTONIC_RAW',scope='same retained L1 Linux image; native oracle has no target loaded'))
+  contexts.append(dict(arm=b.name,cpus=args[args.index('-smp')+1],memory_MiB=args[args.index('-m')+1],clock='CLOCK_MONOTONIC_RAW',scope='same retained L1 Linux image; native oracle has no target loaded'))
   for r in m.rows(b/'measurement-jobs.csv.gz'):
    tag=dict(arm=b.name,job=r['job'],round=r['round'],phase=r['phase'],linked=r['linked'],warmup=r['warmup']);prefix=b/('job-'+r['job'])
    if r['workload']=='syscall':

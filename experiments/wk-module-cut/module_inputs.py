@@ -2,7 +2,6 @@
 from collections import Counter
 import csv
 import gzip
-import hashlib
 import json
 from pathlib import Path
 from zipfile import ZIP_STORED, ZipFile
@@ -36,7 +35,7 @@ def capture(raw, rows, members):
                     compiled=compiled, own_body_admitted=compiled and bool(row.get('admitted')),
                     closure_complete=compiled and bool(row.get('closure_complete')),
                     status='missing' if compiled else 'not_compiled',
-                    ir_sha256='', compressed_bytes=0,
+                     compressed_bytes=0,
                     cause=(row.get('normalized_cause') or row.get('compiler_cause')
                            or row.get('own_body_verdict') or 'unmeasured').rstrip())
                 if compiled:
@@ -50,7 +49,7 @@ def capture(raw, rows, members):
                                 break
                     if data is not None:
                         body = gzip.decompress(data)
-                        record.update(status='retained', ir_sha256=hashlib.sha256(body).hexdigest(),
+                        record.update(status='retained',
                                       compressed_bytes=len(data))
                         archive.writestr(member, data)
                 records.append(record)

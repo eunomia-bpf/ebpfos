@@ -20,8 +20,8 @@ def extract(raw,out):
   for name,b in data.items():assert gzip.decompress((raw/'kvm'/arm/(name+'.gz')).read_bytes())==b
   assert data['clock-before'].strip()==data['clock-after'].strip()==b'tsc'
   command=json.loads(gzip.decompress((raw/'kvm'/(arm+'-command.json.gz')).read_bytes()));argv=command['argv'];assert '-enable-kvm'in argv and argv[argv.index('-m')+1]=='2048'and argv[argv.index('-smp')+1]=='4'
-  if image is None:image=command['image_sha256']
-  assert image==command['image_sha256']
+  if image is None:image=command['argv'][command['argv'].index('-kernel')+1]
+  assert image==command['argv'][command['argv'].index('-kernel')+1]
   j=sum([rows(data[f'jobs-g{g}.csv'])for g in range(2)],[]);s=sum([rows(data[f'selection-g{g}.csv'])for g in range(2)],[]);ads=rows(data.get('admission.csv',b''));released=rows(data.get('released.csv',b''))
   rc=int(data['controller.rc']);bad=[r for r in j if r['result']!='0'or r['output_equal']!='1'];complete=rc==0 and len(j)==90
   for row in j:

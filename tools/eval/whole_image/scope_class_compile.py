@@ -71,7 +71,7 @@ def main():
     before_source = Path(config.get('prepared_before', config['prepared']))
     canonical_ids = canonical_function_ids(source, names)
     identity = json.load(gzip.open(source/'identity.json.gz', 'rt'))
-    runner.CACHE = None; runner.BPF_CPU = identity['bpf_cpu']
+    runner.BPF_CPU = identity['bpf_cpu']
     runner.FROZEN_STAGES = identity['lowering_stages']
     runner.KERNEL_BUILD = Path(config['source_image_BTF']).resolve().parent
     records = []; lock = threading.Lock()

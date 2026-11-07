@@ -3,7 +3,6 @@
 import base64
 import csv
 import gzip
-import hashlib
 import importlib.util
 import io
 import json
@@ -83,8 +82,7 @@ def guest(label, image, commands, files):
             process.shutdown()
     raw = serial.read_bytes()
     packed(RAW/(label+'-serial.log.gz'), raw)
-    packed(RAW/(label+'-command.json.gz'), json.dumps(dict(argv=argv,
-           image_sha256=hashlib.file_digest(image.open('rb'), 'sha256').hexdigest())).encode())
+    packed(RAW/(label+'-command.json.gz'), json.dumps(dict(argv=argv)).encode())
     if b'CONTROL_COMPLETE' not in raw:
         raise RuntimeError(label+' guest incomplete')
     encoded = b''.join(raw.split(b'RESULTS_BEGIN', 1)[1].split(b'RESULTS_END', 1)[0].split())
@@ -186,7 +184,7 @@ def main():
         differentials.append(dict(function=name, sequential_cases=4096, concurrent_rounds=32,
                                   concurrent_calls_per_arm=8192, differences=mismatches))
     packed(RAW/'differential.json.gz', json.dumps(differentials, indent=2).encode())
-    identities = {str(p.relative_to(ROOT)):hashlib.file_digest(p.open('rb'), 'sha256').hexdigest()
+    identities = {str(p.relative_to(ROOT)):str((p).resolve())
                   for p in [*BUILD.glob('*.o'), BUILD/'old/memory.so', BUILD/'new/memory.so',
                             FROZEN/'driver', BUILD/'loader', BUILD/'native', BUILD/'bpf']}
     packed(RAW/'identities.json.gz', json.dumps(identities, indent=2).encode())
@@ -232,7 +230,7 @@ def resume_guests():
         differences.append(dict(function=name,sequential_cases=4096,concurrent_rounds=32,
                                 concurrent_calls_per_arm=8192,differences=mismatches))
     packed(RAW/'differential.json.gz',json.dumps(differences,indent=2).encode())
-    identities={str(p.relative_to(ROOT)):hashlib.file_digest(p.open('rb'),'sha256').hexdigest()
+    identities={str(p.relative_to(ROOT)):str((p).resolve())
                 for p in [*BUILD.glob('*.o'),BUILD/'old/memory.so',BUILD/'new/memory.so',FROZEN/'driver',
                           BUILD/'loader',BUILD/'native',BUILD/'bpf']}
     packed(RAW/'identities.json.gz',json.dumps(identities,indent=2).encode())

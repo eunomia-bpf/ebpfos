@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run matched BusyBox application baselines through existing verified task views."""
 from pathlib import Path
-import argparse,csv,datetime,gzip,hashlib,json,subprocess,sys,zipfile
+import argparse,csv,datetime,gzip,json,subprocess,sys,zipfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 STATE=ROOT/'.build/wk-whole-kernel/task-applications-current.json'
 IMAGE=ROOT/'results/rt-task-sleeping-20261017-01/execution-image/bzImage'
@@ -14,7 +14,7 @@ def prepare(resume=False):
    saved=raw/('build-before-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'.json.gz');saved.write_bytes((raw/'build.json.gz').read_bytes())
  else:
   name='wk-task-applications-'+datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%SZ');w=ROOT/'.build'/name;raw=ROOT/'results'/name;w.mkdir();raw.mkdir()
-  s=dict(build=str(w),raw=str(raw),phase='host preparation',image=str(IMAGE),image_sha256=hashlib.sha256(IMAGE.read_bytes()).hexdigest(),revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip());STATE.write_text(json.dumps(s))
+  s=dict(build=str(w),raw=str(raw),phase='host preparation',image=str(IMAGE),revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip());STATE.write_text(json.dumps(s))
  with zipfile.ZipFile(ROOT/'results/rt-task-derive-20261017-01/inputs.zip')as z:
   for n in z.namelist():
    if n.startswith('users/source/')or n.startswith('users/')and Path(n).suffix in ['.o','.fields']:
@@ -29,8 +29,8 @@ def prepare(resume=False):
  if q.returncode:raise RuntimeError(q.stderr.decode()[-3000:])
  s.update(phase='prepared; zero new KVM verdicts');STATE.write_text(json.dumps(s))
  with(HERE/'inputs.csv').open('w')as f:
-  q=csv.DictWriter(f,fieldnames=['role','path','bytes','sha256'],lineterminator='\n');q.writeheader()
-  for role,p in [('execution image',IMAGE),('controller source',w/'controller.cpp'),('controller',w/'controller'),('manager',w/'users/task-manager.o'),('target manifest',w/'users/task-components.json')]:q.writerow(dict(role=role,path=str(p.relative_to(ROOT)),bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest()))
+  q=csv.DictWriter(f,fieldnames=['role','path','bytes'],lineterminator='\n');q.writeheader()
+  for role,p in [('execution image',IMAGE),('controller source',w/'controller.cpp'),('controller',w/'controller'),('manager',w/'users/task-manager.o'),('target manifest',w/'users/task-components.json')]:q.writerow(dict(role=role,path=str(p.relative_to(ROOT)),bytes=p.stat().st_size))
  with(HERE/'cases.csv').open('w')as f:
   q=csv.writer(f,lineterminator='\n');q.writerow(['case','actual_application','matched_input','groups','phases','repeats','timing_scope']);q.writerows([['file','BusyBox cp/cmp/tar/find','32768 ascending numeric lines',2,5,3,'fork/exec application wall; input setup and directory cleanup excluded'],['pipe','BusyBox cat/sort/sort/cmp pipeline','same32768 lines',2,5,3,'complete pipeline application wall'],['exec','100 BusyBox true execs in a shell','100 identical successful commands',2,5,3,'complete exec-loop application wall']])
  (HERE/'analysis.md').write_text(f'''# Matched real-application baselines for verified task views
@@ -39,7 +39,7 @@ Raw:`{raw.relative_to(ROOT)}/`. This follows the latest usefulness plan in`docs/
 
 Two process groups run coexisting BusyBox workloads. Each boot interleaves native/copy0/native/copy1/native phases;the second compiled boot reverses resident-copy order. Two native-only boots retain the same labels and job/input structure. Jobs use one guest`CLOCK_MONOTONIC`reader,with actual TSC clocksource read before/after. Per-selection API spans are separate from application timers and are not a global pause bound. Each of3 application kinds has3 repetitions per phase/group:90 jobs per boot. A fifth counted boot is excluded from pricing and checks actual compiled-entry witnesses. All outputs,effects and native neighbors remain;regressions and copy variation are retained.
 
-The ordinary RT task manager,all target ELFs/authority tables and source/header closure are restored from its pushed derive archive. No runtime,kernel,verifier,JIT,field permission or target-body change. The unchanged task image is`{s['image_sha256']}`,4 KVM CPUs/2,048MiB,inherited2048-subprogram ceiling versus upstream256 and1,000,000-instruction limit. Canonical IR/BTF/images remain read in place. Only the existing census and this scoped build are active.
+The ordinary RT task manager,all target ELFs/authority tables and source/header closure are restored from its pushed derive archive. No runtime,kernel,verifier,JIT,field permission or target-body change. The unchanged task image is`{s['image']}`,4 KVM CPUs/2,048MiB,inherited2048-subprogram ceiling versus upstream256 and1,000,000-instruction limit. Canonical IR/BTF/images remain read in place. Only the existing census and this scoped build are active.
 
 This is the native/unchanged application baseline for the new usefulness direction. No bad proposals or keep/rollback decisions are invented;agent evolution on3–4 new no-hook targets and conflicting-policy per-process benefit remain subsequent work. Hook-based baselines apply when a selected policy has such a hook;these current syscall wrappers provide no scheduler-policy comparison. The stopped PoC8 attempt remains unaccepted. Raw outputs are compressed;published analysis and small CSVs precede retirement of generated inputs and older full scoped raw.
 ''')

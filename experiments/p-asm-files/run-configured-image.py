@@ -8,7 +8,6 @@ import argparse
 import csv
 from datetime import datetime, timezone
 import gzip
-import hashlib
 import importlib
 import io
 import json
@@ -201,14 +200,14 @@ def main():
     with tarfile.open(run/'compiler-source.tar.gz', 'w:gz') as archive:
         for path in [snapshot/'tools', snapshot/'experiments']:
             archive.add(path, arcname=str(path.relative_to(snapshot)))
-    compiler = {p.name: wk.digest(p) for p in build.iterdir() if p.is_file()}
+    compiler = {p.name: wk.file_path(p) for p in build.iterdir() if p.is_file()}
     for path in build.iterdir():
         if path.is_file(): wk.packed(run/'compiler'/(path.name+'.gz'), path.read_bytes())
-    identities = {name: wk.digest(CANONICAL/name) for name in
+    identities = {name: wk.file_path(CANONICAL/name) for name in
                   ['linked-ir.bc', 'vmlinux.btf', 'image.bzImage', 'p-source-table.tsv']}
     identities['source_btf'] = identities['vmlinux.btf']
-    identities.update({'vmlinux.btf': wk.digest(wk.image_btf()),
-                       'image.bzImage': wk.digest(wk.image_binary())})
+    identities.update({'vmlinux.btf': wk.file_path(wk.image_btf()),
+                       'image.bzImage': wk.file_path(wk.image_binary())})
     wk.packed(run/'identity.json.gz', json.dumps(dict(source_key=key, input=identities,
         compiler=compiler, kernel_build=str(wk.KERNEL_BUILD),
         git=subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
@@ -242,8 +241,7 @@ def main():
             env=env, timeout=1800, input_bytes=elf, image_parse=True)
     wk.packed(run/'assembly-inputs.json.gz', json.dumps(dict(
         original_elf_archive='results/p-asm-files-20261007.tar.gz',
-        elf_sha256=hashlib.sha256(elf).hexdigest(),
-        catalog_sha256=wk.digest(build/'assembly-catalog.json'))).encode())
+        )).encode())
     del elf
     wk.packed(run/'assembly-report.json.gz', (build/'assembly-report.json').read_bytes())
     invoke(['opt-18', '-load-pass-plugin='+str(build/'bindings.so'),

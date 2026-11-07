@@ -4,7 +4,6 @@ import argparse
 from collections import Counter
 import csv
 import gzip
-import hashlib
 import importlib.util
 import io
 import json
@@ -285,7 +284,7 @@ def publish(args,completed):
         (out/'blocking-callees-01.csv').replace(out/'blocking-callees.csv')
     else:table(out/'blocking-callees.csv',['module','callee','functions_blocked','compiled','cause','mechanism','owner'],[])
     table(out/'module-cut-audit.csv',['module','objects_inspected','compiled_outside_original_bodies','loaded_outside_original_bodies'],cut_audits)
-    table(out/'object-audit.csv',list(objects[0]) if objects else ['module','id','function','object_sha256','protocol_sha256','verdict_cache_key','verdict_cached'],objects)
+    table(out/'object-audit.csv',list(objects[0]) if objects else ['module','id','function','verdict_cached'],objects)
     if call_stops:table(out/'call-binding-blockers.csv',list(call_stops[0]),call_stops)
     previous=getattr(args,'previous_output',None)
     movement=publish_delta(previous,rows,out) if previous and 'sched' in completed else None
@@ -300,7 +299,7 @@ def publish(args,completed):
         # registration-only boot in this run. Its actual load receipts still
         # establish the measured function verdicts; infer no registry count.
         images={read(raw/label/'result.json.gz')['image'] for label in completed}
-        registry=dict(image_sha256=' / '.join(sorted(images)))
+        registry=dict()
         registration='A separate registration-only bootstrap was not recorded here; total registration counts are unmeasured.'
     target=('Target: **VFS core (`fs/*.c`)**, measured once as the alternate subsystem. '
             if MODULES==[('vfs','fs/*.c')] else
@@ -313,7 +312,7 @@ def publish(args,completed):
     reused=sum(record['verdict_cached'] for record in objects)
     lines += ['', f"Load receipts in this measurement: **{reused} reused /{len(objects)-reused} fresh KVM checks**. Reused receipts retain the original real KVM evidence; the table does not count them as new guest calls. [Per-object cache keys](object-audit.csv)."]
     lines += ['', '[Every function](functions-01.csv) (continued in the numbered CSV parts), [cause-first mechanisms/owners](failure-classes.csv), [counts](counts.csv) and [physical load receipts](object-audit.csv), [strict-cut readback](module-cut-audit.csv) and [overlapping dependency ranking](blocking-callees.csv) (continued in numbered parts) retain the scoped measurements. Compiler failures, named body refusals and bodies blocked before checking remain distinct in the verdict-scope breakdown. Mechanisms identify the next source obligation, not a promise that one rule supplies full admission. NULL checks must reflect Linux source; iteration work preserves source semantics and unchanged verifier budgets.','',
-        f"Compiler `{setup['revision']}`; image `{registry['image_sha256']}`. {registration} Existing native flags and contracts are retained. Verification uses four CPUs/4,096 MiB, matching configuration and unchanged limits. Native BTF/prototypes, trust/lifetime/field obligations and existing KOperations remain. No entry is attached or executed by these admission loads.", '',
+        f"Compiler `{setup['revision']}`; image `{registry['image']}`. {registration} Existing native flags and contracts are retained. Verification uses four CPUs/4,096 MiB, matching configuration and unchanged limits. Native BTF/prototypes, trust/lifetime/field obligations and existing KOperations remain. No entry is attached or executed by these admission loads.", '',
         f"Raw: `{raw.relative_to(ROOT)}/`; each module's `result.json.gz`, `audit.json.gz`, compressed per-function table, compiler diagnostics and KVM triplets remain under its labelled subdirectory. When separately recorded, bootstrap evidence is `registry.json.gz` / `registry.serial.log.gz`; native-body selection is `native-boundary.json.gz`. [Complete member selection](../../../../experiments/wk-module-cut/large-members.csv). No new whole-image batch; existing full/scoped controllers remain independent. Missing real dependencies use the common whole-image graph join; the original loader class remains in every function row. Ranked uncompiled internal callees are in the labelled `*-uncompiled-callees-01.csv` parts; outside functions remain native-boundary obligations, not internal BPF compilation candidates.", '',
         'Status: '+ ('all requested subsystem cuts completed; scheduler remains the operator target.' if len(completed)==len(MODULES) else 'partial scoped experiment; remaining subsystem verdicts are pending.')]
     if 'sched' in completed:
@@ -353,7 +352,7 @@ def publish(args,completed):
         before=next((line for line in text.splitlines() if line.startswith('Target **kernel/sched')),None)
         if before:
             after=(f"Target **kernel/sched (827 originals)**: **{scheduler['compiled']} compiled / {scheduler['own_body_admitted']} own-body admitted / {scheduler['closure_complete']} closure-complete**; "
-                   f"compiler `{setup['revision'][:9]}`, image `{registry['image_sha256'][:12]}`; "+
+                   f"compiler `{setup['revision'][:9]}`, image `{registry['image'][:12]}`; "+
                    ('VFS core is measured separately. ' if len(MODULES)==1 else 'VFS core (1,684) follows. ')+
                    f"[Counts/classes/mechanisms](../../{(out/'analysis.md').relative_to(ROOT)}).")
             if movement is not None:
@@ -368,7 +367,7 @@ def publish(args,completed):
         status=ROOT/'experiments/wk-whole-kernel/STATUS.md';text=status.read_text()
         before=next((line for line in text.splitlines() if line.startswith('VFS core **')),None)
         after=(f"VFS core **fs/*.c ({vfs['functions']} originals)**: **{vfs['compiled']} compiled /{vfs['own_body_admitted']} own-body admitted /{vfs['closure_complete']} closure-complete**; "
-               f"compiler `{setup['revision'][:9]}`, image `{registry['image_sha256'][:12]}`. "
+               f"compiler `{setup['revision'][:9]}`, image `{registry['image'][:12]}`. "
                f"[One scoped measurement/counts/classes](../../{(out/'analysis.md').relative_to(ROOT)}). Admission adds no linked-entry or per-call cost credit.")
         status.write_text(text.replace(before,after) if before else text+'\n'+after+'\n')
         selected.append(str(status.relative_to(ROOT)))

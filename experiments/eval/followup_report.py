@@ -26,7 +26,7 @@ def main():
    assert s['errors']==0 and int(text(armroot/'controller.rc.gz'))==0,(armroot,s)
    for phase in ['before','after']:assert text(armroot/('clock-'+phase+'.gz')).strip()=='tsc'
    command=json.loads(text(raw/group/(arm+'-command.json.gz')))
-   complete.append(dict(**key,native=s['native'],errors=s['errors'],image_sha256=command['image_sha256'],version=text(armroot/'version.gz').strip(),clock='tsc'))
+   complete.append(dict(**key,native=s['native'],errors=s['errors'],version=text(armroot/'version.gz').strip(),clock='tsc'))
    for r in rows(armroot/'checks.csv.gz'):
     assert r['passed']=='1',(armroot,r)
     if not r['check'].startswith('read-native'):checks.append(dict(**key,**r))

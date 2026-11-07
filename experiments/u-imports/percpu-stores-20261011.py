@@ -2,7 +2,6 @@
 """Selected GS store controls only; WK owns the sole whole-image run."""
 import csv
 import gzip
-import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -59,7 +58,7 @@ def main():
                     ('candidate_btf',IMAGE/'vmlinux'),('config',IMAGE/'.config'),
                     ('canonical_image',CANONICAL/'image.bzImage'),
                     ('canonical_ir',CANONICAL/'linked-ir.bc')]:
-        identities[label]=dict(path=str(p),sha256=hashlib.file_digest(p.open('rb'),'sha256').hexdigest())
+        identities[label]=dict(path=str(p))
     identities['kernel_head']=subprocess.check_output(['git','-C','kernel','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
     packed(RAW/'identity.json.gz',json.dumps(identities,indent=2).encode())
     candidate=helper.guest('candidate',IMAGE/'arch/x86/boot/bzImage',

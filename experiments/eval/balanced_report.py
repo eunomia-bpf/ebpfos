@@ -16,7 +16,7 @@ def main():
     images=set();checksums=defaultdict(set);outputs=defaultdict(set)
     for command in sorted(a.raw.rglob('*-command.json.gz')):
         arm=command.name.removesuffix('-command.json.gz');base=command.parent/arm;parts=command.parent.relative_to(a.raw).parts;mode=parts[0];group='/'.join(parts[1:]);kind=arm.split('-')[0];native=kind=='native';counted=arm.endswith('-counted');key=dict(configuration=mode,group=group,arm=arm,comparison=kind)
-        cmd=json.loads(text(command));images.add(cmd['image_sha256']);assert '-enable-kvm'in cmd['argv']
+        cmd=json.loads(text(command));images.add(cmd['argv'][cmd['argv'].index('-kernel')+1]);assert '-enable-kvm'in cmd['argv']
         s=json.loads(text(base/'summary.json.gz'));assert int(text(base/'controller.rc.gz'))==s['errors']==0 and s['functions']==1 and bool(s['native'])==native
         assert [text(base/('clock-'+part+'.gz')).strip()for part in ['before','after']]==['tsc','tsc']
         patch=rows(base/'entry-bytes.csv.gz');assert all(r['matched']=='1'for r in patch)
@@ -109,7 +109,7 @@ def main():
             job_ratios.append(dict(configuration=mode,group=group,comparison=kind,workload=name,version=version,native_samples=len(native),compiled_samples=len(ds),native_median_ns=median(native),compiled_ns=median(ds),compiled_over_native=median(ds)/median(native)))
     tables=[('usefulness','events',events),('usefulness','batches',batches),('usefulness','order',orders),('usefulness','pairs',pairs),('usefulness','blocks',blocks),('usefulness','summary',summaries),('usefulness','method',methods),('usefulness','states',states),('coverage','calls',calls),('coverage','hits',hits),('coverage','misses',misses),('overhead','workloads',jobs),('overhead','job-ratios',job_ratios),('switching','requests',requests),('switching','summary',switch_summary),('switching','stream-overlap',stream_overlap),('switching','loads',loads),('switching','refusal-work-order',refusal_work),('safety','completions',complete),('safety','checks',checks),('safety','refusals',refusals),('safety','admissions',admissions),('safety','access',access)]
     for category,suffix,data in tables:write(HERE/category/('balanced-'+suffix+'.csv'),data)
-    print(json.dumps(dict(image_sha256=next(iter(images)),guests=len(complete),jobs=len(jobs),transactions=2113536*len(complete),cow_snapshots=1040*len(complete),access_faults=len(access),active_refusals=len(refusals),entry_checks=sum(r['entry_checks']for r in complete),summaries=summaries,observer_misses=misses),indent=2))
+    print(json.dumps(dict(guests=len(complete),jobs=len(jobs),transactions=2113536*len(complete),cow_snapshots=1040*len(complete),access_faults=len(access),active_refusals=len(refusals),entry_checks=sum(r['entry_checks']for r in complete),summaries=summaries,observer_misses=misses),indent=2))
 
 
 if __name__=='__main__':main()

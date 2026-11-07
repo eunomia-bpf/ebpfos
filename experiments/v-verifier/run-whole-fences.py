@@ -2,7 +2,6 @@
 """Apply the full-barrier compiler rule to canonical IR without copying it."""
 import argparse
 import collections
-import hashlib
 import json
 from pathlib import Path
 import re
@@ -12,10 +11,6 @@ import time
 
 ROOT = Path(__file__).resolve().parents[2]
 
-
-def digest(path):
-    with path.open('rb') as stream:
-        return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
 def main():
@@ -69,10 +64,9 @@ def main():
         'functions_with_bpf_exchanges': len(late_counts), 'scratch_bytes': 4 * len(late_counts),
         'max_barriers_in_one_function': max(late_counts.values(), default=0),
         'newly_admitted_functions': None, 'stock_admission_run': False,
-        'source_ir': str(source), 'source_ir_sha256': digest(source),
-        'plugin_sha256': digest(plugin)}
+        'source_ir': str(source), }
     if before:
-        assert digest(before[0]) == digest(after[0]), 'Assembly classification changed'
+        assert before[0].read_bytes() == after[0].read_bytes(), 'Assembly classification changed'
         previous = (out / 'before-late.log').read_text()
         old_count = int(re.search(r'bpf_full_fences lowered=(\d+)', previous)[1])
         assert old_count == summary['bpf_full_exchanges'], 'Source fence count changed'

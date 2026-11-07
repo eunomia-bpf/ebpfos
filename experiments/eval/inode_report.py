@@ -16,7 +16,7 @@ def main():
     images=set();outputs=defaultdict(set)
     for command in sorted(a.raw.rglob('*-command.json.gz')):
         arm=command.name.removesuffix('-command.json.gz');base=command.parent/arm;group=str(command.parent.relative_to(a.raw));key=dict(group=group,arm=arm)
-        cmd=json.loads(text(command));images.add(cmd['image_sha256']);assert '-enable-kvm'in cmd['argv']
+        cmd=json.loads(text(command));images.add(cmd['argv'][cmd['argv'].index('-kernel')+1]);assert '-enable-kvm'in cmd['argv']
         s=json.loads(text(base/'summary.json.gz'));assert int(text(base/'controller.rc.gz'))==s['errors']==0 and s['functions']==4 and bool(s['native'])==arm.startswith('native')
         assert [text(base/('clock-'+part+'.gz')).strip()for part in ['before','after']]==['tsc','tsc']
         patches=rows(base/'entry-bytes.csv.gz');assert all(r['matched']=='1'for r in patches)
@@ -113,7 +113,7 @@ def main():
     tables=[('coverage','cases',coverage),('coverage','cpu-counts',counts),('coverage','hits',hits),('coverage','job-calls',job_calls),('coverage','attachments',attachments),('coverage','misses',misses),('overhead','workloads',jobs),('overhead','case-ratios',ratios),('overhead','job-ratios',job_ratios),('switching','requests',requests),('switching','loads',loads),('switching','overlap',overlap),('switching','heartbeat',gaps),('safety','completions',complete),('safety','checks',checks),('safety','admissions',admissions),('safety','lifetimes',cases),('safety','workers',workers)]
     tables.append(('coverage','module-scope',scope))
     for category,suffix,data in tables:write(HERE/category/('inode-'+suffix+'.csv'),data)
-    print(json.dumps(dict(image_sha256=next(iter(images)),completions=complete,jobs=len(jobs),benchmarks=len(cases)//4,cases=len(cases),workers=len(workers),created=sum(int(r['created'])for r in cases),checks=sum(int(r['data_checks'])for r in cases),unmounted=len(cases),entry_checks=sum(r['entry_checks']for r in complete),restored_creations=sum(int(r['created'])for r in cases if r['phase']=='recovery'),coverage=coverage,loaded_requests=len(overlap),requests_over_case_lifetimes=sum(r['overlapping_case_lifetimes']>0 for r in overlap),requests_over_create_loops=sum(r['overlapping_worker_create_loops']>0 for r in overlap),requests_over_unlinked_descriptors=sum(r['overlapping_unlinked_open_windows']>0 for r in overlap),requests_spanned_by_unlinked_descriptors=sum(r['spanning_unlinked_open_windows']>0 for r in overlap),ratios=ratios,job_ratios=job_ratios,observer_misses=misses),indent=2))
+    print(json.dumps(dict(completions=complete,jobs=len(jobs),benchmarks=len(cases)//4,cases=len(cases),workers=len(workers),created=sum(int(r['created'])for r in cases),checks=sum(int(r['data_checks'])for r in cases),unmounted=len(cases),entry_checks=sum(r['entry_checks']for r in complete),restored_creations=sum(int(r['created'])for r in cases if r['phase']=='recovery'),coverage=coverage,loaded_requests=len(overlap),requests_over_case_lifetimes=sum(r['overlapping_case_lifetimes']>0 for r in overlap),requests_over_create_loops=sum(r['overlapping_worker_create_loops']>0 for r in overlap),requests_over_unlinked_descriptors=sum(r['overlapping_unlinked_open_windows']>0 for r in overlap),requests_spanned_by_unlinked_descriptors=sum(r['spanning_unlinked_open_windows']>0 for r in overlap),ratios=ratios,job_ratios=job_ratios,observer_misses=misses),indent=2))
 
 
 if __name__=='__main__':main()

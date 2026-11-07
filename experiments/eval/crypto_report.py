@@ -20,7 +20,7 @@ def main():
         command=json.loads(text(base.parent/(arm+'-command.json.gz')));assert '-enable-kvm' in command['argv']
         assert [text(base/('clock-'+part+'.gz')).strip() for part in ['before','after']]==['tsc','tsc']
         entries=rows(base/'entry-bytes.csv.gz');assert all(r['matched']=='1' for r in entries)
-        data['completions'].append(dict(**key,native=int(native),functions=339,installed=0 if native else 339,entry_checks=len(entries),errors=0,image_sha256=command['image_sha256']))
+        data['completions'].append(dict(**key,native=int(native),functions=339,installed=0 if native else 339,entry_checks=len(entries),errors=0))
         for r in rows(base/'checks.csv.gz'):
             assert r['passed']=='1'
             if not r['check'].startswith('read-native'):data['checks'].append(dict(**key,**r))

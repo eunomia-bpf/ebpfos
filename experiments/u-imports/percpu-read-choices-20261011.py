@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Focused source-address choices; WK alone measures the whole image."""
-import csv,gzip,hashlib,importlib.util,io,json,re,sys,tarfile
+import csv,gzip,importlib.util,io,json,re,sys,tarfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 BUILD=ROOT/'.build/u-cpu-read-joins'
@@ -47,9 +47,9 @@ def main():
                 ('baseline_bindings',ROOT/'.build/u-gs-logical/tools/kop-bindings.so'),
                 ('candidate_assembly',BUILD/'tools/assembly.so'),('candidate_bindings',BUILD/'tools/kop-bindings.so'),
                 ('driver',BUILD/'driver'),('loader',BUILD/'loader')]:
-  identities[name]=dict(path=str(p),sha256=hashlib.file_digest(p.open('rb'),'sha256').hexdigest())
+  identities[name]=dict(path=str(p))
  packed(out/'identities.json.gz',json.dumps(identities,indent=2).encode())
- write('identities',[dict(label=n,**v) for n,v in identities.items()],['label','path','sha256'])
+ write('identities',[dict(label=n,**v) for n,v in identities.items()],['label','path'])
  outputs=helper.guest('candidate-'+tag,IMAGE/'arch/x86/boot/bzImage',
   '/bin/busybox mkdir -p /sys\n/bin/busybox mount -t sysfs sysfs /sys\ncd /output\n'+
   '/matrix > matrix.txt 2>&1\necho $? > matrix.rc\n'+

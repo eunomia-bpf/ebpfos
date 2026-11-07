@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Focused qualified-global replay. WK alone owns whole-image measurement."""
-import csv,gzip,hashlib,importlib.util,io,json,os,re,subprocess,sys
+import csv,gzip,importlib.util,io,json,os,re,subprocess,sys
 from pathlib import Path
 R=Path(__file__).resolve().parents[2]
 B=R/'.build/u-percpu-global-contracts'; RAW=R/'results/u-percpu-global-contracts-20261011'
@@ -62,7 +62,7 @@ def main():
  pack(arm+'/effects.csv',result['effects.csv']);pack(arm+'/native-effects.csv',native['effects.csv'])
  table('differential',arm,[dict(arm=arm,scope='same source GS read; static, global, global-to-global',records_per_arm=3072,cpus=4,differences=0,errors=0,raw=str(RAW.relative_to(R)))])
  paths=[image,K/'vmlinux',K/'.config',C/'image.bzImage',T/'kop-bindings.so',T/'assembly.so',A/'source.bc',A/'lowered.bc',A/'operands.o',A/'native.o',A/'operands',A/'native',A/'matrix',A/'primitives',A/'lifetimes',A/'stores',R/'kernel/kernel/bpf/verifier.c']
- table('identities',arm,[dict(arm=arm,path=str(p),sha256=hashlib.file_digest(p.open('rb'),'sha256').hexdigest()) for p in paths])
+ table('identities',arm,[dict(arm=arm,path=str(p)) for p in paths])
  for p in [A/'source.bc',A/'lowered.bc',A/'operands.o',A/'native.o',A/'native']:pack(arm+'/artifacts/'+p.name,p.read_bytes())
  pack(arm+'/sources/verifier.c',(R/'kernel/kernel/bpf/verifier.c').read_bytes());pack('runner.py',Path(__file__).read_bytes())
  print('FINAL',arm,'cases',len(rows),'admit',sum(r['admitted'] for r in rows),'reject',sum(not r['admitted'] for r in rows),'3072 separate-native matches',flush=True)

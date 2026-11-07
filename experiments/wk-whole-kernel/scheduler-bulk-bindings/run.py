@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Measure the complete scheduler cut on the committed bulk-binding image."""
 from pathlib import Path
-import argparse,csv,datetime,gzip,hashlib,json,subprocess,sys
+import argparse,csv,datetime,gzip,json,subprocess,sys
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 P=ROOT/'.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier'
 IMAGE=P/'c-abi/image';STATE=ROOT/'.build/wk-whole-kernel/scheduler-bulk-bindings-current.json'
@@ -18,7 +18,7 @@ def prepare():
  state=dict(build=str(w),raw=str(raw),revision=pin,argv=argv,phase='prepared; no new compile or KVM verdicts',canonical_inputs_copied=0,whole_image_epochs_started=0);STATE.write_text(json.dumps(state));packed(raw/'setup.json.gz',state)
  identities=[]
  for role,p in [('execution-image',IMAGE/'arch/x86/boot/bzImage'),('native-BTF',IMAGE/'vmlinux'),('native-set',P/'c-abi/compiler-after.def'),('definition',w/'definition.json.gz')]:
-  identities.append(dict(role=role,path=str(p.relative_to(ROOT)),bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest()))
+  identities.append(dict(role=role,path=str(p.relative_to(ROOT)),bytes=p.stat().st_size))
  with(HERE/'identities.csv').open('w')as f:
   q=csv.DictWriter(f,fieldnames=list(identities[0]),lineterminator='\n');q.writeheader();q.writerows(identities)
  (HERE/'analysis.md').write_text(f'''# Complete scheduler cut after bulk native bindings\n\nRaw:`{raw.relative_to(ROOT)}/`. Preparation only:all827 kernel/sched originals are pending. Compiler pin`{pin}`;the final P bulk-binding C-ABI image and selected native table are read in place. [Identities](identities.csv). The actual kernel configuration matches the canonical configuration;4 CPUs/4096MiB,1,000,000-instruction limit and inherited2048-subprogram ceiling versus upstream256 remain unchanged.\n\nThe existing WK module-cut runner uses content-addressed compile/preparation/verdict caches and real compiled internal callee bodies. Missing internal bodies become dependency-not-compiled;outside native calls require actual registrations and contracts. No placeholders or relaxed verifier/context checks. This is one827-function scoped rerun after committed`7ecf3f32a`,not a new whole-image epoch. The active full census continues independently. Different image/boundary/recipe scopes cannot establish an isolated compiler-rule delta against the earlier open-boundary scheduler table.\n\nThe P matched113-original result advances83/admitted21/lost0,but its whole-set cold request refuses before publication. This complete cut will retain own-body versus full-load versus closure verdicts,cause-only ranks and blocked-callee counts. Neither existing P admission nor this preparation adds linked names,execution witnesses,cost or PoC8 acceptance. Successful new admissions must still pass the ordinary entry linker. Canonical IR/BTF/images are never copied;raw outputs are compressed and this owned build retires after pushed extraction.\n''')
@@ -39,7 +39,7 @@ def recover_inline(source):
  # This small derived native-inline input is not a canonical kernel IR/image.
  # Read it through a symlink; existing NativeSet checks still validate targets.
  dest=w/'sched/inputs/native-inline.bc';dest.parent.mkdir(parents=True,exist_ok=True);dest.symlink_to(source.resolve(strict=True))
- row=dict(stage='host global native preparation',diagnostic='native inline frames require EBPFOS_NATIVE_INLINE_IR',unit_compiles=0,KVM_loads=0,source=str(source.relative_to(ROOT)),bytes=source.stat().st_size,sha256=hashlib.sha256(source.read_bytes()).hexdigest())
+ row=dict(stage='host global native preparation',diagnostic='native inline frames require EBPFOS_NATIVE_INLINE_IR',unit_compiles=0,KVM_loads=0,source=str(source.relative_to(ROOT)),bytes=source.stat().st_size)
  with(HERE/'host-setup-failure.csv').open('w')as f:
   q=csv.DictWriter(f,fieldnames=list(row),lineterminator='\n');q.writeheader();q.writerow(row)
  packed(raw/'inline-input-recovery.json.gz',row)

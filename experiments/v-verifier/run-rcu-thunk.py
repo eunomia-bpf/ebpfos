@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Original-source RCU thunk compiler diagnostics, not a complete pilot."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import resource
@@ -80,7 +79,7 @@ def main():
                  *lifter_sources.glob('*.h'),
                  *([ROOT / 'tools/componentizer/idioms/linker_storage.cpp', canonical / 'linker.map'] if storage else [])):
         shutil.copy2(path, out / path.name)
-    (out / 'identities.json').write_text(json.dumps({str(path): hashlib.sha256(path.read_bytes()).hexdigest()
+    (out / 'identities.json').write_text(json.dumps({str(path): str((path).resolve())
         for path in (canonical / 'linked-ir.bc', canonical / 'vmlinux', lifter, sections, selector,
                      *([storage, canonical / 'linker.map'] if storage else []))}, indent=2) + '\n')
     summary = {'caller_projection': json.loads((out / 'lifting.json').read_text()),

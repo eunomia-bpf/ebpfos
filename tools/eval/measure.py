@@ -696,7 +696,6 @@ def compile_inputs(path):
     inputs, tools, raw = (Path(spec[key]) for key in ('inputs','compiler','raw'))
     tools.mkdir(parents=True,exist_ok=True)
     raw.mkdir(parents=True,exist_ok=True)
-    compiler.CACHE = None
     compiler.KERNEL_BUILD = inputs
     compiler.FROZEN_STAGES = restore(tools,Path(spec['snapshot']),{})
     compiler.BPF_CPU = 'v4'

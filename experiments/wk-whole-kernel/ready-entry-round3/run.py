@@ -14,7 +14,7 @@ def runtime_failure_index(raw,committed=None):
  path=raw/'runtime-failures.json.gz'
  with committed.open()as source:rows=list(csv.DictReader(source))
  if path.exists():rows.extend(json.loads(gzip.decompress(path.read_bytes())))
- unique={(r['function'],r['object_sha256']):r for r in rows}
+ unique={(r['function'],r.get('object',r.get('id'))):r for r in rows}
  packed(path,json.dumps(list(unique.values())).encode());return path
 def command(raw,label,argv):
  argv=list(map(str,argv));q=subprocess.run(argv,cwd=ROOT,capture_output=True);packed(raw/(label+'.json.gz'),json.dumps(dict(argv=argv,rc=q.returncode)).encode()+b'\n'+q.stdout+q.stderr)

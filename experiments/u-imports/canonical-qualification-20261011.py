@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fifteen qualifier controls on real, unmodified canonical-config L1 BTF."""
-import csv,gzip,hashlib,importlib.util,io,re,sys
+import csv,gzip,importlib.util,io,re,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 BUILD=ROOT/'.build/u-canonical-qualification'
@@ -31,7 +31,7 @@ def main():
    rows.append(dict(arm=arm,case=name,qualification=qualifier,admitted=int(admitted),errno=int(error),executed=0,message=message,raw=str(RAW.relative_to(ROOT))+'/'+arm+'-outputs.tar.gz'))
   if rows:table('verdicts',rows)
   packed(arm+'-source.cpp',(ROOT/'tests/typed-kernel-memory/qualified_primitives.cpp').read_bytes());packed(arm+'-control',control.read_bytes());packed(arm+'-configuration',(kernel/'.config').read_bytes())
-  table('identities',[dict(arm=arm,path=str(p),sha256=hashlib.file_digest(p.open('rb'),'sha256').hexdigest()) for p in [image,kernel/'vmlinux',control,kernel/'.config']])
+  table('identities',[dict(arm=arm,path=str(p)) for p in [image,kernel/'vmlinux',control,kernel/'.config']])
   print(result.get('cases.txt',b'').decode(),result.get('cases.rc'),flush=True)
   assert len(rows)==15 and result['cases.rc'].strip()==b'0'
   assert all(r['qualification']!='absent' for r in rows if not r['case'].startswith('stack-'))
@@ -47,7 +47,7 @@ def main():
   assert all(r['errors']==r['outside']=='0' for out in outputs for r in out)
   table('differential',[dict(arm=arm,function='__acpi_release_global_lock',sequential_pairs=4096,concurrent_rounds=32,concurrent_calls_per_arm=8192,differences=0,raw=str(RAW.relative_to(ROOT)))])
   paths=[image,native,old/'native',old/'bpf',old/'new.o',old/'retries/1841.bc']
-  table('identities',[dict(arm=arm,path=str(p),sha256=hashlib.file_digest(p.open('rb'),'sha256').hexdigest()) for p in paths])
+  table('identities',[dict(arm=arm,path=str(p)) for p in paths])
   for p in paths[2:]:packed('differential-artifacts/'+p.name,p.read_bytes())
   print('4096 pairs, 32 four-CPU rounds, zero differences',flush=True)
  packed('runner.py',Path(__file__).read_bytes())

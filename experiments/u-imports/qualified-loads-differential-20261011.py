@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Replay the canonical valid-memory oracle on the repaired verifier."""
-import csv,hashlib,importlib.util,io
+import csv,importlib.util,io
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 RAW=ROOT/'results/u-qualified-loads-20261011'
@@ -29,9 +29,9 @@ previous=[]
 if identity_path.exists():
  with identity_path.open() as f:previous=[r for r in csv.DictReader(f) if r['arm']!='differential']
 with identity_path.open('w',newline='') as f:
- w=csv.DictWriter(f,fieldnames=['arm','path','sha256'],lineterminator='\n');w.writeheader();w.writerows(previous)
+ w=csv.DictWriter(f,fieldnames=['arm','path'],lineterminator='\n');w.writeheader();w.writerows(previous)
  for p in [image,native_image,old/'native',old/'bpf',old/'new.o',old/'retries/1841.bc']:
-  w.writerow(dict(arm='differential',path=str(p),sha256=hashlib.file_digest(p.open('rb'),'sha256').hexdigest()))
+  w.writerow(dict(arm='differential',path=str(p)))
 for name in ['native','bpf','new.o','retries/1841.bc']:
  h.packed(RAW/('differential-'+Path(name).name+'.gz'),(old/name).read_bytes())
 h.packed(RAW/'differential-runner.py.gz',Path(__file__).read_bytes())

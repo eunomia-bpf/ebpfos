@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Focused original-area instruction families; WK owns whole-image admission."""
-import csv,gzip,hashlib,importlib.util,io,json,re,sys
+import csv,gzip,importlib.util,io,json,re,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 BUILD=ROOT/'.build/u-percpu-area-effects'
@@ -34,8 +34,8 @@ def main():
    if p.is_file() and not p.is_symlink():pack(out/'artifacts'/folder.name/(p.name if p.name.endswith('.gz') else p.name+'.gz'),p.read_bytes())
  identities=[]
  for label,path in [('candidate_image',image),('candidate_vmlinux',ROOT/'.build/u-percpu-symbols/kernel/vmlinux'),('native_image',native),('matrix',BUILD/'matrix'),('loader',ROOT/'.build/u-gs-arithmetic/loader')]:
-  identities.append(dict(label=label,path=str(path),sha256=hashlib.file_digest(path.open('rb'),'sha256').hexdigest()))
- write('identities',identities,['label','path','sha256']);pack(out/'identities.json.gz',json.dumps(identities,indent=2).encode())
+  identities.append(dict(label=label,path=str(path)))
+ write('identities',identities,['label','path']);pack(out/'identities.json.gz',json.dumps(identities,indent=2).encode())
  commands=['/bin/busybox mkdir -p /sys','/bin/busybox mount -t sysfs sysfs /sys','cd /output','/matrix > matrix.txt 2>&1','echo $? > matrix.rc']
  for label in MODES:
   for suffix in ('.o','.fields','-bpf'):files.append((BUILD/(label+suffix),label+suffix))

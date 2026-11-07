@@ -6,7 +6,7 @@
 #include "llvm/Passes/PassBuilder.h"
 #include "llvm/Passes/PassPlugin.h"
 #include "llvm/Support/FileSystem.h"
-#include "llvm/Support/MD5.h"
+#include "llvm/Support/Path.h"
 #include "llvm/Support/MemoryBuffer.h"
 #include "llvm/Transforms/Utils/Cloning.h"
 #include <cstdlib>
@@ -24,7 +24,9 @@ static void snapshot(Module &source, StringRef directory, StringRef arm, StringR
   pipeline.run(*module, modules);
   if (verifyModule(*module, &errs())) report_fatal_error("invalid optimized diagnostic source snapshot");
   std::error_code error;
-  raw_fd_ostream out((directory + "/" + arm + "-" + suffix + ".bc").str(), error);
+  auto path = (directory + "/" + arm + "/" + suffix + ".bc").str();
+  sys::fs::create_directories(sys::path::parent_path(path));
+  raw_fd_ostream out(path, error);
   if (error) report_fatal_error(Twine(error.message()));
   WriteBitcodeToFile(*module, out);
 }
@@ -40,8 +42,7 @@ struct Snapshots : PassInfoMixin<Snapshots> {
     for (auto name : names)
       if (auto *function = module.getFunction(name.trim())) selected |= !function->isDeclaration();
     if (!selected) return PreservedAnalyses::all();
-    MD5 digest; digest.update(module.getModuleIdentifier()); MD5::MD5Result result; digest.final(result);
-    SmallString<32> suffix; MD5::stringifyResult(result, suffix);
+    auto suffix = sys::path::relative_path(module.getModuleIdentifier());
     snapshot(module, directory, "control", suffix);
     auto typed = CloneModule(module); unsigned count = ebpfos::carrySourceReturnTypes(*typed);
     snapshot(*typed, directory, "typed", suffix);

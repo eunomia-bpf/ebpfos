@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Matched sched_yield syscall spans on two unchanged resident compiled copies."""
 from pathlib import Path
-import argparse,datetime,gzip,hashlib,importlib.util,json,shutil,subprocess,sys,zipfile
+import argparse,datetime,gzip,importlib.util,json,shutil,subprocess,sys,zipfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 ARMS=['active-forward','sham-forward','sham-reverse','active-reverse','observed-forward']
 IMAGE=ROOT/'results/rt-cpu-arrivals-20261017-01/execution-image/bzImage'
@@ -33,7 +33,7 @@ def prepare():
  (w/'sample-plan.json').write_text(json.dumps([dict(function='do_sched_yield',slot=0,result_bits=0,scalar_differential=False)]))
  identities=[]
  for role,p in [('image',IMAGE),('native-BTF',IMAGE.with_name('vmlinux')),('source-final',SOURCE/'component-final.bc'),*[(n,w/n)for n in ['controller','manager.o','observer.o','component.o','fields.tsv','site.json']]]:
-  identities.append(dict(role=role,path=str(p.relative_to(ROOT)),bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest()))
+  identities.append(dict(role=role,path=str(p.relative_to(ROOT)),bytes=p.stat().st_size))
  packed(r/'identities.json.gz',json.dumps(identities).encode())
  with zipfile.ZipFile(r/'replay-inputs.zip','w',compression=zipfile.ZIP_DEFLATED,compresslevel=6)as z:
   for p in sorted(w.rglob('*')):

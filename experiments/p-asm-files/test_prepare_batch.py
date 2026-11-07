@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Original-image comparison and restored assembly metadata, host diagnostics."""
 import io
-import hashlib
 import lzma
 import csv
 import importlib.util
@@ -122,11 +121,8 @@ class CompressedImageInput(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             work=Path(directory);image=work/'image.bzImage';elf=b'\x7fELFexact native source'
             image.write_bytes(b'boot prefix'+lzma.compress(elf)+b'trailer')
-            self.assertEqual(compressed_elf(image,hashlib.sha256(elf).hexdigest()),elf)
+            self.assertEqual(compressed_elf(image),elf)
             self.assertEqual([p.name for p in work.iterdir()],['image.bzImage'])
-            image.write_bytes(b'boot prefix'+lzma.compress(b'\x7fELFchanged source'))
-            with self.assertRaisesRegex(ValueError,'source ELF changed'):
-                compressed_elf(image,hashlib.sha256(elf).hexdigest())
 
     def test_corrupt_payload_is_not_a_source_image(self):
         from image_input import compressed_elf

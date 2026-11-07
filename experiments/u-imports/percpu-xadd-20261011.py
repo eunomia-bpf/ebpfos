@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Focused GS XADD control; WK alone measures whole-image admission."""
-import csv,gzip,hashlib,importlib.util,io,json,re,shlex,subprocess,sys,tarfile
+import csv,gzip,importlib.util,io,json,re,shlex,subprocess,sys,tarfile
 from pathlib import Path
 R=Path(__file__).resolve().parents[2];B=R/'.build/u-gs-xadd';T=B/'tools';K=B/'kernel'
 C=Path('/workspaces/canonical/20261006-2d3e88d9f');RAW=R/'results/u-percpu-xadd-20261011'
@@ -97,7 +97,7 @@ def finalize():
  table('machine',[dict(operation='native GS XADD',instructions=len(xadds),locked=0,source_widths='32;64',raw=str(RAW.relative_to(R)))])
  print('DIFFERENTIAL 1024 pairs, zero differences',flush=True)
  paths=[K/'arch/x86/boot/bzImage',K/'vmlinux',K/'.config',C/'image.bzImage',T/'kop-bindings.so',T/'assembly.so',T/'field-tool',B/'source.bc',B/'source.o',B/'source.fields',B/'matrix',B/'bpf',B/'native',B/'kernel-source/tools/lib/bpf/libbpf.a']
- table('identities',[dict(path=str(p),sha256=hashlib.file_digest(p.open('rb'),'sha256').hexdigest()) for p in paths])
+ table('identities',[dict(path=str(p)) for p in paths])
  for p in [Path(__file__),R/'kernel/kernel/ebpfos/percpu_xadd.c',B/'build-kernel.py',B/'build-tools.py',B/'kernel-commands.json',B/'tools-commands.json',B/'kernel-complete.json']:
   pack('recipe/'+p.name,p.read_bytes())
  for n in ['kernel-build','config']:pack('recipe/'+n+'.log',gzip.open(B/(n+'.log.gz')).read())

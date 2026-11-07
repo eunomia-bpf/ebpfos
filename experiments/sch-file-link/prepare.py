@@ -3,7 +3,6 @@
 import argparse
 import csv
 import gzip
-import hashlib
 import json
 import subprocess
 import sys
@@ -78,7 +77,7 @@ def main():
             if data is not None:
                 (units / (str(index) + '.bc')).write_bytes(data)
                 retained.append(dict(function=name, id=index, module='kernel/sched',
-                                     status='retained', ir_sha256=hashlib.sha256(data).hexdigest()))
+                                     status='retained'))
         records.append(record)
     (out / 'source-members.json.gz').write_bytes(gzip.compress(json.dumps(records).encode(), mtime=0))
     manifest = work / 'manifest.json.gz'

@@ -20,7 +20,7 @@ def main():
     images=set();outputs=defaultdict(set);policy={}
     for command in sorted(a.raw.rglob('*-command.json.gz')):
         arm=command.name.removesuffix('-command.json.gz');base=command.parent/arm;group=str(command.parent.relative_to(a.raw));scope='initial-counter'if group.startswith('initial-counter-attempt/')else'primary';key=dict(scope=scope,group=group,arm=arm)
-        cmd=json.loads(text(command));images.add(cmd['image_sha256']);assert '-enable-kvm'in cmd['argv']
+        cmd=json.loads(text(command));images.add(cmd['argv'][cmd['argv'].index('-kernel')+1]);assert '-enable-kvm'in cmd['argv']
         s=json.loads(text(base/'summary.json.gz'));assert int(text(base/'controller.rc.gz'))==s['errors']==0 and s['functions']==1 and bool(s['native'])==arm.startswith('native')
         assert [text(base/('clock-'+part+'.gz')).strip()for part in ['before','after']]==['tsc','tsc']
         patches=rows(base/'entry-bytes.csv.gz');assert all(r['matched']=='1'and None not in r for r in patches)
@@ -111,7 +111,7 @@ def main():
     checks=[dict(identity,observations=count)for identity,count in repeated.items()]
     for cat,suffix,data in [('safety','completions',complete),('safety','checks',checks),('safety','cases',cases),('safety','admissions',admissions),('coverage','policies',coverage),('coverage','decisions',decisions),('coverage','counter-attempts',counter_attempts),('coverage','hits',hits),('coverage','attachments',attachments),('coverage','misses',misses),('overhead','workloads',jobs),('overhead','case-ratios',ratios),('overhead','job-ratios',job_ratios),('switching','requests',requests),('switching','loads',loads),('switching','overlap',request_io)]:write(HERE/cat/('proc-'+suffix+'.csv'),data)
     primary=[r for r in cases if r['scope']=='primary']
-    print(json.dumps(dict(image_sha256=next(iter(images)),completions=complete,jobs=len(jobs),primary_jobs=sum(r['scope']=='primary'for r in jobs),cases=len(cases),attempts=sum(int(r['attempts'])for r in cases),primary_attempts=sum(int(r['attempts'])for r in primary),primary_successes=sum(int(r['successes'])for r in primary),entry_checks=sum(r['entry_checks']for r in complete),policies=coverage,counter_attempts=counter_attempts,primary_decisions=sum(r['calls']for r in decisions),upper_bit_returns=sum(r['calls']for r in decisions if r['upper_bits_present']),overlapping_primary_requests=sum(r['overlapping_case_loops']>0 for r in request_io if r['scope']=='primary'),primary_loaded_requests=sum(r['scope']=='primary'for r in request_io),ratios=ratios,job_ratios=job_ratios,observer_misses=misses),indent=2))
+    print(json.dumps(dict(completions=complete,jobs=len(jobs),primary_jobs=sum(r['scope']=='primary'for r in jobs),cases=len(cases),attempts=sum(int(r['attempts'])for r in cases),primary_attempts=sum(int(r['attempts'])for r in primary),primary_successes=sum(int(r['successes'])for r in primary),entry_checks=sum(r['entry_checks']for r in complete),policies=coverage,counter_attempts=counter_attempts,primary_decisions=sum(r['calls']for r in decisions),upper_bit_returns=sum(r['calls']for r in decisions if r['upper_bits_present']),overlapping_primary_requests=sum(r['overlapping_case_loops']>0 for r in request_io if r['scope']=='primary'),primary_loaded_requests=sum(r['scope']=='primary'for r in request_io),ratios=ratios,job_ratios=job_ratios,observer_misses=misses),indent=2))
 
 
 if __name__=='__main__':main()

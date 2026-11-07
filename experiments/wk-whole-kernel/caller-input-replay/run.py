@@ -2,11 +2,10 @@
 """Replay only changed diagnostic callers around retained compiled globals."""
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
-import argparse,csv,datetime,gzip,hashlib,json,os,shlex,subprocess,sys,zipfile
+import argparse,csv,datetime,gzip,json,os,shlex,subprocess,sys,zipfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent))
 import run as runner
-from cache import Cache
 SOURCE=ROOT/'results/wk-open-image-20261017T055349Z'
 TOOLS=ROOT/'.build/wk-whole-kernel/wk-open-image-20261017T055349Z'
 IMAGE=Path('/workspaces/canonical/wk-live-20261017/runtime358/image')
@@ -25,9 +24,9 @@ def table(name,rows):
 
 def configure(raw):
  runner.KERNEL_BUILD=IMAGE;runner.BPF_CPU='v4'
- runner.CACHE=Cache(ROOT/'results/wk-cache',raw)
+
  identity=json.loads(gzip.decompress((SOURCE/'identity.json.gz').read_bytes()))
- runner.CACHE.context=dict(identity['input'])
+
  return identity
 
 def command(raw,label,argv,inputs,outputs,env=None,dependencies=()):
@@ -91,9 +90,9 @@ reused. Analysis/CSV are pushed before raw or owned rebuildable inputs retire.
   fields=SOURCE/'batches'/f'{int(r["batch"]):04d}'/'link'/str(index)/'field-authority.tsv.gz'
   for n in (index*2,index*2+1):pack(raw/'link'/str(n)/'field-authority.tsv.gz',gzip.decompress(fields.read_bytes()))
   same=(w/'before.o').read_bytes()==(w/'after.o').read_bytes()
-  return dict(id=index,function=r['function'],batch=r['batch'],unchanged_source_definitions=len(names),caller_object_changed=not same,source_sha256=hashlib.sha256(unit.read_bytes()).hexdigest())
+  return dict(id=index,function=r['function'],batch=r['batch'],unchanged_source_definitions=len(names),caller_object_changed=not same)
  with ThreadPoolExecutor(max_workers=4)as pool:measured=list(pool.map(one,rows))
- table('host-controls',measured);s.update(phase='callers prepared; original globals unchanged; KVM pending',changed_callers=sum(r['caller_object_changed']for r in measured));STATE.write_text(json.dumps(s));runner.CACHE.snapshot();print(json.dumps(s),flush=True)
+ table('host-controls',measured);s.update(phase='callers prepared; original globals unchanged; KVM pending',changed_callers=sum(r['caller_object_changed']for r in measured));STATE.write_text(json.dumps(s));print(json.dumps(s),flush=True)
 
 def verify():
  s=json.loads(STATE.read_text());raw=Path(s['raw']);configure(raw)

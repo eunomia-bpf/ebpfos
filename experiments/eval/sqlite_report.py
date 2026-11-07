@@ -20,15 +20,15 @@ def main():
     for command in sorted(a.raw.rglob('*-command.json.gz')):
         arm = command.name.removesuffix('-command.json.gz'); root = command.parent/arm
         key = dict(group=str(command.parent.relative_to(a.raw)), arm=arm)
-        image = json.loads(text(command))['image_sha256']; rc = int(text(root/'controller.rc.gz'))
+        image = json.loads(text(command))['image']; rc = int(text(root/'controller.rc.gz'))
         if 'initial-default-wal' in command.parts:
             assert rc == 8 and 'database is locked' in text(root/'controller.log.gz')
-            outcomes.append(dict(**key, status='native-default-wal-refused', controller_rc=rc, candidate_functions=len(rows(root/'coverage.csv.gz')), installed_entries=0, entry_checks=0, image_sha256=image))
+            outcomes.append(dict(**key, status='native-default-wal-refused', controller_rc=rc, candidate_functions=len(rows(root/'coverage.csv.gz')), installed_entries=0, entry_checks=0))
             continue
         s = json.loads(text(root/'summary.json.gz')); assert rc == s['errors'] == 0
         assert [text(root/('clock-'+phase+'.gz')).strip() for phase in ['before', 'after']] == ['tsc', 'tsc']
         bs = rows(root/'entry-bytes.csv.gz'); assert all(r['matched']=='1' for r in bs)
-        outcomes.append(dict(**key, status='complete', controller_rc=rc, candidate_functions=s['functions'], installed_entries=0 if s['native'] else s['functions'], entry_checks=len(bs), image_sha256=image))
+        outcomes.append(dict(**key, status='complete', controller_rc=rc, candidate_functions=s['functions'], installed_entries=0 if s['native'] else s['functions'], entry_checks=len(bs)))
         for r in rows(root/'checks.csv.gz'):
             assert r['passed']=='1', (root,r)
             if not r['check'].startswith('read-native'): checks.append(dict(**key, **r))
@@ -105,7 +105,7 @@ def main():
                 if int(r['calls']) or name=='is_mergeable_anon_vma': calls.append(dict(**key,**r))
             for r in rows(root/'hits.csv.gz'):
                 if r['function']=='is_mergeable_anon_vma': calls.append(dict(**key,sequence='phase-'+r['phase']+'-cpu-'+r['cpu'],active_version='',observed_version=r['version'],function=r['function'],before='',after='',calls=r['entries'],lookup_rc=''))
-    assert len({r['image_sha256'] for r in outcomes})==1
+    assert len({r['image'] for r in outcomes})==1
     assert all(len(v)==1 for v in hashes.values()) and all(len(v)==1 for v in outputs.values())
     benefit=[]
     for group in sorted({r['group'] for r in batches}):

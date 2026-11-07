@@ -2,7 +2,7 @@
 """Read the paired KVM records; preserve independent globals and load stops."""
 from pathlib import Path
 from collections import Counter
-import csv,gzip,hashlib,json,sys,tarfile
+import csv,gzip,json,sys,tarfile
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent))
 from report import cause,owner

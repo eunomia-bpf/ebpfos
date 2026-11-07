@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Archive this scoped tool closure; retire only pushed WK rebuildables."""
 from pathlib import Path
-import argparse,csv,gzip,hashlib,importlib.util,json,shutil,subprocess,tempfile,zipfile
+import argparse,csv,gzip,importlib.util,json,shutil,subprocess,tempfile,zipfile
 HERE=Path(__file__).resolve().parent;ROOT=HERE.parents[2]
 STATE=ROOT/'.build/wk-whole-kernel/caller-input-current.json'
 
@@ -79,7 +79,7 @@ def compress(s,raw,build):
   if target.exists():assert gzip.decompress(target.read_bytes())==data
   else:target.write_bytes(packed)
   assert gzip.decompress(target.read_bytes())==data
-  records.append(dict(path=str(p.relative_to(raw)),source_bytes=len(data),compressed_bytes=target.stat().st_size,sha256=hashlib.sha256(data).hexdigest(),readback_equal=True))
+  records.append(dict(path=str(p.relative_to(raw)),source_bytes=len(data),compressed_bytes=target.stat().st_size,readback_equal=True))
   p.unlink()
  table('compression-readback',records);print(json.dumps(dict(compressed_files=len(records),source_bytes=sum(r['source_bytes']for r in records))))
 

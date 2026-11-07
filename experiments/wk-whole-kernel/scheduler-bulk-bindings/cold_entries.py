@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Attribute the existing whole-set cold refusal without publishing an entry."""
 from pathlib import Path
-import argparse,csv,gzip,hashlib,json,shutil,sys
+import argparse,csv,gzip,json,shutil,sys
 ROOT=Path(__file__).resolve().parents[3];HERE=Path(__file__).resolve().parent
 STATE=ROOT/'.build/wk-whole-kernel/scheduler-bulk-bindings-current.json'
 P=ROOT/'.build/p-native-binding-bulk-20261014/string-contracts/entry-intake/slot-coalesce/binding-frontier'
@@ -10,7 +10,7 @@ def prepare():
  items={'controller':P/'runtime/controller','component.o':P/'component/component.o','fields.tsv':P/'component/fields.tsv','manager.o':P/'runtime/function_entries.bpf.o','observer.o':P/'runtime/function_entries_observe.bpf.o'}
  identities=[]
  for n,p in items.items():
-  target=w/n;shutil.copyfile(p,target);identities.append(dict(role=n,source=str(p.relative_to(ROOT)),bytes=target.stat().st_size,sha256=hashlib.sha256(target.read_bytes()).hexdigest()))
+  target=w/n;shutil.copyfile(p,target);identities.append(dict(role=n,source=str(p.relative_to(ROOT)),bytes=target.stat().st_size))
  rows=json.loads((P/'component/entry-sites.json').read_text())['entries'];assert len(rows)==18
  for i,r in enumerate(rows):(w/('plan-'+str(i)+'.json')).write_text(json.dumps(dict(entries=[r])))
  (w/'plans.json').write_text(json.dumps(rows))

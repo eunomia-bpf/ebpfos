@@ -12,11 +12,11 @@ def main():
  for command_path in sorted(raw.rglob('*-command.json.gz')):
   arm=command_path.name.removesuffix('-command.json.gz');root=command_path.parent/arm;group=str(command_path.parent.relative_to(raw));command=json.loads(text(command_path));summary=root/'summary.json.gz';rcfile=root/'controller.rc.gz';rc=int(text(rcfile))if rcfile.exists()else'';ram=int(command['argv'][command['argv'].index('-m')+1]);key=dict(group=group,arm=arm,guest_memory_mib=ram)
   if not summary.exists():
-   complete.append(dict(**key,status='incomplete',controller_rc=rc,bindings='',native='',errors='',entry_checks=0,clock='',image_sha256=command['image_sha256']));continue
+   complete.append(dict(**key,status='incomplete',controller_rc=rc,bindings='',native='',errors='',entry_checks=0,clock=''));continue
   s=json.loads(text(summary));ok=rc==0 and s['errors']==0;key['bindings']=s['functions'];status='complete'if ok else'controller-failed'
   clocks=[text(root/('clock-'+phase+'.gz')).strip()for phase in ['before','after']];assert clocks==['tsc','tsc']
   byte_rows=rows(root/'entry-bytes.csv.gz');assert all(r['matched']=='1'for r in byte_rows)
-  complete.append(dict(group=group,arm=arm,guest_memory_mib=ram,status=status,controller_rc=rc,bindings=s['functions'],native=s['native'],errors=s['errors'],entry_checks=len(byte_rows),clock='tsc',image_sha256=command['image_sha256']))
+  complete.append(dict(group=group,arm=arm,guest_memory_mib=ram,status=status,controller_rc=rc,bindings=s['functions'],native=s['native'],errors=s['errors'],entry_checks=len(byte_rows),clock='tsc'))
   for r in rows(root/'checks.csv.gz'):
    if ok:assert r['passed']=='1',(root,r)
    if not r['check'].startswith('read-native'):checks.append(dict(**key,guest_status=status,**r))

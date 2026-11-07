@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Focused GS instruction-family and two canonical bodies; WK owns full runs."""
-import csv,gzip,hashlib,importlib.util,io,json,re,sys
+import csv,gzip,importlib.util,io,json,re,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 BUILD=ROOT/'.build/u-gs-arithmetic'
@@ -38,7 +38,7 @@ def main():
                  ('config',IMAGE/'.config'),('canonical_image',CANONICAL/'image.bzImage'),
                  ('canonical_ir',CANONICAL/'linked-ir.bc'),('libbpf',ROOT/'.build/u-gs-field-updates/libbpf/libbpf.a'),
                  ('pahole',ROOT/'.build/pahole-globals/build/pahole')]:
-  identities[label]=dict(path=str(p),sha256=hashlib.file_digest(p.open('rb'),'sha256').hexdigest())
+  identities[label]=dict(path=str(p))
  pack(out/'identity.json.gz',json.dumps(identities,indent=2).encode());pack(out/'config.gz',(IMAGE/'.config').read_bytes())
  candidate=helper.guest('candidate-'+tag,IMAGE/'arch/x86/boot/bzImage',
   '/bin/busybox mkdir -p /sys\n/bin/busybox mount -t sysfs sysfs /sys\ncd /output\n/matrix > matrix.txt 2>&1\necho $? > matrix.rc\n/bpf /source.o /source.fields > execution.csv 2> execution.stderr\necho $? > execution.rc',

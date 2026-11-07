@@ -23,13 +23,13 @@ def main():
  for armroot in sorted(raw.rglob('controller.rc.gz')):
   root=armroot.parent;arm=root.name;group=str(root.parent.relative_to(raw));rc=int(text(armroot));summary=root/'summary.json.gz'
   if not summary.exists():
-   complete.append(dict(group=group,arm=arm,controller_rc=rc,bindings='',native='',errors='',entry_byte_checks=0,clock='',image_sha256=''));assert rc!=0
+   complete.append(dict(group=group,arm=arm,controller_rc=rc,bindings='',native='',errors='',entry_byte_checks=0,clock=''));assert rc!=0
    loads.extend(dict(group=group,arm=arm,bindings=1,**r)for r in rows(root/'loads.csv.gz'));continue
   s=json.loads(text(summary));assert rc==0 and s['errors']==0,(root,s)
   clocks=[text(root/('clock-'+phase+'.gz')).strip()for phase in ['before','after']];assert clocks==['tsc','tsc']
   byte_rows=rows(root/'entry-bytes.csv.gz');assert all(r['matched']=='1'for r in byte_rows)
   key=dict(group=group,arm=arm,bindings=s['functions']);command=json.loads(text(root.parent/(arm+'-command.json.gz')))
-  complete.append(dict(group=group,arm=arm,controller_rc=rc,bindings=s['functions'],native=s['native'],errors=s['errors'],entry_byte_checks=len(byte_rows),clock='tsc',image_sha256=command['image_sha256']))
+  complete.append(dict(group=group,arm=arm,controller_rc=rc,bindings=s['functions'],native=s['native'],errors=s['errors'],entry_byte_checks=len(byte_rows),clock='tsc'))
   for r in rows(root/'checks.csv.gz'):
    assert r['passed']=='1',(root,r)
    if not r['check'].startswith('read-native'):checks.append(dict(**key,**r))

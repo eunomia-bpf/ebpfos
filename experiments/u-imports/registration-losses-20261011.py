@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Recompile only WK's four new U registration losses; no full run."""
-import csv,gzip,hashlib,importlib.util,io,json,subprocess,sys
+import csv,gzip,importlib.util,io,json,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 BUILD=ROOT/'.build/u-registration-losses'
@@ -32,7 +32,7 @@ def main():
   prepared=BUILD/('prepared-'+label);work=BUILD/('compile-'+label);work.mkdir(exist_ok=True)
   run(label+'-prepare',[ROOT/'.build/u-percpu-symbols/units-tool','--input',source,'--out',prepared,'--prepare'])
   stage,diag,obj=wk.lower(tools,prepared/'linked.bc',work,RAW/'compile'/label)
-  row=dict(function=name,source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),stage=stage,diagnostic=diag[-1200:],load_rc='',verifier_message='');rows.append(row)
+  row=dict(function=name,stage=stage,diagnostic=diag[-1200:],load_rc='',verifier_message='');rows.append(row)
   print(name,stage,diag[-800:],flush=True)
   if not obj:continue
   bc=BUILD/(label+'-driver.bc')
@@ -58,7 +58,7 @@ def main():
   row['verifier_message']='; '.join(l for l in log.splitlines() if any(x in l for x in ['processed ','safe for any','Validating ','invalid ','not registered','access ','Caller passes','R1 type=']))
   print(row['function'],measured,row['verifier_message'],flush=True)
  write('selected',rows)
- identities=[dict(path=str(p),sha256=hashlib.file_digest(p.open('rb'),'sha256').hexdigest()) for p in [image,KERNEL/'vmlinux',tools/'loader',tools/'driver',tools/'field-tool']]
+ identities=[dict(path=str(p)) for p in [image,KERNEL/'vmlinux',tools/'loader',tools/'driver',tools/'field-tool']]
  write('identities',identities)
 
  # Reuse the existing exact-width instruction family, resolved against this image.

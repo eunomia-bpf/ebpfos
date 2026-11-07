@@ -6,7 +6,6 @@ from tools.common import run_logged
 from tools import toolchain
 import argparse
 from collections import Counter, defaultdict, deque
-from contextlib import ExitStack
 import csv
 import gzip
 import json
@@ -228,10 +227,9 @@ def main():
         writer.writerows(rows)
     assert args.csv.stat().st_size <= 1000000, 'extract exceeds report limit'
     summary['machine_edges'] = len(native)
-    with ExitStack() as hash_inputs:
-        summary['inputs'] = {name: dict(path=str(path.resolve()))
-                             for name, path in [('ir', args.ir), ('inventory', args.inventory),
-                                                *([('image', args.image)] if args.image else [])]}
+    summary['inputs'] = {name: dict(path=str(path.resolve()))
+                         for name, path in [('ir', args.ir), ('inventory', args.inventory),
+                                            *([('image', args.image)] if args.image else [])]}
     summary['kvm_runs'] = 0
     (out/'summary.json').write_text(json.dumps(summary, indent=2) + '\n')
     for relative in ['tools/componentizer/discovery/binding_domains.py', 'tools/componentizer/binding_domains.cpp']:

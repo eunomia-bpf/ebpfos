@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Focused opcode-family KVM control. WK owns full-image admission."""
-import gzip,hashlib,importlib.util,json,sys
+import gzip,importlib.util,json,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 BUILD=ROOT/'.build/u-locked-byte'
@@ -39,7 +39,7 @@ def main():
  for label,p in [('candidate_image',IMAGE/'arch/x86/boot/bzImage'),('candidate_btf',IMAGE/'vmlinux'),
                  ('config',IMAGE/'.config'),('canonical_image',CANONICAL/'image.bzImage'),
                  ('canonical_ir',CANONICAL/'linked-ir.bc'),('libbpf',BUILD/'libbpf/libbpf.a')]:
-  identities[label]=dict(path=str(p),sha256=hashlib.file_digest(p.open('rb'),'sha256').hexdigest())
+  identities[label]=dict(path=str(p))
  pack(RAW/'identity.json.gz',json.dumps(identities,indent=2).encode())
  candidate=helper.guest('candidate',IMAGE/'arch/x86/boot/bzImage',
   '/bin/busybox mkdir -p /sys\n/bin/busybox mount -t sysfs sysfs /sys\ncd /output\n/matrix > matrix.txt 2>&1\necho MATRIX_RC=$?\n/bpf /store.o /store.fields > execution.csv 2> execution.stderr\necho EXECUTION_RC=$?',

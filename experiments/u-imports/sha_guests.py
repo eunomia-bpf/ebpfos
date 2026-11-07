@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Scoped SHA execution diagnostic; expects the C++-prepared binaries/objects."""
-import argparse, hashlib, importlib.util, json, re, tarfile
+import argparse, importlib.util, json, re, tarfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -45,8 +45,8 @@ def main():
     for logs in (admission,native,bpf): assert logs['cpus.log'].strip()=='4'
     result=dict(cases=rows, matched=len(rows), stock_global=admission['global-1.log'],
         stock_verifier={n:admission[n+'-verifier.log'] for n in ('static-1','static-2','global-1')},
-        images={str(image):hashlib.sha256(image.read_bytes()).hexdigest() for image in (a.canonical,a.l1)},
-        objects={n:hashlib.sha256(v.read_bytes()).hexdigest() for n,v in files.items()})
+        images={str(image):str((image).resolve()) for image in (a.canonical,a.l1)},
+        objects={n:str((v).resolve()) for n,v in files.items()})
     (out/'sha-summary.json').write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:v for k,v in result.items() if k not in ('cases','stock_verifier')},indent=2))
 if __name__=='__main__': main()

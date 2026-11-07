@@ -5,7 +5,6 @@ Experiment harness only: cpufeatures.h quotes the names printed by the
 kernel's /proc/cpuinfo. An unnamed feature is deliberately left unknown.
 """
 import argparse
-import hashlib
 from pathlib import Path
 import re
 
@@ -44,7 +43,7 @@ def main():
     if not names:
         raise ValueError("no named x86 feature bits in pinned header")
     lines = ["# x86 feature and bug bits named by pinned cpufeatures.h and reported by four guest CPUs",
-             "# image_sha256=" + hashlib.sha256(args.image.read_bytes()).hexdigest(),
+             "# image=" + str((args.image).resolve()),
              "# cpu_count=4", "117\t1\tALWAYS"]
     lines += [f"{bit}\t{int(name in flags[0])}\t{name}"
               for bit, name in sorted(names.items()) if bit != 117]
