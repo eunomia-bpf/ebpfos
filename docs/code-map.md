@@ -26,7 +26,7 @@ than a second source of module ownership.
 | Extract and assemble source-function units | [tools/componentizer/whole_kernel/batch_units.cpp](../tools/componentizer/whole_kernel/batch_units.cpp) |
 | Lower x86 inline assembly and KOperations | [tools/componentizer/plan/x86_ir_pass.cpp](../tools/componentizer/plan/x86_ir_pass.cpp) |
 | Bind KOperations to the selected image | [tools/componentizer/idioms/koperation_bindings.cpp](../tools/componentizer/idioms/koperation_bindings.cpp) |
-| Carry BTF types and source object layouts | [tools/componentizer/btf_type_pass.cpp](../tools/componentizer/btf_type_pass.cpp) |
+| Carry BTF types and source object layouts | [tools/componentizer/btf_type_pass.cpp](../tools/componentizer/btf_type_pass.cpp), [late type names](../tools/componentizer/btf/type_names.h) |
 | Preserve original C return types | [tools/componentizer/source_return_types.cpp](../tools/componentizer/source_return_types.cpp) |
 | Discover typed operation-table owners | [tools/componentizer/discovery/operations_owners.cpp](../tools/componentizer/discovery/operations_owners.cpp) |
 | Derive source binding domains | [tools/componentizer/binding_domains.cpp](../tools/componentizer/binding_domains.cpp) |

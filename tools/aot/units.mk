@@ -18,9 +18,6 @@ MODULES := $(T)/inputs/source-modules.json
 TOOLS := $(wildcard $(C)/*.so) $(C)/bpf-codegen
 # The assembler selects alternatives from the native image's captured features.
 FEATURES := $(wildcard $(T)/inputs/feature-bits.tsv)
-# Lowering records Native BTF type IDs (ebpfos.btf.pointee), so a unit
-# depends on the Native BTF section; tree.mk replaces it only when it changes.
-NATIVE_BTF := $(wildcard $(T)/inputs/native.btf)
 SOURCES := $(wildcard $(T)/src/*.bc)
 RESULTS := $(patsubst $(T)/src/%.bc,$(T)/units/%/result.json,$(SOURCES))
 
@@ -40,7 +37,7 @@ $(T)/src/index.json: $(T)/inputs/linked-ir.bc $(MODULES) $(C)/units
 	$(PYTHON) -m tools.aot.extract_units --tree $(T) --units-tool $(C)/units --native $(NATIVE) --modules $(MODULES)
 	touch $@
 
-$(T)/units/%/result.json: $(T)/src/%.bc $(TOOLS) $(FEATURES) $(NATIVE_BTF)
+$(T)/units/%/result.json: $(T)/src/%.bc $(TOOLS) $(FEATURES)
 	@$(PYTHON) -m tools.aot.lower_unit --compiler $(C) --native $(NATIVE) --source $< --unit $(@D)
 
 $(T)/units/compilation.json: $(RESULTS) $(T)/src/index.json

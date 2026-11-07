@@ -6,6 +6,7 @@
 #include "../componentizer/sections/native_sections.h"
 #include "../componentizer/native_import_names.h"
 #include "native_cursor_abi.h"
+#include "../componentizer/btf/type_names.h"
 #include "native_result_abi.h"
 #include "native_symbol_abi.h"
 #include "source_imports.h"
@@ -117,7 +118,8 @@ static Function *retainRegisterEntries(Module &module, Function &root, bool nati
 static std::unique_ptr<Module> packageModule(std::unique_ptr<Module> module,
     StringRef function, bool nativeEntry, StringRef nativeSection,
     const std::set<std::string> &native, StringRef objectSource,
-    const json::Object *providers, bool refreshImports = false, bool *unchanged = nullptr) {
+    const json::Object *providers, bool refreshImports = false, bool *unchanged = nullptr, ebpfos::TypeNames *types = nullptr) {
+  bool rebound = types && ebpfos::typeNames(*module,*types,true);
   auto *root = module->getFunction(function);
   // A retained admission object can supply already compiled callees. Its old
   // build-only caller is regenerated after all physical ABI restoration.
@@ -157,17 +159,20 @@ static std::unique_ptr<Module> packageModule(std::unique_ptr<Module> module,
     if (!source) { diagnostic.print("AOT source provider", errs()); return nullptr; }
     auto *units = providers ? providers->getObject("units") : nullptr;
     auto *unit = units ? units->getArray(name) : nullptr;
-    if (!unit) return source;
+    if (!unit) {
+      if (types) ebpfos::typeNames(*source,*types,true);
+      return source;
+    }
     SmallString<256> original(*providers->getString("source_root"));
     sys::path::append(original, *(*unit)[0].getAsString(), "source.bc");
     auto section = (*unit)[1].getAsString();
     return packageModule(std::move(source), name, bool(section), section.value_or(""),
                          native, sys::fs::exists(original) ? StringRef(original) : StringRef(),
-                         nullptr);
+                         nullptr, false, nullptr, types);
   };
   if (!aot::linkSourceImports(*module, providers, native, &imported, objectSource,
                               loadProvider)) return nullptr;
-  if (refreshImports && !imported) {
+  if (refreshImports && !imported && !rebound) {
     *unchanged = true;
     return module;
   }
@@ -277,6 +282,13 @@ static std::unique_ptr<Module> packageModule(std::unique_ptr<Module> module,
 }
 
 int main(int argc, char **argv) {
+  std::unique_ptr<ebpfos::BTF> typeImage;
+  std::unique_ptr<ebpfos::TypeNames> types;
+  if (argc >= 6 && StringRef(argv[1]) == "--type-btf") {
+    typeImage = std::make_unique<ebpfos::BTF>(argv[2]);
+    types = std::make_unique<ebpfos::TypeNames>(*typeImage);
+    argc -= 2; argv += 2;
+  }
   std::optional<json::Value> providers;
   std::set<std::string> native;
   std::string nativeNames, objectSource;
@@ -377,7 +389,7 @@ int main(int argc, char **argv) {
   bool unchanged = false;
   module = packageModule(std::move(module), argv[2], nativeEntry, nativeSection,
                          native, objectSource, providers ? providers->getAsObject() : nullptr,
-                         refreshImports, &unchanged);
+                         refreshImports, &unchanged, types.get());
   if (!module) return 1;
   if (unchanged) return 3;
   std::error_code error;

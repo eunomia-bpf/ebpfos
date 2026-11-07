@@ -123,6 +123,9 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         default_symbols.write_text('\n'.join(sorted(native_functions))+'\n')
     previous = {row['id']: row for row in read_tiers(Path(reuse_prepared)/'preparation.csv')} if reuse_prepared else {}
     inputs = None
+    type_btf = Path(native).parent/'native.btf'
+    if not type_btf.is_file():
+        type_btf = Path(native)
 
     def native_entry(name):
         return (functions[name][0] if len(set(functions[name])) == 1 else '') if name in functions else None
@@ -179,7 +182,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
                 # completed module atomically, including an in-place refresh.
                 next_load = folder/'load.tmp.bc'
                 next_load.unlink(missing_ok=True)
-                command = [compiler,
+                command = [compiler, '--type-btf', type_btf,
                            *(['--imports', source_providers, source_symbols] if source_providers else []),
                            *(['--source-objects', original, source_symbols] if original.is_file() else []),
                            *(['--native-entry', functions[name][0]
@@ -261,7 +264,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         if native_symbols is None:
             native_symbols = default_symbols
         if compilation.is_file() and not reuse_lowered:
-            inputs = Inputs(census, native_symbols, providers, (compiler, codegen))
+            inputs = Inputs(census, native_symbols, providers, (compiler, codegen, type_btf))
     with thread_map(package, selected, jobs=jobs) as packaged:
         results = list(packaged)
     records = [dict(id=row['id'], function=row['function'],

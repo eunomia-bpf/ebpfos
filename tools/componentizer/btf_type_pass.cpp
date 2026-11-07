@@ -4,6 +4,7 @@
 // are not verifier provenance, allocation bounds, ownership or pointer trust.
 #include "btf_image_types.h"
 #include "btf/btf_debug_types.h"
+#include "btf/type_names.h"
 #include "native_set/call_witness.h"
 #include "native_set/call_sites.h"
 #include "native_set/source_boundary_calls.h"
@@ -2652,6 +2653,15 @@ struct PublicationArguments : PassInfoMixin<PublicationArguments> {
   }
 };
 
+struct RetainTypeNames : PassInfoMixin<RetainTypeNames> {
+  PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
+    ebpfos::BTF image(std::getenv("EBPFOS_TYPE_BTF"));
+    ebpfos::TypeNames types(image);
+    ebpfos::typeNames(module,types);
+    return PreservedAnalyses::none();
+  }
+};
+
 struct ScalarObjectWriters : PassInfoMixin<ScalarObjectWriters> {
   PreservedAnalyses run(Module &module,ModuleAnalysisManager &) {
     unsigned readers=component_link::lowerRecordRepresentationReaders(module);
@@ -2675,6 +2685,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
         else if (name=="ebpfos-native-global-reads")passes.addPass(NativeGlobalReads());
         else if (name=="ebpfos-btf-types")passes.addPass(TypeRecovery());
         else if (name=="ebpfos-btf-object-types")passes.addPass(TypeRecovery(true));
+        else if (name=="ebpfos-btf-type-names")passes.addPass(RetainTypeNames());
         else if (name=="ebpfos-btf-call-types")passes.addPass(CallTypes());
         else if (name=="ebpfos-btf-native-object-arguments")passes.addPass(NativeObjectArguments());
         else if (name=="ebpfos-scalar-object-writers")passes.addPass(ScalarObjectWriters());

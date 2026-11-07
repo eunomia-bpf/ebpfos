@@ -455,6 +455,7 @@ def test_packaging_bug_retains_diagnostics_without_publishing_partial_image(tmp_
 
 
 def test_boot_body_and_native_call_survive_packaging(tmp_path):
+    qualify_type_names(tmp_path/'type-names')
     # Direct calls, typed callback addresses and integer addresses share the
     # same NativeSet identity while keeping distinct relocation contracts.
     subprocess.run([build('native_set/test_compiler_imports.cpp'),
@@ -976,3 +977,54 @@ def test_empty_result_retires_previous_table_chunks(tmp_path, fieldnames):
     assert read_tiers(path) == []
     if fieldnames:
         assert path.read_text() == 'id,status\n'
+
+
+def qualify_type_names(work):
+    """Shift only BTF numbering; names and the packaged object stay equal."""
+    work.mkdir()
+    plugin = build('btf_type_pass.cpp', plugin=True)
+    packager = build('../aot/census_unit.cpp')
+    from tools import toolchain
+    import ctypes
+    btf = ctypes.CDLL('libbpf.so.1')
+    btf.btf__parse.argtypes = [ctypes.c_char_p, ctypes.c_void_p]
+    btf.btf__parse.restype = ctypes.c_void_p
+    btf.btf__find_by_name_kind.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_int]
+    btf.btf__free.argtypes = [ctypes.c_void_p]
+    source = work/'source.c'
+    source.write_text('struct sample { int value; struct sample *next; };\n'
+                      'int probe(struct sample *p) { return p->value; }\n')
+    ir = work/'source.ll'
+    subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-S', '-emit-llvm',
+                    source, '-o', ir], check=True)
+    named, numbers = [], []
+    for label, prefix in [('old', ''), ('new', 'struct unrelated { long pad; }; struct unrelated first;\n')]:
+        native_c, native = work/(label+'.c'), work/(label+'.o')
+        native_c.write_text(prefix+source.read_text())
+        subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-c', native_c, '-o', native], check=True)
+        data = btf.btf__parse(os.fsencode(native), None)
+        number = btf.btf__find_by_name_kind(data, b'sample', 4)
+        btf.btf__free(data)
+        assert number > 0
+        numbers.append(number)
+        text = ir.read_text().replace('ptr noundef', 'ptr noundef "ebpfos.btf.pointee"="'+str(number)+'"', 1)
+        # Exercise both ID operands of access metadata while preserving its offset.
+        text = re.sub(r'(load i32[^\n]+)', r'\1, !ebpfos.btf.access !1000000', text, count=1)
+        text += '!1000000 = !{i64 '+str(number)+', i64 0, i64 '+str(number)+'}\n'
+        original = work/(label+'.ll')
+        original.write_text(text)
+        symbolic = work/(label+'.bc')
+        subprocess.run(['opt-18', '-load-pass-plugin='+str(plugin),
+                        '-passes=ebpfos-btf-type-names,verify', original, '-o', symbolic],
+                       check=True, env={**os.environ, 'EBPFOS_TYPE_BTF': str(native)})
+        named.append(symbolic.read_bytes())
+        baseline, rebound = work/(label+'-baseline.bc'), work/(label+'-rebound.bc')
+        subprocess.run([packager, original, 'probe', baseline], check=True)
+        subprocess.run([packager, '--type-btf', native, symbolic, 'probe', rebound], check=True)
+        assert baseline.read_bytes() == rebound.read_bytes()
+        for path in (baseline, rebound):
+            subprocess.run(['llc-18', '-mtriple=bpf', '-filetype=obj', path,
+                            '-o', path.with_suffix('.o')], check=True)
+        assert baseline.with_suffix('.o').read_bytes() == rebound.with_suffix('.o').read_bytes()
+    assert numbers[0] != numbers[1]
+    assert named[0] == named[1]
