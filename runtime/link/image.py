@@ -8,6 +8,7 @@ import argparse
 import gzip
 import json
 import os
+import re
 import shutil
 from pathlib import Path
 import subprocess
@@ -309,8 +310,14 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
         objects.setdefault(path, []).append(entry)
     lines, tables = [], []
     runtime_files = {}
-    names = {path: f'object-{index}.o'+('.gz' if pack_objects else '')
-             for index, path in enumerate(objects)}
+    # A tree's objects sit in their units' folders (module_number). Names
+    # follow those units, so adding or removing one unit leaves the other
+    # names, and the export batches holding them, unchanged.
+    folders = [path.parent.name for path in objects]
+    units = len(set(folders)) == len(folders) and all(re.fullmatch(r'\d+_\d+', folder) for folder in folders)
+    keys = dict(zip(objects, folders if units else map(str, range(len(objects)))))
+    names = {path: f'object-{keys[path]}.o'+('.gz' if pack_objects else '')
+             for path in objects}
     for index, (path, group) in enumerate(objects.items()):
         obj = names[path]
         destination = out / obj
@@ -331,7 +338,7 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
             # table and its time, so the batches loading it stay current.
             table = path.parent/(path.name+'.frames.tsv')
             if not os.access(path.parent, os.W_OK):
-                table = out/f'frames-{index}.table.tsv'
+                table = out/f'frames-{keys[path]}.table.tsv'
             if not table.is_file() or table.stat().st_mtime < path.stat().st_mtime:
                 try:
                     sizes = frame_reader(path)
@@ -346,7 +353,7 @@ def _prepare(entries, out, *, frame_reader=frames, pack_objects=False):
             # Normal verification computes its own frame sizes. An empty
             # compiler table matters only when trusted loading needs it;
             # the kernel can also consume complete native BTF frame records.
-            frames = f'frames-{index}.tsv'
+            frames = f'frames-{keys[path]}.tsv'
             (out / frames).unlink(missing_ok=True)
             (out / frames).symlink_to(table)
             runtime_files[frames] = str(out / frames)

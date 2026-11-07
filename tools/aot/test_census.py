@@ -226,6 +226,27 @@ def test_aot_plan_keeps_the_production_target_binding(tmp_path, monkeypatch):
         collected.clear()
         census_export.run(SimpleNamespace(**options))
         assert collected and not any(collected)
+        # A tree plan names objects by unit, and a batch holds a range of
+        # unit numbers, so a unit added or removed leaves other batches alone.
+        numbered = dict(json.loads((output/'files.json').read_text()))
+        row = Path(numbered['image.tsv']).read_text().splitlines()[0].split('\t')
+        rows = []
+        for unit in ('0_5', '0_3000', '0_7'):
+            numbered[f'object-{unit}.o'] = numbered[row[0]]
+            rows.append('\t'.join([f'object-{unit}.o', *row[1:]]))
+        plan = tmp_path/'numbered.tsv'
+        plan.write_text('\n'.join(rows)+'\n')
+        numbered['image.tsv'] = str(plan)
+        supplied = tmp_path/'numbered.json'
+        supplied.write_text(json.dumps(numbered))
+        patch.setattr(census_export.subprocess, 'Popen', ExportProcess)
+        options.update(files=supplied, output=tmp_path/'numbered-batches', run=tmp_path/'numbered-logs',
+                       batch_size=2048, verifier_inputs=None, resume=False)
+        census_export.run(SimpleNamespace(**options))
+        batches = options['output']
+        assert sorted(folder.name for folder in batches.glob('batch-*')) == ['batch-000', 'batch-001']
+        assert [line.split('\t')[0] for line in (batches/'batch-000/image.tsv').read_text().splitlines()] == [
+            'object-0_5.o', 'object-0_7.o']
 
 
 def test_current_source_results_feed_the_existing_aot_packager(tmp_path):

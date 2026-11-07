@@ -9,6 +9,7 @@ import shutil
 import sys
 from threading import Lock
 import gzip
+import re
 
 from tools.kvm_guest import available_memory_gib
 from tools.aot.elf import ELF
@@ -44,11 +45,10 @@ def run(args):
         engine = hashlib.file_digest(stream, 'sha256').hexdigest()
     manifests, failures = {}, []
     children, lock = set(), Lock()
-    def batch(start):
-        label = f'batch-{start // args.batch_size:03d}'
+    def batch(label, indices):
         folder = args.output/label
         folder.mkdir(exist_ok=True)
-        lines = plan[start:start + args.batch_size]
+        lines = [plan[index] for index in indices]
         inputs = ({'field-authority.tsv': files['field-authority.tsv']}
                   if 'field-authority.tsv' in files else {})
         for index, line in enumerate(lines):
@@ -58,7 +58,7 @@ def run(args):
                     inputs[name] = files[name]
         write_if_changed(folder/'image.tsv', '\n'.join(lines)+'\n')
         inputs['image.tsv'] = str((folder/'image.tsv').resolve())
-        batch_pools = pool_labels(pools, range(start, start + len(lines)))
+        batch_pools = pool_labels(pools, indices)
         (folder/'files.json').write_text(json.dumps(inputs, indent=2)+'\n')
         command = [sys.executable, '-m', 'tools.aot.export', '--files', str(folder/'files.json'),
                    '--driver', str(args.driver), '--kernel-image', str(args.kernel_image),
@@ -124,15 +124,22 @@ def run(args):
     print('export batch workers:', workers, flush=True)
     executor = ThreadPoolExecutor(max_workers=workers)
     try:
-        starts = range(0, len(plan), args.batch_size)
-        futures = {executor.submit(batch, start): start for start in starts}
+        # A tree's units keep their numbers (tools/aot/extract_units.py) and
+        # a batch holds a range of them, so a unit added or removed changes
+        # only its own batch. Other plans are cut in order.
+        numbers = [re.fullmatch(r'object-\d+_(\d+)\.o', line.split('\t')[0]) for line in plan]
+        numbered = all(numbers)
+        groups = {}
+        for index, number in enumerate(numbers):
+            groups.setdefault((int(number[1]) if numbered else index) // args.batch_size, []).append(index)
+        futures = {executor.submit(batch, f'batch-{key:03d}', indices): f'batch-{key:03d}'
+                   for key, indices in sorted(groups.items())}
         results = []
         for future in as_completed(futures):
-            start = futures[future]
+            label = futures[future]
             try:
                 results.append(future.result())
             except Exception as error:
-                label = f'batch-{start // args.batch_size:03d}'
                 log_name = label+'.log'
                 with (args.run/log_name).open('a') as stream:
                     stream.write(str(error)+'\n')
