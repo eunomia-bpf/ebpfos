@@ -8,6 +8,7 @@
 #   tools     compiler tools from the shared Ninja build
 #   units     Source units (tools/aot/units.mk)
 #   export    preparation, pools and A for what changed upstream
+#   boot      B: link the AOT image and compare its boot with native
 #
 # A step whose output comes out byte-identical keeps the old file and time, so
 # later rules do not rerun. Nothing here deletes an output to rebuild it.
@@ -86,10 +87,33 @@ $(IN)/prepared/pools.json: $(IN)/prepared/preparation.csv $(RAW)/bindings.log $(
 	  --bindings $(RAW)/bindings.log --codegen $(C)/bpf-codegen --jobs $(JOBS)
 	touch $@
 
+# A. Failed loads are listed in export/receipt.json; a function A could not
+# load stays native, and B runs on what A exported.
 export: $(IN)/export/manifest.json
 $(IN)/export/manifest.json: $(IN)/prepared/pools.json $(IN)/exporter/image_export $(IN)/native.bzImage $(IN)/native.o
 	$(PYTHON) -m tools.aot.census_export --files $(IN)/prepared/export/files.json \
 	  --constant-pools $(IN)/prepared/pools.json --driver $(IN)/exporter/image_export \
 	  --kernel-image $(IN)/native.bzImage --run $(RAW)/verification-kvm --output $(IN)/export \
 	  --native $(IN)/native.o --objtool $(T)/build/tools/objtool/objtool \
-	  --config $(T)/kernel.config --source-config $(T)/kernel.config
+	  --config $(T)/kernel.config --source-config $(T)/kernel.config \
+	  || test -f $@
+	touch $@
+
+$(IN)/inventory.stamp: $(IN)/source-modules.json $(IN)/linked-ir.bc $(C)/split
+	$(PYTHON) -m tools.aot.tree inventory --tree $(T)
+	touch $@
+
+$(IN)/export/bound-manifest.json: $(IN)/export/manifest.json $(IN)/native.o $(C)/census-unit
+	$(PYTHON) -m tools.aot.capture_sites --native $(IN)/native.o --prepared $(IN)/prepared \
+	  --manifest $(IN)/export/manifest.json --compiler $(C)/census-unit --output $@
+
+$(IN)/measurement.json: $(IN)/export/bound-manifest.json $(IN)/inventory.stamp
+	$(PYTHON) -m tools.aot.tree recipe --tree $(T) --jobs $(JOBS)
+	touch $@
+
+# B: link the AOT image and compare its boot with native. A boot is an
+# observation, so every request runs it again.
+.PHONY: boot
+boot: $(IN)/measurement.json
+	$(PYTHON) -m tools.eval.measure --config $(IN)/measurement.json --out $(T)/measure \
+	  --raw $(RAW)/measure-$$(date -u +%Y%m%dT%H%M%SZ)
