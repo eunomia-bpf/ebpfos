@@ -1641,3 +1641,25 @@ Recorded 2026-11-07 08:00Z. A second eBPFOS Workspace is created on phobos-vt (4
 > 要写进去禁止 lane 创建每个 lane 私有的 workspace 或者编译目录对吧, 继续搞
 
 Recorded 2026-11-07 08:30Z. AGENTS.md now forbids private Workspaces and private build or compile directories, building from scratch, and scripts that delete outputs to rebuild them. The make plan uses make's own dependency rules (targets, prerequisites, timestamps): one persistent tree per configuration, Kbuild for Native, pattern rules for the per-unit stages, move-if-change so an unchanged output stops the rebuild, A for changed objects, relink and boot.
+
+> phobos-vt 根盘上的 Longhorn 空间已经分配给别的卷 什么卷?
+
+> 就用这个phobos-vt 的 /home NVMe 注册成 Longhorn 盘，ebpfos-phobos 的卷放过去
+
+> 也就是现在两个 workspace 都可以用对吧? 这样编译和工作也会更快?
+
+> make 这个继续做, 顺便看看 vt 那边能不能派 assistant 什么的过去做事情
+
+> 本地的 assistant 远程干活
+
+> 先确保 will 上快速构建, 开发容易开发
+
+> 你这个编译的解决掉之后继续你自己来确保能 work, 之后继续确保功能可用.
+
+Recorded 2026-11-07 (words of 08:40Z to 10:30Z). The ebpfos-phobos volume moved to the phobos-vt /home NVMe Longhorn disk; its devcontainer build waits on the privileged-container words. Fast builds on will come first, then a working pipeline, then function reproduction.
+
+> lane 全部停止???
+
+> sha256 是什么? 是不是要严格禁止出现任何 sha256 / hash, 除非是工具本身自带的? 不要做任何无意义的
+
+Recorded 2026-11-07 18:50Z. Lanes restart with three scoped local lanes (at most three, operator 11-07): hash removal, BTF type identity out of lowering, and edit-loop speed; the coordinator keeps the one build tree on will. AGENTS.md now forbids hashes of our own: identity, caching, naming, receipts and provenance use paths, names, make's timestamps and git. Hashes that tools compute themselves (git, LLVM, make, Kbuild) and kernel hash code compiled as a subject stay. The feature-bits header hash had made every Native rebuild lower all 21,212 units again.
