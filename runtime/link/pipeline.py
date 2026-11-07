@@ -60,8 +60,12 @@ def command_result(returncode, command, *, backend=False, success_codes=(0,), ou
 
 
 def emit(directory, source, output, *, codegen, environment=None, name='codegen',
-         flags=None, execute=None):
-    """Emit one packaged LLVM unit using the production BPF backend."""
+         flags=None, execute=None, strip_debug=False):
+    """Emit one packaged LLVM unit using the production BPF backend.
+
+    strip_debug drops DWARF from the object; code, symbols, BTF and stack
+    records stay, and DWARF remains in the retained LLVM input.
+    """
     output = Path(output)
     # Re-emission must not truncate a previous producer through a hard link.
     output.unlink(missing_ok=True)
@@ -69,13 +73,17 @@ def emit(directory, source, output, *, codegen, environment=None, name='codegen'
         command = [codegen, *(flags if flags is not None else
                               [*codegen_flags(), '-stack-size-section']), source, '-o', output]
         if execute is None:
-            return run(directory, name, command, environment=environment, backend=True)
-        # Evaluation supplies its content cache executor. It uses the same
-        # command construction, emission boundary and partial-output cleanup.
-        with stage(directory, name):
-            rc, diagnostic = execute(command)
-            command_result(rc, command, backend=True, output=diagnostic)
-            return rc, diagnostic
+            result = run(directory, name, command, environment=environment, backend=True)
+        else:
+            # Evaluation supplies its content cache executor. It uses the same
+            # command construction, emission boundary and partial-output cleanup.
+            with stage(directory, name):
+                rc, diagnostic = execute(command)
+                command_result(rc, command, backend=True, output=diagnostic)
+                result = rc, diagnostic
+        if strip_debug:
+            subprocess.run(['llvm-objcopy-18', '--strip-debug', str(output)], check=True)
+        return result
     except Exception:
         output.unlink(missing_ok=True)
         raise

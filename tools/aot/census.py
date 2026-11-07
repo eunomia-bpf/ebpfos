@@ -154,7 +154,8 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         # Binding must retain the refreshed compiler body on its next pass.
         (folder/'compiled.o').unlink(missing_ok=True)
         try:
-            emit(folder, load, obj, codegen=codegen, environment={'TMPDIR': '/var/tmp'})
+            emit(folder, load, obj, codegen=codegen, environment={'TMPDIR': '/var/tmp'},
+                 strip_debug=True)
             entry = dict(object=str(obj), program=read_entry_program(obj), target=name, tier='auto')
             if finalize_entry is not None:
                 entry = finalize_entry(entry)

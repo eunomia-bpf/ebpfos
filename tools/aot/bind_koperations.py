@@ -32,7 +32,7 @@ def relocate(source, output, bindings, *, codegen=None, ir=None, pool_namespace=
     emit(output.parent, Path(ir) if ir else source.parent/'load.bc', output,
          codegen=codegen or 'bpf-codegen',
          name=output.stem+'-codegen',
-         flags=[*codegen_flags(), '-stack-size-section', *options])
+         flags=[*codegen_flags(), '-stack-size-section', *options], strip_debug=True)
 
 
 def prepare(entries, bindings, output, *, codegen=None):
