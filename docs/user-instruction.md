@@ -1663,3 +1663,39 @@ Recorded 2026-11-07 (words of 08:40Z to 10:30Z). The ebpfos-phobos volume moved 
 > sha256 是什么? 是不是要严格禁止出现任何 sha256 / hash, 除非是工具本身自带的? 不要做任何无意义的
 
 Recorded 2026-11-07 18:50Z. Lanes restart with three scoped local lanes (at most three, operator 11-07): hash removal, BTF type identity out of lowering, and edit-loop speed; the coordinator keeps the one build tree on will. AGENTS.md now forbids hashes of our own: identity, caching, naming, receipts and provenance use paths, names, make's timestamps and git. Hashes that tools compute themselves (git, LLVM, make, Kbuild) and kernel hash code compiled as a subject stay. The feature-bits header hash had made every Native rebuild lower all 21,212 units again.
+
+> 现在还是不能启动吗? 还是啥情况? sha256 要去清理
+
+Recorded 2026-11-07 19:00Z. The AOT image boots to rest_init; the verifier fix for writable memory arguments (kernel e63a91bb3) is in the full relower now running (Pueue 512, B expected about 21:45Z). The NOHASH lane removes hashes of our own; BTFNAME takes Native BTF IDs out of lowering; SPEED shortens the edit loop.
+
+> 在本地跑 assistant 是吧?
+
+Recorded 2026-11-07 19:25Z. Yes: NOHASH, BTFNAME and SPEED run as assistant loops on the operator's Windows machine (lc/assistant-lane-loop.sh) and work in the Workspace remotely. Tree jobs run committed code from TREE/pipeline under TREE/.lock (experiments/edit-loop/pipeline_run.sh).
+
+> 现在已经都做了啥? 要把剩下约 1.4 万个单元按当前 BTF 重新降级（已完成 7,344 个），之后依次是 census → pools → A → 链接 → 启动。预计约 22:15 出 B 的结果。 为啥降级? 为啥慢
+
+Recorded 2026-11-07 19:25Z. "Lowering" (编译单元) compiles each kernel function's LLVM IR to an eBPF program. Lowered units held Native BTF type IDs; the 17:25 kernel sync shifted them, so every unit compiled earlier had to compile again. BTFNAME moves the IDs to census so a kernel edit recompiles only changed functions.
+
+> 你有两个 workspace 分别在做啥, 论文需要啥2
+
+Recorded 2026-11-07 19:30Z. ebpfos-dev on will holds the one build tree and every job; ebpfos-phobos on phobos-vt has its volume on the /home NVMe but its devcontainer build stops at AppArmor and waits on the privileged-container words, so it is idle. The paper needs the milestones in docs/paper-milestones.md (OSDI '27: abstract 2026-12-01, paper 2026-12-08; 11-10 target: rung 3 passes A and B).
+
+> 今天反复全量重建的根源：几个藏在暗处的输入 ... 派 assistant 去审查有没有类似的欸问题要修
+
+Recorded 2026-11-07 19:35Z. A one-shot assistant audit (read-only) looks for the same classes across the tree pipeline: inputs a step reads that make does not list, outputs rewritten with equal bytes, outputs that vary between equal runs, hashes of our own, and code a running job reads from the shared checkout. Its findings go to the lanes as fixes.
+
+> ebpfos-phobos 开特权容器
+
+> 一定要耦合和重新编译? 不应该吧
+
+> 我觉得不应该这样重新编译这么多次, 你看看是不是能进一步解耦.
+
+> verifier 改了也不需要重新加载所有的, 先确保能跑
+
+Recorded 2026-11-07 19:45Z. ebpfos-phobos was rebuilt privileged (spark-manage EP7); its Pod runs privileged on phobos-vt. Unit compilation no longer depends on Native BTF IDs (BTFNAME, census binds them); job 516 compiles every unit once more on that code. Next decoupling: lowering stages as separate make targets, so a compiler change reruns from the changed pass (BTFNAME); A keeps a verdict per object and a verifier change reloads only objects whose last verdict was verified (SPEED); extraction parses the linked IR once; phobos-vt joins as a second worker.
+
+> 你看看 will 这边在做啥? 另外一个 workspace应该并行搞啥?
+
+> 另外一个 workspace应该并行搞一个不太一样的, 这样不需要两边同步? 你想想? 我们整体功能还差? usecase 还差?
+
+Recorded 2026-11-07 19:55Z. will: job 516 had stopped at make tools (one named toolchain folder served two source paths); af731ea9a4 gives each checkout its own tool folder and job 517 runs. Split: will runs the whole-image pipeline (rung 1 B, verified share, rungs 2 to 4, edit-loop speed); phobos-vt runs the runtime and use-case line (BTF binding publication failure, live replacement and per-scope versions on the image, M9 fix pairs, use-case reruns), sharing only code through git. ebpfos-phobos has main and kernel e63a91bb3. Within the three-lane limit, the NOHASH slot becomes the phobos-vt USECASE lane when its pipeline-path cleanup is done.
