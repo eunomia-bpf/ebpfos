@@ -1,9 +1,7 @@
 """Locate the tools built by the project's CMake/Ninja toolchain."""
 from contextlib import contextmanager
-import hashlib
 import json
 import os
-import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -39,10 +37,7 @@ def configured(source_root=None, kernel_source=None, library=None, *,
     llvm = None if llvm_config in (None, 'llvm-config-18') else subprocess.check_output(
         [llvm_config, '--cmakedir'], text=True).strip()
     clang_cpp = None if clang_cpp_library is None else str(Path(clang_cpp_library).resolve())
-    identity = str(root) + source + (str(kernel) if kernel != root / 'kernel' else '') + archive
-    if any((directory, compiler, llvm, clang_cpp)):
-        identity += json.dumps([directory, compiler, llvm, clang_cpp])
-    work = HOME / hashlib.sha256(identity.encode()).hexdigest()[:16]
+    work = HOME / 'llvm-bpf'
     work.mkdir(parents=True, exist_ok=True)
     with file_lock(work / 'build.lock'):
         command = ['cmake', '-S', str(PROJECT if source_root is None else
@@ -69,43 +64,6 @@ def configured(source_root=None, kernel_source=None, library=None, *,
                 (work / 'build.ninja').is_file() and same_archive):
             subprocess.run(command, check=True, stdout=sys.stderr, env=_environment())
         yield work
-
-
-def key(source_root=None, kernel_source=None, **flags):
-    """Campaign identity: tool sources and recipes, independent of Git or location."""
-    root = ROOT if source_root is None else Path(source_root).resolve()
-    kernel = root/'kernel' if kernel_source is None else Path(kernel_source).resolve()
-    identity = hashlib.sha256()
-    suffixes = {'.c', '.cc', '.cpp', '.h', '.hpp', '.inc', '.def', '.td',
-                '.cmake', '.patch', '.awk'}
-    def sources(base):
-        if (base/'.git').exists():
-            return [base/name for name in subprocess.check_output(
-                ['git', '-C', str(base), 'ls-files', '-z']).decode().split(chr(0)) if name]
-        return sorted((path for path in base.rglob('*') if path.is_file()),
-                      key=lambda path: path.relative_to(base).as_posix())
-    recipes = ''.join(path.read_text() for path in (root/'tools/toolchain').glob('*.cmake'))
-    experiment_sources = set(re.findall(r'experiments/[^\s\";)]+\.(?:cpp|c|h)', recipes))
-    for base, label in ((root, ''), (kernel, 'kernel/')):
-        for path in sources(base):
-            relative = path.relative_to(base).as_posix()
-            if base == root:
-                selected = relative.startswith(('tools/', 'runtime/', 'tests/')) or relative in experiment_sources
-            else:
-                selected = relative.startswith(('tools/', 'include/uapi/')) or relative in (
-                    'scripts/unifdef.c', 'scripts/headers_install.sh')
-            recipe = path.name == 'CMakeLists.txt' or path.name.startswith('Makefile')
-            recipe |= relative.endswith('llvm_bpf/upstream-files.txt')
-            if selected and (path.suffix in suffixes or recipe) and path.is_file():
-                identity.update((label+relative).encode()+bytes([0]))
-                with path.open('rb') as stream:
-                    identity.update(hashlib.file_digest(stream, 'sha256').digest())
-    flags = {name:value for name,value in flags.items()
-             if value is not None and not (name == 'bpf_source' and value == 'auto')}
-    normalized = json.dumps(flags, sort_keys=True, default=str).replace(str(kernel), '$KERNEL').replace(str(root), '$SOURCE')
-    identity.update(normalized.encode())
-    identity.update(subprocess.check_output(['llvm-config-18', '--version']))
-    return identity.hexdigest()
 
 
 def path(name, *, source_root=None, kernel_source=None, library=None,
@@ -161,7 +119,6 @@ def main(arguments=None):
     parser.add_argument('name', nargs='?')
     parser.add_argument('--target', action='append', default=[], help='build selected targets together under the shared configuration lock')
     parser.add_argument('--output', type=Path)
-    parser.add_argument('--print-key', action='store_true', help='print the sources/flags campaign key without building')
     parser.add_argument('--kernel-source', type=Path)
     parser.add_argument('--source-root', type=Path)
     parser.add_argument('--bpf-source', default=os.environ.get('LLVM_BPF_SOURCE', 'auto'))
@@ -175,9 +132,7 @@ def main(arguments=None):
                    library=args.library, library_dir=args.library_dir, cxx=args.cxx,
                    llvm_config=args.llvm_config, clang_cpp_library=args.clang_cpp_library,
                    bpf_source=args.bpf_source)
-    if args.print_key:
-        print(key(**options))
-    elif args.name:
+    if args.name:
         if args.output is None:
             print(path(args.name, **options))
         else:

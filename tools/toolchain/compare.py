@@ -6,7 +6,6 @@ recipes are read from Git rather than copied into another builder.
 """
 import argparse
 import ast
-import hashlib
 import json
 import os
 import shutil
@@ -136,8 +135,7 @@ def compare_shells(source, output, only=()):
                     old = snapshots[key]
                     a, b = old.read_bytes(), binary.read_bytes()
                     results.append(dict(command=name, tool=key[1], old=str(old), new=str(binary),
-                        identical=a == b, old_sha256=hashlib.sha256(a).hexdigest(),
-                        new_sha256=hashlib.sha256(b).hexdigest()))
+                        identical=a == b, )
             (output / 'shells.json').write_text(json.dumps(results, indent=2) + '\n')
 
 
@@ -192,7 +190,7 @@ def compare_aot(source, output):
         new = toolchain.path(old.name, source_root=source, **options)
         a, b = old.read_bytes(), new.read_bytes()
         results.append(dict(tool=old.name, old=str(old), new=str(new), identical=a == b,
-            old_sha256=hashlib.sha256(a).hexdigest(), new_sha256=hashlib.sha256(b).hexdigest()))
+            )
     (output / 'aot.json').write_text(json.dumps(results, indent=2) + '\n')
 
 
@@ -218,7 +216,7 @@ def compare_runtime(source, output):
     names = ['export', 'image_export', 'smoke.bpf.o', 'symbols.bpf.o', 'component/libcomponent.so']
     def sections(path):
         with path.open('rb') as stream:
-            return {section.name:hashlib.sha256(section.data()).hexdigest()
+            return {section.name:section.data()
                     for section in ELFFile(stream).iter_sections()}
     rows = []
     for name in names:
@@ -301,8 +299,7 @@ def main():
                     defines=tuple(specification['defines']))
                 result['old'] = str(old)
                 a, b = old.read_bytes(), Path(result['new']).read_bytes()
-                result.update(identical=a == b, old_sha256=hashlib.sha256(a).hexdigest(),
-                              new_sha256=hashlib.sha256(b).hexdigest())
+                result.update(identical=a == b,
             except Exception as error:
                 result['error'] = str(error)
             print(json.dumps(result), flush=True)
@@ -330,7 +327,7 @@ def main():
             new = toolchain.path(binary.name, source_root=source)
             a, b = binary.read_bytes(), new.read_bytes()
             results.append(dict(tool=binary.name, old=str(binary), new=str(new), identical=a == b,
-                old_sha256=hashlib.sha256(a).hexdigest(), new_sha256=hashlib.sha256(b).hexdigest()))
+                )
         except Exception as error:
             results.append(dict(tool=binary.name, error=str(error)))
     (output / 'production.json').write_text(json.dumps(results, indent=2) + '\n')

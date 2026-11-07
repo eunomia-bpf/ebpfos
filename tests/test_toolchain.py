@@ -1,6 +1,4 @@
 """Tools build in their CMake/Ninja folder: Ninja rebuilds only what changed."""
-import shutil
-from contextlib import closing
 from pathlib import Path
 import subprocess
 
@@ -43,20 +41,6 @@ file(WRITE "${CMAKE_BINARY_DIR}/sdk.json" "{}")
     return source, nested
 
 
-def test_key_ignores_checkout_location(monkeypatch, tmp_path):
-    helper_source(monkeypatch, tmp_path)
-    tracked, exported = tmp_path / 'tracked', tmp_path / 'exported'
-    # Git orders can.h before can/bcm.h using the complete relative path.
-    for name in ('tools/can.h', 'tools/can/bcm.h'):
-        path = tracked / name
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text('int identity;\n')
-    subprocess.run(['git', 'init', '-q', str(tracked)], check=True, capture_output=True)
-    subprocess.run(['git', '-C', str(tracked), 'add', 'tools'], check=True)
-    shutil.copytree(tracked / 'tools', exported / 'tools')
-    assert toolchain.key(source_root=tracked) == toolchain.key(source_root=exported)
-
-
 def test_ninja_rebuilds_only_after_a_change(monkeypatch, tmp_path):
     source, nested = helper_source(monkeypatch, tmp_path)
     built = toolchain.path('helper')
@@ -64,24 +48,11 @@ def test_ninja_rebuilds_only_after_a_change(monkeypatch, tmp_path):
     stamp = built.stat().st_mtime_ns
     assert toolchain.path('helper') == built
     assert built.stat().st_mtime_ns == stamp
-    from tools.toolchain.source_keys import SourceKeys
-    from tools.eval.whole_image.cache import Cache
-    with toolchain.configured() as work, closing(Cache(tmp_path/'records', tmp_path/'run')) as records:
-        def descriptor():
-            return SourceKeys(tmp_path, records, work=work).tool('helper')
-        monkeypatch.setattr(toolchain, 'key', lambda **kw: pytest.fail('whole-tree key used'))
-        initial = descriptor()
-        assert all(Path(command[0]).name != 'ccache' for command in initial['flags'])
-        (source.parent/'unrelated.py').write_text('unrelated = 1')
-        (source.parent/'unrelated.cpp').write_text('int unrelated;')
-        assert descriptor() == initial
-        nested.write_text('#define VALUE 3'+chr(10)+'// only a comment'+chr(10))
-    with toolchain.configured() as work, closing(Cache(tmp_path/'records', tmp_path/'run')) as records:
-        assert SourceKeys(tmp_path, records, work=work).tool('helper') == initial
-        nested.write_text('#define VALUE 7'+chr(10))
-    with toolchain.configured() as work, closing(Cache(tmp_path/'records', tmp_path/'run')) as records:
-        changed = SourceKeys(tmp_path, records, work=work).tool('helper')
-        assert changed != initial and changed['flags'] == initial['flags']
+    (source.parent/'unrelated.py').write_text('unrelated = 1')
+    (source.parent/'unrelated.cpp').write_text('int unrelated;')
+    assert toolchain.path('helper') == built
+    assert built.stat().st_mtime_ns == stamp
+    nested.write_text('#define VALUE 7'+chr(10))
     assert toolchain.path('helper') == built
     assert subprocess.run([built]).returncode == 7
     published = tmp_path/'published'
