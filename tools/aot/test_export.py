@@ -46,7 +46,7 @@ def test_actual_jit_export_refusal_keeps_the_native_body(tmp_path, jit_error):
         b'function,tier,load_error,verified_error\nbody,trusted,0,-13\n'))
     (objects/'objects.csv.gz').write_bytes(gzip.compress((
         'program,index,function,tier,error,file,bytes,jit_error\n'
-        f'entry-0,1,body,1,95,,0,{int(jit_error)}\n').encode()))
+        f'entry-0,0,body,1,95,,0,{int(jit_error)}\n').encode()))
     output = tmp_path/'output'
     if jit_error:
         assert collect(tmp_path/'raw', output, native, None, None) == []
@@ -54,6 +54,66 @@ def test_actual_jit_export_refusal_keeps_the_native_body(tmp_path, jit_error):
         assert row['load_tier'] == 'native' and row['reason'] == 'jit_export_errno_95'
     else:
         with pytest.raises(PipelineBug):collect(tmp_path/'raw', output, native, None, None)
+
+
+def test_subprograms_stay_private_to_their_program(tmp_path):
+    # Two programs carry their own copies of one subprogram name, which LLVM
+    # specialized differently in each (tree B run of 2026-11-07: every
+    # printk of compiled code printed one unit's format).
+    import gzip
+    from pathlib import Path
+    from tools.aot.export import collect
+
+    root = Path(__file__).resolve().parents[2]
+    tool = tmp_path/'objtool'
+    tool.mkdir()
+    subprocess.run(['make', '-s', '-C', root/'kernel/tools/objtool', 'O='+str(tool), '-j2'], check=True)
+    source = tmp_path/'native.c'
+    source.write_text('int first(void) { return 1; }\nint second(void) { return 2; }\n')
+    native = tmp_path/'native.o'
+    subprocess.run(['clang-18', '-ffunction-sections', '-fno-asynchronous-unwind-tables',
+                    '-c', source, '-o', native], check=True)
+    objects = tmp_path/'raw/run/objects'
+    objects.mkdir(parents=True)
+    (objects.parent/'export.rc.gz').write_bytes(gzip.compress(b'0\n'))
+    (objects/'loads.csv.gz').write_bytes(gzip.compress(
+        b'function,tier,load_error,verified_error\nfirst,verified,0,0\nsecond,verified,0,0\n'))
+    rows = ['program,index,function,tier,error,file,bytes']
+    for program, entry, value in (('entry-0', 'first', 1), ('entry-1', 'second', 2)):
+        for index, (name, body) in enumerate(((entry, 'call helper\nret'),
+                                              ('helper', f'mov ${value},%eax\nret'))):
+            assembly = tmp_path/f'{program}-{index}.S'
+            assembly.write_text(f'''
+.section .text.{name},"ax",@progbits
+.globl {name}
+.type {name},@function
+{name}:
+{body}
+.size {name},.-{name}
+.section .bpf.aot.offsets,"",@progbits
+.long 0
+.section .note.GNU-stack,"",@progbits
+''')
+            exported = tmp_path/f'{program}-{index}.o'
+            subprocess.run(['clang-18', '-c', assembly, '-o', exported], check=True)
+            (objects/(exported.name+'.gz')).write_bytes(gzip.compress(exported.read_bytes()))
+            rows.append(f'{program},{index},{name},0,0,{exported.name},{exported.stat().st_size}')
+    (objects/'objects.csv.gz').write_bytes(gzip.compress(('\n'.join(rows)+'\n').encode()))
+    config = tmp_path/'config'
+    config.write_text('')
+    entries = collect(tmp_path/'raw', tmp_path/'objects', native, tool/'objtool', config)
+
+    def symbols(entry, flag):
+        return subprocess.run(['llvm-nm-18', flag, '--format=just-symbols', entry['object']],
+                              capture_output=True, text=True, check=True).stdout.split()
+
+    by_name = {entry['function']: entry for entry in entries}
+    helpers = sorted(name for name in by_name if name.startswith('helper__'))
+    assert len(helpers) == 2 and all(by_name[name].get('new') for name in helpers)
+    for entry, program in (('first', 'entry_0'), ('second', 'entry_1')):
+        helper, = [name for name in helpers if name.endswith('_'+program)]
+        assert symbols(by_name[entry], '--undefined-only') == [helper]
+        assert symbols(by_name[helper], '--defined-only') == [helper]
 
 
 def test_census_root_absent_from_native_still_enters_the_image(tmp_path):
@@ -100,7 +160,7 @@ ret
         b"R1 invalid mem access 'scalar'\nprocessed 9 insns (limit 1000000)\n" b'"\n'))
     (objects/'orphan.o.gz').write_bytes(gzip.compress(exported.read_bytes()))
     (objects/'objects.csv.gz').write_bytes(gzip.compress(
-        ('program,index,function,tier,error,file,bytes\nentry-0,1,orphan,1,0,orphan.o,'+
+        ('program,index,function,tier,error,file,bytes\nentry-0,0,orphan,1,0,orphan.o,'+
          str(exported.stat().st_size)+'\n').encode()))
     config = tmp_path/'config'
     config.write_text('')

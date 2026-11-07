@@ -97,7 +97,8 @@ $(IN)/prepared/pools.json: $(IN)/prepared/preparation.csv $(RAW)/bindings.log $(
 # kernel: census_export reloads only batches with a newer input.
 VERIFIER := $(wildcard $(T)/build/kernel/bpf/built-in.a $(T)/build/arch/x86/net/built-in.a)
 export: $(IN)/export/manifest.json
-$(IN)/export/manifest.json: $(IN)/prepared/pools.json $(IN)/exporter/image_export $(VERIFIER) $(IN)/native.o
+$(IN)/export/manifest.json: $(IN)/prepared/pools.json $(IN)/exporter/image_export $(VERIFIER) $(IN)/native.o \
+    tools/aot/export.py tools/aot/census_export.py tools/aot/jit.py
 	$(PYTHON) -m tools.aot.census_export --files $(IN)/prepared/export/files.json \
 	  --constant-pools $(IN)/prepared/pools.json --driver $(IN)/exporter/image_export \
 	  --kernel-image $(IN)/native.bzImage --run $(RAW)/verification-kvm --output $(IN)/export \

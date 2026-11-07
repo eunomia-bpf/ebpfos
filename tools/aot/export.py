@@ -6,6 +6,7 @@ import shutil
 import errno
 import csv
 import gzip
+import hashlib
 import io
 import json
 import os
@@ -92,9 +93,12 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
             **{'class': classify(cause) if log else 'unrecorded'})
     if partial:
         (output/'failures.json').write_text(json.dumps(failures, indent=2)+'\n')
-    # A source member can also be exported as another unit's subprogram.
-    # Prefer an actual accepted export over a trusted copy of the same body.
-    rows.sort(key=lambda row: (row['error'] != '0', row['tier'] != '0'))
+    # Only entries are linked by name. A subprogram is its program's own body:
+    # LLVM may have specialized it there (constants, dropped arguments,
+    # calling convention), so a same-named body of another program or of the
+    # native image is not it (docs/design/linking.md, "Packaging and
+    # verification"). Entries come first, so their programs are known.
+    rows.sort(key=lambda row: (row['index'] != '0', row['error'] != '0', row['tier'] != '0'))
     image = ELF(native, load_data=False)
     sites = sites or {}
     constant_pools = constant_pools or {}
@@ -103,13 +107,20 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
         functions.setdefault(name, []).append((index, section, offset, size))
     manifest, records, extra, retained_pools = [], native_records, {}, {}
     used_bodies, used_names = set(), set()
+    # The exported objects of each program whose entry is in the image, and
+    # the private symbols of its subprograms.
+    programs, private = {}, {}
+    scope = hashlib.sha256(str(Path(output).resolve()).encode()).hexdigest()[:8]
     for row in rows:
         name = row['function']
-        choices = functions.get(name, [])
-        # Build-only callers never enter the image. Other absent symbols can
-        # be compiler-created source subprograms required by a retained body.
-        if name.startswith('__wk_load_test') or name in used_names:
+        subprogram = row['index'] != '0'
+        symbol = f"{name}__{scope}_{row['program'].replace('-', '_')}" if subprogram else name
+        choices = [] if subprogram else functions.get(name, [])
+        # Build-only callers never enter the image.
+        if name.startswith('__wk_load_test') or symbol in used_names:
             continue
+        if subprogram and row['program'] not in programs:
+            continue  # its entry is not in the image, so nothing calls it
         reason = ''
         selected = None
         if row.get('jit_error') == '1' and int(row['error']) == errno.EOPNOTSUPP:
@@ -120,7 +131,7 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
         if row['error'] != '0':
             raise RuntimeError('AOT export failed after load: ' + name + ': ' + row['error'])
         elif not choices:
-            if name in extra:
+            if symbol in extra:
                 continue
         elif len(choices) == 1:
             _, section, offset, _ = choices[0]
@@ -133,7 +144,7 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
         tier = {0: 'verified', 1: 'trusted'}.get(int(row['tier']), 'native')
         if not reason and tier == 'native':
             raise RuntimeError('AOT export returned an unknown tier: ' + name)
-        mapped = sites.get(name, [])
+        mapped = [] if subprogram else sites.get(name, [])
         # Original native patch records belong to displaced instructions.
         # The JIT object and objtool describe the generated instructions;
         # their metadata need not duplicate the native compiler's records.
@@ -141,14 +152,17 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
         if not reason:
             source = output/('raw-'+destination.name)
             source.write_bytes(gzip.decompress((raw/'run/objects'/(row['file']+'.gz')).read_bytes()))
-            native_section = image.sections[selected].name if selected is not None else '.text.'+name
+            native_section = image.sections[selected].name if selected is not None else '.text.'+symbol
             source_section = (sections or {}).get(row['program'], {}).get(name)
             if source_section is not None:
                 from tools.aot.place_sections import body_section
-                native_section = body_section(source_section, name)
+                native_section = body_section(source_section, symbol)
             finish(source, destination, mapped, section=native_section)
+            programs.setdefault(row['program'], []).append(destination)
+            if subprogram:
+                private.setdefault(row['program'], {})[name] = symbol
             if not reason:
-                entry = dict(function=name, object=str(destination.resolve()), tier=tier)
+                entry = dict(function=symbol, object=str(destination.resolve()), tier=tier)
                 if tier == 'trusted':
                     entry['verifier_rejection'] = rejections.get(
                         row['program'], rejections.get(name, dict(
@@ -175,8 +189,8 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
                         used_bodies.add((selected, choices[0][2]))
                 else:
                     entry['new'] = True
-                    extra[name] = entry
-                used_names.add(name)
+                    extra[symbol] = entry
+                used_names.add(symbol)
         records.append(dict(function=name, program=row['program'], index=row['index'],
                             load_tier=tier, export_errno=row['error'],
                             object=str(destination.resolve()) if not reason else '', reason=reason))
@@ -184,6 +198,11 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
     # absent from the optimized native image. No live-entry selection or
     # reachability filter determines whether a compiled body enters the link.
     manifest.extend(extra.values())
+    # Calls between a program's functions name its subprograms privately.
+    for program, names in private.items():
+        flags = [f'--redefine-sym={old}={new}' for old, new in names.items()]
+        for destination in programs[program]:
+            subprocess.run(['llvm-objcopy-18', *flags, str(destination)], check=True)
     (output/'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
     if records:
         with (output/'functions.csv').open('w') as stream:
