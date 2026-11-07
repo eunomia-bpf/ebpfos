@@ -456,23 +456,32 @@ def prepare_native_boundaries(build, run, *, source=None, catalog=False, preserv
     return prepared
 
 
-def stages(build, source, work):
+def stages(build, source, work, *, granular=False):
     if FROZEN_STAGES is not None: return FROZEN_STAGES
-    from runtime.link.pipeline import optimizer_stages
-    early = ['loop-counts', 'sections', 'clamp', 'fences']
+    from runtime.link.pipeline import optimizer_stages, stage_group
     object_types = 'ebpfos-btf-object-types' if KERNEL_BUILD else 'ebpfos-btf-types'
     return ([('native-boundary', ['types'], 'ebpfos-native-set,verify')] if NATIVE_SET else []) + [
-        ('idioms', early, 'ebpfos-source-loop-progress,u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify'),
-        ('assembly', ['kop-bindings', 'assembly'], 'ebpfos-koperation-bindings,p-x86-lower,verify'),
-        *optimizer_stages(),
-        ('types', ['types', 'abi', 'subprograms', 'fences', 'wide-integers'], 'ebpfos-bpf-fences,ebpfos-wide-integers,'+object_types+',ebpfos-abi-debug,ebpfos-component-subprograms,'+'verify'),
+        *stage_group('idioms', [
+            ('idioms', ['loop-counts'], 'ebpfos-source-loop-progress'),
+            ('sections', ['sections'], 'u-section-conventions'),
+            ('clamp', ['clamp'], 'ebpfos-user-pointer-clamp'),
+            ('source-fences', ['fences'], 'ebpfos-hardware-fences,verify'),
+        ], granular=granular),
+        *stage_group('assembly', [
+            ('kop-bindings', ['kop-bindings'], 'ebpfos-koperation-bindings'),
+            ('assembly', ['assembly'], 'p-x86-lower,verify'),
+        ], granular=granular),
+        *optimizer_stages(granular=granular),
+        *stage_group('types', [
+            ('bpf-fences', ['fences'], 'ebpfos-bpf-fences'),
+            ('wide-integers', ['wide-integers'], 'ebpfos-wide-integers'),
+            ('types', ['types'], object_types),
+            ('abi', ['abi'], 'ebpfos-abi-debug'),
+            ('subprograms', ['subprograms'], 'ebpfos-component-subprograms,verify'),
+        ], granular=granular),
     ] + ([
-        # Source function addresses can initially occur in live Linux object
-        # initializers. Kernel-storage lowering later redirects those users
-        # to the original allocation and retires the source witness. Retry
-        # the ordinary image/ABI/contract checks after that obligation clears;
-        # a still-live initializer remains refused by the same importer.
-        # Source inline-frame reconstruction belongs to the earlier x86 pass.
+        # Source-frame and native boundary reconstruction retain their existing
+        # order; these declarations can become materialized after storage binds.
         ('native-reconcile', ['types'], 'ebpfos-native-reconcile,verify'),
     ] if NATIVE_SET else [])
 

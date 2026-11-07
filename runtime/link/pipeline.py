@@ -112,31 +112,43 @@ def cached_failure(directory, terminal, diagnostic):
             return
 
 
-def optimizer_stages():
-    # These are the existing transformations, in order. Keep the actual O2
-    # extension-point plugins: returns at pipeline start; memory and cttz at
-    # optimizer-last. Later refinements have no O2 callbacks.
+def stage_group(name, parts, *, granular=False, function=False):
+    """One declaration of a pass group, optionally retaining each owner edge."""
+    if granular:
+        return [(label, plugins, 'function('+passes+')' if function else passes)
+                for label, plugins, passes in parts]
+    plugins = list(dict.fromkeys(plugin for _, owners, _ in parts for plugin in owners))
+    passes = ','.join(passes for _, _, passes in parts)
+    return [(name, plugins, 'function('+passes+')' if function else passes)]
+
+
+def optimizer_stages(*, granular=False):
+    # O2 extension plugins stay together: they all run in default<O2>, with
+    # the existing pipeline-start/optimizer-last registration order.
+    pointers = stage_group('pointer-refine', [
+        ('pointer-identities', ['identities'], 'ebpfos-pointer-identities'),
+        ('pointer-induction', ['induction'], 'ebpfos-pointer-induction'),
+        ('integer-roundtrips', ['roundtrips'], 'ebpfos-guarded-integer-roundtrips'),
+        ('scaled-nonzero', ['scaled'], 'ebpfos-scaled-nonzero-guards'),
+        ('loop-refine', ['loop-counts'], 'ebpfos-exact-loop-counts,ebpfos-finite-effect-loops'),
+    ], granular=granular, function=True)
     return [
-        # Fold source immutable data while its actual initializer is still
-        # present. Native storage binding deliberately discards that witness;
-        # the late table pass cannot reconstruct it from an external symbol.
+        # Fold immutable source data before binding discards its initializer.
         ('constant-data', ['tables'], 'ebpfos-constant-table-loads,verify'),
-        # Assembly still needs source initializers for GS/current-task facts.
-        # Afterwards, bind every live Linux allocation before O2 can turn
-        # source storage into a private program copy. Missing typed views leave
-        # ordinary references to the original symbols for the compiler/linker.
         ('kernel-globals', ['kernel-globals'], 'ebpfos-native-kernel-globals,verify'),
         ('optimize', ['memory', 'bounds', 'cttz', 'returns', 'offsets', 'loop-counts'],
          'function(ebpfos-scalar-pair-progress),ebpfos-source-return-types,ebpfos-memory-loops,function(ebpfos-coupled-bounds,ebpfos-constant-pointer-offsets),ebpfos-lower-cttz,default<O2>'),
         ('stack-records', ['stack-records'], 'function(ebpfos-stack-record-choices),verify'),
         ('memory-lowering', ['assembly'], 'p-x86-memory-lower'),
-        # Infer checked object requirements before read outlining and loop
-        # captures hide the source accesses establishing those requirements.
         ('object-arguments', ['types'], 'ebpfos-btf-native-object-arguments,verify'),
-        # Close source read-address ABIs before callback contexts hide their
-        # graphs. The final packet pass still handles newly generated helpers.
-        ('refine', ['induction', 'loop-counts', 'scaled', 'rounded', 'identities', 'roundtrips', 'tables', 'scalar-switches'],
-         'function(ebpfos-pointer-identities,ebpfos-pointer-induction,ebpfos-guarded-integer-roundtrips,ebpfos-scaled-nonzero-guards,ebpfos-exact-loop-counts,ebpfos-finite-effect-loops),ebpfos-rounded-indices,ebpfos-constant-table-loads,function(ebpfos-constant-scalar-switches),ebpfos-finite-loop-call-bounds,ebpfos-scalar-shift-counts,ebpfos-scalar-computations,verify'),
+        *stage_group('refine', [
+            *pointers,
+            ('rounded-indices', ['rounded'], 'ebpfos-rounded-indices'),
+            ('refine-tables', ['tables'], 'ebpfos-constant-table-loads'),
+            ('scalar-switches', ['scalar-switches'], 'function(ebpfos-constant-scalar-switches)'),
+            ('scalar-computations', ['loop-counts'],
+             'ebpfos-finite-loop-call-bounds,ebpfos-scalar-shift-counts,ebpfos-scalar-computations,verify'),
+        ], granular=granular),
     ]
 
 
