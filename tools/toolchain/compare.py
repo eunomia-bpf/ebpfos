@@ -135,7 +135,7 @@ def compare_shells(source, output, only=()):
                     old = snapshots[key]
                     a, b = old.read_bytes(), binary.read_bytes()
                     results.append(dict(command=name, tool=key[1], old=str(old), new=str(binary),
-                        identical=a == b, )
+                        identical=a == b))
             (output / 'shells.json').write_text(json.dumps(results, indent=2) + '\n')
 
 
@@ -189,8 +189,7 @@ def compare_aot(source, output):
         options = dict(library=archive) if old.name in ('census-unit', 'koperation-ids', 'native-functions') else {}
         new = toolchain.path(old.name, source_root=source, **options)
         a, b = old.read_bytes(), new.read_bytes()
-        results.append(dict(tool=old.name, old=str(old), new=str(new), identical=a == b,
-            )
+        results.append(dict(tool=old.name, old=str(old), new=str(new), identical=a == b))
     (output / 'aot.json').write_text(json.dumps(results, indent=2) + '\n')
 
 
@@ -299,7 +298,7 @@ def main():
                     defines=tuple(specification['defines']))
                 result['old'] = str(old)
                 a, b = old.read_bytes(), Path(result['new']).read_bytes()
-                result.update(identical=a == b,
+                result.update(identical=a == b)
             except Exception as error:
                 result['error'] = str(error)
             print(json.dumps(result), flush=True)
@@ -326,8 +325,7 @@ def main():
         try:
             new = toolchain.path(binary.name, source_root=source)
             a, b = binary.read_bytes(), new.read_bytes()
-            results.append(dict(tool=binary.name, old=str(binary), new=str(new), identical=a == b,
-                )
+            results.append(dict(tool=binary.name, old=str(binary), new=str(new), identical=a == b))
         except Exception as error:
             results.append(dict(tool=binary.name, error=str(error)))
     (output / 'production.json').write_text(json.dumps(results, indent=2) + '\n')
