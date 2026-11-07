@@ -53,6 +53,14 @@ def compiler_flags(inputs, plugin, producer, link_only, native_ir=None, *, sourc
     return flags
 
 
+def _link_mode(work, mode=None):
+    """Which link produced the tree's vmlinux.o: 'native' or 'aot'."""
+    marker = Path(work)/'.ebpfos-link-mode'
+    if mode is not None:
+        marker.write_text(mode)
+    return marker.read_text() if marker.is_file() else None
+
+
 def _refresh(source, target):
     """Copy only when the source is newer, as make would; an unchanged target keeps its time."""
     source, target = Path(source), Path(target)
@@ -209,9 +217,14 @@ def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fal
             capture['native_ir'] = str(Path(native_ir).resolve())
         path.write_text(json.dumps(capture)+'\n')
         # Kbuild relinks vmlinux.o only when an input changed; an unchanged
-        # tree keeps the native object and IR it captured last time.
+        # tree keeps the native object and IR it captured last time. An AOT
+        # link replaces sections in the same vmlinux.o, so after one the
+        # native link runs again.
+        if _link_mode(work) != 'native':
+            (work/'vmlinux.o').unlink(missing_ok=True)
         subprocess.run([*make, 'LD='+str(ROOT/'tools/aot/ld.py'),
                         'bzImage', 'vmlinux'], env=env, check=True)
+        _link_mode(work, 'native')
         _refresh(work/'vmlinux', inputs/'native.vmlinux')
         _refresh(work/'arch/x86/boot/bzImage', inputs/'native.bzImage')
         if native_ir:
@@ -300,6 +313,7 @@ def _build(source, work, inputs, config, *, jobs=8, manifest=None, link_only=Fal
     # The manifest/JSON contents are not Kbuild prerequisites. Force the
     # wrapper to consume this invocation's inputs even when LD is unchanged.
     (work/'vmlinux.o').unlink(missing_ok=True)
+    _link_mode(work, 'aot')
     subprocess.run([*link_make, 'LD='+str(ROOT/'tools/aot/ld.py'),
                     'bzImage', 'vmlinux'], env=env, check=True)
     counts = json.loads((inputs/'counts.json').read_text())
