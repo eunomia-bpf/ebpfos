@@ -22,29 +22,48 @@ from runtime.native.native_build import additional_symbols
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--native-job', type=Path, required=True,
-                        help='store Native job or previously prepared fixture directory')
+    native_input = parser.add_mutually_exclusive_group(required=True)
+    native_input.add_argument('--native-job', type=Path,
+                              help='store Native job or previously prepared fixture directory')
+    native_input.add_argument('--tree', type=Path,
+                              help='persistent configuration tree; update Native in place with make')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--jobs', type=int, default=2)
     parser.add_argument('--check-only', action='store_true')
     parser.add_argument('--fragment', type=Path)
     args = parser.parse_args()
-    native_job, out = args.native_job.resolve(), args.out.resolve()
+    out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
-    if args.check_only or (native_job/'producer.json').is_file():
+    tree = args.tree.resolve() if args.tree else None
+    native_job = args.native_job.resolve() if args.native_job else None
+    if tree and not args.check_only:
+        make = ['make', '-f', 'tools/aot/tree.mk', 'T='+str(tree),
+                'JOBS='+str(args.jobs)]
+        run(out, 'native-sync', [*make, 'sync'])
+        if args.fragment:
+            run(out, 'native-config', [tree/'kernel/scripts/kconfig/merge_config.sh',
+                '-m', '-O', tree, tree/'kernel.config', args.fragment.resolve()])
+            shutil.copy2(tree/'.config', tree/'kernel.config')
+        run(out, 'native-build', [*make, 'native'])
+        state = dict(kernel=dict(tree=subprocess.check_output(
+            ['git', '-C', ROOT/'kernel', 'rev-parse', 'HEAD'], text=True).strip()),
+            encoder=str(tree/'pahole'))
+        sdk = dict(work=str(tree/'build'), products=str(tree/'inputs'))
+    elif args.check_only or (native_job/'producer.json').is_file():
         producer = (out if args.check_only else native_job)/'producer.json'
         saved = json.loads(producer.read_text())
         state, sdk = saved['state'], saved['sdk']
     else:
         state = json.loads((native_job/'source-state.json').read_text())
         sdk = json.loads((native_job/'build/shared-native.json').read_text())
-    source = kernel_source(Path('/workspaces/repository/kernel'), state['kernel']['tree'])
+    source = tree/'kernel' if tree else kernel_source(
+        Path('/workspaces/repository/kernel'), state['kernel']['tree'])
     state['source'] = str(source)
     build = Path(sdk['work'])
     native = Path(sdk['products'])
     encoder = Path(state['encoder'])
     os.environ['PAHOLE_BINARY'] = str(encoder)
-    if args.fragment:
+    if args.fragment and not tree:
         profile = out/'native-profile'
         inputs, raw = profile/'inputs', profile/'build'
         inputs.mkdir(parents=True, exist_ok=True)
@@ -59,7 +78,6 @@ def main():
             '--junitxml='+str(out/'kvm.xml'), '-q',
             'runtime/tests/test_generated_operations_kvm.py::test_generated_operations[constant_results]'],
             cwd=ROOT, env={**os.environ, 'RT_CONSTANT_RESULT_INPUTS':str(out),
-                'RT_KERNEL_BUILD':str(build),
                 'RT_NATIVE_PAHOLE':str(ROOT/'scripts/pahole-globals.sh')})
     producer = out/'producer.json'
     producer.write_text(json.dumps(dict(state=state, sdk=sdk), indent=2)+chr(10))
@@ -101,6 +119,8 @@ def main():
     run(out, 'model-btf-reset', ['llvm-objcopy-18',
         '--remove-section=.BTF', '--remove-section=.BTF.base', model])
     run(out, 'model-btf', [ROOT/'scripts/pahole-globals.sh', '-J', model])
+    # A single rebuilt provider supplies the model and every publication offset.
+    # check-only uses that same provider rather than making another module.
     reader = toolchain.path('link-units')
     catalog = Components.discover(original, model, work=out/'discovery',
         reader=reader, task_view=True, changed_members=['v_ops_constant_result'])
