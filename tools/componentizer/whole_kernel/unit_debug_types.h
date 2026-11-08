@@ -5,10 +5,12 @@
 // Full definitions remain for the types of the unit's functions, variables,
 // globals and facts, for the records its instructions name, for what those
 // hold by value, and for records reached from them through at most `depth`
-// pointers. A record reached only farther away is a declaration marked
+// pointers. A named record reached only farther away is a declaration marked
 // artificial, which type descriptions match by name against the native graph
 // (ImageTypes::describes), no type keeps its declaration line, and no file
-// keeps its checksum or source text. An edit to
+// keeps its checksum or source text. An anonymous record has no name for a
+// declaration to carry (BTF refuses a nameless forward type), so it stays
+// defined at any distance. An edit to
 // a header then changes the units whose code uses the edited types, and a
 // shifted line or a file checksum alone changes none (operator, 2026-11-07: "13038 个单元变化这个要先修").
 #include "llvm/ADT/DenseMap.h"
@@ -141,7 +143,7 @@ inline void keepUsedDebugTypes(llvm::Module &module, unsigned depth) {
       unsigned tag = record->getTag();
       bool named = tag == dwarf::DW_TAG_structure_type || tag == dwarf::DW_TAG_union_type ||
                    tag == dwarf::DW_TAG_class_type || tag == dwarf::DW_TAG_enumeration_type;
-      if (named && steps > depth) continue;
+      if (named && steps > depth && !record->getName().empty()) continue;
       near(record->getRawBaseType());
       for (DINode *element : record->getElements()) near(element);
     } else if (auto *function = dyn_cast<DISubroutineType>(type)) {
@@ -179,7 +181,7 @@ inline void keepUsedDebugTypes(llvm::Module &module, unsigned depth) {
       bool far = steps == distance.end() || steps->second > depth;
       auto placeholder = MDTuple::getTemporary(context, std::nullopt);
       done[type] = placeholder.get();
-      if (named && far && !record->isForwardDecl()) {
+      if (named && far && !record->isForwardDecl() && !record->getName().empty()) {
         MDNode *declaration = DICompositeType::get(
             context, tag, record->getRawName(), plain(record->getRawFile()), 0, rebuild(record->getRawScope()),
             nullptr, 0, 0, 0, DINode::FlagFwdDecl | DINode::FlagArtificial, nullptr, record->getRuntimeLang(), nullptr, nullptr,
