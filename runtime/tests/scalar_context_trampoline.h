@@ -48,7 +48,9 @@ static struct trampoline_program trampoline_load(const char *name,int replacemen
  bpf_program__set_log_buf(result.program,log,1<<20);bpf_program__set_log_level(result.program,2);
  int error=bpf_object__load(result.object);
  char path[160];snprintf(path,sizeof(path),"/output/%s.verifier",name);
- FILE *file=fopen(path,"w");if(file){fputs(log,file);fclose(file);}free(log);
+ FILE *file=fopen(path,"w");if(file){fputs(log,file);fclose(file);}
+ if(error)fprintf(stderr,"%s verifier:%c%s",name,10,log);
+ free(log);
  bpf_program__set_log_buf(result.program,NULL,0);
  trampoline_assert("program_load",error,0);return result;
 }

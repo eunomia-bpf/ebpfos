@@ -14,7 +14,7 @@ int observer_entry(unsigned long *ctx) { observed[0]++;return 0; }
 SEC("fexit/scalar_context_body")
 int observer_exit(unsigned long *ctx) { observed[1]++;observed[2]=ctx[1];return 0; }
 SEC("fexit/scalar_context_pair")
-int observer_pair(unsigned long *ctx) { observed[3]=ctx[2];return scalar_context_clobber(); }
+int observer_pair(unsigned long *ctx) { observed[3]=ctx[2];scalar_context_clobber();return 0; }
 #else
 #ifndef CASE
 #define CASE 0
