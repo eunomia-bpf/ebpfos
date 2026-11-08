@@ -1741,3 +1741,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-08 17:29Z (on the proposal to replace configuration shorthand in the paper draft with the full names): "改"
 
 - 2026-11-08 17:32Z (on the list of what remains untidy: second build entry, old input directories, finished experiments, open audit items): "去清理归档, 尽可能不要用旧的"
+
+- 2026-11-08 22:06Z (on the counts "验证 5988, 受信 70284, 原生 484" and "验证 6910, 受信 81640, 原生 539"): "让 assistant 思考一下怎样大幅度增加验证? 看看? 这个应该不需要重新走完整的编译测试流程, 只需要改验证器然后不断验证代码就好?"
