@@ -31,68 +31,55 @@ inline void keepUsedDebugTypes(llvm::Module &module, unsigned depth) {
   using namespace llvm;
   LLVMContext &context = module.getContext();
 
-  // Types the unit's own metadata names: walk from the module's metadata
-  // without entering a type.
+  // The unit's metadata graph. A type is a root when a node outside the types
+  // names it: the module's metadata, or a scope reached through a type (a
+  // function's local record names its subprogram, which retains the record).
+  // Lists a type owns (members, parameters) are part of that type. Every
+  // record is indexed by name, for the records the instructions name.
   std::vector<DIType *> roots;
   std::vector<DIFile *> files;
+  std::vector<MDNode *> scopes;
+  std::map<std::string, std::vector<DICompositeType *>> records;
   {
-    SmallPtrSet<MDNode *, 32> visited;
-    std::vector<MDNode *> work;
-    auto add = [&](Metadata *md) {
+    SmallPtrSet<MDNode *, 32> visited, rooted;
+    std::vector<std::pair<MDNode *, bool>> work;
+    auto add = [&](Metadata *md, bool fromType) {
       if (auto *node = dyn_cast_or_null<MDNode>(md))
-        if (visited.insert(node).second) work.push_back(node);
+        if (visited.insert(node).second) work.emplace_back(node, fromType);
     };
     SmallVector<std::pair<unsigned, MDNode *>, 8> attached;
     auto attachments = [&](auto &object) {
       attached.clear();
       object.getAllMetadata(attached);
-      for (auto &entry : attached) add(entry.second);
+      for (auto &entry : attached) add(entry.second, false);
     };
     for (Function &function : module) {
       attachments(function);
       for (Instruction &instruction : instructions(function)) {
         attachments(instruction);
         for (Value *operand : instruction.operands())
-          if (auto *value = dyn_cast<MetadataAsValue>(operand)) add(value->getMetadata());
+          if (auto *value = dyn_cast<MetadataAsValue>(operand)) add(value->getMetadata(), false);
       }
     }
     for (GlobalVariable &global : module.globals()) attachments(global);
     for (NamedMDNode &named : module.named_metadata())
-      for (MDNode *operand : named.operands()) add(operand);
+      for (MDNode *operand : named.operands()) add(operand, false);
     while (!work.empty()) {
-      MDNode *node = work.back();
+      MDNode *node = work.back().first;
+      bool fromType = work.back().second;
       work.pop_back();
-      if (auto *type = dyn_cast<DIType>(node)) {
-        roots.push_back(type);
-        continue;
-      }
+      auto *type = dyn_cast<DIType>(node);
+      bool owned = type || (fromType && isa<MDTuple>(node));
+      if (!owned && fromType) scopes.push_back(node);
       if (auto *file = dyn_cast<DIFile>(node)) files.push_back(file);
-      for (const MDOperand &operand : node->operands()) add(operand.get());
-    }
-  }
-
-  // Every record reachable from those types, by name, for the records the
-  // instructions name.
-  std::map<std::string, std::vector<DICompositeType *>> records;
-  {
-    SmallPtrSet<DIType *, 32> visited;
-    std::vector<DIType *> work(roots.begin(), roots.end());
-    auto add = [&](Metadata *md) {
-      if (auto *type = dyn_cast_or_null<DIType>(md)) work.push_back(type);
-    };
-    while (!work.empty()) {
-      DIType *type = work.back();
-      work.pop_back();
-      if (!visited.insert(type).second) continue;
-      if (auto *derived = dyn_cast<DIDerivedType>(type)) {
-        add(derived->getRawBaseType());
-        add(derived->getRawExtraData());
-      } else if (auto *record = dyn_cast<DICompositeType>(type)) {
-        if (!record->getName().empty()) records[record->getName().str()].push_back(record);
-        add(record->getRawBaseType());
-        for (DINode *element : record->getElements()) add(element);
-      } else if (auto *function = dyn_cast<DISubroutineType>(type)) {
-        for (DIType *parameter : function->getTypeArray()) add(parameter);
+      if (auto *record = dyn_cast_or_null<DICompositeType>(type); record && !record->getName().empty())
+        records[record->getName().str()].push_back(record);
+      for (const MDOperand &operand : node->operands()) {
+        auto *next = dyn_cast_or_null<MDNode>(operand.get());
+        if (!next) continue;
+        if (auto *named = dyn_cast<DIType>(next); named && !owned && rooted.insert(named).second)
+          roots.push_back(named);
+        add(next, owned);
       }
     }
   }
@@ -256,6 +243,8 @@ inline void keepUsedDebugTypes(llvm::Module &module, unsigned depth) {
   for (NamedMDNode &named : module.named_metadata())
     for (unsigned index = 0; index < named.getNumOperands(); ++index)
       named.setOperand(index, mapper.mapMDNode(*named.getOperand(index)));
+  // Scopes the new types still name take the new types as well.
+  for (MDNode *scope : scopes) mapper.mapMDNode(*scope);
 }
 
 } // namespace ebpfos::units

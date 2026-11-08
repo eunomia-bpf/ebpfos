@@ -14,6 +14,7 @@ import re
 from tools.kvm_guest import available_memory_gib
 from tools.aot.elf import ELF
 from tools.aot.prepare import pool_labels
+from tools.aot.outputs import set_aside
 
 
 def guest_capacity(memory_mib):
@@ -30,9 +31,9 @@ def run(args):
     try:
         failures = _run(args)
     except BaseException:
-        # A failed orchestration did not produce a current joined result.
-        # Do not leave an earlier successful manifest for the make caller.
-        (args.output/'manifest.json').unlink(missing_ok=True)
+        # A failed orchestration did not produce a current joined result:
+        # the earlier manifest moves aside, so the make caller finds none.
+        set_aside(args.output/'manifest.json')
         raise
     if failures:
         raise RuntimeError('export batches failed; see '+str(args.output/'receipt.json'))

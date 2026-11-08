@@ -68,3 +68,17 @@ verifier.c, which changes with verifier.c. Kernel units already come without
 checksums.
 
 The small table is unit-types-20261108.csv beside this file.
+
+## Follow-up, 2026-11-08 05:30
+
+- The first version left a second copy of a function's local record in its
+  unit: the record's scope, the original subprogram, still retained the old
+  copy (tools/aot/test_compile_class.py caught it). Scopes reached through a
+  type now name roots too and are remapped; 28 kernel units change.
+- Lowering ran one process per pass, 28 per unit, about 0.1 to 0.13 s of
+  process cost each against about 0.9 s of pass work per unit in all. Each
+  pass group (10 groups, plus type names and codegen) is now one make edge and
+  one opt process, and a stage process imports only runtime/link/pipeline.py:
+  the environment comes from the stage's recipe.
+- Check of all three against job 526's code and units, 300 sampled units:
+  stage, IR with type descriptions, and BPF code the same in 300.

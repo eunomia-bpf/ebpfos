@@ -44,6 +44,7 @@ GUEST_MEMORY_MB = 4096
 
 
 from tools.eval.cli import command as evaluation_command
+from runtime.link.pipeline import cached_command, invoke, packed
 
 class GuestIncomplete(RuntimeError):
     """No complete guest transport; never a function rejection."""
@@ -205,11 +206,6 @@ def source_key():
     return subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
 
 
-def packed(path, data):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with gzip.open(path, 'wb', compresslevel=6) as stream: stream.write(data)
-
-
 def packed_compiler_output(path, data, share=False):
     packed(path, data)
 
@@ -220,34 +216,6 @@ def packed_rows(path, rows):
         for row in rows:
             stream.write((json.dumps(row, sort_keys=True)+'\n').encode())
 
-
-def invoke(argv, log, env=None, timeout=None, input_bytes=None):
-    argv = list(map(str, argv))
-    try:
-        p = subprocess.run(argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                           env=env, timeout=timeout, input=input_bytes)
-        output, rc = p.stdout, p.returncode
-    except subprocess.TimeoutExpired as e:
-        output, rc = (e.stdout or b'') + b'\nBATCH_TIMEOUT\n', 124
-    packed(log, (json.dumps({'argv': argv, 'rc': rc}) + '\n').encode() + output)
-    return rc, output.decode(errors='replace')
-
-
-def cached_command(kind, argv, log, inputs, outputs, env=None, timeout=None, input_bytes=None, dependencies=(), defer_outputs=False):
-    from runtime.link.pipeline import BackendFailure, command_result, stage
-    with stage(Path(log).parent, Path(log).stem):
-        rc, text = _cached_command(kind, argv, log, inputs, outputs, env, timeout,
-                                   input_bytes, dependencies, defer_outputs)
-        if kind.startswith(('lower/', 'link/')):
-            try:
-                command_result(rc, argv, backend=kind.endswith('/codegen'))
-            except BackendFailure:
-                return rc, text
-        return rc, text
-
-
-def _cached_command(kind, argv, log, inputs, outputs, env=None, timeout=None, input_bytes=None, dependencies=(), defer_outputs=False):
-    return invoke(argv, log, env, timeout, input_bytes)
 
 def undefined_symbols(object_bytes, object_path, log):
     """Reuse the real ELF symbol query before materializing a warm leaf."""

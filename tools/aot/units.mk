@@ -38,7 +38,10 @@ $(T)/src/index.json: $(T)/inputs/linked-ir.bc $(MODULES) $(C)/units
 
 # Each included edge watches only its previous bitcode and its own plugins.
 # The recipe files change only when that stage's command changes.
-$(T)/units/stages.mk: tools/aot/lower_unit.py tools/aot/lower_stage.py tools/eval/whole_image/run.py runtime/link/pipeline.py
+# The recipes carry each stage's environment, read from the Native image's
+# link record and feature table.
+$(T)/units/stages.mk: tools/aot/lower_unit.py tools/aot/lower_stage.py tools/eval/whole_image/run.py runtime/link/pipeline.py \
+    $(FEATURES) $(wildcard $(T)/inputs/link.json)
 	$(PYTHON) -m tools.aot.lower_unit --make-rules $(T) --compiler $(C) --native $(NATIVE)
 
 include $(T)/units/stages.mk

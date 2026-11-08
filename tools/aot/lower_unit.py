@@ -10,22 +10,20 @@ import os
 from pathlib import Path
 
 from tools.aot.outputs import write_if_changed
-from tools.aot.lower_stage import lower_stage, runner, stages
+from tools.aot.lower_stage import lower_stage, runner, stage_recipe, stages
 
 
 def make_rules(tree, compiler, native, planned=None):
     """Derive make edges from the same pipeline used by all source compilation."""
     units = tree/'units'
     units.mkdir(parents=True, exist_ok=True)
-    planned = stages(runner(tree, native), compiler) if planned is None else planned
+    run = runner(tree, native)
+    planned = stages(run, compiler) if planned is None else planned
     lines = ['.SECONDARY:', '.SECONDEXPANSION:']
     previous = None
     for name, plugins, passes in [*planned, ('codegen', [], None)]:
         recipe = units/(name+'.recipe.json')
-        definition = dict(previous=previous, plugins=plugins, passes=passes)
-        if name == 'codegen':
-            from runtime.link.pipeline import codegen_flags
-            definition['flags'] = codegen_flags('v4')
+        definition = stage_recipe(run, compiler, name, previous, plugins, passes)
         write_if_changed(recipe, json.dumps(definition)+'\n')
         prefix = '$(T)/units/%/'
         inputs = ('$(T)/src/%.bc' if previous is None else
@@ -53,7 +51,7 @@ def lower(compiler, native, source, unit):
     previous = None
     for name, plugins, passes in [*stages(run, compiler), ('codegen', [], None)]:
         lower_stage(compiler, native, source if previous is None else unit/(previous+'.bc'),
-                    unit, name, dict(previous=previous, plugins=plugins, passes=passes), run)
+                    unit, name, stage_recipe(run, compiler, name, previous, plugins, passes))
         previous = name
 
 

@@ -28,15 +28,31 @@ def runner(tree, native):
 
 
 def stages(run, compiler):
-    return [*run.stages(compiler, None, None, granular=True),
+    # One make edge per pass group: each group runs its passes in one opt
+    # process, about a third of the processes of one edge per pass.
+    return [*run.stages(compiler, None, None, granular=False),
             ('type-names', ['types'], 'ebpfos-btf-type-names')]
 
 
-def lower_stage(compiler, native, source, unit, name, recipe, run=None):
+def stage_recipe(run, compiler, name, previous, plugins, passes):
+    """A stage's make recipe: its input stage, plugins and passes, and what it
+    runs with, so a stage process needs none of the runner's modules and a
+    changed environment runs the stage again."""
+    definition = dict(previous=previous, plugins=plugins, passes=passes)
+    if name == 'codegen':
+        from runtime.link.pipeline import codegen_flags
+        definition.update(flags=codegen_flags('v4'), codegen=str(run.codegen_binary(compiler)))
+        return definition
+    environment = run.lowering_environment(compiler, passes)
+    definition['environment'] = {key: value for key, value in sorted(environment.items())
+                                 if os.environ.get(key) != value}
+    definition['unset'] = sorted(key for key in os.environ if key not in environment)
+    return definition
+
+
+def lower_stage(compiler, native, source, unit, name, recipe):
     """Run one make edge, including the existing failure/diagnostic outcome."""
-    from runtime.link.image import pack_object
-    from runtime.link.pipeline import PipelineBug
-    run = run or runner(unit.parent.parent, native)
+    from runtime.link.pipeline import BackendFailure, PipelineBug, cached_command, emit
     unit.mkdir(parents=True, exist_ok=True)
     logs = unit/'logs'
     logs.mkdir(exist_ok=True)
@@ -51,15 +67,24 @@ def lower_stage(compiler, native, source, unit, name, recipe, run=None):
             output = Path(scratch)/('program.o' if name == 'codegen' else name+'.bc')
             try:
                 if name == 'codegen':
-                    rc, text = run.emit_unit('lower/codegen', compiler, source, output,
-                                             logs/'codegen.gz')
+                    def execute(command):
+                        return cached_command('lower/codegen', command, logs/'codegen.gz',
+                                              {'unit': source}, {'object': output}, timeout=None)
+                    try:
+                        rc, text = emit(logs, source, output, codegen=recipe['codegen'],
+                                        flags=recipe['flags'], execute=execute)
+                    except BackendFailure as error:
+                        rc, text = error.returncode, error.output
                 else:
-                    rc, text = run.cached_command('lower/'+name,
+                    environment = {key: value for key, value in os.environ.items()
+                                   if key not in recipe['unset']}
+                    environment.update(recipe['environment'])
+                    rc, text = cached_command('lower/'+name,
                         ['opt-18', *['-load-pass-plugin='+str(compiler/(plugin+'.so'))
                                     for plugin in recipe['plugins']],
                          '-passes='+recipe['passes'], source, '-o', output],
                         logs/(name+'.gz'), {'unit': source}, {'unit': output},
-                        run.lowering_environment(compiler, recipe['passes']), timeout=None)
+                        environment, timeout=None)
             except PipelineBug as error:
                 rc, text = 1, str(error)
             if rc:
@@ -67,6 +92,7 @@ def lower_stage(compiler, native, source, unit, name, recipe, run=None):
                 publish(source, unit/'failed-input.bc')
             else:
                 if name == 'codegen':
+                    from runtime.link.image import pack_object
                     pack_object(output, output, compress=False)
                     replace_if_changed(output, unit/output.name)
                 elif filecmp.cmp(output, source, shallow=False):

@@ -213,3 +213,34 @@ def discard_changed_preparations(run, stages):
         json.dump(dict(reason='preparation used a different pass list from the saved compiler units',
                        retry_ids=sorted(affected),lowering_stages=stages),stream,indent=2)
     return sorted(affected)
+
+
+# The command runner of the lowering stages and the whole-image runner
+# (tools/eval/whole_image/run.py imports these names). It imports only the
+# standard library, so a stage process starts without the runner's modules.
+def packed(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with gzip.open(path, 'wb', compresslevel=6) as stream: stream.write(data)
+
+
+def invoke(argv, log, env=None, timeout=None, input_bytes=None):
+    argv = list(map(str, argv))
+    try:
+        p = subprocess.run(argv, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                           env=env, timeout=timeout, input=input_bytes)
+        output, rc = p.stdout, p.returncode
+    except subprocess.TimeoutExpired as e:
+        output, rc = (e.stdout or b'') + b'\nBATCH_TIMEOUT\n', 124
+    packed(log, (json.dumps({'argv': argv, 'rc': rc}) + '\n').encode() + output)
+    return rc, output.decode(errors='replace')
+
+
+def cached_command(kind, argv, log, inputs, outputs, env=None, timeout=None, input_bytes=None, dependencies=(), defer_outputs=False):
+    with stage(Path(log).parent, Path(log).stem):
+        rc, text = invoke(argv, log, env, timeout, input_bytes)
+        if kind.startswith(('lower/', 'link/')):
+            try:
+                command_result(rc, argv, backend=kind.endswith('/codegen'))
+            except BackendFailure:
+                return rc, text
+        return rc, text
