@@ -8,7 +8,11 @@ import struct
 from tools.aot.elf import ELF, RELA
 
 
-def merge_native(image):
+def merge_native(image, owner=None):
+    """owner names the exported body. A source function exported as a
+    subprogram copy in several programs has one JIT name; its labels are
+    global, so each copy needs its own or every copy's alternatives,
+    exception entries and goto targets bind to one of them."""
     note = next((s for s in image.sections if s.name == '.bpf.aot.native'), None)
     if note is None or not note.data:
         return
@@ -17,7 +21,7 @@ def merge_native(image):
     if (magic, version, reserved) != (0x314A534E, 1, 0):
         raise ValueError('unknown JIT native-sequence export format')
     text = next(i for i, s in enumerate(image.sections) if s.header[2] & 4)
-    function = next(image.functions())[1]
+    function = owner or next(image.functions())[1]
     main = bytearray(image.sections[text].data)
     cursor = 16
     for sequence in range(count):

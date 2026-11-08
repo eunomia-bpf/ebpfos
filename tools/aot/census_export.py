@@ -116,9 +116,9 @@ def _run(args):
         if completed and not args.collect_only and (args.resume or getattr(args, 'verifier_inputs', None) is not None):
             # Collection runs objtool/objcopy and rewrites every JIT object.
             # A made batch already has those outputs: do not recollect it.
+            from tools.aot.export import collection_modules
             collection_sources = [args.native, args.objtool, args.config, args.source_config,
-                                  Path(__file__).with_name('export.py'),
-                                  Path(__file__).with_name('jit.py')]
+                                  *collection_modules()]
             if all(path.stat().st_mtime <= stamp for path in collection_sources if path.exists()):
                 return label, folder, previous['returncode'], label+'.log'
         collect = args.collect_only or ((args.resume or getattr(args, 'verifier_inputs', None) is not None) and completed)

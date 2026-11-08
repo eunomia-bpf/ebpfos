@@ -13,13 +13,13 @@ from tools.aot.elf import ELF, RELA
 from tools.aot.native_sequence import merge_native
 
 
-def finish(source, output, sites=(), *, section=None, binding=None):
+def finish(source, output, sites=(), *, section=None, binding=None, owner=None):
     image = ELF(source)
     functions = list(image.functions())
     if len(functions) != 1:
         raise ValueError('one JIT function per input object is required')
     symbol, function, text, start, size = functions[0]
-    merge_native(image)
+    merge_native(image, owner)
     if section is not None:
         # Keep the original lifetime and native section classification.
         image.sections[text].name = section

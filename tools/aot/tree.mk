@@ -138,7 +138,8 @@ VERIFIER := $(wildcard $(T)/build/kernel/bpf/built-in.a)
 JIT := $(wildcard $(T)/build/kernel/bpf/core.o $(T)/build/arch/x86/net/*.o)
 export: units $(IN)/export/manifest.json
 $(IN)/export/manifest.json: $(IN)/prepared/pools.json $(IN)/exporter/image_export $(VERIFIER) $(JIT) $(IN)/native.o \
-    tools/aot/export.py tools/aot/census_export.py tools/aot/jit.py
+    tools/aot/export.py tools/aot/census_export.py tools/aot/jit.py tools/aot/native_sequence.py \
+    tools/aot/elf.py tools/aot/place_sections.py
 	$(PYTHON) -m tools.aot.census_export --files $(IN)/prepared/export/files.json \
 	  --constant-pools $(IN)/prepared/pools.json --driver $(IN)/exporter/image_export \
 	  --kernel-image $(IN)/native.bzImage --run $(RAW)/verification-kvm --output $(IN)/export \

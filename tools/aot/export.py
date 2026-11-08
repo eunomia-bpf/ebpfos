@@ -185,7 +185,7 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
             else:
                 families[row['program']] = section_family(native_section)
             if not reuse:
-                finish(source, destination, mapped, section=native_section)
+                finish(source, destination, mapped, section=native_section, owner=symbol)
                 made_programs.add(row['program'])
             programs.setdefault(row['program'], []).append(destination)
             if subprogram:
@@ -255,6 +255,14 @@ def input_times(paths):
     return {str(path): Path(path).stat().st_mtime_ns for path in paths if Path(path).exists()}
 
 
+def collection_modules():
+    """The modules that finish an exported object: an edit to any of them
+    finishes every object again, without loading it again."""
+    here = Path(__file__).parent
+    return [here/name for name in ('export.py', 'jit.py', 'native_sequence.py', 'elf.py',
+                                   'place_sections.py')]
+
+
 def reload_plan(files, args):
     """Object verdict dependencies; verifier changes do not affect trusted JITs."""
     from tools.aot.prepare import pool_labels
@@ -279,7 +287,7 @@ def reload_plan(files, args):
                         json.loads(args.constant_pools.read_text()) if args.constant_pools else {})
     verifier = input_times(args.verifier_inputs)
     jit = input_times(getattr(args, 'jit_inputs', None) or [])
-    collection = input_times([args.objtool, Path(__file__).with_name('jit.py')])
+    collection = input_times([args.objtool, *collection_modules()])
     collection_changed = (collection != old['collection'] if old else
                           any(value > stamp for value in collection.values()))
     objects, labels, pending = {}, [], []
