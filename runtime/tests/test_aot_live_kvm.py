@@ -14,6 +14,7 @@ import pytest
 from runtime.link.image import prepare, pack_object, retired_init_text, retired_image_functions
 from tools.kvm_guest import guest
 from tools import toolchain
+from tools.eval.function_table import observe
 
 
 @pytest.mark.function_check
@@ -39,6 +40,13 @@ def test_source_live_replace(request, tmp_path, mode):
     if isinstance(rung, str):
         rung = json.loads(Path(rung).read_text())
     output = request.config.getoption('--guest-results')/mode
+    if tree:
+        output.mkdir(parents=True, exist_ok=True)
+        counts = json.loads((tree/'inputs/counts.json').read_text())
+        (output/'counts.json').write_text(json.dumps(counts, indent=2)+chr(10))
+        (output/'export-receipt.json').write_text((tree/'inputs/export/receipt.json').read_text())
+        observe('runtime-cohort', mode=mode, counts=counts,
+                export_receipt=str(output/'export-receipt.json'), sdk=str(tree/'build'))
     image_name = 'aot' if mode.startswith('aot') else 'native'
     image = Path(rung[image_name+'_image']) if configured else inputs/(image_name+'.bzImage')
     files = {'fixture.ko': inputs/'fixture.ko', **rung.get('files', {})}
@@ -78,7 +86,12 @@ def test_source_live_replace(request, tmp_path, mode):
     if mode != 'native':
         # Images and compiler products may be retained; the client under
         # test must come from this checkout, including its kernel UAPI.
-        loader = toolchain.path('image-link')
+        if tree:
+            tools = tree/'toolchain/llvm-bpf'
+            subprocess.run(['cmake', '--build', str(tools), '--target', 'image-link'], check=True)
+            loader = tools/'bin/image-link'
+        else:
+            loader = toolchain.path('image-link')
         files['image-link'] = loader
         retired, retained_native = [], []
         if full:
