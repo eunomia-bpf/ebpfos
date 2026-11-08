@@ -68,7 +68,8 @@ def test_rung_aot_boot_matches_native(tmp_path, guest_arguments, level):
     recipe = json.loads(Path(case['config']).read_text())
     if case.get('aot_image'):
         recipe['aot_image'] = case['aot_image']
-    recipe.setdefault('aot_image', str(Path(recipe['inputs'])/'aot.bzImage'))
+    if 'aot_image' not in recipe:
+        recipe['aot_image'] = str(Path(recipe['inputs'])/'aot.bzImage')
     # Let the guest runner report missing images and real boot/workload errors.
     boot.run({**recipe, 'mode': 'jit', 'cycles': 1},
              output/('boot-'+case['name']), tmp_path/'boots')
