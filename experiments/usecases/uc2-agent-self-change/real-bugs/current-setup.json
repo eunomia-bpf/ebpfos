@@ -1,10 +1,10 @@
 {
-  "repository_commit": "80a51989c659de387ee02aa55bc34d0d801f4c54",
+  "repository_commit": "8c5874d5f5e4625c95724785ede2fe8adcb4a3f0",
   "jobs": {
-    "loader_refresh": 75,
-    "normal_admission_replay": 76
+    "loader_refresh": 77,
+    "normal_admission_replay": 78
   },
-  "loader_refresh": "failed before make; absolute target not supported by tree_steps log naming",
+  "loader_refresh": "completed; explicit normal-load failures now retain error and diagnostic",
   "counts": {
     "verified": 5988,
     "trusted": 70284,
@@ -96,5 +96,13 @@
     "raw": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/314bd592085c0720ef519f6edbc5f41440ff78d4/current-admission/raw/admission-serial.log.gz"
   },
   "raw": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes",
-  "scope": "Current-context projection and normal-admission attempts only. No bug-catching rate, complete fix admission or scope-binding result."
+  "scope": "Current-context projection and normal-admission attempts only. No bug-catching rate, complete fix admission or scope-binding result.",
+  "latest_export_attempt": {
+    "job": 77,
+    "linked_into_image": false,
+    "status": "failed",
+    "failure_records": 2054,
+    "cause": "collector did not recognize verified_load_failed on an automatic trusted-retry failure; affected batch remained absent from joined export"
+  },
+  "export_receipt_scope": "Retained job 56 image cohort; latest unlinked export attempt is recorded separately."
 }

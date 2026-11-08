@@ -45,7 +45,7 @@ static int export_object(struct object *object, const char *directory,
 		if (entries[i].object != object) continue;
 		struct entry *attempt = &entries[entries[i].load_index];
 		fprintf(loads, "%s,%s,%d,%d,entry-%zu,%u,", entries[i].target,
-			rc ? object->native_error ? "native" : attempt->verified_error ? "verified_load_failed" : "pipeline_bug" : entries[i].tier == BPF_PROG_TIER_VERIFIED ? diagnostic_arm ? "diagnostic_pass" : "verified" : "trusted",
+			rc ? object->native_error ? "native" : !attempt->automatic && attempt->verified_error ? "verified_load_failed" : "pipeline_bug" : entries[i].tier == BPF_PROG_TIER_VERIFIED ? diagnostic_arm ? "diagnostic_pass" : "verified" : "trusted",
 			rc, attempt->verified_error, i, attempt->rejection_log_level);
    csv_text(loads, attempt->rejection);
    if (diagnostic_arm) { fputc(',', loads); csv_text(loads, entries[i].verification); }
@@ -53,7 +53,7 @@ static int export_object(struct object *object, const char *directory,
 	}
 	fflush(loads);
 	if (rc) {
-		fprintf(stderr, "%s: load %s: %d\n", object->native_error ? "JIT failure" : object->loading && object->loading->verified_error ? "verified load failed" : "pipeline bug", object->path, rc);
+		fprintf(stderr, "%s: load %s: %d\n", object->native_error ? "JIT failure" : object->loading && !object->loading->automatic && object->loading->verified_error ? "verified load failed" : "pipeline bug", object->path, rc);
 		if (!object->native_error) result = 1;
 	}
 	for (size_t i = 0; i < count; i++) {

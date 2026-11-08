@@ -121,3 +121,9 @@ lsattr timing or scoped execution. The full existing workload uses the
 filesystem-capable configuration's compiled image, matching producer CPU
 defaults, and its normal source-load and scoped publisher. The shared files,
 peer, audit counts, output oracles and timing windows remain unchanged.
+
+Preparation job 79 stopped while building the scanner: the SDK's installed
+UAPI tree omits linux/bpf_kernel_rule.h. The scanner build now also reads the
+existing producer source's include/uapi directory, after the SDK headers, so
+this project extension comes from the same configured kernel. No header copy,
+SDK fork or host installation is introduced. The guest workload has not run.
