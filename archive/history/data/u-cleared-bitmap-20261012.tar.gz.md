@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-cleared-bitmap-20261012.tar.gz`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/cleared-bitmap-source-20261012.md](../../../experiments/u-imports/cleared-bitmap-source-20261012.md):
+From [archive/experiments/u-imports/cleared-bitmap-source-20261012.md](../../archive/experiments/u-imports/cleared-bitmap-source-20261012.md):
 
 > Raw: `results/u-cleared-bitmap-20261012/`, compressed complete KVM serial,
 > actual loader/verifier triplets, compiler commands, scoped source/objects,

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-compiled-load-20261012-09.tar.gz`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/reference-analysis.md](../../../experiments/rt-component-runtime/reference-analysis.md):
+From [archive/experiments/rt-component-runtime/reference-analysis.md](../../archive/experiments/rt-component-runtime/reference-analysis.md):
 
 > Original-loader regression run 09
 > uses the extended runner without reference mode. Its eight loads, 128 source

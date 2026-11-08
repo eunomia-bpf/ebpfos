@@ -12,7 +12,7 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `rt-kfunc-link-20261012-01/control.log.gz`: /workspaces/repository/experiments/rt-component-runtime/kfunc_control.cpp:23:50: error: use of undeclared identifier 'BPF_F_EBPFOS_COMPONENT'
+- `rt-kfunc-link-20261012-01/control.log.gz`: /workspaces/repository/archive/experiments/rt-component-runtime/kfunc_control.cpp:23:50: error: use of undeclared identifier 'BPF_F_EBPFOS_COMPONENT'
 - `rt-kfunc-link-20261012-01/provider-ir.log.gz`: !949 = !DIEnumerator(name: "___GFP_RETRY_MAYFAIL_BIT", value: 14)
 - `rt-kfunc-link-20261012-01/provider-idioms.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-kfunc-link-20261012-01/work/compiler/sections.so", "-load-pass-plugin=/workspaces/repository/results/rt-kfunc-link-20261012-01/work/compiler/clamp.so", "-load-pass-plugin=/workspaces/repository/results/rt-kfunc-link-20261012-01/work/compiler/fences.so", "-passes=u-section-conventions,ebpfos-user-pointer-clamp,ebpfos-hardware-fences,verify", "/workspaces/repository/results/rt-kfunc-link-20261012-01/work/source.bc", "-o", "/workspaces/repository/results/rt-kfunc-link-20261012-01/work/provider-idioms.bc"], "rc": 0}
 - `rt-kfunc-link-20261012-01/compiler-record.json.gz`: compiler.loop-counts.so=39de9b6677851c44c48976ceee2b9e0987677c43ad0bb04cea29eef96cb4d5be

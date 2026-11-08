@@ -46,9 +46,9 @@ may therefore use division directly, as for a source nonzero proof. This is
 not a clock-field range assertion or a new argument/field annotation. A late
 progress flag, a function-only promise, an unpromised source loop or an
 effectful source iteration supplies no such fact: their zero path remains.
-The [clock regression check](../../../experiments/u-imports/clock-progress-20261012.md)
+The [clock regression check](../../archive/experiments/u-imports/clock-progress-20261012.md)
 records two captured source facts and checks an erased-effect counterexample.
-The [private-word control](../../../experiments/u-imports/private-loop-progress-20261013.md)
+The [private-word control](../../archive/experiments/u-imports/private-loop-progress-20261013.md)
 adds the source's private operand-binding case. Its original division body
 admits in a same-image compiler pair, with 2,050 separate-native matches;
 observable/escaping controls refuse. Private scalar memory does not supply
@@ -62,6 +62,6 @@ annotation changes. An independently checked global with a possible zero
 argument can still reject for its preserved infinite path; a positive test
 caller does not establish a whole-image argument fact.
 
-[Focused results and CSV](../../../experiments/u-imports/mixed-subtraction-20261012.md)
+[Focused results and CSV](../../archive/experiments/u-imports/mixed-subtraction-20261012.md)
 record the original global rejection, a positive static diagnostic's 1,026
 separate-native matches, and withdrawal of an initial candidate that erased zero.

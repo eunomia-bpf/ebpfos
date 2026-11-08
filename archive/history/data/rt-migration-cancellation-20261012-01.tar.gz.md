@@ -4,12 +4,12 @@ Recorded 2026-10-10 from `results/rt-migration-cancellation-20261012-01.tar.gz`.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/README.md](../../../experiments/rt-component-runtime/README.md):
+From [archive/experiments/rt-component-runtime/README.md](../../archive/experiments/rt-component-runtime/README.md):
 
 > ```sh
-> python3 experiments/rt-component-runtime/run_layout.py --recovery fixed --out results/rt-cancellation-NEW
-> python3 experiments/rt-component-runtime/run_layout.py --out results/rt-cancellation-regression-NEW
-> python3 experiments/rt-component-runtime/extract_cancellation.py \
+> python3 archive/experiments/rt-component-runtime/run_layout.py --recovery fixed --out results/rt-cancellation-NEW
+> python3 archive/experiments/rt-component-runtime/run_layout.py --out results/rt-cancellation-regression-NEW
+> python3 archive/experiments/rt-component-runtime/extract_cancellation.py \
 >   --counterexample results/rt-migration-cancellation-20261012-01 \
 >   --run results/rt-cancellation-NEW --regression results/rt-cancellation-regression-NEW
 > ```

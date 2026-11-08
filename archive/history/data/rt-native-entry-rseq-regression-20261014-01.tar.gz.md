@@ -4,12 +4,12 @@ Recorded 2026-10-10 from `results/rt-native-entry-rseq-regression-20261014-01.ta
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/README.md](../../../experiments/rt-component-runtime/native-entry/README.md):
+From [archive/experiments/rt-component-runtime/native-entry/README.md](../../archive/experiments/rt-component-runtime/native-entry/README.md):
 
 > ```sh
-> python3 experiments/rt-component-runtime/native-entry/run.py \
+> python3 archive/experiments/rt-component-runtime/native-entry/run.py \
 >   --out results/rt-native-entry-replay
-> python3 experiments/rt-component-runtime/native-entry/extract.py \
+> python3 archive/experiments/rt-component-runtime/native-entry/extract.py \
 >   --run results/rt-native-entry-replay \
 >   --regression results/rt-native-entry-rseq-regression-20261014-01 \
 >   --out /tmp/rt-native-entry-replay-tables

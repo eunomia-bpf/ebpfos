@@ -8,7 +8,7 @@ refused it. Identical C definitions are distinct objects across compilation
 units. Removing the file-type comparison would let unrelated files be read as
 function tables and would break memory safety.
 
-The [common-owner run](../../experiments/pp-process-versions/common-analysis.md)
+The [common-owner run](../archive/experiments/pp-process-versions/common-analysis.md)
 retains the original compiled KVM failure: preparation succeeds, but the first
 callback measurement stops with controller status16. A three-module rerun
 passes when file creation, type recognition and release live in one kernel

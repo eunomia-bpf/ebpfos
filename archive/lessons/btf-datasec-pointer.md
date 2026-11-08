@@ -28,7 +28,7 @@ Load the exact BTF producer prototype before implementing consumers. Separate BT
 
 ## A section alias must not overlap its members in DATASEC
 
-The [October 11 typed-area control/CSVs](../../experiments/u-imports/percpu-area-20261011.md),
+The [October 11 typed-area control/CSVs](../archive/experiments/u-imports/percpu-area-20261011.md),
 raw `results/u-percpu-area-20261011/`, found that adding a full-size alias
 alongside the original DATASEC entries violates stock non-overlap validation.
 The repair describes storage once and retains the source variable types and

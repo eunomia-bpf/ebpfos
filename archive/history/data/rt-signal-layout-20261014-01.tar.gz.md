@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-signal-layout-20261014-01.tar.gz`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/signal-layout-analysis.md](../../../experiments/rt-component-runtime/signal-layout-analysis.md):
+From [archive/experiments/rt-component-runtime/signal-layout-analysis.md](../../archive/experiments/rt-component-runtime/signal-layout-analysis.md):
 
 > - `results/rt-signal-layout-probe-20261014-01/`: retained header/schema and old
 >   generator inventory with empty void/RCU domains; later selected-manager BTF

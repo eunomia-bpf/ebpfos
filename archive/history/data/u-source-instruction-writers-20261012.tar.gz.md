@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-source-instruction-writers-20261012.tar.gz`.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/source-instruction-writers-20261012.md](../../../experiments/u-imports/source-instruction-writers-20261012.md):
+From [archive/experiments/u-imports/source-instruction-writers-20261012.md](../../archive/experiments/u-imports/source-instruction-writers-20261012.md):
 
 > Raw: `results/u-source-instruction-writers-20261012/`, compressed original
 > source/table controls, compiler commands/snapshots, paired generated IR/ELFs,

@@ -1,10 +1,10 @@
 # A passing random-instruction sample never exercised failure
 
-A conditional assertion about an instruction's failure result says little when every sampled instruction succeeds. Availability counts are needed to state which path the execution actually covered. A large passing corpus cannot silently become evidence for an unobserved hardware branch. [Control](../../experiments/p-inline-asm/random_driver.c).
+A conditional assertion about an instruction's failure result says little when every sampled instruction succeeds. Availability counts are needed to state which path the execution actually covered. A large passing corpus cannot silently become evidence for an unobserved hardware branch. [Control](../archive/experiments/p-inline-asm/random_driver.c).
 
 ## What happened
 
-On 2026-10-10 commit `802859b7cad5d7239c1e481378d8148a8b5f5df6` retained 1,024 separate native/eBPF KVM input pairs for RDSEED/RDRAND semantic relationships. Both guests observed zero instruction failures. The driver includes the condition `!cf && value` as an error, but this sample never took the carry-clear failure branch. `results/p-rng-20261010.tar.gz` retains both availability observations, exact sources and logs. [Driver](../../experiments/p-inline-asm/random_driver.c).
+On 2026-10-10 commit `802859b7cad5d7239c1e481378d8148a8b5f5df6` retained 1,024 separate native/eBPF KVM input pairs for RDSEED/RDRAND semantic relationships. Both guests observed zero instruction failures. The driver includes the condition `!cf && value` as an error, but this sample never took the carry-clear failure branch. `results/p-rng-20261010.tar.gz` retains both availability observations, exact sources and logs. [Driver](../archive/experiments/p-inline-asm/random_driver.c).
 
 ## Root cause
 
@@ -12,7 +12,7 @@ The test can check zero data on failure only when failure occurs. Passing succes
 
 ## Options and trade-offs
 
-More real hardware samples may expose failure but cost guest time and guarantee no particular event. A controlled diagnostic can check code that handles a declared failure, but supplies a different observation from an actual hardware failure. Claiming full coverage from success samples is cheap and incorrect. Keeping the limit explicit preserves design P4's semantic obligation while separating compiler reasoning, stock admission and executed paths; none of these samples establishes distribution quality or speed. [Design](../../docs/design.md), [control](../../experiments/p-inline-asm/random_driver.c).
+More real hardware samples may expose failure but cost guest time and guarantee no particular event. A controlled diagnostic can check code that handles a declared failure, but supplies a different observation from an actual hardware failure. Claiming full coverage from success samples is cheap and incorrect. Keeping the limit explicit preserves design P4's semantic obligation while separating compiler reasoning, stock admission and executed paths; none of these samples establishes distribution quality or speed. [Design](../../docs/design.md), [control](../archive/experiments/p-inline-asm/random_driver.c).
 
 ## Decision and rule location
 
@@ -20,7 +20,7 @@ The current family result remains success-path evidence with zero observed failu
 
 ## Notice it early
 
-For each conditional output assertion, record how many executions reached its premise. Publish zero coverage as zero rather than deriving branch coverage from total input pairs. The availability counters in the [driver](../../experiments/p-inline-asm/random_driver.c) reveal this limitation directly.
+For each conditional output assertion, record how many executions reached its premise. Publish zero coverage as zero rather than deriving branch coverage from total input pairs. The availability counters in the [driver](../archive/experiments/p-inline-asm/random_driver.c) reveal this limitation directly.
 
 ## Related lessons
 

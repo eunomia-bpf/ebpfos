@@ -30,8 +30,8 @@ bytes are compared, and the source stays unchanged. Native destination guards
 are also checked. These are valid private object representations, with no
 pointer dereference, shared-object takeover or memory-model claim. The full WK
 admission check is now complete: WK `035509Z` restores the named body and its
-closure, with [both-round rows](../../experiments/u-imports/wk-035509-effects-20261010.md)
-and [differential key data](../../experiments/u-imports/control-results-20261010.csv).
+closure, with [both-round rows](../../archive/experiments/u-imports/wk-035509-effects-20261010.md)
+and [differential key data](../../archive/experiments/u-imports/control-results-20261010.csv).
 Failed setup attempts and any libbpf BTF fallback are retained; a fallback
 cannot count as success.
 

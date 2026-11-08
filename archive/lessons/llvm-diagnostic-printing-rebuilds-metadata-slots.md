@@ -42,7 +42,7 @@ owns the independent restriction on turning record layouts into permissions.
 
 ## Notice it early
 
-The [SC returned-buffer source query/CSV](../../experiments/sc-static-calls/RETURNED-BUFFER-SPANS-20261011.md)
+The [SC returned-buffer source query/CSV](../archive/experiments/sc-static-calls/RETURNED-BUFFER-SPANS-20261011.md)
 initially tries `Function::print` with a shared tracker; LLVM 18.1.3 has no such
 overload. Incorporating each current function and printing its instructions
 with the shared `ModuleSlotTracker` corrects the query. Failed source/build
@@ -50,14 +50,14 @@ diagnostics and the completed unchanged-IR query remain in
 `results/sc-printk-source-20261011.tar.gz`. This is a diagnostic API correction,
 not a kernel timing or compiler admission result.
 
-The [SC atomic-result diagnostic](../../experiments/sc-static-calls/CORE-ATOMIC-SOURCES-20261011.md)
+The [SC atomic-result diagnostic](../archive/experiments/sc-static-calls/CORE-ATOMIC-SOURCES-20261011.md)
 initially failed to build because `Value.h` only forward-declares
 `ModuleSlotTracker`. Including `llvm/IR/ModuleSlotTracker.h` explicitly and
 incorporating each current function repaired the diagnostic before its
 successful twelve-body query. The raw archive preserves the failed source,
 compiler diagnostic and completed rebuild; this adds no product rule.
 
-The [per-CPU read diagnostic/CSV](../../experiments/sc-static-calls/CPU-READ-STAGE-20261011.md)
+The [per-CPU read diagnostic/CSV](../archive/experiments/sc-static-calls/CPU-READ-STAGE-20261011.md)
 also failed before its query: `IRReader.h` leaves `llvm::Module` incomplete,
 so iteration and the parsed module's `unique_ptr` destruction require an
 explicit `llvm/IR/Module.h` include. The retained first compiler diagnostic
@@ -68,7 +68,7 @@ When a small query over a large debug-rich module spends time reporting each
 row, inspect the LLVM printing overload and reuse its documented metadata
 storage before blaming source analysis or running a broader image batch.
 
-The [U per-CPU producer query/CSV](../../experiments/u-imports/percpu-producer-writers-20261011.md)
+The [U per-CPU producer query/CSV](../archive/experiments/u-imports/percpu-producer-writers-20261011.md)
 repeats both traps: the initial build omits `Module.h`, then uncached
 `Value::print` is stopped after 279.930 seconds with 8,192 partial bytes.
 The explicit include and shared `ModuleSlotTracker`, incorporating each
@@ -78,23 +78,23 @@ exit -15, not a completed census or controlled timing baseline. Commands,
 sources and partial/full outputs remain in `results/u-cpu-producer-writers-20261011/`.
 
 
-The [registry reference check/CSV](../../experiments/sc-static-calls/REGISTRY-REFERENCES-20261013.md) initially compares whole-function printouts around registry generation and both arms return 1: the pass adds unresolved-call diagnostics and named metadata changes printed slot numbers. The completed query instead checks the same instruction objects, operand values, function/call attributes and LLVM verification on five bodies. Native initializer counts change, while those executable properties remain identical. The failed printout check is not an instruction regression; raw attempts remain under `results/sc-registry-references-20261013/`.
+The [registry reference check/CSV](../archive/experiments/sc-static-calls/REGISTRY-REFERENCES-20261013.md) initially compares whole-function printouts around registry generation and both arms return 1: the pass adds unresolved-call diagnostics and named metadata changes printed slot numbers. The completed query instead checks the same instruction objects, operand values, function/call attributes and LLVM verification on five bodies. Native initializer counts change, while those executable properties remain identical. The failed printout check is not an instruction regression; raw attempts remain under `results/sc-registry-references-20261013/`.
 
-The [addressability controls/CSV](../../experiments/sc-static-calls/DISCARDED-ADDRESSABILITY-20261013.md)
+The [addressability controls/CSV](../archive/experiments/sc-static-calls/DISCARDED-ADDRESSABILITY-20261013.md)
 initially expect a printed call with no metadata, but the existing native-set
 pass attaches its checked entry description. The corrected diagnostic ignores
 only that metadata attachment; the separate C++ cleanup control checks actual
 instruction and operand identities. The initial failure is retained in
 `results/sc-discard-addressability-20261013/`.
 
-The [static candidate-reference check/CSV](../../experiments/sc-static-calls/STATIC-TARGET-REFERENCES-20261013.md)
+The [static candidate-reference check/CSV](../archive/experiments/sc-static-calls/STATIC-TARGET-REFERENCES-20261013.md)
 repeats the `IRReader.h` incomplete-Module build failure before its four-body
 metadata inspection. The explicit `Module.h` include repairs that diagnostic;
 its failed build and completed query remain compressed under
 `results/sc-static-target-references-20261013/`. This is host preparation,
 with no guest or admission result.
 
-The [942-body SC index query/CSV](../../experiments/sc-static-calls/INDEX-RANGES-20261014.md)
+The [942-body SC index query/CSV](../archive/experiments/sc-static-calls/INDEX-RANGES-20261014.md)
 repeats the uncached instruction-printer trap: attempts are explicitly stopped
 at 304.179 and 251.118 seconds, each exit -15 and with no completed JSON.
 Sharing ModuleSlotTracker and incorporating each selected function completes

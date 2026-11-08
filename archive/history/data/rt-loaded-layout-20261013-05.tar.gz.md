@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-loaded-layout-20261013-05.tar.gz`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/vm-loaded-analysis.md](../../../experiments/rt-component-runtime/vm-loaded-analysis.md):
+From [archive/experiments/rt-component-runtime/vm-loaded-analysis.md](../../archive/experiments/rt-component-runtime/vm-loaded-analysis.md):
 
 > Allocator layout regression
 > checks the shared entry declarations and runner in their preceding mode.

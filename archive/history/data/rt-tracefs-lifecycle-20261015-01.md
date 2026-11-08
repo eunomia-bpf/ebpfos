@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-tracefs-lifecycle-20261015-01`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/tracefs-lifecycle-analysis.md](../../../experiments/rt-component-runtime/native-entry/tracefs-lifecycle-analysis.md):
+From [archive/experiments/rt-component-runtime/native-entry/tracefs-lifecycle-analysis.md](../../archive/experiments/rt-component-runtime/native-entry/tracefs-lifecycle-analysis.md):
 
 > Raw output is compressed under `results/rt-tracefs-lifecycle-20261015-01/`
 > and `results/rt-tracefs-lifecycle-regression-20261015-01/`. Both first builds

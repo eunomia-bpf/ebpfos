@@ -5,7 +5,7 @@ suffix. A real native symbol can contain that spelling. Importing its literal
 name then looks up a shortened, nonexistent symbol even when the complete
 function is present and registered.
 
-The [eleven-root paired check and CSV](../experiments/u-imports/literal-native-imports-20261014/analysis.md)
+The [eleven-root paired check and CSV](../archive/experiments/u-imports/literal-native-imports-20261014/analysis.md)
 find the two real lock exports in WK125904's image. Ten imports shorten
 `__ebpfos_native_abi___mutex_unlock_slowpath` to `__ebpfos_native_abi`; the
 other shortens its native unit name to `__ebpfos_native_live`. The compiler
@@ -43,7 +43,7 @@ The [October26 V inliner-input readback/CSV](../experiments/v-linking/f1-inline-
 
 The [October26 V entry-alias readback/CSVs](../experiments/v-linking/f1-entry-aliases-20261026/analysis.md) finds forty-nine alias names for physical entries already switched by the F1 journal. Two have matching direct LLVM alias types; forty-seven are direct assignments parsed by LLVM MC. The named target must remain a simple C definition, and its final ELF address and size must equal the alias. An assembler assignment supplies no new prototype or callable permission; source-unit membership names the existing checked target entry once. Forty controls retain incompatible typed aliases and aliases overridden at another native address. The initial private fixture lost its target's ELF name and correctly supplied no equivalence; the passing fixture retains the named public target. Two complete historical selections return with zero frozen losses and no extra kernel execution.
 
-The [RT proc root execution and owner-label CSVs](../experiments/rt-linking/proc-root-data-20261027/analysis.md)
+The [RT proc root execution and owner-label CSVs](../archive/experiments/rt-linking/proc-root-data-20261027/analysis.md)
 retain another numeric-label change after an export-only LTO rebuild. A full
 ownership-record equality assertion stops on five already-refused device/BPF
 rows whose secondary native owner labels change. All 6,754 keyed decisions

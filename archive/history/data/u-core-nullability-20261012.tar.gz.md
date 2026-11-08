@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-core-nullability-20261012.tar.gz`. Run date 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/guarded-writer-facts-20261012.md](../../../experiments/u-imports/guarded-writer-facts-20261012.md):
+From [archive/experiments/u-imports/guarded-writer-facts-20261012.md](../../archive/experiments/u-imports/guarded-writer-facts-20261012.md):
 
 > Raw `results/u-core-nullability-20261012/` contains compressed build/control
 > logs, both KVM serial logs and output archives, and

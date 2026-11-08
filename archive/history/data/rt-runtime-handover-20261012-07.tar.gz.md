@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-runtime-handover-20261012-07.tar.gz`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/handover-analysis.md](../../../experiments/rt-component-runtime/handover-analysis.md):
+From [archive/experiments/rt-component-runtime/handover-analysis.md](../../archive/experiments/rt-component-runtime/handover-analysis.md):
 
 > `results/rt-runtime-handover-20261012-07/` repeats the full prior min/max layout
 > differential with the updated ELF preparation pass: eight publications,

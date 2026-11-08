@@ -1,6 +1,6 @@
 # Matching-image BusyBox port-I/O diagnostic
 
-This record analyzes `results/p-port-busybox-20261002.tar.gz`, including its earlier unresolved-call attempt and later paired control. The [original experiment analysis](../../../experiments/p-planner/io-port/STATUS.md) identifies the BusyBox KVM trace, matching Linux image and selected IR functions. The [inventory](INDEX.md) records storage and raw availability.
+This record analyzes `results/p-port-busybox-20261002.tar.gz`, including its earlier unresolved-call attempt and later paired control. The [original experiment analysis](../../archive/experiments/p-planner/io-port/STATUS.md) identifies the BusyBox KVM trace, matching Linux image and selected IR functions. The [inventory](INDEX.md) records storage and raw availability.
 
 Clang/LLVM 18.1.3 compiled the selected functions with and without the exact 8-bit port-I/O forms. The retained control and `port-btf-paired` input records name the same IR/image, saved compiler revision, options and operation-ID digest. The archived runner substitutes its saved P-pass and splitter snapshots. This is a historical selected cohort, not today's whole-image batch. The guest identifies Linux `7.1.8+` built with Clang/LLD 18.1.3; the original report records image SHA-256 `9ca0983c1b0fda29c4252b4d64e6e145103fe359f84e12026ff20e687251364a`.
 

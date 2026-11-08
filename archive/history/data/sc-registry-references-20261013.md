@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-registry-references-20261013`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/REGISTRY-REFERENCES-20261013.md](../../../experiments/sc-static-calls/REGISTRY-REFERENCES-20261013.md):
+From [archive/experiments/sc-static-calls/REGISTRY-REFERENCES-20261013.md](../../archive/experiments/sc-static-calls/REGISTRY-REFERENCES-20261013.md):
 
 > The current ranking puts delay at 844 BusyBox / 1,586 CORE / 14,977 image roots, followed by clock and xattr. The scoped query reads only `__const_udelay` and four clock bodies. Linux's addressability markers remain their initializer obligations; no call set or native import is declared complete. Registry schema 2 carries source identities, source prototypes and symbol names; callable target code references retain their existing representation and checks.
 >

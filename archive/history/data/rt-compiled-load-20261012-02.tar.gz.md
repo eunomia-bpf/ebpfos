@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-compiled-load-20261012-02.tar.gz`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/load-analysis.md](../../../experiments/rt-component-runtime/load-analysis.md):
+From [archive/experiments/rt-component-runtime/load-analysis.md](../../archive/experiments/rt-component-runtime/load-analysis.md):
 
 > Run 01 stops at a host C++ name
 > collision between the record and its global variable. Writing `struct` fixes

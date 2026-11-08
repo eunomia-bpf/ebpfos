@@ -4,16 +4,16 @@ Recorded 2026-10-10 from `results/rt-owner-effects-regression-20261013-01`. Run 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/README.md](../../../experiments/rt-component-runtime/README.md):
+From [archive/experiments/rt-component-runtime/README.md](../../archive/experiments/rt-component-runtime/README.md):
 
 > ```sh
-> python3 experiments/rt-component-runtime/run_load.py \
+> python3 archive/experiments/rt-component-runtime/run_load.py \
 >   --out results/rt-owner-effects-20261013-01 --owner-effects \
 >   --libbpf .build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a
-> python3 experiments/rt-component-runtime/run_load.py \
+> python3 archive/experiments/rt-component-runtime/run_load.py \
 >   --out results/rt-owner-effects-regression-20261013-01 --owner-handover \
 >   --libbpf .build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a
-> python3 experiments/rt-component-runtime/extract_owner_effects.py \
+> python3 archive/experiments/rt-component-runtime/extract_owner_effects.py \
 >   --run results/rt-owner-effects-20261013-01 \
 >   --regression results/rt-owner-effects-regression-20261013-01
 > ```

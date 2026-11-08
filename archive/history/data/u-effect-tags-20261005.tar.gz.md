@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-effect-tags-20261005.tar.gz`. Run date 2026-
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/EFFECT-TAGS.md](../../../experiments/u-imports/EFFECT-TAGS.md):
+From [archive/experiments/u-imports/EFFECT-TAGS.md](../../archive/experiments/u-imports/EFFECT-TAGS.md):
 
 > Clang 18.1.3 and the retained pahole 1.31 encoded a small fixture using the
 > actual header. libbpf decoded three FUNC declaration tags:

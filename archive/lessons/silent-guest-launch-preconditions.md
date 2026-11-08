@@ -36,4 +36,4 @@ where their generated SQL scripts are opened. The [failed boot, corrected
 control and query/checksum comparisons](../../experiments/eval/sqlite-scan-heavy-agent-20261019/analysis.md)
 retain the result: the same binaries pass after using that bootstrap step.
 Bare guest transport does not supply the full runtime launch environment; do
-not classify the missing directory as a verifier or application regression. The [October24 text-page clock refusal](../experiments/rt-linking/last-pgd-wrap-20261024/analysis.md) occurs before that bootstrap can run, so its exporter also loses `/tmp`. Creating the directory in the shared guest staging preserves the refused-clock archive and its real calibration messages; both exporter controls pass.
+not classify the missing directory as a verifier or application regression. The [October24 text-page clock refusal](../archive/experiments/rt-linking/last-pgd-wrap-20261024/analysis.md) occurs before that bootstrap can run, so its exporter also loses `/tmp`. Creating the directory in the shared guest staging preserves the refused-clock archive and its real calibration messages; both exporter controls pass.

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-loaded-arrival-regression-20261013-01`. Run
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/loaded-arrivals-analysis.md](../../../experiments/rt-component-runtime/loaded-arrivals-analysis.md):
+From [archive/experiments/rt-component-runtime/loaded-arrivals-analysis.md](../../archive/experiments/rt-component-runtime/loaded-arrivals-analysis.md):
 
 > Default-layout regression
 > rebuilds without arrivals. Its preceding source, policy, effect, migration and

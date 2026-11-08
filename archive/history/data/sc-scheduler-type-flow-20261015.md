@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-scheduler-type-flow-20261015`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/SCHEDULER-VALUE-TYPES-20261015.md](../../../experiments/sc-static-calls/SCHEDULER-VALUE-TYPES-20261015.md):
+From [archive/experiments/sc-static-calls/SCHEDULER-VALUE-TYPES-20261015.md](../../archive/experiments/sc-static-calls/SCHEDULER-VALUE-TYPES-20261015.md):
 
 > P: 59 dispatch + 32 reference requests,
 > declarations. Only two dispatch types are
@@ -21,9 +21,9 @@ No explicit invocation was recovered from the selected text; the existing analys
 
 Observed results (source statements, including failed attempts):
 
-- `sc-scheduler-type-flow-20261015/publication.json.gz`: staged.experiments/sc-static-calls/SCHEDULER-VALUE-TYPES-20261015-counts.csv.mode=100644
-- `sc-scheduler-type-flow-20261015/publication.json.gz`: staged.experiments/sc-static-calls/SCHEDULER-VALUE-TYPES-20261015-counts.csv.oid=bdb0bff7911b8cd040328c0b36046b34b7036c6e
-- `sc-scheduler-type-flow-20261015/publication.json.gz`: staged.experiments/sc-static-calls/SCHEDULER-VALUE-TYPES-20261015-counts.csv.sha256=9dc69b378653eb870f7eaa98f712a431270c09f258a3c563d1791c41fbfd7ff5
+- `sc-scheduler-type-flow-20261015/publication.json.gz`: staged.archive/experiments/sc-static-calls/SCHEDULER-VALUE-TYPES-20261015-counts.csv.mode=100644
+- `sc-scheduler-type-flow-20261015/publication.json.gz`: staged.archive/experiments/sc-static-calls/SCHEDULER-VALUE-TYPES-20261015-counts.csv.oid=bdb0bff7911b8cd040328c0b36046b34b7036c6e
+- `sc-scheduler-type-flow-20261015/publication.json.gz`: staged.archive/experiments/sc-static-calls/SCHEDULER-VALUE-TYPES-20261015-counts.csv.sha256=9dc69b378653eb870f7eaa98f712a431270c09f258a3c563d1791c41fbfd7ff5
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 

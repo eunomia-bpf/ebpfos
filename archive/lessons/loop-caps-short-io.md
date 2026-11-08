@@ -1,12 +1,12 @@
 # Bounded lowering truncated valid Linux I/O
 
-The [October26 verifier-state review/CSVs](../experiments/u-imports/loop-state-20261026/analysis.md) finds a precondition-ordering error in the optional E candidate. `iter_active_depths_differ()` indexes current frames and stack slots using the old state's layout; the existing `states_equal()` checks frame/call-site and stack compatibility. The candidate called the helper first. Reordering the conjunction establishes those preconditions before inspection, as the original infinite-loop check already does. This is a source-review finding; no crash is claimed. The existing load/execution controls are replayed separately, and the conditional argument lives in the protocol-loop idiom note. The shared kernel, compiler and verifier budgets remain unchanged.
+The [October26 verifier-state review/CSVs](../archive/experiments/u-imports/loop-state-20261026/analysis.md) finds a precondition-ordering error in the optional E candidate. `iter_active_depths_differ()` indexes current frames and stack slots using the old state's layout; the existing `states_equal()` checks frame/call-site and stack compatibility. The candidate called the helper first. Reordering the conjunction establishes those preconditions before inspection, as the original infinite-loop check already does. This is a source-review finding; no crash is claimed. The existing load/execution controls are replayed separately, and the conditional argument lives in the protocol-loop idiom note. The shared kernel, compiler and verifier budgets remain unchanged.
 
-The [October26 source-module comparison/CSVs](../../experiments/u-imports/loop-inputs-20261026/analysis.md) extends the progress counterexample beyond the loop body. Changing a global list initializer to a self-cycle leaves the function's instructions identical, so the preceding E tool still assigns the contract; the effects checker allows the read-only change too. A changed independent producer also escapes a body-only comparison. The repaired optional compiler compares the complete supplied source module, including initializers and helper/producer bodies, and refuses changed modules carrying existing E tags. It conservatively withholds unrelated edits and does not establish the native protocol's progress or external bindings. Nine controls reproduce the old decisions and check the repair; all 20,965 prepared functions and both frozen lists retain, with bitcode byte-identical to the preceding E image. An initial repeated-preparation refusal came from debug rebasing's distinct copies of literal loop hints; normalizing only those literal hints in the comparison copy retains their values and leaves emitted metadata unchanged. No changed or infinite body was executed, and no new admission is claimed.
+The [October26 source-module comparison/CSVs](../archive/experiments/u-imports/loop-inputs-20261026/analysis.md) extends the progress counterexample beyond the loop body. Changing a global list initializer to a self-cycle leaves the function's instructions identical, so the preceding E tool still assigns the contract; the effects checker allows the read-only change too. A changed independent producer also escapes a body-only comparison. The repaired optional compiler compares the complete supplied source module, including initializers and helper/producer bodies, and refuses changed modules carrying existing E tags. It conservatively withholds unrelated edits and does not establish the native protocol's progress or external bindings. Nine controls reproduce the old decisions and check the repair; all 20,965 prepared functions and both frozen lists retain, with bitcode byte-identical to the preceding E image. An initial repeated-preparation refusal came from debug rebasing's distinct copies of literal loop hints; normalizing only those literal hints in the comparison copy retains their values and leaves emitted metadata unchanged. No changed or infinite body was executed, and no new admission is claimed.
 
-The [October26 source protocol contract/CSVs](../../experiments/u-imports/loop-contracts-20261026/analysis.md) exposes a complementary progress obligation. The source-effects checker allows an ordinary pointer walk to change from `next` to `alternate`: it changes no shared writes, but an alternate self-link can loop where the original next-link reaches NULL. This is a host source-containment decision and a source counterexample, not an executed Linux failure. The E compiler therefore requires an explicit original input and conservatively retains the native progress assumption only for the unchanged complete source body; it refuses a changed body carrying an old E tag. All four progress/effects controls pass. This can withhold harmless edits, and does not prove native termination, but prevents effect containment from silently supplying it. Runtime instructions and verifier budgets are unchanged.
+The [October26 source protocol contract/CSVs](../archive/experiments/u-imports/loop-contracts-20261026/analysis.md) exposes a complementary progress obligation. The source-effects checker allows an ordinary pointer walk to change from `next` to `alternate`: it changes no shared writes, but an alternate self-link can loop where the original next-link reaches NULL. This is a host source-containment decision and a source counterexample, not an executed Linux failure. The E compiler therefore requires an explicit original input and conservatively retains the native progress assumption only for the unchanged complete source body; it refuses a changed body carrying an old E tag. All four progress/effects controls pass. This can withhold harmless edits, and does not prove native termination, but prevents effect containment from silently supplying it. Runtime instructions and verifier budgets are unchanged.
 
-The October17 [source-frame regression/CSVs](../experiments/u-imports/returning-source-frames-20261017/analysis.md)
+The October17 [source-frame regression/CSVs](../archive/experiments/u-imports/returning-source-frames-20261017/analysis.md)
 shows why complete iteration counts and equal effects still do not establish
 the source result. A generated returning group exposes its own caller frame:
 all100 native KVM controls complete with the wrong caller-range result while
@@ -17,7 +17,7 @@ children and reused implementations. The valid BPF object remains exact and
 new replacements remain open. The compiler mechanism stays in the existing
 [constant-loop-counts idiom](../history/idioms/constant-loop-counts.md).
 
-The October17 [returning-source binding repair/CSVs](../experiments/u-imports/retry-source-bindings-20261017/analysis.md)
+The October17 [returning-source binding repair/CSVs](../archive/experiments/u-imports/retry-source-bindings-20261017/analysis.md)
 adds a separate completion counterexample:cloning a weak callee bypassed the
 native linker's selected definition. All100 native KVM controls completed
 with a different result. A retained parent alone is insufficient when reuse
@@ -28,7 +28,7 @@ and valid BPF bytes remain exact,but real fault/exhaustion/cleanup acceptance
 and new kernel replacements remain0. The compiler rule stays in the existing
 [constant-loop-counts idiom](../history/idioms/constant-loop-counts.md).
 
-The October17 [loop pointer-origin repair/CSVs](../experiments/u-imports/loop-pointer-origins-20261017/analysis.md)
+The October17 [loop pointer-origin repair/CSVs](../archive/experiments/u-imports/loop-pointer-origins-20261017/analysis.md)
 separates the first list-head iteration from later loaded nodes without
 substituting pointers or weakening their stores. LLVM peeling requires
 loop-simplify form, current analyses and LCSSA; omitting them first crashed
@@ -40,7 +40,7 @@ budget is charged by one source iteration. Keep complete retry/loop
 acceptance open until actual faults, suspension, nested calls, partial
 effects and native cleanup are checked.
 
-The October14 [finite-reader comparison/CSV](../experiments/u-imports/finite-readers-20261014/analysis.md)
+The October14 [finite-reader comparison/CSV](../archive/experiments/u-imports/finite-readers-20261014/analysis.md)
 retains the complete source count after ordinary loads become independently
 checked calls. Inspect the real single-load body rather than requiring its
 memory-analysis attributes; retain the caller's progress and nonsynchronization
@@ -52,7 +52,7 @@ remain independent stops. No source cap or new annotation is introduced.
 
 A compiler-imposed loop or byte cap can produce an admitted program that returns less work than native Linux for the same request.
 
-[The callback regression/CSV](../../experiments/u-imports/callback-buffer-regression-20261013.md)
+[The callback regression/CSV](../archive/experiments/u-imports/callback-buffer-regression-20261013.md)
 shows a related proof loss without a source cap: outlining hides the original
 writer extent, then an independent saved record loses the counter's range.
 `tnum_sbin` first rejects nullable arithmetic at79; retaining its65-byte
@@ -63,13 +63,13 @@ source intervals1..64 and0..63 retains all64 iterations and admits at166;
 integers, not source fields or iteration limits. Allocator publication and
 outer restart remain open. The compiler rule stays in [constant-loop-counts.md](../history/idioms/constant-loop-counts.md).
 
-The October14 [complete read-loop regression check/CSV](../experiments/u-imports/loop-reader-regressions-20261014/analysis.md) finds ten lost bitmap admissions after an earlier ABI pass outlines ordinary reads and conservatively widens memory attributes. Inspecting the real reader bodies restores the existing source bound without reverting the ABI order or supplying a work cap. All sixteen U losses and five V controls are checked together; ten complete loads recover, and 2,048 bitmap/clump executions match separate native Linux. Five unrelated U budget losses remain. The rule stays in the existing idiom document.
+The October14 [complete read-loop regression check/CSV](../archive/experiments/u-imports/loop-reader-regressions-20261014/analysis.md) finds ten lost bitmap admissions after an earlier ABI pass outlines ordinary reads and conservatively widens memory attributes. Inspecting the real reader bodies restores the existing source bound without reverting the ABI order or supplying a work cap. All sixteen U losses and five V controls are checked together; ten complete loads recover, and 2,048 bitmap/clump executions match separate native Linux. Five unrelated U budget losses remain. The rule stays in the existing idiom document.
 
 ## What happened
 
 The [October22 short-source-loop report/CSV](../experiments/p-asm-files/short-source-loops-20261022/analysis.md) finds finite loops with 3–510 proved backedges left below an 8,192-backedge representation cutoff. Removing that selection cutoff reuses the existing LLVM ScalarEvolution bound and iterator lowering, preserving source exits and effects; unknown and zero-backedge loops remain unchanged. Twelve paired relinks gain two complete closures without losses, and 8,192 separate native/eBPF KVM comparisons of the original Linux functions match returns and all controlled bytes. Neither an object size nor a verifier budget supplies these loop bounds.
 
-The October13 [two-core bitmap check/CSV](../../experiments/u-imports/core-loop-progress-20261013.md)
+The October13 [two-core bitmap check/CSV](../archive/experiments/u-imports/core-loop-progress-20261013.md)
 uses source progress together with a complete modular-state proof, rather
 than a chosen scan size. An odd w-bit counter repeats after2^w states;
 ordinary unchanged reads and no observable loop operations make that repeat
@@ -164,7 +164,7 @@ Inspect outer and inner budgets together. A proposed chain control should retain
 
 ## A geometric source bound preserves completion, 2026-10-11
 
-[The halving rule and CSV](../../experiments/u-imports/halving-loops-20261011.md)
+[The halving rule and CSV](../archive/experiments/u-imports/halving-loops-20261011.md)
 use a source recurrence and exit, rather than a compiler work allowance.
 After the first logical shift, a w-bit count is at most 2^(w-1)-1, including
 an initial zero that decrements and wraps. A continuing source edge requires
@@ -189,7 +189,7 @@ lookups match original canonical IR in a separate stock guest. The installed
 Linux exception table and faults are not exercised. Raw:
 `results/u-halving-search-20261011/`; whole-image WK admission remains pending.
 
-[The core follow-up and CSV](../../experiments/u-imports/halving-core-followup-20261011.md)
+[The core follow-up and CSV](../archive/experiments/u-imports/halving-core-followup-20261011.md)
 adds `btf_record_find`'s independent KVM admission using the unchanged rule.
 Signed midpoint searches require a different proof: canonical LLVM retains
 wrapping `sub`/`add`, not `nsw`. The retained 32-step host arithmetic diagnostic
@@ -288,7 +288,7 @@ The [implicit-result ABI control/CSV](../../experiments/v-verifier/IMPLICIT-INTE
 
 ## A product rank still needed independent scalar scans, 2026-10-11
 
-[The pair-progress control and CSV](../../experiments/u-imports/scalar-pair-progress-20261011.md),
+[The pair-progress control and CSV](../archive/experiments/u-imports/scalar-pair-progress-20261011.md),
 raw `results/u-pair-progress-20261011/`, retain the complete source recurrence:
 the positive pair product halves, giving fewer than 2w backedges. A pure
 masked logical shift reaches an all-zero, permanent suffix after w shifts;
@@ -304,7 +304,7 @@ rebuilt source and execution objects match their measured bytes. One
 incorrect authority-table path refuses before verification and is corrected;
 that failure is retained. Full-image WK acceptance remains pending.
 
-The [sparse bitmap regression repair](../../experiments/u-imports/bitmap-scan-regression-20261011.md)
+The [sparse bitmap regression repair](../archive/experiments/u-imports/bitmap-scan-regression-20261011.md)
 recovers `llc_count_cores` after a shorter least-set-bit expansion loses the
 verifier's cursor relation. Its bound follows from the source's filtered
 nonzero word and strictly advancing cursor, rather than an imposed work cap.
@@ -330,7 +330,7 @@ adjacent CSVs retain that scope. A summary count cannot supply a loop bound
 without its actual source invariant; typed RCU lifetime and legal compiled
 re-entry remain open.
 
-[Sparse scans beginning above zero/CSV](../../experiments/u-imports/bitmap-start-20261012.md)
+[Sparse scans beginning above zero/CSV](../archive/experiments/u-imports/bitmap-start-20261012.md)
 find the opposite mistake: requiring a zero initial cursor withheld a real
 source termination proof. The xstate source starts at2; exposing62 visits
 admits its previously rejected body in a same-image pair. The source family
@@ -339,7 +339,7 @@ load still fails ENOSPC despite a named success; an identical-object quiet
 replay returns0. A full diagnostic buffer is not a successful load, and a
 proved scalar loop bound supplies no array or pointer fact.
 
-[Carried bitmap progress/CSV](../../experiments/u-imports/bitmap-word-20261012.md)
+[Carried bitmap progress/CSV](../archive/experiments/u-imports/bitmap-word-20261012.md)
 supplies a different source rank: each visit clears one selected set bit of
 the exact carried word. Both initial and backedge index/word pairs must match;
 word width alone cannot justify progress with an unrelated or stale index.
@@ -351,7 +351,7 @@ Linux. Literal undefined/poisoned initial words refuse. Every source exit
 and effect remains; no array, pointer, publication or retry-termination
 permission follows. One focused original gain, next WK acceptance pending.
 
-The [returning-call compiler/CSV](../../experiments/u-imports/returning-calls-20261012.md)
+The [returning-call compiler/CSV](../archive/experiments/u-imports/returning-calls-20261012.md)
 implements the earlier child-error counterexample in the product cut: source
 returns and compiler statuses have distinct treatment. Its128 actual failed
 resumes preserve the pending caller phase and source result; restoring the
@@ -362,7 +362,7 @@ whole record. Source effects and child storage remain unchanged throughout.
 Raw `results/u-returning-calls-20261012/` also retains the missing real-callee
 open failures and the later actual pointer-store rejection before repair.
 
-The [source NULL-check repair/CSV](../../experiments/u-imports/resume-null-checks-20261013.md)
+The [source NULL-check repair/CSV](../archive/experiments/u-imports/resume-null-checks-20261013.md)
 records another resumption trap: direct header dispatch bypasses a dominating
 preheader check. Restore only the input body's exact immutable-argument fact
 on active phases; preserve original NULL exits and completed idempotence.
@@ -372,7 +372,7 @@ rejected. Real `count_strings_kernel` still rejects when a saved task pointer
 reloads as scalar; `bpf_prog_array_length` cannot open without its referenced
 data binding. Source nullability is not typed-record storage or closure.
 
-The [private scalar-progress control/CSV](../../experiments/u-imports/private-loop-progress-20261013.md)
+The [private scalar-progress control/CSV](../archive/experiments/u-imports/private-loop-progress-20261013.md)
 finds the opposite source-audit mistake: an exclusively private stack word
 and an empty tied operand binding make no observable iteration progress.
 The existing source loop promise therefore excludes the division helper's
@@ -383,7 +383,7 @@ match, including two actual quotient wraps beyond four billion iterations.
 The repaired clock object stays byte-identical. No new source exit or cap,
 annotation, native provider, kernel change or verifier budget follows.
 
-The [relative cursor compiler/CSV](../../experiments/u-imports/relative-cursors-20261013.md)
+The [relative cursor compiler/CSV](../archive/experiments/u-imports/relative-cursors-20261013.md)
 removes absolute pointer storage when exact constant-stride source progress
 can be represented by an offset from the original base. It changes no source
 completion or bound. All 4,096 before/after comparisons match separate native
@@ -412,7 +412,7 @@ guest: a closed read graph alone still leaves pointer spills contextual. Raw
 The merged U/V build preserves the four measured ELFs and reader ELF exactly.
 ## Allocator ordinary effects, 2026-10-13
 
-The [numeric-iterator source rule/CSV](../../experiments/u-imports/numeric-effect-loops-20261013.md)
+The [numeric-iterator source rule/CSV](../archive/experiments/u-imports/numeric-effect-loops-20261013.md)
 uses the original progress contract and complete fixed-cell state, rather than
 a guessed short search range. The allocator caller's independent global check
 passes with its real helpers retained; the full load then reaches the real
@@ -425,9 +425,9 @@ This loop result grants no metadata validity or non-null field-read contract.
 
 The operator-requested [may_goto prototype](../experiments/proto/archive/loops/may-goto-live-loops/analysis.md) tests an explicit error policy rather than claiming an equivalent product lowering. Three actual Linux loops match10,568 BusyBox-workload returns with zero exhaustion. Separate valid8-MiB inputs make all three transformed bodies return-ETIMEDOUT at65,536 back edges, while original Linux finishes with8,388,608/0/8,388,608. Stock x86 refreshes its counter subject to a time interval, so the instruction is not a fixed source trip bound. These read-only bodies avoid source-write rollback, but a caller still needs an error channel. Raw `results/proto-may-goto-live-20261015-08/` and adjacent workload/stress CSVs retain both observations; no verifier limit changed and no universal completion claim follows.
 
-The October15 [checked-loop iterator regression/CSV](../../experiments/u-imports/loop-iterator-exits-20261015/analysis.md) shows that an explicit failure exit still has resource obligations: the new timed escape in `__pick_last_entity` bypassed three numeric-iterator destroys and stock verification rejected the terminal effect. Exact local may/must liveness now supplies cleanup only when every incoming path agrees; escaped or conditional state refuses instrumentation. The single lost scheduler admission recovers with four retained controls in ten KVM loads. This proves admission of the cleanup, not scheduler execution, workload non-exhaustion or per-call cost.
+The October15 [checked-loop iterator regression/CSV](../archive/experiments/u-imports/loop-iterator-exits-20261015/analysis.md) shows that an explicit failure exit still has resource obligations: the new timed escape in `__pick_last_entity` bypassed three numeric-iterator destroys and stock verification rejected the terminal effect. Exact local may/must liveness now supplies cleanup only when every incoming path agrees; escaped or conditional state refuses instrumentation. The single lost scheduler admission recovers with four retained controls in ten KVM loads. This proves admission of the cleanup, not scheduler execution, workload non-exhaustion or per-call cost.
 
-The October17 [compiler RCU cleanup/CSVs](../experiments/u-imports/rcu-terminal-scopes-20261017/analysis.md) repeats this resource issue for checks inserted after atomic scopes: NULL failures and loop exhaustion must close the compiler-added RCU interval on every feasible error edge. Emit failure cleanup after its predecessors exist, and require one agreed scope identity; source/nested/ambiguous scopes retain their refusal. All12 saved stops advance,6 admit in this recipe,0 new names link. This preserves added-scope balance only: native lock cleanup, accepted effects, valid-input budget exhaustion and complete retry semantics remain open.
+The October17 [compiler RCU cleanup/CSVs](../archive/experiments/u-imports/rcu-terminal-scopes-20261017/analysis.md) repeats this resource issue for checks inserted after atomic scopes: NULL failures and loop exhaustion must close the compiler-added RCU interval on every feasible error edge. Emit failure cleanup after its predecessors exist, and require one agreed scope identity; source/nested/ambiguous scopes retain their refusal. All12 saved stops advance,6 admit in this recipe,0 new names link. This preserves added-scope balance only: native lock cleanup, accepted effects, valid-input budget exhaustion and complete retry semantics remain open.
 
 
 The [October18 retained-scope replay/CSVs](../experiments/p-asm-files/retained-rcu-20261018/analysis.md) extends the same cleanup to already-lowered units whose old function marker lacks per-call identities. Recover an identity only from matching native acquire/release witnesses,adjacent stock calls,the same lock object and a complete agreeing CFG;the function marker alone grants nothing. All20 saved P stops give17 advances/6 recipe admissions,0 new linked names;3 graphs still refuse. Preserve the declaration’s checked native-call witness on a new stock unlock:without it,the dependency reader reports outside BPF support in17 units even though the call ABI is unchanged. All4105 saved admissions yield one changed body,which retains fresh paired KVM admission.42 actual verifier receipts and20480 KVM userspace mock-primitive state pairs retain the execution scope. Native lock cleanup and full mixed-context acceptance remain open.
@@ -474,8 +474,8 @@ The October20 [RT BTF batch/CSV](../experiments/rt-live/array-query-batches-2026
 
 The October24 [shift-threshold controls/CSV](../experiments/p-asm-files/shift-bound-intake-20261024/analysis.md) distinguish testing the incoming value from testing its shifted successor. A rotated test of the incoming value can execute one final zero-valued trip; its effects must survive the compiler's redundant counter guard. The generic unsigned proof retains that trip, passes 852,454 host result comparisons and 393,216 native/BPF KVM fixture comparisons, and supplies no original-body admission or timing claim.
 
-The [RT scheduler loop-fault trial/CSV](../experiments/rt-linking/scheduler-loop-fault-20261024/analysis.md) separates a deliberately nonterminating source edit from its checked version: stock first rejects the loop, then one existing timed backedge reaches ELOOP and revokes only the calling task. It does not prove the source loop terminates. Task failure exits require an integer-returning entry with no source memory or call effects, so an early return cannot abandon source locks/references or partial writes; fifteen controls retain ordinary exceptions, source bounds and unchanged providers. A stable selected peer keeps its exact view while the faulting task resumes400 native yields without a restore request. All fault-view and loader descriptors close before execution; the program ID later disappears while the task is still alive. This is task-local binding recovery, not a proof of stateful rollback or physical JIT-page reclamation.
+The [RT scheduler loop-fault trial/CSV](../archive/experiments/rt-linking/scheduler-loop-fault-20261024/analysis.md) separates a deliberately nonterminating source edit from its checked version: stock first rejects the loop, then one existing timed backedge reaches ELOOP and revokes only the calling task. It does not prove the source loop terminates. Task failure exits require an integer-returning entry with no source memory or call effects, so an early return cannot abandon source locks/references or partial writes; fifteen controls retain ordinary exceptions, source bounds and unchanged providers. A stable selected peer keeps its exact view while the faulting task resumes400 native yields without a restore request. All fault-view and loader descriptors close before execution; the program ID later disappears while the task is still alive. This is task-local binding recovery, not a proof of stateful rollback or physical JIT-page reclamation.
 
-The [RT file-loop fault/CSV](../experiments/rt-linking/file-loop-fault-20261024/analysis.md) keeps callback error return separate from task revocation. A checked effect-free write_null returns ELOOP through VFS; the supervisor revokes its object view only after the failed application drains. The same file held by a global worker then recovers. An application that handles the error without failing does not trigger this supervision policy. Stock timed backedges use initialized slots in the current BPF function frame, so the native-context check may recognize that exact resolved operation without admitting other helpers. Direct source rejection, stock global admission, old binding refusal and new execution remain separate evidence;32 scope controls preserve normal exceptions/providers/bounds and refuse source effects. This establishes neither source-loop completion nor stateful or in-call object rollback.
+The [RT file-loop fault/CSV](../archive/experiments/rt-linking/file-loop-fault-20261024/analysis.md) keeps callback error return separate from task revocation. A checked effect-free write_null returns ELOOP through VFS; the supervisor revokes its object view only after the failed application drains. The same file held by a global worker then recovers. An application that handles the error without failing does not trigger this supervision policy. Stock timed backedges use initialized slots in the current BPF function frame, so the native-context check may recognize that exact resolved operation without admitting other helpers. Direct source rejection, stock global admission, old binding refusal and new execution remain separate evidence;32 scope controls preserve normal exceptions/providers/bounds and refuse source effects. This establishes neither source-loop completion nor stateful or in-call object rollback.
 
-The [RT in-call file recovery/CSV](../experiments/rt-linking/file-direct-fault-20261024/analysis.md) closes the handled-error gap for effect-free callbacks: the compiler passes the real live file to a non-sleeping revoke operation before returning ELOOP. Per-view locking serializes table publication/removal with revocation; code leases survive until final file release. The admission caller gets its file from the stock task-file iterator, never a synthetic allocation. Authorize the destructive operation at load with CAP_SYS_BOOT. At native binding, match the resolved core-relative call address on x86; far-call JITs retain the BTF ID, and the temporary kfunc table is already gone. Ten classifier controls retain rejection of other calls. This does not justify abandoning source locks, references or partial writes.
+The [RT in-call file recovery/CSV](../archive/experiments/rt-linking/file-direct-fault-20261024/analysis.md) closes the handled-error gap for effect-free callbacks: the compiler passes the real live file to a non-sleeping revoke operation before returning ELOOP. Per-view locking serializes table publication/removal with revocation; code leases survive until final file release. The admission caller gets its file from the stock task-file iterator, never a synthetic allocation. Authorize the destructive operation at load with CAP_SYS_BOOT. At native binding, match the resolved core-relative call address on x86; far-call JITs retain the BTF ID, and the temporary kfunc table is already gone. Ten classifier controls retain rejection of other calls. This does not justify abandoning source locks, references or partial writes.

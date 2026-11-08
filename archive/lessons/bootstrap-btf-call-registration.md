@@ -174,7 +174,7 @@ arms are in `results/p-native-cr4-update-20261013/`.
 
 ## Shared instruction filters rejecting native dependencies, October 15
 
-The [RT RNG-entry check/CSVs](../../experiments/rt-component-runtime/native-entry/random-link-analysis.md)
+The [RT RNG-entry check/CSVs](../archive/experiments/rt-component-runtime/native-entry/random-link-analysis.md)
 recurs after the declared native set is registered for component replacement.
 Both registrations return zero, but `get_random_u64` still refuses after 139
 processed instructions. Temporary KVM tracing records the native filter's
@@ -198,7 +198,7 @@ The [WK common-native handoff/CSV](../history/wk-runs/wk-common-native-handoff-2
 
 ## A newer native aggregate needed its original prototype additions, 2026-10-16
 
-The [PP field-policy integration/CSVs](../../experiments/pp-process-versions/field-analysis.md)
+The [PP field-policy integration/CSVs](../archive/experiments/pp-process-versions/field-analysis.md)
 reuses P's surviving aggregate after the older borrowed aggregate is retired.
 Its compiled registry contains7,374 entries, but the retained RT BTF lacks
 five newer boundary functions. The image boots and native PP passes;

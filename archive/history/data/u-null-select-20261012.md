@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-null-select-20261012`. Run date 2026-10-12 (
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/null-select-20261012.md](../../../experiments/u-imports/null-select-20261012.md):
+From [archive/experiments/u-imports/null-select-20261012.md](../../archive/experiments/u-imports/null-select-20261012.md):
 
 > Raw: `results/u-null-select-20261012/`, compressed commands, return codes,
 > source tables, named WK/trace joins, identities, serial/verifier logs and

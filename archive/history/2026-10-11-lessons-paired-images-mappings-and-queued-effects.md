@@ -45,7 +45,7 @@ different comparisons and trade-offs. Pre-report cache clocks are neither
 complete incremental latency nor runtime speed. All-eBPF boot/BusyBox remain
 untested in the [fixed-source status](https://github.com/eunomia-bpf/ebpfos/blob/f41c12566fb2e14545a1268e3c6bb9eb7512fa62/experiments/wk-whole-kernel/STATUS.md).
 
-SC's [registration-span analysis](../../experiments/sc-static-calls/CORE-REGISTRATION-SPANS-20261010.md)
+SC's [registration-span analysis](../archive/experiments/sc-static-calls/CORE-REGISTRATION-SPANS-20261010.md)
 queries two real bodies in canonical and WK-prepared IR, preserving the
 24-byte copy and eight-byte terminator as unresolved writes. An allocation
 count and a separately filtered output index need their source relation;

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-loader-map-20261004.tar.gz`. Run date 2026-1
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/LOADER-MAP-EXPORTS.md](../../../experiments/u-imports/LOADER-MAP-EXPORTS.md):
+From [archive/experiments/u-imports/LOADER-MAP-EXPORTS.md](../../archive/experiments/u-imports/LOADER-MAP-EXPORTS.md):
 
 > All 120 map-linkage first failures advanced to a later barrier; none became
 > admitted. The newly visible failures include native permission, invalid map

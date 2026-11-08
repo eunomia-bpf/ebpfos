@@ -8,7 +8,7 @@ callback that the image already compiled, and misdescribe its closure.
 ## What happened
 
 On 2026-10-10 [84135ee8a](https://github.com/eunomia-bpf/ebpfos/commit/84135ee8a7722adab7e2e531281de163876fd6db)
-published the shared C++ collector and [SC report with CSV](../../experiments/sc-static-calls/CODE-DEPENDENCIES-20261010.md).
+published the shared C++ collector and [SC report with CSV](../archive/experiments/sc-static-calls/CODE-DEPENDENCIES-20261010.md).
 WK `132432` had reported missing callback imports in RCU, ftrace and firmware
 paths. A host query over 34 selected roots recovered the reported import in
 31 roots, adding 222 edges and removing none. The 24 distinct added functions
@@ -25,7 +25,7 @@ also pass; initial build commands missing `bpf/btf.h` remain in the archive.
 This is host dependency accounting, with no new image compilation round,
 KVM load, executed callback or per-rule admission gain. Neither the RCU nor
 ACPI provider has a checked own-body verdict in that saved run.
-[Producer scope](../../experiments/sc-static-calls/CODE-DEPENDENCIES-20261010.md),
+[Producer scope](../archive/experiments/sc-static-calls/CODE-DEPENDENCIES-20261010.md),
 [saved preparation assessment](../history/data/sc-code-dependencies-20261010.md).
 
 ## Root cause
@@ -43,7 +43,7 @@ a source-backed preventive control, not a newly observed executed cycle bug.
 The static-call reference translation exposed another dead end: the collector
 retained a bound entry's name, but only direct call-site metadata supplied its
 candidate bodies to the whole-image inventory. On 2026-10-10 the
-[eight-body comparison and CSV](../../experiments/sc-static-calls/BINDING-DEPENDENCIES-20261010.md)
+[eight-body comparison and CSV](../archive/experiments/sc-static-calls/BINDING-DEPENDENCIES-20261010.md)
 retain 13 additional APIC dependencies in the updater and 650 tracepoint
 dependencies each in two scheduler bodies. No edges disappear; unresolved
 call and assembly counts remain unchanged. C++ controls cover indirect
@@ -89,7 +89,7 @@ that every target can be stored. Treating that conservative graph as a closed
 dispatch would hide unknown writes and fabricate admission. Refinement must
 come from the actual source effects rather than trimming candidates to pass.
 These additional trade-offs are inferred from the
-[paired inventory and controls](../../experiments/sc-static-calls/BINDING-DEPENDENCIES-20261010.md);
+[paired inventory and controls](../archive/experiments/sc-static-calls/BINDING-DEPENDENCIES-20261010.md);
 there is no measured runtime cost and immediate WK gain is predicted zero.
 
 ## Decision and rule location
@@ -106,7 +106,7 @@ For an unavailable import whose symbol already exists, inspect the body-used
 data and constant operands before assuming a missing compiler body. Compare
 inventory and splitter edges; query every entry of a cyclic initializer after
 the first cached query. Keep unused module/debug references excluded and
-missing transitive callees explicit. [Named deltas and controls](../../experiments/sc-static-calls/code-dependencies-20261010.csv).
+missing transitive callees explicit. [Named deltas and controls](../archive/experiments/sc-static-calls/code-dependencies-20261010.csv).
 
 ## Related lessons
 
@@ -117,8 +117,8 @@ missing transitive callees explicit. [Named deltas and controls](../../experimen
 
 ## Non-emitting source evidence at extraction, 2026-10-14
 
-The [SC six-body initializer replay/CSV](../../experiments/sc-static-calls/UNIT-INITIALIZER-WITNESSES-20261014.md) finds that metadata materialization can resurrect an unused global as an emitted definition. `perf_event_namespaces` then falsely requires a native function address in `mntns_operations`. Marking the unused initializer as a source witness recovers compilation; the five live cases keep identical inputs and failures. Eight controls retain live/assembly/weak/unmarked obligations and restore linkage after a new use; 194 existing assertions pass. A real KVM load still stops before verification on its generated callback, so this is no admission gain. Raw: `results/sc-unit-initializer-witnesses-20261014/`.
+The [SC six-body initializer replay/CSV](../archive/experiments/sc-static-calls/UNIT-INITIALIZER-WITNESSES-20261014.md) finds that metadata materialization can resurrect an unused global as an emitted definition. `perf_event_namespaces` then falsely requires a native function address in `mntns_operations`. Marking the unused initializer as a source witness recovers compilation; the five live cases keep identical inputs and failures. Eight controls retain live/assembly/weak/unmarked obligations and restore linkage after a new use; 194 existing assertions pass. A real KVM load still stops before verification on its generated callback, so this is no admission gain. Raw: `results/sc-unit-initializer-witnesses-20261014/`.
 
 ## Recheck final liveness and the whole witness graph, October 14
 
-The [24-body SC pair/CSV](../../experiments/sc-static-calls/FINAL-INITIALIZER-LIVENESS-20261014.md) finds a descriptor whose last executable user disappears before type recovery, without a new global read import. Recomputing the existing liveness rule alone retires that descriptor but still refuses its referenced key: a constant user in another non-emitting witness is not an executable data obligation. Following every user through the witness graph recovers one compilation; executable users, emitted owners, aliases, retention requests and unmarked cycles remain open. Rooted witness chains/cycles and their loaded/retained variants pass 122 native controls and 194 existing assertions. The original-body KVM load stops before verification on `disable_freq_invariance_workfn`; no new admission or entry execution. Both preliminary checks and final evidence remain compressed in `results/sc-global-read-regressions-20261014b/`.
+The [24-body SC pair/CSV](../archive/experiments/sc-static-calls/FINAL-INITIALIZER-LIVENESS-20261014.md) finds a descriptor whose last executable user disappears before type recovery, without a new global read import. Recomputing the existing liveness rule alone retires that descriptor but still refuses its referenced key: a constant user in another non-emitting witness is not an executable data obligation. Following every user through the witness graph recovers one compilation; executable users, emitted owners, aliases, retention requests and unmarked cycles remain open. Rooted witness chains/cycles and their loaded/retained variants pass 122 native controls and 194 existing assertions. The original-body KVM load stops before verification on `disable_freq_invariance_workfn`; no new admission or entry execution. Both preliminary checks and final evidence remain compressed in `results/sc-global-read-regressions-20261014b/`.

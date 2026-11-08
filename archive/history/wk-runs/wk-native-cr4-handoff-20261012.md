@@ -2,7 +2,7 @@
 
 Raw: `results/wk-native-cr4-handoff-20261012/`. [CSV extract](wk-native-cr4-handoff-20261012.csv).
 
-SC's pushed [original CR4 boundaries/CSV](../../../experiments/sc-static-calls/NATIVE-INLINE-CR4-20261012.md),
+SC's pushed [original CR4 boundaries/CSV](../../archive/experiments/sc-static-calls/NATIVE-INLINE-CR4-20261012.md),
 parent `7bbb14ecd`, pins kernel `4de928bd5`. WK verified the published image,
 descriptor ELF, original inline LLVM template, configuration, native list and
 matching libbpf hashes against the actual artifacts. The configuration delta

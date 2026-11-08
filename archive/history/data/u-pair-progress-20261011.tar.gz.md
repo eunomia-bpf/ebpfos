@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-pair-progress-20261011.tar.gz`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/scalar-pair-progress-20261011.md](../../../experiments/u-imports/scalar-pair-progress-20261011.md):
+From [archive/experiments/u-imports/scalar-pair-progress-20261011.md](../../archive/experiments/u-imports/scalar-pair-progress-20261011.md):
 
 > Raw: `results/u-pair-progress-20261011/` (compressed source, commands, failures
 > and separate guest outputs); key CSV.

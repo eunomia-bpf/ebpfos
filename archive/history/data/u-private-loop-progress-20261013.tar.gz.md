@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-private-loop-progress-20261013.tar.gz`. Run 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/private-loop-progress-20261013.md](../../../experiments/u-imports/private-loop-progress-20261013.md):
+From [archive/experiments/u-imports/private-loop-progress-20261013.md](../../archive/experiments/u-imports/private-loop-progress-20261013.md):
 
 > 24-row CSV,
 > orchestration,

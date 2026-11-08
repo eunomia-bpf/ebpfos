@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-core-field-prerequisites-20261011.tar.gz`. 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/CORE-FIELD-PREREQUISITES-20261011.md](../../../experiments/sc-static-calls/CORE-FIELD-PREREQUISITES-20261011.md):
+From [archive/experiments/sc-static-calls/CORE-FIELD-PREREQUISITES-20261011.md](../../archive/experiments/sc-static-calls/CORE-FIELD-PREREQUISITES-20261011.md):
 
 > Key CSV. Raw `results/sc-core-field-prerequisites-20261011/`, compressed after publication as `results/sc-core-field-prerequisites-20261011.tar.gz`: frozen C++ sources/query, source diagnostics, paired report sources, selected saved rows, checks and initial failures. Canonical IR/BTF remain referenced in place. The initial unawaited build produced no executable; foreground retry completed. A report check retaining complete rows reached 4.7 GiB RSS and was stopped; its retry streams compact inventory and keeps complete data only for three roots. WK remains the only full compiler/verifier run.
 
@@ -16,7 +16,7 @@ Observed results (source statements, including failed attempts):
 
 - `sc-core-field-prerequisites-20261011/owned.json`: docs/lessons/failure-cause-clustering.md=9a44cc145ecd921d98c9583af48c5d607eb7486555fb4604d4210280a38549aa
 - `sc-core-field-prerequisites-20261011/CORE-FIELD-PREREQUISITES-20261011.md`: | Rank unavailable assembly bodies by their recorded ABI, decode or lifting failure | 0; reporting repair | Three saved roots preserve all 2,411 dependency counts, examples and order; 58 host controls pass; no KVM |
-- `sc-core-field-prerequisites-20261011/owned.json`: experiments/sc-static-calls/STATUS.md=8c9d316cbc1cc0d48d80dc7e225e90fa7b7f7286eec3f1b851161f10821bcee9
+- `sc-core-field-prerequisites-20261011/owned.json`: archive/experiments/sc-static-calls/STATUS.md=8c9d316cbc1cc0d48d80dc7e225e90fa7b7f7286eec3f1b851161f10821bcee9
 - `sc-core-field-prerequisites-20261011/core-field-prerequisites-20261011.csv`: numeric.count.count=77
 - `sc-core-field-prerequisites-20261011/selected-rows.json`: [2].own_body_verdict=not_checked
 - `sc-core-field-prerequisites-20261011/selected-rows.json`: [2].verdict_cache_key=88facc8f15dcfafa7a8a13ff88e21a580069d4d7a900bbc9d6bd21198f042537

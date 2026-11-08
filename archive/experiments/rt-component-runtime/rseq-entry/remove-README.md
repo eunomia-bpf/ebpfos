@@ -24,9 +24,9 @@ medians are190 ns in both guests; they do not isolate switching support cost.
 The remaining preceding-switch CSVs share the `remove-prior-` prefix.
 
 ```sh
-python3 experiments/rt-component-runtime/rseq-entry/run_remove.py \
+python3 archive/experiments/rt-component-runtime/rseq-entry/run_remove.py \
   --out results/NEW-RSEQ-REMOVE
-python3 experiments/rt-component-runtime/rseq-entry/extract_remove.py \
+python3 archive/experiments/rt-component-runtime/rseq-entry/extract_remove.py \
   --run results/NEW-RSEQ-REMOVE \
   --out archive/experiments/rt-component-runtime/rseq-entry
 ```

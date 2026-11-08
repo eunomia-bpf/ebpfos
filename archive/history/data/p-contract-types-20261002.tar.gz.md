@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-contract-types-20261002.tar.gz`. Run date 20
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/contract-types/summary.md](../../../docs/history/retired-experiments/p-planner/contract-types/summary.md):
+From [docs/history/retired-archive/experiments/p-planner/contract-types/summary.md](../../../docs/history/retired-archive/experiments/p-planner/contract-types/summary.md):
 
 > The four-target planner now accepts the matching Kbuild object directory and
 > places its native import C declaration and direct aggregate layout evidence

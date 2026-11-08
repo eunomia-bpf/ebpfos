@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-native-forwarding-20261015`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/native-forwarding-20261015/analysis.md](../../../experiments/u-imports/native-forwarding-20261015/analysis.md):
+From [archive/experiments/u-imports/native-forwarding-20261015/analysis.md](../../archive/experiments/u-imports/native-forwarding-20261015/analysis.md):
 
 > Compressed raw remains in `results/u-native-forwarding-20261015/`: both scoped
 > attempts' receipts/serial/commands, source cache mappings, derived units,

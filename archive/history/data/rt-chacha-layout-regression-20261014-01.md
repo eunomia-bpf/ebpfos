@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-chacha-layout-regression-20261014-01`. Run 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/chacha-layout-analysis.md](../../../experiments/rt-component-runtime/chacha-layout-analysis.md):
+From [archive/experiments/rt-component-runtime/chacha-layout-analysis.md](../../archive/experiments/rt-component-runtime/chacha-layout-analysis.md):
 
 > - `results/rt-chacha-layout-20261014-01/`: generated migration and eight
 >   alternating layout replacements, separate native/eBPF KVM guests.

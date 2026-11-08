@@ -32,14 +32,14 @@ Current compiler/verifier work comes first:
   ordinary destination field would erase modeled lifetime. Read and checked
   insertion each match 64 separate native cases; canonical list/tree barriers,
   construction/publication and shared non-null promotions remain open.
-  [Landing assessment and CSVs](../../experiments/u-imports/typed-store-landing-20261010.md).
+  [Landing assessment and CSVs](../archive/experiments/u-imports/typed-store-landing-20261010.md).
 - [Field authority before verification](../lessons/field-write-authority-after-verification.md):
   named write rows bind to final function records before loading. Eight host
   controls check owner association; the KVM unrelated-global authority negative
   rejects. Field permission remains separate from stored type, nullability and
   lifetime. These checks do not prove the whole-image source census or supply
   a WK admission gain. [Binder and contract](../../tools/componentizer/idioms/field_authority.h),
-  [assessment](../../experiments/u-imports/typed-store-landing-20261010.md).
+  [assessment](../archive/experiments/u-imports/typed-store-landing-20261010.md).
 - [Assignment-tracked storage](../lessons/assignment-markers-describe-stack-storage.md):
   the existing short record now has all six sections. Exact complete-allocation
   assignment markers can recover source layout; fragments and adjusted

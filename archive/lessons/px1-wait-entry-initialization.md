@@ -28,7 +28,7 @@ Inspect which fields an initialization helper writes. Check self-linked empty-no
 
 ## Operations-table fixtures, 2026-10-26
 
-The [RT table-preparation analysis and CSV](../experiments/rt-linking/operations-20261026/analysis.md)
+The [RT table-preparation analysis and CSV](../archive/experiments/rt-linking/operations-20261026/analysis.md)
 retain two further partial-initialization failures. A misc device's open path
 starts `file->private_data` at the misc-device descriptor, not NULL; treating it
 as the test owner faulted in `iput` during release. The fixture now initializes

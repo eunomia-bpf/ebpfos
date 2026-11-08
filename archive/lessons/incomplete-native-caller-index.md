@@ -42,13 +42,13 @@ Decode every executable extent required by the proof and retain the first actual
 
 ## Recurrence: symbolic callers outside LLVM uses (2026-10-12)
 
-The [SC repair and CSV](../../experiments/sc-static-calls/ASSEMBLY-CALLER-EFFECTS-20261012.md), raw `results/sc-assembly-callers-20261012T020615Z/`, records native assembly passing `unrelated_target` to private `callback_invoke`. The prior compiler encoded only its two LLVM caller producers. Incoming closure now retains unindexed native callers and code-address exposure, including assembler aliases. Known targets survive; no image admission is claimed.
+The [SC repair and CSV](../archive/experiments/sc-static-calls/ASSEMBLY-CALLER-EFFECTS-20261012.md), raw `results/sc-assembly-callers-20261012T020615Z/`, records native assembly passing `unrelated_target` to private `callback_invoke`. The prior compiler encoded only its two LLVM caller producers. Incoming closure now retains unindexed native callers and code-address exposure, including assembler aliases. Known targets survive; no image admission is claimed.
 
 A first draft conflated unavailable memory footprints with incoming calls and failed the data-only object controls. A later draft mistook compiler-emitted KOperation call bytes for native callers and failed the callback-value control. The final rule separates MC no-entry proof from memory effects and uses the existing compiler-owned KOperation marker contract, which validates metadata shape and ID rather than independently validating instruction bytes. Those exemptions do not clear memory obligations. Strict symbol refusal also rejected source data globals rendered as immediate operands; exact per-call constraint bindings preserve that case. Entry proofs cannot be cached by expanded spelling alone because identical synthetic symbols can bind different values.
 
 ## Shared table caller inventory, 2026-10-27
 
-The [RT ownership trials and CSVs](../../experiments/rt-linking/owned-callers-20261027/analysis.md)
+The [RT ownership trials and CSVs](../archive/experiments/rt-linking/owned-callers-20261027/analysis.md)
 find LKGS undecoded by LLVM 18.1.3 in five native functions. The strict MC
 trial admits no new rows. Stock GNU objdump 2.42 decodes this image, but its
 displayed nearest symbol is not necessarily the owner: resolve actual numeric

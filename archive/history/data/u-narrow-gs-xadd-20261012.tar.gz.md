@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-narrow-gs-xadd-20261012.tar.gz`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/narrow-gs-xadd-20261012.md](../../../experiments/u-imports/narrow-gs-xadd-20261012.md):
+From [archive/experiments/u-imports/narrow-gs-xadd-20261012.md](../../archive/experiments/u-imports/narrow-gs-xadd-20261012.md):
 
 > Raw `results/u-narrow-gs-xadd-20261012/` retains compressed build/control logs,
 > separate native/private/product KVM output, scoped source failures and

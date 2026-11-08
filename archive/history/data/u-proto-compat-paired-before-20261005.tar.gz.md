@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-proto-compat-paired-before-20261005.tar.gz`.
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/PROTOTYPE-RECOVERY.md](../../../experiments/u-imports/PROTOTYPE-RECOVERY.md):
+From [archive/experiments/u-imports/PROTOTYPE-RECOVERY.md](../../archive/experiments/u-imports/PROTOTYPE-RECOVERY.md):
 
 > Both builds used the existing ABI debug pass to name generated return storage
 > arguments. The updated guest accepted object BTF and reached the stock

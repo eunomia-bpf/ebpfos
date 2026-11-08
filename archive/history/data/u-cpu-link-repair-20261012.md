@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-cpu-link-repair-20261012`. Run date 2026-10-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/cpu-link-preparation-20261012.md](../../../experiments/u-imports/cpu-link-preparation-20261012.md):
+From [archive/experiments/u-imports/cpu-link-preparation-20261012.md](../../archive/experiments/u-imports/cpu-link-preparation-20261012.md):
 
 > Raw **`results/u-cpu-link-repair-20261012/`**, CSV:
 > paired compiler logs, complete verifier output, separate native/BPF execution,

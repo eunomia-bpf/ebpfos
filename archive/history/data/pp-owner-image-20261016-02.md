@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-owner-image-20261016-02`. Run date 2026-10-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/owner-analysis.md](../../../experiments/pp-process-versions/owner-analysis.md):
+From [archive/experiments/pp-process-versions/owner-analysis.md](../../archive/experiments/pp-process-versions/owner-analysis.md):
 
 > Initial `results/pp-owner-image-20261016-01/` builds but is not executed.
 > Final `results/pp-owner-image-20261016-02/` uses the isolated analysis context

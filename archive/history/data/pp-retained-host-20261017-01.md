@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-retained-host-20261017-01`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/retained-analysis.md](../../../experiments/pp-process-versions/retained-analysis.md):
+From [archive/experiments/pp-process-versions/retained-analysis.md](../../archive/experiments/pp-process-versions/retained-analysis.md):
 
 > Raw evidence: `results/pp-retained-host-20261017-01/` retains an unexecuted
 > warnings-as-errors diagnostic that stops on the existing unused
@@ -20,7 +20,7 @@ No explicit invocation was recovered from the selected text; the existing analys
 
 Observed results (source statements, including failed attempts):
 
-- `pp-retained-host-20261017-01/single-build.log.gz`: experiments/pp-process-versions/aligned.h:12:12: error: ‘pp_aligned_result’ defined but not used [-Werror=unused-function]
+- `pp-retained-host-20261017-01/single-build.log.gz`: archive/experiments/pp-process-versions/aligned.h:12:12: error: ‘pp_aligned_result’ defined but not used [-Werror=unused-function]
 - `pp-retained-host-20261017-01/single-build.log.gz`: 12 | static int pp_aligned_result(unsigned version,unsigned long address)
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-hrtimer-group-20261014-04`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/hrtimer-group-analysis.md](../../../experiments/rt-component-runtime/hrtimer-group-analysis.md):
+From [archive/experiments/rt-component-runtime/hrtimer-group-analysis.md](../../archive/experiments/rt-component-runtime/hrtimer-group-analysis.md):
 
 > Attempt `results/rt-hrtimer-group-20261014-04/` clears the loop stop, then
 > rejects pointer bitwise AND at 214,827 processed instructions. The initializer's

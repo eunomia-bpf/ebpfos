@@ -81,7 +81,7 @@ unneeded intermediate blobs while preserving terminal artifacts and active
 readers. Durable source bytes stay under `/workspaces` until their consumer
 retains them; extraction scratch is unlinked after that copy. Focused cache,
 source-retention and real KVM controls are recorded in the
-[UNITS experiment](../../experiments/units/results.csv).
+[UNITS experiment](../../archive/experiments/units/results.csv).
 
 The W2 completion census reached the offline cache budget while compiler
 workers were still producing results. Cache-write failures occupied the
@@ -260,7 +260,7 @@ nor those host controls adds a KVM verdict.
 
 ## Compressed archive verification, 2026-10-11
 
-The [SC read-stage check/CSV](../../experiments/sc-static-calls/CPU-READ-STAGE-20261011.md)
+The [SC read-stage check/CSV](../../archive/experiments/sc-static-calls/CPU-READ-STAGE-20261011.md)
 first enumerated a gzip tar and extracted members in manifest order; that
 random-access integrity scan was interrupted without a verdict. Iterating
 `tarfile` in `r|gz` mode verified all 3,499 files and two links in 1.702 seconds
@@ -287,7 +287,7 @@ WK input, authored source, compiler run or verifier verdict changes.
 
 ### Finish compression before checking or replacing an archive
 
-The [SC pointer-freeze repair/CSV](../../experiments/sc-static-calls/POINTER-FREEZES-20261011.md)
+The [SC pointer-freeze repair/CSV](../../archive/experiments/sc-static-calls/POINTER-FREEZES-20261011.md)
 retains an archive-check recurrence: its first gzip reader overlapped a rewrite
 and reported EOF. Expanded evidence remained intact. Final compression and
 streaming member-hash verification run sequentially; the raw directory is
@@ -718,7 +718,7 @@ The [October18 P860-caller shared-pipeline run/CSVs](../../archive/experiments/p
 The [task-scoped crypto measurement](../../experiments/eval/framework-task-crypto/analysis.md) needs bounded numbered extracts for a fixed5,000-job future horizon. Shared measurement tables now retain every row in ordered parts of at most1MB,while small extracts keep byte-identical names/content;all24 preceding task tables replay unchanged. The host control also reproduces Python CSV's default131,072-character field refusal on a valid200,007-byte CSV (`results/wk-framework-task-crypto-20261018T113312Z/host-large-field-refusal.json.gz`). The shared plain-table reader accepts fields within the existing1MB file bound. Four focused controls cover quoting,UTF-8 bytes,part shrinkage andindivisible oversized-row refusal;the full21-method measurement suite passes. These are host packaging/parser changes,no guest or verifier semantics change.
 
 
-[October18 P/SC retirement](../../experiments/sc-static-calls/PUSHED-RAW-RETIREMENT-20261018.md) finds8 old SC raw directories still using921,710,107 logical path bytes after all SC build trees were removed;the largest is a705MB diagnostics archive. Every citing analysis and adjacent small CSV already matches pushed origin/main,and no live file descriptor reads these directories. Retire those raw paths largest first instead of preserving rebuildable diagnostic archives indefinitely;canonical symlink targets stay untouched. This is disk maintenance,no new execution or admission.
+[October18 P/SC retirement](../../archive/experiments/sc-static-calls/PUSHED-RAW-RETIREMENT-20261018.md) finds8 old SC raw directories still using921,710,107 logical path bytes after all SC build trees were removed;the largest is a705MB diagnostics archive. Every citing analysis and adjacent small CSV already matches pushed origin/main,and no live file descriptor reads these directories. Retire those raw paths largest first instead of preserving rebuildable diagnostic archives indefinitely;canonical symlink targets stay untouched. This is disk maintenance,no new execution or admission.
 
 The [October18 inactive WK/EV raw retirement](../../archive/history/wk-runs/wk-results-retirement-20261018T1305Z/analysis.md) catches a metadata-archive alias recurrence before deletion: Python tarfile records a borrowed canonical definition symlink, then its member readback cannot resolve the resulting absolute target. The [host failure extract](../../archive/history/wk-runs/wk-results-retirement-20261018T1305Z/initial-failure.csv) preserves the actual exception. Exclude borrowed symlinks from a historical metadata capsule instead of following them into canonical data. The corrected capsule is byte-read back before removal; published analyses and CSVs establish the old results, while active commands, open descriptors and build aliases determine input lifetime. Archive readback is a host diagnostic and adds no execution or admission evidence.
 

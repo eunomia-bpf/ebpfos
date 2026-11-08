@@ -20,7 +20,7 @@ The fixture supplies its declaration before the checked use; product dominance s
 
 ## Notice it early
 
-The [SC caller-path comparison/CSV](../../experiments/sc-static-calls/CALLER-PATH-SPANS-20261011.md)
+The [SC caller-path comparison/CSV](../archive/experiments/sc-static-calls/CALLER-PATH-SPANS-20261011.md)
 repeats this at an incoming call. Its alternative callback declaration uses
 the checked call as its definition, so the view is unavailable to that call
 and the expected refusal fails. Moving the definition to the earlier scalar

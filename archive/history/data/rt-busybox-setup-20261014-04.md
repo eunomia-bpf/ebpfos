@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-busybox-setup-20261014-04`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/setup-analysis.md](../../../experiments/rt-component-runtime/native-entry/setup-analysis.md):
+From [archive/experiments/rt-component-runtime/native-entry/setup-analysis.md](../../archive/experiments/rt-component-runtime/native-entry/setup-analysis.md):
 
 > Final raw output is `results/rt-busybox-setup-20261014-04/`. Native Linux runs
 > separately on the same retained L1 image with native bodies throughout. The

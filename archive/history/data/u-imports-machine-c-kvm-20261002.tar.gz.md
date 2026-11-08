@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-imports-machine-c-kvm-20261002.tar.gz`. Run 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/P-MACHINE-C-ROOTS.md](../../../experiments/u-imports/P-MACHINE-C-ROOTS.md):
+From [archive/experiments/u-imports/P-MACHINE-C-ROOTS.md](../../archive/experiments/u-imports/P-MACHINE-C-ROOTS.md):
 
 > A real four-vCPU KVM guest on Linux
 > `7.1.8-00193-g72237ebe70b9-dirty`, image SHA-256

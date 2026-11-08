@@ -8,11 +8,11 @@ No explicit invocation was recovered from the selected text; the existing analys
 
 Observed results (source statements, including failed attempts):
 
-- `rt-entry-set-percpu-20261013-01/entry1-source.log.gz`: /workspaces/repository/experiments/rt-component-runtime/reference_call.h:22:1: error: type name does not allow storage class to be specified
-- `rt-entry-set-percpu-20261013-01/entry1-source.log.gz`: /workspaces/repository/experiments/rt-component-runtime/reference_call.h:23:1: error: type name does not allow storage class to be specified
+- `rt-entry-set-percpu-20261013-01/entry1-source.log.gz`: /workspaces/repository/archive/experiments/rt-component-runtime/reference_call.h:22:1: error: type name does not allow storage class to be specified
+- `rt-entry-set-percpu-20261013-01/entry1-source.log.gz`: /workspaces/repository/archive/experiments/rt-component-runtime/reference_call.h:23:1: error: type name does not allow storage class to be specified
 - `rt-entry-set-percpu-20261013-01/compiler-record.json.gz`: compiler.loop-counts.so=39de9b6677851c44c48976ceee2b9e0987677c43ad0bb04cea29eef96cb4d5be
-- `rt-entry-set-percpu-20261013-01/failure.log.gz`: /workspaces/repository/experiments/rt-component-runtime/pcpu_percpu_entry.c:22:1: error: type name does not allow storage class to be specified
-- `rt-entry-set-percpu-20261013-01/failure.log.gz`: /workspaces/repository/experiments/rt-component-runtime/pcpu_percpu_entry.c:22:95: error: expected ';' at end of declaration list
+- `rt-entry-set-percpu-20261013-01/failure.log.gz`: /workspaces/repository/archive/experiments/rt-component-runtime/pcpu_percpu_entry.c:22:1: error: type name does not allow storage class to be specified
+- `rt-entry-set-percpu-20261013-01/failure.log.gz`: /workspaces/repository/archive/experiments/rt-component-runtime/pcpu_percpu_entry.c:22:95: error: expected ';' at end of declaration list
 - `rt-entry-set-percpu-20261013-01/failure.log.gz`: fatal error: too many errors emitted, stopping now [-ferror-limit=]
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

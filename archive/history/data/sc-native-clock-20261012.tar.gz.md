@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-native-clock-20261012.tar.gz`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/NATIVE-CLOCK-20261012.md](../../../experiments/sc-static-calls/NATIVE-CLOCK-20261012.md):
+From [archive/experiments/sc-static-calls/NATIVE-CLOCK-20261012.md](../../archive/experiments/sc-static-calls/NATIVE-CLOCK-20261012.md):
 
 > # Original regular clock boundary
 >

@@ -42,7 +42,7 @@ into that export and removes the private copy; this adds no runtime adapter.
 Unsupported conventions still refuse. `component.py --c-export TOOL` runs this
 before publication contracts, retaining the compiler's checked loop gates.
 
-[Allocator KVM evidence](../../../experiments/rt-component-runtime/pcpu-analysis.md)
+[Allocator KVM evidence](../../../archive/experiments/rt-component-runtime/pcpu-analysis.md)
 includes the missing-argument-description rejection and its repair.
 
 `runtime_contract.cpp` serializes the existing libbpf-backed BTF model's
@@ -52,7 +52,7 @@ as structural layout data for `runtime/link/compiled/link.c`. Its CLI is
 endian order. This is publication-time compatibility data, not verifier
 evidence or a signature. The complete loader still needs code references,
 callee argument/context contracts and every accessed layout outside the
-callable interface. The [compiled policy measurement](../../../experiments/rt-component-runtime/link-analysis.md)
+callable interface. The [compiled policy measurement](../../../archive/experiments/rt-component-runtime/link-analysis.md)
 keeps those obligations separate from the admitted metadata scan.
 The optional BTF name pairs a logical symbol with its actual compiler-emitted
 function record. Explicit exported storage types can also enter the
@@ -60,10 +60,10 @@ layout dictionary, so reusing a global map requires its actual BTF layout
 version even when that type is absent from the callable prototype. Equivalent
 named declarations from several linked C units yield one version; missing or
 conflicting layouts refuse. These names do not discover complete owners,
-aliases or users. [Loaded runtime handover/CSVs](../../../experiments/rt-component-runtime/entry-set-runtime-analysis.md)
+aliases or users. [Loaded runtime handover/CSVs](../../../archive/experiments/rt-component-runtime/entry-set-runtime-analysis.md)
 exercise the actual shared metadata and allocator storage contracts. `loaded_exports.cpp` inspects resident program function
 records and BTF for bootstrap/diagnostics, distinguishing callable global
-subprograms from context roots and private helpers. [KVM loading evidence](../../../experiments/rt-component-runtime/loaded-analysis.md)
+subprograms from context roots and private helpers. [KVM loading evidence](../../../archive/experiments/rt-component-runtime/loaded-analysis.md)
 does not establish independently loaded cross-object calls or code retirement.
 
 For BPF components, a defined non-entry function whose address is used stays
@@ -74,7 +74,7 @@ global, as do ordinary direct callees and native-target compilations. Retention 
 calls do not count as address uses. The original body and source write
 metadata remain; the verifier checks actual caller/callback contexts.
 This supplies neither a storable code-pointer capability nor a native callback
-argument contract. [Scheduler checks and next failures](../../../experiments/sch-file-link/callback-linkage-20261017/analysis.md),
+argument contract. [Scheduler checks and next failures](../../../archive/experiments/sch-file-link/callback-linkage-20261017/analysis.md),
 `test_function_address_linkage.py`.
 
 `build-elf.sh OUTPUT_DIRECTORY` builds the final BPF ELF preparation plugin
@@ -89,7 +89,7 @@ descriptions remain unbound. Clang's `-fno-eliminate-unused-debug-types` retains
 these declarations when compiling component providers. Storage stays in its
 single actual definition. Standard libbpf linking checks the imported record;
 an equal-size declaration with reordered members refuses. The
-[runtime handover differential](../../../experiments/rt-component-runtime/handover-analysis.md)
+[runtime handover differential](../../../archive/experiments/rt-component-runtime/handover-analysis.md)
 records the missing-variable failure, actual shared-state execution and the
 matching/reordered shared-data controls.
 `elf-link OUTPUT.o INPUT.o INPUT.o ...` matches every external function to
@@ -98,7 +98,7 @@ and interface type versions, then calls libbpf's ordinary ELF linker. The
 result contains the callee bodies and direct BPF calls; all closures still
 require verifier admission. This is a static bootstrap publication image,
 not calls between independently allocated JIT programs. Changed callees
-require republishing affected callers. [KVM direct-call evidence](../../../experiments/rt-component-runtime/direct-analysis.md)
+require republishing affected callers. [KVM direct-call evidence](../../../archive/experiments/rt-component-runtime/direct-analysis.md)
 records unresolved, duplicate and layout-drift refusals separately from
 actual source execution. After-handoff compiled linking remains open.
 For IR assembly use `--units functions.tsv --members MEMBERS --out OUTPUT.bc
@@ -189,7 +189,7 @@ component imports still require one compatible compiled definition. A kernel
 import cannot also bind to a compiled definition. This adds no native address
 lookup or fallback; registration and prototype checking remain with L1/libbpf.
 The ABI pass must preserve kfunc pointer returns (`f24fac1f7`). The
-[focused KVM differential](../../../experiments/rt-component-runtime/kfunc-analysis.md)
+[focused KVM differential](../../../archive/experiments/rt-component-runtime/kfunc-analysis.md)
 uses the selected Linux min/max component and stock numeric iterator kfuncs;
 it does not measure the native-set hubs or WK's expanded dependent population.
 
@@ -223,7 +223,7 @@ escaped addresses retain their symbols; duplicate private identities that
 cannot be separated refuse rather than silently reuse another input's body.
 Other functions retain ordinary linking and the existing call-ABI audit. The component runner uses this combined checked join; the default mode
 still prepares declarations for callers that perform their own LLVM link.
-The [scheduler reader join](../../../experiments/sch-file-link/private-readers-20261016/analysis.md)
+The [scheduler reader join](../../../archive/experiments/sch-file-link/private-readers-20261016/analysis.md)
 retains real mismatched inputs and the subsequent verifier refusal.
 For constant-specialized source functions, the C export retains
 `ebpfos.native.constant-formals`. A Fast-to-C import may use that record only
@@ -234,10 +234,10 @@ establishes the public convention; its private `DW_CC_nocall` description can
 then be normalized while retaining every source type. Missing or different
 projections, escaped function values, argument attributes, musttail calls and
 operand bundles retain their refusals. No argument value or memory permission
-is changed. The [scheduler intake](../../../experiments/sch-file-link/admitted-intake-20261016/analysis.md)
+is changed. The [scheduler intake](../../../archive/experiments/sch-file-link/admitted-intake-20261016/analysis.md)
 retains the actual I/O completion callers and negative controls.
 `build-elf.sh` also builds this tool. The
-[BusyBox accounting differential](../../../experiments/rt-component-runtime/vm-analysis.md)
+[BusyBox accounting differential](../../../archive/experiments/rt-component-runtime/vm-analysis.md)
 records the real memory-extent/source-record mismatch, strict header checks,
 typed ELF binding and eight compiled publications.
 
@@ -247,7 +247,7 @@ public memory-free scalar functions as independent globals. The optional flag
 uses the existing scalar-calculation outliner, with its all-input contracts.
 After ordinary optimization, pointer selects become branches/PHIs that retain
 the actual alternatives; no pointer bits are selected with integer masks.
-[Timer-group KVM evidence](../../../experiments/rt-component-runtime/hrtimer-group-analysis.md)
+[Timer-group KVM evidence](../../../archive/experiments/rt-component-runtime/hrtimer-group-analysis.md)
 records real loop/provenance/log-capacity failures, paired replacement results
 and unchanged preceding fair component executable sections.
 
@@ -284,7 +284,7 @@ and complete BTF types. Unknown/missing extents refuse. Equal total size alone
 cannot establish compatible global storage; initial values are not layout
 identity and may change while retained storage keeps its current values.
 
-[Scheduler placement KVM evidence](../../../experiments/rt-component-runtime/placement-group-analysis.md)
+[Scheduler placement KVM evidence](../../../archive/experiments/rt-component-runtime/placement-group-analysis.md)
 reproduces eight settings resets with fresh per-version global maps. Retaining
 all four writable allocations, original data names and their section contracts
 matches separate native/eBPF switching and rollback. `test_shared_data.py`
@@ -321,7 +321,7 @@ lowering. A descriptor through a pointer loaded from a native per-CPU-qualified
 field retains its object-relative displacement when both complete storage graphs
 and contracts match. It is not rebased as a whole-area coordinate. Unknown origins,
 changed storage and out-of-pointee spans refuse. The [complete scheduler writer
-class](../../../experiments/u-imports/scheduler-writer-class-20261016/analysis.md)
+class](../../../archive/experiments/u-imports/scheduler-writer-class-20261016/analysis.md)
 retains the corresponding native-pointer control and complete source permissions.
 
 Typed-symbol pointer producers also retain their descriptor row after their

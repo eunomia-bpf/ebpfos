@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-intrinsic-authority-20261006.tar.gz`. Run da
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/PURE-VALUE-IMPORTS.md](../../../experiments/u-imports/PURE-VALUE-IMPORTS.md):
+From [archive/experiments/u-imports/PURE-VALUE-IMPORTS.md](../../archive/experiments/u-imports/PURE-VALUE-IMPORTS.md):
 
 > Raw host commands, proof inventories, authority reports, affected roots,
 > identities and regression log: `results/u-intrinsic-authority-20261006.tar.gz`.

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-program-retention-regression-20261013-01`. 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/program-retention-analysis.md](../../../experiments/rt-component-runtime/program-retention-analysis.md):
+From [archive/experiments/rt-component-runtime/program-retention-analysis.md](../../archive/experiments/rt-component-runtime/program-retention-analysis.md):
 
 > Layout-and-arrival regression
 > uses production wrappers without the diagnostic retention hook. It completes

@@ -14,7 +14,7 @@ effect check ran. A union alternative starts at zero; a nested struct carries
 the callback's nonzero offset. The repaired control preserves that overlay
 and refuses to classify the overlapping write as data.
 
-[Analysis and CSV](../../experiments/sc-static-calls/ALLOCATED-TAILS-20261010.md).
+[Analysis and CSV](../archive/experiments/sc-static-calls/ALLOCATED-TAILS-20261010.md).
 Raw: `results/sc-allocated-tails-20261010.tar.gz`
 (`btf-union-control.c`, `btf-union-control.log`, `controls-invalid-union.log`,
 `controls-final.log`). The minimal libbpf control reproduces the rejected
@@ -25,7 +25,7 @@ declaration and the valid nested form. Host diagnostics only; no KVM claim.
 The fixture encoded a struct field offset as a union member offset. libbpf
 rejected the metadata construction, so this initial failure did not exercise
 callback attribution at all. The valid nested representation still overlaps
-the same data bytes with a callback field. [Minimal control and final suite](../../experiments/sc-static-calls/ALLOCATED-TAILS-20261010.md).
+the same data bytes with a callback field. [Minimal control and final suite](../archive/experiments/sc-static-calls/ALLOCATED-TAILS-20261010.md).
 
 ## Options and trade-offs
 
@@ -57,7 +57,7 @@ observed callback-write result.
 [Union embedding type walk](union-embedding-type-walk.md),
 [allocated flexible-tail write spans](allocated-flexible-tail-write-span.md).
 
-The [October 14 same-pointee union check/CSV](../../experiments/sc-static-calls/UNIFORM-POINTER-UNIONS-20261014.md)
+The [October 14 same-pointee union check/CSV](../archive/experiments/sc-static-calls/UNIFORM-POINTER-UNIONS-20261014.md)
 repeats this setup trap: the first extended control requests a nonzero union
 member offset and stops at `control unions`, before testing pointer inference.
 The corrected zero-offset alternative contains a struct with its pointer at

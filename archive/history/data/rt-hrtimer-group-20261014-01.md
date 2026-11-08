@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-hrtimer-group-20261014-01`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/hrtimer-group-analysis.md](../../../experiments/rt-component-runtime/hrtimer-group-analysis.md):
+From [archive/experiments/rt-component-runtime/hrtimer-group-analysis.md](../../archive/experiments/rt-component-runtime/hrtimer-group-analysis.md):
 
 > `results/rt-hrtimer-group-20261014-01/` emits/links both versions, then stops
 > at the host controller build before any guest. The C++ compiler already has
@@ -21,8 +21,8 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `rt-hrtimer-group-20261014-01/failure.log.gz`: RuntimeError: build-control: In file included from /workspaces/repository/experiments/rt-component-runtime/hrtimer_control.cpp:19:
-- `rt-hrtimer-group-20261014-01/failure.log.gz`: /workspaces/repository/experiments/rt-component-runtime/hrtimer_component.h:8:9: error: '_Bool' macro redefined [-Werror,-Wmacro-redefined]
+- `rt-hrtimer-group-20261014-01/failure.log.gz`: RuntimeError: build-control: In file included from /workspaces/repository/archive/experiments/rt-component-runtime/hrtimer_control.cpp:19:
+- `rt-hrtimer-group-20261014-01/failure.log.gz`: /workspaces/repository/archive/experiments/rt-component-runtime/hrtimer_component.h:8:9: error: '_Bool' macro redefined [-Werror,-Wmacro-redefined]
 - `rt-hrtimer-group-20261014-01/entry1-assembly-requirements.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-hrtimer-group-20261014-01/work/compiler/assembly.so", "-passes=p-x86-require-lowered,verify", "/workspaces/repository/results/rt-hrtimer-group-20261014-01/work/entry1-types.bc", "-o", "/workspaces/repository/results/rt-hrtimer-group-20261014-01/work/entry1-assembly-requirements.bc"], "rc": 0}
 - `rt-hrtimer-group-20261014-01/manager-refine.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-hrtimer-group-20261014-01/work/compiler/induction.so", "-load-pass-plugin=/workspaces/repository/results/rt-hrtimer-group-20261014-01/work/compiler/loop-counts.so", "-load-pass-plugin=/workspaces/repository/results/rt-hrtimer-group-20261014-01/work/compiler/scaled.so", "-load-pass-plugin=/workspaces/repository/results/rt-hrtimer-group-20261014-01/work/compiler/rounded.so", "-load-pass-plugin=/workspaces/repository/results/rt-hrtimer-group-20261014-01/work/compiler/identities.so", "-load-pass-plugin=/workspaces/repository/results/rt-hrtimer-group-20261014-01/wor
 - `rt-hrtimer-group-20261014-01/entry1-refine.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-hrtimer-group-20261014-01/work/compiler/induction.so", "-load-pass-plugin=/workspaces/repository/results/rt-hrtimer-group-20261014-01/work/compiler/loop-counts.so", "-load-pass-plugin=/workspaces/repository/results/rt-hrtimer-group-20261014-01/work/compiler/scaled.so", "-load-pass-plugin=/workspaces/repository/results/rt-hrtimer-group-20261014-01/work/compiler/rounded.so", "-load-pass-plugin=/workspaces/repository/results/rt-hrtimer-group-20261014-01/work/compiler/identities.so", "-load-pass-plugin=/workspaces/repository/results/rt-hrtimer-group-20261014-01/wor

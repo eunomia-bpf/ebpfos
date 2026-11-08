@@ -626,9 +626,9 @@ The same dependency audit identifies these retired caller/recipe paths:
 - `experiments/lk-component-linker/README.md` — Current instructions propose removed native routes, caller entries and generated bridges; experiments and document retained diagnostics.
 - `experiments/lk-component-linker/STATUS.md` — Native coexistence rounds and counters belong in history, not current end-state status.
 - `experiments/lk-component-linker/COORDINATION.md` — Old native bridge/route implementation instructions belong in history.
-- `experiments/u-imports/raw_field_load.c` — Loads handwritten field grants through the removed native BTF-write/FENTRY interface.
-- `experiments/u-imports/run-raw-field-kvm.sh` — Builds and launches that retired field-permission probe.
-- `experiments/u-imports/ARGUMENT-WRITES-6531.md` — Advertises native argument-write admission and helpers; experiments rather than retain the old route recipe.
+- `archive/experiments/u-imports/raw_field_load.c` — Loads handwritten field grants through the removed native BTF-write/FENTRY interface.
+- `archive/experiments/u-imports/run-raw-field-kvm.sh` — Builds and launches that retired field-permission probe.
+- `archive/experiments/u-imports/ARGUMENT-WRITES-6531.md` — Advertises native argument-write admission and helpers; experiments rather than retain the old route recipe.
 - `experiments/lk-component-linker/run-cycle-kvm.sh` — Driver imports the removed native-bridge generator and retired publication-package planner; retain its eBPF-to-eBPF fixture/model sources, not this obsolete recipe.
 - `experiments/lk-component-linker/test-imports.py` — Compatibility launcher for the removed native-era package test; retained compiled-link tests live in `tools/componentizer/component_link/`.
 
@@ -672,39 +672,39 @@ Inventory before removal, 2026-10-07:
 - `experiments/f-per-function/run-kvm.sh` — Launches that native-entry/field-permission/arena loader.
 - `experiments/f-per-function/typed_probe.c` — Fixtures target the retired native-entry/arena-tag producer.
 - `experiments/f-per-function/select-typed-retries.py` — Selects retries into that removed native fentry caller ABI.
-- `experiments/u-imports/check-lower.sh` — Invokes the deleted native import wrapper/rename and Python code-production recipe.
-- `experiments/u-imports/run.sh` — Builds generated native registrations and arena compatibility adapters through removed producers.
-- `experiments/u-imports/load_cut_set.py` — Post-processes BPF map exports and loads native-cut imports/manual permissions through the removed loader.
-- `experiments/u-imports/test_load_cut_set.py` — Tests that retired native-cut loader and imports its deleted ELF mutator.
-- `experiments/u-imports/test_argument_writes.py` — Tests native import registration from manually supplied argument-write permission facts.
-- `experiments/u-imports/test_argument_storage.cpp` — Includes the deleted native authority generator to test its native-caller permission storage.
-- `experiments/u-imports/test_field_authority.py` — Generates permissions for native BTF arguments through the removed native registration tool.
-- `experiments/u-imports/test_tracing_authority.py` — Tests native import registration/fallback for native tracing entries.
-- `experiments/u-imports/generated_kfunc_probe.bpf.c` — Calls a native kernel function to probe its generated registration.
-- `experiments/u-imports/generated_kfunc_load.c` — Loader exists solely to measure the retired generated native registration probe.
-- `experiments/u-imports/run-generated-kfunc-kvm.sh` — Builds and runs that native registration probe.
-- `experiments/u-imports/run-spin-pilot.py` — Builds native lock guards and caller routes using deleted or frozen native-cohort producers.
-- `experiments/u-imports/spin-guard-probe.bpf.c` — Calls native lock-guard wrappers on a native task object through fentry.
-- `experiments/u-imports/ref_probe.bpf.c` — Calls generated native fget/fput wrappers instead of compiled ownership producers.
-- `experiments/u-imports/tracing_generated_probe.bpf.c` — Probes generated native kfunc registration from fentry.
-- `experiments/u-imports/tracing_nonsleep_probe.bpf.c` — Probes a retired multi-instruction native memory-barrier effect from fentry.
-- `experiments/u-imports/tracing_tsc_probe.bpf.c` — Probes a retired tracing-entry effect interface; current MC/KOperation lowering stays.
-- `experiments/u-imports/tracing_atomic_probe.bpf.c` — Probes a retired native tracing-entry atomic effect interface.
-- `experiments/p-planner/loop-steps/run-kvm.py` — Rewrites a native function-route runner and launches compiled loops from native callers.
-- `experiments/p-planner/loop-steps/kvm-entry.c` — Binds native caller arguments through removed token accessors.
-- `experiments/p-planner/loop-steps/run-direct-slot.py` — Builds a native ioctl/slot dispatch testbed and native child-call registration.
-- `experiments/p-planner/loop-steps/direct-slot-kernel.c` — Implements native ioctl and kfunc calls into compiled slot providers.
-- `experiments/p-planner/loop-steps/direct-slot.h` — Defines the native slot-caller ioctl/transport ABI.
-- `experiments/p-planner/loop-steps/direct-slot.bpf.c` — Targets that native slot/child-call dispatch ABI.
-- `experiments/p-planner/loop-steps/direct-slot-runner.c` — Publishes providers for and invokes the native slot device.
-- `experiments/p-planner/loop-steps/run-published-slot.py` — Uses removed native entry/binding producers and the native slot testbed.
-- `experiments/p-planner/loop-steps/published-runner.c` — Invokes compiled providers from the retired native slot device.
-- `experiments/p-planner/loop-steps/published-raw-fixture.cpp` — Adapts the removed native route publication ABI to its native slot test context.
-- `experiments/p-planner/loop-steps/direct-entry-native.c` — Oracle stub consumes the retired native caller entry ABI and argument transport.
-- `experiments/p-planner/loop-steps/native-entry.c` — Emits removed native token argument accessors; replace its host-only test use with a typed fixture context.
-- `experiments/p-planner/source-caller/run-kvm.py` — Builds native source caller substitution, fallback binding and dispatch fixtures.
-- `experiments/p-planner/source-caller/fixture.c` — Implements the native ioctl/caller slot/fallback test device.
-- `experiments/p-planner/source-caller/run.c` — Publishes and calls that native caller substitution fixture.
+- `archive/experiments/u-imports/check-lower.sh` — Invokes the deleted native import wrapper/rename and Python code-production recipe.
+- `archive/experiments/u-imports/run.sh` — Builds generated native registrations and arena compatibility adapters through removed producers.
+- `archive/experiments/u-imports/load_cut_set.py` — Post-processes BPF map exports and loads native-cut imports/manual permissions through the removed loader.
+- `archive/experiments/u-imports/test_load_cut_set.py` — Tests that retired native-cut loader and imports its deleted ELF mutator.
+- `archive/experiments/u-imports/test_argument_writes.py` — Tests native import registration from manually supplied argument-write permission facts.
+- `archive/experiments/u-imports/test_argument_storage.cpp` — Includes the deleted native authority generator to test its native-caller permission storage.
+- `archive/experiments/u-imports/test_field_authority.py` — Generates permissions for native BTF arguments through the removed native registration tool.
+- `archive/experiments/u-imports/test_tracing_authority.py` — Tests native import registration/fallback for native tracing entries.
+- `archive/experiments/u-imports/generated_kfunc_probe.bpf.c` — Calls a native kernel function to probe its generated registration.
+- `archive/experiments/u-imports/generated_kfunc_load.c` — Loader exists solely to measure the retired generated native registration probe.
+- `archive/experiments/u-imports/run-generated-kfunc-kvm.sh` — Builds and runs that native registration probe.
+- `archive/experiments/u-imports/run-spin-pilot.py` — Builds native lock guards and caller routes using deleted or frozen native-cohort producers.
+- `archive/experiments/u-imports/spin-guard-probe.bpf.c` — Calls native lock-guard wrappers on a native task object through fentry.
+- `archive/experiments/u-imports/ref_probe.bpf.c` — Calls generated native fget/fput wrappers instead of compiled ownership producers.
+- `archive/experiments/u-imports/tracing_generated_probe.bpf.c` — Probes generated native kfunc registration from fentry.
+- `archive/experiments/u-imports/tracing_nonsleep_probe.bpf.c` — Probes a retired multi-instruction native memory-barrier effect from fentry.
+- `archive/experiments/u-imports/tracing_tsc_probe.bpf.c` — Probes a retired tracing-entry effect interface; current MC/KOperation lowering stays.
+- `archive/experiments/u-imports/tracing_atomic_probe.bpf.c` — Probes a retired native tracing-entry atomic effect interface.
+- `archive/experiments/p-planner/loop-steps/run-kvm.py` — Rewrites a native function-route runner and launches compiled loops from native callers.
+- `archive/experiments/p-planner/loop-steps/kvm-entry.c` — Binds native caller arguments through removed token accessors.
+- `archive/experiments/p-planner/loop-steps/run-direct-slot.py` — Builds a native ioctl/slot dispatch testbed and native child-call registration.
+- `archive/experiments/p-planner/loop-steps/direct-slot-kernel.c` — Implements native ioctl and kfunc calls into compiled slot providers.
+- `archive/experiments/p-planner/loop-steps/direct-slot.h` — Defines the native slot-caller ioctl/transport ABI.
+- `archive/experiments/p-planner/loop-steps/direct-slot.bpf.c` — Targets that native slot/child-call dispatch ABI.
+- `archive/experiments/p-planner/loop-steps/direct-slot-runner.c` — Publishes providers for and invokes the native slot device.
+- `archive/experiments/p-planner/loop-steps/run-published-slot.py` — Uses removed native entry/binding producers and the native slot testbed.
+- `archive/experiments/p-planner/loop-steps/published-runner.c` — Invokes compiled providers from the retired native slot device.
+- `archive/experiments/p-planner/loop-steps/published-raw-fixture.cpp` — Adapts the removed native route publication ABI to its native slot test context.
+- `archive/experiments/p-planner/loop-steps/direct-entry-native.c` — Oracle stub consumes the retired native caller entry ABI and argument transport.
+- `archive/experiments/p-planner/loop-steps/native-entry.c` — Emits removed native token argument accessors; replace its host-only test use with a typed fixture context.
+- `archive/experiments/p-planner/source-caller/run-kvm.py` — Builds native source caller substitution, fallback binding and dispatch fixtures.
+- `archive/experiments/p-planner/source-caller/fixture.c` — Implements the native ioctl/caller slot/fallback test device.
+- `archive/experiments/p-planner/source-caller/run.c` — Publishes and calls that native caller substitution fixture.
 
 The old U/F, entry-root, loop-step slot and source-caller reports move to
 `archive/history/toolchain-before-end-state/`; their native admission/takeover
@@ -1078,10 +1078,10 @@ removals; none is an available end-state compilation or closure-test route.
 - `experiments/lk-component-linker/probe.c` — Loads and substitutes generated import stubs with freplace exports using the deleted binding loader.
 - `experiments/lk-component-linker/export.bpf.c` — Export fixture for the retired freplace/stub binding experiment.
 - `experiments/lk-component-linker/target.bpf.c` — Caller fixture used only by the retired freplace/stub binding experiment.
-- `experiments/p-planner/entry-root/build-current.sh` — Builds the deleted map-root/native entry adapter over saved old IR.
-- `experiments/p-planner/entry-root/build-timer-current.sh` — Replays frozen native import binding and arena compatibility plugins before the deleted entry adapter.
-- `experiments/p-planner/entry-root/run-current-kvm.sh` — Loads the obsolete map-root/native entry experiment.
-- `experiments/p-planner/entry-root/run-timer-current.sh` — Loads the obsolete timer-root/native import and arena experiment.
+- `archive/experiments/p-planner/entry-root/build-current.sh` — Builds the deleted map-root/native entry adapter over saved old IR.
+- `archive/experiments/p-planner/entry-root/build-timer-current.sh` — Replays frozen native import binding and arena compatibility plugins before the deleted entry adapter.
+- `archive/experiments/p-planner/entry-root/run-current-kvm.sh` — Loads the obsolete map-root/native entry experiment.
+- `archive/experiments/p-planner/entry-root/run-timer-current.sh` — Loads the obsolete timer-root/native import and arena experiment.
 - `experiments/i-indirect/rerun.py` — Executes the deleted Python compiler driver from git history, including native calls, arena ABI and native binding snapshots.
 - `experiments/i-indirect/test_rerun_records.py` — Tests the obsolete frozen driver handoff rather than the retained C++ compiler.
 - `experiments/i-indirect/normalize-btf-parameters.py` — Rewrites ELF BTF names and linkage after code generation using deleted Python ELF parsers.
@@ -1141,7 +1141,7 @@ inventoried foreign dirty performance recipes remain the cleanup constraint.
 
 Inventory before deletion:
 
-- `experiments/u-imports/raw_component_load.c` — Assigns an arena compatibility base and native-cut component flags to old objects; unused by the current source-closure loader, which uses ordinary libbpf and no arena adapter.
+- `archive/experiments/u-imports/raw_component_load.c` — Assigns an arena compatibility base and native-cut component flags to old objects; unused by the current source-closure loader, which uses ordinary libbpf and no arena adapter.
 
 Retain `write_closure_runner.c`, complete source-closure drivers, the C++
 lifter/idiom/linking passes and separate native oracle. Read-only reports do
@@ -1157,7 +1157,7 @@ U remains 7 compiled/admitted/running and M2 remains 16/21,462 closure-complete
 
 Inventory before deletion:
 
-- `experiments/u-imports/p-inventory.py` — Invokes the deleted native wrapper/registration and sleep-classification generators, emits native binding candidates and uses regular expressions to rewrite textual IR before compilation.
+- `archive/experiments/u-imports/p-inventory.py` — Invokes the deleted native wrapper/registration and sleep-classification generators, emits native binding candidates and uses regular expressions to rewrite textual IR before compilation.
 - `experiments/m3-busybox-set/test-wide-mul.sh` — Builds the removed arena compatibility ABI producer to run its retired multiplication pass; there is no retained implementation behind this recipe.
 
 Archive M3's nine pre-end-state reports (`STATUS.md`, `wide-mul-round.md`,
@@ -1279,10 +1279,10 @@ inventoried foreign dirty performance recipes remain the removal constraint.
 
 Inventory before deletion:
 
-- `experiments/u-imports/select_provider.py` — Emits loader binding tables selecting a compiled provider or a prior native-cut object, retaining native-call counts and native candidate edges; this is orchestration for the removed coexistence pipeline.
-- `experiments/u-imports/select_wide_retry.py` — Emits bindings choosing a wide-ABI retry or the old native-cut object for cohort loading; the retained base path depends on native imports and their registration image.
-- `experiments/u-imports/discover.py` — Drives the old native-import AST/effect discovery inventory and invokes the deleted `tools/componentizer/imports/build-semantics.sh`; it no longer has a compiler or runtime consumer.
-- `experiments/u-imports/CLOSURE-PROVIDERS.md`, `WIDE-ABI-RETRY.md`, `CONTEXT-PAIR-GENERATOR.md` — Archive the associated native-cut/registration reproduction reports, retaining only historical pointers at their original paths.
+- `archive/experiments/u-imports/select_provider.py` — Emits loader binding tables selecting a compiled provider or a prior native-cut object, retaining native-call counts and native candidate edges; this is orchestration for the removed coexistence pipeline.
+- `archive/experiments/u-imports/select_wide_retry.py` — Emits bindings choosing a wide-ABI retry or the old native-cut object for cohort loading; the retained base path depends on native imports and their registration image.
+- `archive/experiments/u-imports/discover.py` — Drives the old native-import AST/effect discovery inventory and invokes the deleted `tools/componentizer/imports/build-semantics.sh`; it no longer has a compiler or runtime consumer.
+- `archive/experiments/u-imports/CLOSURE-PROVIDERS.md`, `WIDE-ABI-RETRY.md`, `CONTEXT-PAIR-GENERATOR.md` — Archive the associated native-cut/registration reproduction reports, retaining only historical pointers at their original paths.
 
 Keep the C++ lifter, section/idiom passes, BTF analyses, component linking,
 compiled-to-compiled runtime algorithms, epochs, migration and KOperations.
@@ -1544,7 +1544,7 @@ KVM run is claimed for this deletion. Latest actual U closure evidence remains
 23 compiled/23 admitted/23 running (+0 cleanup), including the three inode
 accounting bodies at 6,690 canonical analyzed instructions and 1,024 paired
 native/eBPF cases with zero differences:
-[`INODE-COUNT-CLOSURES.md`](../../experiments/u-imports/INODE-COUNT-CLOSURES.md),
+[`INODE-COUNT-CLOSURES.md`](../archive/experiments/u-imports/INODE-COUNT-CLOSURES.md),
 `results/u-inode-count-closures-20261007.tar.gz`. Latest independently committed
 M2 headline at verification is 32/21,462; inode join remains pending. Complete
 subsystem/switching admissions stay zero and all-eBPF boot remains untested.
@@ -1660,7 +1660,7 @@ U closure evidence remains 26 compiled/26 admitted/26 running (+0 cleanup):
 the latest three file-mode bodies pass stock admission at 7,467 analyzed
 instructions with four JIT subprograms and 1,024 identical paired four-vCPU
 KVM cases in `results/u-file-mode-closures-20261007.tar.gz`.
-[Result](../../experiments/u-imports/FILE-MODE-CLOSURES.md).
+[Result](../archive/experiments/u-imports/FILE-MODE-CLOSURES.md).
 Latest independently committed M2 headline is 40/21,462; the three file-mode
 joins remain pending. Complete-subsystem and switching admissions stay zero;
 all-eBPF boot is untested. Twelve foreign dirty performance recipes remain the
@@ -1725,7 +1725,7 @@ admitted/26 running (+0 cleanup); latest actual evidence is the three file-mode
 closures, 1,024 identical paired four-vCPU KVM cases, 7,467 canonical analyzed
 instructions and four JIT subprograms in
 `results/u-file-mode-closures-20261007.tar.gz`.
-[Result](../../experiments/u-imports/FILE-MODE-CLOSURES.md).
+[Result](../archive/experiments/u-imports/FILE-MODE-CLOSURES.md).
 M2 independently joined those prior bodies in `52be88ca`: 40→43/21,462;
 that +3 is prior closure work, not this removal. Complete-subsystem and
 switching admissions stay zero and all-eBPF boot is untested. Twelve foreign
@@ -1781,7 +1781,7 @@ new guest is run for deletion. U remains 26 compiled/26 admitted/26 running
 (+0 cleanup). Latest actual U file-mode evidence has three stock-admitted
 source bodies, 7,467 canonical analyzed instructions/four JIT subprograms and
 1,024 identical paired four-vCPU KVM cases:
-[report](../../experiments/u-imports/FILE-MODE-CLOSURES.md),
+[report](../archive/experiments/u-imports/FILE-MODE-CLOSURES.md),
 `results/u-file-mode-closures-20261007.tar.gz`. M2 headline remains
 43/21,462 (+0 cleanup). Complete-subsystem and switching admissions stay zero;
 all-eBPF boot is untested. Fourteen inventoried foreign dirty cleanup paths
@@ -1791,8 +1791,8 @@ remain untouched under the shared-checkout rule; their removal is not claimed.
 
 Inventory before removal:
 
-- `experiments/p-planner/bit-scan/run-kvm.sh` — Restores the frozen `59f89c7` loader and removed identity helpers for a retired synthetic-entry guest; delete the executable replay.
-- `experiments/p-planner/bounded-memcpy/run-kvm.sh` — Uses Python regular expressions to add an LLVM function attribute and copies removed loader helpers; delete the executable replay, retaining the C++ instruction/copy passes and source fixtures.
+- `archive/experiments/p-planner/bit-scan/run-kvm.sh` — Restores the frozen `59f89c7` loader and removed identity helpers for a retired synthetic-entry guest; delete the executable replay.
+- `archive/experiments/p-planner/bounded-memcpy/run-kvm.sh` — Uses Python regular expressions to add an LLVM function attribute and copies removed loader helpers; delete the executable replay, retaining the C++ instruction/copy passes and source fixtures.
 - `experiments/m2-busybox-set/measure-pin.py` — Builds the former native-symbol cut and publishes BTF IDs for native entry/context/result helpers before reloading native-import cohorts; delete this retired orchestration.
 - `experiments/m2-busybox-set/reload-pinned.sh` — Replays those objects with `E1_COMPONENT` and probes removed native typed-entry helpers; delete the retired guest recipe.
 - `experiments/m2-busybox-set/stock-load.c` — Sole loader for that recipe, with a native typed-lease admission branch and an include of the removed staged field-access runtime; delete it.
@@ -1825,7 +1825,7 @@ Kernel stays clean at `e5604910b`; U remains 26 compiled/26 admitted/26 running
 (+0 cleanup). Latest actual U evidence is the three file-mode source closures,
 1,024 identical paired four-vCPU KVM cases, 7,467 canonical analyzed
 instructions and four JIT subprograms:
-[result](../../experiments/u-imports/FILE-MODE-CLOSURES.md),
+[result](../archive/experiments/u-imports/FILE-MODE-CLOSURES.md),
 `results/u-file-mode-closures-20261007.tar.gz`. M2 committed headline remains
 43/21,462 (+0 cleanup); complete-subsystem and switching admissions stay zero,
 and all-eBPF boot is untested. Fourteen inventoried foreign dirty cleanup
@@ -1868,7 +1868,7 @@ its temporary 56 MiB IR outputs are deleted. No kernel change or new guest.
 Kernel remains clean at `e5604910b`. U compiled/admitted/running remain
 26/26/26 (+0); latest actual file-mode evidence still has three admitted
 original bodies and 1,024 identical paired four-vCPU KVM cases:
-[report](../../experiments/u-imports/FILE-MODE-CLOSURES.md),
+[report](../archive/experiments/u-imports/FILE-MODE-CLOSURES.md),
 `results/u-file-mode-closures-20261007.tar.gz`. M2 committed headline stays
 43/21,462 (+0 cleanup); complete-subsystem/switching admissions stay zero,
 and all-eBPF boot is untested. Fourteen inventoried foreign dirty cleanup
@@ -1910,7 +1910,7 @@ comparison bitcode and expanded raw logs are deleted. Kernel stays clean at
 real execution evidence is the preceding private time-output pilot: two
 source bodies, 1,024 identical paired four-vCPU KVM cases and fresh canonical
 stock admission (1,809 analyzed instructions, three JIT subprograms):
-[result](../../experiments/u-imports/TIME-WRITE-CLOSURES.md),
+[result](../archive/experiments/u-imports/TIME-WRITE-CLOSURES.md),
 `results/u-time-write-closures-20261007.tar.gz` (47 byte-verified files,
 344,717 bytes; SHA-256
 `8bbd570fd52c3b427992907f9c5c6315eec72a53fefebce365f0fa2bb9155104`).
@@ -1951,7 +1951,7 @@ U scoped compiled/admitted/running move 28→31 (+3 each); cleanup adds zero.
 M2 joined the prior time bodies in `9e2df3d2`, moving 44→46/21,462; the RTC
 bodies await its join. Private contexts only: shared authority, general
 locking/allocation/owned references, subsystem/switching and boot remain
-unproven. [Result](../../experiments/u-imports/RTC-WRITE-CLOSURES.md).
+unproven. [Result](../archive/experiments/u-imports/RTC-WRITE-CLOSURES.md).
 Raw: `results/u-rtc-write-closures-20261007.tar.gz`, 66 byte-verified files,
 3,048,597 bytes, SHA-256
 `3c43e098e314536b3f4c2bb34d7d6e0035fcbf3c7ed8cf8fac1f66ac46cc3f05`.
@@ -2022,7 +2022,7 @@ are unchanged. U compiled/admitted/running remain 31/31/31 (+0 cleanup).
 Latest actual execution remains the RTC three-body closure with 1,024
 identical paired four-vCPU cases and fresh canonical stock admission; its
 object/final bitcode/type declaration hashes still match `1fb61c9c`.
-[Result](../../experiments/u-imports/RTC-WRITE-CLOSURES.md).
+[Result](../archive/experiments/u-imports/RTC-WRITE-CLOSURES.md).
 M2 joined that evidence and V's explicit-instance capacity query in
 `eabb6872`, moving 46→50/21,462 (+4 from those pilots, zero from this cleanup).
 Complete-subsystem/switching admissions remain zero and all-eBPF boot remains
@@ -2076,7 +2076,7 @@ Latest independently committed M2 headline is **92/21,462** (`84b724b3`),
 adding the original copy root in that lane's round. This deletion adds zero;
 the new record FIFO proof still awaits independent join. Full subsystem,
 switching, kernel views and all-eBPF boot/BusyBox remain unproved.
-[Latest source closure](../../experiments/u-imports/KFIFO-RECORD-CLOSURES.md).
+[Latest source closure](../archive/experiments/u-imports/KFIFO-RECORD-CLOSURES.md).
 
 Raw: `results/u-libbpf-removal-20261007.tar.gz`, 20 files byte-compared with
 the experiments before removing the expanded directory, 1,321,029 payload bytes.

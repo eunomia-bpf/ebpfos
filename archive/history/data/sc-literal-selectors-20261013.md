@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-literal-selectors-20261013`. Run date 2026-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/LITERAL-SELECTORS-20261013.md](../../../experiments/sc-static-calls/LITERAL-SELECTORS-20261013.md):
+From [archive/experiments/sc-static-calls/LITERAL-SELECTORS-20261013.md](../../archive/experiments/sc-static-calls/LITERAL-SELECTORS-20261013.md):
 
 > Raw: `results/sc-literal-selectors-20261013/`; key data.
 > It retains the five-hub ranking, five selected source bodies, frozen compiler,

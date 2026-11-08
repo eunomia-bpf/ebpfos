@@ -4,10 +4,10 @@ Recorded 2026-10-10 from `results/p-import-callable-generic-20261002.tar.gz`. Ru
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/import-callable/summary.md](../../../docs/history/retired-experiments/p-planner/import-callable/summary.md):
+From [docs/history/retired-archive/experiments/p-planner/import-callable/summary.md](../../../docs/history/retired-archive/experiments/p-planner/import-callable/summary.md):
 
 > The harness now derives unique provider names from
-> `experiments/p-planner/import-btf-checks.tsv` (or an explicitly supplied
+> `archive/experiments/p-planner/import-btf-checks.tsv` (or an explicitly supplied
 > third-argument report). A rerun under
 > `results/p-import-callable-generic-20261002/` produced the same seven live
 > BTF IDs, load errors, verifier denials, and positive-control argument error.

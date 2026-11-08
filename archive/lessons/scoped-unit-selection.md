@@ -41,7 +41,7 @@ correctly cannot repair extraction at the wrong prototype stage.
 
 ## Configured source selection recurrence, October26
 
-The [mixed inode/socket exec check and CSVs](../experiments/rt-linking/object-exec-20261026/analysis.md)
+The [mixed inode/socket exec check and CSVs](../archive/experiments/rt-linking/object-exec-20261026/analysis.md)
 initially chose `net/socket.c` for `sock_no_mmap`, which is defined in
 `net/core/sock.c`. Extraction stopped on the wrong unit's `.BTF_ids` assembly
 before any version executed. The existing configured archive source index
@@ -54,7 +54,7 @@ and `-02/`.
 
 ## Original/prepared inventory recurrence, 2026-10-11
 
-The [GS arithmetic control/CSVs](../../experiments/u-imports/percpu-arithmetic-20261011.md)
+The [GS arithmetic control/CSVs](../archive/experiments/u-imports/percpu-arithmetic-20261011.md)
 used WK prepared IDs 4686/4687 against the original canonical module. They
 selected `account_process_tick`/`account_idle_ticks`, not the requested
 accounting globals. Selection remained scoped to two bodies; it did not

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-signal-layout-20261014-03`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/signal-layout-analysis.md](../../../experiments/rt-component-runtime/signal-layout-analysis.md):
+From [archive/experiments/rt-component-runtime/signal-layout-analysis.md](../../archive/experiments/rt-component-runtime/signal-layout-analysis.md):
 
 > The final pair is `results/rt-signal-layout-20261014-03/`, and the regression is
 > `results/rt-signal-layout-regression-20261014-01/`. Both use Linux 7.1.8,

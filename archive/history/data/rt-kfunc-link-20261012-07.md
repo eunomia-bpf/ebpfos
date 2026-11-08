@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-kfunc-link-20261012-07`. Run date 2026-10-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/kfunc-analysis.md](../../../experiments/rt-component-runtime/kfunc-analysis.md):
+From [archive/experiments/rt-component-runtime/kfunc-analysis.md](../../archive/experiments/rt-component-runtime/kfunc-analysis.md):
 
 > Final raw evidence is `results/rt-kfunc-link-20261012-07/`: compressed sources,
 > IR, objects, disassembly, compiler records, both serial streams, guest output

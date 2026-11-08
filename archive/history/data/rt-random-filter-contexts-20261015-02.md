@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-random-filter-contexts-20261015-02`. Run da
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/random-link-README.md](../../../experiments/rt-component-runtime/native-entry/random-link-README.md):
+From [archive/experiments/rt-component-runtime/native-entry/random-link-README.md](../../archive/experiments/rt-component-runtime/native-entry/random-link-README.md):
 
 > Run a scoped native L1 relink with `build_native_boundary_image.py --build PATH
 > --out results/RUN`, then `run.py --busybox-random-link --kernel-build PATH/image-final

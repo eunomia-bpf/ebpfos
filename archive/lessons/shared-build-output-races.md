@@ -67,9 +67,9 @@ no family cases; its raw failure remains in `family/native-kvm.log` under
 `results/p-rdmsr-unchecked-20261011/`. The retry starts only after make's exit
 zero and image #4 completion. It is the sole reported family differential.
 
-The [October17 loaded-storage preparation/CSVs](../../experiments/u-imports/loaded-storage-calls-20261017/analysis.md) repeats the reader/writer collision inside one lane: two scripts shared joined.bc, and one candidate received SIGBUS while parsing it before pass execution. Concurrent replacement is inferred from those shared paths; the retained log does not prove an LLVM pass fault. Both producers completed before the stable-input retry and final replay. All34 final/current units then match the actual KVM inputs byte for byte. Archive only after these producers finish, without imposing a checkout-wide queue.
+The [October17 loaded-storage preparation/CSVs](../archive/experiments/u-imports/loaded-storage-calls-20261017/analysis.md) repeats the reader/writer collision inside one lane: two scripts shared joined.bc, and one candidate received SIGBUS while parsing it before pass execution. Concurrent replacement is inferred from those shared paths; the retained log does not prove an LLVM pass fault. Both producers completed before the stable-input retry and final replay. All34 final/current units then match the actual KVM inputs byte for byte. Archive only after these producers finish, without imposing a checkout-wide queue.
 
-The [October17 generated-hint batch/CSVs](../../experiments/u-imports/generated-field-hints-20261017/analysis.md)
+The [October17 generated-hint batch/CSVs](../archive/experiments/u-imports/generated-field-hints-20261017/analysis.md)
 repeats the completed-tool boundary: a host consumer started before the new
 field tool exited and used its preceding completed binary. Retain that failed
 expectation, then start consumers only after the producer returns successfully.

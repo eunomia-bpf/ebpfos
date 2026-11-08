@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-pointer-kfunc-20261004.tar.gz`. Run date 202
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/CUT-TYPED-REGISTRATION.md](../../../experiments/u-imports/CUT-TYPED-REGISTRATION.md):
+From [archive/experiments/u-imports/CUT-TYPED-REGISTRATION.md](../../archive/experiments/u-imports/CUT-TYPED-REGISTRATION.md):
 
 > Raw generation reports, kernel builds, focused and full guest logs, and
 > the new decision table: `results/u-pointer-kfunc-20261004/`. The old

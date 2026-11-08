@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-busybox-wait-20261014-14`. Run date 2026-10
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/wait-analysis.md](../../../experiments/rt-component-runtime/native-entry/wait-analysis.md):
+From [archive/experiments/rt-component-runtime/native-entry/wait-analysis.md](../../archive/experiments/rt-component-runtime/native-entry/wait-analysis.md):
 
 > Final raw: `results/rt-busybox-wait-20261014-14/`. Fresh prior raw:
 > `results/rt-wait-allocator-regression-20261014-01/`. Both retain compiler,

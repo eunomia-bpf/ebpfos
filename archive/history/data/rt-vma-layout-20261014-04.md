@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-vma-layout-20261014-04`. Run date 2026-10-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/vma-layout-analysis.md](../../../experiments/rt-component-runtime/vma-layout-analysis.md):
+From [archive/experiments/rt-component-runtime/vma-layout-analysis.md](../../archive/experiments/rt-component-runtime/vma-layout-analysis.md):
 
 > - `results/rt-vma-layout-20261014-01/`: host generation refuses the empty
 >   `mm_cid` record before any guest.

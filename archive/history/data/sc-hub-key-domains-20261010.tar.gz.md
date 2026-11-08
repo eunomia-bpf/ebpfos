@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-hub-key-domains-20261010.tar.gz`. Run date 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/sc-static-calls/STATUS.md](../../../experiments/sc-static-calls/STATUS.md):
+From [archive/experiments/sc-static-calls/STATUS.md](../../archive/experiments/sc-static-calls/STATUS.md):
 
 > Raw: `results/sc-hub-source-20261010.tar.gz` (`delta.json`, `summary.json`,
 > `check.py`, paired canonical store rows, compiler-control logs, frozen sources).

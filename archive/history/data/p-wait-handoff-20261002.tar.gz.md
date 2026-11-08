@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-wait-handoff-20261002.tar.gz`. Run date 2026
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/effect-classification/wait-handoff.md](../../../docs/history/retired-experiments/p-planner/effect-classification/wait-handoff.md):
+From [docs/history/retired-archive/experiments/p-planner/effect-classification/wait-handoff.md](../../../docs/history/retired-archive/experiments/p-planner/effect-classification/wait-handoff.md):
 
 > E2's call-site `must_lock` value is `-` at both eventfd sites, so this report
 > does not establish a held lock precondition. The provider call set alone does

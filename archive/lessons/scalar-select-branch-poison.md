@@ -4,7 +4,7 @@ A compiler can replace scalar choices with branches to reduce register pressure,
 
 ## What happened
 
-On 2026-10-10 [72ceeb15](https://github.com/eunomia-bpf/ebpfos/commit/72ceeb15) added [constant scalar switches](../../tools/componentizer/idioms/constant_scalar_switches.cpp) to repair a SHA code-generation stack regression. Both linear selections and arithmetic bit-mask trees use one frozen selector before emitting branches. The [analysis and CSV](../../experiments/u-imports/sha-stack-regression-20261010.md) retain the pass isolation and 128 matching separate native/BPF full-width scalar outputs. Raw is `results/u-sha-stack-regression-20261010.tar.gz`, including the actual plugin snapshots, control IR/objects and failure logs.
+On 2026-10-10 [72ceeb15](https://github.com/eunomia-bpf/ebpfos/commit/72ceeb15) added [constant scalar switches](../../tools/componentizer/idioms/constant_scalar_switches.cpp) to repair a SHA code-generation stack regression. Both linear selections and arithmetic bit-mask trees use one frozen selector before emitting branches. The [analysis and CSV](../archive/experiments/u-imports/sha-stack-regression-20261010.md) retain the pass isolation and 128 matching separate native/BPF full-width scalar outputs. Raw is `results/u-sha-stack-regression-20261010.tar.gz`, including the actual plugin snapshots, control IR/objects and failure logs.
 
 The source comment explains the poison distinction and the use of `CreateFreeze`. This is a semantic obligation identified in the repair, not an observed poison-input miscompilation or a KVM test of LLVM undefined behavior. Original SHA admission remains unmeasured; defined scalar cases do not prove the transformation for every IR input.
 
@@ -29,7 +29,7 @@ ANDed with the pointer; KVM rejects at 27 processed instructions with
 from argument typing. The fixed-topology control isolates typed reads; the
 failed object and serial remain in its compressed raw, with no BPF execution.
 
-The [SC caller-path control/CSV](../../experiments/sc-static-calls/CALLER-PATH-SPANS-20261011.md)
+The [SC caller-path control/CSV](../archive/experiments/sc-static-calls/CALLER-PATH-SPANS-20261011.md)
 keeps a frozen selector unconstrained while checking private input/edge
 correlations. Its initial C++ control build fails because LLVM 18's
 `IRBuilder::CreateFreeze` returns `Value *`, whose API has no
@@ -47,7 +47,7 @@ When moving computations into control flow, compare the source IR's poison/undef
 
 ## October 11: freezing a selection does not preserve its finite arms
 
-The [SC finite-offset repair/CSV](../../experiments/sc-static-calls/FROZEN-FIELD-OFFSETS-20261011.md)
+The [SC finite-offset repair/CSV](../archive/experiments/sc-static-calls/FROZEN-FIELD-OFFSETS-20261011.md)
 reproduces another consequence of the same LLVM semantics. Given
 `freeze (select condition, 0, 8)`, a possibly poison condition can make the
 freeze choose any integer. Enumerating only 0 and 8 incorrectly recovers a
@@ -64,7 +64,7 @@ recovered allocator store remains recovered, without admission credit.
 Check where the freeze occurs before transferring a finite value set; a
 defined freeze result does not prove that its operand's alternatives bound it.
 
-The [callable address-bit repair/CSV](../../experiments/sc-static-calls/FROZEN-CALL-VALUES-20261011.md)
+The [callable address-bit repair/CSV](../archive/experiments/sc-static-calls/FROZEN-CALL-VALUES-20261011.md)
 repeats the same trap in the shared callable-value walk. Freezing a possibly
 poison selection of integer function addresses does not bound the result to
 those functions. The baseline compiler control fails with `frozen poison

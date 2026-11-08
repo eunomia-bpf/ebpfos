@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-typed-target-descriptors-20261013`. Run dat
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/TYPED-TARGET-DESCRIPTORS-20261013.md](../../../experiments/sc-static-calls/TYPED-TARGET-DESCRIPTORS-20261013.md):
+From [archive/experiments/sc-static-calls/TYPED-TARGET-DESCRIPTORS-20261013.md](../../archive/experiments/sc-static-calls/TYPED-TARGET-DESCRIPTORS-20261013.md):
 
 > Raw: `results/sc-typed-target-descriptors-20261013/` (compressed).
 > Key CSV. Current WK `184705` is

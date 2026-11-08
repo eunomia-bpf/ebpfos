@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-safe-msr-effects-20261010.tar.gz`. Run date
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/sc-static-calls/safe-msr-effects.md](../../../experiments/sc-static-calls/safe-msr-effects.md):
+From [archive/experiments/sc-static-calls/safe-msr-effects.md](../../archive/experiments/sc-static-calls/safe-msr-effects.md):
 
 > Raw: `results/sc-safe-msr-effects-20261010/`, retained as
 > `results/sc-safe-msr-effects-20261010.tar.gz` (paired effects, existing MC

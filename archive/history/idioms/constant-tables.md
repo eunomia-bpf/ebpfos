@@ -20,7 +20,7 @@ existing generated-program-storage role. Source address uses keep their actual
 Linux allocation. No pointer values, mutable initializers, new checks or pointer
 authority enter this rule. Unproved indices retain scalar selection; repeated
 passes leave generated program storage alone. The
-[scheduler paired checks](../../experiments/sch-file-link/table-prebind-20261017/analysis.md)
+[scheduler paired checks](../../archive/experiments/sch-file-link/table-prebind-20261017/analysis.md)
 record six admitted named bodies, one admitted complete graph and zero new
 links; five real tracing callees retain their argument-contract rejection.
 
@@ -44,7 +44,7 @@ metadata. It adds no map allocation, pointer fact, field invariant or runtime
 check. Every other use of the original source allocation still requires its
 real kernel binding. Destination authority and stored-value checks run as
 usual on the resulting stores. The
-[scoped storage comparison](../../experiments/u-imports/constant-storage-20261018/analysis.md)
+[scoped storage comparison](../../archive/experiments/u-imports/constant-storage-20261018/analysis.md)
 records the complete class and its independent native/compiled controls.
 
 Packed integer results retain the initializer's actual unsigned maximum.
@@ -154,7 +154,7 @@ Pointer cells, partial/mismatched fields, variable field indices, weak or
 externally initialized storage, TLS, volatile/atomic reads and larger arrays
 retain their source loads.
 Shared storage and writes remain intact; no pointer or write contract is added.
-The [complete113-root offset comparison](../../experiments/u-imports/array-access-20261018/analysis.md)
+The [complete113-root offset comparison](../../archive/experiments/u-imports/array-access-20261018/analysis.md)
 advances3/admits3/loses0 and adds two named in-place links; all15 prior
 admissions remain. The17 scheduler controls gain0; their indexed atomics and
 non-global typed objects retain their existing obligations.

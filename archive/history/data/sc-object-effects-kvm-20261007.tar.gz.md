@@ -5,7 +5,7 @@ Reviewed 2026-10-10 from `results/sc-object-effects-kvm-20261007.tar.gz`; named 
 ## Scope
 
 Retained sc object effects kvm 20261007 experiment output.
-Original experiment context: [2026-10-10-sc-static-calls-rounds.md](../../../docs/history/2026-10-10-sc-static-calls-rounds.md), [OBJECT-EFFECTS.md](../../../experiments/sc-static-calls/OBJECT-EFFECTS.md), [OPS-CLOSURE-TEST.md](../../../experiments/sc-static-calls/OPS-CLOSURE-TEST.md).
+Original experiment context: [2026-10-10-sc-static-calls-rounds.md](../../../docs/history/2026-10-10-sc-static-calls-rounds.md), [OBJECT-EFFECTS.md](../../archive/experiments/sc-static-calls/OBJECT-EFFECTS.md), [OPS-CLOSURE-TEST.md](../../archive/experiments/sc-static-calls/OPS-CLOSURE-TEST.md).
 
 Recorded invocation/tool observation (`sc-object-effects-kvm-20261007/llc-version.log`):
 

@@ -13,11 +13,11 @@ admission. Both pilot recipes now supply the kernel tools include roots and
 link the shared `libbpf.so.1`; the corrected plugin builds. The original
 preparation failure is retained separately from unresolved source operations.
 
-A static libbpf archive suitable for a standalone executable is not automatically suitable for a shared LLVM plugin. Incompatible objects can stop host preparation before any BPF emission, verifier outcome or guest result. [Typed-store preparation record](../../experiments/u-imports/typed-pointer-stores-20261010.md).
+A static libbpf archive suitable for a standalone executable is not automatically suitable for a shared LLVM plugin. Incompatible objects can stop host preparation before any BPF emission, verifier outcome or guest result. [Typed-store preparation record](../archive/experiments/u-imports/typed-pointer-stores-20261010.md).
 
 ## What happened
 
-On 2026-10-10 [2fd4a2c8](https://github.com/eunomia-bpf/ebpfos/commit/2fd4a2c8761e07c8cdaea8b0ff3c817d375bde28) retains failed host preparation of its shared LLVM type plugin. The working LLVM 18.1.3 recipe uses PIC `sharedobjs/libbpf-in.o` with LLVM's shared-plugin flags. Build logs and commands remain in `results/u-typed-pointer-stores-20261010.tar.gz`, separate from later KVM cases. [Recipe](../../tests/typed-pointer-stores/README.md), [analysis](../../experiments/u-imports/typed-pointer-stores-20261010.md).
+On 2026-10-10 [2fd4a2c8](https://github.com/eunomia-bpf/ebpfos/commit/2fd4a2c8761e07c8cdaea8b0ff3c817d375bde28) retains failed host preparation of its shared LLVM type plugin. The working LLVM 18.1.3 recipe uses PIC `sharedobjs/libbpf-in.o` with LLVM's shared-plugin flags. Build logs and commands remain in `results/u-typed-pointer-stores-20261010.tar.gz`, separate from later KVM cases. [Recipe](../../tests/typed-pointer-stores/README.md), [analysis](../archive/experiments/u-imports/typed-pointer-stores-20261010.md).
 
 The 2026-10-10 withheld local-XOR trial repeated this host-only failure when its bindings plugin linked the canonical non-PIC static archive: `R_X86_64_TPOFF32` against `buf.0` could not be used in a shared object. Using the shared libbpf selected by WK repaired preparation. [Analysis/CSV](../../experiments/p-asm-files/BATCH.md) cite `results/p-memory-xor-20261010.tar.gz`, `build-bindings-static-before.log` and the final plugin/KVM logs. The later 1,024 passing local cases did not cover the originals' LOCK prefixes; the candidate was removed and no admission gain is claimed.
 
@@ -32,7 +32,7 @@ verifier change is attributed to this build repair.
 
 ## Root cause
 
-The [October 12 void-boundary checks/CSV](../../experiments/sc-static-calls/NATIVE-VOID-20261012.md)
+The [October 12 void-boundary checks/CSV](../archive/experiments/sc-static-calls/NATIVE-VOID-20261012.md)
 repeat the earlier default-library lookup failure: `-lbpf` alone cannot find
 the workspace's shared build. Adding its explicit library directory and runtime
 path repairs preparation. Raw `results/sc-native-void-20261012/build-initial-failure.log.gz`
@@ -48,7 +48,7 @@ For the October 5 controlled native oracle, `-Bsymbolic` retained the already co
 
 ## Decision and rule location
 
-The [diagnostic README](../../tests/typed-pointer-stores/README.md) owns its PIC recipe; [AGENTS.md](../../AGENTS.md) owns preparation/execution evidence and disk use. The later candidate is still stopped on a wrong-value admission. A working plugin link did not validate it. [Outcome](../../experiments/u-imports/typed-pointer-stores-20261010.md).
+The [diagnostic README](../../tests/typed-pointer-stores/README.md) owns its PIC recipe; [AGENTS.md](../../AGENTS.md) owns preparation/execution evidence and disk use. The later candidate is still stopped on a wrong-value admission. A working plugin link did not validate it. [Outcome](../archive/experiments/u-imports/typed-pointer-stores-20261010.md).
 
 The October 5 host failure was repaired in the archived controlled oracle by local binding; the [current fixture](../../tools/componentizer/component_link/test-caller-context.py) requests PIC during bitcode production. That preparation problem is closed for the fixture. Complete compiled Linux closure and runtime performance remain separate open obligations in [the design](../../docs/design.md); the bounded native oracle does not establish them. [Recovered scope](../history/data/lk-caller-context-cpp-20261005.tar.gz.md).
 
@@ -62,7 +62,7 @@ the existing shared library under `.build/libbpf-syscall-probe/build/` repairs
 the plugin build and source import/codegen. Both failed links remain compressed;
 there is no KVM or admission result in this check.
 
-Link the small plugin before launching a guest. Inspect the object form of static dependencies and retain the first linker diagnostic, separately from program emission and admission. [Failed host attempts](../../experiments/u-imports/typed-pointer-stores-20261010.md).
+Link the small plugin before launching a guest. Inspect the object form of static dependencies and retain the first linker diagnostic, separately from program emission and admission. [Failed host attempts](../archive/experiments/u-imports/typed-pointer-stores-20261010.md).
 
 For a bitcode-based oracle, inspect the source compilation options as well as the final link command. A host `R_X86_64_PC32` failure precedes guest execution; confirm whether local binding is intentional before accepting `-Bsymbolic`. [October 5 preparation evidence](../history/data/lk-caller-context-cpp-20261005.tar.gz.attempts.csv).
 
@@ -76,7 +76,7 @@ The [indirect-member archive](../history/data/lk-indirect-members-20261005.tar.g
 
 The [October 8 LFENCE preparation](../history/data/p-inline-lfence-20261008.tar.gz.md) repeats the non-PIC `R_X86_64_TPOFF32` failure against `buf.0`, after an earlier missing `bpf/btf.h` diagnostic. Its recovery preserves both failed attempts separately from the matched compiler comparison and separately archived KVM control. A further [generator/pass-plugin role mismatch](generator-used-as-llvm-pass-plugin.md) failed LLVM's entry-point lookup; that interface failure is distinct from this relocation requirement. Frozen and verified host controls pass, while the separately saved final timestamp-alternative control fails, so successful packaging does not establish all host controls or current Linux admission.
 
-The 2026-10-11 [typed-reader preparation](../../experiments/u-imports/typed-object-arguments-20261011.md)
+The 2026-10-11 [typed-reader preparation](../archive/experiments/u-imports/typed-object-arguments-20261011.md)
 repeated `R_X86_64_TPOFF32` against `buf.0` with the existing executable's
 static archive. Linking the host's shared `libbpf.so.1` repaired the plugin;
 standalone controls retained their static library. Raw `initial-build.log` and
@@ -85,14 +85,14 @@ This was a host prerequisite, not a verifier rejection.
 
 ## Shared SONAME recurrence, 2026-10-11
 
-[The CPU step](../../experiments/u-imports/percpu-symbols-20261011.md) retains
+[The CPU step](../archive/experiments/u-imports/percpu-symbols-20261011.md) retains
 `build-*-final.log` (missing `-lbpf`), `build-*-final-static.log`
 (`R_X86_64_TPOFF32`) and successful `build-*-final-soname.log` under
 `results/u-percpu-symbols-20261011/`. WK's `-l:libbpf.so.1` recipe repairs
 plugin linkage without rebuilding the canonical archive. These failures
 precede all final host controls and establish no verifier outcome.
 
-The [SC callable-value check/CSV](../../experiments/sc-static-calls/FROZEN-CALL-VALUES-20261011.md)
+The [SC callable-value check/CSV](../archive/experiments/sc-static-calls/FROZEN-CALL-VALUES-20261011.md)
 again records missing `-lbpf` in `supported-build.log`; the same
 `-l:libbpf.so.1` recipe succeeds in `supported-build-final.log`, retained in
 `results/sc-core-field-effects-20261011.tar.gz`. This host preparation retry
@@ -127,7 +127,7 @@ separately from KVM. No canonical library is copied.
 
 The October 13 [Forwarded buffers/CSV](../../experiments/v-verifier/FORWARDED-BUFFERS-20261013.md) repeats the executable-archive relocation failure and missing `-lbpf` alias. `-l:libbpf.so.1` repairs host plugin linking. Compressed preparation notes distinguish the terminal-only first diagnostics from the later KVM results; no guest starts in those failed builds.
 
-The [October 13 stock CPU-read check/CSV](../../experiments/sc-static-calls/STOCK-CPU-20261013.md)
+The [October 13 stock CPU-read check/CSV](../archive/experiments/sc-static-calls/STOCK-CPU-20261013.md)
 links its standalone executor against static libelf and initially omits
 libzstd, producing unresolved `ZSTD_*` symbols. Adding `-lzstd` after libelf
 repairs that host link. `cpu-build-retry-3.log.gz` and `cpu-link-final.log.gz`
@@ -145,7 +145,7 @@ The October15 [early native-contract comparison/CSV](../../experiments/v-verifie
 
 The October15 [erased-input class](../../experiments/v-verifier/ERASED-OBJECT-INPUTS-20261015.md) repeats R_X86_64_TPOFF32 when linking a shared LLVM plugin against executable-only static libbpf. Linking the existing shared libbpf succeeds; both failed/successful build receipts are archived under results/v-erased-object-inputs-20261015/.
 
-The [generated scheduler caller-storage repair](../experiments/u-imports/program-storage-20261015/analysis.md) repeats the host packaging error: its initial shared plugins used the executable's non-PIC canonical libbpf archive and failed with `R_X86_64_TPOFF32`. The matched retry uses WK's existing `-l:libbpf.so.1` for both plugin arms. The initial command script and labelled tool-output transcription remain in the raw archive, separately from successful host controls and final KVM loads. This is a prerequisite repair, with no verifier gain attributed to library linkage.
+The [generated scheduler caller-storage repair](../archive/experiments/u-imports/program-storage-20261015/analysis.md) repeats the host packaging error: its initial shared plugins used the executable's non-PIC canonical libbpf archive and failed with `R_X86_64_TPOFF32`. The matched retry uses WK's existing `-l:libbpf.so.1` for both plugin arms. The initial command script and labelled tool-output transcription remain in the raw archive, separately from successful host controls and final KVM loads. This is a prerequisite repair, with no verifier gain attributed to library linkage.
 
 The October16 [scheduler instruction audit](../experiments/p-asm-files/scheduler-instruction-audit-20261016/analysis.md) finds that the older DIV-family test no longer supplies the compiler's transitive `bpf/btf.h` include or shared libbpf dependencies. Its initial build fails before any test or guest. The repaired test uses `kernel/tools/lib` and the existing `-l:libbpf.so.1 -lelf -lz` shared-link recipe. `divide-controls.log.gz` and `divide-controls-coherent.log.gz` in `results/p-scheduler-code-audit-20261016/` retain the failure and final 200,000-pair host check; neither is a kernel admission or timing result.
 
@@ -162,13 +162,13 @@ The October16 [fixed callback replay](../experiments/p-asm-files/native-callback
 
 The [October18 native-binding diagnostics/CSV](../experiments/p-asm-files/static-prototype-bulk-20261018/analysis.md) repeats the missing -lbpf development-alias failure in the discarded annotation census. Link the existing libbpf.so.1 for this non-shared CLI. Both1791-unit screens yield0 candidates;neither changes product code or supplies admission evidence. The failed link and exact diagnostic tools remain in the compressed raw.
 
-The [October 19 checked-alias repair](../experiments/u-imports/checked-alias-contracts-20261019/analysis.md) repeats the executable-archive trap: the retained native libbpf archive fails a diagnostic shared-plugin link with `R_X86_64_TPOFF32` against `buf.0`. Linking the host `libbpf.so.1` repairs both matched plugins; the static archive remains appropriate for the standalone differential client. The original linker log is retained under `results/u-const-forwarding-20261019/build.log.gz`. This host failure precedes every new guest result.
+The [October 19 checked-alias repair](../archive/experiments/u-imports/checked-alias-contracts-20261019/analysis.md) repeats the executable-archive trap: the retained native libbpf archive fails a diagnostic shared-plugin link with `R_X86_64_TPOFF32` against `buf.0`. Linking the host `libbpf.so.1` repairs both matched plugins; the static archive remains appropriate for the standalone differential client. The original linker log is retained under `results/u-const-forwarding-20261019/build.log.gz`. This host failure precedes every new guest result.
 
 The October20 [finite pointer-loop replay/CSV](../experiments/p-asm-files/pointer-loop-iterators-20261020/analysis.md) repeats both host build traps: missing transitive `bpf/btf.h`, then `R_X86_64_TPOFF32` against `buf.0` when the executable libbpf archive is linked into a shared plugin. Supply the existing kernel-tools headers and link the installed `libbpf.so.1`, as the frozen baseline plugin does. Both failed commands remain host preparation failures in `results/p-linked-loops-20261020/`; neither receives verifier or execution credit.
 
-The [October24 atomic writer controls](../experiments/u-imports/atomic-field-writers-20261024/analysis.md) retain another missing transitive `bpf/btf.h` preparation failure. The shared `tools/componentizer/plan/build-x86.sh` now supplies kernel tools include paths and links the installed shared `libbpf.so.1`. Six atomic lowering groups pass after the repair; this supplies no KVM or admission credit.
+The [October24 atomic writer controls](../archive/experiments/u-imports/atomic-field-writers-20261024/analysis.md) retain another missing transitive `bpf/btf.h` preparation failure. The shared `tools/componentizer/plan/build-x86.sh` now supplies kernel tools include paths and links the installed shared `libbpf.so.1`. Six atomic lowering groups pass after the repair; this supplies no KVM or admission credit.
 
-The [RT task-loop fault trial/CSV](../experiments/rt-linking/scheduler-loop-fault-20261024/analysis.md) repeats the non-PIC archive failure while building the NULL/scope and loop plugins. Both shared builds use the existing system `libbpf.so.1`; standalone guest controllers keep the kernel-build static archive. The failed link logs remain separate from the successful direct-rejection and checked-fault KVM runs.
+The [RT task-loop fault trial/CSV](../archive/experiments/rt-linking/scheduler-loop-fault-20261024/analysis.md) repeats the non-PIC archive failure while building the NULL/scope and loop plugins. Both shared builds use the existing system `libbpf.so.1`; standalone guest controllers keep the kernel-build static archive. The failed link logs remain separate from the successful direct-rejection and checked-fault KVM runs.
 
 ## sched_ext baseline loader, 2026-10-26
 

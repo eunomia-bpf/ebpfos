@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-rt-combined-20261016-05`. Run date 2026-10-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/rt-analysis.md](../../../experiments/pp-process-versions/rt-analysis.md):
+From [archive/experiments/pp-process-versions/rt-analysis.md](../../archive/experiments/pp-process-versions/rt-analysis.md):
 
 > Raw final execution is `results/pp-rt-combined-20261016-05/`. Earlier complete
 > paired runs `-03/` and `-04/` use fresh instances of the same combined manager

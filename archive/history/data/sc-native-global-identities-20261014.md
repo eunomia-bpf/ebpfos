@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-native-global-identities-20261014`. Run dat
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/NATIVE-GLOBAL-IDENTITIES-20261014.md](../../../experiments/sc-static-calls/NATIVE-GLOBAL-IDENTITIES-20261014.md):
+From [archive/experiments/sc-static-calls/NATIVE-GLOBAL-IDENTITIES-20261014.md](../../archive/experiments/sc-static-calls/NATIVE-GLOBAL-IDENTITIES-20261014.md):
 
 > LLVM 18.1.3, frozen `bd50987d7b37` plus this rule; image `2922b6f3174a`, BTF
 > `1e8a7570b1a3`, four CPUs / 4,096 MiB, unchanged budgets. Raw commands, failed

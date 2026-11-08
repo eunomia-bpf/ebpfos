@@ -42,7 +42,7 @@ The [October19 used-field entry comparison/CSVs](../experiments/v-verifier/ENTRY
 
 The [October21 runtime initializer batch/CSV](../experiments/rt-live/literal-state-batches-20261021/analysis.md) retains `rt_mutex_proxy_unlock` at `image-link: unmatched source storage type 262`: admission of its retained compiler unit on another image does not establish the live storage contract on this L1. The scoped batch publishes three independently compatible initializers instead, with zero observed calls to those entries and no credit for the refused function. Both native/compiled KVM boots pass their surrounding mount/file regression; this is no repair of the incompatible type. Raw: `results/rt-literal-state-batches-20261021-01/`.
 
-The [October 26 inode binding step/CSVs](../experiments/rt-linking/inodes-20261026/analysis.md)
+The [October 26 inode binding step/CSVs](../archive/experiments/rt-linking/inodes-20261026/analysis.md)
 retains a different opaque-type boundary: the complete original
 `fs/anon_inodes.c` intentionally has only a forward declaration of
 `mnt_idmap`. The ordinary complete-effects mode refuses the unchanged

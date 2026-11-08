@@ -67,7 +67,7 @@ constants preserve one XOR per target and make all eight sums distinct.
 Both actual attempts remain, and only `-02` supplies the reported timing.
 
 The third requested question is already measured in U's
-[original-layout GS arithmetic](../../../../../../experiments/u-imports/percpu-arithmetic-20261011.md).
+[original-layout GS arithmetic](../../../../u-imports/percpu-arithmetic-20261011.md).
 `review-percpu.py` rechecks its retained four-CPU, 1,024-record native/compiled
 tables byte for byte and independently recomputes both counter outputs and
 untouched neighboring bytes. It creates no guest or compiler run. The small

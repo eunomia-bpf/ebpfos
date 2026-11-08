@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-field-write-sites-20261010.tar.gz`. Run dat
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/sc-static-calls/write-sites.md](../../../experiments/sc-static-calls/write-sites.md):
+From [archive/experiments/sc-static-calls/write-sites.md](../../archive/experiments/sc-static-calls/write-sites.md):
 
 > LLVM 18.1.3 controls retain exactly discovery's write rows (0/2/1), reproduce
 > reason counts and emit byte-identical IR with reporting enabled or disabled.

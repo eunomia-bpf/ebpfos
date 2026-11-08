@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-entry-set-arrivals-regression-20261013-01`.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/entry-set-arrivals-analysis.md](../../../experiments/rt-component-runtime/entry-set-arrivals-analysis.md):
+From [archive/experiments/rt-component-runtime/entry-set-arrivals-analysis.md](../../archive/experiments/rt-component-runtime/entry-set-arrivals-analysis.md):
 
 > The preceding `--layout` differential is rerun under
 > `results/rt-entry-set-arrivals-regression-20261013-01/`; the extractor requires

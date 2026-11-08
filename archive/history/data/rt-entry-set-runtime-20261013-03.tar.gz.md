@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-entry-set-runtime-20261013-03.tar.gz`. Run 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/entry-set-percpu-analysis.md](../../../experiments/rt-component-runtime/entry-set-percpu-analysis.md):
+From [archive/experiments/rt-component-runtime/entry-set-percpu-analysis.md](../../archive/experiments/rt-component-runtime/entry-set-percpu-analysis.md):
 
 > The previous `--runtime-handover` mode passes separate native/eBPF KVM under
 > `results/rt-entry-set-percpu-regression-20261013-01/`: nine runtime loads/closes,

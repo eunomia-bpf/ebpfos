@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-fatal-bug-20261002.tar.gz`. Run date 2026-10
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/p-planner/fatal-bug/STATUS.md](../../../experiments/p-planner/fatal-bug/STATUS.md):
+From [archive/experiments/p-planner/fatal-bug/STATUS.md](../../archive/experiments/p-planner/fatal-bug/STATUS.md):
 
 > - Works: the exact terminal `ud2` inline-assembly form maps to a generic L1 `BUG()` effect kfunc, with `KF_NORETURN` and BTF `.ksyms`. The P pass also lowers generic `llvm.umul.with.overflow.i64` into 32-bit partial products, avoiding unsupported `__multi3`. A 100,000-pair arithmetic oracle passed.
 > - Raw evidence: `results/p-fatal-bug-20261002/` (ignored): same-image trace, control and candidate `coverage.tsv`, guest verifier logs, tables and generated BPF objects. The four-vCPU KVM BusyBox trace has 1,020 exact IR joins and zero drops or overruns.
@@ -16,7 +16,8 @@ Recorded command/input/tool observations:
 
 - `p-fatal-bug-20261002/focus/work/4487/codegen.log`: 0.	Program arguments: llc -mtriple=bpf -mcpu=v3 -filetype=obj /workspaces/repository/results/p-fatal-bug-20261002/focus/work/4487/callbacks.bc -o /workspaces/repository/results/p-fatal-bug-20261002/focus/objects/4487.o
 - `p-fatal-bug-20261002/candidate/guests/0/guest.log`: Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #4 SMP PREEMPT Fri Oct  2 22:13:13 UTC 2026
-- `p-fatal-bug-20261002/candidate/guests/1/guest.log`: Booting from ROM...Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #4 SMP PREEMPT Fri Oct  2 22:13:13 UTC 2026
+- `p-fatal-bug-20261002/candidate/guests/1/guest.log`: Booting from ROM...
+Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #4 SMP PREEMPT Fri Oct  2 22:13:13 UTC 2026
 
 Observed results (source statements, including failed attempts):
 

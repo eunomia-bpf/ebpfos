@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-binprm-layout-regression-20261014-01`. Run 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/binprm-layout-analysis.md](../../../experiments/rt-component-runtime/binprm-layout-analysis.md):
+From [archive/experiments/rt-component-runtime/binprm-layout-analysis.md](../../archive/experiments/rt-component-runtime/binprm-layout-analysis.md):
 
 > - rt-binprm-layout-20261014-05:
 >   corrected native/eBPF pair passes; planned and actual type versions agree.

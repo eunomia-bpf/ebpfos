@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-slot-runtime-regression-20261013-01`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/slot-tokens-analysis.md](../../../experiments/rt-component-runtime/slot-tokens-analysis.md):
+From [archive/experiments/rt-component-runtime/slot-tokens-analysis.md](../../archive/experiments/rt-component-runtime/slot-tokens-analysis.md):
 
 > Fresh regression: `results/rt-slot-runtime-regression-20261013-01/`. Both new
 > guests match all eighteen complete streams for actual manager replacement:

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-busybox-irqpairs-20261003.tar.gz`. Run date 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/BUSYBOX-IRQ-PAIRS.md](../../../experiments/u-imports/BUSYBOX-IRQ-PAIRS.md):
+From [archive/experiments/u-imports/BUSYBOX-IRQ-PAIRS.md](../../archive/experiments/u-imports/BUSYBOX-IRQ-PAIRS.md):
 
 > Raw results: `results/u-busybox-irqpairs-20261003/full/` (coverage and both
 > guest logs), `new-admission/` (focused load), `noop-control/` (causal object),

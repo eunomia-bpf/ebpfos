@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-argument-domains-20261015`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/CONTEXT-NONNULL-SPANS-20261015.md](../../../experiments/sc-static-calls/CONTEXT-NONNULL-SPANS-20261015.md):
+From [archive/experiments/sc-static-calls/CONTEXT-NONNULL-SPANS-20261015.md](../../archive/experiments/sc-static-calls/CONTEXT-NONNULL-SPANS-20261015.md):
 
 > The largest first-refusal group remains 101 integer-decoded address sites
 > in 32 functions; unresolved producers stay unknown. Saved WK221552 ranks the callback

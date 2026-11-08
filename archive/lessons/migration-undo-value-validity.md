@@ -245,7 +245,7 @@ safety and AGENTS.md retain the requirements.
 
 ## Cancellation accepted a different prepared journal, October 12
 
-[RT's admitted migration runtime](../../experiments/rt-component-runtime/owned-journal-analysis.md)
+[RT's admitted migration runtime](../archive/experiments/rt-component-runtime/owned-journal-analysis.md)
 reserved a writer and applied one export change. Cancellation accepted another
 complete prepared journal with no applied changes, reversed nothing and released
 the writer. Both separate KVM guests reopened the old graph with its min export
@@ -262,7 +262,7 @@ source-call operation. The eight-trial differential and layout regression are
 finite private-domain evidence; owner-death recovery, general holders and code
 retirement remain open. Existing design safety and AGENTS.md own the rules.
 
-The [complete loaded entry-set migration](../../experiments/rt-component-runtime/entry-set-layout-analysis.md)
+The [complete loaded entry-set migration](../archive/experiments/rt-component-runtime/entry-set-layout-analysis.md)
 extends retained transaction ownership from one descriptor to both entries of
 an allocator component. Begin captures the actual set journal while reserving
 the closed/drained writer, then retains every member until commit or abort.
@@ -278,7 +278,7 @@ registration producers; Design Safety remains the rule location.
 
 ## A held compiled abort terminated a newer transaction, 2026-10-13
 
-The [allocator command differential](../../experiments/rt-component-runtime/abort-command-analysis.md)
+The [allocator command differential](../archive/experiments/rt-component-runtime/abort-command-analysis.md)
 reproduces the ownership gap in product runtime C. An abort validates its old
 token and holds. Another abort finishes and a new begin reuses the domain. The
 held old abort then rolls back that newer journal, marks its cursor aborted and
@@ -297,7 +297,7 @@ owner-death recovery or all-context discovery.
 
 ## A generated copy outlived its completed abort, 2026-10-13
 
-The [allocator copy-command differential](../../experiments/rt-component-runtime/copy-command-analysis.md)
+The [allocator copy-command differential](../archive/experiments/rt-component-runtime/copy-command-analysis.md)
 reproduces the active-migrator trap with the product runtime and actual
 BTF-generated layout stores. A copy validates its token/index and holds before
 its stores. Abort completes, but releasing the held call still changes the
@@ -315,7 +315,7 @@ owner-death recovery, or discover unknown object/reference holders.
 
 ## Component metadata retention must precede command release, 2026-10-13
 
-The [compiled allocator retention differential](../../experiments/rt-component-runtime/retention-analysis.md)
+The [compiled allocator retention differential](../archive/experiments/rt-component-runtime/retention-analysis.md)
 reproduces a journal-reuse gap after core recovery finishes. The component
 wrapper selects the aborted disposition and holds before copying the journal.
 Another refused wrapper retains that old result, enabling a new begin. The held
@@ -331,7 +331,7 @@ invocation alone completes once; no domain/registration stores follow. This
 extends the cleanup boundary through metadata, while actual code lifetime still
 requires invocation return and owner-death recovery remains unresolved.
 
-The [single-program wrapper differential](../../experiments/rt-component-runtime/program-retention-analysis.md)
+The [single-program wrapper differential](../archive/experiments/rt-component-runtime/program-retention-analysis.md)
 then found the same late retention in the other product wrapper. Separate
 native/eBPF KVM reproduces token 15 marking token 17's active program reference
 prepared, leaving its writer odd and copying stale. Repairing one entry-set
@@ -345,7 +345,7 @@ changes; a correct core alone does not protect stores made after it returns.
 
 ## Compiled component inverse re-entry, 2026-10-14
 
-The [BusyBox recovery step/CSVs](../../experiments/rt-component-runtime/native-entry/recovery-analysis.md)
+The [BusyBox recovery step/CSVs](../archive/experiments/rt-component-runtime/native-entry/recovery-analysis.md)
 adds cancellation and one-entry inverse progress to the compiled C registration
 runtime. A valid begin token still returns EBUSY from the former recovery API
 while the group is UPDATING; cancellation first records RECOVERY without

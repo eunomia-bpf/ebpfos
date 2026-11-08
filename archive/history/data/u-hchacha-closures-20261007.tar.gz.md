@@ -5,7 +5,7 @@ Reviewed 2026-10-10 from `results/u-hchacha-closures-20261007.tar.gz`; named run
 ## Scope
 
 Retained u hchacha closures 20261007 experiment output.
-Original experiment context: [2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md), [HCHACHA-CLOSURES.md](../../../experiments/u-imports/HCHACHA-CLOSURES.md).
+Original experiment context: [2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md), [HCHACHA-CLOSURES.md](../../archive/experiments/u-imports/HCHACHA-CLOSURES.md).
 
 Recorded invocation/tool observation (`u-hchacha-closures-20261007/buffers-regression/compiler.log`):
 

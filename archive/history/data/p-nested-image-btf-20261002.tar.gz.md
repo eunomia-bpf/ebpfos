@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-nested-image-btf-20261002.tar.gz`. Run date 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/import-layout/image-btf.md](../../../docs/history/retired-experiments/p-planner/import-layout/image-btf.md):
+From [docs/history/retired-archive/experiments/p-planner/import-layout/image-btf.md](../../../docs/history/retired-archive/experiments/p-planner/import-layout/image-btf.md):
 
 > The matching `vmlinux` BTF contains one concrete definition for 20 of the
 > 23 distinct names absent from paired object DWARF, two concrete definitions

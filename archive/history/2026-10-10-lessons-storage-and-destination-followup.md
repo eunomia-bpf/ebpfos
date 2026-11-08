@@ -20,8 +20,8 @@ Existing lessons gain the missing trade-offs rather than another file:
   neither executes and the frozen full batch receives no extra credit.
 - [Local source effects](../lessons/read-only-merge-local-effects.md) covers
   private helpers and bounded indexed storage as the same confinement problem.
-  [Private writers](../../experiments/sc-static-calls/PRIVATE-WRITER-EFFECTS-20261010.md)
-  reclassify 324 stores; the [indexed continuation](../../experiments/sc-static-calls/PRIVATE-INDEXED-EFFECTS-20261010.md)
+  [Private writers](../archive/experiments/sc-static-calls/PRIVATE-WRITER-EFFECTS-20261010.md)
+  reclassify 324 stores; the [indexed continuation](../archive/experiments/sc-static-calls/PRIVATE-INDEXED-EFFECTS-20261010.md)
   reclassifies another 204 of the same 604, leaving 72 unresolved. Source
   bodies remain identical; callback sets stay open and there is no guest gain.
 - [Linker storage](../lessons/linker-address-versus-storage.md) separates exact
@@ -34,7 +34,7 @@ Existing lessons gain the missing trade-offs rather than another file:
   reaching the unchanged jump limit after its ABI barrier clears. Executable
   bytes stay equal; BTF differs. No caller admission or execution follows.
 - [The memory model](../lessons/typed-memory-model.md) integrates the
-  [strict-destination retry/CSV](../../experiments/u-imports/typed-store-nullable-destination-20261010.md)
+  [strict-destination retry/CSV](../archive/experiments/u-imports/typed-store-nullable-destination-20261010.md)
   published in [e2039bcf8](https://github.com/eunomia-bpf/ebpfos/commit/e2039bcf8).
   Twelve admissions and 36 rejections preserve the corrected NULL-destination
   refusal; explicitly checked insertion and two-level reads separately match

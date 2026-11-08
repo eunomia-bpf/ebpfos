@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sch-nonnull-transport-20261016-01`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sch-file-link/nonnull-fields-20261016/analysis.md](../../../experiments/sch-file-link/nonnull-fields-20261016/analysis.md):
+From [archive/experiments/sch-file-link/nonnull-fields-20261016/analysis.md](../../archive/experiments/sch-file-link/nonnull-fields-20261016/analysis.md):
 
 > **Scheduler232/827 linked (+1),274 bindings together.** Core90/331,
 > fair24/87, rt5/42, deadline17/76. New entry: `set_cpus_allowed_common`.

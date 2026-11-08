@@ -14,11 +14,11 @@ Observed results (source statements, including failed attempts):
 
 - `sc-entry-obligations-20261016/initial-path-collision.log.gz`: Diagnostic setup failed after the 42 class comparisons and before positive controls: NotADirectoryError: entry-obligations/after/3898/component. The after tool occupied the after input prefix. Retry keeps tools at root and restores archived inputs below inputs/. No execution or activation occurred.
 - `sc-entry-obligations-20261016/publication.json.gz`: staged.docs/lessons/earlier-stops-mask-later-failure-counts.md.mode=100644
-- `sc-entry-obligations-20261016/publication.json.gz`: staged.experiments/sc-static-calls/ENTRY-OBLIGATIONS-20261016-counts.csv.mode=100644
-- `sc-entry-obligations-20261016/publication.json.gz`: staged.experiments/sc-static-calls/ENTRY-OBLIGATIONS-20261016-counts.csv.oid=b90d62a6507f84ea9110a3ee2e16684f3d18d098
-- `sc-entry-obligations-20261016/publication/experiments/sc-static-calls/ENTRY-OBLIGATIONS-20261016-counts.csv`: numeric.count.sum=361.0
-- `sc-entry-obligations-20261016/publication/experiments/sc-static-calls/ENTRY-OBLIGATIONS-20261016.md`: | Rule / group | Functions newly admitted | Differential test |
-- `sc-entry-obligations-20261016/publication/experiments/sc-static-calls/ENTRY-OBLIGATIONS-20261016.md`: All38 trace callbacks have **both** an argument-context mismatch and no native entry trace site. The other4 have trace sites and retain their extent refusals. Repairing the erased context alone cannot link any of the38 through the current entry interface. SC/P need registration context transport; RT needs callback publication without a trace site. No refusal is waived and no callback is narrowed from its body use. This is diagnostic progress,advanced0/admitted0/new links0,not a class repair.
+- `sc-entry-obligations-20261016/publication.json.gz`: staged.archive/experiments/sc-static-calls/ENTRY-OBLIGATIONS-20261016-counts.csv.mode=100644
+- `sc-entry-obligations-20261016/publication.json.gz`: staged.archive/experiments/sc-static-calls/ENTRY-OBLIGATIONS-20261016-counts.csv.oid=b90d62a6507f84ea9110a3ee2e16684f3d18d098
+- `sc-entry-obligations-20261016/publication/archive/experiments/sc-static-calls/ENTRY-OBLIGATIONS-20261016-counts.csv`: numeric.count.sum=361.0
+- `sc-entry-obligations-20261016/publication/archive/experiments/sc-static-calls/ENTRY-OBLIGATIONS-20261016.md`: | Rule / group | Functions newly admitted | Differential test |
+- `sc-entry-obligations-20261016/publication/archive/experiments/sc-static-calls/ENTRY-OBLIGATIONS-20261016.md`: All38 trace callbacks have **both** an argument-context mismatch and no native entry trace site. The other4 have trace sites and retain their extent refusals. Repairing the erased context alone cannot link any of the38 through the current entry interface. SC/P need registration context transport; RT needs callback publication without a trace site. No refusal is waived and no callback is narrowed from its body use. This is diagnostic progress,advanced0/admitted0/new links0,not a class repair.
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
@@ -38,7 +38,7 @@ Table format revision: 2.
 
 Extraction limitations (current raw availability is recorded in the inventory):
 
-- sc-entry-obligations-20261016/publication/experiments/sc-static-calls/ENTRY-OBLIGATIONS-20261016-controls.csv: no unambiguous named header; cells retained by position, column meanings need review
-- sc-entry-obligations-20261016/publication/experiments/sc-static-calls/ENTRY-OBLIGATIONS-20261016-inputs.csv: no unambiguous named header; cells retained by position, column meanings need review
+- sc-entry-obligations-20261016/publication/archive/experiments/sc-static-calls/ENTRY-OBLIGATIONS-20261016-controls.csv: no unambiguous named header; cells retained by position, column meanings need review
+- sc-entry-obligations-20261016/publication/archive/experiments/sc-static-calls/ENTRY-OBLIGATIONS-20261016-inputs.csv: no unambiguous named header; cells retained by position, column meanings need review
 
 CSV extracts: [sc-entry-obligations-20261016.001.csv](sc-entry-obligations-20261016.001.csv).

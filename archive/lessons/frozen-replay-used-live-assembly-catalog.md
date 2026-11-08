@@ -118,7 +118,7 @@ control with a different prepared baseline. The few-minute goal remains unmet.
 
 The later [5008f73cb artifact diagnosis](https://github.com/eunomia-bpf/ebpfos/commit/5008f73cb9a1445284c692974c51e8e7aa37467d),
 2026-10-10, separates the deliberately prior plugin from the current rule.
-The [U analysis and five-row artifact CSV](../../experiments/u-imports/subtraction-loops-20261010.md)
+The [U analysis and five-row artifact CSV](../archive/experiments/u-imports/subtraction-loops-20261010.md)
 read back the saved hashes: canonical `132432` uses `fcdfd7aa…`, while replay
 `155611` uses `87d2925b…`. The earlier host registration check accepts
 `ebpfos-subtraction-loops` only in the canonical artifact; it was not rerun

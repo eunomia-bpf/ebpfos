@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-kop-clobber-20261003.tar.gz`. Run date 2026-
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/p-planner/koperation-call-clobbers.md](../../../experiments/p-planner/koperation-call-clobbers.md):
+From [archive/experiments/p-planner/koperation-call-clobbers.md](../../archive/experiments/p-planner/koperation-call-clobbers.md):
 
 > Both sets use Clang/LLVM 18.1.3, the same LTO IR, and Linux 7.1.8 image
 > SHA-256 `9870e391b582e2a6ba4a70cee0811765c89538a20da444fb248817737dae056d`.

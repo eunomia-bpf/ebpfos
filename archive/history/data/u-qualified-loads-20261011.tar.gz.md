@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-qualified-loads-20261011.tar.gz`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/qualified-loads-20261011.md](../../../experiments/u-imports/qualified-loads-20261011.md):
+From [archive/experiments/u-imports/qualified-loads-20261011.md](../../archive/experiments/u-imports/qualified-loads-20261011.md):
 
 > Load runner,
 > differential runner,

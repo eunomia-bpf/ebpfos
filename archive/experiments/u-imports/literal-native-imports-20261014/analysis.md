@@ -19,7 +19,7 @@ verbose readback retains every named body check and confirms zero new own-body
 admissions, as well as matching terminal verdicts. WK acceptance is pending.
 
 This corrects the earlier diagnosis of missing exports in
-[the source-obligation report](../../../../experiments/u-imports/ownership-obligations-20261014/analysis.md).
+[the source-obligation report](../ownership-obligations-20261014/analysis.md).
 Ten roots import `__ebpfos_native_abi___mutex_unlock_slowpath`; `pidfs_add_pid`
 imports `__ebpfos_native_live___ebpfos_native_unit_54498b246558_rht_unlock`.
 Their ELF and BTF symbols are present in the matching image. The first name

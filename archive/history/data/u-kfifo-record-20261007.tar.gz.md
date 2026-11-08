@@ -5,7 +5,7 @@ Reviewed 2026-10-10 from `results/u-kfifo-record-20261007.tar.gz`; named run dat
 ## Scope
 
 Retained u kfifo record 20261007 experiment output.
-Original experiment context: [2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md), [KFIFO-RECORD-CLOSURES.md](../../../experiments/u-imports/KFIFO-RECORD-CLOSURES.md).
+Original experiment context: [2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md), [KFIFO-RECORD-CLOSURES.md](../../archive/experiments/u-imports/KFIFO-RECORD-CLOSURES.md).
 
 Recorded invocation/tool observation (`u-kfifo-record-20261007/initial/compiler.log`):
 

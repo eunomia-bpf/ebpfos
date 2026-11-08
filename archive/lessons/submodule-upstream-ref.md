@@ -55,7 +55,7 @@ by this startup correction.
 U's `HEAD:main` push of kernel `a79e8e343` created an unintended remote ref
 instead of failing locally. The configured pinned ref `ebpfos/v7.1.8` was then
 published; the newly created ref was removed with an exact commit lease before
-the parent gitlink. [Analysis/CSV](../../experiments/u-imports/percpu-logical-20261011.md)
+the parent gitlink. [Analysis/CSV](../archive/experiments/u-imports/percpu-logical-20261011.md)
 cite `results/u-percpu-logical-20261011/final/additional/kernel-ref-correction.json.gz`.
 An explicit destination can create a ref, so inspect the configured submodule
 upstream before forming it; the parent's branch name still does not apply.

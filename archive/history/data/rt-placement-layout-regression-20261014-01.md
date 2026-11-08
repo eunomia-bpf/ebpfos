@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-placement-layout-regression-20261014-01`. R
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/placement-layout-analysis.md](../../../experiments/rt-component-runtime/placement-layout-analysis.md):
+From [archive/experiments/rt-component-runtime/placement-layout-analysis.md](../../archive/experiments/rt-component-runtime/placement-layout-analysis.md):
 
 > `results/rt-placement-layout-regression-20261014-01/` retains two further KVM
 > guests on the code-only path: 144 requests, eight switches/rollbacks and zero

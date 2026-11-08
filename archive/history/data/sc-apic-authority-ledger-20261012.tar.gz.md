@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-apic-authority-ledger-20261012.tar.gz`. Run
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/APIC-AUTHORITY-LEDGER-20261012.md](../../../experiments/sc-static-calls/APIC-AUTHORITY-LEDGER-20261012.md):
+From [archive/experiments/sc-static-calls/APIC-AUTHORITY-LEDGER-20261012.md](../../archive/experiments/sc-static-calls/APIC-AUTHORITY-LEDGER-20261012.md):
 
 > CSV includes matching input hashes and
 > field IDs. IDs differ from the earlier image: APIC 27238→27245 and key

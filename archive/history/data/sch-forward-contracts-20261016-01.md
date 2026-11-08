@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sch-forward-contracts-20261016-01`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sch-file-link/forward-contracts-20261016/analysis.md](../../../experiments/sch-file-link/forward-contracts-20261016/analysis.md):
+From [archive/experiments/sch-file-link/forward-contracts-20261016/analysis.md](../../archive/experiments/sch-file-link/forward-contracts-20261016/analysis.md):
 
 > Raw: `results/sch-forward-contracts-20261016-01/`. The C++ argument classifier
 > now recognizes guarded address equality and fixed embedded-member consumers.

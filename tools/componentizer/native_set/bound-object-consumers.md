@@ -29,7 +29,7 @@ compiler creates no kernel registration or
 new operation. Source write declarations and loaded-pointer lifetimes stay
 separate obligations.
 
-The [scheduler class check](../../../experiments/u-imports/bound-object-consumers-20261015/analysis.md)
+The [scheduler class check](../../../archive/experiments/u-imports/bound-object-consumers-20261015/analysis.md)
 records all15 members, five advances, two admissions and zero losses. Nine
 forwarders add two BPF instruction slots each across the separate candidate
 objects. Per-call timing and execution through existing callers are unmeasured.

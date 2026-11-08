@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-provider-bind-20261006.tar.gz`. Run date 202
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/PROVIDER-DEPENDENCIES.md](../../../experiments/u-imports/PROVIDER-DEPENDENCIES.md):
+From [archive/experiments/u-imports/PROVIDER-DEPENDENCIES.md](../../archive/experiments/u-imports/PROVIDER-DEPENDENCIES.md):
 
 > Raw build, stock-load, composed guest and per-root reports:
 > `results/u-provider-bind-20261006.tar.gz`. Compiler identities are the frozen

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-constructor-image-20261016-01`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/constructor-analysis.md](../../../experiments/pp-process-versions/constructor-analysis.md):
+From [archive/experiments/pp-process-versions/constructor-analysis.md](../../archive/experiments/pp-process-versions/constructor-analysis.md):
 
 > Image01 at `results/pp-constructor-image-20261016-01/` stops before linking:
 > parsing two modules into one LLVMContext renamed a record, despite its matching
@@ -23,7 +23,7 @@ No explicit invocation was recovered from the selected text; the existing analys
 
 Observed results (source statements, including failed attempts):
 
-- `pp-constructor-image-20261016-01/prepare-failure.log.gz`: subprocess.CalledProcessError: Command '['/usr/bin/python3', '/workspaces/repository/experiments/pp-process-versions/integrated_image.py', '--work', '/workspaces/repository/.build/pp-constructor-image-20261016-01/image-build', '--out', '/workspaces/repository/results/pp-constructor-image-20261016-01', '--rt-image', 'results/rt-export-symbol-20261016-01/execution-image/vmlinux', '--rt-inputs', 'results/rt-export-symbol-20261016-01/inputs.zip', '--rt-commands', '/workspaces/repository/.build/pp-constructor-image-20261016-01/commands.json.gz', '--machine', '/workspaces/repository/.build/pp-constructor-image-20261016-01/native-machine.o
+- `pp-constructor-image-20261016-01/prepare-failure.log.gz`: subprocess.CalledProcessError: Command '['/usr/bin/python3', '/workspaces/repository/archive/experiments/pp-process-versions/integrated_image.py', '--work', '/workspaces/repository/.build/pp-constructor-image-20261016-01/image-build', '--out', '/workspaces/repository/results/pp-constructor-image-20261016-01', '--rt-image', 'results/rt-export-symbol-20261016-01/execution-image/vmlinux', '--rt-inputs', 'results/rt-export-symbol-20261016-01/inputs.zip', '--rt-commands', '/workspaces/repository/.build/pp-constructor-image-20261016-01/commands.json.gz', '--machine', '/workspaces/repository/.build/pp-constructor-image-20261016-01/native-machine.o
 - `pp-constructor-image-20261016-01/failure.log.gz`: RuntimeError: constructor-lower: ops-constructor: projection record differs from table
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

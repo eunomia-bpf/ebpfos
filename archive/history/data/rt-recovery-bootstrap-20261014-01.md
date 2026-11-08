@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-recovery-bootstrap-20261014-01`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/recovery-analysis.md](../../../experiments/rt-component-runtime/native-entry/recovery-analysis.md):
+From [archive/experiments/rt-component-runtime/native-entry/recovery-analysis.md](../../archive/experiments/rt-component-runtime/native-entry/recovery-analysis.md):
 
 > The fresh preceding four-component publication mode passes **323 checks**
 > in `results/rt-recovery-stepped-regression-20261014-01/`; its five check

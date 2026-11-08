@@ -26,7 +26,7 @@ is invented. Protection propagates to callers conservatively. The standalone
 whole-kernel driver and final subprogram pass use this same rule. It changes
 no kernel semantics or budgets and adds no runtime cutoff or NULL check.
 
-The [complete two-function comparison and CSVs](../../../experiments/u-imports/unreachable-exits-20261015/analysis.md)
+The [complete two-function comparison and CSVs](../../archive/experiments/u-imports/unreachable-exits-20261015/analysis.md)
 reproduce both original WK objects on their matching L1 image. Both structural
 failures clear; `__x64_sys_exit_group` admits, while `do_group_exit` reaches a
 nullable-pointer rejection. Actual sorted ELF registration pairs distinguish

@@ -12,7 +12,7 @@ It proves neither write authority nor the admission gain of an uncompiled
 selection rule. Keep the full option comparison and its recorded losses; a
 source-use inventory cannot justify accepting a generic compiler fix.
 
-The [October26 E result-contract comparison/CSVs](../../experiments/u-imports/loop-results-20261026/analysis.md)
+The [October26 E result-contract comparison/CSVs](../archive/experiments/u-imports/loop-results-20261026/analysis.md)
 retains paired compiler results for the complete 180-function source class,
 but derives the KVM selection from the saved WK outcomes: six own-loop
 refusals, eighteen previous own admissions and the compiled frozen direct
@@ -74,7 +74,7 @@ the preliminary arm receives no causal credit or admission claim.
 
 A sound rule can advance a function past its current failure while another cause still prevents admission. Report advancement and admission separately; unchanged totals alone do not justify withholding that rule. A probe with no applicable compiler change or changed first failure remains diagnostic evidence. The [post-link inlining trial](../experiments/p-asm-files/inferred-object-calls-20261021/analysis.md) also checks the newly combined BPF stack frame; its introduced code-generation failure keeps the candidate isolated.
 
-The [SC incoming-span follow-up/CSV](../../experiments/sc-static-calls/LIVE-ARGUMENT-IDENTITIES-20261014.md)
+The [SC incoming-span follow-up/CSV](../archive/experiments/sc-static-calls/LIVE-ARGUMENT-IDENTITIES-20261014.md)
 traces all 62 actual pointer inputs in the same complete 20-body per-CPU scope.
 Three of the leading writer's five actuals already classify as data; its two
 embedded-metadata paths reach `free_percpu`'s unresolved chunk-pointer merge.
@@ -108,7 +108,7 @@ new writer's baseline rejects `mem_or_null`; the candidate verifies and matches
 Thirty-three additional contracts affect 31 WK failures, including 20 beyond
 the read rule; these are scoped typing deltas, awaiting WK admission.
 
-U's [source upper-bound check/CSV](../../experiments/u-imports/source-loop-bounds-20261011.md)
+U's [source upper-bound check/CSV](../archive/experiments/u-imports/source-loop-bounds-20261011.md)
 exposes LLVM-proved maxima in two core originals while retaining their source
 conditions. Four paired KVM loads gain zero admissions: bounding the BTF
 identifier's byte loop reveals its unbounded parent walk, and bounding the
@@ -123,7 +123,7 @@ CSV readback counts 33 paired products, including both field-authority
 objects; the report's initial count of 32 was corrected. Only
 `loop-counts.so` differs between the actual product sets.
 
-U's [scalar shift-count control/CSV](../../experiments/u-imports/scalar-shift-counts-20261011.md)
+U's [scalar shift-count control/CSV](../archive/experiments/u-imports/scalar-shift-counts-20261011.md)
 finds a different remaining barrier: `int_sqrt` already terminates, but exposing
 its proved 32-iteration bound alone still processes one million instructions.
 Independently checking the pure scalar bit-scan slice admits the complete
@@ -133,7 +133,7 @@ A termination bound and repeated verifier work are separate causes.
 
 ## What happened
 
-SC's [APIC selected-driver store check/CSV](../../experiments/sc-static-calls/APIC-POINTER-STORES-20261011.md)
+SC's [APIC selected-driver store check/CSV](../archive/experiments/sc-static-calls/APIC-POINTER-STORES-20261011.md)
 finds that the existing typed-field index already carries both boot driver
 objects through the global pointer assignment and all 31 selected reads.
 An extra scalar pointer-slot index would not repair these bindings. The
@@ -143,7 +143,7 @@ query: `results/sc-apic-object-slots-20261011.tar.gz`. Check the current
 consumer's actual producers before inferring a gap from a missing separate
 analysis path; no admission or differential gain follows.
 
-SC's [padding-input check/CSV](../../experiments/sc-static-calls/PADDING-INPUTS-20261011.md)
+SC's [padding-input check/CSV](../archive/experiments/sc-static-calls/PADDING-INPUTS-20261011.md)
 retains all three leading `widen_string` writes and the `string_nocheck` byte
 write as unknown. A cursor/end comparison bounds an address but does not
 identify every enclosing native storage view; a character-pointer prototype
@@ -153,7 +153,7 @@ gain follows. The four-body query completes; the operator interrupts a later
 `results/sc-padding-source-20261011.tar.gz`. APIC driver registration takes
 priority over further writer probes.
 
-SC's [completed WK writer ranking and CSV](../../experiments/sc-static-calls/PRIORITY.md)
+SC's [completed WK writer ranking and CSV](../archive/experiments/sc-static-calls/PRIORITY.md)
 on October 11 distinguishes store frequency from source reach: four retained
 `put_dec_trunc8` writes reach 1,615 CORE members / 14,931 image roots and lead
 the work order. All 19,538 unattributed writes remain obligations; repairing
@@ -162,7 +162,7 @@ independent reverse traversals agree. The unchanged call-ranking bytes and
 WK's mixed +34 own-body / +31 closure counts supply no isolated SC gain.
 Raw: `results/sc-wk-175901-call-effects-20261011.tar.gz`; no new guest.
 
-SC's [CORE NULL-span screen and CSV](../../experiments/sc-static-calls/STATUS.md)
+SC's [CORE NULL-span screen and CSV](../archive/experiments/sc-static-calls/STATUS.md)
 checks eight leading writer bodies on October 11: all eight NULL-bearing
 merge spans are in `rb_erase`, and LLVM proves none non-null at the store.
 The exclusion candidate is withheld before product edits or a fixture.
@@ -171,7 +171,7 @@ unsuitable for replacing WK's whole-image ledger. Raw C++ query, completed
 check and the premature launch failure remain in
 `results/sc-core-null-span-screen-20261011.tar.gz`; no KVM or gain.
 
-SC's [October 11 leading-array screen/CSV](../../experiments/sc-static-calls/CORE-RING-EFFECTS-20261011.md)
+SC's [October 11 leading-array screen/CSV](../archive/experiments/sc-static-calls/CORE-RING-EFFECTS-20261011.md)
 mistook failed secondary write-span classification for a callback barrier.
 The real writer walk first excludes complete data spans. In the paired
 `decay_va_pool_node` query, the candidate repairs two secondary results but
@@ -258,14 +258,14 @@ All 316 stores in 14 APIC, clock, tracepoint and core memory functions matched
 the current producer classification. SC withheld the product change before
 building a compiler-control fixture or claiming an admission gain. Raw:
 `results/sc-core-code-producers-20261010.tar.gz` (`command.json`,
-`stores.jsonl`, `checks.json`, `probe.cpp`); [analysis and CSV](../../experiments/sc-static-calls/STATUS.md).
+`stores.jsonl`, `checks.json`, `probe.cpp`); [analysis and CSV](../archive/experiments/sc-static-calls/STATUS.md).
 
 On 2026-10-10 [a3b2d14c](https://github.com/eunomia-bpf/ebpfos/commit/a3b2d14c), a further scoped C++ check supplied the verified nominal record type while
 walking a pointer merge's write domain, matching the existing data-span
 walk's treatment of pointer-load backedges. None of 81 stores in three core
 functions changed, including fourteen with such a type. The other span and
 source checks still refused the same writes. The candidate was withheld.
-[Analysis and CSV](../../experiments/sc-static-calls/merge-write-domains.md)
+[Analysis and CSV](../archive/experiments/sc-static-calls/merge-write-domains.md)
 cite `results/sc-merge-write-domains-20261010.tar.gz`; no product, admission or
 KVM change is claimed.
 
@@ -275,7 +275,7 @@ The October 3 [M3 report](https://github.com/eunomia-bpf/ebpfos/blob/8f6cd71e47d
 
 The October 4 [whole Step 17](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md#step-17-live-native-globals-and-valid-full-lto-btf-metadata) reports a full matched 1,031-root native-global pair: each emits 821 and admits 161, with no individual gains or losses. Typed extern lowering removes all 76 first native-data relocation barriers but exposes later stock permission, scalar, read-only, call-ABI and extern failures. Its two-object `jiffies_64` fixture gains a load only and does not execute the global read. Raw: `results/i-native-globals-20261004/`. The [compact native-globals recovery](https://github.com/eunomia-bpf/ebpfos/blob/9db1cf708534df8be5efb9dad449433df0966994/docs/history/data/i-native-globals-20261004.tar.gz.md) retains all 821 native guest verdicts and their decision-table join, but lacks the complete control and original guest serial; this review attributes the zero paired delta to the committed report rather than reconstructing it from the older, invalid map-export provider selection.
 
-On October 4 [d73be96d](https://github.com/eunomia-bpf/ebpfos/commit/d73be96d7f705e75b093b95ea6582f959cf8fdaa) added MC recognition of the actual user-read thunk's call target, fixed registers and result tuple. The whole [USER-READ report](https://github.com/eunomia-bpf/ebpfos/blob/d73be96d/experiments/p-planner/USER-READ.md) records host native comparisons against a local thunk shim, including simulated `-EFAULT`; that is not a real Linux user-fault execution. The [recovered archive](../history/data/p-asm-lifter-20261004.tar.gz.md) and all 1,031 [paired rows](../history/data/p-asm-lifter-20261004.tar.gz.user-read-paired.csv) retain identical compiled, guest-load and admission statuses: each arm emits 868 and admits 146. Only three first-failure labels move, for `set_personality_64bit`, `__x64_sys_rt_sigreturn` and `to_shrink_list`. The preceding preflight-enabled 857/140 run is not this control: disabling preflight also lets existing optimization remove other assembly barriers. `fpu__restore_sig` compiles with either plugin once preflight is disabled; the targeted KVM attempt still refuses its native import. Raw: `results/p-asm-lifter-20261004/user-read/`. The rule removes a real opcode barrier without admitting another selected root. Retaining the semantically useful rule requires real operand, fault and stock-call contracts at compiler effort; deleting the source read or inventing its result would change Linux. Ranking remaining barriers can direct further work, but this zero-gain pair supplies no composed rerun, eBPF boot or performance result. Today's compiled user-access and callee closure remain open under [design Compilation/Verification](../../docs/design.md); the historical native-import route is retired.
+On October 4 [d73be96d](https://github.com/eunomia-bpf/ebpfos/commit/d73be96d7f705e75b093b95ea6582f959cf8fdaa) added MC recognition of the actual user-read thunk's call target, fixed registers and result tuple. The whole [USER-READ report](https://github.com/eunomia-bpf/ebpfos/blob/d73be96d/archive/experiments/p-planner/USER-READ.md) records host native comparisons against a local thunk shim, including simulated `-EFAULT`; that is not a real Linux user-fault execution. The [recovered archive](../history/data/p-asm-lifter-20261004.tar.gz.md) and all 1,031 [paired rows](../history/data/p-asm-lifter-20261004.tar.gz.user-read-paired.csv) retain identical compiled, guest-load and admission statuses: each arm emits 868 and admits 146. Only three first-failure labels move, for `set_personality_64bit`, `__x64_sys_rt_sigreturn` and `to_shrink_list`. The preceding preflight-enabled 857/140 run is not this control: disabling preflight also lets existing optimization remove other assembly barriers. `fpu__restore_sig` compiles with either plugin once preflight is disabled; the targeted KVM attempt still refuses its native import. Raw: `results/p-asm-lifter-20261004/user-read/`. The rule removes a real opcode barrier without admitting another selected root. Retaining the semantically useful rule requires real operand, fault and stock-call contracts at compiler effort; deleting the source read or inventing its result would change Linux. Ranking remaining barriers can direct further work, but this zero-gain pair supplies no composed rerun, eBPF boot or performance result. Today's compiled user-access and callee closure remain open under [design Compilation/Verification](../../docs/design.md); the historical native-import route is retired.
 
 The October 9 [fixed native stack-code trial](../history/data/sc-stack-code-transport-20261009.tar.gz.md) supplies an earlier instance. Its saved final C++ control passes the candidate and fails the baseline, yet the canonical source/field/object/call effect deltas are empty and neither prioritized APIC nor clocksource hub is repaired. The saved decision explicitly defers the candidate and restores its owned product paths; [publication `22e00315`](https://github.com/eunomia-bpf/ebpfos/commit/22e003150a289ffbfe5674d113743578173d5834) shipped the report only. Its companion CSVs preserve the failing initial comparison check as well as the final unchanged effect accounting. These are host compiler controls with zero admission credit and no KVM differential, not a newly shipped rule or executed Linux coverage.
 
@@ -296,7 +296,7 @@ binding fact remains valid: check it independently of printed spelling, and
 retain actual non-call users before predicting a production delta. The earlier
 readback itself introduced no rule or KVM result.
 
-The [October 11 callback-return screen and CSV](../../experiments/sc-static-calls/CORE-RETURN-SCREEN-20261011.md)
+The [October 11 callback-return screen and CSV](../archive/experiments/sc-static-calls/CORE-RETURN-SCREEN-20261011.md)
 recovers two scheduler return identities from native callback signatures,
 but changes none of 105 checked stores in either canonical or WK-prepared
 IR. Thirty-seven stores retain unproved destinations; previous-task per-CPU
@@ -328,9 +328,9 @@ equality as evidence of zero effect. The adjacent CSV and
 `results/v-byte-index-screen-20261011.tar.gz` retain both diagnostics; this is
 neither a full WK recipe comparison nor a new admission.
 
-On 2026-10-10 [315277e2](https://github.com/eunomia-bpf/ebpfos/commit/315277e2c8973210e833386bb221ec08e66aa61c), SC tested a recursion-set cleanup against 54 ranked core callback prototype pairs. Baseline and candidate both return 49 compatible/five rejected, so the product candidate is withheld. [Source-effect prerequisites and CSV](../../experiments/sc-static-calls/effect-prerequisites.md), raw `results/sc-core-prototype-20261010.tar.gz`, retain C++ BTF diagnostics and the separate CRLF reporting failure. Neither successful type comparisons nor removing completed recursion pairs supplies callback authority, closes an effect set or establishes stock admission. No IR discovery, KVM, full batch or performance experiment ran; the probe avoids maintaining a rule with no observed recovery.
+On 2026-10-10 [315277e2](https://github.com/eunomia-bpf/ebpfos/commit/315277e2c8973210e833386bb221ec08e66aa61c), SC tested a recursion-set cleanup against 54 ranked core callback prototype pairs. Baseline and candidate both return 49 compatible/five rejected, so the product candidate is withheld. [Source-effect prerequisites and CSV](../archive/experiments/sc-static-calls/effect-prerequisites.md), raw `results/sc-core-prototype-20261010.tar.gz`, retain C++ BTF diagnostics and the separate CRLF reporting failure. Neither successful type comparisons nor removing completed recursion pairs supplies callback authority, closes an effect set or establishes stock admission. No IR discovery, KVM, full batch or performance experiment ran; the probe avoids maintaining a rule with no observed recovery.
 
-The subsequent SC [exact subrecord check](../../experiments/sc-static-calls/native-subrecord-effects.md)
+The subsequent SC [exact subrecord check](../archive/experiments/sc-static-calls/native-subrecord-effects.md)
 recovered six native identities through constant aggregate member addresses,
 but changed no write classification or callback-field set in 132 stores from
 eight core/hub functions. The product edit was removed before adding a fixture
@@ -338,7 +338,7 @@ or claiming admission progress. Its adjacent CSV and
 `results/sc-native-subrecord-effects-20261010.tar.gz` retain the paired C++
 diagnostics; no KVM run occurred.
 
-This check is the 2026-10-10 [bbd1e744](https://github.com/eunomia-bpf/ebpfos/commit/bbd1e744) scope: 132 stores and 331 pointer values from eight APIC, clock, tracepoint, scheduler, printk and allocator functions. Its 105 data-store and 109 scoped-store classifications describe different views, not additive new writers. Six improved nominal identities left all source writer and callback-field classifications identical. LLVM 18.1.3 host analysis establishes no stock load, execution, APIC/clock closure repair or performance benefit. The [paired rows](../../experiments/sc-static-calls/native-subrecord-effects-20261010.csv) retain the useful semantic probe and zero applicability separately.
+This check is the 2026-10-10 [bbd1e744](https://github.com/eunomia-bpf/ebpfos/commit/bbd1e744) scope: 132 stores and 331 pointer values from eight APIC, clock, tracepoint, scheduler, printk and allocator functions. Its 105 data-store and 109 scoped-store classifications describe different views, not additive new writers. Six improved nominal identities left all source writer and callback-field classifications identical. LLVM 18.1.3 host analysis establishes no stock load, execution, APIC/clock closure repair or performance benefit. The [paired rows](../archive/experiments/sc-static-calls/native-subrecord-effects-20261010.csv) retain the useful semantic probe and zero applicability separately.
 
 Inference: candidate prevalence was mistaken for an immediately removable first failure; the affected functions still had other compiler, prototype, descriptor or memory barriers.
 
@@ -387,13 +387,13 @@ Typed native imports avoided private snapshots and repaired one historical linke
 
 ## Notice it early
 
-The 2026-10-10 [9243eb55](https://github.com/eunomia-bpf/ebpfos/commit/9243eb55) scoped `hrtimer_bases_first` candidate targeted an actual core loop rejection with no recorded blocking dependencies. Nevertheless, both faithful count/scan variants still fail unchanged stock budgets and neither executes. [Analysis/CSV](../../experiments/u-imports/bit-iteration-20261010.md), raw `results/u-bit-iteration-20261010.tar.gz`, retain all four baseline/candidate loads, saturated-log errnos and terminal diagnostics. Removing the product candidate avoids maintaining a zero-admission rule; [the final range lesson](population-count-range-reformation.md) owns the distinct optimized-code mechanism. Selecting a relevant row helps prioritize work but does not predict a successful repair.
+The 2026-10-10 [9243eb55](https://github.com/eunomia-bpf/ebpfos/commit/9243eb55) scoped `hrtimer_bases_first` candidate targeted an actual core loop rejection with no recorded blocking dependencies. Nevertheless, both faithful count/scan variants still fail unchanged stock budgets and neither executes. [Analysis/CSV](../archive/experiments/u-imports/bit-iteration-20261010.md), raw `results/u-bit-iteration-20261010.tar.gz`, retain all four baseline/candidate loads, saturated-log errnos and terminal diagnostics. Removing the product candidate avoids maintaining a zero-admission rule; [the final range lesson](population-count-range-reformation.md) owns the distinct optimized-code mechanism. Selecting a relevant row helps prioritize work but does not predict a successful repair.
 
 List functions whose current first failure this rule should clear, including functions with later known barriers. Check the complete scoped group and retain both first failures. If neither applicable compiler output nor a measured first failure changes, classify the work as a deciding semantic control or choose the actual first barrier.
 
 ## Related lessons
 
-SC's [October 12 descriptor-path check/CSV](../../experiments/sc-static-calls/NULL-POINTER-PATHS-20261012.md)
+SC's [October 12 descriptor-path check/CSV](../archive/experiments/sc-static-calls/NULL-POINTER-PATHS-20261012.md)
 targets a writer reaching 1,597 CORE members, but the exact NULL-edge candidate
 cannot run its private-caller proof while incoming assembly callers remain
 unindexed. Both unknown stores and all eleven input-closure states are equal
@@ -402,7 +402,7 @@ those source bodies; the product candidate is withdrawn. Check the earlier
 incoming-set obligation before adding caller-path refinements. Raw:
 `results/sc-null-pointer-paths-20261012T042833Z.tar.gz`.
 
-U's [SRCU CPU storage follow-up](../../experiments/u-imports/srcu-cpu-binding-20261012.md)
+U's [SRCU CPU storage follow-up](../archive/experiments/u-imports/srcu-cpu-binding-20261012.md)
 finds that the constant-offset counter already emits, but its own global body
 rejects an untrusted nullable per-CPU reload at eleven instructions. The
 notifier's later boolean-indexed counter still needs a lowering; adding it
@@ -430,7 +430,7 @@ measure; neither the earlier two failed callers nor these four compilation
 gains establish an image-wide admission delta. Raw:
 `results/v-memory-inline-callers-20261011.tar.gz`.
 
-The [core atomic-result screen](../../experiments/sc-static-calls/CORE-ATOMIC-SOURCES-20261011.md)
+The [core atomic-result screen](../archive/experiments/sc-static-calls/CORE-ATOMIC-SOURCES-20261011.md)
 checks twelve highly reached CORE bodies before implementing pointer-result
 recovery. Across 71 decoded read/write sites, neither an actual BTF pointer
 slot nor direct pointer result transport is established. Eight-byte counters,
@@ -443,7 +443,7 @@ query and its corrected diagnostic build failure. No KVM or admission gain.
 
 ## Scheduler source-domain recurrence, 2026-10-11
 
-SC's [CORE source-span check/CSV](../../experiments/sc-static-calls/CORE-SOURCE-SPANS-20261011.md)
+SC's [CORE source-span check/CSV](../archive/experiments/sc-static-calls/CORE-SOURCE-SPANS-20261011.md)
 retains five actual bodies and both withheld C++ candidates. Validating an
 explicit enclosing view against a surviving child declaration changes no
 unmatched store identity; recovering `DISPFlagLocalToUnit` on hidden globals
@@ -455,7 +455,7 @@ fixture, guest or product rule follows. Raw
 `results/sc-core-source-spans-20261011.tar.gz` retains all three outputs and
 LLVM-verification scope; current clock/APIC closure remains pending.
 
-The [caller-leaf follow-up/CSV](../../experiments/sc-static-calls/CORE-MERGED-INPUTS-20261011.md)
+The [caller-leaf follow-up/CSV](../archive/experiments/sc-static-calls/CORE-MERGED-INPUTS-20261011.md)
 finds the same missing proof in `pick_next_entity`: NULL and two adjusted
 tree-node leaves remain among five inputs. The actual source function has
 `null_pointer_is_valid`; LLVM 18.1.3 finds no known-nonzero call argument or
@@ -467,7 +467,7 @@ queries and the reduced WK binding readback.
 
 ## Effect generation after binding discovery, 2026-10-11
 
-SC's [core tree readback/CSV](../../experiments/sc-static-calls/TREE-NATIVE-EFFECTS-20261011.md)
+SC's [core tree readback/CSV](../archive/experiments/sc-static-calls/TREE-NATIVE-EFFECTS-20261011.md)
 checks the two actual CORE writers before adding a source-type relaxation.
 All 75 canonical/prepared store classifications agree: `rb_insert_color`
 already has no unknown writes, while `rb_erase` retains twelve through cyclic
@@ -476,7 +476,7 @@ does not establish every input's complete storage effects. No compiler
 change or fixture follows; raw `results/sc-tree-native-effects-20261011.tar.gz`
 retains the scoped C++ diagnostic. This repeats the expected-gain trap.
 
-The [per-CPU read check/CSV](../../experiments/sc-static-calls/CPU-READ-STAGE-20261011.md)
+The [per-CPU read check/CSV](../archive/experiments/sc-static-calls/CPU-READ-STAGE-20261011.md)
 removes nine false writers after per-function MC lowering, but the five saved
 WK binding inputs contain no matching operations and retain identical counts.
 WK's `prepare_call_bindings` precedes that lowering; the later source-effect
@@ -500,7 +500,7 @@ V's October 12 [opaque-reader follow-up/CSV](../../experiments/v-verifier/WK-TYP
 
 V's [completed 115821 readback/CSV](../../experiments/v-verifier/WK-TYPE-READBACK-20261012.md) separates 124 unchecked unsized bodies from two rejected bodies. Five saved callback units contain pointer stores or loads, so their local record bindings cannot qualify for scalar-only opaque recovery. Keep these source exclusions separate from WK's 26 admission losses and pending repair measurements; no new load or rule follows.
 
-The [core target screen/CSV](../../experiments/sc-static-calls/CORE-TARGET-SCREEN-20261013.md)
+The [core target screen/CSV](../archive/experiments/sc-static-calls/CORE-TARGET-SCREEN-20261013.md)
 finds twelve underlying-constant-object candidates, including byte comparisons
 and escaped file-ops values. Such a candidate is not a closed callable value
 or a compatible method prototype. None closes the leading xattr/wait source
@@ -519,7 +519,7 @@ Four actual source contracts change with identical instructions, pending WK.
 
 V’s [typed writer boundary readback/CSV](../../experiments/v-verifier/TYPED-WRITER-BOUNDARY-20261013.md) reads all thirteen WK `084455Z` receipts before landing a root-contract candidate. Every rejection is at a call into one of ten shared callees, rather than at the root’s writer parameter. The root candidate is withheld: it would leave the actual failing edge unchanged. The source checks and compressed receipts preserve zero admissions and no new KVM execution. Diagnose the named call instruction before treating a changed root contract as a repair.
 
-The [SC prerequisite scan/CSV](../../experiments/sc-static-calls/TARGET-PREREQUISITES-20261014.md)
+The [SC prerequisite scan/CSV](../archive/experiments/sc-static-calls/TARGET-PREREQUISITES-20261014.md)
 checks all 78 retained native providers before landing a C-frame scratch rule.
 Only `native_local_irq_save` changes classification, and that entry is absent
 from WK's native-stage IR and retained prepared inventory. The unused-provider
@@ -534,11 +534,11 @@ The [bulk native unused-formal report/CSVs](../../experiments/p-asm-files/native
 
 ## Complete write-ledger cause, 2026-10-14
 
-The [SC priority table/CSV](../../experiments/sc-static-calls/WRITE-LEDGER-PRIORITY-20261014.md) groups every current indirect-call root by the union of its captured source refusals. Seventy-five of 121 already have targets and prototypes; only unattributed writes keep them open. The complete 20-function per-CPU writer check finds 178 stores and retains the leading writer's thirteen domain refusals even with a known native record. A nominal-type-only candidate is withheld because it would skip actual incoming-storage checks. Use the exact captured refusal set before proposing another target-enumeration rule. No new admission or KVM; raw recipes, corrected diagnostic build and source rows are in `results/sc-write-ledger-priority-20261014/evidence.tar.gz`.
+The [SC priority table/CSV](../archive/experiments/sc-static-calls/WRITE-LEDGER-PRIORITY-20261014.md) groups every current indirect-call root by the union of its captured source refusals. Seventy-five of 121 already have targets and prototypes; only unattributed writes keep them open. The complete 20-function per-CPU writer check finds 178 stores and retains the leading writer's thirteen domain refusals even with a known native record. A nominal-type-only candidate is withheld because it would skip actual incoming-storage checks. Use the exact captured refusal set before proposing another target-enumeration rule. No new admission or KVM; raw recipes, corrected diagnostic build and source rows are in `results/sc-write-ledger-priority-20261014/evidence.tar.gz`.
 
 ## Complete pointer consumers before proposing an observation rule, October 14
 
-The [119-root discarded-read screen/CSV](../../experiments/sc-static-calls/DISCARDED-READ-SCREEN-20261014.md)
+The [119-root discarded-read screen/CSV](../archive/experiments/sc-static-calls/DISCARDED-READ-SCREEN-20261014.md)
 initially inspects only the debug records immediately following three volatile
 loads. Later users dereference those values and pass data into bound calls;
 they are not discarded results. The complete LLVM query changes zero source
@@ -547,7 +547,7 @@ control loads retain the same admitted body. Raw:
 `results/sc-discarded-pointer-reads-20261014/`; follow the complete use graph
 before deriving a rule or an expected gain from a partial instruction window.
 
-The [current SC writer-group check/CSV](../../experiments/sc-static-calls/CURRENT-CALL-GROUPS-20261014.md)
+The [current SC writer-group check/CSV](../archive/experiments/sc-static-calls/CURRENT-CALL-GROUPS-20261014.md)
 checks all 298 writers behind the largest saved unmapped-effect group, rather
 than choosing a small closure. Across 2,800 current stores, 42 pointer-select
 occurrences yield no proved constant selector and no excluded PHI input.
@@ -558,7 +558,7 @@ Both candidate shortcuts are withheld before product edits or KVM. The
 compressed sources and complete ranking are in
 `results/sc-core-call-domains-20261014/evidence.tar.gz`; new admissions remain zero.
 
-The [SC source NULL-guard comparison/CSV](../../experiments/sc-static-calls/NULL-SPAN-GUARDS-20261014.md)
+The [SC source NULL-guard comparison/CSV](../archive/experiments/sc-static-calls/NULL-SPAN-GUARDS-20261014.md)
 also distinguishes a shape screen from the actual consumer. Seven potential
 guarded stores in four functions predict only two of the eight repaired
 unknown writes: six further changes arise through caller-argument spans.
@@ -572,12 +572,12 @@ census neither exhausts interprocedural matches nor proves an effect change.
 
 The [October17 discarded nested-lock candidate/CSV](../experiments/p-asm-files/boundary-contract-composition-20261017/discarded-lock-candidate.csv) reads390 compiled/unlinked scheduler bodies and finds8 with multiple lock calls plus pointer stores. An ordered nested-lock stack passes30 host controls but changes0 actual regions;multiple calls did not establish an eligible nested region. Remove the unused compiler hunks and retain the diagnostic,then follow the real boundary consumer failure. No KVM or admission credit belongs to that proposal.
 
-The [U wave26 complete added loop class and CSVs](../../experiments/u-imports/wave26-20261027/analysis.md) separates loop advancement from admission. The newly observed B member `__radix_tree_lookup` qualifies through two volatile-load exit observations. Both fresh plain ELF controls reproduce saved B exactly; all four instruction streams and both permission pairs match. Four KVM loads keep three controls at the loop refusal, while candidate E uses the existing generic rule and reaches a scalar-result refusal on `rdonly_untrusted_mem`. Body and complete-load gains remain zero. No new rule, cap, default or pointer-return exception is accepted; the next distinct ABI obligation stays visible.
+The [U wave26 complete added loop class and CSVs](../archive/experiments/u-imports/wave26-20261027/analysis.md) separates loop advancement from admission. The newly observed B member `__radix_tree_lookup` qualifies through two volatile-load exit observations. Both fresh plain ELF controls reproduce saved B exactly; all four instruction streams and both permission pairs match. Four KVM loads keep three controls at the loop refusal, while candidate E uses the existing generic rule and reaches a scalar-result refusal on `rdonly_untrusted_mem`. Body and complete-load gains remain zero. No new rule, cap, default or pointer-return exception is accepted; the next distinct ABI obligation stays visible.
 
-The [U wave30 caller-context replay and CSVs](../../experiments/u-imports/wave30-20261027/analysis.md) correct an incomplete provider screen. A standalone provider rejection does not establish that every caller fails: inode_set_ctime_deleg already loaded with E in wave18, using a plain ELF identical to the saved WK input and unchanged permissions. The new experiment tests all three residual eligible caller cases and reconfirms that control; exact_lock instead advances to a pointer-return ABI refusal and acpi_dev_get_property reaches strcmp’s loop refusal. Report actual caller-context outcomes and keep the historical success out of newly established unique gains. Retain the initial selection statement and its correction rather than inferring a remaining failure count from standalone providers. No function-specific verifier exception follows.
+The [U wave30 caller-context replay and CSVs](../archive/experiments/u-imports/wave30-20261027/analysis.md) correct an incomplete provider screen. A standalone provider rejection does not establish that every caller fails: inode_set_ctime_deleg already loaded with E in wave18, using a plain ELF identical to the saved WK input and unchanged permissions. The new experiment tests all three residual eligible caller cases and reconfirms that control; exact_lock instead advances to a pointer-return ABI refusal and acpi_dev_get_property reaches strcmp’s loop refusal. Report actual caller-context outcomes and keep the historical success out of newly established unique gains. Retain the initial selection statement and its correction rather than inferring a remaining failure count from standalone providers. No function-specific verifier exception follows.
 
-The [U wave33 record-only effects repair and CSVs](../../experiments/u-imports/wave33-20261027/analysis.md) separates a verification premise from a changed source program. The E declaration and record caused interface refusals even when instructions were unchanged. Complete supplied-unit comparison after recognizing only that record pair clears 69 of 72 cases; debug source-location sharing, literal loop hints and empty retained lists require value-preserving comparison too. Other contracts, layouts, attributes and code remain exact. Three callee declarations still differ without supplied definitions or complete E records, so they remain refused. The 69 new source allowances are not kernel body gains or native progress proofs. Both full source-name lists lose zero, all 103 real-study decisions remain unchanged, and targeted controls retain the source and capability refusals. A repeated control run also needs a fresh SourceBatches output directory; an existing batch directory is a host setup refusal, not an effects verdict.
+The [U wave33 record-only effects repair and CSVs](../archive/experiments/u-imports/wave33-20261027/analysis.md) separates a verification premise from a changed source program. The E declaration and record caused interface refusals even when instructions were unchanged. Complete supplied-unit comparison after recognizing only that record pair clears 69 of 72 cases; debug source-location sharing, literal loop hints and empty retained lists require value-preserving comparison too. Other contracts, layouts, attributes and code remain exact. Three callee declarations still differ without supplied definitions or complete E records, so they remain refused. The 69 new source allowances are not kernel body gains or native progress proofs. Both full source-name lists lose zero, all 103 real-study decisions remain unchanged, and targeted controls retain the source and capability refusals. A repeated control run also needs a fresh SourceBatches output directory; an existing batch directory is a host setup refusal, not an effects verdict.
 
-The [U wave34 complete-source preparation and CSVs](../../experiments/u-imports/wave34-20261027/analysis.md) resolves the remaining three E callee-declaration comparisons by supplying actual direct-callee definitions through the existing unit reader. A generic interface-refusal retry retains initial inputs and decisions; it does not discard unknown tags or other contracts. The complete 72-member source class then passes all 144 final comparisons, while changed callee fields and argument contracts still refuse. Root instructions remain unchanged. These three source allowances add no verifier admission. The eight pending F proposals cover only three original writers, whose historical raw plain/F loads already reach offset, member-bound or pointer-member failures; repeating them without a changed barrier supplies no expected F gain. The current diagnostic reader names four earlier ACPI class fields more precisely, with identical raw messages and verdicts. Source completion, permission changes and remaining safety failures stay separate.
+The [U wave34 complete-source preparation and CSVs](../archive/experiments/u-imports/wave34-20261027/analysis.md) resolves the remaining three E callee-declaration comparisons by supplying actual direct-callee definitions through the existing unit reader. A generic interface-refusal retry retains initial inputs and decisions; it does not discard unknown tags or other contracts. The complete 72-member source class then passes all 144 final comparisons, while changed callee fields and argument contracts still refuse. Root instructions remain unchanged. These three source allowances add no verifier admission. The eight pending F proposals cover only three original writers, whose historical raw plain/F loads already reach offset, member-bound or pointer-member failures; repeating them without a changed barrier supplies no expected F gain. The current diagnostic reader names four earlier ACPI class fields more precisely, with identical raw messages and verdicts. Source completion, permission changes and remaining safety failures stay separate.
 
-The [U wave35 retained-history class and CSVs](../../experiments/u-imports/wave35-20261027/analysis.md) supplies nine exact-instruction/permission E body and complete-load gains from two real KVM guests, after selecting ten eligible source roots with no nonempty retained U load row. An empty diagnostic history key is not a prior load: the first membership-based selection guard refuses nine names, and the corrected nonempty-row test measures ten. The tenth root, kmsg_dump_rewind, has unchanged own instructions but a different linked callee unit: stock llvm-diff identifies two extra plain allocas in prb_next_seq, and the emitted closure differs by 52 instructions. Its four requests remain withheld rather than counted as verifier-rule effects. Source comparison allowances and matching root objects alone do not establish that the complete linked input is unchanged. All nine measured gains retain the native progress premise and add no fully proven headline or in-place binding replay.
+The [U wave35 retained-history class and CSVs](../archive/experiments/u-imports/wave35-20261027/analysis.md) supplies nine exact-instruction/permission E body and complete-load gains from two real KVM guests, after selecting ten eligible source roots with no nonempty retained U load row. An empty diagnostic history key is not a prior load: the first membership-based selection guard refuses nine names, and the corrected nonempty-row test measures ten. The tenth root, kmsg_dump_rewind, has unchanged own instructions but a different linked callee unit: stock llvm-diff identifies two extra plain allocas in prb_next_seq, and the emitted closure differs by 52 instructions. Its four requests remain withheld rather than counted as verifier-rule effects. Source comparison allowances and matching root objects alone do not establish that the complete linked input is unchanged. All nine measured gains retain the native progress premise and add no fully proven headline or in-place binding replay.

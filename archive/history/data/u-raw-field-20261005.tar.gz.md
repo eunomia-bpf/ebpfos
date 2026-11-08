@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-raw-field-20261005.tar.gz`. Run date 2026-10
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/RAW-TRACEPOINT-FIELDS.md](../../../experiments/u-imports/RAW-TRACEPOINT-FIELDS.md):
+From [archive/experiments/u-imports/RAW-TRACEPOINT-FIELDS.md](../../archive/experiments/u-imports/RAW-TRACEPOINT-FIELDS.md):
 
 > The focused load-only probe used the rebuilt U image in a four-vCPU KVM
 > guest. It obtained a trusted `task_struct *` through the standard helper,

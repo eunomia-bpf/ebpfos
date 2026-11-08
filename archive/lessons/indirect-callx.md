@@ -8,7 +8,7 @@ The operator's [new call rule](../../docs/design/compilation.md#indirect-calls-s
 
 ## What happened
 
-The [October 13 late loop-inlining repair/CSV](../../experiments/sc-static-calls/OPEN-LOOP-REGRESSION-20261013.md)
+The [October 13 late loop-inlining repair/CSV](../archive/experiments/sc-static-calls/OPEN-LOOP-REGRESSION-20261013.md)
 reproduces WK `140427`'s new `msr_init` compilation loss. Constant-count
 inlining runs after image call-target discovery and imports the open callback
 from `perf_msr_probe`. Retaining helpers with unresolved indirect calls keeps
@@ -24,7 +24,7 @@ On October 4, [complete Step 16](../history/toolchain-before-end-state/orphaned-
 
 ## Root cause
 
-The [finite-selector recurrence/CSV](../../experiments/sc-static-calls/LITERAL-SELECTORS-20261013.md)
+The [finite-selector recurrence/CSV](../archive/experiments/sc-static-calls/LITERAL-SELECTORS-20261013.md)
 finds the same eight sorting helper edges after the native image recovers the
 helper prototype. Restricting partial evaluation to missing prototypes leaves
 these literal inputs unresolved. Prove every actual selector variant has no
@@ -33,7 +33,7 @@ default removed. Unknown, poison, freeze, default-call and reachable NULL-call
 inputs refuse. Both real variants compile; KVM stops before either body at an
 unsized argument, so neither an admission nor execution gain follows.
 
-The [private-helper continuation](../../experiments/sc-static-calls/PRIVATE-CALLBACK-HELPERS-20261010.md)
+The [private-helper continuation](../archive/experiments/sc-static-calls/PRIVATE-CALLBACK-HELPERS-20261010.md)
 finds an IR helper with no recoverable BTF prototype below two already
 specialized sorting callers. Inlining exposes eight unreachable callback
 calls: switch selectors come only from literal 0/1/2, but an arm for 3 remains.
@@ -49,7 +49,7 @@ also retains the failed counter-scope control, harness compile failures and
 the interrupted declaration-printing diagnostic. These are compiler checks;
 WK admission and KVM differential results remain pending.
 
-The [2026-10-11 scope repair](../../experiments/sc-static-calls/PRIVATE-INLINE-SCOPE-20261011.md)
+The [2026-10-11 scope repair](../archive/experiments/sc-static-calls/PRIVATE-INLINE-SCOPE-20261011.md)
 checks 29 completed-WK compilation losses. Restricting missing-prototype
 helper inlining to complete actual callback inputs preserves open helper
 edges in eleven caller graphs; seven avoid newly exposed indirect calls.
@@ -60,7 +60,7 @@ pass; WK and KVM differential acceptance remain pending. Inlining moves a
 callee's obligations into its caller; a matching callback type alone cannot
 justify that expansion for an open interface.
 
-The [record/assembly boundary repair](../../experiments/sc-static-calls/RECORD-ASSEMBLY-20261011.md)
+The [record/assembly boundary repair](../archive/experiments/sc-static-calls/RECORD-ASSEMBLY-20261011.md)
 checks the nine WK CPU/context compilation losses, including the sole frozen
 CORE loss, `kthread_flush_work` (9,301 blocked compiled closures). Refusing
 both inlining routes when a helper contains assembly retains every real
@@ -69,7 +69,7 @@ graphs. Callback record identity does not justify importing unrelated machine
 effects. Source assembly and callee obligations remain; compilation recovery,
 WK admission and KVM differential acceptance are pending.
 
-The [record-input repair](../../experiments/sc-static-calls/RECORD-INPUTS-20261011.md)
+The [record-input repair](../archive/experiments/sc-static-calls/RECORD-INPUTS-20261011.md)
 retains `__sort_r` in open sorting wrappers. In the scoped full specialization
 comparison, each wrapper avoids twelve imported indirect calls while the
 known `groups_sort`/`sort_extable` source inputs retain their actual targets.
@@ -80,7 +80,7 @@ corrected control checks the retained helper edge and its actual writer.
 The seven other selected failure graphs are unchanged. This repairs caller
 scope, not the helper's unresolved set; WK and KVM acceptance remain pending.
 
-The [local-record continuation](../../experiments/sc-static-calls/LOCAL-CALLBACK-RECORDS-20261010.md)
+The [local-record continuation](../archive/experiments/sc-static-calls/LOCAL-CALLBACK-RECORDS-20261010.md)
 found closed callback values hidden behind private helpers receiving a stack
 record. Inlining alone left eight indirect calls in `sort_extable`; forwarding
 the initial stores before scalar promotion and constant control folding removes
@@ -127,7 +127,7 @@ flow, then verify the changed CFG with shared successor PHIs. Check each
 protected caller's retained dependency rather than a module-wide inlining
 counter: the first new control used that counter for a local refusal and had
 to be corrected. Retain unknown inputs, poison, freeze and recursive PHIs as
-negative cases. The [private-helper report and CSV](../../experiments/sc-static-calls/PRIVATE-CALLBACK-HELPERS-20261010.md)
+negative cases. The [private-helper report and CSV](../archive/experiments/sc-static-calls/PRIVATE-CALLBACK-HELPERS-20261010.md)
 preserve the failed control and successful host checks; KVM/WK remain pending.
 
 ## Related lessons
@@ -136,7 +136,7 @@ preserve the failed control and successful host checks; KVM/WK remain pending.
 
 ### Fixed memory effects after instruction lowering
 
-[Scoped core checks](../../experiments/sc-static-calls/LOWERED-FOOTPRINTS-20261011.md)
+[Scoped core checks](../archive/experiments/sc-static-calls/LOWERED-FOOTPRINTS-20261011.md)
 retain four scalar atomic writes in three scheduling/locking functions after the existing
 instruction lifter emits KOperations. Treating their proof-call bytes as x86
 assembly lost the decoded fixed footprint and introduced false unknown
@@ -167,7 +167,7 @@ command returning 0, including LLVM verification, before function-unit
 extraction. This clears the observed host preparation abort; it is not an
 own-body admission or closure result.
 
-The [read-only snapshot repair](../../experiments/sc-static-calls/FRAME-EFFECTS-20261011.md)
+The [read-only snapshot repair](../archive/experiments/sc-static-calls/FRAME-EFFECTS-20261011.md)
 applies earlier in WK preparation: frame/return-address lowering runs before
 image call discovery. Saved WK reports contain 704 such false writer sites
 in 419 functions, including 225 CORE members. The scoped twelve-body pair
@@ -179,7 +179,7 @@ retained in the existing [metadata-kind lesson](binding-lookup-interned-metadata
 
 ### A per-CPU selector is an immediate helper, 2026-10-11
 
-The [scheduler source pair](../../experiments/sc-static-calls/CPU-SELECTION-20261011.md)
+The [scheduler source pair](../archive/experiments/sc-static-calls/CPU-SELECTION-20261011.md)
 finds three newly lowered `this_cpu_ptr` calls classified as callback calls
 and unknown writers. The call-target analysis and WK inventory now share the
 producer's exact helper/symbol recognition. Source BTF VAR membership and
@@ -197,7 +197,7 @@ its existing target-set assertion correctly detected the additional stored
 function. A separate nominal control type preserves those earlier inputs and
 their assertions. The failed suite and both fixture versions are retained.
 
-The [GS-domain continuation](../../experiments/sc-static-calls/CPU-DOMAINS-20261011.md)
+The [GS-domain continuation](../archive/experiments/sc-static-calls/CPU-DOMAINS-20261011.md)
 finds that exposure also removed the section marker used by decoded GS effects.
 `queued_spin_lock_slowpath`'s four-byte `qnodes` update became an unknown
 callback writer. Recovering the retained source template through canonical
@@ -209,7 +209,7 @@ compiler controls: `results/sc-cpu-domains-20261011.tar.gz`, adjacent CSV.
 
 ### Reachable NULL calls are not absent source paths, 2026-10-11
 
-The [absent-callback rule and CSV](../../experiments/sc-static-calls/ABSENT-CALLBACKS-20261011.md)
+The [absent-callback rule and CSV](../archive/experiments/sc-static-calls/ABSENT-CALLBACKS-20261011.md)
 partially evaluate the actual scheduler helper at its literal NULL input.
 LLVM's `removeUnreachableBlocks` also folds a reachable NULL function call
 to undefined behavior and unreachable: the first unguarded control was
@@ -224,7 +224,7 @@ admission and separate KVM differential remain pending. Raw
 and final checks. Inspect source reachability before UB-oriented cleanup when
 claiming a callback path disappeared through constant specialization.
 
-The [constant-callback continuation and CSV](../../experiments/sc-static-calls/CONSTANT-CALLBACK-SCREEN-20261011.md)
+The [constant-callback continuation and CSV](../archive/experiments/sc-static-calls/CONSTANT-CALLBACK-SCREEN-20261011.md)
 encounters a PHI of the literal callback and NULL. It requires the source's
 explicit dominating non-NULL edge before binding the call, rather than relying
 on the undefined behavior of calling NULL. Eighteen controls retain unguarded
@@ -236,7 +236,7 @@ pairs, unchanged public helper, failing harness and corrected controls.
 
 ### Exact scalar destinations do not require a closed writer set, 2026-10-11
 
-The [scalar callback analysis/CSV](../../experiments/sc-static-calls/SCALAR-CALLBACKS-20261011.md)
+The [scalar callback analysis/CSV](../archive/experiments/sc-static-calls/SCALAR-CALLBACKS-20261011.md)
 retains four core stores previously reported as writes to every callback field.
 An exact complete global slot identifies the destination even when its address
 escapes. Keep that global's known typed producers and atomic writer functions,
@@ -246,7 +246,7 @@ controls are in `results/sc-scalar-callbacks-20261011.tar.gz`; no KVM gain.
 
 ### Pointer freezes retain the same source obligations as address bits
 
-The [pointer-freeze repair and CSV](../../experiments/sc-static-calls/POINTER-FREEZES-20261011.md)
+The [pointer-freeze repair and CSV](../archive/experiments/sc-static-calls/POINTER-FREEZES-20261011.md)
 reproduce a false closed set in the previous compiler: its integer-freeze
 check unconditionally followed pointer operands. LLVM permits an undefined
 or poison pointer to freeze to a value outside those recorded producers.
@@ -263,7 +263,7 @@ and corrected compiler checks; WK alone owns full-run acceptance.
 
 ## Definite immutable receivers, 2026-10-13
 
-[The immutable-callback check/CSVs](../../experiments/sc-static-calls/IMMUTABLE-CALLBACKS-20261013.md)
+[The immutable-callback check/CSVs](../archive/experiments/sc-static-calls/IMMUTABLE-CALLBACKS-20261013.md)
 finds an actual immutable getter's target replaced by the broader nominal
 field union. A complete constant object's exact initializer can supply its
 value independently of other objects' unresolved writers, but the original
@@ -284,7 +284,7 @@ Raw frontend IR, both actual call forms and KVM logs remain under
 
 ## Source-effect paths can bypass the assembly cache, 2026-10-13
 
-The [cache regression/CSV](../../experiments/sc-static-calls/EFFECT-CACHE-20261013.md)
+The [cache regression/CSV](../archive/experiments/sc-static-calls/EFFECT-CACHE-20261013.md)
 reproduces `std::out_of_range` when a source effect answers a call without MC
 decoding and reporting uses `assemblyEffects.at`. Reporting now counts only
 entries actually decoded. Five boundaries retain body stores, missing-body
@@ -297,7 +297,7 @@ until a containing full run; no admission or KVM execution is inferred.
 
 ## Matched helper calls still counted as indirect, 2026-10-13
 
-The [helper graph repair/CSV](../../experiments/sc-static-calls/HELPER-GRAPH-20261013.md)
+The [helper graph repair/CSV](../archive/experiments/sc-static-calls/HELPER-GRAPH-20261013.md)
 finds disagreement after a compiler-proved stock CPU helper substitution:
 discovery, both extraction inventories and M2 counted the immediate helper
 as an open source callback. The common contract reader requires the actual
@@ -309,7 +309,7 @@ a shared-library suffix for an executable and failed before testing; its raw
 setup receipt remains in `results/sc-helper-graph-20261013/`. No new KVM or
 original admission follows from these host results.
 
-The [three-loss readback/CSV](../../experiments/sc-static-calls/HELPER-GRAPH-REGRESSIONS-20261013.md)
+The [three-loss readback/CSV](../archive/experiments/sc-static-calls/HELPER-GRAPH-REGRESSIONS-20261013.md)
 identifies that same misclassification in two real functions in WK `084455`:
 it opens all three SC-owned lost callers' otherwise closed source graphs and
 forces standalone loads with unresolved externs. On identical extracted inputs,
@@ -323,7 +323,7 @@ the cause when those same callees already rejected before the caller loss.
 
 ## Exact duplicate source read domains, 2026-10-14
 
-[The complete BusyBox group/CSV](../../experiments/sc-static-calls/DUPLICATE-READ-DOMAINS-20261014.md)
+[The complete BusyBox group/CSV](../archive/experiments/sc-static-calls/DUPLICATE-READ-DOMAINS-20261014.md)
 finds seven callback reads in six of eleven functions losing their fields:
 canonical BTF contains exact duplicate file, inode and task_struct graphs.
 Source recovery already retained all alternatives for effects and producer
@@ -343,7 +343,7 @@ unapplied rules.
 
 ## Read declarations belong to incoming PHI edges, 2026-10-14
 
-The [complete current indirect-root check/CSV](../../experiments/sc-static-calls/PHI-READ-CONTEXTS-20261014.md)
+The [complete current indirect-root check/CSV](../archive/experiments/sc-static-calls/PHI-READ-CONTEXTS-20261014.md)
 finds `kobj_lookup`'s `probe.lock` field lost because its incoming source
 record declarations do not dominate the later call. A PHI uses each value on
 its predecessor edge. Query declarations there, keep every complete matching
@@ -359,7 +359,7 @@ no closed target set, admission or execution follows. Raw:
 
 ### Exposed templates under the existing CPU selector, 2026-10-15
 
-The [complete SC source comparison/CSV](../../experiments/sc-static-calls/EXPOSED-CPU-SOURCES-20261015.md)
+The [complete SC source comparison/CSV](../archive/experiments/sc-static-calls/EXPOSED-CPU-SOURCES-20261015.md)
 finds that the exact current-CPU offset reader still required the original
 per-CPU definition after the template became a `.ksyms` declaration. Retain
 its source identity only with the actual retained initializer, original BTF
@@ -372,7 +372,7 @@ Raw: `results/sc-integer-origins-20261015/evidence.tar.gz`.
 
 ### Dynamic current-CPU input domains, 2026-10-15
 
-The [SC complete writer/reader comparison/CSV](../../experiments/sc-static-calls/CPU-INPUT-DOMAINS-20261015.md)
+The [SC complete writer/reader comparison/CSV](../archive/experiments/sc-static-calls/CPU-INPUT-DOMAINS-20261015.md)
 retains BTF-qualified per-CPU inputs under the existing exact GS selector,
 rechecking their original spans and selected-address declarations. A draft
 turns one allocator store unknown because a real four-byte spinlock child is
@@ -385,7 +385,7 @@ withheld. Raw: `results/sc-immutable-domains-20261015/evidence.tar.gz`.
 
 ## Checked native dispatch and physical ABI, 2026-10-15
 
-The [class PoC/CSV](../../experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md)
+The [class PoC/CSV](../archive/experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md)
 uses typed L1 calls under the operator's open boundary, without emitting BPF
 callx or claiming closed source targets. BTF alone omits LLVM fastcc and can
 retain eliminated formals: the native catalog checks actual definitions and
@@ -393,7 +393,7 @@ refuses both controls, weak bodies and flagged original kfuncs. Kernel object
 builds are not KVM proof; registration, published eBPF ABI leases and WK
 acceptance remain pending. Raw sources and failures are in the cited archive.
 
-The [scheduler class check/CSVs](../../experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015.md)
+The [scheduler class check/CSVs](../archive/experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015.md)
 materializes all 827 selected scheduler functions. Its first function-reference
 rewrite inserts a getter before a PHI and fails LLVM verification. Materialize
 each reference in its incoming predecessor instead; the getter only returns
@@ -403,7 +403,7 @@ control verify. Native export generation also runs in the original module:
 private definitions retain their linkage/body, while missing or incompatible
 definitions refuse. Source lowering is not L1 registration or KVM admission.
 
-The [trace-probe continuation/CSVs](../../experiments/sc-static-calls/SCHEDULER-PROBES-20261015.md)
+The [trace-probe continuation/CSVs](../archive/experiments/sc-static-calls/SCHEDULER-PROBES-20261015.md)
 recovers 43 erased call signatures from the same tracepoint initializer's
 `iterator` and typed `probestub`, not a symbol prefix or the physical pointer
 shape. The call must load its function and data from one probe entry, follow
@@ -412,7 +412,7 @@ forward the remaining iterator arguments with matching source BTF types.
 All 43 sites pass 258 restored positive/negative controls; 41 lower, while two
 still need a wider argument ABI. No target-set closure or KVM result follows.
 
-The [remaining scheduler type-flow check/CSVs](../../experiments/sc-static-calls/SCHEDULER-VALUE-TYPES-20261015.md)
+The [remaining scheduler type-flow check/CSVs](../archive/experiments/sc-static-calls/SCHEDULER-VALUE-TYPES-20261015.md)
 finds four call signatures still described by whole-value source declarations
 or an already typed SSA merge after the parent FUNC mapping or receiver field
 identity is lost. Those facts can select a checked ABI witness without choosing
@@ -424,7 +424,7 @@ negative test wrongly assumed a second nominal prototype existed for every
 physical ABI; one has no such BTF pointer type, so its control uses an available
 incompatible declaration instead. Both failures and the final test are retained.
 
-The [wide scheduler dispatch check/CSVs](../../experiments/sc-static-calls/SCHEDULER-WIDE-ABI-20261015.md)
+The [wide scheduler dispatch check/CSVs](../archive/experiments/sc-static-calls/SCHEDULER-WIDE-ABI-20261015.md)
 keeps pointer arguments in typed registers and packs only integer bits and the
 target address. A fixed-span scalar buffer plus adjacent `__sz` fits the two
 five-argument callbacks without hiding pointer capabilities. Native loads wait
@@ -438,7 +438,7 @@ host traps and BPF code generation do not establish KVM admission or a safe
 component-abort interface in the configured image.
 
 
-The [product checked-call index/CSVs](../../experiments/sc-static-calls/CHECKED-INDEX-20261015.md)
+The [product checked-call index/CSVs](../archive/experiments/sc-static-calls/CHECKED-INDEX-20261015.md)
 moves immutable symbol/BTF resolution to initialization, preserving the original
 physical-ABI catalog, duplicate-FUNC order, stronger-effect refusals and full
 prototype comparison. Do not cache `core_kernel_text` as a permanent lifetime:
@@ -450,7 +450,7 @@ native results and 576 refusals with 45,724 indexed starts, three callable fixtu
 targets and unchanged 86-instruction admission. This does not establish current
 WK source admission, safe component abort or published BPF-entry lifetimes.
 
-The [scheduler provider compatibility census/CSVs](../../experiments/sc-static-calls/SCHEDULER-MATCHING-IMAGE-20261015.md)
+The [scheduler provider compatibility census/CSVs](../archive/experiments/sc-static-calls/SCHEDULER-MATCHING-IMAGE-20261015.md)
 finds all61 dispatch exports present while the actual L1 C type comparator
 refuses9 of13 source-compatible reference/call pairs in P's ready image.
 Three refused pairs already have getters. Preserve those refusals: an exported
@@ -458,7 +458,7 @@ entry and successful LLVM rewriting do not establish native prototype identity,
 callable membership or source admission. The census reuses the kernel comparator
 and actual BTF; it is a host diagnostic, not an execution or target-set proof.
 
-The [native-BTF finalization rule/CSVs](../../experiments/sc-static-calls/SCHEDULER-BTF-FINALIZE-20261015.md)
+The [native-BTF finalization rule/CSVs](../archive/experiments/sc-static-calls/SCHEDULER-BTF-FINALIZE-20261015.md)
 repairs the preceding nine compatibility refusals without changing L1 equality:
 ordinary libbpf deduplication removes 104 duplicate native encodings before ID
 resolution. All 13 compatible request pairs then match; all 1,939 incompatible
@@ -469,7 +469,7 @@ refusals, establish source admission or execute a callback. Finalize before
 resolving IDs; do not substitute structural matching in the runtime guard.
 
 
-The [reference ABI check/CSVs](../../experiments/sc-static-calls/SCHEDULER-REFERENCE-ABI-20261015.md)
+The [reference ABI check/CSVs](../archive/experiments/sc-static-calls/SCHEDULER-REFERENCE-ABI-20261015.md)
 records an actual export bug: the old compiler accepts a `byval` parameter as an
 ordinary pointer-valued function reference. Identical LLVM register types and a
 matching source prototype do not encode ABI attributes. Reference exports now
@@ -483,7 +483,7 @@ The 156 host controls and source LLVM checks are not admission or execution.
 
 ## Checked dispatch failure must remain visible to the verifier (2026-10-15)
 
-The [status protocol/CSVs](../../experiments/sc-static-calls/SCHEDULER-CHECKED-STATUS-20261015.md)
+The [status protocol/CSVs](../archive/experiments/sc-static-calls/SCHEDULER-CHECKED-STATUS-20261015.md)
 removes native LLVM traps from all 61 requested scheduler dispatch prototypes.
 Failure status returns to BPF, which calls stock `bpf_throw(-EPROTOTYPE)`;
 object pointers stay in registers, and the verifier checks the exception path.
@@ -498,7 +498,7 @@ names are kept separate from the new status ABI. Raw:
 `results/sc-checked-status-20261015/`, final KVM cohort `kvm-error/`.
 
 
-The [ordinary compiler request check/CSVs](../../experiments/sc-static-calls/SCHEDULER-REQUEST-PIPELINE-20261015.md)
+The [ordinary compiler request check/CSVs](../archive/experiments/sc-static-calls/SCHEDULER-REQUEST-PIPELINE-20261015.md)
 closes a preparation gap: WK's common image still lacks the checked provider,
 while the ordinary compiler previously consumed registrations without emitting
 requests. Source planning now runs independently of that registry and preserves
@@ -508,7 +508,7 @@ prototypes still emit no request; the actual-image 152 call/52 address statuses
 remain identical. This supplies P's input, not registration or admission.
 
 
-The [complete BusyBox SC type group/CSVs](../../experiments/sc-static-calls/BUSYBOX-PROJECTED-CALL-TYPES-20261015.md)
+The [complete BusyBox SC type group/CSVs](../archive/experiments/sc-static-calls/BUSYBOX-PROJECTED-CALL-TYPES-20261015.md)
 finds 87 callback-load prototype failures, the largest remaining source-type
 cause. Dominating full record/container declarations recover 15 calls in 13
 functions without changing receiver facts. Always combine recovered prototypes:
@@ -522,7 +522,7 @@ independent source BTF can legitimately preserve one signature. Final: all
 Intermediate failures remain in `results/sc-busybox-class-20261015/`.
 
 
-The [declared callback type group/CSVs](../../experiments/sc-static-calls/BUSYBOX-DECLARED-CALL-TYPES-20261015.md)
+The [declared callback type group/CSVs](../archive/experiments/sc-static-calls/BUSYBOX-DECLARED-CALL-TYPES-20261015.md)
 finds that requiring a complete enclosing-record BTF match can discard a complete
 callback field signature. For checked-call witnesses only, project the retained
 C declaration through constant offsets, bounded source record/array cells and
@@ -536,7 +536,7 @@ zero lowering losses. Native/eBPF publication and WK admission remain separate.
 Raw: `results/sc-declared-call-types-20261015/`.
 
 
-The [callback-field choice group/CSVs](../../experiments/sc-static-calls/BUSYBOX-CALL-TYPE-CHOICES-20261015.md)
+The [callback-field choice group/CSVs](../archive/experiments/sc-static-calls/BUSYBOX-CALL-TYPE-CHOICES-20261015.md)
 finds 19 sites with complete exact type matches but overlapping union field
 alternatives. They are choices, not simultaneous declarations of the loaded
 function pointer. Constrain those alternatives only with an independent
@@ -553,7 +553,7 @@ sites pass; source lowerings lose 0. Raw includes the initial failed test:
 `results/sc-call-type-groups-20261015/`.
 
 
-The [SSA call-type group/CSVs](../../experiments/sc-static-calls/BUSYBOX-JOINED-CALL-TYPES-20261015.md)
+The [SSA call-type group/CSVs](../archive/experiments/sc-static-calls/BUSYBOX-JOINED-CALL-TYPES-20261015.md)
 checks source types on each PHI predecessor edge and before each select, rather
 than requiring incoming declarations to dominate the later use. Keep a common
 complete pointer graph on every edge, including qualifiers/tags; a cycle adds
@@ -569,7 +569,7 @@ with seven genuinely additional requests. Initial alias drift and all checks
 remain in `results/sc-joined-call-types-20261015/`. No new admission/execution.
 
 
-The [indexed callback group/CSVs](../../experiments/sc-static-calls/BUSYBOX-INDEXED-CALL-TYPES-20261015.md)
+The [indexed callback group/CSVs](../archive/experiments/sc-static-calls/BUSYBOX-INDEXED-CALL-TYPES-20261015.md)
 finds ten missing types behind indexed records/arrays. LLVM uses a physical
 `x86_init_timers` record for eventfs entries too: its name is not a source-type
 witness. Project the retained C declaration only when the indexed stride and
@@ -586,7 +586,7 @@ crediting those three to the indexed rule.
 Raw: `results/sc-indexed-call-types-20261015/`; no new KVM/admission.
 
 
-The [callback table layout group/CSVs](../../experiments/sc-static-calls/BUSYBOX-CALLBACK-LAYOUTS-20261015.md)
+The [callback table layout group/CSVs](../archive/experiments/sc-static-calls/BUSYBOX-CALLBACK-LAYOUTS-20261015.md)
 finds overlapping pointer-to-table declarations behind ten remaining callable
 field sites. A typed aggregate GEP can constrain zero-offset views when a
 retained pointee has its actual stride; source record names and callback ABI
@@ -599,7 +599,7 @@ output reused its snapshot directory name and failed linking; distinct
 `results/sc-callback-projections-20261015/`; no new KVM/admission.
 
 
-The [affine callback join group/CSVs](../../experiments/sc-static-calls/BUSYBOX-AFFINE-CALL-TYPES-20261015.md)
+The [affine callback join group/CSVs](../archive/experiments/sc-static-calls/BUSYBOX-AFFINE-CALL-TYPES-20261015.md)
 finds eight list/container loops whose incoming declarations retain the same
 container pointer at a signed displacement. Keeping only zero-offset pointer
 types drops that source fact at the PHI. Intersect complete pointer graphs and
@@ -615,7 +615,7 @@ for that build fixes the harness without rerunning it. Both failed attempts
 remain in `results/sc-loop-call-types-20261015/`; no new KVM/admission.
 
 
-The [fixed checked-dispatch packet group/CSVs](../../experiments/sc-static-calls/BUSYBOX-FIXED-DISPATCH-20261015.md)
+The [fixed checked-dispatch packet group/CSVs](../archive/experiments/sc-static-calls/BUSYBOX-FIXED-DISPATCH-20261015.md)
 finds 25 four-pointer calls blocked only by the adjacent packet-size register.
 A complete scalar-only record supplies the ordinary kfunc fixed-memory span,
 leaving all four object pointers typed. `check_mem_reg` permits NULL, so the
@@ -627,7 +627,7 @@ nonfinal BTF and failed isolated test replay remain diagnostic in
 `results/sc-dispatch-abi-20261015/`; no new KVM/admission.
 
 
-The [complete remaining source-signature gap check/CSVs](../../experiments/sc-static-calls/BUSYBOX-FRAGMENT-CALL-TYPES-20261015.md)
+The [complete remaining source-signature gap check/CSVs](../archive/experiments/sc-static-calls/BUSYBOX-FRAGMENT-CALL-TYPES-20261015.md)
 finds two SROA-split callback cells whose global debug expressions retain exact
 64-bit source fragments. An incomplete fragment is not a whole-pointer fact;
 a lone fragment equal to the physical allocation can still identify its
@@ -643,7 +643,7 @@ to1 instead. The corrected CSV retains the initial export as a labelled raw
 diagnostic; neither newly advanced function is a CORE member.
 
 
-The [lazy symbol-edge rule/CSVs](../../experiments/sc-static-calls/BUSYBOX-SYMBOL-CALL-TYPES-20261015.md)
+The [lazy symbol-edge rule/CSVs](../archive/experiments/sc-static-calls/BUSYBOX-SYMBOL-CALL-TYPES-20261015.md)
 finds an exact FUNC contract while the lazy function has no attached
 DISubprogram. Join complete BTF graphs across every PHI/select edge without
 materializing the body. The older static prototype helper strips qualifiers:
@@ -661,10 +661,10 @@ establish the unchanged152 scheduler calls/66 source addresses. Failures and
 final checks remain in `results/sc-symbol-call-types-20261015/`; no KVM/admission.
 
 
-The [scheduler dispatch exit check/CSVs](../../experiments/sc-static-calls/SCHEDULER-DISPATCH-EXITS-20261015.md) finds a retained complete callback C signature with a BTF FUNC_PROTO but no pointer-to-prototype record. Consult complete signature graphs only after the existing pointer-cell proof fails: eagerly broadening every proof introduced alias ambiguity in `bpf_timer_cb` and `bpf_wq_work`. The final fallback preserves every old prototype ID across the 1,006-function source class. Equivalent numeric prototype IDs can reuse a registered status provider only after full source graph, qualifier/tag and contract-name equality, followed by actual-image import checks; register shape is insufficient. Four trace wrappers advance without new registration, and all 152 scheduler call lowerings remain. The diagnostic reader also had two anonymous `Bind` definitions collide when including plugin sources; a local include-time rename fixes the reader without changing product namespaces. Raw: `results/sc-dispatch-exits-20261015/`, including the rejected broad-expansion header and failed build receipts.
+The [scheduler dispatch exit check/CSVs](../archive/experiments/sc-static-calls/SCHEDULER-DISPATCH-EXITS-20261015.md) finds a retained complete callback C signature with a BTF FUNC_PROTO but no pointer-to-prototype record. Consult complete signature graphs only after the existing pointer-cell proof fails: eagerly broadening every proof introduced alias ambiguity in `bpf_timer_cb` and `bpf_wq_work`. The final fallback preserves every old prototype ID across the 1,006-function source class. Equivalent numeric prototype IDs can reuse a registered status provider only after full source graph, qualifier/tag and contract-name equality, followed by actual-image import checks; register shape is insufficient. Four trace wrappers advance without new registration, and all 152 scheduler call lowerings remain. The diagnostic reader also had two anonymous `Bind` definitions collide when including plugin sources; a local include-time rename fixes the reader without changing product namespaces. Raw: `results/sc-dispatch-exits-20261015/`, including the rejected broad-expansion header and failed build receipts.
 
 
-The [scheduler-cut dispatch handoff/CSVs](../../experiments/sc-static-calls/SCHEDULER-CUT-DISPATCH-20261015.md)
+The [scheduler-cut dispatch handoff/CSVs](../archive/experiments/sc-static-calls/SCHEDULER-CUT-DISPATCH-20261015.md)
 finds that the historical ordinary-native subset silently drops all85 registered
 checked-call/reference L1 entries. The complete159-function source check then
 changes0→152 calls and0→52 references when those exact self bindings survive,
@@ -674,7 +674,7 @@ images retain nine incompatible reference graphs. No full/module batch or KVM
 ran; WK must rebuild preparation.
 
 
-The [call-ABI alternative rule/CSVs](../../experiments/sc-static-calls/BUSYBOX-CALL-ABI-ALTERNATIVES-20261015.md)
+The [call-ABI alternative rule/CSVs](../archive/experiments/sc-static-calls/BUSYBOX-CALL-ABI-ALTERNATIVES-20261015.md)
 separates overlapping field alternatives from independent declarations. A real
 call's argument/result ABI excludes an impossible union-field signature; it
 cannot choose between complete pointee graphs with the same register shape.
@@ -688,7 +688,7 @@ function manifests restore the complete1,006-source/159-scheduler scope.
 Raw: `results/sc-call-alternatives-20261015/evidence.tar.gz`.
 
 
-The [complete image-call class/CSVs](../../experiments/sc-static-calls/IMAGE-CHECKED-CLASS-20261015.md)
+The [complete image-call class/CSVs](../archive/experiments/sc-static-calls/IMAGE-CHECKED-CLASS-20261015.md)
 extends the scoped check to all2,194 historical WK indirect failures plus prior
 controls. In bpf_convert_ctx_accesses, a switch has two edges from one block
 carrying the same function address into one PHI. Separate inserted getters
@@ -700,7 +700,7 @@ all prior prototype/request facts remain unchanged. No KVM/admission is implied.
 Raw: `results/sc-image-call-class-20261015/evidence.tar.gz`.
 
 
-The [complete storage-callback group/CSVs](../../experiments/sc-static-calls/IMAGE-STORAGE-CALL-TYPES-20261015.md)
+The [complete storage-callback group/CSVs](../archive/experiments/sc-static-calls/IMAGE-STORAGE-CALL-TYPES-20261015.md)
 contains20 missing-view sites in16 functions. A dbg.declare describes the stored
 object, while dbg.value describes a pointer value; treating them alike loses
 by-value callback fields and local pointer arrays. Clang also uses one DI array
@@ -711,7 +711,7 @@ including27 refusals, pass. All prior selected call/address results survive,
 and actual-image bindings stay276/79. Raw: `results/sc-signature-groups-20261015/`.
 
 
-The [promoted transport join/CSVs](../../experiments/sc-static-calls/SCHEDULER-PROMOTED-TRANSPORT-20261015.md)
+The [promoted transport join/CSVs](../archive/experiments/sc-static-calls/SCHEDULER-PROMOTED-TRANSPORT-20261015.md)
 finds that native argument promotion gives `entity_lag` four physical argument
 slots while its complete retained C prototype has three parameters. Independently
 lowered imports erase different pointer slots; indexing their packets with the
@@ -724,7 +724,7 @@ admission proof; WK owns the next module verdict. Raw:
 `results/sc-promoted-joins-20261015/evidence.tar.gz`.
 
 
-The [array-decay callback rule/CSVs](../../experiments/sc-static-calls/IMAGE-ARRAY-DECAY-20261015.md)
+The [array-decay callback rule/CSVs](../archive/experiments/sc-static-calls/IMAGE-ARRAY-DECAY-20261015.md)
 checks all12 remaining missing-view sites in8 functions. LLVM indexes a declared
 array with its element record as the GEP source type in `ptrace_regset`; requiring
 the GEP to retain the array spelling loses the callback type. Consume exactly
@@ -740,7 +740,7 @@ DIBuilder's zero subrange overload. Initial failed commands and final evidence:
 `results/sc-callback-gaps-20261015/evidence.tar.gz`. No KVM or admission claim.
 
 
-The [single-integer C-record ABI/CSVs](../../experiments/sc-static-calls/IMAGE-RECORD-CALL-ABI-20261015.md)
+The [single-integer C-record ABI/CSVs](../archive/experiments/sc-static-calls/IMAGE-RECORD-CALL-ABI-20261015.md)
 finds 3 calls in 2 functions whose retained `pm_message` parameter is a complete
 one-field C record but whose actual ABI argument is i32. Rejecting every
 record as a non-scalar loses those calls. Accept only exact 32/64-bit single
@@ -755,7 +755,7 @@ L1 requests require P registration; this is no KVM or WK admission claim.
 Raw: `results/sc-call-registers-20261016/evidence.tar.gz` (October 15 commands).
 
 
-The [enum public-ABI regression/CSVs](../../experiments/sc-static-calls/IMAGE-ENUM-CALL-ABI-20261016.md)
+The [enum public-ABI regression/CSVs](../archive/experiments/sc-static-calls/IMAGE-ENUM-CALL-ABI-20261016.md)
 finds that LLVM enums also satisfy `isa<DICompositeType>`. The integer-record
 rule in `704980577` therefore replaced enum results with integer debug types,
 while source-call counts and generated instructions stayed unchanged. Require
@@ -768,7 +768,7 @@ checked alongside source counts. Raw: `results/sc-dispatch-residual-20261016/`;
 no KVM or admission result follows from these checks.
 
 
-The [scheduler unchanged-pointer transport/CSVs](../../experiments/sc-static-calls/SCHEDULER-POINTER-TRANSPORT-20261016.md)
+The [scheduler unchanged-pointer transport/CSVs](../archive/experiments/sc-static-calls/SCHEDULER-POINTER-TRANSPORT-20261016.md)
 finds `sched_cgroup_fork` loses its input object role after an unrelated unused
 pointer formal becomes i64. Whole-function primitive ABI comparison suppresses
 the unchanged task pointer, and a pre-existing singleton nonnull annotation
@@ -782,7 +782,7 @@ and previous contracts survive;73 controls pass. Raw
 `results/sc-callcast-20261016/`; no admission/KVM recovery is inferred.
 
 
-The [consuming callback-cell rule/CSVs](../../experiments/sc-static-calls/IMAGE-STORED-CALLBACK-TYPES-20261016.md)
+The [consuming callback-cell rule/CSVs](../archive/experiments/sc-static-calls/IMAGE-STORED-CALLBACK-TYPES-20261016.md)
 finds `unlzma` stores its selected fill callback into a completely declared
 `rc.fill` before calling the SSA value directly. The removed reload otherwise
 loses the expected C signature. A dominating typed store can retain that
@@ -793,7 +793,7 @@ image imports and six references survive. The untyped fallback symbol still
 refuses, so this is no admission. Five generic witnesses and seven refusal
 shapes pass; raw `results/sc-callback-context-20261016/`.
 
-The [complete provider inventory/CSVs](../../experiments/sc-static-calls/PROVIDER-GAPS-20261016.md)
+The [complete provider inventory/CSVs](../archive/experiments/sc-static-calls/PROVIDER-GAPS-20261016.md)
 finds127 unregistered requests among1,342 on the current image. Presence remains
 ABI-unchecked; source-user counts are not WK blocked-root counts. A control
 removes one exact registration while retaining a provider for an equivalent
@@ -801,7 +801,7 @@ complete source prototype: that request remains a candidate. Adding a missing
 name to a definition alone still refuses image presence. Raw:
 `results/sc-provider-inventory-20261016/`; no source compilation or KVM.
 
-The [complete124-reference provider check/CSVs](../../experiments/sc-static-calls/REFERENCE-PROVIDER-LAYOUT-20261016.md)
+The [complete124-reference provider check/CSVs](../archive/experiments/sc-static-calls/REFERENCE-PROVIDER-LAYOUT-20261016.md)
 traces99 first prototype failures to `file` (canonical168B/native160B), including
 all nine missing scheduler getters. Canonical IR matches32/32 scheduler
 reference types; published P native IR matches23/32. The existing exporter
@@ -810,7 +810,7 @@ full graph checks; repair the native cohort instead of accepting equal register
 shapes or guessed record identities. Raw `results/sc-reference-declarations-20261016/`;
 369 controls and unchanged exporter decisions supply no KVM/admission credit.
 
-The [complete signature-conflict group](../../experiments/sc-static-calls/UNION-CALL-TYPES-20261016.md)
+The [complete signature-conflict group](../archive/experiments/sc-static-calls/UNION-CALL-TYPES-20261016.md)
 contains three calls through explicit pointer-sized callback unions in two
 functions. Mutable/const signatures have different Clang18 KCFI hashes
 (-1085496055/-442558705); Linux sysfs uses distinct struct fields under CFI and
@@ -822,7 +822,7 @@ still refuse. 39 source/14 transport/369 prior controls and4,096 host pairs pass
 current image imports remain5/5 because two providers are absent. Raw
 `results/sc-call-joins-20261016/`; model guard, no KVM/admission credit.
 
-The [scheduler98-function readback](../../experiments/sc-static-calls/SCHEDULER-98-READBACK-20261016.md)
+The [scheduler98-function readback](../archive/experiments/sc-static-calls/SCHEDULER-98-READBACK-20261016.md)
 finds all98 historical unresolved-indirect first stops advanced:97 compile and
 one reaches kernel storage, while own-body/closure remains0/0. All98 were
 already covered by the complete source plan. Read current WK rows before
@@ -831,7 +831,7 @@ coverage and verifier admission remain distinct. Existing serial WK032528Z
 includes the complete dispatch/static rules. Raw
 `results/sc-scheduler-98-readback-20261016/`; no compiler/KVM invocation.
 
-The [complete record-drift/table check](../../experiments/sc-static-calls/REMOVED-ROUTE-TYPES-20261016.md)
+The [complete record-drift/table check](../archive/experiments/sc-static-calls/REMOVED-ROUTE-TYPES-20261016.md)
 finds105 reference refusals name deliberately removed coexistence fields:
 99 `file.f_ebpfos_route`, six `net_device.ebpfos_route` (kernel29b9b93fd).
 Canonical2d3e88d9f predates that removal. Align canonical/native source layouts;
@@ -862,7 +862,7 @@ fact was an invalid test: frontend facts are compiler inputs, not independently
 reconstructed declarations. They grant no target membership; L1 still compares
 the actual target's complete prototype. Restored source/ABI controls and existing
 dispatch controls test those distinct obligations. [Whole nine-site group and
-retained failed preparations](../../experiments/sc-static-calls/SOURCE-CALLSITE-TYPES-20261016.md):
+retained failed preparations](../archive/experiments/sc-static-calls/SOURCE-CALLSITE-TYPES-20261016.md):
 eight sites advanced, one missing canonical prototype refused, no KVM claim.
 
 
@@ -881,13 +881,13 @@ A first lazy target reader reported missing source signatures because its
 functions had no attached subprogram metadata yet. Materialize only the four
 selected target bodies before comparing their full C types; absence in the
 unmaterialized reader was not a type incompatibility. The corrected four-target
-ABI/source match is0→4. [Scoped rule, controls and retained preparations](../../experiments/sc-static-calls/SOURCE-RECORD-EXPANSION-20261016.md):
+ABI/source match is0→4. [Scoped rule, controls and retained preparations](../archive/experiments/sc-static-calls/SOURCE-RECORD-EXPANSION-20261016.md):
 one source function advances, no actual-image import gain or KVM claim.
 
 
 ### Deferred native calls must retain their original interface, 2026-10-16
 
-The [complete19 scheduler-helper group/CSVs](../../experiments/sc-static-calls/NATIVE-CALL-BOUNDARIES-20261016.md)
+The [complete19 scheduler-helper group/CSVs](../archive/experiments/sc-static-calls/NATIVE-CALL-BOUNDARIES-20261016.md)
 reproduces18 perf callers and sched_exec calling unregistered reduced outside
 helpers after the original native import was deferred. Callback specialization,
 helper inlining and constant-input specialization now preserve interfaces from
@@ -904,7 +904,7 @@ labels the preserved refusal as a reproduction rather than the original failure.
 
 ### Late native edges retain their caller-specific role, 2026-10-16
 
-The [complete6-function numeric-iterator group/CSVs](../../experiments/sc-static-calls/LATE-NATIVE-EDGES-20261016.md)
+The [complete6-function numeric-iterator group/CSVs](../archive/experiments/sc-static-calls/LATE-NATIVE-EDGES-20261016.md)
 finds emitted call relocations losing their existing `.ksyms` FUNC_EXTERN
 classification. Dependency selection then imports three compiled stock iterator
 bodies into each caller; xattr_resolve_name stops at their source-type mismatch.
@@ -929,7 +929,7 @@ tables reproduce byte-for-byte. Retain consumed small inputs through publication
 The source-type recovery was committed, but an actual active WK scheduler
 bindings process had no `EBPFOS_CHECKED_CALLSITE_TYPES` variable. A compiler
 mechanism absent from the launch cannot advance that class. The
-[runner wiring/CSV](../../experiments/sc-static-calls/SOURCE-TYPES-WIRING-20261016.md)
+[runner wiring/CSV](../archive/experiments/sc-static-calls/SOURCE-TYPES-WIRING-20261016.md)
 adds an explicit argument to both drivers, retains only the small input and
 includes it in existing cache/replay inputs. Identical facts reuse lowering;
 changed facts miss it. Historical replays keep absent facts rather than
@@ -940,7 +940,7 @@ in its next coalesced run; no new original admission is inferred.
 
 ### Literal NULLs do not consume checked-dispatch pointer registers, 2026-10-16
 
-The [complete13-site wide-call group](../../experiments/sc-static-calls/NULL-DISPATCH-20261016.md)
+The [complete13-site wide-call group](../archive/experiments/sc-static-calls/NULL-DISPATCH-20261016.md)
 contains3 calls with enough literal NULLs to fit the existing five-register
 kfunc ABI. Keep the entire C prototype in the target witness;reconstruct those
 NULLs in native code and leave every live data pointer typed. Non-NULL,poison,
@@ -957,7 +957,7 @@ Twine-to-StringRef control compilation failed and is retained separately.
 
 ### Replay storage binding before rejecting initializer addresses, 2026-10-16
 
-The [complete485-context source check](../../experiments/sc-static-calls/INITIALIZER-STORAGE-20261016.md)
+The [complete485-context source check](../archive/experiments/sc-static-calls/INITIALIZER-STORAGE-20261016.md)
 reproduces LAPIC's native-address diagnostic when type recovery runs alone;
 the actual current storage-before-types recipe passes and preserves the original
 body. A standalone pass cannot establish a current pipeline regression or
@@ -968,7 +968,7 @@ btf_storage_types.h through an x86 namespace first, hiding the analysis's
 anonymous-namespace helpers and failing compilation. Its original failed
 build/source are retained; the actual product pass remains unchanged.
 
-The [native catalog descriptor repair/CSVs](../../experiments/sc-static-calls/NATIVE-CATALOG-DESCRIPTORS-20261016.md)
+The [native catalog descriptor repair/CSVs](../archive/experiments/sc-static-calls/NATIVE-CATALOG-DESCRIPTORS-20261016.md)
 checks the complete90-target scheduler ops class against WK's current image:
 all90 actual runtime prototypes match their published witnesses, but none of
 the90 addresses is in its6,588-member callable catalog. The retained P native
@@ -984,7 +984,7 @@ P must replay coherently and preserve every previous member; runtime guards
 and unresolved publication checks remain until WK/RT establish coverage.
 
 
-The [image-wide native catalog replay](../../experiments/sc-static-calls/CATALOG-REPLAY-20261016.md)
+The [image-wide native catalog replay](../archive/experiments/sc-static-calls/CATALOG-REPLAY-20261016.md)
 revalidates6,588 prior permissions and adds8,931 with the actual boundary list.
 The90 scheduler ops type/physical-ABI candidates produce79 plain callable
 members:11 carry real KF_DESTRUCTIVE effects and still refuse. A source proof
@@ -993,7 +993,7 @@ registers7,370 IDs and the existing7 guard controls match. Retained-BTF storage
 completion re-interns string offsets: a byte-prefix reader failed, while decoded
 names/types/tags and all63,651 nonstorage records preserve their IDs. Keep both
 failed reader expectations; compare semantic records rather than string-table
-byte prefixes. The [7,371-ID replay](../../experiments/sc-static-calls/CATALOG-CURRENT-20261016.md)
+byte prefixes. The [7,371-ID replay](../archive/experiments/sc-static-calls/CATALOG-CURRENT-20261016.md)
 retains the same15,519 candidate targets with0 losses,all24,668 native FUNC
 records and241 per-CPU symbols;its7 inherited guard controls pass in KVM.
 The8,931 additions are one expansion measured on two coherent inputs,not
@@ -1004,21 +1004,21 @@ The [WK coherent-catalog handoff/host controls](../history/wk-runs/wk-native-cat
 
 ## Carry the native privilege requirement through dispatch, October16
 
-The [complete effect-class repair/CSVs](../../experiments/sc-static-calls/DISPATCH-EFFECTS-20261016.md) finds11 of90 scheduler ops excluded solely by existing KF_DESTRUCTIVE. Removing that flag would bypass an actual load-time privilege requirement. Separate typed status entries retain KF_DESTRUCTIVE and nullable-result flags,while an internal L1 guard permits that effect only on this path;plain dispatch still refuses it. Same-address FUNC records union their requirements. Argument,reference,context and unknown effects remain outside this mechanism. All1,085 existing providers gain separate IR interfaces;4,270 targets become ABI/effect eligible,including1,217 frozen CORE names. This is not live-image availability:inventory correctly finds all1,085 new definitions unbuilt against the old image. The existing ramfs driver models3 target effects but registers real privileged frontends;96 native result/state matches,288 invalid-target refusals and missing-CAP_SYS_BOOT/unreleased-reference load refusals pass. Production requires the matching guard/index/classifier and registration in P's next image;source admissions remain WK's work. Raw results/sc-dispatch-effects-20261016/ retains all failed preparations and class comparisons.
+The [complete effect-class repair/CSVs](../archive/experiments/sc-static-calls/DISPATCH-EFFECTS-20261016.md) finds11 of90 scheduler ops excluded solely by existing KF_DESTRUCTIVE. Removing that flag would bypass an actual load-time privilege requirement. Separate typed status entries retain KF_DESTRUCTIVE and nullable-result flags,while an internal L1 guard permits that effect only on this path;plain dispatch still refuses it. Same-address FUNC records union their requirements. Argument,reference,context and unknown effects remain outside this mechanism. All1,085 existing providers gain separate IR interfaces;4,270 targets become ABI/effect eligible,including1,217 frozen CORE names. This is not live-image availability:inventory correctly finds all1,085 new definitions unbuilt against the old image. The existing ramfs driver models3 target effects but registers real privileged frontends;96 native result/state matches,288 invalid-target refusals and missing-CAP_SYS_BOOT/unreleased-reference load refusals pass. Production requires the matching guard/index/classifier and registration in P's next image;source admissions remain WK's work. Raw results/sc-dispatch-effects-20261016/ retains all failed preparations and class comparisons.
 
 
-The [request-mode repair/CSVs](../../experiments/sc-static-calls/DISPATCH-REQUEST-MODE-20261016.md) reproduces privileged entry emission with zero eligible targets when JSON selects the effect but the CLI does not. Resolve and validate one mode before catalog construction and reuse it for typed exports. All1,085 definitions and generated native IR match the explicit-CLI baseline byte-for-byte;33 host controls pass. An initial extension control re-requested an existing export and correctly hit its collision refusal;an empty delta tests catalog replay without replacing that body. This is not registration or execution evidence.
+The [request-mode repair/CSVs](../archive/experiments/sc-static-calls/DISPATCH-REQUEST-MODE-20261016.md) reproduces privileged entry emission with zero eligible targets when JSON selects the effect but the CLI does not. Resolve and validate one mode before catalog construction and reuse it for typed exports. All1,085 definitions and generated native IR match the explicit-CLI baseline byte-for-byte;33 host controls pass. An initial extension control re-requested an existing export and correctly hit its collision refusal;an empty delta tests catalog replay without replacing that body. This is not registration or execution evidence.
 
 
-The [native-unit integration/CSVs](../../experiments/sc-static-calls/L1-DISPATCH-REFRESH-20261016.md) replaces the internal helper closure while preserving the original initcall assembly and single private index allocation. Copying only public guard bodies would leave old helper/state assumptions; importing a second unit would create another index. The C++ updater checks existing ABIs, private-state users/initializers and assembly escapes;14 actual-unit mutation controls refuse. It refreshes6 bodies/adds2 helpers without changing24,661 other bodies or32,746 initializers. Fresh DWARF/BTF describes the changed private index rather than retaining its old layout. KVM registers8,459 IDs;all7,374 prior contracts and241 per-CPU offsets/sizes match. The first transport diagnostic stops before instructions because its mutable map has no component owner. The corrected diagnostic uses the existing read-only call frame,then fixes its own status initialization:the packet ABI preserves the caller's failure sentinel on refusal. An initial zero is not evidence of success. Actual final valid0/four refusal2 results and missing-CAP_SYS_BOOT rejection pass;no original scheduler body is executed. The frozen7bdb unit remains distinct from later packed-index/RT changes and must be coalesced,not substituted for newer L1 work.
+The [native-unit integration/CSVs](../archive/experiments/sc-static-calls/L1-DISPATCH-REFRESH-20261016.md) replaces the internal helper closure while preserving the original initcall assembly and single private index allocation. Copying only public guard bodies would leave old helper/state assumptions; importing a second unit would create another index. The C++ updater checks existing ABIs, private-state users/initializers and assembly escapes;14 actual-unit mutation controls refuse. It refreshes6 bodies/adds2 helpers without changing24,661 other bodies or32,746 initializers. Fresh DWARF/BTF describes the changed private index rather than retaining its old layout. KVM registers8,459 IDs;all7,374 prior contracts and241 per-CPU offsets/sizes match. The first transport diagnostic stops before instructions because its mutable map has no component owner. The corrected diagnostic uses the existing read-only call frame,then fixes its own status initialization:the packet ABI preserves the caller's failure sentinel on refusal. An initial zero is not evidence of success. Actual final valid0/four refusal2 results and missing-CAP_SYS_BOOT rejection pass;no original scheduler body is executed. The frozen7bdb unit remains distinct from later packed-index/RT changes and must be coalesced,not substituted for newer L1 work.
 
 
-The [complete131-reference import check/CSVs](../../experiments/sc-static-calls/REFERENCE-IMPORT-20261016.md) reproduces a consumer-side hole: every published integer-returning getter imported even after its source acquired an extra argument, parameter contract or changed record size. Provider-generation checks do not validate a later source cohort. Before replacing an address, compare the original symbol’s physical source ABI, complete source/native prototype graph and contract-bearing parameter names; a getter’s `u64(void)` signature carries none of those facts. All131 matching-native-layout controls remain accepted,340 incompatible mutations refuse, and every rewritten/unchanged operand is checked. On the real canonical/native pair,101 import and30 now expose the already-recorded168-versus160-byte `file` drift. These are withdrawn incompatible imports, not new admissions or a resolution of the source-cohort blocker. Raw results/sc-reference-import-20261016/ retains host reports, the initial diagnostic-build error and frozen sources; no KVM or original body execution.
+The [complete131-reference import check/CSVs](../archive/experiments/sc-static-calls/REFERENCE-IMPORT-20261016.md) reproduces a consumer-side hole: every published integer-returning getter imported even after its source acquired an extra argument, parameter contract or changed record size. Provider-generation checks do not validate a later source cohort. Before replacing an address, compare the original symbol’s physical source ABI, complete source/native prototype graph and contract-bearing parameter names; a getter’s `u64(void)` signature carries none of those facts. All131 matching-native-layout controls remain accepted,340 incompatible mutations refuse, and every rewritten/unchanged operand is checked. On the real canonical/native pair,101 import and30 now expose the already-recorded168-versus160-byte `file` drift. These are withdrawn incompatible imports, not new admissions or a resolution of the source-cohort blocker. Raw results/sc-reference-import-20261016/ retains host reports, the initial diagnostic-build error and frozen sources; no KVM or original body execution.
 
 
 ## Encoded function-address data, 2026-10-16
 
-The [complete recorded23-operand group](../../experiments/sc-static-calls/ENCODED-REFERENCES-20261016.md) contains integer constant expressions rather than pointer operands. A typed getter must replace every function leaf before preserving the original subtraction/truncation;rewriting just one side mixes native and BPF addresses. Repeated PHI edges from one predecessor must share the same expanded SSA value. The generic rule advances13 operands in2 functions and retains10 refusals;52 controls,786432 host pairs and524 unchanged safe-import verdicts supply host evidence only. No integer result supplies a pointer capability,target membership or admission.
+The [complete recorded23-operand group](../archive/experiments/sc-static-calls/ENCODED-REFERENCES-20261016.md) contains integer constant expressions rather than pointer operands. A typed getter must replace every function leaf before preserving the original subtraction/truncation;rewriting just one side mixes native and BPF addresses. Repeated PHI edges from one predecessor must share the same expanded SSA value. The generic rule advances13 operands in2 functions and retains10 refusals;52 controls,786432 host pairs and524 unchanged safe-import verdicts supply host evidence only. No integer result supplies a pointer capability,target membership or admission.
 
 
-The [direct-reference operand repair/CSVs](../../experiments/sc-static-calls/REFERENCE-OPERANDS-20261016.md) extends that same boundary to pointer-valued symbols:the consumer had rewritten assembly immediates,operand-bundle inputs and even a directly supplied callee into getter SSA values. One shared data-operand predicate now governs discovery,direct replacement and encoded references. Four incorrect replacements fall to0;the actual x86 assembly constraint fails before and compiles after,while131 prior getter decisions remain identical. Preserve native local-symbol linkage in backend controls:a preemptable declaration itself also fails the immediate constraint and would obscure the regression. All429 ordinary uses in the251-function published reference cohort retain eligibility;52 encoded controls/786432 host pairs remain diagnostic evidence,not admissions or execution of original bodies.
+The [direct-reference operand repair/CSVs](../archive/experiments/sc-static-calls/REFERENCE-OPERANDS-20261016.md) extends that same boundary to pointer-valued symbols:the consumer had rewritten assembly immediates,operand-bundle inputs and even a directly supplied callee into getter SSA values. One shared data-operand predicate now governs discovery,direct replacement and encoded references. Four incorrect replacements fall to0;the actual x86 assembly constraint fails before and compiles after,while131 prior getter decisions remain identical. Preserve native local-symbol linkage in backend controls:a preemptable declaration itself also fails the immediate constraint and would obscure the regression. All429 ordinary uses in the251-function published reference cohort retain eligibility;52 encoded controls/786432 host pairs remain diagnostic evidence,not admissions or execution of original bodies.

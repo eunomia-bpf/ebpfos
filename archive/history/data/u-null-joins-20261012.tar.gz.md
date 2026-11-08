@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-null-joins-20261012.tar.gz`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/null-joins-20261012.md](../../../experiments/u-imports/null-joins-20261012.md):
+From [archive/experiments/u-imports/null-joins-20261012.md](../../archive/experiments/u-imports/null-joins-20261012.md):
 
 > Raw: `results/u-null-joins-20261012/`, compressed commands, return codes,
 > source tables, source/BTF control inputs, exact fixture IR/object, image

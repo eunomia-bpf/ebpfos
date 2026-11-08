@@ -1,6 +1,6 @@
 # U: uniform import inventory and wrapper candidates
 
-Run `sh experiments/u-imports/run.sh results/u-imports-<run> [vmlinux]`.
+Run `sh archive/experiments/u-imports/run.sh results/u-imports-<run> [vmlinux]`.
 The tool reads undefined ELF symbols from the unmodified eventfd, pipe and
 brd translation units. Dummy's six-argument `alloc_netdev_mqs` call is packed
 by M2's generic arena ABI pass, allowing its complete BPF ELF to emit. The C
@@ -72,7 +72,7 @@ compare frozen static libbpf variants with `load_cut_set.py`, set
 
 For BTF-visible native calls wider than five arguments, rerun the cut with
 `run.py --wide-abi-fallback` and select only guest-admitted retry objects with
-`experiments/u-imports/select_wide_retry.py`. The compiler keeps the wide
+`archive/experiments/u-imports/select_wide_retry.py`. The compiler keeps the wide
 callee body so its existing ABI pass lowers both sides of the call. Results
 and the static native-site effect are in `WIDE-ABI-RETRY.md`.
 
@@ -88,7 +88,7 @@ verifier check of the generated reference wrappers. A balanced `fget`/`fput`
 program loaded; a program that omitted `fput` failed with `Unreleased
 reference id=2`. Neither probe was attached or executed.
 
-Run `sh experiments/u-imports/check-lower.sh results/u-lower-<run>
+Run `sh archive/experiments/u-imports/check-lower.sh results/u-lower-<run>
 results/u-imports-<run>/pairs.tsv` to check the LLVM import rename and its
 BTF extern name. The 2026-10-01 check is in
 `results/u-imports-lower-check-20261001/`.

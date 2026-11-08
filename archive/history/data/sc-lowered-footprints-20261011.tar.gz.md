@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-lowered-footprints-20261011.tar.gz`. Run da
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/LOWERED-FOOTPRINTS-20261011.md](../../../experiments/sc-static-calls/LOWERED-FOOTPRINTS-20261011.md):
+From [archive/experiments/sc-static-calls/LOWERED-FOOTPRINTS-20261011.md](../../archive/experiments/sc-static-calls/LOWERED-FOOTPRINTS-20261011.md):
 
 > Key CSV. Raw:
 > `results/sc-lowered-footprints-20261011.tar.gz` (final paired queries, captured
@@ -45,6 +45,6 @@ Table format revision: 2.
 
 Extraction limitations (current raw availability is recorded in the inventory):
 
-- sc-lowered-footprints-20261011/publication/experiments/sc-static-calls/lowered-footprints-20261011.csv: no unambiguous named header; cells retained by position, column meanings need review
+- sc-lowered-footprints-20261011/publication/archive/experiments/sc-static-calls/lowered-footprints-20261011.csv: no unambiguous named header; cells retained by position, column meanings need review
 
 CSV extracts: [sc-lowered-footprints-20261011.tar.gz.001.csv](sc-lowered-footprints-20261011.tar.gz.001.csv), [sc-lowered-footprints-20261011.tar.gz.002.csv](sc-lowered-footprints-20261011.tar.gz.002.csv), [sc-lowered-footprints-20261011.tar.gz.003.csv](sc-lowered-footprints-20261011.tar.gz.003.csv), [sc-lowered-footprints-20261011.tar.gz.004.csv](sc-lowered-footprints-20261011.tar.gz.004.csv), [sc-lowered-footprints-20261011.tar.gz.005.csv](sc-lowered-footprints-20261011.tar.gz.005.csv), [sc-lowered-footprints-20261011.tar.gz.006.csv](sc-lowered-footprints-20261011.tar.gz.006.csv), [sc-lowered-footprints-20261011.tar.gz.007.csv](sc-lowered-footprints-20261011.tar.gz.007.csv), [sc-lowered-footprints-20261011.tar.gz.008.csv](sc-lowered-footprints-20261011.tar.gz.008.csv), [sc-lowered-footprints-20261011.tar.gz.009.csv](sc-lowered-footprints-20261011.tar.gz.009.csv), [sc-lowered-footprints-20261011.tar.gz.010.csv](sc-lowered-footprints-20261011.tar.gz.010.csv), [sc-lowered-footprints-20261011.tar.gz.011.csv](sc-lowered-footprints-20261011.tar.gz.011.csv), [sc-lowered-footprints-20261011.tar.gz.012.csv](sc-lowered-footprints-20261011.tar.gz.012.csv), [sc-lowered-footprints-20261011.tar.gz.013.csv](sc-lowered-footprints-20261011.tar.gz.013.csv), [sc-lowered-footprints-20261011.tar.gz.014.csv](sc-lowered-footprints-20261011.tar.gz.014.csv), [sc-lowered-footprints-20261011.tar.gz.015.csv](sc-lowered-footprints-20261011.tar.gz.015.csv).

@@ -4,23 +4,23 @@ A register name alone does not define an LLVM register intrinsic's width. Assign
 
 ## What happened
 
-On 2026-10-05, 7f9356dc reproduced four incorrect mixed-width records. The C++ inventory began reading the actual result/value type and kept unsupported widths visible as register_width_requires_binding without an encoding or descriptor. Six host tests passed; all fourteen canonical outputs, including 4,615 all-i64 intrinsic sites, remained byte-identical. No fresh KVM or full canonical load ran and no root gained. Raw: results/q-kop-register-width-20261005/. [Whole width-binding record](https://github.com/eunomia-bpf/ebpfos/blob/7f9356dc/experiments/p-planner/kop-opcodes/STATUS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/7f9356dc).
+On 2026-10-05, 7f9356dc reproduced four incorrect mixed-width records. The C++ inventory began reading the actual result/value type and kept unsupported widths visible as register_width_requires_binding without an encoding or descriptor. Six host tests passed; all fourteen canonical outputs, including 4,615 all-i64 intrinsic sites, remained byte-identical. No fresh KVM or full canonical load ran and no root gained. Raw: results/q-kop-register-width-20261005/. [Whole width-binding record](https://github.com/eunomia-bpf/ebpfos/blob/7f9356dc/archive/experiments/p-planner/kop-opcodes/STATUS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/7f9356dc).
 
 ## Root cause
 
-The report identifies a whole-register encoding assigned without checking LLVM value width. Inference: a reviewed register spelling was treated as a complete operation contract. [Whole width-binding record](https://github.com/eunomia-bpf/ebpfos/blob/7f9356dc/experiments/p-planner/kop-opcodes/STATUS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/7f9356dc).
+The report identifies a whole-register encoding assigned without checking LLVM value width. Inference: a reviewed register spelling was treated as a complete operation contract. [Whole width-binding record](https://github.com/eunomia-bpf/ebpfos/blob/7f9356dc/archive/experiments/p-planner/kop-opcodes/STATUS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/7f9356dc).
 
 ## Options and trade-offs
 
-Reading actual value widths is small compiler effort and preserves source meaning. Supporting further widths requires explicit architectural/subregister semantics; truncating or extending without that contract is unsound. Leaving unsupported forms unresolved reduces coverage while keeping stock load claims honest. This fits today's generic operand-aware MC lifting and exact KOperations, with no measured runtime cost change. [Whole width-binding record](https://github.com/eunomia-bpf/ebpfos/blob/7f9356dc/experiments/p-planner/kop-opcodes/STATUS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/7f9356dc).
+Reading actual value widths is small compiler effort and preserves source meaning. Supporting further widths requires explicit architectural/subregister semantics; truncating or extending without that contract is unsound. Leaving unsupported forms unresolved reduces coverage while keeping stock load claims honest. This fits today's generic operand-aware MC lifting and exact KOperations, with no measured runtime cost change. [Whole width-binding record](https://github.com/eunomia-bpf/ebpfos/blob/7f9356dc/archive/experiments/p-planner/kop-opcodes/STATUS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/7f9356dc).
 
 ## Decision and rule location
 
-Only the reviewed i64 ABI received that encoding; other widths remained unbound. [Design Compilation and KOperations](../../docs/design.md) owns exact widths, and [register-intrinsic metadata](register-intrinsic-metadata.md) records the separate metadata-shape crash. Broader width support remains **open**. [Whole width-binding record](https://github.com/eunomia-bpf/ebpfos/blob/7f9356dc/experiments/p-planner/kop-opcodes/STATUS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/7f9356dc).
+Only the reviewed i64 ABI received that encoding; other widths remained unbound. [Design Compilation and KOperations](../../docs/design.md) owns exact widths, and [register-intrinsic metadata](register-intrinsic-metadata.md) records the separate metadata-shape crash. Broader width support remains **open**. [Whole width-binding record](https://github.com/eunomia-bpf/ebpfos/blob/7f9356dc/archive/experiments/p-planner/kop-opcodes/STATUS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/7f9356dc).
 
 ## Notice it early
 
-Use mixed i32/i64/i128 read and write intrinsic fixtures. Inspect actual LLVM result/value types and retain unresolved records instead of assigning a plausible whole-register opcode. [Whole width-binding record](https://github.com/eunomia-bpf/ebpfos/blob/7f9356dc/experiments/p-planner/kop-opcodes/STATUS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/7f9356dc).
+Use mixed i32/i64/i128 read and write intrinsic fixtures. Inspect actual LLVM result/value types and retain unresolved records instead of assigning a plausible whole-register opcode. [Whole width-binding record](https://github.com/eunomia-bpf/ebpfos/blob/7f9356dc/archive/experiments/p-planner/kop-opcodes/STATUS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/7f9356dc).
 
 ## Signed status through a wide shift, 2026-10-13
 

@@ -4,9 +4,9 @@ A verifier report can retain a rejection verdict while losing its actual cause. 
 
 ## What happened
 
-On 2026-10-10 [74668b54](https://github.com/eunomia-bpf/ebpfos/commit/74668b54) recovered `map_lsapic_id`'s terminal **`R0 !read_ok`** at instruction 17, EXIT on its NULL-argument path, from the completed `wk-20261010T001808Z` load. The frozen row recorded a rejection with an empty message and `no_diagnostic`; the [53-loss CSV](../../experiments/u-imports/wk-001808-losses.csv) preserves both that row and recovered message, class and instruction. The original verifier member remains identified as `results/wk-cache/records/51/518cab81053cacfcdfb94eba107ac6485af723fdb7d73cb1b7f34ce2ff6816c2.zip:verifier`.
+On 2026-10-10 [74668b54](https://github.com/eunomia-bpf/ebpfos/commit/74668b54) recovered `map_lsapic_id`'s terminal **`R0 !read_ok`** at instruction 17, EXIT on its NULL-argument path, from the completed `wk-20261010T001808Z` load. The frozen row recorded a rejection with an empty message and `no_diagnostic`; the [53-loss CSV](../archive/experiments/u-imports/wk-001808-losses.csv) preserves both that row and recovered message, class and instruction. The original verifier member remains identified as `results/wk-cache/records/51/518cab81053cacfcdfb94eba107ac6485af723fdb7d73cb1b7f34ce2ff6816c2.zip:verifier`.
 
-The [U analysis](../../experiments/u-imports/STATUS.md) records 49 passing host report tests. The [regression](../../tools/eval/whole_image/test_batch.py) covers the named body, its preceding optional `UNKNOWN` argument-description note and an unreadable call-input register. No guest control was rerun for this extraction, and no admission count changed.
+The [U analysis](../archive/experiments/u-imports/STATUS.md) records 49 passing host report tests. The [regression](../../tools/eval/whole_image/test_batch.py) covers the named body, its preceding optional `UNKNOWN` argument-description note and an unreadable call-input register. No guest control was rerun for this extraction, and no admission count changed.
 
 ## Root cause
 

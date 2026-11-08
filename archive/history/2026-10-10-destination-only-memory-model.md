@@ -13,7 +13,7 @@ without an operator wait on checked image-wide facts and construction/publicatio
 Canonical LRU currently rejects on its nullable destination; hlist/rbtree and
 typed CPU-storage gaps remain. No source checks are inserted into canonical IR,
 and no product rule or WK gain is claimed.
-[All current verdicts and CSV](../../experiments/u-imports/typed-store-nullable-destination-20261010.md).
+[All current verdicts and CSV](../archive/experiments/u-imports/typed-store-nullable-destination-20261010.md).
 
 The matrix below is the earlier destination-only candidate, historical only.
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-machine-module-20261002.tar.gz`. Run date 20
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/module-machine/summary.md](../../../docs/history/retired-experiments/p-planner/module-machine/summary.md):
+From [docs/history/retired-archive/experiments/p-planner/module-machine/summary.md](../../../docs/history/retired-archive/experiments/p-planner/module-machine/summary.md):
 
 > U's root-directory + `lib/` + `kernel/locking/` cut retained 240 executable
 > module-assembly sites in ten components. P decoded U's

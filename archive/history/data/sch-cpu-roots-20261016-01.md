@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sch-cpu-roots-20261016-01`. Run date 2026-10-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sch-file-link/cpu-instance-nulls-20261016/analysis.md](../../../experiments/sch-file-link/cpu-instance-nulls-20261016/analysis.md):
+From [archive/experiments/sch-file-link/cpu-instance-nulls-20261016/analysis.md](../../archive/experiments/sch-file-link/cpu-instance-nulls-20261016/analysis.md):
 
 > Two owned four-CPU/2GB KVM boots offer the exact preceding276 bindings plus the
 > two core candidates. Both admit, link in place and restore277; `update_rq_clock`

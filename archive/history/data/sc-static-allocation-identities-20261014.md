@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-static-allocation-identities-20261014`. Run
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/STATIC-ALLOCATION-IDENTITIES-20261014.md](../../../experiments/sc-static-calls/STATIC-ALLOCATION-IDENTITIES-20261014.md):
+From [archive/experiments/sc-static-calls/STATIC-ALLOCATION-IDENTITIES-20261014.md](../../archive/experiments/sc-static-calls/STATIC-ALLOCATION-IDENTITIES-20261014.md):
 
 > Paired compilation uses identical selected WK prepared units and all 37
 > bodies, frozen compiler sources `837c1a95f673` plus this rule, and WK's recorded

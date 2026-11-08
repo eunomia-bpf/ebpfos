@@ -35,7 +35,7 @@ Compare the original fixture record count and IDs with the invocations and outpu
 
 ## Two owner loads shared a verifier-log name, October 13
 
-The [RT owner-abort analysis/CSVs](../../experiments/rt-component-runtime/owner-abort-analysis.md)
+The [RT owner-abort analysis/CSVs](../archive/experiments/rt-component-runtime/owner-abort-analysis.md)
 loads a rejected candidate and its fresh retry in the same trial and version
 slot. Both wrote `owner-code-<trial>-<slot>-verifier.log`. The first primary
 native/eBPF pair completed correctly, with seventeen distinct program IDs and
@@ -67,7 +67,7 @@ overwrite its existing contents.
 
 ## Repeated scoped-load transport name, October 14
 
-The [tagged-record read pair/CSV](../../experiments/sc-static-calls/TAGGED-RECORD-READS-20261014.md)
+The [tagged-record read pair/CSV](../archive/experiments/sc-static-calls/TAGGED-RECORD-READS-20261014.md)
 reuses one guest-output name for its initial two-control load and final five
 loads. The first control transports are overwritten and unavailable; only
 final five triplets receive execution credit. The replay script now adds an
@@ -78,7 +78,7 @@ exclusion remain in `results/sc-described-pointer-reads-20261014/`.
 
 The October15 [scheduler native-context fallback](../experiments/proto/archive/native-abi/sched-native-context-subset/analysis.md) reused the fixed context-guest/fs work path for its second control. mkdir refused before KVM, preserving the earlier guest. Keep a distinct outer work directory per attempt even when the inner output label stays constant. The stopped attempt remains native-context-02 in results/proto-sched-native-context-subset-20261015-01/; later positive/negative guests use independent work roots.
 
-The October27 [RT pidfd/public-data follow-up and attempts CSV](../experiments/rt-linking/pidfs-data-20261027/analysis.md)
+The October27 [RT pidfd/public-data follow-up and attempts CSV](../archive/experiments/rt-linking/pidfs-data-20261027/analysis.md)
 repeats that fresh-workspace collision after strengthening a successful client:
 the second pidfd_open now occurs after clearing selection. Reusing the earlier
 library guest work root raises FileExistsError in fs directory creation before

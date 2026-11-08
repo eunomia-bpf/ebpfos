@@ -99,7 +99,7 @@ from successful-tail behavior and from source-length claims.
 [fault semantics](fault-semantics.md),
 [store events versus final values](store-event-versus-final-value.md).
 
-The October 12 [native-window selection/CSV](../../experiments/sc-static-calls/NATIVE-USER-WINDOW-20261012.md)
+The October 12 [native-window selection/CSV](../archive/experiments/sc-static-calls/NATIVE-USER-WINDOW-20261012.md)
 checks the stock alternatives before registration. `bpf_copy_from_user_str`
 copies at most `dst__sz-1`, forces NUL and returns length including NUL;
 the original `strncpy_from_user` returns length excluding NUL or the full

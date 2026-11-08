@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-busybox-cmpxchg64-20261003.tar.gz`. Run date
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/BUSYBOX-CMPXCHG64.md](../../../experiments/u-imports/BUSYBOX-CMPXCHG64.md):
+From [archive/experiments/u-imports/BUSYBOX-CMPXCHG64.md](../../archive/experiments/u-imports/BUSYBOX-CMPXCHG64.md):
 
 > Only `try_release_thread_stack_to_cache` changes status. It emits BPF but
 > the guest verifier rejects `atomic64_cmpxchg`: the typed

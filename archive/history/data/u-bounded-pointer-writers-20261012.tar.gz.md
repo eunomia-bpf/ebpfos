@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-bounded-pointer-writers-20261012.tar.gz`. Ru
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/bounded-pointer-writers-20261012.md](../../../experiments/u-imports/bounded-pointer-writers-20261012.md):
+From [archive/experiments/u-imports/bounded-pointer-writers-20261012.md](../../archive/experiments/u-imports/bounded-pointer-writers-20261012.md):
 
 > Raw `results/u-bounded-pointer-writers-20261012/` retains compressed build
 > logs, original load logs, both guest outputs and `source-and-products.tar.gz`.

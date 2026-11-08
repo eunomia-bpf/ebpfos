@@ -196,7 +196,7 @@ The test does not claim shared publication, DMA, allocation/free, locking,
 arbitrary sizes or cross-component pointer lifetime.
 
 Admission and execution results are recorded in
-[`KFIFO-LINEAR-CLOSURES.md`](../../experiments/u-imports/KFIFO-LINEAR-CLOSURES.md).
+[`KFIFO-LINEAR-CLOSURES.md`](../archive/experiments/u-imports/KFIFO-LINEAR-CLOSURES.md).
 
 Status: sixty-six scoped private write/descriptor/consumer source bodies pass,
 including the two inlined queue-body diagnostics; general shared-object
@@ -236,7 +236,7 @@ hit the unchanged stock budget. XOR difference observations preserve those
 checks while reducing verifier paths; the source bodies are unchanged.
 Shared RNG locks, entropy acquisition, per-CPU state, public entry contexts
 and arbitrary lengths remain open.
-[Result](../../experiments/u-imports/KEY-ERASURE-CLOSURES.md).
+[Result](../archive/experiments/u-imports/KEY-ERASURE-CLOSURES.md).
 
 ## Packed bitfield writes
 
@@ -274,7 +274,7 @@ four-vCPU KVM arms on 1,024 identical pairs, with fresh canonical admission.
 Two bodies are new configured-image proofs; the button decoder repeats V's
 earlier proof. This is packet decoding, not mouse-device construction,
 ownership transfer, shared field authority or full driver operation.
-[Result and reproduction](../../experiments/u-imports/MASKED-WRITE-CLOSURES.md).
+[Result and reproduction](../archive/experiments/u-imports/MASKED-WRITE-CLOSURES.md).
 
 ## Flexible bitmap tail and accounting closure
 
@@ -296,7 +296,7 @@ zero/all-one bitmap. Populate/depopulate and the inverse order restore both
 the bitmap and the counters; isolated chunks leave the global empty-page
 counter unchanged. All four bodies are loaded FUNC BTF records and pass a
 fresh canonical stock load. Separate four-vCPU KVM arms match 1,024 pairs.
-[Result](../../experiments/u-imports/POPULATION-CLOSURES.md).
+[Result](../archive/experiments/u-imports/POPULATION-CLOSURES.md).
 
 This is bookkeeping in a private, unreserved, single-caller context. The
 source reserved-chunk comparison remains, but the fixture retains the NULL
@@ -331,7 +331,7 @@ storage, rather than a declared field name, makes these stores writable.
 Both operation orders restore the initial state; separate native/eBPF
 four-vCPU guests compare intermediate/full post-state, every untouched inode
 byte and guards on 1,024 cases. All three complete bodies are stock admitted.
-[Result and reproduction](../../experiments/u-imports/INODE-COUNT-CLOSURES.md).
+[Result and reproduction](../archive/experiments/u-imports/INODE-COUNT-CLOSURES.md).
 This does not prove shared inode locking, object lifetime or ownership.
 The locking getter's separate closure is not admitted by this pilot.
 
@@ -343,7 +343,7 @@ original large-file error path match across 1,024 separate native/eBPF KVM
 cases; every unrelated byte stays unchanged. All three complete bodies pass
 canonical stock admission. This does not establish live file lifetime,
 shared authority or valid arbitrary stream-file states.
-[Result](../../experiments/u-imports/FILE-MODE-CLOSURES.md).
+[Result](../archive/experiments/u-imports/FILE-MODE-CLOSURES.md).
 
 ## Compiler and compiled runtime
 
@@ -411,7 +411,7 @@ admission analyzes 6,430 instructions under unchanged stock limits. Eighteen
 subobject/zero-storage controls, eight placement controls, 76 prior write
 controls and eleven global-write controls pass. Lock acquisition, ownership
 transfer, shared authority and arbitrary entry-context admission remain open.
-[Evidence and reproduction](../../experiments/u-imports/QUEUE-INIT-CLOSURES.md).
+[Evidence and reproduction](../archive/experiments/u-imports/QUEUE-INIT-CLOSURES.md).
 
 ### Defined source globals: pilot design
 
@@ -450,7 +450,7 @@ subset. Five original global stores are recorded in
 offset/width. The report uses `type=global` and `argument=-1`; argument-field
 and private-stack records retain their existing formats. Global writes that
 need pointer publication, union interpretation or dynamic extents remain
-unsupported. [Result and reproducer](../../experiments/u-imports/GLOBAL-LOAD-CLOSURES.md).
+unsupported. [Result and reproducer](../archive/experiments/u-imports/GLOBAL-LOAD-CLOSURES.md).
 
 The C++ [write analysis](../../tools/componentizer/idioms/write_contract.cpp)
 derives each function's scalar write set from LLVM stores and matching source
@@ -543,7 +543,7 @@ The canonical verifier analyzes 16,452 instructions (unchanged 1,000,000
 limit), retaining all three source bodies and the driver in loaded BTF.
 L1 adds no operation for this private RAM subset. Shared global authority,
 run-queue construction/lifetime and scheduler locking are still unproven.
-[Result and reproduction](../../experiments/u-imports/LOAD-TICK-CLOSURES.md).
+[Result and reproduction](../archive/experiments/u-imports/LOAD-TICK-CLOSURES.md).
 
 ### Folding and exporting the same private instance: pilot design
 
@@ -578,7 +578,7 @@ distinct source proofs; the other bodies are repeated controls. None of the
 three new bodies occurs in the historical BusyBox trace; all have matching
 configured-image function symbols. This is not a general constructor,
 arbitrary entry-context or whole scheduler proof.
-[Result and reproduction](../../experiments/u-imports/LOAD-EXPORT-CLOSURES.md).
+[Result and reproduction](../archive/experiments/u-imports/LOAD-EXPORT-CLOSURES.md).
 
 ### Private pointer clearing
 
@@ -733,7 +733,7 @@ The first attempt retained unrelated whole-kernel file assembly and stopped
 before codegen. The C++ data report plus ordinary LLVM extraction retains
 selected bodies and initializers; source inline assembly and unresolved calls
 remain visible. The three selected RTC bodies contain neither.
-[Result and reproduction](../../experiments/u-imports/RTC-WRITE-CLOSURES.md).
+[Result and reproduction](../archive/experiments/u-imports/RTC-WRITE-CLOSURES.md).
 
 For the buffer subset, caller-context verification must also establish the
 full allocation extent and the round/loop bounds. The footprint report does
@@ -775,7 +775,7 @@ negative sub-seconds, signed timestamp extremes, every calendar byte, padding
 and guards. The callee was already counted; the wrapper adds one distinct
 source body. The missing-FUNC fallback describes only its private result
 storage; it grants no contract to other arguments. Seventy-four host contract
-controls pass. [Result and reproduction](../../experiments/u-imports/RTC-RETURN-CLOSURES.md).
+controls pass. [Result and reproduction](../archive/experiments/u-imports/RTC-RETURN-CLOSURES.md).
 
 ## Private VMA protection update: pilot design
 
@@ -812,7 +812,7 @@ The two helpers repeat V's earlier proofs; only the writer adds new credit.
 The production pass now invokes the existing MC private bit-update lowering,
 whose memory-order/escape exclusions are retained. Seventy-six write-contract
 controls and the production lifter's 24,192 host comparisons/seven unsupported
-controls pass. [Result and reproduction](../../experiments/u-imports/VMA-PROTECTION-CLOSURES.md).
+controls pass. [Result and reproduction](../archive/experiments/u-imports/VMA-PROTECTION-CLOSURES.md).
 
 ## Closure pilots — 2026-10-07
 
@@ -876,8 +876,8 @@ post-removal kernel `29b9b93fd`, with `CONFIG_NET=y` for syscall test-run;
 source layouts come from the canonical image, not the test-bed ABI.
 Raw: `results/u-field-closures-20261007/` (initial rejection), `final/`
 (successful final-artifact run). Images and IR stay in `.build/`.
-[Reproducer and limits](../../experiments/u-imports/WRITE-CLOSURES.md).
-[Buffer closure evidence](../../experiments/u-imports/BUFFER-CLOSURES.md)
+[Reproducer and limits](../archive/experiments/u-imports/WRITE-CLOSURES.md).
+[Buffer closure evidence](../archive/experiments/u-imports/BUFFER-CLOSURES.md)
 is in `results/u-buffer-closures-20261007/`.
 All-eBPF boot, broad rollout and shared-object authority remain untested.
 
@@ -897,7 +897,7 @@ ChaCha buffer pilot still matches all 1,024 cases. Thirty-one host contract
 cases pass, including wider integer elements, gapped strides, fixed copies,
 unknown extents and void-buffer refusal. This is one additional scoped source
 function, not general shared-field authority or a rollout.
-[HChaCha evidence and reproducer](../../experiments/u-imports/HCHACHA-CLOSURES.md).
+[HChaCha evidence and reproducer](../archive/experiments/u-imports/HCHACHA-CLOSURES.md).
 
 The min/max pilot links three intact source bodies and the compiled fixture
 entry, with no external implementation. Ordinary LLVM integer stores that
@@ -910,7 +910,7 @@ Execution uses the separate `e5604910b` test bed. All 41 host contract cases
 pass; the original two scalar writers still match their 1,024 cases. Partial
 leaves, padding, pointers, unions, bitfields and multi-field atomics remain
 refused. This adds three scoped source bodies, not shared-object authority.
-[Min/max evidence and reproducer](../../experiments/u-imports/MINMAX-CLOSURES.md).
+[Min/max evidence and reproducer](../archive/experiments/u-imports/MINMAX-CLOSURES.md).
 
 The pointer-clear pilot links both intact source bodies with private stack
 construction/borrow fixtures. Separate four-vCPU native/BPF guests match all
@@ -921,7 +921,7 @@ stock load, with all three source/driver BTF function records retained:
 separate `e5604910b` test bed. All 53 host contract controls pass. This adds
 two scoped source bodies; owned-reference release, publication and general
 shared-field authority remain open.
-[Pointer-clear evidence and reproducer](../../experiments/u-imports/NULL-WRITE-CLOSURES.md).
+[Pointer-clear evidence and reproducer](../archive/experiments/u-imports/NULL-WRITE-CLOSURES.md).
 
 The descriptor lifecycle pilot constructs private state through the compiled
 `bpf_dynptr_init` export, sets and reads its read-only flag through two compiled
@@ -935,7 +935,7 @@ The exact object also passes fresh canonical admission: 332 analyzed
 instructions, five JIT subprograms. Sixty-two host contract controls pass,
 including incompatible pointees, integer/offset-derived pointers and raw
 byte/local publication refusals. No owned reference or shared slot is granted.
-[Lifecycle evidence and reproducer](../../experiments/u-imports/BORROW-WRITE-CLOSURES.md).
+[Lifecycle evidence and reproducer](../archive/experiments/u-imports/BORROW-WRITE-CLOSURES.md).
 
 The clone pilot links six original source bodies, including constructor,
 read-only setter and clearing controls. Separate four-vCPU native/BPF guests
@@ -946,7 +946,7 @@ freeing or changing its private payload. NULL cloning returns the original
 error and clears a previously constructed destination. This adds three
 scoped bodies using the existing compiler, not a general pointer-copy or
 ownership lowering.
-[Clone evidence and reproducer](../../experiments/u-imports/CLONE-WRITE-CLOSURES.md).
+[Clone evidence and reproducer](../archive/experiments/u-imports/CLONE-WRITE-CLOSURES.md).
 
 ## Private time outputs: pilot design
 
@@ -980,7 +980,7 @@ loaded BTF (three JIT subprograms, 2,024 bytes); canonical admission analyzes
 and calendar-range controls pass, all output/padding bytes match, and guards
 and the unselected object remain unchanged. This adds two scoped bodies, not
 general clock state or arbitrary-input loop coverage.
-[Evidence and reproducer](../../experiments/u-imports/TIME-WRITE-CLOSURES.md).
+[Evidence and reproducer](../archive/experiments/u-imports/TIME-WRITE-CLOSURES.md).
 
 ## Argument-dependent integer buffers
 
@@ -1026,7 +1026,7 @@ native case is executed. The private fixture covers all bit counts 0–256,
 both call orders and four alias modes, comparing the full 144-byte state and
 intermediate destination words. These are caller-context proofs, not an
 arbitrary-size, shared-ownership or synchronization result.
-[Evidence and reproducer](../../experiments/u-imports/BITMAP-WRITE-CLOSURES.md).
+[Evidence and reproducer](../archive/experiments/u-imports/BITMAP-WRITE-CLOSURES.md).
 
 ### Bitmap range writes: pilot design
 
@@ -1070,7 +1070,7 @@ cases, 760 word crossings and four ranges ending at bit 256; repeated set or
 clear is identical in every case. All 96 final buffer/guard bytes and the
 intermediate words match. Five new attribution controls include advancing
 PHIs and refusal of loaded, mixed and rootless cyclic pointer graphs.
-[Evidence and reproducer](../../experiments/u-imports/BITMAP-RANGE-CLOSURES.md).
+[Evidence and reproducer](../archive/experiments/u-imports/BITMAP-RANGE-CLOSURES.md).
 
 ### Argument-sized clearing: pilot design
 
@@ -1115,7 +1115,7 @@ alternative latch equality, so no assumed equality, rewritten source bound or
 larger fixture allocation is used. This remains an explicit prototype, with
 no new idiom coverage or rollout. Next establish a generic, source-equivalent
 form that preserves the coupled word-index bound.
-[Failure evidence and reproducer](../../experiments/u-imports/BITMAP-SHIFT-CLOSURES.md).
+[Failure evidence and reproducer](../archive/experiments/u-imports/BITMAP-SHIFT-CLOSURES.md).
 
 ### Coupled distance/index exits: pilot design
 
@@ -1162,7 +1162,7 @@ bounds in both original/lowered arms. These bounded diagnostics support the
 induction argument; they are not a universal execution proof. Current M2 host
 tests: 271 pass. Completed scoped U bodies move 46→49, writes 42→45; no shared
 ownership, arbitrary-buffer admission, complete subsystem or boot is claimed.
-[Evidence and reproducer](../../experiments/u-imports/BITMAP-SHIFT-BOUNDS.md).
+[Evidence and reproducer](../archive/experiments/u-imports/BITMAP-SHIFT-BOUNDS.md).
 
 ### Mixed-width bitmap conversions: pilot design
 
@@ -1222,7 +1222,7 @@ private write bodies 45→47; repeated complement earns no new credit. Arbitrary
 buffer extents, isolated subobject bounds inside map storage and shared
 ownership/context remain unproven. The pass is an explicit closed-component
 pilot, not a permission for independently callable arbitrary-buffer exports.
-[Evidence and reproducer](../../experiments/u-imports/BITMAP-ARRAY-CLOSURES.md).
+[Evidence and reproducer](../archive/experiments/u-imports/BITMAP-ARRAY-CLOSURES.md).
 
 ### Explicit void byte streams: pilot design
 
@@ -1257,7 +1257,7 @@ compiles all three bodies but is rejected at a map boundary: its remaining
 length and cursor relation is not proved by the stock verifier. Narrowing the
 pilot caller to constant windows does not establish that broader context.
 No inferred buffer permission, added bounds guard or native effect is used.
-[Evidence and reproducer](../../experiments/u-imports/BYTE-READ-CLOSURES.md).
+[Evidence and reproducer](../archive/experiments/u-imports/BYTE-READ-CLOSURES.md).
 
 ### Closed aggregate register results
 
@@ -1287,7 +1287,7 @@ loops stay; the fixture's finite value ranges are not assumed for other entries.
 The earlier map-backed operands lose nanosecond bounds and hit the stock
 instruction budget. Their failure remains a control; stack admission does
 not prove general shared-field ranges or independently callable exports.
-[Evidence and reproducer](../../experiments/u-imports/TIMESPEC-ARITHMETIC-CLOSURES.md).
+[Evidence and reproducer](../archive/experiments/u-imports/TIMESPEC-ARITHMETIC-CLOSURES.md).
 
 ### Borrowed buffer cells and minimum distances
 
@@ -1337,7 +1337,7 @@ bounds. All bytes, source indices, returned lengths and guards are compared
 with the separate native oracle. V's existing private scalar range rule
 carries statically proved constructor facts through source reloads. General
 allocation/free, shared publication, concurrent ring access and arbitrary
-element sizes remain open. [Results](../../experiments/u-imports/KFIFO-SOURCE-CLOSURES.md).
+element sizes remain open. [Results](../archive/experiments/u-imports/KFIFO-SOURCE-CLOSURES.md).
 
 ### Retaining a constructor's finite scalar correlation
 
@@ -1375,7 +1375,7 @@ allocation: previous analysis 4 compiled/0 admitted/0 running, finite transfer
 admission. The 16-byte backing still fails: the stock checker loses a split
 copy's offset/length relation. Distinct U bodies remain 65/65/65; no new general
 ownership, shared/concurrent FIFO or arbitrary-extent proof is inferred.
-[Result and failed controls](../../experiments/u-imports/KFIFO-BOUNDS-CLOSURES.md).
+[Result and failed controls](../archive/experiments/u-imports/KFIFO-BOUNDS-CLOSURES.md).
 
 ### Record headers, truncated consumption and skip
 
@@ -1405,4 +1405,4 @@ zero-length records, empty reads and skip are exercised. This proves a private
 nonaliasing borrowed-buffer protocol only. It creates no heap ownership,
 publication, lock, lifetime reference or shared/concurrent ring guarantee.
 Arbitrary extents/element sizes and independently verified public consumers
-remain open. [Result](../../experiments/u-imports/KFIFO-RECORD-CLOSURES.md).
+remain open. [Result](../archive/experiments/u-imports/KFIFO-RECORD-CLOSURES.md).

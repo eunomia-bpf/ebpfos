@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-racing-response-20261013-02`. Run date 2026
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/racing-arrivals-analysis.md](../../../experiments/rt-component-runtime/racing-arrivals-analysis.md):
+From [archive/experiments/rt-component-runtime/racing-arrivals-analysis.md](../../archive/experiments/rt-component-runtime/racing-arrivals-analysis.md):
 
 > `results/rt-racing-response-20261013-02/` extends that diagnostic to actual
 > claims. After the copied cancellation, the controller reopens the unchanged old

@@ -6,7 +6,7 @@ These related records were merged on 2026-10-27. Each section retains the origin
 <a id="llvm-debug-annotation-operand-shape--an-annotation-iterator-assumed-the-wrong-llvm-metadata-operand-kind"></a>
 # An annotation iterator assumed the wrong LLVM metadata operand kind
 
-The [October26 E result-contract comparison/CSVs](../../experiments/u-imports/loop-results-20261026/analysis.md)
+The [October26 E result-contract comparison/CSVs](../archive/experiments/u-imports/loop-results-20261026/analysis.md)
 repeats this in the new function-tag classifier. Iterating DISubprogram's typed
 annotation array asserts in the first host controls; no candidate reaches KVM.
 The corrected classifier traverses raw MDOperand tuples, accepts only the known
@@ -21,7 +21,7 @@ The October31 live-tail metadata reader repeated this assertion before guest pre
 
 LLVM debug annotations must be traversed using their actual metadata representation. A typed iterator that assumes another node kind can assert before type recovery reaches BPF codegen.
 
-The [October26 E source-contract emitter/CSVs](../../experiments/u-imports/loop-contracts-20261026/analysis.md) repeats the same assertion on DISubprogram function annotations, before its first inventory completes. Iterate raw MDOperand tuples for both inspection and copying, then rebase retained variables and instruction scopes through the shared debug helper. The final 18 source controls preserve an unrelated function annotation, an argument contract and repeated-pass behavior; the assertion and corrected builds remain under `results/u-loop-contracts-20261026/`. Five emitted fixture objects match the actual KVM-tested objects byte for byte after the final compiler repairs. No annotation supplies a pointer or termination proof.
+The [October26 E source-contract emitter/CSVs](../archive/experiments/u-imports/loop-contracts-20261026/analysis.md) repeats the same assertion on DISubprogram function annotations, before its first inventory completes. Iterate raw MDOperand tuples for both inspection and copying, then rebase retained variables and instruction scopes through the shared debug helper. The final 18 source controls preserve an unrelated function annotation, an argument contract and repeated-pass behavior; the assertion and corrected builds remain under `results/u-loop-contracts-20261026/`. Five emitted fixture objects match the actual KVM-tested objects byte for byte after the final compiler repairs. No annotation supplies a pointer or termination proof.
 
 The [October22 scalar-entry proof/CSV](../experiments/p-asm-files/scalar-entry-proof-20261022/analysis.md) repeats the typed-array assertion while removing compiler-inferred scalar tags. The corrected reader traverses raw `MDOperand` tuples and updates both retained variables and instruction debug records. Eleven controls preserve executable instructions, types, source facts and pointer annotations, and check idempotence. The original host assertion remains in `results/p-scalar-entry-proof-20261022/controls-old.log`; it supplies no KVM evidence.
 
@@ -193,7 +193,7 @@ not verifier semantics.
 
 The [October17 configured source-scope repair/CSVs](../experiments/p-asm-files/configured-source-scopes-20261017/analysis.md) repeats the DISubprogram annotation trap above:range iteration through DINodeArray asserts when Clang emits BTF declaration tags as MDTuple string pairs. Inspect the underlying tuple operands and validate the key/value strings instead. Raw host-explicit/different-config and build-annotation-consumer records retain the assertion and correction;final source controls and KVM receipts use the repaired consumer.
 
-The [RT source-protocol reader/CSV](../experiments/rt-linking/source-protocols-20261024/analysis.md) repeats this assertion when consuming spin-lock declaration tags. Iterate `getRawAnnotations()` as `MDNode` operands and check tuple strings; the corrected actual-header positive and malformed-annotation negative controls retain this case. The initial host assertion is recorded under `results/rt-source-protocols-20261024-01/initial-annotation-assertion.json.gz`.
+The [RT source-protocol reader/CSV](../archive/experiments/rt-linking/source-protocols-20261024/analysis.md) repeats this assertion when consuming spin-lock declaration tags. Iterate `getRawAnnotations()` as `MDNode` operands and check tuple strings; the corrected actual-header positive and malformed-annotation negative controls retain this case. The initial host assertion is recorded under `results/rt-source-protocols-20261024-01/initial-annotation-assertion.json.gz`.
 
 
 <a id="llvm-debug-tuple-iterator-not-random-access"></a>

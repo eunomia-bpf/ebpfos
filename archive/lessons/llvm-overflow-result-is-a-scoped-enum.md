@@ -8,13 +8,13 @@ it says nothing about Linux semantics or stock verification.
 
 On 2026-10-10, [5c5360bb](https://github.com/eunomia-bpf/ebpfos/commit/5c5360bb)
 retained the failed build and minimal controls in the
-[allocated-tail analysis and CSV](../../experiments/sc-static-calls/ALLOCATED-TAILS-20261010.md).
+[allocated-tail analysis and CSV](../archive/experiments/sc-static-calls/ALLOCATED-TAILS-20261010.md).
 The first LLVM 18 build used `ConstantRange::NeverOverflows` and failed:
 the enumerator belongs to `ConstantRange::OverflowResult`. The corrected
 qualification builds. Two minimal syntax controls retain failure/success
 verdicts independently of the product build.
 
-[Analysis and CSV](../../experiments/sc-static-calls/ALLOCATED-TAILS-20261010.md).
+[Analysis and CSV](../archive/experiments/sc-static-calls/ALLOCATED-TAILS-20261010.md).
 Raw: `results/sc-allocated-tails-20261010.tar.gz`
 (`overflow-enum-invalid.cpp`, `overflow-enum-invalid.log`,
 `overflow-enum-valid.cpp`, `toolchain-checks.json`). No execution claim.
@@ -23,7 +23,7 @@ Raw: `results/sc-allocated-tails-20261010.tar.gz`
 
 `NeverOverflows` is declared in `ConstantRange::OverflowResult`, a scoped enum,
 not directly in `ConstantRange`. The invalid and valid syntax controls isolate
-that API error from the larger compiler build. [Retained controls](../../experiments/sc-static-calls/ALLOCATED-TAILS-20261010.md).
+that API error from the larger compiler build. [Retained controls](../archive/experiments/sc-static-calls/ALLOCATED-TAILS-20261010.md).
 
 ## Options and trade-offs
 

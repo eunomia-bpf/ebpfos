@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-uniform-pointer-unions-20261014`. Run date 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/UNIFORM-POINTER-UNIONS-20261014.md](../../../experiments/sc-static-calls/UNIFORM-POINTER-UNIONS-20261014.md):
+From [archive/experiments/sc-static-calls/UNIFORM-POINTER-UNIONS-20261014.md](../../archive/experiments/sc-static-calls/UNIFORM-POINTER-UNIONS-20261014.md):
 
 > All functions, sites and control verdicts.
 > Coherent compiler base `aa9e169951f0`, LLVM 18.1.3; prepared WK blob

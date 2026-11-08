@@ -35,7 +35,7 @@ of the exact field table. An unresolved destination has `btf_id=0`; calls and
 opaque memory effects are separate unresolved rows. A fixed span outside a
 leading object does not identify that object as the enclosing write owner.
 This is input collection for option F, without field grants, pointer facts or
-an F reliance record. [Whole-image comparison and CSV](../../../experiments/u-imports/written-types-20261026/analysis.md).
+an F reliance record. [Whole-image comparison and CSV](../../../archive/experiments/u-imports/written-types-20261026/analysis.md).
 
 When an equal-sized LLVM GEP record name conflicts with an original argument's
 debug record, the type inventory withholds that inferred name, including through
@@ -45,7 +45,7 @@ Independent argument/global bindings remain available, and otherwise the write
 stays unresolved. Ordinary exact declarations retain their earlier behavior and
 their nominal-type limitations. The corrected F inventory is required before
 new type-wide permissions are requested. [Whole-source and frozen-list
-comparison](../../../experiments/u-imports/wave15-20261027/analysis.md).
+comparison](../../../archive/experiments/u-imports/wave15-20261027/analysis.md).
 
 The opt-in `effects/type_authority.cpp` candidate consumes that original
 inventory, the existing exact table and a table of requested destinations:
@@ -66,7 +66,7 @@ the same loading image's BTF. Field bounds, pointer values, qualifiers and
 modeled lifetimes remain verifier obligations. The differential contract
 still compares changes against original source effects, independently of
 this wider permission. The default compiler and linker do not invoke this
-candidate pending whole-image gain. [KVM, source and frozen-list CSVs](../../../experiments/u-imports/type-authority-20261026/analysis.md).
+candidate pending whole-image gain. [KVM, source and frozen-list CSVs](../../../archive/experiments/u-imports/type-authority-20261026/analysis.md).
 
 `load.tsv` combines scalar and full-width pointer destinations, including
 precise original struct-global fields. Fixed-array indices enumerate only
@@ -74,14 +74,14 @@ the source array's member spans, even without an LLVM `inbounds` flag; L1
 still checks actual offsets and values. Unknown extents, erased roots,
 unions, partial pointer writes and bulk stores grant nothing. No source guard,
 mask, storage replacement or non-null promotion is emitted.
-[Focused product-adapter replay and key data](../../../experiments/u-imports/load-authority-20261011.md).
+[Focused product-adapter replay and key data](../../../archive/experiments/u-imports/load-authority-20261011.md).
 
 Decoded 1/2/4/8-byte memory-destination MOVs also contribute before assembly
 lowering, using the instruction lowerer's own read-only operand query.
 Source per-CPU members use the original whole area's type and member offset,
 matching their lowered destination. C typedef aliases compare through their
 underlying layouts while qualifiers and pointer tags retain their checks.
-[Source-write group and differential records](../../../experiments/u-imports/source-cpu-write-authority-20261014/analysis.md).
+[Source-write group and differential records](../../../archive/experiments/u-imports/source-cpu-write-authority-20261014/analysis.md).
 
 An outlined worker may also retain an explicit aggregate GEP after its pointer
 passes through an erased capture frame. For loading declarations only, match
@@ -92,7 +92,7 @@ remain unresolved. The active worker owns the row; no caller permission is
 copied. Known symbols, including symbol arms of joins, retain their independent
 native VAR, allocation and mutability checks. This supplies no pointer capability,
 all-writer closure or read fact.
-[Complete storage-group comparison and controls](../../../experiments/u-imports/source-access-authority-20261017/analysis.md).
+[Complete storage-group comparison and controls](../../../archive/experiments/u-imports/source-access-authority-20261017/analysis.md).
 
 Direct argument fields and exact loaded pointer-field chains are supported.
 No pointer trust, nullability, ownership or lifetime is invented. Pointer
@@ -109,14 +109,14 @@ record padding, crossed struct members and alternate union representations
 do not gain this permission. This describes the exact source write only.
 The all-writer facts and instruction-width lowering keep their existing
 single-element checks.
-[Scalar-array writer group and controls](../../../experiments/u-imports/scalar-array-writers-20261015/analysis.md).
+[Scalar-array writer group and controls](../../../archive/experiments/u-imports/scalar-array-writers-20261015/analysis.md).
 The load table also recognizes a scalar span common to every complete union
 alternative, even when those alternatives contain pointers elsewhere. Every
 alternative must describe the entire span as scalar; overlapping pointers,
 padding, short alternatives and unknown layouts refuse. This selects no
 active union member and changes no all-writer, stored-value or pointer facts.
-[Common-union writer group and controls](../../../experiments/u-imports/union-scalar-writers-20261015/analysis.md).
-[Landed control and messages](../../../experiments/u-imports/typed-store-landing-20261010.md)
+[Common-union writer group and controls](../../../archive/experiments/u-imports/union-scalar-writers-20261015/analysis.md).
+[Landed control and messages](../../../archive/experiments/u-imports/typed-store-landing-20261010.md)
 exercise actual global contracts and final function ownership; the eight host
 binding checks are diagnostics, separate from the KVM matrix.
 
@@ -156,7 +156,7 @@ The compiler must prove every signed index lies in its source array; an
 per declaring field, while the diagnostic pointer table retains each possible
 destination span. Unknown indices and partial pointer writes remain unknown
 writers. Scalar/loading permissions and executable instructions are unchanged.
-[Bounded-writer controls and CSV](../../../experiments/u-imports/bounded-pointer-writers-20261012.md).
+[Bounded-writer controls and CSV](../../../archive/experiments/u-imports/bounded-pointer-writers-20261012.md).
 `integer_addresses` counts resolved integer-origin writes/initializers,
 including mixed pointer joins and GEP/freeze propagation. Nonzero metadata on
 an unproved load or call supplies no source-pointee candidate. The emitted
@@ -184,8 +184,8 @@ on a loaded field/global or formal. An ordinary record type cannot identify
 the selected destination. Unresolved bases remain unknown writers. This role
 does not establish the CPU instance, NULL, executable index or lifetime; the
 existing verifier checks still apply to each actual selection and write.
-[Control and whole-image analysis](../../../experiments/u-imports/pointer-field-facts-20261010.md).
-[SSA-origin correction and focused core checks](../../../experiments/u-imports/pointer-origins-20261010.md).
+[Control and whole-image analysis](../../../archive/experiments/u-imports/pointer-field-facts-20261010.md).
+[SSA-origin correction and focused core checks](../../../archive/experiments/u-imports/pointer-origins-20261010.md).
 
 Stores and normal-return address facts use the same source proof as argument
 contracts: actual dominating NULL branch edges, bounded object addresses,
@@ -197,7 +197,7 @@ Add `--complete-image` only for the complete source image; otherwise caller
 closure is limited to private definitions. Physical calls and unresolved
 machine writers remain accounted. `FIELD_NONNULL_SOURCE` reports argument
 facts and fixed-point rounds, without changing effective field nullability.
-[Shared source proof, counterexample and CSV](../../../experiments/u-imports/field-source-nonnull-20261012.md).
+[Shared source proof, counterexample and CSV](../../../archive/experiments/u-imports/field-source-nonnull-20261012.md).
 
 ## Construction values at normal return
 
@@ -218,7 +218,7 @@ integer versus unknown origin. No row establishes a pointee or live reference.
 These are sequential construction obligations, conditional on exclusive object
 access; all callers, writers, publication/escape and lifetime still need checks.
 The existing authority/nullability tables stay unchanged, and `read_promotion`
-is always zero. [Core results and CSV](../../../experiments/u-imports/constructor-postconditions-20261012.md).
+is always zero. [Core results and CSV](../../../archive/experiments/u-imports/constructor-postconditions-20261012.md).
 
 `--construction-calls FILE` instantiates those values at actual direct calls,
 independently of `--postconditions`. Caller BasicAA distinguishes fixed stack
@@ -227,7 +227,7 @@ Rows retain both source/canonical field identities, caller/location, known
 storage, normal returns and source/NULL/integer/unknown value classes. Opaque
 allocations and loaded roots remain unresolved. The input IR and default
 tables remain unchanged; no row supplies a pointee, publication, lifetime,
-concurrent stability or reader fact. [Rule, core counterexample and CSV](../../../experiments/u-imports/construction-calls-20261012.md).
+concurrent stability or reader fact. [Rule, core counterexample and CSV](../../../archive/experiments/u-imports/construction-calls-20261012.md).
 
 After typed-global publication, `ebpfos.typed.object` formals can retain
 pointer-role annotations while unused physical formals lose their original

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-cpu-pointer-stores-20261011`. Run date 2026-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/cpu-pointer-stores-20261011.md](../../../experiments/u-imports/cpu-pointer-stores-20261011.md):
+From [archive/experiments/u-imports/cpu-pointer-stores-20261011.md](../../archive/experiments/u-imports/cpu-pointer-stores-20261011.md):
 
 > Raw `results/u-cpu-pointer-stores-20261011/` retains compressed source,
 > commands, compiler logs and complete guests. The first harness reads across

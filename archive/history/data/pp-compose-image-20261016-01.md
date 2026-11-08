@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-compose-image-20261016-01`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/compose-analysis.md](../../../experiments/pp-process-versions/compose-analysis.md):
+From [archive/experiments/pp-process-versions/compose-analysis.md](../../archive/experiments/pp-process-versions/compose-analysis.md):
 
 > The focused image build at `results/pp-compose-image-20261016-01/` changes the
 > cold view service and adds its prototype. All74,648 original BTF records remain

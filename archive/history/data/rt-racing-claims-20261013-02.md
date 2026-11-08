@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-racing-claims-20261013-02`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/racing-claims-analysis.md](../../../experiments/rt-component-runtime/racing-claims-analysis.md):
+From [archive/experiments/rt-component-runtime/racing-claims-analysis.md](../../archive/experiments/rt-component-runtime/racing-claims-analysis.md):
 
 > ## Execution and differential comparison
 >

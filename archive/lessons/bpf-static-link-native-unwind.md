@@ -20,14 +20,14 @@ No bytecode, verifier rule, source exception path or instruction budget is
 rewritten. LLVM 18/C++17 lacks `std::string::starts_with`; the initial repair's
 host compile failure is retained in run `-02`, then fixed with `rfind`.
 
-[The analysis and extract](../../experiments/rt-component-runtime/direct-analysis.md)
+[The analysis and extract](../archive/experiments/rt-component-runtime/direct-analysis.md)
 record subsequent successful linking, full verifier closure admission and
 16,384 state/return comparisons against Linux in separate KVM guests.
 Static publication copies callee bodies into each caller program's JIT
 closure. It supplies no independently loaded call target or dynamic update
 mechanism; affected callers still need replacement together.
 
-The [October 14 inode/deletion group](../../experiments/rt-component-runtime/dentry-group-analysis.md)
+The [October 14 inode/deletion group](../archive/experiments/rt-component-runtime/dentry-group-analysis.md)
 recurs with compiler-generated helpers that lack `nounwind`. Removing `uwtable`
 alone leaves native `.eh_frame`/`.debug_frame` records, and ordinary static ELF
 linking refuses again. BPF preparation now applies the target's no-exception

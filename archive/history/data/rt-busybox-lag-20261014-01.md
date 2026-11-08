@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-busybox-lag-20261014-01`. Run date 2026-10-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/sigabi-analysis.md](../../../experiments/rt-component-runtime/native-entry/sigabi-analysis.md):
+From [archive/experiments/rt-component-runtime/native-entry/sigabi-analysis.md](../../archive/experiments/rt-component-runtime/native-entry/sigabi-analysis.md):
 
 > The native guest in `results/rt-busybox-lag-20261014-01/` stops before any
 > replacement: libbpf cannot find a BTF FUNC for `entity_lag` and returns ESRCH.

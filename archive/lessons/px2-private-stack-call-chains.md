@@ -40,7 +40,7 @@ Measure emitted reachable frames and test the same chain with and without a visi
 
 ## Compiled runtime publication frames, 2026-10-14
 
-The [resumable BusyBox runtime check/CSVs](../../experiments/rt-component-runtime/native-entry/stepped-analysis.md)
+The [resumable BusyBox runtime check/CSVs](../archive/experiments/rt-component-runtime/native-entry/stepped-analysis.md)
 reaches a real combined-frame refusal in
 `results/rt-stepped-publication-20261014-02/`: three reachable calls total
 624 bytes. LLVM inlined the single-entry update's `union bpf_attr` into the

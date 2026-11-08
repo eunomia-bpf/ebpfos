@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-record-view-effects-20261013`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/RECORD-VIEW-EFFECTS-20261013.md](../../../experiments/sc-static-calls/RECORD-VIEW-EFFECTS-20261013.md):
+From [archive/experiments/sc-static-calls/RECORD-VIEW-EFFECTS-20261013.md](../../archive/experiments/sc-static-calls/RECORD-VIEW-EFFECTS-20261013.md):
 
 > This addresses the shared unresolved-write ledger blocking the leading xattr/wait callbacks. In WK `140427`'s saved census, `bpf_reg_state` leads typed unresolved store domains with 460 sites. The selected writers are outside frozen CORE; their effects constrain the whole-image callback ledger. Other writes still leave target sets open. The query reads three prepared bodies in place, preserves pointer/field identity refusals and proves no allocation bounds or whole-image closure.
 >

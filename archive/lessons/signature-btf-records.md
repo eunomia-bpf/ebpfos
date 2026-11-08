@@ -34,14 +34,14 @@ Compile two units with the same tag and different layouts, retain both records, 
 
 The separate [equal-storage pointer-merge lesson](equal-storage-graphs-do-not-close-callback-merge.md)
 owns the 2026-10-10 firmware callback-field loss and its open producer/prototype
-obligations. Its [source-contract report and CSV](../../experiments/sc-static-calls/CORE-TYPE-FLOW-20261010.md)
+obligations. Its [source-contract report and CSV](../archive/experiments/sc-static-calls/CORE-TYPE-FLOW-20261010.md)
 retain all four host query sites with no product rule, stock gain or execution.
 [Canonical global ambiguity](canonical-global-btf-ambiguity.md) concerns a
 different independently checked boundary.
 
 ## Equivalent storage declarations in linked runtime units, 2026-10-13
 
-The [independently loaded runtime handover](../../experiments/rt-component-runtime/entry-set-runtime-analysis.md)
+The [independently loaded runtime handover](../archive/experiments/rt-component-runtime/entry-set-runtime-analysis.md)
 adds explicitly supplied exported storage to the entry's BTF type-version
 contract. Its first host attempt calls the model's strict `oneLayout` for
 `pcpu_block_md`, but the real linked manager has equivalent definitions from

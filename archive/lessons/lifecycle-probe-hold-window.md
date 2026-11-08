@@ -26,7 +26,7 @@ Run the unchanged control and verify that a call is active when retirement start
 
 ## BusyBox wait-entry publication, 2026-10-14
 
-The [four-component runtime check/CSVs](../../experiments/rt-component-runtime/native-entry/wait-analysis.md)
+The [four-component runtime check/CSVs](../archive/experiments/rt-component-runtime/native-entry/wait-analysis.md)
 repeats this failure with a bounded BPF diagnostic delay. The preliminary
 pair completes eight switches, but the expanded workload loses overlap in
 `results/rt-busybox-wait-20261014-03/` and `-04/`. The latter's exact failed
@@ -73,7 +73,7 @@ release signal and return after 447–1,240 callbacks, below the
 diagnostic bound of 8,388,608, with no expiry counts. The compiled runtime and
 ordinary source predicate need no new gate or kernel rule.
 
-The [resumable publication follow-up/CSVs](../../experiments/rt-component-runtime/native-entry/stepped-analysis.md)
+The [resumable publication follow-up/CSVs](../archive/experiments/rt-component-runtime/native-entry/stepped-analysis.md)
 adds an interval between group begin and the actual entry update. The wait
 diagnostic therefore observes both the group UPDATING state and the binding's
 UPDATING state before signalling release. Group reservation alone would allow

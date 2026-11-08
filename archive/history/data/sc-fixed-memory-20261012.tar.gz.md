@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-fixed-memory-20261012.tar.gz`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/FIXED-MEMORY-AUTHORITY-20261012.md](../../../experiments/sc-static-calls/FIXED-MEMORY-AUTHORITY-20261012.md):
+From [archive/experiments/sc-static-calls/FIXED-MEMORY-AUTHORITY-20261012.md](../../archive/experiments/sc-static-calls/FIXED-MEMORY-AUTHORITY-20261012.md):
 
 > Verdicts/attempts CSV,
 > matching image identities. Raw:

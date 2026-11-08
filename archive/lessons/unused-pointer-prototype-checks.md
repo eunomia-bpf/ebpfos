@@ -15,7 +15,7 @@ check, then skip the field-use proof for an actually unused word. Observed
 fields still require the existing proof; the paired 673-unit check changes
 only those two entries. This is cold preparation, with no new KVM or link credit.
 
-The [five-register shared regression/CSVs](../../experiments/sc-static-calls/FIVE-REGISTER-DISPATCH-20261013.md)
+The [five-register shared regression/CSVs](../archive/experiments/sc-static-calls/FIVE-REGISTER-DISPATCH-20261013.md)
 repeats the emitted-name harness stop: the program loads, but its runner looks
 for plain source names while BTF retains `__wk_btf_` names. Exact encoding of
 the expected source names restores the complete-body audit. The first object
@@ -70,7 +70,7 @@ Compare source uses, physical global BTF and the exact failing argument, includi
 
 ## Separate component imports, October14
 
-The [RT real-entry differential/CSVs](../experiments/rt-component-runtime/rseq-entry/analysis.md)
+The [RT real-entry differential/CSVs](../archive/experiments/rt-component-runtime/rseq-entry/analysis.md)
 found the same zero-word ABI at a separate-compilation boundary: original
 `__x64_sys_rseq` had an unused integer physical argument, but its caller still
 passed a pointer. The importer now binds zero only after inspecting the actual
@@ -98,15 +98,15 @@ zero-word call where none exists; the checked repair is recorded below. Raw host
 walk and actual importer refusal: results/p-binding-regressions-20261015/abi-poc/.
 
 
-The [metadata-only import repair/CSVs](../../experiments/sc-static-calls/METADATA-CALL-ABI-20261015.md) walks every constant user and permits only graphs ending in metadata alongside checked direct calls. Reject global storage even with no local readers, and reject a witness that is also stored or whose code address appears as a call argument. Retarget the symbol leaf only after the existing complete source/register checks and actual-provider unused-input proof; preserve the constant witness and logical ABI. No runtime call is invented. The original hrtimer body compares unchanged;14 metadata and5 prior direct controls pass, with admission left to WK. The first negative test changed the physical hrtimer debug record but left its separate logical-source record intact; mutate both actual complete encodings to test a source-layout conflict. Raw failures and final controls: `results/sc-metadata-call-abi-20261015/`.
+The [metadata-only import repair/CSVs](../archive/experiments/sc-static-calls/METADATA-CALL-ABI-20261015.md) walks every constant user and permits only graphs ending in metadata alongside checked direct calls. Reject global storage even with no local readers, and reject a witness that is also stored or whose code address appears as a call argument. Retarget the symbol leaf only after the existing complete source/register checks and actual-provider unused-input proof; preserve the constant witness and logical ABI. No runtime call is invented. The original hrtimer body compares unchanged;14 metadata and5 prior direct controls pass, with admission left to WK. The first negative test changed the physical hrtimer debug record but left its separate logical-source record intact; mutate both actual complete encodings to test a source-layout conflict. Raw failures and final controls: `results/sc-metadata-call-abi-20261015/`.
 
 
-The [compiled-unit integration/CSVs](../../experiments/sc-static-calls/COMPILED-CODE-ABI-20261015.md) finds that standalone importer success did not reach WK's ordinary unit join. Both now consume one checked proof, before joining either definition/declaration order. Retain every existing physical register distinction before changing the declaration, including ByRef and SwiftAsync. All8 reported regression roots replay: one metadata binding disappears, seven load objects remain byte-identical. The new first stop is an actual scalar-tail packet versus typed hrtimer-object contract; equal LLVM pointer spelling does not justify stripping that packet marker.24 ABI/24 pointee comparisons and2,049 host pairs pass; no KVM admission is inferred. Raw: `results/sc-compiled-abi-20261015/`.
+The [compiled-unit integration/CSVs](../archive/experiments/sc-static-calls/COMPILED-CODE-ABI-20261015.md) finds that standalone importer success did not reach WK's ordinary unit join. Both now consume one checked proof, before joining either definition/declaration order. Retain every existing physical register distinction before changing the declaration, including ByRef and SwiftAsync. All8 reported regression roots replay: one metadata binding disappears, seven load objects remain byte-identical. The new first stop is an actual scalar-tail packet versus typed hrtimer-object contract; equal LLVM pointer spelling does not justify stripping that packet marker.24 ABI/24 pointee comparisons and2,049 host pairs pass; no KVM admission is inferred. Raw: `results/sc-compiled-abi-20261015/`.
 
 
 ## Observed callback addresses, October15
 
-The [callback-import repair/CSVs](../../experiments/sc-static-calls/CALLBACK-IMPORTS-20261015.md) distinguishes real callback storage/forwarding from metadata-only witnesses in both remaining scheduler address-stop pairs. Replacing caller pointer arguments with zero cannot repair a function value's original prototype. With full matching source/register contracts and an actual unobserved definition formal, restore that public pointer formal; preserve provider annotations, unchanged instructions and argument-producing effects. Scalar direct callers use NULL only at the proved unused slot. Combined units expose another trap: pointer/scalar declarations may meet before their provider, or a scalar caller may arrive after restoration. Lazily prepare the selected real provider for that conflict, retain its physical debug signature on adapted declarations and reconcile both orders; do not preload the image or guess from declarations alone.59 controls include four composed orders,8,738 native host differential pairs and1,028 composition cases. Both real provider instruction bodies compare unchanged;31 previous objects are byte-identical. The initial reverse-order harness assigned units to the wrong roots and failed before linking; its corrected inputs and all diagnostics remain compressed in `results/sc-callback-imports-20261015/`. This ordinary compiled-definition proof does not make the standalone importer mutate unknown providers or supply native/eBPF address publication. Original admission/closure remain WK's measurements.
+The [callback-import repair/CSVs](../archive/experiments/sc-static-calls/CALLBACK-IMPORTS-20261015.md) distinguishes real callback storage/forwarding from metadata-only witnesses in both remaining scheduler address-stop pairs. Replacing caller pointer arguments with zero cannot repair a function value's original prototype. With full matching source/register contracts and an actual unobserved definition formal, restore that public pointer formal; preserve provider annotations, unchanged instructions and argument-producing effects. Scalar direct callers use NULL only at the proved unused slot. Combined units expose another trap: pointer/scalar declarations may meet before their provider, or a scalar caller may arrive after restoration. Lazily prepare the selected real provider for that conflict, retain its physical debug signature on adapted declarations and reconcile both orders; do not preload the image or guess from declarations alone.59 controls include four composed orders,8,738 native host differential pairs and1,028 composition cases. Both real provider instruction bodies compare unchanged;31 previous objects are byte-identical. The initial reverse-order harness assigned units to the wrong roots and failed before linking; its corrected inputs and all diagnostics remain compressed in `results/sc-callback-imports-20261015/`. This ordinary compiled-definition proof does not make the standalone importer mutate unknown providers or supply native/eBPF address publication. Original admission/closure remain WK's measurements.
 
 The [packet callback follow-up/CSV](../experiments/p-asm-files/packet-callbacks-20261020/analysis.md) extends the same unused-formal proof through matching overflow argument packets. Retained transport types and the checked register map identify each physical slot; the packet pointer, reads, checks and provider instructions stay intact. Matched relinking advances53 first refusals;20 KVM load attempts still stop at missing imports, yielding no admission or closure gain.
 
@@ -177,7 +177,7 @@ these3 refusals were an attribution bug,not a verifier failure.
 
 ## Packet restoration checked an unused address before suffix removal, October19
 
-The [complete50-name entry replay](../experiments/u-imports/entry-registers-20261019/analysis.md)
+The [complete50-name entry replay](../archive/experiments/u-imports/entry-registers-20261019/analysis.md)
 finds the same unused-address case inside native packet restoration. Its
 early logical-layout check rejected an incomplete mnt_idmap before reaching
 the existing physical-register and dead-suffix checks. Apply the same nominal

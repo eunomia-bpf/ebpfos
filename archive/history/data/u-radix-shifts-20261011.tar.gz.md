@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-radix-shifts-20261011.tar.gz`. Run date 2026
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/scalar-shift-counts-20261011.md](../../../experiments/u-imports/scalar-shift-counts-20261011.md):
+From [archive/experiments/u-imports/scalar-shift-counts-20261011.md](../../archive/experiments/u-imports/scalar-shift-counts-20261011.md):
 
 > Raw: `results/u-radix-shifts-20261011/` (compressed source, compiler recipes,
 > objects, failed controls and separate guest outputs). Key CSV

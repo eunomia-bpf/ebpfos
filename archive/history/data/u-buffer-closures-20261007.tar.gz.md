@@ -5,7 +5,7 @@ Reviewed 2026-10-10 from `results/u-buffer-closures-20261007.tar.gz`; named run 
 ## Scope
 
 Retained u buffer closures 20261007 experiment output.
-Original experiment context: [2026-10-10-kernel-writes-before-typed-control.md](../../../docs/history/2026-10-10-kernel-writes-before-typed-control.md), [BUFFER-CLOSURES.md](../../../experiments/u-imports/BUFFER-CLOSURES.md).
+Original experiment context: [2026-10-10-kernel-writes-before-typed-control.md](../../../docs/history/2026-10-10-kernel-writes-before-typed-control.md), [BUFFER-CLOSURES.md](../../archive/experiments/u-imports/BUFFER-CLOSURES.md).
 
 Recorded invocation/tool observation (`results/u-buffer-closures-20261007/fields-regression/compiler.log`):
 

@@ -5,7 +5,7 @@ Reviewed 2026-10-10 from `results/sc-constant-effects-20261007.tar.gz`; named ru
 ## Scope
 
 Retained sc constant effects 20261007 experiment output.
-Original experiment context: [REGISTRATION-EFFECTS.md](../../../experiments/sc-static-calls/REGISTRATION-EFFECTS.md).
+Original experiment context: [REGISTRATION-EFFECTS.md](../../archive/experiments/sc-static-calls/REGISTRATION-EFFECTS.md).
 
 Recorded invocation/tool observation (`sc-constant-effects-20261007/static-controls/__SCK__open-rejection.log`):
 

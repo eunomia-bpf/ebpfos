@@ -5,7 +5,7 @@ Reviewed 2026-10-10 from `results/sc-static-fields-kvm-20261007.tar.gz`; named r
 ## Scope
 
 Retained sc static fields kvm 20261007 experiment output.
-Original experiment context: [2026-10-10-sc-static-calls-rounds.md](../../../docs/history/2026-10-10-sc-static-calls-rounds.md), [CLOSURE-TEST.md](../../../experiments/sc-static-calls/CLOSURE-TEST.md).
+Original experiment context: [2026-10-10-sc-static-calls-rounds.md](../../../docs/history/2026-10-10-sc-static-calls-rounds.md), [CLOSURE-TEST.md](../../archive/experiments/sc-static-calls/CLOSURE-TEST.md).
 
 Recorded invocation/tool observation (`sc-static-fields-kvm-20261007/llc-version.log`):
 

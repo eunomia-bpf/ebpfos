@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-busybox-arrivals-20261012-01`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/vm-arrivals-analysis.md](../../../experiments/rt-component-runtime/vm-arrivals-analysis.md):
+From [archive/experiments/rt-component-runtime/vm-arrivals-analysis.md](../../archive/experiments/rt-component-runtime/vm-arrivals-analysis.md):
 
 > Raw evidence is `results/rt-busybox-arrivals-20261012-01/` and `-02/`, with
 > `02` the passing run. Sources, compiler records, preprocessed declarations,

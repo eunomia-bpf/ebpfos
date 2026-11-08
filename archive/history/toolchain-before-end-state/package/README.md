@@ -13,7 +13,7 @@ alone does not encode that runtime ABI.
 ```sh
 python3 tools/componentizer/package/generate.py \
   --btf results/<run>/btf.raw \
-  --contract experiments/p-planner/contract.yaml \
+  --contract archive/experiments/p-planner/contract.yaml \
   --table dummy_netdev_ops \
   --route-header kernel/kernel/ebpfos/netdev-route-generated.h \
   --out results/<run>/dummy-package
@@ -53,7 +53,7 @@ claim: unresolved callback imports prevent a package from being emitted. For exa
 ```sh
 python3 tools/componentizer/package/build.py \
   --btf results/<run>/btf.raw \
-  --contract experiments/p-planner/contract.yaml \
+  --contract archive/experiments/p-planner/contract.yaml \
   --source drivers/net/dummy.c --table dummy_netdev_ops \
   --route-header kernel/kernel/ebpfos/netdev-route-generated.h \
   --build .build/kernel-x86_64 --out results/<run>/dummy

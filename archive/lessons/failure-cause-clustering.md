@@ -241,7 +241,7 @@ ranks and phase clock. The full independent raw audit passes. Raw
 the failed recipe/traceback and completed readback. This correction adds no
 compiler/KVM call and is outside the original 31.40-minute replay clock.
 
-The October 11 [SC ranked-source check and CSV](../../experiments/sc-static-calls/CORE-FIELD-PREREQUISITES-20261011.md)
+The October 11 [SC ranked-source check and CSV](../archive/experiments/sc-static-calls/CORE-FIELD-PREREQUISITES-20261011.md)
 found every absent body attributed to SC even when WK retained its assembly
 failure. `__switch_to_asm` blocked 10,588 compiled closures with an unbound
 incoming RSP register, not an unresolved target set. The report now joins the
@@ -320,7 +320,7 @@ The [mandatory-cluster display control/CSV](../history/wk-runs/wk-20261012T11582
 
 The same [mandatory-cluster publication record/CSV](../history/wk-runs/wk-20261012T115821Z-mandatory-cluster-display.md) also reproduces stale helper adoption in a warm reporting process: reloading the parent reporter leaves its earlier imported hub compactor intact. Refresh the stateless hub helper at final publication alongside the existing retention/evidence refresh. The actual publication fixture emits a stale page before repair; 50 host controls pass afterwards and preserve mandatory zero rows. This repairs reporting adoption without restarting the batch or changing any measured verdict.
 
-The [October 14 SC root-group readback/CSV](../../experiments/sc-static-calls/OPEN-SYMBOL-GROUP-20261014.md)
+The [October 14 SC root-group readback/CSV](../archive/experiments/sc-static-calls/OPEN-SYMBOL-GROUP-20261014.md)
 finds 121 summed reason groups for 117 roots because different sites in a
 root carry different reasons. Union the site's obligations for each root,
 then rank one primary group per root while retaining every site's reasons.
@@ -454,7 +454,7 @@ The [2026-10-24 whole-image census/CSV](../../experiments/wk-whole-kernel/link-c
 
 ## Reused compiler diagnostics, 2026-10-26
 
-The [U separate-option compiler tables/CSVs](../../experiments/u-imports/option-compiler-20261026/analysis.md)
+The [U separate-option compiler tables/CSVs](../archive/experiments/u-imports/option-compiler-20261026/analysis.md)
 initially put 386 A failures under bare `types` and 178 under bare
 `assembly-requirements`: cached pair records omitted their diagnostic text.
 The final reader retains the baseline cause only when the pair explicitly
@@ -466,8 +466,8 @@ All option compiler counts retain, and 18 report controls plus the repeated
 whole-image/frozen-name tables pass without new compilation or KVM. Raw:
 `results/u-option-compiler-20261026/{report-before-reuse,report,comparison.json}`.
 
-The [October26 U diagnostic readback/CSVs](../experiments/u-imports/diagnostic-classes-20261026/analysis.md) finds 623 complete-load messages hidden in other: 419 register-pointer requirements, 172 non-writable destinations and 32 variable-offset refusals. The generic parser names those families while preserving every outcome, message and instruction position across 15,331 separate variants. Both frozen observed subsets lose zero names or admissions, and 27 host controls pass. Keep destination writability separate from per-function field authority: option F cannot supply a writable destination. This relabeling is no admission or whole-image gain.
+The [October26 U diagnostic readback/CSVs](../archive/experiments/u-imports/diagnostic-classes-20261026/analysis.md) finds 623 complete-load messages hidden in other: 419 register-pointer requirements, 172 non-writable destinations and 32 variable-offset refusals. The generic parser names those families while preserving every outcome, message and instruction position across 15,331 separate variants. Both frozen observed subsets lose zero names or admissions, and 27 host controls pass. Keep destination writability separate from per-function field authority: option F cannot supply a writable destination. This relabeling is no admission or whole-image gain.
 
-The [U wave11 source-loop diagnostic/CSVs](../../experiments/u-imports/wave11-20261026/analysis.md) first counts call-dependent exits across each function. That can associate an assembly exit in an already qualified loop with a different unknown loop. The final diagnostic counts the unknown-loop subset separately; a mixed-loop control checks the distinction. Among eighty observed own-loop failures, seventeen functions have assembly-dependent exits in every unknown loop and seven have ordinary call-dependent exits in every unknown loop. These describe source selection, not the cause of a specific rejected bytecode instruction or evidence that an assembly operation implements retry. All 20,965 source eligibility/loop-count records and both complete frozen instruction lists remain unchanged; 23 final host controls pass and no extra E declaration follows.
+The [U wave11 source-loop diagnostic/CSVs](../archive/experiments/u-imports/wave11-20261026/analysis.md) first counts call-dependent exits across each function. That can associate an assembly exit in an already qualified loop with a different unknown loop. The final diagnostic counts the unknown-loop subset separately; a mixed-loop control checks the distinction. Among eighty observed own-loop failures, seventeen functions have assembly-dependent exits in every unknown loop and seven have ordinary call-dependent exits in every unknown loop. These describe source selection, not the cause of a specific rejected bytecode instruction or evidence that an assembly operation implements retry. All 20,965 source eligibility/loop-count records and both complete frozen instruction lists remain unchanged; 23 final host controls pass and no extra E declaration follows.
 
 The [October 28 preparation-stop audit and CSVs](../experiments/wk/wk-preparation-stop-readback-20261028/analysis.md) reads every saved command exit and terminal message in a 244-stop snapshot. The earlier first-error expression missed component unit ABI mismatches, duplicate-state binding refusals and BATCH_TIMEOUT, then fell back to informational preserve_ksym_import output. Keep that excerpt separately from the cause. Actual saved reasons are 132 host timeouts, 96 source interface mismatches, 10 duplicate-state binding refusals, five compiler argument-contract refusals and one BPF backend calling-convention refusal. Retain the exact named messages and command receipts; the reader correction changes no input, preparation outcome, verifier verdict or completed census count and performs no retry. A host timeout does not establish a compiler or verifier limitation. The [complete source preparation readback](../experiments/wk/wk-source-frontier-20261028/analysis.md) extends this to every original/helper at its later snapshot: 269 recorded command stops retain actual terminal causes, while prepared objects, unfinished work and compiled-dependency refusals remain separate from verifier outcomes. It counts every function once and retains overlapping missing-callee counts separately.

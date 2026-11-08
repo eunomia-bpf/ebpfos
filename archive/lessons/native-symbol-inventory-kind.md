@@ -37,7 +37,7 @@ The [native scalar-tail repair/CSV](../../experiments/v-verifier/NATIVE-REGISTER
 
 The [reordered native arguments/CSV](../../experiments/v-verifier/NATIVE-PERMUTED-PACKETS-20261014.md) expose a source-name collision: creating an `entry` basic block renames a same-named LLVM argument to `entry1`, and deriving debug names from that argument changes its BTF parameter identity. Use the retained source variable name instead; the importer keeps its exact name/type check. The initial `simple_offset_add` refusal and final unchanged source-body comparison are retained under `results/v-native-permuted-packets-20261014/`.
 
-The [October 15 dispatch PoC/CSV](../../experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md)
+The [October 15 dispatch PoC/CSV](../archive/experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md)
 corrects an initial claim that stock lacks a named-address helper. The
 configured `bpf_kallsyms_lookup_name` exists, but returns `-EPERM` from current
 credentials or `-ENOENT` and selects by name, rather than identifying the

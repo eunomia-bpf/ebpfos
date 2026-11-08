@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-program-references-20261012-02.tar.gz`. Run
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/reference-analysis.md](../../../experiments/rt-component-runtime/reference-analysis.md):
+From [archive/experiments/rt-component-runtime/reference-analysis.md](../../archive/experiments/rt-component-runtime/reference-analysis.md):
 
 > Run 01 and
 > run 02 admit the initial

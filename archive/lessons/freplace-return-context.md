@@ -45,7 +45,7 @@ covers it. Record the enclosing program type and exact R0 refusal.
 ## Concurrent return-channel recurrence, 2026-10-13
 
 A singleton result field is also insufficient when two admitted command calls
-return concurrently. In the [allocator runtime differential](../../experiments/rt-component-runtime/racing-arrivals-analysis.md),
+return concurrently. In the [allocator runtime differential](../archive/experiments/rt-component-runtime/racing-arrivals-analysis.md),
 each producer's actual compiled arrival operation returns a distinct positive
 ticket. Restoring an atomic shared result field leaves one common reply, so at
 least one caller receives a ticket belonging to another record. Atomic stores
@@ -73,7 +73,7 @@ above remains scoped to its single-caller prototype.
 
 ## The independent owners repeated the shared-reply bug, October 13
 
-The [RT owner-reply analysis/18 CSVs](../../experiments/rt-component-runtime/owner-replies-analysis.md)
+The [RT owner-reply analysis/18 CSVs](../archive/experiments/rt-component-runtime/owner-replies-analysis.md)
 finds the same return-channel problem in both independent owners. A reservation
 releases its writer and publishes a positive ticket, then pauses. A second
 caller receives an occupied-entry error and overwrites the shared reply. In

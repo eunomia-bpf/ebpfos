@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-target-checkpoint-20261013`. Run date 2026-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/TARGET-BARRIERS-COMPILATION-20261013.md](../../../experiments/sc-static-calls/TARGET-BARRIERS-COMPILATION-20261013.md):
+From [archive/experiments/sc-static-calls/TARGET-BARRIERS-COMPILATION-20261013.md](../../archive/experiments/sc-static-calls/TARGET-BARRIERS-COMPILATION-20261013.md):
 
 > Raw: `results/sc-target-checkpoint-20261013/` (compressed), reading WK `140427` records in place. The report tool takes WK's original inventory explicitly for the compilation checkpoint. No full compilation, guest or canonical asset copy.
 

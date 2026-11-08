@@ -4,14 +4,14 @@ Recorded 2026-10-10 from `results/p-typedef-contract-20261002.tar.gz`. Run date 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/contract-types/typedef-members.md](../../../docs/history/retired-experiments/p-planner/contract-types/typedef-members.md):
+From [docs/history/retired-archive/experiments/p-planner/contract-types/typedef-members.md](../../../docs/history/retired-archive/experiments/p-planner/contract-types/typedef-members.md):
 
 > The full four-target rerun screened 337 candidates. Its
 > `boundary-summary.tsv`, `coverage.tsv`, `btf-entry-checks.tsv`, and
 > `import-btf-checks.tsv` are byte-identical to the previous rerun. After
 > removing the new member evidence and updated validation description, the
 > whole `contract.yaml` is structurally identical to the previous contract.
-> The emitted contract is `experiments/p-planner/contract.yaml`; raw audit,
+> The emitted contract is `archive/experiments/p-planner/contract.yaml`; raw audit,
 > generated contract and run log are in `results/p-typedef-contract-20261002/`.
 
 No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.

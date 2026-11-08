@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-canonical-qualification-20261011.tar.gz`. Ru
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/canonical-qualification-20261011.md](../../../experiments/u-imports/canonical-qualification-20261011.md):
+From [archive/experiments/u-imports/canonical-qualification-20261011.md](../../archive/experiments/u-imports/canonical-qualification-20261011.md):
 
 > Raw `results/u-canonical-qualification-20261011/` is compressed and retained.
 > Every verifier message,

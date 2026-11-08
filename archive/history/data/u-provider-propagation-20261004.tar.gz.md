@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-provider-propagation-20261004.tar.gz`. Run d
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/PROVIDER-PROPAGATION.md](../../../experiments/u-imports/PROVIDER-PROPAGATION.md):
+From [archive/experiments/u-imports/PROVIDER-PROPAGATION.md](../../archive/experiments/u-imports/PROVIDER-PROPAGATION.md):
 
 > Raw compiler and guest evidence: `results/u-provider-propagation-20261004/`
 > (`affected4`, `affected4-guest`, `round2`, `round2-guest`,

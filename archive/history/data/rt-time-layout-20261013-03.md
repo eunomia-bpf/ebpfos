@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-time-layout-20261013-03`. Run date 2026-10-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/time-layout-analysis.md](../../../experiments/rt-component-runtime/time-layout-analysis.md):
+From [archive/experiments/rt-component-runtime/time-layout-analysis.md](../../archive/experiments/rt-component-runtime/time-layout-analysis.md):
 
 > - rt-time-layout-20261013-01
 >   stops at host C++ controller compilation on misplaced preprocessor directives.

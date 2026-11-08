@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-random-native-image-20261015-02`. Run date 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/random-link-analysis.md](../../../experiments/rt-component-runtime/native-entry/random-link-analysis.md):
+From [archive/experiments/rt-component-runtime/native-entry/random-link-analysis.md](../../archive/experiments/rt-component-runtime/native-entry/random-link-analysis.md):
 
 > - `results/rt-random-native-image-20261015-01/`: initial native registration link.
 > - `results/rt-busybox-random-link-20261015-01/`: complete native workload and real compiled load refusal; no replacement credit.

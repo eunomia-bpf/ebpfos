@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-dentry-layout-20261014-03.tar.gz`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/dentry-layout-analysis.md](../../../experiments/rt-component-runtime/dentry-layout-analysis.md):
+From [archive/experiments/rt-component-runtime/dentry-layout-analysis.md](../../archive/experiments/rt-component-runtime/dentry-layout-analysis.md):
 
 > - `results/rt-dentry-layout-20261014-01/`: host preparation reaches contract
 >   packaging, which refuses absent owned-record BTF. Component C now provides

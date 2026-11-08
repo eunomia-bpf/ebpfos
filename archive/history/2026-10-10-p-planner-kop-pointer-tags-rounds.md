@@ -4,7 +4,7 @@ Archived on 2026-10-10. These are historical snapshots; current work follows [th
 
 <a id="status"></a>
 
-## Original report: `experiments/p-planner/kop-pointer-tags/STATUS.md`
+## Original report: `archive/experiments/p-planner/kop-pointer-tags/STATUS.md`
 
 <a id="status-typed-pointertag-pair-batch"></a>
 # Typed pointer/tag pair batch
@@ -17,9 +17,9 @@ that are already separate. It returns the identical pointer and writes the
 masked scalar flags to a verifier-checked eight-byte output. Masks 1, 3 and 7
 have four vanilla BPF proof instructions and bound x86 bytes. The stock
 verifier retains the input pointer state; this operation cannot manufacture a
-pointer from an encoded integer. See [interface.md](../../experiments/p-planner/kop-pointer-tags/interface.md).
+pointer from an encoded integer. See [interface.md](../archive/experiments/p-planner/kop-pointer-tags/interface.md).
 
-[cut-rank.tsv](../../experiments/p-planner/kop-pointer-tags/cut-rank.tsv) ranks source mask candidates by **existing cut
+[cut-rank.tsv](../archive/experiments/p-planner/kop-pointer-tags/cut-rank.tsv) ranks source mask candidates by **existing cut
 source-bearing admissions**, then loader admissions and pointer-bitwise
 failures. Inputs are
 the matching-image 1,031-root IR, the pinned cut decision table, and the actual
@@ -121,10 +121,10 @@ and remainder uses read its scalar address through stock helper 35. This
 applies to both P's helper fallback and bound MC-generated current-task
 KOperation. The two representations come from the same current task; there
 is no scalar-to-pointer recovery or new kernel/verifier operation. See
-[interface.md](../../experiments/p-planner/kop-pointer-tags/interface.md) and [task-address/README.md](../experiments/p-planner/kop-pointer-tags/task-address/README.md).
+[interface.md](../archive/experiments/p-planner/kop-pointer-tags/interface.md) and [task-address/README.md](../archive/experiments/p-planner/kop-pointer-tags/task-address/README.md).
 
 The original matching-image IR has five root bodies with direct current-task
-OR uses. [task-address/cut-rank.tsv](../experiments/p-planner/kop-pointer-tags/task-address/cut-rank.tsv) joins them to
+OR uses. [task-address/cut-rank.tsv](../archive/experiments/p-planner/kop-pointer-tags/task-address/cut-rank.tsv) joins them to
 the same retained 891-object cut admission/source-presence tables used above:
 **zero existing admissions and zero source-bearing admissions**. This is a
 confirmed current-address idiom; the broader mask inventory above remains a

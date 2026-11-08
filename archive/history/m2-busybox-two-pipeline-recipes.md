@@ -176,7 +176,7 @@ git show "$revision:tools/componentizer/plan/koperation_generate.py" \
   > "$raw/koperation_generate.py"
 python3 experiments/m2-busybox-set/frontier.py \
   --executed "$raw/trace/executed-functions.tsv" --census "$raw" \
-  --base-table experiments/p-planner/x86-asm-table.tsv \
+  --base-table archive/experiments/p-planner/x86-asm-table.tsv \
   --generator "$raw/koperation_generate.py" --out "$raw/frontier" \
   --report "$raw/frontier.md"
 sh tools/componentizer/plan/koperation_image_ids.sh \

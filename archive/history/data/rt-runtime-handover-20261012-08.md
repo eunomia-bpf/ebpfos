@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-runtime-handover-20261012-08`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/handover-analysis.md](../../../experiments/rt-component-runtime/handover-analysis.md):
+From [archive/experiments/rt-component-runtime/handover-analysis.md](../../archive/experiments/rt-component-runtime/handover-analysis.md):
 
 > `results/rt-runtime-handover-20261012-08/` runs separate native and eBPF guests
 > on the same existing L1 image, with four virtual CPUs. Native executes the same

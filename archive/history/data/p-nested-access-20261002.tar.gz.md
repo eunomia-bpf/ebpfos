@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-nested-access-20261002.tar.gz`. Run date 202
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/import-layout/missing-target-access.md](../../../docs/history/retired-experiments/p-planner/import-layout/missing-target-access.md):
+From [docs/history/retired-archive/experiments/p-planner/import-layout/missing-target-access.md](../../../docs/history/retired-archive/experiments/p-planner/import-layout/missing-target-access.md):
 
 > The same-build E2 IR has **0 exact field-access records** to the 45 unavailable
 > named one-hop target occurrences in either the consumer or provider

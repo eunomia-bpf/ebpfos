@@ -23,7 +23,7 @@ whole-OS closure or zero donor dependence.
    The planner found 332 constant file-ops tables and 5 modules in one build;
    none was certified inside the automatic subset. Its weighted cut and
    `contract.yaml` are proposals, not executable ownership proofs
-   ([P status](../../experiments/p-planner/STATUS.md)).
+   ([P status](../archive/experiments/p-planner/STATUS.md)).
 2. Compile unchanged source with the `ebpf` arch port and LLVM passes, or
    experimentally compile normal x86 Kbuild IR and lower known machine
    operations before the BPF backend. The former is the architecture in
@@ -37,7 +37,7 @@ whole-OS closure or zero donor dependence.
    machine effect. A native wrapper is a counted transition edge, not a
    completed component. In the current implementation, most imports still
    stop before admission; the resolution order is a design rule, not a
-   demonstrated whole-tree binder ([U](../../experiments/u-imports/STATUS.md)).
+   demonstrated whole-tree binder ([U](../archive/experiments/u-imports/STATUS.md)).
 4. Discover methods from BTF ops tables and source initializers. Build one
    independently loaded BPF program per selected entry, with its reachable
    subprograms, and group entries implementing an object class into a
@@ -72,8 +72,8 @@ logical ownership unit, while each member is still a separate verifier unit.
 
 | Front end | Measured result | Failure mode and role |
 |---|---|---|
-| `ebpf` arch port, `-target bpf` | In P's common 139-candidate screen, rounds 0–4 emitted 0/139 BPF ELFs. Generic fixes advanced the first compiler error from sparsemem/preemption through TLB/static keys and uprobes to page tables (125 candidates) and module arch types (70) ([P](../../experiments/p-planner/STATUS.md)). In narrower builds, the same port emitted BPF for unchanged `brd`, `dummy`, `veth`, `mem.c` and `null_blk` methods; source-derived KVM takeovers above prove it works for selected paths. | A small arch layer avoids x86 assembly translation, but its header/type surface has grown; layouts and BTF pointer types must match live vmlinux. The 0/139 result is the broad screen, not a denial of the narrower wins. |
-| Normal x86 Kbuild IR retargeted to BPF | With Clang 18.1.3, all 51 source units of the 139 candidates produced x86 IR. The table inventoried 302 distinct asm callsite strings, 2 intrinsics and 384 module-asm directive lines; round 1 BPF codegen was 24/139. Generic lowering reached 39/139 by round 10, but KVM loader attempts reached **zero verifier programs**: 34 missing extern BTF, 3 native extern sections, 1 missing program type, 1 no program ([P](../../experiments/p-planner/STATUS.md), `c481125`, `4e0a7ba`). | Better immediate codegen reach and layout fidelity, at the cost of translating x86 constraints, privileged effects and ABI shapes. The current import/section barrier prevents any verifier or takeover comparison. A mapped asm form is not a proved KOperation. |
+| `ebpf` arch port, `-target bpf` | In P's common 139-candidate screen, rounds 0–4 emitted 0/139 BPF ELFs. Generic fixes advanced the first compiler error from sparsemem/preemption through TLB/static keys and uprobes to page tables (125 candidates) and module arch types (70) ([P](../archive/experiments/p-planner/STATUS.md)). In narrower builds, the same port emitted BPF for unchanged `brd`, `dummy`, `veth`, `mem.c` and `null_blk` methods; source-derived KVM takeovers above prove it works for selected paths. | A small arch layer avoids x86 assembly translation, but its header/type surface has grown; layouts and BTF pointer types must match live vmlinux. The 0/139 result is the broad screen, not a denial of the narrower wins. |
+| Normal x86 Kbuild IR retargeted to BPF | With Clang 18.1.3, all 51 source units of the 139 candidates produced x86 IR. The table inventoried 302 distinct asm callsite strings, 2 intrinsics and 384 module-asm directive lines; round 1 BPF codegen was 24/139. Generic lowering reached 39/139 by round 10, but KVM loader attempts reached **zero verifier programs**: 34 missing extern BTF, 3 native extern sections, 1 missing program type, 1 no program ([P](../archive/experiments/p-planner/STATUS.md), `c481125`, `4e0a7ba`). | Better immediate codegen reach and layout fidelity, at the cost of translating x86 constraints, privileged effects and ABI shapes. The current import/section barrier prevents any verifier or takeover comparison. A mapped asm form is not a proved KOperation. |
 
 The current best build strategy is to use whole-kernel/Kbuild IR as the
 inventory and same-layout source of generic lowering, while keeping both
@@ -90,7 +90,7 @@ to a native counter (`95f9ecd`). That does not cover the other asm forms.
 inventory found 149 import occurrences and 117 names. BTF/annotation work
 automatically bound only `fget`/`fput` (2/117); a balanced reference probe
 loaded in four-vCPU KVM and an unbalanced one failed with `Unreleased
-reference id=2` ([U](../../experiments/u-imports/STATUS.md), `12078e0`,
+reference id=2` ([U](../archive/experiments/u-imports/STATUS.md), `12078e0`,
 `b61e18ebf`). The current changed build has 172 occurrences/123 names;
 P's 37 codegen objects separately have 431 unresolved occurrences/259 names.
 Those are different inventories. BTF supplies prototypes but not owned versus

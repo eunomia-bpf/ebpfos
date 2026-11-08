@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-unused-extern-20261005.tar.gz`. Run date 202
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/UNUSED-EXTERNS.md](../../../experiments/u-imports/UNUSED-EXTERNS.md):
+From [archive/experiments/u-imports/UNUSED-EXTERNS.md](../../archive/experiments/u-imports/UNUSED-EXTERNS.md):
 
 > Raw: `results/u-unused-extern-20261005/` (`metadata-only.tsv`,
 > `comparison.tsv`, `guest.log`, `decoded-guest.log`, `stock-loads.tsv`).

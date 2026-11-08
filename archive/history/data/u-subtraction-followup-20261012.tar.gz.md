@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-subtraction-followup-20261012.tar.gz`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/mixed-subtraction-20261012.md](../../../experiments/u-imports/mixed-subtraction-20261012.md):
+From [archive/experiments/u-imports/mixed-subtraction-20261012.md](../../archive/experiments/u-imports/mixed-subtraction-20261012.md):
 
 > Raw: `results/u-subtraction-followup-20261012/`, compressed selected source,
 > frozen headers/plugins, compiler diagnostics, objects, verifier/JIT output,

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-program-references-20261012-06`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/reference-analysis.md](../../../experiments/rt-component-runtime/reference-analysis.md):
+From [archive/experiments/rt-component-runtime/reference-analysis.md](../../archive/experiments/rt-component-runtime/reference-analysis.md):
 
 > Run 03 first passes the
 > reference/publication differential. Run 04

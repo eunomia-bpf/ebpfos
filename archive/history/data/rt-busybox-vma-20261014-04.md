@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-busybox-vma-20261014-04`. Run date 2026-10-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/merge-README.md](../../../experiments/rt-component-runtime/native-entry/merge-README.md):
+From [archive/experiments/rt-component-runtime/native-entry/merge-README.md](../../archive/experiments/rt-component-runtime/native-entry/merge-README.md):
 
 > The retained image/compiler prerequisites are the same as the preceding steps.
 > A replay may use `--source-group results/rt-busybox-vma-20261014-04/source.bc.gz`.

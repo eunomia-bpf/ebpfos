@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-busybox-pcpu-20261012-01.tar.gz`. Run date 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/pcpu-analysis.md](../../../experiments/rt-component-runtime/pcpu-analysis.md):
+From [archive/experiments/rt-component-runtime/pcpu-analysis.md](../../archive/experiments/rt-component-runtime/pcpu-analysis.md):
 
 > Selection run 01 reads canonical
 > IR in place and extracts only this function. Its two machine-call entries in the

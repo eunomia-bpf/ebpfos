@@ -16,7 +16,7 @@ measurement changes. Raw: `results/p-native-dependencies-20261013/`.
 
 On 2026-10-10 [aab7fbff](https://github.com/eunomia-bpf/ebpfos/commit/aab7fbff) records WK 001808 retaining aggregate call-lowering diagnostics but not requesting static/field binding reports. SC had to consult older target-set reports for its leading hubs. Normal preparation now requests both C++ reports, saves them as cache outputs and retains compressed copies beside run evidence. The report environment settings participate in the normalized cache recipe, so an old IR-only record cannot silently satisfy the new request.
 
-A host control seeds that older recipe, requires one recomputation, then restores byte-identical reports at a different build path without another invocation. The [eight-check CSV](../../experiments/sc-static-calls/wk-binding-report-controls-20261010.csv), [SC analysis](../../experiments/sc-static-calls/STATUS.md) and `results/sc-wk-binding-reports-20261010.tar.gz` retain the control. Preparation was mocked; no compiler or KVM execution or admission gain was measured.
+A host control seeds that older recipe, requires one recomputation, then restores byte-identical reports at a different build path without another invocation. The [eight-check CSV](../archive/experiments/sc-static-calls/wk-binding-report-controls-20261010.csv), [SC analysis](../archive/experiments/sc-static-calls/STATUS.md) and `results/sc-wk-binding-reports-20261010.tar.gz` retain the control. Preparation was mocked; no compiler or KVM execution or admission gain was measured.
 
 The distinct 2026-10-10 [write-site publication trap](field-binding-write-site-publication.md) occurred after WK retained both reports: aggregate counts still omitted the individual stores and reasons needed to locate open field bindings.
 
@@ -40,7 +40,7 @@ Exercise a cache record made before a new output was requested. Compare fresh an
 
 [Offline cache validity](offline-cache-validity.md), [cause-first clustering](failure-cause-clustering.md), [source effect census](source-census-authority.md), [static-call bindings](static-call-bindings.md).
 
-The [October16 checked-request recurrence](../../experiments/sc-static-calls/WK-CHECKED-REQUESTS-20261016.md)
+The [October16 checked-request recurrence](../archive/experiments/sc-static-calls/WK-CHECKED-REQUESTS-20261016.md)
 finds ordinary WK preparation still requesting only static/field reports,
 although the compiler can emit the checked-dispatch/reference manifest. The
 retained1,351-entry handoff omits the actual `pollwake` address stored by

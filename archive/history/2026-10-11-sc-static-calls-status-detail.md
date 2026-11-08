@@ -1,10 +1,10 @@
 # SC whole-image call target sets: status detail
 
-Moved off `experiments/sc-static-calls/STATUS.md` on 2026-10-11 so that
+Moved off `archive/experiments/sc-static-calls/STATUS.md` on 2026-10-11 so that
 page keeps the current result, rule ledger, open problems and links.
 
 Relative links below (`*.md`, `*.csv`) resolve inside
-`experiments/sc-static-calls/`.
+`archive/experiments/sc-static-calls/`.
 
 The source type walk now follows fixed-array record elements and the first
 record in a flexible tail. The canonical tracepoint registration writer gains
@@ -139,7 +139,7 @@ Candidate withheld; no product change or KVM run. Raw:
 
 ## Archived status narrative (before the 2026-10-12 condenses)
 
-Relative links below (`*.md`, `*.csv`) resolve inside `experiments/sc-static-calls/`.
+Relative links below (`*.md`, `*.csv`) resolve inside `archive/experiments/sc-static-calls/`.
 
 recover six scoped store classifications in the leading printk writers by
 following private argument-plus-constant returns. All actual storage views,

@@ -1363,7 +1363,7 @@ Recorded 2026-11-02. Dispatching lanes, cleaning up data within the design rules
 
 > 要我删那 341 个无引用归档吗？这个你自己决定
 
-Recorded 2026-11-02. The delegation covered uncited archives. The coordinator's check was wrong and deleted cited ones; see experiments/results-archive/analysis.md.
+Recorded 2026-11-02. The delegation covered uncited archives. The coordinator's check was wrong and deleted cited ones; see archive/experiments/results-archive/analysis.md.
 
 > 去确保修一下
 
@@ -1371,7 +1371,7 @@ Recorded 2026-11-02, after the coordinator listed its errors. It covers recoveri
 
 > * A： 现在放弃剩余归档，几分钟内恢复 lane（我的建议）
 
-Recorded 2026-11-02. The operator chose to give up the remaining WK archives and resume the lanes. See experiments/results-archive/analysis.md.
+Recorded 2026-11-02. The operator chose to give up the remaining WK archives and resume the lanes. See archive/experiments/results-archive/analysis.md.
 
 > 以后实验的不重要的大体积原始文件只要能重复构建生成出来的就可以直接删掉
 
@@ -1417,7 +1417,7 @@ Recorded 2026-11-04. KOperation work resumes for what the verified tier needs, i
 
 > 拍一个 临时 lane
 
-Recorded 2026-11-04. Temporary local lane PLT runs a proof of concept: a PLT only for functions with more than one version, on the existing entry-replacement link, with no per-task table or page-table copy. The design documents stay as they are until the operator decides on the result. Records: experiments/plt-poc/2026-11-04.
+Recorded 2026-11-04. Temporary local lane PLT runs a proof of concept: a PLT only for functions with more than one version, on the existing entry-replacement link, with no per-task table or page-table copy. The design documents stay as they are until the operator decides on the result. Records: archive/experiments/plt-poc/2026-11-04.
 
 > 验证为啥没有长进? 怎么大规模长进? 几个在做? 别的呢?
 

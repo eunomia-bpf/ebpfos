@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-compiled-load-20261012-06`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/load-analysis.md](../../../experiments/rt-component-runtime/load-analysis.md):
+From [archive/experiments/rt-component-runtime/load-analysis.md](../../archive/experiments/rt-component-runtime/load-analysis.md):
 
 > Run 04 and
 > run 05 complete native loads and

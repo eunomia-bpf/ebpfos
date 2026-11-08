@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-registered-input-entry-regression-20261013-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/registered-input-analysis.md](../../../experiments/rt-component-runtime/registered-input-analysis.md):
+From [archive/experiments/rt-component-runtime/registered-input-analysis.md](../../archive/experiments/rt-component-runtime/registered-input-analysis.md):
 
 > Combined journal-retention pair
 > also passes eight held abort retentions, eight held publication retentions and

@@ -32,7 +32,7 @@ Store a code address through an unaligned view, derive a variable-stride record 
 
 ## Erased fields still need producers, 2026-10-14
 
-The [tracepoint group check/CSV](../../experiments/sc-static-calls/ERASED-PRODUCERS-20261014.md)
+The [tracepoint group check/CSV](../archive/experiments/sc-static-calls/ERASED-PRODUCERS-20261014.md)
 finds that marking `tracepoint_func.func` as code storage did not put its
 stores and copies in the field graph. All 310 iterators lacked that residence.
 The first candidate also dropped 226 ordinary-flow callbacks at each iterator;

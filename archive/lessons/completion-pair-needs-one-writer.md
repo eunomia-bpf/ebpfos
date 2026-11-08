@@ -1,6 +1,6 @@
 # Separate completion calls left a partial failed request
 
-The [allocator completion counterexample](../../experiments/rt-component-runtime/bound-completion-analysis.md)
+The [allocator completion counterexample](../archive/experiments/rt-component-runtime/bound-completion-analysis.md)
 runs two actual source entries in separate native and eBPF KVM guests. After
 the first returns, completing its input succeeds; releasing the wrong execution
 slot then returns `-ESTALE`. The composed request fails with its input already
@@ -34,7 +34,7 @@ describes the prerequisite ticket repair. No new verifier or kernel rule follows
 
 ## Pending reservation returned without its input, 2026-10-13
 
-The [pending-input return differential](../../experiments/rt-component-runtime/pending-defer-analysis.md)
+The [pending-input return differential](../archive/experiments/rt-component-runtime/pending-defer-analysis.md)
 repeats the paired-state problem before source entry. Releasing a pending
 execution reservation succeeds, but leaves its accepted input claimed. A fresh
 entry request returns `-EBUSY` even though the reservation is free; both KVM
@@ -51,7 +51,7 @@ continuation. The entry owner must mark execution before calling the source.
 
 ## Pending work crossed a layout publication, 2026-10-13
 
-The [combined allocator measurement](../../experiments/rt-component-runtime/pending-handoff-analysis.md)
+The [combined allocator measurement](../archive/experiments/rt-component-runtime/pending-handoff-analysis.md)
 retains an old pending input after both actual old calls return. That last holder
 refuses copying, publication and retirement. The compiled handback makes its
 unchanged acceptance/arguments waiting, with no source effect. They survive

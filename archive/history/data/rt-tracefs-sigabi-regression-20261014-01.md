@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-tracefs-sigabi-regression-20261014-01`. Run
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/tracefs-analysis.md](../../../experiments/rt-component-runtime/native-entry/tracefs-analysis.md):
+From [archive/experiments/rt-component-runtime/native-entry/tracefs-analysis.md](../../archive/experiments/rt-component-runtime/native-entry/tracefs-analysis.md):
 
 > The preceding signal, address-fault, mapping, file, exec, allocator and wait
 > differentials also pass. The fresh preceding run

@@ -121,7 +121,7 @@ are elements, while following lists or sets bound their storage. Missing
 special-protocol facts leave acquisition inheritance unresolved. KVM executes
 the inference and metadata application tools, not acquire/release bodies or
 new endpoint verifier admission.
-The [parameter-extent repair](../../experiments/formal-f8-vla-extents/analysis.md)
+The [parameter-extent repair](../../archive/experiments/formal-f8-vla-extents/analysis.md)
 finds a source completeness counterexample: Clang emits evaluated parameter
 VLA bounds into LLVM but its body CFG omits them. An entry-time IRQ disable or
 release can disappear, leaving metadata accepted by the common C checker.
@@ -356,7 +356,7 @@ both annotation modes and decode them once with the shared BTF context decoder,
 keeping the shared bit in source effects, argument-role readers, member
 forwarding and atomic-region derivation. REVIEW-009 found that the old exact
 prefixes in the other readers silently withheld argument contracts. The
-[call-boundary regression](../../experiments/verifier-call-boundary/analysis.md)
+[call-boundary regression](../../archive/experiments/verifier-call-boundary/analysis.md)
 uses the same actual kernel-macro fixture for those readers and cold entry
 compatibility. Shared acquire/release modes must balance, including retained
 regions. Matching transfer declarations still cannot prove an implementation;

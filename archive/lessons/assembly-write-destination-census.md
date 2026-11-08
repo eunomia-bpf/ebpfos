@@ -22,7 +22,7 @@ The census retained structural constraint parsing and separate field/global labe
 
 ## Notice it early
 
-The [SC registry repair/CSV](../../experiments/sc-static-calls/APIC-REGISTRY-ASSEMBLY-20261011.md)
+The [SC registry repair/CSV](../archive/experiments/sc-static-calls/APIC-REGISTRY-ASSEMBLY-20261011.md)
 reproduces a source effect outside the LLVM global-use graph: module assembly
 writes `entry_a` by symbol while the registry check incorrectly certifies
 the slot immutable. The new control fails the initial header. Module assembly
@@ -33,7 +33,7 @@ and repaired controls: `results/sc-apic-registry-assembly-20261011.tar.gz`.
 
 Test register outputs before indirect outputs, mixed inputs, input-only constraints, scalar globals and bare memory clobbers. Validate fixture constraints with LLVM before using their failure as evidence about Linux lowering. [October 6 round](../history/m2-busybox-unified-rounds.md#2026-10-06-census-of-assembly-memory-outputs-and-global-writes), [commit](https://github.com/eunomia-bpf/ebpfos/commit/8a6a710a).
 
-The [private-key repair/CSV](../../experiments/sc-static-calls/KEY-ASSEMBLY-EFFECTS-20261012.md)
+The [private-key repair/CSV](../archive/experiments/sc-static-calls/KEY-ASSEMBLY-EFFECTS-20261012.md)
 reproduces the same omission in static-call update destinations: module
 assembly selects a third key through a private pointer slot, while the old
 use-graph analysis closes the two ordinary producers. The repaired module
@@ -43,7 +43,7 @@ eleven-body APIC rows remain unchanged and open. This is a compiler safety
 repair, with no admission or execution gain claimed. Failed and passing
 controls: `results/sc-key-assembly-20261012.tar.gz`.
 
-The [callback-storage recurrence/CSV](../../experiments/sc-static-calls/CALLBACK-ASSEMBLY-EFFECTS-20261012.md)
+The [callback-storage recurrence/CSV](../archive/experiments/sc-static-calls/CALLBACK-ASSEMBLY-EFFECTS-20261012.md)
 finds that the same symbolic writer escaped private scalar/array callback
 closure and identity encoding. Retaining its uncertainty must also retain
 the ordinary array schema: the first candidate lost the array's known
@@ -61,7 +61,7 @@ known targets while both slots become open; no WK admission gain or KVM
 differential is claimed. Failures and final checks:
 `results/sc-callback-assembly-20261012.tar.gz`.
 
-The [native-address readback/CSV](../../experiments/sc-static-calls/NATIVE-ADDRESS-EXPOSURE-20261012.md)
+The [native-address readback/CSV](../archive/experiments/sc-static-calls/NATIVE-ADDRESS-EXPOSURE-20261012.md)
 finds another address channel outside LLVM uses: canonical `KALLSYMS_ALL`
 tables encode both delay slots, both APIC keys and four encoded callback arrays.
 Eight scoped compressed-name/relative-offset decodes match ELF and System.map.
@@ -75,7 +75,7 @@ retaining ambiguity checks on those names. Failed and corrected host readers:
 
 ## Related lessons
 
-The [protected-CALL repair/CSV](../../experiments/sc-static-calls/PROTECTED-CALL-EFFECTS-20261012.md)
+The [protected-CALL repair/CSV](../archive/experiments/sc-static-calls/PROTECTED-CALL-EFFECTS-20261012.md)
 finds the reverse error at the compiler's own call representation: both core
 copy calls appeared as opaque writers despite their real callee bodies, and
 their six actual inputs were absent. Operand zero is the compiled callee;

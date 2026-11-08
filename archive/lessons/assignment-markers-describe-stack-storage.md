@@ -65,7 +65,7 @@ Evidence: compressed `results/p-native-record-abi-20261014/`.
 
 The [2026-10-14 result-ABI controls](../../experiments/v-verifier/IMPLICIT-RESULT-READERS-20261014.md) repeat this trap: Clang18 describes the caller object with `dbg.assign`, so the declaration-only positive control failed. Both complete forms are now read; value fragments, differing source records, short allocations, escaped functions and absent callers refuse. The separate-native 2,048-pair comparison agrees; all six Linux readers still reject their input prototypes.
 
-The [October 15 pointer-cell repair/CSV](../../experiments/sc-static-calls/STACK-POINTER-STORAGE-20261015.md)
+The [October 15 pointer-cell repair/CSV](../archive/experiments/sc-static-calls/STACK-POINTER-STORAGE-20261015.md)
 finds the related storage-kind gap in whole `dbg.value(DW_OP_deref)` records.
 The effect lookup considered records, while a stack slot containing a data
 pointer also needs a storage description when its complete pointee graph has

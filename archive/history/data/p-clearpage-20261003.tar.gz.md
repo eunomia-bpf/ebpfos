@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-clearpage-20261003.tar.gz`. Run date 2026-10
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/p-planner/clear-page4k/STATUS.md](../../../experiments/p-planner/clear-page4k/STATUS.md):
+From [archive/experiments/p-planner/clear-page4k/STATUS.md](../../archive/experiments/p-planner/clear-page4k/STATUS.md):
 
 > - Generic P lowering recognizes the x86 alternative whose three machine paths zero a page. For a zero accumulator and constant 4 KiB length, it emits 512 volatile 64-bit zero stores. Empty compiler barriers retain the asm memory clobber; a matched, otherwise unused `rsp` read/write round trip is removed. Other lengths remain unmapped.
 > - Complete paired **1,021-function** matching-image run at pinned pass revision `fc427490`, Clang/LLVM 18.1.3: control **156 BPF / 21 stock-verifier admissions**; candidate **158 BPF / 22 admissions**. Exactly `kernel_init_pages` (new compilation and admission) and `prep_new_page` (new compilation, missing `init_top_pgt` BTF) changed. X86-preflight blocked roots: 808→806. The pipe-write slice moves 3→4 compiled and remains 1/16 admitted.

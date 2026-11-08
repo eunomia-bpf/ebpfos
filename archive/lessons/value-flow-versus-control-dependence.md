@@ -24,7 +24,7 @@ For each propagated fact, identify whether the operand supplies a value, selects
 
 ## Nullability recurrence, 2026-10-12
 
-The [selected-pointer control/CSV](../../experiments/u-imports/selected-pointer-20261012.md)
+The [selected-pointer control/CSV](../archive/experiments/u-imports/selected-pointer-20261012.md)
 uses the selector as conditional NULL evidence for its exact value arm, while
 keeping origin accounting on the value operands. In `p ? p : &fallback`,
 both feasible arms have evidence; testing a different pointer, selecting the

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-load-sched-regression-20261014-01`. Run dat
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/load-analysis.md](../../../experiments/rt-component-runtime/native-entry/load-analysis.md):
+From [archive/experiments/rt-component-runtime/native-entry/load-analysis.md](../../archive/experiments/rt-component-runtime/native-entry/load-analysis.md):
 
 > Run02 executes the six-entry group without the scalar oracle. Run03 adds the
 > native observer/replay and supplies the final77 checks; selected Linux source

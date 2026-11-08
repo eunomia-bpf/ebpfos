@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-process-versions-20261016-01`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/analysis.md](../../../experiments/pp-process-versions/analysis.md):
+From [archive/experiments/pp-process-versions/analysis.md](../../archive/experiments/pp-process-versions/analysis.md):
 
 > Raw: `results/pp-process-versions-20261016-09/`; preceding failures and controls:
 > `results/pp-process-versions-20261016-01/` through `-08/`, enumerated with their
@@ -22,7 +22,7 @@ Observed results (source statements, including failed attempts):
 - `pp-process-versions-20261016-01/module-build.log`: probe.c:25:2: error: this ‘if’ clause does not guard... [-Werror=misleading-indentation]
 - `pp-process-versions-20261016-01/module-build.log`: 25 |  if(result)*result=id;return t;
 - `pp-process-versions-20261016-01/runner-09.log`: compiled KVM passed
-- `pp-process-versions-20261016-01/source-tool-build.log.gz`: experiments/pp-process-versions/source_policy.cpp:48:19: error: use of undeclared identifier 'StripDeadDebugInfo'; did you mean 'StripDebugInfo'?
+- `pp-process-versions-20261016-01/source-tool-build.log.gz`: archive/experiments/pp-process-versions/source_policy.cpp:48:19: error: use of undeclared identifier 'StripDeadDebugInfo'; did you mean 'StripDebugInfo'?
 - `pp-process-versions-20261016-01/source-tool-build.log.gz`: 1 error generated.
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

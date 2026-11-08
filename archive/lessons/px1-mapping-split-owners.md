@@ -63,7 +63,7 @@ its merge behavior to mappings without close hooks.
 
 ## Reusing a split boundary bypassed the policy test, 2026-10-16
 
-The [PP fork run](../../experiments/pp-process-versions/fork-analysis.md)
+The [PP fork run](../archive/experiments/pp-process-versions/fork-analysis.md)
 repeated this trap: a successful `mprotect` followed by protection restoration
 left the close-hook VMAs split. After rebinding, a request at those same
 boundaries succeeded without needing `__split_vma` or its `may_split` callback.
@@ -83,7 +83,7 @@ not establish that the policy ran.
 
 ## File construction can own mapping operations, 2026-10-16
 
-The [PP file-construction experiment](../../experiments/pp-process-versions/factory-analysis.md)
+The [PP file-construction experiment](../archive/experiments/pp-process-versions/factory-analysis.md)
 moves attachment into the file's mmap constructor. A newly created diagnostic
 regular-file object captures its immutable process view. Its original Linux
 mmap preparation still runs, then supplies the object's own operations. Later

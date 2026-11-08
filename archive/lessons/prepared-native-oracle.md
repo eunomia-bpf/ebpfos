@@ -1,6 +1,6 @@
 # A prepared retry reused an obsolete native oracle
 
-A prepared test can rebuild the candidate while retaining an obsolete native oracle, producing an apparent differential mismatch before the operation under test. Cache reuse needs to follow the source actually consumed by each arm. [Observed retry](../../experiments/u-imports/typed-store-modeled-lifetime-20261010.md).
+A prepared test can rebuild the candidate while retaining an obsolete native oracle, producing an apparent differential mismatch before the operation under test. Cache reuse needs to follow the source actually consumed by each arm. [Observed retry](../archive/experiments/u-imports/typed-store-modeled-lifetime-20261010.md).
 
 ## What happened
 
@@ -13,18 +13,18 @@ initializer. The first insertion comparison matched **48/64** snapshots: on an
 active-node input with bit 3 set, native rotation index was 6 and BPF was 4.
 That difference preceded insertion and was not a compiler/verifier semantic
 failure. Both runs are retained in `results/u-modeled-store-20261010/`.
-[Analysis and two-stage CSV](../../experiments/u-imports/typed-store-modeled-lifetime-20261010.md),
-[detailed snapshots](../../experiments/u-imports/typed-store-effects-20261010.csv).
+[Analysis and two-stage CSV](../archive/experiments/u-imports/typed-store-modeled-lifetime-20261010.md),
+[detailed snapshots](../archive/experiments/u-imports/typed-store-effects-20261010.csv).
 
-The [two-stage CSV](../../experiments/u-imports/typed-store-oracle-rebuild-20261010.csv) retains 48/64 then 64/64 matches. Separate four-vCPU native/candidate guests used the canonical native image and diagnostic Linux #2 based on `39766d799`, LLVM 18.1.3 and unchanged verifier budgets. Rebuilding this driver supplied a new execution comparison, not a reinterpretation of the old 48 matches. [Complete identities and scope](../../experiments/u-imports/typed-store-modeled-lifetime-20261010.md).
+The [two-stage CSV](../archive/experiments/u-imports/typed-store-oracle-rebuild-20261010.csv) retains 48/64 then 64/64 matches. Separate four-vCPU native/candidate guests used the canonical native image and diagnostic Linux #2 based on `39766d799`, LLVM 18.1.3 and unchanged verifier budgets. Rebuilding this driver supplied a new execution comparison, not a reinterpretation of the old 48 matches. [Complete identities and scope](../archive/experiments/u-imports/typed-store-modeled-lifetime-20261010.md).
 
 ## Root cause
 
-The prepared path reused the native executable although the shared initializer had changed. Candidate rebuilding alone did not keep the test arms' initial state equal. The differing rotation index existed before insertion, and the rebuilt oracle removed that difference with the same candidate image. [Original and corrected evidence](../../experiments/u-imports/typed-store-modeled-lifetime-20261010.md).
+The prepared path reused the native executable although the shared initializer had changed. Candidate rebuilding alone did not keep the test arms' initial state equal. The differing rotation index existed before insertion, and the rebuilt oracle removed that difference with the same candidate image. [Original and corrected evidence](../archive/experiments/u-imports/typed-store-modeled-lifetime-20261010.md).
 
 ## Options and trade-offs
 
-Blindly reusing a prepared executable is fast but reproduced the wrong initializer here. Rebuilding the small native driver costs host work and restores the intended same-input comparison. Content-based reuse of its actual reached sources/tools could also work, but needs more orchestration and is an unmeasured alternative. Changing BPF output to fit the stale oracle would alter the source operation rather than repair evidence. A return-only check is cheaper but misses the observed rotation mismatch. No preparation or runtime speedup was measured; these choices affect test validity, not stock acceptance. [Measured mismatch and repair](../../experiments/u-imports/typed-store-modeled-lifetime-20261010.md), [design differential oracle](../../docs/design.md).
+Blindly reusing a prepared executable is fast but reproduced the wrong initializer here. Rebuilding the small native driver costs host work and restores the intended same-input comparison. Content-based reuse of its actual reached sources/tools could also work, but needs more orchestration and is an unmeasured alternative. Changing BPF output to fit the stale oracle would alter the source operation rather than repair evidence. A return-only check is cheaper but misses the observed rotation mismatch. No preparation or runtime speedup was measured; these choices affect test validity, not stock acceptance. [Measured mismatch and repair](../archive/experiments/u-imports/typed-store-modeled-lifetime-20261010.md), [design differential oracle](../../docs/design.md).
 
 ## Decision and rule location
 

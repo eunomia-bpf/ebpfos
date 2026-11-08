@@ -21,6 +21,6 @@ Raw per-provider and control tables, tool output and input hashes are under
 ```sh
 python3 tools/componentizer/plan/btf_set8_membership.py \
   --image results/p-planner-20261001/build/vmlinux \
-  --imports experiments/p-planner/import-btf-checks.tsv \
+  --imports archive/experiments/p-planner/import-btf-checks.tsv \
   --out results/p-set8-membership-20261002/provider-set8.tsv
 ```

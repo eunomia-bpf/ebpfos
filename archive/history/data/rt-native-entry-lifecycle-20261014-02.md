@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-native-entry-lifecycle-20261014-02`. Run da
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/lifecycle-analysis.md](../../../experiments/rt-component-runtime/native-entry/lifecycle-analysis.md):
+From [archive/experiments/rt-component-runtime/native-entry/lifecycle-analysis.md](../../archive/experiments/rt-component-runtime/native-entry/lifecycle-analysis.md):
 
 > Final raw output: `results/rt-native-entry-lifecycle-20261014-02/`. The same
 > retained L1 image runs four vCPUs and1 GiB per guest, once with all native

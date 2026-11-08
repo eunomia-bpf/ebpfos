@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-time-effects-20261013-03`. Run date 2026-10
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/time-effects-analysis.md](../../../experiments/rt-component-runtime/time-effects-analysis.md):
+From [archive/experiments/rt-component-runtime/time-effects-analysis.md](../../archive/experiments/rt-component-runtime/time-effects-analysis.md):
 
 > - rt-time-effects-20261013-01:
 >   first passing native/eBPF pair.

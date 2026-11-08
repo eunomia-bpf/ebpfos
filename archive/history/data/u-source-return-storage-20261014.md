@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-source-return-storage-20261014`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/source-return-storage-20261014/analysis.md](../../../experiments/u-imports/source-return-storage-20261014/analysis.md):
+From [archive/experiments/u-imports/source-return-storage-20261014/analysis.md](../../archive/experiments/u-imports/source-return-storage-20261014/analysis.md):
 
 > Production annotations added **0**, cumulative total **1**
 > (`__percpu_layout.current_task:nonnull`); test annotations added **0**.

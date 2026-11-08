@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-indexed-gs-stores-20261012.tar.gz`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/indexed-gs-stores-20261012.md](../../../experiments/u-imports/indexed-gs-stores-20261012.md):
+From [archive/experiments/u-imports/indexed-gs-stores-20261012.md](../../archive/experiments/u-imports/indexed-gs-stores-20261012.md):
 
 > Raw: `results/u-indexed-gs-stores-20261012/`, including compressed native and
 > KVM outputs, initial rejected candidates, final verifier/JIT logs, compiler

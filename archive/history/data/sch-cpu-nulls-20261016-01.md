@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sch-cpu-nulls-20261016-01`. Run date 2026-10-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sch-file-link/cpu-instance-nulls-20261016/analysis.md](../../../experiments/sch-file-link/cpu-instance-nulls-20261016/analysis.md):
+From [archive/experiments/sch-file-link/cpu-instance-nulls-20261016/analysis.md](../../archive/experiments/sch-file-link/cpu-instance-nulls-20261016/analysis.md):
 
 > **Scheduler235/827 linked (+1);277 bindings together.** Core91/331,
 > fair25/87, rt5/42, deadline17/76. New: `wake_up_if_idle`.

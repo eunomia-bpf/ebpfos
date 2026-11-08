@@ -5,7 +5,7 @@ Reviewed 2026-10-10 from `results/u-context-diagnostic-20261007.tar.gz`; named r
 ## Scope
 
 Retained u context diagnostic 20261007 experiment output.
-Original experiment context: [2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md), [CONTEXT-DIAGNOSTIC.md](../../../experiments/u-imports/CONTEXT-DIAGNOSTIC.md).
+Original experiment context: [2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md), [CONTEXT-DIAGNOSTIC.md](../../archive/experiments/u-imports/CONTEXT-DIAGNOSTIC.md).
 
 Recorded invocation/tool observation (`u-context-diagnostic-20261007/commands.txt`):
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-percpu-union-storage-20261011`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/percpu-union-storage-20261011.md](../../../experiments/u-imports/percpu-union-storage-20261011.md):
+From [archive/experiments/u-imports/percpu-union-storage-20261011.md](../../archive/experiments/u-imports/percpu-union-storage-20261011.md):
 
 > # U: padded scalar union storage
 >

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-frame-effects-20261011.tar.gz`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/FRAME-EFFECTS-20261011.md](../../../experiments/sc-static-calls/FRAME-EFFECTS-20261011.md):
+From [archive/experiments/sc-static-calls/FRAME-EFFECTS-20261011.md](../../archive/experiments/sc-static-calls/FRAME-EFFECTS-20261011.md):
 
 > Key CSV. Raw:
 > `results/sc-frame-effects-20261011.tar.gz` (frozen paired sources, scoped queries,
@@ -45,6 +45,6 @@ Table format revision: 2.
 
 Extraction limitations (current raw availability is recorded in the inventory):
 
-- sc-frame-effects-20261011/publication/experiments/sc-static-calls/frame-effects-20261011.csv: no unambiguous named header; cells retained by position, column meanings need review
+- sc-frame-effects-20261011/publication/archive/experiments/sc-static-calls/frame-effects-20261011.csv: no unambiguous named header; cells retained by position, column meanings need review
 
 CSV extracts: [sc-frame-effects-20261011.tar.gz.001.csv](sc-frame-effects-20261011.tar.gz.001.csv), [sc-frame-effects-20261011.tar.gz.002.csv](sc-frame-effects-20261011.tar.gz.002.csv).

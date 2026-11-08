@@ -26,7 +26,7 @@ SC subsequently reproduces the conflict on the actual imported declaration
 and original ELF bytes. [Repair `577bc745f`](https://github.com/eunomia-bpf/ebpfos/commit/577bc745f)
 preserves the checked declaration through assembly lifting; its unchanged
 inventory reader returns zero on the focused input. SC's
-[analysis/CSV](../../experiments/sc-static-calls/NATIVE-ASSEMBLY-ORDER-20261013.md)
+[analysis/CSV](../../archive/experiments/sc-static-calls/NATIVE-ASSEMBLY-ORDER-20261013.md)
 retains six generic controls and 18 assembly-batch tests, with zero KVM loads.
 The frozen `140427Z` assembly report already records `nop_func` as `declared
 native entry`, with `lifted=false`; its assembly binary differs from the two

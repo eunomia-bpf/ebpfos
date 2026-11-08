@@ -786,7 +786,7 @@ Raw: `results/i-loader-20261004/map-exports/`, `map-exports-guest/`,
 `map-exports-decision-table.tsv`, and `map-exports-summary.json`.
 Reproduce the selected emission with `normalize-cut-maps.py --cut
 results/v-cut-forms-20261004/r11-selected --out <output>`, then load with
-`experiments/u-imports/load_cut_set.py` and the image above.
+`archive/experiments/u-imports/load_cut_set.py` and the image above.
 
 The host regression uses two arbitrary live static maps, confirms unused
 map removal and idempotence, and checks unchanged code/data. On that same

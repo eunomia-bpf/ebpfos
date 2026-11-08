@@ -73,7 +73,7 @@ Run Kbuild with `LLVM=1`, both `-fpass-plugin` paths in `KCFLAGS`,
 `E2_OWNERSHIP_DIR` and `P_PLAN_DIR` pointing to separate raw directories.
 Use the shared kernel config in an isolated `O=` output directory. The
 instrumented build used for the committed report is recorded in
-`experiments/p-planner/STATUS.md`. To regenerate the reports after Kbuild:
+`archive/experiments/p-planner/STATUS.md`. To regenerate the reports after Kbuild:
 
 ```sh
 c++ -std=c++17 -O2 tools/componentizer/plan/mincut.cpp -o results/p-planner-20261001/mincut
@@ -378,13 +378,13 @@ bytecode rewrite. The generator preserves these `ir_bsr32` and `ir_bsr64` table 
 from descriptor-backed KOperations. Both LLVM 18.1.3 and 19.1.1 emit BPF for
 the `__kfifo_init` closure. The earlier `ctlz` form stopped at LLVM 18's
 backend opcode. The measured cut and guest probe are in
-`experiments/p-planner/bit-scan/summary.md`.
+`archive/experiments/p-planner/bit-scan/summary.md`.
 
 The same IR pass expands a dynamic `llvm.memcpy` into guarded byte accesses
 only when LLVM ScalarEvolution proves that the length is at most 16 bytes.
 Each access is guarded by the original unsigned length, preserving zero and
 short copies. Copies without this bound remain visible to the BPF backend as
-stops. `experiments/p-planner/bounded-memcpy/summary.md` records the measured
+stops. `archive/experiments/p-planner/bounded-memcpy/summary.md` records the measured
 `mpi_read_buffer` case and its compiler limits.
 
 This is a **codegen experiment**, not a loadable component package. Emitted
@@ -458,7 +458,7 @@ lowering and before `llc`. It keeps BTF types, function records, and the BPF
 instructions while using one line location per function. Round 17 measured
 this against `Invalid line_info` load failures from joined synthetic entries;
 the original line precision is lost, so the pass is not enabled by default.
-`experiments/p-planner/matching-image/run-kvm.sh <out> <bzImage> <object.o>`
+`archive/experiments/p-planner/matching-image/run-kvm.sh <out> <bzImage> <object.o>`
 loads a generated syscall entry in a four-vCPU guest, checks for one native
 `pause` emission, and executes the entry with `BPF_PROG_TEST_RUN`. Round 18
 uses it on normal x86 Kbuild IR for `alarm_timer_wait_running`; the evidence

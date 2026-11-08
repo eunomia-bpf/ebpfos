@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-core-call-contracts-20261011.tar.gz`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/SOURCE-EFFECT-COMPLETENESS-20261011.md](../../../experiments/sc-static-calls/SOURCE-EFFECT-COMPLETENESS-20261011.md):
+From [archive/experiments/sc-static-calls/SOURCE-EFFECT-COMPLETENESS-20261011.md](../../archive/experiments/sc-static-calls/SOURCE-EFFECT-COMPLETENESS-20261011.md):
 
 > Raw `results/sc-core-call-contracts-20261011/`, compressed after publication
 > as `results/sc-core-call-contracts-20261011.tar.gz`, retains commands, canonical
@@ -48,6 +48,6 @@ Table format revision: 2.
 
 Extraction limitations (current raw availability is recorded in the inventory):
 
-- sc-core-call-contracts-20261011/publication/experiments/sc-static-calls/source-effect-completeness-20261011.csv: no unambiguous named header; cells retained by position, column meanings need review
+- sc-core-call-contracts-20261011/publication/archive/experiments/sc-static-calls/source-effect-completeness-20261011.csv: no unambiguous named header; cells retained by position, column meanings need review
 
 CSV extracts: [sc-core-call-contracts-20261011.tar.gz.001.csv](sc-core-call-contracts-20261011.tar.gz.001.csv), [sc-core-call-contracts-20261011.tar.gz.002.csv](sc-core-call-contracts-20261011.tar.gz.002.csv), [sc-core-call-contracts-20261011.tar.gz.003.csv](sc-core-call-contracts-20261011.tar.gz.003.csv), [sc-core-call-contracts-20261011.tar.gz.004.csv](sc-core-call-contracts-20261011.tar.gz.004.csv), [sc-core-call-contracts-20261011.tar.gz.005.csv](sc-core-call-contracts-20261011.tar.gz.005.csv), [sc-core-call-contracts-20261011.tar.gz.006.csv](sc-core-call-contracts-20261011.tar.gz.006.csv), [sc-core-call-contracts-20261011.tar.gz.007.csv](sc-core-call-contracts-20261011.tar.gz.007.csv), [sc-core-call-contracts-20261011.tar.gz.008.csv](sc-core-call-contracts-20261011.tar.gz.008.csv), [sc-core-call-contracts-20261011.tar.gz.009.csv](sc-core-call-contracts-20261011.tar.gz.009.csv).

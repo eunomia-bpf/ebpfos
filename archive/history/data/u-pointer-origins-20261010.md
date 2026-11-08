@@ -2,7 +2,7 @@
 
 Raw: `results/u-pointer-origins-20261010/`.
 
-The [producer analysis](../../../experiments/u-imports/pointer-origins-20261010.md) describes a C++ field-write accounting correction with LLVM 18.1.3. Canonical IR and BTF were read in place for the selected mutex, mm teardown, sorting, BPF list/hash, red-black tree and no-fault-copy bodies. [Commands](u-pointer-origins-20261010.commands.csv) and [identity](u-pointer-origins-20261010.identity.csv) retain preparation, inputs and failed attempts. There was no KVM run, kernel change, whole-image compilation or read-side promotion.
+The [producer analysis](../../archive/experiments/u-imports/pointer-origins-20261010.md) describes a C++ field-write accounting correction with LLVM 18.1.3. Canonical IR and BTF were read in place for the selected mutex, mm teardown, sorting, BPF list/hash, red-black tree and no-fault-copy bodies. [Commands](u-pointer-origins-20261010.commands.csv) and [identity](u-pointer-origins-20261010.identity.csv) retain preparation, inputs and failed attempts. There was no KVM run, kernel change, whole-image compilation or read-side promotion.
 
 The old host control mistakenly counted a select joining a non-null source argument and an integer poison address as entirely non-null source pointers. The [control facts](u-pointer-origins-20261010.control-facts.csv) preserve the before/after failure and passing final matrix. The corrected SSA-origin analysis follows selects, PHIs, GEPs and freezes, distinguishes integer addresses, and refuses unproved loads, calls, cycles, unknown aliases, partial/bulk/assembly writes and external initialization. Effective nullability stayed true in the counterexample, so the erroneous candidate count was not an unsafe verifier admission.
 

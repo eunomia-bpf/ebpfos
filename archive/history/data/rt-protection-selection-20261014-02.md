@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-protection-selection-20261014-02`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/protection-group-analysis.md](../../../experiments/rt-component-runtime/protection-group-analysis.md):
+From [archive/experiments/rt-component-runtime/protection-group-analysis.md](../../archive/experiments/rt-component-runtime/protection-group-analysis.md):
 
 > The selected source modules and both reference WK rows are retained in
 > `results/rt-protection-selection-20261014-02/`. Reference verdicts come from
@@ -25,7 +25,7 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `rt-protection-selection-20261014-02/host-protection_component.c.log.gz`: experiments/rt-component-runtime/protection_component.c:30:14: error: assigning to 'vma_flags_t' from incompatible type 'unsigned long'
+- `rt-protection-selection-20261014-02/host-protection_component.c.log.gz`: archive/experiments/rt-component-runtime/protection_component.c:30:14: error: assigning to 'vma_flags_t' from incompatible type 'unsigned long'
 - `rt-protection-selection-20261014-02/native-ir.log.gz`: module asm ".lto_discard __probestub_x86_fpu_after_save, __probestub_x86_fpu_before_save, __probestub_x86_fpu_copy_dst, __probestub_x86_fpu_dropped, __probestub_x86_fpu_regs_activated, __probestub_x86_fpu_regs_deactivated, __probestub_x86_fpu_xstate_check_failed, __traceiter_x86_fpu_after_save, __traceiter_x86_fpu_before_save, __traceiter_x86_fpu_copy_dst, __traceiter_x86_fpu_dropped, __traceiter_x86_fpu_regs_activated, __traceiter_x86_fpu_regs_deactivated, __traceiter_x86_fpu_xstate_check_failed, __tracepoint_x86_fpu_after_save, __tracepoint_x86_fpu_before_save, __tracepoint_x86_fpu_copy_dst, __tracepoint_x86_fpu_dropped, __tracepo
 - `rt-protection-selection-20261014-02/host-protection_component.c.log.gz`: 1 error generated.
 - `rt-protection-selection-20261014-02/selection.json.gz`: [1].subprogram_verdicts[5].subprogram=6

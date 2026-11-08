@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-percpu-register-stores-20261011.tar.gz`. Run
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/percpu-register-stores-20261011.md](../../../experiments/u-imports/percpu-register-stores-20261011.md):
+From [archive/experiments/u-imports/percpu-register-stores-20261011.md](../../archive/experiments/u-imports/percpu-register-stores-20261011.md):
 
 > Raw: `results/u-percpu-register-stores-20261011/`, including the aborted build,
 > pre-guest setup failure and both guest pairs. Key extracts:

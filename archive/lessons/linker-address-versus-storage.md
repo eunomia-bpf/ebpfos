@@ -40,7 +40,7 @@ The historical native binding is retired. Today's [design](../../docs/design.md)
 
 ## Notice it early
 
-The [APIC registration rule/CSV](../../experiments/sc-static-calls/APIC-REGISTRATIONS-20261011.md)
+The [APIC registration rule/CSV](../archive/experiments/sc-static-calls/APIC-REGISTRATIONS-20261011.md)
 recovers source objects from a different boundary form: a linker section
 completely covered by LLVM pointer initializers. Exact ELF symbols locate
 those declarations; native pointer bytes supply neither values nor memory
@@ -74,7 +74,7 @@ unit. Sixteen WK rows have the alias-related first diagnostic, but the next
 containing full-run admission count is pending. Raw:
 `results/v-linker-data-aliases-20261010.tar.gz`.
 
-RT's [load-average group/28 CSVs](../../experiments/rt-component-runtime/loadavg-group-analysis.md)
+RT's [load-average group/28 CSVs](../archive/experiments/rt-component-runtime/loadavg-group-analysis.md)
 encounters the same alias in the separately compiled native oracle on October
 14. The existing C++ linker's `--data-symbols` recovers the exact same-address,
 compatible defined `jiffies_64` storage before selecting the two bodies; it
@@ -86,7 +86,7 @@ with the final separate KVM pair in `results/rt-loadavg-group-20261014-05/`.
 
 ## Per-CPU template storage recurrence, 2026-10-11
 
-[U's focused correction/CSV](../../experiments/u-imports/cpu-template-addresses-20261011.md)
+[U's focused correction/CSV](../archive/experiments/u-imports/cpu-template-addresses-20261011.md)
 finds that native BTF identity alone left `_cea_offset`'s ordinary address
 in private BPF map storage. Replacing remaining template references with
 the original section root plus exact field offset repairs storage identity,
@@ -97,7 +97,7 @@ verifier messages and identities. Scalar CPU deltas remain scalars.
 
 ## Native function initializer recurrence, 2026-10-12
 
-The [delay identity check/CSV](../../experiments/sc-static-calls/NATIVE-DELAY-IDENTITIES-20261012.md)
+The [delay identity check/CSV](../archive/experiments/sc-static-calls/NATIVE-DELAY-IDENTITIES-20261012.md)
 imports actual BTF prototypes but leaves a native function-pointer initializer
 in `.rel.data`, which libbpf explicitly skips. An initializer-only extern also
 has no emitted FUNC BTF. Two complete KVM guests check four original callers;
@@ -115,11 +115,11 @@ address. Raw: `results/sc-native-delay-identities-20261012/` (compressed).
 
 ## Registry dependency references, 2026-10-13
 
-SC's [registry check/CSV](../../experiments/sc-static-calls/REGISTRY-REFERENCES-20261013.md) finds source-function pointers used solely as reader references in compiler binding tables. These references falsely postpone five already-declared delay/clock boundaries. Identity/prototype dependencies remove ten such initializer globals without changing instructions, operands or call attributes; all callable target code references remain. The surviving Linux addressability markers still postpone the imports. Source dependency identity is not a runtime code address, and this repair claims no closed target set or admission. Raw: `results/sc-registry-references-20261013/`.
+SC's [registry check/CSV](../archive/experiments/sc-static-calls/REGISTRY-REFERENCES-20261013.md) finds source-function pointers used solely as reader references in compiler binding tables. These references falsely postpone five already-declared delay/clock boundaries. Identity/prototype dependencies remove ten such initializer globals without changing instructions, operands or call attributes; all callable target code references remain. The surviving Linux addressability markers still postpone the imports. Source dependency identity is not a runtime code address, and this repair claims no closed target set or admission. Raw: `results/sc-registry-references-20261013/`.
 
 ## Discarded addressability recurrence, 2026-10-13
 
-The [addressability check/CSV](../../experiments/sc-static-calls/DISCARDED-ADDRESSABILITY-20261013.md)
+The [addressability check/CSV](../archive/experiments/sc-static-calls/DISCARDED-ADDRESSABILITY-20261013.md)
 finds one Linux `.discard.addressable` marker in each of the five leading
 delay/clock bodies. Such retention has no storage in the linked executable.
 The native-set pass checks executable ELF sections and complete source uses
@@ -131,7 +131,7 @@ The canonical query reads five bodies only and removes nothing from its lazy
 module. Full-run admission remains WK's measurement. Raw:
 `results/sc-discard-addressability-20261013/` (compressed).
 
-SC's [typed target descriptors/CSV](../../experiments/sc-static-calls/TYPED-TARGET-DESCRIPTORS-20261013.md)
+SC's [typed target descriptors/CSV](../archive/experiments/sc-static-calls/TYPED-TARGET-DESCRIPTORS-20261013.md)
 finds the same false initializer in the registry's target descriptions. The
 realtime clock is a known `alarm_base.get_timespec` target; its target array
 and containing registry add two data-address obligations. Symbolic typed
@@ -141,7 +141,7 @@ export. The six-body source comparison changes no instruction, operand or
 call attribute; no target set or admission is declared complete. Raw:
 `results/sc-typed-target-descriptors-20261013/` (compressed).
 
-The [static candidate-reference check/CSV](../../experiments/sc-static-calls/STATIC-TARGET-REFERENCES-20261013.md)
+The [static candidate-reference check/CSV](../archive/experiments/sc-static-calls/STATIC-TARGET-REFERENCES-20261013.md)
 finds the same false initializer in static-call candidate arrays. Source
 identity/prototype references remove 430 compiler initializer references from
 the two leading saved bindings, covering 215 targets; four caller bodies,
@@ -150,7 +150,7 @@ source states, target metadata and completeness flags stay unchanged. Native
 values are retained. Compiler controls pass; original admission awaits WK.
 Raw: `results/sc-static-target-references-20261013/` (compressed).
 
-The [retention-symbol follow-up/CSV](../../experiments/sc-static-calls/RETENTION-SYMBOLS-20261013.md)
+The [retention-symbol follow-up/CSV](../archive/experiments/sc-static-calls/RETENTION-SYMBOLS-20261013.md)
 finds the five delay/clock markers still present in WK `221458` preparation.
 The old cleanup rejected every nonempty module assembly stream. LLVM MC
 parses the canonical stream with no references to those markers; the revised
@@ -161,7 +161,7 @@ WK work; raw: `results/sc-retention-symbols-20261013/evidence.tar.gz`.
 
 ## Live numeric boundary observations, 2026-10-15
 
-The [scheduler class comparison/CSVs](../experiments/u-imports/kernel-symbol-addresses-20261015/analysis.md) distinguishes five boundary-using functions from real allocations. The generic C++ import requires an unambiguous zero-sized global `STT_NOTYPE` in allocated executable-image storage, no BTF VAR, and complete address-use chains ending in comparisons. It emits upstream const-void `.ksyms` metadata while preserving the unsized LLVM declaration; libbpf resolves the live symbol, without embedding native image addresses. Six representative shapes admit, nineteen host refusal cases remain, and an actual scalar byte read rejects at the ordinary verifier. The initial read fixture stopped at an uninitialized argument; only its corrected second guest establishes memory rejection. Across all twelve original storage cases, errors19→13 and advanced2/admitted2/lost0, with three admission controls retained. Scheduler-class traversal still needs typed allocation views. This is admission evidence, with no caller switching, original execution or per-call cost result; the historical native-address replacement remains retired. Raw: `results/u-kernel-addresses-20261015/`.
+The [scheduler class comparison/CSVs](../archive/experiments/u-imports/kernel-symbol-addresses-20261015/analysis.md) distinguishes five boundary-using functions from real allocations. The generic C++ import requires an unambiguous zero-sized global `STT_NOTYPE` in allocated executable-image storage, no BTF VAR, and complete address-use chains ending in comparisons. It emits upstream const-void `.ksyms` metadata while preserving the unsized LLVM declaration; libbpf resolves the live symbol, without embedding native image addresses. Six representative shapes admit, nineteen host refusal cases remain, and an actual scalar byte read rejects at the ordinary verifier. The initial read fixture stopped at an uninitialized argument; only its corrected second guest establishes memory rejection. Across all twelve original storage cases, errors19→13 and advanced2/admitted2/lost0, with three admission controls retained. Scheduler-class traversal still needs typed allocation views. This is admission evidence, with no caller switching, original execution or per-call cost result; the historical native-address replacement remains retired. Raw: `results/u-kernel-addresses-20261015/`.
 
 ## Extracted scalar alias recurrence, 2026-10-19
 
@@ -173,11 +173,11 @@ can have a synthesized spelling rather than the native C typedef. Comparing
 the actual integer representation recovers that storage identity without a
 private initializer, fabricated boundary extent or integer-built pointer.
 The existing [memory rule](../history/idioms/memory-model.md) retains the independent
-write/value obligations. [Paired controls and selected cohort](../experiments/u-imports/scalar-linker-aliases-20261019/analysis.md) distinguish host binding/instruction checks from subsequent real KVM admission and linking.
+write/value obligations. [Paired controls and selected cohort](../archive/experiments/u-imports/scalar-linker-aliases-20261019/analysis.md) distinguish host binding/instruction checks from subsequent real KVM admission and linking.
 
 ## Focused L1 extraction recurrence, 2026-10-26
 
-The [matched E comparison and CSVs](../../experiments/u-imports/l1-loop-20261026/analysis.md)
+The [matched E comparison and CSVs](../archive/experiments/u-imports/l1-loop-20261026/analysis.md)
 initially extracts the original unit without the canonical `linker.map`.
 Both plain and tagged objects retain an unresolved `jiffies` in
 `.data..cacheline_aligned`; four real guest attempts stop at libbpf open,

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-null-span-guards-20261014`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/NULL-SPAN-GUARDS-20261014.md](../../../experiments/sc-static-calls/NULL-SPAN-GUARDS-20261014.md):
+From [archive/experiments/sc-static-calls/NULL-SPAN-GUARDS-20261014.md](../../archive/experiments/sc-static-calls/NULL-SPAN-GUARDS-20261014.md):
 
 > Compiler base `d00b43cec5d2`, LLVM 18.1.3; WK prepared blob `4ba598f642f2`
 > and canonical BTF read in place. No KVM or whole-image run. Compressed sources,

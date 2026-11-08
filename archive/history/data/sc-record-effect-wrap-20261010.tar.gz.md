@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-record-effect-wrap-20261010.tar.gz`. Run da
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/sc-static-calls/record-effect-wrap.md](../../../experiments/sc-static-calls/record-effect-wrap.md):
+From [archive/experiments/sc-static-calls/record-effect-wrap.md](../../archive/experiments/sc-static-calls/record-effect-wrap.md):
 
 > Raw: `results/sc-record-effect-wrap-20261010/`, retained as
 > `results/sc-record-effect-wrap-20261010.tar.gz` (paired compiler controls,

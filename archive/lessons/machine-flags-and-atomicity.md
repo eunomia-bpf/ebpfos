@@ -2,7 +2,7 @@
 
 An instruction can return the expected integer while changing carry, overflow, direction flag or atomicity incorrectly. These effects drive later Linux control flow and memory access.
 
-The [November 4 fault-store record and CSV](../../experiments/koperation/2026-11-04/analysis.md)
+The [November 4 fault-store record and CSV](../archive/experiments/koperation/2026-11-04/analysis.md)
 finds five emitted instructions behind descriptors named for one MOV. Inspect
 actual emitter bytes before treating an existing descriptor as one operation.
 Ordinary MOV stores already have BPF meaning; source exception metadata can
@@ -24,7 +24,7 @@ Raw failed and corrected runs remain in `results/asm/x87-input-goto-before-kvm/`
 and `results/asm/x87-matching-context-kvm/`; observations are in the report's
 `register-results.csv`.
 
-The [October18 scalar-store comparison](../experiments/u-imports/store-widths-20261018/analysis.md)
+The [October18 scalar-store comparison](../archive/experiments/u-imports/store-widths-20261018/analysis.md)
 finds the existing source-width repair applied only to argument objects. Native
 global stores were still merged across BTF fields; redundant-byte removal also
 left missing narrow authority rows. Extend width retention to exact symbol
@@ -35,7 +35,7 @@ coverage;100 roots advance5/admit4/lose0,one new name links. Its0 observed
 calls and2,048 private-record matches do not prove original execution or a
 field lifetime invariant.
 
-The [October 17 qualified retry controls](../experiments/u-imports/qualified-retries-20261017/analysis.md)
+The [October 17 qualified retry controls](../archive/experiments/u-imports/qualified-retries-20261017/analysis.md)
 find eleven incorrect ordinary-memory recoveries through annotated source
 views, explicit debug address spaces and conflicting aliases. A matching
 `atomic_t` layout was insufficient. Check every source view before accepting
@@ -253,7 +253,7 @@ and full ordering remains the compiler/runtime obligation under Design P4/P7.
 
 ## Product retry effects, 2026-10-11
 
-[U's product rule and CSVs](../../experiments/u-imports/atomic-retry-20261011.md)
+[U's product rule and CSVs](../archive/experiments/u-imports/atomic-retry-20261011.md)
 retain two independent global reject→admit controls and separate original-Linux
 versus L1 execution: 8,192 sequential pairs and 64 four-CPU rounds match.
 The prototype whitelist would accept and discard an additional volatile load
@@ -269,7 +269,7 @@ Finite comparisons do not establish general ordering or whole-image gain.
 
 ## Register inputs through CPU selection, 2026-10-11
 
-[U's GS-store control and CSVs](../../experiments/u-imports/percpu-register-stores-20261011.md)
+[U's GS-store control and CSVs](../archive/experiments/u-imports/percpu-register-stores-20261011.md)
 retain 6 admissions/12 refusals and 1,024 complete native/BPF record matches.
 Stock `this_cpu_ptr` overwrites r1-r5: retaining a value for the store needs
 r6 in the proof, the same native register result, and an explicit LLVM r6
@@ -284,7 +284,7 @@ input grants the independently checked global a non-null argument. No compiler
 check, lifetime promotion or annotation was introduced. Raw:
 `results/u-percpu-register-stores-20261011/`. WK credit remains pending.
 
-The [narrow GS XADD control/CSV](../../experiments/u-imports/narrow-gs-xadd-20261012.md)
+The [narrow GS XADD control/CSV](../archive/experiments/u-imports/narrow-gs-xadd-20261012.md)
 checks another register-width obligation: byte and halfword XADD replace only
 AL/AX, while the proof's memory load zero-extends the returned old value.
 MOVZX after the single GS instruction clears the remaining result bits and
@@ -298,7 +298,7 @@ stress proof is claimed.
 
 ## One-instruction GS arithmetic, 2026-10-11
 
-The [GS arithmetic control/CSVs](../../experiments/u-imports/percpu-arithmetic-20261011.md)
+The [GS arithmetic control/CSVs](../archive/experiments/u-imports/percpu-arithmetic-20261011.md)
 keep INC/DEC/ADD/SUB as their original 32/64-bit GS opcode. Rewriting INC/DEC
 as ADD/SUB changes carry; selecting a CPU and then doing a separate memory
 update adds a migration window. MOV bookkeeping preserves flags, the proof
@@ -315,7 +315,7 @@ bytes. Two canonical accounting globals admit without execution. This finite,
 CPU-pinned instruction-family comparison is not concurrent-writer evidence
 or a proof of whole-image admission, migration exclusions or runtime speed.
 
-The [logical extension and CSVs](../../experiments/u-imports/percpu-logical-20261011.md)
+The [logical extension and CSVs](../archive/experiments/u-imports/percpu-logical-20261011.md)
 retain 60 valid forms/17 refusals and 1,024 separate-native matches. MC names
 full narrow immediates `AND8mi`/`AND16mi`, whereas 64-bit forms use `mi32`;
 assuming the latter suffix left two literal controls and a core OR16 unresolved.
@@ -364,7 +364,7 @@ flag bits. No verifier rule or bounds requirement changed.
 
 ## GS comparison failure still requires a store, 2026-10-12
 
-The [scalar GS comparison rule/CSV](../../experiments/u-imports/gs-compare-20261012.md)
+The [scalar GS comparison rule/CSV](../archive/experiments/u-imports/gs-compare-20261012.md)
 checks a destination store on both CMPXCHG outcomes. A proof that checks only
 the successful update would incorrectly permit a failed comparison on a
 read-only destination or without writer authority; x86 writes the old word
@@ -386,7 +386,7 @@ The October29 native MMIO width [repair and KVM controls](../../experiments/p-co
 
 ## Single-opcode REP ABI and post-effect faults, 2026-11-04
 
-The [KOPS REP record](../../experiments/koperation/2026-11-04/analysis.md)
+The [KOPS REP record](../archive/experiments/koperation/2026-11-04/analysis.md)
 replaces the earlier count-conversion wrapper with one REP opcode. Preserving
 flags inside a seven-instruction wrapper fixed that symptom but did not meet
 the design. Bind RDI/RSI/RCX directly to BPF r1/r2/r4, move footprint arithmetic

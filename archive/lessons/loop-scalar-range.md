@@ -81,14 +81,14 @@ retains the original selector for its actual CPU-local pointer and final stop
 check. This copies diagnostic context only, not Linux owned state. KVM then
 admits both variants and executes two simultaneously retained source pointers,
 with 160 entries/320 original calls matching a separate native guest.
-[Analysis and CSV](../../experiments/rt-component-runtime/entry-set-concurrent-analysis.md)
+[Analysis and CSV](../archive/experiments/rt-component-runtime/entry-set-concurrent-analysis.md)
 retain the rejection, source change and complete result. No verifier rule or
 budget changes; keeping source values outside callback-exposed storage preserves
 the checked relation without assuming a callback cannot write its context.
 
 ## Checked slot pointer across a mutating call, 2026-10-13
 
-The first [bound-completion diagnostic](../../experiments/rt-component-runtime/bound-completion-analysis.md)
+The first [bound-completion diagnostic](../archive/experiments/rt-component-runtime/bound-completion-analysis.md)
 checks a request slot selector, completes the input and then reloads that
 selector for execution release. The compiled manager rejects at 1,673 processed
 instructions: `R2 unbounded memory access`, invalid `ebpfos_execution_change`

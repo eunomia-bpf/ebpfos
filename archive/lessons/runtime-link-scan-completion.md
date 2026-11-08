@@ -7,7 +7,7 @@ unexamined suffix contained no second definition.
 
 ## Evidence and correction
 
-[RT's link preparation analysis](../../experiments/rt-component-runtime/link-analysis.md)
+[RT's link preparation analysis](../archive/experiments/rt-component-runtime/link-analysis.md)
 retains `results/rt-link-20261012-02/`: in separate native and L1 KVM guests,
 case 101 requests finish after the first of two matching definitions.
 Both return zero, select handle 29 and seal the scan. The following duplicate
@@ -22,7 +22,7 @@ selection. Run `-03` passes 102 cases/312 snapshots per guest. Run `-04`
 records remaining counts and adds empty and distinct-export controls:
 104 cases/319 snapshots, all native/compiled observations equal, zero
 assertion failures. Each final object admits 269 instructions with unchanged
-budgets. The [attempt CSV](../../experiments/rt-component-runtime/link-attempts.csv)
+budgets. The [attempt CSV](../archive/experiments/rt-component-runtime/link-attempts.csv)
 keeps the failing case distinct from the fixes.
 
 ## Scope and trade-off

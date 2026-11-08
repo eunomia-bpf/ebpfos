@@ -74,7 +74,7 @@ subsets separately from open stock-verifier representations.
 
 | Idiom | Design written | Completed closure pilot functions | Admitted | Running |
 | --- | --- | --- | ---: | ---: |
-| Scalar/array/buffer writes to private bounded storage | Yes | [U's scoped body list](../../../experiments/u-imports/STATUS.md), including two inlined queue diagnostics | 68 | 68 |
+| Scalar/array/buffer writes to private bounded storage | Yes | [U's scoped body list](../../archive/experiments/u-imports/STATUS.md), including two inlined queue diagnostics | 68 | 68 |
 | Private reference-counter protocol (no lifetime transfer) | Yes, scoped numeric subset | `__file_ref_put`, `__file_ref_put_badval`, `refcount_dec_if_one`, `refcount_warn_saturate`, `refcount_inc.3570` | 5 | 5 |
 | Locks/IRQ-saving/mutexes | Draft, producer/context mapping unresolved | None | 0 | 0 |
 | Allocation/free and ownership transfer | Draft, owned producer/slots unresolved | None | 0 | 0 |
@@ -82,29 +82,29 @@ subsets separately from open stock-verifier representations.
 
 Write pilots compare 2,048 distinct cases in separate four-vCPU KVM guests; they do
 not establish general shared-object authority, type migration or switching.
-[Evidence](../../../experiments/u-imports/WRITE-CLOSURES.md).
-[Full buffer closure](../../../experiments/u-imports/BUFFER-CLOSURES.md).
-The [counter closure](../../../experiments/u-imports/COUNTER-CLOSURES.md) adds
+[Evidence](../../archive/experiments/u-imports/WRITE-CLOSURES.md).
+[Full buffer closure](../../archive/experiments/u-imports/BUFFER-CLOSURES.md).
+The [counter closure](../../archive/experiments/u-imports/COUNTER-CLOSURES.md) adds
 1,024 identical cases for the original CAS/saturation/dead-zone bodies.
 Ownership-producing gets/puts, destruction and concurrency remain unproven;
 numeric atomic success does not create a verifier reference.
-The [increment/decrement closure](../../../experiments/u-imports/REFCOUNT-INC-CLOSURES.md)
+The [increment/decrement closure](../../archive/experiments/u-imports/REFCOUNT-INC-CLOSURES.md)
 adds one distinct body, with both operation orders in one admitted caller,
 1,024 identical pairs and fresh canonical admission. Neither these counters
 nor the expanding private-write subset proves general ownership or locking.
-The [FIFO constructor/consumer closure](../../../experiments/u-imports/KFIFO-SOURCE-CLOSURES.md)
+The [FIFO constructor/consumer closure](../../archive/experiments/u-imports/KFIFO-SOURCE-CLOSURES.md)
 adds four original bodies over private borrowed backing storage. Three source
 consumers keep their loops and barriers; the complete constructor is ordinarily
 inlined into its allocating caller frame. Its 1,024 paired cases include
 wrapped refill/read and peek without advancing. Allocation/free, shared
 publication, concurrency and the earlier smaller backing context remain open.
-The [record FIFO closure](../../../experiments/u-imports/KFIFO-RECORD-CLOSURES.md)
+The [record FIFO closure](../../archive/experiments/u-imports/KFIFO-RECORD-CLOSURES.md)
 adds six distinct source bodies with the repeated constructor. The producer
 constructs one- and two-byte headers; original consumers peek, truncate reads
 and skip whole records. All seven closure bodies pass stock admission and
 match 1,024 separate four-vCPU KVM pairs. This remains a private borrowed-buffer
 protocol; it adds no allocation, lock or lifetime-reference coverage.
-The [linear FIFO output pilot](../../../experiments/u-imports/KFIFO-LINEAR-CLOSURES.md)
+The [linear FIFO output pilot](../../archive/experiments/u-imports/KFIFO-LINEAR-CLOSURES.md)
 links two more original exports into that same source-created record protocol.
 Both optional tail-pointer paths, masked physical offsets and unmasked record
 cursors pass stock admission and match 1,024 separate KVM pairs. Empty record

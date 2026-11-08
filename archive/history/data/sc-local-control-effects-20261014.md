@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-local-control-effects-20261014`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/LOCAL-CONTROL-EFFECTS-20261014.md](../../../experiments/sc-static-calls/LOCAL-CONTROL-EFFECTS-20261014.md):
+From [archive/experiments/sc-static-calls/LOCAL-CONTROL-EFFECTS-20261014.md](../../archive/experiments/sc-static-calls/LOCAL-CONTROL-EFFECTS-20261014.md):
 
 > CSV. Raw:
 > `results/sc-local-control-effects-20261014/evidence.tar.gz` contains paired

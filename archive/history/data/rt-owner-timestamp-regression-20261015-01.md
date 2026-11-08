@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-owner-timestamp-regression-20261015-01`. Ru
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/owner-analysis.md](../../../experiments/rt-component-runtime/native-entry/owner-analysis.md):
+From [archive/experiments/rt-component-runtime/native-entry/owner-analysis.md](../../archive/experiments/rt-component-runtime/native-entry/owner-analysis.md):
 
 > - `results/rt-busybox-owner-20261015-01/` and `-02/` stop before KVM on an
 >   unnecessary ambiguous `dentry` header request. Requesting only the adapter's

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-registered-entry-unsafe-20261013-01`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/registered-entry-analysis.md](../../../experiments/rt-component-runtime/registered-entry-analysis.md):
+From [archive/experiments/rt-component-runtime/registered-entry-analysis.md](../../archive/experiments/rt-component-runtime/registered-entry-analysis.md):
 
 > Host attempt stopped on
 > two unused C++ variables in the negative branch; no guest ran.
@@ -29,13 +29,13 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `rt-registered-entry-unsafe-20261013-01/orchestration.log.gz`: RuntimeError: build-control: /workspaces/repository/experiments/rt-component-runtime/reference_control.cpp:561:8: error: unused variable 'admitted_ns' [-Werror,-Wunused-variable]
-- `rt-registered-entry-unsafe-20261013-01/orchestration.log.gz`: /workspaces/repository/experiments/rt-component-runtime/reference_control.cpp:229:13: error: unused variable 'previous_registered' [-Werror,-Wunused-variable]
+- `rt-registered-entry-unsafe-20261013-01/orchestration.log.gz`: RuntimeError: build-control: /workspaces/repository/archive/experiments/rt-component-runtime/reference_control.cpp:561:8: error: unused variable 'admitted_ns' [-Werror,-Wunused-variable]
+- `rt-registered-entry-unsafe-20261013-01/orchestration.log.gz`: /workspaces/repository/archive/experiments/rt-component-runtime/reference_control.cpp:229:13: error: unused variable 'previous_registered' [-Werror,-Wunused-variable]
 - `rt-registered-entry-unsafe-20261013-01/entry1-assembly-requirements.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-registered-entry-unsafe-20261013-01/work/compiler/assembly.so", "-passes=p-x86-require-lowered,verify", "/workspaces/repository/results/rt-registered-entry-unsafe-20261013-01/work/entry1-types.bc", "-o", "/workspaces/repository/results/rt-registered-entry-unsafe-20261013-01/work/entry1-assembly-requirements.bc"], "rc": 0}
 - `rt-registered-entry-unsafe-20261013-01/manager-refine.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-registered-entry-unsafe-20261013-01/work/compiler/induction.so", "-load-pass-plugin=/workspaces/repository/results/rt-registered-entry-unsafe-20261013-01/work/compiler/loop-counts.so", "-load-pass-plugin=/workspaces/repository/results/rt-registered-entry-unsafe-20261013-01/work/compiler/scaled.so", "-load-pass-plugin=/workspaces/repository/results/rt-registered-entry-unsafe-20261013-01/work/compiler/rounded.so", "-load-pass-plugin=/workspaces/repository/results/rt-registered-entry-unsafe-20261013-01/work/compiler/identities.so", "-load-pass-plugin=/workspaces/r
 - `rt-registered-entry-unsafe-20261013-01/entry1-refine.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-registered-entry-unsafe-20261013-01/work/compiler/induction.so", "-load-pass-plugin=/workspaces/repository/results/rt-registered-entry-unsafe-20261013-01/work/compiler/loop-counts.so", "-load-pass-plugin=/workspaces/repository/results/rt-registered-entry-unsafe-20261013-01/work/compiler/scaled.so", "-load-pass-plugin=/workspaces/repository/results/rt-registered-entry-unsafe-20261013-01/work/compiler/rounded.so", "-load-pass-plugin=/workspaces/repository/results/rt-registered-entry-unsafe-20261013-01/work/compiler/identities.so", "-load-pass-plugin=/workspaces/r
-- `rt-registered-entry-unsafe-20261013-01/build-control.log.gz`: /workspaces/repository/experiments/rt-component-runtime/reference_control.cpp:561:8: error: unused variable 'admitted_ns' [-Werror,-Wunused-variable]
-- `rt-registered-entry-unsafe-20261013-01/build-control.log.gz`: /workspaces/repository/experiments/rt-component-runtime/reference_control.cpp:229:13: error: unused variable 'previous_registered' [-Werror,-Wunused-variable]
+- `rt-registered-entry-unsafe-20261013-01/build-control.log.gz`: /workspaces/repository/archive/experiments/rt-component-runtime/reference_control.cpp:561:8: error: unused variable 'admitted_ns' [-Werror,-Wunused-variable]
+- `rt-registered-entry-unsafe-20261013-01/build-control.log.gz`: /workspaces/repository/archive/experiments/rt-component-runtime/reference_control.cpp:229:13: error: unused variable 'previous_registered' [-Werror,-Wunused-variable]
 - `rt-registered-entry-unsafe-20261013-01/entry1-prepare.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-registered-entry-unsafe-20261013-01/work/prepare.so", "-passes=ebpfos-component-elf,verify", "/workspaces/repository/results/rt-registered-entry-unsafe-20261013-01/work/entry1-bound.bc", "-o", "/workspaces/repository/results/rt-registered-entry-unsafe-20261013-01/work/entry1-prepared.bc"], "rc": 0}
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-imports-closed-leaves-strict-kvm-20261002.ta
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/P-CLOSED-LEAF-COMPILE-IN.md](../../../experiments/u-imports/P-CLOSED-LEAF-COMPILE-IN.md):
+From [archive/experiments/u-imports/P-CLOSED-LEAF-COMPILE-IN.md](../../archive/experiments/u-imports/P-CLOSED-LEAF-COMPILE-IN.md):
 
 > A real four-vCPU KVM guest retried all six emitted ELFs on Linux
 > `7.1.8-00193-g72237ebe70b9-dirty`, image SHA-256

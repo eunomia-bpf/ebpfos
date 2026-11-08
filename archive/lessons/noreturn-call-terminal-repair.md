@@ -8,7 +8,7 @@ The 2026-10-05 [f1c022ab step-scope record](https://github.com/eunomia-bpf/ebpfo
 
 The later [native-result record](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/v-verifier/KOPERATION-RESULT-TYPES.md) corrected a separate audit lookup that read pre-sort BTF-ID label positions rather than actual ID/flag pairs. That [coordinate error](instruction-coordinate-domains.md) changed no admission or execution count. It reinforces the need to inspect the real no-return registration; it is not evidence that the failed source-return rewrite was necessary.
 
-The [October 15 recurrence and CSVs](../../experiments/u-imports/unreachable-exits-20261015/analysis.md)
+The [October 15 recurrence and CSVs](../archive/experiments/u-imports/unreachable-exits-20261015/analysis.md)
 finds the complementary case: two source-no-return Linux exits have ordinary
 native registration flags 64. Their actual pre-body rejection is `last insn
 is not an exit or jmp`, followed by zero processed instructions. An initial

@@ -78,7 +78,7 @@ Resolve the intended object's and metadata tables' actual retained locations bef
 
 [measurement identity drift](measurement-identity-drift.md), [stale output files](stale-output-files.md), [archive relocation](retained-archive-layout.md#archive-relocation).
 
-The [October 15 dispatch PoC/CSV](../../experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md)
+The [October 15 dispatch PoC/CSV](../archive/experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md)
 first fails with missing `bpf/btf.h`: its frozen repository-relative include
 root omitted libbpf's headers. Copying those headers into the same snapshot
 repairs the host build. The first `final/commands.json` failure and successful

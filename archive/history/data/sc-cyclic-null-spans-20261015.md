@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-cyclic-null-spans-20261015`. Run date 2026-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/CYCLIC-NULL-SPANS-20261015.md](../../../experiments/sc-static-calls/CYCLIC-NULL-SPANS-20261015.md):
+From [archive/experiments/sc-static-calls/CYCLIC-NULL-SPANS-20261015.md](../../archive/experiments/sc-static-calls/CYCLIC-NULL-SPANS-20261015.md):
 
 > An initial candidate lost a backedge callback view; the corrected rule checks
 > all retained cyclic views as additional restrictions. Initial failed controls

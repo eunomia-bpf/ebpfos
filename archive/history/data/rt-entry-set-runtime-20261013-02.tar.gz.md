@@ -4,13 +4,13 @@ Recorded 2026-10-10 from `results/rt-entry-set-runtime-20261013-02.tar.gz`. Run 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/README.md](../../../experiments/rt-component-runtime/README.md):
+From [archive/experiments/rt-component-runtime/README.md](../../archive/experiments/rt-component-runtime/README.md):
 
 > ```sh
-> python3 experiments/rt-component-runtime/run_entry_set.py --runtime-handover --out results/NEW-RUN
-> python3 experiments/rt-component-runtime/test_runtime_storage_contract.py --run results/NEW-RUN
-> python3 experiments/rt-component-runtime/run_entry_set.py --arrivals --out results/NEW-REGRESSION
-> python3 experiments/rt-component-runtime/extract_entry_set_runtime.py \
+> python3 archive/experiments/rt-component-runtime/run_entry_set.py --runtime-handover --out results/NEW-RUN
+> python3 archive/experiments/rt-component-runtime/test_runtime_storage_contract.py --run results/NEW-RUN
+> python3 archive/experiments/rt-component-runtime/run_entry_set.py --arrivals --out results/NEW-REGRESSION
+> python3 archive/experiments/rt-component-runtime/extract_entry_set_runtime.py \
 >   --run results/NEW-RUN --host-failure results/rt-entry-set-runtime-20261013-01 \
 >   --native-failure results/rt-entry-set-runtime-20261013-02 --regression results/NEW-REGRESSION
 > ```

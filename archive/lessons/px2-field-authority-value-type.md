@@ -2,7 +2,7 @@
 
 A write contract that checks destination type, offset and width can authorize the right field while failing to verify that the stored value has the pointer type, lifetime and authority required by that field.
 
-The [October15 publication-input check](../experiments/u-imports/pointer-publication-20261015/analysis.md)
+The [October15 publication-input check](../archive/experiments/u-imports/pointer-publication-20261015/analysis.md)
 also distinguishes compare-exchange's desired value from its expected word.
 The initial compiler requirement misclassified an expected-only comparison
 as publication; the valid host counterexample fails that candidate. Only the

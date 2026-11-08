@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-source-provider-20261004.tar.gz`. Run date 2
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/SOURCE-PROVIDER-FRONTIER.md](../../../experiments/u-imports/SOURCE-PROVIDER-FRONTIER.md):
+From [archive/experiments/u-imports/SOURCE-PROVIDER-FRONTIER.md](../../archive/experiments/u-imports/SOURCE-PROVIDER-FRONTIER.md):
 
 > The selected object set and matching image are unchanged, so the table cites
 > the completed nine-batch KVM cohort in

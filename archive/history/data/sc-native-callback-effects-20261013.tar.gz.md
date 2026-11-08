@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-native-callback-effects-20261013.tar.gz`. R
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/NATIVE-CALLBACK-EFFECTS-20261013.md](../../../experiments/sc-static-calls/NATIVE-CALLBACK-EFFECTS-20261013.md):
+From [archive/experiments/sc-static-calls/NATIVE-CALLBACK-EFFECTS-20261013.md](../../archive/experiments/sc-static-calls/NATIVE-CALLBACK-EFFECTS-20261013.md):
 
 > # Native callback effects
 >

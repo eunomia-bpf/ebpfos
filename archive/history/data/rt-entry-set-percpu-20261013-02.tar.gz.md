@@ -4,12 +4,12 @@ Recorded 2026-10-10 from `results/rt-entry-set-percpu-20261013-02.tar.gz`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/README.md](../../../experiments/rt-component-runtime/README.md):
+From [archive/experiments/rt-component-runtime/README.md](../../archive/experiments/rt-component-runtime/README.md):
 
 > ```sh
-> python3 experiments/rt-component-runtime/run_entry_set.py --percpu --out results/NEW-RUN
-> python3 experiments/rt-component-runtime/run_entry_set.py --runtime-handover --out results/NEW-REGRESSION
-> python3 experiments/rt-component-runtime/extract_entry_set_percpu.py \
+> python3 archive/experiments/rt-component-runtime/run_entry_set.py --percpu --out results/NEW-RUN
+> python3 archive/experiments/rt-component-runtime/run_entry_set.py --runtime-handover --out results/NEW-REGRESSION
+> python3 archive/experiments/rt-component-runtime/extract_entry_set_percpu.py \
 >   --run results/NEW-RUN --syntax-failure results/rt-entry-set-percpu-20261013-01 \
 >   --linkage-failure results/rt-entry-set-percpu-20261013-02 \
 >   --entry-failure results/rt-entry-set-percpu-20261013-03 --regression results/NEW-REGRESSION
@@ -23,13 +23,13 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `rt-entry-set-percpu-20261013-02/failure.log.gz`: RuntimeError: build-control: In file included from /workspaces/repository/experiments/rt-component-runtime/entry_set_control.cpp:21:
-- `rt-entry-set-percpu-20261013-02/failure.log.gz`: /workspaces/repository/experiments/rt-component-runtime/pcpu_percpu_storage.h:22:16: error: cannot initialize a variable of type 'void *(*)(const void *, const void *, unsigned int)' with an rvalue of type 'void *'
+- `rt-entry-set-percpu-20261013-02/failure.log.gz`: RuntimeError: build-control: In file included from /workspaces/repository/archive/experiments/rt-component-runtime/entry_set_control.cpp:21:
+- `rt-entry-set-percpu-20261013-02/failure.log.gz`: /workspaces/repository/archive/experiments/rt-component-runtime/pcpu_percpu_storage.h:22:16: error: cannot initialize a variable of type 'void *(*)(const void *, const void *, unsigned int)' with an rvalue of type 'void *'
 - `rt-entry-set-percpu-20261013-02/entry1-assembly-requirements.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-entry-set-percpu-20261013-02/work/compiler/assembly.so", "-passes=p-x86-require-lowered,verify", "/workspaces/repository/results/rt-entry-set-percpu-20261013-02/work/entry1-types.bc", "-o", "/workspaces/repository/results/rt-entry-set-percpu-20261013-02/work/entry1-assembly-requirements.bc"], "rc": 0}
 - `rt-entry-set-percpu-20261013-02/manager-refine.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-entry-set-percpu-20261013-02/work/compiler/induction.so", "-load-pass-plugin=/workspaces/repository/results/rt-entry-set-percpu-20261013-02/work/compiler/loop-counts.so", "-load-pass-plugin=/workspaces/repository/results/rt-entry-set-percpu-20261013-02/work/compiler/scaled.so", "-load-pass-plugin=/workspaces/repository/results/rt-entry-set-percpu-20261013-02/work/compiler/rounded.so", "-load-pass-plugin=/workspaces/repository/results/rt-entry-set-percpu-20261013-02/work/compiler/identities.so", "-load-pass-plugin=/workspaces/repository/results/rt-entry-set-perc
 - `rt-entry-set-percpu-20261013-02/entry1-refine.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-entry-set-percpu-20261013-02/work/compiler/induction.so", "-load-pass-plugin=/workspaces/repository/results/rt-entry-set-percpu-20261013-02/work/compiler/loop-counts.so", "-load-pass-plugin=/workspaces/repository/results/rt-entry-set-percpu-20261013-02/work/compiler/scaled.so", "-load-pass-plugin=/workspaces/repository/results/rt-entry-set-percpu-20261013-02/work/compiler/rounded.so", "-load-pass-plugin=/workspaces/repository/results/rt-entry-set-percpu-20261013-02/work/compiler/identities.so", "-load-pass-plugin=/workspaces/repository/results/rt-entry-set-perc
-- `rt-entry-set-percpu-20261013-02/build-control.log.gz`: /workspaces/repository/experiments/rt-component-runtime/entry_set_control.cpp:152:218: error: cannot cast from type 'struct rt_pcpu_old_map' to pointer type 'const void *'
-- `rt-entry-set-percpu-20261013-02/build-control.log.gz`: /workspaces/repository/experiments/rt-component-runtime/entry_set_control.cpp:152:244: error: cannot cast from type 'struct rt_pcpu_new_map' to pointer type 'const void *'
+- `rt-entry-set-percpu-20261013-02/build-control.log.gz`: /workspaces/repository/archive/experiments/rt-component-runtime/entry_set_control.cpp:152:218: error: cannot cast from type 'struct rt_pcpu_old_map' to pointer type 'const void *'
+- `rt-entry-set-percpu-20261013-02/build-control.log.gz`: /workspaces/repository/archive/experiments/rt-component-runtime/entry_set_control.cpp:152:244: error: cannot cast from type 'struct rt_pcpu_new_map' to pointer type 'const void *'
 - `rt-entry-set-percpu-20261013-02/entry1-prepare.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-entry-set-percpu-20261013-02/work/prepare.so", "-passes=ebpfos-component-elf,verify", "/workspaces/repository/results/rt-entry-set-percpu-20261013-02/work/entry1-bound.bc", "-o", "/workspaces/repository/results/rt-entry-set-percpu-20261013-02/work/entry1-prepared.bc"], "rc": 0}
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

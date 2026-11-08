@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-busybox-pending-20261015-08`. Run date 2026
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/pending-analysis.md](../../../experiments/rt-component-runtime/native-entry/pending-analysis.md):
+From [archive/experiments/rt-component-runtime/native-entry/pending-analysis.md](../../archive/experiments/rt-component-runtime/native-entry/pending-analysis.md):
 
 > The final pair is `results/rt-busybox-pending-20261015-08/`; the fresh preceding
 > member/eight-group pair is `results/rt-pending-member-regression-20261015-01/`.

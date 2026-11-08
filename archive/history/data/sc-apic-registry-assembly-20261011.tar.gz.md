@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-apic-registry-assembly-20261011.tar.gz`. Ru
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/APIC-REGISTRY-ASSEMBLY-20261011.md](../../../experiments/sc-static-calls/APIC-REGISTRY-ASSEMBLY-20261011.md):
+From [archive/experiments/sc-static-calls/APIC-REGISTRY-ASSEMBLY-20261011.md](../../archive/experiments/sc-static-calls/APIC-REGISTRY-ASSEMBLY-20261011.md):
 
 > A module-assembly store references a slot by symbol, without an LLVM global
 > use. The initial registry check incorrectly certifies that slot immutable.

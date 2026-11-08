@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-tagged-btf-fix-20261006.tar.gz`. Run date 20
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/EFFECT-BTF-RECONCILIATION.md](../../../experiments/u-imports/EFFECT-BTF-RECONCILIATION.md):
+From [archive/experiments/u-imports/EFFECT-BTF-RECONCILIATION.md](../../archive/experiments/u-imports/EFFECT-BTF-RECONCILIATION.md):
 
 > The final-image table now emits **two raw-spinlock pairs and four kfunc IDs**,
 > matching the generated definitions used for the instrumented image byte for

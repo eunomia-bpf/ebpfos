@@ -45,7 +45,7 @@ imports still refuse the one incomplete source contract; no check is bypassed.
 
 Cloning a function while retaining local-variable tuples from its original debug scope can crash LLVM's debug emitter. The instruction clone is valid, but its retained metadata still describes a foreign owner.
 
-The [October 20 SHA layout migration](../experiments/rt-component-runtime/sha-init/layout-analysis.md)
+The [October 20 SHA layout migration](../archive/experiments/rt-component-runtime/sha-init/layout-analysis.md)
 exposes the same metadata-graph obligation in a retained source contract.
 Relayout updated the instruction debug type while a distinct
 `ebpfos.source.value-abi` record still named the old layout; the typed import
@@ -64,7 +64,7 @@ confirms observed emitter recovery after the paired metadata repair without
 claiming recovered admission before KVM or isolated attribution of the new
 compiler context.
 
-The [returning-step check](../../experiments/u-imports/returning-steps-20261012.md)
+The [returning-step check](../archive/experiments/u-imports/returning-steps-20261012.md)
 recurs on 2026-10-12 with an added continuation parameter. Newly described
 parameters initially had no retained variables/debug values; BTF rejected
 unnamed arguments. Adding names alone then dropped existing argument
@@ -126,27 +126,27 @@ Both failed readbacks remain beside the successful controls, with no guest.
 
 The [October22 short-loop fixtures/CSV](../experiments/p-asm-files/short-source-loops-20261022/analysis.md) repeat incomplete entry metadata after normal caller ABI lowering changes an unused context parameter to an integer. A separate test entry calls that unused parameter with zero, supplies its own named pointer parameter, and reuses the existing BTF function naming helper after renaming the generated caller. Initial ABI/BTF refusals are retained separately; they establish no kernel-function execution. The final separate KVM runs compare 4,096 cases for each unchanged Linux body.
 
-On 2026-10-05, a51b063a diagnosed LLVM 18.1.3 DwarfDebug::endFunctionImpl crashes in tlb_flush_mmu and create_init_stack_vma after a boot-feature fold. Foreign retained scopes changed the scope vector while LLVM iterated it. Remapping tuples to the clone preserved local variables, labels, locations and BTF; 08be9d61 separately preserved source metadata during ABI scope repair. Both roots then emitted and failed later stock KVM checks, zero admissions. The incremental repaired census was 871/146 ordinary admissions, reusing 1,029 earlier rows; its sole new admission was probe-only and source-bearing admissions fell 79→77. Raw: results/q-feature-effect-canonical-20261004/repaired-two/. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
+On 2026-10-05, a51b063a diagnosed LLVM 18.1.3 DwarfDebug::endFunctionImpl crashes in tlb_flush_mmu and create_init_stack_vma after a boot-feature fold. Foreign retained scopes changed the scope vector while LLVM iterated it. Remapping tuples to the clone preserved local variables, labels, locations and BTF; 08be9d61 separately preserved source metadata during ABI scope repair. Both roots then emitted and failed later stock KVM checks, zero admissions. The incremental repaired census was 871/146 ordinary admissions, reusing 1,029 earlier rows; its sole new admission was probe-only and source-bearing admissions fell 79→77. Raw: results/q-feature-effect-canonical-20261004/repaired-two/. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/archive/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
 
 The [recovered October 4 Q archive](https://github.com/eunomia-bpf/ebpfos/blob/ab192b244a23d8665d483afd9e0b6d01bfef969b/docs/history/data/q-feature-effect-canonical-20261004.tar.gz.md) separates the initial feature-only census from the two repaired loads. All 1,031 rows in each named table agree on stage outcomes except these two roots: compilation recovers 869→871, admissions stay 146. The other 1,029 outcomes are reused, so this is an incremental repaired census. The [guest extract](../history/data/q-feature-effect-canonical-20261004.tar.gz.guest-and-attempts.csv) identifies the actual later failures: stock denial of `flush_tlb_mm_range` for `tlb_flush_mmu`, and libbpf's bad `__tracepoint_mmap_lock_start_locking` map relocation for `create_init_stack_vma`. Completed cases precede the init-exit panic; neither a repaired host build nor the terminal guest marker establishes source execution.
 
 ## Root cause
 
-The dated record locates retained tuple ownership, not source instruction semantics. Inference: cloning instructions without their complete metadata ownership graph deferred the defect to codegen. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
+The dated record locates retained tuple ownership, not source instruction semantics. Inference: cloning instructions without their complete metadata ownership graph deferred the defect to codegen. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/archive/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
 
 ## Options and trade-offs
 
-Remapping retained nodes at the LLVM clone preserves source and type information with compiler effort. The [October20 CRC component/CSV](../experiments/eval/git-crc-agent-20261020/analysis.md) repeats this when an already-internal loop helper retains a public debug scope: libbpf drops its unmatched global FUNC and emits function-info type ID zero. Applying the existing scope normalizer after context internalization preserves instruction bytes and exposes subsequent pointer/loop failures honestly. Deleting all metadata can diagnose the crash but does not yield the required typed object. A textual-IR retry was discarded. Correct cloning leaves the stock verifier and source operations intact and fits today's typed compiled functions. The repaired objects gained no admission, and the mixed incremental census supplies no performance claim. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
+Remapping retained nodes at the LLVM clone preserves source and type information with compiler effort. The [October20 CRC component/CSV](../experiments/eval/git-crc-agent-20261020/analysis.md) repeats this when an already-internal loop helper retains a public debug scope: libbpf drops its unmatched global FUNC and emits function-info type ID zero. Applying the existing scope normalizer after context internalization preserves instruction bytes and exposes subsequent pointer/loop failures honestly. Deleting all metadata can diagnose the crash but does not yield the required typed object. A textual-IR retry was discarded. Correct cloning leaves the stock verifier and source operations intact and fits today's typed compiled functions. The repaired objects gained no admission, and the mixed incremental census supplies no performance claim. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/archive/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
 
 ## Decision and rule location
 
-The entry-inline/ABI scope repairs kept source descriptions with their cloned owner. [Design Compilation](../../docs/design.md) assigns emission to LLVM; [AGENTS.md](../../AGENTS.md) requires honest build failures and measured scope. The crash was repaired; full faithful source admission remains **open**. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
+The entry-inline/ABI scope repairs kept source descriptions with their cloned owner. [Design Compilation](../../docs/design.md) assigns emission to LLVM; [AGENTS.md](../../AGENTS.md) requires honest build failures and measured scope. The crash was repaired; full faithful source admission remains **open**. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/archive/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
 
 ## Notice it early
 
 Compare the retained tuple's direct and lexical-block owners before emission. The complete [a51b063a C++ repair and regression](https://github.com/eunomia-bpf/ebpfos/commit/a51b063a) remaps local/label owners and checks actual BTF emission. The saved [executable comparison](../history/data/q-feature-effect-canonical-20261004.tar.gz.executable-comparison.csv) reports equal executable bytes against a metadata-free diagnostic for both roots; that comparison cannot make the metadata-free object a typed loadable control. These are retained historical observations, not a new compiler run.
 
-Test direct and lexical-block retained scopes, labels and type nodes through actual debug/BTF emission after cloning and inlining. Distinguish a metadata-free diagnostic from a loadable typed output. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
+Test direct and lexical-block retained scopes, labels and type nodes through actual debug/BTF emission after cloning and inlining. Distinguish a metadata-free diagnostic from a loadable typed output. [Complete debug-scope census record](https://github.com/eunomia-bpf/ebpfos/blob/a51b063a/archive/experiments/p-planner/kop-opcodes/STATUS.md), [ABI metadata follow-up](https://github.com/eunomia-bpf/ebpfos/commit/08be9d61).
 
 ## Outlined predicate scope ownership
 
@@ -169,7 +169,7 @@ local scopes. Final objects retain BTF, report static root linkage and admit
 in canonical stock KVM; the original-source differential matches 256 cases.
 The global object remains rejected by the instruction limit. Require actual
 emitted metadata and distinguish static execution from independent globals.
-[Analysis/CSV](../../experiments/u-imports/sha-source-control-20261010.md),
+[Analysis/CSV](../archive/experiments/u-imports/sha-source-control-20261010.md),
 raw `results/u-sha-source-control-20261010.tar.gz`: `static-1-build-final.log`,
 `debug-scope-payloads/`, `stock-btf/`.
 
@@ -181,7 +181,7 @@ earlier metadata-free admissions into typed controls, or make the original
 global pass. Preserve the real compile-unit graph and emitted BTF rather
 than rely on an earlier IR verifier return code. This keeps source fidelity
 at metadata-repair effort without changing stock verification; no runtime
-speed was measured. [Complete attempts and final build](../../experiments/u-imports/sha-source-control-20261010.md).
+speed was measured. [Complete attempts and final build](../archive/experiments/u-imports/sha-source-control-20261010.md).
 
 ## Related lessons
 
@@ -195,7 +195,7 @@ remained in their original function. LLVM verification rejected foreign debug
 ownership. `RF_NoModuleLevelChanges` retains the original metadata graph when
 only local instruction operands change. The repair keeps BTF/source metadata;
 the real LRU writer admits and matches 64 native snapshots. A later independent
-NULL-destination counterexample stops model rollout. [Analysis/CSV](../../experiments/u-imports/typed-store-source-views-20261010.md);
+NULL-destination counterexample stops model rollout. [Analysis/CSV](../archive/experiments/u-imports/typed-store-source-views-20261010.md);
 raw `results/u-modeled-store-20261010/field-source-prepare.log` and
 `field-source-retry.log`. No metadata deletion or verifier-budget change.
 
@@ -253,7 +253,7 @@ subprogram alone does not repair every call and loop-location owner.
 
 The [copy-nullability ordering control/CSV](../../experiments/v-verifier/COPY-NULLABILITY-20261012.md) replaces an inline assembly call with its real bound register variant. The first direct calls omit `!dbg`, so LLVM rejects all three controls: `inlinable function call in a function with debug info must have a !dbg location`. Assigning the caller’s source scope fixes this host metadata error; 29 final controls pass. Raw `results/v-copy-nonnull-order-20261012/before-direct-call-debug-*` preserves the input and failures, separate from the completed native differential.
 
-The [returning-call compiler/CSV](../../experiments/u-imports/returning-calls-20261012.md)
+The [returning-call compiler/CSV](../archive/experiments/u-imports/returning-calls-20261012.md)
 exposes a physical-prototype recurrence: joining independently lowered caller
 and callee units mixed a scalar-tail call with the callee's original pointer
 interface. Preparation failed before KVM. Joining their actual source bodies
@@ -263,7 +263,7 @@ as checked BTF contracts, are withdrawn for a new unproved caller, and add no
 LLVM assumption. A real later NULL caller rejects in L1. Raw
 `results/u-returning-calls-20261012/` retains the failed preparation and loads.
 
-The [scalar-step group/CSV](../../experiments/u-imports/scalar-loop-steps-20261013.md)
+The [scalar-step group/CSV](../archive/experiments/u-imports/scalar-loop-steps-20261013.md)
 recurs when outlining arithmetic from a generated callback. Its function has
 BTF debug information, while its cloned arithmetic has no instruction source
 location. Copying that missing location onto the new direct calls produces
@@ -292,7 +292,7 @@ The [2026-10-17 ABI replacement/CSVs](../../experiments/p-asm-files/code-address
 
 The [October17 chosen-process agent loop](../../experiments/eval/agent-evolution/analysis.md) initially inlines original/proposed source bodies into one router without call-site debug locations. LLVM rejects foreign subprogram attachments and conflicting argument variables. Giving each inlining call its real caller location retains the distinct source scopes and emits valid BTF;no debug stripping is used. Two routed graphs then load in real KVM. Complete source/native-layout checks precede inlining,and the checked final tool reproduces the exact executed ELF bytes. The failed source and LLVM diagnostics remain under `results/wk-agent-evolution-20261017T072943Z/`;[actual attempts](../../experiments/eval/agent-evolution/attempts.csv) keep host rejection separate from later runtime eligibility.
 
-RT sleeping-frame follow-up (2026-10-17): a callable ELF wrapper can inherit its inlined zero-argument callee DISubprogram, so pahole omits the wrapper FUNC even when the physical wrapper still accepts an unused register frame. Recover the missing interface from the retained actual homogeneous table VAR/FUNC_PROTO only after checking live ELF cell, physical ABI and unused pointer arguments; append IDs without changing existing types/flags. Table metadata alone grants no admission or activation. The paired cold/actual-frame evidence is in `experiments/rt-live/task-sleeping-analysis.md`. The [October25 scheduler/file composition](../experiments/rt-linking/scheduler-file-20261025/analysis.md) repeats the missing-FUNC stop when reusing a file-only image: selecting its actual syscall-table callable type is an image prerequisite, not permission to bind an unchecked target.
+RT sleeping-frame follow-up (2026-10-17): a callable ELF wrapper can inherit its inlined zero-argument callee DISubprogram, so pahole omits the wrapper FUNC even when the physical wrapper still accepts an unused register frame. Recover the missing interface from the retained actual homogeneous table VAR/FUNC_PROTO only after checking live ELF cell, physical ABI and unused pointer arguments; append IDs without changing existing types/flags. Table metadata alone grants no admission or activation. The paired cold/actual-frame evidence is in `experiments/rt-live/task-sleeping-analysis.md`. The [October25 scheduler/file composition](../archive/experiments/rt-linking/scheduler-file-20261025/analysis.md) repeats the missing-FUNC stop when reusing a file-only image: selecting its actual syscall-table callable type is an image prerequisite, not permission to bind an unchecked target.
 
 
 The October19 [variadic boundary follow-on/CSVs](../experiments/p-asm-files/variadic-bindings-20261019/analysis.md) retains distinct clone scope objects but still loses four original native FUNC records:the private va_state prototype and the genuine C prototype share the same DWARF function name. Native ELF instructions remain present. Rebase the disposable clone’s debug name,linkage and retained variables before changing its ABI. Allfour complete original graphs return;all114 prior interface graphs/flags retain,and137 native bodies are byte-identical. Sixteen family controls and12,288 KVM return/store pairs pass. Metadata identity affects interface availability;it supplies no caller locking or lifetime proof.

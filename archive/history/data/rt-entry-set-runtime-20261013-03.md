@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-entry-set-runtime-20261013-03`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/entry-set-runtime-analysis.md](../../../experiments/rt-component-runtime/entry-set-runtime-analysis.md):
+From [archive/experiments/rt-component-runtime/entry-set-runtime-analysis.md](../../archive/experiments/rt-component-runtime/entry-set-runtime-analysis.md):
 
 > Successful raw: `results/rt-entry-set-runtime-20261013-03/`. Both controllers and
 > BusyBox producers exit zero. Native and compiled streams match 152 unique

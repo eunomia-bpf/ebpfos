@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-busybox-slice-preempt-20261002.tar.gz`. Run 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/BUSYBOX-PREEMPT-PAIR.md](../../../experiments/u-imports/BUSYBOX-PREEMPT-PAIR.md):
+From [archive/experiments/u-imports/BUSYBOX-PREEMPT-PAIR.md](../../archive/experiments/u-imports/BUSYBOX-PREEMPT-PAIR.md):
 
 > The matching image and IR are those in
 > `../m2-busybox-set/slice.md`, image SHA-256

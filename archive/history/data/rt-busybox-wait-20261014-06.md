@@ -12,7 +12,7 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `rt-busybox-wait-20261014-06/wait-entries1.log.gz`: /workspaces/repository/experiments/rt-component-runtime/native-entry/wait_entries.c:21:131: error: incomplete definition of type 'struct signal_struct'
+- `rt-busybox-wait-20261014-06/wait-entries1.log.gz`: /workspaces/repository/archive/experiments/rt-component-runtime/native-entry/wait_entries.c:21:131: error: incomplete definition of type 'struct signal_struct'
 - `rt-busybox-wait-20261014-06/component2-ir.log.gz`: !1516 = !DIEnumerator(name: "___GFP_RETRY_MAYFAIL_BIT", value: 14)
 - `rt-busybox-wait-20261014-06/allocator1-memory-lowering.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-busybox-wait-20261014-06/work/compiler/assembly.so", "-passes=p-x86-memory-lower", "/workspaces/repository/results/rt-busybox-wait-20261014-06/work/allocator1-optimize.bc", "-o", "/workspaces/repository/results/rt-busybox-wait-20261014-06/work/allocator1-memory-lowering.bc"], "rc": 0}
 - `rt-busybox-wait-20261014-06/wait-entries1.log.gz`: 1 error generated.

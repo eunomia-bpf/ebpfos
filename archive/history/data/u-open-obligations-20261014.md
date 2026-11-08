@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-open-obligations-20261014`. Run date 2026-10
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/source-cpu-write-authority-20261014/analysis.md](../../../experiments/u-imports/source-cpu-write-authority-20261014/analysis.md):
+From [archive/experiments/u-imports/source-cpu-write-authority-20261014/analysis.md](../../archive/experiments/u-imports/source-cpu-write-authority-20261014/analysis.md):
 
 > Raw is compressed under **`results/u-open-obligations-20261014/`**. The seven
 > ELFs are restored byte-for-byte from WK's retained objects, rather than

@@ -28,7 +28,7 @@ An earlier October 4 instance appears in the [whole S era report](https://github
 
 ## Root cause
 
-The [October 11 GS store control](../../experiments/u-imports/percpu-stores-20261011.md)
+The [October 11 GS store control](../archive/experiments/u-imports/percpu-stores-20261011.md)
 repeated this setup failure while reusing a guest helper that mounted only
 proc/dev. `results/u-percpu-stores-20261011/candidate-serial.log.gz` retains the
 missing-BTF message; `retry-sysfs/` mounts sysfs on the same image and reaches
@@ -62,4 +62,4 @@ mounts sysfs before loading.
 
 The October15 [NULL-use differential attempt/CSVs](../../experiments/v-verifier/CHECKED-NULL-USES-20261015.md) repeats this minimal-guest omission. Mounting sysfs restores discovery of the unchanged image BTF and the original object loads; its subsequent EPERM is the independent terminal-effect execution restriction, not another BTF refusal. Raw: results/v-null-use-poc-20261015/differential-missing-sysfs/.
 
-The [October 19 checked-alias differential](../experiments/u-imports/checked-alias-contracts-20261019/analysis.md) reuses a legacy guest helper that mounts dev/proc only. Its first compiled query cannot discover kernel BTF and runs no BPF cases. Creating `/sys` and mounting sysfs on the same image completes all 2,048 records against the already retained separate-native records. Both guest serials and output archives remain under `results/u-const-forwarding-20261019/differential/`; the failed discovery is not a body rejection.
+The [October 19 checked-alias differential](../archive/experiments/u-imports/checked-alias-contracts-20261019/analysis.md) reuses a legacy guest helper that mounts dev/proc only. Its first compiled query cannot discover kernel BTF and runs no BPF cases. Creating `/sys` and mounting sysfs on the same image completes all 2,048 records against the already retained separate-native records. Both guest serials and output archives remain under `results/u-const-forwarding-20261019/differential/`; the failed discovery is not a body rejection.

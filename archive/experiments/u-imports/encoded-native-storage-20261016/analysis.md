@@ -30,7 +30,7 @@ The native ELF's segment cannot hold a larger BTF section in place. The retained
 
 ## Regressions and remaining work
 
-Regressions were checked against WK's latest completed `20261016T013806Z` result before this rule. The [preceding exact input/verifier readback](../../../../experiments/u-imports/source-static-storage-20261016/analysis.md) still applies: `dl_bw_visited` rejects the untrusted root_domain store after its NULL check; `dl_clear_root_domain_cpu` rejects that nullable/untrusted field at a checked call. A NULL check cannot supply missing lifetime or write authority. No trust restoration, new KVM run or recovery is claimed here. The newer WK refresh remains a separate pending measurement.
+Regressions were checked against WK's latest completed `20261016T013806Z` result before this rule. The [preceding exact input/verifier readback](../source-static-storage-20261016/analysis.md) still applies: `dl_bw_visited` rejects the untrusted root_domain store after its NULL check; `dl_clear_root_domain_cpu` rejects that nullable/untrusted field at a checked call. A NULL check cannot supply missing lifetime or write authority. No trust restoration, new KVM run or recovery is claimed here. The newer WK refresh remains a separate pending measurement.
 
 BusyBox `pcpu_next_md_free_region` and `pcpu_chunk_refresh_hint` last scoped-admitted and were not rerun. __mod_zone_page_state last stops at a memory boundary; _prb_read_valid remains native/not rerun. No loop, workload, real-entry or per-call timing result is added. The next compiler obligation is the source value representation and its stores, after this native storage description step.
 

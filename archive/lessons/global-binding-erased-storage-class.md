@@ -1,6 +1,6 @@
 # Importing a global erased the section needed for per-CPU lowering
 
-The [SC CPU-instance key check/CSV](../../experiments/sc-static-calls/CPU-KEY-DESTINATIONS-20261013.md)
+The [SC CPU-instance key check/CSV](../archive/experiments/sc-static-calls/CPU-KEY-DESTINATIONS-20261013.md)
 finds five false key-write effects in four canonical SMP bodies: integer
 address reconstruction hid their recognized current-CPU source objects.
 Reusing that identity only for fully contained writes separates those stores;
@@ -13,7 +13,7 @@ and the missing-storage refusal. Raw:
 
 ## Linked-source preparation recurrence, 2026-10-12
 
-[U's paired core check/CSV](../../experiments/u-imports/cpu-link-preparation-20261012.md)
+[U's paired core check/CSV](../archive/experiments/u-imports/cpu-link-preparation-20261012.md)
 finds the same loss in the load-test driver: it cleared `cpu_number`'s native
 per-CPU section before GS lowering, although the source name, type and metadata
 remained. Retaining that section clears `_prb_read_valid`'s preparation stop;
@@ -23,7 +23,7 @@ The read-only GS control matches 1,024 separate-native records on four CPUs.
 Raw `results/u-cpu-link-repair-20261012/` retains both compiler arms and complete
 failure; no original-body admission, phase proof or new annotation follows.
 
-The [initializer accounting follow-up/CSV](../../experiments/u-imports/cpu-initializers-20261012.md)
+The [initializer accounting follow-up/CSV](../archive/experiments/u-imports/cpu-initializers-20261012.md)
 finds another consumer of the same lost representation: the field tool skipped
 the initializer retained as source metadata after a template became external.
 It now combines that constant with GS writers at the original CPU-area field.
@@ -34,7 +34,7 @@ source clears its GS stop, but KVM cannot open its object because retained
 `results/u-cpu-initializers-20261012/` retains that new storage failure;
 no admission or general initializer/publication proof follows.
 
-[U's source-only initializer repair/CSV](../../experiments/u-imports/cpu-initializer-witnesses-20261012.md)
+[U's source-only initializer repair/CSV](../archive/experiments/u-imports/cpu-initializer-witnesses-20261012.md)
 retains that evidence without emitting copied `init_task` storage. LLVM
 `available_externally` definitions and preserved source debug declarations keep
 all paired initializer facts and authority tables identical. Ordinary uses and
@@ -45,7 +45,7 @@ final form. KVM now opens the actual nofault-copy object, but its first argument
 is unsized and verification stops before the body at five instructions. Raw
 `results/u-cpu-witnesses-20261012/`; zero admission gains, annotations +0.
 
-[The October 14 load-driver regression/CSV](../../experiments/sc-static-calls/INITIALIZER-WITNESS-DRIVER-20261014.md)
+[The October 14 load-driver regression/CSV](../archive/experiments/sc-static-calls/INITIALIZER-WITNESS-DRIVER-20261014.md)
 finds that the later measurement driver changes every mutable definition to
 external linkage, including available-external source witnesses. It thereby
 emits `init_mm` and revives its unused `init_top_pgt` dependency. Keeping that
@@ -56,7 +56,7 @@ closure acceptance remains WK's containing run. Raw paired evidence and 194
 existing witness assertions are retained under
 `results/sc-initializer-witness-driver-20261014/`.
 
-[Later opaque assembly](../../experiments/u-imports/late-asm-witnesses-20261012.md)
+[Later opaque assembly](../archive/experiments/u-imports/late-asm-witnesses-20261012.md)
 exposes another ordering counterexample: an early return can preserve an
 allocation on the first walk yet leave it retired when assembly appears after
 that walk. The native instruction then has an unresolved data symbol. The
@@ -92,7 +92,7 @@ Run early, late and repeated pass orders on the same per-CPU source. Inspect whi
 
 The [retained preemption-binding handoff](../history/data/lk-preempt-binding-20261005.tar.gz.md) supplies a separate scope-inventory recurrence from the same early-binding problem. Both original and bound source describe one opening helper and one closing helper from actual GS preemption assembly. With preserved `ebpfos.native.section`, early/repeated and late orders produce the same executable sections and one split-scope join, with private helpers and a global root. Ordinary storage and a different symbol still fail code generation rather than gaining the special preemption effect. The real `cut:_raw_read_lock` component instead stops at `get_fs_type`'s unknown interface type version after assembly lowering, so planned placement is not admission. Separate #108 KVM executes only the synthetic constant-return fixture. The retired native-import route supplies no current whole-kernel result; preserving source storage facts remains relevant.
 
-The [complete October 14 symbol-group check/CSV](../../experiments/sc-static-calls/OPEN-SYMBOL-GROUP-20261014.md)
+The [complete October 14 symbol-group check/CSV](../archive/experiments/sc-static-calls/OPEN-SYMBOL-GROUP-20261014.md)
 finds 66 of 222 load objects use image-linked inputs rather than the separately
 compiled unit. Replaying the latter gives a different baseline. Restore the
 actual cached driver input and WK's subsequent native-boundary stage before

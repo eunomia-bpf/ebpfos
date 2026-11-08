@@ -36,7 +36,7 @@ returning substitute values.
   pass the stock verifier, versus 265 / 95 when each unit carries its whole
   call closure. The wall is now admission: 324 native imports are not
   registered kfuncs, 369 pointer-type, 178 libbpf-open, 63 invalid-access
-  first failures (`experiments/u-imports/CLOSURE-CUT.md`).
+  first failures (`archive/experiments/u-imports/CLOSURE-CUT.md`).
 - The new canonical matching-image set has 1,031 BusyBox-executed functions
   and 109,968 calls, all exact-joined to the linked IR from Linux `f696333e3`.
   Its image, IR, map and BTF are pinned under

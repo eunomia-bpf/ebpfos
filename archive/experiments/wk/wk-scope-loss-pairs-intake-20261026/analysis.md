@@ -2,6 +2,6 @@ The completed readback of U commit `ea9d3509f3` reparses all 26 corrected raw lo
 
 The change-study rerun retains 57/100 fixes reaching verification, two direct admissions and three effects allowances among 23/103 checkable pairs, none also directly admitted. An entry-contract failure supplies no effects allowance; the saved 103 decisions and 206 descriptions remain unchanged. Raw `results/wk-change-effects-20261026/`; [study CSV](../wk-change-effects-20261026/results.csv).
 
-Livepatch, the ftrace IPMODIFY trampoline and sched_ext retain two successful KVM copies each. This readback adds no benchmark or performance claim. Raw `results/wk-baseline-replays-20261026/` and `results/wk-sched-ext-switch-20261026/`; [baseline CSV](../../../../experiments/wk-continuation-20261026T0225/baselines.csv).
+Livepatch, the ftrace IPMODIFY trampoline and sched_ext retain two successful KVM copies each. This readback adds no benchmark or performance claim. Raw `results/wk-baseline-replays-20261026/` and `results/wk-sched-ext-switch-20261026/`; [baseline CSV](../../wk-continuation-20261026T0225/baselines.csv).
 
 STATUS coalesces this finished comparison with the next completed census step after its thirty-minute interval. Main tiers and the whole-image result remain pending; the original census is not restarted and the closed regression matrix is unchanged. No compiler or entry-linking repair is submitted. [Finished readback CSV](results.csv).

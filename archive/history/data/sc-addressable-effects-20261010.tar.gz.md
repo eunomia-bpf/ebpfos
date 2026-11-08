@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-addressable-effects-20261010.tar.gz`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/addressable-effects.md](../../../experiments/sc-static-calls/addressable-effects.md):
+From [archive/experiments/sc-static-calls/addressable-effects.md](../../archive/experiments/sc-static-calls/addressable-effects.md):
 
 > Raw: `results/sc-addressable-effects-20261010.tar.gz` (`before.jsonl`,
 > `after.jsonl`, `delta.json`, `checks.json`, `probe.cpp`, paired headers,
@@ -27,7 +27,7 @@ Observed results (source statements, including failed attempts):
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 
-The completed source comparison builds the before and after C++ call-effect analyses against canonical inputs read in place. The [CSV](sc-addressable-effects-20261010.tar.gz.001.csv) and following pages preserve both per-call measurements, deltas and control results. Prefetch and assume calls stop appearing as writes to addressable source storage; other call effects remain unchanged in the recorded comparison. The controls check unchanged source bodies and call attributes, writable aliases, global writes and operand bundles. The [SC analysis](../../../experiments/sc-static-calls/addressable-effects.md) explains the effect classification. This precision improvement is a host source-analysis result, without KVM execution or a closed set of field producers. Whole-kernel admission remains pending.
+The completed source comparison builds the before and after C++ call-effect analyses against canonical inputs read in place. The [CSV](sc-addressable-effects-20261010.tar.gz.001.csv) and following pages preserve both per-call measurements, deltas and control results. Prefetch and assume calls stop appearing as writes to addressable source storage; other call effects remain unchanged in the recorded comparison. The controls check unchanged source bodies and call attributes, writable aliases, global writes and operand bundles. The [SC analysis](../../archive/experiments/sc-static-calls/addressable-effects.md) explains the effect classification. This precision improvement is a host source-analysis result, without KVM execution or a closed set of field producers. Whole-kernel admission remains pending.
 
 Current assessment: this retains the recorded result, not a rerun of today's compiler. Host builds and source checks are diagnostics; KVM execution requires actual guest evidence. The observations do not enlarge the original experiment's claim or establish whole-kernel boot, universal interleavings or a proof of semantic equivalence.
 

@@ -71,6 +71,6 @@ copy. Raw compressed output and consumed compiler sources/binaries are under
 The next largest U class remains real kernel storage. The active WK prefix
 has core printk failures for `console_locked`, `console_may_schedule` and
 `early_nbcon_pcpu_emergency_nesting`; its `phys_base` refusals have the
-separately published [automatic storage repair](../../../../experiments/u-imports/automatic-storage-20261019/analysis.md).
+separately published [automatic storage repair](../automatic-storage-20261019/analysis.md).
 Field nullability tables and phase/lifetime obligations remain open; this
 argument repair supplies no new field-read fact.

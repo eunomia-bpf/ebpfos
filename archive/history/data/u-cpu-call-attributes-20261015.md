@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-cpu-call-attributes-20261015`. Run date 2026
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/cpu-call-attributes-20261015/analysis.md](../../../experiments/u-imports/cpu-call-attributes-20261015/analysis.md):
+From [archive/experiments/u-imports/cpu-call-attributes-20261015/analysis.md](../../archive/experiments/u-imports/cpu-call-attributes-20261015/analysis.md):
 
 > Compressed raw output is **`results/u-cpu-call-attributes-20261015/`**:
 > `counterexample.gz`, `controls-after.gz`, both compiler builds and source

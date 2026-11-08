@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-loaded-exports-20261012-01.tar.gz`. Run dat
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/loaded-analysis.md](../../../experiments/rt-component-runtime/loaded-analysis.md):
+From [archive/experiments/rt-component-runtime/loaded-analysis.md](../../archive/experiments/rt-component-runtime/loaded-analysis.md):
 
 > Raw runs are `results/rt-loaded-exports-20261012-01/` through `-04/`,
 > untracked. Build/pass logs, emitted objects/IR, type contracts and reports,

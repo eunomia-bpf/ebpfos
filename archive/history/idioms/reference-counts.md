@@ -97,7 +97,7 @@ Result: **two compiled / two admitted / two running**, 1,024 paired cases,
 zero differences in separate four-vCPU KVM guests. The object retains three
 JIT subprograms (fixture plus both source bodies), and the verifier processes
 182 instructions under its unchanged budget.
-[Result and reproduction](../../../experiments/u-imports/COUNTER-CLOSURES.md).
+[Result and reproduction](../../archive/experiments/u-imports/COUNTER-CLOSURES.md).
 
 The additional 32-bit subset preserves the source `refcount_dec_if_one`
 one-to-zero CAS, its success result and the source release ordering, plus
@@ -115,7 +115,7 @@ Separate four-vCPU native/BPF KVM arms compare both CAS outcomes, saturation,
 counter post-state and guards on 1,024 paired inputs. The loaded program's
 BTF function records, rather than an input object or JIT count alone, record
 which source bodies were admitted. Rejected optional BTF cannot qualify as a
-typed closure. [32-bit result and reproduction](../../../experiments/u-imports/REFCOUNT32-CLOSURES.md)
+typed closure. [32-bit result and reproduction](../../archive/experiments/u-imports/REFCOUNT32-CLOSURES.md)
 records final admission and execution; general ownership remains open.
 
 ## Increment and decrement in one private caller
@@ -145,4 +145,4 @@ successful one-to-zero decrements and 526 saturated final states. Preserve the
 atomic instructions and every source branch; no contention loop is elided.
 General get-unless-zero retry bounds, concurrency, ownership and last-put
 destruction remain open.
-[Result](../../../experiments/u-imports/REFCOUNT-INC-CLOSURES.md).
+[Result](../../archive/experiments/u-imports/REFCOUNT-INC-CLOSURES.md).

@@ -4,7 +4,7 @@ A matching manifest and exporter cannot establish that the actual compiled calle
 
 ## What happened
 
-SCH's [late native checks/CSVs](../experiments/sch-file-link/late-null-20261016/analysis.md)
+SCH's [late native checks/CSVs](../archive/experiments/sch-file-link/late-null-20261016/analysis.md)
 finds the same ordering problem in nullable pointer obligations: final native
 rebinding adds stricter consumers after the original NULL-use pass. Replaying
 the existing C++ check pass after the final imports and publication contracts
@@ -39,7 +39,7 @@ Keep the caller's public entry unchanged while changing only one imported scalar
 
 ## RT's compiled publication inputs, 2026-10-12
 
-The [RT direct-call publication](../../experiments/rt-component-runtime/direct-analysis.md)
+The [RT direct-call publication](../archive/experiments/rt-component-runtime/direct-analysis.md)
 uses the same BTF model to check every emitted external function against one
 compiled global definition before libbpf's standard static ELF link. The
 counterexample keeps both caller entries and the min import unchanged while

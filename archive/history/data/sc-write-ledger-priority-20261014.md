@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-write-ledger-priority-20261014`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/WRITE-LEDGER-PRIORITY-20261014.md](../../../experiments/sc-static-calls/WRITE-LEDGER-PRIORITY-20261014.md):
+From [archive/experiments/sc-static-calls/WRITE-LEDGER-PRIORITY-20261014.md](../../archive/experiments/sc-static-calls/WRITE-LEDGER-PRIORITY-20261014.md):
 
 > The complete current greedy_80 SC share is 1,190 entries: 942 indirect bodies,
 > 242 bindings, five recursive bodies and one indirect source edge. CSV

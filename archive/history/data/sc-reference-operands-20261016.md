@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-reference-operands-20261016`. Run date 2026
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/REFERENCE-OPERANDS-20261016.md](../../../experiments/sc-static-calls/REFERENCE-OPERANDS-20261016.md):
+From [archive/experiments/sc-static-calls/REFERENCE-OPERANDS-20261016.md](../../archive/experiments/sc-static-calls/REFERENCE-OPERANDS-20261016.md):
 
 > Operands,getter decisions,counts,identities. Raw `results/sc-reference-operands-20261016/` retains compressed receipts and frozen diagnostics,including setup failures and the interrupted first reader. LLVM/Clang18.1.3;canonical inputs borrowed. Backend controls retain kernel-style local symbol linkage;the initial preemptable declaration also refused and is preserved. WK admission/closure remains pending.
 
@@ -17,9 +17,9 @@ Observed results (source statements, including failed attempts):
 - `sc-reference-operands-20261016/imports.json.gz`: references[0].status=typed_function_reference
 - `sc-reference-operands-20261016/imports.json.gz`: references[1].status=typed_function_reference
 - `sc-reference-operands-20261016/imports.json.gz`: references[2].status=typed_function_reference
-- `sc-reference-operands-20261016/publication.json.gz`: staged.experiments/sc-static-calls/REFERENCE-OPERANDS-20261016-counts.csv.mode=100644
-- `sc-reference-operands-20261016/publication.json.gz`: staged.experiments/sc-static-calls/REFERENCE-OPERANDS-20261016-counts.csv.oid=70dc17271c4c380859c9a4163728c8839f475142
-- `sc-reference-operands-20261016/publication.json.gz`: staged.experiments/sc-static-calls/REFERENCE-OPERANDS-20261016-counts.csv.sha256=57ca4962543b0e8081551a82795ccb366b845203723041a5171527fea760a10e
+- `sc-reference-operands-20261016/publication.json.gz`: staged.archive/experiments/sc-static-calls/REFERENCE-OPERANDS-20261016-counts.csv.mode=100644
+- `sc-reference-operands-20261016/publication.json.gz`: staged.archive/experiments/sc-static-calls/REFERENCE-OPERANDS-20261016-counts.csv.oid=70dc17271c4c380859c9a4163728c8839f475142
+- `sc-reference-operands-20261016/publication.json.gz`: staged.archive/experiments/sc-static-calls/REFERENCE-OPERANDS-20261016-counts.csv.sha256=57ca4962543b0e8081551a82795ccb366b845203723041a5171527fea760a10e
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 

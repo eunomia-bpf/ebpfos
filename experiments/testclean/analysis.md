@@ -780,7 +780,7 @@ existing complete ABI function check passes in real KVM in 38.79 seconds on
 the unchanged #46 image. The volatile-local provider now verifies through
 Native/component/callx routes; mixed field-call publication still reaches
 its required link refusal, and unsafe footprint and context controls remain.
-The [call-boundary report](../verifier-call-boundary/analysis.md) records the
+The [call-boundary report](../../archive/experiments/verifier-call-boundary/analysis.md) records the
 generic rule, source/producer identities and intermediate diagnostics.
 
 TEST retains that actual VERIFIER execution and terminal status at
@@ -1836,7 +1836,7 @@ The kill cause and a breaking code commit are not established by cumulative
 OOM counters. [LINK's existing report](../aot/runtime-rungs/retained-components/analysis.md#recheck-available-memory-for-each-actual-component-compile-2026-11-04)
 records the exact command/error and its resource-path repair. Matching Native1
 private-callee KVM passes117.3136s; complete runtime publication/restoration
-remains open. [KOPS's existing report](../koperation/2026-11-04/analysis.md#step-3a-retain-original-runtime-patch-dependencies-2026-11-04)
+remains open. [KOPS's existing report](../../archive/experiments/koperation/2026-11-04/analysis.md#step-3a-retain-original-runtime-patch-dependencies-2026-11-04)
 and the same intake retain its real Source boot-capture KVM pass32.8879s,
 with native/compiled reader agreement and normal verifier prototype checks.
 TEST adopts those controls without duplicate guests or measurement claims.
@@ -3984,7 +3984,7 @@ LIVE/KOPS/TREE controls are adopted without another full producer or guest.
 | Current coalesced-field/readonly argument KVM | Pass,39.536s pytest | same receipt; readonly-argument raw |
 | LIVE workload exit7 and SIGTERM rollback | Pass,17.393210s owner job | results/live-scope/current-rungs/workload-rollback/ |
 | Existing native/AOT producer physical-formal KVM | Pass,99.68s pytest | results/live-scope/current-rungs/aot-native-physical-abi/kvm.log |
-| KOPS matched REP normal/load and instruction/fault controls | Pass within recorded scopes | experiments/koperation/2026-11-04/rep-config.json |
+| KOPS matched REP normal/load and instruction/fault controls | Pass within recorded scopes | archive/experiments/koperation/2026-11-04/rep-config.json |
 
 Combined TEST make exits0 in231.656389s. Plain production input refuses;
 native/tagged executions return7 and the tagged program verifies. The prior

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-image-nonnull-20261012.tar.gz`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/construction-calls-20261012.md](../../../experiments/u-imports/construction-calls-20261012.md):
+From [archive/experiments/u-imports/construction-calls-20261012.md](../../archive/experiments/u-imports/construction-calls-20261012.md):
 
 > Raw: `results/u-image-nonnull-20261012/construction-*`, compressed source hashes,
 > build/test commands, product/core rows and fresh serial/output archives. The

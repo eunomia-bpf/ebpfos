@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-provider-full-dd9-20261005.tar.gz`. Run date
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/PROVIDER-BOUND-DD9.md](../../../experiments/u-imports/PROVIDER-BOUND-DD9.md):
+From [archive/experiments/u-imports/PROVIDER-BOUND-DD9.md](../../archive/experiments/u-imports/PROVIDER-BOUND-DD9.md):
 
 > Raw full round: `results/u-provider-full-dd9-20261005.tar.gz` (SHA-256
 > `6f5b5348921b9c8aa5aec3aea8500ad678ec3b94f88c29bfaebd36d3a37c2dd6`).

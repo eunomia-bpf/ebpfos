@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-placement-layout-20261014-01.tar.gz`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/placement-layout-analysis.md](../../../experiments/rt-component-runtime/placement-layout-analysis.md):
+From [archive/experiments/rt-component-runtime/placement-layout-analysis.md](../../archive/experiments/rt-component-runtime/placement-layout-analysis.md):
 
 > Raw execution is compressed under `results/rt-placement-layout-20261014-01/`.
 > Both four-vCPU, 1-GiB KVM guests run Linux 7.1.8 #6, built by Clang/LLD 18.1.3.

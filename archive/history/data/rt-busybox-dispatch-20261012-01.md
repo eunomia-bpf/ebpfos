@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-busybox-dispatch-20261012-01`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/vm-dispatch-analysis.md](../../../experiments/rt-component-runtime/vm-dispatch-analysis.md):
+From [archive/experiments/rt-component-runtime/vm-dispatch-analysis.md](../../archive/experiments/rt-component-runtime/vm-dispatch-analysis.md):
 
 > The product API takes five arguments, including a typed immutable entry
 > description containing acceptance and context kind. It checks closed admission,

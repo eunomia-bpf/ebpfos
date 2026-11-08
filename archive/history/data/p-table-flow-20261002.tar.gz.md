@@ -1,6 +1,6 @@
 # Host operations-table parameter and return flow
 
-This record analyzes `results/p-table-flow-20261002.tar.gz`. The [original experiment analysis](../../../experiments/p-planner/entry-table-flow.md) documents the same-build Kbuild replay and BTF comparison. The [inventory](INDEX.md) records storage and raw availability. This is a host LLVM/planner query, with no new guest or BPF admission result.
+This record analyzes `results/p-table-flow-20261002.tar.gz`. The [original experiment analysis](../../archive/experiments/p-planner/entry-table-flow.md) documents the same-build Kbuild replay and BTF comparison. The [inventory](INDEX.md) records storage and raw availability. This is a host LLVM/planner query, with no new guest or BPF admission result.
 
 Saved Clang 18.1.3 Kbuild commands replayed `fs/anon_inodes.c` and `fs/file_table.c`. A C++ query follows selected pointer parameters through SSA casts/freezes and uniquely resolved direct calls to constant-offset struct stores. The [historical parameter reader/writer](https://github.com/eunomia-bpf/ebpfos/blob/124f1c22b/tools/componentizer/plan/table_parameter_flow.cpp) consumes headerless function/zero-based argument roots and emits an explicit `root_function` heading. The [return-use reader/writer](https://github.com/eunomia-bpf/ebpfos/blob/2a23a28e9/tools/componentizer/plan/table_return_uses.cpp) consumes callee/zero-based argument/table roots and records immediate uses of the returned pointer. The retained source files have the same contents as those historical versions.
 

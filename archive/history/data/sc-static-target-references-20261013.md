@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-static-target-references-20261013`. Run dat
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/STATIC-TARGET-REFERENCES-20261013.md](../../../experiments/sc-static-calls/STATIC-TARGET-REFERENCES-20261013.md):
+From [archive/experiments/sc-static-calls/STATIC-TARGET-REFERENCES-20261013.md](../../archive/experiments/sc-static-calls/STATIC-TARGET-REFERENCES-20261013.md):
 
 > Key CSV. Compressed raw:
 > `results/sc-static-target-references-20261013/evidence.tar.gz`.

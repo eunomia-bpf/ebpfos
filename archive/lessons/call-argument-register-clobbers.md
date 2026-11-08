@@ -4,7 +4,7 @@ An actual embedded BPF call overwrites R1–R5. Declaring its argument registers
 
 ## What happened
 
-On October 11, the [local/locked bit control and extracts](../../experiments/u-imports/locked-bits-20261011.md)
+On October 11, the [local/locked bit control and extracts](../archive/experiments/u-imports/locked-bits-20261011.md)
 found a different boundary error: an inline KOperation proof updated r3, while
 native code left its previous value 777. Declaring an LLVM clobber does not
 erase the verifier's inline proof state for arbitrary BPF callers. Both the
@@ -15,7 +15,7 @@ final load controls pass and 1,024 separate-native source effects match.
 Before/after logs and the missing-sysfs attempt remain compressed under
 `results/u-locked-bits-20261011/`; no kernel-object negative executes.
 
-On 2026-10-03 [b1db47dd](https://github.com/eunomia-bpf/ebpfos/commit/b1db47dd) tied each KOperation argument to an unused output and declared the remaining argument registers clobbered. The [whole register-contract record](https://github.com/eunomia-bpf/ebpfos/blob/b1db47dd/experiments/p-planner/BUSYBOX-KOP-ARG-CLOBBERS.md) contrasts an LLVM 18 fixture using live R2 after the old call with corrected code saving that value in R6 first. Raw: `results/p-kop-arg-clobber-20261003/fixture/`. A paired complete 993-root round remained 225 compiled/76 stock-admitted in six real four-vCPU KVM batches, with no gained or lost verdicts. Raw: `results/p-kop-arg-clobber-20261003/full/`. Those loads did not establish execution of the copied Linux bodies or composed replacement.
+On 2026-10-03 [b1db47dd](https://github.com/eunomia-bpf/ebpfos/commit/b1db47dd) tied each KOperation argument to an unused output and declared the remaining argument registers clobbered. The [whole register-contract record](https://github.com/eunomia-bpf/ebpfos/blob/b1db47dd/archive/experiments/p-planner/BUSYBOX-KOP-ARG-CLOBBERS.md) contrasts an LLVM 18 fixture using live R2 after the old call with corrected code saving that value in R6 first. Raw: `results/p-kop-arg-clobber-20261003/fixture/`. A paired complete 993-root round remained 225 compiled/76 stock-admitted in six real four-vCPU KVM batches, with no gained or lost verdicts. Raw: `results/p-kop-arg-clobber-20261003/full/`. Those loads did not establish execution of the copied Linux bodies or composed replacement.
 
 ## Existing instruction inputs, 2026-10-16
 

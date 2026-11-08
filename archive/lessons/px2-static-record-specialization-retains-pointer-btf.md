@@ -64,7 +64,7 @@ obligations remain in [design](../../docs/design.md) and [AGENTS.md](../../AGENT
 
 ## Successive source argument maps, 2026-10-14
 
-The [SC greedy_80 check/CSV](../../experiments/sc-static-calls/GREEDY-INPUT-MAPS-20261014.md)
+The [SC greedy_80 check/CSV](../archive/experiments/sc-static-calls/GREEDY-INPUT-MAPS-20261014.md)
 finds a constant-argument clone inheriting its callback clone's source map.
 Six physical arguments became three; retained indices 3/4/5 now exceed the
 actual list, aborting the 942-body query. The creator composes bound values

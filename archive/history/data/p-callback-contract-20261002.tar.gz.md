@@ -4,13 +4,13 @@ Recorded 2026-10-10 from `results/p-callback-contract-20261002.tar.gz`. Run date
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/contract-types/callback-targets.md](../../../docs/history/retired-experiments/p-planner/contract-types/callback-targets.md):
+From [docs/history/retired-archive/experiments/p-planner/contract-types/callback-targets.md](../../../docs/history/retired-archive/experiments/p-planner/contract-types/callback-targets.md):
 
 > The full four-target rerun screened 337 candidates. Its cut, coverage, and
 > BTF tables are byte-identical to the previous run. Removing the new target
 > evidence and the updated validation description makes the entire generated
 > contract structurally identical to the previous one. The emitted contract is
-> `experiments/p-planner/contract.yaml`; raw audit and run output are under
+> `archive/experiments/p-planner/contract.yaml`; raw audit and run output are under
 > `results/p-callback-contract-20261002/`.
 
 No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.

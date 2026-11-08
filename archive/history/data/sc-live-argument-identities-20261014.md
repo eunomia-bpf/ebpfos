@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-live-argument-identities-20261014`. Run dat
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/LIVE-ARGUMENT-IDENTITIES-20261014.md](../../../experiments/sc-static-calls/LIVE-ARGUMENT-IDENTITIES-20261014.md):
+From [archive/experiments/sc-static-calls/LIVE-ARGUMENT-IDENTITIES-20261014.md](../../archive/experiments/sc-static-calls/LIVE-ARGUMENT-IDENTITIES-20261014.md):
 
 > Paired queries read canonical IR/BTF in place, with coherent compiler snapshot
 > `eb81cd3cf` plus this change; other bodies remain lazy. WK's prepared derivative

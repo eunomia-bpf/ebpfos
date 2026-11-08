@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-build-retirement-20261014`. Run date 2026-10
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/build-retirement-20261014/analysis.md](../../../experiments/u-imports/build-retirement-20261014/analysis.md):
+From [archive/experiments/u-imports/build-retirement-20261014/analysis.md](../../archive/experiments/u-imports/build-retirement-20261014/analysis.md):
 
 > These trees hold completed or superseded scoped compiler diagnostics, not active WK inputs. Compressed raw results and their published study analyses remain. `results/u-build-retirement-20261014/retained-tools-and-sources.tar.gz` additionally preserves remaining host executables, frozen compiler sources and small reports before scratch removal; generated IR and guest files are rebuildable intermediates and are not duplicated. Unfinished small source queries are preserved without an execution claim.
 

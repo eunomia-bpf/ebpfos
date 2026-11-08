@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-compiled-load-20261012-01`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/load-analysis.md](../../../experiments/rt-component-runtime/load-analysis.md):
+From [archive/experiments/rt-component-runtime/load-analysis.md](../../archive/experiments/rt-component-runtime/load-analysis.md):
 
 > Run 01 stops at a host C++ name
 > collision between the record and its global variable. Writing `struct` fixes
@@ -24,8 +24,8 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `rt-compiled-load-20261012-01/failure.log.gz`: RuntimeError: build-control: /workspaces/repository/experiments/rt-component-runtime/load_control.cpp:28:2: error: must use 'struct' tag to refer to type 'rt_load_data' in this scope
-- `rt-compiled-load-20261012-01/build-control.log.gz`: /workspaces/repository/experiments/rt-component-runtime/load_control.cpp:28:2: error: must use 'struct' tag to refer to type 'rt_load_data' in this scope
+- `rt-compiled-load-20261012-01/failure.log.gz`: RuntimeError: build-control: /workspaces/repository/archive/experiments/rt-component-runtime/load_control.cpp:28:2: error: must use 'struct' tag to refer to type 'rt_load_data' in this scope
+- `rt-compiled-load-20261012-01/build-control.log.gz`: /workspaces/repository/archive/experiments/rt-component-runtime/load_control.cpp:28:2: error: must use 'struct' tag to refer to type 'rt_load_data' in this scope
 - `rt-compiled-load-20261012-01/entry-refine.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-compiled-load-20261012-01/work/compiler/induction.so", "-load-pass-plugin=/workspaces/repository/results/rt-compiled-load-20261012-01/work/compiler/loop-counts.so", "-load-pass-plugin=/workspaces/repository/results/rt-compiled-load-20261012-01/work/compiler/scaled.so", "-load-pass-plugin=/workspaces/repository/results/rt-compiled-load-20261012-01/work/compiler/rounded.so", "-load-pass-plugin=/workspaces/repository/results/rt-compiled-load-20261012-01/work/compiler/identities.so", "-load-pass-plugin=/workspaces/repository/results/rt-compiled-load-20261012-01/wor
 - `rt-compiled-load-20261012-01/entry-memory-lowering.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-compiled-load-20261012-01/work/compiler/assembly.so", "-passes=p-x86-memory-lower", "/workspaces/repository/results/rt-compiled-load-20261012-01/work/entry-optimize.bc", "-o", "/workspaces/repository/results/rt-compiled-load-20261012-01/work/entry-memory-lowering.bc"], "rc": 0}
 - `rt-compiled-load-20261012-01/loader-prepare.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-compiled-load-20261012-01/work/prepare.so", "-passes=ebpfos-component-elf,verify", "/workspaces/repository/results/rt-compiled-load-20261012-01/work/loader-assembly-requirements.bc", "-o", "/workspaces/repository/results/rt-compiled-load-20261012-01/work/loader-prepared.bc"], "rc": 0}

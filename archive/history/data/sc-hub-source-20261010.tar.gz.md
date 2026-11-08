@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-hub-source-20261010.tar.gz`. Run date 2026-
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/sc-static-calls/PRIORITY.md](../../../experiments/sc-static-calls/PRIORITY.md):
+From [archive/experiments/sc-static-calls/PRIORITY.md](../../archive/experiments/sc-static-calls/PRIORITY.md):
 
 > Two RCU callback stores in the tracepoint registration writer now resolve to
 > `struct callback_head.func`, with compatible target prototypes; eight other

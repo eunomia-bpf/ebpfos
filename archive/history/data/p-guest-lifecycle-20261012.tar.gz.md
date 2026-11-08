@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-guest-lifecycle-20261012.tar.gz`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/p-inline-asm/guest-lifecycle-20261012.md](../../../experiments/p-inline-asm/guest-lifecycle-20261012.md):
+From [archive/experiments/p-inline-asm/guest-lifecycle-20261012.md](../../archive/experiments/p-inline-asm/guest-lifecycle-20261012.md):
 
 > # Guest ownership repair, 2026-10-12
 >

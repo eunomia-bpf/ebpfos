@@ -4,12 +4,12 @@ Recorded 2026-10-10 from `results/rt-setup-filesystem-regression-20261014-02`. R
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/exec-README.md](../../../experiments/rt-component-runtime/native-entry/exec-README.md):
+From [archive/experiments/rt-component-runtime/native-entry/exec-README.md](../../archive/experiments/rt-component-runtime/native-entry/exec-README.md):
 
 > ```sh
-> python3 experiments/rt-component-runtime/native-entry/run.py --busybox-exec \
+> python3 archive/experiments/rt-component-runtime/native-entry/run.py --busybox-exec \
 >   --out results/rt-busybox-exec-replay
-> python3 experiments/rt-component-runtime/native-entry/extract_setup.py --exec \
+> python3 archive/experiments/rt-component-runtime/native-entry/extract_setup.py --exec \
 >   --run results/rt-busybox-exec-replay \
 >   --regression results/rt-setup-filesystem-regression-20261014-02 \
 >   --out /tmp/rt-busybox-exec-tables

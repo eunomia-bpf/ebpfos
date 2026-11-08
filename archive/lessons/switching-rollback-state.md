@@ -40,7 +40,7 @@ Separate abort before publication, abort after publication and reversal after su
 
 ## Current-state compiled layout migration, October 12
 
-[RT's live min/max measurement](../../experiments/rt-component-runtime/layout-analysis.md)
+[RT's live min/max measurement](../archive/experiments/rt-component-runtime/layout-analysis.md)
 matches eight separate-native/eBPF KVM publications, 97 complete storage
 observations and 112 source calls. BTF-derived typed migration copies three
 current objects into inactive storage; eight failures after the first copy
@@ -61,7 +61,7 @@ retirement remain open; no new rule or ordinary-call accounting is introduced.
 
 ## Cancellation must reverse its applied effects, October 12
 
-[RT's cancellation differential](../../experiments/rt-component-runtime/cancellation-analysis.md)
+[RT's cancellation differential](../archive/experiments/rt-component-runtime/cancellation-analysis.md)
 observes a separate public abort after a real first-export write and second-export
 refusal. The previous migration abort released its writer while leaving that
 first change applied. Both KVM guests reopened the old graph: its min entry
@@ -80,7 +80,7 @@ registrations. The existing design/switching obligations remain the rule locatio
 
 ## Owned layout changes with retained source globals, October 14
 
-[RT's scheduler placement layout differential/CSVs](../../experiments/rt-component-runtime/placement-layout-analysis.md)
+[RT's scheduler placement layout differential/CSVs](../archive/experiments/rt-component-runtime/placement-layout-analysis.md)
 moves the supplied runqueue/entity graph by 64 bytes while keeping both original
 Linux setting allocations. Separate native/eBPF KVM matches 152 requests and
 eight switches, cancellations and partial-publication rollbacks per guest.

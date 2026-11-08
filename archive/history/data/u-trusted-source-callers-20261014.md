@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-trusted-source-callers-20261014`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/trusted-source-callers-20261014/analysis.md](../../../experiments/u-imports/trusted-source-callers-20261014/analysis.md):
+From [archive/experiments/u-imports/trusted-source-callers-20261014/analysis.md](../../archive/experiments/u-imports/trusted-source-callers-20261014/analysis.md):
 
 > Raw evidence is retained compressed in
 > `results/u-trusted-source-callers-20261014/`: `scope-*` contains six terminal

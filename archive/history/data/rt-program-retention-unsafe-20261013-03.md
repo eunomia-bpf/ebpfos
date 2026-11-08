@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-program-retention-unsafe-20261013-03`. Run 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/program-retention-analysis.md](../../../experiments/rt-component-runtime/program-retention-analysis.md):
+From [archive/experiments/rt-component-runtime/program-retention-analysis.md](../../archive/experiments/rt-component-runtime/program-retention-analysis.md):
 
 > Three host attempts ran no guest:
 > 01 missed the historical
@@ -26,8 +26,8 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `rt-program-retention-unsafe-20261013-03/orchestration.log.gz`: RuntimeError: build-control: /workspaces/repository/experiments/rt-component-runtime/reference_control.cpp:237:57: error: unused variable 'started' [-Werror,-Wunused-variable]
-- `rt-program-retention-unsafe-20261013-03/failure.log.gz`: RuntimeError: build-control: /workspaces/repository/experiments/rt-component-runtime/reference_control.cpp:237:57: error: unused variable 'started' [-Werror,-Wunused-variable]
+- `rt-program-retention-unsafe-20261013-03/orchestration.log.gz`: RuntimeError: build-control: /workspaces/repository/archive/experiments/rt-component-runtime/reference_control.cpp:237:57: error: unused variable 'started' [-Werror,-Wunused-variable]
+- `rt-program-retention-unsafe-20261013-03/failure.log.gz`: RuntimeError: build-control: /workspaces/repository/archive/experiments/rt-component-runtime/reference_control.cpp:237:57: error: unused variable 'started' [-Werror,-Wunused-variable]
 - `rt-program-retention-unsafe-20261013-03/entry1-assembly-requirements.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-program-retention-unsafe-20261013-03/work/compiler/assembly.so", "-passes=p-x86-require-lowered,verify", "/workspaces/repository/results/rt-program-retention-unsafe-20261013-03/work/entry1-types.bc", "-o", "/workspaces/repository/results/rt-program-retention-unsafe-20261013-03/work/entry1-assembly-requirements.bc"], "rc": 0}
 - `rt-program-retention-unsafe-20261013-03/manager-refine.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-program-retention-unsafe-20261013-03/work/compiler/induction.so", "-load-pass-plugin=/workspaces/repository/results/rt-program-retention-unsafe-20261013-03/work/compiler/loop-counts.so", "-load-pass-plugin=/workspaces/repository/results/rt-program-retention-unsafe-20261013-03/work/compiler/scaled.so", "-load-pass-plugin=/workspaces/repository/results/rt-program-retention-unsafe-20261013-03/work/compiler/rounded.so", "-load-pass-plugin=/workspaces/repository/results/rt-program-retention-unsafe-20261013-03/work/compiler/identities.so", "-load-pass-plugin=/workspa
 - `rt-program-retention-unsafe-20261013-03/entry1-refine.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-program-retention-unsafe-20261013-03/work/compiler/induction.so", "-load-pass-plugin=/workspaces/repository/results/rt-program-retention-unsafe-20261013-03/work/compiler/loop-counts.so", "-load-pass-plugin=/workspaces/repository/results/rt-program-retention-unsafe-20261013-03/work/compiler/scaled.so", "-load-pass-plugin=/workspaces/repository/results/rt-program-retention-unsafe-20261013-03/work/compiler/rounded.so", "-load-pass-plugin=/workspaces/repository/results/rt-program-retention-unsafe-20261013-03/work/compiler/identities.so", "-load-pass-plugin=/workspa

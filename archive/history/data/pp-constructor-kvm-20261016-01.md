@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-constructor-kvm-20261016-01`. Run date 2026
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/constructor-analysis.md](../../../experiments/pp-process-versions/constructor-analysis.md):
+From [archive/experiments/pp-process-versions/constructor-analysis.md](../../archive/experiments/pp-process-versions/constructor-analysis.md):
 
 > Separate four-vCPU/2 GiB native and compiled KVM guests pass at
 > `results/pp-constructor-kvm-20261016-01/`. Two UID/GID-1000 BusyBox groups use

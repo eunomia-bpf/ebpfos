@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-table-field-20261002.tar.gz`. Run date 2026-
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/p-planner/entry-table-field.md](../../../experiments/p-planner/entry-table-field.md):
+From [archive/experiments/p-planner/entry-table-field.md](../../archive/experiments/p-planner/entry-table-field.md):
 
 > The four source units were replayed from saved Kbuild commands with Clang
 > 18.1.3. Only the store field and BTF evidence differs from the prior

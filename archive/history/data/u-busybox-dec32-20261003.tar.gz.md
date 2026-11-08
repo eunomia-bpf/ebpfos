@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-busybox-dec32-20261003.tar.gz`. Run date 202
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/BUSYBOX-PERCPU-DEC32.md](../../../experiments/u-imports/BUSYBOX-PERCPU-DEC32.md):
+From [archive/experiments/u-imports/BUSYBOX-PERCPU-DEC32.md](../../archive/experiments/u-imports/BUSYBOX-PERCPU-DEC32.md):
 
 > No compiled or admitted row changed. The first preflight blocker advanced
 > for 17 selected roots. For `anon_pipe_write` in the pipe-write slice, it

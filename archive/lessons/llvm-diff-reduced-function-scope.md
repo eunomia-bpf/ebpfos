@@ -1,6 +1,6 @@
 # Module comparison crashed while reduced function pairs matched
 
-The [callback-import repair/CSV](../../experiments/sc-static-calls/NATIVE-INITIALIZER-REGRESSIONS-20261013.md)
+The [callback-import repair/CSV](../archive/experiments/sc-static-calls/NATIVE-INITIALIZER-REGRESSIONS-20261013.md)
 records LLVM 18.1.3 `llvm-diff` exiting −11 on two selected-source modules.
 Both modules verify. Extracting the three compared functions individually
 with `llvm-extract` yields three successful comparisons without changing their
@@ -12,7 +12,7 @@ Raw: `results/sc-native-initializer-regressions-20261013/`;
 `body-diff-commands.json.gz` retain the failure and bounded successful scope.
 
 
-The [compiler request check/CSVs](../../experiments/sc-static-calls/SCHEDULER-REQUEST-PIPELINE-20261015.md)
+The [compiler request check/CSVs](../archive/experiments/sc-static-calls/SCHEDULER-REQUEST-PIPELINE-20261015.md)
 encounters another comparison cost on a lazy whole-image module: individually
 printing 159 functions repeatedly rebuilds module slot tracking. That diagnostic
 was stopped before producing requests. The retained checker prints selected
@@ -32,7 +32,7 @@ rewritten for comparison, and the later image gets no byte-equality claim.
 Initial false differences and corrected audit remain under
 results/p-native-common-catalog-20261015/.
 
-The [reference-provider comparison/CSVs](../../experiments/sc-static-calls/REFERENCE-PROVIDER-LAYOUT-20261016.md)
+The [reference-provider comparison/CSVs](../archive/experiments/sc-static-calls/REFERENCE-PROVIDER-LAYOUT-20261016.md)
 recurs when adding getter debug records renumbers printed metadata slots.
 The corrected in-memory diagnostic compares instruction, opcode, operand and
 subprogram identities:115 retained native bodies and124 canonical bodies stay

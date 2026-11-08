@@ -26,7 +26,7 @@ Use branching mutually recursive records and callbacks, with a mismatch beyond a
 
 ## Accessed-layout recurrence, 2026-10-11
 
-The [object-argument step](../../experiments/u-imports/typed-object-arguments-20261011.md)
+The [object-argument step](../archive/experiments/u-imports/typed-object-arguments-20261011.md)
 first followed unused callback/data targets from `device` into a different
 `file` layout. A nominal-only alternative would miss the layout of a loaded
 pointee. The final checker shares visited pairs for embedded layouts, then
@@ -38,11 +38,11 @@ positive test had checked a legacy tag instead of the new argument attribute;
 its corrected assertion checks both and changes native BTF to include the
 complete leaf. These controls establish checked cases, not graph completeness
 or new WK admissions. Raw: `results/u-typed-object-arguments-20261011/`;
-[host extract](../../experiments/u-imports/typed-object-arguments-20261011-host.csv).
+[host extract](../archive/experiments/u-imports/typed-object-arguments-20261011-host.csv).
 
 ## Duplicate callback contracts, 2026-10-11
 
-The [SC native-contract check/CSV](../../experiments/sc-static-calls/NATIVE-CALL-CONTRACTS-20261011.md)
+The [SC native-contract check/CSV](../archive/experiments/sc-static-calls/NATIVE-CALL-CONTRACTS-20261011.md)
 finds equal complete native `fwnode_handle` graphs at IDs 41803/41804.
 Rejecting distinct IDs produced three false callback-prototype refusals in
 four selected firmware bodies. The existing graph checker now also compares

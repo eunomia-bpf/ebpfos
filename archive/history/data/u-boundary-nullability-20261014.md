@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-boundary-nullability-20261014`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/boundary-nullability-20261014/analysis.md](../../../experiments/u-imports/boundary-nullability-20261014/analysis.md):
+From [archive/experiments/u-imports/boundary-nullability-20261014/analysis.md](../../archive/experiments/u-imports/boundary-nullability-20261014/analysis.md):
 
 > Raw compressed evidence: **`results/u-boundary-nullability-20261014/`**.
 > `scope-*` is one4-CPU/4096-MiB KVM, named level-2 logs, unchanged limits;

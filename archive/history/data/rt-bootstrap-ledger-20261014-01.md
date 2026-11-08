@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-bootstrap-ledger-20261014-01`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/bootstrap-analysis.md](../../../experiments/rt-component-runtime/native-entry/bootstrap-analysis.md):
+From [archive/experiments/rt-component-runtime/native-entry/bootstrap-analysis.md](../../archive/experiments/rt-component-runtime/native-entry/bootstrap-analysis.md):
 
 > In `results/rt-bootstrap-ledger-20261014-01/`, the manager starts IDLE at epoch1
 > with empty bindings, and the controller attaches members individually. The

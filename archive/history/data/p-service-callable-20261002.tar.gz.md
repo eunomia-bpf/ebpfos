@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-service-callable-20261002.tar.gz`. Run date 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/import-callable/service-summary.md](../../../docs/history/retired-experiments/p-planner/import-callable/service-summary.md):
+From [docs/history/retired-archive/experiments/p-planner/import-callable/service-summary.md](../../../docs/history/retired-archive/experiments/p-planner/import-callable/service-summary.md):
 
 > The guest kernel was `7.1.8-00193-g72237ebe70b9-dirty`, using the saved
 > boot image SHA-256
@@ -19,7 +19,7 @@ From [docs/history/retired-experiments/p-planner/import-callable/service-summary
 > results are under `results/p-service-callable-20261002/`. Reproduce:
 >
 > ```sh
-> sh experiments/p-planner/import-callable/run-kvm.sh \
+> sh archive/experiments/p-planner/import-callable/run-kvm.sh \
 >   results/p-service-callable-20261002 \
 >   results/p-kop-20261001/round16-pause/bzImage \
 >   results/p-service-btf-20261002/service-btf.tsv

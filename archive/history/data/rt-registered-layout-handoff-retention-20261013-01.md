@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-registered-layout-handoff-retention-2026101
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/registered-handoff-analysis.md](../../../experiments/rt-component-runtime/registered-handoff-analysis.md):
+From [archive/experiments/rt-component-runtime/registered-handoff-analysis.md](../../archive/experiments/rt-component-runtime/registered-handoff-analysis.md):
 
 > Earlier passing pairs `results/rt-registered-layout-handoff-20261013-01/` and
 > `results/rt-registered-layout-handoff-retention-20261013-01/` establish the same

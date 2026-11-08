@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-compiled-call-edges-20261011.tar.gz`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/COMPILED-CALL-EDGES-20261011.md](../../../experiments/sc-static-calls/COMPILED-CALL-EDGES-20261011.md):
+From [archive/experiments/sc-static-calls/COMPILED-CALL-EDGES-20261011.md](../../archive/experiments/sc-static-calls/COMPILED-CALL-EDGES-20261011.md):
 
 > Evidence: CSV, raw
 > `results/sc-compiled-call-edges-20261011.tar.gz` (`selected.json`, selected
@@ -22,7 +22,7 @@ Observed results (source statements, including failed attempts):
 - `sc-compiled-call-edges-20261011/controls-first.log`: test_bad_elf_and_wrong_architecture_are_failures (__main__.CompiledCalls.test_bad_elf_and_wrong_architecture_are_failures) ... ok
 - `sc-compiled-call-edges-20261011/controls-first.log`: test_changed_object_replaces_late_edges_but_keeps_source (__main__.CompiledCalls.test_changed_object_replaces_late_edges_but_keeps_source) ... FAIL
 - `sc-compiled-call-edges-20261011/controls-first.log`: test_duplicate_or_missing_scan_rows_fail_before_publication (__main__.CompiledCalls.test_duplicate_or_missing_scan_rows_fail_before_publication) ... ok
-- `sc-compiled-call-edges-20261011/owned-blobs.json`: experiments/sc-static-calls/STATUS.md=e5954c1a3910af4195ed2e83c33dfe61b1a06470
+- `sc-compiled-call-edges-20261011/owned-blobs.json`: archive/experiments/sc-static-calls/STATUS.md=e5954c1a3910af4195ed2e83c33dfe61b1a06470
 - `sc-compiled-call-edges-20261011/selected.json`: admitted=null
 - `sc-compiled-call-edges-20261011/selected.log`: "admitted": null,
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-busybox-sched-20261014-01`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/sched-README.md](../../../experiments/rt-component-runtime/native-entry/sched-README.md):
+From [archive/experiments/rt-component-runtime/native-entry/sched-README.md](../../archive/experiments/rt-component-runtime/native-entry/sched-README.md):
 
 > The retained image and compiler prerequisites are unchanged. A replay can use
 > `--source-group results/rt-busybox-sched-20261014-01/source.bc.gz` if the original

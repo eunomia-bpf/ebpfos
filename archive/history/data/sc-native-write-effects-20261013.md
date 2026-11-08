@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-native-write-effects-20261013`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/NATIVE-READ-EFFECTS-20261013.md](../../../experiments/sc-static-calls/NATIVE-READ-EFFECTS-20261013.md):
+From [archive/experiments/sc-static-calls/NATIVE-READ-EFFECTS-20261013.md](../../archive/experiments/sc-static-calls/NATIVE-READ-EFFECTS-20261013.md):
 
 > CSV extract. Raw:
 > `results/sc-native-write-effects-20261013/evidence.tar.gz`. Canonical assets

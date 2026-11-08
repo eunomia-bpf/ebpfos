@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-sched-exec-regression-20261014-01`. Run dat
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/sched-analysis.md](../../../experiments/rt-component-runtime/native-entry/sched-analysis.md):
+From [archive/experiments/rt-component-runtime/native-entry/sched-analysis.md](../../archive/experiments/rt-component-runtime/native-entry/sched-analysis.md):
 
 > The fresh preceding exec regression
 > runs at `results/rt-sched-exec-regression-20261014-01/`:61 checks pass on the

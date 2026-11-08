@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-hrtimer-group-20261014-05`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/hrtimer-group-analysis.md](../../../experiments/rt-component-runtime/hrtimer-group-analysis.md):
+From [archive/experiments/rt-component-runtime/hrtimer-group-analysis.md](../../archive/experiments/rt-component-runtime/hrtimer-group-analysis.md):
 
 > Attempt `results/rt-hrtimer-group-20261014-05/` completes source verification
 > at 648,726 processed instructions but returns ENOSPC without a program handle:

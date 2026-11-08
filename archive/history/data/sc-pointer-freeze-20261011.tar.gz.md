@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-pointer-freeze-20261011.tar.gz`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/POINTER-FREEZES-20261011.md](../../../experiments/sc-static-calls/POINTER-FREEZES-20261011.md):
+From [archive/experiments/sc-static-calls/POINTER-FREEZES-20261011.md](../../archive/experiments/sc-static-calls/POINTER-FREEZES-20261011.md):
 
 > Key CSV. Raw:
 > `results/sc-pointer-freeze-20261011.tar.gz`, including frozen compiler sources,
@@ -26,7 +26,7 @@ Observed results (source statements, including failed attempts):
 - `sc-pointer-freeze-20261011/control-baseline.log`: Complete duplicate callback record graphs match across IDs and repeated arguments; changed fields, names, anonymous roots, qualifiers and declaration tags refuse: pass
 - `sc-pointer-freeze-20261011/final/controls.log`: Frozen poison pointers and address bits retain open callable/key/object sets and storage obligations; defined selectors and actuals retain finite targets: pass
 - `sc-pointer-freeze-20261011/own-paths.json`: tools/componentizer/static_calls/pass.cpp=d97db74bb452c2d93d7ae58d5b48e141956be21e703402346eea915b645a3fae
-- `sc-pointer-freeze-20261011/own-paths.json`: experiments/sc-static-calls/STATUS.md=183db345b5f9878f834ba88ee1baf3bde55e6bd774cece9e0b544e14f9534f09
+- `sc-pointer-freeze-20261011/own-paths.json`: archive/experiments/sc-static-calls/STATUS.md=183db345b5f9878f834ba88ee1baf3bde55e6bd774cece9e0b544e14f9534f09
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 

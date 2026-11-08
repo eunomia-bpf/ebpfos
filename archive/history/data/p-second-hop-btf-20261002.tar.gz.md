@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-second-hop-btf-20261002.tar.gz`. Run date 20
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/import-layout/second-hop-image-btf.md](../../../docs/history/retired-experiments/p-planner/import-layout/second-hop-image-btf.md):
+From [docs/history/retired-archive/experiments/p-planner/import-layout/second-hop-image-btf.md](../../../docs/history/retired-archive/experiments/p-planner/import-layout/second-hop-image-btf.md):
 
 > The same-image probe runs during contract generation. Its per-target IDs and
 > sizes are in

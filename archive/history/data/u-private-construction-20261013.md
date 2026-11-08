@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-private-construction-20261013`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-Experiment context and CSV data: [experiments/u-imports/private-construction-20261013.md](../../../experiments/u-imports/private-construction-20261013.md).
+Experiment context and CSV data: [archive/experiments/u-imports/private-construction-20261013.md](../../archive/experiments/u-imports/private-construction-20261013.md).
 
 No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
 

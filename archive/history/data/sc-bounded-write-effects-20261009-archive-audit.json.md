@@ -11,7 +11,7 @@ Observed results (source statements, including failed attempts):
 - `sc-bounded-write-effects-20261009-archive-audit.json`: member_bytes=542088181
 - `sc-bounded-write-effects-20261009-archive-audit.json`: compiler_checks.compiler_suites_pass=true
 - `sc-bounded-write-effects-20261009-archive-audit.json`: compiler_checks.new_domain_and_zero_controls_pass=true
-- `sc-bounded-write-effects-20261009-archive-audit.json`: owned_files.experiments/sc-static-calls/STATUS.md=bbbee618ae3b806ab639dc01c85abf02616c79ff9681e7c124b76c6cdd9c86af
+- `sc-bounded-write-effects-20261009-archive-audit.json`: owned_files.archive/experiments/sc-static-calls/STATUS.md=bbbee618ae3b806ab639dc01c85abf02616c79ff9681e7c124b76c6cdd9c86af
 - `sc-bounded-write-effects-20261009-archive-audit.json:artifact-counts`: regular_files=1
 - `sc-bounded-write-effects-20261009-archive-audit.json:artifact-counts`: member_bytes=2475
 

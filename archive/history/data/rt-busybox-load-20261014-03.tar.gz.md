@@ -4,13 +4,13 @@ Recorded 2026-10-10 from `results/rt-busybox-load-20261014-03.tar.gz`. Run date 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/bootstrap-README.md](../../../experiments/rt-component-runtime/native-entry/bootstrap-README.md):
+From [archive/experiments/rt-component-runtime/native-entry/bootstrap-README.md](../../archive/experiments/rt-component-runtime/native-entry/bootstrap-README.md):
 
 > ```sh
-> python3 experiments/rt-component-runtime/native-entry/run.py --busybox-bootstrap \
+> python3 archive/experiments/rt-component-runtime/native-entry/run.py --busybox-bootstrap \
 >   --source-group results/rt-busybox-load-20261014-03/source.bc.gz \
 >   --out results/rt-bootstrap-replay
-> python3 experiments/rt-component-runtime/native-entry/extract_setup.py --bootstrap \
+> python3 archive/experiments/rt-component-runtime/native-entry/extract_setup.py --bootstrap \
 >   --run results/rt-bootstrap-replay \
 >   --regression results/rt-bootstrap-filesystem-regression-20261014-01 \
 >   --out /tmp/rt-bootstrap-tables

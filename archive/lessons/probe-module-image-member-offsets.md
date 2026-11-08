@@ -80,7 +80,7 @@ layout. [Observed offset comparison](../../experiments/proto/archive/native-abi/
 
 ## PP recurrence, October 16
 
-The [private mapping policy run](../../experiments/pp-process-versions/analysis.md)
+The [private mapping policy run](../archive/experiments/pp-process-versions/analysis.md)
 repeats the same #63-image/current-header trap: the module builds and loads,
 but bpf_prog_aux.func_info moves from1120 to1136 and btf from1112 to1128.
 The cold binder refuses before publication. Full pahole listings distinguish

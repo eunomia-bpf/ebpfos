@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-source-merge-effects-20261011.tar.gz`. Run 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/SOURCE-MERGE-EFFECTS-20261011.md](../../../experiments/sc-static-calls/SOURCE-MERGE-EFFECTS-20261011.md):
+From [archive/experiments/sc-static-calls/SOURCE-MERGE-EFFECTS-20261011.md](../../archive/experiments/sc-static-calls/SOURCE-MERGE-EFFECTS-20261011.md):
 
 > Key CSV. Frozen C++ sources, paired
 > outputs, commands, compiler controls and the initial failed control:

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-atomic-bitwise-20261011.tar.gz`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/atomic-bitwise-20261011.md](../../../experiments/u-imports/atomic-bitwise-20261011.md):
+From [archive/experiments/u-imports/atomic-bitwise-20261011.md](../../archive/experiments/u-imports/atomic-bitwise-20261011.md):
 
 > # Atomic bitwise retry and non-null caller checks
 >

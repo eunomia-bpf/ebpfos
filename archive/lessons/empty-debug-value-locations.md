@@ -1,6 +1,6 @@
 # A debug operand count does not establish a live value
 
-The [scheduler pipeline check/CSVs](../../experiments/sc-static-calls/SCHEDULER-PIPELINE-20261015.md)
+The [scheduler pipeline check/CSVs](../archive/experiments/sc-static-calls/SCHEDULER-PIPELINE-20261015.md)
 crashed in `CheckedPrototypeValues` at `getValue()->getType()`. LLVM 18 counts
 an empty metadata location as one operand, while `getValue()` returns null.
 The affected 159-function group contains 15 such locations in five functions.
@@ -26,7 +26,7 @@ Raw: results/p-native-common-catalog-20261015/.
 
 ## PP source discovery, 2026-10-17
 
-The [factory-source discovery/CSVs](../../experiments/pp-process-versions/owner-analysis.md)
+The [factory-source discovery/CSVs](../archive/experiments/pp-process-versions/owner-analysis.md)
 repeats this on the real native diagnostic owner: two killed locations have
 empty metadata, and the first reader crashes at `getValue()->getType()`.
 A GCC AddressSanitizer diagnostic locates the null read; gdb and Clang's ASAN

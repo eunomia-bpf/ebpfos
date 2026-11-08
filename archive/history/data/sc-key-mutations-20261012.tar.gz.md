@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-key-mutations-20261012.tar.gz`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-Experiment context and CSV data: [experiments/sc-static-calls/KEY-MUTATIONS-20261012.md](../../../experiments/sc-static-calls/KEY-MUTATIONS-20261012.md).
+Experiment context and CSV data: [archive/experiments/sc-static-calls/KEY-MUTATIONS-20261012.md](../../archive/experiments/sc-static-calls/KEY-MUTATIONS-20261012.md).
 
 No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-owned-journal-20261012-05.tar.gz`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/owned-journal-analysis.md](../../../experiments/rt-component-runtime/owned-journal-analysis.md):
+From [archive/experiments/rt-component-runtime/owned-journal-analysis.md](../../archive/experiments/rt-component-runtime/owned-journal-analysis.md):
 
 > `results/rt-owned-journal-20261012-05/` repeats the existing full layout
 > differential with the new API: eight publications, 97 complete observations,

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-delegated-20261016-01`. Run date 2026-10-16
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/delegated-analysis.md](../../../experiments/pp-process-versions/delegated-analysis.md):
+From [archive/experiments/pp-process-versions/delegated-analysis.md](../../archive/experiments/pp-process-versions/delegated-analysis.md):
 
 > Host-only attempt `results/pp-delegated-20261016-01/` stops before KVM because
 > the raw kernel capability header leaves `__user` undefined in C++. A local

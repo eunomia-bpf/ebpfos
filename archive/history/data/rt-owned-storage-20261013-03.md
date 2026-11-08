@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-owned-storage-20261013-03`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/owned-storage-analysis.md](../../../experiments/rt-component-runtime/owned-storage-analysis.md):
+From [archive/experiments/rt-component-runtime/owned-storage-analysis.md](../../archive/experiments/rt-component-runtime/owned-storage-analysis.md):
 
 > Successful run 03 executes native
 > then compiled in separate four-CPU/1-GB KVM guests. Both use the existing

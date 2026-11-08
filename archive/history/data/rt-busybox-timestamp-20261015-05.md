@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-busybox-timestamp-20261015-05`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/timestamp-analysis.md](../../../experiments/rt-component-runtime/native-entry/timestamp-analysis.md):
+From [archive/experiments/rt-component-runtime/native-entry/timestamp-analysis.md](../../archive/experiments/rt-component-runtime/native-entry/timestamp-analysis.md):
 
 > Successful raw output is compressed under
 > `results/rt-busybox-timestamp-20261015-05/`; failed attempts `-01` through `-04`

@@ -41,7 +41,7 @@ The historical build used DWARF4 with BTF retained. The exact pahole defect rema
 
 ## Notice it early
 
-The [October 11 typed-area control/CSVs](../../experiments/u-imports/percpu-area-20261011.md)
+The [October 11 typed-area control/CSVs](../archive/experiments/u-imports/percpu-area-20261011.md)
 reproduces optional `global_var` DATASEC overlap (`init_uts_ns` duplicate
 range) in `results/u-percpu-area-20261011/first/dmesg.gz`. Standard supported
 Kbuild features, excluding that optional producer, repair kernel BTF without
@@ -75,7 +75,7 @@ the verifier's literal-NULL check did not resolve the display diagnostics.
 
 ## C++ orchestration debug types, 2026-10-15
 
-The [checked-dispatch PoC/CSV](../../experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md)
+The [checked-dispatch PoC/CSV](../archive/experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md)
 records pahole 1.25 returning 1 on C++ template/reference DWARF, including
 `Unsupported DW_TAG_reference_type(0x10)`. Keeping debug information on the
 original C functions and generated C entries, while building the C++ host
@@ -83,7 +83,7 @@ orchestrator without debug, permits BTF generation. The final eight-signature
 host comparison passes; neither attempt runs KVM. The archive retains
 `native-btf.json`, `native-btf-2.json` and the final commands/streams.
 
-The [scheduler dispatch check/CSVs](../../experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015.md)
+The [scheduler dispatch check/CSVs](../archive/experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015.md)
 finds a different invalid description in the same toolchain: an enum's unnamed
 DWARF integer base makes pahole emit `INT (anon) Error emitting BTF type`.
 Give that base its ordinary signed/unsigned C spelling at the original width;
@@ -105,14 +105,14 @@ rejection and final commands remain under
 `results/proto-admitted-call-cost-20261015-01/`; the failed setup supplies no
 function verdict or performance result. No verifier check or budget changes.
 
-The [wide-dispatch ABI check/CSVs](../../experiments/sc-static-calls/SCHEDULER-WIDE-ABI-20261015.md)
+The [wide-dispatch ABI check/CSVs](../archive/experiments/sc-static-calls/SCHEDULER-WIDE-ABI-20261015.md)
 also retains an LLVM 18 build failure from treating a `DITypeRefArray` iterator
 as random access (`begin()+1`). Indexed traversal compiles and preserves the
 original logical witness alongside the changed native argument layout. The
 failed compiler stream and complete passing source snapshot are archived.
 
 
-The [single-record dispatch check/CSVs](../../experiments/sc-static-calls/IMAGE-RECORD-CALL-ABI-20261015.md)
+The [single-record dispatch check/CSVs](../archive/experiments/sc-static-calls/IMAGE-RECORD-CALL-ABI-20261015.md)
 repeats a producer-input distinction: compiling the C++ host driver with `-g`
 puts template/reference DIEs into pahole's input. Encoding stops on
 `template_type_parameter`, `GNU_template_parameter_pack` and

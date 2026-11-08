@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-protection-layout-20261014-02.tar.gz`. Run 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/protection-layout-analysis.md](../../../experiments/rt-component-runtime/protection-layout-analysis.md):
+From [archive/experiments/rt-component-runtime/protection-layout-analysis.md](../../archive/experiments/rt-component-runtime/protection-layout-analysis.md):
 
 > Attempts cite all five raw roots. The second
 > layout attempt, `results/rt-protection-layout-20261014-02/`, stops before any

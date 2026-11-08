@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-busybox-cmpxchg32-20261003.tar.gz`. Run date
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/BUSYBOX-PERCPU-CMPXCHG32.md](../../../experiments/u-imports/BUSYBOX-PERCPU-CMPXCHG32.md):
+From [archive/experiments/u-imports/BUSYBOX-PERCPU-CMPXCHG32.md](../../archive/experiments/u-imports/BUSYBOX-PERCPU-CMPXCHG32.md):
 
 > No compiled or admitted row changed. `call_timer_fn` is newly selected by
 > preflight, but its retained closure still reaches an x86

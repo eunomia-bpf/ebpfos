@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-native-delay-identities-20261012.tar.gz`. R
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/NATIVE-DELAY-IDENTITIES-20261012.md](../../../experiments/sc-static-calls/NATIVE-DELAY-IDENTITIES-20261012.md):
+From [archive/experiments/sc-static-calls/NATIVE-DELAY-IDENTITIES-20261012.md](../../archive/experiments/sc-static-calls/NATIVE-DELAY-IDENTITIES-20261012.md):
 
 > # Native delay initializer obligations
 >

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-percpu-core-readback-20261011.tar.gz`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/percpu-core-readback-20261011.md](../../../experiments/u-imports/percpu-core-readback-20261011.md):
+From [archive/experiments/u-imports/percpu-core-readback-20261011.md](../../archive/experiments/u-imports/percpu-core-readback-20261011.md):
 
 > Raw: `results/u-percpu-core-readback-20261011/` (compressed, retained). Five compilation/KVM verdicts and messages, 346 saved first INC64m failures, tool/image identities, preparation failures/repair. WK alone measures the whole image; no new rule or full run here.
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-retention-symbols-20261013`. Run date 2026-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/RETENTION-SYMBOLS-20261013.md](../../../experiments/sc-static-calls/RETENTION-SYMBOLS-20261013.md):
+From [archive/experiments/sc-static-calls/RETENTION-SYMBOLS-20261013.md](../../archive/experiments/sc-static-calls/RETENTION-SYMBOLS-20261013.md):
 
 > Key CSV ranks all 2,304 SC dependencies using
 > WK/M2's saved-graph reachability; counts overlap. WK `184705`: **3,235 own-body

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-cpu-template-addresses-20261011`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/cpu-template-addresses-20261011.md](../../../experiments/u-imports/cpu-template-addresses-20261011.md):
+From [archive/experiments/u-imports/cpu-template-addresses-20261011.md](../../archive/experiments/u-imports/cpu-template-addresses-20261011.md):
 
 > Raw **`results/u-cpu-template-addresses-20261011/`** is compressed and retained.
 > The adjacent CSV includes four exact

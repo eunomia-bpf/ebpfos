@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-cpu-pointer-compare-20261015`. Run date 2026
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/cpu-compare-choices-20261015/analysis.md](../../../experiments/u-imports/cpu-compare-choices-20261015/analysis.md):
+From [archive/experiments/u-imports/cpu-compare-choices-20261015/analysis.md](../../archive/experiments/u-imports/cpu-compare-choices-20261015/analysis.md):
 
 > Raw evidence is retained compressed in
 > `results/u-cpu-pointer-compare-20261015/`: both complete compiler arms,

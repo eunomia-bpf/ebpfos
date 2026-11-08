@@ -13,7 +13,7 @@ both executable sections remain byte-identical. The final entry and five indepen
 BTF helpers admit and 8,192 separate-native KVM pairs match. Both attempts
 remain in `results/v-constant-index-arguments-20261011/raw.tar.gz`.
 
-On 2026-10-05, 8ad2560d inspected 24 missing-variable-BTF first failures in the 784-object original cut. The symbols lacked executable relocations; DCE and the C++ unused-extern pass removed 21. Three retained IR uses until instcombine removed a tautological-assumption load and unreachable/dead constant users were pruned. All 24 reported relocations then disappeared, but two four-vCPU KVM rounds each admitted zero of 24 and exposed later faults/variables/container access. The full cohort was not rerun. Raw: results/u-unused-extern-20261005/ and results/u-unused-extern-2-20261005/. [Whole dead-extern report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/u-imports/UNUSED-EXTERNS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/8ad2560d).
+On 2026-10-05, 8ad2560d inspected 24 missing-variable-BTF first failures in the 784-object original cut. The symbols lacked executable relocations; DCE and the C++ unused-extern pass removed 21. Three retained IR uses until instcombine removed a tautological-assumption load and unreachable/dead constant users were pruned. All 24 reported relocations then disappeared, but two four-vCPU KVM rounds each admitted zero of 24 and exposed later faults/variables/container access. The full cohort was not rerun. Raw: results/u-unused-extern-20261005/ and results/u-unused-extern-2-20261005/. [Whole dead-extern report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/archive/experiments/u-imports/UNUSED-EXTERNS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/8ad2560d).
 
 The October 13 [unsorted frequency-table prototype](../experiments/proto/archive/loops/cpufreq-unsorted-verified-steps/analysis.md)
 hit the same declaration-retention problem during the native host link:
@@ -43,19 +43,19 @@ completion comparisons have zero measured errors. The adjacent attempt/body
 CSVs distinguish this setup cleanup from source-loop admission and execution;
 no product or verifier rule changes.
 
-The complete unused-extern report locates dead declarations, unreachable uses and a tautological assumption keeping metadata dependencies alive. Inference: declaration retention was confused with reachable source work. [Whole dead-extern report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/u-imports/UNUSED-EXTERNS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/8ad2560d).
+The complete unused-extern report locates dead declarations, unreachable uses and a tautological assumption keeping metadata dependencies alive. Inference: declaration retention was confused with reachable source work. [Whole dead-extern report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/archive/experiments/u-imports/UNUSED-EXTERNS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/8ad2560d).
 
 ## Options and trade-offs
 
-Normal IR optimization followed by removing only declarations without users preserves actual live/volatile accesses with compiler effort. Deleting externs by name or dropping unresolved relocations from ELF can hide real source accesses and is excluded. Keeping every dead declaration is faithful to source text but creates unnecessary load failures. Today's compiled dependency closure must follow actual reachable source operations under stock checking; no performance/admission gain was measured. [Whole dead-extern report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/u-imports/UNUSED-EXTERNS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/8ad2560d).
+Normal IR optimization followed by removing only declarations without users preserves actual live/volatile accesses with compiler effort. Deleting externs by name or dropping unresolved relocations from ELF can hide real source accesses and is excluded. Keeping every dead declaration is faithful to source text but creates unnecessary load failures. Today's compiled dependency closure must follow actual reachable source operations under stock checking; no performance/admission gain was measured. [Whole dead-extern report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/archive/experiments/u-imports/UNUSED-EXTERNS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/8ad2560d).
 
 ## Decision and rule location
 
-The C++ lowering removed only proven unused declarations after ordinary IR cleanup; live and volatile negative controls stayed intact. [Design Compilation](../../docs/design.md), [retained local closure](retained-local-closure.md) and [AGENTS.md](../../AGENTS.md) keep real bodies/dependencies and forbid ELF repair. The false relocation defect was fixed. [Whole dead-extern report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/u-imports/UNUSED-EXTERNS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/8ad2560d).
+The C++ lowering removed only proven unused declarations after ordinary IR cleanup; live and volatile negative controls stayed intact. [Design Compilation](../../docs/design.md), [retained local closure](retained-local-closure.md) and [AGENTS.md](../../AGENTS.md) keep real bodies/dependencies and forbid ELF repair. The false relocation defect was fixed. [Whole dead-extern report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/archive/experiments/u-imports/UNUSED-EXTERNS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/8ad2560d).
 
 ## Notice it early
 
-Compare executable and BTF/debug relocations, then inspect actual reachable IR users. Keep one live and one volatile negative control while testing dead, unreachable and assumption-only declarations. [Whole dead-extern report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/experiments/u-imports/UNUSED-EXTERNS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/8ad2560d).
+Compare executable and BTF/debug relocations, then inspect actual reachable IR users. Keep one live and one volatile negative control while testing dead, unreachable and assumption-only declarations. [Whole dead-extern report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410aed093991ccc466c448ea1aa7fd327428/archive/experiments/u-imports/UNUSED-EXTERNS.md), [commit](https://github.com/eunomia-bpf/ebpfos/commit/8ad2560d).
 
 ## Unused initializer graphs after outlining a count region, October 14
 
@@ -78,7 +78,7 @@ full caller preemption/owner effects remain outside this prototype's claim.
 
 ## Metadata constants retain initializer users, October 14
 
-The [119-root SC check/CSV](../../experiments/sc-static-calls/NATIVE-DESCRIPTOR-READS-20261014.md)
+The [119-root SC check/CSV](../archive/experiments/sc-static-calls/NATIVE-DESCRIPTOR-READS-20261014.md)
 binds scalar-only descriptor reads, but its first candidate recovers no bodies:
 saved initializer constants keep ordinary LLVM users on their dependencies.
 `use_empty()` therefore misses non-emitted witnesses. `hasZeroLiveUses()`
@@ -102,7 +102,7 @@ case; named source variables do not qualify just because LLVM marks their
 addresses unobservable. Raw failures and positive/negative controls are under
 `results/rt-live-20261015-01/` and the numbered preflight roots cited there.
 
-The October19 [automatic native scalar descriptions](../../experiments/u-imports/automatic-storage-20261019/analysis.md) separates the metadata encoder from executable imports. Removing declaration witnesses before -Os DCE also erases unused extern C types needed by the native encoder. Its metadata-only -O0 capture retains them;that code is never linked,and the scalar allocation/contract checks still decide which VARs qualify. A native description for an unused extern creates0 live imports in the control. The selected registration header must precede fallback source headers:a real32-bit-versus64-bit control catches the wrong search order. All80 reached missing-VAR cases disappear without retaining executable dead dependencies.
+The October19 [automatic native scalar descriptions](../archive/experiments/u-imports/automatic-storage-20261019/analysis.md) separates the metadata encoder from executable imports. Removing declaration witnesses before -Os DCE also erases unused extern C types needed by the native encoder. Its metadata-only -O0 capture retains them;that code is never linked,and the scalar allocation/contract checks still decide which VARs qualify. A native description for an unused extern creates0 live imports in the control. The selected registration header must precede fallback source headers:a real32-bit-versus64-bit control catches the wrong search order. All80 reached missing-VAR cases disappear without retaining executable dead dependencies.
 
 
 ## Referenced callback prototypes must survive too
@@ -123,4 +123,4 @@ pointer registers. Native width conversion also matters: the fixture's initial
 assumed overflow refusal was wrong in both native phase-zero guests and is
 retained before the corrected native-equal replay.
 
-The [October26 multi-file scheduler module/CSVs](../experiments/rt-linking/scheduler-imports-20261026/analysis.md) repeats the distinction before optimization: a header's external data declaration belongs to another translation unit's definition, so it cannot satisfy that unit's source-storage ownership check. Partial native preparation leaves the declaration at its original name and checks aliases at their actual definitions. A reachable declaration remains an ordinary original-symbol dependency; it is not silently renamed or dropped. A host control keeps that live relocation and retains the full-unit refusal, while the complete twelve-method build checks four original allocations in their owning units.
+The [October26 multi-file scheduler module/CSVs](../archive/experiments/rt-linking/scheduler-imports-20261026/analysis.md) repeats the distinction before optimization: a header's external data declaration belongs to another translation unit's definition, so it cannot satisfy that unit's source-storage ownership check. Partial native preparation leaves the declaration at its original name and checks aliases at their actual definitions. A reachable declaration remains an ordinary original-symbol dependency; it is not silently renamed or dropped. A host control keeps that live relocation and retains the full-unit refusal, while the complete twelve-method build checks four original allocations in their owning units.

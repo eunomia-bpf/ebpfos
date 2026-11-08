@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-busybox-runtime-20261003.tar.gz`. Run date 2
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/BUSYBOX-RUNTIME-POINTER.md](../../../experiments/u-imports/BUSYBOX-RUNTIME-POINTER.md):
+From [archive/experiments/u-imports/BUSYBOX-RUNTIME-POINTER.md](../../archive/experiments/u-imports/BUSYBOX-RUNTIME-POINTER.md):
 
 > Raw full-set coverage, generated table, compiler logs, and guest logs:
 > `results/u-busybox-runtime-20261003/full/`; focused `vfs_write` preflight:

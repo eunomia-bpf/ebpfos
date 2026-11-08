@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-loop-group-20261014`. Run date 2026-10-14 (n
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/source-return-storage-20261014/analysis.md](../../../experiments/u-imports/source-return-storage-20261014/analysis.md):
+From [archive/experiments/u-imports/source-return-storage-20261014/analysis.md](../../archive/experiments/u-imports/source-return-storage-20261014/analysis.md):
 
 > The next seven current loop rejections were inspected at their source cache
 > inputs. They consist of scheduler retry, red-black ancestry, contended atomic

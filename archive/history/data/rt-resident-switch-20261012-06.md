@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-resident-switch-20261012-06`. Run date 2026
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/switch-analysis.md](../../../experiments/rt-component-runtime/switch-analysis.md):
+From [archive/experiments/rt-component-runtime/switch-analysis.md](../../archive/experiments/rt-component-runtime/switch-analysis.md):
 
 > Final raw is `results/rt-resident-switch-20261012-06/`, untracked. Earlier attempts
 > `-01/` through `-05/` remain alongside it; `-04/compiled-diagnostic/` retains a

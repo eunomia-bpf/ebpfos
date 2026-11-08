@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-busybox-compilein-20261002.tar.gz`. Run date
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/BUSYBOX-COMPILE-IN.md](../../../experiments/u-imports/BUSYBOX-COMPILE-IN.md):
+From [archive/experiments/u-imports/BUSYBOX-COMPILE-IN.md](../../archive/experiments/u-imports/BUSYBOX-COMPILE-IN.md):
 
 > After the workspace restart removed the prior `/tmp` LTO and guest artifacts,
 > Lane U used the rebuilt ACPI-enabled matching-image LTO input at pinned kernel
@@ -18,7 +18,8 @@ From [experiments/u-imports/BUSYBOX-COMPILE-IN.md](../../../experiments/u-import
 Recorded command/input/tool observations:
 
 - `u-busybox-compilein-20261002/guests/0/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Fri Oct  2 19:40:21 UTC 2026
-- `u-busybox-compilein-20261002/guests/1/guest.log`: Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Fri Oct  2 19:40:21 UTC 2026
+- `u-busybox-compilein-20261002/guests/1/guest.log`: Booting from ROM...
+Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Fri Oct  2 19:40:21 UTC 2026
 - `u-busybox-compilein-20261002/image-inputs.txt`: Ubuntu clang version 18.1.3 (1ubuntu1)
 
 Observed results (source statements, including failed attempts):

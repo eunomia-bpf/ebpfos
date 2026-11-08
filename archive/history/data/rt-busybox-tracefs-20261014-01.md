@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-busybox-tracefs-20261014-01`. Run date 2026
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/tracefs-analysis.md](../../../experiments/rt-component-runtime/native-entry/tracefs-analysis.md):
+From [archive/experiments/rt-component-runtime/native-entry/tracefs-analysis.md](../../archive/experiments/rt-component-runtime/native-entry/tracefs-analysis.md):
 
 > Both pairs use separate native and compiled four-vCPU, 1,024-MiB guests with
 > `qemu-system-x86_64 -enable-kvm -cpu host`. The actual image SHA-256 is

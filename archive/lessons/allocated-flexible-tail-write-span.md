@@ -3,7 +3,7 @@
 A zero-length BTF array describes its element layout, but not how many bytes
 an actual allocation holds. Callback-effect analysis needs both facts before
 classifying a complete write; otherwise a data-looking span could conceal
-overlapping callable storage. [Measured source analysis](../../experiments/sc-static-calls/ALLOCATED-TAILS-20261010.md).
+overlapping callable storage. [Measured source analysis](../archive/experiments/sc-static-calls/ALLOCATED-TAILS-20261010.md).
 
 ## What happened
 
@@ -14,7 +14,7 @@ facts establish a 64-byte initial allocation and a 24-byte copy plus eight-byte
 NULL terminator. The terminator remains attributed to erased
 `struct tracepoint_func.func` callback storage; it is not excluded as data.
 Two other sentinel spans remain unresolved.
-[Analysis and 33-record CSV](../../experiments/sc-static-calls/ALLOCATED-TAILS-20261010.md).
+[Analysis and 33-record CSV](../archive/experiments/sc-static-calls/ALLOCATED-TAILS-20261010.md).
 
 The selected four-function source check retains 30 stores/memory intrinsics,
 unchanged 28 summaries and identical printed IR. Leading APIC/clock bindings
@@ -23,7 +23,7 @@ WK's completed 2,856 own-body/2,650 closure totals do not change. Raw
 `results/sc-allocated-tails-20261010.tar.gz` retains the C++ probe, before/after
 CSV, build and control logs. These are host source checks; KVM differential
 execution, scoped admission and a changed-rule whole-image delta are pending.
-[Published limits](../../experiments/sc-static-calls/ALLOCATED-TAILS-20261010.md).
+[Published limits](../archive/experiments/sc-static-calls/ALLOCATED-TAILS-20261010.md).
 
 ## Root cause
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-export-effects-20261012-03`. Run date 2026-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/effects-analysis.md](../../../experiments/rt-component-runtime/effects-analysis.md):
+From [archive/experiments/rt-component-runtime/effects-analysis.md](../../archive/experiments/rt-component-runtime/effects-analysis.md):
 
 > - `results/rt-export-effects-20261012-03/`: final differential and complete
 >   source/compiler snapshots, object files, native binaries, KVM transport,

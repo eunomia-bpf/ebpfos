@@ -41,7 +41,7 @@ The [October22 byte-span report/CSV](../experiments/p-asm-files/sized-entry-memo
 
 The [October22 scalar-reader entry report/CSV](../experiments/p-asm-files/required-scalar-readers-20261022/analysis.md) catches six root-admission regressions when inferred read roles become fixed-memory contracts inside private providers: existing callers supply scalar address packets or smaller typed field views. Restricting recovery to actual linker entries preserves those private transports and restores all six admissions; 259 paired relinks gain one complete closure, and 3,072 separate native/eBPF cases compare two original readers and their complete fixture bytes. This checks the selected entry contract, not real Linux object production or lifetime. Raw: `results/p-required-scalar-readers-20261022/`.
 
-The [October17 CPU-base merge control](../experiments/u-imports/cpu-root-merges-20261017/analysis.md)
+The [October17 CPU-base merge control](../archive/experiments/u-imports/cpu-root-merges-20261017/analysis.md)
 first executes while libbpf drops optional invalid fixture BTF. Requiring a
 loaded BTF descriptor exposes the next fixture refusal; retaining the actual
 formal's debug description then permits BTF loading. All four emitted fixture
@@ -159,7 +159,7 @@ verifier budgets or the diagnostic source-pointer contract.
 
 The [October 12 sized-buffer WK check/CSV](../../experiments/v-verifier/BUFFER-CONTRACT-20261012.md) supplies one-byte diagnostic buffers but an unbounded volatile length, so both hub root calls reject before body verification. The generic load entry now supplies a variable count 0–1 and scalar user-address values under the actual contract. This satisfies only the diagnostic caller: globals retain independent full-contract verification, real callers still need their actual extents, and entries remain unexecuted. Host checks preserve Linux instructions and legacy-image entries; KVM body verdicts are separate.
 
-The [BusyBox accounting publication/CSVs](../../experiments/rt-component-runtime/vm-analysis.md)
+The [BusyBox accounting publication/CSVs](../archive/experiments/rt-component-runtime/vm-analysis.md)
 retains a private-entry counterexample: the first worker load rejects an
 unbounded slot reload after `bpf_loop`. The test callbacks and post-callback
 access now check their own slot bounds. The original Linux accounting body
@@ -168,7 +168,7 @@ bounds on every Linux caller. Actual BusyBox tracing confirms the selected
 function is reached, while live kernel routing remains native and replacement
 share stays zero.
 
-The next [accounting export-ledger run](../../experiments/rt-component-runtime/vm-effects-analysis.md)
+The next [accounting export-ledger run](../archive/experiments/rt-component-runtime/vm-effects-analysis.md)
 exposes the same bounds issue across ordinary global calls. In raw
 `results/rt-busybox-effects-20261012-01/`, native completes the lifecycle, but
 the manager reloads the request slot after link preparation and the lowered
@@ -200,7 +200,7 @@ contexts; retain the original fixture mode and never credit that ordinary
 load as admission of a WK component body. Native permission controls and
 the original APIC caller continue to use the component context unchanged.
 
-The [October 13 scalar-contract check/CSV](../../experiments/sc-static-calls/GLOBAL-SCALAR-20261013.md) first rejects the original APIC caller at its diagnostic entry: a zero-initialized mutable map input still has an unknown verifier range. The generic entry now checks its volatile scalar against the actual emitted maximum and returns before an out-of-domain call. It changes no Linux body bytes and is never executed. Independent body verification uses the declared full domain; every real caller must independently satisfy that precondition. Raw initial and final caller checks remain in `results/sc-global-scalar-20261013/`.
+The [October 13 scalar-contract check/CSV](../archive/experiments/sc-static-calls/GLOBAL-SCALAR-20261013.md) first rejects the original APIC caller at its diagnostic entry: a zero-initialized mutable map input still has an unknown verifier range. The generic entry now checks its volatile scalar against the actual emitted maximum and returns before an out-of-domain call. It changes no Linux body bytes and is never executed. Independent body verification uses the declared full domain; every real caller must independently satisfy that precondition. Raw initial and final caller checks remain in `results/sc-global-scalar-20261013/`.
 
 The [late-writer control/CSV](../../experiments/v-verifier/LATE-ENCLOSING-WRITERS-20261013.md)
 initially moved a 48-byte writer's caller eight bytes into a stack object. Stock
@@ -211,7 +211,7 @@ boundary proof. The corrected negative supplies a real 40-byte map value and
 rejects the required 48-byte range at the call, before execution. Both controls
 remain compressed under `results/v-late-enclosing-writers-20261013/`.
 
-The [wider loop interface control/CSV](../../experiments/u-imports/wide-loop-callbacks-20261013.md)
+The [wider loop interface control/CSV](../archive/experiments/u-imports/wide-loop-callbacks-20261013.md)
 first internalized the measured Linux zone predicate. Ordinary optimization
 then captured the private test buffer and removed its pointer argument. Its
 independent step rejected an unbounded offset into that map: this was no test
@@ -225,7 +225,7 @@ outside the execution claim.
 
 ## Production boundary compilation retains its entry scope, October 13
 
-The [registered accounting differential](../../experiments/rt-component-runtime/registered-direct-analysis.md)
+The [registered accounting differential](../archive/experiments/rt-component-runtime/registered-direct-analysis.md)
 removes the registered-entry diagnostic function/map from the actual admitted
 runtime manager. All 128 BusyBox-generated page counts now enter its compiled
 accepted-input/registered-target protocol; another eight inputs exercise code
@@ -243,7 +243,7 @@ replacement credit.
 
 ## Object ownership outlives a registered code target, October 13
 
-The [registered storage differential](../../experiments/rt-component-runtime/registered-storage-analysis.md)
+The [registered storage differential](../archive/experiments/rt-component-runtime/registered-storage-analysis.md)
 uses the same private source-layout accounting object after every component
 program closes. Eight accepted inputs wait with zero execution holders, block
 object destruction, then select newly loaded compatible code and complete once.
@@ -301,7 +301,7 @@ retain their distinct scope. No product/compiler/verifier rule changes.
 
 ## Waiter cardinality belongs to the exercised inventory, October 13
 
-The [stable runtime parking entry](../../experiments/rt-component-runtime/runtime-parking-analysis.md)
+The [stable runtime parking entry](../archive/experiments/rt-component-runtime/runtime-parking-analysis.md)
 accepts an additional scalar operation while a real old runtime call is held and
 management admission is closed. Its first native guest finishes all 153 inputs
 and 354 source calls but reports eight fixture failures: descriptor rotation
@@ -319,7 +319,7 @@ in the analysis. Live Linux entry/alias closure remains unestablished.
 
 ## A reader needs the current data reference after code removal, October 13
 
-The [RT removal race/CSVs](../../experiments/rt-component-runtime/parking-removal-analysis.md)
+The [RT removal race/CSVs](../archive/experiments/rt-component-runtime/parking-removal-analysis.md)
 first completes both native orders, but the compiled controller stops with
 `map read fd 29 error -9 errno 9` after its first accepted input. Source programs
 and their bootstrap map descriptors have closed; the object remains valid
@@ -341,7 +341,7 @@ caller, alias or producer closure.
 
 ## Successor preparation also needs the current map owner, October 13
 
-The [parking replacement follow-up/CSVs](../../experiments/rt-component-runtime/parking-handover-analysis.md)
+The [parking replacement follow-up/CSVs](../archive/experiments/rt-component-runtime/parking-handover-analysis.md)
 applies the preceding closed-descriptor lesson to preparation. Management's
 bootstrap map descriptors close during its first replacement; parking's
 bootstrap hold descriptor likewise closes when its first version is retired.
@@ -357,7 +357,7 @@ operation or proving real Linux caller/producer closure. No new rule is added.
 
 ## A same-size fixture record omitted source typedefs, October 13
 
-The [time-component runtime differential](../../experiments/rt-component-runtime/time-component-analysis.md)
+The [time-component runtime differential](../archive/experiments/rt-component-runtime/time-component-analysis.md)
 initially declared `timespec64.tv_sec` as plain `long long`. The selected original
 source retained Linux's `time64_t` and `__s64` chain. The source-type import check
 accepted matching physical fields, but emitted BTF contained two versions of
@@ -380,7 +380,7 @@ Linux alias closure or layout migration. No new rule or product gate is added.
 
 ## Completed runtime slots clear their code version, October 13
 
-The [time-entry registration step](../../experiments/rt-component-runtime/time-effects-analysis.md)
+The [time-entry registration step](../archive/experiments/rt-component-runtime/time-effects-analysis.md)
 adds observations for both registered entry slots. Its first observation-enabled
 native guest completes 152 original Linux calls but reports 152 diagnostic
 failures: the observer expects the code version to remain in a returned slot.
@@ -418,7 +418,7 @@ actual source global contract when the compiler consumes real kernel data.
 
 ## Entry closure after a deferred input, October 13
 
-The [time-component BusyBox input step](../../experiments/rt-component-runtime/time-arrivals-analysis.md)
+The [time-component BusyBox input step](../archive/experiments/rt-component-runtime/time-arrivals-analysis.md)
 adds a real FIFO request reserved against old code, then closes admission and
 returns that unstarted request to waiting. Its first native guest completes all
 160 source calls and all eight accepted requests but reports eight diagnostic
@@ -471,10 +471,10 @@ instructions and LLVM null semantics stay unchanged. Remaining scalar/bounds
 failures are separate. Raw: `results/v-nullable-regressions-20261014/`.
 
 
-U’s [typed source caller/CSV](../experiments/u-imports/trusted-source-callers-20261014/analysis.md) supplies a real stock current-task pointer to the unchanged original ptrace_may_access body. The checked global contract independently admits that body and 2,048 same-task results match separate native procfs permission checks. This validates the declared precondition under the test caller; it does not replace WK’s byte-buffer entry or establish actual procfs reference transfer. The 29-function WK cohort still has zero new admissions, with caller/field/callback lifetimes explicit.
+U’s [typed source caller/CSV](../archive/experiments/u-imports/trusted-source-callers-20261014/analysis.md) supplies a real stock current-task pointer to the unchanged original ptrace_may_access body. The checked global contract independently admits that body and 2,048 same-task results match separate native procfs permission checks. This validates the declared precondition under the test caller; it does not replace WK’s byte-buffer entry or establish actual procfs reference transfer. The 29-function WK cohort still has zero new admissions, with caller/field/callback lifetimes explicit.
 
 
-U’s [source NULL contracts/CSV](../experiments/u-imports/nullable-trusted-forwarders-20261014/analysis.md) independently admits the original dput under a valid NULL test caller, while the complete 29-function cohort still rejects its byte-buffer callers. A control expected to reject instead loaded and executed an invalid scalar; the native exception remains raw evidence, not a passing differential. The final generic checker rejects nonzero scalar typed inputs and preserves precision when accepting NULL, preventing another scalar branch from reusing that state. Invalid controls subsequently load only. Clean valid execution matches 2,048 separate-native records; source-caller closures and field lifetimes remain open.
+U’s [source NULL contracts/CSV](../archive/experiments/u-imports/nullable-trusted-forwarders-20261014/analysis.md) independently admits the original dput under a valid NULL test caller, while the complete 29-function cohort still rejects its byte-buffer callers. A control expected to reject instead loaded and executed an invalid scalar; the native exception remains raw evidence, not a passing differential. The final generic checker rejects nonzero scalar typed inputs and preserves precision when accepting NULL, preventing another scalar branch from reusing that state. Invalid controls subsequently load only. Clean valid execution matches 2,048 separate-native records; source-caller closures and field lifetimes remain open.
 
 ## Stricter checker image handoff, 2026-10-14
 
@@ -500,7 +500,7 @@ the cited raw directory.
 
 The [typed entry group/CSV](../../experiments/v-verifier/TYPED-ENTRY-GROUP-20261014.md) reuses all 96 WK125904 bodies and the exact field table: byte maps cannot satisfy their emitted kernel-object contracts. Stock task/VMA producers for plain typed formals add four body/full admissions while eight bodies expose later refusals. Full pointer-debug lookup initially returns zero for the task argument although complete incoming-record layout comparison succeeds; compare that physical pointee and preserve call checks. Matching 4,096 same-task records does not establish original caller closure or runtime context for the other bodies.
 
-The [RT BusyBox setup group/CSVs](../../experiments/rt-component-runtime/native-entry/setup-analysis.md)
+The [RT BusyBox setup group/CSVs](../archive/experiments/rt-component-runtime/native-entry/setup-analysis.md)
 finds an actual-context counterpart on October14: WK's admitted original
 `d_flags_for_inode` reaches a ptr_or_null inode_operations dereference at131
 instructions when entered from its real native BTF context. Exact two-byte
@@ -535,7 +535,7 @@ truncation mutator or establish its actual caller closure. Raw:
 
 ## Timer output pointer at the actual entry, 2026-10-14
 
-RT's [candidate preparation/CSVs](../../experiments/rt-component-runtime/native-entry/prepare-analysis.md)
+RT's [candidate preparation/CSVs](../archive/experiments/rt-component-runtime/native-entry/prepare-analysis.md)
 selects `calc_wheel_index` from WK's admitted BusyBox functions, then compiles
 the matching execution image's original timer body. Its actual replacement
 entry rejects the caller's primitive output pointer as scalar at instruction42
@@ -556,7 +556,7 @@ The [checked non-null/native-object control/CSV](../../experiments/v-verifier/NA
 
 ## A real allocator entry lacked its scalar index contract, 2026-10-14
 
-The [RT cancellation/candidate check/CSV](../../experiments/rt-component-runtime/native-entry/recovery-analysis.md)
+The [RT cancellation/candidate check/CSV](../archive/experiments/rt-component-runtime/native-entry/recovery-analysis.md)
 selects WK-admitted `__zone_watermark_ok` from its matching original Linux
 unit and compiles its six-argument interface with the existing pipeline.
 Actual replacement entry BTF 30957 rejects after 213 processed instructions:
@@ -571,7 +571,7 @@ refusal are retained in `results/rt-zone-entry-20261014-01/` and `-02/`.
 
 ## File-local storage and per-CPU array inputs, 2026-10-14
 
-The [static native-storage comparison/CSVs](../experiments/u-imports/static-native-storage-20261014/analysis.md)
+The [static native-storage comparison/CSVs](../archive/experiments/u-imports/static-native-storage-20261014/analysis.md)
 reuses the existing unique local ELF allocation check for permanent mutable
 BTF variables. Static linkage describes visibility, not lifetime; duplicate
 native names still cannot support name-based lookup. Keep existing public
@@ -590,13 +590,13 @@ receipts stay under `results/u-static-native-storage-20261014/`.
 
 ## A registered native import still depends on program context, October 14
 
-The [RT randomization candidate/CSVs](../../experiments/rt-component-runtime/native-entry/random-analysis.md) selects WK-admitted original randomize_page and retains only its existing get_random_u64 native dependency. The first full declaration list also cuts the selected root into a native declaration; the scoped dependency list keeps that root compiled. Actual TRACING/BPF_TRACE_REPLACE preparations still return EACCES because this L1 registers and filters native-set calls for component SYSCALL programs. Both final refusals process36 instructions; neither attaches or executes. Two private sleepable SYSCALL versions process173 each and execute128 native-recorded scalar pairs. That private success supplies no actual-entry admission or fifteenth replaceable function. The filter remains unchanged.
+The [RT randomization candidate/CSVs](../archive/experiments/rt-component-runtime/native-entry/random-analysis.md) selects WK-admitted original randomize_page and retains only its existing get_random_u64 native dependency. The first full declaration list also cuts the selected root into a native declaration; the scoped dependency list keeps that root compiled. Actual TRACING/BPF_TRACE_REPLACE preparations still return EACCES because this L1 registers and filters native-set calls for component SYSCALL programs. Both final refusals process36 instructions; neither attaches or executes. Two private sleepable SYSCALL versions process173 each and execute128 native-recorded scalar pairs. That private success supplies no actual-entry admission or fifteenth replaceable function. The filter remains unchanged.
 
 Private diagnostic output initially writes input offset16 in the component call frame and correctly rejects after59 processed instructions. Recording the result in an owned observation map preserves the read-only input contract. All192 native/private source results then match each invocation's actual observed RNG word and page remainder; independent guests' random words are never equated. Capacity counts retain later observer overflow, and no untested alignment/overflow/zero-range branch is credited. A real refused load reverses both prepared private descriptors through compiled C while preserving five active journals. Those descriptor inverses do not undo completed RNG consumption or prove physical code reclamation. Raw attempts results/rt-busybox-random-20261014-01/ through -07/ retain the section, boundary, load-flag, input-store and descriptor-observation failures.
 
 ## A source scheduler signature was not an actual entry, October14
 
-The [RT sixth-group measurement/CSVs](../../experiments/rt-component-runtime/native-entry/sigabi-analysis.md) first selects WK-admitted entity_lag. Its source has three arguments, while the retained native ELF promotes two runqueue fields into separate arguments and the actual entry has four. An ELF symbol exists but no BTF FUNC does; the native observer refuses ESRCH before any replacement. Preserve that interface stop rather than attaching the source signature to the machine registers. The selected source is read-only in this image, with direct division rather than the source variant's inverse-weight update. Raw results/rt-busybox-lag-20261014-01/ retains IR, native disassembly and the failed native guest.
+The [RT sixth-group measurement/CSVs](../archive/experiments/rt-component-runtime/native-entry/sigabi-analysis.md) first selects WK-admitted entity_lag. Its source has three arguments, while the retained native ELF promotes two runqueue fields into separate arguments and the actual entry has four. An ELF symbol exists but no BTF FUNC does; the native observer refuses ESRCH before any replacement. Preserve that interface stop rather than attaching the source signature to the machine registers. The selected source is read-only in this image, with direct division rather than the source variant's inverse-weight update. Raw results/rt-busybox-lag-20261014-01/ retains IR, native disassembly and the failed native guest.
 
 The next original sigaction_compat_abi has a retained void/two-pointer entry. Its configured weak body is empty because compatibility support is disabled. Eight real held switches and 32 native-matching raw signal-action cases establish that limited entry/lock context; they do not execute compatibility flag mutation. The first native case falsely fails a whole-libc-record restoration check: libc adds SA_RESTORER when restoring a default handler. Final native and compiled observers both retain flags 0→67108864 with equal handler/mask. Comparing exact Linux rt_sigaction records fixes the diagnostic; source and runtime policy are unchanged. Raw failed/final pairs are results/rt-busybox-sigabi-20261014-01/ and -02/. Fifteen real entries now switch in six groups, without a new verifier or native-registration rule.
 
@@ -635,19 +635,19 @@ The [five-function scheduler ownership class/CSVs](../../experiments/v-verifier/
 
 The [typed container read comparison/CSVs](../../experiments/v-verifier/TYPED-CONTAINER-READS-20261015.md) retains failed generated task-list differentials with0 executed cases. The native-BTF declaration importer intentionally truncates nested pointer layouts to forward declarations; complete the actual list layout in the diagnostic before claiming the new rule was exercised. Source NULL checks do not satisfy a nonnull contract for probe-only provenance. Retaining the compiled reader guard instead leaves a terminal KOperation: the image’s test-run interface refuses terminal programs, and tracing refuses its operation registration. These are distinct executor/contract stops, not output mismatches or successful execution. Do not remove the guard or change registration to turn this diagnostic into credit.
 
-The October15 [composed-image input regression/CSV](../experiments/u-imports/nominal-input-regressions-20261015/analysis.md) finds that an optional enclosing-offset capability check also disabled ordinary stock typed-pointer producers when one duplicate vocabulary layout lacked the offset fields. Restrict that check to actual enclosing views; retain nominal source/layout identity and normal caller checks. All55 exact baseline ELFs reproduce WK;109 matching-image KVM loads advance52 of53 cases and admit15, recovering13 lost logic admissions with zero losses. Two native VAR typedef mismatches remain rejected and one missing object producer stays map-typed. No original executes; diagnostic caller repair supplies no activation or per-call cost evidence.
+The October15 [composed-image input regression/CSV](../archive/experiments/u-imports/nominal-input-regressions-20261015/analysis.md) finds that an optional enclosing-offset capability check also disabled ordinary stock typed-pointer producers when one duplicate vocabulary layout lacked the offset fields. Restrict that check to actual enclosing views; retain nominal source/layout identity and normal caller checks. All55 exact baseline ELFs reproduce WK;109 matching-image KVM loads advance52 of53 cases and admit15, recovering13 lost logic admissions with zero losses. Two native VAR typedef mismatches remain rejected and one missing object producer stays map-typed. No original executes; diagnostic caller repair supplies no activation or per-call cost evidence.
 
-The [kernel-input reuse comparison/CSVs](../experiments/u-imports/kernel-input-reuse-20261015/analysis.md) finds that consuming a typed producer after one formal fabricated a NULL second argument for `double_rq_lock`. Distinct real objects remain preferred; the generic caller may reuse one compatible native allocation when the source permits aliasing, while either `noalias` requirement retains disjoint input selection. Ten host cases preserve original bodies, allocation ownership and existing distinct choices. Seven KVM loads retain three controls; the one affected function advances from a correct non-null preparation rejection to the independent typed-write contract, with zero admissions. Choosing a valid test input grants no new callee fact and establishes no original execution. Raw: `results/u-input-reuse-20261015/`.
+The [kernel-input reuse comparison/CSVs](../archive/experiments/u-imports/kernel-input-reuse-20261015/analysis.md) finds that consuming a typed producer after one formal fabricated a NULL second argument for `double_rq_lock`. Distinct real objects remain preferred; the generic caller may reuse one compatible native allocation when the source permits aliasing, while either `noalias` requirement retains disjoint input selection. Ten host cases preserve original bodies, allocation ownership and existing distinct choices. Seven KVM loads retain three controls; the one affected function advances from a correct non-null preparation rejection to the independent typed-write contract, with zero admissions. Choosing a valid test input grants no new callee fact and establishes no original execution. Raw: `results/u-input-reuse-20261015/`.
 
 The [October15 scheduler formal-contract handoff/CSV](../history/wk-runs/wk-sched-compiler-refresh-20261015T205136Z/regression-formal-contracts.md) separates five lost admissions into two caller-contract refusals and three named own-body failures; three other functions also move to an earlier caller check. Retained `dl_server_init` grows from two lowered formals to three, while `sd_degenerate` differs only in numeric declaration metadata. Neither textual signature comparison nor an extent proves actual object layout, trust, lifetime or stored values. All eight current inputs and five old admitted inputs are SHA-read with zero transformation/KVM calls; unavailable old failed inputs remain explicit.
 
 The [118-entry runtime readback/CSVs](../history/wk-runs/wk-runtime-progress-20261015/timed-group-readback.md) observes retained `sd_degenerate` executing in RT’s real-entry object while the newer WK cut refuses its generated caller. Preserve both actual contracts and source cohorts; the runtime object does not repair or replace the other caller’s proof. Seven additional observed scheduler functions come from the broader CPU-hotplug/RR workload, while both newly activated timed-loop entries have zero observed calls. Activation, observation and own-body admission remain separate measurements.
 
-The [cross-branch bitfield replay/CSVs](../../experiments/u-imports/bitfield-flow-authority-20261016/analysis.md) initially omits the recorded driver environment hook. Without EBPFOS_TYPE_BTF, the same driver supplies map arguments and three roots reject before body checking; restoring the exact old binary alone gives identical IR and repairs nothing. Retain those eight failed diagnostic loads, then repeat both arms with the actual image BTF. The corrected baseline reproduces all four original field failures; the candidate advances two and admits one own body while every complete object still rejects. Preserve the environment alongside the binary and distinguish body admission from complete-object load and real-entry execution.
+The [cross-branch bitfield replay/CSVs](../archive/experiments/u-imports/bitfield-flow-authority-20261016/analysis.md) initially omits the recorded driver environment hook. Without EBPFOS_TYPE_BTF, the same driver supplies map arguments and three roots reject before body checking; restoring the exact old binary alone gives identical IR and repairs nothing. Retain those eight failed diagnostic loads, then repeat both arms with the actual image BTF. The corrected baseline reproduces all four original field failures; the candidate advances two and admits one own body while every complete object still rejects. Preserve the environment alongside the binary and distinguish body admission from complete-object load and real-entry execution.
 
 ## Unused fixture operands disappeared before verification, 2026-10-16
 
-The [PP argument-contract controls/CSVs](../../experiments/pp-process-versions/argument-analysis.md)
+The [PP argument-contract controls/CSVs](../archive/experiments/pp-process-versions/argument-analysis.md)
 first load a valid typed policy, then stop on the constant-return test's root:
 Clang drops its unused argument setup, leaving R1 as context where its BTF
 prototype requires a scalar. This does not test publication rejection. The
@@ -661,13 +661,13 @@ under `results/pp-argument-controls-20261016-01/` and `-03/`.
 
 The October16 [checked typed-entry comparison/CSVs](../experiments/proto/archive/typed-memory/sched-typed-entry-checks/analysis.md) finds that old diagnostic callers already supply real runqueue/task/global-member objects, but twelve emitted formals remain fixed-memory interfaces and reject typed write authority. Matching checked trusted+nullable preconditions expose all twelve body checks: two admit, ten reject; eight other inputs remain unsupported. A published-contract driver alone uses private storage for untagged formals and supplies no admission. Both same-size, same-nominal-BTF private-map negative callers refuse before body checking. All20 root instruction sequences stay byte-identical across the four checked interface/driver forms, so0 added BPF slots is not a latency measurement. The matched proof control gains one body, checked mode two (151/288 of827); task_woken_rt's own admission remains separate from its later push_rt_task whole-program rejection. Raw `results/proto-sched-typed-entry-checks-20261016-01/` retains102 ordinary KVM attempts, binary contracts and actual caller readback. No source body executes and no new authority or checker rule is installed.
 
-The [October16 native-global call check/CSVs](../../experiments/u-imports/native-global-calls-20261016/analysis.md) advances2 of24 scheduler roots without admission or loss. A separately checked helper on a source-validated permanent native allocation passes the native pointer trust check, but the unchanged captured string still rejects a writable-memory request. Six invalid callers reject before helper validation; five actual-global PoCs yield2 full loads and3 unchanged context-contract refusals. Keep those fixtures separate from scheduler body/load/entry claims. Preserve complete Debug Info Version, main-function BTF.ext scope and GPL license metadata before interpreting native-symbol failures. Raw retains all12 KVM boots/167 attempts, including superseded setup failures; only final pairs count.
+The [October16 native-global call check/CSVs](../archive/experiments/u-imports/native-global-calls-20261016/analysis.md) advances2 of24 scheduler roots without admission or loss. A separately checked helper on a source-validated permanent native allocation passes the native pointer trust check, but the unchanged captured string still rejects a writable-memory request. Six invalid callers reject before helper validation; five actual-global PoCs yield2 full loads and3 unchanged context-contract refusals. Keep those fixtures separate from scheduler body/load/entry claims. Preserve complete Debug Info Version, main-function BTF.ext scope and GPL license metadata before interpreting native-symbol failures. Raw retains all12 KVM boots/167 attempts, including superseded setup failures; only final pairs count.
 
 ## Published contracts must survive measurement callers, 2026-10-18
 
-The [U inferred-input repair/CSVs](../experiments/u-imports/writer-entry-contracts-20261018/analysis.md) repairs the source interface instead of replacing the diagnostic caller:two unlock copies recover their native embedded-lock requirement,with all45 instruction/authority pairs unchanged. A retained byte-span marker is not a substitute for that typed input. The first candidate also strengthens an ordinary scalar buffer;the existing control rejects it before KVM. Restricting composition to already inferred pointer-bearing parents preserves those buffers. All126 host controls/two pass orders pass,four invalid callers reject,and2,048 native affinity-query records match. Both common native-entry preparations still refuse,so scheduler links gain0.
+The [U inferred-input repair/CSVs](../archive/experiments/u-imports/writer-entry-contracts-20261018/analysis.md) repairs the source interface instead of replacing the diagnostic caller:two unlock copies recover their native embedded-lock requirement,with all45 instruction/authority pairs unchanged. A retained byte-span marker is not a substitute for that typed input. The first candidate also strengthens an ordinary scalar buffer;the existing control rejects it before KVM. Restricting composition to already inferred pointer-bearing parents preserves those buffers. All126 host controls/two pass orders pass,four invalid callers reject,and2,048 native affinity-query records match. Both common native-entry preparations still refuse,so scheduler links gain0.
 
-The [nominal scalar-record continuation](../experiments/u-imports/nominal-read-inputs-20261018/analysis.md)
+The [nominal scalar-record continuation](../archive/experiments/u-imports/nominal-read-inputs-20261018/analysis.md)
 recovers two further losses by retaining the native consumer's requirement
 when a typed read interface has no bounded-memory role. One diagnostic caller
 then changes from a private object to permitted NULL; that is an interface
@@ -703,7 +703,7 @@ admission alone neither repairs the entry context nor supplies execution hits.
 
 The October18 [P entry-tag composition/CSVs](../experiments/p-asm-files/entry-tags-20261018/analysis.md) restores find_equiv_id's exact record type while retaining arg:untrusted plus arg:nonnull. It advances the entry ABI and then rejects the private16-byte map value:untrusted nonnull requires the matching BTF pointee at offset zero. Equal size and a nonzero map address do not establish that type or a native caller lifetime.25 host controls pass;both real shared RT sessions retain4 links with equal BusyBox output,while this function stays unlinked. The raw candidate verifier log and advanced-stop.csv retain the later refusal;no verifier or synthetic constructor relaxation follows.
 
-The October19 [scalar-alias regression recovery](../experiments/u-imports/scalar-linker-aliases-20261019/fresh-source.md) finds a private perf body whose saved optimized nonzero argument is already replaced with1. Its inferred arg:max:1 is absent from the native prototype,so the current shared entry check correctly withholds that copy. Removing the tag cannot undo optimization. Configured Kbuild C intake with the existing named-root frontend retention restores the unrestricted formal and source logic before optimization. The fresh body admits and links through the shared interface;256 real compiled calls and128 complete perf sample records for4096 faults in each workload window match the native behavior. Numeric-domain host controls also retain the nonconstant effect operand through O2/Os and LTO. This recovers one previously listed entry,not a new field fact or a proof of loop exhaustion. The failed madvise workload never activates an entry and stays separately recorded.
+The October19 [scalar-alias regression recovery](../archive/experiments/u-imports/scalar-linker-aliases-20261019/fresh-source.md) finds a private perf body whose saved optimized nonzero argument is already replaced with1. Its inferred arg:max:1 is absent from the native prototype,so the current shared entry check correctly withholds that copy. Removing the tag cannot undo optimization. Configured Kbuild C intake with the existing named-root frontend retention restores the unrestricted formal and source logic before optimization. The fresh body admits and links through the shared interface;256 real compiled calls and128 complete perf sample records for4096 faults in each workload window match the native behavior. Numeric-domain host controls also retain the nonconstant effect operand through O2/Os and LTO. This recovers one previously listed entry,not a new field fact or a proof of loop exhaustion. The failed madvise workload never activates an entry and stays separately recorded.
 
 
 The October19 [P complete argument-zero replay/CSVs](../experiments/p-asm-files/entry-refusals-20261019/analysis.md) recovers maximum_alignment by recompiling its configured original C with the existing named-root retention. The historical optimized interface added arg:max:65535,which the native entry did not promise. Removing that tag from the old optimized body would be unsound;the fresh body retains the full integer domain andpasses unchanged cold checks. All210 remaining names are offered through the shared factory;one newly links,withzero observed calls. Its133-entry native catalog differs from WK runtime358,so181 missing trace-call permissions are scoped refusals,not new census regressions.
@@ -730,11 +730,11 @@ registration, lifetime or invocation proofs. Keep those stages distinct.
 
 The [October19 native-callable result controls/CSVs](../experiments/p-asm-files/pointer-entry-20261019/analysis.md) find that stock check_global_subprog_return_code requires SCALAR_VALUE for nonvoid global exits,including pointer-spelled BTF returns. Equal pointer prototypes therefore do not prove a return capability for an unchecked native caller. The proposed fentry container was withdrawn before publication or candidate execution;its30 host controls grant no execution/admission credit. The common host/L1 matcher now refuses these unsupported results,including owned callbacks. Twenty-one type controls pass;all11 prior native entries still link andrestore. The137-name result class stays refused rather than acquiring pointer authority from metadata.
 
-The [native file-object regression/CSV](../experiments/rt-linking/native-file-objects-20261024/analysis.md) records another fixture-context boundary: a CONFIG_NET=n image cannot load its SOCKET_FILTER callback program, and a SYSCALL retry refuses because that type must be sleepable while the direct-call object contract forbids sleepable code. The unsupported option was removed; the NET-enabled image reruns the existing non-sleepable socket-filter callbacks without changing verifier checks. Raw runs 05 and 07 retain refusals, and run 08 retains the successful admission and code-release regression. Changing a program type is not a substitute for its real calling context. The [real application file trials/CSV](../experiments/rt-linking/file-error-trials-20261024/analysis.md) hit the same NET-disabled fixture boundary when an AF_UNIX descriptor exchange failed before workload startup. The existing shared `view_channel.h` pipe/pidfd exchange supplies the exact file reference without adding networking. Keep the failed startup distinct from the successful KVM run; do not enable unrelated kernel facilities just for a fixture transport.
+The [native file-object regression/CSV](../archive/experiments/rt-linking/native-file-objects-20261024/analysis.md) records another fixture-context boundary: a CONFIG_NET=n image cannot load its SOCKET_FILTER callback program, and a SYSCALL retry refuses because that type must be sleepable while the direct-call object contract forbids sleepable code. The unsupported option was removed; the NET-enabled image reruns the existing non-sleepable socket-filter callbacks without changing verifier checks. Raw runs 05 and 07 retain refusals, and run 08 retains the successful admission and code-release regression. Changing a program type is not a substitute for its real calling context. The [real application file trials/CSV](../archive/experiments/rt-linking/file-error-trials-20261024/analysis.md) hit the same NET-disabled fixture boundary when an AF_UNIX descriptor exchange failed before workload startup. The existing shared `view_channel.h` pipe/pidfd exchange supplies the exact file reference without adding networking. Keep the failed startup distinct from the successful KVM run; do not enable unrelated kernel facilities just for a fixture transport.
 
-The [source-built file callbacks/CSV](../experiments/rt-linking/file-source-callbacks-20261024/analysis.md) retains two further fixture boundaries. A load-only kernel buffer cannot satisfy an unused `__user` argument: supply NULL while keeping the declared pointer type and ordinary verifier checks. Kbuild hidden ELF visibility also makes libbpf change a global FUNC to static BTF, losing independent global verification; source ELF type planning alone missed that change. Retaining the actual loaded BTF identified it. Public native-export visibility and names preserve the required global proof, with identical callback bytecode and successful application trials on the original kernel. The separate pure object-binding check now reuses the native-entry closure walk with all helpers forbidden; unreachable diagnostic code cannot impose a context duty on a callback, while reachable RCU/private-stack/helper paths still refuse. This does not establish compiler-guard fault rollback or scheduler policy execution.
+The [source-built file callbacks/CSV](../archive/experiments/rt-linking/file-source-callbacks-20261024/analysis.md) retains two further fixture boundaries. A load-only kernel buffer cannot satisfy an unused `__user` argument: supply NULL while keeping the declared pointer type and ordinary verifier checks. Kbuild hidden ELF visibility also makes libbpf change a global FUNC to static BTF, losing independent global verification; source ELF type planning alone missed that change. Retaining the actual loaded BTF identified it. Public native-export visibility and names preserve the required global proof, with identical callback bytecode and successful application trials on the original kernel. The separate pure object-binding check now reuses the native-entry closure walk with all helpers forbidden; unreachable diagnostic code cannot impose a context duty on a callback, while reachable RCU/private-stack/helper paths still refuse. This does not establish compiler-guard fault rollback or scheduler policy execution.
 
-The [verified scheduler policy/CSV](../experiments/rt-linking/scheduler-yield-verified-20261024/analysis.md) exposes the same distinction for a public C alias: its external LLVM definition retains the private implementation’s DISubprogram scope and name. Public ELF visibility alone therefore leaves static BTF; normalizing debug linkage gives an independent proof, but binding still refuses until the BTF name matches the actual public entry. The shared native-export option now reuses debug-scope rebasing and derives the name from the external LLVM symbol, preserving private callees and all instruction bytes in four controls. Both failed KVM attempts stop before publication; the final source-built function verifies, binds, executes and retires. This metadata repair adds no argument permission or compiler-guard fault proof.
+The [verified scheduler policy/CSV](../archive/experiments/rt-linking/scheduler-yield-verified-20261024/analysis.md) exposes the same distinction for a public C alias: its external LLVM definition retains the private implementation’s DISubprogram scope and name. Public ELF visibility alone therefore leaves static BTF; normalizing debug linkage gives an independent proof, but binding still refuses until the BTF name matches the actual public entry. The shared native-export option now reuses debug-scope rebasing and derives the name from the external LLVM symbol, preserving private callees and all instruction bytes in four controls. Both failed KVM attempts stop before publication; the final source-built function verifies, binds, executes and retires. This metadata repair adds no argument permission or compiler-guard fault proof.
 
 The [October24 WK file-policy replay/CSV](../experiments/wk/wk-seek-admission/analysis.md) found that automatic VMA-based input inference ran even when an iterator already supplied the live file, moving that file value into another function and leaving an unterminated entry block. Skip the redundant producer for the explicitly supplied argument; 11 controls check valid IR, unchanged bodies and default output. The repaired entry reaches the real stock refusal, “only read is supported” at the file-position store. Entry validity does not grant write authority; retain the compiler crash and the later verifier refusal separately.
 

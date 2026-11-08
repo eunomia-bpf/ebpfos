@@ -11,7 +11,7 @@ From [docs/history/toolchain-before-end-state/u-imports-native/README.md](../../
 > program loaded; a program that omitted `fput` failed with `Unreleased
 > reference id=2`. Neither probe was attached or executed.
 >
-> Run `sh experiments/u-imports/check-lower.sh results/u-lower-<run>
+> Run `sh archive/experiments/u-imports/check-lower.sh results/u-lower-<run>
 > results/u-imports-<run>/pairs.tsv` to check the LLVM import rename and its
 > BTF extern name. The 2026-10-01 check is in
 > `results/u-imports-lower-check-20261001/`.

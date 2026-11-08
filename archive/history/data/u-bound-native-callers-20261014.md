@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-bound-native-callers-20261014`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/bound-native-callers-20261014/analysis.md](../../../experiments/u-imports/bound-native-callers-20261014/analysis.md):
+From [archive/experiments/u-imports/bound-native-callers-20261014/analysis.md](../../archive/experiments/u-imports/bound-native-callers-20261014/analysis.md):
 
 > The complete **11-function lock-binding group gains two own bodies and two
 > complete KVM loads**: `futex_exec_release` and `futex_exit_release`. Both arms

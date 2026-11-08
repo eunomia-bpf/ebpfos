@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-pcpu-arrivals-20261012-02.tar.gz`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/pcpu-arrivals-analysis.md](../../../experiments/rt-component-runtime/pcpu-arrivals-analysis.md):
+From [archive/experiments/rt-component-runtime/pcpu-arrivals-analysis.md](../../archive/experiments/rt-component-runtime/pcpu-arrivals-analysis.md):
 
 > Run 01 builds and executes the
 > arrival-enabled graph. Run 02

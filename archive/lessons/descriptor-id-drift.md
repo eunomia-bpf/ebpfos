@@ -15,7 +15,7 @@ and symbolic per-CPU bindings. Twelve KVM metadata-copy controls and successful
 separate native BusyBox workloads do not establish source execution, a native
 entry ABI or a call-cost improvement. Raw: `results/rt-scheduler-transport-20261015-03/`.
 
-The [October13 initializer control/CSV](../../experiments/u-imports/initializer-field-effects-20261013.md)
+The [October13 initializer control/CSV](../archive/experiments/u-imports/initializer-field-effects-20261013.md)
 hits the same ID-domain distinction without an image rebuild. Its first
 `bpf_obj_new_impl` request uses target-type relocation for a program-local
 child and resolves to0; KVM rejects because the allocator requires a struct.
@@ -147,7 +147,7 @@ lifting, admission or execution claim.
 
 ## RT atomic descriptor binding, October14
 
-[The file-lifetime group and CSVs](../../experiments/rt-component-runtime/fileref-group-analysis.md)
+[The file-lifetime group and CSVs](../archive/experiments/rt-component-runtime/fileref-group-analysis.md)
 recurs when a runner passes canonical BTF to the existing operation binder but
 boots the strict L1 image. Its existing atomic64 operation is33059 in canonical
 BTF and31667 in the execution image;33059 there names a declaration tag. The
@@ -163,7 +163,7 @@ have different roles even when the underlying C records agree.
 
 The [indexed writer comparison/CSVs](../../experiments/v-verifier/INDEXED-NOMINAL-WRITERS-20261015.md) first reused WK prepared IR with U's storage image. Even after binding/lowering ran again, inherited BPF assembly retained old numeric IDs; account_user_time stopped at unregistered33148. Fresh extraction of only the71 selected canonical functions and binding against the actual image restores the intended operations and four retained admissions. Saved132-load guest1 is diagnostic; final126-load guest3 supplies the landed candidate's comparison. Neither bytecode patching nor a new identity gate repairs a source-stage mismatch.
 
-The [scheduler BTF finalization check/CSVs](../../experiments/sc-static-calls/SCHEDULER-BTF-FINALIZE-20261015.md)
+The [scheduler BTF finalization check/CSVs](../archive/experiments/sc-static-calls/SCHEDULER-BTF-FINALIZE-20261015.md)
 first mutates libbpf BTF while retaining its old name-to-ID index. All 13 queried
 pairs appear to refuse because old FUNC numbers now select unrelated types.
 Rebuilding the view after finalization gives 13 matches and 1,939 correct
@@ -184,9 +184,9 @@ load as one object in KVM; 28 host controls include unknown arithmetic/escape
 and partial-output refusals. This is complete admission, with zero active
 entries and no source differential or per-call timing yet.
 
-The [October16 scheduler finalization comparison/CSVs](../../experiments/u-imports/scheduler-btf-finalization-20261016/analysis.md) again finds encoded old IDs inside prepared inputs after ordinary rebinding. The extractor omitted their named instruction-binding table; restore that table against the source image before the existing image linker relocates code and exact source declarations. Eight stale-image loads are diagnostics, not admission gains. An exactly equal complete CPU storage graph can preserve unclassified dynamic expressions and derived template operands while changing IDs; changed layouts and callback contracts still refuse. All88 final relocated member inputs are byte-identical after the stricter callback-contract check. The remaining dynamic index still rejects as unbounded; successful relocation is not a bounds proof.
+The [October16 scheduler finalization comparison/CSVs](../archive/experiments/u-imports/scheduler-btf-finalization-20261016/analysis.md) again finds encoded old IDs inside prepared inputs after ordinary rebinding. The extractor omitted their named instruction-binding table; restore that table against the source image before the existing image linker relocates code and exact source declarations. Eight stale-image loads are diagnostics, not admission gains. An exactly equal complete CPU storage graph can preserve unclassified dynamic expressions and derived template operands while changing IDs; changed layouts and callback contracts still refuse. All88 final relocated member inputs are byte-identical after the stricter callback-contract check. The remaining dynamic index still rejects as unbounded; successful relocation is not a bounds proof.
 
-The [complete October16 scheduler writer class/CSVs](../../experiments/u-imports/scheduler-writer-class-20261016/analysis.md) exposes a distinct descriptor coordinate domain: a pointer loaded from a native per-CPU-qualified field carries an object-relative displacement, not an aggregate CPU-area offset. Require a unique allocated source/target VAR, complete equal graphs/qualifiers/tags/callback contracts, the actual per-CPU pointer cell and a bounded original pointee span before retaining that offset and rebinding its instruction ID. Seventeen host controls preserve unknown-origin, selected-instance, changed-contract and overrun refusals. This clears one source migration refusal; cpu_idle_poll still lacks its independent native trace binding and gains no admission. All61 complete baseline write sets are preserved by the C++ relocator, including anonymous type215; removing one rq permission still rejects the store. The full58-function class advances43/admitted7/lost0 on its own matching images, with no source execution or timing claim.
+The [complete October16 scheduler writer class/CSVs](../archive/experiments/u-imports/scheduler-writer-class-20261016/analysis.md) exposes a distinct descriptor coordinate domain: a pointer loaded from a native per-CPU-qualified field carries an object-relative displacement, not an aggregate CPU-area offset. Require a unique allocated source/target VAR, complete equal graphs/qualifiers/tags/callback contracts, the actual per-CPU pointer cell and a bounded original pointee span before retaining that offset and rebinding its instruction ID. Seventeen host controls preserve unknown-origin, selected-instance, changed-contract and overrun refusals. This clears one source migration refusal; cpu_idle_poll still lacks its independent native trace binding and gains no admission. All61 complete baseline write sets are preserved by the C++ relocator, including anonymous type215; removing one rq permission still rejects the store. The full58-function class advances43/admitted7/lost0 on its own matching images, with no source execution or timing claim.
 
 The [WK finalized7,321-ID image/CSV](../history/wk-runs/wk-btf-finalized-cpu-image-20261016T0307Z/analysis.md) finds two rq and two task_struct records in the active per-CPU image even after the resolver finalizer has landed. Retained-BTF mode deliberately preserves existing IDs; a compiler-only replay does not acquire the independently finalized image used by U. A fresh normal relink finalizes before resolving IDs, preserves all24,617 native graphs/tags/parameter names, and boots with7,321 registrations and matching guest BTF. Nominal IDs collapse to one per type; per-function admission still needs the actual rerun. Configuration inheritance and the actual historical2,048 cap remain explicit.
 

@@ -28,7 +28,7 @@ Include assembly-installed data pointers and address materialization in negative
 
 ## Supplied IR address uses and callback returns, 2026-10-26
 
-The [U callback-return repair/CSVs](../experiments/u-imports/callback-returns-20261026/analysis.md)
+The [U callback-return repair/CSVs](../archive/experiments/u-imports/callback-returns-20261026/analysis.md)
 finds a related omission in the source-effects checker: following operands
 from the selected body missed its address in a global ops initializer and
 another function's registration. Both synthetic return changes were allowed
@@ -43,7 +43,7 @@ publication. Raw: `results/u-callback-returns-20261026/`. This scan covers the
 supplied IR only; it does not discharge this lesson's separate native-image
 and external-use obligations, or establish general semantic equivalence.
 
-The later [module-assembly callback repair/CSVs](../../experiments/u-imports/asm-callback-20261026/analysis.md)
+The later [module-assembly callback repair/CSVs](../archive/experiments/u-imports/asm-callback-20261026/analysis.md)
 reproduces the same omission through assembly data and alias references, which
 create no ordinary LLVM use edge. Reuse the compiler's MC module-symbol reader
 and compare the function's exact mangled spelling against references and
@@ -57,7 +57,7 @@ establish complete native-image or instruction-inline-assembly address use.
 
 ## Shared table entry ownership, 2026-10-27
 
-The [RT caller-ownership analysis and CSVs](../../experiments/rt-linking/owned-callers-20261027/analysis.md)
+The [RT caller-ownership analysis and CSVs](../archive/experiments/rt-linking/owned-callers-20261027/analysis.md)
 reproduces the same gap for immutable operations tables. An IR-only caller
 closure accepts f when its table sibling g calls f, even when outside inline
 assembly calls g. Decoded native transfers expose that outside caller.

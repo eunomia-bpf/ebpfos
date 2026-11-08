@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-cpu-storage-calls-20261015`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/cpu-storage-calls-20261015/analysis.md](../../../experiments/u-imports/cpu-storage-calls-20261015/analysis.md):
+From [archive/experiments/u-imports/cpu-storage-calls-20261015/analysis.md](../../archive/experiments/u-imports/cpu-storage-calls-20261015/analysis.md):
 
 > Raw output is retained under **`results/u-cpu-storage-calls-20261015/`**:
 > final `scope-*-serial.log.gz`, load receipts and complete verifier logs,

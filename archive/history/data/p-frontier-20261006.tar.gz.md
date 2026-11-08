@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-frontier-20261006.tar.gz`. Run date 2026-10-
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/p-planner/SNAPSHOT-HEADERS.md](../../../experiments/p-planner/SNAPSHOT-HEADERS.md):
+From [archive/experiments/p-planner/SNAPSHOT-HEADERS.md](../../archive/experiments/p-planner/SNAPSHOT-HEADERS.md):
 
 > The full unified preparation and its logs are recorded under
 > `results/p-frontier-20261006.tar.gz`. This is compiler-build evidence, not a

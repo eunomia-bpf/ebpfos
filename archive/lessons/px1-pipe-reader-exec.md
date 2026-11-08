@@ -63,7 +63,7 @@ Compare set/cleared close-on-exec flags with an actual sleeping sibling, then in
 
 ## A process-view descriptor also needs launch-time isolation, 2026-10-16
 
-The [PP launch run](../../experiments/pp-process-versions/launch-analysis.md)
+The [PP launch run](../archive/experiments/pp-process-versions/launch-analysis.md)
 extends the descriptor/open-file distinction. `CLONE_FILES` lets separate
 processes share one descriptor table: selecting a view with `dup2` before
 exec changes the peer's selection too. Direct `dup2(fd, fd)` also preserves
@@ -83,7 +83,7 @@ the existing bound callback; the ordinary policy path adds no instruction.
 
 ## Private descriptor tables do not imply private address spaces, 2026-10-16
 
-The [PP private-entry run/CSVs](../../experiments/pp-process-versions/private-analysis.md)
+The [PP private-entry run/CSVs](../archive/experiments/pp-process-versions/private-analysis.md)
 extends the process/object distinction. A CLONE_VM child can have its own
 process group and private file table while retaining the parent's mm. Its
 mm-wide policy rebind changes the parent's mappings despite the parent's
@@ -109,6 +109,6 @@ live component updates still need their own ownership protocol.
 
 ## Successful view updates must retain the selected descriptor policy, 2026-10-17
 
-The [RT PP success-path run/CSVs](../../experiments/pp-process-versions/success-flags-analysis.md) catches the complementary close-on-exec error in in-process updates. Process entry deliberately clears FD_CLOEXEC, but an application's later selected-slot flag change must survive an update. The updater saved/restored flags on failure while using dup2 for successful publication, clearing FD_CLOEXEC before apply. Four unwanted selector inheritances per separate pre-fix native/compiled KVM guest become zero with atomic dup3 publication using the saved flag; four deliberately inheritable cases still survive exec. The identical worker runs eight real fork/exec probes and sixteen successful updates per guest. Both versions' existing/new object split/remap results, failed-update waiters and real restore-refusal recovery remain correct. These are cooperating process-view updates on the historical272/230-scheduler replay, not automatic task-entry routing, general exec lifetime proof or new current362 entry coverage. Ordinary policy ELF sections stay byte-identical; no timing study or live migration ran. Existing design and AGENTS.md remain the rule locations.
+The [RT PP success-path run/CSVs](../archive/experiments/pp-process-versions/success-flags-analysis.md) catches the complementary close-on-exec error in in-process updates. Process entry deliberately clears FD_CLOEXEC, but an application's later selected-slot flag change must survive an update. The updater saved/restored flags on failure while using dup2 for successful publication, clearing FD_CLOEXEC before apply. Four unwanted selector inheritances per separate pre-fix native/compiled KVM guest become zero with atomic dup3 publication using the saved flag; four deliberately inheritable cases still survive exec. The identical worker runs eight real fork/exec probes and sixteen successful updates per guest. Both versions' existing/new object split/remap results, failed-update waiters and real restore-refusal recovery remain correct. These are cooperating process-view updates on the historical272/230-scheduler replay, not automatic task-entry routing, general exec lifetime proof or new current362 entry coverage. Ordinary policy ELF sections stay byte-identical; no timing study or live migration ran. Existing design and AGENTS.md remain the rule locations.
 
 The [October20 CLI collision control](../experiments/rt-live/live-views-20261020/stdio-analysis.md) reproduces three failures per KVM arm when stdin/stdout are available to open or pipe. The launcher used dup2 followed by unconditional source closes, so a source already at fd0/1 lost its stream or retained CLOEXEC. Preserve both sources above the standard descriptors before duplicating, then close only surplus descriptors; all four closure combinations pass in both fixed arms. This repairs the userspace test launcher, without changing component selection or verifier checks.

@@ -78,7 +78,7 @@ this adds no pointer permission, alias registry or concurrency proof.
 
 ## Compiled migration of a contained graph, 2026-10-14
 
-[RT's RCU list layout/CSV](../../experiments/rt-component-runtime/segcblist-layout-analysis.md)
+[RT's RCU list layout/CSV](../archive/experiments/rt-component-runtime/segcblist-layout-analysis.md)
 moves one owned record from 416 to 424 bytes while preserving actual head,
 next and pointer-to-pointer tail addresses. The C++ BTF generator enumerates
 compatible by-value subobjects, checks all pointer values before stores, and
@@ -101,7 +101,7 @@ migration or a global ownership proof.
 
 ## Anonymous records and numeric union storage, October 14
 
-[RT's fair-scheduler layout analysis/CSV](../../experiments/rt-component-runtime/fair-layout-analysis.md)
+[RT's fair-scheduler layout analysis/CSV](../archive/experiments/rt-component-runtime/fair-layout-analysis.md)
 records a generator abort before KVM: a named field's nested struct type was
 anonymous, so looking it up by global name failed. Walking actual BTF member
 IDs retains that complete layout. The same source layout contains anonymous
@@ -128,7 +128,7 @@ passing KVM guests include an unchanged switch-only regression.
 
 ## Const fields and a larger contained graph, October 14
 
-[RT's timer layout analysis/CSVs](../../experiments/rt-component-runtime/hrtimer-layout-analysis.md)
+[RT's timer layout analysis/CSVs](../archive/experiments/rt-component-runtime/hrtimer-layout-analysis.md)
 retains a refusal on an anonymous numeric union beside a pointer, followed by
 illegal const-field assignments and BPF stack overflow before any guest.
 Address a complete pointer-free union alternative only for its byte copy;
@@ -152,7 +152,7 @@ generated C remains byte-identical.
 
 ## Empty pointer unions and qualified addresses, October 14
 
-[RT's inode/dentry layout analysis/CSVs](../../experiments/rt-component-runtime/dentry-layout-analysis.md)
+[RT's inode/dentry layout analysis/CSVs](../archive/experiments/rt-component-runtime/dentry-layout-analysis.md)
 reaches pointer unions, a const dentry name view and an empty PID array tail.
 An explicit empty-value policy validates every addressable union alternative
 before stores; it neither chooses an active member nor makes union interiors
@@ -179,7 +179,7 @@ inputs remain identified separately from this later host-only repair.
 
 ## Empty records, bitfields and complete numeric union storage, October14
 
-[RT's VMA layout analysis/CSVs](../../experiments/rt-component-runtime/vma-layout-analysis.md)
+[RT's VMA layout analysis/CSVs](../archive/experiments/rt-component-runtime/vma-layout-analysis.md)
 first refuses the memory descriptor's empty `mm_cid` record. Skipping a
 zero-byte record must also keep member-overlap checking on the collected
 members, rather than indexing that collection with the original BTF member
@@ -209,7 +209,7 @@ failures remain distinguished from the four completed final/regression guests.
 
 ## Repeated pointer domains exceed stack and verifier work, October 14
 
-[RT's load-average layout analysis/51 CSVs](../../experiments/rt-component-runtime/loadavg-layout-analysis.md)
+[RT's load-average layout analysis/51 CSVs](../archive/experiments/rt-component-runtime/loadavg-layout-analysis.md)
 reaches a larger runqueue graph: 251 pointer leaves, many with the same large
 list-subobject target set. Repeating every target test in each copy helper
 produces LLVM BPF stack and branch-range failures before KVM. Factoring typed
@@ -240,7 +240,7 @@ Live Linux aliases, lock transfer and physical retirement remain open.
 
 ## Owned void/RCU references and bounded preflight, October 14
 
-[RT's signal/wait layout analysis and CSVs](../../experiments/rt-component-runtime/signal-layout-analysis.md)
+[RT's signal/wait layout analysis and CSVs](../archive/experiments/rt-component-runtime/signal-layout-analysis.md)
 adds actual non-NULL references to the private task graph. A void child-wait
 reference and RCU-qualified parent had no targets in the earlier generator.
 The closed owned-reference policy now selects only actual retained subobject
@@ -274,7 +274,7 @@ physical retirement remain open.
 
 ## Mutable numeric union views, October 14
 
-[The VMA protection layout analysis and 53 CSVs](../../experiments/rt-component-runtime/protection-layout-analysis.md)
+[The VMA protection layout analysis and 53 CSVs](../archive/experiments/rt-component-runtime/protection-layout-analysis.md)
 finds seven valid native cancellation copies refusing changed flags. Linux's
 const `vm_flags` view overlaps a mutable `flags.__vma_flags` member. Treating
 any const alternative as freezing the union requires obsolete inactive values
@@ -297,7 +297,7 @@ handover and physical reclamation are not established.
 
 ## Self-derived normalization can hide stale aliases, October14
 
-[RT's file-reference layout analysis and55 CSVs](../../experiments/rt-component-runtime/fileref-layout-analysis.md)
+[RT's file-reference layout analysis and55 CSVs](../archive/experiments/rt-component-runtime/fileref-layout-analysis.md)
 moves a 192-byte owned reference record 64 bytes into its 256-byte replacement,
 while keeping 576 file/credential bytes and their active union state in stable
 storage. The existing BTF generator copies fourteen scalars and rebuilds four

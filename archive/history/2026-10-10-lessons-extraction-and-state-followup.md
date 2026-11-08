@@ -13,7 +13,7 @@ below supplement this fixed source audit without extending it to all later work.
 ## Compilation and verification first
 
 One new file records [registration object pairs versus closed callback sets](../lessons/registration-object-pairs-are-not-closed-targets.md).
-The [SC report/CSV](../../experiments/sc-static-calls/REGISTRATION-PAIRS-20261010.md)
+The [SC report/CSV](../archive/experiments/sc-static-calls/REGISTRATION-PAIRS-20261010.md)
 retains 289 initialized descriptor/tracepoint pairs at four registration sites,
 each initially carrying a 206-function unpartitioned probe domain. Source
 projection improves known pairing while public inputs, mutable writers and

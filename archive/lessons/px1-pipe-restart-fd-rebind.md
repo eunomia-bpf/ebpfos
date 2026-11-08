@@ -59,7 +59,7 @@ Use different layouts and distinct queued bytes, inspect both wait queues, and r
 
 ## Competing view writers need one update owner, 2026-10-16
 
-The [PP threaded update run](../../experiments/pp-process-versions/updates-analysis.md)
+The [PP threaded update run](../archive/experiments/pp-process-versions/updates-analysis.md)
 repeats the numeric-descriptor distinction at process-view publication.
 Writer0 selects one view, writer1 selects and rebinds another, then writer0
 rebinds: its callback snapshots writer1's view. Native and compiled KVM each
@@ -78,7 +78,7 @@ update protocol with an experimental native mm owner, not general task-entry
 routing or an atomic transition of arbitrary shared objects. The callback
 must leave old bindings intact on failure; all selector writers use one owner.
 
-The [generated-table lease follow-up](../../experiments/pp-process-versions/lease-analysis.md)
+The [generated-table lease follow-up](../archive/experiments/pp-process-versions/lease-analysis.md)
 also copies incoming view descriptors before replacing selector 127. Inspection
 found that copying afterward could use a different object if an incoming
 descriptor aliases the selector. Preparation 01 was interrupted after controller
@@ -91,7 +91,7 @@ reference protocol, not a general lifetime proof.
 
 ## Deriving outside the writer lock loses unrelated exports, 2026-10-16
 
-The [PP live-evolution run](../../experiments/pp-process-versions/evolve-analysis.md)
+The [PP live-evolution run](../archive/experiments/pp-process-versions/evolve-analysis.md)
 repeats the writer-ownership trap one operation earlier. Both writers derive
 immutable replacements from the selected denial view. One imports a new
 memory policy; the other reloads an unchanged scheduler arithmetic export.
@@ -121,7 +121,7 @@ contract remain in force; general object rollback is not supplied.
 
 ## Object creation can retain a refused view, 2026-10-16
 
-The [PP construction run](../../experiments/pp-process-versions/creation-analysis.md)
+The [PP construction run](../archive/experiments/pp-process-versions/creation-analysis.md)
 exercises the other user of the selected descriptor: a constructor. While an
 update owns the writer lock and has selected its candidate, a second thread
 creates four VMAs. The callback then refuses without modifying the old objects.

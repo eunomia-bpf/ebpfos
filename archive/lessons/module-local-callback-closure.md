@@ -1,6 +1,6 @@
 # One LLVM module did not contain every possible callback
 
-The [October 13 sorting check/CSV](../../experiments/sc-static-calls/LOCAL-RECORD-FALLBACK-20261013.md)
+The [October 13 sorting check/CSV](../archive/experiments/sc-static-calls/LOCAL-RECORD-FALLBACK-20261013.md)
 initially exported six diagnostic roots before call discovery, suppressing
 private-helper rules. Selection now preserves source function linkage;
 temporary retention only prevents deletion. All 26 saved incoming sorting
@@ -25,7 +25,7 @@ retain their supplied direct callbacks instead of unresolved sorting-helper
 edges. `sort` and public callback inputs stay open. Store forwarding before
 scalar promotion matters: intermediate `sort_extable` still had eight indirect
 calls. Seven compiler boundary controls and existing suites pass, with WK
-admission and KVM comparison pending. [Source assessment/CSV](../../experiments/sc-static-calls/LOCAL-CALLBACK-RECORDS-20261010.md)
+admission and KVM comparison pending. [Source assessment/CSV](../archive/experiments/sc-static-calls/LOCAL-CALLBACK-RECORDS-20261010.md)
 and [archived query/stages](../history/data/sc-local-callback-forwarding-20261010.tar.gz.md)
 cite `results/sc-local-callback-forwarding-20261010.tar.gz`.
 
@@ -65,7 +65,7 @@ Link a caller that supplies a callback from another unit. Track escape and mutat
 
 ## Grouped source queries and field summaries, 2026-10-14
 
-The [942-body SC query/CSV](../../experiments/sc-static-calls/GREEDY-INPUT-MAPS-20261014.md)
+The [942-body SC query/CSV](../archive/experiments/sc-static-calls/GREEDY-INPUT-MAPS-20261014.md)
 initially calls field-aware sourceFlow before the field fixed point exists,
 throwing `map::at`. The final partial reader uses ordinary value flow for
 call shapes; it supplies no whole-field closure fact. All selected bodies

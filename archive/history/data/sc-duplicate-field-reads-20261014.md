@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-duplicate-field-reads-20261014`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/DUPLICATE-READ-DOMAINS-20261014.md](../../../experiments/sc-static-calls/DUPLICATE-READ-DOMAINS-20261014.md):
+From [archive/experiments/sc-static-calls/DUPLICATE-READ-DOMAINS-20261014.md](../../archive/experiments/sc-static-calls/DUPLICATE-READ-DOMAINS-20261014.md):
 
 > M2's existing reachability tool gives overlapping source reach of
 > **1,577 CORE / 14,853 image / 841 BusyBox** for the group; the six recovered

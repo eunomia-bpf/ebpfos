@@ -11,7 +11,7 @@ The coordinator's October 12 report identified 23 PPID-1 guests using
 `.build/p-l1-image-852c2c8c4`, holding about 20 GB for 28–62 minutes after
 their controllers exited, alongside 16 single-process OOM kills in an hour.
 The incident counts are inherited operator evidence. The
-[repair report and CSV](../../experiments/p-inline-asm/guest-lifecycle-20261012.md)
+[repair report and CSV](../archive/experiments/p-inline-asm/guest-lifecycle-20261012.md)
 retain the scoped KVM checks and source audit under
 `results/p-guest-lifecycle-20261012/` and its compressed archive.
 
@@ -43,7 +43,7 @@ orchestration at a completed boundary. Inspect actual `/proc/<pid>/cmdline`
 argv and PPID when auditing guests; do not kill other lanes by matching
 script text containing QEMU names.
 
-The [remaining-consumer repair/CSV](../../experiments/p-inline-asm/guest-consumers-20261012.md)
+The [remaining-consumer repair/CSV](../archive/experiments/p-inline-asm/guest-consumers-20261012.md)
 applies that same launcher to ten named U/V/SC and typed-memory/store paths.
 Their controller deadlines and `finally` blocks had remained unchanged after
 the shared helper landed; adoption is required at each actual QEMU launch.
@@ -55,7 +55,7 @@ controller SIGKILL and host reclamation of the halted power-off guest in
 `results/p-guest-consumers-20261012/`; broader unreviewed legacy launchers remain
 separate from the ten repaired paths.
 
-The [RT allocator migration/input run](../../experiments/rt-component-runtime/pcpu-arrivals-analysis.md)
+The [RT allocator migration/input run](../archive/experiments/rt-component-runtime/pcpu-arrivals-analysis.md)
 adopts the same helper at the shared per-CPU prototype transport's actual launch.
 Fresh paired source comparisons retain wrapped argv and host reclamation after
 power-off; this is adoption evidence, not a new controller-SIGKILL test. Its
@@ -75,7 +75,7 @@ reclamation. All four corrected tails pass. The initial extraction omitted
 the pre-launch local flags; both that diagnostic error and the corrected
 before/after results are retained in the same raw directory.
 
-The [legacy-consumer review/CSV](../../experiments/p-inline-asm/guest-legacy-20261012.md)
+The [legacy-consumer review/CSV](../archive/experiments/p-inline-asm/guest-legacy-20261012.md)
 extends adoption to six M2/U/test Python controllers and ten shell consumers.
 A shell `timeout` still lacks controller-death ownership; the new shell-SIGKILL
 host control observes both descendants exit through the shared exec chain.
@@ -95,7 +95,7 @@ still matters. The independent 240-second wall-clock timeout and parent-death
 ownership remain unchanged. This is normal-completion execution evidence,
 not another controller-SIGKILL test or a newly observed orphan incident.
 
-The [prototype cohort repair/CSVs](../../experiments/p-inline-asm/guest-prototypes-20261012.md)
+The [prototype cohort repair/CSVs](../archive/experiments/p-inline-asm/guest-prototypes-20261012.md)
 closes the 91 previously named prototype findings: 90 adopt the owned launcher
 and one was already repaired. Twelve also lacked exception cleanup, and twenty
 idled after completion; all now call shutdown and request power-off. A retired

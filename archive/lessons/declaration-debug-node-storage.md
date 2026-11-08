@@ -37,7 +37,7 @@ The C++ pass constructed a new uniqued declaration and kept matching parameter n
 
 Verify recovered LLVM modules before codegen; exercise declarations with an existing scope separately from definitions and generated adapter scopes. [Whole registered-import report](https://github.com/eunomia-bpf/ebpfos/blob/97dd32bf/experiments/v-verifier/BTF-REGISTERED-IMPORTS.md), [source repair](https://github.com/eunomia-bpf/ebpfos/commit/7be0c44c).
 
-The [October 12 original-inline check/CSV](../../experiments/sc-static-calls/NATIVE-INLINE-CR4-20261012.md)
+The [October 12 original-inline check/CSV](../archive/experiments/sc-static-calls/NATIVE-INLINE-CR4-20261012.md)
 repeats the declaration-storage failure on a second native import: replacing
 an already resolved zero-argument scope's empty retained-node list makes it
 distinct. LLVM rejects the declaration's `!dbg`. Preserve that empty list;
@@ -56,7 +56,7 @@ definitions. Raw `results/proto-perf-period-20261014-01/` retains the refusal;
 `-04/` contains the repaired separate KVM pair,1332 originals/2664 compiled
 comparisons with zero errors. No operation or verifier rule is added.
 
-The [October 14 literal-name control/CSV](../experiments/u-imports/literal-native-imports-20261014/analysis.md)
+The [October 14 literal-name control/CSV](../archive/experiments/u-imports/literal-native-imports-20261014/analysis.md)
 repeats the distinct-declaration refusal while renaming native imports. Create
 a uniqued declaration scope and preserve its empty retained-node list when
 there are no parameters; remap populated parameter scopes without changing

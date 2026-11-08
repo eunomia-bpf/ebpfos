@@ -8,7 +8,7 @@ report manifests. It leaves the input module unchanged.
 clang++ -fPIC -shared -O2 tools/componentizer/plan/x86_ir_pass.cpp \
   -o results/p.so $(llvm-config --cxxflags --ldflags --libs core passes mc mcparser x86)
 P_X86_KOP_DATA_OUT=results/kop-data \
-P_X86_KOP_CANDIDATES=experiments/p-planner/kop-opcodes/candidates.json \
+P_X86_KOP_CANDIDATES=archive/experiments/p-planner/kop-opcodes/candidates.json \
   opt -load-pass-plugin=results/p.so -passes=p-x86-koperation-data \
   -disable-output /dev/null
 python3 tools/componentizer/plan/test_koperation_data.py --plugin results/p.so
@@ -43,8 +43,8 @@ share `MOV64rc` but have different operands. The returned `requirement` remains
 mandatory. A descriptor match does not establish IRQ scope, stack ownership
 or authority for a new address space. The CR3 write recipe is only an adjacent
 read-and-unchanged-write reload. CR4 writes and INVPCID remain without a
-recipe. The [source contracts](../../../experiments/p-planner/kop-opcodes/interface.md)
-and [pointer-pair contract](../../../experiments/p-planner/kop-pointer-tags/interface.md)
+recipe. The [source contracts](../../../archive/experiments/p-planner/kop-opcodes/interface.md)
+and [pointer-pair contract](../../../archive/experiments/p-planner/kop-pointer-tags/interface.md)
 remain the integration boundaries.
 
 P can also pass an existing parsed `MCInst` directly to
@@ -63,7 +63,7 @@ rejection.
 For the already separate pointer/flags representation, P can use
 `bindPointerTagMCInstruction(instruction, info, emitter, subtarget)` while
 the MC context is alive. Normalize the scalar AND operands to RCX after
-establishing the [pointer-pair contract](../../../experiments/p-planner/kop-pointer-tags/interface.md).
+establishing the [pointer-pair contract](../../../archive/experiments/p-planner/kop-pointer-tags/interface.md).
 The result is an error for unresolved fixups, null for an unreviewed encoding,
 or a `PointerTagRecipe` containing mask 1, 3 or 7, the MC-encoded native
 sequence, four vanilla BPF proof instructions and the source requirement.
@@ -133,7 +133,7 @@ descriptor data is involved.
 The compiled-intrinsic regression runs with:
 
 ```sh
-sh experiments/p-planner/kop-opcodes/run-intrinsic-kvm.sh \
+sh archive/experiments/p-planner/kop-opcodes/run-intrinsic-kvm.sh \
   results/intrinsic-kvm MATCHING_BZIMAGE PATH_TO_P_PLUGIN
 ```
 
@@ -187,7 +187,7 @@ test entry points invoke this pass and inspect its reports.
 
 The eleven C headers match the pinned data exactly except for the generated-by
 comment. Four-vCPU pointer/tag execution from this output and the metric are
-recorded in [the batch status](../../../experiments/p-planner/kop-pointer-tags/STATUS.md).
+recorded in [the batch status](../../../archive/experiments/p-planner/kop-pointer-tags/STATUS.md).
 
 The whole-kernel harness snapshots `koperation_data.h` alongside
 `x86_ir_pass.cpp` and `asm_lifter.h` from the requested compiler revision.

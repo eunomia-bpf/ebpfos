@@ -1,6 +1,6 @@
 # Largest coherent switch:279 entries,237 scheduler
 
-All278 exact SCH predecessor triples survive; **update_deadline adds1 scheduler-logic binding**,0 wrappers/0 losses. Four4CPU/2GiB KVM arms link/restore279, with0 cold/controller errors and8,388 matching entry observations. BusyBox membership is70/1012. Individual execution hits and per-call cost remain unmeasured. [Counts](counts.csv), [SCH source](../../../../../../experiments/sch-file-link/admitted-intake-20261016/analysis.md).
+All278 exact SCH predecessor triples survive; **update_deadline adds1 scheduler-logic binding**,0 wrappers/0 losses. Four4CPU/2GiB KVM arms link/restore279, with0 cold/controller errors and8,388 matching entry observations. BusyBox membership is70/1012. Individual execution hits and per-call cost remain unmeasured. [Counts](counts.csv), [SCH source](../../../../../archive/experiments/sch-file-link/admitted-intake-20261016/analysis.md).
 
 WK's completed121809 recipe stays807/306/81; its compiled gap now has570 names (332 named rejections/121 unchecked/117 own-admitted). The new810-body compile checkpoint minus237 linked names has573 members; all new refresh verdicts are pending. These images/contracts/providers are different measurements, not one sequential admission funnel. [Every prior stop/current runtime witness](functions.csv), [cause-only rank](classes.csv).
 

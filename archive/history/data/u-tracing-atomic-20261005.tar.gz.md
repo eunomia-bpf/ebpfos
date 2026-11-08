@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-tracing-atomic-20261005.tar.gz`. Run date 20
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/TRACING-ATOMIC.md](../../../experiments/u-imports/TRACING-ATOMIC.md):
+From [archive/experiments/u-imports/TRACING-ATOMIC.md](../../archive/experiments/u-imports/TRACING-ATOMIC.md):
 
 > Raw output: `results/u-tracing-atomic-20261005/guest/{baseline,after-final}.log`,
 > `kernel-build.log`, image hashes, and the compiled BPF object. The full image

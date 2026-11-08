@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-locked-bits-20261011.tar.gz`. Run date 2026-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/locked-bits-20261011.md](../../../experiments/u-imports/locked-bits-20261011.md):
+From [archive/experiments/u-imports/locked-bits-20261011.md](../../archive/experiments/u-imports/locked-bits-20261011.md):
 
 > Raw: `results/u-locked-bits-20261011/`, compressed. Final `r3-state/` matrix:
 > **10 valid admissions, 2 privileged stock diagnostic admissions, 8 refusals**;

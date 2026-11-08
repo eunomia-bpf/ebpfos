@@ -4,7 +4,7 @@ Archived on 2026-10-10. These are historical snapshots; current work follows [th
 
 <a id="bitmap-array-closures"></a>
 
-## Original report: `experiments/u-imports/BITMAP-ARRAY-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/BITMAP-ARRAY-CLOSURES.md`
 
 <a id="bitmap-array-closures-original-mixed-width-bitmap-conversion-closures"></a>
 # Original mixed-width bitmap conversion closures
@@ -121,7 +121,7 @@ retired Python producers remain **0/82**. Product transformation is C++;
 Python only orchestrates tools and reports/tests.
 
 ```sh
-python3 experiments/u-imports/run-write-closures.py --pilot bitmaparrays \
+python3 archive/experiments/u-imports/run-write-closures.py --pilot bitmaparrays \
   --rounded-indices --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
   --admission-image /workspaces/canonical/20261006-2d3e88d9f/image.bzImage \
@@ -151,7 +151,7 @@ pilot's cited artifacts; existing cited pilots retain their source/objects.
 
 <a id="bitmap-range-closures"></a>
 
-## Original report: `experiments/u-imports/BITMAP-RANGE-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/BITMAP-RANGE-CLOSURES.md`
 
 <a id="bitmap-range-closures-original-bitmap-range-closures--2026-10-07"></a>
 # Original bitmap range closures — 2026-10-07
@@ -241,7 +241,7 @@ stopped-lane cleanup stay delivered; removed Python producers remain **0/82**.
   `7cf6c5d78df2f82a72bdc8731ee72a56d5ac26315fa743a0037eec97b45f8437`.
 
 ```sh
-python3 experiments/u-imports/run-write-closures.py --pilot bitmapranges \
+python3 archive/experiments/u-imports/run-write-closures.py --pilot bitmapranges \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
   --admission-image /workspaces/canonical/20261006-2d3e88d9f/image.bzImage \
@@ -260,7 +260,7 @@ remain.
 
 <a id="bitmap-shift-bounds"></a>
 
-## Original report: `experiments/u-imports/BITMAP-SHIFT-BOUNDS.md`
+## Original report: `archive/experiments/u-imports/BITMAP-SHIFT-BOUNDS.md`
 
 <a id="bitmap-shift-bounds-original-bitmap-shift-closures-coupled-bounds-and-clearing"></a>
 # Original bitmap-shift closures: coupled bounds and clearing
@@ -379,7 +379,7 @@ Kernel verifier and budgets are unchanged; transitional removal remains
 complete and retired Python producers remain absent.
 
 ```sh
-python3 experiments/u-imports/run-write-closures.py --pilot bitmapshifts \
+python3 archive/experiments/u-imports/run-write-closures.py --pilot bitmapshifts \
   --coupled-bounds --preserve-loop-indices \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
@@ -410,7 +410,7 @@ identities match; removed Python producers remain **0/82**.
 
 <a id="bitmap-shift-closures"></a>
 
-## Original report: `experiments/u-imports/BITMAP-SHIFT-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/BITMAP-SHIFT-CLOSURES.md`
 
 <a id="bitmap-shift-closures-argument-sized-clearing-failed-bitmap-shift-closure-pilot"></a>
 # Argument-sized clearing: failed bitmap-shift closure pilot
@@ -508,7 +508,7 @@ Execution bed: unchanged stock kernel `e5604910b`; fresh canonical admission:
 stopped-lane cleanup remain delivered; removed Python producers stay **0/82**.
 
 ```sh
-python3 experiments/u-imports/run-write-closures.py --pilot bitmapshifts \
+python3 archive/experiments/u-imports/run-write-closures.py --pilot bitmapshifts \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
   --admission-image /workspaces/canonical/20261006-2d3e88d9f/image.bzImage \
@@ -538,7 +538,7 @@ remain. All 25 recorded producer identities matched before pruning.
 
 <a id="bitmap-write-closures"></a>
 
-## Original report: `experiments/u-imports/BITMAP-WRITE-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/BITMAP-WRITE-CLOSURES.md`
 
 <a id="bitmap-write-closures-original-bitmap-writer-closures--2026-10-07"></a>
 # Original bitmap writer closures — 2026-10-07
@@ -647,7 +647,7 @@ complete subsystem, concurrent switching or all-eBPF boot follows.
 Transitional removal remains complete; deleted Python producers remain 0/82.
 
 ```sh
-python3 experiments/u-imports/run-write-closures.py --pilot bitmaps \
+python3 archive/experiments/u-imports/run-write-closures.py --pilot bitmaps \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
   --admission-image /workspaces/canonical/20261006-2d3e88d9f/image.bzImage \
@@ -666,7 +666,7 @@ remain; the archive includes the exact rejected object and complete failure.
 
 <a id="borrow-write-closures"></a>
 
-## Original report: `experiments/u-imports/BORROW-WRITE-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/BORROW-WRITE-CLOSURES.md`
 
 <a id="borrow-write-closures-private-borrowed-descriptor-lifecycle--2026-10-07"></a>
 # Private borrowed descriptor lifecycle — 2026-10-07
@@ -745,7 +745,7 @@ refusal and host checks remain in the archive. Large IR, tools and objects
 stay in `.build/u-borrow-writes-closures/`, using the existing kernel image.
 
 ```sh
-python3 experiments/u-imports/run-write-closures.py --pilot borrows \
+python3 archive/experiments/u-imports/run-write-closures.py --pilot borrows \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
   --admission-image /workspaces/canonical/20261006-2d3e88d9f/image.bzImage \
@@ -755,7 +755,7 @@ python3 experiments/u-imports/run-write-closures.py --pilot borrows \
 
 <a id="byte-read-closures"></a>
 
-## Original report: `experiments/u-imports/BYTE-READ-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/BYTE-READ-CLOSURES.md`
 
 <a id="byte-read-closures-private-byte-stream-and-cursor-closure--2026-10-07"></a>
 # Private byte-stream and cursor closure — 2026-10-07
@@ -871,7 +871,7 @@ against the retained originals before removal; 56,915,304 redundant build
 bytes were pruned. Deleted Python producer presence remains **0/82**.
 
 ```sh
-python3 experiments/u-imports/run-write-closures.py \
+python3 archive/experiments/u-imports/run-write-closures.py \
   --pilot bytereader --memory-loops \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
@@ -886,7 +886,7 @@ remain open. No rollout or general idiom handling is claimed.
 
 <a id="clone-write-closures"></a>
 
-## Original report: `experiments/u-imports/CLONE-WRITE-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/CLONE-WRITE-CLOSURES.md`
 
 <a id="clone-write-closures-private-descriptor-cloning--2026-10-07"></a>
 # Private descriptor cloning — 2026-10-07
@@ -970,7 +970,7 @@ is executed. Large IR and objects stay in `.build/u-dynptr-range-closures/`;
 unused range/clone textual IR is removed, and the existing kernel is reused.
 
 ```sh
-python3 experiments/u-imports/run-write-closures.py --pilot clone \
+python3 archive/experiments/u-imports/run-write-closures.py --pilot clone \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
   --admission-image /workspaces/canonical/20261006-2d3e88d9f/image.bzImage \
@@ -980,7 +980,7 @@ python3 experiments/u-imports/run-write-closures.py --pilot clone \
 
 <a id="closure-cut"></a>
 
-## Original report: `experiments/u-imports/CLOSURE-CUT.md`
+## Original report: `archive/experiments/u-imports/CLOSURE-CUT.md`
 
 <a id="closure-cut-per-function-direct-call-cut-2026-10-04"></a>
 # Per-function direct-call cut (2026-10-04)
@@ -1052,7 +1052,7 @@ remaining admission limits of the cut, separate from the compile gain.
 
 <a id="context-diagnostic"></a>
 
-## Original report: `experiments/u-imports/CONTEXT-DIAGNOSTIC.md`
+## Original report: `archive/experiments/u-imports/CONTEXT-DIAGNOSTIC.md`
 
 <a id="context-diagnostic-declared-preemption-analysis--2026-10-07"></a>
 # Declared preemption analysis — 2026-10-07
@@ -1149,7 +1149,7 @@ The deleted Python producers remain absent: 0/82.
 
 <a id="counter-closures"></a>
 
-## Original report: `experiments/u-imports/COUNTER-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/COUNTER-CLOSURES.md`
 
 <a id="counter-closures-complete-private-file-counter-closures--2026-10-07"></a>
 # Complete private file-counter closures — 2026-10-07
@@ -1211,7 +1211,7 @@ fixture include failure is retained in `driver-failure/`. Large IR and
 images stay in `.build/`.
 
 ```sh
-python3 experiments/u-imports/run-write-closures.py --pilot counters \
+python3 archive/experiments/u-imports/run-write-closures.py --pilot counters \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
   --build .build/u-reference-closures \
@@ -1228,7 +1228,7 @@ on its pinned image before adding these two functions to its headline.
 
 <a id="cut-authority-cpp"></a>
 
-## Original report: `experiments/u-imports/CUT-AUTHORITY-CPP.md`
+## Original report: `archive/experiments/u-imports/CUT-AUTHORITY-CPP.md`
 
 <a id="cut-authority-cpp-c-cut-authority-build-2026-10-05"></a>
 # C++ cut authority build (2026-10-05)
@@ -1497,7 +1497,7 @@ run, so their changes are unmeasured. Raw cut, fixture and build:
 
 <a id="cut-kfunc-registration"></a>
 
-## Original report: `experiments/u-imports/CUT-KFUNC-REGISTRATION.md`
+## Original report: `archive/experiments/u-imports/CUT-KFUNC-REGISTRATION.md`
 
 <a id="cut-kfunc-registration-generated-cut-import-kfunc-set-2026-10-04"></a>
 # Generated cut-import kfunc set (2026-10-04)
@@ -1584,7 +1584,7 @@ unmeasured. Arena compatibility provides isolation, not verification.
 
 <a id="denied-targets"></a>
 
-## Original report: `experiments/u-imports/DENIED-TARGETS.md`
+## Original report: `archive/experiments/u-imports/DENIED-TARGETS.md`
 
 <a id="denied-targets-per-root-source-fallback-for-denied-native-imports-2026-10-04"></a>
 # Per-root source fallback for denied native imports (2026-10-04)
@@ -1644,7 +1644,7 @@ provides isolation, not verification.
 
 <a id="field-access-load"></a>
 
-## Original report: `experiments/u-imports/FIELD-ACCESS-LOAD.md`
+## Original report: `archive/experiments/u-imports/FIELD-ACCESS-LOAD.md`
 
 <a id="field-access-load-per-program-field-declarations-2026-10-05"></a>
 # Per-program field declarations (2026-10-05)
@@ -1715,7 +1715,7 @@ verification. Raw guest logs, decision tables and hashes are under
 
 <a id="field-declarations"></a>
 
-## Original report: `experiments/u-imports/FIELD-DECLARATIONS.md`
+## Original report: `archive/experiments/u-imports/FIELD-DECLARATIONS.md`
 
 <a id="field-declarations-m3-field-declaration-inputs-2026-10-04"></a>
 # M3 field declaration inputs (2026-10-04)
@@ -1793,7 +1793,7 @@ and 23 exercised; composition was not rerun.
 
 <a id="file-mode-closures"></a>
 
-## Original report: `experiments/u-imports/FILE-MODE-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/FILE-MODE-CLOSURES.md`
 
 <a id="file-mode-closures-private-file-mode-closures--2026-10-07"></a>
 # Private file-mode closures — 2026-10-07
@@ -1872,7 +1872,7 @@ execution logs, initial failures and host controls. Large IR/objects stay in
 `.build/u-file-mode-closures/`; existing kernel images are reused.
 
 ```sh
-python3 experiments/u-imports/run-write-closures.py \
+python3 archive/experiments/u-imports/run-write-closures.py \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
   --admission-image /workspaces/canonical/20261006-2d3e88d9f/image.bzImage \
@@ -1884,7 +1884,7 @@ python3 tools/componentizer/idioms/test_write_contract.py \
 
 <a id="final-cut-authority"></a>
 
-## Original report: `experiments/u-imports/FINAL-CUT-AUTHORITY.md`
+## Original report: `archive/experiments/u-imports/FINAL-CUT-AUTHORITY.md`
 
 <a id="final-cut-authority-final-cut-native-registration-2026-10-05"></a>
 # Final-cut native registration (2026-10-05)
@@ -1946,7 +1946,7 @@ of `results/`.
 
 <a id="global-load-closures"></a>
 
-## Original report: `experiments/u-imports/GLOBAL-LOAD-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/GLOBAL-LOAD-CLOSURES.md`
 
 <a id="global-load-closures-private-load-accounting-closure--2026-10-07"></a>
 # Private load-accounting closure — 2026-10-07
@@ -2054,7 +2054,7 @@ Final IR SHA-256:
 ```sh
 mkdir -p .build/u-global-write-closures
 tools/componentizer/component_link/build.sh .build/u-global-write-closures/component-link
-python3 experiments/u-imports/run-write-closures.py --pilot globalload \
+python3 archive/experiments/u-imports/run-write-closures.py --pilot globalload \
   --source-linker .build/u-global-write-closures/component-link \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
@@ -2069,7 +2069,7 @@ python3 tools/componentizer/component_link/test-data-aliases.py \
 
 <a id="hchacha-closures"></a>
 
-## Original report: `experiments/u-imports/HCHACHA-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/HCHACHA-CLOSURES.md`
 
 <a id="hchacha-closures-integer-buffer-write-closure--2026-10-07"></a>
 # Integer-buffer write closure — 2026-10-07
@@ -2137,7 +2137,7 @@ identities, both serial logs and verifier output), `canonical-admission/`
 images stay in `.build/`; the small exact object is retained for replay.
 
 ```sh
-python3 experiments/u-imports/run-write-closures.py --pilot hchacha \
+python3 archive/experiments/u-imports/run-write-closures.py --pilot hchacha \
   --build .build/u-hchacha-closures \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
@@ -2148,7 +2148,7 @@ python3 tools/componentizer/idioms/test_write_contract.py \
 
 <a id="inode-count-closures"></a>
 
-## Original report: `experiments/u-imports/INODE-COUNT-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/INODE-COUNT-CLOSURES.md`
 
 <a id="inode-count-closures-private-inode-byte-accounting--2026-10-07"></a>
 # Private inode byte accounting — 2026-10-07
@@ -2222,7 +2222,7 @@ The existing kernel build is reused; unused candidate extraction artifacts
 are deleted.
 
 ```sh
-python3 experiments/u-imports/run-write-closures.py --pilot inodecounts \
+python3 archive/experiments/u-imports/run-write-closures.py --pilot inodecounts \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
   --admission-image /workspaces/canonical/20261006-2d3e88d9f/image.bzImage \
@@ -2232,7 +2232,7 @@ python3 experiments/u-imports/run-write-closures.py --pilot inodecounts \
 
 <a id="key-erasure-closures"></a>
 
-## Original report: `experiments/u-imports/KEY-ERASURE-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/KEY-ERASURE-CLOSURES.md`
 
 <a id="key-erasure-closures-original-key-erasure-closure--2026-10-07"></a>
 # Original key-erasure closure — 2026-10-07
@@ -2359,7 +2359,7 @@ IR, final object, failed control IR/object and actual producers remain.
 Removed Python producers remain **0/82**; the kernel checkout is clean.
 
 ```sh
-python3 experiments/u-imports/run-write-closures.py \
+python3 archive/experiments/u-imports/run-write-closures.py \
   --pilot keyerasure --memory-loops \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
@@ -2367,7 +2367,7 @@ python3 experiments/u-imports/run-write-closures.py \
   --source-linker .build/u-population-closures/component-link \
   --build .build/u-key-erasure-closures \
   --results results/u-key-erasure-closures-20261007
-python3 experiments/u-imports/key_erasure_review.py \
+python3 archive/experiments/u-imports/key_erasure_review.py \
   results/u-key-erasure-closures-20261007
 ```
 
@@ -2376,7 +2376,7 @@ The source linker is built from `component_link/link.cpp` and
 
 <a id="kfifo-bounds-closures"></a>
 
-## Original report: `experiments/u-imports/KFIFO-BOUNDS-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/KFIFO-BOUNDS-CLOSURES.md`
 
 <a id="kfifo-bounds-closures-original-fifo-closure-with-tighter-constructor-bounds--2026-10-07"></a>
 # Original FIFO closure with tighter constructor bounds — 2026-10-07
@@ -2456,13 +2456,13 @@ two-view execution and all-eBPF boot/BusyBox tests remain zero.
 ## Reproduction and evidence
 
 ```sh
-python3 experiments/u-imports/run-write-closures.py --pilot kfifo \
+python3 archive/experiments/u-imports/run-write-closures.py --pilot kfifo \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
   --admission-image /workspaces/canonical/20261006-2d3e88d9f/image.bzImage \
   --build .build/u-kfifo-tight-closures --private-scalar-ranges \
   --kfifo-backing-bytes 32 --results results/u-kfifo-tight-20261007/repeat
-python3 experiments/u-imports/kfifo_source_review.py --backing-bytes 32 \
+python3 archive/experiments/u-imports/kfifo_source_review.py --backing-bytes 32 \
   results/u-kfifo-tight-20261007/repeat/native-kvm.log \
   results/u-kfifo-tight-20261007/repeat/bpf-kvm.log
 ```
@@ -2492,7 +2492,7 @@ into results.
 
 <a id="kfifo-linear-closures"></a>
 
-## Original report: `experiments/u-imports/KFIFO-LINEAR-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/KFIFO-LINEAR-CLOSURES.md`
 
 <a id="kfifo-linear-closures-original-fifo-linear-output-closure--2026-10-07"></a>
 # Original FIFO linear-output closure — 2026-10-07
@@ -2591,14 +2591,14 @@ observations, not source-subobject admission semantics.
 ## Reproduction and retained artifacts
 
 ```sh
-python3 experiments/u-imports/run-write-closures.py --pilot kfifolinear \
+python3 archive/experiments/u-imports/run-write-closures.py --pilot kfifolinear \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
   --admission-image /workspaces/canonical/20261006-2d3e88d9f/image.bzImage \
   --libbpf .build/u-clean-libbpf/libbpf.a \
   --build .build/u-kfifo-linear-closures --private-scalar-ranges \
   --results results/u-kfifo-linear-20261007/repeat
-python3 experiments/u-imports/kfifo_linear_review.py \
+python3 archive/experiments/u-imports/kfifo_linear_review.py \
   results/u-kfifo-linear-20261007/repeat/native-kvm.log \
   results/u-kfifo-linear-20261007/repeat/bpf-kvm.log
 ```
@@ -2628,7 +2628,7 @@ callers or whole subsystems.
 
 <a id="kfifo-record-closures"></a>
 
-## Original report: `experiments/u-imports/KFIFO-RECORD-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/KFIFO-RECORD-CLOSURES.md`
 
 <a id="kfifo-record-closures-original-fifo-record-closure--2026-10-07"></a>
 # Original FIFO record closure — 2026-10-07
@@ -2725,13 +2725,13 @@ every C subobject separately; reported guards and bytes detect fixture errors.
 ## Reproduction and recorded artifacts
 
 ```sh
-python3 experiments/u-imports/run-write-closures.py --pilot kfiforecords \
+python3 archive/experiments/u-imports/run-write-closures.py --pilot kfiforecords \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
   --admission-image /workspaces/canonical/20261006-2d3e88d9f/image.bzImage \
   --build .build/u-kfifo-record-closures --private-scalar-ranges \
   --results results/u-kfifo-record-20261007/repeat
-python3 experiments/u-imports/kfifo_record_review.py \
+python3 archive/experiments/u-imports/kfifo_record_review.py \
   results/u-kfifo-record-20261007/repeat/native-kvm.log \
   results/u-kfifo-record-20261007/repeat/bpf-kvm.log
 ```
@@ -2756,7 +2756,7 @@ pending its independent join of this new proof. BusyBox-traced credit is zero.
 
 <a id="kfifo-source-closures"></a>
 
-## Original report: `experiments/u-imports/KFIFO-SOURCE-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/KFIFO-SOURCE-CLOSURES.md`
 
 <a id="kfifo-source-closures-original-fifo-constructor-and-borrowed-buffer-consumers--2026-10-07"></a>
 # Original FIFO constructor and borrowed-buffer consumers — 2026-10-07
@@ -2860,13 +2860,13 @@ functions is in the 1,012-function BusyBox trace. Complete subsystem/switching
 admission and all-eBPF boot/BusyBox remain zero.
 
 ```sh
-python3 experiments/u-imports/run-write-closures.py --pilot kfifo \
+python3 archive/experiments/u-imports/run-write-closures.py --pilot kfifo \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
   --admission-image /workspaces/canonical/20261006-2d3e88d9f/image.bzImage \
   --build .build/u-kfifo-source-closures --private-scalar-ranges \
   --results results/u-kfifo-source-closures-20261007/repeat
-python3 experiments/u-imports/kfifo_source_review.py \
+python3 archive/experiments/u-imports/kfifo_source_review.py \
   results/u-kfifo-source-closures-20261007/repeat/native-kvm.log \
   results/u-kfifo-source-closures-20261007/repeat/bpf-kvm.log
 ```
@@ -2892,7 +2892,7 @@ The main archive retains the preceding 308-test run; all tests pass in both.
 
 <a id="load-export-closures"></a>
 
-## Original report: `experiments/u-imports/LOAD-EXPORT-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/LOAD-EXPORT-CLOSURES.md`
 
 <a id="load-export-closures-private-load-accounting-exports--2026-10-07"></a>
 # Private load-accounting exports — 2026-10-07
@@ -3007,7 +3007,7 @@ Final IR SHA-256:
 ## Reproduce
 
 ```sh
-python3 experiments/u-imports/run-write-closures.py --pilot loadexports \
+python3 archive/experiments/u-imports/run-write-closures.py --pilot loadexports \
   --source-linker .build/u-global-write-closures/component-link \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
@@ -3021,7 +3021,7 @@ python3 -m unittest discover -s archive/experiments/m2-busybox-set -p 'test_*.py
 
 <a id="load-tick-closures"></a>
 
-## Original report: `experiments/u-imports/LOAD-TICK-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/LOAD-TICK-CLOSURES.md`
 
 <a id="load-tick-closures-private-tick-to-load-accounting-closure--2026-10-07"></a>
 # Private tick-to-load-accounting closure — 2026-10-07
@@ -3142,7 +3142,7 @@ Final IR SHA-256:
 ## Reproduce
 
 ```sh
-python3 experiments/u-imports/run-write-closures.py --pilot loadtick \
+python3 archive/experiments/u-imports/run-write-closures.py --pilot loadtick \
   --source-linker .build/u-global-write-closures/component-link \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
@@ -3160,7 +3160,7 @@ python3 -m unittest discover -s archive/experiments/m2-busybox-set -p 'test_*.py
 
 <a id="masked-write-closures"></a>
 
-## Original report: `experiments/u-imports/MASKED-WRITE-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/MASKED-WRITE-CLOSURES.md`
 
 <a id="masked-write-closures-original-alps-masked-write-closure--2026-10-07"></a>
 # Original ALPS masked-write closure — 2026-10-07
@@ -3266,7 +3266,7 @@ Pruned **26,867,716 intermediate/duplicate build bytes**; cited source,
 prepared oracle, final IR and final object remain in the active build.
 
 ```sh
-python3 experiments/u-imports/run-write-closures.py \
+python3 archive/experiments/u-imports/run-write-closures.py \
   --pilot maskedwrites \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
@@ -3277,7 +3277,7 @@ python3 experiments/u-imports/run-write-closures.py \
 
 <a id="minmax-closures"></a>
 
-## Original report: `experiments/u-imports/MINMAX-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/MINMAX-CLOSURES.md`
 
 <a id="minmax-closures-coalesced-field-write-closure--2026-10-07"></a>
 # Coalesced field-write closure — 2026-10-07
@@ -3341,7 +3341,7 @@ the recorded initial failures. Exact object and IR stay in
 `.build/u-field-closures/`. Images remain in their existing kernel builds.
 
 ```sh
-python3 experiments/u-imports/run-write-closures.py --pilot minmax \
+python3 archive/experiments/u-imports/run-write-closures.py --pilot minmax \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
   --admission-image /workspaces/canonical/20261006-2d3e88d9f/image.bzImage \
@@ -3353,7 +3353,7 @@ python3 tools/componentizer/idioms/test_write_contract.py \
 
 <a id="null-write-closures"></a>
 
-## Original report: `experiments/u-imports/NULL-WRITE-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/NULL-WRITE-CLOSURES.md`
 
 <a id="null-write-closures-complete-private-pointer-clearing-bodies--2026-10-07"></a>
 # Complete private pointer-clearing bodies — 2026-10-07
@@ -3421,7 +3421,7 @@ pointee's definition. Large IR, objects and tools remain in
 `.build/u-null-writes-closures/`; the existing kernel image is reused.
 
 ```sh
-python3 experiments/u-imports/run-write-closures.py --pilot nullwrites \
+python3 archive/experiments/u-imports/run-write-closures.py --pilot nullwrites \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
   --admission-image /workspaces/canonical/20261006-2d3e88d9f/image.bzImage \
@@ -3431,7 +3431,7 @@ python3 experiments/u-imports/run-write-closures.py --pilot nullwrites \
 
 <a id="p-compile-in"></a>
 
-## Original report: `experiments/u-imports/P-COMPILE-IN.md`
+## Original report: `archive/experiments/u-imports/P-COMPILE-IN.md`
 
 <a id="p-compile-in-p-x86-ir-transitive-compile-in-trial-2026-10-01"></a>
 # P x86-IR transitive compile-in trial, 2026-10-01
@@ -3581,7 +3581,7 @@ established. Arena compat supplies isolation, not verification.
 
 <a id="p-recursive-leaf"></a>
 
-## Original report: `experiments/u-imports/P-RECURSIVE-LEAF.md`
+## Original report: `archive/experiments/u-imports/P-RECURSIVE-LEAF.md`
 
 <a id="p-recursive-leaf-one-hop-same-build-c-closure-2026-10-02"></a>
 # One-hop same-build C closure (2026-10-02)
@@ -3689,7 +3689,7 @@ verification.
 
 <a id="population-closures"></a>
 
-## Original report: `experiments/u-imports/POPULATION-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/POPULATION-CLOSURES.md`
 
 <a id="population-closures-original-population-accounting-closure--2026-10-07"></a>
 # Original population accounting closure — 2026-10-07
@@ -3796,7 +3796,7 @@ were byte-checked before deleting the expanded run; removed Python producers
 remain **0/82**. The native oracle uses retained prepared `closure.bc`.
 
 ```sh
-python3 experiments/u-imports/run-write-closures.py \
+python3 archive/experiments/u-imports/run-write-closures.py \
   --pilot population \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
@@ -3811,7 +3811,7 @@ and `tools/ownership/btf_model.cpp` with LLVM18 and saved libbpf C API/library.
 
 <a id="provider-targets-cpp"></a>
 
-## Original report: `experiments/u-imports/PROVIDER-TARGETS-CPP.md`
+## Original report: `archive/experiments/u-imports/PROVIDER-TARGETS-CPP.md`
 
 <a id="provider-targets-cpp-c-provider-target-handoff-2026-10-05"></a>
 # C++ provider target handoff (2026-10-05)
@@ -3899,7 +3899,7 @@ Raw stock verdict, target and limit-root tables:
 
 <a id="providers-6531"></a>
 
-## Original report: `experiments/u-imports/PROVIDERS-6531.md`
+## Original report: `archive/experiments/u-imports/PROVIDERS-6531.md`
 
 <a id="providers-6531-admitted-providers-on-the-6531-pin"></a>
 # Admitted providers on the 6531 pin
@@ -3973,7 +3973,7 @@ for denied imports, and measure container writes after the import barrier.
 
 <a id="queue-init-closures"></a>
 
-## Original report: `experiments/u-imports/QUEUE-INIT-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/QUEUE-INIT-CLOSURES.md`
 
 <a id="queue-init-closures-private-queue-construction--2026-10-07"></a>
 # Private queue construction — 2026-10-07
@@ -4080,7 +4080,7 @@ Object SHA-256: `c9acf68885e609c9b656526cffcf0c95e1175644084cff0ca6ab479cbd7fa57
 Final bitcode SHA-256: `087038405f66dbbe042fb4767be733f431af253b248f88bf46f6c91b5fd92b74`.
 
 ```sh
-python3 experiments/u-imports/run-write-closures.py --pilot queueinit \
+python3 archive/experiments/u-imports/run-write-closures.py --pilot queueinit \
   --source-linker .build/u-global-write-closures/component-link \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
@@ -4091,7 +4091,7 @@ python3 experiments/u-imports/run-write-closures.py --pilot queueinit \
 
 <a id="readonly-closure"></a>
 
-## Original report: `experiments/u-imports/READONLY-CLOSURE.md`
+## Original report: `archive/experiments/u-imports/READONLY-CLOSURE.md`
 
 <a id="readonly-closure-read-only-native-call-closures"></a>
 # Read-only native call closures
@@ -4171,7 +4171,7 @@ callee classes. The candidate image and compiled artifacts stay under
 
 <a id="refcount-inc-closures"></a>
 
-## Original report: `experiments/u-imports/REFCOUNT-INC-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/REFCOUNT-INC-CLOSURES.md`
 
 <a id="refcount-inc-closures-private-source-incrementdecrement-closure--2026-10-07"></a>
 # Private source increment/decrement closure — 2026-10-07
@@ -4278,13 +4278,13 @@ It is absent from the 1,012-function BusyBox trace. General locks, allocation/
 ownership, complete subsystem switching and all-eBPF boot/BusyBox remain open.
 
 ```sh
-python3 experiments/u-imports/run-write-closures.py --pilot refinc \
+python3 archive/experiments/u-imports/run-write-closures.py --pilot refinc \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
   --admission-image /workspaces/canonical/20261006-2d3e88d9f/image.bzImage \
   --build .build/u-refcount-inc-closures \
   --results results/u-refcount-inc-closures-20261007/repeat
-python3 experiments/u-imports/refcount_inc_review.py \
+python3 archive/experiments/u-imports/refcount_inc_review.py \
   results/u-refcount-inc-closures-20261007/repeat/native-kvm.log \
   results/u-refcount-inc-closures-20261007/repeat/bpf-kvm.log
 ```
@@ -4307,7 +4307,7 @@ the raw report. No changed canonical ELF is used for these declarations.
 
 <a id="refcount32-closures"></a>
 
-## Original report: `experiments/u-imports/REFCOUNT32-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/REFCOUNT32-CLOSURES.md`
 
 <a id="refcount32-closures-complete-private-32-bit-counter-bodies--2026-10-07"></a>
 # Complete private 32-bit counter bodies — 2026-10-07
@@ -4375,7 +4375,7 @@ metadata-query failures. Large objects/IR stay in `.build/u-refcount32-closures/
 and `.build/u-minmax-closures/`; existing images are reused.
 
 ```sh
-python3 experiments/u-imports/run-write-closures.py --pilot refcount32 \
+python3 archive/experiments/u-imports/run-write-closures.py --pilot refcount32 \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
   --admission-image /workspaces/canonical/20261006-2d3e88d9f/image.bzImage \
@@ -4385,7 +4385,7 @@ python3 experiments/u-imports/run-write-closures.py --pilot refcount32 \
 
 <a id="rtc-return-closures"></a>
 
-## Original report: `experiments/u-imports/RTC-RETURN-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/RTC-RETURN-CLOSURES.md`
 
 <a id="rtc-return-closures-caller-owned-rtc-aggregate-result--2026-10-07"></a>
 # Caller-owned RTC aggregate result — 2026-10-07
@@ -4484,7 +4484,7 @@ mkdir -p .build/u-rtc-return-closures
 sh tools/componentizer/component_link/build.sh \
   .build/u-rtc-return-closures/component-link \
   .build/u-rtc-return-closures/subprograms.so
-python3 experiments/u-imports/run-write-closures.py --pilot rtcreturn \
+python3 archive/experiments/u-imports/run-write-closures.py --pilot rtcreturn \
   --source-linker .build/u-rtc-return-closures/component-link \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
@@ -4495,7 +4495,7 @@ python3 experiments/u-imports/run-write-closures.py --pilot rtcreturn \
 
 <a id="rtc-write-closures"></a>
 
-## Original report: `experiments/u-imports/RTC-WRITE-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/RTC-WRITE-CLOSURES.md`
 
 <a id="rtc-write-closures-private-rtc-constructorconsumer-closure--2026-10-07"></a>
 # Private RTC constructor/consumer closure — 2026-10-07
@@ -4581,7 +4581,7 @@ mkdir -p .build/u-rtc-write-closures
 sh tools/componentizer/component_link/build.sh \
   .build/u-rtc-write-closures/component-link \
   .build/u-rtc-write-closures/subprograms.so
-python3 experiments/u-imports/run-write-closures.py --pilot rtc \
+python3 archive/experiments/u-imports/run-write-closures.py --pilot rtc \
   --source-linker .build/u-rtc-write-closures/component-link \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
@@ -4592,7 +4592,7 @@ python3 experiments/u-imports/run-write-closures.py --pilot rtc \
 
 <a id="status"></a>
 
-## Original report: `experiments/u-imports/STATUS.md`
+## Original report: `archive/experiments/u-imports/STATUS.md`
 
 <a id="status-u--effect-rules-2026-10-09"></a>
 # U — effect rules, 2026-10-09
@@ -4651,7 +4651,7 @@ history. **Per-CPU instance arrays and their CPU-argument ABI rewrite are retire
 
 <a id="time-write-closures"></a>
 
-## Original report: `experiments/u-imports/TIME-WRITE-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/TIME-WRITE-CLOSURES.md`
 
 <a id="time-write-closures-private-time-outputs--2026-10-07"></a>
 # Private time outputs — 2026-10-07
@@ -4724,7 +4724,7 @@ The orchestration now also runs the existing read-only C++ body-graph tool
 for source and final IR and records undefined symbols without modifying them.
 
 ```sh
-python3 experiments/u-imports/run-write-closures.py --pilot timewrites \
+python3 archive/experiments/u-imports/run-write-closures.py --pilot timewrites \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
   --admission-image /workspaces/canonical/20261006-2d3e88d9f/image.bzImage \
@@ -4734,7 +4734,7 @@ python3 experiments/u-imports/run-write-closures.py --pilot timewrites \
 
 <a id="timespec-arithmetic-closures"></a>
 
-## Original report: `experiments/u-imports/TIMESPEC-ARITHMETIC-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/TIMESPEC-ARITHMETIC-CLOSURES.md`
 
 <a id="timespec-arithmetic-closures-closed-time-arithmetic--2026-10-07"></a>
 # Closed time arithmetic — 2026-10-07
@@ -4855,7 +4855,7 @@ final/object remain under its `map-operands-control/`. Pruned **101,869,167**
 redundant build bytes. Deleted Python producer presence remains **0/82**.
 
 ```sh
-python3 experiments/u-imports/run-write-closures.py \
+python3 archive/experiments/u-imports/run-write-closures.py \
   --pilot timespecarith --source-abi-driver \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
@@ -4869,7 +4869,7 @@ producer-consumer closures remain open. No per-function lowering cases are used.
 
 <a id="tracing-cut-authority"></a>
 
-## Original report: `experiments/u-imports/TRACING-CUT-AUTHORITY.md`
+## Original report: `archive/experiments/u-imports/TRACING-CUT-AUTHORITY.md`
 
 <a id="tracing-cut-authority-tracing-cut-authority-reaches-the-native-image"></a>
 # Tracing cut authority reaches the native image
@@ -4960,7 +4960,7 @@ end-to-end outcomes still require a matching-source unified rerun.
 
 <a id="vma-protection-closures"></a>
 
-## Original report: `experiments/u-imports/VMA-PROTECTION-CLOSURES.md`
+## Original report: `archive/experiments/u-imports/VMA-PROTECTION-CLOSURES.md`
 
 <a id="vma-protection-closures-private-vma-protection-closure--2026-10-07"></a>
 # Private VMA protection closure — 2026-10-07
@@ -5085,7 +5085,7 @@ mkdir -p .build/u-vma-protection-closures
 sh tools/componentizer/component_link/build.sh \
   .build/u-vma-protection-closures/component-link \
   .build/u-vma-protection-closures/subprograms.so
-python3 experiments/u-imports/run-write-closures.py --pilot vmaprot \
+python3 archive/experiments/u-imports/run-write-closures.py --pilot vmaprot \
   --source-linker .build/u-vma-protection-closures/component-link \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
@@ -5115,7 +5115,7 @@ gets the same raw registration. No verifier rule or budget changes.
 
 The reused U kernel build linked successfully. A four-vCPU KVM guest loaded
 the **same 13 recorded BPF objects** using
-[`raw_component_load.c`](https://github.com/eunomia-bpf/ebpfos/blob/fe667406/experiments/u-imports/raw_component_load.c), which selects the component
+[`raw_component_load.c`](https://github.com/eunomia-bpf/ebpfos/blob/fe667406/archive/experiments/u-imports/raw_component_load.c), which selects the component
 flag for raw tracepoints and adds `BPF_F_SLEEPABLE` only for other program
 types. Six loaded, seven failed. The two targeted first failures moved from
 "calling kernel function ... is not allowed" to "args#0 pointer type UNKNOWN
@@ -5180,7 +5180,7 @@ or new memory representation was added.
 Latest raw archives (`results/`): `u-frame-image-20261010.tar.gz`,
 **`u-copy-regression-20261010.tar.gz`**; earlier archives remain as cited.
 Summaries distinguish diagnostics, admission and execution.
-[Packet replay](../../experiments/u-imports/replay-packet-lifetimes.py) changes one frozen pass.
+[Packet replay](../../archive/experiments/u-imports/replay-packet-lifetimes.py) changes one frozen pass.
 [Frame image control](../../tests/koperation-frame-image.cpp) is a descriptor
 smoke test; [copy control](../../tests/record-copy-regression/README.md) runs the
 actual body. Initial BTF failures and recovered serial transport are retained.
@@ -5210,7 +5210,7 @@ of 20,965. Compared with `212020Z`: -42 compiled, -16 admitted (37 gained,
 ## Open and next WK check
 
 Fourteen earlier U loop/store bodies restored. The completed round's
-[53 admission losses](../../experiments/u-imports/wk-001808-losses.csv), extracted from
+[53 admission losses](../archive/experiments/u-imports/wk-001808-losses.csv), extracted from
 `results/wk-20261010T001808Z/per-function.jsonl.gz` and its function delta:
 eight GS compilation failures; 13 offset body rejections; three scalar-pointer
 body rejections; the copy store loss above; one return-register body stop
@@ -5230,8 +5230,8 @@ unchanged. The CSV preserves both the frozen empty message and its recovery.
 
 ## Evidence extracts
 
-[Control counts/verdicts/timings](../../experiments/u-imports/control-results-20261010.csv) and
-[priority outputs](../../experiments/u-imports/current-task-priority-20261010.csv) extract the retained
+[Control counts/verdicts/timings](../archive/experiments/u-imports/control-results-20261010.csv) and
+[priority outputs](../archive/experiments/u-imports/current-task-priority-20261010.csv) extract the retained
 summaries and copy admission audit. Each CSV is under 18 KB. The priority
 extract includes the canonical guest's `-524` test-run failure and the later
 five matching L1 outputs; it establishes valid-task reads only.
@@ -5246,7 +5246,7 @@ Raw archives under `results/`, retained: `u-copy-regression-20261010.tar.gz`
 `u-current-task-control-20261010.tar.gz` (GS/task differential).
 Diagnostics/admission/execution remain distinct; no new control was run for
 this extraction, and no raw data was deleted.
-[Packet replay](../../experiments/u-imports/replay-packet-lifetimes.py) changes one frozen pass.
+[Packet replay](../../archive/experiments/u-imports/replay-packet-lifetimes.py) changes one frozen pass.
 [Frame image control](../../tests/koperation-frame-image.cpp) is a descriptor
 smoke test; [copy control](../../tests/record-copy-regression/README.md) runs the
 actual body. Initial BTF failures and recovered serial transport are retained.

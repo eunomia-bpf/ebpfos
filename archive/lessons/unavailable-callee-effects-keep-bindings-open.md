@@ -4,11 +4,11 @@ Known callback stores do not establish a closed target set if a reachable writin
 
 ## What happened
 
-On 2026-10-10 [73e161aa](https://github.com/eunomia-bpf/ebpfos/commit/73e161aa) inspected the existing WK assembly, static-binding and field-binding reports. [Analysis and CSV](../../experiments/sc-static-calls/effect-prerequisites.md) cite `results/wk-20261010T035509Z/{assembly-report,static-bindings,field-bindings}.json.gz` and `results/sc-hub-binding-effects-20261009.tar.gz`, member `candidate-discovery.json`. No compiler, census, fixture, stock load or KVM run was performed; product code stayed unchanged.
+On 2026-10-10 [73e161aa](https://github.com/eunomia-bpf/ebpfos/commit/73e161aa) inspected the existing WK assembly, static-binding and field-binding reports. [Analysis and CSV](../archive/experiments/sc-static-calls/effect-prerequisites.md) cite `results/wk-20261010T035509Z/{assembly-report,static-bindings,field-bindings}.json.gz` and `results/sc-hub-binding-effects-20261009.tar.gz`, member `candidate-discovery.json`. No compiler, census, fixture, stock load or KVM run was performed; product code stayed unchanged.
 
-WK already lifts assembly before target discovery, but `__switch_to_asm` remains unavailable on register 4, RSP. The report counts 8,639 blocked closures. Earlier retained discovery records the writing declaration in `__schedule`, instruction 625. Current inventories retain eight unassociated static updates and 19,377 unassociated writes; APIC has two known targets and clock read five, but both bindings remain open. The 29 lifted/44 unavailable/47 alias assembly inventory and source dependency ranks are prerequisites, not predicted admission gains. These exact scopes are in the [dated analysis](../../experiments/sc-static-calls/effect-prerequisites.md).
+WK already lifts assembly before target discovery, but `__switch_to_asm` remains unavailable on register 4, RSP. The report counts 8,639 blocked closures. Earlier retained discovery records the writing declaration in `__schedule`, instruction 625. Current inventories retain eight unassociated static updates and 19,377 unassociated writes; APIC has two known targets and clock read five, but both bindings remain open. The 29 lifted/44 unavailable/47 alias assembly inventory and source dependency ranks are prerequisites, not predicted admission gains. These exact scopes are in the [dated analysis](../archive/experiments/sc-static-calls/effect-prerequisites.md).
 
-The 2026-10-10 [95b9d689 native-tail control](https://github.com/eunomia-bpf/ebpfos/commit/95b9d68906263d2aeca1001828a2e7c3c63842f0) has its own [source-domain effect lesson](native-tail-effects-source-domains.md). Even complete instruction writes did not establish effect coverage across the actual caller's multiple source identities. The candidate was withdrawn with zero changed effects or admissions. [Host analysis/CSV](../../experiments/sc-static-calls/native-write-footprint.md).
+The 2026-10-10 [95b9d689 native-tail control](https://github.com/eunomia-bpf/ebpfos/commit/95b9d68906263d2aeca1001828a2e7c3c63842f0) has its own [source-domain effect lesson](native-tail-effects-source-domains.md). Even complete instruction writes did not establish effect coverage across the actual caller's multiple source identities. The candidate was withdrawn with zero changed effects or admissions. [Host analysis/CSV](../archive/experiments/sc-static-calls/native-write-footprint.md).
 
 ## Root cause
 
@@ -20,7 +20,7 @@ Ignoring the declaration would shrink unresolved sets cheaply but lose Linux eff
 
 ## Decision and rule location
 
-The [source-effect/target report](../../experiments/sc-static-calls/STATUS.md) keeps these bindings open; the [function-pointer idiom](../history/idioms/function-pointer-calls.md) owns closed target/effect obligations. [Design function/type safety and mutable call bindings](../../docs/design.md) requires verified targets and source-exact writes. [Implementation](../../docs/implementation.md) assigns assembly/context and callback work to their existing owners. No new gate or native coexistence route is introduced.
+The [source-effect/target report](../archive/experiments/sc-static-calls/STATUS.md) keeps these bindings open; the [function-pointer idiom](../history/idioms/function-pointer-calls.md) owns closed target/effect obligations. [Design function/type safety and mutable call bindings](../../docs/design.md) requires verified targets and source-exact writes. [Implementation](../../docs/implementation.md) assigns assembly/context and callback work to their existing owners. No new gate or native coexistence route is introduced.
 
 ## Notice it early
 

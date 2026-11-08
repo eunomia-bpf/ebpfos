@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/m2-selected-provider-tail-restored-20261004.ta
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/MAP-LEASE.md](../../../experiments/u-imports/MAP-LEASE.md):
+From [archive/experiments/u-imports/MAP-LEASE.md](../../archive/experiments/u-imports/MAP-LEASE.md):
 
 > The full paired run uses the restored pinned 1,031-function cut at
 > `results/m2-selected-provider-tail-restored-20261004/`, whose selected

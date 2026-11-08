@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-entry-set-layout-regression-20261013-01.tar
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/entry-set-layout-analysis.md](../../../experiments/rt-component-runtime/entry-set-layout-analysis.md):
+From [archive/experiments/rt-component-runtime/entry-set-layout-analysis.md](../../archive/experiments/rt-component-runtime/entry-set-layout-analysis.md):
 
 > results/rt-entry-set-layout-regression-20261013-01
 > passes the preceding accounting mode with journals: 26 loads/closes, nine

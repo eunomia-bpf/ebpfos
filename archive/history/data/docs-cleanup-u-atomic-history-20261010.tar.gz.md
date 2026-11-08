@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-u-atomic-history-20261010.tar.gz`
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/ATOMIC-RAW.md](../../../experiments/u-imports/ATOMIC-RAW.md):
+From [archive/experiments/u-imports/ATOMIC-RAW.md](../../archive/experiments/u-imports/ATOMIC-RAW.md):
 
 > Full technical record, raw paths and historical next step preserves the original report. Its removed loader is linked at the original source commit; it is not a current recipe. Preservation/reference audit. Retirement lesson.
 

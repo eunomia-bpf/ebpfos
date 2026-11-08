@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-static-null-20261011.tar.gz`. Run date 2026
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/STATIC-NULL-STATES-20261012.md](../../../experiments/sc-static-calls/STATIC-NULL-STATES-20261012.md):
+From [archive/experiments/sc-static-calls/STATIC-NULL-STATES-20261012.md](../../archive/experiments/sc-static-calls/STATIC-NULL-STATES-20261012.md):
 
 > The old compiler fails the new void-NULL control. The first candidate's NULL
 > metadata shortcut accepted an outside target; the repaired publisher applies

@@ -18,4 +18,4 @@ Seven source-storage cases remain: `__schedule`, `sched_show_task`, `set_rq_onli
 
 Raw evidence, exact source/tool closures, all15 load logs, failed preparation assumptions, full compiler stages and native metadata readback are `results/u-static-types-20261015/`. The independent handoff is `results/u-static-types-20261015/image/` (ELF SHA256af2b60cc7a9a9db11a7e58973d13ab07188f0d000adf8cf80972cd70320c1905; boot20cb22c9ae4da959dcc109f7a5a65cc20cb78689162915a69555eaec6f1cdd44). Following the urgent disk instruction, raw outputs and this build are removed after this analysis and the CSVs are pushed; only inputs needed by active work remain. No whole-image batch runs.
 
-Urgent cleanup after345649c1b was pushed removed this raw run and completed build, retaining only the active handoff image; analysis and extracts remain. [Removal receipt](../../../../experiments/u-imports/disk-cleanup-20261015/analysis.md).
+Urgent cleanup after345649c1b was pushed removed this raw run and completed build, retaining only the active handoff image; analysis and extracts remain. [Removal receipt](../disk-cleanup-20261015/analysis.md).

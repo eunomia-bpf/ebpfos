@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-kop-arg-clobber-20261003.tar.gz`. Run date 2
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/p-planner/BUSYBOX-KOP-ARG-CLOBBERS.md](../../../experiments/p-planner/BUSYBOX-KOP-ARG-CLOBBERS.md):
+From [archive/experiments/p-planner/BUSYBOX-KOP-ARG-CLOBBERS.md](../../archive/experiments/p-planner/BUSYBOX-KOP-ARG-CLOBBERS.md):
 
 > An embedded BPF KOperation call overwrites `r1` through `r5`. The compiler
 > previously declared its argument registers as read-only inline-assembly

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-loaded-effects-20261012-01.tar.gz`. Run dat
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/loaded-effects-analysis.md](../../../experiments/rt-component-runtime/loaded-effects-analysis.md):
+From [archive/experiments/rt-component-runtime/loaded-effects-analysis.md](../../archive/experiments/rt-component-runtime/loaded-effects-analysis.md):
 
 > Run 01 completes the native test
 > but rejects the compiled manager with EINVAL at 180 processed instructions:

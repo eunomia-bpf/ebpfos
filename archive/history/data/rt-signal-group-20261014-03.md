@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-signal-group-20261014-03`. Run date 2026-10
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/signal-group-analysis.md](../../../experiments/rt-component-runtime/signal-group-analysis.md):
+From [archive/experiments/rt-component-runtime/signal-group-analysis.md](../../archive/experiments/rt-component-runtime/signal-group-analysis.md):
 
 > The final pair is `results/rt-signal-group-20261014-03/`, on Linux 7.1.8 with
 > LLVM 18.1.3 and the published L1 generic typed-store/global-contract checker.

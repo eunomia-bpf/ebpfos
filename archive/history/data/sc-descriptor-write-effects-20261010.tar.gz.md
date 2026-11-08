@@ -6,7 +6,7 @@ This completed archive contains paired C++ source-effect queries over the reques
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/descriptor-write-effects.md](../../../experiments/sc-static-calls/descriptor-write-effects.md):
+From [archive/experiments/sc-static-calls/descriptor-write-effects.md](../../archive/experiments/sc-static-calls/descriptor-write-effects.md):
 
 > Key CSV. Raw:
 > `results/sc-descriptor-write-effects-20261010/`, compressed to the same-name
@@ -48,4 +48,4 @@ Table format revision: 2.
 
 CSV extracts: [sc-descriptor-write-effects-20261010.tar.gz.001.csv](sc-descriptor-write-effects-20261010.tar.gz.001.csv).
 
-The published [experiment analysis](../../../experiments/sc-static-calls/descriptor-write-effects.md) and [experiment CSV](../../../experiments/sc-static-calls/descriptor-write-effects-20261010.csv) preserve the measured scope and earlier failures.
+The published [experiment analysis](../../archive/experiments/sc-static-calls/descriptor-write-effects.md) and [experiment CSV](../../archive/experiments/sc-static-calls/descriptor-write-effects-20261010.csv) preserve the measured scope and earlier failures.

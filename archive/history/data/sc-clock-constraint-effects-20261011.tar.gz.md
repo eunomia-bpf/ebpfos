@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-clock-constraint-effects-20261011.tar.gz`. 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/CLOCK-CONSTRAINT-EFFECTS-20261011.md](../../../experiments/sc-static-calls/CLOCK-CONSTRAINT-EFFECTS-20261011.md):
+From [archive/experiments/sc-static-calls/CLOCK-CONSTRAINT-EFFECTS-20261011.md](../../archive/experiments/sc-static-calls/CLOCK-CONSTRAINT-EFFECTS-20261011.md):
 
 > Counts and checks. Raw
 > `results/sc-clock-constraint-effects-20261011/`, compressed after publication

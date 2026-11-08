@@ -6,13 +6,13 @@ The [October 20 witnessed scaling analysis/CSV](../experiments/eval/witnessed-sc
 
 ## What happened
 
-On 2026-10-06 [dd57ab6c](https://github.com/eunomia-bpf/ebpfos/commit/dd57ab6c) reclassified 109 assigned “terminal instruction” failures as 39 atomic and 70 store endpoints. The [whole contemporary report](https://github.com/eunomia-bpf/ebpfos/blob/dd57ab6c/experiments/p-planner/TERMINAL-ENDPOINTS.md) records zero `last insn is not an exit` diagnostics. All 109 returned EACCES during instruction analysis. The field-access callback could reject readonly, untrusted or nullable pointers, or missing field declarations, without identifying its branch in the log; the stock loader supplied no field declarations. Exact individual denial causes remained uncertain.
+On 2026-10-06 [dd57ab6c](https://github.com/eunomia-bpf/ebpfos/commit/dd57ab6c) reclassified 109 assigned “terminal instruction” failures as 39 atomic and 70 store endpoints. The [whole contemporary report](https://github.com/eunomia-bpf/ebpfos/blob/dd57ab6c/archive/experiments/p-planner/TERMINAL-ENDPOINTS.md) records zero `last insn is not an exit` diagnostics. All 109 returned EACCES during instruction analysis. The field-access callback could reject readonly, untrusted or nullable pointers, or missing field declarations, without identifying its branch in the log; the stock loader supplied no field declarations. Exact individual denial causes remained uncertain.
 
 Replaying retained real-KVM output changed no object, stage, diagnostic or verdict. The source992 control had 111 endpoints; the 1,006-root projection excluded two store cases and still had 27 missing builds, so it was not a matching rebuild. Fifty-eight reporting controls retained explicit missing-exit errors separately. Raw: `results/p-terminal-20261006.tar.gz`, replaying `results/m2-repin-6531-20261006.tar.gz`. No fresh guest or admission gain was claimed.
 
 ## Root cause
 
-The [October 10 strict memory-model extractor](../../experiments/u-imports/pointer-field-facts-20261010.md)
+The [October 10 strict memory-model extractor](../archive/experiments/u-imports/pointer-field-facts-20261010.md)
 initially selected a nonfatal `arg#0 reference type('UNKNOWN ')` note in the
 hlist add log. Independent global validation followed it and the actual
 rejection was `R4 pointer arithmetic on ptr_or_null_ prohibited`. The extractor

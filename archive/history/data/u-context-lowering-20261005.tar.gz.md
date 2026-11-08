@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-context-lowering-20261005.tar.gz`. Run date 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/CONTEXT-PAIR-LOWERING.md](../../../experiments/u-imports/CONTEXT-PAIR-LOWERING.md):
+From [archive/experiments/u-imports/CONTEXT-PAIR-LOWERING.md](../../archive/experiments/u-imports/CONTEXT-PAIR-LOWERING.md):
 
 > Host evidence: Clang 18.1.3 produced an IR fixture with one matched pair and
 > one ambiguous double acquire. The LLVM pass, `verify`, and BPF `llc` passed.

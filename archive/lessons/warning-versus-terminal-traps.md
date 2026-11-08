@@ -6,9 +6,9 @@ Instruction spelling alone did not distinguish a recoverable Linux warning from 
 
 An earlier wrong turn is visible on 2026-08-27 in [48a017ed](https://github.com/eunomia-bpf/ebpfos/commit/48a017edf82c83af39e3d943032acc2fc4fe9293). The retired request packer recognized a matching KOperation descriptor with signature `void()`, qualifier `sideeffect` and template `ud2` as nonreturning. It considered replacing that operation with a verifier-visible `BPF_EXIT` only when the local CFG would still have every instruction reachable; otherwise it kept a returning time-helper placeholder while marking nonreturning native emission in its binding. The patch contains no execution witness. Its instruction-form predicate reads no BUG-table warning flags, so the later warning/BUG finding exposes an omitted source distinction, not a newly invented August guest failure. [Whole control-flow patch](https://github.com/eunomia-bpf/ebpfos/commit/48a017edf82c83af39e3d943032acc2fc4fe9293).
 
-On 2026-10-02 [f28a2289](https://github.com/eunomia-bpf/ebpfos/commit/f28a2289) scanned all 139 available fixed-set closures. The same UD2 form served WARN and BUG, with `BUGFLAG_WARNING` supplied by callsite flags. The [historical report](https://github.com/eunomia-bpf/ebpfos/blob/f28a2289/experiments/p-planner/bug-flags/summary.md) records 150 recoverable trap calls, 13 terminal traps and nine warning-record constructions; sets overlap. It found that the existing native infinite-wait terminal effect was equivalent to neither source case. That diagnostic changed no bytecode/verifier behavior and ran no new KVM test; raw outputs were `results/p-kop-20261002/bug-flags/`.
+On 2026-10-02 [f28a2289](https://github.com/eunomia-bpf/ebpfos/commit/f28a2289) scanned all 139 available fixed-set closures. The same UD2 form served WARN and BUG, with `BUGFLAG_WARNING` supplied by callsite flags. The [historical report](https://github.com/eunomia-bpf/ebpfos/blob/f28a2289/archive/experiments/p-planner/bug-flags/summary.md) records 150 recoverable trap calls, 13 terminal traps and nine warning-record constructions; sets overlap. It found that the existing native infinite-wait terminal effect was equivalent to neither source case. That diagnostic changed no bytecode/verifier behavior and ran no new KVM test; raw outputs were `results/p-kop-20261002/bug-flags/`.
 
-[The archived closure frontier](../history/retired-experiments/p-planner/closure-frontier-round12/summary.md), moved on 2026-10-10, reiterates that warning sites resume and cannot share a noreturn proof. This lane did not rerun the old census.
+[The archived closure frontier](../history/retired-archive/experiments/p-planner/closure-frontier-round12/summary.md), moved on 2026-10-10, reiterates that warning sites resume and cannot share a noreturn proof. This lane did not rerun the old census.
 
 ## Root cause
 
@@ -31,7 +31,7 @@ Replacing the August placeholder with an exit addressed a local CFG problem chea
 
 [Design Compilation/P1/P4](../../docs/design.md) owns kernel section conventions and source behavior; [AGENTS.md](../../AGENTS.md) excludes semantic shortcuts. Existing compiler metadata interpretation, not a new rule per function, is the required decision.
 
-The historical instruction-form rule and its native projection are retired. Faithful warning continuation, terminal fault behavior and diagnostic effects remain **open** compiler obligations; the October report was a census, not their implemented admission or execution. [Recorded scope](https://github.com/eunomia-bpf/ebpfos/blob/f28a2289/experiments/p-planner/bug-flags/summary.md), [current design](../../docs/design.md).
+The historical instruction-form rule and its native projection are retired. Faithful warning continuation, terminal fault behavior and diagnostic effects remain **open** compiler obligations; the October report was a census, not their implemented admission or execution. [Recorded scope](https://github.com/eunomia-bpf/ebpfos/blob/f28a2289/archive/experiments/p-planner/bug-flags/summary.md), [current design](../../docs/design.md).
 
 ## Notice it early
 

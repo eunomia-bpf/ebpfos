@@ -4,7 +4,7 @@ An MSR instruction has register operands, but its configured exception handler c
 
 ## What happened
 
-On 2026-10-10 [3b74b97b](https://github.com/eunomia-bpf/ebpfos/commit/3b74b97b) decoded safe MSR exception metadata in the C++ MC effect analysis. The [report](../../experiments/sc-static-calls/safe-msr-effects.md) and [27-row CSV](../../experiments/sc-static-calls/safe-msr-effects-20261010.csv) compare 27 sites in seven canonical functions under LLVM 18.1.3. Safe read/write sites in `__rdmsr_safe_on_cpu` and `__wrmsr_safe_on_cpu` lose two source write-effect summaries; 25 sites and all 27 source calls remain unchanged. Existing MC controls and product build passed. Raw: `results/sc-safe-msr-effects-20261010.tar.gz`. No KVM differential or WK gain was measured, and APIC/clock target sets remained open.
+On 2026-10-10 [3b74b97b](https://github.com/eunomia-bpf/ebpfos/commit/3b74b97b) decoded safe MSR exception metadata in the C++ MC effect analysis. The [report](../archive/experiments/sc-static-calls/safe-msr-effects.md) and [27-row CSV](../archive/experiments/sc-static-calls/safe-msr-effects-20261010.csv) compare 27 sites in seven canonical functions under LLVM 18.1.3. Safe read/write sites in `__rdmsr_safe_on_cpu` and `__wrmsr_safe_on_cpu` lose two source write-effect summaries; 25 sites and all 27 source calls remain unchanged. Existing MC controls and product build passed. Raw: `results/sc-safe-msr-effects-20261010.tar.gz`. No KVM differential or WK gain was measured, and APIC/clock target sets remained open.
 
 ## Root cause
 

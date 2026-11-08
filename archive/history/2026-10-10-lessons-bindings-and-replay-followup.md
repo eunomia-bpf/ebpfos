@@ -30,7 +30,7 @@ SC's original host controls, published in LS's earlier mixed staged-file
 commit, not tests run by LS. Eight materialized canonical bodies and two
 host-emitted BPF forwarding entries close no unresolved target set and supply
 no stock admission, differential Linux result or runtime publication protocol.
-[Producer analysis and CSV](../../experiments/sc-static-calls/BINDING-VALUES-20261010.md).
+[Producer analysis and CSV](../archive/experiments/sc-static-calls/BINDING-VALUES-20261010.md).
 
 The completed [carried-cursor](../lessons/px2-carried-cursor-reduces-work-with-larger-code.md)
 and [packed-progress](../lessons/px2-packed-progress-loses-small-step-admission.md)

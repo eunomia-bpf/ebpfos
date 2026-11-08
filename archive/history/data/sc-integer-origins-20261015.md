@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-integer-origins-20261015`. Run date 2026-10
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/EXPOSED-CPU-SOURCES-20261015.md](../../../experiments/sc-static-calls/EXPOSED-CPU-SOURCES-20261015.md):
+From [archive/experiments/sc-static-calls/EXPOSED-CPU-SOURCES-20261015.md](../../archive/experiments/sc-static-calls/EXPOSED-CPU-SOURCES-20261015.md):
 
 > LLVM18.1.3; compiler base `93ddf4f88`; borrowed prepared IR `13a742eafa9b`,
 > matching descriptor `97a92b81cc8b`; no input copied. Compressed raw:

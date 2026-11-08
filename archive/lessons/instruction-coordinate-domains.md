@@ -72,7 +72,7 @@ Singleton service/descriptor sets bind each window operation unambiguously.
 The initial image's BTF and source records remain under
 `results/p-user-window-20261011/`; other multirow registrations were not repaired.
 
-The [compiled multi-entry runtime differential](../../experiments/rt-component-runtime/entry-set-analysis.md)
+The [compiled multi-entry runtime differential](../archive/experiments/rt-component-runtime/entry-set-analysis.md)
 reproduces another artifact mismatch in an execution diagnostic. Its third
 native run completes 26 loads and eight replacement schedules, but exact
 submitted/final instruction-count equality reports 26 false failures. The

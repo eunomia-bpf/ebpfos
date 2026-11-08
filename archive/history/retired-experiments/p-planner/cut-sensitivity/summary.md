@@ -39,6 +39,6 @@ python3 tools/componentizer/plan/cut_sensitivity.py \
   --inventory results/p-planner-20261001/inventory \
   --dynamic experiments/e2-ownership/scale-dynamic-sites.tsv \
   --solver results/p-planner-20261001/mincut \
-  --reference-contract experiments/p-planner/contract.yaml \
+  --reference-contract archive/experiments/p-planner/contract.yaml \
   --out results/p-cut-sensitivity-20261002/sensitivity.tsv
 ```

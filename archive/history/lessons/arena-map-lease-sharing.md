@@ -1,6 +1,6 @@
 # An exclusive component lease prevented shared arena methods
 
-The [October 12 original CR4 check/CSV](../../../experiments/sc-static-calls/NATIVE-INLINE-CR4-20261012.md)
+The [October 12 original CR4 check/CSV](../../archive/experiments/sc-static-calls/NATIVE-INLINE-CR4-20261012.md)
 loads both original TLB callers, but `cr4_init` stops at the same exclusive-map
 diagnostic with zero processed instructions. Its body is unmeasured; compiling
 its exact native read does not discharge data ownership. The complete failed
@@ -11,7 +11,7 @@ Two programs can share an ordinary BPF arena while a project-added component lea
 
 ## What happened
 
-On October 11, [U's loader repair and extracts](../../../experiments/u-imports/map-ownership-20261011.md)
+On October 11, [U's loader repair and extracts](../../archive/experiments/u-imports/map-ownership-20261011.md)
 replay three byte-identical complete WK objects in the unchanged `094d11884`
 guest: all reject `EBUSY` before repair and admit after. libbpf's internal-map
 population remaps `BPF_F_MMAPABLE` data before verification; that live alias
@@ -31,7 +31,7 @@ component control preserves initialization/freeze and ownership checks;
 the identical objects then pass three admissions and three expected NULL
 rejections. Ordinary loads stay unchanged; zero test cases execute.
 
-The [two remaining U regression replays](../../../experiments/u-imports/map-ownership-20261011-regressions.csv)
+The [two remaining U regression replays](../../archive/experiments/u-imports/map-ownership-20261011-regressions.csv)
 expose a second layer: removing the mapping lets `init_cea_offsets` reach an
 unbounded-offset body rejection (98 instructions); `nr_processes` retains the
 same rejection (99). Twelve other original U bodies are already admitted in
@@ -44,7 +44,7 @@ On 2026-10-01, the [complete arena sharing record](../toolchain-before-end-state
 
 On October 4, [ab5cd111](https://github.com/eunomia-bpf/ebpfos/commit/ab5cd1113af9216692ad889adebabb68d0c6e7c4) recorded 869 emitted objects from 1,031 roots, 204 admissions in the complete nine-guest load, and 205 individual admissions. The additional `alloc_fs_context` used unchanged object bytes: its full-batch load failed with `-EBUSY` from a map lease, then a focused four-vCPU guest admitted it. The [whole status at that commit](https://github.com/eunomia-bpf/ebpfos/blob/ab5cd1113af9216692ad889adebabb68d0c6e7c4/experiments/m2-busybox-set/STATUS.md) cites `results/m2-i-map-export-pinned-20261004/` and the retained `selected205/` under `/workspaces/canonical/20261004-f696333e3/`. The same record separates I's 123-object map-export diagnostic, which added no emission or admission, from this focused-load reconciliation; the 205-object selection had not been composed. The [restore script](https://github.com/eunomia-bpf/ebpfos/blob/ab5cd1113af9216692ad889adebabb68d0c6e7c4/experiments/m2-busybox-set/restore-selected-payload.py) checks the focused and full-load payload bytes before promoting the individual verdict.
 
-On October 6 the [component PUSHF regression](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/p-planner/PUSHF-COMPONENT.md), committed in [4ed6d66d](https://github.com/eunomia-bpf/ebpfos/commit/4ed6d66d), initially reused an exclusively owned map and failed the fixture for that reason. A mapless fixture isolated the intended kfunc registration comparison: three marked component shapes changed from reject to admit, while restricted shapes remained rejected. Raw attempts and completed guests are retained in `results/p-pushf-component-20261006.tar.gz`. These were admission/emission observations, not execution: the selected configuration lacked test-run. Giving the diagnostic unnecessary shared storage mixed lease policy with opcode availability; removing that storage costs little and isolates the real question without weakening stock semantics. A mapless fixture cannot establish actual shared-state safety or BusyBox gain. Detect this by comparing map ownership/FD lifetimes before treating a second load failure as an instruction-contract failure.
+On October 6 the [component PUSHF regression](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/archive/experiments/p-planner/PUSHF-COMPONENT.md), committed in [4ed6d66d](https://github.com/eunomia-bpf/ebpfos/commit/4ed6d66d), initially reused an exclusively owned map and failed the fixture for that reason. A mapless fixture isolated the intended kfunc registration comparison: three marked component shapes changed from reject to admit, while restricted shapes remained rejected. Raw attempts and completed guests are retained in `results/p-pushf-component-20261006.tar.gz`. These were admission/emission observations, not execution: the selected configuration lacked test-run. Giving the diagnostic unnecessary shared storage mixed lease policy with opcode availability; removing that storage costs little and isolates the real question without weakening stock semantics. A mapless fixture cannot establish actual shared-state safety or BusyBox gain. Detect this by comparing map ownership/FD lifetimes before treating a second load failure as an instruction-contract failure.
 
 The October 11 [early WK checkpoint and CSV](../wk-runs/wk-early-ready-20261011T0326.md) finds the same L1 ownership boundary on ordinary generated maps: `in_gate_area` and `topology_get_logical_id` return `EBUSY`, print `map is exclusively owned by another BPF program`, and process zero verifier instructions. Separate fresh individual guests repeat both exact object/loader/image/BTF/authority observations, so concurrent cohort loading alone does not explain them. Neither body is checked. The reporting parser previously selected the following statistics line; it now preserves the actual ownership diagnostic and its own normalized cause. This is a reporting repair, not a lease-policy change or evidence that retrying after a delay succeeds in these cases. Complete raw triplets, serials and 152 host tests are cited in that analysis.
 
@@ -90,14 +90,14 @@ When a full load loses an individually admitted object, compare the unchanged pa
 
 [Arena confinement](arena-confinement.md), [function and type safety units](../../lessons/function-type-safety-units.md), [RCU publication and retirement](../../lessons/px1-rcu-publication-retirement.md).
 
-The [typed operand-store control](../../../experiments/u-imports/cpu-pointer-stores-20261011.md)
+The [typed operand-store control](../../archive/experiments/u-imports/cpu-pointer-stores-20261011.md)
 repeats both sides of the exclusive map contract: its second load rejects a
 shared writable map, then userspace updating a successfully owned map refuses.
 The diagnostic now gives each loaded program its own map and generates its
 inputs inside that owner. No kernel ownership rule changes. Both failures
 and the final 2,048 separate-native store comparisons remain compressed.
 
-RT's [October 12 publication differential/CSVs](../../../experiments/rt-component-runtime/kfunc-analysis.md)
+RT's [October 12 publication differential/CSVs](../../archive/experiments/rt-component-runtime/kfunc-analysis.md)
 repeats the optional-mapping failure in raw runs `04` and `05`. Assigning the
 map to its exclusive entry alone still returns `EBUSY`. Clearing only the
 internal map's `BPF_F_MMAPABLE` request admits the same component in run `06`
@@ -109,7 +109,7 @@ The [typed entry differential/CSV](../../../experiments/v-verifier/TYPED-ENTRY-G
 
 ## Unpublished candidate maps, 2026-10-14
 
-The [RT candidate cleanup/CSVs](../../../experiments/rt-component-runtime/native-entry/prepare-analysis.md)
+The [RT candidate cleanup/CSVs](../../archive/experiments/rt-component-runtime/native-entry/prepare-analysis.md)
 repeats the ordinary writable-map ownership boundary. Runs03/04 stop at the
 first duplicate load with EBUSY; run04 reads an empty, non-recovering journal
 before that attempt. Run05 gives the candidate fresh maps, releases its three
@@ -125,7 +125,7 @@ No ownership rule changes and no delay is used as a reclamation proof.
 
 ## A live component's test gate refused host writes, 2026-10-14
 
-The [BusyBox wait runtime check/CSVs](../../../experiments/rt-component-runtime/native-entry/wait-analysis.md)
+The [BusyBox wait runtime check/CSVs](../../archive/experiments/rt-component-runtime/native-entry/wait-analysis.md)
 loads both new actual-entry programs, then its diagnostic tries to reset a
 release flag through `bpf_map_update_elem`. The first write returns EPERM in
 `results/rt-busybox-wait-20261014-05/`; no wait switch completes. L1 excludes
@@ -140,7 +140,7 @@ component's ownership contract.
 
 ## Diagnostic storage shared by two real entries, October15
 
-The [RT direct-member differential/CSVs](../../../experiments/rt-component-runtime/native-entry/anon-member-analysis.md) retains original is_mergeable_anon_vma below two already replaced VMA entries. Run02 admits the left root, then the right root rejects the shared writable observation map at0 processed instructions. This is an observation ownership conflict, not a source-body instruction rejection. The diagnostic observes a separate original-member copy only through the left closure; the right closure keeps its unobserved original. Final actual roots admit without changing L1 ownership, and64 native-matching fork/remap topology cases plus eight held nested calls pass. Private counters are not shared source-global state: this repairs measurement construction and supplies no general multi-entry shared-storage lifetime contract. Raw results/rt-busybox-anon-member-20261015-02/ retains the initial refusal.
+The [RT direct-member differential/CSVs](../../archive/experiments/rt-component-runtime/native-entry/anon-member-analysis.md) retains original is_mergeable_anon_vma below two already replaced VMA entries. Run02 admits the left root, then the right root rejects the shared writable observation map at0 processed instructions. This is an observation ownership conflict, not a source-body instruction rejection. The diagnostic observes a separate original-member copy only through the left closure; the right closure keeps its unobserved original. Final actual roots admit without changing L1 ownership, and64 native-matching fork/remap topology cases plus eight held nested calls pass. Private counters are not shared source-global state: this repairs measurement construction and supplies no general multi-entry shared-storage lifetime contract. Raw results/rt-busybox-anon-member-20261015-02/ retains the initial refusal.
 
 
 The October15 [erased-input interface differential](../../../experiments/v-verifier/ERASED-OBJECT-INPUTS-20261015.md) first refused its private observation map with EBUSY: default internal MMAPABLE flags conflict with component ownership. Clearing that diagnostic flag before load retains ownership semantics. The failed attempt receives no execution credit; final observations use the admitted owned map. Raw results/v-erased-object-inputs-20261015/differential/ retains the refusal.

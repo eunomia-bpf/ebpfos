@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-fair-layout-20261014-01`. Run date 2026-10-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/fair-layout-analysis.md](../../../experiments/rt-component-runtime/fair-layout-analysis.md):
+From [archive/experiments/rt-component-runtime/fair-layout-analysis.md](../../archive/experiments/rt-component-runtime/fair-layout-analysis.md):
 
 > Raw `results/rt-fair-layout-20261014-01/` contains the focused schema and original
 > generator: it aborts on the anonymous nested record before KVM. The repair

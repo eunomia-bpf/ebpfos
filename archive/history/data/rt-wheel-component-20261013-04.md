@@ -4,12 +4,12 @@ Recorded 2026-10-10 from `results/rt-wheel-component-20261013-04`. Run date 2026
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/README.md](../../../experiments/rt-component-runtime/README.md):
+From [archive/experiments/rt-component-runtime/README.md](../../archive/experiments/rt-component-runtime/README.md):
 
 > ```sh
-> python3 experiments/rt-component-runtime/run_time.py --wheel --wheel-unit results/rt-wheel-component-20261013-04/source-input.bc.gz --out results/rt-wheel-component-new
-> python3 experiments/rt-component-runtime/run_time.py --prepared-abort --out results/rt-wheel-time-regression-new
-> python3 experiments/rt-component-runtime/extract_wheel.py --run results/rt-wheel-component-new --regression results/rt-wheel-time-regression-new --attempts results/rt-wheel-component-20261013-01 results/rt-wheel-component-20261013-02 results/rt-wheel-component-20261013-03
+> python3 archive/experiments/rt-component-runtime/run_time.py --wheel --wheel-unit results/rt-wheel-component-20261013-04/source-input.bc.gz --out results/rt-wheel-component-new
+> python3 archive/experiments/rt-component-runtime/run_time.py --prepared-abort --out results/rt-wheel-time-regression-new
+> python3 archive/experiments/rt-component-runtime/extract_wheel.py --run results/rt-wheel-component-new --regression results/rt-wheel-time-regression-new --attempts results/rt-wheel-component-20261013-01 results/rt-wheel-component-20261013-02 results/rt-wheel-component-20261013-03
 > ```
 
 Recorded command/input/tool observations:

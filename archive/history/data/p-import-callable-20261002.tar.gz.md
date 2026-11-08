@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-import-callable-20261002.tar.gz`. Run date 2
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/import-callable/summary.md](../../../docs/history/retired-experiments/p-planner/import-callable/summary.md):
+From [docs/history/retired-archive/experiments/p-planner/import-callable/summary.md](../../../docs/history/retired-archive/experiments/p-planner/import-callable/summary.md):
 
 > The guest kernel was `7.1.8-00193-g72237ebe70b9-dirty`; the boot image
 > SHA-256 was `0870cd80d1549ef532b569cd56f766138b176ae59986bcb6f8966e839eb1e539`.
@@ -19,7 +19,7 @@ From [docs/history/retired-experiments/p-planner/import-callable/summary.md](../
 > and initramfs are under `results/p-import-callable-20261002/`. Reproduce:
 >
 > ```sh
-> sh experiments/p-planner/import-callable/run-kvm.sh \
+> sh archive/experiments/p-planner/import-callable/run-kvm.sh \
 >   results/p-import-callable-20261002 \
 >   results/p-kop-20261001/round16-pause/bzImage
 > ```

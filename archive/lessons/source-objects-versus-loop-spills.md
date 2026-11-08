@@ -27,7 +27,7 @@ identity; see [fixed storage](static-helper-scratch-allocation.md). A structural
 construction repair would still need its own verifier and semantic evidence.
 [AGENTS.md](../../AGENTS.md) owns unchanged limits and honest execution scope.
 
-U's [construction repair/CSV](../../experiments/u-imports/prefix-locals-20261013.md)
+U's [construction repair/CSV](../archive/experiments/u-imports/prefix-locals-20261013.md)
 keeps a fixed source object separate from demoted values only after checking
 every address use against reachability from every resume header and a complete
 dominating lifetime end. Its allocation moves to the physical entry; lifetime

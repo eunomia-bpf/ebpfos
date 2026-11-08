@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-busybox-vm-20261012-01.tar.gz`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/vm-analysis.md](../../../experiments/rt-component-runtime/vm-analysis.md):
+From [archive/experiments/rt-component-runtime/vm-analysis.md](../../archive/experiments/rt-component-runtime/vm-analysis.md):
 
 > Raw evidence is `results/rt-busybox-vm-20261012-01/` through `-06/`; the final
 > run is `-06/`. Sources, preprocessed kernel declarations, compiler records,

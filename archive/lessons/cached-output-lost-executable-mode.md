@@ -65,7 +65,7 @@ not a compiler/verifier rejection or a failed arithmetic comparison.
 
 ## Atomic control packaging recurrence, 2026-10-11
 
-[U's atomic control/attempt CSV](../../experiments/u-imports/atomic-retry-20261011.md)
+[U's atomic control/attempt CSV](../archive/experiments/u-imports/atomic-retry-20261011.md)
 repeats `copyfile` losing BusyBox's mode. The first stock guest panics with
 `/init` error -13 before any loader runs. Explicit 0755 fixes transport;
 the four successful paired loads and separate differential guests reuse the
@@ -74,7 +74,7 @@ in `results/u-atomic-retry-20261011/`; the panic supplies no verifier verdict.
 
 ## Frozen U products recurrence, 2026-10-11
 
-[Template-address diagnostics/CSV](../../experiments/u-imports/cpu-template-addresses-20261011.md)
+[Template-address diagnostics/CSV](../archive/experiments/u-imports/cpu-template-addresses-20261011.md)
 find copied `units` and `field-tool` products at mode 0644. Both launches
 fail before compilation/measurement despite unchanged bytes. The focused
 check uses the existing executable extractor and actual WK field tool;

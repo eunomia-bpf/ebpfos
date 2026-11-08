@@ -1,14 +1,14 @@
 # The diagnostic used a register-state member absent from its kernel pin
 
-A verifier diagnostic written against a remembered internal structure can fail before testing its safety rule. An absent member is a host compilation failure; using another member still requires understanding the offset representation rather than claiming the rule works. [Preparation record](../../experiments/u-imports/typed-pointer-stores-20261010.md).
+A verifier diagnostic written against a remembered internal structure can fail before testing its safety rule. An absent member is a host compilation failure; using another member still requires understanding the offset representation rather than claiming the rule works. [Preparation record](../archive/experiments/u-imports/typed-pointer-stores-20261010.md).
 
 ## What happened
 
-On 2026-10-10 [2fd4a2c8](https://github.com/eunomia-bpf/ebpfos/commit/2fd4a2c8761e07c8cdaea8b0ff3c817d375bde28) reports the diagnostic initially referencing removed `bpf_reg_state::off`. Kernel base `286c34d8` uses `var_off`; corrected preparation uses LLVM 18.1.3. Host logs and the final [failed diagnostic patch](../../tests/typed-pointer-stores/l1-control.patch) remain in `results/u-typed-pointer-stores-20261010.tar.gz`. Failed compilation supplies no guest verdict. [Identities and outcomes](../../experiments/u-imports/typed-pointer-stores-20261010.md).
+On 2026-10-10 [2fd4a2c8](https://github.com/eunomia-bpf/ebpfos/commit/2fd4a2c8761e07c8cdaea8b0ff3c817d375bde28) reports the diagnostic initially referencing removed `bpf_reg_state::off`. Kernel base `286c34d8` uses `var_off`; corrected preparation uses LLVM 18.1.3. Host logs and the final [failed diagnostic patch](../../tests/typed-pointer-stores/l1-control.patch) remain in `results/u-typed-pointer-stores-20261010.tar.gz`. Failed compilation supplies no guest verdict. [Identities and outcomes](../archive/experiments/u-imports/typed-pointer-stores-20261010.md).
 
 ## Root cause
 
-The source API did not match the selected kernel's register-state representation. The record establishes the missing member and host correction, not a universal equivalence between `off` and `var_off`. The later NULL admission shows why compiling the diagnostic still needs separate safety controls. [Failed candidate](../../experiments/u-imports/typed-pointer-stores-20261010.md).
+The source API did not match the selected kernel's register-state representation. The record establishes the missing member and host correction, not a universal equivalence between `off` and `var_off`. The later NULL admission shows why compiling the diagnostic still needs separate safety controls. [Failed candidate](../archive/experiments/u-imports/typed-pointer-stores-20261010.md).
 
 ## Options and trade-offs
 
@@ -20,14 +20,14 @@ The API correction is confined to the archived [test patch](../../tests/typed-po
 
 ## Notice it early
 
-The [nullable-destination retry](../../experiments/u-imports/typed-store-nullable-destination-20261010.md)
+The [nullable-destination retry](../archive/experiments/u-imports/typed-store-nullable-destination-20261010.md)
 repeated the guessed `value->off` addition against pin `070ca0e24`. Host build
 rejected it; reading the pinned definition confirmed offsets are carried in
 `var_off`. The code was corrected before KVM, retaining the constant/interior
 offset checks. Raw `kernel-build.log` records the failure; the later guest
 verdicts are distinct evidence.
 
-Compile against the actual pin first, then read definitions and consumers of the internal fields used. Keep missing-member diagnostics separate from boot failures, program rejection and wrong-value admission. [Retained host/KVM records](../../experiments/u-imports/typed-pointer-stores-20261010.md).
+Compile against the actual pin first, then read definitions and consumers of the internal fields used. Keep missing-member diagnostics separate from boot failures, program rejection and wrong-value admission. [Retained host/KVM records](../archive/experiments/u-imports/typed-pointer-stores-20261010.md).
 
 ## Related lessons
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-entry-set-concurrent-regression-20261013-01
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/entry-set-concurrent-analysis.md](../../../experiments/rt-component-runtime/entry-set-concurrent-analysis.md):
+From [archive/experiments/rt-component-runtime/entry-set-concurrent-analysis.md](../../archive/experiments/rt-component-runtime/entry-set-concurrent-analysis.md):
 
 > Required regression: `results/rt-entry-set-concurrent-regression-20261013-01/`.
 > Both separate guests pass the earlier `--percpu` test with 152 entries/304 calls;

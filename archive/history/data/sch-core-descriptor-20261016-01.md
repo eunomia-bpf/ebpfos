@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sch-core-descriptor-20261016-01`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sch-file-link/core-descriptor-20261016/analysis.md](../../../experiments/sch-file-link/core-descriptor-20261016/analysis.md):
+From [archive/experiments/sch-file-link/core-descriptor-20261016/analysis.md](../../archive/experiments/sch-file-link/core-descriptor-20261016/analysis.md):
 
 > Raw: `results/sch-core-descriptor-20261016-01/`. Replay all226 compiled,
 > unresolved core originals from WK062409's retained units through RT's committed

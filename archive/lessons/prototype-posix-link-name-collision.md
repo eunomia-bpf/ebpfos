@@ -66,7 +66,7 @@ host build errors separate from actual stock load verdicts and KVM cases.
 
 ## A C declaration hid its C++ struct tag, October 13
 
-The [RT removal-race analysis/CSV](../../experiments/rt-component-runtime/parking-removal-analysis.md)
+The [RT removal-race analysis/CSV](../archive/experiments/rt-component-runtime/parking-removal-analysis.md)
 records another same-scope C++ name failure. A C-compatible header declares
 both `struct rt_storage_hold` and a variable named `rt_storage_hold`. The
 controller's bare type name resolves to the variable and Clang demands an

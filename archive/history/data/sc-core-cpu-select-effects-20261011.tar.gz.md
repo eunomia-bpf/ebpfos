@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-core-cpu-select-effects-20261011.tar.gz`. R
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/CALLER-STORAGE-EFFECTS-20261011.md](../../../experiments/sc-static-calls/CALLER-STORAGE-EFFECTS-20261011.md):
+From [archive/experiments/sc-static-calls/CALLER-STORAGE-EFFECTS-20261011.md](../../archive/experiments/sc-static-calls/CALLER-STORAGE-EFFECTS-20261011.md):
 
 > Key CSV: 167 data rows. Raw frozen
 > sources, scoped queries, outputs, unchanged-body checks and compiler controls:

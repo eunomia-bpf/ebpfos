@@ -9,7 +9,7 @@ lookup would lose its contract.
 
 On 2026-10-10 [e04638c33](https://github.com/eunomia-bpf/ebpfos/commit/e04638c33)
 published SC's repair and controls in a mixed LS commit. The producing lane's
-[analysis and CSV](../../experiments/sc-static-calls/BINDING-VALUES-20261010.md)
+[analysis and CSV](../archive/experiments/sc-static-calls/BINDING-VALUES-20261010.md)
 retain the failed intermediate and completed host tests; LS did not run them.
 
 The retained intermediate `rebound-missing-metadata.ll` has the selected entry
@@ -20,7 +20,7 @@ address-bearing body and retained metadata after replacement. Two bindings
 selecting the same target retain separate entries. Final LLVM verification
 and BPF code generation pass; no runtime switch or KVM execution is claimed.
 
-Evidence: [analysis/CSV](../../experiments/sc-static-calls/BINDING-VALUES-20261010.md),
+Evidence: [analysis/CSV](../archive/experiments/sc-static-calls/BINDING-VALUES-20261010.md),
 `results/sc-binding-values-20261010.tar.gz`: `rebound-missing-metadata.ll`,
 `static-controls-final/{bound,rebound,republished}.ll`, `static-tests-final.log`,
 `codegen-counts.json`. Product rule:
@@ -62,7 +62,7 @@ pass retains permitted-target and calling-convention checks. The
 checks callers and entry bodies, and keeps two bindings distinct even when
 they select the same target. Incomplete/unpermitted selections still refuse.
 Runtime publication, stock admission and KVM differential remain pending in
-the [producer report](../../experiments/sc-static-calls/BINDING-VALUES-20261010.md).
+the [producer report](../archive/experiments/sc-static-calls/BINDING-VALUES-20261010.md).
 
 ## Notice it early
 
@@ -70,7 +70,7 @@ Exercise at least three target selections rather than only creating and
 replacing a body once. Inspect the retained contract and address-bearing
 uses after each replacement, and include distinct bindings selecting one
 target. Preserve the failed intermediate IR so a valid final body does not
-hide the missing metadata. [Control evidence](../../experiments/sc-static-calls/BINDING-VALUES-20261010.md).
+hide the missing metadata. [Control evidence](../archive/experiments/sc-static-calls/BINDING-VALUES-20261010.md).
 
 ## Related lessons
 
@@ -96,7 +96,7 @@ and 8,192 fresh separate-native pairs pass; WK’s `125228317280Z` retry restore
 LLVM 18 CallBase accepts a constructed string Attribute rather than Function’s
 two-string addFnAttr overload; the failed and repaired host builds are retained.
 
-The [finite-selector regression check/CSV](../../experiments/sc-static-calls/LITERAL-SELECTORS-20261013.md)
+The [finite-selector regression check/CSV](../archive/experiments/sc-static-calls/LITERAL-SELECTORS-20261013.md)
 also catches a stale negative control: replacing a marked call with ordinary
 assembly clears its metadata but leaves the durable identity attribute. Remove
 both encodings when constructing that unmarked control. The original assertion
@@ -107,7 +107,7 @@ actual include layout repairs that host setup, without touching canonical inputs
 
 ## Optimizer metadata loss, 2026-10-13
 
-The [user-access effect check/CSV](../../experiments/sc-static-calls/WINDOW-EFFECTS-20261013.md)
+The [user-access effect check/CSV](../archive/experiments/sc-static-calls/WINDOW-EFFECTS-20261013.md)
 finds LLVM 18 SimplifyCFG merging equal closes and dropping their unknown
 instruction metadata. The same source effect is now a call-site string
 attribute, retained by that merge without changing memory attributes or

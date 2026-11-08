@@ -4,12 +4,12 @@ Recorded 2026-10-10 from `results/rt-entry-set-percpu-20261013-03.tar.gz`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/README.md](../../../experiments/rt-component-runtime/README.md):
+From [archive/experiments/rt-component-runtime/README.md](../../archive/experiments/rt-component-runtime/README.md):
 
 > ```sh
-> python3 experiments/rt-component-runtime/run_entry_set.py --percpu --out results/NEW-RUN
-> python3 experiments/rt-component-runtime/run_entry_set.py --runtime-handover --out results/NEW-REGRESSION
-> python3 experiments/rt-component-runtime/extract_entry_set_percpu.py \
+> python3 archive/experiments/rt-component-runtime/run_entry_set.py --percpu --out results/NEW-RUN
+> python3 archive/experiments/rt-component-runtime/run_entry_set.py --runtime-handover --out results/NEW-REGRESSION
+> python3 archive/experiments/rt-component-runtime/extract_entry_set_percpu.py \
 >   --run results/NEW-RUN --syntax-failure results/rt-entry-set-percpu-20261013-01 \
 >   --linkage-failure results/rt-entry-set-percpu-20261013-02 \
 >   --entry-failure results/rt-entry-set-percpu-20261013-03 --regression results/NEW-REGRESSION

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-loaded-arrivals-20261013-01`. Run date 2026
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/loaded-arrivals-analysis.md](../../../experiments/rt-component-runtime/loaded-arrivals-analysis.md):
+From [archive/experiments/rt-component-runtime/loaded-arrivals-analysis.md](../../archive/experiments/rt-component-runtime/loaded-arrivals-analysis.md):
 
 > Run 01 executes native and compiled
 > modes sequentially in separate four-CPU, 1-GB KVM guests. The native mode uses the

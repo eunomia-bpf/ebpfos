@@ -12,7 +12,7 @@ for syscall entry points. Native descriptors and verified members can share
 one object. Operations maps supply per-object binding for the supported creation paths.
 The lifetime controls use real files, inodes and sockets. Scheduler-class
 consumers still require their own execution coverage.
-The [execution report and CSVs](../../experiments/rt-linking/component-objects-20261027/analysis.md)
+The [execution report and CSVs](../../archive/experiments/rt-linking/component-objects-20261027/analysis.md)
 cover an automatically discovered, two-method scalar fixture. The Linux catalog
 continues to report zero replaceable components until owned types and final
 entry/inline coverage are complete.
@@ -168,7 +168,7 @@ version. The source build and installation path below can create it through
 the same library and command. The original implementation is restored
 by detach or final close. Existing source, ABI, closure and shared-type
 obligations still precede publication; a native descriptor is not verifier or
-source-contract evidence. The [native/mixed fixture report and CSVs](../../experiments/rt-linking/component-native-20261027/analysis.md)
+source-contract evidence. The [native/mixed fixture report and CSVs](../../archive/experiments/rt-linking/component-native-20261027/analysis.md)
 include the actual differential-checker interface refusal, bounded execution
 evidence and staged program counts. Libbpf support is in kernel commit
 `249f9678d023b284ea496e497259633b0aeca620`.
@@ -229,7 +229,7 @@ A retained object can keep the module busy; the command reports that errno
 after unpinning. Retry the same command after the object closes to finish
 retirement. No module is forcibly removed. These are cold operations; ordinary
 calls carry no new checks or counters. The [source build/install controls and
-CSVs](../../experiments/rt-linking/component-source-20261028/analysis.md) cover
+CSVs](../../archive/experiments/rt-linking/component-source-20261028/analysis.md) cover
 distinct native test results, native creator-cgroup/object selection, atomic
 update, retained sockets, cleanup on failure and module retirement.
 
@@ -267,14 +267,14 @@ supports their joint transaction separately.
 Source contracts, shared types, owned layouts and complete inline/entry
 coverage remain required before a Linux component can be called replaceable.
 
-The [inode controls and CSVs](../../experiments/rt-linking/component-inode-20261028/analysis.md)
+The [inode controls and CSVs](../../archive/experiments/rt-linking/component-inode-20261028/analysis.md)
 use ordinary VFS fstat/fchmod and reopen existing inodes through new file
 descriptors. Inode creation reserves selection until its actual operations
 table is known. The owner then retains only the matching map, releasing the
 temporary selection sets. Unrelated inodes therefore do not keep component
 modules alive. Existing selected inodes keep their map until destruction.
 
-The [socket controls and CSVs](../../experiments/rt-linking/component-socket-20261028/analysis.md)
+The [socket controls and CSVs](../../archive/experiments/rt-linking/component-socket-20261028/analysis.md)
 load a proto_ops version containing verified scalar getsockopt/shutdown members
 and a staged native release member. The native member frees the actual socket
 state; it is required alongside the verified members in the same object and

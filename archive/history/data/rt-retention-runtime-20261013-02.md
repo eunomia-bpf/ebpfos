@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-retention-runtime-20261013-02`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/retention-analysis.md](../../../experiments/rt-component-runtime/retention-analysis.md):
+From [archive/experiments/rt-component-runtime/retention-analysis.md](../../archive/experiments/rt-component-runtime/retention-analysis.md):
 
 > | KVM pair | Inputs / original calls per guest | Retention cases per guest | Result |
 > | --- | ---: | ---: | --- |

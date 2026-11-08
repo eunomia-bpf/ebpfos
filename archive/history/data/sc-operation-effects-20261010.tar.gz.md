@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-operation-effects-20261010.tar.gz`. Run dat
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/operation-effects.md](../../../experiments/sc-static-calls/operation-effects.md):
+From [archive/experiments/sc-static-calls/operation-effects.md](../../archive/experiments/sc-static-calls/operation-effects.md):
 
 > Raw: `results/sc-operation-effects-20261010/` (`withdrawn.patch`,
 > `descriptors.cpp`, `descriptors.csv`, `saved-preparation.log`, `compiler.txt`,

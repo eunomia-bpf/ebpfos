@@ -17,7 +17,7 @@ sources and JSON with `valid_module: true`.
 
 The broader storage-layout candidate was withheld: 804 core rows and 67
 hub/update rows were unchanged, with no stock admission or KVM differential.
-The [frozen SC report](https://github.com/eunomia-bpf/ebpfos/blob/fa215f46/experiments/sc-static-calls/STATUS.md)
+The [frozen SC report](https://github.com/eunomia-bpf/ebpfos/blob/fa215f46/archive/experiments/sc-static-calls/STATUS.md)
 keeps that scope separate from the host fixture correction.
 
 ## Root cause

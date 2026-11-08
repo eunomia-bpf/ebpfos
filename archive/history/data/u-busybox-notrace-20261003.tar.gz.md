@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-busybox-notrace-20261003.tar.gz`. Run date 2
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/BUSYBOX-NOTRACE-THUNK.md](../../../experiments/u-imports/BUSYBOX-NOTRACE-THUNK.md):
+From [archive/experiments/u-imports/BUSYBOX-NOTRACE-THUNK.md](../../archive/experiments/u-imports/BUSYBOX-NOTRACE-THUNK.md):
 
 > The focused `rcu_is_watching` closure advanced from preflight failure to a
 > BPF object admitted by the stock verifier in a real four-vCPU KVM guest

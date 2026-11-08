@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-greedy-input-maps-20261014`. Run date 2026-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/GREEDY-INPUT-MAPS-20261014.md](../../../experiments/sc-static-calls/GREEDY-INPUT-MAPS-20261014.md):
+From [archive/experiments/sc-static-calls/GREEDY-INPUT-MAPS-20261014.md](../../archive/experiments/sc-static-calls/GREEDY-INPUT-MAPS-20261014.md):
 
 > The shared unknown-write ledger affects 641 group bodies and remains the
 > leading target-set barrier. No closed set or admission gain is claimed.

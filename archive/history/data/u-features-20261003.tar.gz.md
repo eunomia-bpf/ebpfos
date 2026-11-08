@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-features-20261003.tar.gz`. Run date 2026-10-
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/SECTION-CONVENTIONS-GUEST-FEATURES.md](../../../experiments/u-imports/SECTION-CONVENTIONS-GUEST-FEATURES.md):
+From [archive/experiments/u-imports/SECTION-CONVENTIONS-GUEST-FEATURES.md](../../archive/experiments/u-imports/SECTION-CONVENTIONS-GUEST-FEATURES.md):
 
 > The capture's guest log, bit vector, image hash, and exit code are under
 > `results/u-features-20261003/guest4/`. Its vector is byte-identical to the

@@ -6,6 +6,6 @@ U's [pushed image build and CSV](wk-typed-store-image-5c4c21634.md) queues kerne
 
 The existing sole watcher adopts the newest request after the current full saved-verdict audit. Fresh source compilation uses matching descriptor BTF, numeric KOperation bindings, field authority and verifier context. No old verdict is reused across images. Compiler changes from U and SC are picked up by that next source snapshot; no isolated-rule gain is inferred.
 
-U's [focused per-CPU contracts](../../../experiments/u-imports/percpu-global-contracts-20261011.md) use a separate GCC guest; their required/diagnostic rows and native read differential remain distinct from canonical WK originals. The previously published stock/L1 paired comparison and the current C6 qualified-global limitation remain visible. No original function entry or BusyBox execution is claimed.
+U's [focused per-CPU contracts](../../archive/experiments/u-imports/percpu-global-contracts-20261011.md) use a separate GCC guest; their required/diagnostic rows and native read differential remain distinct from canonical WK originals. The previously published stock/L1 paired comparison and the current C6 qualified-global limitation remain visible. No original function entry or BusyBox execution is claimed.
 
 Only the one-page queue annotation changes. Canonical assets, active intermediates, cache payloads and raw outputs are not removed or copied. The executed host recipe, controller output, queue request, build state and readback are retained compressed.

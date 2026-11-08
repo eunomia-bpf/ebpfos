@@ -24,7 +24,7 @@ Inspect where the loop carries progress and whether retries reload or reset it. 
 
 ## Candidate cleanup cursor, 2026-10-14
 
-The [compiled candidate cleanup/CSVs](../../experiments/rt-component-runtime/native-entry/prepare-analysis.md)
+The [compiled candidate cleanup/CSVs](../archive/experiments/rt-component-runtime/native-entry/prepare-analysis.md)
 repeats the loss of an external counter's bound across a helper call.
 `results/rt-candidate-cleanup-20261014-01/` rejects the append at instruction992
 (3,609 processed); run02 retains that bound but rejects a release-loop reload

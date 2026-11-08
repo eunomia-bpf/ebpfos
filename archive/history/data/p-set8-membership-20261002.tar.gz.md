@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-set8-membership-20261002.tar.gz`. Run date 2
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/import-callable/same-image-set8.md](../../../docs/history/retired-experiments/p-planner/import-callable/same-image-set8.md):
+From [docs/history/retired-archive/experiments/p-planner/import-callable/same-image-set8.md](../../../docs/history/retired-archive/experiments/p-planner/import-callable/same-image-set8.md):
 
 > This same-image result narrows the earlier KVM finding: the guest used a
 > different image and denied all seven direct kfunc calls, while the planner
@@ -20,7 +20,7 @@ From [docs/history/retired-experiments/p-planner/import-callable/same-image-set8
 > ```sh
 > python3 tools/componentizer/plan/btf_set8_membership.py \
 >   --image results/p-planner-20261001/build/vmlinux \
->   --imports experiments/p-planner/import-btf-checks.tsv \
+>   --imports archive/experiments/p-planner/import-btf-checks.tsv \
 >   --out results/p-set8-membership-20261002/provider-set8.tsv
 > ```
 

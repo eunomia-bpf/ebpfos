@@ -20,10 +20,10 @@ current-task field obligation recorded in [memory-model.md](memory-model.md#per-
 | Typed stores, function-scoped authority, nullable reloads, no RCU lifetime escape | Awaiting WK; no gain attributed | Canonical two-level read and source-checked insertion each 64/64 against separate native Linux |
 | Original-area CPU field writes | Scoped `bpf_preempt_disable` admits; WK increase pending | Five families, 5,120 separate-native private record matches |
 
-[Complete matrix, messages and CSV](../../../experiments/u-imports/typed-store-landing-20261010.md).
+[Complete matrix, messages and CSV](../../archive/experiments/u-imports/typed-store-landing-20261010.md).
 Canonical LRU/hlist/rbtree controls retain their actual failures; typed CPU
 storage now uses the original area's typed root and field offsets
-([control and CSVs](../../../experiments/u-imports/percpu-area-effects-20261011.md));
+([control and CSVs](../../archive/experiments/u-imports/percpu-area-effects-20261011.md));
 dynamic producers and construction/publication proofs remain open. Protected
 typed reads can return zero where native faults; valid-object comparisons do
 not resolve that difference. [Retired destination-only controls](../2026-10-10-destination-only-memory-model.md).
@@ -68,7 +68,7 @@ fallback withhold that GEP's nominal type. This includes pointer joins and
 possible real source casts; the optimized evidence does not distinguish
 them. Independent argument and global bindings remain available. No new
 nominal type or field is inferred by this filter. The
-[whole-source comparison and controls](../../experiments/u-imports/wave17-20261027/analysis.md)
+[whole-source comparison and controls](../../archive/experiments/u-imports/wave17-20261027/analysis.md)
 record the conservative losses and distinguish canonical source tables from
 the prepared and terminal tables actually supplied to the loader.
 
@@ -77,7 +77,7 @@ zero supplies positive identity for that child record. Typedefs can name the
 child, but unions, bitfields, arrays, incomplete records and additional members
 do not qualify. The child still needs the ordinary matching BTF layout; this
 neither infers an enclosing object nor supplies pointer trust or bounds. The
-[member-identity controls and whole-source comparison](../../../experiments/u-imports/wave18-20261027/analysis.md)
+[member-identity controls and whole-source comparison](../../archive/experiments/u-imports/wave18-20261027/analysis.md)
 retain arbitrary-cast counterexamples and show that recovered F authority does
 not override differential effects containment.
 
@@ -100,17 +100,17 @@ tiers emitted by the builder describe pre-load preparation, not actual
 verifier reliance or admission. Type-version, context and co-running checks
 remain independent link obligations.
 
-The [F evidence](../../../experiments/u-imports/type-authority-20261026/analysis.md)
+The [F evidence](../../archive/experiments/u-imports/type-authority-20261026/analysis.md)
 contains eight focused KVM load verdicts: exact-field versus same-type scalar
 and typed-pointer cases, forged/partial pointers, and unrelated owners/types.
 No F program executes in that run. The source cases show two expanded
 permissions that the differential contract still refuses. These controls
 are not a whole-image gain or a proof of all store forms. The
-[state review and evidence CSVs](../../experiments/u-imports/loop-state-20261026/analysis.md)
+[state review and evidence CSVs](../../archive/experiments/u-imports/loop-state-20261026/analysis.md)
 map these existing observations to the argument; matched post-A–D whole-image
 admissions and frozen-name binding results remain pending.
 
-The [contained-type continuation and CSVs](../../experiments/u-imports/scope-embeddings-20261026/analysis.md)
+The [contained-type continuation and CSVs](../../archive/experiments/u-imports/scope-embeddings-20261026/analysis.md)
 find two source-written records inside the verifier's per-CPU layout and
 grant two requested spans, retaining every original row and both frozen name
 sets. The exact original objects then reject at the existing per-CPU offset
@@ -120,7 +120,7 @@ admission or whole-image acceptance. Actual C/LLVM controls also show that a
 new field of the contained record can receive F permission while still
 failing the independent differential effects contract.
 
-The [helper and selector continuation](../../experiments/u-imports/helper-closure-20261026/analysis.md)
+The [helper and selector continuation](../../archive/experiments/u-imports/helper-closure-20261026/analysis.md)
 finds that the hrtimer source IR already has separate byte stores and exact
 one-byte permissions. The backend merges them because the existing width
 pass lacks a layout root for the stock per-CPU selector result. An optional
@@ -135,7 +135,7 @@ has different instructions from the saved WK object, so this is a fresh-input
 result, not an exact WK repair or a whole-image gain. Stored-value checks,
 atomic/volatile exclusions and verifier budgets remain unchanged.
 
-The [matched-input continuation](../../../experiments/u-imports/matched-inputs-20261026/analysis.md)
+The [matched-input continuation](../../archive/experiments/u-imports/matched-inputs-20261026/analysis.md)
 replays the original closure and driver placement with the frozen compiler.
 All four controls now match the saved WK ELF objects byte for byte. Width
 retention admits the hrtimer root with original permissions; F alone still

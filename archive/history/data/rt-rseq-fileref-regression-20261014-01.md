@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-rseq-fileref-regression-20261014-01`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/rseq-entry/analysis.md](../../../experiments/rt-component-runtime/rseq-entry/analysis.md):
+From [archive/experiments/rt-component-runtime/rseq-entry/analysis.md](../../archive/experiments/rt-component-runtime/rseq-entry/analysis.md):
 
 > Fresh stateful regression `results/rt-rseq-fileref-regression-20261014-01/`
 > runs separate native/compiled KVM after the loader/importer changes:144

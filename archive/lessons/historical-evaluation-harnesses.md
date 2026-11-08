@@ -30,7 +30,7 @@ Name the timed unit, actual completed work, process membership and included life
 
 ## A changed phase count left an obsolete final marker, 2026-10-16
 
-The [PP late-publication run/CSVs](../../experiments/pp-process-versions/late-analysis.md)
+The [PP late-publication run/CSVs](../archive/experiments/pp-process-versions/late-analysis.md)
 extends a five-phase policy workload to six phases. Both native workers finish
 their split/import checks, but the supervisor still expects the phase-five
 backing-file marker and returns20 (outer controller35). The raw native-only

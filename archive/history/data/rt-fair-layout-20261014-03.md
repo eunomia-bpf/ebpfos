@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-fair-layout-20261014-03`. Run date 2026-10-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/fair-layout-analysis.md](../../../experiments/rt-component-runtime/fair-layout-analysis.md):
+From [archive/experiments/rt-component-runtime/fair-layout-analysis.md](../../archive/experiments/rt-component-runtime/fair-layout-analysis.md):
 
 > Final raw `results/rt-fair-layout-20261014-03/` contains the passing layout
 > pair. Each guest completes 152 requests and 152 calls per original member,

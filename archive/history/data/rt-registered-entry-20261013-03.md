@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-registered-entry-20261013-03`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/registered-entry-analysis.md](../../../experiments/rt-component-runtime/registered-entry-analysis.md):
+From [archive/experiments/rt-component-runtime/registered-entry-analysis.md](../../archive/experiments/rt-component-runtime/registered-entry-analysis.md):
 
 > Final primary pair holds eight
 > entry attempts before they acquire any target. Every resumed attempt selects

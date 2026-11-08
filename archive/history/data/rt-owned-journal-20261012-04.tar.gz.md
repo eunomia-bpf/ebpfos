@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-owned-journal-20261012-04.tar.gz`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/owned-journal-analysis.md](../../../experiments/rt-component-runtime/owned-journal-analysis.md):
+From [archive/experiments/rt-component-runtime/owned-journal-analysis.md](../../archive/experiments/rt-component-runtime/owned-journal-analysis.md):
 
 > `results/rt-owned-journal-20261012-04/` uses the reordered-sample layout: each
 > sample swaps timestamp/value and the parent gains an eight-byte prefix. BTF

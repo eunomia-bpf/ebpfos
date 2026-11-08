@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-storage-rotation-layout-20261013-01`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/storage-rotation-analysis.md](../../../experiments/rt-component-runtime/storage-rotation-analysis.md):
+From [archive/experiments/rt-component-runtime/storage-rotation-analysis.md](../../archive/experiments/rt-component-runtime/storage-rotation-analysis.md):
 
 > Regression raw: `results/rt-storage-rotation-layout-20261013-01/`.
 > Separate native/eBPF guests pass 292 original allocator calls, 11 loads/closes,

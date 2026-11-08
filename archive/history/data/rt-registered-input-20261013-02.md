@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-registered-input-20261013-02`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/registered-handoff-analysis.md](../../../experiments/rt-component-runtime/registered-handoff-analysis.md):
+From [archive/experiments/rt-component-runtime/registered-handoff-analysis.md](../../archive/experiments/rt-component-runtime/registered-handoff-analysis.md):
 
 > The prior published input controls at
 > `results/rt-registered-input-20261013-02/` and

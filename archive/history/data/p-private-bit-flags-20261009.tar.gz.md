@@ -7,7 +7,7 @@ No committed document mentioning this exact run was found. The entry was inspect
 Recorded command/input/tool observations:
 
 - `p-private-bit-flags-20261009/initial-family-command.log`: Traceback (most recent call last):
-- `p-private-bit-flags-20261009/initial-family-command.log`: File "/workspaces/repository/experiments/p-inline-asm/run-family.py", line 146, in <module>
+- `p-private-bit-flags-20261009/initial-family-command.log`: File "/workspaces/repository/archive/experiments/p-inline-asm/run-family.py", line 146, in <module>
 - `p-private-bit-flags-20261009/initial-family-command.log`: command('codegen',['llc-18','-mtriple=bpf','-mcpu=v3','-filetype=obj',build/'lifted.bc','-o',build/'closure.o'])
 
 Observed results (source statements, including failed attempts):

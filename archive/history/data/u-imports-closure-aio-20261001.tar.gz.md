@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-imports-closure-aio-20261001.tar.gz`. Run da
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/P-SCOPED-COMPILE-IN.md](../../../experiments/u-imports/P-SCOPED-COMPILE-IN.md):
+From [archive/experiments/u-imports/P-SCOPED-COMPILE-IN.md](../../archive/experiments/u-imports/P-SCOPED-COMPILE-IN.md):
 
 > The donor count is a static count of **unbound** import edges at this
 > chosen boundary. No native wrapper was bound or called, no compiled export

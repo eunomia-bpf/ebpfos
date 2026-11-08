@@ -27,9 +27,9 @@ Observed results (source statements, including failed attempts):
 
 - `sc-array-index-effects-20261010/reported/docs/lessons/btf-storage-extent.md`: The 2026-10-04–05 [native globals record](../history/toolchain-before-end-state/whole-kernel/NATIVE-GLOBALS.md) and [I global-BTF archive](../history/toolchain-before-end-state/i-indirect-metadata/GLOBAL-VAR-BTF.md) record stock BTF rejections from discarded objects, stale sizes and duplicate CU definitions. A failed private encoder build skipped the patch and produced six DATASEC overlaps, including duplicate `init_uts_ns`. Flexible-array, narrowed scalar and assembly-only storage cases remained separately scoped; compiler identities explicitly include patched pahole.
 - `sc-array-index-effects-20261010/reported/docs/lessons/btf-storage-extent.md`: On 2026-10-10 a minimal SC raw-BTF control failed the compiler's pointer-size
-- `sc-array-index-effects-20261010/reported/experiments/sc-static-calls/STATUS.md`: | Rule | Functions newly admitted | Differential test |
-- `sc-array-index-effects-20261010/reported/experiments/sc-static-calls/STATUS.md`: The array control reproduced an omitted callback effect: an unbounded
-- `sc-array-index-effects-20261010/reported/experiments/sc-static-calls/STATUS.md`: index units pass. In six focused core writers, nine unsafe exclusions reopen:
+- `sc-array-index-effects-20261010/reported/archive/experiments/sc-static-calls/STATUS.md`: | Rule | Functions newly admitted | Differential test |
+- `sc-array-index-effects-20261010/reported/archive/experiments/sc-static-calls/STATUS.md`: The array control reproduced an omitted callback effect: an unbounded
+- `sc-array-index-effects-20261010/reported/archive/experiments/sc-static-calls/STATUS.md`: index units pass. In six focused core writers, nine unsafe exclusions reopen:
 - `sc-array-index-effects-20261010.tar.gz:artifact-counts`: member_bytes=16307813
 - `sc-array-index-effects-20261010.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=33
 - `sc-array-index-effects-20261010.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=1

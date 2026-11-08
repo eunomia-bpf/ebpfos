@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-hrtimer-layout-20261014-06`. Run date 2026-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/hrtimer-layout-analysis.md](../../../experiments/rt-component-runtime/hrtimer-layout-analysis.md):
+From [archive/experiments/rt-component-runtime/hrtimer-layout-analysis.md](../../archive/experiments/rt-component-runtime/hrtimer-layout-analysis.md):
 
 > Compressed raw: `results/rt-hrtimer-layout-20261014-06/`. Four-vCPU, 1-GiB
 > owned KVM guests run native Linux code and compiled eBPF separately, with 128

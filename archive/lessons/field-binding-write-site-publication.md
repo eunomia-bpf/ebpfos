@@ -4,7 +4,7 @@ A report can preserve an aggregate unresolved-write count while omitting the ind
 
 ## What happened
 
-On 2026-10-10 [7188b6d4](https://github.com/eunomia-bpf/ebpfos/commit/7188b6d4) records WK `035509` retaining static and field binding reports, but the field publication contains only counts for 19,377 unassociated writes. APIC and clock targets remain open; counts alone cannot identify the writers. The C++ pass now publishes its existing unassociated rows, field unknown reasons and NULL possibility. [The analysis](../../experiments/sc-static-calls/write-sites.md), [three-control CSV](../../experiments/sc-static-calls/field-write-sites-20261010.csv) and [WK count extract](../../experiments/sc-static-calls/field-write-sites-WK-20261010.csv) retain the scope.
+On 2026-10-10 [7188b6d4](https://github.com/eunomia-bpf/ebpfos/commit/7188b6d4) records WK `035509` retaining static and field binding reports, but the field publication contains only counts for 19,377 unassociated writes. APIC and clock targets remain open; counts alone cannot identify the writers. The C++ pass now publishes its existing unassociated rows, field unknown reasons and NULL possibility. [The analysis](../archive/experiments/sc-static-calls/write-sites.md), [three-control CSV](../archive/experiments/sc-static-calls/field-write-sites-20261010.csv) and [WK count extract](../archive/experiments/sc-static-calls/field-write-sites-WK-20261010.csv) retain the scope.
 
 Three existing host compiler controls reproduce discovery's exact write rows (0/2/1), reproduce reason counts and emit byte-identical IR with reporting enabled or disabled. Raw `results/sc-field-write-sites-20261010.tar.gz` retains frozen source, IR/BTF/reports, commands and the initial assertion failure. No target-set or dispatch decision changes, no KVM control runs and no admission gain is measured. This lane did not rerun those checks.
 
@@ -24,14 +24,14 @@ Counts are compact but cannot locate a writer. Reanalyzing older IR costs work a
 
 Compare discovery rows with the published report, including unassociated stores, unknown reasons and possible NULL. Check that reporting preserves emitted IR. Before proposing a target-set repair, locate the actual writers behind the aggregate count and keep later unresolved barriers visible.
 
-The [protected-CALL control/CSV](../../experiments/sc-static-calls/PROTECTED-CALL-EFFECTS-20261012.md)
+The [protected-CALL control/CSV](../archive/experiments/sc-static-calls/PROTECTED-CALL-EFFECTS-20261012.md)
 initially requested registration rows with `recordFlows=false`, so the rows
 were absent by construction. The corrected control enables reporting and
 reads `probe_registration_sites`; its failed check and correction remain in
 `results/sc-protected-call-effects-20261012T052111Z.tar.gz`. Reporting mode is
 separate from effect discovery and must be enabled when checking published rows.
 
-The [update-key field recurrence/CSV](../../experiments/sc-static-calls/UPDATE-KEY-FIELDS-20261012.md)
+The [update-key field recurrence/CSV](../archive/experiments/sc-static-calls/UPDATE-KEY-FIELDS-20261012.md)
 finds four APIC-blocking updates with the same `key_memory_flow` reason but
 two different native storage fields. The existing key walk now records those
 field identities even in compact reporting mode. The three-body pair preserves
@@ -46,7 +46,7 @@ finite value domain or write authority. Raw:
 ## Producer statements and publication order
 
 WK `110731` retains uncertain writer sites but drops the initializer/store/copy
-statements behind each nominal field. The scoped [producer-site follow-up](../../experiments/sc-static-calls/PRODUCER-SITES-20261010.md)
+statements behind each nominal field. The scoped [producer-site follow-up](../archive/experiments/sc-static-calls/PRODUCER-SITES-20261010.md)
 therefore freezes those statements before lowering mutates or erases their values.
 Three existing controls retain 28 producer rows without changing target-set or
 representation decisions. Raw `results/sc-producer-sites-20261010.tar.gz` retains

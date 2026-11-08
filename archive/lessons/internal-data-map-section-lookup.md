@@ -19,7 +19,7 @@ libbpf source and the actual linked-library KVM run.
 
 ## Root cause
 
-The [October 12 RT reference test](../../experiments/rt-component-runtime/reference-analysis.md)
+The [October 12 RT reference test](../archive/experiments/rt-component-runtime/reference-analysis.md)
 retains another lookup failure in `results/rt-program-references-20261012-01/`
 and `-02/`. The initial allocator component admits, but preparation of its
 replacement leaves the controller's name-based map search with fd −1 even
@@ -35,7 +35,7 @@ source calls, including held old entries. No map lease or verifier rule changes.
 
 The controller guessed the generated prefix instead of using the API's internal-section lookup. The actual admitted map name was shorter than the guessed name; successful loading did not repair that host lookup.
 
-The October 13 [CPU-local runtime handover](../../experiments/rt-component-runtime/percpu-runtime-analysis.md)
+The October 13 [CPU-local runtime handover](../archive/experiments/rt-component-runtime/percpu-runtime-analysis.md)
 repeats this during the next manager preparation. Runs
 `results/rt-percpu-runtime-20261013-01/` and `-02/` complete one actual manager
 replacement and 20 source entries in the native guest, then exit 20 before

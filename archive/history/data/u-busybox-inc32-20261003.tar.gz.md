@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-busybox-inc32-20261003.tar.gz`. Run date 202
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/BUSYBOX-PERCPU-INC32.md](../../../experiments/u-imports/BUSYBOX-PERCPU-INC32.md):
+From [archive/experiments/u-imports/BUSYBOX-PERCPU-INC32.md](../../archive/experiments/u-imports/BUSYBOX-PERCPU-INC32.md):
 
 > `clang++` built the LLVM 18.1.3 plugin, and `opt-18` verified extracted
 > `path_get` IR with the inline asm replaced by helper 154 and `atomicrmw add`.

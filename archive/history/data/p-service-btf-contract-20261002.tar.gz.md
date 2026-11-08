@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-service-btf-contract-20261002.tar.gz`. Run d
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/effect-classification/service-btf-contract.md](../../../docs/history/retired-experiments/p-planner/effect-classification/service-btf-contract.md):
+From [docs/history/retired-archive/experiments/p-planner/effect-classification/service-btf-contract.md](../../../docs/history/retired-archive/experiments/p-planner/effect-classification/service-btf-contract.md):
 
 > The contract was regenerated from the saved in-Kbuild records, matching
 > `vmlinux`, object DWARF, and service audit reports. Removing only the 114 new

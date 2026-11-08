@@ -13,7 +13,7 @@ The other clock targets retain assembly, callee or external-data barriers;
 The 8,923/8,918 overlapping hub counts therefore supply priorities, not
 predicted admissions. Both target sets remain open to unknown source effects.
 Evidence: `results/sc-hub-verdicts-20261010.tar.gz`, `verdicts.json`, `hubs.json`
-and `checks.json`; [SC priority](../../experiments/sc-static-calls/PRIORITY.md).
+and `checks.json`; [SC priority](../archive/experiments/sc-static-calls/PRIORITY.md).
 
 ## Root cause
 

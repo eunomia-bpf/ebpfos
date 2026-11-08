@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-wait-order-20261002.tar.gz`. Run date 2026-1
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/effect-classification/wait-handoff.md](../../../docs/history/retired-experiments/p-planner/effect-classification/wait-handoff.md):
+From [docs/history/retired-archive/experiments/p-planner/effect-classification/wait-handoff.md](../../../docs/history/retired-archive/experiments/p-planner/effect-classification/wait-handoff.md):
 
 > The follow-up planner pass retains each relevant E2 IR call record for this
 > same-build provider. Its listing has `spin_unlock_irq` at

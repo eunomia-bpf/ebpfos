@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-imports-unused-entry-20261002.tar.gz`. Run d
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/P-UNUSED-ENTRY-ADMISSION.md](../../../experiments/u-imports/P-UNUSED-ENTRY-ADMISSION.md):
+From [archive/experiments/u-imports/P-UNUSED-ENTRY-ADMISSION.md](../../archive/experiments/u-imports/P-UNUSED-ENTRY-ADMISSION.md):
 
 > The wrapper was compiled with Clang 18.1.3 (`-target bpf -fshort-wchar -O0`),
 > linked to P's `pre-abi.ll.gz`, and lowered with LLVM 18.1.3 `llc -mcpu=v3`.

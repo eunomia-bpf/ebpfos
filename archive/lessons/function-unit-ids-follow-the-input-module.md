@@ -120,9 +120,9 @@ The [MOV CFG recovery](../history/data/p-mov-cfg-20261009.tar.gz.md) preserves a
 
 ## Compilation-checkpoint denominator, 2026-10-13
 
-SC's [current ranking/CSV](../../experiments/sc-static-calls/TARGET-BARRIERS-COMPILATION-20261013.md) initially joins all 21,626 prepared compilation rows against the original denominator of 20,965; the assertion stops the report. Reading WK's original named inventory excludes 661 generated/native entries and reproduces its 18,435 compiled originals. Ten reverse traversals agree; the completed-run reader remains byte-identical. Prepared inventory IDs and rows do not define the original cohort, and compilation supplies no admission verdict. Raw: `results/sc-target-checkpoint-20261013/`.
+SC's [current ranking/CSV](../archive/experiments/sc-static-calls/TARGET-BARRIERS-COMPILATION-20261013.md) initially joins all 21,626 prepared compilation rows against the original denominator of 20,965; the assertion stops the report. Reading WK's original named inventory excludes 661 generated/native entries and reproduces its 18,435 compiled originals. Ten reverse traversals agree; the completed-run reader remains byte-identical. Prepared inventory IDs and rows do not define the original cohort, and compilation supplies no admission verdict. Raw: `results/sc-target-checkpoint-20261013/`.
 
-The [October26 U compiler-class report/CSVs](../experiments/u-imports/direct-compiler-20261026/analysis.md)
+The [October26 U compiler-class report/CSVs](../archive/experiments/u-imports/direct-compiler-20261026/analysis.md)
 repeats the same denominator problem: `source-functions.tsv.gz` contains all
 21,594 prepared functions, including 629 generated helpers. The checkpoint
 count check stops the first report before publication. Reading the canonical
@@ -131,7 +131,7 @@ the 487 compiled helpers remain separate. The failed report receipt and the
 retained original inventory are under `results/u-direct-compiler-20261026/`.
 This is a host reporting repair, with no new compilation or admission.
 
-The [later 864-program U snapshot/CSVs](../experiments/u-imports/ready-wave03-20261026/analysis.md)
+The [later 864-program U snapshot/CSVs](../archive/experiments/u-imports/ready-wave03-20261026/analysis.md)
 contains four prepared-only functions absent from the original E/F source
 inventories. Its all-original assertion stops the first projection. The final
 report measures 860 source names and leaves the other four explicitly
@@ -141,7 +141,7 @@ Raw: `results/u-ready-wave03-20261026/{initial-source-join.json,prepared-only.js
 
 ## Component export positions are not function identities, 2026-10-16
 
-The [PP export-order run](../../experiments/pp-process-versions/exports-analysis.md)
+The [PP export-order run](../archive/experiments/pp-process-versions/exports-analysis.md)
 finds the same positional assumption in a runtime consumer. A valid two-export
 view publishes, but all five object/measurement consumers refuse its memory
 policy when an unchanged scheduler export precedes it. Conflicting duplicate

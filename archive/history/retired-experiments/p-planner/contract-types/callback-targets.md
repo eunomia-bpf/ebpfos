@@ -12,7 +12,7 @@ The full four-target rerun screened 337 candidates. Its cut, coverage, and
 BTF tables are byte-identical to the previous run. Removing the new target
 evidence and the updated validation description makes the entire generated
 contract structurally identical to the previous one. The emitted contract is
-`experiments/p-planner/contract.yaml`; raw audit and run output are under
+`archive/experiments/p-planner/contract.yaml`; raw audit and run output are under
 `results/p-callback-contract-20261002/`.
 
 The check compares printed definitions of direct callback targets and one

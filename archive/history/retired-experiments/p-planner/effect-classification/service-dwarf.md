@@ -17,7 +17,7 @@ was made. Raw per-pair and per-cut site counts are under
 
 ```sh
 python3 tools/componentizer/plan/service_dwarf_compare.py \
-  --contract experiments/p-planner/contract.yaml \
+  --contract archive/experiments/p-planner/contract.yaml \
   --ir results/p-planner-20261001/ir \
   --inventory results/p-planner-20261001/inventory \
   --build results/p-planner-20261001/build \

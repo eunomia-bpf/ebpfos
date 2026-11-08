@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-service-btf-20261002.tar.gz`. Run date 2026-
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/effect-classification/service-btf.md](../../../docs/history/retired-experiments/p-planner/effect-classification/service-btf.md):
+From [docs/history/retired-archive/experiments/p-planner/effect-classification/service-btf.md](../../../docs/history/retired-archive/experiments/p-planner/effect-classification/service-btf.md):
 
 > The BTF match is only an opaque-pointer ABI check. Static set8 absence is
 > evidence against direct built-in kfunc binding of these native names in this

@@ -5,7 +5,7 @@ Reviewed 2026-10-10 from `results/u-dynptr-range-closures-20261007.tar.gz`; name
 ## Scope
 
 Retained u dynptr range closures 20261007 experiment output.
-Original experiment context: [2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md), [CLONE-WRITE-CLOSURES.md](../../../experiments/u-imports/CLONE-WRITE-CLOSURES.md).
+Original experiment context: [2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md), [CLONE-WRITE-CLOSURES.md](../../archive/experiments/u-imports/CLONE-WRITE-CLOSURES.md).
 
 Recorded invocation/tool observation (`u-dynptr-range-closures-20261007/final/compiler.log`):
 

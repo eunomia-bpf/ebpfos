@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-nested-source-loops-20261014`. Run date 2026
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/nested-source-loops-20261014/analysis.md](../../../experiments/u-imports/nested-source-loops-20261014/analysis.md):
+From [archive/experiments/u-imports/nested-source-loops-20261014/analysis.md](../../archive/experiments/u-imports/nested-source-loops-20261014/analysis.md):
 
 > `rb_next`, `rb_prev`, `m_next` and `perf_event_groups_next` now admit with their
 > real compiled callees. Both arms retain every preceding complete admission in

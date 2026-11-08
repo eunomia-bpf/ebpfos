@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-null-pointer-paths-20261012T042833Z.tar.gz`
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/NULL-POINTER-PATHS-20261012.md](../../../experiments/sc-static-calls/NULL-POINTER-PATHS-20261012.md):
+From [archive/experiments/sc-static-calls/NULL-POINTER-PATHS-20261012.md](../../archive/experiments/sc-static-calls/NULL-POINTER-PATHS-20261012.md):
 
 > Scoped key CSV,
 > current priority and ranking CSVs.

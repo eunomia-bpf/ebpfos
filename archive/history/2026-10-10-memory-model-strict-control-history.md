@@ -88,10 +88,10 @@ messages omit the common `pointer store:` prefix.
 | Current-task slot load then dereference | Reject, 4: `R1 invalid mem access 'scalar'` |
 | Scalar `cpu_number` / `this_cpu_off` read / write | Reads admit, 4; writes reject, 3: `R0 cannot write into rdonly_mem` |
 
-[Full CSV](../../experiments/u-imports/typed-store-modeled-lifetime-20261010.csv),
-[identities, source and raw evidence](../../experiments/u-imports/typed-store-modeled-lifetime-20261010.md).
+[Full CSV](../archive/experiments/u-imports/typed-store-modeled-lifetime-20261010.csv),
+[identities, source and raw evidence](../archive/experiments/u-imports/typed-store-modeled-lifetime-20261010.md).
 The initial wrong-NULL counterexample and the overconservative retry remain
-[historical evidence](../../experiments/u-imports/typed-store-read-facts-20261010.md).
+[historical evidence](../archive/experiments/u-imports/typed-store-read-facts-20261010.md).
 
 ## Source-view follow-up and decisive stop
 
@@ -133,9 +133,9 @@ proof obligations and never act as unchecked assumptions. The approved ordinary-
 assumption alone is not evidence that arbitrary admitted bytecode can safely
 write through an ordinary walked pointer. No alternate representation,
 read-trust waiver or narrow binding is adopted. [Follow-up CSV and exact
-messages](../../experiments/u-imports/typed-store-source-views-20261010.csv),
-[execution/identities/raw](../../experiments/u-imports/typed-store-source-views-20261010.md),
-[64 LRU differential pairs](../../experiments/u-imports/typed-store-lru-differential-20261010.csv).
+messages](../archive/experiments/u-imports/typed-store-source-views-20261010.csv),
+[execution/identities/raw](../archive/experiments/u-imports/typed-store-source-views-20261010.md),
+[64 LRU differential pairs](../archive/experiments/u-imports/typed-store-lru-differential-20261010.csv).
 
 Current-task slots, scalar per-CPU writes and whole-DATASEC typing remain open.
 Epoch changes must quiesce affected users and migrate/publish compatible code
@@ -164,14 +164,14 @@ hlist delete has unresolved `kfree`, **no verifier verdict**. Rbtree insert/eras
 reject (9/16), `R3/R4 invalid mem access 'scalar'` from integer parent addresses.
 Per-CPU struct read/write admit (4/5); actual current-task slot still loads a
 scalar. Trusted loaded-global argument now rejects; the untrusted chain admits.
-[All verifier messages, identities and remaining general obligations](../../experiments/u-imports/typed-store-nullable-destination-20261010.md),
-[CSV](../../experiments/u-imports/typed-store-nullable-destination-20261010.csv).
+[All verifier messages, identities and remaining general obligations](../archive/experiments/u-imports/typed-store-nullable-destination-20261010.md),
+[CSV](../archive/experiments/u-imports/typed-store-nullable-destination-20261010.csv).
 The corrective choice is checked image-wide facts and construction/publication
 state, rather than assuming non-null list links or inserting guards. The generic
 kernel rule and compiler rollout continue; this conservative retry alone does
 not complete either, and the private fixture must not land in L1.
 
-The [C++ all-writer accounting](../../experiments/u-imports/pointer-field-facts-20261010.md)
+The [C++ all-writer accounting](../archive/experiments/u-imports/pointer-field-facts-20261010.md)
 visits all 20,965 canonical functions without compiling/loading a second batch.
 It records 2,824 resolved pointer-field slots and conservatively preserves
 nullable facts for unresolved aliases/assembly, partial/bulk writes and initializers.
@@ -185,7 +185,7 @@ current compiler output promotes no read. Work continues on that generic model.
 Historical scope before original-area migration; zero annotations applies to
 these earlier controls, not the current rule.
 
-[Compiler object readers](../../experiments/u-imports/typed-object-arguments-20261011.md)
+[Compiler object readers](../archive/experiments/u-imports/typed-object-arguments-20261011.md)
 now emit stock untrusted BTF argument contracts for source read-only,
 scalar-returning globals with matching accessed layouts. Canonical read:
 17 instructions, 64/64 separate native matches; loaded task pointer into global
@@ -194,10 +194,10 @@ candidate rejects at its caller. Typed writer producers, pointer exports and
 CPU storage now follows the original-symbol rule below. Writer producers and
 pointer exports remain open; no non-null/ownership fact or annotation is added.
 
-[Original-symbol CPU lowering](../../experiments/u-imports/percpu-symbols-20261011.md),
+[Original-symbol CPU lowering](../archive/experiments/u-imports/percpu-symbols-20261011.md),
 kernel **`0a490e24d`**: KVM admits five valid producer/read/write cases and
 rejects six malformed-origin, bounds, nullable-destination or wrong-value
-cases ([each verifier message](../../experiments/u-imports/percpu-symbols-20261011-verdicts.csv)).
+cases ([each verifier message](../archive/experiments/u-imports/percpu-symbols-20261011-verdicts.csv)).
 Direct reads remain single GS instructions; explicit selection preserves its
 source point. Canonical RCU global admits (23 processed instructions);
 compiler-emitted current-task/source `task_prio` matches 5/5 separate native
@@ -208,7 +208,7 @@ pointer`; authority assigned only to the caller still rejects `field authority
 missing for func#1`. Neither write executes. Shared deltas, remote/allocation
 producers and remaining GS RMW/cmpxchg remain open; no WK gain claimed.
 
-[Immediate GS stores](../../experiments/u-imports/percpu-stores-20261011.md)
+[Immediate GS stores](../archive/experiments/u-imports/percpu-stores-20261011.md)
 reuse that same field table and generic stored-value check: four widths and
 NULL admit; missing/another-global authority, scalar pointer poison, invalid
 origins/bounds, malformed immediates and NULL-reload destinations reject.
@@ -216,16 +216,16 @@ The separately executed instruction-family source matches 1,024 native record
 effects; its canonical core caller emits, with WK admission still pending.
 Annotation count remains **0**; no field is promoted to non-null.
 
-[Register GS stores](../../experiments/u-imports/percpu-register-stores-20261011.md),
+[Register GS stores](../archive/experiments/u-imports/percpu-register-stores-20261011.md),
 kernel **9aa2fda47**, preserve the actual input type through selection in
 explicitly clobbered r6. KVM admits six cases and rejects twelve; the
-[verdicts](../../experiments/u-imports/percpu-register-stores-20261011-verdicts.csv)
+[verdicts](../archive/experiments/u-imports/percpu-register-stores-20261011-verdicts.csv)
 retain every message. The source global's unchecked nullable IO rejected;
 an explicit diagnostic source check repairs it. Its 1,024 separately executed
 native records match; canonical `cr4_init` only emits so far. No pointer fact
 or annotation is added; whole-image gain remains pending.
 
-[Proof/native scratch repair](../../experiments/u-imports/locked-bits-20261011.md),
+[Proof/native scratch repair](../archive/experiments/u-imports/locked-bits-20261011.md),
 kernel **545b245f4**: local and locked bit operations now clear their scratch
 register in both proof and native emission. An LLVM clobber alone left a
 different verified value; both initialized-stack counterexamples returned
@@ -233,7 +233,7 @@ different verified value; both initialized-stack counterexamples returned
 required refusals; 1,024 separate-native source effects match. No pointer fact,
 lifetime promotion or annotation is added.
 
-[GS arithmetic and write footprints](../../experiments/u-imports/percpu-arithmetic-20261011.md),
+[GS arithmetic and write footprints](../archive/experiments/u-imports/percpu-arithmetic-20261011.md),
 kernel **e87ba7d05**: 24 valid forms / 10 refusals, two canonical accounting
 globals admitted, 1,024 separate-native records. Vector u64 lanes and source
 constant joins retain destination authority; no stored-value, lifetime or

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-cpu-producer-writers-20261011.tar.gz`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/percpu-producer-writers-20261011.md](../../../experiments/u-imports/percpu-producer-writers-20261011.md):
+From [archive/experiments/u-imports/percpu-producer-writers-20261011.md](../../archive/experiments/u-imports/percpu-producer-writers-20261011.md):
 
 > Raw `results/u-cpu-producer-writers-20261011/` retains all commands, the exact
 > query source, canonical identities, original kernel source and complete query.

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-busybox-prune-20261003.tar.gz`. Run date 202
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/BUSYBOX-PRUNE-DEFAULT.md](../../../experiments/u-imports/BUSYBOX-PRUNE-DEFAULT.md):
+From [archive/experiments/u-imports/BUSYBOX-PRUNE-DEFAULT.md](../../archive/experiments/u-imports/BUSYBOX-PRUNE-DEFAULT.md):
 
 > Raw coverage, source snapshots, BPF objects, and guest logs:
 > `results/u-busybox-prune-20261003/full/`; saved control:

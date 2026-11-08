@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-load-authority-20261011.tar.gz`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/load-authority-20261011.md](../../../experiments/u-imports/load-authority-20261011.md):
+From [archive/experiments/u-imports/load-authority-20261011.md](../../archive/experiments/u-imports/load-authority-20261011.md):
 
 > Raw: `results/u-load-authority-20261011/` (host controls, three focused matrix
 > replays and one clean-L1 loader guest). Canonical IR/BTF/images were referenced

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-formal-span-domains-20261015`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/FORMAL-STORAGE-20261015.md](../../../experiments/sc-static-calls/FORMAL-STORAGE-20261015.md):
+From [archive/experiments/sc-static-calls/FORMAL-STORAGE-20261015.md](../../archive/experiments/sc-static-calls/FORMAL-STORAGE-20261015.md):
 
 > Baseline fails the new positive; candidate passes44 parent controls and the full
 > object-type suite. Complete group/input comparison and failures.

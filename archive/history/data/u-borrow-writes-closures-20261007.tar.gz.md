@@ -5,7 +5,7 @@ Reviewed 2026-10-10 from `results/u-borrow-writes-closures-20261007.tar.gz`; nam
 ## Scope
 
 Retained u borrow writes closures 20261007 experiment output.
-Original experiment context: [2026-10-06-transitional-removal.md](../../../docs/history/2026-10-06-transitional-removal.md), [2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md), [BORROW-WRITE-CLOSURES.md](../../../experiments/u-imports/BORROW-WRITE-CLOSURES.md).
+Original experiment context: [2026-10-06-transitional-removal.md](../../../docs/history/2026-10-06-transitional-removal.md), [2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md), [BORROW-WRITE-CLOSURES.md](../../archive/experiments/u-imports/BORROW-WRITE-CLOSURES.md).
 
 Recorded invocation/tool observation (`u-borrow-writes-closures-20261007/final/compiler.log`):
 

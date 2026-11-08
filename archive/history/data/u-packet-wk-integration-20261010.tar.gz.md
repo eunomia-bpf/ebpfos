@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-packet-wk-integration-20261010.tar.gz`. Run 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/STATUS.md](../../../experiments/u-imports/STATUS.md):
+From [archive/experiments/u-imports/STATUS.md](../../archive/experiments/u-imports/STATUS.md):
 
 > Packet integration: WK trial `033216` retained old packet SHA `c9720afb`; it does not test the repair. Scoped replay with `035509`’s recipe and rebuilt SHA `32997c40` emits both (384/80-byte stack). Two-row diagnostic extract; commands/identities/logs: `results/u-packet-wk-integration-20261010.tar.gz`, retained `summary.json`. Completed WK independently confirms **221/1,061 emitted instructions**; unresolved `__trace_define_field` / `arch_irq_stat_cpu` prevent named-body verification. Subtraction/SHA rules postdate that frozen round; next WK snapshot pending.
 

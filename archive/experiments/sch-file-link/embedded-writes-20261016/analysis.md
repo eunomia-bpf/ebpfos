@@ -54,7 +54,7 @@ P/SC: the four packet joins are cleared; prior native packet/opaque-interface
 refusals remain. U/V: `yield_task_fair` reaches a non-writable task through RCU;
 `can_migrate_task`'s load test receives map storage where a kernel object is
 required. RT: pointer-return entries remain unsupported. Core's earlier
-[remaining boundaries](../../../../experiments/sch-file-link/nonnull-fields-20261016/analysis.md) retain their
+[remaining boundaries](../nonnull-fields-20261016/analysis.md) retain their
 actual refusals; this step fabricates no authority or caller contract.
 Compilation columns reuse WK's preceding807/827 census, not new SCH runs.
 The function CSV marks the fresh five-source and278-offer guest scope.

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sch-stack-reference-20261016-10`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sch-file-link/late-cpu-nulls-20261016/analysis.md](../../../experiments/sch-file-link/late-cpu-nulls-20261016/analysis.md):
+From [archive/experiments/sch-file-link/late-cpu-nulls-20261016/analysis.md](../../archive/experiments/sch-file-link/late-cpu-nulls-20261016/analysis.md):
 
 > All six verdicts, object hashes and raw messages. **Zero complete graph admissions, zero new links, zero entry-eligible arrivals.** RT has no newly verified graph to install from this rule. Fourteen actual loader attempts include eight full-log ENOSPC retries; those retries are capture attempts, not extra functions or admissions. Every receipt. Raw `results/sch-stack-reference-20261016-10/kvm-paired/` contains the serial stream, original completed loader records and full verifier logs.
 

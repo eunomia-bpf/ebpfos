@@ -4,7 +4,7 @@ Archived on 2026-10-10. These are historical snapshots; current work follows [th
 
 <a id="asm-lifter-mc-table"></a>
 
-## Original report: `experiments/p-planner/ASM-LIFTER-MC-TABLE.md`
+## Original report: `archive/experiments/p-planner/ASM-LIFTER-MC-TABLE.md`
 
 <a id="asm-lifter-mc-table-mc-form-classification-2026-10-03"></a>
 # MC form classification (2026-10-03)
@@ -428,7 +428,7 @@ compiled and admitted movement is **unknown**.
 
 <a id="gs-load"></a>
 
-## Original report: `experiments/p-planner/GS-LOAD.md`
+## Original report: `archive/experiments/p-planner/GS-LOAD.md`
 
 <a id="gs-load-mc-per-cpu-scalar-load-2026-10-04"></a>
 # MC per-CPU scalar load (2026-10-04)
@@ -501,7 +501,7 @@ templates remain U's work. Full names and less frequent rows are in
 
 <a id="irq-cfg"></a>
 
-## Original report: `experiments/p-planner/IRQ-CFG.md`
+## Original report: `archive/experiments/p-planner/IRQ-CFG.md`
 
 <a id="irq-cfg-mc-bound-irq-regions-with-conditional-work"></a>
 # MC-bound IRQ regions with conditional work
@@ -580,7 +580,7 @@ Control: `results/m2-unified-e8e-5d580-20261006.tar.gz` and its retained objects
 
 <a id="parser-lifetime"></a>
 
-## Original report: `experiments/p-planner/PARSER-LIFETIME.md`
+## Original report: `archive/experiments/p-planner/PARSER-LIFETIME.md`
 
 <a id="parser-lifetime-mc-symbol-lifetime-repair-2026-10-06"></a>
 # MC symbol lifetime repair (2026-10-06)
@@ -667,7 +667,7 @@ Large IR/images remain in canonical storage. P retains one active build tree.
 
 <a id="stack-calls"></a>
 
-## Original report: `experiments/p-planner/STACK-CALLS.md`
+## Original report: `archive/experiments/p-planner/STACK-CALLS.md`
 
 <a id="stack-calls-mc-assembly-call-abi-2026-10-06"></a>
 # MC assembly CALL ABI (2026-10-06)
@@ -784,7 +784,7 @@ on L1's typed authority and re-entry contract.
 
 <a id="string-stores"></a>
 
-## Original report: `experiments/p-planner/STRING-STORES.md`
+## Original report: `archive/experiments/p-planner/STRING-STORES.md`
 
 <a id="string-stores-mc-string-stores-2026-10-06"></a>
 # MC string stores (2026-10-06)
@@ -897,11 +897,11 @@ Existing readonly snapshots cannot supply that authority. Some other bounds
 failures occur before a loop; splitting the loop cannot repair those accesses.
 No fabricated trusted pointer, clamped native input, or fake return is added.
 The earlier assigned 109 terminal cases were store/atomic access denials,
-not missing exits; see [TERMINAL-ENDPOINTS.md](../../experiments/p-planner/TERMINAL-ENDPOINTS.md).
+not missing exits; see [TERMINAL-ENDPOINTS.md](../archive/experiments/p-planner/TERMINAL-ENDPOINTS.md).
 
 <a id="user-read"></a>
 
-## Original report: `experiments/p-planner/USER-READ.md`
+## Original report: `archive/experiments/p-planner/USER-READ.md`
 
 <a id="user-read-mc-user-read-call-lifting-2026-10-04"></a>
 # MC user-read call lifting (2026-10-04)
@@ -965,7 +965,7 @@ in that selected route.
 
 <a id="boundary-summary"></a>
 
-## Original report: `experiments/p-planner/boundary-summary.md`
+## Original report: `archive/experiments/p-planner/boundary-summary.md`
 
 <a id="boundary-summary-lane-p-boundary-planner-2026-10-02"></a>
 # Lane P boundary planner, 2026-10-02
@@ -999,7 +999,7 @@ Raw planner output: `results/p-planner-cross-tu-20261002/combined-plan/` (untrac
 
 <a id="irq-regions"></a>
 
-## Original report: `experiments/p-planner/irq-regions.md`
+## Original report: `archive/experiments/p-planner/irq-regions.md`
 
 <a id="irq-regions-opcode-bound-local-irq-regions-2026-10-06"></a>
 # Opcode-bound local IRQ regions (2026-10-06)
@@ -1085,7 +1085,7 @@ it does not establish verification or a new execution gain.
 
 <a id="loop-graph-steps"></a>
 
-## Original report: `experiments/p-planner/loop-graph-steps.md`
+## Original report: `archive/experiments/p-planner/loop-graph-steps.md`
 
 <a id="loop-graph-steps-continuations-for-nested-loops-and-read-only-pointer-walks"></a>
 # Continuations for nested loops and read-only pointer walks
@@ -1220,7 +1220,7 @@ verifier-limit changes, kernel builds or bytecode repairs are used in this step.
 
 <a id="loop-inner-iterators"></a>
 
-## Original report: `experiments/p-planner/loop-inner-iterators.md`
+## Original report: `archive/experiments/p-planner/loop-inner-iterators.md`
 
 <a id="loop-inner-iterators-bounded-inner-loops-2026-10-05"></a>
 # Bounded inner loops (2026-10-05)
@@ -1309,7 +1309,7 @@ generators were neither restored nor called.
 
 <a id="loop-iterator-range"></a>
 
-## Original report: `experiments/p-planner/loop-iterator-range.md`
+## Original report: `archive/experiments/p-planner/loop-iterator-range.md`
 
 <a id="loop-iterator-range-numeric-iterator-ranges-2026-10-05"></a>
 # Numeric iterator ranges (2026-10-05)
@@ -1392,7 +1392,7 @@ results; completed guest/function outputs and superseded P objects are retired.
 
 <a id="x86-bit-test"></a>
 
-## Original report: `experiments/p-planner/x86-bit-test.md`
+## Original report: `archive/experiments/p-planner/x86-bit-test.md`
 
 <a id="x86-bit-test-memory-bit-test-instruction-lifting-2026-10-05"></a>
 # Memory bit-test instruction lifting (2026-10-05)
@@ -1526,7 +1526,7 @@ product Python generators are neither restored nor called.
 
 <a id="x86-dynamic-gs"></a>
 
-## Original report: `experiments/p-planner/x86-dynamic-gs.md`
+## Original report: `archive/experiments/p-planner/x86-dynamic-gs.md`
 
 <a id="x86-dynamic-gs-dynamic-per-cpu-mov-operands-2026-10-05"></a>
 # Dynamic per-CPU MOV operands (2026-10-05)
@@ -1640,7 +1640,7 @@ active P build directory after verification; older P build outputs are retired.
 
 <a id="x86-narrow-move"></a>
 
-## Original report: `experiments/p-planner/x86-narrow-move.md`
+## Original report: `archive/experiments/p-planner/x86-narrow-move.md`
 
 <a id="x86-narrow-move-byte-and-word-memory-mov-lifting-2026-10-05"></a>
 # Byte and word memory MOV lifting (2026-10-05)
@@ -1749,7 +1749,7 @@ are retired after measurement. One P kernel fixture build variant is retained.
 
 <a id="x86-tied-move"></a>
 
-## Original report: `experiments/p-planner/x86-tied-move.md`
+## Original report: `archive/experiments/p-planner/x86-tied-move.md`
 
 <a id="x86-tied-move-memory-mov-with-a-tied-register-output-2026-10-05"></a>
 # Memory MOV with a tied register output (2026-10-05)

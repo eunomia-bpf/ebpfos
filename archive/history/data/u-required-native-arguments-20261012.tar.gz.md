@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-required-native-arguments-20261012.tar.gz`. 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/priority-memory-obligations-20261012.md](../../../experiments/u-imports/priority-memory-obligations-20261012.md):
+From [archive/experiments/u-imports/priority-memory-obligations-20261012.md](../../archive/experiments/u-imports/priority-memory-obligations-20261012.md):
 
 > Raw: `results/u-required-native-arguments-20261012/`, compressed diagnostic
 > program sources, three signature queries and two recursive layout comparisons.

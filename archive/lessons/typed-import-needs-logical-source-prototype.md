@@ -55,7 +55,7 @@ DIFlagAllCallsDescribed; otherwise LLVM drops invalid debug information.
 The final30-root check advances10,admits2,lost0;shared RT adds one actual RCU
 link with203 compiled invocations. Raw:`results/v-entry-refusals-20261019/`.
 
-The [October16 scheduler intake](../../experiments/sch-file-link/admitted-intake-20261016/analysis.md)
+The [October16 scheduler intake](../archive/experiments/sch-file-link/admitted-intake-20261016/analysis.md)
 finds the same issue after constant specialization: `wait_for_common_io` has
 two physical arguments but three original source formals, including its fixed
 sleep state. C export retained the full source type while dropping the mapping
@@ -69,7 +69,7 @@ Both actual I/O completion callers then emit but retain a real KVM pointer-store
 rejection for a stack wait-list node. Source composition establishes neither
 the stack object's kernel-visible type nor its lifetime in a kernel wait list.
 
-The [SC native-prototype check/CSV](../../experiments/sc-static-calls/NATIVE-PROTOTYPES-20261013.md)
+The [SC native-prototype check/CSV](../archive/experiments/sc-static-calls/NATIVE-PROTOTYPES-20261013.md)
 finds that source discovery refused declarations lacking a canonical FUNC,
 including native imports retaining a registered logical debug signature.
 Recover that signature in the source BTF graph with the existing complete type
@@ -84,7 +84,7 @@ A compiler control can produce the same packed machine arguments for two functio
 
 ## What happened
 
-SC's [mask-dispatch check/CSV](../../experiments/sc-static-calls/NATIVE-MASK-20261013.md)
+SC's [mask-dispatch check/CSV](../archive/experiments/sc-static-calls/NATIVE-MASK-20261013.md)
 recurs on a stock kfunc return: forward-declaring `bpf_cpumask` makes libbpf
 reject `bpf_cpumask_create` as `func_proto incompatible`, before verification.
 Using bpftool's C types from the actual descriptor repairs all six affected
@@ -118,7 +118,7 @@ Inspect the declaration and definition before packing, then compare their retain
 
 ## RT scalar-reader packages, October 12
 
-[RT's boundary producer](../../experiments/rt-component-runtime/boundary-analysis.md)
+[RT's boundary producer](../archive/experiments/rt-component-runtime/boundary-analysis.md)
 recurs on the distinction between logical type and verifier ABI. In attempts
 `rt-boundary-records-20261012-01` and `-02`, the reader definition emits `void *`
 while its separately emitted declaration retains the logical `const record *`.
@@ -158,11 +158,11 @@ frames remain refused under `results/p-native-cpu-getters-20261013/`.
 
 ## Opaque forwarding into a trusted global, 2026-10-14
 
-[U's typed-input comparison/CSV](../experiments/u-imports/native-trust-contracts-20261014/analysis.md) recurs at the verifier ABI: an address-only source pointer kept a FWD after gaining a checked trusted contract. The stock resolver rejected it with `reference type('FWD task_struct') has no matches`. Completing that parameter through the matching native prototype and existing BTF importer retains its original executable operands; source field accesses cannot use this opaque case. A host regression control checks the complete emitted record, and the representative admits in thirty processed instructions with2,048 separate-native records. This is not a field-lifetime or whole-image caller proof; all29 original loads still reject. Initial missing component permission and owned-map update refusals remain recorded too: the final fixture uses the existing component loader and a scalar syscall context, preserving both protections.
+[U's typed-input comparison/CSV](../archive/experiments/u-imports/native-trust-contracts-20261014/analysis.md) recurs at the verifier ABI: an address-only source pointer kept a FWD after gaining a checked trusted contract. The stock resolver rejected it with `reference type('FWD task_struct') has no matches`. Completing that parameter through the matching native prototype and existing BTF importer retains its original executable operands; source field accesses cannot use this opaque case. A host regression control checks the complete emitted record, and the representative admits in thirty processed instructions with2,048 separate-native records. This is not a field-lifetime or whole-image caller proof; all29 original loads still reject. Initial missing component permission and owned-map update refusals remain recorded too: the final fixture uses the existing component loader and a scalar syscall context, preserving both protections.
 
 ## Packed address packets behind equal pointer registers, October 14
 
-[RT's inode/deletion differential/CSVs](../../experiments/rt-component-runtime/dentry-group-analysis.md)
+[RT's inode/deletion differential/CSVs](../archive/experiments/rt-component-runtime/dentry-group-analysis.md)
 admits both versions in L1 and completes every request, yet makes 68 incorrect
 deletion decisions for live processes. A separately lowered callee expects a
 pointer to an address packet, while the caller supplies its direct dentry
@@ -185,7 +185,7 @@ source and physical contracts.
 
 ## Flexible source bounds and C++ observers, October 14
 
-[RT's VMA group/CSVs](../../experiments/rt-component-runtime/vma-group-analysis.md)
+[RT's VMA group/CSVs](../archive/experiments/rt-component-runtime/vma-group-analysis.md)
 first refuses a typed import of `vm_stat_account`: BTF's zero array count
 makes the header printer spell the memory descriptor's flexible `[]` as `[0]`,
 while the provider retains source count minus one. The same fixed record size
@@ -213,7 +213,7 @@ a host C++ report alone establishes execution of the proper source contract.
 
 ## Bitfield allocation words omitted by BTF, October 14
 
-[RT's signal/wait group and CSVs](../../experiments/rt-component-runtime/signal-group-analysis.md)
+[RT's signal/wait group and CSVs](../archive/experiments/rt-component-runtime/signal-group-analysis.md)
 recurs in a strict task-pointer import. The generated header preserves seven
 field bit positions but starts their storage at8224 instead of the original
 8256 bits: libbpf's unnamed padding joined two words that Linux separates with
@@ -238,7 +238,7 @@ relaxing compatibility. Live Linux route integration remains open.
 
 ## Discarded source results after internal specialization, October14
 
-[RT's file-lifetime group and CSVs](../../experiments/rt-component-runtime/fileref-group-analysis.md)
+[RT's file-lifetime group and CSVs](../archive/experiments/rt-component-runtime/fileref-group-analysis.md)
 finds `init_file` physically returns void after LLVM erases an unused integer
 result, while its logical source prototype stays int with `DW_CC_nocall`.
 The explicit C export wrapper now uses the default C debug convention, retaining
@@ -285,7 +285,7 @@ The [October18 actual-operand liveness candidate/CSVs](../experiments/p-asm-file
 
 ## Named source roots must survive source optimization
 
-The [October18 complete encoded-storage group](../experiments/u-imports/write-once-closure-20261018/analysis.md) replays84 functions from23 configured C units through the shared source pipeline. A private requested definition disappears in the old frontend control even though its callee prototype is needed for replacement. Pass each translation unit's requested list to the existing C++ source-boundary retention before optimization;retain its complete ABI and compiler use without manufacturing an import or runtime registration. Forty host controls and2,048 separate-native KVM inputs retain both the old inlined and new callable form's results. The corrected actual group advances1/admits0/loses0 for that retention change. Three source-intake admissions are initialization functions and all refuse the common live-text entry check;new in-place coverage0. The initial idle.c scope selected the wrong combined C file;actual Kbuild dependencies repair the scope,and neither mistaken run receives paired credit.
+The [October18 complete encoded-storage group](../archive/experiments/u-imports/write-once-closure-20261018/analysis.md) replays84 functions from23 configured C units through the shared source pipeline. A private requested definition disappears in the old frontend control even though its callee prototype is needed for replacement. Pass each translation unit's requested list to the existing C++ source-boundary retention before optimization;retain its complete ABI and compiler use without manufacturing an import or runtime registration. Forty host controls and2,048 separate-native KVM inputs retain both the old inlined and new callable form's results. The corrected actual group advances1/admits0/loses0 for that retention change. Three source-intake admissions are initialization functions and all refuse the common live-text entry check;new in-place coverage0. The initial idle.c scope selected the wrong combined C file;actual Kbuild dependencies repair the scope,and neither mistaken run receives paired credit.
 
 The same evidence finds physical debug replacement in the canonical input,not root extraction,erased the source value expression. Source and native optimized value expressions must agree before real byte storage is imported. Matching native DWARF alone is insufficient. Fifty-one retained encoded-read observations still lack a safe checked failure exit because the actual image uses the guess unwinder and has no ORC tables. Retention,read-only section spelling and an i1 stored representation establish no whole-image immutable-field read fact.
 

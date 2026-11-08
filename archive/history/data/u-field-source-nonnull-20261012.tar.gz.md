@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-field-source-nonnull-20261012.tar.gz`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/field-source-nonnull-20261012.md](../../../experiments/u-imports/field-source-nonnull-20261012.md):
+From [archive/experiments/u-imports/field-source-nonnull-20261012.md](../../archive/experiments/u-imports/field-source-nonnull-20261012.md):
 
 > Raw output: `results/u-field-source-nonnull-20261012/`, compressed. The logs
 > record exact commands, return codes and source/image identities. The initial

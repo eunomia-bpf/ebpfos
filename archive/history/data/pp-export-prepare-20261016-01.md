@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-export-prepare-20261016-01`. Run date 2026-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/exports-analysis.md](../../../experiments/pp-process-versions/exports-analysis.md):
+From [archive/experiments/pp-process-versions/exports-analysis.md](../../archive/experiments/pp-process-versions/exports-analysis.md):
 
 > The C++ memory-free source packager now permits scalar integer results up to
 > 64 bits. It supplies no function body. The original64-byte `to_ratio` body
@@ -17,7 +17,7 @@ No explicit invocation was recovered from the selected text; the existing analys
 
 Observed results (source statements, including failed attempts):
 
-- `pp-export-prepare-20261016-01/failure.log.gz`: subprocess.CalledProcessError: Command '['/usr/bin/python3', '/workspaces/repository/experiments/pp-process-versions/integrated_image.py', '--work', '.build/pp-export-image-20261016-01', '--out', 'results/pp-export-image-20261016-01', '--rt-image', 'results/rt-export-symbol-20261016-01/execution-image/vmlinux', '--rt-inputs', 'results/rt-export-symbol-20261016-01/inputs.zip', '--rt-commands', '/workspaces/repository/.build/pp-export-prepare-20261016-01/commands.json.gz', '--machine', '/workspaces/repository/.build/pp-export-prepare-20261016-01/native-machine.o', '--native-set', '/workspaces/repository/.build/pp-export-prepare-202610
+- `pp-export-prepare-20261016-01/failure.log.gz`: subprocess.CalledProcessError: Command '['/usr/bin/python3', '/workspaces/repository/archive/experiments/pp-process-versions/integrated_image.py', '--work', '.build/pp-export-image-20261016-01', '--out', 'results/pp-export-image-20261016-01', '--rt-image', 'results/rt-export-symbol-20261016-01/execution-image/vmlinux', '--rt-inputs', 'results/rt-export-symbol-20261016-01/inputs.zip', '--rt-commands', '/workspaces/repository/.build/pp-export-prepare-20261016-01/commands.json.gz', '--machine', '/workspaces/repository/.build/pp-export-prepare-20261016-01/native-machine.o', '--native-set', '/workspaces/repository/.build/pp-export-prepare-202610
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 

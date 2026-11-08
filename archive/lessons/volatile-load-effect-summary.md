@@ -32,6 +32,6 @@ pass; stores, atomic updates, opaque calls, undecoded assembly, scratch-stack
 writes and indirect assembly outputs refuse. This is a source-storage effect
 fact, never LLVM `readonly` or write authority. The paired check removes 13
 false native write effects in ten WK bodies, preserving instructions,
-operands and attributes. [Report/CSV](../../experiments/sc-static-calls/NATIVE-READ-EFFECTS-20261013.md)
+operands and attributes. [Report/CSV](../archive/experiments/sc-static-calls/NATIVE-READ-EFFECTS-20261013.md)
 cites compressed raw `results/sc-native-write-effects-20261013/`; no execution
 or admission differential is claimed.

@@ -37,8 +37,8 @@ previous private file/credential storage is not attached to live Linux objects.
 No new KOperation, native route, verifier rule or whole-image batch is added.
 
 ```
-python3 experiments/rt-component-runtime/rseq-entry/run.py --out results/rt-rseq-NEW
-python3 experiments/rt-component-runtime/rseq-entry/extract.py \
+python3 archive/experiments/rt-component-runtime/rseq-entry/run.py --out results/rt-rseq-NEW
+python3 archive/experiments/rt-component-runtime/rseq-entry/extract.py \
   --run results/rt-rseq-NEW --out archive/experiments/rt-component-runtime/rseq-entry
 ```
 

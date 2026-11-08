@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-argument-integration-20261016-02`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/argument-analysis.md](../../../experiments/pp-process-versions/argument-analysis.md):
+From [archive/experiments/pp-process-versions/argument-analysis.md](../../archive/experiments/pp-process-versions/argument-analysis.md):
 
 > The final separate native/compiled four-vCPU/2GiB KVM pair passes the existing
 > process workload with all272 selected shared RT bindings active, including

@@ -168,7 +168,7 @@ requirement. Correcting the expected emitted name yielded the final 256 matching
 static caller-context cases; the global object still rejects. Both attempts
 are retained in `results/u-sha-source-control-20261010.tar.gz`,
 `btf-name-failure/` and `stock-btf/`;
-[analysis/CSV](../../experiments/u-imports/sha-source-control-20261010.md).
+[analysis/CSV](../archive/experiments/u-imports/sha-source-control-20261010.md).
 
 V's [record-array control/CSV](../../experiments/v-verifier/RECORD-ARRAY-BOUNDS-20261010.md)
 also loaded successfully but executed zero BPF cases when its runner requested

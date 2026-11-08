@@ -4,7 +4,7 @@ A component can leave code reachable through timers, work, notifiers, RCU callba
 
 ## What happened
 
-The [October 20 direct-BPF export differential](../experiments/rt-component-runtime/sha-init/effects-analysis.md)
+The [October 20 direct-BPF export differential](../archive/experiments/rt-component-runtime/sha-init/effects-analysis.md)
 extends registration identity to the real executable-link inverse. Code review
 found that a code handle alone cannot distinguish repeated publications of
 that same resident code. The fixed inverse checks its registration epoch;
@@ -74,7 +74,7 @@ unbounded producer termination; approved store checks do not discharge it.
 
 ## Compiled export-registration removal, October 12
 
-[RT's journal measurement](../../experiments/rt-component-runtime/effects-analysis.md)
+[RT's journal measurement](../archive/experiments/rt-component-runtime/effects-analysis.md)
 records the runtime's two min/max export bindings in product C compiled to
 admitted eBPF. Separate KVM guests match eight publications, 16 aborts,
 eight partial reversals, eight superseded removals and one current removal,
@@ -222,7 +222,7 @@ clock notices. This recurrence adds no new gate or general liveness proof.
 
 ## An old export ledger removed a fresh publication of the same code, October 12
 
-[RT's registration-reuse differential](../../experiments/rt-component-runtime/registrations-analysis.md)
+[RT's registration-reuse differential](../archive/experiments/rt-component-runtime/registrations-analysis.md)
 retains a published min/max ledger, replaces that version, removes its original
 registrations, then republishes the same admitted code and exports. Delayed
 removal of the retained ledger succeeds in both KVM guests but deletes both
@@ -242,7 +242,7 @@ obligations remain the rule location.
 
 ## Removing entries left a domain unable to reactivate, October 12
 
-[RT's reactivation differential](../../experiments/rt-component-runtime/reactivation-analysis.md)
+[RT's reactivation differential](../archive/experiments/rt-component-runtime/reactivation-analysis.md)
 removes the current min/max registrations after held source calls drain. Source
 objects remain live and compatible, but the ordinary drain rejects retiring
 version zero. Both separate KVM guests then refuse publication of prepared typed
@@ -267,7 +267,7 @@ The design and frozen switching obligations retain the requirements.
 
 ## Every loaded entry must outlive its registrations, October 13
 
-[RT's complete-entry journal differential](../../experiments/rt-component-runtime/entry-set-effects-analysis.md)
+[RT's complete-entry journal differential](../archive/experiments/rt-component-runtime/entry-set-effects-analysis.md)
 publishes two distinct admitted program targets under one component version.
 Its no-registration retirement control deliberately omits the old interface's
 required external removal: both real descriptors close, but two export cells
@@ -288,7 +288,7 @@ exports here. Design Safety and the frozen obligations remain the rule location.
 
 ## Real link removal needs an inverse before descriptor release, October 14
 
-The [real-entry inverse/CSVs](../experiments/rt-component-runtime/rseq-entry/remove-analysis.md)
+The [real-entry inverse/CSVs](../archive/experiments/rt-component-runtime/rseq-entry/remove-analysis.md)
 retains a duplicate link descriptor while compiled C removes its actual
 registration. The previous L1 helper refuses-22; the journal correctly remains
 BOUND at epoch9. Generic native non-sleepable tracing detach now stops new
@@ -311,7 +311,7 @@ for an admitted filesystem callback remain in the linked analysis.
 
 ## A real entry set needs its own inverse cursor, October14
 
-[RT's filesystem lifecycle/CSVs](../../experiments/rt-component-runtime/native-entry/lifecycle-analysis.md)
+[RT's filesystem lifecycle/CSVs](../archive/experiments/rt-component-runtime/native-entry/lifecycle-analysis.md)
 replaces the controller's three independent removals with a compiled retained
 reverse-order cursor. Partial removal stays REMOVING, and all three inverses
 finish before ABSENT advances the set epoch. Eight real duplicate-target bind
@@ -326,7 +326,7 @@ register timers/work, and general effect/producer discovery remains open.
 
 The [two descriptor-table version experiment](../../experiments/rt-live/unshare-analysis.md) adds an explicit copied-observer holder. Immediate fentry handles copied by CLONE_FILES/unshare keep all24 target graphs live after both tasks restore native;only both table exits retire them. Attaching the same checked observers in a separate supervisor table gives24→14→0 while tasks remain alive,matching an independent probe-free KVM arm. All264 target observations pass across the three compiled arms. The generic loader now supports deferred attachment while source views/tasks retain actual program ownership. Parent detachment cannot revoke handles copied into another table;record their owners rather than label their retention a kernel failure. This is target-code retirement,not automatic effect discovery or reclamation of every control-manager resource.
 
-The [RT source-contract retirement/CSV](../../experiments/rt-linking/source-contract-retirement-20261024/analysis.md) distinguishes source-contract lifetime from descriptor lifetime. Keep a version’s effects through deselection, revocation and final held-object use; release them only after its BPF program IDs or native module BTF disappear. Preserve global and untracked core-native contracts. A fresh publication owns a separate contract even when it reuses an old view name; retire a complete batch together. Two KVM sessions retain held-file/native module leases and then remove six contracts, while eleven host controls preserve other owners and refuse a live range conflict. Reader output lacking the shared comparator’s newer range-safety fact must refuse; regenerate it with the shared reader rather than supplying the fact by hand. This session registry does not discover unrelated publishers or establish general shared-state invariants.
+The [RT source-contract retirement/CSV](../archive/experiments/rt-linking/source-contract-retirement-20261024/analysis.md) distinguishes source-contract lifetime from descriptor lifetime. Keep a version’s effects through deselection, revocation and final held-object use; release them only after its BPF program IDs or native module BTF disappear. Preserve global and untracked core-native contracts. A fresh publication owns a separate contract even when it reuses an old view name; retire a complete batch together. Two KVM sessions retain held-file/native module leases and then remove six contracts, while eleven host controls preserve other owners and refuse a live range conflict. Reader output lacking the shared comparator’s newer range-safety fact must refuse; regenerate it with the shared reader rather than supplying the fact by hand. This session registry does not discover unrelated publishers or establish general shared-state invariants.
 
 
 The [LINK dynamic-holder control](../../experiments/v-linking/l9/dynamic-holders/analysis.md)

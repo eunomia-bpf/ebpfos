@@ -25,7 +25,7 @@ The rule lives in the [MC lifter](https://github.com/eunomia-bpf/ebpfos/blob/fdd
 
 ## Notice it early
 
-Use the [family driver](https://github.com/eunomia-bpf/ebpfos/blob/fdd7586d/experiments/p-inline-asm/ntstore_driver.c) to inspect width, address, flags and registers, then separately inspect publication ordering and the complete original load. A passing post-fence value comparison and emitted source object must not substitute for either check. This is a proposed review method grounded in the distinct recorded outcomes.
+Use the [family driver](https://github.com/eunomia-bpf/ebpfos/blob/fdd7586d/archive/experiments/p-inline-asm/ntstore_driver.c) to inspect width, address, flags and registers, then separately inspect publication ordering and the complete original load. A passing post-fence value comparison and emitted source object must not substitute for either check. This is a proposed review method grounded in the distinct recorded outcomes.
 
 ## Related lessons
 

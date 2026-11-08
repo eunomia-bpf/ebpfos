@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-assembly-callers-20261012T020615Z.tar.gz`. 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/ASSEMBLY-CALLER-EFFECTS-20261012.md](../../../experiments/sc-static-calls/ASSEMBLY-CALLER-EFFECTS-20261012.md):
+From [archive/experiments/sc-static-calls/ASSEMBLY-CALLER-EFFECTS-20261012.md](../../archive/experiments/sc-static-calls/ASSEMBLY-CALLER-EFFECTS-20261012.md):
 
 > Key CSV. Commands, frozen sources,
 > compiler failures, native disassembly and normalized report metadata:

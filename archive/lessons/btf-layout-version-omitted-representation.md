@@ -34,7 +34,7 @@ Change an enum value or callback argument at equal storage size, then rename onl
 
 ## Forward pointer declarations, October 14
 
-The [fair-scheduler component analysis and CSVs](../../experiments/rt-component-runtime/fair-group-analysis.md)
+The [fair-scheduler component analysis and CSVs](../archive/experiments/rt-component-runtime/fair-group-analysis.md)
 record the opposite representation error. The original provider emitted
 forward declarations for pointer targets inside `cfs_rq`; its caller emitted
 complete records. The common C++ BTF model described the former as `fwd`

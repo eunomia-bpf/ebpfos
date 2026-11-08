@@ -45,7 +45,7 @@ in 50.25 seconds; TEST retains that real execution at
 `results/test-20261031T224507Z/`, without a second guest. Failed captured inputs
 remain saved; no committed semantic regression is established. The original
 capture-repair KVM receipt and limits are in `results/verifier-variadic-record/` and the
-[call-boundary analysis](../../experiments/verifier-call-boundary/analysis.md#variadic-records-and-one-collected-fixture-2026-10-31).
+[call-boundary analysis](../../archive/experiments/verifier-call-boundary/analysis.md#variadic-records-and-one-collected-fixture-2026-10-31).
 
 The [shared binding-header repair](../../archive/experiments/formal/formal-f8-shared-header-dependency/analysis.md)
 caught a dependency introduced by moving the BTF reader into a source-shape header.
@@ -87,11 +87,11 @@ controls. This host preparation failure is not a backend refusal of a function.
 
 The [P callx experiment and CSVs](../../archive/experiments/compiler/p-callx-20261027/analysis.md) repeats the mixed-source trap in a kernel build: copying the current verifier into the older frozen image source introduces a helper absent from that image's headers. Restore the frozen file and apply only the measured callx patch; do not copy unrelated current source into the export. The same build and fixture modules require the image's pahole 1.31, not the host's 1.25. The mixed-header and pahole failures remain raw and precede the corrected KVM runs.
 
-The [RT native component-object run and CSVs](../../experiments/rt-linking/component-native-20261027/analysis.md) use a native-only snapshot to exclude the separately pending operations-map changes. Copying the command and pipeline without the same-pin tools/kvm_guest package makes the CLI-list host control fail to import; the other twelve controls pass. Retaining the complete guest Python package restores all thirteen. Both runtime source modules are built against the matching old image's committed headers, vmlinux BTF, Module.symvers and recorded pahole rather than the concurrently rebuilt shared output. The setup failure stays raw and is separate from the source checker's actual entry-attribute refusal.
+The [RT native component-object run and CSVs](../../archive/experiments/rt-linking/component-native-20261027/analysis.md) use a native-only snapshot to exclude the separately pending operations-map changes. Copying the command and pipeline without the same-pin tools/kvm_guest package makes the CLI-list host control fail to import; the other twelve controls pass. Retaining the complete guest Python package restores all thirteen. Both runtime source modules are built against the matching old image's committed headers, vmlinux BTF, Module.symvers and recorded pahole rather than the concurrently rebuilt shared output. The setup failure stays raw and is separate from the source checker's actual entry-attribute refusal.
 
 The [RT component-table preparation and CSVs](../../archive/experiments/rt-linking/component-tables-20261027/analysis.md) repeat the tool-version split: module make invokes host pahole 1.25 against an image built with 1.31, then stops on the recorded btf_features option. Supply the image's existing PAHOLE path to the tiny module build. That host repair succeeds, but does not repair the prepared image's later DATASEC overlap/module-BTF refusal; both original failures stay separate from client execution.
 
-The [RT component-object run](../../experiments/rt-linking/component-objects-20261027/analysis.md) and [cgroup continuation/CSVs](../../archive/experiments/rt-linking/component-cgroup-20261027/analysis.md) repeat the generated-helper distinction with a committed libbpf SDK: bpf_helper_defs.h is generated, not a tracked source file. Generate it with the same revision's scripts/bpf_doc.py and tools/include/uapi/linux/bpf.h before compiling BPF objects. A partial source archive also retains links to unrelated omitted paths; preserve its symlinks rather than following them during a copy, and start a failed new SDK copy cleanly before retrying. Both copy failures precede every guest and remain raw. The final client sources and public headers compare byte for byte with the pushed kernel commit.
+The [RT component-object run](../../archive/experiments/rt-linking/component-objects-20261027/analysis.md) and [cgroup continuation/CSVs](../../archive/experiments/rt-linking/component-cgroup-20261027/analysis.md) repeat the generated-helper distinction with a committed libbpf SDK: bpf_helper_defs.h is generated, not a tracked source file. Generate it with the same revision's scripts/bpf_doc.py and tools/include/uapi/linux/bpf.h before compiling BPF objects. A partial source archive also retains links to unrelated omitted paths; preserve its symlinks rather than following them during a copy, and start a failed new SDK copy cleanly before retrying. Both copy failures precede every guest and remain raw. The final client sources and public headers compare byte for byte with the pushed kernel commit.
 
 RT’s [normal differential linker/CSV](../../archive/experiments/rt-linking/differential-admission-20261025/analysis.md) also repairs the source-retirement harness: the comparator now includes the source resolver and its sibling headers, so copying only three former headers no longer captures the include closure. Copy the same-pin componentizer subtree at its original layout; all18 host lease controls then pass.
 
@@ -173,7 +173,7 @@ The October14 [step-local packet comparison/CSV](../../archive/experiments/u-imp
 
 A compiler snapshot must preserve both its committed dependencies and their relative directory layout. Headers left by a previous build can hide an incomplete snapshot or override the intended revision.
 
-The [APIC hardware binding check/CSV](../../experiments/sc-static-calls/NATIVE-APIC-20261013.md)
+The [APIC hardware binding check/CSV](../../archive/experiments/sc-static-calls/NATIVE-APIC-20261013.md)
 finds the same mismatch in incremental image linking: `resolve_btfids` embeds
 the native list at build time. Rebuilding only `native_set.o` leaves five
 assembly prototypes absent. The retained old resolver emits zero of them;
@@ -190,7 +190,7 @@ supports that list and imports the original flags-read call. The parser failure
 and corrected commands are retained under `results/p-native-irq-flags-20261012/`;
 this is tool preparation, not a source-body or verifier failure.
 
-The [original inline CR4 check/CSV](../../experiments/sc-static-calls/NATIVE-INLINE-CR4-20261012.md)
+The [original inline CR4 check/CSV](../../archive/experiments/sc-static-calls/NATIVE-INLINE-CR4-20261012.md)
 repeats two setup failures: an old binding plugin and newer assembly plugin
 share an incompatible catalog ABI and fail with LLVM “out of memory”; then
 the scoped recipe omits canonical feature/table/source-ELF inputs. A coherent
@@ -201,7 +201,7 @@ protocol objects; a final full pipeline replay is not claimed. Raw failures,
 dependency audit, snapshots and objects remain in
 `results/sc-native-inline-cr4-20261012/`.
 
-The [October 12 key-mutation comparison/CSV](../../experiments/sc-static-calls/KEY-MUTATIONS-20261012.md)
+The [October 12 key-mutation comparison/CSV](../../archive/experiments/sc-static-calls/KEY-MUTATIONS-20261012.md)
 uses one shared, preserved include tree for both plugins. An earlier guessed
 commit differed in three headers; bytewise checks identify all 196 headers and
 the baseline source at committed `e674401a8818` before the final comparison.
@@ -213,13 +213,13 @@ has the same incomplete-dependency problem: [mixed archived/live headers](#parti
 produced real redefinitions. Keep the selected include graph together and
 report cold preparation separately from Linux compilation or stock admission.
 
-The [void-boundary check/CSV](../../experiments/sc-static-calls/NATIVE-VOID-20261012.md)
+The [void-boundary check/CSV](../../archive/experiments/sc-static-calls/NATIVE-VOID-20261012.md)
 also pairs the current orchestrator with older WK plugins and stops at an
 unknown loop-progress pass. Replaying WK's recorded lowering stages restores
 the coherent recipe. The failed setup and selected-source results remain
 in `results/sc-native-void-20261012/`; no whole-image round is repeated.
 
-U's [late-assembly regression control](../../experiments/u-imports/late-asm-witnesses-20261012.md)
+U's [late-assembly regression control](../../archive/experiments/u-imports/late-asm-witnesses-20261012.md)
 initially compiled the live test file with a frozen include directory. Its
 quoted include resolved beside the test first, selecting the live header and
 making the supposed old native variant pass. Copying the identical test into
@@ -276,9 +276,9 @@ passed without a header change. The cause remains unresolved: this diagnostic
 establishes neither source corruption nor a verifier rejection. Failed and
 retry logs plus the header digest are in
 `results/sc-registration-pairs-20261010.tar.gz`;
-[analysis/CSV](../../experiments/sc-static-calls/REGISTRATION-PAIRS-20261010.md).
+[analysis/CSV](../../archive/experiments/sc-static-calls/REGISTRATION-PAIRS-20261010.md).
 
-The whole [2026-10-06 snapshot report at e4ce6417](https://github.com/eunomia-bpf/ebpfos/blob/e4ce6417/experiments/p-planner/SNAPSHOT-HEADERS.md) records cold preparation missing `asm_string_store.h`; the inventory snapshot also missed `koperation_result.h`. Full preparation then failed because flattened `subprograms.h` could not resolve `../debug_linkage.h`. The repair copied committed headers with their directory layout, compiled C++ sources separately and supplied native metadata overrides their own frozen revision's headers. Cold and reused-directory controls included deliberately invalid flattened headers and an older revision removing an optional header. Eighteen plugins and two metadata tools then prepared successfully. Raw: `results/p-frontier-20261006.tar.gz`. Its 90,009 native comparisons were host diagnostics; no new KVM or admission gain was claimed.
+The whole [2026-10-06 snapshot report at e4ce6417](https://github.com/eunomia-bpf/ebpfos/blob/e4ce6417/archive/experiments/p-planner/SNAPSHOT-HEADERS.md) records cold preparation missing `asm_string_store.h`; the inventory snapshot also missed `koperation_result.h`. Full preparation then failed because flattened `subprograms.h` could not resolve `../debug_linkage.h`. The repair copied committed headers with their directory layout, compiled C++ sources separately and supplied native metadata overrides their own frozen revision's headers. Cold and reused-directory controls included deliberately invalid flattened headers and an older revision removing an optional header. Eighteen plugins and two metadata tools then prepared successfully. Raw: `results/p-frontier-20261006.tar.gz`. Its 90,009 native comparisons were host diagnostics; no new KVM or admission gain was claimed.
 
 Earlier on October 6, [6e04ccb0](https://github.com/eunomia-bpf/ebpfos/commit/6e04ccb0873a6d6cce7035f410865dd5d9a642b5) repaired the same dependency omission in M2's frozen `080f2d11` preparation. It had stopped before cohort compilation because `component_link/parameter_debug.h` and `btf_storage_types.h` were absent. The [contemporary round record](https://github.com/eunomia-bpf/ebpfos/blob/6e04ccb0873a6d6cce7035f410865dd5d9a642b5/docs/history/m2-busybox-unified-rounds.md) retains both initial compiler failures and exact commands under `results/m2-unified-a402-20261006/` (later retained as `.tar.gz`). Conditional copies from the selected Git revision supplied the paths consumed by the flattened translation units, including both relative locations for `parameter_debug.h`; full tool preparation then succeeded. Older recipes predating the headers remained supported. Source pin 1,017/a402 and native metadata `498d8caf` stayed frozen; successful preparation supplied no function-level emission, admission or execution gain.
 
@@ -415,7 +415,7 @@ when the include list omitted kernel/tools/include/uapi. Clang then diagnosed
 bpf_ebpfos_field_access as incomplete; kernel/tools/include alone does not
 select the pinned UAPI. The corrected compile explicitly selects the submodule's
 UAPI, passes -Wall -Wextra -Werror, and its eight host binding controls pass.
-[Commands, scope and evidence](../../experiments/u-imports/typed-store-landing-20261010.md);
+[Commands, scope and evidence](../../archive/experiments/u-imports/typed-store-landing-20261010.md);
 raw authority-header-mismatch.log. This is a host build fact, not admission.
 
 Splitting the private program type out of the same control also initially
@@ -433,7 +433,7 @@ A focused host comparison changes only that `.c` file: the old recipe's key
 is unchanged, while the repaired recipe changes. C compilation also records
 its transitive headers before caching. This prevents stale loading behavior
 from surviving a source edit; it adds no verifier gate or execution claim.
-[Control/CSV and compiler-to-loader replay](../../experiments/u-imports/load-authority-20261011.md).
+[Control/CSV and compiler-to-loader replay](../../archive/experiments/u-imports/load-authority-20261011.md).
 
 ## Retained WK binaries versus build logs, 2026-10-11
 
@@ -462,13 +462,13 @@ U's focused CPU check linked tools from WK's completed `002309Z` build; WK
 retention then removed that directory. `focused-final.log` records the dangling
 link failure in `results/u-percpu-symbols-20261011/`. U retained small derived
 tools from the new frozen build, recording every replacement hash in
-`focused-dependency-recovery.json`. [Analysis](../../experiments/u-imports/percpu-symbols-20261011.md).
+`focused-dependency-recovery.json`. [Analysis](../../archive/experiments/u-imports/percpu-symbols-20261011.md).
 Canonical inputs stayed in place; this mixed tool cohort supports focused
 control outcomes, not an unchanged-cohort causal admission delta.
 
 ## Failed build left an old plugin, 2026-10-11
 
-[U's atomic rule control](../../experiments/u-imports/atomic-retry-20261011.md)
+[U's atomic rule control](../../archive/experiments/u-imports/atomic-retry-20261011.md)
 initially placed its explicit DWARF include after the definitions using it.
 Five declaration errors prevented compilation; the older plugin remained and
 the later scalar-domain refusal failed on that stale binary. These host attempts
@@ -498,7 +498,7 @@ the full WK inventory and compact compile flags remain separate graph inputs.
 
 ## GS arithmetic build/helper recurrence, 2026-10-11
 
-The [GS arithmetic control/CSVs](../../experiments/u-imports/percpu-arithmetic-20261011.md)
+The [GS arithmetic control/CSVs](../../archive/experiments/u-imports/percpu-arithmetic-20261011.md)
 first used default GCC/pahole 1.25 in an LLVM build directory. Its image lost
 per-CPU VAR bindings; the compiler reported zero matching source layouts.
 Restoring the recorded config (`758a32380d2a`) and LLVM 18/pahole 1.31 recipe
@@ -520,7 +520,7 @@ identify the compiled helper actually linked into a measurement binary.
 
 ## Source-control snapshot recurrence, 2026-10-11
 
-SC's [stored-value analysis/CSV](../../experiments/sc-static-calls/STORED-CODE-20261011.md)
+SC's [stored-value analysis/CSV](../../archive/experiments/sc-static-calls/STORED-CODE-20261011.md)
 retains `results/sc-stored-code-20261011/indirect-controls.log`: the frozen
 suite stopped because its existing `masked_store.ll` input was omitted.
 Adding the repository's LLVM IR/JSON controls completes the source snapshot;
@@ -529,7 +529,7 @@ was copied, and the failed attempt is not a completed compiler-suite result.
 
 ## Paired source normalization and clone control, 2026-10-11
 
-SC's [scalar callback analysis/CSV](../../experiments/sc-static-calls/SCALAR-CALLBACKS-20261011.md)
+SC's [scalar callback analysis/CSV](../../archive/experiments/sc-static-calls/SCALAR-CALLBACKS-20261011.md)
 found concurrent varargs/unit-reader edits between snapshots. Preserve their
 first versions, normalize both to the same unrelated source, then rebuild the
 baseline before comparing; the final pair differs only in four SC paths.
@@ -549,7 +549,7 @@ snapshot directory while its indirect suite was compiling also caused the
 observed missing `asm_vector_state.h` failure. Finish normalization before
 starting dependent controls and keep the active snapshot intact. The fresh
 suite passes 51 groups; the interrupted suite is not counted as successful.
-[Analysis/CSV](../../experiments/sc-static-calls/CPU-WRITE-EFFECTS-20261011.md)
+[Analysis/CSV](../../archive/experiments/sc-static-calls/CPU-WRITE-EFFECTS-20261011.md)
 cites initial/final snapshots and logs in
 `results/sc-cpu-write-effects-20261011.tar.gz`. Neither failure ran a guest.
 
@@ -566,7 +566,7 @@ consume the committed headers. No verifier rule or budget changed.
 
 ## Pinned libbpf header recurrence, 2026-10-11
 
-The [SC native-contract pair/CSV](../../experiments/sc-static-calls/NATIVE-CALL-CONTRACTS-20261011.md)
+The [SC native-contract pair/CSV](../../archive/experiments/sc-static-calls/NATIVE-CALL-CONTRACTS-20261011.md)
 first captured the directly included public libbpf headers but omitted their
 `libbpf_version.h` dependency. Both query builds and the plugin stopped before
 producing binaries. Copying the pinned kernel's complete public header set
@@ -579,7 +579,7 @@ copied and no KVM claim is made.
 
 ## Retired target and sibling ownership headers, 2026-10-11
 
-The [U core readback/CSV](../../experiments/u-imports/percpu-core-readback-20261011.md) first encountered a dangling old private `units` symlink (exit 127). Rebuilding a consistent `tools/componentizer` snapshot then failed the linker on `../../ownership/btf_model.h`. Capturing the existing sibling ownership directory, and compiling its implementation from that snapshot, repairs the one failed tool without rerunning successful builds. The five selected originals compile and reach actual KVM open/load verdicts, with zero admissions. Compressed failed build, symlink record, fixed recipe and snapshot are retained in `results/u-percpu-core-readback-20261011/`. Preserve sibling include layout and durable tool binaries; retained source alone does not keep a symlink target alive.
+The [U core readback/CSV](../../archive/experiments/u-imports/percpu-core-readback-20261011.md) first encountered a dangling old private `units` symlink (exit 127). Rebuilding a consistent `tools/componentizer` snapshot then failed the linker on `../../ownership/btf_model.h`. Capturing the existing sibling ownership directory, and compiling its implementation from that snapshot, repairs the one failed tool without rerunning successful builds. The five selected originals compile and reach actual KVM open/load verdicts, with zero admissions. Compressed failed build, symlink record, fixed recipe and snapshot are retained in `results/u-percpu-core-readback-20261011/`. Preserve sibling include layout and durable tool binaries; retained source alone does not keep a symlink target alive.
 
 On 2026-10-12 WK retired its completed temporary build while V was checking
 two selected functions. V retained those small derived units and restored
@@ -596,7 +596,7 @@ missing identity file, before any guest. The runners now restore only the
 selected compiler tools from either the directory or a single streaming read
 of its retained archive. The final loading pair uses the same WK recipe and
 matches 16,384 source calls, with canonical inputs read in place.
-[Analysis/CSV](../../experiments/rt-component-runtime/loaded-analysis.md)
+[Analysis/CSV](../../archive/experiments/rt-component-runtime/loaded-analysis.md)
 distinguishes this preparation failure from the preceding host observer build
 failure and completed KVM measurements.
 
@@ -667,7 +667,7 @@ The [copy-nullability scoped retry/CSV](../../experiments/v-verifier/COPY-NULLAB
 
 The [copy-nullability recipe readback/CSV](../../experiments/v-verifier/COPY-NULLABILITY-20261012.md) finds a live scoped controller requesting `ebpfos-image-nonnull-source` from an older committed plugin. The exact historical scope fails before measurement with `unknown pass name`; current code cannot define an archived tool’s pass recipe. Consume the frozen runner’s recipe hook, or its exact literal command for older revisions. Eleven host tests and real old/transition commit readbacks retain the correct two pass lists; the initial ambiguity control also remains compressed. No historical plugin is replaced or borrowed from a newer revision.
 
-[RT's reactivation handover](../../experiments/rt-component-runtime/reactivation-analysis.md)
+[RT's reactivation handover](../../archive/experiments/rt-component-runtime/reactivation-analysis.md)
 first stops before building when its retained RT input directory is compacted.
 The outer archive contains `compiler-record.json.gz` and a nested `work.tar.gz`,
 while the old fallback recognizes only WK's `identity.json.gz` and individual
@@ -678,14 +678,14 @@ separate native/eBPF KVM with the same recorded compiler and pinned image.
 The failed host attempt remains distinct from execution. No canonical input
 or whole work tree is restored.
 
-RT's [kfunc publication comparison/CSVs](../../experiments/rt-component-runtime/kfunc-analysis.md)
+RT's [kfunc publication comparison/CSVs](../../archive/experiments/rt-component-runtime/kfunc-analysis.md)
 initially used host UAPI headers for its controller and failed to compile the
 L1 component flag (`rt-kfunc-link-20261012-01`, no guest). The corrected include
 path uses the project UAPI. The later ABI override is rebuilt from committed
 `f24fac1f7` with its relative include tree, preserving real kfunc pointer
 returns; the remaining compiler tools are streamed from the retained archive.
 
-The [BusyBox accounting comparison/CSVs](../../experiments/rt-component-runtime/vm-analysis.md)
+The [BusyBox accounting comparison/CSVs](../../archive/experiments/rt-component-runtime/vm-analysis.md)
 repeats dependency and environment failures. `unit_types.h` depended on its
 caller including Dwarf constants; it now includes that header itself. The
 fixture's config header was included after compiler types, suppressing pointer
@@ -695,7 +695,7 @@ Strict source comparison refuses these actual descriptions. Config first and
 declarations stay compressed with the experiment. No source annotation is
 discarded to force compatibility.
 
-The October 12 [native-window differential/CSVs](../../experiments/sc-static-calls/NATIVE-USER-WINDOW-20261012.md)
+The October 12 [native-window differential/CSVs](../../archive/experiments/sc-static-calls/NATIVE-USER-WINDOW-20261012.md)
 builds its external oracle module against isolated original source and
 generated headers. The first host attempt still lacks
 `tools/objtool/objtool` and exits 2 before any guest. Referencing the existing
@@ -710,7 +710,7 @@ is not a complete external-module build environment.
 
 The [original container scoped check/CSV](../../experiments/v-verifier/CONTAINER-SCOPED-20261012.md) repeats that recipe mismatch: the live runner asks older WK plugins for `ebpfos-source-loop-progress`, which they lack. Replaying the actual `wk-20261012T212637Z` lowering stages emits all five selected original callbacks. This host correction supplies no original KVM admission or whole-image gain; failed and corrected commands remain compressed in `results/v-container-scope-20261012/`.
 
-RT's [independently loaded layouts/CSVs](../../experiments/rt-component-runtime/loaded-layout-analysis.md)
+RT's [independently loaded layouts/CSVs](../../archive/experiments/rt-component-runtime/loaded-layout-analysis.md)
 repeat the archive trap for selected source providers. Host run 02 tried a
 completed run's direct `work.tar.gz` after it had been packed inside its outer
 results archive. The shared orchestration reader now streams either form and
@@ -720,7 +720,7 @@ complete separate KVM comparisons with the retained compiler and source bodies.
 Run 01 separately records the authored runtime file's missing errno include,
 fixed by including its actual dependency; neither setup failure ran a guest.
 
-The [independently loaded accounting comparison/CSVs](../../experiments/rt-component-runtime/vm-loaded-analysis.md)
+The [independently loaded accounting comparison/CSVs](../../archive/experiments/rt-component-runtime/vm-loaded-analysis.md)
 find another header-order recurrence: the generic loader's tools UAPI include
 path precedes actual kernel declarations in its new entry's preprocessing.
 `BITS_PER_LONG` and page-flag definitions fail in host run
@@ -733,7 +733,7 @@ KVM. No type annotation or verifier behavior changes to cover the mismatch.
 
 ## Parallel baseline and control snapshots, 2026-10-13
 
-[The immutable-callback check/CSVs](../../experiments/sc-static-calls/IMMUTABLE-CALLBACKS-20261013.md)
+[The immutable-callback check/CSVs](../../archive/experiments/sc-static-calls/IMMUTABLE-CALLBACKS-20261013.md)
 initially reused a source tree while replacing its modified header with the
 baseline. The concurrent control build saw a missing `immutableLoad` method
 alongside three C++ type errors. A later attempt emitted null-character
@@ -760,7 +760,7 @@ compiler or admission gate.
 
 ## Separate generated BTF outputs for paired controls, 2026-10-13
 
-The [constant-record check/CSV](../../experiments/sc-static-calls/CONSTANT-RECORD-EFFECTS-20261013.md) initially omits `binding.h` from its selected-file snapshot and returns 1 at compilation. Two later control executables share one fixture path and its generated BTF files; one reports `cannot parse source BTF: -5`, so that paired launch supplies no control verdict. A complete committed include tree and separate output directories repair the setup; the isolated old control fails the intended positive and the final compiler suite passes. Raw attempts remain in `results/sc-constant-record-effects-20261013/`.
+The [constant-record check/CSV](../../archive/experiments/sc-static-calls/CONSTANT-RECORD-EFFECTS-20261013.md) initially omits `binding.h` from its selected-file snapshot and returns 1 at compilation. Two later control executables share one fixture path and its generated BTF files; one reports `cannot parse source BTF: -5`, so that paired launch supplies no control verdict. A complete committed include tree and separate output directories repair the setup; the isolated old control fails the intended positive and the final compiler suite passes. Raw attempts remain in `results/sc-constant-record-effects-20261013/`.
 
 ## Retired binaries during a scoped check, 2026-10-13
 
@@ -776,7 +776,7 @@ controller's actual tool directory is checked before retry. Evidence and
 source snapshots remain compressed under
 `results/p-native-segment-callers-20261013/`.
 
-The [static candidate-reference check/CSV](../../experiments/sc-static-calls/STATIC-TARGET-REFERENCES-20261013.md)
+The [static candidate-reference check/CSV](../../archive/experiments/sc-static-calls/STATIC-TARGET-REFERENCES-20261013.md)
 first moves a baseline control outside its include tree; its relative native
 header then fails to resolve (build return 1). Explicit paths within the frozen
 tree repair the diagnostic. The completed old compiler control returns 1
@@ -840,7 +840,7 @@ The [native forwarding check/CSV](../../experiments/v-verifier/NATIVE-FORWARDING
 
 ## Root members in retained work archives, October 14
 
-[RT's VMA protection layout analysis/CSVs](../../experiments/rt-component-runtime/protection-layout-analysis.md)
+[RT's VMA protection layout analysis/CSVs](../../archive/experiments/rt-component-runtime/protection-layout-analysis.md)
 finds a basename collision while comparing earlier generated migrations.
 `work/prior-vma/generated.c` silently replaces `work/generated.c` in the
 signal archive; a separately ordered root schema survives, so the report
@@ -869,13 +869,13 @@ These are recovery and reporting fixes, not new execution identities or gates.
 
 ## Final-liveness replay repeats the mixed-header trap, October 14
 
-The [SC 24-body replay/CSV](../../experiments/sc-static-calls/FINAL-INITIALIZER-LIVENESS-20261014.md) initially puts the current `btf_type_pass.cpp` into a preceding compiler snapshot; its newer `btf_debug_types.h` include is absent and compilation fails before checking a body. The corrected pair changes only the liveness rule in the complete frozen snapshot. A separate complete current `git archive` with the three owned overlays also builds. Failed command, both coherent sources, build results and scoped commands are retained under `results/sc-global-read-regressions-20261014b/`. The failed build supplies no compilation, KVM or admission evidence.
+The [SC 24-body replay/CSV](../../archive/experiments/sc-static-calls/FINAL-INITIALIZER-LIVENESS-20261014.md) initially puts the current `btf_type_pass.cpp` into a preceding compiler snapshot; its newer `btf_debug_types.h` include is absent and compilation fails before checking a body. The corrected pair changes only the liveness rule in the complete frozen snapshot. A separate complete current `git archive` with the three owned overlays also builds. Failed command, both coherent sources, build results and scoped commands are retained under `results/sc-global-read-regressions-20261014b/`. The failed build supplies no compilation, KVM or admission evidence.
 
 The October15 [early native-contract diagnostic/CSV](../../experiments/v-verifier/NATIVE-CONTRACTS-BEFORE-READS-20261015.md) initially copies shared uncommitted object-publication code into a host screen; a later diagnostic call exposes its changed helper arity. Replacing tracked source from a fixed git archive reproduces all67 screen outcomes. Only that pinned source plus the saved added-pass patch enters the KVM comparison; the mixed snapshot and failed host builds remain as diagnostics.
 
 ## Native image recovery preserves header and export versions, October 15
 
-[RT's original signal-entry switch/CSVs](../../experiments/rt-component-runtime/native-entry/pending-link-analysis.md) recovers39 missing members from a1046-member native thin archive. Compact relocated member ordinals differ from original exporter ordinals: the first recovery supplies timekeeping for an event object and the linker refuses duplicate symbols. Replaying the recorded relocation map and prior export composition recovers the actual providers. Recompiling those older objects with current BPF headers then produces conflicting x86_pmu BTF graphs; the unchanged prototype resolver refuses EEXIST. Their recorded e6c841aa0 header version restores strict linking while the four newer L1 replacement objects remain. No BTF ambiguity check is weakened.
+[RT's original signal-entry switch/CSVs](../../archive/experiments/rt-component-runtime/native-entry/pending-link-analysis.md) recovers39 missing members from a1046-member native thin archive. Compact relocated member ordinals differ from original exporter ordinals: the first recovery supplies timekeeping for an event object and the linker refuses duplicate symbols. Replaying the recorded relocation map and prior export composition recovers the actual providers. Recompiling those older objects with current BPF headers then produces conflicting x86_pmu BTF graphs; the unchanged prototype resolver refuses EEXIST. Their recorded e6c841aa0 header version restores strict linking while the four newer L1 replacement objects remain. No BTF ambiguity check is weakened.
 
 The same relink changes numeric BTF IDs and exposes older reports' fixed authority comparisons and attachment numbers. Reports now accept the fresh same-image source comparison and use libbpf descriptions of the executed image for target IDs, retaining exact comparisons and the older measured defaults. The metadata command runs after the guests without changing any BPF execution;103 new signal checks and the existing109-check historical report both pass. Compressed source commands, failures, ready image and39 recovered objects remain under results/rt-pending-entry-image-20261015-01/; the pushed step build is retired. This is a recurrence of the existing snapshot problem, not another rule or a new verifier permission.
 
@@ -897,7 +897,7 @@ The [native checked-provider class/CSVs](../../experiments/p-asm-files/native-ch
 
 The [typed scalar call prototype](../../archive/experiments/proto/archive/native-abi/link-call-directions/analysis.md) initially loads its verified functions but refuses publication: current headers read three functions and zero function-info records from the historical image. Its BTF places the count at byte1152. The C++ libbpf layout tool reads that existing image in place and emits five metadata offsets used only at publication; it copies neither canonical BTF nor code. Both failed guests and the diagnostic are retained, and no failed target executes. Matching the compiler snapshot does not by itself match native metadata layouts in a different execution image.
 
-The [scheduler matching-image check/CSVs](../../experiments/sc-static-calls/SCHEDULER-MATCHING-IMAGE-20261015.md)
+The [scheduler matching-image check/CSVs](../../archive/experiments/sc-static-calls/SCHEDULER-MATCHING-IMAGE-20261015.md)
 recurs in P's frozen checked-call pass: its copy still dereferences an empty
 `dbg.value`, before the committed fix in8b70e36a6. The current complete source
 snapshot lowers all152 calls and52 addresses across the159-function scope
@@ -961,7 +961,7 @@ The 2026-10-15 [scheduler arithmetic fixture](../../archive/experiments/proto/ar
 
 The October15 [trace scalar class/CSVs](../../experiments/v-verifier/ESCAPING-RECORD-SCALARS-20261015.md) initially mistook WK's compressed build-command records for ELF tools and its native-set record for a definition. Those paths retain diagnostics, not the products. Final preparation freezes actual ELF tools from WK134004's completed build, records each SHA, and borrows the real checked native definition and image. Invalid-ELF/definition attempts remain compressed with the successful source/receipt reproduction in results/v-trace-record-views-20261015/; none supplies KVM credit.
 
-The [structure-storage alias comparison/CSVs](../../experiments/u-imports/storage-aliases-20261015/analysis.md) again finds a sparse retained source tree unsuitable as a replacement for every configured header owner. The first relink lacks linux/btf_ids.h; the next old resolver lacks --preserve-ids; boot-header preparation then lacks the original complete include tree. Keep those attempts and use the current tracked ID resolver with complete retained header owners and the unchanged native machine object. Exact BTF, native function graphs, allocated bytes/addresses and fresh KVM controls establish the corrected comparison; preparation failures supply no load verdict.
+The [structure-storage alias comparison/CSVs](../../archive/experiments/u-imports/storage-aliases-20261015/analysis.md) again finds a sparse retained source tree unsuitable as a replacement for every configured header owner. The first relink lacks linux/btf_ids.h; the next old resolver lacks --preserve-ids; boot-header preparation then lacks the original complete include tree. Keep those attempts and use the current tracked ID resolver with complete retained header owners and the unchanged native machine object. Exact BTF, native function graphs, allocated bytes/addresses and fresh KVM controls establish the corrected comparison; preparation failures supply no load verdict.
 
 The [common native boundary publication/CSVs](../../experiments/p-asm-files/native-common-catalog-20261015.md)
 records a shared-checkout recurrence: SC committed a fixed packet ABI while a
@@ -980,15 +980,15 @@ A following newline-separated build still ran the previous diagnostic. Preserve
 that failed preparation and build as diagnostic, then locate the method boundary
 and run preparation/build sequentially. The final instrumented reader reproduces
 all32 original match verdicts. Evidence: `results/sc-reference-graphs-20261015/`
-and [class report](../../experiments/sc-static-calls/SCHEDULER-REFERENCE-GRAPHS-20261015.md).
+and [class report](../../archive/experiments/sc-static-calls/SCHEDULER-REFERENCE-GRAPHS-20261015.md).
 
 
-The [shared compiled-import proof/CSVs](../../experiments/sc-static-calls/COMPILED-CODE-ABI-20261015.md) initially failed its standalone build because the moved helper dereferenced Module with only its forward declaration available. Include llvm/IR/Module.h in the shared header itself. The linker also needs the repository's existing kernel/tools/lib and kernel/tools/include roots for libbpf declarations. Frozen final builds and both initial failures remain in `results/sc-compiled-abi-20261015/`.
+The [shared compiled-import proof/CSVs](../../archive/experiments/sc-static-calls/COMPILED-CODE-ABI-20261015.md) initially failed its standalone build because the moved helper dereferenced Module with only its forward declaration available. Include llvm/IR/Module.h in the shared header itself. The linker also needs the repository's existing kernel/tools/lib and kernel/tools/include roots for libbpf declarations. Frozen final builds and both initial failures remain in `results/sc-compiled-abi-20261015/`.
 
 The October15 [composed native storage refresh/CSV](../../archive/experiments/u-imports/composed-storage-20261015/analysis.md) reapplies the existing C++ VAR-alias rule to a later common image whose encoder output was stale. All156 eligible VAR targets normalize without renumbering types or changing prototypes/code/data;26 KVM loads recover the two remaining rwlock admissions, retain eleven positives and lose zero. Retained-BTF relinking now consumes that actual input directly, instead of first depending on a pruned DWARF encoder whose output would be discarded. Seven host controls preserve fresh encoding/error behavior and retained idempotence. A final clean-source rebuild reproduces both complete image files; unrelated shared helper symlink work stays excluded. One existing registry group replaces the older fourteen-group accounting assumption. No runtime execution or cost is inferred.
 
 
-The [SC full indirect-class check/CSVs](../../experiments/sc-static-calls/IMAGE-CHECKED-CLASS-20261015.md)
+The [SC full indirect-class check/CSVs](../../archive/experiments/sc-static-calls/IMAGE-CHECKED-CLASS-20261015.md)
 initially freezes componentizer sources and the L1 type header but omits
 kernel/tools/lib/bpf, so its class-control build stops at bpf/btf.h. Add the
 matching committed kernel tools/lib/bpf and tools/include trees to the frozen
@@ -1001,14 +1001,14 @@ SC storage-callback preparation, 2026-10-15: the tracked native type comparator
 is kernel/ebpfos/checked_dispatch_types.h inside the kernel checkout, not
 include/linux/ebpfos_checked_dispatch_types.h. The rejected archive and corrected
 frozen header readback are retained in `results/sc-signature-groups-20261015/`;
-[analysis/CSVs](../../experiments/sc-static-calls/IMAGE-STORAGE-CALL-TYPES-20261015.md).
+[analysis/CSVs](../../archive/experiments/sc-static-calls/IMAGE-STORAGE-CALL-TYPES-20261015.md).
 
 The [October15 bulk register ABI and merged-image check/CSVs](../../experiments/p-asm-files/native-register-class-20261015.md) repeats the snapshot trap: a fresh allocation tool read from moving HEAD was paired with an older frozen header, and a relocated linker first lacked its sibling prototype-capture C file. Capture the whole helper closure from one explicit commit; the consistent `fd1f78c98` tool/header pair resumes from the completed machine object. The older resumer also requires retained BTF, whereas the committed resumer supports fresh BTF on that object. Stopped commands remain in `results/p-native-register-class-20261015/`; final7,218-entry registration and all7,165 prior graphs/tags pass. A metadata reader initially ran while the same definition was being rewritten; its Clang crash is retained without causal attribution, and the final comparison uses a private immutable definition and temporary directory.
 
-The [October16 typed-writer compiler check](../../experiments/u-imports/typed-memory-writers-20261016/analysis.md) repeats the relative-dependency trap for the product linker: archiving componentizer alone omits tools/ownership/btf_model.h, and linking only link.cpp omits the existing BtfModel/readJson implementation. Capture the ownership headers and btf_model.cpp from the same source base and use the normal linker build recipe before comparing behavior. Both final product-linker arms then compile and reproduce all five actual source bodies; the failed setup is not a compiler admission result.
+The [October16 typed-writer compiler check](../../archive/experiments/u-imports/typed-memory-writers-20261016/analysis.md) repeats the relative-dependency trap for the product linker: archiving componentizer alone omits tools/ownership/btf_model.h, and linking only link.cpp omits the existing BtfModel/readJson implementation. Capture the ownership headers and btf_model.cpp from the same source base and use the normal linker build recipe before comparing behavior. Both final product-linker arms then compile and reproduce all five actual source bodies; the failed setup is not a compiler admission result.
 
 
-The [October16 scheduler transport check](../../experiments/sc-static-calls/SCHEDULER-POINTER-TRANSPORT-20261016.md)
+The [October16 scheduler transport check](../../archive/experiments/sc-static-calls/SCHEDULER-POINTER-TRANSPORT-20261016.md)
 first copied a shared live BTF pass containing another lane's record-alias
 method into older frozen headers; Clang correctly reports the missing method.
 Reconstruct only the owned hunks on the frozen source. Test a separately
@@ -1018,10 +1018,10 @@ forward declaration. Failed builds stay in `results/sc-callcast-20261016/`.
 
 The [October 16 per-CPU image build](../../archive/experiments/p-asm-files/cpu-instances-20261016/analysis.md) finds two retired predecessor paths: the register image no longer has its temporary initcall-order script, and U's published raw image has been removed. The resumption uses the retained packet image's script (validated against current initcall symbols) and the published register image's storage BTF instead. All 7,218 prior prototypes/tags and 234 per-CPU symbol locations remain equal. The failed paths and corrected link receipts are in `results/p-cpu-instances-20261016/image-build-{01,03,04}/`; absent predecessor files are setup failures, not KVM or verifier verdicts.
 
-The [October16 scheduler BTF repair/CSVs](../../experiments/u-imports/scheduler-btf-finalization-20261016/analysis.md) catches two more mixed snapshots. Copying a live shared type pass imports an unfinished transport-header hook, so the frozen candidate cannot build; overlay only the owned duplicate-identity hunk on the old archive. Later, a current relocation test is compiled with an older relocation header and five unrelated controls fail. Rebuild that tool and its full relative header set from one committed archive, then apply only the owned changes. The final54 controls pass. The unsuccessful compiler-only candidate remains a separate withdrawn diagnostic; only the final producer/image-link comparison supplies the reported admissions.
+The [October16 scheduler BTF repair/CSVs](../../archive/experiments/u-imports/scheduler-btf-finalization-20261016/analysis.md) catches two more mixed snapshots. Copying a live shared type pass imports an unfinished transport-header hook, so the frozen candidate cannot build; overlay only the owned duplicate-identity hunk on the old archive. Later, a current relocation test is compiled with an older relocation header and five unrelated controls fail. Rebuild that tool and its full relative header set from one committed archive, then apply only the owned changes. The final54 controls pass. The unsuccessful compiler-only candidate remains a separate withdrawn diagnostic; only the final producer/image-link comparison supplies the reported admissions.
 
 
-The [October16 consuming-cell check/CSVs](../../experiments/sc-static-calls/IMAGE-STORED-CALLBACK-TYPES-20261016.md)
+The [October16 consuming-cell check/CSVs](../../archive/experiments/sc-static-calls/IMAGE-STORED-CALLBACK-TYPES-20261016.md)
 first imports a setup script merely to reuse its command runner, which also
 re-extracts HEAD over the candidate header. The apparent candidate and failed
 positive controls were therefore baseline diagnostics. Separate one-time
@@ -1032,17 +1032,17 @@ than its forward declaration; both failures and corrected recipes are retained.
 
 The October 16 native-call-witness replay borrowed a completed WK build that was retired during the check. The first later rebuild consequently lost its `bpf/btf.h` include root. Rebuilding the same archived compiler sources with the repository kernel tools headers completed the three-root replay; exact failed/corrected commands are retained under `results/p-native-call-witness-20261016/`. [Replay evidence](../../archive/experiments/p-asm-files/native-call-witness-20261016/analysis.md).
 
-The call-transport follow-up also confirms that the archived build recipe must retain the standalone linker's `-fexceptions` override after `llvm-config-18 --cxxflags`, which supplies `-fno-exceptions`. Omitting that existing product flag rejects its `throw`/`try` code before the control runs; the corrected build and72 host controls pass. Failed/corrected commands: `results/p-native-call-transport-20261016/`. [Evidence](../../archive/experiments/p-asm-files/native-call-transport-20261016/analysis.md). The [SC80-function missing-binding check/CSVs](../../experiments/sc-static-calls/NATIVE-BINDING-GROUP-20261016.md) repeats this omission;the corrected frozen build and9 transport/diagnostic controls pass. Its retained SCH core archive uses `units/ID.bc.gz`,while fair/rt/deadline use `inputs/ID.bc`:choose the actual archive member and validate the manifest SHA before consuming a unit. Both failed preparations are recorded under `results/sc-native-records-20261016/`;all80 final image-link refusals remain unchanged.
+The call-transport follow-up also confirms that the archived build recipe must retain the standalone linker's `-fexceptions` override after `llvm-config-18 --cxxflags`, which supplies `-fno-exceptions`. Omitting that existing product flag rejects its `throw`/`try` code before the control runs; the corrected build and72 host controls pass. Failed/corrected commands: `results/p-native-call-transport-20261016/`. [Evidence](../../archive/experiments/p-asm-files/native-call-transport-20261016/analysis.md). The [SC80-function missing-binding check/CSVs](../../archive/experiments/sc-static-calls/NATIVE-BINDING-GROUP-20261016.md) repeats this omission;the corrected frozen build and9 transport/diagnostic controls pass. Its retained SCH core archive uses `units/ID.bc.gz`,while fair/rt/deadline use `inputs/ID.bc`:choose the actual archive member and validate the manifest SHA before consuming a unit. Both failed preparations are recorded under `results/sc-native-records-20261016/`;all80 final image-link refusals remain unchanged.
 
 
-The [Oct16 SC record-ABI check](../../experiments/sc-static-calls/SOURCE-RECORD-EXPANSION-20261016.md)
+The [Oct16 SC record-ABI check](../../archive/experiments/sc-static-calls/SOURCE-RECORD-EXPANSION-20261016.md)
 first failed while copying a frozen tree: `tools/include/linux/pci_ids.h` was a
 symlink whose `include/linux/pci_ids.h` target had not been archived. Include
 that target from the same frozen kernel commit and preserve header symlinks
 when copying source-only compiler snapshots. This preparation failure is
 retained; no canonical IR, BTF or image is copied.
 
-The [October16 native union-storage inspection/CSVs](../../experiments/u-imports/native-union-storage-20261016/analysis.md) first includes libdw (and its system elf.h macros) before LLVM's ELFObjectFile.h, so macros such as ET_LOOS expand inside LLVM's enum declarations and Clang rejects the diagnostic helper. The product tools' frozen dependency order was unaffected. Removing the helper's unused native-allocation include completes the same inspection. Retain the failed build separately from the successful source/native type comparison; this header-order failure says nothing about a storage binding or verifier result.
+The [October16 native union-storage inspection/CSVs](../../archive/experiments/u-imports/native-union-storage-20261016/analysis.md) first includes libdw (and its system elf.h macros) before LLVM's ELFObjectFile.h, so macros such as ET_LOOS expand inside LLVM's enum declarations and Clang rejects the diagnostic helper. The product tools' frozen dependency order was unaffected. Removing the helper's unused native-allocation include completes the same inspection. Retain the failed build separately from the successful source/native type comparison; this header-order failure says nothing about a storage binding or verifier result.
 
 The [October16 literal-format image/CSVs](../../archive/experiments/p-asm-files/native-literal-words-20261016/analysis.md)
 repeats the resumer trap with omitted `global_storage_views.h`, `finalize_btf.h`
@@ -1052,7 +1052,7 @@ IDs in KVM. All three incomplete snapshots remain compressed in the cited raw;
 none is counted as a compiler/verifier refusal or execution result.
 
 
-The [Oct16 frontend-input default check/CSVs](../../experiments/sc-static-calls/SOURCE-TYPES-DEFAULT-20261016.md) finds a non-code dependency omitted by the source-suffix snapshot: optional frontend JSON was wired into the runner but absent from fresh captures, so the old runner selected0 proof records. Capture the consumed small input alongside its Python module, resolve it from that module rather than a controller's reassigned repository ROOT, and include its bytes in the watcher. The matching source-BTF candidate selects all8 existing records;27 host controls retain historical replay absence and exclude stale bundled BTF facts. This is input delivery evidence, not new original-function compilation or KVM admission.
+The [Oct16 frontend-input default check/CSVs](../../archive/experiments/sc-static-calls/SOURCE-TYPES-DEFAULT-20261016.md) finds a non-code dependency omitted by the source-suffix snapshot: optional frontend JSON was wired into the runner but absent from fresh captures, so the old runner selected0 proof records. Capture the consumed small input alongside its Python module, resolve it from that module rather than a controller's reassigned repository ROOT, and include its bytes in the watcher. The matching source-BTF candidate selects all8 existing records;27 host controls retain historical replay absence and exclude stale bundled BTF facts. This is input delivery evidence, not new original-function compilation or KVM admission.
 
 
 The October16 [bulk scalar-load replay](../../archive/experiments/p-asm-files/native-field-bulk-20261016/analysis.md) repeats initcall counter drift when rebuilding only native metadata: seven new registrations move `ebpfos_native_init` from counter7767 to7774. Reusing the preceding selector script lets Linux and a userspace ABI family run while native registration never runs. Regenerating all281 selectors from the new thin archive with `retained_order` restores the native initializer; the first guest remains a diagnostic, not registration evidence. Its raw dmesg, selector diff and corrected guest are retained under `results/p-native-field-bulk-20261016/`.
@@ -1078,17 +1078,17 @@ results/ev-eval-20261016-17/initial-build/ and the parent run directory.
 
 The [October16 scheduler provider/entry audit](../../archive/experiments/sch-file-link/body-providers-20261016/analysis.md) repeats the incomplete LLVM reader include: IRReader supplies only a forward declaration of Module. Include llvm/IR/Module.h in the diagnostic itself before using getFunction or destroying its unique_ptr; the corrected build reads all42 emitted entry contracts. This host setup failure supplies no verifier or linking credit.
 
-The [October16 linked-argument check/CSVs](../../experiments/u-imports/linked-object-arguments-20261016/analysis.md) repeats the orchestration omission: archiving the componentizer and WK source without tools/kvm_guest.py stops the first scoped preparation at import. Restore that helper from the same pin and include it in the archive recipe; preserve the failed host log separately. The corrected three27-load KVM arms keep one coherent compiler/image/environment per comparison, and only final product-pass objects receive rule credit. The common rule advances2 roots without admission or loss; all27 Linux text sections stay identical, while one synthetic load-entry section changes.
+The [October16 linked-argument check/CSVs](../../archive/experiments/u-imports/linked-object-arguments-20261016/analysis.md) repeats the orchestration omission: archiving the componentizer and WK source without tools/kvm_guest.py stops the first scoped preparation at import. Restore that helper from the same pin and include it in the archive recipe; preserve the failed host log separately. The corrected three27-load KVM arms keep one coherent compiler/image/environment per comparison, and only final product-pass objects receive rule credit. The common rule advances2 roots without admission or loss; all27 Linux text sections stay identical, while one synthetic load-entry section changes.
 
 
 The [October16 destructive-dispatch host check](../../experiments/p-asm-files/native-destructive-dispatch-20261016/analysis.md) initially omitted checked_dispatch_types.h from the archived source subset. The shell continued after that failure and prematurely pushed the first kernel optimization. Restore the exact pinned sibling header and rerun all392 plain guard pairs, seven destructive controls and the OOM refusal before parent publication; retain the initial failure separately. An earlier successful build cannot validate a changed header/source unit.
 
 
-The [SC final-link producer repair/CSVs](../../experiments/sc-static-calls/FINAL-LINK-STORAGE-20261016.md) catches a shared-file snapshot race:copying the live relinker captured an in-flight wrapper calling --relocate-storage while its archived C++ completer lacked that mode. The native link completed,but packaging stopped with2. Freeze shared files from one committed parent plus the owned hunk,as for publication,rather than copying neighboring live changes. The corrected rebuild and exact booted-BTF reproduction pass;the mixed wrapper and failed commands remain under results/sc-datasec-final-20261016/. Diagnostic readers also take explicit output paths:an after-reader initially reused the before CSV filename;both unchanged inputs were re-extracted before publication.
+The [SC final-link producer repair/CSVs](../../archive/experiments/sc-static-calls/FINAL-LINK-STORAGE-20261016.md) catches a shared-file snapshot race:copying the live relinker captured an in-flight wrapper calling --relocate-storage while its archived C++ completer lacked that mode. The native link completed,but packaging stopped with2. Freeze shared files from one committed parent plus the owned hunk,as for publication,rather than copying neighboring live changes. The corrected rebuild and exact booted-BTF reproduction pass;the mixed wrapper and failed commands remain under results/sc-datasec-final-20261016/. Diagnostic readers also take explicit output paths:an after-reader initially reused the before CSV filename;both unchanged inputs were re-extracted before publication.
 
 ## Rebuilt C owners also need current initcall selectors, 2026-10-16
 
-The [PP file-constructor refresh](../../experiments/pp-process-versions/factory-analysis.md)
+The [PP file-constructor refresh](../../archive/experiments/pp-process-versions/factory-analysis.md)
 repeats the initcall trap after deleting one unnecessary C statement. The owner
 compiles and the native image links, but its selector still names line486 while
 the object emits line485. The four-byte pp_init record lands outside the actual
@@ -1103,7 +1103,7 @@ both ELF symbol positions and their initialization ranges; this diagnoses the
 missing initialization without adding a runtime identity or publication gate.
 Frozen headers, service objects and old raw output remain unchanged.
 
-The [source-discovery preparation](../../experiments/pp-process-versions/owner-analysis.md)
+The [source-discovery preparation](../../archive/experiments/pp-process-versions/owner-analysis.md)
 also repeats the local-header omission: its first copied include set lacks
 `field_policy.h`, so the retained C invocation stops before producing LLVM.
 Restore that unchanged header from the same prior image, retain the failed
@@ -1116,7 +1116,7 @@ factory bitcode, dependency file and relative C++ projection-reader header.
 
 The [SCH compiler-handoff check](../../archive/experiments/sch-file-link/compiler-tools-20261017/analysis.md) finds that iterating only old artifact names silently drops an explicitly requested later `bpf-codegen`; the real selector falls back to `llc-18`. Restore the union of saved and explicitly requested artifacts, keeping the frozen pass recipe unchanged and recording a missing old tool hash as null. Two restoration controls and25 preparation-cache/nine pipeline controls pass. The paired host emission reproduces the existing488-byte sched_balance_rq object exactly, not a new current-WK admission or link. Current stack-record lowering and the backend still need coherent adoption together; do not credit35 new callers from the retained blocker count. Raw commands and corrected diagnostic attempts remain cited by the analysis.
 
-The [entry-slot publication/CSVs](../../experiments/sc-static-calls/NATIVE-ENTRY-SLOTS-20261017.md) repeats incomplete source capture: the first relinker snapshot omits prepare_global_vars.cpp and fails before any guest. The complete committed componentizer tree repairs it; the libbpf snapshot also needs tools/scripts for its Makefile support. New diagnostic/init entry selectors are resolved from the current objects. Setup failures remain in `results/sc-slot-consumer-20261017/`; the final-source BPF rebuild retains byte-identical .text, syscall, .BTF and .BTF.ext sections before its completed KVM run.
+The [entry-slot publication/CSVs](../../archive/experiments/sc-static-calls/NATIVE-ENTRY-SLOTS-20261017.md) repeats incomplete source capture: the first relinker snapshot omits prepare_global_vars.cpp and fails before any guest. The complete committed componentizer tree repairs it; the libbpf snapshot also needs tools/scripts for its Makefile support. New diagnostic/init entry selectors are resolved from the current objects. Setup failures remain in `results/sc-slot-consumer-20261017/`; the final-source BPF rebuild retains byte-identical .text, syscall, .BTF and .BTF.ext sections before its completed KVM run.
 
 
 The [NULL-composition scoped run](../../archive/experiments/p-asm-files/native-null-composition-20261017/analysis.md) repeats an incomplete frozen-tool snapshot:copying tools/componentizer alone leaves user_window_run.py without tools/kvm_guest.py. The first launch stops on ModuleNotFoundError before QEMU starts;it receives no execution credit. Freeze the sibling dependency too and retain both launcher output and the actual corrected guest command.
@@ -1445,7 +1445,7 @@ The [V operations-map execution and CSVs](../../experiments/v-linking/operations
 
 The [V component epoch API and CSVs](../../experiments/v-linking/component-epoch-20261028/analysis.md) repeat the partial-SDK trap: copying tools/lib/bpf, tools/include and tools/build omitted root scripts/bpf_doc.py and include/uapi/linux/bpf.h, which libbpf uses to generate bpf_helper_defs.h. The first library build stops at that missing script; the first test preparation starts no guest because descriptor objects are absent. Restoring both dependencies and including Linux types before bpf_helpers.h builds the frozen SDK and descriptors. All seven subsequent KVM guests pass; original preparation failures and the failed descriptor source remain raw. Reusable SDK, libraries and objects are retained under /workspaces/v-inputs/component-epoch-20261028/.
 
-The entry-object client SDK also needs `scripts/bpf_doc.py` and `tools/arch` when libbpf rebuilds helper definitions and architecture wrappers. The [RT lane CSV](../../experiments/rt-linking/results.csv) retains both omitted-dependency failures and the successful frozen-SDK KVM replay. The [November4 TEST host-input recovery](../../experiments/testclean/analysis.md#cross-module-host-regression-and-recovered-epoch-inputs-november-4) repeats the missing root-script dependency while reconstructing the real pre-epoch library from its recorded SDK. Restoring that SDK's original generator completes preparation and the existing host ELF/library compatibility cases pass; this recovery runs no KVM migration. The documented durable bundle had been empty, and its remover is unknown.
+The entry-object client SDK also needs `scripts/bpf_doc.py` and `tools/arch` when libbpf rebuilds helper definitions and architecture wrappers. The [RT lane CSV](../../archive/experiments/rt-linking/results.csv) retains both omitted-dependency failures and the successful frozen-SDK KVM replay. The [November4 TEST host-input recovery](../../experiments/testclean/analysis.md#cross-module-host-regression-and-recovered-epoch-inputs-november-4) repeats the missing root-script dependency while reconstructing the real pre-epoch library from its recorded SDK. Restoring that SDK's original generator completes preparation and the existing host ELF/library compatibility cases pass; this recovery runs no KVM migration. The documented durable bundle had been empty, and its remover is unknown.
 
 The WK [trusted-source integration CSV](../../experiments/wk-whole-kernel/w2/runs.csv)
 records a kernel snapshot assembled over the wrong base: using W1's final

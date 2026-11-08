@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-admission-drain-regression-20261012-01.tar.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/admission-analysis.md](../../../experiments/rt-component-runtime/admission-analysis.md):
+From [archive/experiments/rt-component-runtime/admission-analysis.md](../../archive/experiments/rt-component-runtime/admission-analysis.md):
 
 > Final raw is `results/rt-admission-closure-20261012-06/`, untracked and compressed.
 > Key CSV, complete observations and

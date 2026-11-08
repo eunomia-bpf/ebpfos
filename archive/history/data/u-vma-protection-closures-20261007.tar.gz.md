@@ -5,7 +5,7 @@ Reviewed 2026-10-10 from `results/u-vma-protection-closures-20261007.tar.gz`; na
 ## Scope
 
 Retained u vma protection closures 20261007 experiment output.
-Original experiment context: [2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md), [VMA-PROTECTION-CLOSURES.md](../../../experiments/u-imports/VMA-PROTECTION-CLOSURES.md).
+Original experiment context: [2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md), [VMA-PROTECTION-CLOSURES.md](../../archive/experiments/u-imports/VMA-PROTECTION-CLOSURES.md).
 
 Recorded invocation/tool observation (`u-vma-protection-closures-20261007/compiler.log`):
 

@@ -51,7 +51,7 @@ Preserving both the failed-BTF execution and accepted-BTF controls retains the a
 
 ## Notice it early
 
-The [October 11 GS store control](../../experiments/u-imports/percpu-stores-20261011.md)
+The [October 11 GS store control](../archive/experiments/u-imports/percpu-stores-20261011.md)
 replaced only its diagnostic caller with a call-frame/stack carrier to avoid
 the separate map lease. LLVM `deleteBody()` cleared its debug subprogram;
 libbpf then skipped function BTF and authority preparation rejected `EINVAL`.

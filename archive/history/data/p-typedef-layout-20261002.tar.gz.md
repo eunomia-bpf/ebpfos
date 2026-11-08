@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-typedef-layout-20261002.tar.gz`. Run date 20
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/import-layout/scalar-summary.md](../../../docs/history/retired-experiments/p-planner/import-layout/scalar-summary.md):
+From [docs/history/retired-archive/experiments/p-planner/import-layout/scalar-summary.md](../../../docs/history/retired-archive/experiments/p-planner/import-layout/scalar-summary.md):
 
 > The audit compares complete printed typedef chains ending in built-in scalar
 > types. A fixture with `count_t` resolving to `int` in the consumer and

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-prefetch-20261003.tar.gz`. Run date 2026-10-
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/p-planner/prefetch-hint/STATUS.md](../../../experiments/p-planner/prefetch-hint/STATUS.md):
+From [archive/experiments/p-planner/prefetch-hint/STATUS.md](../../archive/experiments/p-planner/prefetch-hint/STATUS.md):
 
 > - Generic P rule recognizes an alternative whose only machine paths are `prefetcht0` and `prefetchw`, and removes the cache hint before BPF codegen. It does not remove memory accesses or verifier-visible safety checks.
 > - On the matching BusyBox image and 1,015 exact IR joins, the exact `queued_spin_lock_slowpath` unit changed from P `changed=0, unmapped=29` to `changed=1, unmapped=28`. The rule removes one exact form; 805 selected roots remain blocked at x86 preflight in both arms. Pipe-write slice: 1/16 in both arms.

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-native-call-contracts-20261011.tar.gz`. Run
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/NATIVE-CALL-CONTRACTS-20261011.md](../../../experiments/sc-static-calls/NATIVE-CALL-CONTRACTS-20261011.md):
+From [archive/experiments/sc-static-calls/NATIVE-CALL-CONTRACTS-20261011.md](../../archive/experiments/sc-static-calls/NATIVE-CALL-CONTRACTS-20261011.md):
 
 > Key data. Raw
 > `results/sc-native-call-contracts-20261011/`, compressed after publication to
@@ -22,8 +22,8 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `sc-native-call-contracts-20261011/publication/experiments/sc-static-calls/STATUS.md`: | Partially evaluate literal callbacks with constant source bodies and dominating NULL guards | 0; [candidate withheld](CONSTANT-CALLBACK-SCREEN-20261011.md): one scheduler edge removed, both arms retain GS INC/DEC failures | Eighteen compiler controls and callback replay pass; no KVM |
-- `sc-native-call-contracts-20261011/publication/experiments/sc-static-calls/STATUS.md`: | Rank unavailable assembly dependencies by their recorded preparation failure | 0; [reporting correction](CORE-FIELD-PREREQUISITES-20261011.md), no compiler change | Three saved roots retain all 2,411 dependency counts/examples/order; 58 report controls pass; no new KVM |
+- `sc-native-call-contracts-20261011/publication/archive/experiments/sc-static-calls/STATUS.md`: | Partially evaluate literal callbacks with constant source bodies and dominating NULL guards | 0; [candidate withheld](CONSTANT-CALLBACK-SCREEN-20261011.md): one scheduler edge removed, both arms retain GS INC/DEC failures | Eighteen compiler controls and callback replay pass; no KVM |
+- `sc-native-call-contracts-20261011/publication/archive/experiments/sc-static-calls/STATUS.md`: | Rank unavailable assembly dependencies by their recorded preparation failure | 0; [reporting correction](CORE-FIELD-PREREQUISITES-20261011.md), no compiler change | Three saved roots retain all 2,411 dependency counts/examples/order; 58 report controls pass; no new KVM |
 - `sc-native-call-contracts-20261011/publication/tools/componentizer/indirect_calls/README.md`: A fixed local data object can be passed to a private writing helper when its
 - `sc-native-call-contracts-20261011/publication/tools/componentizer/indirect_calls/README.md`: argument copies remain unsupported. This classifies source effects; it adds
 - `sc-native-call-contracts-20261011/publication/tools/componentizer/indirect_calls/README.md`: this summary does not lower an instruction or grant pointer authority.
@@ -49,7 +49,7 @@ Table format revision: 2.
 
 Extraction limitations (current raw availability is recorded in the inventory):
 
-- sc-native-call-contracts-20261011/publication/experiments/sc-static-calls/native-call-contracts-20261011.csv: no unambiguous named header; cells retained by position, column meanings need review
+- sc-native-call-contracts-20261011/publication/archive/experiments/sc-static-calls/native-call-contracts-20261011.csv: no unambiguous named header; cells retained by position, column meanings need review
 - sc-native-call-contracts-20261011/final-source/tools/componentizer/whole_kernel/koperation-inputs-fixture/expected-ids.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - sc-native-call-contracts-20261011/final-source/tools/componentizer/migrate/rules.tsv: no unambiguous named header; cells retained by position, column meanings need review
 - sc-native-call-contracts-20261011/graph.csv: no unambiguous named header; cells retained by position, column meanings need review

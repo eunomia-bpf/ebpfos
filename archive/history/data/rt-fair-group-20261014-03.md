@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-fair-group-20261014-03`. Run date 2026-10-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/fair-group-analysis.md](../../../experiments/rt-component-runtime/fair-group-analysis.md):
+From [archive/experiments/rt-component-runtime/fair-group-analysis.md](../../archive/experiments/rt-component-runtime/fair-group-analysis.md):
 
 > Final raw `results/rt-fair-group-20261014-03/` contains the separate passing
 > native/eBPF guests, compressed verifier/serial/workload output, compiler and

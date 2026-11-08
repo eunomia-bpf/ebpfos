@@ -36,7 +36,7 @@ and16 actual `put_pipe_info` calls, but WK's headline stayed3,568 because discov
 only searched one directory depth. The actual receipts lived under
 `union-pointer-writers-20261018/live/live/`. Discovery now walks nested named
 cohorts, locates their analysis and applies the unchanged full entry/load/restore
-reader before deduplicating names. The [source cohort](../experiments/u-imports/union-pointer-writers-20261018/analysis.md)
+reader before deduplicating names. The [source cohort](../archive/experiments/u-imports/union-pointer-writers-20261018/analysis.md)
 adds exactly two names; it is not a new KVM run or simultaneous residency.
 The [memory caller composition](../../experiments/eval/agent-evolution-memory-20261018/callers/analysis.md)
 then adds two actual newly linked callers rather than ending at the one-function

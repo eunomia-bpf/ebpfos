@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-provider-feedback-20261004.tar.gz`. Run date
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/PROVIDER-FEEDBACK.md](../../../experiments/u-imports/PROVIDER-FEEDBACK.md):
+From [archive/experiments/u-imports/PROVIDER-FEEDBACK.md](../../archive/experiments/u-imports/PROVIDER-FEEDBACK.md):
 
 > Raw targeted compile, focused guest failures, binding tables and full KVM
 > reload: `results/u-provider-feedback-20261004/`. All nine four-vCPU batches

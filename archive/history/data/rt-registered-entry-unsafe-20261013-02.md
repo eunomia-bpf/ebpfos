@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-registered-entry-unsafe-20261013-02`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/registered-entry-analysis.md](../../../experiments/rt-component-runtime/registered-entry-analysis.md):
+From [archive/experiments/rt-component-runtime/registered-entry-analysis.md](../../archive/experiments/rt-component-runtime/registered-entry-analysis.md):
 
 > Negative pair samples
 > target 1 / registration 1, holds before reservation, and allows the original

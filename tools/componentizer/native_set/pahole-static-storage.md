@@ -73,7 +73,7 @@ ELF symbol extent. It compares allocated machine bytes before and
 after metadata encoding. Fixtures with intentionally invalid debug/symbol
 metadata are never executed.
 
-[Scheduler group measurement](../../../experiments/u-imports/static-storage-20261015/analysis.md)
+[Scheduler group measurement](../../../archive/experiments/u-imports/static-storage-20261015/analysis.md)
 records the complete remaining source-storage group, exact image preparation
 and KVM verdicts. V retains pointer-load and argument provenance work.
 
@@ -108,7 +108,7 @@ and a distinct matching ELF object. The nominal C type stays unchanged; the
 VAR cell and DATASEC bounds describe the actual object and section. The compiler
 separately checks source layouts and direct accesses against the real extent,
 and withholds typed views for unproved offsets. Ordinary symbol binding still
-runs, and the verifier decides the access. This changes no pointer or store contract. [Default preparation check](../../../experiments/u-imports/fresh-flexible-storage-20261015/analysis.md).
+runs, and the verifier decides the access. This changes no pointer or store contract. [Default preparation check](../../../archive/experiments/u-imports/fresh-flexible-storage-20261015/analysis.md).
 
 The retained path needs LLVM18 development libraries to build the projector.
 Without `--storage-btf`, retained storage-view refresh and fresh image
@@ -134,7 +134,7 @@ These limits withhold a typed view; they do not stop ordinary symbol binding. Ph
 placeholders supply no C type. The compiler recovers their description from
 the allocated native VAR before the ordinary layout checks, including the
 existing scalar storage view. No capture object is linked into the kernel.
-[Source scalar comparison and scoped results](../../../experiments/u-imports/source-native-storage-20261016/analysis.md).
+[Source scalar comparison and scoped results](../../../archive/experiments/u-imports/source-native-storage-20261016/analysis.md).
 
 With typed globals enabled and no explicit storage source, the image builder
 now collects complete extern declarations automatically from the configured
@@ -143,4 +143,4 @@ This metadata-only compilation uses `-O0` so unused declarations survive;
 its code and declaration witnesses are never linked. The existing scalar
 type, contract, ELF identity and extent checks still decide which allocations
 can receive descriptions. This creates no field read invariant or pointer
-permission. [Automatic capture and scoped checks](../../../experiments/u-imports/automatic-storage-20261019/analysis.md).
+permission. [Automatic capture and scoped checks](../../../archive/experiments/u-imports/automatic-storage-20261019/analysis.md).

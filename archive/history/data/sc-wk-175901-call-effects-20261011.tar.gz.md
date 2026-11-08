@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-wk-175901-call-effects-20261011.tar.gz`. Ru
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/PRIORITY.md](../../../experiments/sc-static-calls/PRIORITY.md):
+From [archive/experiments/sc-static-calls/PRIORITY.md](../../archive/experiments/sc-static-calls/PRIORITY.md):
 
 > Call groups,
 > writer groups,

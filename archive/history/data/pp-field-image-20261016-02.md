@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-field-image-20261016-02`. Run date 2026-10-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/field-analysis.md](../../../experiments/pp-process-versions/field-analysis.md):
+From [archive/experiments/pp-process-versions/field-analysis.md](../../archive/experiments/pp-process-versions/field-analysis.md):
 
 > Final image raw: `results/pp-field-image-20261016-03/`; original aggregate
 > retained once at `results/pp-field-image-20261016-02/native-machine.o.gz`.

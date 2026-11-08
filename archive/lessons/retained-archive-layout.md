@@ -17,7 +17,7 @@ Fixed-depth parent lookups point into `archive/history/` after relocation; alias
 Retained runners now locate the repository by `AGENTS.md` / git; canonical inputs and original commands remain at their existing paths.
 Evidence: `results/docs-archive-root-20261010.tar.gz` (six old/new-path controls; no census or KVM run); relocation rule: `AGENTS.md`, Git workflow.
 
-The [October27 evaluation consolidation](../../experiments/org-20261027/evaluation/analysis.md) catches a related launch-layout dependency: current census modules become libraries, while the regression framework overlays them into a historical tree that still executes script files. Preserve that historical entry protocol in its generated overlays and retain the shared argument helper. A real host subprocess control verifies that the archived controller enters exactly once; no compiler or KVM rerun is implied. The initial help/report readbacks also retain their fixed-depth scratch-root failures and corrected repository-location setup.
+The [October27 evaluation consolidation](../archive/experiments/org-20261027/evaluation/analysis.md) catches a related launch-layout dependency: current census modules become libraries, while the regression framework overlays them into a historical tree that still executes script files. Preserve that historical entry protocol in its generated overlays and retain the shared argument helper. A real host subprocess control verifies that the archived controller enters exactly once; no compiler or KVM rerun is implied. The initial help/report readbacks also retain their fixed-depth scratch-root failures and corrected repository-location setup.
 
 <a id="archive-relocation--root-cause"></a>
 ## Root cause
@@ -86,26 +86,26 @@ root and snapshot checks; no prototype execution or KVM result follows.
 <a id="archive-relocation--runtime-source-organization-2026-10-25"></a>
 ## Runtime source organization, 2026-10-25
 
-The [runtime move](../../experiments/org-20261025/runtime/analysis.md) caught a path collision: `runtime/compiled` names both source and a guest-output directory, and `runtime/compiled-entry-drain` occurs inside an archived prototype path. A broad directory replacement changed receipt lookup; the source-handoff control caught it before commit. Source paths now follow the move while recorded result paths and explicit historical Git lookups retain their original coordinates. Relative includes and repository-root lookups are checked with the moved controls. This is the same relocation problem, without a new compiler or admission rule.
+The [runtime move](../archive/experiments/org-20261025/runtime/analysis.md) caught a path collision: `runtime/compiled` names both source and a guest-output directory, and `runtime/compiled-entry-drain` occurs inside an archived prototype path. A broad directory replacement changed receipt lookup; the source-handoff control caught it before commit. Source paths now follow the move while recorded result paths and explicit historical Git lookups retain their original coordinates. Relative includes and repository-root lookups are checked with the moved controls. This is the same relocation problem, without a new compiler or admission rule.
 
 
 <a id="archive-member-root-versus-filesystem-path"></a>
 <a id="archive-member-root-versus-filesystem-path--a-filesystem-path-did-not-name-the-retained-tar-member"></a>
 # A filesystem path did not name the retained tar member
 
-An archive can retain every original file while its member names start below the filesystem path used to create it. Looking up `results/<run>/...` in a tar rooted at `<run>/...` then fails before byte validation. The [typed-store retirement extract](../../experiments/u-imports/typed-pointer-stores-retirement-20261010.csv) records this observed lookup error and the successful relative-path retry.
+An archive can retain every original file while its member names start below the filesystem path used to create it. Looking up `results/<run>/...` in a tar rooted at `<run>/...` then fails before byte validation. The [typed-store retirement extract](../archive/experiments/u-imports/typed-pointer-stores-retirement-20261010.csv) records this observed lookup error and the successful relative-path retry.
 
 <a id="archive-member-root-versus-filesystem-path--what-happened"></a>
 ## What happened
 
-On 2026-10-10, [630cd336](https://github.com/eunomia-bpf/ebpfos/commit/630cd336fa3a45085e694b58c3fdc88716b5ebea) recorded a first validation lookup with an extra `results/` prefix. KeyError left raw intact. Correcting the lookup to the explicit tar root verified byte equality before raw-directory deletion. The [five-row CSV](../../experiments/u-imports/typed-pointer-stores-retirement-20261010.csv) records the 89-file, 2,155,494-byte archive `results/u-typed-pointer-stores-20261010.tar.gz`, earlier pushed analysis/extract commit `2fd4a2c87`, and removal of two rejected lane-owned builds. It reports no canonical input copied or deleted. The original lookup traceback is not reproduced in that CSV; this lesson attributes the failure to its retained retirement record, rather than inventing a fuller diagnostic.
+On 2026-10-10, [630cd336](https://github.com/eunomia-bpf/ebpfos/commit/630cd336fa3a45085e694b58c3fdc88716b5ebea) recorded a first validation lookup with an extra `results/` prefix. KeyError left raw intact. Correcting the lookup to the explicit tar root verified byte equality before raw-directory deletion. The [five-row CSV](../archive/experiments/u-imports/typed-pointer-stores-retirement-20261010.csv) records the 89-file, 2,155,494-byte archive `results/u-typed-pointer-stores-20261010.tar.gz`, earlier pushed analysis/extract commit `2fd4a2c87`, and removal of two rejected lane-owned builds. It reports no canonical input copied or deleted. The original lookup traceback is not reproduced in that CSV; this lesson attributes the failure to its retained retirement record, rather than inventing a fuller diagnostic.
 
 The same representation trap recurred in WK's [packed-cache readback and adjacent CSV](../history/wk-runs/wk-20261010T110731Z-packed-cache-restore.md). Its first host audit opened `results/wk-20261010T110731Z/compile/0/assembly-requirements.gz`, but the completed compile phase had bundled that payload into `compile.zip` as `0/assembly-requirements.gz`. Raw `packed-cache-restore/audit-first.py.gz` and `audit-first.log.gz` retain the `FileNotFoundError`. Corrected member-relative ZIP reads compare all four arms' 17,056 files against actual parent objects, units and stage logs; no compiler/KVM calls or archive expansion are needed. The evidence was retained until the successful readback and publication.
 
 <a id="archive-member-root-versus-filesystem-path--root-cause"></a>
 ## Root cause
 
-The recorded filesystem prefix was outside the archive's explicit member root. Treating the filesystem path as a member identity produced the failed lookup. This is the explanation in the [validation_retry row](../../experiments/u-imports/typed-pointer-stores-retirement-20261010.csv), not evidence that bytes were missing or corrupt.
+The recorded filesystem prefix was outside the archive's explicit member root. Treating the filesystem path as a member identity produced the failed lookup. This is the explanation in the [validation_retry row](../archive/experiments/u-imports/typed-pointer-stores-retirement-20261010.csv), not evidence that bytes were missing or corrupt.
 
 <a id="archive-member-root-versus-filesystem-path--options-and-trade-offs"></a>
 ## Options and trade-offs
@@ -117,12 +117,12 @@ The recorded filesystem prefix was outside the archive's explicit member root. T
 <a id="archive-member-root-versus-filesystem-path--decision-and-rule-location"></a>
 ## Decision and rule location
 
-The [retirement record](../../experiments/u-imports/typed-pointer-stores-retirement-20261010.csv) owns the corrected lookup outcome. [AGENTS.md](../../AGENTS.md#execution-evidence) owns publication before raw deletion; this lesson adds no identity gate or compiler rule. The unsafe typed-store candidate remains a separate [read-facts lesson](typed-store-read-facts.md).
+The [retirement record](../archive/experiments/u-imports/typed-pointer-stores-retirement-20261010.csv) owns the corrected lookup outcome. [AGENTS.md](../../AGENTS.md#execution-evidence) owns publication before raw deletion; this lesson adds no identity gate or compiler rule. The unsafe typed-store candidate remains a separate [read-facts lesson](typed-store-read-facts.md).
 
 <a id="archive-member-root-versus-filesystem-path--notice-it-early"></a>
 ## Notice it early
 
-Inspect the actual tar member root before translating a source path, and validate the existing members without extracting large inputs. A lookup exception must retain the raw directory until the corrected check succeeds. This proposed early check follows the [observed failed/successful validation](../../experiments/u-imports/typed-pointer-stores-retirement-20261010.csv).
+Inspect the actual tar member root before translating a source path, and validate the existing members without extracting large inputs. A lookup exception must retain the raw directory until the corrected check succeeds. This proposed early check follows the [observed failed/successful validation](../archive/experiments/u-imports/typed-pointer-stores-retirement-20261010.csv).
 
 <a id="archive-member-root-versus-filesystem-path--related-lessons"></a>
 ## Related lessons

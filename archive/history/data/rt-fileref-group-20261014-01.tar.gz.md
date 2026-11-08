@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-fileref-group-20261014-01.tar.gz`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/fileref-group-analysis.md](../../../experiments/rt-component-runtime/fileref-group-analysis.md):
+From [archive/experiments/rt-component-runtime/fileref-group-analysis.md](../../archive/experiments/rt-component-runtime/fileref-group-analysis.md):
 
 > - `results/rt-access-selection-20261014-01/`: deferred VMA access selection;
 >   source context/global dependencies, no guest.
@@ -27,13 +27,13 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `rt-fileref-group-20261014-01/entry1-source.log.gz`: /workspaces/repository/experiments/rt-component-runtime/fileref_component.c:12:2: error: #endif without #if
+- `rt-fileref-group-20261014-01/entry1-source.log.gz`: /workspaces/repository/archive/experiments/rt-component-runtime/fileref_component.c:12:2: error: #endif without #if
 - `rt-fileref-group-20261014-01/open-selection.json.gz`: [0].failed_subprogram=null
 - `rt-fileref-group-20261014-01/manager-refine.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-fileref-group-20261014-01/work/runtime-compiler/induction.so", "-load-pass-plugin=/workspaces/repository/results/rt-fileref-group-20261014-01/work/runtime-compiler/loop-counts.so", "-load-pass-plugin=/workspaces/repository/results/rt-fileref-group-20261014-01/work/runtime-compiler/scaled.so", "-load-pass-plugin=/workspaces/repository/results/rt-fileref-group-20261014-01/work/runtime-compiler/rounded.so", "-load-pass-plugin=/workspaces/repository/results/rt-fileref-group-20261014-01/work/runtime-compiler/identities.so", "-load-pass-plugin=/workspaces/repository/
 - `rt-fileref-group-20261014-01/compiler-record.json.gz`: compiler.loop-counts.so=bf18632e73ea107a12093662bb8ab787557838649cc8dc27cdb582790914d5e1
 - `rt-fileref-group-20261014-01/manager-types.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-fileref-group-20261014-01/work/runtime-compiler/types.so", "-load-pass-plugin=/workspaces/repository/results/rt-fileref-group-20261014-01/work/runtime-compiler/abi.so", "-load-pass-plugin=/workspaces/repository/results/rt-fileref-group-20261014-01/work/runtime-compiler/arg-packets.so", "-load-pass-plugin=/workspaces/repository/results/rt-fileref-group-20261014-01/work/runtime-compiler/subprograms.so", "-load-pass-plugin=/workspaces/repository/results/rt-fileref-group-20261014-01/work/runtime-compiler/fences.so", "-load-pass-plugin=/workspaces/repository/results
 - `rt-fileref-group-20261014-01/manager-assembly-requirements.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-fileref-group-20261014-01/work/runtime-compiler/assembly.so", "-passes=p-x86-require-lowered,verify", "/workspaces/repository/results/rt-fileref-group-20261014-01/work/manager-types.bc", "-o", "/workspaces/repository/results/rt-fileref-group-20261014-01/work/manager-assembly-requirements.bc"], "rc": 0}
-- `rt-fileref-group-20261014-01/failure.log.gz`: RuntimeError: entry1-source: /workspaces/repository/experiments/rt-component-runtime/fileref_component.c:12:2: error: #endif without #if
+- `rt-fileref-group-20261014-01/failure.log.gz`: RuntimeError: entry1-source: /workspaces/repository/archive/experiments/rt-component-runtime/fileref_component.c:12:2: error: #endif without #if
 - `rt-fileref-group-20261014-01/failure.log.gz`: 1 error generated.
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

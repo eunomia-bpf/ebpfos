@@ -8,7 +8,7 @@ On 2026-10-10 [69b45e3e](https://github.com/eunomia-bpf/ebpfos/commit/69b45e3e) 
 
 After drain, diagnostic references were released. Both implementations stayed allocated, migration and registry were manual, and neither individual unload, rollback, rearming nor BPF admission was tested. This lane did not repeat the run.
 
-The [October 12 compiled allocator input/layout test](../../experiments/rt-component-runtime/pcpu-arrivals-analysis.md)
+The [October 12 compiled allocator input/layout test](../archive/experiments/rt-component-runtime/pcpu-arrivals-analysis.md)
 covers a different pending-work representation: stable scalar arguments and an
 owned object index, without an old pointer or callback implementation. The
 existing compiled arrival protocol retains them across generated 32-to-40-byte

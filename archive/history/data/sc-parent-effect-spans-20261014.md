@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-parent-effect-spans-20261014`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/PARENT-EFFECT-SPANS-20261014.md](../../../experiments/sc-static-calls/PARENT-EFFECT-SPANS-20261014.md):
+From [archive/experiments/sc-static-calls/PARENT-EFFECT-SPANS-20261014.md](../../archive/experiments/sc-static-calls/PARENT-EFFECT-SPANS-20261014.md):
 
 > M2's existing reachability tool reads WK's saved native-adjusted graph;
 > reaches overlap and predict no gain. The greedy share remains **1,417**

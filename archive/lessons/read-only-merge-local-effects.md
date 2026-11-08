@@ -10,7 +10,7 @@ The public APIC key's visible IR users still did not prove exclusive access. Oth
 
 ## Root cause
 
-The [private writing-helper continuation](../../experiments/sc-static-calls/PRIVATE-WRITER-EFFECTS-20261010.md)
+The [private writing-helper continuation](../archive/experiments/sc-static-calls/PRIVATE-WRITER-EFFECTS-20261010.md)
 finds the same loss of local-object confinement at a direct private call.
 Among 604 scoped stores, 320 scratch writes and four helper writes can be
 excluded after checking the helper's complete address uses, actual remaining
@@ -22,7 +22,7 @@ the native source bodies are unchanged. Raw
 failed/corrected builds. This supplies an effect classification only;
 WK admission and KVM differential testing remain pending.
 
-The [indexed-storage continuation](../../experiments/sc-static-calls/PRIVATE-INDEXED-EFFECTS-20261010.md)
+The [indexed-storage continuation](../archive/experiments/sc-static-calls/PRIVATE-INDEXED-EFFECTS-20261010.md)
 recovers another 204 of the same 604 scoped writes. Constant offsets alone
 rejected complete private byte buffers with bounded variable addresses.
 Carry the source range at address formation and check the complete allocation
@@ -40,7 +40,7 @@ The analysis treated a merged address as an escaping local object without distin
 
 Rejecting every merge is cheap and conservative but retains false callback effects that can hide the actual binding frontier. Following fixed-offset read-only uses costs use-chain analysis and controls for writes, capture, code views, out-of-span access and inconsistent offsets. Treating all alternatives as private would simplify classification while losing source effects and violating design P2/P3/P5. The selected exclusion changes neither Linux accesses nor a verifier contract; no runtime performance improvement follows from a smaller inventory. [Design](../../docs/design.md#required-properties), [controls](../../tools/componentizer/static_calls/test_object_types.cpp).
 
-The same choice applies to a private writing helper and bounded variable indices. Rejecting every call or variable address retains false unknown effects; trusting `nocapture`, a mask or a private name can hide overruns, implicit copies and callback transport. Checking every derived use, actual remaining allocation extent, access width and scalar dependency recovers more source facts at additional compiler-analysis effort. It preserves emitted Linux instructions rather than inserting bounds, changing stores or granting pointer authority. The [private-writer report](../../experiments/sc-static-calls/PRIVATE-WRITER-EFFECTS-20261010.md) records 324 reclassified stores; the [indexed continuation](../../experiments/sc-static-calls/PRIVATE-INDEXED-EFFECTS-20261010.md) recovers another 204 from the same 604-store cohort, leaving 72 unresolved. These are sequential classifications of one cohort, not separate admissions or a measured performance benefit.
+The same choice applies to a private writing helper and bounded variable indices. Rejecting every call or variable address retains false unknown effects; trusting `nocapture`, a mask or a private name can hide overruns, implicit copies and callback transport. Checking every derived use, actual remaining allocation extent, access width and scalar dependency recovers more source facts at additional compiler-analysis effort. It preserves emitted Linux instructions rather than inserting bounds, changing stores or granting pointer authority. The [private-writer report](../archive/experiments/sc-static-calls/PRIVATE-WRITER-EFFECTS-20261010.md) records 324 reclassified stores; the [indexed continuation](../archive/experiments/sc-static-calls/PRIVATE-INDEXED-EFFECTS-20261010.md) recovers another 204 from the same 604-store cohort, leaving 72 unresolved. These are sequential classifications of one cohort, not separate admissions or a measured performance benefit.
 
 ## Decision and rule location
 

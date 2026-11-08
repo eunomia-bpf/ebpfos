@@ -5,7 +5,7 @@ Reviewed 2026-10-10 from `results/p-inline-atomic-kvm-20261008.tar.gz`; named ru
 ## Scope
 
 Retained p inline atomic kvm 20261008 experiment output.
-Original experiment context: [2026-10-10-p-inline-asm-rounds.md](../../../docs/history/2026-10-10-p-inline-asm-rounds.md), [STATUS.md](../../../experiments/p-inline-asm/STATUS.md).
+Original experiment context: [2026-10-10-p-inline-asm-rounds.md](../../../docs/history/2026-10-10-p-inline-asm-rounds.md), [STATUS.md](../../archive/experiments/p-inline-asm/STATUS.md).
 
 No invocation was recovered from selected text; file labels identify scope, with original analysis linked where available. Tool/image identity is unknown unless recorded in the CSV.
 

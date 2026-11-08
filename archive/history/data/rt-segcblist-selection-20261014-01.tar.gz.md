@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-segcblist-selection-20261014-01.tar.gz`. Ru
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/segcblist-group-analysis.md](../../../experiments/rt-component-runtime/segcblist-group-analysis.md):
+From [archive/experiments/rt-component-runtime/segcblist-group-analysis.md](../../archive/experiments/rt-component-runtime/segcblist-group-analysis.md):
 
 > Raw `results/rt-segcblist-selection-20261014-01/` records the focused source
 > selection. Attempt `results/rt-segcblist-group-20261014-01/` fails the host

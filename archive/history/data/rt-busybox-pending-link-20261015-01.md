@@ -4,15 +4,15 @@ Recorded 2026-10-10 from `results/rt-busybox-pending-link-20261015-01`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/pending-effects-README.md](../../../experiments/rt-component-runtime/native-entry/pending-effects-README.md):
+From [archive/experiments/rt-component-runtime/native-entry/pending-effects-README.md](../../archive/experiments/rt-component-runtime/native-entry/pending-effects-README.md):
 
 > ```sh
-> python3 experiments/rt-component-runtime/native-entry/run.py \
+> python3 archive/experiments/rt-component-runtime/native-entry/run.py \
 >   --busybox-pending-effects --context-tool /tmp/rt-random-context-fixed \
 >   --kernel-build .build/RESTORED-L1/image \
 >   --source-group results/rt-busybox-vma-20261014-04/source.bc.gz \
 >   --out results/NEW-RUN
-> python3 experiments/rt-component-runtime/native-entry/extract_pending_effects.py \
+> python3 archive/experiments/rt-component-runtime/native-entry/extract_pending_effects.py \
 >   --run results/NEW-RUN \
 >   --regression results/rt-busybox-pending-link-20261015-01 \
 >   --out /tmp/NEW-TABLES
@@ -27,7 +27,7 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `rt-busybox-pending-link-20261015-01/rt-pending-link-extract-image.log.gz`: NameError: name 'target_id' is not defined
-- `rt-busybox-pending-link-20261015-01/rt-pending-link-extract-image.log.gz`: subprocess.CalledProcessError: Command '['/usr/bin/python3', '/workspaces/repository/experiments/rt-component-runtime/native-entry/extract_allocator.py', '--run', 'results/rt-busybox-pending-link-20261015-01', '--out', '/tmp/rt-wait-prior-ntdnkk9m', '--authority-baseline', 'results/rt-pending-link-regression-20261015-01']' returned non-zero exit status 1.
+- `rt-busybox-pending-link-20261015-01/rt-pending-link-extract-image.log.gz`: subprocess.CalledProcessError: Command '['/usr/bin/python3', '/workspaces/repository/archive/experiments/rt-component-runtime/native-entry/extract_allocator.py', '--run', 'results/rt-busybox-pending-link-20261015-01', '--out', '/tmp/rt-wait-prior-ntdnkk9m', '--authority-baseline', 'results/rt-pending-link-regression-20261015-01']' returned non-zero exit status 1.
 - `rt-busybox-pending-link-20261015-01/timestamp2-assembly.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-busybox-pending-link-20261015-01/work/compiler/kop-bindings.so", "-load-pass-plugin=/workspaces/repository/results/rt-busybox-pending-link-20261015-01/work/compiler/assembly.so", "-passes=ebpfos-koperation-bindings,p-x86-lower,verify", "/workspaces/repository/results/rt-busybox-pending-link-20261015-01/work/timestamp2-idioms.bc", "-o", "/workspaces/repository/results/rt-busybox-pending-link-20261015-01/work/timestamp2-assembly.bc"], "rc": 0}
 - `rt-busybox-pending-link-20261015-01/allocator1-memory-lowering.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-busybox-pending-link-20261015-01/work/compiler/assembly.so", "-passes=p-x86-memory-lower", "/workspaces/repository/results/rt-busybox-pending-link-20261015-01/work/allocator1-optimize.bc", "-o", "/workspaces/repository/results/rt-busybox-pending-link-20261015-01/work/allocator1-memory-lowering.bc"], "rc": 0}
 - `rt-busybox-pending-link-20261015-01/pending1-types.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-busybox-pending-link-20261015-01/work/compiler/types.so", "-load-pass-plugin=/workspaces/repository/results/rt-busybox-pending-link-20261015-01/work/compiler/abi.so", "-load-pass-plugin=/workspaces/repository/results/rt-busybox-pending-link-20261015-01/work/compiler/arg-packets.so", "-load-pass-plugin=/workspaces/repository/results/rt-busybox-pending-link-20261015-01/work/compiler/subprograms.so", "-load-pass-plugin=/workspaces/repository/results/rt-busybox-pending-link-20261015-01/work/compiler/fences.so", "-load-pass-plugin=/workspaces/repository/results/rt-b

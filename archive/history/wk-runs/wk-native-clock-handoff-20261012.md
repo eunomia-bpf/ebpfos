@@ -2,7 +2,7 @@
 
 Raw: `results/wk-native-clock-handoff-20261012/`. [CSV extract](wk-native-clock-handoff-20261012.csv).
 
-SC's pushed [original regular clock boundary/CSV](../../../experiments/sc-static-calls/NATIVE-CLOCK-20261012.md), parent `69452820c`, pins kernel `120db2307` and verifies image **`fb4facfe88af31e04130812ec5385a50ac8d00840bcef2ad13a9e74b7185359e`**. WK queues this eleven-entry image, descriptor ELF **`49ef5c22c9047d3e41fa01a135b0d144b78de73f8e3ce9711b6fecacd6c99d80`**, frozen list and matching libbpf. The new entry is original `ktime_get_with_offset`, retaining the regular snapshot behavior and the checked offset enum; fast/coarse APIs are not substituted.
+SC's pushed [original regular clock boundary/CSV](../../archive/experiments/sc-static-calls/NATIVE-CLOCK-20261012.md), parent `69452820c`, pins kernel `120db2307` and verifies image **`fb4facfe88af31e04130812ec5385a50ac8d00840bcef2ad13a9e74b7185359e`**. WK queues this eleven-entry image, descriptor ELF **`49ef5c22c9047d3e41fa01a135b0d144b78de73f8e3ce9711b6fecacd6c99d80`**, frozen list and matching libbpf. The new entry is original `ktime_get_with_offset`, retaining the regular snapshot behavior and the checked offset enum; fast/coarse APIs are not substituted.
 
 The declaration `.build/wk-whole-kernel/native-set-120db2307.def` is frozen from the committed pin and matches SC's archived tested list. Configuration equals the canonical configuration. The stopped ten-entry request was never adopted; the [rebuilt-image correction/CSV](wk-queued-image-rebuild-20261012.md) now checks both expected image and BTF before selecting the queued guest. This request records those hashes explicitly. Images/BTF and library are read in place, and no new whole-image controller or KVM guest starts here.
 

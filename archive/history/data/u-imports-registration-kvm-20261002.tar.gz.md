@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-imports-registration-kvm-20261002.tar.gz`. R
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/P-REGISTRATION-ASM.md](../../../experiments/u-imports/P-REGISTRATION-ASM.md):
+From [archive/experiments/u-imports/P-REGISTRATION-ASM.md](../../archive/experiments/u-imports/P-REGISTRATION-ASM.md):
 
 > A real four-vCPU KVM guest retried all six ELFs. Three stop at missing
 > external BTF (`single_open`, `__traceiter_inode_set_ctime_to_ts`, and

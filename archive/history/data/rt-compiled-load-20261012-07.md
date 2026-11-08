@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-compiled-load-20261012-07`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/load-analysis.md](../../../experiments/rt-component-runtime/load-analysis.md):
+From [archive/experiments/rt-component-runtime/load-analysis.md](../../archive/experiments/rt-component-runtime/load-analysis.md):
 
 > Run 07 is the first successful
 > native/eBPF pair. Run 08 adds

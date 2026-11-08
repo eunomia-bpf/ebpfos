@@ -61,7 +61,7 @@ four scans, the cross-surface check and `check.sh` all reconcile per class.
   `misc` site: ~6-8 real instructions, negligible against the 10 595-site x86
   subtotal. The scan is textual (no C preprocessor; `#ifdef`-guarded other-ISA
   asm in generic files stays `misc`).
-- Relation to P's planner table (`experiments/p-planner/x86-asm-table.tsv`): of
+- Relation to P's planner table (`archive/experiments/p-planner/x86-asm-table.tsv`): of
   481 distinct inline mnemonics, **37 (993 of 4636 sites)** are named by a
   table form and 444 are not; 8 of the table's 45 mnemonics lead no inline
   site. Inline sites are the apples-to-apples coordinate — a whole `.S` routine

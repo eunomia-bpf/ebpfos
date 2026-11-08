@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-program-retention-20261013-01`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/program-retention-analysis.md](../../../experiments/rt-component-runtime/program-retention-analysis.md):
+From [archive/experiments/rt-component-runtime/program-retention-analysis.md](../../archive/experiments/rt-component-runtime/program-retention-analysis.md):
 
 > Fixed pair holds every one of
 > eight aborts and eight publications. While held, competing abort, publication

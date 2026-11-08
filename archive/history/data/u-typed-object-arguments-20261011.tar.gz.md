@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-typed-object-arguments-20261011.tar.gz`. Run
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/typed-object-arguments-20261011.md](../../../experiments/u-imports/typed-object-arguments-20261011.md):
+From [archive/experiments/u-imports/typed-object-arguments-20261011.md](../../archive/experiments/u-imports/typed-object-arguments-20261011.md):
 
 > Raw: `results/u-typed-object-arguments-20261011/`, retained compressed alongside
 > its archive manifest. Four affected controls only; no whole-image batch or

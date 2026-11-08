@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-fair-group-20261014-02.tar.gz`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/fair-group-analysis.md](../../../experiments/rt-component-runtime/fair-group-analysis.md):
+From [archive/experiments/rt-component-runtime/fair-group-analysis.md](../../archive/experiments/rt-component-runtime/fair-group-analysis.md):
 
 > `results/rt-fair-group-20261014-02/` passes the separate-object contracts,
 > then catches a controller build conflict. Internal tools headers define

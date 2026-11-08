@@ -5,7 +5,7 @@ Reviewed 2026-10-10 from `results/u-population-closures-20261007.tar.gz`; named 
 ## Scope
 
 Retained u population closures 20261007 experiment output.
-Original experiment context: [2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md), [POPULATION-CLOSURES.md](../../../experiments/u-imports/POPULATION-CLOSURES.md).
+Original experiment context: [2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md), [POPULATION-CLOSURES.md](../../archive/experiments/u-imports/POPULATION-CLOSURES.md).
 
 Recorded invocation/tool observation (`u-population-closures-20261007/compiler.log`):
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-slot-tokens-unsafe-20261013-02`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/slot-tokens-analysis.md](../../../experiments/rt-component-runtime/slot-tokens-analysis.md):
+From [archive/experiments/rt-component-runtime/slot-tokens-analysis.md](../../archive/experiments/rt-component-runtime/slot-tokens-analysis.md):
 
 > `results/rt-slot-tokens-unsafe-20261013-02/` compiles the three retained old
 > runtime files from the pushed claim pair: `execution.c`, `arrival.c` and

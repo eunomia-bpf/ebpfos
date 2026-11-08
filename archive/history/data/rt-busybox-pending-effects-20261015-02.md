@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-busybox-pending-effects-20261015-02`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/pending-effects-analysis.md](../../../experiments/rt-component-runtime/native-entry/pending-effects-analysis.md):
+From [archive/experiments/rt-component-runtime/native-entry/pending-effects-analysis.md](../../archive/experiments/rt-component-runtime/native-entry/pending-effects-analysis.md):
 
 > Final evidence is `results/rt-busybox-pending-effects-20261015-02/`: separate
 > four-vCPU, 1-GiB native and compiled boots on the existing L1 image. The native

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-key-span-domains-20261014`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/KEY-SPAN-DOMAINS-20261014.md](../../../experiments/sc-static-calls/KEY-SPAN-DOMAINS-20261014.md):
+From [archive/experiments/sc-static-calls/KEY-SPAN-DOMAINS-20261014.md](../../archive/experiments/sc-static-calls/KEY-SPAN-DOMAINS-20261014.md):
 
 > All keys, producer scope and controls.
 > All 374 sets remain open; 21,354 unread definitions explicitly prevent

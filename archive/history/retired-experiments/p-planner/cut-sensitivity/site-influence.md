@@ -40,6 +40,6 @@ python3 tools/componentizer/plan/cut_site_influence.py \
   --inventory results/p-planner-20261001/inventory \
   --dynamic experiments/e2-ownership/scale-dynamic-sites.tsv \
   --solver results/p-planner-20261001/mincut \
-  --reference-contract experiments/p-planner/contract.yaml \
+  --reference-contract archive/experiments/p-planner/contract.yaml \
   --object pipe --out results/p-cut-influence-20261002/pipe.tsv
 ```

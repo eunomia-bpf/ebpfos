@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-module-writer-facts-20261012.tar.gz`. Run da
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/module-writer-facts-20261012.md](../../../experiments/u-imports/module-writer-facts-20261012.md):
+From [archive/experiments/u-imports/module-writer-facts-20261012.md](../../archive/experiments/u-imports/module-writer-facts-20261012.md):
 
 > Raw `results/u-module-writer-facts-20261012/` retains compressed build and
 > control logs, all three KVM outputs and `source-and-products.tar.gz` with

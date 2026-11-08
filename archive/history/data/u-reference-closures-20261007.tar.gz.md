@@ -5,7 +5,7 @@ Reviewed 2026-10-10 from `results/u-reference-closures-20261007.tar.gz`; named r
 ## Scope
 
 Retained u reference closures 20261007 experiment output.
-Original experiment context: [2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md), [COUNTER-CLOSURES.md](../../../experiments/u-imports/COUNTER-CLOSURES.md).
+Original experiment context: [2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md), [COUNTER-CLOSURES.md](../../archive/experiments/u-imports/COUNTER-CLOSURES.md).
 
 Recorded invocation/tool observation (`results/u-reference-closures-20261007/final/compiler.log`):
 

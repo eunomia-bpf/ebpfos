@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-stepped-publication-20261014-03`. Run date 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/stepped-analysis.md](../../../experiments/rt-component-runtime/native-entry/stepped-analysis.md):
+From [archive/experiments/rt-component-runtime/native-entry/stepped-analysis.md](../../archive/experiments/rt-component-runtime/native-entry/stepped-analysis.md):
 
 > The fresh preceding synchronous mode also passes **230 current checks** in
 > `results/rt-stepped-wait-regression-20261014-01/`, including all four groups,

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-gs-compare-20261012.tar.gz`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/gs-compare-20261012.md](../../../experiments/u-imports/gs-compare-20261012.md):
+From [archive/experiments/u-imports/gs-compare-20261012.md](../../archive/experiments/u-imports/gs-compare-20261012.md):
 
 > Raw: `results/u-gs-compare-20261012/`, including compressed KVM commands,
 > serial output, verifier/JIT logs, native traces, source/products archives and

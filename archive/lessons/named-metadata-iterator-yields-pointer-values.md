@@ -4,7 +4,7 @@ An LLVM iterator can yield a node pointer by value. Binding a mutable reference 
 
 ## What happened
 
-On 2026-10-10 [ae317c9d3](https://github.com/eunomia-bpf/ebpfos/commit/ae317c9d3f69611e12a51884d9e2d6ef178958ae) published the corrected SC control. The [preparation record](../history/data/sc-merge-dispatch-20261010.md) retains LLVM 18's error for `for (auto &row : named_metadata->operands())`: a non-const lvalue reference cannot bind the temporary `MDNode *`. The [completed report and CSV](../../experiments/sc-static-calls/MERGE-DISPATCH-20261010.md) retain all four terminal controls and the existing passing suite; raw `results/sc-merge-dispatch-20261010.tar.gz` retains `control-build-first.log`. The corrected loop uses `auto *row`. The earlier preparation's empty later build log was insufficient to establish that completed result.
+On 2026-10-10 [ae317c9d3](https://github.com/eunomia-bpf/ebpfos/commit/ae317c9d3f69611e12a51884d9e2d6ef178958ae) published the corrected SC control. The [preparation record](../history/data/sc-merge-dispatch-20261010.md) retains LLVM 18's error for `for (auto &row : named_metadata->operands())`: a non-const lvalue reference cannot bind the temporary `MDNode *`. The [completed report and CSV](../archive/experiments/sc-static-calls/MERGE-DISPATCH-20261010.md) retain all four terminal controls and the existing passing suite; raw `results/sc-merge-dispatch-20261010.tar.gz` retains `control-build-first.log`. The corrected loop uses `auto *row`. The earlier preparation's empty later build log was insufficient to establish that completed result.
 
 ## Root cause
 

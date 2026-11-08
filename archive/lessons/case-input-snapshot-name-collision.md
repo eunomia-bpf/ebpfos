@@ -23,7 +23,7 @@ stays diagnostic, and the corrected paired links retain the original bytes.
 
 The October 23 [fresh-production CRC study](../experiments/eval/git-crc-agent8-fresh-20261023/analysis.md) repeats the name collision inside orchestration: an index loop reused the component-artifact variable `data` for index bytes, so transport construction raised `TypeError` before any KVM launch. Naming those bytes `index_data` preserves the artifact dictionary. The original source and failed host setup remain in `results/wk-git-crc-agent8-fresh-20261023-01/`; the retry charges that measured 7.247 s setup cost. Controller, selector and compiled bodies stay unchanged. This is a host preparation failure, not a compiler or verifier rejection. The [native-cost follow-up](../experiments/eval/git-crc-fresh-native-20261023/analysis.md) also confused a supplied `results/` alias with its resolved scratch directory in the raw reference. Keep the logical argument for display and resolve storage for I/O; retain the original draft and readbacks when correcting the reference.
 
-SC's [October 12 binding-body control/CSV](../../experiments/sc-static-calls/BINDING-BODY-EVIDENCE-20261012.md)
+SC's [October 12 binding-body control/CSV](../archive/experiments/sc-static-calls/BINDING-BODY-EVIDENCE-20261012.md)
 repeats the flat-name collision for files: the census wrote `before-census.json`,
 then the command logger overwrote it with argv/return-code metadata. Reading
 `call_graph` failed with `KeyError`. The failed reader and runner remain in

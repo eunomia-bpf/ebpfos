@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-retained-kvm-20261017-01`. Run date 2026-10
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/retained-analysis.md](../../../experiments/pp-process-versions/retained-analysis.md):
+From [archive/experiments/pp-process-versions/retained-analysis.md](../../archive/experiments/pp-process-versions/retained-analysis.md):
 
 > Raw evidence: `results/pp-retained-host-20261017-01/` retains an unexecuted
 > warnings-as-errors diagnostic that stops on the existing unused

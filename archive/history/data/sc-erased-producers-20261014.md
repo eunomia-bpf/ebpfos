@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-erased-producers-20261014`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/ERASED-PRODUCERS-20261014.md](../../../experiments/sc-static-calls/ERASED-PRODUCERS-20261014.md):
+From [archive/experiments/sc-static-calls/ERASED-PRODUCERS-20261014.md](../../archive/experiments/sc-static-calls/ERASED-PRODUCERS-20261014.md):
 
 > WK's current leading uncompiled SC callees are the mmap-lock iterators,
 > reached by 188/186/185 BusyBox paths. M2's saved source graph separately gives

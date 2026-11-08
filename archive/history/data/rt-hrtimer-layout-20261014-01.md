@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-hrtimer-layout-20261014-01`. Run date 2026-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/hrtimer-layout-analysis.md](../../../experiments/rt-component-runtime/hrtimer-layout-analysis.md):
+From [archive/experiments/rt-component-runtime/hrtimer-layout-analysis.md](../../archive/experiments/rt-component-runtime/hrtimer-layout-analysis.md):
 
 > - `results/rt-hrtimer-layout-20261014-01/`: no guest. The original generator
 >   refuses a numeric anonymous union beside a pointer. The first repaired

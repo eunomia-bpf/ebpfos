@@ -187,7 +187,7 @@ compiler artifacts. It is neither the earlier 23.890918-second unchanged
 subset restore nor the still-queued single-plugin end-to-end replay. Cached
 results remain valid for their exact inputs; later subtraction/SHA repairs
 are not tested merely because these frozen rows reuse old outcomes.
-[U's saved-row comparison](../../experiments/u-imports/wk-035509-effects-20261010.md)
+[U's saved-row comparison](../archive/experiments/u-imports/wk-035509-effects-20261010.md)
 retains that applicability boundary. Compilation/admission counts grant no
 entry execution or runtime code-cache permission. Raw:
 `results/wk-20261010T035509Z/`; analysis/CSV precede payload retention cleanup.

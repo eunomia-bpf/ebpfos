@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-exec-setup-regression-20261014-01`. Run dat
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/exec-analysis.md](../../../experiments/rt-component-runtime/native-entry/exec-analysis.md):
+From [archive/experiments/rt-component-runtime/native-entry/exec-analysis.md](../../archive/experiments/rt-component-runtime/native-entry/exec-analysis.md):
 
 > Run history retains all four new raw roots. Run01
 > already matches all cases with a held accounting call, but does not hold exec

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-busybox-multi-20261014-02`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/multi-analysis.md](../../../experiments/rt-component-runtime/native-entry/multi-analysis.md):
+From [archive/experiments/rt-component-runtime/native-entry/multi-analysis.md](../../archive/experiments/rt-component-runtime/native-entry/multi-analysis.md):
 
 > Final execution is `results/rt-busybox-multi-20261014-02/`. Native Linux boots
 > and runs separately; it keeps its original definitions throughout. The

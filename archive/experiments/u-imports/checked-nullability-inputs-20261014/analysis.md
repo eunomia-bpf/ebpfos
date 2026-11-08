@@ -2,7 +2,7 @@
 
 The native-forwarding rule still used LLVM's `nonnull` parameter attribute to
 select a trusted, non-null global interface for a conditional call. This
-disagreed with the existing [source nullability rule](../../../../experiments/u-imports/field-source-nonnull-20261012.md):
+disagreed with the existing [source nullability rule](../field-source-nonnull-20261012.md):
 optimization attributes are not checked source facts. The attribute alone no
 longer triggers that selection. Unconditional native consumers, mandatory
 source accesses and guarded nullable forwarding retain their existing paths.
@@ -23,7 +23,7 @@ and 0 complete loads**, with **0 losses** in one paired KVM run. All 20 ELFs
 and all field-authority tables are byte-identical across this correction.
 The [CSV](data.csv) records all 40 verdicts and 2,048 complete differential
 records. Scope, source inputs and exact pre-type recipes are the same as the
-[preceding guarded-object check](../../../../experiments/u-imports/guarded-object-inputs-20261014/analysis.md).
+[preceding guarded-object check](../guarded-object-inputs-20261014/analysis.md).
 No newer completed WK scope or U-attributed admission loss was published when
 this check began. The largest U group remains these 20 ownership failures.
 Formal callers, stored pointer lifetimes and callback container lifetimes

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sch-deadline-20261016-01`. Run date 2026-10-16
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sch-file-link/deadline-20261016/analysis.md](../../../experiments/sch-file-link/deadline-20261016/analysis.md):
+From [archive/experiments/sch-file-link/deadline-20261016/analysis.md](../../archive/experiments/sch-file-link/deadline-20261016/analysis.md):
 
 > Raw: `results/sch-deadline-20261016-01/`. The retained WK checkpoint has73
 > compiled deadline.c originals. All62 compiled, unlinked bodies go through

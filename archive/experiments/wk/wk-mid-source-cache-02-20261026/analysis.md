@@ -2,6 +2,6 @@ The second threshold-based mid-source cache collection finishes with exit zero. 
 
 The change-study rerun retains 57/100 fixes reaching verification, two direct admissions and three effects allowances among 23/103 checkable pairs, none also directly admitted. The source checker and retained 103 decisions/206 descriptions are unchanged; collection repeats no study work. Raw `results/wk-change-effects-20261026/`; [study CSV](../wk-change-effects-20261026/results.csv).
 
-Livepatch, the ftrace IPMODIFY trampoline and sched_ext retain two successful KVM copies each. Collection adds no benchmark or timing claim. Raw `results/wk-baseline-replays-20261026/` and `results/wk-sched-ext-switch-20261026/`; [baseline CSV](../../../../experiments/wk-continuation-20261026T0225/baselines.csv).
+Livepatch, the ftrace IPMODIFY trampoline and sched_ext retain two successful KVM copies each. Collection adds no benchmark or timing claim. Raw `results/wk-baseline-replays-20261026/` and `results/wk-sched-ext-switch-20261026/`; [baseline CSV](../../wk-continuation-20261026T0225/baselines.csv).
 
 STATUS coalesces this completed collection with the next finished census step after its thirty-minute interval. Historical headlines and the closed regression matrix remain unchanged; compiler and entry-linking changes stay held for whole-image gain and both frozen binding lists. [Finished maintenance CSV](results.csv).

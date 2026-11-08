@@ -81,7 +81,7 @@ Require completed body observations, not only LOAD_RESULT. Keep admission, invoc
 
 ## RT tracker controller recurrence, 2026-10-12
 
-The [first runtime target](../../experiments/rt-component-runtime/selection-analysis.md)
+The [first runtime target](../archive/experiments/rt-component-runtime/selection-analysis.md)
 admits its identical 235-instruction object in both attempts. In
 `results/rt-minmax-20261012-01/` the compiled controller sets `repeat=1`
 and exits 8 without an update; its API errno was not captured. The configured
@@ -132,7 +132,7 @@ proves transport completion, not source entry execution. Raw
 
 ## Held runtime abort used the wrong output attribute, 2026-10-13
 
-The first corrected [abort-command run](../../experiments/rt-component-runtime/abort-command-analysis.md)
+The first corrected [abort-command run](../archive/experiments/rt-component-runtime/abort-command-analysis.md)
 finishes natively, but its compiled guest exits 21 after four original calls.
 The held-call transport supplied `ctx_out`, which the actual syscall test
 implementation in `kernel/kernel/bpf/syscall.c` rejects before entering BPF.
@@ -143,7 +143,7 @@ that partial guest separate from the successful rerun.
 
 ## A retention observer read the previous hold channel, 2026-10-13
 
-The first [retention diagnostic](../../experiments/rt-component-runtime/retention-analysis.md)
+The first [retention diagnostic](../archive/experiments/rt-component-runtime/retention-analysis.md)
 read the preceding abort channel's entered bit instead of its own retention
 channel. The native guest ran four original calls but reported three unexpected
 ordering results and exited 22; the intended hold was not established. The
@@ -168,7 +168,7 @@ The [October16 destructive-dispatch controls](../../experiments/p-asm-files/nati
 
 ## October 17: an unreachable terminal trap still marked the program
 
-The [field-storage replay/CSVs](../experiments/u-imports/field-storage-layout-20261017/analysis.md)
+The [field-storage replay/CSVs](../archive/experiments/u-imports/field-storage-layout-20261017/analysis.md)
 admits its private period fixture, then records actual `rc=-1,errno=1` at
 test-run. `bpf_prog_test_run` refuses `kop_terminal_effect` programs before
 invocation, even when this caller's non-NULL private objects make the source

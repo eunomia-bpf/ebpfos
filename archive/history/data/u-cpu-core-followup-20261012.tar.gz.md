@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-cpu-core-followup-20261012.tar.gz`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/narrow-atomic-bits-20261012.md](../../../experiments/u-imports/narrow-atomic-bits-20261012.md):
+From [archive/experiments/u-imports/narrow-atomic-bits-20261012.md](../../archive/experiments/u-imports/narrow-atomic-bits-20261012.md):
 
 > The preceding scoped priority investigation is retained in
 > `results/u-cpu-core-followup-20261012/` and

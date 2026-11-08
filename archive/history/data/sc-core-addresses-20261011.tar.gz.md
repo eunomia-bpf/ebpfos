@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-core-addresses-20261011.tar.gz`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/PERCPU-INITIALIZERS-20261011.md](../../../experiments/sc-static-calls/PERCPU-INITIALIZERS-20261011.md):
+From [archive/experiments/sc-static-calls/PERCPU-INITIALIZERS-20261011.md](../../archive/experiments/sc-static-calls/PERCPU-INITIALIZERS-20261011.md):
 
 > Completed WK `002309`: **2,958 own-body / 2,737 closure-complete**;
 > APIC read/write and clock read block **9,314 / 9,313 / 9,310** compiled roots,

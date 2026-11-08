@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-open-loop-regression-20261013`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/OPEN-LOOP-REGRESSION-20261013.md](../../../experiments/sc-static-calls/OPEN-LOOP-REGRESSION-20261013.md):
+From [archive/experiments/sc-static-calls/OPEN-LOOP-REGRESSION-20261013.md](../../archive/experiments/sc-static-calls/OPEN-LOOP-REGRESSION-20261013.md):
 
 > Raw: `results/sc-open-loop-regression-20261013/` (compressed). Key CSV. WK compilation checkpoint. Largest callback priorities remain xattr and wait; no closure gain is inferred from this repair.
 

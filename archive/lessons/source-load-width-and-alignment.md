@@ -42,7 +42,7 @@ Check explicit and omitted alignment separately in the emitted code, and report 
 
 ## Aggregate observer crossed scalar fields
 
-The [October 11 GS store control](../../experiments/u-imports/percpu-stores-20261011.md)
+The [October 11 GS store control](../archive/experiments/u-imports/percpu-stores-20261011.md)
 verified all four exact stores, then rejected an optimized eight-byte observation
 spanning byte/neighbor/half/word members: `access beyond the end of member byte`.
 The instruction-family control now observes each field with its explicit volatile

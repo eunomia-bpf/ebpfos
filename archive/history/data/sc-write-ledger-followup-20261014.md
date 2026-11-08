@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-write-ledger-followup-20261014`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/WRITE-LEDGER-PRIORITY-20261014.md](../../../experiments/sc-static-calls/WRITE-LEDGER-PRIORITY-20261014.md):
+From [archive/experiments/sc-static-calls/WRITE-LEDGER-PRIORITY-20261014.md](../../archive/experiments/sc-static-calls/WRITE-LEDGER-PRIORITY-20261014.md):
 
 > Follow-up C++ checks ship no rule: the private-storage alias query was
 > terminated with no result after finding retained module assembly; the

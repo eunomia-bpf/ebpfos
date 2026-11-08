@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-vma-bootstrap-regression-20261014-01`. Run 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/merge-analysis.md](../../../experiments/rt-component-runtime/native-entry/merge-analysis.md):
+From [archive/experiments/rt-component-runtime/native-entry/merge-analysis.md](../../archive/experiments/rt-component-runtime/native-entry/merge-analysis.md):
 
 > `results/rt-vma-bootstrap-regression-20261014-01/` freshly runs the preceding
 > six-entry component through the same final controller/runner: actual EMFILE

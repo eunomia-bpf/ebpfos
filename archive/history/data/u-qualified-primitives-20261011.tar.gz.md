@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-qualified-primitives-20261011.tar.gz`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/qualified-primitives-20261011.md](../../../experiments/u-imports/qualified-primitives-20261011.md):
+From [archive/experiments/u-imports/qualified-primitives-20261011.md](../../archive/experiments/u-imports/qualified-primitives-20261011.md):
 
 > Raw: `results/u-qualified-primitives-20261011/`, compressed and retained. Verdicts, identities, differential, attempts, WK/source observations. No whole-image compiler/admission run. Four-vCPU KVM, existing GCC candidate configuration and unchanged budgets; original Linux runs separately as oracle.
 

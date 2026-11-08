@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-loaded-effects-20261012-02.tar.gz`. Run dat
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/loaded-effects-analysis.md](../../../experiments/rt-component-runtime/loaded-effects-analysis.md):
+From [archive/experiments/rt-component-runtime/loaded-effects-analysis.md](../../archive/experiments/rt-component-runtime/loaded-effects-analysis.md):
 
 > Run 02 passes that boundary but
 > rejects the manager with EACCES at 2,551 instructions, `R3 invalid mem access

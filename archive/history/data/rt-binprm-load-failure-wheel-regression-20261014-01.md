@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-binprm-load-failure-wheel-regression-202610
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/binprm-load-failure-analysis.md](../../../experiments/rt-component-runtime/binprm-load-failure-analysis.md):
+From [archive/experiments/rt-component-runtime/binprm-load-failure-analysis.md](../../archive/experiments/rt-component-runtime/binprm-load-failure-analysis.md):
 
 > | Raw root under `results/` | Scope |
 > |---|---|

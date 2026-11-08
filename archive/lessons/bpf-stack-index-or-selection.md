@@ -149,7 +149,7 @@ source. This isolates input typing and preserves pointer-null/self comparisons,
 but supplies no general pointer-selection repair. Both controls remain in
 `results/v-definition-parameters-20261012/raw.tar.gz`.
 
-The October 14 [RT timer-group analysis/CSV](../../experiments/rt-component-runtime/hrtimer-group-analysis.md)
+The October 14 [RT timer-group analysis/CSV](../archive/experiments/rt-component-runtime/hrtimer-group-analysis.md)
 exposes this selection problem after repairing source loop progress. LLVM
 selects an AND of a scalar mask and the initializer's real timer pointer;
 KVM rejects before any timer request executes. The late C++ context packager

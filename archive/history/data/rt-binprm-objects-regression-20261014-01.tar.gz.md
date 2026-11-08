@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-binprm-objects-regression-20261014-01.tar.g
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/binprm-objects-analysis.md](../../../experiments/rt-component-runtime/binprm-objects-analysis.md):
+From [archive/experiments/rt-component-runtime/binprm-objects-analysis.md](../../archive/experiments/rt-component-runtime/binprm-objects-analysis.md):
 
 > | Raw root under `results/` | Scope and outcome |
 > |---|---|

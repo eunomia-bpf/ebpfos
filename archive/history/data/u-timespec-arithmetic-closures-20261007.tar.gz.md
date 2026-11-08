@@ -5,7 +5,7 @@ Reviewed 2026-10-10 from `results/u-timespec-arithmetic-closures-20261007.tar.gz
 ## Scope
 
 Retained u timespec arithmetic closures 20261007 experiment output.
-Original experiment context: [2026-10-10-m2-busybox-set-rounds.md](../../../docs/history/2026-10-10-m2-busybox-set-rounds.md), [2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md), [TIMESPEC-ARITHMETIC-CLOSURES.md](../../../experiments/u-imports/TIMESPEC-ARITHMETIC-CLOSURES.md).
+Original experiment context: [2026-10-10-m2-busybox-set-rounds.md](../../../docs/history/2026-10-10-m2-busybox-set-rounds.md), [2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md), [TIMESPEC-ARITHMETIC-CLOSURES.md](../../archive/experiments/u-imports/TIMESPEC-ARITHMETIC-CLOSURES.md).
 
 Recorded invocation/tool observation (`results/u-timespec-arithmetic-closures-20261007/compiler.log`):
 

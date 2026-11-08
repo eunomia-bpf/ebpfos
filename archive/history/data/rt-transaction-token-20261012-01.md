@@ -4,13 +4,13 @@ Recorded 2026-10-10 from `results/rt-transaction-token-20261012-01`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/README.md](../../../experiments/rt-component-runtime/README.md):
+From [archive/experiments/rt-component-runtime/README.md](../../archive/experiments/rt-component-runtime/README.md):
 
 > ```sh
-> python3 experiments/rt-component-runtime/run_layout.py --grow-samples --transaction-tokens fixed --out results/rt-token-NEW
-> python3 experiments/rt-component-runtime/run_layout.py --grow-samples --recovery journal-fixed --out results/rt-token-layout-NEW
-> python3 experiments/rt-component-runtime/run_layout.py --reorder-layout --runtime-handover --out results/rt-token-handover-NEW
-> python3 experiments/rt-component-runtime/extract_tokens.py --before results/rt-transaction-token-20261012-01 \
+> python3 archive/experiments/rt-component-runtime/run_layout.py --grow-samples --transaction-tokens fixed --out results/rt-token-NEW
+> python3 archive/experiments/rt-component-runtime/run_layout.py --grow-samples --recovery journal-fixed --out results/rt-token-layout-NEW
+> python3 archive/experiments/rt-component-runtime/run_layout.py --reorder-layout --runtime-handover --out results/rt-token-handover-NEW
+> python3 archive/experiments/rt-component-runtime/extract_tokens.py --before results/rt-transaction-token-20261012-01 \
 >   --run results/rt-token-NEW --layout-regression results/rt-token-layout-NEW --handover-regression results/rt-token-handover-NEW
 > ```
 

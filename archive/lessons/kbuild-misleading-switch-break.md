@@ -93,7 +93,7 @@ and a separate close repair only controller layout. Run `-02/` completes 528
 native requests and 1,488 compiled comparisons with zero errors; the earlier
 build remains a build failure, not a verifier rejection or executed control.
 
-The October 13 [concurrent allocator-claim test/CSVs](../../experiments/rt-component-runtime/racing-claims-analysis.md)
+The October 13 [concurrent allocator-claim test/CSVs](../archive/experiments/rt-component-runtime/racing-claims-analysis.md)
 repeats the host C++ warning. Run `rt-racing-claims-20261013-01` leaves a
 conditional compilation branch's `else` above an assignment and unconditional
 check on one line. Clang rejects the misleading indentation before any guest.

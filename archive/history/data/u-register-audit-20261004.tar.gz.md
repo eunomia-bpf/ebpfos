@@ -8,7 +8,7 @@ The [per-function coverage](u-register-audit-20261004.tar.gz.coverage.csv) keeps
 
 The [operation-ID extract](u-register-audit-20261004.tar.gz.operation-ids.csv) resolves unnamed operation/decimal BTF-function-ID pairs using historical [image lookup `3a5f4a470`](https://github.com/eunomia-bpf/ebpfos/blob/3a5f4a470/tools/componentizer/plan/koperation_image_ids.sh). The two LTO tables match, preserving canonical operation identities without changing them. These IDs name historical descriptor functions; they are not source buffer extents or current admission evidence. The [schema lesson](../../lessons/headerless-result-tables.md) records this recurring format.
 
-Current assessment: this corrects an unsafe native argument contract while retaining the original admission result, not a coverage or performance gain. Native-import registration/coexistence is removed by today's design; the underlying distinction between pointer constness and complete access extent still applies to compiled arguments. The [full producer report](../../../experiments/u-imports/CUT-BOUNDS.md) retains paired-source and loader scope.
+Current assessment: this corrects an unsafe native argument contract while retaining the original admission result, not a coverage or performance gain. Native-import registration/coexistence is removed by today's design; the underlying distinction between pointer constness and complete access extent still applies to compiled arguments. The [full producer report](../../archive/experiments/u-imports/CUT-BOUNDS.md) retains paired-source and loader scope.
 
 Storage, date, raw availability and freed allocation are in the [index](INDEX.md). Original extracts remain indexed alongside the named supplements. No compiler or guest was run for this data review.
 

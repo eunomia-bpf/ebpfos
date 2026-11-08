@@ -29,13 +29,13 @@ instead of its standard-library `types` module, failing with
 `ImportError: dynamic module does not define module export function (PyInit_types)`.
 The same replay with `python3 -P` completed; only the unsafe script-directory
 search entry was removed. No compiler/verifier behavior changed and no guest
-was launched by the failed import. [Analysis/CSV](../../experiments/u-imports/subtraction-loops-20261010.md),
+was launched by the failed import. [Analysis/CSV](../../archive/experiments/u-imports/subtraction-loops-20261010.md),
 raw `results/u-subtraction-loops-20261010.tar.gz:stdlib-shadowing.log`.
 The IMAGE source-command fixture repeats this when its executable sits beside
 the plugins. Its standard-library-only process uses isolated Python; the failed
 import remains in `results/rung1-minimal/streamed-source-unit.log`.
 
-The [October13 callback repair](../../experiments/u-imports/callback-buffer-regression-20261013.md)
+The [October13 callback repair](../../archive/experiments/u-imports/callback-buffer-regression-20261013.md)
 hits the same `PyInit_types` error when its private commit script runs beside
 the LLVM `types.so` plugin. The import fails before staging or a guest call;
 `python3 -I` runs that standard-library-only script successfully. The completed
@@ -86,7 +86,7 @@ The [direction runner](../../experiments/proto/archive/loops/loop-counter-direct
 
 ## Notice it early
 
-The [October 12 void-boundary check/CSV](../../experiments/sc-static-calls/NATIVE-VOID-20261012.md)
+The [October 12 void-boundary check/CSV](../../archive/experiments/sc-static-calls/NATIVE-VOID-20261012.md)
 repeats `PyInit_types` with the type plugin beside the scoped controller.
 `python3 -P` repairs lookup before compiling selected originals. No guest
 starts in that failed attempt; `callers-initial-failure.log.gz` is retained
@@ -116,14 +116,14 @@ repeated `PyInit_types` before launching a guest. Moving its orchestration
 script outside the frozen-plugin directory repaired the import; the failed
 host diagnostic remains as `shadowing-import.log` in its compressed raw.
 
-The 2026-10-11 [object-argument replay](../../experiments/u-imports/typed-object-arguments-20261011.md)
+The 2026-10-11 [object-argument replay](../../archive/experiments/u-imports/typed-object-arguments-20261011.md)
 again placed `types.so` beside its orchestration script, causing `PyInit_types`
 before a guest launch. Running the script through standard input from the
 repository root repaired module lookup. The recorded focused recipe and guest
 commands retain the separate host failure; no product import path changed.
 Raw: `results/u-typed-object-arguments-20261011/`.
 
-The [padded scalar union replay/CSV](../../experiments/u-imports/percpu-union-storage-20261011.md)
+The [padded scalar union replay/CSV](../../archive/experiments/u-imports/percpu-union-storage-20261011.md)
 repeated `PyInit_types` with `types.so` beside its scoped script. `python3 -P`
 repaired lookup before the completed KVM load/read controls. Raw retains the
 failed import and corrected recipe under
@@ -143,7 +143,7 @@ the controller. Naming the plugins `btf-types-candidate.so` and
 retained in `results/p-irq-family-20261013/python-shadow-diagnostic.log.gz`;
 28 host controls and both later owned KVM guests complete separately.
 
-The [October 13 helper publication/CSV](../../experiments/sc-static-calls/STOCK-CPU-PUBLISHED-20261013.md)
+The [October 13 helper publication/CSV](../../archive/experiments/sc-static-calls/STOCK-CPU-PUBLISHED-20261013.md)
 again fails before publication because a sibling `types.so` shadows Python's
 standard module. Renaming the plugin to `producer-types.so` preserves its
 bytes and repairs lookup. The raw directory retains
@@ -152,7 +152,7 @@ already passed, and no guest or git mutation began in the failed import.
 
 The October 13 [fixed native scalar effects/CSV](../../experiments/p-asm-files/native-scalar-effects-20261013.md) repeats `PyInit_types` before its scoped controller imports: `types.so` shares the script directory. Renaming it to `native-types.so` fixes lookup. The compressed failure is retained in `results/p-native-scalar-effects-20261013/import-failure.log.gz`; no guest starts.
 
-The [discarded-addressability check/CSV](../../experiments/sc-static-calls/DISCARDED-ADDRESSABILITY-20261013.md)
+The [discarded-addressability check/CSV](../../archive/experiments/sc-static-calls/DISCARDED-ADDRESSABILITY-20261013.md)
 repeats this collision when its publication script shares the plugin directory.
 The import fails before staging; isolated Python imports succeed. Run this
 standard-library-only publication script with `python3 -I`. The compressed
@@ -161,7 +161,7 @@ unchanged and no guest starts.
 
 ## SC scoped-controller recurrence, 2026-10-14
 
-The [unit-initializer replay/CSV](../../experiments/sc-static-calls/UNIT-INITIALIZER-WITNESSES-20261014.md) again starts a Python controller beside LLVM `types.so` and stops at `PyInit_types` before compilation. Renaming the private candidate plugin to `types-candidate.so` removes the collision; the frozen WK plugin stays in its tool directory. Raw recipes and subsequent scoped outcomes are in `results/sc-unit-initializer-witnesses-20261014/scoped-evidence.tar.gz`. This import failure supplies no guest verdict.
+The [unit-initializer replay/CSV](../../archive/experiments/sc-static-calls/UNIT-INITIALIZER-WITNESSES-20261014.md) again starts a Python controller beside LLVM `types.so` and stops at `PyInit_types` before compilation. Renaming the private candidate plugin to `types-candidate.so` removes the collision; the frozen WK plugin stays in its tool directory. Raw recipes and subsequent scoped outcomes are in `results/sc-unit-initializer-witnesses-20261014/scoped-evidence.tar.gz`. This import failure supplies no guest verdict.
 
 The [V scalar-result check/CSV](../../experiments/v-verifier/NATIVE-SCALAR-RESULTS-20261014.md) repeats `PyInit_types` before orchestration; `python3 -P` starts the same controller. `python-shadowing.log.gz` in `results/v-native-scalar-results-20261014/checks.tar.gz` retains the refusal, which supplies no verifier result.
 
@@ -171,7 +171,7 @@ The [October15 nested BusyBox build launch/controls](../../archive/history/wk-ru
 
 The [October15 constant/packet check](../../experiments/p-asm-files/constant-packets-20261015.md) repeats the private publisher collision with LLVM types.so. The import fails before staging; python3 -P publishes the same verified products. Raw: results/p-constant-packet-20261015/publication-shadowing.log.gz.
 
-The [bound object-consumer group/CSVs](../../experiments/u-imports/bound-object-consumers-20261015/analysis.md) repeats PyInit_types when the final scoped controller shares its directory with a diagnostic LLVM types.so. The import stops before any KVM boot. Renaming that diagnostic plugin and launching the unchanged controller with python3 -P repairs lookup; only the subsequent complete guest supplies final ODR-form verdicts. Raw initial import and final commands remain under results/u-native-members-20261015/.
+The [bound object-consumer group/CSVs](../../archive/experiments/u-imports/bound-object-consumers-20261015/analysis.md) repeats PyInit_types when the final scoped controller shares its directory with a diagnostic LLVM types.so. The import stops before any KVM boot. Renaming that diagnostic plugin and launching the unchanged controller with python3 -P repairs lookup; only the subsequent complete guest supplies final ODR-form verdicts. Raw initial import and final commands remain under results/u-native-members-20261015/.
 
 The [module-boundary publication/CSVs](../../archive/experiments/p-asm-files/module-native-boundary-20261016/analysis.md)
 repeats `PyInit_types` on October16 before staging. The private commit helper

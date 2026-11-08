@@ -2,7 +2,7 @@
 
 Raw: `results/sc-private-callback-helper-20261010.tar.gz`. This completed archive supersedes the [initial preparation snapshot](sc-private-callback-helper-20261010.md).
 
-The [producer analysis](../../../experiments/sc-static-calls/PRIVATE-CALLBACK-HELPERS-20261010.md) records six-body C++ queries using LLVM 18.1.3. Canonical IR/BTF and the frozen WK `181917` prepared IR were read in place. Lazy materialization selects sorting helpers, their two known callback specializations, tracing-buffer allocation and BTF-field parsing; it is not a whole-image compiler run.
+The [producer analysis](../../archive/experiments/sc-static-calls/PRIVATE-CALLBACK-HELPERS-20261010.md) records six-body C++ queries using LLVM 18.1.3. Canonical IR/BTF and the frozen WK `181917` prepared IR were read in place. Lazy materialization selects sorting helpers, their two known callback specializations, tracing-buffer allocation and BTF-field parsing; it is not a whole-image compiler run.
 
 The [call graphs](sc-private-callback-helper-20261010.tar.gz.call-graphs.csv), checked against the structured GRAPH records, show private-helper inlining removing the `do_swap` dependency from the supplied-comparator specializations. Inlining alone leaves impossible cases exposed; the final literal-expression rule removes cases absent from every complete source flow, leaving those two specializations direct. Shared successor PHIs are updated and LLVM verifies the result. Open `__sort_r` inputs remain indirect, with more indirect instructions visible after inlining. The [published comparison](sc-private-callback-helper-20261010.tar.gz.published-comparison.csv) separates those graph facts from historical WK closure priority; overlapping blocked closures are not a predicted admission gain.
 

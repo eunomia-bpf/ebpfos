@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-file-views-20261016-02`. Run date 2026-10-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/file-analysis.md](../../../experiments/pp-process-versions/file-analysis.md):
+From [archive/experiments/pp-process-versions/file-analysis.md](../../archive/experiments/pp-process-versions/file-analysis.md):
 
 > Final raw execution: `results/pp-file-views-20261016-02/`; the earlier paired
 > `-01/` passes but overwrites its earlier cohort's verifier/JIT filenames.

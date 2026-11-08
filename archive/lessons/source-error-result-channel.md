@@ -50,7 +50,7 @@ adapter. The existing design owns source semantics, with no new rule added.
 
 ## Migration abort reason, 2026-10-12
 
-RT's [loaded layout comparison/CSVs](../../experiments/rt-component-runtime/loaded-layout-analysis.md)
+RT's [loaded layout comparison/CSVs](../archive/experiments/rt-component-runtime/loaded-layout-analysis.md)
 initially retained old state correctly when the generated inverse refused an
 unsupported prefix with ERANGE. Run 03's fixture then labelled every explicit
 abort EIO, so its journal lost that actual failure reason even though separate

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-port-memory-effects-20261010.tar.gz`. Run d
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/sc-static-calls/port-memory-effects.md](../../../experiments/sc-static-calls/port-memory-effects.md):
+From [archive/experiments/sc-static-calls/port-memory-effects.md](../../archive/experiments/sc-static-calls/port-memory-effects.md):
 
 > CSV. Raw:
 > `results/sc-port-memory-effects-20261010.tar.gz` (paired C++ sources and

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-placement-group-20261014-03`. Run date 2026
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/placement-group-analysis.md](../../../experiments/rt-component-runtime/placement-group-analysis.md):
+From [archive/experiments/rt-component-runtime/placement-group-analysis.md](../../archive/experiments/rt-component-runtime/placement-group-analysis.md):
 
 > Final compressed raw: `results/rt-placement-group-20261014-03/`, four-vCPU,
 > 1-GiB owned KVM, Linux 7.1.8 #6, Clang/LLD 18.1.3. Actual image SHA256 is

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-catalog-replay-20261016`. Run date 2026-10-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/CATALOG-REPLAY-20261016.md](../../../experiments/sc-static-calls/CATALOG-REPLAY-20261016.md):
+From [archive/experiments/sc-static-calls/CATALOG-REPLAY-20261016.md](../../archive/experiments/sc-static-calls/CATALOG-REPLAY-20261016.md):
 
 > Members, 90 targets, effect refusals, counts, checks, inputs. Raw`results/sc-catalog-replay-20261016/`; scratch`.build/sc-catalog-replay-20261016/`. LLVM18.1.3; producer/source pin6f550f37b, kernel metadata c863c7c01. The host reader's failed string-prefix/all90 expectations are retained; decoded records and real boundary effects determine the accepted result. CORE reach columns are historical, overlapping reach counts, not newly cleared barriers.
 

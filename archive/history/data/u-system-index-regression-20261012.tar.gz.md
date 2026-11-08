@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-system-index-regression-20261012.tar.gz`. Ru
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/indexed-cpu-arithmetic-20261012.md](../../../experiments/u-imports/indexed-cpu-arithmetic-20261012.md):
+From [archive/experiments/u-imports/indexed-cpu-arithmetic-20261012.md](../../archive/experiments/u-imports/indexed-cpu-arithmetic-20261012.md):
 
 > Raw: `results/u-system-index-regression-20261012/`, compressed. Only one
 > canonical function is extracted; two small instruction-family sources are

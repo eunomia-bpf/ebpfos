@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-narrowmul-20261003.tar.gz`. Run date 2026-10
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/p-planner/BUSYBOX-NARROW-MUL.md](../../../experiments/p-planner/BUSYBOX-NARROW-MUL.md):
+From [archive/experiments/p-planner/BUSYBOX-NARROW-MUL.md](../../archive/experiments/p-planner/BUSYBOX-NARROW-MUL.md):
 
 > The lowered fixture emitted BPF with LLVM 18.1.3. Its host build matched
 > the unsigned 128-bit reference in 50,000 edge and random cases, including

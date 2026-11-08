@@ -4,7 +4,7 @@ Archived on 2026-10-10. These are historical snapshots; current work follows [th
 
 <a id="status"></a>
 
-## Original report: `experiments/p-inline-asm/STATUS.md`
+## Original report: `archive/experiments/p-inline-asm/STATUS.md`
 
 <a id="status-inline-assembly-batch"></a>
 # Inline assembly batch

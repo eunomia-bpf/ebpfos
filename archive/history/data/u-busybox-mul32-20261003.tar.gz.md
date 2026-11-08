@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-busybox-mul32-20261003.tar.gz`. Run date 202
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/BUSYBOX-MUL32.md](../../../experiments/u-imports/BUSYBOX-MUL32.md):
+From [archive/experiments/u-imports/BUSYBOX-MUL32.md](../../archive/experiments/u-imports/BUSYBOX-MUL32.md):
 
 > The full matching-image 993-function set used image SHA-256
 > `1ace4c65b32ad5b0f781524ec9af8dea70dc4d1945145c9669e1d0a3b28b172e`,

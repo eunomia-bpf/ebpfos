@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-wheel-layout-regression-20261013-03`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/wheel-layout-analysis.md](../../../experiments/rt-component-runtime/wheel-layout-analysis.md):
+From [archive/experiments/rt-component-runtime/wheel-layout-analysis.md](../../archive/experiments/rt-component-runtime/wheel-layout-analysis.md):
 
 > Primary raw evidence is `results/rt-wheel-layout-20261013-03` and
 > `results/rt-wheel-layout-regression-20261013-03`. Each runs native Linux source

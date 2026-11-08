@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-record-alias-effects-20261015`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/RECORD-ALIAS-EFFECTS-20261015.md](../../../experiments/sc-static-calls/RECORD-ALIAS-EFFECTS-20261015.md):
+From [archive/experiments/sc-static-calls/RECORD-ALIAS-EFFECTS-20261015.md](../../archive/experiments/sc-static-calls/RECORD-ALIAS-EFFECTS-20261015.md):
 
 > Counts and complete scoped comparison.
 > Largest-barrier ranking remains the matching-descriptor census.

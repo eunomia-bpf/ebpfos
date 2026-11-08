@@ -4,14 +4,14 @@ Recorded 2026-10-10 from `results/rt-owned-journal-20261012-03`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/README.md](../../../experiments/rt-component-runtime/README.md):
+From [archive/experiments/rt-component-runtime/README.md](../../archive/experiments/rt-component-runtime/README.md):
 
 > ```sh
-> python3 experiments/rt-component-runtime/run_layout.py --reorder-layout \
+> python3 archive/experiments/rt-component-runtime/run_layout.py --reorder-layout \
 >   --recovery journal-fixed --out results/rt-owned-journal-NEW
-> python3 experiments/rt-component-runtime/run_layout.py --reorder-layout \
+> python3 archive/experiments/rt-component-runtime/run_layout.py --reorder-layout \
 >   --out results/rt-owned-journal-regression-NEW
-> python3 experiments/rt-component-runtime/extract_owned_journal.py \
+> python3 archive/experiments/rt-component-runtime/extract_owned_journal.py \
 >   --counterexample results/rt-owned-journal-20261012-03 \
 >   --run results/rt-owned-journal-NEW --regression results/rt-owned-journal-regression-NEW
 > ```

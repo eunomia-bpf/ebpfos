@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-export-after-20261016-01`. Run date 2026-10
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/exports-analysis.md](../../../experiments/pp-process-versions/exports-analysis.md):
+From [archive/experiments/pp-process-versions/exports-analysis.md](../../archive/experiments/pp-process-versions/exports-analysis.md):
 
 > | Offered table | Before | After |
 > |---|---|---|

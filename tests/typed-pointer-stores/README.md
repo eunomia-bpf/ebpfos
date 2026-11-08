@@ -3,7 +3,7 @@
 Kernel `094d11884` contains the generic checks and scoped L1 field authority.
 Apply only `l1-execution-fixture.patch` to that pin for the current control;
 the patch adds private input/test-run plumbing and is excluded from the product
-gitlink. [Current messages, before/after RCU counterexample and differentials](../../experiments/u-imports/typed-store-landing-20261010.md).
+gitlink. [Current messages, before/after RCU counterexample and differentials](../../archive/experiments/u-imports/typed-store-landing-20261010.md).
 `fields-named` and the libbpf C binder resolve each writer from final function
 records before loading. Required unsafe admissions exit 3 before writers run.
 Compile the binder with the pinned `kernel/tools/include/uapi` headers.
@@ -20,7 +20,7 @@ destination, preserves nullable facts, and admits an explicit source check;
 counterexamples are repaired directly.
 The patch includes a private fixture program type/test runner that must never
 become the component runtime.
-[Current verdicts, differential extracts and identities](../../experiments/u-imports/typed-store-nullable-destination-20261010.md).
+[Current verdicts, differential extracts and identities](../../archive/experiments/u-imports/typed-store-nullable-destination-20261010.md).
 
 It follows the approved lifetime boundary: ordinary borrowed Linux objects use
 preserved source synchronization, while references/RCU tracked by the verifier

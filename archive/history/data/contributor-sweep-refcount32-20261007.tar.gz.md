@@ -5,7 +5,7 @@ Reviewed 2026-10-10 from `results/omp-sweep-refcount32-20261007.tar.gz`; named r
 ## Scope
 
 Retained contributor sweep refcount32 20261007 experiment output.
-Original experiment context: [2026-10-10-contributor-differential-rounds.md](../../../docs/history/2026-10-10-omp-differential-rounds.md), [STATUS.md](../../../experiments/omp-differential/STATUS.md).
+Original experiment context: [2026-10-10-contributor-differential-rounds.md](../../../docs/history/2026-10-10-omp-differential-rounds.md), [STATUS.md](../../archive/experiments/omp-differential/STATUS.md).
 
 Recorded invocation/tool observation (`omp-sweep-refcount32-20261007/compiler.log`):
 

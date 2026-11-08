@@ -49,7 +49,7 @@ Publish the excluded denominator and check whether detector changes altered reco
 
 [failure cause clustering](failure-cause-clustering.md), [typed memory model](typed-memory-model.md), [zero gain probes](zero-gain-probes.md).
 
-The October16 [scheduler CPU-root check/CSVs](../../experiments/sch-file-link/cpu-root-constants-20261016/analysis.md)
+The October16 [scheduler CPU-root check/CSVs](../archive/experiments/sch-file-link/cpu-root-constants-20261016/analysis.md)
 clears a real relocation refusal for16 originals, but all8 emitted candidates
 retain later verifier failures. A proposed selector change has no effect because
 the retained units already contain the checked producer. A proposed dead-load

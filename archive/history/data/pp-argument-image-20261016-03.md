@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-argument-image-20261016-03`. Run date 2026-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/argument-analysis.md](../../../experiments/pp-process-versions/argument-analysis.md):
+From [archive/experiments/pp-process-versions/argument-analysis.md](../../archive/experiments/pp-process-versions/argument-analysis.md):
 
 > The native diagnostic image freezes the previously published RT service
 > sources and adds only the two changed contract headers, excluding concurrent

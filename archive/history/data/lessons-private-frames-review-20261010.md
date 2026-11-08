@@ -12,7 +12,7 @@ No explicit invocation was recovered from the selected text; the existing analys
 
 Observed results (source statements, including failed attempts):
 
-- `lessons-private-frames-review-20261010/checks.log.gz`: AssertionError: [('docs/history/2026-10-10-lessons-private-frames-followup.md', '../../experiments/sc-static-calls/effect-prerequisites.csv', 'missing current and historical target')]
+- `lessons-private-frames-review-20261010/checks.log.gz`: AssertionError: [('docs/history/2026-10-10-lessons-private-frames-followup.md', '../../archive/experiments/sc-static-calls/effect-prerequisites.csv', 'missing current and historical target')]
 - `lessons-private-frames-review-20261010/delta-commits.log.gz`: docs: complete failed exec and queued socket ownership lessons
 - `lessons-private-frames-review-20261010/checks.log.gz`: PASS: reviewed structures/date/evidence, current index summaries/uniqueness/surviving-source membership, current document links/anchors and historical Git targets for later removed documents. Removed paths are not claimed available in the live tree. Documentation checks only; no product or guest execution.
 - `lessons-private-frames-review-20261010/delta-commits.log.gz`: wk: cross-check published cached verdict CSV accounting

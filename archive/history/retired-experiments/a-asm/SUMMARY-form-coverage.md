@@ -1,7 +1,7 @@
 # Layer-4 inline-asm coverage vs the KOperation table
 
 Inventory: `inline-asm.tsv`, `nonarch-inline-asm.tsv` (inline asm only; a whole `.S` routine is not a KOperation form).
-Lowering table: `experiments/p-planner/x86-asm-table.tsv` (688 rows, 45 distinct mnemonics).
+Lowering table: `archive/experiments/p-planner/x86-asm-table.tsv` (688 rows, 45 distinct mnemonics).
 
 - distinct inline-asm mnemonics: **486**
 - in the lowering table: **37** mnemonics / 996 sites

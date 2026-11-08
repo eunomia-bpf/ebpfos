@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-kfunc-initcall-20261006.tar.gz`. Run date 20
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/REGISTRATION-COMMON.md](../../../experiments/u-imports/REGISTRATION-COMMON.md):
+From [archive/experiments/u-imports/REGISTRATION-COMMON.md](../../archive/experiments/u-imports/REGISTRATION-COMMON.md):
 
 > Raw guest loads, verifier logs, composition transcript and per-root report are
 > in `results/u-tagged-fixed-20261006.tar.gz` and
@@ -15,7 +15,8 @@ From [experiments/u-imports/REGISTRATION-COMMON.md](../../../experiments/u-impor
 Recorded command/input/tool observations:
 
 - `u-kfunc-initcall-20261006/boot.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Tue Oct  6 09:07:41 UTC 2026
-- `u-kfunc-initcall-20261006/order-boot.log`: Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Tue Oct  6 09:07:41 UTC 2026
+- `u-kfunc-initcall-20261006/order-boot.log`: Booting from ROM...
+Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Tue Oct  6 09:07:41 UTC 2026
 - `u-kfunc-initcall-20261006/trace-boot.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #2 SMP PREEMPT Tue Oct  6 09:07:41 UTC 2026
 
 Observed results (source statements, including failed attempts):

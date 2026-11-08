@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-discard-addressability-20261013`. Run date 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/DISCARDED-ADDRESSABILITY-20261013.md](../../../experiments/sc-static-calls/DISCARDED-ADDRESSABILITY-20261013.md):
+From [archive/experiments/sc-static-calls/DISCARDED-ADDRESSABILITY-20261013.md](../../archive/experiments/sc-static-calls/DISCARDED-ADDRESSABILITY-20261013.md):
 
 > Cleanup requires linked ELF discard and complete source uses. Runtime loads, stores, escapes and real callbacks retain their obligations. The canonical query materializes only five bodies and deliberately removes nothing from its partial module. Two positive objects retain FUNC BTF and direct call relocations. Raw: `results/sc-discard-addressability-20261013/` (compressed); key CSV. No full compiler round, guest or canonical copy.
 

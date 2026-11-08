@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-field-controls-20261016-01`. Run date 2026-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/field-analysis.md](../../../experiments/pp-process-versions/field-analysis.md):
+From [archive/experiments/pp-process-versions/field-analysis.md](../../archive/experiments/pp-process-versions/field-analysis.md):
 
 > The separate contract KVM, raw
 > `results/pp-field-controls-20261016-01/`, admits the valid policy but rejects

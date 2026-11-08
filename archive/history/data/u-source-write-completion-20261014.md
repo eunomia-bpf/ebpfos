@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-source-write-completion-20261014`. Run date 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/source-write-completion-20261014/analysis.md](../../../experiments/u-imports/source-write-completion-20261014/analysis.md):
+From [archive/experiments/u-imports/source-write-completion-20261014/analysis.md](../../archive/experiments/u-imports/source-write-completion-20261014/analysis.md):
 
 > Raw: `results/u-source-write-completion-20261014/`, including final `scope-*` triplets, all failed candidates, source/cache mappings, final compiler/tool snapshots, loaded objects, before/after IR diagnostics, host controls, guest commands/serial logs and execution records. The sole U build stayed below200MiB; per-function IR is deleted after checking each phase. No canonical IR, BTF or image is copied. After this report and extracts are pushed, the build tree is removed and compressed evidence retained.
 

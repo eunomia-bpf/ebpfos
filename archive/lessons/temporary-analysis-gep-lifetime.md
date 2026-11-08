@@ -5,7 +5,7 @@ unparented GEP. `field_write_table.cpp` copied its raw address out of an
 `else if` initializer, then destroyed the footprint before inspecting that
 address. The canonical SRCU body crashed in `getUnderlyingObject`.
 
-The [focused analysis and CSVs](../../experiments/u-imports/percpu-operands-20261011.md)
+The [focused analysis and CSVs](../archive/experiments/u-imports/percpu-operands-20261011.md)
 cite `results/u-cpu-bindings-20261011/field-debug.log.gz`: AddressSanitizer
 identifies the later consumer at `field_write_table.cpp:549`. Retaining the
 owned GEP for the complete analysis iteration fixes the crash; the final
@@ -19,7 +19,7 @@ verifier admission or a pointer-lifetime proof for kernel objects.
 
 ## Verification while scratch addresses are alive, 2026-10-15
 
-The [SC writer-domain check/CSV](../../experiments/sc-static-calls/WRITER-DOMAINS-20261015.md)
+The [SC writer-domain check/CSV](../archive/experiments/sc-static-calls/WRITER-DOMAINS-20261015.md)
 activates these footprints with WK's matching descriptor BTF. Verifying while
 `IndirectAnalysis` owns detached GEPs reports two references outside a basic
 block in the SRCU readers. Destruction removes those scratch users; all 464

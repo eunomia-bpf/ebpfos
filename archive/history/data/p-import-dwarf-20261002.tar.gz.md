@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-import-dwarf-20261002.tar.gz`. Run date 2026
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/import-dwarf/summary.md](../../../docs/history/retired-experiments/p-planner/import-dwarf/summary.md):
+From [docs/history/retired-archive/experiments/p-planner/import-dwarf/summary.md](../../../docs/history/retired-archive/experiments/p-planner/import-dwarf/summary.md):
 
 > The same in-Kbuild objects used for the four planner targets retain DWARF C
 > prototypes for native handle imports. Comparing each consumer declaration with

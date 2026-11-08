@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-stock-cpu-publish-20261013`. Run date 2026-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/STOCK-CPU-PUBLISHED-20261013.md](../../../experiments/sc-static-calls/STOCK-CPU-PUBLISHED-20261013.md):
+From [archive/experiments/sc-static-calls/STOCK-CPU-PUBLISHED-20261013.md](../../archive/experiments/sc-static-calls/STOCK-CPU-PUBLISHED-20261013.md):
 
 > The C++ native-set pass now emits the helper and its source effect marker;
 > discovery, WK and M2 already consume it. The native-set table records this

@@ -4,13 +4,13 @@ Recorded 2026-10-10 from `results/p-call-abi-kvm-20261002.tar.gz`. Run date 2026
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/call-abi-frontier/kvm.md](../../../docs/history/retired-experiments/p-planner/call-abi-frontier/kvm.md):
+From [docs/history/retired-archive/experiments/p-planner/call-abi-frontier/kvm.md](../../../docs/history/retired-archive/experiments/p-planner/call-abi-frontier/kvm.md):
 
 > ```sh
 > opt -load-pass-plugin=<plugin.so> -passes=p-call-abi-pack,verify -S \
->   experiments/p-planner/call-abi-frontier/probe.ll -o <packed.ll>
+>   archive/experiments/p-planner/call-abi-frontier/probe.ll -o <packed.ll>
 > llc -mtriple=bpf -mcpu=v3 -filetype=obj <packed.ll> -o <probe.o>
-> sh experiments/p-planner/call-abi-frontier/run-kvm.sh \
+> sh archive/experiments/p-planner/call-abi-frontier/run-kvm.sh \
 >   <results-directory> <kernel-bzImage> <probe.o>
 > ```
 >

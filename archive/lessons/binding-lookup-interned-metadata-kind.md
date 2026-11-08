@@ -20,7 +20,7 @@ recovery is established.
 On 2026-10-10 [e04638c33](https://github.com/eunomia-bpf/ebpfos/commit/e04638c33)
 published the SC repair and host controls in LS's mixed staged-file commit;
 that publication is not LS execution of those tests. The producing lane's
-[analysis and CSV](../../experiments/sc-static-calls/BINDING-VALUES-20261010.md)
+[analysis and CSV](../archive/experiments/sc-static-calls/BINDING-VALUES-20261010.md)
 retain the original discovery failure and subsequent successful controls.
 
 The static-call control first failed its byte-identical discovery assertion.
@@ -30,14 +30,14 @@ only the input filename difference. Enumerating existing kind names with
 `getMDKindNames` before the numeric lookup preserves discovery bytes; the
 existing static-call controls and a scoped canonical lookup pass.
 
-Evidence: [analysis/CSV](../../experiments/sc-static-calls/BINDING-VALUES-20261010.md),
+Evidence: [analysis/CSV](../archive/experiments/sc-static-calls/BINDING-VALUES-20261010.md),
 `results/sc-binding-values-20261010.tar.gz`: `static-tests-first.log`,
 `static-controls/{before,after}-bcanalyzer.log`, `{before,after}-order.ll`,
 `static-tests-final.log`, `reference-query-final.json`. Product rule:
 [binding.h](../../tools/componentizer/static_calls/binding.h). This is a host
 serialization fact, not a verifier or execution result.
 
-The [frame-snapshot continuation](../../experiments/sc-static-calls/FRAME-EFFECTS-20261011.md)
+The [frame-snapshot continuation](../archive/experiments/sc-static-calls/FRAME-EFFECTS-20261011.md)
 repeats this trap on `CallBase`: looking up an absent read-only KOperation
 tag failed both suites' byte-identical discovery assertions. Printed IR
 differed only in its input filename. The reader now enumerates existing
@@ -46,7 +46,7 @@ its existing function-ID tag. Raw `results/sc-frame-effects-20261011.tar.gz`
 retains both initial failures, bitcode/text comparisons and final controls;
 the report's adjacent CSV records the distinct compiler and admission scopes.
 
-The [instruction-effect reader follow-up](../../experiments/sc-static-calls/EFFECT-LOOKUP-20261011.md)
+The [instruction-effect reader follow-up](../archive/experiments/sc-static-calls/EFFECT-LOOKUP-20261011.md)
 finds the same mutation in the shared function-ID and fixed-memory readers.
 An ordinary assembly call carrying an unrelated source tag adds the absent
 function-ID kind; a described operation without a footprint adds the memory
@@ -97,7 +97,7 @@ For an analysis advertised as read-only, compare serialized input/output as
 well as executable IR, then inspect a small kind-table difference before
 calling it a source transformation. Test the lookup with the kind absent
 and present. Retain the original failure beside the successful control.
-[Retained diagnostics](../../experiments/sc-static-calls/BINDING-VALUES-20261010.md).
+[Retained diagnostics](../archive/experiments/sc-static-calls/BINDING-VALUES-20261010.md).
 
 ## Related lessons
 
@@ -111,12 +111,12 @@ The new area producer registers a source-effect kind. Removing its attachment
 does not make independently serialized bitcode identical: kind-table ordering
 persists. LLVM-printed modules with a common module identifier are identical
 after removing only that attachment. Discovery uses the existing-kind reader
-so missing source metadata registers nothing. [Analysis/CSV](../../experiments/sc-static-calls/CPU-AREA-SOURCE-20261011.md)
+so missing source metadata registers nothing. [Analysis/CSV](../archive/experiments/sc-static-calls/CPU-AREA-SOURCE-20261011.md)
 cites both comparisons in `results/sc-cpu-area-source-20261011.tar.gz`.
 
 ## Selected-area reader recurrence, 2026-10-11
 
-The [selected-area source check and CSV](../../experiments/sc-static-calls/SELECTED-AREA-EFFECTS-20261011.md)
+The [selected-area source check and CSV](../archive/experiments/sc-static-calls/SELECTED-AREA-EFFECTS-20261011.md)
 again exposed absent-kind registration, this time on a `GlobalVariable`.
 The existing CPU-selection control fails `before==after` at line 533 after
 the new reader asks for an absent `ebpfos.percpu.area.root` marker. Its
@@ -133,7 +133,7 @@ The [boundary readback/CSVs](../../experiments/p-asm-files/native-checked-extens
 
 ## PP source discovery, 2026-10-17
 
-The [factory-source discovery/CSVs](../../experiments/pp-process-versions/owner-analysis.md)
+The [factory-source discovery/CSVs](../archive/experiments/pp-process-versions/owner-analysis.md)
 finds another way to mutate the output context: parsing an analysis-only
 allocation module interns `heapallocsite`. Explicit and discovered projections
 print the same instructions, but the latter serializes 42 metadata kinds

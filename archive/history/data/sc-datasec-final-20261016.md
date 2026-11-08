@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-datasec-final-20261016`. Run date 2026-10-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/FINAL-LINK-STORAGE-20261016.md](../../../experiments/sc-static-calls/FINAL-LINK-STORAGE-20261016.md):
+From [archive/experiments/sc-static-calls/FINAL-LINK-STORAGE-20261016.md](../../archive/experiments/sc-static-calls/FINAL-LINK-STORAGE-20261016.md):
 
 > Raw `results/sc-datasec-final-20261016/` retains source/input archives,failed mixed-wrapper packaging,reader assumptions and alternate-static-libbpf growth refusal. Saved production-library linkage reproduces the exact booted BTF. Counts,three originals,storage groups,five ops objects,controls,KVM,contracts,sections,guards,native outputs,commands,inputs,archive,verified handoff.
 

@@ -23,7 +23,7 @@ or kernel lifetime rule is changed.
 
 ## Overlapping journals and observer expectations, October26
 
-The [RT scheduler group check and CSVs](../experiments/rt-linking/scheduler-group-20261026/analysis.md)
+The [RT scheduler group check and CSVs](../archive/experiments/rt-linking/scheduler-group-20261026/analysis.md)
 prepares an inactive journal for an entry already selected by another journal.
 Preparation succeeds; conflicting activation returns EINVAL through this
 image's stock ftrace path. The native-reservation overlap branch can return

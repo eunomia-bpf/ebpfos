@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-cut-sensitivity-20261002.tar.gz`. Run date 2
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/cut-sensitivity/summary.md](../../../docs/history/retired-experiments/p-planner/cut-sensitivity/summary.md):
+From [docs/history/retired-archive/experiments/p-planner/cut-sensitivity/summary.md](../../../docs/history/retired-archive/experiments/p-planner/cut-sensitivity/summary.md):
 
 > Raw `sensitivity.tsv` and exact changed sites in `changes.tsv` are under
 > `results/p-cut-sensitivity-20261002/`. This step did not boot a new

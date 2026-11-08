@@ -7,7 +7,7 @@ selects the element-list overload. The same build also needed casts from
 IRBuilder's `CallInst *` results to `MemTransferInst *` and `MemSetInst *`
 when querying intrinsic effects.
 
-The [group report and CSV](../../experiments/sc-static-calls/ERASED-PRODUCERS-20261014.md)
+The [group report and CSV](../archive/experiments/sc-static-calls/ERASED-PRODUCERS-20261014.md)
 retain the failed build in `results/sc-erased-producers-20261014/evidence.tar.gz`
 (`initial-build-controls-before.log`) and subsequent successful controls.
 These are compiler API failures, separate from admission and execution.

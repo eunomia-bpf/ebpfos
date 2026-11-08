@@ -4,7 +4,7 @@ Identical record sizes and offsets do not make planning BTF and emitted BTF
 the same type. Clang's default signed `char` and Linux's `-funsigned-char`
 produce different member encodings and therefore different type versions.
 
-The [exec-container migration analysis](../../experiments/rt-component-runtime/binprm-layout-analysis.md)
+The [exec-container migration analysis](../archive/experiments/rt-component-runtime/binprm-layout-analysis.md)
 retains the completed separate native/eBPF KVM pair in
 `results/rt-binprm-layout-20261014-04/`. Both execute 160 original calls,
 eight closed switches and all rollback/refusal controls with zero failures.

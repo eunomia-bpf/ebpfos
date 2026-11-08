@@ -4,19 +4,19 @@ Recorded 2026-10-10 from `results/rt-slot-tokens-unsafe-20261013-01`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/README.md](../../../experiments/rt-component-runtime/README.md):
+From [archive/experiments/rt-component-runtime/README.md](../../archive/experiments/rt-component-runtime/README.md):
 
 > ```sh
-> python3 experiments/rt-component-runtime/run_entry_set.py --unsafe-slot-tokens \
+> python3 archive/experiments/rt-component-runtime/run_entry_set.py --unsafe-slot-tokens \
 >   --kernel-build .build/p-native-source-prototypes-20261013/image \
 >   --libbpf .build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a --out results/NEW-COUNTEREXAMPLE
-> python3 experiments/rt-component-runtime/run_entry_set.py --slot-tokens --racing-claims \
+> python3 archive/experiments/rt-component-runtime/run_entry_set.py --slot-tokens --racing-claims \
 >   --kernel-build .build/p-native-source-prototypes-20261013/image \
 >   --libbpf .build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a --out results/NEW-RUN
-> python3 experiments/rt-component-runtime/run_entry_set.py --concurrent --runtime-handover \
+> python3 archive/experiments/rt-component-runtime/run_entry_set.py --concurrent --runtime-handover \
 >   --kernel-build .build/p-native-source-prototypes-20261013/image \
 >   --libbpf .build/sc-fixed-memory/source/tools/lib/bpf/libbpf.a --out results/NEW-REGRESSION
-> python3 experiments/rt-component-runtime/extract_entry_set_concurrent.py \
+> python3 archive/experiments/rt-component-runtime/extract_entry_set_concurrent.py \
 >   --run results/NEW-RUN --regression results/NEW-REGRESSION \
 >   --baseline results/rt-percpu-runtime-20261013-03 \
 >   --state-baseline results/rt-racing-claims-20261013-02 \

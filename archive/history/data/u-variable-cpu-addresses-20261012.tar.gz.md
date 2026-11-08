@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-variable-cpu-addresses-20261012.tar.gz`. Run
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/variable-cpu-addresses-20261012.md](../../../experiments/u-imports/variable-cpu-addresses-20261012.md):
+From [archive/experiments/u-imports/variable-cpu-addresses-20261012.md](../../archive/experiments/u-imports/variable-cpu-addresses-20261012.md):
 
 > Raw `results/u-variable-cpu-addresses-20261012/` retains compressed compiler
 > logs, zone/ring and negative verifier logs, both differential outputs and

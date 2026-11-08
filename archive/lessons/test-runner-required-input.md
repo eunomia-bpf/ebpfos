@@ -4,7 +4,7 @@ A built test executable can stop during argument validation without exercising t
 
 ## What happened
 
-On 2026-10-10 [f187c14e](https://github.com/eunomia-bpf/ebpfos/commit/f187c14e) records the U array-analysis removal initially invoking `test_percpu_arguments` without its required IR argument. It exited 2 before any checks. The corrected invocation passes the selected canonical functions explicitly. Both attempts remain in `results/u-percpu-retirement-20261010.tar.gz`; [the frozen U report](https://github.com/eunomia-bpf/ebpfos/blob/f187c14e/experiments/u-imports/STATUS.md) labels the missing-argument setup failure separately from its seven passing host controls/1,436 checks.
+On 2026-10-10 [f187c14e](https://github.com/eunomia-bpf/ebpfos/commit/f187c14e) records the U array-analysis removal initially invoking `test_percpu_arguments` without its required IR argument. It exited 2 before any checks. The corrected invocation passes the selected canonical functions explicitly. Both attempts remain in `results/u-percpu-retirement-20261010.tar.gz`; [the frozen U report](https://github.com/eunomia-bpf/ebpfos/blob/f187c14e/archive/experiments/u-imports/STATUS.md) labels the missing-argument setup failure separately from its seven passing host controls/1,436 checks.
 
 ## Root cause
 

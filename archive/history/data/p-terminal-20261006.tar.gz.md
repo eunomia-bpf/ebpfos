@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-terminal-20261006.tar.gz`. Run date 2026-10-
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/p-planner/STATUS.md](../../../experiments/p-planner/STATUS.md):
+From [archive/experiments/p-planner/STATUS.md](../../archive/experiments/p-planner/STATUS.md):
 
 > - Lane: C++ LLVM MC opcode lifting and resumable loop splitting.
 > - New: locally balanced IRQ regions with multiple restore guards and work

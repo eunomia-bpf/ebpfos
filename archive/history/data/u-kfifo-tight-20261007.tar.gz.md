@@ -5,7 +5,7 @@ Reviewed 2026-10-10 from `results/u-kfifo-tight-20261007.tar.gz`; named run date
 ## Scope
 
 Retained u kfifo tight 20261007 experiment output.
-Original experiment context: [2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md), [KFIFO-BOUNDS-CLOSURES.md](../../../experiments/u-imports/KFIFO-BOUNDS-CLOSURES.md).
+Original experiment context: [2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md), [KFIFO-BOUNDS-CLOSURES.md](../../archive/experiments/u-imports/KFIFO-BOUNDS-CLOSURES.md).
 
 Recorded invocation/tool observation (`u-kfifo-tight-20261007/before-32/compiler.log`):
 

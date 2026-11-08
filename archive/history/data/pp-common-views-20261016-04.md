@@ -9,9 +9,9 @@ No explicit invocation was recovered from the selected text; the existing analys
 Observed results (source statements, including failed attempts):
 
 - `pp-common-views-20261016-04/module-disassembly.log.gz`: 9a9: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `pp-common-views-20261016-04/failure.log.gz`: RuntimeError: boundary-build: /workspaces/repository/experiments/pp-process-versions/boundary_control.cpp:25:12: error: static declaration of 'remove' follows non-static declaration
+- `pp-common-views-20261016-04/failure.log.gz`: RuntimeError: boundary-build: /workspaces/repository/archive/experiments/pp-process-versions/boundary_control.cpp:25:12: error: static declaration of 'remove' follows non-static declaration
 - `pp-common-views-20261016-04/failure.log.gz`: 1 error generated.
-- `pp-common-views-20261016-04/boundary-build.log.gz`: /workspaces/repository/experiments/pp-process-versions/boundary_control.cpp:25:12: error: static declaration of 'remove' follows non-static declaration
+- `pp-common-views-20261016-04/boundary-build.log.gz`: /workspaces/repository/archive/experiments/pp-process-versions/boundary_control.cpp:25:12: error: static declaration of 'remove' follows non-static declaration
 - `pp-common-views-20261016-04/boundary-build.log.gz`: 1 error generated.
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

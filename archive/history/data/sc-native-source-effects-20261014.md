@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-native-source-effects-20261014`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/NATIVE-SOURCE-EFFECTS-20261014.md](../../../experiments/sc-static-calls/NATIVE-SOURCE-EFFECTS-20261014.md):
+From [archive/experiments/sc-static-calls/NATIVE-SOURCE-EFFECTS-20261014.md](../../archive/experiments/sc-static-calls/NATIVE-SOURCE-EFFECTS-20261014.md):
 
 > M2's existing tool gives overlapping source reach: **1,579 CORE / 14,860 image /
 > 840 BusyBox**. This predicts no admissions; the leading 75-root target group

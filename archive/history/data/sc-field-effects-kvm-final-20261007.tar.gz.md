@@ -5,7 +5,7 @@ Reviewed 2026-10-10 from `results/sc-field-effects-kvm-final-20261007.tar.gz`; n
 ## Scope
 
 Retained sc field effects kvm final 20261007 experiment output.
-Original experiment context: [2026-10-10-sc-static-calls-rounds.md](../../../docs/history/2026-10-10-sc-static-calls-rounds.md), [OPS-CLOSURE-TEST.md](../../../experiments/sc-static-calls/OPS-CLOSURE-TEST.md).
+Original experiment context: [2026-10-10-sc-static-calls-rounds.md](../../../docs/history/2026-10-10-sc-static-calls-rounds.md), [OPS-CLOSURE-TEST.md](../../archive/experiments/sc-static-calls/OPS-CLOSURE-TEST.md).
 
 Recorded invocation/tool observation (`sc-field-effects-kvm-final-20261007/llc-version.log`):
 

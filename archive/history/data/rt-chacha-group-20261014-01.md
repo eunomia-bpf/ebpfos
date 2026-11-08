@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-chacha-group-20261014-01`. Run date 2026-10
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/README.md](../../../experiments/rt-component-runtime/README.md):
+From [archive/experiments/rt-component-runtime/README.md](../../archive/experiments/rt-component-runtime/README.md):
 
 > Analysis and adjacent `chacha-group-*.csv` tables
 > retain separate native/eBPF KVM execution, the two initial host failures and
@@ -14,8 +14,8 @@ From [experiments/rt-component-runtime/README.md](../../../experiments/rt-compon
 > layout and WK's pending open-boundary total remain open.
 >
 > ```sh
-> python3 experiments/rt-component-runtime/run_chacha.py --out results/NEW-RUN
-> python3 experiments/rt-component-runtime/extract_chacha.py --run results/NEW-RUN --failed results/rt-chacha-group-20261014-01
+> python3 archive/experiments/rt-component-runtime/run_chacha.py --out results/NEW-RUN
+> python3 archive/experiments/rt-component-runtime/extract_chacha.py --run results/NEW-RUN --failed results/rt-chacha-group-20261014-01
 > ```
 
 Recorded command/input/tool observations:

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-loaded-layout-20261012-04.tar.gz`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/loaded-layout-analysis.md](../../../experiments/rt-component-runtime/loaded-layout-analysis.md):
+From [archive/experiments/rt-component-runtime/loaded-layout-analysis.md](../../archive/experiments/rt-component-runtime/loaded-layout-analysis.md):
 
 > Run 03 first completes both guests.
 > Final run 04 retains the actual

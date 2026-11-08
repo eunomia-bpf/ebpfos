@@ -4,7 +4,7 @@ A compiler control that counts every LLVM `CallBase` as a dispatch target also c
 
 ## What happened
 
-On 2026-10-10 [ae317c9d3](https://github.com/eunomia-bpf/ebpfos/commit/ae317c9d3f69611e12a51884d9e2d6ef178958ae) corrected the existing SC control. The [report and adjacent CSV](../../experiments/sc-static-calls/MERGE-DISPATCH-20261010.md) compare the old unresolved call with the compatible three-target dispatcher, an incompatible prototype and a raw-address observer. Raw `results/sc-merge-dispatch-20261010.tar.gz` retains the original assertion in `control-first.log`. The [C++ check](../../tools/componentizer/indirect_calls/test_read_residences.cpp) now excludes `IntrinsicInst` when counting callable dispatcher targets; it checks three direct targets and three switch cases. All four terminal controls and the existing suite pass. This is host compiler testing, not stock admission or guest execution.
+On 2026-10-10 [ae317c9d3](https://github.com/eunomia-bpf/ebpfos/commit/ae317c9d3f69611e12a51884d9e2d6ef178958ae) corrected the existing SC control. The [report and adjacent CSV](../archive/experiments/sc-static-calls/MERGE-DISPATCH-20261010.md) compare the old unresolved call with the compatible three-target dispatcher, an incompatible prototype and a raw-address observer. Raw `results/sc-merge-dispatch-20261010.tar.gz` retains the original assertion in `control-first.log`. The [C++ check](../../tools/componentizer/indirect_calls/test_read_residences.cpp) now excludes `IntrinsicInst` when counting callable dispatcher targets; it checks three direct targets and three switch cases. All four terminal controls and the existing suite pass. This is host compiler testing, not stock admission or guest execution.
 
 ## Root cause
 

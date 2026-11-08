@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-address-equality-20261012.tar.gz`. Run date 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/address-equality-20261012.md](../../../experiments/u-imports/address-equality-20261012.md):
+From [archive/experiments/u-imports/address-equality-20261012.md](../../archive/experiments/u-imports/address-equality-20261012.md):
 
 > Only a dominating equality edge supplies this fact. Opposite and non-dominating
 > edges, variable offsets, one-past/outside addresses, overflow, weak roots and

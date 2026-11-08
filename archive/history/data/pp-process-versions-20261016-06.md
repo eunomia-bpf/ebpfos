@@ -13,7 +13,7 @@ Observed results (source statements, including failed attempts):
 
 - `pp-process-versions-20261016-06/module-disassembly.log.gz`: d92: R_X86_64_PLT32	__stack_chk_fail-0x4
 - `pp-process-versions-20261016-06/failure.log.gz`: RuntimeError: compiled control rc=b'7'
-- `pp-process-versions-20261016-06/deny-build.log.gz`: {"argv": ["clang-18", "-target", "bpf", "-g", "-O2", "-I", "/workspaces/repository/kernel/tools/lib", "-I", "/usr/include/x86_64-linux-gnu", "-DSPLIT_RESULT=-22", "-c", "/workspaces/repository/experiments/pp-process-versions/policy.bpf.c", "-o", "/workspaces/repository/.build/pp-process-versions-20261016/deny.o"], "rc": 0}
+- `pp-process-versions-20261016-06/deny-build.log.gz`: {"argv": ["clang-18", "-target", "bpf", "-g", "-O2", "-I", "/workspaces/repository/kernel/tools/lib", "-I", "/usr/include/x86_64-linux-gnu", "-DSPLIT_RESULT=-22", "-c", "/workspaces/repository/archive/experiments/pp-process-versions/policy.bpf.c", "-o", "/workspaces/repository/.build/pp-process-versions-20261016/deny.o"], "rc": 0}
 - `pp-process-versions-20261016-06/compiled-serial.log.gz`: RT_COMPONENT_RESULTS_BEGIN
 - `pp-process-versions-20261016-06/compiled-serial.log.gz`: RT_COMPONENT_RESULTS_END
 - `pp-process-versions-20261016-06/compiled/kernel.log.gz`: [    6.036277] PP_FUNCTION index=0 jit=1 private=0000000000000000 id=7 verified=0 unreliable=1

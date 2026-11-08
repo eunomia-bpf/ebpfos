@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-prefix-locals-20261013.tar.gz`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/prefix-locals-20261013.md](../../../experiments/u-imports/prefix-locals-20261013.md):
+From [archive/experiments/u-imports/prefix-locals-20261013.md](../../archive/experiments/u-imports/prefix-locals-20261013.md):
 
 > 100-row extract,
 > orchestration,

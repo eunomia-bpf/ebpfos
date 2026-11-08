@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-binprm-wheel-regression-20261014-02`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/binprm-component-analysis.md](../../../experiments/rt-component-runtime/binprm-component-analysis.md):
+From [archive/experiments/rt-component-runtime/binprm-component-analysis.md](../../archive/experiments/rt-component-runtime/binprm-component-analysis.md):
 
 > - rt-binprm-component-20261013-01:
 >   first native/eBPF pair passes; selects the single prepared original.

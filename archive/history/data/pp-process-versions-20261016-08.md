@@ -12,7 +12,7 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `pp-process-versions-20261016-08/module-disassembly.log.gz`: d92: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `pp-process-versions-20261016-08/deny-build.log.gz`: {"argv": ["clang-18", "-target", "bpf", "-g", "-O2", "-I", "/workspaces/repository/kernel/tools/lib", "-I", "/usr/include/x86_64-linux-gnu", "-DSPLIT_RESULT=-22", "-c", "/workspaces/repository/experiments/pp-process-versions/policy.bpf.c", "-o", "/workspaces/repository/.build/pp-process-versions-20261016/deny.o"], "rc": 0}
+- `pp-process-versions-20261016-08/deny-build.log.gz`: {"argv": ["clang-18", "-target", "bpf", "-g", "-O2", "-I", "/workspaces/repository/kernel/tools/lib", "-I", "/usr/include/x86_64-linux-gnu", "-DSPLIT_RESULT=-22", "-c", "/workspaces/repository/archive/experiments/pp-process-versions/policy.bpf.c", "-o", "/workspaces/repository/.build/pp-process-versions-20261016/deny.o"], "rc": 0}
 - `pp-process-versions-20261016-08/compiled-serial.log.gz`: RT_COMPONENT_RESULTS_BEGIN
 - `pp-process-versions-20261016-08/compiled-serial.log.gz`: RT_COMPONENT_RESULTS_END
 - `pp-process-versions-20261016-08/compiled/kernel.log.gz`: [    2.448800] worker (85) used greatest stack depth: 13352 bytes left

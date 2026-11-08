@@ -2,7 +2,7 @@
 
 Raw: `results/wk-native-global-scalar-20261013/`. [CSV extract](wk-native-global-scalar-20261013.csv).
 
-This host readback queues SC's [checked global scalar handoff/CSV](../../../experiments/sc-static-calls/GLOBAL-SCALAR-20261013.md)
+This host readback queues SC's [checked global scalar handoff/CSV](../../archive/experiments/sc-static-calls/GLOBAL-SCALAR-20261013.md)
 after the current eleven-import whole wave's completed audit. Image `11d33b167c3eff45a75a9aaeae7329227c53f093c60fb1d7ebb2984477d41ab2`,
 kernel `607840eab`, frozen list, native inline template and matching libbpf are
 read in place; no canonical IR/BTF/image is copied. Configuration matches the

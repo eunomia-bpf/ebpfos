@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-imports-linked-rootdir-37-20261001.tar.gz`. 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/P-LINKED-COMPILE-IN.md](../../../experiments/u-imports/P-LINKED-COMPILE-IN.md):
+From [archive/experiments/u-imports/P-LINKED-COMPILE-IN.md](../../archive/experiments/u-imports/P-LINKED-COMPILE-IN.md):
 
 > Raw tables and failures: `results/u-imports-linked-rootdir-37-20261001/`.
 > A real four-vCPU KVM guest retried the six ELFs: four stop at missing

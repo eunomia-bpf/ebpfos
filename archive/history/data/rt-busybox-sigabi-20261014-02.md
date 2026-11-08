@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-busybox-sigabi-20261014-02`. Run date 2026-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/sigabi-analysis.md](../../../experiments/rt-component-runtime/native-entry/sigabi-analysis.md):
+From [archive/experiments/rt-component-runtime/native-entry/sigabi-analysis.md](../../archive/experiments/rt-component-runtime/native-entry/sigabi-analysis.md):
 
 > The first signal-hook attempt, `results/rt-busybox-sigabi-20261014-01/`, loads
 > the native observer and reaches the first signal case. Its whole libc

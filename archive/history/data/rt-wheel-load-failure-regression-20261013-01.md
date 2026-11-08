@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-wheel-load-failure-regression-20261013-01`.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/wheel-load-failure-analysis.md](../../../experiments/rt-component-runtime/wheel-load-failure-analysis.md):
+From [archive/experiments/rt-component-runtime/wheel-load-failure-analysis.md](../../archive/experiments/rt-component-runtime/wheel-load-failure-analysis.md):
 
 > Primary raw is `results/rt-wheel-load-failure-20261013-01`; the preceding-arrival
 > regression is `results/rt-wheel-load-failure-regression-20261013-01`. Each runs

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-busybox-add32-20261003.tar.gz`. Run date 202
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/BUSYBOX-PERCPU-ADD32.md](../../../experiments/u-imports/BUSYBOX-PERCPU-ADD32.md):
+From [archive/experiments/u-imports/BUSYBOX-PERCPU-ADD32.md](../../archive/experiments/u-imports/BUSYBOX-PERCPU-ADD32.md):
 
 > Only `irq_enter_rcu` changes status. Its `__preempt_count` add becomes an
 > atomic add through the typed helper, and the BPF object compiles. libbpf

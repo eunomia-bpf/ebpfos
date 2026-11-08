@@ -100,7 +100,7 @@ compiler/contract attempts; larger logging storage does not repair them.
 Raw `results/proto-entry-drain-scaling-20261012-01/` through `-07/` remains
 compressed, including the missing-named-log extraction assertion.
 
-The [2026-10-12 U LCM control/CSV](../../experiments/u-imports/verifier-log-capacity-20261012.md)
+The [2026-10-12 U LCM control/CSV](../archive/experiments/u-imports/verifier-log-capacity-20261012.md)
 recovers a measured own-body loss caused by the same eight-MiB saturation.
 The identical LCM/GCD ELF admits when its complete 8,852,098-byte level-two
 log fits, at 22,496 processed instructions. The measurement loader now
@@ -111,7 +111,7 @@ unchanged limit. Its array-sentinel walk receives no inferred bound.
 Separate native/BPF LCM source execution matches 4,466 records and guards.
 This changes diagnostic capacity, not bytecode or verifier proof budgets.
 
-The [2026-10-11 halving control and CSV](../../experiments/u-imports/halving-loops-20261011.md)
+The [2026-10-11 halving control and CSV](../archive/experiments/u-imports/halving-loops-20261011.md)
 reproduced saturation on canonical `cp_in_range16`: its integrated body and
 read helper both printed independent successes, but the rotating log retained
 exactly 8,388,607 bytes and the syscall returned ENOSPC. Replaying the identical
@@ -178,7 +178,7 @@ original return values and first-warning/terminal-error distinction are in
 
 On October 5 the [V form-origin report](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/v-verifier/ABI-TYPE-PROPAGATION.md) retained early verbose guests that exhausted the 4-MiB log buffer or timed out while printing libbpf tables. Exact objects were retried at log level one with libbpf DEBUG output disabled; WARN/ERROR and verifier output remained. Raw `results/v-form-origin-20261005.tar.gz`. Later guests saved complete output in their guest filesystem and transferred it compressed; six corrupt transport blocks were replayed with printk retained separately. Saturation and transport errors were excluded from terminal rejection counts. Less verbosity reduces memory/time but can lose earlier named-function attribution; retaining compressed full output avoids flooding serial transport at orchestration effort. These are separate from verifier proof budgets and change neither program source nor stock acceptance policy. Check capacity, actual syscall outcome and complete case logs before calling a timeout or ENOSPC a semantic rejection.
 
-U's [subtraction-loop differential](../../experiments/u-imports/subtraction-loops-20261010.md)
+U's [subtraction-loop differential](../archive/experiments/u-imports/subtraction-loops-20261010.md)
 repeats this: the static execution wrapper returned ENOSPC with exactly
 8,388,607 logged bytes and 10,322 processed instructions. Stock statistics-only
 logging admitted it unchanged; the integrated wrapper subsequently admitted
@@ -308,7 +308,7 @@ No performance comparison or new acceptance rule is established.
 
 ## RT admission closure fills the eight-MiB trace, October 12
 
-[RT's compiled admission measurement](../../experiments/rt-component-runtime/admission-analysis.md)
+[RT's compiled admission measurement](../archive/experiments/rt-component-runtime/admission-analysis.md)
 retains another successful native workload followed by a failed BPF load.
 Attempt `rt-admission-closure-20261012-05` returns ENOSPC with exactly
 8,388,607 captured worker-log bytes. Its surviving tail ends at 283,261
@@ -325,7 +325,7 @@ trace or justify attributing named per-function successes absent from them.
 
 ## A short saved success tail can still accompany ENOSPC, October 12
 
-[RT's resident-graph measurement](../../experiments/rt-component-runtime/switch-analysis.md)
+[RT's resident-graph measurement](../archive/experiments/rt-component-runtime/switch-analysis.md)
 retains `rt-resident-switch-20261012-03`: benchmark load returns ENOSPC even
 though its saved level-one tail has only 188 bytes, ending at 410,198 processed
 instructions. The byte-identical object in `-04` uses statistics-only level
@@ -343,7 +343,7 @@ Changing only logging recovers benchmark admission without changing bytecode
 or any proof budget. Compact statistics do not restore named checks or earlier
 instruction traces. The CSV retains both errno outcomes and object equality.
 
-[U's generic loader follow-up/CSV](../../experiments/u-imports/log-quiet-20261012.md)
+[U's generic loader follow-up/CSV](../archive/experiments/u-imports/log-quiet-20261012.md)
 retains the same distinction for the xstate scan: all8/16/32/64MiB verbose
 attempts fail ENOSPC, then the identical object loads at level1 with its
 actual named success and unchanged848,652 processed count. The measurement
@@ -357,7 +357,7 @@ load also reports errno0 rather than an unrelated stale libbpf errno.
 
 The [October 14 trace-type parser](../experiments/proto/archive/loops/filter-type-verified-steps/analysis.md) repeats capacity loss in an observation array rather than the verifier log. Native `results/proto-filter-type-20261014-02/` returns correct classifications for all 212 originals, but one observed clone emits 17,155 events into 16,384 slots and loses 771. The controller returns rc3; no compiled guest runs. Its overflow counter is reported in the inherited access-errors column and is not evidence of 771 invalid source reads. Final `-03/` reserves 20,000 diagnostic events and retains all ordered reads/edges for 424 separate-native compiled comparisons. The larger storage changes prepared objects/map size, so this is not an identical-object comparison. It changes neither source completion nor checker budgets; the incomplete earlier trace receives no complete-trace credit.
 
-[RT's accounting arrivals/CSVs](../../experiments/rt-component-runtime/vm-arrivals-analysis.md)
+[RT's accounting arrivals/CSVs](../archive/experiments/rt-component-runtime/vm-arrivals-analysis.md)
 retain `rt-busybox-arrivals-20261012-01`: native completes 336 source calls,
 but the compiled worker load returns ENOSPC with exactly 8,388,607 saved log
 bytes. The tail reports 30,337 processed instructions; the syscall establishes
@@ -372,7 +372,7 @@ load and successful extended workload as separate attempts; larger diagnostic
 storage is not a verifier budget change or a source-completion workaround.
 
 
-The [RT inode/dentry layout check/CSVs](../../experiments/rt-component-runtime/dentry-layout-analysis.md)
+The [RT inode/dentry layout check/CSVs](../archive/experiments/rt-component-runtime/dentry-layout-analysis.md)
 recurs in `results/rt-dentry-layout-20261014-03/`: the compiled manager returns
 ENOSPC with a 16,777,215-byte level-two log whose tail reports 78,953 processed
 instructions at the unchanged million-instruction limit. The native guest

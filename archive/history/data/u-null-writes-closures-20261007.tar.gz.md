@@ -5,7 +5,7 @@ Reviewed 2026-10-10 from `results/u-null-writes-closures-20261007.tar.gz`; named
 ## Scope
 
 Retained u null writes closures 20261007 experiment output.
-Original experiment context: [2026-10-06-transitional-removal.md](../../../docs/history/2026-10-06-transitional-removal.md), [2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md), [NULL-WRITE-CLOSURES.md](../../../experiments/u-imports/NULL-WRITE-CLOSURES.md).
+Original experiment context: [2026-10-06-transitional-removal.md](../../../docs/history/2026-10-06-transitional-removal.md), [2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md), [NULL-WRITE-CLOSURES.md](../../archive/experiments/u-imports/NULL-WRITE-CLOSURES.md).
 
 Recorded invocation/tool observation (`u-null-writes-closures-20261007/final/compiler.log`):
 

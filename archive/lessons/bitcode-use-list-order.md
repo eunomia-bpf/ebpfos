@@ -22,11 +22,11 @@ code changes; comparing actual emitted objects still exposes remaining BTF
 changes. [AGENTS.md](../../AGENTS.md) owns evidence and whole-image acceptance;
 this lesson adds no new repository rule.
 
-The [October26 E writer continuation/CSVs](../../experiments/u-imports/loop-order-20261026/analysis.md) checks the serialized source image as well as the in-memory edit. The preceding E artifact and the explicitly preserving writer both retain all 20,965 detailed LLVM hashes and ordinary SSA use orders, including both frozen lists; no regression is attributed to that cohort. A noncanonical-order fixture does lose its explicit ordering through the old writer while keeping its structural hash, and the preserving writer retains it. Five complete regenerated E objects match the previously KVM-tested objects. These are source/object diagnostics without a new verifier run, whole-image object comparison or admission gain. The old artifact, fixture and raw before/after records remain under `results/u-loop-order-20261026/`.
+The [October26 E writer continuation/CSVs](../archive/experiments/u-imports/loop-order-20261026/analysis.md) checks the serialized source image as well as the in-memory edit. The preceding E artifact and the explicitly preserving writer both retain all 20,965 detailed LLVM hashes and ordinary SSA use orders, including both frozen lists; no regression is attributed to that cohort. A noncanonical-order fixture does lose its explicit ordering through the old writer while keeping its structural hash, and the preserving writer retains it. Five complete regenerated E objects match the previously KVM-tested objects. These are source/object diagnostics without a new verifier run, whole-image object comparison or admission gain. The old artifact, fixture and raw before/after records remain under `results/u-loop-order-20261026/`.
 
-The [October26 U wave06 replay/CSVs](../../experiments/u-imports/wave06-loops-20261026/analysis.md) shows the limit of the local-use diagnostic: plain and E image preparation preserve all 21,594 detailed function hashes and ordinary intra-function SSA use orders, yet the two tagged hash walks generate different instructions and reject scalar-pointer accesses on both images. The cause is not isolated here. All ten untagged control ELF objects reproduce saved WK, and the three admitted binding-wait candidates preserve their instructions and permissions. Compare the actual objects; equal local hashes/use orders do not establish identical target instructions or equivalence. No source rewriting, verifier budget change or default integration is used.
+The [October26 U wave06 replay/CSVs](../archive/experiments/u-imports/wave06-loops-20261026/analysis.md) shows the limit of the local-use diagnostic: plain and E image preparation preserve all 21,594 detailed function hashes and ordinary intra-function SSA use orders, yet the two tagged hash walks generate different instructions and reject scalar-pointer accesses on both images. The cause is not isolated here. All ten untagged control ELF objects reproduce saved WK, and the three admitted binding-wait candidates preserve their instructions and permissions. Compare the actual objects; equal local hashes/use orders do not establish identical target instructions or equivalence. No source rewriting, verifier budget change or default integration is used.
 
-The [wave07 continuation/CSVs](../../experiments/u-imports/wave07-20261026/analysis.md)
+The [wave07 continuation/CSVs](../archive/experiments/u-imports/wave07-20261026/analysis.md)
 identifies a compiler analysis barrier for that class. Both hash-walk plain
 units recompile to their saved ELF bytes, and the tagged lowered bitcode
 reproduces the prior inputs. The address-result predicate rejects every
@@ -41,7 +41,7 @@ instruction hashes and use order cannot detect a metadata-dependent compiler
 analysis decision; the generic annotation distinction remains to be repaired
 and measured over the affected class.
 
-The [result-contract repair/CSVs](../../experiments/u-imports/loop-results-20261026/analysis.md)
+The [result-contract repair/CSVs](../archive/experiments/u-imports/loop-results-20261026/analysis.md)
 distinguishes that function-only loop tag from result annotations instead of
 deleting tags. Paired compilation of all 180 source matches retains 138 objects
 on each side, with no compiler loss. The candidate restores all 138 original

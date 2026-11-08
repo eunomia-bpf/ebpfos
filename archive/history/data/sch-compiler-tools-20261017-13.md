@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sch-compiler-tools-20261017-13`. Run date 2026
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sch-file-link/compiler-tools-20261017/analysis.md](../../../experiments/sch-file-link/compiler-tools-20261017/analysis.md):
+From [archive/experiments/sch-file-link/compiler-tools-20261017/analysis.md](../../archive/experiments/sch-file-link/compiler-tools-20261017/analysis.md):
 
 > Raw commands, output, the actual historical WK emission command, paired
 > orchestration sources, the exact backend and lowered source live under
@@ -21,7 +21,7 @@ Observed results (source statements, including failed attempts):
 
 - `sch-compiler-tools-20261017-13/pointer-return-review.json.gz`: rows[0].own_body_verdict=rejected
 - `sch-compiler-tools-20261017-13/pointer-return-review.json.gz`: rows[1].own_body_verdict=rejected
-- `sch-compiler-tools-20261017-13/lesson-suffix.txt`: The [SCH compiler-handoff check](../../experiments/sch-file-link/compiler-tools-20261017/analysis.md) finds that iterating only old artifact names silently drops an explicitly requested later `bpf-codegen`; the real selector falls back to `llc-18`. Restore the union of saved and explicitly requested artifacts, keeping the frozen pass recipe unchanged and recording a missing old tool hash as null. Two restoration controls and25 preparation-cache/nine pipeline controls pass. The paired host emission reproduces the existing488-byte sched_balance_rq object exactly, not a new current-WK admission or link. Current stack-record lowering an
+- `sch-compiler-tools-20261017-13/lesson-suffix.txt`: The [SCH compiler-handoff check](../../archive/experiments/sch-file-link/compiler-tools-20261017/analysis.md) finds that iterating only old artifact names silently drops an explicitly requested later `bpf-codegen`; the real selector falls back to `llc-18`. Restore the union of saved and explicitly requested artifacts, keeping the frozen pass recipe unchanged and recording a missing old tool hash as null. Two restoration controls and25 preparation-cache/nine pipeline controls pass. The paired host emission reproduces the existing488-byte sched_balance_rq object exactly, not a new current-WK admission or link. Current stack-record lowering an
 - `sch-compiler-tools-20261017-13/pointer-return-review.json.gz`: rows[11].own_body_verdict=rejected
 - `sch-compiler-tools-20261017-13/pointer-return-review.json.gz`: rows[12].own_body_verdict=rejected
 - `sch-compiler-tools-20261017-13/pointer-return-review.json.gz`: rows[13].own_body_verdict=rejected

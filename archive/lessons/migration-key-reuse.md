@@ -74,7 +74,7 @@ rule location; no product or verifier check is added.
 
 ## A delayed entry claimed a recycled operation, October 12
 
-[RT's accounting dispatch/CSVs](../../experiments/rt-component-runtime/vm-dispatch-analysis.md)
+[RT's accounting dispatch/CSVs](../archive/experiments/rt-component-runtime/vm-dispatch-analysis.md)
 retain the same identity loss before source execution. A delayed entry carries
 an old accepted-operation token but the entry reads the record's current token
 at its reused index. Both KVM guests then claim and complete seven new

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-copy-command-runtime-20261013-01`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/copy-command-analysis.md](../../../experiments/rt-component-runtime/copy-command-analysis.md):
+From [archive/experiments/rt-component-runtime/copy-command-analysis.md](../../archive/experiments/rt-component-runtime/copy-command-analysis.md):
 
 > | KVM pair | Inputs / original calls per guest | Copy trials per guest | Result |
 > | --- | ---: | ---: | --- |

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-bsr-portable-20261002.tar.gz`. Run date 2026
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/p-planner/bit-scan/global-release.md](../../../experiments/p-planner/bit-scan/global-release.md):
+From [archive/experiments/p-planner/bit-scan/global-release.md](../../archive/experiments/p-planner/bit-scan/global-release.md):
 
 > `global_preflight.py` compared the round-16 table with the same table plus
 > `ir_bsr32`/`ir_bsr64` on M2's saved 50,585-function Clang 18.1.3 LTO

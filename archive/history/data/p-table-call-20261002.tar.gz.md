@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-table-call-20261002.tar.gz`. Run date 2026-1
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/p-planner/entry-table-call.md](../../../experiments/p-planner/entry-table-call.md):
+From [archive/experiments/p-planner/entry-table-call.md](../../archive/experiments/p-planner/entry-table-call.md):
 
 > Only these call-argument fields differ from the prior contract. Eight
 > committed planner tables, including the boundary and 337-candidate coverage

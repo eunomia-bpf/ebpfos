@@ -32,7 +32,7 @@ in [Design Safety](../../docs/design.md), and prototype scope remains in
 Related: [mutable binding during a live call](px1-rcu-publication-retirement.md),
 [native compensation limits](px1-notifier-robust-rollback.md).
 
-The October14 [compiled initial-publication repair/CSVs](../../experiments/rt-component-runtime/native-entry/bootstrap-analysis.md)
+The October14 [compiled initial-publication repair/CSVs](../archive/experiments/rt-component-runtime/native-entry/bootstrap-analysis.md)
 repeats this failure before the first complete component exists. With one free
 descriptor slot, the first individual bind succeeds, the next returns EMFILE,
 and the group inverse refuses EBUSY because the set is only partly BOUND.

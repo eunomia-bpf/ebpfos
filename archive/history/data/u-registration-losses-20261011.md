@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-registration-losses-20261011`. Run date 2026
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/registration-losses-20261011.md](../../../experiments/u-imports/registration-losses-20261011.md):
+From [archive/experiments/u-imports/registration-losses-20261011.md](../../archive/experiments/u-imports/registration-losses-20261011.md):
 
 > WK `081925Z` lost these four at `locked_or8` registration before body checks.
 > The already-pushed kernel **743b4ca42** repairs duplicate hook registration;

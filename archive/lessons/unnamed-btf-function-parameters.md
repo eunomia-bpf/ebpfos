@@ -1,6 +1,6 @@
 # The generated global’s unnamed parameter invalidated program BTF
 
-The [October15 publication caller control](../experiments/u-imports/pointer-publication-20261015/analysis.md)
+The [October15 publication caller control](../archive/experiments/u-imports/pointer-publication-20261015/analysis.md)
 recurs with a new independently verified global: creating a parameter variable
 alone emitted neither its name nor its untrusted tag. The first rejection
 was BTF `Invalid arg#1`, not the intended pointer-contract rejection. A debug
@@ -22,7 +22,7 @@ supplies no general population ownership or layout-safety proof.
 
 ## Joined source callbacks, 2026-10-17
 
-The [scheduler linkage check/CSVs](../../experiments/sch-file-link/callback-linkage-20261017/analysis.md)
+The [scheduler linkage check/CSVs](../archive/experiments/sch-file-link/callback-linkage-20261017/analysis.md)
 finds the same static-FUNC requirement after separately compiled roots are
 joined. Those roots were made global for independent admission. Non-entry
 functions whose addresses are actually used must become internal, with their
@@ -44,7 +44,7 @@ Both failures remain raw; the correction has no new KVM or admission claim.
 
 ## Synchronous loop callbacks, 2026-10-13
 
-The [bounded-loop rule and CSV](../../experiments/u-imports/bounded-loop-callbacks-20261013.md)
+The [bounded-loop rule and CSV](../archive/experiments/u-imports/bounded-loop-callbacks-20261013.md)
 reproduces `Invalid arg#1` for a generated callback. Its debug-value instructions
 named the parameters, but the retained list was empty after finalization with
 an existing compile unit. Install the retained list after `DIBuilder::finalize`
@@ -60,7 +60,7 @@ matches all 560 separate-native records. Both failures remain under
 inside the argument expression inserted a PTR first, so the parameter was
 never appended. KVM rejected `arg:nonnull` with `Invalid component_idx`; the
 prototype had zero arguments. Creating parameter types before the prototype
-repairs construction. [Fixed-memory analysis/CSV](../../experiments/sc-static-calls/FIXED-MEMORY-AUTHORITY-20261012.md)
+repairs construction. [Fixed-memory analysis/CSV](../archive/experiments/sc-static-calls/FIXED-MEMORY-AUTHORITY-20261012.md)
 retains the failed BTF dump in
 `results/sc-fixed-memory-20261012/calibration.serial.log.gz` and corrected
 controls. That failed prerequisite supplies no program-admission verdict.
@@ -104,7 +104,7 @@ The [refresh collection](../history/data/lk-refresh-20261005.tar.gz.md) retains 
 
 ## Generated main entry recurrence (2026-10-11)
 
-The [halving control/CSV](../../experiments/u-imports/halving-loops-20261011.md)
+The [halving control/CSV](../archive/experiments/u-imports/halving-loops-20261011.md)
 also generated a main wrapper without its own debug subprogram. Libbpf
 reported missing `.BTF.ext` function information for the main program and
 skipped the function information before the load failed. Attaching an
@@ -169,7 +169,7 @@ verifier refusals and the final named global checks.
 
 ## Guarded object representative recurrence, 2026-10-14
 
-The [guarded-object pair/CSV](../../experiments/u-imports/guarded-object-inputs-20261014/analysis.md)
+The [guarded-object pair/CSV](../archive/experiments/u-imports/guarded-object-inputs-20261014/analysis.md)
 initially described the helper but omitted the generated main context parameter
 name. BTF returned `Invalid arg#1`, libbpf discarded optional BTF and authority
 preparation failed. That attempt checked no independent helper and executed no
@@ -195,7 +195,7 @@ The October16 [scheduler word-extraction prototype](../../experiments/proto/arch
 
 ## PP extracted-source root, October 16
 
-The [private mapping source step](../../experiments/pp-process-versions/source-analysis.md)
+The [private mapping source step](../archive/experiments/pp-process-versions/source-analysis.md)
 repeats the missing-name trap on an LLVM-created load root. Runs10/11 lose
 optional BTF; the cold RT contract refuses the loaded program, so no callback
 is published and no independent global verification is claimed. Trimming

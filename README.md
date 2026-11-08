@@ -38,7 +38,7 @@ export PYTHON=/workspaces/.agent-state/full-test/venv/bin/python
 make test
 ```
 
-This command uses the default source rebuild without `--config`. The [ladder recipe](experiments/measure/ladder/config.json) records retained-cohort inputs. Reproduction attempts and their limits are recorded in the [reproduction analysis](experiments/aot/a3d/repro/analysis.md); current receipt-backed results are in the [generated table](docs/function-status.md).
+This command uses the default source rebuild without `--config`. The [ladder recipe](experiments/measure/ladder/config.json) records retained-cohort inputs. Reproduction attempts and their limits are recorded in the [reproduction analysis](archive/experiments/aot/a3d/repro/analysis.md); current receipt-backed results are in the [generated table](docs/function-status.md).
 
 In the shared Workspace, MEASURE owns the rebuild/measurement command and TEST
 owns the serialized `make test` run. Use the current owner and work directory recorded in [implementation work](docs/implementation.md) and the existing run configuration. Follow

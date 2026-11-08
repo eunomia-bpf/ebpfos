@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-core-atomic-effects-20261011.tar.gz`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/SELECTED-AREA-EFFECTS-20261011.md](../../../experiments/sc-static-calls/SELECTED-AREA-EFFECTS-20261011.md):
+From [archive/experiments/sc-static-calls/SELECTED-AREA-EFFECTS-20261011.md](../../archive/experiments/sc-static-calls/SELECTED-AREA-EFFECTS-20261011.md):
 
 > APIC and clock remain open: the partial query leaves **21,433** source bodies
 > unread. The first overlay control failed because its declaration did not

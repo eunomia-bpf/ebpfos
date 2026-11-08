@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-time-load-failure-20261013-01`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/time-load-failure-analysis.md](../../../experiments/rt-component-runtime/time-load-failure-analysis.md):
+From [archive/experiments/rt-component-runtime/time-load-failure-analysis.md](../../archive/experiments/rt-component-runtime/time-load-failure-analysis.md):
 
 > - rt-time-load-failure-20261013-01:
 >   separate native/eBPF guests pass with zero control/workload errors. Each has

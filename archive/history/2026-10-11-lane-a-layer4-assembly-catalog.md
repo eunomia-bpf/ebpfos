@@ -216,7 +216,7 @@ is each scan's x86 subtotal.  Per-class details are in `SUMMARY-nonarch.md` /
   (`ins`/`insc`/`call_insn`) are `misc`, and the post-paste forms would be
   too, so counting them changes no class total by more than a `misc` site.
   The scan is textual and does not run the C preprocessor.
-- Relation to P's planner table: `experiments/p-planner/x86-asm-table.tsv`
+- Relation to P's planner table: `archive/experiments/p-planner/x86-asm-table.tsv`
   holds the live KOperation inline-asm *forms* and their lowering.  This lane
   is the inventory those forms are drawn from, split by `.S` vs inline.
   `form-coverage.py` regenerates `form-coverage.tsv` /

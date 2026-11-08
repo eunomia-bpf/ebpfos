@@ -14,7 +14,7 @@ Observed results (source statements, including failed attempts):
 
 - `pp-process-versions-20261016-02/module-disassembly.log.gz`: a7c: R_X86_64_PLT32	__stack_chk_fail-0x4
 - `pp-process-versions-20261016-02/failure.log.gz`: RuntimeError: compiled control rc=b'21'
-- `pp-process-versions-20261016-02/deny-build.log.gz`: {"argv": ["clang-18", "-target", "bpf", "-g", "-O2", "-I", "/workspaces/repository/kernel/tools/lib", "-I", "/usr/include/x86_64-linux-gnu", "-DSPLIT_RESULT=-22", "-c", "/workspaces/repository/experiments/pp-process-versions/policy.bpf.c", "-o", "/workspaces/repository/.build/pp-process-versions-20261016/deny.o"], "rc": 0}
+- `pp-process-versions-20261016-02/deny-build.log.gz`: {"argv": ["clang-18", "-target", "bpf", "-g", "-O2", "-I", "/workspaces/repository/kernel/tools/lib", "-I", "/usr/include/x86_64-linux-gnu", "-DSPLIT_RESULT=-22", "-c", "/workspaces/repository/archive/experiments/pp-process-versions/policy.bpf.c", "-o", "/workspaces/repository/.build/pp-process-versions-20261016/deny.o"], "rc": 0}
 - `pp-process-versions-20261016-02/native-serial.log.gz`: RT_COMPONENT_RESULTS_BEGIN
 - `pp-process-versions-20261016-02/native-serial.log.gz`: RT_COMPONENT_RESULTS_END
 - `pp-process-versions-20261016-02/native/kernel.log.gz`: [    2.646101] busybox (70) used greatest stack depth: 13808 bytes left

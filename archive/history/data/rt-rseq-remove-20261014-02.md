@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-rseq-remove-20261014-02`. Run date 2026-10-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/rseq-entry/remove-analysis.md](../../../experiments/rt-component-runtime/rseq-entry/remove-analysis.md):
+From [archive/experiments/rt-component-runtime/rseq-entry/remove-analysis.md](../../archive/experiments/rt-component-runtime/rseq-entry/remove-analysis.md):
 
 > Final raw output is `results/rt-rseq-remove-20261014-02/`: source snapshots,
 > frozen component/runtime compiler recipes, objects, verifier logs, both KVM

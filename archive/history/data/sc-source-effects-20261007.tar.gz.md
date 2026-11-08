@@ -5,7 +5,7 @@ Reviewed 2026-10-10 from `results/sc-source-effects-20261007.tar.gz`; named run 
 ## Scope
 
 Retained sc source effects 20261007 experiment output.
-Original experiment context: [SOURCE-EFFECTS.md](../../../experiments/sc-static-calls/SOURCE-EFFECTS.md).
+Original experiment context: [SOURCE-EFFECTS.md](../../archive/experiments/sc-static-calls/SOURCE-EFFECTS.md).
 
 Recorded invocation/tool observation (`sc-source-effects-20261007/static-controls/__SCK__open-rejection.log`):
 

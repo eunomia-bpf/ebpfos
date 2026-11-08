@@ -30,7 +30,7 @@ than claimed as a fresh reading of every earlier document.
   pointer/write contract changes. [Measured subjects and CSVs](../../experiments/v-verifier/SCALAR-STORAGE-BOUNDS-20261010.md).
 - [Nullable destinations](../lessons/nullable-reload-is-not-a-valid-write-destination.md)
   distinguishes old options from the selected strict rule and adds all-writer
-  effort/precision trade-offs. [The host analysis/CSV](../../experiments/u-imports/pointer-field-facts-20261010.md)
+  effort/precision trade-offs. [The host analysis/CSV](../archive/experiments/u-imports/pointer-field-facts-20261010.md)
   visits 20,965 functions/65,590 writes, finds 2,824 pointer slots and records
   103,187 conservative events; every effective fact stays nullable. Canonical
   `list_sort` writes NULL, and nonzero poison is no pointee proof. These are

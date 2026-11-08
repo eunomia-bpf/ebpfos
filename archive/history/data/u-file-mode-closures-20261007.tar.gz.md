@@ -5,7 +5,7 @@ Reviewed 2026-10-10 from `results/u-file-mode-closures-20261007.tar.gz`; named r
 ## Scope
 
 Retained u file mode closures 20261007 experiment output.
-Original experiment context: [2026-10-06-transitional-removal.md](../../../docs/history/2026-10-06-transitional-removal.md), [2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md), [FILE-MODE-CLOSURES.md](../../../experiments/u-imports/FILE-MODE-CLOSURES.md).
+Original experiment context: [2026-10-06-transitional-removal.md](../../../docs/history/2026-10-06-transitional-removal.md), [2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md), [FILE-MODE-CLOSURES.md](../../archive/experiments/u-imports/FILE-MODE-CLOSURES.md).
 
 Recorded invocation/tool observation (`u-file-mode-closures-20261007/final/compiler.log`):
 

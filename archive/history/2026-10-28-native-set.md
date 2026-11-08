@@ -681,26 +681,26 @@ checks on the original native API; no driver body or trampoline is wrapped.
 The current validation configuration disables x2APIC; these MMIO bounds do
 not establish the supported MSR register set for an x2APIC configuration.
 
-The [EOI/ICR family check/CSV](../../experiments/sc-static-calls/NATIVE-APIC-20261013.md)
+The [EOI/ICR family check/CSV](../archive/experiments/sc-static-calls/NATIVE-APIC-20261013.md)
 adds five original hardware bindings through the same list. Its twenty-five-entry
 scoped image loads `ack_lapic_irq`; thirteen permission/import controls pass.
 The original execution protocols and WK whole-image results remain pending.
 
-The [scalar IPI check/CSV](../../experiments/sc-static-calls/NATIVE-IPI-20261013.md)
+The [scalar IPI check/CSV](../archive/experiments/sc-static-calls/NATIVE-IPI-20261013.md)
 adds the original self/all/all-but-self trampolines. Their shared-list BTF
 contracts preserve `void(int)`, restrict vectors to 0–255 and retain destructive
 permission checks. The twenty-nine-entry scoped image loads
 `arch_irq_work_raise`; fifteen contract controls pass. Hardware execution and
 WK whole-image admission remain pending.
 
-The [mask dispatch check/CSV](../../experiments/sc-static-calls/NATIVE-MASK-20261013.md)
+The [mask dispatch check/CSV](../archive/experiments/sc-static-calls/NATIVE-MASK-20261013.md)
 adds the original mask and mask-all-but-self trampolines, preserving their
 `void(const struct cpumask *, int)` prototypes. Twenty span/reference/vector/
 permission controls pass on the thirty-one-entry image. Two original callers
 reach verification but retain unbounded vector/CPU-derived offset refusals;
 this step gains no original admission. WK whole-image closure remains pending.
 
-The [first-six implementation and key data](../../experiments/sc-static-calls/NATIVE-SET-20261012.md)
+The [first-six implementation and key data](../archive/experiments/sc-static-calls/NATIVE-SET-20261012.md)
 register the executable list in `kernel/include/linux/ebpfos_native_set.def`.
 Four original callers load in scoped KVM checks; the zone and ringbuffer
 boundaries retain their trusted-pointer obligations. WK's full-run admission
@@ -726,7 +726,7 @@ boundaries await their own interface and context selection.
 | APIC ICR-read binding | Kernel-read helper | Register original trampoline: selected-driver register ordering and 64-bit ICR composition differ from a generic memory read. |
 | APIC ICR-write binding | Stock helper/kfunc registry | Register original trampoline: no identical ICR/IPI interface; preserve both original `u32` arguments and `KF_DESTRUCTIVE`. Original CPU, IRQ and destination obligations remain. |
 | APIC ICR-idle binding | Stock helper/kfunc registry | Register original trampoline: hardware completion polling has no identical helper. Preserve the original wait and execution context. |
-| Source current-CPU GS read | `bpf_get_smp_processor_id` | Reuse helper 8 only when the complete selected-kernel helper body matches the source instruction, external per-CPU storage binding, constraints and result width. Retain its actual helper call and stock range; no native-set entry or KOperation is added. [Published matcher/CSV](../../experiments/sc-static-calls/STOCK-CPU-PUBLISHED-20261013.md). |
+| Source current-CPU GS read | `bpf_get_smp_processor_id` | Reuse helper 8 only when the complete selected-kernel helper body matches the source instruction, external per-CPU storage binding, constraints and result width. Retain its actual helper call and stock range; no native-set entry or KOperation is added. [Published matcher/CSV](../archive/experiments/sc-static-calls/STOCK-CPU-PUBLISHED-20261013.md). |
 | APIC CPU-IPI binding | Stock CPU-mask and signal helpers | Register the original trampoline: CPU sets and userspace signals do not send this hardware IPI. Preserve `void(int, int)`, configured CPU index `0..NR_CPUS-1`, vector `0..255`, and `KF_DESTRUCTIVE`. The configured array bound does not establish online/destination or IRQ protocol. |
 | APIC self-IPI binding | Stock helper/kfunc registry | Register original selected-driver trampoline: no identical hardware self-interrupt interface. Preserve `void(int)`, bound the vector to eight bits and keep `KF_DESTRUCTIVE`; original interrupt/context obligations remain. |
 | APIC all-CPU IPI binding | Stock helper/kfunc registry | Register original selected-driver trampoline: BPF program fan-out does not send a hardware IPI to all CPUs. Preserve `void(int)`, the eight-bit vector and destructive-call permission. |
@@ -755,7 +755,7 @@ Source evidence: [user-copy helper](../../kernel/kernel/bpf/helpers.c),
 [original regular clock](../../kernel/kernel/time/timekeeping.c), and
 [original zero check](../../kernel/lib/usercopy.c).
 
-The [hardware-window implementation/CSVs](../../experiments/sc-static-calls/NATIVE-USER-WINDOW-20261012.md)
+The [hardware-window implementation/CSVs](../archive/experiments/sc-static-calls/NATIVE-USER-WINDOW-20261012.md)
 extends the executable list to ten entries with the original calibrated delay
 and three complete user-access windows. Two original delay callers newly load
 in scoped KVM; the three user-path callers retain their recorded barriers.
@@ -774,14 +774,14 @@ the source list now registers fourteen functions. The
 match 4,096 complete flags snapshots in separate KVM guests. The retained
 thirteen-entry image is unchanged; original caller counts await WK measurement.
 
-The [original void-boundary check/CSV](../../experiments/sc-static-calls/NATIVE-VOID-20261012.md)
+The [original void-boundary check/CSV](../archive/experiments/sc-static-calls/NATIVE-VOID-20261012.md)
 registers fifteen entries at kernel `f48f3ed6b`, adding the original IRQ-disable
 body. `play_dead_common` loads with its exact source write authority; empty
 authority, missing destructive permission and ordinary imports reject. The
 separate image and frozen list leave the queued images unchanged. Original
 execution, remaining callers and WK whole-image/closure counts remain pending.
 
-The [regular clock check/CSV](../../experiments/sc-static-calls/NATIVE-CLOCK-20261012.md)
+The [regular clock check/CSV](../archive/experiments/sc-static-calls/NATIVE-CLOCK-20261012.md)
 registers the already-declared clock getter without changing its body. The same
 three original caller objects reject on the ten-entry image and admit on the
 eleven-entry image; eight enum controls pass. These are load checks, with no
@@ -804,18 +804,18 @@ clock additions and does not replace WK's queue.
 hands SC/WK the original BUG/WARN prototypes, code-address use and
 architectural-entry obligations; no additional registration is claimed.
 
-The [original inline CR4 check/CSV](../../experiments/sc-static-calls/NATIVE-INLINE-CR4-20261012.md)
+The [original inline CR4 check/CSV](../archive/experiments/sc-static-calls/NATIVE-INLINE-CR4-20261012.md)
 adds list-driven original header-body retention and exact zero-argument scalar
 frame restoration. Two original TLB callers load; the other three retain
 map-ownership or ordinary-callee barriers. Hardware calls were not executed.
 
-The [delay initializer check/CSV](../../experiments/sc-static-calls/NATIVE-DELAY-IDENTITIES-20261012.md)
+The [delay initializer check/CSV](../archive/experiments/sc-static-calls/NATIVE-DELAY-IDENTITIES-20261012.md)
 finds that importing a native function does not materialize its address in
 global data: libbpf skips the emitted data relocation. Emission now refuses
 remaining native data addresses after callback lowering; retention lists remain valid.
 No delay registration or original admission is added by this check.
 
-The [regular clock family check/CSV](../../experiments/sc-static-calls/NATIVE-REGULAR-20261012.md)
+The [regular clock family check/CSV](../archive/experiments/sc-static-calls/NATIVE-REGULAR-20261012.md)
 registers these three already-declared readers at `36c6e2e77`, through the
 shared list and unchanged original timekeeping object. The identical original
 hrtimer dispatcher rejects on the fifteen-entry image and loads on the scoped
@@ -823,7 +823,7 @@ eighteen-entry image; twelve output/import controls pass. The source pin also
 contains the previously landed safe-MSR entry, excluded from this frozen image.
 No function execution or WK whole-image gain is claimed.
 
-The [configured CPU-IPI check/CSV](../../experiments/sc-static-calls/NATIVE-CPU-20261013.md)
+The [configured CPU-IPI check/CSV](../archive/experiments/sc-static-calls/NATIVE-CPU-20261013.md)
 adds the original single-CPU trampoline to the shared list. A generic count
 contract carries the actual C configuration into BTF; two unchanged original
 callers load, eleven controls pass, and WK whole-image acceptance is pending.
@@ -835,7 +835,7 @@ BTF prototype and its native C ABI catalog before the call. The first eight entr
 and unadmitted at that checkpoint); later requests record their own status. Pointer,
 context, size, reference and result checks remain with the ordinary importer
 and P's registration. Stronger declared native effects refuse; raw JIT/module
-addresses have no lease and refuse. [Report/CSV](../../experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md).
+addresses have no lease and refuse. [Report/CSV](../archive/experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md).
 
 | Generated entry | Choice / existing-interface comparison |
 |---|---|
@@ -847,8 +847,8 @@ addresses have no lease and refuse. [Report/CSV](../../experiments/sc-static-cal
 | `__ebpfos_function_ref_autoremove_wake_function` | Typed linked symbol reference; stock lookup has credential/error semantics |
 | `__ebpfos_function_ref_rcu_free_old_probes` | Same reference mechanism; name lookup cannot identify a private definition in general |
 | `__ebpfos_function_ref_tp_stub_func` | Same reference mechanism; independent of current task credentials |
-| `__ebpfos_function_ref___bpf_call_base` (existing registration,reused) | Exact original symbol address,including integer data encodings. Stock name lookup retains credential/error behavior;`bpf_get_func_ip` names the current attachment. Neither has these linked-reference semantics. [Class evidence](../../experiments/sc-static-calls/ENCODED-REFERENCES-20261016.md);no new registration |
-| `__ebpfos_function_ref_pollwake` (requested) | Original linked symbol reference; stock name lookup has different credential/error semantics. [Exact request/evidence](../../experiments/sc-static-calls/WK-CHECKED-REQUESTS-20261016.md); full native prototype and registration remain pending |
+| `__ebpfos_function_ref___bpf_call_base` (existing registration,reused) | Exact original symbol address,including integer data encodings. Stock name lookup retains credential/error behavior;`bpf_get_func_ip` names the current attachment. Neither has these linked-reference semantics. [Class evidence](../archive/experiments/sc-static-calls/ENCODED-REFERENCES-20261016.md);no new registration |
+| `__ebpfos_function_ref_pollwake` (requested) | Original linked symbol reference; stock name lookup has different credential/error semantics. [Exact request/evidence](../archive/experiments/sc-static-calls/WK-CHECKED-REQUESTS-20261016.md); full native prototype and registration remain pending |
 
 Stock `bpf_loop` invokes a bounded BPF callback; `bpf_tail_call` changes the
 program without returning; `bpf_get_func_ip` reports the current attachment's
@@ -862,9 +862,9 @@ P supplies the real image/registration and published eBPF ABI entries; WK
 supplies class disappearance and closure counts. The full class is not yet removed.
 
 
-The [complete scheduler class check/CSVs](../../experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015.md)
+The [complete scheduler class check/CSVs](../archive/experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015.md)
 requests 30 typed dispatch entries and 32 exact symbol-reference accessors.
-[Each entry and its existing-interface choice](../../experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-entries.csv)
+[Each entry and its existing-interface choice](../archive/experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-entries.csv)
 is recorded separately; the stock-helper semantics comparison above applies.
 The C++ provider consumes the requests in the original native module, retaining
 private definitions and refusing missing/incompatible originals. These 62
@@ -873,7 +873,7 @@ WK enables the lowering; scheduler admission and published eBPF target leases
 remain pending.
 
 
-The [scheduler trace-probe continuation/CSVs](../../experiments/sc-static-calls/SCHEDULER-PROBES-20261015.md)
+The [scheduler trace-probe continuation/CSVs](../archive/experiments/sc-static-calls/SCHEDULER-PROBES-20261015.md)
 recovers 43 declared probe prototypes from the typed source initializers and
 advances 41 calls through the same dispatch. P's combined request set is now
 57 dispatch entries plus the same 32 references; each new entry's stock/native
@@ -881,7 +881,7 @@ choice is in that report's entry CSV. These remain requests, not registrations;
 two wide calls, four missing source types and actual module admission remain.
 
 
-The [remaining scheduler call-type group/CSVs](../../experiments/sc-static-calls/SCHEDULER-VALUE-TYPES-20261015.md)
+The [remaining scheduler call-type group/CSVs](../archive/experiments/sc-static-calls/SCHEDULER-VALUE-TYPES-20261015.md)
 advances all four calls in three functions using retained source declarations
 and typed SSA/field flow, without changing receiver permissions. The combined
 P handoff is 59 dispatch types and 32 references; only two types are new and
@@ -889,7 +889,7 @@ all per-entry choices are in its CSV. These remain unregistered requests.
 Two wide calls, actual module admission and entry execution remain pending.
 
 
-The [wide scheduler dispatch ABI/CSVs](../../experiments/sc-static-calls/SCHEDULER-WIDE-ABI-20261015.md)
+The [wide scheduler dispatch ABI/CSVs](../archive/experiments/sc-static-calls/SCHEDULER-WIDE-ABI-20261015.md)
 adds two source prototypes with typed pointer registers and a checked scalar
 buffer, completing source lowering for all 152 scheduler indirect calls. Its
 combined handoff contains 61 dispatch types and 32 references; each new entry's
@@ -902,7 +902,7 @@ unproven; host SIGILL is not a KVM component-abort result.
 [Complete source-forwarding consumers/CSVs](../../experiments/p-asm-files/native-forwarding-complete-20261015.md) register three original matching-image APIs together: `ignore_event`, nullable `trace_event_format`, and `trace_seq_vprintf`. They preserve the trace filter/format/output semantics; stock formatting helpers have different destinations and ABIs. The linked definition and per-entry reasons are in that report. All5,807 IDs register in real KVM; scheduler admission and common in-place execution remain WK/RT work.
 
 
-The [checked-call metadata index/CSVs](../../experiments/sc-static-calls/CHECKED-INDEX-20261015.md)
+The [checked-call metadata index/CSVs](../archive/experiments/sc-static-calls/CHECKED-INDEX-20261015.md)
 (kernel `5b36c7cb7`) replaces per-call symbol/BTF scans for every typed dispatcher.
 It preserves exact starts, the physical-ABI catalog, full prototype checks,
 native effect restrictions and live core/init-text lifetime checks. The existing
@@ -914,7 +914,7 @@ P’s [native checked-provider class](../../experiments/p-asm-files/native-check
 
 P’s [indexed native-provider replay](../../experiments/p-asm-files/native-indexed-class-20261015.md) builds the complete SC5b36c7cb7 guard through the generic relinker, replacing any retained guard member. All84 class exports/272 registered prototypes remain;256 KVM comparisons and7 guard predicates pass. Checked int_sqrt costs126.25ns/call in two copies, including body; matching ABI stays a direct original call at38.75–40ns. This is the272-ID class image, not WK’s5,807-entry image; provider composition, module admission and in-place execution remain pending.
 
-SC [native-BTF finalization/CSVs](../../experiments/sc-static-calls/SCHEDULER-BTF-FINALIZE-20261015.md)
+SC [native-BTF finalization/CSVs](../archive/experiments/sc-static-calls/SCHEDULER-BTF-FINALIZE-20261015.md)
 lands ordinary libbpf deduplication in the C++ native-image preparer, after all
 generated descriptions and before ID resolution. The real provider's nine
 measured type-pair failures clear with the unchanged L1 comparator; all 1,939
@@ -926,7 +926,7 @@ lifetimes remain open. No entry, helper substitution or verifier policy changes.
 P’s [original context-switch assembly class](../../experiments/p-asm-files/native-context-assembly-20261015.md) extends WK’s current5,807-ID native image to5,808, retaining __switch_to_asm directly from asm/switch_to.h in a type-only object. All14 sets register in KVM and all5,807 previous prototype graphs match. The real __schedule caller gains one checked native call and both source arms verify as LLVM. The36 source-reaching scheduler roots are not admission credit. WK handoff: .build/p-native-binding-bulk-20261014/context-assembly/final (SHAc431e6a202d5), with the linked compiler/capture definitions in the report. No wrapper or KOperation; BPF context-switch execution and module admission remain unmeasured. Checked-dispatch provider composition remains separate.
 
 
-The [reference ABI repair/census](../../experiments/sc-static-calls/SCHEDULER-REFERENCE-ABI-20261015.md)
+The [reference ABI repair/census](../archive/experiments/sc-static-calls/SCHEDULER-REFERENCE-ABI-20261015.md)
 keeps the existing23 reference exports and nine refusals. Exports now check the
 same native ABI attributes as the callable catalog, since addresses can escape
 through callback registration. Exact source/native BTF confirms the nine type
@@ -935,9 +935,9 @@ types for those14 uses. No new native entry or finalization protocol is added;
 WK matching-image admission, safe abort and published eBPF lifetimes remain open.
 
 
-The [status dispatch repair/CSVs](../../experiments/sc-static-calls/SCHEDULER-CHECKED-STATUS-20261015.md)
+The [status dispatch repair/CSVs](../archive/experiments/sc-static-calls/SCHEDULER-CHECKED-STATUS-20261015.md)
 replaces native failure traps with an initialized scalar status and a BPF-visible
-exception. [All 61 entries and stock-interface choices](../../experiments/sc-static-calls/SCHEDULER-CHECKED-STATUS-20261015-entries.csv)
+exception. [All 61 entries and stock-interface choices](../archive/experiments/sc-static-calls/SCHEDULER-CHECKED-STATUS-20261015-entries.csv)
 are recorded separately. P consumes `scheduler-status-20261015.requests.json`
 (`checked_status: true`) in the original module, then links/registers the new
 `__ebpfos_checked_status_p<ID>` entries; old names retain their historical ABI.
@@ -951,9 +951,9 @@ requests pending P's matching image and WK's scheduler admission; the nine
 reference type conflicts and published eBPF entry leases remain unresolved.
 
 
-The [retained-record callback type rule/CSVs](../../experiments/sc-static-calls/BUSYBOX-PROJECTED-CALL-TYPES-20261015.md)
+The [retained-record callback type rule/CSVs](../archive/experiments/sc-static-calls/BUSYBOX-PROJECTED-CALL-TYPES-20261015.md)
 adds seven signature requests to the existing checked-status mechanism, not
-seven native function bodies. [Per-entry choices](../../experiments/sc-static-calls/BUSYBOX-PROJECTED-CALL-TYPES-20261015-entries.csv)
+seven native function bodies. [Per-entry choices](../archive/experiments/sc-static-calls/BUSYBOX-PROJECTED-CALL-TYPES-20261015-entries.csv)
 compare stock `bpf_loop`/`bpf_tail_call` semantics; neither supplies a returning,
 typed arbitrary kernel call. P can consume `busybox-projected-types-20261015.requests.json`
 with the same typed-register/status ABI and guard. Stock `bpf_throw` remains the
@@ -961,9 +961,9 @@ BPF failure exit. These are requests only; scheduler provider registration,
 source admission and published eBPF target lifetimes remain pending.
 
 
-The [declared callback type rule/CSVs](../../experiments/sc-static-calls/BUSYBOX-DECLARED-CALL-TYPES-20261015.md)
+The [declared callback type rule/CSVs](../archive/experiments/sc-static-calls/BUSYBOX-DECLARED-CALL-TYPES-20261015.md)
 requests eight more prototypes through the existing checked-status dispatcher.
-[Each stock/native choice](../../experiments/sc-static-calls/BUSYBOX-DECLARED-CALL-TYPES-20261015-entries.csv)
+[Each stock/native choice](../archive/experiments/sc-static-calls/BUSYBOX-DECLARED-CALL-TYPES-20261015-entries.csv)
 retains typed object registers and the BPF-visible failure exit; `bpf_loop` and
 `bpf_tail_call` do not supply these returning arbitrary kernel calls. P input:
 `busybox-declared-types-20261015.requests.json`. No native function body or
@@ -971,18 +971,18 @@ KOperation is added. Raw JIT targets still refuse without safe publication;
 provider registration and WK source admission remain pending.
 
 
-The [callback field-choice rule/CSVs](../../experiments/sc-static-calls/BUSYBOX-CALL-TYPE-CHOICES-20261015.md)
+The [callback field-choice rule/CSVs](../archive/experiments/sc-static-calls/BUSYBOX-CALL-TYPE-CHOICES-20261015.md)
 adds two prototype requests to the existing checked-status mechanism:
-`busybox-call-choices-20261015.requests.json`. [Per-entry stock/native choices](../../experiments/sc-static-calls/BUSYBOX-CALL-TYPE-CHOICES-20261015-entries.csv)
+`busybox-call-choices-20261015.requests.json`. [Per-entry stock/native choices](../archive/experiments/sc-static-calls/BUSYBOX-CALL-TYPE-CHOICES-20261015-entries.csv)
 retain typed pointer registers and stock `bpf_throw` on the BPF failure path;
 stock loop/tail-call interfaces do not supply these returning kernel calls.
 These are not native body additions or registrations. P integration, safe
 eBPF publication and WK source admission remain pending.
 
 
-The [SSA call-type rule/CSVs](../../experiments/sc-static-calls/BUSYBOX-JOINED-CALL-TYPES-20261015.md)
+The [SSA call-type rule/CSVs](../archive/experiments/sc-static-calls/BUSYBOX-JOINED-CALL-TYPES-20261015.md)
 adds seven signature requests via `busybox-joined-types-20261015.requests.json`.
-[Each existing-interface comparison](../../experiments/sc-static-calls/BUSYBOX-JOINED-CALL-TYPES-20261015-entries.csv)
+[Each existing-interface comparison](../archive/experiments/sc-static-calls/BUSYBOX-JOINED-CALL-TYPES-20261015-entries.csv)
 keeps typed pointer registers and the checked-status/BPF-exception protocol;
 loop/tail-call helpers do not supply these returning arbitrary kernel calls.
 All previous provider requests and source IDs stay. No native body or KOperation
@@ -990,7 +990,7 @@ is added. P registration, safe eBPF publication and WK admission remain pending.
 
 
 SC indexed callback signatures, 2026-10-15:
-[complete indexed group/CSVs](../../experiments/sc-static-calls/BUSYBOX-INDEXED-CALL-TYPES-20261015.md)
+[complete indexed group/CSVs](../archive/experiments/sc-static-calls/BUSYBOX-INDEXED-CALL-TYPES-20261015.md)
 adds three requests to the existing typed checked-status mechanism:
 `6230(ptr,ptr)->void`, `6332(ptr,ptr,ptr)->i32`,
 `11996(ptr,i8,i8)->void`. Stock `bpf_loop` has index/context BPF callback
@@ -1002,7 +1002,7 @@ native original body or KOperation; two four-pointer calls still refuse.
 
 
 SC callback table layout requests, 2026-10-15:
-[scoped group/CSVs](../../experiments/sc-static-calls/BUSYBOX-CALLBACK-LAYOUTS-20261015.md)
+[scoped group/CSVs](../archive/experiments/sc-static-calls/BUSYBOX-CALLBACK-LAYOUTS-20261015.md)
 adds `__ebpfos_checked_status_p191(ptr,i64,i32)->i64` and
 `__ebpfos_checked_status_p628(ptr,i64,i64,i64,i64)->i64`. Both reuse the existing
 L1 checked-status mechanism with one typed pointer register and respectively
@@ -1012,7 +1012,7 @@ returning arbitrary typed native call. Per-entry choices are in the adjacent
 CSV; P registration remains pending. No new original native body or KOperation.
 
 
-SC affine callback joins, 2026-10-15: [complete group/CSVs](../../experiments/sc-static-calls/BUSYBOX-AFFINE-CALL-TYPES-20261015.md)
+SC affine callback joins, 2026-10-15: [complete group/CSVs](../archive/experiments/sc-static-calls/BUSYBOX-AFFINE-CALL-TYPES-20261015.md)
 adds six requests to the existing checked-status L1 mechanism. `bpf_loop`
 accepts an index/context BPF callback and `bpf_tail_call` does not return;
 neither matches these arbitrary kernel-call arguments, returns and failure
@@ -1031,7 +1031,7 @@ and WK admission remain pending.
 | `__ebpfos_checked_status_p12353` | `ptr, ptr → void` | 2 / 16 | Existing checked-status L1 dispatch; no stock semantic equivalent |
 
 
-SC fixed scalar packets, 2026-10-15: [class group/CSVs](../../experiments/sc-static-calls/BUSYBOX-FIXED-DISPATCH-20261015.md)
+SC fixed scalar packets, 2026-10-15: [class group/CSVs](../archive/experiments/sc-static-calls/BUSYBOX-FIXED-DISPATCH-20261015.md)
 adds 19 requests to the existing checked-status L1 mechanism. Stock `bpf_loop`
 uses index/context BPF callbacks and `bpf_tail_call` does not return; neither
 matches these original arbitrary kernel-call arguments, returns and failure
@@ -1064,20 +1064,20 @@ requests; WK admission and safe eBPF publication remain pending.
 | `__ebpfos_checked_status_p13486` | `ptr, ptr, ptr, i64, i64, i64, i64, i32, ptr → void` | 4 / 56 | Existing checked-status L1; no stock semantic equivalent |
 
 
-SC split-global callback types, 2026-10-15: [complete gap group/CSVs](../../experiments/sc-static-calls/BUSYBOX-FRAGMENT-CALL-TYPES-20261015.md).
+SC split-global callback types, 2026-10-15: [complete gap group/CSVs](../archive/experiments/sc-static-calls/BUSYBOX-FRAGMENT-CALL-TYPES-20261015.md).
 `__ebpfos_checked_status_p6304` (`i32 (const char *)`; one typed pointer and16-byte
 scalar target/status packet) uses the existing checked-status L1 mechanism.
 Stock `bpf_loop` requires an index/context BPF callback, and `bpf_tail_call` does
 not return to this caller; neither supplies this returning arbitrary kernel
-call with prototype checking. [Per-entry choice/source evidence](../../experiments/sc-static-calls/BUSYBOX-FRAGMENT-CALL-TYPES-20261015-entries.csv)
-and [request](../../experiments/sc-static-calls/busybox-fragment-types-20261015.requests.json)
+call with prototype checking. [Per-entry choice/source evidence](../archive/experiments/sc-static-calls/BUSYBOX-FRAGMENT-CALL-TYPES-20261015-entries.csv)
+and [request](../archive/experiments/sc-static-calls/busybox-fragment-types-20261015.requests.json)
 are for P registration; no new native body, KOperation or admission is claimed.
 
 
 SC complete historical indirect class, 2026-10-15:
-[2,194-member check/CSVs](../../experiments/sc-static-calls/IMAGE-CHECKED-CLASS-20261015.md)
-provides [one combined checked-status/reference request](../../experiments/sc-static-calls/image-checked-class-20261015.requests.json)
-with1084 prototypes/255 symbols. [Every entry's choice and priority](../../experiments/sc-static-calls/IMAGE-CHECKED-CLASS-20261015-entries.csv)
+[2,194-member check/CSVs](../archive/experiments/sc-static-calls/IMAGE-CHECKED-CLASS-20261015.md)
+provides [one combined checked-status/reference request](../archive/experiments/sc-static-calls/image-checked-class-20261015.requests.json)
+with1084 prototypes/255 symbols. [Every entry's choice and priority](../archive/experiments/sc-static-calls/IMAGE-CHECKED-CLASS-20261015-entries.csv)
 reuses the existing L1 checked dispatch or typed symbol getter. Stock bpf_loop
 uses BPF index/context callbacks and bpf_tail_call does not return; neither
 supplies arbitrary returning kernel calls or typed kernel-symbol addresses.
@@ -1086,18 +1086,18 @@ additions. These are P registration requests, not new native original bodies,
 KOperations, bindings or admissions. Full source/native graph and ABI checks stay.
 
 
-SC complete storage-callback views, 2026-10-15: [group/CSVs](../../experiments/sc-static-calls/IMAGE-STORAGE-CALL-TYPES-20261015.md)
+SC complete storage-callback views, 2026-10-15: [group/CSVs](../archive/experiments/sc-static-calls/IMAGE-STORAGE-CALL-TYPES-20261015.md)
 adds eight source sites and one prototype6407 to the existing checked-status L1
-mechanism. [Four per-entry choices](../../experiments/sc-static-calls/IMAGE-STORAGE-CALL-TYPES-20261015-entries.csv)
+mechanism. [Four per-entry choices](../archive/experiments/sc-static-calls/IMAGE-STORAGE-CALL-TYPES-20261015-entries.csv)
 check stock helper semantics first; bpf_loop's index/context callback and
 bpf_tail_call's nonreturning transfer do not match these returning kernel calls.
-[Combined1085/255 requests](../../experiments/sc-static-calls/image-storage-call-types-20261015.requests.json)
+[Combined1085/255 requests](../archive/experiments/sc-static-calls/image-storage-call-types-20261015.requests.json)
 preserve all prior entries. No new original native body or KOperation is added;
 P's actual source/native graph checks and registration remain required.
 
 
 SC single-integer C-record callback ABI, 2026-10-15:
-[complete class and CSVs](../../experiments/sc-static-calls/IMAGE-RECORD-CALL-ABI-20261015.md).
+[complete class and CSVs](../archive/experiments/sc-static-calls/IMAGE-RECORD-CALL-ABI-20261015.md).
 Stock `bpf_loop` and `bpf_tail_call` use different callback, return/error and
 state semantics; neither supplies this checked kernel C invocation. Reuse the
 existing checked-status L1 substrate. The complete original C-record prototype
@@ -1109,16 +1109,16 @@ transported. No original Linux body becomes a substitute native kfunc.
 | `__ebpfos_checked_status_p11825` | `pnp_dev *`, `pm_message_t` → `int` | 1 pointer / 24 bytes; event i32 | Existing guarded-dispatch factory; new registration pending P |
 | `__ebpfos_checked_status_p11837` | `pnp_card_link *`, `pm_message_t` → `int` | 1 pointer / 24 bytes; event i32 | Existing guarded-dispatch factory; new registration pending P |
 
-[Two-entry extension request](../../experiments/sc-static-calls/image-record-call-abi-20261015.requests.json)
-and [complete 1,087-dispatch/255-reference requests](../../experiments/sc-static-calls/image-record-call-abi-20261015.combined.requests.json)
+[Two-entry extension request](../archive/experiments/sc-static-calls/image-record-call-abi-20261015.requests.json)
+and [complete 1,087-dispatch/255-reference requests](../archive/experiments/sc-static-calls/image-record-call-abi-20261015.combined.requests.json)
 retain every earlier request. Six native C cases/1,542 host pairs and generated
 BPF callers validate this ABI only; actual-image registration, original source
 admission and closure remain WK/P obligations. No new KOperation or verifier change.
 
-SC scheduler static bindings, 2026-10-16: [28 existing per-entry choices](../../experiments/sc-static-calls/SCHEDULER-STATIC-NATIVE-20261016-entries.csv) retain P's original mutable assembly trampolines; no stock BPF helper implements these binding-specific updates and dispatch semantics. No new registration is requested. [The scoped check/CSVs](../../experiments/sc-static-calls/SCHEDULER-STATIC-NATIVE-20261016.md) resolves30 final-unit calls only after source initializer obligations clear; ordinary image/ABI/contract checks and verifier checks remain required.
+SC scheduler static bindings, 2026-10-16: [28 existing per-entry choices](../archive/experiments/sc-static-calls/SCHEDULER-STATIC-NATIVE-20261016-entries.csv) retain P's original mutable assembly trampolines; no stock BPF helper implements these binding-specific updates and dispatch semantics. No new registration is requested. [The scoped check/CSVs](../archive/experiments/sc-static-calls/SCHEDULER-STATIC-NATIVE-20261016.md) resolves30 final-unit calls only after source initializer obligations clear; ordinary image/ABI/contract checks and verifier checks remain required.
 
 SC reference-provider layout handoff, 2026-10-16:
-[All124 missing references and normalized groups](../../experiments/sc-static-calls/REFERENCE-PROVIDER-LAYOUT-20261016.md)
+[All124 missing references and normalized groups](../archive/experiments/sc-static-calls/REFERENCE-PROVIDER-LAYOUT-20261016.md)
 retain their original native/getter choices and every refusal.99 first fail
 at `file`: canonical168B versus published P native IR160B, including all nine
 scheduler getters (13 source callers/14 uses). The same existing exporter
@@ -1131,8 +1131,8 @@ Callback-union entries (2026-10-16): `__ebpfos_checked_status_p102` and
 mechanism with separate complete mutable/const prototypes. No stock helper
 performs the same typed returning kernel-call dispatch. Request registration
 through P; both are absent from the measured image. [Per-entry choices and
-checks](../../experiments/sc-static-calls/UNION-CALL-TYPES-20261016.md),
-[two-entry request delta](../../experiments/sc-static-calls/union-call-types-20261016.requests.json).
+checks](../archive/experiments/sc-static-calls/UNION-CALL-TYPES-20261016.md),
+[two-entry request delta](../archive/experiments/sc-static-calls/union-call-types-20261016.requests.json).
 
 Source-layout prerequisite (2026-10-16): canonical2d3e88d9f retains the route
 fields removed by29b9b93fd. The complete missing-reference group has105 such
@@ -1140,7 +1140,7 @@ first refusals; the measured image's90 configured scheduler callback targets
 also fail the actual full-type comparator despite present witnesses. Align
 canonical IR/BTF and native image to post-removal layouts before registering
 providers; do not restore coexistence fields or replace typed checks with
-register shapes. [Exact fields, targets and inputs](../../experiments/sc-static-calls/REMOVED-ROUTE-TYPES-20261016.md).
+register shapes. [Exact fields, targets and inputs](../archive/experiments/sc-static-calls/REMOVED-ROUTE-TYPES-20261016.md).
 
 
 ### Source-callsite dispatch entries (SC, 2026-10-16)
@@ -1151,7 +1151,7 @@ register shapes. [Exact fields, targets and inputs](../../experiments/sc-static-
 | `__ebpfos_checked_status_p10258` | None supplies prototype-checked returning kernel calls | Existing checked-status generator; P registration pending |
 | `__ebpfos_checked_status_p10260` | None supplies prototype-checked returning kernel calls | Existing checked-status generator; P registration pending |
 
-[Complete source-view group, requests and controls](../../experiments/sc-static-calls/SOURCE-CALLSITE-TYPES-20261016.md).
+[Complete source-view group, requests and controls](../archive/experiments/sc-static-calls/SOURCE-CALLSITE-TYPES-20261016.md).
 The legacy `stub_0` source site supplies a historical call signature only; no
 removed route field, routing service or stub body is restored.
 
@@ -1162,7 +1162,7 @@ removed route field, routing service or stub body is restored.
 |---|---|---|
 | `__ebpfos_checked_status_p3782` | None supplies this typed returning kernel-call dispatch | Existing typed L1 generator with exact SysV record expansion; P registration and callable-catalog refresh pending |
 
-[Complete remaining ABI-conflict group and original target checks](../../experiments/sc-static-calls/SOURCE-RECORD-EXPANSION-20261016.md).
+[Complete remaining ABI-conflict group and original target checks](../archive/experiments/sc-static-calls/SOURCE-RECORD-EXPANSION-20261016.md).
 The source `membuf` prototype stays intact; its pointer is an ordinary typed
 argument, while only its integer field joins the scalar/status packet.
 
@@ -1175,12 +1175,12 @@ argument, while only its integer field joins the scalar/status packet.
 | `__ebpfos_checked_status_p12985_null20` | None;stock bpf_loop has a BPF callback and different return semantics | Existing L1 checked-status generator;full C witness and literal NULLs retained;P registration pending |
 | `__ebpfos_checked_status_p1447_null16` | None;stock bpf_loop has a BPF callback and different return semantics | Existing L1 checked-status generator;full C witness and literal NULLs retained;P registration pending |
 
-[Complete class,requests and controls](../../experiments/sc-static-calls/NULL-DISPATCH-20261016.md).
+[Complete class,requests and controls](../archive/experiments/sc-static-calls/NULL-DISPATCH-20261016.md).
 
 
 ### Missing runtime native bindings (SC, 2026-10-16)
 
-The [complete80-caller check/CSVs](../../experiments/sc-static-calls/NATIVE-BINDING-GROUP-20261016.md) finds six catalog entries absent from the current RT image. Replay existing generators into that image; declarations alone do not supply the original native bodies.
+The [complete80-caller check/CSVs](../archive/experiments/sc-static-calls/NATIVE-BINDING-GROUP-20261016.md) finds six catalog entries absent from the current RT image. Replay existing generators into that image; declarations alone do not supply the original native bodies.
 
 | Declared entry | Exact stock helper/kfunc equivalent | Choice |
 |---|---|---|
@@ -1198,7 +1198,7 @@ The [complete80-caller check/CSVs](../../experiments/sc-static-calls/NATIVE-BIND
 | `bpf_ebpfos_function_view_open_pure` | `bpf_sys_bpf`, `bpf_sys_close` | BPF commands and file close do not create an immutable, native-prototype-checked function table that owns every verified program graph. Add one cold publication service; reuse ordinary descriptors and stock close afterwards. |
 | `bpf_ebpfos_function_view_compose` | `dup`, `dup3` | Descriptor duplication aliases the whole table; it cannot replace selected typed exports while sharing the remaining program graphs. Copy already checked bindings into one immutable table at cold publication, retaining ordinary program references. |
 
-The [verified runtime publication run/CSVs](../../experiments/pp-process-versions/manager-analysis.md)
+The [verified runtime publication run/CSVs](../archive/experiments/pp-process-versions/manager-analysis.md)
 executes the existing generic pure-function contract through a verified
 sleepable syscall manager. The service requires CAP_SYS_ADMIN, snapshots a
 whole array of source descriptors/native and compiled function IDs, prepares
@@ -1210,7 +1210,7 @@ body or a policy-call wrapper. Process inheritance and object operations keep
 the selected table through existing Linux file references; policy calls add
 no table lookup. Other BPF program contexts cannot invoke this service.
 
-The [view-derivation run/CSVs](../../experiments/pp-process-versions/compose-analysis.md)
+The [view-derivation run/CSVs](../archive/experiments/pp-process-versions/compose-analysis.md)
 adds cold composition by native export identity. Its verified manager imports
 only existing view descriptors; it accepts no code address. A complete flat
 table retains unchanged program graphs, drops overridden references and
@@ -1225,7 +1225,7 @@ no policy call enters the service.
 
 ### Destructive typed dispatch (SC, 2026-10-16)
 
-The [complete effect class/CSVs](../../experiments/sc-static-calls/DISPATCH-EFFECTS-20261016.md) generates separate `__ebpfos_checked_destructive_status_p...` entries for all1,085 registered status providers. Each [entry choice and flags](../../experiments/sc-static-calls/DISPATCH-EFFECTS-20261016-providers.csv) uses typed L1 dispatch:stock bpf_loop has a BPF callback ABI and bpf_tail_call does not return,so neither supplies the arbitrary native prototype. Existing KF_DESTRUCTIVE provides CAP_SYS_BOOT admission;pointer results retain KF_RET_NULL. Plain entries and other effects keep their restrictions. The [coherent8,459-ID native image and KVM receipt](../../experiments/sc-static-calls/L1-DISPATCH-REFRESH-20261016.md) now build/register all1,085 entries and preserve all7,374 prior contracts. P/WK must coalesce the frozen7bdb guard delta with newer L1 changes,then remeasure the scheduler cut;runtime publication remains required. No new KOperation.
+The [complete effect class/CSVs](../archive/experiments/sc-static-calls/DISPATCH-EFFECTS-20261016.md) generates separate `__ebpfos_checked_destructive_status_p...` entries for all1,085 registered status providers. Each [entry choice and flags](../archive/experiments/sc-static-calls/DISPATCH-EFFECTS-20261016-providers.csv) uses typed L1 dispatch:stock bpf_loop has a BPF callback ABI and bpf_tail_call does not return,so neither supplies the arbitrary native prototype. Existing KF_DESTRUCTIVE provides CAP_SYS_BOOT admission;pointer results retain KF_RET_NULL. Plain entries and other effects keep their restrictions. The [coherent8,459-ID native image and KVM receipt](../archive/experiments/sc-static-calls/L1-DISPATCH-REFRESH-20261016.md) now build/register all1,085 entries and preserve all7,374 prior contracts. P/WK must coalesce the frozen7bdb guard delta with newer L1 changes,then remeasure the scheduler cut;runtime publication remains required. No new KOperation.
 
 ### Per-process memory component boundary (RT, 2026-10-19)
 

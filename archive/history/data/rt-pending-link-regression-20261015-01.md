@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-pending-link-regression-20261015-01`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/pending-link-analysis.md](../../../experiments/rt-component-runtime/native-entry/pending-link-analysis.md):
+From [archive/experiments/rt-component-runtime/native-entry/pending-link-analysis.md](../../archive/experiments/rt-component-runtime/native-entry/pending-link-analysis.md):
 
 > - `results/rt-pending-entry-image-20261015-01/`: recovered native link inputs,
 >   failed links/BTF generation, final L1 image commands and kernel publication.

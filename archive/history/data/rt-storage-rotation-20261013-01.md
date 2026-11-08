@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-storage-rotation-20261013-01`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/storage-rotation-analysis.md](../../../experiments/rt-component-runtime/storage-rotation-analysis.md):
+From [archive/experiments/rt-component-runtime/storage-rotation-analysis.md](../../archive/experiments/rt-component-runtime/storage-rotation-analysis.md):
 
 > Primary raw: `results/rt-storage-rotation-20261013-01/`.
 > Both native and compiled controller/workload return zero. Each guest completes

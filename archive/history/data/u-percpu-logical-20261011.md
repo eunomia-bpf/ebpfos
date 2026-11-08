@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-percpu-logical-20261011`. Run date 2026-10-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/percpu-logical-20261011.md](../../../experiments/u-imports/percpu-logical-20261011.md):
+From [archive/experiments/u-imports/percpu-logical-20261011.md](../../archive/experiments/u-imports/percpu-logical-20261011.md):
 
 > Raw: `results/u-percpu-logical-20261011/`, compressed and retained. LLVM
 > 18.1.3/pahole 1.31; candidate image `7dabaf9b7d45`, native canonical image

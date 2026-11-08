@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-core-call-domains-20261014`. Run date 2026-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/CURRENT-CALL-GROUPS-20261014.md](../../../experiments/sc-static-calls/CURRENT-CALL-GROUPS-20261014.md):
+From [archive/experiments/sc-static-calls/CURRENT-CALL-GROUPS-20261014.md](../../archive/experiments/sc-static-calls/CURRENT-CALL-GROUPS-20261014.md):
 
 > Raw sources, commands, outputs and audit: `results/sc-core-call-domains-20261014/evidence.tar.gz`.
 > Queries use compiler source `078c88e65f36`, LLVM 18.1.3 and WK's prepared blob

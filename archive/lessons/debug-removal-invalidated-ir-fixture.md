@@ -54,7 +54,7 @@ The [copy role controls/CSV](../../experiments/v-verifier/REGISTER-COPY-20261012
 
 ## A saved builder inserted after a terminator, 2026-10-15
 
-The [SC exposed-CPU controls/CSV](../../experiments/sc-static-calls/EXPOSED-CPU-SOURCES-20261015.md)
+The [SC exposed-CPU controls/CSV](../archive/experiments/sc-static-calls/EXPOSED-CPU-SOURCES-20261015.md)
 initially use a saved builder whose insertion point follows the block's return.
 The new scalar cast makes `getTerminator()` return null, causing a later
 `SetInsertPoint` crash. Insert through the builder anchored before the existing

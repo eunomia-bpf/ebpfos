@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-loadavg-vma-regression-20261014-01.tar.gz`.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/loadavg-group-analysis.md](../../../experiments/rt-component-runtime/loadavg-group-analysis.md):
+From [archive/experiments/rt-component-runtime/loadavg-group-analysis.md](../../archive/experiments/rt-component-runtime/loadavg-group-analysis.md):
 
 > - `results/rt-loadavg-selection-20261014-01/`: two-body selection, exact alias
 >   binding, original and incorrectly pruned inputs, header probes and commands.

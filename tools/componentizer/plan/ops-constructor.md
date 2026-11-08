@@ -54,10 +54,10 @@ refusal path. It also rejects another equally sized record, a writing lens and
 a global-rooted lens. `test_ops_publication.py` also retains four inputs the
 previous compiler accepted, checks their refusal in both selection modes and
 in the projection compiler, and compares inferred/explicit bitcode. These are host diagnostics. The PP
-[KVM analysis](../../../experiments/pp-process-versions/constructor-analysis.md)
+[KVM analysis](../../../archive/experiments/pp-process-versions/constructor-analysis.md)
 uses the original Linux mmap constructor, a native diagnostic file owner and
 verified per-process policy graphs. Admission of the constructor as eBPF,
 general owner lifetime and selection across unextracted modules remain open.
-The [publication KVM analysis](../../../experiments/pp-process-versions/publication-analysis.md)
+The [publication KVM analysis](../../../archive/experiments/pp-process-versions/publication-analysis.md)
 uses source-selected constructor and table names as well as the source-derived
 owner association; the factory entry itself is still supplied explicitly.

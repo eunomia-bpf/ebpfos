@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-export-image-20261016-02`. Run date 2026-10
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/exports-analysis.md](../../../experiments/pp-process-versions/exports-analysis.md):
+From [archive/experiments/pp-process-versions/exports-analysis.md](../../archive/experiments/pp-process-versions/exports-analysis.md):
 
 > The image adds the revised diagnostic consumer and header to the retained
 > native aggregate, freezing RT's previously published service sources. It

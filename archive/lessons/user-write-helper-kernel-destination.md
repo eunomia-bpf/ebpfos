@@ -34,7 +34,7 @@ Compare actual destination bytes and return statuses after an admitted helper ca
 
 ## Compiled program loading retains a userspace log address, October 12
 
-[RT's loading analysis and CSVs](../../experiments/rt-component-runtime/load-analysis.md)
+[RT's loading analysis and CSVs](../archive/experiments/rt-component-runtime/load-analysis.md)
 retain the inverse address-space mistake in `rt-compiled-load-20261012-06`.
 The compiled C loader itself admits, but its first nested program load returns
 EFAULT before any child verifier text or execution. The stock `bpf_sys_bpf`

@@ -16,7 +16,7 @@ Observed results (source statements, including failed attempts):
 - `pp-verified-views-20261016-04/owner-disassembly.log.gz`: 65b: R_X86_64_PLT32	__stack_chk_fail-0x4
 - `pp-verified-views-20261016-04/wrong-return-bytecode.log.gz`: {"argv": ["llvm-objdump-18", "-dr", "/workspaces/repository/.build/pp-verified-views-20261016/wrong-return.o"], "rc": 0}
 - `pp-verified-views-20261016-04/wrong-return-bytecode.log.gz`: /workspaces/repository/.build/pp-verified-views-20261016/wrong-return.o:	file format elf64-bpf
-- `pp-verified-views-20261016-04/worker-build.log.gz`: {"argv": ["gcc", "-O2", "-static", "/workspaces/repository/experiments/pp-process-versions/process_worker.c", "-o", "/workspaces/repository/.build/pp-verified-views-20261016/worker"], "rc": 0}
+- `pp-verified-views-20261016-04/worker-build.log.gz`: {"argv": ["gcc", "-O2", "-static", "/workspaces/repository/archive/experiments/pp-process-versions/process_worker.c", "-o", "/workspaces/repository/.build/pp-verified-views-20261016/worker"], "rc": 0}
 - `pp-verified-views-20261016-04/native/kernel.log.gz`: [    3.258399] busybox (77) used greatest stack depth: 13808 bytes left
 - `pp-verified-views-20261016-04/native/kernel.log.gz`: [    3.393750] process-worker (85) used greatest stack depth: 13328 bytes left
 - `pp-verified-views-20261016-04/native/kernel.log.gz`: [    3.393787] process-worker (84) used greatest stack depth: 13320 bytes left

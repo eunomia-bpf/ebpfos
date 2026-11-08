@@ -18,8 +18,8 @@ optional BTF note. That repair changes reporting rather than source ABI or
 admission. Evidence is the
 original cached verifier member
 `results/wk-cache/records/51/518cab81053cacfcdfb94eba107ac6485af723fdb7d73cb1b7f34ce2ff6816c2.zip`
-and the [committed loss extract](../../experiments/u-imports/wk-001808-losses.csv)
-beside the [U analysis](../../experiments/u-imports/STATUS.md).
+and the [committed loss extract](../archive/experiments/u-imports/wk-001808-losses.csv)
+beside the [U analysis](../archive/experiments/u-imports/STATUS.md).
 
 ## Root cause
 

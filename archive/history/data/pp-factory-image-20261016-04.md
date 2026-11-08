@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-factory-image-20261016-04`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/factory-analysis.md](../../../experiments/pp-process-versions/factory-analysis.md):
+From [archive/experiments/pp-process-versions/factory-analysis.md](../../archive/experiments/pp-process-versions/factory-analysis.md):
 
 > The focused image at `results/pp-factory-image-20261016-04/` appends the new
 > diagnostic owner to the retained native aggregate. All 74,648 original BTF records

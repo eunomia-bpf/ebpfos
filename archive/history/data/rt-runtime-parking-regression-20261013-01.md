@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-runtime-parking-regression-20261013-01`. Ru
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/runtime-parking-analysis.md](../../../experiments/rt-component-runtime/runtime-parking-analysis.md):
+From [archive/experiments/rt-component-runtime/runtime-parking-analysis.md](../../archive/experiments/rt-component-runtime/runtime-parking-analysis.md):
 
 > Fresh regression: `results/rt-runtime-parking-regression-20261013-01/`.
 > Both guests pass the previous case with parking disabled: 145 completed inputs,

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-cut-barriers-20261004.tar.gz`. Run date 2026
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/CUT-BARRIERS.md](../../../experiments/u-imports/CUT-BARRIERS.md):
+From [archive/experiments/u-imports/CUT-BARRIERS.md](../../archive/experiments/u-imports/CUT-BARRIERS.md):
 
 > Raw tables, compiler outputs and KVM logs are in
 > `results/u-cut-barriers-20261004/`, including `baseline-decision-table.tsv`,

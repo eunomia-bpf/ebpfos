@@ -17,7 +17,7 @@ comparison remain in the cohort's CSV and compressed raw roots.
 
 The kernel and userspace wrapper have different stack ABI requirements. A kernel-wide eight-byte override was applied to a wrapper using the sixteen-byte SysV call ABI.
 
-The October 31 [native function-entry controls](../../experiments/verifier-call-boundary/analysis.md)
+The October 31 [native function-entry controls](../archive/experiments/verifier-call-boundary/analysis.md)
 reproduce the same eight-versus-sixteen-byte distinction inside the x86 BPF
 JIT. Rounding only the frame size repairs one caller path, but a kernel C or
 BPF syscall entry can still arrive with only eight-byte alignment. The native

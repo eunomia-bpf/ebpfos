@@ -1,3 +1,7 @@
+# Runtime experiment records
+
+The current component interface is documented in [runtime/README.md](../../../runtime/README.md). Matching composition inputs and reports are under [aot/runtime-rungs/](../../../experiments/aot/runtime-rungs/); receipt-backed results are in [docs/function-status.md](../../../docs/function-status.md).
+
 # Shared named runtime entry point
 
 Run from the repository root:

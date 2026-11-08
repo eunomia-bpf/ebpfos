@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-imports-loader-c-ramfs-kvm-20261002.tar.gz`.
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/P-MACHINE-C-ROOTS.md](../../../experiments/u-imports/P-MACHINE-C-ROOTS.md):
+From [archive/experiments/u-imports/P-MACHINE-C-ROOTS.md](../../archive/experiments/u-imports/P-MACHINE-C-ROOTS.md):
 
 > Two focused C expansions show the next boundary. Adding same-build
 > `fs/seq_file.c` resolves debugfs's `single_open` import but stops on

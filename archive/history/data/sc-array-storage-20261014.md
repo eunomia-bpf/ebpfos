@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-array-storage-20261014`. Run date 2026-10-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/ARRAY-STORAGE-20261014.md](../../../experiments/sc-static-calls/ARRAY-STORAGE-20261014.md):
+From [archive/experiments/sc-static-calls/ARRAY-STORAGE-20261014.md](../../archive/experiments/sc-static-calls/ARRAY-STORAGE-20261014.md):
 
 > CSV; compressed raw:
 > `results/sc-array-storage-20261014/evidence.tar.gz`. BTF flattens the cache

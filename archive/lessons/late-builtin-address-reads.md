@@ -63,7 +63,7 @@ actual emitted calls before linking/reporting, preserving the original graph,
 open bindings and missing-target obligations. The selected graph changes
 from two bodies to three with byte-identical object evidence; eight artifact
 controls and 67 related WK host controls pass. No KVM execution or admission
-gain is claimed: [analysis and CSV](../../experiments/sc-static-calls/COMPILED-CALL-EDGES-20261011.md),
+gain is claimed: [analysis and CSV](../archive/experiments/sc-static-calls/COMPILED-CALL-EDGES-20261011.md),
 raw `results/sc-compiled-call-edges-20261011.tar.gz`.
 An initial LLVM 18 library-simplifier diagnostic also asserted when querying
 `CallBase::hasFnAttr(Attribute::NoBuiltin)`; use `CallBase::isNoBuiltin()`.

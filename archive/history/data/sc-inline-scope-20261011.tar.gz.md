@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-inline-scope-20261011.tar.gz`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/PRIVATE-INLINE-SCOPE-20261011.md](../../../experiments/sc-static-calls/PRIVATE-INLINE-SCOPE-20261011.md):
+From [archive/experiments/sc-static-calls/PRIVATE-INLINE-SCOPE-20261011.md](../../archive/experiments/sc-static-calls/PRIVATE-INLINE-SCOPE-20261011.md):
 
 > Raw: `results/sc-inline-scope-20261011.tar.gz`; key data.
 > C++ queries read canonical IR/BTF in place and materialize only the 29 WK
@@ -56,6 +56,6 @@ Extraction limitations (current raw availability is recorded in the inventory):
 - sc-inline-scope-20261011/control-final.json: JSON parsing failed; preserved diagnostic lines only
 - sc-inline-scope-20261011/csv-before-normalization.csv: no unambiguous named header; cells retained by position, column meanings need review
 - sc-inline-scope-20261011/csv-final.csv: no unambiguous named header; cells retained by position, column meanings need review
-- sc-inline-scope-20261011/delivery-after/experiments/sc-static-calls/private-inline-scope-20261011.csv: no unambiguous named header; cells retained by position, column meanings need review
+- sc-inline-scope-20261011/delivery-after/archive/experiments/sc-static-calls/private-inline-scope-20261011.csv: no unambiguous named header; cells retained by position, column meanings need review
 
 CSV extracts: [sc-inline-scope-20261011.tar.gz.001.csv](sc-inline-scope-20261011.tar.gz.001.csv), [sc-inline-scope-20261011.tar.gz.002.csv](sc-inline-scope-20261011.tar.gz.002.csv), [sc-inline-scope-20261011.tar.gz.003.csv](sc-inline-scope-20261011.tar.gz.003.csv), [sc-inline-scope-20261011.tar.gz.004.csv](sc-inline-scope-20261011.tar.gz.004.csv), [sc-inline-scope-20261011.tar.gz.005.csv](sc-inline-scope-20261011.tar.gz.005.csv), [sc-inline-scope-20261011.tar.gz.006.csv](sc-inline-scope-20261011.tar.gz.006.csv), [sc-inline-scope-20261011.tar.gz.007.csv](sc-inline-scope-20261011.tar.gz.007.csv), [sc-inline-scope-20261011.tar.gz.008.csv](sc-inline-scope-20261011.tar.gz.008.csv), [sc-inline-scope-20261011.tar.gz.009.csv](sc-inline-scope-20261011.tar.gz.009.csv).

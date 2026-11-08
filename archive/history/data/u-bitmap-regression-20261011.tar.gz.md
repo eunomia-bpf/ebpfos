@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-bitmap-regression-20261011.tar.gz`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/bitmap-scan-regression-20261011.md](../../../experiments/u-imports/bitmap-scan-regression-20261011.md):
+From [archive/experiments/u-imports/bitmap-scan-regression-20261011.md](../../archive/experiments/u-imports/bitmap-scan-regression-20261011.md):
 
 > Raw: `results/u-bitmap-regression-20261011/`, compressed source, compiler
 > products, commands, failures, verifier logs and serial output. The

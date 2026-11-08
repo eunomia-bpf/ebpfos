@@ -37,7 +37,7 @@ The review narrowed the acceptable proposal to a source-proven, verifier-visible
 
 ## Notice it early
 
-The [SC returned-buffer comparison/CSV](../../experiments/sc-static-calls/RETURNED-BUFFER-SPANS-20261011.md)
+The [SC returned-buffer comparison/CSV](../archive/experiments/sc-static-calls/RETURNED-BUFFER-SPANS-20261011.md)
 finds the pointer form of this boundary: one private decimal formatter returns
 its actual buffer advanced by eight bytes, which is passed to another formatter.
 Following that exact return through every exit recovers six scoped source store

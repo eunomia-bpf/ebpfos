@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-apic-guarded-effects-20261011.tar.gz`. Run 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/APIC-GUARDED-COPIES-20261011.md](../../../experiments/sc-static-calls/APIC-GUARDED-COPIES-20261011.md):
+From [archive/experiments/sc-static-calls/APIC-GUARDED-COPIES-20261011.md](../../archive/experiments/sc-static-calls/APIC-GUARDED-COPIES-20261011.md):
 
 > The old compiler fails the new guarded-copy control. The candidate passes
 > both compiler suites. A focused paired check preserves targets, unknowns

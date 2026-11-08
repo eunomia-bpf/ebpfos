@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-entry-slots-20261017`. Run date 2026-10-17 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/NATIVE-ENTRY-PADDING-20261017.md](../../../experiments/sc-static-calls/NATIVE-ENTRY-PADDING-20261017.md):
+From [archive/experiments/sc-static-calls/NATIVE-ENTRY-PADDING-20261017.md](../../archive/experiments/sc-static-calls/NATIVE-ENTRY-PADDING-20261017.md):
 
 > All 56 functions, counts, identities, LLVM/stock patcher mismatch. Raw `results/sc-entry-slots-20261017/` retains frozen sources/tools, derived native IR, scoped objects and compressed receipts, including setup failures. Canonical inputs were not copied. Apply the tool to the current coalesced native source before image preparation; this diagnostic uses the pinned SC native IR, not a new canonical cohort. WK/RT acceptance remains pending. The independent RT log retry adds pcpu outside the scheduler; no SC gain is inferred.
 
@@ -15,9 +15,9 @@ Observed results (source statements, including failed attempts):
 - `sc-entry-slots-20261017/machine-prefixes.json.gz`: [0].status=reserved
 - `sc-entry-slots-20261017/machine-prefixes.json.gz`: [1].status=reserved
 - `sc-entry-slots-20261017/machine-prefixes.json.gz`: [2].status=reserved
-- `sc-entry-slots-20261017/publication.json.gz`: staged.experiments/sc-static-calls/NATIVE-ENTRY-PADDING-20261017-counts.csv.mode=100644
-- `sc-entry-slots-20261017/publication.json.gz`: staged.experiments/sc-static-calls/NATIVE-ENTRY-PADDING-20261017-counts.csv.oid=70fabac22a5a32a0a19fcdcb119c9d1356150a55
-- `sc-entry-slots-20261017/publication.json.gz`: staged.experiments/sc-static-calls/NATIVE-ENTRY-PADDING-20261017-counts.csv.sha256=37ca61777f7a2e87f660777ad59437e3a88e6a2d7062a7099fe9a5cbd27f5286
+- `sc-entry-slots-20261017/publication.json.gz`: staged.archive/experiments/sc-static-calls/NATIVE-ENTRY-PADDING-20261017-counts.csv.mode=100644
+- `sc-entry-slots-20261017/publication.json.gz`: staged.archive/experiments/sc-static-calls/NATIVE-ENTRY-PADDING-20261017-counts.csv.oid=70fabac22a5a32a0a19fcdcb119c9d1356150a55
+- `sc-entry-slots-20261017/publication.json.gz`: staged.archive/experiments/sc-static-calls/NATIVE-ENTRY-PADDING-20261017-counts.csv.sha256=37ca61777f7a2e87f660777ad59437e3a88e6a2d7062a7099fe9a5cbd27f5286
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 

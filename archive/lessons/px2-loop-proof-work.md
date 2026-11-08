@@ -123,7 +123,7 @@ general source-equivalence proof is claimed.
 
 ## Accumulated diagnostic membership paths, October14
 
-The [RT filesystem lifecycle/CSV](../../experiments/rt-component-runtime/native-entry/lifecycle-analysis.md)
+The [RT filesystem lifecycle/CSV](../archive/experiments/rt-component-runtime/native-entry/lifecycle-analysis.md)
 expands its preloaded worker TID list from8 to16. Accumulating all equality
 results exhausts stock proof work at1,000,001 (16,333 total states, peak66),
 before any filesystem entry attaches. Stopping at the first equal TID preserves

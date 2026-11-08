@@ -8,7 +8,7 @@ This is host source analysis of the canonical IR/BTF for `tracepoint_add_func`, 
 
 The changed analysis recognizes allocated trailing `struct tracepoint_func.func` storage at source memory/store sites in `tracepoint_add_func`, while retaining the original read/write effects and identical selected IR. This is a field-span recognition result, not a closed callback target set, granted pointer authority or admission gain. Controls also preserve the failed scoped-enum API attempt and corrected syntax check, and libbpf union-member interpretation. Current compiler validation requires the containing WK results and native/BPF differential evidence.
 
-CSV extracts: [sc-allocated-tails-20261010.tar.gz.001.csv](sc-allocated-tails-20261010.tar.gz.001.csv), [allocated-tails-20261010.csv](../../../experiments/sc-static-calls/allocated-tails-20261010.csv).
+CSV extracts: [sc-allocated-tails-20261010.tar.gz.001.csv](sc-allocated-tails-20261010.tar.gz.001.csv), [allocated-tails-20261010.csv](../../archive/experiments/sc-static-calls/allocated-tails-20261010.csv).
 
 Reader inspection version: 9.
 Table format revision: 2.

@@ -85,7 +85,7 @@ Design Components and Safety; no product or verifier check is added.
 
 ## Original Linux accessors with moved fields, October 12
 
-[RT's prefix-layout measurement](../../experiments/rt-component-runtime/prefix-analysis.md)
+[RT's prefix-layout measurement](../archive/experiments/rt-component-runtime/prefix-analysis.md)
 moves the min/max sample array by eight bytes while adding an unsigned field.
 C++ compilation maps all 37 original loads/stores from old to new BTF fields;
 its two direct private-helper calls keep the complete record base. Shifting
@@ -106,7 +106,7 @@ and switching obligations remain the rule location.
 
 ## Packed sample representation and local users, October 12
 
-[RT's nested-field reorder](../../experiments/rt-component-runtime/packed-analysis.md)
+[RT's nested-field reorder](../archive/experiments/rt-component-runtime/packed-analysis.md)
 swaps sample timestamp/value fields. Linux copies both as an `i64` and also
 extracts the timestamp from its low half. Updating addresses alone would retain
 the wrong register interpretation; splitting that access would change its width.
@@ -127,7 +127,7 @@ complete type-user census. Existing design/switching obligations own the rule.
 
 ## Component data declarations were absent from BTF, October 12
 
-[RT's separately emitted migration variants](../../experiments/rt-component-runtime/handover-analysis.md)
+[RT's separately emitted migration variants](../archive/experiments/rt-component-runtime/handover-analysis.md)
 first refused callable linking: the read-only request definition used a byte
 memory ABI while the external declaration retained a record pointer. A scalar
 operation interface carries exactly the value that caller needs. Generated
@@ -147,7 +147,7 @@ to the supported source descriptions, not discovery of arbitrary global users.
 
 ## Changed sample capacity and construction, October 12
 
-[RT's sample growth](../../experiments/rt-component-runtime/growth-analysis.md)
+[RT's sample growth](../archive/experiments/rt-component-runtime/growth-analysis.md)
 changes array stride as well as member offsets. Retained fields can occupy
 unequal container extents: recursively matching their names and integer types
 uses each layout's stride, while a whole-field byte copy requires equal size

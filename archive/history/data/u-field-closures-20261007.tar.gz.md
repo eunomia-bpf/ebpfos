@@ -5,7 +5,7 @@ Reviewed 2026-10-10 from `results/u-field-closures-20261007.tar.gz`; named run d
 ## Scope
 
 Retained u field closures 20261007 experiment output.
-Original experiment context: [2026-10-06-transitional-removal.md](../../../docs/history/2026-10-06-transitional-removal.md), [2026-10-10-kernel-writes-before-typed-control.md](../../../docs/history/2026-10-10-kernel-writes-before-typed-control.md), [WRITE-CLOSURES.md](../../../experiments/u-imports/WRITE-CLOSURES.md).
+Original experiment context: [2026-10-06-transitional-removal.md](../../../docs/history/2026-10-06-transitional-removal.md), [2026-10-10-kernel-writes-before-typed-control.md](../../../docs/history/2026-10-10-kernel-writes-before-typed-control.md), [WRITE-CLOSURES.md](../../archive/experiments/u-imports/WRITE-CLOSURES.md).
 
 Recorded invocation/tool observation (`results/u-field-closures-20261007/compiler.log`):
 

@@ -1,6 +1,6 @@
 # Resolved inodes retained unrelated operations maps
 
-The [inode component controls and CSVs](../../experiments/rt-linking/component-inode-20261028/analysis.md)
+The [inode component controls and CSVs](../archive/experiments/rt-linking/component-inode-20261028/analysis.md)
 pass all 58 behavior checks while module unload fails after 101 attempts.
 The filesystem unmounts, but six module references remain. An unrelated output
 inode is deliberately kept alive, so successful selection cannot hide lifetime
@@ -21,7 +21,7 @@ The trade-off is to retain the selected map precisely, preserving old objects
 without pinning every map in their creator's selection. These bounded controls
 do not establish arbitrary Linux component ownership or shared-type safety.
 
-The [file-open binding controls and CSVs](../experiments/rt-linking/component-open-20261028/analysis.md)
+The [file-open binding controls and CSVs](../archive/experiments/rt-linking/component-open-20261028/analysis.md)
 find another creation-time failure: resolving a file table only after its
 `.open` callback ignores the selected callback, and failed opens never reach
 resolution. Resolve before the initial callback and after `replace_fops`

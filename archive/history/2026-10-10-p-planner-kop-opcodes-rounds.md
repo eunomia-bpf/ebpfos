@@ -4,7 +4,7 @@ Archived on 2026-10-10. These are historical snapshots; current work follows [th
 
 <a id="status"></a>
 
-## Original report: `experiments/p-planner/kop-opcodes/STATUS.md`
+## Original report: `archive/experiments/p-planner/kop-opcodes/STATUS.md`
 
 <a id="status-opcode-koperation-batches"></a>
 # Opcode KOperation batches
@@ -217,7 +217,7 @@ BusyBox execution were not rerun.
 ## BusyBox order of work
 
 The figures below are the largest `affected_executed` value for a matching
-form in `experiments/p-planner/busybox-unmapped-ranked.tsv`. Rows overlap, so
+form in `archive/experiments/p-planner/busybox-unmapped-ranked.tsv`. Rows overlap, so
 they cannot be added. `experiments/a-asm/form-coverage.tsv` supplies the
 independent source mnemonic inventory.
 

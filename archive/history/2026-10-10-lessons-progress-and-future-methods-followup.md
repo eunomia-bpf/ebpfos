@@ -75,7 +75,7 @@ or assembly count. Direct collector totals are separate because some
 candidates are already present in the inventory. Broad tracepoint targets
 remain open; retaining them is not proof that every target can be stored.
 Initial `WK_UNITS` selection failure is a host error. Immediate gain is
-predicted zero and no KVM run occurs. [SC report/CSV](../../experiments/sc-static-calls/BINDING-DEPENDENCIES-20261010.md),
+predicted zero and no KVM run occurs. [SC report/CSV](../archive/experiments/sc-static-calls/BINDING-DEPENDENCIES-20261010.md),
 [saved archive/named extracts](data/sc-binding-dependencies-20261010.tar.gz.md).
 
 The updated [generated-input replay lesson](../lessons/frozen-replay-used-live-assembly-catalog.md)
@@ -86,7 +86,7 @@ replay's `tk_xtime_add` loss is not a current-source regression. Current
 source cut; no registration test or KVM run is repeated by the readback.
 The completed diagnostic remains 25.34 minutes, net +5 own-body admissions
 and one closure loss, separate from canonical coverage and the unmet
-few-minute goal. [U diagnosis and artifact CSV](../../experiments/u-imports/subtraction-loops-20261010.md).
+few-minute goal. [U diagnosis and artifact CSV](../archive/experiments/u-imports/subtraction-loops-20261010.md).
 
 Already documented recurrences get no duplicate lesson. The complete saved
 [WK report-reader comparison/CSV](wk-runs/wk-20261010T155611Z-report-stream-control.md)

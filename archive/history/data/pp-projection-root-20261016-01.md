@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-projection-root-20261016-01`. Run date 2026
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/projection-analysis.md](../../../experiments/pp-process-versions/projection-analysis.md):
+From [archive/experiments/pp-process-versions/projection-analysis.md](../../archive/experiments/pp-process-versions/projection-analysis.md):
 
 > The initial compiler incorrectly accepts the pointer-to-pointer case because
 > its debug-type walk strips both pointer layers. That compiler, input, output

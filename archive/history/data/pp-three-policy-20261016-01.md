@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-three-policy-20261016-01`. Run date 2026-10
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/three-policy-analysis.md](../../../experiments/pp-process-versions/three-policy-analysis.md):
+From [archive/experiments/pp-process-versions/three-policy-analysis.md](../../archive/experiments/pp-process-versions/three-policy-analysis.md):
 
 > Two BusyBox process groups now race ordinary Linux `mprotect` callers against
 > updates among deny, allow and 64-KiB-aligned split policies, including the
@@ -22,8 +22,8 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `pp-three-policy-20261016-01/report-missing-comparison.log.gz`: FileNotFoundError: [Errno 2] No such file or directory: 'results/pp-three-policy-20261016-01/call-prefix-comparison.json.gz'
-- `pp-three-policy-20261016-01/report-missing-comparison.log.gz`: subprocess.CalledProcessError: Command '['/usr/bin/python3', '/workspaces/repository/experiments/pp-process-versions/rebind_report.py', '--run', 'results/pp-three-policy-20261016-01', '--out', 'experiments/pp-process-versions/three-policy-data', '--additional-views', '3', '--image-run', 'results/pp-aligned-image-20261016-01']' returned non-zero exit status 1.
-- `pp-three-policy-20261016-01/report-missing-comparison.log.gz`: subprocess.CalledProcessError: Command '['/usr/bin/python3', '/workspaces/repository/experiments/pp-process-versions/aligned_report.py', '--run', 'results/pp-three-policy-20261016-01', '--out', 'experiments/pp-process-versions/three-policy-data', '--image-run', 'results/pp-aligned-image-20261016-01', '--late-views']' returned non-zero exit status 1.
+- `pp-three-policy-20261016-01/report-missing-comparison.log.gz`: subprocess.CalledProcessError: Command '['/usr/bin/python3', '/workspaces/repository/archive/experiments/pp-process-versions/rebind_report.py', '--run', 'results/pp-three-policy-20261016-01', '--out', 'archive/experiments/pp-process-versions/three-policy-data', '--additional-views', '3', '--image-run', 'results/pp-aligned-image-20261016-01']' returned non-zero exit status 1.
+- `pp-three-policy-20261016-01/report-missing-comparison.log.gz`: subprocess.CalledProcessError: Command '['/usr/bin/python3', '/workspaces/repository/archive/experiments/pp-process-versions/aligned_report.py', '--run', 'results/pp-three-policy-20261016-01', '--out', 'archive/experiments/pp-process-versions/three-policy-data', '--image-run', 'results/pp-aligned-image-20261016-01', '--late-views']' returned non-zero exit status 1.
 - `pp-three-policy-20261016-01/compiled/kernel.log.gz`: ACPI Error: Could not remove SCI handler (20251212/evmisc-251)
 - `pp-three-policy-20261016-01/native/kernel.log.gz`: ACPI Error: AE_BAD_PARAMETER, During Region initialization (20251212/tbxfload-52)
 - `pp-three-policy-20261016-01/native/kernel.log.gz`: ACPI Error: Could not remove SCI handler (20251212/evmisc-251)

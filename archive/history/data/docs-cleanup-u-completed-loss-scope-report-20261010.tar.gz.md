@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/docs-cleanup-u-completed-loss-scope-report-202
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/STATUS.md](../../../experiments/u-imports/STATUS.md):
+From [archive/experiments/u-imports/STATUS.md](../../archive/experiments/u-imports/STATUS.md):
 
 > Control extract, priority extract, each <18 KB: canonical -524 test-run failure/later five valid-task outputs retained. Raw archives/control recipes, initial BTF/serial failures and incomplete init_rt_rq execution remain in full history. Those prior raw summaries remain retained. The rejected typed-store build is removed after its evidence is pushed.
 >

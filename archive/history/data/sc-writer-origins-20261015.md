@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-writer-origins-20261015`. Run date 2026-10-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/WRITER-DOMAINS-20261015.md](../../../experiments/sc-static-calls/WRITER-DOMAINS-20261015.md):
+From [archive/experiments/sc-static-calls/WRITER-DOMAINS-20261015.md](../../archive/experiments/sc-static-calls/WRITER-DOMAINS-20261015.md):
 
 > M2 ranks all 2,189 indirect bodies, 1,005 fields and 363 static bindings;
 > 12 reverse checks agree. Complete ranking/sites and failed diagnostics.

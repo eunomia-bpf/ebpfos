@@ -4,7 +4,7 @@ A host tool can compile against a recent libbpf header while accidentally taking
 
 ## What happened
 
-On October 5 the registration generator stopped building after libbpf added `struct bpf_ebpfos_field_access`: its `<linux/bpf.h>` came from the older host installation. Putting the pinned kernel’s tool UAPI headers first repaired the generator. Against the f696333e3 input it reported 1,363 native candidates, 18 selected and 45 capacity-deferred; none of 165 first native-permission failures was eligible or merely capacity-deferred. Raw: `results/u-audit-20261005/`. The repair changed zero compiled, admitted or composed counts. [October 5 audit](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/u-imports/IMPORT-WALL-20261005.md), [a90d276f](https://github.com/eunomia-bpf/ebpfos/commit/a90d276f).
+On October 5 the registration generator stopped building after libbpf added `struct bpf_ebpfos_field_access`: its `<linux/bpf.h>` came from the older host installation. Putting the pinned kernel’s tool UAPI headers first repaired the generator. Against the f696333e3 input it reported 1,363 native candidates, 18 selected and 45 capacity-deferred; none of 165 first native-permission failures was eligible or merely capacity-deferred. Raw: `results/u-audit-20261005/`. The repair changed zero compiled, admitted or composed counts. [October 5 audit](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/archive/experiments/u-imports/IMPORT-WALL-20261005.md), [a90d276f](https://github.com/eunomia-bpf/ebpfos/commit/a90d276f).
 
 The October 11 [PTE store fixture](../../experiments/proto/archive/native-abi/pte-preserve-jit/analysis.md)
 also exposes a linked-library mismatch. The current tool headers declare the
@@ -21,7 +21,7 @@ the linked implementation must support the interface being used.
 
 ## Root cause
 
-The [October 14 combined native-binding/typed-caller pair](../../experiments/u-imports/bound-native-callers-20261014/analysis.md)
+The [October 14 combined native-binding/typed-caller pair](../archive/experiments/u-imports/bound-native-callers-20261014/analysis.md)
 repeats the linked implementation failure. The complete eleven-root pair loads
 two original futex bodies with WK's loader, but the standalone executor links
 the older stock archive and rejects their exact field writes. Replacing only
@@ -32,23 +32,23 @@ loads remain compressed under `results/u-bound-native-callers-20261014/`;
 neither executed a rejected body. Headers and a successful callback alone do
 not establish that the linked library transmits the requested load options.
 
-Header search order combined two incompatible API revisions. This was a host build failure, not a stock-verifier rejection or evidence that field permissions were sufficient. [October 5 audit](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/u-imports/IMPORT-WALL-20261005.md), [a90d276f](https://github.com/eunomia-bpf/ebpfos/commit/a90d276f).
+Header search order combined two incompatible API revisions. This was a host build failure, not a stock-verifier rejection or evidence that field permissions were sufficient. [October 5 audit](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/archive/experiments/u-imports/IMPORT-WALL-20261005.md), [a90d276f](https://github.com/eunomia-bpf/ebpfos/commit/a90d276f).
 
 ## Options and trade-offs
 
-Using host defaults reduces setup effort but loses the actual API identity. Selecting the input kernel’s tool UAPI headers repairs the observed mismatch with little orchestration work. Changing the kernel interface to match the host is larger work and changes the experiment. Rebuilding unchanged guest objects supplies no benefit. No Linux semantics, stock-verifier acceptance or runtime performance changed; native registration itself is retired in today’s design. [October 5 audit](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/u-imports/IMPORT-WALL-20261005.md), [a90d276f](https://github.com/eunomia-bpf/ebpfos/commit/a90d276f).
+Using host defaults reduces setup effort but loses the actual API identity. Selecting the input kernel’s tool UAPI headers repairs the observed mismatch with little orchestration work. Changing the kernel interface to match the host is larger work and changes the experiment. Rebuilding unchanged guest objects supplies no benefit. No Linux semantics, stock-verifier acceptance or runtime performance changed; native registration itself is retired in today’s design. [October 5 audit](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/archive/experiments/u-imports/IMPORT-WALL-20261005.md), [a90d276f](https://github.com/eunomia-bpf/ebpfos/commit/a90d276f).
 
 ## Decision and rule location
 
-The historical build script selected pinned tool UAPI headers. [AGENTS.md](../../AGENTS.md) owns honest tool identities; [design compilation](../../docs/design.md) requires actual compiled closure, rather than native permission expansion. The build defect is fixed in its historical scope. [October 5 audit](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/u-imports/IMPORT-WALL-20261005.md), [a90d276f](https://github.com/eunomia-bpf/ebpfos/commit/a90d276f).
+The historical build script selected pinned tool UAPI headers. [AGENTS.md](../../AGENTS.md) owns honest tool identities; [design compilation](../../docs/design.md) requires actual compiled closure, rather than native permission expansion. The build defect is fixed in its historical scope. [October 5 audit](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/archive/experiments/u-imports/IMPORT-WALL-20261005.md), [a90d276f](https://github.com/eunomia-bpf/ebpfos/commit/a90d276f).
 
 ## Notice it early
 
-For an unknown API struct, inspect the compiler’s include search and resolved header before diagnosing the kernel. Keep the build error and identify the headers actually used. [October 5 audit](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/experiments/u-imports/IMPORT-WALL-20261005.md), [a90d276f](https://github.com/eunomia-bpf/ebpfos/commit/a90d276f).
+For an unknown API struct, inspect the compiler’s include search and resolved header before diagnosing the kernel. Keep the build error and identify the headers actually used. [October 5 audit](https://github.com/eunomia-bpf/ebpfos/blob/85e2410a/archive/experiments/u-imports/IMPORT-WALL-20261005.md), [a90d276f](https://github.com/eunomia-bpf/ebpfos/commit/a90d276f).
 
 ## Raw capability UAPI retains a sparse annotation, 2026-10-16
 
-The [PP delegated-view pair/CSVs](../../experiments/pp-process-versions/delegated-analysis.md)
+The [PP delegated-view pair/CSVs](../archive/experiments/pp-process-versions/delegated-analysis.md)
 first stops building its C++ supervisor because raw `linux/capability.h`
 contains `__user`, unlike the installed userspace header used by the C worker.
 The actual compiler stream is retained in

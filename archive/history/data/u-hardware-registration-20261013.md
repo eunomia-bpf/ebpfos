@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-hardware-registration-20261013`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/hardware-registration-20261013.md](../../../experiments/u-imports/hardware-registration-20261013.md):
+From [archive/experiments/u-imports/hardware-registration-20261013.md](../../archive/experiments/u-imports/hardware-registration-20261013.md):
 
 > Raw: `results/u-hardware-registration-20261013/`; six key records.
 > No execution differential, new KOperation or annotation; annotations +0 / total1.

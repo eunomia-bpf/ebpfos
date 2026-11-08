@@ -5,7 +5,7 @@ Reviewed 2026-10-10 from `results/sc-field-effects-20261007.tar.gz`; named run d
 ## Scope
 
 Retained sc field effects 20261007 experiment output.
-Original experiment context: [2026-10-10-sc-static-calls-rounds.md](../../../docs/history/2026-10-10-sc-static-calls-rounds.md), [FIELD-EFFECTS.md](../../../experiments/sc-static-calls/FIELD-EFFECTS.md).
+Original experiment context: [2026-10-10-sc-static-calls-rounds.md](../../../docs/history/2026-10-10-sc-static-calls-rounds.md), [FIELD-EFFECTS.md](../../archive/experiments/sc-static-calls/FIELD-EFFECTS.md).
 
 Recorded invocation/tool observation (`sc-field-effects-20261007/static-controls/__SCK__open-rejection.log`):
 

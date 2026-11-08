@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-busybox-rseq-entry-20261014-06`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/rseq-entry/analysis.md](../../../experiments/rt-component-runtime/rseq-entry/analysis.md):
+From [archive/experiments/rt-component-runtime/rseq-entry/analysis.md](../../archive/experiments/rt-component-runtime/rseq-entry/analysis.md):
 
 > The final differential is `results/rt-busybox-rseq-entry-20261014-06/`.
 > It executes original `__x64_sys_rseq` through a compiled entry on actual

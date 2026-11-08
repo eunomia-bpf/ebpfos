@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-key-assembly-20261012.tar.gz`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/KEY-ASSEMBLY-EFFECTS-20261012.md](../../../experiments/sc-static-calls/KEY-ASSEMBLY-EFFECTS-20261012.md):
+From [archive/experiments/sc-static-calls/KEY-ASSEMBLY-EFFECTS-20261012.md](../../archive/experiments/sc-static-calls/KEY-ASSEMBLY-EFFECTS-20261012.md):
 
 > Paired checks on eleven canonical APIC source functions produce identical
 > read/write rows: both bindings remain open. This repairs source-effect safety;

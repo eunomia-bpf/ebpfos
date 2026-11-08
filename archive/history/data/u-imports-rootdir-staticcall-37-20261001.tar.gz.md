@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-imports-rootdir-staticcall-37-20261001.tar.g
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/P-SCOPED-COMPILE-IN.md](../../../experiments/u-imports/P-SCOPED-COMPILE-IN.md):
+From [archive/experiments/u-imports/P-SCOPED-COMPILE-IN.md](../../archive/experiments/u-imports/P-SCOPED-COMPILE-IN.md):
 
 > Input is P's 37 x86-IR codegen objects from the exact Clang 18.1.3 Kbuild
 > at `results/p-planner-20261001/build/`. This trial compiles reachable C

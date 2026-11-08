@@ -33,5 +33,5 @@ instruction selection, register allocation, frame lowering and object writer.
 It is not bytecode postprocessing, a new verifier or a new JIT. LLVM's 512-byte
 frame check and the kernel verifier's complete stack/call-chain checks remain.
 Successful emission alone establishes no admission, execution or performance.
-The [scheduler check](../../experiments/sch-file-link/frame-packing-20261016/analysis.md)
+The [scheduler check](../../archive/experiments/sch-file-link/frame-packing-20261016/analysis.md)
 records actual outcomes and the remaining caller/closure obligations.

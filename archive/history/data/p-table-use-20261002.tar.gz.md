@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-table-use-20261002.tar.gz`. Run date 2026-10
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/p-planner/entry-table-use.md](../../../experiments/p-planner/entry-table-use.md):
+From [archive/experiments/p-planner/entry-table-use.md](../../archive/experiments/p-planner/entry-table-use.md):
 
 > Raw plugin, LLVM IR, inventories, compiler identity, replay log and planner
 > output are under `results/p-table-use-20261002/`. The pass sees only direct

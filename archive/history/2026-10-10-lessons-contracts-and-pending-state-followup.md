@@ -82,7 +82,7 @@ The assembly [report](../../experiments/p-asm-files/BATCH.md) and
 [CSV](../../experiments/p-asm-files/assembly-inputs-20261010.csv) retain a separate
 restored-object family with 1,024 native/BPF KVM matches and stock load at 117
 processed instructions; no restored canonical Linux body executes. The
-[SC source-contract report/CSV](../../experiments/sc-static-calls/CORE-TYPE-FLOW-20261010.md)
+[SC source-contract report/CSV](../archive/experiments/sc-static-calls/CORE-TYPE-FLOW-20261010.md)
 retains the actual firmware identities and unknown effects rather than guessing
 a producer set. The [one-visit](../experiments/proto/archive/native-abi/bpf-record-pointer-nonnull/README.md)
 and [bound-40](../experiments/proto/archive/loops/bpf-loop-record-nonnull-work/README.md)

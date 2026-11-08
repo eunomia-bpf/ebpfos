@@ -37,4 +37,4 @@ Remaining first stops in the class are published per root. Core __schedule still
 
 After72a0afe16 was pushed, full archive readback matched all11399 files/2350681833 uncompressed bytes. No active reader remained; the completed tree was retired. Zero U build trees remain. [Retirement](retirement.csv).
 
-Retirement October17: after this analysis/extract and the loaded-storage follow-up were pushed, its raw result directory (including the earlier build archive) was removed under the shared-disk instruction. Historical counts above remain; deleted serials cannot be replayed. The follow-up preserves its own selected source/tools and checked archive. [Deletion counts](../../../../experiments/u-imports/loaded-storage-calls-20261017/retirement.csv).
+Retirement October17: after this analysis/extract and the loaded-storage follow-up were pushed, its raw result directory (including the earlier build archive) was removed under the shared-disk instruction. Historical counts above remain; deleted serials cannot be replayed. The follow-up preserves its own selected source/tools and checked archive. [Deletion counts](../loaded-storage-calls-20261017/retirement.csv).

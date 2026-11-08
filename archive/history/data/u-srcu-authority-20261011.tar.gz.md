@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-srcu-authority-20261011.tar.gz`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/srcu-authority-20261011.md](../../../experiments/u-imports/srcu-authority-20261011.md):
+From [archive/experiments/u-imports/srcu-authority-20261011.md](../../archive/experiments/u-imports/srcu-authority-20261011.md):
 
 > Raw **`results/u-srcu-authority-20261011/`** is compressed and retained;
 > runner selects only the touched canonical body.

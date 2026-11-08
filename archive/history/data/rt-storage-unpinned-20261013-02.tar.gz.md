@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-storage-unpinned-20261013-02.tar.gz`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/owned-storage-analysis.md](../../../experiments/rt-component-runtime/owned-storage-analysis.md):
+From [archive/experiments/rt-component-runtime/owned-storage-analysis.md](../../archive/experiments/rt-component-runtime/owned-storage-analysis.md):
 
 > The no-reference control closes
 > the current entry after a real completed accounting update, removes its journal

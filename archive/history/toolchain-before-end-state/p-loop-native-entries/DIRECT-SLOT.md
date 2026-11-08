@@ -59,7 +59,7 @@ image/compiler identities accompany the run. No image or large IR copy is
 stored in `results/`.
 
 ```sh
-python3 experiments/p-planner/loop-steps/run-direct-slot.py \
+python3 archive/experiments/p-planner/loop-steps/run-direct-slot.py \
   .build/p-loop-kernel results/p-loop-direct-slot-20261005
 ```
 

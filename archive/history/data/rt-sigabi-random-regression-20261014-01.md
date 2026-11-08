@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-sigabi-random-regression-20261014-01`. Run 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/sigabi-analysis.md](../../../experiments/rt-component-runtime/native-entry/sigabi-analysis.md):
+From [archive/experiments/rt-component-runtime/native-entry/sigabi-analysis.md](../../archive/experiments/rt-component-runtime/native-entry/sigabi-analysis.md):
 
 > The fresh preceding run, `results/rt-sigabi-random-regression-20261014-01/`,
 > executes the earlier native-import candidate controls and all five preceding

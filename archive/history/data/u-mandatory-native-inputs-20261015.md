@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-mandatory-native-inputs-20261015`. Run date 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/unreachable-exits-20261015/analysis.md](../../../experiments/u-imports/unreachable-exits-20261015/analysis.md):
+From [archive/experiments/u-imports/unreachable-exits-20261015/analysis.md](../../archive/experiments/u-imports/unreachable-exits-20261015/analysis.md):
 
 > Raw evidence is retained under `results/u-unreachable-exits-20261015/`:
 > `scope-*` triplets, commands and serial output, both `fixture-*` guest archives,

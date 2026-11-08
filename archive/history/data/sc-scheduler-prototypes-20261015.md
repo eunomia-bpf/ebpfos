@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-scheduler-prototypes-20261015`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/SCHEDULER-PROBES-20261015.md](../../../experiments/sc-static-calls/SCHEDULER-PROBES-20261015.md):
+From [archive/experiments/sc-static-calls/SCHEDULER-PROBES-20261015.md](../../archive/experiments/sc-static-calls/SCHEDULER-PROBES-20261015.md):
 
 > Counts,
 > every selected site,
@@ -21,9 +21,9 @@ Observed results (source statements, including failed attempts):
 - `sc-scheduler-prototypes-20261015/whitespace-audit.json.gz`: corrected_checks[0].whitespace_errors=false
 - `sc-scheduler-prototypes-20261015/whitespace-audit.json.gz`: corrected_checks[1].whitespace_errors=false
 - `sc-scheduler-prototypes-20261015/whitespace-audit.json.gz`: corrected_checks[2].whitespace_errors=false
-- `sc-scheduler-prototypes-20261015/publication.json.gz`: staged.experiments/sc-static-calls/SCHEDULER-PROBES-20261015-counts.csv.mode=100644
-- `sc-scheduler-prototypes-20261015/publication.json.gz`: staged.experiments/sc-static-calls/SCHEDULER-PROBES-20261015-counts.csv.oid=b92b5aae6c03dbe29e4d958d5e8d4a2f35f8ec02
-- `sc-scheduler-prototypes-20261015/publication.json.gz`: staged.experiments/sc-static-calls/SCHEDULER-PROBES-20261015-counts.csv.sha256=d4ad86b74e4d8bb3ea35b3901f44a863d3b328d8283961f0c624711326bca90f
+- `sc-scheduler-prototypes-20261015/publication.json.gz`: staged.archive/experiments/sc-static-calls/SCHEDULER-PROBES-20261015-counts.csv.mode=100644
+- `sc-scheduler-prototypes-20261015/publication.json.gz`: staged.archive/experiments/sc-static-calls/SCHEDULER-PROBES-20261015-counts.csv.oid=b92b5aae6c03dbe29e4d958d5e8d4a2f35f8ec02
+- `sc-scheduler-prototypes-20261015/publication.json.gz`: staged.archive/experiments/sc-static-calls/SCHEDULER-PROBES-20261015-counts.csv.sha256=d4ad86b74e4d8bb3ea35b3901f44a863d3b328d8283961f0c624711326bca90f
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 

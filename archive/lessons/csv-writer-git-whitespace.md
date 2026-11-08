@@ -40,9 +40,9 @@ committed analysis cites that run and its adjacent CSV.
 
 The pre-October lessons lane encountered the same default on 2026-10-10 while publishing its [940-path reading register](../history/before-2026-10-reading.md). Git flagged 941 CSV lines, including the header; explicit LF reduced 182,386 bytes to 181,445 with identical parsed records. The compressed diagnostic linked from that coverage analysis preserves the host publication failure. No experiment or Linux output changed.
 
-The SC [core prototype check](../../experiments/sc-static-calls/effect-prerequisites.md) repeated this default in `csv.writer`: all 55 lines failed the staged whitespace check. Re-emitting with an explicit LF terminator preserved all 55 parsed records, including the header. `results/sc-core-prototype-20261010.tar.gz` retains the original CSV, the reproduced Git diagnostic and the parsed-record comparison in `checks.json`. The 54 compiler comparison verdicts remain unchanged; this is a publication repair, with no admission or execution gain.
+The SC [core prototype check](../archive/experiments/sc-static-calls/effect-prerequisites.md) repeated this default in `csv.writer`: all 55 lines failed the staged whitespace check. Re-emitting with an explicit LF terminator preserved all 55 parsed records, including the header. `results/sc-core-prototype-20261010.tar.gz` retains the original CSV, the reproduced Git diagnostic and the parsed-record comparison in `checks.json`. The 54 compiler comparison verdicts remain unchanged; this is a publication repair, with no admission or execution gain.
 
-The [callback read-alternatives extract](../../experiments/sc-static-calls/READ-ALTERNATIVES-20261010.md)
+The [callback read-alternatives extract](../archive/experiments/sc-static-calls/READ-ALTERNATIVES-20261010.md)
 repeated the default on seven lines. LF preserves all parsed records;
 `results/sc-read-alternatives-20261010.tar.gz` retains `csv-first-crlf.csv`,
 the reproduced `csv-whitespace.log` and the comparison in `csv-publication.json`.
@@ -62,7 +62,7 @@ stopped publication; LF normalization preserves all parsed fields. Raw
 
 ## Root cause
 
-The SC [private writing-helper extract](../../experiments/sc-static-calls/PRIVATE-WRITER-EFFECTS-20261010.md)
+The SC [private writing-helper extract](../archive/experiments/sc-static-calls/PRIVATE-WRITER-EFFECTS-20261010.md)
 repeated the default `csv.writer` terminator. The staged whitespace check
 stopped the commit; an explicit LF terminator preserved all 624 parsed
 records. `results/sc-lifted-source-20261010.tar.gz` retains the original CSV,
@@ -141,7 +141,7 @@ The CPU step again emitted default CRLF. Its pre-commit whitespace guard
 stopped the dependent commit; no new parent commit was pushed by that failed
 attempt. `results/u-percpu-symbols-20261011/csv-whitespace-before.log.gz`
 retains the diagnostics. Explicit LF records pass the final guard without
-changing parsed verdicts or execution. [Analysis/CSVs](../../experiments/u-imports/percpu-symbols-20261011.md).
+changing parsed verdicts or execution. [Analysis/CSVs](../archive/experiments/u-imports/percpu-symbols-20261011.md).
 The retained report writer now sets its record terminator explicitly.
 
 The October 11 [P trap-context extract](../../experiments/p-asm-files/BATCH.md)
@@ -164,7 +164,7 @@ the diagnostic. Initial files and the failed staged check remain in
 The failed check stopped the dependent commit; compiler and KVM results did
 not change during the format repair.
 
-The [callback-result extract/CSV](../../experiments/sc-static-calls/CALLBACK-RESULTS-20261013.md)
+The [callback-result extract/CSV](../archive/experiments/sc-static-calls/CALLBACK-RESULTS-20261013.md)
 repeats default CRLF on October 13: the temporary commit index's whitespace
 check refuses all 126 lines. Explicit LF preserves parsed fields; the retry
 passes. `results/sc-callback-results-20261013/csv-newline-publication-refusal.log.gz`
@@ -172,7 +172,7 @@ retains the refusal. This changes publication formatting, not compiler results.
 
 P's October 13 [fixed native scalar effects/CSV](../../experiments/p-asm-files/native-scalar-effects-20261013.md) repeats the default CSV terminator: all 74 CRLF records fail the private-index whitespace check. Explicit LF endings preserve every parsed record. `results/p-native-scalar-effects-20261013/csv-initial.gz` and `csv-whitespace-failure.log.gz` retain the original extract and reproduced diagnostic; no measurement changes.
 
-The [discarded-addressability extract/CSV](../../experiments/sc-static-calls/DISCARDED-ADDRESSABILITY-20261013.md)
+The [discarded-addressability extract/CSV](../archive/experiments/sc-static-calls/DISCARDED-ADDRESSABILITY-20261013.md)
 again uses default CRLF. The private commit index rejects all 18 lines before
 commit or shared-index installation. LF normalization preserves every parsed
 field; the compressed raw retains the original CSV, diagnostic and equality
@@ -182,7 +182,7 @@ V's [October 14 outlined-byte report/CSV](../../experiments/v-verifier/OUTLINED-
 
 V’s [checked direct-pointer report/CSV](../../experiments/v-verifier/NATIVE-PERMUTED-PACKETS-20261014.md) repeats the default terminator on October 14: the staged whitespace check returns 2 and stops the commit. Explicit LF preserves all 92 parsed data rows, reducing 20,249 to 20,156 bytes. `results/v-native-permuted-packets-20261014/publication/` retains the reconstructed initial format, reproduced no-index refusal (return 3) and parsed-value proof; compiler/KVM outcomes do not change.
 
-SC's [October 14 descriptor-read extract/CSV](../../experiments/sc-static-calls/NATIVE-DESCRIPTOR-READS-20261014.md)
+SC's [October 14 descriptor-read extract/CSV](../archive/experiments/sc-static-calls/NATIVE-DESCRIPTOR-READS-20261014.md)
 repeats CRLF on126 records. The private-index check stops publication;
 explicit LF preserves every parsed field. `publication-first.csv`,
 `publication-first-check.log` and `csv-normalization.json` remain in
@@ -193,7 +193,7 @@ WK’s [typed linked-scheduler readback/CSVs](../history/wk-runs/wk-runtime-prog
 
 The [October15 constant/packet check](../../experiments/p-asm-files/constant-packets-20261015.md) repeats the default CSV CRLF refusal during isolated commit preflight. Six key CSVs are normalized to LF before publication; compilation and guest products stay unchanged. Raw: results/p-constant-packet-20261015/publication-crlf-preflight.log.gz.
 
-SC’s [current-frontier readback](../../experiments/sc-static-calls/CURRENT-FRONTIER-20261016.md) repeated the default CSV terminator on October16. The private-index whitespace check stopped publication before updating HEAD. Explicit LF emission preserves all7 parsed records across both extracts; the actual failed check, initial CSVs and parsed-record comparison remain in `results/sc-current-frontier-20261016/`. No compiler or execution outcome changes.
+SC’s [current-frontier readback](../archive/experiments/sc-static-calls/CURRENT-FRONTIER-20261016.md) repeated the default CSV terminator on October16. The private-index whitespace check stopped publication before updating HEAD. Explicit LF emission preserves all7 parsed records across both extracts; the actual failed check, initial CSVs and parsed-record comparison remain in `results/sc-current-frontier-20261016/`. No compiler or execution outcome changes.
 
 
 The [October17 native source-context contracts/CSVs](../experiments/p-asm-files/native-context-contracts-20261017/analysis.md) repeat default CSV CRLF. The private staged whitespace check stops before commit. Normalize the extracts to LF and compare every parsed CSV cell before retrying;the original publication refusal and equality control remain under results/p-native-context-20261017/. Execution verdicts do not change.
@@ -205,4 +205,4 @@ WK cold-horizon preparation recurred on2026-10-17:two ad-hoc CSV writers used th
 
 The October20 [compiler coverage extract](../experiments/p-asm-files/pointer-contracts-20261020/analysis.md) repeats the whitespace refusal even with explicit LF terminators: a display label ending in an empty failure message leaves a space at the end of an unquoted CSV row. Trim display-cell suffixes before writing; keep the untouched diagnostic text in raw results. This changes no parsed count or verifier verdict.
 
-VERIFIER's [program-context report](../../experiments/pctx-program-context/analysis.md) repeated the default-writer trap in its final appended result row. The private-index whitespace check stopped before commit and preserved foreign staging. The final CSV uses LF record endings; unit, KVM and compiler outcomes remain those already recorded.
+VERIFIER's [program-context report](../archive/experiments/pctx-program-context/analysis.md) repeated the default-writer trap in its final appended result row. The private-index whitespace check stopped before commit and preserved foreign staging. The final CSV uses LF record endings; unit, KVM and compiler outcomes remain those already recorded.

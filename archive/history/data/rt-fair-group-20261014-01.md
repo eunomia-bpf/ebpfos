@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-fair-group-20261014-01`. Run date 2026-10-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/fair-group-analysis.md](../../../experiments/rt-component-runtime/fair-group-analysis.md):
+From [archive/experiments/rt-component-runtime/fair-group-analysis.md](../../archive/experiments/rt-component-runtime/fair-group-analysis.md):
 
 > `results/rt-fair-group-20261014-01/` stops before any guest: the separately
 > emitted provider and caller disagree on the enclosing runqueue's type version.

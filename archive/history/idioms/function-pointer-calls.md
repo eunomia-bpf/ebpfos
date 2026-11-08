@@ -2,10 +2,10 @@
 
 The C++ LLVM pass in `tools/componentizer/indirect_calls/lower.h` implements
 closed-set dispatch using the nominal source BTF record/member and the value
-flow shared with static-call discovery. [Canonical discovery](../../../experiments/sc-static-calls/INDIRECT.md)
+flow shared with static-call discovery. [Canonical discovery](../../archive/experiments/sc-static-calls/INDIRECT.md)
 finds 23 closed non-field flows, including 19 private callback parameter calls.
 No canonical field set is closed yet.
-[The ops-table closure test](../../../experiments/sc-static-calls/OPS-CLOSURE-TEST.md)
+[The ops-table closure test](../../archive/experiments/sc-static-calls/OPS-CLOSURE-TEST.md)
 is a synthetic compiler test with separate native/eBPF KVM runs.
 
 For each field, initializers and every attributed store contribute possible

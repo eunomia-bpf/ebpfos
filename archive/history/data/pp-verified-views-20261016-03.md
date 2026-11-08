@@ -8,13 +8,13 @@ No explicit invocation was recovered from the selected text; the existing analys
 
 Observed results (source statements, including failed attempts):
 
-- `pp-verified-views-20261016-03/manager-controls-build.log.gz`: /workspaces/repository/experiments/pp-process-versions/manager_controls.cpp:14:11: error: no matching function for call to 'libbpf_register_prog_handler'
+- `pp-verified-views-20261016-03/manager-controls-build.log.gz`: /workspaces/repository/archive/experiments/pp-process-versions/manager_controls.cpp:14:11: error: no matching function for call to 'libbpf_register_prog_handler'
 - `pp-verified-views-20261016-03/module-disassembly.log.gz`: 9a9: R_X86_64_PLT32	__stack_chk_fail-0x4
 - `pp-verified-views-20261016-03/wrong-return-bytecode.log.gz`: {"argv": ["llvm-objdump-18", "-dr", "/workspaces/repository/.build/pp-verified-views-20261016/wrong-return.o"], "rc": 0}
 - `pp-verified-views-20261016-03/wrong-return-bytecode.log.gz`: /workspaces/repository/.build/pp-verified-views-20261016/wrong-return.o:	file format elf64-bpf
-- `pp-verified-views-20261016-03/manager-raw-build.log.gz`: {"argv": ["clang-18", "-target", "bpf", "-g", "-O2", "-I", "/workspaces/repository/kernel/tools/lib", "-I", "/usr/include/x86_64-linux-gnu", "-DPP_MANAGER_SECTION=\"raw_tp/sys_enter\"", "-c", "/workspaces/repository/experiments/pp-process-versions/view_manager.bpf.c", "-o", "/workspaces/repository/.build/pp-verified-views-20261016/view-manager-raw.o"], "rc": 0}
+- `pp-verified-views-20261016-03/manager-raw-build.log.gz`: {"argv": ["clang-18", "-target", "bpf", "-g", "-O2", "-I", "/workspaces/repository/kernel/tools/lib", "-I", "/usr/include/x86_64-linux-gnu", "-DPP_MANAGER_SECTION=\"raw_tp/sys_enter\"", "-c", "/workspaces/repository/archive/experiments/pp-process-versions/view_manager.bpf.c", "-o", "/workspaces/repository/.build/pp-verified-views-20261016/view-manager-raw.o"], "rc": 0}
 - `pp-verified-views-20261016-03/owner-disassembly.log.gz`: 65b: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `pp-verified-views-20261016-03/failure.log.gz`: RuntimeError: manager-controls-build: /workspaces/repository/experiments/pp-process-versions/manager_controls.cpp:14:11: error: no matching function for call to 'libbpf_register_prog_handler'
+- `pp-verified-views-20261016-03/failure.log.gz`: RuntimeError: manager-controls-build: /workspaces/repository/archive/experiments/pp-process-versions/manager_controls.cpp:14:11: error: no matching function for call to 'libbpf_register_prog_handler'
 - `pp-verified-views-20261016-03/failure.log.gz`: 1 error generated.
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

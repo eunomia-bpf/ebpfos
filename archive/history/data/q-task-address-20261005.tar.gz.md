@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/q-task-address-20261005.tar.gz`. Run date 2026
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/p-planner/kop-pointer-tags/task-address/README.md](../../../experiments/p-planner/kop-pointer-tags/task-address/README.md):
+From [archive/experiments/p-planner/kop-pointer-tags/task-address/README.md](../../archive/experiments/p-planner/kop-pointer-tags/task-address/README.md):
 
 > Final raw execution evidence is under
 > `results/q-task-address-20261005/fixture-kvm-final/`; the plugin SHA-256 is
@@ -19,7 +19,8 @@ From [experiments/p-planner/kop-pointer-tags/task-address/README.md](../../../ex
 Recorded command/input/tool observations:
 
 - `q-task-address-20261005/fixture-kvm/guest.log`: Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #3 SMP PREEMPT Mon Oct  5 01:16:38 UTC 2026
-- `q-task-address-20261005/fixture-kvm/guest-info-failure.log`: Booting from ROM...Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #3 SMP PREEMPT Mon Oct  5 01:16:38 UTC 2026
+- `q-task-address-20261005/fixture-kvm/guest-info-failure.log`: Booting from ROM...
+Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #3 SMP PREEMPT Mon Oct  5 01:16:38 UTC 2026
 - `q-task-address-20261005/canonical-replay/guests/0/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT Sun Oct  4 06:28:18 UTC 2026
 
 Observed results (source statements, including failed attempts):

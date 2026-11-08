@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-process-tables-20261016-01`. Run date 2026-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/process-analysis.md](../../../experiments/pp-process-versions/process-analysis.md):
+From [archive/experiments/pp-process-versions/process-analysis.md](../../archive/experiments/pp-process-versions/process-analysis.md):
 
 > Raw: `results/pp-process-tables-20261016-01/`.
 > Phases, outcomes,

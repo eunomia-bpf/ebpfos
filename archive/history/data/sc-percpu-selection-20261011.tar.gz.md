@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-percpu-selection-20261011.tar.gz`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/CPU-SELECTION-20261011.md](../../../experiments/sc-static-calls/CPU-SELECTION-20261011.md):
+From [archive/experiments/sc-static-calls/CPU-SELECTION-20261011.md](../../archive/experiments/sc-static-calls/CPU-SELECTION-20261011.md):
 
 > Key data. Raw:
 > `results/sc-percpu-selection-20261011/`, retained as

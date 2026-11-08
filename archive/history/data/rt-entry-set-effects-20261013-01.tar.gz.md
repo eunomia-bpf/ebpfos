@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-entry-set-effects-20261013-01.tar.gz`. Run 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/entry-set-effects-analysis.md](../../../experiments/rt-component-runtime/entry-set-effects-analysis.md):
+From [archive/experiments/rt-component-runtime/entry-set-effects-analysis.md](../../archive/experiments/rt-component-runtime/entry-set-effects-analysis.md):
 
 > results/rt-entry-set-effects-20261013-01
 > uses the protected interface. It first loads, journals and publishes both

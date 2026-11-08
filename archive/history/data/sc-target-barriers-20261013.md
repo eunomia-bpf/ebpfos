@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-target-barriers-20261013`. Run date 2026-10
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/TARGET-BARRIERS-20261013.md](../../../experiments/sc-static-calls/TARGET-BARRIERS-20261013.md):
+From [archive/experiments/sc-static-calls/TARGET-BARRIERS-20261013.md](../../archive/experiments/sc-static-calls/TARGET-BARRIERS-20261013.md):
 
 > Raw readback: `results/sc-target-barriers-20261013/` (compressed), reading
 > `results/wk-20261013T025513Z/` without copying canonical inputs.

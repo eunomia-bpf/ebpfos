@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-publication-image-20261017-01`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-Experiment context and CSV data: [experiments/pp-process-versions/publication-analysis.md](../../../experiments/pp-process-versions/publication-analysis.md).
+Experiment context and CSV data: [archive/experiments/pp-process-versions/publication-analysis.md](../../archive/experiments/pp-process-versions/publication-analysis.md).
 
 No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.
 

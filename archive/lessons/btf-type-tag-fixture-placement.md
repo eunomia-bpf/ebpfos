@@ -1,6 +1,6 @@
 # A misplaced pointer-tag attribute made the recovery fixture test no tag
 
-The [October26 E result-contract controls/CSVs](../../experiments/u-imports/loop-results-20261026/analysis.md)
+The [October26 E result-contract controls/CSVs](../archive/experiments/u-imports/loop-results-20261026/analysis.md)
 repeat this with a typedef: placing btf_type_tag after the pointer emits no
 type annotation, on either the initial native target or BPF target. The expected
 exclusion therefore fails and is not counted as coverage. Putting the attribute

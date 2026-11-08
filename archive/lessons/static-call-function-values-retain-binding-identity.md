@@ -11,7 +11,7 @@ mutable target are separate facts.
 On 2026-10-10 [e04638c33](https://github.com/eunomia-bpf/ebpfos/commit/e04638c33)
 published SC's C++ reference translation and controls inside LS's mixed
 staged-file commit. Publication is not LS execution of SC's tests. The
-[producer analysis and CSV](../../experiments/sc-static-calls/BINDING-VALUES-20261010.md)
+[producer analysis and CSV](../archive/experiments/sc-static-calls/BINDING-VALUES-20261010.md)
 retain eight materialized source bodies and three rewritten bindings: APIC
 read, scheduler switch and page allocation. Nine direct uses, one updater
 operand and two initializer references translate. Four selected dependency
@@ -24,7 +24,7 @@ selections xor/add/xor change callers and forwarding bodies while preserving
 entry identity. Two BPF entries each emit one direct call and no CALLX; they
 are not loaded. Incomplete/unpermitted selections refuse. LLVM 18.1.3 is
 recorded; raw is `results/sc-binding-values-20261010.tar.gz`.
-[Controls and evidence members](../../experiments/sc-static-calls/BINDING-VALUES-20261010.md).
+[Controls and evidence members](../archive/experiments/sc-static-calls/BINDING-VALUES-20261010.md).
 
 ## Root cause
 
@@ -71,7 +71,7 @@ Inspect all uses of the source function, including constants, returned values
 and updater operands. Test two bindings choosing one target, then change one
 binding repeatedly. Compare dependency graphs as well as emitted calls;
 removing a trampoline name does not establish a closed compiled target set.
-[Scoped observations](../../experiments/sc-static-calls/binding-values-20261010.csv).
+[Scoped observations](../archive/experiments/sc-static-calls/binding-values-20261010.csv).
 
 ## Related lessons
 

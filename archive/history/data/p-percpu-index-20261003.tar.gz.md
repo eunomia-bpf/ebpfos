@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-percpu-index-20261003.tar.gz`. Run date 2026
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/p-planner/BUSYBOX-PERCPU-INDEX.md](../../../experiments/p-planner/BUSYBOX-PERCPU-INDEX.md):
+From [archive/experiments/p-planner/BUSYBOX-PERCPU-INDEX.md](../../archive/experiments/p-planner/BUSYBOX-PERCPU-INDEX.md):
 
 > A paired, complete 993-function run used the same LLVM 18.1.3 linked IR and Linux 7.1.8 KVM image in both arms (image SHA-256 `1ace4c65b32ad5b0f781524ec9af8dea70dc4d1945145c9669e1d0a3b28b172e`). The frozen control uses machine imports at `c0ee2314`; the candidate adds this rule. Both arms use the same P KOperation pass, ABI pass, entry-root pass, closure, and synthetic `syscall` load probe. Raw inputs, per-function coverage, verifier logs and QEMU exit codes: `results/p-percpu-index-20261003/full/`. All six guest batches reached `F_GUEST_END` with QEMU exit code 0.
 

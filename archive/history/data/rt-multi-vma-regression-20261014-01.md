@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-multi-vma-regression-20261014-01`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/multi-analysis.md](../../../experiments/rt-component-runtime/native-entry/multi-analysis.md):
+From [archive/experiments/rt-component-runtime/native-entry/multi-analysis.md](../../archive/experiments/rt-component-runtime/native-entry/multi-analysis.md):
 
 > `results/rt-multi-vma-regression-20261014-01/` freshly runs the standalone
 > eight-entry group with the final common manager/adapter/controller sources.

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-integrated-20261016-04`. Run date 2026-10-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/integrated-analysis.md](../../../experiments/pp-process-versions/integrated-analysis.md):
+From [archive/experiments/pp-process-versions/integrated-analysis.md](../../archive/experiments/pp-process-versions/integrated-analysis.md):
 
 > Shared runtime,
 > process calls,

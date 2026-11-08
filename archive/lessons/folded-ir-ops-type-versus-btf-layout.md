@@ -29,7 +29,7 @@ Missing or ambiguous variables and mismatched layouts retain numeric slots.
 The host regression gives that real variable a misleading LLVM struct name;
 its fields remain `setup_irq`, `release_irq` and `setup_timer`. This names
 holders; it grants no callback argument authority or publication permission.
-[RT analysis](../experiments/rt-component-runtime/module-8250/analysis.md)
+[RT analysis](../archive/experiments/rt-component-runtime/module-8250/analysis.md)
 cites the interrupted initial output and final plan. The KVM part independently
 tests unpublished candidate cleanup, not source execution through these slots.
 

@@ -1,6 +1,6 @@
 # BTF fields append to the last record
 
-SC's [selected-container analysis/CSV](../../experiments/sc-static-calls/SELECTED-CONTAINERS-20261011.md)
+SC's [selected-container analysis/CSV](../archive/experiments/sc-static-calls/SELECTED-CONTAINERS-20261011.md)
 first created two structs and then added their fields in a loop. The positive
 compiler control failed: the first struct had no members. `btf__add_field`
 takes no destination ID; [libbpf's implementation](../../kernel/tools/lib/bpf/btf.c:2640)
@@ -15,7 +15,7 @@ The API requirement belongs in the construction code, not a runtime check.
 
 ## Finish variants before indexing their BTF
 
-The [October 14 ops-address controls/CSV](../../experiments/sc-static-calls/NATIVE-GLOBAL-IDENTITIES-20261014.md)
+The [October 14 ops-address controls/CSV](../archive/experiments/sc-static-calls/NATIVE-GLOBAL-IDENTITIES-20261014.md)
 initially append a duplicate VAR after `ImageTypes` has cached its name index.
 The duplicate refusal control fails because that index still reports one VAR.
 A second failed control edits a pointer returned by `btf__type_by_id` around
@@ -28,7 +28,7 @@ Failed logs and corrected constructors remain in
 `results/sc-native-global-identities-20261014/evidence.tar.gz`. These are host
 API facts; the three separate KVM caller loads all refuse.
 
-The [native-parent controls/CSV](../../experiments/sc-static-calls/PARENT-EFFECT-SPANS-20261014.md)
+The [native-parent controls/CSV](../archive/experiments/sc-static-calls/PARENT-EFFECT-SPANS-20261014.md)
 also expose an incomplete raw BTF control: its eight-byte integer is named
 `word`, so `btf__pointer_size` returns zero and the compiler rejects its ABI.
 Raw BTF carries no pointer-size header; libbpf's
@@ -37,7 +37,7 @@ integer. Retaining `unsigned long` makes both paired 16-control runs pass.
 The two failed logs and incomplete BTF files remain in the compressed evidence.
 
 
-The [October15 CPU-input controls/CSV](../../experiments/sc-static-calls/CPU-INPUT-DOMAINS-20261015.md)
+The [October15 CPU-input controls/CSV](../archive/experiments/sc-static-calls/CPU-INPUT-DOMAINS-20261015.md)
 append a FUNC to an already indexed test BTF and initially miss that formal's
 prototype. Adding its actual FUNC ID to the test name index restores the same
 lookup a fresh parse would create. An unrelated eight-byte union also cannot

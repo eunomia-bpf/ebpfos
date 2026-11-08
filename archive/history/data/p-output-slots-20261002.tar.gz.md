@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-output-slots-20261002.tar.gz`. Run date 2026
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/p-planner/entry-table-output.md](../../../experiments/p-planner/entry-table-output.md):
+From [archive/experiments/p-planner/entry-table-output.md](../../archive/experiments/p-planner/entry-table-output.md):
 
 > Raw tool output and regenerated planner artifacts are under
 > `results/p-output-slots-20261002/`. A small IR fixture confirms the probe

@@ -2,6 +2,6 @@ The completed readback of U commit `2f640e3cb1` reparses all four corrected dela
 
 The change-study rerun remains 57/100 fixes reaching verification, two direct function admissions, and three source-effects allowances among 23/103 checkable pairs, none also directly admitted. The protocol-fixture execution rows add no source-effects allowance or changed Linux execution. Raw `results/wk-change-effects-20261026/`; [study CSV](../wk-change-effects-20261026/results.csv).
 
-Livepatch, the ftrace IPMODIFY trampoline and sched_ext retain two successful KVM copies each. These load and synthetic controls add no baseline timing or workload result. Raw `results/wk-baseline-replays-20261026/` and `results/wk-sched-ext-switch-20261026/`; [baseline CSV](../../../../experiments/wk-continuation-20261026T0225/baselines.csv).
+Livepatch, the ftrace IPMODIFY trampoline and sched_ext retain two successful KVM copies each. These load and synthetic controls add no baseline timing or workload result. Raw `results/wk-baseline-replays-20261026/` and `results/wk-sched-ext-switch-20261026/`; [baseline CSV](../../wk-continuation-20261026T0225/baselines.csv).
 
 STATUS includes this completed readback only with a finished census step after its thirty-minute interval. Main tiers remain unrecorded, the whole-image run and both frozen binding comparisons remain pending, and the closed regression matrix stays unchanged. No compiler/framework change or incomplete option cohort is submitted. [Completed step CSV](results.csv).

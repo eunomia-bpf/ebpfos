@@ -25,7 +25,7 @@ they retain their exact asm and constraints in `frontier-forms.tsv`.
 `classes.tsv` ranks classes; per-provider inventory logs are under
 `results/p-kop-20261001/transitive-frontier-round8/raw/`. Inputs are U's
 `results/u-imports-live-providers-20261001/provider-compile.tsv` and P's
-`experiments/p-planner/x86-asm-table-round7.tsv`. U's handoff is a current
+`archive/experiments/p-planner/x86-asm-table-round7.tsv`. U's handoff is a current
 shared-checkout snapshot, not a committed provider contract yet.
 
 Round 11 adds one 64-bit `tzcnt` form to the ready set. The same form occurs

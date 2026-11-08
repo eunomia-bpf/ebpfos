@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-wk-binding-reports-20261010.tar.gz`. Run da
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/sc-static-calls/STATUS.md](../../../experiments/sc-static-calls/STATUS.md):
+From [archive/experiments/sc-static-calls/STATUS.md](../../archive/experiments/sc-static-calls/STATUS.md):
 
 > WK's next normal run retains `static-bindings.json.gz` and
 > `field-bindings.json.gz` from its existing C++ passes, including cache hits.

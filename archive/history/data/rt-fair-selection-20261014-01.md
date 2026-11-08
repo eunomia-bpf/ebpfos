@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-fair-selection-20261014-01`. Run date 2026-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/fair-group-analysis.md](../../../experiments/rt-component-runtime/fair-group-analysis.md):
+From [archive/experiments/rt-component-runtime/fair-group-analysis.md](../../archive/experiments/rt-component-runtime/fair-group-analysis.md):
 
 > Raw `results/rt-fair-selection-20261014-01/` retains selected units, WK
 > records, BTF layout diagnostics and host tests. The diagnostic model helper

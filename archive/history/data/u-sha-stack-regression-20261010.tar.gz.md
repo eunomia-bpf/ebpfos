@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-sha-stack-regression-20261010.tar.gz`. Run d
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/sha-source-control-20261010.md](../../../experiments/u-imports/sha-source-control-20261010.md):
+From [archive/experiments/u-imports/sha-source-control-20261010.md](../../archive/experiments/u-imports/sha-source-control-20261010.md):
 
 > Inputs: source SHA `4cad50b72725a0d308e7371245f8fd4e35743040373a3c736fffa38f540f1399`,
 > read from WK's existing compressed single-function blob; prepared BPF unit

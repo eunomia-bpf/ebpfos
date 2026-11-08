@@ -9,7 +9,7 @@ prevented the typed selection and left valid source assembly unlowered.
 The [production compiler and KVM test](../../experiments/p-compiler/c1/analysis.md)
 covers defined and external offset slots without introducing a helper call.
 
-The [October17 core/fair check](../experiments/sch-file-link/cpu-offset-joins-20261017/analysis.md)
+The [October17 core/fair check](../archive/experiments/sch-file-link/cpu-offset-joins-20261017/analysis.md)
 finds five offset PHI/select expressions in three of290 compiled/unlinked
 source units. The single-load matcher misses those joins. Preserve the
 source CPU indices and join edges, require the existing actual immutable
@@ -18,7 +18,7 @@ Paired KVM admits update_rq_clock and cpu_util as complete programs;
 update_group_capacity retains its earlier write-destination refusal. This is
 two admissions, not an in-place link claim. Retained raw WK logs and both
 actual KVM arms distinguish the source match from its later obligations. The subsequent
-[RT entry check](../experiments/sch-file-link/cpu-offset-joins-20261017/entry-analysis.md)
+[RT entry check](../archive/experiments/sch-file-link/cpu-offset-joins-20261017/entry-analysis.md)
 links update_rq_clock in place, raising scheduler239→240/827; both normal
 and forced-failure arms restore all343 native entries. cpu_util remains
 at its separate register-entry ABI refusal, despite complete admission.
@@ -27,7 +27,7 @@ at its separate register-entry ABI refusal, despite complete admission.
 
 The 2026-10-09 [per-CPU control](../history/idioms/per-cpu-pointers.md), raw `results/u-percpu-base-20261009.tar.gz`, admits an eight-byte `this_cpu_off` slot read as `rdonly_mem(sz=8)` and reports the loaded delta as scalar. Writes reject with `cannot write into rdonly_mem`; dereferencing the delta rejects `invalid mem access scalar`. [a6bd9913](https://github.com/eunomia-bpf/ebpfos/commit/a6bd9913) records the retirement and audit.
 
-The [2026-10-10 regression checkpoint](../../experiments/u-imports/wk-regression-checkpoint-20261010.md) finds the same obligation in `init_cea_offsets` and `nr_processes`: saved WK emission already selects constant slots from the eight-entry offset table, then adds the loaded scalar delta to the per-CPU template address. The [two-row extract](../../experiments/u-imports/wk-percpu-regression-addresses-20261010.csv) records original sections and saved-unit hashes. Completed WK rejects unbounded map-pointer arithmetic; active IR inspection is diagnostic only. Fixing the table index cannot establish the resulting CPU-area address's provenance.
+The [2026-10-10 regression checkpoint](../archive/experiments/u-imports/wk-regression-checkpoint-20261010.md) finds the same obligation in `init_cea_offsets` and `nr_processes`: saved WK emission already selects constant slots from the eight-entry offset table, then adds the loaded scalar delta to the per-CPU template address. The [two-row extract](../archive/experiments/u-imports/wk-percpu-regression-addresses-20261010.csv) records original sections and saved-unit hashes. Completed WK rejects unbounded map-pointer arithmetic; active IR inspection is diagnostic only. Fixing the table index cannot establish the resulting CPU-area address's provenance.
 
 ## Root cause
 
@@ -76,7 +76,7 @@ prefix or a field grant cannot replace that relation. U owns the contract.
 
 ## Original-symbol recurrence, 2026-10-11
 
-[The GS step](../../experiments/u-imports/percpu-symbols-20261011.md), raw
+[The GS step](../archive/experiments/u-imports/percpu-symbols-20261011.md), raw
 `results/u-percpu-symbols-20261011/`, admits five valid producer cases and
 rejects six invalid origins/bounds/stores in KVM. JIT bytes retain one GS
 MOV per direct read. Review caught a later re-selection before execution:
@@ -87,7 +87,7 @@ priority cases. Remote scalar-delta regressions remain open, not promoted.
 
 ## Construction publication recurrence, 2026-10-11
 
-The [scoped producer storage query/CSV](../../experiments/u-imports/percpu-producer-writers-20261011.md),
+The [scoped producer storage query/CSV](../archive/experiments/u-imports/percpu-producer-writers-20261011.md),
 raw `results/u-cpu-producer-writers-20261011/`, finds one direct writer each for
 the relocation table, allocation base and unit-offset pointer. Original source
 publishes the unit-offset pointer before the base and fills the table afterward.
@@ -97,7 +97,7 @@ all-writer or allocation-lifetime proof. No annotation or KVM gain follows.
 
 ## Select the template before its field offset, 2026-10-15
 
-The [three-regression compiler comparison/CSVs](../experiments/u-imports/percpu-selection-order-20261015/analysis.md) finds that generated callers applied a155776-byte original-layout offset before stock `this_cpu_ptr`, which refuses a modified template. The existing core address exposure now selects the whole original CPU area first, then applies only the source's constant in-bounds field displacement. It adds no helper, allocation, scalar-to-pointer authority or verifier relaxation.205 host assertions keep dynamic/negative/out-of-object/nullable selections outside the new reordering. Twelve final KVM loads retain three controls: advanced3/admitted2/lost0; the third caller reaches the independent native write-contract check. Two initial attempts omitted the standard native-boundary pass and are retained separately. No original execution or per-call cost is measured. Raw: `results/u-percpu-selection-20261015/`.
+The [three-regression compiler comparison/CSVs](../archive/experiments/u-imports/percpu-selection-order-20261015/analysis.md) finds that generated callers applied a155776-byte original-layout offset before stock `this_cpu_ptr`, which refuses a modified template. The existing core address exposure now selects the whole original CPU area first, then applies only the source's constant in-bounds field displacement. It adds no helper, allocation, scalar-to-pointer authority or verifier relaxation.205 host assertions keep dynamic/negative/out-of-object/nullable selections outside the new reordering. Twelve final KVM loads retain three controls: advanced3/admitted2/lost0; the third caller reaches the independent native write-contract check. Two initial attempts omitted the standard native-boundary pass and are retained separately. No original execution or per-call cost is measured. Raw: `results/u-percpu-selection-20261015/`.
 
 
 The [checked scheduler counter prototype/CSVs](../experiments/proto/archive/typed-memory/sched-percpu-array-checks/README.md) repeats this ordering requirement on October16. A checked0–9 index still leaves a forbidden variable template offset; ten constant template offsets then reject as modified per-CPU pointers. Keeping the original template and selecting149408+8×index in the existing instruction descriptor reaches the independent source-write check. The frozen source-write compiler derives ten exact counter-element rows before load; identical ELF bytes reject without them and admit with them(141 processed instructions,unchanged1,000,000 limit). The original task write remains. Numeric bounds supply neither a new helper ABI nor field permission; no source execution or runtime cost is measured. Raw: `results/proto-sched-percpu-array-checks-20261016-01/`.

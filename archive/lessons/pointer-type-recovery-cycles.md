@@ -30,7 +30,7 @@ Inspect a PHI's known entry anchor and unresolved backedge together. Test unknow
 
 ## Cyclic memory-effect views, 2026-10-15
 
-The [SC cyclic NULL-span comparison/CSV](../../experiments/sc-static-calls/CYCLIC-NULL-SPANS-20261015.md)
+The [SC cyclic NULL-span comparison/CSV](../archive/experiments/sc-static-calls/CYCLIC-NULL-SPANS-20261015.md)
 finds another cyclic source obligation: an exact selected-pointer guard can
 exclude NULL, but a backedge's callback declaration need not dominate the
 current iteration's use. The initial candidate accepts that overlay and fails
@@ -46,7 +46,7 @@ outputs remain in `results/sc-cyclic-null-spans-20261015/evidence.tar.gz`.
 
 ## Contextual non-null facts and test anchors, 2026-10-15
 
-The [SC contextual-span comparison/CSV](../../experiments/sc-static-calls/CONTEXT-NONNULL-SPANS-20261015.md)
+The [SC contextual-span comparison/CSV](../archive/experiments/sc-static-calls/CONTEXT-NONNULL-SPANS-20261015.md)
 checks the complete 57-store/20-function NULL-refusal group. LLVM 18 proves
 selected pointers nonzero at seven uses without a direct guarding
 comparison; all 38 examined contexts retain `null_pointer_is_valid`. Use that

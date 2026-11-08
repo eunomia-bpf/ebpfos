@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-cpu-finite-indices-20261011.tar.gz`. Run dat
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/cpu-finite-indices-20261011.md](../../../experiments/u-imports/cpu-finite-indices-20261011.md):
+From [archive/experiments/u-imports/cpu-finite-indices-20261011.md](../../archive/experiments/u-imports/cpu-finite-indices-20261011.md):
 
 > Raw `results/u-cpu-finite-indices-20261011/` is compressed and retained;
 > key data includes identities, every host

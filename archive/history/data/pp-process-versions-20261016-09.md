@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-process-versions-20261016-09`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/analysis.md](../../../experiments/pp-process-versions/analysis.md):
+From [archive/experiments/pp-process-versions/analysis.md](../../archive/experiments/pp-process-versions/analysis.md):
 
 > Raw: `results/pp-process-versions-20261016-09/`; preceding failures and controls:
 > `results/pp-process-versions-20261016-01/` through `-08/`, enumerated with their
@@ -23,8 +23,8 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `pp-process-versions-20261016-09/module-disassembly.log.gz`: c5e: R_X86_64_PLT32	__stack_chk_fail-0x4
-- `pp-process-versions-20261016-09/deny-build.log.gz`: {"argv": ["clang-18", "-target", "bpf", "-g", "-O2", "-I", "/workspaces/repository/kernel/tools/lib", "-I", "/usr/include/x86_64-linux-gnu", "-DSPLIT_RESULT=-22", "-c", "/workspaces/repository/experiments/pp-process-versions/policy.bpf.c", "-o", "/workspaces/repository/.build/pp-process-versions-20261016/deny.o"], "rc": 0}
-- `pp-process-versions-20261016-09/wrong-return-build.log.gz`: {"argv": ["clang-18", "-target", "bpf", "-g", "-O2", "-I", "/workspaces/repository/kernel/tools/lib", "-I", "/usr/include/x86_64-linux-gnu", "-DSPLIT_RESULT=-22", "-DRETURN_TYPE=long", "-c", "/workspaces/repository/experiments/pp-process-versions/policy.bpf.c", "-o", "/workspaces/repository/.build/pp-process-versions-20261016/wrong-return.o"], "rc": 0}
+- `pp-process-versions-20261016-09/deny-build.log.gz`: {"argv": ["clang-18", "-target", "bpf", "-g", "-O2", "-I", "/workspaces/repository/kernel/tools/lib", "-I", "/usr/include/x86_64-linux-gnu", "-DSPLIT_RESULT=-22", "-c", "/workspaces/repository/archive/experiments/pp-process-versions/policy.bpf.c", "-o", "/workspaces/repository/.build/pp-process-versions-20261016/deny.o"], "rc": 0}
+- `pp-process-versions-20261016-09/wrong-return-build.log.gz`: {"argv": ["clang-18", "-target", "bpf", "-g", "-O2", "-I", "/workspaces/repository/kernel/tools/lib", "-I", "/usr/include/x86_64-linux-gnu", "-DSPLIT_RESULT=-22", "-DRETURN_TYPE=long", "-c", "/workspaces/repository/archive/experiments/pp-process-versions/policy.bpf.c", "-o", "/workspaces/repository/.build/pp-process-versions-20261016/wrong-return.o"], "rc": 0}
 - `pp-process-versions-20261016-09/native-serial.log.gz`: RT_COMPONENT_RESULTS_BEGIN
 - `pp-process-versions-20261016-09/native/kernel.log.gz`: [    7.724113] busybox (78) used greatest stack depth: 13808 bytes left
 - `pp-process-versions-20261016-09/native/kernel.log.gz`: [    8.305798] worker (82) used greatest stack depth: 13360 bytes left

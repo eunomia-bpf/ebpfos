@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-signal-group-20261014-01`. Run date 2026-10
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/signal-group-analysis.md](../../../experiments/rt-component-runtime/signal-group-analysis.md):
+From [archive/experiments/rt-component-runtime/signal-group-analysis.md](../../archive/experiments/rt-component-runtime/signal-group-analysis.md):
 
 > - `results/rt-signal-selection-20261014-01/`: exact selected modules, C++ type
 >   diagnosis, host build refusal/repair, isolated bitfield controls and unchanged
@@ -23,13 +23,13 @@ Recorded command/input/tool observations:
 
 Observed results (source statements, including failed attempts):
 
-- `rt-signal-group-20261014-01/entry1-source.log.gz`: /workspaces/repository/experiments/rt-component-runtime/signal_component.c:46:18: error: use of undeclared identifier 'RT_SIGNAL_VARIANT'
-- `rt-signal-group-20261014-01/entry1-source.log.gz`: /workspaces/repository/experiments/rt-component-runtime/signal_component.c:52:41: error: use of undeclared identifier 'RT_SIGNAL_VARIANT'
+- `rt-signal-group-20261014-01/entry1-source.log.gz`: /workspaces/repository/archive/experiments/rt-component-runtime/signal_component.c:46:18: error: use of undeclared identifier 'RT_SIGNAL_VARIANT'
+- `rt-signal-group-20261014-01/entry1-source.log.gz`: /workspaces/repository/archive/experiments/rt-component-runtime/signal_component.c:52:41: error: use of undeclared identifier 'RT_SIGNAL_VARIANT'
 - `rt-signal-group-20261014-01/manager-refine.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-signal-group-20261014-01/work/runtime-compiler/induction.so", "-load-pass-plugin=/workspaces/repository/results/rt-signal-group-20261014-01/work/runtime-compiler/loop-counts.so", "-load-pass-plugin=/workspaces/repository/results/rt-signal-group-20261014-01/work/runtime-compiler/scaled.so", "-load-pass-plugin=/workspaces/repository/results/rt-signal-group-20261014-01/work/runtime-compiler/rounded.so", "-load-pass-plugin=/workspaces/repository/results/rt-signal-group-20261014-01/work/runtime-compiler/identities.so", "-load-pass-plugin=/workspaces/repository/resul
 - `rt-signal-group-20261014-01/compiler-record.json.gz`: compiler.loop-counts.so=bf18632e73ea107a12093662bb8ab787557838649cc8dc27cdb582790914d5e1
 - `rt-signal-group-20261014-01/manager-types.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-signal-group-20261014-01/work/runtime-compiler/types.so", "-load-pass-plugin=/workspaces/repository/results/rt-signal-group-20261014-01/work/runtime-compiler/abi.so", "-load-pass-plugin=/workspaces/repository/results/rt-signal-group-20261014-01/work/runtime-compiler/arg-packets.so", "-load-pass-plugin=/workspaces/repository/results/rt-signal-group-20261014-01/work/runtime-compiler/subprograms.so", "-load-pass-plugin=/workspaces/repository/results/rt-signal-group-20261014-01/work/runtime-compiler/fences.so", "-load-pass-plugin=/workspaces/repository/results/rt-s
-- `rt-signal-group-20261014-01/failure.log.gz`: RuntimeError: entry1-source: /workspaces/repository/experiments/rt-component-runtime/signal_component.c:46:18: error: use of undeclared identifier 'RT_SIGNAL_VARIANT'
-- `rt-signal-group-20261014-01/failure.log.gz`: /workspaces/repository/experiments/rt-component-runtime/signal_component.c:52:41: error: use of undeclared identifier 'RT_SIGNAL_VARIANT'
+- `rt-signal-group-20261014-01/failure.log.gz`: RuntimeError: entry1-source: /workspaces/repository/archive/experiments/rt-component-runtime/signal_component.c:46:18: error: use of undeclared identifier 'RT_SIGNAL_VARIANT'
+- `rt-signal-group-20261014-01/failure.log.gz`: /workspaces/repository/archive/experiments/rt-component-runtime/signal_component.c:52:41: error: use of undeclared identifier 'RT_SIGNAL_VARIANT'
 - `rt-signal-group-20261014-01/failure.log.gz`: 52 |  request->result=s->view;request->after=RT_SIGNAL_VARIANT;return 0;
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

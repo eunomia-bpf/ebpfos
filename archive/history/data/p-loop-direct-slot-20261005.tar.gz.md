@@ -17,7 +17,8 @@ From [docs/history/toolchain-before-end-state/p-loop-native-entries/DIRECT-SLOT.
 
 Recorded command/input/tool observations:
 
-- `p-loop-direct-slot-20261005/verbose-control-interrupted.log`: Booting from ROM...Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #9 SMP PREEMPT Mon Oct  5 03:18:44 UTC 2026
+- `p-loop-direct-slot-20261005/verbose-control-interrupted.log`: Booting from ROM...
+Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #9 SMP PREEMPT Mon Oct  5 03:18:44 UTC 2026
 - `p-loop-direct-slot-20261005/paired/console.log`: Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #9 SMP PREEMPT Mon Oct  5 03:18:44 UTC 2026
 - `p-loop-direct-slot-20261005/paired/compiler.txt`: Ubuntu clang version 18.1.3 (1ubuntu1)
 
@@ -26,7 +27,7 @@ Observed results (source statements, including failed attempts):
 - `p-loop-direct-slot-20261005/kernel-btf.txt`: '___GFP_RETRY_MAYFAIL_BIT' val=14
 - `p-loop-direct-slot-20261005/kernel-btf.txt`: '___GFP_NOFAIL_BIT' val=15
 - `p-loop-direct-slot-20261005/kernel-btf.txt`: 'duration' type_id=25984 bits_offset=288
-- `p-loop-direct-slot-20261005/initial-compile.log`: subprocess.CalledProcessError: Command '['clang', '-target', 'bpf', '-O1', '-g', '-emit-llvm', '-c', '/workspaces/repository/experiments/p-planner/loop-steps/direct-slot.bpf.c', '-o', '/workspaces/repository/.build/p-loop-direct-slot/parent.bc']' returned non-zero exit status 1.
+- `p-loop-direct-slot-20261005/initial-compile.log`: subprocess.CalledProcessError: Command '['clang', '-target', 'bpf', '-O1', '-g', '-emit-llvm', '-c', '/workspaces/repository/archive/experiments/p-planner/loop-steps/direct-slot.bpf.c', '-o', '/workspaces/repository/.build/p-loop-direct-slot/parent.bc']' returned non-zero exit status 1.
 - `p-loop-direct-slot-20261005/legacy-regression.log`: LOOP_STEPS_KVM_PASS /workspaces/repository/results/p-loop-direct-slot-20261005/legacy-regression
 - `p-loop-direct-slot-20261005/image-build.log`: Kernel: arch/x86/boot/bzImage is ready  (#9)
 

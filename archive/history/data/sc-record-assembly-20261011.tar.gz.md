@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-record-assembly-20261011.tar.gz`. Run date 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/RECORD-ASSEMBLY-20261011.md](../../../experiments/sc-static-calls/RECORD-ASSEMBLY-20261011.md):
+From [archive/experiments/sc-static-calls/RECORD-ASSEMBLY-20261011.md](../../archive/experiments/sc-static-calls/RECORD-ASSEMBLY-20261011.md):
 
 > The final plugin builds; static-call and indirect-call suites pass, including
 > 31 compiler controls (9 record, 12 helper, 2 selector, 8 switch). The new record
@@ -47,7 +47,7 @@ Table format revision: 2.
 
 Extraction limitations (current raw availability is recorded in the inventory):
 
-- sc-record-assembly-20261011/delivery-after/experiments/sc-static-calls/record-assembly-20261011.csv: no unambiguous named header; cells retained by position, column meanings need review
+- sc-record-assembly-20261011/delivery-after/archive/experiments/sc-static-calls/record-assembly-20261011.csv: no unambiguous named header; cells retained by position, column meanings need review
 - sc-record-assembly-20261011/wk-selected-functions.json: scalar [0].callees too large for a key-data record
 - sc-record-assembly-20261011/wk-selected-functions.json: scalar [1].callees too large for a key-data record
 - sc-record-assembly-20261011/wk-selected-functions.json: scalar [2].callees too large for a key-data record

@@ -29,7 +29,7 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `q-kop-intrinsic-binding-20261005/before-codegen.log`: LLVM ERROR: Do not know how to promote this operator!
-- `q-kop-intrinsic-binding-20261005/kvm-first-build-failure.log`: /workspaces/repository/experiments/p-planner/kop-opcodes/intrinsic-fixture.c:4:10: fatal error: 'bpf/bpf_helpers.h' file not found
+- `q-kop-intrinsic-binding-20261005/kvm-first-build-failure.log`: /workspaces/repository/archive/experiments/p-planner/kop-opcodes/intrinsic-fixture.c:4:10: fatal error: 'bpf/bpf_helpers.h' file not found
 - `q-kop-intrinsic-binding-20261005/before-codegen.log`: 1.	Running pass 'Function Pass Manager' on module 'results/q-kop-intrinsic-binding-20261005/before.bc'.
 - `q-kop-intrinsic-binding-20261005/before-codegen.log`: 2.	Running pass 'BPF DAG->DAG Pattern Instruction Selection' on function '@intrinsic_fixture'
 - `q-kop-intrinsic-binding-20261005.tar.gz:artifact-counts`: member_bytes=19536114

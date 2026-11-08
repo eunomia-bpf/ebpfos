@@ -20,6 +20,6 @@ Extraction limitations (current raw availability is recorded in the inventory):
 
 CSV extracts: [sc-producer-sites-20261010.tar.gz.001.csv](sc-producer-sites-20261010.tar.gz.001.csv).
 
-Published related evidence: [PRIORITY.md](../../../experiments/sc-static-calls/PRIORITY.md).
+Published related evidence: [PRIORITY.md](../../archive/experiments/sc-static-calls/PRIORITY.md).
 
-Published related evidence: [priority-110731.csv](../../../experiments/sc-static-calls/priority-110731.csv).
+Published related evidence: [priority-110731.csv](../../archive/experiments/sc-static-calls/priority-110731.csv).

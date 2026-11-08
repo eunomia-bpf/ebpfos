@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-busybox-percpu-or32-20261003.tar.gz`. Run da
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/BUSYBOX-PERCPU-OR32.md](../../../experiments/u-imports/BUSYBOX-PERCPU-OR32.md):
+From [archive/experiments/u-imports/BUSYBOX-PERCPU-OR32.md](../../archive/experiments/u-imports/BUSYBOX-PERCPU-OR32.md):
 
 > The compiled and admitted root sets are identical. For 50 selected roots,
 > the first preflight blocker moves from `__wake_up_klogd` to `__const_udelay`

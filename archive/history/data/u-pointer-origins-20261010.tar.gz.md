@@ -1,6 +1,6 @@
 # Pointer origins: completed archive
 
-Raw: `results/u-pointer-origins-20261010.tar.gz`. The [original run analysis](u-pointer-origins-20261010.md) and [producer assessment](../../../experiments/u-imports/pointer-origins-20261010.md) apply to this compressed capture. The original directory was archived by its producer; DA receives no deletion credit for that disappearance.
+Raw: `results/u-pointer-origins-20261010.tar.gz`. The [original run analysis](u-pointer-origins-20261010.md) and [producer assessment](../../archive/experiments/u-imports/pointer-origins-20261010.md) apply to this compressed capture. The original directory was archived by its producer; DA receives no deletion credit for that disappearance.
 
 The [member extract](u-pointer-origins-20261010.tar.gz.archive-members.csv) records archive contents without unpacking objects or tools. The named before/after field tables were read directly from the archive and matched the already published [field-fact extract](u-pointer-origins-20261010.field-facts.csv). Their literal backslash-t separators are decoded using the retained writer's named schema. The index also links the original commands, control facts, write sites and pointer-obligation extracts.
 

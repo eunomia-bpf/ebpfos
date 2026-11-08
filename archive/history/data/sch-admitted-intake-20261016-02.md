@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sch-admitted-intake-20261016-02`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sch-file-link/admitted-intake-20261016/analysis.md](../../../experiments/sch-file-link/admitted-intake-20261016/analysis.md):
+From [archive/experiments/sch-file-link/admitted-intake-20261016/analysis.md](../../archive/experiments/sch-file-link/admitted-intake-20261016/analysis.md):
 
 > Raw evidence is `results/sch-admitted-intake-20261016-02/`: actual commands,
 > both source manifests, preparation/import logs, controls and

@@ -8,7 +8,7 @@ possible registrations; taking their Cartesian product loses source precision.
 ## What happened
 
 On 2026-10-10 [34b00807](https://github.com/eunomia-bpf/ebpfos/commit/34b00807de487d19cadf1e92c2e9ab71965c60bf)
-published [source registration pairs and CSV](../../experiments/sc-static-calls/REGISTRATION-PAIRS-20261010.md).
+published [source registration pairs and CSV](../archive/experiments/sc-static-calls/REGISTRATION-PAIRS-20261010.md).
 The C++ LLVM 18.1.3 query materializes `trace_event_reg` and
 `tracepoint_add_func` from canonical IR/BTF read in place. Each of four
 registration/unregistration sites initially has an unpartitioned 206-function

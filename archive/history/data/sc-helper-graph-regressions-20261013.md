@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-helper-graph-regressions-20261013`. Run dat
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/HELPER-GRAPH-REGRESSIONS-20261013.md](../../../experiments/sc-static-calls/HELPER-GRAPH-REGRESSIONS-20261013.md):
+From [archive/experiments/sc-static-calls/HELPER-GRAPH-REGRESSIONS-20261013.md](../../archive/experiments/sc-static-calls/HELPER-GRAPH-REGRESSIONS-20261013.md):
 
 > Raw: `results/sc-helper-graph-regressions-20261013/`; key CSV. The actual LLVM 18.1.3 readers are WK's frozen `084455`/`140427` binaries. Only two selected source units are extracted and checked; no new compiler lowering, guest, canonical copy or per-closure fixture. Existing repair, CPU-read differential, updated priority ranking.
 

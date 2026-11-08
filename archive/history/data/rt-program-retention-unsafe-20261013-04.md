@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-program-retention-unsafe-20261013-04`. Run 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/program-retention-analysis.md](../../../experiments/rt-component-runtime/program-retention-analysis.md):
+From [archive/experiments/rt-component-runtime/program-retention-analysis.md](../../archive/experiments/rt-component-runtime/program-retention-analysis.md):
 
 > Old-wrapper KVM reproduces
 > old token 15 interfering with new token 17 in both separate guests. Abort

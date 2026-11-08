@@ -4,7 +4,7 @@ Counting temporary argument packets across a module cannot predict how much reus
 
 ## What happened
 
-On 2026-10-10 [98c9234e](https://github.com/eunomia-bpf/ebpfos/commit/98c9234e) retained a negative replay of `bpf_is_state_visited` using WK's frozen `001808Z` recipe. Fifteen packet sites spanned nine functions. Both the old and corrected packet plugins still failed the root's stack limit; no object was emitted or loaded. Evidence: `results/u-packet-state-replay-20261010.tar.gz`, retained `summary.json`, and the [frozen U table](https://github.com/eunomia-bpf/ebpfos/blob/98c9234e/experiments/u-imports/STATUS.md).
+On 2026-10-10 [98c9234e](https://github.com/eunomia-bpf/ebpfos/commit/98c9234e) retained a negative replay of `bpf_is_state_visited` using WK's frozen `001808Z` recipe. Fifteen packet sites spanned nine functions. Both the old and corrected packet plugins still failed the root's stack limit; no object was emitted or loaded. Evidence: `results/u-packet-state-replay-20261010.tar.gz`, retained `summary.json`, and the [frozen U table](https://github.com/eunomia-bpf/ebpfos/blob/98c9234e/archive/experiments/u-imports/STATUS.md).
 
 Earlier same-recipe checks restored `show_stat` and `event_trace_init_fields`, but `perf_event_ksymbol` still had overlapping source allocations. Those outcomes remain in [the call-lifetime lesson](scalar-argument-packet-lifetimes.md). The state-verifier replay ended this packet follow-up without an admission or execution gain.
 

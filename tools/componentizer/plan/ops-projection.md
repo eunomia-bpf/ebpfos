@@ -52,10 +52,10 @@ it only where the original store executes. Ordinary policy calls are unchanged.
 `test_ops_projection.py` includes a same-size source/BTF offset disagreement
 and 64 host comparisons of original and generated constructors, including a
 NULL owner on the source refusal path. These are host diagnostics. The PP
-[KVM analysis](../../../experiments/pp-process-versions/projection-analysis.md)
+[KVM analysis](../../../archive/experiments/pp-process-versions/projection-analysis.md)
 reports the native diagnostic constructor with verified per-process policies;
 it gives no eBPF admission credit to the constructor or projection.
 `test_ops_owner.py` additionally checks allocation/publication associations,
 ambiguous table fields, metadata isolation and original constructor effects.
-The [source-discovery KVM analysis](../../../experiments/pp-process-versions/owner-analysis.md)
+The [source-discovery KVM analysis](../../../archive/experiments/pp-process-versions/owner-analysis.md)
 retains its failures and results.

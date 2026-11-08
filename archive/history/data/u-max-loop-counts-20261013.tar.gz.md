@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-max-loop-counts-20261013.tar.gz`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/regression-and-loop-screen-20261013.md](../../../experiments/u-imports/regression-and-loop-screen-20261013.md):
+From [archive/experiments/u-imports/regression-and-loop-screen-20261013.md](../../archive/experiments/u-imports/regression-and-loop-screen-20261013.md):
 
 > Raw evidence is retained, compressed, in
 > `results/u-clear-cpu-regression-20261013/` and

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-phi-read-contexts-20261014`. Run date 2026-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/PHI-READ-CONTEXTS-20261014.md](../../../experiments/sc-static-calls/PHI-READ-CONTEXTS-20261014.md):
+From [archive/experiments/sc-static-calls/PHI-READ-CONTEXTS-20261014.md](../../archive/experiments/sc-static-calls/PHI-READ-CONTEXTS-20261014.md):
 
 > Canonical IR/BTF were read in place. Compiler: coherent `eb81cd3cf` + `4df444525`
 > and this rule. The additional 93 admitted source bodies have no indirect sites

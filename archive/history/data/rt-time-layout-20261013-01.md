@@ -4,12 +4,12 @@ Recorded 2026-10-10 from `results/rt-time-layout-20261013-01`. Run date 2026-10-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/README.md](../../../experiments/rt-component-runtime/README.md):
+From [archive/experiments/rt-component-runtime/README.md](../../archive/experiments/rt-component-runtime/README.md):
 
 > ```sh
-> python3 experiments/rt-component-runtime/run_time.py --layout --out results/rt-time-layout-new
-> python3 experiments/rt-component-runtime/run_time.py --effects --out results/rt-time-layout-regression-new
-> python3 experiments/rt-component-runtime/extract_time_layout.py --run results/rt-time-layout-new --first results/rt-time-layout-20261013-02 --regression results/rt-time-layout-regression-new --attempts results/rt-time-layout-20261013-01
+> python3 archive/experiments/rt-component-runtime/run_time.py --layout --out results/rt-time-layout-new
+> python3 archive/experiments/rt-component-runtime/run_time.py --effects --out results/rt-time-layout-regression-new
+> python3 archive/experiments/rt-component-runtime/extract_time_layout.py --run results/rt-time-layout-new --first results/rt-time-layout-20261013-02 --regression results/rt-time-layout-regression-new --attempts results/rt-time-layout-20261013-01
 > ```
 
 Recorded command/input/tool observations:
@@ -21,11 +21,11 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `rt-time-layout-20261013-01/failure.log.gz`: RuntimeError: build-control: 89:7: error: use of undeclared identifier 'component_owned'
-- `rt-time-layout-20261013-01/failure.log.gz`: /workspaces/repository/experiments/rt-component-runtime/time_control.cpp:89:60: error: use of undeclared identifier 'component_owned'
+- `rt-time-layout-20261013-01/failure.log.gz`: /workspaces/repository/archive/experiments/rt-component-runtime/time_control.cpp:89:60: error: use of undeclared identifier 'component_owned'
 - `rt-time-layout-20261013-01/entry1-assembly-requirements.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-time-layout-20261013-01/work/compiler/assembly.so", "-passes=p-x86-require-lowered,verify", "/workspaces/repository/results/rt-time-layout-20261013-01/work/entry1-types.bc", "-o", "/workspaces/repository/results/rt-time-layout-20261013-01/work/entry1-assembly-requirements.bc"], "rc": 0}
 - `rt-time-layout-20261013-01/manager-refine.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-time-layout-20261013-01/work/compiler/induction.so", "-load-pass-plugin=/workspaces/repository/results/rt-time-layout-20261013-01/work/compiler/loop-counts.so", "-load-pass-plugin=/workspaces/repository/results/rt-time-layout-20261013-01/work/compiler/scaled.so", "-load-pass-plugin=/workspaces/repository/results/rt-time-layout-20261013-01/work/compiler/rounded.so", "-load-pass-plugin=/workspaces/repository/results/rt-time-layout-20261013-01/work/compiler/identities.so", "-load-pass-plugin=/workspaces/repository/results/rt-time-layout-20261013-01/work/compiler/r
 - `rt-time-layout-20261013-01/entry1-refine.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-time-layout-20261013-01/work/compiler/induction.so", "-load-pass-plugin=/workspaces/repository/results/rt-time-layout-20261013-01/work/compiler/loop-counts.so", "-load-pass-plugin=/workspaces/repository/results/rt-time-layout-20261013-01/work/compiler/scaled.so", "-load-pass-plugin=/workspaces/repository/results/rt-time-layout-20261013-01/work/compiler/rounded.so", "-load-pass-plugin=/workspaces/repository/results/rt-time-layout-20261013-01/work/compiler/identities.so", "-load-pass-plugin=/workspaces/repository/results/rt-time-layout-20261013-01/work/compiler/r
-- `rt-time-layout-20261013-01/build-control.log.gz`: /workspaces/repository/experiments/rt-component-runtime/time_control.cpp:195:2: error: expected '}'
+- `rt-time-layout-20261013-01/build-control.log.gz`: /workspaces/repository/archive/experiments/rt-component-runtime/time_control.cpp:195:2: error: expected '}'
 - `rt-time-layout-20261013-01/v2-optimize.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-time-layout-20261013-01/work/compiler/memory.so", "-load-pass-plugin=/workspaces/repository/results/rt-time-layout-20261013-01/work/compiler/bounds.so", "-load-pass-plugin=/workspaces/repository/results/rt-time-layout-20261013-01/work/compiler/cttz.so", "-load-pass-plugin=/workspaces/repository/results/rt-time-layout-20261013-01/work/compiler/returns.so", "-load-pass-plugin=/workspaces/repository/results/rt-time-layout-20261013-01/work/compiler/offsets.so", "-load-pass-plugin=/workspaces/repository/results/rt-time-layout-20261013-01/work/compiler/loop-counts.so
 - `rt-time-layout-20261013-01/entry1-prepare.log.gz`: {"argv": ["opt-18", "-load-pass-plugin=/workspaces/repository/results/rt-time-layout-20261013-01/work/prepare.so", "-passes=ebpfos-component-elf,verify", "/workspaces/repository/results/rt-time-layout-20261013-01/work/entry1-bound.bc", "-o", "/workspaces/repository/results/rt-time-layout-20261013-01/work/entry1-prepared.bc"], "rc": 0}
 

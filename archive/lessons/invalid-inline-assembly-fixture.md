@@ -26,21 +26,21 @@ The fixture was corrected and the raw failure retained. The existing LLVM verifi
 
 ## Notice it early
 
-In the [October 12 private-key control/CSV](../../experiments/sc-static-calls/KEY-ASSEMBLY-EFFECTS-20261012.md),
+In the [October 12 private-key control/CSV](../archive/experiments/sc-static-calls/KEY-ASSEMBLY-EFFECTS-20261012.md),
 prepending `module asm` before Clang's `source_filename` failed LLVM parsing
 with `expected top-level entity`. Placing it after the target triple reached
 the intended analysis and reproduced the missing writer. The initial parser
 failure is retained in `results/sc-key-assembly-20261012.tar.gz`; it is neither
 a binding verdict nor a verifier failure.
 
-The [callback-storage control/CSV](../../experiments/sc-static-calls/CALLBACK-ASSEMBLY-EFFECTS-20261012.md)
+The [callback-storage control/CSV](../archive/experiments/sc-static-calls/CALLBACK-ASSEMBLY-EFFECTS-20261012.md)
 first rejected Clang's valid `internal unnamed_addr global` because its test
 assumed adjacent `internal global` words. Checking the attributes separately
 reached the intended missing-writer failure. Both failures remain in
 `results/sc-callback-assembly-20261012.tar.gz`; the setup assertion is not
 evidence about source target closure.
 
-The [protected CALL control repair/CSV](../../experiments/sc-static-calls/PROTECTED-CONTROL-SCHEMA-20261012.md)
+The [protected CALL control repair/CSV](../archive/experiments/sc-static-calls/PROTECTED-CONTROL-SCHEMA-20261012.md)
 finds another incomplete synthetic input on October 12: the controller creates
 an LLVM static key but supplies no corresponding BTF VAR in the standard
 indirect-call image. A different fixture’s BTF had hidden this dependency.

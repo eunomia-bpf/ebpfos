@@ -4,7 +4,7 @@ The old request compiler's pointer analysis required at most one retained incomi
 
 ## Compiled native forwarders, 2026-10-15
 
-The [CPU-call attribute counterexample/CSVs](../experiments/u-imports/cpu-call-attributes-20261015/analysis.md)
+The [CPU-call attribute counterexample/CSVs](../archive/experiments/u-imports/cpu-call-attributes-20261015/analysis.md)
 finds a current recurrence: one forwarder per native target copied the first
 call site's LLVM attributes into a body also used by a caller with different
 attributes. A valid two-call alignment control fails the old compiler's

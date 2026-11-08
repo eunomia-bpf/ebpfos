@@ -4,12 +4,12 @@ Recorded 2026-10-10 from `results/rt-time-arrivals-20261013-01`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/README.md](../../../experiments/rt-component-runtime/README.md):
+From [archive/experiments/rt-component-runtime/README.md](../../archive/experiments/rt-component-runtime/README.md):
 
 > ```sh
-> python3 experiments/rt-component-runtime/run_time.py --arrivals --out results/rt-time-arrivals-new
-> python3 experiments/rt-component-runtime/run_time.py --layout --out results/rt-time-arrivals-regression-new
-> python3 experiments/rt-component-runtime/extract_time_arrivals.py --run results/rt-time-arrivals-new --regression results/rt-time-arrivals-regression-new --counterexample results/rt-time-arrivals-20261013-01
+> python3 archive/experiments/rt-component-runtime/run_time.py --arrivals --out results/rt-time-arrivals-new
+> python3 archive/experiments/rt-component-runtime/run_time.py --layout --out results/rt-time-arrivals-regression-new
+> python3 archive/experiments/rt-component-runtime/extract_time_arrivals.py --run results/rt-time-arrivals-new --regression results/rt-time-arrivals-regression-new --counterexample results/rt-time-arrivals-20261013-01
 > ```
 
 Recorded command/input/tool observations:

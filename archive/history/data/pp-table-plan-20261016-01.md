@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-table-plan-20261016-01`. Run date 2026-10-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/table-analysis.md](../../../experiments/pp-process-versions/table-analysis.md):
+From [archive/experiments/pp-process-versions/table-analysis.md](../../archive/experiments/pp-process-versions/table-analysis.md):
 
 > Raw host diagnostics are at `results/pp-table-plan-20261016-01/`. An initial
 > overly strict comparison refused different prototype IDs whose return/argument

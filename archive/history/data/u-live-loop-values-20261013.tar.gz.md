@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-live-loop-values-20261013.tar.gz`. Run date 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/live-loop-values-20261013.md](../../../experiments/u-imports/live-loop-values-20261013.md):
+From [archive/experiments/u-imports/live-loop-values-20261013.md](../../archive/experiments/u-imports/live-loop-values-20261013.md):
 
 > Extract,
 > runner. Compressed raw:

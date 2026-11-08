@@ -56,7 +56,7 @@ measurement fixture, not kernel compilation, admission or I/O behavior.
 
 ## Root cause
 
-U's [October18 alias-writer fixture](../experiments/u-imports/writer-aliases-20261018/analysis.md)
+U's [October18 alias-writer fixture](../archive/experiments/u-imports/writer-aliases-20261018/analysis.md)
 repeats the socket-filter trap: two load attempts return EINVAL before
 verification on the unchanged NET-disabled image, including a freshly built
 libbpf retry. The configured ordinary syscall entry admits at 193 processed
@@ -106,13 +106,13 @@ The historical runner used the matching syscall-probe library and retained the s
 
 Record the program type and configuration needed by a failed feature probe. Distinguish map creation, program-type registration, load-time verifier analysis and execution through test-run. Inspect the selected driver and any disabled-config stub; its return does not explain a failure at an earlier operation. Test the intended feature through an available stock interface before attributing the probe's failure to the source program.
 
-The October 15 [timestamp runtime step/CSVs](../../experiments/rt-component-runtime/native-entry/timestamp-analysis.md) separates two more configured interfaces on the retained L1 image. Native run02 returns EINVAL for `CLOCK_MONOTONIC_COARSE`: `CONFIG_POSIX_TIMERS=n` leaves the minimal clock implementation. Native run04 returns ENOSYS through libc `adjtimex`; disassembly shows that wrapper invokes `clock_adjtime` syscall 305, whereas raw `adjtimex` syscall 159 remains implemented. The corrected controller retains both refusal cases, checks supported monotonic reads and calls raw adjtimex for its guest-only offset. It does not change kernel configuration, source code or verifier checks. Run05's native observer sees eight positive-carry inputs as well as signed borrow; this is the actual source operation, not a substitute clock implementation. Raw `results/rt-busybox-timestamp-20261015-{02,04,05}/` preserves the errors and corrected calls.
+The October 15 [timestamp runtime step/CSVs](../archive/experiments/rt-component-runtime/native-entry/timestamp-analysis.md) separates two more configured interfaces on the retained L1 image. Native run02 returns EINVAL for `CLOCK_MONOTONIC_COARSE`: `CONFIG_POSIX_TIMERS=n` leaves the minimal clock implementation. Native run04 returns ENOSYS through libc `adjtimex`; disassembly shows that wrapper invokes `clock_adjtime` syscall 305, whereas raw `adjtimex` syscall 159 remains implemented. The corrected controller retains both refusal cases, checks supported monotonic reads and calls raw adjtimex for its guest-only offset. It does not change kernel configuration, source code or verifier checks. Run05's native observer sees eight positive-carry inputs as well as signed borrow; this is the actual source operation, not a substitute clock implementation. Raw `results/rt-busybox-timestamp-20261015-{02,04,05}/` preserves the errors and corrected calls.
 
 The October16 [wide-division prototype/attempts](../experiments/proto/archive/performance/sched-wide-digit-division/analysis.md) first requests a socket-filter program on RT's CONFIG_NET=n image. Its load returns EINVAL without verifier arithmetic work. The existing syscall program type admits the same arithmetic; its test-run accepts neither packet data nor repeat/duration arguments. The corrected fixture compares full outputs in65,536 cases. Program-type registration, verification, byte export and execution remain separate stages; no configuration or check is weakened. Raw: results/proto-sched-wide-digit-division-20261016-01/.
 
 ## libbpf adds syscall sleepability during preparation, 2026-10-16
 
-The [verified function-view manager run/CSVs](../../experiments/pp-process-versions/manager-analysis.md)
+The [verified function-view manager run/CSVs](../archive/experiments/pp-process-versions/manager-analysis.md)
 first tries to submit a non-sleepable syscall program using
 `bpf_program__set_flags(program, 0)`. libbpf's built-in `syscall` section
 handler adds `BPF_F_SLEEPABLE` later, in program-load preparation. The
@@ -128,7 +128,7 @@ unexpectedly admits.
 
 ## Process coordination also depends on networking configuration, 2026-10-16
 
-The [PP/RT integration](../../experiments/pp-process-versions/rt-analysis.md)
+The [PP/RT integration](../archive/experiments/pp-process-versions/rt-analysis.md)
 reaches native callback measurement but stops at `socketpair` on RT's retained
 `CONFIG_NET=n` image: process controller rc17, outer controller rc14. Raw
 `results/pp-rt-combined-20261016-02/` is a failed setup, not a policy mismatch.
@@ -140,7 +140,7 @@ unload/reload and last-owner controls. Transport changes must keep the actual
 shared pages and owner lifetimes under test; successful pipe coordination
 does not establish SCM_RIGHTS support on the NET-disabled image.
 
-The [PP on-request resolver](../../experiments/pp-process-versions/resolve-analysis.md)
+The [PP on-request resolver](../archive/experiments/pp-process-versions/resolve-analysis.md)
 repeats this trap in `results/pp-resolve-20261016-01/`: the native setup reaches
 socketpair and returns ENOSYS/38 at resolve_control.cpp:78 before resolver
 requests or worker launch; outer controller.rc is1 and the compiled arm is
@@ -194,4 +194,4 @@ The October18 [record-register family/CSVs](../experiments/p-asm-files/record-re
 
 WK’s [October18 ordinary perf/BTF client](../history/wk-runs/wk-entry-witness-20261018T2102Z/analysis.md) repeats the configured-type trap: the initial native/compiled pair returns EINVAL withan empty verifier log for SOCKET_FILTER onthe unchanged NET-disabled image. The supported sleepable SYSCALL type repairs client reachability onthe same image andlimits;two fresh KVM guests pass5 workload comparisons andrecord512 compiled perf-validation entries. The failed pair/configuration remain raw;this isnot a compiler/verifier admission gain.
 
-The [October26 scheduler object session/CSVs](../experiments/rt-linking/scheduler-20261026/analysis.md) repeats this at the unused native-manager byte reader. Its object contains helper 113, but libbpf's unavailable probe-read feature rewrites that call to legacy helper 4, which the syscall verifier refuses. No replacement executes in that attempt. Object sessions compile out the unused diagnostic reader; the native entry diagnostic keeps its default reader. Journal preparation, prototype checks, switching and stack-audited retirement are unchanged, and the kernel configuration stays fixed. Retain the raw verifier log rather than attributing the failure to the scheduler method.
+The [October26 scheduler object session/CSVs](../archive/experiments/rt-linking/scheduler-20261026/analysis.md) repeats this at the unused native-manager byte reader. Its object contains helper 113, but libbpf's unavailable probe-read feature rewrites that call to legacy helper 4, which the syscall verifier refuses. No replacement executes in that attempt. Object sessions compile out the unused diagnostic reader; the native entry diagnostic keeps its default reader. Journal preparation, prototype checks, switching and stack-audited retirement are unchanged, and the kernel configuration stays fixed. Retain the raw verifier log rather than attributing the failure to the scheduler method.

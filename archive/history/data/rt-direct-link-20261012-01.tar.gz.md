@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-direct-link-20261012-01.tar.gz`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/direct-analysis.md](../../../experiments/rt-component-runtime/direct-analysis.md):
+From [archive/experiments/rt-component-runtime/direct-analysis.md](../../archive/experiments/rt-component-runtime/direct-analysis.md):
 
 > Raw outputs are untracked `results/rt-direct-link-20261012-01/` through
 > `-07/`: compressed build commands, source snapshots, small selected LLVM

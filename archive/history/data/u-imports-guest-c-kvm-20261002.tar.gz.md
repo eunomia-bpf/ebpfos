@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-imports-guest-c-kvm-20261002.tar.gz`. Run da
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/P-GUEST-C-FEEDBACK.md](../../../experiments/u-imports/P-GUEST-C-FEEDBACK.md):
+From [archive/experiments/u-imports/P-GUEST-C-FEEDBACK.md](../../archive/experiments/u-imports/P-GUEST-C-FEEDBACK.md):
 
 > A real four-vCPU KVM guest retried the three emitted ELFs on Linux
 > `7.1.8-00193-g72237ebe70b9-dirty`, image SHA-256

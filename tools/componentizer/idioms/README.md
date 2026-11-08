@@ -8,7 +8,7 @@ O2. A source `atomic_t` object with matching one-word layout may recover its
 read and entry compiler barriers remain; the returned value is the winning
 old word. Retry effects, unrelated aggregate uses, incompatible ordering and
 unknown memory domains refuse. Permissions and bounds still belong to the
-verifier. [Product controls and CSVs](../../../experiments/u-imports/atomic-retry-20261011.md).
+verifier. [Product controls and CSVs](../../../archive/experiments/u-imports/atomic-retry-20261011.md).
 
 ## Checked whole-function loops
 
@@ -18,18 +18,18 @@ terminates through the image's existing UD2 binding. Source exits and PHIs
 stay in the same function; no saved iteration state or split callback is
 introduced. Emit this after source-x86 assembly requirements. A nearby stock
 long-jump trampoline keeps distant failure labels exact. The [scheduler group
-and isolated cost](../../../experiments/u-imports/scheduler-loops-20261015/analysis.md)
+and isolated cost](../../../archive/experiments/u-imports/scheduler-loops-20261015/analysis.md)
 retain proof controls, final KVM loads and the actual measurement limits.
 A new failure edge also releases the exact set of live, private numeric
 iterators. Forward may/must liveness must agree at the edge; dynamic, escaped,
 misaligned or conditional iterator state leaves that edge unresolved. No
 source reference or object is released by inference. Identical live sets
-share one failure block. The [iterator-exit regression and controls](../../../experiments/u-imports/loop-iterator-exits-20261015/analysis.md)
+share one failure block. The [iterator-exit regression and controls](../../../archive/experiments/u-imports/loop-iterator-exits-20261015/analysis.md)
 retain the before/after verifier checks; normal source exits stay unchanged.
 At the final boundary, compiler-created `.ksyms` calls also retain their
 matching-image native dependency records. Exact native ABI and source pointee
 descriptions are required; kernel registration and iterator checks remain
-independent. The [scheduler iterator-import regression](../../../experiments/u-imports/compiler-kfunc-imports-20261016/analysis.md)
+independent. The [scheduler iterator-import regression](../../../archive/experiments/u-imports/compiler-kfunc-imports-20261016/analysis.md)
 recovers the module accounting with byte-identical verified objects.
 
 ## Anonymous constant storage
@@ -38,7 +38,7 @@ The kernel-storage publication check accepts anonymous immutable byte arrays
 in either LLVM data-array or zero-aggregate form. Global unnamed-address and
 anonymous source descriptions are required; externally initialized data and
 named source variables retain their real-storage obligation. The [scheduler
-storage comparison](../../../experiments/u-imports/anonymous-zero-storage-20261015/analysis.md)
+storage comparison](../../../archive/experiments/u-imports/anonymous-zero-storage-20261015/analysis.md)
 records five removed error instances and the remaining argument/dependency
 checks. No pointer or field fact comes from this constant representation.
 
@@ -49,7 +49,7 @@ prototypes. `native_set/global_storage_views.h` resolves typedef-only VAR
 aliases to that record without changing the allocation or record. Qualifiers,
 type tags, declaration contracts and excluded address spaces remain intact.
 Write declarations are generated against the selected image's actual storage
-ID. The [scheduler alias group](../../../experiments/u-imports/storage-aliases-20261015/analysis.md)
+ID. The [scheduler alias group](../../../archive/experiments/u-imports/storage-aliases-20261015/analysis.md)
 checks every affected retained load object and preserves native function types.
 
 `btf_object_layout.h` also compares fixed C array dimensions in their Clang
@@ -57,7 +57,7 @@ subrange-list, nested-debug and coalesced BTF forms. Checked multiplication
 preserves the complete extent; the leaf comparison retains element types,
 qualifiers and checked pointer contracts. Unknown dimensions and overflowing
 counts refuse, while existing single-dimension empty/flexible rules remain.
-The [scheduler array storage check](../../../experiments/u-imports/array-storage-20261015/analysis.md)
+The [scheduler array storage check](../../../archive/experiments/u-imports/array-storage-20261015/analysis.md)
 records removed layout errors separately from later callee binding failures.
 
 `field_write_table.cpp` emits named source write sets and conservative
@@ -65,7 +65,7 @@ whole-image pointer-field facts. `field_authority.c` binds those names to the
 final libbpf `func_info` order before `BPF_PROG_LOAD`; callees do not inherit
 another function's rows. The caller supplies program BTF and the final records
 from a libbpf prepare-load callback. Eight host ownership-binding controls and
-the focused KVM matrix are recorded in the [landing report](../../../experiments/u-imports/typed-store-landing-20261010.md).
+the focused KVM matrix are recorded in the [landing report](../../../archive/experiments/u-imports/typed-store-landing-20261010.md).
 Unproved fields remain nullable. No safety-proof annotation or non-null read
 promotion is currently enabled; [the memory model](../../../docs/idioms/memory-model.md)
 owns the remaining construction/publication obligation.
@@ -76,7 +76,7 @@ array at the bound object offset, including its element layout and count.
 The load table enumerates its valid fields; executable index bounds remain
 the verifier's obligation. This adds no all-writer pointer or nullability
 fact. Unknown scalar stepping, oversized arrays and partial pointer cells
-retain their refusals. [Scheduler regression and controls](../../../experiments/u-imports/scheduler-array-writes-20261015/analysis.md).
+retain their refusals. [Scheduler regression and controls](../../../archive/experiments/u-imports/scheduler-array-writes-20261015/analysis.md).
 
 Unlocked source bit updates use the existing MC decoder to identify their
 actual scalar word writes before instruction lowering. Register indices
@@ -85,7 +85,7 @@ word. Only valid scalar words of the bound native object are declared,
 using its fixed integer-array extent where present. Pointer cells, unions,
 extra instructions and incompatible operand types gain no authority.
 Pointer facts, runtime bounds and instruction lowering stay unchanged.
-[Complete scheduler source group](../../../experiments/u-imports/scheduler-bit-writes-20261015/analysis.md).
+[Complete scheduler source group](../../../archive/experiments/u-imports/scheduler-bit-writes-20261015/analysis.md).
 
 For fixed-size source `memcpy`/`memmove` and literal-zero `memset`,
 `bulk_write_region.h` describes exactly the written representation, including
@@ -98,9 +98,9 @@ Every overlapped pointer must be a complete slot; pointer-bearing unions,
 partial pointers and unknown extents receive no new entries. No pointer,
 nullability or lifetime fact follows, and executable IR stays unchanged.
 The verifier still checks member access, stored values and lifetime. The
-[copy comparison](../../../experiments/u-imports/bulk-write-authority-20261017/analysis.md)
+[copy comparison](../../../archive/experiments/u-imports/bulk-write-authority-20261017/analysis.md)
 records the remaining member-width rejection after source authority succeeds.
-The [earlier zero-fill comparison](../../../experiments/u-imports/scheduler-zero-writes-20261015/analysis.md)
+The [earlier zero-fill comparison](../../../archive/experiments/u-imports/scheduler-zero-writes-20261015/analysis.md)
 remains separate.
 
 ```sh
@@ -136,7 +136,7 @@ python3 tools/componentizer/idioms/test_debug_parameters.py \
 ```
 
 Thirteen controls check missing prototypes, eliminated formals, refusal
-cases and global layouts. The [key-erasure closure](../../../experiments/u-imports/KEY-ERASURE-CLOSURES.md)
+cases and global layouts. The [key-erasure closure](../../../archive/experiments/u-imports/KEY-ERASURE-CLOSURES.md)
 adds stock admission and separate native/BPF four-vCPU KVM comparisons.
 
 ## Source bitfield write declarations
@@ -156,7 +156,7 @@ python3 tools/componentizer/idioms/test_bitfield_writes.py \
 
 Twelve host controls include real C bitfield assignments, aliased reloads,
 partial-field/neighbor refusals and intervening-write exclusions.
-The [ALPS closure pilot](../../../experiments/u-imports/MASKED-WRITE-CLOSURES.md)
+The [ALPS closure pilot](../../../archive/experiments/u-imports/MASKED-WRITE-CLOSURES.md)
 adds stock admission and separate native/BPF four-vCPU KVM differential tests.
 Shared packed-field synchronization and write authority remain unproved.
 
@@ -670,7 +670,7 @@ and unsupported/undefined folds supply no extra fact. Executable undef/poison
 origins are excluded before ordinary inlining can simplify them; that exclusion
 propagates through the connected defined call context. Debug-only undef is
 ignored. The emitted operation remains the existing constant identity.
-[The original FIFO closure](../../../experiments/u-imports/KFIFO-BOUNDS-CLOSURES.md)
+[The original FIFO closure](../../../archive/experiments/u-imports/KFIFO-BOUNDS-CLOSURES.md)
 now passes with 32 bytes of backing rather than 64; 16 bytes remain rejected.
 
 ```sh
@@ -684,7 +684,7 @@ loaded BTF pointer field as `ebpfos.source.write.borrowed`. This is an access
 path, not a payload extent, permission to change the cell or lifetime/ownership
 inference. Void/byte pointees and byte GEPs are supported; partial cells,
 unions, integer addresses and wider/function pointer payloads stay unsupported.
-The [original FIFO constructor/consumer pilot](../../../experiments/u-imports/KFIFO-SOURCE-CLOSURES.md)
+The [original FIFO constructor/consumer pilot](../../../archive/experiments/u-imports/KFIFO-SOURCE-CLOSURES.md)
 uses both rules with ordinary stack constructor inlining, without native imports.
 
 ```sh
@@ -713,5 +713,5 @@ inference before Linux qualifier annotations and existing image proposals.
 A scoped slice cannot close image-wide writers. Every output records
 `read_promotion=0`; no executable instruction, authority row or accepted reader
 fact follows from the metadata. The [schema and pending writer checks](../../../docs/idioms/hints.md)
-and [matched scheduler group](../../../experiments/u-imports/generated-field-hints-20261017/analysis.md)
+and [matched scheduler group](../../../archive/experiments/u-imports/generated-field-hints-20261017/analysis.md)
 record supported bounds/qualifiers and remaining phase obligations.

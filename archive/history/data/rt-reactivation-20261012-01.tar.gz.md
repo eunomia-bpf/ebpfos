@@ -4,13 +4,13 @@ Recorded 2026-10-10 from `results/rt-reactivation-20261012-01.tar.gz`. Run date 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/README.md](../../../experiments/rt-component-runtime/README.md):
+From [archive/experiments/rt-component-runtime/README.md](../../archive/experiments/rt-component-runtime/README.md):
 
 > ```sh
-> python3 experiments/rt-component-runtime/run_layout.py --grow-samples --reactivation fixed --out results/rt-reactivation-NEW
-> python3 experiments/rt-component-runtime/run_layout.py --grow-samples --recovery journal-fixed --out results/rt-reactivation-rollback-NEW
-> python3 experiments/rt-component-runtime/run_layout.py --reorder-layout --runtime-handover --out results/rt-reactivation-handover-NEW
-> python3 experiments/rt-component-runtime/extract_reactivation.py --before results/rt-reactivation-20261012-01 \
+> python3 archive/experiments/rt-component-runtime/run_layout.py --grow-samples --reactivation fixed --out results/rt-reactivation-NEW
+> python3 archive/experiments/rt-component-runtime/run_layout.py --grow-samples --recovery journal-fixed --out results/rt-reactivation-rollback-NEW
+> python3 archive/experiments/rt-component-runtime/run_layout.py --reorder-layout --runtime-handover --out results/rt-reactivation-handover-NEW
+> python3 archive/experiments/rt-component-runtime/extract_reactivation.py --before results/rt-reactivation-20261012-01 \
 >   --run results/rt-reactivation-NEW --rollback results/rt-reactivation-rollback-NEW --handover results/rt-reactivation-handover-NEW
 > ```
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-imports-guest-c-37-20261002.tar.gz`. Run dat
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/P-GUEST-C-FEEDBACK.md](../../../experiments/u-imports/P-GUEST-C-FEEDBACK.md):
+From [archive/experiments/u-imports/P-GUEST-C-FEEDBACK.md](../../archive/experiments/u-imports/P-GUEST-C-FEEDBACK.md):
 
 > The prior five-ELF four-vCPU KVM run reported two missing C imports.
 > `single_open` maps to `fs/seq_file.c`; `mm_get_unmapped_area` maps to

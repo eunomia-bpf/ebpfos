@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-import-layout-20261002.tar.gz`. Run date 202
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/import-layout/summary.md](../../../docs/history/retired-experiments/p-planner/import-layout/summary.md):
+From [docs/history/retired-archive/experiments/p-planner/import-layout/summary.md](../../../docs/history/retired-archive/experiments/p-planner/import-layout/summary.md):
 
 > The same-build object DWARF contains full direct pointee layouts for the
 > planner's imported `bio`, `page`, and `net_device` pointers. `pahole` prints

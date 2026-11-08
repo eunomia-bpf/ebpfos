@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-export-integration-20261016-01`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/exports-analysis.md](../../../experiments/pp-process-versions/exports-analysis.md):
+From [archive/experiments/pp-process-versions/exports-analysis.md](../../archive/experiments/pp-process-versions/exports-analysis.md):
 
 > The separate native/compiled four-vCPU/2GiB KVM pair passes24 fork children,
 > 216 fresh split-decision requests,48 independent mm updates,24 shared-alias

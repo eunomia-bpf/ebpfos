@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-busybox-random-20261014-07`. Run date 2026-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/random-link-analysis.md](../../../experiments/rt-component-runtime/native-entry/random-link-analysis.md):
+From [archive/experiments/rt-component-runtime/native-entry/random-link-analysis.md](../../archive/experiments/rt-component-runtime/native-entry/random-link-analysis.md):
 
 > The target was chosen from WK's completed open-boundary table
 > `docs/history/wk-runs/wk-busybox-open-scope-20261015T003254Z-result/functions.csv`.

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-vma-strict-20261014-01`. Run date 2026-10-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/vma-strict-analysis.md](../../../experiments/rt-component-runtime/vma-strict-analysis.md):
+From [archive/experiments/rt-component-runtime/vma-strict-analysis.md](../../archive/experiments/rt-component-runtime/vma-strict-analysis.md):
 
 > Raw `results/rt-vma-strict-20261014-01/` contains the fresh layout guests,
 > full extraction and comparisons against

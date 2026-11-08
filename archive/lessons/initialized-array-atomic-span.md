@@ -33,7 +33,7 @@ Inspect actual LLVM aggregate types and DataLayout offsets for unions. Test arra
 The same `{i64, [88 x i8]}` capability union inside canonical `cpu_info`
 passed complete source debug layout matching but failed whole-object
 `matchesStorage`: the union rule required one full-sized alternative. The
-[focused storage rule and CSV](../../experiments/u-imports/percpu-union-storage-20261011.md)
+[focused storage rule and CSV](../archive/experiments/u-imports/percpu-union-storage-20261011.md)
 retain its exact 336-byte object/96-byte union, a real alternative at offset
 zero and one contiguous byte tail. Every native alternative must recursively
 be scalar storage; pointer-bearing padded alternatives still refuse. Two

@@ -4,7 +4,7 @@
 The manifest-aware correction inherited from SCH now has fresh KVM evidence
 for all ten complete scheduler graphs. Three previously admitted scheduler
 controls remain admitted. This closes the outstanding replay/verification
-step in [SCH's handoff](../../../../experiments/sch-file-link/callback-linkage-20261017/analysis.md);
+step in [SCH's handoff](../../sch-file-link/callback-linkage-20261017/analysis.md);
 it adds no field invariant, complete admission or live entry replacement.
 
 Two real four-CPU/4-GiB KVM boots make 23 load attempts: the three admitted

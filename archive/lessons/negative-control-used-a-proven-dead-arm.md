@@ -26,7 +26,7 @@ write. The unchanged pass passed; the extended pass failed local assertion 16.
 
 The control now uses an independent input for the oversized arm and separately
 checks the proven-small select. Both pass, together with the complete existing
-source-type suite. [Analysis and CSV](../../experiments/sc-static-calls/ALLOCATED-TAILS-20261010.md).
+source-type suite. [Analysis and CSV](../archive/experiments/sc-static-calls/ALLOCATED-TAILS-20261010.md).
 Raw: `results/sc-allocated-tails-20261010.tar.gz`
 (`old-tests-new-pass.log`, `baseline-controls.log`, `controls-final.log`).
 These are host compiler controls, not execution or admission evidence.
@@ -59,7 +59,7 @@ This is test interpretation, not permission to discard a source path.
 
 ## Notice it early
 
-The [SC caller-path comparison/CSV](../../experiments/sc-static-calls/CALLER-PATH-SPANS-20261011.md)
+The [SC caller-path comparison/CSV](../archive/experiments/sc-static-calls/CALLER-PATH-SPANS-20261011.md)
 repeats the need to test the analyzed source facts. Its first unknown-input
 negative changes a live call operand but leaves `Analysis::sourceInputs` with
 the original bounded argument. That map intentionally retains pre-lowering

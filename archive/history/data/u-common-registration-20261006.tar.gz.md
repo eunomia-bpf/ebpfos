@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-common-registration-20261006.tar.gz`. Run da
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/REGISTRATION-COMMON.md](../../../experiments/u-imports/REGISTRATION-COMMON.md):
+From [archive/experiments/u-imports/REGISTRATION-COMMON.md](../../archive/experiments/u-imports/REGISTRATION-COMMON.md):
 
 > Raw guest loads, verifier logs, composition transcript and per-root report are
 > in `results/u-tagged-fixed-20261006.tar.gz` and

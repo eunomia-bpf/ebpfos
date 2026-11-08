@@ -79,7 +79,7 @@ not execute those originals. Existing
 [vector/frame lesson](../lessons/assembly-stack-and-vectors.md) already owns
 this trap; no duplicate was added. [Data analysis and CSVs](data/p-vector-phis-20261010.tar.gz.md).
 
-SC's [read-alternatives repair/CSV](../../experiments/sc-static-calls/READ-ALTERNATIVES-20261010.md),
+SC's [read-alternatives repair/CSV](../archive/experiments/sc-static-calls/READ-ALTERNATIVES-20261010.md),
 published in
 [b981a17a](https://github.com/eunomia-bpf/ebpfos/commit/b981a17a2645d64cc599bf42ca3a8f70c57065fe),
 retains both actual firmware callback fields and unions their producers rather

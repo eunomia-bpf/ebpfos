@@ -1082,7 +1082,7 @@ kernel or verifier rule changes. Safety remains in design.md.
 
 ## Replacing a runtime with an unfinished migration, October 12
 
-[RT's migration-runtime handover](../../experiments/rt-component-runtime/handover-analysis.md)
+[RT's migration-runtime handover](../archive/experiments/rt-component-runtime/handover-analysis.md)
 returns from a compiled prefix after copying one real min/max object. Two more
 copies and publication remain pending. An independent execution record retains
 the selected runtime as a saved continuation. Closing new admission refuses
@@ -1101,7 +1101,7 @@ open. Existing design safety owns these obligations; no new rule is added.
 
 ## A delayed migration command acted on a newer transaction, October 12
 
-[RT's transaction reuse differential](../../experiments/rt-component-runtime/tokens-analysis.md)
+[RT's transaction reuse differential](../archive/experiments/rt-component-runtime/tokens-analysis.md)
 saves an old migration command, cancels its transaction, and begins a fresh
 transaction selecting the same candidate. Cancellation and publication checked
 the domain's current writer token rather than the command's saved token. Both
@@ -1121,7 +1121,7 @@ retirement. The design and frozen switching obligations remain the rule location
 
 ## Compatible publication re-entry, 2026-10-14
 
-The [compiled tracing-set continuation check/CSVs](../../experiments/rt-component-runtime/native-entry/stepped-analysis.md)
+The [compiled tracing-set continuation check/CSVs](../archive/experiments/rt-component-runtime/native-entry/stepped-analysis.md)
 uses the same ownership rule for updates that return between entry bindings.
 Begin saves the target list and advances a transaction token even if the
 update later reverses. Steps and recovery carry that saved token. The group

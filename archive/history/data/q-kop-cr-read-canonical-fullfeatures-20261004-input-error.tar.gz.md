@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/q-kop-cr-read-canonical-fullfeatures-20261004-
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/p-planner/kop-opcodes/cr-read-binding-result.md](../../../experiments/p-planner/kop-opcodes/cr-read-binding-result.md):
+From [archive/experiments/p-planner/kop-opcodes/cr-read-binding-result.md](../../archive/experiments/p-planner/kop-opcodes/cr-read-binding-result.md):
 
 > The generic rerun wrapper's default variant and one full-feature invocation
 > with a nonexistent import-pairs path failed before a comparable measurement;

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-protected-coverage-20261012T094459Z.tar.gz`
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/PROTECTED-CONTROL-SCHEMA-20261012.md](../../../experiments/sc-static-calls/PROTECTED-CONTROL-SCHEMA-20261012.md):
+From [archive/experiments/sc-static-calls/PROTECTED-CONTROL-SCHEMA-20261012.md](../../archive/experiments/sc-static-calls/PROTECTED-CONTROL-SCHEMA-20261012.md):
 
 > The candidate cannot restore the four delay regressions: WK discovers bindings
 > before unit extraction removes module assembly. Saved WK `082200` already

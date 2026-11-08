@@ -1,6 +1,6 @@
 # A compiler helper had instructions but no callable ELF symbol
 
-The [October16 scheduler reader join](../../experiments/sch-file-link/private-readers-20261016/analysis.md)
+The [October16 scheduler reader join](../archive/experiments/sch-file-link/private-readers-20261016/analysis.md)
 finds another symbol defect: independently lowered read helpers kept the same
 ODR name after one interface had been compacted from five arguments to one.
 Opaque-pointer LLVM linking merged the definitions; LLVM verification accepted
@@ -123,7 +123,7 @@ failure, successful repair and subsequent unsplit-control phase correction.
 The metadata repair changes no source loop cut or memory contract; actual
 typed-object admission and locking across live resumption remain open.
 
-The [October 13 callback repair/CSV](../../experiments/u-imports/callback-debug-20261013.md)
+The [October 13 callback repair/CSV](../archive/experiments/u-imports/callback-debug-20261013.md)
 finds a preparation counterpart: the compiler inlined Linux calls into a
 callback before creating its debug scope. LLVM discarded their locations;
 adding the scope later made 28 linked modules invalid. Creating the actual
@@ -134,7 +134,7 @@ still stop later. Both scoped failures and 512 separate-native source-control
 matches remain in `results/u-callback-debug-20261013/`. Matching metadata repairs
 preparation; it supplies no pointer authority, loop bound or complete closure.
 
-On 2026-10-10 [2fd4a2c8](https://github.com/eunomia-bpf/ebpfos/commit/2fd4a2c8761e07c8cdaea8b0ff3c817d375bde28) records the opposite diagnostic recurrence: changing the LRU writer to external LLVM linkage still leaves DWARF `SPFlagLocalToUnit` and static BTF. The first static-LRU attempt is excluded; existing `normalizeDebugLinkage` makes the actual final BTF global, and the full matrix independently validates the real LRU body before rejecting unmodeled publication at 13 processed instructions. No pointer writer executes. Raw `results/u-typed-pointer-stores-20261010.tar.gz`, `initial-static-lru-attempt/` and `global-matrix-complete-attempt/`; [actual identities, exclusions and verdicts](../../experiments/u-imports/typed-pointer-stores-20261010.md). A source linkage edit alone did not establish the independent-verification boundary.
+On 2026-10-10 [2fd4a2c8](https://github.com/eunomia-bpf/ebpfos/commit/2fd4a2c8761e07c8cdaea8b0ff3c817d375bde28) records the opposite diagnostic recurrence: changing the LRU writer to external LLVM linkage still leaves DWARF `SPFlagLocalToUnit` and static BTF. The first static-LRU attempt is excluded; existing `normalizeDebugLinkage` makes the actual final BTF global, and the full matrix independently validates the real LRU body before rejecting unmodeled publication at 13 processed instructions. No pointer writer executes. Raw `results/u-typed-pointer-stores-20261010.tar.gz`, `initial-static-lru-attempt/` and `global-matrix-complete-attempt/`; [actual identities, exclusions and verdicts](../archive/experiments/u-imports/typed-pointer-stores-20261010.md). A source linkage edit alone did not establish the independent-verification boundary.
 
 Lowering introduced a callable definition after earlier extraction/finalization. Ordinary compiler retention did not ensure the loader-visible symbol and BTF linkage matched that definition. The divergent component and per-function recipes exposed the missing late compiler step. [Archived finalizer design](../history/toolchain-before-end-state/component_link/README.md)
 
@@ -150,7 +150,7 @@ The historical recipes used the same C++ finalizer after the last helper-produci
 
 Inspect the actual relocation target and FUNC symbols when libbpf reports absent text. Exercise a real helper-producing pass through the frozen production order; compare executable sections and retain the next stock failure. [LK reports](../history/toolchain-before-end-state/lk-native-routes/STATUS.md)
 
-For an independently checked control, inspect final debug locality and `BTF_FUNC_GLOBAL` together with the named validation log. Do not credit a static fallback as a successful global contract. [Corrected LRU control](../../experiments/u-imports/typed-pointer-stores-20261010.md).
+For an independently checked control, inspect final debug locality and `BTF_FUNC_GLOBAL` together with the named validation log. Do not credit a static fallback as a successful global contract. [Corrected LRU control](../archive/experiments/u-imports/typed-pointer-stores-20261010.md).
 
 ## Related lessons
 
@@ -177,7 +177,7 @@ its stock private, opaque stack-slot restriction keeps that intermediate
 store unobservable. No arbitrary flags-buffer or interrupt-interleaving
 equivalence is claimed.
 
-The [variable GS operand control/CSV](../../experiments/u-imports/variable-cpu-addresses-20261012.md)
+The [variable GS operand control/CSV](../archive/experiments/u-imports/variable-cpu-addresses-20261012.md)
 first lost its reader's `DISubprogram` when the test builder replaced the
 function body with `Function::deleteBody`. Libbpf refused missing `.BTF.ext`
 function information before verifier admission or execution. Saving and
@@ -221,7 +221,7 @@ object command and final frozen source preserve that distinction.
 
 ## Internalization erased a checked reader's entry contract, 2026-10-14
 
-The [RT segmented-list group/CSV](../../experiments/rt-component-runtime/segcblist-group-analysis.md)
+The [RT segmented-list group/CSV](../archive/experiments/rt-component-runtime/segcblist-group-analysis.md)
 first internalizes every non-exported function. This includes a generated
 read-only helper with an untrusted BTF argument. Two focused KVM loads reject
 a reloaded list tail's following dereference after 180 processed instructions;
@@ -240,7 +240,7 @@ pointer write authority, new lifetime or general pointer-storage proof.
 
 ## Independent scalar computations in a complete component, October 14
 
-[RT's high-resolution timer group/CSV](../../experiments/rt-component-runtime/hrtimer-group-analysis.md)
+[RT's high-resolution timer group/CSV](../archive/experiments/rt-component-runtime/hrtimer-group-analysis.md)
 records that making every source helper static repeats a bit-scan branch tree
 inside its loop. Two KVM loads hit 8,193 jumps before source execution. The
 retained recipe also lacks the current source-proven bitmap progress rule;
@@ -262,7 +262,7 @@ private timer state, with 144 requests/eight switches and zero failures each.
 
 ## A private hold callback lost its return bound, October 14
 
-The [real BusyBox entry switch/CSVs](../experiments/rt-component-runtime/rseq-entry/switch-analysis.md)
+The [real BusyBox entry switch/CSVs](../archive/experiments/rt-component-runtime/rseq-entry/switch-analysis.md)
 repeats the context problem for compiler-generated private loop helpers.
 Two KVM loads refuse after71 processed instructions because the outer bpf_loop
 callback calls an independently checked global whose result is not bounded
@@ -277,7 +277,7 @@ semantics, and does not justify internalizing checked readers or public roots.
 
 ## Preserve the interface until its read ABI is formed, October15
 
-The [RT original-member step/CSVs](../../experiments/rt-component-runtime/native-entry/anon-member-analysis.md) makes a diagnostic copy private before the common read/argument ABI pass. LLVM removes its constant Boolean formal; the original interface description no longer matches, and a scalar dereference at88 rejects after192 processed instructions in run03. Keeping the copy visible through that pass retains its two-formal source description; the existing final context pass then makes it a static member with real ELF FUNC and BTF records. Both final left callers admit at6121/6132 under the unchanged1000000 budget, and a right unobserved direct member stays804. The private helper receives its actual caller context, not a guessed standalone pointer contract. No new pointer trust or source guard is added. Raw results/rt-busybox-anon-member-20261015-03/ and -04/ retain both stages; original source/authority tables stay exact, while the observation code intentionally changes the left executable. This is diagnostic staging, not a new WK admission.
+The [RT original-member step/CSVs](../archive/experiments/rt-component-runtime/native-entry/anon-member-analysis.md) makes a diagnostic copy private before the common read/argument ABI pass. LLVM removes its constant Boolean formal; the original interface description no longer matches, and a scalar dereference at88 rejects after192 processed instructions in run03. Keeping the copy visible through that pass retains its two-formal source description; the existing final context pass then makes it a static member with real ELF FUNC and BTF records. Both final left callers admit at6121/6132 under the unchanged1000000 budget, and a right unobserved direct member stays804. The private helper receives its actual caller context, not a guessed standalone pointer contract. No new pointer trust or source guard is added. Raw results/rt-busybox-anon-member-20261015-03/ and -04/ retain both stages; original source/authority tables stay exact, while the observation code intentionally changes the left executable. This is diagnostic staging, not a new WK admission.
 
 ## Call-cost private helpers, 2026-10-15
 
@@ -294,7 +294,7 @@ input objects still contain NULL checks, but their loaded JIT instructions
 match the plain forms except the return-jump displacement; this fixture does
 not establish a price for a surviving runtime NULL check.
 
-The [October16 scheduler class/CSVs](../../experiments/u-imports/unit-local-functions-20261016/analysis.md) repeats the visibility distinction across independently compiled units. Strong generated storage-call helpers share a symbol despite belonging to different units; merging them could discard different captured constants or caller contracts. Mark compiler implementation roles and namespace those definitions before linking, while retaining external LLVM/global BTF linkage, NoInline, all bodies and parameter tags. Original exports and native declarations keep their names. Twelve symbol controls, two production-linker pairs and72 existing storage controls pass. All33 measured duplicate refusals advance to a missing sched_balance_rq BTF binding in KVM;0 named admissions or real-entry executions are claimed. This is symbol scope, not permission to internalize independently checked functions.
+The [October16 scheduler class/CSVs](../archive/experiments/u-imports/unit-local-functions-20261016/analysis.md) repeats the visibility distinction across independently compiled units. Strong generated storage-call helpers share a symbol despite belonging to different units; merging them could discard different captured constants or caller contracts. Mark compiler implementation roles and namespace those definitions before linking, while retaining external LLVM/global BTF linkage, NoInline, all bodies and parameter tags. Original exports and native declarations keep their names. Twelve symbol controls, two production-linker pairs and72 existing storage controls pass. All33 measured duplicate refusals advance to a missing sched_balance_rq BTF binding in KVM;0 named admissions or real-entry executions are claimed. This is symbol scope, not permission to internalize independently checked functions.
 
 The [October31 IMAGE packager refresh](../../experiments/aot/a3d/rung1/compiler-snapshot/analysis.md)
 finds valid physical BTF and a direct component entry, but the shared KVM

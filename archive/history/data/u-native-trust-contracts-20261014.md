@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-native-trust-contracts-20261014`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/native-trust-contracts-20261014/analysis.md](../../../experiments/u-imports/native-trust-contracts-20261014/analysis.md):
+From [archive/experiments/u-imports/native-trust-contracts-20261014/analysis.md](../../archive/experiments/u-imports/native-trust-contracts-20261014/analysis.md):
 
 > Raw evidence is `results/u-native-trust-contracts-20261014/`:
 > `selection.json.gz`, `prefixes.json.gz`, `objects.json.gz`, `identity.json.gz`,

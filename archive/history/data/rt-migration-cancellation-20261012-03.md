@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-migration-cancellation-20261012-03`. Run da
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/cancellation-analysis.md](../../../experiments/rt-component-runtime/cancellation-analysis.md):
+From [archive/experiments/rt-component-runtime/cancellation-analysis.md](../../archive/experiments/rt-component-runtime/cancellation-analysis.md):
 
 > `results/rt-migration-cancellation-20261012-03/` repeats the preceding layout
 > history with the changed runtime: eight publications, 97 complete observations,

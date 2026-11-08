@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-global-read-regressions-20261014b`. Run dat
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/FINAL-INITIALIZER-LIVENESS-20261014.md](../../../experiments/sc-static-calls/FINAL-INITIALIZER-LIVENESS-20261014.md):
+From [archive/experiments/sc-static-calls/FINAL-INITIALIZER-LIVENESS-20261014.md](../../archive/experiments/sc-static-calls/FINAL-INITIALIZER-LIVENESS-20261014.md):
 
 > Frozen `a472e48b1` overlay over WK `140dbc3c1`, LLVM 18.1.3,
 > image `51a53f1c3344`, 4 CPUs/4096 MiB; limits unchanged. M2's existing

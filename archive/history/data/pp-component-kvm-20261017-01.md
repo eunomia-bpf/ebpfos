@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-component-kvm-20261017-01`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/component-analysis.md](../../../experiments/pp-process-versions/component-analysis.md):
+From [archive/experiments/pp-process-versions/component-analysis.md](../../archive/experiments/pp-process-versions/component-analysis.md):
 
 > Raw evidence: `results/pp-component-host-20261017-01/`,
 > `results/pp-component-worker-20261017-01/`,

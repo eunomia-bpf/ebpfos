@@ -18,7 +18,7 @@ Build the P plugin with the repository's LLVM toolchain, then run:
 ```sh
 clang++ -fPIC -shared -O2 tools/componentizer/plan/x86_ir_pass.cpp \
   -o results/task-address-p.so $(llvm-config --cxxflags --ldflags --libs core passes)
-python3 experiments/p-planner/kop-pointer-tags/test_task_address.py \
+python3 archive/experiments/p-planner/kop-pointer-tags/test_task_address.py \
   --plugin results/task-address-p.so
 sh archive/experiments/p-planner/kop-pointer-tags/task-address/run-kvm.sh \
   results/task-address-kvm IMAGE_WITH_CURRENT_TASK_KOP results/task-address-p.so
@@ -47,4 +47,4 @@ substrate. Both admissions, all CPU/mask comparisons and QEMU exit passed.
 The IR regression also checks that another global is unchanged and ordinary
 pointer offsets retain their typed representation.
 
-Canonical and paired source results are recorded in [../STATUS.md](../../../../../experiments/p-planner/kop-pointer-tags/STATUS.md).
+Canonical and paired source results are recorded in [../STATUS.md](../STATUS.md).

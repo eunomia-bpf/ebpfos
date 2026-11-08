@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-transaction-families-20261002.tar.gz`. Run d
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/transaction-families/summary.md](../../../docs/history/retired-experiments/p-planner/transaction-families/summary.md):
+From [docs/history/retired-archive/experiments/p-planner/transaction-families/summary.md](../../../docs/history/retired-archive/experiments/p-planner/transaction-families/summary.md):
 
 > The original before/after crossing counts, split counts, and same-build BTF
 > comparison are unchanged. The existing 337-candidate coverage screen still

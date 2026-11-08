@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-random-fault-regression-20261014-01`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/random-analysis.md](../../../experiments/rt-component-runtime/native-entry/random-analysis.md):
+From [archive/experiments/rt-component-runtime/native-entry/random-analysis.md](../../archive/experiments/rt-component-runtime/native-entry/random-analysis.md):
 
 > The fresh preceding run, `results/rt-random-fault-regression-20261014-01/`, uses
 > the same repaired packager with the preceding five-component mode. Its

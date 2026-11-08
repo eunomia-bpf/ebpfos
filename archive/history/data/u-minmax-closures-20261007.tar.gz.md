@@ -5,7 +5,7 @@ Reviewed 2026-10-10 from `results/u-minmax-closures-20261007.tar.gz`; named run 
 ## Scope
 
 Retained u minmax closures 20261007 experiment output.
-Original experiment context: [2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md), [MINMAX-CLOSURES.md](../../../experiments/u-imports/MINMAX-CLOSURES.md).
+Original experiment context: [2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md), [MINMAX-CLOSURES.md](../../archive/experiments/u-imports/MINMAX-CLOSURES.md).
 
 Recorded invocation/tool observation (`u-minmax-closures-20261007/before-layout-markers/compiler.log`):
 

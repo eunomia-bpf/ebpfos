@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-imports-linked-modules-37-20261002.tar.gz`. 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/P-MODULE-COMPILE-IN.md](../../../experiments/u-imports/P-MODULE-COMPILE-IN.md):
+From [archive/experiments/u-imports/P-MODULE-COMPILE-IN.md](../../archive/experiments/u-imports/P-MODULE-COMPILE-IN.md):
 
 > Raw closure tables and failures: `results/u-imports-linked-modules-37-20261002/`.
 > A real four-vCPU KVM guest retried all six ELFs. Four stop at missing

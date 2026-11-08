@@ -14,7 +14,7 @@ Observed results (source statements, including failed attempts):
 
 - `pp-process-versions-20261016-05/native-source.log.gz`: echo "error: $< has been modified." >&2; \
 - `pp-process-versions-20261016-05/native-source.log.gz`: $(if $(abs_output),,$(error failed to create output directory "$(output)"))
-- `pp-process-versions-20261016-05/deny-build.log.gz`: {"argv": ["clang-18", "-target", "bpf", "-g", "-O2", "-I", "/workspaces/repository/kernel/tools/lib", "-I", "/usr/include/x86_64-linux-gnu", "-DSPLIT_RESULT=-22", "-c", "/workspaces/repository/experiments/pp-process-versions/policy.bpf.c", "-o", "/workspaces/repository/.build/pp-process-versions-20261016/deny.o"], "rc": 0}
+- `pp-process-versions-20261016-05/deny-build.log.gz`: {"argv": ["clang-18", "-target", "bpf", "-g", "-O2", "-I", "/workspaces/repository/kernel/tools/lib", "-I", "/usr/include/x86_64-linux-gnu", "-DSPLIT_RESULT=-22", "-c", "/workspaces/repository/archive/experiments/pp-process-versions/policy.bpf.c", "-o", "/workspaces/repository/.build/pp-process-versions-20261016/deny.o"], "rc": 0}
 - `pp-process-versions-20261016-05/native-source.log.gz`: $(error GNU Make >= 4.0 is required. Your Make version is $(MAKE_VERSION))
 - `pp-process-versions-20261016-05/compiled/kernel.log.gz`: [    2.062058] busybox (68) used greatest stack depth: 13848 bytes left
 - `pp-process-versions-20261016-05/compiled/kernel.log.gz`: [    2.627246] busybox (77) used greatest stack depth: 13808 bytes left

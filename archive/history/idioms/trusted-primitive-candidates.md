@@ -806,11 +806,11 @@ Cohort shapes and where their target sets come from:
   (`arch/x86/include/asm/smp.h:90`), `clock->read(clock)`
   (`kernel/time/timekeeping.c:299`, `struct clocksource` method).
 
-Lane SC owns the typed lowering: [DISCOVERY.md](../../../experiments/sc-static-calls/DISCOVERY.md)
+Lane SC owns the typed lowering: [DISCOVERY.md](../../archive/experiments/sc-static-calls/DISCOVERY.md)
 (374 keys / 602 call sites / 104 source update sites discovered from canonical
-IR and BTF), [MEASUREMENT.md](../../../experiments/sc-static-calls/MEASUREMENT.md)
+IR and BTF), [MEASUREMENT.md](../../archive/experiments/sc-static-calls/MEASUREMENT.md)
 (53 functions still unresolved after adding target dependencies),
-[CLOSURE-TEST.md](../../../experiments/sc-static-calls/CLOSURE-TEST.md) (both
+[CLOSURE-TEST.md](../../archive/experiments/sc-static-calls/CLOSURE-TEST.md) (both
 selections admitted, 1,024 cases match). Lane I (`experiments/i-indirect/`)
 covers the non-static indirect edges.
 

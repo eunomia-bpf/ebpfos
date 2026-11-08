@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-bitmap-start-20261012.tar.gz`. Run date 2026
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/bitmap-start-20261012.md](../../../experiments/u-imports/bitmap-start-20261012.md):
+From [archive/experiments/u-imports/bitmap-start-20261012.md](../../archive/experiments/u-imports/bitmap-start-20261012.md):
 
 > Raw: `results/u-bitmap-start-20261012/`, compressed command/return-code logs,
 > all failed verbose attempts, final quiet pair, serial output, guest commands,

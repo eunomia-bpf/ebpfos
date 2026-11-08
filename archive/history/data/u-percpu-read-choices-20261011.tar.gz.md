@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-percpu-read-choices-20261011.tar.gz`. Run da
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/percpu-read-choices-20261011.md](../../../experiments/u-imports/percpu-read-choices-20261011.md):
+From [archive/experiments/u-imports/percpu-read-choices-20261011.md](../../archive/experiments/u-imports/percpu-read-choices-20261011.md):
 
 > Raw: `results/u-percpu-read-choices-20261011/final/`, compressed and retained.
 > The runner checks only these two canonical bodies and the existing instruction

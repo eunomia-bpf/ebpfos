@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-bit-iteration-20261010`. Run date 2026-10-10
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/bit-iteration-20261010.md](../../../experiments/u-imports/bit-iteration-20261010.md):
+From [archive/experiments/u-imports/bit-iteration-20261010.md](../../archive/experiments/u-imports/bit-iteration-20261010.md):
 
 > Four-row CSV retains both baseline loads and
 > both failed candidates, object hashes and archive members. Raw:

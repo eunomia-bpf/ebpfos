@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-cut-direct-pairs-20261006.tar.gz`. Run date 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/EFFECT-BTF-RECONCILIATION.md](../../../experiments/u-imports/EFFECT-BTF-RECONCILIATION.md):
+From [archive/experiments/u-imports/EFFECT-BTF-RECONCILIATION.md](../../archive/experiments/u-imports/EFFECT-BTF-RECONCILIATION.md):
 
 > The split encodes each cut native call as an exact-address `inttoptr` call
 > with a `direct-native` target record. The initial context pass recognized

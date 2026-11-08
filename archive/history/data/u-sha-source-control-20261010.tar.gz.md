@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-sha-source-control-20261010.tar.gz`. Run dat
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/sha-source-control-20261010.md](../../../experiments/u-imports/sha-source-control-20261010.md):
+From [archive/experiments/u-imports/sha-source-control-20261010.md](../../archive/experiments/u-imports/sha-source-control-20261010.md):
 
 > Raw: `results/u-sha-source-control-20261010.tar.gz`, retained `summary.json`:
 > all failed attempts, exact final C++ controls, small derived units/objects,

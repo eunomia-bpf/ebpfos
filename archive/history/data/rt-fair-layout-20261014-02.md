@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-fair-layout-20261014-02`. Run date 2026-10-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/fair-layout-analysis.md](../../../experiments/rt-component-runtime/fair-layout-analysis.md):
+From [archive/experiments/rt-component-runtime/fair-layout-analysis.md](../../archive/experiments/rt-component-runtime/fair-layout-analysis.md):
 
 > `results/rt-fair-layout-20261014-02/` stops at separate-object linking before
 > KVM. The logical source types match, but using the storage-only schema as

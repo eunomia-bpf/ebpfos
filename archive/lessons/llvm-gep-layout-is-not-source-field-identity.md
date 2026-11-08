@@ -36,7 +36,7 @@ raw `results/proto-list-tree-writer-phases-20261010/layout-counterexample.gz`.
 
 ## Root cause
 
-The [October 15 enclosing-lock comparison/CSVs](../experiments/u-imports/native-forwarding-20261015/analysis.md)
+The [October 15 enclosing-lock comparison/CSVs](../archive/experiments/u-imports/native-forwarding-20261015/analysis.md)
 finds two conservative stops when deriving an incoming allocation
 requirement: the native lock sits in anonymous union storage, and BTF has
 two typedef pointer spellings of the same exact enclosing record. Following
@@ -141,7 +141,7 @@ attempts are preserved separately, with adjacent nine CSV extracts totalling
 
 [BTF member numbers and offsets](llvm-btf-member-index-mismatch.md).
 
-The [U writer-table correction](../../experiments/u-imports/pointer-field-identity-20261011.md)
+The [U writer-table correction](../archive/experiments/u-imports/pointer-field-identity-20261011.md)
 also distinguishes a field declaration from its enclosing object view.
 `outer.embedded.pointer` and `embedded.pointer` name one BTF pointer member;
 separate nullability records can omit another view's NULL writer. The compiler
@@ -153,7 +153,7 @@ phases and complete writer coverage remain required.
 
 The [debug-type follow-up](../history/data/proto-debug-list-tree-field-identity-20261010.md) retains interrupted host attempts separately. Partial dominating source-debug claims recover some hlist identities where equal-layout LLVM names differ, and identify an out-of-target hlist_bl_node. One analyzer is explicitly stopped; another session disappears without an exit record. Those candidate rows neither complete selected coverage nor grant pointer validity or write authority. Source-debug recovery must preserve inline-frame scope, ambiguous/unavailable identities and incomplete execution separately from byte layout.
 
-The [callback-result follow-up/CSV](../../experiments/sc-static-calls/CALLBACK-RESULTS-20261013.md)
+The [callback-result follow-up/CSV](../archive/experiments/sc-static-calls/CALLBACK-RESULTS-20261013.md)
 recovers the namespace ops field from a source callback's BTF result and an
 exact embedded-record displacement. The initial full-parent-layout check
 refuses `user_namespace` despite equal 832-byte extents, while the selected
@@ -169,7 +169,7 @@ initial layout refusal and failed controls; the first assertion incorrectly
 treated a known immutable initializer's target as unknown, then retained a
 mutable source slot to check the actual open-set obligation.
 
-The [October 14 native-parent effect comparison/CSV](../../experiments/sc-static-calls/PARENT-EFFECT-SPANS-20261014.md)
+The [October 14 native-parent effect comparison/CSV](../archive/experiments/sc-static-calls/PARENT-EFFECT-SPANS-20261014.md)
 finds a redundant fallback after every complete parent and additional native
 view has already been checked. For an erased origin, choosing its smaller
 contained child again rejects a valid parent span. The scoped 431-body scan
@@ -178,7 +178,7 @@ producers and scoped unknown effects. Sixteen controls keep conflicting,
 missing/non-dominating parents, callback overlays and overruns open. This is
 source-effect attribution, with no pointer authority or admission gain.
 
-The [October 14 key-span check/CSV](../../experiments/sc-static-calls/KEY-SPAN-DOMAINS-20261014.md)
+The [October 14 key-span check/CSV](../archive/experiments/sc-static-calls/KEY-SPAN-DOMAINS-20261014.md)
 finds erased non-key addresses placing two SRCU callbacks into every static
 key's candidate set. Reuse all complete storage domains and parent views
 before assigning a write to key function cells. A generic data-span shortcut

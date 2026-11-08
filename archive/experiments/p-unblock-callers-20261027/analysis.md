@@ -1,0 +1,3 @@
+Step 134 adds failure-class selection of existing whole-function native declarations: 15 current assembly candidates and 1,990 additional current-image registration proposals, with 251 refusals, no new bodies or registrations and no default change ([CSV](native-selection/results.csv), [analysis](native-selection/analysis.md)).
+
+Step 135 replays all 48 affected compiled callers: 48/48 compile in both arms, 44/48 load objects prepare in both, and a real KVM comparison gains three verified global bodies with no losses; all three tiers remain unrecorded, with no target execution, entry binding or whole-image admission claim ([CSV](caller-replay/results.csv), [analysis](caller-replay/analysis.md)).

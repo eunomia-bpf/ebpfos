@@ -75,7 +75,7 @@ The four literal rules share the actual
 and [b26af530 patch](https://github.com/eunomia-bpf/ebpfos/commit/b26af530).
 The repaired read-only control has 1,024 native/BPF matches and a 117-instruction
 stock load; invalid host-negative fixtures were not executed. These repairs
-credit no new whole-image bindings or admissions. [Producer-site evidence](../../experiments/sc-static-calls/PRODUCER-SITES-20261010.md)
+credit no new whole-image bindings or admissions. [Producer-site evidence](../archive/experiments/sc-static-calls/PRODUCER-SITES-20261010.md)
 separates reporting order from the unchanged target inventory.
 
 The [integer-result ABI report and CSV](../../experiments/v-verifier/INTEGER-RESULT-ABI-20261010.md)

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-wait-contract-20261002.tar.gz`. Run date 202
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/effect-classification/wait-contract.md](../../../docs/history/retired-experiments/p-planner/effect-classification/wait-contract.md):
+From [docs/history/retired-archive/experiments/p-planner/effect-classification/wait-contract.md](../../../docs/history/retired-archive/experiments/p-planner/effect-classification/wait-contract.md):
 
 > The reports are scoped to this build and exact SSA operands. They do not
 > establish pointer aliasing or lifetime across sleep, an L1 wait service

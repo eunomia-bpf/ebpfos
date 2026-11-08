@@ -11,8 +11,8 @@ retained a failed byte comparison with two reordered entries. Dispatchers were
 iterated from `std::set<Function *>` after report construction. Sorting by name
 restores reporting-on/off byte-identical IR in all three controls. Comparison
 with the earlier compiler normalizes only dispatcher-array/metadata order;
-target and dispatch decisions remain fixed. [Analysis](../../experiments/sc-static-calls/PRODUCER-SITES-20261010.md),
-[CSV](../../experiments/sc-static-calls/producer-sites-20261010.csv) and
+target and dispatch decisions remain fixed. [Analysis](../archive/experiments/sc-static-calls/PRODUCER-SITES-20261010.md),
+[CSV](../archive/experiments/sc-static-calls/producer-sites-20261010.csv) and
 `results/sc-producer-sites-20261010.tar.gz` retain the initial failure and final
 controls. No KVM execution or admission gain follows.
 

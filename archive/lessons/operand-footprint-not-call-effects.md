@@ -21,7 +21,7 @@ The SC candidate tried an explicit complete-footprint mark, excluding calls
 with additional pointer operands. It was withdrawn without a plugin build
 or run because current WK applicability/gain was not established. Ten C++
 BTF lookups and the existing preparation log are the only measured evidence.
-[Short analysis, CSV and retained patch](../../experiments/sc-static-calls/operation-effects.md).
+[Short analysis, CSV and retained patch](../archive/experiments/sc-static-calls/operation-effects.md).
 
 Canonical BTF contains atomic32/atomic64 descriptors but none of the eight
 queried local AND/OR descriptors. WK `035509` lowered zero GS arithmetic,
@@ -30,7 +30,7 @@ do not establish applicability to every other operation. Raw
 `results/sc-operation-effects-20261010.tar.gz` retains all four withdrawn
 product edits, lookup source/data and the saved preparation log. No image
 pass, plugin build, admission or KVM execution followed.
-[Thirteen key facts](../../experiments/sc-static-calls/operation-effects-20261010.csv).
+[Thirteen key facts](../archive/experiments/sc-static-calls/operation-effects-20261010.csv).
 
 ## Root cause
 
@@ -38,7 +38,7 @@ The annotation's subject was the machine operand; the target analysis needed
 the entire lowered call's addressable effects. The extra status pointer was
 outside the marked argument, so consuming that mark as complete would omit
 an output. This is an explicitly inferred source gap, not an observed unsafe
-dispatch, verifier verdict or Linux result. [Source-review scope](../../experiments/sc-static-calls/operation-effects.md).
+dispatch, verifier verdict or Linux result. [Source-review scope](../archive/experiments/sc-static-calls/operation-effects.md).
 
 ## Options and trade-offs
 
@@ -69,7 +69,7 @@ remain open rather than being waived by an operand annotation.
 
 ## Notice it early
 
-The [October 12 void-boundary check/CSV](../../experiments/sc-static-calls/NATIVE-VOID-20261012.md)
+The [October 12 void-boundary check/CSV](../archive/experiments/sc-static-calls/NATIVE-VOID-20261012.md)
 finds an omitted destination in the other direction: the existing atomic32
 descriptor's known four-byte write was absent from the authority table.
 `play_dead_common` rejects for missing field authority; consuming that exact
@@ -102,7 +102,7 @@ Callback overlaps, erased code values, unsupported descriptors and missing
 footprints retain unknown effects. This does not generalize the incomplete
 fault-load operand annotation into a whole-call summary.
 
-[Analysis/CSV](../../experiments/sc-static-calls/CPU-WRITE-EFFECTS-20261011.md)
+[Analysis/CSV](../archive/experiments/sc-static-calls/CPU-WRITE-EFFECTS-20261011.md)
 records 42 false writers removed in four of five scoped CORE bodies; all five
 retain identical printed instructions and pass LLVM verification. Existing
 compiler controls pass; no KVM or closed clock/APIC set is claimed. Raw
@@ -119,7 +119,7 @@ the same destination rather than ignored.
 An area's destination authority does not identify its original source field.
 SC now validates the retained variable/local offset against both BTF domains
 and the actual footprint; loading authority stays on the area root.
-[Analysis/CSV](../../experiments/sc-static-calls/CPU-AREA-SOURCE-20261011.md)
+[Analysis/CSV](../archive/experiments/sc-static-calls/CPU-AREA-SOURCE-20261011.md)
 records 43 scoped false writers removed, without KVM or admission credit.
 The first control copied an earlier standalone DATASEC into its area image;
 the reader correctly refused two per-CPU sections. Another control wrongly
@@ -129,7 +129,7 @@ checks the required source binding. Failed and corrected controls remain in
 
 ## Selected-area continuation, 2026-10-11
 
-The [selected-area comparison and CSV](../../experiments/sc-static-calls/SELECTED-AREA-EFFECTS-20261011.md)
+The [selected-area comparison and CSV](../archive/experiments/sc-static-calls/SELECTED-AREA-EFFECTS-20261011.md)
 finds a second representation of those same source fields. Canonical IR
 already classifies the inspected atomics as data writes; WK's prepared IR
 replaces the original symbol with a `this_cpu_ptr` selection of the complete

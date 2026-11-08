@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-returning-steps-20261012.tar.gz`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/returning-steps-20261012.md](../../../experiments/u-imports/returning-steps-20261012.md):
+From [archive/experiments/u-imports/returning-steps-20261012.md](../../archive/experiments/u-imports/returning-steps-20261012.md):
 
 > Measurements. Compressed raw:
 > `results/u-returning-steps-20261012/`, including all scope attempts, full named

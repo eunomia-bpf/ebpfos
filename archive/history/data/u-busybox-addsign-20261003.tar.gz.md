@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-busybox-addsign-20261003.tar.gz`. Run date 2
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/BUSYBOX-ADD32-SIGN.md](../../../experiments/u-imports/BUSYBOX-ADD32-SIGN.md):
+From [archive/experiments/u-imports/BUSYBOX-ADD32-SIGN.md](../../archive/experiments/u-imports/BUSYBOX-ADD32-SIGN.md):
 
 > The four new BPF objects are `atime_needs_update`, `inode_update_time`,
 > `current_time`, and `inode_set_ctime_current`. Two fail verifier access checks

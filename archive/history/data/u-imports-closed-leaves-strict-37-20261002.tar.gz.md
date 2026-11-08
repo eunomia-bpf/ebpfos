@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-imports-closed-leaves-strict-37-20261002.tar
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/P-CLOSED-LEAF-COMPILE-IN.md](../../../experiments/u-imports/P-CLOSED-LEAF-COMPILE-IN.md):
+From [archive/experiments/u-imports/P-CLOSED-LEAF-COMPILE-IN.md](../../archive/experiments/u-imports/P-CLOSED-LEAF-COMPILE-IN.md):
 
 > Of 287 distinct candidate names, 12 closed C functions were compiled in;
 > 261 slices retain external references, six indirect calls, four writable

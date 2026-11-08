@@ -8,7 +8,7 @@ listed 18 `llvm.prefetch` calls as unknown writers of source callback storage.
 
 On 2026-10-10, [71bd6151](https://github.com/eunomia-bpf/ebpfos/commit/71bd6151)
 published the generic C++ effect-analysis change, scoped controls and the
-[seven-function extract](../../experiments/sc-static-calls/addressable-effects-20261010.csv).
+[seven-function extract](../archive/experiments/sc-static-calls/addressable-effects-20261010.csv).
 
 The scoped C++ comparison found another distinction: `getMemoryEffects()` reports
 prefetch argument memory as readwrite, while the pointer parameter is readonly.
@@ -23,7 +23,7 @@ not its contents from an aliased writable argument or a global. Composite
 carriers and operand bundles retain conservative effects. Calls and their
 LLVM attributes remain intact; no pointer or allocation authority follows.
 
-[Analysis and CSV](../../experiments/sc-static-calls/addressable-effects.md);
+[Analysis and CSV](../archive/experiments/sc-static-calls/addressable-effects.md);
 raw `results/sc-addressable-effects-20261010.tar.gz` retains paired canonical
 reports, source checks and compiler controls. Eighteen false writers removed;
 3,496 other summaries unchanged. No KVM or admission gain established.
@@ -59,7 +59,7 @@ writable aliases or globals. [Actual change and negative controls](https://githu
 owns the shared direct/indirect effect query; [the source controls](../../tools/componentizer/static_calls/test_object_types.cpp)
 retain writable-alias, argument, global and bundled writes. [Design P3/P5](../../docs/design.md)
 still requires complete target sets and actual stock admission. The
-[scoped analysis](../../experiments/sc-static-calls/addressable-effects.md)
+[scoped analysis](../archive/experiments/sc-static-calls/addressable-effects.md)
 records LLVM 18.1.3 host diagnostics and zero execution credit.
 
 ## Notice it early

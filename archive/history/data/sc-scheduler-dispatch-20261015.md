@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-scheduler-dispatch-20261015`. Run date 2026
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015.md](../../../experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015.md):
+From [archive/experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015.md](../../archive/experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015.md):
 
 > Key counts,
 > all function counts,
@@ -19,11 +19,11 @@ No explicit invocation was recovered from the selected text; the existing analys
 Observed results (source statements, including failed attempts):
 
 - `sc-scheduler-dispatch-20261015/csv-line-ending-correction.json.gz`: failure=diff --cached --check refused CSV CRLF as trailing whitespace; no ref/index updated
-- `sc-scheduler-dispatch-20261015/publication-spec.json.gz`: entries.experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-counts.csv.kind=file
-- `sc-scheduler-dispatch-20261015/publication-spec.json.gz`: entries.experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-counts.csv.source=/workspaces/repository/.build/sc-scheduler-dispatch-20261015/publication/experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-counts.csv
-- `sc-scheduler-dispatch-20261015/publication.json.gz`: staged.experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-counts.csv.mode=100644
-- `sc-scheduler-dispatch-20261015/publication.json.gz`: staged.experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-counts.csv.oid=750034535ce0348476bdcb7706631211d29aa076
-- `sc-scheduler-dispatch-20261015/publication.json.gz`: staged.experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-counts.csv.sha256=f9194c773c8b0c4abba92d02dd180336c16baaeaeb3f2ab22c366f533f0f5c32
+- `sc-scheduler-dispatch-20261015/publication-spec.json.gz`: entries.archive/experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-counts.csv.kind=file
+- `sc-scheduler-dispatch-20261015/publication-spec.json.gz`: entries.archive/experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-counts.csv.source=/workspaces/repository/.build/sc-scheduler-dispatch-20261015/publication/archive/experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-counts.csv
+- `sc-scheduler-dispatch-20261015/publication.json.gz`: staged.archive/experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-counts.csv.mode=100644
+- `sc-scheduler-dispatch-20261015/publication.json.gz`: staged.archive/experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-counts.csv.oid=750034535ce0348476bdcb7706631211d29aa076
+- `sc-scheduler-dispatch-20261015/publication.json.gz`: staged.archive/experiments/sc-static-calls/SCHEDULER-DISPATCH-20261015-counts.csv.sha256=f9194c773c8b0c4abba92d02dd180336c16baaeaeb3f2ab22c366f533f0f5c32
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.
 

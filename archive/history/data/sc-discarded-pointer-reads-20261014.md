@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-discarded-pointer-reads-20261014`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/DISCARDED-READ-SCREEN-20261014.md](../../../experiments/sc-static-calls/DISCARDED-READ-SCREEN-20261014.md):
+From [archive/experiments/sc-static-calls/DISCARDED-READ-SCREEN-20261014.md](../../archive/experiments/sc-static-calls/DISCARDED-READ-SCREEN-20261014.md):
 
 > The three suspected discarded reads actually feed nested data loads before
 > bound calls. The complete LLVM-use query changes zero interfaces; no product

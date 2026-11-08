@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-apic-authority-20261012T113508Z.tar.gz`. Ru
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/APIC-WRITER-AUTHORITY-20261012.md](../../../experiments/sc-static-calls/APIC-WRITER-AUTHORITY-20261012.md):
+From [archive/experiments/sc-static-calls/APIC-WRITER-AUTHORITY-20261012.md](../../archive/experiments/sc-static-calls/APIC-WRITER-AUTHORITY-20261012.md):
 
 > Key CSV. Raw scoped queries, controls,
 > headers, failed attempts and receipts:

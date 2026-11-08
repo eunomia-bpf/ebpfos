@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-core-code-producers-20261010.tar.gz`. Run d
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/sc-static-calls/STATUS.md](../../../experiments/sc-static-calls/STATUS.md):
+From [archive/experiments/sc-static-calls/STATUS.md](../../archive/experiments/sc-static-calls/STATUS.md):
 
 > Raw: `results/sc-core-code-producers-20261010.tar.gz` (`probe.cpp`, build
 > logs, `command.json`, `stores.jsonl`, `checks.json`);

@@ -95,12 +95,12 @@ Refuse the publisher while fixture objects are still present, and verify every a
 
 ## Retry overwrite, 2026-10-11
 
-The [object-reader control](../../experiments/u-imports/typed-object-arguments-20261011.md)
+The [object-reader control](../archive/experiments/u-imports/typed-object-arguments-20261011.md)
 preserved the candidate BPF serial and verifier archive under separate names,
 but reused `native.serial.log` before publication. The earlier native raw was
 overwritten; its summary survives. The report claims matching output only for
 the final retained native/BPF pair, not for the missing earlier native trace.
-[Availability extract](../../experiments/u-imports/typed-object-arguments-20261011-retention-scope.csv).
+[Availability extract](../archive/experiments/u-imports/typed-object-arguments-20261011-retention-scope.csv).
 Freeze each attempt's output directory before a retry; raw retention includes
 protection against overwrites, not only deletion. No rerun can recover that
 historical serial. The final run's compressed raw and CSV remain retained.

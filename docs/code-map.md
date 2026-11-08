@@ -10,7 +10,7 @@ This map describes modules, not lane ownership. Current work is in
 [design/README.md](design/README.md). Commands and exact interfaces live beside
 their code. The previous per-file map is preserved in
 [history/code-map-2026-11-03.md](../archive/history/code-map-2026-11-03.md); the static
-[inventory](../experiments/onecode/modules.csv) is historical evidence rather
+[inventory](../archive/experiments/onecode/modules.csv) is historical evidence rather
 than a second source of module ownership.
 
 ## Find the implementation by job
@@ -75,7 +75,7 @@ area `commands.json` files; Python libraries and compiler passes stay directly
 usable. Extend the existing area rather than copying a pipeline into an
 experiment. The [compiler README](../tools/componentizer/README.md) documents
 the command interface. Safe loose-file moves and retained live dependencies are
-listed in [the REORG inventory](../experiments/reorg-20261103/componentizer-files.csv).
+listed in [the REORG inventory](../archive/experiments/reorg-20261103/componentizer-files.csv).
 
 | Module | Path under `tools/componentizer/` | Responsibility |
 |---|---|---|
@@ -155,7 +155,7 @@ have no current readers are under `archive/experiments/`. See the
 [experiment directory](../experiments/README.md) for retained paths. Module directories under
 `tools/` and `runtime/` stay in place; safe loose interfaces are grouped within
 their existing owning modules. Proposed later directory moves are in
-[the reorganization proposal](../experiments/reorg-20261103/code-moves.md).
+[the reorganization proposal](../archive/experiments/reorg-20261103/code-moves.md).
 
 ## Module lookup by job
 
@@ -2011,7 +2011,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Replay closure claims from captured LLVM views, without cache or ELF parser. | [read_call_free_closure.py](../tools/eval/whole_image/read_call_free_closure.py) |
 | Replay real-helper closure evidence from LLVM output; no cache/ELF parser. | [read_helper_closure.py](../tools/eval/whole_image/read_helper_closure.py) |
 | Export queued and compiler snapshots through one implementation; collect snapshots and regenerable completed-stage intermediates. | [rebuild_snapshot.py](../tools/eval/whole_image/rebuild_snapshot.py); historical compiler-command replay is retired under [archive/tools/rebuild_compiler.py](../archive/tools/rebuild_compiler.py). |
-| Qualify rung-unit identity across a tracked verifier edit through shared Native builds and the production extractor/cache recipes. | [incremental_source.py](../experiments/pipeline/incremental_source.py), [incremental-config.json](../experiments/pipeline/incremental-config.json). |
+| Qualify rung-unit identity across a tracked verifier edit through shared Native builds and the production extractor/cache recipes. | [incremental_source.py](../archive/experiments/pipeline/incremental_source.py), [incremental-config.json](../archive/experiments/pipeline/incremental-config.json). |
 | Cross retained compiler snapshots with the historical and current recipes. | [regression_matrix.py](../tools/eval/whole_image/regression_matrix.py) |
 | Retain actual typed inputs for regressions before generated-unit retirement. | [regression_sources.py](../tools/eval/whole_image/regression_sources.py) |
 | Reports only: join M2 idiom candidates and derive current-batch closures. | [report.py](../tools/eval/whole_image/report.py) |

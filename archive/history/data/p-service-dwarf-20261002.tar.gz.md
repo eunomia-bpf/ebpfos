@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-service-dwarf-20261002.tar.gz`. Run date 202
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/effect-classification/service-btf.md](../../../docs/history/retired-experiments/p-planner/effect-classification/service-btf.md):
+From [docs/history/retired-archive/experiments/p-planner/effect-classification/service-btf.md](../../../docs/history/retired-archive/experiments/p-planner/effect-classification/service-btf.md):
 
 > ```sh
 > python3 tools/componentizer/plan/service_btf_compare.py \

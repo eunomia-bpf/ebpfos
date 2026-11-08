@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-qualified-arguments-20261011`. Run date 2026
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/qualified-arguments-20261011.md](../../../experiments/u-imports/qualified-arguments-20261011.md):
+From [archive/experiments/u-imports/qualified-arguments-20261011.md](../../archive/experiments/u-imports/qualified-arguments-20261011.md):
 
 > Raw: **`results/u-qualified-arguments-20261011/`**, compressed and retained.
 > Every verifier message,

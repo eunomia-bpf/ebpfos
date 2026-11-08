@@ -36,7 +36,7 @@ Inventory all readers, writers, operations and deferred effects, including teard
 
 ## Data lifetime after removing all compiled versions, October 13
 
-[RT's storage ownership differential](../../experiments/rt-component-runtime/owned-storage-analysis.md)
+[RT's storage ownership differential](../archive/experiments/rt-component-runtime/owned-storage-analysis.md)
 removes every independently loaded accounting program and closes its bootstrap
 map descriptors after a completed original Linux update. Without a data owner,
 all eight map IDs disappear and fresh compiled code observes initial total/data
@@ -56,7 +56,7 @@ inventoried private object is covered; general Linux object/producer discovery,
 real process-mm lifetime and live BusyBox entry binding remain open. Design
 owns the existing lifetime and preservation obligations; no new rule is added.
 
-The [subsequent accepted-input differential](../../experiments/rt-component-runtime/data-arrivals-analysis.md)
+The [subsequent accepted-input differential](../archive/experiments/rt-component-runtime/data-arrivals-analysis.md)
 shows that holding a data descriptor is only part of its lifecycle. An owner-only
 release closes it with one waiting input and zero code frames. All 144 accepted
 operations still complete once, but every fresh compiled map resets completed
@@ -72,7 +72,7 @@ the rule remains Design Safety rather than a new descriptor or provenance gate.
 
 ## Original mutable globals during code replacement, October 14
 
-[RT's scheduler placement analysis/CSVs](../../experiments/rt-component-runtime/placement-group-analysis.md)
+[RT's scheduler placement analysis/CSVs](../archive/experiments/rt-component-runtime/placement-group-analysis.md)
 retains the owned runqueue map but recreates Linux's original scheduler-setting
 maps on each new load. Native completes 144 requests correctly; compiled
 execution reports eight resets across eight switches, with 127 differing setting

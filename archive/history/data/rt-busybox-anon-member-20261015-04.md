@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-busybox-anon-member-20261015-04`. Run date 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/anon-member-analysis.md](../../../experiments/rt-component-runtime/native-entry/anon-member-analysis.md):
+From [archive/experiments/rt-component-runtime/native-entry/anon-member-analysis.md](../../archive/experiments/rt-component-runtime/native-entry/anon-member-analysis.md):
 
 > - `results/rt-busybox-anon-member-20261015-01/`: native completes; the compiled
 >   controller exits3 after manager admission because it requests the old exec

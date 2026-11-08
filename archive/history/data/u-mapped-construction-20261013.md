@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-mapped-construction-20261013`. Run date 2026
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/mapped-construction-20261013.md](../../../experiments/u-imports/mapped-construction-20261013.md):
+From [archive/experiments/u-imports/mapped-construction-20261013.md](../../archive/experiments/u-imports/mapped-construction-20261013.md):
 
 > One matched before/after field-tool build uses the frozen source commit in
 > `results/u-mapped-construction-20261013/build-receipt.json.gz`; only the two

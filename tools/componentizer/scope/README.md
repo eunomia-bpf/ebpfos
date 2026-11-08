@@ -115,20 +115,20 @@ Other function/argument tags and existing scope options are preserved. The
 tool emits the generic `loop:kernel_protocol` BTF function tag and records E
 as preparation metadata; actual verifier use and admission must be measured
 separately. It inserts no executable instructions and is outside the default
-compiler pending whole-image gain. [Source, KVM and progress/effects CSVs](../../../experiments/u-imports/loop-contracts-20261026/analysis.md).
+compiler pending whole-image gain. [Source, KVM and progress/effects CSVs](../../../archive/experiments/u-imports/loop-contracts-20261026/analysis.md).
 
 The bitcode writer preserves LLVM use-list order explicitly. The separate
 `roundtrip.cpp` diagnostic compares detailed LLVM structural hashes and the
 ordered ordinary SSA uses after serialization, including both frozen name
 lists. It supplies no verifier or binding verdict. A noncanonical-order
 fixture distinguishes preserving output from the old writer even when the
-structural hashes agree. [Serialized-input checks and CSVs](../../../experiments/u-imports/loop-order-20261026/analysis.md).
+structural hashes agree. [Serialized-input checks and CSVs](../../../archive/experiments/u-imports/loop-order-20261026/analysis.md).
 
 `E_present` reports the actual function tag separately from new declarations
 and candidate selection. `tools/eval/whole_image/scope_composition.py` checks
 C/E source preparation and F's original-type/field tables, including both
 frozen name lists; its config supplies the source, BTF files and executables.
-The [composition results](../../../experiments/u-imports/scope-composition-20261026/analysis.md)
+The [composition results](../../../archive/experiments/u-imports/scope-composition-20261026/analysis.md)
 cover metadata and LLVM input preservation only. Pipeline ordering and the
 progress assumptions are described in the
 [protocol-loop argument](../../../docs/idioms/protocol-loops.md#preserving-the-native-premise).
@@ -210,7 +210,7 @@ diagnostic. `--load-only` measures the prepared variants with the existing
 loader and original permissions, including separately supplied optional F
 rows. Its config names every input and selected function. This is a
 measurement controller; it changes no default compiler or census recipe.
-[Matched inputs and verdicts](../../../experiments/u-imports/matched-inputs-20261026/analysis.md).
+[Matched inputs and verdicts](../../../archive/experiments/u-imports/matched-inputs-20261026/analysis.md).
 
 `tools/eval/whole_image/scope_loop_replay.py` measures a selected loop class
 with frozen tools and existing native-source E declarations. The `prepare`,
@@ -219,7 +219,7 @@ original source/compiled closures and driver placement before comparing the
 actual controls to saved WK objects. `compile` is a separate independent-unit
 diagnostic; it does not establish a WK repair when its controls differ.
 The controller emits no loop contracts and changes no default recipe.
-[Wave06 class, controls and verdicts](../../../experiments/u-imports/wave06-loops-20261026/analysis.md).
+[Wave06 class, controls and verdicts](../../../archive/experiments/u-imports/wave06-loops-20261026/analysis.md).
 
 The controller's `recompile` phase lowers both prepared inputs with the same
 frozen compiler and compares them with saved unit objects. `effects` extracts
@@ -230,7 +230,7 @@ checker. Neither phase changes the source contracts or assigns a final tier.
 It reports the existing address-result predicate for every definition, then
 evaluates an annotation-free function scope inside the diagnostic process.
 It emits JSON only. The view neither changes the compiler rule nor generates
-a candidate. [Wave07 CSVs](../../../experiments/u-imports/wave07-20261026/analysis.md)
+a candidate. [Wave07 CSVs](../../../archive/experiments/u-imports/wave07-20261026/analysis.md)
 retain the affected source class and both complete frozen lists.
 
 `tools/eval/whole_image/scope_snapshot.py` combines explicit completed additions

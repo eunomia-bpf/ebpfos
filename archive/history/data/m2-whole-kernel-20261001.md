@@ -26,12 +26,12 @@ From [docs/history/m2-busybox-two-pipeline-recipes.md](../../../docs/history/m2-
 >   --report experiments/m2-busybox-set/joined.md
 > ```
 
-From [docs/history/retired-experiments/p-planner/global-strict-preflight/summary.md](../../../docs/history/retired-experiments/p-planner/global-strict-preflight/summary.md):
+From [docs/history/retired-archive/experiments/p-planner/global-strict-preflight/summary.md](../../../docs/history/retired-archive/experiments/p-planner/global-strict-preflight/summary.md):
 
 > Reproduce with `tools/componentizer/plan/global_preflight.py` using
 > `results/m2-whole-kernel-20261001/` as `--census`,
-> `experiments/p-planner/x86-asm-table-round7.tsv` as `--legacy-table`, and
-> `experiments/p-planner/koperations-round-8/lowering-table.tsv` as
+> `archive/experiments/p-planner/x86-asm-table-round7.tsv` as `--legacy-table`, and
+> `archive/experiments/p-planner/koperations-round-8/lowering-table.tsv` as
 > `--strict-table`, and `d8cb0b8` as `--classifier-revision` to preserve
 > the semantic labels recorded here. The driver reads the canonical units
 > listed in `modules.tsv`; this avoids counting concurrent probe directories

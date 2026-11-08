@@ -28,7 +28,7 @@ Record effective UID/GID and supplementary groups for the actual reader; test ev
 
 ## Prepared process views need real non-root consumers, 2026-10-16
 
-The [PP delegated-view pair/CSVs](../../experiments/pp-process-versions/delegated-analysis.md)
+The [PP delegated-view pair/CSVs](../archive/experiments/pp-process-versions/delegated-analysis.md)
 runs actual mapping creation, descriptor import, rebinding and policy calls
 with real/effective/saved UID/GID1000, empty capability sets and no supplementary
 groups. Root owns preparation; failed root-owner imports and failed view

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-record-inputs-20261011.tar.gz`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/RECORD-INPUTS-20261011.md](../../../experiments/sc-static-calls/RECORD-INPUTS-20261011.md):
+From [archive/experiments/sc-static-calls/RECORD-INPUTS-20261011.md](../../archive/experiments/sc-static-calls/RECORD-INPUTS-20261011.md):
 
 > Key CSV. Raw:
 > `results/sc-record-inputs-20261011.tar.gz` (paired C++ queries, captured sources,
@@ -47,6 +47,6 @@ Table format revision: 2.
 Extraction limitations (current raw availability is recorded in the inventory):
 
 - sc-record-inputs-20261011/callback-control-final.json: JSON parsing failed; preserved diagnostic lines only
-- sc-record-inputs-20261011/delivery-after/experiments/sc-static-calls/record-inputs-20261011.csv: no unambiguous named header; cells retained by position, column meanings need review
+- sc-record-inputs-20261011/delivery-after/archive/experiments/sc-static-calls/record-inputs-20261011.csv: no unambiguous named header; cells retained by position, column meanings need review
 
 CSV extracts: [sc-record-inputs-20261011.tar.gz.001.csv](sc-record-inputs-20261011.tar.gz.001.csv), [sc-record-inputs-20261011.tar.gz.002.csv](sc-record-inputs-20261011.tar.gz.002.csv), [sc-record-inputs-20261011.tar.gz.003.csv](sc-record-inputs-20261011.tar.gz.003.csv), [sc-record-inputs-20261011.tar.gz.004.csv](sc-record-inputs-20261011.tar.gz.004.csv), [sc-record-inputs-20261011.tar.gz.005.csv](sc-record-inputs-20261011.tar.gz.005.csv), [sc-record-inputs-20261011.tar.gz.006.csv](sc-record-inputs-20261011.tar.gz.006.csv), [sc-record-inputs-20261011.tar.gz.007.csv](sc-record-inputs-20261011.tar.gz.007.csv), [sc-record-inputs-20261011.tar.gz.008.csv](sc-record-inputs-20261011.tar.gz.008.csv), [sc-record-inputs-20261011.tar.gz.009.csv](sc-record-inputs-20261011.tar.gz.009.csv), [sc-record-inputs-20261011.tar.gz.010.csv](sc-record-inputs-20261011.tar.gz.010.csv), [sc-record-inputs-20261011.tar.gz.011.csv](sc-record-inputs-20261011.tar.gz.011.csv), [sc-record-inputs-20261011.tar.gz.012.csv](sc-record-inputs-20261011.tar.gz.012.csv), [sc-record-inputs-20261011.tar.gz.013.csv](sc-record-inputs-20261011.tar.gz.013.csv), [sc-record-inputs-20261011.tar.gz.014.csv](sc-record-inputs-20261011.tar.gz.014.csv), [sc-record-inputs-20261011.tar.gz.015.csv](sc-record-inputs-20261011.tar.gz.015.csv), [sc-record-inputs-20261011.tar.gz.016.csv](sc-record-inputs-20261011.tar.gz.016.csv), [sc-record-inputs-20261011.tar.gz.017.csv](sc-record-inputs-20261011.tar.gz.017.csv), [sc-record-inputs-20261011.tar.gz.018.csv](sc-record-inputs-20261011.tar.gz.018.csv).

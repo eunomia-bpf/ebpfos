@@ -5,12 +5,12 @@ The [generated function table](function-status.md) owns receipt-backed verdicts,
 | Work | Evidence location |
 |---|---|
 | Configured source ladder | [A3d](../experiments/aot/a3d/) |
-| Fresh-source reproduction | [Reproduction](../experiments/aot/a3d/repro/analysis.md) |
+| Fresh-source reproduction | [Reproduction](../archive/experiments/aot/a3d/repro/analysis.md) |
 | Runtime component composition | [Runtime rungs](../experiments/aot/runtime-rungs/) |
 | AOT live replacement | [Current live cohorts](../experiments/aot/liveaot/current-rungs/analysis.md) |
 | Measurements and receipt selection | [measure/](../experiments/measure/) |
 | Native/AOT performance studies | [perf/](../experiments/perf/) |
-| Scoped versions and dispatch studies | [plt-poc/](../experiments/plt-poc/) |
+| Scoped versions and dispatch studies | [plt-poc/](../archive/experiments/plt-poc) |
 | Application specialization and agent changes | [usecases/](../experiments/usecases/) |
 | Added-check removal | [norule/](../experiments/norule/) |
 | Test infrastructure and retained fixtures | [testclean/](../experiments/testclean/) |

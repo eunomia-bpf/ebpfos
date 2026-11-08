@@ -36,7 +36,7 @@ Inspect the emitted BTF and each root/export pair, then report object opening, s
 
 ## Resident export inspection, RT, 2026-10-12
 
-[RT's loading measurement](../../experiments/rt-component-runtime/loaded-analysis.md)
+[RT's loading measurement](../archive/experiments/rt-component-runtime/loaded-analysis.md)
 reads the loaded program's function records and resident BTF, rather than
 assuming a context root is the implementation. In
 `results/rt-loaded-exports-20261012-04/`, both actual min/max exports are
@@ -49,7 +49,7 @@ the retired native route or complete cross-object publication.
 
 ## Larger CPU-local test entry retained a call to another root, 2026-10-13
 
-The [four-record allocator test](../../experiments/rt-component-runtime/entry-set-percpu-analysis.md)
+The [four-record allocator test](../archive/experiments/rt-component-runtime/entry-set-percpu-analysis.md)
 first makes its second syscall root call its first root, relying on ordinary
 inlining as the smaller wrappers had done. CPU-local lookup makes the wrapper
 large enough that the call remains. Native guest preparation refuses

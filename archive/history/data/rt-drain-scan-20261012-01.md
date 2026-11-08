@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-drain-scan-20261012-01`. Run date 2026-10-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/drain-analysis.md](../../../experiments/rt-component-runtime/drain-analysis.md):
+From [archive/experiments/rt-component-runtime/drain-analysis.md](../../archive/experiments/rt-component-runtime/drain-analysis.md):
 
 > Raw: `results/rt-drain-scan-20261012-01/`, untracked. The first build and both
 > KVM boots succeeded. Sources, selected original IR, commands, frozen compiler

@@ -37,9 +37,9 @@ isolate the cost of switching support.
 [all attempts](switch-attempts.csv).
 
 ```sh
-python3 experiments/rt-component-runtime/rseq-entry/run_switch.py \
+python3 archive/experiments/rt-component-runtime/rseq-entry/run_switch.py \
   --out results/NEW-RSEQ-SWITCH
-python3 experiments/rt-component-runtime/rseq-entry/extract_switch.py \
+python3 archive/experiments/rt-component-runtime/rseq-entry/extract_switch.py \
   --run results/NEW-RSEQ-SWITCH \
   --out archive/experiments/rt-component-runtime/rseq-entry
 ```
@@ -49,7 +49,7 @@ native tracing objects into retained native Linux objects, use a new build and
 raw directory, and an available BTF encoder:
 
 ```sh
-python3 experiments/rt-component-runtime/rseq-entry/build_switch_image.py \
+python3 archive/experiments/rt-component-runtime/rseq-entry/build_switch_image.py \
   --build .build/NEW-RSEQ-IMAGE --out results/NEW-RSEQ-IMAGE \
   --pahole .build/v-native-register-packets-20261014/pahole-build/pahole
 ```

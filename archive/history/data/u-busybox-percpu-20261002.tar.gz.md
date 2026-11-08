@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-busybox-percpu-20261002.tar.gz`. Run date 20
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/BUSYBOX-PERCPU.md](../../../experiments/u-imports/BUSYBOX-PERCPU.md):
+From [archive/experiments/u-imports/BUSYBOX-PERCPU.md](../../archive/experiments/u-imports/BUSYBOX-PERCPU.md):
 
 > Raw coverage, BPF objects, and guest loader/verifier logs:
 > `results/u-busybox-percpu-20261002/{control,full}/`. The preceding

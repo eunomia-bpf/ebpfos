@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-protection-layout-probe-20261014-01`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/protection-layout-analysis.md](../../../experiments/rt-component-runtime/protection-layout-analysis.md):
+From [archive/experiments/rt-component-runtime/protection-layout-analysis.md](../../archive/experiments/rt-component-runtime/protection-layout-analysis.md):
 
 > Host probe `results/rt-protection-layout-probe-20261014-01/` found a separate
 > reporting bug: `retained_work_members` matched basenames anywhere in a work

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-checked-nullability-inputs-20261014.tar.gz`.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/checked-nullability-inputs-20261014/analysis.md](../../../experiments/u-imports/checked-nullability-inputs-20261014/analysis.md):
+From [archive/experiments/u-imports/checked-nullability-inputs-20261014/analysis.md](../../archive/experiments/u-imports/checked-nullability-inputs-20261014/analysis.md):
 
 > Raw compressed evidence: **`results/u-checked-nullability-inputs-20261014/`**.
 > `controls-before.gz` retains the failing old-compiler assertion;

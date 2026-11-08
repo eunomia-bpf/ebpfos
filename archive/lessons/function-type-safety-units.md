@@ -11,7 +11,7 @@ first original contract; unrelated domains retain their own original.
 The real ext4 inode/socket KVM control rejects the unsafe split and keeps the
 active rule and data unchanged. The finite-domain Lean check covers their
 combined source-user set. Evidence and trust limits are in
-[F7's completed report](../../experiments/formal-f7/analysis.md), with the
+[F7's completed report](../archive/experiments/formal-f7/analysis.md), with the
 before-fix failure retained in `results/formal-f7-domains/before.log`.
 
 ## What happened
@@ -38,7 +38,7 @@ For any permission, identify the function’s actual source writes; for layout c
 
 [typed memory model](typed-memory-model.md), [live object ownership](live-object-ownership.md), [stale pointee layouts](stale-pointee-layouts.md).
 
-The October14 [RT directory/accounting analysis/CSVs](../../experiments/rt-component-runtime/native-entry/setup-analysis.md)
+The October14 [RT directory/accounting analysis/CSVs](../archive/experiments/rt-component-runtime/native-entry/setup-analysis.md)
 retains a combined-header refusal for two inode BTF records: identical tags
 and504-byte sizes do not merge their different complete graphs, including
 after libbpf structural deduplication. Using original source function names
@@ -47,7 +47,7 @@ without granting an inode writer extra fields or non-null pointers. The final
 new group keeps exact source contexts and per-function mm authority; neither
 its grouping nor WK own-body admission supplies missing entry pointer facts.
 
-The October 14 [RT VMA group/CSVs](../../experiments/rt-component-runtime/native-entry/merge-analysis.md)
+The October 14 [RT VMA group/CSVs](../archive/experiments/rt-component-runtime/native-entry/merge-analysis.md)
 repeats the combined-header problem with `vma_merge_struct`: its pointee graph
 receives distinct libbpf names while the original source retains its own
 tags. The existing source-type comparison refuses despite matching registers
@@ -71,7 +71,7 @@ an existing allocation or consistent native interface endpoint in addition to
 complete storage-layout equality.
 
 
-The [scheduler argument readback/CSVs](../../experiments/sc-static-calls/SCHED-ARGUMENT-READBACK-20261015.md) compares all four WK183356 fixed-memory own-loss pairs: original code bytes and normalized ELF relocations agree, while their generated callers differ. A changed whole-object hash alone did not locate a changed original computation. The typed kernel input cannot be downgraded to byte memory to erase its field authority. Existing inference also sees two2944-byte52-field `rq` records whose complete native graphs differ; three nominal pointer candidates do not match the complete source graph. Sizes, record names and module grouping cannot choose that interface. This additional missing proof is not isolated as the sole reason for inference0. Five terminal probes introduce no repair, admission or verifier change. WK retired its live unit files during initial preparation; recover SHA-checked terminal inputs from its retained ZIP rather than treating missing live files or diagnostic crashes as compiler failures.
+The [scheduler argument readback/CSVs](../archive/experiments/sc-static-calls/SCHED-ARGUMENT-READBACK-20261015.md) compares all four WK183356 fixed-memory own-loss pairs: original code bytes and normalized ELF relocations agree, while their generated callers differ. A changed whole-object hash alone did not locate a changed original computation. The typed kernel input cannot be downgraded to byte memory to erase its field authority. Existing inference also sees two2944-byte52-field `rq` records whose complete native graphs differ; three nominal pointer candidates do not match the complete source graph. Sizes, record names and module grouping cannot choose that interface. This additional missing proof is not isolated as the sole reason for inference0. Five terminal probes introduce no repair, admission or verifier change. WK retired its live unit files during initial preparation; recover SHA-checked terminal inputs from its retained ZIP rather than treating missing live files or diagnostic crashes as compiler failures.
 
 The [RT context-compatible scheduler group](../../experiments/rt-live/context-analysis.md)
 shows why emitted helper IDs alone do not describe a bare call's context:
@@ -174,7 +174,7 @@ then advance and ten real storage failures remain. The23 array controls keep
 missing VARs, gaps, aliases and source-contract refusals, with512 host-only
 comparisons; whole-module admission and activation remain zero.
 
-The [scheduler provider-argument repair/CSVs](../experiments/sch-file-link/provider-abi-20261016/analysis.md)
+The [scheduler provider-argument repair/CSVs](../archive/experiments/sch-file-link/provider-abi-20261016/analysis.md)
 extends the opaque-pointer recurrence: all four physical registers can be
 pointers while source positions differ and one carries a compiler-private
 packet. Native import discarded the declaration's packet marker, so a later
@@ -188,7 +188,7 @@ cputime to real field-authority/trust failures, rather than granting those
 facts. Final KVM links/restores273 including one new deadline entry; source
 function hits and return/state equivalence remain unmeasured.
 
-The [embedded helper write check/CSVs](../experiments/sch-file-link/embedded-writes-20261016/analysis.md)
+The [embedded helper write check/CSVs](../archive/experiments/sch-file-link/embedded-writes-20261016/analysis.md)
 then reproduces the cputime refusal with the helper's two relative declarations
 already present. The verifier retains `task_struct` plus the member offset,
 so those declarations alone do not name the actual checked destinations.
@@ -200,7 +200,7 @@ the compiler rule; no field permission is treated as pointer or lifetime proof.
 
 ## Pure-view entry contracts include argument requirements, 2026-10-16
 
-The [PP publication check/CSVs](../../experiments/pp-process-versions/argument-analysis.md)
+The [PP publication check/CSVs](../archive/experiments/pp-process-versions/argument-analysis.md)
 adds a cold argument-requirement comparison beside existing register/layout
 checks. A global's verified domain can include a scalar maximum, byte-count
 pairing or interior offset not established by an equal native prototype.
@@ -215,7 +215,7 @@ existing compiler-audited entry path. Exact contract matching is conservative;
 carrying caller-derived facts is separate future work. Raw final controls:
 `results/pp-argument-controls-20261016-03/`.
 
-The [typed operations binding compiler](../../experiments/pp-process-versions/table-analysis.md)
+The [typed operations binding compiler](../archive/experiments/pp-process-versions/table-analysis.md)
 extends this boundary to construction-time stores. BTF uses separate function
 prototype records when parameter names differ: the retained slot and original
 function have identical return/argument type IDs but different prototype IDs.
@@ -226,7 +226,7 @@ emitted C also checks the consumed header's full slot type and layout. This
 compiles attachment stores; it establishes neither object ownership nor that
 an arbitrary callback's policy is correct for its callers.
 
-The [constructor-store follow-up](../../experiments/pp-process-versions/constructor-analysis.md)
+The [constructor-store follow-up](../archive/experiments/pp-process-versions/constructor-analysis.md)
 finds that parsing two modules into one LLVMContext renames an identified record
 even when its source identity and layout agree. Use the source record declaration
 and the linked record layout rather than comparing those temporary IR names.
@@ -244,7 +244,7 @@ The [empty-member follow-up](../experiments/p-asm-files/empty-source-members-202
 The [retained-address replay](../experiments/p-asm-files/retained-address-packets-20261021/analysis.md) closes prepared numeric-only address uses through the existing caller-owned scalar packets after compilation, preserving source callable registers and ownership exclusions. Apply the same compiled-unit phase to leaves, retain only actual provider imports, and retire stale changed-body receipts; a pointer-to-integer cast alone preserves verifier pointer state. Reapplying that phase is idempotent; re-extracting final linked output as source units still rejects its retained source signature. The [RT component replay/CSV](../experiments/rt-live/retained-packet-batches-20261021/analysis.md) also needs the complete compiler-unit phase before native-register restoration. Plain LLVM linking leaves unsized arguments; replaying only scalar packets still leaves rejected typed-pointer and widened member stores. The common linker applies the existing memory and address lowerings together and admits all three additions at the unchanged L1 limit. Their live call counts remain zero; this is admission and lifecycle evidence, not live-state execution or general pointer-producer support.
 The [source-cohort refresh](../experiments/p-asm-files/source-cohort-refresh-20261021/analysis.md) finds that rescanning already packed units missed mandatory memory requirements present before packing; recompilation through existing C++ passes recovers them. Reuse the matching whole-image prepared input and refresh required ABI providers: raw canonical source and retained provider interfaces refused linkage during this run. The [object-contract composition follow-up](../experiments/p-asm-files/object-contract-composition-20261021/analysis.md) preserves non-NULL requirements when introducing trusted roles: `arg:nonnull` selects bounded memory, whereas a trusted object is non-NULL unless explicitly nullable; combining the roles refused entry before the caller's real pointer mismatch became visible. The [writer-stability follow-up](../experiments/p-asm-files/user-writer-stability-20261021/analysis.md) retains user-slot layout proofs through checked non-NULL and inferred output roles, while preserving exact domain, mutability and ownership exclusions. The [whole-image pointer replay](../experiments/p-asm-files/pointer-cohort-20261021/analysis.md) also requires current whole-module preparation before extraction: stale cursor-result and scalar-tail conventions introduce 13 link refusals and a six-argument lowering failure. Retire affected call receipts using the actual emitted-call census: unchanged call-free units can retain their body evidence even when M2 follows referenced data to changed functions; every original source-closure edge remains required. The [numeric-exchange follow-up](../experiments/p-asm-files/atomic-slot-contracts-20261021/analysis.md) exposes checked full-slot exchanges and retains mandatory access extents before nominal object inference and scalar-packet guards obscure the source descriptions. Scalar-only writer analysis reuses the unowned numeric-slot span while retaining atomic order and granting no pointee authority. The [required typed-input follow-up](../experiments/p-asm-files/required-entry-spans-20261021/analysis.md) turns mandatory accesses into checked caller obligations, without assuming any caller satisfies them. Required and optional inferred roles must recover the same source layouts and private caller context; settle role and storage inference together so a repeated pass cannot change the interface. Explicit source roles and component exports retain their checked requirements. The [saved read-cursor follow-up](../experiments/p-asm-files/saved-read-cursors-20261021/analysis.md) closes cursor observations in unowned output slots; inferred memory extents and read-only object roles must compose with the resulting address-word transport, or independently compiled callers and callees choose different physical prototypes. The [cursor-reload follow-up](../experiments/p-asm-files/cursor-reloads-20261021/analysis.md) recovers optimized local slots from an exact `dbg.value(address, deref)` at a matching fixed stack allocation and reuses scalar storage spans for numeric observations in mixed records; neither description establishes pointee authority. The [read-result forwarding follow-up](../experiments/p-asm-files/forwarded-cursor-reads-20261021/analysis.md) closes returned uses in both read-graph consumers and retains the existing primitive read contract before scalar packing hides the forwarding graph; after a compile failure, stop fixture construction and require the freshly compiled target and provider units before crediting execution. The [scalar-result follow-up](../experiments/p-asm-files/scalar-data-results-20261021/analysis.md) separates ordinary integer results from address-return contracts; test state snapshots must bind only declared original globals, preserving synthetic input-map definitions and sections. The [relative-reader follow-up](../experiments/p-asm-files/read-address-offsets-20261021/analysis.md) factors only an existing checked load’s global base and numeric offset, preserves its footprint and grants no writable or trusted authority; private original globals provide differential inputs without writing live per-CPU state. The [composed finite-result follow-up](../experiments/p-asm-files/composed-symbol-results-20261021/analysis.md) reruns the ordinary result lowering after provider decoding; only descriptor offsets already checked against a complete data object become inbounds, and loaded or computed dynamic pointer results remain excluded. Differential extraction must retain generated readers and referenced source data initializers. The [loaded address-offset follow-up](../experiments/p-asm-files/loaded-address-offsets-20261021/analysis.md) separates genuine integer displacements from narrowed pointer origins and recovers complete source cells through inferred read roles without changing authority. Private-object comparisons normalize only declared address words. The [record-view follow-up](../../experiments/p-asm-files/record-writer-views-20261021/analysis.md) composes a complete unowned address slot with its closed checked-read graph when recovering a scalar-storage writer ABI. The ordinary read pass must lower the pointee reads; full-object extents, scalar writes, explicit source roles and exclusions for atomic or protected slots remain checked. Its matched typed frontier and KVM byte observations separate completed closures from the later barriers. The [address-copy comparison](../../experiments/p-asm-files/address-copy-writers-20261021/analysis.md) also recovers complete unowned copies of closed address representations. When other formals become byte-memory interfaces, a remaining NULL-observing typed writer still needs its real private caller state: independent verification otherwise checks an unsupported native write branch even for a NULL caller. The linker retains entry/export contracts and rechecks actual private call obligations; the KVM regression and its repair remain in the CSV. The [derived-cursor follow-up](../experiments/p-asm-files/derived-cursor-copies-20261021/analysis.md) checks every loaded origin when a saved cursor suffix has no reads of its own. A failed candidate must clear its temporary read list before trying the original fallback; otherwise a rejected origin can supply stale observations, as the fabricated-arm control demonstrated. The [checked-reader follow-up](../experiments/p-asm-files/checked-reader-inputs-20261021/analysis.md) retains mandatory source input extents before argument packing obscures them; lowered reader calls still count as read observations, and only an actual full-word reader supplies loaded address bits. These descriptions preserve checked call requirements and grant no pointee authority. The [read-only packet follow-up](../experiments/p-asm-files/readonly-packet-context-20261021/analysis.md) rechecks inferred scalar-read roles and generated artificial packet formals before choosing ordinary memory interfaces or caller-state verification. Explicit source contracts and entry/export bounds still apply; private-helper admission is not independent global-body evidence. Annotation arrays contain tuple nodes: inspect their operands instead of casting them to DINodes. The [RT live-entry follow-up](../experiments/rt-live/rtmutex-atomic-batches-20261021/analysis.md) retains `rt_mutex_init_proxy_locked`'s source-prototype refusal and proxy unlock's unnamed source-storage mismatch: admission and private object-byte equality do not establish their interfaces to actual Linux callers. Two related initializers admit but stay unreached in contended PI-futex tests, which receive no compiled-body execution credit.
 
-The [BTF projection follow-up](../../experiments/pp-process-versions/projection-analysis.md)
+The [BTF projection follow-up](../archive/experiments/pp-process-versions/projection-analysis.md)
 exposes a second declaration-walk trap: stripping every derived debug type
 collapses `record **` into `record`, allowing a field load from the wrong
 allocation. The retained earlier compiler accepts that counterexample. Consume
@@ -258,7 +258,7 @@ The [RT selected-export context class](../../experiments/rt-live/context8459-ana
 
 ## PP source discovery, 2026-10-17
 
-The [PP source-allocation follow-up](../../experiments/pp-process-versions/owner-analysis.md)
+The [PP source-allocation follow-up](../archive/experiments/pp-process-versions/owner-analysis.md)
 finds multiple BTF records named `file` in the actual image. A global name
 lookup refuses the otherwise valid publication. Follow the specific record
 reached by the constructor's real pointer loads, then match the selected source
@@ -270,7 +270,7 @@ an association, not object ownership or a view-lifetime proof.
 
 ## Source-selected constructor publications, 2026-10-17
 
-The [PP publication follow-up](../../experiments/pp-process-versions/publication-analysis.md)
+The [PP publication follow-up](../archive/experiments/pp-process-versions/publication-analysis.md)
 retains four inputs accepted by the prior constructor compiler: casts into a
 scalar field, another record pointer, an interior byte and a dynamic offset.
 Finding the constructor argument underneath a store does not establish that
@@ -305,13 +305,13 @@ The [RT directory-entry follow-up](../experiments/rt-live/directory-entry-batche
 
 The [RT callback-batch refusal/CSV](../experiments/rt-live/refused-object-batch-state-20261022/analysis.md) first fails before its intended entry-type check: unused scalar formals let LLVM omit caller register initialization, and the stock verifier rejects a map-value pointer where a scalar is required. Its diagnostic now uses all four arguments. Retain the failed verifier log and verify the rebuilt fixture before awarding publication-type-check credit; this negative fixture receives no Linux-source or execution credit.
 
-The [scheduler enum-effects study/CSV](../experiments/rt-linking/scheduler-enum-effects-20261024/analysis.md) found DIEnumerator constants misclassified as unresolved layout elements. Recording their names, exact values and signedness recovers source layouts without adding store bounds or pointer facts; declaration order alone does not change the type. An accepted source contract also does not establish an executable update: the shared unit planner finds no surviving native copy of the accepted inline policy helper in that image.
+The [scheduler enum-effects study/CSV](../archive/experiments/rt-linking/scheduler-enum-effects-20261024/analysis.md) found DIEnumerator constants misclassified as unresolved layout elements. Recording their names, exact values and signedness recovers source layouts without adding store bounds or pointer facts; declaration order alone does not change the type. An accepted source contract also does not establish an executable update: the shared unit planner finds no surviving native copy of the accepted inline policy helper in that image.
 
-The [selected scheduler policy/CSV](../experiments/rt-linking/scheduler-yield-policy-20261024/analysis.md) initially stops because Linux SYSCALL_DEFINE0 exposes an external alias to a private implementation, and the live BTF omits that alias. Preserve a direct, non-interposable C alias before optimization; refuse casts, chains and hidden argument ABIs. Recover a missing callable type only from the actual homogeneous table prototype and matching ELF slot, retaining existing BTF records. An explicit effect-free syscall replacement still leaves eight original effects unresolved; its declared exception cannot admit an internal or object function that may owe its caller a release. Seven alias controls, twenty exception controls and the KVM trial retain these distinct boundaries.
+The [selected scheduler policy/CSV](../archive/experiments/rt-linking/scheduler-yield-policy-20261024/analysis.md) initially stops because Linux SYSCALL_DEFINE0 exposes an external alias to a private implementation, and the live BTF omits that alias. Preserve a direct, non-interposable C alias before optimization; refuse casts, chains and hidden argument ABIs. Recover a missing callable type only from the actual homogeneous table prototype and matching ELF slot, retaining existing BTF records. An explicit effect-free syscall replacement still leaves eight original effects unresolved; its declared exception cannot admit an internal or object function that may owe its caller a release. Seven alias controls, twenty exception controls and the KVM trial retain these distinct boundaries.
 
 The [pointer-field ABI replay/CSV](../experiments/p-asm-files/pointer-fields-20261024/analysis.md) catches a nominal-layout shortcut: equal containing storage does not establish the layout reached through a loaded pointer. Reach the actual pointer field and compare its complete transitive type graph before retaining downstream uses; nested and transitive changed-target controls must refuse. Keep the default object-inference rule unchanged.
 
-The [current-source file trial/CSV](../experiments/rt-linking/entry-effects-20261025/analysis.md) separates a module-wide address use from an effect of the analyzed entry. An unrelated native operations table must not alone preserve the entry’s scalar result in shared-state comparison. Finish the exposed-callback closure first: a stored self-address, a callback that later exposes the root, helper results and complete-source comparison still retain results exactly. Nineteen controls and589 unchanged fixtures pass; two real configured Linux pairs become compatible and execute in KVM with existing per-function field permissions. This changes neither verifier rules nor functional-correctness guarantees.
+The [current-source file trial/CSV](../archive/experiments/rt-linking/entry-effects-20261025/analysis.md) separates a module-wide address use from an effect of the analyzed entry. An unrelated native operations table must not alone preserve the entry’s scalar result in shared-state comparison. Finish the exposed-callback closure first: a stored self-address, a callback that later exposes the root, helper results and complete-source comparison still retain results exactly. Nineteen controls and589 unchanged fixtures pass; two real configured Linux pairs become compatible and execute in KVM with existing per-function field permissions. This changes neither verifier rules nor functional-correctness guarantees.
 
 The [October26 native F1 report/CSV](../experiments/v-linking/f1-source-20261026/analysis.md) finds 17 source kfunc prototypes completed after native LTO while their renamed, identical source-built versions retain earlier prototypes. The unchanged cold linker refuses the whole journal. Carry the completed source prototype reference only when compiler IR bodies, function types and calling conventions match; retain final BTF names and the refusal for missing names. This repairs 17 native bindings with no native text changes, not a new proof or permission. Source-unit preparation also differs from native ABI eligibility: weak definitions retain ordinary link resolution, and a source compile-time assertion exposed by opening closed-caller assumptions remains a refusal. Of 14,635 earlier prepared selections, 14,360 have every recorded native entry switched; completed workload output alone does not show every body ran.
 

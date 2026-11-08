@@ -69,7 +69,7 @@ correct request succeeds. Raw results/p-native-provider-bulk-20261015/batch-owne
 retains the malformed output. The41 complete native objects remain identical
 between single and batch forms; this is host evidence, not execution.
 
-The [95-input dispatch replay/CSVs](../../experiments/sc-static-calls/SCHEDULER-CUT-DISPATCH-20261015.md)
+The [95-input dispatch replay/CSVs](../../archive/experiments/sc-static-calls/SCHEDULER-CUT-DISPATCH-20261015.md)
 repeats this in a diagnostic that aggregates several LLVM contexts: borrowed
 manifest `StringRef` values outlived the loop's line storage, corrupting the
 combined UTF-8 report. Per-unit reports and transforms had completed, but the
@@ -78,7 +78,7 @@ rows; rerunning both complete arms yields95 parseable matched input rows.
 The malformed report and producer binary remain in the cited raw; this is
 host reporting evidence, not a compiler/verifier rejection or execution.
 
-The [485-context initializer readback](../../experiments/sc-static-calls/INITIALIZER-STORAGE-20261016.md)
+The [485-context initializer readback](../../archive/experiments/sc-static-calls/INITIALIZER-STORAGE-20261016.md)
 repeats this in its24-context residual reader: a global's borrowed name outlives
 its LLVM module and produces invalid UTF-8. `.str()` retains every139 residual
 address with an owned name. The first stdout was lost during Python decoding;
@@ -87,7 +87,7 @@ original reader and corrected output. The485-context storage result was already
 parseable and is unchanged; no invalid residual report receives coverage credit.
 
 
-The [single-record dispatch check/CSVs](../../experiments/sc-static-calls/IMAGE-RECORD-CALL-ABI-20261015.md)
+The [single-record dispatch check/CSVs](../../archive/experiments/sc-static-calls/IMAGE-RECORD-CALL-ABI-20261015.md)
 repeats borrowed JSON names in a diagnostic that frees one image BTF before
 serializing both arms. The first arm's parameter names were corrupted despite
 all graph comparisons passing. Copy each `btf__name_by_offset` string into an
@@ -98,14 +98,14 @@ and original reader source remain in
 it changes no compiler rule, BTF graph or admission result.
 
 
-The [October16 source-call diagnostic](../../experiments/sc-static-calls/SCHEDULER-POINTER-TRANSPORT-20261016.md)
+The [October16 source-call diagnostic](../../archive/experiments/sc-static-calls/SCHEDULER-POINTER-TRANSPORT-20261016.md)
 finds LLVM18 JSON does not implicitly accept a DWARF enum tag: cast the tag
 to an unsigned integer. The failed diagnostic build and corrected reader
 remain under `results/sc-callcast-20261016/`; this changes no product rule.
 
 ## PP source discovery, 2026-10-17
 
-The [factory-source discovery/CSVs](../../experiments/pp-process-versions/owner-analysis.md)
+The [factory-source discovery/CSVs](../../archive/experiments/pp-process-versions/owner-analysis.md)
 repeats the borrowed-name defect when its analysis-only LLVM module is destroyed
 before the final projection report is written. The allocator name becomes
 corrupted text, while generated projection bytes remain correct. Copy every

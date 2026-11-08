@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-narrow-ir-bits-20261012.tar.gz`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/narrow-atomic-bits-20261012.md](../../../experiments/u-imports/narrow-atomic-bits-20261012.md):
+From [archive/experiments/u-imports/narrow-atomic-bits-20261012.md](../../archive/experiments/u-imports/narrow-atomic-bits-20261012.md):
 
 > Raw: `results/u-narrow-ir-bits-20261012/`, compressed sources, compiler snapshot,
 > plugins, selected IR/ELFs, commands, refusals, verifier/JIT output, both guest

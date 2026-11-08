@@ -5,7 +5,7 @@ guard. A component included it directly, then included a layout header that
 also needed those declarations. The same generated record and offset enums
 were defined twice, stopping host preparation before KVM.
 
-The [exec-container migration analysis](../../experiments/rt-component-runtime/binprm-layout-analysis.md)
+The [exec-container migration analysis](../archive/experiments/rt-component-runtime/binprm-layout-analysis.md)
 retains `results/rt-binprm-layout-20261014-01/failure.log.gz` and the exact
 `binprm_types.h.gz`. Clang reports record and enumerator redefinitions and
 identifies both include sites. This is repeated inclusion of one generated

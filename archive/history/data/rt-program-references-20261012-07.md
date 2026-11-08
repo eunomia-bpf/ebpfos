@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-program-references-20261012-07`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/loaded-effects-analysis.md](../../../experiments/rt-component-runtime/loaded-effects-analysis.md):
+From [archive/experiments/rt-component-runtime/loaded-effects-analysis.md](../../archive/experiments/rt-component-runtime/loaded-effects-analysis.md):
 
 > Reference-only regression 07
 > and bare-loader regression 10

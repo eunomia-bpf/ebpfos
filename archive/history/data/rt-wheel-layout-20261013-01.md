@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-wheel-layout-20261013-01`. Run date 2026-10
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/wheel-layout-analysis.md](../../../experiments/rt-component-runtime/wheel-layout-analysis.md):
+From [archive/experiments/rt-component-runtime/wheel-layout-analysis.md](../../archive/experiments/rt-component-runtime/wheel-layout-analysis.md):
 
 > The first successful pair and regression pair remain in
 > `results/rt-wheel-layout-20261013-02` and

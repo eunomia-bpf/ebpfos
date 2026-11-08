@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-log-quiet-20261012.tar.gz`. Run date 2026-10
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/log-quiet-20261012.md](../../../experiments/u-imports/log-quiet-20261012.md):
+From [archive/experiments/u-imports/log-quiet-20261012.md](../../archive/experiments/u-imports/log-quiet-20261012.md):
 
 > Raw: `results/u-log-quiet-20261012/`, compressed exact loader source/build
 > command, all five actual after-attempt records, genuine before rejection,

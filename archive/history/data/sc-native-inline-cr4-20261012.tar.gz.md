@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-native-inline-cr4-20261012.tar.gz`. Run dat
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/NATIVE-INLINE-CR4-20261012.md](../../../experiments/sc-static-calls/NATIVE-INLINE-CR4-20261012.md):
+From [archive/experiments/sc-static-calls/NATIVE-INLINE-CR4-20261012.md](../../archive/experiments/sc-static-calls/NATIVE-INLINE-CR4-20261012.md):
 
 > # Original inline CR4 boundaries
 >

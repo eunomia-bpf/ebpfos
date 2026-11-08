@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-second-hop-20261002.tar.gz`. Run date 2026-1
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/import-layout/second-hop.md](../../../docs/history/retired-experiments/p-planner/import-layout/second-hop.md):
+From [docs/history/retired-archive/experiments/p-planner/import-layout/second-hop.md](../../../docs/history/retired-archive/experiments/p-planner/import-layout/second-hop.md):
 
 > This extends the bounded static layout audit by one level. A missing layout
 > does not imply a type mismatch, and a matching printed layout establishes

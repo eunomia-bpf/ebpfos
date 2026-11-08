@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-time-arrivals-layout-regression-20261013-01
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/time-arrivals-analysis.md](../../../experiments/rt-component-runtime/time-arrivals-analysis.md):
+From [archive/experiments/rt-component-runtime/time-arrivals-analysis.md](../../archive/experiments/rt-component-runtime/time-arrivals-analysis.md):
 
 > - rt-time-arrivals-20261013-01:
 >   native guest completes all 160 source calls and eight accepted requests, but

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-imports-machine-c-37-20261002.tar.gz`. Run d
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/P-MACHINE-C-ROOTS.md](../../../experiments/u-imports/P-MACHINE-C-ROOTS.md):
+From [archive/experiments/u-imports/P-MACHINE-C-ROOTS.md](../../archive/experiments/u-imports/P-MACHINE-C-ROOTS.md):
 
 > At the existing root-directory + `lib/` + `kernel/locking/` cut, the rule
 > finds **240 C-root occurrences, 48 distinct names, across ten components**.

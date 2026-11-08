@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-must-lock-20261002.tar.gz`. Run date 2026-10
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/scope-evidence/must-locks.md](../../../docs/history/retired-experiments/p-planner/scope-evidence/must-locks.md):
+From [docs/history/retired-archive/experiments/p-planner/scope-evidence/must-locks.md](../../../docs/history/retired-archive/experiments/p-planner/scope-evidence/must-locks.md):
 
 > The named combined paths are `spin:eventfd_ctx.wqh` (2),
 > `spin:inode.i_lock` (6), and `spin:pipe_inode_info.rd_wait` (14). The

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-busybox-pcpu-20261012-03`. Run date 2026-10
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/pcpu-analysis.md](../../../experiments/rt-component-runtime/pcpu-analysis.md):
+From [archive/experiments/rt-component-runtime/pcpu-analysis.md](../../archive/experiments/rt-component-runtime/pcpu-analysis.md):
 
 > Raw runs are 02,
 > 03,

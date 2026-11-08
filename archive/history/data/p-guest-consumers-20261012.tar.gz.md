@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-guest-consumers-20261012.tar.gz`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/p-inline-asm/guest-consumers-20261012.md](../../../experiments/p-inline-asm/guest-consumers-20261012.md):
+From [archive/experiments/p-inline-asm/guest-consumers-20261012.md](../../archive/experiments/p-inline-asm/guest-consumers-20261012.md):
 
 > # Remaining guest consumers
 >
@@ -47,10 +47,10 @@ Table format revision: 2.
 
 Extraction limitations (current raw availability is recorded in the inventory):
 
-- p-guest-consumers-20261012/scoped-sources-before-completion.json.gz: scalar experiments/u-imports/run-write-closures.py too large for a key-data record
+- p-guest-consumers-20261012/scoped-sources-before-completion.json.gz: scalar archive/experiments/u-imports/run-write-closures.py too large for a key-data record
 - p-guest-consumers-20261012/scoped-sources-before-completion.json.gz: scalar experiments/v-verifier/run-list-closures.py too large for a key-data record
 - p-guest-consumers-20261012/scoped-sources-before-completion.json.gz: scalar experiments/v-verifier/run-scalar-differential.py too large for a key-data record
-- p-guest-consumers-20261012/scoped-sources.json.gz: scalar experiments/u-imports/run-write-closures.py too large for a key-data record
+- p-guest-consumers-20261012/scoped-sources.json.gz: scalar archive/experiments/u-imports/run-write-closures.py too large for a key-data record
 - p-guest-consumers-20261012/scoped-sources.json.gz: scalar experiments/v-verifier/run-list-closures.py too large for a key-data record
 - p-guest-consumers-20261012/scoped-sources.json.gz: scalar experiments/v-verifier/run-scalar-differential.py too large for a key-data record
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-constructor-image-20261016-03`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/constructor-analysis.md](../../../experiments/pp-process-versions/constructor-analysis.md):
+From [archive/experiments/pp-process-versions/constructor-analysis.md](../../archive/experiments/pp-process-versions/constructor-analysis.md):
 
 > Image01 at `results/pp-constructor-image-20261016-01/` stops before linking:
 > parsing two modules into one LLVMContext renamed a record, despite its matching

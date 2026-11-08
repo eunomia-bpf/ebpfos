@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-argument-controls-20261016-03`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/argument-analysis.md](../../../experiments/pp-process-versions/argument-analysis.md):
+From [archive/experiments/pp-process-versions/argument-analysis.md](../../archive/experiments/pp-process-versions/argument-analysis.md):
 
 > In the final contract KVM guest, three harmless constant-return controls
 > verify at8 processed instructions each. Both a single-member table and a

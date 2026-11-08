@@ -37,7 +37,7 @@ Prototype work is listed in [implementation.md](../../docs/implementation.md); n
 
 Compare module flags and calling conventions before linking wrapper IR.
 
-The [original division control/CSV](../../experiments/u-imports/private-loop-progress-20261013.md)
+The [original division control/CSV](../archive/experiments/u-imports/private-loop-progress-20261013.md)
 repeats this trap on 2026-10-13: its ordinary BPF diagnostic wrapper first
 fails the `wchar_size` link. Matching `-fshort-wchar` repairs it; the compressed
 failure remains `results/u-private-loop-progress-20261013/diff-link-wchar-failure.log.gz`.
@@ -51,7 +51,7 @@ The kernel module flags are retained. Separate-native execution then matches
 
 ## Native PIC flags also belong to source emission, 2026-10-11
 
-The [unsigned pair control/CSV](../../experiments/u-imports/scalar-pair-progress-20261011.md)
+The [unsigned pair control/CSV](../archive/experiments/u-imports/scalar-pair-progress-20261011.md)
 records a host fixture emitted without PIC. Passing `-fPIC` while compiling
 that existing LLVM IR still fails with `R_X86_64_PC32` against `observation`;
 source emission with `-fPIC` fixes the same fixture. Raw:

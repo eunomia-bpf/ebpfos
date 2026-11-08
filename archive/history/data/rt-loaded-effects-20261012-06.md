@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-loaded-effects-20261012-06`. Run date 2026-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/loaded-layout-analysis.md](../../../experiments/rt-component-runtime/loaded-layout-analysis.md):
+From [archive/experiments/rt-component-runtime/loaded-layout-analysis.md](../../archive/experiments/rt-component-runtime/loaded-layout-analysis.md):
 
 > Effect-only regression 06 verifies
 > the previous mode with the shared fixture/entry changes and archived provider

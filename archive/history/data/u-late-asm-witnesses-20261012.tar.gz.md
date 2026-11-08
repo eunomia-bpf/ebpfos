@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-late-asm-witnesses-20261012.tar.gz`. Run dat
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/late-asm-witnesses-20261012.md](../../../experiments/u-imports/late-asm-witnesses-20261012.md):
+From [archive/experiments/u-imports/late-asm-witnesses-20261012.md](../../archive/experiments/u-imports/late-asm-witnesses-20261012.md):
 
 > Raw `results/u-late-asm-witnesses-20261012/` retains compressed build/guest/load
 > logs and `source-and-products.tar.gz`. The first native baseline accidentally

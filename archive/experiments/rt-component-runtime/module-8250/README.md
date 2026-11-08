@@ -27,13 +27,13 @@ separate KVM guest. Serial delivery and journal behavior are compared. This
 measures candidate rollback, not module switch latency or ordinary call cost.
 
 ```sh
-python3 experiments/rt-component-runtime/module-8250/run.py \
+python3 archive/experiments/rt-component-runtime/module-8250/run.py \
   --out results/rt-8250-prepare-20261015-01 \
   --work .build/rt-8250-prepare-20261015-01
 python3 tools/componentizer/component_link/test_entry_plan.py \
   .build/rt-8250-prepare-20261015-01/entry-plan \
   .build/rt-native-entry-20261014-01/image-final/vmlinux
-python3 experiments/rt-component-runtime/module-8250/extract.py \
+python3 archive/experiments/rt-component-runtime/module-8250/extract.py \
   --run results/rt-8250-prepare-20261015-01 \
   --out archive/experiments/rt-component-runtime/module-8250/data
 ```

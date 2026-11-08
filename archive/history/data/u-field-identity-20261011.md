@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-field-identity-20261011`. Run date 2026-10-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/pointer-field-identity-20261011.md](../../../experiments/u-imports/pointer-field-identity-20261011.md):
+From [archive/experiments/u-imports/pointer-field-identity-20261011.md](../../archive/experiments/u-imports/pointer-field-identity-20261011.md):
 
 > LLVM 18.1.3; matching L1 BTF `3fde97bea`, used in place. Raw compressed
 > host controls, paired core reports, scoped IR and compiler recipe:

@@ -30,7 +30,7 @@ where it has no other observable use.
 
 ## Completing source-bounded loops through the stock helper
 
-[Private scalar temporaries and numeric address observations](../../experiments/u-imports/loop-private-scalars-20261014/analysis.md)
+[Private scalar temporaries and numeric address observations](../../archive/experiments/u-imports/loop-private-scalars-20261014/analysis.md)
 extend the existing step-local storage rule to one integer whose exact-width,
 non-atomic accesses all occur in one block after initialization. Its address
 cannot escape or be observed; original volatile operations stay on the step's
@@ -42,7 +42,7 @@ The complete four-root jump-limit pair gains one full original load,
 separate-native representative records. The other three jump roots remain
 blocked; containing WK acceptance is pending. No source bound or budget changes.
 
-[Joint cursor periods](../../experiments/u-imports/affine-read-states-20261014/analysis.md)
+[Joint cursor periods](../../archive/experiments/u-imports/affine-read-states-20261014/analysis.md)
 use the largest modular period for independent constant-stride source words
 after the complete read-only progress proof. Exact cached reads get one
 initial transition before their values depend only on those cursors; an extra
@@ -51,13 +51,13 @@ retain ordinary zero-extension through BPF instruction selection, so unused
 register bits do not enlarge the verifier state. Other effects keep their
 existing full-state bound or refusal; no memory facts or source caps are added.
 
-[Native iterator imports](../../experiments/u-imports/native-iterator-imports-20261014/analysis.md)
+[Native iterator imports](../../archive/experiments/u-imports/native-iterator-imports-20261014/analysis.md)
 use libbpf’s existing function-name flavor when a retained source definition
 occupies a generated native declaration’s name. Original bodies and references
 stay intact; native prototype checks and verifier limits remain unchanged.
 A conflicting generated declaration refuses before mutation.
 
-[Independent and nested finite loops](../../experiments/u-imports/nested-source-loops-20261014/analysis.md)
+[Independent and nested finite loops](../../archive/experiments/u-imports/nested-source-loops-20261014/analysis.md)
 plan source bounds before mutation and lower children before parents. Each
 child must have its own finite-state proof, and removing known natural
 backedges must leave an acyclic traversal. Each loop has independent iterator
@@ -67,7 +67,7 @@ without granting pointer capabilities or memory facts. The complete71-function
 comparison gains four bodies/full loads; allocator metadata nullability and
 unproved source traversals remain independent stops.
 
-[Ordinary reader calls and pointer returns](../../experiments/u-imports/finite-readers-20261014/analysis.md)
+[Ordinary reader calls and pointer returns](../../archive/experiments/u-imports/finite-readers-20261014/analysis.md)
 retain finite-state source bounds after load outlining. One shared check of
 the actual ordinary reader body replaces dependence on its memory attributes;
 volatile or opaque helpers refuse. The caller still needs source progress and
@@ -76,7 +76,7 @@ returns and NULL branches without encoding them or adding any memory fact.
 The complete71-function group gains seven bodies and four full loads; one
 remaining regression body also passes, with its strcmp callee still rejected.
 
-[Source-bounded caller loops and exit repair](../../experiments/u-imports/caller-loop-iterators-20261014/analysis.md)
+[Source-bounded caller loops and exit repair](../../archive/experiments/u-imports/caller-loop-iterators-20261014/analysis.md)
 keep a large loop inline with stock numeric iterators when an actual callee
 also loops. An unpredicated constant maximum from ScalarEvolution supplies
 the complete count; the selection threshold changes representation only.
@@ -87,7 +87,7 @@ cleanup even for parallel switch edges. Unknown bounds retain their existing
 lowering. The five-regression group gains two complete loads; eleven shared
 exit-splitting crashes regain compilation, with their admissions pending.
 
-[Step-local argument arrays](../../experiments/u-imports/step-local-packets-20261014/analysis.md)
+[Step-local argument arrays](../../archive/experiments/u-imports/step-local-packets-20261014/analysis.md)
 retain their physical stack storage when their complete initialization,
 single checked read call and full-object lifetime fit in one basic block.
 Both caller and callee uses must exclude address observation, capture and
@@ -96,7 +96,7 @@ stay in that block and no array state crosses a backedge cut. Larger or
 unproved objects retain the existing restrictions. This adds no source cap
 or pointer/field contract.
 
-[Separate source loops](../../experiments/u-imports/sequential-loop-group-20261014/analysis.md)
+[Separate source loops](../../archive/experiments/u-imports/sequential-loop-group-20261014/analysis.md)
 are planned together before generated calls change source memory attributes.
 Every unbounded loop must have its own complete-state bound; nested or
 unproved loops withhold this shape. Each loop retains its source effects,
@@ -104,7 +104,7 @@ private iterator lifetime and outside cleanup. The same71-function group gains
 one additional complete load, thermal_thresholds_handle; unchanged artifacts
 reuse exact KVM receipts. No execution cap or memory contract is added.
 
-[Read-only carried state](../../experiments/u-imports/busybox-loop-group-20261014/analysis.md)
+[Read-only carried state](../../archive/experiments/u-imports/busybox-loop-group-20261014/analysis.md)
 extends the same complete-state proof to multiple integer or pointer PHIs.
 The source must already promise progress and nonsynchronization; ordinary
 reads must be deterministic. Existing single-counter periodic forms remain
@@ -112,7 +112,7 @@ unchanged. The full71-function BusyBox loop group gains three named bodies
 and two complete loads; missing source promises and memory contracts remain
 independent stops. Annotations+0; containing WK acceptance is pending.
 
-[Finite ordinary effects/CSV](../../../experiments/u-imports/numeric-effect-loops-20261013.md)
+[Finite ordinary effects/CSV](../../archive/experiments/u-imports/numeric-effect-loops-20261013.md)
 extend source bounds to a nonsynchronizing progress loop whose real helper
 graph has only deterministic operations and fixed integer write cells.
 `finite_memory_loop_iterators.h` counts the header's carried bits and every
@@ -125,7 +125,7 @@ independent. The allocator caller's320-bit bound passes its named global check;
 the real metadata scan still rejects nullable arithmetic. No field read or
 annotation is promoted, and containing WK acceptance remains pending.
 
-[Saved-value and writer contracts](../../../experiments/u-imports/callback-buffer-regression-20261013.md)
+[Saved-value and writer contracts](../../archive/experiments/u-imports/callback-buffer-regression-20261013.md)
 are retained before outlining hides source accesses. The existing bounded
 writer ABI supplies checked writable extent/non-NULL requirements to wrapper
 and step. A constant-start/stride affine header PHI with a nonwrapping unsigned
@@ -154,7 +154,7 @@ when inspection of its exact body proves a single ordinary integer load.
 Read permission alone does not establish determinism: volatile reader bodies
 refuse. The loop's effects, rather than the enclosing function's conservative
 memory summary after ABI conversion, establish its read-only behavior.
-[Complete regression check and separate-native differential](../../experiments/u-imports/loop-reader-regressions-20261014/analysis.md).
+[Complete regression check and separate-native differential](../../archive/experiments/u-imports/loop-reader-regressions-20261014/analysis.md).
 This adds no pointer, extent or field fact.
 
 For a w-bit state, a nonzero modular increment repeats within2^w states
@@ -172,7 +172,7 @@ This is our finite-state inference from LLVM's
 not a new LLVM or verifier guarantee. Ordinary memory, caller and lifetime
 obligations still apply at every generated call.
 
-The [two-core and real-caller check/CSV](../../../experiments/u-imports/core-loop-progress-20261013.md)
+The [two-core and real-caller check/CSV](../../archive/experiments/u-imports/core-loop-progress-20261013.md)
 records full2^64 coverage through three synchronous helper levels for the
 original bitmap. Its caller admits too; the allocator still rejects nullable
 metadata, and its caller retains an unproved outer restart loop.
@@ -232,7 +232,7 @@ The compiler describes the actual callback before inlining source calls into
 it. Its call-site location lets LLVM preserve the source's inlined locations;
 adding a scope only afterward loses required direct-call descriptions. This
 changes debug construction, not source instructions, state or contracts.
-[The regression cohort and separate-native control/CSV](../../../experiments/u-imports/callback-debug-20261013.md)
+[The regression cohort and separate-native control/CSV](../../archive/experiments/u-imports/callback-debug-20261013.md)
 retain 28 repaired preparation failures, three named original KVM successes
 and 512 matching complete source-control calls. Containing WK acceptance and
 remaining pointer/closure failures stay open.
@@ -246,7 +246,7 @@ types and parameter tags survive the existing remapping pass. An interface
 that cannot preserve those relations retains its original body. The private
 record selection limit still includes all original arguments; actual combined
 stack use remains checked by the verifier. This adds no pointer, nullability
-or memory permission. [Wider interfaces and separate-native control/CSV](../../../experiments/u-imports/wide-loop-callbacks-20261013.md)
+or memory permission. [Wider interfaces and separate-native control/CSV](../../archive/experiments/u-imports/wide-loop-callbacks-20261013.md)
 record the original zone-watermark admission and 2,048 complete matching calls;
 containing WK acceptance remains pending.
 
@@ -260,11 +260,11 @@ Each generated helper is verified as an ordinary function; no property of a
 pointer or object follows from its scalar return. The existing shift-count
 mode remains available; the general mode is `ebpfos-scalar-computations`.
 
-[Scoped native-caller pairs and separate-native differential/CSV](../../../experiments/u-imports/bounded-loop-callbacks-20261013.md) record two
-original admissions and 560 representative matches. [Long source bounds/CSV](../../../experiments/u-imports/nested-loop-callbacks-20261013.md)
+[Scoped native-caller pairs and separate-native differential/CSV](../../archive/experiments/u-imports/bounded-loop-callbacks-20261013.md) record two
+original admissions and 560 representative matches. [Long source bounds/CSV](../../archive/experiments/u-imports/nested-loop-callbacks-20261013.md)
 extend the helper composition with 148 separate-native matches, including
 group boundaries. The allocator now reaches its nullable field rejection;
-the earlier last-bit load had no completed verdict. [Independent scalar steps/CSV](../../../experiments/u-imports/scalar-loop-steps-20261013.md)
+the earlier last-bit load had no completed verdict. [Independent scalar steps/CSV](../../archive/experiments/u-imports/scalar-loop-steps-20261013.md)
 now admit the original last-bit scan at505 processed instructions, with all
 real global bodies checked. The six-function group leaves five other loops
 open; containing WK acceptance and remaining bitmap/allocator obligations
@@ -287,8 +287,8 @@ The source unsigned backedge comparison supplies the maximum cursor. A
 redundant iteration test exposes B-C visits for source limit B while retaining source exits and
 effects. A merged cursor is accepted only when source zero checks prove its
 progressing input reaches the backedge. The rule grants no memory fact.
-[Core regression and separate-native control](../../../experiments/u-imports/bitmap-scan-regression-20261011.md).
-[Nonzero starts and separate-native control](../../../experiments/u-imports/bitmap-start-20261012.md)
+[Core regression and separate-native control](../../archive/experiments/u-imports/bitmap-scan-regression-20261011.md).
+[Nonzero starts and separate-native control](../../archive/experiments/u-imports/bitmap-start-20261012.md)
 remove the earlier zero-only restriction: xstate starts at2 and permits62 visits.
 
 The source may mask its cursor after adding one. That mask must retain the
@@ -297,7 +297,7 @@ known high zero bits. AND 255 bounds that sum by eight: AND 15 preserves it,
 while AND 7 can wrap it to zero and is refused. An unrestricted 64-bit word
 still requires retaining 64. This refines the scalar progress proof and
 grants no memory, phase or pointer fact. [CPU-scan regression pair and
-separate-native control](../../../experiments/u-imports/bitmap-cpu-regressions-20261012.md).
+separate-native control](../../archive/experiments/u-imports/bitmap-cpu-regressions-20261012.md).
 
 For a carried bitmap, `bitmap_word_progress.h` proves progress by the number
 of set bits. The source must check the initial word is nonzero and take the
@@ -317,7 +317,7 @@ The compiler retains the source branch and adds a redundant iteration
 predicate at the latch. Source exits, accesses and effects remain; the rule
 changes no verifier limit and proves no valid array access, pointer, publication
 state or lifetime. The arithmetic recognition does not rewrite the scan.
-[Timer core and separate-native control](../../../experiments/u-imports/bitmap-word-20261012.md)
+[Timer core and separate-native control](../../archive/experiments/u-imports/bitmap-word-20261012.md)
 records one focused original admission, with next WK acceptance pending.
 
 An array scan is a different loop: loading the next bitmap word does not
@@ -334,7 +334,7 @@ return-address, frame-address, return-slot and saved/restored-stack intrinsics
 before moving the body. The same source check applies to selected children
 and reused implementations. A saved address would still name an implementation
 frame, so it cannot justify source completion. The
-[frame regression controls](../../experiments/u-imports/returning-source-frames-20261017/analysis.md)
+[frame regression controls](../../archive/experiments/u-imports/returning-source-frames-20261017/analysis.md)
 retain the native caller-result counterexample and the valid-loop comparisons;
 this does not supply a logical frame mapping for those refused functions.
 
@@ -346,7 +346,7 @@ values stay in SSA when every traversal executes their definitions before use.
 The temporary analysis entry is removed before emitting code. This preserves
 iteration-local loaded pointers without inventing pointer storage; captured
 pointers and values used after an inner-loop resume still need their original
-typed storage. [Live-value evidence](../../../experiments/u-imports/live-loop-values-20261013.md)
+typed storage. [Live-value evidence](../../archive/experiments/u-imports/live-loop-values-20261013.md)
 retains the scoped bitmap/allocator checks and separate-native comparisons.
 PHI edge stores run before a cut;
 the compiler recomputes latch edges after demotion splits critical edges.
@@ -364,7 +364,7 @@ unsupported carried types and cycles not covered by
 natural-loop latches refuse. Removing all covered backedges leaves an acyclic
 step. A group calls that independently verified step and returns immediately
 on completion; its quantum limits one entry's work, not the source operation.
-The [source-object compiler control](../../../experiments/u-imports/prefix-locals-20261013.md)
+The [source-object compiler control](../../archive/experiments/u-imports/prefix-locals-20261013.md)
 retains ACPI stack bookkeeping and records the diagnostic memory transport,
 separate-native results and remaining original-entry obligations.
 
@@ -390,7 +390,7 @@ unsupported strides retain their pointer-storage obligations. No range or
 nonnull fact follows from the scalar offset. Original bounds, lifetimes,
 argument qualifiers and context must still be checked. Private layout
 changes require fresh invocation records and the existing whole-call epoch
-rules. The [relative cursor compiler and separate-native control](../../../experiments/u-imports/relative-cursors-20261013.md)
+rules. The [relative cursor compiler and separate-native control](../../archive/experiments/u-imports/relative-cursors-20261013.md)
 record both reduced and increased storage costs; original entries stay intact.
 
 Between source loops, an acyclic pointer PHI whose incoming addresses all
@@ -401,7 +401,7 @@ roots (including a NULL alternative), address-space changes, loads and calls
 refuse this normalization. A captured field is never reread. No pointer is
 cast to an integer and no scalar receives pointer authority.
 [Multiple-loop counts, the pointer-join counterexample and separate-native
-execution](../../../experiments/u-imports/multiple-loop-callbacks-20261013.md)
+execution](../../archive/experiments/u-imports/multiple-loop-callbacks-20261013.md)
 record the generic extension and its remaining original-function limits.
 
 Entering a header directly can bypass an existing dominating argument NULL
@@ -412,7 +412,7 @@ keeps idempotence. An invalid active NULL argument returns private failure
 without changing source state or progress. No unchecked argument, mutable
 field or saved pointer gains a fact. Child polling uses the recorded header
 phase even when dispatch passes through this check. The
-[source-check repair and separate-native control](../../../experiments/u-imports/resume-null-checks-20261013.md)
+[source-check repair and separate-native control](../../archive/experiments/u-imports/resume-null-checks-20261013.md)
 record both successful guarded execution and remaining typed-record failures.
 
 The eight-byte-aligned record must belong exclusively to this invocation and remain disjoint
@@ -424,10 +424,10 @@ source result. Ordinary caller replacement requires compiled continuation
 propagation through the caller chain; finite-step admission alone does not
 satisfy that dependency. The tool therefore keeps original source entries and
 their callers intact. [Scoped Linux steps and separate-native
-control](../../../experiments/u-imports/returning-steps-20261012.md) records those
+control](../../archive/experiments/u-imports/returning-steps-20261012.md) records those
 limits and the next WK measurement obligation. No verifier budget changes.
 
-[Retained source bindings](../../experiments/u-imports/retry-source-bindings-20261017/analysis.md)
+[Retained source bindings](../../archive/experiments/u-imports/retry-source-bindings-20261017/analysis.md)
 are required throughout this selected call graph. Cloning a weak definition
 can bypass native symbol resolution and report completion with the wrong
 result. Inspect selected children before both parent emission and reuse;
@@ -461,7 +461,7 @@ rule, including owned local addresses and exact source NULL checks; LLVM
 optimization attributes do not seed it. New contracts are BTF tags checked by
 L1 at every actual call, and are withdrawn if another emitted caller lacks
 proof. Original Linux interfaces and all-writer field tables gain no fact from
-this private graph. [Caller steps and separate-native control](../../../experiments/u-imports/returning-calls-20261012.md)
+this private graph. [Caller steps and separate-native control](../../archive/experiments/u-imports/returning-calls-20261012.md)
 retain the source completion and context obligations above.
 
 ## Bounds supplied by actual constant callers
@@ -478,6 +478,6 @@ execution context remain governed by the source and ordinary verifier checks.
 A shifted unsigned comparison uses the exact masked quotient identity,
 including wrapping inputs; the mask disappears only with a proved source
 range or known high zero bits. It supplies no pointer or field permission.
-[Proof, failures, grouped check and separate-native differential](../../../experiments/u-imports/finite-loop-calls-20261013.md)
+[Proof, failures, grouped check and separate-native differential](../../archive/experiments/u-imports/finite-loop-calls-20261013.md)
 record the final rule. The unchanged general bitmap interface acquires no
 inferred maximum from a subset of callers.

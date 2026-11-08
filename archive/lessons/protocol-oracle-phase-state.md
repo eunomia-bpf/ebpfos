@@ -30,7 +30,7 @@ Document which fields change, persist or are staged at the tested phase. Include
 
 ## Closed admission precedes the completed-input check, 2026-10-13
 
-The [complete-entry input test](../../experiments/rt-component-runtime/entry-set-arrivals-analysis.md)
+The [complete-entry input test](../archive/experiments/rt-component-runtime/entry-set-arrivals-analysis.md)
 first ran 152 accepted/completed operations and 304 original allocator calls in
 native KVM, then reported eight errors because duplicate entry of each completed
 held operation expected `EALREADY` while admission was closed. The existing
@@ -51,7 +51,7 @@ record-specific errno before an earlier gate. Raw repaired/regression runs are
 
 ## Invalid transition does not advance a runtime writer, 2026-10-13
 
-The [loaded-runtime handover](../../experiments/rt-component-runtime/entry-set-runtime-analysis.md)
+The [loaded-runtime handover](../archive/experiments/rt-component-runtime/entry-set-runtime-analysis.md)
 first tries saved-return→empty with a stale token to invalidate a completed
 scan. That transition is unsupported: saved source work must resume before it
 can finish. The runtime returns `EINVAL` before claiming the inventory writer,

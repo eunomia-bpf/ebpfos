@@ -92,7 +92,7 @@ For a repaired compiler crash, inspect the subsequent exact loader/verifier mess
 
 ## A corrupted first call fails function-table validation first, 2026-10-13
 
-The [four-record entry-set extractor](../../experiments/rt-component-runtime/entry-set-percpu-analysis.md)
+The [four-record entry-set extractor](../archive/experiments/rt-component-runtime/entry-set-percpu-analysis.md)
 initially assumes the invalid `0xff` first instruction receives the same
 unknown-opcode diagnostic as the prior smaller roots. The new root begins with
 a call to its private worker. Replacing that call removes a discovered
@@ -119,7 +119,7 @@ The following BusyBox publisher also exposed a reporting-only launch issue: `pyt
 
 ## A load failure is not an observed own-body requirement, 2026-10-26
 
-The [U scope-stop reporting repair/CSVs](../experiments/u-imports/scope-stops-20261026/analysis.md)
+The [U scope-stop reporting repair/CSVs](../archive/experiments/u-imports/scope-stops-20261026/analysis.md)
 finds two historical field-authority load-entry failures duplicated as own-body
 option observations, although `own_body_verdict` is `not_checked`. The class
 table already kept them under body-not-checked; only the observed-option

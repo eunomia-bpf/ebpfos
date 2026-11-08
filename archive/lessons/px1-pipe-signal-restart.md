@@ -59,7 +59,7 @@ provide the evidence. Lane LS maintains the lesson index.
 
 ## A resolver pipe failure can kill its requester, 2026-10-16
 
-The [PP resolver recovery experiment](../../experiments/pp-process-versions/recovery-analysis.md)
+The [PP resolver recovery experiment](../archive/experiments/pp-process-versions/recovery-analysis.md)
 tests another distinction between a syscall error and signal delivery. A raw
 write to a pipe whose reader has exited terminates the control child with
 SIGPIPE; merely checking write's return value cannot recover that client.

@@ -76,7 +76,7 @@ keeps preparation failure separate from verifier rejection and native execution.
 
 ## BTF ID labels at LTO
 
-The [October 11 GS store control](../../experiments/u-imports/percpu-stores-20261011.md)
+The [October 11 GS store control](../archive/experiments/u-imports/percpu-stores-20261011.md)
 repeated the global assembler namespace collision: `BTF_KFUNCS_START(store32_ids)`
 and `store64_ids` collided with fault-store labels during LTO despite C static
 objects. Prefixing the ID labels by their actual family fixed the build; exported
@@ -105,7 +105,7 @@ The [October 20 scalar-writer caller control/CSV](../experiments/p-asm-files/sca
 
 ## Runtime storage-contract fixture recurrence, 2026-10-13
 
-The [loaded-runtime contract diagnostic](../../experiments/rt-component-runtime/entry-set-runtime-analysis.md)
+The [loaded-runtime contract diagnostic](../archive/experiments/rt-component-runtime/entry-set-runtime-analysis.md)
 first declares its global symbol as `license` in the `license` section and
 receives the same three Clang BPF symbol/binding errors. No guest runs for this
 host fixture. The failed source and compile log remain under
@@ -116,7 +116,7 @@ execution are unchanged; this extends the existing symbol-name trap.
 
 ## Source write control, 2026-10-14
 
-The [U source-write control/CSV](../../experiments/u-imports/source-cpu-write-authority-20261014/analysis.md) repeated the license-symbol collision before KVM. Renaming the variable to `words_license` preserves the section; the original compiler failure remains compressed in `results/u-open-obligations-20261014/initial-license/`. The final private scalar-store control matches 2,048 complete records against separate native Linux. This is the existing assembler namespace trap, not a verifier rejection.
+The [U source-write control/CSV](../archive/experiments/u-imports/source-cpu-write-authority-20261014/analysis.md) repeated the license-symbol collision before KVM. Renaming the variable to `words_license` preserves the section; the original compiler failure remains compressed in `results/u-open-obligations-20261014/initial-license/`. The final private scalar-store control matches 2,048 complete records against separate native Linux. This is the existing assembler namespace trap, not a verifier rejection.
 
 The [typed-field observer/CSV](../../experiments/v-verifier/TYPED-FIELD-INPUTS-20261014.md)
 repeats the `license` symbol/section collision before BPF code generation.
@@ -142,4 +142,4 @@ The [October20 live catalogue control](../experiments/rt-live/live-catalog-batch
 
 The October24 [checked-compile controls](../experiments/p-asm-files/checked-compile-20261024/analysis.md) hit the same collision before a guest ran. Use `_license` for the C symbol and `license` for the section; retain the failed code-generation log under `results/p-checked-compile-20261024/scope-license-failure/`. The corrected fixture then reached the independently reported terminal-operation execution refusal.
 
-The entry-object annotation control repeats the lowercase `license`/section collision; naming the fixture symbol `LICENSE` fixes it. The [RT lane CSV](../../experiments/rt-linking/results.csv) records the failed fixture and corrected controls.
+The entry-object annotation control repeats the lowercase `license`/section collision; naming the fixture symbol `LICENSE` fixes it. The [RT lane CSV](../archive/experiments/rt-linking/results.csv) records the failed fixture and corrected controls.

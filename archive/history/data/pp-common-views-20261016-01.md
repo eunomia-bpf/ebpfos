@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-common-views-20261016-01`. Run date 2026-10
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/common-analysis.md](../../../experiments/pp-process-versions/common-analysis.md):
+From [archive/experiments/pp-process-versions/common-analysis.md](../../archive/experiments/pp-process-versions/common-analysis.md):
 
 > Raw: `results/pp-common-views-20261016-01/` through `-05/`.
 > Attempts, integration,

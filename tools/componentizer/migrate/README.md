@@ -396,14 +396,14 @@ conversions; reverse intentionally discards added state. Population adapters
 must wire the stateful API to their actual object lifetimes before they can
 claim preservation across live rollback. No allocation discovery or automatic
 population adoption follows from this generator API. The historical
-[exec-container report](../../../experiments/rt-component-runtime/binprm-layout-analysis.md)
+[exec-container report](../../../archive/experiments/rt-component-runtime/binprm-layout-analysis.md)
 describes the older NULL-only policy, not the current generator.
 
-[RT's KVM analysis/CSVs](../../../experiments/rt-component-runtime/layout-analysis.md)
+[RT's KVM analysis/CSVs](../../../archive/experiments/rt-component-runtime/layout-analysis.md)
 compile both tools' output through the project pipeline and execute live
 min/max migration, checked inverse and rollback in separate native/eBPF guests.
 The tail measurement retains the original LLVM memory operations; actual
-old/new BTF calls and storage strides differ. The [moved-field differential](../../../experiments/rt-component-runtime/prefix-analysis.md)
+old/new BTF calls and storage strides differ. The [moved-field differential](../../../archive/experiments/rt-component-runtime/prefix-analysis.md)
 additionally places the new field first, moves all 37 original Linux accesses
 eight bytes, and matches a separate native reference that runs the unmodified
 original algorithm. Migration, checked reversal and cancellation are compiled
@@ -635,7 +635,7 @@ Globals, escapes, dynamic addresses, pointer-valued accesses, by-value signature
 and dynamic or multi-object local allocations are refused. This is a little-endian,
 supplied typed closure; it is not arbitrary producer/user discovery.
 
-[RT's packed-field KVM differential](../../../experiments/rt-component-runtime/packed-analysis.md)
+[RT's packed-field KVM differential](../../../archive/experiments/rt-component-runtime/packed-analysis.md)
 swaps Linux min/max sample fields with 51 original memory accesses, including
 29 packed words. Both verified migration/reversal and cancellation match the
 unmodified native algorithm. Prefix/tail regressions also pass. The actual source
@@ -643,7 +643,7 @@ IR retains every original access width; execution and host checks remain bounded
 evidence, not a general proof over all layouts or concurrent atomic operations.
 
 
-[RT's sample-growth differential](../../../experiments/rt-component-runtime/growth-analysis.md)
+[RT's sample-growth differential](../../../archive/experiments/rt-component-runtime/growth-analysis.md)
 grows sample storage and array stride from 8 to 16 bytes. The parent grows from
 24 to 56 bytes, including the existing added field and reordered sample members.
 BTF supplies separate source/destination strides for six retained integer leaves.
@@ -683,7 +683,7 @@ retains added values in caller-owned object/generation cells across reapplicatio
 disjoint stable roots and quiesced users; no escaped aliases or heap allocations
 are discovered by this generator.
 
-[RCU group KVM analysis and CSVs](../../../experiments/rt-component-runtime/segcblist-layout-analysis.md)
+[RCU group KVM analysis and CSVs](../../../archive/experiments/rt-component-runtime/segcblist-layout-analysis.md)
 cover 21 pointer fields in 416/424-byte records, both migration directions,
 external-reference refusal, cancellation with old-version progress and partial
 publication rollback. `test_contained_graph.py --tool /path/to/contained-graph`
@@ -691,14 +691,14 @@ checks cycles, aliases, pointer-to-pointer links, NULL, external/one-past/functi
 addresses and unsupported layouts on the host; those host checks establish no
 verifier admission.
 
-[Fair-scheduler layout analysis and CSVs](../../../experiments/rt-component-runtime/fair-layout-analysis.md)
+[Fair-scheduler layout analysis and CSVs](../../../archive/experiments/rt-component-runtime/fair-layout-analysis.md)
 cover eight pointer fields, 65 scalars and four bytes of numeric union storage
 in 640/704-byte records. Both directions, external references, reverse-default
 refusal, cancellation with source progress and partial-publication rollback
 match separate native/eBPF KVM. This moves the owned container; original Linux
 runqueue/entity types stay unchanged. It supplies no live lock-transfer protocol.
 
-[Timer layout KVM analysis/CSVs](../../../experiments/rt-component-runtime/hrtimer-layout-analysis.md)
+[Timer layout KVM analysis/CSVs](../../../archive/experiments/rt-component-runtime/hrtimer-layout-analysis.md)
 extend the contained graph to 85 pointer leaves, 16 const scalar leaves and two
 numeric union regions in 1664/1728-byte records. An anonymous numeric union may
 sit beside a separate pointer: a complete offset-zero alternative supplies
@@ -719,7 +719,7 @@ remains byte-identical; host controls add nonzero immutable values, mismatches,
 large cyclic graphs and NULL roots. No general immutable-object construction,
 external-alias discovery or live timer callback transfer is established.
 
-[VMA layout analysis and CSVs](../../../experiments/rt-component-runtime/vma-layout-analysis.md)
+[VMA layout analysis and CSVs](../../../archive/experiments/rt-component-runtime/vma-layout-analysis.md)
 extend this to a 2944/3008-byte owned graph with seven named integer bitfields.
 Retained bitfields use typed C assignments, with their width and underlying
 BTF type unchanged; read-only bitfields must already agree. There is no address
@@ -749,7 +749,7 @@ Graphs over 512 leaves share bounded sixteen-leaf functions between validation
 and copying phases. Every validation call completes before the first copying
 call. This avoids a measured 704-byte combined-stack rejection without adding
 a second complete helper inventory, removing a target or changing verifier
-limits. [Signal/child-wait KVM analysis and CSVs](../../../experiments/rt-component-runtime/signal-layout-analysis.md)
+limits. [Signal/child-wait KVM analysis and CSVs](../../../archive/experiments/rt-component-runtime/signal-layout-analysis.md)
 cover 326 pointer leaves in 5952/6016-byte records, actual void/RCU rebasing,
 external refusals, cancellation and publication rollback. The complete runtime
 admits at 342980 processed instructions. `test_owned_void_graph.py --tool TOOL
@@ -759,7 +759,7 @@ leave the destination unchanged. These finite controls are not a general
 ownership or migration proof.
 
 
-The [VMA protection layout measurement](../../../experiments/rt-component-runtime/protection-layout-analysis.md)
+The [VMA protection layout measurement](../../../archive/experiments/rt-component-runtime/protection-layout-analysis.md)
 finds that a const view of an anonymous numeric union does not make its whole
 mutable enclosing object immutable. When BTF supplies a named, complete,
 offset-zero, pointer-free member without any const subobject, the generator

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-busybox-exec-20261014-03`. Run date 2026-10
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/exec-README.md](../../../experiments/rt-component-runtime/native-entry/exec-README.md):
+From [archive/experiments/rt-component-runtime/native-entry/exec-README.md](../../archive/experiments/rt-component-runtime/native-entry/exec-README.md):
 
 > The image/compiler prerequisites are those of the preceding setup run.
 > `--source-group results/rt-busybox-exec-20261014-03/source.bc.gz` reuses the

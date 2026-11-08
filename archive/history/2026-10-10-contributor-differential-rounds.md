@@ -4,7 +4,7 @@ Archived on 2026-10-10. These are historical snapshots; current work follows [th
 
 <a id="status"></a>
 
-## Original report: `experiments/omp-differential/STATUS.md`
+## Original report: `archive/experiments/omp-differential/STATUS.md`
 
 <a id="status-contributor-duty--differential-tests-of-compiled-closures"></a>
 # contributor duty — differential tests of compiled closures
@@ -73,7 +73,7 @@ Raw per-pilot logs: `results/omp-sweep-<pilot>-20261007/` (`native-kvm.log`,
 One command per pilot, e.g.:
 
 ```sh
-python3 experiments/u-imports/run-write-closures.py --pilot refcount32 \
+python3 archive/experiments/u-imports/run-write-closures.py --pilot refcount32 \
   --canonical /workspaces/canonical/20261006-2d3e88d9f \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
   --admission-image /workspaces/canonical/20261006-2d3e88d9f/image.bzImage \

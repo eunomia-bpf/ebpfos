@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-busybox-pending-20261015-03`. Run date 2026
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/pending-analysis.md](../../../experiments/rt-component-runtime/native-entry/pending-analysis.md):
+From [archive/experiments/rt-component-runtime/native-entry/pending-analysis.md](../../archive/experiments/rt-component-runtime/native-entry/pending-analysis.md):
 
 > - `results/rt-busybox-pending-20261015-01/`: preparation stops before guests;
 >   early lowering omitted the existing binding pass, leaving one source atomic.

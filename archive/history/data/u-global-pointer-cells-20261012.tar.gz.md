@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-global-pointer-cells-20261012.tar.gz`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/global-pointer-cells-20261012.md](../../../experiments/u-imports/global-pointer-cells-20261012.md):
+From [archive/experiments/u-imports/global-pointer-cells-20261012.md](../../archive/experiments/u-imports/global-pointer-cells-20261012.md):
 
 > Raw: `results/u-global-pointer-cells-20261012/`; source inventory/BTF and host
 > controls in `results/u-image-nonnull-20261012/prb-global-*` and

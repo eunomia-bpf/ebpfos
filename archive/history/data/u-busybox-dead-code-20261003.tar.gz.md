@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-busybox-dead-code-20261003.tar.gz`. Run date
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/p-planner/BUSYBOX-IDENTITY-GLOBALS.md](../../../experiments/p-planner/BUSYBOX-IDENTITY-GLOBALS.md):
+From [archive/experiments/p-planner/BUSYBOX-IDENTITY-GLOBALS.md](../../archive/experiments/p-planner/BUSYBOX-IDENTITY-GLOBALS.md):
 
 > The latest complete control is
 > `results/u-busybox-dead-code-20261003/full/coverage.tsv`; this candidate is

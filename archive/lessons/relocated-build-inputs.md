@@ -84,7 +84,7 @@ source lowering; no BPF load or KVM execution ran.
 
 The record-only reread recovers omitted fields; it does not change the generic reader or fix the compiler. Check decoded content and command-record format before calling target-named compressed payloads binaries or interpreting an empty extract as an empty run. [Missed summaries](host-test-summary-extraction.md) concerns result selection; [nested compressed tables](nested-compressed-table-extraction.md) concerns table routing. [AGENTS.md Execution evidence](../../AGENTS.md) owns publication and honest scope; no new gate or rule is added.
 
-The [typed-target readback/CSV](../../experiments/sc-static-calls/TYPED-TARGET-DESCRIPTORS-20261013.md)
+The [typed-target readback/CSV](../archive/experiments/sc-static-calls/TYPED-TARGET-DESCRIPTORS-20261013.md)
 initially applies `json.load` to WK's `native-set.gz`, raising `Extra data`:
 the JSON command/return-code header is followed by text diagnostics. Reading
 that first line and preserving the remaining text recovers the actual importer
@@ -92,7 +92,7 @@ counts. The failed host read and corrected record are retained compressed;
 neither launches a compiler or guest or changes a verdict.
 
 
-The [scheduler transport replay/CSVs](../../experiments/sc-static-calls/SCHEDULER-PROMOTED-TRANSPORT-20261015.md)
+The [scheduler transport replay/CSVs](../archive/experiments/sc-static-calls/SCHEDULER-PROMOTED-TRANSPORT-20261015.md)
 repeats the same artifact-role trap: decoded WK `build/loop-counts.so.gz` is
 a 1,149-byte command log, not ELF. The saved readback records its first JSON
 line and hash; the exact plugin is recovered from the recipe's output CAS

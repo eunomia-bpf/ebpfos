@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-open-symbols-20261014`. Run date 2026-10-14
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/OPEN-SYMBOL-GROUP-20261014.md](../../../experiments/sc-static-calls/OPEN-SYMBOL-GROUP-20261014.md):
+From [archive/experiments/sc-static-calls/OPEN-SYMBOL-GROUP-20261014.md](../../archive/experiments/sc-static-calls/OPEN-SYMBOL-GROUP-20261014.md):
 
 > LLVM 18.1.3; frozen WK `bd50987d7b37` plus initializer repair `e88632190`;
 > image `2922b6f3174a`, BTF `1e8a7570b1a3`, four CPUs / 4,096 MiB, unchanged

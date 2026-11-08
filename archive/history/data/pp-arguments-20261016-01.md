@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-arguments-20261016-01`. Run date 2026-10-16
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/argument-analysis.md](../../../experiments/pp-process-versions/argument-analysis.md):
+From [archive/experiments/pp-process-versions/argument-analysis.md](../../archive/experiments/pp-process-versions/argument-analysis.md):
 
 > The23 host cases cover matching and absent requirements, argument indices,
 > nullable suffixes, trust, context and unrelated annotations. A separate

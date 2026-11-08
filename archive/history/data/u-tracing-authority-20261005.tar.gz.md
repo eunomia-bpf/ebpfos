@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-tracing-authority-20261005.tar.gz`. Run date
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/TRACING-AUTHORITY.md](../../../experiments/u-imports/TRACING-AUTHORITY.md):
+From [archive/experiments/u-imports/TRACING-AUTHORITY.md](../../archive/experiments/u-imports/TRACING-AUTHORITY.md):
 
 > Raw evidence: `results/u-tracing-authority-20261005/` (C++ reports, generated
 > declaration, kernel build, both guest logs and image hash). The guest image

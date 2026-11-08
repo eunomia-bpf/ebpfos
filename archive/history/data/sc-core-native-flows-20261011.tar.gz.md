@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-core-native-flows-20261011.tar.gz`. Run dat
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/FINITE-FIELD-POINTEES-20261011.md](../../../experiments/sc-static-calls/FINITE-FIELD-POINTEES-20261011.md):
+From [archive/experiments/sc-static-calls/FINITE-FIELD-POINTEES-20261011.md](../../archive/experiments/sc-static-calls/FINITE-FIELD-POINTEES-20261011.md):
 
 > Key CSV. Frozen C++ sources, paired
 > queries and compiler controls: `results/sc-core-native-flows-20261011/`,

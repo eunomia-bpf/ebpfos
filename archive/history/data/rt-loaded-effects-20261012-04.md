@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-loaded-effects-20261012-04`. Run date 2026-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/loaded-effects-analysis.md](../../../experiments/rt-component-runtime/loaded-effects-analysis.md):
+From [archive/experiments/rt-component-runtime/loaded-effects-analysis.md](../../archive/experiments/rt-component-runtime/loaded-effects-analysis.md):
 
 > Run 04 first completes the new
 > policy in both guests. Final run 05

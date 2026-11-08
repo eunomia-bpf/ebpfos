@@ -4,7 +4,7 @@ Archived on 2026-10-10. These are historical snapshots; current work follows [th
 
 <a id="closure-test"></a>
 
-## Original report: `experiments/sc-static-calls/CLOSURE-TEST.md`
+## Original report: `archive/experiments/sc-static-calls/CLOSURE-TEST.md`
 
 <a id="closure-test-static-call-closure-test"></a>
 # Static-call closure test
@@ -80,7 +80,7 @@ this pilot does not supply one.
 Reproduce:
 
 ```sh
-python3 experiments/sc-static-calls/run-closure.py \
+python3 archive/experiments/sc-static-calls/run-closure.py \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
   --out results/sc-static-fields-kvm-20261007
 ```
@@ -89,12 +89,12 @@ Raw: `results/sc-static-fields-kvm-20261007/`: commands, compiler logs,
 binding selections, product-extracted units, BPF objects, native oracle,
 three serial logs, four raw verifier logs and summary.
 Host field-flow controls: `results/sc-static-fields-20261007/controls/`.
-[Discovery](#discovery), [measurement](../../experiments/sc-static-calls/MEASUREMENT.md),
+[Discovery](#discovery), [measurement](../archive/experiments/sc-static-calls/MEASUREMENT.md),
 [compiler](../../tools/componentizer/static_calls/README.md).
 
 <a id="discovery"></a>
 
-## Original report: `experiments/sc-static-calls/DISCOVERY.md`
+## Original report: `archive/experiments/sc-static-calls/DISCOVERY.md`
 
 <a id="discovery-static-call-discovery"></a>
 # Static-call discovery
@@ -507,7 +507,7 @@ Every key is listed below. Long candidate lists show the first twelve; every can
 
 <a id="field-effects"></a>
 
-## Original report: `experiments/sc-static-calls/FIELD-EFFECTS.md`
+## Original report: `archive/experiments/sc-static-calls/FIELD-EFFECTS.md`
 
 <a id="field-effects-callback-field-copies"></a>
 # Callback field copies
@@ -559,7 +559,7 @@ memory effects continue to prevent canonical field encoding.
 
 M2's existing closure analysis reports **zero additional functions leaving
 the indirect-call barrier** in this step. The cumulative result remains
-[eight functions leaving it](../../experiments/sc-static-calls/INDIRECT-MEASUREMENT.md): seven reach an
+[eight functions leaving it](../archive/experiments/sc-static-calls/INDIRECT-MEASUREMENT.md): seven reach an
 unavailable body and one awaits admission. Both sides use the same frozen
 admission input; its headline remains 73/21,462 (0.3401%). This controlled
 comparison does not replace M2's separately advancing shared headline.
@@ -568,7 +568,7 @@ run above; cumulative measurement: `measurement-total/measurement.json`.
 
 Static-call targets, prototypes and unresolved obligations are unchanged
 after correcting indexed field attribution. The corrected static-call
-measurement remains [53 functions leaving unavailable bodies](../../experiments/sc-static-calls/MEASUREMENT.md).
+measurement remains [53 functions leaving unavailable bodies](../archive/experiments/sc-static-calls/MEASUREMENT.md).
 
 Callback producer discovery now also maps optimized IR arguments back to
 their original BTF source parameters. Its constructor control has a removed
@@ -591,7 +591,7 @@ not a new execution or admission result.
 
 <a id="indirect"></a>
 
-## Original report: `experiments/sc-static-calls/INDIRECT.md`
+## Original report: `archive/experiments/sc-static-calls/INDIRECT.md`
 
 <a id="indirect-indirect-call-discovery"></a>
 # Indirect-call discovery
@@ -2835,13 +2835,13 @@ EBPFOS_INDIRECT_OUT=results/sc-object-effects-20261007/discovery-final.json \
 opt -load-pass-plugin=results/sc-object-effects-20261007/lower.so \
   -passes=ebpfos-indirect-discovery,verify -disable-output \
   /workspaces/canonical/20261006-2d3e88d9f/linked-ir.bc
-python3 experiments/sc-static-calls/indirect.py \
+python3 archive/experiments/sc-static-calls/indirect.py \
   --data results/sc-object-effects-20261007/discovery-final.json
 ```
 
 <a id="ops-closure-test"></a>
 
-## Original report: `experiments/sc-static-calls/OPS-CLOSURE-TEST.md`
+## Original report: `archive/experiments/sc-static-calls/OPS-CLOSURE-TEST.md`
 
 <a id="ops-closure-test-ops-table-closure-test"></a>
 # Ops-table closure test
@@ -2936,7 +2936,7 @@ remain obligations of that runtime.
 Reproduce:
 
 ```sh
-python3 experiments/sc-static-calls/run-ops.py \
+python3 archive/experiments/sc-static-calls/run-ops.py \
   --image .build/u-endstate-kernel/arch/x86/boot/bzImage \
   --out results/sc-object-effects-kvm-20261007
 ```
@@ -2951,7 +2951,7 @@ bodies, 296 verifier instructions). The earlier ten-case run remains under
 220 verifier instructions). The earlier seven-case run remains
 under `results/sc-ops-kvm-publication-20261007/` (3,584 matches, eight bodies,
 151 verifier instructions).
-[Discovery](#indirect), [M2 measurement](../../experiments/sc-static-calls/INDIRECT-MEASUREMENT.md),
+[Discovery](#indirect), [M2 measurement](../archive/experiments/sc-static-calls/INDIRECT-MEASUREMENT.md),
 [compiler argument](../idioms/function-pointer-calls.md).
 
 
@@ -3028,7 +3028,7 @@ Source checks: `results/sc-integer-address-erasure-20261010.tar.gz`
 `results/sc-array-index-effects-20261010.tar.gz`;
 `results/sc-indexed-code-erasure-20261010.tar.gz`;
 `results/sc-array-member-effects-20261010.tar.gz`.
-Earlier immutable-array specialization and compiler controls: [STATUS.md](../../experiments/sc-static-calls/STATUS.md),
+Earlier immutable-array specialization and compiler controls: [STATUS.md](../archive/experiments/sc-static-calls/STATUS.md),
 `results/sc-private-callback-dependencies-20261009.tar.gz`.
 
 
@@ -3105,7 +3105,7 @@ Source checks: `results/sc-integer-address-erasure-20261010.tar.gz`
 `results/sc-array-index-effects-20261010.tar.gz`;
 `results/sc-indexed-code-erasure-20261010.tar.gz`;
 `results/sc-array-member-effects-20261010.tar.gz`.
-Earlier immutable-array specialization and compiler controls: [STATUS.md](../../experiments/sc-static-calls/STATUS.md),
+Earlier immutable-array specialization and compiler controls: [STATUS.md](../archive/experiments/sc-static-calls/STATUS.md),
 `results/sc-private-callback-dependencies-20261009.tar.gz`.
 
 [Full report](2026-10-10-sc-static-calls-rounds.md#key-escape-priority-before-condensation). [Audit](../../results/docs-cleanup-sc-key-escape-priority-20261010.tar.gz).

@@ -77,10 +77,10 @@ capability and native-emission hooks (`kernel/include/linux/bpf.h:1069`).
 Generalizing this *one generic instruction-family hook* for other machine
 effects is the required JIT work, along with a sound proof-to-emission
 binding for each effect. It must not create a second eBPFOS JIT, verifier,
-interpreter, or runtime cache. The [xadd64 KVM run](../experiments/p-planner/kop-xadd64/summary.md)
+interpreter, or runtime cache. The [xadd64 KVM run](../archive/experiments/p-planner/kop-xadd64/summary.md)
 verified one 64-bit atomic proof and executed one bound `lock xaddq` sequence
 for 4,000 concurrent calls; it says nothing about privileged roots, barriers,
-context switches, or a whole-program linker. P's [status](../experiments/p-planner/STATUS.md)
+context switches, or a whole-program linker. P's [status](../archive/experiments/p-planner/STATUS.md)
 records additional atomic-family probes and zero whole-tree verifier entries.
 
 ## Core compilation under canonical eBPF plus KOperation
@@ -111,7 +111,7 @@ after the raw exception entry; reclaim can block. Nested faults, atomic
 allocation and TLB IPI paths cannot sleep. Current blocker: the BPF runtime
 has no demonstrated typed physical-page/page-table ownership or safe CR3/TLB
 handoff; P's broad arch-port screen stops at page-table headers and its x86
-IR route still reaches zero verifier programs ([P status](../experiments/p-planner/STATUS.md)).
+IR route still reaches zero verifier programs ([P status](../archive/experiments/p-planner/STATUS.md)).
 
 ### Scheduler and context switching
 
@@ -219,8 +219,8 @@ PC/SP and machine root can leave donor text/data.
 1. **Import/type closure before verifier:** U binds P's unresolved imports
    from same-build C, typed component exports and L1 effects; rerun P's 139
    candidates through actual KVM load and differential tests. Baseline:
-   [U](../experiments/u-imports/STATUS.md) has 235/259 candidate C definitions
-   but no broad admission; [P](../experiments/p-planner/STATUS.md) has zero
+   [U](../archive/experiments/u-imports/STATUS.md) has 235/259 candidate C definitions
+   but no broad admission; [P](../archive/experiments/p-planner/STATUS.md) has zero
    verifier programs in its whole-tree KOperation screen.
 2. **Core machine effects and context safety:** P tests one generated proof/
    emitter pair per required effect class (barrier, CR3/TLB, trap/return,

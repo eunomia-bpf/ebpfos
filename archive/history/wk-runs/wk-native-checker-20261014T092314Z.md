@@ -16,7 +16,7 @@ native IDs, return 0**. Compressed commands, serials, payloads, both compiler
 and Linux-link logs are retained. These controls verify the image handoff;
 they add no BusyBox-function admission or execution credit.
 
-[U's checker/compiler evidence and CSV](../../experiments/u-imports/nullable-trusted-forwarders-20261014/analysis.md)
+[U's checker/compiler evidence and CSV](../../archive/experiments/u-imports/nullable-trusted-forwarders-20261014/analysis.md)
 records nonzero-scalar rejection and NULL precision tracking as added generic
 checks, with no budget/analysis weakening. Earlier whole/scoped totals,
 including the completed `065004Z` **740 compiled /92 own bodies /77 closures**,

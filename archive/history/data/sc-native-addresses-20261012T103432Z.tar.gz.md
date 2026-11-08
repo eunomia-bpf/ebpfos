@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-native-addresses-20261012T103432Z.tar.gz`. 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/NATIVE-ADDRESS-EXPOSURE-20261012.md](../../../experiments/sc-static-calls/NATIVE-ADDRESS-EXPOSURE-20261012.md):
+From [archive/experiments/sc-static-calls/NATIVE-ADDRESS-EXPOSURE-20261012.md](../../archive/experiments/sc-static-calls/NATIVE-ADDRESS-EXPOSURE-20261012.md):
 
 > Key CSV. Raw decoder, failed/corrected
 > commands and selected source rows: `results/sc-native-addresses-20261012T103432Z/`,

@@ -59,7 +59,7 @@ Before adding a spelling rule, enumerate the opcode family, operand widths, flag
 
 ## Unused constraints and output spills, 2026-10-11
 
-SC's [timekeeping analysis/CSV](../../experiments/sc-static-calls/CLOCK-CONSTRAINT-EFFECTS-20261011.md)
+SC's [timekeeping analysis/CSV](../archive/experiments/sc-static-calls/CLOCK-CONSTRAINT-EFFECTS-20261011.md)
 retains the actual LLVM constraint inspector in
 `results/sc-clock-constraint-effects-20261011/constraints.log` (later archived).
 LLVM 18 parses `=*rm` as separate `[r][m]` codes; the first candidate looked
@@ -127,14 +127,14 @@ forms. This records a decoder fact and conservative refusal; no prefixed
 instruction execution or source misbehavior is claimed. Raw:
 `results/p-rdpmc-20261012/`.
 
-SC's [retention-symbol check/CSV](../../experiments/sc-static-calls/RETENTION-SYMBOLS-20261013.md)
+SC's [retention-symbol check/CSV](../archive/experiments/sc-static-calls/RETENTION-SYMBOLS-20261013.md)
 initially sends a one-byte raw x86 source stream to LLVM 18 BPF object emission;
 it aborts with `unable to write nop sequence of 7 bytes`. Source-reference
 inspection does not discharge assembly lowering. That case now checks only
 unchanged source IR; separate assembly-free cases check native FUNC BTF and
 call relocations. The initial failure remains in the compressed evidence.
 
-The [scheduler loop check/CSVs](../../experiments/u-imports/scheduler-loops-20261015/analysis.md)
+The [scheduler loop check/CSVs](../archive/experiments/u-imports/scheduler-loops-20261015/analysis.md)
 initially emitted stock BPF `may_goto` before `p-x86-require-lowered`; nine
 candidates then correctly refused with `MC instruction parse failed` because
 that check still interprets unclassified assembly as source x86. The final

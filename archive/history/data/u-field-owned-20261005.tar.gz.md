@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-field-owned-20261005.tar.gz`. Run date 2026-
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/FIELD-OWNERSHIP-BOUNDARY.md](../../../experiments/u-imports/FIELD-OWNERSHIP-BOUNDARY.md):
+From [archive/experiments/u-imports/FIELD-OWNERSHIP-BOUNDARY.md](../../archive/experiments/u-imports/FIELD-OWNERSHIP-BOUNDARY.md):
 
 > Raw outputs are in `results/u-field-owned-20261005/` (`candidates-before.tsv`,
 > `candidates-after.tsv`, `load-before/`, `load-after/`). The test is

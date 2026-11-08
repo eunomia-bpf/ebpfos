@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-protection-layout-20261014-03`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/protection-layout-analysis.md](../../../experiments/rt-component-runtime/protection-layout-analysis.md):
+From [archive/experiments/rt-component-runtime/protection-layout-analysis.md](../../archive/experiments/rt-component-runtime/protection-layout-analysis.md):
 
 > Final layout raw output: `results/rt-protection-layout-20261014-03/`.
 > Fresh code-only regression: `results/rt-protection-layout-regression-20261014-01/`.

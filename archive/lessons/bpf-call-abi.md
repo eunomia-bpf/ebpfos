@@ -93,7 +93,7 @@ The checked fact must also survive cold publication: meet provider evidence
 over every visit to a callx instruction, then over each function's retained
 calls, and require it independently in every reachable callee. A later known
 provider must not erase an earlier field-only visit. Pure bindings keep their
-restriction. The [publication control](../../experiments/verifier-call-boundary/analysis.md#preserve-checked-native-callx-context-at-publication-2026-10-31)
+restriction. The [publication control](../archive/experiments/verifier-call-boundary/analysis.md#preserve-checked-native-callx-context-at-publication-2026-10-31)
 retains Native/component/callx execution and mixed-path cold rejection. Source
 fixtures with address-only callees need the existing full declaration/frontend
 path; ABI-only capture can omit the extern FUNC before any verifier runs.
@@ -103,7 +103,7 @@ caller can attach to a prototype. Reuse the complete Native input-footprint
 proof, including its opaque/frame/call exclusions, to emit the ignored-tail
 fact. Check that fact on the actual Native FUNC before omitting ellipsis from
 call arguments, and preserve it at publication in every tier. A callback type
-alone supplies no provider proof. The [call-boundary report](../../experiments/verifier-call-boundary/analysis.md)
+alone supplies no provider proof. The [call-boundary report](../archive/experiments/verifier-call-boundary/analysis.md)
 records the direct-caller execution and verified/trusted missing-guarantee
 rejections; live tails retain their type and extent obligations.
 
@@ -112,7 +112,7 @@ capability. Retained declaration witnesses must compare and keep it, just as
 they keep fixed parameters and return attributes. BTF encodes it as an unnamed
 trailing type-zero parameter; exclude that marker from physical arity while
 requiring the LLVM variadic bit to match. Fixed and variadic function pointers
-are not interchangeable. The [call-boundary report](../../experiments/verifier-call-boundary/analysis.md)
+are not interchangeable. The [call-boundary report](../archive/experiments/verifier-call-boundary/analysis.md)
 records exact declaration/table controls and the remaining live-tail verifier
 rejections; preserving this metadata alone establishes no tail memory or
 lifetime contract.
@@ -134,7 +134,7 @@ alignment and register-slot convention. The pinned LLVM 18 x86 rules shadow
 the sixth slot on a spill; a GCC-like candidate disagreed with the real Clang
 native caller's following scalar. Reuse those calling-convention table rules
 in the existing BPF target and the recorded native compiler convention in the
-existing kernel planner. The [call-boundary report](../../experiments/verifier-call-boundary/analysis.md)
+existing kernel planner. The [call-boundary report](../archive/experiments/verifier-call-boundary/analysis.md)
 retains that failed candidate, actual native/component/callx success and
 shadow-register/frame rejection controls. The follow-up retains actual C
 record alignment rather than inferring it from the byte size. The same-sized
@@ -162,7 +162,7 @@ Native 128-bit integers carry two scalar argument/result words, just as the
 native ABI plan records. Imported and callx result typing must use that plan
 rather than assuming every C integer fits R0. Keep high-word initialization
 and scalar checks; the shared result checker already handles them. The
-[call-boundary report](../../experiments/verifier-call-boundary/analysis.md)
+[call-boundary report](../archive/experiments/verifier-call-boundary/analysis.md)
 retains real KVM baseline rejections and verified native/component/callx
 execution with both halves contributing to the result.
 
@@ -172,14 +172,14 @@ logical parameter exists, or invent R0 after an empty result. Reuse the
 native ABI plan for entry, call and return checking. The existing kfunc
 model also needs to distinguish a classified empty record from malformed
 void arguments and keep it out of fixed tracing adapters. The
-[call-boundary report](../../experiments/verifier-call-boundary/analysis.md)
+[call-boundary report](../archive/experiments/verifier-call-boundary/analysis.md)
 records actual before/after KVM rejection controls and native/component/callx
 execution; unsafe register-read bodies never execute.
 The 2026-10-31 empty-union recurrence was in the compiler matcher: libbpf's
 `btf_is_struct` excludes unions, whereas the kernel's `btf_type_is_struct`
 includes them. Keep empty unions in the same NO_CLASS argument/result path,
 with their original logical prototype and no invented register. The existing
-[empty-union check](../../experiments/verifier-call-boundary/analysis.md#empty-union-argument-and-result-abi-2026-10-31)
+[empty-union check](../archive/experiments/verifier-call-boundary/analysis.md#empty-union-argument-and-result-abi-2026-10-31)
 retains the compiler counterexample and native/component/callx evidence.
 
 Central run `20261031T0538Z` exposes the same declaration drift in extracted
@@ -188,14 +188,14 @@ kernel-function harnesses. Include the actual native ABI predicate through
 reimplementing it or placing the entire internal kernel include tree ahead
 of userspace headers. Keep the harness's program sleepability and exception
 callback fields consistent with the functions being exercised. The existing
-[call-boundary report](../../experiments/verifier-call-boundary/analysis.md)
+[call-boundary report](../archive/experiments/verifier-call-boundary/analysis.md)
 records the isolated reruns and their real KVM companion.
 
 Central run `20261031T0346Z` catches stale fixtures at this boundary. Native
 function parameters must not inherit tracing-slot alignment; the existing lit
 control now checks both native section variants. A mocked loader must also
 supply actual source BTF when testing Core/module target resolution. The
-[call-boundary report](../../experiments/verifier-call-boundary/analysis.md)
+[call-boundary report](../archive/experiments/verifier-call-boundary/analysis.md)
 records the assigned isolated reruns and real KVM regression, plus the
 provider-root field rename caught by the focused retention-file controls.
 
@@ -217,7 +217,7 @@ call-witness operand restrictions, and leave actual caller authority with cold
 binding checks. The same report records a KVM source entry with its manual
 sleepable marker removed; the existing registration record selects it.
 
-The same [call-boundary report](../../experiments/verifier-call-boundary/analysis.md)
+The same [call-boundary report](../archive/experiments/verifier-call-boundary/analysis.md)
 separates a BTF ellipsis from the named ABI prefix. Ordinary function-entry
 verification now accepts the prefix without initializing untyped tail values.
 Actual register/overflow tail reads retain normal verifier rejections and
@@ -227,7 +227,7 @@ ellipsis alone does not describe the tail or the native callee's memory use.
 The fixture's custom syscall load handler initially lost the sleepable bit;
 restoring the standard syscall contract fixed the test setup before final KVM.
 
-The October 31 [direct function-entry experiment](../../experiments/verifier-call-boundary/analysis.md)
+The October 31 [direct function-entry experiment](../archive/experiments/verifier-call-boundary/analysis.md)
 finds that a synthetic context-reading load caller does not establish the C
 entry contract. The actual compiled function is now the program root, with
 its original BTF prototype; the verifier uses its existing independent global
@@ -282,7 +282,7 @@ hidden `sret` argument for larger results. Retained compiled callers consume
 the same result. Native caller/declaration controls cover both forms; raw
 boot failure is under `results/aotall-a3/native-abi-boot/`.
 
-The following [C record-result class/CSVs](../../experiments/p-native-record-20261028/analysis.md)
+The following [C record-result class/CSVs](../archive/experiments/p-native-record-20261028/analysis.md)
 finds 50 callers whose native result is already an integer register but whose
 logical BTF result is a C record. All 2,051 observed physical signatures in
 the 2,175-entry native set stay unchanged across the retained A/B preparation;
@@ -305,7 +305,7 @@ from the scalar descriptions used for compiled BPF calls.
 Raw `results/p-native-order-20261028/` retains the unsuccessful first fixture,
 its corrected null-target source and the final paired controls.
 
-The October28 [whole-function native C ABI replay/CSVs](../../experiments/p-native-whole-20261028/analysis.md)
+The October28 [whole-function native C ABI replay/CSVs](../archive/experiments/p-native-whole-20261028/analysis.md)
 finds 415 of 1,989 proposed native targets using LLVM fastcc. Retaining their
 original addresses before native optimization preserves the original C entry
 slots; all 1,989 become C entries, and 27 physical/BTF argument-count differences
@@ -395,7 +395,7 @@ does not establish a callable complete closure or named admission. Keep the
 real callee diagnostics and leave the root unchecked; no argument truncation,
 placeholder body or KOperation change follows from this host readback.
 
-The [five-register dispatch check/CSVs](../../experiments/sc-static-calls/FIVE-REGISTER-DISPATCH-20261013.md)
+The [five-register dispatch check/CSVs](../archive/experiments/sc-static-calls/FIVE-REGISTER-DISPATCH-20261013.md)
 finds a closed five-argument callback refused because its dispatcher adds a
 sixth identity formal. Inlining only that generated switch preserves every
 actual argument, target prototype and target body; 8,704 separate-native
@@ -427,9 +427,9 @@ the unchanged two-argument call then reaches the verifier and rejects NULL.
 Sixteen O2/Os/LTO host controls cover signature retention, untouched bodies,
 absent selection and idempotence. Raw `unretained-null-import.log.gz` and the
 corrected three KVM output-contract failures remain under
-`results/p-native-msr-20261012/`; no guessed prototype or weaker import follows. The October24 [object callback trial](../experiments/rt-linking/verified-object-batches-20261024/analysis.md) repeats this boundary: ordinary O2 removes ignored register-argument setup and the stock verifier rejects uninitialized R2. The shared fixture runner preserves complete calls with ordinary local LLVM passes; a separate nullable-pointer refusal requires the native checker’s non-null argument contract. Compare effects before BPF lowering with identical native frontend/configuration for both source versions: target, inferred attributes and anonymous type ordinals otherwise differ. Raw `results/rt-verified-objects-20261024-04/`–`08/` retains the refusals and corrected execution.
+`results/p-native-msr-20261012/`; no guessed prototype or weaker import follows. The October24 [object callback trial](../archive/experiments/rt-linking/verified-object-batches-20261024/analysis.md) repeats this boundary: ordinary O2 removes ignored register-argument setup and the stock verifier rejects uninitialized R2. The shared fixture runner preserves complete calls with ordinary local LLVM passes; a separate nullable-pointer refusal requires the native checker’s non-null argument contract. Compare effects before BPF lowering with identical native frontend/configuration for both source versions: target, inferred attributes and anonymous type ordinals otherwise differ. Raw `results/rt-verified-objects-20261024-04/`–`08/` retains the refusals and corrected execution.
 
-The [October 12 allocator component differential](../../experiments/rt-component-runtime/pcpu-analysis.md)
+The [October 12 allocator component differential](../archive/experiments/rt-component-runtime/pcpu-analysis.md)
 finds another public/private boundary: selected Linux `pcpu_block_update` uses
 LLVM `fastcc`, while a C component caller declares the ordinary convention.
 The product exporter creates a C entry that directly calls the unchanged Fast
@@ -461,7 +461,7 @@ The repair deferred those exit rewrites until earlier analyses over the canonica
 
 The [2026-10-01–02 whole-kernel record](../history/toolchain-before-end-state/whole-kernel/STATUS.md) audits all 399 ABI-labelled compiler failures: 352 first stack-argument errors, 38 first too-many-argument errors and nine earlier unrelated errors. A same-revision direct-only argument-frame trial emitted 209 of those 399 and admitted 136 in matching-image KVM; the other 50,186 functions were not rerun, so the global total was unchanged. Raw: `results/m2-global-call-abi-20261002/`, `results/m2-defined-abi-20261002/`. The [I Step 10 and Step 22 records](../history/toolchain-before-end-state/orphaned-bindings/i-indirect/STATUS.md) further require preserving fastcc, extension attributes and the public versus private call boundary through O2; source-name or argument-count agreement alone did not prevent a miscompile. Their native entry transport is retired, while the compiler ABI obligations remain.
 
-The separate October 2 03:18 UTC [fixed round-16 IR audit](https://github.com/eunomia-bpf/ebpfos/blob/ae53653419e7c1a11f8182df8ce8127e0b58a3bf/experiments/p-planner/call-abi-frontier/summary.md) examined all 26 components whose first codegen stop was this argument-limit error. It found 79 over-limit calls: 63 loaded indirect targets and 16 direct callees. First-error sites comprised 21 directory-actor callbacks, four direct `show_vma_header_prefix` calls and one hugetlbfs tracepoint callback. The [C++ auditor](https://github.com/eunomia-bpf/ebpfos/blob/ae53653419e7c1a11f8182df8ce8127e0b58a3bf/tools/componentizer/plan/call_abi_audit.cpp) classifies actual IR call operands; this is not a count of every ABI failure in the whole-image trial above. The October 10 [recovered analysis](../history/data/p-call-abi-20261002.tar.gz.md) and [small data extract](../history/data/p-call-abi-20261002.tar.gz.diagnostics.csv) retain matching ordinary/strict counts. Neither audit changed code or ran a guest; raw `results/p-call-abi-20261002/` records compiler diagnosis, with no new admission or execution.
+The separate October 2 03:18 UTC [fixed round-16 IR audit](https://github.com/eunomia-bpf/ebpfos/blob/ae53653419e7c1a11f8182df8ce8127e0b58a3bf/archive/experiments/p-planner/call-abi-frontier/summary.md) examined all 26 components whose first codegen stop was this argument-limit error. It found 79 over-limit calls: 63 loaded indirect targets and 16 direct callees. First-error sites comprised 21 directory-actor callbacks, four direct `show_vma_header_prefix` calls and one hugetlbfs tracepoint callback. The [C++ auditor](https://github.com/eunomia-bpf/ebpfos/blob/ae53653419e7c1a11f8182df8ce8127e0b58a3bf/tools/componentizer/plan/call_abi_audit.cpp) classifies actual IR call operands; this is not a count of every ABI failure in the whole-image trial above. The October 10 [recovered analysis](../history/data/p-call-abi-20261002.tar.gz.md) and [small data extract](../history/data/p-call-abi-20261002.tar.gz.diagnostics.csv) retain matching ordinary/strict counts. Neither audit changed code or ran a guest; raw `results/p-call-abi-20261002/` records compiler diagnosis, with no new admission or execution.
 
 
 The 2026-10-10 bound-public-call finding is recorded separately in [public aggregate call binding](public-aggregate-call-binding.md).
@@ -517,7 +517,7 @@ For a source void function, defining an unused physical result can satisfy a sel
 
 Inlining avoids some ABI boundaries but enlarges bodies and couples verification. Generic typed packets or output storage can preserve argument/result values, with extra loads and lifetime obligations. Native slot helpers are convenient but excluded. Compiler lowering must preserve widths, pointers, layout and ordering, then demonstrate stock acceptance and differential behavior; this costs effort but fits P2/P4/P6.
 
-Packing only named direct callees is a smaller compiler change, but it leaves the measured indirect majority unresolved. A loaded callback needs its actual target set, source argument/result contract and data lifetime preserved across the compiled component boundary as well as a legal physical call. Generic typed exports and argument storage cost binding analysis and loads; replacing the callback with a native slot or truncating its sixth argument loses the current compiled-source contract. No runtime cost or verifier gain was measured by this audit. Today's [design Components and Compilation](../../docs/design.md) owns typed exports and complete dependencies; the historical suggestion of a callback binding is evidence of the missing obligation, not an implemented solution. [Contemporary diagnosis and alternatives](https://github.com/eunomia-bpf/ebpfos/blob/ae53653419e7c1a11f8182df8ce8127e0b58a3bf/experiments/p-planner/call-abi-frontier/summary.md).
+Packing only named direct callees is a smaller compiler change, but it leaves the measured indirect majority unresolved. A loaded callback needs its actual target set, source argument/result contract and data lifetime preserved across the compiled component boundary as well as a legal physical call. Generic typed exports and argument storage cost binding analysis and loads; replacing the callback with a native slot or truncating its sixth argument loses the current compiled-source contract. No runtime cost or verifier gain was measured by this audit. Today's [design Components and Compilation](../../docs/design.md) owns typed exports and complete dependencies; the historical suggestion of a callback binding is evidence of the missing obligation, not an implemented solution. [Contemporary diagnosis and alternatives](https://github.com/eunomia-bpf/ebpfos/blob/ae53653419e7c1a11f8182df8ce8127e0b58a3bf/archive/experiments/p-planner/call-abi-frontier/summary.md).
 
 A typed bounded adapter was small enough for that historical entry contract but introduced chunking and distinct program-return/status channels. Passing the standalone structure unchanged would violate the real entry extent; silently dropping bytes or errno changes Linux behavior. Today generic C++ call lowering must preserve the original caller/callee data flow rather than revive a native VFS adapter. Extra packet copies and repeated calls may cost time, but no speed or general pipe-equivalence result was measured by this load. [E3 README](https://github.com/eunomia-bpf/ebpfos/blob/2fd155b3/experiments/e3-replace/README.md).
 
@@ -553,7 +553,7 @@ address. Canonical KVM correctly rejected address 1/2 at the read helper:
 `R1 invalid mem access 'scalar'`. Reading the prepared definition/call sites
 and passing `(state, count, packet-with-input-address)` preserves the source
 ABI; final one/two-block controls admit and match 256 native results.
-[Analysis/CSV](../../experiments/u-imports/sha-source-control-20261010.md),
+[Analysis/CSV](../archive/experiments/u-imports/sha-source-control-20261010.md),
 raw `results/u-sha-source-control-20261010.tar.gz`: `setup-payloads/`,
 `canonical/` versus `stock-btf/`. This is harness correction, not a new ABI
 rule or independent global admission.
@@ -567,7 +567,7 @@ Correct physical argument ordering costs fixture/compiler inspection and
 preserves Linux's values; accepting the wrong scalar order or replacing the
 source with expected outputs would not. These controls measure no latency,
 arbitrary block count or whole-image gain. [Original-source scope and actual
-objects](../../experiments/u-imports/sha-source-control-20261010.md).
+objects](../archive/experiments/u-imports/sha-source-control-20261010.md).
 
 ## Scalarized records and allocator size attributes
 
@@ -707,7 +707,7 @@ while original module-local names remain, before merging. The pipeline-start
 hook is a source/frontend extension point, not an LTO backend repair. Seventy-three
 host controls pass; no source kfunc registration or KVM admission is measured.
 
-The [BusyBox accounting publication/CSVs](../../experiments/rt-component-runtime/vm-analysis.md)
+The [BusyBox accounting publication/CSVs](../archive/experiments/rt-component-runtime/vm-analysis.md)
 exposes the same source/physical distinction at compiled imports. The original
 `vm_stat_account` body uses a checked byte-extent argument while its separate
 caller retains the complete source record. Typed ELF linking refuses that
@@ -781,7 +781,7 @@ shared-family discarded-read refusal and old unused-result expectation remain
 under `results/p-native-constant-frames-20261013/`. The 94 additional imports
 are not new original admissions; WK measures those separately.
 
-The [constant-caller measurement/CSV](../../experiments/u-imports/finite-loop-calls-20261013.md)
+The [constant-caller measurement/CSV](../archive/experiments/u-imports/finite-loop-calls-20261013.md)
 shows the same boundary in a partial diagnostic recipe. Ordinary optimization
 eliminates the internal fixture helper's pointer argument, while its retained
 source scope still describes a global function. The verbose load reports the
@@ -808,7 +808,7 @@ Native entries themselves need no further per-entry study or differential.
 
 ## Exporting a private timer helper, 2026-10-13
 
-The [runtime timer-wheel check/CSVs](../../experiments/rt-component-runtime/wheel-component-analysis.md)
+The [runtime timer-wheel check/CSVs](../archive/experiments/rt-component-runtime/wheel-component-analysis.md)
 then supplies matching targets but the original private `calc_wheel_index`
 retains LLVM `fastcc`, while the C entry declares the source C interface.
 Host import refuses `incompatible logical source prototype` before KVM in
@@ -967,7 +967,7 @@ that case. The generic KVM family includes4,096 aliased output pairs;16,384 tota
 pairs agree. Four actual caller pairs compile0→4, with admission left to WK.
 Compressed raw: `results/p-native-projected-loads-20261014/`.
 
-The [SC argument-identity check/CSV](../../experiments/sc-static-calls/LIVE-ARGUMENT-IDENTITIES-20261014.md)
+The [SC argument-identity check/CSV](../archive/experiments/sc-static-calls/LIVE-ARGUMENT-IDENTITIES-20261014.md)
 finds canonical `__uart_start`'s source `uart_state *` formal described as poison,
 while the actual same-position opaque LLVM pointer is the promoted `uart_port *`.
 Arity equality supplied a stale object identity and misread its callback field.
@@ -981,14 +981,14 @@ and the existing object-type suite pass; one callback field/prototype recovers,
 with no closed target set or admission claim. Raw is compressed in
 `results/sc-live-argument-identities-20261014/`.
 
-The [BusyBox wait component](../../experiments/rt-component-runtime/native-entry/wait-analysis.md)
+The [BusyBox wait component](../archive/experiments/rt-component-runtime/native-entry/wait-analysis.md)
 repeats the C++ tag hiding error in `results/rt-busybox-wait-20261014-01/`:
 `rt_native_state` names both a struct and its extern object. Explicit
 `struct rt_native_state` repairs the controller after all component objects
 were emitted; that attempt ran no KVM guest. The actual source entry still
 passes the existing logical/physical ABI and BTF checks.
 
-The [resumable BusyBox publication check/CSVs](../../experiments/rt-component-runtime/native-entry/stepped-analysis.md)
+The [resumable BusyBox publication check/CSVs](../archive/experiments/rt-component-runtime/native-entry/stepped-analysis.md)
 retains another independent-function boundary refusal. In raw
 `results/rt-stepped-publication-20261014-01/`, the synchronous wrapper calls
 validated begin and then dereferences its journal. A successful integer
@@ -1227,7 +1227,7 @@ The October16 [consumer-native export replay/CSVs](../experiments/p-asm-files/na
 
 The [October16 destructive-dispatch composition](../../experiments/p-asm-files/native-destructive-dispatch-20261016/analysis.md) refreshes real L1 functions from their owning compilation unit while keeping old callers, global identity and initcall assembly. Matching physical pointer ABI alone missed a changed source layout; the generic refresh now compares source prototypes too and refuses unrefreshed mutable-state readers. Seven host controls pass; the KVM family matches16,384 return/state pairs. Native disassembly exposes a constant-mode forwarder and an extra saved register: always_inline removes that path. Packing the bounded BTF ID/effect restores16-byte index records without weakening checks or claiming a timing gain.
 
-The [entry-slot class/CSVs](../../experiments/sc-static-calls/NATIVE-ENTRY-SLOTS-20261017.md) repeats the attribute-macro and loader-size traps. `__noinline__`/`__used__` repair the native control build. The old linked libbpf stops at prepare-load EOPNOTSUPP before verification; building it from the matching kernel tools source gives the current load-options size and the final three verified source objects. Clang 18's sanitizer runtime is absent, so the 26 displacement controls actually use GCC 13.3 UBSan; production/native/BPF objects use Clang 18.1.3. Raw failures and exact identities remain in `results/sc-slot-consumer-20261017/`.
+The [entry-slot class/CSVs](../archive/experiments/sc-static-calls/NATIVE-ENTRY-SLOTS-20261017.md) repeats the attribute-macro and loader-size traps. `__noinline__`/`__used__` repair the native control build. The old linked libbpf stops at prepare-load EOPNOTSUPP before verification; building it from the matching kernel tools source gives the current load-options size and the final three verified source objects. Clang 18's sanitizer runtime is absent, so the 26 displacement controls actually use GCC 13.3 UBSan; production/native/BPF objects use Clang 18.1.3. Raw failures and exact identities remain in `results/sc-slot-consumer-20261017/`.
 
 
 ## Optimized native prototypes require the original formal map, 2026-10-17
@@ -1248,7 +1248,7 @@ The [October18 bulk variadic export/CSVs](../experiments/p-asm-files/variadic-bu
 The [October18 enum-result class/CSVs](../experiments/p-asm-files/enum-entry-20261018/analysis.md) finds346 native enum results rejected by an integer-only L1 ABI gate although callable contracts and stock global returns already support enums. Keep the same scalar width/prototype obligations for enum/enum64;use BTF kflag for their signedness and never call btf_int_encoding on enum payloads. Eight width/sign native-C comparisons and116 host controls pass;the shared KVM pipeline links17 new functions together and observes32 compiled siginfo_layout calls. These fresh source/image loads are not a matched admission comparison with older optimized WK objects. INT64_MIN in the C control must be written as -INT64_MAX-1;the bare positive magnitude is unsigned before unary minus.
 
 
-The [October19 native-entry address-word replay/CSVs](../experiments/u-imports/entry-address-words-20261019/analysis.md) finds that scalar packet construction erased an already checked integer address representation. Reconstructing a bounded pointer from the logical native prototype then changes loop verifier state: lruvec_lru_size rejects after68,281 processed instructions despite its existing loop guard. Preserve the producer's address-word slot indices,validate their native pointer type/width/flags,and retain integer inputs through entry restoration; the logical prototype audit and all ordinary access checks still run. The cold verifier then accepts after212 instructions. All10 class bodies/authority tables and all7 prior entry/authority pairs remain identical;shared8→0→8→0 adds1 link,lost0,with zero observed calls. Nine missing native patch sites remain explicit;this is neither a bound proof nor a new pointer permission.
+The [October19 native-entry address-word replay/CSVs](../archive/experiments/u-imports/entry-address-words-20261019/analysis.md) finds that scalar packet construction erased an already checked integer address representation. Reconstructing a bounded pointer from the logical native prototype then changes loop verifier state: lruvec_lru_size rejects after68,281 processed instructions despite its existing loop guard. Preserve the producer's address-word slot indices,validate their native pointer type/width/flags,and retain integer inputs through entry restoration; the logical prototype audit and all ordinary access checks still run. The cold verifier then accepts after212 instructions. All10 class bodies/authority tables and all7 prior entry/authority pairs remain identical;shared8→0→8→0 adds1 link,lost0,with zero observed calls. Nine missing native patch sites remain explicit;this is neither a bound proof nor a new pointer permission.
 
 The [October19 complete entry-signature cut/CSVs](../experiments/p-asm-files/entry-rest-20261019/analysis.md)
 finds that a saved compiler catalog can select an IPO scalar-load projection
@@ -1327,7 +1327,7 @@ cannot initialize its unavailable upper bits; a right shift reduces the known
 prefix. Preserve that permission through existing numerical transfers until an
 actual normalization defines the wider value. Reject wide observations and
 padding loads, while checking typed forwarding exits at the same ABI extent.
-The [call-boundary record-result PoC](../../experiments/verifier-call-boundary/analysis.md#partially-occupied-integer-record-results-2026-10-31)
+The [call-boundary record-result PoC](../archive/experiments/verifier-call-boundary/analysis.md#partially-occupied-integer-record-results-2026-10-31)
 retains the baseline counterexamples, an intermediate trusted-consumer result,
 and final normally verified Native/component/callx execution. This does not
 prove internal record padding or field-definedness. Raw:
@@ -1339,7 +1339,7 @@ Use the existing record-word checker for matching calls and preserve pointer
 word contracts. Outgoing by-value copies also have stack pseudo-source values:
 the existing nonvolatile frame-memory lowering must recognize them so an
 11-byte copy cannot recombine into a misaligned store at offset 15. Native
-volatile/unknown word accesses keep their width. The [record-argument PoC](../../experiments/verifier-call-boundary/analysis.md#record-argument-extents-and-outgoing-copies-2026-10-31)
+volatile/unknown word accesses keep their width. The [record-argument PoC](../archive/experiments/verifier-call-boundary/analysis.md#record-argument-extents-and-outgoing-copies-2026-10-31)
 retains baseline controls and the real Native/component/callx execution.
 Its producer rebuild also caught a stale explicitly supplied target missing
 committed int128 rules. Recreate production sources from the complete pinned
@@ -1356,7 +1356,7 @@ check matching global callers. Keep full initialization for Native memory
 consumers, whose bodies may inspect padding. Clang may represent the unnamed
 storage as an integer LLVM element: the common storage matcher can accept that
 only outside every matched native member, with exact total size and no pointer
-padding. The [NO_CLASS PoC](../../experiments/verifier-call-boundary/analysis.md#whole-no_class-argument-words-2026-10-31)
+padding. The [NO_CLASS PoC](../archive/experiments/verifier-call-boundary/analysis.md#whole-no_class-argument-words-2026-10-31)
 retains corrected alignment-bound baseline controls and actual normally
 verified Native/component/callx execution. This does not establish general
 internal field-definedness. Raw: `results/verifier-noclass/`.
@@ -1367,7 +1367,7 @@ proof while preserving pointer, floating, bitfield, contract and alignment
 restrictions. Clang also keeps a single-eightbyte aggregate as a value argument
 when it moves to the stack; requiring byval for that shape falsely rejects its
 real C prototype. Larger spilled records still require byval. The [union ABI
-PoC](../../experiments/verifier-call-boundary/analysis.md#integer-union-arguments-and-results-2026-10-31)
+PoC](../archive/experiments/verifier-call-boundary/analysis.md#integer-union-arguments-and-results-2026-10-31)
 retains source-import diagnostics and actual Native/component/callx union
 arguments and results. The existing host control is extended, not duplicated.
 Raw: `results/verifier-union/`.
@@ -1379,7 +1379,7 @@ alignment and pointer/contract restrictions. The older reduced-scalar bridge
 must retain its matching kernel restrictions. Wide execution observations must
 cast narrow fields before arithmetic: kernel `-fno-strict-overflow` can wrap a
 promoted multiplication before conversion to a word sum. The retained diagnostic
-and final [bitfield ABI check](../../experiments/verifier-call-boundary/analysis.md#typed-integer-bitfield-records-2026-10-31)
+and final [bitfield ABI check](../archive/experiments/verifier-call-boundary/analysis.md#typed-integer-bitfield-records-2026-10-31)
 distinguish this fixture error from native ABI transport. Raw:
 `results/verifier-bitfield-abi/`.
 
@@ -1403,7 +1403,7 @@ parameter index cannot decide whether a packed stack argument is uncertain.
 Reuse the existing INTEGER/MEMORY classifier, retaining wrong-register,
 conflicting-prototype and unknown-layout checks. Build module BTF with the
 declared encoder, and distinguish insmod failure from verifier/body execution.
-The [packed argument PoC](../../experiments/verifier-call-boundary/analysis.md#packed-memory-arguments-and-the-native-encoder-2026-10-31)
+The [packed argument PoC](../archive/experiments/verifier-call-boundary/analysis.md#packed-memory-arguments-and-the-native-encoder-2026-10-31)
 retains the assigned coherent callx rerun, missing FUNC diagnostics and final
 normally verified native/component/callx execution. Raw:
 `results/verifier-packed-arguments/`.
@@ -1412,7 +1412,7 @@ normally verified native/component/callx execution. Raw:
 MEMORY record's incoming area and a hidden result pointer's register. The
 existing ABI handles both; keep their native C/component/callx observations
 in the shared function check. Field-loaded variadic callx still lacks the
-provider tail proof and remains trusted. The [variadic record check](../../experiments/verifier-call-boundary/analysis.md#variadic-records-and-one-collected-fixture-2026-10-31)
+provider tail proof and remains trusted. The [variadic record check](../archive/experiments/verifier-call-boundary/analysis.md#variadic-records-and-one-collected-fixture-2026-10-31)
 retains that distinction and repairs the fixture's late live-source reads.
 
 2026-10-31: private scalar storage is part of a Native provider's own frame,
@@ -1424,7 +1424,7 @@ those accesses in the same footprint rather than treating a volatile private
 cell as a publication. Negative C controls must retain the bad instruction:
 Clang folded one out-of-range access into a poison return, so its final
 `optnone` control checks an actual bad load. The [private Native provider
-PoC](../../experiments/verifier-call-boundary/analysis.md#native-providers-with-private-scalar-storage-2026-10-31)
+PoC](../archive/experiments/verifier-call-boundary/analysis.md#native-providers-with-private-scalar-storage-2026-10-31)
 retains the assigned coherent fixture rerun, metadata/machine equality controls
 and normally verified Native/component/callx execution. A pending provider
 fixture captured before its contract producer repair is not a regression of
@@ -1434,7 +1434,7 @@ the published fixture-capture change.
 separate pointer word's BTF ID and physical pointer carrier while reusing the
 existing INTEGER layout/bounds/overlap proof and bit-interval projection.
 Scalar-result and legacy reduced-scalar callers retain their pointer exclusion;
-classification supplies no pointer authority. The [mixed record ABI PoC](../../experiments/verifier-call-boundary/analysis.md#pointer-words-beside-named-bitfields-2026-10-31)
+classification supplies no pointer authority. The [mixed record ABI PoC](../archive/experiments/verifier-call-boundary/analysis.md#pointer-words-beside-named-bitfields-2026-10-31)
 retains the causal host matcher refusal, Native/component/callx register/stack
 execution and actual scalar-address/NULL callx rejections. Its guest bitfield
 word is fully occupied; no new internal-padding permission is claimed.
@@ -1461,7 +1461,7 @@ frame-index addresses for functions carrying the BTF native-frame contract,
 including packed and ordinary locals; preserve the stock binding of untyped
 raw fragments. Keep address carriers live through hidden captures with LLVM
 liveness, rather than blanket early-clobber constraints: fixed high/low source
-registers can intentionally overlap. The [call-boundary report](../../experiments/verifier-call-boundary/analysis.md)
+registers can intentionally overlap. The [call-boundary report](../archive/experiments/verifier-call-boundary/analysis.md)
 retains the real boot breakpoint, the failing controls and final fresh KVM
 export; complete repaired rung boot remains a separate acceptance check.
 

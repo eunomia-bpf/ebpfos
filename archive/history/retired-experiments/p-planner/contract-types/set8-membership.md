@@ -13,7 +13,7 @@ The four-target rerun screened 337 candidates. Its cut, coverage, and BTF
 tables are byte-identical to the previous run. Removing the new field and
 updated validation description makes the generated `contract.yaml`
 structurally identical to the previous contract. The committed contract is
-`experiments/p-planner/contract.yaml`; raw output is under
+`archive/experiments/p-planner/contract.yaml`; raw output is under
 `results/p-set8-contract-20261002/`.
 
 This is static built-in membership evidence, not live callable admission.

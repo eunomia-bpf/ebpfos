@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-rseq-switch-loading-regression-20261014-01`
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/rseq-entry/switch-analysis.md](../../../experiments/rt-component-runtime/rseq-entry/switch-analysis.md):
+From [archive/experiments/rt-component-runtime/rseq-entry/switch-analysis.md](../../archive/experiments/rt-component-runtime/rseq-entry/switch-analysis.md):
 
 > The fresh first-entry regression
 > `results/rt-rseq-switch-loading-regression-20261014-01/` uses this new image in

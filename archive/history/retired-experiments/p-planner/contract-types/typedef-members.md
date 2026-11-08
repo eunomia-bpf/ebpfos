@@ -13,7 +13,7 @@ The full four-target rerun screened 337 candidates. Its
 `import-btf-checks.tsv` are byte-identical to the previous rerun. After
 removing the new member evidence and updated validation description, the
 whole `contract.yaml` is structurally identical to the previous contract.
-The emitted contract is `experiments/p-planner/contract.yaml`; raw audit,
+The emitted contract is `archive/experiments/p-planner/contract.yaml`; raw audit,
 generated contract and run log are in `results/p-typedef-contract-20261002/`.
 
 This evidence compares only printed typedef declarations. Nested aliases,

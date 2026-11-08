@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-unused-extern-2-20261005.tar.gz`. Run date 2
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/UNUSED-EXTERNS.md](../../../experiments/u-imports/UNUSED-EXTERNS.md):
+From [archive/experiments/u-imports/UNUSED-EXTERNS.md](../../archive/experiments/u-imports/UNUSED-EXTERNS.md):
 
 > All 24 same-image units rebuilt; **24/24** reported BTF-only relocations
 > are now absent. A second four-vCPU KVM load produced 24/24 verdicts and

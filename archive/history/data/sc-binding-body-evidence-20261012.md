@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-binding-body-evidence-20261012`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/BINDING-BODY-EVIDENCE-20261012.md](../../../experiments/sc-static-calls/BINDING-BODY-EVIDENCE-20261012.md):
+From [archive/experiments/sc-static-calls/BINDING-BODY-EVIDENCE-20261012.md](../../archive/experiments/sc-static-calls/BINDING-BODY-EVIDENCE-20261012.md):
 
 > APIC targets remain open on update/writer obligations. WK's current counts
 > are unchanged; this is an acceptance-boundary repair, not APIC dispatch or

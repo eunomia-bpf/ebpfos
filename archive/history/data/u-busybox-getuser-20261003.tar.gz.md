@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-busybox-getuser-20261003.tar.gz`. Run date 2
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/BUSYBOX-GET-USER.md](../../../experiments/u-imports/BUSYBOX-GET-USER.md):
+From [archive/experiments/u-imports/BUSYBOX-GET-USER.md](../../archive/experiments/u-imports/BUSYBOX-GET-USER.md):
 
 > Raw coverage, source snapshots, BPF objects, and guest logs:
 > `results/u-busybox-getuser-20261003/full/`; saved control:

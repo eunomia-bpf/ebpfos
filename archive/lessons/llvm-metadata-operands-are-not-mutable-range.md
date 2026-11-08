@@ -11,8 +11,8 @@ retained `build-compare-failure.log`: LLVM 18 exposes const operands, rejecting
 assignment through iteration. `replaceOperandWith` repairs the helper.
 Separate LLVM contexts then compare old/new output, normalizing only generated
 dispatcher membership order. [Source finding](field-binding-write-site-publication.md),
-[report](../../experiments/sc-static-calls/PRODUCER-SITES-20261010.md) and
-[CSV](../../experiments/sc-static-calls/producer-sites-20261010.csv) cite
+[report](../archive/experiments/sc-static-calls/PRODUCER-SITES-20261010.md) and
+[CSV](../archive/experiments/sc-static-calls/producer-sites-20261010.csv) cite
 `results/sc-producer-sites-20261010.tar.gz`. Final three reporting controls
 pass; these are host diagnostics, not stock admissions or KVM execution.
 
@@ -81,7 +81,7 @@ adjacent attempts CSV retain the diagnostic. This extends the existing
 inspection-versus-mutation API lesson, not a verifier or kernel failure.
 
 
-The [October16 pointer-contract audit](../../experiments/sc-static-calls/SCHEDULER-POINTER-TRANSPORT-20261016.md)
+The [October16 pointer-contract audit](../archive/experiments/sc-static-calls/SCHEDULER-POINTER-TRANSPORT-20261016.md)
 encounters DILocalVariable annotations as MDTuple operands rather than DINodes.
 Iterating their DINodeArray facade asserts on the tuple cast; null-check the
 underlying tuple and iterate its metadata operands instead. The final reader

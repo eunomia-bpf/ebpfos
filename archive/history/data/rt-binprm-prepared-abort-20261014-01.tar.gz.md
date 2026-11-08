@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-binprm-prepared-abort-20261014-01.tar.gz`. 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/binprm-objects-analysis.md](../../../experiments/rt-component-runtime/binprm-objects-analysis.md):
+From [archive/experiments/rt-component-runtime/binprm-objects-analysis.md](../../archive/experiments/rt-component-runtime/binprm-objects-analysis.md):
 
 > All six guests pass on the first build and execution. Raw commands, selected
 > source/native IR, actual contracts, generated copies, source snapshots, complete

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-storage-unpinned-20261013-01.tar.gz`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/owned-storage-analysis.md](../../../experiments/rt-component-runtime/owned-storage-analysis.md):
+From [archive/experiments/rt-component-runtime/owned-storage-analysis.md](../../archive/experiments/rt-component-runtime/owned-storage-analysis.md):
 
 > Host attempt 01 stops before
 > any guest because the no-reference controller leaves its acquisition diagnostic

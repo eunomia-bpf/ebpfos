@@ -29,7 +29,7 @@ inherited through the [October 6–10 coverage record](2026-10-06-to-now-problem
 This continuation does not claim to reread those earlier histories.
 
 The first priority was current compilation and memory verification. U's
-[SSA-origin analysis](../../experiments/u-imports/pointer-origins-20261010.md),
+[SSA-origin analysis](../archive/experiments/u-imports/pointer-origins-20261010.md),
 committed in [3bca42d8](https://github.com/eunomia-bpf/ebpfos/commit/3bca42d8ca8b0dddc4356b26731320fde238c4e8),
 corrects a select joining a source pointer and an integer poison address:
 the old two candidates become one candidate plus one integer-address event.

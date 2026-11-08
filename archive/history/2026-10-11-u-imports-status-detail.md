@@ -1,6 +1,6 @@
 # U effect-compiler rules: status detail before condensation
 
-Moved off `experiments/u-imports/STATUS.md` on 2026-10-11 so that page
+Moved off `archive/experiments/u-imports/STATUS.md` on 2026-10-11 so that page
 keeps the current result, rule table, open problems and links. Relative
 links below (`*.md`, `*.csv`) resolve inside `archive/experiments/u-imports/`.
 

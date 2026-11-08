@@ -16,7 +16,7 @@ Observed results (source statements, including failed attempts):
 - `pp-verified-views-20261016-01/native-source.log.gz`: $(if $(abs_output),,$(error failed to create output directory "$(output)"))
 - `pp-verified-views-20261016-01/wrong-return-bytecode.log.gz`: {"argv": ["llvm-objdump-18", "-dr", "/workspaces/repository/.build/pp-verified-views-20261016/wrong-return.o"], "rc": 0}
 - `pp-verified-views-20261016-01/wrong-return-bytecode.log.gz`: /workspaces/repository/.build/pp-verified-views-20261016/wrong-return.o:	file format elf64-bpf
-- `pp-verified-views-20261016-01/worker-build.log.gz`: {"argv": ["gcc", "-O2", "-static", "/workspaces/repository/experiments/pp-process-versions/process_worker.c", "-o", "/workspaces/repository/.build/pp-verified-views-20261016/worker"], "rc": 0}
+- `pp-verified-views-20261016-01/worker-build.log.gz`: {"argv": ["gcc", "-O2", "-static", "/workspaces/repository/archive/experiments/pp-process-versions/process_worker.c", "-o", "/workspaces/repository/.build/pp-verified-views-20261016/worker"], "rc": 0}
 - `pp-verified-views-20261016-01/native/kernel.log.gz`: [    2.922933] busybox (68) used greatest stack depth: 13848 bytes left
 - `pp-verified-views-20261016-01/native/kernel.log.gz`: [    2.948689] busybox (73) used greatest stack depth: 13352 bytes left
 - `pp-verified-views-20261016-01/native/kernel.log.gz`: [    3.568551] process-worker (84) used greatest stack depth: 13312 bytes left

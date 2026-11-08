@@ -26,7 +26,7 @@ On 2026-10-10 [84fbdb97](https://github.com/eunomia-bpf/ebpfos/commit/84fbdb97) 
 
 Configuration is part of the source ABI: enabling features can change members, offsets and reachable BTF definitions. Reusing an image did not preserve that ABI.
 
-The [October 13 callback-result readback/CSV](../../experiments/sc-static-calls/CALLBACK-RESULTS-20261013.md)
+The [October 13 callback-result readback/CSV](../archive/experiments/sc-static-calls/CALLBACK-RESULTS-20261013.md)
 again finds default `pahole` exiting zero with 376 `Unknown kind 17` warnings.
 Its diagnostic output is retained as `pahole-diagnostic.log.gz` in that raw
 directory; the compiler's libbpf reader supplies the source type evidence.
@@ -49,7 +49,7 @@ signature graphs and three record descriptions, agreeing across canonical and
 L1. Both pahole streams and the reader outputs remain compressed under
 `results/p-native-fpu-boundaries-20261012/`; no BTF was regenerated.
 
-The [October 11 GS store control](../../experiments/u-imports/percpu-stores-20261011.md)
+The [October 11 GS store control](../archive/experiments/u-imports/percpu-stores-20261011.md)
 caught an unintended default pahole 1.25 invocation before BTF generation and
 rebuilt with the configured 1.31 global-VAR tool. The first build was terminated,
 not counted as a candidate image. Its private source also used a typedef absent
@@ -58,7 +58,7 @@ the control's declarations to describe the actual native record recovered the
 binding without relaxing product matching. Failed builds and source snapshots
 are in `results/u-percpu-stores-20261011/diagnostics/` and later attempt directories.
 
-The [typed-store retry](../../experiments/u-imports/typed-store-read-facts-20261010.md)
+The [typed-store retry](../archive/experiments/u-imports/typed-store-read-facts-20261010.md)
 also selected `task_struct.cgroups` from the stock read-safe field list, but
 canonical `CONFIG_CGROUPS=n` removes that actual source field. The runner prints
 `prerequisite_missing=1`; no program is submitted. Its extractor originally
@@ -94,7 +94,7 @@ with 42 ignored context-guard attribute warnings. The captured primitive
 prototypes agree with LLVM, but that does not recover ignored context tags or
 establish pointer/context authority.
 
-The [October 13 CPU-IPI check/CSV](../../experiments/sc-static-calls/NATIVE-CPU-20261013.md)
+The [October 13 CPU-IPI check/CSV](../archive/experiments/sc-static-calls/NATIVE-CPU-20261013.md)
 finds no BTF VAR for `__per_cpu_offset`, so the descriptor cannot supply its
 array length through that variable. Four guest CPUs and a rounded CPU-mask
 word also do not establish the configured capacity. The generic native list
@@ -107,11 +107,11 @@ IRQ protocol and the load controls execute no hardware call.
 
 The [V group screen/CSV](../../experiments/v-verifier/OBJECT-USE-SCREEN-20261014.md) finds actual source-patch drift: canonical `file` is 168 bytes with trailing `f_ebpfos_route`, while WK's checked native image has 160 bytes and no such member. Direct libbpf reads confirm both layouts; record names and matching prefix offsets cannot justify declaring whole records identical. The private pointer-call candidate changes 0/69 native-pointee objects and 1/65 scalar objects, while the latter's actual first failure is the unchanged `unmap_desc.first` load/dereference; only its separate `mmu_gather` input changes. It is withheld before KVM; no new admission is measured. The default pahole again warns about kind 17; an initial unnamed-record census is retained separately from the named-layout extract.
 
-The [native-BTF finalizer controls/CSVs](../../experiments/sc-static-calls/SCHEDULER-BTF-FINALIZE-20261015.md)
+The [native-BTF finalizer controls/CSVs](../archive/experiments/sc-static-calls/SCHEDULER-BTF-FINALIZE-20261015.md)
 initially invoke default pahole 1.25, which exits 64 on `--btf_features` before
 metadata generation. The recorded 1.31 encoder passes the unchanged global-storage
 suite through the new finalizer. Both attempts remain compressed; no kernel
-layout, pointer contract or admission is inferred from the failed encoder. The [RT credential-output registration rebuild/CSV](../experiments/rt-live/credential-write-source-batches-20261022/analysis.md) repeats the same failure with `/usr/bin/pahole` 1.25; the retained canonical 1.31 encoder accepts the configured feature flags. Its raw image attempts retain both commands and tool versions; an encoder failure supplies no KVM verdict. The [November 3 TREE decl-tag sharing check](../../experiments/tree-triage-20261103/analysis.md)
+layout, pointer contract or admission is inferred from the failed encoder. The [RT credential-output registration rebuild/CSV](../experiments/rt-live/credential-write-source-batches-20261022/analysis.md) repeats the same failure with `/usr/bin/pahole` 1.25; the retained canonical 1.31 encoder accepts the configured feature flags. Its raw image attempts retain both commands and tool versions; an encoder failure supplies no KVM verdict. The [November 3 TREE decl-tag sharing check](../archive/experiments/tree-triage-20261103/analysis.md)
 repeats the producer-selection trap: exporting `PAHOLE` in the environment did
 not override Kbuild's ordinary `PAHOLE = pahole` assignment. The first completed
 Core used version 1.25 and its module lacked the callback-table VAR; the contexts
@@ -124,7 +124,7 @@ image or an encoder version alone does not establish the needed BTF facts;
 this preparation failure was no compiler, verifier or JIT refusal.
 
 
-The [SC status-dispatch PoC/CSVs](../../experiments/sc-static-calls/SCHEDULER-CHECKED-STATUS-20261015.md)
+The [SC status-dispatch PoC/CSVs](../archive/experiments/sc-static-calls/SCHEDULER-CHECKED-STATUS-20261015.md)
 finds another native graph mismatch when generated LLVM debug records and the
 historical test module's header records coexist. Direct registration refuses;
 opaque forward-record and BTF-normalization attempts are excluded diagnostics.
@@ -136,7 +136,7 @@ provider reference conflicts still refuse. Raw final cohort:
 `results/sc-checked-status-20261015/kvm-error/`.
 
 
-The [SC complete scheduler reference check/CSVs](../../experiments/sc-static-calls/SCHEDULER-REFERENCE-GRAPHS-20261015.md)
+The [SC complete scheduler reference check/CSVs](../archive/experiments/sc-static-calls/SCHEDULER-REFERENCE-GRAPHS-20261015.md)
 reproduces all9 refused symbols behind14 uses in13 callers against P's common
 image. Their first actual failed comparison is canonical `file`168 bytes with
 `f_ebpfos_route` versus retained native DI160 bytes. Every `file` record reachable
@@ -149,6 +149,6 @@ Raw: `results/sc-reference-graphs-20261015/`; no new compiler rule or KVM gain.
 
 The [October 16 per-CPU producer check](../experiments/p-asm-files/cpu-instances-20261016/analysis.md) repeats the variable-feature trap: pahole 1.31 with `--btf_gen_all` emitted no VAR/DATASEC for the native family object. Explicit `--btf_features=var,global_var` exposes its original per-CPU object and makes the complete storage proof pass. The native fixture source and corrected flags are retained in `results/p-cpu-instances-20261016/family-source/`; no missing-variable candidate is credited.
 
-The [October26 ramfs binding/CSVs](../experiments/rt-linking/ramfs-20261026/analysis.md) repeats the configured-module mismatch in a separate native oracle. The bound ORC image accepts a 1,216-byte `struct module` observer, while the archived frame-pointer native image expects 1,152 bytes and refuses it before registration. Prepare fresh headers from the archived native configuration and rebuild that observer, including its module descriptor. `MODVERSIONS` is disabled, so the retained export-name list is reused; actual native loading and 32 functional observations pass afterward. Kbuild skips module BTF without a native vmlinux file, which this diagnostic observer does not need. Replacement modules retain BTF and their usual link checks. The failed pair remains raw and receives no completed native-comparison credit; matching source code or kernel release alone did not establish configuration compatibility.
+The [October26 ramfs binding/CSVs](../archive/experiments/rt-linking/ramfs-20261026/analysis.md) repeats the configured-module mismatch in a separate native oracle. The bound ORC image accepts a 1,216-byte `struct module` observer, while the archived frame-pointer native image expects 1,152 bytes and refuses it before registration. Prepare fresh headers from the archived native configuration and rebuild that observer, including its module descriptor. `MODVERSIONS` is disabled, so the retained export-name list is reused; actual native loading and 32 functional observations pass afterward. Kbuild skips module BTF without a native vmlinux file, which this diagnostic observer does not need. Replacement modules retain BTF and their usual link checks. The failed pair remains raw and receives no completed native-comparison credit; matching source code or kernel release alone did not establish configuration compatibility.
 
-The [October26 socket descriptor-transfer attempts/CSV](../experiments/rt-linking/socket-transfer-20261026/attempts.csv) repeat this mismatch when an older source-version module is reused with the current ORC image. Its retained bytes match its own earlier archive, but the guest refuses `.gnu.linkonce.this_module` before linking. The [queued-rights continuation/CSVs](../experiments/rt-linking/socket-queue-20261026/attempts.csv) repeats that same selection mistake: both initial interfaces stop at module load with the 1,152-byte descriptor, before creating a view or queued object. The previously exercised configured module has a 1,216-byte descriptor. Both failed boots remain raw. Byte retention alone does not establish SDK compatibility. Use the socket generation already rebuilt and exercised against the current image; keep the older-module refusal separate from transfer results. No module-format check is bypassed and no product identity gate is added.
+The [October26 socket descriptor-transfer attempts/CSV](../archive/experiments/rt-linking/socket-transfer-20261026/attempts.csv) repeat this mismatch when an older source-version module is reused with the current ORC image. Its retained bytes match its own earlier archive, but the guest refuses `.gnu.linkonce.this_module` before linking. The [queued-rights continuation/CSVs](../archive/experiments/rt-linking/socket-queue-20261026/attempts.csv) repeats that same selection mistake: both initial interfaces stop at module load with the 1,152-byte descriptor, before creating a view or queued object. The previously exercised configured module has a 1,216-byte descriptor. Both failed boots remain raw. Byte retention alone does not establish SDK compatibility. Use the socket generation already rebuilt and exercised against the current image; keep the older-module refusal separate from transfer results. No module-format check is bypassed and no product identity gate is added.

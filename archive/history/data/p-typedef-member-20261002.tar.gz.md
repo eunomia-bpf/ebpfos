@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-typedef-member-20261002.tar.gz`. Run date 20
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/import-layout/callback-targets.md](../../../docs/history/retired-experiments/p-planner/import-layout/callback-targets.md):
+From [docs/history/retired-archive/experiments/p-planner/import-layout/callback-targets.md](../../../docs/history/retired-archive/experiments/p-planner/import-layout/callback-targets.md):
 
 > ```sh
 > python3 tools/componentizer/plan/import_callback_target_compare.py \

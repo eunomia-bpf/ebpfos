@@ -4,9 +4,9 @@ A runner using an existing output directory can leave a previous optional file b
 
 ## What happened
 
-At 09:08 UTC on October 5, [219f5f477](https://github.com/eunomia-bpf/ebpfos/commit/219f5f477ecd7a2adf99bb433186a9bc7699ca89) records two consecutive C++ data-pass runs: the first emitted 39 candidate rows; the second had no candidate input but left those rows in `candidate-opcodes.tsv`. The repair removed only that owned file when `P_X86_KOP_CANDIDATES` was absent or empty. Its regression exercised both settings, retained an unrelated log and compared generated headers unchanged; all twenty host tests passed. Raw: `results/q-kop-stale-report-20261005/`. [Whole dated report](https://github.com/eunomia-bpf/ebpfos/blob/219f5f477ecd/experiments/p-planner/kop-opcodes/STATUS.md), [binding manual](https://github.com/eunomia-bpf/ebpfos/blob/219f5f477ecd/tools/componentizer/plan/koperation-data.md).
+At 09:08 UTC on October 5, [219f5f477](https://github.com/eunomia-bpf/ebpfos/commit/219f5f477ecd7a2adf99bb433186a9bc7699ca89) records two consecutive C++ data-pass runs: the first emitted 39 candidate rows; the second had no candidate input but left those rows in `candidate-opcodes.tsv`. The repair removed only that owned file when `P_X86_KOP_CANDIDATES` was absent or empty. Its regression exercised both settings, retained an unrelated log and compared generated headers unchanged; all twenty host tests passed. Raw: `results/q-kop-stale-report-20261005/`. [Whole dated report](https://github.com/eunomia-bpf/ebpfos/blob/219f5f477ecd/archive/experiments/p-planner/kop-opcodes/STATUS.md), [binding manual](https://github.com/eunomia-bpf/ebpfos/blob/219f5f477ecd/tools/componentizer/plan/koperation-data.md).
 
-The report also records fresh data emission for a newly pinned 992-root IR: eleven headers and four constant manifests matched recorded bytes, while the intrinsic-site report was refreshed for that IR. It expressly makes no cross-cohort admission comparison. The unchanged intrinsic fixture separately passed stock admission and 64 executions in four-vCPU KVM with LLVM 18.1.3 and a Linux 7.1.8+ development image; the scalar cache-pointer control remained rejected at -13. No full census was repeated and no additional admitted or composed function was established. The stale-report repair changes diagnostic lifecycle, not those fixture bodies. [Whole dated report](https://github.com/eunomia-bpf/ebpfos/blob/219f5f477ecd/experiments/p-planner/kop-opcodes/STATUS.md).
+The report also records fresh data emission for a newly pinned 992-root IR: eleven headers and four constant manifests matched recorded bytes, while the intrinsic-site report was refreshed for that IR. It expressly makes no cross-cohort admission comparison. The unchanged intrinsic fixture separately passed stock admission and 64 executions in four-vCPU KVM with LLVM 18.1.3 and a Linux 7.1.8+ development image; the scalar cache-pointer control remained rejected at -13. No full census was repeated and no additional admitted or composed function was established. The stale-report repair changes diagnostic lifecycle, not those fixture bodies. [Whole dated report](https://github.com/eunomia-bpf/ebpfos/blob/219f5f477ecd/archive/experiments/p-planner/kop-opcodes/STATUS.md).
 
 ## Root cause
 
@@ -30,7 +30,7 @@ Run once with optional input, then with the variable absent and with it empty in
 
 ## Copy frozen inputs without copying an old successful image, 2026-10-16
 
-The [PP file-constructor refresh](../../experiments/pp-process-versions/factory-analysis.md)
+The [PP file-constructor refresh](../archive/experiments/pp-process-versions/factory-analysis.md)
 compiled its revised owner, then stopped because the frozen relinker refuses an
 existing output directory. The orchestration had already copied the previous
 run's compressed image and object beside the new build logs. Those files were
@@ -44,7 +44,7 @@ link supplies the new image. The failed attempt retains the old files under
 is deleted to hide the stopped stage. This reuses headers and service objects
 without turning file existence into evidence of a new executable.
 
-In the [PP constructor follow-up](../../experiments/pp-process-versions/constructor-analysis.md),
+In the [PP constructor follow-up](../archive/experiments/pp-process-versions/constructor-analysis.md),
 a host fixture refinement reused its result directory before publication. This
 overwrote the initial global-record variant's source/log names. The analysis
 records that gap; current files describe the final controls, and the refined

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-service-contract-20261002.tar.gz`. Run date 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/effect-classification/service-contract.md](../../../docs/history/retired-experiments/p-planner/effect-classification/service-contract.md):
+From [docs/history/retired-archive/experiments/p-planner/effect-classification/service-contract.md](../../../docs/history/retired-archive/experiments/p-planner/effect-classification/service-contract.md):
 
 > A fresh planner run from the saved in-Kbuild records and same-build objects
 > differs from the previous contract only by 114

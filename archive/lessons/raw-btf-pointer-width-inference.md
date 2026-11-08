@@ -56,7 +56,7 @@ width; product layout checks remain unchanged. Failed first evidence and all
 
 ## Guarded record migration, 2026-10-14
 
-The [exec-container migration analysis](../../experiments/rt-component-runtime/binprm-layout-analysis.md)
+The [exec-container migration analysis](../archive/experiments/rt-component-runtime/binprm-layout-analysis.md)
 repeats the unknown-width trap in the C++ migration planner. Its prior
 pointer-free mode constructs `BtfModel` with no pointer ABI. Applying that
 model to `linux_binprm` makes `vma` have unknown extent `-1`; the nested
@@ -71,7 +71,7 @@ observes both objects unchanged on refusal.
 
 ## Array storage control recurrence, 2026-10-14
 
-The [SC array storage controls/CSV](../../experiments/sc-static-calls/ARRAY-STORAGE-20261014.md)
+The [SC array storage controls/CSV](../archive/experiments/sc-static-calls/ARRAY-STORAGE-20261014.md)
 repeat the raw-BTF inference trap: serializing a custom `word` integer loses
 the in-memory pointer-size setting, and ImageTypes refuses on reread. The
 fixture now declares fundamental `unsigned long`; all 13 final controls pass
@@ -83,4 +83,4 @@ The October18 [P entry-pointee controls/CSVs](../experiments/p-asm-files/entry-p
 
 The October19 [scalar-pointee controls/CSVs](../experiments/p-asm-files/scalar-pointees-20261019/analysis.md) repeats the detached-BTF trap when the new fixture contains only32-bit custom word types. ImageTypes rejects unknown pointer storage width before any KVM. Adding fundamental unsigned long8 to the diagnostic BTF fixes serialization/reread;all55 controls pass. The product still requires the actual input width and exact source/native layout. Failed output remains in raw initial-expanded-controls.json.gz.
 
-The [U selector-width controls](../experiments/u-imports/helper-closure-20261026/analysis.md) repeat the raw fixture trap: btf__set_pointer_size changes only the in-memory handle and a custom word does not preserve an inferable ABI after serialization. ImageTypes correctly aborts on reread. Adding the fixture's actual eight-byte fundamental long unsigned int repairs only that input; fifteen final controls pass and the real image-width check remains intact. The failed commands and original raw BTF remain under results/u-helper-closure-20261026/width-controls/.
+The [U selector-width controls](../archive/experiments/u-imports/helper-closure-20261026/analysis.md) repeat the raw fixture trap: btf__set_pointer_size changes only the in-memory handle and a custom word does not preserve an inferable ABI after serialization. ImageTypes correctly aborts on reread. Adding the fixture's actual eight-byte fundamental long unsigned int repairs only that input; fifteen final controls pass and the real image-width check remains intact. The failed commands and original raw BTF remain under results/u-helper-closure-20261026/width-controls/.

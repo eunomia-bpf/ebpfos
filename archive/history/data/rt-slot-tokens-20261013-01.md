@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-slot-tokens-20261013-01`. Run date 2026-10-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/slot-tokens-analysis.md](../../../experiments/rt-component-runtime/slot-tokens-analysis.md):
+From [archive/experiments/rt-component-runtime/slot-tokens-analysis.md](../../archive/experiments/rt-component-runtime/slot-tokens-analysis.md):
 
 > Successful pair: `results/rt-slot-tokens-20261013-01/`. Both controller and BusyBox
 > workload exits are zero. Eight pairs of actual held source calls receive distinct

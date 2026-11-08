@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-protection-group-20261014-01`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/protection-group-analysis.md](../../../experiments/rt-component-runtime/protection-group-analysis.md):
+From [archive/experiments/rt-component-runtime/protection-group-analysis.md](../../archive/experiments/rt-component-runtime/protection-group-analysis.md):
 
 > - `results/rt-protection-selection-20261014-01/`: selecting only the two roots
 >   leaves `vma_fs_can_writeback` as an unresolved import. No guest execution.

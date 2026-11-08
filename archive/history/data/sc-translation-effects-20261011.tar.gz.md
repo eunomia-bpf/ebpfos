@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-translation-effects-20261011.tar.gz`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/TRANSLATION-EFFECTS-20261011.md](../../../experiments/sc-static-calls/TRANSLATION-EFFECTS-20261011.md):
+From [archive/experiments/sc-static-calls/TRANSLATION-EFFECTS-20261011.md](../../archive/experiments/sc-static-calls/TRANSLATION-EFFECTS-20261011.md):
 
 > Key CSV. Raw:
 > `results/sc-translation-effects-20261011/`, compressed after publication as
@@ -22,7 +22,7 @@ Recorded command/input/tool observations:
 Observed results (source statements, including failed attempts):
 
 - `sc-translation-effects-20261011/indirect-controls-final.log`: {"bounded_private_writer_variants":15,"dispatch_lowered":false,"fields":2,"indexed_private_storage_variants":13,"mode":"mismatch","nominal_authority_unchanged":true,"overrun_refused":true,"prototype_refused":true,"raw_observer_refused":false,"targets":1,"unknown_input_refused":true}
-- `sc-translation-effects-20261011/publication/experiments/sc-static-calls/TRANSLATION-EFFECTS-20261011.md`: effects. The first INVPCID control failed because its MC name was wrong;
+- `sc-translation-effects-20261011/publication/archive/experiments/sc-static-calls/TRANSLATION-EFFECTS-20261011.md`: effects. The first INVPCID control failed because its MC name was wrong;
 - `sc-translation-effects-20261011/static-controls-final.log`: Typed lowering, permitted target selection, unpermitted/open refusals: pass
 - `sc-translation-effects-20261011/static-controls-final.log`: Read-only discovery, both select targets, prototype, callers, updates, open parameter: pass
 - `sc-translation-effects-20261011/static-controls-final.log`: Field initializers/stores/arguments retained; distinct fields/objects separated; mutable selection refused: pass

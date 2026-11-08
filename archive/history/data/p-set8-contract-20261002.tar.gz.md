@@ -4,13 +4,13 @@ Recorded 2026-10-10 from `results/p-set8-contract-20261002.tar.gz`. Run date 202
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/contract-types/set8-membership.md](../../../docs/history/retired-experiments/p-planner/contract-types/set8-membership.md):
+From [docs/history/retired-archive/experiments/p-planner/contract-types/set8-membership.md](../../../docs/history/retired-archive/experiments/p-planner/contract-types/set8-membership.md):
 
 > The four-target rerun screened 337 candidates. Its cut, coverage, and BTF
 > tables are byte-identical to the previous run. Removing the new field and
 > updated validation description makes the generated `contract.yaml`
 > structurally identical to the previous contract. The committed contract is
-> `experiments/p-planner/contract.yaml`; raw output is under
+> `archive/experiments/p-planner/contract.yaml`; raw output is under
 > `results/p-set8-contract-20261002/`.
 
 No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.

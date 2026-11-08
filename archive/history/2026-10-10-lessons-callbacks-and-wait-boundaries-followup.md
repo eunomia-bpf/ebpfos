@@ -32,7 +32,7 @@ The current compiler and verifier lessons are:
   store forwarding. Four sorting callers lose helper dependencies in the host
   query; public inputs remain open. Prototype, writing-callee and interface
   controls constrain the optimization. WK admission and KVM comparison remain
-  pending. [SC assessment/CSV](../../experiments/sc-static-calls/LOCAL-CALLBACK-RECORDS-20261010.md).
+  pending. [SC assessment/CSV](../archive/experiments/sc-static-calls/LOCAL-CALLBACK-RECORDS-20261010.md).
 - [Selected stock scope](../lessons/partial-stock-cohort-scope.md): three selected
   original bodies admit, recovering two selected admissions and closures with
   one fresh KVM load and two exact verdict reuses. Four global success records

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-process-ownership-20261016-01`. Run date 20
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/ownership-analysis.md](../../../experiments/pp-process-versions/ownership-analysis.md):
+From [archive/experiments/pp-process-versions/ownership-analysis.md](../../archive/experiments/pp-process-versions/ownership-analysis.md):
 
 > Raw: `results/pp-process-ownership-20261016-01/`.
 > Lifetime/error results,

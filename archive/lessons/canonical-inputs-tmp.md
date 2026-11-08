@@ -59,13 +59,13 @@ LLVM IR from the selected original source, while the native development build
 holds an ELF object there. Its explicit retained fixture therefore contains
 BTF from the development image and helper IR compiled with that build's saved
 command plus `-emit-llvm`; the command is recorded in
-`experiments/formal-f1/compiler-input-config.json`. No helper matcher or source
+`archive/experiments/formal-f1/compiler-input-config.json`. No helper matcher or source
 body was weakened. The original failed suite and affected-case retries are
 retained under `results/formal-inplace-bounds/`. Passed unaffected cases were
 not replayed, and the fixture recovery is not a native execution claim.
 
 
-The [October28 native C record-result replay/CSVs](../../experiments/p-native-record-20261028/analysis.md)
+The [October28 native C record-result replay/CSVs](../archive/experiments/p-native-record-20261028/analysis.md)
 also encounters a retired, previously published raw selection table when
 starting its second full comparison. That setup failure supplies no compiler
 verdict. The exact selection had already been copied into the experiment's
@@ -85,7 +85,7 @@ returns errno524, so only the separate completed retry supplies execution
 credit. Preserve both failed preparation and failed execution, rather than
 silently substituting an image in the old result.
 
-SCH's [remaining-file run/CSVs](../experiments/sch-file-link/rest-20261016/analysis.md)
+SCH's [remaining-file run/CSVs](../archive/experiments/sch-file-link/rest-20261016/analysis.md)
 loses WK062409's loose typed units and compiler build during its file loop.
 The initial syscalls.c reader stops without a compiler verdict. Reading the
 same run's retained module/admitted source archives by function and ID
@@ -103,7 +103,7 @@ from the completed prepared module instead; raw assembly is a different phase
 and lacks its lowered variadic records. Both attempts remain in
 `results/p-native-boundary-screen-20261015/screen.tar.gz`; no whole-image copy.
 
-SC's [writer follow-up/CSV](../../experiments/sc-static-calls/WRITE-LEDGER-PRIORITY-20261014.md)
+SC's [writer follow-up/CSV](../archive/experiments/sc-static-calls/WRITE-LEDGER-PRIORITY-20261014.md)
 also loses the completed `144219Z/assembly.bc` path before its scoped index
 reader opens it (exit 2). The separate canonical fallback finds zero candidate
 stores among 3,972 present names, with 127 absent; it is not an exact-input
@@ -112,7 +112,7 @@ both outcomes remain compressed in `results/sc-write-ledger-followup-20261014/`.
 Published derivatives need an open descriptor through their consumers;
 the durable canonical cohort cannot silently replace one that retired.
 
-The [SC native-prototype check/CSV](../../experiments/sc-static-calls/NATIVE-PROTOTYPES-20261013.md)
+The [SC native-prototype check/CSV](../archive/experiments/sc-static-calls/NATIVE-PROTOTYPES-20261013.md)
 reads nineteen APIC calls successfully before WK retires its prepared module.
 The later baseline reader returns 2 because that path is gone; the candidate
 result is retained as unpaired evidence. The two-body comparison instead holds
@@ -165,7 +165,7 @@ guest to resume after native completion, without rebuilding the source.
 
 The 2026-10-03 [pre-cut round record](../history/m2-busybox-set-rounds-before-closure-cut.md) says `677feac1` stopped after 800 compiler cases and before KVM when `/tmp` inputs vanished; two rebuilds differed from the manifest. [The 999-cohort archive](../history/m2-busybox-set-999-cohort.md) preserves the surviving exact image and missing original linked IR. [Two-pipeline recipes](../history/m2-busybox-two-pipeline-recipes.md) separately record an earlier raw trace lost on restart. Later pins live under `/workspaces/canonical/`.
 
-The October 4 e35a684a conditional fault-load report had completed all 999 compilation rows but only 200 of the 261 object loads: 68 admitted in those two four-vCPU KVM batches. Its exact matching image and linked IR were deleted from `/tmp/p-atomicxor8-20261003/` before the final 61 loads; available images had different hashes, so the full verifier total remained unknown. The later 0679b774 report records recovery of the exact image and completion of the remaining batch, leaving both sides at 261 compiled/94 admitted. One split console PASS was retried alone and admitted with `LOAD_RESULT 0`. Raw: `results/u-sections-20261003/canonical-conditional/`, including `guests/4/guest.log`. This review did not repeat those loads. [Incomplete whole report](https://github.com/eunomia-bpf/ebpfos/blob/e35a684a/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md), [completed whole report](https://github.com/eunomia-bpf/ebpfos/blob/0679b774/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md).
+The October 4 e35a684a conditional fault-load report had completed all 999 compilation rows but only 200 of the 261 object loads: 68 admitted in those two four-vCPU KVM batches. Its exact matching image and linked IR were deleted from `/tmp/p-atomicxor8-20261003/` before the final 61 loads; available images had different hashes, so the full verifier total remained unknown. The later 0679b774 report records recovery of the exact image and completion of the remaining batch, leaving both sides at 261 compiled/94 admitted. One split console PASS was retried alone and admitted with `LOAD_RESULT 0`. Raw: `results/u-sections-20261003/canonical-conditional/`, including `guests/4/guest.log`. This review did not repeat those loads. [Incomplete whole report](https://github.com/eunomia-bpf/ebpfos/blob/e35a684a/archive/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md), [completed whole report](https://github.com/eunomia-bpf/ebpfos/blob/0679b774/archive/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md).
 
 At 05:27 UTC on October 4, [the whole October 4 V checkpoint](https://github.com/eunomia-bpf/ebpfos/blob/b320bebdbed3a90b1c17bffca1c45127127d3ceb/experiments/v-verifier/STATUS.md) records another consumer interruption: V started its corrected full run with the committed machine pass, but shared /tmp/p-atomicxor8-20261003/ IR and image disappeared before the splitter could read the IR. results/v-native-initializer-999-20261003/inventory.log records failed setup, with no guest result. The six standard dead-entry retry admissions were not rerun for that rule. The last completed combined count stayed 260 BPF objects/101 stock admissions and four previously measured composed functions; those counts did not measure this interrupted attempt.
 
@@ -181,7 +181,7 @@ cite `results/p-live-assembly-20261010.tar.gz`, baseline/candidate reports,
 
 ## Root cause
 
-The [SC readback/CSV for WK `111520`](../../experiments/sc-static-calls/WK-READBACK-111520-20261011.md)
+The [SC readback/CSV for WK `111520`](../archive/experiments/sc-static-calls/WK-READBACK-111520-20261011.md)
 records a recurrence on 2026-10-11: WK `114649` requested the retired
 `results/p-string-ports-20261010.tar.gz` and stopped in preparation, before
 any new admission result (`batch-failure.json.gz`). The source objects now
@@ -191,7 +191,7 @@ Retiring published raw evidence does not retire an active compiler input.
 
 Inference: disposable directories were treated as durable experiment inputs. Rebuilding could produce a different configured artifact and could not recover the exact old measurement.
 
-The incomplete report directly identifies deletion of the exact image and IR before the consumer finished; it does not establish who deleted them or why. A different available image could not supply the outstanding same-image result. [Incomplete whole report](https://github.com/eunomia-bpf/ebpfos/blob/e35a684a/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md), [completed whole report](https://github.com/eunomia-bpf/ebpfos/blob/0679b774/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md).
+The incomplete report directly identifies deletion of the exact image and IR before the consumer finished; it does not establish who deleted them or why. A different available image could not supply the outstanding same-image result. [Incomplete whole report](https://github.com/eunomia-bpf/ebpfos/blob/e35a684a/archive/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md), [completed whole report](https://github.com/eunomia-bpf/ebpfos/blob/0679b774/archive/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md).
 
 The report identifies disappearance before source splitting, rather than a compiler-rule or verifier rejection. It supplies no cleanup command, responsible process or successful matching rerun in that checkpoint. Inference: another lane consuming the same temporary pin made its lifetime a shared dependency. [the whole October 4 V checkpoint](https://github.com/eunomia-bpf/ebpfos/blob/b320bebdbed3a90b1c17bffca1c45127127d3ceb/experiments/v-verifier/STATUS.md).
 
@@ -199,7 +199,7 @@ The report identifies disappearance before source splitting, rather than a compi
 
 Temporary files are cheap and appropriate for disposable derived IR. Copying all canonical assets into every result would resist one deletion but fills shared disk. One durable canonical pin with compact manifests and compressed outputs minimizes space while allowing exact stock and native comparison. Rebuilding is useful for a new baseline, not a retroactive old result. This infrastructure supports P4/P9 without runtime cost.
 
-Keeping one durable canonical input in place prevents this dependency loss without per-run copies. Recovering the identical image allowed the historical remaining loads to finish; loading a different image would create a new baseline. Retaining only the partial table is honest when recovery is impossible, but it leaves the full metric unknown. Storage and orchestration effort protect source/configuration comparability under unchanged stock checks; no runtime speed or compiled Linux execution follows from completing synthetic load probes. [Incomplete whole report](https://github.com/eunomia-bpf/ebpfos/blob/e35a684a/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md), [completed whole report](https://github.com/eunomia-bpf/ebpfos/blob/0679b774/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md).
+Keeping one durable canonical input in place prevents this dependency loss without per-run copies. Recovering the identical image allowed the historical remaining loads to finish; loading a different image would create a new baseline. Retaining only the partial table is honest when recovery is impossible, but it leaves the full metric unknown. Storage and orchestration effort protect source/configuration comparability under unchanged stock checks; no runtime speed or compiled Linux execution follows from completing synthetic load probes. [Incomplete whole report](https://github.com/eunomia-bpf/ebpfos/blob/e35a684a/archive/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md), [completed whole report](https://github.com/eunomia-bpf/ebpfos/blob/0679b774/archive/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md).
 
 Continuing with another image or rebuilding different IR could provide a new diagnostic but would lose the old comparison. A durable canonical pin reused in place protects fidelity and unchanged-stock comparability at storage-management effort; per-run copies would waste the shared disk. Retaining the failed setup and the last completed metric costs little and prevents promotion of an unexecuted rule. Neither this interruption nor its reporting establishes Linux execution or runtime performance. [the whole October 4 V checkpoint](https://github.com/eunomia-bpf/ebpfos/blob/b320bebdbed3a90b1c17bffca1c45127127d3ceb/experiments/v-verifier/STATUS.md); [current input policy](../../docs/implementation.md).
 
@@ -207,7 +207,7 @@ Continuing with another image or rebuilding different IR could provide a new dia
 
 [Implementation disk/input policy](../../docs/implementation.md) forbids canonical copies; [WK protocol](../history/2026-10-10-wk-whole-kernel-rounds.md) reads persistent pins and stores derived results compressed.
 
-The earlier report withheld its full count; the later report separately recorded recovery and completed loads. [AGENTS.md](../../AGENTS.md) owns shared inputs and honest execution evidence, and [Design Measurement](../../docs/design.md) owns matching-source comparisons. The observed interruption was resolved in this run, without retroactively describing the partial snapshot as complete. [Incomplete whole report](https://github.com/eunomia-bpf/ebpfos/blob/e35a684a/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md), [completed whole report](https://github.com/eunomia-bpf/ebpfos/blob/0679b774/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md).
+The earlier report withheld its full count; the later report separately recorded recovery and completed loads. [AGENTS.md](../../AGENTS.md) owns shared inputs and honest execution evidence, and [Design Measurement](../../docs/design.md) owns matching-source comparisons. The observed interruption was resolved in this run, without retroactively describing the partial snapshot as complete. [Incomplete whole report](https://github.com/eunomia-bpf/ebpfos/blob/e35a684a/archive/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md), [completed whole report](https://github.com/eunomia-bpf/ebpfos/blob/0679b774/archive/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md).
 
 The checkpoint retained its setup failure, stated that the six retry cases were not rerun and kept the prior completed baseline separate. [the whole October 4 V checkpoint](https://github.com/eunomia-bpf/ebpfos/blob/b320bebdbed3a90b1c17bffca1c45127127d3ceb/experiments/v-verifier/STATUS.md). [AGENTS.md](../../AGENTS.md) requires actual execution evidence; [Implementation](../../docs/implementation.md) owns persistent shared inputs without canonical copies. This checkpoint does not establish recovery of the missing old IR.
 
@@ -215,7 +215,7 @@ The checkpoint retained its setup failure, stated that the six retry cases were 
 
 Check durability of original IR, BTF, image and trace before a long run. If an exact input is lost, preserve partial evidence and withhold comparable rerun claims.
 
-Track the last consumer of an image and IR before retiring temporary storage. When a batch loses an input, retain its exact completed rows and the pending denominator; complete the old comparison only with the recovered input. [Incomplete whole report](https://github.com/eunomia-bpf/ebpfos/blob/e35a684a/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md), [completed whole report](https://github.com/eunomia-bpf/ebpfos/blob/0679b774/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md).
+Track the last consumer of an image and IR before retiring temporary storage. When a batch loses an input, retain its exact completed rows and the pending denominator; complete the old comparison only with the recovered input. [Incomplete whole report](https://github.com/eunomia-bpf/ebpfos/blob/e35a684a/archive/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md), [completed whole report](https://github.com/eunomia-bpf/ebpfos/blob/0679b774/archive/experiments/u-imports/SECTION-CONVENTIONS-CONDITIONAL-FAULT-LOAD.md).
 
 Check that the exact shared pin survives through every dependent splitter, compiler and guest consumer. A setup log ending before IR read must remain a preparation failure, even if earlier runs already published admission counts. [the whole October 4 V checkpoint](https://github.com/eunomia-bpf/ebpfos/blob/b320bebdbed3a90b1c17bffca1c45127127d3ceb/experiments/v-verifier/STATUS.md).
 
@@ -237,7 +237,7 @@ does not restore or measure WK's old pipeline. Raw
 `results/proto-strcasecmp-verified-steps-20261012-01/source-extraction.log.gz`
 retains the failed read, and the next attempt records its actual input.
 
-The [SC selected-area check and CSV](../../experiments/sc-static-calls/SELECTED-AREA-EFFECTS-20261011.md)
+The [SC selected-area check and CSV](../archive/experiments/sc-static-calls/SELECTED-AREA-EFFECTS-20261011.md)
 read WK `115921`'s six prepared bodies in place and retained paired JSON and
 their printed bodies. WK completed and pruned the full prepared IR while the
 compiler suites were running. The final query, after a metadata-only reader
@@ -248,7 +248,7 @@ separate scopes. No whole-image rebuild or input copy was launched to fill
 the gap. Raw `final3-candidate-status.json`, input hashes and query results
 remain in `results/sc-core-atomic-effects-20261011.tar.gz`.
 
-The October 12 [descriptor-path check/CSV](../../experiments/sc-static-calls/NULL-POINTER-PATHS-20261012.md)
+The October 12 [descriptor-path check/CSV](../archive/experiments/sc-static-calls/NULL-POINTER-PATHS-20261012.md)
 also lost a WK hub's prepared path before both readers opened it (exit 2).
 The completed pair uses the retained `image/bindings` cache receipt, verifies
 the decompressed content hash and reads the leased blob into stdin without
@@ -293,7 +293,7 @@ Both failed reads and resumed commands remain in
 
 ## Recover selected runtime inputs from recent retained work, October 13
 
-The [registered owned-data integration](../../experiments/rt-component-runtime/registered-storage-analysis.md)
+The [registered owned-data integration](../archive/experiments/rt-component-runtime/registered-storage-analysis.md)
 stops before KVM when shared cleanup removes its old frozen compiler pilot and
 outer archive. Recent published RT work archives still contain that same compiler
 and the selected original providers, native objects, named bitcode, BTF contracts
@@ -308,7 +308,7 @@ pilot root is deleted; they do not replace the durable canonical image inputs
 needed by WK. Record the actual archive used and preserve the unexecuted attempt
 as preparation failure rather than verifier rejection.
 
-The [accounting-runtime replacement regression](../../experiments/rt-component-runtime/reference-handover-analysis.md)
+The [accounting-runtime replacement regression](../archive/experiments/rt-component-runtime/reference-handover-analysis.md)
 finds the entry-set runner still naming that deleted compiler/source pilot. It
 now uses the same selected recent work members, with compiler/component run
 options and the runner's original 128-request workload contract. Both separate
@@ -318,7 +318,7 @@ scoped regression without rebuilding or copying the canonical image.
 
 ## Retired WK time unit, 2026-10-13
 
-The [time-component failed-load test/CSVs](../../experiments/rt-component-runtime/time-load-failure-analysis.md)
+The [time-component failed-load test/CSVs](../archive/experiments/rt-component-runtime/time-load-failure-analysis.md)
 completes its separate native/eBPF pair, then its first preceding-arrival
 regression stops before compilation because WK's `184705Z/units/6180.bc.gz`
 has disappeared. Raw `results/rt-time-load-failure-arrivals-regression-20261013-01/`
@@ -332,7 +332,7 @@ runs are `results/rt-time-load-failure-20261013-01/` and
 
 ## Retired static library during exec-runtime preparation, 2026-10-14
 
-The [complete exec-input migration test/CSVs](../../experiments/rt-component-runtime/binprm-arrivals-analysis.md)
+The [complete exec-input migration test/CSVs](../archive/experiments/rt-component-runtime/binprm-arrivals-analysis.md)
 finds the time runner still naming the retired
 `.build/v-container-kernel-check-20261012/tools/bpf/resolve_btfids/libbpf/libbpf.a`.
 Three host preparations stop during C++ linking, before KVM; raw
@@ -347,7 +347,7 @@ component/runtime executable sections. Canonical inputs are reused in place.
 Failed private work is byte-verified in compressed archives before retirement
 after the analysis and CSVs are pushed.
 
-The [SC known-caller check/CSV](../../experiments/sc-static-calls/PUBLIC-EFFECT-GUARDS-20261014.md)
+The [SC known-caller check/CSV](../archive/experiments/sc-static-calls/PUBLIC-EFFECT-GUARDS-20261014.md)
 completes both 431-body source queries before WK retires its derivative IR.
 A later evidence-preparation hash read fails with `FileNotFoundError`; the
 initial readback and both completed outputs are retained in compressed raw.
@@ -358,9 +358,9 @@ Raw: `results/sc-public-effect-guards-20261014/`.
 
 ## Exact prepared-blob recovery, 2026-10-14
 
-The [SC initializer replay/CSV](../../experiments/sc-static-calls/UNIT-INITIALIZER-WITNESSES-20261014.md) loses WK's prepared derivative during a compiler build. Its saved P9 preparation record identifies blob `deb0f0956fe90c993a8dffd69773816123aeb74997de798709e376d429b18ce0`; reading that exact blob into a leased memory file descriptor permits the six-body replay without rebuilding or copying canonical inputs. Five unchanged native inputs reproduce their recorded hashes. Pin the derivative before dependent builds; record recovery identities rather than substituting current preparation. Raw `prepared-recovery.json` and extraction receipts are in `results/sc-unit-initializer-witnesses-20261014/scoped-evidence.tar.gz`.
+The [SC initializer replay/CSV](../archive/experiments/sc-static-calls/UNIT-INITIALIZER-WITNESSES-20261014.md) loses WK's prepared derivative during a compiler build. Its saved P9 preparation record identifies blob `deb0f0956fe90c993a8dffd69773816123aeb74997de798709e376d429b18ce0`; reading that exact blob into a leased memory file descriptor permits the six-body replay without rebuilding or copying canonical inputs. Five unchanged native inputs reproduce their recorded hashes. Pin the derivative before dependent builds; record recovery identities rather than substituting current preparation. Raw `prepared-recovery.json` and extraction receipts are in `results/sc-unit-initializer-witnesses-20261014/scoped-evidence.tar.gz`.
 
-The [SC live-argument check/CSV](../../experiments/sc-static-calls/LIVE-ARGUMENT-IDENTITIES-20261014.md)
+The [SC live-argument check/CSV](../archive/experiments/sc-static-calls/LIVE-ARGUMENT-IDENTITIES-20261014.md)
 finds WK `181433Z/native.bc` retired before its readers start. Both final arms
 instead lease the durable canonical original in place and record that different
 IR stage. The preceding prepared-IR report's 14 calls become 13 at this source
@@ -370,7 +370,7 @@ counted as a compiler/verifier failure. Raw input receipts and completed queries
 
 ## Retired historical runtime reports, 2026-10-14
 
-The [actual allocator entry/CSVs](../../experiments/rt-component-runtime/native-entry/allocator-analysis.md)
+The [actual allocator entry/CSVs](../archive/experiments/rt-component-runtime/native-entry/allocator-analysis.md)
 finishes its fresh candidate-cleanup KVM pair, then its report chain fails on
 `rt-native-entry-rseq-regression-20261014-01/native/verdict.csv.gz`: that
 already-published historical raw directory has retired. The report now accepts
@@ -383,7 +383,7 @@ re-extraction. The missing-file traceback stays with the fresh raw run. No
 canonical source/image is copied or substituted, and no KVM repeat is needed
 for this reporting correction.
 
-The [October 15 dispatch PoC/CSV](../../experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md)
+The [October 15 dispatch PoC/CSV](../archive/experiments/sc-static-calls/CHECKED-DISPATCH-20261015.md)
 finds WK's retired `003254Z/assembly.bc` absent (tool exit 2). The durable
 canonical IR remains available and is borrowed for the scoped retry, hash
 `d391012a6ba4`. This changes the preparation cohort; the result is source
@@ -397,7 +397,7 @@ The October16 [retained scheduler boundary check/CSVs](../experiments/p-asm-file
 
 ## PP borrowed aggregate retirement, 2026-10-16
 
-The [field-policy check/CSVs](../../experiments/pp-process-versions/field-analysis.md)
+The [field-policy check/CSVs](../archive/experiments/pp-process-versions/field-analysis.md)
 loses P's borrowed callback-bulk native aggregate during image preparation.
 The missing-input command stops before image linking or KVM. Recovery uses
 P's surviving published aggregate and retains one compressed copy of that
@@ -412,7 +412,7 @@ through `-03/`.
 The [October16 whole-image input-loss readback/CSV](../history/wk-runs/wk-full-input-loss-20261016.md) records a borrowed active P packet-class image disappearing during load preparation. The whole-image watcher retains17739 compiled originals/427 auxiliaries and ready compressed loads,but stops before production verification because vmlinux ed05559246d73a and bzImage b2893972db36 are absent. Resume must restore those exact originals:compiled kfunc IDs,prototypes and addresses cannot transfer to another image. Keep an active reader's canonical inputs until it finishes,even when the producer has pushed its own step;do not satisfy a disk-retention target by deleting them. Existing failure/resume handling preserves the interrupted cohort;no extra gate or identity scheme is added. Surviving source IR and a different producer ELF do not establish restoration.
 
 
-Final SC-to-P handoff (2026-10-17): a fresh hash readback finds 17 of 28 retained handoff records intact and 11 paths missing, including the older `.build/sc-catalog-current-20261016/` inputs and the refresh tree’s borrowed `native_inline.o` symlink target. Historical successful pin checks do not establish present availability. The [per-record readback](../../experiments/sc-static-calls/FINAL-HANDOFF-20261017-pins.csv) records expected hashes, surviving hashes and missing paths; the successor must use current coherent inputs or recover exact archived bytes before reuse. No deleted-input rerun is claimed.
+Final SC-to-P handoff (2026-10-17): a fresh hash readback finds 17 of 28 retained handoff records intact and 11 paths missing, including the older `.build/sc-catalog-current-20261016/` inputs and the refresh tree’s borrowed `native_inline.o` symlink target. Historical successful pin checks do not establish present availability. The [per-record readback](../archive/experiments/sc-static-calls/FINAL-HANDOFF-20261017-pins.csv) records expected hashes, surviving hashes and missing paths; the successor must use current coherent inputs or recover exact archived bytes before reuse. No deleted-input rerun is claimed.
 
 
 The [October17 repeated active-image loss/readback](../history/wk-runs/wk-durable-inputs-20261017/analysis.md) interrupts both the full015712 watcher and scheduler014628 during compile-cache rechecking after their borrowed P formatter ELF disappears. Keep this host interruption separate from verifier rejection. Recovery uses retained matching aeda image/catalog bytes, moved by same-filesystem rename into durable canonical storage with old-path symlinks and unchanged hashes/inodes; no canonical asset is copied. Preserve the distinct runtime8fea image in the same way. The unavailable e77 cohort receives no transferred verdicts, and the retained aeda scheduler baseline permits a comparable fresh compiler refresh.
@@ -485,29 +485,29 @@ The October24 [source-environment repair](../../experiments/p-asm-files/source-e
 
 The October24 [stock-helper replay](../experiments/p-asm-files/stock-current-task-20261024/analysis.md) loses borrowed WK study frontend libraries during intake. Rebuilding them in P’s capped step scratch and building the component toolkit through shared `entry_tools` completes the matched nine-source replay; the initial partial intake is retained as infrastructure failure. A completed neighbouring lane’s scratch is not a durable dependency.
 
-The [RT mixed file rollback/CSV](../experiments/rt-linking/mixed-file-rollback-20261024/analysis.md) initially selected an older diagnostic peer object from a directory named final; stock loading refused it before publication. Select the artifact mapped by an actually successful trial receipt, retain that object and its source IR, and still recheck it against the running kernel. Reusing the two successful compiler outputs here gives new independent stock global checks and real file execution; an old directory label is no admission evidence. The failed object and verdict remain separate raw evidence. No runtime signature or provenance gate is needed. The [shared source registry replay](../experiments/rt-linking/shared-source-registry-20261024/analysis.md) also retained the wrong generation of the effects reader for current range controls; the newer comparator correctly refused its older metadata. Replaying those controls with the retained current reader passes; KVM keeps its separately retained reader.
+The [RT mixed file rollback/CSV](../archive/experiments/rt-linking/mixed-file-rollback-20261024/analysis.md) initially selected an older diagnostic peer object from a directory named final; stock loading refused it before publication. Select the artifact mapped by an actually successful trial receipt, retain that object and its source IR, and still recheck it against the running kernel. Reusing the two successful compiler outputs here gives new independent stock global checks and real file execution; an old directory label is no admission evidence. The failed object and verdict remain separate raw evidence. No runtime signature or provenance gate is needed. The [shared source registry replay](../archive/experiments/rt-linking/shared-source-registry-20261024/analysis.md) also retained the wrong generation of the effects reader for current range controls; the newer comparator correctly refused its older metadata. Replaying those controls with the retained current reader passes; KVM keeps its separately retained reader.
 
 The [October26 scope replay/recovery CSVs](../experiments/compiler/p-verifier-scope-20261026/registration/analysis.md) find a missing 150 MB prepared-image cache blob and one deleted extracted input during 443 paired compilations. The retained prepared image matches its saved hash exactly. The original frozen unit reader re-extracts the missing input from the original prepared image and reproduces its exact saved hash; both cache entries are restored without substituting newer source. The partial failure remains distinct from the completed paired compiler results. No compiler or verifier result is inferred from recovery itself.
 
 The [October26 V closed-ABI replay/CSV](../../experiments/v-linking/f1-closed-abi-20261026/analysis.md) completes KVM, then reporting finds that the older reference run and its frozen-name text files were retired. The original 20,965 selection plans survive in F1’s saved inputs; three retained cohort copies have identical membership. The recovered plans round-trip exactly into three committed CSVs, and a fourth CSV retains both frozen memberships. Every generated row in four earlier F1 reports is reproduced before their configs move to these equivalent inputs. Keep required small reference data as committed extracts rather than depending on raw output that can be retired after publication.
 
-The [RT private-import input audit/CSV](../experiments/rt-linking/scheduler-private-imports-20261026/input-retention.csv) finds that adding original-function exports rebuilds the configured pre-LTO object previously read by the import planner. The initial raw plan and full frontend survive, but that run did not archive the exact earlier object, so its initial planner diagnostic lacks byte-for-byte replay. Final native-build frontends, complete source, native image/IR/ELF, compiler inputs, contracts and paired KVM output are retained independently; they support the accepted nine-method build and observed method. A reusable SDK object is a build product, not a durable input snapshot.
+The [RT private-import input audit/CSV](../archive/experiments/rt-linking/scheduler-private-imports-20261026/input-retention.csv) finds that adding original-function exports rebuilds the configured pre-LTO object previously read by the import planner. The initial raw plan and full frontend survive, but that run did not archive the exact earlier object, so its initial planner diagnostic lacks byte-for-byte replay. Final native-build frontends, complete source, native image/IR/ELF, compiler inputs, contracts and paired KVM output are retained independently; they support the accepted nine-method build and observed method. A reusable SDK object is a build product, not a durable input snapshot.
 
-The [RT alias-plan input records/CSV](../../experiments/rt-linking/scheduler-alias-plan-20261026/retained-inputs.csv) retain fresh configured frontends and original objects before any later build. The public planner now streams compressed copies of all exact input files into its result directory, including for refused plans. A real tool control rebuilds the input paths after planning and reads back the earlier archived bytes; all eight fresh source/object/image/export inputs also read back after the complete module build. A retained older frontend changes detailed refusal counts against the new wrapper-built objects, so the before/after compiler comparison uses identical fresh inputs and keeps that cached-source diagnostic separate. The previous missing object remains missing; the new archives do not retroactively reproduce it.
+The [RT alias-plan input records/CSV](../archive/experiments/rt-linking/scheduler-alias-plan-20261026/retained-inputs.csv) retain fresh configured frontends and original objects before any later build. The public planner now streams compressed copies of all exact input files into its result directory, including for refused plans. A real tool control rebuilds the input paths after planning and reads back the earlier archived bytes; all eight fresh source/object/image/export inputs also read back after the complete module build. A retained older frontend changes detailed refusal counts against the new wrapper-built objects, so the before/after compiler comparison uses identical fresh inputs and keeps that cached-source diagnostic separate. The previous missing object remains missing; the new archives do not retroactively reproduce it.
 
-The [U wave04 loop/effects continuation](../../experiments/u-imports/wave04-protocol-20261026/analysis.md) repeats the retired-reference problem with the old raw frozen-name path. The first effects-only source check exits 2 without a verifier run. A retained name-list copy has the same membership as both current frozen lists; the corrected check admits all 3,707/1,465 unchanged-source effects contracts. Both attempts remain raw. This recovers a source-effects comparison, not a frozen admission or binding replay.
+The [U wave04 loop/effects continuation](../archive/experiments/u-imports/wave04-protocol-20261026/analysis.md) repeats the retired-reference problem with the old raw frozen-name path. The first effects-only source check exits 2 without a verifier run. A retained name-list copy has the same membership as both current frozen lists; the corrected check admits all 3,707/1,465 unchanged-source effects contracts. Both attempts remain raw. This recovers a source-effects comparison, not a frozen admission or binding replay.
 
-The [U helper/selector continuation](../experiments/u-imports/helper-closure-20261026/analysis.md) rejects an older borrowed node prepared/linked.bc before its source measurement: its e69f9a13 digest differs from the frozen 4fc92675 input. The current WK node alias resolves the recorded 150,372,172-byte image exactly; both controls then use it, and the compressed input is retained with the new analysis. A surviving older path is not the current prepared image; neither the refusal nor recovery changes a compiler verdict.
+The [U helper/selector continuation](../archive/experiments/u-imports/helper-closure-20261026/analysis.md) rejects an older borrowed node prepared/linked.bc before its source measurement: its e69f9a13 digest differs from the frozen 4fc92675 input. The current WK node alias resolves the recorded 150,372,172-byte image exactly; both controls then use it, and the compressed input is retained with the new analysis. A surviving older path is not the current prepared image; neither the refusal nor recovery changes a compiler verdict.
 
 The [October27 V post-run scratch loss/CSV](../../experiments/v-linking/trace-stream-20261027/scratch-inputs.csv) finds all six recorded kernel image paths absent after six completed KVM phases. Lane scratch falls from a sampled 39,427,202,011 bytes to roughly 536 MB while the lane runs only report readers; the actor and removal cause are not established. Completed transport receipts, workload output and entry records remain retained, so the measured runs need no repeat. The run config records the missing paths and existing archived recovery candidates. Those candidates are not claimed as restored or byte-matched images: recover matching frozen images before another guest, and preserve this post-run loss separately from execution results.
 
 The [October27 V restored input execution and CSVs](../../experiments/v-linking/recovered-execution-20261027/analysis.md) resolves the preceding post-run scratch loss using the accepted experiments' archived replay records. Thirteen executable inputs, including five images, are restored without a build; the recorded epoch-image digest matches, while unrecorded old-cache digests stay unclaimed. Fresh F1, 256 migration cycles and 2,048 task transitions pass all six KVM phases. A new compressed bundle retains all 21 execution input files and reads back every member exactly, with original paths recorded for selective restoration. Archived F1/journal metadata and older report references are extracted in place; merely restoring the images would leave the task resident manifest and report inventories missing. No product source, runtime check, compiler/verifier rule or budget changes.
 
-U's [wave38 class replay](../../experiments/u-imports/wave38-20261027/analysis.md) encountered the same dependency trap after compilation: forty-two compiler links and old image paths lost their backing scratch. The coordinator identified the node-disk guard's deletion of inputs idle for 30 minutes to six hours under space pressure; its revised interval is 12 to 24 hours. All 44 measured compiler artifacts and both exact images were recovered from retained outputs, independently hashed, and copied as regular files with the selected prepared inputs and checker under /workspaces/u-inputs/wave38-20261027. The separate effects reader is recovered from retained source and checked against the saved models. The original preparation worker's missing exit remains unexplained; the coordinator's statement explains removed inputs, not that worker's disappearance. Raw recovery records, the resumed successful preparation and all 264 KVM verdicts remain in results/u-wave38-20261027/. A path manifest or symlink alone did not preserve these reusable bytes.
+U's [wave38 class replay](../archive/experiments/u-imports/wave38-20261027/analysis.md) encountered the same dependency trap after compilation: forty-two compiler links and old image paths lost their backing scratch. The coordinator identified the node-disk guard's deletion of inputs idle for 30 minutes to six hours under space pressure; its revised interval is 12 to 24 hours. All 44 measured compiler artifacts and both exact images were recovered from retained outputs, independently hashed, and copied as regular files with the selected prepared inputs and checker under /workspaces/u-inputs/wave38-20261027. The separate effects reader is recovered from retained source and checked against the saved models. The original preparation worker's missing exit remains unexplained; the coordinator's statement explains removed inputs, not that worker's disappearance. Raw recovery records, the resumed successful preparation and all 264 KVM verdicts remain in results/u-wave38-20261027/. A path manifest or symlink alone did not preserve these reusable bytes.
 
 The [October27 P scope-input recovery and CSVs](../experiments/compiler/p-verifier-scope-20261026/current-source/scope-input-recovery/analysis.md) finds 23,777 dangling compiled-unit cache links across the four historical populations. The surviving provider archive has the same baseline function IDs, but 1,984 member hashes differ from the original inputs; a same-ID substitution therefore cannot recover the measured files. Recovery matches uncompressed content hashes across retained populations and archive members, restores 21,750 paths and retains readable links as regular files. The remaining 2,027 missing paths stay explicit, including frozen-list members, and no complete input aggregate or fresh verifier result is claimed. Controls reject both incorrect archived bytes and a different-content member with a coincident ID, and preserve original link identities through partial retries. Missing paths do not establish who removed their backing files. The separately retained current WK population supports new measurements; it does not retroactively replace the historical inputs.
 
-The [RT proc lookup continuation and CSVs](../experiments/rt-linking/proc-base-bindings-20261027/analysis.md) records an active SDK cache loss: source/build headers, the source reader and original caller IR disappeared while interface tests ran; the cause was not established. Restore the original caller IR from its existing raw archive, preserve the exact configuration/image/native IR/ELF/symbols, and reuse the actual compiled fixture modules with their saved source IR. Rebuilt reader models match the original models for both methods. For the broader diagnostic, read each native builder's retained full source unit and apply the existing stock source preparation, rather than reconstructing an assumed original from missing recipes. The new input path preserves every frozen source name and passes real KVM regression; it is not an admission or binding replay proof.
+The [RT proc lookup continuation and CSVs](../archive/experiments/rt-linking/proc-base-bindings-20261027/analysis.md) records an active SDK cache loss: source/build headers, the source reader and original caller IR disappeared while interface tests ran; the cause was not established. Restore the original caller IR from its existing raw archive, preserve the exact configuration/image/native IR/ELF/symbols, and reuse the actual compiled fixture modules with their saved source IR. Rebuilt reader models match the original models for both methods. For the broader diagnostic, read each native builder's retained full source unit and apply the existing stock source preparation, rather than reconstructing an assumed original from missing recipes. The new input path preserves every frozen source name and passes real KVM regression; it is not an admission or binding replay proof.
 
 The [ORGC driver comparison](../experiments/organization/orgc-compiler-driver-20261027/whole-kernel/analysis.md)
 encounters 62 missing lowered inputs and 503 missing original objects within

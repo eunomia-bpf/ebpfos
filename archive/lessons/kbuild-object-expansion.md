@@ -1,6 +1,6 @@
 # Kbuild helper variables are not nested composite objects
 
-The [RT Kconfig discovery record and CSVs](../../experiments/rt-linking/component-kbuild-20261027/analysis.md)
+The [RT Kconfig discovery record and CSVs](../archive/experiments/rt-linking/component-kbuild-20261027/analysis.md)
 retains a whole-image accounting failure in a new reader: GNU make succeeded
 in every directory, yet discovery remained incomplete. A diagnostic found a
 false object cycle in `fs/ramfs`.

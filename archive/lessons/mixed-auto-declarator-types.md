@@ -4,7 +4,7 @@ A shared `auto` declaration requires consistent deduction across its declarators
 
 ## What happened
 
-On 2026-10-10, the first descriptor-span control build reported `auto` deduced as `IntegerType` for `word` and `PointerType` for `pointer` at `auto *word=builder.getInt64Ty(),*pointer=builder.getPtrTy();`. Raw `results/sc-descriptor-write-effects-20261010.tar.gz: object-control-build-first.log` retains this error alongside the separate unavailable ElementType method. [2a267a67](https://github.com/eunomia-bpf/ebpfos/commit/2a267a6783395ab6723d92bdd43203af08ff0cf7) uses separate declarations; the corrected build and four source-span cases pass. [Analysis and CSV](../../experiments/sc-static-calls/descriptor-write-effects.md), [corrected C++ control](../../tools/componentizer/static_calls/test_object_types.cpp).
+On 2026-10-10, the first descriptor-span control build reported `auto` deduced as `IntegerType` for `word` and `PointerType` for `pointer` at `auto *word=builder.getInt64Ty(),*pointer=builder.getPtrTy();`. Raw `results/sc-descriptor-write-effects-20261010.tar.gz: object-control-build-first.log` retains this error alongside the separate unavailable ElementType method. [2a267a67](https://github.com/eunomia-bpf/ebpfos/commit/2a267a6783395ab6723d92bdd43203af08ff0cf7) uses separate declarations; the corrected build and four source-span cases pass. [Analysis and CSV](../archive/experiments/sc-static-calls/descriptor-write-effects.md), [corrected C++ control](../../tools/componentizer/static_calls/test_object_types.cpp).
 
 ## Root cause
 

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-busybox-rseq-entry-20261014-01`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/rseq-entry/analysis.md](../../../experiments/rt-component-runtime/rseq-entry/analysis.md):
+From [archive/experiments/rt-component-runtime/rseq-entry/analysis.md](../../archive/experiments/rt-component-runtime/rseq-entry/analysis.md):
 
 > - `results/rt-busybox-rseq-entry-20261014-01/`: canonical selected original and
 >   WK row inspection only; no KVM execution.

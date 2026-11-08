@@ -20,7 +20,7 @@ the binding and failure. Final extraction retains 10,752 comparisons,
 544,780 accesses and 176,264 writes. This is a reporting failure after
 successful execution, not a compiler or verifier rejection.
 
-The [exec-limit runtime application](../../experiments/rt-component-runtime/binprm-component-analysis.md)
+The [exec-limit runtime application](../archive/experiments/rt-component-runtime/binprm-component-analysis.md)
 finds the same naming trap during inspection after its first passing KVM pairs:
 `selected` denotes the source-family boolean, then two extracted-unit lists.
 All permitted branches happen to see true values, so no guest failure or

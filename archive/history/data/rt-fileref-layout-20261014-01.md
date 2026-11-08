@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-fileref-layout-20261014-01`. Run date 2026-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/fileref-layout-analysis.md](../../../experiments/rt-component-runtime/fileref-layout-analysis.md):
+From [archive/experiments/rt-component-runtime/fileref-layout-analysis.md](../../archive/experiments/rt-component-runtime/fileref-layout-analysis.md):
 
 > - `results/rt-fileref-layout-20261014-01/`: host ELF contract refusal because
 >   the component's shared hold definition was missing. No guest ran.

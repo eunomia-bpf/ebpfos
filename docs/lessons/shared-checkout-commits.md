@@ -14,7 +14,7 @@ non-conflicting dirty divergence to refuse. The existing case now checks
 successful integration, both retained histories, uncommitted draft layers and
 receipt completion; genuine conflict controls still reject on host and in KVM.
 
-The [October31 AUDIT-011 repair](../../experiments/audit/audit-011/analysis.md) identifies a later lane merge that moved HEAD and replaced its index but deliberately left working files unchanged. Coordinator commits created with a private index did not touch the checkout; the later lane integration left clean rule/design files at old versions. The existing publication path now refreshes clean files with Git's worktree-aware tree update while preserving staged and unstaged drafts. Fast-forward, divergent-history and real dirty-overlap controls pass on the host and with actual Git in KVM. Existing dirty files remain with their owners; the repair does not guess which old draft is stale.
+The [October31 AUDIT-011 repair](../../archive/experiments/audit/audit-011/analysis.md) identifies a later lane merge that moved HEAD and replaced its index but deliberately left working files unchanged. Coordinator commits created with a private index did not touch the checkout; the later lane integration left clean rule/design files at old versions. The existing publication path now refreshes clean files with Git's worktree-aware tree update while preserving staged and unstaged drafts. Fast-forward, divergent-history and real dirty-overlap controls pass on the host and with actual Git in KVM. Existing dirty files remain with their owners; the repair does not guess which old draft is stale.
 
 P C4 repeats the shared-file trap: kernel commit `c2fe0b523` includes pending
 record-return edits from `btf.c` and `verifier.c` before their companion headers
@@ -116,7 +116,7 @@ foreign staged changes only in that private copy. The cleanup uses explicit
 owned paths in the cached shared index. No additional execution or timing
 claim follows from this Git diagnostic.
 
-The [October 12 fixed-memory repair/CSV](../../experiments/sc-static-calls/FIXED-MEMORY-AUTHORITY-20261012.md)
+The [October 12 fixed-memory repair/CSV](../../archive/experiments/sc-static-calls/FIXED-MEMORY-AUTHORITY-20261012.md)
 first pushed the kernel using the parent's `main` ref; that ref does not exist
 in this submodule. Checking its existing upstream and pushing
 `HEAD:refs/heads/ebpfos/v7.1.8` succeeds before the parent gitlink. No branch
@@ -133,7 +133,7 @@ also retains another staged path and dirty kernel work.
 
 A shared main checkout can have another lane’s paths staged or its push in flight. A plain commit after explicit staging can still include pre-existing staged work.
 
-SC's [regular clock check/CSV](../../experiments/sc-static-calls/NATIVE-REGULAR-20261012.md)
+SC's [regular clock check/CSV](../../archive/experiments/sc-static-calls/NATIVE-REGULAR-20261012.md)
 encounters staged U implementation/status changes and uncommitted P prose in
 `native-set.md`. A temporary commit index contains only the owned frozen
 hunks; while holding the shared index lock, its final index preserves every
@@ -214,7 +214,7 @@ receipt and raw; retry never creates a second commit. 123 host controls include
 nine real local-Git cases. The full native-set controller continues unchanged;
 no admission gain comes from the publication repair.
 
-RT's [typed static publication](../../experiments/rt-component-runtime/direct-analysis.md)
+RT's [typed static publication](../../archive/experiments/rt-component-runtime/direct-analysis.md)
 in `fa12ef3c5` repeats the shared-document race on October 12. Its pre-staging
 diff showed only the RT row in `docs/implementation.md`; the pushed commit
 also contains PX2's concurrent byte-width continuation paragraph. The
@@ -286,7 +286,7 @@ helper invocation in one checked Python operation: a failed assertion never
 calls staging or commit. This repeats the e04638c33 control-flow failure above,
 not a new compiler/OS trap or a reason to overwrite another lane's row.
 
-The [SC allocated-tail step](../../experiments/sc-static-calls/ALLOCATED-TAILS-20261010.md)
+The [SC allocated-tail step](../../archive/experiments/sc-static-calls/ALLOCATED-TAILS-20261010.md)
 hit this again: a precheck returned exit 1, but its tool cell continued with
 later staging calls. The index then contained eleven SC paths and eight
 foreign paths. SC reversed only its index hunk and unstaged only its paths;
@@ -304,7 +304,7 @@ did not isolate the two edits within this shared file.
 
 The index and remote main ref are shared mutable state. Inference: rechecking status alone does not prevent a race after inspection; committing an explicit pathspec limits which staged changes enter the commit.
 
-U's [narrow GS step/CSV](../../experiments/u-imports/narrow-gs-xadd-20261012.md)
+U's [narrow GS step/CSV](../../archive/experiments/u-imports/narrow-gs-xadd-20261012.md)
 first pushed its kernel commit to an absent remote `main`, creating that ref.
 The kernel checkout actually tracks `ebpfos/v7.1.8`. The same commit was pushed
 to the tracked ref, then only the newly created ref was removed with an exact
@@ -397,7 +397,7 @@ M2's SC local-storage index updates on 2026-10-10 also exposed a host patch-orde
 
 The [P fault-store record](../../archive/history/data/p-stores-20261009.tar.gz.md) supplies another 2026-10-10 recurrence. Its analysis and supplemental CSVs were already pushed (`7080cb8e3`), but a concurrent inventory rewrite replaced the selected extract-link rows before explicit-path publication `1471eda6b`. That commit captured the concurrent refresh's bookkeeping hunks and omitted the intended P rows; remote ancestry alone did not establish publication of those links. The live row readback caught the omission. `e5c5b8656` restores only the selected archive's two index/inventory rows, retaining the other lane's entries and historical data. The repair compares those files against the expected named-row change immediately before committing and checks the published row contents afterward; this addresses the observed shared-file race without a product gate or compiler/guest rerun.
 
-U's [October 11 GS arithmetic extract](../../experiments/u-imports/percpu-arithmetic-20261011.md)
+U's [October 11 GS arithmetic extract](../../archive/experiments/u-imports/percpu-arithmetic-20261011.md)
 recurs on default CSV CRLF: the staged whitespace check stopped the dependent
 commit. All five extracts were normalized to LF; parsed values are unchanged.
 The reproduced failed check is compressed under
@@ -421,7 +421,7 @@ ref checks; this correction changes no measured compiler or guest result.
 
 ## Already captured staged paths, 2026-10-11
 
-RT's October 12 [drain scan](../../experiments/rt-component-runtime/drain-analysis.md)
+RT's October 12 [drain scan](../../archive/experiments/rt-component-runtime/drain-analysis.md)
 publishes its thirteen code/evidence paths separately in `3231c4e19`. Its
 shared plan-row patch attempt stages nothing; V's concurrent `cb32a35c1`
 captures the RT row before the retry. Exact committed-row readback confirms
@@ -442,7 +442,7 @@ measurement row and checks the selected CSV explicitly before publication.
 
 ### A whitespace refusal must stop publication
 
-The [SC pointer-freeze repair/CSV](../../experiments/sc-static-calls/POINTER-FREEZES-20261011.md)
+The [SC pointer-freeze repair/CSV](../../archive/experiments/sc-static-calls/POINTER-FREEZES-20261011.md)
 repeats the CSV boundary: default Python CSV output used CRLF and the staged
 whitespace check refused it. The checked Python sequence stopped before
 commit/push; LF extraction then passed. Foreign staged paths were preserved,
@@ -450,7 +450,7 @@ and the commit selected only SC’s explicit paths. Raw
 `results/sc-pointer-freeze-20261011.tar.gz` retains the first CSV and refusal.
 
 
-The [U pair-progress analysis/CSV](../../experiments/u-imports/scalar-pair-progress-20261011.md)
+The [U pair-progress analysis/CSV](../../archive/experiments/u-imports/scalar-pair-progress-20261011.md)
 repeats the same guarded publication sequence: the then-untracked CSV used
 Python's default CRLF, so the staged whitespace check stopped before commit.
 LF extraction preserves all **4,552** parsed records; only the two repaired
@@ -487,7 +487,7 @@ The later clean-plan update selects only P's row. Raw `publication.json` and
 `publication-plan.json` retain the refusal and selected scope; no foreign
 staging or worktree rewrite followed.
 
-SC's [completed-WK readback/CSVs](../../experiments/sc-static-calls/WK-032234-READBACK-20261012.md)
+SC's [completed-WK readback/CSVs](../../archive/experiments/sc-static-calls/WK-032234-READBACK-20261012.md)
 hit the same guard when another lane added an implementation-plan hunk after
 SC recorded its owned hash. The assertion stopped before staging. Concurrent
 U commit `49171034c` then included SC's row too; the attempted withdrawal
@@ -505,7 +505,7 @@ The [copy-nullability scope/CSV](../../experiments/v-verifier/COPY-NULLABILITY-2
 
 The [hardware-boundary selection/CSV](../../archive/history/wk-runs/wk-native-boundary-selection-20261012.md) stops a partial shared-file patch before staging: the local variable still holds STATUS rather than the native-set document. The assertion protects the pending SC contract paragraph. Read the intended shared document explicitly when building its owned index delta; the repaired patch contains WK’s Entries only and leaves SC’s worktree paragraph untouched.
 
-The [native-window publication/CSVs](../../experiments/sc-static-calls/NATIVE-USER-WINDOW-20261012.md)
+The [native-window publication/CSVs](../../archive/experiments/sc-static-calls/NATIVE-USER-WINDOW-20261012.md)
 again stops on default CSV CRLF at the staged check. Normalizing both extracts
 preserves every parsed value; the differential writer now requests LF.
 `results/sc-native-user-window-20261012/first-parent-staged-check.log.gz`
@@ -519,13 +519,13 @@ Its compressed original CSV and actual rejection remain beside the analysis.
 
 The [October15 RT entry readback and hash CSV](../../archive/history/wk-runs/wk-runtime-progress-20261015/entry-final-readback.md) repeats this with byte-exact copies of RT's published CRLF tables. The staged check stops the dependent WK commit. Keep the byte-exact originals compressed, normalize only the derived committed copies to LF, assert parsed-cell equality and record both hashes before resubmitting the same phase. The actual refusal and original reader/receipt remain under `results/wk-20261015T143402Z/rt-entry-final-readback/`; no primary RT data or foreign staging is changed.
 
-The [regular clock check/CSV](../../experiments/sc-static-calls/NATIVE-CLOCK-20261012.md)
+The [regular clock check/CSV](../../archive/experiments/sc-static-calls/NATIVE-CLOCK-20261012.md)
 finds six P paths staged before SC staging; its ownership assertion stops both
 staging and the dependent commit. Their publication clears the index before
 SC retries, without changing foreign work. Raw refusal:
 `results/sc-native-clock-20261012/publication-index-refusal.json.gz`.
 
-The [original-inline CR4 check/CSV](../../experiments/sc-static-calls/NATIVE-INLINE-CR4-20261012.md)
+The [original-inline CR4 check/CSV](../../archive/experiments/sc-static-calls/NATIVE-INLINE-CR4-20261012.md)
 stops its publication hash check after V adds container-typing hunks to the
 shared type pass. SC stages its exact tested frozen file into the index,
 without rewriting the live file; the foreign hunks remain uncommitted.
@@ -533,7 +533,7 @@ without rewriting the live file; the foreign hunks remain uncommitted.
 retains both hashes and the foreign diff. Explicit paths alone would have
 included untested code and its still-uncommitted header.
 
-The [void-boundary check/CSV](../../experiments/sc-static-calls/NATIVE-VOID-20261012.md)
+The [void-boundary check/CSV](../../archive/experiments/sc-static-calls/NATIVE-VOID-20261012.md)
 finds a concurrent safe-MSR addition in the native list and native-set document.
 Stage the verified IRQ-only snapshot, preserving those live hunks. The first
 content guard stops staging; a subsequent empty-index commit attempt creates
@@ -553,14 +553,14 @@ hooks and missing-header lookup. No shared rollback or lost hunk is used.
 
 ## SC array CSV recurrence, 2026-10-14
 
-The [array storage report/CSV](../../experiments/sc-static-calls/ARRAY-STORAGE-20261014.md)
+The [array storage report/CSV](../../archive/experiments/sc-static-calls/ARRAY-STORAGE-20261014.md)
 repeats default CSV CRLF. The guarded staging check stops before committing;
 LF normalization preserves all 196 parsed rows. The subsequent commit preserves
 foreign index entries and implementation rows. The reproduced refusal and parsed
 row comparison remain as `csv-whitespace-reproduction.log.gz` and
 `csv-whitespace.json.gz` in `results/sc-array-storage-20261014/`.
 
-The [erased-producer group report/CSV](../../experiments/sc-static-calls/ERASED-PRODUCERS-20261014.md)
+The [erased-producer group report/CSV](../../archive/experiments/sc-static-calls/ERASED-PRODUCERS-20261014.md)
 repeats this boundary: staging rejects CRLF before commit. The following
 receipt lookup also stops before any push. Explicit LF preserves all 2,129
 parsed data records; the corrected explicit-path commit is pushed.
@@ -584,7 +584,7 @@ or KVM call follows from this host diagnostic.
 WK's [generic RT extraction](../../archive/history/wk-runs/wk-runtime-progress-20261015/analysis.md) repeated the same CRLF boundary on October15: copying the upstream CSV bytes kept carriage returns, and the batched staged check stopped before commit. Normalizing the four `generic-*.csv` extracts to LF preserved every parsed cell; guarded publication then pushed `ba37b2996`. This is a report-format repair, with no new execution or changed timing values.
 
 
-SC's [reference ABI analysis/CSVs](../../experiments/sc-static-calls/SCHEDULER-REFERENCE-ABI-20261015.md)
+SC's [reference ABI analysis/CSVs](../../archive/experiments/sc-static-calls/SCHEDULER-REFERENCE-ABI-20261015.md)
 repeats the CSV boundary: default CRLF stops the guarded staged check before
 commit. The retained extractor now requests LF; parsed cells remain identical.
 Raw `results/sc-reference-finalize-20261015/publication-preflight-crlf.json.gz`

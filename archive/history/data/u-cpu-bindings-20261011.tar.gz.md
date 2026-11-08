@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-cpu-bindings-20261011.tar.gz`. Run date 2026
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/percpu-operands-20261011.md](../../../experiments/u-imports/percpu-operands-20261011.md):
+From [archive/experiments/u-imports/percpu-operands-20261011.md](../../archive/experiments/u-imports/percpu-operands-20261011.md):
 
 > Every verifier message,
 > differential counts,

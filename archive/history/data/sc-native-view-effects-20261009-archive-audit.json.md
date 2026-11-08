@@ -10,7 +10,7 @@ Observed results (source statements, including failed attempts):
 
 - `sc-native-view-effects-20261009-archive-audit.json`: compiler_checks.baseline_positive_control_fails=true
 - `sc-native-view-effects-20261009-archive-audit.json`: member_bytes=306854607
-- `sc-native-view-effects-20261009-archive-audit.json`: owned_files.experiments/sc-static-calls/STATUS.md=7b9224cbbf6270b1a73c1d3eb2731c58987733b94b8c59519f7721b962b7f2e6
+- `sc-native-view-effects-20261009-archive-audit.json`: owned_files.archive/experiments/sc-static-calls/STATUS.md=7b9224cbbf6270b1a73c1d3eb2731c58987733b94b8c59519f7721b962b7f2e6
 - `sc-native-view-effects-20261009-archive-audit.json:artifact-counts`: regular_files=1
 
 These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

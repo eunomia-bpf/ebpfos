@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-early-object-contracts-20261015`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/early-object-contracts-20261015/analysis.md](../../../experiments/u-imports/early-object-contracts-20261015/analysis.md):
+From [archive/experiments/u-imports/early-object-contracts-20261015/analysis.md](../../archive/experiments/u-imports/early-object-contracts-20261015/analysis.md):
 
 > An attempted refresh of that common subprogram plugin was interrupted; its
 > retry found that WK had retired the borrowed compiler tree after finishing

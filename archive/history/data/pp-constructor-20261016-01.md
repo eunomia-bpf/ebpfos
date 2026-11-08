@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-constructor-20261016-01`. Run date 2026-10-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/constructor-analysis.md](../../../experiments/pp-process-versions/constructor-analysis.md):
+From [archive/experiments/pp-process-versions/constructor-analysis.md](../../archive/experiments/pp-process-versions/constructor-analysis.md):
 
 > Raw host evidence: `results/pp-constructor-20261016-01/`. The first five checks
 > used a simpler constant-global fixture; a rerun reused filenames and overwrote

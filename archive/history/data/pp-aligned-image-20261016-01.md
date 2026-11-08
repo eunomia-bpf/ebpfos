@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/pp-aligned-image-20261016-01`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/pp-process-versions/aligned-analysis.md](../../../experiments/pp-process-versions/aligned-analysis.md):
+From [archive/experiments/pp-process-versions/aligned-analysis.md](../../archive/experiments/pp-process-versions/aligned-analysis.md):
 
 > Raw image: `results/pp-aligned-image-20261016-01/`; paired execution:
 > `results/pp-aligned-20261016-01/`. The focused build compiles two native C

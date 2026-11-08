@@ -4,13 +4,13 @@ Recorded 2026-10-10 from `results/rt-registration-reuse-20261012-02.tar.gz`. Run
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/README.md](../../../experiments/rt-component-runtime/README.md):
+From [archive/experiments/rt-component-runtime/README.md](../../archive/experiments/rt-component-runtime/README.md):
 
 > ```sh
-> python3 experiments/rt-component-runtime/run_layout.py --grow-samples --registration-reuse fixed --out results/rt-registration-NEW
-> python3 experiments/rt-component-runtime/run_layout.py --grow-samples --recovery journal-fixed --out results/rt-registration-rollback-NEW
-> python3 experiments/rt-component-runtime/run_layout.py --reorder-layout --runtime-handover --out results/rt-registration-handover-NEW
-> python3 experiments/rt-component-runtime/extract_registrations.py --before results/rt-registration-reuse-20261012-01 \
+> python3 archive/experiments/rt-component-runtime/run_layout.py --grow-samples --registration-reuse fixed --out results/rt-registration-NEW
+> python3 archive/experiments/rt-component-runtime/run_layout.py --grow-samples --recovery journal-fixed --out results/rt-registration-rollback-NEW
+> python3 archive/experiments/rt-component-runtime/run_layout.py --reorder-layout --runtime-handover --out results/rt-registration-handover-NEW
+> python3 archive/experiments/rt-component-runtime/extract_registrations.py --before results/rt-registration-reuse-20261012-01 \
 >   --pilot results/rt-registration-reuse-20261012-02 --run results/rt-registration-NEW \
 >   --rollback results/rt-registration-rollback-NEW --handover results/rt-registration-handover-NEW
 > ```

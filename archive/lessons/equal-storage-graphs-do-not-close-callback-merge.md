@@ -14,14 +14,14 @@ against canonical IR/BTF in place. The firmware pointer PHI joins records
 storage graphs match, but nominal identities differ; all three ops reads lose
 their field. This root blocks 1,180 core and 13,680 image roots in the completed
 WK `110731` source graph. The fourth query retains `clocksource.read`.
-[Report](../../experiments/sc-static-calls/CORE-TYPE-FLOW-20261010.md),
-[CSV](../../experiments/sc-static-calls/core-type-flow-20261010.csv), raw
+[Report](../archive/experiments/sc-static-calls/CORE-TYPE-FLOW-20261010.md),
+[CSV](../archive/experiments/sc-static-calls/core-type-flow-20261010.csv), raw
 `results/sc-guarded-objects-20261010.tar.gz`.
 
 Four scoped C++ call queries agree; no product change, KVM execution or admission
 gain occurred. APIC still has unassociated updates/unknown writes and clock read
 still has unknown writes. Recovering firmware field identity cannot clear those
-separate source-effect obligations. [Same prerequisite report](../../experiments/sc-static-calls/CORE-TYPE-FLOW-20261010.md).
+separate source-effect obligations. [Same prerequisite report](../archive/experiments/sc-static-calls/CORE-TYPE-FLOW-20261010.md).
 
 ## Root cause
 
@@ -42,7 +42,7 @@ safety. Casting to an integer callback or runtime fallback would evade the
 contract and conflicts with [Design typed calls/P2/P3/P4](../../docs/design.md). No stock
 budget or runtime performance result is measured by the host query.
 
-The later [compatible-union dispatcher](../../experiments/sc-static-calls/MERGE-DISPATCH-20261010.md) avoids merging nominal types: it retains each field's contract and publishes one shared dispatcher with every field. This costs producer encoding and publication work, and a union may enlarge generated dispatch. A raw-address observer on either input must block encoding on both; otherwise the same merged load would have incompatible representations. The existing control emits 366 BPF instructions with zero CALLX, but measures neither stock acceptance nor dispatch latency. Unknown writers remain open even when the dispatch representation exists.
+The later [compatible-union dispatcher](../archive/experiments/sc-static-calls/MERGE-DISPATCH-20261010.md) avoids merging nominal types: it retains each field's contract and publishes one shared dispatcher with every field. This costs producer encoding and publication work, and a union may enlarge generated dispatch. A raw-address observer on either input must block encoding on both; otherwise the same merged load would have incompatible representations. The existing control emits 366 BPF instructions with zero CALLX, but measures neither stock acceptance nor dispatch latency. Unknown writers remain open even when the dispatch representation exists.
 
 ## Decision and rule location
 
@@ -63,7 +63,7 @@ predicting an admission gain. The four recorded queries provide that host scope.
 
 ## Retaining the actual read alternatives
 
-The [read-alternatives repair](../../experiments/sc-static-calls/READ-ALTERNATIVES-20261010.md)
+The [read-alternatives repair](../archive/experiments/sc-static-calls/READ-ALTERNATIVES-20261010.md)
 now retains both actual `fwnode_operations` fields at each firmware call.
 Reads union their producers and require compatible callback prototypes; the
 single-record pointer and write analyses are unchanged. Two existing compiler
@@ -76,7 +76,7 @@ unknown writers remain open, with no WK acceptance or KVM execution claimed.
 
 ## A shared dispatch still needs every source field
 
-The following [dispatch repair](../../experiments/sc-static-calls/MERGE-DISPATCH-20261010.md)
+The following [dispatch repair](../archive/experiments/sc-static-calls/MERGE-DISPATCH-20261010.md)
 published on 2026-10-10 in [ae317c9d3](https://github.com/eunomia-bpf/ebpfos/commit/ae317c9d3f69611e12a51884d9e2d6ef178958ae)
 extends lowering to compatible field alternatives. The previous lowerer
 rejected a closed three-target call because it required one source field.
@@ -95,7 +95,7 @@ unknown writers; WK acceptance and KVM differential execution are pending.
 
 ## Duplicate graphs can anchor effects without selecting producers
 
-The [October 15 alias repair and CSV](../../experiments/sc-static-calls/RECORD-ALIAS-EFFECTS-20261015.md)
+The [October 15 alias repair and CSV](../archive/experiments/sc-static-calls/RECORD-ALIAS-EFFECTS-20261015.md)
 finds that native inode IDs43313/43314 have identical complete graphs, yet
 exact-ID containment dropped the source container. Retain that enclosing
 memory view separately from nominal call discovery, and visit every alias's

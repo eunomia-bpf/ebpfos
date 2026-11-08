@@ -1,16 +1,16 @@
 # CPU state effects were counted as source-storage writes
 
-An instruction can change architectural state or output registers without writing the source objects used to store callbacks. Carrying LLVM MC's conservative unmodeled-side-effect marker directly into that source write set loses precision; declaring every privileged instruction memory-free would instead erase real accesses. The [CPU-effect comparison](../../experiments/sc-static-calls/cpu-read-effects.md) records this analysis boundary.
+An instruction can change architectural state or output registers without writing the source objects used to store callbacks. Carrying LLVM MC's conservative unmodeled-side-effect marker directly into that source write set loses precision; declaring every privileged instruction memory-free would instead erase real accesses. The [CPU-effect comparison](../archive/experiments/sc-static-calls/cpu-read-effects.md) records this analysis boundary.
 
 ## What happened
 
-On 2026-10-10, [1dc0f483](https://github.com/eunomia-bpf/ebpfos/commit/1dc0f48360f070885455e7f37774fb739d0b451a) classified MC `MOV64rc` as a control-register read into a general register and `LIDT64m`/`LGDT64m` as descriptor reads. The paired canonical C++ query removes two false writer summaries at `setup_arch` instructions 12/111. All 93 other assembly summaries and all 95 source calls, attributes and ordering remain unchanged. The descriptor operations keep reads, including the separate [future-table-read obligation](descriptor-operand-versus-later-cpu-reads.md). [Eight-row CSV](../../experiments/sc-static-calls/cpu-read-effects-20261010.csv).
+On 2026-10-10, [1dc0f483](https://github.com/eunomia-bpf/ebpfos/commit/1dc0f48360f070885455e7f37774fb739d0b451a) classified MC `MOV64rc` as a control-register read into a general register and `LIDT64m`/`LGDT64m` as descriptor reads. The paired canonical C++ query removes two false writer summaries at `setup_arch` instructions 12/111. All 93 other assembly summaries and all 95 source calls, attributes and ordering remain unchanged. The descriptor operations keep reads, including the separate [future-table-read obligation](descriptor-operand-versus-later-cpu-reads.md). [Eight-row CSV](../archive/experiments/sc-static-calls/cpu-read-effects-20261010.csv).
 
-Sixteen new host controls cover read/write direction, literal instruction decoding, neighboring stores and changed address registers. Existing product controls lower ten sites and LLVM verification passes. LLVM 18.1.3 reads canonical IR/BTF in place; no discovery pass, whole-image compilation/verifier batch or KVM differential was run. Other writers keep APIC/clock target sets open, and no immediate admission gain is predicted. Raw `results/sc-cpu-read-effects-20261010.tar.gz` retains paired flow rows, sources, controls and patch. [Actual analysis and scope](../../experiments/sc-static-calls/cpu-read-effects.md).
+Sixteen new host controls cover read/write direction, literal instruction decoding, neighboring stores and changed address registers. Existing product controls lower ten sites and LLVM verification passes. LLVM 18.1.3 reads canonical IR/BTF in place; no discovery pass, whole-image compilation/verifier batch or KVM differential was run. Other writers keep APIC/clock target sets open, and no immediate admission gain is predicted. Raw `results/sc-cpu-read-effects-20261010.tar.gz` retains paired flow rows, sources, controls and patch. [Actual analysis and scope](../archive/experiments/sc-static-calls/cpu-read-effects.md).
 
 The later report has a separate lesson for [descriptor destination spans](descriptor-store-complete-destination-span.md), retaining actual writes rather than treating reversed SIDT/SGDT operations as addressless. Its host preparation failures have their own [ElementType construction](llvm-elementtype-attribute-construction.md) and [mixed auto declaration](mixed-auto-declarator-types.md) records. The recurring snapshot-include failure remains within the [compiler stage environment lesson](scoped-compiler-stage-environment.md).
 
-The [October 11 translation-state repair and CSV](../../experiments/sc-static-calls/TRANSLATION-EFFECTS-20261011.md)
+The [October 11 translation-state repair and CSV](../archive/experiments/sc-static-calls/TRANSLATION-EFFECTS-20261011.md)
 extends this same boundary to MC `MOV64cr`, `INVLPG` and `INVPCID64`.
 Five false writers disappear in three actual source bodies, two in CORE;
 all 23 inspected assembly calls and six printed bodies remain unchanged.
@@ -33,13 +33,13 @@ The fallback conflated unmodeled machine state with possible source-storage writ
 
 ## Options and trade-offs
 
-Keeping every unknown write is conservative and cheap but hides known source dependencies. Treating all privileged instructions as addressless is also cheap but loses descriptor reads, stores and changes of memory interpretation. A `setup_arch` exception would avoid generic analysis without explaining other instruction streams. [Paired source comparison](../../experiments/sc-static-calls/cpu-read-effects.md), [design P1/P2/P4](../../docs/design.md).
+Keeping every unknown write is conservative and cheap but hides known source dependencies. Treating all privileged instructions as addressless is also cheap but loses descriptor reads, stores and changes of memory interpretation. A `setup_arch` exception would avoid generic analysis without explaining other instruction streams. [Paired source comparison](../archive/experiments/sc-static-calls/cpu-read-effects.md), [design P1/P2/P4](../../docs/design.md).
 
-The selected per-opcode MC classification costs compiler/control effort and narrows only the proven source-storage effect. It preserves Linux instructions, ordering and attributes and changes no verifier semantics or budget. Changed registers, adjacent accesses, reversed directions and unknown operations stay visible. No runtime cost, stock gain or closed target set was measured; faithful machine execution and remaining source producers are separate obligations. [Implemented controls](../../tools/componentizer/indirect_calls/test_asm_memory_effects.cpp), [measured limits](../../experiments/sc-static-calls/cpu-read-effects-20261010.csv).
+The selected per-opcode MC classification costs compiler/control effort and narrows only the proven source-storage effect. It preserves Linux instructions, ordering and attributes and changes no verifier semantics or budget. Changed registers, adjacent accesses, reversed directions and unknown operations stay visible. No runtime cost, stock gain or closed target set was measured; faithful machine execution and remaining source producers are separate obligations. [Implemented controls](../../tools/componentizer/indirect_calls/test_asm_memory_effects.cpp), [measured limits](../archive/experiments/sc-static-calls/cpu-read-effects-20261010.csv).
 
 ## Decision and rule location
 
-[asm_control_effects.h](../../tools/componentizer/indirect_calls/asm_control_effects.h) and [asm_memory_effects.h](../../tools/componentizer/indirect_calls/asm_memory_effects.h) own decoded analysis effects. [Design function-pointer calls and Verification](../../docs/design.md) still requires complete producers and verified targets. This is no machine-operation admission contract, pointer authority or revival of native callback substitution. [SC report](../../experiments/sc-static-calls/cpu-read-effects.md).
+[asm_control_effects.h](../../tools/componentizer/indirect_calls/asm_control_effects.h) and [asm_memory_effects.h](../../tools/componentizer/indirect_calls/asm_memory_effects.h) own decoded analysis effects. [Design function-pointer calls and Verification](../../docs/design.md) still requires complete producers and verified targets. This is no machine-operation admission contract, pointer authority or revival of native callback substitution. [SC report](../archive/experiments/sc-static-calls/cpu-read-effects.md).
 
 ## Notice it early
 
@@ -51,7 +51,7 @@ Name which state an effect describes: registers, CPU state or addressable source
 
 ## Native imports discarded the effect proof, 2026-10-13
 
-The [native callback-effect check/CSV](../../experiments/sc-static-calls/NATIVE-CALLBACK-EFFECTS-20261013.md)
+The [native callback-effect check/CSV](../archive/experiments/sc-static-calls/NATIVE-CALLBACK-EFFECTS-20261013.md)
 finds the same false writer after importing the original operation as a kfunc.
 The declaration loses its body, so IRQ enable/disable and CR4 reads become
 opaque callback-storage writers. NativeSet now proves the complete retained
@@ -72,7 +72,7 @@ is supplied. WK alone measures the next full run.
 
 ## Unannotated local branches, 2026-10-14
 
-The [SC group check/CSV](../../experiments/sc-static-calls/LOCAL-CONTROL-EFFECTS-20261014.md) finds a false writer in `delay_loop`: the complete-object checker demanded a Linux annotation record or asm-goto exit before considering ordinary local branches. The generic rule now checks their decoded instructions, relocations and destinations too, retaining stack/layout and actual-write refusals. All 1,736 requested writer bodies are available; 10,335 assembly calls yield one new no-memory summary and no lost summaries. Operands and ordering attributes stay identical. The MC suite passes; other source writers keep target sets open, so no admission or differential execution is claimed. Raw: `results/sc-local-control-effects-20261014/evidence.tar.gz`.
+The [SC group check/CSV](../archive/experiments/sc-static-calls/LOCAL-CONTROL-EFFECTS-20261014.md) finds a false writer in `delay_loop`: the complete-object checker demanded a Linux annotation record or asm-goto exit before considering ordinary local branches. The generic rule now checks their decoded instructions, relocations and destinations too, retaining stack/layout and actual-write refusals. All 1,736 requested writer bodies are available; 10,335 assembly calls yield one new no-memory summary and no lost summaries. Operands and ordering attributes stay identical. The MC suite passes; other source writers keep target sets open, so no admission or differential execution is claimed. Raw: `results/sc-local-control-effects-20261014/evidence.tar.gz`.
 
 ## A backend move descriptor remained a motion barrier, 2026-10-16
 

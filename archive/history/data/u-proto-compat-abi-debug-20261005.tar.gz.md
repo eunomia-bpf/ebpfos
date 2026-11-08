@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-proto-compat-abi-debug-20261005.tar.gz`. Run
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/PROTOTYPE-RECOVERY.md](../../../experiments/u-imports/PROTOTYPE-RECOVERY.md):
+From [archive/experiments/u-imports/PROTOTYPE-RECOVERY.md](../../archive/experiments/u-imports/PROTOTYPE-RECOVERY.md):
 
 > Both builds used the existing ABI debug pass to name generated return storage
 > arguments. The updated guest accepted object BTF and reached the stock
@@ -16,7 +16,8 @@ From [experiments/u-imports/PROTOTYPE-RECOVERY.md](../../../experiments/u-import
 
 Recorded command/input/tool observations:
 
-- `u-proto-compat-abi-debug-20261005/guest-wire.log`: Booting from ROM...Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #3 SMP PREEMPT Mon Oct  5 08:08:16 UTC 2026
+- `u-proto-compat-abi-debug-20261005/guest-wire.log`: Booting from ROM...
+Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #3 SMP PREEMPT Mon Oct  5 08:08:16 UTC 2026
 - `u-proto-compat-abi-debug-20261005/guest.log`: Linux version 7.1.8 (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-5c68db5ffd-kxdt5) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #3 SMP PREEMPT Mon Oct  5 08:08:16 UTC 2026
 
 Observed results (source statements, including failed attempts):

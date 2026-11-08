@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-fileref-entry-source-20261015-01`. Run date
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/native-entry/pending-effects-analysis.md](../../../experiments/rt-component-runtime/native-entry/pending-effects-analysis.md):
+From [archive/experiments/rt-component-runtime/native-entry/pending-effects-analysis.md](../../archive/experiments/rt-component-runtime/native-entry/pending-effects-analysis.md):
 
 > Selection still uses WK's completed open-boundary table at 20261014T221552Z.
 > Five selected functions are compiled, own-body admitted and closure complete

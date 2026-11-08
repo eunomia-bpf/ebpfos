@@ -60,7 +60,7 @@ Close entries while an old reader sleeps and measure when it actually becomes qu
 
 ## RT's compiled holder inspection, October 12
 
-[RT's drain measurement](../../experiments/rt-component-runtime/drain-analysis.md)
+[RT's drain measurement](../archive/experiments/rt-component-runtime/drain-analysis.md)
 adds a product C scanner compiled by the project pipeline into admitted eBPF.
 An explicit idle-CPU record followed by an old-version saved-task or IRQ-return
 record returns `-EBUSY`. An idle prefix alone returns `-EAGAIN`, so the saved
@@ -78,7 +78,7 @@ neither switch latency nor ordinary-call overhead is measured.
 
 ## Actual compiled boundary producers, October 12
 
-[RT's next measurement](../../experiments/rt-component-runtime/boundary-analysis.md)
+[RT's next measurement](../archive/experiments/rt-component-runtime/boundary-analysis.md)
 replaces supplied holder records with its compiled boundary producer in three
 actual task entries held before their second original Linux call. The compiled
 scanner sees three blockers while held and three→two→one→zero as actors return
@@ -124,7 +124,7 @@ retain the corresponding lifetime and consistency observations.
 
 ## Compiled closure covers reservation and a delayed prelude, October 12
 
-[RT's admission measurement](../../experiments/rt-component-runtime/admission-analysis.md)
+[RT's admission measurement](../archive/experiments/rt-component-runtime/admission-analysis.md)
 selects a binding and reserves its pending record under the same compiled
 writer that closes admission. A real delayed prelude acquires neither binding
 nor source object before reservation. After closure it refuses, alongside
@@ -146,7 +146,7 @@ timings are not ordinary-call overhead or switch latency.
 
 ## Resident caller-graph publication after a stable drain, October 12
 
-[RT's publication measurement](../../experiments/rt-component-runtime/switch-analysis.md)
+[RT's publication measurement](../archive/experiments/rt-component-runtime/switch-analysis.md)
 adds a compiled writer operation that checks closed admission, prepared typed
 selection and an unchanged complete zero drain before publishing/reopening.
 Two already resident min/max compilations have different emitted code and

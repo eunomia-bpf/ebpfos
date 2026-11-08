@@ -6,7 +6,7 @@ Recorded 2026-10-10 from `results/u-imports-rootdir-final-kvm-20261001.tar.gz`. 
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/P-SCOPED-COMPILE-IN.md](../../../experiments/u-imports/P-SCOPED-COMPILE-IN.md):
+From [archive/experiments/u-imports/P-SCOPED-COMPILE-IN.md](../../archive/experiments/u-imports/P-SCOPED-COMPILE-IN.md):
 
 > A real four-vCPU KVM guest tried the seven ELFs. Five stopped at external
 > BTF lookup, one lacked a typed program entry, and one loaded an object

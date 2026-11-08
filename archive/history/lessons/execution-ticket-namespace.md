@@ -2,7 +2,7 @@
 
 ## What happened
 
-The [allocator runtime counterexample](../../../experiments/rt-component-runtime/slot-tokens-analysis.md)
+The [allocator runtime counterexample](../../archive/experiments/rt-component-runtime/slot-tokens-analysis.md)
 executes two actual old source calls retaining CPU-local pointers in separate
 native and compiled KVM guests. Both slots issue ticket `1`. Swapping their
 completion tickets clears both records; a complete closed inventory then

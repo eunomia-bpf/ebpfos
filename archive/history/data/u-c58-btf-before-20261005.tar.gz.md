@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-c58-btf-before-20261005.tar.gz`. Run date 20
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/DEFINITION-RECORDS.md](../../../experiments/u-imports/DEFINITION-RECORDS.md):
+From [archive/experiments/u-imports/DEFINITION-RECORDS.md](../../archive/experiments/u-imports/DEFINITION-RECORDS.md):
 
 > Raw builds, per-function stock load diagnostics, and guest summaries:
 > `results/u-c58-btf-before-20261005/`,

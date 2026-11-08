@@ -28,7 +28,7 @@ Compile the C++ loader with its actual warning flags before launching KVM. Read 
 
 ## Shared CPU-storage declarations selected the C branch for C++, 2026-10-13
 
-The [four-record runtime test](../../experiments/rt-component-runtime/entry-set-percpu-analysis.md)
+The [four-record runtime test](../archive/experiments/rt-component-runtime/entry-set-percpu-analysis.md)
 emits its C source/manager objects, then its strict C++ controller includes
 BPF map and helper declarations intended for C. Implicit `void *` function/
 record conversions fail, and the native array observation sees a map descriptor

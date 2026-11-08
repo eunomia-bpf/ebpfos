@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-clock-regression-20261012.tar.gz`. Run date 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/clock-progress-20261012.md](../../../experiments/u-imports/clock-progress-20261012.md):
+From [archive/experiments/u-imports/clock-progress-20261012.md](../../archive/experiments/u-imports/clock-progress-20261012.md):
 
 > Key CSV; compressed raw
 > `results/u-clock-regression-20261012/` retains both comparisons, native/BPF

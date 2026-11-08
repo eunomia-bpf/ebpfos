@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-fileref-regression-20261014-01`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/fileref-group-analysis.md](../../../experiments/rt-component-runtime/fileref-group-analysis.md):
+From [archive/experiments/rt-component-runtime/fileref-group-analysis.md](../../archive/experiments/rt-component-runtime/fileref-group-analysis.md):
 
 > - `results/rt-access-selection-20261014-01/`: deferred VMA access selection;
 >   source context/global dependencies, no guest.

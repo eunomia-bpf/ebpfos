@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-registered-layout-handoff-retention-2026101
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/registered-handoff-analysis.md](../../../experiments/rt-component-runtime/registered-handoff-analysis.md):
+From [archive/experiments/rt-component-runtime/registered-handoff-analysis.md](../../archive/experiments/rt-component-runtime/registered-handoff-analysis.md):
 
 > Final separate native/eBPF KVM pairs:
 >

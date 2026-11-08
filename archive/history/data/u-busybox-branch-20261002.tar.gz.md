@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-busybox-branch-20261002.tar.gz`. Run date 20
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/BUSYBOX-ALTERNATIVE-BRANCH.md](../../../experiments/u-imports/BUSYBOX-ALTERNATIVE-BRANCH.md):
+From [archive/experiments/u-imports/BUSYBOX-ALTERNATIVE-BRANCH.md](../../archive/experiments/u-imports/BUSYBOX-ALTERNATIVE-BRANCH.md):
 
 > `__get_pfnblock_flags_mask` is the sole new BPF object; no objects or
 > admissions were lost. Its preflight stop cleared, but stock loading reaches

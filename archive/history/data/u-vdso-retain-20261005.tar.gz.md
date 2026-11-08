@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-vdso-retain-20261005.tar.gz`. Run date 2026-
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/INDIRECT-FALLBACK-RETENTION.md](../../../experiments/u-imports/INDIRECT-FALLBACK-RETENTION.md):
+From [archive/experiments/u-imports/INDIRECT-FALLBACK-RETENTION.md](../../archive/experiments/u-imports/INDIRECT-FALLBACK-RETENTION.md):
 
 > On the matching 260 image, `special_mapping_fault` previously compiled but
 > the guest denied native `vdso_fault` (`calling kernel function ... is not

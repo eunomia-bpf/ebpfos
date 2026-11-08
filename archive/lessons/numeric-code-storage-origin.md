@@ -6,7 +6,7 @@ A pointer represented as integer bits can still select storage that carries code
 
 On 2026-10-10 [b8ea8c0a](https://github.com/eunomia-bpf/ebpfos/commit/b8ea8c0a) reproduced the omission through integer arithmetic and narrowing casts. A retained native declaration made the decoded address appear data-only with an empty callback domain, although the original allocation carried an unaligned code-address store. The C++ effect walk now follows numeric casts and binary operands to retain that refusal. It does not recover pointer identity or a callee set.
 
-The focused six-writer comparison retained all 217 store and 587 pointer-value rows; 77 stores remained unresolved. Clean storage controls and the existing static/indirect compiler controls passed. No target set closed and no KVM execution or admission gain was claimed. Evidence: [SC report](../../experiments/sc-static-calls/STATUS.md), `results/sc-integer-address-erasure-20261010.tar.gz` (`baseline-control.json`, `final-control.json`, `checks.json`, frozen sources and compiler logs).
+The focused six-writer comparison retained all 217 store and 587 pointer-value rows; 77 stores remained unresolved. Clean storage controls and the existing static/indirect compiler controls passed. No target set closed and no KVM execution or admission gain was claimed. Evidence: [SC report](../archive/experiments/sc-static-calls/STATUS.md), `results/sc-integer-address-erasure-20261010.tar.gz` (`baseline-control.json`, `final-control.json`, `checks.json`, frozen sources and compiler logs).
 
 ## Root cause
 

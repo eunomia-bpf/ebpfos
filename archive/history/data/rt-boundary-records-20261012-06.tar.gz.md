@@ -4,14 +4,14 @@ Recorded 2026-10-10 from `results/rt-boundary-records-20261012-06.tar.gz`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/README.md](../../../experiments/rt-component-runtime/README.md):
+From [archive/experiments/rt-component-runtime/README.md](../../archive/experiments/rt-component-runtime/README.md):
 
 > The original WK archive has been removed; the same compiler and small selected
 > IR survive in RT's compressed artifacts. Reproduce without restoring a whole
 > run or copying canonical inputs:
 >
 > ```sh
-> python3 experiments/rt-component-runtime/run_boundary.py --admission \
+> python3 archive/experiments/rt-component-runtime/run_boundary.py --admission \
 >   --compiler-run results/rt-boundary-records-20261012-01 \
 >   --source-run results/rt-boundary-records-20261012-06 --out results/rt-admission-NEW
 > ```

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-context-shape-20261006.tar.gz`. Run date 202
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/EFFECT-BTF-RECONCILIATION.md](../../../experiments/u-imports/EFFECT-BTF-RECONCILIATION.md):
+From [archive/experiments/u-imports/EFFECT-BTF-RECONCILIATION.md](../../archive/experiments/u-imports/EFFECT-BTF-RECONCILIATION.md):
 
 > Tracing the same cut form past entry construction exposed a second mismatch:
 > the entry pass clones the debug type nodes, so the inventory and declaration

@@ -4,12 +4,12 @@ Recorded 2026-10-10 from `results/rt-time-load-failure-arrivals-regression-20261
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/README.md](../../../experiments/rt-component-runtime/README.md):
+From [archive/experiments/rt-component-runtime/README.md](../../archive/experiments/rt-component-runtime/README.md):
 
 > ```sh
-> python3 experiments/rt-component-runtime/run_time.py --load-failure --out results/rt-time-load-failure-new
-> python3 experiments/rt-component-runtime/run_time.py --arrivals --out results/rt-time-load-failure-regression-new
-> python3 experiments/rt-component-runtime/extract_time_load_failure.py --run results/rt-time-load-failure-new --regression results/rt-time-load-failure-regression-new --attempt results/rt-time-load-failure-arrivals-regression-20261013-01
+> python3 archive/experiments/rt-component-runtime/run_time.py --load-failure --out results/rt-time-load-failure-new
+> python3 archive/experiments/rt-component-runtime/run_time.py --arrivals --out results/rt-time-load-failure-regression-new
+> python3 archive/experiments/rt-component-runtime/extract_time_load_failure.py --run results/rt-time-load-failure-new --regression results/rt-time-load-failure-regression-new --attempt results/rt-time-load-failure-arrivals-regression-20261013-01
 > ```
 
 No explicit invocation was recovered from the selected text; the existing analysis and member names identify inputs where available. Tool/image identity is unknown unless present in the CSV.

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-second-hop-contract-20261002.tar.gz`. Run da
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/contract-types/second-hop.md](../../../docs/history/retired-experiments/p-planner/contract-types/second-hop.md):
+From [docs/history/retired-archive/experiments/p-planner/contract-types/second-hop.md](../../../docs/history/retired-archive/experiments/p-planner/contract-types/second-hop.md):
 
 > Only these new evidence fields and the top-level validation description
 > differ from the prior contract. Eight committed planner tables, including

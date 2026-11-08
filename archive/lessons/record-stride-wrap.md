@@ -4,7 +4,7 @@ Selecting a table row independently is unsafe when multiplication by its record 
 
 ## What happened
 
-SCH's [one-word bounds rule/CSVs](../experiments/sch-file-link/global-bounds-20261016/analysis.md)
+SCH's [one-word bounds rule/CSVs](../archive/experiments/sch-file-link/global-bounds-20261016/analysis.md)
 repeats the modular-address trap on a power-of-two stride: non-inbounds i64
 index2^61 multiplied by8 addresses byte zero in64-bit GEP arithmetic. A raw
 `index != 0` guard returns -ERANGE for the retained native read0. The product
@@ -33,15 +33,15 @@ existing analysis projected an unknown 24-byte record index onto its nominal
 member. Index `(2^64 + 8) / 24` plus member offset eight instead addresses
 another callback at byte 16; index `(2^65 + 16) / 24` names the data prefix but
 addresses a callback overlay. The old compiler fails the retained negative
-control. [The repair](../../experiments/sc-static-calls/record-effect-wrap.md)
+control. [The repair](../archive/experiments/sc-static-calls/record-effect-wrap.md)
 shares the stride/no-wrap proof between field identity and write exclusions;
 exact constants still identify the actual member. Narrow and bounded indices
 and power-of-two strides retain their supported effects, with the existing
 native-view and span checks. This is field-position preservation, not a proof
-of allocation extent. [Key data](../../experiments/sc-static-calls/record-effect-wrap-20261010.csv)
+of allocation extent. [Key data](../archive/experiments/sc-static-calls/record-effect-wrap-20261010.csv)
 records host compiler diagnostics; KVM and WK acceptance remain pending.
 
-SC's 2026-10-11 [core record-domain check](../../experiments/sc-static-calls/RECORD-DOMAIN-EFFECTS-20261011.md)
+SC's 2026-10-11 [core record-domain check](../archive/experiments/sc-static-calls/RECORD-DOMAIN-EFFECTS-20261011.md)
 keeps that field-position refusal. A whole data-only record can exclude a
 callback effect without selecting its nominal member: the complete access
 must fit a gcd(stride, 2^64) alignment cell, the physical/native layouts must
@@ -52,7 +52,7 @@ assembly displacements and actual function values. No address, instruction,
 allocation bound or generated pointer permission changes. Scoped discovery
 counts are compiler diagnostics; closed bindings and WK admission stay pending.
 
-The [October 13 record-view continuation/CSV](../../experiments/sc-static-calls/RECORD-VIEW-EFFECTS-20261013.md)
+The [October 13 record-view continuation/CSV](../archive/experiments/sc-static-calls/RECORD-VIEW-EFFECTS-20261013.md)
 finds coincident record/container declarations on the indexed writer's seed.
 The pointer remains nominally unresolved, but all complete source domains are
 data. Using those domains for the existing stride proof, including non-wrapping
@@ -77,11 +77,11 @@ The callback/effect recurrence is dated 2026-10-10, [216097f8](https://github.co
 [Nested modular addresses](nested-table-modular-addresses.md), [live mutable loads](mutable-table-loads-stay-live.md), [complete constant-address chains](constant-storage-address-chains.md).
 
 
-SC's [constant-instance check/CSV](../../experiments/sc-static-calls/CONSTANT-RECORD-EFFECTS-20261013.md) extends effect coordinates to positive constant record indices with proved non-wrapping stride arithmetic. The first candidate fails a retained-parent control: a nominal record can hide a shorter incompatible declaration. Every source view now constrains the complete indexing schema; unsupported schemas retain the existing whole-data fallback without supplying fields. Native field identities and all 300 selected stores stay unchanged; 85 data and 43 scoped classifications gain, with other writes and WK admission still open.
+SC's [constant-instance check/CSV](../archive/experiments/sc-static-calls/CONSTANT-RECORD-EFFECTS-20261013.md) extends effect coordinates to positive constant record indices with proved non-wrapping stride arithmetic. The first candidate fails a retained-parent control: a nominal record can hide a shorter incompatible declaration. Every source view now constrains the complete indexing schema; unsupported schemas retain the existing whole-data fallback without supplying fields. Native field identities and all 300 selected stores stay unchanged; 85 data and 43 scoped classifications gain, with other writes and WK admission still open.
 
 ## Source index representations, 2026-10-14
 
-The [942-body SC check/CSV](../../experiments/sc-static-calls/INDEX-RANGES-20261014.md)
+The [942-body SC check/CSV](../archive/experiments/sc-static-calls/INDEX-RANGES-20261014.md)
 finds a 40-byte record indexed by a zero-extended 32-bit value. LLVM 18's
 plain constant-range query leaves that value unbounded. Intersecting known
 bits and the integer extension's full source-width range preserves the

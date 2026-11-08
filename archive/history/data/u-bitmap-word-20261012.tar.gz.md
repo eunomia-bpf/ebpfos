@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-bitmap-word-20261012.tar.gz`. Run date 2026-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/bitmap-word-20261012.md](../../../experiments/u-imports/bitmap-word-20261012.md):
+From [archive/experiments/u-imports/bitmap-word-20261012.md](../../archive/experiments/u-imports/bitmap-word-20261012.md):
 
 > Raw: `results/u-bitmap-word-20261012/`, compressed complete serial/guest
 > outputs, actual loader triplets including saturated attempts, source,

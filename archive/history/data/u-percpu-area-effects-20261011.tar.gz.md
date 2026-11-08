@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-percpu-area-effects-20261011.tar.gz`. Run da
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/percpu-area-effects-20261011.md](../../../experiments/u-imports/percpu-area-effects-20261011.md):
+From [archive/experiments/u-imports/percpu-area-effects-20261011.md](../../archive/experiments/u-imports/percpu-area-effects-20261011.md):
 
 > Raw **`results/u-percpu-area-effects-20261011/`** retains every attempt;
 > stage ledger cites each subdirectory.
@@ -15,9 +15,11 @@ From [experiments/u-imports/percpu-area-effects-20261011.md](../../../experiment
 
 Recorded command/input/tool observations:
 
-- `u-percpu-area-effects-20261011/registration/registration-serial.log.gz`: Booting from ROM...Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #16 SMP PREEMPT Sun Oct 11 09:14:55 UTC 2026
+- `u-percpu-area-effects-20261011/registration/registration-serial.log.gz`: Booting from ROM...
+Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #16 SMP PREEMPT Sun Oct 11 09:14:55 UTC 2026
 - `u-percpu-area-effects-20261011/registration/dmesg.txt.gz`: Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #16 SMP PREEMPT Sun Oct 11 09:14:55 UTC 2026
-- `u-percpu-area-effects-20261011/repaired-registration/artifacts/u-percpu-area-effects/registration-serial.log.gz`: Booting from ROM...Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #16 SMP PREEMPT Sun Oct 11 09:14:55 UTC 2026
+- `u-percpu-area-effects-20261011/repaired-registration/artifacts/u-percpu-area-effects/registration-serial.log.gz`: Booting from ROM...
+Linux version 7.1.8+ (root@coder-9891a55a-31fa-4b48-941d-935bf61e004b-56cc4bfb9c-ndtcv) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #16 SMP PREEMPT Sun Oct 11 09:14:55 UTC 2026
 
 Observed results (source statements, including failed attempts):
 

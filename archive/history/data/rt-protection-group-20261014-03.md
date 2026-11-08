@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-protection-group-20261014-03`. Run date 202
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/protection-group-analysis.md](../../../experiments/rt-component-runtime/protection-group-analysis.md):
+From [archive/experiments/rt-component-runtime/protection-group-analysis.md](../../archive/experiments/rt-component-runtime/protection-group-analysis.md):
 
 > Final raw execution is `results/rt-protection-group-20261014-03/`:
 > compressed logs, full histories, verifier output, emitted objects, selected

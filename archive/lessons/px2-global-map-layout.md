@@ -50,7 +50,7 @@ retain the initial failure and later configured-API failures separately.
 
 ## RT's separately linked component globals, 2026-10-12
 
-The [RT direct-call publication](../../experiments/rt-component-runtime/direct-analysis.md)
+The [RT direct-call publication](../archive/experiments/rt-component-runtime/direct-analysis.md)
 combines a provider's 32-byte observation and a caller's 32-byte observation
 in one 64-byte `.bss` map. The caller variable is at BTF DATASEC offset 32;
 a map-size-only overlay would read the provider's state instead. The observer

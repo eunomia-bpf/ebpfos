@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-owned-storage-regression-20261013-01`. Run 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/owned-storage-analysis.md](../../../experiments/rt-component-runtime/owned-storage-analysis.md):
+From [archive/experiments/rt-component-runtime/owned-storage-analysis.md](../../archive/experiments/rt-component-runtime/owned-storage-analysis.md):
 
 > Previous accounting regression
 > rebuilds without storage ownership or retained updates. Nine loads, eight

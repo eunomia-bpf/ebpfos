@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-hrtimer-group-20261014-06`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/hrtimer-group-analysis.md](../../../experiments/rt-component-runtime/hrtimer-group-analysis.md):
+From [archive/experiments/rt-component-runtime/hrtimer-group-analysis.md](../../archive/experiments/rt-component-runtime/hrtimer-group-analysis.md):
 
 > Final raw `results/rt-hrtimer-group-20261014-06/` contains the separate passing
 > native/eBPF guests. Each completes 144 requests, 144 calls to the update entry

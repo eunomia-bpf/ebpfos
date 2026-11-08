@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-current-ownership-20261014`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/current-ownership-20261014/analysis.md](../../../experiments/u-imports/current-ownership-20261014/analysis.md):
+From [archive/experiments/u-imports/current-ownership-20261014/analysis.md](../../archive/experiments/u-imports/current-ownership-20261014/analysis.md):
 
 > Raw: `results/u-current-ownership-20261014/`. The 2,093-row extract
 > records all 38 paired loads, the two retained source facts, five load-only

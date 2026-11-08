@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-subtraction-loops-20261010`. Run date 2026-1
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/subtraction-loops-20261010.md](../../../experiments/u-imports/subtraction-loops-20261010.md):
+From [archive/experiments/u-imports/subtraction-loops-20261010.md](../../archive/experiments/u-imports/subtraction-loops-20261010.md):
 
 > LLVM 18.1.3; canonical `2d3e88d9f` guest/BTF read in place. Execution uses
 > existing L1 image #32 (`fefd5968…`), unchanged stock verifier. Prepared source

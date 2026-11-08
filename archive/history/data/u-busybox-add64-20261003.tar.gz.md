@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-busybox-add64-20261003.tar.gz`. Run date 202
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/BUSYBOX-PERCPU-ADD64.md](../../../experiments/u-imports/BUSYBOX-PERCPU-ADD64.md):
+From [archive/experiments/u-imports/BUSYBOX-PERCPU-ADD64.md](../../archive/experiments/u-imports/BUSYBOX-PERCPU-ADD64.md):
 
 > Raw coverage, BPF objects, compiler logs, and guest logs:
 > `results/u-busybox-add64-20261003/full/`; paired control:

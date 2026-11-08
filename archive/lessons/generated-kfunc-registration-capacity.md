@@ -58,7 +58,7 @@ All 60 required arithmetic/logical positives failed before instruction checks;
 this was registration failure, not a need to loosen verification. Only the
 image inventory's ABI now registers, preserving the old table count and limit.
 The repaired/final matrices pass 77 cases; five instruction families match
-5,120 separate-native records. [Stage ledger and raw analysis](../../experiments/u-imports/percpu-area-effects-20261011.md)
+5,120 separate-native records. [Stage ledger and raw analysis](../archive/experiments/u-imports/percpu-area-effects-20261011.md)
 retain `results/u-percpu-area-effects-20261011/{first,registration,repaired-registration,final}/`.
 Duplicating compatible descriptor generations is inexpensive in source but
 consumes the finite table; selecting the metadata ABI avoids that cost while
@@ -76,7 +76,7 @@ built two-file kernel patch and matrix serial/verifier output. Duplicate
 registration consumes capacity even when each individual instruction contract
 is sound; selecting one hook avoids that cost without widening permissions.
 
-The [four-body recovery control and CSVs](../../experiments/u-imports/registration-losses-20261011.md)
+The [four-body recovery control and CSVs](../archive/experiments/u-imports/registration-losses-20261011.md)
 replays WK `081925Z`'s four U admission losses on that repaired registration.
 All four independently checked original globals admit, using the frozen WK
 compiler and freshly resolved descriptor IDs; the existing exact-width family
@@ -87,7 +87,7 @@ awaits WK's next containing full run; it cannot supply a whole-image delta.
 
 ## GS exchange-add recurrence, 2026-10-11
 
-The initial XADD image returned `xadd_register=-7` (E2BIG): duplicate syscall/raw registrations prevented both new descriptors from being found. Registering the active inventory ABI once in the common hook, with an ID-scoped filter retaining syscall/marked non-sleeping raw contexts, passes all 80 load controls including unmarked raw rejection. No capacity or permissions increase. [Analysis and CSVs](../../experiments/u-imports/percpu-xadd-20261011.md) retain the compressed failed and repaired logs under `results/u-percpu-xadd-20261011/`.
+The initial XADD image returned `xadd_register=-7` (E2BIG): duplicate syscall/raw registrations prevented both new descriptors from being found. Registering the active inventory ABI once in the common hook, with an ID-scoped filter retaining syscall/marked non-sleeping raw contexts, passes all 80 load controls including unmarked raw rejection. No capacity or permissions increase. [Analysis and CSVs](../archive/experiments/u-imports/percpu-xadd-20261011.md) retain the compressed failed and repaired logs under `results/u-percpu-xadd-20261011/`.
 
 ## Open-boundary bulk registration, 2026-10-14
 

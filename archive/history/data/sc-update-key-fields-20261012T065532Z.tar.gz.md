@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-update-key-fields-20261012T065532Z.tar.gz`.
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/UPDATE-KEY-FIELDS-20261012.md](../../../experiments/sc-static-calls/UPDATE-KEY-FIELDS-20261012.md):
+From [archive/experiments/sc-static-calls/UPDATE-KEY-FIELDS-20261012.md](../../archive/experiments/sc-static-calls/UPDATE-KEY-FIELDS-20261012.md):
 
 > Key CSV. Raw commands, frozen compiler
 > `1be01a247`, paired reports and two signal-9 reader failures:

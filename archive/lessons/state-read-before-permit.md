@@ -79,7 +79,7 @@ admitted body, without repairing the previous owning-pointer join rejection.
 
 ## Registered code target sampled before reservation, October 13
 
-The [compiled allocator entry differential](../../experiments/rt-component-runtime/registered-entry-analysis.md)
+The [compiled allocator entry differential](../archive/experiments/rt-component-runtime/registered-entry-analysis.md)
 extends the early-read trap to an actual runtime export and changed layout.
 Separate native/eBPF KVM samples target 1 before a hold, migrates the owned
 allocator object from 32 to 40 bytes, publishes version 2 and then reserves
@@ -101,7 +101,7 @@ rearm producers, deadlines and physical reclamation are unresolved.
 
 ## Registered selection also needs accepted-input ownership, October 13
 
-The [registered-input differential](../../experiments/rt-component-runtime/registered-input-analysis.md)
+The [registered-input differential](../archive/experiments/rt-component-runtime/registered-input-analysis.md)
 extends the compiled boundary operation to conserved inputs. Selecting/reserving
 a registered target and then claiming the input separately yields two valid but
 different tickets: execution 23 and input claimant 25 in both separate KVM
@@ -123,7 +123,7 @@ still require the existing complete holder/closure obligations.
 
 ## Deferred registered inputs span a fresh layout epoch, October 13
 
-The [layout handoff integration](../../experiments/rt-component-runtime/registered-handoff-analysis.md)
+The [layout handoff integration](../archive/experiments/rt-component-runtime/registered-handoff-analysis.md)
 reserves an accepted scalar input in the old registered version before closing
 admission. That pending holder blocks both drain and migration. Only its bound
 pre-execution deferral releases the old target; the full waiting input then

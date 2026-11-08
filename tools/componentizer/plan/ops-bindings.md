@@ -83,22 +83,22 @@ The synthetic BTF and emitted C checks cover two slots, nominal pointee
 differences of equal size, argument contracts, ambiguous functions, invalid
 members, overlapping stores, unchanged bytes and failed binding after an
 earlier slot resolved. These are host diagnostics. The PP
-[KVM analysis](../../../experiments/pp-process-versions/table-analysis.md)
+[KVM analysis](../../../archive/experiments/pp-process-versions/table-analysis.md)
 records execution through an original Linux caller and normal file/VMA
 lifetime handling, while retaining the native diagnostic constructor's scope.
 `test_ops_owned.py` additionally executes ten host reference/table transitions,
 including failure after a first slot resolves, selector closure/reuse and
 unpublished source aliasing. Wrong view/table types and overlapping owner
-storage fail C compilation. The [generated-lease KVM analysis](../../../experiments/pp-process-versions/lease-analysis.md)
+storage fail C compilation. The [generated-lease KVM analysis](../../../archive/experiments/pp-process-versions/lease-analysis.md)
 uses these helpers in the native diagnostic factory and release path.
-The [two-export KVM analysis](../../../experiments/pp-process-versions/component-analysis.md)
+The [two-export KVM analysis](../../../archive/experiments/pp-process-versions/component-analysis.md)
 binds two different callback prototypes from each verified policy graph:
 `may_split` and `mremap`. A view exporting only the first refuses construction
 without retaining its graph. Both slots use ordinary Linux callers; the
 factory and reference handling remain native diagnostics.
-The [retained-component KVM analysis](../../../experiments/pp-process-versions/retained-analysis.md)
+The [retained-component KVM analysis](../../../archive/experiments/pp-process-versions/retained-analysis.md)
 executes both methods after selector/file closure and after parent VMA release;
 the child relies on inherited VMA references to retain each complete graph.
-The [component-update KVM analysis](../../../experiments/pp-process-versions/rollback-analysis.md)
+The [component-update KVM analysis](../../../archive/experiments/pp-process-versions/rollback-analysis.md)
 checks that refusal at the second export restores the process selector and
 leaves both methods unchanged on existing files and new files created afterward.

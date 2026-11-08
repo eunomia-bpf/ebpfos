@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-busybox-write64-20261003.tar.gz`. Run date 2
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/BUSYBOX-PERCPU-CMPXCHG32.md](../../../experiments/u-imports/BUSYBOX-PERCPU-CMPXCHG32.md):
+From [archive/experiments/u-imports/BUSYBOX-PERCPU-CMPXCHG32.md](../../archive/experiments/u-imports/BUSYBOX-PERCPU-CMPXCHG32.md):
 
 > Raw coverage, form table, compiler objects, and guest logs:
 > `results/u-busybox-cmpxchg32-20261003/full/`; saved control:

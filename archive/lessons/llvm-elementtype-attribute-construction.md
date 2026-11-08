@@ -4,9 +4,9 @@ A source-span control must express the indirect assembly operand's actual elemen
 
 ## What happened
 
-On 2026-10-10, [2a267a67](https://github.com/eunomia-bpf/ebpfos/commit/2a267a6783395ab6723d92bdd43203af08ff0cf7) published the descriptor-store controls. Their first build attempted `Attribute::getWithElementType`; LLVM 18 has no such member. The corrected source uses `Attribute::get(context, Attribute::ElementType, type)` for the indirect asm parameter. Raw `results/sc-descriptor-write-effects-20261010.tar.gz: object-control-build-first.log` retains the failure; the corrected build and four source-span cases pass. The original CPU-effect lesson retained this diagnostic before its separation here. [Analysis and key CSV](../../experiments/sc-static-calls/descriptor-write-effects.md), [actual control](../../tools/componentizer/static_calls/test_object_types.cpp).
+On 2026-10-10, [2a267a67](https://github.com/eunomia-bpf/ebpfos/commit/2a267a6783395ab6723d92bdd43203af08ff0cf7) published the descriptor-store controls. Their first build attempted `Attribute::getWithElementType`; LLVM 18 has no such member. The corrected source uses `Attribute::get(context, Attribute::ElementType, type)` for the indirect asm parameter. Raw `results/sc-descriptor-write-effects-20261010.tar.gz: object-control-build-first.log` retains the failure; the corrected build and four source-span cases pass. The original CPU-effect lesson retained this diagnostic before its separation here. [Analysis and key CSV](../archive/experiments/sc-static-calls/descriptor-write-effects.md), [actual control](../../tools/componentizer/static_calls/test_object_types.cpp).
 
-The same run separately retains an initially misresolved LLVM include path in the baseline snapshot. Neither preparation error supplies a verifier rejection, KVM execution or failed native descriptor operation. [Recorded build scope](../../experiments/sc-static-calls/descriptor-write-effects.md).
+The same run separately retains an initially misresolved LLVM include path in the baseline snapshot. Neither preparation error supplies a verifier rejection, KVM execution or failed native descriptor operation. [Recorded build scope](../archive/experiments/sc-static-calls/descriptor-write-effects.md).
 
 ## Root cause
 

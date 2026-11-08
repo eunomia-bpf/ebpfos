@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-percpu-global-contracts-20261011.tar.gz`. Ru
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/u-imports/percpu-global-contracts-20261011.md](../../../experiments/u-imports/percpu-global-contracts-20261011.md):
+From [archive/experiments/u-imports/percpu-global-contracts-20261011.md](../../archive/experiments/u-imports/percpu-global-contracts-20261011.md):
 
 > Raw **`results/u-percpu-global-contracts-20261011/`**, compressed and retained;
 > every verdict/message,

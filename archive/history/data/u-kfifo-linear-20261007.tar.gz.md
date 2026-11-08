@@ -5,7 +5,7 @@ Reviewed 2026-10-10 from `results/u-kfifo-linear-20261007.tar.gz`; named run dat
 ## Scope
 
 Retained u kfifo linear 20261007 experiment output.
-Original experiment context: [2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md), [KFIFO-LINEAR-CLOSURES.md](../../../experiments/u-imports/KFIFO-LINEAR-CLOSURES.md).
+Original experiment context: [2026-10-10-u-imports-rounds.md](../../../docs/history/2026-10-10-u-imports-rounds.md), [KFIFO-LINEAR-CLOSURES.md](../../archive/experiments/u-imports/KFIFO-LINEAR-CLOSURES.md).
 
 Recorded invocation/tool observation (`u-kfifo-linear-20261007/compiler.log`):
 

@@ -80,7 +80,7 @@ step does not claim a fresh complete compilation.
 U/V: the exact cleanup comparison is repaired; `update_rq_clock` retains a
 merged immutable offset and scalar CPU allocation, rather than this equality.
 P/SC/RT: other packet ABI, missing compiled callee and target-set obligations
-remain listed in the preceding [class report](../../../../experiments/sch-file-link/cpu-root-constants-20261016/analysis.md).
+remain listed in the preceding [class report](../cpu-root-constants-20261016/analysis.md).
 This result grants no authority to bypass them.
 
 The277-function `current-functions.json.gz` handoff preserves all276 preceding

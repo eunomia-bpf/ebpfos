@@ -60,7 +60,7 @@ a known nonnull caller does not silently change a global callee's interface.
 
 ## Complete-source preparation recurrence, 2026-10-12
 
-The [scoped timer check/CSV](../../experiments/u-imports/cleared-bitmap-source-20261012.md)
+The [scoped timer check/CSV](../archive/experiments/u-imports/cleared-bitmap-source-20261012.md)
 finds both output-address formals non-null from their actual whole-image
 callers. An older isolated unit lacks these facts and rejects nullable output
 memory at96 processed. WK's actual prepared unit carries the checked contracts
@@ -72,7 +72,7 @@ remaining compiler failure; no annotation, source guard or loop cap follows.
 
 ## Compiled runtime recurrence, 2026-10-12
 
-The [loaded-effect test and CSVs](../../experiments/rt-component-runtime/loaded-effects-analysis.md)
+The [loaded-effect test and CSVs](../archive/experiments/rt-component-runtime/loaded-effects-analysis.md)
 reached independent validation of the new `ebpfos_program_remove_effects`
 function. Its registration formal started as nullable 496-byte memory even
 though the fixture passed a known map address. Runs 02/03 rejected the first

@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-stock-cpu-20261013.tar.gz`. Run date 2026-1
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/STOCK-CPU-20261013.md](../../../experiments/sc-static-calls/STOCK-CPU-20261013.md):
+From [archive/experiments/sc-static-calls/STOCK-CPU-20261013.md](../../archive/experiments/sc-static-calls/STOCK-CPU-20261013.md):
 
 > # Deferred CPU-read evidence
 >

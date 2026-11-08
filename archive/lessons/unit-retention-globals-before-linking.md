@@ -30,7 +30,7 @@ The [October 14 V metadata repair/CSV](../../experiments/v-verifier/LOADER-METAD
 
 ## Load-driver recurrence, 2026-10-11
 
-The [GS logical control/CSVs](../../experiments/u-imports/percpu-logical-20261011.md)
+The [GS logical control/CSVs](../archive/experiments/u-imports/percpu-logical-20261011.md)
 retain the same `llvm.compiler.used` failure for canonical `hrtimer_run_queues`.
 The driver made nonconstant source globals external and cleared their native
 sections, including LLVM's appending retention list. It now preserves appending

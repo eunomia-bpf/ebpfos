@@ -15,7 +15,7 @@ the pair's admission does not establish that larger set.
 Run the focused differential, without starting a whole-image batch:
 
 ```sh
-python3 experiments/rt-component-runtime/sha-init/run.py --out results/NEW-RUN
+python3 archive/experiments/rt-component-runtime/sha-init/run.py --out results/NEW-RUN
 ```
 
 The C test entry calls unchanged functions selected from canonical Linux IR.
@@ -33,7 +33,7 @@ Step 2 uses the compiled loader and linker to publish a separately loaded BPF
 implementation onto a direct BPF call target, then reverse that binding:
 
 ```sh
-python3 experiments/rt-component-runtime/sha-init/run_bound.py --out results/NEW-RUN
+python3 archive/experiments/rt-component-runtime/sha-init/run_bound.py --out results/NEW-RUN
 ```
 
 [Loading/linking analysis](bound-analysis.md), [counts](bound-results.csv),
@@ -45,7 +45,7 @@ Step 3 adds real in-flight callers, entry closure, complete test-domain drain,
 direct-call publication and inverse, plus ordinary-call batches:
 
 ```sh
-python3 experiments/rt-component-runtime/sha-init/run_bound.py --switch --out results/NEW-RUN
+python3 archive/experiments/rt-component-runtime/sha-init/run_bound.py --switch --out results/NEW-RUN
 ```
 
 [Switch analysis](switch-analysis.md), [counts](switch-results.csv),
@@ -57,7 +57,7 @@ Step 4 connects the existing export ledger to the actual direct-code link,
 including rollback, inverse refusal/recovery and stale publication epochs:
 
 ```sh
-python3 experiments/rt-component-runtime/sha-init/run_bound.py --effects --out results/NEW-RUN
+python3 archive/experiments/rt-component-runtime/sha-init/run_bound.py --effects --out results/NEW-RUN
 ```
 
 [Effect analysis](effects-analysis.md), [counts](effects-results.csv),
@@ -70,7 +70,7 @@ compiled runtime publishes the changed code, exports and layout users under
 one closed epoch, reversing partial publication before reopening the old graph:
 
 ```sh
-python3 experiments/rt-component-runtime/sha-init/run_bound.py --layout \
+python3 archive/experiments/rt-component-runtime/sha-init/run_bound.py --layout \
   --kernel-build .build/rt-sha-detach-image-20261020/image-c \
   --libbpf /workspaces/canonical/wk-live-20261017/runtime358/image/tools/bpf/resolve_btfids/libbpf/libbpf.a \
   --out results/NEW-RUN

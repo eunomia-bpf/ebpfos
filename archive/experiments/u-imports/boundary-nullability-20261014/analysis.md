@@ -112,7 +112,7 @@ the canonical IR with the selection JSON and this study's build directory. Run
 `strip_entry.cpp` and `bad_calls.cpp` against LLVM18, then `fixture.py build`,
 `fixture.py native`, `fixture.py after`, `controls.py`, `report.py`. Exact argv,
 screening source and host-control inputs are archived. Native oracle/executors
-are unchanged from the [guarded-object study](../../../../experiments/u-imports/guarded-object-inputs-20261014/analysis.md). Queued WK compiler
+are unchanged from the [guarded-object study](../guarded-object-inputs-20261014/analysis.md). Queued WK compiler
 `583f59017` predates this rule; containing acceptance is still needed.
 
 `pcpu_next_md_free_region` still stops on scalar memory access;

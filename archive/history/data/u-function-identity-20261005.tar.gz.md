@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-function-identity-20261005.tar.gz`. Run date
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/FUNCTION-IDENTITY.md](../../../experiments/u-imports/FUNCTION-IDENTITY.md):
+From [archive/experiments/u-imports/FUNCTION-IDENTITY.md](../../archive/experiments/u-imports/FUNCTION-IDENTITY.md):
 
 > Raw evidence: `results/u-function-identity-20261005/` (`build/stock-loads.tsv`
 > before, `after3-build/build.tsv`, `after3-build/stock-loads.tsv`, guest logs and

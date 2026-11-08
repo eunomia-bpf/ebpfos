@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-effect-cache-20261013`. Run date 2026-10-13
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/EFFECT-CACHE-20261013.md](../../../experiments/sc-static-calls/EFFECT-CACHE-20261013.md):
+From [archive/experiments/sc-static-calls/EFFECT-CACHE-20261013.md](../../archive/experiments/sc-static-calls/EFFECT-CACHE-20261013.md):
 
 > Raw: `results/sc-effect-cache-20261013/` (compressed); key data.
 > Frozen matched sources, commands and the initial test-setup failure remain.

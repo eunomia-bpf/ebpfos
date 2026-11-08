@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-core-null-span-screen-20261011.tar.gz`. Run
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/STATUS.md](../../../experiments/sc-static-calls/STATUS.md):
+From [archive/experiments/sc-static-calls/STATUS.md](../../archive/experiments/sc-static-calls/STATUS.md):
 
 > The NULL-span screen reads only eight leading CORE writers from canonical IR:
 > `rb_erase`, `dequeue_entities`, `shrink_folio_list`, `handle_mm_fault`,

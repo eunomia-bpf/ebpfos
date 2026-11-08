@@ -63,7 +63,7 @@ fixture was unchanged; host extraction failure was not a stock verdict.
 
 ## Compiled loader recurrence, 2026-10-12
 
-The [loaded-effect test and CSVs](../../experiments/rt-component-runtime/loaded-effects-analysis.md)
+The [loaded-effect test and CSVs](../archive/experiments/rt-component-runtime/loaded-effects-analysis.md)
 exposed the runtime load interface's `const void *instructions` argument once
 the larger caller left `ebpfos_program_reference_load` independently callable.
 Run 01 rejected `arg#3 reference type('UNKNOWN ') size cannot be determined:
@@ -83,7 +83,7 @@ Linux void pointers nor removes an observed argument.
 
 ## Tagged-void storage recurrence, 2026-10-15
 
-The [SC storage repair/CSV](../../experiments/sc-static-calls/TAGGED-VOID-STORAGE-20261015.md)
+The [SC storage repair/CSV](../archive/experiments/sc-static-calls/TAGGED-VOID-STORAGE-20261015.md)
 finds the same sentinel behind native `TYPE_TAG` nodes. LLVM represents the
 void pointee with no DIType while retaining annotations on its pointer. The
 effect matcher rejected that absence before consuming the native tags, losing

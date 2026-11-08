@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-index-ranges-20261014`. Run date 2026-10-14
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/INDEX-RANGES-20261014.md](../../../experiments/sc-static-calls/INDEX-RANGES-20261014.md):
+From [archive/experiments/sc-static-calls/INDEX-RANGES-20261014.md](../../archive/experiments/sc-static-calls/INDEX-RANGES-20261014.md):
 
 > LLVM 18.1.3; prepared source unchanged (`734e34062d15`), matching canonical
 > BTF read in place. Two uncached diagnostic printers are explicitly stopped;

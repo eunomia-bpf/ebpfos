@@ -4,12 +4,12 @@ Recorded 2026-10-10 from `results/rt-entry-set-percpu-20261013-01.tar.gz`. Run d
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/README.md](../../../experiments/rt-component-runtime/README.md):
+From [archive/experiments/rt-component-runtime/README.md](../../archive/experiments/rt-component-runtime/README.md):
 
 > ```sh
-> python3 experiments/rt-component-runtime/run_entry_set.py --percpu --out results/NEW-RUN
-> python3 experiments/rt-component-runtime/run_entry_set.py --runtime-handover --out results/NEW-REGRESSION
-> python3 experiments/rt-component-runtime/extract_entry_set_percpu.py \
+> python3 archive/experiments/rt-component-runtime/run_entry_set.py --percpu --out results/NEW-RUN
+> python3 archive/experiments/rt-component-runtime/run_entry_set.py --runtime-handover --out results/NEW-REGRESSION
+> python3 archive/experiments/rt-component-runtime/extract_entry_set_percpu.py \
 >   --run results/NEW-RUN --syntax-failure results/rt-entry-set-percpu-20261013-01 \
 >   --linkage-failure results/rt-entry-set-percpu-20261013-02 \
 >   --entry-failure results/rt-entry-set-percpu-20261013-03 --regression results/NEW-REGRESSION
@@ -19,11 +19,11 @@ No explicit invocation was recovered from the selected text; the existing analys
 
 Observed results (source statements, including failed attempts):
 
-- `rt-entry-set-percpu-20261013-01/entry1-source.log.gz`: /workspaces/repository/experiments/rt-component-runtime/reference_call.h:22:1: error: type name does not allow storage class to be specified
-- `rt-entry-set-percpu-20261013-01/entry1-source.log.gz`: /workspaces/repository/experiments/rt-component-runtime/reference_call.h:23:1: error: type name does not allow storage class to be specified
+- `rt-entry-set-percpu-20261013-01/entry1-source.log.gz`: /workspaces/repository/archive/experiments/rt-component-runtime/reference_call.h:22:1: error: type name does not allow storage class to be specified
+- `rt-entry-set-percpu-20261013-01/entry1-source.log.gz`: /workspaces/repository/archive/experiments/rt-component-runtime/reference_call.h:23:1: error: type name does not allow storage class to be specified
 - `rt-entry-set-percpu-20261013-01/compiler-record.json.gz`: compiler.loop-counts.so=39de9b6677851c44c48976ceee2b9e0987677c43ad0bb04cea29eef96cb4d5be
-- `rt-entry-set-percpu-20261013-01/failure.log.gz`: /workspaces/repository/experiments/rt-component-runtime/pcpu_percpu_entry.c:22:1: error: type name does not allow storage class to be specified
-- `rt-entry-set-percpu-20261013-01/failure.log.gz`: /workspaces/repository/experiments/rt-component-runtime/pcpu_percpu_entry.c:22:95: error: expected ';' at end of declaration list
+- `rt-entry-set-percpu-20261013-01/failure.log.gz`: /workspaces/repository/archive/experiments/rt-component-runtime/pcpu_percpu_entry.c:22:1: error: type name does not allow storage class to be specified
+- `rt-entry-set-percpu-20261013-01/failure.log.gz`: /workspaces/repository/archive/experiments/rt-component-runtime/pcpu_percpu_entry.c:22:95: error: expected ';' at end of declaration list
 - `rt-entry-set-percpu-20261013-01/failure.log.gz`: fatal error: too many errors emitted, stopping now [-ferror-limit=]
 
 The linked CSV extracts retain observations, fields and table summaries. These observations establish the recorded outputs for the named inputs; counts of log lines are not counts of independent experiments. Success tokens and process exits keep their original meaning and do not replace the workload oracle.

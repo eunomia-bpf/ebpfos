@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-binprm-prepared-abort-regression-20261014-0
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/binprm-prepared-abort-analysis.md](../../../experiments/rt-component-runtime/binprm-prepared-abort-analysis.md):
+From [archive/experiments/rt-component-runtime/binprm-prepared-abort-analysis.md](../../archive/experiments/rt-component-runtime/binprm-prepared-abort-analysis.md):
 
 > | Raw root under `results/` | Scope |
 > |---|---|

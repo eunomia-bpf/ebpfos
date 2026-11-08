@@ -50,7 +50,7 @@ When compile time grows with component or query count, inspect per-pass call cou
 
 ## Per-instruction diagnostic formatting, 2026-10-15
 
-The [SC source-domain check/CSV](../../experiments/sc-static-calls/WRITER-DOMAINS-20261015.md)
+The [SC source-domain check/CSV](../archive/experiments/sc-static-calls/WRITER-DOMAINS-20261015.md)
 interrupts an instruction-printing diagnostic after175.892780 seconds with no
 result. The corrected structured-operand query completes in65.930137 seconds;
 its output schema differs, so this is no comparative speedup. LLVM18's

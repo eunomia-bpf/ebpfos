@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-imports-registration-37-20261002.tar.gz`. Ru
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/P-REGISTRATION-ASM.md](../../../experiments/u-imports/P-REGISTRATION-ASM.md):
+From [archive/experiments/u-imports/P-REGISTRATION-ASM.md](../../archive/experiments/u-imports/P-REGISTRATION-ASM.md):
 
 > The root-directory + `lib/` + `kernel/locking/` cut still compiles in
 > 141/346 original import occurrences. Its static frontier remains 799

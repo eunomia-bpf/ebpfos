@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-storage-layout-20261015`. Run date 2026-10-
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/TAGGED-VOID-STORAGE-20261015.md](../../../experiments/sc-static-calls/TAGGED-VOID-STORAGE-20261015.md):
+From [archive/experiments/sc-static-calls/TAGGED-VOID-STORAGE-20261015.md](../../archive/experiments/sc-static-calls/TAGGED-VOID-STORAGE-20261015.md):
 
 > The leading unknown-writer barrier remains88 roots reaching1,580 CORE
 > /14,894 image /853 BusyBox functions (M2 ranking).

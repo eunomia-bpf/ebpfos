@@ -238,7 +238,7 @@ The [structured graph join](../../experiments/m2-busybox-set/compilation_graph.p
 | Closed direct graph, unverified | 5,854 | 5,854 |
 | Confirmed closure-complete | 73 | 75 |
 
-SC's 374 compiler binding nodes are graph obligations, not configured source functions or extra denominator entries. Its target representation moves 4,998 image functions from unavailable-body to unresolved-target obligations, with **zero caller admissions**. The two assembly leaves add two available bodies and scoped admissions; they do not resolve their inline callers. The synthetic static-call fixture in [SC's report](../../experiments/sc-static-calls/CLOSURE-TEST.md) remains outside configured-source coverage and supplies no live switching proof.
+SC's 374 compiler binding nodes are graph obligations, not configured source functions or extra denominator entries. Its target representation moves 4,998 image functions from unavailable-body to unresolved-target obligations, with **zero caller admissions**. The two assembly leaves add two available bodies and scoped admissions; they do not resolve their inline callers. The synthetic static-call fixture in [SC's report](../archive/experiments/sc-static-calls/CLOSURE-TEST.md) remains outside configured-source coverage and supplies no live switching proof.
 
 [IDIOMS.md](#idioms) now uses the joined compiler graph for closure-wide idiom unions, bottom-up dependencies and barriers. Its 5,929 closed direct graphs include 2,672 with no detected idiom; those counts do not imply admission. The conditional greedy gains and one/two-body deficit list are unchanged, with two extra idiom-free leaf graphs. Legacy failure agreement remains 339/367 (92.4%), with 28 disagreements and 438 ambiguous diagnoses; it is not a current load verdict.
 
@@ -424,7 +424,7 @@ rounding overflow at every private direct caller; an existing source nonzero
 branch dominates the site. Numerical indices, loads/stores and branches
 remain unchanged. There is no new guard, source bound, buffer enlargement,
 function substitution or verifier modification. Default loop strength
-reduction stays enabled. See [the producer's rule and limits](../../experiments/u-imports/BITMAP-ARRAY-CLOSURES.md).
+reduction stays enabled. See [the producer's rule and limits](../archive/experiments/u-imports/BITMAP-ARRAY-CLOSURES.md).
 
 Two composed program variants remain rejected, **16→18 load-control rows**:
 
@@ -573,7 +573,7 @@ producer negative failure and refreshed configured/candidate reports.
 Original paired execution:
 `results/u-bitmap-write-closures-20261007.tar.gz`, SHA256
 `9378b7e24f74818e8e798e878eafef9145e6a138568ce5e1689b360044f137fb`.
-See [U's design and execution scope](../../experiments/u-imports/BITMAP-WRITE-CLOSURES.md).
+See [U's design and execution scope](../archive/experiments/u-imports/BITMAP-WRITE-CLOSURES.md).
 
 <a id="byte-read"></a>
 
@@ -862,7 +862,7 @@ no source bound, guard, permission, assumption or verifier budget. Two
 nonvolatile dynamic clearing intrinsics are expanded by LLVM's ordinary
 byte-loop expansion. Standard full-object `llc-18 -disable-lsr` preserves
 integer indices in this explicit pilot; the flag alone previously failed.
-No lowering or rollout is added by this M2 join. [Rule, checks and limits](../../experiments/u-imports/BITMAP-SHIFT-BOUNDS.md).
+No lowering or rollout is added by this M2 join. [Rule, checks and limits](../archive/experiments/u-imports/BITMAP-SHIFT-BOUNDS.md).
 
 <a id="coupled-shifts-differential-and-source-checks"></a>
 ## Differential and source checks
@@ -3233,7 +3233,7 @@ Raw: `results/m2-inline-source-round-20261007.tar.gz`. Selected IR and exact
 objects are retained there for the replay cited by this commit; no kernel image
 or whole linked IR is copied into results. The experiments retains original U logs,
 map-backed rejection, byte comparisons, C++ graphs/scopes, numeric review,
-canonical guest output and report inputs. [U's pilot](../../experiments/u-imports/TIMESPEC-ARITHMETIC-CLOSURES.md)
+canonical guest output and report inputs. [U's pilot](../archive/experiments/u-imports/TIMESPEC-ARITHMETIC-CLOSURES.md)
 retains its original controls and caller limits.
 
 After unpacking the raw archive, the saved `replay-commands.json` lists the
@@ -3430,7 +3430,7 @@ differences**. Complete subsystem, switching and concurrent-view tests stay 0.
 <a id="key-erasure-closure-original-source-compiler-replay-and-stock-admission"></a>
 ## Original source, compiler replay and stock admission
 
-Producer: U `7c942970`, [source design and pilot](../../experiments/u-imports/KEY-ERASURE-CLOSURES.md).
+Producer: U `7c942970`, [source design and pilot](../archive/experiments/u-imports/KEY-ERASURE-CLOSURES.md).
 Read-only C++ LLVM graphs confirm all three original source bodies in the
 loaded program, together with its fixture driver. No external source
 implementation remains. The original configured body has specialized the

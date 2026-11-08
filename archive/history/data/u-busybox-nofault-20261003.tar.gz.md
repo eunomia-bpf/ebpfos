@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-busybox-nofault-20261003.tar.gz`. Run date 2
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/BUSYBOX-KERNEL-NOFAULT-READ.md](../../../experiments/u-imports/BUSYBOX-KERNEL-NOFAULT-READ.md):
+From [archive/experiments/u-imports/BUSYBOX-KERNEL-NOFAULT-READ.md](../../archive/experiments/u-imports/BUSYBOX-KERNEL-NOFAULT-READ.md):
 
 > `copy_from_kernel_nofault` is the sole new compiled and admitted root; no
 > previous pass was lost. Five selected roots clear preflight. `prepend_name`

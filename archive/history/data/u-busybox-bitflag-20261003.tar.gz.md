@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/u-busybox-bitflag-20261003.tar.gz`. Run date 2
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [experiments/u-imports/BUSYBOX-BIT64-FLAG.md](../../../experiments/u-imports/BUSYBOX-BIT64-FLAG.md):
+From [archive/experiments/u-imports/BUSYBOX-BIT64-FLAG.md](../../archive/experiments/u-imports/BUSYBOX-BIT64-FLAG.md):
 
 > `get_fs_type` gained a BPF object but failed guest load on unresolved BTF.
 > `uprobe_munmap` lost its object when LLVM's BPF backend rejected an instruction

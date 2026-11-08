@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/sc-native-assembly-order-20261013`. Run date 2
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/sc-static-calls/NATIVE-ASSEMBLY-ORDER-20261013.md](../../../experiments/sc-static-calls/NATIVE-ASSEMBLY-ORDER-20261013.md):
+From [archive/experiments/sc-static-calls/NATIVE-ASSEMBLY-ORDER-20261013.md](../../archive/experiments/sc-static-calls/NATIVE-ASSEMBLY-ORDER-20261013.md):
 
 > Raw: `results/sc-native-assembly-order-20261013/`; key CSV. LLVM 18.1.3; original ELF SHA256 `6fd788c7198253fb35302a571326f4990274b97eafbde2c6642ad769b7c7a0c4`. Inputs are read in place or streamed; no canonical image, IR or BTF is copied. Compressed raw includes scoped IR, source/build snapshots, commands, logs and failed setup attempts. Existing initializer deferral and inventory refusal remain. SC’s three prior admission losses still require their unavailable bindings; this preparation repair supplies no recovery claim. WK alone measures the containing whole-image delta.
 

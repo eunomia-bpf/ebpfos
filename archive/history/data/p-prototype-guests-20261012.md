@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-prototype-guests-20261012`. Run date 2026-10
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/p-inline-asm/guest-prototypes-20261012.md](../../../experiments/p-inline-asm/guest-prototypes-20261012.md):
+From [archive/experiments/p-inline-asm/guest-prototypes-20261012.md](../../archive/experiments/p-inline-asm/guest-prototypes-20261012.md):
 
 > # Prototype guest ownership
 >

@@ -1,6 +1,6 @@
 # Compiler-owned references need LLVM liveness
 
-The [October 13 sorting comparison/CSV](../../experiments/sc-static-calls/LOCAL-RECORD-FALLBACK-20261013.md)
+The [October 13 sorting comparison/CSV](../archive/experiments/sc-static-calls/LOCAL-RECORD-FALLBACK-20261013.md)
 repeats this trap in a bounded source query: GlobalDCE drops metadata-only
 binding targets, then WK extraction asserts on a null ValueAsMetadata.
 The diagnostic now retains every referenced global during selection, removes
@@ -20,7 +20,7 @@ The separate 2026-10-05 [f0c2ba5e unified slot trial](https://github.com/eunomia
 
 ## Root cause
 
-The SC [per-CPU initializer check](../../experiments/sc-static-calls/PERCPU-INITIALIZERS-20261011.md),
+The SC [per-CPU initializer check](../archive/experiments/sc-static-calls/PERCPU-INITIALIZERS-20261011.md),
 2026-10-11, reproduces the same retention problem for callback source effects.
 A function referenced only by initializer metadata loses `hasAddressTaken`
 and is deleted by `GlobalDCE`; retaining its original symbol reference with
@@ -46,6 +46,6 @@ Run actual unit merging, internalization and GlobalDCE, then inspect the resulti
 
 ## Recurrence: aggregate initializer metadata during extraction
 
-On 2026-10-11, the [SC global-contract comparison](../../experiments/sc-static-calls/GLOBAL-CONTRACTS-20261011.md) found a distinct layer of the same liveness problem: after remapping `{ ptr @callee, i64 42 }`, `GlobalDCE` deletes that aggregate constant's metadata-only use and leaves `!{null}`, even though the referenced callee remains in the unit. Retaining a target symbol alone therefore does not retain its enclosing initializer constant. A pre-cleanup module print and post-cleanup bitcode readback isolate this step in raw `results/sc-global-contracts-20261011/` (compressed archive cited by the report); the CSV separates the intermediate failure from final controls.
+On 2026-10-11, the [SC global-contract comparison](../archive/experiments/sc-static-calls/GLOBAL-CONTRACTS-20261011.md) found a distinct layer of the same liveness problem: after remapping `{ ptr @callee, i64 42 }`, `GlobalDCE` deletes that aggregate constant's metadata-only use and leaves `!{null}`, even though the referenced callee remains in the unit. Retaining a target symbol alone therefore does not retain its enclosing initializer constant. A pre-cleanup module print and post-cleanup bitcode readback isolate this step in raw `results/sc-global-contracts-20261011/` (compressed archive cited by the report); the CSV separates the intermediate failure from final controls.
 
 The extractor now attaches remapped global source metadata after dead-global cleanup, including declarations and newly referenced objects' real initializers. Weak value handles avoid dereferencing globals removed by cleanup. The existing control covers metadata-only function/global references, source contract changes, full IR/BPF ELF equality, and eight lazy/eager cases. Three actual CORE bodies regain two CPU-selection source identities without changing instruction structure; stock admission and separate KVM execution remain pending. This extends compiler metadata retention, not runtime permissions or the allowed callback targets.

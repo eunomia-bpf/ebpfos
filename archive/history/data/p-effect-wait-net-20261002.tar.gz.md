@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-effect-wait-net-20261002.tar.gz`. Run date 2
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/effect-classification/summary.md](../../../docs/history/retired-experiments/p-planner/effect-classification/summary.md):
+From [docs/history/retired-archive/experiments/p-planner/effect-classification/summary.md](../../../docs/history/retired-archive/experiments/p-planner/effect-classification/summary.md):
 
 > The planner rerun preserved all cut positions, before/after crossing counts,
 > inlined-helper counts, unresolved imports, same-build BTF checks, and the

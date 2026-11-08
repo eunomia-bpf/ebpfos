@@ -4,7 +4,7 @@ Per-function source linking can retain whole-image preparation cost if it eagerl
 
 ## What happened
 
-The [October 13 loop-inlining repair/CSV](../../experiments/sc-static-calls/OPEN-LOOP-REGRESSION-20261013.md)
+The [October 13 loop-inlining repair/CSV](../archive/experiments/sc-static-calls/OPEN-LOOP-REGRESSION-20261013.md)
 repeats the empty-lazy-definition trap: two selected bodies are available, but
 ordinary loop analysis of an unmaterialized callee crashes the diagnostic.
 `FiniteLoopCalls` now retains that call until a body is available. The repaired
@@ -19,7 +19,7 @@ Raw is `results/wk-20261010T073245Z/lazy-link-input/`. After analysis and CSV pu
 
 The same repeated-read cost also affected WK's bounded unit extractor. The October 10 [two-shard comparison and 26,012-byte CSV](../history/wk-runs/wk-20261010T110731Z-lazy-unit-extraction.md) extracts 64 actual functions from the active 141,487,868-byte prepared image in place: summed eager/lazy clocks are 93.759/44.156 seconds, with byte-identical units/manifests and approximately half the peak process RSS in each shard. Eight host fixtures cover roots, shard IDs, preparation/inventory, both alias routes, text and prepared callee contracts; separate readback matches 198 compressed/workspace payloads, including 192 unit files. This is host extraction only, not a new KVM load or full-batch latency. The frozen watcher keeps its earlier reader until the next normal snapshot. Referenced callee bodies/debug attachments must be materialized before reading source contracts, while function-alias RAUW retains an eager fallback. Initial build failures and the separate [early-result readback race](result-manifest-before-payload-completion.md) remain in the raw control.
 
-The [SC inlining check](../../experiments/sc-static-calls/PRIVATE-INLINE-SCOPE-20261011.md)
+The [SC inlining check](../archive/experiments/sc-static-calls/PRIVATE-INLINE-SCOPE-20261011.md)
 on 2026-10-11 crashed in LLVM InlineFunction/CloneAndPrune/ValueHandle while
 inlining the unmaterialized `get_work_pool` definition. Materializing metadata
 alone still crashed. A lazy definition is not a declaration, yet its IR body
@@ -29,7 +29,7 @@ The added unavailable-body compiler control passes. This repairs a bounded
 host query; it supplies no new WK or KVM result. Raw failed and successful
 queries remain in `results/sc-inline-scope-20261011.tar.gz`.
 
-The [SC source-effect continuation and CSV](../../experiments/sc-static-calls/SOURCE-EFFECT-COMPLETENESS-20261011.md)
+The [SC source-effect continuation and CSV](../archive/experiments/sc-static-calls/SOURCE-EFFECT-COMPLETENESS-20261011.md)
 found a second consequence in ten actual core/hub bodies. A lazy definition
 passed `isDeclaration()==false` with no materialized instructions, so discovery
 reported ten callback sets closed after scanning only those bodies; two calls

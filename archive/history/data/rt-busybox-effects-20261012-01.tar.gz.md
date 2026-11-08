@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-busybox-effects-20261012-01.tar.gz`. Run da
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/vm-effects-analysis.md](../../../experiments/rt-component-runtime/vm-effects-analysis.md):
+From [archive/experiments/rt-component-runtime/vm-effects-analysis.md](../../archive/experiments/rt-component-runtime/vm-effects-analysis.md):
 
 > Raw evidence is `results/rt-busybox-effects-20261012-01/` and `-02/`; `02`
 > is the passing run. Compressed inputs, compiler records, preprocessed kernel

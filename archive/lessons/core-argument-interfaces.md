@@ -91,7 +91,7 @@ the scalar produced `R2 is not a scalar`. The corrected harness takes the scalar
 from slot one. The independently checked global receives the actual native
 pointer when the journal publishes its entry; its wrapper is load scaffolding. Native slots also require full-word alignment at code generation. The completed extraction transaction's frozen producer expanded an unaligned pointer slot into eight byte loads; allowing its first byte as scalar would neither admit offset one nor recover a typed pointer. The production codegen pass now retains the native slot alignment for full-word entry loads, while ordinary pointers and partial loads keep their original alignment. The first KVM fixture also tried narrowing a spilled typed pointer and failed the register-fill check; the corrected fixture compares whole pointer words and uses separate scalar values for observation. The withdrawn verifier proposal and failed fixture remain under `results/u-x4-context-scalars/` and `results/u-x4-context-slots/kvm/`; the passing run is `results/u-x4-context-slots/kvm-final/`. The old frozen producer and current entry builder differ, so these focused results establish no whole-image gain.
 
-The [sleepable-slot extension](../../experiments/verifier-sleepable-context-slots/analysis.md)
+The [sleepable-slot extension](../archive/experiments/verifier-sleepable-context-slots/analysis.md)
 retains that same full-word ABI for libbpf's `fmod_ret.s/` and `fsession.s/`
 entries, which were missing from the codegen rule. Observe final load options
 after builtin section preparation: the public program-flags getter alone does
@@ -102,7 +102,7 @@ loader; keep its multi-argument load checks explicit and do not call them
 executed observations. Neither slot preservation nor an attachable name proves
 pointee lifetime, function equivalence or whole-image program-context parity.
 
-The [component sleepability controls](../../experiments/verifier-sleepable-load-contexts/analysis.md)
+The [component sleepability controls](../archive/experiments/verifier-sleepable-load-contexts/analysis.md)
 expose a separate kernel entry-policy restriction: stock sleepable tracing loads
 passed while identical component loads returned `EINVAL` with empty verifier
 logs. Preserve tracing's original attach and sleepability contracts through the
@@ -113,7 +113,7 @@ and malformed-metadata rejections. These tracing bodies are never attached.
 The older ptview image lacks the current AOT request fields: its export
 `E2BIG` is an image/API setup mismatch, not a context-verifier rejection.
 
-The remaining [program-family filter](../../experiments/verifier-program-families/analysis.md)
+The remaining [program-family filter](../archive/experiments/verifier-program-families/analysis.md)
 also rejected stock-valid XDP and socket-filter components before verification.
 Let the normal type-specific load/verifier checks decide original family
 contracts, retaining component privileges and metadata validation. A prepared
@@ -124,7 +124,7 @@ the Ethernet header before invoking the body; its context length describes the
 payload, while XDP sees the original frame. Valid packet execution, unsafe-access
 rejection and trusted load/export are distinct evidence; unsafe bodies never run.
 
-The [context-domain control](../../experiments/verifier-context-domains/analysis.md)
+The [context-domain control](../archive/experiments/verifier-context-domains/analysis.md)
 then finds the syscall call-frame region policy rejecting a stock-valid socket
 scratch write. Bind that policy to the existing syscall context classification;
 other program types keep their own stock field permissions and conversion.

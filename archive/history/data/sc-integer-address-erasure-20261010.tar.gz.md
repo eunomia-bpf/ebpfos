@@ -27,9 +27,9 @@ Observed results (source statements, including failed attempts):
 
 - `sc-integer-address-erasure-20261010/static-controls/__SCK__open-rejection.log`: LLVM ERROR: cannot publish an unresolved static-call target set
 - `sc-integer-address-erasure-20261010/static-controls/field-selection-rejection.log`: LLVM ERROR: cannot publish an unresolved static-call target set
-- `sc-integer-address-erasure-20261010/reported/experiments/sc-static-calls/STATUS.md`: | Rule | Functions newly admitted | Differential test |
-- `sc-integer-address-erasure-20261010/reported/experiments/sc-static-calls/STATUS.md`: Existing static/indirect compiler controls pass.
-- `sc-integer-address-erasure-20261010/reported/experiments/sc-static-calls/STATUS.md`: Target verdict replay: `results/sc-hub-verdicts-20261010.tar.gz`
+- `sc-integer-address-erasure-20261010/reported/archive/experiments/sc-static-calls/STATUS.md`: | Rule | Functions newly admitted | Differential test |
+- `sc-integer-address-erasure-20261010/reported/archive/experiments/sc-static-calls/STATUS.md`: Existing static/indirect compiler controls pass.
+- `sc-integer-address-erasure-20261010/reported/archive/experiments/sc-static-calls/STATUS.md`: Target verdict replay: `results/sc-hub-verdicts-20261010.tar.gz`
 - `sc-integer-address-erasure-20261010.tar.gz:artifact-counts`: member_bytes=15133561
 - `sc-integer-address-erasure-20261010.tar.gz:artifact-counts`: elf_headers.class_2_machine_247_type_1=33
 - `sc-integer-address-erasure-20261010.tar.gz:artifact-counts`: elf_headers.class_2_machine_62_type_3=1

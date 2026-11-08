@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/p-cut-influence-20261002.tar.gz`. Run date 202
 
 The existing committed analysis describes the experiment and its inputs:
 
-From [docs/history/retired-experiments/p-planner/cut-sensitivity/site-influence.md](../../../docs/history/retired-experiments/p-planner/cut-sensitivity/site-influence.md):
+From [docs/history/retired-archive/experiments/p-planner/cut-sensitivity/site-influence.md](../../../docs/history/retired-archive/experiments/p-planner/cut-sensitivity/site-influence.md):
 
 > Raw per-key cases are in `results/p-cut-influence-20261002/pipe.tsv`.
 > The script checks the 1× baseline against the committed `contract.yaml` and

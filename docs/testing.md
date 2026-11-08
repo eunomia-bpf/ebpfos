@@ -159,7 +159,7 @@ do not replace a missing rung with another configuration.
 | Function | Marked KVM test | What it checks |
 |---|---|---|
 | Compile per rung (A) | `tools/aot/test_rung.py::test_rung_source_compiles_and_loads` | Runs the production unit compile/cache, preparation and real KVM load/export commands on that rung's current objects. Absent recipes or outputs fail explicitly. AOT boot has its own result. |
-| Native call boundary | `tools/componentizer/tests/native_abi/test_stack_link_guest.py::test_stack_link` | Production C/BTF compilation, normal component loads and direct entry publication; native, component and callx argument/result execution. Refusal controls for the deferred native-contract checks are disconnected. Configure `tools/componentizer/tests/native_abi` with the `--image`, `--kernel-build`, `--pahole` and `--direct-entry` inputs recorded in the [call-boundary experiment](../experiments/verifier-call-boundary/config.json). The check defaults to a pytest work directory and the shared current codegen; `--work` and `--codegen` remain available for controlled experiments. `--trace-entry` retains Linux function-graph return values for diagnosing cold entry publication failures. Receipts retain the actual verified or trusted load tier for field-only live variadic tails; successful loads do not establish the deferred contract checks. |
+| Native call boundary | `tools/componentizer/tests/native_abi/test_stack_link_guest.py::test_stack_link` | Production C/BTF compilation, normal component loads and direct entry publication; native, component and callx argument/result execution. Refusal controls for the deferred native-contract checks are disconnected. Configure `tools/componentizer/tests/native_abi` with the `--image`, `--kernel-build`, `--pahole` and `--direct-entry` inputs recorded in the [call-boundary experiment](../archive/experiments/verifier-call-boundary/config.json). The check defaults to a pytest work directory and the shared current codegen; `--work` and `--codegen` remain available for controlled experiments. `--trace-entry` retains Linux function-graph return values for diagnosing cold entry publication failures. Receipts retain the actual verified or trusted load tier for field-only live variadic tails; successful loads do not establish the deferred contract checks. |
 | Verification | `runtime/tests/test_default_scope_compiler_kvm.py::test_default_scope_compiler` | Production source extraction, lowering and code generation; a rejected untagged program and an accepted tagged program; verified execution equals native execution. Diagnostic-capable kernels also report and require production arm0. This is a finite source-protocol control. |
 | AOT boot per rung (B) | `tools/aot/test_rung.py::test_rung_aot_boot_matches_native` | Builds the AOT image from that rung's exported compiled bodies through the existing production builder, then compares its own BusyBox, console, block, network and configured workloads with native. Missing exports or images fail. |
 | Full-configuration AOT link | `tools/aot/test_rung.py::test_full_configuration_aot_boot` | Runs the production AOT builder in TEST's prepared Kbuild directory, including linking, objtool, BTF and boot compression, then boots that fresh image and compares BusyBox output with the matched native image. |
@@ -393,9 +393,9 @@ separate Kbuild output directory. Run its `build`, `prepare`, then `boots`
 steps with the full-test Python environment:
 
 ```sh
-python experiments/plt-poc/2026-11-04/run.py build
-python experiments/plt-poc/2026-11-04/run.py prepare
-python experiments/plt-poc/2026-11-04/run.py boots
+python archive/experiments/plt-poc/2026-11-04/run.py build
+python archive/experiments/plt-poc/2026-11-04/run.py prepare
+python archive/experiments/plt-poc/2026-11-04/run.py boots
 ```
 
 The request-aware PLT variant uses `run.py` with `--case requests` and

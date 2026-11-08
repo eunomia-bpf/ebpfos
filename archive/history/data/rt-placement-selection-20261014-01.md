@@ -4,7 +4,7 @@ Recorded 2026-10-10 from `results/rt-placement-selection-20261014-01`. Run date 
 
 The existing committed document records experiment context and inputs:
 
-From [experiments/rt-component-runtime/placement-group-analysis.md](../../../experiments/rt-component-runtime/placement-group-analysis.md):
+From [archive/experiments/rt-component-runtime/placement-group-analysis.md](../../archive/experiments/rt-component-runtime/placement-group-analysis.md):
 
 > Raw `results/rt-placement-selection-20261014-01/` inspects four candidates and
 > retains their selected source/native IR and prior WK rows. `entity_lag` exposes
