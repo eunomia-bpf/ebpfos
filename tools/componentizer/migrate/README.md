@@ -356,7 +356,9 @@ for nested records with bitfields and pointer fields. It derives pointer width
 from each input ELF's ABI and matches retained member shapes. Generated C copies
 unchanged pointer fields, integers and arrays, and assigns bitfields through
 their C members. Both NULL and non-NULL references keep their values in both
-directions; the caller keeps their referenced objects live and stable. This
+directions; the caller keeps their referenced objects live and stable. Job 60
+on phobos (repository c96523eef6, kernel 8d31d6752) passed 128 forward/reverse
+copies in both host and Native KVM controls using the persistent tree. This
 value copy does not rebase pointers into moved source objects. Contained-object
 rebasing remains the separate graph migration protocol. Reverse has no
 added-field default check; retaining added state across rollback and a later
@@ -623,22 +625,28 @@ outside this supplied closure.
 `contained_graph.cpp` handles one owned, by-value graph whose retained nested
 layouts stay unchanged while one explicitly defaulted unsigned field is added
 to its outer record. It enumerates BTF struct/array subobjects and pointer
-leaves. A non-NULL pointer must equal the address of a contained subobject of
-the declared pointee type which exists in both layouts. Generated C validates
-all pointers before any target store, copies scalar members, and assigns each
-pointer to the corresponding actual destination member. It preserves aliases,
-cycles and pointer-to-pointer links through typed C selectors; no address bits
-or integer offsets are copied as pointers. Non-NULL function pointers, external
-or one-past addresses, populated pointer-containing unions, unsized arrays
-and non-NULL pointers into qualified domains remain unsupported. Unchanged complete
-pointer-free numeric unions can be copied as storage without selecting an
-active alternative. An anonymous union needs an addressable complete storage alternative or a
-disjoint complete cover through anonymous numeric members; its interiors are
-not enumerated as pointer targets. Named fields with
-anonymous struct types are walked by actual BTF member IDs. Reverse migration also checks the current added
-field's declared default before writing. The caller must supply disjoint,
-stable roots, quiesced users and complete ownership of the contained graph;
-this does not enumerate escaped aliases or heap allocations.
+leaves outside unions. A non-NULL typed graph pointer must equal the address
+of a contained subobject of the declared pointee type which exists in both
+layouts. Generated C validates those pointers before target stores and assigns
+them to the corresponding actual destination member, preserving aliases,
+cycles and pointer-to-pointer links. External and one-past typed graph references,
+unsized arrays and qualified domains without contained targets remain unsupported.
+
+Every retained union is copied once as its complete BTF storage extent. This
+preserves nonzero numeric, pointer and function-pointer alternatives without
+selecting an active member or clearing overlapping views. Anonymous unions use
+their BTF offsets, so no full-size named alternative is required. No union
+interior is inferred as a typed reference target. Union pointer values retain
+their original referenced objects: the caller must keep those objects and their
+aliases live through the destination generation. This storage copy does not
+rebase internal union pointers or discover their active member; that ownership
+and relocation protocol remains incomplete. The legacy --empty-unions option
+still enables fixed empty records and flexible tails; it no longer zeros union
+values. Named anonymous struct types are walked by their actual BTF IDs.
+Reverse migration copies retained current values; added state across rollback
+and reapplication still needs generation-owned storage. The caller supplies
+disjoint stable roots and quiesced users; no escaped aliases or heap allocations
+are discovered by this generator.
 
 [RCU group KVM analysis and CSVs](../../../experiments/rt-component-runtime/segcblist-layout-analysis.md)
 cover 21 pointer fields in 416/424-byte records, both migration directions,
