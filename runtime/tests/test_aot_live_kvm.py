@@ -87,10 +87,13 @@ def test_source_live_replace(request, tmp_path, mode):
                 # A owns admission/JIT outcomes. Its joined manifest includes
                 # everything exported by this run, including after failures;
                 # missing bodies remain native in the running image.
-                exported = {row['function'] for row in json.loads(
-                    (tree/'inputs/export/manifest.json').read_text())}
+                admitted = json.loads((tree/'inputs/export/manifest.json').read_text())
+                exported = {row['function']: row for row in admitted}
                 retained_native = [entry for entry in produced if entry['target'] not in exported]
-                produced = [entry for entry in produced if entry['target'] in exported]
+                produced = [{**entry, 'tier': exported[entry['target']]['tier']}
+                            for entry in produced if entry['target'] in exported]
+                output.mkdir(parents=True, exist_ok=True)
+                (output/'a-export.json').write_text(json.dumps(admitted, indent=2)+chr(10))
             # The A corpus also loads boot-only programs. Linux has released
             # their init text before this live transaction; preserve that
             # producer evidence without trying to publish or reload it.
@@ -111,7 +114,7 @@ def test_source_live_replace(request, tmp_path, mode):
             entries = [{**entry, 'source_sections': [manifest[entry['target']].get('source_section', '')]}
                        if entry['target'] in manifest else entry for entry in sources]
         prepared = inputs/'image.tsv'
-        supplied_plan = prepared.is_file() and not (retired or retained_native)
+        supplied_plan = prepared.is_file() and not (tree or retired or retained_native)
         plan = prepared.resolve() if supplied_plan else prepare(
             entries, tmp_path/'image', pack_objects=full)
         # The actual prepared plan owns publication placement. Standalone
