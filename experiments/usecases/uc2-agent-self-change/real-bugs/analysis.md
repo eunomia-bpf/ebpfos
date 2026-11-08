@@ -408,3 +408,28 @@ were labelled pipeline_bug. The common loader now records every normal
 attempt; only automatic tier selection performs its existing trusted retry.
 The exporter labels those recorded failures verified_load_failed, including
 aliases of one loaded program. No admission rule or refusal is added.
+
+The complete current-context attempt is job 76 at main 80a51989c6, with the
+retained kernel 8d31d67522. Job 75 failed before make because the timing wrapper
+uses the requested target as a log filename and cannot accept an absolute
+file target. Thus job 76 still used the retained loader: its normal-load
+failures are raw attempts, not validation of the diagnostic-recording repair.
+The next build uses the supported export target through the pinned pipeline.
+
+current-pairs.csv keeps all 103 retained roots: five both-admitted pairs,
+66 both-load-failed pairs, one failure-to-admission asymmetry, one reverse
+asymmetry and 30 incomplete pairs. There are six normally admitted roots on
+each side. All 76 completed fix guests passed both hex_to_bin controls. One
+other fix guest faulted in native_stack_arg_at while checking a native call;
+current-setup.json retains the exact fix, callers and raw trace path. Two fixes
+could not be projected. Missing recipes, unavailable roots and backend stops
+remain incomplete outcomes, not verifier catches.
+
+The two asymmetric roots belong to 159fdc3e01dc. Moving work from
+event_enable_trigger_free into enable_trigger_private_data_free changes which
+root loses pointer typing: the new private-data helper fails on a scalar
+pointer load while its old body admits; the original wrapper fails while its
+new body admits. This is not evidence that verification recognizes the actual
+lifetime defect. No defect-attributed old-refused/new-admitted pair is established.
+Counts and the five retained export failures are in current-setup.json; no
+scope publication or execution of a pre-fix version occurred in this matrix.

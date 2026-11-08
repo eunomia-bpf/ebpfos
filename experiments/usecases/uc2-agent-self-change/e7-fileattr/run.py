@@ -4,10 +4,8 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[4]
 sys.path.insert(0,str(ROOT))
 from tools.kvm_guest import guest,write_serial_artifact
-from tools.componentizer.native_set.compile_original_unit import frontend_command,without_source_declaration_plugin
-from runtime.native.native_entries import source_type_command
-from tools.componentizer.whole_kernel.compile_source import compile_source
-from tools.aot.census import prepare as prepare_census
+from runtime.link.source_proposal import prepare as compile_proposal
+from tools.aot.outputs import write_if_changed
 from runtime.link.image import prepare
 
 class JitObservation:
@@ -87,12 +85,12 @@ class JitObservation:
   except Exception as error:reply=str(error)
   self.sock.close();self.rows[-1]['detach_reply']=reply;self.save()
 
-p=argparse.ArgumentParser();p.add_argument('--proposal',type=Path,default=Path(__file__).with_name('proposal.c'));p.add_argument('--run',required=True);p.add_argument('--witness',action='store_true');p.add_argument('--trace',type=int,default=0);a=p.parse_args()
-base=Path('/workspaces/uc2-inputs/e7-workload');work=base/a.run;work.mkdir(exist_ok=True)
-out=ROOT/'results/uc2/e7-workload'/a.run;out.mkdir(parents=True,exist_ok=True)
-config=json.loads(Path(__file__).with_name('config.json').read_text());target=config['target'];context=Path(config['image_inputs']);compiler=Path(config['compiler'])
+p=argparse.ArgumentParser();p.add_argument('--tree',type=Path,required=True);p.add_argument('--prepare-only',action='store_true');p.add_argument('--proposal',type=Path,default=Path(__file__).with_name('proposal.c'));p.add_argument('--run',required=True);p.add_argument('--witness',action='store_true');p.add_argument('--trace',type=int,default=0);a=p.parse_args()
+tree=a.tree.resolve();work=tree/'inputs/usecases/e7';work.mkdir(parents=True,exist_ok=True)
+out=tree/'raw/e7'/a.run;out.mkdir(parents=True,exist_ok=True)
+config=json.loads(Path(__file__).with_name('config.json').read_text());target=config['target'];context=tree/'inputs'
 commands=[];buffer=b'';row={'proposal':str(a.proposal),'function':target}
-scratch=Path('/var/tmp/uc2-e7');scratch.mkdir(parents=True,exist_ok=True)
+scratch=tree/'raw/e7/staging';scratch.mkdir(parents=True,exist_ok=True)
 observer=JitObservation(scratch/('gdb-'+a.run),out) if a.witness else None
 
 def run(label,argv,**kw):
@@ -101,25 +99,18 @@ def run(label,argv,**kw):
  (out/'commands.json.gz').write_bytes(gzip.compress(json.dumps(commands).encode()));r.check_returncode();return r.stdout
 
 def package(source):
- d=work;begin=time.monotonic_ns();(d/'source.c').write_text(source)
+ d=work;begin=time.monotonic_ns();write_if_changed(d/'source.c',source)
  try:
-  command=without_source_declaration_plugin(frontend_command(context/'build',Path(config['recipe']),d/'source.bc',source=d/'source.c'))
-  command=source_type_command(command,[target],context/'source-declarations.so',d/'declarations')
-  run('C-frontend',command,cwd=context/'build')
-  run('extract',[compiler/'units','--input',d/'source.bc','--out',d/'extracted','--native-pointer-results','--select-function='+target])
-  selected=next(r for r in csv.DictReader((d/'extracted/functions-0.tsv').open(),delimiter='\t') if r['function']==target)
-  compiled=compile_source(d/'extracted'/(selected['id']+'.bc'),compiler,context/'component-aot-fixed.vmlinux',d/'compiled',cache=scratch/'source-cache')
-  row['compilation']=compiled
-  prepare_census(d/'compiled',context/'native.o',d/'prepared',base/'census-unit',compiler/'bpf-codegen')
-  entries=json.loads((d/'prepared/entries.json').read_text())
-  prepare([{**entry,'tier':'verified'} for entry in entries],d/'package');row['compiler']='compiled'
+  entries=compile_proposal(tree,Path(config['recipe']),[target],d,source=d/'source.c')
+  row['compilation']=json.loads((d/'compiled/compilation.json').read_text())
+  prepare([{**entry,'tier':'verified'} for entry in entries],d/'package');row['compiler']='compiled' if entries else 'not_emitted'
  except Exception as e:
   row.update(compiler='refused',compiler_error=str(e));(d/'package').mkdir(exist_ok=True);(d/'package/compile-error').write_text(str(e))
  row['compile_package_ns']=time.monotonic_ns()-begin
  result=io.BytesIO()
  with tarfile.open(fileobj=result,mode='w') as archive:
   for f in (d/'package').iterdir():
-   if f.is_file():
+   if f.is_file() and (f.name!='compile-error' or row['compiler']!='compiled'):
     data=f.read_bytes();info=tarfile.TarInfo(f.name);info.size=len(data);info.mode=0o644;archive.addfile(info,io.BytesIO(data))
  return result.getvalue()
 
@@ -143,15 +134,26 @@ def serial(proc,data):
   elif line=='UC2_WITNESS_CLOSE':
    observer.close();proc.stdin.write(b'UC2_WITNESS_CLOSED\n');proc.stdin.flush()
 
-run('scanner-build',['clang-18','-O2','-static','-Wall','-Wextra','-Werror','-D__force=','-I'+str(ROOT),'-I'+str(ROOT/'kernel/tools/include/uapi'),'-I'+str(ROOT/'kernel/include/uapi'),'-I'+str(ROOT/'kernel/tools/lib'),Path(__file__).with_name('workload.c'),ROOT/'runtime/link/kernel_rule.c',ROOT/'runtime/link/cgroup_rule.c',config['libbpf'],'-lelf','-lz','-lzstd','-o',work/'scanner'])
-files={'scanner':work/'scanner','image-link':context/'image-link','image-export':context/'build/image_export','lower.img':context/'lower.img','model-proposal.c':a.proposal,'lsattr':Path('/usr/bin/lsattr')}
+run('scanner-build',['make','-f',ROOT/'runtime/measure/Makefile','T='+str(tree),'e7-assets'])
+assets=tree/'inputs/workloads/e7'
+if a.prepare_only:
+ package(a.proposal.read_text())
+ row.update(counts=json.loads((context/'counts.json').read_text()),
+            export_receipt=json.loads((context/'export/receipt.json').read_text()),
+            producer_state=json.loads((tree/'raw/source-state.json').read_text()),
+            scope='Prepared userspace scanner, ext4 fixture and proposed C package only; no guest admission or scoped execution.')
+ (out/'preparation.json').write_text(json.dumps(row,indent=2))
+ print('E7_PREPARED',json.dumps(row),flush=True)
+ sys.exit(0 if row['compiler']=='compiled' else 1)
+files={'scanner':assets/'scanner','image-link':tree/'toolchain/llvm-bpf/bin/image-link',
+       'image-export':context/'exporter/image_export','lower.img':assets/'lower.img',
+       'model-proposal.c':a.proposal,'lsattr':Path('/usr/bin/lsattr')}
 if a.trace:
- receipt=ROOT/config['trace_receipt']
- receipts=[receipt,*sorted(receipt.parent.glob(receipt.stem+'-[0-9][0-9][0-9].csv'))]
- names={r['function'] for path in receipts for r in csv.DictReader(path.open()) if r.get('record')=='function' and r.get('verified')=='1'}
- (work/'verified.names').write_text('\n'.join(sorted(names))+'\n')
+ receipt=context/'tiers.csv'
+ names={r['function'] for r in csv.DictReader(receipt.open()) if r.get('tier')=='verified'}
+ write_if_changed(work/'verified.names',chr(10).join(sorted(names))+chr(10))
  files['verified.names']=work/'verified.names'
- (out/'reachability.json').write_text(json.dumps(dict(receipts=list(map(str,receipts)),verified_names=len(names),application_audits=a.trace),indent=2))
+ (out/'reachability.json').write_text(json.dumps(dict(receipts=[str(receipt)],verified_names=len(names),application_audits=a.trace),indent=2))
 for line in run('lsattr-libraries',['ldd','/usr/bin/lsattr']).splitlines():
  m=re.search(r'(/\S+)',line)
  if m:files[m[1].lstrip('/')]=Path(m[1])
@@ -170,8 +172,9 @@ echo "$rc" > /output/controller.rc
 /bin/busybox dmesg > /output/dmesg
 exit "$rc"
 """
+subprocess.run(['bash','-n'],input=launch,text=True,check=True)
 (out/'launch.sh').write_text(launch);print(run('memory-before-guest',['free','-g']),flush=True)
-extra=('-cpu','host,pcid=off,la57=off')
+extra=()
 if observer:extra+=('-gdb','unix:'+str(observer.path)+',server=on,wait=off')
-guest(scratch/a.run,out,context/'component-aot-fixed.bzImage',files,launch,'guest',memory_mib=2048,retire_staging=True,on_serial=serial,extra_qemu_args=extra,kernel_args='pti=off')
+guest(scratch/a.run,out,context/'aot.bzImage',files,launch,'guest',memory_mib=2048,retire_staging=True,on_serial=serial,extra_qemu_args=extra,kernel_args='pti=off')
 print('E7_TRACE_FINISHED' if a.trace else 'E7_FINISHED',json.dumps(row),flush=True)

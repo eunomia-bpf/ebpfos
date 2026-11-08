@@ -103,3 +103,21 @@ Rollback was an intentional lifecycle operation, not recovery from a naturally o
 ## Conclusion
 
 A real agent's nonconstant C change passes normal verification, is published for its workload scope, and is directly observed at its JIT entry in selected audits. The peer and original-rule controlled audits do not enter that candidate; tested application outputs remain unchanged, including after rollback. The use-case path works without W repairs or effects checks. The intended application improvement remains unestablished. The next use-case step is a more consequential workload-reached change, rather than more write-authority repair.
+
+## Current persistent-tree entry
+
+The current runner requires --tree and uses that configuration's Native build,
+compiler, generated unit make rules, provider units, SDK and compiled image.
+It no longer reads the archived AOTDEMO, VERIFIER, IMAGE or uc2 input folders.
+The retained historical config above still describes its original result;
+current artifact paths are discovered from the supplied tree.
+
+For preparation on the minimal kernel configuration, submit the existing
+run.py with --tree TREE --run current-preparation --prepare-only under
+flock TREE/.lock. The incremental runtime/measure/Makefile builds the unchanged
+scanner/controller and a reusable ext4 data fixture. Source packaging uses
+runtime.link.source_proposal. A preparation result is not guest admission,
+lsattr timing or scoped execution. The full existing workload uses the
+filesystem-capable configuration's compiled image, matching producer CPU
+defaults, and its normal source-load and scoped publisher. The shared files,
+peer, audit counts, output oracles and timing windows remain unchanged.

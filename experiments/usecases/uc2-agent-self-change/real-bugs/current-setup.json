@@ -1,0 +1,100 @@
+{
+  "repository_commit": "80a51989c659de387ee02aa55bc34d0d801f4c54",
+  "jobs": {
+    "loader_refresh": 75,
+    "normal_admission_replay": 76
+  },
+  "loader_refresh": "failed before make; absolute target not supported by tree_steps log naming",
+  "counts": {
+    "verified": 5988,
+    "trusted": 70284,
+    "native": 484,
+    "replaced_sections": 76075,
+    "mode": "jit"
+  },
+  "export_receipt": {
+    "status": "failed",
+    "failures": [
+      {
+        "batch": "batch-001",
+        "rc": 1,
+        "function": "trace_probe_cleanup",
+        "program": "entry-1904",
+        "load_error": -62,
+        "reason": "load used no CPU for 300 s",
+        "log": "/workspaces/store/trees/edit-loop-native/raw/verification-kvm/batch-001.log"
+      },
+      {
+        "batch": "batch-002",
+        "rc": 1,
+        "function": "early_init_intel",
+        "program": "entry-1375",
+        "load_error": -524,
+        "reason": "recursive call from do_clear_cpu_cap() to do_clear_cpu_cap()\nverification time 597 usec\nstack depth 96+0+96+0+80\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+        "log": "/workspaces/store/trees/edit-loop-native/raw/verification-kvm/batch-002.log"
+      },
+      {
+        "batch": "batch-004",
+        "rc": 1,
+        "function": "split_page",
+        "program": "entry-1591",
+        "load_error": -62,
+        "reason": "load used no CPU for 300 s",
+        "log": "/workspaces/store/trees/edit-loop-native/raw/verification-kvm/batch-004.log"
+      },
+      {
+        "batch": "batch-007",
+        "rc": 1,
+        "function": "bpf_fd_array_map_clear",
+        "program": "entry-464",
+        "load_error": -62,
+        "reason": "load used no CPU for 300 s",
+        "log": "/workspaces/store/trees/edit-loop-native/raw/verification-kvm/batch-007.log"
+      },
+      {
+        "batch": "batch-008",
+        "rc": 1,
+        "function": "array_map_free_internal_structs",
+        "program": "entry-2015",
+        "load_error": -62,
+        "reason": "load used no CPU for 300 s",
+        "log": "/workspaces/store/trees/edit-loop-native/raw/verification-kvm/batch-008.log"
+      }
+    ]
+  },
+  "producer_state": {
+    "repository": {
+      "commit": "aff398617d7f1bf8e8489de6a618bfcae13eff48",
+      "status": ""
+    },
+    "kernel": {
+      "commit": "8d31d67522277bf81d5c3b367432673cb9f88e15",
+      "status": ""
+    }
+  },
+  "function_pairs": 103,
+  "projected_fixes": 77,
+  "retained_fixes": 79,
+  "pair_outcomes": {
+    "both_admitted": 5,
+    "both_load_failed": 66,
+    "incomplete": 30,
+    "old_admitted_new_load_failed": 1,
+    "old_load_failed_new_admitted": 1
+  },
+  "defect_attributed_catches": 0,
+  "defect_attribution": "not established",
+  "published_or_executed_bug_versions": 0,
+  "fault": {
+    "commit": "314bd592085c0720ef519f6edbc5f41440ff78d4",
+    "rip": "native_stack_arg_at+0x79/0x1e0",
+    "callers": [
+      "native_call_arg_reg",
+      "check_native_prototype_call",
+      "check_native_function_call"
+    ],
+    "raw": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes/314bd592085c0720ef519f6edbc5f41440ff78d4/current-admission/raw/admission-serial.log.gz"
+  },
+  "raw": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes",
+  "scope": "Current-context projection and normal-admission attempts only. No bug-catching rate, complete fix admission or scope-binding result."
+}

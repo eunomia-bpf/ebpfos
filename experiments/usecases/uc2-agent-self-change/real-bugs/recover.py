@@ -9,6 +9,7 @@ import argparse
 import csv
 import gzip
 import json
+import io
 from pathlib import Path
 import subprocess
 import sys
@@ -114,6 +115,8 @@ def main():
             else:
                 outcomes.append(dict(commit=commit, stage='paired_source_unavailable'))
             (output/'current-replay.json').write_text(json.dumps(outcomes, indent=2)+chr(10))
+        if selected:
+            summarize(output, pairs, projections, outcomes)
 
 
 
@@ -260,6 +263,48 @@ def admit(tree, output, commit, projection, pairs):
     print('normal-admission controls', controls, flush=True)
     for row in rows:
         print({k:v for k,v in row.items() if k not in ['loads.csv','objects.csv']}, flush=True)
+
+
+def summarize(output, pairs, projections, outcomes):
+    """Keep every retained pair, including source/recipe/guest failures."""
+    stages = {row['commit']:row['stage'] for row in outcomes}
+    table = []
+    for pair in pairs:
+        commit, function = pair['commit'], pair['function']
+        result = output/commit/'current-admission/result.json'
+        data = json.loads(result.read_text()) if result.exists() else {}
+        row = {key:pair[key] for key in ['pair','commit','function','bug_kind']}
+        row['projection'] = projections[commit]['status']
+        row['replay'] = stages.get(commit, 'not_attempted')
+        for version in ['old','new']:
+            attempts = [attempt for observation in data.get('observations', [])
+                if observation.get('version')==version
+                for attempt in csv.DictReader(io.StringIO(observation.get('loads.csv','')))
+                if attempt['function']==function]
+            passed = sum(attempt['tier']=='verified' for attempt in attempts)
+            if attempts:
+                status = 'admitted' if passed==len(attempts) else 'partial_admission' if passed else 'load_failed'
+            else:
+                status = 'no_load_attempt' if data else row['replay']
+            row[version+'_status'] = status
+            row[version+'_load_attempts'] = len(attempts)
+            row[version+'_normal_passes'] = passed
+            row[version+'_load_errors'] = ';'.join(a['load_error'] for a in attempts)
+        old, new = row['old_status'], row['new_status']
+        row['pair_outcome'] = ('both_admitted' if old==new=='admitted' else
+            'old_load_failed_new_admitted' if old=='load_failed' and new=='admitted' else
+            'old_admitted_new_load_failed' if old=='admitted' and new=='load_failed' else
+            'both_load_failed' if old==new=='load_failed' else 'incomplete')
+        row['defect_attribution'] = 'unestablished'
+        row['raw'] = str(result.parent)
+        table.append(row)
+    stream = io.StringIO()
+    writer = csv.DictWriter(stream, list(table[0]), lineterminator=chr(10))
+    writer.writeheader();writer.writerows(table)
+    from tools.aot.outputs import write_if_changed
+    write_if_changed(output/'current-pairs.csv', stream.getvalue())
+    print('pair outcomes', {outcome:sum(r['pair_outcome']==outcome for r in table)
+          for outcome in sorted({r['pair_outcome'] for r in table})}, flush=True)
 
 
 if __name__ == '__main__':
