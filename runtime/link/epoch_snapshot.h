@@ -124,6 +124,7 @@ static inline int rt_epoch_snapshot_span(const void *payload,__UINTPTR_TYPE__ by
 static inline int rt_epoch_snapshot_overlaps(const struct rt_epoch_snapshot *snapshot,
                                             const void *payload,unsigned int bytes)
 {
+ (void)snapshot;(void)payload;(void)bytes;
  return 0;
 }
 /* Previous populations must have been enumerated and finished earlier in this

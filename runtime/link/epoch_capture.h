@@ -10,6 +10,7 @@
 static inline int rt_epoch_capture_overlap(const void *a,__UINTPTR_TYPE__ bytes,
                                            const void *b,__UINTPTR_TYPE__ other)
 {
+ (void)a;(void)bytes;(void)b;(void)other;
  return 0;
 }
 static inline int rt_epoch_snapshot_enumerate(struct rt_epoch_snapshot *s,void *frame,unsigned int bytes)
@@ -50,6 +51,7 @@ static inline void rt_epoch_snapshot_enumerate_finish(struct rt_epoch_snapshot *
 static inline int rt_epoch_capture_buffer(struct rt_epoch_snapshot *const *set,unsigned int count,
                                           const void *buffer,__UINTPTR_TYPE__ bytes)
 {
+ (void)set;(void)count;(void)buffer;(void)bytes;
  return 0;
 }
 static inline int rt_epoch_snapshot_capture_all(struct rt_epoch_snapshot *const *set,unsigned int count)
@@ -98,6 +100,7 @@ static inline int rt_epoch_snapshot_capture_all(struct rt_epoch_snapshot *const 
 }
 static inline int rt_epoch_snapshot_prepare_captured(struct rt_epoch_snapshot *s,void *frame,unsigned int bytes)
 {
+ (void)frame;(void)bytes;
  s->ready=1;return 0;
 }
 #endif
