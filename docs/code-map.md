@@ -1245,7 +1245,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Bind configured C storage geometry to its original LLVM allocations. | [static_roots.cpp](../tools/componentizer/migrate/static_roots.cpp) |
 | Host diagnostics for the BTF generator; KVM execution is recorded by RT. | [test_contained_graph.py](../tools/componentizer/migrate/test_contained_graph.py) |
 | Host checks for empty union values; execution evidence comes from RT KVM. | [test_empty_union_graph.py](../tools/componentizer/migrate/test_empty_union_graph.py) |
-| Retained source contracts must evolve with actual record layouts. | [test_layout_metadata.py](../tools/componentizer/migrate/test_layout_metadata.py) |
+| Retained source contracts and generated pointer-value migration diagnostics. | [test_layout_metadata.py](../tools/componentizer/migrate/test_layout_metadata.py) |
 | Test LLVM migration emission against real Clang BTF and native memory. | [test_version_pass.py](../tools/componentizer/migrate/test_version_pass.py) |
 | BTF-derived record migration with actual C contracts and checked domains. | [typed_migration.cpp](../tools/componentizer/migrate/typed_migration.cpp) |
 | BtfModel exposes resolved named layouts, preserving source member names. | [value_layout.h](../tools/componentizer/migrate/value_layout.h) |

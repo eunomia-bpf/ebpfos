@@ -346,24 +346,23 @@ kernel-wide layout-user discovery. Both member order and offsets follow new BTF.
 selectors from BTF for pointer-free retained values and one explicitly defaulted
 addition. Retained arrays/records with changed field order or extents are matched recursively
 and emitted as named integer-leaf assignments with offset assertions; unchanged
-representations keep whole-member copies. Its reverse checks the current added field against the declared
-default before any target write. Caller-owned storage must be disjoint and
+representations keep whole-member copies. Reverse copies retained current values.
+Caller-owned storage must be disjoint and
 stable. This is a supported narrow conversion, not arbitrary source relayout
 or object/reference discovery.
 
-`typed_migration.cpp --require-null-pointers` additionally permits an unchanged
-nested record with bitfields and pointer fields. It derives pointer width from
-each input ELF's ABI and checks complete field correspondence. Generated C
-checks every pointer for NULL before any destination write, zeros target
-padding/pointer cells, copies retained integers/arrays, and assigns bitfields
-through their actual C members. A non-null pointer returns `-ERANGE`; this
-policy supplies no reference transfer or rebasing. The reverse also requires
-the added field's current declared default. Existing pointer-free output is
-unchanged. [Exec-container KVM analysis/CSVs](../../../experiments/rt-component-runtime/binprm-layout-analysis.md)
-exercise both directions, post-cancellation source progress, a valid interior
-pointer refusal and partial-publication rollback. Planning schemas use the
-product's actual character ABI; the contract packager can require a supplied
-storage schema to match emitted BTF before creating a contract.
+`typed_migration.cpp --require-null-pointers` retains the legacy command spelling
+for nested records with bitfields and pointer fields. It derives pointer width
+from each input ELF's ABI and matches retained member shapes. Generated C copies
+unchanged pointer fields, integers and arrays, and assigns bitfields through
+their C members. Both NULL and non-NULL references keep their values in both
+directions; the caller keeps their referenced objects live and stable. This
+value copy does not rebase pointers into moved source objects. Contained-object
+rebasing remains the separate graph migration protocol. Reverse has no
+added-field default check; retaining added state across rollback and a later
+reapplication still requires generation-owned storage. The historical
+[exec-container report](../../../experiments/rt-component-runtime/binprm-layout-analysis.md)
+describes the older NULL-only policy, not the current generator.
 
 [RT's KVM analysis/CSVs](../../../experiments/rt-component-runtime/layout-analysis.md)
 compile both tools' output through the project pipeline and execute live

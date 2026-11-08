@@ -11,8 +11,8 @@ static bool identifier(const std::string &name) {
  return std::all_of(name.begin(),name.end(),[](char c){return std::isalnum(c)||c=='_';});
 }
 struct GuardedLeaf {std::string path;bool pointer,bitfield;};
-// A null pointer carries no moved address or lifetime. This policy refuses
-// every non-null field before stores; it never copies pointer bits as values.
+// Unchanged pointer fields retain the reference value, just like other retained
+// members. The caller owns the stable referenced objects through the epoch.
 static void guardedLeaves(e2::BtfModel &model,unsigned id,const std::string &path,
  std::vector<GuardedLeaf> &leaves,std::set<unsigned> seen={}) {
  id=model.resolve(id);auto *type=model.type(id);
@@ -117,7 +117,6 @@ int main(int argc,char **argv) {
    output<<" __builtin_memset(target,0,sizeof(*target));\n";
    if(guarded)for(auto &leaf:guardedCopies) {
     auto path=leaf.path.substr(1);
-    if(leaf.pointer)continue; // target memset clears every checked-null pointer.
     if(leaf.bitfield)output<<" target->"<<path<<"=source->"<<path<<";\n";
     else output<<" __builtin_memcpy(&target->"<<path<<",&source->"<<path<<",sizeof(target->"<<path<<"));\n";
    }
