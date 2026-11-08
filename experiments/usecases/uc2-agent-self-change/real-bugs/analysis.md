@@ -359,3 +359,52 @@ expected admission gain.
 ## Original wide-RMW authority on current main
 
 [W wide-RMW replay](w-rmw/analysis.md) reduces field-authority first diagnostics 5 → 3 in the complete 4,887-root class. Verified roots remain 14 → 14, newly 0 / lost 0; post-fix verifier-plus-effects admission remains 1 → 1/103, with 0 established defect-attributed old refusals. The original decoder supplies 548 function scopes with additional exact write spans; no authority or stored-value check is bypassed.
+
+## Current source recovery and replay
+
+On 2026-11-08, phobos job 72 at main 503085488f recovered the exact historical
+parent/fix changed files and patches for every retained pair: 103 roots across
+79 fixes. The fetch added objects to the existing kernel repository without
+changing its branch, index or working source. It did not recover the lost
+configured IR or the old patch-projected snapshots. These remain different
+input cohorts, and the historical results above are unchanged.
+
+The current replay entry is `recover.py --tree TREE --project --admit-commit SHA`,
+wrapped in `flock TREE/.lock` and submitted through the existing job queue.
+Recovered inputs and candidate compiler products stay under
+`TREE/inputs/real-fixes`. Each actual patch is tried in reverse, then forward,
+against the producer's current source with zero patch fuzz; offsets and all
+patch diagnostics are retained. A patch that does not apply supplies no paired
+current source and is reported as unavailable, rather than as a verifier catch.
+
+The shared `runtime.link.source_proposal` adapter replays that configuration's
+actual Kbuild frontend with a VFS overlay, then uses its existing source
+extractor and generated make stage rules. Only candidate product prefixes move;
+Native, compiler tools, native feature inputs and provider units remain shared.
+No whole-image build, private configuration tree, effects checker, trusted retry
+or new compiler/verifier/runtime rule is introduced. Both versions are loaded
+through the normal production verifier/JIT in KVM, with a retained hex_to_bin
+normal-admission control before and after. Neither bug version is attached,
+selected or invoked. This stage alone establishes no scope binding, defect
+attribution or full M9 acceptance.
+
+Job 74 (main 887c4c4d3c, kernel 8d31d67522) projected 77 of the 79 historical
+patches onto the current configured source. The ftrace and verifier fixes
+7e65a89124c1 and eaffa1495e4f did not apply completely and retain all failed
+hunk diagnostics. No partial patch is counted as a paired current input.
+
+The ring-buffer pilot compiled and packaged all three selected roots on both
+sides. Both normal-admission hex_to_bin controls passed. The old and new
+ring_buffer_iter_dropped bodies both loaded normally, preserving the earlier
+logic-bug boundary: normal verification does not distinguish this defect.
+The other two roots, rb_iter_reset and ring_buffer_iter_advance, failed normal
+loading on both sides after two or three processed instructions, respectively,
+because a loaded ring_buffer_per_cpu pointer remains nullable. Neither is a
+defect-selective catch. No pre-fix body was published or executed.
+
+This exposed a diagnostic bug in the common loader/exporter: explicitly
+verified loads did not retain the normal-attempt error/log, so their refusals
+were labelled pipeline_bug. The common loader now records every normal
+attempt; only automatic tier selection performs its existing trusted retry.
+The exporter labels those recorded failures verified_load_failed, including
+aliases of one loaded program. No admission rule or refusal is added.

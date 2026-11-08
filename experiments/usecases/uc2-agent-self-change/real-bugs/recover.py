@@ -1,0 +1,266 @@
+"""Recover and replay the retained real-fix manifest on current tree inputs.
+
+Historical parent/fix files are not the lost patch-projected configured IR.
+Optional projection uses the actual recorded patch with zero fuzz. Admission
+loads both versions normally, without attaching or invoking either one.
+Run under the owning persistent tree lock, through the existing job queue.
+"""
+import argparse
+import csv
+import gzip
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[4]
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--tree', type=Path, required=True)
+    parser.add_argument('--project', action='store_true', help='project actual patches on the current configured source')
+    parser.add_argument('--admit-all', action='store_true', help='attempt all projected fixes on the current configuration')
+    parser.add_argument('--admit-commit', help='normally load both versions of one retained fix; never execute either')
+    args = parser.parse_args()
+    output = args.tree.resolve()/'inputs/real-fixes'
+    output.mkdir(parents=True, exist_ok=True)
+    pairs = list(csv.DictReader((HERE/'pairs.csv').open()))
+    commits = list(dict.fromkeys(row['commit'] for row in pairs))
+    commands = []
+
+    def git(*arguments):
+        command = ['git', '-C', str(ROOT/'kernel'), *arguments]
+        result = subprocess.run(command, capture_output=True)
+        commands.append(dict(argv=command, returncode=result.returncode,
+                             stderr=result.stderr.decode(errors='replace')))
+        (output/'commands.json.gz').write_bytes(gzip.compress(
+            json.dumps(commands, indent=2).encode(), mtime=0))
+        return result
+
+    missing = [commit for commit in commits
+               if git('cat-file', '-e', commit+'^{commit}').returncode]
+    if missing:
+        # Fetch objects into the existing kernel repository without changing
+        # its branch, index, working source or recorded submodule pointer.
+        result = git('fetch', '--no-tags', '--no-write-fetch-head', '--depth=2',
+                     'origin', *missing)
+        print('historical object fetch returncode', result.returncode, flush=True)
+    sources, recovered = {}, []
+    for commit in commits:
+        folder = output/commit
+        folder.mkdir(exist_ok=True)
+        parent = git('rev-parse', commit+'^')
+        if parent.returncode:
+            sources[commit] = dict(status='unavailable', reason=parent.stderr.decode(errors='replace'))
+            continue
+        parent = parent.stdout.decode().strip()
+        patch = git('diff', '--binary', parent, commit)
+        names = git('diff', '--name-only', '-z', parent, commit)
+        if patch.returncode or names.returncode:
+            sources[commit] = dict(status='unavailable', reason='git diff failed')
+            continue
+        (folder/'change.patch.gz').write_bytes(gzip.compress(patch.stdout, mtime=0))
+        files = []
+        for encoded in names.stdout.split(bytes([0])):
+            if not encoded:
+                continue
+            name = encoded.decode()
+            versions = {}
+            for label, revision in [('old', parent), ('new', commit)]:
+                result = git('show', revision+':'+name)
+                if result.returncode:
+                    versions[label] = dict(status='absent', returncode=result.returncode)
+                    continue
+                target = folder/label/(name+'.gz')
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(gzip.compress(result.stdout, mtime=0))
+                versions[label] = dict(status='recovered', file=str(target), bytes=len(result.stdout))
+            files.append(dict(path=name, **versions))
+        sources[commit] = dict(status='recovered', parent=parent, files=files)
+        print('recovered', commit, len(files), 'changed paths', flush=True)
+    for pair in pairs:
+        source = sources[pair['commit']]
+        recovered.append(dict(pair=int(pair['pair']), commit=pair['commit'],
+            function=pair['function'], bug_kind=pair['bug_kind'],
+            historical_source_status=source['status'],
+            historical_parent=source.get('parent'),
+            archived_source_applicability=pair['source_applicability'],
+            archived_source_footprint_complete=pair['source_footprint_complete'],
+            archived_root_directly_changed=pair['root_directly_changed']))
+    result = dict(input_kind='historical parent/fix changed files from git',
+        archived_configured_IR_recovered=False, pairs=recovered, commits=sources,
+        function_pairs=len(pairs), recovered_function_pairs=sum(
+            row['historical_source_status']=='recovered' for row in recovered),
+        limits='No compile, static-admission, bug-catch, binding or execution result. '
+               'Changed files do not supply configured headers, selected holder '
+               'roots outside the patch, or the lost archived projection.')
+    (output/'recovery.json').write_text(json.dumps(result, indent=2)+chr(10))
+    print(json.dumps({key:result[key] for key in
+        ['function_pairs','recovered_function_pairs','archived_configured_IR_recovered']}))
+    if args.project or args.admit_commit or args.admit_all:
+        projections = project(args.tree.resolve(), output, result)
+        selected = commits if args.admit_all else [next(c for c in commits if c.startswith(args.admit_commit))] if args.admit_commit else []
+        outcomes = []
+        for commit in selected:
+            if projections[commit]['status']=='projected':
+                try:
+                    admit(args.tree.resolve(), output, commit, projections[commit], recovered)
+                    outcomes.append(dict(commit=commit, stage='completed'))
+                except Exception as error:
+                    outcomes.append(dict(commit=commit, stage='replay_failed', error=str(error)))
+            else:
+                outcomes.append(dict(commit=commit, stage='paired_source_unavailable'))
+            (output/'current-replay.json').write_text(json.dumps(outcomes, indent=2)+chr(10))
+
+
+
+def project(tree, output, recovery):
+    from tools.aot.outputs import write_if_changed, publish
+    # tree/kernel is the producer's materialized source, not a git checkout.
+    kernel = json.loads((tree/'sync.json').read_text())['head']
+    records = {}
+    for commit, historical in recovery['commits'].items():
+        folder = output/commit/'projection'
+        folder.mkdir(exist_ok=True)
+        record = folder/'projection.json'
+        previous = json.loads(record.read_text()) if record.exists() else {}
+        if previous.get('kernel') == kernel:
+            records[commit] = previous
+            continue
+        patch = output/commit/'change.patch'
+        write_if_changed(patch, gzip.decompress((output/commit/'change.patch.gz').read_bytes()).decode())
+        baseline = folder/'baseline'
+        baseline.mkdir(exist_ok=True)
+        files = [row['path'] for row in historical.get('files', [])]
+        for name in files:
+            original = tree/'kernel'/name
+            if original.is_file():
+                target = baseline/name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                publish(original, target)
+        attempts, direction = [], None
+        for mode in ['reverse', 'forward']:
+            argv = ['patch', '-p1', '--batch', '--fuzz=0', '--no-backup-if-mismatch',
+                    '--reverse' if mode=='reverse' else '--forward', '-i', str(patch)]
+            probe = subprocess.run([*argv, '--dry-run'], cwd=baseline, capture_output=True, text=True)
+            attempts.append(dict(direction=mode, returncode=probe.returncode,
+                                 stdout=probe.stdout, stderr=probe.stderr))
+            if probe.returncode == 0:
+                direction = mode
+                for version in ['old', 'new']:
+                    destination = folder/version
+                    destination.mkdir(exist_ok=True)
+                    for name in files:
+                        original = baseline/name
+                        if original.is_file():
+                            target = destination/name
+                            target.parent.mkdir(parents=True, exist_ok=True)
+                            publish(original, target)
+                destination = folder/('old' if mode=='reverse' else 'new')
+                applied = subprocess.run(argv, cwd=destination, capture_output=True, text=True)
+                attempts.append(dict(direction=mode, applied=True, returncode=applied.returncode,
+                                     stdout=applied.stdout, stderr=applied.stderr))
+                if applied.returncode:
+                    direction = None
+                break
+        current = dict(kernel=kernel, direction=direction, files=files, attempts=attempts,
+                       status='projected' if direction else 'patch_did_not_apply')
+        write_if_changed(record, json.dumps(current, indent=2)+chr(10))
+        records[commit] = current
+    write_if_changed(output/'projections.json', json.dumps(records, indent=2)+chr(10))
+    print('current-context projections', sum(r['status']=='projected' for r in records.values()),
+          'of', len(records), 'fixes', flush=True)
+    return records
+
+
+def admit(tree, output, commit, projection, pairs):
+    from runtime.link.source_proposal import prepare as compile_proposal
+    from runtime.link.image import prepare
+    from tools.kvm_guest import guest
+    folder = output/commit/'current-admission'
+    folder.mkdir(exist_ok=True)
+    functions = [r['function'] for r in pairs if r['commit']==commit]
+    rows, files, launch = [], {'image-export':tree/'inputs/exporter/image_export'}, []
+    for version in ['old', 'new']:
+        roots = []
+        for name in projection['files']:
+            if not name.endswith('.c'):
+                continue
+            path = Path(name)
+            recipe = path.parent/('.'+path.with_suffix('.o').name+'.cmd')
+            label = version+'-'+str(len(rows))
+            work = folder/label
+            work.mkdir(exist_ok=True)
+            row = dict(commit=commit, version=version, source=name, functions=functions)
+            rows.append(row)
+            overlay = work/'source-overlay.json'
+            from tools.aot.outputs import write_if_changed
+            write_if_changed(overlay, json.dumps(dict(version=0, roots=[dict(type='file',
+                name=str(tree/'kernel'/changed), **{'external-contents':str(output/commit/'projection'/version/changed),
+                'use-external-name':False}) for changed in projection['files']
+                if (output/commit/'projection'/version/changed).is_file()])))
+            try:
+                entries = compile_proposal(tree, recipe, functions, work, overlay=overlay)
+                entries = [{**entry, 'tier':'verified'} for entry in entries]
+                prepare(entries, work/'package')
+                row.update(stage='packaged', targets=[entry['target'] for entry in entries])
+                roots.extend(row['targets'])
+                if entries:
+                    for artifact in (work/'package').iterdir():
+                        if artifact.is_file():
+                            files[label+'/'+artifact.name] = artifact
+                    launch += ['cd /'+label,
+                        '/image-export image.tsv /output/'+label+' > /output/'+label+'.stdout 2> /output/'+label+'.stderr',
+                        'echo $? > /output/'+label+'.rc']
+                    row['guest_label'] = label
+            except Exception as error:
+                row.update(stage='compile_or_package_failed', error=str(error))
+        rows.append(dict(version=version, selected_roots=sorted(set(roots)),
+                         roots_not_packaged=sorted(set(functions)-set(roots))))
+    # Load an actual producer control before and after the matrix. No
+    # candidate is attached or called by this guest.
+    entries = json.loads((tree/'inputs/prepared/entries.json').read_text())
+    control = next(entry for entry in entries if entry['target']=='hex_to_bin')
+    prepare([{**control, 'tier':'verified'}], folder/'control')
+    for artifact in (folder/'control').iterdir():
+        if artifact.is_file():files['control/'+artifact.name] = artifact
+    def positive(label):
+        return ['cd /control', '/image-export image.tsv /output/'+label+
+                ' > /output/'+label+'.stdout 2> /output/'+label+'.stderr',
+                'echo $? > /output/'+label+'.rc']
+    script = chr(10).join(['set +e', *positive('control-before'), *launch,
+                            *positive('control-after'), 'echo COMPLETE > /output/complete', ''])
+    subprocess.run(['bash', '-n'], input=script, text=True, check=True)
+    (folder/'launch.sh').write_text(script)
+    guest(folder/'staging', folder/'raw', tree/'inputs/native.bzImage', files, script,
+          'admission', memory_mib=2048, retire_staging=True)
+    raw = folder/'raw/admission'
+    for row in rows:
+        if 'guest_label' not in row:continue
+        label = row['guest_label']
+        row['export_rc'] = int(gzip.decompress((raw/(label+'.rc.gz')).read_bytes()).decode())
+        for suffix in ['loads.csv','objects.csv']:
+            path = raw/(label+'/'+suffix+'.gz')
+            if path.exists():row[suffix] = gzip.decompress(path.read_bytes()).decode()
+    controls = {label:int(gzip.decompress((raw/(label+'.rc.gz')).read_bytes()).decode())
+                for label in ['control-before','control-after']}
+    result = dict(commit=commit, functions=functions, projection=projection,
+        repository_commit=subprocess.check_output(['git','-C',ROOT,'rev-parse','HEAD'],text=True).strip(),
+        observations=rows, controls=controls,
+        counts=json.loads((tree/'inputs/counts.json').read_text()),
+        export_receipt=json.loads((tree/'inputs/export/receipt.json').read_text()),
+        producer_state=json.loads((tree/'raw/source-state.json').read_text()),
+        published_or_executed_bug_versions=0,
+        scope='Current-context projection; normal verifier loads only. '
+              'No defect attribution, scope binding, execution or rollback claim.')
+    (folder/'result.json').write_text(json.dumps(result, indent=2)+chr(10))
+    print('normal-admission controls', controls, flush=True)
+    for row in rows:
+        print({k:v for k,v in row.items() if k not in ['loads.csv','objects.csv']}, flush=True)
+
+
+if __name__ == '__main__':
+    main()

@@ -9,7 +9,8 @@
     "experiments/aot/liveaot/current-rungs/phobos-aot-entry-receipt.json",
     "experiments/aot/liveaot/current-rungs/phobos-aot-view-receipt.json",
     "experiments/aot/liveaot/current-rungs/phobos-rung1-a-receipt.json",
-    "experiments/aot/liveaot/current-rungs/phobos-rung1-b-receipt.json"
+    "experiments/aot/liveaot/current-rungs/phobos-rung1-b-receipt.json",
+    "experiments/usecases/uc1-specialized/codegen/e1-support/current-receipt.json"
   ],
   "runs_compiler_or_guest": false,
   "rules_boundary": {

@@ -113,7 +113,7 @@ static int prepare_program(struct bpf_program *program,
   if (!object->loading->verification) return -ENOMEM;
  }
  object->loading = entry;
- if (entry->automatic) object->log[0] = 0;
+ if (entry->automatic || entry->tier == BPF_PROG_TIER_VERIFIED) object->log[0] = 0;
  /* Trusted function entries need no tracing trampoline. Publication still
   * checks the actual native prototype and execution context through L1/L6. */
  if (entry->tier == BPF_PROG_TIER_TRUSTED &&
@@ -440,7 +440,7 @@ static int load_object_attempt(struct object *object)
                        (entry->tier == BPF_PROG_TIER_TRUSTED ? BPF_F_TRUSTED_KERNEL : 0));
   /* One reusable buffer bounds memory independently of image size. Preserve
    * each rejected program's raw log before reopening the object for retry. */
-  if (entry->automatic) {
+  if (entry->automatic || entry->tier == BPF_PROG_TIER_VERIFIED) {
    bpf_program__set_log_buf(program, object->log, 4U * 1024U * 1024U);
    /* Stats plus unconditional diagnostics retain scope uses and failures
     * without an instruction trace that can overflow on a successful proof. */
@@ -556,16 +556,20 @@ static int load_object(struct object *object)
   object->load_error = 0;
   rc = load_object_attempt(object);
   struct entry *failed = object->loading;
-  if (!rc || !failed || !failed->automatic || failed->tier != BPF_PROG_TIER_VERIFIED)
+  if (!rc || !failed || failed->tier != BPF_PROG_TIER_VERIFIED)
    break;
+  /* Every normal attempt retains its actual failure and diagnostic.
+   * Automatic tier selection alone determines whether a retry follows. */
+  failed->verified_error = rc;
+  failed->rejection_log_level = 4;
+  free(failed->rejection);
+  failed->rejection = strdup(*object->log ? object->log : strerror(-rc));
+  if (!failed->rejection) {rc = -ENOMEM;break;}
+  if (!failed->automatic) break;
   /* A failed automatic program-load attempt receives the privileged retry.
    * An errno whitelist cannot distinguish verifier refusal from other load
    * failures. Preserve the real first error; the trusted loader/JIT decides
    * whether the same compiled program can load without the safety proof. */
-  failed->verified_error = rc;
-  failed->rejection_log_level = 4;
-  failed->rejection = strdup(*object->log ? object->log : strerror(-rc));
-  if (!failed->rejection) {rc = -ENOMEM;break;}
   if (rejection_log_level != 4) {
    /* The first load owns the tier verdict. A second normal load records
     * only this rejected entry's rotating instruction tail; even ENOSPC

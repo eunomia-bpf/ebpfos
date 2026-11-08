@@ -38,3 +38,22 @@ The native support build is slightly faster in every getpid/stat pair here, whil
 This shared host is noisy. The export overlapped the first portion of this matrix, and other lanes were active; changing host contention prevents a precise causal overhead estimate. Per-boot ratios and their range describe the observation; small gaps are not final quiet-host magnitudes. Byte/identity/child-status oracles belong to the unchanged workloads, not the support implementation. A positive gap is an observed combined-build difference, not an isolated causal cost or an explanation of AOT cost. No AOT body, scoped policy or specialization is attached in these controls. Consequently this result cannot establish that per-process specialization beats stock. E4 supplies separate, verified scoped-policy evidence; it is not combined numerically with this cohort. The next decisive measurements remain the matched AOT arm and the same-input frame ablation, followed by E2 automatic whole-chain specialization.
 
 The common frame export's batch003 again exceeded its existing1200s guest timeout. A live inspection found active loads at sha256_blocks_generic and later crc32_be, with guest PCs in verifier-state cleanup, allocation and symbol lookup. It establishes admission/export work as a setup bottleneck, not a cause of workload runtime. The earlier three completed batches remain usable. Remaining wall time cannot be estimated reliably from the stalled batch; use the existing census export's smaller uniform batches on the unchanged common BPF inputs next, retaining the same kernel, automatic normal/trusted path and timeout. Do not replace missing exports with native fallback or report an incomplete image as whole AOT.
+
+## Current compiled-image replay, 2026-11-08
+
+Job 71 ran the six available retained E1 workloads on matching Native and compiled images from the persistent minimal kernel build. The runtime has no policy attached. The producer was job 56 at aff398617d, kernel 8d31d67522; the workload runner was main 6601a3aa29. Image counts are 5988 verified, 70284 trusted and 484 native. The joined export retains five per-object failures (recorded in current-receipt.json); those functions stay native.
+
+Five alternating boot pairs produced 30 matching workload outputs and 60 nonempty timings in 39.044 seconds of function-check time. Existing workload result/identity checks were unchanged. BusyBox wall/user/system measurements retain their 0.01-second source resolution; conversion to nanoseconds does not increase precision. The five low-level cases use their existing elapsed nanosecond clock and operation counts.
+
+| Workload / primary metric | Paired compiled/Native median | Range | Compiled slower pairs |
+|---|---:|---:|---:|
+| busybox-batch256 / wall | 1.2609 | [1.2000, 1.8750] | 5/5 |
+| file-read / latency | 1.1745 | [1.0077, 1.3251] | 5/5 |
+| file-stat / latency | 1.1265 | [1.0346, 1.1275] | 5/5 |
+| file-write / latency | 1.0242 | [1.0203, 1.1430] | 5/5 |
+| fork-syscall-cost / latency | 1.7407 | [1.4115, 2.1234] | 5/5 |
+| syscall-cost / latency | 1.0351 | [0.8190, 1.2080] | 3/5 |
+
+current-results.csv contains every sample; current-summary.csv contains group statistics; current-paired.csv contains paired ratios. The exact workload configuration is experiments/aot/liveaot/current-rungs/phobos.json (performance). Raw data is /workspaces/store/trees/edit-loop-native/raw/e1-current-timed-20261108.
+
+This replay establishes the current Native/compiled performance baseline, with shared-host spread. It does not rerun the historical stock/support-native comparison above: those two control images and the two lmbench binaries are unavailable here. It does not isolate support-feature overhead, identify which tier ran each workload path, or establish a specialization speedup. The historical CSVs remain the original stock/support cohort.

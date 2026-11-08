@@ -24,7 +24,10 @@ arm from its own cycle.
 Each workload has a simple `name` and an `argv` array. Output is compared
 byte for byte by default. For timed CSV output, `stable_csv_columns` names
 the result columns to compare and `elapsed_column` names the nanosecond
-column. Optional `operations` and `unit` describe that measurement window.
+column. `elapsed_unit` defaults to nanoseconds; seconds, milliseconds and
+microseconds are converted from decimal text into the nanosecond output column.
+This preserves the source timer's precision: a two-decimal seconds record still
+has 10 ms resolution. Optional `operations` and `unit` describe that measurement window.
 `timing_csv` can name a separate file under `/output`, keeping the complete
 workload output available for comparison. For a CSV with a header,
 `elapsed_field` selects its nanosecond field instead of `elapsed_column`.

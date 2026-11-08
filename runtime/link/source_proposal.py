@@ -1,0 +1,79 @@
+"""Build proposed C with the persistent configuration's existing unit rules.
+
+Only candidate products live below ``out`` in the same configuration tree.
+Native, compiler tools, stage recipes and provider units remain shared. This
+adapter neither rebuilds the image nor makes an admission decision.
+"""
+import csv
+import json
+from pathlib import Path
+import shlex
+import subprocess
+import sys
+
+from tools.aot.outputs import point, write_if_changed
+from tools.componentizer.native_set.compile_original_unit import frontend_command
+from runtime.native.native_entries import source_type_command
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def prepare(tree, recipe, functions, out, *, source=None, overlay=None):
+    tree, out = Path(tree).resolve(), Path(out).resolve()
+    build, compiler, inputs = tree/'build', tree/'compiler', tree/'inputs'
+    out.mkdir(parents=True, exist_ok=True)
+    extracted, compiled = out/'extracted', out/'compiled'
+    extracted.mkdir(exist_ok=True)
+    compiled.mkdir(exist_ok=True)
+    frontend = out/'source.bc'
+    argv = frontend_command(build, Path(recipe), frontend, source=source)
+    argv = source_type_command(argv, functions, inputs/'source-declarations.so', out)
+    if overlay is not None:
+        argv += ['-ivfsoverlay', str(Path(overlay).resolve())]
+    definition = out/'proposal.json'
+    write_if_changed(definition, json.dumps(dict(recipe=str(recipe), functions=functions,
+        source=str(source), overlay=str(overlay), frontend=list(map(str, argv))))+chr(10))
+    makefile = out/'proposal.mk'
+    dependencies = [definition, build/recipe, inputs/'source-declarations.so',
+                    inputs/'native.vmlinux', Path(__file__).resolve()]
+    if source is not None:
+        dependencies.append(Path(source).resolve())
+    if overlay is not None:
+        dependencies.append(Path(overlay).resolve())
+        mapping = json.loads(Path(overlay).read_text())
+        dependencies += [Path(row['external-contents']) for row in mapping['roots']]
+    rules = [str(frontend)+': '+' '.join(map(str, dependencies)),
+             chr(9)+'cd '+shlex.quote(str(build))+' && '+shlex.join(list(map(str, argv))),
+             str(extracted/'functions-0.tsv')+': '+str(frontend)+' '+str(compiler/'units')+' '+str(definition),
+             chr(9)+shlex.join([str(compiler/'units'), '--input', str(frontend),
+                 '--out', str(extracted), '--native-pointer-results',
+                 '--select-function='+','.join(functions)]), '']
+    # Reuse the producer's generated pass groups and all dependency edges.
+    # Rebase only their candidate input/output prefixes, leaving compiler,
+    # Native features and the actual stage recipe inputs on the shared tree.
+    shared = (tree/'units/stages.mk').read_text()
+    shared = shared.replace('$(T)/src/', str(extracted)+'/').replace(
+        '$(T)/units/', str(compiled)+'/')
+    for recipe_file in (tree/'units').glob('*.recipe.json'):
+        point(compiled/recipe_file.name, recipe_file)
+    write_if_changed(makefile, chr(10).join(rules)+shared)
+    command = ['make', '-f', str(makefile), 'T='+str(tree), 'C='+str(compiler),
+        'NATIVE='+str(inputs/'native.vmlinux'), 'PYTHON='+sys.executable,
+        'FEATURES='+str(inputs/'feature-bits.tsv')]
+    def make(targets, name):
+        with (out/(name+'.log')).open('w') as log:
+            subprocess.run([*command, *map(str, targets)], cwd=ROOT,
+                           stdout=log, stderr=subprocess.STDOUT, check=True)
+    make([extracted/'functions-0.tsv'], 'frontend')
+    rows = list(csv.DictReader((extracted/'functions-0.tsv').open(), delimiter=chr(9)))
+    make([compiled/row['id']/'result.json' for row in rows], 'lower')
+    results = [dict(json.loads((compiled/row['id']/'result.json').read_text()),
+                    function=row['function']) for row in rows]
+    write_if_changed(compiled/'compilation.json', json.dumps(results, indent=2)+chr(10))
+    from tools.aot.census import prepare as prepare_census
+    prepare_census(compiled, inputs/'native.o', out/'prepared',
+                   compiler/'census-unit', compiler/'bpf-codegen',
+                   providers=inputs/'prepared/source-providers.json',
+                   native_symbols=inputs/'native-callable-symbols.txt',
+                   selection=set(functions))
+    return json.loads((out/'prepared/entries.json').read_text())

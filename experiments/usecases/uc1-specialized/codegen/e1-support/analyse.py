@@ -39,7 +39,7 @@ def main():
             for case in config['workloads']:
                 name = case['name']
                 measurements = []
-                if 'elapsed_column' in case:
+                if 'elapsed_column' in case and 'timing_csv' not in case:
                     row = next(csv.reader(read(name+'.stdout').splitlines()))
                     measurements.append(('latency', int(row[3])/case['operations'], 'ns/op'))
                 else:

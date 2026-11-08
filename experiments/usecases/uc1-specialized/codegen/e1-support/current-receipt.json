@@ -1,0 +1,291 @@
+{
+  "producer": "pytest:function_check",
+  "nodeid": "tools/aot/test_rung.py::test_native_aot_performance_baseline",
+  "timestamp": "2026-11-08T17:41:13.436219+00:00",
+  "observations": [
+    {
+      "kind": "guest",
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/e1-current-timed-20261108/aot/performance",
+      "label": "00-native",
+      "input_use": "retained",
+      "version": "Linux version 7.1.8 (ebpfos@ebpfos) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT 1970-01-01 00:00:00 +0000"
+    },
+    {
+      "kind": "guest",
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/e1-current-timed-20261108/aot/performance",
+      "label": "00-aot",
+      "input_use": "retained",
+      "version": "Linux version 7.1.8 (ebpfos@ebpfos) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT 1970-01-01 00:00:00 +0000"
+    },
+    {
+      "kind": "guest",
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/e1-current-timed-20261108/aot/performance",
+      "label": "01-aot",
+      "input_use": "retained",
+      "version": "Linux version 7.1.8 (ebpfos@ebpfos) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT 1970-01-01 00:00:00 +0000"
+    },
+    {
+      "kind": "guest",
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/e1-current-timed-20261108/aot/performance",
+      "label": "01-native",
+      "input_use": "retained",
+      "version": "Linux version 7.1.8 (ebpfos@ebpfos) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT 1970-01-01 00:00:00 +0000"
+    },
+    {
+      "kind": "guest",
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/e1-current-timed-20261108/aot/performance",
+      "label": "02-native",
+      "input_use": "retained",
+      "version": "Linux version 7.1.8 (ebpfos@ebpfos) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT 1970-01-01 00:00:00 +0000"
+    },
+    {
+      "kind": "guest",
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/e1-current-timed-20261108/aot/performance",
+      "label": "02-aot",
+      "input_use": "retained",
+      "version": "Linux version 7.1.8 (ebpfos@ebpfos) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT 1970-01-01 00:00:00 +0000"
+    },
+    {
+      "kind": "guest",
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/e1-current-timed-20261108/aot/performance",
+      "label": "03-aot",
+      "input_use": "retained",
+      "version": "Linux version 7.1.8 (ebpfos@ebpfos) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT 1970-01-01 00:00:00 +0000"
+    },
+    {
+      "kind": "guest",
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/e1-current-timed-20261108/aot/performance",
+      "label": "03-native",
+      "input_use": "retained",
+      "version": "Linux version 7.1.8 (ebpfos@ebpfos) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT 1970-01-01 00:00:00 +0000"
+    },
+    {
+      "kind": "guest",
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/e1-current-timed-20261108/aot/performance",
+      "label": "04-native",
+      "input_use": "retained",
+      "version": "Linux version 7.1.8 (ebpfos@ebpfos) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT 1970-01-01 00:00:00 +0000"
+    },
+    {
+      "kind": "guest",
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/e1-current-timed-20261108/aot/performance",
+      "label": "04-aot",
+      "input_use": "retained",
+      "version": "Linux version 7.1.8 (ebpfos@ebpfos) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT 1970-01-01 00:00:00 +0000"
+    },
+    {
+      "kind": "image-cohort",
+      "counts": {
+        "verified": 5988,
+        "trusted": 70284,
+        "native": 484,
+        "replaced_sections": 76075,
+        "mode": "jit"
+      },
+      "export_receipt": {
+        "status": "failed",
+        "failures": [
+          {
+            "batch": "batch-001",
+            "rc": 1,
+            "function": "trace_probe_cleanup",
+            "program": "entry-1904",
+            "load_error": -62,
+            "reason": "load used no CPU for 300 s",
+            "log": "/workspaces/store/trees/edit-loop-native/raw/verification-kvm/batch-001.log"
+          },
+          {
+            "batch": "batch-002",
+            "rc": 1,
+            "function": "early_init_intel",
+            "program": "entry-1375",
+            "load_error": -524,
+            "reason": "recursive call from do_clear_cpu_cap() to do_clear_cpu_cap()\nverification time 597 usec\nstack depth 96+0+96+0+80\nprocessed 0 insns (limit 32000000) max_states_per_insn 0 total_states 0 peak_states 0 mark_read 0\n",
+            "log": "/workspaces/store/trees/edit-loop-native/raw/verification-kvm/batch-002.log"
+          },
+          {
+            "batch": "batch-004",
+            "rc": 1,
+            "function": "split_page",
+            "program": "entry-1591",
+            "load_error": -62,
+            "reason": "load used no CPU for 300 s",
+            "log": "/workspaces/store/trees/edit-loop-native/raw/verification-kvm/batch-004.log"
+          },
+          {
+            "batch": "batch-007",
+            "rc": 1,
+            "function": "bpf_fd_array_map_clear",
+            "program": "entry-464",
+            "load_error": -62,
+            "reason": "load used no CPU for 300 s",
+            "log": "/workspaces/store/trees/edit-loop-native/raw/verification-kvm/batch-007.log"
+          },
+          {
+            "batch": "batch-008",
+            "rc": 1,
+            "function": "array_map_free_internal_structs",
+            "program": "entry-2015",
+            "load_error": -62,
+            "reason": "load used no CPU for 300 s",
+            "log": "/workspaces/store/trees/edit-loop-native/raw/verification-kvm/batch-008.log"
+          }
+        ]
+      },
+      "producer_state": {
+        "repository": {
+          "commit": "aff398617d7f1bf8e8489de6a618bfcae13eff48",
+          "status": ""
+        },
+        "kernel": {
+          "commit": "8d31d67522277bf81d5c3b367432673cb9f88e15",
+          "status": ""
+        }
+      },
+      "producer_job": 56,
+      "function_check_job": 71,
+      "matched_workload_pairs": 30,
+      "timing_rows": 60,
+      "busybox_timer_resolution_seconds": 0.01
+    }
+  ],
+  "phases": [
+    {
+      "when": "setup",
+      "outcome": "passed",
+      "seconds": 0.0018183349748142064,
+      "failure": ""
+    },
+    {
+      "when": "call",
+      "outcome": "passed",
+      "seconds": 39.041432269033976,
+      "failure": ""
+    },
+    {
+      "when": "teardown",
+      "outcome": "passed",
+      "seconds": 0.00014737900346517563,
+      "failure": ""
+    }
+  ],
+  "images": [
+    {
+      "kind": "guest",
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/e1-current-timed-20261108/aot/performance",
+      "label": "00-native",
+      "input_use": "retained",
+      "version": "Linux version 7.1.8 (ebpfos@ebpfos) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT 1970-01-01 00:00:00 +0000",
+      "kernel_commit": "8d31d67522277bf81d5c3b367432673cb9f88e15"
+    },
+    {
+      "kind": "guest",
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/e1-current-timed-20261108/aot/performance",
+      "label": "00-aot",
+      "input_use": "retained",
+      "version": "Linux version 7.1.8 (ebpfos@ebpfos) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT 1970-01-01 00:00:00 +0000",
+      "kernel_commit": "8d31d67522277bf81d5c3b367432673cb9f88e15"
+    },
+    {
+      "kind": "guest",
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/e1-current-timed-20261108/aot/performance",
+      "label": "01-aot",
+      "input_use": "retained",
+      "version": "Linux version 7.1.8 (ebpfos@ebpfos) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT 1970-01-01 00:00:00 +0000",
+      "kernel_commit": "8d31d67522277bf81d5c3b367432673cb9f88e15"
+    },
+    {
+      "kind": "guest",
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/e1-current-timed-20261108/aot/performance",
+      "label": "01-native",
+      "input_use": "retained",
+      "version": "Linux version 7.1.8 (ebpfos@ebpfos) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT 1970-01-01 00:00:00 +0000",
+      "kernel_commit": "8d31d67522277bf81d5c3b367432673cb9f88e15"
+    },
+    {
+      "kind": "guest",
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/e1-current-timed-20261108/aot/performance",
+      "label": "02-native",
+      "input_use": "retained",
+      "version": "Linux version 7.1.8 (ebpfos@ebpfos) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT 1970-01-01 00:00:00 +0000",
+      "kernel_commit": "8d31d67522277bf81d5c3b367432673cb9f88e15"
+    },
+    {
+      "kind": "guest",
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/e1-current-timed-20261108/aot/performance",
+      "label": "02-aot",
+      "input_use": "retained",
+      "version": "Linux version 7.1.8 (ebpfos@ebpfos) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT 1970-01-01 00:00:00 +0000",
+      "kernel_commit": "8d31d67522277bf81d5c3b367432673cb9f88e15"
+    },
+    {
+      "kind": "guest",
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/e1-current-timed-20261108/aot/performance",
+      "label": "03-aot",
+      "input_use": "retained",
+      "version": "Linux version 7.1.8 (ebpfos@ebpfos) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT 1970-01-01 00:00:00 +0000",
+      "kernel_commit": "8d31d67522277bf81d5c3b367432673cb9f88e15"
+    },
+    {
+      "kind": "guest",
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/e1-current-timed-20261108/aot/performance",
+      "label": "03-native",
+      "input_use": "retained",
+      "version": "Linux version 7.1.8 (ebpfos@ebpfos) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT 1970-01-01 00:00:00 +0000",
+      "kernel_commit": "8d31d67522277bf81d5c3b367432673cb9f88e15"
+    },
+    {
+      "kind": "guest",
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/e1-current-timed-20261108/aot/performance",
+      "label": "04-native",
+      "input_use": "retained",
+      "version": "Linux version 7.1.8 (ebpfos@ebpfos) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT 1970-01-01 00:00:00 +0000",
+      "kernel_commit": "8d31d67522277bf81d5c3b367432673cb9f88e15"
+    },
+    {
+      "kind": "guest",
+      "image": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+      "raw": "/workspaces/store/trees/edit-loop-native/raw/e1-current-timed-20261108/aot/performance",
+      "label": "04-aot",
+      "input_use": "retained",
+      "version": "Linux version 7.1.8 (ebpfos@ebpfos) (Ubuntu clang version 18.1.3 (1ubuntu1), Ubuntu LLD 18.1.3) #1 SMP PREEMPT 1970-01-01 00:00:00 +0000",
+      "kernel_commit": "8d31d67522277bf81d5c3b367432673cb9f88e15"
+    }
+  ],
+  "event_journal": "/workspaces/repository/results/function-checks/2026-11-08T174113.436219+0000/tools%2Faot%2Ftest_rung.py%3A%3Atest_native_aot_performance_baseline.jsonl",
+  "repository": {
+    "commit": "6601a3aa29d8e7452fdeb66d31cd8305614c350f",
+    "drafts": ""
+  },
+  "seconds": 39.043988265970256,
+  "repository_end": {
+    "commit": "6601a3aa29d8e7452fdeb66d31cd8305614c350f",
+    "drafts": ""
+  },
+  "outcome": "passed",
+  "first_failure": "",
+  "input_use": "retained",
+  "raw": "/workspaces/store/trees/edit-loop-native/raw/e1-current-timed-20261108",
+  "canonical": true,
+  "cohort": "Phobos minimal configuration; matching Native and compiled images from job 56",
+  "scope": "Six retained E1 workloads, five alternating Native/compiled boot pairs, 30 output comparisons and 60 nonempty timings. BusyBox wall timer resolution 10 ms. Stock/support-native cost and lmbench remain unmeasured; no per-path tier attribution or specialization claim."
+}

@@ -34,6 +34,7 @@ than a second source of module ownership.
 | Resolve source sections and native placement | [tools/componentizer/sections/pass.cpp](../tools/componentizer/sections/pass.cpp) |
 | Prepare component entry holders and prototypes | [tools/componentizer/component_link/entry_plan.cpp](../tools/componentizer/component_link/entry_plan.cpp) |
 | Find changed-type users for layout migration | [tools/componentizer/migrate/layout_users.cpp](../tools/componentizer/migrate/layout_users.cpp) |
+| Compile proposed C against the current configured build and shared unit make rules | [runtime/link/source_proposal.py](../runtime/link/source_proposal.py); reuses the producer compiler, stage recipes and provider units. |
 | Package source components for loading | [runtime/link/image.py](../runtime/link/image.py) |
 | Share compiler commands and backend outcomes | [runtime/link/pipeline.py](../runtime/link/pipeline.py) |
 | Open component versions and publish entry links | [runtime/link/component_version.py](../runtime/link/component_version.py) |
@@ -47,6 +48,7 @@ than a second source of module ownership.
 | Run native/AOT workload comparisons | [tools/eval/whole_image/image_workloads.py](../tools/eval/whole_image/image_workloads.py) |
 | Admit keyed builds through Pueue and retain completion receipts | [tools/jobs](../tools/jobs/) |
 | Run the declared measurement pipeline | [tools/eval/measure.py](../tools/eval/measure.py); consumes the measurement recipe produced by the make tree. |
+| Recover and project historical real-fix inputs, then replay normal admission without execution | [recover.py](../experiments/usecases/uc2-agent-self-change/real-bugs/recover.py); uses the retained 103-pair manifest and the current persistent tree. |
 | Generate function results from TEST/MEASURE receipts and use-case summaries from committed experiment records | [tools/eval/function_table.py](../tools/eval/function_table.py), [tools/eval/function_receipts.py](../tools/eval/function_receipts.py) |
 | Build QEMU commands, transport guest inputs and collect KVM output | [tools/kvm_guest/](../tools/kvm_guest/), with shared commands in `command.py` |
 | Generate the BTF publication module and selected Source from the persistent configuration tree | [prepare.py](../experiments/v-linking/l9/module-storage/prepare.py) |
