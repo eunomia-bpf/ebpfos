@@ -105,6 +105,12 @@ them after forward stores. Ordinary and grouped capture back up those cells;
 restore undoes both payload and state changes after a cancelled transaction.
 The caller supplies disjoint live cells and backup storage, along with complete
 owned-type users. No allocator discovery or ordinary-method lookup is added.
+Job 68 on repository d9e9cdf192, Native kernel 8d31d6752, passed this
+existing LLVM conversion and snapshot path on host and in KVM: 128 population
+transactions over three owner-bound cells, changing enumeration order, object
+recreation at the same address and 16 cancelled transactions. It also retained
+the 256 generated-value copies. This executes a bounded Native owner, not
+verified BPF migration or automatic Linux allocator discovery.
 General Linux owner/lifetime discovery and verified live-population adoption
 remain separate obligations.
 

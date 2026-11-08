@@ -248,6 +248,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | A compact bounded loop exercises the processed-instruction budget. | [instruction_budget_load.c](../runtime/measure/instruction_budget_load.c) |
 | Drive real native program fds and entry links, with cold instruction readback. | [low_level_link.cpp](../runtime/measure/low_level_link.cpp) |
 | Userspace reference workloads for live native entry replacement. | [low_level_workload.c](../runtime/measure/low_level_workload.c) |
+| Incremental userspace workload builds in the configured kernel tree. | [Makefile](../runtime/measure/Makefile) |
 | Provide mandatory readonly.bpf implementation; entry points `reader`, `forward`, `outer`. | [mandatory_readonly.bpf.c](../runtime/measure/mandatory_readonly.bpf.c) |
 | Write and read bounded CSV result tables. | [measurement.py](../runtime/measure/measurement.py) |
 | Separate native body-entry evidence from entries into containing callers. | [native_coverage.py](../runtime/measure/native_coverage.py) |

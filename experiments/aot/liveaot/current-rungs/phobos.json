@@ -85,5 +85,115 @@
   "native_image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
   "aot_image": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
   "aot_vmlinux": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
-  "inputs": "/workspaces/store/trees/edit-loop-native/inputs"
+  "inputs": "/workspaces/store/trees/edit-loop-native/inputs",
+  "performance": {
+    "memory_mib": 2048,
+    "timeout_seconds": 1800,
+    "cycles": 5,
+    "rotate_workloads": true,
+    "native_image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+    "aot_images": {
+      "aot": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage"
+    },
+    "aot_vmlinux": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
+    "mode": "jit",
+    "files": {
+      "low-level": "/workspaces/store/trees/edit-loop-native/inputs/workloads/low-level"
+    },
+    "workloads": [
+      {
+        "name": "syscall-cost",
+        "argv": [
+          "/low-level",
+          "syscall-cost"
+        ],
+        "operations": 1048576,
+        "elapsed_column": 3,
+        "stable_csv_columns": [
+          0,
+          1,
+          2
+        ],
+        "unit": "raw getpid including userspace loop"
+      },
+      {
+        "name": "fork-syscall-cost",
+        "argv": [
+          "/low-level",
+          "fork-syscall-cost"
+        ],
+        "operations": 1024,
+        "elapsed_column": 3,
+        "stable_csv_columns": [
+          0,
+          1,
+          2
+        ],
+        "unit": "parent pre-fork to child after first raw getpid"
+      },
+      {
+        "name": "file-read",
+        "argv": [
+          "/low-level",
+          "file-read"
+        ],
+        "operations": 1048576,
+        "elapsed_column": 3,
+        "stable_csv_columns": [
+          0,
+          1,
+          2
+        ],
+        "unit": "hot shmem 64-byte pread including existing byte checks"
+      },
+      {
+        "name": "file-write",
+        "argv": [
+          "/low-level",
+          "file-write"
+        ],
+        "operations": 1048576,
+        "elapsed_column": 3,
+        "stable_csv_columns": [
+          0,
+          1,
+          2
+        ],
+        "unit": "hot shmem 64-byte pwrite including existing result checks"
+      },
+      {
+        "name": "file-stat",
+        "argv": [
+          "/low-level",
+          "file-stat"
+        ],
+        "operations": 1048576,
+        "elapsed_column": 3,
+        "stable_csv_columns": [
+          0,
+          1,
+          2
+        ],
+        "unit": "hot pathname newfstatat including existing identity checks"
+      },
+      {
+        "name": "busybox-batch256",
+        "argv": [
+          "/bin/busybox",
+          "time",
+          "-f",
+          "%e,%U,%S,%w,%c,%F,%R",
+          "-o",
+          "/output/busybox-batch256.metrics",
+          "/bin/busybox",
+          "sh",
+          "-ec",
+          "i=0; while [ \"$i\" -lt 256 ]; do /bin/busybox sh -c 'echo EBPFOS | /bin/busybox cat; /bin/busybox printf '\"'\"'3\\n1\\n2\\n'\"'\"' | /bin/busybox sort -n'; i=$((i+1)); done"
+        ],
+        "operations": 256,
+        "unit": "complete-job"
+      }
+    ],
+    "scope": "Current matching minimal configuration Native versus compiled image, six retained E1 workloads. Stock/support overhead and two unavailable lmbench workloads remain unmeasured. Default producer CPU features; no workload-path tier attribution."
+  }
 }

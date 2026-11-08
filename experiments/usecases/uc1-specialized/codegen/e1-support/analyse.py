@@ -1,4 +1,5 @@
 """Extract E1 stock/support measurements from the existing workload runner."""
+import argparse
 import csv
 import gzip
 import json
@@ -11,19 +12,28 @@ ROOT = HERE.parents[4]
 RAW = ROOT/'results/uc1-specialized/codegen/e1-support/main'
 
 
-def write(name, rows):
-    with (HERE/name).open('w') as stream:
+def write(directory, name, rows):
+    with (directory/name).open('w') as stream:
         writer = csv.DictWriter(stream, list(rows[0]), lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
 
 
 def main():
-    config = json.loads((HERE/'config.json').read_text())
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--config',type=Path,default=HERE/'config.json')
+    parser.add_argument('--raw',type=Path,default=RAW)
+    parser.add_argument('--out',type=Path,default=HERE)
+    options=parser.parse_args();options.out.mkdir(parents=True,exist_ok=True)
+    config=json.loads(options.config.read_text());config=config.get('performance',config)
+    legacy=config.get('mode')=='stock-versus-support-native-control'
+    baseline='stock' if legacy else 'native'
+    candidate=next(iter(config.get('aot_images',{'aot':None})))
+    arms=[(baseline,'native'),(candidate,candidate)]
     values = []
     for cycle in range(config['cycles']):
-        for arm, label in [('stock', 'native'), ('support-native', 'support-native')]:
-            folder = RAW/f'{cycle:02d}-{label}'
+        for arm, label in arms:
+            folder = options.raw/f'{cycle:02d}-{label}'
             def read(name):
                 return gzip.decompress((folder/(name+'.gz')).read_bytes()).decode()
             for case in config['workloads']:
@@ -43,25 +53,29 @@ def main():
                 for metric, value, unit in measurements:
                     values.append(dict(cycle=cycle, arm=arm, workload=name,
                                        metric=metric, value=value, unit=unit))
-    write('results.csv', values)
+    write(options.out,'results.csv', values)
     groups = sorted({(r['workload'], r['metric'], r['unit']) for r in values})
     summary, paired = [], []
     for workload, metric, unit in groups:
         selected = [r for r in values if r['workload'] == workload and r['metric'] == metric]
-        for arm in ('stock', 'support-native'):
+        for arm,label in arms:
             sample = [r['value'] for r in selected if r['arm'] == arm]
             summary.append(dict(workload=workload, metric=metric, arm=arm,
                                 n=len(sample), median=median(sample),
                                 minimum=min(sample), maximum=max(sample), unit=unit))
         lookup = {(r['cycle'], r['arm']): r['value'] for r in selected}
-        ratios = [lookup[(c, 'support-native')]/lookup[(c, 'stock')]
+        ratios = [lookup[(c,candidate)]/lookup[(c,baseline)]
                   for c in range(config['cycles'])]
         paired.append(dict(workload=workload, metric=metric, n=len(ratios),
-                           median_support_stock=median(ratios), minimum=min(ratios),
-                           maximum=max(ratios), support_slower_pairs=sum(r > 1 for r in ratios),
-                           support_faster_pairs=sum(r < 1 for r in ratios)))
-    write('summary.csv', summary)
-    write('paired.csv', paired)
+                           **{('median_support_stock' if legacy else 'median_compiled_native'):median(ratios)}, minimum=min(ratios),
+                           maximum=max(ratios), candidate_slower_pairs=sum(r > 1 for r in ratios),
+                           candidate_faster_pairs=sum(r < 1 for r in ratios)))
+    if legacy:
+        for row in paired:
+            row['support_slower_pairs']=row.pop('candidate_slower_pairs')
+            row['support_faster_pairs']=row.pop('candidate_faster_pairs')
+    write(options.out,'summary.csv', summary)
+    write(options.out,'paired.csv', paired)
 
 
 if __name__ == '__main__':
