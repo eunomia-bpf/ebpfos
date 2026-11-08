@@ -105,6 +105,21 @@ def submit_rung(args, *, root=ROOT, home=None):
 
 
 
+LEVELS = ['01-minimal', '02-network', '03-filesystems', '04-isolation', '05-bpf', '06-full']
+
+
+def level_fragments(name):
+    level = LEVELS.index(name) + 1
+    fragments = [ROOT/'configs/busybox-minimal.config', ROOT/'configs/aot-minimal.config']
+    for feature in ['network', 'filesystems', 'isolation'][:max(0, level-1)]:
+        fragments.append(ROOT/'configs'/('aot-'+feature+'.config'))
+    if level >= 5:
+        fragments.append(ROOT/'experiments/measure/ladder/05-bpf.config')
+    if level == 6:
+        fragments.append(ROOT/'experiments/measure/ladder/06-full.config')
+    return fragments
+
+
 def configure(source, work, fragments):
     source, work = Path(source).resolve(), Path(work).resolve()
     work.mkdir(parents=True, exist_ok=True)
@@ -133,15 +148,8 @@ def rebuild(name, inputs, raw, *, jobs=2, source=ROOT/'kernel', work=None,
     additional_fragments = fragments
     for path in (inputs, raw, tools):
         path.mkdir(parents=True, exist_ok=True)
-    fragments = [ROOT/'configs/busybox-minimal.config', ROOT/'configs/aot-minimal.config']
-    levels = ['01-minimal', '02-network', '03-filesystems', '04-isolation', '05-bpf', '06-full']
-    level = levels.index(name) + 1
-    for feature in ['network', 'filesystems', 'isolation'][:max(0, level-1)]:
-        fragments.append(ROOT/'configs'/('aot-'+feature+'.config'))
-    if level >= 5:
-        fragments.append(ROOT/'experiments/measure/ladder/05-bpf.config')
-    if level == 6:
-        fragments.append(ROOT/'experiments/measure/ladder/06-full.config')
+    fragments = level_fragments(name)
+    levels, level = LEVELS, LEVELS.index(name) + 1
     fragments.extend(Path(path).resolve() for path in additional_fragments)
     # Preserve exact drafts, rather than presenting HEAD as the built source.
     def capture_state(label):

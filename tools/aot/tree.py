@@ -135,9 +135,17 @@ def recipe(tree, rung, jobs, workload_path=None):
     write_if_changed(inputs/'measurement.json', json.dumps(result, indent=2)+'\n')
 
 
+def config(tree, kernel, rung):
+    """The rung's configuration as this tree's kernel.config."""
+    from tools.aot.outputs import write_if_changed
+    from tools.aot.rung import configure, level_fragments
+    made = configure(kernel, tree/'raw'/('config-'+rung), level_fragments(rung))
+    write_if_changed(tree/'kernel.config', made.read_text())
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('step', choices=['sync', 'roles', 'callable', 'inventory', 'recipe'])
+    parser.add_argument('step', choices=['sync', 'roles', 'callable', 'inventory', 'recipe', 'config'])
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--kernel', type=Path, default=ROOT/'kernel')
     parser.add_argument('--rung', default='01-minimal')
@@ -147,6 +155,8 @@ def main():
     tree = args.tree.resolve()
     if args.step == 'sync':
         sync(tree, args.kernel)
+    elif args.step == 'config':
+        config(tree, args.kernel, args.rung)
     elif args.step == 'recipe':
         recipe(tree, args.rung, args.jobs, args.workload)
     else:

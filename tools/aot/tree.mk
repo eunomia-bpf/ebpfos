@@ -37,6 +37,12 @@ endif
 .PHONY: all sync native tools features units export aot
 all: boot
 
+# The tree's rung: run once to switch it; a later native then rebuilds what
+# the configuration changed.
+.PHONY: config
+config:
+	$(PYTHON) -m tools.aot.tree config --tree $(T) --kernel $(KERNEL) --rung $(RUNG)
+
 sync:
 	$(PYTHON) -m tools.aot.tree sync --tree $(T) --kernel $(KERNEL)
 
