@@ -11,7 +11,7 @@ import subprocess
 
 import pytest
 
-from runtime.link.image import prepare, pack_object, retired_init_text
+from runtime.link.image import prepare, pack_object, retired_init_text, retired_image_functions
 from tools.kvm_guest import guest
 from tools import toolchain
 
@@ -94,13 +94,16 @@ def test_source_live_replace(request, tmp_path, mode):
                             for entry in produced if entry['target'] in exported]
                 output.mkdir(parents=True, exist_ok=True)
                 (output/'a-export.json').write_text(json.dumps(admitted, indent=2)+chr(10))
-            # The A corpus also loads boot-only programs. Linux has released
-            # their init text before this live transaction; preserve that
-            # producer evidence without trying to publish or reload it.
+            # The final link owns lifetime: built-in exit text can also lie
+            # in the allocation Linux frees after boot. Source section names
+            # remain the fallback for historical focused producer inputs.
+            retired_targets = retired_image_functions(tree/'inputs/native.vmlinux') if tree else set()
             retired = [entry for entry in produced
-                       if retired_init_text(entry.get('source_sections', []))]
+                       if entry['target'] in retired_targets or
+                       retired_init_text(entry.get('source_sections', []))]
             entries = [entry for entry in produced
-                       if not retired_init_text(entry.get('source_sections', []))]
+                       if entry['target'] not in retired_targets and
+                       not retired_init_text(entry.get('source_sections', []))]
             output.mkdir(parents=True, exist_ok=True)
             (output/'retired-init.json').write_text(json.dumps(retired, indent=2)+chr(10))
             (output/'native-retained.json').write_text(json.dumps(retained_native, indent=2)+chr(10))
