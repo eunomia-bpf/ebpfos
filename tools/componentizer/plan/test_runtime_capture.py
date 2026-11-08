@@ -26,6 +26,30 @@ done:
  ret void
 }
 '''
+SHIFT = r'''
+@value = global i32 7
+@__start_runtime_shift_value = external global [0 x i32]
+@__stop_runtime_shift_value = external global [0 x i32]
+define void @initialize(i32 %value) section ".init.text" {
+entry:
+ %nonempty = icmp ult ptr @__start_runtime_shift_value, @__stop_runtime_shift_value
+ br i1 %nonempty, label %prepare, label %done
+prepare:
+ %byte = trunc i32 %value to i8
+ br label %patch
+patch:
+ %cursor = phi ptr [ @__start_runtime_shift_value, %prepare ], [ %next, %patch ]
+ %offset = load i32, ptr %cursor
+ %wide = sext i32 %offset to i64
+ %where = getelementptr i8, ptr %cursor, i64 %wide
+ store i8 %byte, ptr %where
+ %next = getelementptr i32, ptr %cursor, i64 1
+ %more = icmp ult ptr %next, @__stop_runtime_shift_value
+ br i1 %more, label %patch, label %done
+done:
+ ret void
+}
+'''
 READER = r'''
 define i64 @reader() memory(none) {
  %r = call i64 asm "movabsq $$19,$0\0A1:\0A.pushsection runtime_ptr_value,\22a\22\0A.long 1b-8-.\0A.popsection\0Aaddq $$5,$0", "=r,~{flags}"()
@@ -59,7 +83,8 @@ def main():
            'two_initializers':(base+INITIALIZER[INITIALIZER.index('define'):].replace('@initialize','@initialize2'),True),
            'unconverted_second_writer':(base+INITIALIZER[INITIALIZER.index('define'):]
                .replace('@initialize','@initialize2').replace('ptr %cursor, i64 1','ptr %cursor, i64 2'),False),
-           'typed_pointer':(base.replace('@value = global i64 7','@value = global ptr null'),True)}
+           'typed_pointer':(base.replace('@value = global i64 7','@value = global ptr null'),True),
+           'prepared_width':('target triple = "x86_64-pc-linux-gnu"\n'+SHIFT,True)}
     rows=[]
     for name,(source,expected) in cases.items():
         inp=args.out/(name+'.ll');out=args.out/(name+'.out.ll');inp.write_text(source)
@@ -70,6 +95,13 @@ def main():
         text=out.read_text();actual=' asm ' not in text
         assert actual==expected,(name,text)
         if expected:
+            if name=='prepared_width':
+                # An AOT image leaves the group without sites: the write
+                # must not depend on the test for remaining sites.
+                assert 'store i8' in text and '@__ebpfos_captured_runtime_shift_value' in text
+                assert 'icmp ult ptr @__start_runtime_shift_value' not in text
+                rows.append(dict(control=name,lowered=actual,expected=expected))
+                continue
             if name=='typed_pointer':
                 assert 'load ptr, ptr @__ebpfos_captured_runtime_ptr_value' in text
                 assert 'store ptr ' in text

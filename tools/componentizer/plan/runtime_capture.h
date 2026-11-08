@@ -202,15 +202,38 @@ inline unsigned lowerInitializers(Module &module,bool native=false) {
           captured->getName(),file,0,type,false,true));debug.finalize();
       }
       auto *point=prepared?prepared:guard;
-      auto *previous=dyn_cast_or_null<StoreInst>(point->getPrevNonDebugInstruction());
+      // The capture is the boot's one write of the cell, and an AOT image
+      // retires every patch site of a group whose users it replaces, so the
+      // write runs before the test for remaining sites. The width conversion
+      // prepared for the loop is repeated there.
+      Instruction *capture=point;
+      CastInst *conversion=nullptr;
+      if(prepared) {
+        auto *computed=dyn_cast<Instruction>(value);
+        auto *cast=dyn_cast_or_null<CastInst>(computed);
+        auto *input=cast?dyn_cast<Instruction>(cast->getOperand(0)):nullptr;
+        if(!computed || dominance.dominates(computed,guard)) capture=guard;
+        else if(cast && cast->getParent()==entry && (!input || dominance.dominates(input,guard))) {
+          capture=guard;conversion=cast;
+        }
+      }
+      auto *previous=dyn_cast_or_null<StoreInst>(capture->getPrevNonDebugInstruction());
       Value *stored=previous?previous->getValueOperand():nullptr;
       if(auto *cast=dyn_cast_or_null<IntToPtrInst>(stored))stored=cast->getOperand(0);
+      auto *storedInstruction=dyn_cast_or_null<Instruction>(stored);
+      bool same=stored==value || (conversion && storedInstruction && storedInstruction->isIdenticalTo(conversion));
       bool supplied=previous && previous->getMetadata("ebpfos.runtime.native") &&
-          previous->getPointerOperand()==captured && stored==value;
+          previous->getPointerOperand()==captured && same;
       bool preserveNative=native || captured->getMetadata("ebpfos.runtime.native");
       IRBuilder<> builder(point);builder.SetCurrentDebugLocation(write->getDebugLoc());
       if(!supplied) {
-        auto *store=builder.CreateStore(storage->isPointerTy()?builder.CreateIntToPtr(value,storage):value,captured);
+        IRBuilder<> writer(capture);writer.SetCurrentDebugLocation(write->getDebugLoc());
+        Value *written=value;
+        if(conversion) {
+          Instruction *copy=conversion->clone();
+          writer.Insert(copy);written=copy;
+        }
+        auto *store=writer.CreateStore(storage->isPointerTy()?writer.CreateIntToPtr(written,storage):written,captured);
         if(preserveNative)store->setMetadata("ebpfos.runtime.native",MDNode::get(module.getContext(),{}));
       }
       if(preserveNative) {
