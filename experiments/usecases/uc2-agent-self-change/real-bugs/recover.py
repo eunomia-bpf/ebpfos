@@ -22,6 +22,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--project', action='store_true', help='project actual patches on the current configured source')
+    parser.add_argument('--admit-all', action='store_true', help='attempt all projected fixes on the current configuration')
     parser.add_argument('--admit-commit', help='normally load both versions of one retained fix; never execute either')
     args = parser.parse_args()
     output = args.tree.resolve()/'inputs/real-fixes'
@@ -99,14 +100,21 @@ def main():
     (output/'recovery.json').write_text(json.dumps(result, indent=2)+chr(10))
     print(json.dumps({key:result[key] for key in
         ['function_pairs','recovered_function_pairs','archived_configured_IR_recovered']}))
-    if args.project or args.admit_commit:
+    if args.project or args.admit_commit or args.admit_all:
         projections = project(args.tree.resolve(), output, result)
-        if args.admit_commit:
-            commit = next(c for c in commits if c.startswith(args.admit_commit))
+        selected = commits if args.admit_all else [next(c for c in commits if c.startswith(args.admit_commit))] if args.admit_commit else []
+        outcomes = []
+        for commit in selected:
             if projections[commit]['status']=='projected':
-                admit(args.tree.resolve(), output, commit, projections[commit], recovered)
+                try:
+                    admit(args.tree.resolve(), output, commit, projections[commit], recovered)
+                    outcomes.append(dict(commit=commit, stage='completed'))
+                except Exception as error:
+                    outcomes.append(dict(commit=commit, stage='replay_failed', error=str(error)))
             else:
-                print('selected patch unavailable in current source context', commit, flush=True)
+                outcomes.append(dict(commit=commit, stage='paired_source_unavailable'))
+            (output/'current-replay.json').write_text(json.dumps(outcomes, indent=2)+chr(10))
+
 
 
 def project(tree, output, recovery):

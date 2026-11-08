@@ -387,3 +387,24 @@ through the normal production verifier/JIT in KVM, with a retained hex_to_bin
 normal-admission control before and after. Neither bug version is attached,
 selected or invoked. This stage alone establishes no scope binding, defect
 attribution or full M9 acceptance.
+
+Job 74 (main 887c4c4d3c, kernel 8d31d67522) projected 77 of the 79 historical
+patches onto the current configured source. The ftrace and verifier fixes
+7e65a89124c1 and eaffa1495e4f did not apply completely and retain all failed
+hunk diagnostics. No partial patch is counted as a paired current input.
+
+The ring-buffer pilot compiled and packaged all three selected roots on both
+sides. Both normal-admission hex_to_bin controls passed. The old and new
+ring_buffer_iter_dropped bodies both loaded normally, preserving the earlier
+logic-bug boundary: normal verification does not distinguish this defect.
+The other two roots, rb_iter_reset and ring_buffer_iter_advance, failed normal
+loading on both sides after two or three processed instructions, respectively,
+because a loaded ring_buffer_per_cpu pointer remains nullable. Neither is a
+defect-selective catch. No pre-fix body was published or executed.
+
+This exposed a diagnostic bug in the common loader/exporter: explicitly
+verified loads did not retain the normal-attempt error/log, so their refusals
+were labelled pipeline_bug. The common loader now records every normal
+attempt; only automatic tier selection performs its existing trusted retry.
+The exporter labels those recorded failures verified_load_failed, including
+aliases of one loaded program. No admission rule or refusal is added.
