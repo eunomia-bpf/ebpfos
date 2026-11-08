@@ -76,9 +76,9 @@ Configuration references to rung.py remain valid.
 
 ## Completed disk result
 
-Removed 74993 files and 1307 directories under /workspaces/repro-inputs, plus the /workspaces/autobind-inputs symlink. Last-link allocation reclaimed (including directory metadata): 10499731456 bytes (9.78 GiB). One shared file link was removed without crediting its allocation. This accounts for removed allocations, rather than a noisy before/after filesystem-free comparison while another build is writing.
+Removed 74993 files and 1307 directories under /workspaces/repro-inputs, plus the /workspaces/autobind-inputs symlink. Last-link allocation reclaimed (including directory metadata): 10499731456 bytes (9.78 GiB). One shared file link was removed without crediting allocation at that unlink. This accounts for removed allocations, rather than a noisy before/after filesystem-free comparison while another build is writing.
 
-The final function-table CSV remained byte-identical after raw deletion. pytest remains reachable in measure-inputs/test-python.
+The final receipt inventory retained all 281 baseline rows unchanged. It has 282 rows because upstream integration brought in one other lane receipt, experiments/usecases/uc1-specialized/codegen/e1-support/current-receipt.json (tested producer 6601a3aa29d8e7452fdeb66d31cd8305614c350f). Cleanup did not generate or claim that performance result. The immediate pre/post archive CSV comparisons were byte-identical. pytest remains reachable in measure-inputs/test-python.
 
 ## Commits and publication
 
