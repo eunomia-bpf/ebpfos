@@ -251,6 +251,49 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
     return manifest
 
 
+def collect_verification(raw, output, files):
+    """Join normal load verdicts to the complete plan; never finish JIT bodies."""
+    from tools.eval.whole_image.verifier_diagnostics import classify, verifier_failure
+    output.mkdir(parents=True, exist_ok=True)
+    path = raw/'run/objects/loads.csv.gz'
+    loads = {row['program']: row for row in csv_rows(path)} if path.is_file() else {}
+    rows = []
+    for index, line in enumerate(Path(files['image.tsv']).read_text().splitlines()):
+        object_name, program, function, *_ = line.split('\t')
+        label = 'entry-'+str(index)
+        load = loads.get(label, {})
+        log = load.get('rejection', '')
+        error = int(load.get('load_error') or 0)
+        causal_log = '\n'.join(line for line in log.splitlines() if 'relies on verifier option ' not in line)
+        cause, instruction = verifier_failure(causal_log) if causal_log else ('', None)
+        status = load.get('tier', 'incomplete')
+        kind = classify(cause) if cause else 'no_diagnostic'
+        if status == 'rejected' and error in (-errno.ENOMEM, -errno.EMFILE, -errno.ENFILE, -errno.EIO, -errno.ENOENT):
+            status = 'load_infrastructure'
+        if status in ('pipeline_bug', 'diagnostic_pass'):
+            status = 'incomplete'
+        if status == 'rejected' and (error == -errno.ENOSPC or not cause or
+                                    kind.startswith('no_diagnostic') or cause.startswith('processed ')):
+            status = 'incomplete'
+        image = ELF(files[object_name], machine=247)
+        markers = any(section.name == '.bpf.native'
+                      and section.header[5] for section in image.sections)
+        # Include retained ELF functions when libbpf failed before preparing
+        # BPF_PROG_LOAD; mark that body count's origin rather than guessing zero.
+        bodies = int(load.get('bodies') or 0)
+        rows.append(dict(object=object_name, program=program, function=function,
+                         status=status, first_error_class=kind if status == 'rejected' else status,
+                         bodies=bodies or len(list(image.functions())),
+                         body_count_source='load_func_info' if bodies else 'prepared_elf',
+                         native_sequence=bool(markers), load_error=error,
+                         verified_error=int(load.get('verified_error') or 0),
+                         log_level=int(load.get('verifier_log_level') or 0),
+                         instruction=instruction, first_diagnostic=cause,
+                         log_truncated=error == -errno.ENOSPC, diagnostic=log))
+    (output/'verifications.json').write_text(json.dumps(rows, indent=2)+'\n')
+    return rows
+
+
 def input_times(paths):
     return {str(path): Path(path).stat().st_mtime_ns for path in paths if Path(path).exists()}
 
@@ -264,7 +307,7 @@ def collection_modules():
 
 
 def reload_plan(files, args):
-    """Object verdict dependencies; verifier changes do not affect trusted JITs."""
+    """Object verdict dependencies; a verifier edit retries every admission."""
     from tools.aot.prepare import pool_labels
     rows = [line.split('\t') for line in Path(files['image.tsv']).read_text().splitlines()]
     state_path = args.run/'verdicts.json'
@@ -322,7 +365,7 @@ def reload_plan(files, args):
         # JIT changes: the stalls seen so far repeat on the same objects, and
         # retrying them would add their full time limit to every run (audit
         # 2026-11-07 F26, decided).
-        if not same or changed_jit or (tier == 'verified' and changed_verifier):
+        if not same or changed_jit or changed_verifier:
             pending.append(index)
         objects[name] = dict(previous, jit=jit) if previous and index not in pending else dict(
             program=label, plan=row, inputs=times, verifier=verifier, jit=jit)
@@ -359,7 +402,8 @@ def export_units(files, args):
     if pending:
         supplied = dict(files, image_export=args.driver)
         load_option = ' '+str(args.load_jobs) if getattr(args, 'load_jobs', 1) != 1 else ''
-        launch = '/image_export /image.tsv /output/objects'+load_option+' > /output/export.stdout 2> /output/export.stderr\necho $? > /output/export.rc\n/bin/busybox dmesg > /output/kernel.log\n'
+        mode = ' --verify-only' if getattr(args, 'verify_only', False) else ''
+        launch = '/image_export'+mode+' /image.tsv /output/objects'+load_option+' > /output/export.stdout 2> /output/export.stderr\necho $? > /output/export.rc\n/bin/busybox dmesg > /output/kernel.log\n'
         with tempfile.TemporaryDirectory(prefix='aot-a1-guest-', dir=os.environ.get('TMPDIR','/var/tmp')) as temporary:
             scratch = Path(temporary)
             if incremental:
@@ -412,7 +456,7 @@ def export_units(files, args):
     folder = raw/'objects'
     folder.mkdir(exist_ok=True)
     fields = dict(objects=['program','index','function','tier','error','file','bytes','jit_error'],
-                  loads=['function','tier','load_error','verified_error','program','verifier_log_level','rejection'])
+                  loads=['function','tier','load_error','verified_error','program','verifier_log_level','rejection','bodies'])
     with ExitStack() as streams:
         writers = {}
         for name in fields:
@@ -444,6 +488,8 @@ def main():
     parser.add_argument('--config', type=Path, required=True)
     parser.add_argument('--source-config', type=Path, required=True,
                         help='configuration used to compile the source BPF inputs')
+    parser.add_argument('--verify-only', action='store_true',
+                        help='normal verification of every entry, without trusted retry or JIT exports')
     parser.add_argument('--collect-only', action='store_true')
     parser.add_argument('--reload-plan', type=Path, help='persistent object verdict dependencies')
     parser.add_argument('--memory-mib', type=int, default=2048)
@@ -472,6 +518,10 @@ def main():
             set_aside(args.output/'manifest.json')
             raise
         timing['guest_seconds'] = time.monotonic() - before
+    if args.verify_only:
+        collect_verification(args.run, args.output, json.loads(args.files.read_text()))
+        (args.run/'timing.json').write_text(json.dumps(timing, indent=2)+'\n')
+        return
     before = time.monotonic()
     from tools.aot.prepare import pool_labels
     pools = pool_labels(json.loads(args.files.read_text()),

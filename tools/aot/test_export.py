@@ -313,6 +313,7 @@ def test_export_cli_forwards_inputs_to_shared_guest_transport(tmp_path, monkeypa
     (tmp_path/'files.json').write_text(json.dumps(files))
     config = tmp_path/'config'; config.write_text('CONFIG_BLOCK=y\n')
     seen = []
+    actual_export_units = export.export_units
     def export_units(inputs, args):
         assert inputs['source.o'] == obj and inputs['image.tsv'] == plan
         assert args.driver == tmp_path/'driver'
@@ -329,3 +330,58 @@ def test_export_cli_forwards_inputs_to_shared_guest_transport(tmp_path, monkeypa
     export.main()
     assert seen == [{'source.o': obj, 'image.tsv': plan}]
 
+
+    # The census uses the same guest transport, but never the JIT collector.
+    import csv, gzip, io
+    from types import SimpleNamespace
+    from tools.aot.census_export import summarize_verification
+    plan.write_text(''.join(f'source{i}.o\troot\troot{i}\tauto\t-\n' for i in range(5)))
+    files = {'source'+str(i)+'.o': str(obj) for i in range(5)} | {'image.tsv': str(plan)}
+    (tmp_path/'files.json').write_text(json.dumps(files))
+    def census_guest(scratch, capture, image, supplied, launch, *args, **kwargs):
+        assert '/image_export --verify-only /image.tsv' in launch
+        raw = capture/'run/objects';raw.mkdir(parents=True)
+        (raw.parent/'export.rc.gz').write_bytes(gzip.compress(b'1\n'))
+        table = io.StringIO()
+        fields = ['function','tier','load_error','verified_error','program','verifier_log_level','rejection','bodies']
+        writer = csv.DictWriter(table, fields, lineterminator='\n');writer.writeheader()
+        for i, (tier, code, log) in enumerate([
+                ('verified', 0, ''), ('rejected', -13, "R1 invalid mem access 'scalar'"),
+                ('rejected', -28, 'truncated'), ('load_infrastructure', -2, '')]):
+            writer.writerow(dict(function='root'+str(i),tier=tier,load_error=code,verified_error=code,
+                                 program='entry-'+str(i),verifier_log_level=4,rejection=log,bodies=1))
+        (raw/'loads.csv.gz').write_bytes(gzip.compress(table.getvalue().encode()))
+        (raw/'objects.csv.gz').write_bytes(gzip.compress(b'program,index,function,tier,error,file,bytes,jit_error\n'))
+    monkeypatch.setattr(export, 'guest', census_guest)
+    monkeypatch.setattr(export, 'export_units', actual_export_units)
+    def forbidden(*args, **kwargs):
+        raise AssertionError('census attempted JIT collection')
+    monkeypatch.setattr(export, 'collect', forbidden)
+    monkeypatch.setattr(sys, 'argv', argv+['--verify-only'])
+    export.main()
+    rows = json.loads((tmp_path/'out/verifications.json').read_text())
+    assert [row['status'] for row in rows] == ['verified','rejected','incomplete','load_infrastructure','incomplete']
+    assert rows[1]['first_error_class'] == 'pointer_provenance'
+    assert rows[2]['log_truncated'] and rows[4]['body_count_source'] == 'prepared_elf'
+    assert not (tmp_path/'out/manifest.json').exists()
+    summarize_verification(tmp_path/'out', [dict(row,batch='batch-000') for row in rows])
+    receipt = json.loads((tmp_path/'out/receipt.json').read_text())
+    assert receipt['entry_programs'] == 5 and receipt['verified_entry_programs'] == receipt['verified_bodies'] == 1
+    old = tmp_path/'old';old.mkdir();(old/'accepted.json').write_text(json.dumps([rows[0],rows[1]]))
+    summarize_verification(tmp_path/'out', [dict(row,batch='batch-000') for row in rows], old)
+    assert len(json.loads((tmp_path/'out/receipt.json').read_text())['regressions']) == 1
+
+    # A verifier epoch invalidates all tiers, including an old failed load.
+    options = SimpleNamespace(run=tmp_path/'reload', previous_plan=plan.read_text().splitlines(),
+                              constant_pools=None, verifier_inputs=[obj], jit_inputs=[],
+                              driver=obj, config=config, source_config=config, objtool=obj)
+    options.run.mkdir()
+    selected = export.reload_plan(files, options)
+    for i, entry in enumerate(selected['state']['objects'].values()):
+        entry['tier'] = ['verified','trusted','pipeline_bug','trusted','verified'][i]
+    (options.run/'verdicts.json').write_text(json.dumps(selected['state']))
+    assert export.reload_plan(files, options)['pending'] == []
+    for entry in selected['state']['objects'].values():
+        entry['verifier'] = {}
+    (options.run/'verdicts.json').write_text(json.dumps(selected['state']))
+    assert export.reload_plan(files, options)['pending'] == list(range(5))

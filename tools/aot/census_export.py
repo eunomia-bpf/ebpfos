@@ -1,5 +1,7 @@
 """Admit and export a census in bounded build guests, then join its manifests."""
 import argparse
+import csv
+from collections import defaultdict
 from types import SimpleNamespace
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import json
@@ -48,9 +50,11 @@ def _run(args):
     pools = json.loads(args.constant_pools.read_text()) if args.constant_pools else {}
     pools = pool_labels(files, pools)
     plan = Path(files['image.tsv']).read_text().splitlines()
-    native = ELF(args.native, load_data=False)
+    verify_only = getattr(args, 'verify_only', False)
+    native = None if verify_only else ELF(args.native, load_data=False)
     bodies = {}
-    for _, name, section, offset, _ in native.functions():
+    census_rows = []
+    for _, name, section, offset, _ in (() if native is None else native.functions()):
         bodies.setdefault(name, set()).add((section, offset))
     manifests, failures = {}, []
     children, lock = set(), Lock()
@@ -83,7 +87,9 @@ def _run(args):
         if batch_pools:
             write_if_changed(folder/'pools.json', json.dumps(batch_pools)+'\n')
             command.extend(['--constant-pools', str(folder/'pools.json')])
-        persistent = getattr(args, 'verifier_inputs', None) is not None and not args.collect_only
+        if verify_only:
+            command.append('--verify-only')
+        persistent = not verify_only and getattr(args, 'verifier_inputs', None) is not None and not args.collect_only
         incremental = None
         if persistent:
             from tools.aot.export import reload_plan, save_verdicts
@@ -105,7 +111,7 @@ def _run(args):
             # In a persistent tree, refused or stopped loads are the batch's
             # verdicts (objects/failures.json), kept like any made target.
             getattr(args, 'verifier_inputs', None) is not None and (folder/'objects/failures.json').is_file()))
-        completed = not persistent and {key: value for key, value in previous.items() if key != 'returncode'} == identity and recorded
+        completed = not verify_only and not persistent and {key: value for key, value in previous.items() if key != 'returncode'} == identity and recorded
         if completed:
             stamp = receipt_path.stat().st_mtime
             # The plan and pools are inputs too: they change when the batch's
@@ -121,7 +127,7 @@ def _run(args):
                                   *collection_modules()]
             if all(path.stat().st_mtime <= stamp for path in collection_sources if path.exists()):
                 return label, folder, previous['returncode'], label+'.log'
-        collect = args.collect_only or ((args.resume or getattr(args, 'verifier_inputs', None) is not None) and completed)
+        collect = not verify_only and (args.collect_only or ((args.resume or getattr(args, 'verifier_inputs', None) is not None) and completed))
         if (args.resume or getattr(args, 'verifier_inputs', None) is not None) and not collect and not persistent and (args.run/label).exists():
             # A cancelled extraction can contain export.rc before the object
             # files have arrived. Preserve it and run the unfinished guest.
@@ -179,6 +185,17 @@ def _run(args):
         results.sort(key=lambda result: result[0])
         # Ordered collection retains deterministic native-alias selection.
         for label, folder, rc, log_name in results:
+            if verify_only:
+                path = folder/'objects/verifications.json'
+                if not path.is_file():
+                    from tools.aot.export import collect_verification
+                    inputs = json.loads((folder/'files.json').read_text())
+                    collect_verification(args.run/label, folder/'objects', inputs)
+                census_rows.extend(dict(row, batch=label) for row in json.loads(path.read_text()))
+                if rc:
+                    failures.append(dict(batch=label, rc=rc, log=str(args.run/log_name)))
+                print(label, 'census collected', flush=True)
+                continue
             partial = rc and all((folder/'objects'/name).is_file()
                                  for name in ('manifest.json', 'failures.json'))
             if partial:
@@ -222,11 +239,63 @@ def _run(args):
             except subprocess.TimeoutExpired:
                 process.kill(); process.wait()
         executor.shutdown(wait=True, cancel_futures=True)
+    if verify_only:
+        summarize_verification(args.output, census_rows, getattr(args, 'previous_census', None),
+                               getattr(args, 'baseline_manifest', None))
+        write_if_changed(args.output/'transport-failures.json', json.dumps(failures, indent=2)+'\n')
+        return failures
     write_if_changed(args.output/'transport-failures.json', json.dumps(failures, indent=2)+'\n')
     write_if_changed(manifest, json.dumps(list(manifests.values()), indent=2)+'\n')
     write_if_changed(args.output/'receipt.json', json.dumps(dict(
         status='failed' if failures else 'passed', failures=failures), indent=2)+'\n')
     return failures
+
+
+def summarize_verification(output, rows, previous=None, baseline_manifest=None):
+    """Keep refusal classes, uncertain diagnostics and infrastructure distinct."""
+    rows.sort(key=lambda row: (row['batch'], row['object'], row['program']))
+    classes = defaultdict(lambda: dict(entry_programs=0, bodies=0))
+    for row in rows:
+        key = row['status'], row['first_error_class'], row['native_sequence']
+        classes[key]['entry_programs'] += 1
+        classes[key]['bodies'] += row['bodies']
+    table = [dict(status=status, first_error_class=kind, native_sequence=marker, **counts)
+             for (status, kind, marker), counts in sorted(classes.items(),
+                     key=lambda item: -item[1]['entry_programs'])]
+    def write_csv(name, values, fields):
+        with (output/name).open('w', newline='') as stream:
+            writer = csv.DictWriter(stream, fields, lineterminator='\n', extrasaction='ignore')
+            writer.writeheader();writer.writerows(values)
+    write_csv('classes.csv', table,
+              ['status', 'first_error_class', 'native_sequence', 'entry_programs', 'bodies'])
+    write_csv('entries.csv', rows, [key for key in rows[0] if key != 'diagnostic'] if rows else
+              ['object', 'program', 'function', 'status', 'bodies'])
+    accepted = [row for row in rows if row['status'] == 'verified']
+    (output/'accepted.json').write_text(json.dumps([
+        {key: row[key] for key in ('object', 'program', 'function', 'bodies')} for row in accepted], indent=2)+'\n')
+    (output/'diagnostics.json').write_text(json.dumps(rows, indent=2)+'\n')
+    for status in ('incomplete', 'load_infrastructure'):
+        (output/(status+'.json')).write_text(json.dumps(
+            [row for row in rows if row['status'] == status], indent=2)+'\n')
+    old = json.loads((previous/'accepted.json').read_text()) if previous else []
+    current = {(row['object'], row['program']): row for row in rows}
+    regressions = [dict(row, current_status=current.get((row['object'],row['program']), {}).get('status', 'absent'))
+                   for row in old if current.get((row['object'],row['program']), {}).get('status') != 'verified']
+    baseline = json.loads(baseline_manifest.read_text()) if baseline_manifest else []
+    prior_verified = [row['function'] for row in baseline
+                      if row['tier'] == 'verified' and Path(row['object']).name.endswith('-0.o')]
+    by_function = {row['function']: row for row in rows}
+    baseline_regressions = [dict(function=name, current_status=by_function.get(name, {}).get('status', 'absent'))
+                            for name in prior_verified if by_function.get(name, {}).get('status') != 'verified']
+    summary = dict(entry_programs=len(rows), bodies=sum(row['bodies'] for row in rows),
+                   verified_entry_programs=len(accepted), verified_bodies=sum(row['bodies'] for row in accepted),
+                   classes=table, previous_census=str(previous) if previous else None,
+                   regressions=regressions, baseline_verified_entry_programs=len(prior_verified),
+                   baseline_manifest_regressions=baseline_regressions,
+                   body_definition='libbpf func_info submitted to normal load; prepared ELF functions if load preparation failed',
+                   scope='normal BPF_PROG_LOAD; JIT invoked by kernel; no trusted retry, JIT object export, AOT link or workload boot')
+    (output/'receipt.json').write_text(json.dumps(summary, indent=2)+'\n')
+    print(json.dumps({key: value for key, value in summary.items() if key not in ('classes', 'regressions')}), flush=True)
 
 
 def write_if_changed(path, text):
@@ -250,13 +319,16 @@ def main():
                         help='concurrent object loads per guest; 0 uses its online CPUs')
     parser.add_argument('--timeout-seconds', type=int, default=600,
                         help='stop after this many seconds without console output')
+    parser.add_argument('--verify-only', action='store_true', help='fresh normal-verifier census of every prepared entry')
+    parser.add_argument('--baseline-manifest', type=Path, help='retained exports for the first census regression comparison')
+    parser.add_argument('--previous-census', type=Path, help='prior census directory for regression reporting')
     parser.add_argument('--collect-only', action='store_true')
     parser.add_argument('--resume', action='store_true',
                         help='finish completed guest outputs and run only unfinished batches')
     parser.add_argument('--jit-inputs', type=Path, nargs='*',
                         help='persistent tree: JIT engine inputs invalidate every load tier')
     parser.add_argument('--verifier-inputs', type=Path, nargs='*',
-                        help='persistent tree: verifier changes reload only previously verified objects')
+                        help='persistent tree: verifier changes retry every entry tier')
     args = parser.parse_args()
     if min(args.batch_size, args.memory_mib, args.timeout_seconds) <= 0:
         parser.error('batch size, memory and timeout must be positive')

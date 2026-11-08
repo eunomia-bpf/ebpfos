@@ -139,7 +139,7 @@ $(IN)/prepared/pools.json: $(IN)/prepared/preparation.csv $(RAW)/bindings.log $(
 # load stays native, and B runs on what A exported. A verdict depends on the
 # object, the loader and the kernel's verifier and JIT, not on the rest of the
 # kernel. Each object's input times and last tier select its reload: a
-# verifier edit reloads verified objects; a JIT edit retries every tier.
+# verifier edit retries every tier, including old trusted verdicts.
 VERIFIER := $(wildcard $(T)/build/kernel/bpf/built-in.a)
 JIT := $(wildcard $(T)/build/kernel/bpf/core.o $(T)/build/arch/x86/net/*.o)
 export: units $(IN)/export/manifest.json
@@ -154,6 +154,25 @@ $(IN)/export/manifest.json: $(IN)/prepared/pools.json $(IN)/exporter/image_expor
 	  --verifier-inputs $(VERIFIER) --jit-inputs $(JIT) \
 	  || test -f $@
 	touch $@
+
+# A fresh verifier census reuses the existing lowered corpus. Only Native and
+# changed native BTF bindings can precede it; the units target is never run.
+.PHONY: verified-census
+verified-census: native
+	$(MAKE) -f tools/aot/tree.mk T=$(T) $(IN)/native.btf $(IN)/exporter/image_export
+	@if test $(IN)/native.btf -nt $(IN)/prepared/preparation.csv; then \
+	  $(MAKE) -f tools/aot/tree.mk T=$(T) -o $(T)/units/compilation.json $(IN)/prepared/pools.json; \
+	fi
+	@stamp=$$(date -u +%Y%m%dT%H%M%SZ); \
+	$(PYTHON) -m tools.aot.census_export --verify-only \
+	  --files $(IN)/prepared/export/files.json --constant-pools $(IN)/prepared/pools.json \
+	  --driver $(IN)/exporter/image_export --kernel-image $(IN)/native.bzImage \
+	  --run $(RAW)/verified-census-$$stamp/guests \
+	  --output $(RAW)/verified-census-$$stamp \
+	  --native $(IN)/native.o --objtool $(T)/build/tools/objtool/objtool \
+	  --config $(T)/kernel.config --source-config $(T)/kernel.config \
+	  --baseline-manifest $(IN)/export/manifest.json \
+	  $(if $(PREVIOUS_CENSUS),--previous-census $(PREVIOUS_CENSUS))
 
 $(IN)/inventory.stamp: $(IN)/source-modules.json $(IN)/linked-ir.bc $(C)/split
 	$(PYTHON) -m tools.aot.tree inventory --tree $(T)

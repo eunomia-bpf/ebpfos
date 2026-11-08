@@ -45,22 +45,22 @@ static int export_object(struct object *object, const char *directory,
 		if (entries[i].object != object) continue;
 		struct entry *attempt = &entries[entries[i].load_index];
 		fprintf(loads, "%s,%s,%d,%d,entry-%zu,%u,", entries[i].target,
-			rc ? object->native_error ? "native" : !attempt->automatic && attempt->verified_error ? "verified_load_failed" : "pipeline_bug" : entries[i].tier == BPF_PROG_TIER_VERIFIED ? diagnostic_arm ? "diagnostic_pass" : "verified" : "trusted",
+			verification_only ? (rc ? attempt->verified_error ? "rejected" : "load_infrastructure" : diagnostic_arm ? "diagnostic_pass" : "verified") : rc ? object->native_error ? "native" : !attempt->automatic && attempt->verified_error ? "verified_load_failed" : "pipeline_bug" : entries[i].tier == BPF_PROG_TIER_VERIFIED ? diagnostic_arm ? "diagnostic_pass" : "verified" : "trusted",
 			rc, attempt->verified_error, i, attempt->rejection_log_level);
    csv_text(loads, attempt->rejection);
    if (diagnostic_arm) { fputc(',', loads); csv_text(loads, entries[i].verification); }
-   fputc('\n', loads);
+   fprintf(loads, ",%u\n", attempt->bodies);
 	}
 	fflush(loads);
 	if (rc) {
 		fprintf(stderr, "%s: load %s: %d\n", object->native_error ? "JIT failure" : object->loading && !object->loading->automatic && object->loading->verified_error ? "verified load failed" : "pipeline bug", object->path, rc);
-		if (!object->native_error) result = 1;
+		if (!object->native_error && !(verification_only && object->loading && object->loading->verified_error)) result = 1;
 	}
 	for (size_t i = 0; i < count; i++) {
 		if (entries[i].object != object) continue;
 		char label[64];
 		snprintf(label, sizeof(label), "entry-%zu", i);
-		if (!rc && !diagnostic_arm && aot_export_fd(entries[i].fd, label, directory, records)) result = 1;
+		if (!rc && !diagnostic_arm && !verification_only && aot_export_fd(entries[i].fd, label, directory, records)) result = 1;
 		free(entries[i].rejection); entries[i].rejection = NULL;
 		free(entries[i].verification); entries[i].verification = NULL;
 		free(entries[i].sizes); entries[i].sizes = NULL;
@@ -158,7 +158,7 @@ static void record_stopped_load(struct export_work *work, struct object *object,
    fprintf(part_loads, "%s,pipeline_bug,%d,0,entry-%zu,0,", entries[i].target, -ETIME, i);
    csv_text(part_loads, reason);
    if (diagnostic_arm) { fputc(',', part_loads); csv_text(part_loads, ""); }
-   fputc('\n', part_loads);
+   fputs(",0\n", part_loads);
   }
   if (fclose(part_loads)) atomic_store(&work->result, 1);
  }
@@ -307,8 +307,11 @@ int main(int argc, char **argv)
   free(line); fclose(command_line);
  }
 
+	if (argc > 1 && !strcmp(argv[1], "--verify-only")) {
+		verification_only = true;--argc;++argv;
+	}
 	if (argc != 3 && argc != 4) {
-		fprintf(stderr, "usage: %s plan.tsv output-directory [load-jobs]\n", argv[0]);
+		fprintf(stderr, "usage: %s [--verify-only] plan.tsv output-directory [load-jobs]\n", argv[0]);
 		return 2;
 	}
 	mkdir(argv[2], 0755);
@@ -319,7 +322,7 @@ int main(int argc, char **argv)
 	snprintf(path, sizeof(path), "%s/loads.csv", argv[2]);
 	loads = fopen(path, "w");
 	if (!loads) return 2;
-	fprintf(loads, "function,tier,load_error,verified_error,program,verifier_log_level,rejection%s\n",
+	fprintf(loads, "function,tier,load_error,verified_error,program,verifier_log_level,rejection%s,bodies\n",
          diagnostic_arm ? ",verification" : "");
 	/* Shared table-entry resolution needs the same native BTF as live loading. */
 	source_fd = source_btf(NULL, &types);

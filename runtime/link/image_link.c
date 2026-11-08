@@ -52,6 +52,7 @@ struct entry {
  bool fd_owned;
  bool target_binding_attempted;int target_binding_error;
  size_t load_index; /* First row for this object/program; targets stay distinct. */
+ uint32_t bodies; /* Actual libbpf function records submitted to BPF_PROG_LOAD. */
  int verified_error;
  unsigned rejection_log_level;
  char *rejection, *verification;
@@ -66,6 +67,7 @@ static struct entry *entries;
 static size_t count;
 static int source_fd;
 static bool keep_native_components;
+static bool verification_only;
 static unsigned rejection_log_level = 4;
 static const struct btf *source_types;
 struct image_method {char *field, *marker;struct entry *entry;};
@@ -129,6 +131,7 @@ static int prepare_program(struct bpf_program *program,
   int rc = ebpfos_field_authority_prepare(bpf_object__btf(object->bpf), opts, field_authority);
   if (rc) return rc;
  }
+ entry->bodies = opts->func_info_cnt;
  entry->program_type = bpf_program__type(program);
  entry->attach_type = opts->expected_attach_type;
  entry->program_flags = opts->prog_flags;
@@ -544,6 +547,10 @@ static int load_object(struct object *object)
 {
  int rc = read_object(object);
  if (rc) {object->load_error = rc;goto done;}
+ if (verification_only)
+  for (size_t i = 0; i < count; ++i) if (entries[i].object == object) {
+   entries[i].tier = BPF_PROG_TIER_VERIFIED;entries[i].automatic = false;
+  }
  bool frames_read = object->nframes != 0;
  for (size_t i = 0; i < count; ++i)
   if (entries[i].object == object && entries[i].tier == BPF_PROG_TIER_TRUSTED) {
