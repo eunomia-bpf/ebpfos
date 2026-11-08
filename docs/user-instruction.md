@@ -1735,3 +1735,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-08 09:57Z (after the report that nameless forward records from the unit debug-type pruning made the kernel refuse object BTF): "调试类型裁剪 是什么??? 我们是不是生成 BTF 也是标准的工具链?"
 
 - 2026-11-08 17:17Z (during the rung 2 build): "你现在功能和 usecase 实现的咋样了"
+
+- 2026-11-08 17:19Z (after the report on functions and use cases): "代码整理好了吗? 不会出现之前的混乱的情况? rung 都是什么? 以后和我介绍和论文里面都不许出现实验配置的缩写什么的"
