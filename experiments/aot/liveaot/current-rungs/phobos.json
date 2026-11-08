@@ -1,3 +1,6 @@
 {
-  "tree": "/workspaces/store/trees/edit-loop-native"
+  "tree": "/workspaces/store/trees/edit-loop-native",
+  "runtime": {
+    "memory_mib": 32768
+  }
 }
