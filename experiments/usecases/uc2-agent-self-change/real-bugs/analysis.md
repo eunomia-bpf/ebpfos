@@ -456,3 +456,24 @@ The compiled image was still the previously linked one. Coordinator main
 argument state as unknown rather than dereferencing unallocated slots.
 The next current replay will use an incrementally updated, matching image pair
 with that repair; the earlier fault remains historical evidence in its cohort.
+
+Job 82 rebuilt the shared minimal configuration on kernel 12ee885372 and passed
+its boot comparison: 5988 verified, 70280 trusted, 486 native. The joined export
+has seven actual per-object failures and no empty failure reason. The 2054-entry
+receipt from job 77 was a completed host collection failure, not a partial file
+write or a kernel regression: an unsupported label caused an otherwise finished
+2048-object batch to be absent from the joined result. Job 80 restored collection.
+The function table's retained A/B receipts always contained only five concrete
+failures from their original producer; neither cited the 2054-entry attempt.
+
+Job 83 could not revisit the former fault because its failed guest staging
+payload still existed. The shared guest launcher now preserves an unfinished
+payload/transcript under a failed-attempt name before reusing the stable launch
+path. No compiler product or failed-guest evidence is deleted. The targeted
+replay preserves other fix outcomes in the complete 103-pair summary.
+
+Before scoped publication of a real post-fix version, --scope-commit invokes the
+existing component reader on its full proposed translation unit and matching
+Native image. It records the complete discovered inline-holder closure instead
+of assuming a named, normally loaded root is independently replaceable. This
+preparation alone makes no scoped-execution claim.
