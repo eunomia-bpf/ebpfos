@@ -127,3 +127,10 @@ UAPI tree omits linux/bpf_kernel_rule.h. The scanner build now also reads the
 existing producer source's include/uapi directory, after the SDK headers, so
 this project extension comes from the same configured kernel. No header copy,
 SDK fork or host installation is introduced. The guest workload has not run.
+
+Job 81 reached the raw UAPI headers but stopped on their intentional userspace
+warning. The original scanner recipe used kernel/tools/include/uapi before
+kernel/include/uapi. That ordering is retained after the SDK directory, so
+ordinary userspace types come from the producer's tools headers and the
+project-only extension still comes from its UAPI source. No warning is
+suppressed and no compiler policy is changed.

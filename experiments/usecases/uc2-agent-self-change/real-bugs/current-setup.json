@@ -98,11 +98,11 @@
   "raw": "/workspaces/store/trees/edit-loop-native/inputs/real-fixes",
   "scope": "Current-context projection and normal-admission attempts only. No bug-catching rate, complete fix admission or scope-binding result.",
   "latest_export_attempt": {
-    "job": 77,
+    "job": 80,
     "linked_into_image": false,
     "status": "failed",
-    "failure_records": 2054,
-    "cause": "collector did not recognize verified_load_failed on an automatic trusted-retry failure; affected batch remained absent from joined export"
+    "failure_records": 7,
+    "cause": "joined export retained per-object failures; batch collection restored"
   },
   "export_receipt_scope": "Retained job 56 image cohort; latest unlinked export attempt is recorded separately."
 }

@@ -448,3 +448,11 @@ The loader's new label is now limited to explicitly requested normal loads;
 automatic attempts keep the existing export protocol. No kernel or admission
 behavior changes. This attempt was not linked into a new compiled image;
 current-setup.json keeps its failure separately from the retained image cohort.
+
+Job 80 at main a15b5ee651 restored partial-export collection: the joined result
+retains seven individual failures rather than losing the complete batch.
+The compiled image was still the previously linked one. Coordinator main
+24e0270778 now pins kernel 12ee885372, which models missing native-stack
+argument state as unknown rather than dereferencing unallocated slots.
+The next current replay will use an incrementally updated, matching image pair
+with that repair; the earlier fault remains historical evidence in its cohort.
