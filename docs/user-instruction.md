@@ -1739,3 +1739,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-08 17:19Z (after the report on functions and use cases): "代码整理好了吗? 不会出现之前的混乱的情况? rung 都是什么? 以后和我介绍和论文里面都不许出现实验配置的缩写什么的"
 
 - 2026-11-08 17:29Z (on the proposal to replace configuration shorthand in the paper draft with the full names): "改"
+
+- 2026-11-08 17:32Z (on the list of what remains untidy: second build entry, old input directories, finished experiments, open audit items): "去清理归档, 尽可能不要用旧的"
