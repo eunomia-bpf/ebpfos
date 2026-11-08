@@ -47,6 +47,11 @@ BTF_ID_FLAGS(func,scalar_context_clobber)
 BTF_KFUNCS_END(scalar_context_kfuncs)
 static const struct btf_kfunc_id_set scalar_context_set={
  .owner=THIS_MODULE,.set=&scalar_context_kfuncs};
+BTF_KFUNCS_START(scalar_context_sleepable_entries)
+BTF_ID_FLAGS(func,scalar_context_body,KF_SLEEPABLE)
+BTF_KFUNCS_END(scalar_context_sleepable_entries)
+static const struct btf_kfunc_id_set scalar_context_sleepable_set={
+ .owner=THIS_MODULE,.set=&scalar_context_sleepable_entries};
 static int trampoline_show(struct seq_file *stream,void *unused)
 {
  unsigned long value=scalar_context_body(7);
@@ -71,6 +76,8 @@ static const struct proc_ops operations={.proc_open=open_probe,.proc_read=seq_re
 static int __init start(void)
 {
  int error=register_btf_kfunc_id_set(BPF_PROG_TYPE_TRACING,&scalar_context_set);
+ if(error)return error;
+ error=register_btf_fmodret_id_set(&scalar_context_sleepable_set);
  if(error)return error;
  if(!proc_create("scalar_context",0444,NULL,&operations))return -ENOMEM;
  if(!proc_create("scalar_context_trampoline",0444,NULL,&trampoline_ops)) {

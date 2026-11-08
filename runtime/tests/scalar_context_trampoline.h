@@ -42,7 +42,7 @@ static struct trampoline_program trampoline_load(const char *name,int replacemen
  trampoline_assert("program_found",result.program!=NULL,1);
  if(replacement){
   trampoline_assert("replace_type",bpf_program__set_expected_attach_type(result.program,BPF_TRACE_REPLACE),0);
-  trampoline_assert("replace_component",bpf_program__set_flags(result.program,BPF_F_EBPFOS_COMPONENT),0);
+  trampoline_assert("replace_component",bpf_program__set_flags(result.program,BPF_F_EBPFOS_COMPONENT|BPF_F_SLEEPABLE),0);
  }
  char *log=calloc(1,1<<20);trampoline_assert("log_allocation",log!=NULL,1);
  bpf_program__set_log_buf(result.program,log,1<<20);bpf_program__set_log_level(result.program,2);
