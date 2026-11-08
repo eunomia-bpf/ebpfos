@@ -1721,3 +1721,5 @@ Recorded 2026-11-07 20:10Z. A read-only assistant audit found 32 places where th
 Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself and closes each in experiments/edit-loop/audit-20261107.md after testing it and running the tree. BTFNAME and SPEED take one wrap-up turn (commit finished edits, delete unfinished ones) and stop; their remaining work is the coordinator's. NOHASH continues hash and output-deletion cleanup outside tools/aot, tools/toolchain, experiments/edit-loop and the pahole scripts. A lane for the phobos-vt runtime and use-case line starts once they stop.
 
 - 2026-11-07 23:55Z (after the coordinator reported that extraction found 13,038 of 21,212 units changed after a 508-object recompile): "13038 个单元变化这个要先修, 不要等 B. 别的部分的进度?"
+
+- 2026-11-08 03:55Z (after the coordinator reported job 526 at 9 of 28 lowering passes, about 7 min per pass, B about 08:00): "干嘛这么慢?"
