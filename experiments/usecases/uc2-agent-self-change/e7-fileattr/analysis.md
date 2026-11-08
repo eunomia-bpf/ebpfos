@@ -134,3 +134,9 @@ kernel/include/uapi. That ordering is retained after the SDK directory, so
 ordinary userspace types come from the producer's tools headers and the
 project-only extension still comes from its UAPI source. No warning is
 suppressed and no compiler policy is changed.
+
+Job 84 at main 84662f3393 completed current preparation on kernel 12ee885372:
+the scanner and reusable ext4 fixture built, fileattr_fill_flags compiled and
+packaged, and compilation/package time was 2.437 seconds. Raw preparation is
+TREE/raw/e7/current-preparation-20261108/preparation.json. This is not a guest
+admission, filesystem workload, scoped-execution or application-gain result.

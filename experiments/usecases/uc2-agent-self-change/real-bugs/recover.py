@@ -23,6 +23,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--project', action='store_true', help='project actual patches on the current configured source')
+    parser.add_argument('--scope-commit', help='derive post-fix component closure using the shared source reader')
     parser.add_argument('--admit-all', action='store_true', help='attempt all projected fixes on the current configuration')
     parser.add_argument('--admit-commit', help='normally load both versions of one retained fix; never execute either')
     args = parser.parse_args()
@@ -101,10 +102,12 @@ def main():
     (output/'recovery.json').write_text(json.dumps(result, indent=2)+chr(10))
     print(json.dumps({key:result[key] for key in
         ['function_pairs','recovered_function_pairs','archived_configured_IR_recovered']}))
-    if args.project or args.admit_commit or args.admit_all:
+    if args.project or args.admit_commit or args.admit_all or args.scope_commit:
         projections = project(args.tree.resolve(), output, result)
         selected = commits if args.admit_all else [next(c for c in commits if c.startswith(args.admit_commit))] if args.admit_commit else []
-        outcomes = []
+        history = output/'current-replay.json'
+        outcomes = json.loads(history.read_text()) if history.exists() else []
+        outcomes = [row for row in outcomes if row['commit'] not in selected]
         for commit in selected:
             if projections[commit]['status']=='projected':
                 try:
@@ -117,6 +120,9 @@ def main():
             (output/'current-replay.json').write_text(json.dumps(outcomes, indent=2)+chr(10))
         if selected:
             summarize(output, pairs, projections, outcomes)
+        if args.scope_commit:
+            commit = next(c for c in commits if c.startswith(args.scope_commit))
+            plan_scope(args.tree.resolve(), output, commit)
 
 
 
@@ -305,6 +311,28 @@ def summarize(output, pairs, projections, outcomes):
     write_if_changed(output/'current-pairs.csv', stream.getvalue())
     print('pair outcomes', {outcome:sum(r['pair_outcome']==outcome for r in table)
           for outcome in sorted({r['pair_outcome'] for r in table})}, flush=True)
+
+
+def plan_scope(tree, output, commit):
+    """Discover all post-fix holders before a scoped publication attempt."""
+    from runtime.link.components import Components
+    folder = output/commit/'current-admission'
+    data = json.loads((folder/'result.json').read_text())
+    proposal = next(row for row in data['observations']
+                    if row.get('version')=='new' and row.get('targets'))
+    source = folder/proposal['guest_label']/'source.bc'
+    work = folder/'scope'
+    catalog = Components.discover(source, tree/'inputs/native.vmlinux', work=work,
+        reader=tree/'compiler/link-units', changed_members=data['functions'], after_initmem=True)
+    catalog.write(work/'components.json.gz')
+    selected = [component for component in catalog.list() if set(data['functions']).intersection(
+                component['members']+component.get('source_functions', []))]
+    report = dict(commit=commit, functions=data['functions'],
+        source=str(source), catalog=str(work/'components.json.gz'), components=selected,
+        scope='Post-fix component/inline-holder discovery only; no publication or execution result.')
+    (work/'plan.json').write_text(json.dumps(report,indent=2)+chr(10))
+    print('post-fix component closure',len(selected),'components',
+          sum(len(component['members']) for component in selected),'member instances',flush=True)
 
 
 if __name__ == '__main__':

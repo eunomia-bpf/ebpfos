@@ -180,7 +180,12 @@ def guest(work,out,image,files,launch,label,*,memory_mib=2048,extra_qemu_args=()
     from tools.kvm_guest.command import qemu_command
     observe('guest', image=str(image), raw=str(out), label=label,
             input_use='retained' if Path(image).is_file() else 'unrecorded')
-    fs=work/(label+'-guest/fs');fs.mkdir(parents=True)
+    staging=work/(label+'-guest')
+    if (staging/'fs').exists():
+        # A failed launch keeps its original payload and transcript. Reuse
+        # the caller's stable launch path only after preserving that attempt.
+        staging.rename(work/(label+'-guest-failed-'+str(time.time_ns())))
+    fs=staging/'fs';fs.mkdir(parents=True)
     for name in ['bin','dev','proc','sys','output','trace','tmp']:(fs/name).mkdir()
     shutil.copyfile('/bin/busybox',fs/'bin/busybox');(fs/'bin/busybox').chmod(0o755)
     for name, source in files.items():
