@@ -80,7 +80,13 @@ def test_trampoline_publication(request, tmp_path):
     output = request.config.getoption('--guest-results')
     launch = chr(10).join(['set -e', '/bin/busybox insmod /fixture.ko',
                            '/check --trampoline > /output/controller.stdout 2> /output/controller.stderr',
-                           '/bin/busybox rmmod scalar_context_fixture', ''])
+                           '''waited=0
+while ! /bin/busybox rmmod scalar_context_fixture 2>/output/module-unload.stderr; do
+ /bin/busybox cat /sys/module/scalar_context_fixture/refcnt >> /output/module-reference-drain.log
+ test "$waited" -lt 30
+ /bin/busybox sleep 1
+ waited=$((waited+1))
+done''', ''])
     guest(tmp_path, output, tree/'inputs/native.bzImage',
           {'check': loader, 'trampoline.o': obj, 'fixture.ko': module/'scalar_context_fixture.ko'},
           launch, 'trampoline', memory_mib=2048, cpus=4, timeout_seconds=180, retire_staging=True)
