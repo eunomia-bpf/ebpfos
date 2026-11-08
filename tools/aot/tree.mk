@@ -183,6 +183,13 @@ boot: aot $(IN)/measurement.json
 	$(PYTHON) -m tools.eval.measure --config $(IN)/measurement.json --out $(T)/measure \
 	  --raw $(RAW)/measure-$$(date -u +%Y%m%dT%H%M%SZ)
 
+# The smallest prefix of A's programs whose image fails B: one link and one
+# boot per step on the current exports, then the whole image again
+# (experiments/edit-loop/boot_bisect.py).
+.PHONY: bisect
+bisect:
+	$(PYTHON) experiments/edit-loop/boot_bisect.py --tree $(T) --out $(RAW)/bisect-$$(date -u +%Y%m%dT%H%M%SZ)
+
 # Profile the same retained-input link used by ld.py, discarding only the
 # diagnostic image bytes. Native/AOT build outputs remain untouched.
 .PHONY: profile-link
