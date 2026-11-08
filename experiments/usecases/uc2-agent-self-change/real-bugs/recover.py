@@ -111,7 +111,8 @@ def main():
 
 def project(tree, output, recovery):
     from tools.aot.outputs import write_if_changed, publish
-    kernel = subprocess.check_output(['git', '-C', tree/'kernel', 'rev-parse', 'HEAD'], text=True).strip()
+    # tree/kernel is the producer's materialized source, not a git checkout.
+    kernel = json.loads((tree/'sync.json').read_text())['head']
     records = {}
     for commit, historical in recovery['commits'].items():
         folder = output/commit/'projection'
