@@ -144,6 +144,7 @@ def test_source_live_replace(request, tmp_path, mode):
 
     launch = '''exec 2>/output/launch.stderr
 set -e
+set -o pipefail
 address=
 while read candidate kind name rest; do
  if [ "$name" = hex_to_bin ]; then address=$candidate; break; fi
@@ -200,8 +201,20 @@ while [ ! -f /output/seen-before ]; do /bin/busybox usleep 1000; done
         selection = '--keep-native ' if full else ''
         if view:
             selection += '--cgroup /sys/fs/cgroup/canary '
+        # Retain one blocked-load stack even when the guest cannot export.
+        launch += """(
+ /bin/busybox sleep 60
+ for pid in $(/bin/busybox pidof image-link); do
+  echo "loader stack $pid"
+  /bin/busybox cat /proc/$pid/stack /proc/$pid/wchan
+ done
+ /bin/busybox cat /proc/meminfo
+) &
+load_diagnostic=$!
+"""
         launch += (f"/image-link --result /output/transaction.json {selection}/image/image.tsv -- "
-                   f"/bin/busybox sh -ec {shlex.quote(workload)} > /output/owner.log 2> /output/owner.err\n")
+                   f"/bin/busybox sh -ec {shlex.quote(workload)} 2> /output/owner.err | /bin/busybox tee /output/owner.log\n")
+        launch += 'kill "$load_diagnostic" 2>/dev/null || true\n'
     launch += '''/bin/busybox cat /proc/entry_link_source > /output/after.bin
 echo after > /output/phase
 while [ ! -f /output/seen-after ]; do /bin/busybox usleep 1000; done
