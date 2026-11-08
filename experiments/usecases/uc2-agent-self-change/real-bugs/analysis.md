@@ -359,3 +359,31 @@ expected admission gain.
 ## Original wide-RMW authority on current main
 
 [W wide-RMW replay](w-rmw/analysis.md) reduces field-authority first diagnostics 5 → 3 in the complete 4,887-root class. Verified roots remain 14 → 14, newly 0 / lost 0; post-fix verifier-plus-effects admission remains 1 → 1/103, with 0 established defect-attributed old refusals. The original decoder supplies 548 function scopes with additional exact write spans; no authority or stored-value check is bypassed.
+
+## Current source recovery and replay
+
+On 2026-11-08, phobos job 72 at main 503085488f recovered the exact historical
+parent/fix changed files and patches for every retained pair: 103 roots across
+79 fixes. The fetch added objects to the existing kernel repository without
+changing its branch, index or working source. It did not recover the lost
+configured IR or the old patch-projected snapshots. These remain different
+input cohorts, and the historical results above are unchanged.
+
+The current replay entry is `recover.py --tree TREE --project --admit-commit SHA`,
+wrapped in `flock TREE/.lock` and submitted through the existing job queue.
+Recovered inputs and candidate compiler products stay under
+`TREE/inputs/real-fixes`. Each actual patch is tried in reverse, then forward,
+against the producer's current source with zero patch fuzz; offsets and all
+patch diagnostics are retained. A patch that does not apply supplies no paired
+current source and is reported as unavailable, rather than as a verifier catch.
+
+The shared `runtime.link.source_proposal` adapter replays that configuration's
+actual Kbuild frontend with a VFS overlay, then uses its existing source
+extractor and generated make stage rules. Only candidate product prefixes move;
+Native, compiler tools, native feature inputs and provider units remain shared.
+No whole-image build, private configuration tree, effects checker, trusted retry
+or new compiler/verifier/runtime rule is introduced. Both versions are loaded
+through the normal production verifier/JIT in KVM, with a retained hex_to_bin
+normal-admission control before and after. Neither bug version is attached,
+selected or invoked. This stage alone establishes no scope binding, defect
+attribution or full M9 acceptance.
