@@ -522,171 +522,9 @@ def compare_diagnostics(spec, output):
 
 
 
-def prepare_ladder(path, *, inventory_only=False):
-    """Prepare every configuration through the shared build/compiler tools."""
-    spec = json.loads(Path(path).read_text())
-    work, inputs = Path(spec['work']), Path(spec['inputs'])
-    raw = ROOT/'results'/spec['raw']
-    raw.mkdir(parents=True, exist_ok=True)
-    inputs.mkdir(parents=True, exist_ok=True)
-    source = Path(spec['source'])
-    # Resolve all six configurations before starting any expensive build.
-    for rung in spec['rungs']:
-        target = inputs/rung['name']
-        target.mkdir(exist_ok=True)
-        if rung.get('native_config'):
-            shutil.copyfile(rung['native_config'], target/'kernel.config')
-            continue
-        if (target/'kernel.config').exists():
-            continue
-        work.mkdir(parents=True, exist_ok=True)
-        configure = rung.get('configure', [['make','-C',str(source),'O='+str(work),'LLVM=-18',
-                     'KCONFIG_ALLCONFIG='+str(Path(rung['fragment']).resolve()), 'allnoconfig']])
-        for index, argv in enumerate(configure):
-            run_step(raw, rung['name']+'-config-'+str(index), argv, heavy=False)
-        shutil.copyfile(work/'.config', target/'kernel.config')
-    failed = False
-    def prepare_native(rung):
-        name = rung['name']
-        target = inputs/name
-        receipt = target/'preparation.json'
-        image = Path(rung.get('native_vmlinux', rung.get('image', target/'vmlinux')))
-        supplied = bool(rung.get('native_vmlinux'))
-        inventory_path = rung.get('definitions', str(target/'inventory/functions-0.tsv'))
-        if receipt.exists() and not supplied and not rung.get('source_modules'):
-            previous = json.loads(receipt.read_text())
-            if (previous['status'] in {'native_prepared', 'prepared'} and
-                    previous.get('native_vmlinux', str(target/'vmlinux')) == str(image) and
-                    previous['inventory'] == inventory_path):
-                return previous
-        result = dict(status='building',native_image=str(rung.get('native_image', target/'bzImage')),
-                      native_vmlinux=str(image),
-                      inventory=inventory_path,raw=str(raw))
-        def record(stage):
-            result['stage'] = stage
-            receipt.write_text(json.dumps(result,indent=2)+'\n')
-        try:
-            for stage, argv in rung['commands'].items():
-                if stage == 'compile':
-                    continue
-                # Preserve the active rung and stage even if the process is
-                # interrupted before a command finishes or writes a status.
-                record(stage)
-                run_step(raw, name+'-'+stage, argv, resume=not supplied)
-            modules = []
-            if rung.get('source_modules'):
-                record('source-modules')
-                modules = json.loads(read(rung['source_modules']))
-                inventory_path = [str(target/'source-inventory'/str(index)/'functions.tsv')
-                                  for index in range(len(modules))]
-                result['inventory'] = inventory_path
-            for index, module in enumerate(modules):
-                stage = 'source-inventory-'+str(index)
-                record(stage)
-                run_step(raw, name+'-'+stage, [rung['inventory_tool'], '--input', module,
-                    '--out', str(Path(inventory_path[index]).parent),
-                    '--selection-file', '/dev/null'], resume=False)
-            dwarf = raw/(name+'-dwarf.log')
-            record('dwarf')
-            run_step(raw, name+'-dwarf', [spec.get('dwarfdump','llvm-dwarfdump-18'),
-                '--debug-info','--recurse-depth=1',str(image)],resume=not supplied)
-            inventory = table(inventory_path,'\t')
-            definitions = image_definitions(image,inventory,dwarf)
-            write_tiers(target/'definitions.csv',definitions)
-            result.update(status='native_prepared',definitions=len(definitions))
-            receipt.write_text(json.dumps(result,indent=2)+'\n')
-            if spec.get('staged'):
-                measurement = dict(staged=True, definitions=result['inventory'], census=rung['census'],
-                                   native_vmlinux=result['native_vmlinux'], measurement_rung=name)
-                if measure(measurement, ROOT/'experiments/measure/rungs'/name/'build-stages.csv', raw/(name+'-measurement')):
-                    raise RuntimeError('stage publication failed; build outputs retained')
-        except (OSError,ValueError,RuntimeError) as error:
-            result.update(status='failed',error=str(error))
-            print(str(error),file=sys.stderr,flush=True)
-        receipt.write_text(json.dumps(result,indent=2)+'\n')
-        return result
-    # Build, compile, verify and retire one rung before preparing the next.
-    for rung in spec['rungs']:
-        receipt = inputs/rung['name']/'preparation.json'
-        if receipt.exists() and json.loads(receipt.read_text()).get('retired_build_outputs'):
-            continue
-        result = prepare_native(rung)
-        if inventory_only:
-            failed |= result['status'] == 'failed'
-            continue
-        if result['status'] == 'prepared' and not rung.get('post_compile'):
-            continue
-        if result['status'] not in ('native_prepared', 'prepared'):
-            failed = True
-            continue
-        completed = False
-        try:
-            if rung.get('compiler'):
-                modules = json.loads(read(rung['source_modules']))
-                argv = [sys.executable, 'tools/compiler.py', 'whole-kernel', 'compile-source',
-                        '--compiler', rung['compiler'], '--native', result['native_vmlinux'],
-                        '--output', rung['census'], '--jobs', str(rung.get('jobs', 2))]
-                for module in modules:
-                    argv += ['--source', module]
-                result['stage'] = 'compile'
-                receipt.write_text(json.dumps(result,indent=2)+'\n')
-                source_inputs = Path(rung['census'])/'source-inputs'
-                source_inputs.mkdir(parents=True, exist_ok=True)
-                run_step(raw,rung['name']+'-compile',argv,resume=True,
-                         env=dict(os.environ, TMPDIR=str(source_inputs)))
-                measurement = dict(staged=True, definitions=result['inventory'], census=rung['census'],
-                                   native_vmlinux=result['native_vmlinux'], measurement_rung=rung['name'])
-                if measure(measurement, ROOT/'experiments/measure/rungs'/rung['name']/'build-stages.csv',
-                           raw/(rung['name']+'-measurement')):
-                    raise RuntimeError('stage publication failed; build outputs retained')
-            if 'compile' in rung['commands']:
-                result['stage'] = 'compile'
-                receipt.write_text(json.dumps(result,indent=2)+'\n')
-                run_step(raw,rung['name']+'-compile',rung['commands']['compile'],resume=True)
-            if rung.get('post_compile'):
-                for stage, argv in rung['post_compile'].items():
-                    result['stage'] = stage
-                    receipt.write_text(json.dumps(result,indent=2)+'\n')
-                    run_step(raw,rung['name']+'-'+stage,argv,resume=True)
-                measurement = dict(staged=True, definitions=result['inventory'], census=rung['census'],
-                                   native_vmlinux=result['native_vmlinux'], measurement_rung=rung['name'],
-                                   verification_records=rung['verification_records'], export_records=rung['verification_records'])
-                if measure(measurement, ROOT/'experiments/measure/rungs'/rung['name']/'build-stages.csv', raw/(rung['name']+'-measurement')):
-                    raise RuntimeError('stage publication failed; build outputs retained')
-            result.update(status='prepared',stage='complete')
-            result.pop('error',None)
-            completed = True
-        except (OSError,ValueError,RuntimeError) as error:
-            failed = True
-            # The native inventory remains usable even when compilation fails.
-            result['error'] = str(error)
-            print(str(error),file=sys.stderr,flush=True)
-        receipt.write_text(json.dumps(result,indent=2)+'\n')
-    return int(failed)
 
 
 
-def compile_inputs(path):
-    """Run the existing whole-image compiler without starting verifier guests."""
-    spec = json.loads(Path(path).read_text())
-    sys.path.insert(0,str(Path(__file__).with_name('whole_image')))
-    import run as compiler
-    from single_pass_benchmark import restore
-    inputs, tools, raw = (Path(spec[key]) for key in ('inputs','compiler','raw'))
-    tools.mkdir(parents=True,exist_ok=True)
-    raw.mkdir(parents=True,exist_ok=True)
-    compiler.KERNEL_BUILD = inputs
-    compiler.FROZEN_STAGES = restore(tools,Path(spec['snapshot']),{})
-    compiler.BPF_CPU = 'v4'
-    prepared = inputs/'prepared'
-    run_step(raw,'prepare',[str(tools/'units'),'--input',str(inputs/'linked-ir.bc'),
-        '--out',str(prepared),'--prepare','--preserve-source-bodies'],resume=True)
-    run_step(raw,'inventory',[str(tools/'units'),'--input',str(prepared/'linked.bc'),
-        '--out',str(inputs/'inventory'),'--inventory'],resume=True)
-    rows = table(inputs/'inventory/functions-0.tsv','\t')
-    memory_record(raw,'compile')
-    compiler.compile_all(tools,raw,prepared/'linked.bc',rows,spec.get('jobs',2),0)
-    return 0
 
 
 def measure_ladder(path, output, *, raw=None, resume=False):
@@ -695,8 +533,6 @@ def measure_ladder(path, output, *, raw=None, resume=False):
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     results = []
-    if spec.get('staged'):
-        prepare_ladder(path)
     for rung in spec['rungs']:
         name = rung['name']
         recipe = Path(rung.get('measurement', str(Path(spec['inputs'])/name/'measurement.json')))
@@ -1003,54 +839,12 @@ def measurement_main(argv=None):
     parser.add_argument('--out', type=Path, default=ROOT/'experiments/measure')
     parser.add_argument('--raw', type=Path)
     parser.add_argument('--resume', action='store_true', help='finish reporting the latest attempt; reuse recorded stage outcomes')
-    parser.add_argument('--rung', help='configuration ladder rung; rebuild from source unless --config is supplied')
-    parser.add_argument('--resume-from', type=Path, help='resume export and measurement from a completed producer trial')
-    parser.add_argument('--resume-at', choices=['source', 'corpus', 'export'], help=argparse.SUPPRESS)
-    parser.add_argument('--to', choices=['native', 'source', 'export'], help='stop after a stored build stage')
-    parser.add_argument('--engine-image', type=Path, help='explicit export engine for a retained producer cohort')
-    parser.add_argument('--after', type=int, action='append', default=[], help='Pueue task that must succeed before this build')
-    parser.add_argument('--commit', default='HEAD', help='commit exported for a queued rung build')
-    parser.add_argument('--patch', type=Path, action='append', default=[], help='source patch applied to the frozen commit')
-    parser.add_argument('--kernel-patch', type=Path, action='append', default=[], help='patch applied to the pinned kernel')
-    parser.add_argument('--queue-job', type=Path, help=argparse.SUPPRESS)
-    parser.add_argument('--work', type=Path, help='persistent rebuild inputs (default: /workspaces/measure-inputs/RUNG)')
-    parser.add_argument('--jobs', type=int, default=2, help='parallel rebuild workers')
-    parser.add_argument('--kernel-source', type=Path, default=ROOT/'kernel')
+    parser.add_argument('--rung', help='label for the supplied make-tree measurement recipe')
     parser.add_argument('--ladder', type=Path,
                         help='measure every available rung recipe, retaining each daily schedule')
-    parser.add_argument('--prepare-ladder', type=Path,
-                        help='prepare each configured rung through shared build and compiler commands')
-    parser.add_argument('--inventory-only', action='store_true',
-                        help='prepare all ladder inventories and denominators without compiling')
-    parser.add_argument('--compile-inputs', type=Path,
-                        help='run the shared compile pass on a configured rung source image')
     args = parser.parse_args(argv)
-    if args.compile_inputs:
-        return compile_inputs(args.compile_inputs)
-    if args.prepare_ladder:
-        return prepare_ladder(args.prepare_ladder, inventory_only=args.inventory_only)
-    if args.inventory_only:
-        parser.error('--inventory-only requires --prepare-ladder')
     if args.ladder:
         return measure_ladder(args.ladder, args.out, raw=args.raw, resume=args.resume)
-    if args.rung and args.config is None:
-        if args.queue_job is None:
-            from tools.aot.rung import submit_rung
-            return submit_rung(args)
-        from tools.aot.rung import rebuild
-        source_state = json.loads((Path(__file__).resolve().parents[2].parent/'source-state.json').read_text())
-        raw = args.raw or ROOT/'results'/('repro-'+args.rung)
-        config = rebuild(args.rung, args.work or Path('/workspaces/measure-inputs')/args.rung,
-                         raw, jobs=args.jobs, source=args.kernel_source,
-                         resume=True, source_state=source_state, resume_at=args.resume_at,
-                         engine_image=args.engine_image, to=args.to)
-        if args.to:
-            return 0
-        status = measure(config, args.out/'rungs'/args.rung/'rebuild.csv', raw)
-        if config.get('export_failures'):
-            print('A failed; B ran on the exported part. See '+config['export_failures'], flush=True)
-            return status or 1
-        return status
     args.config = args.config or ROOT/'experiments/measure/ladder/config.json'
     config = json.loads(args.config.read_text())
     if 'rungs' in config:

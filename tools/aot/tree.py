@@ -96,7 +96,7 @@ def inventory(tree):
 
 
 def recipe(tree, rung, jobs, workload_path=None):
-    """The B recipe that tools.eval.measure links and boots, as tools/aot/rung.py writes it."""
+    """The B recipe consumed by tools.eval.measure after make links the image."""
     inputs, kernel, exported = tree/'inputs', tree/'kernel', tree/'inputs/export'
     level = LEVELS.index(rung)+1
     workload_path = workload_path or ROOT/'experiments/aot/a3d'/('rung'+str(level))/'config.json'

@@ -39,14 +39,14 @@ than a second source of module ownership.
 | Open component versions and publish entry links | [runtime/link/component_version.py](../runtime/link/component_version.py) |
 | Prepare source layout updates | [runtime/link/layout_update.py](../runtime/link/layout_update.py) |
 | Prepare native source imports | [runtime/native/native_imports.py](../runtime/native/native_imports.py) |
-| Submit commit and patch snapshots for rung builds | [tools/aot/rung.py](../tools/aot/rung.py) |
+| Build configured images in the persistent make tree | [tools/aot/tree.mk](../tools/aot/tree.mk), [pipeline_run.sh](../experiments/edit-loop/pipeline_run.sh) |
 | Build source-matched native and AOT images | [tools/aot/build.py](../tools/aot/build.py) |
 | Replace native sections during the normal image link | [tools/aot/ld.py](../tools/aot/ld.py) |
 | Compare serial, concurrent guests and concurrent in-guest loads on retained rung inputs | [compare.py](../experiments/p-compiler/export-speed/compare.py), [warm.py](../experiments/p-compiler/export-speed/warm.py) |
 | Export verifier/JIT output for AOT linking, with optional forked load workers and ordered records | [runtime/aot/image_export.c](../runtime/aot/image_export.c) |
 | Run native/AOT workload comparisons | [tools/eval/whole_image/image_workloads.py](../tools/eval/whole_image/image_workloads.py) |
 | Admit keyed builds through Pueue and retain completion receipts | [tools/jobs](../tools/jobs/) |
-| Run the declared measurement pipeline | [tools/eval/measure.py](../tools/eval/measure.py); [rung.py](../tools/aot/rung.py) prepares its shared host-tool stage and can resume that stage for a frozen cohort. |
+| Run the declared measurement pipeline | [tools/eval/measure.py](../tools/eval/measure.py); consumes the measurement recipe produced by the make tree. |
 | Generate function results from TEST/MEASURE receipts and use-case summaries from committed experiment records | [tools/eval/function_table.py](../tools/eval/function_table.py), [tools/eval/function_receipts.py](../tools/eval/function_receipts.py) |
 | Build QEMU commands, transport guest inputs and collect KVM output | [tools/kvm_guest/](../tools/kvm_guest/), with shared commands in `command.py` |
 | Generate the BTF publication module and selected Source from the persistent configuration tree | [prepare.py](../experiments/v-linking/l9/module-storage/prepare.py) |
@@ -110,7 +110,7 @@ from source compilation to native-section replacement.
 
 | Module | Path | Responsibility |
 |---|---|---|
-| AOT configuration and native builds | `tools/aot/rung.py`, `build.py`, `kernel_config.sh` | Reuse config and Native products by kernel/config/compiler inputs across requests; build from the read-only kernel-tree export in `store/kernel/`; normalize source/build debug roots and build timestamps; serialize links in the shared Kbuild folder; retain matching Native/source inputs. |
+| AOT configuration and native builds | `tools/aot/tree.mk`, `tree.py`, `rung.py`, `build.py` | Reuse config and Native products by kernel/config/compiler inputs across requests; build from the read-only kernel-tree export in `store/kernel/`; normalize source/build debug roots and build timestamps; serialize links in the shared Kbuild folder; retain matching Native/source inputs. |
 | AOT image link | `tools/aot/link.py`, `ld.py`, `place_sections.py`, `native_sections.py` | Substitute emitted function sections through the ordinary kernel image link. |
 | AOT compiler support | Remaining `tools/aot/` passes and utilities | Prepare constants, function sections, patch/unwind records and import diagnostics. |
 | AOT export runtime | `runtime/aot/` | Build-time loader/JIT export, runtime capture and native execution controls. |
@@ -652,7 +652,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Upstream LTO gives each special kernel function its own original section. | [test_function_sections.py](../tools/aot/test_function_sections.py) |
 | The identity link must retain local calls, data references and init tables. | [test_link.py](../tools/aot/test_link.py) |
 | A real ELF link keeps unknown assembly storage within native boot ranges. | [test_native_sections.py](../tools/aot/test_native_sections.py) |
-| A rung uses one Kbuild directory; output tests do not require a timing clock. | [test_rung.py](../tools/aot/test_rung.py) |
+| Rung function checks use the persistent make tree; host tests cover its inputs. | [test_rung.py](../tools/aot/test_rung.py) |
 | An export placement failure must never publish a partial native fallback. | [test_section_refusals.py](../tools/aot/test_section_refusals.py) |
 | New init definitions keep their lifetime without freeing escaped helpers. | [test_sections.py](../tools/aot/test_sections.py) |
 | Trusted native varargs preserve the source call; ordinary proof still refuses. | [test_varargs.py](../tools/aot/test_varargs.py) |
@@ -2004,7 +2004,6 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Commit explicit evidence paths and owned table rows without foreign hunks. | [owned_rows.py](../tools/eval/whole_image/owned_rows.py) |
 | Refresh named deltas and emitted closure using existing P9 artifacts only. | [prefix_refresh.py](../tools/eval/whole_image/prefix_refresh.py) |
 | Derive cause-first clusters and matched closure movement from frozen snapshots. | [prefix_report.py](../tools/eval/whole_image/prefix_report.py) |
-| Build a committed generic kernel without the shared checkout's private fixtures. | [prepare_l1_image.py](../tools/eval/whole_image/prepare_l1_image.py) |
 | One durable WK publication phase across all background publishers. | [publication.py](../tools/eval/whole_image/publication.py) |
 | Publish an explicit verified WK selection through the shared Git workflow. | [publish_step.py](../tools/eval/whole_image/publish_step.py) |
 | Reuse source-graph closures across mutually recursive functions. | [reachability.py](../tools/eval/whole_image/reachability.py) |

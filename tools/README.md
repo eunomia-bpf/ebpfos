@@ -22,24 +22,12 @@ source snapshot instead. Each job and its descendants inherit
 an address-space limit of 20 GiB per process through `prlimit --as`.
 The submission prints the task ID and receipt path. Write that ID to the lane's
 existing `wait-job` file and end the turn; its loop uses `pueue wait` to resume it.
-`measure --rung` already submits itself, so invoke it directly.
-
-Resume a rung after its producer stages completed with
-`python3 -m tools.eval measure --rung 01-minimal --resume-from /path/to/trial`.
-Use `--to source` to retain Source without starting preparation or guests, or
-`--to export` to stop after A. `--resume-from` continues after the completed
-Source, or directly at export when preparation and pools have also completed.
-This retains that trial's completed Native and Source outputs, plus preparation
-and pools when present. `--engine-image /path/to/image` records a separately repaired export
-engine; it does not change which source cohort the compiled objects represent.
-
-After a host-tool failure, the same tool stage can be resumed separately through
-`python3 -m tools.aot.rung --prepare-tools --kernel-source SNAPSHOT/kernel
---source-root SNAPSHOT --source-state SNAPSHOT/../source-state.json
---work COHORT/build --inputs COHORT --out TRIAL/raw --jobs 16` in a queued job.
-It installs shared artifacts into the cohort and records tool-stage completion
-only after every required tool succeeds. Restarting the original frozen rung
-then reuses Native and the completed tool stage without changing its sources.
+Images are built only by `tools/aot/tree.mk`, through the queued
+`experiments/edit-loop/pipeline_run.sh`. `make kernel-image` (also
+`make busybox-kernel`) submits that path for `RUNG` in the shared
+`/workspaces/store/trees/edit-loop-native` tree.
+`tools.eval measure --config TREE/inputs/measurement.json` consumes its
+generated outputs; it does not build a rung.
 
 Snapshots hard-link immutable files by Git object identity; generated outputs
 stay writable and separate. Completed jobs remove their unreferenced snapshot
@@ -60,17 +48,6 @@ Native debug/macro paths and module identities use `/ebpfos/source` and
 roots when reopening files. Reproducible Kbuild timestamps avoid unrelated
 version-string changes. Source's Native dependency records canonical BTF
 types/prototypes/tags and variable linkage; code bytes and final addresses
-belong to the existing export/link identities. `--to native` retains a Native
-cohort for the committed incremental-identity experiment before Source work.
+belong to the existing export/link identities..
 Guest inputs use the shared virtio disk stream; callers do not select an input
 transport. The guest finds that disk by its serial and extracts with direct I/O.
-The campaign uses one CPU slot (`heavy`) and one guest slot (`kvm`). Queue a
-rung with `--to source`, then queue its `--resume-from SOURCE_TRIAL --after ID`
-continuation; that continuation uses `kvm`. The next rung's Source depends on
-the preceding Source task, so compilation and A+B can overlap. Both classes
-use the heavy resource admission limits; small diagnostics remain in `light`.
-Light jobs require 2 GiB available RAM and 2 GiB free disk/scratch; heavy jobs
-retain their 12/20/15 GiB requirements. Completed Source/pool cohorts retain
-their required products while GC retires duplicate frontend dumps and pre-pool
-intermediates. The old kernel build scripts and root build targets submit to
-the same queued rung command.

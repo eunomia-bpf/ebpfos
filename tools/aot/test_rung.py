@@ -1,6 +1,7 @@
-"""A rung uses one Kbuild directory; output tests do not require a timing clock."""
+"""Rung function checks use the persistent make tree; host tests cover its inputs."""
 import gzip
 import argparse
+import os
 import json
 from pathlib import Path
 import shutil
@@ -12,7 +13,6 @@ import pytest
 from tools import toolchain
 from tools.aot import rung
 from tools.eval.whole_image import image_workloads as boot
-from tools.eval.measure import run_step
 
 
 def function_inputs(arguments):
@@ -23,35 +23,21 @@ def function_inputs(arguments):
     return json.loads(options.config.read_text()), options.out
 
 
+def run_tree(name, output, target):
+    subprocess.run(['sh', str(rung.ROOT/'experiments/edit-loop/pipeline_run.sh'),
+                    '/workspaces/store/trees/edit-loop-native', str(output.resolve()),
+                    'config', target], cwd=rung.ROOT,
+                   env=dict(os.environ, RUNG=name), check=True)
+
+
 @pytest.mark.function_check
 @pytest.mark.guest
 @pytest.mark.parametrize('level', range(1, 7))
 def test_rung_source_compiles_and_loads(tmp_path, guest_arguments, level):
     config, output = function_inputs(guest_arguments)
-    case = config['rungs'][str(level)]
-    # The prepared transaction must consume this compilation's objects. A
-    # saved compilation receipt or an unrelated smoke object cannot replace it.
-    if not case.get('compile_and_load'):
-        pytest.fail('IMAGE: no production compile-to-load workload recipe for '+case['name'])
-    recipe = case['compile_and_load']
-    raw = output / ('compile-'+case['name'])
-    raw.mkdir(parents=True, exist_ok=True)
-    raw = raw.resolve()
-    if recipe.get('image_inputs'):
-        image_inputs = Path(recipe['image_inputs'])
-        image_inputs.mkdir(parents=True, exist_ok=True)
-        native_inputs = Path(recipe['native_inputs'])
-        for name in ('native.o', 'native.vmlinux'):
-            shutil.copy2(native_inputs/name, image_inputs/name)
-        flags = native_inputs/'native-kcflags.txt'
-        if flags.is_file():
-            shutil.copy2(flags, image_inputs/flags.name)
-    work = tmp_path/'build'
-    work.mkdir(exist_ok=True)
-    for index, command in enumerate(recipe['commands']):
-        command = [argument.replace('{work}', str(work)).replace('{raw}', str(raw))
-                   for argument in command]
-        run_step(raw, str(index), command, resume=True, minimum_memory=12)
+    run_tree(config['rungs'][str(level)]['name'], output/('compile-rung'+str(level)), 'export')
+    receipt = json.loads(Path('/workspaces/store/trees/edit-loop-native/inputs/export/receipt.json').read_text())
+    assert receipt['status'] == 'passed', receipt
 
 
 @pytest.mark.function_check
@@ -59,48 +45,14 @@ def test_rung_source_compiles_and_loads(tmp_path, guest_arguments, level):
 @pytest.mark.parametrize('level', range(1, 7))
 def test_rung_aot_boot_matches_native(tmp_path, guest_arguments, level):
     config, output = function_inputs(guest_arguments)
-    case = config['rungs'][str(level)]
-    raw = output/('link-'+case['name'])
-    raw.mkdir(parents=True, exist_ok=True)
-    for index, command in enumerate(case.get('aot_build', [])):
-        command = [argument.replace('{raw}', str(raw.resolve())) for argument in command]
-        run_step(raw, str(index), command, minimum_memory=12)
-    recipe = json.loads(Path(case['config']).read_text())
-    if case.get('aot_image'):
-        recipe['aot_image'] = case['aot_image']
-    if 'aot_image' not in recipe:
-        recipe['aot_image'] = str(Path(recipe['inputs'])/'aot.bzImage')
-    # Let the guest runner report missing images and real boot/workload errors.
-    boot.run({**recipe, 'mode': 'jit', 'cycles': 1},
-             output/('boot-'+case['name']), tmp_path/'boots')
+    run_tree(config['rungs'][str(level)]['name'], output/('boot-rung'+str(level)), 'boot')
 
 
 @pytest.mark.function_check
 @pytest.mark.guest
 def test_full_configuration_aot_boot(tmp_path, guest_arguments):
-    config, output = function_inputs(guest_arguments)
-    supplied = config['full_build']
-    raw = output/'full-configuration'
-    raw.mkdir(parents=True, exist_ok=True)
-    # Keep the accepted producer read-only; relink its Native inputs with
-    # current main through the normal Kbuild/objtool/BTF/compression path.
-    inputs = tmp_path/'full-inputs'
-    inputs.mkdir()
-    for name in ('native.o', 'native.vmlinux', 'native-kcflags.txt'):
-        (inputs/name).symlink_to((Path(supplied['inputs'])/name).resolve())
-    with (raw/'build.log').open('w') as log:
-        subprocess.run([sys.executable, '-m', 'tools.aot.build',
-                        '--kernel-source', str(rung.ROOT/'kernel'),
-                        '--work', supplied['work'], '--inputs', str(inputs),
-                        '--config', supplied['config'], '--jobs', str(supplied.get('jobs', 2)),
-                        '--manifest', config['full_link']['manifest'],
-                        '--pahole', supplied['pahole'], '--link-only'],
-                       cwd=rung.ROOT, stdout=log, stderr=subprocess.STDOUT, check=True)
-    recipe = config['full_configuration']
-    if isinstance(recipe, str):
-        recipe = json.loads(Path(recipe).read_text())
-    boot.run({**recipe, 'aot_image': str(inputs/'aot.bzImage'), 'cycles': 1},
-             raw, tmp_path/'boots')
+    _, output = function_inputs(guest_arguments)
+    run_tree('06-full', output/'full-configuration', 'boot')
 
 
 @pytest.mark.function_check
@@ -160,56 +112,6 @@ def test_rung_enables_requested_features_in_kernel_kconfig(tmp_path, level):
     assert {'CONFIG_PROC_FS=y', 'CONFIG_SYSFS=y', 'CONFIG_TMPFS=y'} <= resolved
 
 
-def test_compile_to_load_recipe_consumes_current_outputs(tmp_path, monkeypatch):
-    monkeypatch.setattr('tools.eval.measure.memory_record', lambda *args: None)
-    small = tmp_path/'small'
-    small.mkdir()
-    run_step(small, 'control', [sys.executable, '-c', 'pass'])
-    work = tmp_path/'build'
-    work.mkdir()
-    blocker = tmp_path/'unavailable'
-    blocker.touch()
-    calls = tmp_path/'source-calls'
-    config = tmp_path/'config.json'
-    runtime = tmp_path/'runtime.json'
-    image = tmp_path/'image'
-    runtime.write_text(json.dumps({'inputs': str(tmp_path), 'aot_image': str(image)}))
-    config.write_text(json.dumps({'rungs': {'1': {'name': 'fixture', 'config': str(runtime), 'compile_and_load': {
-        'commands': [
-            [sys.executable, '-c',
-             'from pathlib import Path; import sys; Path(sys.argv[1]).write_text("fresh"); '
-             'p=Path(sys.argv[2]); p.write_text(p.read_text()+"compile\\n" if p.exists() else "compile\\n")',
-             '{work}/compiled', str(calls)],
-            [sys.executable, '-c',
-             'from pathlib import Path; import sys; print(Path(sys.argv[1]).read_text()); '
-             'raise SystemExit(7 if Path(sys.argv[2]).exists() else 0)',
-             '{work}/compiled', str(blocker)]]}, 'aot_build': [[sys.executable, '-c',
-             'from pathlib import Path; import sys; Path(sys.argv[2]).write_bytes(Path(sys.argv[1]).read_bytes())',
-             str(work/'compiled'), str(image)]]}}}))
-    boots = []
-    def consume(recipe, raw, scratch):
-        boots.append(recipe)
-        assert Path(recipe['aot_image']).read_text() == 'fresh'
-        prepared = raw.parent/'compile-fixture'
-        assert (prepared/'1.log').read_text().strip() == 'fresh'
-        assert json.loads((prepared/'0-status.json').read_text())['returncode'] == 0
-        assert json.loads((raw.parent/'link-fixture/0-status.json').read_text())['returncode'] == 0
-    monkeypatch.setattr(boot, 'run', consume)
-    with pytest.raises(RuntimeError, match='1 exited 7'):
-        test_rung_source_compiles_and_loads(tmp_path, ['--config', str(config),
-                                                   '--out', str(tmp_path/'raw')], 1)
-    assert calls.read_text() == 'compile\n'
-    blocker.unlink()
-    test_rung_source_compiles_and_loads(tmp_path, ['--config', str(config),
-                                               '--out', str(tmp_path/'raw')], 1)
-    assert calls.read_text() == 'compile\n'
-    previous = tmp_path/'raw/compile-fixture/1-previous-000/1-status.json'
-    assert json.loads(previous.read_text())['returncode'] == 7
-    assert not boots
-    assert not image.exists()
-    test_rung_aot_boot_matches_native(tmp_path, ['--config', str(config),
-                                              '--out', str(tmp_path/'raw')], 1)
-    assert len(boots) == 1
 
 
 @pytest.mark.parametrize('timed', [False, True])
@@ -237,7 +139,7 @@ def test_clock_requirement_follows_actual_workload(tmp_path, monkeypatch, timed)
     assert clocks == [timed, timed]
 
 
-def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypatch):
+def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypatch):
     # Exercise the persistent tree's Git sync with a real repository. A
     # repeated dirty sync writes nothing; commit/revert/delete/rename all
     # preserve the untouched build inputs and their times.
@@ -324,177 +226,6 @@ def test_source_rebuild_keeps_one_cohort_and_valid_tool_cache(tmp_path, monkeypa
     assert (retained['first'].read_bytes(), retained['first'].stat().st_mtime_ns) == unchanged['first']
     assert retained['second'].read_bytes() != unchanged['second'][0]
     from tools.aot import build
-    from tools.eval import measure
-    monkeypatch.syspath_prepend(str(rung.ROOT/'tools/eval/whole_image'))
-    from tools.eval.whole_image import run as compiler
-    inputs, raw = tmp_path/'inputs', tmp_path/'raw'
-    calls = {}
-    resuming = False
-    executions = {}
-    executing_stage = None
-    pool_failure = True
-    reader_builds = []
-    actual_step = measure.run_step
-    llvm_binary = toolchain.path('libLLVM.so')
-
-    def output(argv, **options):
-        if argv[0] == 'git':
-            value = 'fixture\n' if argv[1] == 'rev-parse' else ''
-            return value if options.get('text') else value.encode()
-        raise AssertionError(argv)
-
-    def configure(source, work, fragments):
-        work.mkdir(parents=True)
-        (work/'.config').write_text('CONFIG_64BIT=y\n')
-
-    def build_tools(tools, logs, jobs):
-        assert tools == inputs/'compiler'
-
-    def step(folder, stage, argv, **options):
-        assert all(isinstance(argument, str) for argument in argv)
-        calls[stage] = argv
-        assert bool(options.get('resume')) == resuming
-        if stage in ('compile', 'prepare', 'pools', 'A'):
-            nonlocal executing_stage
-            executing_stage = stage
-            try:
-                return actual_step(folder, stage, argv, resume=resuming, heavy=False)
-            finally:
-                executing_stage = None
-        if stage == 'native':
-            modules = [str(inputs/name) for name in ('linked-ir.bc', 'startup-a.bc', 'startup-b.bc')]
-            (inputs/'source-modules.json').write_text(json.dumps(modules))
-            for module in modules:
-                Path(module).write_bytes(b'original configured Native module')
-        if stage.startswith('inventory-'):
-            assert Path(argv[0]).name == 'split'
-            assert argv[-2:] == ['--selection-file', '/dev/null']
-        if stage == 'native-symbols':
-            (folder/'native-symbols.log').write_text('public\nprivate_abi\nnoinstr\n')
-        if stage == 'native-entry-roles':
-            assert argv == [str(inputs/'compiler/link-units'), str(inputs/'linked-ir.bc'),
-                            str(inputs/'native.vmlinux'), '--source-module', str(inputs/'startup-a.bc'),
-                            '--source-module', str(inputs/'startup-b.bc')]
-            (folder/'native-entry-roles.log').write_text(json.dumps(dict(entries=[
-                dict(symbol='public'), dict(symbol='private_abi', private_to_holders=True),
-                dict(symbol='noinstr', entry_kind='noinstr') ])))
-
-    def execute(argv, **options):
-        unit = inputs/'compiled/7'
-        prepared = inputs/'prepared/7'
-        if executing_stage:
-            executions[executing_stage] = executions.get(executing_stage, 0)+1
-        if executing_stage == 'compile':
-            unit.mkdir(parents=True)
-            for name in ('source.bc', 'lowered.bc', 'program.o'):
-                (unit/name).write_bytes(name.encode())
-        elif executing_stage == 'prepare':
-            assert (unit/'source.bc').exists() and (unit/'lowered.bc').exists()
-            # The compile stage keeps its object: nothing is deleted to rebuild it.
-            prepared.mkdir(parents=True)
-            (prepared/'source.bc').hardlink_to(unit/'lowered.bc')
-            (prepared/'load.bc').write_bytes(b'packaged original bindings')
-            (prepared/'program.o').write_bytes(b'unbound BPF')
-        elif executing_stage == 'pools':
-            assert (prepared/'load.bc').read_bytes() == b'packaged original bindings'
-            if pool_failure:
-                return subprocess.CompletedProcess(argv, 1)
-            (prepared/'program.o').write_bytes(b'bound BPF')
-        elif executing_stage == 'A':
-            # The IR inputs stay after pools: nothing is retired (audit F29).
-            assert (prepared/'load.bc').exists() and (unit/'source.bc').exists()
-            assert (unit/'lowered.bc').read_bytes() == b'lowered.bc'
-            assert (prepared/'program.o').read_bytes() == b'bound BPF'
-            assert (inputs/'linked-ir.bc').read_bytes() == b'original configured Native module'
-        elif argv[:4] == [sys.executable, rung.ROOT/'tools/compiler.py', 'component-link', 'build-link-units']:
-            assert options['check']
-            assert argv[4] == inputs/'compiler/link-units'
-            reader_builds.append(argv)
-            argv[4].touch()
-        elif argv[0] == 'clang-18' and '-o' in argv:
-            Path(argv[argv.index('-o')+1]).touch()
-        return subprocess.CompletedProcess(argv, 0)
-
-    monkeypatch.setattr(subprocess, 'check_output', output)
-    monkeypatch.setattr(subprocess, 'run', execute)
-    monkeypatch.setattr(rung, 'configure', configure)
-    def install_tool(name, binary, **options):
-        binary.touch()
-        if name == 'link-units':
-            reader_builds.append(binary)
-    monkeypatch.setattr(toolchain, 'install', install_tool)
-    monkeypatch.setattr(toolchain, 'path', lambda name: llvm_binary)
-    monkeypatch.setattr(compiler, 'build_all', build_tools)
-    monkeypatch.setattr(measure, 'run_step', step)
-    with pytest.raises(RuntimeError, match='pools exited 1'):
-        rung.rebuild('01-minimal', inputs, raw, source=tmp_path/'kernel')
-    assert (inputs/'compiled/7/source.bc').exists()
-    assert (inputs/'prepared/7/load.bc').exists()
-    # Build outputs stay: nothing is retired or deleted (audit 2026-11-07 F29).
-    assert (inputs/'compiled/7/program.o').exists()
-    assert executions == dict(compile=1, prepare=1, pools=1)
-    # Actual stage receipts retry only failed pools, retaining its IR until it
-    # succeeds; a completed resume then needs no retired intermediate.
-    pool_failure = False
-    resuming = True
-    recipe = rung.rebuild('01-minimal', inputs, raw, source=tmp_path/'kernel', resume=True)
-    assert executions == dict(compile=1, prepare=1, pools=2, A=1)
-    assert not (raw/'retired-compiler-originals.json').exists()
-    assert calls['features'][3:] == ['capture-features', str(inputs/'native.bzImage'),
-                                    str(inputs/'native.vmlinux'), str(inputs)]
-    compile_argv = calls['compile']
-    assert compile_argv[:3] == [sys.executable, str(rung.ROOT/'tools/compiler.py'), 'whole-kernel']
-    assert [compile_argv[i+1] for i, arg in enumerate(compile_argv) if arg == '--source'] == [
-        str(inputs/name) for name in ('linked-ir.bc', 'startup-a.bc', 'startup-b.bc')]
-    assert calls['native-symbols'] == [str(inputs/'compiler/native-functions'),
-                                       str(inputs/'native.vmlinux')]
-    assert calls['prepare'][calls['prepare'].index('--native-symbols')+1] == str(inputs/'native-callable-symbols.txt')
-    # No second noinstr rule: the existing census owns its section handling.
-    assert (inputs/'native-callable-symbols.txt').read_text() == 'noinstr\npublic\n'
-    assert calls['A'][calls['A'].index('--output')+1] == str(inputs/'export')
-    assert recipe['link']['manifest'] == str(inputs/'export/bound-manifest.json')
-    assert recipe['link']['work'] == str(inputs/'build')
-    assert recipe['boot']['native_image'] == str(inputs/'native.bzImage')
-    assert recipe['boot']['aot_image'] == str(inputs/'aot.bzImage')
-    assert all(Path(path).name == 'functions.tsv' for path in recipe['definitions'])
-    assert (inputs/'virtio-block.raw').read_bytes() == (
-        b'EBPFOS rung 1 virtio block\n').ljust(1048576, b'\0')
-
-    # Resume consumes this cohort's retained config and successful stage
-    # receipts instead of rebuilding the native image after a later failure.
-    def refuse_reconfigure(*args):
-        raise AssertionError('resume must retain the captured configuration')
-    monkeypatch.setattr(rung, 'configure', refuse_reconfigure)
-    monkeypatch.setattr(compiler, 'build_all', refuse_reconfigure)
-    def retained_tool(name, binary, **options):
-        assert name == 'link-units'
-        install_tool(name, binary)
-    monkeypatch.setattr(toolchain, 'install', retained_tool)
-    resuming = True
-    resumed = rung.rebuild('01-minimal', inputs, raw, source=tmp_path/'kernel', resume=True)
-    assert resumed['link']['manifest'] == recipe['link']['manifest']
-    assert executions == dict(compile=1, prepare=1, pools=2, A=1)
-    assert not (raw/'retired-compiler-originals.json').exists()
-    assert len(reader_builds) == 1
-    (inputs/'compiler/link-units').unlink()
-    rung.rebuild('01-minimal', inputs, raw, source=tmp_path/'kernel', resume=True)
-    assert len(reader_builds) == 2
-    assert executions == dict(compile=1, prepare=1, pools=2, A=1)
-
-    # A later rung reuses the lane's existing Kbuild tree; the additional
-    # mechanism fragment follows that rung's ordinary configuration.
-    class Configured(Exception):
-        pass
-    def external_configure(source, work, fragments):
-        assert work == tmp_path/'shared-kbuild'
-        assert fragments[-2:] == [rung.ROOT/'configs/aot-network.config', tmp_path/'scope.config']
-        raise Configured
-    monkeypatch.setattr(rung, 'configure', external_configure)
-    with pytest.raises(Configured):
-        rung.rebuild('02-network', inputs, raw, source=tmp_path/'kernel',
-                     work=tmp_path/'shared-kbuild', fragments=[tmp_path/'scope.config'])
-
-
     # The same retained cohort must link after regenerable archives are
     # cleaned. Exercise real recursive GNU make, not copied flag assertions.
     monkeypatch.undo()

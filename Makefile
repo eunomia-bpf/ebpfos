@@ -4,9 +4,10 @@ SHELL := /bin/sh
 ROOT := $(CURDIR)
 KERNEL := $(ROOT)/kernel
 LANE ?= IMAGE
-BUILD_ROOT ?= /workspaces/$(LANE)-inputs/build
+TREE ?= /workspaces/store/trees/edit-loop-native
+BUILD_ROOT ?= $(TREE)/build
 KERNEL_OUT ?= $(BUILD_ROOT)
-KERNEL_IMAGE ?= $(KERNEL_OUT)/arch/x86/boot/bzImage
+KERNEL_IMAGE ?= $(TREE)/inputs/native.bzImage
 INITRAMFS ?= $(BUILD_ROOT)/initramfs.cpio.gz
 BPFTOOL_OUT ?= $(BUILD_ROOT)/bpftool
 BPFTOOL ?= $(BPFTOOL_OUT)/bpftool
@@ -48,7 +49,7 @@ check-submodule:
 	}
 
 kernel-image: check-submodule
-	@$(PYTHON) -m tools.eval measure --rung "$(RUNG)" --kernel-source "$(KERNEL)" --jobs "$(JOBS)"
+	@$(PYTHON) -m tools.jobs submit --heavy --lane "$(LANE)" -- env RUNG="$(RUNG)" JOBS="$(JOBS)" sh experiments/edit-loop/pipeline_run.sh "$(TREE)" "$(TREE)/raw/$(RUN_ID)" config boot
 
 bpftool: check-submodule
 	@mkdir -p "$(BPFTOOL_OUT)"
@@ -58,13 +59,5 @@ libbpf: check-submodule
 	@mkdir -p "$(LIBBPF_OUT)"
 	@$(PYTHON) -m tools.jobs submit --light --lane "$(LANE)" -- make -C "$(KERNEL)/tools/lib/bpf" OUTPUT="$(LIBBPF_OUT)/" -j"$(JOBS)"
 
-# Fresh outputs start at tinyconfig + configs/busybox-minimal.config.
-# Existing outputs retain their supplied configuration and incremental build.
-busybox-kernel: check-submodule
-	@$(PYTHON) -m tools.eval measure --rung "$(RUNG)" --kernel-source "$(KERNEL)" --jobs "$(JOBS)"
-
-# The general Lean project also builds independently of this repository.
-LAKE ?= $(if $(wildcard /workspaces/elan/bin/lake),/workspaces/elan/bin/lake,lake)
-.PHONY: formal
-formal:
-	@$(MAKE) -C formal check LAKE="$(LAKE)"
+# Both names reach the same persistent make tree.
+busybox-kernel: kernel-image

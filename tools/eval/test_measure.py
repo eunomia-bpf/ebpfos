@@ -23,31 +23,6 @@ class Measurement(unittest.TestCase):
 
 
 
-    def test_ladder_resolves_all_configs_before_building_each_own_inventory(self):
-        with tempfile.TemporaryDirectory() as directory:
-            p=Path(directory);work=p/'build';inputs=p/'inputs';events=[]
-            config=dict(work=str(work),inputs=str(inputs),source='source',raw='raw',rungs=[
-                dict(name=name,fragment='fragment',commands={'native':['native',name], 'compile':['compile',name]})
-                for name in ['minimal','network']])
-            path=p/'ladder.json';path.write_text(json.dumps(config))
-            def execute(raw,stage,argv,**options):
-                events.append(stage)
-                if '-config-' in stage:
-                    work.mkdir(exist_ok=True);(work/'.config').write_text(stage)
-                elif stage.endswith('-native'):
-                    target=inputs/stage.removesuffix('-native')
-                    (target/'inventory').mkdir()
-                    (target/'inventory/functions-0.tsv').write_text('id\tfunction\tsource\n0\tf\tf.c\n')
-            with patch.object(measure,'ROOT',p),patch.object(measure,'run_step',side_effect=execute), \
-                    patch.object(measure,'image_definitions',side_effect=[
-                        [dict(id='0',function='small',source='s.c')],
-                        [dict(id='0',function='large',source='l.c'),dict(id='1',function='other',source='l.c')]]):
-                self.assertEqual(measure.prepare_ladder(path),0)
-            self.assertEqual(events[:2],['minimal-config-0','network-config-0'])
-            self.assertLess(events.index('minimal-compile'),events.index('network-native'))
-            self.assertEqual(events[-1],'network-compile')
-            self.assertEqual(json.loads((inputs/'minimal/preparation.json').read_text())['definitions'],1)
-            self.assertEqual(json.loads((inputs/'network/preparation.json').read_text())['definitions'],2)
 
 
 
