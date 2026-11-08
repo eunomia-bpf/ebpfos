@@ -92,3 +92,32 @@ grouped stages and runs A; job 33 (`REV=origin/main`, targets `export aot
 boot`) follows it. With the collection inputs changed, job 33 finishes every
 object again from the raw JIT exports, links and boots; units and guest loads
 are reused.
+
+## NORULE removals against the accepted versions
+
+The NORULE commits removed refusals that kept functions native. Their removed
+lines, filtered to refusal statements, are in
+`/workspaces/.agent-state/claude/oneshot-review/norule/{compiler,aot-runtime,kernel}-refusals.txt`
+(514, 255 and 744 lines). A assistant cross-check of them
+(`norule-codex-20261108.md`) found one more class for the rung 1 boot path
+already covered above and these for dynamic publication, which the runtime
+and live-replacement rows exercise:
+
+- caller-site publication rewrites short, prefixed and conditional branches
+  as an unconditional five-byte branch (`kernel/kernel/ebpfos/function_entry_calls.h:35`,
+  `function_entry_slots.h:102`, `arch/x86/kernel/text-poke-epoch.c:66`);
+- retirement and migration wait only for grace periods, while a sleeping
+  native invocation can resume in retired code (`function_lifetime.h:59`,
+  `function_entries.c:311`);
+- callable binding selects an address by name without the callable ABI
+  (`function_contract.h:44`, `function_entries.c:117`);
+- tracing trampolines keep RAX only of a two-word result
+  (`arch/x86/net/bpf_jit_comp.c:3974`), and an added fentry changes replacement
+  mode (`kernel/bpf/trampoline.c:633`);
+- generated migrations clear guarded pointers, union leaves and added fields
+  (`tools/componentizer/migrate/contained_graph.cpp:182`).
+
+`arg:nonnull` and `ret:arg` contracts stay as verifier facts. `arg:nonnull`
+comes from the mandatory-access analysis (`btf_type_pass.cpp:1590`): the body
+accesses the object on every path, so a NULL argument faults in native code
+as well. `ret:arg` covers 49 units.
