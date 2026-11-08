@@ -111,9 +111,11 @@ int main(int argc,char **argv) {
   }
   for(auto &leaf:converted) {
   }
+  value_layout::stateDeclaration(output,z.name,added->name,std::to_string(defaultValue));
   for(bool reverse:{false,true}) {
    auto &from=reverse?z:a;auto &to=reverse?a:z;
-   output<<"int rt_migrate_"<<(reverse?"reverse":"forward")<<"(const struct "<<from.name<<" *restrict source, struct "<<to.name<<" *restrict target) {\n if (!source || !target) return -22;\n";
+   output<<"static int rt_migrate_"<<(reverse?"reverse":"forward")<<"_copy(const struct "<<from.name<<" *restrict source, struct "<<to.name<<" *restrict target, "
+    <<value_layout::stateValueType(z.name,added->name)<<(reverse?" *":" ")<<"added_value) {\n if (!source || !target) return -22;\n";
    output<<" __builtin_memset(target,0,sizeof(*target));\n";
    if(guarded)for(auto &leaf:guardedCopies) {
     auto path=leaf.path.substr(1);
@@ -123,12 +125,14 @@ int main(int argc,char **argv) {
 
    if(!guarded)for(auto &copy:copies)output<<" __builtin_memcpy(&target->"<<(reverse?copy.first.name:copy.second.name)<<",&source->"<<(reverse?copy.second.name:copy.first.name)<<",sizeof(target->"<<(reverse?copy.first.name:copy.second.name)<<"));\n";
    for(auto &leaf:converted)output<<" target->"<<leaf.path.substr(1)<<"=source->"<<leaf.path.substr(1)<<";\n";
-   if(!reverse)output<<" target->"<<added->name<<"="<<defaultValue<<"ULL;\n";
+   if(!reverse)output<<" target->"<<added->name<<"="<<"added_value;\n";
+   if(reverse)output<<" *added_value=source->"<<added->name<<";\n";
    output<<" return 0;\n}\n";
   }
+  value_layout::stateWrappers(output,a.name,z.name,std::to_string(defaultValue));
   llvm::json::Object report{{"old_type",a.name},{"new_type",z.name},{"old_size",a.size},{"new_size",z.size},
     {"from",a.version},{"to",z.version},{"copied",int64_t(copies.size())},{"converted_leaves",converted.size()},{"added",addedName},
-    {"default",std::to_string(defaultValue)},{"inverse_requires_current_default",false}};
+    {"default",std::to_string(defaultValue)},{"inverse_requires_current_default",false},{"retained_added_state","caller-owned object/generation cell"}};
   if(guarded) {report["requires_null_pointers"]=false;report["guarded_leaves"]=guardedCopies.size();}
   e2::writeJson(argv[8],std::move(report));
   return 0;

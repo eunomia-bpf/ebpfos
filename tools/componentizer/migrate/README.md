@@ -361,8 +361,18 @@ on phobos (repository c96523eef6, kernel 8d31d6752) passed 128 forward/reverse
 copies in both host and Native KVM controls using the persistent tree. This
 value copy does not rebase pointers into moved source objects. Contained-object
 rebasing remains the separate graph migration protocol. Reverse has no
-added-field default check; retaining added state across rollback and a later
-reapplication still requires generation-owned storage. The historical
+added-field default check. Both generators emit rt_migration_state_init,
+rt_migrate_forward_state and rt_migrate_reverse_state. The allocation owner
+keeps one rt_migration_state cell per object and conversion generation, initializes
+it at object birth, retains it across rollback/reapplication, and releases it
+with that object. Reverse saves the current added value after conversion;
+forward restores that saved value while copying current retained fields. State
+selection follows the owner's object identity, not a reused payload address.
+The existing two-parameter forward/reverse functions remain one-shot value
+conversions; reverse intentionally discards added state. Population adapters
+must wire the stateful API to their actual object lifetimes before they can
+claim preservation across live rollback. No allocation discovery or automatic
+population adoption follows from this generator API. The historical
 [exec-container report](../../../experiments/rt-component-runtime/binprm-layout-analysis.md)
 describes the older NULL-only policy, not the current generator.
 
@@ -635,7 +645,9 @@ unsized arrays and qualified domains without contained targets remain unsupporte
 Every retained union is copied once as its complete BTF storage extent. This
 preserves nonzero numeric, pointer and function-pointer alternatives without
 selecting an active member or clearing overlapping views. Anonymous unions use
-their BTF offsets, so no full-size named alternative is required. No union
+their BTF offsets, so no full-size named alternative is required. Job 62 on repository ab1551ded3, Native kernel
+8d31d6752, passed 128 forward/reverse copies on both host and KVM, including
+nonzero numeric, object-pointer and function-pointer alternatives. No union
 interior is inferred as a typed reference target. Union pointer values retain
 their original referenced objects: the caller must keep those objects and their
 aliases live through the destination generation. This storage copy does not
@@ -643,8 +655,8 @@ rebase internal union pointers or discover their active member; that ownership
 and relocation protocol remains incomplete. The legacy --empty-unions option
 still enables fixed empty records and flexible tails; it no longer zeros union
 values. Named anonymous struct types are walked by their actual BTF IDs.
-Reverse migration copies retained current values; added state across rollback
-and reapplication still needs generation-owned storage. The caller supplies
+Reverse migration copies retained current values. The shared stateful API above
+retains added values in caller-owned object/generation cells across reapplication. The caller supplies
 disjoint stable roots and quiesced users; no escaped aliases or heap allocations
 are discovered by this generator.
 

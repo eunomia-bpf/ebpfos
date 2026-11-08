@@ -25,24 +25,32 @@ struct new_record {u64 added;struct shared *head;struct nested nested;u64 number
 #include "generated.c"
 int main(void) {
  struct shared objects[3]={{11},{29},{47}};
- unsigned rounds=0;
+ unsigned rounds=0;struct rt_migration_state states[3];unsigned long expected[3]={7,7,7};
+ for(unsigned i=0;i<3;++i)rt_migration_state_init(&states[i]);
  for(unsigned phase=0;phase<64;++phase) {
+  unsigned slot=phase%3;
+  if(phase==31){rt_migration_state_init(&states[1]);expected[1]=7;}
   struct old_record before={.head=&objects[phase%3],.number=1000+phase};
   struct new_record after;
   before.nested.low=phase;before.nested.high=phase*13;
   for(unsigned i=0;i<3;++i)before.nested.items[i]=(phase+i)%4==0?0:&objects[(phase+i)%3];
-  memset(&after,0xa5,sizeof(after));assert(!rt_migrate_forward(&before,&after));
+  memset(&after,0xa5,sizeof(after));assert(!rt_migrate_forward_state(&before,&after,&states[slot]));
   assert(after.head==before.head && after.head->value==objects[phase%3].value);
-  assert(after.number==before.number && after.added==7);
+  assert(after.number==before.number && after.added==expected[slot]);
   assert(after.nested.low==before.nested.low && after.nested.high==before.nested.high);
   for(unsigned i=0;i<3;++i)assert(after.nested.items[i]==before.nested.items[i]);
   after.head=&objects[(phase+1)%3];after.number+=19;after.nested.low^=31;
   for(unsigned i=0;i<3;++i)after.nested.items[i]=(phase+i)%2?&objects[(phase+i+1)%3]:0;
-  memset(&before,0x5a,sizeof(before));assert(!rt_migrate_reverse(&after,&before));
+  after.added=0x12340000UL+phase;expected[slot]=after.added;
+  memset(&before,0x5a,sizeof(before));assert(!rt_migrate_reverse_state(&after,&before,&states[slot]));
   assert(before.head==after.head && before.head->value==objects[(phase+1)%3].value);
   assert(before.number==after.number && before.nested.low==after.nested.low);
   for(unsigned i=0;i<3;++i)assert(before.nested.items[i]==after.nested.items[i]);
-  rounds+=2;
+  before.number+=23;
+  memset(&after,0xa5,sizeof(after));assert(!rt_migrate_forward_state(&before,&after,&states[slot]));
+  assert(after.added==expected[slot] && after.number==before.number && after.head==before.head);
+  assert(!rt_migrate_reverse_state(&after,&before,&states[slot]));
+  rounds+=4;
  }
  printf("%u%c",rounds,10);return 0;
 }
@@ -55,8 +63,8 @@ int main(void) {
   'witness: witness.c types.h generated.c',chr(9)+'clang-18 -O2 -static -Wall -Wextra -Werror witness.c -o witness',''])
  write('Makefile',recipe)
  subprocess.run(['make','-C',str(out),'all'],check=True)
- host=subprocess.check_output([out/'witness'],text=True).strip();assert host=='128',host
- result={'copies':128,'host':'passed','scope':'generated C value preservation; no kernel epoch or eBPF admission claim'}
+ host=subprocess.check_output([out/'witness'],text=True).strip();assert host=='256',host
+ result={'copies':256,'host':'passed','scope':'generated C pointer and per-object added-state preservation; no live population or eBPF admission claim'}
  if image:
   from tools.kvm_guest import guest
   launch='/witness > /output/copies'+chr(10)
@@ -64,7 +72,7 @@ int main(void) {
         'pointer-values',memory_mib=2048,timeout_seconds=180,retire_staging=True)
   raw=out/'kvm/pointer-values'
   assert gzip.decompress((raw/'launch.rc.gz').read_bytes()).strip()==b'0'
-  assert gzip.decompress((raw/'copies.gz').read_bytes()).strip()==b'128'
+  assert gzip.decompress((raw/'copies.gz').read_bytes()).strip()==b'256'
   result['native_kvm']='passed'
  (out/'pointer-values.json').write_text(json.dumps(result,indent=2)+chr(10))
  print(json.dumps(result))

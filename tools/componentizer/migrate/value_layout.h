@@ -2,8 +2,27 @@
 #pragma once
 #include "../btf/btf_model.h"
 #include <algorithm>
+#include <ostream>
 #include <stdexcept>
 namespace value_layout {
+// The allocation owner retains one cell per object and conversion generation.
+// Initialize on object birth, keep across rollback/reapply, release with owner.
+// No address-keyed cache or invocation-time lookup is introduced.
+inline std::string stateValueType(const std::string &record,const std::string &field) {
+ return "__typeof__(((struct "+record+" *)0)->"+field+")";
+}
+inline void stateDeclaration(std::ostream &out,const std::string &record,
+ const std::string &field,const std::string &value) {
+ out<<"struct rt_migration_state { "<<stateValueType(record,field)<<" value; };\n"
+    <<"void rt_migration_state_init(struct rt_migration_state *state) { state->value="<<value<<"ULL; }\n";
+}
+inline void stateWrappers(std::ostream &out,const std::string &before,
+ const std::string &after,const std::string &value) {
+ out<<"int rt_migrate_forward(const struct "<<before<<" *source,struct "<<after<<" *target) { return rt_migrate_forward_copy(source,target,"<<value<<"ULL); }\n"
+    <<"int rt_migrate_reverse(const struct "<<after<<" *source,struct "<<before<<" *target) { struct rt_migration_state discarded; return rt_migrate_reverse_copy(source,target,&discarded.value); }\n"
+    <<"int rt_migrate_forward_state(const struct "<<before<<" *source,struct "<<after<<" *target,const struct rt_migration_state *state) { return rt_migrate_forward_copy(source,target,state->value); }\n"
+    <<"int rt_migrate_reverse_state(const struct "<<after<<" *source,struct "<<before<<" *target,struct rt_migration_state *state) { return rt_migrate_reverse_copy(source,target,&state->value); }\n";
+}
 struct Leaf { std::string path; uint64_t before,after,bytes; };
 struct Pair { unsigned before,after; };
 struct Plan { std::vector<Leaf> leaves;std::map<unsigned,unsigned> records; };

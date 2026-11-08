@@ -1245,10 +1245,10 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Bind configured C storage geometry to its original LLVM allocations. | [static_roots.cpp](../tools/componentizer/migrate/static_roots.cpp) |
 | Host diagnostics for the BTF generator; KVM execution is recorded by RT. | [test_contained_graph.py](../tools/componentizer/migrate/test_contained_graph.py) |
 | Retained union values and typed graph references; persistent make and optional Native KVM witness. | [test_empty_union_graph.py](../tools/componentizer/migrate/test_empty_union_graph.py) |
-| Retained source contracts and generated pointer-value migration diagnostics. | [test_layout_metadata.py](../tools/componentizer/migrate/test_layout_metadata.py) |
+| Retained source contracts and generated pointer/added-state migration diagnostics. | [test_layout_metadata.py](../tools/componentizer/migrate/test_layout_metadata.py) |
 | Test LLVM migration emission against real Clang BTF and native memory. | [test_version_pass.py](../tools/componentizer/migrate/test_version_pass.py) |
 | BTF-derived record migration with actual C contracts and checked domains. | [typed_migration.cpp](../tools/componentizer/migrate/typed_migration.cpp) |
-| BtfModel exposes resolved named layouts, preserving source member names. | [value_layout.h](../tools/componentizer/migrate/value_layout.h) |
+| Recursive BTF value correspondence and shared per-object migration-state emission. | [value_layout.h](../tools/componentizer/migrate/value_layout.h) |
 | Recompile pointer-owned integer records and statically allocated local samples. Packed loads/stores keep their widths; only their register representation changes when retained fields move inside a machine word. | [value_relayout.cpp](../tools/componentizer/migrate/value_relayout.cpp) |
 | BTF schema migration emitted as LLVM IR; the native backend owns codegen. | [version_pass.cpp](../tools/componentizer/migrate/version_pass.cpp) |
 

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // Migrate retained object values. Typed graph references are rebased through
 // subobject identity; opaque union storage retains its representation under caller-owned leases.
-#include "../btf/btf_model.h"
+#include "value_layout.h"
 #include "llvm/Support/raw_ostream.h"
 #include <algorithm>
 #include <cctype>
@@ -199,10 +199,13 @@ int main(int argc,char **argv) {
   const bool split=pointerCount>32;
   const bool phased=split && leaves.size()>512;
   const bool preserve=readonlyCount || emptyUnions || emptyRecords || std::any_of(leaves.begin(),leaves.end(),[](const auto &p){return p.first.width;});
+  value_layout::stateDeclaration(output,z.name,added,std::to_string(value));
   for(bool reverse:{false,true}) {
    auto &model=reverse?next:old;auto &sourceNodes=reverse?after:before;auto &targetNodes=reverse?before:after;
    std::string direction=reverse?"reverse":"forward";
    std::string signature="(const struct "+(reverse?z.name:a.name)+" *restrict source,struct "+(reverse?a.name:z.name)+" *restrict target)";
+   std::string copySignature=signature.substr(0,signature.size()-1)+", "+
+    value_layout::stateValueType(z.name,added)+(reverse?" *":" ")+"added_value)";
    // Large repeated target sets otherwise produce a cross product of pointer
    // fields and comparisons in every copy helper. Share the typed membership
    // and translation functions. This changes neither the accepted subobjects
@@ -228,7 +231,7 @@ int main(int argc,char **argv) {
     output<<" return -34;\n}\n";
     output<<"static __attribute__((noinline)) "<<resultType<<" rt_translate_pointer_"<<suffix<<"(const struct "<<sourceType<<" *source,struct "<<targetType<<" *target,"<<pointerType<<" value) {\n";
     for(auto *n:targets)output<<" if(value==&"<<access("source",n->path)<<")return &"<<access("target",n->path)<<";\n";
-    output<<" return 0;\n}\n";
+   output<<" return 0;\n}\n";
     output<<"__attribute__((noinline)) int rt_check_pointer_"<<suffix<<"(const struct "<<sourceType<<" *source,unsigned field) {\n if(!source)return -22;\n switch(field) {\n";
     unsigned checkedField=0;
     for(auto &other:leaves)if(other.first.pointer && !other.first.readonly) {
@@ -279,7 +282,7 @@ int main(int argc,char **argv) {
    };
    if(!phased){
    if(split)output<<"static __attribute__((noinline)) int rt_validate_"<<direction<<signature;
-   else output<<"int rt_migrate_"<<direction<<signature;
+   else output<<"static int rt_migrate_"<<direction<<"_copy"<<copySignature;
    output<<" {\n if(!source || !target)return -22;\n";
    preflight(0,leaves.size());
    if(split)output<<" return 0;\n}\n";
@@ -329,7 +332,7 @@ int main(int argc,char **argv) {
     if(split && (ordinal%chunk==chunk-1 || ordinal+1==leaves.size())){if(phased)output<<" return 0;\n";output<<"}\n";}
    }
    if(split) {
-    output<<"int rt_migrate_"<<direction<<signature<<" {\n if(!source || !target)return -22;\n";
+    output<<"static int rt_migrate_"<<direction<<"_copy"<<copySignature<<" {\n if(!source || !target)return -22;\n";
     if(phased){
      // Every validation visit completes before the first copying visit. Share
      // those bounded functions instead of growing the BPF call inventory.
@@ -338,10 +341,12 @@ int main(int argc,char **argv) {
     if(!preserve)output<<" __builtin_memset(target,0,sizeof(*target));\n";
     for(unsigned i=0;i<leaves.size();i+=chunk)output<<(phased?" (void)rt_visit_":" rt_copy_")<<direction<<"_"<<i/chunk<<(phased?"(source,target,0);\n":"(source,target);\n");
    }
-   if(!reverse)output<<" target->"<<added<<"="<<value<<"ULL;\n";
+   if(!reverse)output<<" target->"<<added<<"="<<"added_value;\n";
+   if(reverse)output<<" *added_value=source->"<<added<<";\n";
    output<<" return 0;\n}\n";
   }
-  e2::writeJson(argv[8],llvm::json::Object{{"old_type",a.name},{"new_type",z.name},{"old_size",a.size},{"new_size",z.size},{"from",a.version},{"to",z.version},{"added",added},{"default",number},{"empty_records",emptyRecords/2},{"bitfield_leaves",(unsigned)std::count_if(leaves.begin(),leaves.end(),[](const auto &p){return p.first.width;})},{"empty_union_views",emptyUnions/2},{"empty_flexible_tails",emptyTails/2},{"empty_union_leaves",0},{"opaque_union_views",emptyUnions/2},{"opaque_union_pointer_relocation",false},{"pointer_leaves",pointerCount},{"scalar_leaves",scalarCount},{"readonly_leaves",readonlyCount},{"copy_helper_leaf_limit",split?16:0},{"numeric_storage_leaves",representationCount},{"numeric_storage_bytes",representationBytes},{"references",std::move(references)},{"external_references_refuse_before_stores",true}});
+  value_layout::stateWrappers(output,a.name,z.name,std::to_string(value));
+  e2::writeJson(argv[8],llvm::json::Object{{"old_type",a.name},{"new_type",z.name},{"old_size",a.size},{"new_size",z.size},{"from",a.version},{"to",z.version},{"added",added},{"default",number},{"empty_records",emptyRecords/2},{"bitfield_leaves",(unsigned)std::count_if(leaves.begin(),leaves.end(),[](const auto &p){return p.first.width;})},{"empty_union_views",emptyUnions/2},{"empty_flexible_tails",emptyTails/2},{"empty_union_leaves",0},{"opaque_union_views",emptyUnions/2},{"opaque_union_pointer_relocation",false},{"retained_added_state","caller-owned object/generation cell"},{"pointer_leaves",pointerCount},{"scalar_leaves",scalarCount},{"readonly_leaves",readonlyCount},{"copy_helper_leaf_limit",split?16:0},{"numeric_storage_leaves",representationCount},{"numeric_storage_bytes",representationBytes},{"references",std::move(references)},{"external_references_refuse_before_stores",true}});
   return 0;
  }catch(const std::exception &error){llvm::errs()<<error.what()<<'\n';return 1;}
 }
