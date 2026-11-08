@@ -447,7 +447,9 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Exercise record readers.bpf controls; entry points `reader`, `leaf`, `need_trust`. | [record_readers.bpf.c](../runtime/tests/record_readers.bpf.c) |
 | Exercise record readers check controls; entry points `main`. | [record_readers_check.c](../runtime/tests/record_readers_check.c) |
 | Original runtime-const macros, shared by native and compiler tests. | [runtime_constant_fixture.c](../runtime/tests/runtime_constant_fixture.c) |
-| Exercise scalar context check controls; entry points `main`. | [scalar_context_check.c](../runtime/tests/scalar_context_check.c) |
+| Scalar context and real trampoline publication controls; entry points `main`. | [scalar_context_check.c](../runtime/tests/scalar_context_check.c) |
+| Incremental SDK module and trampoline guest tool recipes. | [scalar_context.mk](../runtime/tests/scalar_context.mk) |
+| Observe replacement composition, full results and sleeping body leases. | [scalar_context_trampoline.h](../runtime/tests/scalar_context_trampoline.h) |
 | Exercise scalar context entry.bpf controls; entry points `writer`, `entry`. | [scalar_context_entry.bpf.c](../runtime/tests/scalar_context_entry.bpf.c) |
 | Exercise scalar context fixture controls; entry points `scalar_context_u32`, `show`, `open_probe`. | [scalar_context_fixture.c](../runtime/tests/scalar_context_fixture.c) |
 | Whole native-callable leaves, compiled by the ordinary LLVM backend. | [scalar_leaf.bpf.c](../runtime/tests/scalar_leaf.bpf.c) |
