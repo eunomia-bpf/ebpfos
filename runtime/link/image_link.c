@@ -673,6 +673,8 @@ int main(int argc, char **argv)
  targets = calloc(count, sizeof(*targets));programs = calloc(count, sizeof(*programs));
  if (!targets || !programs || count > UINT32_MAX) {rc = -ENOMEM;goto done;}
  for (struct object *object = objects; object; object = object->next) {
+  printf("loading	%s
+", object->path);
   rc = load_object(object);
   if (rc) {fprintf(stderr, "pipeline bug: load %s: %s (%d)\n", object->path, strerror(-rc), rc);goto done;}
   if (object->native_error) {free(object->data);object->data = NULL;continue;}
