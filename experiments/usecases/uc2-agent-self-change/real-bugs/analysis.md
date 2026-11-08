@@ -433,3 +433,18 @@ new body admits. This is not evidence that verification recognizes the actual
 lifetime defect. No defect-attributed old-refused/new-admitted pair is established.
 Counts and the five retained export failures are in current-setup.json; no
 scope publication or execution of a pre-fix version occurred in this matrix.
+
+Job 78 at main 8c5874d5f5 confirmed that explicit normal-load failures now
+retain verified_error and their kernel diagnostic in loads.csv. All paired
+outcomes remain unchanged; the native_stack_arg_at fault also remains.
+
+The preceding export job 77 rebuilt the loader successfully, but exposed a
+consumer mismatch in that diagnostic change: an automatic program's failed
+trusted retry was labelled verified_load_failed because it retained its earlier
+normal refusal. The partial-export collector accepts the existing pipeline_bug
+label for that path. It therefore omitted the entire affected batch from the
+joined export (2054 failure records total), although the guest completed it.
+The loader's new label is now limited to explicitly requested normal loads;
+automatic attempts keep the existing export protocol. No kernel or admission
+behavior changes. This attempt was not linked into a new compiled image;
+current-setup.json keeps its failure separately from the retained image cohort.
