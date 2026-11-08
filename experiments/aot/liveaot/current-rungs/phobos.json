@@ -10,7 +10,7 @@
   "rungs": {
     "1": {
       "name": "01-minimal",
-      "config": "/workspaces/store/trees/edit-loop-native/raw/measure-20261108T153628Z/boot/config.json",
+      "config": "experiments/aot/liveaot/current-rungs/phobos.json",
       "compile_and_load": {
         "commands": [
           [
@@ -47,5 +47,43 @@
       },
       "scope": "Persistent rung 1 tree: A runs the locked incremental compile/export/link pipeline before B; failed A objects stay native. B uses the generated job 56 workload recipe and takes the same tree lock."
     }
-  }
+  },
+  "workloads": [
+    {
+      "name": "busybox",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-c",
+        "echo EBPFOS | /bin/busybox cat; /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n"
+      ]
+    },
+    {
+      "name": "virtio",
+      "argv": [
+        "/bin/busybox",
+        "sh",
+        "-ec",
+        "test -c /dev/hvc0; /bin/busybox printf EBPFOS-VIRTIO-CONSOLE > /dev/hvc0; test -b /dev/vda; /bin/busybox dd if=/dev/vda of=/tmp/block-head bs=512 count=1 2>/dev/null; /bin/busybox printf 'db2df387283d23e1200249f339996ae9b5c42942b20f832789b7efeebefd2ae2  /tmp/block-head\\n' | /bin/busybox sha256sum -c -; /bin/busybox cat /sys/block/vda/size"
+      ]
+    }
+  ],
+  "extra_qemu_args": [
+    "-device",
+    "virtio-serial-pci",
+    "-chardev",
+    "null,id=rungconsole",
+    "-device",
+    "virtconsole,chardev=rungconsole",
+    "-drive",
+    "if=virtio,format=raw,file=/workspaces/store/trees/edit-loop-native/inputs/virtio-block.raw,readonly=on"
+  ],
+  "mode": "aot",
+  "cycles": 1,
+  "memory_mib": 2048,
+  "timeout_seconds": 180,
+  "native_image": "/workspaces/store/trees/edit-loop-native/inputs/native.bzImage",
+  "aot_image": "/workspaces/store/trees/edit-loop-native/inputs/aot.bzImage",
+  "aot_vmlinux": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
+  "inputs": "/workspaces/store/trees/edit-loop-native/inputs"
 }
