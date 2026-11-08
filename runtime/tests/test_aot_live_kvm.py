@@ -11,7 +11,7 @@ import subprocess
 
 import pytest
 
-from runtime.link.image import prepare, pack_object
+from runtime.link.image import prepare, pack_object, retired_init_text
 from tools.kvm_guest import guest
 from tools import toolchain
 
@@ -80,8 +80,18 @@ def test_source_live_replace(request, tmp_path, mode):
         # test must come from this checkout, including its kernel UAPI.
         loader = toolchain.path('image-link')
         files['image-link'] = loader
+        retired = []
         if full:
-            entries = json.loads(producer_entries.read_text())
+            produced = json.loads(producer_entries.read_text())
+            # The A corpus also loads boot-only programs. Linux has released
+            # their init text before this live transaction; preserve that
+            # producer evidence without trying to publish or reload it.
+            retired = [entry for entry in produced
+                       if retired_init_text(entry.get('source_sections', []))]
+            entries = [entry for entry in produced
+                       if not retired_init_text(entry.get('source_sections', []))]
+            output.mkdir(parents=True, exist_ok=True)
+            (output/'retired-init.json').write_text(json.dumps(retired, indent=2)+chr(10))
         else:
             sources = json.loads((inputs/'startup-prepared/entries.json').read_text())
             sources.append(dict(object=str(inputs/'source/hex.o'), program='__wk_load_test',
@@ -92,7 +102,7 @@ def test_source_live_replace(request, tmp_path, mode):
             entries = [{**entry, 'source_sections': [manifest[entry['target']].get('source_section', '')]}
                        if entry['target'] in manifest else entry for entry in sources]
         prepared = inputs/'image.tsv'
-        supplied_plan = prepared.is_file()
+        supplied_plan = prepared.is_file() and not retired
         plan = prepared.resolve() if supplied_plan else prepare(
             entries, tmp_path/'image', pack_objects=full)
         # The actual prepared plan owns publication placement. Standalone
