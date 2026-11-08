@@ -33,6 +33,11 @@ whose first three columns are stable, whose fourth is elapsed nanoseconds,
 and whose operation count is 32769. Its per-operation average includes the
 entire measured syscall workload, not an isolated kernel function's cost.
 
+Build the shared userspace probe with
+`make -f runtime/measure/Makefile T=/workspaces/store/trees/edit-loop-native`.
+It reuses `T/inputs/workloads/low-level`; make recompiles only changed source.
+The caller holds the tree lock while building or reading these inputs.
+
 `low-level syscall-cost` measures 1,048,576 `getpid` calls on one allowed
 CPU. Its timer surrounds only the call loop; affinity setup and the result
 check happen outside it. The first three CSV columns remain comparable
