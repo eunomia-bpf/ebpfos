@@ -61,3 +61,9 @@ libbpf: check-submodule
 
 # Both names reach the same persistent make tree.
 busybox-kernel: kernel-image
+
+# The general Lean project also builds independently of this repository.
+LAKE ?= $(if $(wildcard /workspaces/elan/bin/lake),/workspaces/elan/bin/lake,lake)
+.PHONY: formal
+formal:
+	@$(MAKE) -C formal check LAKE="$(LAKE)"

@@ -82,6 +82,7 @@ class JobSourceSnapshot(unittest.TestCase):
             with self.assertRaises(subprocess.CalledProcessError):
                 job_snapshot(root, revision, base/'failed', [bad])
             self.assertFalse((base/'failed').exists())
+            home = base/'queue'
             shared, _ = job_snapshot(root, revision, base/'snapshots'/'ended',payloads[:1],payloads[1:])
             active, _ = job_snapshot(root, revision, base/'snapshots'/'active')
             native_only, _ = job_snapshot(root, revision, base/'snapshots'/'native-only')
