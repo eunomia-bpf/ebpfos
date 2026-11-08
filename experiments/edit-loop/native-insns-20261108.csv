@@ -1,0 +1,45 @@
+function,entry,missing,extra,native_alternatives,aot_alternatives
+bpf_copy_to_user,bpf_copy_to_user__batch_001_entry_204,,clac:2 stac:2,6,12
+bpf_copy_to_user,bpf_copy_to_user__batch_001_entry_718,clac:2 stac:2,,6,0
+bpf_obj_get_info_by_fd,bpf_obj_get_info_by_fd__batch_001_entry_204,,clac:12 stac:12,36,72
+bpf_obj_get_info_by_fd,bpf_obj_get_info_by_fd__batch_001_entry_718,clac:12 stac:12,,36,0
+change_page_attr_set_clr,change_page_attr_set_clr__batch_001_entry_1279,clflushopt:1 mfence:2,clflush:1,3,0
+change_page_attr_set_clr,change_page_attr_set_clr__batch_001_entry_1280,clflushopt:1 mfence:2,clflush:1,3,0
+change_page_attr_set_clr,change_page_attr_set_clr__batch_001_entry_1281,clflushopt:1 mfence:2,clflush:1,3,0
+change_page_attr_set_clr,change_page_attr_set_clr__batch_001_entry_1282,clflushopt:1 mfence:2,clflush:1,3,0
+change_page_attr_set_clr,change_page_attr_set_clr__batch_001_entry_1283,clflushopt:1 mfence:2,clflush:1,3,0
+change_page_attr_set_clr,change_page_attr_set_clr__batch_001_entry_780,mfence:2,clflushopt:6,3,7
+change_page_attr_set_clr,change_page_attr_set_clr__batch_001_entry_841,clflushopt:1 mfence:2,clflush:1,3,0
+cp_new_stat,cp_new_stat__batch_001_entry_933,,clac:3 stac:3,3,12
+cp_new_stat,cp_new_stat__batch_001_entry_934,clac:1 stac:1,,3,0
+cp_new_stat,cp_new_stat__batch_001_entry_935,clac:1 stac:1,,3,0
+cp_new_stat,cp_new_stat__batch_001_entry_936,clac:1 stac:1,,3,0
+cp_old_stat,cp_old_stat__batch_001_entry_1102,clac:1 stac:1,,3,0
+cp_old_stat,cp_old_stat__batch_001_entry_790,,clac:2 stac:2,3,9
+cp_old_stat,cp_old_stat__batch_001_entry_888,clac:1 stac:1,,3,0
+do_getxattr,do_getxattr__batch_001_entry_777,,clac:3 stac:3,3,12
+do_getxattr,do_getxattr__batch_001_entry_839,clac:1 stac:1,,3,0
+do_getxattr,do_getxattr__batch_001_entry_840,clac:1 stac:1,,3,0
+do_getxattr,do_getxattr__batch_001_entry_873,clac:1 stac:1,,3,0
+do_pipe2,do_pipe2__batch_001_entry_962,,clac:1 stac:1,3,6
+do_pipe2,do_pipe2__batch_001_entry_963,clac:1 stac:1,,3,0
+do_sys_poll,do_sys_poll__batch_001_entry_968,,clac:2 stac:1,3,6
+do_sys_poll,do_sys_poll__batch_001_entry_969,clac:2 stac:1,,3,0
+listxattr,listxattr__batch_001_entry_781,,clac:3 stac:3,3,12
+listxattr,listxattr__batch_001_entry_879,clac:1 stac:1,,3,0
+listxattr,listxattr__batch_001_entry_880,clac:1 stac:1,,3,0
+listxattr,listxattr__batch_001_entry_881,clac:1 stac:1,,3,0
+map_get_next_key,map_get_next_key__batch_001_entry_204,,clac:1 stac:1,3,6
+map_get_next_key,map_get_next_key__batch_001_entry_718,clac:1 stac:1,,3,0
+map_lookup_and_delete_elem,map_lookup_and_delete_elem__batch_001_entry_204,,clac:1 stac:1,3,6
+map_lookup_and_delete_elem,map_lookup_and_delete_elem__batch_001_entry_718,clac:1 stac:1,,3,0
+map_lookup_elem,map_lookup_elem__batch_001_entry_204,,clac:1 stac:1,3,6
+map_lookup_elem,map_lookup_elem__batch_001_entry_718,clac:1 stac:1,,3,0
+override_release,override_release__batch_001_entry_1142,clac:1 stac:1,,3,0
+override_release,override_release__batch_001_entry_937,,clac:2 stac:2,3,9
+override_release,override_release__batch_001_entry_946,clac:1 stac:1,,3,0
+poll_select_finish,poll_select_finish__batch_001_entry_1037,clac:2 stac:2,,6,0
+poll_select_finish,poll_select_finish__batch_001_entry_969,,clac:4 stac:4,6,18
+poll_select_finish,poll_select_finish__batch_001_entry_980,clac:2 stac:2,,6,0
+sync_global_pgds,sync_global_pgds__batch_001_entry_661,ud2:2,,18,0
+sync_global_pgds,sync_global_pgds__batch_001_entry_665,ud2:2,,18,0
