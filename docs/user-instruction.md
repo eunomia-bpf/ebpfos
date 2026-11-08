@@ -1727,3 +1727,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-08 04:40Z (on the coordinator's breakdown of the build: lowering from scratch about 3 h, 77 min of CPU): "为啥 77 min? 我们整个编译现在是啥情况? 修改任何组件之后是啥情况?", then "降级 跳过 按单元计，全量约 3 小时 这个干嘛这么久?", "vt 没做吗? 是不是这个放到 vt 会更快? 就是复现的? 复现现在进展如何?" and "我们的代码库干净吗? 每次 datily report 的时候都要检查记忆, 规范, 和开发环境, 重点是是不是混乱, 多版本并存, 不必要的阻碍等待"
 
 - 2026-11-08 06:45Z (on the plan to move the rung 1 tree to phobos-vt and give will rungs 2 to 6): "我觉得如果统一构建之后分发是不是更好? 你计算一下时间? 总之计算开销比较大的 vt 那边做? 你看看啥情况了现在?"
+
+- 2026-11-08 07:05Z (after the AOT boot reached userspace and stopped on SMAP: STAC/CLAC sites left as NOP in AOT bodies): "rung 1 的 B 啥意思? 要不要 vt 做?", "你看看, 整体功能进展怎样了?", "为啥会碰到有东西没有落下来? 编译工具链是不是有啥本质的问题?", "让本地模型 contributor 去 bisect 了吗", "对比之前能 work 的和现在不能 work 的", then "确保所有 native insn 发射都正常, 代码也要让 assistant review 寻找类似的问题, 让 contributor 分析现在的代码和能 work 的旧版本的差异, 尽可能在跑测试之前把所有可能的bug 都发现和修掉, 也要对比 binary. 因为重新编译太贵了. 记住."
