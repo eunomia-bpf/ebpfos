@@ -396,6 +396,22 @@ int main(int argc,char **argv) {
     std::map<std::string,std::string> sorted;
     for(auto &constant:constants) sorted[constant.first.str()]=e2::canonical(constant.second);
     for(auto &constant:sorted) header<<"#define "<<constant.first<<' '<<constant.second<<'\n';
+    // Generation storage is data for the existing Native population owner.
+    // Its fields use the same declared-default order as the conversion plan.
+    unsigned generationBytes=0;
+    for(const auto &value:p.defaults)generationBytes+=value.field.size/8;
+    header<<"#define GM_GENERATION_COUNT "<<p.defaults.size()<<"\n#define GM_GENERATION_BYTES "<<generationBytes<<"\n#define GM_GENERATION_RANGES {";
+    for(unsigned i=0;i<p.defaults.size();++i){
+      if(i)header<<',';
+      header<<'{'<<p.defaults[i].field.bits/8<<','<<p.defaults[i].field.size/8<<'}';
+    }
+    header<<"}\n#define GM_GENERATION_DEFAULTS {";
+    bool separator=false;
+    for(const auto &value:p.defaults)for(unsigned byte=0;byte<value.field.size/8;++byte){
+      if(separator)header<<',';separator=true;
+      header<<value.bits.extractBitsAsZExtValue(8,byte*8);
+    }
+    header<<"}\n";
     if(!p.preserved.empty()) {
       auto ordered=p.preserved;
       std::sort(ordered.begin(),ordered.end(),[](auto &a,auto &b){return a.bits<b.bits;});

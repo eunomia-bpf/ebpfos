@@ -91,9 +91,22 @@ object references and must not be reused across epochs. Native adapters for a
 bounded private list exercise allocation, free and address reuse between epochs.
 `runtime/link/epoch_snapshot.h` supplies the native backup/commit/restore
 implementation for fixed-extent records; adapters provide its storage and
-current live payload addresses while CPUs are stopped. These helpers do not
-establish arbitrary allocator discovery or dynamic added-field storage, and
-callers must still supply complete owned-type users.
+current live payload addresses while CPUs are stopped. For added fields,
+the Native owner retains one generation state cell per object. The BTF
+version generator emits GM_GENERATION_COUNT, GM_GENERATION_BYTES,
+GM_GENERATION_RANGES and GM_GENERATION_DEFAULTS from its existing default plan.
+Cells pack these field bytes in that order. The owner initializes a cell on
+object birth and keeps it through reverse/reapplication; freeing and reusing a
+payload resets the cell for the new object. Snapshot descriptors bind cells
+alongside freshly enumerated payloads through add_state or enumerate_add_state,
+so enumeration order and payload address reuse do not select old state.
+commit_version saves current added values before reverse stores and restores
+them after forward stores. Ordinary and grouped capture back up those cells;
+restore undoes both payload and state changes after a cancelled transaction.
+The caller supplies disjoint live cells and backup storage, along with complete
+owned-type users. No allocator discovery or ordinary-method lookup is added.
+General Linux owner/lifetime discovery and verified live-population adoption
+remain separate obligations.
 
 
 `ComponentVersion.build_population_epoch(populations, entry=..., reverse=...,
@@ -368,6 +381,10 @@ it at object birth, retains it across rollback/reapplication, and releases it
 with that object. Reverse saves the current added value after conversion;
 forward restores that saved value while copying current retained fields. State
 selection follows the owner's object identity, not a reused payload address.
+Jobs 64/65 on repository 036a3030eb passed 256 forward/reverse/reapply copies
+per generator in host and Native KVM controls with three independent cells
+and object-state reinitialization. These are generated-value controls, not
+live-population or eBPF admission evidence.
 The existing two-parameter forward/reverse functions remain one-shot value
 conversions; reverse intentionally discards added state. Population adapters
 must wire the stateful API to their actual object lifetimes before they can

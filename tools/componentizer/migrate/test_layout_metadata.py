@@ -8,7 +8,8 @@ def pointer_values(tool, out, image=None):
  # These products stay in the configuration tree. Make owns every rebuild.
  import gzip
  import subprocess
- subprocess.run(['cmake','--build',str(tool.parent.parent),'--target',tool.name],check=True)
+ version=tool.with_name('test-migrate-version_pass')
+ subprocess.run(['cmake','--build',str(tool.parent.parent),'--target',tool.name,version.name],check=True)
  def write(name, data):
   path=out/name
   if not path.is_file() or path.read_text()!=data:path.write_text(data)
@@ -23,6 +24,84 @@ struct new_record {u64 added;struct shared *head;struct nested nested;u64 number
 #include <stdio.h>
 #include <string.h>
 #include "generated.c"
+#include "version-layout.h"
+#include "epoch_capture.h"
+struct population_object {
+ union {struct old_record before;struct new_record after;} data;
+ struct rt_migration_state generation;
+};
+struct population_frame {struct rt_epoch_population_header header;unsigned char data[3*sizeof(struct new_record)];};
+static void prepare_population(struct rt_epoch_snapshot *snapshot,struct population_frame *frame,
+ struct population_object *objects,unsigned phase,int reverse,int captured) {
+ snapshot->record_bytes=reverse?sizeof(struct new_record):sizeof(struct old_record);
+ snapshot->target_bytes=reverse?sizeof(struct old_record):sizeof(struct new_record);
+ if(captured)assert(!rt_epoch_snapshot_enumerate(snapshot,frame,sizeof(*frame)));
+ else assert(!rt_epoch_snapshot_begin(snapshot,frame,sizeof(*frame)));
+ for(unsigned n=0;n<3;++n){
+  unsigned i=(n+phase)%3;
+  if(captured)assert(!rt_epoch_snapshot_enumerate_add_state(snapshot,&objects[i].data,&objects[i].generation));
+  else assert(!rt_epoch_snapshot_add_state(snapshot,frame,&objects[i].data,&objects[i].generation));
+ }
+ if(captured){
+  rt_epoch_snapshot_enumerate_finish(snapshot);
+  struct rt_epoch_snapshot *set[]={snapshot};assert(!rt_epoch_snapshot_capture_all(set,1));
+  assert(!rt_epoch_snapshot_prepare_captured(snapshot,frame,sizeof(*frame)));
+ }else rt_epoch_snapshot_finish(snapshot,frame);
+}
+static void convert_population(struct rt_epoch_snapshot *snapshot,const struct population_frame *source,
+ struct population_frame *target,int reverse) {
+ target->header.count=3;target->header.reserved=0;
+ for(unsigned i=0;i<3;++i){
+  const void *from=source->data+i*snapshot->record_bytes;
+  void *to=target->data+i*snapshot->target_bytes;
+  int error=reverse?gm_migrate_reverse_generated(from,snapshot->record_bytes,to,snapshot->target_bytes):
+                    gm_migrate_generated(from,snapshot->record_bytes,to,snapshot->target_bytes);
+  assert(!error);
+ }
+}
+static void population(void) {
+ struct population_object objects[3]={0};struct population_frame source,target;
+ void *targets[3],*states[3];unsigned char backup[sizeof(objects[0].data)*3],state_backup[GM_GENERATION_BYTES*3];
+ const struct rt_epoch_range fields[]=GM_GENERATION_RANGES;
+ const unsigned char defaults[]=GM_GENERATION_DEFAULTS;
+ struct rt_epoch_snapshot snapshot={.targets=targets,.backup=backup,.capacity=3,
+  .storage_bytes=sizeof(objects[0].data),.generation_fields=fields,.generation_field_count=GM_GENERATION_COUNT,
+  .generation_bytes=GM_GENERATION_BYTES,.generation_states=states,.generation_backup=state_backup};
+ unsigned long expected[3]={7,7,7};
+ assert(GM_GENERATION_COUNT==1 && GM_GENERATION_BYTES==sizeof(objects[0].generation));
+ for(unsigned i=0;i<3;++i)__builtin_memcpy(&objects[i].generation,defaults,sizeof(defaults));
+ for(unsigned phase=0;phase<64;++phase){
+  if(phase==31){
+   /* The owner frees/recreates this slot, reusing its payload address. */
+   memset(&objects[1].data,0,sizeof(objects[1].data));
+   __builtin_memcpy(&objects[1].generation,defaults,sizeof(defaults));expected[1]=7;
+  }
+  for(unsigned i=0;i<3;++i)objects[i].data.before.number+=phase+i+1;
+  prepare_population(&snapshot,&source,objects,phase,0,phase%2);
+  convert_population(&snapshot,&source,&target,0);
+  assert(!rt_epoch_snapshot_commit_version(&snapshot,&target,sizeof(target),0));
+  unsigned long previous[3],numbers[3];
+  for(unsigned i=0;i<3;++i){
+   assert(objects[i].data.after.added==expected[i]);previous[i]=objects[i].generation.value;
+   objects[i].data.after.added=1000+phase*3+i;expected[i]=objects[i].data.after.added;
+   objects[i].data.after.number+=37;numbers[i]=objects[i].data.after.number;
+  }
+  prepare_population(&snapshot,&source,objects,phase+1,1,phase%2);
+  convert_population(&snapshot,&source,&target,1);
+  assert(!rt_epoch_snapshot_commit_version(&snapshot,&target,sizeof(target),1));
+  if(phase%8<2){
+   rt_epoch_snapshot_restore(&snapshot);
+   for(unsigned i=0;i<3;++i){
+    assert(objects[i].data.after.added==expected[i] && objects[i].data.after.number==numbers[i]);
+    assert(objects[i].generation.value==previous[i]);
+   }
+   prepare_population(&snapshot,&source,objects,phase+2,1,phase%2);
+   convert_population(&snapshot,&source,&target,1);
+   assert(!rt_epoch_snapshot_commit_version(&snapshot,&target,sizeof(target),1));
+  }
+  for(unsigned i=0;i<3;++i)assert(objects[i].generation.value==expected[i] && objects[i].data.before.number==numbers[i]);
+ }
+}
 int main(void) {
  struct shared objects[3]={{11},{29},{47}};
  unsigned rounds=0;struct rt_migration_state states[3];unsigned long expected[3]={7,7,7};
@@ -52,7 +131,7 @@ int main(void) {
   assert(!rt_migrate_reverse_state(&after,&before,&states[slot]));
   rounds+=4;
  }
- printf("%u%c",rounds,10);return 0;
+ population();printf("%u%c",rounds,10);return 0;
 }
 """)
  recipe=chr(10).join([
@@ -60,11 +139,14 @@ int main(void) {
   'schema.o: schema.c types.h',chr(9)+'clang-18 -target bpf -O2 -g -c schema.c -o schema.o',
   'generated.c: schema.o '+str(tool),
   chr(9)+str(tool)+' schema.o old_record schema.o new_record types.h added=7 generated.c plan.json --require-null-pointers',
-  'witness: witness.c types.h generated.c',chr(9)+'clang-18 -O2 -static -Wall -Wextra -Werror witness.c -o witness',''])
+  'version-layout.h migration.bc reverse.bc &: schema.o '+str(version),
+  chr(9)+str(version)+' --old-btf schema.o --new-btf schema.o --old-type old_record --new-type new_record --elf schema.o --out version-layout.h --llvm-out migration.bc --reverse-llvm-out reverse.bc --field-default added=7',
+  'witness: witness.c types.h generated.c version-layout.h migration.bc reverse.bc '+str(Path(__file__).resolve().parents[3]/'runtime/link/epoch_snapshot.h')+' '+str(Path(__file__).resolve().parents[3]/'runtime/link/epoch_capture.h'),
+  chr(9)+'clang-18 -O2 -static -Wall -Wextra -Werror -I'+str(Path(__file__).resolve().parents[3]/'runtime/link')+' witness.c migration.bc reverse.bc -o witness',''])
  write('Makefile',recipe)
  subprocess.run(['make','-C',str(out),'all'],check=True)
  host=subprocess.check_output([out/'witness'],text=True).strip();assert host=='256',host
- result={'copies':256,'host':'passed','scope':'generated C pointer and per-object added-state preservation; no live population or eBPF admission claim'}
+ result={'copies':256,'host':'passed','population_transactions':128,'population_undoes':16,'scope':'generated values and LLVM population conversion with snapshot commit/restore; bounded Native owner, no eBPF admission or general allocator-discovery claim'}
  if image:
   from tools.kvm_guest import guest
   launch='/witness > /output/copies'+chr(10)

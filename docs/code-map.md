@@ -200,7 +200,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Capture enumerated owned storage, spans and frame populations for layout epochs. | [epoch_capture.h](../runtime/link/epoch_capture.h) |
 | A generic bounded population callback; field conversion is linked from BTF. | [epoch_population.bpf.c](../runtime/link/epoch_population.bpf.c) |
 | Describe owned object populations used by epoch capture and migration. | [epoch_population.h](../runtime/link/epoch_population.h) |
-| Sorted ranges are unchanged live state, not part of any temporary copy. Optional grouped enumeration: buffers stay untouched until capture_all. | [epoch_snapshot.h](../runtime/link/epoch_snapshot.h) |
+| Population snapshot/commit/restore, preserved ranges and owner-bound generation state across rollback/reapply. | [epoch_snapshot.h](../runtime/link/epoch_snapshot.h) |
 | Prepare one entry-link transaction from compiler-produced BPF objects. | [image.py](../runtime/link/image.py) |
 | Run shared compiler contract passes before component entry packaging. | [image_contracts.py](../runtime/link/image_contracts.py) |
 | Share the same binder with the whole-image loader, including embedded users. | [image_link.c](../runtime/link/image_link.c) |

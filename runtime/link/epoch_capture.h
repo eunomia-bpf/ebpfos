@@ -30,14 +30,18 @@ static inline int rt_epoch_snapshot_enumerate(struct rt_epoch_snapshot *s,void *
  }
  return 0;
 }
-static inline int rt_epoch_snapshot_enumerate_add(struct rt_epoch_snapshot *s,void *payload)
+static inline int rt_epoch_snapshot_enumerate_add_state(struct rt_epoch_snapshot *s,void *payload,void *generation_state)
 {
  if(!s->targets)return -22;
  if(s->count>=s->capacity)return -7;
  int error=rt_epoch_snapshot_span(payload,rt_epoch_snapshot_storage_bytes(s));if(error)return error;
  error=rt_epoch_snapshot_overlaps(s,payload,rt_epoch_snapshot_storage_bytes(s));if(error)return error;
- s->targets[s->count++]=payload;return 0;
+ s->targets[s->count]=payload;
+ if(s->generation_field_count)s->generation_states[s->count]=generation_state;
+ ++s->count;return 0;
 }
+static inline int rt_epoch_snapshot_enumerate_add(struct rt_epoch_snapshot *s,void *payload)
+{return rt_epoch_snapshot_enumerate_add_state(s,payload,0);}
 static inline void rt_epoch_snapshot_enumerate_finish(struct rt_epoch_snapshot *s)
 {s->enumerated=1;}
 /* Check a writable data buffer against every payload and private control span.
@@ -84,6 +88,8 @@ static inline int rt_epoch_snapshot_capture_all(struct rt_epoch_snapshot *const 
   }
   for(unsigned int j=0;j<s->count;++j){
    rt_epoch_snapshot_copy_bytes(s,s->backup+j*storage,s->targets[j],storage);
+   if(s->generation_field_count)
+    __builtin_memcpy(s->generation_backup+j*s->generation_bytes,s->generation_states[j],s->generation_bytes);
    rt_epoch_snapshot_copy(s,rt_epoch_records(s->frame)+j*s->record_bytes,s->targets[j]);
   }
   struct rt_epoch_population_header *header=s->frame;header->count=s->count;header->reserved=0;s->captured=1;
