@@ -121,3 +121,25 @@ and live-replacement rows exercise:
 comes from the mandatory-access analysis (`btf_type_pass.cpp:1590`): the body
 accesses the object on every path, so a NULL argument faults in native code
 as well. `ret:arg` covers 49 units.
+
+## Rung 1 B on a compiled image, 2026-11-08 13:07Z
+
+Job 47 (main `498967a686`, kernel `7dedb6d85`, phobos-vt) is the first B of
+the current compiler on an image with compiled bodies: counts verified 5987,
+trusted 70276, native 485; 14907 functions in `inputs/tiers.csv`, of them
+3451 verified, 11189 trusted and 267 native; BusyBox, virtio and the console
+match native (output and stderr) and the serial log has no Oops or warning.
+`compare_bodies.py`: 5843 functions in 54453 entries, 0 duplicated globals.
+Step times: units 1245 s after a compiler plugin edit, A 1222 s, link 146 s,
+boot 76 s. Jobs 32 to 34 also matched native, on images with no compiled
+function: read `inputs/counts.json` and `export/receipt.json` with every B.
+
+Each failure between the first boot to userspace and this result was one
+generic defect:
+
+| Failure | Cause | Fix |
+|---|---|---|
+| SMAP fault in init | native-sequence labels shared by subprogram copies | `a5fe52afcb` |
+| A guest oops in every batch | object BTF refused for nameless FWD records from unit debug-type pruning; programs loaded without BTF reached NULL dereferences | `88e5bc4e80`, kernel `687d03ce2`, `10c8dba0f` |
+| `rest_init` finds no task | verifier kept stack values across native calls and removed the branch on an out parameter of `idr_replace` (found by `make bisect` in 15 trials, 18 min) | kernel `31dd7af6a` |
+| `__d_lookup` far address | capture of a runtime constant skipped when the AOT image left its patch section empty | `16a9e1fd7c` |
