@@ -15,6 +15,9 @@ stamp=$(date -u +%Y%m%dT%H%M%SZ)
 exec 9> "$tree/.lock"
 flock 9
 mkdir -p "$tree/raw"
+# REV=origin/main names the remote main when the job starts, which a
+# queued job reaches only after a fetch.
+case ${REV:-main} in origin/*) git -C "$shared" fetch -q origin ;; esac
 if [ ! -d "$pipeline" ]; then
   git -C "$shared" worktree add -q --detach "$pipeline" "${REV:-main}"
 fi
