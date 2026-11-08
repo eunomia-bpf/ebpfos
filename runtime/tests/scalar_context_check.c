@@ -4,8 +4,19 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+#ifdef TRAMPOLINE_CHECK
+#include <pthread.h>
+#include <unistd.h>
+#include <fcntl.h>
+#include <string.h>
+#include <errno.h>
+#include "scalar_context_trampoline.h"
+#endif
 int main(int argc,char **argv)
 {
+#ifdef TRAMPOLINE_CHECK
+ if(argc==2&&!strcmp(argv[1],"--trampoline"))return trampoline_check();
+#endif
  char *log=calloc(1,8<<20);if(!log)return 2;
  puts("case,loaded,tier,verified_insns,observed,elapsed_ns");
  for(int i=1;i<argc;i++) {

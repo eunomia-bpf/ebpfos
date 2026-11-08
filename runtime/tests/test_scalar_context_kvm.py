@@ -46,3 +46,47 @@ def test_scalar_context(request,tmp_path, *, supplied=None, scalar_context_basel
                 assert row['observed']==('0' if case==19 else '18'),row
                 log=gzip.decompress((output/label/f'case-{case}.verifier.gz').read_bytes()).decode()
                 assert 'relies on verifier option B' in log
+
+
+@pytest.mark.guest
+def test_trampoline_publication(request, tmp_path):
+    """Observe replacement, result tuples and sleeping retirement through C callers."""
+    import os
+    import subprocess
+    from runtime.native.native_build import additional_symbols
+
+    tree = Path(os.environ['EBPFOS_RUNTIME_TREE'])
+    module = tree/'runtime-observer'
+    module.mkdir(exist_ok=True)
+    source = ROOT/'runtime/tests/scalar_context_fixture.c'
+    if not (module/source.name).exists():
+        (module/source.name).symlink_to(source)
+    recipe = 'include '+str(ROOT/'runtime/tests/scalar_context.mk')+chr(10)
+    makefile = module/'Makefile'
+    if not makefile.is_file() or makefile.read_text() != recipe:
+        makefile.write_text(recipe)
+    build = tree/'build'
+    additional = additional_symbols(build/'vmlinux.symvers', build/'Module.symvers', module/'sdk.symvers')
+    release = (build/'include/generated/utsrelease.h').read_text().split('"')[1]
+    make = ['make', '-C', str(tree/'kernel'), 'O='+str(build), 'LLVM=-18',
+            'KERNELRELEASE='+release, 'PAHOLE='+str(ROOT/'scripts/pahole-globals.sh')]
+    subprocess.run([*make, 'modules_prepare'], check=True)
+    subprocess.run([*make, 'M='+str(module), 'KBUILD_EXTRA_SYMBOLS='+str(additional), 'modules'], check=True)
+    # The caller holds TREE/.lock, so the library and SDK match this Native image.
+    loader, obj = module/'trampoline-check', module/'trampoline.o'
+    subprocess.run(['make', '-C', str(module), '-f', str(ROOT/'runtime/tests/scalar_context.mk'),
+                    'ROOT='+str(ROOT), 'SDK='+str(tree/'toolchain/llvm-bpf'),
+                    'trampoline-tools'], check=True)
+    output = request.config.getoption('--guest-results')
+    launch = chr(10).join(['set -e', '/bin/busybox insmod /fixture.ko',
+                           '/check --trampoline > /output/controller.stdout 2> /output/controller.stderr',
+                           '/bin/busybox rmmod scalar_context_fixture', ''])
+    guest(tmp_path, output, tree/'inputs/native.bzImage',
+          {'check': loader, 'trampoline.o': obj, 'fixture.ko': module/'scalar_context_fixture.ko'},
+          launch, 'trampoline', memory_mib=2048, cpus=4, timeout_seconds=180, retire_staging=True)
+    def read(name):
+        return gzip.decompress((output/'trampoline'/(name+'.gz')).read_bytes()).decode()
+    assert read('launch.rc').strip() == '0', read('controller.stderr')
+    rows = list(csv.DictReader(io.StringIO(read('trampoline.csv'))))
+    assert rows and all(row['passed']=='1' for row in rows), rows[-10:]
+    assert {'exit_second_word', 'sleeping_body_leased', 'body_reclaimed_after_return'} <= {row['check'] for row in rows}

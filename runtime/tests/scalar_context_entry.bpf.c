@@ -1,6 +1,21 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include <linux/bpf.h>
 #include <bpf/bpf_helpers.h>
+#ifdef TRAMPOLINE
+extern unsigned long scalar_context_wait(unsigned long value) __ksym;
+extern unsigned long scalar_context_clobber(void) __ksym;
+unsigned long observed[4];
+SEC("fentry/scalar_context_body")
+unsigned long replace_old(unsigned long *ctx) { return scalar_context_wait(ctx[0]); }
+SEC("fentry/scalar_context_body")
+unsigned long replace_new(unsigned long *ctx) { return ctx[0]+1001; }
+SEC("fentry/scalar_context_body")
+int observer_entry(unsigned long *ctx) { observed[0]++;return 0; }
+SEC("fexit/scalar_context_body")
+int observer_exit(unsigned long *ctx) { observed[1]++;observed[2]=ctx[1];return 0; }
+SEC("fexit/scalar_context_pair")
+int observer_pair(unsigned long *ctx) { observed[3]=ctx[2];return scalar_context_clobber(); }
+#else
 #ifndef CASE
 #define CASE 0
 #endif
@@ -81,4 +96,5 @@ int entry(unsigned long *ctx)
 #endif
  return 0;
 }
+#endif
 char LICENSE[] SEC("license")="GPL";
