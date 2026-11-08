@@ -1,0 +1,19 @@
+path,observed_size,action,observed_bare_names,matched_bare_names,reason
+/workspaces/AOTDEMO-inputs,3.9 GiB,kept,3865,2413,Retained component/AOT and E7 matched image records still name these inputs.
+/workspaces/LIVEAOT-inputs,29 GiB,kept,9767,1365,Current live replacement and retained matched ABI cohort records need their original fixtures and images.
+/workspaces/TEST-inputs,2.8 GiB,kept,3939,2236,Live testclean and accepted-rung handoff configurations still name retained test inputs.
+/workspaces/UNITS-inputs,5.9 MiB,kept,74,64,Live self-reference and compiler cohort records still require the retained units producer.
+/workspaces/autobind-inputs,symlink; 0 data bytes,removed,0,3,"Retired alias of link-inputs; no independent files, active user, or queued dependency."
+/workspaces/inlineasm-inputs,51 MiB,kept,185,19,Live asmjit/c6 and named-register/source startup configurations require its matching backend/image.
+/workspaces/link-inputs,12 MiB,kept,37,27,Live module-storage and native-return records need their exact fixture/image inputs.
+/workspaces/measure-inputs,6.2 GiB,kept,2140,121,Retained measurements still name these inputs; the required pytest installation remains reachable here.
+/workspaces/nums-inputs,33 GiB,kept,74943,2397,Current function-table/cohort receipts and retained runtime records still need these raw inputs.
+/workspaces/perf-inputs,138 MiB,kept,57,33,Current performance records retain their matched image/workload configurations.
+/workspaces/ptview-inputs,128 MiB,kept,21,19,"Retained page-table view records need the matching image, controller, module and lower filesystem."
+/workspaces/ptview-pcid-inputs,7.0 MiB,kept,6,5,Current performance view configuration still requires the matched PCID cohort.
+/workspaces/repro-inputs,"10,486,394,880 allocated bytes",removed,71443,2118,No current code/config/table/paper dependency or open user; its analyses and small CSVs were archived in commit 684aacb30e. Current name reference is a verbatim historical operator quote.
+/workspaces/rung1-inputs,32 GiB,kept,101166,2737,Accepted rung and retained source/measurement records still need their matched cohorts.
+/workspaces/uc1-inputs,11 GiB,kept,7333,5219,"Current use-case records need exact original workloads, kernels and fixture bytes."
+/workspaces/uc2-inputs,9.0 GiB,kept,31997,6568,Current E7 and agent-change records need their exact matched raw inputs.
+/workspaces/store/engines,"17,108,541,440 bytes",kept,122269,15374,Live rung3 verified-drop and rung4 measurement records retain callx-81cbe1a0.
+/workspaces/store/snapshot-files,"15,893,352,448 bytes",kept,178988,0,"The generic queued-source snapshot implementation still uses this pool; 178,987 blobs all have additional hard links; no orphan candidate."
