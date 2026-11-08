@@ -197,11 +197,6 @@ The [mergeable-byte comparison and CSVs](../../experiments/rt-linking/readonly-b
 
 `native_private_values.cpp ... --addresses` also records current refusal leaves and direct data-target linkage/definition facts for private shapes and public definitions. It handles described declarations without assuming an initializer. The [data-address comparison and CSVs](../../experiments/rt-linking/data-addresses-20261027/analysis.md) clear ten conditional whole-image private-value subchecks and four public-storage checks without losses, while retaining actual source plans on all frozen lists. The mode grants no original alias or installed binding.
 
-`measure --prepare-ladder experiments/measure/ladder/config.json` resolves all
-rung configurations first, then builds their native source images, C inventory,
-ELF denominator and compile pass through the existing shared tools in order.
-The queue reuses one build directory and retains each rung's images/IR and
-compiler receipts under its own input directory. A failed rung keeps its raw
-error and does not prevent the next rung from being prepared. Denominators
-are retained before the compile pass, independently of boot readiness.
-`--compile-inputs` runs the shared compiler pass without verifier guests.
+Image preparation uses the queued `experiments/edit-loop/pipeline_run.sh`
+and `tools/aot/tree.mk`. Run `make kernel-image RUNG=01-minimal`;
+measurement consumes the tree's `inputs/measurement.json`.

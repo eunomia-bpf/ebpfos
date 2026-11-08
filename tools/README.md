@@ -48,6 +48,6 @@ Native debug/macro paths and module identities use `/ebpfos/source` and
 roots when reopening files. Reproducible Kbuild timestamps avoid unrelated
 version-string changes. Source's Native dependency records canonical BTF
 types/prototypes/tags and variable linkage; code bytes and final addresses
-belong to the existing export/link identities..
+belong to the existing export/link identities.
 Guest inputs use the shared virtio disk stream; callers do not select an input
 transport. The guest finds that disk by its serial and extracts with direct I/O.

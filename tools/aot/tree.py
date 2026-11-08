@@ -106,7 +106,7 @@ def recipe(tree, rung, jobs, workload_path=None):
             stream.write(b'EBPFOS rung 1 virtio block\n')
             stream.truncate(1048576)
     workload = json.loads(Path(workload_path).read_text())
-    workload['extra_qemu_args'] = [arg.replace('/workspaces/rung1-inputs/virtio-block.raw', str(block))
+    workload['extra_qemu_args'] = [arg.replace('/workspaces/store/trees/edit-loop-native/inputs/', str(inputs)+'/')
                                    for arg in workload['extra_qemu_args']]
     if workload.get('filesystem_image_setup') or 'native-subsystems' in workload.get('files', {}):
         raise SystemExit(rung+': its workload inputs are not in the tree rules yet')

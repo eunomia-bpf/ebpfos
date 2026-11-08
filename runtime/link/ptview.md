@@ -57,7 +57,7 @@ page-cache PFNs through pagemap.
 Run and append the compact extract:
 
 ```
-python3 -m tools.eval.ptview --inputs /workspaces/ptview-inputs \
+python3 -m tools.eval.ptview --inputs MATCHED_INPUTS \
   --raw results/ptview-l8/<run>
 ```
 
@@ -74,7 +74,7 @@ results. It uses a controller/module pair built together with `L8_CAPS`.
 The original L8 inputs remain usable by the original two-mode test path.
 
 ```
-python3 -m tools.eval.ptview_pcid --inputs /workspaces/ptview-pcid-inputs \
+python3 -m tools.eval.ptview_pcid --inputs MATCHED_PCID_INPUTS \
   --raw results/ptview-l8-pcid/<run> --pti on --cpu host
 ```
 

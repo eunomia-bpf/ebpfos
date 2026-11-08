@@ -9,13 +9,13 @@
     "-device",
     "virtconsole,chardev=rungconsole",
     "-drive",
-    "if=virtio,format=raw,file=/workspaces/rung1-inputs/virtio-block.raw,readonly=on",
+    "if=virtio,format=raw,file=/workspaces/store/trees/edit-loop-native/inputs/virtio-block.raw,readonly=on",
     "-netdev",
     "user,id=rungnet",
     "-device",
     "virtio-net-pci,netdev=rungnet",
     "-drive",
-    "if=virtio,format=raw,file=/workspaces/IMAGE-inputs/filesystems.raw,readonly=on"
+    "if=virtio,format=raw,file=/workspaces/store/trees/edit-loop-native/inputs/filesystems.raw,readonly=on"
   ],
   "workloads": [
     {
@@ -93,8 +93,8 @@
     "configs/aot-filesystems.config",
     "configs/aot-isolation.config"
   ],
-  "filesystem_image": "/workspaces/IMAGE-inputs/filesystems.raw",
-  "filesystem_image_setup": "mke2fs -q -t ext4 -F -d /var/tmp/IMAGE/filesystem-fixture /workspaces/IMAGE-inputs/filesystems.raw; oracle.txt contains EBPFOS-EXT4 followed by newline. Image is read-only; overlay upper/work live on fresh guest tmpfs.",
+  "filesystem_image": "/workspaces/store/trees/edit-loop-native/inputs/filesystems.raw",
+  "filesystem_image_setup": "mke2fs -q -t ext4 -F -d /var/tmp/IMAGE/filesystem-fixture /workspaces/store/trees/edit-loop-native/inputs/filesystems.raw; oracle.txt contains EBPFOS-EXT4 followed by newline. Image is read-only; overlay upper/work live on fresh guest tmpfs.",
   "unit": "results/rung5-bpf/focused-unit-preserved.log",
   "raw_kvm": "results/rung5-bpf/native-paired-kvm",
   "kernel_source_note": "Retained source includes published cd88892a5 dynamic native-callee storage, as in minimal32/network35; not a clean pinned snapshot. Image/object/IR/modules are captured together.",

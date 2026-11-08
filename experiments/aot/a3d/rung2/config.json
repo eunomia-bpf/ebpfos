@@ -10,7 +10,7 @@
     "-device",
     "virtconsole,chardev=rungconsole",
     "-drive",
-    "if=virtio,format=raw,file=/workspaces/rung1-inputs/virtio-block.raw,readonly=on",
+    "if=virtio,format=raw,file=/workspaces/store/trees/edit-loop-native/inputs/virtio-block.raw,readonly=on",
     "-netdev",
     "user,id=rungnet",
     "-device",
