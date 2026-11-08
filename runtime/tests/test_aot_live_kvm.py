@@ -11,7 +11,7 @@ import subprocess
 
 import pytest
 
-from runtime.link.image import prepare, pack_object
+from runtime.link.image import prepare, pack_object, retired_init_text
 from tools.kvm_guest import guest
 from tools import toolchain
 
@@ -20,14 +20,21 @@ from tools import toolchain
 @pytest.mark.guest
 @pytest.mark.parametrize('mode', ['native', 'runtime-view', 'aot-entry', 'aot-view'])
 def test_source_live_replace(request, tmp_path, mode):
-    supplied = os.environ.get('EBPFOS_LIVEAOT_INPUTS')
-    if not supplied:
-        pytest.skip('set EBPFOS_LIVEAOT_INPUTS to the matched native/AOT inputs')
-    inputs = Path(supplied)
     configured = os.environ.get('EBPFOS_LIVEAOT_CONFIG')
     config = Path(configured) if configured else (Path(__file__).resolve().parents[2]/
                                                 'experiments/aot/a3d/rung1/config.json')
     document = json.loads(config.read_text())
+    tree = Path(document['tree']) if document.get('tree') else None
+    if tree:
+        document = {**document,
+                    'boot': json.loads((tree/'inputs/measurement.json').read_text())['boot'],
+                    'kernel_work': str(tree/'build'),
+                    'link': {'kernel_source': str(tree/'kernel')},
+                    'pahole': str(Path(__file__).resolve().parents[2]/'scripts/pahole-globals.sh')}
+    supplied = os.environ.get('EBPFOS_LIVEAOT_INPUTS') or (str(tree/'inputs/prepared') if tree else None)
+    if not supplied:
+        pytest.skip('set EBPFOS_LIVEAOT_INPUTS or select a persistent tree config')
+    inputs = Path(supplied)
     rung = document.get('boot', document.get('B_workloads', document))
     if isinstance(rung, str):
         rung = json.loads(Path(rung).read_text())
@@ -38,11 +45,15 @@ def test_source_live_replace(request, tmp_path, mode):
     link = document.get('link', {})
     kernel_build = document.get('kernel_work') or link.get('work')
     if kernel_build:
-        module = tmp_path/'observer'
-        module.mkdir()
+        module = tree/'runtime-observer' if tree else tmp_path/'observer'
+        module.mkdir(exist_ok=True)
         source = Path(__file__).with_name('entry_link_fixture.c')
-        (module/source.name).symlink_to(source)
-        (module/'Makefile').write_text('obj-m := entry_link_fixture.o'+chr(10))
+        if not (module/source.name).exists():
+            (module/source.name).symlink_to(source)
+        makefile = module/'Makefile'
+        recipe = 'obj-m := entry_link_fixture.o'+chr(10)
+        if not makefile.is_file() or makefile.read_text() != recipe:
+            makefile.write_text(recipe)
         # Retained output Makefiles can point at a retired source directory.
         # External Kbuild uses the SDK read-only with the pinned source tree.
         kernel_source = Path(link.get('kernel_source', Path(__file__).resolve().parents[2]/'kernel'))
@@ -69,8 +80,18 @@ def test_source_live_replace(request, tmp_path, mode):
         # test must come from this checkout, including its kernel UAPI.
         loader = toolchain.path('image-link')
         files['image-link'] = loader
+        retired = []
         if full:
-            entries = json.loads(producer_entries.read_text())
+            produced = json.loads(producer_entries.read_text())
+            # The A corpus also loads boot-only programs. Linux has released
+            # their init text before this live transaction; preserve that
+            # producer evidence without trying to publish or reload it.
+            retired = [entry for entry in produced
+                       if retired_init_text(entry.get('source_sections', []))]
+            entries = [entry for entry in produced
+                       if not retired_init_text(entry.get('source_sections', []))]
+            output.mkdir(parents=True, exist_ok=True)
+            (output/'retired-init.json').write_text(json.dumps(retired, indent=2)+chr(10))
         else:
             sources = json.loads((inputs/'startup-prepared/entries.json').read_text())
             sources.append(dict(object=str(inputs/'source/hex.o'), program='__wk_load_test',
@@ -81,7 +102,7 @@ def test_source_live_replace(request, tmp_path, mode):
             entries = [{**entry, 'source_sections': [manifest[entry['target']].get('source_section', '')]}
                        if entry['target'] in manifest else entry for entry in sources]
         prepared = inputs/'image.tsv'
-        supplied_plan = prepared.is_file()
+        supplied_plan = prepared.is_file() and not retired
         plan = prepared.resolve() if supplied_plan else prepare(
             entries, tmp_path/'image', pack_objects=full)
         # The actual prepared plan owns publication placement. Standalone

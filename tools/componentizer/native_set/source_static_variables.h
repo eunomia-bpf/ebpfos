@@ -707,6 +707,12 @@ public:
     // cannot suppress this ordinary reference. If the symbol was optimized
     // away, the real linker reports it as missing under its original name.
     if(!matchExtent && !storage) {
+      // Objcopy can rename the ELF object without rewriting its DWARF
+      // linkage name. Prefer the allocation at the recorded address; the
+      // source spelling below remains the fallback for optimized-out data.
+      if(instance->second.size()==1 && !declaration.unresolved.count(instance->first))
+        if(auto object=allocations.allocationAt(*instance->second.begin()))
+          return object->name;
       auto names=declaration.linkageNames.find(instance->first);
       if(names!=declaration.linkageNames.end() && names->second.size()==1)
         return *names->second.begin();
