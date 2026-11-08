@@ -144,6 +144,9 @@ static void child(int selected, int to_parent, int from_parent)
  check("table_address_unchanged", active.table_va, before.table_va);
  check("entry_address_unchanged", active.entry_va, before.entry_va);
  check("direct_call_view", active.direct_result, selected ? 124 : 24);
+ check("cross_page_before", before.cross_page_value, 0);
+ check("cross_page_selected", active.cross_page_value, selected ? UINT64_C(0x1122334455667788) : 0);
+ check("cross_page_neighbours", active.cross_page_neighbours, 0xa55a);
  check("same_view_no_cr3_write", active.same_view_token, 0);
  const uint64_t pfn_mask = UINT64_C(0x000ffffffffff000), global_bit = 1 << 8;
  check("table_mapping_private", !!((active.table_leaf ^ active.original_table_leaf) & pfn_mask), selected);
@@ -194,6 +197,8 @@ static void child(int selected, int to_parent, int from_parent)
  require("rollback_at_boundary", ioctl(control, L8_BIND), 0);
  struct l8_probe restored = probe(control);
  check("direct_call_rollback", restored.direct_result, 24);
+ check("cross_page_rollback", restored.cross_page_value, 0);
+ check("cross_page_rollback_neighbours", restored.cross_page_neighbours, 0xa55a);
  check("table_mapping_rollback", (restored.table_leaf ^ restored.original_table_leaf) & pfn_mask, 0);
  check("entry_mapping_rollback", (restored.entry_leaf ^ restored.original_entry_leaf) & pfn_mask, 0);
  uint64_t old_reads = restored.reads;
