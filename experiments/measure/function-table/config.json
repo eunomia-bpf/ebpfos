@@ -3,7 +3,12 @@
   "output": "docs/function-status.md",
   "row_declarations": "docs/testing.md",
   "sources": ["results/function-checks/*/*.json", "documented-check JUnit XML", "saved rung function-check command/status pairs", "experiments/measure/**/result.json", "use-case CSVs at configured record commits"],
-  "function_receipts": ["experiments/v-linking/l9/module-storage/current-receipt.json"],
+  "function_receipts": [
+    "experiments/v-linking/l9/module-storage/current-receipt.json",
+    "experiments/aot/liveaot/current-rungs/phobos-runtime-view-receipt.json",
+    "experiments/aot/liveaot/current-rungs/phobos-aot-entry-receipt.json",
+    "experiments/aot/liveaot/current-rungs/phobos-aot-view-receipt.json"
+  ],
   "runs_compiler_or_guest": false,
   "rules_boundary": {
     "commit": "d5ace3408fdac86a65f199c8ac8a86a712ef52a3",
@@ -83,13 +88,19 @@
     "tools/aot/test_rung.py::test_rung_aot_boot_matches_native[6]": "Full saved project configuration: complete-manifest Native50/AOT51 link and paired BusyBox, virtio console/block and BPF output comparison. Retained Source cohort; not a fresh current-main Source rebuild.",
     "runtime/tests/test_default_scope_compiler_kvm.py::test_default_scope_compiler": "Finite source-protocol control: compiler-generated E tagging, untagged-program load rejection, and tagged/native return-value agreement. Design checks are pending; this receipt is not a general safety claim.",
     "runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image": "Prepared-image container/version control and its observed scope cases; full-configuration scope coverage is not established.",
-    "runtime/tests/test_aot_live_kvm.py::test_source_live_replace[aot-entry]": "Publication, continuing-worker observations and rollback for the supplied retained image/transaction; this is not whole-image live coverage.",
-    "runtime/tests/test_aot_live_kvm.py::test_source_live_replace[runtime-view]": "Configured producer runtime transaction; finite global Source evidence is reported separately below"
+    "runtime/tests/test_aot_live_kvm.py::test_source_live_replace[aot-entry]": "A-native and retired init records excluded and retained in raw output; execution coverage is the configured workloads, not every kernel path. Design checks remain pending.",
+    "runtime/tests/test_aot_live_kvm.py::test_source_live_replace[runtime-view]": "A-native and retired init records excluded and retained in raw output; execution coverage is the configured workloads, not every kernel path. Design checks remain pending.",
+    "runtime/tests/test_aot_live_kvm.py::test_source_live_replace[aot-view]": "A-native and retired init records excluded and retained in raw output; execution coverage is the configured workloads, not every kernel path. Design checks remain pending."
   },
   "row_result_scopes": {
-    "runtime/tests/test_default_scope_compiler_kvm.py::test_default_scope_compiler": {"check": "finite protocol control", "limit": "design checks pending"},
-    "runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image": {"check": "prepared-image per-scope control", "limit": "full-configuration coverage unestablished"},
-    "runtime/tests/test_aot_live_kvm.py::test_source_live_replace[aot-entry]": {"check": "prepared-image transaction", "limit": "whole-image live coverage unestablished"}
+    "runtime/tests/test_default_scope_compiler_kvm.py::test_default_scope_compiler": {
+      "check": "finite protocol control",
+      "limit": "design checks pending"
+    },
+    "runtime/tests/test_image_canary_kvm.py::test_per_scope_versions_on_aot_image": {
+      "check": "prepared-image per-scope control",
+      "limit": "full-configuration coverage unestablished"
+    }
   },
   "receipts": [
     {

@@ -2743,3 +2743,36 @@ This remains a finite Source transaction on the diagnostic Native image. It esta
 Queue job 380 reran aot-entry on root 0d094047e3 with the existing matching Native8752-derived finite AOT image, current shared loader and rebuilt observer. The generated verdict is: prepared-image transaction passed; whole-image live coverage unestablished. The original continuing-worker entry observations, workload comparisons and per-copy publication/restoration assertions passed. Raw output is results/function-current-scoped/aot-entry-current-main; the function receipt is results/function-checks/2026-11-06T193129.169322+0000/71a172660a4ed34b.json. This refreshes the retained prepared-image transaction result and does not establish whole-image live coverage.
 
 Queue job 381 reran aot-view on root 1a749885e2 with the same finite Native8752-derived AOT image and current loader/observer path. Its generated verdict is passed. The continuing selected worker, unselected peer, retained workload comparisons and per-copy publication/restoration assertions passed. Raw output is results/function-current-scoped/aot-view-current-main; receipt results/function-checks/2026-11-06T193329.831720+0000/9707a1e2a0d596e4.json owns the result. This is a scoped prepared-image transaction, not whole-image live coverage.
+
+
+## Phobos rung-1 producer transaction, 2026-11-08
+
+Job 52 ran repository 51e252669a with the single edit-loop-native tree.
+The AOT image is job 47 (main 498967a686, kernel 7dedb6d85); Native and
+observer SDK are job 51, kernel 8d31d6752. Linux module .BTF.base relocation
+supplies the observer's BTF binding. Every mode recorded the AOT file counts:
+verified 5987, trusted 70276, native 485. These include exported copies and
+are not a new six-number measurement.
+
+Runtime-view, aot-entry and aot-view each passed one complete resident
+A-export transaction: 19520 entries published and restored, 4941 verified
+and 15012 trusted programs loaded, publication/restoration errors zero.
+The intake recorded 1650 retired init entries and six unexported input
+records; the latter stay native. The transaction also retains private roots
+that do not own publication sites. All per-copy source metadata and actual
+publication placements were compared to the prepared transaction.
+
+Continuing workers observed original, selected and restored hex_to_bin
+entry bytes and all byte inputs; scoped peers retained original bytes and
+results. BusyBox and virtio stdout/stderr agreed before, during and after.
+Removing the test's PCID/LA57 override restored the producer's host CPU
+features; overriding them had faulted at CR3 writes in the prior attempt.
+
+This establishes configured exported-corpus publication and rollback, with
+execution observations along those workloads. It does not execute every
+kernel path, establish arbitrary caller/ABI/lifetime correctness, prove
+M9 defect attribution or replace the filesystem/container per-scope check.
+The separate trampoline control passed all behavior assertions (including
+two-word returns, observer composition, sleeping body leases and original
+NOP bytes) but its wrapper failed unloading the module before asynchronous
+program references drained. That cleanup is being corrected and rerun.

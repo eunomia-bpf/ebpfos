@@ -4,6 +4,7 @@ struct trampoline_program {
  struct bpf_object *object;
  struct bpf_program *program;
  struct bpf_link *link;
+ unsigned id;
 };
 struct trampoline_sample { unsigned long value,low,high,native,body_bytes,pair_bytes;int parsed; };
 static FILE *trampoline_results;
@@ -52,7 +53,10 @@ static struct trampoline_program trampoline_load(const char *name,int replacemen
  if(error)fprintf(stderr,"%s verifier:%c%s",name,10,log);
  free(log);
  bpf_program__set_log_buf(result.program,NULL,0);
- trampoline_assert("program_load",error,0);return result;
+ trampoline_assert("program_load",error,0);
+ struct bpf_prog_info info={};unsigned size=sizeof(info);
+ trampoline_assert("loaded_info",bpf_prog_get_info_by_fd(bpf_program__fd(result.program),&info,&size),0);
+ result.id=info.id;return result;
 }
 static void trampoline_attach(struct trampoline_program *program)
 {
@@ -125,5 +129,12 @@ static int trampoline_check(void)
  trampoline_sample_check(restored,8,3);
  trampoline_assert("original_body_bytes_restored",restored.body_bytes,original.body_bytes);
  trampoline_assert("original_pair_bytes_restored",restored.pair_bytes,original.pair_bytes);
+ /* Closing a link schedules image/program release. Observe every final
+  * reference draining before asking Linux to unload their kfunc owner. */
+ unsigned ids[]={old.id,next.id,entry.id,exit_hook.id,pair.id};
+ for(unsigned i=0;i<sizeof(ids)/sizeof(ids[0]);++i){
+  for(int n=0;n<3000&&trampoline_alive(ids[i]);++n)usleep(10000);
+  trampoline_assert("all_closed_programs_reclaimed",trampoline_alive(ids[i]),0);
+ }
  fclose(trampoline_results);return 0;
 }
