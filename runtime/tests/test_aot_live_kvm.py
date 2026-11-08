@@ -144,6 +144,7 @@ def test_source_live_replace(request, tmp_path, mode):
 
     launch = '''exec 2>/output/launch.stderr
 set -e
+set -o pipefail
 address=
 while read candidate kind name rest; do
  if [ "$name" = hex_to_bin ]; then address=$candidate; break; fi
@@ -201,7 +202,7 @@ while [ ! -f /output/seen-before ]; do /bin/busybox usleep 1000; done
         if view:
             selection += '--cgroup /sys/fs/cgroup/canary '
         launch += (f"/image-link --result /output/transaction.json {selection}/image/image.tsv -- "
-                   f"/bin/busybox sh -ec {shlex.quote(workload)} > /output/owner.log 2> /output/owner.err\n")
+                   f"/bin/busybox sh -ec {shlex.quote(workload)} 2> /output/owner.err | /bin/busybox tee /output/owner.log\n")
     launch += '''/bin/busybox cat /proc/entry_link_source > /output/after.bin
 echo after > /output/phase
 while [ ! -f /output/seen-after ]; do /bin/busybox usleep 1000; done
