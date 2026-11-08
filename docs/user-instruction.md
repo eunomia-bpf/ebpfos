@@ -1725,3 +1725,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-08 03:55Z (after the coordinator reported job 526 at 9 of 28 lowering passes, about 7 min per pass, B about 08:00): "干嘛这么慢?"
 
 - 2026-11-08 04:40Z (on the coordinator's breakdown of the build: lowering from scratch about 3 h, 77 min of CPU): "为啥 77 min? 我们整个编译现在是啥情况? 修改任何组件之后是啥情况?", then "降级 跳过 按单元计，全量约 3 小时 这个干嘛这么久?", "vt 没做吗? 是不是这个放到 vt 会更快? 就是复现的? 复现现在进展如何?" and "我们的代码库干净吗? 每次 datily report 的时候都要检查记忆, 规范, 和开发环境, 重点是是不是混乱, 多版本并存, 不必要的阻碍等待"
+
+- 2026-11-08 06:45Z (on the plan to move the rung 1 tree to phobos-vt and give will rungs 2 to 6): "我觉得如果统一构建之后分发是不是更好? 你计算一下时间? 总之计算开销比较大的 vt 那边做? 你看看啥情况了现在?"
