@@ -11,7 +11,7 @@ import subprocess
 
 import pytest
 
-from runtime.link.image import prepare, pack_object, retired_init_text
+from runtime.link.image import prepare, pack_object, retired_init_text, retired_image_functions
 from tools.kvm_guest import guest
 from tools import toolchain
 
@@ -80,18 +80,33 @@ def test_source_live_replace(request, tmp_path, mode):
         # test must come from this checkout, including its kernel UAPI.
         loader = toolchain.path('image-link')
         files['image-link'] = loader
-        retired = []
+        retired, retained_native = [], []
         if full:
             produced = json.loads(producer_entries.read_text())
-            # The A corpus also loads boot-only programs. Linux has released
-            # their init text before this live transaction; preserve that
-            # producer evidence without trying to publish or reload it.
+            if tree:
+                # A owns admission/JIT outcomes. Its joined manifest includes
+                # everything exported by this run, including after failures;
+                # missing bodies remain native in the running image.
+                admitted = json.loads((tree/'inputs/export/manifest.json').read_text())
+                exported = {row['function']: row for row in admitted}
+                retained_native = [entry for entry in produced if entry['target'] not in exported]
+                produced = [{**entry, 'tier': exported[entry['target']]['tier']}
+                            for entry in produced if entry['target'] in exported]
+                output.mkdir(parents=True, exist_ok=True)
+                (output/'a-export.json').write_text(json.dumps(admitted, indent=2)+chr(10))
+            # The final link owns lifetime: built-in exit text can also lie
+            # in the allocation Linux frees after boot. Source section names
+            # remain the fallback for historical focused producer inputs.
+            retired_targets = retired_image_functions(tree/'inputs/native.vmlinux') if tree else set()
             retired = [entry for entry in produced
-                       if retired_init_text(entry.get('source_sections', []))]
+                       if entry['target'] in retired_targets or
+                       retired_init_text(entry.get('source_sections', []))]
             entries = [entry for entry in produced
-                       if not retired_init_text(entry.get('source_sections', []))]
+                       if entry['target'] not in retired_targets and
+                       not retired_init_text(entry.get('source_sections', []))]
             output.mkdir(parents=True, exist_ok=True)
             (output/'retired-init.json').write_text(json.dumps(retired, indent=2)+chr(10))
+            (output/'native-retained.json').write_text(json.dumps(retained_native, indent=2)+chr(10))
         else:
             sources = json.loads((inputs/'startup-prepared/entries.json').read_text())
             sources.append(dict(object=str(inputs/'source/hex.o'), program='__wk_load_test',
@@ -102,7 +117,7 @@ def test_source_live_replace(request, tmp_path, mode):
             entries = [{**entry, 'source_sections': [manifest[entry['target']].get('source_section', '')]}
                        if entry['target'] in manifest else entry for entry in sources]
         prepared = inputs/'image.tsv'
-        supplied_plan = prepared.is_file() and not retired
+        supplied_plan = prepared.is_file() and not (tree or retired or retained_native)
         plan = prepared.resolve() if supplied_plan else prepare(
             entries, tmp_path/'image', pack_objects=full)
         # The actual prepared plan owns publication placement. Standalone
@@ -201,20 +216,8 @@ while [ ! -f /output/seen-before ]; do /bin/busybox usleep 1000; done
         selection = '--keep-native ' if full else ''
         if view:
             selection += '--cgroup /sys/fs/cgroup/canary '
-        # Retain one blocked-load stack even when the guest cannot export.
-        launch += """(
- /bin/busybox sleep 60
- for pid in $(/bin/busybox pidof image-link); do
-  echo "loader stack $pid"
-  /bin/busybox cat /proc/$pid/stack /proc/$pid/wchan
- done
- /bin/busybox cat /proc/meminfo
-) &
-load_diagnostic=$!
-"""
         launch += (f"/image-link --result /output/transaction.json {selection}/image/image.tsv -- "
                    f"/bin/busybox sh -ec {shlex.quote(workload)} 2> /output/owner.err | /bin/busybox tee /output/owner.log\n")
-        launch += 'kill "$load_diagnostic" 2>/dev/null || true\n'
     launch += '''/bin/busybox cat /proc/entry_link_source > /output/after.bin
 echo after > /output/phase
 while [ ! -f /output/seen-after ]; do /bin/busybox usleep 1000; done

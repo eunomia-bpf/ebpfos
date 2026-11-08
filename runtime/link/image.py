@@ -110,6 +110,16 @@ def retired_init_text(sections):
                                   for section in sections)
 
 
+def retired_image_functions(native):
+    """Read the final Linux init allocation, including linked built-in exit text."""
+    from tools.aot.elf import ELF
+    image = ELF(native, relocatable=False, machine=None, load_data=False)
+    boundaries = {image.symbol_name(symbol): symbol[4] for symbol in image.symbols
+                  if image.symbol_name(symbol) in ('__init_begin', '__init_end')}
+    begin, end = boundaries['__init_begin'], boundaries['__init_end']
+    return {name for _, name, _, address, _ in image.functions() if begin <= address < end}
+
+
 def baseline_input_gaps(baseline):
     """Evaluate the existing reader's actual optimizer-input observations."""
     capture = baseline.get('inline_input_coverage')
