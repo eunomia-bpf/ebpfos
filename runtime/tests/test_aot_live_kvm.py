@@ -251,7 +251,7 @@ while [ ! -f /output/seen-after ]; do /bin/busybox usleep 1000; done
         extra.extend(resources.get('extra_qemu_args', []))
     guest(tmp_path/'guest', output, image, files, launch, 'run',
           memory_mib=resources.get('memory_mib', 2048),
-          extra_qemu_args=('-cpu', 'host,pcid=off,la57=off', *extra),
+          extra_qemu_args=extra,
           timeout_seconds=(rung if mode == 'native' else resources).get('timeout_seconds', 180),
           retire_staging=True)
 
