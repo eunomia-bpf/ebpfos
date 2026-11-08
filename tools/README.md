@@ -48,8 +48,8 @@ retirement candidates; `python3 -m tools.jobs gc` retires them. Active tasks,
 the latest completed Native and Source cohorts for each rung, accepted rung jobs and JSON
 path references under `/workspaces/store/pins/` keep their dependencies.
 
-Config and Native products are shared under `/workspaces/store/config/` and
-`/workspaces/store/native/` by their consumed kernel/config/compiler inputs.
+Config products are shared under `/workspaces/store/config/` by their consumed
+kernel/config/compiler inputs.
 Queue request IDs and unrelated repository commits do not select another
 Native build. AOT links serialize in the retained Kbuild folder while each
 request keeps its own Source/preparation products and fresh guest trials.

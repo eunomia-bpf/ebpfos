@@ -1,0 +1,9 @@
+experiment,units_tool,pointer_depth,declarations,units,changed_units
+simulated bpf.h edit,before,full,,21209,11532
+simulated bpf.h edit,after,2,plain,21209,1500
+simulated bpf.h edit,after,3,plain,21209,4667
+
+lowering check,after,pointer_depth,declarations,sampled,same_stage,same_code,same_ir,ir_gains,ir_losses
+lowering check,after,2,plain,300,300,300,299,0,1
+lowering check,after,3,plain,300,300,300,299,0,1
+lowering check,after,2,artificial,300,300,300,298,2,0

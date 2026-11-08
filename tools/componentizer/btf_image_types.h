@@ -274,7 +274,12 @@ public:
       auto *record=dyn_cast<DICompositeType>(source);
       if (!record || tag!=(isUnion ? dwarf::DW_TAG_union_type : dwarf::DW_TAG_structure_type) ||
           source->getName()!=image.name(id))return false;
-      if (parameter && source->isForwardDecl() && !btf_is_fwd(native))
+      // A unit declares the records its code reaches only through farther
+      // pointers, marked artificial (whole_kernel/unit_debug_types.h). As for
+      // a generated parameter's nested declaration, the native graph supplies
+      // their layout, and the outer record's match remains unique.
+      if ((parameter || (source->getFlags() & DINode::FlagArtificial)) &&
+          source->isForwardDecl() && !btf_is_fwd(native))
         return !source->getSizeInBits() && record->getElements().empty();
       if (source->isForwardDecl()!=btf_is_fwd(native))return false;
       if (btf_is_fwd(native))return true;

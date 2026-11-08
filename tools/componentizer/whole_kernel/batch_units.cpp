@@ -33,6 +33,7 @@
 #include "assembly_declarations.h"
 #include "owned_types.h"
 #include "field_ranges.h"
+#include "unit_debug_types.h"
 #include "default_scope.h"
 #include "../native_set/extracted_declarations.h"
 #include "../native_set/source_declaration_debug.h"
@@ -92,6 +93,8 @@ static cl::opt<bool> PreserveSourceBodies("preserve-source-bodies", cl::init(fal
     cl::desc("Prepare metadata without interprocedural ABI inlining/specialization; import outside calls per root"));
 static cl::opt<bool> LazyInput("lazy-input", cl::init(true),
     cl::desc("Read only selected extraction bodies; preparation stays eager"));
+static cl::opt<unsigned> DebugTypeDepth("debug-type-depth", cl::init(2),
+    cl::desc("pointers from a unit's own types to a record that keeps its full definition"));
 static cl::opt<bool> UnitContext("unit-context", cl::init(true),
     cl::desc("Serialize extracted units with only their own metadata kinds"));
 
@@ -118,6 +121,7 @@ static bool writeUnit(Module &unit, raw_ostream &stream) {
     return false;
   }
   isolated->setModuleIdentifier(unit.getModuleIdentifier());
+  ebpfos::units::keepUsedDebugTypes(*isolated, DebugTypeDepth);
   
   WriteBitcodeToFile(*isolated, stream, /*ShouldPreserveUseListOrder=*/true);
   return true;
