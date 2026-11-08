@@ -5,7 +5,7 @@ struct trampoline_program {
  struct bpf_program *program;
  struct bpf_link *link;
 };
-struct trampoline_sample { unsigned long value,low,high,native;int parsed; };
+struct trampoline_sample { unsigned long value,low,high,native,body_bytes,pair_bytes;int parsed; };
 static FILE *trampoline_results;
 static void trampoline_assert(const char *name,unsigned long actual,unsigned long expected)
 {
@@ -17,12 +17,12 @@ static struct trampoline_sample trampoline_read(void)
 {
  struct trampoline_sample sample={};
  FILE *file=fopen("/proc/scalar_context_trampoline","r");
- if(file){sample.parsed=fscanf(file,"%lu %lu %lu %lu",&sample.value,&sample.low,&sample.high,&sample.native);fclose(file);}
+ if(file){sample.parsed=fscanf(file,"%lu %lu %lu %lu %lx %lx",&sample.value,&sample.low,&sample.high,&sample.native,&sample.body_bytes,&sample.pair_bytes);fclose(file);}
  return sample;
 }
 static void trampoline_sample_check(struct trampoline_sample sample,unsigned long value,unsigned long native)
 {
- trampoline_assert("sample_fields",sample.parsed,4);
+ trampoline_assert("sample_fields",sample.parsed,6);
  trampoline_assert("body_value",sample.value,value);
  trampoline_assert("pair_low",sample.low,14);
  trampoline_assert("pair_high",sample.high,11+0x123456789abcdefUL);
@@ -88,7 +88,8 @@ static int trampoline_check(void)
 {
  trampoline_results=fopen("/output/trampoline.csv","w");if(!trampoline_results)return 2;
  fputs("check,actual,expected,passed",trampoline_results);fputc(10,trampoline_results);
- trampoline_sample_check(trampoline_read(),8,1);
+ struct trampoline_sample original=trampoline_read();
+ trampoline_sample_check(original,8,1);
  struct trampoline_program old=trampoline_load("replace_old",1),next=trampoline_load("replace_new",1);
  struct trampoline_program entry=trampoline_load("observer_entry",0),exit_hook=trampoline_load("observer_exit",0);
  struct trampoline_program pair=trampoline_load("observer_pair",0);
@@ -120,6 +121,9 @@ static int trampoline_check(void)
  trampoline_assert("body_reclaimed_after_return",trampoline_alive(info.id),0);
  trampoline_detach(&entry);trampoline_detach(&exit_hook);trampoline_detach(&pair);
  bpf_object__close(entry.object);bpf_object__close(exit_hook.object);bpf_object__close(pair.object);
- trampoline_sample_check(trampoline_read(),8,3);
+ struct trampoline_sample restored=trampoline_read();
+ trampoline_sample_check(restored,8,3);
+ trampoline_assert("original_body_bytes_restored",restored.body_bytes,original.body_bytes);
+ trampoline_assert("original_pair_bytes_restored",restored.pair_bytes,original.pair_bytes);
  fclose(trampoline_results);return 0;
 }

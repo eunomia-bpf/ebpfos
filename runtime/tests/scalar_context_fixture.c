@@ -56,7 +56,11 @@ static int trampoline_show(struct seq_file *stream,void *unused)
 {
  unsigned long value=scalar_context_body(7);
  struct scalar_context_pair pair=scalar_context_pair(11);
- seq_printf(stream,"%lu %lu %lu %lu%c",value,pair.low,pair.high,native_calls,10);
+ unsigned long body_bytes=0,pair_bytes=0;
+ memcpy(&body_bytes,(void *)scalar_context_body,5);
+ memcpy(&pair_bytes,(void *)scalar_context_pair,5);
+ seq_printf(stream,"%lu %lu %lu %lu %lx %lx%c",value,pair.low,pair.high,native_calls,
+            body_bytes,pair_bytes,10);
  return 0;
 }
 static int trampoline_open(struct inode *inode,struct file *file)
