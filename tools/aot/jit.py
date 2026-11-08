@@ -85,7 +85,7 @@ def finish(source, output, sites=(), *, section=None, binding=None, owner=None):
             image.sections[new].data += replacement
             # A section symbol for replacement bytes. Undefined-name lookups
             # cannot stand in for this section-relative reference.
-            image.add_global('.__aot_' + function + '_replacement_' + str(new_offset), new, new_offset)
+            image.add_global('.__aot_' + (owner or function) + '_replacement_' + str(new_offset), new, new_offset)
             replacement_symbol = len(image.symbols) - 1
             image.symbols[replacement_symbol][1] = 0x10  # definition, build-local unique name
             relocate(alt_rela, base, text_symbol, 2, address)
