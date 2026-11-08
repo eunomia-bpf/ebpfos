@@ -1,0 +1,109 @@
+# Raising the verified share: one-shot analysis, 2026-11-08
+
+Operator: "让 assistant 思考一下怎样大幅度增加验证? 看看? 这个应该不需要重新走完整的编译测试流程, 只需要改验证器然后不断验证代码就好?"
+
+One assistant run read the phobos-vt minimal system configuration tree and the code, changed nothing. The coordinator confirmed the manifest counts (5,909 verified, 70,152 trusted; 16,179 trusted entries plus 53,973 private copies) and the reload rule at tools/aot/export.py:325. The rest is that reviewer's reading.
+
+1. **Verifier-only iteration is worthwhile, but today’s incremental reload policy prevents it from measuring most improvements. The retained counts also mix entry programs with private subprogram copies.**
+
+I inspected phobos-vt parent `84662f3393`, kernel `12ee88537`, and will parent `937bb2f701`. Phobos’s kernel source matched its persistent tree. No build, load, test, commit or process-control action was run.
+
+At inspection, phobos’s `inputs/export/manifest.json` contained **5,909 verified and 70,152 trusted exported bodies**, rather than the quoted 5,988/70,284. Its timestamp was **2026-11-08 22:11:29 UTC**; `receipt.json` recorded seven failed loads. Thus I cannot honestly classify the quoted 70,284—or claim fresh current-code results—from this artifact.
+
+The distinction matters: those 70,152 trusted bodies represent **16,179 entry-program attempts plus 53,973 private subprogram copies**, which inherit their containing program’s rejection. Verified bodies similarly comprise 5,424 entries plus 485 copies. This propagation is explicit in `tools/aot/export.py:176–199`.
+
+All retained trusted entries have rejection metadata. Grouping by their first terminating diagnostic gives:
+
+| First rejection class | Exported bodies | Distinct entry programs |
+|---|---:|---:|
+| Pointer provenance | 30,256 | 8,478 |
+| Helper `bpf_unspec#0`; all affected objects contain native-sequence markers | 18,457 | 4,441 |
+| Call structure, principally recursion | 13,031 | 491 |
+| Memory bounds | 2,199 | 1,049 |
+| Memory write authority | 1,219 | 324 |
+| Offset bounds | 1,057 | 296 |
+| Program/context restrictions | 941 | 152 |
+| No terminating diagnostic | 552 | 48 |
+| Loop bounds | 550 | 276 |
+| Register initialization | 427 | 103 |
+| BTF prototype | 403 | 100 |
+| Verifier limits | 277 | 164 |
+| Other/parser ambiguity | 259 | 90 |
+| Scalar argument | 221 | 42 |
+| Ownership | 174 | 59 |
+| Stack | 56 | 21 |
+| BTF metadata | 43 | 23 |
+| Pointer-member access | 28 | 20 |
+| Return ABI | 2 | 2 |
+| **Total** | **70,152** | **16,179** |
+
+**These are retained first errors, not a fresh census against the latest verifier.** Comparing `verdicts.json` dependencies with the current `build/kernel/bpf/built-in.a`, **16,047 of 16,179 trusted entries retain an older verifier epoch**; only 132 match the current epoch. All 5,424 verified entries match it.
+
+The full logs survive at:
+`raw/verification-kvm/batch-NNN/run/objects/loads.csv.gz`, with another captured copy inside `run-output.tar.gz`. The compressed CSV files total **1,860,031 bytes**. Every trusted manifest row joined to a retained trusted load row; none was missing or tier-mismatched. `failures.json` records unsuccessful loads, not ordinary successful trusted fallbacks.
+
+Logging already copies the rejection before retrying trusted loading (`runtime/link/image_link.c:553–591`), writes it to CSV (`runtime/aot/image_export.c:44–52`), and extracts its cause into the manifest (`tools/aot/export.py:75–101`). Keep this structure. Improve only diagnostic completeness: 552 body rows have no terminating message, and another 54 have an informational “relies on verifier option” line misidentified as the cause. Retain errno, program/entry identity, subprogram/PC when available, raw log and truncation status; use an instruction-tail replay only for ambiguous failures. Current level 4 records statistics and unconditional messages with a reusable 4 MiB buffer (`image_link.c:441–447`).
+
+The paper’s raw sample is **`experiments/verifier/2026-11-03-reachable/sample.csv`**, not the unrelated archived “full-barrier” experiment. I reproduced its 250 rows, 100/150 assembly split, and mechanism incidences. It sampled **19,194 historical trusted names**, not today’s population (`analysis.md:9–17`). Joining those names to the retained current manifest gives **35 verified, 214 trusted, one absent**; the absent name is `native_aot_data`. This is a manifest join, not a new replay. The historical first-error table and projected percentages should therefore not be presented as current distributions.
+
+2. **A continue-after-error diagnostic is feasible, but one “unknown state” continuation cannot reveal an exact complete barrier set.**
+
+The verifier aborts on an instruction error at `kernel/kernel/bpf/verifier.c:20327–20328`. Several barriers happen earlier: BTF/frames, CFG and recursive-subprogram ordering precede the abstract execution (`:23183–23247`); recursion rejects at `:3764–3768`. Simply replacing negative returns with success would operate on partially changed state and miss these earlier stages.
+
+An experiment should reuse the real verifier’s transfer functions and record **barriers plus their dependencies**, rather than pretend every error has a valid continuation:
+
+- Snapshot state before a potentially failing operation; record stage, subprogram, PC, rule family and diagnostic.
+- Restore that snapshot before a diagnostic transfer. Failed loads produce tainted unknown results; failed stores invalidate potentially affected memory facts; unknown calls invalidate reachable memory and caller-saved facts.
+- Explore both outcomes of tainted branches. Track errors caused by an earlier unknown separately from independent errors; otherwise one missing pointer capability becomes hundreds of fictitious barriers.
+- Handle recursive SCCs and independently checked globals explicitly. A skipped recursive edge needs a marked assumed summary, not the ordinary acyclic ordering.
+- Mark unsupported transfers, resource exhaustion and unexplored paths **incomplete**. Never interpret an incomplete traversal as an empty barrier set.
+
+Unknown scalars cannot subsequently support pointer accesses; inventing an unknown-but-valid pointer would itself assume away provenance, bounds and lifetime. Consequently this gives a useful approximation and causal graph, **not a guarantee that every future barrier was discovered**. Arbitrary protocol loops and unknown native effects prevent that guarantee.
+
+Keep experimental patches, driver and reports under the existing top-level `verifier/`, manually invoked and disconnected from product builds, as required by `verifier/README.md:3–10`. There is currently only a README there—not a working standalone replay engine. An experimental kernel build can use the existing persistent tree when its owner releases it; it must never publish diagnostic continuations as verified, produce replacement bodies, or become the product default. The exporter already distinguishes `diagnostic_pass` and suppresses exports for diagnostic arms (`runtime/aot/image_export.c:48,63`); the current kernel has no corresponding continuation implementation.
+
+For mechanism selection, let each entry have an identified barrier set \(B_p\). Choose mechanisms \(S\) to maximize entries with \(B_p\subseteq S\), then replay that combination normally. Count both entries and their existing exported-body weights.
+
+I enumerated combinations from the historical CSV. Its best **five-mechanism set** is **native memory contracts + native machine effects + callbacks + mutable static-call bindings + returned-object ownership**: **31/250 conditionally clear**, versus 28/250 for the paper’s first five greedy additions. Adding pointer propagation gives **49/250**; adding write authority gives **68/250**. These reproduce the old model’s conjunction, **not current gains**. Its own report explicitly leaves successor barriers unknown (`analysis.md:50–58`).
+
+3. **There is no defensible current ranking by fully verified gain until those combinations are replayed. The following is an estimated work order; opportunity counts are exact retained first-error counts, not admission forecasts.**
+
+First, the safety baseline is already weaker than several old documents imply. Ordinary native-prototype calls currently retain ABI/result facts without checking their former argument/effect contract (`kernel/kernel/bpf/verifier.c:14755–14803`). Pointer results remain nullable and untrusted; `void *` results become unknown scalars (`:13858–13879`). The old “complete native memory contract” first-error class has disappeared from this retained census. Removing that requirement again is therefore not a useful proposal.
+
+| Estimated priority | Generic mechanism and scope | Evidence for possible full-program gains | Safety, estimated change size, main risk |
+|---|---|---|---|
+| 1 | **Verifier only:** preserve existing pointer/ABI facts through spills, reloads, argument areas, aliases and results; consume contracts already present | Among trusted bodies in programs **without native-sequence markers**, 9,644 first reject on pointer provenance. Actual net gain unknown. Historical P alone cleared four additional sampled requirement sets. | Preserves existing bounds/provenance obligations if it recovers real facts. **Estimate: 200–800 lines.** Risk: converting lost information into invented capability. |
+| 2 | **Verifier only:** recursive-global summaries, loop convergence and necessary budgets | The same marker-free pool has 1,676 call-structure, 327 loop and 216 limit first failures. Actual net gain unknown; these remain conjunctive with memory barriers. | Precision/budget improvements preserve safety. Assuming native protocol progress gives up termination proof; accepting unrestricted recursion also gives up finite-stack assurance. **Estimate: 500–1,500 lines.** Deleting the recursion rejection alone is insufficient. |
+| 3 | **Verifier where facts exist; otherwise compiler output:** enclosing-object/flexible-array extents, pointer-field capability and writable-region propagation | Marker-free bodies have 1,183 memory-bound, 460 offset-bound and 477 write-authority first failures. These are opportunities, not 2,120 promised admissions. | Existing allocation/offset evidence can preserve bounds. BTF size alone proves neither allocation extent nor writable lifetime. Source-derived assumptions make the result conditional on source invariants. **Estimate: 500–2,000 lines across consumers/producers.** Risk: treating a subobject as its enclosing allocation. |
+| 4 | **Verifier plus generic metadata/ABI emission where missing:** callback prototypes, return provenance, stack/value arguments | Marker-free bodies include 152 BTF-prototype first failures; additional ABI effects hide inside pointer and initialization classes. Existing ABI support is substantial (`docs/design/compilation.md:33–50`), so replay before extending it. | Typed calls can retain argument/result shape; BTF alone cannot establish target effects, ownership or lifetime. **Estimate: 200–1,000 lines per missing generic ABI family.** Risk: granting pointer authority to integer-shaped records. |
+| 5 | **Compiler output plus existing verifier semantic machinery:** replace opaque assembly with faithful BPF/KOperation forms, generically by instruction semantics | **8,512 trusted entry programs, containing 55,312 trusted exported bodies**, have native-sequence markers. Most are currently masked by another first error. Full-program gain remains unknown. | Must preserve memory, atomicity, flags, context and goto effects. Accepting the blob merely because masks/BTF exist does not prove those effects. **Estimate: thousands of lines across instruction families.** Main risk: semantic mismatch. Requires relowering/re-emission. |
+| 6 | **Compiler/source-derived contracts plus verifier consumption:** compose native result provenance/extents, callbacks, binding and effect summaries | The historical five-family bundle above conditionally clears 31/250; with P/W, 68/250. Its late ownership step contributes 127 only after ten preceding capabilities—not independently. No current-image gain estimate is justified. | Trusted source contracts can establish conditional body proofs. They do **not** prove native callees’ memory effects or lifetime discipline merely by declaring them. **Estimate: thousands of lines.** Main risk: disguising assumptions as established safety properties. |
+
+`native_stack_arg_at` is worth examining as part of priority 1: an ungrown slot now becomes unknown, a genuine spilled register retains its state, and zero bytes retain zero (`kernel/kernel/bpf/verifier.c:10321–10358`). Turning its unknown result into a typed pointer merely from the formal parameter would increase acceptance by assuming the caller supplied that capability. That is a changed guarantee, not improved precision.
+
+**Verifier-only ceiling:** my ELF scan found 7,667 trusted entry programs without native-sequence markers, covering 14,840 trusted bodies. Under current packaging, treating every included opaque sequence as an unresolved obligation, the optimistic marker-free envelope is therefore **13,091 accepted entries** or **20,749 accepted exported bodies**—about **2.41× and 3.51×** the respective retained verified counts. The body share would be **27.28% of this manifest**.
+
+This is an **estimated operational ceiling**, not a theorem: dead fragments, more precise reachability or changed packaging can move it, and later barriers can make achievable gains much smaller. It is nevertheless strong evidence against expecting verifier-only changes to verify almost the entire existing representation. Native-sequence records explicitly contain **no proved byte semantics** (`kernel/include/linux/bpf_native_seq.h:7`; `runtime/link/native-sequence.md:3–13`). The normal instruction dispatcher sends that pseudo-call to helper handling (`verifier.c:20145–20149`).
+
+**Verifier-plus-compiler ceiling:** no sampled function was proved permanently unverifiable, but no measured percentage near 100% is supported either. The old model conditionally clears 246/250, leaves four unresolved, and assumes no new barriers (`2026-11-03-reachable/analysis.md:60–98`). The long-term ceiling is all faithfully emitted bodies; backend/JIT failures and functions with no BPF form need those emission limitations fixed too. The quoted native 484 cannot disappear through verifier relaxation.
+
+4. **Today’s edit loop does more than “rebuild verifier, re-verify,” and normally does not retry unchanged trusted programs.**
+
+After editing `kernel/bpf/verifier.c`, the ordinary `tree.mk` path does:
+
+- **Native:** sync into the persistent kernel tree; Kbuild recompiles dependencies and relinks the full-LTO native image/BTF/bzImage. `build.py:245–280` also captures native object/IR products. Rebuilding only `verifier.o` cannot change the verifier running inside KVM.
+- **Units:** native-image changes trigger feature capture and linked-IR extraction. Per-unit outputs preserve unchanged bytes/timestamps, so changed verifier source functions need lowering; unrelated units should remain reusable (`tree.mk:65–76`; `units.mk:35–50`).
+- **Census:** a changed `native.o` invokes census even if BTF is unchanged. Per-package reuse compares its units/providers/bindings/tools. **Changed `native.btf` invalidates every successful package**, because it is a shared dependency in `census.py:264`, tested at `:63–72`. It does not itself invalidate every earlier lowering stage.
+- **Pools/bindings:** census touches `preparation.csv`, waking pool preparation. Per-entry timestamps permit reuse, and unchanged bound bytes preserve their timestamps (`tree.mk:119–136`; `prepare_image_inputs.py:17–49`). Actual BTF/binding changes can require widespread re-emission.
+- **Loads:** `reload_plan` reloads changed object/plan/driver/config/frame/pool inputs, every tier after JIT-input changes, and **only previously verified entries after verifier-only changes** (`export.py:304–328`). Collection-code changes can recollect exports without loading them again (`:258–263,329`).
+
+Therefore **a relaxation does not retry unchanged trusted programs**. They retry only through another invalidating input. Conversely, a verifier change that shifts BTF and consequently changes bound objects may incidentally reload them. That incidental coupling is not a correct relaxation-measurement policy. Also, `VERIFIER` is the broader BPF `built-in.a`, not just `verifier.o` (`tree.mk:143`).
+
+The shortest correct development loop should be:
+
+1. Reuse phobos’s existing minimal tree and fixed corpus. Build **native only**, e.g. the existing `make -f tools/aot/tree.mk T=… JOBS=24 native` target. Do not enter `export`/`boot`, which pull in the earlier stages.
+2. Reuse existing prepared objects when their BTF bindings remain compatible. If native BTF/bindings changed, run the existing late packaging/binding path from retained lowered units; **no source relowering is necessary for unchanged units**.
+3. Extend the existing exporter/loader with a diagnostic **normal-verification-only** mode: attempt every entry, including all previously trusted entries; record failures and continue to the next object; perform no trusted retry, JIT-object export, host object finishing, AOT link or workload boot. Never attach these programs.
+4. Keep success/failure, first diagnostic, elapsed verification time and incomplete/load-infrastructure failures separately. Join verdicts back through the existing program/body mapping. Recheck prior verified entries too, because changed state tracking can regress them.
+
+A native guest boot is still needed to run the rebuilt verifier. Also, an ordinary successful `BPF_PROG_LOAD` invokes the JIT internally: `bpf_check()` calls `__bpf_prog_select_ru
