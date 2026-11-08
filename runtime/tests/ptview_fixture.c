@@ -42,6 +42,9 @@ static const struct file_operations *ext4_ops;
 static ssize_t (*original_read)(struct kiocb *, struct iov_iter *);
 static atomic64_t selected_reads = ATOMIC64_INIT(0);
 static unsigned long entry;
+static unsigned char cross_page[2 * PAGE_SIZE] __aligned(PAGE_SIZE) = {
+ [PAGE_SIZE - 4] = 0x5a, [PAGE_SIZE + 5] = 0xa5,
+};
 static u64 before_table_leaf, before_entry_leaf;
 static DEFINE_MUTEX(owner_lock);
 static DECLARE_COMPLETION(work_gate);
@@ -281,6 +284,8 @@ static long l8_ioctl(struct file *file, unsigned int command, unsigned long arg)
    .reads = atomic64_read(&selected_reads), .direct_result = l8_direct_caller(7),
   };
   unsigned long flags;
+  memcpy(&probe.cross_page_value, cross_page + PAGE_SIZE - 3, sizeof(probe.cross_page_value));
+  probe.cross_page_neighbours = cross_page[PAGE_SIZE - 4] | (cross_page[PAGE_SIZE + 5] << 8);
   local_irq_save(flags);
   probe.same_view_token = ebpfos_ptview_work_enter(current->mm);
   ebpfos_ptview_global_exit(probe.same_view_token);
@@ -321,7 +326,8 @@ static int __init l8_init(void)
  unsigned char jump[5] = {0xe9};
  s64 displacement;
  void *read = selected_read;
- struct ebpfos_ptview_change changes[2];
+ u64 cross_value = 0x1122334455667788ULL;
+ struct ebpfos_ptview_change changes[3];
  methods_type = btf_module_type_id(THIS_MODULE, l8_types[0]);
  if (!methods_type) return -ENOENT;
  ext4_ops = (void *)ebpfos_ptview_symbol("ext4_file_operations");
@@ -335,6 +341,7 @@ static int __init l8_init(void)
  *(s32 *)(jump + 1) = displacement;
  changes[0] = (struct ebpfos_ptview_change){(unsigned long)&ext4_ops->read_iter, &read, sizeof(read)};
  changes[1] = (struct ebpfos_ptview_change){entry, jump, sizeof(jump)};
+ changes[2] = (struct ebpfos_ptview_change){(unsigned long)(cross_page + PAGE_SIZE - 3), &cross_value, sizeof(cross_value)};
  if (!native_only) {
   selected_view = ebpfos_ptview_prepare(changes, ARRAY_SIZE(changes), THIS_MODULE);
   if (IS_ERR(selected_view)) return PTR_ERR(selected_view);

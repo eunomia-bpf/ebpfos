@@ -18,7 +18,7 @@ struct l8_probe {
  __u64 table_va, entry_va, table_leaf, entry_leaf;
  __u64 original_table_leaf, original_entry_leaf, neighbour_leaf;
  __u64 before_table_leaf, before_entry_leaf, original_neighbour_leaf;
- __u64 reads, direct_result, same_view_token;
+ __u64 reads, direct_result, same_view_token, cross_page_value, cross_page_neighbours;
 };
 struct l8_work_result {
  __s64 work, worker_after, timer_global, timer_selected, timer_after, hardirq_global, hardirq_context;
