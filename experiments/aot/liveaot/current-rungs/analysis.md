@@ -2776,3 +2776,32 @@ The separate trampoline control passed all behavior assertions (including
 two-word returns, observer composition, sleeping body leases and original
 NOP bytes) but its wrapper failed unloading the module before asynchronous
 program references drained. That cleanup is being corrected and rerun.
+
+## Phobos rung-1 A/B function receipts, 2026-11-08
+
+Job 56 updated the single persistent tree through export, aot and boot on
+repository aff398617d and kernel 8d31d6752. The AOT image and Native object
+are from that same tree state. File counts are verified 5988, trusted 70284,
+native 484, including exported copies; these are not six-number measurements.
+The joined export receipt retains five failed object records: trace_probe_cleanup,
+early_init_intel (recursive do_clear_cpu_cap), split_page,
+bpf_fd_array_map_clear and array_map_free_internal_structs. The other four
+records report 300 seconds without loader CPU progress. Those functions stay
+native; A continues and B consumes the exported manifest.
+
+Job 57, repository 3ac3d6315c, passed the existing rung-1 A function_check
+through the locked incremental aot target. This reuses completed job-56 A
+loads rather than claiming a fresh reload. Job 59, repository 06469bc81a,
+passed the existing rung-1 B function_check under the same tree lock:
+configured BusyBox and virtio outputs agree between Native and AOT.
+Portable pytest receipts retain their phases and add counts, the complete
+export receipt and the producer state as observations. The function-table
+configuration now selects these receipts over the archived Native49/AOT51
+cohort; that historical record remains available.
+
+Job 58 stopped before guest launch because test_rung.py evaluated
+recipe['inputs'] even with aot_image already present. The experiment recipe
+now supplies inputs and the unchanged generated boot workload. The tool-side
+setdefault default-expression issue is left with the coordinator. This result
+establishes these configured A/B checks, not execution of every compiled body
+or the filesystem/container scope row.

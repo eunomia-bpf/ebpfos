@@ -7,7 +7,9 @@
     "experiments/v-linking/l9/module-storage/current-receipt.json",
     "experiments/aot/liveaot/current-rungs/phobos-runtime-view-receipt.json",
     "experiments/aot/liveaot/current-rungs/phobos-aot-entry-receipt.json",
-    "experiments/aot/liveaot/current-rungs/phobos-aot-view-receipt.json"
+    "experiments/aot/liveaot/current-rungs/phobos-aot-view-receipt.json",
+    "experiments/aot/liveaot/current-rungs/phobos-rung1-a-receipt.json",
+    "experiments/aot/liveaot/current-rungs/phobos-rung1-b-receipt.json"
   ],
   "runs_compiler_or_guest": false,
   "rules_boundary": {
@@ -124,7 +126,7 @@
     },
     {
       "nodeid": "tools/aot/test_rung.py::test_rung_source_compiles_and_loads[1]",
-      "canonical": true,
+      "canonical": false,
       "cohort": "Native49/AOT51 accepted cohort",
       "scope": "Complete production KVM export; archived original acceptance, not a fresh rebuild",
       "input_use": "retained",
@@ -134,7 +136,7 @@
     },
     {
       "nodeid": "tools/aot/test_rung.py::test_rung_aot_boot_matches_native[1]",
-      "canonical": true,
+      "canonical": false,
       "cohort": "Native49/AOT51 accepted cohort",
       "scope": "Production link and native/AOT workloads; archived original acceptance",
       "input_use": "retained",
