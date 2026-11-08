@@ -1731,3 +1731,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-08 07:05Z (after the AOT boot reached userspace and stopped on SMAP: STAC/CLAC sites left as NOP in AOT bodies): "rung 1 的 B 啥意思? 要不要 vt 做?", "你看看, 整体功能进展怎样了?", "为啥会碰到有东西没有落下来? 编译工具链是不是有啥本质的问题?", "让本地模型 contributor 去 bisect 了吗", "对比之前能 work 的和现在不能 work 的", then "确保所有 native insn 发射都正常, 代码也要让 assistant review 寻找类似的问题, 让 contributor 分析现在的代码和能 work 的旧版本的差异, 尽可能在跑测试之前把所有可能的bug 都发现和修掉, 也要对比 binary. 因为重新编译太贵了. 记住."
 
 - 2026-11-08 09:35Z (after the hourly report on the A guest crashes and the label fix): "我们是不是不是一个个函数修, 都是修的是通用的编译工具链的问题吧? 再确认一下"
+
+- 2026-11-08 09:57Z (after the report that nameless forward records from the unit debug-type pruning made the kernel refuse object BTF): "调试类型裁剪 是什么??? 我们是不是生成 BTF 也是标准的工具链?"
