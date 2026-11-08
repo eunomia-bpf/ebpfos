@@ -1,21 +1,8 @@
 {
-  "command": [
-    "python3",
-    "-m",
-    "tools.eval",
-    "function-table",
-    "--extract",
-    "experiments/measure/function-table/results.csv"
-  ],
+  "command": ["python3", "-m", "tools.eval", "function-table", "--extract", "experiments/measure/function-table/results.csv"],
   "output": "docs/function-status.md",
   "row_declarations": "docs/testing.md",
-  "sources": [
-    "results/function-checks/*/*.json",
-    "documented-check JUnit XML",
-    "saved rung function-check command/status pairs",
-    "experiments/measure/**/result.json",
-    "use-case CSVs at configured record commits"
-  ],
+  "sources": ["results/function-checks/*/*.json", "documented-check JUnit XML", "saved rung function-check command/status pairs", "experiments/measure/**/result.json", "use-case CSVs at configured record commits"],
   "function_receipts": [
     "experiments/v-linking/l9/module-storage/current-receipt.json",
     "experiments/aot/liveaot/current-rungs/phobos-runtime-view-receipt.json",
@@ -32,7 +19,7 @@
   },
   "use_cases": [
     {
-      "label": "E4 \u2014 sparse readahead policy",
+      "label": "E4 — sparse readahead policy",
       "commit": "47fc4777335cd6de3463f00eeff643b8a06810e0",
       "directory": "experiments/usecases/uc1-specialized/e4-policy",
       "configuration": "Stock Linux 7.1.8 O2/full LTO versus support-native; 4 vCPUs, 2 GiB, five alternating boot pairs. fio 3.36, cold buffered 4 KiB reads, 64 KiB stride; a=selected file, b=random peer on a separate device.",
@@ -40,99 +27,47 @@
       "records": [
         {
           "file": "paired.csv",
-          "where": {
-            "metric": "elapsed_ns",
-            "comparison": [
-              "scoped/stock-default",
-              "scoped/stock-ra0"
-            ]
-          },
-          "labels": [
-            "comparison",
-            "tenant"
-          ],
-          "columns": {
-            "median": "median_ratio",
-            "min": "min_ratio",
-            "max": "max_ratio",
-            "n": "n"
-          }
+          "where": {"metric": "elapsed_ns", "comparison": ["scoped/stock-default", "scoped/stock-ra0"]},
+          "labels": ["comparison", "tenant"],
+          "columns": {"median": "median_ratio", "min": "min_ratio", "max": "max_ratio", "n": "n"}
         }
       ],
-      "evidence": [
-        "kernel-config.diff",
-        "summary.csv",
-        "admission.csv"
-      ],
+      "evidence": ["kernel-config.diff", "summary.csv", "admission.csv"],
       "raw": "results/uc1-specialized/e4-policy"
     },
     {
-      "label": "E7 \u2014 agent metadata change",
+      "label": "E7 — agent metadata change",
       "commit": "b4e3da86a843b8c2a69897388c2c6726a71c0d9a",
       "directory": "experiments/usecases/uc2-agent-self-change/e7-fileattr",
       "configuration": "Retained component-aot-fixed Linux 7.1.8+ build #5; native original versus agent-written BPF fileattr_fill_flags. Nine paired cells: 20 real lsattr audits of 64 files and 262144 metadata ioctls per cell; selected and peer cgroups share files/open descriptions.",
       "limits": "Bounded selected JIT-entry witness and observed output/rollback agreement; no application gain established. Not stock Linux or whole-AOT. One shared-host boot; no source-only optimization attribution, peer latency guarantee, universal noninterference or malicious-author protection; design checks pending.",
       "records": [
         {
-          "file": "application.csv",
-          "label": "lsattr selected/original",
-          "paired": {
-            "index": "repetition",
-            "arm": "selected",
-            "value": "nanoseconds",
-            "original": "0",
-            "selected": "1"
-          }
+          "file": "application.csv", "label": "lsattr selected/original",
+          "paired": {"index": "repetition", "arm": "selected", "value": "nanoseconds", "original": "0", "selected": "1"}
         },
         {
-          "file": "scanner.csv",
-          "label": "ioctl selected/original",
-          "paired": {
-            "index": "repetition",
-            "arm": "selected",
-            "value": "nanoseconds",
-            "original": "0",
-            "selected": "1"
-          }
+          "file": "scanner.csv", "label": "ioctl selected/original",
+          "paired": {"index": "repetition", "arm": "selected", "value": "nanoseconds", "original": "0", "selected": "1"}
         }
       ],
-      "evidence": [
-        "results.csv",
-        "witness.csv"
-      ],
+      "evidence": ["results.csv", "witness.csv"],
       "raw": "results/uc2/e7-workload/gdb-witness-02"
     },
     {
-      "label": "E1 \u2014 support-native cost control",
+      "label": "E1 — support-native cost control",
       "commit": "0771248159b528c782e7ae0c61e960e0560011cf",
       "directory": "experiments/usecases/uc1-specialized/codegen/e1-support",
       "configuration": "Matched E4 stock/support-native kernels, 4 vCPUs, 2 GiB, pti=off, TSC, four-level paging observed. Five alternating boot pairs; raw syscall/fork, hot file operations, BusyBox pipelines and lmbench fork/exec. Ratios are support-native/stock.",
       "limits": "Stock-to-support-native component only: AOT arm, same-input frame ablation and E2 automatic specialization pending. Shared-host contention and large spread; no isolated support-feature causal cost or demonstrated specialization speedup. No policy or AOT body attached.",
       "records": [
         {
-          "file": "paired.csv",
-          "where": {
-            "metric": [
-              "latency",
-              "wall"
-            ]
-          },
-          "labels": [
-            "workload",
-            "metric"
-          ],
-          "columns": {
-            "median": "median_support_stock",
-            "min": "minimum",
-            "max": "maximum",
-            "n": "n"
-          }
+          "file": "paired.csv", "where": {"metric": ["latency", "wall"]},
+          "labels": ["workload", "metric"],
+          "columns": {"median": "median_support_stock", "min": "minimum", "max": "maximum", "n": "n"}
         }
       ],
-      "evidence": [
-        "summary.csv",
-        "../../e4-policy/kernel-config.diff"
-      ],
+      "evidence": ["summary.csv", "../../e4-policy/kernel-config.diff"],
       "raw": "results/uc1-specialized/codegen/e1-support/main"
     }
   ],
@@ -178,9 +113,7 @@
       "scope": "Retained Source/census; whole-corpus Native50 ID rebinding/emission and complete KVM load/JIT export. No AOT boot claim from A.",
       "junit": "results/rung6-full/full-source/A-native50-resumed-junit.xml",
       "context": "results/function-checks/2026-11-05T114821.351024+0000/360d4d7dbfce71ea.json",
-      "image_receipts": [
-        "results/rung6-full/full-source/compile-06-full/verification-kvm-native-symbols/batch-007/run-command.json.gz"
-      ],
+      "image_receipts": ["results/rung6-full/full-source/compile-06-full/verification-kvm-native-symbols/batch-007/run-command.json.gz"],
       "raw": "results/rung6-full/full-source"
     },
     {
@@ -262,9 +195,7 @@
       "context": "results/rung4-isolation/full-source/corrected-A-acceptance.json",
       "input_receipt": "results/rung4-isolation/full-source/A-owner.json",
       "input_field": "scope",
-      "image_receipts": [
-        "results/rung4-isolation/full-source/compile-04-isolation/4-command.json"
-      ],
+      "image_receipts": ["results/rung4-isolation/full-source/compile-04-isolation/4-command.json"],
       "raw": "results/rung4-isolation/full-source"
     },
     {
@@ -282,10 +213,7 @@
     },
     {
       "nodeid": "tools/aot/test_rung.py::test_rung_aot_boot_matches_native[5]",
-      "result_scope": {
-        "check": "functional recheck",
-        "limit": "full rung acceptance pending"
-      },
+      "result_scope": {"check": "functional recheck", "limit": "full rung acceptance pending"},
       "observed_images": true,
       "status": "results/rung5-bpf/full-source/recheck-20261104T194933Z/B-status.json",
       "command": "results/rung5-bpf/full-source/recheck-20261104T194933Z/B-command.json",
@@ -312,11 +240,8 @@
     },
     {
       "nodeid": "runtime:finite-global-source",
-      "result_scope": {
-        "check": "finite Source control",
-        "limit": "complete runtime coverage unestablished"
-      },
-      "label": "Runtime path \u2014 finite global Source control",
+      "result_scope": {"check": "finite Source control", "limit": "complete runtime coverage unestablished"},
+      "label": "Runtime path — finite global Source control",
       "cohort": "Matching Native1-derived ftrace capture",
       "scope": "Finite seq_putc compiled publication, native-result comparison and original-entry restoration; not complete runtime composition or inline-holder closure",
       "junit": "results/link-exception-decoder-20261104/sequence-kvm.xml",

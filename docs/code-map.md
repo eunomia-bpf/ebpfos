@@ -47,6 +47,7 @@ than a second source of module ownership.
 | Run native/AOT workload comparisons | [tools/eval/whole_image/image_workloads.py](../tools/eval/whole_image/image_workloads.py) |
 | Admit keyed builds through Pueue and retain completion receipts | [tools/jobs](../tools/jobs/) |
 | Run the declared measurement pipeline | [tools/eval/measure.py](../tools/eval/measure.py); consumes the measurement recipe produced by the make tree. |
+| Recover historical parent/fix source inputs for the retained 103 real-fix pairs | [recover.py](../experiments/usecases/uc2-agent-self-change/real-bugs/recover.py); reads the existing pairs.csv, stores data in the persistent tree, and leaves kernel source unchanged. |
 | Generate function results from TEST/MEASURE receipts and use-case summaries from committed experiment records | [tools/eval/function_table.py](../tools/eval/function_table.py), [tools/eval/function_receipts.py](../tools/eval/function_receipts.py) |
 | Build QEMU commands, transport guest inputs and collect KVM output | [tools/kvm_guest/](../tools/kvm_guest/), with shared commands in `command.py` |
 | Generate the BTF publication module and selected Source from the persistent configuration tree | [prepare.py](../experiments/v-linking/l9/module-storage/prepare.py) |
