@@ -191,7 +191,10 @@
           "i=0; while [ \"$i\" -lt 256 ]; do /bin/busybox sh -c 'echo EBPFOS | /bin/busybox cat; /bin/busybox printf '\"'\"'3\\n1\\n2\\n'\"'\"' | /bin/busybox sort -n'; i=$((i+1)); done"
         ],
         "operations": 256,
-        "unit": "complete-job"
+        "unit": "complete-job",
+        "timing_csv": "busybox-batch256.metrics",
+        "elapsed_column": 0,
+        "elapsed_unit": "seconds"
       }
     ],
     "scope": "Current matching minimal configuration Native versus compiled image, six retained E1 workloads. Stock/support overhead and two unavailable lmbench workloads remain unmeasured. Default producer CPU features; no workload-path tier attribution."

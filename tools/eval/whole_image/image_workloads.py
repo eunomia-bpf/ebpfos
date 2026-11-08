@@ -6,6 +6,7 @@ the workload's own measurement window and include all work in that window.
 """
 import argparse
 import csv
+from decimal import Decimal
 import gzip
 import io
 import json
@@ -162,7 +163,8 @@ def run(config, raw, work):
                     if len(records) != 1:
                         raise ValueError('timed workload must emit one CSV row: ' + name)
                     column = case.get('elapsed_field', case.get('elapsed_column'))
-                    row['nanoseconds'] = int(records[0][column])
+                    scale = {'nanoseconds':1, 'microseconds':1000, 'milliseconds':1000000, 'seconds':1000000000}[case.get('elapsed_unit','nanoseconds')]
+                    row['nanoseconds'] = int(Decimal(records[0][column])*scale)
                     if case.get('operations'):
                         row['ns_per_operation'] = row['nanoseconds']/case['operations']
                 results.append(row)
