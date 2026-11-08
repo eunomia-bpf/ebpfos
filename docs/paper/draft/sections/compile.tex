@@ -24,7 +24,7 @@ Figure~\ref{fig:pipeline} shows the path from source to image. The input is the 
 \draw[arr] (aot)--(cmp);
 \draw[arr] (nat.south) -- ++(0,-2.2mm) -| (cmp.south);
 \end{tikzpicture}
-\caption{From Linux source to a bootable image. The verifier sets each function's tier but never removes it. Check A is that the complete corpus loads and exports in KVM; check B is that the linked image boots and matches native Linux.}
+\caption{From Linux source to a bootable image. The verifier sets each function's tier but never removes it. The load-and-export check is that the complete corpus loads and exports in KVM; the boot-comparison check is that the linked image boots and matches native Linux.}
 \label{fig:pipeline}
 \end{figure}
 
@@ -42,4 +42,4 @@ Ordinary C is the easy part. The rest of this section covers what kept real kern
 
 \paragraph{Early boot and constants.} Early C runs before virtual mappings exist. The packager records the source module's position-independence, and the JIT then emits RIP-relative address loads for those functions. Source constants whose addresses may be copied enter private pools with native data sidecars. A BPF object stays byte-for-byte unchanged by this linking, which keeps the verifier's input and the shipped code identical.
 
-\paragraph{Failures stay visible.} The compiler classifies every outcome. A failure before backend emission is a pipeline bug and is repaired in the compiler; it never moves a function to the native tier. Only an actual backend or JIT refusal does that. On rungs 1 and 2 this leaves zero native C bodies.
+\paragraph{Failures stay visible.} The compiler classifies every outcome. A failure before backend emission is a pipeline bug and is repaired in the compiler; it never moves a function to the native tier. Only an actual backend or JIT refusal does that. On the minimal and network configurations this leaves zero native C bodies.
