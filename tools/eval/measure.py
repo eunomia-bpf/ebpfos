@@ -14,7 +14,6 @@ import os
 import posixpath
 from pathlib import Path
 import re
-import shutil
 import subprocess
 import sys
 import time
@@ -586,9 +585,6 @@ def measure(config, output, raw, *, completed=None, resume=False):
         definitions_path = (json.loads(read(config['definitions_manifest']))['inventory']
                             if config.get('definitions_manifest') else config['definitions'])
         inventory = table(definitions_path, '\t')
-        if config.get('compile'):
-            stage = 'compile'
-            run_step(raw, stage, config['compile'], resume=resume)
         compiled = compiler_rows(config['census'])
         stage = 'native-definitions'
         run_step(raw, stage, [config.get('dwarfdump', 'llvm-dwarfdump-18'), '--debug-info',
@@ -600,8 +596,6 @@ def measure(config, output, raw, *, completed=None, resume=False):
         if config.get('staged'):
             checkpoint('compilation' if (Path(config['census'])/'compilation.json').exists() or compiled else 'definitions')
         stage = 'export'
-        if config.get('export'):
-            run_step(raw, stage, command('tools.aot.census_export', config['export']), resume=resume)
         if config.get('verification_records'):
             tiers = [dict(row, tier=row.get('load_tier') or row.get('tier', 'unknown'))
                      for row in table(config['verification_records'])]
@@ -648,14 +642,11 @@ def measure(config, output, raw, *, completed=None, resume=False):
                                 runtime_rows, runtime_status, runtime_error, stage, definition_image, completed)
             if runtime_status != 'passed':
                 print(runtime_error, file=sys.stderr, flush=True)
-        if config.get('staged') and 'boot' not in config and 'link' not in config:
+        if config.get('staged') and 'boot' not in config:
             status, stage = 'passed', 'verification' if admitted else ('compilation' if (Path(config['census'])/'compilation.json').exists() or compiled else 'definitions')
             rows = list(definition_rows(definitions, compiled, tiers, cause_rows(config), admitted=admitted))
             return publish_measurement(config, output, raw, rows, status, error, stage,
                                        definition_image, completed)
-        stage = 'link'
-        if 'link' in config:
-            run_step(raw, stage, command('tools.aot.build', config['link']), resume=resume)
         stage = 'final-definitions'
         run_step(raw, stage, [config.get('dwarfdump', 'llvm-dwarfdump-18'), '--debug-info',
                              '--recurse-depth=1', config['boot']['aot_vmlinux']], resume=resume)

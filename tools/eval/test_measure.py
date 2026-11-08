@@ -674,23 +674,9 @@ class Measurement(unittest.TestCase):
             self.assertEqual(result['program_context_functions'], 1)
             self.assertEqual(result['old_component_tiers'], dict(native=1, absent=1))
 
-    def test_failed_link_writes_unknown_counts_and_failure(self):
-        with tempfile.TemporaryDirectory() as directory:
-            p = Path(directory)
-            (p/'definitions.tsv').write_text('id\tfunction\n0\tf\n')
-            (p/'census/rows').mkdir(parents=True)
-            (p/'census/rows/0.json.gz').write_bytes(gzip.compress(json.dumps(
-                dict(function='f', compiled=True)).encode()))
-            config = dict(definitions=str(p/'definitions.tsv'), census=str(p/'census'), link={}, native_vmlinux='native')
-            with patch.object(measure, 'image_definitions', return_value=[dict(id='0',function='f')]), \
-                    patch.object(measure, 'run_step', side_effect=[None,RuntimeError('real linker failure')]):
-                self.assertEqual(measure.measure(config, p/'daily.csv', p/'raw'), 1)
-            rows = list(csv.DictReader((p/'daily.csv').open()))
-            self.assertEqual(next(r for r in rows if r['metric']=='verified')['value'], '')
-            self.assertIn('real linker failure', (p/'daily/analysis.md').read_text())
 
 
-    def test_success_calls_shared_export_link_and_kvm_tools(self):
+    def test_measurement_reads_built_images_and_calls_only_kvm_tools(self):
         with tempfile.TemporaryDirectory() as directory:
             p = Path(directory)
             (p/'definitions.tsv').write_text('id\tfunction\n0\tf\n')
@@ -706,7 +692,7 @@ class Measurement(unittest.TestCase):
                     patch.object(measure, 'run_step') as run:
                 self.assertEqual(measure.measure(config, p/'daily.csv', p/'raw'), 0)
             self.assertEqual([c.args[2][2] for c in run.call_args_list if c.args[2][1]=='-m'],
-                             ['tools.aot.census_export', 'tools.aot.build', 'tools.eval'])
+                             ['tools.eval'])
             boot_argv = next(c.args[2] for c in run.call_args_list if c.args[1] == 'boot')
             self.assertEqual(boot_argv[:4], [sys.executable, '-m', 'tools.eval', 'image-workloads'])
             boot_call = next(c for c in run.call_args_list if c.args[1] == 'boot')
