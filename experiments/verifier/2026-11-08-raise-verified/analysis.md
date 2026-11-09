@@ -376,3 +376,60 @@ frame-bounds failure. The negative fixture now uses mask 255, whose possible
 offset crosses the complete allocated frame. The kernel is unchanged. Raw
 controls are `raw/verified-controls-20261109T072709Z/`; the full census again
 did not start. This correction tests the verifier's actual memory guarantee.
+
+
+## Completed spill/history census, job 126
+
+Parent 4df37aa3dc, kernel d6366ee6e, 2026-11-09 07:28:58Z--07:52:10Z.
+All ten KVM controls pass. Every one of the 21,217 entries has an outcome;
+there is no interrupted guest. Verified is 5,386 entries / 6,086 bodies,
+a net increase of 13 / 201 over job 105, or 38 / 253 over the fresh baseline.
+`spill-history.csv` records the whole-image table; `spill-regressions.csv`
+records every lost previous admission, rather than hiding those rows.
+
+| Outcome | Entry programs | Bodies |
+|---|---:|---:|
+| Verified | 5,386 | 6,086 |
+| Rejected | 15,328 | 62,701 |
+| Incomplete diagnostic | 119 | 685 |
+| Load infrastructure | 384 | 5,126 |
+| Total including marked ELF body fallback | 21,217 | 74,598 |
+
+There are 76 new admissions / 282 bodies
+and 63 lost prior admissions / 81 prior bodies.
+Of those losses, 61 fail native symbol resolution (ENOENT), and two fail at
+callback address instructions before reaching a caller-context call. Late
+preparation changed their native boundaries: private Source names such as
+`init_once.15329` no longer match the resident symbol inventory and become
+compiled global callbacks. The stock static-callback rule then rejects them.
+These are observed regressions in the complete census; neither their recovery
+nor zero regression is claimed. Likewise the 76 gains are a joint observation
+of verifier and refreshed binding inputs, not an isolated 76-entry causal
+estimate. The net whole-image count does increase. The 15 extra total bodies
+are explicitly marked prepared-ELF fallback weights where no load func_info
+was available; they do not establish 15 new exported bodies.
+
+The earlier precision-backtracking failures and interrupted guest did not
+recur. Scalar-only/unknown stack inputs retain summary verification, while
+real pointer spills select actual body proof. The rule has whole-image gain;
+its accepted-set comparison retains the binding regressions as a separate
+remaining compiler/input obligation. Native-sequence entries remain outside
+admission work. Marker-free pointer provenance is now 5,009 entries / 8,805
+bodies. Raw: `raw/verified-census-20261109T074138Z/` and
+`raw/steps-verified-frame-index/`.
+
+Coordinator implementation request (no design edit by this lane): "Late
+binding must identify private native functions and data by their existing
+source declaration and compilation-unit identity, then bind the current
+resident symbol spelling; a linker-assigned numeric suffix must not select a
+different provider or become an unresolved native symbol after a verifier-only
+relink." This census has 384 load-infrastructure entries / 5,126 fallback/load
+bodies and two prior accepted callback-address failures needing that binding
+repair. Do not drop the callback-static rule or guess a numeric suffix.
+
+Next precision class: 94 marker-free entries / 106 bodies first reject an
+immediate pointer bit mask (usually page-offset extraction). A masked address
+can be a bounded scalar without being a dereferenceable pointer. The existing
+privileged allow_ptr_leaks policy already permits address disclosure; the
+next candidate will preserve that policy and ordinary scalar bounds while
+withholding every pointer capability from the masked result.
