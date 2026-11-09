@@ -50,3 +50,31 @@ theorem caller_condition_cannot_be_dropped :
   · exact ⟨8, fun _ => 0, 8, fun _ => 0, ⟨rfl, rfl⟩, by decide⟩
 
 end Replacement.CallerContracts
+
+namespace Replacement.OfflineCheckBridge
+
+/-- A relative write-footprint check supplies only the write part of a scope
+certificate. Faithful extraction, original visibility and reads stay premises. -/
+theorem relative_writes_give_access (regions : Regions) (scope : Scope)
+    (oldWrites newWrites : Address → Prop) (command : Command)
+    (within : ∀ address, newWrites address → oldWrites address)
+    (originalVisible : ∀ address, oldWrites address → Visible regions scope address)
+    (reads : ∀ address, command = .read address → Visible regions scope address)
+    (writes : ∀ address value, command = .write address value → newWrites address) :
+    Access regions scope command := by
+  cases command with
+  | pure => trivial
+  | emit _ => trivial
+  | read address => exact reads address rfl
+  | write address value => exact originalVisible address (within address (writes address value rfl))
+
+/-- A permitted address is compatible with a value that breaks a reader's
+invariant. Field authority must not be promoted to peer preservation. -/
+theorem permitted_write_can_break_reader :
+    let before : Heap := fun _ => 0
+    let changed : Command := .write 0 8
+    Access (fun _ => none) .global changed ∧
+      before 0 ≤ 7 ∧ ¬ (execute changed before).1 0 ≤ 7 := by
+  simp [Access, Visible, execute, put]
+
+end Replacement.OfflineCheckBridge
