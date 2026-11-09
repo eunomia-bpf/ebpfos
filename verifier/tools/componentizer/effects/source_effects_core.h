@@ -24,17 +24,17 @@
 #include "llvm/Support/JSON.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/raw_ostream.h"
-#include "../../../../tools/componentizer/native_set/native_alias.h"
+#include "../../../../../tools/componentizer/native_set/native_alias.h"
 // The shared query header also defines lowering entry points. This reader
 // calls only its non-mutating MC memory-effect and operand-binding queries.
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wunused-function"
 #pragma clang diagnostic ignored "-Wmissing-field-initializers"
-#include "../../../../tools/componentizer/plan/asm_memory_effects.h"
+#include "../../../../../tools/componentizer/plan/asm_memory_effects.h"
 #pragma clang diagnostic pop
 #include <map>
 #include <set>
-#include "../../../../tools/componentizer/idioms/source_stored_integer_bounds.h"
+#include "../../../../../tools/componentizer/idioms/source_stored_integer_bounds.h"
 
 
 

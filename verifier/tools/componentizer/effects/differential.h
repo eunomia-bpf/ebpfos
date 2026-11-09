@@ -4,7 +4,7 @@
 #include "source_effects_core.h"
 #include "protocol_uses.h"
 #include "source_memory.h"
-#include "../../../../tools/componentizer/plan/asm_module_symbols.h"
+#include "../../../../../tools/componentizer/plan/asm_module_symbols.h"
 #include "llvm/Analysis/PostDominators.h"
 #include "llvm/Analysis/CaptureTracking.h"
 #include "llvm/Analysis/MemorySSA.h"
@@ -641,6 +641,51 @@ inline std::string protocolComparisonCopy(MemoryBufferRef source) {
   return text;
 }
 
+// Batch callers parse each module once and reuse the same comparison.
+inline json::Object compareFunctions(Module &moduleA,Module &moduleB,
+    Function &functionA,Function &functionB,bool primitives=false,
+    const json::Value &extensions=nullptr) {
+  auto refuse=[](StringRef reason,bool checkable=false) {return json::Object{{"allowed",false},{"checkable",checkable},{"reason",reason},{"differences",json::Array{}}};};
+  if(moduleA.getTargetTriple()!=moduleB.getTargetTriple() || moduleA.getDataLayoutStr()!=moduleB.getDataLayoutStr() ||
+      json::Value(interface(functionA))!=json::Value(interface(functionB)))return refuse("source_interface_differs",true);
+  ContractComparison declarations;
+  if(!declarations.declarations(extensions))return refuse("invalid_effect_extension");
+  Graph old(functionA),candidate(functionB);Slice slice(old,candidate);
+  if(slice.resourceLimit)return refuse("ir_matching_work_limit");
+  std::map<unsigned,Resolved> original,updated;
+  auto getOld=[&](unsigned index)->Resolved & {auto found=original.find(index);if(found==original.end())found=original.emplace(index,resolveEffect(old,index,slice.identitiesA,primitives,slice.a,slice.memoryA,original)).first;return found->second;};
+  json::Array decisions;bool checkable=true,allowed=true,extended=false;unsigned affectedA=0,affectedB=0,checked=0;
+  for(auto i:old.effects)if(effectAffected(old,i,slice.a,slice.seedA,slice.executionA)) {
+    ++affectedA;
+    auto &effect=getOld(i);
+    if(!effect.complete) {checkable=allowed=false;decisions.push_back(json::Object{{"side","original"},{"instruction",i},{"operation",old.nodes[i]->getOpcodeName()},{"reason",slice.memoryA[i]?"affected_memory_dependency_unresolved":"unresolved_affected_effect"},{"obligations",effect.obligations}});}
+    if(slice.forward[i]<0 && !ordinary(old.nodes[i])) {allowed=false;decisions.push_back(json::Object{{"side","original"},{"instruction",i},{"reason","protocol_or_call_removed"}});}
+  }
+  for(auto j:candidate.effects)if(effectAffected(candidate,j,slice.b,slice.seedB,slice.executionB)) {
+    ++affectedB;
+    if(slice.reverse[j]<0 && !ordinary(candidate.nodes[j])) {allowed=false;decisions.push_back(json::Object{{"side","candidate"},{"instruction",j},{"reason","protocol_or_call_added"}});continue;}
+    auto found=updated.find(j);if(found==updated.end())found=updated.emplace(j,resolveEffect(candidate,j,slice.identitiesB,primitives,slice.b,slice.memoryB,updated)).first;
+    auto &effect=found->second;
+    if(!effect.complete) {checkable=allowed=false;decisions.push_back(json::Object{{"side","candidate"},{"instruction",j},{"operation",candidate.nodes[j]->getOpcodeName()},{"reason",slice.memoryB[j]?"affected_memory_dependency_unresolved":"unresolved_affected_effect"},{"obligations",effect.obligations}});continue;}
+    if(slice.executionB[j] && !executionCanNarrow(candidate.nodes[j])) {allowed=false;decisions.push_back(json::Object{{"side","candidate"},{"instruction",j},{"reason","protocol_or_call_execution_differs"}});continue;}
+    bool covered=false;bool unresolved=false;
+    for(auto i:old.effects) {
+      if(old.shapes[i]!=candidate.shapes[j])continue;
+      if(!ordinary(candidate.nodes[j]) && int(i)!=slice.reverse[j])continue;
+      auto &previous=getOld(i);if(!previous.complete) {unresolved=true;continue;}
+      ContractComparison comparison;comparison.shared=true;comparison.extensions=declarations.extensions;
+      comparison.compare(previous.description,effect.description,"/instructions/"+std::to_string(i));
+      if(comparison.differences.empty()) {covered=true;extended|=comparison.extended;checked+=comparison.checked;break;}
+    }
+    if(!covered) {allowed=false;checkable&=!unresolved;decisions.push_back(json::Object{{"side","candidate"},{"instruction",j},{"reason",unresolved?"original_coverage_unresolved":"affected_effect_not_covered"}});}
+  }
+  return json::Object{{"allowed",allowed},{"checkable",checkable},{"reason",allowed?"differential_effects_within_contract":checkable?"affected_effects_differ":"unresolved_affected_effects"},
+    {"differences",std::move(decisions)},{"extension_used",allowed && extended},{"checked_write_ranges",checked},{"changed_or_dependent_old",int64_t(std::count(slice.a.begin(),slice.a.end(),true))},
+    {"changed_or_dependent_new",int64_t(std::count(slice.b.begin(),slice.b.end(),true))},
+    {"affected_old_effects",affectedA},{"affected_new_effects",affectedB},
+    {"unaffected_old_effects",int64_t(old.effects.size()-affectedA)},{"unaffected_new_effects",int64_t(candidate.effects.size()-affectedB)}};
+}
+
 inline json::Object compare(const json::Value &before,const json::Value &after,const json::Value &extensions) {
   auto refuse=[](StringRef reason,bool checkable=false) {return json::Object{{"allowed",false},{"checkable",checkable},{"reason",reason},{"differences",json::Array{}}};};
   auto *a=before.getAsObject(),*b=after.getAsObject();
@@ -673,44 +718,6 @@ inline json::Object compare(const json::Value &before,const json::Value &after,c
       return result;
     }
   }
-  if(moduleA->getTargetTriple()!=moduleB->getTargetTriple() || moduleA->getDataLayoutStr()!=moduleB->getDataLayoutStr() ||
-      json::Value(interface(*functionA))!=json::Value(interface(*functionB)))return refuse("source_interface_differs",true);
-  ContractComparison declarations;
-  if(!declarations.declarations(extensions))return refuse("invalid_effect_extension");
-  Graph old(*functionA),candidate(*functionB);Slice slice(old,candidate);
-  if(slice.resourceLimit)return refuse("ir_matching_work_limit");
-  std::map<unsigned,Resolved> original,updated;
-  bool primitives=a->getBoolean("linux_primitives").value_or(false);
-  auto getOld=[&](unsigned index)->Resolved & {auto found=original.find(index);if(found==original.end())found=original.emplace(index,resolveEffect(old,index,slice.identitiesA,primitives,slice.a,slice.memoryA,original)).first;return found->second;};
-  json::Array decisions;bool checkable=true,allowed=true,extended=false;unsigned affectedA=0,affectedB=0,checked=0;
-  for(auto i:old.effects)if(effectAffected(old,i,slice.a,slice.seedA,slice.executionA)) {
-    ++affectedA;
-    auto &effect=getOld(i);
-    if(!effect.complete) {checkable=allowed=false;decisions.push_back(json::Object{{"side","original"},{"instruction",i},{"operation",old.nodes[i]->getOpcodeName()},{"reason",slice.memoryA[i]?"affected_memory_dependency_unresolved":"unresolved_affected_effect"},{"obligations",effect.obligations}});}
-    if(slice.forward[i]<0 && !ordinary(old.nodes[i])) {allowed=false;decisions.push_back(json::Object{{"side","original"},{"instruction",i},{"reason","protocol_or_call_removed"}});}
-  }
-  for(auto j:candidate.effects)if(effectAffected(candidate,j,slice.b,slice.seedB,slice.executionB)) {
-    ++affectedB;
-    if(slice.reverse[j]<0 && !ordinary(candidate.nodes[j])) {allowed=false;decisions.push_back(json::Object{{"side","candidate"},{"instruction",j},{"reason","protocol_or_call_added"}});continue;}
-    auto found=updated.find(j);if(found==updated.end())found=updated.emplace(j,resolveEffect(candidate,j,slice.identitiesB,primitives,slice.b,slice.memoryB,updated)).first;
-    auto &effect=found->second;
-    if(!effect.complete) {checkable=allowed=false;decisions.push_back(json::Object{{"side","candidate"},{"instruction",j},{"operation",candidate.nodes[j]->getOpcodeName()},{"reason",slice.memoryB[j]?"affected_memory_dependency_unresolved":"unresolved_affected_effect"},{"obligations",effect.obligations}});continue;}
-    if(slice.executionB[j] && !executionCanNarrow(candidate.nodes[j])) {allowed=false;decisions.push_back(json::Object{{"side","candidate"},{"instruction",j},{"reason","protocol_or_call_execution_differs"}});continue;}
-    bool covered=false;bool unresolved=false;
-    for(auto i:old.effects) {
-      if(old.shapes[i]!=candidate.shapes[j])continue;
-      if(!ordinary(candidate.nodes[j]) && int(i)!=slice.reverse[j])continue;
-      auto &previous=getOld(i);if(!previous.complete) {unresolved=true;continue;}
-      ContractComparison comparison;comparison.shared=true;comparison.extensions=declarations.extensions;
-      comparison.compare(previous.description,effect.description,"/instructions/"+std::to_string(i));
-      if(comparison.differences.empty()) {covered=true;extended|=comparison.extended;checked+=comparison.checked;break;}
-    }
-    if(!covered) {allowed=false;checkable&=!unresolved;decisions.push_back(json::Object{{"side","candidate"},{"instruction",j},{"reason",unresolved?"original_coverage_unresolved":"affected_effect_not_covered"}});}
-  }
-  return json::Object{{"allowed",allowed},{"checkable",checkable},{"reason",allowed?"differential_effects_within_contract":checkable?"affected_effects_differ":"unresolved_affected_effects"},
-    {"differences",std::move(decisions)},{"extension_used",allowed && extended},{"checked_write_ranges",checked},{"changed_or_dependent_old",int64_t(std::count(slice.a.begin(),slice.a.end(),true))},
-    {"changed_or_dependent_new",int64_t(std::count(slice.b.begin(),slice.b.end(),true))},
-    {"affected_old_effects",affectedA},{"affected_new_effects",affectedB},
-    {"unaffected_old_effects",int64_t(old.effects.size()-affectedA)},{"unaffected_new_effects",int64_t(candidate.effects.size()-affectedB)}};
+  return compareFunctions(*moduleA,*moduleB,*functionA,*functionB,a->getBoolean("linux_primitives").value_or(false),extensions);
 }
 } // namespace ebpfos::effects::differential

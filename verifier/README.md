@@ -9,3 +9,42 @@ Operator, 2026-11-04: "验证器可以单独做一个, 但是先不接入. 额�
 - Nothing outside this folder may import, call, build or run it: not kernel/, tools/, runtime/, tests/, scripts/, Makefile or the rung and measurement pipeline.
 - Nothing here changes what the kernel accepts or how an image is built.
 - Its tests run by their own command, are not collected by the root pytest and do not count toward the host test limit.
+
+## Offline safety reports
+
+Build and run explicitly, only from this directory's entry points:
+
+    make -C verifier
+    make -C verifier test
+    python3 verifier/offline.py --corpus /workspaces/store/trees/edit-loop-native/inputs --out results/safety/offline
+
+Heavy builds/tests/corpus runs use the existing queue with lane SAFETY. The
+input tree is read without its lock and is never an output destination.
+
+The reader parses compiled source LLVM IR once per module and reports every
+defined function as JSON Lines. An optional --baseline directory supplies
+the corresponding original modules; absent originals stay unresolved. This
+source-level report supplies no BPF/JIT translation or memory-safety certificate.
+
+- Typed stores compare complete source pointer slots and declared pointee
+  types (or a whole NULL), reusing the existing debug/source resolver.
+  Pointer origin, caller validity, lifetime, union/alias ambiguities and
+  faithful extraction remain conditions.
+- Write authority compares direct argument/global byte ranges with the
+  original version. Dynamic aliases and bulk writes stay unresolved; a
+  field-set match alone gives no value invariant, ownership or lock proof.
+- Direct global calls check LLVM signature/calling convention and provable
+  nonnull, alignment and dereferenceable preconditions. Callee postconditions,
+  incoming caller contracts and indirect targets remain conditions.
+- Data operations retain atomic ordering, bulk-copy and decoded MC data-effect
+  obligations. Control/register-state assembly is reported separately.
+  Decoding effects is not a proof that the JIT emitted a correct KOperation.
+- Relative checks reuse the retained dependence-slice comparator, including
+  writes, removed calls/synchronization/references and ABI preconditions.
+  A contained effect is weaker than functional refinement, preservation of
+  every peer invariant, or proof that concurrent effects commute.
+
+A trusted writer can break an invariant assumed by a verified reader.
+A verified body is conditional on callers satisfying its preconditions,
+including callers whose bodies are trusted or native. Every function report
+retains these assumptions. Unresolved evidence is never promoted to a pass.
