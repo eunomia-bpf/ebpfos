@@ -2,6 +2,8 @@
 \section{Safety and Formal Correspondence}
 \label{sec:safety}
 
+\todo{Rewrite this section to the state of the code. The pending checks exist only as standalone analysis in verifier/, unconnected to the build. In the kernel the component write-authority function is a stub that returns 0, and component BTF field writes return before btf\_struct\_access. The text below describes the design and reads as if these checks were active. See formal/mapping.md and verifier/analysis.md.}
+
 \paragraph{What the verifier claims here.} We use the stock verifier, extended only with generic rules intended to be upstreamable. The main ones check that a stored pointer has the field's BTF pointee type, is backed by a live reference or RCU scope where one is modeled, and lands in a field the function may write; apply kfunc-style argument contracts to calls between compiled global functions; and type \texttt{callx} by the field prototype. These rules add obligations. Admission comes only from static proof, with no inserted checks.
 
 ``Verified'' is still weaker than unconditional memory safety, and each function records which of six options it relies on:
