@@ -649,3 +649,30 @@ with adjacent integer members inside the same struct, with no pointer, union,
 bitfield or padding. The outer object bounds and special-field exclusions
 remain; stores retain the old member/write-authority path. This uses actual
 BTF storage facts and cannot create a pointer or a value range from the copy.
+
+
+### Replace the unproductive result experiment with scalar BTF read spans
+
+The forward replacement removes the pointer-result body-selection extension,
+ancestor-stack-return relaxation and associated imprecise result-liveness
+fallback. They produced zero entry gain in two whole-corpus runs. The admitted
+argument-context and address-mask mechanisms stay. The five extra result
+controls are replaced by two controls for the next measured class; their raw
+historical evidence remains available and their source remains in git history.
+
+For a read spanning multiple members, the ordinary BTF access path may return
+SCALAR_VALUE when every accessed byte is covered by adjacent non-bitfield
+integer fields inside one struct. Pointer storage, holes, unions and writes
+continue through the prior path. Existing allocated special-field exclusions
+run first. This grants neither a pointer capability nor a stored integer
+value/range; it recovers only the physical scalar storage span from BTF.
+
+The two new controls obtain a real current-task pointer from the stock
+get_current_task_btf helper (ID 158 in this pinned UAPI). CO-RE supplies the
+actual native field offsets. A single eight-byte read over adjacent __state
+and saved_state integer fields must pass. A read starting at saved_state and
+crossing into stack-pointer storage must reject. No entry parameter or custom
+annotation creates a memory capability. Both are load-only in the same
+production loader, and the earlier twelve controls remain. Whole-image gain
+is pending; the current candidate class contains 30 marker-free entries /
+48 bodies, not thirty promised admissions.

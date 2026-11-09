@@ -8,12 +8,7 @@
 #if CASE >= 6
 NOINLINE long read_word(volatile long *raw)
 {
-#if CASE == 12 || CASE == 14
-	return *raw;
-#elif CASE == 13
-	volatile long local = *raw;
-	return (long)&local;
-#elif CASE == 7
+#if CASE == 7
 	*raw = 7;
 	return 0;
 #else
@@ -37,12 +32,8 @@ NOINLINE long read_word(long raw)
 #endif
 }
 #endif
-#if CASE == 5 || CASE == 14
-#if CASE == 14
-NOINLINE long nested_word(volatile long *raw)
-#else
+#if CASE == 5
 NOINLINE long nested_word(long raw)
-#endif
 {
 	return read_word(raw);
 }
@@ -54,32 +45,24 @@ NOINLINE unsigned long probe_index(volatile long *raw, unsigned long n)
 	return n & (CASE == 8 ? 7 : 255);
 }
 #endif
-#if CASE >= 15
-NOINLINE volatile long *pointer_word(volatile long *raw)
-{
-	unsigned long n = ((unsigned long (*)(void))5)();
-#if CASE == 16
-	return (volatile long *)((n & 7) + 1);
-#else
-	return raw + (n & 1);
-#endif
-}
+#if CASE >= 12
+/* CO-RE supplies actual Native offsets; the helper supplies the capability. */
+struct task_struct {
+	unsigned int __state, saved_state;
+	void *stack;
+} __attribute__((preserve_access_index));
 #endif
 SEC("syscall") int context_control(void *context)
 {
 	volatile long value = 7;
-#if CASE >= 15
-	volatile long pair[2];
-	pair[0] = 7;
-	pair[1] = 9;
-	return *pointer_word(pair);
-#elif CASE >= 12
-	long volatile alias = (long)&value;
-#if CASE == 14
-	return *(volatile long *)nested_word(&alias);
+#if CASE >= 12
+	struct task_struct *task = ((struct task_struct *(*)(void))158)();
+#if CASE == 12
+	void *address = __builtin_preserve_access_index(&task->__state);
 #else
-	return *(volatile long *)read_word(&alias);
+	void *address = __builtin_preserve_access_index(&task->saved_state);
 #endif
+	return *(volatile unsigned long *)address;
 #elif CASE >= 10
 	long volatile alias = (long)&value;
 #if CASE == 10
