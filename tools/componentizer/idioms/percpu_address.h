@@ -38,8 +38,10 @@ inline llvm::Constant *cpuAreaDisplacement(llvm::GlobalVariable &source) {
   std::string name=("__ebpfos_percpu_coordinate."+source.getName()).str();
   auto *coordinate=module.getGlobalVariable(name,true);
   if (!coordinate) {
+    // An unresolved integer can be zero. Strong object linkage would let
+    // LLVM fold that case away before the image supplies its coordinate.
     coordinate=new GlobalVariable(module,Type::getInt8Ty(context),false,
-        GlobalValue::ExternalLinkage,nullptr,name);
+        GlobalValue::ExternalWeakLinkage,nullptr,name);
     coordinate->setSection(".ksyms");
     coordinate->setMetadata("ebpfos.koperation.percpu-source",MDNode::get(context,{
         MDString::get(context,source.getName()),

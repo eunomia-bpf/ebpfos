@@ -1328,7 +1328,7 @@ def qualify_percpu_layout(work):
         function = getattr(library, name)
         function.restype, function.argtypes = result, arguments
     images = []
-    for label, offset in (('before', 128), ('after', 384)):
+    for label, offset in (('before', 0), ('after', 384)):
         data = library.btf__new_empty()
         word = library.btf__add_int(data, b'long unsigned int', 8, 0)
         index = library.btf__add_int(data, b'int', 4, 1)

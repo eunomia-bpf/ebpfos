@@ -8,6 +8,15 @@
 #include "llvm/Analysis/ConstantFolding.h"
 
 namespace ebpfos::component_link {
+// The existing image-link descriptor field handling, shared by census.
+template<class Error>
+inline uint64_t bindCpuPayload(uint64_t data,unsigned offsetBits,
+                               uint64_t displacement,Error error) {
+ uint64_t mask=(uint64_t(1)<<offsetBits)-1;
+ if (displacement>mask)error("target CPU displacement exceeds descriptor format");
+ return (data&~mask)|(displacement&mask);
+}
+
 // Bind the retained source coordinate once, before source-unit code generation
 // or census packages roots/providers. A coordinate is only a linker fact: all
 // existing storage, verifier and machine-effect rules retain their own jobs.
@@ -21,11 +30,14 @@ inline bool bindCpuCoordinates(llvm::Module &module, const BTF &image) {
  auto metadata=[&](unsigned bits,uint64_t value)->Metadata * {
   return ConstantAsMetadata::get(integer(bits,value));
  };
+ auto currentArea=[&]()->const CpuAreaView & {
+  if (!area) report_fatal_error("CPU source area offset is unavailable");
+  return *area;
+ };
  auto offset=[&](StringRef symbol)->unsigned {
   auto variables=image.find(BTF_KIND_VAR,symbol);
   if (variables.empty()) report_fatal_error("CPU source symbol binding is unavailable");
-  auto displacement=area ? cpuAreaOffset(image,*area,symbol,image.type(variables[0])->type) :
-      std::optional<unsigned>{};
+  auto displacement=cpuAreaOffset(image,currentArea(),symbol,image.type(variables[0])->type);
   if (!displacement) report_fatal_error("CPU source area offset is unavailable");
   return *displacement;
  };
@@ -41,16 +53,17 @@ inline bool bindCpuCoordinates(llvm::Module &module, const BTF &image) {
   }
   auto *root=global.getMetadata("ebpfos.percpu.area.root");
   if (root && isa<MDString>(root->getOperand(0))) {
-   global.setMetadata("ebpfos.percpu.area.root",MDNode::get(context,metadata(32,area->size)));
+   const auto &boundArea=currentArea();
+   global.setMetadata("ebpfos.percpu.area.root",MDNode::get(context,metadata(32,boundArea.size)));
    global.setMetadata("ebpfos.percpu.symbol",MDNode::get(context,{
-       metadata(32,area->variable),metadata(32,area->type)}));
+       metadata(32,boundArea.variable),metadata(32,boundArea.type)}));
    SmallVector<DIGlobalVariableExpression *,2> descriptions;global.getDebugInfo(descriptions);
    DIBuilder debug(module,true);
    for (auto *expression:descriptions) {
     auto *variable=expression->getVariable();
     auto *type=cast<DICompositeType>(variable->getType());
     auto *bound=debug.createStructType(type->getScope(),type->getName(),type->getFile(),
-        type->getLine(),uint64_t(area->size)*8,type->getAlignInBits(),type->getFlags(),
+        type->getLine(),uint64_t(boundArea.size)*8,type->getAlignInBits(),type->getFlags(),
         nullptr,debug.getOrCreateArray({}));
     variable->replaceOperandWith(3,bound);
    }
@@ -62,8 +75,8 @@ inline bool bindCpuCoordinates(llvm::Module &module, const BTF &image) {
    global.setMetadata("ebpfos.percpu.symbol",MDNode::get(context,{
        metadata(32,variables[0]),metadata(32,image.type(variables[0])->type)}));
    global.setMetadata("ebpfos.percpu.area",MDNode::get(context,{
-       metadata(32,area->variable),metadata(32,area->type),
-       metadata(32,offset(global.getName())),metadata(32,area->size)}));
+       metadata(32,currentArea().variable),metadata(32,currentArea().type),
+       metadata(32,offset(global.getName())),metadata(32,currentArea().size)}));
    changed=true;
   }
  }
@@ -77,13 +90,16 @@ inline bool bindCpuCoordinates(llvm::Module &module, const BTF &image) {
   uint64_t addend=mdconst::extract<ConstantInt>(source->getOperand(1))->getZExtValue();
   unsigned id=ebpfos::koperationFunction(*call);
   auto payload=*ebpfos::koperationPayload(*call);
+  unsigned offsetBits=call->getMetadata("ebpfos.koperation.percpu-store") ? 20:24;
+  uint64_t boundPayload=bindCpuPayload(payload,offsetBits,uint64_t(base)+addend,
+      [](const char *message){report_fatal_error(message);});
   auto *assembly=cast<InlineAsm>(call->getCalledOperand());
   call->setCalledOperand(InlineAsm::get(assembly->getFunctionType(),
-      koperation_data::koperationAssembly(id,payload+base,call->arg_size()),
+      koperation_data::koperationAssembly(id,boundPayload,call->arg_size()),
       assembly->getConstraintString(),assembly->hasSideEffects(),assembly->isAlignStack(),
       assembly->getDialect(),assembly->canThrow()));
-  call->setMetadata("ebpfos.koperation.payload",MDNode::get(context,metadata(64,payload+base)));
-  call->addFnAttr(Attribute::get(context,"ebpfos.koperation.payload",std::to_string(payload+base)));
+  call->setMetadata("ebpfos.koperation.payload",MDNode::get(context,metadata(64,boundPayload)));
+  call->addFnAttr(Attribute::get(context,"ebpfos.koperation.payload",std::to_string(boundPayload)));
   for (StringRef key:{"ebpfos.koperation.percpu-store","ebpfos.koperation.percpu-regstore",
                       "ebpfos.koperation.percpu-rmw","ebpfos.koperation.percpu-cmpxchg"})
    if (auto *effect=call->getMetadata(key)) {

@@ -470,7 +470,7 @@ def emit_unit(kind, build, source, output, log, *, defer_outputs=False):
     from runtime.link.pipeline import BackendFailure, emit
     def execute(command):
         return cached_command(kind, command, log, {'unit':source}, {'object':output},
-                              defer_outputs=defer_outputs, timeout=None)
+                              environment(), defer_outputs=defer_outputs, timeout=None)
     try:
         return emit(Path(log).parent, source, output, codegen=codegen_binary(build),
                     flags=codegen_flags(), execute=execute)

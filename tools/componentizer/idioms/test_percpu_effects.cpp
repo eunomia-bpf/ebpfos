@@ -2,6 +2,8 @@
 // Storage identity, bounds and excluded semantics, using LLVM objects and MC.
 #include "percpu_sources.h"
 #include "llvm/IR/Verifier.h"
+#include "../component_link/cpu_coordinates.h"
+#include "llvm/Passes/PassBuilder.h"
 #include <cstdio>
 
 int main() {
@@ -230,6 +232,65 @@ int main() {
     expect(!g->hasInitializer() && g->getMetadata("ebpfos.percpu.initializer"));
     expect(!verifyModule(m,&errs()));
     expect(x86_effects::exposeCpuSymbol(*g) && !verifyModule(m,&errs()));
+  }
+  // Link coordinates are integers, including zero and equal nonzero
+  // values for distinct source spellings. Optimizers must retain both cases.
+  for (uint64_t bound : {uint64_t(0),uint64_t(16)}) {
+    LLVMContext c;Module m("symbolic CPU coordinates",c);
+    m.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
+    IRBuilder<> b(c);
+    SmallVector<Constant *,2> offsets;
+    SmallVector<GlobalVariable *,2> markers;
+    for (StringRef name:{"first","alias"}) {
+      auto *source=new GlobalVariable(m,b.getInt8Ty(),false,
+          GlobalValue::ExternalLinkage,nullptr,name);
+      source->setMetadata("ebpfos.percpu.area",MDNode::get(c,{
+          MDString::get(c,"__percpu_area"),MDString::get(c,"__percpu_layout"),
+          MDString::get(c,name),MDString::get(c,"__percpu_layout")}));
+      auto *offset=x86_effects::cpuAreaDisplacement(*source);
+      offsets.push_back(offset);
+      markers.push_back(cast<GlobalVariable>(cast<ConstantExpr>(offset)->getOperand(0)));
+    }
+    auto *zero=Function::Create(FunctionType::get(b.getInt1Ty(),{b.getPtrTy()},false),
+        GlobalValue::ExternalLinkage,"zero_coordinate",m);
+    b.SetInsertPoint(BasicBlock::Create(c,"entry",zero));
+    b.CreateRet(b.CreateICmpEQ(b.CreateGEP(b.getInt8Ty(),zero->getArg(0),offsets[0]),zero->getArg(0)));
+    auto *equal=Function::Create(FunctionType::get(b.getInt1Ty(),false),
+        GlobalValue::ExternalLinkage,"equal_coordinates",m);
+    b.SetInsertPoint(BasicBlock::Create(c,"entry",equal));
+    b.CreateRet(b.CreateICmpEQ(offsets[0],offsets[1]));
+    PassBuilder passes;
+    LoopAnalysisManager loops;FunctionAnalysisManager functions;
+    CGSCCAnalysisManager calls;ModuleAnalysisManager modules;
+    passes.registerLoopAnalyses(loops);passes.registerFunctionAnalyses(functions);
+    passes.registerCGSCCAnalyses(calls);passes.registerModuleAnalyses(modules);
+    passes.crossRegisterProxies(loops,functions,calls,modules);
+    auto optimize=passes.buildPerModuleDefaultPipeline(OptimizationLevel::O2);
+    optimize.run(m,modules);
+    auto result=[](Function *function) {
+      return cast<ReturnInst>(function->back().getTerminator())->getReturnValue();
+    };
+    expect(!isa<ConstantInt>(result(zero)));
+    expect(!isa<ConstantInt>(result(equal)));
+    for (auto *marker:markers) {
+      marker->replaceAllUsesWith(ConstantExpr::getIntToPtr(b.getInt64(bound),marker->getType()));
+      marker->eraseFromParent();
+    }
+    optimize.run(m,modules);
+    expect(cast<ConstantInt>(result(zero))->getZExtValue()==(bound==0));
+    expect(cast<ConstantInt>(result(equal))->isOne());
+    expect(!verifyModule(m,&errs()));
+  }
+  // The existing image-link encoding path keeps high immediate/ID/flag bits.
+  for (unsigned bits:{20U,24U}) {
+    uint64_t mask=(uint64_t(1)<<bits)-1,data=(uint64_t(7)<<bits)|8;
+    bool overflow=false;
+    auto error=[&](const char *){overflow=true;};
+    expect(ebpfos::component_link::bindCpuPayload(data,bits,mask,error)==
+        ((uint64_t(7)<<bits)|mask));
+    expect(!overflow);
+    ebpfos::component_link::bindCpuPayload(data,bits,mask+1,error);
+    expect(overflow);
   }
   DataLayout layout("e-p:64:64-i64:64-n8:16:32:64-S128");
   auto *record = StructType::get(context, {Type::getInt64Ty(context), PointerType::get(context, 0)});

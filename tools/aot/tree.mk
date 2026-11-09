@@ -247,4 +247,4 @@ percpu-candidate: tools
 .PHONY: percpu-tests
 percpu-tests:
 	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q tools/aot/test_census.py -k boot_body_and_native_call_survive_packaging
-	PYTHONPATH=$(CURDIR) $(PYTHON) -m lit -v tests/compiler/source-address-contracts.test
+	PYTHONPATH=$(CURDIR) $(PYTHON) $$(llvm-config-18 --prefix)/build/utils/lit/lit.py -v tests/compiler/source-address-contracts.test

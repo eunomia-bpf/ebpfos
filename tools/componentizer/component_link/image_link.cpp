@@ -395,8 +395,8 @@ struct Link {
     if ((!global || !global->getMetadata("ebpfos.percpu.area.root")) && !relative)
      throw std::runtime_error("CPU descriptor operand needs symbolic source emission");
     unsigned shifted=relative ? offset:coordinate(offset,width,function.getName());
-    if (shifted>mask) throw std::runtime_error("target CPU displacement exceeds descriptor format");
-    updated=(data&~mask)|shifted;
+    updated=bindCpuPayload(data,offsetBits,shifted,
+        [](const char *message){throw std::runtime_error(message);});
     if (identity) updated=(uint64_t(target)<<24)|shifted;
     if (effect) {
      SmallVector<Metadata *,3> operands(effect->op_begin(),effect->op_end());
