@@ -41,7 +41,7 @@ ROWS = [
     ("State-transfer correctness", "Core/Transfer.lean", "transfer_preserves_state",
      "new.decode(new.encode(old.decode(state))) equals old.decode(state).",
      "Representation.preserves is a supplied left-inverse law. Future behavior needs a separate ForwardSimulation.",
-     "tools/componentizer/migrate/value_relayout.cpp", "Value",
+     "tools/componentizer/migrate/value_relayout.cpp", "permute",
      "Finite/in-place/native-pointer extensions exist. Arbitrary allocators, roots, loops, aliasing and generated machine execution remain open."),
     ("Compositionality", "Core/TwoVersion.lean", "two_version_composition",
      "Local own/peer preservation yields a common invariant, version consistency and all scope projections.",
