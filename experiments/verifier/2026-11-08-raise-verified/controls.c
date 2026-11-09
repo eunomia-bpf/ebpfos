@@ -12,7 +12,9 @@ NOINLINE long read_word(volatile long *raw)
 	*raw = 7;
 	return 0;
 #else
-	return *raw;
+	/* Observe the spill without returning its stack address. */
+	(void)*raw;
+	return 0;
 #endif
 }
 #else

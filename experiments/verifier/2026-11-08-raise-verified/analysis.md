@@ -307,3 +307,16 @@ spill, while an actual body that overwrites it with integer 7 must make its
 subsequent dereference reject. These distinguish actual effects from silently
 assuming a global callee is read-only. All previous six verdicts remain
 required. Whole-corpus acceptance and regressions are pending the next job.
+
+
+Job 111 built kernel `83e486c03` successfully, then stopped on control 6:
+its volatile read returned the pointer bits stored in the caller spill, and
+the existing exit rule rejected returning a stack pointer. The caller ignored
+that result, but the verifier correctly still enforces the exit rule. Seven
+other expected verdicts matched, including both earlier unsafe controls and
+the actual write that destroys the spill. The positive fixture now retains
+the volatile read and returns constant zero. This removes an unrelated return
+obligation from the intended spill-preservation control; no kernel rule is
+changed. Raw evidence is `raw/verified-controls-20261109T061729Z/`.
+The full census did not start, so this job supplies no admission gain or
+regression result for `83e486c03`.
