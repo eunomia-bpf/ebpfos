@@ -52,7 +52,9 @@ SEC("syscall") int context_control(void *context)
 	long volatile alias = (long)&value;
 #if CASE == 10
 	volatile unsigned char bytes[8] = {};
-	return bytes[(unsigned long)alias & 7];
+	/* Retain ADD rather than LLVM's aligned-base OR combination. */
+	unsigned long volatile base = (unsigned long)bytes;
+	return *(volatile unsigned char *)(base + ((unsigned long)alias & 7));
 #else
 	return *(volatile unsigned char *)((unsigned long)alias & 4095);
 #endif

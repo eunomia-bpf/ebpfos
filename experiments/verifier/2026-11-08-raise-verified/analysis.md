@@ -455,3 +455,13 @@ scalar). They check scalar range recovery and absence of pointer capability.
 All ten earlier verdict obligations remain. Whole-corpus gain and regressions
 will be compared with job 126, while retaining its 63 losses relative to job
 105 as reported binding obligations rather than erasing them from history.
+
+
+Job 131 built kernel 1985f881c and reproduced eleven of twelve expected
+verdicts. The new pointer AND really produced scalar bounds 0..7, and its
+direct-dereference negative remained rejected. The positive then failed an
+independent LLVM idiom: aligned stack-base plus masked index was combined into
+pointer OR, which the unchanged verifier rejects. Its stack base now crosses
+a volatile scalar spill so LLVM retains ADD. This isolates actual mask range
+recovery and preserves the pointer-OR rule. Raw controls:
+`raw/verified-controls-20261109T082032Z/`; full census did not start.
