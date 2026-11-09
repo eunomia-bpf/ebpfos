@@ -195,6 +195,26 @@ components-prepare: units
 components-run: native tools components-object-control
 	$(PYTHON) experiments/usecases/component-composition/run.py --tree $(T) --run $$(date -u +%Y%m%dT%H%M%SZ) --witness
 
+# Whole-chain specialization reads this configuration's completed Native input.
+# It does not depend on full Source, export or the compiled image.
+SPECIAL := $(IN)/usecases/specialization
+SPECIAL_SOURCE := experiments/usecases/uc1-specialized/codegen/e2-whole-chain
+$(C)/version-object: tools/componentizer/component_link/version_object.cpp tools/componentizer/component_link/code_dependencies.h tools/toolchain/targets.cmake
+	mkdir -p $(C)
+	$(PYTHON) -m tools.toolchain test-component_link-version_object --output $@
+
+$(SPECIAL)/generic.bc $(SPECIAL)/specialized.bc: $(IN)/linked-ir.preopt.bc $(C)/version-object $(SPECIAL_SOURCE)/config.json $(SPECIAL_SOURCE)/source.py
+	$(PYTHON) $(SPECIAL_SOURCE)/source.py --tree $(T) --arm $(basename $(notdir $@)) generate
+
+.PHONY: special-control special-source special-prepare special-admit
+special-control: $(C)/version-object
+	$(PYTHON) $(SPECIAL_SOURCE)/source.py --tree $(T) control
+special-source: $(SPECIAL)/generic.bc $(SPECIAL)/specialized.bc
+special-prepare: special-source
+	$(PYTHON) $(SPECIAL_SOURCE)/source.py --tree $(T) package
+special-admit: special-prepare
+	$(PYTHON) $(SPECIAL_SOURCE)/source.py --tree $(T) admit
+
 # A fresh verifier census reuses the existing lowered corpus. Only Native and
 # changed native BTF bindings can precede it; the units target is never run.
 .PHONY: verified-census

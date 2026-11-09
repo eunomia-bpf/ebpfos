@@ -1,4 +1,4 @@
-"""Build proposed C with the persistent configuration's existing unit rules.
+"""Build proposed C or transformed IR with the configuration's existing unit rules.
 
 Only candidate products live below ``out`` in the same configuration tree.
 Native, compiler tools, stage recipes and provider units remain shared. This
@@ -20,7 +20,8 @@ from runtime.native.native_entries import source_type_command
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=None):
+def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=None,
+            bitcode=None, direct_call_closure=False):
     tree, out = Path(tree).resolve(), Path(out).resolve()
     build, compiler, inputs = tree/'build', tree/'compiler', tree/'inputs'
     out.mkdir(parents=True, exist_ok=True)
@@ -29,17 +30,25 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=
     compiled.mkdir(exist_ok=True)
     frontend = out/'source.bc'
     pending = out/'source.new.bc'
-    argv = frontend_command(build, Path(recipe), pending, source=source)
-    argv += ['-MD', '-MF', str(out/'source.d'), '-MT', str(frontend)]
-    argv = source_type_command(argv, functions, inputs/'source-declarations.so', out)
-    if overlay is not None:
-        argv += ['-ivfsoverlay', str(Path(overlay).resolve())]
+    if bitcode is None:
+        argv = frontend_command(build, Path(recipe), pending, source=source)
+        argv += ['-MD', '-MF', str(out/'source.d'), '-MT', str(frontend)]
+        argv = source_type_command(argv, functions, inputs/'source-declarations.so', out)
+        if overlay is not None:
+            argv += ['-ivfsoverlay', str(Path(overlay).resolve())]
+    else:
+        bitcode = Path(bitcode).resolve()
+        argv = ['cp', str(bitcode), str(pending)]
     definition = out/'proposal.json'
     write_if_changed(definition, json.dumps(dict(recipe=str(recipe), functions=functions,
-        source=str(source), overlay=str(overlay), frontend=list(map(str, argv))))+chr(10))
+        source=str(source), overlay=str(overlay), bitcode=str(bitcode),
+        direct_call_closure=direct_call_closure, frontend=list(map(str, argv))))+chr(10))
     makefile = out/'proposal.mk'
-    dependencies = [definition, build/recipe, inputs/'source-declarations.so',
-                    inputs/'native.vmlinux', Path(__file__).resolve()]
+    dependencies = [definition, inputs/'native.vmlinux', Path(__file__).resolve()]
+    if bitcode is None:
+        dependencies += [build/recipe, inputs/'source-declarations.so']
+    else:
+        dependencies.append(bitcode)
     if source is not None:
         dependencies.append(Path(source).resolve())
     if overlay is not None:
@@ -55,7 +64,8 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=
              chr(9)+shlex.join([str(compiler/'units'), '--input', str(frontend),
                  '--out', str(extracted), '--native-pointer-results',
                  '--native-symbols', str(inputs/'native-callable-symbols.txt'),
-                 '--select-function='+','.join(functions)]), '']
+                 '--select-function='+','.join(functions),
+                 *(['--direct-call-closure'] if direct_call_closure else [])]), '']
     # Reuse the producer's generated pass groups and all dependency edges.
     # Rebase only their candidate input/output prefixes, leaving compiler,
     # Native features and the actual stage recipe inputs on the shared tree.

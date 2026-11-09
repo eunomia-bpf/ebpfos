@@ -1,13 +1,6 @@
 {
   "question": "E2 automatic private pread-chain specialization against stock",
   "root": "__x64_sys_pread64",
-  "generated_root": "uc1_e2___x64_sys_pread64",
-  "source_profile": "E4 support-native O2 full LTO, Clang/LLD18",
-  "source_snapshot": "/var/tmp/uc1-e2/support-source-link.o.0.0.preopt.bc",
-  "source_snapshot_state": "lost on Workspace container restart; text evidence retained",
-  "stock_image": "/workspaces/uc1-inputs/e4-policy/stock/native.bzImage",
-  "support_image": "/workspaces/uc1-inputs/e4-policy/support/native.bzImage",
-  "native_types": "/workspaces/uc1-inputs/e4-policy/support/native.vmlinux",
   "assumption": {
     "function": "vfs_read",
     "argument": 0,
@@ -18,26 +11,11 @@
     "lifetime": "long-lived tmpfs descriptor; restore before filesystem assumption changes"
   },
   "generator": "tools/componentizer/component_link/version_object.cpp",
-  "generator_commit": "fe3b821798",
-  "source_compiler": "/workspaces/verify-inputs/native-sequence-current/profile-after",
-  "compiler_sdk": "/workspaces/uc1-inputs/codegen/compiler-sdk",
-  "sdk_launcher_commit": "c7b29f700950",
-  "source_workers": 1,
   "paired_boots_planned": 5,
-  "raw": "results/uc1-specialized/codegen/e2-*",
+  "source_profile": "Isolation configuration Native, Clang/LLD18, shared persistent tree",
+  "source_snapshot": "inputs/linked-ir.preopt.bc",
+  "generated_root": "__x64_sys_pread64",
+  "speedup": "stock elapsed / specialized elapsed",
   "admission": "pending",
-  "performance": "not measured",
-  "reconstruction": {
-    "source": "/workspaces/uc1-inputs/codegen/kernel-source",
-    "config": "/workspaces/uc1-inputs/e4-policy/support/kernel.config",
-    "native_flags": "/workspaces/uc1-inputs/e4-policy/support/native-kcflags.txt",
-    "work": "/var/tmp/uc1-e2-objects",
-    "retained": "/workspaces/uc1-inputs/codegen/e2-chain",
-    "pahole": "/workspaces/IMAGE-inputs/pahole",
-    "jobs": 2,
-    "objects": [
-      "fs/read_write.o",
-      "mm/shmem.o"
-    ]
-  }
+  "performance": "not measured"
 }

@@ -2,6 +2,9 @@
 // Namespace prepared definitions and specialize recorded source inputs.
 // The publisher owns assumption validity; the original entry ABI is retained.
 #include "llvm/Bitcode/BitcodeWriter.h"
+#include "code_dependencies.h"
+#include "llvm/IR/LegacyPassManager.h"
+#include "llvm/Transforms/IPO.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/Verifier.h"
@@ -13,15 +16,16 @@
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Instructions.h"
 #include <set>
+#include <map>
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/FileSystem.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/raw_ostream.h"
 int main(int argc, char **argv) {
  if (argc < 4) {
-  llvm::errs() << "usage: version-object INPUT.bc OUTPUT.bc PREFIX [--inline-internal] [--share-data] [--constant-argument=FUNCTION:INDEX:VALUE] [--constant-field=FUNCTION:INDEX:OFFSET:GLOBAL] [--inline-chain=ROOT] [--unroll-count=N]\n"; return 2;
+  llvm::errs() << "usage: version-object INPUT.bc OUTPUT.bc PREFIX [--inline-internal] [--share-data] [--constant-argument=FUNCTION:INDEX:VALUE] [--constant-field=FUNCTION:INDEX:OFFSET:GLOBAL] [--inline-chain=ROOT] [--extract-chain] [--unroll-count=N]\n"; return 2;
  }
- bool inlineInternal=false,shareData=false;
+ bool inlineInternal=false,shareData=false,extractChain=false;
  unsigned unrollCount=0;
  llvm::SmallVector<llvm::StringRef,4> constants;
  llvm::SmallVector<llvm::StringRef,4> fields;
@@ -30,6 +34,7 @@ int main(int argc, char **argv) {
   llvm::StringRef option(argv[i]);
   if(option=="--inline-internal" && !inlineInternal)inlineInternal=true;
   else if(option=="--share-data" && !shareData)shareData=true;
+  else if(option=="--extract-chain")extractChain=true;
   else if(option.consume_front("--constant-argument="))constants.push_back(option);
   else if(option.consume_front("--constant-field="))fields.push_back(option);
   else if(option.consume_front("--inline-chain="))chainRoots.insert(option.str());
@@ -86,6 +91,52 @@ int main(int argc, char **argv) {
     }
    }
   }
+ }
+
+ // Discover code from the requested roots after substituting the recorded
+ // assumptions. The same dependency walker covers direct calls, callback
+ // values and referenced data initializers; no private member list is supplied.
+ if(extractChain) {
+  component_link::CodeDependencies dependencies;
+  std::set<llvm::Function *> reached;
+  llvm::SmallVector<llvm::Function *,32> pending;
+  for(auto &function:*module)
+   if(chainRoots.count(function.getName().str())) {
+    reached.insert(&function);pending.push_back(&function);
+   }
+  for(size_t i=0;i<pending.size();++i)
+   for(auto *callee:dependencies.forFunction(*pending[i]))
+    if(!callee->isDeclaration() && reached.insert(callee).second)
+     pending.push_back(callee);
+  for(auto &function:*module)
+   if(!function.isDeclaration() && !reached.count(&function))function.deleteBody();
+  // Whole-module retention lists describe the original kernel, not this
+  // private closure. Ordinary LLVM DCE then removes unrelated shared data.
+  for(auto name:{"llvm.used","llvm.compiler.used"})
+   if(auto *global=module->getGlobalVariable(name))global->eraseFromParent();
+  std::map<std::string,llvm::GlobalValue::LinkageTypes> linkage;
+  for(auto &global:module->globals())
+   if(!global.isDeclaration() && !global.hasAppendingLinkage()) {
+    linkage.emplace(global.getName().str(),global.getLinkage());
+    global.setLinkage(llvm::GlobalValue::InternalLinkage);
+   }
+  for(auto &alias:module->aliases()) {
+   linkage.emplace(alias.getName().str(),alias.getLinkage());
+   alias.setLinkage(llvm::GlobalValue::InternalLinkage);
+  }
+  llvm::legacy::PassManager cleanup;
+  cleanup.add(llvm::createGlobalDCEPass());
+  cleanup.add(llvm::createStripDeadPrototypesPass());
+  cleanup.run(*module);
+  for(auto &global:module->globals()) {
+   auto original=linkage.find(global.getName().str());
+   if(original!=linkage.end())global.setLinkage(original->second);
+  }
+  for(auto &alias:module->aliases()) {
+   auto original=linkage.find(alias.getName().str());
+   if(original!=linkage.end())alias.setLinkage(original->second);
+  }
+  module->setModuleInlineAsm("");
  }
 
  llvm::StringRef prefix(argv[3]);

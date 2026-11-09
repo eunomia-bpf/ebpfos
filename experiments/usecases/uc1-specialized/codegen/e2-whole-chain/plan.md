@@ -21,3 +21,32 @@ Positive result: an admitted automatically generated private chain is faster tha
 Development conformance already uses chain.ll: an ordinary pointer-field load, a volatile load, a multi-function indirect path and an unselected peer with different operations. Compare unchanged and transformed native executions over signed inputs and retain the original volatile access. This is a compiler fixture, not a use-case performance result. The first whole-source attempt forced alwaysinline over every helper and consumed about8GiB RSS before being stopped; the final mechanism keeps explicit source attributes, makes the chain private and leaves LLVM's normal cost model in charge. Preserve that attempt's raw log rather than hiding it.
 
 Raw data and compiler inputs are under results/uc1-specialized/codegen/e2-* and /var/tmp/uc1-e2. Reusable final inputs may move to UC1's durable input directory only within its15GB cap. Commit all code/config before execution. The main path uses the retained committed compiler SDK while the shared launcher contains a foreign draft. This solves that dependency without overwriting it.
+
+## Current continuation, 2026-11-09
+
+The operator now assigns this work to SPECIAL and explicitly separates actual
+performance from verification tier. A trusted result can be timed with its
+normal rejection recorded; it is never described as verified. This replaces
+the older verified-only timing condition above. The requested first workload
+is the long-lived-descriptor hot-cache pread comparison, followed by measured
+cache/TLB attribution and independent file/process selection with an original
+peer. SQLite and wider application cases are deferred to that concrete target.
+
+Read the completed isolation Native input directly from the shared persistent
+tree. Generate the private closure with the existing compiler's dependency
+walker, including callbacks referenced through data initializers, after
+recorded field substitution. Private member selection is automatic. Preserve
+normal LLVM inlining decisions. Reuse the existing Source-unit extraction,
+make stages, census packaging and real verifier/JIT. No full-image Source or
+AOT prerequisite is needed for this focused preparation and Native guest.
+The queued tree command uses pipeline_run.sh, which already owns its lock.
+
+Run generic and specialized source from the identical preoptimization input.
+Use the matched Native layout (file.f_op byte 8, freshly read with pahole on
+2026-11-09) and retire the owning publication before the filesystem promise
+changes. Inspect the emitted hot chain and normal/trusted outcomes before
+interpreting timing. Stock must be rebuilt from the same ordinary isolation
+configuration; historical stock images and numbers do not serve as this
+baseline. Speedup is stock elapsed / specialized elapsed, with all five
+alternating-boot ratios, their median and full range. Record actual PMU event
+availability, instructions and I/Os, as well as time and peer cost.
