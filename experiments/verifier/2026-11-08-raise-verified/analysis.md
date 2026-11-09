@@ -556,3 +556,40 @@ not resurrected, and actual callee-owned return pointers still reject. More
 state may remain live and reduce pruning; the full census must measure that
 cost and any resulting regressions. The same fifteen focused controls remain
 unchanged, including the two previously failing real post-return loads.
+
+
+## Job 151: controls pass, result rule has zero isolated entry gain
+
+Parent 6dc4f10c23, kernel 28366cb6f, 2026-11-09 10:30:35Z--10:43:26Z.
+All fifteen focused KVM obligations pass, including direct/nested ancestor
+loads and rejection of the exiting frame's address. The whole census admits
+5,548 entries / 6,270 bodies over 21,217 entries / 74,595 weighted bodies.
+Rejected: 15,546 / 67,488; incomplete: 123 / 837; load infrastructure: zero.
+`return-liveness.csv` retains every ranked class.
+
+The +64 entries / +82 bodies relative to job 133 must not accept this rule:
+62 were prior load-infrastructure failures and two were the callback-address
+failures. Shared preparation/source bindings changed while this job waited;
+all old 63 binding-related losses are now restored. Seventy private entry
+spellings changed, with seventy replacement spellings. The raw object/program
+comparison therefore lists 22 prior accepted labels as absent. On unchanged
+function spellings there is no lost accepted entry, but renamed entries are
+not silently paired by stripping numeric suffixes. This is a changed-input
+observation, not a 64-entry causal verifier gain.
+
+The three concrete ancestor-return candidates pass their former barrier but
+remain refused: two next lack a nonnull output-buffer fact and the third
+reaches a later memory-store barrier. There is zero independently attributable
+new admission for the current ancestor/result rule. The next experiment must
+rework result provenance rather than claim acceptance from the binding gains.
+Raw: `raw/verified-census-20261109T103304Z/` and
+`raw/steps-verified-return-liveness/`. The queued job requested no units target.
+
+The new table has 118 marker-free entries / 467 bodies whose scalar-pointer
+failure follows a global-summary call. This is a candidate diagnostic set,
+not a claim that all results are pointers or all will pass. A pointer-shaped
+BTF result may select actual body verification; only the real returned
+register state can prove an output capability. Native allocation or erased
+void-pointer results remain unknown unless their actual body is available
+and establishes the fact. This extends the result experiment beyond three
+caller-stack returns while preserving the existing safety obligations.
