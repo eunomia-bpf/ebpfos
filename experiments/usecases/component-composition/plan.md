@@ -139,3 +139,14 @@ that a version executed. A program-name fallback is distinguished from an
 exact BTF-function match. Actual instruction-pointer observations, continuing
 application identity and state outcomes remain required, including whether
 the changed implementation rather than only unchanged members ran.
+
+## Isolation configuration correction
+
+Inspection also found `CONFIG_EBPFOS_PTVIEW` disabled in the producer's
+configuration. The operator selected an isolation image with page-table
+views; the existing implementation's Kconfig depends on four-level paging.
+The isolation fragment therefore disables five-level paging and enables that
+existing view mechanism. Automatic binding keeps its declared default.
+The queued configuration target applies these inputs after the active
+producer finishes; that producer is preserved. Actual generated flags and
+scoped execution remain to be verified, rather than inferred from the fragment.
