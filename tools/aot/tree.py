@@ -95,6 +95,19 @@ def inventory(tree):
                        check=True, stdout=subprocess.DEVNULL)
 
 
+def filesystem_image(inputs):
+    """The read-only ext4 volume the filesystem workload mounts; made once."""
+    image = inputs/'filesystems.raw'
+    if image.is_file():
+        return
+    fixture = inputs/'filesystem-fixture'
+    fixture.mkdir(exist_ok=True)
+    (fixture/'oracle.txt').write_text('EBPFOS-EXT4\n')
+    partial = image.with_suffix('.new')
+    subprocess.run(['/usr/sbin/mke2fs', '-q', '-t', 'ext4', '-F', '-d', str(fixture), str(partial), '32M'], check=True)
+    os.replace(partial, image)
+
+
 def recipe(tree, rung, jobs, workload_path=None):
     """The B recipe consumed by tools.eval.measure after make links the image."""
     inputs, kernel, exported = tree/'inputs', tree/'kernel', tree/'inputs/export'
@@ -108,8 +121,10 @@ def recipe(tree, rung, jobs, workload_path=None):
     workload = json.loads(Path(workload_path).read_text())
     workload['extra_qemu_args'] = [arg.replace('/workspaces/store/trees/edit-loop-native/inputs/', str(inputs)+'/')
                                    for arg in workload['extra_qemu_args']]
-    if workload.get('filesystem_image_setup') or 'native-subsystems' in workload.get('files', {}):
+    if 'native-subsystems' in workload.get('files', {}):
         raise SystemExit(rung+': its workload inputs are not in the tree rules yet')
+    if workload.get('filesystem_image_setup'):
+        filesystem_image(inputs)
     boot = {key: workload[key] for key in ('workloads', 'extra_qemu_args')}
     boot.update(mode='aot', cycles=1, memory_mib=2048, timeout_seconds=180,
                 native_image=str(inputs/'native.bzImage'), aot_image=str(inputs/'aot.bzImage'),
