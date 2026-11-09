@@ -209,3 +209,20 @@ pauses are untimed. Publication, continuity and object-identity observations
 alone do not complete the experiment. Direct interior calls, reclamation,
 independent process compositions and all remaining full-experiment conditions
 still require actual evidence after this first guest run.
+
+## Stopped-task attribution
+
+The continuing-reader harness takes the running image's `current_task`
+per-CPU symbol offset from kallsyms and the application's task pointer/PID
+from the native-before object snapshot. At a stopped JIT instruction, the
+shared observer reads that virtual CPU's GS base, then its `current_task`
+pointer, and records whether it matches the continuing application. It
+records other-task hits and readback failures separately. Register numbers
+come from the stub's XML target description, including ordered annex includes
+and implicit numbering ([GDB target-description format](https://sourceware.org/gdb/current/onlinedocs/gdb.html/Target-Description-Format.html)).
+The x86-64 QEMU stub exposes GS base through its register interface
+([QEMU 8.2 source](https://github.com/qemu/qemu/blob/v8.2.0/target/i386/gdbstub.c)).
+This optional debugger observation is off the execution path and supplies no
+admission or publication decision. The host control covers matching and
+nonmatching task pointers with chunked XML input; actual KVM attribution and
+execution of changed member instructions remain pending.

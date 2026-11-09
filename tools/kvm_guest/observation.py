@@ -4,17 +4,20 @@ import re
 import socket
 import threading
 import time
+from xml.etree import ElementTree
 
 
 class JitObservation:
  """Untimed QEMU RSP observation; never consulted by admission or publication.
 
  Uses the upstream Z1 hardware-breakpoint packet and x86-64 RIP register 16.
- QEMU thread IDs identify virtual CPUs, not Linux processes. Callers must
- establish task attribution separately and keep these pauses out of timing runs.
+ QEMU thread IDs identify virtual CPUs. Optional Linux task attribution reads
+ current_task through that stopped CPU's kernel GS base. Keep debugger pauses
+ out of timing runs.
  """
  def __init__(self,path,out):
   self.path=path;self.out=out;self.sock=None;self.rows=[];self.worker=None;self.done=threading.Event()
+  self.task_context=None;self.registers=None
  def send(self,command):
   data=command.encode();self.sock.sendall(b'$'+data+b'#'+f'{sum(data)%256:02x}'.encode())
  def receive(self):
@@ -32,6 +35,46 @@ class JitObservation:
   return data.decode(errors='replace')
  def request(self,command):
   self.send(command);return self.receive()
+ def register_number(self,name):
+  """Read XML register numbers, including ordered annexes and implicit values."""
+  if self.registers is None:
+   self.request('qSupported:xmlRegisters=i386')
+   registers={};number=0
+   def annex(filename):
+    offset=0;parts=[]
+    while True:
+     reply=self.request(f'qXfer:features:read:{filename}:{offset:x},1000')
+     if not reply or reply[0] not in 'ml':raise RuntimeError('target description unavailable: '+reply)
+     parts.append(reply[1:]);offset+=len(reply[1:].encode())
+     if reply[0]=='l':break
+    return ElementTree.fromstring(''.join(parts))
+   def visit(element):
+    nonlocal number
+    tag=element.tag.rsplit('}',1)[-1]
+    if tag=='include':visit(annex(element.attrib['href']))
+    elif tag=='reg':
+     number=int(element.attrib.get('regnum',number))
+     registers[element.attrib['name']]=number;number+=1
+    else:
+     for child in element:visit(child)
+   visit(annex('target.xml'));self.registers=registers
+  return self.registers[name]
+ def observe_task(self,row):
+  """Record current_task using image and application snapshot identities.
+
+  No loading or publication decision consumes this optional stopped-CPU
+  observation. The caller supplies the image's per-CPU symbol offset and the
+  continuing application's task pointer and PID from its object snapshot.
+  """
+  context=self.task_context;row['task_context']=dict(context)
+  number=self.register_number('gs_base')
+  reply=self.request(f'p{number:x}');row['gs_base_reply']=reply
+  base=int.from_bytes(bytes.fromhex(reply),'little')
+  slot=(base+context['percpu_offset']) & ((1<<64)-1)
+  row['current_task_slot']=slot
+  reply=self.request(f'm{slot:x},8');row['current_task_reply']=reply
+  task=int.from_bytes(bytes.fromhex(reply),'little');row['observed_task']=task
+  row['task_matches_application']=task==context['expected_task']
  def save(self):
   (self.out/'witness.json').write_text(json.dumps(self.rows,indent=2))
  def begin(self,fields):
@@ -65,6 +108,9 @@ class JitObservation:
    row['inside_jit']=row['address']<=rip<row['address']+row['length']
    row['at_armed_address']=rip==row['address']
    row['hardware_hit']=stop.startswith(('T05','S05')) and row['at_armed_address']
+   if self.task_context is not None:
+    try:self.observe_task(row)
+    except Exception as error:row['task_observer_error']=str(error)
   except Exception as error:
    row['observer_error']=str(error)
   finally:
@@ -82,4 +128,3 @@ class JitObservation:
   try:reply=self.request('D')
   except Exception as error:reply=str(error)
   self.sock.close();self.rows[-1]['detach_reply']=reply;self.save()
-

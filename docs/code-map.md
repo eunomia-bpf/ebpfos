@@ -2095,7 +2095,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 |---|---|
 | Bound a Linux test guest independently of its Python controller. | [__init__.py](../tools/kvm_guest/__init__.py) |
 | Launch a bounded guest: python3 -m tools.kvm_guest. | [__main__.py](../tools/kvm_guest/__main__.py) |
-| Share untimed JIT instruction-pointer observations over QEMU RSP; CPU thread IDs alone do not establish process identity. | [observation.py](../tools/kvm_guest/observation.py) |
+| Share untimed JIT instruction-pointer observations over QEMU RSP; discover register numbers from target XML and observe current_task through GS for application attribution. | [observation.py](../tools/kvm_guest/observation.py) |
 | Hold an immutable result archive while QEMU exports its physical pages. | [export.c](../tools/kvm_guest/export.c) |
 | QEMU physical-memory result export; no guest disk or network driver. | [memory.py](../tools/kvm_guest/memory.py) |
 

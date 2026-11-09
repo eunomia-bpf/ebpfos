@@ -261,6 +261,40 @@ def test_inlined_member_follows_its_containing_component_load(tmp_path):
     assert not runner.analyze(out, 1)['continuing_reader']
 
 
+    # The stub may split descriptions into annexes and use implicit register
+    # numbers. A vCPU identifier alone does not identify the application.
+    from tools.kvm_guest.observation import JitObservation
+    observer = JitObservation(tmp_path/'gdb', out)
+    documents = {'target.xml': '<target xmlns:xi="http://www.w3.org/2001/XInclude">'
+        '<feature><reg name="rax" bitsize="64" regnum="7"/></feature>'
+        '<xi:include href="segments.xml"/></target>',
+        'segments.xml': '<feature><reg name="gs_base" bitsize="64"/></feature>'}
+    commands = []
+    task_pointer = 0x501
+    def request(command):
+        commands.append(command)
+        if command.startswith('qSupported:'):
+            return 'qXfer:features:read+'
+        if command.startswith('qXfer:features:read:'):
+            name, interval = command.split(':')[3:]
+            offset = int(interval.split(',')[0], 16)
+            data = documents[name][offset:offset+17]
+            return ('l' if offset+len(data) == len(documents[name]) else 'm')+data
+        if command == 'p8':
+            return (0x1000).to_bytes(8, 'little').hex()
+        assert command == 'm1020,8'
+        return task_pointer.to_bytes(8, 'little').hex()
+    observer.request = request
+    observer.task_context = dict(percpu_offset=0x20, expected_task=task_pointer, expected_pid=17)
+    row = {}
+    observer.observe_task(row)
+    assert row['current_task_slot'] == 0x1020 and row['task_matches_application']
+    task_pointer = 0x502
+    observer.observe_task(row)
+    assert not row['task_matches_application']
+    assert commands.count('qSupported:xmlRegisters=i386') == 1
+
+
 def test_llvm_names_the_private_member_whose_codegen_failed():
     diagnostic = 'LLVM ERROR: Cannot select: i32 = cttz\nIn function: private\n'
     assert failed_member(diagnostic, ['entry', 'private']) == 'private'

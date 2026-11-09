@@ -87,6 +87,18 @@ cleanup() {
 }
 trap cleanup EXIT
 /bin/busybox sh /phase.sh native-before "$app" - 0
+current_task_offset=
+while read -r address kind symbol rest; do
+ if [ "$symbol" = current_task ]; then current_task_offset=$address;break;fi
+done < /output/kallsyms
+application_task=
+while read -r pid start task rest; do
+ if [ "$pid" = "$app" ]; then application_task=$task;break;fi
+done < /output/native-before.objects.tsv
+if [ -n "$current_task_offset" ] && [ -n "$application_task" ]; then
+ /bin/busybox printf 'COMPOSE_TASK_CONTEXT %s %s %s
+' "$current_task_offset" "$application_task" "$app" > /dev/ttyS0
+fi
 '''
     for index in range(rounds):
         for version in ('baseline', 'candidate'):
@@ -140,10 +152,23 @@ def analyze(out, rounds):
             row['publication_error'] == row['restoration_error'] == 0 and row['linked_entries'] > 0 and
             row['restored_entries'] == row['linked_entries'] for row in publications.values()),
         scope='One discovered component, global publication, one continuing unmodified BusyBox tail.',
-        unresolved=['Instruction-pointer task attribution and execution of changed member instructions',
+        unresolved=['Per-version application execution evidence and execution of changed member instructions',
                     'Direct interior-call evidence and code reclamation',
                     'Two independent scopes, four component categories and deferred operations',
                     'Shared descriptor transfer semantics and paired workload measurements'])
+    witness = out/'witness.json'
+    if witness.is_file():
+        hits = json.loads(witness.read_text())
+        result['execution_observations'] = dict(
+            hardware_hits=sum(bool(row.get('hardware_hit')) for row in hits),
+            application_hits=sum(bool(row.get('hardware_hit') and row.get('task_matches_application'))
+                                 for row in hits),
+            other_task_hits=sum(bool(row.get('hardware_hit') and row.get('task_matches_application') is False)
+                                for row in hits),
+            task_read_failures=[row['task_observer_error'] for row in hits if 'task_observer_error' in row],
+            application_hits_by_phase={phase: sum(bool(row.get('hardware_hit') and
+                row.get('task_matches_application') and row.get('composition_phase') == phase) for row in hits)
+                for phase in publications})
     (out/'observations.json').write_text(json.dumps(result, indent=2)+'\n')
     return result
 
@@ -187,6 +212,11 @@ def main():
             reply = None
             if line.startswith('COMPOSE_PHASE '):
                 active_phase = line.split()[1]
+            elif line.startswith('COMPOSE_TASK_CONTEXT '):
+                if observer:
+                    _, offset, task, pid = line.split()
+                    observer.task_context = dict(percpu_offset=int(offset, 16),
+                        expected_task=int(task, 16), expected_pid=int(pid))
             elif line.startswith('COMPOSE_WITNESS_BEGIN '):
                 observer.begin(line.split()[1:])
                 observer.row['composition_phase'] = active_phase
