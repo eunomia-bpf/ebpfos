@@ -390,6 +390,19 @@ def test_export_cli_forwards_inputs_to_shared_guest_transport(tmp_path, monkeypa
     summarize_verification(tmp_path/'out', [dict(row,batch='batch-000') for row in rows], old)
     assert len(json.loads((tmp_path/'out/receipt.json').read_text())['regressions']) == 1
 
+    # Diagnostic origins distinguish actual loads/results from entry arguments.
+    from tools.eval.whole_image.verifier_diagnostics import pointer_origin
+    head = "Validating root() func#0...\n0: R1=trusted_ptr_or_null_t(id=1)\n"
+    direct = head + "0: (bf) r7 = r1\n1: (79) r0 = *(u64 *)(r7 +0)\n"
+    assert pointer_origin(direct, 7, 1)['origin'] == 'entry_argument'
+    field = head + "0: (79) r2 = *(u64 *)(r1 +8)\n1: (bf) r7 = r2\n2: (79) r0 = *(u64 *)(r7 +0)\n"
+    assert pointer_origin(field, 7, 2)['origin'] == 'field_load'
+    call = head + "0: (85) call native_result#1\n1: (bf) r8 = r0\n2: (79) r0 = *(u64 *)(r8 +0)\n"
+    assert pointer_origin(call, 8, 2)['origin'] == 'call_result'
+    spill = head + "0: (7b) *(u64 *)(r10 -8) = r1\n1: (79) r7 = *(u64 *)(r10 -8)\n2: (79) r0 = *(u64 *)(r7 +0)\n"
+    assert pointer_origin(spill, 7, 2)['origin'] == 'entry_argument'
+    assert pointer_origin('truncated', 7, 2)['origin'] == 'unknown'
+
     # A verifier epoch invalidates all tiers, including an old failed load.
     options = SimpleNamespace(run=tmp_path/'reload', previous_plan=plan.read_text().splitlines(),
                               constant_pools=None, verifier_inputs=[obj], jit_inputs=[],

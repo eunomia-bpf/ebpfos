@@ -206,3 +206,155 @@ def verifier_failure(text):
         kind = 'memory store' if opcode and int(opcode[1],16) & 7 in {2,3} else 'instruction'
         return 'no terminating verifier diagnostic (last instruction: '+kind+')', last_instruction
     return message('\n'.join(tail)) or 'no terminating verifier diagnostic', None
+
+
+def pointer_origin(text, regno, instruction):
+    """Trace observed copies/spills; report unknown when a definition is absent."""
+    lines = text.splitlines()
+    stops = [i for i, line in enumerate(lines)
+             if re.match(rf'^\s*{instruction}: \([0-9a-f]+\)', line)]
+    if not stops:
+        return dict(origin='unknown', origin_evidence='failed instruction absent')
+    regs, stack, frames = {}, {}, []
+    owner, pending, location = '', None, ''
+    def fact(kind, index='', evidence='', **extra):
+        return dict(origin=kind, origin_owner=owner, origin_instruction=index,
+                    origin_evidence=evidence, source_location=location, **extra)
+    def unknown():
+        return fact('unknown', evidence='definition not observed')
+    for line in lines[:stops[-1]]:
+        valid = re.match(r'Validating (.*?)\(\) func#\d+', line)
+        if valid:
+            owner = valid[1]; stack = {}; frames = []; pending = None
+            regs = {i: fact('entry_argument', evidence=f'R{i} at validation entry') for i in range(1, 6)}
+            regs[10] = fact('stack_address', offset=0)
+            continue
+        if line.startswith(';'):
+            location = line.strip('; ')
+        callee = re.search(r"Checking func#\d+ \('(.*?)'\) in caller context", line)
+        if callee and pending:
+            pending['owner'] = callee[1]
+        if line.strip() == 'callee:' and pending:
+            frames.append((regs, stack, owner, pending))
+            owner = pending.get('owner', 'unidentified callee')
+            regs = dict(pending['arguments']); stack = {}; regs[10] = fact('stack_address', offset=0)
+            pending = None
+            continue
+        if line.startswith('to caller at ') and frames:
+            regs, stack, owner, pending = frames.pop()
+            continue
+        match = re.match(r'^\s*(\d+): \(([0-9a-f]+)\) (.*)', line)
+        if not match:
+            continue
+        index, code, operation = int(match[1]), int(match[2], 16), match[3].split(';', 1)[0].strip()
+        if operation.startswith('call '):
+            pending = dict(arguments={i: regs.get(i, unknown()) for i in range(1, 6)}, owner=operation[5:])
+            for i in range(6):
+                regs[i] = fact('call_result' if i in (0, 3) else 'unknown', index, operation)
+            continue
+        store = re.match(r'\*\(u(\d+) \*\)\(r(\d+) ([+-])\s*(\d+)\) = (.*)', operation)
+        if store:
+            width, base, sign, off, value = store.groups(); width = int(width)//8
+            address = regs.get(int(base), {})
+            if address.get('origin') == 'stack_address':
+                off = address['offset'] + int(off)*(1 if sign == '+' else -1)
+                for key in list(stack):
+                    if key[0] < off + width and off < key[0] + key[1]:
+                        del stack[key]
+                source = re.fullmatch(r'r(\d+)', value.strip())
+                if source and width == 8:
+                    stack[off, width] = dict(regs.get(int(source[1]), unknown()))
+            continue
+        move = re.match(r'r(\d+) = r(\d+)$', operation)
+        if move:
+            regs[int(move[1])] = dict(regs.get(int(move[2]), unknown()))
+            continue
+        load = re.match(r'[rw](\d+) = \*\(u(\d+) \*\)\(r(\d+) ([+-])\s*(\d+)\)', operation)
+        if load:
+            dest, width, base, sign, off = load.groups(); address = regs.get(int(base), {})
+            offset = int(off)*(1 if sign == '+' else -1)
+            if address.get('origin') == 'stack_address':
+                value = stack.get((address['offset'] + offset, int(width)//8), unknown())
+            else:
+                value = fact('field_load', index, operation, base_register=int(base), field_offset=offset)
+            regs[int(dest)] = dict(value)
+            continue
+        arithmetic = re.match(r'r(\d+) ([+-])= (-?\d+)$', operation)
+        if arithmetic:
+            dest, sign, value = arithmetic.groups(); value = int(value)*(1 if sign == '+' else -1)
+            old = regs.get(int(dest), unknown())
+            if old.get('origin') == 'stack_address':
+                regs[int(dest)] = dict(old, offset=old['offset'] + value)
+            continue
+        dest = re.match(r'[rw](\d+) (?:=|[+*/&|^<>-]+=)', operation)
+        if dest:
+            regs[int(dest[1])] = fact('unknown', index, operation)
+    result = dict(regs.get(regno, unknown()))
+    result['failure_owner'] = owner
+    return result
+
+
+def census_origins(census, output, export_manifest):
+    """Classify retained refusals; neither load programs nor change tier decisions."""
+    import csv
+    import json
+    from collections import Counter
+    from pathlib import Path
+    from tools.aot.census_export import target_function_rows
+    from tools.aot.elf import ELF
+    rows = json.loads((census/'diagnostics.json').read_text())
+    baseline = json.loads(export_manifest.read_text())
+    targets = target_function_rows(rows, baseline)
+    names = {row['function'] for row in targets}
+    classified = []
+    for row in rows:
+        match = re.search(r'R(\d+).*or_null', row['first_diagnostic'])
+        if row['status'] != 'rejected' or not match:
+            continue
+        origin = pointer_origin(row['diagnostic'], int(match[1]), row['instruction'])
+        classified.append(dict(**{key: row[key] for key in
+            ('object', 'program', 'function', 'bodies', 'native_sequence', 'instruction', 'first_diagnostic')},
+            target=row['function'] in names, failed_register=int(match[1]), **origin))
+    output.mkdir(parents=True, exist_ok=True)
+    (output/'origins.json').write_text(json.dumps(classified, indent=2)+'\n')
+    fields = sorted({key for row in classified for key in row})
+    for name, values in [('origins.csv', classified), ('target-origins.csv', [row for row in classified if row['target']])]:
+        with (output/name).open('w', newline='') as stream:
+            writer = csv.DictWriter(stream, fields, lineterminator='\n');writer.writeheader();writer.writerows(values)
+    code = Counter(); missing = []
+    for row in baseline:
+        path = Path(row['object'])
+        if not path.is_file():
+            missing.append(str(path)); continue
+        image = ELF(path, load_symbols=False, load_data=False)
+        size = sum(section.header[5] for section in image.sections if section.header[2] & 4)
+        entry = path.name.endswith('-0.o')
+        code['including_private_copies'] += size
+        if entry:
+            code['entry_bodies'] += size
+        if row['tier'] == 'verified':
+            code['verified_including_private_copies'] += size
+            if entry:
+                code['verified_entry_bodies'] += size
+    receipt = dict(census=str(census), export_manifest=str(export_manifest),
+        verified_targets=len({row['function'] for row in targets if row['census_status'] == 'verified'}),
+        target_functions=len(names), verified_entries=sum(row['status'] == 'verified' for row in rows),
+        entries=len(rows), verified_bodies=sum(row['bodies'] for row in rows if row['status'] == 'verified'),
+        bodies=sum(row['bodies'] for row in rows), body_note='includes private subprogram copies',
+        origins=dict(Counter(row['origin'] for row in classified)),
+        target_origins=dict(Counter(row['origin'] for row in classified if row['target'])),
+        code_bytes=dict(code), code_definition='retained AOT ELF executable sections, x86 bytes; entry files versus all exported copies',
+        missing_exported_objects=missing, scope='diagnostic origin observations, not a pointer proof or admission relaxation')
+    (output/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
+    print(json.dumps(receipt))
+
+
+if __name__ == '__main__':
+    import argparse
+    from pathlib import Path
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--census', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--export-manifest', type=Path, required=True)
+    args = parser.parse_args()
+    census_origins(args.census, args.output, args.export_manifest)

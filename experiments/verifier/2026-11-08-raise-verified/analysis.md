@@ -880,3 +880,47 @@ page-table views, ext4 and loop; job 172 builds it. Every subsequent VERIFIED
 tree job uses RUNG=04-isolation. The next census is a fresh isolation baseline
 after job 172, with no minimal-census regression or gain subtraction across
 different configurations. The final minimal result above is retained.
+
+
+## Isolation baseline: job 178 and target-first scope
+
+Job 172 completed the isolation configuration; job 178 then ran with parent
+8b4b7695a1 / kernel 882409f43, 2026-11-09 16:23:39Z--16:39:43Z. All seventeen
+KVM controls pass in 3.45 seconds. The primary target count is now 2/25:
+vfs_getattr and tcp_sendmsg. All 25 targets are present in this configuration.
+This is a new population, not a causal verifier gain over the minimal system.
+`isolation-targets.csv` retains every target tier and first refusal.
+
+The whole-corpus entry count is 7,036 verified / 28,592 total (24.61%).
+Separately, 7,882 / 100,466 body instances include private subprogram copies.
+Rejected: 21,376 entries / 91,339 body instances; incomplete: 180 / 1,245;
+infrastructure: zero. `isolation-baseline.csv` retains the full ranked table.
+No previous-census regression subtraction is made across configurations; the
+current retained manifest has no verified-entry regressions on this baseline.
+Raw: `raw/verified-census-20261109T162722Z/`, including its actual kernel.config.
+
+The coordinator's free audit finding 2 changes prioritization to the 25
+targets and explicitly requests one queued origin-classification job before
+choosing the nullable-pointer rule. The shared diagnostic parser now records
+observed entry arguments, field loads and call results through register moves
+and full stack spills, with function ownership and source/instruction
+evidence. Missing definitions stay unknown. These are diagnostic observations,
+not proofs, not source invariants and not verification relaxations. The same
+job reports retained exported AOT executable code bytes separately for entry
+bodies and all bodies including private copies, with verified bytes and any
+unavailable exported objects explicit.
+
+Option B is read in full: its guarantee is memory safety conditional on
+source invariants transported by inferred stock annotations. A source's
+unchecked dereference is not an unconditional runtime proof of nonnullness,
+trust or native effects. The classification selects the provenance channel
+and required condition before a generic rule is chosen. No formal parameter
+type supplies a new capability and no safety rule is deleted.
+
+The requested additional private-prototype census remains a diagnostic
+comparison to implement after this classification: any own-body pass under
+external prototype assumptions is separate from complete-program verification
+and cannot increment the primary verified-target count or accepted set.
+It must retain exact per-copy BTF identities rather than pairing specialized
+private copies by function name. No native-sequence bytes enter the verified
+tier in either arm. All further shared-tree jobs remain on RUNG=04-isolation.
