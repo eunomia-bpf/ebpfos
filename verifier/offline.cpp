@@ -110,7 +110,9 @@ static void store(Reader &reader,Instruction &i,const Value *pointer,const Value
   else writes.add("unresolved",index,"alias_or_dynamic_write_destination");
 }
 static json::Object analyze(Function &function,Module *original) {
-  Reader reader(*function.getParent());
+  // Shared-state summaries retain nominal pointer targets. The ordinary
+  // reader's full reachable type expansion is exponential on Linux graphs.
+  Reader reader(*function.getParent(),{function.getName().str(),true,false,{},{},{},{}});
   Findings typed,writes,calls,data,control;
   Function *old=original?original->getFunction(function.getName()):nullptr;
   std::set<std::string> permissions;

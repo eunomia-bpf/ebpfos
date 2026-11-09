@@ -73,6 +73,20 @@ def main():
     assert same["bulk"]["data_koperations"]["unresolved"]>0
     assert same["atomic"]["data_koperations"]["unresolved"]>0
     rows.append(dict(case="missing-evidence-never-passes",passed=True))
+    graph = "\n".join("struct record%d;" % i for i in range(16))
+    graph += "\n" + "\n".join(
+        "struct record%d { struct record%d *left, *right; };" % (i,(i+1)%16)
+        for i in range(16))
+    graph += """
+void graph_store(struct record0 **slot,struct record0 *value) {
+  struct record0 *local=value;
+  asm volatile("" : : "r"(&local) : "memory");
+  *slot=local;
+}
+"""
+    graph_rows=scan("recursive-type-graph",module("recursive-type-graph",graph),None)
+    assert "graph_store" in graph_rows
+    rows.append(dict(case="shared-recursive-type-graph",passed=True))
     (out/"results.json").write_text(json.dumps(rows,indent=2)+"\n")
     print(json.dumps(dict(passed=len(rows),cases=rows)))
 
