@@ -70,7 +70,10 @@ $(T)/features.stamp: $(IN)/native.bzImage $(IN)/native.vmlinux
 
 # units.mk decides which units to lower; compilation.json changes only when a
 # unit's result does.
-units: native tools $(T)/units/compilation.json
+units: native tools $(IN)/percpu-layout.tsv $(T)/units/compilation.json
+# Its time changes only when a per-CPU variable moves.
+$(IN)/percpu-layout.tsv: $(IN)/native.vmlinux tools/aot/tree.py
+	$(PYTHON) -m tools.aot.tree percpu-layout --tree $(T)
 $(T)/units/compilation.json: FORCE $(T)/features.stamp
 	$(UNITS) extract
 	$(UNITS) -j$(JOBS) all

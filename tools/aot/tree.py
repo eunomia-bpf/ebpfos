@@ -87,6 +87,19 @@ def callable_symbols(tree):
     write_if_changed(tree/'inputs/native-callable-symbols.txt', ''.join(name+'\n' for name in sorted(names)))
 
 
+def percpu_layout(tree):
+    """Each per-CPU variable's offset and size in the Native image."""
+    rows = [line.split() for line in subprocess.run(
+        ['llvm-nm-18', '--numeric-sort', '--print-size', str(tree/'inputs/native.vmlinux')],
+        check=True, capture_output=True, text=True).stdout.splitlines()]
+    named = [row for row in rows if len(row) >= 3]
+    start = next(int(row[0], 16) for row in named if row[-1] == '__per_cpu_start')
+    end = next(int(row[0], 16) for row in named if row[-1] == '__per_cpu_end')
+    lines = sorted('%s\t%d\t%s\n' % (row[-1], int(row[0], 16)-start, row[1] if len(row) == 4 else '-')
+                   for row in named if start <= int(row[0], 16) < end)
+    write_if_changed(tree/'inputs/percpu-layout.tsv', ''.join(lines))
+
+
 def inventory(tree):
     """The function inventory of each Native module, for measurement."""
     for index, module in enumerate(modules(tree)):
@@ -160,7 +173,7 @@ def config(tree, kernel, rung):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('step', choices=['sync', 'roles', 'callable', 'inventory', 'recipe', 'config'])
+    parser.add_argument('step', choices=['sync', 'roles', 'callable', 'inventory', 'percpu-layout', 'recipe', 'config'])
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--kernel', type=Path, default=ROOT/'kernel')
     parser.add_argument('--rung', default='01-minimal')
@@ -175,7 +188,8 @@ def main():
     elif args.step == 'recipe':
         recipe(tree, args.rung, args.jobs, args.workload)
     else:
-        {'roles': roles, 'callable': callable_symbols, 'inventory': inventory}[args.step](tree)
+        {'roles': roles, 'callable': callable_symbols, 'inventory': inventory,
+         'percpu-layout': percpu_layout}[args.step](tree)
 
 
 if __name__ == '__main__':

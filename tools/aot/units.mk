@@ -17,6 +17,8 @@ NATIVE := $(T)/inputs/native.vmlinux
 MODULES := $(T)/inputs/source-modules.json
 # The assembler selects alternatives from the native image's captured features.
 FEATURES := $(wildcard $(T)/inputs/feature-bits.tsv)
+CONFIG := $(wildcard $(T)/kernel.config)
+LAYOUT := $(wildcard $(T)/inputs/percpu-layout.tsv)
 SOURCES := $(wildcard $(T)/src/*.bc)
 RESULTS := $(patsubst $(T)/src/%.bc,$(T)/units/%/result.json,$(SOURCES))
 
