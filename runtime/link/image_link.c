@@ -69,6 +69,7 @@ static size_t count;
 static int source_fd;
 static bool keep_native_components;
 static bool verification_only;
+static bool observe_jit;
 static unsigned rejection_log_level = 4;
 static const struct btf *source_types;
 struct image_method {char *field, *marker;struct entry *entry;};
@@ -517,7 +518,7 @@ static int load_object_attempt(struct object *object)
   entry->fd = bpf_program__fd(bpf_object__find_program_by_name(object->bpf, entry->program));
   struct bpf_prog_info info = {};uint32_t size = sizeof(info);
   if (bpf_prog_get_info_by_fd(entry->fd, &info, &size)) return -errno;
-  
+
   entry->program_id = info.id;
   if (!info.jited_prog_len) {
    object->native_error = -EOPNOTSUPP;
@@ -526,6 +527,13 @@ static int load_object_attempt(struct object *object)
   if (entry->load_index != i) continue;
   printf("loaded\t%s\t%s\t%u\t%u\n", entry->target,
          info.tier == BPF_PROG_TIER_TRUSTED ? "trusted" : "verified", info.id, info.jited_prog_len);
+  if (observe_jit) {
+   struct rt_bpf_jit_location location;
+   int observed = rt_bpf_jit_metadata(entry->fd, entry->program, &location);
+   printf("jit\t%s\t%u\t%llx\t%u\t%s\t%d\n", entry->program, info.id,
+          (unsigned long long)location.address, location.length,
+          location.identity ? location.identity : "unavailable", observed);
+  }
  }
  return 0;
 }
@@ -652,6 +660,7 @@ int main(int argc, char **argv)
   if (!result_path) {perror("result path");return 1;}
   arg += 2;
  }
+ if (argc > arg && !strcmp(argv[arg], "--jit-metadata")) {observe_jit = true;++arg;}
  if (argc > arg && !strcmp(argv[arg], "--keep-native")) {keep_native_components = true;++arg;}
  if (argc > arg+1 && !strcmp(argv[arg], "--module")) {module = argv[arg+1];arg += 2;}
  if (argc > arg+1 && !strcmp(argv[arg], "--cgroup")) {
@@ -660,7 +669,7 @@ int main(int argc, char **argv)
   arg += 2;
  }
  if (argc < arg+3 || strcmp(argv[arg+1], "--")) {
-  fprintf(stderr, "usage: image-link [--result PATH] [--keep-native] [--module NAME] [--cgroup PATH] IMAGE.tsv -- COMMAND [ARG...]\n");free(cgroup);return 2;
+  fprintf(stderr, "usage: image-link [--result PATH] [--jit-metadata] [--keep-native] [--module NAME] [--cgroup PATH] IMAGE.tsv -- COMMAND [ARG...]\n");free(cgroup);return 2;
  }
  setvbuf(stdout, NULL, _IOLBF, 0);
  rc = read_plan(argv[arg]);

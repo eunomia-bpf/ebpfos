@@ -16,6 +16,7 @@
 #include <time.h>
 #include <termios.h>
 #include "runtime/link/cgroup_rule.h"
+#include "runtime/link/btf_slots.h"
 #include <bpf/bpf.h>
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>
@@ -126,25 +127,11 @@ static struct live_jit live_jit(void){
   if(bpf_obj_get_info_by_fd(fd,&info,&bytes)){close(fd);continue;}
   fprintf(catalog,"%u,%u,%s,%u,%u,%u\n",info.id,info.type,info.name,info.btf_id,info.nr_jited_ksyms,info.jited_prog_len);
   if(strncmp(info.name,target,sizeof(info.name)-1)||!info.nr_jited_ksyms){close(fd);continue;}
-  uint32_t nk=info.nr_jited_ksyms,nl=info.nr_jited_func_lens,nf=info.nr_func_info;
-  uint64_t *addresses=calloc(nk,sizeof(*addresses));uint32_t *lengths=calloc(nl?nl:1,sizeof(*lengths));
-  struct bpf_func_info *functions=calloc(nf?nf:1,sizeof(*functions));need(addresses&&lengths&&functions,"program info buffers");
-  struct bpf_prog_info detail={.nr_jited_ksyms=nk,.jited_ksyms=(uintptr_t)addresses,
-   .nr_jited_func_lens=nl,.jited_func_lens=(uintptr_t)lengths,
-   .nr_func_info=nf,.func_info_rec_size=sizeof(*functions),.func_info=(uintptr_t)functions};
-  bytes=sizeof(detail);int rc=bpf_obj_get_info_by_fd(fd,&detail,&bytes);
-  if(!rc){
-   unsigned index=0;const char *identity="program_name";
-   struct btf *btf=info.btf_id?btf__load_from_kernel_by_id(info.btf_id):NULL;if(libbpf_get_error(btf))btf=NULL;
-   if(btf)for(unsigned i=0;i<nf&&i<nk;i++){
-    const struct btf_type *type=btf__type_by_id(btf,functions[i].type_id);
-    const char *name=type?btf__name_by_offset(btf,type->name_off):NULL;
-    if(name&&!strcmp(name,target)){index=i;identity="btf_function";break;}
-   }
-   result=(struct live_jit){.id=info.id,.address=addresses[index],.length=index<nl?lengths[index]:info.jited_prog_len,.identity=identity};
-   btf__free(btf);
-  }
-  free(addresses);free(lengths);free(functions);close(fd);
+  struct rt_bpf_jit_location location;
+  if(!rt_bpf_jit_metadata(fd,target,&location))
+   result=(struct live_jit){.id=location.id,.address=location.address,
+    .length=location.length,.identity=location.identity};
+  close(fd);
  }
  fclose(catalog);need(result.address&&result.length,"live JIT metadata");return result;
 }

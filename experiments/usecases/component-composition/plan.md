@@ -125,3 +125,17 @@ loader package, compiler commands, native failures and object disassembly.
 content digest, and records emitted sizes and entry counts. A difference is
 preparation evidence only; application execution, object identity, continuity,
 publication and rollback remain required before stage-one completion.
+
+## Execution-location observations
+
+The existing image loader's optional `--jit-metadata` mode emits the actual
+program ID, JIT function address, length and BTF-name match for every loaded
+component entry. It reuses the same metadata query as the existing agent
+workload witness. Query failures are observations and do not alter loading,
+publication or rollback; normal calls have no added instrumentation.
+
+These locations are inputs to the existing KVM debugger witness, not evidence
+that a version executed. A program-name fallback is distinguished from an
+exact BTF-function match. Actual instruction-pointer observations, continuing
+application identity and state outcomes remain required, including whether
+the changed implementation rather than only unchanged members ran.

@@ -12,6 +12,48 @@
 #include <string.h>
 #include "../../kernel/kernel/ebpfos/function_layout.h"
 
+/* Off-path execution observations. No admission/publication decision consumes
+ * this metadata; an unavailable observation must not change a loaded program. */
+struct rt_bpf_jit_location {
+ uint32_t id, length;
+ uint64_t address;
+ const char *identity;
+};
+static inline int rt_bpf_jit_metadata(int fd, const char *source,
+ struct rt_bpf_jit_location *out)
+{
+ struct bpf_prog_info info = {};uint32_t bytes = sizeof(info);
+ *out = (struct rt_bpf_jit_location){};
+ if (bpf_prog_get_info_by_fd(fd, &info, &bytes)) return -errno;
+ if (!info.nr_jited_ksyms) return -ENODATA;
+ uint32_t nk = info.nr_jited_ksyms, nl = info.nr_jited_func_lens, nf = info.nr_func_info;
+ uint64_t *addresses = (uint64_t *)calloc(nk, sizeof(*addresses));
+ uint32_t *lengths = (uint32_t *)calloc(nl ? nl : 1, sizeof(*lengths));
+ struct bpf_func_info *functions = (struct bpf_func_info *)calloc(nf ? nf : 1, sizeof(*functions));
+ int error = -ENOMEM;
+ if (addresses && lengths && functions) {
+  struct bpf_prog_info detail = {.nr_jited_ksyms=nk, .jited_ksyms=(uintptr_t)addresses,
+   .nr_jited_func_lens=nl, .jited_func_lens=(uintptr_t)lengths,
+   .nr_func_info=nf, .func_info_rec_size=sizeof(*functions), .func_info=(uintptr_t)functions};
+  bytes = sizeof(detail);
+  error = bpf_prog_get_info_by_fd(fd, &detail, &bytes) ? -errno : 0;
+  if (!error) {
+   unsigned index = 0;const char *identity = "program_name";
+   struct btf *types = info.btf_id ? btf__load_from_kernel_by_id(info.btf_id) : NULL;
+   if (libbpf_get_error(types)) types = NULL;
+   if (types) for (unsigned i=0; i<nf && i<nk; ++i) {
+    const struct btf_type *type = btf__type_by_id(types, functions[i].type_id);
+    const char *name = type ? btf__name_by_offset(types, type->name_off) : NULL;
+    if (name && !strcmp(name, source)) {index=i;identity="btf_function";break;}
+   }
+   *out = (struct rt_bpf_jit_location){.id=info.id, .length=index<nl ? lengths[index] : info.jited_prog_len,
+    .address=addresses[index], .identity=identity};
+   btf__free(types);
+  }
+ }
+ free(addresses);free(lengths);free(functions);return error;
+}
+
 /* Keep the actual BTF object identity, including after programs are pinned.
  * The caller owns the returned FD/types and keeps base alive until they free. */
 static inline int rt_btf_source_load(uint32_t id, struct btf *base, struct btf **out)

@@ -192,7 +192,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Job | Module |
 |---|---|
 | Component catalog, BPF versions, native exceptions and entry links. | [api.py](../runtime/link/api.py) |
-| Classify the opened object; never find a replacement module by name. | [btf_slots.h](../runtime/link/btf_slots.h) |
+| Classify opened BTF providers and query exact source-function JIT locations for off-path execution observations. | [btf_slots.h](../runtime/link/btf_slots.h) |
 | Create cgroup selection programs and link them through the existing kernel-rule interface. | [cgroup_rule.c](../runtime/link/cgroup_rule.c) |
 | Expose cgroup rule program construction and creation. | [cgroup_rule.h](../runtime/link/cgroup_rule.h) |
 | Borrow entry fds from distinct component objects for one cold transaction. | [component_epoch.h](../runtime/link/component_epoch.h) |
@@ -208,7 +208,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Population snapshot/commit/restore, preserved ranges and owner-bound generation state across rollback/reapply. | [epoch_snapshot.h](../runtime/link/epoch_snapshot.h) |
 | Prepare one entry-link transaction from compiler-produced BPF objects. | [image.py](../runtime/link/image.py) |
 | Run shared compiler contract passes before component entry packaging. | [image_contracts.py](../runtime/link/image_contracts.py) |
-| Share the same binder with the whole-image loader, including embedded users. | [image_link.c](../runtime/link/image_link.c) |
+| Share the image binder and optionally emit JIT locations for every loaded component entry, without changing publication decisions. | [image_link.c](../runtime/link/image_link.c) |
 | List every native source member and its reason in a prepared image. | [image_native.py](../runtime/link/image_native.py) |
 | Recompile a source failure class and prepare the complete image transaction. | [image_rebuild.py](../runtime/link/image_rebuild.py) |
 | Compile discovered source components for a trusted image transaction; apply optional stock-compiler transformations to the whole closure before binding and packaging, for source or retained-unit inputs. | [image_source.py](../runtime/link/image_source.py) |
