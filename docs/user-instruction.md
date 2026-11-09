@@ -1769,3 +1769,7 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-09 12:43Z: "我们的 story 是什么?"
 
 - 2026-11-09 12:44Z (BPF and full configurations do not block submission per docs/paper-milestones.md): "后两个配置按文档不挡投稿就先不做"
+
+- 2026-11-09 12:46Z: "安全相关的和组件拆分方案之类的了? 我要的 usecase 不是你说的故事 1-2 吧? 仔细说说?"
+
+- 2026-11-09 12:46Z (on the row: post-fix versions admitted, pre-fix refused for the bug; 103 pairs): "这个不太重要吧? 而且你选择的例子也不对"
