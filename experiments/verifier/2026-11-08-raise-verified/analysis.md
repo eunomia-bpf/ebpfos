@@ -759,3 +759,31 @@ Coordinator sentence if accepted: "A bounded variable read within one fixed
 BTF array may use the common element layout when bytecode proves a fixed
 within-element offset; ordinary loaded-value, nullability, address-space,
 lifetime and probe rules remain unchanged."
+
+
+## Fixed-array read projection accepted: job 160
+
+Parent 0d875273d4, kernel 66d9949a4, 2026-11-09 12:31:53Z--12:42:25Z.
+All seventeen KVM obligations pass in 3.28 seconds. Full census: 5,564
+verified entries / 6,314 bodies, +9 / +33 over job 158, regressions zero.
+All 21,217 exact entry keys, function spellings and individual body weights
+match. Rejected: 15,532 / 67,562; incomplete: 121 / 719; infrastructure: zero.
+Total: 21,217 / 74,595. `array-elements.csv` retains the ranked class table.
+
+Eight new entries are PCI resource-region readers and one is xas_pause;
+every prior first error is a bounded variable BTF array read. All are
+marker-free. These are evidence identities, not function-specific rules.
+The negative controls reject an index outside the declared array and an
+unconditional dereference of a nullable loaded element, respectively.
+The rule is accepted by whole-image gain. Current net over the fresh
+5,348 / 5,833 census is +216 / +481, including the previously disclosed
+shared-input/binding recoveries. This immediate +9 / +33 is a matched-cohort
+comparison. Baseline-manifest verified count is now 5,564 because another
+shared export refreshed it; the comparison above uses the retained census.
+
+Raw: `raw/verified-census-20261109T123224Z/` and
+`raw/steps-verified-array-elements/`. No units target was requested.
+Coordinator sentence: "A bounded variable read within one fixed BTF array
+may use the common element layout when bytecode proves a fixed within-element
+offset; ordinary loaded-value, nullability, address-space, lifetime and
+probe rules remain unchanged."
