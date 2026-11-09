@@ -924,3 +924,42 @@ and cannot increment the primary verified-target count or accepted set.
 It must retain exact per-copy BTF identities rather than pairing specialized
 private copies by function name. No native-sequence bytes enter the verified
 tier in either arm. All further shared-tree jobs remain on RUNG=04-isolation.
+
+
+## Job 220: nullable origins and code-byte denominators
+
+2026-11-09 21:15:39Z--21:16:12Z, parent 73c51a51c4, no new loads or
+verifier change. Primary count remains 2/25 target functions. Entry count:
+7,036 / 28,592. Body instances: 7,882 / 100,466, including private copies.
+Retained exported x86 executable code sections: verified entry bodies
+806,132 / 9,704,923 bytes; including all private copies, verified
+1,028,946 / 40,663,340 bytes. No exported objects were missing. These are
+retained AOT ELF section bytes, not freshly exported JIT objects or BPF
+bytecode bytes. `nullable-origin-counts.json` preserves the source paths
+and full receipt. `nullable-origins.csv` preserves every target observation.
+
+Of 5,531 first nullable-pointer failures across the isolation census, the
+observed origins are 3,243 field loads, 1,864 validation-entry arguments,
+392 call results, 31 unknown and one tracked stack address. The last
+anomalous class remains separate for manual inspection, not silently
+reassigned. Target origins are ten field loads, one entry argument and one
+Native call result. Thus the next source-invariant candidate is the field
+channel; merely changing formal-entry defaults would miss ten targets and
+would invent capabilities the current entry contract does not supply.
+
+Any option-B candidate must carry its inferred source condition explicitly:
+memory safety is conditional on that invariant, while object layout,
+address-space/lifetime flags, native effects and all other checks remain.
+The current field-write table distinguishes candidate_nonnull evidence from
+effective_nullable and expressly leaves missing field facts nullable. It
+cannot be promoted merely by reading the candidate column. The next
+investigation must identify actual transported stock annotations and their
+source meaning before changing the loaded value's nullability.
+
+For the requested copy comparison, use each private member's exact local
+BTF type ID and prototype, without changing its instructions or replacing
+its body. Independent global-prototype verification still checks callees
+after the entry. A later independent callee rejection proves the entry's
+conditional body check passed; a caller-context fallback is reported as
+not fully isolated. The comparison will be diagnostic-only, with no
+accepted-set or verified-target promotion and no trusted retry or export.

@@ -1,0 +1,32 @@
+{
+  "census": "/workspaces/store/trees/edit-loop-native/raw/verified-census-20261109T162722Z",
+  "export_manifest": "/workspaces/store/trees/edit-loop-native/inputs/export/manifest.json",
+  "verified_targets": 2,
+  "target_functions": 25,
+  "verified_entries": 7036,
+  "entries": 28592,
+  "verified_bodies": 7882,
+  "bodies": 100466,
+  "body_note": "includes private subprogram copies",
+  "origins": {
+    "entry_argument": 1864,
+    "field_load": 3243,
+    "call_result": 392,
+    "unknown": 31,
+    "stack_address": 1
+  },
+  "target_origins": {
+    "field_load": 10,
+    "call_result": 1,
+    "entry_argument": 1
+  },
+  "code_bytes": {
+    "including_private_copies": 40663340,
+    "entry_bodies": 9704923,
+    "verified_including_private_copies": 1028946,
+    "verified_entry_bodies": 806132
+  },
+  "code_definition": "retained AOT ELF executable sections, x86 bytes; entry files versus all exported copies",
+  "missing_exported_objects": [],
+  "scope": "diagnostic origin observations, not a pointer proof or admission relaxation"
+}

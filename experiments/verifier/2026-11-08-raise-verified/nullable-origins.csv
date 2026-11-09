@@ -1,0 +1,13 @@
+base_register,bodies,failed_register,failure_owner,field_offset,first_diagnostic,function,instruction,native_sequence,object,offset,origin,origin_evidence,origin_instruction,origin_owner,program,source_location,target
+1,16,1,balance_dirty_pages,0,R1 invalid mem access 'untrusted_ptr_or_null_',balance_dirty_pages,38,True,object-0_486.o,,field_load,r1 = *(u64 *)(r1 +0),36,balance_dirty_pages,balance_dirty_pages,@ page-writeback.c:1819,True
+,1,8,futex_wake,,R8 invalid mem access 'untrusted_ptr_or_null_',futex_wake,31,False,object-0_2986.o,,call_result,call futex_hash#60470,26,futex_wake,futex_wake,@ futex.h:240,True
+6,5,1,page_cache_sync_ra,8,R1 invalid mem access 'untrusted_ptr_or_null_',page_cache_sync_ra,11,True,object-0_9490.o,,field_load,r1 = *(u64 *)(r6 +8),10,page_cache_sync_ra,page_cache_sync_ra,@ readahead.c:566,True
+1,11,1,anon_pipe_read,0,R1 invalid mem access 'untrusted_ptr_or_null_',anon_pipe_read,7,True,object-0_10471.o,,field_load,r1 = *(u64 *)(r1 +0),5,anon_pipe_read,anon_pipe_read,@ pipe.c:0,True
+2,1,2,rw_verify_area,8,R2 invalid mem access 'untrusted_ptr_or_null_',rw_verify_area,8,False,object-0_12260.o,,field_load,r2 = *(u64 *)(r2 +8),7,rw_verify_area,rw_verify_area,@ read_write.c:41,True
+9,12,1,anon_pipe_write,0,R1 invalid mem access 'untrusted_ptr_or_null_',anon_pipe_write,7,True,object-0_12271.o,,field_load,r1 = *(u64 *)(r9 +0),5,anon_pipe_write,anon_pipe_write,@ pipe.c:0,True
+6,3,1,page_cache_ra_order,8,R1 invalid mem access 'untrusted_ptr_or_null_',page_cache_ra_order,4,True,object-0_13990.o,,field_load,r1 = *(u64 *)(r6 +8),3,page_cache_ra_order,page_cache_ra_order,@ readahead.c:470,True
+,1,7,generic_file_read_iter,,R7 invalid mem access 'trusted_ptr_or_null_',generic_file_read_iter,6,False,object-0_15781.o,,entry_argument,R1 at validation entry,,generic_file_read_iter,generic_file_read_iter,,True
+5,3,6,page_cache_async_ra,16,R6 invalid mem access 'untrusted_ptr_or_null_',page_cache_async_ra,4,True,object-0_15791.o,,field_load,r6 = *(u64 *)(r5 +16),3,page_cache_async_ra,page_cache_async_ra,@ readahead.c:637,True
+6,10,5,filemap_read,0,R5 invalid mem access 'untrusted_ptr_or_null_',filemap_read,6,True,object-0_16681.o,,field_load,r5 = *(u64 *)(r6 +0),5,filemap_read,filemap_read,@ filemap.c:2782,True
+6,2,1,ext4_file_read_iter,0,R1 invalid mem access 'untrusted_ptr_or_null_',ext4_file_read_iter,4,False,object-0_24712.o,,field_load,r1 = *(u64 *)(r6 +0),3,ext4_file_read_iter,ext4_file_read_iter,@ file.c:132,True
+1,6,9,unix_stream_sendmsg,24,R9 invalid mem access 'trusted_ptr_or_null_',unix_stream_sendmsg,29,True,object-0_24979.o,,field_load,r9 = *(u64 *)(r1 +24),2,unix_stream_sendmsg,unix_stream_sendmsg,@ af_unix.c:2385,True
