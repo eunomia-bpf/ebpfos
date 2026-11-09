@@ -1767,3 +1767,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-09 12:40Z: "我们之前说 OSDI 之前还要搞啥?"
 
 - 2026-11-09 12:43Z: "我们的 story 是什么?"
+
+- 2026-11-09 12:44Z (BPF and full configurations do not block submission per docs/paper-milestones.md): "后两个配置按文档不挡投稿就先不做"
