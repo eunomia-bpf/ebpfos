@@ -618,3 +618,34 @@ optimization from removing the call or forwarding its result. The earlier fiftee
 controls remain. This reworks the zero-gain stack-result experiment into a
 generic actual-result proof; acceptance still requires whole-corpus gain on
 the current prepared population, not gains from restored Native bindings.
+
+
+## Job 155: actual-result extension also has zero entry gain
+
+Parent a3a59cd333, kernel f593621d1, 2026-11-09 10:54:10Z--11:19:16Z.
+All seventeen KVM control verdicts pass. The complete accepted set is exactly
+the previous set: 5,548 entries / 6,270 bodies, gain zero, regressions zero.
+There are 15,547 rejected entries / 67,489 bodies, 122 incomplete / 836,
+zero infrastructure failures, total 21,217 / 74,595. `actual-results.csv`
+retains the full first-error table. Raw: `raw/verified-census-20261109T110855Z/`
+and `raw/steps-verified-actual-result/`.
+
+The real caller-context return facts were recovered, but other barriers still
+prevent every candidate admission. This fails the whole-image gain criterion;
+the result/ancestor-return/liveness experiment is not accepted. Replace its
+experimental paths and controls in a forward commit rather than accumulating
+zero-gain relaxations. Existing admitted argument-context and address-mask
+rules stay. Returned buffers need independently proven nullability/extent,
+and unavailable native allocation results need a real provenance contract;
+a formal pointer result cannot supply either guarantee.
+
+Comparison with the early broad stack-context run identifies two old actual
+admissions now blocked in memory bounds, both at the same generic operation:
+an eight-byte copy crosses adjacent four-byte scalar members. The current
+whole table has 30 marker-free first failures / 48 bodies at member-end
+boundaries. These are candidate failures, not a forecast of thirty admissions.
+The next proof may classify a read as scalar only when BTF covers every byte
+with adjacent integer members inside the same struct, with no pointer, union,
+bitfield or padding. The outer object bounds and special-field exclusions
+remain; stores retain the old member/write-authority path. This uses actual
+BTF storage facts and cannot create a pointer or a value range from the copy.
