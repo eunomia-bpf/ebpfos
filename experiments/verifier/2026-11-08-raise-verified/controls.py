@@ -14,12 +14,14 @@ def run(tree, output):
     files, plan, commands = {}, [], []
     for case in range(6):
         obj = output/f'case-{case}.o'
+        entry = 'context_control_'+str(case)
         command = ['clang-18', '-target', 'bpf', '-O2', '-g', '-DCASE='+str(case),
+                   '-Dcontext_control='+entry,
                    '-c', str(source), '-o', str(obj)]
         commands.append(command)
         subprocess.run(command, check=True)
         files[obj.name] = obj
-        plan.append(f'{obj.name}\tcontext_control\tcontext_control\tauto\t-')
+        plan.append(f'{obj.name}\t{entry}\t{entry}\tauto\t-')
     (output/'build.json').write_text(json.dumps(commands, indent=2)+'\n')
     table = output/'image.tsv'
     table.write_text('\n'.join(plan)+'\n')

@@ -212,3 +212,12 @@ Coordinator sentence to record if the whole-corpus result admits the rule:
 contract, that call may be verified in its actual caller register and stack
 state instead of using an independent summary; all ordinary body, resource,
 recursion and stack checks still apply."
+
+
+Focused-proof input repair: job 100 built kernel `0def512d7`, then stopped
+before its census. All six fixture objects used the same plan target name,
+which the production loader rejected while reading the plan (export.rc=2,
+empty loads table). No verifier outcome follows from that failure. The control
+builder now derives a distinct compiled entry/target name from each case
+number. Raw failed inputs and loader output remain in
+`raw/verified-controls-20261109T053231Z/`; the rerun keeps the same verifier rule.
