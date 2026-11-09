@@ -215,6 +215,10 @@ special-prepare: special-source
 special-admit: special-prepare
 	$(PYTHON) $(SPECIAL_SOURCE)/source.py --tree $(T) admit
 
+.PHONY: special-preflight
+special-preflight:
+	$(PYTHON) $(SPECIAL_SOURCE)/source.py --tree $(T) preflight
+
 # A fresh verifier census reuses the existing lowered corpus. Only Native and
 # changed native BTF bindings can precede it; the units target is never run.
 .PHONY: verified-census
@@ -233,6 +237,13 @@ verified-census: native
 	  --config $(T)/kernel.config --source-config $(T)/kernel.config \
 	  --baseline-manifest $(IN)/export/manifest.json \
 	  $(if $(PREVIOUS_CENSUS),--previous-census $(PREVIOUS_CENSUS))
+
+# Classify the immutable census before selecting a source-invariant rule.
+.PHONY: verified-origins
+verified-origins:
+	$(PYTHON) -m tools.eval.whole_image.verifier_diagnostics --census $(CENSUS) \
+	  --export-manifest $(IN)/export/manifest.json \
+	  --output $(RAW)/verified-origins-$$(date -u +%Y%m%dT%H%M%SZ)
 
 # Focused real-verifier controls share this tree's Native guest and loader.
 .PHONY: verified-controls

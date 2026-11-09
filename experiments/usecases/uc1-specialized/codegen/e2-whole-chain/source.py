@@ -91,6 +91,37 @@ def control(tree):
 
 
 
+
+def preflight(tree):
+    from tools.kvm_guest import guest
+    command(tree/'raw/specialization/preflight', 'assets', ['make', '-f',
+        ROOT/'runtime/measure/Makefile', 'T='+str(tree), 'all'])
+    work = tree/'inputs/usecases/specialization'
+    for arm in ('generic', 'specialized'):
+        raw = tree/'raw/specialization/preflight'/arm
+        files = {'low-level': tree/'inputs/workloads/low-level',
+                 'image-link': tree/'toolchain/llvm-bpf/bin/image-link'}
+        for path in (work/arm/'package').iterdir():
+            if path.is_file():
+                files['candidate/'+path.name] = path.resolve()
+        launch = chr(10).join([
+            'exec 2>/output/controller.stderr', 'set -e',
+            '/bin/busybox ln -s busybox /bin/sh',
+            '/bin/busybox mkdir -p /tmp /sys/fs/cgroup',
+            '/bin/busybox mount -t tmpfs none /tmp',
+            '/bin/busybox mount -t cgroup2 none /sys/fs/cgroup',
+            '/bin/busybox mkdir /sys/fs/cgroup/selected',
+            '/low-level file-read > /output/before.csv', 'set +e',
+            '/image-link --result /output/publication.json --cgroup /sys/fs/cgroup/selected /candidate/image.tsv -- /low-level file-read > /output/selected.stdout',
+            'rc=$?', 'echo "$rc" > /output/selected.rc',
+            '/low-level file-read > /output/after.csv',
+            '/bin/busybox dmesg > /output/dmesg', 'exit "$rc"', ''])
+        command(raw, 'memory', ['free', '-g'])
+        guest(tree/'raw/specialization/staging'/arm, raw, tree/'inputs/native.bzImage',
+              files, launch, 'guest', kernel_args='pti=off', retire_staging=True)
+        print(arm, 'live preflight completed', flush=True)
+
+
 def report(tree):
     rows = []
     work = tree/'inputs/usecases/specialization'
@@ -123,13 +154,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--arm', choices=('generic', 'specialized'))
-    parser.add_argument('phase', choices=('generate', 'package', 'admit', 'control', 'report'))
+    parser.add_argument('phase', choices=('generate', 'package', 'admit', 'control', 'report', 'preflight'))
     args = parser.parse_args()
     tree = args.tree.resolve()
     if args.phase == 'generate':
         generate(tree, args.arm)
     else:
-        {'package': package, 'admit': admit, 'control': control, 'report': report}[args.phase](tree)
+        {'package': package, 'admit': admit, 'control': control, 'report': report, 'preflight': preflight}[args.phase](tree)
 
 
 if __name__ == '__main__':
