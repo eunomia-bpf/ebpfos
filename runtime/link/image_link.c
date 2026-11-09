@@ -17,6 +17,7 @@
 #include <limits.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <time.h>
 #include <stdlib.h>
 #include <string.h>
 #include <zlib.h>
@@ -70,6 +71,22 @@ static int source_fd;
 static bool keep_native_components;
 static bool verification_only;
 static bool observe_jit;
+/* Optional cold-path observations, outside application execution. Clock and
+ * query failures are reported without altering load/publication outcomes. */
+static int64_t observation_ns(void)
+{
+ int saved = errno;struct timespec now;
+ int result = clock_gettime(CLOCK_MONOTONIC, &now);
+ errno = saved;
+ return result ? -1 : (int64_t)now.tv_sec * 1000000000 + now.tv_nsec;
+}
+static void observe_control(const char *operation, int64_t begin)
+{
+ int saved = errno;int64_t end = observation_ns();
+ printf("control_ns\t%s\t%lld\n", operation,
+        (long long)(begin < 0 || end < 0 ? -1 : end - begin));
+ errno = saved;
+}
 static unsigned rejection_log_level = 4;
 static const struct btf *source_types;
 struct image_method {char *field, *marker;struct entry *entry;};
@@ -743,13 +760,17 @@ int main(int argc, char **argv)
    .function_btf_ids=(uintptr_t)functions,
    .operations_count=operations_count,.operations_fds=(uintptr_t)operations};
   publication_attempted = true;
+  int64_t begin = observe_jit ? observation_ns() : -1;
   link = rt_cgroup_rule_create(cgroup_fd, &version, 1, NULL, 0);
+  if (observe_jit) observe_control("publish", begin);
   free(functions);
  } else {
   struct rt_entry_objects objects = {.target_fd=btf_fd,.targets=targets,.programs=programs,
    .count=linked_count,.operations=operations,.operations_count=operations_count};
   publication_attempted = true;
+  int64_t begin = observe_jit ? observation_ns() : -1;
   link = rt_entry_objects_link(&objects);
+  if (observe_jit) observe_control("publish", begin);
  }
  if (link < 0) {rc = publication_error = -errno;goto done;}
  printf("linked\t%zu\n", linked_count);
@@ -775,8 +796,10 @@ int main(int argc, char **argv)
  rc = WIFEXITED(status) ? WEXITSTATUS(status) : 128 + WTERMSIG(status);
 done:
  if (link >= 0) {
+  int64_t begin = observe_jit ? observation_ns() : -1;
   if (bpf_link_detach(link)) {restoration_error = -errno;perror("detach");if (!rc) rc = restoration_error;}
   else {printf("restored\t%zu\n", linked_count);restored = true;}
+  if (observe_jit) observe_control("detach", begin);
   close(link);
  }
  if (result_path) {
@@ -803,12 +826,23 @@ done:
   for (size_t i = 0; i < table->count; ++i) {free(table->methods[i].field);free(table->methods[i].marker);}
   free(table->methods);free(table->name);free(table->section);free(table);
  }
- free(operations);free(entries);free(targets);free(programs);
+ free(operations);free(targets);free(programs);
  struct btf *base = module && types && !libbpf_get_error(types) ? (struct btf *)btf__base_btf(types) : NULL;
  if (!libbpf_get_error(types)) btf__free(types);
  btf__free(base);if (btf_fd > 0) close(btf_fd);
  if (cgroup_fd >= 0) close(cgroup_fd);
  free(cgroup);free(result_path);
+ /* All references held by this loader are closed. A successful ID lookup
+  * observes some remaining kernel reference; absence alone does not prove
+  * the executable allocation has passed its final reclamation grace period. */
+ if (observe_jit) for (size_t i = 0; i < count; ++i)
+  if (entries[i].program_id && entries[i].load_index == i) {
+   int fd = bpf_prog_get_fd_by_id(entries[i].program_id);
+   int query = fd < 0 ? -errno : 0;
+   if (fd >= 0) close(fd);
+   printf("program_id_lookup\t%u\t%d\n", entries[i].program_id, query);
+  }
+ free(entries);
  if (rc < 0) {fprintf(stderr, "image-link: %s (%d)\n", strerror(-rc), rc);return 1;}
  return rc;
 }

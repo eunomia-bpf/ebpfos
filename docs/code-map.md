@@ -209,7 +209,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Population snapshot/commit/restore, preserved ranges and owner-bound generation state across rollback/reapply. | [epoch_snapshot.h](../runtime/link/epoch_snapshot.h) |
 | Prepare one entry-link transaction from compiler-produced BPF objects. | [image.py](../runtime/link/image.py) |
 | Run shared compiler contract passes before component entry packaging. | [image_contracts.py](../runtime/link/image_contracts.py) |
-| Share the image binder and optionally emit JIT locations for every loaded component entry, without changing publication decisions. | [image_link.c](../runtime/link/image_link.c) |
+| Share the image binder and optionally record JIT locations, publication/detach durations and post-release program-ID reachability, without changing publication decisions. | [image_link.c](../runtime/link/image_link.c) |
 | List every native source member and its reason in a prepared image. | [image_native.py](../runtime/link/image_native.py) |
 | Recompile a source failure class and prepare the complete image transaction. | [image_rebuild.py](../runtime/link/image_rebuild.py) |
 | Compile discovered source components for a trusted image transaction; apply optional stock-compiler transformations to the whole closure before binding and packaging, for source or retained-unit inputs. | [image_source.py](../runtime/link/image_source.py) |

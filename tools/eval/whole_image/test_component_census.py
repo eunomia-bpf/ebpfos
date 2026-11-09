@@ -243,6 +243,7 @@ def test_inlined_member_follows_its_containing_component_load(tmp_path):
         write(phase+'.fd', '3')
         snapshot(phase, identity)
     for phase in ('baseline-0', 'candidate-0'):
+        write(phase+'.loader.log', chr(9).join(['control_ns', 'publish', '17'])+chr(10))
         write(phase+'.transaction.json', json.dumps(dict(publication_attempted=True, returncode=0, publication_error=0,
             restoration_error=0, linked_entries=3, restored_entries=3)))
     write('launch.rc', '0')
@@ -251,6 +252,11 @@ def test_inlined_member_follows_its_containing_component_load(tmp_path):
     write('application.stdout', '\n'.join(phases)+'\n')
     observations = runner.analyze(out, 1)
     assert observations['continuing_reader'] and observations['publications_restored']
+    telemetry = runner.loader_observations(chr(10).join([
+        'control_ns publish 17', 'control_ns detach -1',
+        'program_id_lookup 7 0', 'program_id_lookup 8 -2', 'program_id_lookup 9 -13']))
+    assert telemetry['control_ns'] == dict(publish=17, detach=-1)
+    assert [row['reachable'] for row in telemetry['program_id_lookups']] == [True, False, None]
     write('candidate-0.transaction.json', json.dumps(dict(publication_attempted=True, returncode=1,
         publication_error=-22, restoration_error=0, linked_entries=0, restored_entries=0)))
     assert not runner.analyze(out, 1)['publications_restored']

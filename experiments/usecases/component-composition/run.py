@@ -1,6 +1,7 @@
 """Run one discovered filesystem closure over a continuing unmodified reader."""
 import argparse
 import csv
+import errno
 import gzip
 import io
 import json
@@ -116,6 +117,21 @@ read -r reply < /dev/ttyS0
     return script
 
 
+def loader_observations(text):
+    control, lookups = {}, []
+    for line in text.splitlines():
+        fields = line.split()
+        if not fields:
+            continue
+        if fields[0] == 'control_ns':
+            control[fields[1]] = int(fields[2])
+        elif fields[0] == 'program_id_lookup':
+            result = int(fields[2])
+            lookups.append(dict(program_id=int(fields[1]), query_rc=result,
+                reachable=True if result == 0 else False if result == -errno.ENOENT else None))
+    return dict(control_ns=control, program_id_lookups=lookups)
+
+
 def analyze(out, rounds):
     def read(name):
         return gzip.decompress((out/'guest'/(name+'.gz')).read_bytes()).decode()
@@ -144,8 +160,10 @@ def analyze(out, rounds):
             publications[phase] = json.loads(read(phase+'.transaction.json'))
     application_pid = int(read('application.pid'))
     application_stderr = read('application.stderr')
+    loader = {phase: loader_observations(read(phase+'.loader.log')) for phase in publications}
     result = dict(launch_rc=int(read('launch.rc')), phases=rows, publications=publications,
         application_pid=application_pid, application_stderr=application_stderr,
+        loader_observations=loader,
         continuing_reader=not application_stderr and all(row['same_objects'] and
             row['marker_count'] == 1 and int(row['identity']['pid']) == application_pid for row in rows),
         publications_restored=all(row['publication_attempted'] and row['returncode'] == 0 and

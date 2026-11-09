@@ -226,3 +226,16 @@ This optional debugger observation is off the execution path and supplies no
 admission or publication decision. The host control covers matching and
 nonmatching task pointers with chunked XML input; actual KVM attribution and
 execution of changed member instructions remain pending.
+
+## Publication duration and remaining references
+
+The image loader's existing optional metadata mode records monotonic duration
+around its publication control operation and detach. It preserves the real
+operation's errno and return value. These are control-operation durations,
+not a measured application switching pause; debugger runs remain untimed.
+After the loader closes all its program, map and link descriptors, it probes
+each unique loaded program ID once. A successful lookup records a remaining
+reference; ENOENT records ID absence; other errors remain unavailable
+observations. The observer immediately closes any descriptor it obtains.
+ID absence alone does not establish executable-memory reclamation after its
+final grace period. That full-experiment condition remains unresolved.
