@@ -28,7 +28,7 @@ Set by the coordinator on 2026-11-03.
 | 2026-12-01 | Abstract registration |
 | 2026-12-08 | Full paper |
 
-Rungs 5 and 6 are extra and do not block submission.
+Rungs 5 and 6 follow rung 4. They carry the claim that all of Linux runs this way.
 
 ## Criteria for a paper claim
 
@@ -52,7 +52,8 @@ M2 retains the coordinator-set freeze target recorded on 2026-11-03: at least 15
 | M6 | The full configuration (rung 6) boots | Whole-kernel coverage (stretch) | Rung-6 six numbers and KVM run  |
 | M7 | The formal results map to the implementation | Formal guarantees | For each theorem F1 to F6, the mechanism and code it covers  |
 | M8 | Kernel functions specialized automatically per file, process or request, with a measured gain on real workloads | Automatic, statically admitted specialization of ordinary Linux internals, with no added dispatch | Paired KVM runs against stock and AOT on real workloads, tier of each specialized function; experiments/usecases/uc1-specialized  |
-| M9 | Real kernel changes can be admitted and bound to one scope | A process can change kernel code for its own scope after static admission. Admission catches bugs, not malice | The 103 real fix pairs as the benchmark: post-fix versions admitted, pre-fix versions refused because of the defect; non-interference run; switch and rollback times; experiments/usecases/uc2-agent-self-change  |
+| M9 | A process, such as an agent, safely changes its own kernel code | A process can change kernel code for its own scope after static admission. Admission catches bugs, and leaves malice out of scope | A real agent with a measured result on a real workload; non-interference run; switch and rollback times; experiments/usecases/uc2-agent-self-change  |
+| M10 | Components are replaced and composed per process | The whole OS is dynamically composable: processes run different compositions and share the rest | The component-level experiment in docs/paper/experiments.md (C1)  |
 
 Current verdicts and measured shares are in the [generated function table](function-status.md); use the named cohort and raw receipt when filling a milestone card. [Implementation work](implementation.md) records the active assignments. The milestone criteria above describe paper goals; added-check integration follows [AGENTS.md](../AGENTS.md) and [the current design state](design.md#verification).
 

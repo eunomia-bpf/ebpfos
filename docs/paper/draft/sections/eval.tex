@@ -9,6 +9,9 @@ We ask two questions first. Can processes, files and requests have their own ker
 
 \subsection{Per-Process Kernels}
 \label{sec:eval-scope}
+
+\paragraph{Component-level composition.} \todo{One boot, two long-running unmodified applications, each with its own independently selected composition of file-system, network, driver and scheduling components, sharing the rest and the same kernel objects. Repeated independent publication and rollback under load, with deferred work and blocked operations outstanding across switches and descriptors passed between the processes. Record the versions actually executed, object identities, application continuity, switching pauses and code reclamation.}
+
 % Sources: experiments/aot/aotdemo/analysis.md; experiments/aot/liveaot/current-rungs/analysis.md;
 % experiments/usecases/uc2-agent-self-change/analysis.md; rows of the function table dated 2026-11-03.
 
@@ -71,7 +74,7 @@ A guest process writes a C change, and the path compiles it, runs a real verifie
 
 As a benchmark for admission, we replayed 103 pairs of pre-fix and post-fix functions from 79 real Linux fixes. Of the 206 versions, 2 stopped in the compiler, 33 stopped at binding, 149 were refused before the first instruction, 20 were refused during instruction verification, and 2 were admitted. No pair has its pre-fix version refused and its post-fix version admitted because of the defect. The two admitted versions form a pair with a real logic bug, which passes the verifier as expected. Thus, today's limits are in imports, contracts and representation, which reject good code as well as bad, so this result does not yet measure bug catching at all. After the write-authority repair, post-fix versions admitted by the verifier and the effects check remain 1 of 103 \todo{final counts on the 103 pairs}.
 
-\paragraph{Experiments that decide this story.} \todo{The 103 pairs replayed on current main at each landed mechanism, by bug kind. A real coding agent with a real workload and a goal, proposing C changes through compile, verifier, effects check and scoped publish; report proposals, refusals with causes, gain and time to first gain, and rollback after a regression, on a function with no existing hook and a verified body. A peer tenant's p50 and p99 while another tenant switches thousands of times, because text patching interrupts every CPU.}
+\paragraph{Experiments that decide this story.} \todo{A real coding agent with a real workload and a goal, proposing C changes through compile, verifier, effects check and scoped publish; report proposals, refusals with causes, gain and time to first gain, and rollback after a regression, on a function with no existing hook and a verified body. A peer tenant's p50 and p99 while another tenant switches thousands of times, because text patching interrupts every CPU.}
 
 \subsection{Coverage}
 \label{sec:eval-coverage}

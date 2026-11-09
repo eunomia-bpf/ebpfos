@@ -16,7 +16,7 @@
 \newcommand{\tier}[1]{\textsf{#1}}
 \input{numbers}
 
-\title{\sys{}: Per-Process Kernels over Shared Objects,\\from Unmodified Linux}
+\title{\sys{}: Turning All of Linux into\\Dynamically Composable eBPF Components}
 \author{Anonymous Authors}
 \date{}
 
@@ -26,9 +26,11 @@
 \noindent\fbox{\parbox{\dimexpr\columnwidth-2\fboxsep-2\fboxrule}{\footnotesize\textbf{AI-generated working draft.} The human authors must rewrite this text before submission. Remove this box only after that rewrite. Every \todo{...} marks a result that does not exist yet or a fact the authors must check.}}
 
 \begin{abstract}
-Linux runs the same kernel code for every process, file and request. We want each of them to be able to have its own kernel functions, for performance, and we want a process, including a coding agent, to be able to change its own kernel code safely. Both need ordinary kernel functions to run in several versions at once, directly on shared kernel objects, and no existing extension interface offers this.
+Operating systems built from replaceable components have existed for decades, and each of them was designed that way from the start. Linux remains one program. We show that an existing monolith can become a dynamically composable operating system automatically. \sys{} compiles unmodified Linux C to eBPF, runs the kernel's own verifier and JIT at build time, and boots the result. Components are computed from the image, and any of them, from file systems and drivers to policies and system calls, can be replaced while applications keep running. Two processes can run different compositions of the operating system, sharing part of it and differing in the rest, over the same kernel objects in one memory: the composability of the WebAssembly component model, on shared state.
 
-\sys{} makes the kernel's own functions eBPF programs. It compiles unmodified Linux C to eBPF, runs the verifier and JIT at build time, and boots the result, so a new version of any function is another program: the same verifier judges it and a link publishes it for one scope. Two containers already run different versions of a real function over the same page frames, switching and rolling back while they run. A process can propose a change to a system call and have it verified and scoped to itself in about 5 seconds, while its neighbour stays correct; admission catches bugs, not malice. \todo{the measured gain on real workloads, from specialization, per-process PGO and an agent's own change}. In KVM, minimal, network and filesystem configurations run all \RoneDefinitions{}, \RtwoDefinitions{} and \RthreeDefinitions{} C functions as eBPF and match native Linux on our workloads. The verifier accepts \RoneVerifiedShare{}, \RtwoVerifiedShare{} and \RthreeVerifiedShare{} of them \todo{the filesystem configuration is being repaired}, and functions rejected today show why: most need several independent mechanisms at once. Complete-image live replacement remains open.
+A mechanized mathematical model states what such a mixed-version system guarantees. Each logical operation runs under one version configuration, each scope behaves as if it had its own system, a version reaches other scopes only through declared shared data, and a switch takes effect at one instant and can be undone. These guarantees rest on static checks, with zero run-time checks on ordinary calls \todo{state which static conditions hold on the evaluated image}.
+
+In KVM, the minimal and network configurations run all \RoneDefinitions{} and \RtwoDefinitions{} C functions as eBPF and match native Linux on our workloads \todo{regenerate every count from the current tree; add the filesystem, isolation, BPF and full configurations}. \todo{component-level replacement with applications continuing, and two processes running different compositions}. Two use cases exercise the system: kernel functions defined per request and per combination of file and process, for performance, and a process, such as an agent, safely changing its own kernel code \todo{measured results}.
 \end{abstract}
 
 \input{sections/intro}
