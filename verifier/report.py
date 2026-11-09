@@ -41,6 +41,10 @@ def main():
     pairs=load(args.pairs/"summary.json")
     tests=load(args.tests)
     lean=args.lean_log.read_text()
+    projection_file=Path(corp["corpus"])/"real-fixes/projections.json"
+    projections=load(projection_file) if projection_file.exists() else {}
+    pair_kernels=sorted({value.get("kernel","unknown") for value in projections.values()
+                         if isinstance(value,dict)})
     reasons=collections.Counter()
     changed=collections.Counter()
     relative=collections.Counter()
@@ -61,6 +65,7 @@ def main():
                     for site in value.get("sites",[]):
                         if site["status"]!="checked":
                             reasons[label,check[0],site["status"],site["reason"]]+=1
+    relative["matched_module_comparisons"]=pairs["units"]-len(pairs["unavailable"])
     with (HERE/"results.csv").open("w",newline="") as output:
         writer=csv.writer(output)
         writer.writerow(["dataset","check_or_result","definition_rows"])
@@ -84,17 +89,18 @@ def main():
         "", "## Validation","",
         "Lean: "+("build passed with --wfail" if "Build completed successfully" in lean else "build unconfirmed")+".",
         f"Focused controls: {sum(bool(t['passed']) for t in tests)}/{len(tests)} passed. They exercise real compiled IR, including pointer forgery, extra fields, removed locks/references, caller-interface changes, source pointee mismatch, removed exports, recursive Linux-style type graphs and multi-file source-module pairing.",
-        "", "| Dataset | Modules/pair slots | Definition rows | Unavailable pair slots | Parser/process failures | Max child RSS KiB | Seconds |",
-        "|---|---:|---:|---:|---:|---:|---:|"]
+        "",  "| Dataset | Discovered slots | Available module comparisons | Definition rows | Unavailable pair slots | Parser/process failures | Max child RSS KiB | Seconds |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|"]
     for label,data in (("Original corpus",corp),("Changed pairs",pairs)):
-        lines.append(f"| {label} | {data['units']} | {data['counts'].get('function_rows',0)} | {len(data['unavailable'])} | {len(data['failures'])} | {data['max_child_rss_kib']} | {data['seconds']:.2f} |")
+        lines.append(f"| {label} | {data['units']} | {data['units']-len(data['unavailable'])} | {data['counts'].get('function_rows',0)} | {len(data['unavailable'])} | {len(data['failures'])} | {data['max_child_rss_kib']} | {data['seconds']:.2f} |")
     lines += ["", "Input changes detected during read: "+str(dict(changed))+". A changed input invalidates a stable-version interpretation of those rows.",
         f"Observed corpus revision: {corp['revision']}; pair revision: {pairs['revision']}.",
+        "These are observation-time repository revisions, not proof that all retained IR was produced by those revisions. Pair projection metadata records producer kernel revisions: "+", ".join(pair_kernels)+". The current kernel mechanism map is recorded separately in formal/mapping.md; no cross-kernel ABI or runtime admission equivalence is inferred.",
         "", "Matched-module relative detail: "+", ".join(f"{key}={value}" for key,value in sorted(relative.items()))+".",
         "The allowed-without-changed-dependencies rows do not provide evidence about a changed body's effects. Removed predecessor bodies remain distinguishable from candidate definitions.",
         "", "## Check-to-model obligations","",
         "The C++ check algorithms and extraction are not proved sound by the Lean build. Lean proves the named model rules; applying them to executable corpus rows retains explicit extraction and implementation assumptions.",
-        "| Check | Model obligation | What this establishes | Conditions / open work |",
+        "", "| Check | Model obligation | What this establishes | Conditions / open work |",
         "|---|---|---|---|"]
     for row in MAPPING:
         lines.append("| "+" | ".join(row)+" |")
