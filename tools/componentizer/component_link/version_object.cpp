@@ -8,6 +8,8 @@
 #include "llvm/ADT/SmallVector.h"
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/Analysis/ValueTracking.h"
+#include "llvm/Analysis/LoopInfo.h"
+#include "llvm/IR/Dominators.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/Instructions.h"
 #include <set>
@@ -17,9 +19,10 @@
 #include "llvm/Support/raw_ostream.h"
 int main(int argc, char **argv) {
  if (argc < 4) {
-  llvm::errs() << "usage: version-object INPUT.bc OUTPUT.bc PREFIX [--inline-internal] [--share-data] [--constant-argument=FUNCTION:INDEX:VALUE] [--constant-field=FUNCTION:INDEX:OFFSET:GLOBAL] [--inline-chain=ROOT]\n"; return 2;
+  llvm::errs() << "usage: version-object INPUT.bc OUTPUT.bc PREFIX [--inline-internal] [--share-data] [--constant-argument=FUNCTION:INDEX:VALUE] [--constant-field=FUNCTION:INDEX:OFFSET:GLOBAL] [--inline-chain=ROOT] [--unroll-count=N]\n"; return 2;
  }
  bool inlineInternal=false,shareData=false;
+ unsigned unrollCount=0;
  llvm::SmallVector<llvm::StringRef,4> constants;
  llvm::SmallVector<llvm::StringRef,4> fields;
  std::set<std::string> chainRoots;
@@ -30,6 +33,7 @@ int main(int argc, char **argv) {
   else if(option.consume_front("--constant-argument="))constants.push_back(option);
   else if(option.consume_front("--constant-field="))fields.push_back(option);
   else if(option.consume_front("--inline-chain="))chainRoots.insert(option.str());
+  else if(option.consume_front("--unroll-count="))option.getAsInteger(10,unrollCount);
   else {llvm::errs()<<"unknown or repeated version option: "<<option<<'\n';return 2;}
  }
  llvm::LLVMContext context; llvm::SMDiagnostic diagnostic;
@@ -83,10 +87,30 @@ int main(int argc, char **argv) {
    }
   }
  }
- 
+
  llvm::StringRef prefix(argv[3]);
  for (auto &function : *module) {
   if (function.isDeclaration()) continue;
+  if(unrollCount) {
+   // Earlier optimization may have disabled repeated unrolling. A requested
+   // implementation variant replaces only those hints, on every member loop;
+   // LLVM's own unroller still owns the transformation and remainder loops.
+   llvm::DominatorTree dominators(function);
+   llvm::LoopInfo loops(dominators);
+   for(auto *loop:loops.getLoopsInPreorder()) {
+    llvm::SmallVector<llvm::Metadata *,8> hints{nullptr};
+    if(auto *old=loop->getLoopID())for(unsigned i=1;i<old->getNumOperands();++i) {
+     auto *node=llvm::dyn_cast<llvm::MDNode>(old->getOperand(i));
+     auto *name=node&&node->getNumOperands()?llvm::dyn_cast<llvm::MDString>(node->getOperand(0)):nullptr;
+     if(!name||!name->getString().starts_with("llvm.loop.unroll."))hints.push_back(old->getOperand(i));
+    }
+    hints.push_back(llvm::MDNode::get(context,{
+     llvm::MDString::get(context,"llvm.loop.unroll.count"),
+     llvm::ConstantAsMetadata::get(llvm::ConstantInt::get(llvm::Type::getInt32Ty(context),unrollCount))}));
+    auto *identity=llvm::MDNode::getDistinct(context,hints);
+    identity->replaceOperandWith(0,identity);loop->setLoopID(identity);
+   }
+  }
   bool privateChain=!chainRoots.empty() && !chainRoots.count(function.getName().str());
   if (!prefix.empty()) function.setName(prefix+function.getName());
   if (privateChain) function.setLinkage(llvm::GlobalValue::InternalLinkage);

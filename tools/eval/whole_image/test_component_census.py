@@ -39,8 +39,10 @@ def test_component_object_keeps_entries_and_private_members(tmp_path):
         extractor=toolchain.path('test-whole_kernel-trusted_component'),
         lowering=['opt-18', '-load-pass-plugin='+str(lowering), '-passes=p-x86-lower,verify',
                   '{input}', '-o', '{output}'],
-        transforms=[['opt-18', '-passes=loop-unroll', '-unroll-count=4',
-                     '-unroll-runtime', '-unroll-allow-partial', '{input}', '-o', '{output}']],
+        transforms=[[toolchain.path('test-component_link-version_object'),
+                     '{input}', '{output}', '', '--unroll-count=4'],
+                    ['opt-18', '-passes=loop-unroll', '-unroll-runtime',
+                     '-unroll-allow-partial', '{input}', '-o', '{output}']],
         storage=['opt-18', '-passes=verify', '{input}', '-o', '{output}'],
         driver=toolchain.path('test-whole_kernel-batch_driver'), packager=toolchain.path('test-component_link-native_component'))
     catalog = Components(dict(components=[component]))
@@ -49,7 +51,7 @@ def test_component_object_keeps_entries_and_private_members(tmp_path):
     assert not native
     composed = output/'part-0/source/component-0'
     before = subprocess.check_output(['llvm-dis-18', composed/'lowered.bc', '-o', '-'], text=True)
-    after = subprocess.check_output(['llvm-dis-18', composed/'transformed-0.bc', '-o', '-'], text=True)
+    after = subprocess.check_output(['llvm-dis-18', composed/'transformed-1.bc', '-o', '-'], text=True)
     # The stock compiler changes the private algorithm's loop structure while
     # both entry functions retain ordinary direct calls into that same helper.
     assert after.count('mul ') > before.count('mul ')

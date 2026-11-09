@@ -835,7 +835,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | The current native list supplies registration flags, not a source noreturn attribute. Unknown flag aliases cannot establish a returning registration. | [unreachable_exits.h](../tools/componentizer/component_link/unreachable_exits.h) |
 | Provide unused argument compiler interfaces; entry points `unusedNativeArgument`. | [unused_argument.h](../tools/componentizer/component_link/unused_argument.h) |
 | LLVM's dead-argument/result elimination marks the old source prototype DW_CC_nocall. An integer-only record may then have only one live integer result register, even though the retained logical record is larger. Describe that actual register before recovering the remaining parameter fragments. No source layout is reconstructed and no… | [value_debug.h](../tools/componentizer/component_link/value_debug.h) |
-| Namespace prepared definitions and specialize explicit scalar source arguments. The publisher owns assumption validity; the original entry ABI is retained. | [version_object.cpp](../tools/componentizer/component_link/version_object.cpp) |
+| Namespace prepared definitions, specialize explicit source inputs and set whole-closure loop-unrolling hints for stock LLVM variants; retain the original entry ABI. | [version_object.cpp](../tools/componentizer/component_link/version_object.cpp) |
 
 ### tools/componentizer/component_link/fixtures
 

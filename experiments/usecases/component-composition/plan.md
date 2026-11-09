@@ -44,10 +44,13 @@ list. Additional compiler, verifier and runtime checks stay unconnected.
 
 The existing image preparer accepts whole-closure compiler commands after
 composition and before native storage binding and entry packaging. The first
-candidate uses stock LLVM loop unrolling, with four iterations per unrolled
+candidate uses the existing version generator to replace earlier loop-unroll
+hints throughout the closure, then stock LLVM loop unrolling with four iterations per unrolled
 body, partial unrolling and runtime trip counts enabled. It applies to every
 loop in every member without a function-name selector, retains shared data and
-entry ABIs, and adds no dispatch wrapper or admission check. The exact command
+entry ABIs, and adds no dispatch wrapper or admission check. An initial focused test failed because earlier `llvm.loop.unroll.disable`
+hints left the loop unchanged; the corrected candidate replaces those hints
+generically rather than accepting a byte-only or dead-code change. The exact command
 is retained in each component's compiler log. The focused control requires a
 changed private loop and surviving direct entry-to-member calls. A changed
 compiler product remains preparation: the actual image experiment must still
@@ -87,3 +90,19 @@ without claiming small timing differences on a busy shared host.
 Application restart/reconnection, duplicated objects, global changes, or
 inconsistent deferred composition fail the claim. Counts of discoverable
 entries and successful queue jobs do not discharge these obligations.
+
+## Interrupted focused run and compiler location
+
+On 2026-11-09 the Workspace container was killed by the host OOM mechanism;
+the node event named `offline` as the victim process. The build tree and queue
+survived. The existing producer and focused test resumed after startup and
+restoration of the declared test requirements. The first completed focused
+run had one failure and one pass: the unchanged-loop difference assertion
+failed, while the catalog report control passed. This is neither a component
+runtime pass nor a completed experimental stage.
+
+That queued source snapshot also caused the tool resolver to build a separate
+snapshot-local compiler directory. This was an execution mistake. Subsequent
+compiled controls use `components-control` through the persistent tree's
+pipeline and compiler, followed by component discovery. The old compiler
+products are not inputs to the experiment or an alternative toolchain route.

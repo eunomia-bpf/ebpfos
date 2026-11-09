@@ -164,6 +164,13 @@ $(IN)/export/manifest.json: $(IN)/prepared/pools.json $(IN)/exporter/image_expor
 components: native tools
 	$(PYTHON) -m tools.aot.tree components --tree $(T)
 
+# Focused closure controls use this tree's one persistent compiler build.
+.PHONY: components-control
+components-control: tools
+	$(PYTHON) -m pytest -q \
+	  tools/eval/whole_image/test_component_census.py::test_component_object_keeps_entries_and_private_members \
+	  tools/eval/whole_image/test_component_census.py::test_inlined_member_follows_its_containing_component_load
+
 # A fresh verifier census reuses the existing lowered corpus. Only Native and
 # changed native BTF bindings can precede it; the units target is never run.
 .PHONY: verified-census
