@@ -210,7 +210,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Share the same binder with the whole-image loader, including embedded users. | [image_link.c](../runtime/link/image_link.c) |
 | List every native source member and its reason in a prepared image. | [image_native.py](../runtime/link/image_native.py) |
 | Recompile a source failure class and prepare the complete image transaction. | [image_rebuild.py](../runtime/link/image_rebuild.py) |
-| Compile discovered source components for a trusted image transaction. | [image_source.py](../runtime/link/image_source.py) |
+| Compile discovered source components for a trusted image transaction; apply optional stock-compiler transformations to the whole closure before binding and packaging, for source or retained-unit inputs. | [image_source.py](../runtime/link/image_source.py) |
 | Transaction receipts. No code here runs on a kernel call path. | [image_tiers.h](../runtime/link/image_tiers.h) |
 | Select checked native declarations from scoped objects and load refusals. | [imports.py](../runtime/link/imports.py) |
 | Retain LLVM inlining decisions at each native compilation stage. | [inlining_records.py](../runtime/link/inlining_records.py) |

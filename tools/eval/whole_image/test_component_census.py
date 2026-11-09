@@ -22,7 +22,7 @@ def test_component_object_keeps_entries_and_private_members(tmp_path):
         image_source.main()
     assert compile_inputs.call_args.kwargs == dict(driver='driver', packager='packager')
     source = tmp_path/'source.c'
-    source.write_text('long helper(long x){return x+1;} '
+    source.write_text('long helper(long x){long value=1; for(long i=0;i<x;i++) value=(value*33)^i; return value;} '
                       'long first(long x){return helper(x)*3;} '
                       'long second(long x){return helper(x)*5;} '
                       'long unrelated(long x){return x-1;}')
@@ -39,12 +39,23 @@ def test_component_object_keeps_entries_and_private_members(tmp_path):
         extractor=toolchain.path('test-whole_kernel-trusted_component'),
         lowering=['opt-18', '-load-pass-plugin='+str(lowering), '-passes=p-x86-lower,verify',
                   '{input}', '-o', '{output}'],
+        transforms=[['opt-18', '-passes=loop-unroll', '-unroll-count=4',
+                     '-unroll-runtime', '-unroll-allow-partial', '{input}', '-o', '{output}']],
         storage=['opt-18', '-passes=verify', '{input}', '-o', '{output}'],
         driver=toolchain.path('test-whole_kernel-batch_driver'), packager=toolchain.path('test-component_link-native_component'))
     catalog = Components(dict(components=[component]))
     entries, native = compile_catalog(catalog, ir, output, **options)
     assert len(entries) == 2 and len({entry['object'] for entry in entries}) == 1
     assert not native
+    composed = output/'part-0/source/component-0'
+    before = subprocess.check_output(['llvm-dis-18', composed/'lowered.bc', '-o', '-'], text=True)
+    after = subprocess.check_output(['llvm-dis-18', composed/'transformed-0.bc', '-o', '-'], text=True)
+    # The stock compiler changes the private algorithm's loop structure while
+    # both entry functions retain ordinary direct calls into that same helper.
+    assert after.count('mul ') > before.count('mul ')
+    assert after.count('call i64 @helper(') == before.count('call i64 @helper(') == 2
+    for member in component['members']:
+        assert any(line.startswith('define ') and '@'+member+'(' in line for line in after.splitlines())
     sections = subprocess.check_output(['llvm-readelf-18', '-SW', entries[0]['object']], text=True)
     assert 'component/first' in sections and 'component/second' in sections
     assert 'component/helper' not in sections

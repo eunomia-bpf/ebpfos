@@ -40,6 +40,20 @@ entry links, guest transport and persistent tree. Ordinary interior calls
 remain direct. Selection derives from image membership, never a target-name
 list. Additional compiler, verifier and runtime checks stay unconnected.
 
+## Initial implementation-variant route
+
+The existing image preparer accepts whole-closure compiler commands after
+composition and before native storage binding and entry packaging. The first
+candidate uses stock LLVM loop unrolling, with four iterations per unrolled
+body, partial unrolling and runtime trip counts enabled. It applies to every
+loop in every member without a function-name selector, retains shared data and
+entry ABIs, and adds no dispatch wrapper or admission check. The exact command
+is retained in each component's compiler log. The focused control requires a
+changed private loop and surviving direct entry-to-member calls. A changed
+compiler product remains preparation: the actual image experiment must still
+show a substantial executed implementation change and report a failure if
+this candidate changes only dead code or fails the requested behavior test.
+
 ## Execution and observations
 
 Every tree job uses the existing queue and pipeline, after the isolation image

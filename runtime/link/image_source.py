@@ -21,7 +21,7 @@ def compilation_entries(component):
     return component['entry_points'] or [component.get('root_function', component['members'][0])]
 
 
-def compile_components(catalog, source, out, *, extractor=None, lowering=(), storage=(),
+def compile_components(catalog, source, out, *, extractor=None, lowering=(), transforms=(), storage=(),
                        driver, packager, codegen='bpf-codegen', environment=None,
                        target_resolver=None, image_btf=None, native_image=None,
                        jobs=1, changed_members=None, units=None, linker=None):
@@ -29,6 +29,9 @@ def compile_components(catalog, source, out, *, extractor=None, lowering=(), sto
 
     ``lowering`` and ``storage`` are compiler command arrays with {input} and
     {output} path placeholders. Every command and raw compiler refusal is kept.
+    ``transforms`` is a sequence of compiler command arrays with the same
+    placeholders. Each transforms the whole composed closure, before storage
+    binding and program packaging, on both source and retained-unit routes.
     No failed group contributes entries to the publication transaction.
     ``codegen`` defaults to the shared modified LLVM BPF backend. Its frame
     records preserve the C calling convention at direct function entries.
@@ -58,13 +61,13 @@ def compile_components(catalog, source, out, *, extractor=None, lowering=(), sto
     work = Path(out).resolve()/'source'
     work.mkdir(parents=True, exist_ok=True)
     return _compile_components(catalog, source, out, work, extractor=extractor,
-        lowering=lowering, storage=storage, driver=driver, packager=packager,
+        lowering=lowering, transforms=transforms, storage=storage, driver=driver, packager=packager,
         codegen=codegen, environment=environment, target_resolver=target_resolver,
         image_btf=image_btf, jobs=jobs, require_all=changed_members is not None,
         units=units, linker=linker)
 
 
-def _compile_components(catalog, source, out, work, *, extractor, lowering, storage,
+def _compile_components(catalog, source, out, work, *, extractor, lowering, transforms, storage,
                         driver, packager, codegen, environment, target_resolver, image_btf, jobs, require_all,
                         units, linker):
     out = Path(out).resolve()
@@ -119,6 +122,11 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, stor
             commands = [('compose', [str(linker), '--units', str(units), '--compiled-units',
                 '--members', str(member_list), '--out', str(lowered), '--graph', str(scratch/'calls.tsv'),
                 *[arg for name in names for arg in ('--entry', name)]])]
+        for index, transform in enumerate(transforms):
+            transformed = scratch/('transformed-'+str(index)+'.bc')
+            commands.append(('transform-'+str(index), [str(arg).replace(
+                '{input}', str(lowered)).replace('{output}', str(transformed)) for arg in transform]))
+            lowered = transformed
         if storage:
             commands.append(('storage', [str(arg).replace('{input}', str(lowered)).replace('{output}', str(bound)) for arg in storage]))
         else:
@@ -194,7 +202,7 @@ def prepare_components(catalog, entries, native, out, *, target_resolver=None,
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', type=Path, required=True,
-                        help='catalog, driver, packager; source_ir/extractor/lowering or retained units (TSV or compilation.json)/linker; optional storage/codegen/environment/jobs')
+                        help='catalog, driver, packager; optional whole-closure transforms; source_ir/extractor/lowering or retained units (TSV or compilation.json)/linker; optional storage/codegen/environment/jobs')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
     config = json.loads(args.config.read_text())
