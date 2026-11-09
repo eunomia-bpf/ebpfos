@@ -247,3 +247,8 @@ percpu-candidate: tools
 	  PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q tools/aot/test_census.py -k boot_body_and_native_call_survive_packaging || status=1; \
 	  PYTHONPATH=$(CURDIR) $(PYTHON) $$(llvm-config-18 --prefix)/build/utils/lit/lit.py -v tests/compiler/source-address-contracts.test || status=1; \
 	  exit $$status
+
+# Run after the final boot, against the very images that were compared there.
+.PHONY: percpu-bodies
+percpu-bodies:
+	$(PYTHON) tools/aot/compare_bodies.py $(IN)/native.vmlinux $(IN)/aot.vmlinux $(IN)/feature-bits.tsv --out $(RAW)/percpu-body-comparison
