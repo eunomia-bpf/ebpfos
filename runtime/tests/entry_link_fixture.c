@@ -6,6 +6,11 @@
 #include <linux/atomic.h>
 #include <linux/proc_fs.h>
 #include <linux/uaccess.h>
+#include <linux/file.h>
+#include <linux/pid.h>
+#include <linux/sched/task.h>
+#include <linux/seq_file.h>
+#include <linux/net.h>
 static int hold;
 static atomic_t ready = ATOMIC_INIT(0);
 module_param(hold, int, 0600);
@@ -23,6 +28,58 @@ static ssize_t source_read(struct file *file, char __user *buffer, size_t length
  return simple_read_from_buffer(buffer, length, offset, &result, sizeof(result));
 }
 static const struct proc_ops source_ops = { .proc_read = source_read };
+/* Off-path object snapshots. No replacement entry or application is wrapped.
+ * Zero observes the reader; a positive PID observes that continuing task.
+ * Each file reference is released before advancing to the next descriptor.
+ */
+static int objects_pid;
+module_param(objects_pid, int, 0600);
+static int objects_show(struct seq_file *stream, void *unused)
+{
+ struct task_struct *task;
+ struct pid *pid;
+ unsigned int fd = 0;
+ int number = READ_ONCE(objects_pid);
+ if (number) {
+  pid = find_get_pid(number);
+  task = get_pid_task(pid, PIDTYPE_PID);
+  put_pid(pid);
+  if (!task) return -ESRCH;
+ } else {
+  task = current;
+  get_task_struct(task);
+ }
+ seq_puts(stream, "pid\tstart_ns\ttask\tmm\tstate\tfd\tfile\tinode\tino\tmapping\tpages\tops\tprivate\tsocket\tsk\tsb\tdev\trdev\n");
+ for (;;) {
+  struct file *file;
+  struct inode *inode;
+  struct address_space *mapping;
+  struct socket *socket;
+  rcu_read_lock();
+  file = fget_task_next(task, &fd);
+  rcu_read_unlock();
+  if (!file) break;
+  inode = file_inode(file);
+  mapping = file->f_mapping;
+  socket = S_ISSOCK(inode->i_mode) ? file->private_data : NULL;
+  seq_printf(stream, "%d\t%llu\t%px\t%px\t%u\t%u\t%px\t%px\t%lu\t%px\t%lu\t%px\t%px\t%px\t%px\t%px\t%u\t%u\n",
+   task_pid_nr(task), task->start_boottime, task, READ_ONCE(task->mm),
+   READ_ONCE(task->__state), fd, file, inode, inode->i_ino, mapping,
+   mapping ? READ_ONCE(mapping->nrpages) : 0, file->f_op, file->private_data,
+   socket, socket ? READ_ONCE(socket->sk) : NULL, inode->i_sb,
+   inode->i_sb->s_dev, inode->i_rdev);
+  fput(file);
+  ++fd;
+ }
+ put_task_struct(task);
+ return 0;
+}
+static int objects_open(struct inode *inode, struct file *file)
+{ return single_open(file, objects_show, NULL); }
+static const struct proc_ops objects_ops = {
+ .proc_open = objects_open, .proc_read = seq_read,
+ .proc_lseek = seq_lseek, .proc_release = single_release,
+};
 #define BODY __attribute__((__noinline__,optnone)) __visible
 #ifdef V_ENTRY_FTRACE
 #define ENTRY_A BODY
@@ -128,13 +185,18 @@ module_param_cb(text_test, &text_test_ops, NULL, 0200);
 static int __init start(void)
 {
  if (!proc_create("entry_link_probe", 0400, NULL, &probe_ops)) return -ENOMEM;
+ if (!proc_create("entry_link_objects", 0400, NULL, &objects_ops)) {
+  remove_proc_entry("entry_link_probe", NULL);return -ENOMEM;
+ }
  if (source_address && !proc_create("entry_link_source", 0400, NULL, &source_ops)) {
+  remove_proc_entry("entry_link_objects", NULL);
   remove_proc_entry("entry_link_probe", NULL);return -ENOMEM;
  }
  return 0;
 }
 static void __exit finish(void)
 {
+ remove_proc_entry("entry_link_objects", NULL);
  remove_proc_entry("entry_link_probe", NULL);
  if (source_address) remove_proc_entry("entry_link_source", NULL);
 }

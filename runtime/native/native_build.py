@@ -104,6 +104,28 @@ def additional_symbols(requested, existing, destination):
     return destination
 
 
+
+def observer_module(build, source_tree, out, *, pahole=None):
+    """Build the existing off-path source/object observer in the shared SDK."""
+    import subprocess
+    build, source_tree, out = map(lambda path: Path(path).resolve(), (build, source_tree, out))
+    out.mkdir(parents=True, exist_ok=True)
+    source = Path(__file__).resolve().parents[2]/'runtime/tests/entry_link_fixture.c'
+    if not (out/source.name).exists():
+        (out/source.name).symlink_to(source)
+    from tools.aot.outputs import write_if_changed
+    write_if_changed(out/'Makefile', 'obj-m := entry_link_fixture.o\n')
+    additional = additional_symbols(build/'vmlinux.symvers', build/'Module.symvers', out/'sdk.symvers')
+    release = (build/'include/generated/utsrelease.h').read_text().split('"')[1]
+    make = ['make', '-C', str(source_tree), 'O='+str(build),
+            'LLVM=-18', 'KERNELRELEASE='+release]
+    if pahole:
+        make.append('PAHOLE='+str(pahole))
+    subprocess.run([*make, 'modules_prepare'], check=True)
+    subprocess.run([*make, 'M='+str(out), 'KBUILD_EXTRA_SYMBOLS='+str(additional), 'modules'], check=True)
+    return out/'entry_link_fixture.ko'
+
+
 def main(arguments=None):
     p = argparse.ArgumentParser(description=__doc__)
     for name in ['build', 'source-tree', 'extractor', 'out']:

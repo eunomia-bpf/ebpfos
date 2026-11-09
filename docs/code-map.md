@@ -291,7 +291,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 
 | Job | Module |
 |---|---|
-| Compile changed Linux C entries with their saved Kbuild recipe into a module. | [native_build.py](../runtime/native/native_build.py) |
+| Compile changed Linux C entries with their saved Kbuild recipe into a module. Also builds the shared off-path source/object observer module against that SDK. | [native_build.py](../runtime/native/native_build.py) |
 | Reserve native entry instructions before Linux's ordinary native link. | [native_entries.py](../runtime/native/native_entries.py) |
 | Read native image switching evidence, frozen plans and remaining classes. | [native_image_report.py](../runtime/native/native_image_report.py) |
 | Build resident same-source native versions with the stock Linux image link. | [native_image_versions.py](../runtime/native/native_image_versions.py) |
@@ -345,7 +345,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Exercise dynamic epoch check controls; entry points `check`, `put`, `second_snapshot`. | [dynamic_epoch_check.c](../runtime/tests/dynamic_epoch_check.c) |
 | Diagnostic source with an existing allocation limit and live-object list. | [dynamic_epoch_fixture.c](../runtime/tests/dynamic_epoch_fixture.c) |
 | Exercise entry link check controls; entry points `check`, `module_btf`, `probe`. | [entry_link_check.c](../runtime/tests/entry_link_check.c) |
-| Native source fixtures for BPF entry-link ownership and retirement. | [entry_link_fixture.c](../runtime/tests/entry_link_fixture.c) |
+| Native entry-link fixtures and off-path task descriptor snapshots of shared file, inode, mapping, socket and device identities. | [entry_link_fixture.c](../runtime/tests/entry_link_fixture.c) |
 | Exercise entry link pointer versions.bpf controls; entry points `load_pointer`. | [entry_link_pointer_versions.bpf.c](../runtime/tests/entry_link_pointer_versions.bpf.c) |
 | Exercise entry link versions.bpf controls; entry points `load_a`, `load_b`. | [entry_link_versions.bpf.c](../runtime/tests/entry_link_versions.bpf.c) |
 | Exercise enum epoch check controls; entry points `check`, `put`, `raw`. | [enum_epoch_check.c](../runtime/tests/enum_epoch_check.c) |

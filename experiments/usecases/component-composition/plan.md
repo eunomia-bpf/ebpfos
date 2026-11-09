@@ -175,3 +175,16 @@ tree before component packaging. The discovery and focused controls precede
 that target in the queued job, so an expensive Source update begins only
 after those focused results. No output is deleted or fresh build tree created.
 The Native-only catalog command still does not require Source relowering.
+
+## Live object snapshots
+
+The existing entry-link observer exposes `/proc/entry_link_objects`. Its
+`objects_pid` module parameter selects a continuing task; zero observes the
+reader. An off-path snapshot retains each descriptor's existing file reference
+only while recording task/start-time, file, inode, mapping/page count, operations,
+socket, protocol object and device identities. It does not duplicate objects or
+interpose on application calls. The existing Linux-source live-replacement KVM control exercises
+two aliases of one open file and its populated page cache, both as the reader
+and by selecting the continuing parent task. Its module builder is shared by
+the experiment target and that control. Runtime observations
+remain pending until that control and the actual composition guest run.

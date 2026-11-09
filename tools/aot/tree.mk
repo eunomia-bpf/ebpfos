@@ -172,6 +172,11 @@ components-control: tools
 	  tools/eval/whole_image/test_component_census.py::test_inlined_member_follows_its_containing_component_load \
 	  runtime/tests/test_component_version.py::test_cgroup_targets_keep_each_programs_actual_provider
 
+# Compile the shared off-path observer before component experiments use it.
+.PHONY: components-object-control
+components-object-control: native
+	$(PYTHON) -c 'from pathlib import Path; from runtime.native.native_build import observer_module; t=Path("$(T)"); print(observer_module(t/"build", t/"kernel", t/"runtime-observer", pahole="scripts/pahole-globals.sh"))'
+
 # Exercise discovery with shared private holders, table callbacks and syscalls.
 .PHONY: components-discovery-control
 components-discovery-control: native tools

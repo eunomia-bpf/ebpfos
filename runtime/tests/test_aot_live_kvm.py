@@ -1,10 +1,12 @@
 """Replace original Linux-source bodies through L1 and unpadded view mappings."""
 from collections import defaultdict
+import csv
 import gzip
+import io
 import json
 import os
 from pathlib import Path
-from runtime.native.native_build import additional_symbols
+from runtime.native.native_build import observer_module
 import shlex
 import struct
 import subprocess
@@ -54,31 +56,9 @@ def test_source_live_replace(request, tmp_path, mode):
     kernel_build = document.get('kernel_work') or link.get('work')
     if kernel_build:
         module = tree/'runtime-observer' if tree else tmp_path/'observer'
-        module.mkdir(exist_ok=True)
-        source = Path(__file__).with_name('entry_link_fixture.c')
-        if not (module/source.name).exists():
-            (module/source.name).symlink_to(source)
-        makefile = module/'Makefile'
-        recipe = 'obj-m := entry_link_fixture.o'+chr(10)
-        if not makefile.is_file() or makefile.read_text() != recipe:
-            makefile.write_text(recipe)
-        # Retained output Makefiles can point at a retired source directory.
-        # External Kbuild uses the SDK read-only with the pinned source tree.
         kernel_source = Path(link.get('kernel_source', Path(__file__).resolve().parents[2]/'kernel'))
-        additional = additional_symbols(Path(kernel_build)/'vmlinux.symvers',
-                                        Path(kernel_build)/'Module.symvers',
-                                        module/'sdk.symvers')
-        release = (Path(kernel_build)/'include/generated/utsrelease.h').read_text().split('"')[1]
-        make = ['make', '-C', str(kernel_source), 'O='+kernel_build,
-                'LLVM=-18', 'KERNELRELEASE='+release]
-        pahole = document.get('pahole') or link.get('pahole')
-        if pahole:
-            make.append('PAHOLE='+pahole)
-        # Native-only SDKs have not generated the external module linker script.
-        subprocess.run([*make, 'modules_prepare'], check=True)
-        subprocess.run([*make, 'M='+str(module.resolve()),
-                        'KBUILD_EXTRA_SYMBOLS='+str(additional), 'modules'], check=True)
-        files['fixture.ko'] = module/'entry_link_fixture.ko'
+        files['fixture.ko'] = observer_module(kernel_build, kernel_source, module,
+            pahole=document.get('pahole') or link.get('pahole'))
     producer_entries = inputs/'entries.json'
     full = producer_entries.is_file()
     resources = document.get('runtime', rung) if full else rung
@@ -180,6 +160,15 @@ done < /proc/kallsyms
 test -n "$address"
 /bin/busybox insmod /fixture.ko source_address=0x$address
 /bin/busybox cat /proc/entry_link_source > /output/before.bin
+exec 3>/output/objects.file
+exec 4>&3
+/bin/busybox printf 'shared page cache\\n' >&3
+/bin/busybox cat /proc/entry_link_objects > /output/objects-reader.tsv
+echo $$ > /output/objects.pid
+echo $$ > /sys/module/entry_link_fixture/parameters/objects_pid
+/bin/busybox cat /proc/entry_link_objects > /output/objects-selected.tsv
+echo 0 > /sys/module/entry_link_fixture/parameters/objects_pid
+exec 3>&- 4>&-
 '''
     launch += workloads('before')
     if view:
@@ -262,6 +251,20 @@ while [ ! -f /output/seen-after ]; do /bin/busybox usleep 1000; done
     if (output/'run/owner.err.gz').is_file():
         diagnostics += read('owner.err')
     assert read('launch.rc').strip() == b'0', diagnostics
+    snapshots = {}
+    for role in ('reader', 'selected'):
+        snapshots[role] = {int(row['fd']): row for row in csv.DictReader(
+            io.StringIO(read('objects-'+role+'.tsv').decode()), delimiter='\t')}
+        first, alias = snapshots[role][3], snapshots[role][4]
+        for field in ('pid', 'start_ns', 'task', 'mm', 'file', 'inode', 'ino',
+                      'mapping', 'ops', 'sb', 'dev'):
+            assert first[field] == alias[field], (role, field, first, alias)
+        assert int(first['pages']) > 0
+        assert int(first['file'], 16) and int(first['mapping'], 16)
+    assert snapshots['selected'][3]['pid'] == read('objects.pid').decode().strip()
+    assert snapshots['reader'][3]['pid'] != snapshots['selected'][3]['pid']
+    for field in ('file', 'inode', 'ino', 'mapping', 'ops', 'sb', 'dev'):
+        assert snapshots['reader'][3][field] == snapshots['selected'][3][field], field
     expected = [int(chr(i), 16) if chr(i) in '0123456789abcdefABCDEF' else -1 for i in range(256)]
     size = 16 + 256 * 4
     original = read('before.bin')
