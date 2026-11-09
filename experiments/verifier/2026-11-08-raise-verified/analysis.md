@@ -676,3 +676,45 @@ annotation creates a memory capability. Both are load-only in the same
 production loader, and the earlier twelve controls remain. Whole-image gain
 is pending; the current candidate class contains 30 marker-free entries /
 48 bodies, not thirty promised admissions.
+
+
+## Scalar BTF read spans accepted: job 158
+
+Parent 4e75491343, kernel 2b7ab0fdd, 2026-11-09 11:31:22Z--11:56:18Z.
+All fourteen focused KVM verdicts pass in 3.33 seconds. The full census
+verifies 5,555 entry programs / 6,281 bodies: +7 entries / +11 bodies over
+job 155, with no accepted-set regressions. All 21,217 exact object/program
+keys, function spellings and individual body weights match that comparison.
+There are 15,546 rejected entries / 67,602 bodies, 116 incomplete / 712,
+and zero load-infrastructure failures; total 21,217 / 74,595.
+`scalar-spans.csv` retains the full ranked failure table.
+
+The seven new entries are kvasprintf, devm_kvasprintf, __dev_probe_failed,
+minmax_subwin_update, minmax_running_min, minmax_running_max and hvc_set_winsz.
+Every former first error is an eight-byte read crossing adjacent integer
+fields (__va_list_tag, minmax_sample or winsize). All gains are marker-free.
+This names evidence rows, not a rule keyed to functions. The unproductive
+result/ancestor/liveness paths were replaced rather than accepted; these
+seven admissions supply whole-image acceptance of the scalar-span rule.
+
+Current net relative to the fresh 5,348 / 5,833 census is +207 / +448,
+including the previously reported shared-input/binding recoveries; only
+the immediate +7 / +11 is this rule's matched-cohort effect. Historical
+job-105 binding losses were restored by job 151 as already recorded.
+Raw: `raw/verified-census-20261109T114608Z/` and
+`raw/steps-verified-scalar-spans/`. No units target was requested.
+
+Coordinator sentence: "A read spanning adjacent integer BTF members may
+produce an unconstrained scalar when BTF covers every byte within one
+struct, excluding padding, bitfields, unions, pointer and managed storage;
+this grants no pointer capability or integer value-range fact."
+
+The largest pointer class still contains 5,064 marker-free entries / 9,002
+bodies. Ordinary list traversal compares a nullable next link unequal to
+a nonnull sentinel; that inequality does not prove the link nonnull.
+Native out-parameters, erased void fields, and borrowed allocation results
+need source/bytecode provenance and lifetime contracts. Granting them from
+a formal type would waive the required guarantee, so those subcases stay
+refused. The next recoverable offset class includes bounded reads within
+fixed BTF arrays; the current constant-offset path forgets the common
+element layout even when every possible index is within that same array.
