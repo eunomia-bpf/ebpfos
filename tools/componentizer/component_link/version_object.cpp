@@ -3,8 +3,9 @@
 // The publisher owns assumption validity; the original entry ABI is retained.
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "code_dependencies.h"
-#include "llvm/IR/LegacyPassManager.h"
-#include "llvm/Transforms/IPO.h"
+#include "llvm/Passes/PassBuilder.h"
+#include "llvm/Transforms/IPO/GlobalDCE.h"
+#include "llvm/Transforms/IPO/StripDeadPrototypes.h"
 #include "llvm/IR/Module.h"
 #include "llvm/IR/Constants.h"
 #include "llvm/IR/Verifier.h"
@@ -124,10 +125,20 @@ int main(int argc, char **argv) {
    linkage.emplace(alias.getName().str(),alias.getLinkage());
    alias.setLinkage(llvm::GlobalValue::InternalLinkage);
   }
-  llvm::legacy::PassManager cleanup;
-  cleanup.add(llvm::createGlobalDCEPass());
-  cleanup.add(llvm::createStripDeadPrototypesPass());
-  cleanup.run(*module);
+  llvm::LoopAnalysisManager loops;
+  llvm::FunctionAnalysisManager functions;
+  llvm::CGSCCAnalysisManager callGraph;
+  llvm::ModuleAnalysisManager modules;
+  llvm::PassBuilder builder;
+  builder.registerModuleAnalyses(modules);
+  builder.registerCGSCCAnalyses(callGraph);
+  builder.registerFunctionAnalyses(functions);
+  builder.registerLoopAnalyses(loops);
+  builder.crossRegisterProxies(loops, functions, callGraph, modules);
+  llvm::ModulePassManager cleanup;
+  cleanup.addPass(llvm::GlobalDCEPass());
+  cleanup.addPass(llvm::StripDeadPrototypesPass());
+  cleanup.run(*module, modules);
   for(auto &global:module->globals()) {
    auto original=linkage.find(global.getName().str());
    if(original!=linkage.end())global.setLinkage(original->second);

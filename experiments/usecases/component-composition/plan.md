@@ -239,3 +239,13 @@ reference; ENOENT records ID absence; other errors remain unavailable
 observations. The observer immediately closes any descriptor it obtains.
 ID absence alone does not establish executable-memory reclamation after its
 final grace period. That full-experiment condition remains unresolved.
+
+## Shared generator compile repair
+
+A focused check of the updated shared version generator failed on LLVM 18:
+`createGlobalDCEPass` and `createStripDeadPrototypesPass` were unavailable.
+The optional private-chain cleanup now invokes those same intended transforms
+through LLVM's module pass manager and registered analyses. Component unrolling
+keeps its existing options. The existing compiled closure control also exercises
+extraction with one reachable private helper and two unrelated roots. Its actual
+execution still runs in the persistent compiler tree before Source updating.

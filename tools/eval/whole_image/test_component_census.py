@@ -28,6 +28,16 @@ def test_component_object_keeps_entries_and_private_members(tmp_path):
                       'long unrelated(long x){return x-1;}')
     ir = tmp_path/'source.bc'
     subprocess.run(['clang-18', '-O1', '-g', '-fno-inline', '-emit-llvm', '-c', source, '-o', ir], check=True)
+    # The shared version generator's optional closure extraction uses the
+    # same installed LLVM pass interface as the whole-closure transform.
+    extracted = tmp_path/'extracted.bc'
+    subprocess.run([toolchain.path('test-component_link-version_object'), ir, extracted, '',
+                    '--extract-chain', '--inline-chain=first'], check=True)
+    extracted_ir = subprocess.check_output(['llvm-dis-18', extracted, '-o', '-'], text=True)
+    definitions = [line for line in extracted_ir.splitlines() if line.startswith('define ')]
+    assert len(definitions) == 2
+    assert any('@first(' in line for line in definitions)
+    assert any('@helper(' in line for line in definitions)
     component = dict(id='function:first', members=['first', 'second', 'helper'],
                      entry_points=['first', 'second'], replaceable=True)
     failed = dict(id='function:missing', members=['unrelated', 'missing'],
