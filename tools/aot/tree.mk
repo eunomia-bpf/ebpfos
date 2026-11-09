@@ -210,13 +210,14 @@ $(SPECIAL)/generic.bc $(SPECIAL)/specialized.bc: $(IN)/linked-ir.preopt.bc $(C)/
 special-control: $(C)/version-object
 	$(PYTHON) $(SPECIAL_SOURCE)/source.py --tree $(T) control
 special-source: $(SPECIAL)/generic.bc $(SPECIAL)/specialized.bc
-special-prepare: special-source
-	$(PYTHON) $(SPECIAL_SOURCE)/source.py --tree $(T) package
+$(SPECIAL)/%/package/image.tsv: $(SPECIAL)/%.bc $(IN)/native.vmlinux $(IN)/native.btf $(IN)/native-callable-symbols.txt $(SPECIAL_SOURCE)/source.py runtime/link/source_proposal.py runtime/link/pipeline.py $(wildcard $(C)/*) $(wildcard $(T)/units/*.recipe.json)
+	$(PYTHON) $(SPECIAL_SOURCE)/source.py --tree $(T) --arm $* package
+special-prepare: $(SPECIAL)/generic/package/image.tsv $(SPECIAL)/specialized/package/image.tsv
 special-admit: special-prepare
 	$(PYTHON) $(SPECIAL_SOURCE)/source.py --tree $(T) admit
 
 .PHONY: special-preflight
-special-preflight:
+special-preflight: special-prepare
 	$(PYTHON) $(SPECIAL_SOURCE)/source.py --tree $(T) preflight
 
 # A fresh verifier census reuses the existing lowered corpus. Only Native and

@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import time
 
 ROOT = Path(__file__).resolve().parents[5]
 HERE = Path(__file__).resolve().parent
@@ -25,6 +26,7 @@ def command(raw, name, arguments, **kwargs):
 
 
 def generate(tree, arm):
+    from tools.aot.outputs import replace_if_changed
     work = tree/'inputs/usecases/specialization'
     work.mkdir(parents=True, exist_ok=True)
     raw = tree/'raw/specialization/source'/arm
@@ -34,19 +36,21 @@ def generate(tree, arm):
         options += ['--constant-field='+':'.join(map(str, [fact['function'],
             fact['argument'], fact['byte_offset'], fact['value']]))]
     command(raw, 'generate', [tree/'compiler/version-object',
-        tree/'inputs/linked-ir.preopt.bc', work/(arm+'.assumed.bc'), '', *options])
+        tree/'inputs/linked-ir.preopt.bc', work/(arm+'.assumed.next.bc'), '', *options])
+    replace_if_changed(work/(arm+'.assumed.next.bc'), work/(arm+'.assumed.bc'))
     command(raw, 'optimize', ['opt-18', '-passes=default<O2>',
-        work/(arm+'.assumed.bc'), '-o', work/(arm+'.bc')])
+        work/(arm+'.assumed.bc'), '-o', work/(arm+'.next.bc')])
+    replace_if_changed(work/(arm+'.next.bc'), work/(arm+'.bc'))
     command(raw, 'disassemble', ['llvm-dis-18', work/(arm+'.bc'),
         '-o', work/(arm+'.ll')])
 
 
-def package(tree):
+def package(tree, arm=None):
     from runtime.link.source_proposal import prepare as compile_proposal
     from runtime.link.image import prepare
     from tools.aot.prepare import prepare as prepare_export
     work = tree/'inputs/usecases/specialization'
-    for arm in ('generic', 'specialized'):
+    for arm in (('generic', 'specialized') if arm is None else (arm,)):
         out = work/arm
         entries = compile_proposal(tree, None, [CONFIG['root']], out,
             bitcode=work/(arm+'.bc'), direct_call_closure=True)
@@ -97,8 +101,9 @@ def preflight(tree):
     command(tree/'raw/specialization/preflight', 'assets', ['make', '-f',
         ROOT/'runtime/measure/Makefile', 'T='+str(tree), 'all'])
     work = tree/'inputs/usecases/specialization'
+    cohort = time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())
     for arm in ('generic', 'specialized'):
-        raw = tree/'raw/specialization/preflight'/arm
+        raw = tree/'raw/specialization/preflight'/cohort/arm
         files = {'low-level': tree/'inputs/workloads/low-level',
                  'image-link': tree/'toolchain/llvm-bpf/bin/image-link'}
         for path in (work/arm/'package').iterdir():
@@ -119,6 +124,8 @@ def preflight(tree):
         command(raw, 'memory', ['free', '-g'])
         guest(tree/'raw/specialization/staging'/arm, raw, tree/'inputs/native.bzImage',
               files, launch, 'guest', kernel_args='pti=off', retire_staging=True)
+        rc = int(gzip.decompress((raw/'guest/selected.rc.gz').read_bytes()))
+        subprocess.CompletedProcess(['image-link', arm], rc).check_returncode()
         print(arm, 'live preflight completed', flush=True)
 
 
@@ -159,6 +166,8 @@ def main():
     tree = args.tree.resolve()
     if args.phase == 'generate':
         generate(tree, args.arm)
+    elif args.phase == 'package':
+        package(tree, args.arm)
     else:
         {'package': package, 'admit': admit, 'control': control, 'report': report, 'preflight': preflight}[args.phase](tree)
 
