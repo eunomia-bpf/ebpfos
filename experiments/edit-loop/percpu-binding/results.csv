@@ -1,0 +1,15 @@
+case,instruction_bytes_equal,object_bytes_equal,result,detail
+amd_pmu_check_overflow,True,False,explained,"{"".str.26.11268"":"".str.26.11267"","".str.16588"":"".str.16587""}"
+trace_event_raw_event_exceptions,True,True,explained,[]
+init_cea_offsets,True,True,explained,[]
+opt_pre_handler,True,True,explained,[]
+inc_zone_page_state,True,True,explained,[]
+irq_work_needs_cpu,True,True,explained,[]
+__bpf_prog_exit_sleepable,True,False,explained,"[{""before"":524,""after"":526,""kind"":""TYPE_TAG"",""name"":""rcu""},{""before"":525,""after"":527,""kind"":""FWD"",""name"":""sock_fprog_kern""},{""before"":526,""after"":524,""kind"":""FWD"",""name"":""srcu_ctr""},{""before"":527,""after"":525,""kind"":""TYPE_TAG"",""name"":""percpu""}]"
+two-layout binding,,,pass,"lowered bitcode identical; transient and census objects use offsets {0,16} and {384,400}"
+make dependencies,,,pass,layout changes preserve lowering stamps; kernel.config changes invalidate every lowering stage
+compiler source-address contracts,,,pass,independent optimizer controls and existing source pointer cases
+busybox,,,match,Native versus AOT; cycle 0
+virtio,,,match,Native versus AOT; cycle 0
+chardev:rungconsole,,,match,Native versus AOT; cycle 0
+final special-instruction comparison,,,completed with differences,113 functions; 411 entries; full rows retained in raw/

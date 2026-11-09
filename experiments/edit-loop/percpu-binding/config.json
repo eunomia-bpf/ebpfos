@@ -1,0 +1,14 @@
+{
+  "question": "Keep per-CPU layout out of lowering and bind from the current Native image at census/image-link.",
+  "tree": "/workspaces/store/trees/edit-loop-native",
+  "configuration": "01-minimal",
+  "qualification_job": 142,
+  "image_job": 144,
+  "image_revision": "9414de8648",
+  "kernel_revision": "5ee00a44562907f39c3c8594e86da13a26bca78f",
+  "qualification_raw": "/workspaces/store/trees/edit-loop-native/raw/steps-percpu-independent-optimizer",
+  "image_raw": "/workspaces/store/trees/edit-loop-native/raw/steps-percpu-minimal-bound-image",
+  "boot_raw": "/workspaces/store/trees/edit-loop-native/raw/measure-20261109T101613Z/boot",
+  "bodies_raw": "/workspaces/store/trees/edit-loop-native/raw/percpu-body-comparison",
+  "cpu_tlbstate_offset": 151104
+}
