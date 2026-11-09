@@ -46,10 +46,13 @@ Every tree job uses the existing queue and pipeline, after the isolation image
 producer, with `RUNG=04-isolation` and an explicit repository revision:
 
 ```
-python3 -m tools.jobs submit --kvm --lane COMPOSE --after 172 -- env RUNG=04-isolation REV=<commit> sh /workspaces/repository/experiments/edit-loop/pipeline_run.sh /workspaces/store/trees/edit-loop-native /workspaces/store/trees/edit-loop-native/raw/steps-components components
+python3 -m tools.jobs submit --kvm --lane COMPOSE --after 172 -- env RUNG=04-isolation REV=<commit> sh /workspaces/repository/experiments/edit-loop/pipeline_run.sh /workspaces/store/trees/edit-loop-native /workspaces/store/trees/edit-loop-native/raw/steps-components config components
 ```
 
-This first command reuses Native and compiler outputs; it performs no Source
+The isolation fragment includes the requested loop block device: inspection on
+2026-11-09 found both the generated configuration and the fragment lacked it.
+The command applies that fragment through the existing configuration target,
+then updates Native incrementally and reuses compiler outputs; it performs no Source
 relowering. Generated catalogs and CSVs live in `inputs/components` and
 `inputs/components-view`. Raw execution observations live under the tree's
 `raw` directory; the committed result extract and analysis follow completed
