@@ -125,6 +125,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         default_symbols.write_text('\n'.join(sorted(native_functions))+'\n')
     previous = {row['id']: row for row in read_tiers(Path(reuse_prepared)/'preparation.csv')} if reuse_prepared else {}
     inputs = None
+    layout = Path(native).parent/'percpu-layout.tsv'
     type_btf = Path(native).parent/'native.btf'
     if not type_btf.is_file():
         type_btf = Path(native)
@@ -261,7 +262,8 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
             native_symbols = default_symbols
         if compilation.is_file() and not reuse_lowered:
             code = [Path(__file__), Path(__file__).parents[2]/'runtime/link/pipeline.py']
-            inputs = Inputs(census, native_symbols, providers, (compiler, codegen, type_btf, *code))
+            inputs = Inputs(census, native_symbols, providers,
+                            (compiler, codegen, type_btf, *([layout] if layout.is_file() else []), *code))
     with thread_map(package, selected, jobs=jobs) as packaged:
         results = list(packaged)
     records = [dict(id=row['id'], function=row['function'],

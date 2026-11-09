@@ -70,7 +70,7 @@ $(T)/features.stamp: $(IN)/native.bzImage $(IN)/native.vmlinux
 
 # units.mk decides which units to lower; compilation.json changes only when a
 # unit's result does.
-units: native tools $(IN)/percpu-layout.tsv $(T)/units/compilation.json
+units: native tools $(T)/units/compilation.json
 # Its time changes only when a per-CPU variable moves.
 $(IN)/percpu-layout.tsv: $(IN)/native.vmlinux tools/aot/tree.py
 	$(PYTHON) -m tools.aot.tree percpu-layout --tree $(T)
@@ -119,7 +119,7 @@ $(IN)/native-callable-symbols.txt: $(RAW)/native-callable.stamp ;
 CENSUS_CODE := tools/aot/census.py tools/aot/sections.py tools/aot/reemit.py runtime/link/pipeline.py
 POOLS_CODE := tools/aot/prepare_image_inputs.py tools/aot/bind_koperations.py tools/aot/constant_pools.py \
   tools/aot/frames.py tools/aot/prepare.py runtime/link/image.py
-$(IN)/prepared/preparation.csv: $(T)/units/compilation.json $(wildcard $(T)/units/*/lowered.bc) $(IN)/native.o $(IN)/native.btf $(IN)/native-callable-symbols.txt $(C)/census-unit $(C)/bpf-codegen $(CENSUS_CODE)
+$(IN)/prepared/preparation.csv: $(IN)/percpu-layout.tsv $(T)/units/compilation.json $(wildcard $(T)/units/*/lowered.bc) $(IN)/native.o $(IN)/native.btf $(IN)/native-callable-symbols.txt $(C)/census-unit $(C)/bpf-codegen $(CENSUS_CODE)
 	$(PYTHON) -m tools.aot.census --census $(T)/units --native $(IN)/native.o --output $(IN)/prepared \
 	  --compiler $(C)/census-unit --codegen $(C)/bpf-codegen --jobs $(JOBS) \
 	  --native-symbols $(IN)/native-callable-symbols.txt \

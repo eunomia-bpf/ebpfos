@@ -7,12 +7,13 @@ image binding. Both keep raw objects for whole-file and ELF section comparison.
 import argparse
 import collections
 import json
+import os
 import re
 from pathlib import Path
 import subprocess
 
 from tools.aot.lower_unit import lower
-from tools.aot.elf import ELF
+from tools.aot.elf import ELF, BTF_HEADER, btf_dump, btf_records
 
 
 def select(tree):
@@ -53,6 +54,63 @@ def select(tree):
     return selected
 
 
+
+def btf_order_difference(tree, left_path, right_path):
+    """Explain only a bijective FWD/type-tag ordering change, keeping all facts.
+
+    Every JSON type field and reference must match after the reported
+    permutation; raw info words retain flags omitted by bpftool's JSON.
+    The complete object outside .BTF must still be byte-identical.
+    """
+    previous = os.environ.get('PATH', '')
+    os.environ['PATH'] = str(tree/'features.new/bpftool')+os.pathsep+previous
+    try:
+        a, b = [btf_dump(path) for path in (left_path, right_path)]
+        images = [ELF(path, machine=247) for path in (left_path, right_path)]
+        data, outside = [], []
+        for path, image in zip((left_path, right_path), images):
+            section = next(s for s in image.sections if s.name == '.BTF')
+            raw = path.read_bytes()
+            outside.append(raw[:section.header[4]]+raw[section.header[4]+len(section.data):])
+            data.append(section.data)
+        if (outside[0] != outside[1] or len(a) != len(b) or
+                data[0][:BTF_HEADER.size] != data[1][:BTF_HEADER.size]):
+            return None
+        wire = [btf_records(raw)[1] for raw in data]
+        mapping = {row['id']: row['id'] for row in a}
+
+        def rewrite(value):
+            if isinstance(value, list):
+                return [rewrite(item) for item in value]
+            if isinstance(value, dict):
+                return {key: mapping[item] if (key == 'id' or key.endswith('type_id')) and item
+                        else rewrite(item) for key, item in value.items()}
+            return value
+
+        for kind in ('FWD', 'TYPE_TAG'):
+            used = set()
+            for row in a:
+                if row['kind'] != kind:
+                    continue
+                expected = {k: v for k, v in rewrite(row).items() if k != 'id'}
+                candidates = [item['id'] for item in b if item['id'] not in used and
+                              {k: v for k, v in item.items() if k != 'id'} == expected]
+                if not candidates:
+                    return None
+                mapping[row['id']] = row['id'] if row['id'] in candidates else min(candidates)
+                used.add(mapping[row['id']])
+        if len(set(mapping.values())) != len(a):
+            return None
+        for row in a:
+            target = mapping[row['id']]
+            if (rewrite(row) != b[target-1] or
+                    wire[0][row['id']-1][1] != wire[1][target-1][1]):
+                return None
+        return [dict(before=old, after=new, kind=a[old-1]['kind'], name=a[old-1]['name'])
+                for old, new in mapping.items() if old != new]
+    finally:
+        os.environ['PATH'] = previous
+
 def compare(tree, mode):
     output = tree/'raw/percpu-comparison'
     output.mkdir(exist_ok=True)
@@ -84,10 +142,18 @@ def compare(tree, mode):
                 right[section.name].append(section.data)
             result['different_sections'] = [name for name in sorted(left.keys() | right.keys())
                                             if left[name] != right[name]]
+            result['instruction_bytes_equal'] = all(
+                left[section.name] == right[section.name]
+                for section in a.sections if section.header[2] & 4)
+            result['explained'] = result['object_equal']
+            if result['different_sections'] == ['.BTF']:
+                permutation = btf_order_difference(tree, old, new)
+                result['btf_type_order'] = permutation
+                result['explained'] = permutation is not None
         results.append(result)
         print(json.dumps(result), flush=True)
     (output/(mode+'.json')).write_text(json.dumps(results, indent=2)+'\n')
-    if mode == 'candidate' and any(not row['object_equal'] for row in results):
+    if mode == 'candidate' and any(not row['explained'] for row in results):
         raise RuntimeError('old/new object differences require explanation before a full relower')
 
 

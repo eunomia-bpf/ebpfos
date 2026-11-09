@@ -1233,6 +1233,10 @@ def qualify_stage_make(work):
     """Real make/opt edges stop at equal bytes, retain failures, and resume."""
     from tools.aot import lower_unit
     work.mkdir()
+    (work/'kernel.config').write_text('CONFIG_BPF=y\n')
+    (work/'inputs').mkdir()
+    layout = work/'inputs/percpu-layout.tsv'
+    layout.write_text('counter\t0\n')
     source = work/'src/0_16.bc'
     source.parent.mkdir()
     original = work/'source.ll'
@@ -1244,25 +1248,30 @@ def qualify_stage_make(work):
     compiler = Path('/workspaces/store/trees/edit-loop-native/compiler')
     native = compiler.parent/'inputs/native.vmlinux'
     lower_unit.make_rules(work, compiler, native, planned=[
-        ('first', [], 'verify'), ('late', ['abi'], 'ebpfos-abi-debug'),
+        ('assembly', [], 'verify'), ('late', ['abi'], 'ebpfos-abi-debug'),
         ('type-names', [], 'verify')])
     make = ['make', '--no-print-directory', '-f', work/'units/stages.mk',
-            'T='+str(work), 'C='+str(compiler), 'NATIVE='+str(native), 'PYTHON='+__import__('sys').executable]
+            'T='+str(work), 'C='+str(compiler), 'NATIVE='+str(native),
+            'CONFIG='+str(work/'kernel.config'), 'LAYOUT='+str(layout),
+            'PYTHON='+__import__('sys').executable]
     unit = work/'units/0_16'
     target = unit/'result.json'
     def build(*options):
         subprocess.run([*make, *map(str, options), target], check=True, stdout=subprocess.DEVNULL)
     def stamps():
         return {name: (unit/(name+'.stamp')).stat().st_mtime_ns
-                for name in ('first', 'late', 'type-names', 'codegen')}
+                for name in ('assembly', 'late', 'type-names', 'codegen')}
     build()
     before = stamps()
     product = (unit/'program.o').read_bytes(), (unit/'program.o').stat().st_mtime_ns
     build()
     assert stamps() == before
     # A newer Native BTF is absent from every lowering edge.
-    (work/'inputs').mkdir()
     (work/'inputs/native.btf').write_bytes(b'new numbering')
+    build()
+    assert stamps() == before
+    # The exact assembly edge stays asleep when only the CPU layout changes.
+    layout.write_text('counter\t384\n')
     build()
     assert stamps() == before
     build('-W', compiler/'abi.so')
@@ -1279,7 +1288,7 @@ def qualify_stage_make(work):
     lower_unit.write_if_changed(recipe, json.dumps(definition)+'\n')
     build()
     changed = stamps()
-    assert changed['first'] == after['first']
+    assert changed['assembly'] == after['assembly']
     assert all(changed[name] != after[name] for name in ('late', 'type-names', 'codegen'))
     # A pass refusal remains an ordinary per-unit outcome, and can recover.
     definition['passes'] = 'no-such-pass'
@@ -1299,8 +1308,13 @@ def qualify_stage_make(work):
     lower_unit.write_if_changed(recipe, json.dumps(definition)+'\n')
     build()
     assert json.loads(target.read_text())['stage'] == 'compiled'
-    assert stamps()['first'] == changed['first']
+    assert stamps()['assembly'] == changed['assembly']
 
+    # Other Native facts still make kernel.config a prerequisite of all stages.
+    before_config = stamps()
+    (work/'kernel.config').write_text('CONFIG_BPF=y\nCONFIG_SMP=y\n')
+    build()
+    assert all(stamps()[name] != value for name, value in before_config.items())
 
 def qualify_percpu_layout(work):
     """One real source unit lowers identically with two Native CPU layouts."""

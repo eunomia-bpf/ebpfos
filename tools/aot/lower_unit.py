@@ -29,10 +29,9 @@ def make_rules(tree, compiler, native, planned=None):
         inputs = ('$(T)/src/%.bc' if previous is None else
                   prefix+previous+'.json $$(wildcard $(T)/units/$$*/'+previous+'.bc)')
         tools = '$(C)/bpf-codegen' if name == 'codegen' else ' '.join('$(C)/'+p+'.so' for p in plugins)
-        # Every stage reads the Native image of one configuration, so a
-        # configuration change lowers every unit again. Assembly writes the
-        # per-CPU offsets into code; output that stays the same stops there.
-        features = ' $(CONFIG)'+(' $(FEATURES) $(LAYOUT)' if name == 'assembly' else '')
+        # Other Native facts still require the configuration. Per-CPU layout
+        # is a census input; assembly retains source coordinates and features.
+        features = ' $(CONFIG)'+(' $(FEATURES)' if name == 'assembly' else '')
         lines += [prefix+name+'.stamp: '+inputs+' '+str(recipe)+' '+tools+features+' '+str(Path(__file__).with_name('lower_stage.py')),
                   '\t@$(PYTHON) -m tools.aot.lower_unit --compiler $(C) --native $(NATIVE) --source '+
                   ('$(T)/src/$*.bc' if previous is None else '$(@D)/'+previous+'.bc')+
