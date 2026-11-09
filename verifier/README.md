@@ -53,6 +53,8 @@ For original corpus authority, add --baseline with the same input root.
 Those relative rows are explicitly original-source identity, with no evidence
 about a changed version. Use --pairs to discover all retained original/changed
 modules under real-fixes, reporting missing pairs rather than selecting names.
+Pairing discovers source_filename, target and layout from LLVM; multi-file
+changes compare corresponding translation units rather than their Cartesian product.
 Removed global exports are reported as caller-contract changes.
 
 Core/DataKOperations.lean proves atomic old-word/value/frame, compare-exchange

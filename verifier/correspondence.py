@@ -73,6 +73,30 @@ def location(path, symbol):
     match = re.search(r"\b" + re.escape(symbol) + r"\b", text)
     return f"{path}:{text.count(chr(10), 0, match.start()) + 1}" if match else f"{path} (symbol absent)"
 
+
+def check_connections():
+    rows = [
+        ("Relative writes to scoped access", "Core/CallerContracts.lean", "relative_writes_give_access",
+         "Faithful write extraction, original write visibility, and all read accesses visible. Type/field subset alone supplies no full scope certificate."),
+        ("Verified body at a call", "Core/CallerContracts.lean", "call_rule",
+         "Body correctness and caller preconditions are independent. Local argument checks leave incoming lifetime, synchronization/reference and context contracts open."),
+        ("Unverified writer beside a verified reader", "Core/CallerContracts.lean", "reader_promotion_keeps_writer_rely",
+         "Reader promotion leaves the writer's preservation obligation assumed."),
+        ("Authority does not imply peer invariants", "Core/CallerContracts.lean", "permitted_write_can_break_reader",
+         "A permitted field can receive a value violating the reader invariant."),
+        ("Atomic data effect", "Core/DataKOperations.lean", "atomic_frame",
+         "One indivisible RMW and defined word effects. Exact emitted code, registers, consumed flags and ordering remain open."),
+        ("Compare-exchange data effect", "Core/DataKOperations.lean", "compare_exchange_frame",
+         "Success/failure cases and outside-word frame. Actual instruction/proof-sequence decoding and flags remain open."),
+        ("Bit-operation data output", "Core/DataKOperations.lean", "bit_carry_result",
+         "Normalized register-form index and defined carry output. Signed memory-bank selection and other consumed flags remain open."),
+        ("Forward bulk-copy simulation", "Core/DataKOperations.lean", "bulk_copy_refines_snapshot",
+         "Disjoint source/destination ranges; concrete bounds, address wrap, DF, faults and instruction/loop correspondence remain open."),
+    ]
+    for title, file, name, premises in rows:
+        line = declaration(ROOT / "formal" / file, name)
+        yield f"| {title} | [{name}]({file}#L{line}) | {premises} |"
+
 def render(build_log):
     files = [p for p in sorted((ROOT / "formal").rglob("*.lean")) if ".lake" not in p.parts]
     log = build_log.read_text(errors="replace") if build_log else ""
@@ -101,6 +125,12 @@ def render(build_log):
         "A verified reader depends on every writer preserving its invariant, including trusted/native writers. LocalTrust.Checked (.preserves writer reader) is classified by the writer. A verified body depends on callers satisfying argument, lifetime, ownership and execution-context preconditions; an unverified caller can violate them.",
         "The unchanged-source argument supplies no relative guarantee for a changed version. Preserved synchronization/reference discipline and caller contracts are needed in addition to write footprints. Equal footprints prove neither equal values, functional refinement nor commuting effects.",
         "No standalone report admits a kernel function, changes its tier or supplies ExecutionBridge for Linux. This work stays disconnected.",
+        "", "### Standalone checks and current corpus evidence", "",
+        "The measured per-definition dispositions, paired-module method, unresolved classes and limits are generated in [verifier/analysis.md](../verifier/analysis.md); aggregate data are in [verifier/results.csv](../verifier/results.csv). They do not change admission or instantiate the general Linux ExecutionBridge.",
+        "The C++ check algorithms are trusted implementations of partial model obligations; the Lean build does not prove those algorithms sound.",
+        "", "| Local connection | Checked model theorem | Premises still needed for concrete code |",
+        "|---|---|---|",
+        *check_connections(),
         "", "### Exact proposed corrections for the coordinator", "",
         'For the affected design/paper claims: "Typed-store authority, global-function contracts and differential-effects checks are developed only in the disconnected top-level verifier; current pipeline admission does not discharge their obligations."',
         'For formal/design.md: "Each guarantee is proved for the stated operational model under its explicit premises; general Linux implementation correspondence and automatic discharge of all premises remain open."',
