@@ -117,3 +117,64 @@ After the mechanisms compose, perform **one normal full pipeline run**: update c
 Commands used included both supplied wrappers with `git log`, `nl -ba … | sed -n …`, `git grep`, `readelf -SW`, and in-memory Python CSV/JSON/ELF inspection. The decisive computations were `Counter(entry['verifier_rejection']['class'])`, grouping manifest objects by `(batch, entry-program)`, joining those keys to `loads.csv.gz`/`verdicts.json`, scanning executable ELF sections in eight-byte slots for `code=0x85, src_reg=5`, enumerating mechanism subsets from `sample.csv`, and summing retained `verification time … usec` records.
 
 5. **Tomorrow morning:** first make the existing loader support a normal-verification-only census that retries every trusted entry and preserves complete first-error evidence, then run it once against the current minimal native kernel and retained compatible objects. Establish separate entry-program and exported-body results, including failed/incomplete loads. Start with genuine pointer/ABI fact propagation in the marker-free pool; replay each combined change against the entire corpus before selecting the next mechanism. Use continuation diagnostics only to explain remaining conjunctions. This gives the operator the requested fast verifier loop without repeatedly relowering the kernel, while keeping opaque assembly and assumed native effects out of claims of newly established safety.
+
+
+## VERIFIED lane: fresh normal-verifier baseline, 2026-11-09 00:42Z
+
+Question: how many entries in the prepared minimal system corpus pass the
+current normal verifier, with every old trusted entry retried?
+
+Parent `741a5879a1`, kernel `12ee8853728bc0967ca72ce44d7405967ebc1f47`;
+phobos-vt tree `/workspaces/store/trees/edit-loop-native`; queued job 88,
+2026-11-09 00:35:21Z to 00:42:09Z. The ordinary native guest ran
+`BPF_PROG_LOAD` on every prepared entry, without a trusted retry, JIT object
+export, AOT link, program attachment or workload boot. The kernel still JITs a
+successful normal load internally. Native and the userspace exporter were the
+only build stages; the log shows no unit lowering and unchanged native BTF.
+The focused export test module passed 12 tests.
+
+| Fresh outcome | Entry programs | Prepared/load function bodies |
+|---|---:|---:|
+| Verified | 5,348 | 5,833 |
+| Rejected with a first diagnostic | 15,780 | 68,123 |
+| Incomplete diagnostic | 89 | 627 |
+| Load infrastructure failure | 0 | 0 |
+| Total | 21,217 | 74,583 |
+
+`baseline.csv` contains the complete first-error table, split by native-sequence
+presence. The largest marker-free class is pointer provenance: 5,249 entries,
+9,500 bodies. Marker-free memory bounds follows with 886 entries and 1,154
+bodies. These are first barriers, not predicted admissions.
+
+The corpus at job start differs from the reviewer's 22:11Z manifest and the
+21,610-entry plan inspected when this lane began: it now has 21,217 entries.
+The retained normal-export manifest now contains 5,348 verified entries / 5,833
+bodies and 15,862 trusted entries / 68,729 bodies. All 5,348 retained verified
+entries passed the fresh census. The difference from the earlier 5,424 verified
+entries is a changed input population, so this is not a same-cohort verifier
+gain or regression claim. Subsequent rules compare against this fresh complete
+accepted set as well as the retained exports.
+
+The body census uses libbpf's `func_info_cnt` submitted to the normal load;
+pre-load failures fall back explicitly to prepared ELF function records. Every
+entry present in the retained export has exactly the same body weight in the
+census. Seven entries absent from that export account for all 21 extra bodies:
+its export has 74,562 bodies versus this census's 74,583. Census acceptance does
+not claim that those rejected/incomplete bodies were exported. Raw evidence:
+`raw/verified-census-20261109T003548Z/` (receipt, entries, accepted set, diagnostics,
+separate incomplete/infrastructure rows, and all eleven guest batches);
+`raw/steps-verified-census-baseline/verified-census.log`.
+
+Next: inspect actual bytecode and verifier state for the marker-free pointer
+class. Reads through erased `void *` fields and absolute MMIO integers cannot
+be promoted by a formal parameter's nominal type. Native-sequence bytes remain
+outside verifier-only admission work.
+
+
+Diagnostic follow-up: a rejected census entry now reuses the existing normal
+instruction-tail replay at log level 5, retaining the first normal load's
+errno and verdict. It never enables the trusted flag and never exports either
+attempt. Successful entries still run once with the statistics-only log. The
+CSV records whether the diagnostic replay exhausted the log buffer. This
+recovers PCs and register/spill state for selecting a precision rule; it is
+not diagnostic continuation and it cannot turn a refusal into acceptance.

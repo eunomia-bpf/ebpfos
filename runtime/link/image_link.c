@@ -55,6 +55,7 @@ struct entry {
  uint32_t bodies; /* Actual libbpf function records submitted to BPF_PROG_LOAD. */
  int verified_error;
  unsigned rejection_log_level;
+ bool rejection_log_truncated;
  char *rejection, *verification;
  uint32_t target_id;
  uint32_t program_id;
@@ -572,7 +573,7 @@ static int load_object(struct object *object)
   free(failed->rejection);
   failed->rejection = strdup(*object->log ? object->log : strerror(-rc));
   if (!failed->rejection) {rc = -ENOMEM;break;}
-  if (!failed->automatic) break;
+  if (!failed->automatic && !verification_only) break;
   /* A failed automatic program-load attempt receives the privileged retry.
    * An errno whitelist cannot distinguish verifier refusal from other load
    * failures. Preserve the real first error; the trusted loader/JIT decides
@@ -591,9 +592,11 @@ static int load_object(struct object *object)
     if (detail) {
      free(failed->rejection);failed->rejection = detail;
      failed->rejection_log_level = rejection_log_level;
+     failed->rejection_log_truncated = diagnostic_rc == -ENOSPC;
     }
    }
   }
+  if (verification_only) {object->loading = failed;break;}
   fprintf(stderr, "verified rejection\t%s\t%d\n%s\n", failed->target, rc, failed->rejection);
   failed->tier = BPF_PROG_TIER_TRUSTED;
   bpf_object__close(object->bpf);object->bpf = NULL;

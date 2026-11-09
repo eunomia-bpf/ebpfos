@@ -289,7 +289,7 @@ def collect_verification(raw, output, files):
                          verified_error=int(load.get('verified_error') or 0),
                          log_level=int(load.get('verifier_log_level') or 0),
                          instruction=instruction, first_diagnostic=cause,
-                         log_truncated=error == -errno.ENOSPC, diagnostic=log))
+                         log_truncated=error == -errno.ENOSPC or load.get('log_truncated') == '1', diagnostic=log))
     (output/'verifications.json').write_text(json.dumps(rows, indent=2)+'\n')
     return rows
 
@@ -456,7 +456,7 @@ def export_units(files, args):
     folder = raw/'objects'
     folder.mkdir(exist_ok=True)
     fields = dict(objects=['program','index','function','tier','error','file','bytes','jit_error'],
-                  loads=['function','tier','load_error','verified_error','program','verifier_log_level','rejection','bodies'])
+                  loads=['function','tier','load_error','verified_error','program','verifier_log_level','rejection','bodies','log_truncated'])
     with ExitStack() as streams:
         writers = {}
         for name in fields:

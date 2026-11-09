@@ -49,7 +49,7 @@ static int export_object(struct object *object, const char *directory,
 			rc, attempt->verified_error, i, attempt->rejection_log_level);
    csv_text(loads, attempt->rejection);
    if (diagnostic_arm) { fputc(',', loads); csv_text(loads, entries[i].verification); }
-   fprintf(loads, ",%u\n", attempt->bodies);
+   fprintf(loads, ",%u,%u\n", attempt->bodies, attempt->rejection_log_truncated);
 	}
 	fflush(loads);
 	if (rc) {
@@ -158,7 +158,7 @@ static void record_stopped_load(struct export_work *work, struct object *object,
    fprintf(part_loads, "%s,pipeline_bug,%d,0,entry-%zu,0,", entries[i].target, -ETIME, i);
    csv_text(part_loads, reason);
    if (diagnostic_arm) { fputc(',', part_loads); csv_text(part_loads, ""); }
-   fputs(",0\n", part_loads);
+   fputs(",0,0\n", part_loads);
   }
   if (fclose(part_loads)) atomic_store(&work->result, 1);
  }
@@ -308,7 +308,7 @@ int main(int argc, char **argv)
  }
 
 	if (argc > 1 && !strcmp(argv[1], "--verify-only")) {
-		verification_only = true;--argc;++argv;
+		verification_only = true;rejection_log_level = 5;--argc;++argv;
 	}
 	if (argc != 3 && argc != 4) {
 		fprintf(stderr, "usage: %s [--verify-only] plan.tsv output-directory [load-jobs]\n", argv[0]);
@@ -322,7 +322,7 @@ int main(int argc, char **argv)
 	snprintf(path, sizeof(path), "%s/loads.csv", argv[2]);
 	loads = fopen(path, "w");
 	if (!loads) return 2;
-	fprintf(loads, "function,tier,load_error,verified_error,program,verifier_log_level,rejection%s,bodies\n",
+	fprintf(loads, "function,tier,load_error,verified_error,program,verifier_log_level,rejection%s,bodies,log_truncated\n",
          diagnostic_arm ? ",verification" : "");
 	/* Shared table-entry resolution needs the same native BTF as live loading. */
 	source_fd = source_btf(NULL, &types);
