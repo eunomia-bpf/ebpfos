@@ -113,8 +113,7 @@ def report(tree):
             vfs_read_inlined=int('vfs_read' in inlined),
             shmem_read_inlined=int('shmem_file_read_iter' in inlined)))
     with (HERE/'admission.csv').open('w', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='
-')
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator=chr(10))
         writer.writeheader()
         writer.writerows(rows)
     print(json.dumps(rows), flush=True)
