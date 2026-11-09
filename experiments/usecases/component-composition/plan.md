@@ -106,3 +106,22 @@ snapshot-local compiler directory. This was an execution mistake. Subsequent
 compiled controls use `components-control` through the persistent tree's
 pipeline and compiler, followed by component discovery. The old compiler
 products are not inputs to the experiment or an alternative toolchain route.
+
+## First filesystem component preparation
+
+After discovery and the focused closure controls, `components-prepare` selects
+one complete component from the image: source ownership in the configured
+filesystem, with an operations-table holder preferred over a function holder,
+then larger membership and entry sets. The experiment configuration selects
+the ext4 workload and a four-iteration unroll; it supplies no function names.
+The component's existing member, private-member, entry and import lists are
+retained intact, including any discovery limitation for the actual compiler
+to encounter. No handwritten wrapper or new admission decision is introduced.
+
+The same persistent tree's retained Source units compile both baseline and
+candidate through `runtime/link/image_source.py`. Each version retains its
+loader package, compiler commands, native failures and object disassembly.
+`preparation.json` compares executable section bytes directly, without a
+content digest, and records emitted sizes and entry counts. A difference is
+preparation evidence only; application execution, object identity, continuity,
+publication and rollback remain required before stage-one completion.

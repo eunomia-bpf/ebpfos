@@ -206,6 +206,16 @@ def test_inlined_member_follows_its_containing_component_load(tmp_path):
     assert details[1]['replaceable'] == 'False' and details[1]['boot_only'] == 'True'
     assert details[0]['members'] == '2' and details[0]['private_members'] == '1'
     assert Components.open(tmp_path/'catalog.json.gz').catalog == catalog.catalog
+    from importlib import import_module
+    select = import_module('experiments.usecases.component-composition.prepare').select_component
+    first['source_functions'] = first['members']
+    table['operations_tables'] = [dict(symbol='table', type='file_operations')]
+    table['replaceable'] = False  # Discovery is not a compiler admission filter.
+    catalog.catalog['functions'] = [dict(function='entry', file='net/ipv4/path.c'),
+        dict(function='inlined', file='fs/ext4/inline.h'),
+        dict(function='a', file='/configured/kernel/fs/ext4/file.c')]
+    assert select(catalog, 'ext4') is table
+    assert first['members'] == ['entry', 'inlined']
 
 
 def test_llvm_names_the_private_member_whose_codegen_failed():

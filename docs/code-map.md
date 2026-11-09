@@ -38,6 +38,7 @@ than a second source of module ownership.
 | Compile proposed C against the current configured build and shared unit make rules | [runtime/link/source_proposal.py](../runtime/link/source_proposal.py); reuses the producer compiler, stage recipes and provider units; proposed members supply private imports, private-register callees stay with their source callers, and discovered targets select publication roots. |
 | Package source components for loading | [runtime/link/image.py](../runtime/link/image.py) |
 | Share compiler commands and backend outcomes | [runtime/link/pipeline.py](../runtime/link/pipeline.py) |
+| Select an image-derived filesystem closure and prepare original/unrolled versions from retained units | [prepare.py](../experiments/usecases/component-composition/prepare.py); uses the component catalog, shared compiler and ELF reader, without hand-selected member names. |
 | Open component versions and publish entry links | [runtime/link/component_version.py](../runtime/link/component_version.py) |
 | Prepare source layout updates | [runtime/link/layout_update.py](../runtime/link/layout_update.py) |
 | Prepare native source imports | [runtime/native/native_imports.py](../runtime/native/native_imports.py) |
