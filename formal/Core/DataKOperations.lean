@@ -52,7 +52,7 @@ theorem compare_exchange_failure (h : Memory width) (address : Nat)
 theorem compare_exchange_frame (h : Memory width) (address other : Nat)
     (expected desired : BitVec width) (outside : other ≠ address) :
     (compareExchange h address expected desired).1 other = h other := by
-  simp [compareExchange, put, outside]
+  by_cases same : h address = expected <;> simp [compareExchange, same, put, outside]
 
 inductive BitChange where
   | set | clear | complement
