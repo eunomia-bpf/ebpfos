@@ -76,3 +76,17 @@ $(SYSCALL_FIXTURE)/native: $(SYSCALL_FIXTURE)/native.o $(SYSCALL_FIXTURE)/extra.
 	ld.lld-18 -e caller $^ -o $@
 $(SYSCALL_FIXTURE)/source.bc: $(SYSCALL_FIXTURE)/source.c
 	clang-18 -O1 -g -mcmodel=small -emit-llvm -c $< -o $@
+
+# Two container scopes share the same ext4 lower pages through each version.
+SCOPE := $(OUT)/per-scope
+.PHONY: scope-assets
+scope-assets: $(SCOPE)/probe $(SCOPE)/lower.img
+$(SCOPE)/probe: $(ROOT)/runtime/tests/image_canary_probe.c $(ROOT)/runtime/measure/Makefile
+	mkdir -p $(SCOPE)
+	clang-18 -O2 -static -Wall -Wextra -Werror $< -o $@
+$(SCOPE)/filesystem/data/shared: $(ROOT)/runtime/measure/Makefile
+	mkdir -p $(dir $@)
+	python3 -c 'from pathlib import Path; import sys; Path(sys.argv[1]).write_bytes(bytes(97+i%23 for i in range(8192)))' '$@'
+$(SCOPE)/lower.img: $(SCOPE)/filesystem/data/shared
+	truncate -s 64M $@
+	mkfs.ext4 -q -F -d $(SCOPE)/filesystem $@

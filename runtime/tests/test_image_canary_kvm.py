@@ -12,6 +12,7 @@ import pytest
 
 from tools.kvm_guest import guest
 from tools import toolchain
+from tools.eval.function_table import observe
 from runtime.link.image import prepare
 from runtime.link.pipeline import emit
 from tools.aot.sections import read_entry_program
@@ -23,17 +24,28 @@ from tests.toolchain import libbpf
 @pytest.mark.guest
 def test_per_scope_versions_on_aot_image(request, tmp_path, *, aotdemo_iterations='128'):
     """Two live containers share lower pages through every scoped switch."""
+    configured = os.environ.get('EBPFOS_RUNTIME_TREE')
+    tree = Path(configured).resolve() if configured else None
     supplied = os.environ.get('EBPFOS_AOTDEMO_INPUTS')
-    if not supplied:
-        pytest.skip('set EBPFOS_AOTDEMO_INPUTS to the prepared AOT container image')
-    inputs = Path(supplied)
+    if not (tree or supplied):
+        pytest.skip('select a persistent runtime tree or prepared AOT container image')
+    inputs = tree/'inputs' if tree else Path(supplied)
     root = Path(__file__).resolve().parents[2]
+    if tree:
+        subprocess.run(['make','-f',root/'runtime/measure/Makefile','T='+str(tree),'scope-assets'],check=True)
+        output = request.config.getoption('--guest-results')
+        output.mkdir(parents=True,exist_ok=True)
+        counts=json.loads((inputs/'counts.json').read_text())
+        (output/'counts.json').write_text(json.dumps(counts,indent=2)+chr(10))
+        (output/'export-receipt.json').write_text((inputs/'export/receipt.json').read_text())
+        observe('runtime-cohort',mode='per-scope',counts=counts,
+                export_receipt=str(output/'export-receipt.json'),sdk=str(tree/'build'))
     request_inputs = os.environ.get('EBPFOS_PLT_REQUEST_INPUTS')
     if request_inputs:
         prepared = Path(request_inputs)
         _file_operations_scope(request, tmp_path, inputs, prepared, prepared/'ovl-fsync.o')
         return
-    library = libbpf()
+    library = tree/'toolchain/llvm-bpf/libbpf/libbpf.a' if tree else libbpf()
     header = tmp_path/'btf-header'
     subprocess.run(['clang-18', '-O2', '-I'+str(root/'kernel/tools/lib'),
                     root/'tools/componentizer/btf/btf_header.c', library,
@@ -81,8 +93,8 @@ def test_per_scope_versions_on_aot_image(request, tmp_path, *, aotdemo_iteration
     subprocess.run(['clang-18', '-target', 'bpf', '-O2', '-g', '-emit-llvm',
                     '-I'+str(tmp_path), '-c', source, '-o', ir], check=True)
     load = tmp_path/'load.bc'
-    subprocess.run([inputs/'census-unit', ir, 'ovl_fsync', load], check=True)
-    emit(tmp_path, load, obj, codegen=str(inputs/'bpf-codegen'))
+    subprocess.run([(tree/'compiler/census-unit' if tree else inputs/'census-unit'), ir, 'ovl_fsync', load], check=True)
+    emit(tmp_path, load, obj, codegen=str(tree/'compiler/bpf-codegen' if tree else inputs/'bpf-codegen'))
     file_inputs = os.environ.get('EBPFOS_PLT_FILE_INPUTS')
     if file_inputs:
         _file_operations_scope(request, tmp_path, inputs, Path(file_inputs), obj)
@@ -90,9 +102,15 @@ def test_per_scope_versions_on_aot_image(request, tmp_path, *, aotdemo_iteration
     plan = prepare([dict(object=str(obj), program=read_entry_program(obj), target='ovl_fsync',
                          tier='auto')], tmp_path/'image')
     probe = tmp_path/'probe'
-    subprocess.run(['clang-18', '-O2', '-static', '-Wall', '-Wextra', '-Werror',
-                    str(Path(__file__).with_name('image_canary_probe.c')), '-o', probe], check=True)
-    files = {'probe': probe, 'image-link': Path(os.environ['EBPFOS_AOTDEMO_LINKER']) if 'EBPFOS_AOTDEMO_LINKER' in os.environ else toolchain.path('image-link'), 'lower.img': inputs/'lower.img'}
+    if tree:
+        probe=tree/'inputs/workloads/per-scope/probe'
+    else:
+        subprocess.run(['clang-18', '-O2', '-static', '-Wall', '-Wextra', '-Werror',
+                        str(Path(__file__).with_name('image_canary_probe.c')), '-o', probe], check=True)
+    loader=tree/'toolchain/llvm-bpf/bin/image-link' if tree else (
+        Path(os.environ['EBPFOS_AOTDEMO_LINKER']) if 'EBPFOS_AOTDEMO_LINKER' in os.environ else toolchain.path('image-link'))
+    files = {'probe': probe, 'image-link':loader,
+             'lower.img':tree/'inputs/workloads/per-scope/lower.img' if tree else inputs/'lower.img'}
     files.update({'image/'+p.name: p for p in plan.parent.iterdir()})
     launch = '''exec 2>/output/demo.stderr
 set -e

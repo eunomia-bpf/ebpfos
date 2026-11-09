@@ -8,44 +8,10 @@
     "experiments/aot/liveaot/current-rungs/phobos.json"
   ],
   "rungs": {
-    "1": {
-      "name": "01-minimal",
+    "4": {
+      "name": "04-isolation",
       "config": "experiments/aot/liveaot/current-rungs/phobos.json",
-      "compile_and_load": {
-        "commands": [
-          [
-            "/usr/bin/env",
-            "REV=origin/main",
-            "sh",
-            "/workspaces/repository/experiments/edit-loop/pipeline_run.sh",
-            "/workspaces/store/trees/edit-loop-native",
-            "/workspaces/store/trees/edit-loop-native/raw/steps-rung1-function-check",
-            "aot"
-          ],
-          [
-            "flock",
-            "/workspaces/store/trees/edit-loop-native/.lock",
-            "cp",
-            "/workspaces/store/trees/edit-loop-native/inputs/counts.json",
-            "{raw}/counts.json"
-          ],
-          [
-            "flock",
-            "/workspaces/store/trees/edit-loop-native/.lock",
-            "cp",
-            "/workspaces/store/trees/edit-loop-native/inputs/export/receipt.json",
-            "{raw}/export-receipt.json"
-          ],
-          [
-            "flock",
-            "/workspaces/store/trees/edit-loop-native/.lock",
-            "cp",
-            "/workspaces/store/trees/edit-loop-native/raw/source-state.json",
-            "{raw}/source-state.json"
-          ]
-        ]
-      },
-      "scope": "Persistent rung 1 tree: A runs the locked incremental compile/export/link pipeline before B; failed A objects stay native. B uses the generated job 56 workload recipe and takes the same tree lock."
+      "scope": "Shared phobos isolation configuration; compile/load and boot through the locked persistent pipeline. Failed exports remain Native; runtime and use cases reuse this same configured tree."
     }
   },
   "workloads": [
