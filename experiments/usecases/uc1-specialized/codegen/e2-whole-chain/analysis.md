@@ -7,9 +7,12 @@ function bodies under the recorded file-operations assumption? Does that path
 beat stock Linux on a long-lived tmpfs descriptor? This report completes source
 compilation and real admission; workload timing and publication remain next.
 
-Job 216 ran main 6202ce7b97, kernel 882409f43, in the persistent isolation tree
-/workspaces/store/trees/edit-loop-native. Its existing Native image and matching
-linked-ir.preopt.bc are the source of code, data layout, BTF and guest kernel.
+Job 216 ran compiler code at main 6202ce7b97 in the persistent isolation tree
+/workspaces/store/trees/edit-loop-native. Its pipeline checkout pinned kernel
+882409f43, while the consumed Native image and matching linked-ir.preopt.bc
+were retained from job172 at cb8296aabf (recorded kernel df6f45e48b). The job
+did not rebuild Native to the pipeline checkout pin. Those retained products
+supply the measured code, data layout, BTF and guest kernel.
 The ordinary configuration optimizes for size and uses Clang18 full LTO. This
 cohort replaces the lost historical input; historical stock/O2 measurements do
 not supply its baseline. No full-image compilation was required by this job.
