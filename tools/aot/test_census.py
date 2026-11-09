@@ -1348,15 +1348,25 @@ def qualify_percpu_layout(work):
         index = library.btf__add_int(data, b'int', 4, 1)
         array = library.btf__add_array(data, index, word, 4)
         void_pointer = library.btf__add_ptr(data, 0)
+        record = library.btf__add_struct(data, b'object', 8)
+        assert library.btf__add_field(data, b'value', word, 0, 0) == 0
+        object_pointer = library.btf__add_ptr(data, record)
         assert library.btf__add_var(data, b'counter', 1, array) > 0
-        area = library.btf__add_struct(data, b'__percpu_layout', offset+32)
-        assert library.btf__add_field(data, b'counter', array, offset*8, 0) == 0
+        assert library.btf__add_var(data, b'pointer_slot', 1, object_pointer) > 0
+        area = library.btf__add_struct(data, b'__percpu_layout', offset+40)
+        assert library.btf__add_field(data, b'pointer_slot', object_pointer, offset*8, 0) == 0
+        assert library.btf__add_field(data, b'counter', array, (offset+8)*8, 0) == 0
         root = library.btf__add_var(data, b'__percpu_area', 1, area)
-        assert library.btf__add_datasec(data, b'.data..percpu', offset+32) > 0
-        assert library.btf__add_datasec_var_info(data, root, 0, offset+32) == 0
+        assert library.btf__add_datasec(data, b'.data..percpu', offset+40) > 0
+        assert library.btf__add_datasec_var_info(data, root, 0, offset+40) == 0
         prototype = library.btf__add_func_proto(data, word)
         assert library.btf__add_func_param(data, b'area', void_pointer) == 0
         assert library.btf__add_func(data, b'bpf_ebpfos_kop_percpu_area_read64', 1, prototype) > 0
+        prototype = library.btf__add_func_proto(data, word)
+        assert library.btf__add_func_param(data, b'area', void_pointer) == 0
+        assert library.btf__add_func_param(data, b'desired', word) == 0
+        assert library.btf__add_func_param(data, b'expected', word) == 0
+        assert library.btf__add_func(data, b'bpf_ebpfos_kop_percpu_area_cmpxchg64', 1, prototype) > 0
         size = ctypes.c_uint32()
         raw = library.btf__raw_data(data, ctypes.byref(size))
         image = work/(label+'.btf')
@@ -1367,7 +1377,12 @@ def qualify_percpu_layout(work):
     source.write_text('unsigned long counter[4] __attribute__((section(".data..percpu")));\n'
                       'unsigned long probe(void) { unsigned long value;\n'
                       'asm volatile("movq %%gs:%1, %0" : "=r"(value) : "m"(counter[1]));\n'
-                      'return value; }\n')
+                      'return value; }\n'
+                      'struct object { unsigned long value; };\n'
+                      'struct object *pointer_slot __attribute__((section(".data..percpu")));\n'
+                      'void publish(struct object *value) { unsigned long old = 0;\n'
+                      'asm volatile("cmpxchgq %2, %%gs:%1" : "+a"(old), "+m"(pointer_slot)\n'
+                      '             : "r"((unsigned long)value) : "memory"); }\n')
     subprocess.run(['clang-18', '-O2', '-g', '-S', '-emit-llvm', source, '-o', original], check=True)
     bindings = build('idioms/koperation_bindings.cpp', plugin=True)
     assembly = build('plan/x86_ir_pass.cpp', plugin=True)
@@ -1380,17 +1395,22 @@ def qualify_percpu_layout(work):
         symbolic = work/(label+'.bc')
         subprocess.run(['opt-18', '-load-pass-plugin='+str(bindings),
                         '-load-pass-plugin='+str(assembly), '-load-pass-plugin='+str(types),
-                        '-passes=ebpfos-koperation-bindings,p-x86-lower,ebpfos-btf-type-names,verify',
+                        '-passes=ebpfos-koperation-bindings,p-x86-lower,'
+                        'ebpfos-btf-native-object-arguments,ebpfos-btf-type-names,verify',
                         original, '-o', symbolic], check=True,
                        env={**os.environ, 'EBPFOS_TYPE_BTF': str(image)})
         lowered.append(symbolic.read_bytes())
+        text = subprocess.check_output(['llvm-dis-18', symbolic, '-o', '-'], text=True)
+        publisher = next(line for line in text.splitlines() if line.startswith('define ') and '@publish(' in line)
+        assert 'ebpfos.typed.object' in publisher
+        assert 'ebpfos.koperation.percpu-cmpxchg' in text
         transient = work/(label+'-transient.o')
         subprocess.run([codegen, '--type-btf='+str(image), symbolic, '-o', transient], check=True)
         bound = work/(label+'-bound.bc')
         subprocess.run([packager, '--type-btf', image, symbolic, 'probe', bound], check=True)
         resolved = subprocess.check_output(['llvm-dis-18', bound, '-o', '-'], text=True)
         payloads = re.findall(r'"ebpfos.koperation.payload"="([0-9]+)"', resolved)
-        assert payloads and {int(value) & 0xffffff for value in payloads} == {offset+8}
+        assert payloads and {int(value) & 0xffffff for value in payloads} == {offset, offset+16}
         packaged = work/(label+'-bound.o')
         subprocess.run([codegen, bound, '-o', packaged], check=True)
         from tools.aot.elf import ELF
@@ -1407,7 +1427,7 @@ def qualify_percpu_layout(work):
                             code[at+8:at+12] == b'\x85\x40\0\0'):
                         word = int.from_bytes(code[at:at+8], 'little')
                         emitted.append(((word >> 8) & 15) | ((word >> 16) << 4))
-            assert emitted and {value & 0xffffff for value in emitted} == {offset+8}
+            assert emitted and {value & 0xffffff for value in emitted} == {offset, offset+16}
         # Binding is idempotent, including a retained census input.
         rebound = work/(label+'-rebound.o')
         subprocess.run([codegen, '--type-btf='+str(image), bound, '-o', rebound], check=True)

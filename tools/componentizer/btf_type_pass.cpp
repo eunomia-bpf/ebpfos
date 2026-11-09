@@ -258,7 +258,7 @@ static unsigned restoreNativeInlineFrames(Module &module, ImageTypes &types,
     error.print("native inline template",errs());
     report_fatal_error("cannot read original native inline LLVM bodies");
   }
-  
+
   auto basic=[](DIType *type) -> DIBasicType * {
     SmallPtrSet<DIType *,8> seen;
     while(type && seen.insert(type).second) {
@@ -1137,7 +1137,7 @@ struct NativeSet : PassInfoMixin<NativeSet> {
           auto *type=inputTypes.get(id);return inputTypes.supported ? type : nullptr;
         },true);
     inputDebug.finalize();
-    
+
     outs()<<"{\"native_entries\":"<<imports.size()<<",\"native_bodies\":"<<bodies
           <<",\"native_calls\":"<<calls<<",\"forwarded_user_addresses\":"<<forwardedAddresses
           <<",\"forwarded_scalar_bounds\":"<<forwardedScalars
@@ -1435,7 +1435,18 @@ static bool objectParameterUses(ImageTypes &types,Argument &argument,unsigned po
               !memory || memory->bytes!=8 || !width || width->getZExtValue()!=64 ||
               !offset || !root || root->getName()!="__percpu_area" || !area ||
               !call->isArgOperand(&use) || call->getArgOperandNo(&use)!=1)return false;
-          auto field=types.field(area->type,offset->getZExtValue(),8);
+          // Before image binding, the effect names a source symbol and an
+          // in-object addend. Its pointer-slot type cannot depend on where
+          // that object happens to sit in the Native CPU area.
+          unsigned object=area->type;
+          uint64_t displacement=offset->getZExtValue();
+          if (auto *source=call->getMetadata("ebpfos.koperation.percpu-source"))
+            if (auto *name=dyn_cast<MDString>(source->getOperand(0))) {
+              auto variables=types.image.find(BTF_KIND_VAR,name->getString());
+              object=variables.empty() ? 0:types.image.type(variables.front())->type;
+              displacement=mdconst::extract<ConstantInt>(source->getOperand(1))->getZExtValue();
+            }
+          auto field=types.field(object,displacement,8);
           if (!field || !types.equivalent(types.image.strip(*field,false),
                                          types.image.strip(pointer,false)))return false;
         }
@@ -2255,7 +2266,7 @@ struct TypeRecovery : PassInfoMixin<TypeRecovery> {
     changed |= fieldMemoryOperations!=0;
     if ((recovered || imports) && !module.getModuleFlag("Debug Info Version"))
       module.addModuleFlag(Module::Warning,"Debug Info Version",DEBUG_METADATA_VERSION);
-    
+
     outs()<<json::Value(json::Object{{"prototypes",recovered},{"import_prototypes",imports},{"global_storage_roots",storageRoots},{"pointer_values",values},
         {"integer_pointer_values",integerPointers},{"loop_pointer_values",loopPointers},
         {"field_accesses",fields},{"container_relations",containers},
@@ -2559,7 +2570,7 @@ struct CallTypes : PassInfoMixin<CallTypes> {
     unsigned exchanges=ebpfos::lowerPointerExchangeValues(module);
     unsigned userAddresses=ebpfos::lowerUserAddressValues(module);
     unsigned unused=0,tagged=callParameters(module,types,unused);
-    
+
     outs()<<json::Value(json::Object{{"call_parameters",tagged},{"indexed_object_arguments",indexedObjects},{"unused_pointer_operands",unused},
         {"same_object_pointer_differences",differences},{"fixed_memory_equalities",equalities},
         {"pointer_exchanges",exchanges},{"user_address_copies",userAddresses}})<<'\n';
@@ -2603,7 +2614,7 @@ struct NativeObjectArguments : PassInfoMixin<NativeObjectArguments> {
       changed+=component_link::lowerScalarObjectWriters(module);
       count+=changed;
     } while(changed);
-    
+
     outs()<<json::Value(json::Object{{"native_object_arguments",count},{"restored_native_calls",restored},
         {"required_memory_arguments",required},{"fixed_readonly_arguments",readonly},{"pointer_exchanges",exchanges}})<<'\n';
     // Nullable forwarding may also preserve a pointer selection as control
@@ -2619,7 +2630,7 @@ struct BoundObjectConsumers : PassInfoMixin<BoundObjectConsumers> {
     if(!path)report_fatal_error("bound object consumers require matching-image BTF");
     ImageTypes types(path,module.getDataLayout());
     unsigned count=ebpfos::native_set::forwardBoundObjectConsumers(module,types,path);
-    
+
     outs()<<json::Value(json::Object{{"bound_object_consumers",count}})<<'\n';
     return count ? PreservedAnalyses::none():PreservedAnalyses::all();
   }
@@ -2646,7 +2657,7 @@ struct PublicationArguments : PassInfoMixin<PublicationArguments> {
     unsigned count=component_link::lowerRecordRepresentationReaders(module);
     count+=typedObjectParameters(module,types,true);
     count+=component_link::lowerScalarObjectWriters(module);
-    
+
     outs()<<json::Value(json::Object{{"publication_arguments",count},
         {"forwarded_arguments",forwarded}})<<'\n';
     return PreservedAnalyses::none();
