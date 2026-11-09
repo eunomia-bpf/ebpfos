@@ -51,9 +51,10 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=
              chr(9)+shlex.join([sys.executable,'-c',
                  'from tools.aot.outputs import replace_if_changed; from pathlib import Path; '+
                  'replace_if_changed(Path('+repr(str(pending))+'),Path('+repr(str(frontend))+'))']),
-             str(extracted/'functions-0.tsv')+': '+str(frontend)+' '+str(compiler/'units')+' '+str(definition),
+             str(extracted/'functions-0.tsv')+': '+str(frontend)+' '+str(compiler/'units')+' '+str(definition)+' '+str(inputs/'native-callable-symbols.txt'),
              chr(9)+shlex.join([str(compiler/'units'), '--input', str(frontend),
                  '--out', str(extracted), '--native-pointer-results',
+                 '--native-symbols', str(inputs/'native-callable-symbols.txt'),
                  '--select-function='+','.join(functions)]), '']
     # Reuse the producer's generated pass groups and all dependency edges.
     # Rebase only their candidate input/output prefixes, leaving compiler,

@@ -35,7 +35,7 @@ than a second source of module ownership.
 | Resolve source sections and native placement | [tools/componentizer/sections/pass.cpp](../tools/componentizer/sections/pass.cpp) |
 | Prepare component entry holders and prototypes | [tools/componentizer/component_link/entry_plan.cpp](../tools/componentizer/component_link/entry_plan.cpp) |
 | Find changed-type users for layout migration | [tools/componentizer/migrate/layout_users.cpp](../tools/componentizer/migrate/layout_users.cpp) |
-| Compile proposed C against the current configured build and shared unit make rules | [runtime/link/source_proposal.py](../runtime/link/source_proposal.py); reuses the producer compiler, stage recipes and provider units; proposed members supply private imports, while discovered targets select publication roots. |
+| Compile proposed C against the current configured build and shared unit make rules | [runtime/link/source_proposal.py](../runtime/link/source_proposal.py); reuses the producer compiler, stage recipes and provider units; proposed members supply private imports, private-register callees stay with their source callers, and discovered targets select publication roots. |
 | Package source components for loading | [runtime/link/image.py](../runtime/link/image.py) |
 | Share compiler commands and backend outcomes | [runtime/link/pipeline.py](../runtime/link/pipeline.py) |
 | Open component versions and publish entry links | [runtime/link/component_version.py](../runtime/link/component_version.py) |

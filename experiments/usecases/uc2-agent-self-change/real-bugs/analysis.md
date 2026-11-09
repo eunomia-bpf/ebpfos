@@ -610,3 +610,18 @@ and verified errno separately, and reuses the production verifier diagnostic
 parser for each rejected half. Missing source/packaging and infrastructure
 errors remain distinct. The summarize-only action reads these retained results
 without another compile or KVM load; the raw result still holds the full logs.
+
+Job 134 identifies the shared rb_allocate_cpu_buffer packaging failure as
+an rb_range_meta ABI mismatch. The proposal calls a three-argument fastcc
+body; the original image provider has a four-argument fastcc body after
+Native argument promotion. A same-named optimized provider is not the
+caller's source ABI. Source proposals now pass the existing callable-symbol
+inventory to extraction. In that mode, extraction retains available callees
+with private calling conventions or assembly-register ABI, recursively, along
+with callees absent from Native. Ordinary C-callable boundaries remain imports.
+This closes the private ABI with the originating source body rather than
+removing the packager's mismatch diagnostic or adding a check.
+
+Jobs 137 and 138 completed the refreshed E4/E7 normal-load runs. They do not
+establish scope selection, application gains, or a newly matching compiled
+image; the stored whole-image counts still belong to the older image cohort.

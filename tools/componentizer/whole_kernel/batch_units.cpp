@@ -600,6 +600,9 @@ int main(int argc, char **argv) {
     SmallPtrSet<Function *, 16> seen{&root};
     // A terminating recursion copy is part of this compiler product, not an
     // unavailable Linux import. Keep its real body even for one-root units.
+    // A private register ABI belongs to this source caller even if Native has
+    // the same symbol: another optimization can promote/drop its arguments.
+    // Preserve the matching body before extraction turns it into an import.
     for (size_t n = 0; n < bodies.size(); ++n) {
         materializeBody(*bodies[n]);
         for (Instruction &instruction : instructions(*bodies[n]))
@@ -610,7 +613,10 @@ int main(int argc, char **argv) {
             if (callee && !callee->isDeclaration() && !callee->isIntrinsic() &&
                   (protectedTarget || DirectCallClosure || (callee->isVarArg() && callee->hasExactDefinition()) ||
                    callee->hasFnAttribute(ebpfos::FiniteRecursionBody) ||
-                   (!NativeSymbols.empty() && !nativeSymbols.count(callee->getName().str()))) &&
+                   (!NativeSymbols.empty() &&
+                    (!nativeSymbols.count(callee->getName().str()) ||
+                     callee->getCallingConv() != CallingConv::C ||
+                     callee->hasFnAttribute("ebpfos.asm.register-abi")))) &&
                   seen.insert(callee).second)
                 bodies.push_back(callee);
           }
