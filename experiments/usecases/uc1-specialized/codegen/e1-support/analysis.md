@@ -39,21 +39,21 @@ This shared host is noisy. The export overlapped the first portion of this matri
 
 The common frame export's batch003 again exceeded its existing1200s guest timeout. A live inspection found active loads at sha256_blocks_generic and later crc32_be, with guest PCs in verifier-state cleanup, allocation and symbol lookup. It establishes admission/export work as a setup bottleneck, not a cause of workload runtime. The earlier three completed batches remain usable. Remaining wall time cannot be estimated reliably from the stalled batch; use the existing census export's smaller uniform batches on the unchanged common BPF inputs next, retaining the same kernel, automatic normal/trusted path and timeout. Do not replace missing exports with native fallback or report an incomplete image as whole AOT.
 
-## Current compiled-image replay, 2026-11-08
+## Current compiled-image replay, 2026-11-09
 
-Job 71 ran the six available retained E1 workloads on matching Native and compiled images from the persistent minimal kernel build. The runtime has no policy attached. The producer was job 56 at aff398617d, kernel 8d31d67522; the workload runner was main 6601a3aa29. Image counts are 5988 verified, 70284 trusted and 484 native. The joined export retains five per-object failures (recorded in current-receipt.json); those functions stay native.
+Job 154 ran the six available retained E1 workloads on matching Native and compiled images from the persistent minimal kernel build. The runtime has no policy attached. The producer was job 144 at 9414de8648, kernel 5ee00a44562907f39c3c8594e86da13a26bca78f; the workload runner was main a3a59cd333. Image counts are 6345 verified, 68430 trusted and 468 native, with 74579 replaced sections. The joined export retains seven concrete per-object failures and no empty reasons (full receipt in current-receipt.json); those functions stay native. Serialized jobs 153 and 154 used the same locked tree without an intervening image build. The immutable counts and export receipt copied by job 153 identify the cohort, rather than the tree's later state.
 
-Five alternating boot pairs produced 30 matching workload outputs and 60 nonempty timings in 39.044 seconds of function-check time. Existing workload result/identity checks were unchanged. BusyBox wall/user/system measurements retain their 0.01-second source resolution; conversion to nanoseconds does not increase precision. The extractor retains zero-clock samples, reports ratios with a zero Native denominator as undefined, and counts those cells explicitly; paired faster/slower counts still compare the original values. The five low-level cases use their existing elapsed nanosecond clock and operation counts.
+Five alternating boot pairs produced 30 matching workload outputs and 60 nonempty timings in 38.497 seconds of function-check time. Existing workload result/identity checks were unchanged. BusyBox wall/user/system measurements retain their 0.01-second source resolution; conversion to nanoseconds does not increase precision. The extractor retains zero-clock samples, reports ratios with a zero Native denominator as undefined, and counts those cells explicitly; paired faster/slower counts still compare the original values. BusyBox system time has two such undefined pairs and three defined ratios (median 3.0); its group medians are 0.02 s Native and 0.06 s compiled. The five low-level cases use their existing elapsed nanosecond clock and operation counts.
 
 | Workload / primary metric | Paired compiled/Native median | Range | Compiled slower pairs |
 |---|---:|---:|---:|
-| busybox-batch256 / wall | 1.2609 | [1.2000, 1.8750] | 5/5 |
-| file-read / latency | 1.1745 | [1.0077, 1.3251] | 5/5 |
-| file-stat / latency | 1.1265 | [1.0346, 1.1275] | 5/5 |
-| file-write / latency | 1.0242 | [1.0203, 1.1430] | 5/5 |
-| fork-syscall-cost / latency | 1.7407 | [1.4115, 2.1234] | 5/5 |
-| syscall-cost / latency | 1.0351 | [0.8190, 1.2080] | 3/5 |
+| busybox-batch256 / wall | 1.6471 | [0.9259, 2.0588] | 4/5 |
+| file-read / latency | 1.1822 | [1.1045, 1.1874] | 5/5 |
+| file-stat / latency | 1.1378 | [1.0589, 1.1397] | 5/5 |
+| file-write / latency | 1.1237 | [1.0115, 1.2742] | 5/5 |
+| fork-syscall-cost / latency | 2.1081 | [1.3712, 2.8187] | 5/5 |
+| syscall-cost / latency | 1.0607 | [0.9397, 1.2114] | 4/5 |
 
-current-results.csv contains every sample; current-summary.csv contains group statistics; current-paired.csv contains paired ratios. The exact workload configuration is experiments/aot/liveaot/current-rungs/phobos.json (performance). Raw data is /workspaces/store/trees/edit-loop-native/raw/e1-current-timed-20261108.
+current-results.csv contains all 80 metric samples; current-summary.csv contains group statistics; current-paired.csv contains paired ratios and undefined-pair counts. Job 157 extracted these tables from the retained job 154 raw data, after the zero-denominator repair in 2ba06ff5bb. The exact workload configuration is experiments/aot/liveaot/current-rungs/phobos.json (performance). Raw data is /workspaces/store/trees/edit-loop-native/raw/e1-current-timed-20261109/aot/performance.
 
 This replay establishes the current Native/compiled performance baseline, with shared-host spread. It does not rerun the historical stock/support-native comparison above: those two control images and the two lmbench binaries are unavailable here. It does not isolate support-feature overhead, identify which tier ran each workload path, or establish a specialization speedup. The historical CSVs remain the original stock/support cohort.
