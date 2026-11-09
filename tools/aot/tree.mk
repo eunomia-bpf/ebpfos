@@ -180,9 +180,9 @@ components-discovery-control: native tools
 	  --kernel-image=$(IN)/native.bzImage --guest-results=$(RAW)/component-discovery-$$(date -u +%Y%m%dT%H%M%SZ) \
 	  runtime/tests/test_minimal_components_kvm.py::test_private_callback_holders
 
-# Reuse the image's discovered membership and retained Source units; no relower.
+# Match retained Source units to this Native configuration through make.
 .PHONY: components-prepare
-components-prepare:
+components-prepare: units
 	$(PYTHON) experiments/usecases/component-composition/prepare.py --tree $(T)
 
 # A fresh verifier census reuses the existing lowered corpus. Only Native and

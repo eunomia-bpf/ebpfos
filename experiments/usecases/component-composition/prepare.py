@@ -1,4 +1,4 @@
-"""Prepare an image-derived filesystem component through the shared compiler."""
+"""Prepare a filesystem component after make updates this tree's Source units."""
 import argparse
 import json
 from pathlib import Path

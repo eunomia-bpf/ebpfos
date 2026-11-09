@@ -164,3 +164,14 @@ private-holder/table/syscall control runs before the full image catalog.
 The earlier catalog OOM is recorded in the infrastructure incident ledger,
 `incident-logs/2026-11-03-ebpfos-catalog-memory-pressure.md`; it does not supply
 a measured peak for this implementation.
+
+## Matching configuration and Source
+
+Enabling the requested loop device and page-table views changes the Native
+configuration. Its earlier retained Source products cannot be assumed to
+represent that new image. `components-prepare` therefore depends on the
+existing `units` target: make updates affected units in the same persistent
+tree before component packaging. The discovery and focused controls precede
+that target in the queued job, so an expensive Source update begins only
+after those focused results. No output is deleted or fresh build tree created.
+The Native-only catalog command still does not require Source relowering.
