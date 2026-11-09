@@ -36,7 +36,7 @@ inline bool inspectSimplifiedNativeBody(llvm::Function &source,Inspect inspect) 
   PassBuilder builder;builder.registerModuleAnalyses(modules);builder.registerCGSCCAnalyses(calls);
   builder.registerFunctionAnalyses(functions);builder.registerLoopAnalyses(loops);
   builder.crossRegisterProxies(loops,functions,calls,modules);FunctionPassManager passes;
-  if (auto error=builder.parsePassPipeline(passes,"sroa,mem2reg,instcombine,simplifycfg,dce")) consumeError(std::move(error));
+  if (auto error=builder.parsePassPipeline(passes,"sroa,mem2reg,instcombine<no-verify-fixpoint>,simplifycfg,dce")) consumeError(std::move(error));
   else {passes.run(*copy,functions);result=inspect(*copy);}
  }
  copy->eraseFromParent();return result;
