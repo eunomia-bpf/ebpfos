@@ -511,3 +511,26 @@ returning from a deeper frame. That ancestor remains alive; the current
 blanket stack-pointer return refusal loses this existing lifetime fact. Any
 candidate relaxation must still reject the exiting frame's own address and
 retain bounds, reference and callback-result rules.
+
+
+### Live ancestor-frame result precision candidate
+
+The next rule uses the existing stack pointer's frameno. On a normal callee
+return, only a strictly older frame survives; pointers to the exiting frame
+or any non-ancestor retain the existing refusal. An actual pointer to an older
+frame returns unchanged, with its offset, bounds, alias identity and lifetime
+origin. No formal return type supplies a pointer capability. Callback scalar
+result restrictions, reference accounting and ordinary stack access rules
+remain in their existing paths. This addresses the three actual ancestor
+return barriers in the current census rather than admitting native effects.
+
+Three normal-load controls add direct return of a caller-owned pointer,
+return of a callee-owned pointer (must reject at return), and return through
+two nested callees to the still-live grandparent frame. They use a real spill
+and dereference the returned pointer only in the two safe controls. The same
+focused guest test retains the prior twelve obligations. Whole-corpus gain
+and regression comparison against job 133 remain pending.
+
+Coordinator sentence if admitted: "A callee may return an existing stack
+pointer only to a strictly older live verifier frame, preserving its actual
+state; an address of the exiting frame remains forbidden."

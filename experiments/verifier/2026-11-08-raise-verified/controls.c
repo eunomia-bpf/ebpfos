@@ -8,7 +8,12 @@
 #if CASE >= 6
 NOINLINE long read_word(volatile long *raw)
 {
-#if CASE == 7
+#if CASE == 12 || CASE == 14
+	return *raw;
+#elif CASE == 13
+	volatile long local = *raw;
+	return (long)&local;
+#elif CASE == 7
 	*raw = 7;
 	return 0;
 #else
@@ -32,8 +37,12 @@ NOINLINE long read_word(long raw)
 #endif
 }
 #endif
-#if CASE == 5
+#if CASE == 5 || CASE == 14
+#if CASE == 14
+NOINLINE long nested_word(volatile long *raw)
+#else
 NOINLINE long nested_word(long raw)
+#endif
 {
 	return read_word(raw);
 }
@@ -48,7 +57,14 @@ NOINLINE unsigned long probe_index(volatile long *raw, unsigned long n)
 SEC("syscall") int context_control(void *context)
 {
 	volatile long value = 7;
-#if CASE >= 10
+#if CASE >= 12
+	long volatile alias = (long)&value;
+#if CASE == 14
+	return *(volatile long *)nested_word(&alias);
+#else
+	return *(volatile long *)read_word(&alias);
+#endif
+#elif CASE >= 10
 	long volatile alias = (long)&value;
 #if CASE == 10
 	volatile unsigned char bytes[8] = {};
