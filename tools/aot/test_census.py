@@ -1330,7 +1330,7 @@ def qualify_percpu_layout(work):
     images = []
     for label, offset in (('before', 0), ('after', 384)):
         data = library.btf__new_empty()
-        word = library.btf__add_int(data, b'long unsigned int', 8, 0)
+        word = library.btf__add_int(data, b'unsigned long', 8, 0)
         index = library.btf__add_int(data, b'int', 4, 1)
         array = library.btf__add_array(data, index, word, 4)
         void_pointer = library.btf__add_ptr(data, 0)
@@ -1379,7 +1379,21 @@ def qualify_percpu_layout(work):
         assert payloads and {int(value) & 0xffffff for value in payloads} == {offset+8}
         packaged = work/(label+'-bound.o')
         subprocess.run([codegen, bound, '-o', packaged], check=True)
-        assert transient.is_file() and packaged.is_file()
+        from tools.aot.elf import ELF
+        # Read the emitted descriptor instructions, including the transient
+        # source-unit route, so an IR-only binding cannot satisfy this control.
+        for obj in (transient, packaged):
+            emitted = []
+            for section in ELF(obj, machine=247).sections:
+                if not section.header[2] & 4:
+                    continue
+                code = section.data
+                for at in range(0, len(code)-15, 8):
+                    if (code[at] == 0xb7 and code[at+1] & 0xf0 == 0x30 and
+                            code[at+8:at+12] == b'\x85\x40\0\0'):
+                        word = int.from_bytes(code[at:at+8], 'little')
+                        emitted.append(((word >> 8) & 15) | ((word >> 16) << 4))
+            assert emitted and {value & 0xffffff for value in emitted} == {offset+8}
         # Binding is idempotent, including a retained census input.
         rebound = work/(label+'-rebound.o')
         subprocess.run([codegen, '--type-btf='+str(image), bound, '-o', rebound], check=True)
