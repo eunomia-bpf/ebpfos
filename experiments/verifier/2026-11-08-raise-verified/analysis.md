@@ -178,3 +178,37 @@ attempt. Successful entries still run once with the statistics-only log. The
 CSV records whether the diagnostic replay exhausted the log buffer. This
 recovers PCs and register/spill state for selecting a precision rule; it is
 not diagnostic continuation and it cannot turn a refusal into acceptance.
+
+
+## Caller-context precision rule under evaluation
+
+The instruction-tail replay (job 91, parent `73ab76aa0f`, unchanged kernel)
+reproduced exactly 5,348 accepted entries / 5,833 bodies, with no accepted-set
+regression on all 21,217 entries. Refined first diagnostics now put 5,283
+marker-free entries / 9,565 bodies in pointer provenance. Classification can
+change when an instruction tail distinguishes a preliminary note from the
+actual failure; accepted/rejected first-attempt verdicts are unchanged.
+
+47 marker-free entry programs first fail with an actual stack pointer passed
+to a global subprogram whose independent BTF interface expects a typed object.
+The caller has initialized the object and holds its real pointer/spill facts.
+An interface mismatch need not end the proof: instead of using a global
+summary, the proposed generic rule runs the existing static/caller-context
+body verification with those actual facts. All body accesses, actual callee
+results, native effects, reference handling, recursion checks, lock/sleep
+restrictions and combined stack bounds still use the existing paths. No
+formal type creates a capability. This does not promise 47 admissions;
+successor barriers must still pass the full census.
+
+Six normal-load controls cover a real stack argument, a spilled/reloaded alias,
+an out-of-bounds read, an integer address with no pointer fact, a callee's actual
+write into caller storage, and a nested global call. The two unsafe controls
+are load-only. These tests use the existing production exporter, with trusted
+retry and JIT object export disabled. Actual KVM results and whole-corpus gain
+remain pending until the queued proof finishes.
+
+Coordinator sentence to record if the whole-corpus result admits the rule:
+"When a caller does not satisfy a global subprogram's abstract argument
+contract, that call may be verified in its actual caller register and stack
+state instead of using an independent summary; all ordinary body, resource,
+recursion and stack checks still apply."

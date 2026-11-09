@@ -493,7 +493,7 @@ static int load_object_attempt(struct object *object)
  object->log[0] = 0;
  object->load_error = rc = bpf_object__load(object->bpf);
  if (rc) return rc;
- if (object->loading && object->loading->automatic) {
+ if (object->loading && (object->loading->automatic || verification_only)) {
   free(object->loading->verification);
   object->loading->verification = strdup(object->log);
   if (!object->loading->verification) return -ENOMEM;

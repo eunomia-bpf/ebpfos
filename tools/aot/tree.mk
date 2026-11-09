@@ -174,6 +174,14 @@ verified-census: native
 	  --baseline-manifest $(IN)/export/manifest.json \
 	  $(if $(PREVIOUS_CENSUS),--previous-census $(PREVIOUS_CENSUS))
 
+# Focused real-verifier controls share this tree's Native guest and loader.
+.PHONY: verified-controls
+verified-controls: native $(IN)/exporter/image_export
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest tools/aot/test_export.py --guest \
+	  --kernel-image $(IN)/native.bzImage \
+	  --guest-results $(RAW)/verified-controls-$$(date -u +%Y%m%dT%H%M%SZ) \
+	  -k global_argument_context -q
+
 $(IN)/inventory.stamp: $(IN)/source-modules.json $(IN)/linked-ir.bc $(C)/split
 	$(PYTHON) -m tools.aot.tree inventory --tree $(T)
 	touch $@

@@ -385,3 +385,16 @@ def test_export_cli_forwards_inputs_to_shared_guest_transport(tmp_path, monkeypa
         entry['verifier'] = {}
     (options.run/'verdicts.json').write_text(json.dumps(selected['state']))
     assert export.reload_plan(files, options)['pending'] == list(range(5))
+
+
+@pytest.mark.guest
+def test_global_argument_context(request):
+    """Prove actual stack aliases and reject invalid addresses on the real verifier."""
+    import sys
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[2]
+    image = request.config.getoption('--kernel-image')
+    output = request.config.getoption('--guest-results')
+    assert image is not None and output is not None
+    subprocess.run([sys.executable, str(root/'experiments/verifier/2026-11-08-raise-verified/controls.py'),
+                    '--tree', str(image.resolve().parent.parent), '--output', str(output.resolve())], check=True)
