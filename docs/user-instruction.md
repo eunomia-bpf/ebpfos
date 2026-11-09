@@ -1761,3 +1761,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-09 10:56Z (on the will disk incident): "能重新构建出来的一定要留着吗? 你想想?"
 
 - 2026-11-09 10:56Z (on the will disk incident): "或者你看看功能实验做了没? 要不要先做?"
+
+- 2026-11-09 10:58Z (relayed from the ModelOS assistant session): "我感觉这个 audit 看起来效果不错? 通知 kprog 和 ebpfos 的两个 assistant 也去setup一个类似的自由的 audit, 附带我的原话"; ModelOS requirement quoted with it: "这些也需要让你的 sub agent 每 6 小时审核一次, 每次审核 agent 应该从固定的提示词和一些 high level 的, 和当前项目进展无关的角度出发, 看看有没有一些类似的绕弯路的事情, 让它自己去探索和发现"
