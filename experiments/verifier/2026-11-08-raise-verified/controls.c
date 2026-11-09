@@ -48,7 +48,15 @@ NOINLINE unsigned long probe_index(volatile long *raw, unsigned long n)
 SEC("syscall") int context_control(void *context)
 {
 	volatile long value = 7;
-#if CASE >= 8
+#if CASE >= 10
+	long volatile alias = (long)&value;
+#if CASE == 10
+	volatile unsigned char bytes[8] = {};
+	return bytes[(unsigned long)alias & 7];
+#else
+	return *(volatile unsigned char *)((unsigned long)alias & 4095);
+#endif
+#elif CASE >= 8
 	volatile unsigned char bytes[8] = {};
 	long volatile alias = (long)&value;
 	unsigned long n = ((unsigned long (*)(void))5)();

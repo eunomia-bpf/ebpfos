@@ -433,3 +433,25 @@ can be a bounded scalar without being a dereferenceable pointer. The existing
 privileged allow_ptr_leaks policy already permits address disclosure; the
 next candidate will preserve that policy and ordinary scalar bounds while
 withholding every pointer capability from the masked result.
+
+
+### Immediate address-mask scalar precision candidate
+
+For an ALU64 AND with a nonnegative immediate on the existing allow_ptr_leaks
+path, forget the destination pointer state and run the existing scalar AND
+transfer function. The actual output bits are a subset of the mask, regardless
+of the unknown absolute address. No base address, offset, pointee, reference,
+nullability, lifetime, write authority or alias identity is inherited by the
+result. Other copies of the original pointer keep their own existing state.
+The policy that prohibits address disclosure for unprivileged programs stays
+unchanged, as do all direct dereference rules. Other pointer ALU operations
+and negative masks retain their old behavior. No formal BTF type supplies a
+capability, and no native effect is omitted.
+
+The same focused KVM test now includes an actual spilled stack address masked
+to 0..7 and used as an index into eight allocated stack bytes (must pass),
+and an address masked to 0..4095 then directly dereferenced (must reject as a
+scalar). They check scalar range recovery and absence of pointer capability.
+All ten earlier verdict obligations remain. Whole-corpus gain and regressions
+will be compared with job 126, while retaining its 63 losses relative to job
+105 as reported binding obligations rather than erasing them from history.
