@@ -47,9 +47,14 @@ NOINLINE unsigned long probe_index(volatile long *raw, unsigned long n)
 #endif
 #if CASE >= 12
 /* CO-RE supplies actual Native offsets; the helper supplies the capability. */
+struct hlist_node {
+	struct hlist_node *next;
+	struct hlist_node **pprev;
+};
 struct task_struct {
 	unsigned int __state, saved_state;
 	void *stack;
+	struct hlist_node pid_links[4];
 } __attribute__((preserve_access_index));
 #endif
 SEC("syscall") int context_control(void *context)
@@ -57,12 +62,23 @@ SEC("syscall") int context_control(void *context)
 	volatile long value = 7;
 #if CASE >= 12
 	struct task_struct *task = ((struct task_struct *(*)(void))158)();
-#if CASE == 12
+#if CASE >= 14
+	struct hlist_node *links = __builtin_preserve_access_index(&task->pid_links[0]);
+	unsigned long n = ((unsigned long (*)(void))5)();
+	struct hlist_node *next = links[n & (CASE == 15 ? 7 : 3)].next;
+#if CASE == 16
+	return next->next != 0;
+#else
+	return next != 0;
+#endif
+#elif CASE == 12
 	void *address = __builtin_preserve_access_index(&task->__state);
 #else
 	void *address = __builtin_preserve_access_index(&task->saved_state);
 #endif
+#if CASE < 14
 	return *(volatile unsigned long *)address;
+#endif
 #elif CASE >= 10
 	long volatile alias = (long)&value;
 #if CASE == 10

@@ -718,3 +718,44 @@ a formal type would waive the required guarantee, so those subcases stay
 refused. The next recoverable offset class includes bounded reads within
 fixed BTF arrays; the current constant-offset path forgets the common
 element layout even when every possible index is within that same array.
+
+
+### Fixed-array read projection candidate
+
+The next generic rule recovers a common element layout for a bounded variable
+BTF read. It applies to a fixed array member of the actual root struct, with
+a power-of-two element size and tnum-known low bits. The actual bytecode's
+minimum and maximum must keep the entire access inside the same array and
+the fixed within-element access inside one element. Only then does the
+existing BTF walk inspect the corresponding first-element offset. The real
+load instruction and source register are unchanged. This does not enumerate
+indices, impose a new verifier budget or create any rejection path. Other
+reads and every write retain their old behavior. Allocated special objects
+retain their old access path.
+
+All ordinary pointer-field typing, nullability, read-only/address-space/RCU
+flags and untrusted probe handling remain downstream. Dynamic scalar reads
+receive no field value-range refinement from the representative element;
+the range hook receives the original variable source and original access
+offset. BTF supplies a repeated physical element layout, while the existing
+helper/actual register supplies the object's capability. A formal parameter
+type or unchecked native result supplies neither.
+
+Three new controls use the actual get_current_task_btf helper and CO-RE
+location of the fixed task pid_links array. A time-helper-derived index
+masked to the actual four elements reads a pointer field and must verify.
+A wider index escaping the array must reject at the offset proof. A valid
+index followed by dereferencing the nullable element field without a NULL
+test must reject as nullable. Their actual compiler output retains both
+helper calls, the variable shift/add and pointer-field loads. The existing
+fourteen obligations remain, in the same focused guest test. Host tests:
+12 passed, one guest test deselected. Whole-image gain is pending.
+
+The current marker-free offset class has 218 entries / 467 bodies; many
+represent unknown dynamic extents and will remain refused. This rule claims
+no predicted admission count and cannot assume an array extent beyond BTF.
+
+Coordinator sentence if accepted: "A bounded variable read within one fixed
+BTF array may use the common element layout when bytecode proves a fixed
+within-element offset; ordinary loaded-value, nullability, address-space,
+lifetime and probe rules remain unchanged."
