@@ -1,11 +1,37 @@
-"""Batch read compiled corpus; outputs stay outside its input tree."""
+"""Batch read compiled corpus and original/changed modules, with offline reports."""
 import argparse
 import collections
 import json
 from pathlib import Path
+import resource
 import subprocess
+import time
 
 ROOT = Path(__file__).resolve().parent.parent
+CHECKS=("typed_pointer_stores","write_authority","global_contracts",
+        "data_koperations","control_state_koperations")
+
+def subjects(corpus,baseline,pairs):
+    if pairs:
+        for pair in sorted((corpus/"real-fixes").iterdir()):
+            if not pair.is_dir():
+                continue
+            before=sorted((pair/"current-admission").glob("old-*/source.bc"))
+            after=sorted((pair/"current-admission").glob("new-*/source.bc"))
+            if not before or not after:
+                yield pair.relative_to(corpus),None,None
+            else:
+                for old in before:
+                    for new in after:
+                        label=pair.relative_to(corpus)/(old.parent.name+"--"+new.parent.name)
+                        yield label,new,old
+        return
+    units=sorted((corpus/"native-units").rglob("*.preopt.bc"))
+    if not units:
+        units=sorted(corpus.rglob("*.bc"))
+    for unit in units:
+        before=baseline/unit.relative_to(corpus) if baseline else None
+        yield unit.relative_to(corpus),unit,before if before and before.exists() else None
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -13,44 +39,51 @@ def main():
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--binary",type=Path,default=ROOT/".build/verifier/offline")
     p.add_argument("--baseline",type=Path)
+    p.add_argument("--pairs",action="store_true",help="discover all retained original/changed compiled pairs")
     args=p.parse_args()
     corpus=args.corpus.resolve()
     out=args.out.resolve()
     if out==corpus or corpus in out.parents:
         p.error("reports must be outside the corpus")
     out.mkdir(parents=True,exist_ok=True)
-    # Native source units are the compiled source-level safety subjects. The
-    # existing analyzer resolves source types; it does not certify BPF/JIT bytes.
-    units=sorted((corpus/"native-units").rglob("*.preopt.bc"))
-    if not units:
-        units=sorted(corpus.rglob("*.bc"))
     counters=collections.Counter()
     failures=[]
+    unavailable=[]
+    units=0
+    started=time.monotonic()
     with (out/"functions.jsonl").open("w") as reports:
-        for unit in units:
-            destination=out/"units"/unit.relative_to(corpus).with_suffix(".jsonl")
+        for label,unit,before in subjects(corpus,args.baseline.resolve() if args.baseline else None,args.pairs):
+            units+=1
+            if unit is None:
+                unavailable.append(str(label))
+                continue
+            destination=out/"units"/label.with_suffix(".jsonl")
             destination.parent.mkdir(parents=True,exist_ok=True)
             command=[str(args.binary.resolve()),"--input",str(unit),"--output",str(destination)]
-            if args.baseline:
-                before=args.baseline.resolve()/unit.relative_to(corpus)
-                if before.exists():command += ["--original",str(before)]
-            print(json.dumps(dict(input=str(unit))),flush=True)
+            if before:command += ["--original",str(before)]
+            print(json.dumps(dict(input=str(unit),original=str(before) if before else None)),flush=True)
+            begin=time.monotonic()
             result=subprocess.run(command,capture_output=True,text=True)
             destination.with_suffix(".log").write_text(result.stderr)
             if result.returncode:
-                failures.append(dict(input=str(unit),returncode=result.returncode,stderr=result.stderr))
-                print(json.dumps(failures[-1]),flush=True)
+                failure=dict(input=str(unit),returncode=result.returncode,stderr=result.stderr)
+                failures.append(failure)
+                print(json.dumps(failure),flush=True)
                 continue
             for line in destination.read_text().splitlines():
                 row=json.loads(line)
-                row["unit"]=str(unit.relative_to(corpus))
+                row["unit"]=str(label)
+                row["input"]=str(unit)
+                row["original"]=str(before) if before else None
                 reports.write(json.dumps(row,sort_keys=True)+"\n")
                 counters["function_rows"]+=1
-                for check in ("typed_pointer_stores","write_authority","global_contracts",
-                              "data_koperations","control_state_koperations"):
+                for check in CHECKS:
                     counters[check+":"+row[check]["status"]]+=1
                 counters["relative_effects:"+row["relative_effects"]["reason"]]+=1
-    summary=dict(corpus=str(corpus),units=len(units),failures=failures,counts=dict(counters),
+            print(json.dumps(dict(completed=str(label),seconds=time.monotonic()-begin)),flush=True)
+    summary=dict(corpus=str(corpus),units=units,unavailable=unavailable,failures=failures,
+                 counts=dict(counters),seconds=time.monotonic()-started,
+                 max_child_rss_kib=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,
                  scope="source-IR diagnostic rows; not pipeline coverage or kernel admission")
     (out/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
     print(json.dumps(summary,sort_keys=True))

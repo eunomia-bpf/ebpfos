@@ -150,11 +150,31 @@ static json::Object analyze(Function &function,Module *original) {
       }
       if(target && target->isIntrinsic())continue;
       if(!target){calls.add("unresolved",index,"indirect_target_contract_unclosed");continue;}
-      bool unresolved=false;
+      bool unresolved=false,violated=false;
+      reader.memorySite=call;
       if(target->isInterposable())unresolved=true;
       for(unsigned a=0;a<call->arg_size() && a<target->arg_size();++a) {
         auto *value=call->getArgOperand(a);
+        if(target->hasParamAttribute(a,Attribute::NoUndef) &&
+           !isGuaranteedNotToBeUndefOrPoison(value,nullptr,call,&dominance)) {
+          if(isa<UndefValue>(value) || isa<PoisonValue>(value))violated=true;
+          else unresolved=true;
+        }
         if(!value->getType()->isPointerTy())continue;
+        DIType *expected=nullptr;
+        if(auto *debug=target->getSubprogram();debug && debug->getType() &&
+           debug->getType()->getTypeArray().size()>a+1) {
+          auto *declared=dyn_cast_or_null<DIDerivedType>(
+            storageType(debug->getType()->getTypeArray()[a+1]));
+          if(declared && declared->getTag()==dwarf::DW_TAG_pointer_type)
+            expected=storageType(declared->getBaseType());
+        }
+        auto *actual=sourceType(reader,value);
+        if(!isa<ConstantPointerNull>(value)) {
+          if(!expected || !actual)unresolved=true;
+          else if(typeKey(expected)!=typeKey(actual))violated=true;
+        }
+        if(isa<ConstantPointerNull>(value) && target->hasParamAttribute(a,Attribute::NonNull))violated=true;
         if(target->hasParamAttribute(a,Attribute::NonNull) &&
            !isKnownNonZero(value,function.getParent()->getDataLayout(),0,nullptr,call,&dominance))unresolved=true;
         if(auto align=target->getParamAlign(a))
@@ -167,8 +187,8 @@ static json::Object analyze(Function &function,Module *original) {
       }
       bool signature=call->getFunctionType()==target->getFunctionType() &&
         call->getCallingConv()==target->getCallingConv();
-      calls.add(!signature?"violated":unresolved?"unresolved":"checked",index,
-        !signature?"global_call_signature_or_convention_differs":
+      calls.add(!signature || violated?"violated":unresolved?"unresolved":"checked",index,
+        !signature || violated?"global_call_signature_pointee_or_precondition_differs":
         unresolved?"global_call_precondition_or_binding_unproved":
         "direct_ir_contract_satisfied_callee_postconditions_assumed");
     }
@@ -198,6 +218,17 @@ int main(int argc,char **argv) {
   for(auto &function:*module)if(!function.isDeclaration()) {
     if(Trace)errs()<<"BEGIN "<<function.getName()<<"\n";
     output<<json::Value(analyze(function,old.get()))<<'\n';
+    output.flush();
+  }
+  if(old)for(auto &function:*old)if(!function.isDeclaration()) {
+    auto *current=module->getFunction(function.getName());
+    if(current && !current->isDeclaration())continue;
+    Findings empty;
+    auto row=analyze(function,nullptr);
+    row["function_state"]="original-definition-removed";
+    row["relative_effects"]=json::Object{{"allowed",false},{"checkable",!function.hasLocalLinkage()},
+      {"reason",function.hasLocalLinkage()?"removed_internal_definition_needs_closure":"original_export_removed"}};
+    output<<json::Value(std::move(row))<<'\n';
     output.flush();
   }
   return 0;

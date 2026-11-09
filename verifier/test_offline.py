@@ -73,6 +73,17 @@ def main():
     assert same["bulk"]["data_koperations"]["unresolved"]>0
     assert same["atomic"]["data_koperations"]["unresolved"]>0
     rows.append(dict(case="missing-evidence-never-passes",passed=True))
+    mismatch=SOURCE + """
+__attribute__((noinline)) void typed_target(struct item *p) { p->value++; }
+void typed_caller(struct other *p) { typed_target((struct item *)p); }
+"""
+    mismatch_rows=scan("global-pointee",module("global-pointee",mismatch),None)
+    assert mismatch_rows["typed_caller"]["global_contracts"]["violated"]>0, mismatch_rows["typed_caller"]
+    rows.append(dict(case="global-source-pointee-contract",passed=True))
+    removed=scan("removed-export",module("removed-export",SOURCE.replace(
+        "unsigned pure(unsigned x)", "unsigned changed_export(unsigned x)")))
+    assert removed["pure"]["relative_effects"]["reason"]=="original_export_removed", removed["pure"]
+    rows.append(dict(case="removed-global-export",passed=True))
     graph = "\n".join("struct record%d;" % i for i in range(16))
     graph += "\n" + "\n".join(
         "struct record%d { struct record%d *left, *right; };" % (i,(i+1)%16)
