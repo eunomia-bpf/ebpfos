@@ -87,13 +87,15 @@ its upstream make tree; its configured timerfd helper is disabled only when
 the target kernel lacks that syscall, as in the original E4 guest build.
 No compiler products are deleted to rebuild them.
 
-The policy remains handwritten in policy.c. A C preprocessor harness includes
-the producer's original translation unit under a private name, then includes
-that policy, preserving its existing helpers and types without Python source
-body replacement. The shared source adapter now uses Clang dependency files
-for all included headers/policy inputs and keeps byte-identical frontend IR's
-mtime. A policy edit therefore reaches make without relying on an unchanged
-wrapper file. No verifier, compiler or runtime admission rule is added.
+The policy remains handwritten in policy.c. Its C wrapper includes the
+original pagemap and mm/internal.h declarations, followed by the policy.
+Job 89 built the workload assets but stopped in the former wrapper before
+policy compilation: renaming page_cache_sync_ra while including readahead.c
+also changed tokens during the repeated tracepoint macro expansion. The
+wrapper now compiles only the policy definition and its original declarations;
+it does not rename or duplicate the original translation unit. The shared
+source adapter uses Clang dependency files for included headers/policy inputs
+and keeps byte-identical frontend IR's mtime. No admission rule is added.
 
 Submit run.py --tree TREE --run current-preparation prepare under flock
 TREE/.lock through the existing queue. This stage establishes no admission,

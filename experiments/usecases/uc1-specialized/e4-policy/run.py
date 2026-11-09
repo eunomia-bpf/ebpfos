@@ -24,11 +24,10 @@ def package():
     from tools.aot.outputs import write_if_changed
     from runtime.link.image import prepare
     output=TREE/'inputs/usecases/e4';output.mkdir(parents=True,exist_ok=True)
-    # The C frontend supplies the original TU's private helpers/types. The
-    # handwritten policy stays in its one source file; no C body is rewritten.
-    wrapper=chr(10).join(['#define page_cache_sync_ra e4_original_page_cache_sync_ra',
-        '#include "'+str(TREE/'kernel/mm/readahead.c')+'"',
-        '#undef page_cache_sync_ra', '#include "'+str(HERE/'policy.c')+'"', ''])
+    # Compile the policy as its own C definition with the original header
+    # declarations. Renaming a whole TU also renames tracepoint macro tokens.
+    wrapper=chr(10).join(['#include <linux/pagemap.h>',
+        '#include "internal.h"', '#include "'+str(HERE/'policy.c')+'"', ''])
     source=output/'source.c';write_if_changed(source,wrapper)
     entries=compile_proposal(TREE,Path('mm/.readahead.o.cmd'),['page_cache_sync_ra'],output,source=source)
     prepare(entries,output/'package')
