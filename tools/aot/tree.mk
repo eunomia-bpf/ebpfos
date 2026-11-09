@@ -158,6 +158,12 @@ $(IN)/export/manifest.json: $(IN)/prepared/pools.json $(IN)/exporter/image_expor
 	  || test -f $@
 	touch $@
 
+# Component discovery reads the same Native/source modules and retained
+# optimizer inputs. It neither relowers Source nor loads any BPF programs.
+.PHONY: components
+components: native tools
+	$(PYTHON) -m tools.aot.tree components --tree $(T)
+
 # A fresh verifier census reuses the existing lowered corpus. Only Native and
 # changed native BTF bindings can precede it; the units target is never run.
 .PHONY: verified-census

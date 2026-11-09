@@ -78,6 +78,23 @@ def roles(tree):
                     *[arg for module in listed[1:] for arg in ('--source-module', module)]], check=True)
 
 
+def components(tree):
+    """Discover image-derived component closures using the Native producer inputs."""
+    from runtime.link.components import Components
+    listed = modules(tree)
+    for name, task_view in [('components', False), ('components-view', True)]:
+        out = tree/'inputs'/name
+        catalog = Components.discover(listed[0], tree/'inputs/native.vmlinux',
+            work=out, reader=tree/'compiler/link-units', source_modules=listed[1:],
+            remarks=['--inline-inputs', tree/'inputs/link.json'],
+            after_initmem=True, task_view=task_view)
+        catalog.report(out)
+        print(json.dumps(dict(catalog=str(out/'catalog.json.gz'),
+                              binding_scope=catalog.catalog['binding_scope'],
+                              coverage=catalog.coverage())), flush=True)
+        del catalog
+
+
 def callable_symbols(tree):
     """Native functions a unit may call: every native symbol except bodies private to their holders."""
     raw = tree/'raw'
@@ -173,7 +190,7 @@ def config(tree, kernel, rung):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('step', choices=['sync', 'roles', 'callable', 'inventory', 'percpu-layout', 'recipe', 'config'])
+    parser.add_argument('step', choices=['sync', 'roles', 'callable', 'inventory', 'percpu-layout', 'recipe', 'config', 'components'])
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--kernel', type=Path, default=ROOT/'kernel')
     parser.add_argument('--rung', default='01-minimal')
@@ -189,7 +206,7 @@ def main():
         recipe(tree, args.rung, args.jobs, args.workload)
     else:
         {'roles': roles, 'callable': callable_symbols, 'inventory': inventory,
-         'percpu-layout': percpu_layout}[args.step](tree)
+         'percpu-layout': percpu_layout, 'components': components}[args.step](tree)
 
 
 if __name__ == '__main__':

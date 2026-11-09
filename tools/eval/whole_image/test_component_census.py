@@ -165,12 +165,34 @@ def test_trusted_is_a_real_successful_load_and_shared_copies_keep_their_tiers():
     assert failed_member('unsupported instruction calling @private()', ['a', 'private']) is None
 
 
-def test_inlined_member_follows_its_containing_component_load():
+def test_inlined_member_follows_its_containing_component_load(tmp_path):
     result = load_verdict(dict(members=['entry', 'inlined']),
                           dict(rc=0, resident_functions=['entry']), None)
     assert result['tier'] == 'verified'
     assert result['failure'] is None
     assert result['verified_load']['rc'] == 0
+    # Catalog counts describe closures, including shared private copies;
+    # a successful load above must not promote other discovered components.
+    first = dict(id='function:entry', kind='function', members=['entry', 'inlined'],
+                 entry_points=['entry'], private_members=['inlined'], replaceable=True)
+    second = dict(first, id='function:peer', members=['peer', 'inlined'],
+                  entry_points=['peer'], replaceable=False, boot_only=True)
+    table = dict(id='operations:table', kind='operations', members=['a', 'b'],
+                 entry_points=['a', 'b'], replaceable=True)
+    catalog = Components(dict(components=[first, second, table]))
+    catalog.report(tmp_path)
+    import csv
+    rows = {row['kind']: row for row in catalog.coverage()}
+    assert rows['function'] == dict(kind='function', components=2, empty_components=0,
+        multi_member_components=2, multi_entry_components=0, functions=3,
+        entry_points=2, replaceable_components=1, replaceable_functions=2)
+    assert rows['operations']['multi_entry_components'] == 1
+    with (tmp_path/'components.csv').open() as stream:
+        details = list(csv.DictReader(stream))
+    assert [row['id'] for row in details] == [first['id'], second['id'], table['id']]
+    assert details[1]['replaceable'] == 'False' and details[1]['boot_only'] == 'True'
+    assert details[0]['members'] == '2' and details[0]['private_members'] == '1'
+    assert Components.open(tmp_path/'catalog.json.gz').catalog == catalog.catalog
 
 
 def test_llvm_names_the_private_member_whose_codegen_failed():

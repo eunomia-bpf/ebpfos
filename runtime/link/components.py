@@ -185,6 +185,8 @@ class Components:
             replaceable = [c for c in components if c['replaceable']]
             rows.append(dict(kind=kind, components=len(components),
                              empty_components=sum(not c['members'] for c in components),
+                             multi_member_components=sum(len(c['members']) > 1 for c in components),
+                             multi_entry_components=sum(len(c['entry_points']) > 1 for c in components),
                              functions=len({f for c in components for f in c['members']}),
                              entry_points=len({f for c in components for f in c['entry_points']}),
                              replaceable_components=len(replaceable),
@@ -206,12 +208,25 @@ class Components:
         out = Path(out)
         out.mkdir(parents=True, exist_ok=True)
         self.write(out/'catalog.json.gz')
-        fields = ['kind', 'components', 'empty_components', 'functions', 'entry_points',
+        fields = ['kind', 'components', 'empty_components', 'multi_member_components',
+                  'multi_entry_components', 'functions', 'entry_points',
                   'replaceable_components', 'replaceable_functions']
         with (out/'coverage.csv').open('w', newline='') as stream:
             writer = csv.DictWriter(stream, fields, lineterminator='\n')
             writer.writeheader()
             writer.writerows(self.coverage())
+        # Discovery eligibility is distinct from a compiled, loaded or executed
+        # component. Retain every component, including boot-only/unbound ones.
+        sizes = ['members', 'private_members', 'entry_points', 'entry_bindings',
+                 'operations_tables', 'imports', 'native_only_holders', 'unbound_entries']
+        facts = ['replaceable', 'boot_only', 'inline_ranges_complete', 'open_indirect_calls']
+        with (out/'components.csv').open('w', newline='') as stream:
+            writer = csv.DictWriter(stream, ['id', 'kind', *sizes, *facts], lineterminator='\n')
+            writer.writeheader()
+            for component in self.list():
+                writer.writerow(dict(id=component['id'], kind=component['kind'],
+                    **{key: len(component.get(key, [])) for key in sizes},
+                    **{key: component.get(key) for key in facts}))
         if 'type_accesses' in self.catalog:
             with (out/'component-types.csv').open('w', newline='') as stream:
                 fields = ['component', 'read_types', 'write_types', 'observed_writer_candidates',

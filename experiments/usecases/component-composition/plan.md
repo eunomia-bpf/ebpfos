@@ -1,0 +1,72 @@
+# Live operating-system component composition
+
+## Question and decision
+
+The experiment asks, verbatim from the evaluation: "Can a whole component be
+replaced and composed per process?" This is a decisive test of independently
+evolving operating-system implementations over shared live Linux objects.
+The strongest competing explanation is that current results only switch
+individual functions, prepared hooks, tunables, or private copies of state.
+A positive result supports the conjunction in the operator's original story;
+a failure bounds the implemented mechanism and is reported without changing
+the claim. Catalogs and unit controls are preparation, with no independent
+paper-result claim. The prior-work comparison is
+[the thesis review](../../../docs/related-work/2026-11-09-thesis-and-piecewise-review.md).
+It identifies DynAMOS, Theseus and MultiK as relevant competing capabilities;
+a repeated hook or singleton demonstration adds little evidence against them.
+
+## Stages and existing assets
+
+1. Discover both global-entry and task-view components from the actual image,
+   its source-module list and its retained frontend/LTO optimizer inputs.
+   Publish generated counts and complete membership, including unavailable
+   entries and boot-only components. Discovery's replaceable flag denotes
+   entry eligibility; it establishes neither load success nor compatibility.
+   Select a complete nontrivial implementation closure from that catalog and
+   replace it atomically while an unmodified application continues.
+2. Give two continuing applications independently selected versions of one
+   component, then several. Produce versions through a generic whole-closure
+   implementation transformation or an actual alternate kernel implementation.
+   Record that transformation and all external native imports. Tunable-only,
+   code-removal-only and handwritten-wrapper variants fail the requested claim.
+3. In one boot, repeatedly publish and roll back distinct filesystem, network,
+   driver and scheduler compositions under load. Share inodes and page-cache
+   state, live communication objects and a common device; transfer descriptors
+   and retain blocked operations and deferred work across switches. Then pair
+   the same workload against one composition in the same image.
+
+All stages reuse the component reader, compiler composition, image preparer,
+entry links, guest transport and persistent tree. Ordinary interior calls
+remain direct. Selection derives from image membership, never a target-name
+list. Additional compiler, verifier and runtime checks stay unconnected.
+
+## Execution and observations
+
+Every tree job uses the existing queue and pipeline, after the isolation image
+producer, with `RUNG=04-isolation` and an explicit repository revision:
+
+```
+python3 -m tools.jobs submit --kvm --lane COMPOSE --after 172 -- env RUNG=04-isolation REV=<commit> sh /workspaces/repository/experiments/edit-loop/pipeline_run.sh /workspaces/store/trees/edit-loop-native /workspaces/store/trees/edit-loop-native/raw/steps-components components
+```
+
+This first command reuses Native and compiler outputs; it performs no Source
+relowering. Generated catalogs and CSVs live in `inputs/components` and
+`inputs/components-view`. Raw execution observations live under the tree's
+`raw` directory; the committed result extract and analysis follow completed
+stages. Focused tests run from a committed revision before an expensive relower.
+
+The real preflight is one full discovered closure switched under a continuing
+application, retaining actual execution and rollback evidence. Full completion
+requires both applications, all four implementation categories and independent
+publication/rollback, including pending work and descriptor transfer. Record
+actual executed versions, object addresses/identities, original application
+PIDs and communication endpoints, consistency outcomes, publication pauses,
+reclamation after outstanding references drain, and direct interior calls.
+State whether shared descriptors follow their object or the recipient's
+composition. Identical workload inputs and paired ordering apply to the final
+one-composition comparison; report per-pair observations and variability,
+without claiming small timing differences on a busy shared host.
+
+Application restart/reconnection, duplicated objects, global changes, or
+inconsistent deferred composition fail the claim. Counts of discoverable
+entries and successful queue jobs do not discharge these obligations.

@@ -198,7 +198,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Open, prepare and close component versions, their callable programs, source metadata and side fields. | [component_version.c](../runtime/link/component_version.c) |
 | NULL target declares a table-only callable entry, with no native text patch. | [component_version.h](../runtime/link/component_version.h) |
 | Component BPF objects, global entry links and verified selection rules. | [component_version.py](../runtime/link/component_version.py) |
-| Read the compiler's component catalog through the shared RT command/library. | [components.py](../runtime/link/components.py) |
+| Read the compiler's component catalog and report image-derived closure, entry and import sizes; `tools.aot.tree components` discovers global and task-view catalogs from the persistent Native tree. | [components.py](../runtime/link/components.py) |
 | The entry-link API uses the normal BPF command and object namespace. | [entry_bpf.c](../runtime/link/entry_bpf.c) |
 | The section retains the source member even when its native name changes. Kernel UAPI from the same source as the running entry-link implementation. | [entry_bpf.h](../runtime/link/entry_bpf.h) |
 | Capture enumerated owned storage, spans and frame populations for layout epochs. | [epoch_capture.h](../runtime/link/epoch_capture.h) |
