@@ -492,3 +492,11 @@ the old external tree lock around job 87 therefore caused a nested lock wait
 and termination, not a guest boot failure. That attempt is not promoted to a
 passing boot receipt. The retained A/B receipts still reference only concrete
 per-object failures from their own qualified cohort.
+
+The scheduler post-fix closure from job 90 includes sched_fork with its
+__sched_fork and set_load_weight members, the retired sched_init holder,
+and the separately emitted __sched_fork definition. The current scope
+preparation compiles every discovered live entry from the post-fix source
+through the shared source-proposal rules. The shared source-copy join retains
+inline-owner observations and binding targets; init-only holders remain in
+the report. Preparation alone is not normal admission or scoped execution.

@@ -24,6 +24,7 @@ def main():
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--project', action='store_true', help='project actual patches on the current configured source')
     parser.add_argument('--scope-commit', help='derive post-fix component closure using the shared source reader')
+    parser.add_argument('--prepare-scope', action='store_true', help='compile every discovered live post-fix holder entry for a later normal-load publication')
     parser.add_argument('--admit-all', action='store_true', help='attempt all projected fixes on the current configuration')
     parser.add_argument('--admit-commit', help='normally load both versions of one retained fix; never execute either')
     args = parser.parse_args()
@@ -122,7 +123,7 @@ def main():
             summarize(output, pairs, projections, outcomes)
         if args.scope_commit:
             commit = next(c for c in commits if c.startswith(args.scope_commit))
-            plan_scope(args.tree.resolve(), output, commit)
+            plan_scope(args.tree.resolve(), output, commit, prepare=args.prepare_scope)
 
 
 
@@ -313,17 +314,19 @@ def summarize(output, pairs, projections, outcomes):
           for outcome in sorted({r['pair_outcome'] for r in table})}, flush=True)
 
 
-def plan_scope(tree, output, commit):
+def plan_scope(tree, output, commit, *, prepare=False):
     """Discover all post-fix holders before a scoped publication attempt."""
     from runtime.link.components import Components
     folder = output/commit/'current-admission'
     data = json.loads((folder/'result.json').read_text())
-    proposal = next(row for row in data['observations']
-                    if row.get('version')=='new' and row.get('targets'))
-    source = folder/proposal['guest_label']/'source.bc'
+    proposals = [row for row in data['observations']
+                 if row.get('version')=='new' and row.get('targets')]
+    sources = [folder/row['guest_label']/'source.bc' for row in proposals]
+    source = sources[0]
     work = folder/'scope'
     catalog = Components.discover(source, tree/'inputs/native.vmlinux', work=work,
-        reader=tree/'compiler/link-units', changed_members=data['functions'], after_initmem=True)
+        reader=tree/'compiler/link-units', changed_members=data['functions'], after_initmem=True,
+        source_modules=sources[1:])
     catalog.write(work/'components.json.gz')
     selected = [component for component in catalog.list() if set(data['functions']).intersection(
                 component['members']+component.get('source_functions', []))]
@@ -335,6 +338,34 @@ def plan_scope(tree, output, commit):
           sum(len(component['members']) for component in selected),'member instances',flush=True)
     print(json.dumps([dict(id=c['id'],members=c['members'],entry_points=c['entry_points'],
                           native_only_holders=c.get('native_only_holders',[])) for c in selected]),flush=True)
+    if prepare:
+        from runtime.link.source_proposal import prepare as compile_proposal
+        from runtime.link.image import prepare as package, source_copies
+        roots = sorted({entry for component in selected for entry in component['entry_points']})
+        entries, compilations = [], []
+        for index, proposal in enumerate(proposals):
+            path = Path(proposal['source'])
+            recipe = path.parent/('.'+path.with_suffix('.o').name+'.cmd')
+            products = work/('proposal-'+str(index))
+            entries.extend(compile_proposal(tree, recipe, roots, products,
+                overlay=folder/proposal['guest_label']/'source-overlay.json'))
+            compilations.extend(json.loads((products/'compiled/compilation.json').read_text()))
+        # The shared join carries the actual inline-owner observations and
+        # binding targets. Retired init members stay in the discovery report.
+        entries = source_copies(entries, catalog.catalog)
+        entries = [{**entry, 'tier':'verified'} for entry in entries]
+        package(entries, work/'package')
+        result = dict(commit=commit, roots=roots, compilation=compilations,
+            entries=entries, components=selected,
+            counts=json.loads((tree/'inputs/counts.json').read_text()),
+            export_receipt=json.loads((tree/'inputs/export/receipt.json').read_text()),
+            producer_state=json.loads((tree/'raw/source-state.json').read_text()),
+            scope='Post-fix holder package only. Normal admission, scoped execution and rollback have not run.')
+        (work/'preparation.json').write_text(json.dumps(result,indent=2)+chr(10))
+        print('post-fix holder preparation',json.dumps(dict(roots=roots,
+            targets=[entry['target'] for entry in entries],
+            compilation=[dict(function=r['function'],stage=r['stage']) for r in compilations])),flush=True)
+
 
 
 if __name__ == '__main__':
