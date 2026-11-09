@@ -18,11 +18,12 @@ COMPONENT = dict(id='operations:test', members=['rt_component_a', 'rt_component_
 def artifacts(tmp_path_factory):
     work = tmp_path_factory.mktemp('component-objects')
     library = build_library(work/'library', kernel_source=KERNEL)
+    generated_headers = toolchain.path('libbpf', kernel_source=KERNEL).parent
     for name, flags in [('same', []), ('missing', ['-DMISSING_MEMBER']),
                         ('second', ['-DREVERSE_ROOTS', '-DROOT_A=second_a', '-DROOT_B=second_b'])]:
         subprocess.run(['clang-18', '-O2', '-g', '-fno-strict-overflow', '-target', 'bpf',
                         '-I'+str(KERNEL/'tools/include/uapi'), '-I'+str(KERNEL/'tools/lib'),
-                        '-I/usr/include/x86_64-linux-gnu', *flags,
+                        '-I'+str(generated_headers), '-I/usr/include/x86_64-linux-gnu', *flags,
                         ROOT/'runtime/tests/component_versions.bpf.c', '-c', '-o', work/(name+'.o')], check=True)
     return work, library
 
