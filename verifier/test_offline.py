@@ -98,6 +98,21 @@ void graph_store(struct record0 **slot,struct record0 *value) {
     graph_rows=scan("recursive-type-graph",module("recursive-type-graph",graph),None)
     assert "graph_store" in graph_rows
     rows.append(dict(case="shared-recursive-type-graph",passed=True))
+    # Multi-file changes must match source modules, never a Cartesian product.
+    from offline import subjects
+    pair_root=out/"pairing"/"real-fixes"/"change"/"current-admission"
+    for role,file in (("old-0","a.c"),("old-1","b.c"),("new-3","a.c"),("new-4","b.c")):
+        directory=pair_root/role
+        directory.mkdir(parents=True,exist_ok=True)
+        ir=directory/"source.ll"
+        ir.write_text('source_filename = "/kernel/'+file+'"\n'
+                      'target triple = "x86_64-unknown-linux-gnu"\n'
+                      'define i32 @body() { ret i32 0 }\n')
+        subprocess.run(["llvm-as-18",str(ir),"-o",str(directory/"source.bc")],check=True)
+    paired=list(subjects(out/"pairing",None,True,args.binary.resolve()))
+    assert len(paired)==2,paired
+    assert all(new is not None and old is not None for _,new,old in paired),paired
+    rows.append(dict(case="source-module-pairing",passed=True))
     (out/"results.json").write_text(json.dumps(rows,indent=2)+"\n")
     print(json.dumps(dict(passed=len(rows),cases=rows)))
 

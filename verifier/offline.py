@@ -11,7 +11,15 @@ ROOT = Path(__file__).resolve().parent.parent
 CHECKS=("typed_pointer_stores","write_authority","global_contracts",
         "data_koperations","control_state_koperations")
 
-def subjects(corpus,baseline,pairs):
+def module_identity(path,binary):
+    result=subprocess.run([str(binary),"--describe","--input",str(path)],
+                          capture_output=True,text=True,check=True)
+    value=json.loads(result.stdout)
+    if not value.get("source_filename"):
+        return None
+    return tuple(value[name] for name in ("source_filename","target","data_layout"))
+
+def subjects(corpus,baseline,pairs,binary):
     if pairs:
         for pair in sorted((corpus/"real-fixes").iterdir()):
             if not pair.is_dir():
@@ -20,11 +28,25 @@ def subjects(corpus,baseline,pairs):
             after=sorted((pair/"current-admission").glob("new-*/source.bc"))
             if not before or not after:
                 yield pair.relative_to(corpus),None,None
-            else:
-                for old in before:
-                    for new in after:
-                        label=pair.relative_to(corpus)/(old.parent.name+"--"+new.parent.name)
-                        yield label,new,old
+                continue
+            originals=collections.defaultdict(list)
+            for old in before:
+                identity=module_identity(old,binary)
+                if identity is not None:
+                    originals[identity].append(old)
+            used=set()
+            for new in after:
+                identity=module_identity(new,binary)
+                matches=originals.get(identity,[]) if identity is not None else []
+                if not matches:
+                    yield pair.relative_to(corpus)/(new.parent.name+"--unmatched"),new,None
+                for old in matches:
+                    used.add(old)
+                    label=pair.relative_to(corpus)/(old.parent.name+"--"+new.parent.name)
+                    yield label,new,old
+            for old in before:
+                if old not in used:
+                    yield pair.relative_to(corpus)/(old.parent.name+"--unmatched"),None,old
         return
     units=sorted((corpus/"native-units").rglob("*.preopt.bc"))
     if not units:
@@ -52,11 +74,12 @@ def main():
     units=0
     started=time.monotonic()
     with (out/"functions.jsonl").open("w") as reports:
-        for label,unit,before in subjects(corpus,args.baseline.resolve() if args.baseline else None,args.pairs):
+        for label,unit,before in subjects(corpus,args.baseline.resolve() if args.baseline else None,args.pairs,args.binary.resolve()):
             units+=1
-            if unit is None:
+            if unit is None or (args.pairs and before is None):
                 unavailable.append(str(label))
-                continue
+                if unit is None:
+                    continue
             destination=out/"units"/label.with_suffix(".jsonl")
             destination.parent.mkdir(parents=True,exist_ok=True)
             command=[str(args.binary.resolve()),"--input",str(unit),"--output",str(destination)]

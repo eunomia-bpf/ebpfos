@@ -11,7 +11,8 @@ using ebpfos::effects::source::storageType;
 using ebpfos::effects::source::sharedType;
 static cl::opt<std::string> Input("input", cl::Required);
 static cl::opt<std::string> Original("original", cl::init(""));
-static cl::opt<std::string> Output("output", cl::Required);
+static cl::opt<std::string> Output("output", cl::init("-"));
+static cl::opt<bool> Describe("describe",cl::desc("Describe native LLVM module identity for original/changed pairing"));
 static cl::opt<bool> Trace("trace",cl::desc("Trace source analysis for a failed corpus module"));
 
 static std::string typeKey(DIType *type) {
@@ -213,6 +214,11 @@ int main(int argc,char **argv) {
   LLVMContext context,oldContext;SMDiagnostic diagnostic;
   auto module=parseIRFile(Input,diagnostic,context);
   if(!module){diagnostic.print(argv[0],errs());return 2;}
+  if(Describe) {
+    outs()<<json::Value(json::Object{{"source_filename",module->getSourceFileName()},
+      {"target",module->getTargetTriple()},{"data_layout",module->getDataLayoutStr()}})<<'\n';
+    return 0;
+  }
   std::unique_ptr<Module> old;
   bool identical=!Original.empty() && Original.getValue()==Input.getValue();
   if(!Original.empty() && !identical){old=parseIRFile(Original,diagnostic,oldContext);if(!old){diagnostic.print(argv[0],errs());return 2;}}
