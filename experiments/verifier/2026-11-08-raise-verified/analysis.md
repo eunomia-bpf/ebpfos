@@ -273,7 +273,7 @@ accepted entry exercised the new path.
 
 Raw evidence: `raw/verified-census-20261109T055134Z/`,
 `raw/steps-verified-caller-context-proof/`, and
-`raw/verified-controls-20261109T053855Z/` beneath the shared tree. The native
+`raw/verified-controls-20261109T053908Z/` beneath the shared tree. The native
 BTF changed after the verifier rebuild, so the existing preparation/binding
 path refreshed the prepared objects without a units target or source-unit
 rebuild. No trusted retry, JIT object export, AOT link or workload boot ran.
@@ -281,3 +281,29 @@ The coordinator sentence above can now be recorded for the admitted rule.
 Next, inspect the remaining marker-free pointer failures for facts lost across
 spills, aliases and calls; nullable, native-output and erased-pointer facts
 remain obligations, not assumptions.
+
+
+### Matching stack-memory interfaces: next precision experiment
+
+The accepted caller-context rule still lets matching byte-memory interfaces
+clobber stack state before independent proof. Current tails contain 114
+marker-free entries with a global summary near a stack operand (75 first fail
+pointer provenance); this is a diagnostic candidate set, not an admission
+forecast. In `virtqueue_resize_split`, for example, a matching call changes
+initialized local slots to unknown before later use. Other candidates still
+need native allocation provenance or bounds and may remain rejected.
+
+The next rule selects actual body proof before summary matching when an actual
+register argument carries PTR_TO_STACK. Existing BTF ABI locations identify
+which physical register words are operands; they grant no pointer type or
+capability. Existing global lock/sleep restrictions and the caller-context
+body/resource/recursion/stack path remain. Native calls reached inside that
+body retain their normal clobber transition. Stack-passed operands alone do
+not trigger this selection: their value-copy precision remains separate.
+
+The same focused guest test gains two controls: a matching writable-memory
+interface whose actual body only reads a pointer spill must preserve that
+spill, while an actual body that overwrites it with integer 7 must make its
+subsequent dereference reject. These distinguish actual effects from silently
+assuming a global callee is read-only. All previous six verdicts remain
+required. Whole-corpus acceptance and regressions are pending the next job.

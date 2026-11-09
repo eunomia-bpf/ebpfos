@@ -5,6 +5,17 @@
 #define SEC(name) __attribute__((section(name), used))
 #define NOINLINE __attribute__((noinline))
 
+#if CASE >= 6
+NOINLINE long read_word(volatile long *raw)
+{
+#if CASE == 7
+	*raw = 7;
+	return 0;
+#else
+	return *raw;
+#endif
+}
+#else
 NOINLINE long read_word(long raw)
 {
 #if CASE == 2
@@ -18,6 +29,7 @@ NOINLINE long read_word(long raw)
 	return *(volatile long *)raw;
 #endif
 }
+#endif
 #if CASE == 5
 NOINLINE long nested_word(long raw)
 {
@@ -27,7 +39,12 @@ NOINLINE long nested_word(long raw)
 SEC("syscall") int context_control(void *context)
 {
 	volatile long value = 7;
-#if CASE == 1
+#if CASE >= 6
+	/* Matching byte-memory interfaces must use actual reads and writes. */
+	long volatile alias = (long)&value;
+	read_word(&alias);
+	return *(volatile long *)alias;
+#elif CASE == 1
 	/* The compiler must retain a real spill/reload of the pointer bits. */
 	long volatile alias = (long)&value;
 	return read_word(alias);
