@@ -326,7 +326,7 @@ def plan_scope(tree, output, commit, *, prepare=False):
     work = folder/'scope'
     catalog = Components.discover(source, tree/'inputs/native.vmlinux', work=work,
         reader=tree/'compiler/link-units', changed_members=data['functions'], after_initmem=True,
-        source_modules=sources[1:])
+        source_modules=sources[1:], task_view=True)
     catalog.write(work/'components.json.gz')
     selected = [component for component in catalog.list() if set(data['functions']).intersection(
                 component['members']+component.get('source_functions', []))]

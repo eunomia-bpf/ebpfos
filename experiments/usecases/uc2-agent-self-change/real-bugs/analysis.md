@@ -547,3 +547,16 @@ regression includes both records and retains its real table and syscall
 controls. Its assets now use incremental make targets in the shared tree;
 the documented supplied-input variable is read and reader libraries travel
 with the dynamic reader.
+
+Job 102 rebuilt the changed reader and job 103 made the fixture assets.
+Job 104 ran the real KVM reader controls, then stopped at an old syscall
+expectation: task-view discovery now correctly classifies non-syscall entry
+instructions as native_instruction, rather than missing_entry. The test now
+asserts that exact classification and the helper's independent physical
+binding while keeping its syscall-control and metadata/table assertions.
+
+The scope preparer also omitted task_view=True. Its earlier missing text
+bindings came from global-mode discovery; private-page publication can use
+ordinary instructions and does not require FUNCTION_TRACER. The preparer
+now enables the existing per-view discovery mode. CGROUPS and EBPFOS_PTVIEW,
+and a matching execution image, remain prerequisites for actual scoped runs.

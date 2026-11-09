@@ -48,13 +48,16 @@ def check_syscall_components(default, viewed):
     entries = {row['symbol']:row for row in viewed['entries']}
     assert entries['root']['entry_kind'] == 'syscall'
     assert entries['root']['syscall_slot'] == 1
-    assert entries['repeated']['entry_kind'] == entries['control']['entry_kind'] == 'missing_entry'
+    # Duplicate and control syscall slots do not become syscall bindings;
+    # private-page views can bind their ordinary instruction entries.
+    assert entries['repeated']['entry_kind'] == entries['control']['entry_kind'] == 'native_instruction'
     assert next(row for row in default['entries'] if row['symbol']=='root')['entry_kind'] == 'missing_entry'
     components = {row['id']:row for row in viewed['components']}
     root = components['function:root']
     assert root['entry_bindings'] == [dict(function='root',target='root')]
     assert root['unbound_entries'] == []
-    assert 'helper' in root['private_members']
+    assert 'helper' not in root['private_members']
+    assert components['function:helper']['entry_bindings'] == [dict(function='helper',target='helper')]
     assert 'root' in components['function:caller']['private_members']
     assert all(row['id'] != 'operations:sys_call_table' for row in viewed['components'])
     assert viewed['binding_scope'] == 'per-view'
