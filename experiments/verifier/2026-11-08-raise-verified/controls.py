@@ -12,7 +12,7 @@ def run(tree, output):
     output.mkdir(parents=True, exist_ok=True)
     source = Path(__file__).with_suffix('.c')
     files, plan, commands = {}, [], []
-    for case in range(8):
+    for case in range(10):
         obj = output/f'case-{case}.o'
         entry = 'context_control_'+str(case)
         command = ['clang-18', '-target', 'bpf', '-O2', '-g', '-DCASE='+str(case),
@@ -35,7 +35,7 @@ def run(tree, output):
     export_units(files, options)
     rows = collect_verification(options.run, output, files)
     expected = ['verified', 'verified', 'rejected', 'rejected',
-                'verified', 'verified', 'verified', 'rejected']
+                'verified', 'verified', 'verified', 'rejected', 'verified', 'rejected']
     actual = [row['status'] for row in rows]
     (output/'receipt.json').write_text(json.dumps(dict(expected=expected, actual=actual), indent=2)+'\n')
     if actual != expected:

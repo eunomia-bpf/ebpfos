@@ -320,3 +320,38 @@ obligation from the intended spill-preservation control; no kernel rule is
 changed. Raw evidence is `raw/verified-controls-20261109T061729Z/`.
 The full census did not start, so this job supplies no admission gain or
 regression result for `83e486c03`.
+
+
+### Job 116: full census interrupted; refine before acceptance
+
+All eight focused controls passed. The full run reached ten complete batches;
+batch 009's guest suffered a NULL dereference in bpf_mark_chain_precision,
+leaving 1,973 entries without captured outcomes. Raw evidence is
+`raw/verified-census-20261109T064713Z/`, including the failed guest serial log.
+The joined 4,960 verified entries / 5,584 bodies are partial and cannot accept
+the rule. Of the previous accepted set, 473 rows are unobserved in the failed
+batch and three have actual failed loads elsewhere. The completed batches
+contain 63 newly accepted entries (61 prior pointer failures, two bounds),
+which is feedback only. The apparent corpus body total 74,588 includes five
+extra ELF fallback bodies in the missing batch; it is not a corpus change.
+
+Two actual regressions expose precision backtracking that still assumes every
+global call used an independent summary. It sees real callee instructions,
+but fails to leave the callee backtrack frame. The interrupted guest's crash
+also occurs in precision backtracking. Backtracking now follows the actual
+instruction history: an adjacent continuation uses the global-summary rule;
+a recorded callee path uses the existing ordinary frame rule. All existing
+precision, register and stack obligations stay. Two controls force precision
+across the callee return into a variable stack index; the bounded index must
+pass and the wider index must reject.
+
+The third actual regression is an unaligned stack load after a native output
+call erased every stack value. Selecting caller-context for that scalar-only
+storage recovers no pointer fact and adds a compiler-alignment barrier. The
+selection is narrowed to actual constant-address stack operands whose
+reachable complete slots hold a real pointer spill, using existing frame,
+offset and slot state. It therefore addresses pointer provenance directly;
+scalar-only/unknown storage keeps the prior summary path. It does not grant
+alignment, pointer identity, lifetime or native output facts. No alignment
+rule is removed. This reworked rule still requires a complete census gain and
+comparison with job 105's accepted set before acceptance.

@@ -38,10 +38,22 @@ NOINLINE long nested_word(long raw)
 	return read_word(raw);
 }
 #endif
+#if CASE >= 8
+NOINLINE unsigned long probe_index(volatile long *raw, unsigned long n)
+{
+	(void)*raw;
+	return n & (CASE == 8 ? 7 : 15);
+}
+#endif
 SEC("syscall") int context_control(void *context)
 {
 	volatile long value = 7;
-#if CASE >= 6
+#if CASE >= 8
+	volatile unsigned char bytes[8] = {};
+	long volatile alias = (long)&value;
+	unsigned long n = ((unsigned long (*)(void))5)();
+	return bytes[probe_index(&alias, n)];
+#elif CASE >= 6
 	/* Matching byte-memory interfaces must use actual reads and writes. */
 	long volatile alias = (long)&value;
 	read_word(&alias);
