@@ -64,3 +64,26 @@ inconclusive. Research role: dependency for the decisive stock comparison.
 Continue on the existing Native image at the actual trusted tier, with owner
 restoration before the filesystem assumption changes, then measure the separate
 file and process scopes. Retain every reversal and unsupported PMU event.
+
+## First live preflight and Native input drift
+
+Job219 at5e919bc5b3 booted both arms and retained byte-checked original reads
+before and after the attempted publication. Both selected commands returned1;
+publication was never attempted. The live loader reports -ENOENT for the
+kernel symbol .str.4.28209. These are failed preflights, not timed specialized
+reads. preflight.csv retains the two failures. Raw output remains under
+TREE/raw/specialization/preflight/{generic,specialized}/guest.
+
+The shared Native image and preoptimization input had changed at17:20 during
+job217; the retained specialized program was packaged at17:12 and its generated
+source dated16:48. The symbol is absent from the current Native symbol table.
+Job216's earlier successful admission and this later live failure therefore
+belong to different Native inputs. Their timings and tiers are not pooled.
+
+Fix008a511537 makes live preflight depend on current prepared source, Native BTF
+and callable-symbol facts. Per-arm packages are make targets; unchanged generated
+bitcode retains its time. The controller propagates the existing selected-command
+exit code instead of reporting the guest transport's completion as success. New
+preflights keep separate dated raw directories. Job222 retries this path through
+the existing queue and tree lock; its result is pending. This repair adds no
+compiler, verifier or kernel runtime guard.

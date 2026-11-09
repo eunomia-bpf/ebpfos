@@ -1,0 +1,3 @@
+job,arm,selected_rc,publication_attempted,linked_entries,restored_entries,error,reason
+219,generic,1,0,0,0,-2,kernel symbol .str.4.28209 absent after Native changed
+219,specialized,1,0,0,0,-2,kernel symbol .str.4.28209 absent after Native changed
