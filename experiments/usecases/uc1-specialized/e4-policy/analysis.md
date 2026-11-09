@@ -70,3 +70,33 @@ This is a strong bounded latency gain for this synchronous strided fio workload 
 The devices are separate for attribution, so this is process/cgroup selection for one file, not a demonstration of all scope granularities over the same file. Explicit userspace WILLNEED/async-prefetch strategies, other application workloads, whole-AOT kernels and automatic whole-call-chain specialization are not measured. No universal safety/noninterference or buffer-content claim follows.
 
 Conclusion: a normally verified changed Linux readahead body can be scoped, exercised and restored, and it improves the selected real I/O workload against the tested stock configurations. It does not preserve peer latency or establish automatic specialization/full-AOT superiority. Continue with the common cohort's incomplete export guest, the five frame-change AOT boot pairs, E1 and E2. E4 supplies a measured policy opportunity rather than another fixed-argument case.
+
+## Current persistent-tree replay entry
+
+The current runner requires --tree and takes its Native/compiled image pair,
+compiler, source headers, unit make rules and userspace SDK from that one
+configuration tree. It no longer creates separate stock/support kernel builds
+or reads the archived Workspace input folders. The historical stock/support
+results above remain their original cohort. A current replay compares the
+matching Native and compiled images, not a newly built stock kernel.
+
+The prepare phase incrementally builds the existing controller, fio 3.36 and
+the original 256 MiB nonzero ext4 payload in runtime/measure/Makefile, then
+packages page_cache_sync_ra through runtime.link.source_proposal. Fio keeps
+its upstream make tree; its configured timerfd helper is disabled only when
+the target kernel lacks that syscall, as in the original E4 guest build.
+No compiler products are deleted to rebuild them.
+
+The policy remains handwritten in policy.c. A C preprocessor harness includes
+the producer's original translation unit under a private name, then includes
+that policy, preserving its existing helpers and types without Python source
+body replacement. The shared source adapter now uses Clang dependency files
+for all included headers/policy inputs and keeps byte-identical frontend IR's
+mtime. A policy edit therefore reaches make without relying on an unchanged
+wrapper file. No verifier, compiler or runtime admission rule is added.
+
+Submit run.py --tree TREE --run current-preparation prepare under flock
+TREE/.lock through the existing queue. This stage establishes no admission,
+scoped execution, filesystem performance or automatic specialization result.
+The original fio workload, paired order, scopes, peer device, cold-cache steps
+and result oracles remain unchanged for the later filesystem-capable run.

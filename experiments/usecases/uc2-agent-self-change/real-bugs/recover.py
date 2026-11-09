@@ -333,6 +333,8 @@ def plan_scope(tree, output, commit):
     (work/'plan.json').write_text(json.dumps(report,indent=2)+chr(10))
     print('post-fix component closure',len(selected),'components',
           sum(len(component['members']) for component in selected),'member instances',flush=True)
+    print(json.dumps([dict(id=c['id'],members=c['members'],entry_points=c['entry_points'],
+                          native_only_holders=c.get('native_only_holders',[])) for c in selected]),flush=True)
 
 
 if __name__ == '__main__':

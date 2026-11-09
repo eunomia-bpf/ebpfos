@@ -21,3 +21,32 @@ $(E7)/lower.img:
 	mkdir -p $(E7)
 	truncate -s 64M $@
 	mkfs.ext4 -q -F $@
+
+# E4 keeps fio's upstream make tree and immutable data fixture in this same
+# configuration tree. Its workload configuration is the only URL/size source.
+E4 := $(OUT)/e4
+.PHONY: e4-assets
+e4-assets: $(E4)/controller $(E4)/fio $(E4)/disk.raw
+$(E4)/controller: $(ROOT)/experiments/usecases/uc1-specialized/e4-policy/workload.c $(ROOT)/runtime/measure/Makefile
+	mkdir -p $(E4)
+	clang-18 -O2 -static $< -o $@
+$(E4)/fio.tar.gz: $(ROOT)/experiments/usecases/uc1-specialized/e4-policy/config.json
+	mkdir -p $(E4)
+	python3 -c 'import json,sys,urllib.request; urllib.request.urlretrieve(json.load(open(sys.argv[1]))['"'"'fio_url'"'"'],sys.argv[2])' '$(ROOT)/experiments/usecases/uc1-specialized/e4-policy/config.json' '$@'
+$(E4)/fio-source.stamp: $(E4)/fio.tar.gz
+	mkdir -p $(E4)/fio-source
+	tar -xzf $< --strip-components=1 -C $(E4)/fio-source
+	touch $@
+$(E4)/fio-configured.stamp: $(E4)/fio-source.stamp $(T)/kernel.config $(ROOT)/runtime/measure/Makefile
+	cd $(E4)/fio-source && ./configure > ../fio-configure.log
+	python3 -c 'from pathlib import Path; from tools.aot.outputs import write_if_changed; import sys; p=Path(sys.argv[1]); enabled='"'"'CONFIG_TIMERFD=y'"'"' in Path(sys.argv[2]).read_text().splitlines(); [(write_if_changed(p/n,'"'"''"'"'.join(line for line in (p/n).read_text().splitlines(True) if enabled or '"'"'CONFIG_HAVE_TIMERFD_CREATE'"'"' not in line))) for n in ['"'"'config-host.h'"'"','"'"'config-host.mak'"'"']]' '$(E4)/fio-source' '$(T)/kernel.config'
+	touch $@
+$(E4)/fio: $(E4)/fio-configured.stamp
+	$(MAKE) -C $(E4)/fio-source fio
+	cmp -s $(E4)/fio-source/fio $@ || cp $(E4)/fio-source/fio $@
+$(E4)/filesystem/payload: $(ROOT)/experiments/usecases/uc1-specialized/e4-policy/config.json
+	mkdir -p $(E4)/filesystem
+	python3 -c 'import json,sys; stream=open(sys.argv[2],'"'"'wb'"'"'); block=bytes([90])*1048576; [stream.write(block) for _ in range(json.load(open(sys.argv[1]))['"'"'file_mib'"'"'])]; stream.close()' '$(ROOT)/experiments/usecases/uc1-specialized/e4-policy/config.json' '$@'
+$(E4)/disk.raw: $(E4)/filesystem/payload
+	truncate -s 320M $@
+	mkfs.ext4 -q -F -d $(E4)/filesystem $@

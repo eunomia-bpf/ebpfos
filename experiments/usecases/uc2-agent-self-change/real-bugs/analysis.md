@@ -477,3 +477,18 @@ existing component reader on its full proposed translation unit and matching
 Native image. It records the complete discovered inline-holder closure instead
 of assuming a named, normally loaded root is independently replaceable. This
 preparation alone makes no scoped-execution claim.
+
+Job 85 at main 514e39a907 completed the former fault case on kernel 12ee885372;
+no verifier fault recurred. Its updated 103-pair matrix has five both-admitted,
+68 both-load-failed, one admission-to-failure asymmetry, two failure-to-admission
+asymmetries and 27 incomplete pairs. The asymmetries remain unattributed until
+the source defect and rejection paths are reviewed. The post-fix scheduler
+closure contains three components with six member instances, rather than an
+assumed independently replaceable root.
+
+The refreshed compilation function check, job 86, passed in 4823.81 seconds.
+The current test entry now invokes the pinned configuration pipeline itself;
+the old external tree lock around job 87 therefore caused a nested lock wait
+and termination, not a guest boot failure. That attempt is not promoted to a
+passing boot receipt. The retained A/B receipts still reference only concrete
+per-object failures from their own qualified cohort.

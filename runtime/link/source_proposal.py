@@ -26,7 +26,9 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None):
     extracted.mkdir(exist_ok=True)
     compiled.mkdir(exist_ok=True)
     frontend = out/'source.bc'
-    argv = frontend_command(build, Path(recipe), frontend, source=source)
+    pending = out/'source.new.bc'
+    argv = frontend_command(build, Path(recipe), pending, source=source)
+    argv += ['-MD', '-MF', str(out/'source.d'), '-MT', str(frontend)]
     argv = source_type_command(argv, functions, inputs/'source-declarations.so', out)
     if overlay is not None:
         argv += ['-ivfsoverlay', str(Path(overlay).resolve())]
@@ -42,8 +44,11 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None):
         dependencies.append(Path(overlay).resolve())
         mapping = json.loads(Path(overlay).read_text())
         dependencies += [Path(row['external-contents']) for row in mapping['roots']]
-    rules = [str(frontend)+': '+' '.join(map(str, dependencies)),
+    rules = ['-include '+str(out/'source.d'), str(frontend)+': '+' '.join(map(str, dependencies)),
              chr(9)+'cd '+shlex.quote(str(build))+' && '+shlex.join(list(map(str, argv))),
+             chr(9)+shlex.join([sys.executable,'-c',
+                 'from tools.aot.outputs import replace_if_changed; from pathlib import Path; '+
+                 'replace_if_changed(Path('+repr(str(pending))+'),Path('+repr(str(frontend))+'))']),
              str(extracted/'functions-0.tsv')+': '+str(frontend)+' '+str(compiler/'units')+' '+str(definition),
              chr(9)+shlex.join([str(compiler/'units'), '--input', str(frontend),
                  '--out', str(extracted), '--native-pointer-results',
