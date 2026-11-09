@@ -365,9 +365,27 @@ def test_export_cli_forwards_inputs_to_shared_guest_transport(tmp_path, monkeypa
     assert rows[0]['caller_context_calls'] is None
     assert rows[2]['log_truncated'] and rows[4]['body_count_source'] == 'prepared_elf'
     assert not (tmp_path/'out/manifest.json').exists()
-    summarize_verification(tmp_path/'out', [dict(row,batch='batch-000') for row in rows])
+    baseline = tmp_path/'baseline.json'
+    baseline.write_text(json.dumps([dict(function='vfs_read', tier='trusted'),
+                                    dict(function='ext4_file_read_iter', tier='native')]))
+    reported = [dict(row, batch='batch-000', function='vfs_getattr' if i == 0 else
+                    'vfs_read' if i == 1 else row['function']) for i, row in enumerate(rows)]
+    (tmp_path/'out/kernel.config').write_text(config.read_text())
+    summarize_verification(tmp_path/'out', reported, baseline_manifest=baseline)
+    targets = {row['function']: row for row in csv.DictReader((tmp_path/'out/target-functions.csv').open())}
+    assert targets['vfs_getattr']['tier'] == 'verified'
+    assert targets['vfs_getattr']['first_diagnostic'] == ''
+    assert targets['vfs_read']['tier'] == 'trusted' and targets['vfs_read']['tier_source'] == 'retained export'
+    assert targets['vfs_read']['census_status'] == 'rejected'
+    assert targets['vfs_read']['first_diagnostic'] == "R1 invalid mem access 'scalar'"
+    assert targets['ext4_file_read_iter']['tier'] == 'native'
+    assert targets['ext4_file_read_iter']['census_status'] == 'absent'
+    assert targets['tcp_sendmsg']['tier'] == 'unobserved'
+
     receipt = json.loads((tmp_path/'out/receipt.json').read_text())
     assert receipt['entry_programs'] == 5 and receipt['verified_entry_programs'] == receipt['verified_bodies'] == 1
+    assert receipt['configuration_file'] == 'kernel.config'
+    assert receipt['target_export_manifest'] == str(baseline)
     old = tmp_path/'old';old.mkdir();(old/'accepted.json').write_text(json.dumps([rows[0],rows[1]]))
     summarize_verification(tmp_path/'out', [dict(row,batch='batch-000') for row in rows], old)
     assert len(json.loads((tmp_path/'out/receipt.json').read_text())['regressions']) == 1

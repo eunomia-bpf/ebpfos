@@ -51,6 +51,8 @@ def _run(args):
     pools = pool_labels(files, pools)
     plan = Path(files['image.tsv']).read_text().splitlines()
     verify_only = getattr(args, 'verify_only', False)
+    if verify_only:
+        write_if_changed(args.output/'kernel.config', args.config.read_text())
     native = None if verify_only else ELF(args.native, load_data=False)
     bodies = {}
     census_rows = []
@@ -251,6 +253,30 @@ def _run(args):
     return failures
 
 
+def target_function_rows(rows, baseline):
+    """Report paper-selected functions without changing admission or pairing names."""
+    document = Path(__file__).resolve().parents[2]/'docs/paper/experiments.md'
+    section = document.read_text().split('## Target functions\n', 1)[1].split('\n## ', 1)[0]
+    names = dict.fromkeys(re.findall(r'`([A-Za-z_][A-Za-z0-9_]*)`', section))
+    entries, exported = defaultdict(list), defaultdict(set)
+    for row in rows:
+        entries[row['function']].append(row)
+    for row in baseline:
+        exported[row['function']].add(row['tier'])
+    result = []
+    for name in names:
+        tiers = '|'.join(sorted(exported[name]))
+        for row in entries[name] or [dict(function=name, status='absent')]:
+            accepted = row['status'] == 'verified'
+            result.append(dict(function=name,
+                tier='verified' if accepted else tiers or 'unobserved',
+                tier_source='normal census' if accepted else 'retained export' if tiers else 'unobserved',
+                export_tier=tiers, census_status=row['status'],
+                **{key: row.get(key, '') for key in ('object', 'program', 'bodies', 'native_sequence', 'first_error_class')},
+                first_diagnostic='' if accepted else row.get('first_diagnostic', 'absent from prepared entry programs')))
+    return result
+
+
 def summarize_verification(output, rows, previous=None, baseline_manifest=None):
     """Keep refusal classes, uncertain diagnostics and infrastructure distinct."""
     rows.sort(key=lambda row: (row['batch'], row['object'], row['program']))
@@ -284,6 +310,10 @@ def summarize_verification(output, rows, previous=None, baseline_manifest=None):
     baseline = json.loads(baseline_manifest.read_text()) if baseline_manifest else []
     prior_verified = [row['function'] for row in baseline
                       if row['tier'] == 'verified' and Path(row['object']).name.endswith('-0.o')]
+    targets = target_function_rows(rows, baseline)
+    write_csv('target-functions.csv', targets,
+              ['function', 'tier', 'tier_source', 'export_tier', 'census_status', 'object',
+               'program', 'bodies', 'native_sequence', 'first_error_class', 'first_diagnostic'])
     by_function = {row['function']: row for row in rows}
     baseline_regressions = [dict(function=name, current_status=by_function.get(name, {}).get('status', 'absent'))
                             for name in prior_verified if by_function.get(name, {}).get('status') != 'verified']
@@ -291,6 +321,10 @@ def summarize_verification(output, rows, previous=None, baseline_manifest=None):
                    verified_entry_programs=len(accepted), verified_bodies=sum(row['bodies'] for row in accepted),
                    caller_context_verified_entries=(sum(bool(row.get('caller_context_calls')) for row in accepted)
                        if all(row.get('caller_context_calls') is not None for row in accepted) else None),
+                   configuration_file='kernel.config' if (output/'kernel.config').is_file() else None,
+                   target_function_report='target-functions.csv',
+                   target_function_source='docs/paper/experiments.md#target-functions',
+                   target_export_manifest=str(baseline_manifest) if baseline_manifest else None,
                    classes=table, previous_census=str(previous) if previous else None,
                    regressions=regressions, baseline_verified_entry_programs=len(prior_verified),
                    baseline_manifest_regressions=baseline_regressions,

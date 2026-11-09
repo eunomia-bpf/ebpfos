@@ -823,3 +823,60 @@ confirms the real pointer spill/reload precedes that instruction, with no
 intervening cast to scalar and no native-sequence section. This fixture
 constructs standard BPF bytecode; no native bytes are admitted. All four
 new control instruction sequences were inspected before queue submission.
+
+
+## Job 168: logical shifts yield zero entry gain; retire the candidate
+
+Minimal-system configuration, parent 093f072af4, kernel df6f45e48,
+2026-11-09 12:48:47Z--13:01:31Z. All twenty-one focused KVM verdicts pass
+in 3.41 seconds. Full accepted set exactly equals job 160: 5,564 entries /
+6,314 bodies, gain zero and regressions zero. `address-shifts.csv` retains
+the ranked table. The scalar bit facts are recovered, but other barriers
+block each candidate; the shift extension fails whole-image acceptance. Rejected: 15,533 entries /
+67,564 bodies; incomplete: 120 / 717; infrastructure: zero; total:
+21,217 / 74,595.
+A forward replacement removes only that unproductive extension and its four
+controls. The admitted immediate mask, caller-context, spill-history, BTF
+scalar-span and fixed-array rules stay. No history is reverted or rewritten.
+Raw: `raw/verified-census-20261109T125120Z/` and
+`raw/steps-verified-address-shifts/`. No units target was requested.
+
+### Paper target functions and configuration transition
+
+`address-shifts-targets.csv` contains all 25 exact target names from the
+"Target functions" section of `docs/paper/experiments.md`, including four
+absent from this minimal prepared corpus: ext4_file_read_iter,
+unix_stream_sendmsg, tcp_sendmsg and tcp_recvmsg. Of the 21 present entries,
+vfs_getattr is verified and twenty are rejected; the retained export tiers
+are one verified and twenty trusted. Absent entries have unobserved tiers,
+not a fabricated native/trusted verdict. The export manifest observed at
+2026-11-09T12:29:46.855418+00:00 is identified in the raw report separately from
+the fresh normal-load verdict. Native-sequence markers remain explicit.
+
+Every future census now generates target-functions.csv automatically from
+that owning paper section, with exact function identities, fresh census
+status, tier/source, retained export tier, marker, body count and first
+refusal. The list is reporting priority only and supplies no verification
+rule or annotation. Digit-bearing names such as ext4_file_read_iter are
+preserved. The census also retains the actual kernel.config so configuration
+changes cannot be hidden behind a mutable tree path. The existing host CLI
+test covers accepted, rejected, absent and Native-export-only target rows.
+
+Target-driven inspection first favors pointer facts, but the concrete first
+failures require guarantees the verifier cannot invent: rw_verify_area
+loads a nullable file_operations field without testing it;
+generic_file_read_iter dereferences an entry argument currently nullable;
+futex_wake dereferences a nullable unavailable Native result; vfs_statx's
+global path interface has erased pointer fields into byte memory. The
+majority of other target objects also contain native sequences, requiring
+compiler KOperations independently of their current first refusal.
+vfs_fstatat requires a correctly modeled sleepable entry/call context.
+These need compiler/caller/native-effect contracts; accepting by type,
+ignoring native effects or suppressing sleep/null rules would waive a
+guarantee. The next class choice will use the fresh isolation target table.
+
+Coordinator moved the shared tree to the isolation configuration with cgroups,
+page-table views, ext4 and loop; job 172 builds it. Every subsequent VERIFIED
+tree job uses RUNG=04-isolation. The next census is a fresh isolation baseline
+after job 172, with no minimal-census regression or gain subtraction across
+different configurations. The final minimal result above is retained.

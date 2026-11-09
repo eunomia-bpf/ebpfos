@@ -1,0 +1,26 @@
+function,tier,tier_source,export_tier,census_status,object,program,bodies,native_sequence,first_error_class,first_diagnostic
+vfs_read,trusted,retained export,trusted,rejected,object-0_14961.o,vfs_read,1,True,pointer_provenance,R1 invalid mem access 'scalar'
+vfs_write,trusted,retained export,trusted,rejected,object-0_560.o,vfs_write,1,True,pointer_provenance,R1 invalid mem access 'scalar'
+ksys_read,trusted,retained export,trusted,rejected,object-0_1461.o,ksys_read,2,True,pointer_provenance,R9 invalid mem access 'scalar'
+ksys_write,trusted,retained export,trusted,rejected,object-0_15862.o,ksys_write,2,True,pointer_provenance,R9 invalid mem access 'scalar'
+rw_verify_area,trusted,retained export,trusted,rejected,object-0_12260.o,rw_verify_area,1,False,pointer_provenance,R2 invalid mem access 'untrusted_ptr_or_null_'
+vfs_fstatat,trusted,retained export,trusted,rejected,object-0_6868.o,vfs_fstatat,5,False,program_context,sleepable global function do_getname() called in non-sleepable prog
+vfs_statx,trusted,retained export,trusted,rejected,object-0_7768.o,vfs_statx,2,False,pointer_provenance,R2 invalid mem access 'scalar'
+cp_new_stat,trusted,retained export,trusted,rejected,object-0_14968.o,cp_new_stat,1,True,other,program of this type cannot use helper bpf_unspec#0
+vfs_getattr,verified,normal census,verified,verified,object-0_17668.o,vfs_getattr,1,False,verified,
+page_cache_sync_ra,trusted,retained export,trusted,rejected,object-0_9490.o,page_cache_sync_ra,5,True,pointer_provenance,R1 invalid mem access 'untrusted_ptr_or_null_'
+page_cache_async_ra,trusted,retained export,trusted,rejected,object-0_15791.o,page_cache_async_ra,3,True,pointer_provenance,R6 invalid mem access 'untrusted_ptr_or_null_'
+page_cache_ra_order,trusted,retained export,trusted,rejected,object-0_13990.o,page_cache_ra_order,3,True,pointer_provenance,R1 invalid mem access 'untrusted_ptr_or_null_'
+filemap_read,trusted,retained export,trusted,rejected,object-0_16681.o,filemap_read,10,True,pointer_provenance,R5 invalid mem access 'untrusted_ptr_or_null_'
+filemap_get_pages,trusted,retained export,trusted,rejected,object-0_17581.o,filemap_get_pages,8,True,other,program of this type cannot use helper bpf_unspec#0
+generic_file_read_iter,trusted,retained export,trusted,rejected,object-0_15781.o,generic_file_read_iter,1,False,pointer_provenance,R7 invalid mem access 'trusted_ptr_or_null_'
+ext4_file_read_iter,unobserved,unobserved,,absent,,,,,,absent from prepared entry programs
+anon_pipe_read,trusted,retained export,trusted,rejected,object-0_10471.o,anon_pipe_read,11,True,pointer_provenance,R1 invalid mem access 'untrusted_ptr_or_null_'
+anon_pipe_write,trusted,retained export,trusted,rejected,object-0_12271.o,anon_pipe_write,12,True,pointer_provenance,R1 invalid mem access 'untrusted_ptr_or_null_'
+unix_stream_sendmsg,unobserved,unobserved,,absent,,,,,,absent from prepared entry programs
+tcp_sendmsg,unobserved,unobserved,,absent,,,,,,absent from prepared entry programs
+tcp_recvmsg,unobserved,unobserved,,absent,,,,,,absent from prepared entry programs
+futex_wake,trusted,retained export,trusted,rejected,object-0_2986.o,futex_wake,1,False,pointer_provenance,R8 invalid mem access 'untrusted_ptr_or_null_'
+futex_wait,trusted,retained export,trusted,rejected,object-0_10186.o,futex_wait,1,True,other,program of this type cannot use helper bpf_unspec#0
+balance_dirty_pages,trusted,retained export,trusted,rejected,object-0_486.o,balance_dirty_pages,16,True,pointer_provenance,R1 invalid mem access 'untrusted_ptr_or_null_'
+folio_mark_accessed,trusted,retained export,trusted,rejected,object-0_14891.o,folio_mark_accessed,1,True,other,program of this type cannot use helper bpf_unspec#0
