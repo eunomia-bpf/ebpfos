@@ -3,18 +3,22 @@ import csv
 import gzip
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 
 import pytest
 from tools.kvm_guest import guest
 from runtime.link.components import Components
+from tools.aot.outputs import write_if_changed
+
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def syscall_fixture(tmp_path):
-    tmp_path.mkdir()
+    tmp_path.mkdir(parents=True, exist_ok=True)
     source = tmp_path/'source.c'
-    source.write_text("""
+    write_if_changed(source, """
 #include <asm/unistd.h>
 #define BODY __attribute__((noinline,optnone))
 long helper(void *p);
@@ -27,17 +31,11 @@ long (*const sys_call_table[__NR_bpf+1])(void *) = {
 };
 """)
     extra = tmp_path/'extra.c'
-    extra.write_text('__attribute__((noinline,optnone)) long helper(void *p){return (long)p;}')
+    write_if_changed(extra, '__attribute__((noinline,optnone)) long helper(void *p){return (long)p;}')
     extra_ir = tmp_path/'extra.bc'
-    subprocess.run(['clang-18','-O1','-g','-mcmodel=large','-fno-pie','-c',extra,
-                    '-o',tmp_path/'extra.o'], check=True)
-    subprocess.run(['clang-18','-O1','-g','-mcmodel=large','-emit-llvm','-c',extra,
-                    '-o',extra_ir], check=True)
+    subprocess.run(['make','-f',str(ROOT/'runtime/measure/Makefile'),
+                    'SYSCALL_FIXTURE='+str(tmp_path), 'syscall-assets'],check=True)
     native, ir = tmp_path/'native', tmp_path/'source.bc'
-    subprocess.run(['clang-18','-O1','-g','-mcmodel=small','-fno-pie','-c',source,
-                    '-o',tmp_path/'native.o'], check=True)
-    subprocess.run(['ld.lld-18','-e','caller',tmp_path/'native.o',tmp_path/'extra.o','-o',native], check=True)
-    subprocess.run(['clang-18','-O1','-g','-mcmodel=small','-emit-llvm','-c',source,'-o',ir], check=True)
     # Both modules must carry conflicting flags; an implicit default would
     # silently miss the actual kernel/startup intake regression.
     plain = subprocess.run(['llvm-link-18',ir,extra_ir,'-o',tmp_path/'unmerged.bc'],
@@ -64,6 +62,7 @@ def check_syscall_components(default, viewed):
 
 @pytest.mark.guest
 def test_private_callback_holders(request, tmp_path, *, supplied=None):
+    supplied = supplied or os.environ.get('RT_MINIMAL_HOLDERS_INPUTS')
     if not supplied:
         pytest.skip('set RT_MINIMAL_HOLDERS_INPUTS to the reader and source/native inputs')
     inputs = Path(supplied)
@@ -71,7 +70,11 @@ def test_private_callback_holders(request, tmp_path, *, supplied=None):
     raw = request.config.getoption('--guest-results')
     assert image and raw
     files = {name: inputs/name for name in ('reader', 'source.bc', 'native')}
-    syscall_ir, syscall_native, extra_ir = syscall_fixture(tmp_path/'syscalls')
+    linked = subprocess.run(['ldd',str(inputs/'reader')],capture_output=True,text=True)
+    for word in linked.stdout.split():
+        if word.startswith('/'):
+            files[word.lstrip('/')] = Path(word)
+    syscall_ir, syscall_native, extra_ir = syscall_fixture(inputs/'syscalls')
     files.update({'syscall-source.bc': syscall_ir, 'syscall-native': syscall_native, 'extra-source.bc': extra_ir})
     guest(tmp_path, raw, image, files,
           '/native\necho "$?" > /output/native.rc\n'
@@ -96,6 +99,8 @@ def test_private_callback_holders(request, tmp_path, *, supplied=None):
     catalog = Components.open(raw/'holders/components.json.gz').catalog
     assert catalog == json.loads(read('components.json'))
     components = catalog['components']
+    assert not any('__ebpfos_source_function_type_' in row['id'] or
+                   '__ebpfos_source_decl_' in row['id'] for row in components)
     repeated = [member for component in components
                 for member in component['members'] if member == 'rt_min_bridge']
     assert len(repeated) > 1 and all(member is repeated[0] for member in repeated)

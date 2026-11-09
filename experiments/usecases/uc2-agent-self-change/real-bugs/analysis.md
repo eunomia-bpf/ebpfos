@@ -531,3 +531,19 @@ scope test. The existing compiled image also predates the current native.o;
 its 5988 verified / 70280 trusted / 486 native count and seven concrete
 export failures do not establish a new matching boot comparison. Runtime
 scope tests need a matching image with the actual binding facilities.
+
+Job 99 (fe81a68c2e, current projection on kernel 12ee885372) completed all
+103 retained pairs: 5 both admitted, 70 both refused, 1 old-admitted/new-refused,
+2 old-refused/new-admitted, and 25 incomplete. The three asymmetries remain
+unattributed to their defects; no scope or bug-catch acceptance follows.
+The scheduler preparation now emits only sched_fork and __sched_fork entries.
+
+Discovery also exposed a compiler metadata error: the source frontend's
+reserved __ebpfos_source_function_type_ and __ebpfos_source_decl_ pointer
+variables were being counted as Linux operations tables. Operations discovery
+now leaves those declaration/type records to their existing consumers, instead
+of inventing dispatch bindings from them. The existing private-holder KVM
+regression includes both records and retains its real table and syscall
+controls. Its assets now use incremental make targets in the shared tree;
+the documented supplied-input variable is read and reader libraries travel
+with the dynamic reader.

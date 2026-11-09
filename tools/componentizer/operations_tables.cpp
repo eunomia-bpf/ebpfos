@@ -310,6 +310,10 @@ public:
    if (record->isSized()) records[typeName(record)].push_back(record);
   for (auto &global : module.globals()) {
    if (global.getName()=="llvm.used" || global.getName()=="llvm.compiler.used") continue;
+   // The source frontend retains pointer variables solely for declaration
+   // and callable type recovery; these are not Linux dispatch bindings.
+   if (global.getName().starts_with("__ebpfos_source_function_type_") ||
+       global.getName().starts_with("__ebpfos_source_decl_")) continue;
    auto *record = dyn_cast<StructType>(global.getValueType());
    if (!global.hasInitializer() || !global.getValueType()->isSized() ||
        (!types.empty() && !types.count(typeName(record)))) continue;

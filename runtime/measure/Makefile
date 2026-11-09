@@ -50,3 +50,29 @@ $(E4)/filesystem/payload: $(ROOT)/experiments/usecases/uc1-specialized/e4-policy
 $(E4)/disk.raw: $(E4)/filesystem/payload
 	truncate -s 320M $@
 	mkfs.ext4 -q -F -d $(E4)/filesystem $@
+
+# Current private-holder regression inputs share the configuration tree.
+MINIMAL_HOLDERS := $(OUT)/minimal-holders
+SYSCALL_FIXTURE ?= $(MINIMAL_HOLDERS)/syscalls
+.PHONY: minimal-holder-assets syscall-assets
+minimal-holder-assets: $(MINIMAL_HOLDERS)/native $(MINIMAL_HOLDERS)/source.bc $(MINIMAL_HOLDERS)/reader
+$(MINIMAL_HOLDERS)/native: $(ROOT)/runtime/tests/minimal_components_source.c $(ROOT)/runtime/tests/minimal_functions.h
+	mkdir -p $(MINIMAL_HOLDERS)
+	clang-18 -O1 -g -static -DPOINTER_HOLDERS $< -o $@
+$(MINIMAL_HOLDERS)/source.bc: $(ROOT)/runtime/tests/minimal_components_source.c $(ROOT)/runtime/tests/minimal_functions.h
+	mkdir -p $(MINIMAL_HOLDERS)
+	clang-18 -O1 -g -emit-llvm -c -DSOURCE_IR -DPOINTER_HOLDERS $< -o $@
+$(MINIMAL_HOLDERS)/reader: $(T)/compiler/link-units
+	mkdir -p $(MINIMAL_HOLDERS)
+	python3 -c 'from pathlib import Path; from tools.aot.outputs import point; import sys; point(Path(sys.argv[1]),sys.argv[2])' '$@' '$<'
+syscall-assets: $(SYSCALL_FIXTURE)/native $(SYSCALL_FIXTURE)/source.bc $(SYSCALL_FIXTURE)/extra.bc
+$(SYSCALL_FIXTURE)/extra.o: $(SYSCALL_FIXTURE)/extra.c
+	clang-18 -O1 -g -mcmodel=large -fno-pie -c $< -o $@
+$(SYSCALL_FIXTURE)/extra.bc: $(SYSCALL_FIXTURE)/extra.c
+	clang-18 -O1 -g -mcmodel=large -emit-llvm -c $< -o $@
+$(SYSCALL_FIXTURE)/native.o: $(SYSCALL_FIXTURE)/source.c
+	clang-18 -O1 -g -mcmodel=small -fno-pie -c $< -o $@
+$(SYSCALL_FIXTURE)/native: $(SYSCALL_FIXTURE)/native.o $(SYSCALL_FIXTURE)/extra.o
+	ld.lld-18 -e caller $^ -o $@
+$(SYSCALL_FIXTURE)/source.bc: $(SYSCALL_FIXTURE)/source.c
+	clang-18 -O1 -g -mcmodel=small -emit-llvm -c $< -o $@
