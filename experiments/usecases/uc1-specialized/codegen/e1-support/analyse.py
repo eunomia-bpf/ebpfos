@@ -24,6 +24,7 @@ def main():
     parser.add_argument('--config',type=Path,default=HERE/'config.json')
     parser.add_argument('--raw',type=Path,default=RAW)
     parser.add_argument('--out',type=Path,default=HERE)
+    parser.add_argument('--prefix',default='',help='name extracts separately from retained control-arm tables')
     options=parser.parse_args();options.out.mkdir(parents=True,exist_ok=True)
     config=json.loads(options.config.read_text());config=config.get('performance',config)
     legacy=config.get('mode')=='stock-versus-support-native-control'
@@ -53,7 +54,7 @@ def main():
                 for metric, value, unit in measurements:
                     values.append(dict(cycle=cycle, arm=arm, workload=name,
                                        metric=metric, value=value, unit=unit))
-    write(options.out,'results.csv', values)
+    write(options.out,options.prefix+'results.csv', values)
     groups = sorted({(r['workload'], r['metric'], r['unit']) for r in values})
     summary, paired = [], []
     for workload, metric, unit in groups:
@@ -74,8 +75,10 @@ def main():
         for row in paired:
             row['support_slower_pairs']=row.pop('candidate_slower_pairs')
             row['support_faster_pairs']=row.pop('candidate_faster_pairs')
-    write(options.out,'summary.csv', summary)
-    write(options.out,'paired.csv', paired)
+    write(options.out,options.prefix+'summary.csv', summary)
+    write(options.out,options.prefix+'paired.csv', paired)
+    print(json.dumps(dict(raw=str(options.raw),baseline=baseline,candidate=candidate,
+                          results=values,summary=summary,paired=paired)),flush=True)
 
 
 if __name__ == '__main__':
