@@ -249,3 +249,15 @@ through LLVM's module pass manager and registered analyses. Component unrolling
 keeps its existing options. The existing compiled closure control also exercises
 extraction with one reachable private helper and two unrelated roots. Its actual
 execution still runs in the persistent compiler tree before Source updating.
+
+## Retained binding configuration
+
+The first generated page-view configuration retained an explicit
+`EBPFOS_AUTOBIND=n` from the previous image, despite that option's default
+being enabled under page views. The isolation fragment now selects the
+existing automatic binding mechanism explicitly. This restores the requested
+default mechanism over retained configurations; it introduces no new binding
+hook or admission check. The affected component run was stopped at its step
+supervisor before Source updating. Its current Native/observer make child
+keeps the tree lock until it finishes; no other job or child was signalled.
+Existing outputs and raw logs are retained for the incremental retry.
