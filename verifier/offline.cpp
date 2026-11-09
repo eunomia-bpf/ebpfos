@@ -109,7 +109,7 @@ static void store(Reader &reader,Instruction &i,const Value *pointer,const Value
       permissions->count(*key)?"within_original_direct_write_footprint":"write_outside_original_footprint");
   else writes.add("unresolved",index,"alias_or_dynamic_write_destination");
 }
-static json::Object analyze(Function &function,Module *original) {
+static json::Object analyze(Function &function,Module *original,bool identical=false) {
   // Shared-state summaries retain nominal pointer targets. The ordinary
   // reader's full reachable type expansion is exponential on Linux graphs.
   Reader reader(*function.getParent(),{function.getName().str(),true,false,{},{},{},{}});
@@ -194,7 +194,9 @@ static json::Object analyze(Function &function,Module *original) {
     }
   }
   json::Object relative{{"allowed",false},{"checkable",false},{"reason","original_version_unavailable"}};
-  if(old)relative=ebpfos::effects::differential::compareFunctions(
+  if(old && identical)relative=json::Object{{"allowed",true},{"checkable",true},
+    {"reason","identical_source_baseline"},{"identity_only",true}};
+  else if(old)relative=ebpfos::effects::differential::compareFunctions(
     *original,*function.getParent(),*old,function);
   return json::Object{{"function",function.getName()},
     {"typed_pointer_stores",typed.report()},{"write_authority",writes.report()},
@@ -212,12 +214,14 @@ int main(int argc,char **argv) {
   auto module=parseIRFile(Input,diagnostic,context);
   if(!module){diagnostic.print(argv[0],errs());return 2;}
   std::unique_ptr<Module> old;
-  if(!Original.empty()){old=parseIRFile(Original,diagnostic,oldContext);if(!old){diagnostic.print(argv[0],errs());return 2;}}
+  bool identical=!Original.empty() && Original.getValue()==Input.getValue();
+  if(!Original.empty() && !identical){old=parseIRFile(Original,diagnostic,oldContext);if(!old){diagnostic.print(argv[0],errs());return 2;}}
+  Module *baseline=identical?module.get():old.get();
   std::error_code error;raw_fd_ostream output(Output,error);
   if(error){errs()<<error.message()<<'\n';return 2;}
   for(auto &function:*module)if(!function.isDeclaration()) {
     if(Trace)errs()<<"BEGIN "<<function.getName()<<"\n";
-    output<<json::Value(analyze(function,old.get()))<<'\n';
+    output<<json::Value(analyze(function,baseline,identical))<<'\n';
     output.flush();
   }
   if(old)for(auto &function:*old)if(!function.isDeclaration()) {

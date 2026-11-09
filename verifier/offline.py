@@ -63,6 +63,7 @@ def main():
             if before:command += ["--original",str(before)]
             print(json.dumps(dict(input=str(unit),original=str(before) if before else None)),flush=True)
             begin=time.monotonic()
+            observed=unit.stat()
             result=subprocess.run(command,capture_output=True,text=True)
             destination.with_suffix(".log").write_text(result.stderr)
             if result.returncode:
@@ -75,13 +76,17 @@ def main():
                 row["unit"]=str(label)
                 row["input"]=str(unit)
                 row["original"]=str(before) if before else None
+                row["input_observed"]=dict(size=observed.st_size,mtime_ns=observed.st_mtime_ns)
+                current=unit.stat()
+                row["input_changed_during_read"]=(current.st_size,current.st_mtime_ns)!=(observed.st_size,observed.st_mtime_ns)
                 reports.write(json.dumps(row,sort_keys=True)+"\n")
                 counters["function_rows"]+=1
                 for check in CHECKS:
                     counters[check+":"+row[check]["status"]]+=1
                 counters["relative_effects:"+row["relative_effects"]["reason"]]+=1
             print(json.dumps(dict(completed=str(label),seconds=time.monotonic()-begin)),flush=True)
-    summary=dict(corpus=str(corpus),units=units,unavailable=unavailable,failures=failures,
+    revision=subprocess.check_output(["git","-C",str(ROOT),"rev-parse","HEAD"],text=True).strip()
+    summary=dict(revision=revision,corpus=str(corpus),units=units,unavailable=unavailable,failures=failures,
                  counts=dict(counters),seconds=time.monotonic()-started,
                  max_child_rss_kib=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,
                  scope="source-IR diagnostic rows; not pipeline coverage or kernel admission")
