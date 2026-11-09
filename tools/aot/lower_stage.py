@@ -72,7 +72,8 @@ def lower_stage(compiler, native, source, unit, name, recipe):
                                               {'unit': source}, {'object': output}, timeout=None)
                     try:
                         rc, text = emit(logs, source, output, codegen=recipe['codegen'],
-                                        flags=[*recipe['flags'], '--type-btf='+str(native)], execute=execute)
+                                        flags=[*recipe['flags'], *(['--type-btf='+str(native)] if native else [])],
+                                        execute=execute)
                     except BackendFailure as error:
                         rc, text = error.returncode, error.output
                 else:

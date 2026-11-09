@@ -65,7 +65,7 @@ public:
     if (fresh) {
       llvm::raw_string_ostream output(where->second);
       if (image.name(id)=="__percpu_layout")
-        output << llvm::json::Value(llvm::json::Array{BTF_KIND_STRUCT,"__percpu_layout"});
+        output << llvm::json::Value(llvm::json::Array{int64_t(BTF_KIND_STRUCT),"__percpu_layout"});
       else output << llvm::json::Value(shape(id,true));
     }
     return where->second;

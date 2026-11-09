@@ -48,12 +48,12 @@ def make_rules(tree, compiler, native, planned=None):
     write_if_changed(units/'stages.mk', '\n'.join(lines))
 
 
-def lower(compiler, native, source, unit):
+def lower(compiler, native, source, unit, *, bind_cpu=True):
     """The direct single-unit interface retains the same stage outputs as make."""
     run = runner(unit.parent.parent, native)
     previous = None
     for name, plugins, passes in [*stages(run, compiler), ('codegen', [], None)]:
-        lower_stage(compiler, native, source if previous is None else unit/(previous+'.bc'),
+        lower_stage(compiler, native if bind_cpu else None, source if previous is None else unit/(previous+'.bc'),
                     unit, name, stage_recipe(run, compiler, name, previous, plugins, passes))
         previous = name
 

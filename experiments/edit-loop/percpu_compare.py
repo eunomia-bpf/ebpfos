@@ -7,6 +7,7 @@ image binding. Both keep raw objects for whole-file and ELF section comparison.
 import argparse
 import collections
 import json
+import re
 from pathlib import Path
 import subprocess
 
@@ -17,9 +18,8 @@ from tools.aot.elf import ELF
 def select(tree):
     rows = json.loads((tree/'units/compilation.json').read_text())
     selected, found = [], set()
-    kinds = ('percpu-store', 'percpu-regstore', 'percpu-rmw',
-             'percpu-cmpxchg', 'cpu.selected.member', 'cpu.field',
-             'source.cpu.field', 'kernel.cpu.field', 'percpu_area_read')
+    kinds = {'gs-read', 'gs-write', 'gs-rmw', 'gs-cmpxchg', 'constant-pool',
+             'cpu.selected.member', 'cpu.field', 'source.cpu.field', 'kernel.cpu.field'}
     for row in rows:
         unit = tree/'units'/row['id']
         if row['stage'] != 'compiled' or not (unit/'lowered.bc').is_file():
@@ -29,11 +29,24 @@ def select(tree):
         if b'percpu' not in (unit/'lowered.bc').read_bytes():
             continue
         text = subprocess.check_output(['llvm-dis-18', unit/'lowered.bc', '-o', '-'], text=True)
-        covered = {kind for kind in kinds if kind in text}
+        covered = {kind for kind in kinds if kind not in
+                   {'gs-read', 'gs-write', 'gs-rmw', 'gs-cmpxchg', 'constant-pool'} and kind in text}
+        for line in text.splitlines():
+            if ' asm ' in line and '%gs:' in line:
+                if re.search(r'cmpxchg', line):
+                    covered.add('gs-cmpxchg')
+                elif re.search(r'(?:add|sub|inc|dec|and|or|xor|xadd|bts|btr|btc)[bwlq]? ', line):
+                    covered.add('gs-rmw')
+                elif re.search(r'mov[bwlq]? %gs:', line):
+                    covered.add('gs-read')
+                elif re.search(r'mov[bwlq]? .*%gs:', line):
+                    covered.add('gs-write')
+            if line.startswith('@') and '@__percpu_area' in line and 'getelementptr' in line:
+                covered.add('constant-pool')
         if covered - found:
             selected.append(dict(id=row['id'], function=row['function'], kinds=sorted(covered)))
             found.update(covered)
-        if found == set(kinds):
+        if found == kinds:
             break
     if not selected:
         raise RuntimeError('existing compiled tree supplies no per-CPU comparison units')
@@ -52,8 +65,9 @@ def compare(tree, mode):
     results = []
     for row in rows:
         unit = output/mode/row['id']
-        lower(tree/'compiler', tree/'inputs/native.vmlinux',
-              tree/'src'/(row['id']+'.bc'), unit)
+        if not (mode == 'baseline' and (unit/'result.json').is_file()):
+            lower(tree/'compiler', tree/'inputs/native.vmlinux',
+                  tree/'src'/(row['id']+'.bc'), unit, bind_cpu=mode != 'baseline')
         status = json.loads((unit/'result.json').read_text())
         if status['stage'] != 'compiled':
             raise RuntimeError(row['function']+': '+status['error'])
