@@ -264,14 +264,18 @@ int main() {
         GlobalValue::ExternalLinkage,"equal_coordinates",m);
     b.SetInsertPoint(BasicBlock::Create(c,"entry",equal));
     b.CreateRet(b.CreateICmpEQ(offsets[0],offsets[1]));
-    PassBuilder passes;
-    LoopAnalysisManager loops;FunctionAnalysisManager functions;
-    CGSCCAnalysisManager calls;ModuleAnalysisManager modules;
-    passes.registerLoopAnalyses(loops);passes.registerFunctionAnalyses(functions);
-    passes.registerCGSCCAnalyses(calls);passes.registerModuleAnalyses(modules);
-    passes.crossRegisterProxies(loops,functions,calls,modules);
-    auto optimize=passes.buildPerModuleDefaultPipeline(OptimizationLevel::O2);
-    optimize.run(m,modules);
+    // Lowering and image codegen have independent optimizer instances.
+    auto optimize=[&]() {
+      PassBuilder passes;
+      LoopAnalysisManager loops;FunctionAnalysisManager functions;
+      CGSCCAnalysisManager calls;ModuleAnalysisManager modules;
+      passes.registerLoopAnalyses(loops);passes.registerFunctionAnalyses(functions);
+      passes.registerCGSCCAnalyses(calls);passes.registerModuleAnalyses(modules);
+      passes.crossRegisterProxies(loops,functions,calls,modules);
+      auto pipeline=passes.buildPerModuleDefaultPipeline(OptimizationLevel::O2);
+      pipeline.run(m,modules);
+    };
+    optimize();
     auto result=[](Function *function) {
       return cast<ReturnInst>(function->back().getTerminator())->getReturnValue();
     };
@@ -281,11 +285,7 @@ int main() {
       marker->replaceAllUsesWith(ConstantExpr::getIntToPtr(b.getInt64(bound),marker->getType()));
       marker->eraseFromParent();
     }
-    // Binding mutates IR outside the pass manager. Discard analyses of the
-    // symbolic module before optimizing its bound form.
-    modules.invalidate(m,PreservedAnalyses::none());
-    std::fprintf(stderr,"CPU_BOUND_COORDINATE_OPTIMIZATION\n");
-    optimize.run(m,modules);
+    optimize();
     expect(cast<ConstantInt>(result(zero))->getZExtValue()==(bound==0));
     expect(cast<ConstantInt>(result(equal))->isOne());
     expect(!verifyModule(m,&errs()));

@@ -112,6 +112,63 @@ def btf_order_difference(tree, left_path, right_path):
     finally:
         os.environ['PATH'] = previous
 
+def symbol_spelling_difference(left_path, right_path):
+    """Explain Native's generated string renames without ignoring object facts.
+
+    A shared Native rebuild can change LLVM's numeric string suffixes. Keep
+    symbol order, binding, section, extent, data and every instruction and
+    relocation byte; accept only the two string tables and their offsets.
+    """
+    a, b = [ELF(path, machine=247) for path in (left_path, right_path)]
+    if a.header != b.header or len(a.symbols) != len(b.symbols):
+        return None
+    renames = {}
+    for x, y in zip(a.symbols, b.symbols):
+        if x[1:] != y[1:]:
+            return None
+        old, new = a.symbol_name(x), b.symbol_name(y)
+        if old == new:
+            continue
+        if (x[1] != 0x21 or not re.fullmatch(r'\.str(?:\.\d+)+', old) or
+                not re.fullmatch(r'\.str(?:\.\d+)+', new) or len(old) != len(new)):
+            return None
+        renames[old] = new
+    if not renames or len(set(renames.values())) != len(renames):
+        return None
+
+    def spelling(data):
+        # Replace whole NUL-terminated names, never instruction immediates.
+        return b'\0'.join(renames.get(item.decode(), item.decode()).encode()
+                          for item in data.split(b'\0'))
+
+    allowed = {'.BTF', '.strtab', '.symtab'}
+    raw = [bytearray(path.read_bytes()) for path in (left_path, right_path)]
+    for x, y in zip(a.sections, b.sections):
+        if x.header != y.header or x.name != y.name:
+            return None
+        if x.name == '.strtab':
+            if sorted(spelling(x.data).split(b'\0')) != sorted(y.data.split(b'\0')):
+                return None
+        elif x.name == '.symtab':
+            # st_name is the sole field excluded above; every resolved name
+            # must match the reported rename, including unchanged local names.
+            if any(renames.get(a.symbol_name(v), a.symbol_name(v)) != b.symbol_name(w)
+                   for v, w in zip(a.symbols, b.symbols)):
+                return None
+        elif x.name == '.BTF':
+            header = BTF_HEADER.unpack_from(x.data)
+            strings = header[3]+header[6]
+            if x.data[:strings]+spelling(x.data[strings:]) != y.data:
+                return None
+        elif x.data != y.data:
+            return None
+        if x.name in allowed:
+            for data, section in zip(raw, (x, y)):
+                start = section.header[4]
+                data[start:start+len(section.data)] = bytes(len(section.data))
+    return renames if raw[0] == raw[1] else None
+
+
 def compare(tree, mode):
     output = tree/'raw/percpu-comparison'
     output.mkdir(exist_ok=True)
@@ -161,6 +218,10 @@ def compare(tree, mode):
                 permutation = btf_order_difference(tree, old, new)
                 result['btf_type_order'] = permutation
                 result['explained'] = permutation is not None
+            if result['different_sections'] == ['.BTF', '.strtab', '.symtab']:
+                renames = symbol_spelling_difference(old, new)
+                result['native_string_spellings'] = renames
+                result['explained'] = renames is not None
         results.append(result)
         print(json.dumps(result), flush=True)
     (output/(mode+'.json')).write_text(json.dumps(results, indent=2)+'\n')
