@@ -80,6 +80,10 @@ inline bool discardUnusedNativeArguments(llvm::Module &module,
       }
     }
   }
+  // With no operand change, preserve the original provider module exactly.
+  // In particular, automatic and explicit provider tables must not differ
+  // merely because one supplied optional original-source metadata.
+  if (!changed) return false;
   for (auto &value:dead)
     if (auto *instruction=dyn_cast_or_null<Instruction>(value))
       RecursivelyDeleteTriviallyDeadInstructions(instruction);
