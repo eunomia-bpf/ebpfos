@@ -221,3 +221,16 @@ empty loads table). No verifier outcome follows from that failure. The control
 builder now derives a distinct compiled entry/target name from each case
 number. Raw failed inputs and loader output remain in
 `raw/verified-controls-20261109T053231Z/`; the rerun keeps the same verifier rule.
+
+
+Job 101's actual normal-load controls matched all six expected verdicts:
+four safe entries admitted, the out-of-bounds entry and scalar-address entry
+rejected. The out-of-bounds diagnostic explicitly enters caller context and
+then rejects its actual stack access at offset zero. The additional success
+log assertion failed because do_check_common resets successful level-4 proof
+logs before final statistics. Absence of that trace is unknown, not zero
+caller-context calls. The collector now records that uncertainty; the focused
+proof asserts the path on the fully logged out-of-bounds control while keeping
+all four positive and both negative verdict obligations. Raw evidence is
+`raw/verified-controls-20261109T053431Z/`. The kernel rule is unchanged and its
+whole-corpus gain remains pending.

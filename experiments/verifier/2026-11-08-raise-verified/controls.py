@@ -40,8 +40,8 @@ def run(tree, output):
     if actual != expected:
         raise AssertionError([(i, row['status'], row['first_diagnostic'])
                               for i, row in enumerate(rows)])
-    if any(not rows[i]['caller_context_calls'] for i in (0, 1, 4, 5)):
-        raise AssertionError('accepted control did not exercise caller-context verification')
+    if not rows[2]['caller_context_calls']:
+        raise AssertionError('out-of-bounds control did not reach its caller-context body')
     return rows
 
 

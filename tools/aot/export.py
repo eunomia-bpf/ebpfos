@@ -286,7 +286,10 @@ def collect_verification(raw, output, files):
                          bodies=bodies or len(list(image.functions())),
                          body_count_source='load_func_info' if bodies else 'prepared_elf',
                          native_sequence=bool(markers), load_error=error,
-                         caller_context_calls=log.count('in caller context: no matching argument summary'),
+                         # Successful level-4 proof logs are reset by the kernel.
+                         # Their absent call trace is unknown, never a zero count.
+                         caller_context_calls=(log.count('in caller context: no matching argument summary')
+                                               or (None if status == 'verified' else 0)),
                          verified_error=int(load.get('verified_error') or 0),
                          log_level=int(load.get('verifier_log_level') or 0),
                          instruction=instruction, first_diagnostic=cause,

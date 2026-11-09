@@ -289,7 +289,8 @@ def summarize_verification(output, rows, previous=None, baseline_manifest=None):
                             for name in prior_verified if by_function.get(name, {}).get('status') != 'verified']
     summary = dict(entry_programs=len(rows), bodies=sum(row['bodies'] for row in rows),
                    verified_entry_programs=len(accepted), verified_bodies=sum(row['bodies'] for row in accepted),
-                   caller_context_verified_entries=sum(bool(row.get('caller_context_calls')) for row in accepted),
+                   caller_context_verified_entries=(sum(bool(row.get('caller_context_calls')) for row in accepted)
+                       if all(row.get('caller_context_calls') is not None for row in accepted) else None),
                    classes=table, previous_census=str(previous) if previous else None,
                    regressions=regressions, baseline_verified_entry_programs=len(prior_verified),
                    baseline_manifest_regressions=baseline_regressions,

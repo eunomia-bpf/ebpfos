@@ -362,6 +362,7 @@ def test_export_cli_forwards_inputs_to_shared_guest_transport(tmp_path, monkeypa
     rows = json.loads((tmp_path/'out/verifications.json').read_text())
     assert [row['status'] for row in rows] == ['verified','rejected','incomplete','load_infrastructure','incomplete']
     assert rows[1]['first_error_class'] == 'pointer_provenance'
+    assert rows[0]['caller_context_calls'] is None
     assert rows[2]['log_truncated'] and rows[4]['body_count_source'] == 'prepared_elf'
     assert not (tmp_path/'out/manifest.json').exists()
     summarize_verification(tmp_path/'out', [dict(row,batch='batch-000') for row in rows])
