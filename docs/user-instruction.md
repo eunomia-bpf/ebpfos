@@ -1781,3 +1781,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-09 12:53Z (on five piecewise use cases the coordinator listed): "你这些 usecase 你仔细思考过吗"
 
 - 2026-11-09 12:54Z: "怎样符合 osdi 又能听起来足够有趣和吸引人? 能 osdi best paper?"
+
+- 2026-11-09 12:55Z (on how the use cases were checked): "不是对着我们的设计想, 是对着别的已有的工作考虑"
