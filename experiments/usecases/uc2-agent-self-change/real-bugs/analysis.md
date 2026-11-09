@@ -601,3 +601,12 @@ failed. Previously an exception before rewriting result.json could leave an
 older admission visible in the new summary. Raw results remain retained; the
 CSV carries each consumed result's repository and producer kernel identities
 so targeted updates do not imply that all 103 rows share one fresh cohort.
+
+Job 128 completed Native metadata refresh at pipeline 5dbd5e7c67 with
+kernel d6366ee6e. Job 129 completed all 103 pairs on that configured source;
+the outcome distribution stayed unchanged. Repeating the same matrix is not
+a defect-attribution result. The collector now retains the actual load tier
+and verified errno separately, and reuses the production verifier diagnostic
+parser for each rejected half. Missing source/packaging and infrastructure
+errors remain distinct. The summarize-only action reads these retained results
+without another compile or KVM load; the raw result still holds the full logs.

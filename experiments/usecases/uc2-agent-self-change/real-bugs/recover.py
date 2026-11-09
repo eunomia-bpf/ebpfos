@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT))
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree', type=Path, required=True)
+    parser.add_argument('--summarize-only', action='store_true', help='extract current load causes without compiling or loading again')
     parser.add_argument('--project', action='store_true', help='project actual patches on the current configured source')
     parser.add_argument('--scope-commit', help='derive post-fix component closure using the shared source reader')
     parser.add_argument('--prepare-scope', action='store_true', help='compile every discovered live post-fix holder entry for a later normal-load publication')
@@ -32,6 +33,10 @@ def main():
     output = args.tree.resolve()/'inputs/real-fixes'
     output.mkdir(parents=True, exist_ok=True)
     pairs = list(csv.DictReader((HERE/'pairs.csv').open()))
+    if args.summarize_only:
+        summarize(output, pairs, json.loads((output/'projections.json').read_text()),
+                  json.loads((output/'current-replay.json').read_text()))
+        return
     commits = list(dict.fromkeys(row['commit'] for row in pairs))
     commands = []
 
@@ -277,6 +282,7 @@ def admit(tree, output, commit, projection, pairs):
 
 def summarize(output, pairs, projections, outcomes):
     """Keep every retained pair, including source/recipe/guest failures."""
+    from tools.eval.whole_image.verifier_diagnostics import classify, verifier_failure
     stages = {row['commit']:row['stage'] for row in outcomes}
     table = []
     for pair in pairs:
@@ -305,6 +311,30 @@ def summarize(output, pairs, projections, outcomes):
             row[version+'_load_attempts'] = len(attempts)
             row[version+'_normal_passes'] = passed
             row[version+'_load_errors'] = ';'.join(a['load_error'] for a in attempts)
+            row[version+'_load_tiers'] = ';'.join(sorted({a['tier'] for a in attempts}))
+            row[version+'_verified_errors'] = ';'.join(a.get('verified_error','') for a in attempts)
+            causes, classes = set(), set()
+            for attempt in attempts:
+                if attempt['tier']=='verified':
+                    continue
+                text = attempt.get('rejection', '')
+                if int(attempt.get('verified_error') or 0):
+                    cause, instruction = verifier_failure(text) if text else ('unrecorded verifier rejection', None)
+                    classes.add(classify(cause) if text else 'unrecorded_verifier_rejection')
+                    causes.add(cause)
+                else:
+                    classes.add('load_pipeline')
+                    causes.add(text or 'load error '+attempt['load_error'])
+            if not attempts:
+                observations = [observation for observation in data.get('observations', [])
+                                if observation.get('version')==version]
+                errors = {observation['error'] for observation in observations if observation.get('error')}
+                classes.add('compile_or_package' if errors else 'no_load_attempt')
+                causes.update(errors)
+                if not errors:
+                    causes.add(row['replay'] if not data else 'no packaged load for selected root')
+            row[version+'_failure_classes'] = ';'.join(sorted(classes))
+            row[version+'_failure_causes'] = '; '.join(sorted(causes))
         old, new = row['old_status'], row['new_status']
         row['pair_outcome'] = ('both_admitted' if old==new=='admitted' else
             'old_load_failed_new_admitted' if old=='load_failed' and new=='admitted' else
@@ -320,6 +350,14 @@ def summarize(output, pairs, projections, outcomes):
     write_if_changed(output/'current-pairs.csv', stream.getvalue())
     print('pair outcomes', {outcome:sum(r['pair_outcome']==outcome for r in table)
           for outcome in sorted({r['pair_outcome'] for r in table})}, flush=True)
+    from collections import Counter
+    failures = Counter(label for row in table for version in ['old','new']
+                       for label in row[version+'_failure_classes'].split(';') if label)
+    print('pair-version failure classes',dict(failures.most_common()),flush=True)
+    for row in table:
+        if row['pair_outcome'] in ['old_load_failed_new_admitted','old_admitted_new_load_failed']:
+            print('unattributed asymmetry',json.dumps({key:value for key,value in row.items()
+                if key in ['commit','function','pair_outcome'] or key.endswith(('_failure_causes','_failure_classes'))}),flush=True)
 
 
 def plan_scope(tree, output, commit, *, prepare=False):
