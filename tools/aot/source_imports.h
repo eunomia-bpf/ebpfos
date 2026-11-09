@@ -11,10 +11,87 @@
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/TargetParser/Triple.h"
 #include "llvm/Transforms/IPO/ExtractGV.h"
+#include "llvm/Transforms/Utils/Local.h"
 #include <set>
 #include <functional>
 
 namespace aot {
+// The image optimizer can eliminate a source object whose only purpose was an
+// unused native argument (for example a disabled lockdep key). Recover that
+// same dead operand from the image's original source unit, not from a proposed
+// replacement, readnone attributes, or the spelling/size of the object. Native
+// storage that is read, compared, returned or escaped keeps its real binding.
+inline bool discardUnusedNativeArguments(llvm::Module &module,
+    const llvm::json::Object *providers, const std::set<std::string> &native) {
+  using namespace llvm;
+  auto *units=providers ? providers->getObject("units") : nullptr;
+  auto root=providers ? providers->getString("source_root") : std::nullopt;
+  if (!units || !root) return false;
+  bool changed=false;
+  SmallVector<WeakTrackingVH,16> dead;
+  for (Function &function:module) {
+    if (!function.isDeclaration() || function.isIntrinsic() || function.isVarArg() ||
+        function.getCallingConv()!=CallingConv::C) continue;
+    StringRef name=ebpfos::nativeImportTarget(function);
+    if (!native.count(name.str())) continue;
+    auto *unit=units->getArray(name);
+    if (!unit || unit->empty() || !(*unit)[0].getAsString()) continue;
+    SmallVector<CallBase *,8> calls;
+    for (User *user:function.users())
+      if (auto *call=dyn_cast<CallBase>(user);call &&
+          call->getCalledFunction()==&function && !call->isMustTailCall() &&
+          call->getCallingConv()==CallingConv::C &&
+          call->getFunctionType()==function.getFunctionType()) calls.push_back(call);
+    if (calls.empty()) continue;
+    SmallString<256> path(*root);
+    sys::path::append(path,*(*unit)[0].getAsString(),"source.bc");
+    SMDiagnostic diagnostic;
+    auto source=parseIRFile(path,diagnostic,module.getContext());
+    if (!source) continue; // Optional optimization, never an admission gate.
+    auto *definition=source->getFunction(name);
+    if (!definition || !definition->hasExactDefinition() ||
+        definition->getCallingConv()!=function.getCallingConv() ||
+        definition->getFunctionType()!=function.getFunctionType()) continue;
+    for (Argument &argument:definition->args()) {
+      unsigned index=argument.getArgNo();
+      if (!argument.getType()->isPointerTy() || !argument.use_empty()) continue;
+      auto physical=[&](AttributeList attributes) {
+        for (auto kind:{Attribute::ByVal,Attribute::ByRef,Attribute::StructRet,
+             Attribute::InAlloca,Attribute::Preallocated,Attribute::InReg,
+             Attribute::Nest,Attribute::SwiftSelf,Attribute::SwiftError,Attribute::SwiftAsync})
+          if (attributes.hasParamAttr(index,kind)) return true;
+        return false;
+      };
+      if (physical(definition->getAttributes()) || physical(function.getAttributes())) continue;
+      for (CallBase *call:calls) {
+        if (physical(call->getAttributes()) || call->hasOperandBundles()) continue;
+        auto *value=call->getArgOperand(index);
+        if (isa<ConstantPointerNull>(value)) continue;
+        // Inferred call-site pointer promises must not turn the dead NULL
+        // register into LLVM poison. The native body never observes the word.
+        for (auto kind:{Attribute::NonNull,Attribute::Dereferenceable,
+                        Attribute::DereferenceableOrNull,Attribute::Alignment}) {
+          call->removeParamAttr(index,kind);
+          function.removeParamAttr(index,kind);
+        }
+        call->setArgOperand(index,ConstantPointerNull::get(cast<PointerType>(value->getType())));
+        if (isa<Instruction>(value)) dead.emplace_back(value);
+        changed=true;
+      }
+    }
+  }
+  for (auto &value:dead)
+    if (auto *instruction=dyn_cast_or_null<Instruction>(value))
+      RecursivelyDeleteTriviallyDeadInstructions(instruction);
+  // Metadata-only source witnesses do not require a .ksyms relocation. Remove
+  // declarations only after all executable/initializer uses have disappeared.
+  for (GlobalVariable &global:make_early_inc_range(module.globals())) {
+    global.removeDeadConstantUsers();
+    if (global.isDeclaration() && global.use_empty() && global.getSection()==".ksyms")
+      global.eraseFromParent();
+  }
+  return changed;
+}
 // A generated callee absent from native Linux is supplied by its retained
 // compiler output. Close these dependencies before native import spelling;
 // the verifier and JIT then see the actual bodies and ordinary call ABI.
@@ -66,6 +143,9 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
   bool progress = true;
   while (progress) {
     progress = false;
+    if (discardUnusedNativeArguments(target,providers,native)) {
+      if (imported) *imported=true;
+    }
     SmallVector<PendingImport, 16> pending;
     for (GlobalVariable &global : module->globals()) {
       auto name = global.getName().str();

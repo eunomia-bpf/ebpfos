@@ -1059,6 +1059,39 @@ def test_retained_package_closes_new_source_providers(tmp_path, refresh_symbols)
         'root': str(automatic/'7/load.bc'), 'helper': str(automatic/'8/load.bc')}
 
 
+    # Native LTO can remove objects used only as ignored C-call arguments.
+    # The original source body, not readnone or object size, decides whether
+    # its address is unobservable. Other native bindings remain untouched.
+    folder=tmp_path/'unused-native-operands';folder.mkdir()
+    (folder/'native.c').write_text(chr(10).join([
+        'void ignore(int *p, const char *label, void *key) { *p=7; }',
+        'long observe(void *key) { return key != (void *)0; }',
+        'void unknown(void *key);','']))
+    original=folder/'original';original.mkdir()
+    subprocess.run(['clang-18','-O2','-g','-emit-llvm','-c',folder/'native.c',
+                    '-o',original/'source.bc'],check=True)
+    (folder/'candidate.c').write_text(chr(10).join([
+        'static int dead,live;',
+        'extern void ignore(int *,const char *,void *);',
+        'extern long observe(void *); extern void unknown(void *);',
+        'long root(int *p) { ignore(p,"site",&dead); unknown(&live); return observe(&live); }','']))
+    subprocess.run(['clang-18','-target','bpf','-O2','-g','-emit-llvm','-c',
+                    folder/'candidate.c','-o',folder/'candidate.bc'],check=True)
+    providers=folder/'providers.json';providers.write_text(json.dumps(dict(
+        source_root=str(folder),units={name:['original',''] for name in ['ignore','observe','unknown']})))
+    boundary=folder/'native.txt';boundary.write_text(chr(10).join(['ignore','observe','unknown','']))
+    result=folder/'closed.bc'
+    subprocess.run([compiler,'--imports',providers,boundary,folder/'candidate.bc','root',result],check=True)
+    text=subprocess.check_output(['llvm-dis-18',result,'-o','-'],text=True)
+    ignore=next(line for line in text.splitlines() if 'call void @ignore(' in line)
+    assert ignore.count('ptr null')==2 and 'nonnull' not in ignore
+    assert not any(line.startswith('@dead =') or line.startswith('@.str =') for line in text.splitlines())
+    assert any(line.startswith('@live = external') for line in text.splitlines())
+    for name in ['observe','unknown']:
+        assert any('call ' in line and '@'+name+'(' in line and '@live' in line for line in text.splitlines())
+    subprocess.run(['opt-18','-passes=verify',result,'-disable-output'],check=True)
+
+
 def test_in_place_source_import_refresh_keeps_complete_provider_modules(tmp_path, monkeypatch):
     native, previous, output = prepare_retained_source_provider(tmp_path)
     # The live provider names the canonical module being refreshed. A reader

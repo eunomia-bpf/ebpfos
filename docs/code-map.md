@@ -648,7 +648,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Configure an AOT kernel rung in its one reusable Kbuild directory. | [rung.py](../tools/aot/rung.py) |
 | Read the source section records carried through the LLVM BPF backend. | [sections.py](../tools/aot/sections.py) |
 | Resolve absent native imports from the census's already compiled bodies. | [source_imports.cpp](../tools/aot/source_imports.cpp) |
-| A generated callee absent from native Linux is supplied by its retained compiler output. Close these dependencies before native import spelling; the verifier and JIT then see the actual bodies and ordinary call ABI. | [source_imports.h](../tools/aot/source_imports.h) |
+| Close absent/private callee imports with retained compiler bodies; discard native pointer operands only when the image source definition does not use the formal, so eliminated objects need no fabricated allocation. | [source_imports.h](../tools/aot/source_imports.h) |
 | Recover original section metadata before the BPF admission object repacks it. | [source_sections.cpp](../tools/aot/source_sections.cpp) |
 | The shared compiler binds retained KOperation calls before instruction selection. | [test_bind_koperations.py](../tools/aot/test_bind_koperations.py) |
 | AOT packaging keeps boot bodies and their native call operands intact. | [test_census.py](../tools/aot/test_census.py) |

@@ -356,6 +356,22 @@ def summarize(output, pairs, projections, outcomes):
     failures = Counter(label for row in table for version in ['old','new']
                        for label in row[version+'_failure_classes'].split(';') if label)
     print('pair-version failure classes',dict(failures.most_common()),flush=True)
+    both = [row for row in table if row['pair_outcome']=='both_load_failed']
+    # One pair can have different terminal causes on its two versions. Rank
+    # distinct pairs per class, then show the associated version denominator;
+    # never turn a generic load refusal into a defect-selective catch.
+    pair_classes = Counter(label for row in both
+        for label in set((row['old_failure_classes']+';'+row['new_failure_classes']).split(';')) if label)
+    print('both-load-failed ranking', json.dumps([
+        dict(failure_class=label, pairs=count, versions=sum(
+            label in row[version+'_failure_classes'].split(';')
+            for row in both for version in ['old','new']))
+        for label,count in pair_classes.most_common()]), flush=True)
+    for label,_ in pair_classes.most_common():
+        causes = Counter(row[version+'_failure_causes'] for row in both
+            for version in ['old','new'] if label in row[version+'_failure_classes'].split(';'))
+        print('both-load-failed causes',label,json.dumps(causes.most_common()),flush=True)
+
     for row in table:
         if row['pair_outcome'] in ['old_load_failed_new_admitted','old_admitted_new_load_failed']:
             print('unattributed asymmetry',json.dumps({key:value for key,value in row.items()
