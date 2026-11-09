@@ -34,9 +34,12 @@ def main():
             if args.baseline:
                 before=args.baseline.resolve()/unit.relative_to(corpus)
                 if before.exists():command += ["--original",str(before)]
+            print(json.dumps(dict(input=str(unit))),flush=True)
             result=subprocess.run(command,capture_output=True,text=True)
+            destination.with_suffix(".log").write_text(result.stderr)
             if result.returncode:
                 failures.append(dict(input=str(unit),returncode=result.returncode,stderr=result.stderr))
+                print(json.dumps(failures[-1]),flush=True)
                 continue
             for line in destination.read_text().splitlines():
                 row=json.loads(line)

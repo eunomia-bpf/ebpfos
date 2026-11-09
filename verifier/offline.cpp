@@ -12,6 +12,7 @@ using ebpfos::effects::source::sharedType;
 static cl::opt<std::string> Input("input", cl::Required);
 static cl::opt<std::string> Original("original", cl::init(""));
 static cl::opt<std::string> Output("output", cl::Required);
+static cl::opt<bool> Trace("trace",cl::desc("Trace source analysis for a failed corpus module"));
 
 static std::string typeKey(DIType *type) {
   SmallPtrSet<DIType *,16> active;
@@ -118,6 +119,7 @@ static json::Object analyze(Function &function,Module *original) {
   unsigned index=0;
   for(auto &i:instructions(function)) {
     ++index;
+    if(Trace)errs()<<function.getName()<<":"<<index<<":"<<i.getOpcodeName()<<"\n";
     if(auto *s=dyn_cast<StoreInst>(&i))
       store(reader,i,s->getPointerOperand(),s->getValueOperand(),index,typed,writes,old?&permissions:nullptr);
     else if(auto *a=dyn_cast<AtomicRMWInst>(&i)) {
@@ -191,7 +193,10 @@ int main(int argc,char **argv) {
   if(!Original.empty()){old=parseIRFile(Original,diagnostic,oldContext);if(!old){diagnostic.print(argv[0],errs());return 2;}}
   std::error_code error;raw_fd_ostream output(Output,error);
   if(error){errs()<<error.message()<<'\n';return 2;}
-  for(auto &function:*module)if(!function.isDeclaration())
+  for(auto &function:*module)if(!function.isDeclaration()) {
+    if(Trace)errs()<<"BEGIN "<<function.getName()<<"\n";
     output<<json::Value(analyze(function,old.get()))<<'\n';
+    output.flush();
+  }
   return 0;
 }
