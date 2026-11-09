@@ -1797,3 +1797,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-09 13:12Z: "英文 LaTeX 现在就去改"
 
 - 2026-11-09 13:12Z (on the mathematical model and static guarantees): "也要做, 但不要接入现在的 pipeline"
+
+- 2026-11-09 13:18Z: "我们需要一个story.md 吗"
