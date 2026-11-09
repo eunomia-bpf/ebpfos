@@ -13,6 +13,7 @@ from pathlib import Path
 import subprocess
 
 from tools.aot.lower_unit import lower
+from tools.aot.lower_stage import runner, stages
 from tools.aot.elf import ELF, BTF_HEADER, btf_dump, btf_records
 
 
@@ -124,8 +125,18 @@ def compare(tree, mode):
     for row in rows:
         unit = output/mode/row['id']
         if not (mode == 'baseline' and (unit/'result.json').is_file()):
+            source = tree/'src'/(row['id']+'.bc')
+            planned = None
+            if mode == 'candidate':
+                # The shared extractor can refresh src while other lanes
+                # build Native. Compare from the retained offset-free input
+                # immediately before assembly, not a moving source symlink.
+                source = output/'baseline'/row['id']/'idioms.bc'
+                planned = stages(runner(tree, tree/'inputs/native.vmlinux'), tree/'compiler')
+                first = next(i for i, stage in enumerate(planned) if stage[0] == 'idioms')
+                planned = planned[first+1:]
             lower(tree/'compiler', tree/'inputs/native.vmlinux',
-                  tree/'src'/(row['id']+'.bc'), unit, bind_cpu=mode != 'baseline')
+                  source, unit, bind_cpu=mode != 'baseline', planned=planned)
         status = json.loads((unit/'result.json').read_text())
         if status['stage'] != 'compiled':
             raise RuntimeError(row['function']+': '+status['error'])

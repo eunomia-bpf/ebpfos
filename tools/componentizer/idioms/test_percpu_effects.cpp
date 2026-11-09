@@ -4,10 +4,12 @@
 #include "llvm/IR/Verifier.h"
 #include "../component_link/cpu_coordinates.h"
 #include "llvm/Passes/PassBuilder.h"
+#include "llvm/Support/Signals.h"
 #include <cstdio>
 
 int main() {
   using namespace llvm;
+  sys::PrintStackTraceOnErrorSignal("test_percpu_effects");
   unsigned checks = 0;
   auto expect = [&](bool condition) { ++checks; if (!condition) {
     std::fprintf(stderr,"CPU_EFFECT_FAILED check=%u\n",checks);std::abort();
@@ -159,6 +161,7 @@ int main() {
   }
   // Select a CPU before applying a member offset in its original layout.
   // The argument to stock this_cpu_ptr must remain the whole template.
+  std::fprintf(stderr,"CPU_TEMPLATE_SELECTIONS\n");
   for(unsigned mode=0;mode<9;++mode) {
     LLVMContext c;Module m("CPU template selection order",c);
     m.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
@@ -202,6 +205,7 @@ int main() {
   }
   // Importing original per-CPU storage must not leave aliases pointing at
   // a declaration. Preserve exact address identity; leave replaceable aliases.
+  std::fprintf(stderr,"CPU_SOURCE_ALIASES\n");
   for (unsigned mode=0;mode<4;++mode) {
     LLVMContext c;Module m("CPU source alias",c);
     auto *word=Type::getInt64Ty(c);auto *array=ArrayType::get(word,2);
@@ -236,6 +240,7 @@ int main() {
   // Link coordinates are integers, including zero and equal nonzero
   // values for distinct source spellings. Optimizers must retain both cases.
   for (uint64_t bound : {uint64_t(0),uint64_t(16)}) {
+    std::fprintf(stderr,"CPU_COORDINATES bound=%llu\n",(unsigned long long)bound);
     LLVMContext c;Module m("symbolic CPU coordinates",c);
     m.setDataLayout("e-p:64:64-i64:64-n8:16:32:64-S128");
     IRBuilder<> b(c);
@@ -276,6 +281,10 @@ int main() {
       marker->replaceAllUsesWith(ConstantExpr::getIntToPtr(b.getInt64(bound),marker->getType()));
       marker->eraseFromParent();
     }
+    // Binding mutates IR outside the pass manager. Discard analyses of the
+    // symbolic module before optimizing its bound form.
+    modules.invalidate(m,PreservedAnalyses::none());
+    std::fprintf(stderr,"CPU_BOUND_COORDINATE_OPTIMIZATION\n");
     optimize.run(m,modules);
     expect(cast<ConstantInt>(result(zero))->getZExtValue()==(bound==0));
     expect(cast<ConstantInt>(result(equal))->isOne());
