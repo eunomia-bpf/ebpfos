@@ -175,7 +175,7 @@ components-control: tools
 # Compile the shared off-path observer before component experiments use it.
 .PHONY: components-object-control
 components-object-control: native
-	$(PYTHON) -c 'from pathlib import Path; from runtime.native.native_build import observer_module; t=Path("$(T)"); print(observer_module(t/"build", t/"kernel", t/"runtime-observer", pahole="scripts/pahole-globals.sh"))'
+	$(PYTHON) -c 'from pathlib import Path; from runtime.native.native_build import observer_module; t=Path("$(T)"); print(observer_module(t/"build", t/"kernel", t/"runtime-observer", pahole=Path.cwd()/"scripts/pahole-globals.sh"))'
 
 # Exercise discovery with shared private holders, table callbacks and syscalls.
 .PHONY: components-discovery-control
