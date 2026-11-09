@@ -511,3 +511,23 @@ unchanged external providers remain the producer's. No ABI check is removed
 or added. The shared adapter also runs make from the configured Kbuild
 working directory: job 92 exposed generated-header dependencies resolved
 relative to the repository instead of that build directory.
+
+Jobs 94 and 95 (9bf90312d2) completed E4 and scheduler-holder packaging.
+Normal-load jobs 96 and 97 admitted page_cache_sync_ra (one body) and
+fileattr_fill_flags (two bodies). Job 98 admitted the real scheduler fix's
+__sched_fork (one body) and sched_fork (two bodies), but rejected the
+additionally packaged set_load_weight root on a nullable sched_class pointer.
+That helper is a private member rather than a discovered entry. Scope
+preparation now packages only the discovered entry roots while retaining all
+compiled members as proposed-source providers. This is entry selection,
+not a changed verifier rule or trusted retry.
+
+These loads used the current Native image, not a scoped execution test.
+The minimal configuration produced by the later config target has no
+CGROUPS, EBPFOS_PTVIEW or FUNCTION_TRACER. The scheduler catalog therefore
+has no text entry binding for sched_fork, and the source-copy join marked
+the prepared text targets false. No empty publication counts as a passed
+scope test. The existing compiled image also predates the current native.o;
+its 5988 verified / 70280 trusted / 486 native count and seven concrete
+export failures do not establish a new matching boot comparison. Runtime
+scope tests need a matching image with the actual binding facilities.

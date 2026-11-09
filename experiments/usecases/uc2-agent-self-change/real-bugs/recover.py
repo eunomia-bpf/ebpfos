@@ -350,7 +350,7 @@ def plan_scope(tree, output, commit, *, prepare=False):
             recipe = path.parent/('.'+path.with_suffix('.o').name+'.cmd')
             products = work/('proposal-'+str(index))
             entries.extend(compile_proposal(tree, recipe, members, products,
-                overlay=folder/proposal['guest_label']/'source-overlay.json'))
+                overlay=folder/proposal['guest_label']/'source-overlay.json', targets=roots))
             compilations.extend(json.loads((products/'compiled/compilation.json').read_text()))
         # The shared join carries the actual inline-owner observations and
         # binding targets. Retired init members stay in the discovery report.

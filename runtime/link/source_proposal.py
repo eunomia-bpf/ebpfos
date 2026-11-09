@@ -2,7 +2,8 @@
 
 Only candidate products live below ``out`` in the same configuration tree.
 Native, compiler tools, stage recipes and provider units remain shared. This
-adapter neither rebuilds the image nor makes an admission decision.
+adapter neither rebuilds the image nor makes an admission decision. Optional
+``targets`` select publication roots; other compiled members remain providers.
 """
 import csv
 import json
@@ -19,7 +20,7 @@ from runtime.native.native_entries import source_type_command
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def prepare(tree, recipe, functions, out, *, source=None, overlay=None):
+def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=None):
     tree, out = Path(tree).resolve(), Path(out).resolve()
     build, compiler, inputs = tree/'build', tree/'compiler', tree/'inputs'
     out.mkdir(parents=True, exist_ok=True)
@@ -90,5 +91,5 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None):
                    compiler/'census-unit', compiler/'bpf-codegen',
                    providers=out/'source-providers.json',
                    native_symbols=inputs/'native-callable-symbols.txt',
-                   selection=set(functions))
+                   selection=set(functions if targets is None else targets))
     return json.loads((out/'prepared/entries.json').read_text())
