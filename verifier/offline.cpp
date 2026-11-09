@@ -67,10 +67,25 @@ static std::set<std::string> authority(Function &function) {
 static void store(Reader &reader,Instruction &i,const Value *pointer,const Value *value,
     unsigned index,Findings &typed,Findings &writes,const std::set<std::string> *permissions) {
   reader.memorySite=&i;
-  auto *slot=sourceType(reader,pointer);
   const auto &layout=i.getModule()->getDataLayout();
   auto size=layout.getTypeStoreSize(value->getType());
+  int64_t offset=0;
+  auto *base=GetPointerBaseWithConstantOffset(pointer,offset,layout);
+  auto *owner=sourceType(reader,base);
+  DIType *slot=nullptr;
+  bool overlaps=false;
+  if(owner && offset>=0 && !size.isScalable()) {
+    SmallPtrSet<DIType *,16> active;
+    slot=reader.pointerField(owner,uint64_t(offset)*8,size.getFixedValue()*8,active);
+    active.clear();
+    overlaps=ebpfos::effects::source::touchesPointerStorage(
+      owner,uint64_t(offset)*8,size.getFixedValue()*8,active);
+    if(!slot)slot=storageType(reader.sourceMember(owner,uint64_t(offset)*8,size.getFixedValue()*8));
+    if(!slot && offset==0 && owner->getSizeInBits()==size.getFixedValue()*8)slot=owner;
+  }
   bool pointerSlot=slot && slot->getTag()==dwarf::DW_TAG_pointer_type;
+  if(!owner)typed.add("unresolved",index,"destination_source_type_unresolved");
+  else if(overlaps && !pointerSlot)typed.add("unresolved",index,"partial_or_ambiguous_pointer_storage");
   if(value->getType()->isPointerTy() || pointerSlot) {
     if(!slot || size.isScalable() || slot->getSizeInBits()!=size.getFixedValue()*8)
       typed.add("unresolved",index,"unique_full_source_slot_required");

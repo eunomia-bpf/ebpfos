@@ -8,6 +8,8 @@ LDLIBS = $(shell $(LLVM_CONFIG) --ldflags --system-libs --libs core irreader ana
 all: $(BUILD)/offline
 $(BUILD)/offline: offline.cpp $(wildcard tools/componentizer/effects/*.h) $(wildcard ../tools/componentizer/plan/*.h)
 	mkdir -p $(BUILD)
-	$(CXX) -O2 $(CPPFLAGS) -std=c++17 -Wno-unused-function $< $(LDLIBS) -o $@
+	$(CXX) -O2 $(CPPFLAGS) -std=c++17 -Wno-unused-function -MMD -MP -MF $(BUILD)/offline.d $< $(LDLIBS) -o $@
 test: all
 	python3 test_offline.py --binary $(BUILD)/offline --out $(BUILD)/tests
+
+-include $(BUILD)/offline.d
