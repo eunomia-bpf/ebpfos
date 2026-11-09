@@ -38,7 +38,27 @@ using Source = std::tuple<std::string, unsigned, std::string>;
 // A surviving body belongs to its compilation unit, even when its source
 // declaration or inlined member lives in a header. Static spellings alone
 // cannot select the configured owner.
-using Owner = std::tuple<std::string, std::string, Source>;
+// Physical owner identities recur in millions of copy edges. Retain their
+// strings once; sets and temporary closures carry only a stable reference.
+using OwnerIdentity = std::tuple<std::string, std::string, Source>;
+class Owner {
+ const OwnerIdentity *identity;
+ static const OwnerIdentity *intern(OwnerIdentity value) {
+  static std::set<OwnerIdentity> identities;
+  return &*identities.insert(std::move(value)).first;
+ }
+public:
+ Owner(std::string symbol,std::string unit,Source source)
+  :identity(intern({std::move(symbol),std::move(unit),std::move(source)})) {}
+ const OwnerIdentity &get() const {return *identity;}
+ bool operator<(const Owner &other) const {return get()<other.get();}
+};
+struct FunctionOwners {
+ std::string name;
+ bool known=false,missing=false;
+ std::set<std::string> copies,definitions;
+ std::set<Owner> scopedCopies,scopedDefinitions;
+};
 static Source source(const DISubprogram *scope) {
  if (!scope || !scope->getFile()) return {};
  return {ebpfos::sourceFilePath(scope->getFile()->getDirectory(),scope->getFile()->getFilename()),
@@ -69,14 +89,9 @@ static json::Array strings(const std::set<std::string> &values) {
  json::Array out;for (auto &value:values)out.push_back(value);return out;
 }
 static json::Object ownerSource(const Owner &owner) {
- auto &[symbol,unit,key]=owner;
+ auto &[symbol,unit,key]=owner.get();
  return json::Object{{"native_symbol",symbol},{"unit",unit},{"file",std::get<0>(key)},
   {"line",std::get<1>(key)},{"source_function",std::get<2>(key)}};
-}
-static Owner sourceOwner(const json::Object &row) {
- return {row.getString("native_symbol")->str(),row.getString("unit")->str(),
-  Source{row.getString("file")->str(),unsigned(*row.getInteger("line")),
-   row.getString("source_function")->str()}};
 }
 static json::Array ownerSources(const std::set<Owner> &owners) {
  json::Array out;
@@ -124,9 +139,16 @@ int main(int argc,char **argv) {
   addRecord(record);auto &inputs=recordInputs[record];
   if(std::find(inputs.begin(),inputs.end(),input)==inputs.end())inputs.push_back(input);
  };
+ std::string componentReport,componentSource;
  bool afterInitmem=false,components=false,taskView=false;std::set<std::string> viewChanges;
  for(int index=3;index<argc;++index) {
   if(StringRef(argv[index])=="--components") {components=true;continue;}
+  if(StringRef(argv[index])=="--component-report") {
+   componentReport=argv[++index];components=true;continue;
+  }
+  if(StringRef(argv[index])=="--component-source") {
+   componentSource=argv[++index];continue;
+  }
   if(StringRef(argv[index])=="--inline-inputs") {
    if(index+1>=argc){errs()<<"inline inputs requires the owning native link receipt\n";return 2;}
    inlineInputs=argv[++index];continue;
@@ -637,7 +659,7 @@ int main(int argc,char **argv) {
   while(!pending.empty()) {
    auto current=std::move(pending.back());pending.pop_back();
    if(!visited.insert(current).second)continue;
-   for(auto &owner:copySources[current.first])if(std::get<1>(owner)==current.second)
+   for(auto &owner:copySources[current.first])if(std::get<1>(owner.get())==current.second)
     resultCopies[key].insert(owner);
    auto i=inputInto.find(current);
    if(i!=inputInto.end())pending.insert(pending.end(),i->second.begin(),i->second.end());
@@ -647,6 +669,11 @@ int main(int argc,char **argv) {
  for(auto &[key,owners]:sourceAdditions)copySources[key].insert(owners.begin(),owners.end());
  for(auto &[key,count]:unknownAdditions)unresolved[key]+=count;
  for(auto &[key,count]:recordUnknownAdditions)recordUnresolved[key]+=count;
+ // Transitive additions have been incorporated. Release the duplicate edge
+ // sets before constructing the component graph and output records.
+ additions.clear();sourceAdditions.clear();unknownAdditions.clear();recordUnknownAdditions.clear();
+ inputInto.clear();inlinedInto.clear();inputOrigins.clear();copiedResults.clear();
+ inputDeclarations.clear();namedDeclarations.clear();declarations.clear();recordNodes.clear();
  auto assemblySymbols=asm_lifter::readModuleSymbols(module->getModuleInlineAsm());
  auto simpleC=[](const Function &function) {
   if(function.isDeclaration()||function.getCallingConv()!=CallingConv::C||function.isVarArg()||
@@ -731,6 +758,23 @@ int main(int argc,char **argv) {
   entries.push_back(std::move(entry));
  }
  json::Array functions;
+ std::vector<FunctionOwners> functionOwners;
+ auto appendFunction=[&](const std::string &name,const Source &key,const std::string &origin,
+  std::set<std::string> defined,std::set<std::string> copied,
+  std::set<Owner> scopedDefinitions,std::set<Owner> scopedCopies) {
+  bool missing=unresolved[key]||recordUnresolved[key];
+  if(componentReport.empty())
+   functions.push_back(json::Object{{"function",name},{"file",std::get<0>(key)},
+    {"line",std::get<1>(key)},{"source_name",std::get<2>(key)},{"origin",origin},
+    {"unresolved_native_ranges",int64_t(unresolved[key])},
+    {"unresolved_inline_records",int64_t(recordUnresolved[key])},
+    {"native_definitions",strings(defined)},{"native_copies",strings(copied)},
+    {"native_copy_sources",ownerSources(scopedCopies)},
+    {"native_definition_sources",ownerSources(scopedDefinitions)}});
+  else functions.push_back(json::Object{{"function",name},{"file",std::get<0>(key)}});
+  if(components)functionOwners.push_back({name,known(key),missing,std::move(copied),
+   std::move(defined),std::move(scopedCopies),std::move(scopedDefinitions)});
+ };
  std::set<Source> represented;
  // Header statics can have one declaration location and distinct configured
  // bodies. Keep complete records for missing-unit intake; once another unit's
@@ -752,7 +796,7 @@ int main(int argc,char **argv) {
   if(auto unit=localUnits.find(name);unit!=localUnits.end()) {
    const auto &units=representedUnits[key];
    auto foreign=[&](const Owner &owner) {
-    return std::get<1>(owner)!=unit->second&&units.count(std::get<1>(owner));
+    return std::get<1>(owner.get())!=unit->second&&units.count(std::get<1>(owner.get()));
    };
    for(auto i=scopedDefinitions.begin();i!=scopedDefinitions.end();)
     if(foreign(*i))i=scopedDefinitions.erase(i);else ++i;
@@ -761,23 +805,17 @@ int main(int argc,char **argv) {
    // Unscoped identities remain obligations. Remove only names whose known
    // physical owners all belong to another represented source instance.
    auto namesIn=[](const std::set<Owner> &owners){std::set<std::string> names;
-    for(auto &owner:owners)names.insert(std::get<0>(owner));return names;};
+    for(auto &owner:owners)names.insert(std::get<0>(owner.get()));return names;};
    auto ownDefinitions=namesIn(scopedDefinitions),ownCopies=namesIn(scopedCopies);
-   for(auto &owner:definitionSources[key])if(!ownDefinitions.count(std::get<0>(owner)))defined.erase(std::get<0>(owner));
-   for(auto &owner:copySources[key])if(!ownCopies.count(std::get<0>(owner)))copied.erase(std::get<0>(owner));
+   for(auto &owner:definitionSources[key])if(!ownDefinitions.count(std::get<0>(owner.get())))defined.erase(std::get<0>(owner.get()));
+   for(auto &owner:copySources[key])if(!ownCopies.count(std::get<0>(owner.get())))copied.erase(std::get<0>(owner.get()));
   }
   auto *body=module->getFunction(name);
   for(auto &owner:resultCopies[{key,sourceUnitPath(body?body->getSubprogram():nullptr)}]) {
-   copied.insert(std::get<0>(owner));scopedCopies.insert(owner);
+   copied.insert(std::get<0>(owner.get()));scopedCopies.insert(owner);
   }
-  functions.push_back(json::Object{{"function",name},{"file",std::get<0>(key)},
-   {"line",std::get<1>(key)},{"source_name",std::get<2>(key)},
-   {"origin","llvm_definition"},
-   {"unresolved_native_ranges",int64_t(unresolved[key])},
-   {"unresolved_inline_records",int64_t(recordUnresolved[key])},
-   {"native_definitions",strings(defined)},{"native_copies",strings(copied)},
-   {"native_copy_sources",ownerSources(scopedCopies)},
-   {"native_definition_sources",ownerSources(scopedDefinitions)}});
+  appendFunction(name,key,"llvm_definition",std::move(defined),std::move(copied),
+   std::move(scopedDefinitions),std::move(scopedCopies));
  }
  // Optimized IR has already erased many always-inline/static definitions.
  // Their final DWARF ranges still identify every surviving containing body.
@@ -788,17 +826,56 @@ int main(int argc,char **argv) {
    std::to_string(std::get<1>(key))+":"+std::get<2>(key);
   auto copied=owners;auto scopedCopies=copySources[key];
   for(auto &origin:resultOrigins[key])for(auto &owner:resultCopies[origin]) {
-   copied.insert(std::get<0>(owner));scopedCopies.insert(owner);
+   copied.insert(std::get<0>(owner.get()));scopedCopies.insert(owner);
   }
-  functions.push_back(json::Object{{"function",selector},{"file",std::get<0>(key)},
-   {"line",std::get<1>(key)},{"source_name",std::get<2>(key)},
-   {"origin",owners.empty()?"compiler_result_copy":definitions[key].empty()?"dwarf_inline":"dwarf_definition"},
-   {"unresolved_native_ranges",int64_t(unresolved[key])},
-   {"unresolved_inline_records",int64_t(recordUnresolved[key])},
-   {"native_definitions",strings(definitions[key])},{"native_copies",strings(copied)},
-   {"native_copy_sources",ownerSources(scopedCopies)},
-   {"native_definition_sources",ownerSources(definitionSources[key])}});
+  appendFunction(selector,key,owners.empty()?"compiler_result_copy":definitions[key].empty()?"dwarf_inline":"dwarf_definition",
+   definitions[key],std::move(copied),definitionSources[key],std::move(scopedCopies));
  }
+ if(!componentReport.empty()) {
+  copies.clear();definitions.clear();copySources.clear();definitionSources.clear();
+  resultCopies.clear();resultOrigins.clear();
+ }
+ // Counts retain unions of names, never complete overlapping catalogs.
+ struct ComponentCounts {
+  uint64_t count=0,empty=0,multiple=0,multiEntry=0,replaceable=0;
+  std::set<std::string> members,entries,replaceableMembers;
+ };
+ std::map<std::string,ComponentCounts> counts;
+ std::ofstream detail;
+ std::set<std::string> sourceMembers;
+ std::optional<json::Object> selected;
+ std::tuple<bool,size_t,size_t,std::string> selectionKey;
+ if(!componentReport.empty()) {
+  detail.open(componentReport+"/components.csv");
+  detail<<"id,kind,members,private_members,entry_points,entry_bindings,operations_tables,imports,native_only_holders,unbound_entries,replaceable,boot_only,inline_ranges_complete,open_indirect_calls\n";
+  for(auto &value:functions) {
+   auto &row=*value.getAsObject();auto file=row.getString("file").value_or("");
+   if(!componentSource.empty()&&("/"+file).str().find(componentSource)!=std::string::npos)
+    sourceMembers.insert(row.getString("function")->str());
+  }
+ }
+ std::function<bool(const json::Object &,const std::set<std::string> &,
+  const std::set<std::string> &,const std::set<std::string> &,bool)> observe;
+ if(!componentReport.empty())observe=[&](const json::Object &component,const std::set<std::string> &members,
+  const std::set<std::string> &entries,const std::set<std::string> &sources,bool fileOperations) {
+  auto kind=component.getString("kind")->str();auto &totals=counts[kind];
+  bool replaceable=component.getBoolean("replaceable").value_or(false);
+  ++totals.count;totals.empty+=members.empty();totals.multiple+=members.size()>1;
+  totals.multiEntry+=entries.size()>1;totals.replaceable+=replaceable;
+  totals.members.insert(members.begin(),members.end());totals.entries.insert(entries.begin(),entries.end());
+  if(replaceable)totals.replaceableMembers.insert(members.begin(),members.end());
+  auto quoted=[&](StringRef value) {detail<<'"';for(char c:value) {if(c=='"')detail<<'"';detail<<c;}detail<<'"';};
+  quoted(*component.getString("id"));detail<<',';quoted(kind);
+  for(auto key:{"members","private_members","entry_points","entry_bindings","operations_tables","imports","native_only_holders","unbound_entries"})
+   detail<<','<<*component.getInteger(key);
+  for(auto key:{"replaceable","boot_only","inline_ranges_complete"})detail<<','<<(component.getBoolean(key).value_or(false)?"True":"False");
+  detail<<','<<component.getInteger("open_indirect_calls").value_or(0)<<'\n';
+  bool matches=false;for(auto &name:sources)matches|=sourceMembers.count(name);
+  auto key=std::make_tuple(fileOperations,members.size(),entries.size(),component.getString("id")->str());
+  if(!matches||members.size()<=1||entries.empty()||(selected&&key<=selectionKey))return false;
+  selectionKey=std::move(key);return true;
+ };
+
  json::Object catalog;
  json::OStream output(outs());
  output.objectBegin();
@@ -810,7 +887,7 @@ int main(int argc,char **argv) {
   // layout, ownership, lifetime or compilation decision.
   ebpfos::native_set::StaticDataIdentities allocations(argv[2]);
   ebpfos::native_set::SourceStaticVariables storage(argv[2],allocations);
-  catalog=minimalComponents(*module,functions,entries,assemblySymbols.references,!assemblySymbols.parseFailed,
+  catalog=minimalComponents(*module,std::move(functionOwners),entries,assemblySymbols.references,!assemblySymbols.parseFailed,
    [&](GlobalVariable &global)->std::optional<json::Object> {
     std::optional<ebpfos::native_set::StaticAllocation> object;
     // Promoted table definitions still need their source-local coordinates.
@@ -824,9 +901,18 @@ int main(int argc,char **argv) {
     if(!object)return {};
     return json::Object{{"native_symbol",object->name},{"native_section",object->section},
      {"native_offset",int64_t(object->offset)}};
-   },viewChanges,[&](json::Object component) { output.value(std::move(component)); },taskView);
+   },viewChanges,[&](json::Object component) {
+    if(componentReport.empty())output.value(std::move(component));else selected=std::move(component);
+   },taskView,observe);
+  if(!componentReport.empty()&&selected)output.value(std::move(*selected));
   output.arrayEnd();
   output.attributeEnd();
+ }
+ if(!componentReport.empty()) {
+  detail.close();std::ofstream summary(componentReport+"/coverage.csv");
+  summary<<"kind,components,empty_components,multi_member_components,multi_entry_components,functions,entry_points,replaceable_components,replaceable_functions\n";
+  for(auto &[kind,row]:counts)summary<<kind<<','<<row.count<<','<<row.empty<<','<<row.multiple<<','<<row.multiEntry<<','
+   <<row.members.size()<<','<<row.entries.size()<<','<<row.replaceable<<','<<row.replaceableMembers.size()<<'\n';
  }
  json::Object result{{"schema",3},
   {"llvm_definitions",int64_t(roots.size())},
@@ -849,6 +935,7 @@ int main(int argc,char **argv) {
    {"expected_lto",int64_t(1)},{"observed_lto",int64_t(observedLTO)},
    {"consumed_pairs",int64_t(consumedPairs.size())},{"gaps",std::move(gaps)}};
  }
+ if(!componentReport.empty())result.erase("entries");
  if(!entryImage.empty())result["entry_image"]=entryImage;
  if(!nativeSymbolsPath.empty())result["native_symbols"]=nativeSymbolsPath;
  for(auto &field:catalog)result[field.first]=std::move(field.second);

@@ -1,0 +1,3 @@
+job,revision,binding_scope,kind,components,empty_components,multi_member_components,multi_entry_components,functions,entry_points,replaceable_components,replaceable_functions
+221,be21fcdf44ab2b87932b638da661b72f8ac157fb,global,function,9308,0,6075,0,20987,7812,0,0
+221,be21fcdf44ab2b87932b638da661b72f8ac157fb,global,operations,3094,0,2555,1306,20984,5637,325,506

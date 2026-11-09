@@ -261,3 +261,29 @@ hook or admission check. The affected component run was stopped at its step
 supervisor before Source updating. Its current Native/observer make child
 keeps the tree lock until it finishes; no other job or child was signalled.
 Existing outputs and raw logs are retained for the incremental retry.
+
+## Discovery resource correction
+
+The first full-image reader job (221, revision be21fcdf44) ended Killed after
+83 minutes. Its global report had completed: 9,308 function components and
+3,094 operations components, with 325 operations components marked eligible
+and zero function components marked eligible. This flag remains discovery
+eligibility, rather than successful live replacement. The task-view report
+was unfinished. The retained global catalog is 1,431,416,805 compressed bytes;
+the two scalar CSVs total 1,048,399 bytes. The coordinator observed 41.5 GB
+resident memory; the run retained no maximum-RSS receipt, so this is an
+observed lower bound, not a measured peak.
+
+Before another full-image run, the same reader was changed to intern physical
+owner identities, release transitive-copy intermediates, reuse per-body call
+facts, and write each scalar component row directly. The pipeline retains a
+complete member/entry/table catalog only for its image-selected filesystem
+closure, streaming that selection into gzip without parsing the overlapping
+whole-image catalog in Python. Selection remains source ownership, then a
+file-operations holder, larger membership, entry count and image identity;
+all closures still contribute to the reported counts. Existing focused
+ELF/IR controls compare the compact report and selected closure against the
+complete catalog. Each new reader invocation records GNU time's elapsed time
+and maximum RSS in discovery-resource.txt. The next full-image run must fit
+well below half the node's 61 GB; resource observations remain diagnostics,
+and add no compiler, verifier or runtime admission rule.

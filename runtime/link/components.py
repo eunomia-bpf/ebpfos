@@ -11,6 +11,7 @@ import json
 from contextlib import ExitStack
 import sys
 import subprocess
+import shutil
 import tempfile
 from pathlib import Path
 
@@ -49,7 +50,7 @@ class Components:
 
     @classmethod
     def discover(cls, ir, image, *, work, remarks=(), after_initmem=False, changed_members=(),
-                 build=None, source_tree=None, reader=None, task_view=False, source_modules=()):
+                 build=None, source_tree=None, reader=None, task_view=False, source_modules=(), report_source=None):
         """Derive components, or needed per-view caller paths for changed members."""
         work = Path(work).resolve()
         work.mkdir(parents=True, exist_ok=True)
@@ -69,6 +70,22 @@ class Components:
                 command.append("--after-initmem")
             if task_view:
                 command.append("--task-view")
+            if report_source is not None:
+                # The reader streams scalar CSV rows and retains only the
+                # complete experiment selection, rather than all closures.
+                command += ['--component-report', str(work), '--component-source', report_source]
+                selection = work/'selection'
+                selection.mkdir(exist_ok=True)
+                path = selection/'catalog.json.gz'
+                with subprocess.Popen(['/usr/bin/time', '-v', '-o', str(work/'discovery-resource.txt'),
+                                       *command], stdout=subprocess.PIPE) as process:
+                    with path.open('wb') as raw, gzip.GzipFile(filename='', mode='wb', fileobj=raw, mtime=0) as output:
+                        shutil.copyfileobj(process.stdout, output, length=1024*1024)
+                    process.stdout.close()
+                    rc = process.wait()
+                    if rc:
+                        raise subprocess.CalledProcessError(rc, command)
+                return cls.open(path).catalog
             with tempfile.TemporaryFile(mode='w+', encoding='utf-8', dir=work) as output:
                 subprocess.run(command, stdout=output, check=True)
                 output.seek(0)

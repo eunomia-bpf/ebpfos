@@ -9,11 +9,13 @@
 // aggregates and global aliases retain address holders; indirect target sets
 // remain open native boundaries.
 static llvm::json::Object minimalComponents(llvm::Module &module,
- const llvm::json::Array &functions, const llvm::json::Array &entries,
+ std::vector<FunctionOwners> functions, const llvm::json::Array &entries,
  const std::set<std::string> &assemblyReferences, bool assemblyComplete,
  const std::function<std::optional<llvm::json::Object>(llvm::GlobalVariable &)> &nativeStorage,
  const std::set<std::string> &viewChanges,
- const std::function<void(llvm::json::Object)> &emit, bool taskView=false) {
+ const std::function<void(llvm::json::Object)> &emit, bool taskView=false,
+ const std::function<bool(const llvm::json::Object &,const std::set<std::string> &,
+  const std::set<std::string> &,const std::set<std::string> &,bool)> &observe={}) {
  using namespace llvm;
  struct Node { std::string name; bool body=false, boot=false, missing=false;
   std::set<std::string> copies, definitions;
@@ -30,43 +32,29 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   kinds[entry->getString("symbol").value_or("").str()]=
    holderPrivate&&kind!="discarded_text"?"holder_private":kind.str();
  }
- auto names=[](const json::Object &object,StringRef key) {
-  std::set<std::string> result;
-  if(auto *values=object.getArray(key))for(auto &value:*values)
-   if(auto name=value.getAsString())result.insert(name->str());
-  return result;
- };
- auto sources=[](const json::Object &object,StringRef key) {
-  std::set<Owner> result;
-  if(auto *values=object.getArray(key))for(auto &value:*values)
-   result.insert(sourceOwner(*value.getAsObject()));
-  return result;
- };
- for(auto &value:functions) {
-  const auto &row=*value.getAsObject();std::string name=row.getString("function")->str();
-  auto *function=module.getFunction(name);
-  Node node{name,function&&!function->isDeclaration()};
-  // Missing debug identity must not conflate all anonymous declarations.
-  if(!row.getString("file").value_or("").empty() && row.getInteger("line").value_or(0)) {
-   node.copies=names(row,"native_copies");node.definitions=names(row,"native_definitions");
-   node.scopedCopies=sources(row,"native_copy_sources");node.scopedDefinitions=sources(row,"native_definition_sources");
+ for(auto &row:functions) {
+  auto *function=module.getFunction(row.name);
+  Node node{std::move(row.name),function&&!function->isDeclaration()};
+  if(row.known) {
+   node.copies=std::move(row.copies);node.definitions=std::move(row.definitions);
+   node.scopedCopies=std::move(row.scopedCopies);node.scopedDefinitions=std::move(row.scopedDefinitions);
   }
   node.boot=!node.copies.empty();
   for(auto &copy:node.copies)if(kinds[copy]!="discarded_text")node.boot=false;
-  node.missing=row.getInteger("unresolved_native_ranges").value_or(0) ||
-   row.getInteger("unresolved_inline_records").value_or(0);
-  unsigned id=nodes.size();index.emplace(name,id);
+  node.missing=row.missing;
+  unsigned id=nodes.size();index.emplace(node.name,id);
   for(auto &symbol:node.definitions)owners[symbol].insert(id);
   for(auto &owner:node.scopedDefinitions)scopedOwners[owner].insert(id);
   nodes.push_back(std::move(node));
  }
+ functions.clear();
  // Edges point from a holder to its private source members. Sharing a
  // member never makes the holders members of one another.
  std::vector<std::set<unsigned>> privateMembers(nodes.size());
  for(unsigned id=0;id<nodes.size();++id)for(auto &copy:nodes[id].copies)
   if(kinds[copy]!="discarded_text"){
    bool scoped=false;
-   for(auto &identity:nodes[id].scopedCopies)if(std::get<0>(identity)==copy){
+   for(auto &identity:nodes[id].scopedCopies)if(std::get<0>(identity.get())==copy){
     scoped=true;
     for(auto owner:scopedOwners[identity])if(owner!=id)privateMembers[owner].insert(id);
    }
@@ -191,6 +179,18 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
  }
  // Retain disconnected private cycles as explicit native exceptions.
  for(unsigned id=0;id<nodes.size();++id)if(nodes[id].body&&!covered.count(id)&&(viewChanges.empty()||needed.count(id)))attach(id,{id});
+ // Summarize each original body once. Overlapping closures reuse its
+ // direct-call edges and instruction counts instead of rescanning the IR.
+ struct Calls {std::set<std::string> targets;unsigned indirect=0,assembly=0;};
+ std::vector<Calls> calls(nodes.size());
+ for(unsigned id=0;id<nodes.size();++id)if(nodes[id].body)
+  for(auto &instruction:instructions(*module.getFunction(nodes[id].name)))if(auto *call=dyn_cast<CallBase>(&instruction)) {
+   auto &facts=calls[id];
+   if(call->isInlineAsm()){++facts.assembly;continue;}
+   auto *target=dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
+   if(!target){++facts.indirect;continue;}
+   if(!target->isIntrinsic())facts.targets.insert(target->getName().str());
+  }
  // Emit each complete holder before building the next; the full closure set
  // must not coexist with a second, whole-catalog JSON allocation.
  for(auto &[group,stored]:groups) {
@@ -221,13 +221,10 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
          !(taskView&&kinds[symbol]=="syscall"))unbound.insert(symbol);
     }
    }
-   for(auto &instruction:instructions(*function))if(auto *call=dyn_cast<CallBase>(&instruction)) {
-    if(call->isInlineAsm()){++assembly;continue;}
-    auto *target=dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
-    if(!target){++indirect;continue;}
-    if(target->isIntrinsic())continue;
-    auto next=index.find(target->getName().str());
-    if(next==index.end()||!ids.count(next->second))imports.insert(target->getName().str());
+   indirect+=calls[id].indirect;assembly+=calls[id].assembly;
+   for(auto &target:calls[id].targets) {
+    auto next=index.find(target);
+    if(next==index.end()||!ids.count(next->second))imports.insert(target);
    }
   }
   // A native-only inline holder is still a member and an entry obligation.
@@ -242,7 +239,6 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   std::string rootName=ownedTable?ownedTable->getString("symbol")->str():
    nodes[group].body?nodes[group].name:*nodes[group].definitions.begin();
   std::string name=(ownedTable?"operations:":"function:")+rootName;
-  std::set<std::string> privateNames=members;if(!ownedTable)privateNames.erase(rootName);
   json::Array tables,bindings,tableRefusals,entryBindings,callableBindings;
   for(auto &value:tableRows) {
    const auto &table=*value.getAsObject();json::Array selected;
@@ -299,6 +295,20 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    bool bound=false;for(auto &binding:bindings)bound|=binding.getAsObject()->getString("function")==entry;
    if(!bound)unbound.insert(entry);
   }
+  bool replaceable=!boot&&!missing&&unbound.empty()&&nativeHolders.empty()&&!entryNames.empty();
+  if(observe) {
+   json::Object summary{{"id",name},{"kind",ownedTable?"operations":"function"},
+    {"members",int64_t(members.size())},{"private_members",int64_t(members.size()-(!ownedTable&&members.count(rootName)?1:0))},
+    {"entry_points",int64_t(entryNames.size())},{"entry_bindings",int64_t(entryBindings.size())},
+    {"operations_tables",int64_t(tables.size())},{"imports",int64_t(imports.size())},
+    {"native_only_holders",int64_t(nativeHolders.size())},{"unbound_entries",int64_t(unbound.size())},
+    {"replaceable",replaceable},{"boot_only",boot},{"inline_ranges_complete",!missing},
+    {"open_indirect_calls",int64_t(indirect)}};
+   bool fileOperations=false;
+   for(auto &table:tables)fileOperations|=table.getAsObject()->getString("type")=="file_operations";
+   if(!observe(summary,members,entryNames,sourceMembers,fileOperations))continue;
+  }
+  std::set<std::string> privateNames=members;if(!ownedTable)privateNames.erase(rootName);
   json::Object component{{"id",name},{"kind",ownedTable?"operations":"function"},
    {"root_function",rootName},{"private_members",strings(privateNames)},
    {"members",strings(members)},{"source_functions",strings(sourceMembers)},
@@ -309,7 +319,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    {"assembly_sites",int64_t(assembly)},{"owned_types",json::Array{}},
    {"owned_types_complete",false},{"operations_tables",std::move(tables)},{"bindings",std::move(bindings)},
    {"operations_table_copy_barriers",std::move(tableRefusals)},
-   {"replaceable",!boot&&!missing&&unbound.empty()&&nativeHolders.empty()&&!entryNames.empty()}};
+   {"replaceable",replaceable}};
   if(ownedTable)component.erase("root_function");
   emit(std::move(component));
  }

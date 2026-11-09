@@ -101,6 +101,24 @@ def test_private_callback_holders(request, tmp_path, *, supplied=None):
                              json.loads(read('syscall-view.json')))
     catalog = Components.open(raw/'holders/components.json.gz').catalog
     assert catalog == json.loads(read('components.json'))
+    # Exercise the bounded report on the same real ELF/IR and compare all
+    # count rows, scalar component facts and the retained complete closure.
+    report = inputs/'report-control'
+    selected = Components.discover(inputs/'source.bc', inputs/'native', work=report,
+        reader=inputs/'reader', report_source='/')
+    expected = Components(catalog)
+    with (report/'coverage.csv').open() as stream:
+        actual = [{key: value if key == 'kind' else int(value) for key, value in row.items()}
+                  for row in csv.DictReader(stream)]
+    assert actual == expected.coverage()
+    expected.report(tmp_path/'expected')
+    with (report/'components.csv').open() as stream, (tmp_path/'expected/components.csv').open() as original:
+        assert list(csv.DictReader(stream)) == list(csv.DictReader(original))
+    candidates = [c for c in expected.list() if len(c['members']) > 1 and c['entry_points']]
+    best = max(candidates, key=lambda c: (any(t['type'] == 'file_operations' for t in c.get('operations_tables', [])),
+                                        len(c['members']), len(c['entry_points']), c['id']))
+    assert selected.list() == [best]
+    assert 'Maximum resident set size' in (report/'discovery-resource.txt').read_text()
     components = catalog['components']
     assert not any('__ebpfos_source_function_type_' in row['id'] or
                    '__ebpfos_source_decl_' in row['id'] for row in components)

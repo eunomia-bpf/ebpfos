@@ -9,24 +9,6 @@ sys.path.insert(0, str(ROOT))
 from runtime.link.components import Components
 
 
-def select_component(catalog, filesystem):
-    """Choose one complete discovered closure in the workload's filesystem.
-
-    Prefer an operations holder, then the larger closure. Discovery eligibility
-    is recorded, rather than used as a compiler admission decision. No source
-    function name or manually constructed membership is supplied.
-    """
-    directory = '/fs/'+filesystem+'/'
-    source = {row['function'] for row in catalog.catalog['functions']
-              if directory in '/'+row.get('file', '').replace('\\', '/')}
-    candidates = [component for component in catalog.list()
-                  if component['entry_points'] and len(component['members']) > 1
-                  and source.intersection(component.get('source_functions', component['members']))]
-    return max(candidates, key=lambda component: (
-        any(table['type'] == 'file_operations' for table in component.get('operations_tables', [])),
-        len(component['members']), len(component['entry_points']), component['id']))
-
-
 def executable_sections(entries):
     from tools.aot.elf import ELF
     return [{section.name: section.data for section in
@@ -39,9 +21,9 @@ def prepare(tree, config):
     from runtime.link.image_source import compile_components
     from runtime.link.pipeline import run
     tree = Path(tree).resolve()
-    catalog_path = tree/'inputs/components/catalog.json.gz'
+    catalog_path = tree/'inputs/components/selection/catalog.json.gz'
     catalog = Components.open(catalog_path)
-    component = select_component(catalog, config['filesystem'])
+    component, = catalog.list()
     selected = Components(dict(components=[component]))
     out = tree/'inputs/usecases/components'
     out.mkdir(parents=True, exist_ok=True)
