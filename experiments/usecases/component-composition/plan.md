@@ -274,7 +274,7 @@ the two scalar CSVs total 1,048,399 bytes. The coordinator observed 41.5 GB
 resident memory; the run retained no maximum-RSS receipt, so this is an
 observed lower bound, not a measured peak.
 
-Before another full-image run, the same reader was changed to intern physical
+Before another full-image run, the same reader was changed to intern source and physical
 owner identities, release transitive-copy intermediates, reuse per-body call
 facts, and write each scalar component row directly. The pipeline retains a
 complete member/entry/table catalog only for its image-selected filesystem

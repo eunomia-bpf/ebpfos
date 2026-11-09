@@ -34,7 +34,22 @@
 using namespace llvm;
 using namespace llvm::object;
 using namespace ebpfos::component_link;
-using Source = std::tuple<std::string, unsigned, std::string>;
+using SourceIdentity = std::tuple<std::string,unsigned,std::string>;
+class Source {
+ const SourceIdentity *identity;
+ static const SourceIdentity *intern(SourceIdentity value) {
+  static std::set<SourceIdentity> identities;
+  return &*identities.insert(std::move(value)).first;
+ }
+public:
+ Source():identity(intern({"",0,""})) {}
+ Source(std::string file,unsigned line,std::string name)
+  :identity(intern({std::move(file),line,std::move(name)})) {}
+ const SourceIdentity &get() const {return *identity;}
+ bool operator<(const Source &other) const {return identity!=other.identity&&get()<other.get();}
+ bool operator==(const Source &other) const {return identity==other.identity;}
+ bool operator!=(const Source &other) const {return !(*this==other);}
+};
 // A surviving body belongs to its compilation unit, even when its source
 // declaration or inlined member lives in a header. Static spellings alone
 // cannot select the configured owner.
@@ -51,7 +66,7 @@ public:
  Owner(std::string symbol,std::string unit,Source source)
   :identity(intern({std::move(symbol),std::move(unit),std::move(source)})) {}
  const OwnerIdentity &get() const {return *identity;}
- bool operator<(const Owner &other) const {return get()<other.get();}
+ bool operator<(const Owner &other) const {return identity!=other.identity&&get()<other.get();}
 };
 struct FunctionOwners {
  std::string name;
@@ -83,15 +98,15 @@ static Source source(DWARFDie die) {
   unsigned(die.getDeclLine()),name?name:""};
 }
 static bool known(const Source &s) {
- return !std::get<0>(s).empty() && std::get<1>(s) && !std::get<2>(s).empty();
+ return !std::get<0>(s.get()).empty() && std::get<1>(s.get()) && !std::get<2>(s.get()).empty();
 }
 static json::Array strings(const std::set<std::string> &values) {
  json::Array out;for (auto &value:values)out.push_back(value);return out;
 }
 static json::Object ownerSource(const Owner &owner) {
  auto &[symbol,unit,key]=owner.get();
- return json::Object{{"native_symbol",symbol},{"unit",unit},{"file",std::get<0>(key)},
-  {"line",std::get<1>(key)},{"source_function",std::get<2>(key)}};
+ return json::Object{{"native_symbol",symbol},{"unit",unit},{"file",std::get<0>(key.get())},
+  {"line",std::get<1>(key.get())},{"source_function",std::get<2>(key.get())}};
 }
 static json::Array ownerSources(const std::set<Owner> &owners) {
  json::Array out;
@@ -455,7 +470,7 @@ int main(int argc,char **argv) {
    full.ends_with(("/"+recorded).str()));
  };
  std::map<std::string,std::set<Source>> namedDeclarations;
- for(auto &key:declarations)namedDeclarations[std::get<2>(key)].insert(key);
+ for(auto &key:declarations)namedDeclarations[std::get<2>(key.get())].insert(key);
  for(auto &[name,key]:roots)if(known(key))namedDeclarations[name].insert(key);
  for(auto &[key,owners]:definitions)if(known(key))
   for(auto &name:owners)namedDeclarations[name].insert(key);
@@ -474,9 +489,9 @@ int main(int argc,char **argv) {
   const auto &available=supplied==inputDeclarations.end()?
    namedDeclarations[argument.Val.str()]:supplied->second;
   for(auto &key:available)
-   if(file.empty()||compatible(std::get<0>(key),file))candidates.insert(key);
+   if(file.empty()||compatible(std::get<0>(key.get()),file))candidates.insert(key);
   std::set<Source> exactNames;
-  for(auto &key:candidates)if(std::get<2>(key)==argument.Val)exactNames.insert(key);
+  for(auto &key:candidates)if(std::get<2>(key.get())==argument.Val)exactNames.insert(key);
   if(supplied==inputDeclarations.end()&&!exactNames.empty())candidates=std::move(exactNames);
   // A macro can define unrelated functions at one scope location. A source
   // line alone cannot identify a missing declaration or promoted LLVM name.
@@ -487,8 +502,8 @@ int main(int argc,char **argv) {
    for(auto &key:candidates)++recordUnresolved[key];
    json::Array alternatives;
    for(auto &key:candidates)alternatives.push_back(json::Object{
-    {"file",std::get<0>(key)},{"line",std::get<1>(key)},
-    {"source_name",std::get<2>(key)}});
+    {"file",std::get<0>(key.get())},{"line",std::get<1>(key.get())},
+    {"source_name",std::get<2>(key.get())}});
    recordFailures.push_back(json::Object{{"reason","ambiguous_declaration"},
     {"name",argument.Val.str()},{"file",file},{"line",line},
     {"candidates",std::move(alternatives)}});
@@ -622,8 +637,8 @@ int main(int argc,char **argv) {
      if(known(winningSource)&&winningSource!=key&&definitions[winningSource].count(name)) {
       discarded=true;
       discardedWeakDefinitions.push_back(json::Object{{"symbol",name},
-       {"file",std::get<0>(key)},{"line",std::get<1>(key)},
-       {"winning_file",std::get<0>(winningSource)},{"winning_line",std::get<1>(winningSource)}});
+       {"file",std::get<0>(key.get())},{"line",std::get<1>(key.get())},
+       {"winning_file",std::get<0>(winningSource.get())},{"winning_line",std::get<1>(winningSource.get())}});
      }
     }
    }
@@ -631,8 +646,8 @@ int main(int argc,char **argv) {
   if(discarded)continue;
   ++recordUnresolved[key];++unresolvedRecordOwners;
   recordFailures.push_back(json::Object{{"reason","unresolved_owner"},
-   {"name",std::get<2>(key)},{"file",std::get<0>(key)},
-   {"line",std::get<1>(key)}});
+   {"name",std::get<2>(key.get())},{"file",std::get<0>(key.get())},
+   {"line",std::get<1>(key.get())}});
  }
  recordUnknownAdditions.clear();
  for(auto &key:recordNodes){
@@ -764,14 +779,14 @@ int main(int argc,char **argv) {
   std::set<Owner> scopedDefinitions,std::set<Owner> scopedCopies) {
   bool missing=unresolved[key]||recordUnresolved[key];
   if(componentReport.empty())
-   functions.push_back(json::Object{{"function",name},{"file",std::get<0>(key)},
-    {"line",std::get<1>(key)},{"source_name",std::get<2>(key)},{"origin",origin},
+   functions.push_back(json::Object{{"function",name},{"file",std::get<0>(key.get())},
+    {"line",std::get<1>(key.get())},{"source_name",std::get<2>(key.get())},{"origin",origin},
     {"unresolved_native_ranges",int64_t(unresolved[key])},
     {"unresolved_inline_records",int64_t(recordUnresolved[key])},
     {"native_definitions",strings(defined)},{"native_copies",strings(copied)},
     {"native_copy_sources",ownerSources(scopedCopies)},
     {"native_definition_sources",ownerSources(scopedDefinitions)}});
-  else functions.push_back(json::Object{{"function",name},{"file",std::get<0>(key)}});
+  else functions.push_back(json::Object{{"function",name},{"file",std::get<0>(key.get())}});
   if(components)functionOwners.push_back({name,known(key),missing,std::move(copied),
    std::move(defined),std::move(scopedCopies),std::move(scopedDefinitions)});
  };
@@ -822,8 +837,8 @@ int main(int argc,char **argv) {
  // Keep source-qualified selectors so equal names in different declarations
  // cannot silently select one another. The fixed LLVM census stays separate.
  for(auto &[key,owners]:copies)if(known(key)&&(!owners.empty()||unresolved[key]||resultOrigins.count(key))&&!represented.count(key)){
-  std::string selector="source:"+std::get<0>(key)+":"+
-   std::to_string(std::get<1>(key))+":"+std::get<2>(key);
+  std::string selector="source:"+std::get<0>(key.get())+":"+
+   std::to_string(std::get<1>(key.get()))+":"+std::get<2>(key.get());
   auto copied=owners;auto scopedCopies=copySources[key];
   for(auto &origin:resultOrigins[key])for(auto &owner:resultCopies[origin]) {
    copied.insert(std::get<0>(owner.get()));scopedCopies.insert(owner);
@@ -853,6 +868,7 @@ int main(int argc,char **argv) {
    if(!componentSource.empty()&&("/"+file).str().find(componentSource)!=std::string::npos)
     sourceMembers.insert(row.getString("function")->str());
   }
+  functions.clear();
  }
  std::function<bool(const json::Object &,const std::set<std::string> &,
   const std::set<std::string> &,const std::set<std::string> &,bool)> observe;
@@ -935,7 +951,11 @@ int main(int argc,char **argv) {
    {"expected_lto",int64_t(1)},{"observed_lto",int64_t(observedLTO)},
    {"consumed_pairs",int64_t(consumedPairs.size())},{"gaps",std::move(gaps)}};
  }
- if(!componentReport.empty())result.erase("entries");
+ if(!componentReport.empty()) {
+  // The complete closure already carries its binding/provenance outcomes.
+  // Retain scalar diagnostics, not whole-image ownership/failure row lists.
+  for(auto key:{"entries","functions","discarded_weak_inline_owners","inline_record_failures"})result.erase(key);
+ }
  if(!entryImage.empty())result["entry_image"]=entryImage;
  if(!nativeSymbolsPath.empty())result["native_symbols"]=nativeSymbolsPath;
  for(auto &field:catalog)result[field.first]=std::move(field.second);
