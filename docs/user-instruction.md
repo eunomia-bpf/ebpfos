@@ -1773,3 +1773,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-09 12:46Z: "安全相关的和组件拆分方案之类的了? 我要的 usecase 不是你说的故事 1-2 吧? 仔细说说?"
 
 - 2026-11-09 12:46Z (on the row: post-fix versions admitted, pre-fix refused for the bug; 103 pairs): "这个不太重要吧? 而且你选择的例子也不对"
+
+- 2026-11-09 12:48Z (on the pending typed pointer stores, write authority, global function contracts and KOperation proofs): "这些设计的对吗?"
