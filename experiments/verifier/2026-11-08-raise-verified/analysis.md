@@ -355,3 +355,13 @@ scalar-only/unknown storage keeps the prior summary path. It does not grant
 alignment, pointer identity, lifetime or native output facts. No alignment
 rule is removed. This reworked rule still requires a complete census gain and
 comparison with job 105's accepted set before acceptance.
+
+
+Job 121 stopped during incremental native compilation, before any new KVM
+verdict. The spill-selection patch mistakenly referenced bpf_reg_state.off,
+which this pinned kernel no longer contains. The actual pointer arithmetic
+and stack-access code keeps the entire offset in var_off. Selection now reads
+that existing representation directly; it creates no address or type fact.
+The backtrack-history rule is unchanged. The build diagnostic is retained in
+`raw/steps-verified-spill-history/verified-controls.log`. Whole-corpus gain and
+regressions remain pending; job 105 is still the latest complete census.
