@@ -48,3 +48,20 @@ A trusted writer can break an invariant assumed by a verified reader.
 A verified body is conditional on callers satisfying its preconditions,
 including callers whose bodies are trusted or native. Every function report
 retains these assumptions. Unresolved evidence is never promoted to a pass.
+
+For original corpus authority, add --baseline with the same input root.
+Those relative rows are explicitly original-source identity, with no evidence
+about a changed version. Use --pairs to discover all retained original/changed
+modules under real-fixes, reporting missing pairs rather than selecting names.
+Removed global exports are reported as caller-contract changes.
+
+Core/DataKOperations.lean proves atomic old-word/value/frame, compare-exchange
+success/failure, bit index/carry, and disjoint forward-copy snapshot semantics.
+Core/CallerContracts.lean makes caller preconditions and trusted-writer rely
+conditions explicit. Both are model results; corpus-to-machine certificates,
+consumed flags/ordering and control-state semantics remain open.
+
+After both corpus commands complete, verifier/report.py regenerates
+analysis.md and results.csv from their summaries and function reports.
+The raw functions.jsonl files retain every (unit, function) disposition and
+each unresolved/violated instruction site, without a hand-maintained name list.
