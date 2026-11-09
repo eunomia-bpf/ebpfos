@@ -37,7 +37,8 @@ source-level report supplies no BPF/JIT translation or memory-safety certificate
   nonnull, alignment and dereferenceable preconditions. Callee postconditions,
   incoming caller contracts and indirect targets remain conditions.
 - Data operations retain atomic ordering, bulk-copy and decoded MC data-effect
-  obligations. Control/register-state assembly is reported separately.
+  obligations. Control/register-state and undecoded assembly uses a conservative
+  separate bucket, which can also contain unresolved register-only data operations.
   Decoding effects is not a proof that the JIT emitted a correct KOperation.
 - Relative checks reuse the retained dependence-slice comparator, including
   writes, removed calls/synchronization/references and ABI preconditions.

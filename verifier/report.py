@@ -23,7 +23,7 @@ MAPPING=[
   "Model atomic old-word/value/frame, compare-exchange success/failure, bit index/carry and disjoint forward-copy snapshot equivalence",
   "All corpus instruction-to-model certificates remain unresolved: exact emitted bytes, widths/register effects, flags, ordering, valid addresses, DF and copy overlap."),
  ("control_state_koperations","ExecutionBridge plus context/platform contracts",
-  "Control/register-state sites are separated from decoded data effects",
+  "Control/register-state or undecoded assembly uses a conservative separate bucket; register-only data operations can remain there",
   "No control-state proof is supplied by a data-memory effect or a successful MC decode."),
 ]
 
