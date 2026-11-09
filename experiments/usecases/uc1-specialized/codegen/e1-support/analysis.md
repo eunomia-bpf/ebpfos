@@ -43,7 +43,7 @@ The common frame export's batch003 again exceeded its existing1200s guest timeou
 
 Job 71 ran the six available retained E1 workloads on matching Native and compiled images from the persistent minimal kernel build. The runtime has no policy attached. The producer was job 56 at aff398617d, kernel 8d31d67522; the workload runner was main 6601a3aa29. Image counts are 5988 verified, 70284 trusted and 484 native. The joined export retains five per-object failures (recorded in current-receipt.json); those functions stay native.
 
-Five alternating boot pairs produced 30 matching workload outputs and 60 nonempty timings in 39.044 seconds of function-check time. Existing workload result/identity checks were unchanged. BusyBox wall/user/system measurements retain their 0.01-second source resolution; conversion to nanoseconds does not increase precision. The five low-level cases use their existing elapsed nanosecond clock and operation counts.
+Five alternating boot pairs produced 30 matching workload outputs and 60 nonempty timings in 39.044 seconds of function-check time. Existing workload result/identity checks were unchanged. BusyBox wall/user/system measurements retain their 0.01-second source resolution; conversion to nanoseconds does not increase precision. The extractor retains zero-clock samples, reports ratios with a zero Native denominator as undefined, and counts those cells explicitly; paired faster/slower counts still compare the original values. The five low-level cases use their existing elapsed nanosecond clock and operation counts.
 
 | Workload / primary metric | Paired compiled/Native median | Range | Compiled slower pairs |
 |---|---:|---:|---:|

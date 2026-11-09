@@ -65,12 +65,19 @@ def main():
                                 n=len(sample), median=median(sample),
                                 minimum=min(sample), maximum=max(sample), unit=unit))
         lookup = {(r['cycle'], r['arm']): r['value'] for r in selected}
-        ratios = [lookup[(c,candidate)]/lookup[(c,baseline)]
-                  for c in range(config['cycles'])]
-        paired.append(dict(workload=workload, metric=metric, n=len(ratios),
-                           **{('median_support_stock' if legacy else 'median_compiled_native'):median(ratios)}, minimum=min(ratios),
-                           maximum=max(ratios), candidate_slower_pairs=sum(r > 1 for r in ratios),
-                           candidate_faster_pairs=sum(r < 1 for r in ratios)))
+        # Coarse elapsed/user/system clocks can legitimately return zero.
+        # Keep those samples and paired ordering; a zero denominator gives no
+        # ratio, rather than an invented value or a discarded experiment cell.
+        cells = [(lookup[(c,candidate)],lookup[(c,baseline)])
+                 for c in range(config['cycles'])]
+        ratios = [candidate_value/baseline_value for candidate_value,baseline_value in cells
+                  if baseline_value != 0]
+        paired.append(dict(workload=workload, metric=metric, n=len(cells),
+                           ratio_pairs=len(ratios), undefined_ratio_pairs=len(cells)-len(ratios),
+                           **{('median_support_stock' if legacy else 'median_compiled_native'):median(ratios) if ratios else ''},
+                           minimum=min(ratios) if ratios else '', maximum=max(ratios) if ratios else '',
+                           candidate_slower_pairs=sum(a>b for a,b in cells),
+                           candidate_faster_pairs=sum(a<b for a,b in cells)))
     if legacy:
         for row in paired:
             row['support_slower_pairs']=row.pop('candidate_slower_pairs')
