@@ -5,6 +5,7 @@
 #include "native_scalar_results.h"
 #include "native_context_alignment.h"
 #include "../plan/koperation_emitter.h"
+#include "../component_link/cpu_coordinates.h"
 #include "owned_types.h"
 #include "field_ranges.h"
 #include "readonly_results.h"
@@ -95,13 +96,14 @@ int main(int argc,char **argv) {
   outs()<<"Target: bpf (modified upstream LLVM BPF target)\n";
   return 0;
  }
- StringRef input,outputPath,cpu="v4",stackLimit="32768",operationBindings,poolNamespace;
+ StringRef input,outputPath,cpu="v4",stackLimit="32768",operationBindings,poolNamespace,typeBtf;
  bool stackSizes=false;
  for(int i=1;i<argc;++i) {
   StringRef argument=argv[i];
   if(argument=="-mtriple=bpf" || argument=="-filetype=obj")continue;
   if(argument=="-stack-size-section"){stackSizes=true;continue;}
   if(argument.consume_front("-mcpu=")){cpu=argument;continue;}
+  if(argument.consume_front("--type-btf=")){typeBtf=argument;continue;}
   if(argument.consume_front("--aot-pool-namespace=")){poolNamespace=argument;continue;}
   if(argument.consume_front("--koperation-bindings=")){operationBindings=argument;continue;}
   if(argument.consume_front("--bpf-stack-size=") || argument.consume_front("-bpf-stack-size=")) {
@@ -129,6 +131,11 @@ int main(int argc,char **argv) {
  },&failed,true);
  SMDiagnostic error;auto module=parseIRFile(input,error,context);
  if(!module){error.print(argv[0],errs());return InputFailure;}
+ if(typeBtf.empty()) if(const char *path=std::getenv("EBPFOS_TYPE_BTF"))typeBtf=path;
+ if(!typeBtf.empty()) {
+  ebpfos::BTF image(typeBtf.str().c_str());
+  ebpfos::component_link::bindCpuCoordinates(*module,image);
+ }
  if(!poolNamespace.empty()) module->setModuleFlag(Module::Warning,"ebpfos.aot.pool.namespace",MDString::get(context,poolNamespace));
  if(!operationBindings.empty() && !bindKoperations(*module,operationBindings))return InputFailure;
  std::string message;auto *target=TargetRegistry::lookupTarget("bpf",message);

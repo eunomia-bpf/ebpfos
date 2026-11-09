@@ -625,6 +625,7 @@ def test_packaging_bug_retains_diagnostics_without_publishing_partial_image(tmp_
 
 def test_boot_body_and_native_call_survive_packaging(tmp_path):
     qualify_type_names(tmp_path/'type-names')
+    qualify_percpu_layout(tmp_path/'percpu-layout')
     # Direct calls, typed callback addresses and integer addresses share the
     # same NativeSet identity while keeping distinct relocation contracts.
     subprocess.run([build('native_set/test_compiler_imports.cpp'),
@@ -1299,3 +1300,88 @@ def qualify_stage_make(work):
     build()
     assert json.loads(target.read_text())['stage'] == 'compiled'
     assert stamps()['first'] == changed['first']
+
+
+def qualify_percpu_layout(work):
+    """One real source unit lowers identically with two Native CPU layouts."""
+    import ctypes
+    work.mkdir()
+    library = ctypes.CDLL('libbpf.so.1')
+    pointer, integer, text = ctypes.c_void_p, ctypes.c_int, ctypes.c_char_p
+    signatures = {
+        'btf__new_empty': (pointer, []),
+        'btf__add_int': (integer, [pointer, text, integer, integer]),
+        'btf__add_array': (integer, [pointer, integer, integer, integer]),
+        'btf__add_ptr': (integer, [pointer, integer]),
+        'btf__add_struct': (integer, [pointer, text, integer]),
+        'btf__add_field': (integer, [pointer, text, integer, integer, integer]),
+        'btf__add_var': (integer, [pointer, text, integer, integer]),
+        'btf__add_datasec': (integer, [pointer, text, integer]),
+        'btf__add_datasec_var_info': (integer, [pointer, integer, integer, integer]),
+        'btf__add_func_proto': (integer, [pointer, integer]),
+        'btf__add_func_param': (integer, [pointer, text, integer]),
+        'btf__add_func': (integer, [pointer, text, integer, integer]),
+        'btf__raw_data': (pointer, [pointer, ctypes.POINTER(ctypes.c_uint32)]),
+        'btf__free': (None, [pointer]),
+    }
+    for name, (result, arguments) in signatures.items():
+        function = getattr(library, name)
+        function.restype, function.argtypes = result, arguments
+    images = []
+    for label, offset in (('before', 128), ('after', 384)):
+        data = library.btf__new_empty()
+        word = library.btf__add_int(data, b'long unsigned int', 8, 0)
+        index = library.btf__add_int(data, b'int', 4, 1)
+        array = library.btf__add_array(data, index, word, 4)
+        void_pointer = library.btf__add_ptr(data, 0)
+        assert library.btf__add_var(data, b'counter', 1, array) > 0
+        area = library.btf__add_struct(data, b'__percpu_layout', offset+32)
+        assert library.btf__add_field(data, b'counter', array, offset*8, 0) == 0
+        root = library.btf__add_var(data, b'__percpu_area', 1, area)
+        assert library.btf__add_datasec(data, b'.data..percpu', offset+32) > 0
+        assert library.btf__add_datasec_var_info(data, root, 0, offset+32) == 0
+        prototype = library.btf__add_func_proto(data, word)
+        assert library.btf__add_func_param(data, b'area', void_pointer) == 0
+        assert library.btf__add_func(data, b'bpf_ebpfos_kop_percpu_area_read64', 1, prototype) > 0
+        size = ctypes.c_uint32()
+        raw = library.btf__raw_data(data, ctypes.byref(size))
+        image = work/(label+'.btf')
+        image.write_bytes(ctypes.string_at(raw, size.value))
+        library.btf__free(data)
+        images.append((label, offset, image))
+    source, original = work/'source.c', work/'source.ll'
+    source.write_text('unsigned long counter[4] __attribute__((section(".data..percpu")));\n'
+                      'unsigned long probe(void) { unsigned long value;\n'
+                      'asm volatile("movq %%gs:%1, %0" : "=r"(value) : "m"(counter[1]));\n'
+                      'return value; }\n')
+    subprocess.run(['clang-18', '-O2', '-g', '-S', '-emit-llvm', source, '-o', original], check=True)
+    bindings = build('idioms/koperation_bindings.cpp', plugin=True)
+    assembly = build('plan/x86_ir_pass.cpp', plugin=True)
+    types = build('btf_type_pass.cpp', plugin=True)
+    packager = build('../aot/census_unit.cpp')
+    from tools import toolchain
+    codegen = toolchain.path('bpf-codegen')
+    lowered = []
+    for label, offset, image in images:
+        symbolic = work/(label+'.bc')
+        subprocess.run(['opt-18', '-load-pass-plugin='+str(bindings),
+                        '-load-pass-plugin='+str(assembly), '-load-pass-plugin='+str(types),
+                        '-passes=ebpfos-koperation-bindings,p-x86-lower,ebpfos-btf-type-names,verify',
+                        original, '-o', symbolic], check=True,
+                       env={**os.environ, 'EBPFOS_TYPE_BTF': str(image)})
+        lowered.append(symbolic.read_bytes())
+        transient = work/(label+'-transient.o')
+        subprocess.run([codegen, '--type-btf='+str(image), symbolic, '-o', transient], check=True)
+        bound = work/(label+'-bound.bc')
+        subprocess.run([packager, '--type-btf', image, symbolic, 'probe', bound], check=True)
+        resolved = subprocess.check_output(['llvm-dis-18', bound, '-o', '-'], text=True)
+        payloads = re.findall(r'"ebpfos.koperation.payload"="([0-9]+)"', resolved)
+        assert payloads and {int(value) & 0xffffff for value in payloads} == {offset+8}
+        packaged = work/(label+'-bound.o')
+        subprocess.run([codegen, bound, '-o', packaged], check=True)
+        assert transient.is_file() and packaged.is_file()
+        # Binding is idempotent, including a retained census input.
+        rebound = work/(label+'-rebound.o')
+        subprocess.run([codegen, '--type-btf='+str(image), bound, '-o', rebound], check=True)
+        assert packaged.read_bytes() == rebound.read_bytes()
+    assert lowered[0] == lowered[1]

@@ -243,3 +243,8 @@ percpu-baseline:
 	$(PYTHON) -m experiments.edit-loop.percpu_compare $(T) baseline
 percpu-candidate: tools
 	$(PYTHON) -m experiments.edit-loop.percpu_compare $(T) candidate
+
+.PHONY: percpu-tests
+percpu-tests:
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m pytest -q tools/aot/test_census.py -k boot_body_and_native_call_survive_packaging
+	PYTHONPATH=$(CURDIR) $(PYTHON) -m lit -v tests/compiler/source-address-contracts.test

@@ -78,8 +78,9 @@ inline void bindCpuSymbols(Module &module, const char *path,bool pointerSlots=fa
     auto ids=types.image.find(BTF_KIND_VAR,global.getName());
     if (ids.size()!=1 || (!area && !variables.count(ids[0])) || types.declarationTags.count(ids[0]))continue;
     unsigned type=types.image.type(ids[0])->type;
-    auto offset=area ? ebpfos::cpuAreaOffset(types.image,*area,global.getName(),type):std::optional<unsigned>{};
-    if (area && !offset)continue;
+    // Layout is read only by the image linker. Source/native storage identity
+    // remains available to the existing lowering consumers.
+    auto offset=area ? std::optional<unsigned>{0}:std::optional<unsigned>{};
     // Validate actual source/native type identity before selecting either
     // a checked read producer or a native storage binding.
     if (!matchesStorage(types,global.getValueType(),type))continue;
@@ -100,7 +101,8 @@ inline void bindCpuSymbols(Module &module, const char *path,bool pointerSlots=fa
       auto *record=types.image.type(area->type);
       for (unsigned n=0;n<btf_vlen(record);++n) {
         auto &member=btf_members(record)[n];
-        if (btf_member_bit_offset(record,n)/8!=*offset || member.type==type)continue;
+        if (global.getName()!=btf__name_by_offset(types.image.data,member.name_off) ||
+            member.type==type)continue;
         // Extra field obligations also apply to source static initializers.
         // This format accepts an actual global object of the same pointee
         // layout; integer addresses, NULL and absent initialization reject.
@@ -129,8 +131,8 @@ inline void bindCpuSymbols(Module &module, const char *path,bool pointerSlots=fa
     if (area)global.setMetadata("ebpfos.percpu.area",MDNode::get(module.getContext(),{
         ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(module.getContext()),area->variable)),
         ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(module.getContext()),area->type)),
-        ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(module.getContext()),*offset)),
-        ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(module.getContext()),area->size))}));
+        MDString::get(module.getContext(),global.getName()),
+        MDString::get(module.getContext(),"__percpu_layout")}));
     ++bound;
   }
   errs()<<"Per-CPU original symbols: "<<bound<<" matching storage layouts\n";

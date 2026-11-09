@@ -59,11 +59,14 @@ class TypeNames {
   }
 public:
   explicit TypeNames(const BTF &btf) : image(btf) {}
+  const BTF &nativeImage() const { return image; }
   std::string name(unsigned id) {
     auto [where,fresh]=names.try_emplace(id);
     if (fresh) {
       llvm::raw_string_ostream output(where->second);
-      output << llvm::json::Value(shape(id,true));
+      if (image.name(id)=="__percpu_layout")
+        output << llvm::json::Value(llvm::json::Array{BTF_KIND_STRUCT,"__percpu_layout"});
+      else output << llvm::json::Value(shape(id,true));
     }
     return where->second;
   }
@@ -89,6 +92,16 @@ inline bool typeNames(llvm::Module &module, TypeNames &types, bool bind = false)
   using namespace llvm;
   auto &context=module.getContext();
   bool changed=false;
+  if (!bind) for (GlobalVariable &global:module.globals()) {
+    if (auto *area=global.getMetadata("ebpfos.percpu.area"))
+      if (area->getNumOperands()==4 && isa<MDString>(area->getOperand(2)))
+        global.setMetadata("ebpfos.percpu.area",MDNode::get(context,{
+            MDString::get(context,"__percpu_area"),MDString::get(context,"__percpu_layout"),
+            area->getOperand(2).get(),area->getOperand(3).get()}));
+    if (global.getMetadata("ebpfos.percpu.area") || global.getMetadata("ebpfos.percpu.area.root"))
+      global.setMetadata("ebpfos.percpu.symbol",MDNode::get(context,{
+          MDString::get(context,global.getName()),MDString::get(context,"percpu")}));
+  }
   for (Function &function:module) {
     for (Argument &argument:function.args()) {
       auto attr=function.getAttributes().getParamAttr(argument.getArgNo(),"ebpfos.btf.pointee");

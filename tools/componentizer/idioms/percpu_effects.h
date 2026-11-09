@@ -29,6 +29,7 @@ enum class CpuAccess { Read, Write, LockedRmw, LocalRmw };
 inline void retainCpuEffectSource(CallInst &call,GlobalVariable &source,uint64_t offset) {
   if (!cpuAreaBound(source))return;
   call.setMetadata("ebpfos.koperation.percpu-source",MDNode::get(call.getContext(),{
+      cpuAreaSymbolic(source) ? static_cast<Metadata *>(MDString::get(call.getContext(),source.getName())) :
       ValueAsMetadata::get(&source),ConstantAsMetadata::get(
           ConstantInt::get(Type::getInt64Ty(call.getContext()),offset))}));
 }
@@ -50,6 +51,7 @@ inline GlobalVariable *cpuTemplate(GlobalVariable &source) {
       ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),cpuAreaNumber(source,0))),
       ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),cpuAreaNumber(source,1)))}));
   root->setMetadata("ebpfos.percpu.area.root",MDNode::get(context,
+      cpuAreaSymbolic(source) ? static_cast<Metadata *>(MDString::get(context,"__percpu_layout")) :
       ConstantAsMetadata::get(ConstantInt::get(Type::getInt32Ty(context),cpuAreaNumber(source,3)))));
   SmallVector<DIGlobalVariableExpression *,2> descriptions;source.getDebugInfo(descriptions);
   if (descriptions.empty()) { root->eraseFromParent();return nullptr; }
@@ -109,7 +111,8 @@ inline unsigned exposeCpuTemplateAddresses(Module &module) {
         source->isThreadLocal() || !source->getValueType()->isSized())continue;
     auto size=module.getDataLayout().getTypeAllocSize(source->getValueType());
     unsigned offset=cpuAreaNumber(*source,2),extent=cpuAreaNumber(*source,3);
-    if (size.isScalable() || offset>extent || size.getFixedValue()>extent-offset)continue;
+    if (size.isScalable() || (!cpuAreaSymbolic(*source) &&
+        (offset>extent || size.getFixedValue()>extent-offset)))continue;
     if (!exposeCpuSymbol(*source))continue;
     auto *root=cpuTemplate(*source);if (!root)continue;
     // Stock this_cpu_ptr requires the unmodified template, even when the
@@ -132,20 +135,22 @@ inline unsigned exposeCpuTemplateAddresses(Module &module) {
       auto *base=GetPointerBaseWithConstantOffset(call->getArgOperand(0),member,
                                                 module.getDataLayout());
       if(base!=source || member<0 || uint64_t(member)>=size.getFixedValue())continue;
-      selections.push_back({call,uint64_t(offset)+uint64_t(member)});
+      selections.push_back({call,uint64_t(member)});
     }
     for(auto [call,displacement]:selections) {
       call->setArgOperand(0,root);
-      if(!displacement)continue;
+      auto *coordinate=ConstantExpr::getAdd(cpuAreaDisplacement(*source),
+          ConstantInt::get(Type::getInt64Ty(module.getContext()),displacement));
+      if (coordinate->isNullValue())continue;
       call->setTailCallKind(CallInst::TCK_None);
       auto *member=GetElementPtrInst::Create(Type::getInt8Ty(module.getContext()),call,
-          {ConstantInt::get(Type::getInt64Ty(module.getContext()),displacement)},
+          {coordinate},
           "cpu.selected.member",call->getNextNode());
       member->setDebugLoc(call->getDebugLoc());
       call->replaceUsesWithIf(member,[&](Use &use){return use.getUser()!=member;});
     }
     auto *address=ConstantExpr::getGetElementPtr(Type::getInt8Ty(module.getContext()),
-        root,ConstantInt::get(Type::getInt64Ty(module.getContext()),offset));
+        root,cpuAreaDisplacement(*source));
     // Source-effect metadata retains the original variable and footprint;
     // its identity is not replaced by the section-wide address expression.
     source->replaceNonMetadataUsesWith(address);
@@ -233,6 +238,8 @@ inline Value *cpuNativeRead(IRBuilder<> &builder, Value *address, unsigned bits)
   auto emit=[&](IRBuilder<> &at,uint64_t offset)->Value * {
     auto *read=koperation_data::emitKoperation(at,descriptor,
         (uint64_t(descriptor)<<(area?24:16))|(offset+cpuAreaNumber(*field->global,2)),{root},64,true);
+    auto *call=cast<CallInst>(cast<ExtractValueInst>(read)->getAggregateOperand());
+    retainCpuEffectSource(*call,*field->global,offset);
     return at.CreateTruncOrBitCast(read,at.getIntNTy(bits));
   };
   if (!condition || offsets[0]==offsets[1])return emit(builder,offsets[0]);
@@ -288,7 +295,7 @@ inline std::optional<CpuPointerOperand> cpuStorePointerOperand(
         ConstantInt::get(builder.getContext(),scale)));
   }
   return CpuPointerOperand{builder.CreateGEP(builder.getInt8Ty(),root,index),
-                           constant.getZExtValue()};
+                           constant.getZExtValue(),global};
 }
 
 inline bool cpuNativeImmediateStore(IRBuilder<> &builder, Value *address,
@@ -311,6 +318,8 @@ inline bool cpuNativeImmediateStore(IRBuilder<> &builder, Value *address,
         ConstantAsMetadata::get(builder.getInt32(bits)),
         ConstantAsMetadata::get(builder.getInt32(operand->offset)),
         ConstantAsMetadata::get(builder.getInt32(word))}));
+    if (operand->source)
+      retainCpuEffectSource(*call,*operand->source,operand->offset);
     return true;
   }
   if (!field || !field->indices.empty() ||
@@ -359,6 +368,8 @@ inline bool cpuNativeRegisterStore(IRBuilder<> &builder, Value *address,
     call->setMetadata("ebpfos.koperation.percpu-regstore",MDNode::get(module->getContext(),{
         ConstantAsMetadata::get(builder.getInt32(bits)),
         ConstantAsMetadata::get(builder.getInt32(operand->offset))}));
+    if (operand->source)
+      retainCpuEffectSource(*call,*operand->source,operand->offset);
     return true;
   }
   if (!field || !field->indices.empty() ||
@@ -487,6 +498,8 @@ inline Value *cpuNativeArithmetic(CallInst &source,Value *address,unsigned bits,
     call->setMetadata("ebpfos.koperation.percpu-rmw",MDNode::get(module->getContext(),{
         ConstantAsMetadata::get(builder.getInt32(bits)),
         ConstantAsMetadata::get(builder.getInt32(operand->offset))}));
+    if (operand->source)
+      retainCpuEffectSource(*call,*operand->source,operand->offset);
     return result;
   };
   if (!field)return pointerArithmetic();
@@ -630,7 +643,8 @@ inline Value *cpuStorageAddress(IRBuilder<> &builder, Value *address,
   auto *selected=builder.CreateCall(FunctionType::get(builder.getPtrTy(),{builder.getPtrTy()},false),
       helper,{root},"cpu.object");
   // Keep native source offset arithmetic, including its signed indices.
-  Value *offset=builder.getInt64(field->constant.getZExtValue()+cpuAreaNumber(*global,2));
+  Value *offset=builder.CreateAdd(cpuAreaDisplacement(*global),
+      builder.getInt64(field->constant.getZExtValue()));
   for (auto &[index,scale]:field->indices)
     offset=builder.CreateAdd(offset,builder.CreateMul(builder.CreateSExtOrTrunc(index,builder.getInt64Ty()),
         ConstantInt::get(builder.getInt64Ty(),scale)));

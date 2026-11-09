@@ -62,7 +62,9 @@ inline unsigned selectKernelCpuInstances(llvm::Module &module,
     auto *selected=builder.CreateCall(signature,helper,{root,builder.CreateZExtOrTrunc(cpuIndex(),builder.getInt32Ty())},"kernel.cpu");
     // Stock bpf_per_cpu_ptr remains nullable; the verifier checks every use.
     Value *replacement=builder.CreateGEP(builder.getInt8Ty(),selected,
-        builder.getInt64(displacement),"kernel.cpu.field");
+        field ? builder.CreateAdd(x86_effects::cpuAreaDisplacement(*field->global),
+            builder.getInt64(displacement-x86_effects::cpuAreaNumber(*field->global,2))) :
+            builder.getInt64(displacement),"kernel.cpu.field");
     eraseAddress(replacement);++changed;
   }
   return changed;

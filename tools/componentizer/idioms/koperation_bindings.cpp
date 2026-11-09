@@ -64,7 +64,9 @@ unsigned selectSharedCpuObjects(Module &module,StringMap<bool> &decoded) {
       IRBuilder<> address(selection.address);
       address.SetCurrentDebugLocation(selection.address->getDebugLoc());
       Value *field=address.CreateGEP(address.getInt8Ty(),selected,
-          address.getInt64(selection.displacement),"source.cpu.field");
+          address.CreateAdd(x86_effects::cpuAreaDisplacement(*selection.global),
+              address.getInt64(selection.displacement-x86_effects::cpuAreaNumber(*selection.global,2))),
+          "source.cpu.field");
       selection.address->replaceAllUsesWith(field);selection.address->eraseFromParent();
       selection.sum->eraseFromParent();++count;
     }
@@ -143,7 +145,7 @@ struct Bind : PassInfoMixin<Bind> {
         if (!name || !id || id->getValue().getActiveBits()>32)
           report_fatal_error("invalid retained KOperation binding");
         auto matches=image.find(BTF_KIND_FUNC,"bpf_ebpfos_kop_"+name->getString().str());
-        
+
         retained[name->getString().str()]=matches[0];
       }
     if (!complete) {

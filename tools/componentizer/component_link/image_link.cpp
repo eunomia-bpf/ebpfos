@@ -2,6 +2,7 @@
 // Resolve retained typed IR against an execution image before ELF emission.
 // Only image-local instruction bindings and named per-CPU coordinates change.
 #include "cpu_relocations.h"
+#include "cpu_coordinates.h"
 #include "cpu_descriptor_storage.h"
 #include "../native_set/call_witness.h"
 #include <llvm/IR/DIBuilder.h>
@@ -178,7 +179,7 @@ struct Link {
     throw std::runtime_error("dynamic CPU root address needs symbolic source emission");
    }
    int64_t oldOffset = origin == origins.end() ? displacement.getSExtValue() : origin->second.second;
-   
+
    if (origin == origins.end()) origins[gep] = {before.type,oldOffset};
    if (oldOffset < 0 || oldBase < 0) throw std::runtime_error("negative CPU address");
    int64_t target = coordinate(oldOffset, 1, function.getName());
@@ -239,7 +240,7 @@ struct Link {
    DIBuilder builder(module,true);
    for (auto *expression : debug) {
     auto *variable = expression->getVariable(); auto *type = dyn_cast<DICompositeType>(variable->getType());
-    
+
     auto *updated = builder.createStructType(type->getScope(),type->getName(),type->getFile(),type->getLine(),
         uint64_t(after.size)*8,type->getAlignInBits(),type->getFlags(),nullptr,builder.getOrCreateArray({}));
     variable->replaceOperandWith(3,updated);
@@ -290,7 +291,7 @@ struct Link {
   auto targets=next.find(BTF_KIND_FUNC,name->getString());
   if (targets.empty())
    throw std::runtime_error("missing native entry: " + name->getString().str());
-  
+
   if (!types.equal(prototype,next.type(targets[0])->type))
    throw std::runtime_error("native entry prototype changed: " + name->getString().str());
   auto &context=module.getContext();
@@ -325,7 +326,7 @@ struct Link {
    auto *name = row->getNumOperands()==2 ? dyn_cast<MDString>(row->getOperand(0)) : nullptr;
    if (!name) throw std::runtime_error("invalid source instruction binding");
    unsigned id = number(row->getOperand(1));
-   
+
    names[id] = name->getString().str();
   }
   for (Function &function : module) for (Instruction &instruction : llvm::instructions(function)) {
@@ -365,7 +366,7 @@ struct Link {
     for (StringRef key : {"ebpfos.koperation.percpu-store","ebpfos.koperation.percpu-regstore",
                          "ebpfos.koperation.percpu-rmw","ebpfos.koperation.percpu-cmpxchg"})
      if (auto *node = call->getMetadata(key)) {
-      
+
       effect=node; effectName=key;
      }
     if (effect) {
@@ -465,12 +466,15 @@ int main(int argc,char **argv) {
   LLVMContext context; SMDiagnostic error; auto module=parseIRFile(argv[1],error,context);
   if (!module) { error.print(argv[0],errs()); return 3; }
   ebpfos::BTF old(argv[2]),next(argv[3]); if (!old.data || !next.data) return 4;
+  // Symbolic units first bind to the supplied source image. Existing image
+  // relocation then handles a different target through its established path.
+  ebpfos::component_link::bindCpuCoordinates(*module,old);
   int first=btf__add_btf(old.data,next.data); if (first<1) return 4;
   unsigned delta=first-1;
   for (auto &[id,tags]:next.storageDeclTags) old.storageDeclTags[id+delta]=tags;
   Relocations types(old,next,delta); Link link(*module,old,next,types);
   link.addresses(); link.descriptors(); link.annotations(); link.symbols(); link.nativeEntries(); link.root();
-  
+
   std::error_code ec; raw_fd_ostream output(argv[4],ec); if (ec) return 6;
   WriteBitcodeToFile(*module,output);
   outs()<<json::Value(json::Object{{"instructions",int(link.instructions)},

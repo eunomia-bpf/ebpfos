@@ -7,6 +7,7 @@
 #include "../componentizer/native_import_names.h"
 #include "native_cursor_abi.h"
 #include "../componentizer/btf/type_names.h"
+#include "../componentizer/component_link/cpu_coordinates.h"
 #include "native_result_abi.h"
 #include "native_symbol_abi.h"
 #include "source_imports.h"
@@ -119,7 +120,8 @@ static std::unique_ptr<Module> packageModule(std::unique_ptr<Module> module,
     StringRef function, bool nativeEntry, StringRef nativeSection,
     const std::set<std::string> &native, StringRef objectSource,
     const json::Object *providers, bool refreshImports = false, bool *unchanged = nullptr, ebpfos::TypeNames *types = nullptr) {
-  bool rebound = types && ebpfos::typeNames(*module,*types,true);
+  bool rebound = types && ebpfos::component_link::bindCpuCoordinates(*module,types->nativeImage());
+  rebound = (types && ebpfos::typeNames(*module,*types,true)) || rebound;
   auto *root = module->getFunction(function);
   // A retained admission object can supply already compiled callees. Its old
   // build-only caller is regenerated after all physical ABI restoration.
@@ -160,7 +162,10 @@ static std::unique_ptr<Module> packageModule(std::unique_ptr<Module> module,
     auto *units = providers ? providers->getObject("units") : nullptr;
     auto *unit = units ? units->getArray(name) : nullptr;
     if (!unit) {
-      if (types) ebpfos::typeNames(*source,*types,true);
+      if (types) {
+        ebpfos::component_link::bindCpuCoordinates(*source,types->nativeImage());
+        ebpfos::typeNames(*source,*types,true);
+      }
       return source;
     }
     SmallString<256> original(*providers->getString("source_root"));

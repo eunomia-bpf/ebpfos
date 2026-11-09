@@ -16,8 +16,36 @@ inline unsigned cpuAreaNumber(llvm::GlobalVariable &source,unsigned operand) {
       llvm::mdconst::dyn_extract<llvm::ConstantInt>(node->getOperand(operand)):nullptr;
   return value && value->getType()->isIntegerTy(32) ? value->getZExtValue():0;
 }
+inline bool cpuAreaSymbolic(llvm::GlobalVariable &source) {
+  auto *node=source.getMetadata("ebpfos.percpu.area");
+  return node && node->getNumOperands()==4 &&
+      llvm::isa<llvm::MDString>(node->getOperand(2));
+}
 inline bool cpuAreaBound(llvm::GlobalVariable &source) {
-  return cpuAreaNumber(source,0) && cpuAreaNumber(source,1) && cpuAreaNumber(source,3);
+  return cpuAreaSymbolic(source) ||
+      (cpuAreaNumber(source,0) && cpuAreaNumber(source,1) && cpuAreaNumber(source,3));
+}
+
+// An integer link coordinate, never storage or a runtime lookup. LLVM keeps
+// the source symbol and every in-object addend/index in constant expressions.
+// Census substitutes the current image's displacement before ELF emission.
+inline llvm::Constant *cpuAreaDisplacement(llvm::GlobalVariable &source) {
+  using namespace llvm;
+  auto &context=source.getContext();
+  if (!cpuAreaSymbolic(source))
+    return ConstantInt::get(Type::getInt64Ty(context),cpuAreaNumber(source,2));
+  auto &module=*source.getParent();
+  std::string name=("__ebpfos_percpu_coordinate."+source.getName()).str();
+  auto *coordinate=module.getGlobalVariable(name,true);
+  if (!coordinate) {
+    coordinate=new GlobalVariable(module,Type::getInt8Ty(context),false,
+        GlobalValue::ExternalLinkage,nullptr,name);
+    coordinate->setSection(".ksyms");
+    coordinate->setMetadata("ebpfos.koperation.percpu-source",MDNode::get(context,{
+        MDString::get(context,source.getName()),
+        ConstantAsMetadata::get(ConstantInt::get(Type::getInt64Ty(context),0))}));
+  }
+  return ConstantExpr::getPtrToInt(coordinate,Type::getInt64Ty(context));
 }
 
 // Loaded/formal pointers keep their actual verifier type. Peel constant field
@@ -25,7 +53,11 @@ inline bool cpuAreaBound(llvm::GlobalVariable &source) {
 // pointer expression as the operand: ordinary verifier pointer arithmetic and
 // this_cpu_ptr must still establish a valid template root. Binding an operation
 // does not prove that expression non-null, in bounds or rooted at an object.
-struct CpuPointerOperand { llvm::Value *root; uint64_t offset; };
+struct CpuPointerOperand {
+  llvm::Value *root;
+  uint64_t offset;
+  llvm::GlobalVariable *source=nullptr;
+};
 inline std::optional<CpuPointerOperand> cpuPointerOperand(llvm::Value *address,
     const llvm::DataLayout &layout,bool boundGlobals=false) {
   using namespace llvm;
@@ -55,7 +87,8 @@ inline std::optional<CpuPointerOperand> cpuPointerOperand(llvm::Value *address,
         !global->getValueType()->isSized())return {};
     auto size=layout.getTypeAllocSize(global->getValueType());
     unsigned start=cpuAreaNumber(*global,2),extent=cpuAreaNumber(*global,3);
-    if (size.isScalable() || start>extent || size.getFixedValue()>extent-start)return {};
+    if (size.isScalable() || (!cpuAreaSymbolic(*global) &&
+        (start>extent || size.getFixedValue()>extent-start)))return {};
   }
   if (origin->getType()->getPointerAddressSpace() ||
       (isa<Constant>(origin) && !global) || isa<IntToPtrInst>(origin) ||
