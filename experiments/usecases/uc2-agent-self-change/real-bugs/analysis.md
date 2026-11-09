@@ -500,3 +500,14 @@ preparation compiles every discovered live entry from the post-fix source
 through the shared source-proposal rules. The shared source-copy join retains
 inline-owner observations and binding targets; init-only holders remain in
 the report. Preparation alone is not normal admission or scoped execution.
+
+Job 93 emitted both live scheduler roots but stopped before admission:
+sched_fork's proposed __sched_fork declaration kept the two-argument C ABI,
+whereas the original image provider had specialized it to a one-argument
+fastcc definition. The source-proposal adapter now gives proposed compiled
+members precedence in the existing provider map, so a private import uses
+its matching proposed body and ABI. All live-holder members are compiled;
+unchanged external providers remain the producer's. No ABI check is removed
+or added. The shared adapter also runs make from the configured Kbuild
+working directory: job 92 exposed generated-header dependencies resolved
+relative to the repository instead of that build directory.

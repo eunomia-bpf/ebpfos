@@ -6,6 +6,7 @@ adapter neither rebuilds the image nor makes an admission decision.
 """
 import csv
 import json
+import os
 from pathlib import Path
 import shlex
 import subprocess
@@ -67,7 +68,8 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None):
         'FEATURES='+str(inputs/'feature-bits.tsv')]
     def make(targets, name):
         with (out/(name+'.log')).open('w') as log:
-            subprocess.run([*command, *map(str, targets)], cwd=ROOT,
+            subprocess.run([*command, *map(str, targets)], cwd=build,
+                           env=dict(os.environ, PYTHONPATH=str(ROOT)),
                            stdout=log, stderr=subprocess.STDOUT, check=True)
     make([extracted/'functions-0.tsv'], 'frontend')
     rows = list(csv.DictReader((extracted/'functions-0.tsv').open(), delimiter=chr(9)))
@@ -75,10 +77,18 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None):
     results = [dict(json.loads((compiled/row['id']/'result.json').read_text()),
                     function=row['function']) for row in rows]
     write_if_changed(compiled/'compilation.json', json.dumps(results, indent=2)+chr(10))
+    # Imports of a proposed private callee must use that proposal's ABI and
+    # body, not an optimizer-specialized provider from the original image.
+    providers = json.loads((inputs/'prepared/source-providers.json').read_text())
+    for row in results:
+        if row['stage'] == 'compiled':
+            providers.get('units', {}).pop(row['function'], None)
+            providers[row['function']] = str(compiled/row['id']/'lowered.bc')
+    write_if_changed(out/'source-providers.json', json.dumps(providers)+chr(10))
     from tools.aot.census import prepare as prepare_census
     prepare_census(compiled, inputs/'native.o', out/'prepared',
                    compiler/'census-unit', compiler/'bpf-codegen',
-                   providers=inputs/'prepared/source-providers.json',
+                   providers=out/'source-providers.json',
                    native_symbols=inputs/'native-callable-symbols.txt',
                    selection=set(functions))
     return json.loads((out/'prepared/entries.json').read_text())

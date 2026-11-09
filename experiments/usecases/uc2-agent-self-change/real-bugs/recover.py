@@ -342,12 +342,14 @@ def plan_scope(tree, output, commit, *, prepare=False):
         from runtime.link.source_proposal import prepare as compile_proposal
         from runtime.link.image import prepare as package, source_copies
         roots = sorted({entry for component in selected for entry in component['entry_points']})
+        members = sorted({member for component in selected if component['entry_points']
+                          for member in component['members']})
         entries, compilations = [], []
         for index, proposal in enumerate(proposals):
             path = Path(proposal['source'])
             recipe = path.parent/('.'+path.with_suffix('.o').name+'.cmd')
             products = work/('proposal-'+str(index))
-            entries.extend(compile_proposal(tree, recipe, roots, products,
+            entries.extend(compile_proposal(tree, recipe, members, products,
                 overlay=folder/proposal['guest_label']/'source-overlay.json'))
             compilations.extend(json.loads((products/'compiled/compilation.json').read_text()))
         # The shared join carries the actual inline-owner observations and
