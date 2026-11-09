@@ -12,7 +12,7 @@ def run(tree, output):
     output.mkdir(parents=True, exist_ok=True)
     source = Path(__file__).with_suffix('.c')
     files, plan, commands = {}, [], []
-    for case in range(15):
+    for case in range(17):
         obj = output/f'case-{case}.o'
         entry = 'context_control_'+str(case)
         command = ['clang-18', '-target', 'bpf', '-O2', '-g', '-DCASE='+str(case),
@@ -37,7 +37,7 @@ def run(tree, output):
     expected = ['verified', 'verified', 'rejected', 'rejected',
                 'verified', 'verified', 'verified', 'rejected',
                 'verified', 'rejected', 'verified', 'rejected',
-                'verified', 'rejected', 'verified']
+                'verified', 'rejected', 'verified', 'verified', 'rejected']
     actual = [row['status'] for row in rows]
     (output/'receipt.json').write_text(json.dumps(dict(expected=expected, actual=actual), indent=2)+'\n')
     if actual != expected:
@@ -47,6 +47,8 @@ def run(tree, output):
         raise AssertionError('negative controls did not reach their caller-context bodies')
     if 'cannot return stack pointer to the caller' not in rows[13]['diagnostic']:
         raise AssertionError('exiting frame pointer was not rejected at its return')
+    if "invalid mem access 'scalar'" not in rows[16]['diagnostic']:
+        raise AssertionError('formal pointer result supplied a memory capability')
     return rows
 
 

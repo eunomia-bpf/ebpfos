@@ -54,10 +54,26 @@ NOINLINE unsigned long probe_index(volatile long *raw, unsigned long n)
 	return n & (CASE == 8 ? 7 : 255);
 }
 #endif
+#if CASE >= 15
+NOINLINE volatile long *pointer_word(volatile long *raw)
+{
+	unsigned long n = ((unsigned long (*)(void))5)();
+#if CASE == 16
+	return (volatile long *)((n & 7) + 1);
+#else
+	return raw + (n & 1);
+#endif
+}
+#endif
 SEC("syscall") int context_control(void *context)
 {
 	volatile long value = 7;
-#if CASE >= 12
+#if CASE >= 15
+	volatile long pair[2];
+	pair[0] = 7;
+	pair[1] = 9;
+	return *pointer_word(pair);
+#elif CASE >= 12
 	long volatile alias = (long)&value;
 #if CASE == 14
 	return *(volatile long *)nested_word(&alias);

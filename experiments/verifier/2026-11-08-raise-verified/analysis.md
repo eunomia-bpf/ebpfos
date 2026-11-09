@@ -593,3 +593,28 @@ register state can prove an output capability. Native allocation or erased
 void-pointer results remain unknown unless their actual body is available
 and establishes the fact. This extends the result experiment beyond three
 caller-stack returns while preserving the existing safety obligations.
+
+
+### Reworked result-provenance rule
+
+A global BPF callee with a pointer-shaped logical result selects existing
+caller-context body verification before argument-summary matching when its
+old summary would otherwise forget the pointer result. Calls already carrying
+result-argument, null-result or readonly-result state keep their prior path. This is
+only a choice of proof path: an actual scalar or nullable result stays scalar
+or nullable, and all body accesses, native effects, output state, references,
+locks/sleep restrictions, recursion and stack bounds remain checked. Existing
+native scalar-result handling keeps its native-only guard; a shared BTF
+result accessor supplies no register state. Actual live-ancestor results use
+the already tested frame-lifetime and liveness support.
+
+Two controls add a real pointer-result function that selects one of two
+initialized caller words using an ordinary time-helper scalar, with no
+pointer-bearing spill argument (must verify), and a pointer-shaped function
+whose actual bytecode returns scalar address bits 1..8 (the caller's
+dereference must reject as scalar). Both retain a real BPF call and returned
+register use; the time-helper value prevents constant/returned-argument
+optimization from removing the call or forwarding its result. The earlier fifteen
+controls remain. This reworks the zero-gain stack-result experiment into a
+generic actual-result proof; acceptance still requires whole-corpus gain on
+the current prepared population, not gains from restored Native bindings.
