@@ -787,3 +787,39 @@ Coordinator sentence: "A bounded variable read within one fixed BTF array
 may use the common element layout when bytecode proves a fixed within-element
 offset; ordinary loaded-value, nullability, address-space, lifetime and
 probe rules remain unchanged."
+
+
+### Logical address-bit shift precision candidate
+
+The current first-failure table has 20 marker-free entries / 65 bodies
+failing an immediate logical right shift of a pointer-valued register. This
+is integer bit extraction, like the admitted immediate mask. On the existing
+privileged address-disclosure path, the new transfer discards every pointer
+fact and applies the normal scalar RSH transfer to unknown address bits.
+ALU32 uses its actual low-word operation and zero extension; ALU64 uses the
+full-word shift. The resulting numeric bound comes only from bytecode and
+grants no object identity, dereference, lifetime, initialization or write
+capability. Unprivileged policy, pointer tagging with negative masks,
+left/arithmetic shifts and non-immediate shifts remain unchanged.
+
+Four controls add ALU64 pointer bits shifted right by 61 and ALU32 low bits
+shifted right by 29. Each must index an initialized eight-byte caller stack
+array using its proven scalar range; attempting to dereference the extracted
+integer itself must reject as scalar. A volatile base retains actual ADD
+instead of LLVM's unrelated pointer OR idiom. The earlier seventeen control
+verdicts remain. The small kernel change extends the existing bit-extraction
+rule rather than adding a function, name list or formal-type capability.
+Whole-image admission gain is pending, with job 160 as the comparison.
+
+Coordinator sentence if accepted: "Under the existing privileged address
+disclosure policy, immediate logical right shifts may discard pointer state
+and use ordinary scalar bit/range transfer, including ALU32 zero extension;
+the extracted integer has no memory capability."
+
+The C low-word shift is optimized by LLVM into ALU64 RSH plus AND, so
+the two ALU32 controls retain one explicit ordinary BPF `w1 >>= 29`
+instruction with an accurately tied register operand. Assembly inspection
+confirms the real pointer spill/reload precedes that instruction, with no
+intervening cast to scalar and no native-sequence section. This fixture
+constructs standard BPF bytecode; no native bytes are admitted. All four
+new control instruction sequences were inspected before queue submission.

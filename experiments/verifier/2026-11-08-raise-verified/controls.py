@@ -12,7 +12,7 @@ def run(tree, output):
     output.mkdir(parents=True, exist_ok=True)
     source = Path(__file__).with_suffix('.c')
     files, plan, commands = {}, [], []
-    for case in range(17):
+    for case in range(21):
         obj = output/f'case-{case}.o'
         entry = 'context_control_'+str(case)
         command = ['clang-18', '-target', 'bpf', '-O2', '-g', '-DCASE='+str(case),
@@ -37,7 +37,8 @@ def run(tree, output):
     expected = ['verified', 'verified', 'rejected', 'rejected',
                 'verified', 'verified', 'verified', 'rejected',
                 'verified', 'rejected', 'verified', 'rejected', 'verified', 'rejected',
-                'verified', 'rejected', 'rejected']
+                'verified', 'rejected', 'rejected',
+                'verified', 'rejected', 'verified', 'rejected']
     actual = [row['status'] for row in rows]
     (output/'receipt.json').write_text(json.dumps(dict(expected=expected, actual=actual), indent=2)+'\n')
     if actual != expected:
@@ -49,6 +50,9 @@ def run(tree, output):
         raise AssertionError('array-range negative failed outside the offset proof')
     if 'or_null' not in rows[16]['first_diagnostic']:
         raise AssertionError('array element lost its nullable pointer result')
+    if not all("invalid mem access 'scalar'" in rows[i]['first_diagnostic']
+               for i in (18, 20)):
+        raise AssertionError('shifted address bits retained a pointer capability')
     return rows
 
 

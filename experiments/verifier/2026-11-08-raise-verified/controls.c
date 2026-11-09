@@ -60,7 +60,25 @@ struct task_struct {
 SEC("syscall") int context_control(void *context)
 {
 	volatile long value = 7;
-#if CASE >= 12
+#if CASE >= 17
+	long volatile alias = (long)&value;
+#if CASE >= 19
+	/* Keep the exact ALU32 operation; LLVM combines the C expression
+	 * into an ALU64 shift and mask. This is one ordinary BPF instruction.
+	 */
+	register unsigned long index asm("r1") = (unsigned long)alias;
+	asm volatile("w1 >>= 29" : "+r"(index));
+#else
+	unsigned long index = (unsigned long)alias >> 61;
+#endif
+#if CASE == 17 || CASE == 19
+	volatile unsigned char bytes[8] = {};
+	unsigned long volatile base = (unsigned long)bytes;
+	return *(volatile unsigned char *)(base + index);
+#else
+	return *(volatile unsigned char *)index;
+#endif
+#elif CASE >= 12
 	struct task_struct *task = ((struct task_struct *(*)(void))158)();
 #if CASE >= 14
 	struct hlist_node *links = __builtin_preserve_access_index(&task->pid_links[0]);
