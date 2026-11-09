@@ -162,14 +162,15 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    seeds.insert(id);
   }
  }
- std::map<unsigned,std::set<unsigned>> groups;
+ // Retain group roots, not every overlapping transitive closure at once.
+ // Global reachability suffices to find disconnected private cycles below.
+ std::map<unsigned,std::vector<unsigned>> groups;
  std::set<unsigned> covered;
  auto attach=[&](unsigned group,std::vector<unsigned> pending) {
-  auto &ids=groups[group];
+  auto &starts=groups[group];starts.insert(starts.end(),pending.begin(),pending.end());
   while(!pending.empty()) {
    unsigned id=pending.back();pending.pop_back();
-   if(!ids.insert(id).second)continue;
-   covered.insert(id);
+   if(!covered.insert(id).second)continue;
    pending.insert(pending.end(),privateMembers[id].begin(),privateMembers[id].end());
   }
  };
@@ -193,7 +194,13 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
  // Emit each complete holder before building the next; the full closure set
  // must not coexist with a second, whole-catalog JSON allocation.
  for(auto &[group,stored]:groups) {
-  auto ids=std::move(stored); // Release each consumed closure after its component owns the membership.
+  std::set<unsigned> ids;
+  auto pending=std::move(stored);
+  while(!pending.empty()) {
+   unsigned id=pending.back();pending.pop_back();
+   if(!ids.insert(id).second)continue;
+   pending.insert(pending.end(),privateMembers[id].begin(),privateMembers[id].end());
+  }
   std::set<std::string> members,sourceMembers,entryNames,imports,unbound,nativeHolders;
   const json::Object *ownedTable=tableGroups.count(group)?tableGroups[group]:nullptr;
   bool missing=!assemblyComplete,boot=ownedTable?true:nodes[group].boot;unsigned indirect=0,assembly=0;

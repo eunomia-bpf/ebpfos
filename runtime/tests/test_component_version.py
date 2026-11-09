@@ -89,7 +89,13 @@ def test_cgroup_targets_keep_each_programs_actual_provider(tmp_path, artifacts):
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>
 #include "runtime/link/cgroup_rule.h"
+static int program_info(int,struct bpf_prog_info *,__u32 *);
+static struct btf *jit_types(__u32);
+#define bpf_prog_get_info_by_fd program_info
+#define btf__load_from_kernel_by_id jit_types
 #include "runtime/link/btf_slots.h"
+#undef bpf_prog_get_info_by_fd
+#undef btf__load_from_kernel_by_id
 struct member {char *name;int fd,entry,table_only;char **bindings;size_t binding_count;};
 struct operations_table {int fd;};
 struct rt_component_version {struct member *members;size_t count,table_count;struct operations_table *tables;};
@@ -103,8 +109,32 @@ static struct btf *fixture_base(void) {
  assert(btf__add_func(core,"core",BTF_FUNC_GLOBAL,proto)>0);return core;
 }
 static int program_info(int fd,struct bpf_prog_info *info,__u32 *size) {
- (void)size;info->attach_btf_obj_id=fd==10?100:fd==11?101:102;
+ (void)size;
+ if(fd>=20) {
+  info->id=fd;info->jited_prog_len=300;
+  if(fd==22)return 0;
+  if(info->jited_ksyms) {
+   uint64_t *addresses=(void *)(uintptr_t)info->jited_ksyms;
+   uint32_t *lengths=(void *)(uintptr_t)info->jited_func_lens;
+   struct bpf_func_info *functions=(void *)(uintptr_t)info->func_info;
+   addresses[0]=0x1000;addresses[1]=0x2000;lengths[0]=100;lengths[1]=200;
+   functions[0].type_id=3;functions[1].type_id=4;
+  } else {
+   info->nr_jited_ksyms=info->nr_jited_func_lens=info->nr_func_info=2;
+   info->btf_id=fd==21?0:900;
+  }
+  return 0;
+ }
+ info->attach_btf_obj_id=fd==10?100:fd==11?101:102;
  info->attach_btf_id=fd==10?3:4;return 0;
+}
+static struct btf *jit_types(__u32 id) {
+ assert(id==900);struct btf *types=btf__new_empty();assert(!libbpf_get_error(types));
+ int word=btf__add_int(types,"long",8,BTF_INT_SIGNED);
+ int prototype=btf__add_func_proto(types,word);assert(word==1&&prototype==2);
+ assert(btf__add_func(types,"shared_function_alpha",BTF_FUNC_GLOBAL,prototype)==3);
+ assert(btf__add_func(types,"shared_function_beta",BTF_FUNC_GLOBAL,prototype)==4);
+ return types;
 }
 static int release_fd(int fd) {if(fd>=301&&fd<=302)++closed;return 0;}
 static int source_load(uint32_t id,struct btf *base,struct btf **out) {
@@ -149,6 +179,19 @@ static int global_publish(int program,int target,enum bpf_attach_type kind,
 '''
     harness += entry + r'''
 int main(void) {
+ struct rt_bpf_jit_location location;
+ assert(!rt_bpf_jit_metadata(20,"shared_function_beta",&location));
+ assert(location.id==20&&location.address==0x2000&&location.length==200);
+ assert(!strcmp(location.identity,"btf_function"));
+ assert(!rt_bpf_jit_metadata(20,"shared_function_alpha",&location));
+ assert(location.address==0x1000&&location.length==100);
+ assert(!strcmp(location.identity,"btf_function"));
+ assert(!rt_bpf_jit_metadata(20,"unmatched",&location));
+ assert(location.address==0x1000&&!strcmp(location.identity,"program_name"));
+ assert(!rt_bpf_jit_metadata(21,"shared_function_beta",&location));
+ assert(location.address==0x1000&&!strcmp(location.identity,"program_name"));
+ assert(rt_bpf_jit_metadata(22,"shared_function_beta",&location)==-ENODATA);
+ assert(!location.address&&!location.length&&!location.identity);
  struct btf *native=fixture_base(),*aliases=btf__new_empty();assert(aliases);
  int first=btf__add_func(native,"first",BTF_FUNC_GLOBAL,2);
  int second=btf__add_func(native,"second",BTF_FUNC_GLOBAL,2);

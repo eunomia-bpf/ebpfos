@@ -150,3 +150,17 @@ existing view mechanism. Automatic binding keeps its declared default.
 The queued configuration target applies these inputs after the active
 producer finishes; that producer is preserved. Actual generated flags and
 scoped execution remain to be verified, rather than inferred from the fragment.
+
+## Catalog closure memory
+
+The current component reader retained a transitive member set for every
+holder before its streaming output began. Global entry discovery on an
+unpadded image can produce extensively overlapping closures. The reader now
+retains group roots, uses shared reachability to discover disconnected cycles,
+and computes one group's complete closure immediately before emitting it.
+The private-member graph, seeds, table entries and sorted membership remain
+the same; no cap or membership filter is introduced. The existing real-KVM
+private-holder/table/syscall control runs before the full image catalog.
+The earlier catalog OOM is recorded in the infrastructure incident ledger,
+`incident-logs/2026-11-03-ebpfos-catalog-memory-pressure.md`; it does not supply
+a measured peak for this implementation.

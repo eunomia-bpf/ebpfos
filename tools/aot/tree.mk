@@ -169,7 +169,16 @@ components: native tools
 components-control: tools
 	$(PYTHON) -m pytest -q \
 	  tools/eval/whole_image/test_component_census.py::test_component_object_keeps_entries_and_private_members \
-	  tools/eval/whole_image/test_component_census.py::test_inlined_member_follows_its_containing_component_load
+	  tools/eval/whole_image/test_component_census.py::test_inlined_member_follows_its_containing_component_load \
+	  runtime/tests/test_component_version.py::test_cgroup_targets_keep_each_programs_actual_provider
+
+# Exercise discovery with shared private holders, table callbacks and syscalls.
+.PHONY: components-discovery-control
+components-discovery-control: native tools
+	$(MAKE) -f runtime/measure/Makefile T=$(T) minimal-holder-assets
+	RT_MINIMAL_HOLDERS_INPUTS=$(T)/inputs/workloads/minimal-holders $(PYTHON) -m pytest -q --guest \
+	  --kernel-image=$(IN)/native.bzImage --guest-results=$(RAW)/component-discovery-$$(date -u +%Y%m%dT%H%M%SZ) \
+	  runtime/tests/test_minimal_components_kvm.py::test_private_callback_holders
 
 # Reuse the image's discovered membership and retained Source units; no relower.
 .PHONY: components-prepare
