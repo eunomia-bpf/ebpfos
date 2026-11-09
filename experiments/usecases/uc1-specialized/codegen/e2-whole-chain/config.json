@@ -16,6 +16,6 @@
   "source_snapshot": "inputs/linked-ir.preopt.bc",
   "generated_root": "__x64_sys_pread64",
   "speedup": "stock elapsed / specialized elapsed",
-  "admission": "pending",
+  "admission": "trusted; normal verifier rejected unreachable instructions",
   "performance": "not measured"
 }

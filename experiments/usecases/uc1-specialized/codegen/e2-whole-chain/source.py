@@ -1,5 +1,8 @@
 """Generate and load the private pread chain from the persistent Native input."""
 import argparse
+import csv
+import gzip
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -87,17 +90,47 @@ def control(tree):
     print('Existing selected/peer/volatile fixture completed', flush=True)
 
 
+
+def report(tree):
+    rows = []
+    work = tree/'inputs/usecases/specialization'
+    for arm in ('generic', 'specialized'):
+        raw = tree/'raw/specialization/admission'/arm/'guest/run/objects'
+        def read(name):
+            return list(csv.DictReader(io.StringIO(gzip.decompress(
+                (raw/name).read_bytes()).decode())))
+        load = read('loads.csv.gz')[0]
+        root = next(row for row in read('objects.csv.gz') if row['index'] == '0')
+        manifest = json.loads((work/arm/'admission/manifest.json').read_text())
+        admitted = next(row for row in manifest if row['function'] == CONFIG['root'])
+        entry = json.loads((work/arm/'package/entries.json').read_text())[0]
+        origins = entry['scope_records'][CONFIG['root']]['source_origins'][CONFIG['root']]
+        inlined = {row['name'] for row in origins['inlined']}
+        rows.append(dict(arm=arm, root=CONFIG['root'], tier=admitted['tier'],
+            load_error=load['load_error'], verified_error=load['verified_error'],
+            normal_diagnostic=admitted.get('verifier_rejection', {}).get('cause', ''),
+            private_bodies=load['bodies'], root_jit_bytes=root['bytes'],
+            vfs_read_inlined=int('vfs_read' in inlined),
+            shmem_read_inlined=int('shmem_file_read_iter' in inlined)))
+    with (HERE/'admission.csv').open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='
+')
+        writer.writeheader()
+        writer.writerows(rows)
+    print(json.dumps(rows), flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--arm', choices=('generic', 'specialized'))
-    parser.add_argument('phase', choices=('generate', 'package', 'admit', 'control'))
+    parser.add_argument('phase', choices=('generate', 'package', 'admit', 'control', 'report'))
     args = parser.parse_args()
     tree = args.tree.resolve()
     if args.phase == 'generate':
         generate(tree, args.arm)
     else:
-        {'package': package, 'admit': admit, 'control': control}[args.phase](tree)
+        {'package': package, 'admit': admit, 'control': control, 'report': report}[args.phase](tree)
 
 
 if __name__ == '__main__':

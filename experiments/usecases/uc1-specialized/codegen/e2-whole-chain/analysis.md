@@ -1,38 +1,66 @@
-# E2 compiler generation checkpoint
+# Automatic private pread chain: current compilation and admission
 
-## Question
+## Question and setup
 
-Can the existing compiler generate a whole private pread path from ordinary unmodified Linux source under a stable file-operations assumption? Does the admitted result beat stock? This checkpoint establishes LLVM generation only. E2 admission, binding, restoration and workload performance remain unfinished.
+Can the compiler generate and load a private pread chain from unmodified Linux
+function bodies under the recorded file-operations assumption? Does that path
+beat stock Linux on a long-lived tmpfs descriptor? This report completes source
+compilation and real admission; workload timing and publication remain next.
 
-## Setup
+Job 216 ran main 6202ce7b97, kernel 882409f43, in the persistent isolation tree
+/workspaces/store/trees/edit-loop-native. Its existing Native image and matching
+linked-ir.preopt.bc are the source of code, data layout, BTF and guest kernel.
+The ordinary configuration optimizes for size and uses Clang18 full LTO. This
+cohort replaces the lost historical input; historical stock/O2 measurements do
+not supply its baseline. No full-image compilation was required by this job.
 
-The existing version-object module now accepts a recorded pointer-field value and exposes prepared private definitions to LLVM's normal optimizer. It retains entry signatures, shared data names, original loads for LLVM's effect handling, and explicit source inline attributes. It adds no assumption validation, refusal, guard, wrapper or kernel runtime path. Legacy scalar-argument and force-inline options remain unchanged.
-
-The actual input comes from E4's support-native O2/full-LTO frontend objects. A cached upstream LLD link produced its preoptimization IR. The unused native-code emission tail was stopped after that snapshot existed; no new completed kernel build is claimed. Upstream extraction retained __x64_sys_pread64, vfs_read, the shmem read callback and actual operations-table initializer. The matching native layout places file.f_op at byte8. The stable assumption applies to every reached vfs_read file in the selected pread scope; size, position and descriptor number remain variable. The generator applies it before namespacing private definitions.
-
-The pread entry avoids applying a tmpfs assumption to the publisher's ordinary pipe reads. An eventual SQLite run must use an upstream static executable on both baselines, and every post-publication publisher/worker pread must satisfy the assumption. Exact database, commands and oracles must be frozen before timing. plan-review.md records independent admission of compiler/admission preflight and the remaining timing repairs.
+The existing version-object compiler substitutes file.f_op at byte8 with the
+original shmem_file_operations, under the selected pread scope's promise.
+The existing dependency walker discovers the private closure, including callback
+values referenced through data. LLVM owns inlining and optimization. Shared data
+names and entry ABI remain. The existing Source-unit make stages, census,
+verifier-first loader, trusted retry and upstream JIT produce the final objects.
+No handwritten kernel path, member list, check, hash or deletion was added.
 
 ## Results
 
-| Observation | Result | Scope |
-|---|---|---|
-| C++ generator build | exit0 | Host build; no new kernel check |
-| Original/transformed native fixture | both exit0 | Signed-input checksum, distinct selected/peer tables and volatile field; host fixture only |
-| Matching input graph | pread64 calls vfs_read | e2-input-pread.ll |
-| Automatic field propagation | matching source loads substituted | e2-matched-pread-assumption.log |
-| Normal LLVM optimization | exit0;77.12s wall;5156752KiB maximum RSS | e2-matched-pread-opt.log; shared host |
-| Generated syscall body | direct call to uc1_e2_shmem_file_read_iter | e2-optimized-pread.ll; vfs_read path inlined |
-| BPF source compilation and admission | incomplete | No normal tier or kernel execution result |
-| Performance against stock | not run | No gain, zero gain or reversal inferred |
+| Arm | Source compilation | Real KVM tier | Ordinary verifier first diagnostic | Root JIT bytes |
+|---|---|---|---|---:|
+| Generic private chain | compiled | trusted | unreachable insn 75647, -EINVAL | 4672 |
+| Specialized private chain | compiled | trusted | unreachable insn 77390, -EINVAL | 28576 |
 
-The first development variant forced alwaysinline across helpers, grew to about8GiB RSS and was stopped. The final chain mode preserves source attributes and uses LLVM's ordinary cost model; the separate legacy force-inline option is unchanged. Earlier Os/GUESS frame-source probes are development evidence and are not publishable over the matching E4 image.
+Both loads report load_error=0. Ordinary verification rejects both; successful
+trusted loading establishes feasibility at that tier, not static verification.
+The existing selected/peer/volatile host fixture passes, with both recorded field
+substitutions applied. It is a compiler control, separate from guest execution.
 
-The source-compilation attempt was stopped after the node memory readback fell below the required heavy-job threshold. The extractor completed and its small units were recovered for one-worker lowering. The recovered durable continuation log now establishes a setup failure: the retained profile lacks source-control.so, so CompileResults initialization raises FileNotFoundError before lowering. This supersedes the earlier missing-receipt description; it is not a compiler/JIT refusal or a native fallback decision. UC1's one-worker Source attempt started around07:03, after the operator-reported06:17 and06:28 Python OOM victims. The continuing KVM export controller does not identify those victims; exact PID attribution remains unknown.
+The optimized specialized vfs_read calls shmem_file_read_iter directly. Final
+compiler source-origin metadata places both vfs_read and shmem_file_read_iter
+inside the emitted syscall body. The generic syscall contains vfs_read but not
+the private shmem callback. Thus source-to-BPF packaging retains the intended
+private hot-chain specialization; the next workload must establish execution,
+byte/error results and scoped publication/restoration. Metadata is not dynamic
+execution evidence. The loader exports 708 and714 private bodies respectively;
+these are this experiment's programs, not whole-image coverage figures.
 
-## Limits and conclusion
+Job213 failed at the host C++ build because LLVM18 removed the legacy cleanup
+factories. Shared fix00eb05447a switched to LLVM's module pass manager; job216
+reused it. Job216 completed the control in5s and source/admission in1623s. These
+are setup costs, not workload performance. admission.csv retains the small
+extract, and source.py report --tree TREE recomputes it from the raw loader
+outputs and existing compiler source-origin records.
 
-The committed compiler mechanism and durable text logs survived the container restart. The matched IR snapshot, optimized modules, extracted units and compiler binaries were only under /var/tmp and were lost. That snapshot should have been archived immediately; reproducing this input now needs source reconstruction. Canonical common-BPF archive and baseline images remain durable.
+## Evidence, limits and next result
 
-The operator's kernel-log evidence establishes that the Workspace was OOM-killed at07:13, terminating every job. The later EnvBuilder startup snapshot failure at /var/tmp/source-speed-256-c821/separate/15/assembly.bc is a separate Error/exit1 restart, not an alternative explanation for the07:13 OOM. No other lane's scratch or infrastructure configuration was modified by this lane. Wait for Coder agent startup before creating volatile work; future Source runs use the existing streamed driver and at most six workers, with the operator's separate available-memory prerequisite before overlapping rung1.
+Raw: TREE/raw/steps-special-retry-20261109 and TREE/raw/specialization.
+Reusable products: TREE/inputs/usecases/specialization. Queue receipt:
+/workspaces/store/queue/job-216/trials/1794242746190578783/receipt.json.
+The stock image from the earlier cohort is unavailable here. The matched stock
+baseline, alternating boots, retired instructions, I/Os, cache/TLB events and
+peer cost remain unmeasured. No speedup or ratio follows from these loads.
 
-Generation is automatic from ordinary Linux IR, not a handwritten replacement body. The generated LLVM syscall reaches the private shmem callback, but final BPF native-import binding could still cut that path and must be inspected. No static admission, live assumption retirement, whole-AOT superiority or performance benefit follows. Specialization itself is not novel. Preserve the existing E4 policy result separately; resume the common frame exports/five pairs and matched E1 AOT arm, then complete E2 preflight and its stock comparison.
+Run status: valid compilation/admission preflight. Tested performance hypothesis:
+inconclusive. Research role: dependency for the decisive stock comparison.
+Continue on the existing Native image at the actual trusted tier, with owner
+restoration before the filesystem assumption changes, then measure the separate
+file and process scopes. Retain every reversal and unsupported PMU event.
