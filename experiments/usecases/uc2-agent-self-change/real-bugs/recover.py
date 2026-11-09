@@ -17,6 +17,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[4]
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
+# Verifier traces are CSV fields; keep the producer's complete diagnostics.
+csv.field_size_limit(sys.maxsize)
 
 
 def main():

@@ -625,3 +625,18 @@ removing the packager's mismatch diagnostic or adding a check.
 Jobs 137 and 138 completed the refreshed E4/E7 normal-load runs. They do not
 establish scope selection, application gains, or a newly matching compiled
 image; the stored whole-image counts still belong to the older image cohort.
+
+Job 141 clears the private-helper packaging ABI failure in both halves.
+The complete log captured by job 145 identifies its subsequent terminal
+failure as the missing Native symbol init_completion.__key. The earlier
+_printk variadic message is an optional tracing-model note, not the terminal
+rejection. The shared diagnostic parser now recognizes that kernel-symbol
+binding error and applies its existing unresolved-symbol category.
+
+Job 146 finished the individual load attempts, then its final summary stopped
+at Python's default 131072-byte CSV field limit. The collector now accepts
+complete producer diagnostics, matching the export reader; summarize-only
+can recover the finished observations without another compile or guest run.
+Jobs 147/148 prepared E4/E7 through the updated shared extraction path, and
+149/150 completed their normal-load runs. Scope execution and measured gains
+remain separate from those admission results.

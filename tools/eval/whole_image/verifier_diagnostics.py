@@ -120,7 +120,7 @@ def classify(text):
         ('arg#|argument|Caller passes invalid args|prototype|return type|btf.*func', 'btf_prototype'),
         ('unreleased|reference|ref_obj', 'ownership'), ('lock', 'lock_state'),
         ('subprog|call stack|call depth|recursive', 'call_structure'),
-        ('extern|relo|resolve|undefined symbol', 'unresolved_symbol'), (r'\bBTF\b', 'btf_metadata'),
+        ('extern|relo|resolve|undefined symbol|failed to find the address for kernel symbol', 'unresolved_symbol'), (r'\bBTF\b', 'btf_metadata'),
         ('stack', 'stack'), ('invalid.*insn|unknown opcode', 'instruction'),
     ]:
         if re.search(pattern, text, re.I): return category
@@ -161,7 +161,7 @@ def verifier_failure(text):
         r"^kernel global store (?:requires|lacks)|^struct \S+ doesn't have field at offset \d+|"
         r"^callx requires a non-NULL|kfunc btf_id \d+ is not registered as a KOperation|"
         r"^native function \S+ requires a complete memory contract$|"
-        r"bad relo|undefined symbol|failed to (?:resolve|find BTF)|not supported|do not support|"
+        r"bad relo|undefined symbol|failed to (?:resolve|find BTF|find the address for kernel symbol)|not supported|do not support|"
         r"^Attaching tracing programs to function '.*' is rejected\.|"
         r"^Attaching \S+ to __noreturn function '.*' is rejected\.|"
         r"^sleepable global function .* called in non-sleepable prog\b|"
