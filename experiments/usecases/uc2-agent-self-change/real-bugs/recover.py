@@ -25,6 +25,7 @@ def main():
     parser.add_argument('--project', action='store_true', help='project actual patches on the current configured source')
     parser.add_argument('--scope-commit', help='derive post-fix component closure using the shared source reader')
     parser.add_argument('--prepare-scope', action='store_true', help='compile every discovered live post-fix holder entry for a later normal-load publication')
+    parser.add_argument('--publish-scope', action='store_true', help='publish the post-fix holder package for a selected cgroup and exercise fork controls')
     parser.add_argument('--admit-all', action='store_true', help='attempt all projected fixes on the current configuration')
     parser.add_argument('--admit-commit', help='normally load both versions of one retained fix; never execute either')
     args = parser.parse_args()
@@ -123,7 +124,9 @@ def main():
             summarize(output, pairs, projections, outcomes)
         if args.scope_commit:
             commit = next(c for c in commits if c.startswith(args.scope_commit))
-            plan_scope(args.tree.resolve(), output, commit, prepare=args.prepare_scope)
+            plan_scope(args.tree.resolve(), output, commit, prepare=args.prepare_scope or args.publish_scope)
+            if args.publish_scope:
+                publish_scope(args.tree.resolve(), output, commit)
 
 
 
@@ -368,6 +371,74 @@ def plan_scope(tree, output, commit, *, prepare=False):
             targets=[entry['target'] for entry in entries],
             compilation=[dict(function=r['function'],stage=r['stage']) for r in compilations])),flush=True)
 
+
+
+def publish_scope(tree, output, commit):
+    """Exercise a real post-fix package; no pre-fix body is ever published."""
+    from tools.kvm_guest import guest
+    work = output/commit/'current-admission/scope'
+    prepared = json.loads((work/'preparation.json').read_text())
+    subprocess.run(['make','-f',str(ROOT/'runtime/measure/Makefile'),
+                    'T='+str(tree),'all'],cwd=ROOT,check=True)
+    files = {'image-link':tree/'toolchain/llvm-bpf/bin/image-link',
+             'low-level':tree/'inputs/workloads/low-level'}
+    for path in (work/'package').iterdir():
+        if path.is_file():files['candidate/'+path.name] = path
+    script = chr(10).join([
+        'set +e', '/bin/busybox ln -s busybox /bin/sh',
+        '/bin/busybox mkdir -p /sys/fs/cgroup',
+        '/bin/busybox mount -t cgroup2 none /sys/fs/cgroup 2> /output/setup.stderr',
+        'setup=$?; echo "$setup" > /output/setup.rc',
+        'if [ "$setup" != 0 ]; then exit 0; fi',
+        '/bin/busybox mkdir /sys/fs/cgroup/selected /sys/fs/cgroup/peer',
+        '/low-level fork-syscall-cost > /output/baseline.csv 2> /output/baseline.stderr',
+        'echo $? > /output/baseline.rc',
+        '(echo 0 > /sys/fs/cgroup/peer/cgroup.procs; /low-level fork-syscall-cost > /output/peer.csv 2> /output/peer.stderr; echo $? > /output/peer.rc) &',
+        'peer=$!',
+        '/image-link --result /output/publication.json --cgroup /sys/fs/cgroup/selected /candidate/image.tsv -- /low-level fork-syscall-cost > /output/selected.stdout 2> /output/selected.stderr',
+        'echo $? > /output/selected.rc', 'wait "$peer"',
+        '/low-level fork-syscall-cost > /output/restored.csv 2> /output/restored.stderr',
+        'echo $? > /output/restored.rc',
+        '/bin/busybox dmesg > /output/kernel.log', ''])
+    subprocess.run(['bash','-n'],input=script,text=True,check=True)
+    (work/'publish.sh').write_text(script)
+    raw = tree/'raw/real-fixes'/('scope-'+commit[:12])
+    raw.mkdir(parents=True,exist_ok=True)
+    guest(work/'staging',raw,tree/'inputs/native.bzImage',files,script,'scope',
+          memory_mib=2048,retire_staging=True)
+    def read(name):
+        return gzip.decompress((raw/'scope'/(name+'.gz')).read_bytes()).decode()
+    setup = int(read('setup.rc'))
+    result = dict(commit=commit,
+        repository_commit=subprocess.check_output(['git','-C',ROOT,'rev-parse','HEAD'],text=True).strip(),
+        kernel_image=str(tree/'inputs/native.bzImage'), setup_returncode=setup,
+        configuration={name:('CONFIG_'+name+'=y') in (tree/'build/.config').read_text().splitlines()
+                       for name in ['CGROUPS','EBPFOS_PTVIEW']},
+        preparation=prepared,raw=str(raw),published_pre_fix_versions=0,
+        scope='Post-fix scoped transaction and fork workload controls on the matching Native producer image. '
+              'No whole-AOT, defect-catch, exact program-PC or general noninterference proof.')
+    if setup == 0:
+        result['returncodes'] = {label:int(read(label+'.rc'))
+            for label in ['baseline','peer','selected','restored']}
+        result['publication'] = json.loads(read('publication.json'))
+        result['workloads'] = {}
+        for label in ['baseline','peer','selected','restored']:
+            text = read('selected.stdout' if label=='selected' else label+'.csv')
+            result['workloads'][label] = [line.split(',')[:3] for line in text.splitlines()
+                                          if line.startswith('fork-syscall-cost,')]
+    else:
+        result['setup_stderr'] = read('setup.stderr')
+    (work/'publication-result.json').write_text(json.dumps(result,indent=2)+chr(10))
+    print('post-fix scoped result',json.dumps({k:v for k,v in result.items()
+          if k not in ['preparation','publication']}),flush=True)
+    assert setup == 0, result.get('setup_stderr')
+    assert all(code == 0 for code in result['returncodes'].values()), result['returncodes']
+    publication = result['publication']
+    expected = sum(entry.get('text_target',True) for entry in prepared['entries'])
+    assert expected > 0 and publication['linked_entries'] == publication['restored_entries'] == expected, publication
+    assert publication['loaded_programs']['verified'] > 0 and publication['loaded_programs']['trusted'] == 0, publication
+    assert result['workloads']['baseline'] and all(rows == result['workloads']['baseline']
+        for rows in result['workloads'].values()), result['workloads']
 
 
 if __name__ == '__main__':

@@ -560,3 +560,20 @@ bindings came from global-mode discovery; private-page publication can use
 ordinary instructions and does not require FUNCTION_TRACER. The preparer
 now enables the existing per-view discovery mode. CGROUPS and EBPFOS_PTVIEW,
 and a matching execution image, remain prerequisites for actual scoped runs.
+
+Job 106 passed the private-holder KVM reader regression (4.27 seconds).
+Job 107 repeated the scheduler pair's normal loads with positive controls;
+both versions were accepted, so this is still a failed defect-catch case.
+Task-view discovery now finds one live sched_fork holder containing
+__sched_fork, plus the init-only sched_init holder. The prepared online plan
+contains only sched_fork; the synthetic operations holder is gone.
+
+The current publisher uses the existing image-link cgroup rule and the
+retained 1024-fork workload, with baseline, concurrent unselected peer,
+selected and restored controls. It publishes only the post-fix holder package
+with its declared verified tier, records actual link/restore/load results,
+and checks workload identities while excluding timings from equality.
+It records missing cgroup setup as a failed experiment, not an empty pass.
+This first scoped route uses the Native producer image: a matching compiled
+image, program-PC engagement witness and defect-selective refusals remain
+separate requirements. No pre-fix body is attached or invoked.
