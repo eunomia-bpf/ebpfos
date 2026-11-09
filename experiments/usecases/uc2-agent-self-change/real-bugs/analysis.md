@@ -577,3 +577,12 @@ It records missing cgroup setup as a failed experiment, not an empty pass.
 This first scoped route uses the Native producer image: a matching compiled
 image, program-PC engagement witness and defect-selective refusals remain
 separate requirements. No pre-fix body is attached or invoked.
+
+Job 110 stopped before scope publication: both scheduler versions failed in
+per-root code generation, while the positive normal-load controls passed.
+The later scope planner indexed an empty successful-proposal list, masking
+the original per-source errors. It now reports those original observations
+without treating this as a verifier refusal or reusing a stale scope package.
+The shared lowering driver now passes --type-btf after the per-CPU late-binding
+change; the previous USECASE tool build was before that change. Refresh the
+shared tools through the pinned pipeline before retrying this current adapter.

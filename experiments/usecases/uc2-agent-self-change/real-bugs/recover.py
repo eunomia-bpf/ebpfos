@@ -325,7 +325,11 @@ def plan_scope(tree, output, commit, *, prepare=False):
     proposals = [row for row in data['observations']
                  if row.get('version')=='new' and row.get('targets')]
     sources = [folder/row['guest_label']/'source.bc' for row in proposals]
-    source = sources[0]
+    try:
+        source = sources[0]
+    except IndexError:
+        raise RuntimeError('Post-fix packaging produced no source plan: '+json.dumps([
+            row for row in data['observations'] if row.get('version')=='new'])) from None
     work = folder/'scope'
     catalog = Components.discover(source, tree/'inputs/native.vmlinux', work=work,
         reader=tree/'compiler/link-units', changed_members=data['functions'], after_initmem=True,
