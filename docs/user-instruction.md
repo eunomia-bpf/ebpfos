@@ -1775,3 +1775,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-09 12:46Z (on the row: post-fix versions admitted, pre-fix refused for the bug; 103 pairs): "这个不太重要吧? 而且你选择的例子也不对"
 
 - 2026-11-09 12:48Z (on the pending typed pointer stores, write authority, global function contracts and KOperation proofs): "这些设计的对吗?"
+
+- 2026-11-09 12:50Z: "你再想想我们有啥特征? 有啥特征是过去的完全做不到的? 尤其是一部分一部分的这种? 用例"
