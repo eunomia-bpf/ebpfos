@@ -45,13 +45,28 @@ inline bool discardUnusedNativeArguments(llvm::Module &module,
     if (calls.empty()) continue;
     SmallString<256> path(*root);
     sys::path::append(path,*(*unit)[0].getAsString(),"source.bc");
+    // Reading optional original IR must not add metadata kinds or identified
+    // structs to the candidate's LLVMContext, even when no operand changes.
+    LLVMContext originalContext;
     SMDiagnostic diagnostic;
-    auto source=parseIRFile(path,diagnostic,module.getContext());
+    auto source=parseIRFile(path,diagnostic,originalContext);
     if (!source) continue; // Optional optimization, never an admission gate.
     auto *definition=source->getFunction(name);
-    if (!definition || !definition->hasExactDefinition() ||
+    auto registerType=[](Type *left,Type *right) {
+      if (left->getTypeID()!=right->getTypeID()) return false;
+      if (left->isPointerTy())
+        return left->getPointerAddressSpace()==right->getPointerAddressSpace();
+      if (left->isIntegerTy()) return left->getIntegerBitWidth()==right->getIntegerBitWidth();
+      return left->isVoidTy() || left->isFloatingPointTy();
+    };
+    if (!definition || !definition->hasExactDefinition() || definition->isVarArg() ||
         definition->getCallingConv()!=function.getCallingConv() ||
-        definition->getFunctionType()!=function.getFunctionType()) continue;
+        definition->arg_size()!=function.arg_size() ||
+        !registerType(definition->getReturnType(),function.getReturnType())) continue;
+    bool sameRegisters=true;
+    for (unsigned i=0;i<function.arg_size();++i)
+      sameRegisters &= registerType(definition->getArg(i)->getType(),function.getArg(i)->getType());
+    if (!sameRegisters) continue;
     for (Argument &argument:definition->args()) {
       unsigned index=argument.getArgNo();
       if (!argument.getType()->isPointerTy() || !argument.use_empty()) continue;
