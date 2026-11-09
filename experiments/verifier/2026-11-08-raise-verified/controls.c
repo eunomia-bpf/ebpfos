@@ -42,7 +42,7 @@ NOINLINE long nested_word(long raw)
 NOINLINE unsigned long probe_index(volatile long *raw, unsigned long n)
 {
 	(void)*raw;
-	return n & (CASE == 8 ? 7 : 15);
+	return n & (CASE == 8 ? 7 : 255);
 }
 #endif
 SEC("syscall") int context_control(void *context)

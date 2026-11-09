@@ -365,3 +365,14 @@ that existing representation directly; it creates no address or type fact.
 The backtrack-history rule is unchanged. The build diagnostic is retained in
 `raw/steps-verified-spill-history/verified-controls.log`. Whole-corpus gain and
 regressions remain pending; job 105 is still the latest complete census.
+
+
+Job 123 built kernel d6366ee6e successfully. Nine of ten focused verdicts
+matched, including the new caller-context scalar precision control. Control
+9's mask of 15 allowed reads beyond the eight-byte C array but still within
+the allocated BPF stack frame; the stock verifier tracks stack-frame bounds,
+not C stack subobject bounds. Accepting that load is not evidence of a
+frame-bounds failure. The negative fixture now uses mask 255, whose possible
+offset crosses the complete allocated frame. The kernel is unchanged. Raw
+controls are `raw/verified-controls-20261109T072709Z/`; the full census again
+did not start. This correction tests the verifier's actual memory guarantee.
