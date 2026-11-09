@@ -236,3 +236,10 @@ profile-link:
 	  --manifest $(IN)/export/bound-manifest.json --btf-image $(IN)/native.vmlinux \
 	  --btf-tool $(IN)/btf-ids --x86-decoder $(IN)/native-insn.so
 	$(PYTHON) -c 'import pstats,sys; pstats.Stats(sys.argv[1]).strip_dirs().sort_stats("cumulative").print_stats(35)' $(RAW)/profile-link/link.prof
+
+# Focused comparisons use installed tools; baseline precedes their replacement.
+.PHONY: percpu-baseline percpu-candidate
+percpu-baseline:
+	$(PYTHON) -m experiments.edit-loop.percpu_compare $(T) baseline
+percpu-candidate: tools
+	$(PYTHON) -m experiments.edit-loop.percpu_compare $(T) candidate
