@@ -234,3 +234,50 @@ proof asserts the path on the fully logged out-of-bounds control while keeping
 all four positive and both negative verdict obligations. Raw evidence is
 `raw/verified-controls-20261109T053431Z/`. The kernel rule is unchanged and its
 whole-corpus gain remains pending.
+
+
+## Caller-context rule accepted by the fixed-cohort census
+
+Job 105 succeeded on parent `030df7a5a2eed923ef34c286766d3239f9374a4d`,
+kernel `0def512d7119be338ad8a2fe4462fdbe71ecd405`, from 05:38:55Z to
+06:01:55Z on 2026-11-09. The existing KVM loader passed all six controls
+(four admitted, two rejected), including the actual caller-context bounds
+rejection. The full census then loaded the same 21,217 entries / 74,583 bodies
+as job 91. Its accepted set contains every prior accepted entry: zero
+regressions, 25 newly accepted entries / 52 bodies. Verified is now 5,373
+entries / 5,885 bodies (fresh baseline 5,348 / 5,833). This remains a different
+population from the original 5,424-entry manifest.
+
+| Outcome | Entry programs | Bodies |
+|---|---:|---:|
+| Verified | 5,373 | 5,885 |
+| Rejected with first diagnostic | 15,580 | 67,075 |
+| Incomplete diagnostic | 264 | 1,623 |
+| Load infrastructure failure | 0 | 0 |
+| Total | 21,217 | 74,583 |
+
+`caller-context.csv` records all first-error classes. The largest marker-free
+class remains pointer provenance: 5,219 entries / 9,333 bodies. All 25 gains
+are marker-free. The prior first diagnostics for these gains were 23 untrusted
+pointer/interface mismatches and two modified-untrusted-pointer/interface
+mismatches. The actual body, rather than a nominal formal type, supplied the
+proof. The motivating 47 stack-interface failures were only first barriers;
+this census supplies the admission result.
+
+Incomplete diagnostics rose from 119 to 264 entries: 148 prior rejections
+became incomplete and three prior incomplete rows now carry a diagnostic.
+These entries are not counted as accepted or attributed an unobserved safety
+failure. Successful proof logs are reset by the kernel, so accepted
+caller-context trace counts remain unknown. No claim is made that every
+accepted entry exercised the new path.
+
+Raw evidence: `raw/verified-census-20261109T055134Z/`,
+`raw/steps-verified-caller-context-proof/`, and
+`raw/verified-controls-20261109T053855Z/` beneath the shared tree. The native
+BTF changed after the verifier rebuild, so the existing preparation/binding
+path refreshed the prepared objects without a units target or source-unit
+rebuild. No trusted retry, JIT object export, AOT link or workload boot ran.
+The coordinator sentence above can now be recorded for the admitted rule.
+Next, inspect the remaining marker-free pointer failures for facts lost across
+spills, aliases and calls; nullable, native-output and erased-pointer facts
+remain obligations, not assumptions.
