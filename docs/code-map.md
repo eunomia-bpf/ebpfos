@@ -39,6 +39,7 @@ than a second source of module ownership.
 | Package source components for loading | [runtime/link/image.py](../runtime/link/image.py) |
 | Share compiler commands and backend outcomes | [runtime/link/pipeline.py](../runtime/link/pipeline.py) |
 | Select an image-derived filesystem closure and prepare original/unrolled versions from retained units | [prepare.py](../experiments/usecases/component-composition/prepare.py); uses the component catalog, shared compiler and ELF reader, without hand-selected member names. |
+| Run a prepared filesystem closure over one continuing unmodified reader; retain publication/rollback, object snapshots and untimed execution observations | [run.py](../experiments/usecases/component-composition/run.py); incomplete evidence remains explicit in its output. |
 | Open component versions and publish entry links | [runtime/link/component_version.py](../runtime/link/component_version.py) |
 | Prepare source layout updates | [runtime/link/layout_update.py](../runtime/link/layout_update.py) |
 | Prepare native source imports | [runtime/native/native_imports.py](../runtime/native/native_imports.py) |
@@ -2094,6 +2095,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 |---|---|
 | Bound a Linux test guest independently of its Python controller. | [__init__.py](../tools/kvm_guest/__init__.py) |
 | Launch a bounded guest: python3 -m tools.kvm_guest. | [__main__.py](../tools/kvm_guest/__main__.py) |
+| Share untimed JIT instruction-pointer observations over QEMU RSP; CPU thread IDs alone do not establish process identity. | [observation.py](../tools/kvm_guest/observation.py) |
 | Hold an immutable result archive while QEMU exports its physical pages. | [export.c](../tools/kvm_guest/export.c) |
 | QEMU physical-memory result export; no guest disk or network driver. | [memory.py](../tools/kvm_guest/memory.py) |
 

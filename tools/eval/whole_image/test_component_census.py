@@ -216,6 +216,49 @@ def test_inlined_member_follows_its_containing_component_load(tmp_path):
         dict(function='a', file='/configured/kernel/fs/ext4/file.c')]
     assert select(catalog, 'ext4') is table
     assert first['members'] == ['entry', 'inlined']
+    # Observation postprocessing must detect both a duplicated live object
+    # and a lost application record. These are evidence checks, off the kernel
+    # compilation/publication path, not an admission decision.
+    runner = import_module('experiments.usecases.component-composition.run')
+    subprocess.run(['bash', '-n'], input=runner.launch(1, True)+'\n'+runner.PHASE,
+                   text=True, check=True)
+    import gzip
+    import io
+    import json
+    out = tmp_path/'continuity'
+    (out/'guest').mkdir(parents=True)
+    def write(name, text):
+        (out/'guest'/(name+'.gz')).write_bytes(gzip.compress(text.encode()))
+    phases = ['native-before', 'baseline-0', 'rollback-baseline-0',
+              'candidate-0', 'rollback-candidate-0']
+    identity = dict(pid='17', start_ns='123', task='101', mm='201', file='301', inode='401',
+                    ino='1', mapping='501', sb='601', dev='7', fd='3', ops='701', pages='1')
+    def snapshot(phase, record):
+        output = io.StringIO()
+        writer = csv.DictWriter(output, fieldnames=list(record), delimiter='\t')
+        writer.writeheader()
+        writer.writerow(record)
+        write(phase+'.objects.tsv', output.getvalue())
+    for phase in phases:
+        write(phase+'.fd', '3')
+        snapshot(phase, identity)
+    for phase in ('baseline-0', 'candidate-0'):
+        write(phase+'.transaction.json', json.dumps(dict(publication_attempted=True, returncode=0, publication_error=0,
+            restoration_error=0, linked_entries=3, restored_entries=3)))
+    write('launch.rc', '0')
+    write('application.pid', '17')
+    write('application.stderr', '')
+    write('application.stdout', '\n'.join(phases)+'\n')
+    observations = runner.analyze(out, 1)
+    assert observations['continuing_reader'] and observations['publications_restored']
+    write('candidate-0.transaction.json', json.dumps(dict(publication_attempted=True, returncode=1,
+        publication_error=-22, restoration_error=0, linked_entries=0, restored_entries=0)))
+    assert not runner.analyze(out, 1)['publications_restored']
+    snapshot('candidate-0', dict(identity, file='302', inode='402', mapping='502'))
+    assert not runner.analyze(out, 1)['continuing_reader']
+    snapshot('candidate-0', identity)
+    write('application.stdout', '\n'.join(phases[:-1])+'\n')
+    assert not runner.analyze(out, 1)['continuing_reader']
 
 
 def test_llvm_names_the_private_member_whose_codegen_failed():

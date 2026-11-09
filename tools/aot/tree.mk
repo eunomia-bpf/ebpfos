@@ -190,6 +190,11 @@ components-discovery-control: native tools
 components-prepare: units
 	$(PYTHON) experiments/usecases/component-composition/prepare.py --tree $(T)
 
+# Run prepared versions without repeating their Source compilation.
+.PHONY: components-run
+components-run: native tools components-object-control
+	$(PYTHON) experiments/usecases/component-composition/run.py --tree $(T) --run $$(date -u +%Y%m%dT%H%M%SZ) --witness
+
 # A fresh verifier census reuses the existing lowered corpus. Only Native and
 # changed native BTF bindings can precede it; the units target is never run.
 .PHONY: verified-census

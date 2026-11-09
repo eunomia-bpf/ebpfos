@@ -188,3 +188,24 @@ two aliases of one open file and its populated page cache, both as the reader
 and by selecting the continuing parent task. Its module builder is shared by
 the experiment target and that control. Runtime observations
 remain pending until that control and the actual composition guest run.
+
+## Continuing-reader run
+
+`components-run` consumes the prepared baseline and transformed packages,
+boots the matching Native kernel once, mounts one ext4 loop device, and starts
+one unmodified BusyBox `tail -f` before publication. Three rounds publish each
+whole package and detach it while the same reader retains its file descriptor.
+Each phase appends a distinct line and records that reader's existing file,
+inode, address-space mapping and task/start-time identity. It reuses the
+image loader and existing observer module; the phase scripts are experiment
+controllers, outside the replacement closure.
+
+The existing agent workload's QEMU execution observer now lives in the shared
+guest transport package. With `--witness`, the component run observes loaded
+entries sequentially, without a target-name list. Controller and application
+can both execute a globally published entry; the report explicitly leaves task
+attribution and execution of changed member instructions unresolved. Debugger
+pauses are untimed. Publication, continuity and object-identity observations
+alone do not complete the experiment. Direct interior calls, reclamation,
+independent process compositions and all remaining full-experiment conditions
+still require actual evidence after this first guest run.

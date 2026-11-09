@@ -1,4 +1,5 @@
 {
   "filesystem": "ext4",
-  "unroll_count": 4
+  "unroll_count": 4,
+  "rounds": 3
 }
