@@ -1791,3 +1791,9 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-09 13:05Z (after quoting the coordinator's comparison of the original story with the draft and its four proposed edits): "我说回到原始故事原来的故事" and "这两个要补充进原始故事作为 eval 里面的 usecase啊对每个 request、每个文件和进程的组合定义特定的内核 function,性能改进。 1. 允许 agent 进程自己安全地修改自己的内核代码。"
 
 - 2026-11-09 13:07Z: "我们的故事还能不能再改进? 也解释一下? 更有趣, 和别的工作完全不一样"
+
+- 2026-11-09 13:12Z (on the component-level gap): "这个也去做啊? 专门一个 assistant lane?"
+
+- 2026-11-09 13:12Z: "英文 LaTeX 现在就去改"
+
+- 2026-11-09 13:12Z (on the mathematical model and static guarantees): "也要做, 但不要接入现在的 pipeline"
