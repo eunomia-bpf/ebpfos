@@ -1749,3 +1749,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-09 01:11Z: "两边分别在并行干啥?"
 
 - 2026-11-09 05:19Z (on the filesystem configuration boot failure): "我怀疑是切换配置时复用的单元残留了网络配置的偏移, 根本原因是啥? 有不应该的耦合? 偏移是什么?"
+
+- 2026-11-09 05:35Z: "把偏移改到链接时绑定,assistant 估计几百行 去做了吗"
