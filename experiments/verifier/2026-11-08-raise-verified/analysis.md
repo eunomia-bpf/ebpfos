@@ -465,3 +465,49 @@ pointer OR, which the unchanged verifier rejects. Its stack base now crosses
 a volatile scalar spill so LLVM retains ADD. This isolates actual mask range
 recovery and preserves the pointer-OR rule. Raw controls:
 `raw/verified-controls-20261109T082032Z/`; full census did not start.
+
+
+## Immediate address-mask rule accepted: job 133
+
+Parent 2cdc0eb083, kernel 1985f881c, 2026-11-09 08:22:59Z--08:33:22Z.
+All twelve focused verdicts pass, including bounded scalar indexing and the
+rejected masked-address dereference. On all 21,217 prepared entries the census
+admits 5,484 / 6,188 bodies: +98 entries / +102 bodies over job 126, with zero
+new accepted-set regressions. All gains are marker-free pointer-provenance
+failures. Of the prior first barriers, 86 were explicit pointer AND refusals;
+twelve were nullable pointer-arithmetic refusals. Bit extraction itself needs
+no nonnull address, and the result still has no pointer capability.
+
+| Outcome | Entry programs | Bodies |
+|---|---:|---:|
+| verified | 5,484 | 6,188 |
+| rejected | 15,236 | 62,606 |
+| incomplete | 113 | 678 |
+| load_infrastructure | 384 | 5,126 |
+
+`address-mask.csv` is the full ranked table. Existing load-infrastructure
+failures are exactly the same 384 entry objects as job 126. The historical
+63 lost job-105 admissions remain recorded: this rule does not repair their
+private-symbol/callback binding. Relative to the fresh 5,348 / 5,833 census,
+the current net gain is 136 entries / 355 bodies. The original 5,424 / 5,909
+manifest belongs to a different population; exceeding that entry count is
+not a causal comparison with that manifest. Total body weight remains 74,598,
+including marked prepared-ELF fallback for load-preparation failures.
+
+Raw evidence: `raw/verified-census-20261109T082329Z/` and
+`raw/steps-verified-mask-add/`. There was no Source-unit rebuild, trusted retry,
+JIT object export, AOT link or workload boot. The normal successful load still
+runs the kernel's ordinary JIT. Caller-context trace counts on accepted loads
+remain unobserved rather than reported as zero.
+
+Coordinator sentence for the accepted precision rule: "On the existing
+privileged address-disclosure path, an ALU64 AND with a nonnegative immediate
+may discard its pointer state and use the ordinary bounded-scalar transfer;
+the result carries no pointer, lifetime or write capability."
+
+The next concrete remaining result-provenance barrier has three marker-free
+entries / 29 bodies. Their actual return registers point to frame zero while
+returning from a deeper frame. That ancestor remains alive; the current
+blanket stack-pointer return refusal loses this existing lifetime fact. Any
+candidate relaxation must still reject the exiting frame's own address and
+retain bounds, reference and callback-result rules.
