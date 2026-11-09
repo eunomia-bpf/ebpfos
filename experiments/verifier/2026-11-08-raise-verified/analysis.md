@@ -534,3 +534,25 @@ and regression comparison against job 133 remain pending.
 Coordinator sentence if admitted: "A callee may return an existing stack
 pointer only to a strictly older live verifier frame, preserving its actual
 state; an address of the exiting frame remains forbidden."
+
+
+Job 143 built 5ee00a445. Thirteen expected verdicts matched; the direct and
+nested live-ancestor positives reached their returns correctly but then
+failed reading a caller slot marked STACK_POISON by dead-code elimination.
+The callee-owned negative was rejected at return as required. Full census
+did not start. Raw: `raw/verified-controls-20261109T084215Z/`.
+
+The static stack-liveness transfer discarded an unannotated BPF call's R0
+frame relationship. It therefore saw the caller's later indirect read as
+unrelated to the stack, and erased its initialized slot before the call.
+The reworked rule conservatively tracks a possible returned frame alias when
+an actual tracked argument derives from a frame. It reuses ARG_IMPRECISE over
+all currently live ancestor frames (the pinned MAX_CALL_FRAMES is eight), so
+a later memory use keeps those slots rather than treating them as dead.
+This hint grants no register type or initialized byte: the ordinary forward
+verifier still proves the actual callee instructions, return lifetime, stores,
+reference handling and native clobbers. Uninitialized and poisoned bytes are
+not resurrected, and actual callee-owned return pointers still reject. More
+state may remain live and reduce pruning; the full census must measure that
+cost and any resulting regressions. The same fifteen focused controls remain
+unchanged, including the two previously failing real post-return loads.
