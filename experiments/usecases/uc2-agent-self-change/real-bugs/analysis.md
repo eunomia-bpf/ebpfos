@@ -586,3 +586,18 @@ without treating this as a verifier refusal or reusing a stale scope package.
 The shared lowering driver now passes --type-btf after the per-CPU late-binding
 change; the previous USECASE tool build was before that change. Refresh the
 shared tools through the pinned pipeline before retrying this current adapter.
+
+Job 113 confirmed the code-generation failure: the older bpf-codegen did
+not support --type-btf. Job 114 refreshed the shared tools through the pinned
+pipeline at 1c05add747. Job 115 then normally admitted both scheduler versions
+with passing surrounding controls and compiled the post-fix sched_fork holder.
+Its scoped execution attempt stopped before publication: the matching Native
+producer configuration has neither CGROUPS nor EBPFOS_PTVIEW, and mounting
+cgroup2 failed. This is a missing configuration facility, not a new verifier
+failure or a passing scope result. No pre-fix body was published or invoked.
+
+The pair collector now excludes a retained result when the latest replay
+failed. Previously an exception before rewriting result.json could leave an
+older admission visible in the new summary. Raw results remain retained; the
+CSV carries each consumed result's repository and producer kernel identities
+so targeted updates do not imply that all 103 rows share one fresh cohort.

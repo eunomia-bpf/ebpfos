@@ -282,10 +282,15 @@ def summarize(output, pairs, projections, outcomes):
     for pair in pairs:
         commit, function = pair['commit'], pair['function']
         result = output/commit/'current-admission/result.json'
-        data = json.loads(result.read_text()) if result.exists() else {}
+        # A failed rerun can leave the previous result on disk. Keep that raw
+        # evidence, but never attribute its loads to the failed attempt.
+        data = json.loads(result.read_text()) if (
+            stages.get(commit)=='completed' and result.exists()) else {}
         row = {key:pair[key] for key in ['pair','commit','function','bug_kind']}
         row['projection'] = projections[commit]['status']
         row['replay'] = stages.get(commit, 'not_attempted')
+        row['repository_commit'] = data.get('repository_commit', '')
+        row['producer_kernel'] = data.get('projection', {}).get('kernel', '')
         for version in ['old','new']:
             attempts = [attempt for observation in data.get('observations', [])
                 if observation.get('version')==version
