@@ -4,7 +4,7 @@
 #include "source_effects_core.h"
 #include "protocol_uses.h"
 #include "source_memory.h"
-#include "../../../../../tools/componentizer/plan/asm_module_symbols.h"
+#include "../../../../tools/componentizer/plan/asm_module_symbols.h"
 #include "llvm/Analysis/PostDominators.h"
 #include "llvm/Analysis/CaptureTracking.h"
 #include "llvm/Analysis/MemorySSA.h"
