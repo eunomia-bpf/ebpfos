@@ -285,11 +285,14 @@ def collect_verification(raw, output, files):
                          status=status, first_error_class=kind if status == 'rejected' else status,
                          bodies=bodies or len(list(image.functions())),
                          body_count_source='load_func_info' if bodies else 'prepared_elf',
+                         diagnostic_scope=load.get('diagnostic_scope') or 'normal',
+                         prototype_functions=int(load.get('prototype_functions') or 0),
+                         prototype_entry_changed=load.get('prototype_entry_changed') == '1',
                          native_sequence=bool(markers), load_error=error,
                          # Successful level-4 proof logs are reset by the kernel.
                          # Their absent call trace is unknown, never a zero count.
                          caller_context_calls=(log.count('in caller context:')
-                                               or (None if status == 'verified' else 0)),
+                                               or (None if status in ('verified', 'prototype_pass') else 0)),
                          verified_error=int(load.get('verified_error') or 0),
                          log_level=int(load.get('verifier_log_level') or 0),
                          instruction=instruction, first_diagnostic=cause,
@@ -406,7 +409,8 @@ def export_units(files, args):
     if pending:
         supplied = dict(files, image_export=args.driver)
         load_option = ' '+str(args.load_jobs) if getattr(args, 'load_jobs', 1) != 1 else ''
-        mode = ' --verify-only' if getattr(args, 'verify_only', False) else ''
+        mode = (' --private-prototypes' if getattr(args, 'private_prototypes', False) else
+                ' --verify-only' if getattr(args, 'verify_only', False) else '')
         launch = '/image_export'+mode+' /image.tsv /output/objects'+load_option+' > /output/export.stdout 2> /output/export.stderr\necho $? > /output/export.rc\n/bin/busybox dmesg > /output/kernel.log\n'
         with tempfile.TemporaryDirectory(prefix='aot-a1-guest-', dir=os.environ.get('TMPDIR','/var/tmp')) as temporary:
             scratch = Path(temporary)
@@ -460,7 +464,7 @@ def export_units(files, args):
     folder = raw/'objects'
     folder.mkdir(exist_ok=True)
     fields = dict(objects=['program','index','function','tier','error','file','bytes','jit_error'],
-                  loads=['function','tier','load_error','verified_error','program','verifier_log_level','rejection','bodies','log_truncated'])
+                  loads=['function','tier','load_error','verified_error','program','verifier_log_level','rejection','bodies','log_truncated','diagnostic_scope','prototype_functions','prototype_entry_changed'])
     with ExitStack() as streams:
         writers = {}
         for name in fields:
@@ -494,6 +498,8 @@ def main():
                         help='configuration used to compile the source BPF inputs')
     parser.add_argument('--verify-only', action='store_true',
                         help='normal verification of every entry, without trusted retry or JIT exports')
+    parser.add_argument('--private-prototypes', action='store_true',
+                        help='diagnostic-only local private BTF prototype comparison; implies verify-only')
     parser.add_argument('--collect-only', action='store_true')
     parser.add_argument('--reload-plan', type=Path, help='persistent object verdict dependencies')
     parser.add_argument('--memory-mib', type=int, default=2048)
@@ -507,6 +513,8 @@ def main():
     parser.add_argument('--sites', type=Path,
                         help='JSON map from original function names to rewritten-BPF patch sites')
     args = parser.parse_args()
+    if args.private_prototypes:
+        args.verify_only = True
     source_layout(args.source_config, args.config)
     args.run.mkdir(parents=True, exist_ok=True)
     timing_file = args.run/'timing.json'

@@ -385,6 +385,9 @@ def test_export_cli_forwards_inputs_to_shared_guest_transport(tmp_path, monkeypa
     receipt = json.loads((tmp_path/'out/receipt.json').read_text())
     assert receipt['entry_programs'] == 5 and receipt['verified_entry_programs'] == receipt['verified_bodies'] == 1
     assert receipt['configuration_file'] == 'kernel.config'
+    assert receipt['verified_target_functions'] == 1 and receipt['target_functions'] == 25
+    assert receipt['bodies_note'] == 'includes private subprogram copies'
+    assert set(receipt['missing_exported_objects']) == {'vfs_read', 'ext4_file_read_iter'}
     assert receipt['target_export_manifest'] == str(baseline)
     old = tmp_path/'old';old.mkdir();(old/'accepted.json').write_text(json.dumps([rows[0],rows[1]]))
     summarize_verification(tmp_path/'out', [dict(row,batch='batch-000') for row in rows], old)
@@ -402,6 +405,18 @@ def test_export_cli_forwards_inputs_to_shared_guest_transport(tmp_path, monkeypa
     spill = head + "0: (7b) *(u64 *)(r10 -8) = r1\n1: (79) r7 = *(u64 *)(r10 -8)\n2: (79) r0 = *(u64 *)(r7 +0)\n"
     assert pointer_origin(spill, 7, 2)['origin'] == 'entry_argument'
     assert pointer_origin('truncated', 7, 2)['origin'] == 'unknown'
+
+    # Prototype diagnostics keep conditional own-body results out of acceptance.
+    from tools.aot.census_export import prototype_body_status, summarize_private_prototypes
+    copied = dict(rows[1], diagnostic="Validating root() func#0...\nValidating copy() func#1...\nR1 invalid mem access 'scalar'", caller_context_calls=0)
+    assert prototype_body_status(copied) == 'conditionally_passed_copy_rejected'
+    assert prototype_body_status(dict(copied, prototype_entry_changed=True)) == 'entry_metadata_changed_incomplete'
+    assert prototype_body_status(dict(rows[1], instruction=8, diagnostic='', caller_context_calls=1)) == 'not_isolated_caller_context'
+    profiles = [dict(rows[0], status='prototype_pass'), copied]
+    diagnostic_out = tmp_path/'prototype'; diagnostic_out.mkdir()
+    summarize_private_prototypes(diagnostic_out, profiles)
+    assert json.loads((diagnostic_out/'accepted.json').read_text()) == []
+    assert json.loads((diagnostic_out/'receipt.json').read_text())['accepted_set_published'] is False
 
     # A verifier epoch invalidates all tiers, including an old failed load.
     options = SimpleNamespace(run=tmp_path/'reload', previous_plan=plan.read_text().splitlines(),

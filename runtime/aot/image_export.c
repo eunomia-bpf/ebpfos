@@ -45,11 +45,13 @@ static int export_object(struct object *object, const char *directory,
 		if (entries[i].object != object) continue;
 		struct entry *attempt = &entries[entries[i].load_index];
 		fprintf(loads, "%s,%s,%d,%d,entry-%zu,%u,", entries[i].target,
-			verification_only ? (rc ? attempt->verified_error ? "rejected" : "load_infrastructure" : diagnostic_arm ? "diagnostic_pass" : "verified") : rc ? object->native_error ? "native" : !attempt->automatic && attempt->verified_error ? "verified_load_failed" : "pipeline_bug" : entries[i].tier == BPF_PROG_TIER_VERIFIED ? diagnostic_arm ? "diagnostic_pass" : "verified" : "trusted",
+			verification_only ? (rc ? attempt->verified_error ? "rejected" : "load_infrastructure" : private_prototypes ? "prototype_pass" : diagnostic_arm ? "diagnostic_pass" : "verified") : rc ? object->native_error ? "native" : !attempt->automatic && attempt->verified_error ? "verified_load_failed" : "pipeline_bug" : entries[i].tier == BPF_PROG_TIER_VERIFIED ? diagnostic_arm ? "diagnostic_pass" : "verified" : "trusted",
 			rc, attempt->verified_error, i, attempt->rejection_log_level);
    csv_text(loads, attempt->rejection ?: (verification_only ? attempt->verification : NULL));
    if (diagnostic_arm) { fputc(',', loads); csv_text(loads, entries[i].verification); }
-   fprintf(loads, ",%u,%u\n", attempt->bodies, attempt->rejection_log_truncated);
+   fprintf(loads, ",%u,%u,%s,%u,%u\n", attempt->bodies, attempt->rejection_log_truncated,
+           private_prototypes ? "private_prototypes" : "normal", object->prototype_functions,
+           attempt->prototype_entry_changed);
 	}
 	fflush(loads);
 	if (rc) {
@@ -307,11 +309,14 @@ int main(int argc, char **argv)
   free(line); fclose(command_line);
  }
 
+	if (argc > 1 && !strcmp(argv[1], "--private-prototypes")) {
+		private_prototypes = true;verification_only = true;rejection_log_level = 5;--argc;++argv;
+	}
 	if (argc > 1 && !strcmp(argv[1], "--verify-only")) {
 		verification_only = true;rejection_log_level = 5;--argc;++argv;
 	}
 	if (argc != 3 && argc != 4) {
-		fprintf(stderr, "usage: %s [--verify-only] plan.tsv output-directory [load-jobs]\n", argv[0]);
+		fprintf(stderr, "usage: %s [--verify-only|--private-prototypes] plan.tsv output-directory [load-jobs]\n", argv[0]);
 		return 2;
 	}
 	mkdir(argv[2], 0755);
@@ -322,7 +327,7 @@ int main(int argc, char **argv)
 	snprintf(path, sizeof(path), "%s/loads.csv", argv[2]);
 	loads = fopen(path, "w");
 	if (!loads) return 2;
-	fprintf(loads, "function,tier,load_error,verified_error,program,verifier_log_level,rejection%s,bodies,log_truncated\n",
+	fprintf(loads, "function,tier,load_error,verified_error,program,verifier_log_level,rejection%s,bodies,log_truncated,diagnostic_scope,prototype_functions,prototype_entry_changed\n",
          diagnostic_arm ? ",verification" : "");
 	/* Shared table-entry resolution needs the same native BTF as live loading. */
 	source_fd = source_btf(NULL, &types);

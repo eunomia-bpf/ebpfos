@@ -91,6 +91,8 @@ def _run(args):
             command.extend(['--constant-pools', str(folder/'pools.json')])
         if verify_only:
             command.append('--verify-only')
+            if getattr(args, 'private_prototypes', False):
+                command.append('--private-prototypes')
         persistent = not verify_only and getattr(args, 'verifier_inputs', None) is not None and not args.collect_only
         incremental = None
         if persistent:
@@ -242,8 +244,11 @@ def _run(args):
                 process.kill(); process.wait()
         executor.shutdown(wait=True, cancel_futures=True)
     if verify_only:
-        summarize_verification(args.output, census_rows, getattr(args, 'previous_census', None),
-                               getattr(args, 'baseline_manifest', None))
+        if getattr(args, 'private_prototypes', False):
+            summarize_private_prototypes(args.output, census_rows, getattr(args, 'previous_census', None))
+        else:
+            summarize_verification(args.output, census_rows, getattr(args, 'previous_census', None),
+                                   getattr(args, 'baseline_manifest', None))
         write_if_changed(args.output/'transport-failures.json', json.dumps(failures, indent=2)+'\n')
         return failures
     write_if_changed(args.output/'transport-failures.json', json.dumps(failures, indent=2)+'\n')
@@ -311,13 +316,20 @@ def summarize_verification(output, rows, previous=None, baseline_manifest=None):
     prior_verified = [row['function'] for row in baseline
                       if row['tier'] == 'verified' and Path(row['object']).name.endswith('-0.o')]
     targets = target_function_rows(rows, baseline)
+    from tools.eval.whole_image.verifier_diagnostics import exported_code_bytes
+    code, missing_code = exported_code_bytes(baseline) if baseline_manifest else (None, [])
+    target_names = {row['function'] for row in targets}
     write_csv('target-functions.csv', targets,
               ['function', 'tier', 'tier_source', 'export_tier', 'census_status', 'object',
                'program', 'bodies', 'native_sequence', 'first_error_class', 'first_diagnostic'])
     by_function = {row['function']: row for row in rows}
     baseline_regressions = [dict(function=name, current_status=by_function.get(name, {}).get('status', 'absent'))
                             for name in prior_verified if by_function.get(name, {}).get('status') != 'verified']
-    summary = dict(entry_programs=len(rows), bodies=sum(row['bodies'] for row in rows),
+    summary = dict(verified_target_functions=len({row['function'] for row in accepted if row['function'] in target_names}),
+                   target_functions=len(target_names), entry_programs=len(rows),
+                   bodies=sum(row['bodies'] for row in rows), bodies_note='includes private subprogram copies',
+                   code_bytes=code, missing_exported_objects=missing_code,
+                   code_definition='retained AOT x86 ELF executable sections; entry bodies and all copies separately',
                    verified_entry_programs=len(accepted), verified_bodies=sum(row['bodies'] for row in accepted),
                    caller_context_verified_entries=(sum(bool(row.get('caller_context_calls')) for row in accepted)
                        if all(row.get('caller_context_calls') is not None for row in accepted) else None),
@@ -332,6 +344,55 @@ def summarize_verification(output, rows, previous=None, baseline_manifest=None):
                    scope='normal BPF_PROG_LOAD; JIT invoked by kernel; no trusted retry, JIT object export, AOT link or workload boot')
     (output/'receipt.json').write_text(json.dumps(summary, indent=2)+'\n')
     print(json.dumps({key: value for key, value in summary.items() if key not in ('classes', 'regressions')}), flush=True)
+
+
+def prototype_body_status(row):
+    """A later independent callee failure follows a successful entry proof."""
+    if row.get('prototype_entry_changed'):
+        return 'entry_metadata_changed_incomplete'
+    if row['status'] == 'prototype_pass':
+        return 'conditionally_passed'
+    if row['status'] != 'rejected':
+        return 'incomplete'
+    validations = re.findall(r'Validating (.*?)\(\) func#(\d+)\.\.\.', row.get('diagnostic', ''))
+    if validations and int(validations[-1][1]) > 0:
+        return 'conditionally_passed_copy_rejected'
+    if row.get('caller_context_calls'):
+        return 'not_isolated_caller_context'
+    if row.get('instruction') is None or row.get('log_truncated') or row['first_error_class'].startswith('btf_') or row['first_diagnostic'] == 'callback function not static':
+        return 'prototype_or_diagnostic_incomplete'
+    return 'own_body_rejected'
+
+
+def summarize_private_prototypes(output, rows, control=None):
+    from collections import Counter
+    prior = json.loads((control/'diagnostics.json').read_text()) if control else []
+    before = {(row['object'], row['program']): row for row in prior}
+    for row in rows:
+        row['own_body_status'] = prototype_body_status(row)
+        old = before.get((row['object'], row['program']))
+        row['control_status'] = old['status'] if old else 'unobserved'
+    targets = {row['function'] for row in target_function_rows(rows, [])}
+    for name, values in [('entries.csv', rows), ('target-functions.csv', [row for row in rows if row['function'] in targets])]:
+        fields = sorted({key for row in values for key in row if key != 'diagnostic'})
+        with (output/name).open('w', newline='') as stream:
+            writer = csv.DictWriter(stream, fields, lineterminator='\n', extrasaction='ignore')
+            writer.writeheader();writer.writerows(values)
+    (output/'diagnostics.json').write_text(json.dumps(rows, indent=2)+'\n')
+    # This arm has no normal-verifier accepted set, even when BPF_PROG_LOAD succeeds.
+    (output/'accepted.json').write_text('[]\n')
+    current = {(row['object'], row['program']) for row in rows}
+    summary = dict(mode='private_prototypes', accepted_set_published=False,
+        entry_programs=len(rows), bodies_including_private_copies=sum(row['bodies'] for row in rows),
+        own_body_status=dict(Counter(row['own_body_status'] for row in rows)),
+        target_own_body_status=dict(Counter(row['own_body_status'] for row in rows if row['function'] in targets)),
+        normal_rejected_entry_conditionally_passed=sum(row['control_status'] == 'rejected' and row['own_body_status'].startswith('conditionally_passed') for row in rows),
+        control_census=str(control) if control else None,
+        control_entries_absent=[dict(object=obj, program=prog) for obj, prog in before.keys() - current],
+        new_entry_keys=[dict(object=obj, program=prog) for obj, prog in current - before.keys()] if control else [],
+        scope='diagnostic BTF prototype call arm; every real body is checked; no trusted retry, body replacement, export, link or execution; conditional own-body passes are not verified targets')
+    (output/'receipt.json').write_text(json.dumps(summary, indent=2)+'\n')
+    print(json.dumps(summary), flush=True)
 
 
 def write_if_changed(path, text):
@@ -356,6 +417,7 @@ def main():
     parser.add_argument('--timeout-seconds', type=int, default=600,
                         help='stop after this many seconds without console output')
     parser.add_argument('--verify-only', action='store_true', help='fresh normal-verifier census of every prepared entry')
+    parser.add_argument('--private-prototypes', action='store_true', help='diagnostic private BTF prototype arm, never publishes verified admissions')
     parser.add_argument('--baseline-manifest', type=Path, help='retained exports for the first census regression comparison')
     parser.add_argument('--previous-census', type=Path, help='prior census directory for regression reporting')
     parser.add_argument('--collect-only', action='store_true')
@@ -366,6 +428,8 @@ def main():
     parser.add_argument('--verifier-inputs', type=Path, nargs='*',
                         help='persistent tree: verifier changes retry every entry tier')
     args = parser.parse_args()
+    if args.private_prototypes:
+        args.verify_only = True
     if min(args.batch_size, args.memory_mib, args.timeout_seconds) <= 0:
         parser.error('batch size, memory and timeout must be positive')
     run(args)

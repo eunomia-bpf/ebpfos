@@ -57,10 +57,24 @@ struct task_struct {
 	struct hlist_node pid_links[4];
 } __attribute__((preserve_access_index));
 #endif
+#if CASE >= 17
+static NOINLINE long private_word(volatile long *raw)
+{
+	unsigned long n = ((unsigned long (*)(void))5)();
+	return raw[n & (CASE == 17 ? 1 : 0)];
+}
+#endif
 SEC("syscall") int context_control(void *context)
 {
 	volatile long value = 7;
-#if CASE >= 12
+#if CASE >= 17
+	volatile long copied = private_word(&value);
+#if CASE == 19
+	return copied + *(volatile long *)((unsigned long (*)(void))5)();
+#else
+	return copied;
+#endif
+#elif CASE >= 12
 	struct task_struct *task = ((struct task_struct *(*)(void))158)();
 #if CASE >= 14
 	struct hlist_node *links = __builtin_preserve_access_index(&task->pid_links[0]);

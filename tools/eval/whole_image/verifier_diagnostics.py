@@ -294,6 +294,31 @@ def pointer_origin(text, regno, instruction):
     return result
 
 
+def exported_code_bytes(baseline):
+    """Retained x86 section bytes; missing artifacts remain explicit."""
+    from collections import Counter
+    from pathlib import Path
+    from tools.aot.elf import ELF
+    code = Counter(); missing = []
+    for row in baseline:
+        if not row.get('object'):
+            missing.append(row['function']); continue
+        path = Path(row['object'])
+        if not path.is_file():
+            missing.append(str(path)); continue
+        image = ELF(path, load_symbols=False, load_data=False)
+        size = sum(section.header[5] for section in image.sections if section.header[2] & 4)
+        entry = path.name.endswith('-0.o')
+        code['including_private_copies'] += size
+        if entry:
+            code['entry_bodies'] += size
+        if row['tier'] == 'verified':
+            code['verified_including_private_copies'] += size
+            if entry:
+                code['verified_entry_bodies'] += size
+    return dict(code), missing
+
+
 def census_origins(census, output, export_manifest):
     """Classify retained refusals; neither load programs nor change tier decisions."""
     import csv
@@ -321,21 +346,7 @@ def census_origins(census, output, export_manifest):
     for name, values in [('origins.csv', classified), ('target-origins.csv', [row for row in classified if row['target']])]:
         with (output/name).open('w', newline='') as stream:
             writer = csv.DictWriter(stream, fields, lineterminator='\n');writer.writeheader();writer.writerows(values)
-    code = Counter(); missing = []
-    for row in baseline:
-        path = Path(row['object'])
-        if not path.is_file():
-            missing.append(str(path)); continue
-        image = ELF(path, load_symbols=False, load_data=False)
-        size = sum(section.header[5] for section in image.sections if section.header[2] & 4)
-        entry = path.name.endswith('-0.o')
-        code['including_private_copies'] += size
-        if entry:
-            code['entry_bodies'] += size
-        if row['tier'] == 'verified':
-            code['verified_including_private_copies'] += size
-            if entry:
-                code['verified_entry_bodies'] += size
+    code, missing = exported_code_bytes(baseline)
     receipt = dict(census=str(census), export_manifest=str(export_manifest),
         verified_targets=len({row['function'] for row in targets if row['census_status'] == 'verified'}),
         target_functions=len(names), verified_entries=sum(row['status'] == 'verified' for row in rows),

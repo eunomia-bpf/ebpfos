@@ -35,6 +35,8 @@ struct object {
  void *data;size_t data_size;
  struct frame *frames;
  size_t nframes;
+ unsigned prototype_functions; /* Diagnostic BTF-linkage edits, never code edits. */
+ unsigned char *prototype_types;uint32_t prototype_type_count;
  struct entry *loading, *diagnostic;
  char *log;
  int load_error;
@@ -54,6 +56,7 @@ struct entry {
  bool target_binding_attempted;int target_binding_error;
  size_t load_index; /* First row for this object/program; targets stay distinct. */
  uint32_t bodies; /* Actual libbpf function records submitted to BPF_PROG_LOAD. */
+ bool prototype_entry_changed;
  int verified_error;
  unsigned rejection_log_level;
  bool rejection_log_truncated;
@@ -70,6 +73,7 @@ static size_t count;
 static int source_fd;
 static bool keep_native_components;
 static bool verification_only;
+static bool private_prototypes; /* Load-only comparison; no execution or export. */
 static bool observe_jit;
 /* Optional cold-path observations, outside application execution. Clock and
  * query failures are reported without altering load/publication outcomes. */
@@ -151,6 +155,12 @@ static int prepare_program(struct bpf_program *program,
   if (rc) return rc;
  }
  entry->bodies = opts->func_info_cnt;
+ entry->prototype_entry_changed = false;
+ if (private_prototypes && opts->func_info_cnt) {
+  const struct bpf_func_info *root = opts->func_info;
+  entry->prototype_entry_changed = root->type_id >= object->prototype_type_count ||
+      object->prototype_types[root->type_id];
+ }
  entry->program_type = bpf_program__type(program);
  entry->attach_type = opts->expected_attach_type;
  entry->program_flags = opts->prog_flags;
@@ -434,6 +444,40 @@ static int load_object_attempt(struct object *object)
  object->bpf = bpf_object__open_mem(object->data, object->data_size, &options);
  rc = libbpf_get_error(object->bpf);
  if (rc) {object->bpf = NULL;object->load_error = rc;return rc;}
+ /* In this diagnostic, exact local BTF function IDs select independent
+  * prototype verification. Entry IDs, prototypes and instructions stay intact.
+  * The verifier still checks every called body after checking the entry.
+  */
+ object->prototype_functions = 0;
+ free(object->prototype_types);object->prototype_types = NULL;
+ object->prototype_type_count = 0;
+ if (private_prototypes) {
+  struct btf *btf = bpf_object__btf(object->bpf);
+  object->prototype_type_count = btf ? btf__type_cnt(btf) : 0;
+  if (object->prototype_type_count) {
+   object->prototype_types = calloc(object->prototype_type_count, 1);
+   if (!object->prototype_types) return -ENOMEM;
+  }
+  for (uint32_t id = 1; btf && id < btf__type_cnt(btf); ++id) {
+   struct btf_type *type = (struct btf_type *)btf__type_by_id(btf, id);
+   if (!btf_is_func(type) || btf_vlen(type) != BTF_FUNC_STATIC) continue;
+   bool entry_type = false;
+   bpf_object__for_each_program(program, object->bpf) {
+    /* Before relocation, only the object's ELF entry name may be available.
+     * This excludes entry definitions; it never rebinds a private call.
+     */
+    if (!strcmp(btf__name_by_offset(btf, type->name_off), bpf_program__name(program)))
+     entry_type = true;
+    const struct bpf_func_info *info = bpf_program__func_info(program);
+    if (info && !libbpf_get_error(info) && bpf_program__func_info_cnt(program) &&
+        info[0].type_id == id) entry_type = true;
+   }
+   if (entry_type) continue;
+   type->info = (type->info & ~0xffffU) | BTF_FUNC_GLOBAL;
+   object->prototype_types[id] = 1;
+   ++object->prototype_functions;
+  }
+ }
  /* Table markers use the same provider-BTF layout as component versions. */
  struct bpf_map *map;
  bpf_object__for_each_map(map, object->bpf) {
@@ -524,6 +568,7 @@ static int load_object_attempt(struct object *object)
   entry->tier = loaded->tier;
   entry->program_type = loaded->program_type;entry->attach_type = loaded->attach_type;
   entry->program_flags = loaded->program_flags;entry->attach_id = loaded->attach_id;
+  entry->prototype_entry_changed = loaded->prototype_entry_changed;
   if (entry != loaded) {
    entry->verified_error = loaded->verified_error;
    entry->rejection_log_level = loaded->rejection_log_level;
@@ -639,6 +684,7 @@ static int load_object(struct object *object)
  }
 done:
  free(object->log);object->log = NULL;
+ free(object->prototype_types);object->prototype_types = NULL;object->prototype_type_count = 0;
  /* Frame names and load-option arrays are consumed by the synchronous
   * load callbacks, including all verifier/trusted retries above. */
  for (size_t i = 0; i < object->nframes; ++i) free(object->frames[i].name);

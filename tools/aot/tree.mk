@@ -229,15 +229,24 @@ verified-census: native
 	  $(MAKE) -f tools/aot/tree.mk T=$(T) -o $(T)/units/compilation.json $(IN)/prepared/pools.json; \
 	fi
 	@stamp=$$(date -u +%Y%m%dT%H%M%SZ); \
-	$(PYTHON) -m tools.aot.census_export --verify-only \
+	$(PYTHON) -m tools.aot.census_export --verify-only $(if $(CENSUS_PRIVATE_PROTOTYPES),--private-prototypes) \
 	  --files $(IN)/prepared/export/files.json --constant-pools $(IN)/prepared/pools.json \
 	  --driver $(IN)/exporter/image_export --kernel-image $(IN)/native.bzImage \
-	  --run $(RAW)/verified-census-$$stamp/guests \
-	  --output $(RAW)/verified-census-$$stamp \
+	  --run $(RAW)/$(if $(CENSUS_PRIVATE_PROTOTYPES),verified-private-prototypes,verified-census)-$$stamp/guests \
+	  --output $(RAW)/$(if $(CENSUS_PRIVATE_PROTOTYPES),verified-private-prototypes,verified-census)-$$stamp \
 	  --native $(IN)/native.o --objtool $(T)/build/tools/objtool/objtool \
 	  --config $(T)/kernel.config --source-config $(T)/kernel.config \
 	  --baseline-manifest $(IN)/export/manifest.json \
 	  $(if $(PREVIOUS_CENSUS),--previous-census $(PREVIOUS_CENSUS))
+
+.PHONY: verified-prototype-census verified-prototype-controls
+verified-prototype-census:
+	$(MAKE) -f tools/aot/tree.mk T=$(T) CENSUS_PRIVATE_PROTOTYPES=1 verified-census
+
+verified-prototype-controls: native $(IN)/exporter/image_export
+	$(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --private-prototypes \
+	  --output $(RAW)/verified-prototype-controls-$$(date -u +%Y%m%dT%H%M%SZ)
 
 # Classify the immutable census before selecting a source-invariant rule.
 .PHONY: verified-origins

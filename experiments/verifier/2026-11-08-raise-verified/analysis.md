@@ -963,3 +963,62 @@ after the entry. A later independent callee rejection proves the entry's
 conditional body check passed; a caller-context fallback is reported as
 not fully isolated. The comparison will be diagnostic-only, with no
 accepted-set or verified-target promotion and no trusted retry or export.
+
+
+### Private-prototype diagnostic implementation
+
+The existing verification-only loader has an explicit private-prototypes
+comparison arm. Before BTF load, local static FUNC records become GLOBAL
+using their original local type IDs and their unchanged prototypes. Root
+records are excluded using the object's own libbpf entry metadata; an
+observed root type that changed or was subsequently cloned is marked
+incomplete for own-body interpretation. No native-name provider selection,
+function-name pairing across programs or instruction replacement occurs.
+The same normal BPF_PROG_LOAD still verifies the entry and every called
+global body. Existing caller-context fallbacks, bounds, native effects,
+references, sleep/context and native-sequence rules remain. No kernel
+change or new admission check is introduced.
+
+This arm implies verification-only and emits prototype_pass rather than
+verified. It has no trusted retry, JIT object export, link or execution.
+The joiner writes an empty accepted.json and a diagnostic receipt with
+accepted_set_published=false; it never adds to verified targets or entries.
+A rejection during independent func#N validation, N>0, establishes that
+the entry already passed conditionally on prototype calls: the pinned
+verifier invokes do_check_main first and only on success do_check_subprogs.
+An entry failure with caller-context fallback stays not_isolated; prototype
+or callback metadata failures and truncated/unavailable evidence stay
+incomplete. Successful loads prove the entry too, while erased successful
+trace counts remain unknown.
+
+The comparison uses the retained normal census by exact object/program key.
+It reports missing and new keys separately and records normal rejected
+entries whose own body conditionally passes. These are conditional diagnostic
+results, not a causal claim that every such normal failure came solely from
+a private copy; metadata/prototype incompatibility and changed proof state
+remain visible. Optimized private interfaces and static-only callback rules
+can limit this arm.
+
+Three additional controls retain real static private calls: an entry passes
+its byte-memory prototype while the private body rejects an out-of-bounds
+read; a safe private body passes; a root's independent scalar dereference
+rejects. The first must be reported as entry conditionally passed/copy
+rejected, the third as own-body rejected. The original seventeen control
+obligations run in the normal arm first; all twenty then run in the diagnostic
+arm before its complete census. Source instructions and live execution are
+unchanged. KVM and whole-corpus results are pending.
+
+Coordinator sentence for the source-invariant boundary: "Under option B,
+a nonnull/trust condition inferred from an unchecked source dereference
+must identify that source use and path; it is not an unconditional global
+nonnull promise for every load of the same field. Bounds, address-space,
+lifetime and native-effect obligations remain independent."
+
+Host verification on the final diagnostic implementation: 12 tests pass
+(7.56 s), one guest test deselected. The same tests now assert the target
+denominator, private-copy body note, exported-byte availability, own-body
+classification and permanently empty diagnostic accepted set. The shared
+normal census receipt now includes those target/body/code-byte units too,
+reusing the byte reader introduced for job 220. Assembly inspection of all
+three new controls confirms a real call to a local static private_word and
+ordinary BPF helper/memory instructions, with no native-sequence section.
