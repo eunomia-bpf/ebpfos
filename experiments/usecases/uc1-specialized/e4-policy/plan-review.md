@@ -25,3 +25,13 @@ not the subsequently refreshed Native-only configuration timestamp. Preserve
 its producer request/log references with the final build-conditions report.
 The existing cgroup binding selects a process reading its file. Independent
 selection between two files in the same process remains outside this cohort.
+
+Stock setup attempt1 (job230) compiled the policy package but stopped before
+any boot: git archive retained August source times, older than November's
+seeded resolve_btfids/libbpf archive and installed headers. The stock main.c
+therefore saw an inherited project libbpf header and failed compilation. Keep
+the failed log. On adoption, timestamp only source files whose bytes differ
+from the Native source used to seed the products. Equal source times remain;
+ordinary Kbuild rebuilds the changed prerequisites, without cleaning outputs,
+source edits, compiler flags or a kernel-admission check. Repeat setup and
+both real preflight boots before collecting the fixed five-pair matrix.

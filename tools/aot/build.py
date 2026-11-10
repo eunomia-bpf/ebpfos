@@ -52,6 +52,20 @@ def stock(source_repository, tree, native_config, revision, raw, *, seed, jobs=N
     if not seeded.is_file():
         command('stock-seed', ['cp', '-a', '--reflink=auto', str(Path(seed).resolve())+'/.', work])
         write_if_changed(seeded, str(Path(seed).resolve())+chr(10))
+    # git archive preserves upstream times. When adopting Native build
+    # products, changed stock sources must instead be newer than the copied
+    # targets, just as files changed by a Git checkout are. Equal files keep
+    # their time; Kbuild owns the resulting dependency traversal.
+    transition = tree/'source.seed'
+    if not transition.is_file():
+        import filecmp
+        original = Path(seed).resolve().parent/'kernel'
+        for path in source.rglob('*'):
+            peer = original/path.relative_to(source)
+            if path.is_file() and not path.is_symlink() and (
+                    not peer.is_file() or not filecmp.cmp(path, peer, shallow=False)):
+                path.touch()
+        write_if_changed(transition, str(original)+chr(10))
     requested = tree/'kernel.config'
     write_if_changed(requested, Path(native_config).read_text())
     write_if_changed(work/'.config', requested.read_text())
