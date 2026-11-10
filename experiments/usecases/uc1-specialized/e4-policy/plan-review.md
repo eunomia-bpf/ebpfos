@@ -35,3 +35,21 @@ from the Native source used to seed the products. Equal source times remain;
 ordinary Kbuild rebuilds the changed prerequisites, without cleaning outputs,
 source edits, compiler flags or a kernel-admission check. Repeat setup and
 both real preflight boots before collecting the fixed five-pair matrix.
+
+Setup attempt2 (job233) built upstream stock in234s and ran its two fio cells.
+Stock .config retains -Os/full Clang LTO. The generated diff drops project
+BPF_STACK_SHIFT/EBPFOS options and records PAHOLE_VERSION125 versus131.
+The compiled-image observer stopped before the controller because
+FUNCTION_TRACER=n makes set_ftrace_filter unavailable. Keep that raw boot;
+record optional trace setup status and continue the actual workload, as the
+original plan already specifies for an unavailable observer.
+
+The stock preflight exposed a correctness defect: the second cell read zero
+device sectors. Both ordinary configs disable PROC_SYSCTL, so the existing
+unchecked drop_caches write could not clear cache. Treat every timing in this
+preflight as invalid for the cold workload. Replace the ineffective action
+with sync and unmount/remount of both read-only ext4 mounts before each cell,
+propagating syscall failures; mounted block devices and fio inputs stay the
+same. This destroys the old file page caches without changing either kernel
+configuration. Repeat both preflight boots and then the entire main matrix.
+Keep separate timestamped preflight folders instead of overwriting attempts.

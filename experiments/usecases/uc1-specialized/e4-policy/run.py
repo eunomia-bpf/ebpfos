@@ -1,5 +1,5 @@
 """E4 real fio strided-read policy through the existing E7 scoped publisher."""
-import argparse, csv, gzip, io, json, os, re, shutil, subprocess, sys
+import argparse, csv, gzip, io, json, os, re, shutil, subprocess, sys, time
 from statistics import median
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[4]
@@ -86,9 +86,10 @@ def measure(witness=False):
     disk=Path(os.environ['TMPDIR'])/'e4-data.raw'
     shutil.copyfile(DATA/'disk.raw', disk)
     command('measurement-storage',['findmnt','-T',disk])
+    witness_run=str(time.time_ns())
     for cycle in ([99] if witness else range(CONFIG['repetitions'])):
         for name in (('stock','aot') if witness else (('stock','aot') if cycle%2==0 else ('aot','stock'))):
-            out=RAW/(('witness' if witness else 'boot')+f'-{cycle:02d}-{name}');out.mkdir(exist_ok=True)
+            out=RAW/((f'witness-{witness_run}-{name}') if witness else f'boot-{cycle:02d}-{name}');out.mkdir(exist_ok=True)
             launch='''exec 2>/output/controller.stderr
 set -e
 /bin/busybox ln -s busybox /bin/sh
@@ -104,10 +105,13 @@ echo $? > /output/controller.rc
 /bin/busybox dmesg > /output/dmesg
 '''
             if witness and name=='aot':
-                tracing='''/bin/busybox mount -t tracefs tracefs /trace
+                tracing='''set +e
+/bin/busybox mount -t tracefs tracefs /trace
 echo __x64_sys_pread64 > /trace/set_ftrace_filter
 echo function > /trace/current_tracer
+echo $? > /output/function-tracing.rc
 echo 1 > /trace/events/readahead/page_cache_ra_unbounded/enable
+echo $? > /output/readahead-tracing.rc
 '''
                 launch=launch.replace('set +e\n/controller',tracing+'set +e\n/controller')
                 launch=launch.replace('/bin/busybox dmesg','echo 0 > /trace/tracing_on\n/bin/busybox cat /trace/trace > /output/readahead.trace\n/bin/busybox dmesg')
