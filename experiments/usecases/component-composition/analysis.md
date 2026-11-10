@@ -645,3 +645,30 @@ useful case here.
 
 The count is small because these components are leaves or near-leaves; it
 establishes the property for what was published, not for a deep closure.
+
+### Code reclamation, observed (scoped-reclaim-2)
+
+Earlier runs reported reclamation as pending because the loader's lookup ran
+before the final grace period, where a found id does not distinguish a live
+reference from a released program. The probe now belongs to the experiment:
+after the loader has closed every descriptor it held, the guest sleeps and
+asks the bpf syscall for each id. A released program's id disappears; a live
+reference keeps it findable.
+
+| phase | program id | at detach | after 3 s |
+|---|---:|---|---|
+| left-c0-0 | 5 | present (rc 0) | **absent, ENOENT** |
+| right-c0-0 | 11 | present (rc 0) | **absent, ENOENT** |
+| right-c1-0 | 22 | present (rc 0) | **absent, ENOENT** |
+
+So the published body's program was still referenced while the loader held
+it, and was gone three seconds after the last reference closed: the code is
+reclaimed, and the id can be reissued. This is the first observation in this
+experiment that shows retirement rather than merely a closed descriptor.
+
+The same phase shows both sides of the claim: `left-c0-0` published its
+version (linked 1, restored 1) and the witness recorded the version executing
+before it was reclaimed.
+
+Reclamation is shown for these three programs, not for every version ever
+published; the probe costs three seconds per phase, so it runs on demand.
