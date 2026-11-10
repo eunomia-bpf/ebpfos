@@ -87,7 +87,7 @@ def measure(witness=False):
     shutil.copyfile(DATA/'disk.raw', disk)
     command('measurement-storage',['findmnt','-T',disk])
     for cycle in ([99] if witness else range(CONFIG['repetitions'])):
-        for name in (('aot',) if witness else (('stock','aot') if cycle%2==0 else ('aot','stock'))):
+        for name in (('stock','aot') if witness else (('stock','aot') if cycle%2==0 else ('aot','stock'))):
             out=RAW/(('witness' if witness else 'boot')+f'-{cycle:02d}-{name}');out.mkdir(exist_ok=True)
             launch='''exec 2>/output/controller.stderr
 set -e
@@ -103,7 +103,7 @@ set +e
 echo $? > /output/controller.rc
 /bin/busybox dmesg > /output/dmesg
 '''
-            if witness:
+            if witness and name=='aot':
                 tracing='''/bin/busybox mount -t tracefs tracefs /trace
 echo __x64_sys_pread64 > /trace/set_ftrace_filter
 echo function > /trace/current_tracer
