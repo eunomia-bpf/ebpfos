@@ -35,8 +35,9 @@ all of it.
 - The fork figure should be described as "these fourteen functions", not as
   "the fork chain", since the path has about sixty out-calls.
 - A complete fork measurement would need a reachability record the way the read
-  chain has one; there is no fork package here, so the sample stands as a
-  sample.
+  chain has one. There is no fork package here, but one is generatable:
+  [fork-scope.md](fork-scope.md) records that `copy_process` is callable and
+  `__x64_sys_fork` is an entry root, and what such a package costs to build.
 
 ## Evidence
 
