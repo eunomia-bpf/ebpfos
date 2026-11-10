@@ -203,7 +203,8 @@ set +e
                         else f'/{folder}/{component}/image.tsv')
                 keep = '--keep-native ' if combined else ''
                 script += (f'/image-link --result /output/{phase}.transaction.json '
-                           f'--jit-metadata {keep}--cgroup /sys/fs/cgroup/{side} '
+                           f'--jit-metadata {keep}--reclaim-after 3 '
+                           f'--cgroup /sys/fs/cgroup/{side} '
                            f'{plan} -- $bb sh /w.sh {phase} '
                            f'{hold} {int(witness)} > /output/{phase}.loader.log '
                            f'2> /output/{phase}.loader.stderr\n'
@@ -365,6 +366,13 @@ def analyze(out, rounds, pair, components, combined=False):
                 references.append(dict(program_id=int(fields[1]), query_rc=int(fields[2])))
         pauses[row['phase']] = control
         lookups[row['phase']] = references
+        # The delayed probe waits outside every loader reference, so its
+        # answer distinguishes a live reference from a released id.
+        for line in (read(row['phase']+'.loader.log') or '').splitlines():
+            fields = line.split('\t')
+            if fields[0] == 'program_id_reclaimed' and len(fields) == 4:
+                references.append(dict(program_id=int(fields[1]), query_rc=int(fields[2]),
+                                       waited_ms=int(fields[3]), delayed=True))
     versions = {}
     for row in rows:
         transaction = json.loads(read(row['phase']+'.transaction.json') or '{}')

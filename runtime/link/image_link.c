@@ -725,6 +725,10 @@ int main(int argc, char **argv)
  }
  if (argc > arg && !strcmp(argv[arg], "--jit-metadata")) {observe_jit = true;++arg;}
  if (argc > arg && !strcmp(argv[arg], "--keep-native")) {keep_native_components = true;++arg;}
+ unsigned reclamation_seconds = 0;
+ if (argc > arg+1 && !strcmp(argv[arg], "--reclaim-after")) {
+  reclamation_seconds = (unsigned)strtoul(argv[arg+1], NULL, 10);arg += 2;
+ }
  if (argc > arg+1 && !strcmp(argv[arg], "--module")) {module = argv[arg+1];arg += 2;}
  if (argc > arg+1 && !strcmp(argv[arg], "--cgroup")) {
   cgroup = realpath(argv[arg+1], NULL);
@@ -732,7 +736,7 @@ int main(int argc, char **argv)
   arg += 2;
  }
  if (argc < arg+3 || strcmp(argv[arg+1], "--")) {
-  fprintf(stderr, "usage: image-link [--result PATH] [--jit-metadata] [--keep-native] [--module NAME] [--cgroup PATH] IMAGE.tsv -- COMMAND [ARG...]\n");free(cgroup);return 2;
+  fprintf(stderr, "usage: image-link [--result PATH] [--jit-metadata] [--keep-native] [--reclaim-after SECONDS] [--module NAME] [--cgroup PATH] IMAGE.tsv -- COMMAND [ARG...]\n");free(cgroup);return 2;
  }
  setvbuf(stdout, NULL, _IOLBF, 0);
  rc = read_plan(argv[arg]);
@@ -887,6 +891,19 @@ done:
    int query = fd < 0 ? -errno : 0;
    if (fd >= 0) close(fd);
    printf("program_id_lookup\t%u\t%d\n", entries[i].program_id, query);
+  }
+ if (observe_jit && reclamation_seconds) for (size_t i = 0; i < count; ++i)
+  if (entries[i].program_id && entries[i].load_index == i) {
+   /* A released program's id disappears after its final grace period; a
+    * live reference keeps it findable. Waiting outside every loader
+    * reference is what distinguishes the two. */
+   int64_t wait = observation_ns();
+   sleep(reclamation_seconds);
+   int fd = bpf_prog_get_fd_by_id(entries[i].program_id);
+   int query = fd < 0 ? -errno : 0;
+   if (fd >= 0) close(fd);
+   printf("program_id_reclaimed\t%u\t%d\t%lld\n", entries[i].program_id, query,
+          (long long)((observation_ns() - wait) / 1000000));
   }
  free(entries);
  if (rc < 0) {fprintf(stderr, "image-link: %s (%d)\n", strerror(-rc), rc);return 1;}
