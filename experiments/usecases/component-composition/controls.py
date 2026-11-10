@@ -17,7 +17,6 @@ usage: controls.py --tree T --scope components-view --out DIR [--classes ...]
 import argparse
 import csv
 import json
-import os
 from pathlib import Path
 import subprocess
 import sys
@@ -25,6 +24,9 @@ import sys
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 HERE = Path(__file__).resolve().parent
+# A candidate whose source does not compile against the image has failed the
+# layout check; the next distinct holder of that class is tried.
+ATTEMPTS = 6
 
 
 def rank(relatives, classes):
@@ -35,11 +37,20 @@ def rank(relatives, classes):
     order is the image's own membership, so no function is named here, and a
     candidate that fails to compile is recorded rather than replaced by name.
     """
-    ordered = {family: [] for family in classes}
+    best = {}
     for row in csv.DictReader(relatives.open()):
-        if row['family'] in ordered:
-            ordered[row['family']].append((int(row['members']), int(row['changed']), row['holder'], row))
+        if row['family'] not in classes:
+            continue
+        key = (row['family'], row['holder'])
+        rank = (int(row['members']), int(row['changed']))
+        if key not in best or rank > best[key][0]:
+            best[key] = (rank, row)
+    ordered = {family: [] for family in classes}
+    for (family, _), (rank, row) in best.items():
+        ordered[family].append((rank[0], rank[1], row['holder'], row))
     for family in ordered:
+        # One entry per holder: the same holder in four releases is one
+        # candidate, so a compile failure does not consume the whole budget.
         ordered[family].sort(key=lambda item: (-item[0], -item[1], item[2]))
     return ordered
 
@@ -68,7 +79,7 @@ def main():
     for family in args.classes:
         chosen = None
         for ordinal, (members, changed, holder, row) in enumerate(ordered[family]):
-            if ordinal >= int(os.environ.get('COMPOSE_CONTROL_ATTEMPTS', '4')):
+            if ordinal >= ATTEMPTS:
                 break
             folder = out/family/f'attempt-{ordinal}'
             command = [sys.executable, str(HERE/'versions.py'), '--tree', str(tree),
@@ -79,13 +90,20 @@ def main():
             (folder/'run.log').write_text(result.stdout+result.stderr)
             summary = json.loads((folder/'versions.json').read_text()) \
                 if (folder/'versions.json').is_file() else {}
+            cause = ''
+            if result.returncode:
+                log = folder/'run.log'
+                errors = [line.split(': error: ')[-1][:160] for line in
+                          log.read_text().splitlines() if ': error: ' in line]
+                cause = '; '.join(errors[:2]) or result.stderr.strip().splitlines()[-1][-160:] if (
+                    errors or result.stderr.strip()) else 'no diagnostics'
             attempt = dict(family=family, holder=holder, release=row['release'],
                            members=members, functions=len(summary.get('functions', [])),
                            spliced=len(summary.get('spliced', [])),
                            source_changed=len(summary.get('source_changed', [])),
                            code_changed=len(summary.get('code_changed', [])),
                            functions_changed=';'.join(summary.get('code_changed', [])),
-                           rc=result.returncode)
+                           rc=result.returncode, cause=cause)
             attempts.append(attempt)
             if attempt['code_changed']:
                 chosen, rows = attempt, rows+[attempt]
@@ -93,7 +111,7 @@ def main():
         if chosen is None:
             rows.append(dict(family=family, holder='', release='', members=0, functions=0,
                              spliced=0, source_changed=0, code_changed=0,
-                             functions_changed='', rc='no-compiling-candidate'))
+                             functions_changed='', rc='no-compiling-candidate', cause=''))
     with (out/'attempts.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=list(attempts[0]) if attempts else ['family'])
         writer.writeheader()
