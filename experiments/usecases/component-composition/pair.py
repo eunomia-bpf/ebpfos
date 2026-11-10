@@ -62,49 +62,64 @@ def releases_for(relatives, holder):
                    if row['holder'] == holder})
 
 
+def build_holder(tree, out, relatives, holder, family, args, rows, folder):
+    """The requested number of accepted bodies for one holder."""
+    seen_texts = {definition_text(tree, args.kernel, holder, args.image_release, args.scope)}
+    built = []
+    for release in releases_for(relatives, holder):
+        if len(built) + 1 >= args.want:
+            break
+        text = definition_text(tree, args.kernel, holder, release, args.scope)
+        if text in seen_texts or text in {row['text'] for row in built}:
+            rows.append(dict(family=family, holder=holder, release=release,
+                             outcome='same-text', functions='', cause=''))
+            continue
+        seen_texts.add(text)
+        work = folder/release
+        command = [sys.executable, str(HERE/'versions.py'), '--tree', str(tree),
+                   '--holder', holder, '--release', release,
+                   '--scope', args.scope, '--out', str(work), '--kernel', str(args.kernel)]
+        result = subprocess.run(command, capture_output=True, text=True)
+        work.mkdir(parents=True, exist_ok=True)
+        (work/'run.log').write_text(result.stdout+result.stderr)
+        packaged = (work/'versions.json').is_file()
+        summary = json.loads((work/'versions.json').read_text()) if packaged else {}
+        changed = summary.get('code_changed', [])
+        errors = [line.split(': error: ')[-1][:120] for line in
+                  (work/'run.log').read_text().splitlines() if ': error: ' in line]
+        rows.append(dict(family=family, holder=holder, release=release,
+                         outcome=('built' if changed else
+                                  'compiled-without-change' if packaged else 'refused'),
+                         functions=';'.join(changed), cause='; '.join(errors[:2])))
+        if changed:
+            built.append(dict(release=release, functions=changed,
+                              candidate=str(work/'candidate')))
+    if len(built) + 1 < args.want:
+        return None
+    # The image's own body is the first version: what both sides run outside
+    # their publications.
+    return dict(family=family, holder=holder,
+                versions=[dict(release=args.image_release, functions=[],
+                               candidate=built[0]['candidate'].replace(
+                                   '/candidate', '/baseline'))] +
+                         [dict(release=row['release'], functions=row['functions'],
+                               candidate=row['candidate']) for row in built])
+
+
 def family_pair(tree, out, relatives, family, args, rows):
     """One holder of this class with the requested number of versions."""
     for ordinal, item in enumerate(ranked(relatives, family)[:args.max_holders]):
-        folder = out/'built'/family/f'holder-{ordinal}'
-        seen_texts = {definition_text(tree, args.kernel, item['holder'],
-                                      args.image_release, args.scope)}
-        built = []
-        for release in releases_for(relatives, item['holder']):
-            if len(built) + 1 >= args.want:
-                break
-            text = definition_text(tree, args.kernel, item['holder'], release, args.scope)
-            if text in seen_texts or text in {row['text'] for row in built}:
-                rows.append(dict(family=family, holder=item['holder'], release=release,
-                                 outcome='same-text', functions='', cause=''))
-                continue
-            seen_texts.add(text)
-            work = folder/release
-            command = [sys.executable, str(HERE/'versions.py'), '--tree', str(tree),
-                       '--holder', item['holder'], '--release', release,
-                       '--scope', args.scope, '--out', str(work), '--kernel', str(args.kernel)]
-            result = subprocess.run(command, capture_output=True, text=True)
-            work.mkdir(parents=True, exist_ok=True)
-            (work/'run.log').write_text(result.stdout+result.stderr)
-            packaged = (work/'versions.json').is_file()
-            summary = json.loads((work/'versions.json').read_text()) if packaged else {}
-            changed = summary.get('code_changed', [])
-            errors = [line.split(': error: ')[-1][:120] for line in
-                      (work/'run.log').read_text().splitlines() if ': error: ' in line]
-            rows.append(dict(family=family, holder=item['holder'], release=release,
-                             outcome=('built' if changed else
-                                      'compiled-without-change' if packaged else 'refused'),
-                             functions=';'.join(changed), cause='; '.join(errors[:2])))
-            if changed:
-                built.append(dict(release=release, functions=changed,
-                                  candidate=str(work/'candidate')))
-        if len(built) + 1 >= args.want:
-            return dict(family=family, holder=item['holder'], members=item['members'],
-                        versions=[dict(release=args.image_release, functions=[],
-                                       candidate=built[0]['candidate'].replace(
-                                           '/candidate', '/baseline'))] +
-                                 [dict(release=row['release'], functions=row['functions'],
-                                       candidate=row['candidate']) for row in built])
+        pair = build_holder(tree, out, relatives, item['holder'], family, args, rows,
+                            out/'built'/family/f'holder-{ordinal}')
+        if pair:
+            return pair
     return None
+
+
+def holder_pair(tree, out, relatives, holder, family, args, rows):
+    """The named holder, whose releases the report already listed."""
+    return build_holder(tree, out, relatives, holder, family, args, rows,
+                        out/'built'/family/holder)
 
 
 def main():
@@ -114,6 +129,10 @@ def main():
     parser.add_argument('--want', type=int, default=2)
     parser.add_argument('--scope', default='components-view')
     parser.add_argument('--families', default='file_systems')
+    parser.add_argument('--holders', nargs='+',
+                        help='explicit holders, e.g. from the reachable set')
+    parser.add_argument('--reach', type=Path,
+                        help='reach.csv: only holders the application reached')
     parser.add_argument('--image-release', default='v7.1.8')
     parser.add_argument('--max-holders', type=int, default=6)
     parser.add_argument('--kernel', type=Path, default=ROOT/'kernel')
@@ -128,10 +147,24 @@ def main():
                         '--scope', args.scope, '--releases', *tags,
                         '--out', str(out), '--kernel', str(args.kernel)], check=True)
     rows, components = [], []
-    for family in [name for name in args.families.split(',') if name]:
-        pair = family_pair(tree, out, relatives, family, args, rows)
-        if pair:
-            components.append(pair)
+    if args.holders:
+        # Reach-selected holders: each is looked up in the release report,
+        # which supplies the releases that alter its own definitions.
+        for holder in args.holders:
+            held = [row for row in csv.DictReader(relatives.open())
+                    if row['holder'] == holder]
+            if not held:
+                rows.append(dict(family='', holder=holder, release='',
+                                 outcome='no-release-difference', functions='', cause=''))
+                continue
+            pair = holder_pair(tree, out, relatives, holder, held[0]['family'], args, rows)
+            if pair:
+                components.append(pair)
+    else:
+        for family in [name for name in args.families.split(',') if name]:
+            pair = family_pair(tree, out, relatives, family, args, rows)
+            if pair:
+                components.append(pair)
     with (out/'attempts.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]) if rows else ['family'])
         writer.writeheader()
