@@ -461,3 +461,36 @@ structure as before; `avg_vruntime` executed (witness) in every left window
 and `inet_ehashfn` published in every `right-c3-N` window. Both applications
 kept PIDs 84/85 and their sockets throughout, and total progress reached
 52,867 / 52,241 rounds by the end of round 2.
+
+### Several components in one transaction per process (scoped-combined-2)
+
+`--combined` publishes every component of one side's composition through a
+single `image-link` transaction. With the two components that load on this
+image (`avg_vruntime` and `inet_ehashfn`), two rounds gave:
+
+| phase | rc | linked | restored | continuing | version executed |
+|---|---:|---:|---:|---|---|
+| left-all-0 | 1 | 0 | 0 | yes | image body (1) |
+| right-all-0 | 0 | **2** | **2** | yes | — |
+| left-all-1 | 1 | 0 | 0 | yes | image body (1) |
+| right-all-1 | 0 | **2** | **2** | yes | — |
+
+The right cgroup published **both components in one transaction**
+(`avg_vruntime` as program 12, `inet_ehashfn` as program 10) and restored
+both. PIDs 85/86 stayed unchanged, and progress went 8 → 18,572 / 17,985
+rounds.
+
+The left side failed as a whole both rounds, and the cause is one component:
+`inet_ehashfn`'s v7.0.8 body needs an address for the kernel symbol
+`inet_ehashfn.___once_key`, which this image does not export (`ldimm64 failed
+to find the address`, -ENOENT). Because `--keep-native` retains an object
+only when its failure is a *missing JIT image*, a relocation failure like this
+one aborts the whole side rather than being absorbed. That is the honest
+trade: per-component transactions publish the components that load
+(scoped-reach-3), while one combined transaction needs every component of the
+side to load.
+
+Window counts from this run are not used for the paired comparison: the left
+side never published, so its windows measure the failed-transaction path
+(0 rounds recorded, since the loader aborted before the workload ran), and the
+right-side windows are 15 s of plain work.
