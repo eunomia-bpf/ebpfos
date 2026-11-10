@@ -151,7 +151,7 @@ def counter(tree, raw):
     return target
 
 
-FREQ = Path('/sys/devices/system/cpu/cpu{}/cpufreq/scaling_cur_freq')
+FREQ = '/sys/devices/system/cpu/cpu{}/cpufreq/scaling_cur_freq'
 
 
 def host_frequencies():
@@ -160,7 +160,7 @@ def host_frequencies():
     for path in Path('/sys/devices/system/cpu').glob('cpu[0-9]*/cpufreq'):
         core = int(path.parent.name[3:])
         try:
-            reading[core] = int(FREQ.format(core).read_text().strip())
+            reading[core] = int(Path(FREQ.format(core)).read_text().strip())
         except OSError:
             pass
     return reading
