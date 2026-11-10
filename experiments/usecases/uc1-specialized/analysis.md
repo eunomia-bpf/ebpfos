@@ -181,3 +181,44 @@ The continuation in plan.md compiled the identical ten retained inputs using `/w
 All ten compile, package, load at the trusted tier and pass the existing scoped functional/restoration checks in one completed guest. [admission-retry.csv](admission-retry.csv) retains each normal rejection and terminal status. Read/write still reject native sequences; their retained lowered IR identifies the runtime_ptr_USER_PTR_MAX captured-value obligation. RPC and sync now clear their earlier native-sequence barrier and reject incomplete native memory contracts, first put_pid and ovl_path_type respectively. Metadata still first rejects do_getname's incomplete memory contract. Thus the generic typed-current-task repair makes source progress but no UC1 body becomes verified. This is dependency-only follow-up, not a new performance result or replacement for the independently reviewed latency cohort. Raw output is results/uc1-specialized/admission-20261103; exact inputs, compiled/prepared artifacts and launch remain under /workspaces/uc1-inputs/admission-20261103. No latency sample was changed or rerun.
 
 The operator subsequently redirected this lane to generic AOT/compiler cost repair (commit prefix CODEGEN). Stop fixed-argument cases; return to specialization only after a measured real-workload gain and normal verifier admission.
+## Whole private chain, measured 2026-11-10
+
+The five fixed-argument cases above answer a narrower question than the
+operator's use case: they freeze a scalar on one function, and an AOT cost of
+the whole path swamps the saving. A whole private call chain is a different
+test, and it is now measured end to end on real KVM boots.
+
+`codegen/e2-whole-chain/` compiles a private `__x64_sys_pread64` path from
+unmodified Linux source with `vfs_read` inlined and a direct call into the
+shmem read callback, under one recorded file-operations assumption, and
+publishes it for one cgroup over a long-lived descriptor to a hot tmpfs file.
+The [headline report](codegen/e2-whole-chain/headline.md) carries the number:
+
+| Comparison, ten alternating pairs pooled over two cohorts | Ratio | Range |
+|---|---:|---:|
+| Specialized / matched stock (`-Os`, full LTO), elapsed | 1.1053 | [1.0159, 1.1446] |
+| Specialized / matched stock, process CPU time | 1.1333 | [1.0625, 1.2000] |
+| Specialized / ordinary `-O2` stock, elapsed | 1.1028 | [1.1013, 1.1994] |
+| Specialized / its own generic arm, elapsed | 0.9532 | [0.8791, 1.0383] |
+
+So the chain is slower than stock in every pair, while the constant-field
+transform itself helps by about 5% against the identical chain without it. The
+gap belongs to the image, not to the transform: the bodies grow (`vfs_read`
+116 to 181 instructions), the four `pt_regs` window checks each replaced
+entry performs cost 2.7 ns per call, and the rest of that image's own overhead
+is 1.12 for a hot read and 1.83 for fork ([cost
+analysis](codegen/e2-whole-chain/cost-analysis.md),
+[image cost](codegen/e2-whole-chain/imagecost-analysis.md)).
+
+Two further results matter for scope, both measured rather than assumed. A
+peer process outside the selected cgroup keeps the original path and pays only
+the image cost ([selection](codegen/e2-whole-chain/selection-analysis.md)). A
+selected process that also reads a file on another file system gets that
+handle served by the substituted body, so its reads return zero bytes: the
+substitution is keyed by the process, and the recorded assumption must name
+every file the selected process can reach ([per
+file](codegen/e2-whole-chain/perfile-analysis.md)).
+
+The bodies load and publish at the **trusted** tier; the ordinary verifier
+still refuses them. Performance and verification are separate results, and
+only the first is measured here.
