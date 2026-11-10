@@ -95,8 +95,10 @@ def scan(text):
         # the last blank line before the declarator.
         start_of_head = head + 1
         if head < 0:
+            # Start at the newline before the declarator, so the span keeps
+            # the blank line that separates it from the previous definition.
             blank = code.rfind('\n\n', 0, match.start())
-            start_of_head = blank + 2 if blank >= 0 else 0
+            start_of_head = blank + 1 if blank >= 0 else 0
         prefix = code[start_of_head:match.start()]
         if (';' in code[index:brace] or not prefix.strip()
                 or any(word in prefix.split() for word in NOT_A_DEFINITION)
