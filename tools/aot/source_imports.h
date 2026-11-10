@@ -2,6 +2,7 @@
 #pragma once
 #include "../componentizer/native_import_names.h"
 #include "../componentizer/native_set/kernel_symbol_addresses.h"
+#include "../componentizer/native_set/native_entry_convention.h"
 #include "../componentizer/native_set/native_symbol_relocations.h"
 #include "../componentizer/idioms/constant_copy_bytes.h"
 #include "llvm/IR/Verifier.h"
@@ -12,10 +13,19 @@
 #include "llvm/TargetParser/Triple.h"
 #include "llvm/Transforms/IPO/ExtractGV.h"
 #include "llvm/Transforms/Utils/Local.h"
+#include <map>
 #include <set>
 #include <functional>
 
 namespace aot {
+// One register of an IR value type, compared across LLVM contexts.
+inline bool sameRegister(llvm::Type *left, llvm::Type *right) {
+  if (left->getTypeID()!=right->getTypeID()) return false;
+  if (left->isPointerTy())
+    return left->getPointerAddressSpace()==right->getPointerAddressSpace();
+  if (left->isIntegerTy()) return left->getIntegerBitWidth()==right->getIntegerBitWidth();
+  return left->isVoidTy() || left->isFloatingPointTy();
+}
 // The image optimizer can eliminate a source object whose only purpose was an
 // unused native argument (for example a disabled lockdep key). Recover that
 // same dead operand from the image's original source unit, not from a proposed
@@ -52,13 +62,7 @@ inline bool discardUnusedNativeArguments(llvm::Module &module,
     auto source=parseIRFile(path,diagnostic,originalContext);
     if (!source) continue; // Optional optimization, never an admission gate.
     auto *definition=source->getFunction(name);
-    auto registerType=[](Type *left,Type *right) {
-      if (left->getTypeID()!=right->getTypeID()) return false;
-      if (left->isPointerTy())
-        return left->getPointerAddressSpace()==right->getPointerAddressSpace();
-      if (left->isIntegerTy()) return left->getIntegerBitWidth()==right->getIntegerBitWidth();
-      return left->isVoidTy() || left->isFloatingPointTy();
-    };
+    auto registerType=sameRegister;
     if (!definition || !definition->hasExactDefinition() || definition->isVarArg() ||
         definition->getCallingConv()!=function.getCallingConv() ||
         definition->arg_size()!=function.arg_size() ||
@@ -111,6 +115,44 @@ inline bool discardUnusedNativeArguments(llvm::Module &module,
   }
   return changed;
 }
+// Full LTO gives the image's internal functions fastcc. On x86-64 Linux
+// fastcc assigns argument and return registers exactly as C does, so such a
+// Native entry is a C entry when the image body keeps its complete source
+// signature (NativeEntryConvention::sourceSignature: source arity, register
+// types and argument bindings, a normal DWARF convention, at most six
+// arguments) and the caller's declaration has the same registers. The body is
+// the callee's Source unit, extracted from the Native linked IR before any
+// lowering, read in its own context as for discarded native arguments.
+inline bool nativeSourceEntry(llvm::Function &declaration, const llvm::json::Object *providers,
+                              const std::set<std::string> &native) {
+  using namespace llvm;
+  auto name=declaration.getName().str();
+  auto *units=providers ? providers->getObject("units") : nullptr;
+  auto root=providers ? providers->getString("source_root") : std::nullopt;
+  auto *unit=units ? units->getArray(name) : nullptr;
+  // The native call binds the entry by its symbol name. A name LLVM made
+  // unique ('.' and a number, never a C identifier) resolves to no kernel
+  // symbol at load, so that body stays with its callers.
+  if (declaration.getCallingConv()!=CallingConv::Fast || declaration.isVarArg() ||
+      declaration.hasFnAttribute("ebpfos.asm.register-abi") || !native.count(name) ||
+      name.find('.')!=std::string::npos ||
+      !root || !unit || unit->empty() || !(*unit)[0].getAsString()) return false;
+  SmallString<256> path(*root);
+  sys::path::append(path,*(*unit)[0].getAsString(),"source.bc");
+  LLVMContext originalContext;
+  SMDiagnostic diagnostic;
+  auto source=parseIRFile(path,diagnostic,originalContext);
+  auto *definition=source ? source->getFunction(name) : nullptr;
+  if (!definition || definition->isDeclaration() || !definition->hasExactDefinition() ||
+      (definition->getCallingConv()!=CallingConv::Fast &&
+       definition->getCallingConv()!=CallingConv::C) ||
+      definition->arg_size()!=declaration.arg_size() ||
+      !sameRegister(definition->getReturnType(),declaration.getReturnType()) ||
+      !ebpfos::native_set::NativeEntryConvention::sourceSignature(*definition)) return false;
+  for (unsigned i=0;i<declaration.arg_size();++i)
+    if (!sameRegister(definition->getArg(i)->getType(),declaration.getArg(i)->getType())) return false;
+  return true;
+}
 // A generated callee absent from native Linux is supplied by its retained
 // compiler output. Close these dependencies before native import spelling;
 // the verifier and JIT then see the actual bodies and ordinary call ABI.
@@ -159,6 +201,7 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
     std::optional<std::string> path;
   };
   std::set<std::string> attempted;
+  std::map<std::string, bool> sourceEntries;
   bool progress = true;
   while (progress) {
     progress = false;
@@ -184,6 +227,23 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
       // can specialize its registers and omit its BTF FUNC entirely.
       bool privateABI = function.getCallingConv() != CallingConv::C ||
                         function.hasFnAttribute("ebpfos.asm.register-abi");
+      // The image optimizer's fastcc on a body that keeps its C source
+      // signature is a C entry (nativeSourceEntry): the call takes the
+      // ordinary native import, like any C-convention Native entry.
+      if (privateABI && function.getCallingConv() == CallingConv::Fast &&
+          !function.hasFnAttribute("ebpfos.asm.register-abi")) {
+        auto [cached, fresh] = sourceEntries.try_emplace(name, false);
+        if (fresh) cached->second = nativeSourceEntry(function, providers, native);
+        if (cached->second) {
+          for (User *user : function.users())
+            if (auto *call = dyn_cast<CallBase>(user);
+                call && call->getCalledOperand() == &function &&
+                call->getCallingConv() == CallingConv::Fast)
+              call->setCallingConv(CallingConv::C);
+          function.setCallingConv(CallingConv::C);
+          privateABI = false;
+        }
+      }
       if ((!native.count(name) || privateABI) &&
           (privateABI || !(function.getSection() == ".ksyms" && native.count(essential))) &&
           !attempted.count(name)) {
