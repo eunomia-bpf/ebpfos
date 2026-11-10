@@ -37,7 +37,10 @@ and loads from frame slots.
 | Frame bytes, summed | 424 | 936 |
 | Functions using a frame pointer | 8 of 14 | 14 of 14 |
 
-**The stack is the read path's growth.** `filemap_read` alone grows 214 to 317
+**The stack is the read path's growth, but not because of the frame pointer.**
+[frames.md](frames.md) shows `filemap_read` carrying 45 of the 76 extra stores
+while keeping a frame pointer on both sides, and `vfs_read` and
+`__x64_sys_pread64` gaining a frame pointer with zero frame stores. `filemap_read` alone grows 214 to 317
 instructions, and its frame stores go from 13 to 58 while its frame grows from
 328 to 400 bytes: 45 extra stores and 9 extra loads for one function, with no
 change in how it reaches globals. `__x64_sys_pread64` grows 6 to 47 and
