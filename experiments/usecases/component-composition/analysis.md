@@ -27,6 +27,14 @@ What is **not** established, and is reported as open:
   paths: 49 reached holders there, of which six yield a usable version. The
   conservative `incomplete inline coverage` flag is ORed across a closure's
   members and is being narrowed elsewhere; the pool should widen when it lands.
+- **no driver component is composed in these runs.** Four driver holders are
+  reached (`write_null` 125,231 hits, `pipe_to_null` 17,264, `memory_open`
+  16,794, `open_zero` 5,158 — all `drivers/char/mem.c`), but all three of
+  their defining bodies are byte-identical in 6.12, 6.16, 7.0, 7.0.8, 7.1.8
+  and 7.2-rc7, so the neighbouring-release route supplies no driver version
+  and the observed compositions are file system, network and scheduling only.
+  A driver version needs another source: the before/after pair of a real
+  upstream fix, or a newer release once one differs.
 - `avg_vruntime`, `place_entity` and `vruntime_eligible` are run-queue state;
   their per-view difference still needs the proof the paper's scope section
   asks for.
