@@ -239,7 +239,7 @@ def analyze(out, rounds, pair):
                   left_rc=(read('left.rc') or '').strip(), right_rc=(read('right.rc') or '').strip(),
                   left_stdout=read('left.out'), right_stdout=read('right.out'),
                   left_stderr=read('left.err'), right_stderr=read('right.err'),
-                  controller_stderr=read('controller.stderr')[-4000:],
+                  controller_stderr=(read('controller.stderr') or '')[-4000:],
                   processes=first['pids'], sockets_live=sum('socket:' in value for value in
                                                             first['fds'].values()),
                   stream=dict(before=first['stream'], after=snaps['both-after']['stream']),
