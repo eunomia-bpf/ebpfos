@@ -154,6 +154,14 @@ while [ $attempt -lt 300 ]; do
 done
 echo "$attempt" > /output/startup-ticks
 say progressing-$($bb cat /left.rounds)-$($bb cat /right.rounds)
+for index in 0 1 2 3; do
+ for side in changed image; do
+  if [ -f "/$side/image-$index.tsv" ]; then
+   $bb cat "/$side/image-$index.tsv" >> "/$side/image.tsv"
+  fi
+ done
+done
+say packages-merged
 $bb sh /snap.sh both-before
 set +e
 '''
@@ -281,7 +289,17 @@ def analyze(out, rounds, pair):
         row['methods_executed'] = sum(bool(hit.get('hardware_hit')) for hit in hits)
         row['other_task_executions'] = sum(bool(hit.get('hardware_hit')) and
                                           hit.get('task_matches_application') is False for hit in hits)
-    result = dict(image='inputs/aot.bzImage', pair=pair['holder'],
+    # Which version each cgroup actually published, from the transaction's own
+    # record, and whether the two sides differ — the object identities the
+    # experiment must report, not an assumption from the package paths.
+    programs = {}
+    for row in rows:
+        transaction = json.loads(read(row['phase']+'.transaction.json') or '{}')
+        programs[row['phase']] = transaction.get('programs') or transaction.get('linked')
+    result = dict(image='inputs/aot.bzImage',
+                  pair=pair.get('holder') or ';'.join(
+                      component['holder'] for component in pair.get('components', [])),
+                  published=programs,
                   versions=[version['release'] for version in pair['versions']],
                   cgroup_mount_rc=(read('cgroup.rc') or '').strip(),
                   left_rc=(read('left.rc') or '').strip(), right_rc=(read('right.rc') or '').strip(),
@@ -314,8 +332,15 @@ def main():
     tree, pair = args.tree.resolve(), json.loads(args.pair.read_text())
     out = tree/'raw/components'/args.run
     out.mkdir(parents=True, exist_ok=True)
-    changed = next(version for version in pair['versions']
-                   if version['release'] != pair['versions'][0]['release'])
+    # A pair.json holds one class or several; every component contributes a
+    # changed body and the image's own body, and each side publishes the
+    # union of its components' packages in one transaction.
+    components = pair.get('components') or [pair]
+    changed = {}
+    for component in components:
+        changed[component['holder']] = next(
+            version for version in component['versions']
+            if version['release'] != component['versions'][0]['release'])
     files = {'image-link': tree/'toolchain/llvm-bpf/bin/image-link',
              'disk.img': tree/'inputs/workloads/e7/lower.img',
              'workload.sh': out/'workload.sh', 'start.sh': out/'start.sh',
@@ -324,14 +349,21 @@ def main():
     (out/'start.sh').write_text(START)
     (out/'snap.sh').write_text(SNAP)
     (out/'w.sh').write_text(WITNESS)
-    image = next(version for version in pair['versions'] if version is not changed)
-    # Both packages use the same file names, so each side gets its own guest
-    # directory: /changed/image.tsv and /image/image.tsv are distinct.
-    for folder, version in (('changed', changed), ('image', image)):
-        package = json.loads((Path(version['candidate'])/'files.json').read_text())
-        for path in package.values():
-            source = Path(path)
-            files[f'{folder}/{source.name}'] = source
+    # Both sides use the same package file names, so each component gets its
+    # own guest directory and each side its own subdirectory below it.
+    for index, component in enumerate(components):
+        image = next(version for version in component['versions']
+                     if version['release'] == component['versions'][0]['release'])
+        for folder, version in (('changed', changed[component['holder']]), ('image', image)):
+            package = json.loads((Path(version['candidate'])/'files.json').read_text())
+            for name, path in package.items():
+                source = Path(path)
+                if name.startswith('image.tsv'):
+                    # One line per entry; image-link reads them all, so
+                    # several components publish in one transaction.
+                    files[f'{folder}/image-{index}.tsv'] = source
+                else:
+                    files[f'{folder}/{source.name}'] = source
     script = launch(args.rounds, args.hold, args.witness)
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)
     (out/'launch.sh').write_text(script)
