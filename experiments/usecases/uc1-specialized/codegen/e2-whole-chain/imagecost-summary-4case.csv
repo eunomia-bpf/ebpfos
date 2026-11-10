@@ -1,0 +1,17 @@
+case,arm,metric,n,median,min,max
+file-read,native,elapsed_ns,5,163865859.0,163755100.0,184951594.0
+file-read,native,cpu_s,5,0.16,0.15000000000000002,0.18
+file-read,aot,elapsed_ns,5,183583588.0,182856226.0,208710327.0
+file-read,aot,cpu_s,5,0.17,0.16999999999999998,0.2
+file-stat,native,elapsed_ns,5,329482562.0,304494667.0,340759225.0
+file-stat,native,cpu_s,5,0.31999999999999995,0.30000000000000004,0.32999999999999996
+file-stat,aot,elapsed_ns,5,380592575.0,358503303.0,389749130.0
+file-stat,aot,cpu_s,5,0.37,0.35,0.38
+fork-syscall-cost,native,elapsed_ns,5,28816494.0,27891193.0,40433155.0
+fork-syscall-cost,native,cpu_s,5,0.04,0.04,0.05
+fork-syscall-cost,aot,elapsed_ns,5,56688149.0,50818843.0,77764545.0
+fork-syscall-cost,aot,cpu_s,5,0.07,0.06,0.09000000000000001
+syscall-cost,native,elapsed_ns,5,73763780.0,73412736.0,73818550.0
+syscall-cost,native,cpu_s,5,0.06,0.06,0.07
+syscall-cost,aot,elapsed_ns,5,76552048.0,76467066.0,76730254.0
+syscall-cost,aot,cpu_s,5,0.07,0.06999999999999999,0.07
