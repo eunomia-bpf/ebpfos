@@ -154,11 +154,11 @@ while [ $attempt -lt 300 ]; do
 done
 echo "$attempt" > /output/startup-ticks
 say progressing-$($bb cat /left.rounds)-$($bb cat /right.rounds)
-for index in 0 1 2 3; do
- for side in changed image; do
-  if [ -f "/$side/image-$index.tsv" ]; then
-   $bb cat "/$side/image-$index.tsv" >> "/$side/image.tsv"
-  fi
+for side in changed image; do
+ : > "/$side/image.tsv"
+ for index in 0 1 2 3; do
+  [ -f "/$side/$index/image.tsv" ] || continue
+  $bb sed "s|^|$index/|" "/$side/$index/image.tsv" >> "/$side/image.tsv"
  done
 done
 say packages-merged
@@ -166,8 +166,8 @@ $bb sh /snap.sh both-before
 set +e
 '''
     for index in range(rounds):
-        # Left runs the changed body, right the image's own body, each
-        # published into its own cgroup: the same component as two different
+        # Left runs the changed bodies, right the image's own bodies, each
+        # published into its own cgroup: the same components as two different
         # implementations in one boot.
         for side, folder in (('left', 'changed'), ('right', 'image')):
             phase = f'{side}-{index}'
@@ -351,6 +351,8 @@ def main():
     (out/'w.sh').write_text(WITNESS)
     # Both sides use the same package file names, so each component gets its
     # own guest directory and each side its own subdirectory below it.
+    # image-link resolves a plan's relative object names beside the plan, so
+    # every component's package gets its own directory and its own plan.
     for index, component in enumerate(components):
         image = next(version for version in component['versions']
                      if version['release'] == component['versions'][0]['release'])
@@ -358,12 +360,10 @@ def main():
             package = json.loads((Path(version['candidate'])/'files.json').read_text())
             for name, path in package.items():
                 source = Path(path)
-                if name.startswith('image.tsv'):
-                    # One line per entry; image-link reads them all, so
-                    # several components publish in one transaction.
-                    files[f'{folder}/image-{index}.tsv'] = source
-                else:
-                    files[f'{folder}/{source.name}'] = source
+                # The plan names its own object; keep that name exactly and
+                # let the component's directory keep the names apart.
+                target = 'image.tsv' if name.startswith('image.tsv') else source.name
+                files[f'{folder}/{index}/{target}'] = source
     script = launch(args.rounds, args.hold, args.witness)
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)
     (out/'launch.sh').write_text(script)
