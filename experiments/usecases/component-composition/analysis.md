@@ -190,3 +190,67 @@ phase ended. Results per phase are in
 Still open from the full experiment: per-process compositions, the other
 classes, behaviourally different versions, deferred work, descriptor
 transfer and code reclamation.
+
+## Behaviourally different versions from a neighbouring release
+
+Step 2 asks for versions of one eligible holder per class whose behaviour
+really differs, produced by generic means. The candidates are not chosen by
+name. `relatives.py` cuts every function definition out of the source file the
+image records for each eligible holder, once per file, drops preprocessor
+lines, comments and whitespace, and compares the definition text with the
+image release's own (v7.1.8). A holder is a candidate when one of its own
+functions differs. `alternate.py` then splices the release's definition into
+the image's own copy of that file at the same span, and `versions.py` compiles
+the image's text and the spliced text through the same Kbuild recipe, the same
+pass groups and the same headers, and compares the emitted code.
+
+Because only the holder's own definitions differ, the pair isolates the
+implementation change: same file, same headers, same compiler, same
+configuration. The pair is the version path's input; no wrapper, call site,
+annotation or admission rule is added.
+
+Four focused controls passed, one per class, each through that single path:
+the source definition changed **and** the emitted BPF changed.
+
+| class | holder | release | instructions | behavioural difference |
+|---|---|---|---:|---|
+| file systems | `fillonedir` | v7.0.8 | 17 → 16 | writes the dirent under `scoped_user_write_access_size` with a computed `dirent_size`, instead of a separate `user_write_access_begin` span with a manual end label |
+| network | `ipv6_find_hdr` | v7.0.8 | 11 → 10 | bounds the extension-header walk at `IP6_MAX_EXT_HDRS_CNT`, returning `-EBADMSG` |
+| drivers | `pci_restore_rebar_state` | v7.0.8 | 14 → 13 | refuses to interpret a rebar control read that failed, via `PCI_POSSIBLE_ERROR` |
+| scheduling | `avg_vruntime` | v7.0.8 | — | uses `avg_vruntime_weight` and `div64_long` instead of `scale_load_down` and `div_s64` |
+
+Each of these changes what the function does on real inputs, not a tunable and
+not dead code: the header count is a new bound, the rebar check is a new
+refusal, `avg_vruntime` changes the weighted average it returns, and
+`fillonedir` changes how the copy into the user buffer is bracketed.
+
+The same-path baseline is the control for the control. When the spliced text
+equals the image's, the emitted code is identical: `function:sx_hashfn` from
+v7.1 produced the same code because its v7.1.1 definition is the image's
+(it exists only in the release's file, in a different function).
+
+## What the image refuses, and why that is the layout check
+
+A neighbouring release's definition is not automatically usable. Five
+filesystem candidates failed to compile against the image's own headers, and
+the failures are real layout differences, kept rather than retried by name:
+
+| candidate | release | compiler refusal |
+|---|---|---|
+| `pidfs_xattr_get` | v7.0.8–v7.1.4 | reads `attr->xattrs` as `struct simple_xattrs *` and calls a five-argument `simple_xattr_get`; the image has `struct simple_xattr_cache` and a `list_head` |
+| `__d_instantiate` | v7.0.8 | `no member named 'd_u' in 'struct dentry'` |
+| `build_open_flags` | v7.2-rc7 | `use of undeclared identifier 'O_EMPTYPATH'` |
+| `fileattr_fill_flags` | v7.2-rc7 | uses the newer `fileattr` carrier the image does not define |
+| `fileattr_fill_xflags` | v7.2-rc7 | same |
+
+So the mechanism admits a release version exactly when the image's headers can
+express it, and the filesystem class needs the sixth-ranked distinct holder
+before one compiles. That is reported, not worked around.
+
+## Scope
+
+These controls establish that the version path produces a real implementation
+change without handwritten glue. They are not the composition experiment: no
+application ran, no version was published, and no two processes were given
+different versions. Per class and per candidate, the emitted difference is the
+only claim.
