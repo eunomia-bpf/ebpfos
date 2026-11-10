@@ -86,9 +86,11 @@ vCPU-to-host-CPU mapping nor the host's load.
   and the ordinary verifier refuses it with `unreachable insn`, -22, in every
   boot.
 - It is not attributable to the transform. Specialized against its own generic
-  arm is 0.9532 in the first cohort, so the constant-field substitution helps;
-  the gap to stock is the image's cost, attributed at instruction level in
-  `cost-analysis.md` and `bodygrowth.md`.
+  arm is 0.9507 [0.9443, 0.9540] over the ten pinned pairs, so the
+  constant-field substitution is worth about 5%; the gap to stock is the
+  image's cost, attributed at instruction level in `cost-analysis.md`,
+  `bodygrowth.md` and `spills.md`, with the transform's own value in
+  `transform-value.md`.
 - The second stock line, unmodified upstream at the upstream default `-O2`, is
   1.1028 [1.1013, 1.1994] against the specialized arm.
 
