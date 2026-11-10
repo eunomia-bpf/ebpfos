@@ -89,6 +89,8 @@ set +e
                        f'/{version}/image.tsv -- $bb sh /phase.sh {phase} /output/{phase}.loader.log '
                        f'{int(witness)} {hold} > /output/{phase}.loader.log 2> /output/{phase}.loader.stderr\n'
                        f'echo $? > /output/{phase}.loader.rc\n'
+                       f'$bb printf "COMPOSE_LOADER %s %s\\n" {phase} "$($bb cat /output/{phase}.loader.rc)" > /dev/ttyS0\n'
+                       f'$bb tail -n 5 /output/{phase}.loader.stderr > /dev/ttyS0\n'
                        f'$bb sh /snap.sh rollback-{phase}\n$bb sleep 1\n')
     if witness:
         script += r'''$bb printf 'COMPOSE_WITNESS_CLOSE\n' > /dev/ttyS0
@@ -221,6 +223,8 @@ def main():
         while b'\n' in buffer:
             line, buffer = buffer.split(b'\n', 1)
             line = line.strip().decode(errors='replace')
+            # Firmware escapes can precede the first marker on its line.
+            line = line[line.find('COMPOSE_'):] if 'COMPOSE_' in line else line
             reply = None
             if line.startswith('COMPOSE_PHASE '):
                 active = line.split()[1]
