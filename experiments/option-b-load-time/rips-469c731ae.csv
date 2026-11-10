@@ -1,0 +1,8 @@
+symbol,samples
+default_idle,360
+btf_find_next_decl_tag,115
+is_trusted_reg,1
+strcmp,1
+__btf_same_scalar_layout,1
+btf_type_skip_modifiers,1
+__btf_resolve_size,1
