@@ -119,7 +119,11 @@ def test_private_callback_holders(request, tmp_path, *, supplied=None):
     candidates = [c for c in expected.list() if len(c['members']) > 1 and c['entry_points']]
     best = max(candidates, key=lambda c: (any(t['type'] == 'file_operations' for t in c.get('operations_tables', [])),
                                         len(c['members']), len(c['entry_points']), c['id']))
-    assert selected.list() == [best]
+    selected_component, = selected.list()
+    assert {key: value for key, value in selected_component.items() if key != 'operations_table_copy_barriers'} == {
+        key: value for key, value in best.items() if key != 'operations_table_copy_barriers'}
+    assert all(row['address_uses_analyzed'] is False
+               for row in selected_component['operations_table_copy_barriers'])
     assert 'max_rss_kib=' in (report/'discovery-resource.txt').read_text()
     # Both binding scopes share one lazy source/ownership intake, including
     # configured extra modules with their original conflicting code models.

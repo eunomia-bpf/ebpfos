@@ -264,9 +264,10 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    for(auto &method:*table.getArray("methods"))relevant|=owns(*method.getAsString());
    if(!relevant)continue;
    if(!table.getBoolean("eligible").value_or(false)||!table.getBoolean("bindings_complete").value_or(false)) {
-    tableRefusals.push_back(json::Object{{"symbol",table.getString("symbol")->str()},
-     {"barriers",json::Array(*table.getArray("barriers"))},{"bindings_complete",table.getBoolean("bindings_complete").value_or(false)},
-     {"address_uses_analyzed",table.getBoolean("address_uses_analyzed").value_or(true)}});
+    json::Object refusal{{"symbol",table.getString("symbol")->str()},
+     {"barriers",json::Array(*table.getArray("barriers"))},{"bindings_complete",table.getBoolean("bindings_complete").value_or(false)}};
+    if(bodyFacts)refusal["address_uses_analyzed"]=false;
+    tableRefusals.push_back(std::move(refusal));
     // These barriers govern optional table copying. Per-view publication
     // preserves the original storage address and still compiles its methods.
     if(!table.getBoolean("bindings_complete").value_or(false))continue;

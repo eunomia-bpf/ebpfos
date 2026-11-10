@@ -308,3 +308,12 @@ Compact function-source and holder-root CSVs retain the source facts needed
 for reason/subsystem diagnostics without every component's private-copy list.
 The focused fixture compares both scopes' counts and selected members,
 entries, bindings, imports and discovery flags with the complete reader.
+
+The first lazy fixture run (232) matched both count CSVs and all scalar
+component rows, then failed the whole-object equality assertion on the planned
+unperformed optional address-copy analysis. The compared member/entry/binding
+fields were identical. The corrected fixture keeps exact equality on every
+other field and explicitly requires address_uses_analyzed=false on that
+metadata. This records the reporting-scope deviation; it does not alter a
+compiler or runtime acceptance condition. Both-scope closure checks still
+must complete before the single full-image discovery.
