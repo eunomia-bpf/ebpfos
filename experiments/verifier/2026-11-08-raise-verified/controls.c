@@ -67,10 +67,24 @@ static NOINLINE long private_word(volatile long *raw)
 	return raw[n & (CASE == 17 ? 1 : 0)];
 }
 #endif
+#if CASE >= 25
+/* Case 26 is the original that tests the field; case 25 is a changed
+ * version that reads it without the test. */
+NOINLINE long fs_users(struct task_struct *task)
+{
+	struct fs_struct *fs = __builtin_preserve_access_index(task->fs);
+#if CASE == 26
+	if (!fs) return 0;
+#endif
+	return __builtin_preserve_access_index(fs->users);
+}
+#endif
 SEC("syscall") int context_control(void *context)
 {
 	volatile long value = 7;
-#if CASE >= 20
+#if CASE >= 25
+	return fs_users(((struct task_struct *(*)(void))158)());
+#elif CASE >= 20
 #if CASE == 23
 	return *(volatile long *)((unsigned long (*)(void))5)();
 #else

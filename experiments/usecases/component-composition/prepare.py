@@ -37,9 +37,14 @@ def prepare(tree, config):
                   ['opt-18', '-passes=loop-unroll', '-unroll-runtime',
                    '-unroll-allow-partial', '{input}', '-o', '{output}']]
     results, texts = {}, {}
+    # Option B: the baseline closure is the unmodified image and records its
+    # unchecked field paths; the transformed candidate takes that set.
+    facts = out/'baseline'/'option-b-facts.json'
+    scopes = {'baseline': ['--source-invariants', '--source-invariant-facts='+str(facts)],
+              'candidate': ['--source-invariants-from='+str(facts)]}
     for phase, commands in [('baseline', []), ('candidate', transforms)]:
         folder = out/phase
-        entries, native = compile_components(selected, None, folder,
+        entries, native = compile_components(selected, None, folder, codegen_options=scopes[phase],
             units=tree/'units/compilation.json', linker=compiler/'linker',
             driver=compiler/'driver', codegen=compiler/'bpf-codegen', packager=packager,
             native_image=original_image, environment={'EBPFOS_TYPE_BTF': str(original_image)},

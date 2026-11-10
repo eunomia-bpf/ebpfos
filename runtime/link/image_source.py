@@ -24,7 +24,7 @@ def compilation_entries(component):
 def compile_components(catalog, source, out, *, extractor=None, lowering=(), transforms=(), storage=(),
                        driver, packager, codegen='bpf-codegen', environment=None,
                        target_resolver=None, image_btf=None, native_image=None,
-                       jobs=1, changed_members=None, units=None, linker=None):
+                       jobs=1, changed_members=None, units=None, linker=None, codegen_options=()):
     """Use V's component membership and packager, P's lowering and native data binding.
 
     ``lowering`` and ``storage`` are compiler command arrays with {input} and
@@ -46,6 +46,9 @@ def compile_components(catalog, source, out, *, extractor=None, lowering=(), tra
     binding and publication stay shared.
     Supply lowered products before native import packaging, so member calls
     are still source calls rather than deliberately bound native imports.
+    ``codegen_options`` are extra backend options, such as option B's scope:
+    --source-invariants for the unmodified image, --source-invariants-from
+    for a changed version.
     """
     if native_image is not None:
         environment = {**(environment or {}),
@@ -64,12 +67,12 @@ def compile_components(catalog, source, out, *, extractor=None, lowering=(), tra
         lowering=lowering, transforms=transforms, storage=storage, driver=driver, packager=packager,
         codegen=codegen, environment=environment, target_resolver=target_resolver,
         image_btf=image_btf, jobs=jobs, require_all=changed_members is not None,
-        units=units, linker=linker)
+        units=units, linker=linker, codegen_options=codegen_options)
 
 
 def _compile_components(catalog, source, out, work, *, extractor, lowering, transforms, storage,
                         driver, packager, codegen, environment, target_resolver, image_btf, jobs, require_all,
-                        units, linker):
+                        units, linker, codegen_options=()):
     out = Path(out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     description = out/'catalog.json'
@@ -143,7 +146,8 @@ def _compile_components(catalog, source, out, work, *, extractor, lowering, tran
             roots = [dict(ir=str(bound), function=name, target=name, tier='trusted', component=compilation)
                      for name in names]
             compiled = compile_trusted(roots, scratch, driver=driver, packager=packager,
-                                       codegen=codegen, environment=environment)
+                                       codegen=codegen, environment=environment,
+                                       codegen_options=codegen_options)
         except BackendFailure as error:
             refusal = dict(component=component['id'], members=members,
                                reason='BPF backend cannot emit component', command=list(map(str, error.cmd)),

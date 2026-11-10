@@ -6,7 +6,8 @@ census still copies privately; every other callee is a direct native call.
 The baseline version is the tree's own prepared object of each method, the
 code the compiled image runs. The candidate applies one whole-closure
 compiler transformation to every unit and re-emits it like the tree's
-preparation step, without option B's source tags (a changed version).
+preparation step. As a changed version it takes option B's unchecked set of
+the original unit, matched by field path (--source-invariants-from).
 
 Transformations:
   unroll  the plan's route: version-object --unroll-count=4, then stock LLVM
@@ -73,7 +74,10 @@ def candidate(tree, entry, kind, out, bindings):
         run(work, f'transform-{index}', [str(arg).replace('{input}', str(current)).replace(
             '{output}', str(output)) for arg in command])
         current = output
-    options = ['--aot-pool-namespace='+folder.name]
+    facts = work/'original-option-b.json'
+    run(work, 'original-facts', [str(tree/'compiler/bpf-codegen'), '--source-invariant-facts='+str(facts),
+                                 str(folder/'load.bc')])
+    options = ['--aot-pool-namespace='+folder.name, '--source-invariants-from='+str(facts)]
     if bindings:
         table = work/'bindings.csv'
         with table.open('w', newline='') as stream:

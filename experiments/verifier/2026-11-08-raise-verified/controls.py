@@ -12,13 +12,31 @@ def run(tree, output, private_prototypes=False, source_invariants=False):
     output.mkdir(parents=True, exist_ok=True)
     source = Path(__file__).with_suffix('.c')
     files, plan, commands = {}, [], []
-    for case in range(25 if source_invariants else 20 if private_prototypes else 17):
+    for case in range(26 if source_invariants else 20 if private_prototypes else 17):
         obj = output/f'case-{case}.o'
         entry = 'context_control_'+str(case)
         command = ['clang-18', '-target', 'bpf', '-O2', '-g', '-DCASE='+str(case),
                    '-Dcontext_control='+entry,
                    '-c', str(source), '-o', str(obj)]
-        if source_invariants and case >= 20 and case != 21:
+        if source_invariants and case == 25:
+            # A changed version takes its original's unchecked set by field
+            # path. The original (case 26, same names) tests task->fs before
+            # reading fs->users; this version reads it without the test, so
+            # that field stays nullable.
+            codegen = str(tree/'compiler/bpf-codegen')
+            original, facts = output/'case-25-original.ll', output/'case-25-original.json'
+            ir = output/f'case-{case}.ll'
+            for variant, path in ((26, original), (case, ir)):
+                step = ['clang-18', '-target', 'bpf', '-O2', '-g', '-DCASE='+str(variant),
+                        '-Dcontext_control='+entry, '-c', str(source), '-emit-llvm', '-S', '-o', str(path)]
+                commands.append(step)
+                subprocess.run(step, check=True)
+            for step in ([codegen, '--source-invariant-facts='+str(facts), str(original)],
+                         [codegen, '--source-invariants', str(ir), '-o', str(output/'case-25-self.o')]):
+                commands.append(step)
+                subprocess.run(step, check=True)
+            command = [codegen, '--source-invariants-from='+str(facts), str(ir), '-o', str(obj)]
+        elif source_invariants and case >= 20 and case != 21:
             ir = output/f'case-{case}.ll'
             command = command[:-2] + ['-emit-llvm', '-S', '-o', str(ir)]
             commands.append(command)
@@ -26,7 +44,20 @@ def run(tree, output, private_prototypes=False, source_invariants=False):
             command = [str(tree/'compiler/bpf-codegen'), '--source-invariants', str(ir), '-o', str(obj)]
         commands.append(command)
         subprocess.run(command, check=True)
-        if source_invariants and case >= 20 and case != 21:
+        if source_invariants and case == 25:
+            from tools.aot.elf import btf_types
+
+            def unchecked(path):
+                types = btf_types(path)
+                roots = {index for index, item in types.items() if item['kind'] == 12 and item['name'] == 'fs_users'}
+                return any(item['kind'] == 17 and item['target'] in roots and
+                           item['name'].startswith('source:unchecked:') and
+                           len(item['name'].split('|', 1)[1].split(',')) > 1 for item in types.values())
+            if not unchecked(output/'case-25-self.o'):
+                raise AssertionError('the version compiled as its own original lost its unchecked read')
+            if unchecked(obj):
+                raise AssertionError('a version promoted a read that its original tested')
+        elif source_invariants and case >= 20 and case != 21:
             from tools.aot.elf import btf_types
             types = btf_types(obj)
             roots = {index for index, item in types.items() if item['kind'] == 12 and item['name'] == entry}
@@ -68,7 +99,8 @@ def run(tree, output, private_prototypes=False, source_invariants=False):
         expected = ['prototype_pass' if status == 'verified' else status for status in expected]
         expected += ['rejected', 'prototype_pass', 'rejected']
     if source_invariants:
-        expected += ['rejected', 'verified', 'rejected', 'verified', 'rejected', 'rejected', 'rejected', 'verified']
+        expected += ['rejected', 'verified', 'rejected', 'verified', 'rejected', 'rejected', 'rejected', 'verified',
+                     'rejected']
     actual = [row['status'] for row in rows]
     (output/'receipt.json').write_text(json.dumps(dict(expected=expected, actual=actual), indent=2)+'\n')
     if actual != expected:
@@ -91,6 +123,8 @@ def run(tree, output, private_prototypes=False, source_invariants=False):
             raise AssertionError('unannotated field control lost its normal nullable barrier')
         if rows[22]['first_error_class'] != 'memory_bounds' or "invalid mem access 'scalar'" not in rows[23]['first_diagnostic']:
             raise AssertionError('source invariant weakened extent or scalar-address rules')
+        if rows[25]['first_error_class'] != 'pointer_provenance' or 'or_null' not in rows[25]['first_diagnostic']:
+            raise AssertionError("a version's unchecked read of a field its original tested verified")
     return rows
 
 

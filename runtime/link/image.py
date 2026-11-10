@@ -20,16 +20,19 @@ import zlib
 from tools.aot.frames import frames
 from tools.aot.outputs import point
 from .components import source_identity
-from .pipeline import emit, run, stage
+from .pipeline import codegen_flags, emit, run, stage
 
 
-def compile_trusted(entries, out, *, driver, codegen, packager=None, environment=None):
+def compile_trusted(entries, out, *, driver, codegen, packager=None, environment=None,
+                    codegen_options=()):
     with stage(out, 'compile'):
         return _compile_trusted(entries, out, driver=driver, codegen=codegen,
-                                packager=packager, environment=environment)
+                                packager=packager, environment=environment,
+                                codegen_options=codegen_options)
 
 
-def _compile_trusted(entries, out, *, driver, codegen, packager=None, environment=None):
+def _compile_trusted(entries, out, *, driver, codegen, packager=None, environment=None,
+                     codegen_options=()):
     """Package final compiler-produced component IR, then prepare its entries.
 
     Component discovery, source lowering and native import binding precede this
@@ -70,7 +73,8 @@ def _compile_trusted(entries, out, *, driver, codegen, packager=None, environmen
             run(out, f'component-{index}.{step}', command,
                 environment=environment)
         emit(out, load, obj, codegen=codegen, environment=environment,
-             name=f'component-{index}.codegen')
+             name=f'component-{index}.codegen',
+             flags=[*codegen_flags(), '-stack-size-section', *codegen_options] if codegen_options else None)
         for ordinal, entry in enumerate(group):
             record = {k: v for k, v in entry.items() if k not in ('ir', 'function', 'component')}
             record.update(object=str(obj), program=entry['function'], tier='auto')

@@ -36,50 +36,163 @@
 #include <cstdlib>
 #include "llvm/Support/MemoryBuffer.h"
 #include "llvm/ADT/DenseMap.h"
+#include "llvm/Support/JSON.h"
+#include <optional>
 
 namespace ebpfos {
 // Option B is a source precondition, not an unconditional pointer proof.
 // Transport actual unchecked memory-use coordinates, preserving executable IR.
 // Only source branch edges establish a prior NULL test; optimizer attributes
 // and nominal parameter types cannot seed this inference.
-inline unsigned describeSourceInvariantDereferences(llvm::Module &module) {
+inline llvm::Value *sourceInvariantBase(llvm::Value *pointer) {
+  using namespace llvm;
+  Value *base=pointer;SmallPtrSet<Value *,16> seen;
+  while(seen.insert(base).second) {
+    Value *next=getUnderlyingObject(base);
+    if(auto *intrinsic=dyn_cast<IntrinsicInst>(next))
+      if(intrinsic->getIntrinsicID()==Intrinsic::bpf_passthrough)
+        next=intrinsic->getArgOperand(1);
+    if(next==base)break;
+    base=next;
+  }
+  return base;
+}
+
+// A dereferenced pointer's field path: how the function obtains it,
+// independent of source coordinates. "argN" is parameter N, "@name" a
+// global, "call:name" a direct call's result, "PATH.OFFSET" a pointer
+// loaded at a constant byte offset from PATH, "{PATH|PATH}" a merge. A
+// pointer reached any other way, or through a cycle, has no path.
+inline std::optional<std::string> sourceFieldPath(llvm::Value *value, unsigned depth,
+                                                  llvm::SmallPtrSetImpl<llvm::Value *> &active) {
+  using namespace llvm;
+  value=sourceInvariantBase(value);
+  if(auto *argument=dyn_cast<Argument>(value))return "arg"+std::to_string(argument->getArgNo());
+  if(auto *global=dyn_cast<GlobalVariable>(value))return "@"+global->getName().str();
+  if(depth>8 || !active.insert(value).second)return std::nullopt;
+  std::optional<std::string> path;
+  if(auto *load=dyn_cast<LoadInst>(value)) {
+    const DataLayout &layout=load->getModule()->getDataLayout();
+    Value *address=load->getPointerOperand();
+    APInt total(layout.getIndexTypeSizeInBits(address->getType()),0);
+    std::string relocated;
+    for(;;) {
+      APInt offset(total.getBitWidth(),0);
+      address=address->stripAndAccumulateConstantOffsets(layout,offset,true);
+      total+=offset;
+      if(auto *intrinsic=dyn_cast<IntrinsicInst>(address);
+         intrinsic && intrinsic->getIntrinsicID()==Intrinsic::bpf_passthrough) {
+        address=intrinsic->getArgOperand(1);continue;
+      }
+      // A BPF CO-RE field access adds a load of a relocation global whose
+      // name spells the type and its field path.
+      if(auto *gep=dyn_cast<GEPOperator>(address);gep && gep->getNumIndices()==1)
+        if(auto *index=dyn_cast<LoadInst>(gep->idx_begin()->get()))
+          if(auto *global=dyn_cast<GlobalVariable>(index->getPointerOperand());
+             global && global->getName().starts_with("llvm.")) {
+            relocated+="["+global->getName().str()+"]";
+            address=gep->getPointerOperand();continue;
+          }
+      break;
+    }
+    if(isa<Argument>(address) || isa<GlobalVariable>(address) || isa<LoadInst>(address) ||
+       isa<CallBase>(address) || isa<PHINode>(address) || isa<SelectInst>(address))
+      if(auto parent=sourceFieldPath(address,depth+1,active))
+        path=*parent+"."+std::to_string(total.getSExtValue())+relocated;
+  } else if(auto *call=dyn_cast<CallBase>(value)) {
+    if(auto *callee=call->getCalledFunction())path="call:"+callee->getName().str();
+  } else if(isa<PHINode>(value) || isa<SelectInst>(value)) {
+    std::set<std::string> merged;bool known=true;
+    auto add=[&](Value *incoming) {
+      auto part=sourceFieldPath(incoming,depth+1,active);
+      if(part)merged.insert(*part);else known=false;
+    };
+    if(auto *phi=dyn_cast<PHINode>(value))for(Value *incoming:phi->incoming_values())add(incoming);
+    else {add(cast<SelectInst>(value)->getTrueValue());add(cast<SelectInst>(value)->getFalseValue());}
+    if(known && !merged.empty()) {
+      std::string text="{";
+      for(auto &part:merged)text+=(text.size()>1?"|":"")+part;
+      path=text+"}";
+    }
+  }
+  active.erase(value);
+  return path;
+}
+
+// Visit every load, store and atomic of FUNCTION whose pointer the source
+// dereferences without a dominating NULL test, with its base pointer.
+template<typename Visit>
+inline void forEachUncheckedSourceUse(llvm::Function &function, Visit &&visit) {
+  using namespace llvm;
+  DominatorTree dominance(function);
+  for(Instruction &instruction:instructions(function)) {
+    Value *pointer=nullptr;
+    if(auto *load=dyn_cast<LoadInst>(&instruction))pointer=load->getPointerOperand();
+    else if(auto *store=dyn_cast<StoreInst>(&instruction))pointer=store->getPointerOperand();
+    else if(auto *atomic=dyn_cast<AtomicRMWInst>(&instruction))pointer=atomic->getPointerOperand();
+    else if(auto *atomic=dyn_cast<AtomicCmpXchgInst>(&instruction))pointer=atomic->getPointerOperand();
+    auto location=instruction.getDebugLoc();
+    if(!pointer || !location || !location.getLine() || pointer->getType()->getPointerAddressSpace())continue;
+    Value *base=sourceInvariantBase(pointer);
+    if(isa<AllocaInst>(base) || isa<GlobalVariable>(base) || isa<ConstantPointerNull>(base) ||
+        image_nonnull_detail::sourceNonnullByBranch(base,instruction,dominance))continue;
+    visit(instruction,base);
+  }
+}
+
+// The unmodified image's facts: each function's unchecked field paths.
+using SourceInvariantFacts=std::map<std::string,std::set<std::string>>;
+
+inline SourceInvariantFacts sourceInvariantFacts(llvm::Module &module) {
+  SourceInvariantFacts facts;
+  for(llvm::Function &function:module) {
+    if(function.isDeclaration() || !function.getSubprogram())continue;
+    auto &paths=facts[function.getName().str()];
+    forEachUncheckedSourceUse(function,[&](llvm::Instruction &,llvm::Value *base) {
+      llvm::SmallPtrSet<llvm::Value *,16> active;
+      if(auto path=sourceFieldPath(base,0,active))paths.insert(*path);
+    });
+  }
+  return facts;
+}
+
+// ORIGINAL is null for a module compiled from the unmodified image: its own
+// unchecked uses are the source's. A changed version passes the original
+// functions' facts: a use is tagged only when its function has an original
+// and its base's field path is unchecked there; every other dereference
+// stays nullable, as before option B.
+inline unsigned describeSourceInvariantDereferences(llvm::Module &module,
+                                                    const SourceInvariantFacts *original=nullptr) {
   using namespace llvm;
   SmallPtrSet<Argument *,32> arguments;
   unsigned sites=0;
   for(Function &function:module) {
     if(function.isDeclaration() || !function.getSubprogram())continue;
-    DominatorTree dominance(function);
+    const std::set<std::string> *allowed=nullptr;
+    if(original) {
+      auto found=original->find(function.getName().str());
+      if(found==original->end())continue;
+      allowed=&found->second;
+    }
     std::map<std::string,std::set<uint32_t>> positions;
-    for(Instruction &instruction:instructions(function)) {
-      Value *pointer=nullptr;
-      if(auto *load=dyn_cast<LoadInst>(&instruction))pointer=load->getPointerOperand();
-      else if(auto *store=dyn_cast<StoreInst>(&instruction))pointer=store->getPointerOperand();
-      else if(auto *atomic=dyn_cast<AtomicRMWInst>(&instruction))pointer=atomic->getPointerOperand();
-      else if(auto *atomic=dyn_cast<AtomicCmpXchgInst>(&instruction))pointer=atomic->getPointerOperand();
-      auto location=instruction.getDebugLoc();
-      if(!pointer || !location || !location.getLine() || pointer->getType()->getPointerAddressSpace())continue;
-      Value *base=pointer;SmallPtrSet<Value *,16> seen;
-      while(seen.insert(base).second) {
-        Value *next=getUnderlyingObject(base);
-        if(auto *intrinsic=dyn_cast<IntrinsicInst>(next))
-          if(intrinsic->getIntrinsicID()==Intrinsic::bpf_passthrough)
-            next=intrinsic->getArgOperand(1);
-        if(next==base)break;
-        base=next;
+    forEachUncheckedSourceUse(function,[&](Instruction &instruction,Value *base) {
+      if(allowed) {
+        SmallPtrSet<Value *,16> active;
+        auto path=sourceFieldPath(base,0,active);
+        if(!path || !allowed->count(*path))return;
       }
-      if(isa<AllocaInst>(base) || isa<GlobalVariable>(base) || isa<ConstantPointerNull>(base) ||
-          image_nonnull_detail::sourceNonnullByBranch(base,instruction,dominance))continue;
+      auto location=instruction.getDebugLoc();
       // Match BTFDebug::constructLineInfo/populateFileContent exactly.
       auto *sourceScope=location->getScope()->getSubprogram();
-      auto *file=sourceScope ? sourceScope->getFile():nullptr;if(!file)continue;
+      auto *file=sourceScope ? sourceScope->getFile():nullptr;if(!file)return;
       std::string path=file->getFilename().str();
       if(!file->getFilename().starts_with("/") && !file->getDirectory().empty())
         path=file->getDirectory().str()+"/"+path;
-      if(path.empty() || path.find('|')!=std::string::npos || path.find(';')!=std::string::npos)continue;
+      if(path.empty() || path.find('|')!=std::string::npos || path.find(';')!=std::string::npos)return;
       uint32_t coordinate=(location.getLine()<<10)|(location.getCol()&1023);
       sites+=positions[path].insert(coordinate).second;
       if(auto *argument=dyn_cast<Argument>(base))arguments.insert(argument);
-    }
+    });
     if(positions.empty())continue;
     std::string condition="source:unchecked:";
     for(auto &[file,coordinates]:positions) {
@@ -97,6 +210,35 @@ inline unsigned describeSourceInvariantDereferences(llvm::Module &module) {
   });
   if(sites || described)errs()<<"SOURCE_INVARIANTS sites="<<sites<<" arg_nonnull="<<described<<'\n';
   return sites;
+}
+
+inline bool writeSourceInvariantFacts(const SourceInvariantFacts &facts, llvm::StringRef path) {
+  using namespace llvm;
+  json::Object functions;
+  for(auto &[name,paths]:facts) {
+    json::Array list;for(auto &path:paths)list.push_back(path);
+    functions[name]=std::move(list);
+  }
+  std::error_code error;raw_fd_ostream output(path,error,sys::fs::OF_Text);
+  if(error){errs()<<"cannot write option B facts: "<<error.message()<<'\n';return false;}
+  output<<json::Value(json::Object{{"functions",std::move(functions)}})<<'\n';
+  return !output.has_error();
+}
+
+inline std::optional<SourceInvariantFacts> readSourceInvariantFacts(llvm::StringRef path) {
+  using namespace llvm;
+  auto buffer=MemoryBuffer::getFile(path);
+  if(!buffer){errs()<<"cannot read option B facts: "<<buffer.getError().message()<<'\n';return std::nullopt;}
+  auto parsed=json::parse((*buffer)->getBuffer());
+  if(!parsed){errs()<<"invalid option B facts: "<<toString(parsed.takeError())<<'\n';return std::nullopt;}
+  auto *functions=parsed->getAsObject() ? parsed->getAsObject()->getObject("functions") : nullptr;
+  if(!functions){errs()<<"option B facts name no functions\n";return std::nullopt;}
+  SourceInvariantFacts facts;
+  for(auto &[name,value]:*functions) {
+    auto &paths=facts[name.str()];
+    if(auto *list=value.getAsArray())for(auto &path:*list)if(auto text=path.getAsString())paths.insert(text->str());
+  }
+  return facts;
 }
 
 } // namespace ebpfos
@@ -165,12 +307,15 @@ int main(int argc,char **argv) {
   return 0;
  }
  StringRef input,outputPath,cpu="v4",stackLimit="32768",operationBindings,poolNamespace,typeBtf;
+ StringRef sourceFactsIn,sourceFactsOut;
  bool stackSizes=false,sourceInvariants=false;
  for(int i=1;i<argc;++i) {
   StringRef argument=argv[i];
   if(argument=="-mtriple=bpf" || argument=="-filetype=obj")continue;
   if(argument=="-stack-size-section"){stackSizes=true;continue;}
   if(argument=="--source-invariants"){sourceInvariants=true;continue;}
+  if(argument.consume_front("--source-invariants-from=")){sourceFactsIn=argument;continue;}
+  if(argument.consume_front("--source-invariant-facts=")){sourceFactsOut=argument;continue;}
   if(argument.consume_front("-mcpu=")){cpu=argument;continue;}
   if(argument.consume_front("--type-btf=")){typeBtf=argument;continue;}
   if(argument.consume_front("--aot-pool-namespace=")){poolNamespace=argument;continue;}
@@ -182,8 +327,9 @@ int main(int argc,char **argv) {
   if(!argument.starts_with("-") && input.empty()){input=argument;continue;}
   errs()<<"unsupported codegen argument: "<<argv[i]<<'\n';return InvocationFailure;
  }
- if(input.empty() || outputPath.empty() || (cpu!="v3" && cpu!="v4")) {
-  errs()<<"usage: bpf-codegen [-mtriple=bpf] [-mcpu=v3|v4] [-filetype=obj] [--bpf-stack-size=BYTES] [--source-invariants] [--koperation-bindings=CSV] [--aot-pool-namespace=NAME] INPUT.bc -o OUTPUT.o\n";return InvocationFailure;
+ if(input.empty() || (outputPath.empty() && sourceFactsOut.empty()) || (cpu!="v3" && cpu!="v4") ||
+    (sourceInvariants && !sourceFactsIn.empty())) {
+  errs()<<"usage: bpf-codegen [-mtriple=bpf] [-mcpu=v3|v4] [-filetype=obj] [--bpf-stack-size=BYTES] [--source-invariants | --source-invariants-from=FACTS.json] [--source-invariant-facts=FACTS.json] [--koperation-bindings=CSV] [--aot-pool-namespace=NAME] INPUT.bc [-o OUTPUT.o]\n";return InvocationFailure;
  }
  LLVMInitializeBPFTargetInfo();LLVMInitializeBPFTarget();LLVMInitializeBPFTargetMC();
  LLVMInitializeBPFAsmPrinter();LLVMInitializeBPFAsmParser();
@@ -232,9 +378,21 @@ int main(int argc,char **argv) {
  ebpfos::describeReadonlyRecordResults(*module);
  ebpfos::describeKernelGlobalWrites(*module);
  // Option B holds for the unmodified image only: a module compiled from
- // its units passes --source-invariants. A changed version is compiled
- // without it, and its pointers stay nullable as before option B.
+ // its units passes --source-invariants. A changed version passes the
+ // original functions' facts (--source-invariants-from) and keeps only the
+ // dereferences unchecked there, matched by field path; without either,
+ // its pointers stay nullable as before option B. --source-invariant-facts
+ // writes this module's facts, for a module of the unmodified image.
+ if(!sourceFactsOut.empty() &&
+    !ebpfos::writeSourceInvariantFacts(ebpfos::sourceInvariantFacts(*module),sourceFactsOut))
+  return OutputFailure;
+ if(outputPath.empty())return 0;
  if(sourceInvariants)ebpfos::describeSourceInvariantDereferences(*module);
+ else if(!sourceFactsIn.empty()) {
+  auto facts=ebpfos::readSourceInvariantFacts(sourceFactsIn);
+  if(!facts)return InputFailure;
+  ebpfos::describeSourceInvariantDereferences(*module,&*facts);
+ }
  ebpfos::materializeBooleanResults(*module);
  std::error_code ec;raw_fd_ostream output(outputPath,ec,sys::fs::OF_None);
  if(ec){errs()<<ec.message()<<'\n';return OutputFailure;}
