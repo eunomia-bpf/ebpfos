@@ -18,9 +18,10 @@ data was wrong in its reason: `os-20261110` was not an outlier that happened
 to be low, and `os2-20261110` is the cohort that ran in a different state. The pooled median
 returned to 1.0512, the value the first cohort alone gave.
 
-## The spread is a state, not noise around a mean
+## The spread is a state of the machine
 
-Every pair's stock cell is a flat 164 to 165 ms. The compiled arms are not:
+Every pair's stock cell is 164 to 165 ms except one, and the compiled arms'
+cells cluster the same way, which is what first looked like an image effect.
 
 | Arm, fifteen boots | Median | Min | Max | Spread |
 |---|---:|---:|---:|---:|
@@ -28,13 +29,10 @@ Every pair's stock cell is a flat 164 to 165 ms. The compiled arms are not:
 | Generic | 181.8 ms | 181.1 | 196.3 | 8.4% |
 | Specialized | 174.1 ms | 172.3 | 188.8 | 9.5% |
 
-The compiled arms run in two states about 8 to 9% apart and nothing in
-between: generic at 181 or 196 ms, specialized at 172 or 188 ms. Both cohorts
-that mix states show it (`os-20261110` has specialized at 188, 188, 173, 172,
-172 across its cycles; `os3-20261110` mostly fast with one 188). The
-specialized arm's slow state is 187.8 ms median and its fast state 172.5 ms,
-a ratio of 1.0887 between states of the same binary; generic shows the same
-structure at 196.3 and 181.8.
+After publication the compiled arms do not move smoothly: generic sits at 181
+or 196 ms and specialized at 172 or 188 ms, two values with nothing between,
+and one boot's cycles land in both. That is the same split the stock cells
+show when a boot is slow, and the next section shows it is the boot's.
 
 Process CPU time shows no such split: 1.1250 [1.0000, 1.2000] over the same
 fifteen pairs, per-cohort medians 1.1333, 1.1333 and 1.0625, monotone rather
@@ -48,11 +46,16 @@ which state its boots reach. The honest statement is **1.0512 pooled, with
 individual pairs from 1.0151 to 1.1446**, and that the upper end is the slow
 state rather than host noise.
 
-What causes the two states was not found. Both arms of the compiled image
-show it and stock does not, so it is a property of the compiled image's
-execution, not of this lane's harness; the earlier per-cohort reports
-mentioning "shared-host spread" are describing this effect without naming it.
-Finding it needs a per-boot record the current boots do not keep.
+The state belongs to the boot, not to the image, and each boot carries its
+own probe of it: every compiled boot runs the same workload *before*
+publication, when the Native body is still in place. Grouped by that probe,
+the two values 164.5 and 185.1 ms appear in all three arms, including stock,
+which loads no compiled body at all; and a boot whose pre-publication stage
+is fast measures 173.4 ms after publication against 187.7 ms when it is slow.
+So the states are the machine's, and the ratio, being paired within a boot,
+already divides them out. [modes.md](modes.md) has the tables. What changes
+the machine's state was not found; the boots record neither the guest's
+vCPU-to-host-CPU mapping nor the host's load.
 
 ## What the number is and is not
 
