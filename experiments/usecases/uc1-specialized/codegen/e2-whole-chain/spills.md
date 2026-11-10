@@ -47,8 +47,9 @@ The image's ~5% is now fully traced without an unexplained link:
 1. Each replaced entry pays four `pt_regs` window checks, 2.7 ns of the read
    path's 18.8 ns gap (`cost-analysis.md`).
 2. The bodies themselves pay register spills the x86 build avoids, because BPF
-   has fewer registers; in the read chain that is 76 extra stores with 45 in
-   `filemap_read` (`bodygrowth.md`, `frames.md`).
+   has fewer registers; on the chain the compiler's own reachability record
+   names, that is 26 extra stores, led by `vfs_read` with 14
+   ([chain-members.md](chain-members.md)).
 3. Fork additionally pays address formation, 53 RIP-relative operands becoming
    0 and 2 address-then-load sites becoming 49 (`bodygrowth.md`).
 4. Not the frame pointer (`frames.md`) and not the optimization level

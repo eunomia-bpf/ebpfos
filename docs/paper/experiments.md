@@ -59,8 +59,9 @@ The gap is attributed, at instruction level, in the same directory:
 - four `pt_regs` window checks per replaced entry, 2.7 ns of the read path's
   18.8 ns gap (`cost-analysis.md`);
 - BPF register spilling, since the backend has eleven registers against
-  x86-64's sixteen: 76 extra stack stores in the read chain, 45 in
-  `filemap_read` (`spills.md`);
+  x86-64's sixteen: 26 extra stack stores across the chain the entry's own
+  source-origin record names, 14 of them in `vfs_read`
+  (`chain-members.md`, `spills.md`);
 - for fork additionally address formation, 53 RIP-relative operands becoming 0
   (`bodygrowth.md`).
 

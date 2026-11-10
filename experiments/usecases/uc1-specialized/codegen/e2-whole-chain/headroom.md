@@ -42,8 +42,8 @@ already compiled from the same source at the same level.
 Given an 8.2 ns transform gain and a 7.6 ns total cost, a package that paid
 less per call would cross. Two ways, both arithmetic rather than measured:
 
-- a shorter inlined chain, since 45 of the read chain's 76 extra spills sit in
-  `filemap_read` alone (`spills.md`);
+- a shorter inlined chain: the chain's own spills are 26, and 14 of them are
+  `vfs_read` alone ([chain-members.md](chain-members.md));
 - fewer calls through the replaced path per unit of work, which this workload
   cannot show because every operation is one `pread`.
 

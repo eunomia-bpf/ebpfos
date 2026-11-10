@@ -32,8 +32,12 @@ Native drops it, and both bodies keep one in `filemap_read`.
 
 ## Why that is not the 10%
 
-`filemap_read` carries 45 of the read chain's 76 extra frame stores and grows
-102 instructions, and it has a frame pointer on both sides. `vfs_read` and
+`filemap_read` carries 45 of the 76 extra frame stores counted over a
+seven-function list, and it has a frame pointer on both sides. Note that
+`filemap_read` turns out not to be on the chain at all
+([chain-members.md](chain-members.md)); the argument below does not depend on
+that, because its point is that a function with a frame pointer on both sides
+still gained 45 stores. `vfs_read` and
 `__x64_sys_pread64` gain the frame pointer but record **zero** frame stores.
 So the extra stores are not caused by the frame pointer; they are caused by
 how the two bodies allocate registers.
@@ -53,7 +57,7 @@ x86-64's sixteen.
 ## What this corrects
 
 - `bodygrowth.md` said the read path's growth "is the stack" and named frame
-  pointers as the cause. The stack traffic is real (76 extra stores) but the
+  pointers as the cause. The stack traffic is real (26 extra stores on the actual chain) but the
   frame pointer is not what produces it; the functions that gain a frame
   pointer have no frame stores at all.
 - The fork chain's growth *is* the address form (53 to 0 RIP-relative
