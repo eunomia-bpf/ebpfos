@@ -8,4 +8,4 @@ forced-inline-development,LLVM-optimization,cancelled,15,results/uc1-specialized
 source-compile,lowering,cancelled,143,results/uc1-specialized/codegen/e2-source-compile.log,Stopped at low node memory; not compiler refusal
 source-compile-resume,setup,failed,1,results/uc1-specialized/codegen/e2-source-compile-resume.log,Missing source-control.so in retained profile; no BPF emission or admission
 matched-pread-chain,normal-admission,rejected,,admission.csv,Normal verifier refuses unreachable insn; trusted tier admitted and published
-matched-pread-chain,workload-performance,measured,0,headline.md and pooled-elapsed.json,Specialized/matched stock 1.1053 [1.0159,1.1446] elapsed over ten pooled pairs (1.0512 and 1.1393 by cohort); stock faster in 10/10
+matched-pread-chain,workload-performance,measured,0,headline.md and pooled-elapsed.json,Specialized/matched stock 1.0512 [1.0151,1.1446] elapsed over fifteen pooled pairs in three cohorts; stock faster in 15/15

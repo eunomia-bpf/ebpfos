@@ -15,8 +15,8 @@ file, against unmodified stock Linux built from the same configuration.
 **It does not beat 1.0.** In this cohort, five alternating boots, the
 specialized chain over matched stock is 1.0512 in elapsed time, range
 [1.0487, 1.1446], stock faster in all five pairs. A second independent
-cohort of the same command measured 1.1393, so the ten-pair pooled figure
-is **1.1053 [1.0159, 1.1446]**; [headline.md](headline.md) carries it as
+cohort of the same command measured 1.1393 and a third 1.0476, so the pooled figure
+is **1.0512 [1.0151, 1.1446]** over three cohorts; [headline.md](headline.md) carries it as
 the number to quote. This file keeps the within-cohort comparisons the
 pools do not cover: specialized against its own generic arm and against
 the same boot before publication. On process CPU
