@@ -925,3 +925,29 @@ lines changed, both executed under witness**) and would differ in *value* only
 on a run queue whose weighted sum overflowed. The component is a correct
 demonstration of the composition mechanism and, for this workload, not a
 demonstration of a different scheduling decision.
+
+### A splice defect found by inspection, and what it changed
+
+Reviewing the built files against the claim turned up a real defect in the
+splice: when a function sits at the very top of its release file there is no
+preceding statement or brace, so the span began at byte 0 and copied a licence
+header, comments and includes into the middle of the image's function. The
+`inet_ehashfn` (v6.12) candidate was built that way and still compiled, so the
+"one definition changed" check passed it — the check counted changed lines, and
+glue is a changed line.
+
+Two fixes, both in `alternate.py`, and both are structural:
+
+1. the span starts at the definition's own text (the last blank line before
+   the declarator) rather than at byte 0;
+2. the span starts at the newline itself, so the blank separator survives and
+   the spliced text is not glued to the closing brace above it.
+
+The 19 versions were then rebuilt and every one checked for glue (a changed
+line whose first character is not whitespace, a comment marker or a brace).
+One line matched and is correct: `kernfs_name_hash`'s new declaration begins
+at column 0 with `static`.
+
+This is recorded because it is the failure mode that would have invalidated
+the affected version silently: the code would have run and the difference
+would have been real, but a different difference than the release's.
