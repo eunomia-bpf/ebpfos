@@ -363,6 +363,7 @@ def test_export_cli_forwards_inputs_to_shared_guest_transport(tmp_path, monkeypa
     assert [row['status'] for row in rows] == ['verified','rejected','incomplete','load_infrastructure','incomplete']
     assert rows[1]['first_error_class'] == 'pointer_provenance'
     assert rows[0]['caller_context_calls'] is None
+    assert rows[0]['source_invariant_metadata'] is False
     assert rows[2]['log_truncated'] and rows[4]['body_count_source'] == 'prepared_elf'
     assert not (tmp_path/'out/manifest.json').exists()
     baseline = tmp_path/'baseline.json'

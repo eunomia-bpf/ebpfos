@@ -1811,7 +1811,7 @@ Each row names an existing source module. Search the job, data type, pass name o
 | Provide bit count fixture implementation; entry points `clz32_zero`, `ctz32_zero`, `clz64_zero`. | [bit_count_fixture.c](../tools/componentizer/whole_kernel/bit_count_fixture.c) |
 | Provide bit count fixture compiler interfaces; entry points `clz32_zero`, `ctz32_zero`, `clz64_zero`. | [bit_count_fixture.h](../tools/componentizer/whole_kernel/bit_count_fixture.h) |
 | Provide bit count program implementation; entry points `bit_counts`. | [bit_count_program.c](../tools/componentizer/whole_kernel/bit_count_program.c) |
-| Resolve image-dependent operation IDs on the retained LLVM calls. The | [bpf_codegen.cpp](../tools/componentizer/whole_kernel/bpf_codegen.cpp) |
+| Resolve image-dependent operation IDs on the retained LLVM calls. The; emits source-use invariants and stock nonnull argument annotations. | [bpf_codegen.cpp](../tools/componentizer/whole_kernel/bpf_codegen.cpp) |
 | Pack isolated four-byte BPF scalar spills after wide frame objects. | [bpf_spill_layout.h](../tools/componentizer/whole_kernel/bpf_spill_layout.h) |
 | Measurement names distinguish LTO functions whose source debug names collide. | [btf_function_names.h](../tools/componentizer/whole_kernel/btf_function_names.h) |
 | Provide build native backend implementation. | [build-native-backend.sh](../tools/componentizer/whole_kernel/build-native-backend.sh) |

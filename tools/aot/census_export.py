@@ -277,7 +277,7 @@ def target_function_rows(rows, baseline):
                 tier='verified' if accepted else tiers or 'unobserved',
                 tier_source='normal census' if accepted else 'retained export' if tiers else 'unobserved',
                 export_tier=tiers, census_status=row['status'],
-                **{key: row.get(key, '') for key in ('object', 'program', 'bodies', 'native_sequence', 'first_error_class')},
+                **{key: row.get(key, '') for key in ('object', 'program', 'bodies', 'native_sequence', 'source_invariant_metadata', 'first_error_class')},
                 first_diagnostic='' if accepted else row.get('first_diagnostic', 'absent from prepared entry programs')))
     return result
 
@@ -321,13 +321,16 @@ def summarize_verification(output, rows, previous=None, baseline_manifest=None):
     target_names = {row['function'] for row in targets}
     write_csv('target-functions.csv', targets,
               ['function', 'tier', 'tier_source', 'export_tier', 'census_status', 'object',
-               'program', 'bodies', 'native_sequence', 'first_error_class', 'first_diagnostic'])
+               'program', 'bodies', 'native_sequence', 'source_invariant_metadata', 'first_error_class', 'first_diagnostic'])
     by_function = {row['function']: row for row in rows}
     baseline_regressions = [dict(function=name, current_status=by_function.get(name, {}).get('status', 'absent'))
                             for name in prior_verified if by_function.get(name, {}).get('status') != 'verified']
     summary = dict(verified_target_functions=len({row['function'] for row in accepted if row['function'] in target_names}),
                    target_functions=len(target_names), entry_programs=len(rows),
                    bodies=sum(row['bodies'] for row in rows), bodies_note='includes private subprogram copies',
+                   source_invariant_metadata_entries=sum(bool(row.get('source_invariant_metadata')) for row in rows),
+                   source_invariant_metadata_verified_entries=sum(bool(row.get('source_invariant_metadata')) for row in accepted),
+                   source_invariant_guarantee='option B is conditional on declared source-use invariants; metadata presence is not a visited-use count',
                    code_bytes=code, missing_exported_objects=missing_code,
                    code_definition='retained AOT x86 ELF executable sections; entry bodies and all copies separately',
                    verified_entry_programs=len(accepted), verified_bodies=sum(row['bodies'] for row in accepted),

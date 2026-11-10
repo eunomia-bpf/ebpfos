@@ -288,6 +288,7 @@ def collect_verification(raw, output, files):
                          diagnostic_scope=load.get('diagnostic_scope') or 'normal',
                          prototype_functions=int(load.get('prototype_functions') or 0),
                          prototype_entry_changed=load.get('prototype_entry_changed') == '1',
+                         source_invariant_metadata=any(section.name == '.BTF' and b'source:unchecked:' in section.data for section in image.sections),
                          native_sequence=bool(markers), load_error=error,
                          # Successful level-4 proof logs are reset by the kernel.
                          # Their absent call trace is unknown, never a zero count.

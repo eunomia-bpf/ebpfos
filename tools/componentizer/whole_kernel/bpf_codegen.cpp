@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #include "bpf_spill_layout.h"
 #include "../idioms/image_nonnull_contracts.h"
+#include "../debug_linkage.h"
+#include "llvm/IR/IntrinsicsBPF.h"
+#include <map>
+#include <set>
 #include "native_sequence_inputs.h"
 #include "native_scalar_results.h"
 #include "native_context_alignment.h"
@@ -32,6 +36,70 @@
 #include <cstdlib>
 #include "llvm/Support/MemoryBuffer.h"
 #include "llvm/ADT/DenseMap.h"
+
+namespace ebpfos {
+// Option B is a source precondition, not an unconditional pointer proof.
+// Transport actual unchecked memory-use coordinates, preserving executable IR.
+// Only source branch edges establish a prior NULL test; optimizer attributes
+// and nominal parameter types cannot seed this inference.
+inline unsigned describeSourceInvariantDereferences(llvm::Module &module) {
+  using namespace llvm;
+  SmallPtrSet<Argument *,32> arguments;
+  unsigned sites=0;
+  for(Function &function:module) {
+    if(function.isDeclaration() || !function.getSubprogram())continue;
+    DominatorTree dominance(function);
+    std::map<std::string,std::set<uint32_t>> positions;
+    for(Instruction &instruction:instructions(function)) {
+      Value *pointer=nullptr;
+      if(auto *load=dyn_cast<LoadInst>(&instruction))pointer=load->getPointerOperand();
+      else if(auto *store=dyn_cast<StoreInst>(&instruction))pointer=store->getPointerOperand();
+      else if(auto *atomic=dyn_cast<AtomicRMWInst>(&instruction))pointer=atomic->getPointerOperand();
+      else if(auto *atomic=dyn_cast<AtomicCmpXchgInst>(&instruction))pointer=atomic->getPointerOperand();
+      auto location=instruction.getDebugLoc();
+      if(!pointer || !location || !location.getLine() || pointer->getType()->getPointerAddressSpace())continue;
+      Value *base=pointer;SmallPtrSet<Value *,16> seen;
+      while(seen.insert(base).second) {
+        Value *next=getUnderlyingObject(base);
+        if(auto *intrinsic=dyn_cast<IntrinsicInst>(next))
+          if(intrinsic->getIntrinsicID()==Intrinsic::bpf_passthrough)
+            next=intrinsic->getArgOperand(1);
+        if(next==base)break;
+        base=next;
+      }
+      if(isa<AllocaInst>(base) || isa<GlobalVariable>(base) || isa<ConstantPointerNull>(base) ||
+          image_nonnull_detail::sourceNonnullByBranch(base,instruction,dominance))continue;
+      // Match BTFDebug::constructLineInfo/populateFileContent exactly.
+      auto *sourceScope=location->getScope()->getSubprogram();
+      auto *file=sourceScope ? sourceScope->getFile():nullptr;if(!file)continue;
+      std::string path=file->getFilename().str();
+      if(!file->getFilename().starts_with("/") && !file->getDirectory().empty())
+        path=file->getDirectory().str()+"/"+path;
+      if(path.empty() || path.find('|')!=std::string::npos || path.find(';')!=std::string::npos)continue;
+      uint32_t coordinate=(location.getLine()<<10)|(location.getCol()&1023);
+      sites+=positions[path].insert(coordinate).second;
+      if(auto *argument=dyn_cast<Argument>(base))arguments.insert(argument);
+    }
+    if(positions.empty())continue;
+    std::string condition="source:unchecked:";
+    for(auto &[file,coordinates]:positions) {
+      if(condition.back()!=':')condition+=';';
+      condition+=file+'|';bool first=true;
+      for(uint32_t coordinate:coordinates) {
+        if(!first)condition+=',';first=false;condition+=std::to_string(coordinate);
+      }
+    }
+    declareDebugTags(function,"btf_decl_tag",{condition});
+    scope::record(function,"B");
+  }
+  unsigned described=describeNonnullArguments(module,true,[&](Argument &argument) {
+    return arguments.contains(&argument);
+  });
+  if(sites || described)errs()<<"SOURCE_INVARIANTS sites="<<sites<<" arg_nonnull="<<described<<'\n';
+  return sites;
+}
+
+} // namespace ebpfos
 
 // Resolve image-dependent operation IDs on the retained LLVM calls. The
 // shared emitter owns their encoding; no emitted BPF instruction is edited.
@@ -162,6 +230,7 @@ int main(int argc,char **argv) {
  ebpfos::describeArgumentResults(*module);
  ebpfos::describeReadonlyRecordResults(*module);
  ebpfos::describeKernelGlobalWrites(*module);
+ ebpfos::describeSourceInvariantDereferences(*module);
  ebpfos::materializeBooleanResults(*module);
  std::error_code ec;raw_fd_ostream output(outputPath,ec,sys::fs::OF_None);
  if(ec){errs()<<ec.message()<<'\n';return OutputFailure;}

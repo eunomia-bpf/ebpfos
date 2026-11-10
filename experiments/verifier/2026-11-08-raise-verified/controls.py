@@ -8,18 +8,44 @@ from types import SimpleNamespace
 from tools.aot.export import export_units, collect_verification
 
 
-def run(tree, output, private_prototypes=False):
+def run(tree, output, private_prototypes=False, source_invariants=False):
     output.mkdir(parents=True, exist_ok=True)
     source = Path(__file__).with_suffix('.c')
     files, plan, commands = {}, [], []
-    for case in range(20 if private_prototypes else 17):
+    for case in range(25 if source_invariants else 20 if private_prototypes else 17):
         obj = output/f'case-{case}.o'
         entry = 'context_control_'+str(case)
         command = ['clang-18', '-target', 'bpf', '-O2', '-g', '-DCASE='+str(case),
                    '-Dcontext_control='+entry,
                    '-c', str(source), '-o', str(obj)]
+        if source_invariants and case >= 20 and case != 21:
+            ir = output/f'case-{case}.ll'
+            command = command[:-2] + ['-emit-llvm', '-S', '-o', str(ir)]
+            commands.append(command)
+            subprocess.run(command, check=True)
+            command = [str(tree/'compiler/bpf-codegen'), str(ir), '-o', str(obj)]
         commands.append(command)
         subprocess.run(command, check=True)
+        if source_invariants and case >= 20 and case != 21:
+            from tools.aot.elf import btf_types
+            types = btf_types(obj)
+            roots = {index for index, item in types.items() if item['kind'] == 12 and item['name'] == entry}
+            if not any(item['kind'] == 17 and item['target'] in roots and
+                       item['name'].startswith('source:unchecked:') for item in types.values()):
+                raise AssertionError('production compiler omitted the source-use condition')
+            if not any(item['kind'] == 17 and item['name'] == 'arg:nonnull' for item in types.values()):
+                raise AssertionError('production compiler emitted no source-derived arg:nonnull')
+            if case == 24:
+                import re
+                text = ir.read_text()
+                body = text.split('define dso_local i32 @'+entry, 1)[1].split('\n}', 1)[0]
+                debug_id = re.findall(r'load i32[^\n]*!dbg !(\d+)', body)[-1]
+                line, column = map(int, re.search(r'!'+debug_id+r' = !DILocation\(line: (\d+), column: (\d+)', text).groups())
+                coordinate = str((line << 10) | (column & 1023))
+                contracts = [item['name'] for item in types.values() if item['kind'] == 17 and item['target'] in roots and item['name'].startswith('source:unchecked:')]
+                if any(coordinate in group.split('|', 1)[1].split(',') for contract in contracts for group in contract.removeprefix('source:unchecked:').split(';')):
+                    raise AssertionError('an explicitly guarded source read was marked unchecked')
+
         files[obj.name] = obj
         plan.append(f'{obj.name}\t{entry}\t{entry}\tauto\t-')
     (output/'build.json').write_text(json.dumps(commands, indent=2)+'\n')
@@ -41,6 +67,8 @@ def run(tree, output, private_prototypes=False):
     if private_prototypes:
         expected = ['prototype_pass' if status == 'verified' else status for status in expected]
         expected += ['rejected', 'prototype_pass', 'rejected']
+    if source_invariants:
+        expected += ['rejected', 'verified', 'rejected', 'verified', 'rejected', 'rejected', 'rejected', 'verified']
     actual = [row['status'] for row in rows]
     (output/'receipt.json').write_text(json.dumps(dict(expected=expected, actual=actual), indent=2)+'\n')
     if actual != expected:
@@ -58,6 +86,11 @@ def run(tree, output, private_prototypes=False):
         own = [prototype_body_status(row) for row in rows[17:]]
         if own != obligations or not all(row['prototype_functions'] for row in rows[17:]):
             raise AssertionError(dict(own=own, expected=obligations, rows=rows[17:]))
+    if source_invariants:
+        if rows[21]['first_error_class'] != 'pointer_provenance' or 'or_null' not in rows[21]['first_diagnostic']:
+            raise AssertionError('unannotated field control lost its normal nullable barrier')
+        if rows[22]['first_error_class'] != 'memory_bounds' or "invalid mem access 'scalar'" not in rows[23]['first_diagnostic']:
+            raise AssertionError('source invariant weakened extent or scalar-address rules')
     return rows
 
 
@@ -66,8 +99,9 @@ def main():
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--private-prototypes', action='store_true')
+    parser.add_argument('--source-invariants', action='store_true')
     args = parser.parse_args()
-    run(args.tree.resolve(), args.output.resolve(), args.private_prototypes)
+    run(args.tree.resolve(), args.output.resolve(), args.private_prototypes, args.source_invariants)
 
 
 if __name__ == '__main__':

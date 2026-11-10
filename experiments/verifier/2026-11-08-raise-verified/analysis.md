@@ -1030,3 +1030,91 @@ script then failed at import: ModuleNotFoundError: tools. No prototype load
 or full diagnostic census ran. The make entry now supplies the same current
 repository PYTHONPATH as the existing normal control target. This repairs
 the actual launcher fault without changing any control verdict obligation.
+
+
+Job 229 reached all twenty real prototype-load controls. Seventeen legacy
+verdicts and the root-scalar negative matched; the nominally safe private
+body failed because its independent BTF byte-memory prototype is nullable.
+The unsafe private control likewise stopped first on that nullable parameter.
+This is a fixture/prototype mismatch, not a kernel rule outcome. The private
+fixture now explicitly returns for NULL and its caller supplies a genuine
+helper-selected NULL/stack alternative, preventing LLVM from deleting the
+private NULL branch from its sole known nonnull call. Assembly confirms that
+branch remains. The out-of-bounds private negative still must reject and the
+root-scalar negative remains unchanged. Full diagnostic census is pending.
+Raw: `raw/verified-prototype-controls-20261110T020737Z/`.
+
+
+## Implement option B from unchecked source accesses
+
+The coordinator explicitly clarified that source-derived preconditions are
+authorized by the operator's 2026-10-25 option B; the prohibition concerns
+capabilities invented from formal types alone. The production compiler now
+inspects real memory instructions with source locations at final BPF code
+emission. Stack/global object addresses need no assumption. Actual dominating
+source NULL branches are recognized using the existing source branch proof,
+not LLVM nonnull/dereferenceable attributes. Exact source argument bases with
+unchecked uses select the existing stock arg:nonnull emitter; incompatible
+explicit roles remain authoritative. No LLVM optimizer nonnull attribute or
+executable instruction is added.
+
+The field/call-result channel needs a use condition rather than a global
+field promise. A compiler-generated BTF DECL_TAG groups unchecked memory-use
+coordinates by their exact source filename. The filename/line/column encoding
+was checked against this tree's LLVM BTFDebug::populateFileContent and
+constructLineInfo implementation. CO-RE passthrough addresses are traced to
+their actual source pointer, so an explicit field NULL guard is recognized.
+Only this final codegen file changes; earlier lowering plugins and extraction
+remain unchanged. Existing debug-tag emission/rebasing transports the record.
+
+At a matching source coordinate, the normal verifier may refine an already
+BTF-typed ordinary kernel object pointer to trusted/non-NULL under that
+source invariant. Scalars are never reinterpreted as pointers. User/per-CPU,
+RCU and allocated/non-owning managed lifetime states retain their prior
+paths. Offsets, object extents, initialization, read-only state, references,
+Native clobbers/calls, recursion and all other existing checks stay. This is
+a positive state refinement, with no new rejection check, kernel data-layout
+change, runtime call or runtime check. Native-sequence admission is unchanged.
+
+The guarantee is explicitly CONDITIONAL: each reached annotated unchecked
+source use requires its existing typed pointer to be non-NULL and live under
+Linux's own invariant. This does not prove that invariant, native effects
+or synchronization. It does not claim unconditional memory safety. The
+normal census/target reports mark source-invariant metadata presence; that
+conservative flag is not a count of visited or used assumptions.
+
+Five controls use the actual production bpf-codegen, not manually written
+contracts: an unchecked typed task->fs->users read must pass; an identical
+unannotated control must still reject; a read beyond the object and a
+scalar-address dereference must reject; a source NULL-guarded read must pass
+without an unchecked-use tag on the guarded read. Controls inspect the
+produced BTF for source-use and arg:nonnull output. The original seventeen
+normal controls and the three repaired private-prototype controls remain.
+KVM/compiler/full-census acceptance is pending.
+
+The source-invariant job will rebuild compiler tools, run focused controls,
+then ask the existing units make edges to re-emit changed final codegen
+outputs. It does not invoke extraction or earlier Source lowering, capture
+features, link or boot. Re-emission is required because the authorized change
+is in compiler-produced metadata, not a verifier-only edit. All work remains
+in the existing isolation tree under its normal queue/lock.
+
+Coordinator sentence: "Option B's nonnull/trust facts are inferred from
+unchecked source accesses and carried by stock argument annotations and
+source-use BTF metadata; memory safety is conditional on those Linux source
+invariants, while scalar identity, bounds, address-space and managed-lifetime
+checks remain independent."
+
+The refinement is confined to actual BPF LDX/ST/STX memory instructions.
+Helper/Native-call argument checks cannot acquire a capability from a nearby
+source coordinate. Root scalars, pointer casts from integers and unannotated
+programs retain the previous behavior. Final-emission source inference
+reuses the existing source NULL-branch analysis and the existing stock
+argument-tag emitter. The common earlier-pass header is unchanged, avoiding
+a rebuild of the lowering plugin merely to emit metadata at the last stage.
+
+Focused host verification on the final source-invariant changes: 12 passed,
+one guest test deselected. Actual backend compilation, generated BTF checks,
+25 load-only KVM controls, final-emission re-use and both complete census
+arms are queued acceptance work; they are not claimed passed here. No
+positive target-entry gain is claimed before that complete result.

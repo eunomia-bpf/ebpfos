@@ -254,6 +254,16 @@ verified-census: native
 	  --baseline-manifest $(IN)/export/manifest.json \
 	  $(if $(PREVIOUS_CENSUS),--previous-census $(PREVIOUS_CENSUS))
 
+.PHONY: verified-source-controls verified-source-reemit
+verified-source-controls: native tools $(IN)/exporter/image_export
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	  --tree $(T) --source-invariants \
+	  --output $(RAW)/verified-source-controls-$$(date -u +%Y%m%dT%H%M%SZ)
+
+# Only the final compiler-emission edges changed; retain extraction/lowering.
+verified-source-reemit: tools
+	$(UNITS) -j$(JOBS) all
+
 .PHONY: verified-prototype-census verified-prototype-controls
 verified-prototype-census:
 	$(MAKE) -f tools/aot/tree.mk T=$(T) CENSUS_PRIVATE_PROTOTYPES=1 verified-census

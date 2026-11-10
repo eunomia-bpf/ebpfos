@@ -51,15 +51,18 @@ struct hlist_node {
 	struct hlist_node *next;
 	struct hlist_node **pprev;
 };
+struct fs_struct { int users; } __attribute__((preserve_access_index));
 struct task_struct {
 	unsigned int __state, saved_state;
 	void *stack;
 	struct hlist_node pid_links[4];
+	struct fs_struct *fs;
 } __attribute__((preserve_access_index));
 #endif
 #if CASE >= 17
 static NOINLINE long private_word(volatile long *raw)
 {
+	if (!raw) return 0;
 	unsigned long n = ((unsigned long (*)(void))5)();
 	return raw[n & (CASE == 17 ? 1 : 0)];
 }
@@ -67,8 +70,23 @@ static NOINLINE long private_word(volatile long *raw)
 SEC("syscall") int context_control(void *context)
 {
 	volatile long value = 7;
-#if CASE >= 17
-	volatile long copied = private_word(&value);
+#if CASE >= 20
+#if CASE == 23
+	return *(volatile long *)((unsigned long (*)(void))5)();
+#else
+	struct task_struct *task = ((struct task_struct *(*)(void))158)();
+	struct fs_struct *fs = __builtin_preserve_access_index(task->fs);
+#if CASE == 24
+	if (!fs) return 0;
+#endif
+#if CASE == 22
+	return ((volatile long *)fs)[1024];
+#else
+	return __builtin_preserve_access_index(fs->users);
+#endif
+#endif
+#elif CASE >= 17
+	volatile long copied = private_word(((unsigned long (*)(void))5)() & 1 ? &value : 0);
 #if CASE == 19
 	return copied + *(volatile long *)((unsigned long (*)(void))5)();
 #else
