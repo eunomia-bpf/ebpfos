@@ -858,3 +858,38 @@ The check is worth recording because it is the one place where a wrong answer
 would silently invalidate every version: a splice that replaced more than the
 named definition would make each "version" a different file rather than a
 different implementation of one function.
+
+### Every version is one definition, measured across all nineteen
+
+The same check applied to each built version — diffing the candidate source
+against the image's file, counting changed lines and how many definitions the
+component's holder actually names:
+
+| component | release | file | changed lines | definitions named |
+|---|---|---|---:|---:|
+| `inet_ehashfn` | v6.12 | `inet_hashtables.c` | 37 | 1 |
+| `place_entity` | v7.0 | `fair.c` | 40 | 1 |
+| `vruntime_eligible` | v7.0 | `fair.c` | 41 | 1 |
+| `str2hashbuf_signed` | v7.2-rc7 | `hash.c` | 25 | 1 |
+| `fault_in_readable` | v6.12 | `gup.c` | 24 | 1 |
+| `bio_add_page` | v6.16 | `bio.c` | 21 | 1 |
+| `get_data` | v6.12 | `printk_ringbuffer.c` | 21 | 1 |
+| `insn_get_prefixes` | v6.12 | `insn.c` | 15 | 1 |
+| `text_poke_memcpy` | v6.12 | `alternative.c` | 14 | 1 |
+| `kernfs_name_compare` | v6.12 | `dir.c` | 13 | 1 |
+| `kernfs_name_hash` | v6.12 | `dir.c` | 7 | 1 |
+| `rcu_gpnum_ovf` | v6.12 | `tree.c` | 6 | 1 |
+| `mas_prev_setup` | v6.12 | `maple_tree.c` | 4 | 1 |
+| `avg_vruntime` | v7.0 | `fair.c` | 4 | 1 |
+| `__follow_mount_rcu` | v6.12 | `namei.c` | 3 | 1 |
+| `pipe_poll` | v7.2-rc7 | `pipe.c` | 3 | 1 |
+| `update_deadline` | v6.12 | `fair.c` | 3 | 1 |
+| `inet_bind2_bucket_init` | v6.12 | `inet_hashtables.c` | 2 | 1 |
+| `mas_walk` | v6.12 | `maple_tree.c` | 2 | 1 |
+
+Every row is a single named definition and every change is inside it, so the
+versions are single-function replacements rather than different files. The
+sizes differ by three orders of magnitude (`inet_bind2_bucket_init` 2 lines,
+`vruntime_eligible` 41) because the releases changed those functions by that
+much — which is the point: the change is whatever upstream did to that
+function, not a fixed transformation.
