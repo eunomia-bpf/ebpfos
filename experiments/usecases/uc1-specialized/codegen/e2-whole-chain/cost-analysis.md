@@ -41,6 +41,11 @@ copies do differently once inside:
 | `movabs` (absolute addresses) | 8 | 91 |
 | RIP-relative operands | 53 | **0** |
 | Image `.text` bytes | 7,517,568 | 15,724,576 (2.09) |
+| Pages this workload's chain spans | 4 | 6 |
+
+The second row is why the first does not matter here: of the 2,004 extra
+pages the image adds, this chain can address at most two. See
+[footprint.md](footprint.md).
 
 Every one of the 53 relative operands became an absolute address in a register
 first, plus 38 more sites that were not relative in Native, for 83 extra
