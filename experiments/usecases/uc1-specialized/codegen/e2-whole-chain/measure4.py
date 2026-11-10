@@ -32,7 +32,10 @@ import measure2 as peer
 
 CYCLES = 5
 # One command per cell; each writes its own row from the workload.
-CASES = ('file-read', 'file-stat', 'fork-syscall-cost')
+# syscall-cost is the entry-only case: one million getpid calls and
+# nothing else, so its ratio is what a replaced entry costs before any
+# body work happens.
+CASES = ('file-read', 'file-stat', 'fork-syscall-cost', 'syscall-cost')
 ARMS = ('native', 'aot')
 
 
