@@ -7,5 +7,5 @@ matched-pread-chain,IR-engagement,observed,,results/uc1-specialized/codegen/e2-o
 forced-inline-development,LLVM-optimization,cancelled,15,results/uc1-specialized/codegen/e2-read-opt.log,About8GiB RSS; old Os/GUESS probe is not a candidate
 source-compile,lowering,cancelled,143,results/uc1-specialized/codegen/e2-source-compile.log,Stopped at low node memory; not compiler refusal
 source-compile-resume,setup,failed,1,results/uc1-specialized/codegen/e2-source-compile-resume.log,Missing source-control.so in retained profile; no BPF emission or admission
-matched-pread-chain,normal-admission,pending,,,No verifier tier assigned
-matched-pread-chain,workload-performance,not-run,,,No specialization speedup measured
+matched-pread-chain,normal-admission,rejected,,admission.csv,Normal verifier refuses unreachable insn; trusted tier admitted and published
+matched-pread-chain,workload-performance,measured,0,analysis.md and measure-pairs.csv,Specialized/matched stock 1.0512 [1.0487,1.1446] elapsed; stock faster in 5/5 pairs
