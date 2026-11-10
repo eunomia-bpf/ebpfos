@@ -1,9 +1,11 @@
 #!/bin/busybox sh
 # The unmodified application of the composition runs: BusyBox file activity
-# on the ext4 disk and one loopback TCP stream between two BusyBox nc.
+# on the ext4 disk and one loopback TCP stream between two BusyBox nc, fed
+# 64 KiB every 10 ms.
 # usage: workload.sh DIR SECONDS [STOP-FILE]
-# With STOP-FILE it runs until that file exists and writes its progress to
-# DIR/../progress; otherwise it runs SECONDS seconds.
+# With STOP-FILE it runs until that file exists, writes the shell, server
+# and client PIDs to DIR/../pids and its file rounds and stream blocks to
+# DIR/../progress and DIR/../stream; otherwise it runs SECONDS seconds.
 bb=/bin/busybox
 dir=$1 seconds=$2 stop=${3:-}
 $bb nc -l -p 5000 > /dev/null &
@@ -12,13 +14,15 @@ $bb sleep 1
 (
  i=0
  while [ -z "$stop" ] || [ ! -f "$stop" ]; do
-  [ -n "$stop" ] || [ $i -lt $((seconds * 10)) ] || break
-  echo "line $i"
-  $bb usleep 100000
+  [ -n "$stop" ] || [ $i -lt $((seconds * 100)) ] || break
+  $bb dd if=/dev/zero bs=64k count=1 2>/dev/null
   i=$((i + 1))
+  [ -z "$stop" ] || echo "$i" > "$dir/../stream"
+  $bb usleep 10000
  done
 ) | $bb nc 127.0.0.1 5000 &
 client=$!
+[ -z "$stop" ] || echo "$$ $server $client" > "$dir/../pids"
 end=$(( $($bb date +%s) + seconds ))
 n=0
 while :; do

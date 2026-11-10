@@ -1,0 +1,142 @@
+"""Prepare two live versions of one discovered holder from the tree's census.
+
+The closure is recomputed on the current tree: each entry method's census
+unit (inputs/prepared/UNIT/load.bc) holds that method and the callees the
+census still copies privately; every other callee is a direct native call.
+The baseline version is the tree's own prepared object of each method, the
+code the compiled image runs. The candidate applies one whole-closure
+compiler transformation to every unit and re-emits it like the tree's
+preparation step, without option B's source tags (a changed version).
+
+Transformations:
+  unroll  the plan's route: version-object --unroll-count=4, then stock LLVM
+          loop unrolling (runtime trip counts, partial unrolling)
+  isa-v3  the same IR emitted for the BPF v3 instruction set instead of v4
+  unroll-isa-v3  both
+
+usage: python3 experiments/usecases/component-composition/version.py --tree T \
+    --holder ID --transform unroll|isa-v3|unroll-isa-v3 --out DIR
+"""
+import argparse
+import csv
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+from runtime.link.image import prepare as prepare_image  # noqa: E402
+from runtime.link.pipeline import codegen_flags, emit, run  # noqa: E402
+from tools.aot.constant_pools import pool  # noqa: E402
+from tools.aot.elf import ELF  # noqa: E402
+from tools.aot.frames import frames  # noqa: E402
+
+
+def defined_functions(bitcode):
+    """Function bodies a census unit holds: its entry and its private copies."""
+    text = subprocess.run(['llvm-nm-18', '--defined-only', str(bitcode)], capture_output=True,
+                          text=True, check=True).stdout
+    return sorted(fields[-1] for fields in map(str.split, text.splitlines())
+                  if len(fields) >= 2 and fields[-2] in ('T', 't'))
+
+
+def code(path):
+    """Executable section bytes and BPF call kinds of one object."""
+    sections = {section.name: section.data for section in
+                ELF(path, machine=None, load_symbols=False).sections if section.header[2] & 4}
+    calls = dict(local=0, kfunc=0, helper=0)
+    for data in sections.values():
+        for offset in range(0, len(data) - 7, 8):
+            if data[offset] == 0x85:
+                source = data[offset+1] >> 4
+                calls['local' if source == 1 else 'kfunc' if source == 2 else 'helper'] += 1
+    return sections, calls
+
+
+def transform_commands(tree, kind):
+    if kind.startswith('unroll'):
+        return [[str(tree/'compiler/version-object'), '{input}', '{output}', '', '--unroll-count=4'],
+                ['opt-18', '-passes=loop-unroll', '-unroll-runtime', '-unroll-allow-partial',
+                 '{input}', '-o', '{output}']]
+    return []
+
+
+def candidate(tree, entry, kind, out, bindings):
+    """Transform one census unit and emit it as the tree's preparation does."""
+    folder = Path(entry['object']).parent
+    work = out/folder.name
+    work.mkdir(parents=True, exist_ok=True)
+    current = folder/'load.bc'
+    for index, command in enumerate(transform_commands(tree, kind)):
+        output = work/f'transform-{index}.bc'
+        run(work, f'transform-{index}', [str(arg).replace('{input}', str(current)).replace(
+            '{output}', str(output)) for arg in command])
+        current = output
+    options = ['--aot-pool-namespace='+folder.name]
+    if bindings:
+        table = work/'bindings.csv'
+        with table.open('w', newline='') as stream:
+            writer = csv.writer(stream, lineterminator='\n')
+            writer.writerow(['old_id', 'new_id', 'payload_id_shifts'])
+            writer.writerows((old, row['new_id'], row['payload_id_shifts'])
+                             for old, row in sorted(bindings.items()))
+        options.append('--koperation-bindings='+str(table))
+    emitted = work/'emitted.o'
+    emit(work, current, emitted, codegen=str(tree/'compiler/bpf-codegen'), name='codegen',
+         flags=[*codegen_flags('v3' if kind.endswith('isa-v3') else 'v4'), '-stack-size-section', *options],
+         strip_debug=True)
+    present = pool(emitted, work/'bound.o', work/'constants.o')
+    return {**{key: value for key, value in entry.items() if key != 'constant_pool'},
+            'object': str(work/'bound.o'), **({'constant_pool': str(work/'constants.o')} if present else {})}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--tree', type=Path, required=True)
+    parser.add_argument('--holder', required=True)
+    parser.add_argument('--transform', choices=('unroll', 'isa-v3', 'unroll-isa-v3'), required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    args = parser.parse_args()
+    tree = args.tree.resolve()
+    out = args.out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    row = next(row for row in csv.DictReader((tree/'inputs/components/components.csv').open())
+               if row['id'] == args.holder)
+    methods = json.loads(row['holder_functions'])
+    produced = {entry['target']: entry for entry in json.loads((tree/'inputs/prepared/entries.json').read_text())}
+    exported = {entry['function']: entry['tier'] for entry in
+                json.loads((tree/'inputs/export/manifest.json').read_text())}
+    bindings = {int(line['old_id']): {key: int(value) for key, value in line.items()}
+                for line in csv.DictReader((tree/'raw/bindings.log').open())}
+    baseline = [produced[name] for name in methods]
+    changed = [candidate(tree, entry, args.transform, out/'candidate-units', bindings) for entry in baseline]
+    prepare_image(baseline, out/'baseline', frame_reader=frames, pack_objects=True)
+    prepare_image(changed, out/'candidate', frame_reader=frames, pack_objects=True)
+    rows, closure = [], set()
+    for name, old, new in zip(methods, baseline, changed):
+        members = defined_functions(Path(old['object']).parent/'load.bc')
+        closure.update(members)
+        old_code, old_calls = code(old['object'])
+        new_code, new_calls = code(new['object'])
+        rows.append(dict(method=name, unit=Path(old['object']).parent.name, export_tier=exported.get(name, ''),
+                         members=len(members), member_names=';'.join(members),
+                         baseline_code_bytes=sum(map(len, old_code.values())),
+                         candidate_code_bytes=sum(map(len, new_code.values())),
+                         code_changed=old_code != new_code,
+                         baseline_local_calls=old_calls['local'], candidate_local_calls=new_calls['local'],
+                         candidate_kfunc_calls=new_calls['kfunc'], candidate_helper_calls=new_calls['helper']))
+    with (out/'versions.csv').open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    summary = dict(holder=args.holder, transform=args.transform, methods=len(methods),
+                   discovery_members=int(row['members']), closure_functions=len(closure),
+                   closure=sorted(closure), changed_methods=sum(r['code_changed'] for r in rows),
+                   baseline=str(out/'baseline/image.tsv'), candidate=str(out/'candidate/image.tsv'))
+    (out/'versions.json').write_text(json.dumps(summary, indent=2)+'\n')
+    print(json.dumps({key: value for key, value in summary.items() if key != 'closure'}))
+
+
+if __name__ == '__main__':
+    main()
