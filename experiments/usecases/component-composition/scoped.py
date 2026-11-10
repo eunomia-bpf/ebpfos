@@ -171,7 +171,7 @@ set +e
         # implementations in one boot.
         for side, folder in (('left', 'changed'), ('right', 'image')):
             phase = f'{side}-{index}'
-            script += (f'/image-link --result /output/{phase}.transaction.json --cgroup '
+            script += (f'/image-link --result /output/{phase}.transaction.json --jit-metadata --cgroup '
                        f'/sys/fs/cgroup/{side} /{folder}/image.tsv -- $bb sh /w.sh {phase} '
                        f'{hold} {int(witness)} > /output/{phase}.loader.log 2> /output/{phase}.loader.stderr\n'
                        f'echo $? > /output/{phase}.rc\n'
@@ -292,6 +292,20 @@ def analyze(out, rounds, pair, components):
     # Which version each cgroup actually published: the transaction's own
     # per-function receipt carries the loaded program id, so the two sides'
     # versions are compared by identity, not inferred from package paths.
+    # Switching pauses and post-detach references come from the loader's own
+    # optional observation mode: control-operation durations and, after all
+    # its descriptors close, one program-id lookup per unique loaded id.
+    pauses, lookups = {}, {}
+    for row in rows:
+        control, references = {}, []
+        for line in (read(row['phase']+'.loader.log') or '').splitlines():
+            fields = line.split('\t')
+            if fields[0] == 'control_ns' and len(fields) == 3:
+                control.setdefault(fields[1], []).append(int(fields[2]))
+            elif fields[0] == 'program_id_lookup' and len(fields) == 3:
+                references.append(dict(program_id=int(fields[1]), query_rc=int(fields[2])))
+        pauses[row['phase']] = control
+        lookups[row['phase']] = references
     versions = {}
     for row in rows:
         transaction = json.loads(read(row['phase']+'.transaction.json') or '{}')
@@ -319,6 +333,7 @@ def analyze(out, rounds, pair, components):
                   pair=pair.get('holder') or ';'.join(
                       component['holder'] for component in pair.get('components', [])),
                   published=versions, versions_differ=differ,
+                  switching_pause_ns=pauses, post_detach_lookups=lookups,
                   versions={component['holder']: [version['release']
                                                   for version in component['versions']]
                             for component in components},
