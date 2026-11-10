@@ -172,6 +172,11 @@ $bb sh /snap.sh both-before
 set +e
 '''
     for index in range(rounds):
+        # The same application over the same window with no publication: the
+        # one-composition control each composed window is paired against.
+        script += (f'$bb sh /w.sh plain-{index} {hold} 0\n'
+                   f'echo $? > /output/plain-{index}.rc\n'
+                   f'$bb printf "COMPOSE_PHASE plain-%s\\n" {index} > /dev/ttyS0\n')
         # Left runs the changed bodies, right the image's own bodies, each
         # published into its own cgroup: the same components as two different
         # implementations in one boot. Each component is its own transaction,
@@ -211,6 +216,9 @@ say done
 WITNESS = r'''set -eu
 phase=$1 hold=$2 witness=$3
 bb=/bin/busybox
+# The application runs inside the published window; a snapshot taken here is
+# the only one that observes work done while the version is live.
+$bb sh /snap.sh held-start-$phase
 if [ "$witness" = 1 ] && [ -s "/output/$phase.loader.log" ]; then
  ordinal=0
  while IFS="$($bb printf '\t')" read -r kind program id address length identity rc; do
@@ -221,13 +229,15 @@ if [ "$witness" = 1 ] && [ -s "/output/$phase.loader.log" ]; then
   $bb printf 'COMPOSE_WITNESS_BEGIN %s %s %s %s %s %s %s\n' "$ordinal" "$phase" "$id" "$address" "$length" "$identity" "$$" > /dev/ttyS0
   read -r reply < /dev/ttyS0
   [ "$reply" = COMPOSE_WITNESS_GO ]
-  $bb sleep 2
+  $bb sleep 1
   $bb printf 'COMPOSE_WITNESS_DONE\n' > /dev/ttyS0
   read -r reply < /dev/ttyS0
   [ "$reply" = COMPOSE_WITNESS_RELEASE ]
  done < "/output/$phase.loader.log"
 fi
 $bb sleep "$hold"
+$bb sh /snap.sh held-end-$phase
+echo "$hold" > "/output/$phase.window"
 '''
 
 
@@ -260,10 +270,12 @@ def analyze(out, rounds, pair, components):
         return gzip.decompress(path.read_bytes()).decode(errors='replace') if path.is_file() else None
     phases = ['both-before']
     for index in range(rounds):
+        phases += [f'held-start-plain-{index}', f'held-end-plain-{index}']
         for component in range(len(components)):
             for side in ('left', 'right'):
                 phase = f'{side}-c{component}-{index}'
-                phases += [f'published-{phase}', f'rollback-{phase}']
+                phases += [f'held-start-{phase}', f'held-end-{phase}',
+                           f'published-{phase}', f'rollback-{phase}']
     phases.append('both-after')
     snaps = {phase: snapshot(read(phase+'.snap') or '') for phase in phases}
     first = snaps['both-before']
@@ -274,6 +286,7 @@ def analyze(out, rounds, pair, components):
                 phase = f'{side}-c{component}-{index}'
                 transaction = json.loads(read(phase+'.transaction.json') or '{}')
                 published, after = snaps[f'published-{phase}'], snaps[f'rollback-{phase}']
+                held = (snaps[f'held-start-{phase}'], snaps[f'held-end-{phase}'])
                 # A continuing application keeps its PIDs and start times, and
                 # its progress counters advance across a publication.
                 staying = all(
@@ -292,7 +305,14 @@ def analyze(out, rounds, pair, components):
                     left_rounds=dict(before=published['rounds'].get('left'),
                                      after=after['rounds'].get('left')),
                     right_rounds=dict(before=published['rounds'].get('right'),
-                                      after=after['rounds'].get('right'))))
+                                      after=after['rounds'].get('right')),
+                    # Work completed while the version was live, per side,
+                    # against the same window with no publication.
+                    held=dict(seconds=int((read(phase+'.window') or '0').strip() or 0),
+                              left=dict(start=held[0]['rounds'].get('left'),
+                                        end=held[1]['rounds'].get('left')),
+                              right=dict(start=held[0]['rounds'].get('right'),
+                                         end=held[1]['rounds'].get('right')))))
     witness = json.loads((out/'witness.json').read_text()) if (out/'witness.json').is_file() else []
     by_phase = {}
     for row in witness:
@@ -365,6 +385,22 @@ def analyze(out, rounds, pair, components):
                   stream=dict(before=first['stream'], after=snaps['both-after']['stream']),
                   rounds_counters=dict(before=first['rounds'], after=snaps['both-after']['rounds']),
                   phases=rows)
+    def window(snaps_):
+        start, end = snaps_
+        return {side: (end['rounds'].get(side) or 0) - (start['rounds'].get(side) or 0)
+                for side in ('left', 'right')}
+    plain = [window((snaps[f'held-start-plain-{index}'], snaps[f'held-end-plain-{index}']))
+             for index in range(rounds)]
+    composed = {}
+    for row in rows:
+        start, end = row['held']['left'], row['held']['right']
+        composed[row['phase']] = dict(
+            left=(start['end'] or 0) - (start['start'] or 0),
+            right=(end['end'] or 0) - (end['start'] or 0))
+    seconds = sorted({row['held']['seconds'] for row in rows if row['held']['seconds']})
+    result['windows'] = dict(plain=plain, composed=composed, seconds=seconds,
+                             published=[row['phase'] for row in rows
+                                        if (row['linked_entries'] or 0) > 0])
     (out/'observations.json').write_text(json.dumps(result, indent=2)+chr(10))
     with (out/'scoped.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
