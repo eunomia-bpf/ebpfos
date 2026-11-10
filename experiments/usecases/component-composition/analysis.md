@@ -254,3 +254,73 @@ change without handwritten glue. They are not the composition experiment: no
 application ran, no version was published, and no two processes were given
 different versions. Per class and per candidate, the emitted difference is the
 only claim.
+
+## Per-process composition, measured on what the application executes
+
+The coordinator's audit of the first per-cgroup attempts found versions the
+configuration never runs (an i386-only syscall path, IPv6/netfilter-only
+callers, a resume-only driver hook, run-queue state). Selection now follows
+the image and the workload:
+
+- `reach.py` puts one kprobe on every eligible holder's entries and runs the
+  experiment's unmodified BusyBox workload in a guest. On the reloaded image
+  it probed **6,589 of 6,650** eligible view-scope holders and recorded
+  **252** the workload actually reached: file systems 50, network 37,
+  scheduler 19, drivers 4, other 142.
+- `hooked.py` reads the struct_ops types the image itself registers for BPF
+  (`register_bpf_struct_ops(&x, TYPE)`): 13 types, including
+  `tcp_congestion_ops`, `sched_ext_ops`, `Qdisc_ops`, `hid_bpf_ops`,
+  `smc_hs_ctrl`, `io_uring_bpf_ops`. A holder whose operations table is one
+  of those is excluded, because the claim is about code below existing hooks.
+- `relatives.py` and `pair.py` take that reachable list, so the version
+  search compares only holders the workload runs.
+
+Reachable holders with a neighbouring release that changes their own
+definition, by entry hits: `avg_vruntime` 330,737; `vruntime_eligible`
+289,005; `pipe_poll` 237,917; `place_entity` 121,712; `inet_recvmsg`
+116,930; `build_open_flags` 49,172; `str2hashbuf_signed` 17,265;
+`inet_ehashfn` 12,895; `__d_instantiate` 8,642.
+
+Two pairs compiled against the image's headers and changed their emitted
+code: `pipe_poll` (v7.2-rc7: `poll_usage` is written only when unset) and
+`avg_vruntime` (v7.0.8: `avg_vruntime_weight`/`div64_long`).
+`inet_recvmsg` and `build_open_flags` were refused by the image's headers;
+`__d_instantiate` needs the newer `dentry.d_u`; `ext4_inode_csum` and eight
+others have no release difference at all.
+
+### One boot, two compositions, one component, measured
+
+`scoped.py --pair pair-reachable/pair.json --run scoped-reach-1`, one round,
+witness on. The guest booted `inputs/aot.bzImage`, mounted cgroup2, and ran
+two unmodified BusyBox workloads, one per cgroup.
+
+| phase | cgroup | component | loader rc | linked | restored | continuing | version executed |
+|---|---|---|---:|---:|---:|---|---|
+| left-c0-0 | left | `pipe_poll` | 1 | 0 | 0 | yes | — |
+| right-c0-0 | right | `pipe_poll` | 1 | 0 | 0 | yes | image body (1) |
+| left-c1-0 | left | `avg_vruntime` | 0 | 1 | 1 | yes | **v7.0.8 body (1)** |
+| right-c1-0 | right | `avg_vruntime` | 0 | 1 | 1 | yes | — |
+
+The two sides' published identities differ: `avg_vruntime` is **program 13**
+in the left cgroup and **program 19** in the right. The witness (QEMU
+hardware breakpoint on each loaded entry's JIT address) shows the v7.0.8 body
+executing while the left cgroup was published and the image body executing in
+the right cgroup; the same component therefore ran as two different
+implementations in one boot. Both applications kept their PIDs and start
+times throughout, and the left publication lasted **8.08 ms**
+(8,077,005 ns) with a 40 µs detach.
+
+`pipe_poll` published nothing: both sides' loads were refused (rc 1), so the
+component is reported as refused rather than counted. Its pair compiled, so
+the refusal is at load time and is kept as such.
+
+The program-id lookups after detach returned the loaded ids on both sides
+(`query_rc 0`), i.e. the kernel still held a reference: reclamation after the
+final grace period is not yet observed, and is reported as pending rather
+than claimed.
+
+Limits: this is one component and one round. `avg_vruntime` is run-queue
+state, so its per-view difference still needs the proof the paper's scope
+section asks for; the run establishes that the mechanism publishes, executes
+and restores different bodies per cgroup for a component the workload runs,
+not that the difference is semantically correct for shared scheduler state.
