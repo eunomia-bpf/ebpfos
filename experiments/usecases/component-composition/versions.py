@@ -28,6 +28,7 @@ sys.path.insert(0, str(ROOT))
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from alternate import release_text, scan, splice  # noqa: E402
+from tools.aot.elf import ELF  # noqa: E402
 from tools.aot.outputs import write_if_changed  # noqa: E402
 
 
@@ -43,6 +44,27 @@ def disassembly(path, work):
         elif current and line.strip() and '<' not in line:
             functions[current].append(re.sub(r'\s+', ' ', line.split('\t')[-1].strip()))
     return functions
+
+
+def call_kinds(path):
+    """BPF call kinds in one object's executable sections.
+
+    A call instruction's source field says what it reaches: 1 a BPF-to-BPF
+    call (a direct jump to another subprogram of the same object), 2 a kfunc,
+    0 a classic helper. This is the count the claim's "ordinary interior calls
+    remain direct" sentence rests on, so it is measured from the object that
+    is actually loaded, not from the source.
+    """
+    sections = [section.data for section in
+                ELF(path, machine=None, load_symbols=False).sections
+                if section.header[2] & 4]
+    kinds = dict(local=0, kfunc=0, helper=0, other=0)
+    for data in sections:
+        for offset in range(0, len(data) - 7, 8):
+            if data[offset] == 0x85:
+                source = data[offset+1] >> 4
+                kinds[{1: 'local', 2: 'kfunc', 0: 'helper'}.get(source, 'other')] += 1
+    return kinds
 
 
 def build(tree, out, path, names, candidate_text, label):
@@ -90,6 +112,12 @@ def main():
         updated, replaced, missing = splice(original, release_text(args.kernel, args.release, path), names)
         entries, baseline_work = build(tree, out, path, names, original, 'baseline')
         entries, candidate_work = build(tree, out, path, names, updated, 'candidate')
+        kinds = {label: call_kinds(work/'package'/'object-0.o'
+                                   if (work/'package'/'object-0.o').is_file() else
+                                   next(Path(p) for n, p in json.loads(
+                                       (work/'package'/'files.json').read_text()).items()
+                                        if n.endswith('.o')))
+                 for label, work in (('baseline', baseline_work), ('candidate', candidate_work))}
         for label, work in (('baseline', baseline_work), ('candidate', candidate_work)):
             for name, path_in in json.loads((work/'package/files.json').read_text()).items():
                 packages[label][Path(path_in).name + '-' + Path(path).name] = str(path_in)
@@ -114,7 +142,11 @@ def main():
                              differing_instruction_lines=differing,
                              baseline_bytes=sum(len(line) for line in mine),
                              candidate_bytes=sum(len(line) for line in theirs),
-                             baseline_symbol=name in base_code, candidate_symbol=name in cand_code))
+                             baseline_symbol=name in base_code, candidate_symbol=name in cand_code,
+                             baseline_local_calls=kinds['baseline']['local'],
+                             candidate_local_calls=kinds['candidate']['local'],
+                             candidate_kfunc_calls=kinds['candidate']['kfunc'],
+                             candidate_helper_calls=kinds['candidate']['helper']))
     for label in packages:
         (out/label/'files.json').write_text(json.dumps(packages[label], indent=2)+chr(10))
     with (out/'versions.csv').open('w', newline='') as stream:

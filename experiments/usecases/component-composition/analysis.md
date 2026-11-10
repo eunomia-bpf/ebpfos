@@ -618,3 +618,30 @@ interpretation must agree, which is exactly the differential-effects
 obligation the design describes and this run does not check.
 
 Applications kept PIDs 84/85 and advanced 5 → 54,378 / 53,665 rounds.
+
+### Ordinary interior calls stay direct (measured on the published objects)
+
+The claim's sentence "ordinary interior calls remain direct" is a property of
+the objects that get loaded, so it is counted from them. A BPF call
+instruction's source field says what it reaches: 1 is a BPF-to-BPF call, a
+direct jump to another subprogram of the same object; 2 a kfunc; 0 a classic
+helper.
+
+Every body the six components publish, counted over the executable sections
+of the object `image-link` loads:
+
+| component | image body | neighbour body |
+|---|---|---|
+| `place_entity` | 1 local | 1 local |
+| `inet_ehashfn` | 0 local | 3 local |
+| `avg_vruntime`, `pipe_poll`, `str2hashbuf_signed`, `vruntime_eligible` | 0 | 0 |
+
+Totals: **5 direct BPF-to-BPF calls, 0 kfunc calls, 0 classic-helper calls,
+0 other**. No dispatch, trampoline or indirection is inserted between a
+component's entry and its interior calls: the entry is linked by entry
+replacement, and everything below it stays a direct call. `inet_ehashfn`'s
+v6.12 body calls three interior helpers directly, which is why it is the
+useful case here.
+
+The count is small because these components are leaves or near-leaves; it
+establishes the property for what was published, not for a deep closure.
