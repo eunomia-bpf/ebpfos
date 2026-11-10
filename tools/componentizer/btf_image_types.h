@@ -26,10 +26,9 @@ struct Address {
 };
 
 class ImageTypes {
-  std::map<std::string,native_set::StaticDataIdentities> storageImages;
 public:
   const native_set::StaticDataIdentities &storageIdentities(const char *path) {
-    return storageImages.try_emplace(path ? path : "",path).first->second;
+    return native_set::sharedStaticDataIdentities(path);
   }
   ebpfos::BTF image;
   const DataLayout &layout;
@@ -81,7 +80,7 @@ public:
   }
   unsigned abiAlignment(unsigned id) {
     auto [where,fresh]=alignmentCache.emplace(id,0);
-    if(fresh)where->second=cell_abi_type_alignment(image.data,id);
+    if(fresh)where->second=image.abiTypeAlignment(id);
     return where->second;
   }
   static unsigned sourceAlignment(DIType *type,bool *other=nullptr) {

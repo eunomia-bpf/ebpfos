@@ -99,7 +99,7 @@ class DirectStorageTypes {
       unsigned alignment=cell_abi_alignment_tag(text.c_str());
       if(flag || index!=-1 || !alignment || alignment==~0u)return false;
     }
-    return cell_abi_type_alignment(image.data,id)!=~0u;
+    return image.abiTypeAlignment(id)!=~0u;
   }
   bool projectionAnnotation(Dwarf_Die die,unsigned id) const {
     if(!scalarProjection || dwarf_tag(&die)!=llvm::dwarf::DW_TAG_LLVM_annotation ||
@@ -108,7 +108,7 @@ class DirectStorageTypes {
     const char *text=dwarf_attr(&die,DW_AT_const_value,&attribute)?dwarf_formstring(&attribute):nullptr;
     unsigned alignment=text?cell_abi_alignment_tag(text):0;
     return kind && llvm::StringRef(kind)=="btf_decl_tag" && alignment && alignment!=~0u &&
-        alignment==cell_abi_type_alignment(image.data,id);
+        alignment==image.abiTypeAlignment(id);
   }
   bool compare(Dwarf_Die die,unsigned id,bool anchored,bool pointerTarget) {
     auto *type=image.type(id);

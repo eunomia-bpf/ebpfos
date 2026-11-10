@@ -92,7 +92,7 @@ unsigned lowerKernelLinkerArrays(llvm::Module &module,ImageTypes &types,const ch
     StorageMatches matches) {
   using namespace llvm;
   if(module.getDataLayout().getPointerSizeInBits()!=64)return 0;
-  LinkerArrayObjects objects(image);unsigned count=0;
+  std::optional<LinkerArrayObjects> objects;unsigned count=0;
   for(Function &function:module) {
     if(function.isDeclaration())continue;
     DominatorTree dominance(function);LoopInfo loops(dominance);
@@ -140,7 +140,8 @@ unsigned lowerKernelLinkerArrays(llvm::Module &module,ImageTypes &types,const ch
       SmallVector<DbgVariableIntrinsic *,4> debugUses;findDbgUsers(debugUses,phi);
       auto bytes=module.getDataLayout().getTypeAllocSize(element);
       if(!valid || bytes.isScalable() || debugUses.empty())continue;
-      auto items=objects.between(start->getName(),end->getName(),bytes.getFixedValue(),types);
+      if(!objects)objects.emplace(image);
+      auto items=objects->between(start->getName(),end->getName(),bytes.getFixedValue(),types);
       if(items.empty() || !matches(element,items.front().type))continue;
       DIType *source=nullptr;
       for(auto *use:debugUses) {

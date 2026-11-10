@@ -190,6 +190,14 @@ inline llvm::json::Array importKernelSymbolAddresses(llvm::Module &module,
   using namespace llvm;
   json::Array rows;
   if(opaqueAssembly || module.getDataLayout().getPointerSizeInBits()!=64)return rows;
+  // Only a zero-length external array declaration can bind below; read the
+  // image's symbols only for a module that has one.
+  if(none_of(module.globals(),[](GlobalVariable &global) {
+    auto *array=dyn_cast<ArrayType>(global.getValueType());
+    return array && !array->getNumElements() && global.isDeclaration() &&
+        global.hasExternalLinkage() && !global.isThreadLocal() && !global.getAddressSpace() &&
+        !global.isExternallyInitialized() && global.getSection()!=".ksyms";
+  }))return rows;
   auto file=object::ObjectFile::createObjectFile(imagePath);
   if(!file) {consumeError(file.takeError());return rows;}
   auto *elf=dyn_cast<object::ELFObjectFileBase>(file->getBinary());

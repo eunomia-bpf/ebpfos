@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../native_import_names.h"
+#include "native_dwarf_image.h"
 #include "llvm/DebugInfo/DWARF/DWARFContext.h"
 #include "llvm/DebugInfo/DWARF/DWARFDebugLine.h"
 #include "llvm/DebugInfo/DWARF/DWARFDie.h"
@@ -33,34 +34,42 @@ inline unsigned bindSourceStaticFunctions(llvm::Module &module,const char *image
   if(requested.empty() || !image || !*image)return 0;
   std::set<std::string> requestedFiles;
   for(const auto &source:requested)requestedFiles.insert(std::get<0>(source));
-  auto object=object::ObjectFile::createObjectFile(image);
-  if(!object){consumeError(object.takeError());return 0;}
+  auto *native=nativeDwarfImage(image);
+  if(!native)return 0;
+  auto *object=&native->file;
   std::map<std::string,uint64_t> symbols;
   std::map<uint64_t,std::set<std::string>> addresses;
-  for(auto symbol:object->getBinary()->symbols()) {
-    auto type=symbol.getType();
-    if(!type){consumeError(type.takeError());continue;}
-    if(*type!=object::SymbolRef::ST_Function)continue;
-    auto name=symbol.getName();auto address=symbol.getAddress();
-    if(!name || !address) {
-      if(!name)consumeError(name.takeError());
-      if(!address)consumeError(address.takeError());
-      continue;
+  bool symbolsRead=false;
+  auto readSymbols=[&] {
+    if(symbolsRead)return;
+    symbolsRead=true;
+    for(auto symbol:object->getBinary()->symbols()) {
+      auto type=symbol.getType();
+      if(!type){consumeError(type.takeError());continue;}
+      if(*type!=object::SymbolRef::ST_Function)continue;
+      auto name=symbol.getName();auto address=symbol.getAddress();
+      if(!name || !address) {
+        if(!name)consumeError(name.takeError());
+        if(!address)consumeError(address.takeError());
+        continue;
+      }
+      symbols.emplace(name->str(),*address);
+      addresses[*address].insert(name->str());
     }
-    symbols.emplace(name->str(),*address);
-    addresses[*address].insert(name->str());
-  }
-  auto context=DWARFContext::create(*object->getBinary());
+  };
+  std::set<std::array<uint8_t,16>> requestedDigests;
+  for(const auto &file:requestedFiles)if(auto digest=md5Digest(file))requestedDigests.insert(*digest);
+  auto &context=native->context;
   std::map<Key,std::set<std::string>> matches;
   std::set<Key> unresolved;
   for(auto &unit:context->compile_units()) {
-    auto *line=context->getLineTableForUnit(unit.get());
+    auto *line=native->prologue(unit.get());
     if(!line || !line->Prologue.ContentTypes.HasMD5)continue;
     // No declaration key can match a file absent from this line table.
     // Leave unrelated compilation units' DIE trees lazy in LLVM.
     if(std::none_of(line->Prologue.FileNames.begin(),line->Prologue.FileNames.end(),
         [&](const auto &file) {
-          return requestedFiles.count(file.Checksum.digest().str().str());
+          return requestedDigests.count(file.Checksum);
         }))continue;
     std::function<void(DWARFDie)> visit=[&](DWARFDie die) {
       if(die.getTag()==dwarf::DW_TAG_subprogram &&
@@ -73,6 +82,7 @@ inline unsigned bindSourceStaticFunctions(llvm::Module &module,const char *image
           Key source{line->Prologue.getFileNameEntry(*file).Checksum.digest().str().str(),
               unsigned(*number),name};
           if(requested.count(source)) {
+            readSymbols();
             uint64_t low,high,section;
             auto *linkage=die.getName(DINameKind::LinkageName);
             auto found=linkage?symbols.find(linkage):symbols.end();

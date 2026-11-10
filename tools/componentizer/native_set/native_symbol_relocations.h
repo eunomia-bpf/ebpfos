@@ -14,7 +14,7 @@ inline llvm::json::Array importNativeSymbolRelocations(llvm::Module &module,
     const char *imagePath, bool preserveConstantPools = false) {
   using namespace llvm;
   auto uses=kernelStorageUses(module);
-  StaticDataIdentities allocations(imagePath);
+  const auto &allocations=sharedStaticDataIdentities(imagePath);
   SourceStaticVariables statics(imagePath,allocations);
   DIBuilder debug(module,true);
   auto *file=debug.createFile("native-symbol-relocations","/");

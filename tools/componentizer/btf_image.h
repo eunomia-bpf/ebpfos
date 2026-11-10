@@ -5,6 +5,8 @@
 #include "../../kernel/kernel/ebpfos/function_layout.h"
 #include <bpf/btf.h>
 #include <bpf/libbpf.h>
+#include "llvm/ADT/DenseMap.h"
+#include "llvm/ADT/SmallVector.h"
 #include "llvm/ADT/StringRef.h"
 #include <map>
 #include <set>
@@ -20,9 +22,15 @@ inline bool functionParameters(const btf_type *prototype,unsigned &fixed,bool &v
 struct BTF {
   struct btf *data = nullptr;
   std::string error;
-  std::map<std::pair<unsigned, std::string>, std::vector<unsigned>> index;
+  // (kind, name) -> type IDs in ascending order, built on the first find().
+  // Names point into the parsed BTF's string section.
+  mutable llvm::DenseMap<std::pair<unsigned, llvm::StringRef>, llvm::SmallVector<unsigned, 1>> index;
+  mutable bool indexed = false;
   std::set<std::pair<unsigned,int32_t>> storageTags;
   std::map<unsigned,std::set<std::tuple<bool,int32_t,std::string>>> storageDeclTags;
+  // Declaration tag IDs by annotated type, ascending: the tags an all-type
+  // scan for one target visits, in the same order.
+  std::map<unsigned,std::vector<unsigned>> declTagIds;
   explicit BTF(const char *path) {
     data = btf__parse(path, nullptr);
     long err = libbpf_get_error(data);
@@ -32,8 +40,8 @@ struct BTF {
       return;
     }
     for (unsigned id = 1; id < btf__type_cnt(data); ++id) {
-      index[{btf_kind(type(id)), name(id)}].push_back(id);
       if(btf_is_decl_tag(type(id))) {
+        declTagIds[type(id)->type].push_back(id);
         storageTags.insert({type(id)->type,btf_decl_tag(type(id))->component_idx});
         storageDeclTags[type(id)->type].insert({bool(btf_kflag(type(id))),
             btf_decl_tag(type(id))->component_idx,name(id)});
@@ -152,9 +160,41 @@ struct BTF {
     }
     active.erase(id);return result;
   }
+  // cell_abi_type_alignment(data,id), reading each visited type's
+  // declaration tags from declTagIds instead of scanning every BTF type.
+  unsigned abiTypeAlignment(unsigned id) const {
+    for (unsigned depth = 0; depth < 64; ++depth) {
+      auto *record = type(id);
+      unsigned alignment = 0;
+      if (!record) return ~0U;
+      if (auto tags = declTagIds.find(id); tags != declTagIds.end())
+        for (unsigned tag : tags->second) {
+          unsigned next = cell_abi_decl_alignment(data, type(tag));
+          if (!next) continue;
+          if (next == ~0U || (alignment && alignment != next)) return ~0U;
+          alignment = next;
+        }
+      if (alignment) return cell_abi_record_value(data, id) ? alignment : ~0U;
+      switch (btf_kind(record)) {
+      case BTF_KIND_TYPEDEF: case BTF_KIND_CONST: case BTF_KIND_VOLATILE: case BTF_KIND_RESTRICT:
+        id = record->type; break;
+      default: return 0;
+      }
+    }
+    return ~0U;
+  }
   std::vector<unsigned> find(unsigned kind, llvm::StringRef spelling) const {
-    auto found = index.find({kind, spelling.str()});
-    return found == index.end() ? std::vector<unsigned>{} : found->second;
+    if (!indexed) {
+      indexed = true;
+      if (data) {
+        index.reserve(btf__type_cnt(data));
+        for (unsigned id = 1; id < btf__type_cnt(data); ++id)
+          index[{btf_kind(type(id)), btf__name_by_offset(data, type(id)->name_off)}].push_back(id);
+      }
+    }
+    auto found = index.find({kind, spelling});
+    return found == index.end() ? std::vector<unsigned>{} :
+        std::vector<unsigned>(found->second.begin(), found->second.end());
   }
   // A retained BTF graph can describe one object more than once. Bind the
   // exact VAR selected by libbpf, provided it owns the sole persistent

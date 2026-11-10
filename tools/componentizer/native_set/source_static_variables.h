@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
 #include "../debug_linkage.h"
+#include "native_dwarf_image.h"
+#include "llvm/ADT/StringMap.h"
+#include "llvm/ADT/StringSet.h"
 #include "static_data_identity.h"
 #include "program_storage.h"
 #include "llvm/DebugInfo/DWARF/DWARFContext.h"
@@ -507,12 +510,75 @@ public:
     return Key{*identity,unsigned(*number),name?name:"",function};
   }
 private:
+  // Each compile unit of the image with its identity, line table and, for a
+  // unit without file checksums, its file names. These depend on the image
+  // alone: one inventory serves every module and instance in this
+  // invocation. units keeps the DWARF order.
+  struct NativeUnit {
+    llvm::DWARFUnit *unit;
+    llvm::DWARFDie root;
+    std::string identity;
+    const llvm::DWARFDebugLine::LineTable *line;
+    bool pathIdentity;
+    // A path-identity unit's files: each name's last component and index.
+    std::vector<std::pair<llvm::StringRef,uint64_t>> files;
+    bool irregular=false;
+  };
+  struct NativeUnits {
+    NativeDwarfImage *image=nullptr;
+    std::vector<NativeUnit> units;
+    std::set<std::string> identities;
+    // Regular last component -> path-identity units with such a file.
+    llvm::StringMap<std::vector<unsigned>> named;
+  };
+  // A path identity is the file's name joined to its directories with dots
+  // removed and a virtual root mapped, so it ends in the name's own last
+  // component, except where that component is empty, "." or "..", or is a
+  // virtual root's last component ("source", "build"), which mapping the
+  // root alone can replace. Such names are irregular: always spelled.
+  static bool irregularName(llvm::StringRef last) {
+    return last.empty() || last=="." || last==".." || last=="source" || last=="build";
+  }
+  static const NativeUnits &nativeUnitInventory(const char *path) {
+    using namespace llvm;
+    static std::map<std::string,std::unique_ptr<NativeUnits>> inventories;
+    auto &inventory=inventories[path];
+    if(inventory)return *inventory;
+    inventory=std::make_unique<NativeUnits>();
+    inventory->image=nativeDwarfImage(path);
+    if(!inventory->image)return *inventory;
+    auto &context=*inventory->image->context;
+    for(auto &unit:context.compile_units()) {
+      auto root=unit->getUnitDIE();
+      const char *name=root.getName(DINameKind::ShortName);
+      const char *directory=unit->getCompilationDir();
+      auto unitIdentity=filePath(name?name:"",directory?directory:"").value_or("");
+      inventory->identities.insert(unitIdentity);
+      auto *line=inventory->image->prologue(unit.get());
+      bool pathIdentity=line && !line->Prologue.ContentTypes.HasMD5;
+      unsigned position=inventory->units.size();
+      auto &entry=inventory->units.emplace_back(NativeUnit{unit.get(),root,std::move(unitIdentity),line,pathIdentity,{},false});
+      if(pathIdentity)
+        for(uint64_t index=0;index<=line->Prologue.FileNames.size();++index) {
+          // Prologue::getFileNameByIndex spells no file without these.
+          if(!line->Prologue.hasFileAtIndex(index))continue;
+          auto name=dwarf::toString(line->Prologue.getFileNameEntry(index).Name);
+          if(!name)continue;
+          StringRef last=sys::path::filename(*name);
+          entry.files.push_back({last,index});
+          if(irregularName(last))entry.irregular=true;
+          else if(auto &units=inventory->named[last];units.empty() || units.back()!=position)
+            units.push_back(position);
+        }
+    }
+    return *inventory;
+  }
   void load(llvm::Module &module) {
     using namespace llvm;
     loaded=true;if(!path || !*path)return;
-    auto object=object::ObjectFile::createObjectFile(path);
-    if(!object){consumeError(object.takeError());return;}
-    auto context=DWARFContext::create(*object->getBinary());
+    const auto &inventory=nativeUnitInventory(path);
+    if(!inventory.image)return;
+    auto *object=&inventory.image->file;
     // Only declarations in this input can bind. In particular, automatic
     // locals in the image must not populate a whole-kernel location cache.
     std::set<Key> requested;
@@ -521,21 +587,41 @@ private:
       else for(auto &[key,unit]:anonymousOrigins(global,pathIdentity))requested.insert(key);
     std::set<std::string> requestedFiles;
     for(const auto &key:requested)requestedFiles.insert(std::get<0>(key));
-    for(auto &unit:context->compile_units()) {
-      auto root=unit->getUnitDIE();
-      const char *name=root.getName(DINameKind::ShortName);
-      const char *directory=unit->getCompilationDir();
-      auto unitIdentity=filePath(name?name:"",directory?directory:"").value_or("");
-      nativeUnits.insert(unitIdentity);
-      auto *line=context->getLineTableForUnit(unit.get());
+    std::set<std::array<uint8_t,16>> requestedDigests;
+    for(const auto &file:requestedFiles)if(auto digest=md5Digest(file))requestedDigests.insert(*digest);
+    std::set<std::pair<unsigned,std::string>> requestedLines;
+    for(const auto &key:requested)requestedLines.insert({std::get<1>(key),std::get<2>(key)});
+    nativeUnits=inventory.identities;
+    // Spell a path-identity unit's files only where a requested path ends
+    // in the file's last component (or that component is irregular).
+    StringSet<> requestedNames;
+    for(const auto &file:requestedFiles)
+      if(StringRef(file).starts_with("path:"))requestedNames.insert(sys::path::filename(StringRef(file).drop_front(5)));
+    std::vector<bool> named(inventory.units.size());
+    for(const auto &name:requestedNames)
+      if(auto found=inventory.named.find(name.getKey());found!=inventory.named.end())
+        for(unsigned position:found->second)named[position]=true;
+    for(const auto &entry:inventory.units) {
+      DWARFUnit *unit=entry.unit;
+      const std::string &unitIdentity=entry.identity;
+      auto *line=entry.line;
       if(!line)continue;
-      bool pathIdentity=!line->Prologue.ContentTypes.HasMD5;
+      bool pathIdentity=entry.pathIdentity;
       // Keep the complete unit inventory, but materialize a DIE tree only
       // when one of its source files can occur in an existing requested key.
       bool relevant=false;
-      for(uint64_t index=0;index<=line->Prologue.FileNames.size();++index)
-        if(auto file=nativeFile(root,line,index,pathIdentity);
-            file && requestedFiles.count(*file)) {relevant=true;break;}
+      if(pathIdentity) {
+        if(entry.irregular || named[&entry-inventory.units.data()])
+          for(auto [last,index]:entry.files)
+            if(irregularName(last) || requestedNames.count(last))
+              if(auto file=nativeFile(entry.root,line,index,true);file && requestedFiles.count(*file)) {
+                relevant=true;break;
+              }
+      } else {
+        for(uint64_t index=0;index<=line->Prologue.FileNames.size() && !relevant;++index)
+          relevant=line->Prologue.hasFileAtIndex(index) &&
+              requestedDigests.count(line->Prologue.getFileNameEntry(index).Checksum);
+      }
       if(!relevant)continue;
       std::function<void(DWARFDie,unsigned)> visit=[&](DWARFDie die,unsigned depth) {
         if(depth>128)return;
@@ -543,6 +629,13 @@ private:
         // linkage name. Join the same C declaration through either retained
         // linkage or its enclosing C function, with the source/name/line
         // and existing unique-allocation requirements unchanged.
+        // Every nativeKey key carries the variable's declaration line and
+        // name; a DIE whose pair no requested key has cannot match.
+        auto number=die.getTag()==dwarf::DW_TAG_variable ?
+            dwarf::toUnsigned(die.find(dwarf::DW_AT_decl_line)) : std::nullopt;
+        auto *declaredName=number && *number<=UINT32_MAX ? die.getName(DINameKind::ShortName) : nullptr;
+        if(number && *number<=UINT32_MAX &&
+            requestedLines.count({unsigned(*number),declaredName?declaredName:""}))
         for(bool linkageScope:{true,false})
         if(auto key=nativeKey(die,line,linkageScope,pathIdentity,true);key && requested.count(*key)) {
             // Header statics can have this same declaration key in distinct
