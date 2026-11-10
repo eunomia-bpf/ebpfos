@@ -157,7 +157,8 @@ def boot(tree, raw, out, arm, image, files):
     out.mkdir(exist_ok=True)
     counted = out / 'instructions.txt'
     argv = [str(counter(tree, raw)), sys.executable, str(HERE / 'measure.py'),
-            '--tree', str(tree), '--run', out.parent.name, 'boot-one', arm, out.name]
+            '--tree', str(tree), '--run', out.parent.name,
+            '--arm', arm, '--name', out.name, 'boot-one']
     with (out / 'boot.log').open('w') as log:
         log.write(json.dumps(argv) + chr(10))
         log.flush()
