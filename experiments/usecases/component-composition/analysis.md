@@ -523,3 +523,35 @@ the right, so the two coincide. The separating case — two processes in
 different cgroups sharing one descriptor — needs the composition to be
 attached to the object rather than the task, which is the per-object selection
 the design describes and this image's cgroup rule does not implement.
+
+## A wider sweep of reachable versions
+
+Re-running the pair search over **every** reached holder that any release
+changes (16 holders, all tags the clone carries) yields six components with
+two bodies that both compile and differ in emitted code:
+
+| component | release | source | emitted difference |
+|---|---|---|---|
+| `avg_vruntime` | v7.0 | `kernel/sched/fair.c` | 9 instructions, 7 lines |
+| `place_entity` | v7.0 | `kernel/sched/fair.c` | 6 instructions, 2 lines |
+| `vruntime_eligible` | v7.0 | `kernel/sched/fair.c` | 8 instructions, 11 lines |
+| `inet_ehashfn` | v6.12 | `net/ipv4/inet_hashtables.c` | 24 instructions, 85 lines |
+| `pipe_poll` | v7.2-rc7 | `fs/pipe.c` | 6 instructions, 12 lines |
+| `str2hashbuf_signed` | v7.2-rc7 | `fs/ext4/hash.c` | 4 instructions, 7 lines |
+
+`inet_ehashfn` from v6.12 is the widest difference found so far (85 changed
+instruction lines): the 6.12 body seeds the hash inside the function instead
+of reading the already-seeded secret.
+
+Ten holders have a release difference but no usable version: `__d_instantiate`,
+`__hrtimer_set_next_event`, `__hrtimer_setup`, `build_open_flags`,
+`inet_recvmsg`, `balance_stop`, `format_decode`, `hrtimer_active`,
+`blk_rq_merge_ok` and `cubictcp_init` either fail the image's headers, or the
+optimizer erases their source difference so the emitted code is identical.
+Both outcomes are recorded, not worked around: **a source difference that the
+optimizer erases is not a version**.
+
+The instruction counts are stable: rebuilding `pipe_poll`'s baseline in a
+second attempt produced the same 16-instruction body, and the two candidates
+differ as expected (v6.12 writes `poll_usage` unconditionally, 16
+instructions; v7.2-rc7 guards the store, 6).
