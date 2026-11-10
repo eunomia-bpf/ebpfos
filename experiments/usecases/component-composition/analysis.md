@@ -326,3 +326,34 @@ state, so its per-view difference still needs the proof the paper's scope
 section asks for; the run establishes that the mechanism publishes, executes
 and restores different bodies per cgroup for a component the workload runs,
 not that the difference is semantically correct for shared scheduler state.
+
+### Repeated publication and rollback, four reachable components
+
+`scoped-reach-2`: two rounds, four reachable components (eight per-component
+phases per round order, sixteen in all). Both applications kept their PIDs
+and start times in every phase; cgroup2 mounted; both workloads ran to the
+end.
+
+| component | rounds published | published in | executed (witness) | ids per round |
+|---|---:|---|---|---|
+| `avg_vruntime` | 2 of 2 | both cgroups | left, both rounds | 13 / 19, then 52 / 58 |
+| `inet_ehashfn` | 1 of 2 (right only) | right cgroup | — | 38, then 77 |
+| `pipe_poll` | 0 | — | right cgroup image body | — |
+| `str2hashbuf_signed` | 0 | — | — | — |
+
+Six publications completed with their detach: `avg_vruntime` 7.96 ms and
+8.01 ms (rounds 0, 1) on the left and 8.01/7.96 ms on the right,
+`inet_ehashfn` 8.12 ms and 8.09 ms on the right; detach 25–30 µs each. Each
+round's ids differ from the previous round's, so the versions actually
+changed from round to round rather than being reused.
+
+Two components are reported as not published and their causes are kept, not
+worked around:
+- `pipe_poll` — verifier `rdonly_untrusted_mem` (option A), both sides;
+- `str2hashbuf_signed` — refused on load in this image, and `inet_ehashfn`'s
+  left body was refused while its right body published.
+
+The witness proves execution for `avg_vruntime` on the left in both rounds
+(the changed body) and for `pipe_poll`'s image body on the right; where the
+witness recorded no hit, the phase is reported as not observed rather than
+assumed.
