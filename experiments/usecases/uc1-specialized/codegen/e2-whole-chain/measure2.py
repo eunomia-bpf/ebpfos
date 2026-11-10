@@ -258,10 +258,16 @@ def summarize(tree, run):
                                   minimum=min(values.values()),
                                   maximum=max(values.values())))
     comparisons = [
-        ('specialized', 'selected', 'selected', 'selected'),
-        ('specialized', 'peer', 'peer', 'peer'),
-        ('specialized', 'peer', 'native', 'peer'),
-        ('native', 'peer', 'stock', 'peer'),
+        # Across images, same stage: the selected handle against stock's.
+        ('specialized', 'selected', 'stock', 'selected'),
+        # The peer pays no selection in either image: image cost only.
+        ('specialized', 'peer', 'stock', 'peer'),
+        ('specialized', 'peer', 'generic', 'peer'),
+        # Within one boot: the selected process against its own peer.
+        ('specialized', 'selected', 'specialized', 'peer'),
+        ('generic', 'selected', 'generic', 'peer'),
+        # Selection itself, from the same image with and without publication.
+        ('specialized', 'selected', 'specialized', 'before'),
     ]
     paired = []
     for left, left_stage, right, right_stage in comparisons:
@@ -275,11 +281,14 @@ def summarize(tree, run):
                                min_ratio=min(ratios), max_ratio=max(ratios),
                                ratios=' '.join('%.4f' % value for value in ratios)))
     for name, table_rows in (('selection-summary.csv', table), ('selection-pairs.csv', paired)):
+        if not table_rows:
+            print(name + ': no rows', flush=True)
+            continue
         with (raw / name).open('w', newline='') as stream:
             writer = csv.DictWriter(stream, fieldnames=list(table_rows[0]), lineterminator='\n')
             writer.writeheader()
             writer.writerows(table_rows)
-        print((raw / name).read_text(), flush=True)
+        print(name + ':', len(table_rows), 'rows', flush=True)
 
 
 def dry(tree, run):
