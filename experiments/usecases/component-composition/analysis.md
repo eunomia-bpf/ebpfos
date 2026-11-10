@@ -418,3 +418,46 @@ holds references to each published program after the loader closes its
 descriptors. Reclamation after the final grace period is therefore **pending**
 and is not claimed; the loader probe cannot distinguish an outstanding
 reference from an ID that has outlived its executable memory.
+
+### Paired measurement against one composition (scoped-paired-1)
+
+Each round runs the same workload over the same wall-clock window twice: once
+with no publication (`plain-N`), then once per component with that component
+published in one cgroup. Windows are sequential, 15 s nominal; the published
+windows measure 16.83–16.95 s of guest uptime because the witness pauses add
+time, so rates use measured durations, not the nominal hold. Work completed is
+each application's own file-round counter, which only that application writes.
+
+| window | seconds | left rounds | right rounds | left/s | right/s |
+|---|---:|---:|---:|---:|---:|
+| plain-0 | 15.01 | 3,991 | 4,000 | 265.9 | 266.5 |
+| plain-1 | 15.00 | 4,164 | 4,164 | 277.6 | 277.6 |
+| plain-2 | 15.01 | 4,100 | 4,098 | 273.2 | 273.0 |
+| left-c1-0 | 16.95 | 4,381 | 4,620 | 258.5 | 272.6 |
+| left-c1-1 | 16.87 | 4,300 | 4,538 | 254.9 | 269.0 |
+| left-c1-2 | 16.87 | 4,320 | 4,560 | 256.1 | 270.3 |
+| right-c1-0 | 16.95 | 4,595 | 4,372 | 271.1 | 257.9 |
+| right-c3-0 | 16.83 | 4,483 | 4,267 | 266.4 | 253.5 |
+| right-c1-1 | 16.95 | 4,552 | 4,319 | 268.6 | 254.8 |
+| right-c3-1 | 16.85 | 4,542 | 4,309 | 269.6 | 255.7 |
+| right-c1-2 | 16.94 | 4,554 | 4,327 | 268.8 | 255.4 |
+| right-c3-2 | 16.85 | 4,445 | 4,223 | 263.8 | 250.6 |
+
+Plain median **273.1 rounds/s** (6 windows). The cgroup that ran the changed
+`avg_vruntime` body: median **255.4 rounds/s** = **0.935** of plain. The
+other cgroup, untouched in that window, ran **269.0** = **0.985** of plain.
+
+Two observations, and only two, are supported: the version running in one
+cgroup does not slow the other cgroup appreciably (0.985, within the spread of
+the three plain windows, 265.9–277.6), and the side running the changed body
+completed 6.5% fewer rounds in these windows. The second number is **not
+attributed to the version**: the published windows are longer, they follow a
+witness pause, and `avg_vruntime` is run-queue state whose per-view difference
+still needs the proof the paper's scope section asks for. It is reported as the
+paired observation it is, not as a performance claim.
+
+Nine publications and nine detaches completed in this run with the same
+structure as before; `avg_vruntime` executed (witness) in every left window
+and `inet_ehashfn` published in every `right-c3-N` window. Both applications
+kept PIDs 84/85 and their sockets throughout, and total progress reached
+52,867 / 52,241 rounds by the end of round 2.
