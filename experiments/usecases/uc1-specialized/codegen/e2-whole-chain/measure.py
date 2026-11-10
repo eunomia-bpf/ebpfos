@@ -188,7 +188,13 @@ def sampling(tree, raw, out, arm):
     bracket the whole guest rather than one stage of it.
     """
     before = write_frequencies(out, 'before')
-    argv = [str(counter(tree, raw)), sys.executable, str(HERE / 'measure.py'),
+    # SPECIAL_CPUSET restricts the whole guest to a fixed set of host CPUs, so a
+    # caller can ask whether the host's fast and slow modes are a placement
+    # effect. Unset means the guest runs wherever the scheduler puts it.
+    cpuset = os.environ.get('SPECIAL_CPUSET', '').strip()
+    pinned = ['taskset', '-c', cpuset] if cpuset else []
+    (out / 'cpuset.txt').write_text((cpuset or 'unpinned') + chr(10))
+    argv = [*pinned, str(counter(tree, raw)), sys.executable, str(HERE / 'measure.py'),
             '--tree', str(tree), '--run', out.parent.name,
             '--arm', arm, '--name', out.name, 'boot-one']
     with (out / 'boot.log').open('w') as log:
