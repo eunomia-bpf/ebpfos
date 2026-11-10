@@ -1,18 +1,23 @@
-"""Two continuing applications, each with its own component composition, in one boot.
+"""Two continuing applications, each with its own component version, in one boot.
 
-Each application is a long-running unmodified BusyBox workload in its own
-cgroup. Every round publishes one version into one cgroup through the existing
-kernel-rule publication (`image-link --cgroup`), holds it while both
-applications keep running, and rolls back by detaching. The two compositions
-are therefore independent: what one cgroup runs never changes the other's, and
-detaching one restores only that cgroup's functions.
+Both applications are the experiment's unmodified BusyBox workload, each in
+its own cgroup and each writing its own progress counters. One component has
+two compiled versions (pair.py): the image's own body and a behaviourally
+different body from a neighbouring release. Each round publishes one version
+into one cgroup through the existing kernel-rule path (`image-link --cgroup`)
+and rolls it back by detaching, so:
 
-Before and after every phase the harness records both applications' PIDs,
-start times, descriptors and progress counters, so continuity is observed
-rather than assumed. With --witness the QEMU hardware breakpoint records, per
-phase, which version's JIT code actually executed and under which task.
+- one cgroup runs the changed implementation while the other keeps the
+  image's, which is the per-process composition the experiment asks for;
+- the publication is scoped to a cgroup, so the untouched application is the
+  control that the change did not become global;
+- both applications run throughout, so continuity is observed rather than
+  assumed.
 
-usage: scoped.py --tree T --versions LEFT,RIGHT --run NAME [--rounds 2]
+With --witness the QEMU hardware breakpoint records, per phase, which
+version's JIT code executed and which task was running.
+
+usage: scoped.py --tree T --pair DIR/pair.json --run NAME [--rounds 2]
 """
 import argparse
 import csv
@@ -27,13 +32,10 @@ sys.path.insert(0, str(ROOT))
 from tools.kvm_guest import guest  # noqa: E402
 from tools.kvm_guest.observation import JitObservation  # noqa: E402
 
-# Both applications are the experiment's own unmodified BusyBox workload: a
-# 64 KiB per 10 ms loopback stream plus ext4 file activity, one instance per
-# cgroup, each writing its own progress file.
 WORKLOAD = r'''#!/bin/busybox sh
-# usage: workload.sh DIR PROGRESS STREAM SECONDS
+# usage: workload.sh DIR PROGRESS STREAM PORT SECONDS
 bb=/bin/busybox
-dir=$1 progress=$2 stream=$3 seconds=$4
+dir=$1 progress=$2 stream=$3 port=$4 seconds=$5
 $bb mkdir -p "$dir"
 $bb nc -l -p "$port" > /dev/null &
 server=$!
@@ -55,11 +57,13 @@ while [ "$($bb date +%s)" -lt $end ]; do
  $bb dd if=/dev/zero of="$dir/w/$n/f" bs=4k count=8 2>/dev/null
  $bb cat "$dir/w/$n/f" > /dev/null
  $bb mv "$dir/w/$n/f" "$dir/w/$n/g"
- $bb rm -r "$dir/w/$n"
- $bb sync
+ $bb ln -s g "$dir/w/$n/s"
+ $bb stat "$dir/w/$n/s" > /dev/null
+ $bb ls "$dir/w/$n" > /dev/null
  n=$((n + 1))
  echo "$n" > "$progress"
 done
+$bb rm -r "$dir/w"
 kill $client $server 2>/dev/null
 wait $client
 wait $server
@@ -72,18 +76,17 @@ SNAP = r'''bb=/bin/busybox
  for name in left right; do
   eval pid=\$$name
   echo "$name pid $pid"
-  echo "$name stream $($bb cat /$name.stream 2>/dev/null)"
-  echo "$name rounds $($bb cat /$name.rounds 2>/dev/null)"
-  echo "stat $($bb cat /proc/$pid/stat 2>/dev/null)"
-  for fd in /proc/$pid/fd/*; do echo "fd $name ${fd##*/} $($bb readlink $fd 2>/dev/null)"; done
+  echo "$name stream $($bb cat /"$name".stream 2>/dev/null)"
+  echo "$name rounds $($bb cat /"$name".rounds 2>/dev/null)"
+  echo "stat $($bb cat /proc/"$pid"/stat 2>/dev/null)"
+  for fd in /proc/"$pid"/fd/*; do echo "fd $name ${fd##*/} $($bb readlink "$fd" 2>/dev/null)"; done
  done
 } > "/output/$1.snap" 2>&1
 '''
 
 
-def launch(left, right, rounds, hold, witness):
-    """One guest script: start both applications, alternate publications."""
-    script = f'''exec 2>/output/controller.stderr
+def launch(rounds, hold, witness):
+    script = r'''exec 2>/output/controller.stderr
 set -eu
 bb=/bin/busybox
 $bb ln -s busybox /bin/sh
@@ -92,28 +95,238 @@ $bb mkdir -p /data /sys/fs/cgroup
 $bb losetup /dev/loop0 /disk.img
 $bb mount -t ext4 /dev/loop0 /data
 $bb ifconfig lo 127.0.0.1 up
-$bb mount -t cgroup2 none /sys/fs/cgroup
-echo 0 > /output/cgroup.rc
+$bb mount -t cgroup2 none /sys/fs/cgroup 2> /output/cgroup.stderr
+echo $? > /output/cgroup.rc
 $bb mkdir -p /sys/fs/cgroup/left /sys/fs/cgroup/right
 $bb uname -a > /output/uname
-$bb sh /workload.sh /data/left /left.rounds /left.stream 0  &
+$bb cat /proc/kallsyms > /output/kallsyms
+$bb sh -c 'echo $$ > /sys/fs/cgroup/left/cgroup.procs; exec "$@"' left \
+ $bb sh /workload.sh /data/left /left.rounds /left.stream 5000 0 > /output/left.out 2> /output/left.err &
+left=$!
+$bb sh -c 'echo $$ > /sys/fs/cgroup/right/cgroup.procs; exec "$@"' right \
+ $bb sh /workload.sh /data/right /right.rounds /right.stream 5001 0 > /output/right.out 2> /output/right.err &
+right=$!
+while [ ! -s /left.rounds ] || [ ! -s /right.rounds ]; do $bb usleep 100000; done
+$bb sh /snap.sh both-before
+set +e
+'''
+    for index in range(rounds):
+        # Left runs the changed body, right the image's own body, each
+        # published into its own cgroup: the same component as two different
+        # implementations in one boot.
+        for side, folder in (('left', 'changed'), ('right', 'image')):
+            phase = f'{side}-{index}'
+            script += (f'/image-link --result /output/{phase}.transaction.json --cgroup '
+                       f'/sys/fs/cgroup/{side} /{folder}/image.tsv -- $bb sh /w.sh {phase} '
+                       f'{hold} {int(witness)} > /output/{phase}.loader.log 2> /output/{phase}.loader.stderr\n'
+                       f'echo $? > /output/{phase}.rc\n'
+                       f'$bb printf "COMPOSE_PHASE %s\\n" {phase} > /dev/ttyS0\n'
+                       f'$bb sh /snap.sh published-{phase}\n'
+                       f'$bb printf "COMPOSE_LOADER %s %s\\n" {phase} "$($bb cat /output/{phase}.rc)" > /dev/ttyS0\n'
+                       f'$bb sh /snap.sh rollback-{phase}\n')
+    if witness:
+        script += r'''$bb printf 'COMPOSE_WITNESS_CLOSE\n' > /dev/ttyS0
+read -r reply < /dev/ttyS0
+'''
+    script += r'''$bb sh /snap.sh both-after
+kill -TERM "$left" "$right"
+wait "$left"
+echo $? > /output/left.rc
+wait "$right"
+echo $? > /output/right.rc
+$bb umount /data
+$bb losetup -d /dev/loop0
 '''
     return script
+
+
+WITNESS = r'''set -eu
+phase=$1 hold=$2 witness=$3
+bb=/bin/busybox
+if [ "$witness" = 1 ] && [ -s "/output/$phase.loader.log" ]; then
+ ordinal=0
+ while IFS="$($bb printf '\t')" read -r kind program id address length identity rc; do
+  [ "$kind" = jit ] || continue
+  [ "$rc" = 0 ] || continue
+  [ "$identity" = btf_function ] || continue
+  ordinal=$((ordinal + 1))
+  $bb printf 'COMPOSE_WITNESS_BEGIN %s %s %s %s %s %s %s\n' "$ordinal" "$phase" "$id" "$address" "$length" "$identity" "$$" > /dev/ttyS0
+  read -r reply < /dev/ttyS0
+  [ "$reply" = COMPOSE_WITNESS_GO ]
+  $bb sleep 2
+  $bb printf 'COMPOSE_WITNESS_DONE\n' > /dev/ttyS0
+  read -r reply < /dev/ttyS0
+  [ "$reply" = COMPOSE_WITNESS_RELEASE ]
+ done < "/output/$phase.loader.log"
+fi
+$bb sleep "$hold"
+'''
+
+
+def snapshot(text):
+    result = dict(stats={}, fds={}, stream={}, rounds={}, uptime=None, pids={})
+    for line in text.splitlines():
+        kind, _, rest = line.partition(' ')
+        if kind == 'stat' and ') ' in rest:
+            pid = int(rest.split(' ', 1)[0])
+            fields = rest.rsplit(') ', 1)[1].split()
+            result['stats'][pid] = dict(state=fields[0], start_ticks=int(fields[19]))
+        elif kind == 'fd':
+            side, fd, target = rest.split(' ', 2)
+            result['fds'][f'{side}/{fd}'] = target
+        elif kind in ('left', 'right'):
+            field, _, value = rest.partition(' ')
+            if field in ('stream', 'rounds') and value.strip().isdigit():
+                result[field][kind] = int(value)
+            elif field == 'pid':
+                result['pids'][kind] = int(value)
+        elif kind == 'uptime':
+            result['uptime'] = float(rest.split()[0])
+    return result
+
+
+def analyze(out, rounds, pair):
+    """Read the guest's own records: continuity, publication, execution."""
+    def read(name):
+        path = out/'guest'/(name+'.gz')
+        return gzip.decompress(path.read_bytes()).decode(errors='replace') if path.is_file() else None
+    phases = ['both-before']
+    for index in range(rounds):
+        for side in ('left', 'right'):
+            phases += [f'published-{side}-{index}', f'rollback-{side}-{index}']
+    phases.append('both-after')
+    snaps = {phase: snapshot(read(phase+'.snap') or '') for phase in phases}
+    first = snaps['both-before']
+    rows = []
+    for index in range(rounds):
+        for side in ('left', 'right'):
+            phase = f'{side}-{index}'
+            transaction = json.loads(read(phase+'.transaction.json') or '{}')
+            published = snaps[f'published-{phase}']
+            after = snaps[f'rollback-{phase}']
+            # A continuing application keeps its PIDs and start times, and its
+            # progress counters advance across the publication.
+            staying = all(
+                {pid: stat['start_ticks'] for pid, stat in snap['stats'].items()}
+                == {pid: stat['start_ticks'] for pid, stat in first['stats'].items()}
+                for snap in (published, after))
+            rows.append(dict(
+                phase=phase, cgroup=side,
+                loader_rc=(read(phase+'.rc') or '').strip(),
+                publication_attempted=transaction.get('publication_attempted'),
+                publication_error=transaction.get('publication_error'),
+                restoration_error=transaction.get('restoration_error'),
+                linked_entries=transaction.get('linked_entries'),
+                restored_entries=transaction.get('restored_entries'),
+                same_processes=staying,
+                left_rounds=dict(before=snaps[f'published-{phase}']['rounds'].get('left'),
+                                 after=after['rounds'].get('left')),
+                right_rounds=dict(before=snaps[f'published-{phase}']['rounds'].get('right'),
+                                  after=after['rounds'].get('right'))))
+    witness = json.loads((out/'witness.json').read_text()) if (out/'witness.json').is_file() else []
+    by_phase = {}
+    for row in witness:
+        by_phase.setdefault(row.get('composition_phase'), []).append(row)
+    for row in rows:
+        hits = by_phase.get(row['phase'], [])
+        row['methods_observed'] = len(hits)
+        row['methods_executed'] = sum(bool(hit.get('hardware_hit')) for hit in hits)
+        row['other_task_executions'] = sum(bool(hit.get('hardware_hit')) and
+                                          hit.get('task_matches_application') is False for hit in hits)
+    result = dict(image='inputs/aot.bzImage', pair=pair['holder'],
+                  versions=[version['release'] for version in pair['versions']],
+                  cgroup_mount_rc=(read('cgroup.rc') or '').strip(),
+                  left_rc=(read('left.rc') or '').strip(), right_rc=(read('right.rc') or '').strip(),
+                  left_stdout=read('left.out'), right_stdout=read('right.out'),
+                  left_stderr=read('left.err'), right_stderr=read('right.err'),
+                  controller_stderr=read('controller.stderr')[-4000:],
+                  processes=first['pids'], sockets_live=sum('socket:' in value for value in
+                                                            first['fds'].values()),
+                  stream=dict(before=first['stream'], after=snaps['both-after']['stream']),
+                  rounds_counters=dict(before=first['rounds'], after=snaps['both-after']['rounds']),
+                  phases=rows)
+    (out/'observations.json').write_text(json.dumps(result, indent=2)+chr(10))
+    with (out/'scoped.csv').open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    return result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, required=True)
-    parser.add_argument('--left', required=True, help='prepared package directory for the left composition')
-    parser.add_argument('--right', required=True, help='prepared package directory for the right composition')
+    parser.add_argument('--pair', type=Path, required=True)
     parser.add_argument('--run', required=True)
     parser.add_argument('--rounds', type=int, default=2)
-    parser.add_argument('--hold', type=int, default=30)
-    parser.add_argument('--seconds', type=int, default=180)
+    parser.add_argument('--hold', type=int, default=20)
+    parser.add_argument('--seconds', type=int, default=0)
     parser.add_argument('--witness', action='store_true')
     args = parser.parse_args()
-    print(json.dumps(vars(args), default=str))
+    tree, pair = args.tree.resolve(), json.loads(args.pair.read_text())
+    out = tree/'raw/components'/args.run
+    out.mkdir(parents=True, exist_ok=True)
+    changed = next(version for version in pair['versions']
+                   if version['release'] != pair['versions'][0]['release'])
+    files = {'image-link': tree/'toolchain/llvm-bpf/bin/image-link',
+             'disk.img': tree/'inputs/workloads/e7/lower.img',
+             'workload.sh': out/'workload.sh', 'snap.sh': out/'snap.sh', 'w.sh': out/'w.sh'}
+    (out/'workload.sh').write_text(WORKLOAD)
+    (out/'snap.sh').write_text(SNAP)
+    (out/'w.sh').write_text(WITNESS)
+    image = next(version for version in pair['versions'] if version is not changed)
+    for folder, version in (('changed', changed), ('image', image)):
+        package = json.loads((Path(version['candidate'])/'files.json').read_text())
+        for name, path in package.items():
+            files[folder+'/'+Path(path).name] = Path(path)
+    script = launch(args.rounds, args.hold, args.witness)
+    subprocess.run(['bash', '-n'], input=script, text=True, check=True)
+    (out/'launch.sh').write_text(script)
+    (out/'pair.json').write_text(args.pair.read_text())
+    observer = JitObservation(out/'gdb', out) if args.witness else None
+    buffer, active = b'', ''
+    def serial(process, data):
+        nonlocal buffer, active
+        buffer += data
+        while b'\n' in buffer:
+            line, buffer = buffer.split(b'\n', 1)
+            line = line.strip().decode(errors='replace')
+            line = line[line.find('COMPOSE_'):] if 'COMPOSE_' in line else line
+            reply = None
+            if line.startswith('COMPOSE_PHASE '):
+                active = line.split()[1]
+            elif line.startswith('COMPOSE_WITNESS_BEGIN '):
+                observer.begin(line.split()[1:])
+                observer.row['composition_phase'] = active
+                reply = b'COMPOSE_WITNESS_GO\n'
+            elif line == 'COMPOSE_WITNESS_DONE':
+                observer.end()
+                reply = b'COMPOSE_WITNESS_RELEASE\n'
+            elif line == 'COMPOSE_WITNESS_CLOSE':
+                if observer.sock is not None:
+                    observer.close()
+                reply = b'COMPOSE_WITNESS_CLOSED\n'
+            if reply:
+                process.stdin.write(reply)
+                process.stdin.flush()
+    extra = ('-gdb', 'unix:'+str(observer.path)+',server=on,wait=off') if observer else ()
+    guest(out/'staging', out, tree/'inputs/aot.bzImage', files, script, 'guest',
+          memory_mib=4096, retire_staging=True, on_serial=serial, extra_qemu_args=extra,
+          timeout_seconds=1800)
+    result = analyze(out, args.rounds, pair)
+    print(json.dumps(dict(observations=str(out/'observations.json'),
+                          cgroup=result['cgroup_mount_rc'], left=result['left_rc'],
+                          right=result['right_rc'],
+                          phases=[dict(phase=row['phase'], rc=row['loader_rc'],
+                                       linked=row['linked_entries'],
+                                       restored=row['restored_entries'],
+                                       continuing=row['same_processes'],
+                                       executed=row['methods_executed'])
+                                  for row in result['phases']])))
+    return 0 if all(row['loader_rc'] == '0' and row['linked_entries'] and
+                    row['restored_entries'] and row['same_processes']
+                    for row in result['phases']) else 1
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())

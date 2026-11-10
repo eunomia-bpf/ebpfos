@@ -99,25 +99,29 @@ def main():
             result = subprocess.run(command, capture_output=True, text=True)
             folder.mkdir(parents=True, exist_ok=True)
             (folder/'run.log').write_text(result.stdout+result.stderr)
-            summary = (json.loads((folder/'versions.json').read_text())
-                       if (folder/'versions.json').is_file() else {})
+            packaged = (folder/'versions.json').is_file()
+            summary = json.loads((folder/'versions.json').read_text()) if packaged else {}
             changed = summary.get('code_changed', [])
+            errors = [line.split(': error: ')[-1][:120] for line in
+                      (folder/'run.log').read_text().splitlines() if ': error: ' in line]
             rows.append(dict(holder=item['holder'], release=release,
-                             outcome='built' if changed else 'compiled-without-change',
-                             functions=';'.join(changed)))
+                             outcome=('built' if changed else
+                                      'compiled-without-change' if packaged else 'refused'),
+                             functions=';'.join(changed),
+                             cause='; '.join(errors[:2])))
             if changed:
                 built.append(dict(text=text, release=release, folder=str(folder),
-                                  functions=changed, baseline=str(folder/'baseline')))
+                                  functions=changed,
+                                  baseline=str(folder/'baseline'),
+                                  candidate=str(folder/'candidate')))
         if len(built) + 1 >= args.want:
             # The image's own implementation is the first version; each
             # accepted release body is another. All three bodies compiled
             # against the image's headers.
             accepted = [dict(release=args.image_release, functions=[],
-                             baseline=str(Path(built[0]['folder'])/'baseline'),
-                             candidate=str(Path(built[0]['folder'])/'baseline'))]
+                             candidate=built[0]['baseline'])]
             accepted += [dict(release=row['release'], functions=row['functions'],
-                              baseline=str(Path(built[0]['folder'])/'baseline'),
-                              candidate=row['folder']) for row in built]
+                              candidate=row['candidate']) for row in built]
             break
     with (out/'attempts.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]) if rows else ['holder'])
