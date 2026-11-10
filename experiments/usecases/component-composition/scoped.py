@@ -302,6 +302,9 @@ def analyze(out, rounds, pair, components):
         row['methods_executed'] = sum(bool(hit.get('hardware_hit')) for hit in hits)
         row['other_task_executions'] = sum(bool(hit.get('hardware_hit')) and
                                           hit.get('task_matches_application') is False for hit in hits)
+        # The witness must show the published program executing in the
+        # application, not merely that it loaded.
+        row['execution_observed'] = bool(row['methods_executed'])
     # Which version each cgroup actually published: the transaction's own
     # per-function receipt carries the loaded program id, so the two sides'
     # versions are compared by identity, not inferred from package paths.
@@ -377,7 +380,8 @@ def main():
     parser.add_argument('--rounds', type=int, default=2)
     parser.add_argument('--hold', type=int, default=20)
     parser.add_argument('--seconds', type=int, default=0)
-    parser.add_argument('--witness', action='store_true')
+    parser.add_argument('--witness', action=argparse.BooleanOptionalAction, default=True,
+                        help='record which version actually executed (default on)')
     args = parser.parse_args()
     tree, pair = args.tree.resolve(), json.loads(args.pair.read_text())
     out = tree/'raw/components'/args.run
@@ -448,6 +452,8 @@ def main():
     guest(out/'staging', out, tree/'inputs/aot.bzImage', files, script, 'guest',
           memory_mib=4096, retire_staging=True, on_serial=serial, extra_qemu_args=extra,
           timeout_seconds=1800)
+    if observer is not None:
+        observer.save()
     result = analyze(out, args.rounds, pair, components)
     print(json.dumps(dict(observations=str(out/'observations.json'),
                           cgroup=result['cgroup_mount_rc'], left=result['left_rc'],
