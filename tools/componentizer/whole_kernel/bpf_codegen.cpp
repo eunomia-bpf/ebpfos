@@ -165,11 +165,12 @@ int main(int argc,char **argv) {
   return 0;
  }
  StringRef input,outputPath,cpu="v4",stackLimit="32768",operationBindings,poolNamespace,typeBtf;
- bool stackSizes=false;
+ bool stackSizes=false,sourceInvariants=false;
  for(int i=1;i<argc;++i) {
   StringRef argument=argv[i];
   if(argument=="-mtriple=bpf" || argument=="-filetype=obj")continue;
   if(argument=="-stack-size-section"){stackSizes=true;continue;}
+  if(argument=="--source-invariants"){sourceInvariants=true;continue;}
   if(argument.consume_front("-mcpu=")){cpu=argument;continue;}
   if(argument.consume_front("--type-btf=")){typeBtf=argument;continue;}
   if(argument.consume_front("--aot-pool-namespace=")){poolNamespace=argument;continue;}
@@ -182,7 +183,7 @@ int main(int argc,char **argv) {
   errs()<<"unsupported codegen argument: "<<argv[i]<<'\n';return InvocationFailure;
  }
  if(input.empty() || outputPath.empty() || (cpu!="v3" && cpu!="v4")) {
-  errs()<<"usage: bpf-codegen [-mtriple=bpf] [-mcpu=v3|v4] [-filetype=obj] [--bpf-stack-size=BYTES] [--koperation-bindings=CSV] [--aot-pool-namespace=NAME] INPUT.bc -o OUTPUT.o\n";return InvocationFailure;
+  errs()<<"usage: bpf-codegen [-mtriple=bpf] [-mcpu=v3|v4] [-filetype=obj] [--bpf-stack-size=BYTES] [--source-invariants] [--koperation-bindings=CSV] [--aot-pool-namespace=NAME] INPUT.bc -o OUTPUT.o\n";return InvocationFailure;
  }
  LLVMInitializeBPFTargetInfo();LLVMInitializeBPFTarget();LLVMInitializeBPFTargetMC();
  LLVMInitializeBPFAsmPrinter();LLVMInitializeBPFAsmParser();
@@ -230,7 +231,10 @@ int main(int argc,char **argv) {
  ebpfos::describeArgumentResults(*module);
  ebpfos::describeReadonlyRecordResults(*module);
  ebpfos::describeKernelGlobalWrites(*module);
- ebpfos::describeSourceInvariantDereferences(*module);
+ // Option B holds for the unmodified image only: a module compiled from
+ // its units passes --source-invariants. A changed version is compiled
+ // without it, and its pointers stay nullable as before option B.
+ if(sourceInvariants)ebpfos::describeSourceInvariantDereferences(*module);
  ebpfos::materializeBooleanResults(*module);
  std::error_code ec;raw_fd_ostream output(outputPath,ec,sys::fs::OF_None);
  if(ec){errs()<<ec.message()<<'\n';return OutputFailure;}

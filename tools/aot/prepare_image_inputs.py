@@ -38,7 +38,8 @@ def prepare_entry(entry, bindings, *, codegen, bindings_path=None):
     with_pools, bound, constants = folder/'pools.tmp.o', folder/'bound.tmp.o', folder/'constants.tmp.o'
     for path in (with_pools, bound, constants):
         path.unlink(missing_ok=True)
-    relocate(source, bound, bindings, codegen=codegen, pool_namespace=folder.name)
+    relocate(source, bound, bindings, codegen=codegen, pool_namespace=folder.name,
+             source_invariants=True)
     present = pool(bound, with_pools, constants)
     replace_if_changed(with_pools.resolve(), obj)
     if present:

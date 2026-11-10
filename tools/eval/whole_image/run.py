@@ -473,7 +473,7 @@ def emit_unit(kind, build, source, output, log, *, defer_outputs=False):
                               environment(), defer_outputs=defer_outputs, timeout=None)
     try:
         return emit(Path(log).parent, source, output, codegen=codegen_binary(build),
-                    flags=codegen_flags(), execute=execute)
+                    flags=[*codegen_flags(), '--source-invariants'], execute=execute)
     except BackendFailure as error:
         return error.returncode, error.output
 

@@ -60,16 +60,20 @@ def command_result(returncode, command, *, backend=False, success_codes=(0,), ou
 
 
 def emit(directory, source, output, *, codegen, environment=None, name='codegen',
-         flags=None, execute=None, strip_debug=False):
+         flags=None, execute=None, strip_debug=False, source_invariants=False):
     """Emit one packaged LLVM unit using the production BPF backend.
 
     strip_debug drops DWARF from the object; code, symbols, BTF and stack
     records stay, and DWARF remains in the retained LLVM input.
+    source_invariants marks a unit compiled from the unmodified image: only
+    such a unit carries option B's unchecked dereferences. A changed
+    version is emitted without them.
     """
     output = Path(output)
     pending = output.with_name(output.name+'.new')
     command = [codegen, *(flags if flags is not None else
-                          [*codegen_flags(), '-stack-size-section']), source, '-o', pending]
+                          [*codegen_flags(), '-stack-size-section']),
+               *(['--source-invariants'] if source_invariants else []), source, '-o', pending]
     if execute is None:
         result = run(directory, name, command, environment=environment, backend=True)
     else:

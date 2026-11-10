@@ -9,8 +9,12 @@ from tools.aot.frames import frames
 from tools.aot.prepare import prepare as prepare_export
 
 
-def relocate(source, output, bindings, *, codegen=None, ir=None, pool_namespace=None):
-    """Re-emit retained LLVM calls with target bindings through the BPF backend."""
+def relocate(source, output, bindings, *, codegen=None, ir=None, pool_namespace=None,
+             source_invariants=False):
+    """Re-emit retained LLVM calls with target bindings through the BPF backend.
+
+    source_invariants: the IR was compiled from the unmodified image.
+    """
     source, output = Path(source), Path(output)
     if not bindings and pool_namespace is None:
         output.symlink_to(source.resolve())
@@ -32,7 +36,8 @@ def relocate(source, output, bindings, *, codegen=None, ir=None, pool_namespace=
     emit(output.parent, Path(ir) if ir else source.parent/'load.bc', output,
          codegen=codegen or 'bpf-codegen',
          name=output.stem+'-codegen',
-         flags=[*codegen_flags(), '-stack-size-section', *options], strip_debug=True)
+         flags=[*codegen_flags(), '-stack-size-section', *options], strip_debug=True,
+         source_invariants=source_invariants)
 
 
 def prepare(entries, bindings, output, *, codegen=None):

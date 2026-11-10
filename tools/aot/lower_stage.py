@@ -41,7 +41,9 @@ def stage_recipe(run, compiler, name, previous, plugins, passes):
     definition = dict(previous=previous, plugins=plugins, passes=passes)
     if name == 'codegen':
         from runtime.link.pipeline import codegen_flags
-        definition.update(flags=codegen_flags('v4'), codegen=str(run.codegen_binary(compiler)))
+        # The tree's units are the unmodified image (option B's source).
+        definition.update(flags=[*codegen_flags('v4'), '--source-invariants'],
+                          codegen=str(run.codegen_binary(compiler)))
         return definition
     environment = run.lowering_environment(compiler, passes)
     definition['environment'] = {key: value for key, value in sorted(environment.items())

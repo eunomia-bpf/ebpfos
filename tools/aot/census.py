@@ -216,7 +216,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         try:
             emitted = folder/'program.new.o'
             emit(folder, load, emitted, codegen=codegen, environment={'TMPDIR': '/var/tmp'},
-                 strip_debug=True)
+                 strip_debug=True, source_invariants=True)
             replace_if_changed(emitted, obj)
             entry = dict(object=str(obj), program=read_entry_program(obj), target=name, tier='auto')
             if finalize_entry is not None:

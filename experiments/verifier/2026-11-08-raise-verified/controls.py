@@ -23,7 +23,7 @@ def run(tree, output, private_prototypes=False, source_invariants=False):
             command = command[:-2] + ['-emit-llvm', '-S', '-o', str(ir)]
             commands.append(command)
             subprocess.run(command, check=True)
-            command = [str(tree/'compiler/bpf-codegen'), str(ir), '-o', str(obj)]
+            command = [str(tree/'compiler/bpf-codegen'), '--source-invariants', str(ir), '-o', str(obj)]
         commands.append(command)
         subprocess.run(command, check=True)
         if source_invariants and case >= 20 and case != 21:
