@@ -387,3 +387,34 @@ No reached function has one of the repository's real-fix pairs (103 pairs over
 97 functions), so on this image the neighbouring-release route is the
 available generic source of behaviourally different bodies for the ext4/TCP
 paths, and it yields four components, two of which load and publish.
+
+### Continuity and per-phase progress (scoped-reach-3, snapshots fixed)
+
+The earlier runs' snapshots were written under the left application's PID
+because `snap.sh` replaced its own positional parameters with the PIDs; the
+name is now kept separately. With that fixed, two rounds over four reachable
+components show both applications progressing across every phase:
+
+| | before | after |
+|---|---:|---:|
+| left application file rounds | 8 | 20,793 |
+| right application file rounds | 8 | 20,495 |
+| left stream blocks | 3 | 6,553 |
+| right stream blocks | 4 | 6,553 |
+
+PIDs stayed 84 and 85 throughout, both sockets stayed open, and every phase
+advanced both counters (a typical phase: left 3,358 → 3,360 rounds while the
+left cgroup had the v7.0.8 `avg_vruntime` published). So the switch did not
+stop the application: it kept completing work while the kernel ran a different
+implementation for one process.
+
+Six publications completed in this run: `avg_vruntime` 8.03/8.02 ms and
+8.04/8.16 ms, `inet_ehashfn` 8.07/8.12 ms, detach 24–32 µs. Program ids were
+13/19 in round 0 and 52/58 in round 1 for `avg_vruntime`, 38 and 77 for
+`inet_ehashfn`.
+
+Post-detach lookups return all six ids (`query_rc 0`), so the kernel still
+holds references to each published program after the loader closes its
+descriptors. Reclamation after the final grace period is therefore **pending**
+and is not claimed; the loader probe cannot distinguish an outstanding
+reference from an ID that has outlived its executable memory.
