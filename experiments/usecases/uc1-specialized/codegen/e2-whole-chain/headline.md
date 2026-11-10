@@ -1,92 +1,90 @@
-# The target ratio, on ten pairs
+# The target ratio, on fifteen pairs
 
 ## The number
-
-The brief asks for one paired ratio of the compiler-specialized long-lived
-descriptor hot-cache `pread` path against stock Linux, on real KVM boots,
-reported with its spread.
 
 | Sample | Ratio (specialized / matched stock, elapsed) | Range | Stock faster |
 |---|---:|---:|---:|
 | Cohort `os-20261110`, five pairs | 1.0512 | [1.0487, 1.1446] | 5/5 |
 | Cohort `os2-20261110`, five pairs | 1.1393 | [1.0159, 1.1427] | 5/5 |
-| **Ten pairs pooled** | **1.1053** | **[1.0159, 1.1446]** | **10/10** |
-| Ten pairs, process CPU time | 1.1333 | [1.0625, 1.2000] | 10/10 |
-| Ten pairs, generic arm / stock | 1.1292 | [1.0991, 1.1932] | 10/10 |
+| Cohort `os3-20261110`, five pairs | 1.0476 | [1.0151, 1.0609] | 5/5 |
+| **Fifteen pairs pooled** | **1.0512** | **[1.0151, 1.1446]** | **15/15** |
+| Fifteen pairs, process CPU time | 1.1250 | [1.0000, 1.2000] | 15/15 |
 
-**The specialized path does not beat stock: it is slower in every pair of both
-cohorts.** The single-cohort figure of 1.0512 understated it; the second
-cohort measured 1.1393 and the pooled median is 1.1053. The two cohorts are
-independent runs of the same command under different run names, five
-alternating boots each, on the same images and packages.
+**The specialized path is slower than stock in every pair of all three
+cohorts, and the pooled median is 1.05.** A third cohort was run to test
+whether the first had simply landed low; it landed at 1.0476, within 0.4% of
+the first and 8.5% below the second. So the earlier reading of the two-cohort
+data was wrong in its reason: `os-20261110` was not an outlier that happened
+to be low, and `os2-20261110` is the cohort that ran in a different state. The pooled median
+returned to 1.0512, the value the first cohort alone gave.
 
-What the specialization still does is help against its own baseline: the
-generic arm, which is the identical private chain without the constant-field
-substitution, is 1.1292 over the same ten pairs. Published specialized over
-its own generic arm is 0.9532 in the first cohort, 4/5 pairs faster. So the
-transform removes work and the image it runs in gives more back.
+## The spread is a state, not noise around a mean
 
-## Why the two cohorts differ
+Every pair's stock cell is a flat 164 to 165 ms. The compiled arms are not:
 
-They share images, packages and workload; they differ in when they ran. The
-first has three pairs at 1.049 to 1.051 and two at 1.137 and 1.145. The
-second has eight of its ten boot medians between 1.015 and 1.143 with no tight
-cluster. A pooled median over ten is the figure to quote, and the first
-cohort's 1.0512 should be described as one sample that happened to land low
-rather than as the result.
+| Arm, fifteen boots | Median | Min | Max | Spread |
+|---|---:|---:|---:|---:|
+| Matched stock | 164.7 ms | 164.1 | 184.9 | 12.6% |
+| Generic | 181.8 ms | 181.1 | 196.3 | 8.4% |
+| Specialized | 174.1 ms | 172.3 | 188.8 | 9.5% |
 
-Process CPU time is steadier than elapsed time - 1.1333 in both cohorts
-separately and pooled - because it excludes the host's scheduling noise. That
-makes 1.13 the firmer statement of the two.
+The compiled arms run in two states about 8 to 9% apart and nothing in
+between: generic at 181 or 196 ms, specialized at 172 or 188 ms. Both cohorts
+that mix states show it (`os-20261110` has specialized at 188, 188, 173, 172,
+172 across its cycles; `os3-20261110` mostly fast with one 188). The
+specialized arm's slow state is 187.8 ms median and its fast state 172.5 ms,
+a ratio of 1.0887 between states of the same binary; generic shows the same
+structure at 196.3 and 181.8.
+
+Process CPU time shows no such split: 1.1250 [1.0000, 1.2000] over the same
+fifteen pairs, per-cohort medians 1.1333, 1.1333 and 1.0625, monotone rather
+than bimodal, though its resolution is the workload's 0.01 s `getrusage`
+tick. Elapsed time carries the state; CPU time carries the work.
+
+That is why the cohort medians differ by 9%: a cohort's five boots can land
+mostly in one state. The ratio's spread is therefore not a confidence
+interval around 1.05; it is the range the same image produces depending on
+which state its boots reach. The honest statement is **1.0512 pooled, with
+individual pairs from 1.0151 to 1.1446**, and that the upper end is the slow
+state rather than host noise.
+
+What causes the two states was not found. Both arms of the compiled image
+show it and stock does not, so it is a property of the compiled image's
+execution, not of this lane's harness; the earlier per-cohort reports
+mentioning "shared-host spread" are describing this effect without naming it.
+Finding it needs a per-boot record the current boots do not keep.
 
 ## What the number is and is not
 
-- It is the whole operation, as the workload performs it: 1,048,576
+- It is the whole operation as the workload performs it: 1,048,576
   `pread(fd, buf, 64, 0)` calls on a long-lived descriptor to a hot tmpfs file,
-  each byte-checked, timed by the workload's own clock on the same four-vCPU
-  guest configuration and the same matched stock kernel the isolation tree
-  builds from its own configuration (`-Os`, Clang18 full LTO, `.config`
-  identical apart from `CONFIG_PAHOLE_VERSION`, `CONFIG_BPF_STACK_SHIFT` and
-  the `CONFIG_EBPFOS*` family).
-- It is not a verified-tier result. The body loads and publishes in the
-  `trusted` tier; the ordinary verifier refuses it (`unreachable insn`, -22) in
-  every boot, as the earlier report records. Performance and verification are
-  separate results, and this is the performance one.
-- It is not attributable to the transform. The transform's own contribution
-  is the specialized-versus-generic comparison, which is favourable; the gap
-  to stock is the image's cost, attributed at instruction level in
-  `cost-analysis.md`: the bodies grow (`vfs_read` 116 to 181 instructions),
-  the entry windows cost 2.7 ns per call, and fork additionally pays for
-  absolute addresses.
-
-## The two cohorts booted the same artifacts
-
-Pooling is only sound if both ran the same kernel and the same candidate, so it
-is checked from the boots' own records rather than assumed. Both cohorts name
-the same two image paths; each `00-specialized` boot reports program id 8,
-target BTF id 38049, tier `trusted` and the same `-22` verifier refusal; and
-both point at the same prepared object (sha1 `ef53f860...`, mtime 01:44Z for
-both). Job 293 did not rerun `special-prepare`, so nothing was rebuilt between
-the cohorts. The compressed publication receipts differ in bytes only through
-their timestamps.
+  each byte-checked, on four vCPUs with `pti=off`, against the matched stock
+  kernel the isolation tree builds from its own configuration (`-Os`, Clang18
+  full LTO, `.config` identical apart from `CONFIG_PAHOLE_VERSION`,
+  `CONFIG_BPF_STACK_SHIFT` and the `CONFIG_EBPFOS*` family).
+- It is not a verified-tier result: the body loads and publishes at `trusted`,
+  and the ordinary verifier refuses it with `unreachable insn`, -22, in every
+  boot.
+- It is not attributable to the transform. Specialized against its own generic
+  arm is 0.9532 in the first cohort, so the constant-field substitution helps;
+  the gap to stock is the image's cost, attributed at instruction level in
+  `cost-analysis.md` and `bodygrowth.md`.
+- The second stock line, unmodified upstream at the upstream default `-O2`, is
+  1.1028 [1.1013, 1.1994] against the specialized arm.
 
 ## Method
 
-Both cohorts come from `measure.py pairs` through queue job 273 and job 293,
+Three cohorts from `measure.py pairs` through queue jobs 273, 293 and 298,
 each: `special-prepare` then five alternating cycles of matched stock, generic
-and specialized, three repetitions of each workload stage per boot (before
-publication, under the loader, after restoration). Every compiled boot
+and specialized, three repetitions per stage per boot. Every compiled boot
 requires three publication receipts with `attempted`, `published` and
-`restored` true and exit status 0; all twenty compiled boots across the two
-cohorts satisfied that, sixty receipts in total.
-`pool.py` recomputes both cohorts and the pooled sample from the raw
-`measure.csv` files, so the pooled figure is reproducible from the evidence.
+`restored` true and exit status 0; all thirty compiled boots satisfied that.
+All three cohorts boot the same two images and the same prepared object
+(program id 8, target BTF id 38049, object sha1 `ef53f860...`), checked from
+the boots' own records. `pool.py` recomputes each cohort and the pool from the
+raw `measure.csv` files.
 
 ## Evidence
 
-`TREE/raw/specialization/measure/{os-20261110,os2-20261110}/` hold the two
-cohorts; `measure-summary.csv`, `measure-pairs.csv` and `pool-elapsed_ns.json`
-/ `pool-cpu_s.json` sit beside them and are copied here as
-`measure-pairs.csv`, `measure-o2-pairs.csv`, `pooled-elapsed.json` and
-`pooled-cpu.json`. Queue jobs 273 and 293; commits b3c58ded9e, 94540c1e19,
-5736bd5ead.
+`TREE/raw/specialization/measure/{os-20261110,os2-20261110,os3-20261110}/`;
+`pool-elapsed_ns.json` and `pool-cpu_s.json` here. Queue jobs 273, 293, 298.
