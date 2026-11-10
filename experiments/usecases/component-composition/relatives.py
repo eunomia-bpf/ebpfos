@@ -111,6 +111,8 @@ def main():
     parser.add_argument('--releases', nargs='+', required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--kernel', type=Path, default=ROOT/'kernel')
+    parser.add_argument('--reach', type=Path,
+                        help='reach.csv: compare only holders the application reached')
     args = parser.parse_args()
     tree, out = args.tree.resolve(), args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
@@ -119,6 +121,10 @@ def main():
                for row in csv.DictReader((inputs/'function-sources.csv').open())}
     eligible = [row for row in csv.DictReader((inputs/'components.csv').open())
                 if row['replaceable'] == 'True']
+    if args.reach:
+        reached = {row['holder'] for row in csv.DictReader(open(args.reach))
+                   if int(row['reached_entries'] or 0) > 0}
+        eligible = [row for row in eligible if row['id'] in reached]
     by_file = {}
     for row in eligible:
         for name in json.loads(row['holder_functions']):
