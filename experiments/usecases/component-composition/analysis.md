@@ -494,3 +494,32 @@ Window counts from this run are not used for the paired comparison: the left
 side never published, so its windows measure the failed-transaction path
 (0 rounds recorded, since the loader aborted before the workload ran), and the
 right-side windows are 15 s of plain work.
+
+### Descriptor transfer and a blocked operation across a switch (scoped-state-2)
+
+`state.c` is a guest controller, built by the shared measure Makefile, that
+runs inside the published window. Two rounds, two components, witness on; six
+phases published (left `avg_vruntime` and right `avg_vruntime`/`inet_ehashfn`
+per round and on the second component). In **all six** published windows:
+
+| observation | result |
+|---|---|
+| descriptor sent with SCM_RIGHTS | sent, received, child read 1 byte, receiver exit 0 |
+| parent reads through its own reference | 2 of 2 (before and after the transfer) |
+| read(2) outstanding when the switch happened | returned after 2.0035–2.0038 s |
+
+So a live `struct file` and its inode crossed a process boundary while one
+process's kernel implementation was published and rolled back beneath both of
+them, and both processes reached the same object: not a copy. The blocked
+`read(2)` was outstanding for the whole switch and its wakeup ran after it.
+
+Both applications kept PIDs 84/85 and advanced from 5 to 50,310 / 49,669
+rounds across the run, so the composition changed under live traffic.
+
+What this does **not** say: whether a descriptor shared between processes
+follows the object's version or the receiving process's composition. Both
+processes here are in the left cgroup for the left phases and the right for
+the right, so the two coincide. The separating case — two processes in
+different cgroups sharing one descriptor — needs the composition to be
+attached to the object rather than the task, which is the per-object selection
+the design describes and this image's cgroup rule does not implement.
