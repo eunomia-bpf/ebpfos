@@ -253,8 +253,8 @@ if [ "$witness" = 1 ] && [ -s "/output/$phase.loader.log" ]; then
  done < "/output/$phase.loader.log"
 fi
 $bb sleep 2
-$bb /compose-state block > /output/state-block-$phase 2>&1 || :
-$bb /compose-state pass /shared.dat > /output/state-pass-$phase 2>&1 || :
+$bb sh -c '/compose-state block' > /output/state-block-$phase 2>&1 || :
+$bb sh -c '/compose-state pass /shared.dat' > /output/state-pass-$phase 2>&1 || :
 $bb sleep "$hold"
 $bb sh /snap.sh held-end-$phase
 echo "$hold" > "/output/$phase.window"
