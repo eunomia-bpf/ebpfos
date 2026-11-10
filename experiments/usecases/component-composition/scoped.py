@@ -23,6 +23,7 @@ import argparse
 import csv
 import gzip
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -251,6 +252,9 @@ if [ "$witness" = 1 ] && [ -s "/output/$phase.loader.log" ]; then
   [ "$reply" = COMPOSE_WITNESS_RELEASE ]
  done < "/output/$phase.loader.log"
 fi
+$bb sleep 2
+$bb /compose-state block > /output/state-block-$phase 2>&1 || :
+$bb /compose-state pass /shared.dat > /output/state-pass-$phase 2>&1 || :
 $bb sleep "$hold"
 $bb sh /snap.sh held-end-$phase
 echo "$hold" > "/output/$phase.window"
@@ -414,6 +418,26 @@ def analyze(out, rounds, pair, components, combined=False):
             left=(start['end'] or 0) - (start['start'] or 0),
             right=(end['end'] or 0) - (end['start'] or 0))
     seconds = sorted({row['held']['seconds'] for row in rows if row['held']['seconds']})
+    # The two remaining observations, read from the guest's own output: a
+    # descriptor carried between processes, and a read outstanding across the
+    # switch. A phase with no file simply has no observation.
+    state = {}
+    for row in rows:
+        block = read('state-block-' + row['phase']) or ''
+        passed = read('state-pass-' + row['phase']) or ''
+        state[row['phase']] = dict(
+            blocked=dict(waited_ns=(re.search(r'waited_ns (\d+)', block) or [None, None])[1],
+                         returned='block read 1 byte' in block,
+                         steps=re.findall(r'step (\S+)', block)),
+            descriptor=dict(
+                sent='descriptor-sent' in passed,
+                received='received-descriptor' in passed,
+                child_read=bool(re.search(r'pass child read 1 byte', passed)),
+                parent_reads=len(re.findall(r'pass parent (?:before|after) 1 byte', passed)),
+                receiver_status=(re.search(r'pass receiver status (\d+)', passed) or
+                                 [None, None])[1],
+                steps=re.findall(r'step (\S+)', passed)))
+    result['state'] = state
     result['windows'] = dict(plain=plain, composed=composed, seconds=seconds,
                              published=[row['phase'] for row in rows
                                         if (row['linked_entries'] or 0) > 0])
@@ -455,7 +479,11 @@ def main():
     files = {'image-link': tree/'toolchain/llvm-bpf/bin/image-link',
              'disk.img': tree/'inputs/workloads/e7/lower.img',
              'workload.sh': out/'workload.sh', 'start.sh': out/'start.sh',
+             'compose-state': tree/'inputs/workloads/compose-state',
+             'shared.dat': tree/'inputs/workloads/shared.dat',
              'snap.sh': out/'snap.sh', 'w.sh': out/'w.sh'}
+    subprocess.run(['make', '-f', str(ROOT/'runtime/measure/Makefile'), 'T='+str(tree),
+                    str(tree/'inputs/workloads/compose-state')], check=True)
     (out/'workload.sh').write_text(WORKLOAD)
     (out/'start.sh').write_text(START)
     (out/'snap.sh').write_text(SNAP)

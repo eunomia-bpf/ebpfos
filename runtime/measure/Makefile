@@ -8,6 +8,18 @@ $(OUT)/low-level: $(ROOT)/runtime/measure/low_level_workload.c
 	mkdir -p $(OUT)
 	$(CC) -O2 -static $< -o $@
 
+# The composition observations: a descriptor crossing processes and a read
+# outstanding across a switched window. One small controller, no wrappers.
+$(OUT)/compose-state: $(ROOT)/experiments/usecases/component-composition/state.c
+	mkdir -p $(OUT)
+	$(CC) -O2 -static -Wall -Wextra -Werror $< -o $@
+
+# A byte-addressable file the two processes can both read through the same
+# inode while the kernel changes beneath them.
+$(OUT)/shared.dat:
+	mkdir -p $(OUT)
+	printf 'abcdefghijklmnop' > $@
+
 # E7 uses the producer's userspace headers and libbpf, with its existing
 # workload/controller source. The disk is a reusable fixture, not a build tree.
 SDK := $(T)/toolchain/llvm-bpf
