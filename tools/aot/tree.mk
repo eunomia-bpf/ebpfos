@@ -227,9 +227,20 @@ special-prepare: $(SPECIAL)/generic/package/image.tsv $(SPECIAL)/specialized/pac
 special-admit: special-prepare
 	$(PYTHON) $(SPECIAL_SOURCE)/source.py --tree $(T) admit
 
-.PHONY: special-preflight
+.PHONY: special-preflight special-measure special-measure-o2 special-summary
 special-preflight: special-prepare
 	$(PYTHON) $(SPECIAL_SOURCE)/source.py --tree $(T) preflight
+
+# E2 paired boots: generic, specialized and matched stock, then the ordinary
+# -O2 stock as a second line. Both keep raw evidence under T/raw and print the
+# paired ratios; SPECIAL_RUN names one cohort.
+SPECIAL_RUN ?= measure
+special-measure: special-prepare
+	$(PYTHON) $(SPECIAL_SOURCE)/measure.py --tree $(T) --run $(SPECIAL_RUN) pairs
+special-measure-o2: special-prepare
+	$(PYTHON) $(SPECIAL_SOURCE)/measure.py --tree $(T) --run $(SPECIAL_RUN) o2
+special-summary:
+	$(PYTHON) $(SPECIAL_SOURCE)/measure.py --tree $(T) --run $(SPECIAL_RUN) summarize
 
 # Scoped policy evaluation uses the existing compiled image and upstream stock.
 POLICY_RUN ?= current
