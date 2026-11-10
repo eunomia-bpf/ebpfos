@@ -6,7 +6,7 @@ each one is measured; the sections after them give the raw observations.
 
 | condition | result | where |
 |---|---|---|
-| versions change behaviour, not tunables | six components with two bodies that both compile and differ in emitted code; source and code difference per component | "A wider sweep of reachable versions" |
+| versions change behaviour, not tunables | **19** components with two bodies that both compile and differ in emitted code; each changes exactly one definition (2–41 lines), verified per component | "The pool at 293 reachable holders", "Every version is one definition" |
 | components chosen by what the application executes | 6,589 of 6,650 eligible view-scope holders probed by kprobe, 252 reached | "Per-process composition, measured on what the application executes" |
 | no already-hooked implementation counted | 13 struct_ops types read from the image's own `register_bpf_struct_ops` sites and excluded | same |
 | one boot, two processes, different compositions | `avg_vruntime` ran as program 13 in one cgroup and 19 in the other, then 52 and 58; witness-proven execution | same, and "Six components per side" |
@@ -24,7 +24,11 @@ each one is measured; the sections after them give the raw observations.
 
 What is **not** established, and is reported as open:
 - the reachable pool is thin on the read, write, open, TCP-send and ext4
-  paths: 49 reached holders there, of which six yield a usable version. The
+  paths: 49 reached holders there, of which six yield a usable version at the
+  first sample; the 19-component pool adds `kernfs_name_hash`/
+  `kernfs_name_compare`, `bio_add_page`, `fault_in_readable`, `mas_walk`,
+  `mas_prev_setup`, `rcu_gpnum_ovf`, `get_data`, `insn_get_prefixes` and
+  `text_poke_memcpy`. The
   conservative `incomplete inline coverage` flag is ORed across a closure's
   members and is being narrowed elsewhere; the pool should widen when it lands.
 - **no driver component is composed yet, and the samples say why.** The first
@@ -53,7 +57,9 @@ What is **not** established, and is reported as open:
   has, which is a newer-image problem rather than a selection one.
 - `avg_vruntime`, `place_entity` and `vruntime_eligible` are run-queue state;
   their per-view difference still needs the proof the paper's scope section
-  asks for.
+  asks for. Measured: `avg_vruntime`'s two bodies differ in a weight helper
+  that is a no-op unless `cfs_rq->sum_shift` is non-zero, so on this workload
+  they execute different instructions and compute the same average.
 - the two bodies of a shared object must agree on its field meaning
   (differential effects); this run observes the sharing but does not check the
   agreement.
