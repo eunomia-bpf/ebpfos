@@ -35,8 +35,8 @@ cluster. A pooled median over ten is the figure to quote, and the first
 cohort's 1.0512 should be described as one sample that happened to land low
 rather than as the result.
 
-Process CPU time is steadier than elapsed time — 1.1333 in both cohorts
-separately and pooled — because it excludes the host's scheduling noise. That
+Process CPU time is steadier than elapsed time - 1.1333 in both cohorts
+separately and pooled - because it excludes the host's scheduling noise. That
 makes 1.13 the firmer statement of the two.
 
 ## What the number is and is not
@@ -58,6 +58,17 @@ makes 1.13 the firmer statement of the two.
   `cost-analysis.md`: the bodies grow (`vfs_read` 116 to 181 instructions),
   the entry windows cost 2.7 ns per call, and fork additionally pays for
   absolute addresses.
+
+## The two cohorts booted the same artifacts
+
+Pooling is only sound if both ran the same kernel and the same candidate, so it
+is checked from the boots' own records rather than assumed. Both cohorts name
+the same two image paths; each `00-specialized` boot reports program id 8,
+target BTF id 38049, tier `trusted` and the same `-22` verifier refusal; and
+both point at the same prepared object (sha1 `ef53f860...`, mtime 01:44Z for
+both). Job 293 did not rerun `special-prepare`, so nothing was rebuilt between
+the cohorts. The compressed publication receipts differ in bytes only through
+their timestamps.
 
 ## Method
 

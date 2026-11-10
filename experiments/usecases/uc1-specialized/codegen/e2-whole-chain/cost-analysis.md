@@ -18,19 +18,19 @@ allocation, no body worth naming.
 | `syscall-cost` (entry only) | 73.76 ms | 76.55 ms | **1.0378** | +2.7 ns |
 | Hot pread | 163.87 ms | 183.58 ms | 1.1211 | +18.8 ns |
 | Hot stat | 329.48 ms | 380.59 ms | 1.1752 | +48.7 ns |
-| Raw fork | 28.82 ms | 56.69 ms | 1.8285 | +27.2 µs |
+| Raw fork | 28.82 ms | 56.69 ms | 1.8285 | +27.2 Âµs |
 
 The entry overhead is 2.7 ns per call and its range is the tightest of the
 four: [1.0366, 1.0448], all five pairs above 1.03. That is the four window
 checks, and it is 3.8% of a `getpid`. It is **not** what makes the read path
 slow: the read gap is 18.8 ns per operation, seven times the entry figure, and
-the stat gap is 48.7 ns, eighteen times. Those belong to the bodies —
+the stat gap is 48.7 ns, eighteen times. Those belong to the bodies -
 `vfs_read` grows 116 to 181 instructions and `shmem_file_read_iter` 147 to
-191 — not to the entry.
+191 - not to the entry.
 
 ## Fork is the exception, and it is two effects
 
-Fork's 27.2 µs per call cannot come from the entry (2.7 ns) or from the chain's
+Fork's 27.2 Âµs per call cannot come from the entry (2.7 ns) or from the chain's
 instruction growth (1.31). The chain's page span barely moves, eight to nine
 4 KiB pages, so it is not a footprint effect either. What is left is what the
 copies do differently once inside:
@@ -47,7 +47,7 @@ first, plus 38 more sites that were not relative in Native, for 83 extra
 `movabs`. A `movabs` is a ten-byte instruction feeding a load or a call, so
 each such site costs an extra instruction and an extra dependency in the
 address chain, and the sites sit inside `copy_thread` (+67 loads),
-`copy_signal` (+58) and `cgroup_can_fork` (+52) — the three functions that
+`copy_signal` (+58) and `cgroup_can_fork` (+52) - the three functions that
 walk per-task state most.
 
 Measured fork is 1.83 while its bodies grow 1.31. The remainder is consistent

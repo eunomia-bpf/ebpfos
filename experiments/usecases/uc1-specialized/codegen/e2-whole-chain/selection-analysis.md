@@ -22,7 +22,7 @@ Each boot runs three stages. `before` and `after` are one workload process
 alone. `peer` and `selected` run **concurrently**: the peer process starts
 first and stays outside the cgroup while the loader publishes and runs the
 selected child inside it. Every workload execution is the unchanged 1,048,576
-× `pread(fd, buf, 64, 0)` on one tmpfs file, byte-checked.
+Ã— `pread(fd, buf, 64, 0)` on one tmpfs file, byte-checked.
 
 All nine controller scripts returned 0; all published boots carry two receipts
 with `attempted`, `published`, `restored`, tier `trusted`, program ids 8 and
@@ -48,7 +48,7 @@ Paired ratios, per-cycle median then median over three pairs.
 | Specialized selected / same boot before publication | 1.0781 | [0.9861, 1.1592] | 1.0625 |
 
 Selection cost, from the loader's own cold-path record in all six published
-boots: publication 50.8 to 53.4 ms, detach 13.7 to 77.4 µs. These are outside
+boots: publication 50.8 to 53.4 ms, detach 13.7 to 77.4 Âµs. These are outside
 application execution and are paid once per published handle, not per call.
 
 ## What the numbers say
@@ -64,7 +64,7 @@ the selected process is 0.9985 against its own concurrently running peer,
 [0.9831, 1.0933]. In a generic boot the same comparison is 1.1306
 [1.0868, 1.1324]: the generic chain is *slower* than the peer, which is the
 entry-window cost this lane attributed in the previous report. Publishing the
-specialized chain removes that penalty and lands level with the peer — it does
+specialized chain removes that penalty and lands level with the peer - it does
 not get ahead of stock, because stock is also level with the peer while
 avoiding the support image.
 
