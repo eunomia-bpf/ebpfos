@@ -42,9 +42,12 @@ The likely reason is in the attributes above: the source IR marks these
 functions `optsize`, and the unit pipeline optimizes with `default<O2>` while
 native was built with `-Os` from the same IR. `-Os` and `-O2` trade register
 pressure against code size differently, and a body compiled for size keeps
-more values in memory. This is a hypothesis consistent with the evidence;
-proving it needs a unit rebuild with `default<Os>`, which changes the compiled
-image and was not attempted here.
+more values in memory. That hypothesis is now tested and fails:
+[os-probe.md](os-probe.md) re-ran a real unit's stage chain with
+`default<Os>` and got byte-identical bitcode, because these functions already
+carry `optsize` in their own attributes and that overrides the module default.
+The spills come from the unit pipeline's own IR stages or the BPF register
+allocator, not from the optimization level.
 
 ## What this corrects
 
