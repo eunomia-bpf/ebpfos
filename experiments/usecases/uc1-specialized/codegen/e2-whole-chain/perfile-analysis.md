@@ -82,6 +82,50 @@ file system needs either a narrower scope or a second assumption.
 The generic arm is the control that makes the attribution: same chain, same
 loading, same publication, correct data. Only the substituted body is wrong.
 
+## Why the foreign handle reads zero, from the kernel source
+
+The substituted path calls `shmem_file_read_iter`. Its first act on any file
+is `shmem_get_folio(inode, index, 0, &folio, SGP_READ)`, and that function
+opens with two tests:
+
+```c
+if (WARN_ON_ONCE(!shmem_mapping(inode->i_mapping)))
+    return -EINVAL;
+...
+if (sgp <= SGP_CACHE &&
+    ((loff_t)index << PAGE_SHIFT) >= i_size_read(inode))
+    return -EINVAL;
+```
+
+`shmem_mapping` is `mapping->a_ops == &shmem_aops`, and an ext4 inode's
+`i_mapping->a_ops` is `ext4_aops`, so the first test fails and the function
+returns `-EINVAL` before touching the folio.
+
+The caller then does exactly what it is written to do with that error:
+
+```c
+error = shmem_get_folio(inode, index, 0, &folio, SGP_READ);
+if (error) {
+    if (error == -EINVAL)
+        error = 0;
+    break;
+}
+...
+return retval ? retval : error;
+```
+
+`-EINVAL` means "the file ended inside the page" to this function, so it
+becomes a successful zero-length read: `retval` is still 0, `error` is
+cleared, and 0 is returned. That is the measured zero, for every one of
+1,048,576 calls, at offset 0 of a 256 MiB file.
+
+Nor is the kernel faulted into saying so. That first check is a
+`WARN_ON_ONCE`, and this configuration has `# CONFIG_BUG is not set`, so the
+macro expands to a no-op: the guest's retained `dmesg` for these boots carries
+no warning, which was checked in all three specialized boots. A zero-length
+`pread` is also a legal result for the workload to accept, so neither side
+reports anything; only the recorded assumption says the answer is wrong.
+
 ## Limits
 
 - Three cycles, two repetitions per cell per boot. The tmpfs ratios carry the
@@ -89,9 +133,10 @@ loading, same publication, correct data. Only the substituted body is wrong.
 - The ext4 file is a fixed 256 MiB payload created by the existing `e4-assets`
   fixture; the read is at offset 0, so it is one hot page and a page-cache
   hit, not a disk measurement.
-- The zero-byte result is observed, not explained at instruction level. The
-  likely cause is the substituted read path computing a length from the tmpfs
-  shape, but this report does not disassemble that path.
+- The zero-byte result is explained at source level above, not disassembled at
+  instruction level: the chain reaches `shmem_file_read_iter`, whose behaviour
+  on a foreign inode the kernel source in `TREE/kernel/mm/shmem.c` gives
+  exactly.
 
 ## Evidence
 
