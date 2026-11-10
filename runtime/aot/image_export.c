@@ -109,13 +109,26 @@ static long monotonic_seconds(void)
  return now.tv_sec;
 }
 
-/* CPU time a load worker has used, including the verifier inside bpf(). */
+/* CPU time a load worker has used, including the verifier inside bpf().
+ * The user and system ticks of /proc/PID/stat need no POSIX CPU-time
+ * clock: a guest kernel without CONFIG_POSIX_TIMERS has none, and a fixed
+ * -1 reading made every load longer than EXPORT_HUNG_SECONDS look idle. */
 static long worker_cpu_ms(pid_t pid)
 {
- clockid_t clock;
- struct timespec used;
- if (clock_getcpuclockid(pid, &clock) || clock_gettime(clock, &used)) return -1;
- return used.tv_sec*1000+used.tv_nsec/1000000;
+ char path[64], text[1024];
+ unsigned long user, system;
+ long ticks = sysconf(_SC_CLK_TCK);
+ snprintf(path, sizeof(path), "/proc/%d/stat", (int)pid);
+ FILE *file = fopen(path, "re");
+ if (!file) return -1;
+ size_t length = fread(text, 1, sizeof(text)-1, file);
+ fclose(file);
+ text[length] = 0;
+ char *name_end = strrchr(text, ')');
+ if (!name_end || ticks <= 0 ||
+     sscanf(name_end+1, " %*c %*d %*d %*d %*d %*d %*u %*u %*u %*u %*u %lu %lu", &user, &system) != 2)
+  return -1;
+ return (long)((user+system)*1000/(unsigned long)ticks);
 }
 
 static FILE *part_file(const char *directory, const char *kind, size_t index)
