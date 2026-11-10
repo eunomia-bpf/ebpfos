@@ -48,7 +48,9 @@ chain was generated, admitted and published, and measured on real KVM boots:
 | Specialized / ordinary `-O2` stock | 1.1028 [1.1013, 1.1994] |
 
 **The pass criterion is missed: stock was faster in every one of the
-thirty-five pairs.** The transform works -- the same chain without the
+thirty-five pairs.** The margin is 7.6 ns per call against stock's 156.9, and
+2.7 ns of it is the entry windows; with those free the ratio would still be
+1.0312 (`headroom.md`), so the body itself has to get about 3% cheaper. The transform works -- the same chain without the
 constant-field substitution is 4.9% slower again -- but the image it runs in
 costs more than the transform saves.
 

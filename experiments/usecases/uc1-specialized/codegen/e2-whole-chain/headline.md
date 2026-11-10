@@ -14,6 +14,12 @@ Two cohorts of five, 1.0482 and 1.0484; the unpinned cohorts agree with the
 median to 0.3% while spanning about forty times as much. [pinned2.md](pinned2.md)
 has the replication. Either way the specialized path is about 5% slower than stock.
 
+A bound worth having beside it: the chain pays 7.6 ns per call more than
+stock, of which 2.7 ns is the entry windows that make it replaceable at all.
+Removing those entirely would still leave 1.0312 ([headroom.md](headroom.md) has the
+arithmetic), so the body itself has to get about 3% cheaper for this
+comparison to reach 1.0.
+
 The unpinned measurement follows, because it is what the tree's isolation
 configuration produces as it runs.
 
