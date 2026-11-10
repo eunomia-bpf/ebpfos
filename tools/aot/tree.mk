@@ -74,7 +74,7 @@ units: native tools $(T)/units/compilation.json
 # Its time changes only when a per-CPU variable moves.
 $(IN)/percpu-layout.tsv: $(IN)/native.vmlinux tools/aot/tree.py
 	$(PYTHON) -m tools.aot.tree percpu-layout --tree $(T)
-$(T)/units/compilation.json: FORCE $(T)/features.stamp
+$(T)/units/compilation.json: FORCE $(T)/features.stamp $(IN)/native-readers.bc
 	$(UNITS) extract
 	$(UNITS) -j$(JOBS) all
 FORCE:
@@ -90,6 +90,17 @@ $(RAW)/native.btf.stamp: $(IN)/native.vmlinux
 	cmp -s $(IN)/native.btf.new $(IN)/native.btf || mv $(IN)/native.btf.new $(IN)/native.btf
 	touch $@
 $(IN)/native.btf: $(RAW)/native.btf.stamp ;
+
+# The linked IR reduced to the bodies a readonly reader can import, with the
+# metadata they reach (component_link::keepNativeReaders). The types stage
+# opens it for each unit in place of the whole linked IR.
+$(RAW)/native-readers.stamp: $(IN)/linked-ir.bc $(C)/types.so
+	mkdir -p $(RAW)
+	opt-18 -load-pass-plugin=$(C)/types.so -passes=ebpfos-native-readers $(IN)/linked-ir.bc \
+	  -o $(IN)/native-readers.bc.new > $(RAW)/native-readers.log
+	cmp -s $(IN)/native-readers.bc.new $(IN)/native-readers.bc || mv $(IN)/native-readers.bc.new $(IN)/native-readers.bc
+	touch $@
+$(IN)/native-readers.bc: $(RAW)/native-readers.stamp ;
 
 EXPORTER_SOURCES := $(wildcard runtime/aot/*.c runtime/aot/*.h runtime/link/*.c runtime/link/*.h)
 $(IN)/exporter/image_export: $(EXPORTER_SOURCES)

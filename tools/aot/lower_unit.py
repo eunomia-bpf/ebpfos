@@ -32,6 +32,9 @@ def make_rules(tree, compiler, native, planned=None):
         # Other Native facts still require the configuration. Per-CPU layout
         # is a census input; assembly retains source coordinates and features.
         features = ' $(CONFIG)'+(' $(FEATURES)' if name == 'assembly' else '')
+        # A stage that imports Native readers reruns when their bodies change.
+        if name != 'codegen' and 'EBPFOS_NATIVE_BODY_IR' in run.lowering_environment(compiler, passes):
+            features += ' $(READERS)'
         lines += [prefix+name+'.stamp: '+inputs+' '+str(recipe)+' '+tools+features+' '+str(Path(__file__).with_name('lower_stage.py')),
                   '\t@$(PYTHON) -m tools.aot.lower_unit --compiler $(C) --native $(NATIVE) --source '+
                   ('$(T)/src/$*.bc' if previous is None else '$(@D)/'+previous+'.bc')+

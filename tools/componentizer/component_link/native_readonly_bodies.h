@@ -5,6 +5,7 @@
 #include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
+#include "llvm/Bitcode/BitcodeReader.h"
 #include "llvm/IRReader/IRReader.h"
 #include "llvm/Support/SourceMgr.h"
 #include "llvm/Support/FileSystem.h"
@@ -14,6 +15,31 @@
 #include <cstdlib>
 
 namespace component_link {
+// A body module read lazily in import mode: materializing a body loads the
+// metadata that body reaches, rather than the whole module-level block.
+// Textual IR parses as getLazyIRFileModule parses it.
+inline std::unique_ptr<llvm::Module> lazyNativeBodies(llvm::StringRef path,llvm::SMDiagnostic &error,
+    llvm::LLVMContext &context) {
+  using namespace llvm;
+  auto file=MemoryBuffer::getFileOrSTDIN(path,/*IsText=*/true);
+  if(!file) {
+    error=SMDiagnostic(path,SourceMgr::DK_Error,"Could not open input file: "+file.getError().message());
+    return nullptr;
+  }
+  auto &buffer=*file;
+  if(!isBitcode(reinterpret_cast<const unsigned char *>(buffer->getBufferStart()),
+      reinterpret_cast<const unsigned char *>(buffer->getBufferEnd())))
+    return getLazyIRModule(std::move(buffer),error,context,true);
+  auto module=getOwningLazyBitcodeModule(std::move(buffer),context,/*ShouldLazyLoadMetadata=*/true,
+      /*IsImporting=*/true);
+  if(!module) {
+    handleAllErrors(module.takeError(),[&](ErrorInfoBase &failure) {
+      error=SMDiagnostic(path,SourceMgr::DK_Error,failure.message());
+    });
+    return nullptr;
+  }
+  return std::move(*module);
+}
 // Import real C readers, rather than reinterpret their unsized native pointer
 // interface as bounded memory. Every imported access remains ordinary IR and
 // is checked in its caller. There is no library-name or byte-pattern recipe.
@@ -70,20 +96,28 @@ class NativeReadonlyBodies {
         if(v->getArg() && !v->getAnnotations().empty())return false;
     return true;
   }
-  bool reader(llvm::Function &function) {
+public:
+  // A reader's facts that need neither its body nor its debug graph.
+  static bool readerHeader(const llvm::Function &function) {
     using namespace llvm;
-    auto found=state.find(&function);
-    if(found!=state.end())return found->second==2;
-    state[&function]=1;
     if(function.isVarArg() || function.getAddressSpace() ||
         function.getCallingConv()!=CallingConv::C || function.hasPersonalityFn() ||
         function.getReturnType()->isPointerTy() || !scalar(function.getReturnType(),true) ||
         function.hasFnAttribute(Attribute::Naked) || function.hasFnAttribute(Attribute::ReturnsTwice) ||
         function.hasFnAttribute(Attribute::Convergent) || !function.onlyReadsMemory())return false;
-    for(Argument &argument:function.args())
+    for(const Argument &argument:function.args())
       if(!scalar(argument.getType()) || (argument.getType()->isPointerTy() &&
           (argument.getType()->getPointerAddressSpace() || argument.hasByValAttr() ||
            argument.hasStructRetAttr() || argument.hasInAllocaAttr() || argument.hasPreallocatedAttr())))return false;
+    return true;
+  }
+private:
+  bool reader(llvm::Function &function) {
+    using namespace llvm;
+    auto found=state.find(&function);
+    if(found!=state.end())return found->second==2;
+    state[&function]=1;
+    if(!readerHeader(function))return false;
     // Header facts can rule out a reader without loading its body/debug graph.
     // Exact-definition and source/body proofs still require materialization.
     if(auto error=function.materialize()) {consumeError(std::move(error));return false;}
@@ -136,7 +170,7 @@ class NativeReadonlyBodies {
 public:
   NativeReadonlyBodies(llvm::Module &output,ebpfos::ImageTypes &image,const char *path,const char *btf=nullptr):output(output),image(image) {
     llvm::SMDiagnostic error;
-    native=path ? llvm::getLazyIRFileModule(path,error,output.getContext(),true) :
+    native=path ? lazyNativeBodies(path,error,output.getContext()) :
         ebpfos::native_set::readNativeHelperIR(btf,"kernel/ebpfos/native_inline.o","",output.getContext());
     if(!native) {error.print("native-readonly-bodies",llvm::errs());return;}
     const auto &a=output.getDataLayout(),&b=native->getDataLayout();
@@ -197,6 +231,61 @@ public:
     return selected.size();
   }
 };
+// The Native IR as reader() and run() see it, small enough to open for each
+// unit: the types stage reads it through EBPFOS_NATIVE_BODY_IR in place of
+// the whole linked IR (tools/aot/tree.mk, native-readers.bc). Every
+// definition that readerHeader() admits keeps its body, attributes and debug
+// graph. Every other function a kept body calls stays a declaration with its
+// name, type and attributes, which reader() refuses by the same header facts;
+// a function nothing names is left out, which run() refuses as a missing
+// body. Aliases, interfaces and variables become declarations, and readers
+// refuse every global operand. The module keeps the metadata the kept bodies reach, and
+// names no compile unit in llvm.dbg.cu: lazyNativeBodies() loads a body's
+// metadata on demand, and named compile units would all load with the first.
+inline std::pair<unsigned,unsigned> keepNativeReaders(llvm::Module &module) {
+  using namespace llvm;
+  SmallPtrSet<Function *,32> readers;
+  for(Function &function:module)
+    if(!function.isDeclaration() && NativeReadonlyBodies::readerHeader(function))readers.insert(&function);
+  for(GlobalVariable &global:make_early_inc_range(module.globals()))
+    if(global.hasAppendingLinkage())global.eraseFromParent();
+  auto declare=[&](GlobalValue &value) {
+    GlobalValue *declaration=nullptr;
+    if(auto *type=dyn_cast<FunctionType>(value.getValueType()))
+      declaration=Function::Create(type,GlobalValue::ExternalLinkage,value.getAddressSpace(),"",&module);
+    else declaration=new GlobalVariable(module,value.getValueType(),false,GlobalValue::ExternalLinkage,
+        nullptr,"",nullptr,GlobalValue::NotThreadLocal,value.getAddressSpace());
+    declaration->takeName(&value);
+    value.replaceAllUsesWith(declaration);
+  };
+  for(GlobalAlias &alias:make_early_inc_range(module.aliases())) {declare(alias);alias.eraseFromParent();}
+  for(GlobalIFunc &ifunc:make_early_inc_range(module.ifuncs())) {declare(ifunc);ifunc.eraseFromParent();}
+  for(Function &function:module)
+    if(!function.isDeclaration() && !readers.count(&function)) {
+      function.deleteBody();function.setComdat(nullptr);
+    }
+  for(GlobalVariable &global:module.globals()) {
+    global.setInitializer(nullptr);global.setLinkage(GlobalValue::ExternalLinkage);
+    global.setComdat(nullptr);global.clearMetadata();
+  }
+  // Values that metadata still names stay, so every kept node is unchanged.
+  for(GlobalVariable &global:make_early_inc_range(module.globals())) {
+    global.removeDeadConstantUsers();
+    if(global.use_empty() && !ValueAsMetadata::getIfExists(&global))global.eraseFromParent();
+  }
+  for(Function &function:make_early_inc_range(module))
+    if(function.isDeclaration() && !readers.count(&function) && !function.isIntrinsic()) {
+      function.removeDeadConstantUsers();
+      if(function.use_empty() && !ValueAsMetadata::getIfExists(&function))function.eraseFromParent();
+    }
+  DebugInfoFinder reached;
+  for(Function *function:readers) {
+    if(auto *scope=function->getSubprogram())reached.processSubprogram(scope);
+    for(Instruction &instruction:instructions(*function))reached.processInstruction(module,instruction);
+  }
+  if(auto *list=module.getNamedMetadata("llvm.dbg.cu"))list->eraseFromParent();
+  return {readers.size(),reached.compile_unit_count()};
+}
 inline unsigned inlineNativeReadonlyBodies(llvm::Module &module,bool source=false,ebpfos::ImageTypes *types=nullptr) {
   // A leaf with no source import has nothing to expose. Avoid reopening the
   // whole Native provider merely for LLVM debug/lifetime intrinsics.

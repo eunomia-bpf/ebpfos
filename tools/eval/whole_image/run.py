@@ -535,6 +535,15 @@ def lower_pipeline(build, source, work, logdir, planned):
     return ('codegen', text, None) if rc else ('compiled', '', output)
 
 
+def native_readers():
+    """The persistent tree's Native IR reduced to readonly reader bodies
+    (tools/aot/tree.mk, native-readers.bc), once it is built."""
+    if not KERNEL_BUILD:
+        return None
+    readers = image_btf().resolve().with_name('native-readers.bc')
+    return readers if readers.is_file() else None
+
+
 def lowering_environment(build, passes):
     """Give source-frame import passes their real retained inline bodies."""
     env = environment()
@@ -542,6 +551,11 @@ def lowering_environment(build, passes):
         inline = native_inline_ir(build)
         if inline is not None:
             env['EBPFOS_NATIVE_INLINE_IR'] = str(inline)
+    # TypeRecovery imports readonly readers from the reduced Native IR rather
+    # than opening the whole linked IR for every unit.
+    readers = native_readers()
+    if readers is not None and {'ebpfos-btf-object-types', 'ebpfos-btf-types'} & set(passes.split(',')):
+        env['EBPFOS_NATIVE_BODY_IR'] = str(readers)
     return env
 
 

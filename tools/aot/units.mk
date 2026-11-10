@@ -17,6 +17,8 @@ NATIVE := $(T)/inputs/native.vmlinux
 MODULES := $(T)/inputs/source-modules.json
 # The assembler selects alternatives from the native image's captured features.
 FEATURES := $(wildcard $(T)/inputs/feature-bits.tsv)
+# The types stage imports readonly readers from the reduced Native IR.
+READERS := $(wildcard $(T)/inputs/native-readers.bc)
 CONFIG := $(wildcard $(T)/kernel.config)
 SOURCES := $(wildcard $(T)/src/*.bc)
 RESULTS := $(patsubst $(T)/src/%.bc,$(T)/units/%/result.json,$(SOURCES))
@@ -42,7 +44,7 @@ $(T)/src/index.json: $(T)/inputs/linked-ir.bc $(MODULES) $(C)/units
 # The recipes carry each stage's environment, read from the Native image's
 # link record and feature table.
 $(T)/units/stages.mk: tools/aot/lower_unit.py tools/aot/lower_stage.py tools/eval/whole_image/run.py runtime/link/pipeline.py \
-    $(FEATURES) $(wildcard $(T)/inputs/link.json)
+    $(FEATURES) $(READERS) $(wildcard $(T)/inputs/link.json)
 	$(PYTHON) -m tools.aot.lower_unit --make-rules $(T) --compiler $(C) --native $(NATIVE)
 
 include $(T)/units/stages.mk

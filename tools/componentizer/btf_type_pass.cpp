@@ -1892,6 +1892,15 @@ static unsigned completeForwardEnums(Module &module, ImageTypes &types,
   return replacements.size();
 }
 
+// The Native linked IR reduced to the readonly reader bodies the types stage
+// can import (component_link::keepNativeReaders).
+struct NativeReaders : PassInfoMixin<NativeReaders> {
+  PreservedAnalyses run(Module &module, ModuleAnalysisManager &) {
+    auto [functions,units]=component_link::keepNativeReaders(module);
+    outs()<<"{\"native_readers\":"<<functions<<",\"compile_units\":"<<units<<"}\n";
+    return PreservedAnalyses::none();
+  }
+};
 struct TypeRecovery : PassInfoMixin<TypeRecovery> {
   bool objectModel=false;
   explicit TypeRecovery(bool objects=false) : objectModel(objects) {}
@@ -2694,6 +2703,7 @@ extern "C" LLVM_ATTRIBUTE_WEAK PassPluginLibraryInfo llvmGetPassPluginInfo() {
         else if (name=="ebpfos-native-reconcile")passes.addPass(NativeSet(false,false));
         else if (name=="ebpfos-native-global-declarations")passes.addPass(NativeGlobalDeclarations());
         else if (name=="ebpfos-native-global-reads")passes.addPass(NativeGlobalReads());
+        else if (name=="ebpfos-native-readers")passes.addPass(NativeReaders());
         else if (name=="ebpfos-btf-types")passes.addPass(TypeRecovery());
         else if (name=="ebpfos-btf-object-types")passes.addPass(TypeRecovery(true));
         else if (name=="ebpfos-btf-type-names")passes.addPass(RetainTypeNames());
