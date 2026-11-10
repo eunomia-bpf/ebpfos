@@ -555,3 +555,36 @@ The instruction counts are stable: rebuilding `pipe_poll`'s baseline in a
 second attempt produced the same 16-instruction body, and the two candidates
 differ as expected (v6.12 writes `poll_usage` unconditionally, 16
 instructions; v7.2-rc7 guards the store, 6).
+
+### Six components per side, two rounds (scoped-six-1)
+
+With the wider sweep's six components, one boot publishes per component into
+one cgroup and the other side gets the image bodies. Fourteen of the 24
+phases published (linked and restored entries non-zero); the rest are the
+components whose bodies this image refuses, reported with their causes.
+
+| component | published | version executed (witness) |
+|---|---|---|
+| `avg_vruntime` | both cgroups, both rounds | left, both rounds |
+| `place_entity` | both cgroups, both rounds | left, both rounds |
+| `vruntime_eligible` | both cgroups, both rounds | left, both rounds |
+| `inet_ehashfn` | right cgroup, both rounds | — |
+| `pipe_poll`, `str2hashbuf_signed` | not published | — |
+
+Both applications kept PIDs 84/85 and advanced from 6 to **99,423 / 99,150**
+file rounds across the run.
+
+Paired against the same boot's plain windows (46.8–47.0 s each):
+
+| window set | median rounds/s | ratio |
+|---|---:|---:|
+| plain (2 windows, 4 side readings) | 125.9 | — |
+| cgroup running a changed body (14 phases) | 118.1 | **0.938** |
+| other cgroup in the same windows (14 phases) | 124.6 | **0.990** |
+
+The untouched side is again within the plain spread, so the compositions do
+not slow the peer. The changed side's 6.2% is the same order as the
+single-component run's 6.5% and is reported as the paired observation it is,
+not as a performance claim: the published windows are longer than the plain
+ones, and three of the four changed bodies are scheduler run-queue state whose
+per-view semantics still need the proof the paper's scope section asks for.
