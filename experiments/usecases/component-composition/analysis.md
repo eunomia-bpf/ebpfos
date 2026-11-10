@@ -842,3 +842,19 @@ side staying within the plain window's own spread. The composed side's cost
 does not grow with the number of components, which is what the design predicts
 for entry replacement: each version is one more link, not one more
 indirection on a call path.
+
+### The splice replaces one definition and nothing else (checked)
+
+A scrutiny of the `avg_vruntime` candidate raised the possibility that the
+splice brought neighbouring definitions with it, because the built file
+contains `avg_vruntime_weight`. It does not: the v7.0 body uses
+`scale_load_down` and `div_s64`, and the built source has exactly that at the
+spliced site (lines 793 and 803), while the image's own `avg_vruntime_weight`
+call at line 901 belongs to a different function that the splice never touched.
+Re-running the splice on the two releases shows 12 differing lines confined to
+`avg_vruntime`'s body, with `replaced=['avg_vruntime']` and nothing missing.
+
+The check is worth recording because it is the one place where a wrong answer
+would silently invalidate every version: a splice that replaced more than the
+named definition would make each "version" a different file rather than a
+different implementation of one function.
