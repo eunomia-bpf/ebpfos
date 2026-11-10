@@ -113,12 +113,31 @@ def test_private_callback_holders(request, tmp_path, *, supplied=None):
     assert actual == expected.coverage()
     expected.report(tmp_path/'expected')
     with (report/'components.csv').open() as stream, (tmp_path/'expected/components.csv').open() as original:
-        assert list(csv.DictReader(stream)) == list(csv.DictReader(original))
+        expected_details = list(csv.DictReader(original))
+        actual_details = list(csv.DictReader(stream))
+        assert [{key: row[key] for key in expected_details[0]} for row in actual_details] == expected_details
     candidates = [c for c in expected.list() if len(c['members']) > 1 and c['entry_points']]
     best = max(candidates, key=lambda c: (any(t['type'] == 'file_operations' for t in c.get('operations_tables', [])),
                                         len(c['members']), len(c['entry_points']), c['id']))
     assert selected.list() == [best]
     assert 'max_rss_kib=' in (report/'discovery-resource.txt').read_text()
+    # Both binding scopes share one lazy source/ownership intake, including
+    # configured extra modules with their original conflicting code models.
+    both = inputs/'report-both-control'
+    Components.discover(syscall_ir, syscall_native, work=both, reader=inputs/'reader',
+        source_modules=[extra_ir], report_source='/', both_scopes=True)
+    for folder, mode in [('components', 'default'), ('components-view', 'view')]:
+        expected_scope = Components(json.loads(read('syscall-'+mode+'.json')))
+        with (both/folder/'coverage.csv').open() as stream:
+            observed_scope = [{key: value if key == 'kind' else int(value) for key, value in row.items()}
+                              for row in csv.DictReader(stream)]
+        assert observed_scope == expected_scope.coverage()
+        selected_scope = Components.open(both/folder/'selection/catalog.json.gz').list()
+        assert len(selected_scope) == 1
+        original = expected_scope.get(selected_scope[0]['id'])
+        for key in ('members', 'private_members', 'entry_points', 'entry_bindings', 'callable_bindings',
+                    'imports', 'unbound_entries', 'replaceable', 'inline_ranges_complete'):
+            assert selected_scope[0][key] == original[key]
     components = catalog['components']
     assert not any('__ebpfos_source_function_type_' in row['id'] or
                    '__ebpfos_source_decl_' in row['id'] for row in components)

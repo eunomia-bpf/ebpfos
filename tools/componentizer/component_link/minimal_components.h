@@ -9,13 +9,14 @@
 // aggregates and global aliases retain address holders; indirect target sets
 // remain open native boundaries.
 static llvm::json::Object minimalComponents(llvm::Module &module,
- std::vector<FunctionOwners> functions, const llvm::json::Array &entries,
+ const std::vector<FunctionOwners> &functions, const llvm::json::Array &entries,
  const std::set<std::string> &assemblyReferences, bool assemblyComplete,
  const std::function<std::optional<llvm::json::Object>(llvm::GlobalVariable &)> &nativeStorage,
  const std::set<std::string> &viewChanges,
  const std::function<void(llvm::json::Object)> &emit, bool taskView=false,
  const std::function<bool(const llvm::json::Object &,const std::set<std::string> &,
-  const std::set<std::string> &,const std::set<std::string> &,bool)> &observe={}) {
+  const std::set<std::string> &,const std::set<std::string> &,bool)> &observe={},
+ const std::map<std::string,FunctionBodyFacts> *bodyFacts=nullptr) {
  using namespace llvm;
  struct Node { std::string name; bool body=false, boot=false, missing=false;
   std::set<std::string> copies, definitions;
@@ -34,7 +35,8 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
  }
  for(auto &row:functions) {
   auto *function=module.getFunction(row.name);
-  Node node{std::move(row.name),function&&!function->isDeclaration()};
+  bool body=bodyFacts?bodyFacts->count(row.name):function&&!function->isDeclaration();
+  Node node{row.name,body};
   if(row.known) {
    node.copies=std::move(row.copies);node.definitions=std::move(row.definitions);
    node.scopedCopies=std::move(row.scopedCopies);node.scopedDefinitions=std::move(row.scopedDefinitions);
@@ -47,7 +49,6 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   for(auto &owner:node.scopedDefinitions)scopedOwners[owner].insert(id);
   nodes.push_back(std::move(node));
  }
- functions.clear();
  // Edges point from a holder to its private source members. Sharing a
  // member never makes the holders members of one another.
  std::vector<std::set<unsigned>> privateMembers(nodes.size());
@@ -60,7 +61,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    }
    if(!scoped)for(auto owner:owners[copy])if(owner!=id)privateMembers[owner].insert(id);
   }
- auto tableAnalysis=Tables(module).run({});
+ auto tableAnalysis=Tables(module).run({},nullptr,!bodyFacts);
  auto &tableRows=*tableAnalysis.getAsObject()->getArray("tables");
  // Task-view syscall slots have their own kernel binding and control-entry
  // rules; do not also model that same array as an operations-table copy.
@@ -82,7 +83,10 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
  // not a private caller of every syscall version.
  if(taskView)if(auto *table=module.getGlobalVariable("sys_call_table",true))storageHolders.insert(table);
  std::vector<std::set<unsigned>> incoming(nodes.size());
- for(auto &function:module)if(!function.isDeclaration()) {
+ if(bodyFacts) {
+  for(auto &[caller,facts]:*bodyFacts)if(auto holder=index.find(caller);holder!=index.end())
+   for(auto &reference:facts.references)if(auto target=index.find(reference);target!=index.end())incoming[target->second].insert(holder->second);
+ } else for(auto &function:module)if(!function.isDeclaration()) {
   auto target=index.find(function.getName().str());if(target==index.end())continue;
   std::vector<const Value *> pending{&function};std::set<const Value *> seen;
   while(!pending.empty()) {
@@ -183,7 +187,12 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
  // direct-call edges and instruction counts instead of rescanning the IR.
  struct Calls {std::set<std::string> targets;unsigned indirect=0,assembly=0;};
  std::vector<Calls> calls(nodes.size());
- for(unsigned id=0;id<nodes.size();++id)if(nodes[id].body)
+ if(bodyFacts) {
+  for(unsigned id=0;id<nodes.size();++id)if(nodes[id].body) {
+   auto &facts=bodyFacts->at(nodes[id].name);
+   calls[id]={facts.calls,facts.indirect,facts.assembly};
+  }
+ } else for(unsigned id=0;id<nodes.size();++id)if(nodes[id].body)
   for(auto &instruction:instructions(*module.getFunction(nodes[id].name)))if(auto *call=dyn_cast<CallBase>(&instruction)) {
    auto &facts=calls[id];
    if(call->isInlineAsm()){++facts.assembly;continue;}
@@ -256,7 +265,8 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    if(!relevant)continue;
    if(!table.getBoolean("eligible").value_or(false)||!table.getBoolean("bindings_complete").value_or(false)) {
     tableRefusals.push_back(json::Object{{"symbol",table.getString("symbol")->str()},
-     {"barriers",json::Array(*table.getArray("barriers"))},{"bindings_complete",table.getBoolean("bindings_complete").value_or(false)}});
+     {"barriers",json::Array(*table.getArray("barriers"))},{"bindings_complete",table.getBoolean("bindings_complete").value_or(false)},
+     {"address_uses_analyzed",table.getBoolean("address_uses_analyzed").value_or(true)}});
     // These barriers govern optional table copying. Per-view publication
     // preserves the original storage address and still compiles its methods.
     if(!table.getBoolean("bindings_complete").value_or(false))continue;
@@ -298,6 +308,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   bool replaceable=!boot&&!missing&&unbound.empty()&&nativeHolders.empty()&&!entryNames.empty();
   if(observe) {
    json::Object summary{{"id",name},{"kind",ownedTable?"operations":"function"},
+    {"root_function",ownedTable?"":rootName},
     {"members",int64_t(members.size())},{"private_members",int64_t(members.size()-(!ownedTable&&members.count(rootName)?1:0))},
     {"entry_points",int64_t(entryNames.size())},{"entry_bindings",int64_t(entryBindings.size())},
     {"operations_tables",int64_t(tables.size())},{"imports",int64_t(imports.size())},

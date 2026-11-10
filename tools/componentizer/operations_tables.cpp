@@ -305,7 +305,7 @@ class Tables {
  }
 public:
  explicit Tables(Module &input) : module(input), layout(input.getDataLayout()) {}
- json::Value run(const Names &types,Module *native=nullptr) {
+ json::Value run(const Names &types,Module *native=nullptr,bool addressUses=true) {
   for (auto *record : module.getIdentifiedStructTypes())
    if (record->isSized()) records[typeName(record)].push_back(record);
   for (auto &global : module.globals()) {
@@ -355,6 +355,7 @@ public:
    if (!record) table.barriers.insert("non_record_storage");
    tables.emplace(global.getName().str(),std::move(table));
   }
+  if(addressUses) {
   for (auto &function : module)
    for (auto &instruction : instructions(function)) {
     if (auto *gep = dyn_cast<GetElementPtrInst>(&instruction))
@@ -383,6 +384,7 @@ public:
    if (!pending.empty()) {auto *value = pending.front();pending.pop_front();inspect(value, values.at(value));}
    else {auto state = recordPending.front();recordPending.pop_front();inspectRecord(state);}
   }
+  }
   json::Array output;
   for (auto &entry : tables) {
    auto &table = entry.second;json::Array methods, barriers;
@@ -404,7 +406,7 @@ public:
     {"constant",table.global->isConstant()},{"exact_definition",table.global->hasExactDefinition()},
     {"address_space",table.global->getAddressSpace()},
     {"bits",table.bits},
-    {"eligible", table.barriers.empty()}, {"methods", std::move(methods)}, {"barriers", std::move(barriers)}};
+    {"eligible", addressUses&&table.barriers.empty()}, {"address_uses_analyzed",addressUses}, {"methods", std::move(methods)}, {"barriers", std::move(barriers)}};
    if(native)if(auto *bound=ebpfos::native_set::nativeTableDefinition(*table.global,*native))
     if(bound->getName()!=entry.first)row["native_symbol"]=bound->getName().str();
    output.push_back(std::move(row));

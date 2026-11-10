@@ -8,11 +8,11 @@ namespace ebpfos::native_set {
 // Inspect a direct, identically typed C alias without resolving interposition.
 // Taking source addresses may retain a weak fallback; binding or renaming it
 // still requires the non-interposable public alias below.
-inline llvm::Function *nativeAliasDefinition(llvm::GlobalAlias &alias) {
+inline llvm::Function *nativeAliasDefinition(llvm::GlobalAlias &alias,bool definitionPresent=false) {
  using namespace llvm;
  auto *function=dyn_cast<Function>(alias.getAliasee());
  if(!function ||
-    function->isDeclaration() || alias.getValueType()!=function->getFunctionType() ||
+    (!definitionPresent&&function->isDeclaration()) || alias.getValueType()!=function->getFunctionType() ||
     alias.getAddressSpace()!=function->getAddressSpace() || function->isVarArg() ||
     function->getCallingConv()!=CallingConv::C)return nullptr;
  for(auto &argument:function->args())

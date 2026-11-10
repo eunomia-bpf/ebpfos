@@ -30,34 +30,51 @@ def reasons(row):
         ('no_entry_points', not row.get('entry_points'))) if present]
 
 
-def report(catalog, out):
+def report(catalog, out, *, facts=None, image='pre-job-224 isolation image'):
     out.mkdir(parents=True, exist_ok=True)
     started = time.monotonic()
     data = {name: defaultdict(dict) for name in ('components', 'functions', 'entries')}
-    with subprocess.Popen(['gzip', '-dc', str(catalog)], stdout=subprocess.PIPE) as decompressor:
-        with subprocess.Popen(['jq', '--stream', '-c', FILTER], stdin=decompressor.stdout,
-                              stdout=subprocess.PIPE, text=True) as parser:
-            decompressor.stdout.close()
-            for line in parser.stdout:
-                path, value = json.loads(line)
-                row = data[path[0]][path[1]]
-                if len(path) == 3:
-                    row[path[2]] = value
-                else:
-                    row.setdefault(path[2], set()).add(value)
-            if parser.wait():
-                raise RuntimeError('jq streaming catalog read failed')
-        if decompressor.wait():
-            raise RuntimeError('catalog decompression failed')
+    if facts is not None:
+        with (facts/'components.csv').open() as stream:
+            for index, row in enumerate(csv.DictReader(stream)):
+                for field in ('replaceable', 'boot_only', 'inline_ranges_complete'):
+                    row[field] = row[field] == 'True'
+                for field in ('entry_points', 'unbound_entries', 'native_only_holders'):
+                    row[field] = int(row[field])
+                row['holder_functions'] = set(json.loads(row['holder_functions']))
+                if not row['root_function']:
+                    row.pop('root_function')
+                data['components'][index] = row
+        with (facts/'function-sources.csv').open() as stream:
+            for index, row in enumerate(csv.DictReader(stream)):
+                data['functions'][index] = row
+                if row['syscall'] == '1':
+                    data['entries'][index] = dict(symbol=row['function'], entry_kind='syscall', syscall_slot=0)
+    else:
+        with subprocess.Popen(['gzip', '-dc', str(catalog)], stdout=subprocess.PIPE) as decompressor:
+            with subprocess.Popen(['jq', '--stream', '-c', FILTER], stdin=decompressor.stdout,
+                                  stdout=subprocess.PIPE, text=True) as parser:
+                decompressor.stdout.close()
+                for line in parser.stdout:
+                    path, value = json.loads(line)
+                    row = data[path[0]][path[1]]
+                    if len(path) == 3:
+                        row[path[2]] = value
+                    else:
+                        row.setdefault(path[2], set()).add(value)
+                if parser.wait():
+                    raise RuntimeError('jq streaming catalog read failed')
+            if decompressor.wait():
+                raise RuntimeError('catalog decompression failed')
     functions = {r['function']: r.get('file', '') for r in data['functions'].values()}
     native_kinds = {r['symbol']: r['entry_kind'] for r in data['entries'].values()}
     syscall_roots = {r['symbol'] for r in data['entries'].values() if 'syscall_slot' in r}
     for row in data['components'].values():
         if row.get('id') == 'operations:sys_call_table':
-            syscall_roots.update(row.get('entry_points', ()))
+            syscall_roots.update(row.get('holder_functions', row.get('entry_points', ())))
 
     def classify(row):
-        roots = {row['root_function']} if 'root_function' in row else row.get('entry_points', set())
+        roots = {row['root_function']} if 'root_function' in row else row.get('holder_functions', row.get('entry_points', set()))
         if row.get('id') == 'operations:sys_call_table' or roots & syscall_roots:
             return 'system_calls'
         groups = set()
@@ -85,8 +102,9 @@ def report(catalog, out):
             totals[subsystem][reason] += 1
         if not eligible:
             combinations[subsystem, '+'.join(blocked) or 'unexplained'] += 1
-            for kind in {native_kinds.get(name, 'no_native_entry_record') for name in row.get('unbound_entries', ())}:
-                binding_kinds[subsystem, kind] += 1
+            if facts is None:
+                for kind in {native_kinds.get(name, 'no_native_entry_record') for name in row.get('unbound_entries', ())}:
+                    binding_kinds[subsystem, kind] += 1
         details.append(dict(id=row['id'], subsystem=subsystem, eligible=eligible, reasons='+'.join(blocked)))
 
     def write(name, fields, rows):
@@ -104,20 +122,23 @@ def report(catalog, out):
     profile = dict(wall_seconds=time.monotonic()-started,
         self_peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
         child_peak_rss_kib=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,
-        compressed_input_bytes=catalog.stat().st_size, image='pre-job-224 isolation image',
-        reader_revision='be21fcdf44ab2b87932b638da661b72f8ac157fb',
+        compressed_input_bytes=catalog.stat().st_size if catalog else None, image=image,
+        reader_revision='be21fcdf44ab2b87932b638da661b72f8ac157fb' if facts is None else None,
         kernel='882409f4309717d8ea96c0d3d4b3daa3a0eadd1c',
-        scope='Historical global diagnostics, not the rebuilt image. Reasons overlap; combinations and subsystem rows partition components. Subsystem uses holder root or table methods; actual syscall-table membership takes precedence. Other, mixed and unknown remain explicit.')
+        scope='Source-holder diagnostics for the stated image. Reasons overlap; combinations and subsystem rows partition components. Subsystem uses holder root or table methods; actual syscall-table membership takes precedence. Other, mixed and unknown remain explicit.')
     (out/'profile.json').write_text(json.dumps(profile, indent=2)+chr(10))
     print(json.dumps(dict(profile=profile, totals={s: dict(v) for s, v in totals.items()})), flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--catalog', type=Path, required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument('--catalog', type=Path)
+    source.add_argument('--facts', type=Path)
+    parser.add_argument('--image', default='pre-job-224 isolation image')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
-    report(args.catalog, args.out)
+    report(args.catalog, args.out, facts=args.facts, image=args.image)
 
 
 if __name__ == '__main__':

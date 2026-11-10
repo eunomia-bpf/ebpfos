@@ -84,19 +84,17 @@ def components(tree):
     import csv
     config = json.loads((ROOT/"experiments/usecases/component-composition/config.json").read_text())
     listed = modules(tree)
-    for name, task_view in [('components', False), ('components-view', True)]:
+    Components.discover(listed[0], tree/'inputs/native.vmlinux',
+        work=tree/'inputs', reader=tree/'compiler/link-units', source_modules=listed[1:],
+        remarks=['--inline-inputs', tree/'inputs/link.json'], after_initmem=True,
+        report_source='/fs/'+config['filesystem']+'/', both_scopes=True)
+    for name, scope in [('components', 'global'), ('components-view', 'per-view')]:
         out = tree/'inputs'/name
-        catalog = Components.discover(listed[0], tree/'inputs/native.vmlinux',
-            work=out, reader=tree/'compiler/link-units', source_modules=listed[1:],
-            remarks=['--inline-inputs', tree/'inputs/link.json'],
-            after_initmem=True, task_view=task_view, report_source='/fs/'+config['filesystem']+'/')
         with (out/'coverage.csv').open() as stream:
             coverage = [dict(kind=row['kind'], **{key: int(value) for key, value in row.items() if key != 'kind'})
                         for row in csv.DictReader(stream)]
         print(json.dumps(dict(selection=str(out/'selection/catalog.json.gz'),
-                              binding_scope=catalog.catalog['binding_scope'],
-                              coverage=coverage)), flush=True)
-        del catalog
+                              binding_scope=scope, coverage=coverage)), flush=True)
 
 
 def callable_symbols(tree):

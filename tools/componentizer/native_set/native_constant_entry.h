@@ -44,7 +44,8 @@ inline bool inspectSimplifiedNativeBody(llvm::Function &source,Inspect inspect) 
 // LLVM can replace a call result with a constant or an incoming argument,
 // even when the call was never inlined or has disappeared completely.
 inline bool copiedNativeResult(llvm::Function &function,
- std::set<const llvm::Function *> *targets=nullptr) {
+ std::set<const llvm::Function *> *targets=nullptr,
+ const std::set<const llvm::Function *> *definitions=nullptr) {
  using namespace llvm;
  if(function.isDeclaration())return false;
  auto collect=[&](const Function &body) {
@@ -52,8 +53,8 @@ inline bool copiedNativeResult(llvm::Function &function,
   for(auto &instruction:instructions(body))if(auto *call=dyn_cast<CallBase>(&instruction)) {
    auto *callee=dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases());
    if(!callee) {indirect=true;continue;}
-   if(targets&&!callee->isDeclaration())
-    targets->insert(callee==&body?&function:callee);
+   auto *original=callee==&body?&function:callee;
+   if(targets&&(definitions?definitions->count(original):!callee->isDeclaration()))targets->insert(original);
   }
   return indirect;
  };

@@ -70,6 +70,11 @@ public:
  const OwnerIdentity &get() const {return *identity;}
  bool operator<(const Owner &other) const {return identity!=other.identity&&get()<other.get();}
 };
+struct FunctionBodyFacts {
+ std::set<std::string> references,calls;
+ std::set<Source> inlineSources;
+ unsigned indirect=0,assembly=0;
+};
 struct FunctionOwners {
  std::string name;
  bool known=false,missing=false;
@@ -165,9 +170,10 @@ int main(int argc,char **argv) {
   if(std::find(inputs.begin(),inputs.end(),input)==inputs.end())inputs.push_back(input);
  };
  std::string componentReport,componentSource;
- bool afterInitmem=false,components=false,taskView=false;std::set<std::string> viewChanges;
+ bool afterInitmem=false,components=false,taskView=false,bothScopes=false;std::set<std::string> viewChanges;
  for(int index=3;index<argc;++index) {
   if(StringRef(argv[index])=="--components") {components=true;continue;}
+  if(StringRef(argv[index])=="--both-scopes") {bothScopes=true;components=true;continue;}
   if(StringRef(argv[index])=="--component-report") {
    componentReport=argv[++index];components=true;continue;
   }
@@ -247,7 +253,7 @@ int main(int argc,char **argv) {
   if(!input){errs()<<"cannot read native callable names\n";return 1;}
   callableNames=ebpfos::readNameList(input);
  }
- auto module=parseIRFile(argv[1],diagnostic,context);
+ auto module=componentReport.empty()?parseIRFile(argv[1],diagnostic,context):getLazyIRFileModule(argv[1],diagnostic,context);
  if(!module){diagnostic.print(argv[0],errs());return 1;}
  // The reader analyzes Source; it never emits this merged IR. Independently
  // compiled kernel/startup units have different native code models. Retain
@@ -261,6 +267,54 @@ int main(int argc,char **argv) {
   if(auto *model=module->getModuleFlag("Code Model"))
    additional->setModuleFlag(Module::Override,"Code Model",model);
   if(Linker(*module).linkInModule(std::move(additional)))return 1;
+ }
+
+ // A report reads one bitcode body at a time. Only graph facts, source
+ // identities, declarations and constant initializers survive that body.
+ std::map<std::string,FunctionBodyFacts> bodyFacts;
+ std::map<std::string,Source> roots;
+ std::map<std::string,std::string> rootUnits,localUnits;
+ std::set<std::string> privateRoots,externalRoots;
+ uint64_t missingLocations=0;
+ std::set<const GlobalVariable *> readonlyTables;
+ auto tableFacts=Tables(*module).run({},nullptr,false);
+ for(auto &value:*tableFacts.getAsObject()->getArray("tables")) {
+  auto *global=module->getGlobalVariable(*value.getAsObject()->getString("symbol"),true);
+  if(global&&global->isConstant())readonlyTables.insert(global);
+ }
+ for(auto &function:*module)if(!function.isDeclaration()||function.isMaterializable()) {
+  if(auto error=function.materialize()){errs()<<toString(std::move(error));return 1;}
+  auto name=function.getName().str();roots[name]=source(function.getSubprogram());
+  rootUnits[name]=sourceUnitPath(function.getSubprogram());
+  if(function.hasLocalLinkage()||function.isWeakForLinker())privateRoots.insert(name);
+  if(function.hasExternalLinkage())externalRoots.insert(name);
+  if(function.hasLocalLinkage()||(function.getSubprogram()&&function.getSubprogram()->isLocalToUnit()))localUnits[name]=rootUnits[name];
+  auto &facts=bodyFacts[name];
+  for(auto &instruction:instructions(function)) {
+   if(!isa<DbgInfoIntrinsic>(instruction)) {
+    auto *location=instruction.getDebugLoc().get();if(!location)++missingLocations;
+    while(location&&location->getInlinedAt()) {
+     auto key=source(location->getScope()->getSubprogram());if(known(key))facts.inlineSources.insert(key);
+     location=location->getInlinedAt();
+    }
+   }
+   if(auto *call=dyn_cast<CallBase>(&instruction)) {
+    if(call->isInlineAsm())++facts.assembly;
+    else if(auto *callee=dyn_cast<Function>(call->getCalledOperand()->stripPointerCastsAndAliases())) {
+     if(!callee->isIntrinsic())facts.calls.insert(callee->getName().str());
+    } else ++facts.indirect;
+   }
+   std::vector<const Value *> pending;std::set<const Value *> seen;
+   for(auto &operand:instruction.operands())pending.push_back(operand.get());
+   while(!pending.empty()) {
+    auto *value=pending.back();pending.pop_back();if(!seen.insert(value).second)continue;
+    if(auto *target=dyn_cast<Function>(value)){facts.references.insert(target->getName().str());continue;}
+    if(auto *global=dyn_cast<GlobalVariable>(value))
+     if(readonlyTables.count(global)||global->getName()=="llvm.used"||global->getName()=="llvm.compiler.used")continue;
+    if(auto *constant=dyn_cast<Constant>(value))for(auto &operand:constant->operands())pending.push_back(operand.get());
+   }
+  }
+  if(!componentReport.empty())function.deleteBody();
  }
 
  auto binary=ObjectFile::createObjectFile(argv[2]);
@@ -317,8 +371,8 @@ int main(int argc,char **argv) {
  // syscall stays Native, and repeated physical targets are not distinct slots.
  // This selects publication bindings after Source compilation, never bodies.
  std::map<uint64_t,unsigned> syscallSlots;
- std::set<uint64_t> ambiguousSyscalls;
- if(taskView) {
+ std::set<uint64_t> ambiguousSyscalls,syscallTargets;
+ if(taskView||bothScopes||!componentReport.empty()) {
   auto table=siteGlobals.find("sys_call_table");
   if(table!=siteGlobals.end()&&table->second.size()==1) {
    auto address=table->second[0].address,size=table->second[0].size;
@@ -328,7 +382,7 @@ int main(int argc,char **argv) {
    std::vector<uint64_t> targets(size/sizeof(uint64_t));
    if(size&&!read(address,targets.data(),size,NativeEntryRegion::Constant))return 1;
    for(unsigned slot=0;slot<targets.size();++slot) {
-    auto target=targets[slot];
+    auto target=targets[slot];syscallTargets.insert(target);
     if(slot==__NR_bpf||!syscallSlots.emplace(target,slot).second)
      ambiguousSyscalls.insert(target);
    }
@@ -429,41 +483,16 @@ int main(int argc,char **argv) {
  // Include IR provenance as well: later native optimization may elide ranges.
  std::set<std::string> locatedDefinitions;
  for(auto &[key,owners]:definitions)locatedDefinitions.insert(owners.begin(),owners.end());
- std::map<std::string,Source> roots;
- for(auto &f:*module)if(!f.isDeclaration()){
-  roots[f.getName().str()]=source(f.getSubprogram());
-  if(symbols.count(f.getName().str())){
-   if(!definitions[roots[f.getName().str()]].count(f.getName().str())&&
-      (f.hasLocalLinkage()||f.isWeakForLinker()||locatedDefinitions.count(f.getName().str()))){
-    // Another source file may retain this name after a static definition
-    // was inlined away or a weak definition lost to the linker. A known
-    // different declaration also excludes an unmatched external definition.
-    // A spelling alone cannot bind any of these source bodies.
-    if(!locatedDefinitions.count(f.getName().str())){
-     ++unresolved[roots[f.getName().str()]];++unresolvedRanges;
-    }
-    continue;
-   }
-   copies[roots[f.getName().str()]].insert(f.getName().str());
-   definitions[roots[f.getName().str()]].insert(f.getName().str());
+ for(auto &[name,key]:roots)if(symbols.count(name)) {
+  if(!definitions[key].count(name)&&(privateRoots.count(name)||locatedDefinitions.count(name))) {
+   if(!locatedDefinitions.count(name)){++unresolved[key];++unresolvedRanges;}
+   continue;
   }
+  copies[key].insert(name);definitions[key].insert(name);
  }
- uint64_t missingLocations=0;
- for(auto &f:*module)if(!f.isDeclaration()){
-  for(auto &instruction:instructions(f)){
-   if(isa<DbgInfoIntrinsic>(instruction))continue;
-   auto *location=instruction.getDebugLoc().get();if(!location)++missingLocations;
-   while(location&&location->getInlinedAt()){
-    Source key=source(location->getScope()->getSubprogram());
-    if(known(key)){
-     auto &owner=definitions[roots[f.getName().str()]];
-     copies[key].insert(owner.begin(),owner.end());
-     auto &scoped=definitionSources[roots[f.getName().str()]];
-     copySources[key].insert(scoped.begin(),scoped.end());
-    }
-    location=location->getInlinedAt();
-   }
-  }
+ for(auto &[name,facts]:bodyFacts)for(auto &key:facts.inlineSources) {
+  auto &owner=definitions[roots[name]];copies[key].insert(owner.begin(),owner.end());
+  auto &scoped=definitionSources[roots[name]];copySources[key].insert(scoped.begin(),scoped.end());
  }
  // Inlining records precede later optimization that can erase an inline
  // scope from DWARF altogether (observed for tracefs_initialized). Keep
@@ -538,12 +567,19 @@ int main(int argc,char **argv) {
   inputDeclarations.clear();inputOrigins.clear();
   for(auto &input:recordInputs[record]) {
    LLVMContext inputContext;SMDiagnostic inputDiagnostic;
-   auto inputModule=parseIRFile(input,inputDiagnostic,inputContext);
+   auto inputModule=componentReport.empty()?parseIRFile(input,inputDiagnostic,inputContext):getLazyIRFileModule(input,inputDiagnostic,inputContext);
    if(!inputModule){inputDiagnostic.print(argv[0],errs());return 1;}
-   std::set<const Function *> knownResults;
+   std::set<const Function *> knownResults,definedInputs,addressTakenInputs;
+   std::vector<std::pair<const Function *,Source>> weakInputs;
+   std::map<const Function *,Origin> inputFunctionOrigins;
    std::map<const Function *,std::set<const Function *>> inputCalls;
-   for(auto &function:*inputModule)if(!function.isDeclaration()) {
-    if(ebpfos::native_set::copiedNativeResult(function,&inputCalls[&function]))knownResults.insert(&function);
+   for(auto &function:*inputModule)if(!function.isDeclaration()||function.isMaterializable()) {
+    definedInputs.insert(&function);if(function.hasAddressTaken())addressTakenInputs.insert(&function);
+   }
+   for(auto &function:*inputModule)if(definedInputs.count(&function)) {
+    if(auto error=function.materialize()){errs()<<toString(std::move(error));return 1;}
+    inputFunctionOrigins[&function]={source(function.getSubprogram()),sourceUnitPath(function.getSubprogram())};
+    if(ebpfos::native_set::copiedNativeResult(function,&inputCalls[&function],&definedInputs))knownResults.insert(&function);
     Source declaration=source(function.getSubprogram());
     if(known(declaration)) {
      inputDeclarations[function.getName().str()].insert(declaration);
@@ -552,23 +588,34 @@ int main(int argc,char **argv) {
      // WeakAny definitions cannot be inlined as exact definitions before
      // link resolution. Address-taking can retain a separate body identity;
      // conservatively leave those definitions unresolved.
-     if(function.hasWeakAnyLinkage()&&!function.hasAddressTaken()) {
-      // Remarks still name the original optimizer globals. Only the final
-      // winner lookup crosses the object's actual native symbol namespace.
-      auto prefixes=inputPrefixes.find({record,input});
-      if(prefixes!=inputPrefixes.end())
-       for(auto &prefix:prefixes->second)
-        weakInputDefinitions[declaration].insert(prefix+function.getName().str());
-      else if(!retainedPairs.count({record,input}))
-       weakInputDefinitions[declaration].insert(function.getName().str());
-     } else otherInputDefinitions.insert(declaration);
+     if(function.hasWeakAnyLinkage())weakInputs.push_back({&function,declaration});
+     else otherInputDefinitions.insert(declaration);
     }
+    // Preserve address-taking observations before dropping this body. The
+    // remaining lazy bodies will contribute their uses when read in turn.
+    for(auto &instruction:instructions(function)) {
+     std::vector<const Value *> pending;std::set<const Value *> seen;
+     for(auto &operand:instruction.operands())pending.push_back(operand.get());
+     while(!pending.empty()) {
+      auto *value=pending.back();pending.pop_back();if(!seen.insert(value).second)continue;
+      if(auto *target=dyn_cast<Function>(value)) {if(target->hasAddressTaken())addressTakenInputs.insert(target);continue;}
+      if(auto *constant=dyn_cast<Constant>(value))for(auto &operand:constant->operands())pending.push_back(operand.get());
+     }
+    }
+    if(!componentReport.empty())function.deleteBody();
    }
-   for(auto &caller:*inputModule)if(!caller.isDeclaration()) {
-    Origin parent{source(caller.getSubprogram()),sourceUnitPath(caller.getSubprogram())};
+   for(auto &[function,declaration]:weakInputs) {
+    if(addressTakenInputs.count(function)){otherInputDefinitions.insert(declaration);continue;}
+    auto prefixes=inputPrefixes.find({record,input});
+    if(prefixes!=inputPrefixes.end())for(auto &prefix:prefixes->second)
+     weakInputDefinitions[declaration].insert(prefix+function->getName().str());
+    else if(!retainedPairs.count({record,input}))weakInputDefinitions[declaration].insert(function->getName().str());
+   }
+   for(auto &caller:*inputModule)if(definedInputs.count(&caller)) {
+    Origin parent=inputFunctionOrigins[&caller];
     if(!known(parent.first)||parent.second.empty())continue;
     for(auto *callee:inputCalls[&caller]) {
-     Origin child{source(callee->getSubprogram()),sourceUnitPath(callee->getSubprogram())};
+     Origin child=inputFunctionOrigins[callee];
      if(!known(child.first)||child.second.empty())continue;
      inputInto[child].insert(parent);
      if(knownResults.count(callee))copiedResults.insert(child);
@@ -642,8 +689,8 @@ int main(int argc,char **argv) {
    auto weak=weakInputDefinitions.find(key);
    if(weak!=weakInputDefinitions.end()&&weak->second.size()==1) {
     auto name=*weak->second.begin();auto *winner=module->getFunction(name);
-    if(winner&&!winner->isDeclaration()&&winner->hasExternalLinkage()) {
-     Source winningSource=source(winner->getSubprogram());
+    if(winner&&roots.count(name)&&externalRoots.count(name)) {
+     Source winningSource=roots[name];
      if(known(winningSource)&&winningSource!=key&&definitions[winningSource].count(name)) {
       discarded=true;
       discardedWeakDefinitions.push_back(json::Object{{"symbol",name},
@@ -700,8 +747,8 @@ int main(int argc,char **argv) {
  inputInto.clear();inlinedInto.clear();inputOrigins.clear();copiedResults.clear();
  inputDeclarations.clear();namedDeclarations.clear();declarations.clear();recordNodes.clear();
  auto assemblySymbols=asm_lifter::readModuleSymbols(module->getModuleInlineAsm());
- auto simpleC=[](const Function &function) {
-  if(function.isDeclaration()||function.getCallingConv()!=CallingConv::C||function.isVarArg()||
+ auto simpleC=[&](const Function &function) {
+  if((function.isDeclaration()&&!bodyFacts.count(function.getName().str()))||function.getCallingConv()!=CallingConv::C||function.isVarArg()||
      function.hasFnAttribute(Attribute::Naked))return false;
   auto scalar=[](Type *type){return type->isPointerTy()||
    (type->isIntegerTy()&&type->getIntegerBitWidth()<=64);};
@@ -714,6 +761,7 @@ int main(int argc,char **argv) {
   }
   return true;
  };
+ auto makeEntries=[&](bool taskView) {
  json::Array entries;
  for(auto &n:natives){
   const Native *physical=entryImage.empty()?&n:nullptr;
@@ -755,7 +803,8 @@ int main(int argc,char **argv) {
   if(freedInitText&&n.section==".init.text")entry["retired_after_initmem"]=true;
   Function *target=nullptr;std::string aliasKind;
   if(auto *alias=module->getNamedAlias(n.name)) {
-   target=ebpfos::native_set::nativeAliasDefinition(*alias);aliasKind="typed_llvm_alias";
+   auto *body=dyn_cast<Function>(alias->getAliasee());
+   target=ebpfos::native_set::nativeAliasDefinition(*alias,body&&bodyFacts.count(body->getName().str()));aliasKind="typed_llvm_alias";
   } else if(!assemblySymbols.parseFailed) {
    auto found=assemblySymbols.aliases.find(n.name);
    if(found!=assemblySymbols.aliases.end()) {
@@ -763,7 +812,7 @@ int main(int argc,char **argv) {
     // An assembler assignment supplies no new callable prototype. It can
     // identify another name for an already typed physical entry only.
     if(target)if(auto *declared=module->getFunction(n.name))
-     if(!declared->isDeclaration()||declared->getFunctionType()!=target->getFunctionType()||
+     if(bodyFacts.count(declared->getName().str())||!declared->isDeclaration()||declared->getFunctionType()!=target->getFunctionType()||
         declared->getCallingConv()!=target->getCallingConv())target=nullptr;
    }
   }
@@ -782,12 +831,18 @@ int main(int argc,char **argv) {
   if(kind=="syscall")entry["syscall_slot"]=int64_t(syscallSlots[address]);
   entries.push_back(std::move(entry));
  }
+ return entries;
+ };
+ json::Array entries=makeEntries(taskView);
  json::Array functions;
  std::vector<FunctionOwners> functionOwners;
+ std::set<std::string> syscallSources,nativeSyscalls;
+ for(auto &native:natives)if(syscallTargets.count(native.address))nativeSyscalls.insert(native.name);
  auto appendFunction=[&](const std::string &name,const Source &key,const std::string &origin,
   std::set<std::string> defined,std::set<std::string> copied,
   std::set<Owner> scopedDefinitions,std::set<Owner> scopedCopies) {
   bool missing=unresolved[key]||recordUnresolved[key];
+  for(auto &definition:defined)if(nativeSyscalls.count(definition))syscallSources.insert(name);
   if(componentReport.empty())
    functions.push_back(json::Object{{"function",name},{"file",std::get<0>(key.get())},
     {"line",std::get<1>(key.get())},{"source_name",std::get<2>(key.get())},{"origin",origin},
@@ -805,15 +860,8 @@ int main(int argc,char **argv) {
  // bodies. Keep complete records for missing-unit intake; once another unit's
  // actual IR definition is present, that body belongs to its own instance.
  // Extraction may promote LLVM linkage without changing that source identity.
- std::map<std::string,std::string> localUnits;
  std::map<Source,std::set<std::string>> representedUnits;
- for(auto &[name,key]:roots) {
-  auto *function=module->getFunction(name);auto *scope=function?function->getSubprogram():nullptr;
-  auto *unit=scope?scope->getUnit():nullptr;auto *file=unit?unit->getFile():nullptr;
-  if(!function||!file||!(function->hasLocalLinkage()||scope->isLocalToUnit()))continue;
-  auto owner=ebpfos::sourceFilePath(file->getDirectory(),file->getFilename());
-  localUnits[name]=owner;representedUnits[key].insert(owner);
- }
+ for(auto &[name,unit]:localUnits)if(!unit.empty())representedUnits[roots[name]].insert(unit);
  for(auto &[name,key]:roots){
   represented.insert(key);
   auto scopedDefinitions=definitionSources[key],scopedCopies=copySources[key];
@@ -835,8 +883,7 @@ int main(int argc,char **argv) {
    for(auto &owner:definitionSources[key])if(!ownDefinitions.count(std::get<0>(owner.get())))defined.erase(std::get<0>(owner.get()));
    for(auto &owner:copySources[key])if(!ownCopies.count(std::get<0>(owner.get())))copied.erase(std::get<0>(owner.get()));
   }
-  auto *body=module->getFunction(name);
-  for(auto &owner:resultCopies[{key,sourceUnitPath(body?body->getSubprogram():nullptr)}]) {
+  for(auto &owner:resultCopies[{key,rootUnits[name]}]) {
    copied.insert(std::get<0>(owner.get()));scopedCopies.insert(owner);
   }
   appendFunction(name,key,"llvm_definition",std::move(defined),std::move(copied),
@@ -860,6 +907,22 @@ int main(int argc,char **argv) {
   copies.clear();definitions.clear();copySources.clear();definitionSources.clear();
   resultCopies.clear();resultOrigins.clear();
  }
+ std::map<std::string,std::string> reportFiles;
+ std::set<std::string> reportSources;
+ if(!componentReport.empty())for(auto &value:functions) {
+  auto &row=*value.getAsObject();auto file=row.getString("file").value_or("");
+  reportFiles[row.getString("function")->str()]=file.str();
+  if(!componentSource.empty()&&("/"+file).str().find(componentSource)!=std::string::npos)
+   reportSources.insert(row.getString("function")->str());
+ }
+ std::string reportBase=componentReport;
+ std::vector<bool> scopes=bothScopes?std::vector<bool>{false,true}:std::vector<bool>{taskView};
+ for(bool scope:scopes) {
+  taskView=scope;entries=makeEntries(scope);
+  if(bothScopes) {
+   componentReport=reportBase+(scope?"/components-view":"/components");
+   if(auto error=sys::fs::create_directories(componentReport)){errs()<<error.message();return 1;}
+  }
  // Counts retain unions of names, never complete overlapping catalogs.
  struct ComponentCounts {
   uint64_t count=0,empty=0,multiple=0,multiEntry=0,replaceable=0;
@@ -867,12 +930,16 @@ int main(int argc,char **argv) {
  };
  std::map<std::string,ComponentCounts> counts;
  std::ofstream detail;
- std::set<std::string> sourceMembers;
+ std::set<std::string> sourceMembers=reportSources;
  std::optional<json::Object> selected;
  std::tuple<bool,size_t,size_t,std::string> selectionKey;
  if(!componentReport.empty()) {
   detail.open(componentReport+"/components.csv");
-  detail<<"id,kind,members,private_members,entry_points,entry_bindings,operations_tables,imports,native_only_holders,unbound_entries,replaceable,boot_only,inline_ranges_complete,open_indirect_calls\n";
+  detail<<"id,kind,members,private_members,entry_points,entry_bindings,operations_tables,imports,native_only_holders,unbound_entries,replaceable,boot_only,inline_ranges_complete,open_indirect_calls,root_function,holder_functions\n";
+  std::ofstream files(componentReport+"/function-sources.csv");
+  files<<"function,file,syscall"<<char(10);
+  auto quoteFile=[&](StringRef text){files<<'"';for(char c:text){if(c=='"')files<<'"';files<<c;}files<<'"';};
+  for(auto &[name,file]:reportFiles){quoteFile(name);files<<',';quoteFile(file);files<<','<<syscallSources.count(name)<<char(10);}
   for(auto &value:functions) {
    auto &row=*value.getAsObject();auto file=row.getString("file").value_or("");
    if(!componentSource.empty()&&("/"+file).str().find(componentSource)!=std::string::npos)
@@ -895,7 +962,11 @@ int main(int argc,char **argv) {
   for(auto key:{"members","private_members","entry_points","entry_bindings","operations_tables","imports","native_only_holders","unbound_entries"})
    detail<<','<<*component.getInteger(key);
   for(auto key:{"replaceable","boot_only","inline_ranges_complete"})detail<<','<<(component.getBoolean(key).value_or(false)?"True":"False");
-  detail<<','<<component.getInteger("open_indirect_calls").value_or(0)<<'\n';
+  detail<<','<<component.getInteger("open_indirect_calls").value_or(0)<<',';
+  quoted(component.getString("root_function").value_or(""));detail<<',';
+  std::string holders;raw_string_ostream encoded(holders);json::Array methods;
+  for(auto &name:entries)methods.push_back(name);encoded<<json::Value(std::move(methods));encoded.flush();
+  quoted(holders);detail<<char(10);
   bool matches=false;for(auto &name:sources)matches|=sourceMembers.count(name);
   auto key=std::make_tuple(fileOperations,members.size(),entries.size(),component.getString("id")->str());
   if(!matches||members.size()<=1||entries.empty()||(selected&&key<=selectionKey))return false;
@@ -913,7 +984,7 @@ int main(int argc,char **argv) {
   // layout, ownership, lifetime or compilation decision.
   ebpfos::native_set::StaticDataIdentities allocations(argv[2]);
   ebpfos::native_set::SourceStaticVariables storage(argv[2],allocations);
-  catalog=minimalComponents(*module,std::move(functionOwners),entries,assemblySymbols.references,!assemblySymbols.parseFailed,
+  catalog=minimalComponents(*module,functionOwners,entries,assemblySymbols.references,!assemblySymbols.parseFailed,
    [&](GlobalVariable &global)->std::optional<json::Object> {
     std::optional<ebpfos::native_set::StaticAllocation> object;
     // Promoted table definitions still need their source-local coordinates.
@@ -929,7 +1000,7 @@ int main(int argc,char **argv) {
      {"native_offset",int64_t(object->offset)}};
    },viewChanges,[&](json::Object component) {
     if(componentReport.empty())output.value(std::move(component));else selected=std::move(component);
-   },taskView,observe);
+   },taskView,observe,componentReport.empty()?nullptr:&bodyFacts);
   if(!componentReport.empty()&&selected)output.value(std::move(*selected));
   output.arrayEnd();
   output.attributeEnd();
@@ -972,4 +1043,5 @@ int main(int argc,char **argv) {
  for(auto &field:result)output.attribute(field.first,field.second);
  output.objectEnd();
  outs()<<"\n";
+ }
 }
