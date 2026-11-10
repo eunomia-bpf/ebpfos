@@ -242,6 +242,16 @@ special-measure-o2: special-prepare
 special-summary:
 	$(PYTHON) $(SPECIAL_SOURCE)/measure.py --tree $(T) --run $(SPECIAL_RUN) summarize
 
+# The fork scope exists for membership, not timing: it gives the fork
+# explanation a chain from the compiler instead of a hand list.
+SPECIAL_FORK := $(IN)/usecases/fork
+.PHONY: special-fork-prepare
+special-fork-prepare:
+	$(PYTHON) $(SPECIAL_SOURCE)/source.py --tree $(T) --config $(SPECIAL_SOURCE)/config-fork.json \
+	  --scope fork --arms fork --arm fork generate
+	$(PYTHON) $(SPECIAL_SOURCE)/source.py --tree $(T) --config $(SPECIAL_SOURCE)/config-fork.json \
+	  --scope fork --arms fork --arm fork package
+
 # Selection scopes with an unchanged peer: one process in the selected
 # cgroup while a peer runs the original path, then one open file.
 SPECIAL_SELECTION_RUN ?= selection

@@ -1,0 +1,12 @@
+{
+  "question": "Fork: the chain a fork syscall reaches, generated for reachability",
+  "root": "__x64_sys_fork",
+  "assumption": null,
+  "assumption_note": "No file-operations assumption: the fork path reaches many file systems' methods and this scope freezes none of them. The chain exists to give the fork explanation a denominator from the compiler rather than a hand list.",
+  "generator": "tools/componentizer/component_link/version_object.cpp",
+  "source_profile": "Isolation configuration Native, Clang/LLD18, shared persistent tree",
+  "source_snapshot": "inputs/linked-ir.preopt.bc",
+  "generated_root": "__x64_sys_fork",
+  "use": "Membership only: run stackuse/bodies/dataloads with --entries on this package. No timing is claimed from it, so no arm is published.",
+  "performance": "not measured"
+}

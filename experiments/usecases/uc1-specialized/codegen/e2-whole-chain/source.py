@@ -12,7 +12,18 @@ import time
 ROOT = Path(__file__).resolve().parents[5]
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
-CONFIG = json.loads((HERE/'config.json').read_text())
+# One code path serves every scope. Defaults reproduce the pread scope
+# exactly, so existing targets keep their inputs and their bytes.
+CONFIG = {}
+SCOPE = 'specialization'
+ARMS = ('generic', 'specialized')
+
+
+def load(config_path, scope, arms):
+    """Bind the config, the tree subdirectory and the arm names."""
+    global CONFIG, SCOPE, ARMS
+    CONFIG = json.loads(Path(config_path).read_text())
+    SCOPE, ARMS = scope, tuple(arms)
 
 
 def command(raw, name, arguments, **kwargs):
@@ -27,12 +38,14 @@ def command(raw, name, arguments, **kwargs):
 
 def generate(tree, arm):
     from tools.aot.outputs import replace_if_changed
-    work = tree/'inputs/usecases/specialization'
+    work = tree/'inputs/usecases'/SCOPE
     work.mkdir(parents=True, exist_ok=True)
     raw = tree/'raw/specialization/source'/arm
-    fact = CONFIG['assumption']
+    # An arm is specialized exactly when its config records an assumption to
+    # substitute; a scope that freezes nothing generates one plain chain.
+    fact = CONFIG.get('assumption')
     options = ['--share-data', '--inline-chain='+CONFIG['root'], '--extract-chain']
-    if arm == 'specialized':
+    if arm == 'specialized' and fact:
         options += ['--constant-field='+':'.join(map(str, [fact['function'],
             fact['argument'], fact['byte_offset'], fact['value']]))]
     command(raw, 'generate', [tree/'compiler/version-object',
@@ -49,8 +62,8 @@ def package(tree, arm=None):
     from runtime.link.source_proposal import prepare as compile_proposal
     from runtime.link.image import prepare
     from tools.aot.prepare import prepare as prepare_export
-    work = tree/'inputs/usecases/specialization'
-    for arm in (('generic', 'specialized') if arm is None else (arm,)):
+    work = tree/'inputs/usecases'/SCOPE
+    for arm in (ARMS if arm is None else (arm,)):
         out = work/arm
         entries = compile_proposal(tree, None, [CONFIG['root']], out,
             bitcode=work/(arm+'.bc'), direct_call_closure=True)
@@ -61,8 +74,8 @@ def package(tree, arm=None):
 
 
 def admit(tree):
-    work = tree/'inputs/usecases/specialization'
-    for arm in ('generic', 'specialized'):
+    work = tree/'inputs/usecases'/SCOPE
+    for arm in ARMS:
         package = work/arm/'package/export'
         raw = tree/'raw/specialization/admission'/arm
         command(raw, 'export', [sys.executable, '-u', '-m', 'tools.aot.export',
@@ -100,9 +113,9 @@ def preflight(tree):
     from tools.kvm_guest import guest
     command(tree/'raw/specialization/preflight', 'assets', ['make', '-f',
         ROOT/'runtime/measure/Makefile', 'T='+str(tree), 'all'])
-    work = tree/'inputs/usecases/specialization'
+    work = tree/'inputs/usecases'/SCOPE
     cohort = time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())
-    for arm in ('generic', 'specialized'):
+    for arm in ARMS:
         raw = tree/'raw/specialization/preflight'/cohort/arm
         files = {'low-level': tree/'inputs/workloads/low-level',
                  'image-link': tree/'toolchain/llvm-bpf/bin/image-link'}
@@ -131,8 +144,8 @@ def preflight(tree):
 
 def report(tree):
     rows = []
-    work = tree/'inputs/usecases/specialization'
-    for arm in ('generic', 'specialized'):
+    work = tree/'inputs/usecases'/SCOPE
+    for arm in ARMS:
         raw = tree/'raw/specialization/admission'/arm/'guest/run/objects'
         def read(name):
             return list(csv.DictReader(io.StringIO(gzip.decompress(
@@ -160,10 +173,14 @@ def report(tree):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree', type=Path, required=True)
-    parser.add_argument('--arm', choices=('generic', 'specialized'))
+    parser.add_argument('--arm')
+    parser.add_argument('--config', type=Path, default=HERE/'config.json')
+    parser.add_argument('--scope', default='specialization')
+    parser.add_argument('--arms', default='generic,specialized')
     parser.add_argument('phase', choices=('generate', 'package', 'admit', 'control', 'report', 'preflight'))
     args = parser.parse_args()
     tree = args.tree.resolve()
+    load(args.config, args.scope, args.arms.split(','))
     if args.phase == 'generate':
         generate(tree, args.arm)
     elif args.phase == 'package':
