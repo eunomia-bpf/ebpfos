@@ -310,9 +310,11 @@ implementations in one boot. Both applications kept their PIDs and start
 times throughout, and the left publication lasted **8.08 ms**
 (8,077,005 ns) with a 40 µs detach.
 
-`pipe_poll` published nothing: both sides' loads were refused (rc 1), so the
-component is reported as refused rather than counted. Its pair compiled, so
-the refusal is at load time and is kept as such.
+`pipe_poll` published nothing: both sides' loads were refused (rc 1) by the
+verifier — `R8 cannot write into rdonly_untrusted_mem`, 7 instructions
+processed, relying on option A — so the component is reported as refused
+rather than counted. Its pair compiled, so the refusal is at load time and is
+kept as such.
 
 The program-id lookups after detach returned the loaded ids on both sides
 (`query_rc 0`), i.e. the kernel still held a reference: reclamation after the
