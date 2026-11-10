@@ -780,3 +780,30 @@ reachable pool, each with two implementations the image's own headers accept.
 "Optimizer-erased" is now a counted outcome rather than a footnote: 17 holders
 have source that differs and code that does not, and none of them is claimed
 as a version.
+
+### Nineteen components offered to one boot (scoped-19)
+
+The 19 paired components were offered to both cgroups, each as its own
+transaction, one round. **17 of 38 phases published** and detach-restored:
+
+| published | cgroup | version executed (witness) |
+|---|---|---|
+| `inet_bind2_bucket_init` | both | — |
+| `inet_ehashfn` | right | — |
+| `get_data` | left | right side, image body |
+| `mas_prev_setup` | left | left side, changed body |
+| `rcu_gpnum_ovf` | both | — |
+| `avg_vruntime` | both | both sides |
+| `place_entity` | both | both sides |
+| `update_deadline` | both | both sides |
+| `vruntime_eligible` | both | left side, changed body |
+
+Both applications kept their PIDs and advanced from 7 to **117,816 / 117,276**
+file rounds in the single round.
+
+The other 21 phases are components whose body this image refuses at load; each
+one aborts only its own transaction, which is why 17 published in the same
+boot. `mas_prev_setup` and `update_deadline` are the two new ones relative to
+the six-component run, and `get_data` shows the witness attributing the
+*image* body to the right cgroup while the left cgroup ran the changed body —
+the two compositions differ in the same boot, measured rather than assumed.
