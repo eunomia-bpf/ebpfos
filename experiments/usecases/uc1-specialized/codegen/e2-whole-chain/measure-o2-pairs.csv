@@ -1,0 +1,13 @@
+numerator,denominator,metric,n,median_ratio,min_ratio,max_ratio,below_one,ratios
+specialized/selected,specialized/before,elapsed_ns,5,1.049835251545872,0.9336531805752424,1.1431128119381335,1,1.1403 1.1431 1.0498 0.9337 1.0484
+specialized/selected,specialized/before,cpu_s,5,1.0625,1.0,1.1333333333333335,0,1.0625 1.1250 1.1333 1.0000 1.0000
+specialized/selected,specialized/before,minor_faults,5,1.0,0.9696969696969697,1.03125,2,1.0312 1.0000 1.0000 0.9706 0.9697
+specialized/selected,specialized/before,instructions,5,1.0,1.0,1.0,0,1.0000 1.0000 1.0000 1.0000 1.0000
+specialized/after,specialized/before,elapsed_ns,5,1.0151130663059496,0.9975252564457648,1.0184684221811686,1,1.0158 1.0151 1.0185 1.0115 0.9975
+specialized/after,specialized/before,cpu_s,5,1.0,1.0,1.0666666666666667,0,1.0000 1.0000 1.0667 1.0588 1.0000
+specialized/after,specialized/before,minor_faults,5,1.0,0.9705882352941176,1.03125,1,1.0312 1.0000 1.0000 0.9706 1.0000
+specialized/after,specialized/before,instructions,5,1.0,1.0,1.0,0,1.0000 1.0000 1.0000 1.0000 1.0000
+specialized/selected,stock-o2/selected,elapsed_ns,5,1.1027512427681136,1.1012885280146776,1.1993845841505264,0,1.1923 1.1994 1.1028 1.1013 1.1021
+specialized/selected,stock-o2/selected,cpu_s,5,1.1333333333333335,1.0666666666666667,1.2142857142857142,0,1.1333 1.2000 1.2143 1.1333 1.0667
+specialized/selected,stock-o2/selected,minor_faults,5,1.0,1.0,1.03125,0,1.0000 1.0000 1.0000 1.0312 1.0000
+specialized/selected,stock-o2/selected,instructions,5,5.632025542280864,5.559930305505089,5.790832100196345,0,5.7908 5.5599 5.6320 5.7140 5.6052

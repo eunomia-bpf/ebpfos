@@ -1,0 +1,214 @@
+{
+  "native": "/workspaces/store/trees/edit-loop-native/inputs/native.vmlinux",
+  "aot": "/workspaces/store/trees/edit-loop-native/inputs/aot.vmlinux",
+  "functions": {
+    "__x64_sys_pread64": {
+      "native": {
+        "bytes": 22,
+        "instructions": 6,
+        "classes": {
+          "control flow": 1,
+          "memory load": 5
+        }
+      },
+      "aot": {
+        "bytes": 191,
+        "instructions": 47,
+        "classes": {
+          "arithmetic": 12,
+          "compare/test": 4,
+          "control flow": 10,
+          "memory load": 18,
+          "nop/padding": 2,
+          "other": 1
+        }
+      },
+      "delta_instructions": 41,
+      "ratio_instructions": 7.833333333333333,
+      "delta_by_class": {
+        "arithmetic": 12,
+        "compare/test": 4,
+        "control flow": 9,
+        "memory load": 13,
+        "nop/padding": 2,
+        "other": 1
+      }
+    },
+    "vfs_read": {
+      "native": {
+        "bytes": 436,
+        "instructions": 116,
+        "classes": {
+          "arithmetic": 17,
+          "compare/test": 19,
+          "control flow": 20,
+          "memory load": 59,
+          "nop/padding": 1
+        }
+      },
+      "aot": {
+        "bytes": 655,
+        "instructions": 181,
+        "classes": {
+          "arithmetic": 28,
+          "compare/test": 22,
+          "control flow": 30,
+          "memory load": 97,
+          "nop/padding": 3,
+          "other": 1
+        }
+      },
+      "delta_instructions": 65,
+      "ratio_instructions": 1.5603448275862069,
+      "delta_by_class": {
+        "arithmetic": 11,
+        "compare/test": 3,
+        "control flow": 10,
+        "memory load": 38,
+        "nop/padding": 2,
+        "other": 1
+      }
+    },
+    "shmem_file_read_iter": {
+      "native": {
+        "bytes": 508,
+        "instructions": 147,
+        "classes": {
+          "arithmetic": 30,
+          "compare/test": 18,
+          "control flow": 33,
+          "memory load": 66
+        }
+      },
+      "aot": {
+        "bytes": 689,
+        "instructions": 191,
+        "classes": {
+          "arithmetic": 33,
+          "barrier/atomic": 1,
+          "compare/test": 23,
+          "control flow": 36,
+          "memory load": 95,
+          "nop/padding": 2,
+          "other": 1
+        }
+      },
+      "delta_instructions": 44,
+      "ratio_instructions": 1.2993197278911566,
+      "delta_by_class": {
+        "arithmetic": 3,
+        "barrier/atomic": 1,
+        "compare/test": 5,
+        "control flow": 3,
+        "memory load": 29,
+        "nop/padding": 2,
+        "other": 1
+      }
+    },
+    "rw_verify_area": {
+      "native": {
+        "bytes": 80,
+        "instructions": 28,
+        "classes": {
+          "arithmetic": 3,
+          "compare/test": 6,
+          "control flow": 11,
+          "memory load": 8
+        }
+      },
+      "aot": {
+        "bytes": 223,
+        "instructions": 62,
+        "classes": {
+          "arithmetic": 13,
+          "compare/test": 10,
+          "control flow": 15,
+          "memory load": 21,
+          "nop/padding": 2,
+          "other": 1
+        }
+      },
+      "delta_instructions": 34,
+      "ratio_instructions": 2.2142857142857144,
+      "delta_by_class": {
+        "arithmetic": 10,
+        "compare/test": 4,
+        "control flow": 4,
+        "memory load": 13,
+        "nop/padding": 2,
+        "other": 1
+      }
+    },
+    "copy_process": {
+      "native": {
+        "bytes": 4064,
+        "instructions": 851,
+        "classes": {
+          "arithmetic": 86,
+          "barrier/atomic": 3,
+          "compare/test": 104,
+          "control flow": 196,
+          "memory load": 462
+        }
+      },
+      "aot": {
+        "bytes": 4860,
+        "instructions": 1013,
+        "classes": {
+          "arithmetic": 140,
+          "barrier/atomic": 2,
+          "compare/test": 115,
+          "control flow": 189,
+          "memory load": 564,
+          "nop/padding": 2,
+          "other": 1
+        }
+      },
+      "delta_instructions": 162,
+      "ratio_instructions": 1.190364277320799,
+      "delta_by_class": {
+        "arithmetic": 54,
+        "barrier/atomic": -1,
+        "compare/test": 11,
+        "control flow": -7,
+        "memory load": 102,
+        "nop/padding": 2,
+        "other": 1
+      }
+    },
+    "dup_task_struct": {
+      "native": {
+        "bytes": 430,
+        "instructions": 97,
+        "classes": {
+          "arithmetic": 16,
+          "compare/test": 5,
+          "control flow": 17,
+          "memory load": 59
+        }
+      },
+      "aot": {
+        "bytes": 671,
+        "instructions": 143,
+        "classes": {
+          "arithmetic": 31,
+          "compare/test": 12,
+          "control flow": 20,
+          "memory load": 77,
+          "nop/padding": 2,
+          "other": 1
+        }
+      },
+      "delta_instructions": 46,
+      "ratio_instructions": 1.4742268041237114,
+      "delta_by_class": {
+        "arithmetic": 15,
+        "compare/test": 7,
+        "control flow": 3,
+        "memory load": 18,
+        "nop/padding": 2,
+        "other": 1
+      }
+    }
+  }
+}

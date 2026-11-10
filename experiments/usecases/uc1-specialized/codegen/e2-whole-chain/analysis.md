@@ -25,6 +25,8 @@ hide that.
 | Specialized / generic, process CPU time | 0.9412 | [0.8947, 1.0588] | 4/5 |
 | Published specialized / same boot before publication, elapsed | 1.0169 | [0.9321, 1.1485] | 2/5 |
 | After restoration / before publication, elapsed | 1.0012 | [0.8839, 1.0194] | 2/5 |
+| Specialized / ordinary `-O2` stock, elapsed | 1.1028 | [1.1013, 1.1994] | 0/5 |
+| Specialized / ordinary `-O2` stock, process CPU time | 1.1333 | [1.0667, 1.2143] | 0/5 |
 
 The last two rows are within one boot. Publishing the specialized chain made
 no consistent difference to the same workload in the same kernel, and restoring
@@ -81,6 +83,51 @@ trusted, not verified.
   five times stock's for the same wall time, which is where a support-build
   question belongs rather than in this ratio.
 
+## Why the specialized body is slower: the code, not the copies
+
+Private copies fell from 40.9 to 14.0 MB of code without moving the gap, so
+copy volume is not the explanation. The machine code is. `bodies.py`
+disassembles the same two images the boots ran and counts instructions by
+class for the read and fork paths.
+
+| Function | Native | Compiled | Ratio | Instruction classes that grew |
+|---|---:|---:|---:|---|
+| `__x64_sys_pread64` | 6 | 47 | 7.83 | loads +13, arithmetic +12, control flow +9, compare/test +4 |
+| `rw_verify_area` | 28 | 62 | 2.21 | loads +13, arithmetic +10, compare/test +4, control flow +4 |
+| `vfs_read` | 116 | 181 | 1.56 | loads +38, arithmetic +11, control flow +10, compare/test +3 |
+| `shmem_file_read_iter` | 147 | 191 | 1.30 | loads +29, compare/test +5, arithmetic +3, barrier +1 |
+| `dup_task_struct` | 97 | 143 | 1.47 | loads +18, arithmetic +15, compare/test +7 |
+| `copy_process` | 851 | 1013 | 1.19 | loads +102, arithmetic +54, compare/test +11, control flow -7 |
+
+The names differ in one class everywhere: ordinary loads, with arithmetic and
+branches to feed them. The disassembly of `__x64_sys_pread64` shows what they
+are. Native is six instructions: four `pt_regs` loads and a tail jump into
+`ksys_pread64`. Compiled is 47, and 35 of them are four identical copies of a
+seven-instruction sequence per argument offset:
+
+```
+movq $-0xa00000, %r10 ; movq %rdi,%r11 ; addq $0x38,%r11 ; subq %r10,%r11
+movabsq $0x800000a00000,%r10 ; cmpq %r10,%r11 ; ja <load> ; xorl %ecx,%ecx
+```
+
+That is a bound test on each `(struct pt_regs *)` argument offset before the
+field load, with a zero result when the test fails. It is the entry ABI's cost:
+every syscall entry pays four windows before doing any work of its own, which
+is why the shortest function in the chain has the largest ratio and why the
+already-large `copy_process` has the smallest. The transform itself is not the
+cause: the same body without the constant-field substitution is 4% slower
+again, and inside one boot publishing the specialized body changes nothing
+measurable, so it costs about what the Native body it replaces costs. The image
+frame around it costs the rest.
+
+`tools/aot/compare_bodies.py` on the same images agrees for the special
+instructions and clears the classes the audit suspected: 2,713 functions in
+10,477 entries, 84 functions and 215 entries whose privileged, ordering, port
+and trap instructions differ from Native (mostly `mfence` as a locked
+exchange, `ud2` merges, `int3` padding), zero duplicated global definitions, and
+uneven patch-table records in 111 functions for `.orc_unwind_ip` and 15 for
+`__ex_table`. None of those is a hot-cache read.
+
 ## Limits
 
 - The host is shared. Cycle 0 and cycle 4 carry the two large elapsed ratios
@@ -90,8 +137,13 @@ trusted, not verified.
   "unsupported CPU family 6 model 183 no PMU driver, software events only", the
   host runs KVM with `enable_pmu=N`, and no `perf(1)` is installed. Counts are
   host-side totals, as described above.
-- The stock second line at the upstream default `-O2` needs its own build; it
-  is a separate target (`special-measure-o2`) and is not in these five pairs.
+- The second stock line is unmodified upstream at the kernel's upstream
+  default, `CONFIG_CC_OPTIMIZE_FOR_PERFORMANCE=y` with full LTO, same source
+  and configuration (built in 368 s, effective config checked).
+  Specialized is 1.1028 against it in elapsed time, [1.1013, 1.1994], stock
+  faster in all five. That is a wider gap than against `-Os` stock, so the size
+  optimization is not what closes it: the specialization has to pay for the
+  support image, and pays slightly more against a faster baseline.
 - The scope covers `__x64_sys_pread64` for one cgroup. Selection itself is the
   cgroup rule the loader already implements; per-file and per-process selection
   with an unchanged peer is the next measurement, not this one.

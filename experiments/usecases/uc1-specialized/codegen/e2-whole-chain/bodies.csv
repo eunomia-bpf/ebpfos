@@ -1,0 +1,63 @@
+function,image,instruction_class,count
+__x64_sys_pread64,native,control flow,1
+__x64_sys_pread64,native,memory load,5
+__x64_sys_pread64,aot,arithmetic,12
+__x64_sys_pread64,aot,compare/test,4
+__x64_sys_pread64,aot,control flow,10
+__x64_sys_pread64,aot,memory load,18
+__x64_sys_pread64,aot,nop/padding,2
+__x64_sys_pread64,aot,other,1
+vfs_read,native,arithmetic,17
+vfs_read,native,compare/test,19
+vfs_read,native,control flow,20
+vfs_read,native,memory load,59
+vfs_read,native,nop/padding,1
+vfs_read,aot,arithmetic,28
+vfs_read,aot,compare/test,22
+vfs_read,aot,control flow,30
+vfs_read,aot,memory load,97
+vfs_read,aot,nop/padding,3
+vfs_read,aot,other,1
+shmem_file_read_iter,native,arithmetic,30
+shmem_file_read_iter,native,compare/test,18
+shmem_file_read_iter,native,control flow,33
+shmem_file_read_iter,native,memory load,66
+shmem_file_read_iter,aot,arithmetic,33
+shmem_file_read_iter,aot,barrier/atomic,1
+shmem_file_read_iter,aot,compare/test,23
+shmem_file_read_iter,aot,control flow,36
+shmem_file_read_iter,aot,memory load,95
+shmem_file_read_iter,aot,nop/padding,2
+shmem_file_read_iter,aot,other,1
+rw_verify_area,native,arithmetic,3
+rw_verify_area,native,compare/test,6
+rw_verify_area,native,control flow,11
+rw_verify_area,native,memory load,8
+rw_verify_area,aot,arithmetic,13
+rw_verify_area,aot,compare/test,10
+rw_verify_area,aot,control flow,15
+rw_verify_area,aot,memory load,21
+rw_verify_area,aot,nop/padding,2
+rw_verify_area,aot,other,1
+copy_process,native,arithmetic,86
+copy_process,native,barrier/atomic,3
+copy_process,native,compare/test,104
+copy_process,native,control flow,196
+copy_process,native,memory load,462
+copy_process,aot,arithmetic,140
+copy_process,aot,barrier/atomic,2
+copy_process,aot,compare/test,115
+copy_process,aot,control flow,189
+copy_process,aot,memory load,564
+copy_process,aot,nop/padding,2
+copy_process,aot,other,1
+dup_task_struct,native,arithmetic,16
+dup_task_struct,native,compare/test,5
+dup_task_struct,native,control flow,17
+dup_task_struct,native,memory load,59
+dup_task_struct,aot,arithmetic,31
+dup_task_struct,aot,compare/test,12
+dup_task_struct,aot,control flow,20
+dup_task_struct,aot,memory load,77
+dup_task_struct,aot,nop/padding,2
+dup_task_struct,aot,other,1
