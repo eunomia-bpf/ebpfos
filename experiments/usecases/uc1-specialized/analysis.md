@@ -194,9 +194,9 @@ shmem read callback, under one recorded file-operations assumption, and
 publishes it for one cgroup over a long-lived descriptor to a hot tmpfs file.
 The [headline report](codegen/e2-whole-chain/headline.md) carries the number:
 
-| Comparison, twenty alternating pairs pooled over four cohorts | Ratio | Range |
+| Comparison, twenty-five alternating pairs pooled over five cohorts | Ratio | Range |
 |---|---:|---:|
-| Specialized / matched stock (`-Os`, full LTO), elapsed | 1.0504 | [1.0151, 1.1446] |
+| Specialized / matched stock (`-Os`, full LTO), elapsed | 1.0512 | [1.0151, 1.1501] |
 | Specialized / matched stock, process CPU time | 1.1250 | [1.0000, 1.2000] |
 | Specialized / ordinary `-O2` stock, elapsed | 1.1028 | [1.1013, 1.1994] |
 | Specialized / its own generic arm, elapsed | 0.9532 | [0.8791, 1.0383] |

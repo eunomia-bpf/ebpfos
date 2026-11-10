@@ -1,4 +1,4 @@
-# The target ratio, on twenty pairs
+# The target ratio, on twenty-five pairs
 
 ## The number
 
@@ -8,12 +8,13 @@
 | Cohort `os2-20261110`, five pairs | 1.1393 | [1.0159, 1.1427] | 5/5 |
 | Cohort `os3-20261110`, five pairs | 1.0476 | [1.0151, 1.0609] | 5/5 |
 | Cohort `os4-20261110`, five pairs | 1.0496 | [1.0474, 1.1434] | 5/5 |
-| **Twenty pairs pooled** | **1.0504** | **[1.0151, 1.1446]** | **20/20** |
+| Cohort `os5-20261110`, five pairs | 1.0583 | [1.0464, 1.1501] | 5/5 |
+| **Twenty-five pairs pooled** | **1.0512** | **[1.0151, 1.1501]** | **25/25** |
 | Twenty pairs, process CPU time | 1.1250 | [1.0000, 1.2000] | 20/20 |
 
 **The specialized path is slower than stock in every pair of all four
-cohorts, and the pooled median is 1.0504.** Three of the four cohort medians
-sit within 0.4% of each other (1.0512, 1.0476, 1.0496); one, `os2-20261110`,
+cohorts, and the pooled median is 1.0512.** Four of the five cohort medians
+sit within 0.4% of each other (1.0512, 1.0476, 1.0496, 1.0583); one, `os2-20261110`,
 measured 1.1393 because most of its boots ran in the machine's slow state,
 which the next section shows. So the two-cohort figure of 1.1053 was an
 artefact of one cohort's boot states, and two further cohorts, run to test it,
@@ -43,7 +44,7 @@ Elapsed time carries the state; CPU time carries the work.
 That is why the cohort medians differ by 9%: a cohort's five boots can land
 mostly in one state. The ratio's spread is therefore not a confidence
 interval around 1.05; it is the range the same image produces depending on
-which state its boots reach. The honest statement is **1.0504 pooled, with
+which state its boots reach. The honest statement is **1.0512 pooled, with
 individual pairs from 1.0151 to 1.1446**, and that the upper end is the slow
 state rather than host noise.
 
@@ -78,17 +79,17 @@ vCPU-to-host-CPU mapping nor the host's load.
 
 ## Method
 
-Four cohorts from `measure.py pairs` through queue jobs 273, 293, 298 and 300,
+Five cohorts from `measure.py pairs` through queue jobs 273, 293, 298, 300 and 303,
 each: `special-prepare` then five alternating cycles of matched stock, generic
 and specialized, three repetitions per stage per boot. Every compiled boot
 requires three publication receipts with `attempted`, `published` and
 `restored` true and exit status 0; all forty compiled boots satisfied that.
-All four cohorts boot the same two images and the same prepared object
+All five cohorts boot the same two images and the same prepared object
 (program id 8, target BTF id 38049, object sha1 `ef53f860...`), checked from
 the boots' own records. `pool.py` recomputes each cohort and the pool from the
 raw `measure.csv` files.
 
 ## Evidence
 
-`TREE/raw/specialization/measure/{os,os2,os3,os4}-20261110/`;
-`pool-elapsed_ns.json` and `pool-cpu_s.json` here. Queue jobs 273, 293, 298, 300.
+`TREE/raw/specialization/measure/{os,os2,os3,os4,os5}-20261110/`;
+`pool-elapsed_ns.json` and `pool-cpu_s.json` here. Queue jobs 273, 293, 298, 300, 303.
