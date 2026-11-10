@@ -144,7 +144,10 @@ def main():
             before, after = baseline[path][0], definitions(code)
             for name in by_file[path]:
                 old, new = before.get(name), after.get(name)
-                if old != new:
+                # A definition only the release carries (or its twin has a
+                # different number of #ifdef parts) is not a changed
+                # implementation: it has no counterpart text to differ from.
+                if old and new and old != new:
                     changed[name] = dict(definition_before=old, definition_after=new)
         for row in eligible:
             holders = json.loads(row['holder_functions'])

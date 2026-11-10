@@ -134,6 +134,11 @@ def splice(image_text, release_source, names):
         if not mine or not theirs:
             missing.append(name)
             continue
+        if len(mine) != len(theirs):
+            # Different numbers of #ifdef parts: pairing them in file order
+            # would attach the wrong branch, so keep the image's text.
+            missing.append(name)
+            continue
         for (_, start, end), (_, begin, close) in zip(mine, theirs):
             if image_text[start:end] != release_source[begin:close]:
                 edits.append((start, end, release_source[begin:close]))
