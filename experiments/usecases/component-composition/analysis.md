@@ -588,3 +588,33 @@ single-component run's 6.5% and is reported as the paired observation it is,
 not as a performance claim: the published windows are longer than the plain
 ones, and three of the four changed bodies are scheduler run-queue state whose
 per-view semantics still need the proof the paper's scope section asks for.
+
+### A shared descriptor under two compositions (scoped-split-1)
+
+The open question was whether a descriptor shared between processes follows
+the object's version or the receiving process's composition. `state.c` gains
+`split`: the parent holds an inode and sends its descriptor with SCM_RIGHTS to
+a child that has first written its own pid into `right/cgroup.procs`. The two
+processes are therefore in different cgroups, each with its own published
+composition, and both reach the same `struct file` and inode.
+
+In **all six** published windows of scoped-split-1:
+
+| observation | result |
+|---|---|
+| child joined the other cgroup | yes (before receiving) |
+| descriptor received and read | yes, 1 byte, receiver exit 0 |
+| parent's own reads through its reference | 2 of 2 |
+| same inode in both processes | yes — one open, one send |
+
+The cgroup rule selects by the *operation's* cgroup, which is the calling
+task's and its ancestors. A descriptor crossing processes therefore changes
+composition along with the receiving process, not with the object: the same
+open file is interpreted by the left cgroup's body when the parent reads and
+by the right cgroup's body when the child reads. That is what the mechanism
+implements, and it is stated here as behaviour, not as a compatibility
+guarantee: the two bodies act on one inode's state, so their field
+interpretation must agree, which is exactly the differential-effects
+obligation the design describes and this run does not check.
+
+Applications kept PIDs 84/85 and advanced 5 → 54,378 / 53,665 rounds.
