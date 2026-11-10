@@ -28,8 +28,7 @@ int main(int argc,char **argv){if(argc==4&&!strcmp(argv[1],"hold")){char c='r';w
   sync();
   if(umount("/data-a")||umount("/data-b")){perror("unmount data");return 2;}
   if(mount("/dev/vda","/data-a","ext4",MS_RDONLY,NULL)||mount("/dev/vdb","/data-b","ext4",MS_RDONLY,NULL)){perror("remount data");return 2;}
-  fprintf(stderr,"cache-reset rep=%d mode=%s readonly-remount=ok
-",rep,mode);
+  fprintf(stderr,"cache-reset rep=%d mode=%s readonly-remount=ok\n",rep,mode);
   struct counters before[2]={stats("vda"),stats("vdb")};uint64_t start=clock_ns();pid_t children[2]={fio("a",mode,rep),fio("b",mode,rep)};
   fprintf(stderr,"cell rep=%d mode=%s a_pid=%d b_pid=%d\n",rep,mode,children[0],children[1]);
   int status[2];uint64_t elapsed[2]={};int remaining=2;while(remaining){for(unsigned i=0;i<2;i++)if(!elapsed[i]&&waitpid(children[i],&status[i],WNOHANG)==children[i]){elapsed[i]=clock_ns()-start;remaining--;}if(remaining)usleep(100);}
