@@ -112,7 +112,15 @@ right=${pids##* }
 '''
 
 
-def launch(rounds, hold, witness, components):
+def round_phases(index, components, combined):
+    """The phases one round runs, in order: plain, then each side."""
+    if combined:
+        return [f'left-all-{index}', f'right-all-{index}']
+    return [f'{side}-c{component}-{index}'
+            for component in range(components) for side in ('left', 'right')]
+
+
+def launch(rounds, hold, witness, components, combined=False, sides=('left', 'right')):
     """Start both applications, then alternate scoped publications.
 
     Every step before the first publication writes a marker to the serial
@@ -181,13 +189,21 @@ set +e
         # published into its own cgroup: the same components as two different
         # implementations in one boot. Each component is its own transaction,
         # so a body the verifier refuses is reported alone instead of
-        # suppressing the components that load.
-        for component in range(components):
-            for side, folder in (('left', 'changed'), ('right', 'image')):
-                phase = f'{side}-c{component}-{index}'
+        # suppressing the components that load; --combined makes one
+        # transaction per side with refused objects kept native.
+        groups = ([(None, f'{sides[0]}-all-{index}', f'{sides[1]}-all-{index}')]
+                  if combined else
+                  [(component, f'left-c{component}-{index}', f'right-c{component}-{index}')
+                   for component in range(components)])
+        for component, left_phase, right_phase in groups:
+            for side, folder, phase in (('left', 'changed', left_phase),
+                                        ('right', 'image', right_phase)):
+                plan = (f'/{folder}/image.tsv' if combined
+                        else f'/{folder}/{component}/image.tsv')
+                keep = '--keep-native ' if combined else ''
                 script += (f'/image-link --result /output/{phase}.transaction.json '
-                           f'--jit-metadata --cgroup /sys/fs/cgroup/{side} '
-                           f'/{folder}/{component}/image.tsv -- $bb sh /w.sh {phase} '
+                           f'--jit-metadata {keep}--cgroup /sys/fs/cgroup/{side} '
+                           f'{plan} -- $bb sh /w.sh {phase} '
                            f'{hold} {int(witness)} > /output/{phase}.loader.log '
                            f'2> /output/{phase}.loader.stderr\n'
                            f'echo $? > /output/{phase}.rc\n'
@@ -263,7 +279,7 @@ def snapshot(text):
     return result
 
 
-def analyze(out, rounds, pair, components):
+def analyze(out, rounds, pair, components, combined=False):
     """Read the guest's own records: continuity, publication, execution."""
     def read(name):
         path = out/'guest'/(name+'.gz')
@@ -271,48 +287,48 @@ def analyze(out, rounds, pair, components):
     phases = ['both-before']
     for index in range(rounds):
         phases += [f'held-start-plain-{index}', f'held-end-plain-{index}']
-        for component in range(len(components)):
-            for side in ('left', 'right'):
-                phase = f'{side}-c{component}-{index}'
-                phases += [f'held-start-{phase}', f'held-end-{phase}',
-                           f'published-{phase}', f'rollback-{phase}']
+        for phase in round_phases(index, len(components), combined):
+            phases += [f'held-start-{phase}', f'held-end-{phase}',
+                       f'published-{phase}', f'rollback-{phase}']
     phases.append('both-after')
     snaps = {phase: snapshot(read(phase+'.snap') or '') for phase in phases}
     first = snaps['both-before']
     rows = []
     for index in range(rounds):
-        for component, item in enumerate(components):
-            for side in ('left', 'right'):
-                phase = f'{side}-c{component}-{index}'
-                transaction = json.loads(read(phase+'.transaction.json') or '{}')
-                published, after = snaps[f'published-{phase}'], snaps[f'rollback-{phase}']
-                held = (snaps[f'held-start-{phase}'], snaps[f'held-end-{phase}'])
-                # A continuing application keeps its PIDs and start times, and
-                # its progress counters advance across a publication.
-                staying = all(
-                    {pid: stat['start_ticks'] for pid, stat in snap['stats'].items()}
-                    == {pid: stat['start_ticks'] for pid, stat in first['stats'].items()}
-                    for snap in (published, after))
-                rows.append(dict(
-                    phase=phase, cgroup=side, component=item.get('holder', ''),
-                    loader_rc=(read(phase+'.rc') or '').strip(),
-                    publication_attempted=transaction.get('publication_attempted'),
-                    publication_error=transaction.get('publication_error'),
-                    restoration_error=transaction.get('restoration_error'),
-                    linked_entries=transaction.get('linked_entries'),
-                    restored_entries=transaction.get('restored_entries'),
-                    same_processes=staying,
-                    left_rounds=dict(before=published['rounds'].get('left'),
-                                     after=after['rounds'].get('left')),
-                    right_rounds=dict(before=published['rounds'].get('right'),
-                                      after=after['rounds'].get('right')),
-                    # Work completed while the version was live, per side,
-                    # against the same window with no publication.
-                    held=dict(seconds=int((read(phase+'.window') or '0').strip() or 0),
-                              left=dict(start=held[0]['rounds'].get('left'),
-                                        end=held[1]['rounds'].get('left')),
-                              right=dict(start=held[0]['rounds'].get('right'),
-                                         end=held[1]['rounds'].get('right')))))
+        for phase in round_phases(index, len(components), combined):
+            side = phase.split('-', 1)[0]
+            item = (dict(holder=';'.join(component.get('holder', '')
+                                         for component in components))
+                    if combined else components[int(phase.split('-c')[1].split('-')[0])])
+            transaction = json.loads(read(phase+'.transaction.json') or '{}')
+            published, after = snaps[f'published-{phase}'], snaps[f'rollback-{phase}']
+            held = (snaps[f'held-start-{phase}'], snaps[f'held-end-{phase}'])
+            # A continuing application keeps its PIDs and start times, and its
+            # progress counters advance across a publication.
+            staying = all(
+                {pid: stat['start_ticks'] for pid, stat in snap['stats'].items()}
+                == {pid: stat['start_ticks'] for pid, stat in first['stats'].items()}
+                for snap in (published, after))
+            rows.append(dict(
+                phase=phase, cgroup=side, component=item.get('holder', ''),
+                loader_rc=(read(phase+'.rc') or '').strip(),
+                publication_attempted=transaction.get('publication_attempted'),
+                publication_error=transaction.get('publication_error'),
+                restoration_error=transaction.get('restoration_error'),
+                linked_entries=transaction.get('linked_entries'),
+                restored_entries=transaction.get('restored_entries'),
+                same_processes=staying,
+                left_rounds=dict(before=published['rounds'].get('left'),
+                                 after=after['rounds'].get('left')),
+                right_rounds=dict(before=published['rounds'].get('right'),
+                                  after=after['rounds'].get('right')),
+                # Work completed while the version was live, per side, against
+                # the same window with no publication.
+                held=dict(seconds=int((read(phase+'.window') or '0').strip() or 0),
+                          left=dict(start=held[0]['rounds'].get('left'),
+                                    end=held[1]['rounds'].get('left')),
+                          right=dict(start=held[0]['rounds'].get('right'),
+                                     end=held[1]['rounds'].get('right')))))
     witness = json.loads((out/'witness.json').read_text()) if (out/'witness.json').is_file() else []
     by_phase = {}
     for row in witness:
@@ -417,6 +433,9 @@ def main():
     parser.add_argument('--rounds', type=int, default=2)
     parser.add_argument('--hold', type=int, default=20)
     parser.add_argument('--seconds', type=int, default=0)
+    parser.add_argument('--combined', action='store_true',
+                        help='one transaction per side covering every component, '
+                             'keeping a refused object native so the rest publish')
     parser.add_argument('--witness', action=argparse.BooleanOptionalAction, default=True,
                         help='record which version actually executed (default on)')
     args = parser.parse_args()
@@ -455,7 +474,7 @@ def main():
                 # let the component's directory keep the names apart.
                 target = 'image.tsv' if name.startswith('image.tsv') else source.name
                 files[f'{folder}/{index}/{target}'] = source
-    script = launch(args.rounds, args.hold, args.witness, len(components))
+    script = launch(args.rounds, args.hold, args.witness, len(components), args.combined)
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)
     (out/'launch.sh').write_text(script)
     (out/'pair.json').write_text(args.pair.read_text())
@@ -491,7 +510,7 @@ def main():
           timeout_seconds=1800)
     if observer is not None:
         observer.save()
-    result = analyze(out, args.rounds, pair, components)
+    result = analyze(out, args.rounds, pair, components, args.combined)
     print(json.dumps(dict(observations=str(out/'observations.json'),
                           cgroup=result['cgroup_mount_rc'], left=result['left_rc'],
                           right=result['right_rc'],
