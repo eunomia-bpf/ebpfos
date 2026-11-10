@@ -275,10 +275,13 @@ def main():
     (out/'snap.sh').write_text(SNAP)
     (out/'w.sh').write_text(WITNESS)
     image = next(version for version in pair['versions'] if version is not changed)
+    # Both packages use the same file names, so each side gets its own guest
+    # directory: /changed/image.tsv and /image/image.tsv are distinct.
     for folder, version in (('changed', changed), ('image', image)):
         package = json.loads((Path(version['candidate'])/'files.json').read_text())
-        for name, path in package.items():
-            files[folder+'/'+Path(path).name] = Path(path)
+        for path in package.values():
+            source = Path(path)
+            files[f'{folder}/{source.name}'] = source
     script = launch(args.rounds, args.hold, args.witness)
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)
     (out/'launch.sh').write_text(script)
