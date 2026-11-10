@@ -357,3 +357,33 @@ The witness proves execution for `avg_vruntime` on the left in both rounds
 (the changed body) and for `pipe_poll`'s image body on the right; where the
 witness recorded no hit, the phase is reported as not observed rather than
 assumed.
+
+## Version production on the paths the workload executes
+
+The coordinator asked for neighbouring-release versions on the ext4 and TCP
+paths. The reachable set supplies the targets; 49 reached holders lie on
+`fs/ext4/`, `net/ipv4/tcp*`, `net/ipv4/udp*`, `net/core/sock.c`,
+`fs/read_write.c`, `mm/filemap.c`, `fs/pipe.c`, `fs/open.c`, `fs/dcache.c`
+and `fs/inode.c`. Comparing every release tag the kernel clone carries (6.12,
+6.16, 7.0, 7.0.8–7.1.8, 7.2-rc7):
+
+| outcome | holders |
+|---|---|
+| changed body, compiled, code changed | `pipe_poll` (7.2-rc7), `avg_vruntime` (7.0.8), `str2hashbuf_signed` (7.2-rc7), `inet_ehashfn` (7.0.8) |
+| changed body, refused by the image's headers | `ext4_inode_csum` (6.12: the checksum helpers take an extra argument), `inet_recvmsg`, `build_open_flags`, `__d_instantiate` |
+| same body in every release carried | `rw_verify_area`, `timestamp_truncate`, `tcp_stream_memory_free`, `mb_find_buddy`, `tcp_chrono_stop`, `tcp_tso_segs`, `tcp_send_mss`, `inode_just_drop`, `d_op_flags`, and 8 more |
+
+`rw_verify_area` was checked directly to confirm the report is not an
+extractor artefact: its definition is 567 characters of code in 6.12, 6.16,
+7.0 and 7.1.8, identical across all four, although `fs/read_write.c` itself
+changed substantially. The extractor's answer is therefore a real fact about
+the function, not a parsing failure.
+
+`relatives.csv` had been built over `v7*` tags only, so a function unchanged
+across 7.x was called "no release difference" without ever being compared with
+6.12; pair.py now passes every tag the clone carries.
+
+No reached function has one of the repository's real-fix pairs (103 pairs over
+97 functions), so on this image the neighbouring-release route is the
+available generic source of behaviourally different bodies for the ext4/TCP
+paths, and it yields four components, two of which load and publish.
