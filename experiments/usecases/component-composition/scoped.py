@@ -92,6 +92,11 @@ exec "$@"
 
 
 SNAP = r'''bb=/bin/busybox
+# The controller records both application PIDs; a snapshot is its own shell,
+# so it reads them rather than inheriting them.
+set -- $($bb cat /output/application.pids 2>/dev/null)
+left=$1
+right=$2
 {
  echo "uptime $($bb cat /proc/uptime)"
  for name in left right; do
@@ -106,7 +111,7 @@ SNAP = r'''bb=/bin/busybox
 '''
 
 
-def launch(rounds, hold, witness):
+def launch(rounds, hold, witness, components):
     """Start both applications, then alternate scoped publications.
 
     Every step before the first publication writes a marker to the serial
@@ -168,17 +173,23 @@ set +e
     for index in range(rounds):
         # Left runs the changed bodies, right the image's own bodies, each
         # published into its own cgroup: the same components as two different
-        # implementations in one boot.
-        for side, folder in (('left', 'changed'), ('right', 'image')):
-            phase = f'{side}-{index}'
-            script += (f'/image-link --result /output/{phase}.transaction.json --jit-metadata --cgroup '
-                       f'/sys/fs/cgroup/{side} /{folder}/image.tsv -- $bb sh /w.sh {phase} '
-                       f'{hold} {int(witness)} > /output/{phase}.loader.log 2> /output/{phase}.loader.stderr\n'
-                       f'echo $? > /output/{phase}.rc\n'
-                       f'$bb printf "COMPOSE_PHASE %s\\n" {phase} > /dev/ttyS0\n'
-                       f'$bb sh /snap.sh published-{phase}\n'
-                       f'$bb printf "COMPOSE_LOADER %s %s\\n" {phase} "$($bb cat /output/{phase}.rc)" > /dev/ttyS0\n'
-                       f'$bb sh /snap.sh rollback-{phase}\n')
+        # implementations in one boot. Each component is its own transaction,
+        # so a body the verifier refuses is reported alone instead of
+        # suppressing the components that load.
+        for component in range(components):
+            for side, folder in (('left', 'changed'), ('right', 'image')):
+                phase = f'{side}-c{component}-{index}'
+                script += (f'/image-link --result /output/{phase}.transaction.json '
+                           f'--jit-metadata --cgroup /sys/fs/cgroup/{side} '
+                           f'/{folder}/{component}/image.tsv -- $bb sh /w.sh {phase} '
+                           f'{hold} {int(witness)} > /output/{phase}.loader.log '
+                           f'2> /output/{phase}.loader.stderr\n'
+                           f'echo $? > /output/{phase}.rc\n'
+                           f'$bb printf "COMPOSE_PHASE %s\\n" {phase} > /dev/ttyS0\n'
+                           f'$bb sh /snap.sh published-{phase}\n'
+                           f'$bb printf "COMPOSE_LOADER %s %s\\n" {phase} '
+                           f'"$($bb cat /output/{phase}.rc)" > /dev/ttyS0\n'
+                           f'$bb sh /snap.sh rollback-{phase}\n')
     if witness:
         script += r'''$bb printf 'COMPOSE_WITNESS_CLOSE\n' > /dev/ttyS0
 read -r reply < /dev/ttyS0
@@ -234,7 +245,7 @@ def snapshot(text):
             field, _, value = rest.partition(' ')
             if field in ('stream', 'rounds') and value.strip().isdigit():
                 result[field][kind] = int(value)
-            elif field == 'pid':
+            elif field == 'pid' and value.strip().isdigit():
                 result['pids'][kind] = int(value)
         elif kind == 'uptime':
             result['uptime'] = float(rest.split()[0])
@@ -248,37 +259,39 @@ def analyze(out, rounds, pair, components):
         return gzip.decompress(path.read_bytes()).decode(errors='replace') if path.is_file() else None
     phases = ['both-before']
     for index in range(rounds):
-        for side in ('left', 'right'):
-            phases += [f'published-{side}-{index}', f'rollback-{side}-{index}']
+        for component in range(len(components)):
+            for side in ('left', 'right'):
+                phase = f'{side}-c{component}-{index}'
+                phases += [f'published-{phase}', f'rollback-{phase}']
     phases.append('both-after')
     snaps = {phase: snapshot(read(phase+'.snap') or '') for phase in phases}
     first = snaps['both-before']
     rows = []
     for index in range(rounds):
-        for side in ('left', 'right'):
-            phase = f'{side}-{index}'
-            transaction = json.loads(read(phase+'.transaction.json') or '{}')
-            published = snaps[f'published-{phase}']
-            after = snaps[f'rollback-{phase}']
-            # A continuing application keeps its PIDs and start times, and its
-            # progress counters advance across the publication.
-            staying = all(
-                {pid: stat['start_ticks'] for pid, stat in snap['stats'].items()}
-                == {pid: stat['start_ticks'] for pid, stat in first['stats'].items()}
-                for snap in (published, after))
-            rows.append(dict(
-                phase=phase, cgroup=side,
-                loader_rc=(read(phase+'.rc') or '').strip(),
-                publication_attempted=transaction.get('publication_attempted'),
-                publication_error=transaction.get('publication_error'),
-                restoration_error=transaction.get('restoration_error'),
-                linked_entries=transaction.get('linked_entries'),
-                restored_entries=transaction.get('restored_entries'),
-                same_processes=staying,
-                left_rounds=dict(before=snaps[f'published-{phase}']['rounds'].get('left'),
-                                 after=after['rounds'].get('left')),
-                right_rounds=dict(before=snaps[f'published-{phase}']['rounds'].get('right'),
-                                  after=after['rounds'].get('right'))))
+        for component, item in enumerate(components):
+            for side in ('left', 'right'):
+                phase = f'{side}-c{component}-{index}'
+                transaction = json.loads(read(phase+'.transaction.json') or '{}')
+                published, after = snaps[f'published-{phase}'], snaps[f'rollback-{phase}']
+                # A continuing application keeps its PIDs and start times, and
+                # its progress counters advance across a publication.
+                staying = all(
+                    {pid: stat['start_ticks'] for pid, stat in snap['stats'].items()}
+                    == {pid: stat['start_ticks'] for pid, stat in first['stats'].items()}
+                    for snap in (published, after))
+                rows.append(dict(
+                    phase=phase, cgroup=side, component=item.get('holder', ''),
+                    loader_rc=(read(phase+'.rc') or '').strip(),
+                    publication_attempted=transaction.get('publication_attempted'),
+                    publication_error=transaction.get('publication_error'),
+                    restoration_error=transaction.get('restoration_error'),
+                    linked_entries=transaction.get('linked_entries'),
+                    restored_entries=transaction.get('restored_entries'),
+                    same_processes=staying,
+                    left_rounds=dict(before=published['rounds'].get('left'),
+                                     after=after['rounds'].get('left')),
+                    right_rounds=dict(before=published['rounds'].get('right'),
+                                      after=after['rounds'].get('right'))))
     witness = json.loads((out/'witness.json').read_text()) if (out/'witness.json').is_file() else []
     by_phase = {}
     for row in witness:
@@ -337,6 +350,7 @@ def analyze(out, rounds, pair, components):
                   versions={component['holder']: [version['release']
                                                   for version in component['versions']]
                             for component in components},
+                  launch_rc=(read('launch.rc') or '').strip(),
                   cgroup_mount_rc=(read('cgroup.rc') or '').strip(),
                   left_rc=(read('left.rc') or '').strip(), right_rc=(read('right.rc') or '').strip(),
                   left_stdout=read('left.out'), right_stdout=read('right.out'),
@@ -400,7 +414,7 @@ def main():
                 # let the component's directory keep the names apart.
                 target = 'image.tsv' if name.startswith('image.tsv') else source.name
                 files[f'{folder}/{index}/{target}'] = source
-    script = launch(args.rounds, args.hold, args.witness)
+    script = launch(args.rounds, args.hold, args.witness, len(components))
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)
     (out/'launch.sh').write_text(script)
     (out/'pair.json').write_text(args.pair.read_text())
