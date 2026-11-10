@@ -893,3 +893,35 @@ sizes differ by three orders of magnitude (`inet_bind2_bucket_init` 2 lines,
 `vruntime_eligible` 41) because the releases changed those functions by that
 much — which is the point: the change is whatever upstream did to that
 function, not a fixed transformation.
+
+### When the scheduler versions actually differ
+
+A version that changes code but never changes behaviour on the workload is the
+failure mode the claim names, so the two `avg_vruntime` bodies were read
+against the image's own callers rather than assumed equivalent.
+
+They differ in two places: `avg_vruntime_weight(cfs_rq, w)` instead of
+`scale_load_down(w)`, and `div64_long` instead of `div_s64`. The first is the
+substantive one, and it is a no-op unless `cfs_rq->sum_shift` is non-zero:
+
+```c
+static inline unsigned long avg_vruntime_weight(struct cfs_rq *cfs_rq, unsigned long w)
+{
+	if (cfs_rq->sum_shift)
+		w = max(2UL, w >> cfs_rq->sum_shift);
+	return w;
+}
+```
+
+`sum_shift` rises only when accumulating a run queue's weighted virtual
+runtime overflows 64 bits (`check_mul_overflow`/`check_add_overflow` in
+`sum_w_vruntime_add_paranoid`), and it is capped at 10. With this workload's
+CPU count and entity population that accumulation does not overflow, so both
+bodies compute the same average and the same `zero_vruntime`.
+
+That is stated here as a limit, not hidden: for `avg_vruntime`, the version
+differs in executed instructions (**9 instructions in the neighbour body, 7
+lines changed, both executed under witness**) and would differ in *value* only
+on a run queue whose weighted sum overflowed. The component is a correct
+demonstration of the composition mechanism and, for this workload, not a
+demonstration of a different scheduling decision.
