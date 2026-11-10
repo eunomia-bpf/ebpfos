@@ -259,7 +259,7 @@ verified-prototype-census:
 	$(MAKE) -f tools/aot/tree.mk T=$(T) CENSUS_PRIVATE_PROTOTYPES=1 verified-census
 
 verified-prototype-controls: native $(IN)/exporter/image_export
-	$(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
+	PYTHONPATH=$(CURDIR) $(PYTHON) experiments/verifier/2026-11-08-raise-verified/controls.py \
 	  --tree $(T) --private-prototypes \
 	  --output $(RAW)/verified-prototype-controls-$$(date -u +%Y%m%dT%H%M%SZ)
 

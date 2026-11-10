@@ -1022,3 +1022,11 @@ normal census receipt now includes those target/body/code-byte units too,
 reusing the byte reader introduced for job 220. Assembly inspection of all
 three new controls confirms a real call to a local static private_word and
 ordinary BPF helper/memory instructions, with no native-sequence section.
+
+
+Job 223 compiled the exporter and passed all seventeen normal KVM controls
+(3.61 s) on 2026-11-10 01:44:14Z--01:45:02Z. The separate prototype-control
+script then failed at import: ModuleNotFoundError: tools. No prototype load
+or full diagnostic census ran. The make entry now supplies the same current
+repository PYTHONPATH as the existing normal control target. This repairs
+the actual launcher fault without changing any control verdict obligation.
