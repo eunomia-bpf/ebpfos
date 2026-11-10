@@ -1,16 +1,7 @@
 {
- "data":"/workspaces/uc1-inputs/e4-policy",
- "scratch":"/var/tmp/uc1-e4",
- "stock_source":"/workspaces/uc1-inputs/stock-source",
- "stock_config":"/workspaces/uc1-inputs/stock-build/.config",
- "support_source":"/workspaces/repository/kernel",
- "pahole":"/workspaces/IMAGE-inputs/pahole",
- "compiler":"/workspaces/VERIFIER-inputs/rung1-current/compiler",
- "packager":"/workspaces/uc2-inputs/e7-workload/census-unit",
- "libbpf":"/workspaces/IMAGE-inputs/compiler-20261031-lazy/libbpf.a",
- "fio_url":"https://brick.kernel.dk/snaps/fio-3.36.tar.gz",
- "repetitions":5,
- "file_mib":256,
- "stride_bytes":65536,
- "read_bytes":4096
+  "fio_url": "https://brick.kernel.dk/snaps/fio-3.36.tar.gz",
+  "repetitions": 5,
+  "file_mib": 256,
+  "stride_bytes": 65536,
+  "read_bytes": 4096
 }

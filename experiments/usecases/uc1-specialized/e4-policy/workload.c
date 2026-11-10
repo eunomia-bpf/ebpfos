@@ -17,7 +17,7 @@ struct counters{unsigned long long ios,sectors,inflight;};
 static struct counters stats(const char *dev){char path[128],line[512];snprintf(path,sizeof(path),"/sys/block/%s/stat",dev);FILE *f=fopen(path,"r");if(!f){perror(path);exit(2);}fgets(line,sizeof(line),f);fclose(f);unsigned long long v[17]={};char *s=line;for(unsigned i=0;i<17;i++)v[i]=strtoull(s,&s,10);return (struct counters){v[0],v[2],v[8]};}
 static pid_t fio(const char *tenant,const char *mode,int rep){pid_t p=fork();if(!p){join(tenant);char output[128],name[64],path[128];snprintf(output,sizeof(output),"--output=/output/fio-%d-%s-%s.json",rep,mode,tenant);snprintf(name,sizeof(name),"--name=%s",tenant);snprintf(path,sizeof(path),"--filename=/data-%s/payload",tenant);const char *rw=!strcmp(tenant,"b")?"--rw=randread":"--rw=read:60k";execl("/fio","fio",name,path,rw,"--readonly","--ioengine=sync","--direct=0","--bs=4k","--size=256m","--io_size=16m","--randrepeat=1","--randseed=20261105","--fadvise_hint=0","--invalidate=1","--output-format=json",output,NULL);perror("fio");_exit(126);}return p;}
 int main(int argc,char **argv){if(argc==4&&!strcmp(argv[1],"hold")){char c='r';write(atoi(argv[2]),&c,1);close(atoi(argv[2]));read(atoi(argv[3]),&c,1);return 0;}
- int support=argc>1&&!strcmp(argv[1],"support");int repetitions=argc>2?atoi(argv[2]):5;
+ int result=0;int support=argc>1&&!strcmp(argv[1],"support");int repetitions=argc>2?atoi(argv[2]):5;
  unsigned initial_ra=0;FILE *queue=fopen("/sys/block/vda/queue/read_ahead_kb","r");fscanf(queue,"%u",&initial_ra);fclose(queue);
  FILE *out=fopen("/output/device.csv","w");fputs("rep,mode,tenant,elapsed_ns,read_ios,read_sectors,exit_status\n",out);
  for(int offset=0;offset<repetitions;offset++)for(int step=0;step<(support?3:2);step++){int rep=offset+(argc>3?atoi(argv[3]):0);
@@ -28,11 +28,12 @@ int main(int argc,char **argv){if(argc==4&&!strcmp(argv[1],"hold")){char c='r';w
   struct counters before[2]={stats("vda"),stats("vdb")};uint64_t start=clock_ns();pid_t children[2]={fio("a",mode,rep),fio("b",mode,rep)};
   fprintf(stderr,"cell rep=%d mode=%s a_pid=%d b_pid=%d\n",rep,mode,children[0],children[1]);
   int status[2];uint64_t elapsed[2]={};int remaining=2;while(remaining){for(unsigned i=0;i<2;i++)if(!elapsed[i]&&waitpid(children[i],&status[i],WNOHANG)==children[i]){elapsed[i]=clock_ns()-start;remaining--;}if(remaining)usleep(100);}
+  for(unsigned i=0;i<2;i++)if(status[i])result=1;
   while(stats("vda").inflight||stats("vdb").inflight)usleep(1000);
   struct counters after[2]={stats("vda"),stats("vdb")};
   for(unsigned i=0;i<2;i++)fprintf(out,"%d,%s,%c,%llu,%llu,%llu,%d\n",rep,mode,'a'+i,(unsigned long long)elapsed[i],after[i].ios-before[i].ios,after[i].sectors-before[i].sectors,status[i]);fflush(out);
-  if(owner>0){write(release,"q",1);close(release);int st;waitpid(owner,&st,0);fprintf(stderr,"restore rep=%d status=%d\n",rep,st);}
+  if(owner>0){write(release,"q",1);close(release);int st;waitpid(owner,&st,0);if(st)result=1;fprintf(stderr,"restore rep=%d status=%d\n",rep,st);}
  }
  queue=fopen("/sys/block/vda/queue/read_ahead_kb","w");fprintf(queue,"%u\n",initial_ra);fclose(queue);
- fclose(out);return 0;
+ fclose(out);return result;
 }

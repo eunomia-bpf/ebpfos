@@ -9,3 +9,19 @@ Stock storage preflight1 stopped before fio: olddefconfig dropped VIRTIO_PCI/BLK
 Before any fio run, debugfs showed that mke2fs -d had represented the all-zero payload with zero allocated blocks. Replace the fixture with deterministic nonzero0x5a data and retain its inode/extents observation. No workload timing used the sparse fixture. The already-running setup may finish its original data preparation; rerun the committed assets phase after it terminates, before preflight2 or measurement. This changes the fixture to the intended allocated file, not a measured workload or acceptance condition.
 
 Baseline correction before retaining a main matrix: both minimal kernels set CONFIG_ADVISE_SYSCALLS=n; fio did not propagate the unsupported advice as an IO error. Retain the interrupted advice-requested prefix as an invalid tuned-control setup. Replace the unavailable FADV_RANDOM arm with the existing vda read_ahead_kb=0 setting, discovered/restored against its original value. Keep vdb unchanged and disable fio advice in every arm. Repeat the full five-pair matrix on the same allocated file and fio binary. The claim is against the working tested stock knobs, not an exhaustive userspace explicit-prefetch baseline. No kernel or policy-body change is needed for this correction.
+
+## Current compiled-image continuation review
+
+Fresh read-only reviewer policy_current_review admits the node-local fixture,
+five alternating stock/compiled boot pairs, and shared baseline build seeded
+from existing Native products with independent inodes. Standard Kbuild owns
+source/config/command changes. Keep every pair and measure peer latency.
+Two implementation defects were repaired before execution: propagate actual
+fio child and publication-owner restoration failures, and retain actual AOT
+link, ordinary compilation and BPF optimization/codegen recipes separately.
+The ordinary config uses -Os/full Clang LTO; BPF has its own default<O2> stage.
+The current AOT image was produced by job224 (steps-isolation-final-20261109),
+not the subsequently refreshed Native-only configuration timestamp. Preserve
+its producer request/log references with the final build-conditions report.
+The existing cgroup binding selects a process reading its file. Independent
+selection between two files in the same process remains outside this cohort.

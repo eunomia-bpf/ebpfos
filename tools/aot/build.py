@@ -16,6 +16,72 @@ from tools.aot.x86 import build_decoder
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def stock(source_repository, tree, native_config, revision, raw, *, seed, jobs=None, pahole=None):
+    """Build an upstream stock baseline in its shared configuration tree.
+
+    Source is an immutable git archive from the existing object database.
+    Seed with existing Native build products on independent inodes, then let
+    ordinary Kbuild own source/config/command changes. No producer pass is injected.
+    """
+    from tools.aot.outputs import write_if_changed
+    tree, raw = Path(tree).resolve(), Path(raw).resolve()
+    source, work = tree/'kernel', tree/'build'
+    for folder in (tree, raw, source, work):
+        folder.mkdir(parents=True, exist_ok=True)
+    def command(label, arguments, **kwargs):
+        with (raw/(label+'.log')).open('w') as log:
+            subprocess.run(list(map(str, arguments)), stdout=log,
+                           stderr=subprocess.STDOUT, check=True, **kwargs)
+    marker = tree/'source.commit'
+    if not marker.is_file():
+        present = subprocess.run(['git', '-C', str(source_repository), 'cat-file',
+                                  '-e', revision+'^{commit}'], capture_output=True)
+        if present.returncode:
+            command('stock-source-fetch', ['git', '-C', source_repository,
+                    'fetch', '--no-tags', '--depth=1', 'origin', revision])
+        with (raw/'stock-source-archive.log').open('w') as log:
+            archive = subprocess.Popen(['git', '-C', str(source_repository),
+                'archive', '--format=tar', revision], stdout=subprocess.PIPE, stderr=log)
+            subprocess.run(['tar', '-x', '-C', source], stdin=archive.stdout,
+                           stdout=log, stderr=log, check=True)
+            archive.stdout.close()
+            if archive.wait():
+                raise subprocess.CalledProcessError(archive.returncode, archive.args)
+        write_if_changed(marker, revision+chr(10))
+    seeded = tree/'build.seed'
+    if not seeded.is_file():
+        command('stock-seed', ['cp', '-a', '--reflink=auto', str(Path(seed).resolve())+'/.', work])
+        write_if_changed(seeded, str(Path(seed).resolve())+chr(10))
+    requested = tree/'kernel.config'
+    write_if_changed(requested, Path(native_config).read_text())
+    write_if_changed(work/'.config', requested.read_text())
+    jobs = len(os.sched_getaffinity(0)) if jobs is None else jobs
+    make = ['make', '-C', str(source), 'O='+str(work), 'LLVM=-18', '-j'+str(jobs)]
+    if pahole is not None:
+        make.append('PAHOLE='+str(pahole))
+    environment = dict(os.environ, SOURCE_DATE_EPOCH='0',
+        KBUILD_BUILD_TIMESTAMP='1970-01-01 00:00:00 +0000', KBUILD_BUILD_USER='ebpfos',
+        KBUILD_BUILD_HOST='ebpfos', KBUILD_BUILD_VERSION='1')
+    command('stock-olddefconfig', [*make, 'olddefconfig'], env=environment)
+    command('stock-build', [*make, 'bzImage', 'vmlinux'], env=environment)
+    inputs = tree/'inputs'
+    inputs.mkdir(exist_ok=True)
+    _refresh(work/'arch/x86/boot/bzImage', inputs/'stock.bzImage')
+    _refresh(work/'vmlinux', inputs/'stock.vmlinux')
+    _refresh(work/'.config', inputs/'kernel.config')
+    import difflib
+    (raw/'stock-config.diff').write_text(''.join(difflib.unified_diff(
+        Path(native_config).read_text().splitlines(True),
+        (work/'.config').read_text().splitlines(True), fromfile='current Native',
+        tofile='upstream stock')))
+    (raw/'stock-build.json').write_text(json.dumps(dict(source_revision=revision,
+        source=str(source), build=str(work), command=make,
+        readahead_recipe=(work/'mm/.readahead.o.cmd').read_text(),
+        compiler=subprocess.check_output(['clang-18','--version'], text=True),
+        linker=subprocess.check_output(['ld.lld-18','--version'], text=True)), indent=2)+chr(10))
+    return inputs/'stock.bzImage'
+
+
 def compile_pass(source, output, *, plugin=True, libraries=('core', 'passes'), extra_flags=()):
     """Compatibility for retained jobs; the shared toolchain owns compilation."""
     name = Path(source).stem.replace('_', '-')
