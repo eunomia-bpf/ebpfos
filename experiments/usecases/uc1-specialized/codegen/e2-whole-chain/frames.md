@@ -46,8 +46,9 @@ more values in memory. That hypothesis is now tested and fails:
 [os-probe.md](os-probe.md) re-ran a real unit's stage chain with
 `default<Os>` and got byte-identical bitcode, because these functions already
 carry `optsize` in their own attributes and that overrides the module default.
-The spills come from the unit pipeline's own IR stages or the BPF register
-allocator, not from the optimization level.
+The bisect in [spills.md](spills.md) settles which: the IR never gains a stack
+slot, so it is the BPF register allocator, which has eleven registers against
+x86-64's sixteen.
 
 ## What this corrects
 

@@ -46,8 +46,8 @@ What remains is the unit pipeline's own IR transformations between `source.bc`
 and `optimize.bc`, and the different register allocator the BPF backend uses.
 The `assembly` stage alone adds eight IR lines to this function (382 to 390),
 and the `optimize` stage then produces 385; the native build never sees those
-stages. Naming the exact transformation needs a per-pass bisect of this one
-unit, which is the next cheap step and was not run here.
+stages. That bisect is in [spills.md](spills.md): no stage adds a stack slot, so the
+stores are the BPF register allocator spilling, not an IR transformation.
 
 ## Consequence
 
