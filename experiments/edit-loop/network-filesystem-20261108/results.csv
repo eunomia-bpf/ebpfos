@@ -1,0 +1,4 @@
+configuration,step,verified,trusted,native,failed_objects,result,source
+network,boot comparison,6910,81640,539,8,BusyBox virtio network and console match native,coordinator metrics 2026-11-08T22:00Z
+filesystem,load and export,7272,91490,,11,complete; bodies counted from the export manifest,manifest read 2026-11-09 00:36Z
+filesystem,boot comparison,,,,,panic in initialize_tlbstate_and_flush from stale per-CPU offsets,coordinator 2026-11-09
