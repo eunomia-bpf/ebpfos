@@ -27,18 +27,30 @@ What is **not** established, and is reported as open:
   paths: 49 reached holders there, of which six yield a usable version. The
   conservative `incomplete inline coverage` flag is ORed across a closure's
   members and is being narrowed elsewhere; the pool should widen when it lands.
-- **no driver component is composed in these runs.** Four driver holders are
-  reached (`write_null` 125,231 hits, `pipe_to_null` 17,264, `memory_open`
-  16,794, `open_zero` 5,158 — all `drivers/char/mem.c`), but all three of
-  their defining bodies are byte-identical in 6.12, 6.16, 7.0, 7.0.8, 7.1.8
-  and 7.2-rc7, so the neighbouring-release route supplies no driver version
-  and the observed compositions are file system, network and scheduling only.
-  A driver version needs another source: the before/after pair of a real
-  upstream fix, or a newer release once one differs. The repository's 103
-  real-fix pairs offer four driver functions (`bus_add_device`,
-  `faux_bus_init`, `faux_device_create_with_groups`, `serial8250_handle_irq`),
-  and none of them is on a path this workload reaches: they belong to devices
-  the guest does not use.
+- **no driver component is composed yet, and the samples say why.** The first
+  reach sample attached and mounted the loop device *before* enabling the
+  kprobes, so a block driver's own setup path was never sampled: four driver
+  holders were reached (`write_null` 125,231 hits, `pipe_to_null` 17,264,
+  `memory_open` 16,794, `open_zero` 5,158, all `drivers/char/mem.c`) and all
+  three of their defining bodies are identical in 6.12, 6.16, 7.0, 7.0.8,
+  7.1.8 and 7.2-rc7. The second sample moves the device work inside the probe
+  window and attaches, writes through and detaches a second loop device each
+  round: reachable holders rise from 252 to **293**, driver holders from 4 to
+  **11**, and six `drivers/block/loop.c` functions become reachable
+  (`loop_update_limits`, `loop_validate_file`, `loop_update_dio`,
+  `loop_set_status`, `loop_configure`, `loop_rw_iter`-family).
+  Two of them have a neighbouring-release body that differs, and both are
+  refused by the image's headers:
+  - `loop_update_limits` (v6.16) calls `bdev_nonrot`, which this image does
+    not define;
+  - `loop_update_dio` (v6.12) calls `__loop_update_dio` and stores
+    `struct loop_device.use_dio`, which this image's layout does not have.
+  The repository's 103 real-fix pairs add four driver functions
+  (`bus_add_device`, `faux_bus_init`, `faux_device_create_with_groups`,
+  `serial8250_handle_irq`), none on a path this workload reaches. So the
+  observed compositions are file system, network and scheduling; a driver
+  composition needs a driver whose body changed *and* whose layout this image
+  has, which is a newer-image problem rather than a selection one.
 - `avg_vruntime`, `place_entity` and `vruntime_eligible` are run-queue state;
   their per-view difference still needs the proof the paper's scope section
   asks for.
