@@ -1,0 +1,137 @@
+"""Build a holder's image version and its neighbouring-release version, both
+through the image's own compiler path, and compare their machine code.
+
+Both versions are compiled from the same source file by the same recipe and
+pass groups; the only difference is that the candidate's definitions of the
+holder's own functions are the neighbouring release's text. So the pair
+isolates the implementation change: nothing else in the file, the headers,
+the configuration or the compiler differs.
+
+The output is one package per version with the same shape the entry
+transaction consumes (image.tsv plus objects), and one row per function
+recording whether its source definition changed, its code size in both
+versions and how many instructions differ.
+
+usage: versions.py --tree T --holder ID --release vX.Y --scope components-view --out DIR
+"""
+import argparse
+import csv
+import difflib
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from alternate import release_text, scan, splice  # noqa: E402
+from tools.aot.outputs import write_if_changed  # noqa: E402
+
+
+def disassembly(path, work):
+    text = subprocess.run(['llvm-objdump-18', '-d', '--no-show-raw-insn', str(path)],
+                          capture_output=True, text=True, check=True).stdout
+    functions, current = {}, None
+    for line in text.splitlines():
+        header = re.match(r'^[0-9a-f]+ <(.+)>:$', line.strip())
+        if header:
+            current = header.group(1)
+            functions[current] = []
+        elif current and line.strip() and '<' not in line:
+            functions[current].append(re.sub(r'\s+', ' ', line.split('\t')[-1].strip()))
+    return functions
+
+
+def build(tree, out, path, names, candidate_text, label):
+    """Compile one version of one source file through the existing proposal path."""
+    from runtime.link.source_proposal import prepare as compile_proposal
+    from runtime.link.image import prepare as prepare_image
+    from tools.aot.frames import frames
+    source = out/label/'source'/path
+    source.parent.mkdir(parents=True, exist_ok=True)
+    write_if_changed(source, candidate_text)
+    overlay = out/label/('overlay-'+Path(path).name+'.json')
+    write_if_changed(overlay, json.dumps(dict(version=0, roots=[dict(type='file',
+        name=str(tree/'kernel'/path), **{'external-contents': str(source),
+                                        'use-external-name': False})])))
+    recipe = Path(path).parent/('.'+Path(path).with_suffix('.o').name+'.cmd')
+    work = out/label/path
+    entries = compile_proposal(tree, recipe, names, work, overlay=overlay)
+    entries = [{**entry, 'tier': 'verified'} for entry in entries]
+    prepare_image(entries, work/'package')
+    return entries, work
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--tree', type=Path, required=True)
+    parser.add_argument('--holder', required=True)
+    parser.add_argument('--release', required=True)
+    parser.add_argument('--scope', default='components-view')
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--kernel', type=Path, default=ROOT/'kernel')
+    args = parser.parse_args()
+    tree, out = args.tree.resolve(), args.out.resolve()
+    inputs = tree/'inputs'/args.scope
+    row = next(row for row in csv.DictReader((inputs/'components.csv').open())
+               if row['id'] == args.holder)
+    holders = json.loads(row['holder_functions'])
+    sources = {line['function']: line['file'].replace('/ebpfos/source/', '')
+               for line in csv.DictReader((inputs/'function-sources.csv').open())
+               if line['function'] in holders}
+    out.mkdir(parents=True, exist_ok=True)
+    rows, packages = [], {'baseline': {}, 'candidate': {}}
+    for path in sorted(set(sources.values())):
+        names = sorted(name for name in holders if sources[name] == path)
+        original = (tree/'kernel'/path).read_text()
+        updated, replaced, missing = splice(original, release_text(args.kernel, args.release, path), names)
+        entries, baseline_work = build(tree, out, path, names, original, 'baseline')
+        entries, candidate_work = build(tree, out, path, names, updated, 'candidate')
+        for label, work in (('baseline', baseline_work), ('candidate', candidate_work)):
+            for name, path_in in json.loads((work/'package/files.json').read_text()).items():
+                packages[label][Path(path_in).name + '-' + Path(path).name] = str(path_in)
+        def objects(work):
+            listed = json.loads((work/'package/files.json').read_text())
+            return disassembly(next(Path(path_in) for name, path_in in sorted(listed.items())
+                                    if name.endswith('.o')), out)
+        base_code, cand_code = objects(baseline_work), objects(candidate_work)
+        before_spans, after_spans = scan(original), scan(updated)
+        for name in names:
+            before = [span for span in before_spans if span[0] == name]
+            after = [span for span in after_spans if span[0] == name]
+            source_changed = bool(before and after and
+                                  original[before[0][1]:before[0][2]] != updated[after[0][1]:after[0][2]])
+            mine = base_code.get(name, [])
+            theirs = cand_code.get(name, [])
+            differing = sum(1 for line in difflib.unified_diff(mine, theirs, lineterm='', n=0)
+                            if line[:1] in '+-' and not line.startswith(('+++', '---')))
+            rows.append(dict(holder=args.holder, release=args.release, source_file=path,
+                             function=name, source_changed=source_changed, spliced=name in replaced,
+                             baseline_instructions=len(mine), candidate_instructions=len(theirs),
+                             differing_instruction_lines=differing,
+                             baseline_bytes=sum(len(line) for line in mine),
+                             candidate_bytes=sum(len(line) for line in theirs),
+                             baseline_symbol=name in base_code, candidate_symbol=name in cand_code))
+    for label in packages:
+        (out/label/'files.json').write_text(json.dumps(packages[label], indent=2)+chr(10))
+    with (out/'versions.csv').open('w', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+    summary = dict(holder=args.holder, release=args.release, scope=args.scope,
+                   functions=[row['function'] for row in rows],
+                   spliced=sorted({row['function'] for row in rows if row['spliced']}),
+                   source_changed=sorted({row['function'] for row in rows if row['source_changed']}),
+                   code_changed=sorted({row['function'] for row in rows
+                                        if row['differing_instruction_lines']}),
+                   baseline=str(out/'baseline/files.json'), candidate=str(out/'candidate/files.json'))
+    (out/'versions.json').write_text(json.dumps(summary, indent=2)+chr(10))
+    print(json.dumps(summary))
+    return 0 if summary['code_changed'] else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
