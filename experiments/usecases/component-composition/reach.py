@@ -53,8 +53,6 @@ LAUNCH = '''exec 2>/output/launch.stderr
 set -e
 /bin/busybox mkdir -p /data /sys/kernel/tracing
 /bin/busybox mount -t tracefs nodev /sys/kernel/tracing
-/bin/busybox losetup /dev/loop0 /disk.img
-/bin/busybox mount -t ext4 /dev/loop0 /data
 /bin/busybox ifconfig lo 127.0.0.1 up
 set +e
 index=0
@@ -64,7 +62,19 @@ while read -r function; do
  index=$((index + 1))
 done < /entries.txt
 set -e
+# The device work happens inside the probe window, so a block driver's setup
+# and teardown paths are counted rather than missed. A second loop device is
+# attached, written through and detached once per round.
+/bin/busybox dd if=/dev/zero of=/loop.img bs=1M count=8 2>/dev/null
 echo 1 > /sys/kernel/tracing/events/kprobes/enable
+/bin/busybox losetup /dev/loop0 /disk.img
+/bin/busybox mount -t ext4 /dev/loop0 /data
+for round in 1 2 3; do
+ /bin/busybox losetup /dev/loop1 /loop.img
+ /bin/busybox dd if=/dev/zero of=/dev/loop1 bs=4k count=32 2>/dev/null
+ /bin/busybox dd if=/dev/loop1 of=/dev/null bs=4k count=32 2>/dev/null
+ /bin/busybox losetup -d /dev/loop1
+done
 /bin/busybox sh /workload.sh /data {seconds} > /output/workload.out 2> /output/workload.err
 echo 0 > /sys/kernel/tracing/events/kprobes/enable
 /bin/busybox cat /sys/kernel/tracing/kprobe_profile > /output/kprobe_profile
