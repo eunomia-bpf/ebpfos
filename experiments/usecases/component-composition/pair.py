@@ -118,8 +118,10 @@ def family_pair(tree, out, relatives, family, args, rows):
 
 def holder_pair(tree, out, relatives, holder, family, args, rows):
     """The named holder, whose releases the report already listed."""
+    # A holder id carries a colon ('function:pipe_poll'), which make reads as
+    # a target separator; the directory keeps the colon out of the build.
     return build_holder(tree, out, relatives, holder, family, args, rows,
-                        out/'built'/family/holder)
+                        out/'built'/family/holder.replace(':', '-'))
 
 
 def main():
