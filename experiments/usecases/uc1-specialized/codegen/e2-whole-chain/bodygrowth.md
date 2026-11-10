@@ -67,8 +67,9 @@ registers and the compiled body spills each one to a fixed slot
 
 ## What this does and does not explain
 
-It explains the direction and roughly the size of the read gap: 26 extra
-frame stores across the chain's five remaining bodies, led by `vfs_read`. It does not decompose fork's 27.2 us into the
+It explains the direction and roughly the size of the read gap: 101 extra
+frame stores across the chain's thirty-eight bodies that keep a symbol, led by
+`iov_iter_zero` and `vfs_read` ([chain-spills.md](chain-spills.md)). It does not decompose fork's 27.2 us into the
 address form's share and everything else; doing that cleanly needs a build
 with the spills or the absolute addresses removed, which is an emission change
 and a separate decision.
