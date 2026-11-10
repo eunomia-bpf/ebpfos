@@ -78,10 +78,12 @@ def main():
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--seconds', type=int, default=30)
+    parser.add_argument('--scope', default='components',
+                        help='discovery scope whose eligible holders are probed')
     args = parser.parse_args()
     tree = args.tree.resolve()
     args.out.mkdir(parents=True, exist_ok=True)
-    rows = eligible(tree)
+    rows = eligible(tree, args.scope)
     functions = sorted({name for row in rows for name in row['holders']})
     (args.out/'entries.txt').write_text(''.join(name+'\n' for name in functions))
     disk = tree/'inputs/workloads/e7/lower.img'
