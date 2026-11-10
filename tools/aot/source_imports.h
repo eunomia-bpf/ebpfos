@@ -131,11 +131,12 @@ inline bool nativeSourceEntry(llvm::Function &declaration, const llvm::json::Obj
   auto root=providers ? providers->getString("source_root") : std::nullopt;
   auto *unit=units ? units->getArray(name) : nullptr;
   // The native call binds the entry by its symbol name. A name LLVM made
-  // unique ('.' and a number, never a C identifier) resolves to no kernel
-  // symbol at load, so that body stays with its callers.
+  // unique ('.' and a number, never a C identifier) or one the ksym
+  // convention reads as a flavor ('___', nativeEssentialName) resolves to no
+  // kernel symbol at load, so that body stays with its callers.
   if (declaration.getCallingConv()!=CallingConv::Fast || declaration.isVarArg() ||
       declaration.hasFnAttribute("ebpfos.asm.register-abi") || !native.count(name) ||
-      name.find('.')!=std::string::npos ||
+      name.find('.')!=std::string::npos || ebpfos::nativeEssentialName(name)!=name ||
       !root || !unit || unit->empty() || !(*unit)[0].getAsString()) return false;
   SmallString<256> path(*root);
   sys::path::append(path,*(*unit)[0].getAsString(),"source.bc");
