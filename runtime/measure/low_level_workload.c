@@ -162,6 +162,57 @@ static uint64_t file_cost(const char *operation, uint64_t *elapsed)
          "removed hot file absent");
  return calls;
 }
+/* Hot reads on two handles of one process whose f_op values differ: a tmpfs
+ * file, the value the recorded assumption names, and a file on a disk file
+ * system. Both loops use the same pread size and position. The tmpfs loop is
+ * byte-checked and must be exact. The disk loop records short reads instead of
+ * failing, because a published body that assumes the tmpfs read path serves the
+ * disk handle from that path, and its read count is what shows it: the count
+ * is evidence about the assumption's scope, not a workload failure.
+ *
+ * Prints one row and no other output:
+ *   file-read-pair,CHECKS,VALUE,TMPFS_NS,DISK_NS,DISK_SHORT,DISK_BYTES
+ */
+static uint64_t file_read_pair(const char *disk_path, uint64_t *elapsed,
+                               uint64_t *disk_elapsed, unsigned *disk_short,
+                               unsigned *disk_bytes)
+{
+ const unsigned calls = 1048576;
+ char name[] = "/tmp/wk-pairfile-XXXXXX";
+ int tmpfd = mkstemp(name), diskfd;
+ unsigned char initial[8192], data[64], actual[64];
+ struct stat tmpstat, diskstat;
+ *disk_short = 0; *disk_bytes = 0;
+ require(tmpfd >= 0, "pair tmpfs open");
+ memset(initial, 'u', sizeof(initial));
+ require(pwrite(tmpfd, initial, sizeof(initial), 0) == sizeof(initial),
+         "pair tmpfs initialize");
+ require(fstat(tmpfd, &tmpstat) == 0, "pair tmpfs identity");
+ diskfd = open(disk_path, O_RDONLY);
+ require(diskfd >= 0, "pair disk open");
+ require(fstat(diskfd, &diskstat) == 0, "pair disk identity");
+ int same = diskstat.st_dev == tmpstat.st_dev;
+ require(0 == same, "pair handles differ");
+ memset(data, 'u', sizeof(data));
+ uint64_t start = now();
+ for (unsigned i = 0; i < calls; ++i)
+  require(pread(tmpfd, actual, sizeof(actual), 0) == sizeof(actual) &&
+          0 == memcmp(actual, data, sizeof(data)), "pair tmpfs read bytes");
+ *elapsed = now() - start;
+ start = now();
+ for (unsigned i = 0; i < calls; ++i) {
+  ssize_t got = pread(diskfd, actual, sizeof(actual), 0);
+  if (got < 0) { *disk_short = calls - i; break; }
+  if (0 == (got == (ssize_t)sizeof(actual))) {
+   ++*disk_short; if (0 == *disk_bytes) *disk_bytes = (unsigned)got;
+  }
+ }
+ *disk_elapsed = now() - start;
+ require(close(tmpfd) == 0 && unlink(name) == 0 && close(diskfd) == 0,
+         "pair cleanup");
+ return calls;
+}
+
 static uint64_t faults(void)
 {
  const size_t pages = 512, page = (size_t)sysconf(_SC_PAGESIZE);
@@ -330,6 +381,15 @@ int main(int argc, char **argv)
  else if (!strcmp(argv[1], "fork-syscall-cost")) { value = fork_syscall_cost(&elapsed); timed = 1; }
  else if (!strcmp(argv[1], "file-read") || !strcmp(argv[1], "file-write") ||
           !strcmp(argv[1], "file-stat")) { value = file_cost(argv[1], &elapsed); timed = 1; }
+ else if (!strcmp(argv[1], "file-read-pair") && argc == 3) {
+  uint64_t disk = 0;
+  unsigned short_calls = 0, short_bytes = 0;
+  value = file_read_pair(argv[2], &elapsed, &disk, &short_calls, &short_bytes);
+  printf("file-read-pair,%u,%llu,%llu,%llu,%u,%u\n", checks,
+         (unsigned long long)value, (unsigned long long)elapsed,
+         (unsigned long long)disk, short_calls, short_bytes);
+  return 0;
+ }
  else if (!strcmp(argv[1], "syscall")) value = syscalls();
  else if (!strcmp(argv[1], "file-mask")) value = file_mask();
  else if (!strcmp(argv[1], "page-fault")) value = faults();

@@ -251,6 +251,14 @@ special-selection: special-prepare
 special-selection-summary:
 	$(PYTHON) $(SPECIAL_SOURCE)/measure2.py --tree $(T) --run $(SPECIAL_SELECTION_RUN) summarize
 
+# Per file: the assumed file and a file outside the assumption, in one process.
+SPECIAL_PERFILE_RUN ?= perfile
+.PHONY: special-perfile special-perfile-summary
+special-perfile: special-prepare
+	$(PYTHON) $(SPECIAL_SOURCE)/measure3.py --tree $(T) --run $(SPECIAL_PERFILE_RUN) pairs
+special-perfile-summary:
+	$(PYTHON) $(SPECIAL_SOURCE)/measure3.py --tree $(T) --run $(SPECIAL_PERFILE_RUN) summarize
+
 # Scoped policy evaluation uses the existing compiled image and upstream stock.
 POLICY_RUN ?= current
 POLICY_SOURCE := experiments/usecases/uc1-specialized/e4-policy/run.py
