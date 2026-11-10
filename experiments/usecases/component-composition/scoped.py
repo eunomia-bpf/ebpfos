@@ -434,8 +434,9 @@ def main():
     parser.add_argument('--hold', type=int, default=20)
     parser.add_argument('--seconds', type=int, default=0)
     parser.add_argument('--combined', action='store_true',
-                        help='one transaction per side covering every component, '
-                             'keeping a refused object native so the rest publish')
+                        help='one transaction per side covering every component. '
+                             'A load failure still aborts the side: --keep-native '
+                             'retains only an object whose JIT image is missing')
     parser.add_argument('--witness', action=argparse.BooleanOptionalAction, default=True,
                         help='record which version actually executed (default on)')
     args = parser.parse_args()
