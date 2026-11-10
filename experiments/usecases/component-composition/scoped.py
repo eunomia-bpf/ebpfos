@@ -255,6 +255,8 @@ fi
 $bb sleep 2
 $bb sh -c '/compose-state block' > /output/state-block-$phase 2>&1 || :
 $bb sh -c '/compose-state pass /shared.dat' > /output/state-pass-$phase 2>&1 || :
+$bb sh -c '/compose-state split /shared.dat /sys/fs/cgroup/right/cgroup.procs' \
+ > /output/state-split-$phase 2>&1 || :
 $bb sleep "$hold"
 $bb sh /snap.sh held-end-$phase
 echo "$hold" > "/output/$phase.window"
@@ -429,6 +431,14 @@ def analyze(out, rounds, pair, components, combined=False):
             blocked=dict(waited_ns=(re.search(r'waited_ns (\d+)', block) or [None, None])[1],
                          returned='block read 1 byte' in block,
                          steps=re.findall(r'step (\S+)', block)),
+            split=dict(
+                joined='child-joined' in (read('state-split-' + row['phase']) or ''),
+                received='child-received' in (read('state-split-' + row['phase']) or ''),
+                child_read='split child read 1 byte' in (read('state-split-' + row['phase']) or ''),
+                parent_reads=len(re.findall(r'split parent (?:read|re-read) 1 byte',
+                                            read('state-split-' + row['phase']) or '')),
+                status=(re.search(r'split receiver status (\d+)',
+                                  read('state-split-' + row['phase']) or '') or [None, None])[1]),
             descriptor=dict(
                 sent='descriptor-sent' in passed,
                 received='received-descriptor' in passed,

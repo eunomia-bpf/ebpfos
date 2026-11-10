@@ -14,7 +14,14 @@
  *          switched window and the call returns, so a blocked operation is
  *          outstanding across a switch and its wakeup runs afterwards.
  *
- * usage: compose-state pass PATH | compose-state block
+ *   split  the two processes are in *different* cgroups while one kernel
+ *          implementation is published into each. The descriptor crosses
+ *          from the first to the second, and both read the same inode. Which
+ *          body each read runs is then a fact about the switch, not an
+ *          attribution: the cgroup rule selects per task, so a shared object
+ *          follows the caller's composition rather than its own.
+ *
+ * usage: compose-state pass PATH | compose-state block | compose-state split PATH GROUP
  */
 #define _GNU_SOURCE
 #include <errno.h>
@@ -171,8 +178,113 @@ static int block(void)
 	return got == 1 ? 0 : 3;
 }
 
+/* Both processes hold one inode; each is in its own cgroup, so each read is
+ * selected by that cgroup's published version. */
+static int split(const char *path, const char *group)
+{
+	int pair[2], status;
+	pid_t child;
+	char byte;
+	ssize_t got;
+
+	if (socketpair(AF_UNIX, SOCK_DGRAM, 0, pair)) {
+		perror("socketpair");
+		return 1;
+	}
+	child = fork();
+	if (child < 0) {
+		perror("fork");
+		return 1;
+	}
+	if (!child) {
+		char buffer[8] = {0};
+		struct msghdr message = {0};
+		struct iovec vector = {.iov_base = buffer, .iov_len = 1};
+		char control[CMSG_SPACE(sizeof(int))] = {0};
+		struct cmsghdr *header;
+		int received = -1, procs;
+		char pid[32];
+
+		close(pair[0]);
+		/* Join the other cgroup before receiving, so this task's own
+		 * composition selects the body its read runs. */
+		procs = open(group, O_WRONLY);
+		if (procs >= 0) {
+			int n = snprintf(pid, sizeof(pid), "%d", (int)getpid());
+
+			if (write(procs, pid, (size_t)n) != n)
+				perror("cgroup.procs");
+			close(procs);
+		} else {
+			perror(group);
+		}
+		step("child-joined");
+		message.msg_iov = &vector;
+		message.msg_iovlen = 1;
+		message.msg_control = control;
+		message.msg_controllen = sizeof(control);
+		if (recvmsg(pair[1], &message, 0) < 0) {
+			perror("recvmsg");
+			_exit(2);
+		}
+		header = CMSG_FIRSTHDR(&message);
+		if (!header)
+			_exit(3);
+		memcpy(&received, CMSG_DATA(header), sizeof(received));
+		step("child-received");
+		got = read(received, &byte, 1);
+		printf("split child read %zd byte %d\n", got, got == 1 ? byte : -1);
+		fflush(stdout);
+		sleep(2);
+		close(received);
+		_exit(got == 1 ? 0 : 4);
+	}
+	close(pair[1]);
+	{
+		int fd = open(path, O_RDONLY);
+		struct msghdr message = {0};
+		struct iovec vector = {.iov_base = (void *)"x", .iov_len = 1};
+		char control[CMSG_SPACE(sizeof(int))] = {0};
+		struct cmsghdr *header;
+
+		if (fd < 0) {
+			perror("open");
+			return 1;
+		}
+		step("parent-open");
+		got = read(fd, &byte, 1);
+		printf("split parent read %zd byte %d\n", got, got == 1 ? byte : -1);
+		fflush(stdout);
+		message.msg_iov = &vector;
+		message.msg_iovlen = 1;
+		message.msg_control = control;
+		message.msg_controllen = sizeof(control);
+		header = CMSG_FIRSTHDR(&message);
+		header->cmsg_level = SOL_SOCKET;
+		header->cmsg_type = SCM_RIGHTS;
+		header->cmsg_len = CMSG_LEN(sizeof(fd));
+		memcpy(CMSG_DATA(header), &fd, sizeof(fd));
+		if (sendmsg(pair[0], &message, 0) < 0) {
+			perror("sendmsg");
+			return 1;
+		}
+		step("parent-sent");
+		/* Keep the object live and read again from this side. */
+		got = read(fd, &byte, 1);
+		printf("split parent re-read %zd byte %d\n", got, got == 1 ? byte : -1);
+		fflush(stdout);
+		waitpid(child, &status, 0);
+		printf("split receiver status %d\n",
+		       WIFEXITED(status) ? WEXITSTATUS(status) : -1);
+		close(fd);
+	}
+	return 0;
+}
+
 int main(int argc, char **argv)
 {
+	if (argc == 4 && !strcmp(argv[1], "split"))
+		return split(argv[2], argv[3]);
 	if (argc == 3 && !strcmp(argv[1], "pass"))
 		return pass(argv[2]);
 	if (argc == 2 && !strcmp(argv[1], "block"))
