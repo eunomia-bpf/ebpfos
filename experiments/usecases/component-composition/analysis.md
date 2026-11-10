@@ -706,3 +706,24 @@ before it was reclaimed.
 
 Reclamation is shown for these three programs, not for every version ever
 published; the probe costs three seconds per phase, so it runs on demand.
+
+### Which binding scope the workload can actually use
+
+Both discovery scopes were sampled with the same kprobe workload, so the
+choice between them is a measurement rather than a preference.
+
+| scope | eligible holders | entries probed | reached | reached holders |
+|---|---:|---:|---:|---|
+| global (`inputs/components`) | 325 | 422 | 6 | 2 (`memory_fops` 51,209 hits, `cubictcp` 17,753) |
+| per-view (`inputs/components-view`) | 6,650 | 6,589 | 252 | 252 |
+
+The global scope has 325 eligible holders and the workload reaches two of
+them, because global eligibility requires a reserved text slot for every
+entry: most holders in this image have none, so they are not candidates at
+all. Per-view eligibility admits them, and the workload reaches 252. The
+composition experiment therefore uses the per-view catalog, and the global
+scope's two reached holders are the ones step 1 and the earliest runs used.
+
+`cubictcp` is in that global set and is excluded here on the other rule: its
+operations table is `tcp_congestion_ops`, one of the 13 struct_ops types the
+image registers for BPF, so it can already be replaced upstream.
