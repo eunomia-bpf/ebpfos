@@ -107,17 +107,32 @@ def classes(code, start, size):
     return counts
 
 
+def reachable(entries, root='__x64_sys_pread64'):
+    """The functions the compiled entry actually inlines, from its own record.
+
+    A hand-written list is how this directory once measured `filemap_read` as
+    part of a chain it is not in. The entry's source origins are the authority
+    for membership, so derive from them.
+    """
+    record = json.loads(entries.read_text())
+    origins = record[0]['scope_records'][root]['source_origins'][root]
+    return tuple([root] + [item['name'] for item in origins['inlined']])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__,
                                     formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('native', type=Path)
     parser.add_argument('aot', type=Path)
     parser.add_argument('functions', nargs='*')
+    parser.add_argument('--entries', type=Path,
+                        help='package entries.json naming the chain')
     parser.add_argument('--out', type=Path)
     args = parser.parse_args()
-    functions = args.functions or ['__x64_sys_pread64', 'vfs_read',
-                                   'shmem_file_read_iter', 'rw_verify_area',
-                                   'copy_process', 'dup_task_struct']
+    functions = args.functions or (reachable(args.entries) if args.entries else
+                                   ['__x64_sys_pread64', 'vfs_read',
+                                    'shmem_file_read_iter', 'rw_verify_area',
+                                    'copy_process', 'dup_task_struct'])
     native_symbols, aot_symbols = symbols(args.native), symbols(args.aot)
     native_code, aot_code = disassemble(args.native), disassemble(args.aot)
     rows, summary = [], {}

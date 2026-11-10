@@ -16,8 +16,31 @@ import re
 import subprocess
 from pathlib import Path
 
-READ = ('__x64_sys_pread64', 'ksys_pread64', 'vfs_read', 'rw_verify_area',
-        'shmem_file_read_iter', 'filemap_read', 'copy_page_to_iter')
+def reachable(entries, root='__x64_sys_pread64'):
+    """The functions the compiled entry actually inlines, from its own record.
+
+    A hand-written list is how this directory once measured `filemap_read` as
+    part of a chain it is not in. The entry's source origins are the authority
+    for membership, so derive from them.
+    """
+    record = json.loads(entries.read_text())
+    origins = record[0]['scope_records'][root]['source_origins'][root]
+    return tuple([root] + [item['name'] for item in origins['inlined']])
+
+
+# READ is derived from the compiler's own reachability record when
+# --entries is given; FORK has no such record and stays explicit.
+READ_ENTRIES = None
+READ = ()
+
+
+def read_chain(entries):
+    """Fill READ from a --entries path, if one was supplied."""
+    global READ
+    if entries:
+        READ = reachable(Path(entries))
+
+
 FORK = ('copy_process', 'dup_task_struct', 'copy_mm', 'copy_files', 'copy_fs',
         'copy_sighand', 'copy_namespaces', 'copy_creds', 'copy_thread',
         'sched_fork', 'cgroup_can_fork', 'pidfd_prepare', 'alloc_pid', 'copy_signal')
@@ -95,9 +118,12 @@ def main():
     parser.add_argument('native', type=Path)
     parser.add_argument('aot', type=Path)
     parser.add_argument('functions', nargs='*')
+    parser.add_argument('--entries', type=Path,
+                        help='package entries.json naming the chain')
     parser.add_argument('--out', type=Path)
     args = parser.parse_args()
     result = {}
+    read_chain(args.entries)
     groups = [('read', READ), ('fork', FORK)]
     if args.functions:
         groups = [('named', tuple(args.functions))]

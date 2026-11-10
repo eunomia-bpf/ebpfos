@@ -41,8 +41,11 @@ it.
 image because they are inlined into their callers, which is consistent with
 the source-origin record listing them.
 
-So the read chain's spill cost is **26 stores over five functions**, not 76
-over seven, and `filemap_read` contributes none of it.
+So the read chain's spill cost is 26 stores over the five chain functions
+that keep their own symbol. It is **101 over all thirty-eight** that do, once
+the chain is derived from `entries.json` -- see
+[chain-spills.md](chain-spills.md) -- and `filemap_read` contributes none of
+it either way.
 
 ## What stands and what changes
 
