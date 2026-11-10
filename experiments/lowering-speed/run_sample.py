@@ -2,6 +2,7 @@
 
 usage: python3 experiments/lowering-speed/run_sample.py --compiler DIR --out DIR
            [--stages types,kernel-globals] [--jobs N] [--time-passes] [--profile]
+           [--env NAME=VALUE]...
 The command and environment are the stage recipe's, as tools/aot/lower_stage.py
 builds them (opt-18, the recipe's plugins and passes, os.environ without the
 recipe's unset keys plus its environment); only the plugin folder, the input
@@ -30,6 +31,8 @@ def main():
     parser.add_argument('--jobs', type=int, default=1)
     parser.add_argument('--time-passes', action='store_true')
     parser.add_argument('--profile', action='store_true', help='LD_PRELOAD build/sampler.so')
+    parser.add_argument('--env', action='append', default=[], metavar='NAME=VALUE',
+                        help='set after the recipe environment, for example a stage input to try')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     names = [line.split('\t')[0] for line in args.samples.read_text().splitlines()[1:] if line]
@@ -38,6 +41,7 @@ def main():
         recipe = json.loads((args.tree/'units'/(stage+'.recipe.json')).read_text())
         environment = {key: value for key, value in os.environ.items() if key not in recipe['unset']}
         environment.update(recipe['environment'])
+        environment.update(setting.split('=', 1) for setting in args.env)
         for name in names:
             source = HERE/'inputs'/name/(recipe['previous']+'.bc')
             output = args.out/f'{name}.{stage}.bc'

@@ -1,8 +1,12 @@
-"""Join before/after run_sample.py timings into one CSV and print totals.
+"""Join run_sample.py timings of several compiler variants into one CSV.
 
-usage: python3 experiments/lowering-speed/summarize.py OUT.csv SET:BEFORE_DIR:AFTER_DIR...
-Each SET names a sample (representative, random); the CSV has one row per
-unit and stage with both CPU (user+system) and wall seconds.
+usage: python3 experiments/lowering-speed/summarize.py OUT.csv NAMES SET:DIR[:DIR...]...
+NAMES is a comma-separated name per variant (the first is the baseline),
+each SET names a sample (representative, random120, random1000) followed by
+one run_sample.py output folder per variant. The CSV has one row per unit
+and stage with each variant's CPU (user+system) and wall seconds; the
+summary (printed, and OUT-summary.csv beside it) gives each stage's totals,
+mean and median, with the speedup against the first variant.
 """
 import csv
 import statistics
@@ -16,25 +20,39 @@ def read(folder):
 
 
 def main():
-    output, *sets = sys.argv[1:]
-    rows = []
+    output, names, *sets = sys.argv[1:]
+    names = names.split(',')
+    rows, summary = [], []
     for spec in sets:
-        label, before, after = spec.split(':')
-        old, new = read(before), read(after)
-        for key in sorted(old):
-            rows.append(dict(sample=label, unit=key[0], stage=key[1],
-                             before_cpu=old[key]['cpu'], after_cpu=new[key]['cpu'],
-                             before_wall=old[key]['wall'], after_wall=new[key]['wall']))
-        for stage in sorted({key[1] for key in old}):
-            a = [float(old[key]['cpu']) for key in old if key[1] == stage]
-            b = [float(new[key]['cpu']) for key in old if key[1] == stage]
-            print(f'{label} {stage}: units={len(a)} cpu {sum(a):.1f}s -> {sum(b):.1f}s '
-                  f'({sum(a)/sum(b):.2f}x), mean {sum(a)/len(a):.3f} -> {sum(b)/len(b):.3f} s, '
-                  f'median {statistics.median(a):.3f} -> {statistics.median(b):.3f} s')
+        label, *folders = spec.split(':')
+        runs = [read(folder) for folder in folders]
+        for key in sorted(runs[0]):
+            row = dict(sample=label, unit=key[0], stage=key[1])
+            for name, run in zip(names, runs):
+                row[name+'_cpu'] = run[key]['cpu']
+                row[name+'_wall'] = run[key]['wall']
+            rows.append(row)
+        for stage in sorted({key[1] for key in runs[0]}):
+            keys = [key for key in runs[0] if key[1] == stage]
+            totals = []
+            for name, run in zip(names, runs):
+                cpu = [float(run[key]['cpu']) for key in keys]
+                totals.append(sum(cpu))
+                summary.append(dict(sample=label, stage=stage, variant=name, units=len(cpu),
+                                    cpu=f'{sum(cpu):.1f}', mean=f'{sum(cpu)/len(cpu):.3f}',
+                                    median=f'{statistics.median(cpu):.3f}',
+                                    speedup=f'{totals[0]/sum(cpu):.2f}'))
+                print(f'{label} {stage} {name}: units={len(cpu)} cpu={sum(cpu):.1f}s '
+                      f'mean={sum(cpu)/len(cpu):.3f}s median={statistics.median(cpu):.3f}s '
+                      f'speedup={totals[0]/sum(cpu):.2f}x')
     with open(output, 'w', newline='') as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator='\n')
         writer.writeheader()
         writer.writerows(rows)
+    with open(Path(output).with_name(Path(output).stem+'-summary.csv'), 'w', newline='') as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(summary[0]), lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(summary)
 
 
 if __name__ == '__main__':
