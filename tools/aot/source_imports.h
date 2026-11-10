@@ -149,8 +149,18 @@ inline bool nativeSourceEntry(llvm::Function &declaration, const llvm::json::Obj
       definition->arg_size()!=declaration.arg_size() ||
       !sameRegister(definition->getReturnType(),declaration.getReturnType()) ||
       !ebpfos::native_set::NativeEntryConvention::sourceSignature(*definition)) return false;
+  // The caller extends a narrow register only as its declaration says; the
+  // image body reads it as its own definition says.
+  auto extension=[](AttributeList attributes,unsigned index) {
+    return std::make_pair(attributes.hasAttributeAtIndex(index,Attribute::ZExt),
+                          attributes.hasAttributeAtIndex(index,Attribute::SExt));
+  };
+  if (extension(definition->getAttributes(),AttributeList::ReturnIndex)!=
+      extension(declaration.getAttributes(),AttributeList::ReturnIndex)) return false;
   for (unsigned i=0;i<declaration.arg_size();++i)
-    if (!sameRegister(definition->getArg(i)->getType(),declaration.getArg(i)->getType())) return false;
+    if (!sameRegister(definition->getArg(i)->getType(),declaration.getArg(i)->getType()) ||
+        extension(definition->getAttributes(),AttributeList::FirstArgIndex+i)!=
+        extension(declaration.getAttributes(),AttributeList::FirstArgIndex+i)) return false;
   return true;
 }
 // A generated callee absent from native Linux is supplied by its retained
@@ -229,9 +239,15 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
                         function.hasFnAttribute("ebpfos.asm.register-abi");
       // The image optimizer's fastcc on a body that keeps its C source
       // signature is a C entry (nativeSourceEntry): the call takes the
-      // ordinary native import, like any C-convention Native entry.
+      // ordinary native import, like any C-convention Native entry. Only
+      // direct calls name it; an address use keeps the old rule. The change
+      // counts as an import, so a refreshed package is written again.
       if (privateABI && function.getCallingConv() == CallingConv::Fast &&
-          !function.hasFnAttribute("ebpfos.asm.register-abi")) {
+          !function.hasFnAttribute("ebpfos.asm.register-abi") &&
+          all_of(function.uses(), [](Use &use) {
+            auto *call = dyn_cast<CallBase>(use.getUser());
+            return call && &use == &call->getCalledOperandUse();
+          })) {
         auto [cached, fresh] = sourceEntries.try_emplace(name, false);
         if (fresh) cached->second = nativeSourceEntry(function, providers, native);
         if (cached->second) {
@@ -242,6 +258,7 @@ inline bool linkSourceImports(llvm::Module &target, const llvm::json::Object *pr
               call->setCallingConv(CallingConv::C);
           function.setCallingConv(CallingConv::C);
           privateABI = false;
+          if (imported) *imported = true;
         }
       }
       if ((!native.count(name) || privateABI) &&
