@@ -1,13 +1,47 @@
-# Component composition: historical discovery diagnostics
+# Component composition: per-process operating-system components
 
-The requested live composition experiment remains incomplete. These numbers
-characterize the **old isolation inputs before rebuild job 224**, read by
-job 221 at repository revision `be21fcdf44ab2b87932b638da661b72f8ac157fb`,
-kernel `882409f4309717d8ea96c0d3d4b3daa3a0eadd1c`. They do not characterize
-the rebuilt image and do not establish live replacement. The coordinator
-stopped discovery after about 81 minutes; the whole queued task lasted
-83 minutes. Its completed global report contains 12,402 components and
-325 marked eligible (2.62%). Per-view discovery was unfinished.
+Question (paper row C1): can a whole component be replaced and composed per
+process? The conditions the claim is judged on are listed below with where
+each one is measured; the sections after them give the raw observations.
+
+| condition | result | where |
+|---|---|---|
+| versions change behaviour, not tunables | six components with two bodies that both compile and differ in emitted code; source and code difference per component | "A wider sweep of reachable versions" |
+| components chosen by what the application executes | 6,589 of 6,650 eligible view-scope holders probed by kprobe, 252 reached | "Per-process composition, measured on what the application executes" |
+| no already-hooked implementation counted | 13 struct_ops types read from the image's own `register_bpf_struct_ops` sites and excluded | same |
+| one boot, two processes, different compositions | `avg_vruntime` ran as program 13 in one cgroup and 19 in the other, then 52 and 58; witness-proven execution | same, and "Six components per side" |
+| several components per process | 14 of 24 phases published; three scheduler components published in both cgroups | "Six components per side, two rounds" |
+| boundary below an existing hook | operations-table holders (`file_operations`, `tcp_congestion_ops`-free set) | "Which components and why ineligible" |
+| applications continue | PIDs and start times unchanged in every phase; progress 6 → 99,423 / 99,150 rounds | "Six components per side, two rounds" |
+| objects shared, not copied | one inode read by two processes through one descriptor; one cgroup's change does not slow the other | "A shared descriptor under two compositions" |
+| descriptor between processes | SCM_RIGHTS transfer, receiver reads and exits 0 | same |
+| blocked work outstanding across a switch | `read(2)` outstanding 2.0035–2.0038 s, returns after the switch | "Descriptor transfer and a blocked operation across a switch" |
+| repeated publication and rollback | 9 publications per run, 8.03–8.16 ms each, detach 24–32 µs; ids differ per round | "Six components per side, two rounds" |
+| code reclamation | ids 5, 11, 22 present at detach, ENOENT after 3 s | "Code reclamation, observed" |
+| interior calls stay direct | 5 direct BPF-to-BPF calls, 0 kfunc, 0 helper in the published objects | "Ordinary interior calls stay direct" |
+| shared descriptor follows | the receiving process's composition, not the object's version | "A shared descriptor under two compositions" |
+| application restart or reconnection | none: no phase reopens, no socket changes | every run's snapshots |
+
+What is **not** established, and is reported as open:
+- the reachable pool is thin on the read, write, open, TCP-send and ext4
+  paths: 49 reached holders there, of which six yield a usable version. The
+  conservative `incomplete inline coverage` flag is ORed across a closure's
+  members and is being narrowed elsewhere; the pool should widen when it lands.
+- `avg_vruntime`, `place_entity` and `vruntime_eligible` are run-queue state;
+  their per-view difference still needs the proof the paper's scope section
+  asks for.
+- the two bodies of a shared object must agree on its field meaning
+  (differential effects); this run observes the sharing but does not check the
+  agreement.
+- reclamation is shown for the programs probed, not for every version.
+
+Resources: repository revision and kernel commit are recorded in each run's
+`observations.json`; raw guest transcripts are under
+`/workspaces/store/trees/edit-loop-native/raw/components/<run>/`.
+
+The sections below begin with the historical discovery diagnostics from job
+221, which characterize the **old isolation inputs before rebuild job 224** and
+are kept as history, not as coverage of the current image.
 
 ## Which components and why ineligible
 
