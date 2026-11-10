@@ -1805,3 +1805,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-10 03:44Z (on the daily report of 2026-11-09, which lists private copies as 72% of compiled bodies): "私有副本????"
 
 - 2026-11-10 04:02Z (after the local assistant account hit its usage limit until 11-15 and the three local lanes stopped): "可以加一个 workspace 里面的 assistant lane"
+
+- 2026-11-10 08:30Z (both cluster assistant logins and the local assistant account are at their usage limits): "集群 assistant 没了可以先用 contributor, 你也有一个 contributor 的名额?"
