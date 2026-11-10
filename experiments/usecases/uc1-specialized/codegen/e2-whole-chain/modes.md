@@ -11,11 +11,11 @@ body is still in place. So each boot carries a probe of its own speed that has
 nothing to do with the compiled image. Grouping the fifteen boots by that
 probe:
 
-| Arm, fifteen boots | Fast | Slow | Fast median | Slow median |
+| Arm, twenty boots | Fast | Slow | Fast median | Slow median |
 |---|---:|---:|---:|---:|
-| Matched stock (`selected`, no loader) | 14 | 1 | 164.7 ms | 184.9 ms |
-| Generic (`before` publication) | 13 | 2 | 164.4 ms | 185.3 ms |
-| Specialized (`before` publication) | 10 | 5 | 164.5 ms | 185.1 ms |
+| Matched stock (`selected`, no loader) | 19 | 1 | 164.5 ms | 184.9 ms |
+| Generic (`before` publication) | 18 | 2 | 164.4 ms | 185.3 ms |
+| Specialized (`before` publication) | 13 | 7 | 164.5 ms | 185.1 ms |
 
 The same two values appear in all three arms, including stock, which never
 loads a compiled body at all: 164.5 and 185.1 ms for the identical Native
@@ -42,10 +42,18 @@ median is stable at 1.0512 across three cohorts while the individual pair
 values run from 1.0151 to 1.1446. The high pairs are slow boots where the
 two arms did not move by quite the same amount.
 
-There is a smaller, real image effect inside that: of fifteen specialized
-boots five were slow, against one stock boot and two generic ones. Fifteen
-boots is too few to say whether that difference is real, and it is the one
-observation here that would need more boots to settle.
+There is a smaller question inside that, and twenty boots now bear on it: the
+specialized arm's boots were slow seven times, the generic arm's twice and the
+stock arm's once. A one-sided Fisher exact test gives p = 0.022 against stock
+and p = 0.064 against generic. So the specialized boots are slow more often
+than stock's, at about the 2% level, which is suggestive rather than settled,
+and no mechanism is proposed: the arm differs from generic only in the
+constant-field substitution, which acts inside one call chain and would not
+be expected to change a whole boot's speed.
+
+Because the pairing is within a boot, this does not bias the ratio. It does
+mean the specialized arm contributes more of the slow pairs, which is why its
+range reaches 1.1446 while the median stays at 1.0504.
 
 ## Not the explanation
 
