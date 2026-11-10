@@ -53,8 +53,13 @@ def main():
     args = parser.parse_args()
     report = dict(metric=args.metric, cohorts={}, pooled={})
     everything = []
-    for run in args.runs:
+    for index, run in enumerate(args.runs):
         rows = load(run)
+        # Cycles restart at zero in every cohort; the pooled sample needs one
+        # key per boot, so each cohort's keys are offset by its own width.
+        width = max(int(row['cycle']) for row in rows) + 1
+        for row in rows:
+            row['cycle'] = str(int(row['cycle']) + index * width)
         everything += rows
         report['cohorts'][run.name] = {
             'specialized_over_stock': describe(
