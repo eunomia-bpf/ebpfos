@@ -33,6 +33,50 @@ The pass criteria below are the coordinator's, not the operator's. A result that
 | E8 | What does an agent's churn cost its neighbours? | Peer tenant p50 and p99 while another tenant switches and rolls back thousands of times, because text patching interrupts every CPU | Same peer with no churn | Output errors zero; peer latency cost reported | LIVE |
 | E9 | Is the barrier model right? | Replay the 250-function sample and the target list on current main, each time mechanisms land, at most every two hours. Compare with the sample's predicted mechanism sets. Report predicted-and-passed, predicted-but-failed, and passed-unpredicted | The sample's `conditional_required_mechanisms` | Most predicted functions pass; each miss gets a named new barrier | VPOINTER |
 
+## E2, measured 2026-11-11: it does not pass
+
+E2 asked whether a whole-path specialized version beats stock, per file. The
+chain was generated, admitted and published, and measured on real KVM boots:
+`experiments/usecases/uc1-specialized/codegen/e2-whole-chain/`, headline report
+`headline.md`.
+
+| | Ratio |
+|---|---:|
+| Specialized / matched stock, elapsed, ten pinned pairs | 1.0483 [1.0462, 1.0502] |
+| The same, twenty-five unpinned pairs | 1.0512 [1.0151, 1.1501] |
+| Specialized / its own generic arm, ten pinned pairs | 0.9507 [0.9443, 0.9540] |
+| Specialized / ordinary `-O2` stock | 1.1028 [1.1013, 1.1994] |
+
+**The pass criterion is missed: stock was faster in every one of the
+thirty-five pairs.** The transform works -- the same chain without the
+constant-field substitution is 4.9% slower again -- but the image it runs in
+costs more than the transform saves.
+
+The gap is attributed, at instruction level, in the same directory:
+
+- four `pt_regs` window checks per replaced entry, 2.7 ns of the read path's
+  18.8 ns gap (`cost-analysis.md`);
+- BPF register spilling, since the backend has eleven registers against
+  x86-64's sixteen: 76 extra stack stores in the read chain, 45 in
+  `filemap_read` (`spills.md`);
+- for fork additionally address formation, 53 RIP-relative operands becoming 0
+  (`bodygrowth.md`).
+
+Excluded with evidence: the frame pointer (`frames.md`), the optimization
+level, which is already `optsize` (`os-probe.md`), and the image's doubled
+`.text` size, which this six-function chain cannot feel (`footprint.md`).
+
+Two scope results also belong to E2 and to E5, both measured: a peer outside
+the selected cgroup keeps the original path, and a selected process reading a
+file on another file system gets that handle served by the substituted body,
+so its reads return zero bytes -- the substitution is keyed by the process, and
+the recorded assumption must name every file the process can reach
+(`selection-analysis.md`, `perfile-analysis.md`).
+
+The bodies are `trusted`, not verified: the ordinary verifier refuses them
+with `unreachable insn`, -22, in every boot. Performance and verification are
+separate results and only the first is measured here.
+
 ## Target functions
 
 The verifier work goes vertically as well as by class, so that both stories have verified bodies to use. A changed version needs its own body verified and contracts for what it calls.
