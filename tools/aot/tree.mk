@@ -259,6 +259,15 @@ special-perfile: special-prepare
 special-perfile-summary:
 	$(PYTHON) $(SPECIAL_SOURCE)/measure3.py --tree $(T) --run $(SPECIAL_PERFILE_RUN) summarize
 
+# Image cost, no policy attached: the compiled image against its own Native
+# image on the same three workload cases.
+SPECIAL_IMAGECOST_RUN ?= imagecost
+.PHONY: special-imagecost special-imagecost-summary
+special-imagecost:
+	$(PYTHON) $(SPECIAL_SOURCE)/measure4.py --tree $(T) --run $(SPECIAL_IMAGECOST_RUN) pairs
+special-imagecost-summary:
+	$(PYTHON) $(SPECIAL_SOURCE)/measure4.py --tree $(T) --run $(SPECIAL_IMAGECOST_RUN) summarize
+
 # Scoped policy evaluation uses the existing compiled image and upstream stock.
 POLICY_RUN ?= current
 POLICY_SOURCE := experiments/usecases/uc1-specialized/e4-policy/run.py
