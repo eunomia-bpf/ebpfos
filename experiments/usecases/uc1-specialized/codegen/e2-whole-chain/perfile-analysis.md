@@ -1,0 +1,105 @@
+# Per file: the assumption's scope, measured
+
+## Question and the answer
+
+The operator's use case is a kernel function per file and process
+combination. The previous report measured per process with both handles on one
+tmpfs, so the recorded file-operations assumption held for both and per file
+was not separated. This puts a second handle in the same process on an ext4
+file, whose operations table the assumption does not name.
+
+**The specialized path serves that file wrongly, and only when the
+substitution is present.** Inside the selected cgroup, the ext4 handle
+returns zero bytes for all 1,048,576 reads; the tmpfs handle in the same
+process stays exact, and both are normal before publication, after
+restoration, and for a peer outside the cgroup. The generic arm, which is the
+identical private chain without the constant-field substitution, reads the
+ext4 handle correctly. So the wrong data comes from the assumption, not from
+compiled code as such.
+
+The timing below that correction is therefore not a speedup. A zero-byte read
+does no copy, which is why the ext4 cell is fast in exactly the cells where it
+is wrong.
+
+## Setup
+
+Nine boots, three cycles, three arms, order rotated: matched stock (no
+loader), the generic compiled image published for the cgroup, and the
+specialized image published for the cgroup. Each boot runs the unchanged
+pair workload three ways: before publication, concurrently as a peer outside
+the cgroup plus a selected child inside it, and after restoration. Every
+execution reads two handles with the same 64-byte `pread` loop: one
+`mkstemp` file on a tmpfs mounted by the boot, and `/payload` on a read-only
+ext4 image at `/dev/vda`.
+
+The tmpfs loop is byte-checked and must be exact. The ext4 loop counts short
+reads instead of failing, because the count is the evidence. All nine
+controller scripts returned 0; all six published boots carry two receipts with
+`attempted`, `published`, `restored`, tier `trusted`.
+
+## Results
+
+Cells report both handles in the same run; `short` is the ext4 read count out
+of 1,048,576.
+
+| Arm | Stage | tmpfs | ext4 | ext4 short reads |
+|---|---|---:|---:|---:|
+| stock | before | 167.4 ms | 148.0 ms | 0 |
+| stock | selected (no loader) | 165.1 ms | 245.9 ms | 0 |
+| specialized | before publication | 185.3 ms | 152.8 ms | 0 |
+| specialized | peer outside the cgroup | 175.4 ms | 148.7 ms | 0 |
+| specialized | **selected, rule published** | 181.1 ms | **101.1 ms** | **1,048,576** |
+| specialized | after restoration | 165.3 ms | 148.9 ms | 0 |
+| generic | peer outside the cgroup | 179.3 ms | 148.6 ms | 0 |
+| generic | **selected, rule published** | 189.4 ms | 171.8 ms | **0** |
+| generic | after restoration | 165.2 ms | 148.5 ms | 0 |
+
+Paired ratios, per-cycle median then median over three pairs. The ext4 ratios
+in the specialized row are lower bounds of nothing: they compare a
+zero-length read against a real one.
+
+| Comparison | tmpfs | ext4 |
+|---|---:|---:|
+| Specialized selected / specialized peer, same boot | 1.0368 [1.0322, 1.0723] | 0.6798 [0.6629, 0.6798] |
+| Generic selected / generic peer, same boot | 1.0564 [1.0131, 1.1636] | 1.1578 [1.1556, 1.1722] |
+| Specialized selected / stock selected | 1.0930 [0.9715, 1.1452] | 0.4109 [0.3832, 0.4140] |
+| Specialized peer / stock peer | 1.0586 [1.0212, 1.0968] | 0.6043 [0.5646, 0.6251] |
+
+## What this fixes in the earlier reading
+
+`runtime/link/kernel_rule.md` says a file open caches its choice in
+`file->f_op`, separately from the shared inode, and that passing or
+duplicating a descriptor shares the handle and its choice. Both statements
+hold for choosing which *binding* a handle gets. What this boot shows is that
+the chosen binding is then applied to every reached `vfs_read` call inside the
+selected cgroup: the substitution is keyed by the process, so a handle whose
+`f_op` differs still executes the body written for `shmem_file_operations`.
+There is no per-call or per-handle recheck, by design: the transform adds no
+guard. That is exactly why the recorded assumption has to name the whole set
+of files the selected process can reach, and why a process that reads a second
+file system needs either a narrower scope or a second assumption.
+
+The generic arm is the control that makes the attribution: same chain, same
+loading, same publication, correct data. Only the substituted body is wrong.
+
+## Limits
+
+- Three cycles, two repetitions per cell per boot. The tmpfs ratios carry the
+  usual shared-host spread; the short-read counts do not vary at all.
+- The ext4 file is a fixed 256 MiB payload created by the existing `e4-assets`
+  fixture; the read is at offset 0, so it is one hot page and a page-cache
+  hit, not a disk measurement.
+- The zero-byte result is observed, not explained at instruction level. The
+  likely cause is the substituted read path computing a length from the tmpfs
+  shape, but this report does not disassemble that path.
+
+## Evidence
+
+`TREE/raw/specialization/perfile/pf-20261110/`: `perfile.csv` (108 rows),
+`perfile-summary.csv` with the per-cell `short_reads` column,
+`perfile-pairs.csv`, and nine boot directories holding `rows.json`,
+`instructions.txt`, `launch.sh`, `publication.json` and the guest outputs.
+Workload case `file-read-pair` in `runtime/measure/low_level_workload.c`;
+harness `measure3.py`; tree targets `special-perfile` and
+`special-perfile-summary`. Queue jobs 285 (blocked by an unrelated broken
+literal, fixed in 7b1b866fdd) and 287 (this cohort).
