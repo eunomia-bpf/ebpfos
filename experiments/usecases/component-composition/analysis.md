@@ -751,3 +751,32 @@ scope's two reached holders are the ones step 1 and the earliest runs used.
 `cubictcp` is in that global set and is excluded here on the other rule: its
 operations table is `tcp_congestion_ops`, one of the 13 struct_ops types the
 image registers for BPF, so it can already be replaced upstream.
+
+### The pool at 293 reachable holders: 19 components with usable versions
+
+With the device work inside the probe window the reachable set is 293, and
+sweeping every one of them across the 15 release tags the clone carries gives:
+
+| outcome | holders |
+|---|---:|
+| two bodies, both compile, emitted code differs | **19** |
+| source differs, the image's headers refuse | 56 |
+| identical source in every release | 218 |
+| source differs but the optimizer erases the code difference | 17 |
+
+The 19, by class: file systems 5 (`__follow_mount_rcu`, `kernfs_name_compare`,
+`kernfs_name_hash`, `pipe_poll`, `str2hashbuf_signed`), network 2
+(`inet_bind2_bucket_init`, `inet_ehashfn`), scheduler 4 (`avg_vruntime`,
+`place_entity`, `update_deadline`, `vruntime_eligible`), and 8 others on paths
+the workload runs (`bio_add_page`, `insn_get_prefixes`, `fault_in_readable`,
+`get_data`, `mas_prev_setup`, `mas_walk`, `rcu_gpnum_ovf`, `text_poke_memcpy`).
+
+Two of these are new classes of evidence compared with the six-component run:
+`bio_add_page` is the block layer's page-merge path, exercised by the loop
+device, and `kernfs_name_hash`/`kernfs_name_compare` are on the sysfs lookup
+path every device operation walks. That is 19 components from an image-derived
+reachable pool, each with two implementations the image's own headers accept.
+
+"Optimizer-erased" is now a counted outcome rather than a footnote: 17 holders
+have source that differs and code that does not, and none of them is claimed
+as a version.
