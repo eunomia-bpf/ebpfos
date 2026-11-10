@@ -33,16 +33,24 @@ from tools.kvm_guest import guest  # noqa: E402
 from tools.kvm_guest.observation import JitObservation  # noqa: E402
 
 WORKLOAD = r'''#!/bin/busybox sh
-# usage: workload.sh DIR PROGRESS STREAM PORT SECONDS
+# The unmodified application: BusyBox file activity on the ext4 disk and one
+# loopback TCP stream between two BusyBox nc, fed 64 KiB every 10 ms.
+# usage: workload.sh DIR PROGRESS STREAM PORT STOP-FILE
+# Runs until STOP-FILE exists. The progress and stream counters are written
+# from the first instant, so the controller never waits on an empty file.
 bb=/bin/busybox
-dir=$1 progress=$2 stream=$3 port=$4 seconds=$5
+dir=$1 progress=$2 stream=$3 port=$4 stop=$5
 $bb mkdir -p "$dir"
-$bb nc -l -p "$port" > /dev/null &
+echo 0 > "$progress"
+echo 0 > "$stream"
+(
+ while [ ! -f "$stop" ]; do $bb sleep 1; done
+) | $bb nc -l -p "$port" > /dev/null &
 server=$!
 $bb sleep 1
 (
  i=0
- while [ $i -lt $((seconds * 100)) ]; do
+ while [ ! -f "$stop" ]; do
   $bb dd if=/dev/zero bs=64k count=1 2>/dev/null
   i=$((i + 1))
   echo "$i" > "$stream"
@@ -50,25 +58,38 @@ $bb sleep 1
  done
 ) | $bb nc 127.0.0.1 "$port" &
 client=$!
-end=$(( $($bb date +%s) + seconds ))
+echo "$$ $server $client" > "$progress.pids"
 n=0
-while [ "$($bb date +%s)" -lt $end ]; do
+while [ ! -f "$stop" ]; do
  $bb mkdir -p "$dir/w/$n"
  $bb dd if=/dev/zero of="$dir/w/$n/f" bs=4k count=8 2>/dev/null
  $bb cat "$dir/w/$n/f" > /dev/null
  $bb mv "$dir/w/$n/f" "$dir/w/$n/g"
  $bb ln -s g "$dir/w/$n/s"
  $bb stat "$dir/w/$n/s" > /dev/null
- $bb ls "$dir/w/$n" > /dev/null
+ $bb ls -l "$dir/w/$n" > /dev/null
+ $bb rm -r "$dir/w/$n"
+ $bb sync
  n=$((n + 1))
  echo "$n" > "$progress"
 done
-$bb rm -r "$dir/w"
 kill $client $server 2>/dev/null
 wait $client
 wait $server
 echo "rounds $n"
 '''
+
+START = r'''#!/bin/busybox sh
+# usage: start.sh CGROUP COMMAND ARGS...
+# Put this process in its cgroup, then become the application. The
+# application's own children inherit the group.
+bb=/bin/busybox
+group=$1
+shift
+echo $$ > "$group/cgroup.procs" || :
+exec "$@"
+'''
+
 
 SNAP = r'''bb=/bin/busybox
 {
@@ -86,27 +107,53 @@ SNAP = r'''bb=/bin/busybox
 
 
 def launch(rounds, hold, witness):
+    """Start both applications, then alternate scoped publications.
+
+    Every step before the first publication writes a marker to the serial
+    console, so a guest that stops early says where. Each application runs
+    until its own stop file, and the wait for its first counter is bounded.
+    """
     script = r'''exec 2>/output/controller.stderr
 set -eu
 bb=/bin/busybox
-$bb ln -s busybox /bin/sh
-$bb stty -F /dev/ttyS0 raw -echo
-$bb mkdir -p /data /sys/fs/cgroup
+say() { $bb printf 'COMPOSE_SETUP %s\n' "$1" > /dev/ttyS0 2>/dev/null || :; }
+$bb ln -s busybox /bin/sh || :
+$bb stty -F /dev/ttyS0 raw -echo || :
+$bb mkdir -p /data /sys/fs/cgroup /output
+say mounted-root
 $bb losetup /dev/loop0 /disk.img
 $bb mount -t ext4 /dev/loop0 /data
+say disk-mounted
 $bb ifconfig lo 127.0.0.1 up
-$bb mount -t cgroup2 none /sys/fs/cgroup 2> /output/cgroup.stderr
-echo $? > /output/cgroup.rc
+say loopback-up
+if $bb mount -t cgroup2 none /sys/fs/cgroup 2> /output/cgroup.stderr; then
+ echo 0 > /output/cgroup.rc
+else
+ echo 1 > /output/cgroup.rc
+fi
+say cgroup-$($bb cat /output/cgroup.rc)
 $bb mkdir -p /sys/fs/cgroup/left /sys/fs/cgroup/right
 $bb uname -a > /output/uname
 $bb cat /proc/kallsyms > /output/kallsyms
-$bb sh -c 'echo $$ > /sys/fs/cgroup/left/cgroup.procs; exec "$@"' left \
- $bb sh /workload.sh /data/left /left.rounds /left.stream 5000 0 > /output/left.out 2> /output/left.err &
+$bb sh /start.sh /sys/fs/cgroup/left /bin/busybox sh /workload.sh /data/left \
+ /left.rounds /left.stream 5000 /stop-left > /output/left.out 2> /output/left.err &
 left=$!
-$bb sh -c 'echo $$ > /sys/fs/cgroup/right/cgroup.procs; exec "$@"' right \
- $bb sh /workload.sh /data/right /right.rounds /right.stream 5001 0 > /output/right.out 2> /output/right.err &
+$bb sh /start.sh /sys/fs/cgroup/right /bin/busybox sh /workload.sh /data/right \
+ /right.rounds /right.stream 5001 /stop-right > /output/right.out 2> /output/right.err &
 right=$!
-while [ ! -s /left.rounds ] || [ ! -s /right.rounds ]; do $bb usleep 100000; done
+echo "$left $right" > /output/application.pids
+say workloads-started
+attempt=0
+while [ $attempt -lt 300 ]; do
+ if [ -s /left.rounds ] && [ -s /right.rounds ] &&
+    [ "$($bb cat /left.rounds)" != 0 ] && [ "$($bb cat /right.rounds)" != 0 ]; then
+  break
+ fi
+ $bb usleep 100000
+ attempt=$((attempt + 1))
+done
+echo "$attempt" > /output/startup-ticks
+say progressing-$($bb cat /left.rounds)-$($bb cat /right.rounds)
 $bb sh /snap.sh both-before
 set +e
 '''
@@ -129,13 +176,14 @@ set +e
 read -r reply < /dev/ttyS0
 '''
     script += r'''$bb sh /snap.sh both-after
-kill -TERM "$left" "$right"
+$bb touch /stop-left /stop-right
 wait "$left"
 echo $? > /output/left.rc
 wait "$right"
 echo $? > /output/right.rc
 $bb umount /data
 $bb losetup -d /dev/loop0
+say done
 '''
     return script
 
@@ -270,8 +318,10 @@ def main():
                    if version['release'] != pair['versions'][0]['release'])
     files = {'image-link': tree/'toolchain/llvm-bpf/bin/image-link',
              'disk.img': tree/'inputs/workloads/e7/lower.img',
-             'workload.sh': out/'workload.sh', 'snap.sh': out/'snap.sh', 'w.sh': out/'w.sh'}
+             'workload.sh': out/'workload.sh', 'start.sh': out/'start.sh',
+             'snap.sh': out/'snap.sh', 'w.sh': out/'w.sh'}
     (out/'workload.sh').write_text(WORKLOAD)
+    (out/'start.sh').write_text(START)
     (out/'snap.sh').write_text(SNAP)
     (out/'w.sh').write_text(WITNESS)
     image = next(version for version in pair['versions'] if version is not changed)
