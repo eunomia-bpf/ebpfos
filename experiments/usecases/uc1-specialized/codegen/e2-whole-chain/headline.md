@@ -2,6 +2,20 @@
 
 ## The number
 
+The tightest measurement comes first, because it is the one to quote when a
+single figure is wanted. With the guest pinned to four P-cores, which removes
+the host's placement noise ([pinned.md](pinned.md)), the ratio is
+
+| Comparison, five pinned pairs | Ratio | Range |
+|---|---:|---:|
+| Specialized / matched stock, elapsed | **1.0482** | **[1.0474, 1.0502]** |
+
+and the unpinned cohorts agree with its median to 0.3% while spanning about
+forty times as much. Either way the specialized path is about 5% slower than stock.
+
+The unpinned measurement follows, because it is what the tree's isolation
+configuration produces as it runs.
+
 | Sample | Ratio (specialized / matched stock, elapsed) | Range | Stock faster |
 |---|---:|---:|---:|
 | Cohort `os-20261110`, five pairs | 1.0512 | [1.0487, 1.1446] | 5/5 |
