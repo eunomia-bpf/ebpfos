@@ -1,0 +1,424 @@
+{
+  "read": {
+    "functions": {
+      "__x64_sys_pread64": {
+        "native": {
+          "instructions": 6,
+          "bytes": 22,
+          "frame_bytes": 0,
+          "frame_pointer": 0,
+          "frame_stores": 0,
+          "frame_loads": 0
+        },
+        "aot": {
+          "instructions": 47,
+          "bytes": 191,
+          "frame_bytes": 0,
+          "frame_pointer": 1,
+          "frame_stores": 0,
+          "frame_loads": 0
+        }
+      },
+      "copy_page_to_iter": {
+        "native": {
+          "instructions": 81,
+          "bytes": 269,
+          "frame_bytes": 0,
+          "frame_pointer": 1,
+          "frame_stores": 0,
+          "frame_loads": 0
+        },
+        "aot": {
+          "instructions": 104,
+          "bytes": 380,
+          "frame_bytes": 48,
+          "frame_pointer": 1,
+          "frame_stores": 5,
+          "frame_loads": 6
+        }
+      },
+      "filemap_read": {
+        "native": {
+          "instructions": 214,
+          "bytes": 814,
+          "frame_bytes": 328,
+          "frame_pointer": 1,
+          "frame_stores": 13,
+          "frame_loads": 26
+        },
+        "aot": {
+          "instructions": 317,
+          "bytes": 1514,
+          "frame_bytes": 400,
+          "frame_pointer": 1,
+          "frame_stores": 58,
+          "frame_loads": 35
+        }
+      },
+      "ksys_pread64": {
+        "native": {
+          "instructions": 42,
+          "bytes": 129,
+          "frame_bytes": 0,
+          "frame_pointer": 0,
+          "frame_stores": 1,
+          "frame_loads": 0
+        },
+        "aot": {
+          "instructions": 46,
+          "bytes": 164,
+          "frame_bytes": 48,
+          "frame_pointer": 1,
+          "frame_stores": 5,
+          "frame_loads": 4
+        }
+      },
+      "rw_verify_area": {
+        "native": {
+          "instructions": 28,
+          "bytes": 80,
+          "frame_bytes": 0,
+          "frame_pointer": 0,
+          "frame_stores": 0,
+          "frame_loads": 0
+        },
+        "aot": {
+          "instructions": 62,
+          "bytes": 223,
+          "frame_bytes": 0,
+          "frame_pointer": 1,
+          "frame_stores": 0,
+          "frame_loads": 0
+        }
+      },
+      "shmem_file_read_iter": {
+        "native": {
+          "instructions": 150,
+          "bytes": 508,
+          "frame_bytes": 32,
+          "frame_pointer": 1,
+          "frame_stores": 5,
+          "frame_loads": 8
+        },
+        "aot": {
+          "instructions": 194,
+          "bytes": 689,
+          "frame_bytes": 96,
+          "frame_pointer": 1,
+          "frame_stores": 13,
+          "frame_loads": 18
+        }
+      },
+      "vfs_read": {
+        "native": {
+          "instructions": 116,
+          "bytes": 436,
+          "frame_bytes": 88,
+          "frame_pointer": 0,
+          "frame_stores": 7,
+          "frame_loads": 1
+        },
+        "aot": {
+          "instructions": 181,
+          "bytes": 655,
+          "frame_bytes": 128,
+          "frame_pointer": 1,
+          "frame_stores": 21,
+          "frame_loads": 7
+        }
+      }
+    },
+    "totals": {
+      "native": {
+        "functions": 7,
+        "instructions": 637,
+        "frame_stores": 26,
+        "frame_loads": 35,
+        "frame_bytes": 448,
+        "with_frame_pointer": 3
+      },
+      "aot": {
+        "functions": 7,
+        "instructions": 951,
+        "frame_stores": 102,
+        "frame_loads": 70,
+        "frame_bytes": 720,
+        "with_frame_pointer": 7
+      }
+    }
+  },
+  "fork": {
+    "functions": {
+      "alloc_pid": {
+        "native": {
+          "instructions": 288,
+          "bytes": 1177,
+          "frame_bytes": 320,
+          "frame_pointer": 1,
+          "frame_stores": 4,
+          "frame_loads": 14
+        },
+        "aot": {
+          "instructions": 373,
+          "bytes": 1908,
+          "frame_bytes": 376,
+          "frame_pointer": 1,
+          "frame_stores": 5,
+          "frame_loads": 5
+        }
+      },
+      "cgroup_can_fork": {
+        "native": {
+          "instructions": 250,
+          "bytes": 1024,
+          "frame_bytes": 0,
+          "frame_pointer": 1,
+          "frame_stores": 1,
+          "frame_loads": 10
+        },
+        "aot": {
+          "instructions": 357,
+          "bytes": 1500,
+          "frame_bytes": 64,
+          "frame_pointer": 1,
+          "frame_stores": 14,
+          "frame_loads": 10
+        }
+      },
+      "copy_creds": {
+        "native": {
+          "instructions": 87,
+          "bytes": 340,
+          "frame_bytes": 0,
+          "frame_pointer": 1,
+          "frame_stores": 0,
+          "frame_loads": 0
+        },
+        "aot": {
+          "instructions": 121,
+          "bytes": 509,
+          "frame_bytes": 32,
+          "frame_pointer": 1,
+          "frame_stores": 4,
+          "frame_loads": 4
+        }
+      },
+      "copy_files": {
+        "native": {
+          "instructions": 30,
+          "bytes": 94,
+          "frame_bytes": 0,
+          "frame_pointer": 0,
+          "frame_stores": 0,
+          "frame_loads": 0
+        },
+        "aot": {
+          "instructions": 36,
+          "bytes": 129,
+          "frame_bytes": 16,
+          "frame_pointer": 1,
+          "frame_stores": 2,
+          "frame_loads": 2
+        }
+      },
+      "copy_fs": {
+        "native": {
+          "instructions": 31,
+          "bytes": 107,
+          "frame_bytes": 0,
+          "frame_pointer": 0,
+          "frame_stores": 0,
+          "frame_loads": 0
+        },
+        "aot": {
+          "instructions": 42,
+          "bytes": 154,
+          "frame_bytes": 16,
+          "frame_pointer": 1,
+          "frame_stores": 2,
+          "frame_loads": 2
+        }
+      },
+      "copy_mm": {
+        "native": {
+          "instructions": 78,
+          "bytes": 326,
+          "frame_bytes": 0,
+          "frame_pointer": 0,
+          "frame_stores": 0,
+          "frame_loads": 0
+        },
+        "aot": {
+          "instructions": 96,
+          "bytes": 429,
+          "frame_bytes": 32,
+          "frame_pointer": 1,
+          "frame_stores": 4,
+          "frame_loads": 4
+        }
+      },
+      "copy_namespaces": {
+        "native": {
+          "instructions": 65,
+          "bytes": 228,
+          "frame_bytes": 0,
+          "frame_pointer": 0,
+          "frame_stores": 0,
+          "frame_loads": 0
+        },
+        "aot": {
+          "instructions": 88,
+          "bytes": 340,
+          "frame_bytes": 32,
+          "frame_pointer": 1,
+          "frame_stores": 4,
+          "frame_loads": 4
+        }
+      },
+      "copy_process": {
+        "native": {
+          "instructions": 860,
+          "bytes": 4064,
+          "frame_bytes": 88,
+          "frame_pointer": 1,
+          "frame_stores": 13,
+          "frame_loads": 45
+        },
+        "aot": {
+          "instructions": 1022,
+          "bytes": 4860,
+          "frame_bytes": 160,
+          "frame_pointer": 1,
+          "frame_stores": 46,
+          "frame_loads": 73
+        }
+      },
+      "copy_sighand": {
+        "native": {
+          "instructions": 64,
+          "bytes": 262,
+          "frame_bytes": 0,
+          "frame_pointer": 0,
+          "frame_stores": 0,
+          "frame_loads": 0
+        },
+        "aot": {
+          "instructions": 87,
+          "bytes": 373,
+          "frame_bytes": 32,
+          "frame_pointer": 1,
+          "frame_stores": 4,
+          "frame_loads": 4
+        }
+      },
+      "copy_signal": {
+        "native": {
+          "instructions": 84,
+          "bytes": 431,
+          "frame_bytes": 0,
+          "frame_pointer": 0,
+          "frame_stores": 0,
+          "frame_loads": 0
+        },
+        "aot": {
+          "instructions": 147,
+          "bytes": 976,
+          "frame_bytes": 16,
+          "frame_pointer": 1,
+          "frame_stores": 2,
+          "frame_loads": 2
+        }
+      },
+      "copy_thread": {
+        "native": {
+          "instructions": 111,
+          "bytes": 478,
+          "frame_bytes": 16,
+          "frame_pointer": 1,
+          "frame_stores": 2,
+          "frame_loads": 7
+        },
+        "aot": {
+          "instructions": 175,
+          "bytes": 1003,
+          "frame_bytes": 64,
+          "frame_pointer": 1,
+          "frame_stores": 8,
+          "frame_loads": 11
+        }
+      },
+      "dup_task_struct": {
+        "native": {
+          "instructions": 99,
+          "bytes": 430,
+          "frame_bytes": 0,
+          "frame_pointer": 1,
+          "frame_stores": 0,
+          "frame_loads": 0
+        },
+        "aot": {
+          "instructions": 145,
+          "bytes": 671,
+          "frame_bytes": 32,
+          "frame_pointer": 1,
+          "frame_stores": 4,
+          "frame_loads": 4
+        }
+      },
+      "pidfd_prepare": {
+        "native": {
+          "instructions": 55,
+          "bytes": 179,
+          "frame_bytes": 0,
+          "frame_pointer": 1,
+          "frame_stores": 0,
+          "frame_loads": 0
+        },
+        "aot": {
+          "instructions": 67,
+          "bytes": 249,
+          "frame_bytes": 48,
+          "frame_pointer": 1,
+          "frame_stores": 5,
+          "frame_loads": 5
+        }
+      },
+      "sched_fork": {
+        "native": {
+          "instructions": 81,
+          "bytes": 390,
+          "frame_bytes": 0,
+          "frame_pointer": 1,
+          "frame_stores": 0,
+          "frame_loads": 0
+        },
+        "aot": {
+          "instructions": 98,
+          "bytes": 507,
+          "frame_bytes": 16,
+          "frame_pointer": 1,
+          "frame_stores": 1,
+          "frame_loads": 1
+        }
+      }
+    },
+    "totals": {
+      "native": {
+        "functions": 14,
+        "instructions": 2183,
+        "frame_stores": 20,
+        "frame_loads": 76,
+        "frame_bytes": 424,
+        "with_frame_pointer": 8
+      },
+      "aot": {
+        "functions": 14,
+        "instructions": 2854,
+        "frame_stores": 105,
+        "frame_loads": 131,
+        "frame_bytes": 936,
+        "with_frame_pointer": 14
+      }
+    }
+  }
+}

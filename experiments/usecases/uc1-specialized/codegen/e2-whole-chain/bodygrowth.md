@@ -1,0 +1,100 @@
+# What makes the compiled bodies longer
+
+## Question
+
+The read path costs 18.8 ns more per operation than Native and the fork path
+27.2 us more, and the earlier report attributed the read gap to body growth
+(`vfs_read` 116 to 181 instructions) rather than to the entry. This asks what
+that growth is, in the two categories a copied body can differ by: how it
+reaches a global's value, and what it keeps on the stack.
+
+## Two mechanisms, measured
+
+`dataloads.py` counts the three ways a body can get a global's value:
+materialized immediate, RIP-relative operand, or address in a register then a
+load. `stackuse.py` counts frame-pointer presence, frame size, and stores to
+and loads from frame slots.
+
+| Read chain | Native | Compiled |
+|---|---:|---:|
+| Instructions | 637 | 951 |
+| Immediate constants | 1 | 8 |
+| RIP-relative operands | 3 | 0 |
+| Address-then-load | 0 | 4 |
+| Frame stores | 26 | 102 |
+| Frame loads | 35 | 70 |
+| Frame bytes, summed | 448 | 720 |
+| Functions using a frame pointer | 3 of 7 | 7 of 7 |
+
+| Fork chain | Native | Compiled |
+|---|---:|---:|
+| Instructions | 2,183 | 2,854 |
+| Immediate constants | 6 | 42 |
+| RIP-relative operands | 53 | 0 |
+| Address-then-load | 2 | 49 |
+| Frame stores | 20 | 105 |
+| Frame loads | 76 | 131 |
+| Frame bytes, summed | 424 | 936 |
+| Functions using a frame pointer | 8 of 14 | 14 of 14 |
+
+**The stack is the read path's growth.** `filemap_read` alone grows 214 to 317
+instructions, and its frame stores go from 13 to 58 while its frame grows from
+328 to 400 bytes: 45 extra stores and 9 extra loads for one function, with no
+change in how it reaches globals. `__x64_sys_pread64` grows 6 to 47 and
+`rw_verify_area` 28 to 62 with no frame traffic at all, so those two are the
+per-entry windows; everything else in the chain pays the frame.
+
+**The address form is fork's.** The fork chain's 53 RIP-relative operands
+become zero, and 49 address-then-load sites appear where Native had 2. A copy
+placed at another address cannot keep a relative operand, so it materializes
+the address first; a Native body that folds a constant into an immediate
+(6 sites) instead loads it through a materialized address (42).
+
+Two concrete instances, both from `vfs_read`:
+
+```
+native:  movabsq $0x123456789abcdef, %rdx     ; the folded POISON_POINTER_DELTA
+compiled: movabsq $-0x7d907ac8, %rsi          ; address of the same global
+          movq (%rsi), %rsi                    ; then the value
+```
+
+and from `filemap_read`'s prologue, where Native keeps values in callee-saved
+registers and the compiled body spills each one to a fixed slot
+(`movq %rbx, -0x178(%rbp)` and four more).
+
+## What this does and does not explain
+
+It explains the direction and roughly the size of the read gap: 76 extra
+frame stores and 35 extra loads in a chain entered once per operation, with
+`filemap_read` at the centre. It does not decompose fork's 27.2 us into the
+address form's share and everything else; doing that cleanly needs a build
+with the spills or the absolute addresses removed, which is an emission change
+and a separate decision.
+
+Nor does it say the growth is avoidable. A printed body that must be
+loadable at an arbitrary address, and that the kernel may patch per copy,
+cannot in general keep a relative operand; and the frame pointer is what makes
+a copy's stack layout inspectable. Both are properties of the compilation
+scheme, not mistakes in it.
+
+## Consequence for the target
+
+The 5% the transform saves and the roughly 10% the image costs are separate
+quantities. Removing the entry windows touches 2.7 ns of the 18.8 ns read gap;
+the rest is frame traffic in `filemap_read` and its callees. So an emission
+change that keeps frame pointers out of hot read bodies is the lever that can
+move the target below 1.0, not a further reduction of the entry.
+
+## Limits
+
+- Static counts only, from the two images the boots ran; no per-site timing.
+- The classifiers are text rules over `llvm-objdump` output. "Address then
+  load" needs the filled register to be dereferenced within two instructions,
+  so a longer chain counts as an immediate; that biases the address count low.
+- Frame bytes are summed across functions, not per call depth, so they are a
+  body-size proxy rather than a stack-depth figure.
+
+## Evidence
+
+`dataloads.json`, `stackuse.json` and `bodies.json` in this directory, all
+produced by the scripts beside them from `TREE/inputs/{native,aot}.vmlinux`.

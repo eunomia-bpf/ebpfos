@@ -1,0 +1,378 @@
+{
+  "read": {
+    "functions": {
+      "__x64_sys_pread64": {
+        "native": {
+          "instructions": 6,
+          "bytes": 22,
+          "immediate": 0,
+          "rip_relative": 0,
+          "absolute_load": 0
+        },
+        "aot": {
+          "instructions": 47,
+          "bytes": 191,
+          "immediate": 4,
+          "rip_relative": 0,
+          "absolute_load": 0
+        }
+      },
+      "copy_page_to_iter": {
+        "native": {
+          "instructions": 81,
+          "bytes": 269,
+          "immediate": 0,
+          "rip_relative": 2,
+          "absolute_load": 0
+        },
+        "aot": {
+          "instructions": 104,
+          "bytes": 380,
+          "immediate": 1,
+          "rip_relative": 0,
+          "absolute_load": 2
+        }
+      },
+      "filemap_read": {
+        "native": {
+          "instructions": 214,
+          "bytes": 814,
+          "immediate": 0,
+          "rip_relative": 0,
+          "absolute_load": 0
+        },
+        "aot": {
+          "instructions": 317,
+          "bytes": 1514,
+          "immediate": 0,
+          "rip_relative": 0,
+          "absolute_load": 0
+        }
+      },
+      "ksys_pread64": {
+        "native": {
+          "instructions": 42,
+          "bytes": 129,
+          "immediate": 0,
+          "rip_relative": 0,
+          "absolute_load": 0
+        },
+        "aot": {
+          "instructions": 46,
+          "bytes": 164,
+          "immediate": 0,
+          "rip_relative": 0,
+          "absolute_load": 0
+        }
+      },
+      "rw_verify_area": {
+        "native": {
+          "instructions": 28,
+          "bytes": 80,
+          "immediate": 0,
+          "rip_relative": 0,
+          "absolute_load": 0
+        },
+        "aot": {
+          "instructions": 62,
+          "bytes": 223,
+          "immediate": 3,
+          "rip_relative": 0,
+          "absolute_load": 0
+        }
+      },
+      "shmem_file_read_iter": {
+        "native": {
+          "instructions": 150,
+          "bytes": 508,
+          "immediate": 0,
+          "rip_relative": 1,
+          "absolute_load": 0
+        },
+        "aot": {
+          "instructions": 194,
+          "bytes": 689,
+          "immediate": 0,
+          "rip_relative": 0,
+          "absolute_load": 1
+        }
+      },
+      "vfs_read": {
+        "native": {
+          "instructions": 116,
+          "bytes": 436,
+          "immediate": 1,
+          "rip_relative": 0,
+          "absolute_load": 0
+        },
+        "aot": {
+          "instructions": 181,
+          "bytes": 655,
+          "immediate": 0,
+          "rip_relative": 0,
+          "absolute_load": 1
+        }
+      }
+    },
+    "totals": {
+      "native": {
+        "functions": 7,
+        "instructions": 637,
+        "immediate": 1,
+        "rip_relative": 3,
+        "absolute_load": 0
+      },
+      "aot": {
+        "functions": 7,
+        "instructions": 951,
+        "immediate": 8,
+        "rip_relative": 0,
+        "absolute_load": 4
+      }
+    }
+  },
+  "fork": {
+    "functions": {
+      "alloc_pid": {
+        "native": {
+          "instructions": 288,
+          "bytes": 1177,
+          "immediate": 0,
+          "rip_relative": 8,
+          "absolute_load": 0
+        },
+        "aot": {
+          "instructions": 373,
+          "bytes": 1908,
+          "immediate": 8,
+          "rip_relative": 0,
+          "absolute_load": 5
+        }
+      },
+      "cgroup_can_fork": {
+        "native": {
+          "instructions": 250,
+          "bytes": 1024,
+          "immediate": 1,
+          "rip_relative": 17,
+          "absolute_load": 0
+        },
+        "aot": {
+          "instructions": 357,
+          "bytes": 1500,
+          "immediate": 12,
+          "rip_relative": 0,
+          "absolute_load": 13
+        }
+      },
+      "copy_creds": {
+        "native": {
+          "instructions": 87,
+          "bytes": 340,
+          "immediate": 0,
+          "rip_relative": 4,
+          "absolute_load": 0
+        },
+        "aot": {
+          "instructions": 121,
+          "bytes": 509,
+          "immediate": 0,
+          "rip_relative": 0,
+          "absolute_load": 2
+        }
+      },
+      "copy_files": {
+        "native": {
+          "instructions": 30,
+          "bytes": 94,
+          "immediate": 0,
+          "rip_relative": 0,
+          "absolute_load": 0
+        },
+        "aot": {
+          "instructions": 36,
+          "bytes": 129,
+          "immediate": 0,
+          "rip_relative": 0,
+          "absolute_load": 0
+        }
+      },
+      "copy_fs": {
+        "native": {
+          "instructions": 31,
+          "bytes": 107,
+          "immediate": 0,
+          "rip_relative": 0,
+          "absolute_load": 0
+        },
+        "aot": {
+          "instructions": 42,
+          "bytes": 154,
+          "immediate": 0,
+          "rip_relative": 0,
+          "absolute_load": 0
+        }
+      },
+      "copy_mm": {
+        "native": {
+          "instructions": 78,
+          "bytes": 326,
+          "immediate": 0,
+          "rip_relative": 1,
+          "absolute_load": 0
+        },
+        "aot": {
+          "instructions": 96,
+          "bytes": 429,
+          "immediate": 0,
+          "rip_relative": 0,
+          "absolute_load": 1
+        }
+      },
+      "copy_namespaces": {
+        "native": {
+          "instructions": 65,
+          "bytes": 228,
+          "immediate": 0,
+          "rip_relative": 2,
+          "absolute_load": 0
+        },
+        "aot": {
+          "instructions": 88,
+          "bytes": 340,
+          "immediate": 0,
+          "rip_relative": 0,
+          "absolute_load": 1
+        }
+      },
+      "copy_process": {
+        "native": {
+          "instructions": 860,
+          "bytes": 4064,
+          "immediate": 5,
+          "rip_relative": 12,
+          "absolute_load": 1
+        },
+        "aot": {
+          "instructions": 1022,
+          "bytes": 4860,
+          "immediate": 16,
+          "rip_relative": 0,
+          "absolute_load": 15
+        }
+      },
+      "copy_sighand": {
+        "native": {
+          "instructions": 64,
+          "bytes": 262,
+          "immediate": 0,
+          "rip_relative": 1,
+          "absolute_load": 0
+        },
+        "aot": {
+          "instructions": 87,
+          "bytes": 373,
+          "immediate": 1,
+          "rip_relative": 0,
+          "absolute_load": 1
+        }
+      },
+      "copy_signal": {
+        "native": {
+          "instructions": 84,
+          "bytes": 431,
+          "immediate": 0,
+          "rip_relative": 1,
+          "absolute_load": 1
+        },
+        "aot": {
+          "instructions": 147,
+          "bytes": 976,
+          "immediate": 0,
+          "rip_relative": 0,
+          "absolute_load": 2
+        }
+      },
+      "copy_thread": {
+        "native": {
+          "instructions": 111,
+          "bytes": 478,
+          "immediate": 0,
+          "rip_relative": 0,
+          "absolute_load": 0
+        },
+        "aot": {
+          "instructions": 175,
+          "bytes": 1003,
+          "immediate": 0,
+          "rip_relative": 0,
+          "absolute_load": 1
+        }
+      },
+      "dup_task_struct": {
+        "native": {
+          "instructions": 99,
+          "bytes": 430,
+          "immediate": 0,
+          "rip_relative": 6,
+          "absolute_load": 0
+        },
+        "aot": {
+          "instructions": 145,
+          "bytes": 671,
+          "immediate": 3,
+          "rip_relative": 0,
+          "absolute_load": 7
+        }
+      },
+      "pidfd_prepare": {
+        "native": {
+          "instructions": 55,
+          "bytes": 179,
+          "immediate": 0,
+          "rip_relative": 0,
+          "absolute_load": 0
+        },
+        "aot": {
+          "instructions": 67,
+          "bytes": 249,
+          "immediate": 0,
+          "rip_relative": 0,
+          "absolute_load": 0
+        }
+      },
+      "sched_fork": {
+        "native": {
+          "instructions": 81,
+          "bytes": 390,
+          "immediate": 0,
+          "rip_relative": 1,
+          "absolute_load": 0
+        },
+        "aot": {
+          "instructions": 98,
+          "bytes": 507,
+          "immediate": 2,
+          "rip_relative": 0,
+          "absolute_load": 1
+        }
+      }
+    },
+    "totals": {
+      "native": {
+        "functions": 14,
+        "instructions": 2183,
+        "immediate": 6,
+        "rip_relative": 53,
+        "absolute_load": 2
+      },
+      "aot": {
+        "functions": 14,
+        "instructions": 2854,
+        "immediate": 42,
+        "rip_relative": 0,
+        "absolute_load": 49
+      }
+    }
+  }
+}
