@@ -143,11 +143,16 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     relatives = out/'relatives.csv'
     if not relatives.is_file():
-        tags = subprocess.run(['git', '-C', str(args.kernel), 'tag', '--list', 'v7*'],
-                              capture_output=True, text=True, check=True).stdout.split()
-        subprocess.run([sys.executable, str(HERE/'relatives.py'), '--tree', str(tree),
-                        '--scope', args.scope, '--releases', *tags,
-                        '--out', str(out), '--kernel', str(args.kernel)], check=True)
+        # Every release tag the kernel clone carries, not one series: a path
+        # function may be unchanged across 7.x and differ from 6.12.
+        tags = sorted(subprocess.run(['git', '-C', str(args.kernel), 'tag', '--list'],
+                                     capture_output=True, text=True, check=True).stdout.split())
+        command = [sys.executable, str(HERE/'relatives.py'), '--tree', str(tree),
+                   '--scope', args.scope, '--releases', *tags,
+                   '--out', str(out), '--kernel', str(args.kernel)]
+        if args.reach:
+            command += ['--reach', str(args.reach)]
+        subprocess.run(command, check=True)
     rows, components = [], []
     if args.holders:
         # Reach-selected holders: each is looked up in the release report,
