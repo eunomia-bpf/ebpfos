@@ -21,6 +21,7 @@ import csv
 import gzip
 import json
 from pathlib import Path
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -198,6 +199,9 @@ def main():
     parser.add_argument('--witness', action='store_true')
     args = parser.parse_args()
     tree = args.tree.resolve()
+    # The loader comes from this checkout, as in the aot-entry live test.
+    subprocess.run(['cmake', '--build', str(tree/'toolchain/llvm-bpf'), '--target', 'image-link'],
+                   check=True)
     out = tree/'raw/components'/args.run
     out.mkdir(parents=True, exist_ok=True)
     work = tree/'raw/components/staging-live'

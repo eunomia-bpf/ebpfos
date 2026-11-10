@@ -8,7 +8,15 @@
 # DIR/../progress and DIR/../stream; otherwise it runs SECONDS seconds.
 bb=/bin/busybox
 dir=$1 seconds=$2 stop=${3:-}
-$bb nc -l -p 5000 > /dev/null &
+# The server's input stays open while the application runs: BusyBox nc
+# closes its connection when its input ends.
+(
+ if [ -n "$stop" ]; then
+  while [ ! -f "$stop" ]; do $bb sleep 1; done
+ else
+  $bb sleep "$seconds"
+ fi
+) | $bb nc -l -p 5000 > /dev/null &
 server=$!
 $bb sleep 1
 (
