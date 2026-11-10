@@ -242,6 +242,15 @@ special-measure-o2: special-prepare
 special-summary:
 	$(PYTHON) $(SPECIAL_SOURCE)/measure.py --tree $(T) --run $(SPECIAL_RUN) summarize
 
+# Selection scopes with an unchanged peer: one process in the selected
+# cgroup while a peer runs the original path, then one open file.
+SPECIAL_SELECTION_RUN ?= selection
+.PHONY: special-selection special-selection-summary
+special-selection: special-prepare
+	$(PYTHON) $(SPECIAL_SOURCE)/measure2.py --tree $(T) --run $(SPECIAL_SELECTION_RUN) pairs
+special-selection-summary:
+	$(PYTHON) $(SPECIAL_SOURCE)/measure2.py --tree $(T) --run $(SPECIAL_SELECTION_RUN) summarize
+
 # Scoped policy evaluation uses the existing compiled image and upstream stock.
 POLICY_RUN ?= current
 POLICY_SOURCE := experiments/usecases/uc1-specialized/e4-policy/run.py
