@@ -89,7 +89,15 @@ def scan(text):
             break
         head = max(code.rfind(';', 0, match.start()), code.rfind('}', 0, match.start()),
                    code.rfind('{', 0, match.start()))
-        prefix = code[head+1:match.start()]
+        # With no preceding statement or brace, head is -1 and the span would
+        # begin at the file's first byte, swallowing a licence header,
+        # comments and includes. Start at the definition's own text instead:
+        # the last blank line before the declarator.
+        start_of_head = head + 1
+        if head < 0:
+            blank = code.rfind('\n\n', 0, match.start())
+            start_of_head = blank + 2 if blank >= 0 else 0
+        prefix = code[start_of_head:match.start()]
         if (';' in code[index:brace] or not prefix.strip()
                 or any(word in prefix.split() for word in NOT_A_DEFINITION)
                 or '=' in code[match.end():index]):
@@ -104,7 +112,7 @@ def scan(text):
                 if not depth:
                     break
             close += 1
-        found.append((match.group(1), head+1, close+1))
+        found.append((match.group(1), start_of_head, close+1))
         position = close+1
     return found
 
