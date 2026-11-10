@@ -183,9 +183,15 @@ def boot_one(tree, run, arm, name):
           'guest', memory_mib=2048, kernel_args='pti=off', retire_staging=True)
     rows = collect(out, int(name.split('-')[0]), arm)
     if arm not in STOCK_ARMS:
-        for rep, record in enumerate(publication(out)):
-            if not (record['published'] and record['restored_ok'] and record['returncode'] == 0):
+        records = publication(out)
+        if len(records) != REPS:
+            raise RuntimeError(name + ' kept ' + str(len(records))
+                               + ' publication receipts of ' + str(REPS))
+        for rep, record in enumerate(records):
+            if not (record['attempted'] and record['published'] and record['restored_ok']
+                    and record['returncode'] == 0):
                 raise RuntimeError('%s publication %d: %s' % (name, rep, record))
+        (out / 'publication.json').write_text(json.dumps(records, indent=2) + chr(10))
     (out / 'rows.json').write_text(json.dumps(rows, indent=2) + chr(10))
     print(name + ' complete', flush=True)
 
@@ -221,12 +227,19 @@ def publication(out):
         if not path.is_file():
             continue
         record = json.loads(gzip.decompress(path.read_bytes()))
-        copy = record['functions'][0]['copies'][0]
-        records.append(dict(linked=record['linked_entries'], restored=record['restored_entries'],
-                            tier=copy['tier'], published=copy['publication']['published'],
-                            restored_ok=copy['publication']['restored'],
+        # Each copy carries its load record; publication is a field of that
+        # record, null before the owning publication call.
+        load = record['functions'][0]['copies'][0]['load']
+        outcome = load.get('publication') or {}
+        records.append(dict(linked=record['linked_entries'],
+                            restored=record['restored_entries'],
+                            attempted=record['publication_attempted'],
+                            tier=load.get('tier', ''),
+                            published=outcome.get('published', False),
+                            restored_ok=outcome.get('restored', False),
+                            program_id=load.get('program_id', 0),
                             returncode=record['returncode'],
-                            verified_error=copy['verified_error']))
+                            verified_error=load.get('verified_error', 0)))
     return records
 
 
