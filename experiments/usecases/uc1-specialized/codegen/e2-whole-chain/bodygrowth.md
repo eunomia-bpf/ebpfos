@@ -47,7 +47,9 @@ change in how it reaches globals. `__x64_sys_pread64` grows 6 to 47 and
 `rw_verify_area` 28 to 62 with no frame traffic at all, so those two are the
 per-entry windows; everything else in the chain pays the frame.
 
-**The address form is fork's.** The fork chain's 53 RIP-relative operands
+**The address form is fork's.** The fork figures cover the fourteen functions
+named here, which `copy_process` does call but alongside about sixty others;
+[fork-list.md](fork-list.md) checks the list and states that scope. The fork chain's 53 RIP-relative operands
 become zero, and 49 address-then-load sites appear where Native had 2. A copy
 placed at another address cannot keep a relative operand, so it materializes
 the address first; a Native body that folds a constant into an immediate
