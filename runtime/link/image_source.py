@@ -24,7 +24,7 @@ def compilation_entries(component):
 def compile_components(catalog, source, out, *, extractor=None, lowering=(), transforms=(), storage=(),
                        driver, packager, codegen='bpf-codegen', environment=None,
                        target_resolver=None, image_btf=None, native_image=None,
-                       jobs=1, changed_members=None, units=None, linker=None, codegen_options=()):
+                       jobs=1, changed_members=None, units=None, linker=None, codegen_options=None):
     """Use V's component membership and packager, P's lowering and native data binding.
 
     ``lowering`` and ``storage`` are compiler command arrays with {input} and
@@ -48,8 +48,12 @@ def compile_components(catalog, source, out, *, extractor=None, lowering=(), tra
     are still source calls rather than deliberately bound native imports.
     ``codegen_options`` are extra backend options, such as option B's scope:
     --source-invariants for the unmodified image, --source-invariants-from
-    for a changed version.
+    for a changed version. By default a closure compiled without
+    ``transforms`` is the unmodified image and passes --source-invariants;
+    a transformed one is a changed version and passes neither.
     """
+    if codegen_options is None:
+        codegen_options = () if transforms else ('--source-invariants',)
     if native_image is not None:
         environment = {**(environment or {}),
                        'EBPFOS_NATIVE_IMAGE': str(Path(native_image).resolve(strict=True))}

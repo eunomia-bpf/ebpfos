@@ -58,17 +58,35 @@ inline llvm::Value *sourceInvariantBase(llvm::Value *pointer) {
   return base;
 }
 
+// A parameter keeps its position and, with debug information, its source
+// name, so a version that reorders or renames parameters matches nothing.
+inline std::string sourceArgumentKey(llvm::Argument &argument) {
+  using namespace llvm;
+  std::string key="arg"+std::to_string(argument.getArgNo());
+  auto *subprogram=argument.getParent()->getSubprogram();
+  for(Instruction &instruction:instructions(*argument.getParent()))
+    if(auto *debug=dyn_cast<DbgVariableIntrinsic>(&instruction))
+      if(auto *variable=debug->getVariable();variable && variable->getArg()==argument.getArgNo()+1 &&
+         variable->getScope() && variable->getScope()->getSubprogram()==subprogram)
+        return key+":"+variable->getName().str();
+  return key;
+}
+
 // A dereferenced pointer's field path: how the function obtains it,
-// independent of source coordinates. "argN" is parameter N, "@name" a
-// global, "call:name" a direct call's result, "PATH.OFFSET" a pointer
-// loaded at a constant byte offset from PATH, "{PATH|PATH}" a merge. A
-// pointer reached any other way, or through a cycle, has no path.
+// independent of source coordinates. "argN:name" is a parameter, "@name" a
+// global, "call:name" a direct call's result, "PATH+OFFSET" a pointer loaded
+// at a constant byte offset from PATH (with the CO-RE relocations of the
+// access in brackets), "{PATH|PATH}" a merge. A pointer reached any other
+// way, through a cycle, or through a name LLVM made unique ('.') has none.
 inline std::optional<std::string> sourceFieldPath(llvm::Value *value, unsigned depth,
                                                   llvm::SmallPtrSetImpl<llvm::Value *> &active) {
   using namespace llvm;
   value=sourceInvariantBase(value);
-  if(auto *argument=dyn_cast<Argument>(value))return "arg"+std::to_string(argument->getArgNo());
-  if(auto *global=dyn_cast<GlobalVariable>(value))return "@"+global->getName().str();
+  if(auto *argument=dyn_cast<Argument>(value))return sourceArgumentKey(*argument);
+  if(auto *global=dyn_cast<GlobalVariable>(value)) {
+    if(global->getName().contains('.'))return std::nullopt;
+    return "@"+global->getName().str();
+  }
   if(depth>8 || !active.insert(value).second)return std::nullopt;
   std::optional<std::string> path;
   if(auto *load=dyn_cast<LoadInst>(value)) {
@@ -76,7 +94,7 @@ inline std::optional<std::string> sourceFieldPath(llvm::Value *value, unsigned d
     Value *address=load->getPointerOperand();
     APInt total(layout.getIndexTypeSizeInBits(address->getType()),0);
     std::string relocated;
-    for(;;) {
+    for(unsigned step=0;step<64;++step) {
       APInt offset(total.getBitWidth(),0);
       address=address->stripAndAccumulateConstantOffsets(layout,offset,true);
       total+=offset;
@@ -98,9 +116,10 @@ inline std::optional<std::string> sourceFieldPath(llvm::Value *value, unsigned d
     if(isa<Argument>(address) || isa<GlobalVariable>(address) || isa<LoadInst>(address) ||
        isa<CallBase>(address) || isa<PHINode>(address) || isa<SelectInst>(address))
       if(auto parent=sourceFieldPath(address,depth+1,active))
-        path=*parent+"."+std::to_string(total.getSExtValue())+relocated;
+        path=*parent+"+"+std::to_string(total.getSExtValue())+relocated;
   } else if(auto *call=dyn_cast<CallBase>(value)) {
-    if(auto *callee=call->getCalledFunction())path="call:"+callee->getName().str();
+    if(auto *callee=call->getCalledFunction();callee && !callee->getName().contains('.'))
+      path="call:"+callee->getName().str();
   } else if(isa<PHINode>(value) || isa<SelectInst>(value)) {
     std::set<std::string> merged;bool known=true;
     auto add=[&](Value *incoming) {
@@ -119,10 +138,16 @@ inline std::optional<std::string> sourceFieldPath(llvm::Value *value, unsigned d
   return path;
 }
 
-// Visit every load, store and atomic of FUNCTION whose pointer the source
-// dereferences without a dominating NULL test, with its base pointer.
+inline std::optional<std::string> sourceFieldPath(llvm::Value *base) {
+  llvm::SmallPtrSet<llvm::Value *,16> active;
+  return sourceFieldPath(base,0,active);
+}
+
+// Visit every load, store and atomic of FUNCTION through a pointer the
+// source may leave NULL (not a local, a global or a constant), with its base
+// pointer and whether a dominating source branch tests that pointer first.
 template<typename Visit>
-inline void forEachUncheckedSourceUse(llvm::Function &function, Visit &&visit) {
+inline void forEachSourceUse(llvm::Function &function, Visit &&visit) {
   using namespace llvm;
   DominatorTree dominance(function);
   for(Instruction &instruction:instructions(function)) {
@@ -131,27 +156,27 @@ inline void forEachUncheckedSourceUse(llvm::Function &function, Visit &&visit) {
     else if(auto *store=dyn_cast<StoreInst>(&instruction))pointer=store->getPointerOperand();
     else if(auto *atomic=dyn_cast<AtomicRMWInst>(&instruction))pointer=atomic->getPointerOperand();
     else if(auto *atomic=dyn_cast<AtomicCmpXchgInst>(&instruction))pointer=atomic->getPointerOperand();
-    auto location=instruction.getDebugLoc();
-    if(!pointer || !location || !location.getLine() || pointer->getType()->getPointerAddressSpace())continue;
+    if(!pointer || pointer->getType()->getPointerAddressSpace())continue;
     Value *base=sourceInvariantBase(pointer);
-    if(isa<AllocaInst>(base) || isa<GlobalVariable>(base) || isa<ConstantPointerNull>(base) ||
-        image_nonnull_detail::sourceNonnullByBranch(base,instruction,dominance))continue;
-    visit(instruction,base);
+    if(isa<AllocaInst>(base) || isa<GlobalVariable>(base) || isa<ConstantPointerNull>(base))continue;
+    visit(instruction,base,image_nonnull_detail::sourceNonnullByBranch(base,instruction,dominance));
   }
 }
 
-// The unmodified image's facts: each function's unchecked field paths.
+// The unmodified image's facts: each function's field paths that the source
+// dereferences without a test and never tests anywhere in that function.
 using SourceInvariantFacts=std::map<std::string,std::set<std::string>>;
 
 inline SourceInvariantFacts sourceInvariantFacts(llvm::Module &module) {
   SourceInvariantFacts facts;
   for(llvm::Function &function:module) {
-    if(function.isDeclaration() || !function.getSubprogram())continue;
-    auto &paths=facts[function.getName().str()];
-    forEachUncheckedSourceUse(function,[&](llvm::Instruction &,llvm::Value *base) {
-      llvm::SmallPtrSet<llvm::Value *,16> active;
-      if(auto path=sourceFieldPath(base,0,active))paths.insert(*path);
+    if(function.isDeclaration() || !function.getSubprogram() || function.getName().contains('.'))continue;
+    std::set<std::string> unchecked,tested;
+    forEachSourceUse(function,[&](llvm::Instruction &,llvm::Value *base,bool checked) {
+      if(auto path=sourceFieldPath(base))(checked?tested:unchecked).insert(*path);
     });
+    auto &paths=facts[function.getName().str()];
+    for(auto &path:unchecked)if(!tested.count(path))paths.insert(path);
   }
   return facts;
 }
@@ -159,8 +184,11 @@ inline SourceInvariantFacts sourceInvariantFacts(llvm::Module &module) {
 // ORIGINAL is null for a module compiled from the unmodified image: its own
 // unchecked uses are the source's. A changed version passes the original
 // functions' facts: a use is tagged only when its function has an original
-// and its base's field path is unchecked there; every other dereference
-// stays nullable, as before option B.
+// and its base's field path is unchecked there. A coordinate that also holds
+// an unchecked use outside that set is left out, and a function with such a
+// use lacking a source line gets no tag, since BTF line information gives
+// that instruction a neighbour's coordinate. Every other dereference stays
+// nullable, as before option B.
 inline unsigned describeSourceInvariantDereferences(llvm::Module &module,
                                                     const SourceInvariantFacts *original=nullptr) {
   using namespace llvm;
@@ -170,18 +198,23 @@ inline unsigned describeSourceInvariantDereferences(llvm::Module &module,
     if(function.isDeclaration() || !function.getSubprogram())continue;
     const std::set<std::string> *allowed=nullptr;
     if(original) {
-      auto found=original->find(function.getName().str());
+      auto found=function.getName().contains('.') ? original->end() :
+                 original->find(function.getName().str());
       if(found==original->end())continue;
       allowed=&found->second;
     }
-    std::map<std::string,std::set<uint32_t>> positions;
-    forEachUncheckedSourceUse(function,[&](Instruction &instruction,Value *base) {
-      if(allowed) {
-        SmallPtrSet<Value *,16> active;
-        auto path=sourceFieldPath(base,0,active);
-        if(!path || !allowed->count(*path))return;
-      }
+    std::map<std::string,std::set<uint32_t>> positions,excluded;
+    SmallPtrSet<Argument *,8> local;
+    bool unplaced=false;
+    forEachSourceUse(function,[&](Instruction &instruction,Value *base,bool checked) {
+      if(checked)return;
+      bool keep=!allowed;
+      if(allowed)if(auto path=sourceFieldPath(base))keep=allowed->count(*path);
       auto location=instruction.getDebugLoc();
+      if(!location || !location.getLine()) {
+        unplaced|=!keep;
+        return;
+      }
       // Match BTFDebug::constructLineInfo/populateFileContent exactly.
       auto *sourceScope=location->getScope()->getSubprogram();
       auto *file=sourceScope ? sourceScope->getFile():nullptr;if(!file)return;
@@ -190,18 +223,25 @@ inline unsigned describeSourceInvariantDereferences(llvm::Module &module,
         path=file->getDirectory().str()+"/"+path;
       if(path.empty() || path.find('|')!=std::string::npos || path.find(';')!=std::string::npos)return;
       uint32_t coordinate=(location.getLine()<<10)|(location.getCol()&1023);
-      sites+=positions[path].insert(coordinate).second;
-      if(auto *argument=dyn_cast<Argument>(base))arguments.insert(argument);
+      if(!keep) {excluded[path].insert(coordinate);return;}
+      positions[path].insert(coordinate);
+      if(auto *argument=dyn_cast<Argument>(base))local.insert(argument);
     });
-    if(positions.empty())continue;
+    if(allowed && unplaced)continue;
+    for(auto &[file,coordinates]:excluded)
+      for(uint32_t coordinate:coordinates)positions[file].erase(coordinate);
     std::string condition="source:unchecked:";
     for(auto &[file,coordinates]:positions) {
+      if(coordinates.empty())continue;
       if(condition.back()!=':')condition+=';';
       condition+=file+'|';bool first=true;
       for(uint32_t coordinate:coordinates) {
         if(!first)condition+=',';first=false;condition+=std::to_string(coordinate);
       }
+      sites+=coordinates.size();
     }
+    if(condition.back()==':')continue;
+    arguments.insert(local.begin(),local.end());
     declareDebugTags(function,"btf_decl_tag",{condition});
     scope::record(function,"B");
   }
@@ -222,7 +262,9 @@ inline bool writeSourceInvariantFacts(const SourceInvariantFacts &facts, llvm::S
   std::error_code error;raw_fd_ostream output(path,error,sys::fs::OF_Text);
   if(error){errs()<<"cannot write option B facts: "<<error.message()<<'\n';return false;}
   output<<json::Value(json::Object{{"functions",std::move(functions)}})<<'\n';
-  return !output.has_error();
+  output.close();
+  if(output.has_error()){output.clear_error();errs()<<"cannot write option B facts\n";return false;}
+  return true;
 }
 
 inline std::optional<SourceInvariantFacts> readSourceInvariantFacts(llvm::StringRef path) {
