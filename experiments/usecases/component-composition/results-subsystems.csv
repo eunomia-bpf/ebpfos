@@ -1,0 +1,9 @@
+image,subsystem,components,eligible,ineligible,boot_only,incomplete_inline_coverage,unbound_entries,native_only_holders,no_entry_points
+pre-job-224-global,file_systems,945,14,931,102,663,619,0,102
+pre-job-224-global,network,1343,66,1277,106,932,833,0,106
+pre-job-224-global,drivers,1543,27,1516,183,961,1066,0,183
+pre-job-224-global,scheduler,182,1,181,17,125,157,0,17
+pre-job-224-global,system_calls,1,0,1,0,1,0,0,0
+pre-job-224-global,mixed,117,3,114,0,114,0,0,0
+pre-job-224-global,other,7993,214,7779,1088,4946,5519,0,1088
+pre-job-224-global,unknown,278,0,278,278,0,0,0,278

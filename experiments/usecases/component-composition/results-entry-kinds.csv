@@ -1,0 +1,8 @@
+image,subsystem,entry_kind,components
+pre-job-224-global,drivers,missing_entry,1066
+pre-job-224-global,file_systems,missing_entry,619
+pre-job-224-global,network,missing_entry,833
+pre-job-224-global,other,discarded_text,7
+pre-job-224-global,other,missing_entry,5473
+pre-job-224-global,other,noinstr,39
+pre-job-224-global,scheduler,missing_entry,157

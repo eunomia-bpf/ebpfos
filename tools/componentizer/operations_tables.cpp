@@ -406,7 +406,8 @@ public:
     {"constant",table.global->isConstant()},{"exact_definition",table.global->hasExactDefinition()},
     {"address_space",table.global->getAddressSpace()},
     {"bits",table.bits},
-    {"eligible", addressUses&&table.barriers.empty()}, {"address_uses_analyzed",addressUses}, {"methods", std::move(methods)}, {"barriers", std::move(barriers)}};
+    {"eligible", addressUses&&table.barriers.empty()}, {"methods", std::move(methods)}, {"barriers", std::move(barriers)}};
+   if(!addressUses)row["address_uses_analyzed"]=false;
    if(native)if(auto *bound=ebpfos::native_set::nativeTableDefinition(*table.global,*native))
     if(bound->getName()!=entry.first)row["native_symbol"]=bound->getName().str();
    output.push_back(std::move(row));

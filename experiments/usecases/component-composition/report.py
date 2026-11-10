@@ -124,7 +124,7 @@ def report(catalog, out, *, facts=None, image='pre-job-224 isolation image'):
         child_peak_rss_kib=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,
         compressed_input_bytes=catalog.stat().st_size if catalog else None, image=image,
         reader_revision='be21fcdf44ab2b87932b638da661b72f8ac157fb' if facts is None else None,
-        kernel='882409f4309717d8ea96c0d3d4b3daa3a0eadd1c',
+        kernel='882409f4309717d8ea96c0d3d4b3daa3a0eadd1c' if facts is None else None,
         scope='Source-holder diagnostics for the stated image. Reasons overlap; combinations and subsystem rows partition components. Subsystem uses holder root or table methods; actual syscall-table membership takes precedence. Other, mixed and unknown remain explicit.')
     (out/'profile.json').write_text(json.dumps(profile, indent=2)+chr(10))
     print(json.dumps(dict(profile=profile, totals={s: dict(v) for s, v in totals.items()})), flush=True)

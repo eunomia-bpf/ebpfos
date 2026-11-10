@@ -84,6 +84,14 @@ def components(tree):
     import csv
     config = json.loads((ROOT/"experiments/usecases/component-composition/config.json").read_text())
     listed = modules(tree)
+    def product(path):
+        path = Path(path)
+        stat = path.stat()
+        return dict(path=str(path), bytes=stat.st_size, mtime_ns=stat.st_mtime_ns)
+    image = dict(reader_revision=subprocess.check_output(['git', '-C', str(ROOT), 'rev-parse', 'HEAD'], text=True).strip(),
+        kernel_revision=subprocess.check_output(['git', '-C', str(ROOT/'kernel'), 'rev-parse', 'HEAD'], text=True).strip(),
+        native=product(tree/'inputs/native.vmlinux'), sources=[product(path) for path in listed],
+        configuration=product(tree/'kernel.config'))
     Components.discover(listed[0], tree/'inputs/native.vmlinux',
         work=tree/'inputs', reader=tree/'compiler/link-units', source_modules=listed[1:],
         remarks=['--inline-inputs', tree/'inputs/link.json'], after_initmem=True,
@@ -93,8 +101,17 @@ def components(tree):
         with (out/'coverage.csv').open() as stream:
             coverage = [dict(kind=row['kind'], **{key: int(value) for key, value in row.items() if key != 'kind'})
                         for row in csv.DictReader(stream)]
+        subprocess.run([sys.executable, str(ROOT/'experiments/usecases/component-composition/report.py'),
+            '--facts', str(out), '--image', json.dumps(image), '--out', str(out/'diagnostics')], check=True)
         print(json.dumps(dict(selection=str(out/'selection/catalog.json.gz'),
-                              binding_scope=scope, coverage=coverage)), flush=True)
+                              binding_scope=scope, image=image, coverage=coverage)), flush=True)
+    generated = [tree/'inputs/discovery-resource.txt']
+    for name in ('components', 'components-view'):
+        out = tree/'inputs'/name
+        generated.extend(out/filename for filename in ('components.csv', 'coverage.csv', 'function-sources.csv', 'selection/catalog.json.gz'))
+        generated.extend((out/'diagnostics').glob('*'))
+    print(json.dumps(dict(resource_receipt=str(tree/'inputs/discovery-resource.txt'),
+                          output_bytes=sum(path.stat().st_size for path in generated))), flush=True)
 
 
 def callable_symbols(tree):
