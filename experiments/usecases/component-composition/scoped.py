@@ -241,7 +241,7 @@ def snapshot(text):
     return result
 
 
-def analyze(out, rounds, pair):
+def analyze(out, rounds, pair, components):
     """Read the guest's own records: continuity, publication, execution."""
     def read(name):
         path = out/'guest'/(name+'.gz')
@@ -289,18 +289,39 @@ def analyze(out, rounds, pair):
         row['methods_executed'] = sum(bool(hit.get('hardware_hit')) for hit in hits)
         row['other_task_executions'] = sum(bool(hit.get('hardware_hit')) and
                                           hit.get('task_matches_application') is False for hit in hits)
-    # Which version each cgroup actually published, from the transaction's own
-    # record, and whether the two sides differ — the object identities the
-    # experiment must report, not an assumption from the package paths.
-    programs = {}
+    # Which version each cgroup actually published: the transaction's own
+    # per-function receipt carries the loaded program id, so the two sides'
+    # versions are compared by identity, not inferred from package paths.
+    versions = {}
     for row in rows:
         transaction = json.loads(read(row['phase']+'.transaction.json') or '{}')
-        programs[row['phase']] = transaction.get('programs') or transaction.get('linked')
+        receipts = []
+        for function in transaction.get('functions', []):
+            for copy in function.get('copies', []):
+                load = copy.get('load') or {}
+                publication = copy.get('publication') or {}
+                receipts.append(dict(function=function.get('function'),
+                                      program=load.get('program'),
+                                      program_id=load.get('program_id'),
+                                      target=load.get('target'),
+                                      published=bool(publication,
+                                                     ) if isinstance(publication, dict) else None,
+                                      publication=publication))
+        versions[row['phase']] = receipts
+    published_ids = {side: {receipt['function']: receipt['program_id']
+                            for phase, receipts in versions.items()
+                            for receipt in receipts if phase.startswith(side)}
+                     for side in ('left', 'right')}
+    differ = sorted(name for name in published_ids['left']
+                    if name in published_ids['right'] and
+                    published_ids['left'][name] != published_ids['right'][name])
     result = dict(image='inputs/aot.bzImage',
                   pair=pair.get('holder') or ';'.join(
                       component['holder'] for component in pair.get('components', [])),
-                  published=programs,
-                  versions=[version['release'] for version in pair['versions']],
+                  published=versions, versions_differ=differ,
+                  versions={component['holder']: [version['release']
+                                                  for version in component['versions']]
+                            for component in components},
                   cgroup_mount_rc=(read('cgroup.rc') or '').strip(),
                   left_rc=(read('left.rc') or '').strip(), right_rc=(read('right.rc') or '').strip(),
                   left_stdout=read('left.out'), right_stdout=read('right.out'),
@@ -398,7 +419,7 @@ def main():
     guest(out/'staging', out, tree/'inputs/aot.bzImage', files, script, 'guest',
           memory_mib=4096, retire_staging=True, on_serial=serial, extra_qemu_args=extra,
           timeout_seconds=1800)
-    result = analyze(out, args.rounds, pair)
+    result = analyze(out, args.rounds, pair, components)
     print(json.dumps(dict(observations=str(out/'observations.json'),
                           cgroup=result['cgroup_mount_rc'], left=result['left_rc'],
                           right=result['right_rc'],
