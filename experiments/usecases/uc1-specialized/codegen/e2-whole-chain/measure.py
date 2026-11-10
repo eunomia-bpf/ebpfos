@@ -151,11 +151,43 @@ def counter(tree, raw):
     return target
 
 
-def boot(tree, raw, out, arm, image, files):
-    """One boot, counted from the host, since the guests expose software events only."""
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.mkdir(exist_ok=True)
-    counted = out / 'instructions.txt'
+FREQ = Path('/sys/devices/system/cpu/cpu{}/cpufreq/scaling_cur_freq')
+
+
+def host_frequencies():
+    """Every core's current frequency in kHz, as the host exposes them."""
+    reading = {}
+    for path in Path('/sys/devices/system/cpu').glob('cpu[0-9]*/cpufreq'):
+        core = int(path.parent.name[3:])
+        try:
+            reading[core] = int(FREQ.format(core).read_text().strip())
+        except OSError:
+            pass
+    return reading
+
+
+def write_frequencies(out, moment):
+    """One sample of the host's clocking, written beside the boot.
+
+    The guest sees a fixed reference clock and cannot observe the host's
+    scaling governor, so a boot's speed is only visible outside the guest.
+    """
+    reading = host_frequencies()
+    if not reading:
+        return reading
+    (out / ('host-%s.txt' % moment)).write_text(
+        chr(10).join('%d %d' % (core, value) for core, value in sorted(reading.items()))
+        + chr(10))
+    return reading
+
+
+def sampling(tree, raw, out, arm):
+    """The boot, with the host's clocking sampled before and after it.
+
+    The samples are taken here rather than in the boot's own child, so they
+    bracket the whole guest rather than one stage of it.
+    """
+    before = write_frequencies(out, 'before')
     argv = [str(counter(tree, raw)), sys.executable, str(HERE / 'measure.py'),
             '--tree', str(tree), '--run', out.parent.name,
             '--arm', arm, '--name', out.name, 'boot-one']
@@ -163,9 +195,20 @@ def boot(tree, raw, out, arm, image, files):
         log.write(json.dumps(argv) + chr(10))
         log.flush()
         subprocess.run(argv, stdout=log, stderr=subprocess.STDOUT, check=True,
-                       env=dict(os.environ, INSN_OUT=str(counted)))
-    if not counted.is_file():
+                       env=dict(os.environ, INSN_OUT=str(out / 'instructions.txt')))
+    after = write_frequencies(out, 'after')
+    if not (out / 'instructions.txt').is_file():
         raise RuntimeError('no instruction count for ' + out.name)
+    seen = list(before.values()) + list(after.values())
+    print(json.dumps(dict(boot=out.name, cores=len(before), min_khz=min(seen),
+                          max_khz=max(seen))), flush=True)
+
+
+def boot(tree, raw, out, arm, image, files):
+    """One boot, counted from the host: the guests expose software events only."""
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.mkdir(exist_ok=True)
+    sampling(tree, raw, out, arm)
 
 
 def boot_one(tree, run, arm, name):
