@@ -92,11 +92,12 @@ exec "$@"
 
 
 SNAP = r'''bb=/bin/busybox
-# The controller records both application PIDs; a snapshot is its own shell,
-# so it reads them rather than inheriting them.
-set -- $($bb cat /output/application.pids 2>/dev/null)
-left=$1
-right=$2
+# The caller names the snapshot; keep it before reading the PIDs, because
+# 'set --' replaces the positional parameters.
+name=$1
+pids=$($bb cat /output/application.pids 2>/dev/null)
+left=${pids%% *}
+right=${pids##* }
 {
  echo "uptime $($bb cat /proc/uptime)"
  for name in left right; do
@@ -107,7 +108,7 @@ right=$2
   echo "stat $($bb cat /proc/"$pid"/stat 2>/dev/null)"
   for fd in /proc/"$pid"/fd/*; do echo "fd $name ${fd##*/} $($bb readlink "$fd" 2>/dev/null)"; done
  done
-} > "/output/$1.snap" 2>&1
+} > "/output/$name.snap" 2>&1
 '''
 
 
