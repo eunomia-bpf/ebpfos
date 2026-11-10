@@ -21,7 +21,15 @@
  *          attribution: the cgroup rule selects per task, so a shared object
  *          follows the caller's composition rather than its own.
  *
- * usage: compose-state pass PATH | compose-state block | compose-state split PATH GROUP
+ *   reclaim  after the loader has closed every descriptor it held, look each
+ *            published program id up through the bpf syscall. A released
+ *            program disappears once its final grace period passes; a live
+ *            reference keeps it findable. This is the reclamation
+ *            observation, and it is a separate process so nothing it holds
+ *            keeps the program alive.
+ *
+ * usage: compose-state pass PATH | compose-state block |
+ *        compose-state split PATH GROUP | compose-state reclaim DELAY ID...
  */
 #define _GNU_SOURCE
 #include <errno.h>
@@ -29,7 +37,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <linux/bpf.h>
 #include <sys/socket.h>
+#include <sys/syscall.h>
 #include <sys/types.h>
 #include <sys/un.h>
 #include <sys/wait.h>
@@ -281,8 +291,41 @@ static int split(const char *path, const char *group)
 	return 0;
 }
 
+/* A program id lookup through the bpf syscall, the same query the loader uses. */
+static int program_fd(unsigned id)
+{
+	union bpf_attr attr = {0};
+
+	attr.prog_id = id;
+	return (int)syscall(__NR_bpf, BPF_PROG_GET_FD_BY_ID, &attr, sizeof(attr));
+}
+
+static int reclaim(int argc, char **argv)
+{
+	unsigned delay = (unsigned)strtoul(argv[2], NULL, 10);
+	int i;
+
+	step("reclaim-waiting");
+	sleep(delay);
+	for (i = 3; i < argc; ++i) {
+		unsigned id = (unsigned)strtoul(argv[i], NULL, 10);
+		int fd = program_fd(id);
+		int error = fd < 0 ? errno : 0;
+
+		if (fd >= 0)
+			close(fd);
+		printf("reclaim program %u present %d errno %d after %u s\n",
+		       id, fd >= 0, error, delay);
+		fflush(stdout);
+	}
+	step("reclaim-done");
+	return 0;
+}
+
 int main(int argc, char **argv)
 {
+	if (argc >= 4 && !strcmp(argv[1], "reclaim"))
+		return reclaim(argc, argv);
 	if (argc == 4 && !strcmp(argv[1], "split"))
 		return split(argv[2], argv[3]);
 	if (argc == 3 && !strcmp(argv[1], "pass"))

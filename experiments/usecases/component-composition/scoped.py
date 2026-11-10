@@ -203,8 +203,7 @@ set +e
                         else f'/{folder}/{component}/image.tsv')
                 keep = '--keep-native ' if combined else ''
                 script += (f'/image-link --result /output/{phase}.transaction.json '
-                           f'--jit-metadata {keep}--reclaim-after 3 '
-                           f'--cgroup /sys/fs/cgroup/{side} '
+                           f'--jit-metadata {keep}--cgroup /sys/fs/cgroup/{side} '
                            f'{plan} -- $bb sh /w.sh {phase} '
                            f'{hold} {int(witness)} > /output/{phase}.loader.log '
                            f'2> /output/{phase}.loader.stderr\n'
@@ -213,7 +212,10 @@ set +e
                            f'$bb sh /snap.sh published-{phase}\n'
                            f'$bb printf "COMPOSE_LOADER %s %s\\n" {phase} '
                            f'"$($bb cat /output/{phase}.rc)" > /dev/ttyS0\n'
-                           f'$bb sh /snap.sh rollback-{phase}\n')
+                           f'$bb sh /snap.sh rollback-{phase}\n'
+                   f'ids=$($bb sed -n "s/^jit\\t[^\\t]*\\t\\([0-9]*\\)\\t.*/\\1/p" '
+                   f'/output/{phase}.loader.log | $bb sort -u | $bb tr "\\n" " ")\n'
+                   f'$bb sh -c "/compose-state reclaim 3 $ids" > /output/reclaim-{phase} 2>&1 || :\n')
     if witness:
         script += r'''$bb printf 'COMPOSE_WITNESS_CLOSE\n' > /dev/ttyS0
 read -r reply < /dev/ttyS0
@@ -368,11 +370,15 @@ def analyze(out, rounds, pair, components, combined=False):
         lookups[row['phase']] = references
         # The delayed probe waits outside every loader reference, so its
         # answer distinguishes a live reference from a released id.
-        for line in (read(row['phase']+'.loader.log') or '').splitlines():
-            fields = line.split('\t')
-            if fields[0] == 'program_id_reclaimed' and len(fields) == 4:
-                references.append(dict(program_id=int(fields[1]), query_rc=int(fields[2]),
-                                       waited_ms=int(fields[3]), delayed=True))
+        # The guest's own query after the wait: a released id is absent.
+        for line in (read('reclaim-'+row['phase']) or '').splitlines():
+            match = re.search(r'reclaim program (\d+) present (\d+) errno (\d+) after (\d+) s',
+                              line)
+            if match:
+                references.append(dict(program_id=int(match.group(1)),
+                                       present=match.group(2) == '1',
+                                       errno=int(match.group(3)),
+                                       waited_s=int(match.group(4)), delayed=True))
     versions = {}
     for row in rows:
         transaction = json.loads(read(row['phase']+'.transaction.json') or '{}')
