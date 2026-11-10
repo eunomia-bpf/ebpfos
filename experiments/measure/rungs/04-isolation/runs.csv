@@ -3,3 +3,5 @@ run,status,definitions,compiled,running_ebpf_from_boot,verified,live_replaceable
 build-stages,passed,30048,,,,,,4.2026890758425,/workspaces/repository/results/measure-staged-ladder-20261030/04-isolation-measurement
 2026-11-04,passed,27953,27953,,2811,,0,119.73526506032795,results/measure-rung4-native37-admission-20261104
 2026-11-04-02,passed,27953,27953,27953,2811,,0,57.20278514735401,results/measure-rung4-native37-aot-20261104
+2026-11-09,passed,28592,28592,28582,7036,,10,20.00379031104967,/workspaces/store/trees/edit-loop-native/raw/measure-20261109T162229Z
+2026-11-10,passed,28663,28663,28647,7040,,16,20.787618110887706,/workspaces/store/trees/edit-loop-native/raw/measure-20261110T011820Z
