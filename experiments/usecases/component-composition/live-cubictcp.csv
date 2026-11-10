@@ -1,0 +1,5 @@
+phase,version,loader_rc,linked_entries,restored_entries,publication_error,restoration_error,publish_control_ns,methods_observed,methods_executed,executed_methods,same_processes_and_sockets,stream_blocks_before,stream_blocks_published_start,stream_blocks_published_end,stream_blocks_after_rollback,file_rounds_published_start,file_rounds_published_end,file_rounds_after_rollback
+baseline-0,baseline,0,7,7,0,0,detach=99720;publish=691336,7,3,cubictcp_cwnd_event_tx_start;cubictcp_cong_avoid;cubictcp_acked,True,4,17,2177,2178,41,5255,5260
+candidate-0,candidate,0,7,7,0,0,detach=77490;publish=691116,7,3,cubictcp_cwnd_event_tx_start;cubictcp_cong_avoid;cubictcp_acked,True,2178,2275,4425,4426,5528,10785,10788
+baseline-1,baseline,0,7,7,0,0,detach=67546;publish=699659,7,3,cubictcp_cwnd_event_tx_start;cubictcp_cong_avoid;cubictcp_acked,True,4426,4523,6676,6677,10982,15940,15942
+candidate-1,candidate,0,7,7,0,0,detach=72763;publish=694953,7,3,cubictcp_cwnd_event_tx_start;cubictcp_cong_avoid;cubictcp_acked,True,6677,6772,8927,8928,16214,21476,21478

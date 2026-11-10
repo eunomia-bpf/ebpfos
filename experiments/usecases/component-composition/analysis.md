@@ -113,3 +113,80 @@ not add a compiler/verifier/runtime admission rule. Focused equivalence and
 resource checks precede the single new-image discovery. Its actual peak,
 output size and elapsed time remain pending; syntax success and tiny fixtures
 cannot establish the full-image resource bound or the composition claim.
+
+## Step 1: one whole closure replaced live on the compiled image (2026-11-10)
+
+**Selection.** The pool is the 11-10 discovery on the isolation tree. Its
+global scope marks 325 holders eligible (file systems 14, network 66,
+drivers 27, scheduler 1, mixed sources 3, other 214). [reach.py](reach.py)
+(job 249) put a kprobe on all 424 methods of these holders in a Native
+guest while the experiment's BusyBox application ran for 30 s; 6 methods
+of 2 holders were reached: `memory_fops` (mixed sources, 2 members) and
+`cubictcp` (network, 11 members by discovery, 7 methods). The largest
+eligible file-system holder, `bad_inode_ops` (21 members), runs only after
+`make_bad_inode()`, which this image's file systems call on inode read
+errors and for ext4's boot-loader inode; none of the 14 eligible
+file-system holders was reached. The selected holder is therefore `cubictcp`, the largest eligible
+closure the application reaches ([reach.csv](reach.csv)).
+
+**Closure on the current tree.** [version.py](version.py) takes each
+method's census unit: 9 functions, the 7 methods plus the 2 callees that
+`cubictcp_cong_avoid`'s unit still copies privately. Every other callee is
+a direct native call under the direct-call rule of 9662510514 (discovery,
+which predates it, listed 11).
+
+**Versions.** The baseline is the tree's prepared objects, the code the
+compiled image runs. The candidate is one whole-closure compiler
+transformation: the plan's loop unrolling (`version-object
+--unroll-count=4`, then LLVM `loop-unroll`) and emission for BPF v3 in
+place of v4. It changes the code of 5 of the 7 methods
+(`cubictcp_cong_avoid` 2,688 to 2,928 BPF bytes, `cubictcp_acked` 944 to
+976, `cubictcp_init`, `cubictcp_recalc_ssthresh`, `cubictcp_state`);
+`cubictcp_cwnd_event_tx_start` and `tcp_reno_undo_cwnd` (128 and 40 bytes)
+keep identical code ([versions-cubictcp.csv](versions-cubictcp.csv)). The
+candidate computes what the baseline computes. Behaviourally different
+versions are the COMPOSE lane's next step. It was emitted without option
+B's source tags (b4bc965ea7); it loaded with the export's tiers:
+`cubictcp_init` and `cubictcp_state` verified, the other five trusted.
+
+**Run.** [live.py](live.py) (job 253) booted `inputs/aot.bzImage`. The
+application is one BusyBox shell ([workload.sh](workload.sh)) running
+ext4 file activity on the loop disk and a loopback TCP stream between two
+BusyBox `nc` (64 KiB every 10 ms). Each of two rounds published the
+baseline, then the candidate, through `image-link` with all 7 methods in
+one plan; `image-link` restored the compiled image's entries when the
+phase ended. Results per phase are in
+[live-cubictcp.csv](live-cubictcp.csv):
+
+| Phase | Linked / restored | Publish / detach control | Methods executed | Stream blocks during phase |
+|---|---|---|---|---|
+| baseline-0 | 7 / 7 | 0.691 / 0.100 ms | 3 of 7 | 17 to 2,177 |
+| candidate-0 | 7 / 7 | 0.691 / 0.077 ms | 3 of 7 | 2,275 to 4,425 |
+| baseline-1 | 7 / 7 | 0.700 / 0.068 ms | 3 of 7 | 4,523 to 6,676 |
+| candidate-1 | 7 / 7 | 0.695 / 0.073 ms | 3 of 7 | 6,772 to 8,927 |
+
+- **Versions executed.** A QEMU hardware breakpoint on each loaded
+  method's JIT address hit `cubictcp_cwnd_event_tx_start`,
+  `cubictcp_cong_avoid` and `cubictcp_acked` of that phase's programs in
+  all four phases. The candidate's `cubictcp_cong_avoid` JIT body is
+  1,226 bytes against the baseline's 1,141, so changed code ran. The
+  other four methods (connection setup, loss and undo) saw no event in
+  the window.
+- **Application continuity.** The same three processes (shell, `nc`
+  server, `nc` client) with unchanged start times and the same two
+  sockets appear in all 13 snapshots; the stream grew by about 2,150
+  blocks (about 135 MiB) and the file loop by about 5,200 rounds inside
+  each published phase; the application exited 0 after 21,749 file rounds
+  and 9,052 stream blocks.
+- **Switch pause.** The publication control operation for the 7 entries
+  took 0.69 to 0.70 ms and the restoring detach 0.07 to 0.10 ms. These
+  are control-operation durations; an application-side pause measure
+  remains open, and debugger pauses make the witness runs untimed.
+- **Interior calls.** `cubictcp_cong_avoid`'s object reaches its two
+  private copies through 4 BPF-to-BPF calls in both versions, direct
+  calls in the JIT image; every other callee is a direct native call. No
+  dispatch is added.
+
+Still open from the full experiment: per-process compositions, the other
+classes, behaviourally different versions, deferred work, descriptor
+transfer and code reclamation.

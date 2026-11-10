@@ -1,0 +1,8 @@
+method,unit,export_tier,members,member_names,baseline_code_bytes,candidate_code_bytes,code_changed,baseline_local_calls,candidate_local_calls,candidate_kfunc_calls,candidate_helper_calls
+cubictcp_acked,0_23782,trusted,1,cubictcp_acked,944,976,True,0,0,0,4
+cubictcp_cong_avoid,0_24081,trusted,3,__ebpfos_scalar_computation.cubictcp_cong_avoid;__ebpfos_scalar_computation.cubictcp_cong_avoid.1;cubictcp_cong_avoid,2688,2928,True,4,4,0,0
+cubictcp_cwnd_event_tx_start,0_24378,trusted,1,cubictcp_cwnd_event_tx_start,128,128,False,0,0,0,0
+cubictcp_init,0_24679,verified,1,cubictcp_init,192,216,True,0,0,0,0
+cubictcp_recalc_ssthresh,0_24974,trusted,1,cubictcp_recalc_ssthresh,184,192,True,0,0,0,0
+cubictcp_state,0_25271,verified,1,cubictcp_state,120,144,True,0,0,0,0
+tcp_reno_undo_cwnd,0_27348,trusted,1,tcp_reno_undo_cwnd,40,40,False,0,0,0,0
