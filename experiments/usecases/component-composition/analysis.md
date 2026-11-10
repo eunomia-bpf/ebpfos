@@ -34,7 +34,11 @@ What is **not** established, and is reported as open:
   and 7.2-rc7, so the neighbouring-release route supplies no driver version
   and the observed compositions are file system, network and scheduling only.
   A driver version needs another source: the before/after pair of a real
-  upstream fix, or a newer release once one differs.
+  upstream fix, or a newer release once one differs. The repository's 103
+  real-fix pairs offer four driver functions (`bus_add_device`,
+  `faux_bus_init`, `faux_device_create_with_groups`, `serial8250_handle_irq`),
+  and none of them is on a path this workload reaches: they belong to devices
+  the guest does not use.
 - `avg_vruntime`, `place_entity` and `vruntime_eligible` are run-queue state;
   their per-view difference still needs the proof the paper's scope section
   asks for.
