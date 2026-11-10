@@ -118,7 +118,7 @@ def test_private_callback_holders(request, tmp_path, *, supplied=None):
     best = max(candidates, key=lambda c: (any(t['type'] == 'file_operations' for t in c.get('operations_tables', [])),
                                         len(c['members']), len(c['entry_points']), c['id']))
     assert selected.list() == [best]
-    assert 'Maximum resident set size' in (report/'discovery-resource.txt').read_text()
+    assert 'max_rss_kib=' in (report/'discovery-resource.txt').read_text()
     components = catalog['components']
     assert not any('__ebpfos_source_function_type_' in row['id'] or
                    '__ebpfos_source_decl_' in row['id'] for row in components)

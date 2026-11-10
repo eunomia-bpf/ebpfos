@@ -220,6 +220,21 @@ special-admit: special-prepare
 special-preflight: special-prepare
 	$(PYTHON) $(SPECIAL_SOURCE)/source.py --tree $(T) preflight
 
+# Scoped policy evaluation uses the existing compiled image and upstream stock.
+POLICY_RUN ?= current
+POLICY_SOURCE := experiments/usecases/uc1-specialized/e4-policy/run.py
+.PHONY: special-policy-prepare special-policy-stock special-policy-witness special-policy-measure special-policy-summary
+special-policy-prepare: $(IN)/native.btf $(IN)/native-callable-symbols.txt
+	$(PYTHON) $(POLICY_SOURCE) --tree $(T) --run $(POLICY_RUN) prepare
+special-policy-stock:
+	$(PYTHON) $(POLICY_SOURCE) --tree $(T) --run $(POLICY_RUN) stock
+special-policy-witness:
+	$(PYTHON) $(POLICY_SOURCE) --tree $(T) --run $(POLICY_RUN) witness
+special-policy-measure:
+	$(PYTHON) $(POLICY_SOURCE) --tree $(T) --run $(POLICY_RUN) measure
+special-policy-summary:
+	$(PYTHON) $(POLICY_SOURCE) --tree $(T) --run $(POLICY_RUN) summarize
+
 # A fresh verifier census reuses the existing lowered corpus. Only Native and
 # changed native BTF bindings can precede it; the units target is never run.
 .PHONY: verified-census
@@ -330,3 +345,8 @@ percpu-candidate: tools
 .PHONY: percpu-bodies
 percpu-bodies:
 	$(PYTHON) tools/aot/compare_bodies.py $(IN)/native.vmlinux $(IN)/aot.vmlinux $(IN)/feature-bits.tsv --out $(RAW)/percpu-body-comparison
+
+# Read only the retained pre-rebuild catalog; this does not discover the new image.
+.PHONY: components-history-report
+components-history-report:
+	$(PYTHON) experiments/usecases/component-composition/report.py --catalog $(IN)/components/catalog.json.gz --out $(RAW)/component-history-221

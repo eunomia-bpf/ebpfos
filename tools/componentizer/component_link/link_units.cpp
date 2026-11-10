@@ -31,6 +31,8 @@
 #include <optional>
 #include <set>
 #include <tuple>
+#include <chrono>
+#include <sys/resource.h>
 using namespace llvm;
 using namespace llvm::object;
 using namespace ebpfos::component_link;
@@ -143,6 +145,14 @@ static bool nativeRead(ObjectFile &image,uint64_t address,void *out,uint64_t siz
 #include "../operations_tables.cpp"
 #include "minimal_components.h"
 int main(int argc,char **argv) {
+ struct ResourceProfile {
+  std::chrono::steady_clock::time_point start=std::chrono::steady_clock::now();
+  ~ResourceProfile() {
+   rusage usage{};getrusage(RUSAGE_SELF,&usage);
+   errs()<<"COMPONENT_PROFILE wall_seconds="<<std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count()
+    <<" max_rss_kib="<<usage.ru_maxrss<<char(10);
+  }
+ } resourceProfile;
  if(argc<3){errs()<<"usage: link-units SOURCE.bc VMLINUX [INLINE_REMARKS.yaml ...] [--inline-input REMARKS.yaml INPUT.bc ...] [--source-module INPUT.bc ...] [--inline-inputs NATIVE_LINK_JSON] [--entry-image LINKED_AOT_ELF] [--native-symbols CALLABLE_NAMES] [--task-view] [--per-view-change MEMBER ...]\n";return 2;}
  std::vector<std::string> recordPaths,sourceModules;std::string entryImage,nativeSymbolsPath,inlineInputs;
  std::map<std::string,std::vector<std::string>> recordInputs;

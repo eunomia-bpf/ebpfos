@@ -38,7 +38,7 @@ than a second source of module ownership.
 | Compile proposed C against the current configured build and shared unit make rules | [runtime/link/source_proposal.py](../runtime/link/source_proposal.py); reuses the producer compiler, stage recipes and provider units; accepts proposed C or compiler-transformed bitcode; proposed members supply private imports, private-register callees stay with their source callers, and discovered targets select publication roots. |
 | Package source components for loading | [runtime/link/image.py](../runtime/link/image.py) |
 | Share compiler commands and backend outcomes | [runtime/link/pipeline.py](../runtime/link/pipeline.py) |
-| Stream component counts and retain one image-derived filesystem closure, then prepare original/unrolled versions from retained units | [prepare.py](../experiments/usecases/component-composition/prepare.py); uses the reader's selected complete catalog, shared compiler and ELF reader, without hand-selected member names; the reader writes scalar component/count CSVs directly and streams the selected catalog into gzip. |
+| Stream component counts and retain one image-derived filesystem closure, prepare original/unrolled versions, and classify retained historical barriers | [prepare.py](../experiments/usecases/component-composition/prepare.py); uses the reader's selected complete catalog, shared compiler and ELF reader, without hand-selected member names; the reader writes scalar component/count CSVs directly and streams the selected catalog into gzip; [report.py](../experiments/usecases/component-composition/report.py) uses jq streaming events for historical reason/subsystem diagnostics. |
 | Run a prepared filesystem closure over one continuing unmodified reader; retain publication/rollback, object snapshots and untimed execution observations | [run.py](../experiments/usecases/component-composition/run.py); incomplete evidence remains explicit in its output. |
 | Open component versions and publish entry links | [runtime/link/component_version.py](../runtime/link/component_version.py) |
 | Prepare source layout updates | [runtime/link/layout_update.py](../runtime/link/layout_update.py) |
@@ -116,7 +116,7 @@ from source compilation to native-section replacement.
 
 | Module | Path | Responsibility |
 |---|---|---|
-| AOT configuration and native builds | `tools/aot/tree.mk`, `tree.py`, `rung.py`, `build.py` | Reuse config and Native products by kernel/config/compiler inputs across requests; build from the read-only kernel-tree export in `store/kernel/`; normalize source/build debug roots and build timestamps; serialize links in the shared Kbuild folder; retain matching Native/source inputs. |
+| AOT configuration, stock baselines and native builds | `tools/aot/tree.mk`, `tree.py`, `rung.py`, `build.py` | Reuse config and Native products by kernel/config/compiler inputs across requests; build from the read-only kernel-tree export in `store/kernel/`; normalize source/build debug roots and build timestamps; serialize links in the shared Kbuild folder; retain matching Native/source inputs. |
 | AOT image link | `tools/aot/link.py`, `ld.py`, `place_sections.py`, `native_sections.py` | Substitute emitted function sections through the ordinary kernel image link. |
 | AOT compiler support | Remaining `tools/aot/` passes and utilities | Prepare constants, function sections, patch/unwind records and import diagnostics. |
 | AOT export runtime | `runtime/aot/` | Build-time loader/JIT export, runtime capture and native execution controls. |

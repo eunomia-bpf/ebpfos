@@ -77,8 +77,8 @@ class Components:
                 selection = work/'selection'
                 selection.mkdir(exist_ok=True)
                 path = selection/'catalog.json.gz'
-                with subprocess.Popen(['/usr/bin/time', '-v', '-o', str(work/'discovery-resource.txt'),
-                                       *command], stdout=subprocess.PIPE) as process:
+                with (work/'discovery-resource.txt').open('wb') as diagnostics, subprocess.Popen(
+                        command, stdout=subprocess.PIPE, stderr=diagnostics) as process:
                     with path.open('wb') as raw, gzip.GzipFile(filename='', mode='wb', fileobj=raw, mtime=0) as output:
                         shutil.copyfileobj(process.stdout, output, length=1024*1024)
                     process.stdout.close()

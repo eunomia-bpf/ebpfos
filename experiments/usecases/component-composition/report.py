@@ -1,0 +1,124 @@
+"""Stream a retained catalog into historical reason/subsystem diagnostics."""
+import argparse
+from collections import Counter, defaultdict
+import csv
+import json
+from pathlib import Path
+import resource
+import subprocess
+import time
+
+# jq's upstream streaming parser skips the enormous repeated ownership arrays.
+# Keep only the image facts needed to classify holders and their entry barriers.
+FILTER = '''select(length == 2) | select(
+ (.[0][0] == "components" and (
+   (.[0]|length) == 3 and (.[0][2] | IN("id","kind","root_function","replaceable","boot_only","inline_ranges_complete")) or
+   (.[0]|length) == 4 and (.[0][2] | IN("entry_points","unbound_entries","native_only_holders")))) or
+ (.[0][0] == "functions" and (.[0]|length) == 3 and (.[0][2] | IN("function","file"))) or
+ (.[0][0] == "entries" and (.[0]|length) == 3 and (.[0][2] | IN("symbol","entry_kind","syscall_slot"))))'''
+
+REASONS = ('boot_only', 'incomplete_inline_coverage', 'unbound_entries', 'native_only_holders', 'no_entry_points')
+SUBSYSTEMS = ('file_systems', 'network', 'drivers', 'scheduler', 'system_calls', 'mixed', 'other', 'unknown')
+
+
+def reasons(row):
+    return [name for name, present in (
+        ('boot_only', row.get('boot_only', False)),
+        ('incomplete_inline_coverage', not row.get('inline_ranges_complete', False)),
+        ('unbound_entries', bool(row.get('unbound_entries'))),
+        ('native_only_holders', bool(row.get('native_only_holders'))),
+        ('no_entry_points', not row.get('entry_points'))) if present]
+
+
+def report(catalog, out):
+    out.mkdir(parents=True, exist_ok=True)
+    started = time.monotonic()
+    data = {name: defaultdict(dict) for name in ('components', 'functions', 'entries')}
+    with subprocess.Popen(['gzip', '-dc', str(catalog)], stdout=subprocess.PIPE) as decompressor:
+        with subprocess.Popen(['jq', '--stream', '-c', FILTER], stdin=decompressor.stdout,
+                              stdout=subprocess.PIPE, text=True) as parser:
+            decompressor.stdout.close()
+            for line in parser.stdout:
+                path, value = json.loads(line)
+                row = data[path[0]][path[1]]
+                if len(path) == 3:
+                    row[path[2]] = value
+                else:
+                    row.setdefault(path[2], set()).add(value)
+            if parser.wait():
+                raise RuntimeError('jq streaming catalog read failed')
+        if decompressor.wait():
+            raise RuntimeError('catalog decompression failed')
+    functions = {r['function']: r.get('file', '') for r in data['functions'].values()}
+    native_kinds = {r['symbol']: r['entry_kind'] for r in data['entries'].values()}
+    syscall_roots = {r['symbol'] for r in data['entries'].values() if 'syscall_slot' in r}
+    for row in data['components'].values():
+        if row.get('id') == 'operations:sys_call_table':
+            syscall_roots.update(row.get('entry_points', ()))
+
+    def classify(row):
+        roots = {row['root_function']} if 'root_function' in row else row.get('entry_points', set())
+        if row.get('id') == 'operations:sys_call_table' or roots & syscall_roots:
+            return 'system_calls'
+        groups = set()
+        for root in roots:
+            file = '/'+functions.get(root, '').replace(chr(92), '/')
+            if file == '/':
+                groups.add('unknown')
+            else:
+                groups.add(next((name for path, name in (
+                    ('/fs/', 'file_systems'), ('/net/', 'network'), ('/drivers/', 'drivers'),
+                    ('/kernel/sched/', 'scheduler')) if path in file), 'other'))
+        return next(iter(groups)) if len(groups) == 1 else 'mixed' if groups else 'unknown'
+
+    totals = {name: Counter() for name in SUBSYSTEMS}
+    combinations = Counter()
+    binding_kinds = Counter()
+    details = []
+    for row in data['components'].values():
+        subsystem = classify(row)
+        totals[subsystem]['components'] += 1
+        eligible = row.get('replaceable', False)
+        totals[subsystem]['eligible' if eligible else 'ineligible'] += 1
+        blocked = reasons(row) if not eligible else []
+        for reason in blocked:
+            totals[subsystem][reason] += 1
+        if not eligible:
+            combinations[subsystem, '+'.join(blocked) or 'unexplained'] += 1
+            for kind in {native_kinds.get(name, 'no_native_entry_record') for name in row.get('unbound_entries', ())}:
+                binding_kinds[subsystem, kind] += 1
+        details.append(dict(id=row['id'], subsystem=subsystem, eligible=eligible, reasons='+'.join(blocked)))
+
+    def write(name, fields, rows):
+        with (out/name).open('w', newline='') as stream:
+            writer = csv.DictWriter(stream, fields, lineterminator=chr(10))
+            writer.writeheader()
+            writer.writerows(rows)
+    write('subsystems.csv', ['subsystem', 'components', 'eligible', 'ineligible', *REASONS],
+          [dict(subsystem=name, **{key: totals[name][key] for key in ('components', 'eligible', 'ineligible', *REASONS)}) for name in SUBSYSTEMS])
+    write('reason-combinations.csv', ['subsystem', 'reasons', 'components'],
+          [dict(subsystem=s, reasons=r, components=n) for (s, r), n in sorted(combinations.items())])
+    write('unbound-entry-kinds.csv', ['subsystem', 'entry_kind', 'components'],
+          [dict(subsystem=s, entry_kind=k, components=n) for (s, k), n in sorted(binding_kinds.items())])
+    write('component-reasons.csv', ['id', 'subsystem', 'eligible', 'reasons'], details)
+    profile = dict(wall_seconds=time.monotonic()-started,
+        self_peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
+        child_peak_rss_kib=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,
+        compressed_input_bytes=catalog.stat().st_size, image='pre-job-224 isolation image',
+        reader_revision='be21fcdf44ab2b87932b638da661b72f8ac157fb',
+        kernel='882409f4309717d8ea96c0d3d4b3daa3a0eadd1c',
+        scope='Historical global diagnostics, not the rebuilt image. Reasons overlap; combinations and subsystem rows partition components. Subsystem uses holder root or table methods; actual syscall-table membership takes precedence. Other, mixed and unknown remain explicit.')
+    (out/'profile.json').write_text(json.dumps(profile, indent=2)+chr(10))
+    print(json.dumps(dict(profile=profile, totals={s: dict(v) for s, v in totals.items()})), flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--catalog', type=Path, required=True)
+    parser.add_argument('--out', type=Path, required=True)
+    args = parser.parse_args()
+    report(args.catalog, args.out)
+
+
+if __name__ == '__main__':
+    main()

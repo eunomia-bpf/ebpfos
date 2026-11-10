@@ -283,7 +283,15 @@ whole-image catalog in Python. Selection remains source ownership, then a
 file-operations holder, larger membership, entry count and image identity;
 all closures still contribute to the reported counts. Existing focused
 ELF/IR controls compare the compact report and selected closure against the
-complete catalog. Each new reader invocation records GNU time's elapsed time
-and maximum RSS in discovery-resource.txt. The next full-image run must fit
+complete catalog. Each new reader invocation records its monotonic elapsed time
+and POSIX getrusage maximum RSS in discovery-resource.txt. The next full-image run must fit
 well below half the node's 61 GB; resource observations remain diagnostics,
 and add no compiler, verifier or runtime admission rule.
+
+The coordinator later confirmed that job 221 was intentionally stopped after
+81 minutes of discovery to release the tree. Its input image was the old
+isolation configuration, before rebuild job 224. The 12,402/325 counts above
+are therefore historical diagnostics for that image, not coverage of the
+rebuilt image or evidence for the paper's current claim. GNU time was absent
+in the Workspace; the existing focused run 225 failed before compact reporting.
+The reader now records its own POSIX maximum RSS and monotonic wall time.
