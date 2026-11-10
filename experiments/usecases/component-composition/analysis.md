@@ -807,3 +807,38 @@ boot. `mas_prev_setup` and `update_deadline` are the two new ones relative to
 the six-component run, and `get_data` shows the witness attributing the
 *image* body to the right cgroup while the left cgroup ran the changed body —
 the two compositions differ in the same boot, measured rather than assumed.
+
+### Paired measurement at nineteen components (scoped-19-paired)
+
+The same boot, the same workload, one plain window (24.05 s) and 17 published
+windows (measured 24–25 s each), so the comparison is within one boot and one
+image:
+
+| window set | median rounds/s | ratio to plain |
+|---|---:|---:|
+| plain (one window, both sides) | 264.8 | — |
+| cgroup running a changed body (17 phases) | 251.8 | **0.951** |
+| other cgroup in the same windows (17 phases) | 264.4 | **0.998** |
+
+Two numbers, and the second is the decisive one for the claim: a peer running
+a different composition in the same boot loses **0.2%** against the plain
+window, i.e. nothing measurable. The composed side's 4.9% is again an
+observation rather than an attribution — the published windows are longer
+than the plain one, and three of the changed bodies are scheduler run-queue
+state.
+
+Applications kept PIDs 84/85 and advanced 5 → **139,838 / 139,740** rounds.
+
+The trend across scales, all measured in one image:
+
+| components per side | plain rounds/s | composed side | untouched side |
+|---|---:|---:|---:|
+| 4 (scoped-paired-1) | 273.1 | 0.935 | 0.985 |
+| 6 (scoped-six-1) | 125.9 | 0.938 | 0.990 |
+| 19 (scoped-19-paired) | 264.8 | 0.951 | **0.998** |
+
+Every run agrees on the direction and, more importantly, on the untouched
+side staying within the plain window's own spread. The composed side's cost
+does not grow with the number of components, which is what the design predicts
+for entry replacement: each version is one more link, not one more
+indirection on a call path.
