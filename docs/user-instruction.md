@@ -1831,3 +1831,11 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-11 22:21Z (after the half-hour report; the coordinator dropped the half-hour check and keeps the hourly one): "之后每小时检查啊"
 
 - 2026-11-11 22:49Z (after the hourly report naming CORE as the assistant lane and COMPOSE-W and REVIEW as contributor lanes): "用 contributor??? 不要 assistant subagent 对吧"
+
+- 2026-11-11 23:07Z (on the Workspace lanes; the coordinator moved development to contributor lanes with local-large): "6 小时审核 可以是 assistant. 开发让 contributor 做"
+
+- 2026-11-11 23:07Z: "每一个 workspace 一个 contributor 在里面跑, 持续推进. local large"
+
+- 2026-11-11 23:07Z: "通知一下, audit 的提示词不允许改变吧? 只是不要启动 subagent"
+
+- 2026-11-11 23:07Z (quoting the coordinator's first plan to run the fixed audit prompt as a desktop scheduled task; the audit now runs inside the phobos-vt Workspace with the prompt unchanged, and the kprog and ModelOS sessions were told): "eBPFOS 的固定提示词是按在这台 Windows 机器上运行写的,要逐字节不改就必须在本机执行,因此我改用桌面应用的定时任务,每 6 小时起一个全新会话 这个能不能通知大家都放进 workspace 里面执行? 你看看?"
