@@ -47,7 +47,14 @@ class JitObservation:
      if not reply or reply[0] not in 'ml':raise RuntimeError('target description unavailable: '+reply)
      parts.append(reply[1:]);offset+=len(reply[1:].encode())
      if reply[0]=='l':break
-    return ElementTree.fromstring(''.join(parts))
+    text=''.join(parts)
+    # QEMU's annex uses 'xi:' and 'x:' prefixes on its own attributes. A
+    # namespace-aware parse needs them declared, and the annex is delivered
+    # without a root declaration, so declare them here.
+    if 'xmlns:xi' not in text:
+     text=text.replace('<target', '<target xmlns:xi="http://www.w3.org/2001/XInclude"'
+                       ' xmlns:x="urn:qemu"', 1)
+    return ElementTree.fromstring(text)
    def visit(element):
     nonlocal number
     tag=element.tag.rsplit('}',1)[-1]
