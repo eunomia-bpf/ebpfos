@@ -74,7 +74,15 @@ class JitObservation:
   row['current_task_slot']=slot
   reply=self.request(f'm{slot:x},8');row['current_task_reply']=reply
   task=int.from_bytes(bytes.fromhex(reply),'little');row['observed_task']=task
-  row['task_matches_application']=task==context['expected_task']
+  if 'expected_task' in context:
+   row['task_matches_application']=task==context['expected_task']
+  # The task's own name says what context ran the version: the application's
+  # name for a direct call, or a worker's name (`kworker/…`, `rcu_gp`) when
+  # deferred work executed it. The offset is the image BTF's task_struct.comm.
+  if 'comm_offset' in context:
+   row['comm_reply']=self.request(f'm{task+context["comm_offset"]:x},16')
+   raw=bytes.fromhex(row['comm_reply'])
+   row['task_comm']=raw.split(b'\0',1)[0].decode(errors='replace')
  def save(self):
   (self.out/'witness.json').write_text(json.dumps(self.rows,indent=2))
  def begin(self,fields):

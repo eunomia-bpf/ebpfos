@@ -113,6 +113,22 @@ right=${pids##* }
 '''
 
 
+
+def current_task_offset(tree):
+    """The image's per-CPU `current_task` offset, from the tree's own layout.
+
+    The witness reads `current_task` from the stopped CPU's GS base, so it
+    needs this one number. The tree's `inputs/percpu-layout.tsv`, generated
+    from this image, carries the per-CPU offset of each per-CPU symbol.
+    """
+    layout = tree/'inputs/percpu-layout.tsv'
+    for line in layout.read_text().splitlines():
+        fields = line.split('\t')
+        if fields and fields[0] == 'current_task':
+            return int(fields[1])
+    raise SystemExit(f'{layout} records no current_task offset')
+
+
 def round_phases(index, components, combined):
     """The phases one round runs, in order: plain, then each side."""
     if combined:
@@ -209,6 +225,14 @@ set +e
                 # does not depend on timestamps.
                 script += (f'/compose-state defer /output/deferred-{phase} 3 '
                            f'> /output/state-defer-{phase} 2>&1 &\n')
+                # The application-side pause: a getpid(2) loop in this
+                # cgroup runs from just before the link until the loader
+                # has finished, so its longest gap is the switch as the
+                # application itself felt it.
+                # `$$` is the shell that execs the probe, so the pid written
+                # into cgroup.procs is the probe's own after the exec.
+                script += (f'$bb sh -c "echo \\$\\$ > /sys/fs/cgroup/{side}/cgroup.procs; '
+                           f'/compose-state pause 4" > /output/state-pause-{phase} 2>&1 &\n')
                 script += (f'/image-link --result /output/{phase}.transaction.json '
                            f'--jit-metadata {keep}--cgroup /sys/fs/cgroup/{side} '
                            f'{plan} -- $bb sh /w.sh {phase} '
@@ -378,7 +402,8 @@ def analyze(out, rounds, pair, components, combined=False):
         # The delayed probe waits outside every loader reference, so its
         # answer distinguishes a live reference from a released id.
         # The guest's own query after the wait: a released id is absent.
-        for line in (read('reclaim-'+row['phase']) or '').splitlines():
+        reclaim_text = read('reclaim-'+row['phase']) or ''
+        for line in reclaim_text.splitlines():
             match = re.search(r'reclaim program (\d+) present (\d+) errno (\d+) after (\d+) s',
                               line)
             if match:
@@ -386,6 +411,16 @@ def analyze(out, rounds, pair, components, combined=False):
                                        present=match.group(2) == '1',
                                        errno=int(match.group(3)),
                                        waited_s=int(match.group(4)), delayed=True))
+        # The memory side of the same retirement: the BPF and module areas
+        # the probe saw before the grace period, and how many bytes were gone
+        # after it and the deferred free.
+        before = re.search(r'reclaim vmalloc_before (\d+)', reclaim_text)
+        returned = re.search(r'reclaim vmalloc_returned (-?\d+)', reclaim_text)
+        if before:
+            references.append(dict(vmalloc_before=int(before.group(1)),
+                                   vmalloc_returned=(int(returned.group(1))
+                                                     if returned else None),
+                                   delayed=True))
     versions = {}
     for row in rows:
         transaction = json.loads(read(row['phase']+'.transaction.json') or '{}')
@@ -459,6 +494,14 @@ def analyze(out, rounds, pair, components, combined=False):
                 events=(re.search(r'defer events (\d+)', text) or [None, None])[1],
                 result=(re.search(r'defer res (-?\d+)', text) or [None, None])[1],
                 fallback='defer fallback pwrite' in text))(read('state-defer-' + row['phase']) or '')),
+            # The application-side pause: the getpid(2) loop's own longest
+            # gap across the switch, with the distribution beside it.
+            pause=dict((lambda text: dict(
+                samples=(re.search(r'pause samples (\d+)', text) or [None, None])[1],
+                max_ns=(re.search(r'max_ns (\d+)', text) or [None, None])[1],
+                mean_ns=(re.search(r'mean_ns (\d+)', text) or [None, None])[1],
+                over_1ms=(re.search(r'over_1ms (\d+)', text) or [None, None])[1],
+                looped='pause-loop-end' in text))(read('state-pause-' + row['phase']) or '')),
             split=dict(
                 joined='child-joined' in (read('state-split-' + row['phase']) or ''),
                 received='child-received' in (read('state-split-' + row['phase']) or ''),
@@ -546,6 +589,17 @@ def main():
     (out/'launch.sh').write_text(script)
     (out/'pair.json').write_text(args.pair.read_text())
     observer = JitObservation(out/'gdb', out) if args.witness else None
+    if observer is not None:
+        # The image's own `current_task` percpu offset and its BTF's
+        # task_struct.comm offset: with both, the witness says which task
+        # executed the version, so a deferred context (a worker or RCU
+        # thread) is distinguishable from the application itself.
+        from tools.aot.tasks import struct_members
+        observer.task_context = dict(
+            percpu_offset=current_task_offset(tree),
+            comm_offset=struct_members(
+                tree/'inputs/native.vmlinux',
+                dict(task_struct=['comm']))['task_struct.comm'])
     buffer, active = b'', ''
     def serial(process, data):
         nonlocal buffer, active

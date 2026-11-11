@@ -28,15 +28,20 @@
  *            observation, and it is a separate process so nothing it holds
  *            keeps the program alive.
  *
- *   defer  queue kernel work (an AIO write, a POSIX timer, a pipe write the
- *          softirq completes) in one process, then let the publisher switch
- *          the composition and wait for the work to finish. What the deferred
- *          work observes is a fact recorded by the kernel's own completion
- *          path, not an attribution from timestamps.
+ *   defer  queue kernel work (an AIO write) in one process, then let the
+ *          publisher switch the composition and wait for the work to finish.
+ *          What the deferred work observes is a fact recorded by the kernel's
+ *          own completion path, not an attribution from timestamps.
+ *
+ *   pause  run a loop of getpid(2) as an application would, recording each
+ *          call's latency, and report the longest gap. The publisher switches
+ *          the composition while the loop runs, so the maximum is an
+ *          application-side measure of the switch pause: the loop's own view
+ *          of the moment the kernel changed, not the loader's control time.
  *
  * usage: compose-state pass PATH | compose-state block |
  *        compose-state split PATH GROUP | compose-state reclaim DELAY ID... |
- *        compose-state defer SECONDS
+ *        compose-state defer PATH SECONDS | compose-state pause SECONDS
  */
 #define _GNU_SOURCE
 #include <errno.h>
@@ -309,12 +314,49 @@ static int program_fd(unsigned id)
 	return (int)syscall(__NR_bpf, BPF_PROG_GET_FD_BY_ID, &attr, sizeof(attr));
 }
 
+/* A retired program's JIT image and its auxiliary allocations live in
+ * vmalloc areas, and /proc/vmallocinfo lists every live one with its size
+ * and caller. Counting only the areas a BPF or module allocation names makes
+ * the figure the memory the retirement actually returned, rather than the
+ * machine's whole vmalloc total, which other work moves at the same time. */
+static int bpf_area(const char *line)
+{
+	return strstr(line, "bpf_jit") || strstr(line, "_module_alloc") ||
+	       strstr(line, "bpf_prog") || strstr(line, "bpf_jit_binary");
+}
+
+static unsigned long long bpf_vmalloc_bytes(void)
+{
+	char line[512];
+	unsigned long long total = 0;
+	FILE *file = fopen("/proc/vmallocinfo", "r");
+
+	if (!file)
+		return 0;
+	while (fgets(line, sizeof(line), file)) {
+		/* Each line begins "0xSTART-0xEND SIZE caller+0xoff/0xlen ...". */
+		char *dash = strchr(line, '-');
+		unsigned long long size = 0;
+
+		if (!dash || !bpf_area(line))
+			continue;
+		if (sscanf(dash + 1, "%*x %llu", &size) == 1)
+			total += size;
+	}
+	fclose(file);
+	return total;
+}
+
 static int reclaim(int argc, char **argv)
 {
 	unsigned delay = (unsigned)strtoul(argv[2], NULL, 10);
+	unsigned long long before, after;
 	int i;
 
 	step("reclaim-waiting");
+	before = bpf_vmalloc_bytes();
+	printf("reclaim vmalloc_before %llu\n", before);
+	fflush(stdout);
 	sleep(delay);
 	for (i = 3; i < argc; ++i) {
 		unsigned id = (unsigned)strtoul(argv[i], NULL, 10);
@@ -327,6 +369,13 @@ static int reclaim(int argc, char **argv)
 		       id, fd >= 0, error, delay);
 		fflush(stdout);
 	}
+	/* A second grace period: the first one retired the program after the
+	 * detach, this one lets the deferred free run so the areas are gone. */
+	sleep(3);
+	after = bpf_vmalloc_bytes();
+	printf("reclaim vmalloc_after %llu vmalloc_returned %lld\n", after,
+	       (long long)before - (long long)after);
+	fflush(stdout);
 	step("reclaim-done");
 	return 0;
 }
@@ -389,6 +438,79 @@ static int defer(const char *path, unsigned seconds)
 	close(fd);
 	return got > 0 ? 0 : 3;
 }
+
+/* The application's own view of the switch: a loop of the cheapest syscall
+ * an application issues. Each call's latency is measured, so the longest gap
+ * is the pause the switch produced as this process felt it. The distribution
+ * is reported too, because one outlier on a shared host is not a pause. */
+static int pause_loop(unsigned seconds)
+{
+	unsigned long long start = now_ns(), limit = seconds * 1000000000ull;
+	unsigned long long longest = 0, total = 0, samples = 0;
+	unsigned long long p99 = 0, buckets[8] = {0};
+	unsigned long long *latencies;
+	unsigned long long elapsed;
+	size_t at = 0, cap = 1 << 20;
+	unsigned long long begin, delta;
+
+	latencies = calloc(cap, sizeof(*latencies));
+	if (!latencies) {
+		perror("calloc");
+		return 1;
+	}
+	step("pause-loop-start");
+	while ((elapsed = now_ns() - start) < limit) {
+		begin = now_ns();
+		(void)getpid();
+		delta = now_ns() - begin;
+		total += delta;
+		++samples;
+		if (delta > longest)
+			longest = delta;
+		if (delta < 1000)
+			++buckets[0];
+		else if (delta < 10000)
+			++buckets[1];
+		else if (delta < 100000)
+			++buckets[2];
+		else if (delta < 1000000)
+			++buckets[3];
+		else if (delta < 10000000)
+			++buckets[4];
+		else
+			++buckets[5];
+		if (at < cap)
+			latencies[at++] = delta;
+	}
+	step("pause-loop-end");
+	/* The 99th percentile without a sort of the whole array: count how many
+	 * samples are at or below each candidate from the buckets' own edges.
+	 * With one million samples the coarse figure is enough to say whether
+	 * the maximum is an isolated outlier. */
+	{
+		unsigned long long edges[6] = {1000, 10000, 100000, 1000000,
+					       10000000, ~0ull};
+		unsigned long long cumulative = 0;
+		size_t i;
+
+		for (i = 0; i < 6; ++i) {
+			cumulative += buckets[i];
+			if (cumulative * 100 >= samples * 99) {
+				p99 = edges[i];
+				break;
+			}
+		}
+	}
+	printf("pause samples %llu mean_ns %llu max_ns %llu p99_under_ns %llu "
+	       "over_100us %llu over_1ms %llu over_10ms %llu elapsed_ns %llu\n",
+	       samples, samples ? total / samples : 0, longest, p99,
+	       buckets[2] + buckets[3] + buckets[4] + buckets[5],
+	       buckets[3] + buckets[4] + buckets[5],
+	       buckets[4] + buckets[5], now_ns() - start);
+	fflush(stdout);
+	free(latencies);
+	return 0;
+}
 int main(int argc, char **argv)
 {
 	if (argc >= 4 && !strcmp(argv[1], "reclaim"))
@@ -397,6 +519,8 @@ int main(int argc, char **argv)
 		return split(argv[2], argv[3]);
 	if (argc == 4 && !strcmp(argv[1], "defer"))
 		return defer(argv[2], (unsigned)strtoul(argv[3], NULL, 10));
+	if (argc == 3 && !strcmp(argv[1], "pause"))
+		return pause_loop((unsigned)strtoul(argv[2], NULL, 10));
 	if (argc == 3 && !strcmp(argv[1], "pass"))
 		return pass(argv[2]);
 	if (argc == 2 && !strcmp(argv[1], "block"))
