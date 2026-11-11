@@ -53,18 +53,22 @@ def main():
     parser.add_argument('--binary', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--jobs', type=int, default=0, help='0 uses the pool default')
-    parser.add_argument('--serial', type=int, default=1)
+    parser.add_argument('--serial', type=int, default=1, help='0 skips the serial run; --reference then names the catalog to compare with')
+    parser.add_argument('--reference', type=Path, help='an earlier catalog folder (components, components-view) to compare with')
     args = parser.parse_args()
     tree, out = args.tree.resolve(), args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     jobs = args.jobs or (os.cpu_count() or 1)
-    runs = [run(args.binary, tree, out/'serial', args.serial),
-            run(args.binary, tree, out/'parallel', jobs)]
+    reference = args.reference.resolve() if args.reference else out/'serial'
+    runs = ([run(args.binary, tree, out/'serial', args.serial)] if args.serial else [])
+    runs.append(run(args.binary, tree, out/'parallel', jobs))
     compared = {}
     for scope in ('components', 'components-view'):
         for name in ('components.csv', 'coverage.csv', 'function-sources.csv',
                      'selection/catalog.json.gz'):
-            one, two = out/'serial'/scope/name, out/'parallel'/scope/name
+            one, two = reference/scope/name, out/'parallel'/scope/name
+            if args.reference and not one.is_file():
+                continue  # the reference run kept no such artifact
             compared[f'{scope}/{name}'] = dict(
                 present=one.is_file() and two.is_file(),
                 identical=(one.read_bytes() == two.read_bytes()
@@ -73,8 +77,8 @@ def main():
                   identical=all(row['identical'] for row in compared.values()))
     (out/'control.json').write_text(json.dumps(result, indent=2)+chr(10))
     print(json.dumps(dict(identical=result['identical'],
-                          serial=[runs[0]['wall_seconds'], runs[0]['cpu_seconds'],
-                                  runs[0]['max_rss_kib']],
+                          serial=([runs[0]['wall_seconds'], runs[0]['cpu_seconds'],
+                                   runs[0]['max_rss_kib']] if args.serial else None),
                           parallel=[runs[1]['wall_seconds'], runs[1]['cpu_seconds'],
                                     runs[1]['max_rss_kib']],
                           differing=[name for name, row in compared.items()
