@@ -1274,3 +1274,12 @@ its prefixes declared, the plain description is requested, and a register the
 description does not list now raises with its name instead of being read as
 register 0. Until a run lands with both fixes, the witness states which
 program executed a version but not which task did.
+
+The same four measurements reproduce in a second, independent boot
+(`scoped-pool-v4`): **21 of 54 phases publish**, both applications keep their
+PIDs in all 54, **54 of 54** complete the AIO write and fire the timer,
+**21 of 21** published phases return 24,576 bytes with the id absent, and the
+pause is **8.35 ms** published against **0.274 ms** plain. The pause figure
+moves between boots (12.01 and 8.35 ms) because it is a worst-case on a
+shared host; the baseline is what makes it a switch measurement, and the
+baseline is 0.27–0.61 ms.
