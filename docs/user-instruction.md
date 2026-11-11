@@ -1813,3 +1813,7 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-11 01:24Z (on the plan to relax the "incomplete inline coverage" eligibility flag): "放宽\"内联覆盖不完整\"这个合格标志 还有额外的 check?"
 
 - 2026-11-11 01:39Z (after the inline-coverage eligibility condition turned out to be an extra check): "还有别的类似的额外 check 吗? 都查一遍"
+
+- 2026-11-11 02:44Z (on the hourly report line about the isolation configuration gaining epoll, eventfd, signalfd, timerfd, POSIX timers, AIO, fadvise/madvise, file locking and proc sysctl): "啥意思? 详细解释一下"
+
+- 2026-11-11 02:44Z: "我们现在完整的设计方案是什么? 也要讲讲"
