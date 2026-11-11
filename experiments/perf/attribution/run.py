@@ -36,9 +36,10 @@ LAUNCH = '''exec 2>/output/controller.stderr
 /bin/busybox mkdir -p /tmp /sys/fs/cgroup
 /bin/busybox mount -t tmpfs none /tmp
 /bin/busybox cat /proc/kallsyms > /output/kallsyms
-echo workload-start
+read start _ < /proc/uptime
 {loop}
-echo workload-done
+read end _ < /proc/uptime
+echo "{count} $start $end" > /output/elapsed
 /bin/busybox dmesg > /output/dmesg
 '''
 
@@ -49,15 +50,16 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--image', choices=('native', 'aot'), required=True)
     parser.add_argument('--workload', choices=sorted(LOOPS), required=True)
-    parser.add_argument('--count', type=int, help='loop count (fork 3000000, pread 1500)')
-    parser.add_argument('--samples', type=int, default=3000)
+    parser.add_argument('--count', type=int, help='loop count (fork 300000, pread 300)')
+    parser.add_argument('--samples', type=int, default=400)
     parser.add_argument('--interval', type=float, default=0.1)
-    parser.add_argument('--delay', type=float, default=20)
+    parser.add_argument('--delay', type=float, default=3)
     args = parser.parse_args()
     tree = args.tree.resolve()
     args.out.mkdir(parents=True, exist_ok=True)
     image = tree/'inputs'/(args.image+'.bzImage')
-    launch = LAUNCH.format(loop=LOOPS[args.workload].format(count=args.count or {'fork': 3000000, 'pread': 1500}[args.workload]))
+    count = args.count or {'fork': 300000, 'pread': 300}[args.workload]
+    launch = LAUNCH.format(loop=LOOPS[args.workload].format(count=count), count=count)
     subprocess.run(['bash', '-n'], input=launch, text=True, check=True)
     rips, stop = [], threading.Event()
     with tempfile.TemporaryDirectory(prefix='attribution-', dir='/var/tmp') as control:
@@ -89,7 +91,11 @@ def main():
         writer.writerows(counts.most_common())
     idle = ('native_safe_halt', 'default_idle', 'arch_cpu_idle', 'do_idle', 'default_idle_call', 'acpi_safe_halt')
     busy = Counter({name: n for name, n in counts.items() if name not in idle})
+    elapsed = gzip.decompress((args.out/'run/elapsed.gz').read_bytes()).decode().split()
+    seconds = float(elapsed[2]) - float(elapsed[1])
+    (args.out/'elapsed.txt').write_text('%s iterations in %.2f s: %.2f us each\n' % (elapsed[0], seconds, seconds*1e6/int(elapsed[0])))
     print(json.dumps(dict(image=str(image), workload=args.workload, rips=len(rips), busy=sum(busy.values()),
+                          iterations=int(elapsed[0]), seconds=seconds,
                           top=busy.most_common(15))))
 
 
