@@ -1248,22 +1248,29 @@ retirement the earlier runs only showed as an absent id.
 same cgroup both in the plain (no publication) and the published window, so
 the difference is the switch rather than the machine:
 
-| window | phases | max gap, median | min | max |
-|---|---:|---:|---:|---:|
-| plain, no publication | 54 | **0.61 ms** | 0.61 | 0.61 |
-| published | 54 | **12.01 ms** | 0.86 | 44.77 |
+| window | phases | max gap, median | p90 | max | gaps over 1 ms |
+|---|---:|---:|---:|---:|---:|
+| plain, no publication | 54 | **0.608 ms** | 0.608 | 0.608 | **6 of 25,918,191 samples** |
+| published | 54 | **12.01 ms** | 20.37 | 44.77 | **12,182** |
 
-The plain window's gap is identical in every phase, which is why it is a
+The plain window's maximum is identical in every phase, which is why it is a
 usable baseline: with no publication the same loop on the same cgroup has a
-0.61 ms worst case. The published window adds about **11.4 ms** of worst-case
+0.608 ms worst case and only six samples above 1 ms in 25.9 million. The
+published window has 12,182 samples above 1 ms, so the pause is not the
+host's noise floor: it is the switch. The published window adds about **11.4 ms** of worst-case
 pause as the application itself measured it, and that is a different quantity
 from the loader's 8.1–8.5 ms control-operation duration reported earlier: the
 control time is the loader's, this is what interrupted the application's own
 syscall.
 
 **Attribution.** The witness recorded 12 hardware hits on published program
-addresses. Its task-name attribution is broken in this run by a QEMU target
-description that ElementTree could not parse (`unbound prefix`), so no row
-carries `task_comm`; the prefixes are now declared and the next run records
-which task ran each version, including a worker or RCU thread when the
-completion is deferred.
+addresses. Its task-name attribution failed twice in this run, for two
+separate reasons, and each is now fixed: QEMU's target description carries
+`xi:`/`x:` prefixes with no root declaration, so ElementTree raised
+`unbound prefix`; and with `qSupported:xmlRegisters=i386` the advertised
+register set is shorter, so the `gs_base` lookup resolved to a number whose
+`p` packet is a memory read and QEMU answered `E14`. The annex is parsed with
+its prefixes declared, the plain description is requested, and a register the
+description does not list now raises with its name instead of being read as
+register 0. Until a run lands with both fixes, the witness states which
+program executed a version but not which task did.
