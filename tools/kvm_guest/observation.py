@@ -137,6 +137,14 @@ class JitObservation:
   # virtual address. This image has KASLR off, so the direct map base is the
   # architectural constant __PAGE_OFFSET_BASE_L4; the physical read is the
   # slot minus that base.
+  # A base that is not a direct-map address belongs to a CPU stopped in user
+  # context, where the per-CPU area is not mapped. Say so rather than
+  # subtracting from garbage.
+  if not (self.page_offset_base <= base < (1<<64)):
+   row['gs_base_valid']=False
+   row['gs_base_reply']=hex(base)
+   return
+  row['gs_base_valid']=True
   row['page_offset_base']=hex(self.page_offset_base)
   physical=(slot-self.page_offset_base) & ((1<<64)-1)
   row['current_task_phys']=physical
