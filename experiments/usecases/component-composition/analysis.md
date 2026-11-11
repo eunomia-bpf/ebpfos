@@ -1056,21 +1056,32 @@ Both applications kept PIDs 85 and 86 in **all 54 phases** and advanced to
 **165,811 / 165,543** file rounds. Publication control cost 8.10–8.50 ms and
 detach 27–41 µs, the same range as every earlier run.
 
-**Sixteen components do not publish, and their refusals are of two kinds.**
+**Sixteen components do not publish. Each has one verifier verdict**, and
+they fall into five families:
 
-| cause | components |
+| verdict (verbatim from the load) | components |
 |---|---|
-| `-E2BIG` at load (a body this image's verifier will not take) | `__follow_mount_rcu` |
-| `-EACCES`, `-EINVAL` with a concrete verifier message | `memory_open` (`R4 invalid mem access 'scalar'`), `pipe_poll` (`R8 cannot write into rdonly_untrusted_mem`), `tcp_data_ecn_check`, `bio_add_page`, `insn_get_prefixes`, `fault_in_readable`, `format_decode`, `ktime_get_coarse_real_ts64`, `mas_walk`, `kernfs_name_compare`, `kernfs_name_hash`, `str2hashbuf_signed`, `__ip_local_out`, `cubictcp_acked`, `text_poke_memcpy` |
+| `invalid mem access 'scalar'` / `'mem_or_null'` / `'rdonly_mem_or_null'` | `memory_open`, `kernfs_name_compare`, `str2hashbuf_signed`, `text_poke_memcpy`, `mas_walk` |
+| `BPF program is too large` (32,000,001 insns) or `The sequence of 65537 jumps is too complex` | `kernfs_name_hash`, `__follow_mount_rcu` |
+| `access beyond struct sock` at off 1236 / 1576 | `cubictcp_acked`, `tcp_data_ecn_check` |
+| `infinite loop detected` / `unreachable insn` | `insn_get_prefixes`, `ktime_get_coarse_real_ts64`, `fault_in_readable` |
+| one each: `cannot write into rdonly_untrusted_mem`, `pointer arithmetic on untrusted_ptr_or_null_`, `cannot use helper bpf_unspec#0`, `return value not void or scalar` | `pipe_poll`, `bio_add_page`, `__ip_local_out`, `format_decode` |
+
+Two are layout evidence rather than lowering failures: `access beyond struct
+sock at off 1576` is past this image's 712-byte `struct sock` (its BTF says
+so), i.e. the release body reads a field this image does not have — exactly
+the check the image's headers cannot make for a body that only differs by an
+offset. `kernfs_name_hash`'s 32-million-instruction program is a lowering
+problem, not a selection one.
 
 Each refusal aborts only its own transaction, which is why 11 components
 publish in the same boot as 16 that do not. The driver component
-`memory_open` is the notable one: it is selected and compiled, and the
-verifier refuses it on a read-only-memory access, so the driver class is
-**selected and not yet published**. That is reported as it stands; the class
-appearing in the pool is a selection result, not a publication result.
+`memory_open` is selected and compiled and refused on a `scalar` memory
+access, so the driver class is **selected, not published**; the file-system
+class is in the same position (all five refused). That is reported as it
+stands: for this boot the claim's composition covers network, printk, maple
+tree, RCU and scheduling paths.
 
 This run also fixes the scope of the earlier "17 of 19" figure: it counted
-phases, not components, and 17 phases were 9 components published in both
-cgroups. The per-component form is the honest one and is what the table above
-gives.
+phases, not components, and 17 phases were 9 components published per side.
+The per-component form is the honest one and is what the table above gives.
