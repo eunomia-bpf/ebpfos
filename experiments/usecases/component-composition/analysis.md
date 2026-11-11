@@ -22,7 +22,7 @@ each one is measured; the sections after them give the raw observations.
 | shared descriptor follows | the receiving process's composition, not the object's version | "A shared descriptor under two compositions" |
 | shared-field agreement | 26 of 27 components' two bodies write the same set of fields; `inet_bind2_bucket_init` disagrees on `fastreuse`/`fastreuseport` | "Differential effects, checked where a static check can reach" |
 | application restart or reconnection | none: no phase reopens, no socket changes | every run's snapshots |
-| which task executed a version | 12 hardware hits on published code in one boot; the executing task is named from the kernel's own `current_task`, e.g. `left-c17-0` under `swapper/2`, and a stop with no task set says so | "Attribution: which program, and now which task" |
+| which task executed a version | one of 12 hardware hits resolves: `left-c17-0` under `swapper/2`; the others read zero (no task set at that stop) or a non-task value, and each row records the raw reading | "Attribution: which program, and now which task" |
 | switch pause, application-side | plain window 30.6 µs–0.61 ms worst case; published window 8.35–12.04 ms median, so the switch is what the application feels, not the host's noise floor | "The four measurements in one boot" |
 
 What is **not** established, and is reported as open:
