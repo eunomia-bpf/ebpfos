@@ -742,7 +742,11 @@ int main(int argc,char **argv) {
    if(!next){
     auto error=next.takeError();
     if(error.isA<remarks::EndOfFileError>()){consumeError(std::move(error));break;}
-    errs()<<toString(std::move(error))<<'\n';return 1;
+    // One object the YAML parser cannot re-read does not discard the record:
+    // the inliner's other objects are still evidence, and the failure is
+    // reported against the file rather than aborting the whole discovery.
+    errs()<<"inlining record object skipped: "<<toString(std::move(error))<<'\n';
+    break;
    }
    auto &remark=**next;
    if(remark.RemarkType!=remarks::Type::Passed ||
