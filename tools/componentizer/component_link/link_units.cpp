@@ -888,6 +888,7 @@ int main(int argc,char **argv) {
    if(i!=inlinedInto.end())pending.insert(pending.end(),i->second.begin(),i->second.end());
   }
  }
+stage("unknown-additions",stageClock);
  // Walk caller and inline ownership transitively for substituted return values. A
  // call can survive while its result does not; DWARF then has no inline DIE.
  // Include ancestors conservatively: propagation can pass through a caller
@@ -908,16 +909,19 @@ int main(int argc,char **argv) {
    if(i!=inputInto.end())pending.insert(pending.end(),i->second.begin(),i->second.end());
   }
  }
+stage("result-copies",stageClock);
  for(auto &[key,owners]:additions)copies[key].insert(owners.begin(),owners.end());
  for(auto &[key,owners]:sourceAdditions)copySources[key].insert(owners.begin(),owners.end());
  for(auto &[key,count]:unknownAdditions)unresolved[key]+=count;
  for(auto &[key,count]:recordUnknownAdditions)recordUnresolved[key]+=count;
+stage("additions-merge",stageClock);
  // Transitive additions have been incorporated. Release the duplicate edge
  // sets before constructing the component graph and output records.
  additions.clear();sourceAdditions.clear();unknownAdditions.clear();recordUnknownAdditions.clear();
  inputInto.clear();inlinedInto.clear();inputOrigins.clear();copiedResults.clear();
  inputDeclarations.clear();namedDeclarations.clear();declarations.clear();recordNodes.clear();
  auto assemblySymbols=asm_lifter::readModuleSymbols(module->getModuleInlineAsm());
+stage("release-and-asm",stageClock);
  auto simpleC=[&](const Function &function) {
   if((function.isDeclaration()&&!bodyFacts.count(function.getName().str()))||function.getCallingConv()!=CallingConv::C||function.isVarArg()||
      function.hasFnAttribute(Attribute::Naked))return false;
@@ -1013,7 +1017,9 @@ int main(int argc,char **argv) {
  }
  return entries;
  };
+stage("entries-lambda",stageClock);
  json::Array entries=makeEntries(taskView);
+stage("entries",stageClock);
  json::Array functions;
  std::vector<FunctionOwners> functionOwners;
  std::set<std::string> syscallSources,nativeSyscalls;
