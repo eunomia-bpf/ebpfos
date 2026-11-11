@@ -46,6 +46,7 @@ than a second source of module ownership.
 | Build configured images in the persistent make tree | [tools/aot/tree.mk](../tools/aot/tree.mk), [pipeline_run.sh](../experiments/edit-loop/pipeline_run.sh) |
 | Wall time against busy cores per pipeline stage, from the step sampler | [tools/aot/step_profile.py](../tools/aot/step_profile.py) |
 | Kernel zeroing and fill paths from user space, Native against compiled | [experiments/correctness/widen/run.py](../experiments/correctness/widen/run.py) |
+| The live transaction of the measurement (every entry published through the component entry points, then restored, per export batch) | [experiments/measure/live_transaction.py](../experiments/measure/live_transaction.py) |
 | Build source-matched native and AOT images | [tools/aot/build.py](../tools/aot/build.py) |
 | Replace native sections during the normal image link | [tools/aot/ld.py](../tools/aot/ld.py) |
 | Compare serial, concurrent guests and concurrent in-guest loads on retained rung inputs | [compare.py](../experiments/p-compiler/export-speed/compare.py), [warm.py](../experiments/p-compiler/export-speed/warm.py) |

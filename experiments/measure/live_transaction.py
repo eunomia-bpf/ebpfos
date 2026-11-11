@@ -1,0 +1,138 @@
+"""The live transaction of the measurement command (docs/measurement.md, number 5).
+
+Every prepared entry of the tree's image is loaded and published through the component entry
+points while a workload runs, then restored; the loader's per-function receipt says which
+definitions were published and restored. The image is cut along the export batches (one guest
+each, parallel), and the per-batch receipts are joined into one transaction per arm.
+
+  native  the Native kernel, the workload only (the oracle)
+  runtime the Native kernel, every entry published through the entry link (global scope)
+  aot     the compiled kernel, every entry published through the per-view rule (a cgroup)
+
+The workload output of each arm is compared with the oracle by tools.eval.measure
+(replacement_rows), which also reads the per-function receipts.
+
+usage (run by tools.eval.measure through the config's live command):
+  python3 experiments/measure/live_transaction.py --tree T --raw RAW/live
+"""
+import argparse
+import gzip
+import json
+import shutil
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+from tools.kvm_guest import guest  # noqa: E402
+
+WORKLOAD = '''echo EBPFOS | /bin/busybox cat
+/bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n
+/bin/busybox dd if=/dev/zero bs=4096 count=64 2>/dev/null | /bin/busybox md5sum
+/bin/busybox seq 1 200 | /bin/busybox awk '{s+=$1} END {print s}'
+for i in 1 2 3; do ( : ); done; echo forked
+'''
+ARMS = {'native': ('native', None), 'runtime': ('native', 'entry_link'), 'aot': ('aot', 'kernel_rule')}
+
+
+def launch(mode):
+    link = ''
+    if mode == 'entry_link':
+        link = '/cand/image-link --result /output/transaction.json /cand/image.tsv -- '
+    elif mode == 'kernel_rule':
+        link = '/cand/image-link --result /output/transaction.json --cgroup /sys/fs/cgroup/a /cand/image.tsv -- '
+    return f"""exec 2>/output/controller.stderr
+/bin/busybox ln -s busybox /bin/sh
+/bin/busybox mkdir -p /tmp /sys/fs/cgroup
+/bin/busybox mount -t tmpfs none /tmp
+/bin/busybox mount -t cgroup2 none /sys/fs/cgroup
+/bin/busybox mkdir /sys/fs/cgroup/a
+{link}/bin/sh /workload.sh > /output/during.txt
+echo $? > /output/link.rc
+/bin/busybox dmesg > /output/dmesg
+exit 0
+"""
+
+
+def batches(tree):
+    """(label, image.tsv lines, files) of every export batch."""
+    known = json.loads((tree/'inputs/prepared/export/files.json').read_text())
+    result = []
+    for label in json.loads((tree/'inputs/export/batches.json').read_text()):
+        lines = (tree/'inputs/export'/label/'image.tsv').read_text().splitlines()
+        files = {}
+        for line in lines:
+            fields = line.split('\t')
+            for name in (fields[0], fields[4]):
+                if name != '-':
+                    files[name] = known[name]
+        result.append((label, lines, files))
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--tree', type=Path, required=True)
+    parser.add_argument('--raw', type=Path, required=True)
+    parser.add_argument('--workers', type=int, default=6)
+    args = parser.parse_args()
+    tree, raw = args.tree.resolve(), args.raw.resolve()
+    inputs = tree/'inputs'
+    cut = batches(tree)
+    authority = json.loads((inputs/'prepared/export/files.json').read_text()).get('field-authority.tsv')
+    (raw).mkdir(parents=True, exist_ok=True)
+    (raw/'workload.sh').write_text(WORKLOAD)
+
+    def run(job):
+        arm, label, lines, files = job
+        kernel, mode = ARMS[arm]
+        work = raw/arm/('work-'+label)
+        work.mkdir(parents=True, exist_ok=True)
+        (work/'image.tsv').write_text('\n'.join(lines)+'\n')
+        supplied = {'workload.sh': raw/'workload.sh'}
+        if mode:
+            supplied['cand/image-link'] = tree/'toolchain/llvm-bpf/bin/image-link'
+            supplied['cand/image.tsv'] = work/'image.tsv'
+            for name, path in files.items():
+                supplied['cand/'+name] = path
+            if authority:
+                supplied['cand/field-authority.tsv'] = authority
+        guest(work, raw/arm/label, inputs/(kernel+'.bzImage'), supplied, launch(mode), 'run',
+              memory_mib=4096, timeout_seconds=3600, retire_staging=True)
+        print(arm, label, 'done', flush=True)
+
+    # The oracle needs one guest; each linked arm one per batch.
+    jobs = [('native', cut[0][0], cut[0][1][:1], {})]
+    jobs += [(arm, label, lines, files) for arm in ('runtime', 'aot') for label, lines, files in cut]
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
+        for future in [pool.submit(run, job) for job in jobs]:
+            future.result()
+    # One arm folder as tools.eval.measure reads it: the receipt of every batch joined.
+    first = cut[0][0]
+    for arm in ('native', 'runtime', 'aot'):
+        folder = raw/arm
+        label = first
+        shutil.copyfile(folder/label/'run-command.json.gz', folder/'run-command.json.gz')
+        (folder/'run').mkdir(exist_ok=True)
+        for name in ('launch.rc.gz', 'during.txt.gz'):
+            shutil.copyfile(folder/label/'run'/name, folder/'run'/name)
+        if arm == 'native':
+            continue
+        joined, returncode = None, 0
+        for label, _, _ in cut:
+            receipt = json.loads(gzip.decompress((folder/label/'run/transaction.json.gz').read_bytes()))
+            returncode = returncode or receipt['returncode']
+            if joined is None:
+                joined = receipt
+            else:
+                joined['functions'] += receipt['functions']
+                for key in ('linked_entries', 'restored_entries'):
+                    joined[key] += receipt[key]
+        joined['returncode'] = returncode
+        (folder/'run/transaction.json.gz').write_bytes(gzip.compress(json.dumps(joined).encode()))
+    print('live transaction complete', flush=True)
+
+
+if __name__ == '__main__':
+    main()

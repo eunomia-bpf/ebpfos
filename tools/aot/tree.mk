@@ -377,6 +377,15 @@ boot: aot $(IN)/measurement.json
 	$(PYTHON) -m tools.eval.measure --config $(IN)/measurement.json --out $(T)/measure \
 	  --raw $(RAW)/measure-$$(date -u +%Y%m%dT%H%M%SZ)
 
+# The live transaction (docs/measurement.md, number 5): every entry of the image published
+# through the component entry points while a workload runs, then restored, on the Native
+# kernel (entry link) and the compiled kernel (per-view rule). Needs a measured boot.
+.PHONY: live
+live: boot
+	$(PYTHON) -m tools.aot.tree live-config --tree $(T)
+	$(PYTHON) -m tools.eval.measure --config $(IN)/measurement-live.json --out $(T)/measure \
+	  --raw $(RAW)/measure-live-$$(date -u +%Y%m%dT%H%M%SZ)
+
 # The smallest prefix of A's programs whose image fails B: one link and one
 # boot per step on the current exports, then the whole image again
 # (experiments/edit-loop/boot_bisect.py).

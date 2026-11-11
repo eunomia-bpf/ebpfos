@@ -199,6 +199,18 @@ def recipe(tree, rung, jobs, workload_path=None):
     write_if_changed(inputs/'measurement.json', json.dumps(result, indent=2)+'\n')
 
 
+def live_config(tree):
+    """measurement.json plus the live transaction (experiments/measure/live_transaction.py)."""
+    result = json.loads((tree/'inputs/measurement.json').read_text())
+    outputs = [dict(file='during.txt')]
+    result['live'] = dict(
+        command=[sys.executable, str(ROOT/'experiments/measure/live_transaction.py'),
+                 '--tree', str(tree), '--raw', '{raw}'],
+        native_arm='native', arms=dict(runtime='runtime', aot='aot'),
+        outputs=outputs, runtime_outputs=outputs)
+    write_if_changed(tree/'inputs/measurement-live.json', json.dumps(result, indent=2)+'\n')
+
+
 def config(tree, kernel, rung):
     """The rung's configuration as this tree's kernel.config."""
     from tools.aot.outputs import write_if_changed
@@ -209,7 +221,7 @@ def config(tree, kernel, rung):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('step', choices=['sync', 'roles', 'callable', 'inventory', 'percpu-layout', 'recipe', 'config', 'components'])
+    parser.add_argument('step', choices=['sync', 'roles', 'callable', 'inventory', 'percpu-layout', 'recipe', 'live-config', 'config', 'components'])
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--kernel', type=Path, default=ROOT/'kernel')
     parser.add_argument('--rung', default='01-minimal')
@@ -223,6 +235,8 @@ def main():
         config(tree, args.kernel, args.rung)
     elif args.step == 'recipe':
         recipe(tree, args.rung, args.jobs, args.workload)
+    elif args.step == 'live-config':
+        live_config(tree)
     else:
         {'roles': roles, 'callable': callable_symbols, 'inventory': inventory,
          'percpu-layout': percpu_layout, 'components': components}[args.step](tree)

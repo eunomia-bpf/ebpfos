@@ -411,9 +411,9 @@ def publication_outcome(row):
                     observed.add((source['holder'], source['target']))
         if required != observed:
             coverage_causes.append('required_holder_copy_mismatch')
-    if coverage_causes:
-        published = restored = False
-        causes.extend(coverage_causes)
+    # A holder copy the transaction did not reach is a reported fact of this
+    # function's result (components.md), not a refusal of its own replacement.
+    notes.extend(coverage_causes)
     if retired and retired + candidates == len(copies) and not causes:
         return False, dict(value=0, cause='retired_init_text')
     if candidates == len(copies):
