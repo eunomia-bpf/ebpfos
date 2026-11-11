@@ -20,12 +20,15 @@ import gzip
 import json
 import shutil
 import sys
+import tempfile
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from tools.kvm_guest import guest  # noqa: E402
+from tools.kvm_guest.rip_sampler import sample_rips  # noqa: E402
 
 WORKLOAD = '''echo EBPFOS | /bin/busybox cat
 /bin/busybox printf '3\\n1\\n2\\n' | /bin/busybox sort -n
@@ -39,11 +42,10 @@ ARMS = {'native': ('native', None), 'runtime': ('native', 'entry_link'), 'aot': 
 
 def launch(mode):
     link = ''
-    # --run-stats: the receipt carries the run count of every published program.
     if mode == 'entry_link':
-        link = '/cand/image-link --result /output/transaction.json --run-stats /cand/image.tsv -- '
+        link = '/cand/image-link --result /output/transaction.json /cand/image.tsv -- '
     elif mode == 'kernel_rule':
-        link = '/cand/image-link --result /output/transaction.json --run-stats --cgroup /sys/fs/cgroup/a /cand/image.tsv -- '
+        link = '/cand/image-link --result /output/transaction.json --cgroup /sys/fs/cgroup/a /cand/image.tsv -- '
     return f"""exec 2>/output/controller.stderr
 /bin/busybox ln -s busybox /bin/sh
 /bin/busybox mkdir -p /tmp /sys/fs/cgroup
@@ -103,6 +105,9 @@ def main():
     parser.add_argument('--split', type=int, default=1, help='cut every batch into this many transactions')
     parser.add_argument('--from-work', action='append', default=[], help='PRIOR_RAW/ARM/work-LABEL whose image.tsv is the whole plan (repeat); replaces the export batches')
     parser.add_argument('--exclusions-only', action='store_true', help='write exclusions.json and stop')
+    parser.add_argument('--samples', type=int, default=100000, help='most instruction-pointer samples per guest')
+    parser.add_argument('--sample-delay', type=float, default=30)
+    parser.add_argument('--sample-interval', type=float, default=0.05)
     parser.add_argument('--kselftest', action='store_true', help='run the system-call selftests too during the publish window')
     parser.add_argument('--kselftest-timeout', type=int, default=10)
     parser.add_argument('--image-link', type=Path, default=Path('/workspaces/.agent-state/toolchain/llvm-bpf/bin/image-link'))
@@ -144,6 +149,8 @@ def main():
             name = kselftest.label(path)
             workload += ('( cd /tmp; /bin/busybox timeout %d /kst/%s > /tmp/kst.out 2>&1; echo "%s $?" >> /output/kselftest.txt )\n'
                          % (args.kselftest_timeout, name, name))
+    # The symbol table of the guest while the programs are published names their JIT images.
+    workload += '/bin/busybox cat /proc/kallsyms > /output/kallsyms\n'
     (raw/'workload.sh').write_text(workload)
 
     # Functions that hang the Native kernel when replaced through the global entry link
@@ -209,10 +216,27 @@ def main():
                 supplied['cand/'+name] = path
             if authority:
                 supplied['cand/field-authority.tsv'] = authority
+        rips, stop = [], threading.Event()
         try:
-            guest(work, raw/arm/label, inputs/(kernel+'.bzImage'), supplied, launch(mode), 'run',
-                  memory_mib=4096, timeout_seconds=timeout or args.timeout, retire_staging=True,
-                  kernel_args='loglevel=7' if args.only and args.split == 1 else '')
+            # Witness: the instruction pointers of every vCPU, sampled through QMP while the guest
+            # runs; a sample inside a published program's JIT image shows it executed.
+            with tempfile.TemporaryDirectory(prefix='live-', dir='/var/tmp') as control:
+                socket = Path(control)/'qmp'
+                sampler = threading.Thread(target=sample_rips, daemon=True,
+                                           args=(socket, args.samples, args.sample_delay, rips, stop, args.sample_interval))
+                if mode:
+                    sampler.start()
+                try:
+                    guest(work, raw/arm/label, inputs/(kernel+'.bzImage'), supplied, launch(mode), 'run',
+                          memory_mib=4096, timeout_seconds=timeout or args.timeout, retire_staging=True,
+                          kernel_args='loglevel=7' if args.only and args.split == 1 else '',
+                          extra_qemu_args=['-qmp', f'unix:{socket},server=on,wait=off'] if mode else [])
+                finally:
+                    stop.set()
+                    if mode:
+                        sampler.join(timeout=30)
+                        (raw/arm/label).mkdir(parents=True, exist_ok=True)
+                        (raw/arm/label/'rips.txt.gz').write_bytes(gzip.compress(''.join('%x\n' % rip for rip in rips).encode()))
             print(arm, label, 'done', flush=True)
         except Exception as error:
             if not mode:

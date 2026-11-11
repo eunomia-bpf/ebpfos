@@ -37,11 +37,29 @@ def folders(live, arm, extras):
     return [found[name] for name in sorted(found) if not any(other.startswith(name+'-') for other in found)]
 
 
-def executions(function):
-    """Runs of the function's published programs during the workload; None when not counted."""
-    counts = [copy['load'].get('executions') for copy in function['copies'] if 'load' in copy]
-    counts = [count for count in counts if count is not None]
-    return sum(counts) if counts else None
+def sampled_programs(folder):
+    """Names (15 characters, as the kernel keeps them) of the published programs a sample of
+    the guest's instruction pointer fell in, and how many samples in all."""
+    import bisect
+    import re
+    rips, kallsyms = folder/'rips.txt.gz', folder/'run/kallsyms.gz'
+    if not rips.is_file() or not kallsyms.is_file():
+        return None, 0
+    rows = []
+    for line in read(kallsyms).decode(errors='replace').splitlines():
+        fields = line.split()
+        if len(fields) >= 3 and fields[1] in 'tTwWiI' and int(fields[0], 16):
+            rows.append((int(fields[0], 16), fields[2]))
+    rows.sort()
+    starts = [row[0] for row in rows]
+    names, total = set(), 0
+    for text in read(rips).decode().split():
+        total += 1
+        index = bisect.bisect_right(starts, int(text, 16)) - 1
+        match = re.match(r'bpf_prog_[0-9a-f]{16}_(.*)', rows[index][1]) if index >= 0 else None
+        if match:
+            names.add(match.group(1))
+    return names, total
 
 
 def main():
@@ -83,22 +101,28 @@ def main():
                 tests = dict(line.rsplit(' ', 1) for line in read(folder/'run/kselftest.txt.gz').decode().splitlines())
                 tests_differ['differ'] += sum(tests.get(name) != code for name, code in native_tests.items())
                 tests_differ['compared'] += len(native_tests)
+            witnessed, samples = sampled_programs(folder)
+            counts['samples'] += samples
+            shared = collections.Counter(function['function'][:15] for function in data['functions'])
             for function in data['functions']:
                 published, outcome = publication_outcome(function)
                 counts['definitions'] += 1
                 counts['live_replaceable'] += outcome['value'] == 1
                 counts['tier_'+function['tier']] += 1
-                runs = executions(function)
-                if runs is not None:
+                if witnessed is not None and outcome['value'] == 1:
                     counts['executions_measured'] += 1
-                    counts['executed_while_published'] += outcome['value'] == 1 and runs > 0
+                    prefix = function['function'][:15]
+                    if prefix in witnessed:
+                        counts['executed_ambiguous' if shared[prefix] > 1 else 'executed_while_published'] += 1
                 if outcome['value'] != 1:
                     causes[outcome['cause'] or 'unreached'] += 1
         measured = bool(counts['executions_measured'])
         rows.append(dict(arm=arm, definitions=counts['definitions'] or '',
                          published_and_restored=counts['live_replaceable'] if counts['definitions'] else '',
                          executed_while_published=counts['executed_while_published'] if measured else '',
-                         executions_measured=counts['executions_measured'] if measured else '',
+                         witnessed_functions_checked=counts['executions_measured'] if measured else '',
+                         executed_name_shared=counts['executed_ambiguous'] if measured else '',
+                         instruction_pointer_samples=counts['samples'] if measured else '',
                          tier_verified=counts['tier_verified'], tier_trusted=counts['tier_trusted'],
                          tier_native=counts['tier_native'], batches_without_result=' '.join(missing),
                          batches_output_mismatch=' '.join(mismatched),
