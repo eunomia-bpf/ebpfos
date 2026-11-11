@@ -897,17 +897,39 @@ stage("unknown-additions",stageClock);
  // inlining edges carry copies into another unit without matching names.
  std::map<Origin,std::set<Owner>> resultCopies;
  std::map<Source,std::set<Origin>> resultOrigins;
- for(auto &key:copiedResults) {
-  resultOrigins[key.first].insert(key);copies.try_emplace(key.first);
-  std::set<Origin> visited;std::vector<Origin> pending{key};
-  while(!pending.empty()) {
-   auto current=std::move(pending.back());pending.pop_back();
-   if(!visited.insert(current).second)continue;
-   for(auto &owner:copySources[current.first])if(std::get<1>(owner.get())==current.second)
-    resultCopies[key].insert(owner);
-   auto i=inputInto.find(current);
-   if(i!=inputInto.end())pending.insert(pending.end(),i->second.begin(),i->second.end());
-  }
+ // Each recorded result closes over read-only edge maps independently, so the closures run
+ // on workers and merge in key order. The serial walk also created an empty copySources entry for
+ // every source it visited; the merge does the same.
+ std::vector<Origin> resultKeys(copiedResults.begin(),copiedResults.end());
+ for(auto &key:resultKeys) {resultOrigins[key.first].insert(key);copies.try_emplace(key.first);}
+ std::vector<std::set<Owner>> resultOwners(resultKeys.size());
+ std::vector<std::set<Source>> resultVisited(resultKeys.size());
+ {
+  std::atomic<size_t> next{0};
+  auto closure=[&] {
+   for(size_t item;(item=next++)<resultKeys.size();) {
+    auto &key=resultKeys[item];
+    std::set<Origin> visited;std::vector<Origin> pending{key};
+    while(!pending.empty()) {
+     auto current=std::move(pending.back());pending.pop_back();
+     if(!visited.insert(current).second)continue;
+     resultVisited[item].insert(current.first);
+     if(auto sources=copySources.find(current.first);sources!=copySources.end())
+      for(auto &owner:sources->second)if(std::get<1>(owner.get())==current.second)
+       resultOwners[item].insert(owner);
+     auto i=inputInto.find(current);
+     if(i!=inputInto.end())pending.insert(pending.end(),i->second.begin(),i->second.end());
+    }
+   }
+  };
+  std::vector<std::thread> workers;
+  for(size_t worker=1;worker<ebpfos::parallel::jobs(resultKeys.size());++worker)workers.emplace_back(closure);
+  closure();
+  for(auto &worker:workers)worker.join();
+ }
+ for(size_t item=0;item<resultKeys.size();++item) {
+  for(auto &source:resultVisited[item])copySources.try_emplace(source);
+  if(!resultOwners[item].empty())resultCopies[resultKeys[item]]=std::move(resultOwners[item]);
  }
 stage("result-copies",stageClock);
  for(auto &[key,owners]:additions)copies[key].insert(owners.begin(),owners.end());
