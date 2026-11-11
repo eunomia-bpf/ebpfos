@@ -49,6 +49,21 @@ private:
   std::map<Key,Declaration> addresses;
   std::set<std::string> nativeUnits;
   bool loaded=false;
+  struct BindingIndex {
+    const llvm::Module *module=nullptr;size_t globals=0;
+    std::map<Key,std::vector<llvm::GlobalVariable *>> plain,path;
+  };
+  BindingIndex bindingIndexes[2][2];
+  BindingIndex &bindingIndex(llvm::Module &module,bool matchExtent,bool external) {
+    auto &index=bindingIndexes[matchExtent][external];
+    if(index.module==&module && index.globals==module.global_size())return index;
+    index=BindingIndex{&module,module.global_size(),{},{}};
+    for(auto &other:module.globals()) {
+      if(auto key=bindingKey(other,!matchExtent,false,external))index.plain[*key].push_back(&other);
+      if(!matchExtent)if(auto key=bindingKey(other,true,true,external))index.path[*key].push_back(&other);
+    }
+    return index;
+  }
   static std::optional<std::string> filePath(llvm::StringRef name,llvm::StringRef directory) {
     if(name.empty())return {};
     auto path=ebpfos::sourceFilePath(directory, name);
@@ -754,6 +769,8 @@ public:
     });
   }
   SourceStaticVariables(const char *image,const StaticDataIdentities &objects):path(image),allocations(objects) {}
+  // Read the native DWARF now (otherwise the first find does), so a caller can time it apart.
+  void prepare(llvm::Module &module) {if(!loaded)load(module);}
   template<class Eligible>
   llvm::DenseMap<llvm::GlobalVariable *,std::string> bindNames(llvm::Module &module,
       Eligible eligible) {
@@ -786,6 +803,7 @@ public:
       originals[global]=global->getName().str();global->setName("");
     }
     for(auto &[global,name]:targets)global->setName(name);
+    for(auto &row:bindingIndexes)for(auto &index:row)index=BindingIndex{};
     return originals;
   }
   std::optional<std::string> find(llvm::GlobalVariable &global,bool matchExtent=true,
@@ -810,12 +828,21 @@ public:
     if(!matchExtent && (!key || !addresses.count(*key)))key=pathKey;
     if(!key)return {};
     auto unit=sourceUnit(global);
-    for(auto &other:global.getParent()->globals())
-      if(&other!=&global && (bindingKey(other,!matchExtent,false,external)==key ||
-          (!matchExtent && bindingKey(other,true,true,external)==key))) {
-        auto otherUnit=sourceUnit(other);
-        if(unit.empty() || otherUnit.empty() || unit==otherUnit)return {};
-      }
+    // Another global with the same binding key makes this one ambiguous unless it is
+    // from a different source unit. The keys of every global are indexed once per module
+    // and mode, not recomputed for all globals on each call.
+    auto &keys=bindingIndex(*global.getParent(),matchExtent,external);
+    auto ambiguous=[&](const std::map<Key,std::vector<llvm::GlobalVariable *>> &table) {
+      auto candidates=table.find(*key);
+      if(candidates!=table.end())
+        for(auto *other:candidates->second)
+          if(other!=&global) {
+            auto otherUnit=sourceUnit(*other);
+            if(unit.empty() || otherUnit.empty() || unit==otherUnit)return true;
+          }
+      return false;
+    };
+    if(ambiguous(keys.plain) || (!matchExtent && ambiguous(keys.path)))return {};
     auto found=addresses.find(*key);
     if(found==addresses.end())return {};
     // A header declaration creates one object in each translation unit.

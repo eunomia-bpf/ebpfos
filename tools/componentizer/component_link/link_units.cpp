@@ -1204,6 +1204,9 @@ int main(int argc,char **argv) {
   // layout, ownership, lifetime or compilation decision.
   ebpfos::native_set::StaticDataIdentities allocations(argv[2]);
   ebpfos::native_set::SourceStaticVariables storage(argv[2],allocations);
+  stage("before-source-static",componentStageTime);
+  storage.prepare(*module);
+  stage("source-static-load",componentStageTime);
   catalog=minimalComponents(*module,functionOwners,entries,assemblySymbols.references,!assemblySymbols.parseFailed,
    [&](GlobalVariable &global)->std::optional<json::Object> {
     std::optional<ebpfos::native_set::StaticAllocation> object;
