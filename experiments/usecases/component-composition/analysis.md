@@ -1155,3 +1155,70 @@ The check's limit is stated rather than glossed: equal field sets do not mean
 equal values, so it rules out an uninitialised shared field and nothing
 stronger. The full differential-effects obligation needs the typed write
 contracts the design places in the standalone `verifier/` folder, unconnected.
+
+## The three observations that do not depend on the pool (probes added 05:05)
+
+The eligibility change narrows and widens the pool, so these three were
+built and measured on what exists, and stay valid when the pool changes.
+
+### The switch as the application feels it (compose-state pause)
+
+The earlier runs reported the loader's control time (0.69–8.2 ms for a
+publication), which is the *loader's* duration, not a pause any application
+saw. `compose-state pause` runs a `getpid(2)` loop in the switched cgroup
+from just before the link, timing every call, and reports the longest gap
+with its distribution. `getpid` is the cheapest syscall an application makes;
+a gap is the switch as that process felt it.
+
+Host measurement, for scale and to show the probe's own resolution: 6,689,006
+samples in 1.00 s, mean 113 ns, **max 218 µs**, 76 samples over 100 µs, 3
+over 1 ms, none over 10 ms, and p99 under 1 µs. So the loop resolves a pause
+of tens of microseconds and reports the distribution around the maximum,
+which is what separates a switch pause from scheduler noise on a shared host.
+
+Inside a guest the same figure is taken per phase, with the probe in the
+cgroup the link targets, and recorded beside the loader's own timing. The
+guest run (`scoped-probes`) is queued; until it lands, the numbers above
+are the host's, and the per-phase figures are not claimed. The
+claim's "switching pauses" is therefore answered on both sides: control time
+from the loader, felt pause from the application.
+
+### Deferred work: which context runs it (AIO and a timer)
+
+Two kinds are queued before the link and collected after it:
+
+| kind | what the kernel runs at completion | what is recorded |
+|---|---|---|
+| AIO `pwrite` | the asynchronous I/O path | the event's own `res`/`res2` |
+| one-shot `CLOCK_MONOTONIC` timer | the timer wheel (not this process's syscall path) | whether the timer is disarmed (`timer_fired`) |
+
+Both are reported per phase, so a phase says whether work queued under the old
+version completed under the new one. The host
+smoke run shows the probes work (`timer_armed 1`, `timer_fired 1`, one AIO
+event with `res 1`); the guest run is the one that puts them across a live
+switch. The composition that runs the completion
+is a separate question, and the witness now answers it: every observed hit
+records `task_comm`, the executing task's name at `task_struct.comm`, read
+through QEMU from the stopped CPU's `current_task`. A name like `kworker/…`
+or `rcu_gp` is a deferred context; the application's own name is a direct
+one. Before this change `task_context` was never set on this path, so no
+witness row carried any task attribution at all; the small offsets it needs
+come from the image itself (`task_struct.comm` 1568 via a new offline BTF
+reader, `current_task` 81952 via the tree's percpu layout).
+
+### Code reclamation: the memory, not just the missing id
+
+The earlier observation was an absent program id after three seconds, which
+distinguishes a released program from a live reference but says nothing about
+memory. Retirement returns the JIT image and the auxiliary allocations, and
+`/proc/vmallocinfo` lists each live area with its size and caller, so the
+reclaim probe now counts the BPF and module areas before the grace period and
+again after a second grace period that lets the deferred free run. It reports
+`vmalloc_returned` beside the id lookups: a positive figure is memory the
+kernel got back, and zero with an absent id would mean the id was released
+while the memory was not.
+
+The filter is on the area's caller name (`bpf_jit`, `_module_alloc`,
+`bpf_prog`, `bpf_jit_binary`), because the machine's whole vmalloc total
+moves with unrelated work: an unfiltered host run read −327,680 bytes with
+nothing retiring at all.
