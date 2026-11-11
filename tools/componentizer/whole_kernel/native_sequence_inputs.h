@@ -3,9 +3,38 @@
 #include "../plan/asm_barrier.h"
 #include "llvm/IR/InlineAsm.h"
 #include "llvm/IR/InstIterator.h"
+#include "llvm/ADT/StringExtras.h"
 #include "llvm/IR/Module.h"
 
 namespace ebpfos {
+// Inline assembly can name a constant by address (a WARN or BUG entry names its
+// file and format strings). The JIT resolves such a symbol by its name in the
+// kernel's symbol table, so the name must be the native allocation's. Linking
+// units that carry the same native string keeps one copy under that name and
+// renames each further copy "name.N"; that copy has no native symbol. Point the
+// operand at the copy named without the suffix when it holds the same bytes.
+inline void canonicalizeNativeSequenceConstants(llvm::Module &module) {
+  using namespace llvm;
+  for (Function &function : module) for (Instruction &instruction : instructions(function)) {
+    auto *call = dyn_cast<CallBase>(&instruction);
+    if (!call || !isa<InlineAsm>(call->getCalledOperand())) continue;
+    for (Use &use : call->args()) {
+      auto *global = dyn_cast<GlobalVariable>(use.get()->stripPointerCasts());
+      if (!global || !global->hasLocalLinkage() || !global->isConstant() || !global->hasInitializer())
+        continue;
+      StringRef name = global->getName();
+      size_t dot = name.rfind('.');
+      if (dot == StringRef::npos || dot + 1 == name.size() ||
+          !all_of(name.drop_front(dot + 1), isDigit))
+        continue;
+      StringRef base = name.take_front(dot);
+      auto *other = module.getGlobalVariable(base, /*AllowInternal=*/true);
+      if (other && other != global && other->isConstant() && other->hasInitializer() &&
+          other->getInitializer() == global->getInitializer())
+        use.set(other);
+    }
+  }
+}
 // Source assembly reaching this point has survived the checked IR lifter.
 // Earlier target-assembly producers must identify BPF with bpf.asm. This is
 // needed even for data directives accepted by both assemblers. KOperations

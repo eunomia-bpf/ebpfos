@@ -406,6 +406,7 @@ int main(int argc,char **argv) {
  }
  ebpfos::retainNativeContextSlotAlignment(*module);
  ebpfos::normalizeNarrowScalarResults(*module);
+ ebpfos::canonicalizeNativeSequenceConstants(*module);
  ebpfos::markNativeSequenceInputs(*module);
  ebpfos::owned_types::emit(*module);
  ebpfos::field_ranges::emit(*module);
