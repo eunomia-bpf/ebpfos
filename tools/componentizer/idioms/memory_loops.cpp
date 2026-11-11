@@ -3,6 +3,8 @@
 #include "local_suffix_sets.h"
 #include "llvm/ADT/SmallPtrSet.h"
 #include "llvm/Analysis/TargetTransformInfo.h"
+#include "llvm/Analysis/ValueTracking.h"
+#include "llvm/IR/IRBuilder.h"
 #include "llvm/IR/InstIterator.h"
 #include "llvm/IR/IntrinsicInst.h"
 #include "llvm/Passes/PassBuilder.h"
@@ -12,6 +14,52 @@
 #include "buffer_suffix_sets.h"
 #include "buffer_mov_windows.h"
 using namespace llvm;
+// A memset over a large range as a loop of eight-byte stores, then a loop of the remaining
+// bytes. LLVM's scalar expansion stores one byte per iteration (4096 stores to clear a page),
+// and the BPF backend splits any store it cannot see aligned into single bytes, so the
+// stores are made at natural alignment. Every byte gets the same value, in another order.
+static void expandWideMemSet(MemSetInst *set) {
+  LLVMContext &context = set->getContext();
+  Function *function = set->getFunction();
+  IRBuilder<> builder(set);
+  Type *wordType = builder.getInt64Ty();
+  Value *length = builder.CreateZExtOrTrunc(set->getLength(), wordType);
+  Value *words = builder.CreateLShr(length, 3);
+  Value *start = builder.CreateShl(words, 3);
+  Value *pattern = builder.CreateMul(builder.CreateZExt(set->getValue(), wordType),
+                                     builder.getInt64(0x0101010101010101ULL));
+  BasicBlock *head = set->getParent();
+  BasicBlock *exit = head->splitBasicBlock(set, "memset.exit");
+  head->getTerminator()->eraseFromParent();
+  BasicBlock *wide = BasicBlock::Create(context, "memset.wide", function, exit);
+  BasicBlock *rest = BasicBlock::Create(context, "memset.rest", function, exit);
+  BasicBlock *tail = BasicBlock::Create(context, "memset.tail", function, exit);
+  builder.SetInsertPoint(head);
+  builder.CreateCondBr(builder.CreateICmpEQ(words, builder.getInt64(0)), rest, wide);
+  builder.SetInsertPoint(wide);
+  auto *word = builder.CreatePHI(wordType, 2, "memset.word");
+  word->addIncoming(builder.getInt64(0), head);
+  // A stack object keeps its real alignment (the verifier requires aligned stack accesses);
+  // any other pointer is kernel memory, where an eight-byte store is valid at any address.
+  Align alignment = isa<AllocaInst>(getUnderlyingObject(set->getDest())) ?
+      std::min(set->getDestAlign().valueOrOne(), Align(8)) : Align(8);
+  builder.CreateAlignedStore(pattern, builder.CreateGEP(wordType, set->getDest(), word), alignment);
+  Value *nextWord = builder.CreateAdd(word, builder.getInt64(1));
+  word->addIncoming(nextWord, wide);
+  builder.CreateCondBr(builder.CreateICmpNE(nextWord, words), wide, rest);
+  builder.SetInsertPoint(rest);
+  auto *first = builder.CreatePHI(wordType, 2, "memset.start");
+  first->addIncoming(start, head);
+  first->addIncoming(start, wide);
+  builder.CreateCondBr(builder.CreateICmpEQ(first, length), exit, tail);
+  builder.SetInsertPoint(tail);
+  auto *byte = builder.CreatePHI(wordType, 2, "memset.byte");
+  byte->addIncoming(first, rest);
+  builder.CreateStore(set->getValue(), builder.CreateGEP(builder.getInt8Ty(), set->getDest(), byte));
+  Value *nextByte = builder.CreateAdd(byte, builder.getInt64(1));
+  byte->addIncoming(nextByte, tail);
+  builder.CreateCondBr(builder.CreateICmpNE(nextByte, length), tail, exit);
+}
 struct MemoryLoops : PassInfoMixin<MemoryLoops> {
   static bool needsLoop(Value *length) {
     auto *constant = dyn_cast<ConstantInt>(length);
@@ -58,7 +106,10 @@ struct MemoryLoops : PassInfoMixin<MemoryLoops> {
     }
     for (MemSetInst *set : sets) {
       constantSets += isa<ConstantInt>(set->getLength());
-      if (!ebpfos::expandLocalSuffixSet(*set)) expandMemSetAsLoop(set);
+      if (!ebpfos::expandLocalSuffixSet(*set)) {
+        if (set->isVolatile() || set->getDestAddressSpace()) expandMemSetAsLoop(set);
+        else expandWideMemSet(set);
+      }
       set->eraseFromParent();
     }
     unsigned expandedMoves = 0, constantMoves = 0;
