@@ -25,6 +25,16 @@ each one is measured; the sections after them give the raw observations.
 | which task executed a version | one of 12 hardware hits resolves: `left-c17-0` under `swapper/2`; the others read zero (no task set at that stop) or a non-task value, and each row records the raw reading | "Attribution: which program, and now which task" |
 | switch pause, application-side | plain window 30.6 µs–0.61 ms worst case; published window 8.35–12.04 ms median, so the switch is what the application feels, not the host's noise floor | "The four measurements in one boot" |
 
+The plan's own list of what must be recorded is complete: executed versions
+(witness-proven, per program id), object identities (the shared inode and the
+one descriptor), original application PIDs and endpoints (unchanged in every
+phase), consistency outcomes (26 of 27 agree on written fields, one reported
+disagreement), publication pauses (loader control time and the application's
+own measurement, against a baseline), reclamation (id absent and bytes
+returned), interior calls (5 direct BPF-to-BPF, 0 kfunc, 0 helper) and the
+descriptor-scope answer (the recipient's composition). Task naming is an
+addition beyond that list, and its transport limit is stated below.
+
 What is **not** established, and is reported as open:
 - the reachable pool is thin on the ext4 read, write and open paths. The 27
   components come mostly from printk, the maple tree, RCU, scheduling and the
