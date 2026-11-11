@@ -133,27 +133,21 @@ class JitObservation:
   base=int.from_bytes(bytes.fromhex(reply),'little')
   slot=(base+context['percpu_offset']) & ((1<<64)-1)
   row['current_task_slot']=slot
-  # QEMU's gdbstub reads PHYSICAL memory and answers E14 for a kernel
-  # virtual address. This image has KASLR off, so the direct map base is the
-  # architectural constant __PAGE_OFFSET_BASE_L4; the physical read is the
-  # slot minus that base.
   # A base that is not a direct-map address belongs to a CPU stopped in user
-  # context, where the per-CPU area is not mapped. Say so rather than
-  # subtracting from garbage.
+  # context, where the per-CPU area is not mapped.
   if not (self.page_offset_base <= base < (1<<64)):
    row['gs_base_valid']=False
    row['gs_base_reply']=hex(base)
    return
   row['gs_base_valid']=True
-  row['page_offset_base']=hex(self.page_offset_base)
-  physical=(slot-self.page_offset_base) & ((1<<64)-1)
-  # The guest's RAM ends below 4 GiB (e820: 0x100000-0xbffdffff) and the
-  # range above it is the PCI hole, which QEMU's physical read refuses.
-  # A slot above RAM reads back E14: say that rather than calling it a
-  # failed observation.
-  row['physical_below_pci_hole']=physical < 0xC0000000
-  row['current_task_phys']=physical
-  reply=self.request(f'm{physical:x},8');row['current_task_reply']=reply
+  # Read VIRTUAL memory, not physical. QEMU's stub reads physical memory by
+  # default and answers E14 for a physical read on a guest that has started;
+  # with qemu.PhyMemMode off it translates virtual addresses, which is what
+  # the kernel's own percpu slot is. Verified: m ffffffff81000000 returns
+  # kernel text and no subtraction from a direct-map base is needed.
+  if not getattr(self,'virtual_memory',False):
+   self.request('Qqemu.PhyMemMode:0');self.virtual_memory=True
+  reply=self.request(f'm{slot:x},8');row['current_task_reply']=reply
   task=int.from_bytes(bytes.fromhex(reply),'little');row['observed_task']=task
   if 'expected_task' in context:
    row['task_matches_application']=task==context['expected_task']
