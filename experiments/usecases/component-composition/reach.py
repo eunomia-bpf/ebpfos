@@ -107,7 +107,11 @@ def main():
              'workload.sh': Path(__file__).with_name('workload.sh')}
     guest(args.out/'staging', args.out, tree/'inputs/native.bzImage', files,
           LAUNCH.format(seconds=args.seconds), 'guest', memory_mib=2048,
-          timeout_seconds=args.seconds+600, retire_staging=True)
+          # Probe installation time grows with the pool: the view catalog has
+          # 27,006 eligible holders, and 300 install in well under a second
+          # while 27,000 take minutes. The window covers install plus the
+          # workload, which is args.seconds.
+          timeout_seconds=args.seconds+1800, retire_staging=True)
 
     def read(name):
         return gzip.decompress((args.out/'guest'/(name+'.gz')).read_bytes()).decode()
