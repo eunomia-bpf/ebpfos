@@ -67,12 +67,16 @@ def main():
     parser.add_argument('--env', action='append', default=[], help='KEY=VALUE for the run, e.g. COMPONENT_STOP_AFTER=build-pool')
     parser.add_argument('--serial', type=int, default=1, help='0 skips the serial run; --reference then names the catalog to compare with')
     parser.add_argument('--reference', type=Path, help='an earlier catalog folder (components, components-view) to compare with')
+    parser.add_argument('--reference-only', action='store_true', help='run only the single-worker pass, to make a reference catalog for later runs')
     args = parser.parse_args()
     tree, out = args.tree.resolve(), args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     jobs = args.jobs or (os.cpu_count() or 1)
     reference = args.reference.resolve() if args.reference else out/'serial'
     runs = ([run(args.binary, tree, out/'serial', args.serial)] if args.serial else [])
+    if args.reference_only:
+        print(json.dumps(dict(reference=str(out/'serial'), run=runs[0])))
+        return 0
     runs.append(run(args.binary, tree, out/'parallel', jobs, args.env))
     compared = {}
     # Every artifact is compared, the selection catalog included: a missing

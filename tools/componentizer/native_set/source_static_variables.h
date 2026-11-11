@@ -19,7 +19,10 @@
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/Support/DataExtractor.h"
 #include "llvm/Support/Path.h"
+#include <atomic>
 #include <functional>
+#include <thread>
+#include "../pool.h"
 #include <set>
 #include <tuple>
 
@@ -601,9 +604,8 @@ private:
     for(const auto &name:requestedNames)
       if(auto found=inventory.named.find(name.getKey());found!=inventory.named.end())
         for(unsigned position:found->second)named[position]=true;
+    std::vector<const NativeUnit *> selected;
     for(const auto &entry:inventory.units) {
-      DWARFUnit *unit=entry.unit;
-      const std::string &unitIdentity=entry.identity;
       auto *line=entry.line;
       if(!line)continue;
       bool pathIdentity=entry.pathIdentity;
@@ -622,7 +624,16 @@ private:
           relevant=line->Prologue.hasFileAtIndex(index) &&
               requestedDigests.count(line->Prologue.getFileNameEntry(index).Checksum);
       }
-      if(!relevant)continue;
+      if(relevant)selected.push_back(&entry);
+    }
+    // Each relevant unit's DIE tree is read by one worker into its own map; the context is
+    // thread safe and the maps merge below in DWARF order, so the result does not depend on
+    // the worker count.
+    auto scan=[&](const NativeUnit &entry,std::map<Key,Declaration> &local) {
+      DWARFUnit *unit=entry.unit;
+      const std::string &unitIdentity=entry.identity;
+      auto *line=entry.line;
+      bool pathIdentity=entry.pathIdentity;
       std::function<void(DWARFDie,unsigned)> visit=[&](DWARFDie die,unsigned depth) {
         if(depth>128)return;
         // Native and BPF frontends need not both emit a static variable's
@@ -641,7 +652,7 @@ private:
             // Header statics can have this same declaration key in distinct
             // translation units. An optimized-out or encoded instance must
             // not disappear and leave another unit's allocation as a match.
-            auto &declaration=addresses[*key];
+            auto &declaration=local[*key];
             auto &instance=declaration.instances[unitIdentity];
             std::optional<std::string> arrayShape;
             arrayShape=nativeArrayIdentity(die.getAttributeValueAsReferencedDie(dwarf::DW_AT_type));
@@ -696,6 +707,27 @@ private:
         for(auto child:die.children())visit(child,depth+1);
       };
       visit(unit->getUnitDIE(false),0);
+    };
+    std::vector<std::map<Key,Declaration>> locals(selected.size());
+    {
+      std::atomic<size_t> next{0};
+      auto work=[&] {
+        for(size_t item;(item=next++)<selected.size();)scan(*selected[item],locals[item]);
+      };
+      std::vector<std::thread> workers;
+      for(size_t worker=1;worker<ebpfos::parallel::jobs(selected.size());++worker)workers.emplace_back(work);
+      work();
+      for(auto &worker:workers)worker.join();
+    }
+    for(auto &local:locals)for(auto &[key,declaration]:local) {
+      auto &target=addresses[key];
+      for(auto &[unit,instance]:declaration.instances)target.instances[unit].insert(instance.begin(),instance.end());
+      for(auto &[unit,names]:declaration.linkageNames)target.linkageNames[unit].insert(names.begin(),names.end());
+      target.unresolved.insert(declaration.unresolved.begin(),declaration.unresolved.end());
+      target.unknownArrayTypes.insert(declaration.unknownArrayTypes.begin(),declaration.unknownArrayTypes.end());
+      for(auto &[unit,types]:declaration.unresolvedTypes)target.unresolvedTypes[unit].insert(types.begin(),types.end());
+      for(auto &[unit,shapes]:declaration.arrayTypes)for(auto &[address,names]:shapes)
+        target.arrayTypes[unit][address].insert(names.begin(),names.end());
     }
   }
 public:

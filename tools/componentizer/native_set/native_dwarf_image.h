@@ -56,7 +56,9 @@ inline NativeDwarfImage *nativeDwarfImage(const char *path) {
     else {
       entry->second=std::make_unique<NativeDwarfImage>();
       entry->second->file=std::move(*object);
-      entry->second->context=llvm::DWARFContext::create(*entry->second->file.getBinary());
+      entry->second->context=llvm::DWARFContext::create(*entry->second->file.getBinary(),
+          llvm::DWARFContext::ProcessDebugRelocations::Process,nullptr,"",llvm::WithColor::defaultErrorHandler,
+          llvm::WithColor::defaultWarningHandler,/*ThreadSafe=*/true);
     }
   }
   return entry->second.get();
