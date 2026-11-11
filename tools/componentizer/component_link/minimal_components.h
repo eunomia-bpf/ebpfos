@@ -43,21 +43,47 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   kinds[entry->getString("symbol").value_or("").str()]=
    holderPrivate&&kind!="discarded_text"?"holder_private":kind.str();
  }
- for(auto &row:functions) {
-  auto *function=module.getFunction(row.name);
-  bool body=bodyFacts?bodyFacts->count(row.name):function&&!function->isDeclaration();
-  Node node{row.name,body};
-  if(row.known) {
-   node.copies=std::move(row.copies);node.definitions=std::move(row.definitions);
-   node.scopedCopies=std::move(row.scopedCopies);node.scopedDefinitions=std::move(row.scopedDefinitions);
+ // Node construction reads the rows and the module and writes only its own
+ // node, so it runs in the pool; the two ownership maps are collected per
+ // node and merged in node order, which is the single-threaded result.
+ {
+  size_t count=functions.size();
+  nodes.resize(count);
+  std::vector<std::vector<std::string>> definitionNames(count);
+  std::vector<std::vector<Owner>> scopedDefinitionNames(count);
+  auto buildNodes=[&](size_t begin,size_t finish) {
+   for(size_t at=begin;at<finish;++at) {
+    auto &row=functions[at];
+    auto *function=module.getFunction(row.name);
+    bool body=bodyFacts?bodyFacts->count(row.name):function&&!function->isDeclaration();
+    Node node{row.name,body};
+    if(row.known) {
+     node.copies=std::move(row.copies);node.definitions=std::move(row.definitions);
+     node.scopedCopies=std::move(row.scopedCopies);node.scopedDefinitions=std::move(row.scopedDefinitions);
+    }
+    node.boot=!node.copies.empty();
+    for(auto &copy:node.copies)if(kinds[copy]!="discarded_text")node.boot=false;
+    node.missing=row.missing;
+    definitionNames[at].assign(node.definitions.begin(),node.definitions.end());
+    scopedDefinitionNames[at].assign(node.scopedDefinitions.begin(),node.scopedDefinitions.end());
+    nodes[at]=std::move(node);
+   }
+  };
+  {
+   size_t jobs=componentJobs(count),chunk=count?std::max<size_t>(1,(count+jobs-1)/jobs):0;
+   std::vector<std::thread> pool;
+   ebpfos::parallel::report("nodes",jobs,count);
+   for(size_t begin=0;begin<count;begin+=chunk) {
+    size_t finish=std::min(count,begin+chunk);
+    if(pool.size()+1<jobs)pool.emplace_back(buildNodes,begin,finish);else buildNodes(begin,finish);
+   }
+   for(auto &thread:pool)thread.join();
   }
-  node.boot=!node.copies.empty();
-  for(auto &copy:node.copies)if(kinds[copy]!="discarded_text")node.boot=false;
-  node.missing=row.missing;
-  unsigned id=nodes.size();index.emplace(node.name,id);
-  for(auto &symbol:node.definitions)owners[symbol].insert(id);
-  for(auto &owner:node.scopedDefinitions)scopedOwners[owner].insert(id);
-  nodes.push_back(std::move(node));
+  for(size_t id=0;id<nodes.size();++id) {
+   index.emplace(nodes[id].name,unsigned(id));
+   for(auto &symbol:definitionNames[id])owners[symbol].insert(unsigned(id));
+   for(auto &owner:scopedDefinitionNames[id])scopedOwners[owner].insert(unsigned(id));
+  }
  }
  stage("nodes",*componentStageClock());
  // Edges point from a holder to its private source members. Sharing a
@@ -405,16 +431,26 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   for(auto &thread:pool)thread.join();
  }
  // The observer writes shared files and counters, so it runs here, serially,
- // in the catalog's own order.
+ // in the catalog's own order. Timed apart from the build, because this loop
+ // is the stage's serial half.
+ std::chrono::steady_clock::time_point observeClock=std::chrono::steady_clock::now();
+ std::chrono::steady_clock::time_point emitClock=observeClock;
+ double observeSeconds=0,emitSeconds=0;
  for(auto &row:built) {
+  auto mark=std::chrono::steady_clock::now();
   if(row.observed&&observe) {
    if(!observe(*row.observed,row.observedMembers,row.observedEntries,
                row.observedSources,row.observedFileOperations))
     row.component.reset();
   }
+  auto afterObserve=std::chrono::steady_clock::now();
+  observeSeconds+=std::chrono::duration<double>(afterObserve-mark).count();
   if(row.component)emit(std::move(*row.component));
   row.component.reset();
+  emitSeconds+=std::chrono::duration<double>(std::chrono::steady_clock::now()-afterObserve).count();
  }
+ errs()<<"COMPONENT_EMIT observe_seconds="<<observeSeconds<<" emit_seconds="<<emitSeconds<<char(10);
+ stage("observe-emit",observeClock);
  std::set<std::string> sourceUnits;
  if(!module.getSourceFileName().empty()&&module.getSourceFileName()!="llvm-link")
   sourceUnits.insert(module.getSourceFileName());

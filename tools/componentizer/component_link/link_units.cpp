@@ -1043,6 +1043,11 @@ int main(int argc,char **argv) {
  // Counts retain unions of names, never complete overlapping catalogs.
  struct ComponentCounts {
   uint64_t count=0,empty=0,multiple=0,multiEntry=0,replaceable=0;
+  // The three unions are only ever read for their size, so they accumulate
+  // and deduplicate once at the end. Inserting into a std::set per component
+  // was the catalog stage's whole cost: 21,471 components' members re-inserted
+  // into one tree.
+  std::vector<std::string> membersList,entriesList,replaceableList;
   std::set<std::string> members,entries,replaceableMembers;
  };
  std::map<std::string,ComponentCounts> counts;
@@ -1055,7 +1060,13 @@ int main(int argc,char **argv) {
   detail<<"id,kind,members,private_members,entry_points,entry_bindings,operations_tables,imports,native_only_holders,unbound_entries,replaceable,boot_only,inline_ranges_complete,open_indirect_calls,root_function,holder_functions\n";
   std::ofstream files(componentReport+"/function-sources.csv");
   files<<"function,file,syscall"<<char(10);
-  auto quoteFile=[&](StringRef text){files<<'"';for(char c:text){if(c=='"')files<<'"';files<<c;}files<<'"';};
+  std::string fileBuffer;
+  auto quoteFile=[&](StringRef text) {
+   fileBuffer.assign(1,'"');
+   for(char c:text){if(c=='"')fileBuffer.push_back('"');fileBuffer.push_back(c);}
+   fileBuffer.push_back('"');
+   files.write(fileBuffer.data(),std::streamsize(fileBuffer.size()));
+  };
   for(auto &[name,file]:reportFiles){quoteFile(name);files<<',';quoteFile(file);files<<','<<syscallSources.count(name)<<char(10);}
   for(auto &value:functions) {
    auto &row=*value.getAsObject();auto file=row.getString("file").value_or("");
@@ -1072,9 +1083,19 @@ int main(int argc,char **argv) {
   bool replaceable=component.getBoolean("replaceable").value_or(false);
   ++totals.count;totals.empty+=members.empty();totals.multiple+=members.size()>1;
   totals.multiEntry+=entries.size()>1;totals.replaceable+=replaceable;
-  totals.members.insert(members.begin(),members.end());totals.entries.insert(entries.begin(),entries.end());
-  if(replaceable)totals.replaceableMembers.insert(members.begin(),members.end());
-  auto quoted=[&](StringRef value) {detail<<'"';for(char c:value) {if(c=='"')detail<<'"';detail<<c;}detail<<'"';};
+  totals.membersList.insert(totals.membersList.end(),members.begin(),members.end());
+  totals.entriesList.insert(totals.entriesList.end(),entries.begin(),entries.end());
+  if(replaceable)totals.replaceableList.insert(totals.replaceableList.end(),members.begin(),members.end());
+  // One buffered write per value. Writing a character at a time through
+  // operator<< costs a streambuf call per byte, which dominated the catalog
+  // stage: 21,471 components x ~10 fields.
+  std::string quotedBuffer;quotedBuffer.reserve(256);
+  auto quoted=[&](StringRef value) {
+   quotedBuffer.assign(1,'"');
+   for(char c:value) {if(c=='"')quotedBuffer.push_back('"');quotedBuffer.push_back(c);}
+   quotedBuffer.push_back('"');
+   detail.write(quotedBuffer.data(),std::streamsize(quotedBuffer.size()));
+  };
   quoted(*component.getString("id"));detail<<',';quoted(kind);
   for(auto key:{"members","private_members","entry_points","entry_bindings","operations_tables","imports","native_only_holders","unbound_entries"})
    detail<<','<<*component.getInteger(key);
@@ -1125,8 +1146,14 @@ int main(int argc,char **argv) {
  if(!componentReport.empty()) {
   detail.close();std::ofstream summary(componentReport+"/coverage.csv");
   summary<<"kind,components,empty_components,multi_member_components,multi_entry_components,functions,entry_points,replaceable_components,replaceable_functions\n";
+  auto distinct=[](std::vector<std::string> &values) {
+   std::sort(values.begin(),values.end());
+   values.erase(std::unique(values.begin(),values.end()),values.end());
+   return values.size();
+  };
   for(auto &[kind,row]:counts)summary<<kind<<','<<row.count<<','<<row.empty<<','<<row.multiple<<','<<row.multiEntry<<','
-   <<row.members.size()<<','<<row.entries.size()<<','<<row.replaceable<<','<<row.replaceableMembers.size()<<'\n';
+   <<distinct(row.membersList)<<','<<distinct(row.entriesList)<<','<<row.replaceable<<','
+   <<distinct(row.replaceableList)<<'\n';
  }
  stage("catalog",stageClock);
  json::Object result{{"schema",3},
