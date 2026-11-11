@@ -18,6 +18,9 @@ class JitObservation:
  def __init__(self,path,out):
   self.path=path;self.out=out;self.sock=None;self.rows=[];self.worker=None;self.done=threading.Event()
   self.task_context=None;self.registers=None
+ # The x86-64 4-level direct-map base; KASLR is off in this image, so the
+ # gdbstub's physical read is a fixed subtraction from a kernel address.
+ page_offset_base=0xffff888000000000
  def send(self,command):
   data=command.encode();self.sock.sendall(b'$'+data+b'#'+f'{sum(data)%256:02x}'.encode())
  def receive(self):
@@ -130,7 +133,14 @@ class JitObservation:
   base=int.from_bytes(bytes.fromhex(reply),'little')
   slot=(base+context['percpu_offset']) & ((1<<64)-1)
   row['current_task_slot']=slot
-  reply=self.request(f'm{slot:x},8');row['current_task_reply']=reply
+  # QEMU's gdbstub reads PHYSICAL memory and answers E14 for a kernel
+  # virtual address. This image has KASLR off, so the direct map base is the
+  # architectural constant __PAGE_OFFSET_BASE_L4; the physical read is the
+  # slot minus that base.
+  row['page_offset_base']=hex(self.page_offset_base)
+  physical=(slot-self.page_offset_base) & ((1<<64)-1)
+  row['current_task_phys']=physical
+  reply=self.request(f'm{physical:x},8');row['current_task_reply']=reply
   task=int.from_bytes(bytes.fromhex(reply),'little');row['observed_task']=task
   if 'expected_task' in context:
    row['task_matches_application']=task==context['expected_task']
