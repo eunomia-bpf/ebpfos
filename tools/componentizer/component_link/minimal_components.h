@@ -2,6 +2,7 @@
 #pragma once
 #include <algorithm>
 #include <cstdlib>
+#include <atomic>
 #include <thread>
 #include "../pool.h"
 #include <vector>
@@ -138,9 +139,11 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
  std::vector<std::vector<std::pair<std::string,std::vector<unsigned>>>> scopedOwnersOf(nodes.size());
  {
   size_t count=nodes.size(),jobs=componentJobs(count);
-  size_t chunk=count?std::max<size_t>(1,(count+jobs-1)/jobs):0;
-  auto resolve=[&](size_t begin,size_t finish) {
-   for(size_t id=begin;id<finish;++id)
+  // Workers take small ranges as they finish, so a few expensive nodes do not leave the rest idle.
+  std::atomic<size_t> next{0};
+  auto resolve=[&] {
+   for(size_t begin;(begin=next.fetch_add(64))<count;)
+    for(size_t id=begin;id<std::min(count,begin+64);++id)
     for(auto &identity:nodes[id].scopedCopies) {
      auto *found=scopedOwnersOfIdentity(identity);
      if(!found)continue;
@@ -150,15 +153,16 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
     }
   };
   std::vector<std::thread> pool;
-  for(size_t begin=0;begin<count;begin+=chunk) {
-   size_t finish=std::min(count,begin+chunk);
-   if(pool.size()+1<jobs)pool.emplace_back(resolve,begin,finish);else resolve(begin,finish);
-  }
+  for(size_t worker=1;worker<jobs;++worker)pool.emplace_back(resolve);
+  resolve();
   for(auto &thread:pool)thread.join();
  }
+ stage("private-resolve",*componentStageClock());
  std::vector<std::vector<std::pair<unsigned,unsigned>>> contributions(nodes.size());
- auto collect=[&](size_t begin,size_t finish) {
-  for(size_t id=begin;id<finish;++id) {
+ std::atomic<size_t> nextRange{0};
+ auto collect=[&] {
+  for(size_t begin;(begin=nextRange.fetch_add(64))<nodes.size();)
+  for(size_t id=begin;id<std::min(nodes.size(),begin+64);++id) {
    auto &own=contributions[id];
    auto &scoped=scopedOwnersOf[id];
    for(auto &copy:nodes[id].copies)
@@ -179,14 +183,12 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
  {
   size_t jobs=componentJobs(nodes.size()),count=nodes.size();
   ebpfos::parallel::report("private-edges",jobs,count);
-  size_t chunk=count?std::max<size_t>(1,(count+jobs-1)/jobs):0;
   std::vector<std::thread> pool;
-  for(size_t begin=0;begin<count;begin+=chunk) {
-   size_t finish=std::min(count,begin+chunk);
-   if(pool.size()+1<jobs)pool.emplace_back(collect,begin,finish);else collect(begin,finish);
-  }
+  for(size_t worker=1;worker<jobs;++worker)pool.emplace_back(collect);
+  collect();
   for(auto &thread:pool)thread.join();
  }
+ stage("private-collect",*componentStageClock());
  std::vector<std::set<unsigned>> privateMembers(nodes.size());
  {
   // Each worker fills the sets of the nodes in its own range, reading the rows of every
