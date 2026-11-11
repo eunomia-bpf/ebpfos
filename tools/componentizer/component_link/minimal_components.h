@@ -282,11 +282,11 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
  for(unsigned id=0;id<nodes.size();++id) {
   bool patchable=nodes[id].body&&!nodes[id].definitions.empty(),hasEntry=false;
   for(auto &symbol:nodes[id].definitions) {
-   bool textAvailable=kinds[symbol]=="ftrace"||kinds[symbol]=="reserved_instruction"||kinds[symbol]=="native_instruction"||kinds[symbol]=="call_sites";
+   bool textAvailable=kindOf(symbol)=="ftrace"||kindOf(symbol)=="reserved_instruction"||kindOf(symbol)=="native_instruction"||kindOf(symbol)=="call_sites";
    // A syscall-table binding does not patch ordinary direct callers or
    // another callback table. Those callers still own their private copies.
    patchable&=textAvailable;
-   hasEntry|=textAvailable||(taskView&&kinds[symbol]=="syscall");
+   hasEntry|=textAvailable||(taskView&&kindOf(symbol)=="syscall");
   }
   patchableFunctions[id]=patchable;
   if(nodes[id].body) {
@@ -389,8 +389,8 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
     if(!ownedTable) {
      if(nodes[id].definitions.empty())unbound.insert(nodes[id].name);
      for(auto &symbol:nodes[id].definitions)
-      if(kinds[symbol]!="ftrace"&&kinds[symbol]!="reserved_instruction"&&kinds[symbol]!="native_instruction"&&kinds[symbol]!="call_sites"&&
-         !(taskView&&kinds[symbol]=="syscall"))unbound.insert(symbol);
+      if(kindOf(symbol)!="ftrace"&&kindOf(symbol)!="reserved_instruction"&&kindOf(symbol)!="native_instruction"&&kindOf(symbol)!="call_sites"&&
+         !(taskView&&kindOf(symbol)=="syscall"))unbound.insert(symbol);
     }
    }
    indirect+=calls[id].indirect;assembly+=calls[id].assembly;
@@ -404,8 +404,8 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   // instead of silently switching only the available copies.
   for(auto &holder:nativeHolders) {
    members.insert(holder);entryNames.insert(holder);
-   if(kinds[holder]!="ftrace"&&kinds[holder]!="reserved_instruction"&&kinds[holder]!="native_instruction"&&kinds[holder]!="call_sites"&&
-      !(taskView&&kinds[holder]=="syscall"))unbound.insert(holder);
+   if(kindOf(holder)!="ftrace"&&kindOf(holder)!="reserved_instruction"&&kindOf(holder)!="native_instruction"&&kindOf(holder)!="call_sites"&&
+      !(taskView&&kindOf(holder)=="syscall"))unbound.insert(holder);
   }
   if(members.empty())return {};
   std::string rootName=ownedTable?ownedTable->getString("symbol")->str():
@@ -468,8 +468,8 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
     // Callable identity is independent of whether its native body has a
     // text entry. Table-only methods still need their real BTF prototypes.
     callableBindings.push_back(json::Object{{"function",nodes[id].name},{"target",target}});
-    if(!ownedTable&&(kinds[target]=="ftrace"||kinds[target]=="reserved_instruction"||kinds[target]=="native_instruction"||kinds[target]=="call_sites"||
-       (taskView&&kinds[target]=="syscall")))
+    if(!ownedTable&&(kindOf(target)=="ftrace"||kindOf(target)=="reserved_instruction"||kindOf(target)=="native_instruction"||kindOf(target)=="call_sites"||
+       (taskView&&kindOf(target)=="syscall")))
      entryBindings.push_back(json::Object{{"function",nodes[id].name},{"target",target}});
    }
   if(ownedTable)for(auto &entry:entryNames) {
