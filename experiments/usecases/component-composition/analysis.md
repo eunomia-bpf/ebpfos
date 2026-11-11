@@ -15,13 +15,14 @@ each one is measured; the sections after them give the raw observations.
 | applications continue | PIDs 85/86 unchanged in all 54 phases of the 27-component boot, 165,811 / 165,543 file rounds; the same held in every earlier run | "The corrected pool in one boot" |
 | objects shared, not copied | one inode read by two processes through one descriptor; one cgroup's change does not slow the other | "A shared descriptor under two compositions" |
 | descriptor between processes | SCM_RIGHTS transfer, receiver reads and exits 0 | same |
-| blocked work outstanding across a switch | `read(2)` outstanding 2.0035–2.0038 s, returns after the switch | "Descriptor transfer and a blocked operation across a switch" |
+| blocked work outstanding across a switch | `read(2)` outstanding 2.0035–2.0038 s, returns after the switch; 54/54 phases complete a deferred AIO write and a fired POSIX timer across the link | "Descriptor transfer and a blocked operation across a switch", "The four measurements in one boot" |
 | repeated publication and rollback | 21 of 54 phases publish, 8.10–8.50 ms each, detach 27–41 µs; each of the 21 links and detach-restores, and the other 33 are refused transactions that leave the image's entries in place | "The corrected pool in one boot" |
-| code reclamation | ids 5, 11, 22 present at detach, ENOENT after 3 s | "Code reclamation, observed" |
+| code reclamation | 21/21 published phases: the program id is absent after the 3 s grace period **and** 24,576 bytes of BPF/module vmalloc are returned | "The four measurements in one boot" |
 | interior calls stay direct | 5 direct BPF-to-BPF calls, 0 kfunc, 0 helper in the published objects | "Ordinary interior calls stay direct" |
 | shared descriptor follows | the receiving process's composition, not the object's version | "A shared descriptor under two compositions" |
 | shared-field agreement | 26 of 27 components' two bodies write the same set of fields; `inet_bind2_bucket_init` disagrees on `fastreuse`/`fastreuseport` | "Differential effects, checked where a static check can reach" |
 | application restart or reconnection | none: no phase reopens, no socket changes | every run's snapshots |
+| switch pause, application-side | plain window 0.61 ms worst case in every phase; published window 12.01 ms median, so the switch adds ~11.4 ms as the application feels it | "The four measurements in one boot" |
 
 What is **not** established, and is reported as open:
 - the reachable pool is thin on the ext4 read, write and open paths. The 27
@@ -1222,3 +1223,47 @@ The filter is on the area's caller name (`bpf_jit`, `_module_alloc`,
 `bpf_prog`, `bpf_jit_binary`), because the machine's whole vmalloc total
 moves with unrelated work: an unfiltered host run read −327,680 bytes with
 nothing retiring at all.
+
+### The four measurements in one boot (scoped-pool-v2)
+
+One boot on the 27-component pool, one round, hold 12 s, witness on. **21 of
+54 phases published, covering 11 components**; both applications kept PIDs
+84/85 in all 54 phases and reached 184,712 / 184,678 file rounds.
+
+**Deferred work, both kinds, every phase.** 54 of 54 phases submitted the AIO
+write *and* armed a one-shot POSIX timer before the link. Every one collected
+its AIO completion (`events 1`) and every armed timer was disarmed afterwards,
+i.e. the timer wheel ran it. No phase needed the `pwrite` fallback. So work
+queued under one version completed under whatever version was installed when
+it ran, in all 54 windows, published and plain alike.
+
+**Reclamation, as bytes returned.** All 21 published phases report
+`vmalloc_before 24576`, `vmalloc_after 0`, i.e. **24,576 bytes of BPF/module
+vmalloc returned** — the same figure every time, which is what a JIT pack page
+looks like — with the published program's id absent after the 3 s grace
+period. 21 ids absent, none still present. This is the memory side of the
+retirement the earlier runs only showed as an absent id.
+
+**The switch as the application feels it.** The `getpid(2)` probe runs in the
+same cgroup both in the plain (no publication) and the published window, so
+the difference is the switch rather than the machine:
+
+| window | phases | max gap, median | min | max |
+|---|---:|---:|---:|---:|
+| plain, no publication | 54 | **0.61 ms** | 0.61 | 0.61 |
+| published | 54 | **12.01 ms** | 0.86 | 44.77 |
+
+The plain window's gap is identical in every phase, which is why it is a
+usable baseline: with no publication the same loop on the same cgroup has a
+0.61 ms worst case. The published window adds about **11.4 ms** of worst-case
+pause as the application itself measured it, and that is a different quantity
+from the loader's 8.1–8.5 ms control-operation duration reported earlier: the
+control time is the loader's, this is what interrupted the application's own
+syscall.
+
+**Attribution.** The witness recorded 12 hardware hits on published program
+addresses. Its task-name attribution is broken in this run by a QEMU target
+description that ElementTree could not parse (`unbound prefix`), so no row
+carries `task_comm`; the prefixes are now declared and the next run records
+which task ran each version, including a worker or RCU thread when the
+completion is deferred.
