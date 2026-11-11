@@ -220,8 +220,9 @@ def main():
         # The workload and the image choose the sweep; no name list does.
         selected = [(row['holder'], row['family']) for row in csv.DictReader(open(args.reach))
                     if int(row['reached_entries'] or 0) > 0]
-        if args.hooked:
-            selected = reach_without_hooked(tree, args, selected, rows)
+        # The exclusion always applies: a method an already-hooked table
+        # binds is not evidence of replacement below a hook.
+        selected = reach_without_hooked(tree, args, selected, rows)
     else:
         selected = []
         for family in [name for name in args.families.split(',') if name]:
