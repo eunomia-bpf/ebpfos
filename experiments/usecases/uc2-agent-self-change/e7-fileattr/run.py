@@ -10,10 +10,10 @@ from tools.aot.outputs import write_if_changed
 from runtime.link.image import prepare
 
 
-p=argparse.ArgumentParser();p.add_argument('--tree',type=Path,required=True);p.add_argument('--prepare-only',action='store_true');p.add_argument('--proposal',type=Path,default=Path(__file__).with_name('proposal.c'));p.add_argument('--run',required=True);p.add_argument('--witness',action='store_true');p.add_argument('--trace',type=int,default=0);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--tree',type=Path,required=True);p.add_argument('--prepare-only',action='store_true');p.add_argument('--proposal',type=Path,default=Path(__file__).with_name('proposal.c'));p.add_argument('--run',required=True);p.add_argument('--witness',action='store_true');p.add_argument('--trace',type=int,default=0);p.add_argument('--target');p.add_argument('--recipe');a=p.parse_args()
 tree=a.tree.resolve();work=tree/'inputs/usecases/e7';work.mkdir(parents=True,exist_ok=True)
 out=tree/'raw/e7'/a.run;out.mkdir(parents=True,exist_ok=True)
-config=json.loads(Path(__file__).with_name('config.json').read_text());target=config['target'];context=tree/'inputs'
+config=json.loads(Path(__file__).with_name('config.json').read_text());target=a.target or config['target'];config['recipe']=a.recipe or config['recipe'];context=tree/'inputs'
 commands=[];buffer=b'';row={'proposal':str(a.proposal),'function':target}
 scratch=tree/'raw/e7/staging';scratch.mkdir(parents=True,exist_ok=True)
 observer=JitObservation(scratch/('gdb-'+a.run),out) if a.witness else None
