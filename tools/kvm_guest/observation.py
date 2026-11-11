@@ -69,6 +69,8 @@ class JitObservation:
     else:
      for child in element:visit(child)
    visit(annex('target.xml'));self.registers=registers
+  if name not in self.registers:
+   raise RuntimeError(f'target description lists no {name} register')
   return self.registers[name]
  def observe_task(self,row):
   """Record current_task using image and application snapshot identities.
