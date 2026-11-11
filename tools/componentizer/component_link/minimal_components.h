@@ -1,8 +1,22 @@
 // SPDX-License-Identifier: GPL-2.0-only
 #pragma once
+#include <algorithm>
+#include <cstdlib>
+#include <thread>
 #include <vector>
 #include <functional>
 #include <optional>
+
+// The worker count: the caller's JOBS value when it sets COMPONENT_JOBS, and
+// every available core otherwise. Each holder is independent, so the default
+// is the machine's own parallelism rather than one core.
+static inline size_t componentJobs() {
+ if (const char *jobs = std::getenv("COMPONENT_JOBS")) {
+  size_t value = std::strtoul(jobs, nullptr, 10);
+  if (value) return value;
+ }
+ return std::max<size_t>(1, std::thread::hardware_concurrency());
+}
 
 // The existing reader supplies final native owners and transitive inline
 // copies. Attach private copies without merging their holders. Constant
@@ -200,11 +214,16 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    if(!target){++facts.indirect;continue;}
    if(!target->isIntrinsic())facts.targets.insert(target->getName().str());
   }
- // Emit each complete holder before building the next; the full closure set
- // must not coexist with a second, whole-catalog JSON allocation.
- for(auto &[group,stored]:groups) {
+ // One holder's component, from read-only state only, so holders build in
+ // parallel: nothing below mutates the module, the nodes or the tables.
+ struct Built { std::optional<json::Object> component;
+  std::optional<json::Object> observed;
+  std::set<std::string> observedMembers,observedEntries,observedSources;
+  bool observedFileOperations=false; };
+ auto build=[&](unsigned group, const std::vector<unsigned> &stored)->Built {
+  Built result;
   std::set<unsigned> ids;
-  auto pending=std::move(stored);
+  auto pending=stored;
   while(!pending.empty()) {
    unsigned id=pending.back();pending.pop_back();
    if(!ids.insert(id).second)continue;
@@ -245,7 +264,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    if(kinds[holder]!="ftrace"&&kinds[holder]!="reserved_instruction"&&kinds[holder]!="native_instruction"&&kinds[holder]!="call_sites"&&
       !(taskView&&kinds[holder]=="syscall"))unbound.insert(holder);
   }
-  if(members.empty())continue;
+  if(members.empty())return {};
   std::string rootName=ownedTable?ownedTable->getString("symbol")->str():
    nodes[group].body?nodes[group].name:*nodes[group].definitions.begin();
   std::string name=(ownedTable?"operations:":"function:")+rootName;
@@ -319,7 +338,9 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
     {"open_indirect_calls",int64_t(indirect)}};
    bool fileOperations=false;
    for(auto &table:tables)fileOperations|=table.getAsObject()->getString("type")=="file_operations";
-   if(!observe(summary,members,entryNames,sourceMembers,fileOperations))continue;
+   result.observed=std::move(summary);
+   result.observedMembers=members;result.observedEntries=entryNames;
+   result.observedSources=sourceMembers;result.observedFileOperations=fileOperations;
   }
   std::set<std::string> privateNames=members;if(!ownedTable)privateNames.erase(rootName);
   json::Object component{{"id",name},{"kind",ownedTable?"operations":"function"},
@@ -334,7 +355,40 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    {"operations_table_copy_barriers",std::move(tableRefusals)},
    {"replaceable",replaceable}};
   if(ownedTable)component.erase("root_function");
-  emit(std::move(component));
+  result.component=std::move(component);
+  return result;
+ };
+ // The image graph above is shared and read-only; each worker fills its own
+ // slot and the catalog's own `groups` order reproduces the single-threaded
+ // output byte for byte, whatever order the workers finish in. Holding every
+ // built component raises peak memory by the catalog's own size, which the
+ // control measures beside the wall time; each slot is released as it emits.
+ std::vector<unsigned> order;
+ for(auto &entry:groups)order.push_back(entry.first);
+ std::vector<Built> built(order.size());
+ auto worker=[&](size_t begin,size_t end) {
+  for(size_t at=begin;at<end;++at)built[at]=build(order[at],groups[order[at]]);
+ };
+ {
+  size_t jobs=componentJobs(),count=order.size();
+  size_t chunk=count?std::max<size_t>(1,(count+jobs-1)/jobs):0;
+  std::vector<std::thread> pool;
+  for(size_t begin=0;begin<count;begin+=chunk) {
+   size_t finish=std::min(count,begin+chunk);
+   if(pool.size()+1<jobs)pool.emplace_back(worker,begin,finish);else worker(begin,finish);
+  }
+  for(auto &thread:pool)thread.join();
+ }
+ // The observer writes shared files and counters, so it runs here, serially,
+ // in the catalog's own order.
+ for(auto &row:built) {
+  if(row.observed&&observe) {
+   if(!observe(*row.observed,row.observedMembers,row.observedEntries,
+               row.observedSources,row.observedFileOperations))
+    row.component.reset();
+  }
+  if(row.component)emit(std::move(*row.component));
+  row.component.reset();
  }
  std::set<std::string> sourceUnits;
  if(!module.getSourceFileName().empty()&&module.getSourceFileName()!="llvm-link")
