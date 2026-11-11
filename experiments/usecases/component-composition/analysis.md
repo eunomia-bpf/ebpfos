@@ -12,7 +12,7 @@ each one is measured; the sections after them give the raw observations.
 | one boot, two processes, different compositions | `avg_vruntime` ran as program 13 in one cgroup and 19 in the other, then 52 and 58; witness-proven execution | "One boot, two compositions, one component" |
 | several components per process | **11 components publish** in the 27-component boot, both sides each (21 of 54 phases) | "The corrected pool in one boot" |
 | boundary below an existing hook | operations-table holders, with struct_ops-hooked tables excluded | "Which components and why ineligible" |
-| applications continue | PIDs 85/86 unchanged in all 54 phases of the 27-component boot, 165,811 / 165,543 file rounds; the same held in every earlier run | "The corrected pool in one boot" |
+| applications continue | PIDs unchanged in all 54 phases of every boot that ran the pool (84/85, 85/86 in different boots), reaching 165,811–184,712 file rounds per application window; no phase reopens a file or socket | "The corrected pool in one boot", "The four measurements in one boot" |
 | objects shared, not copied | one inode read by two processes through one descriptor; one cgroup's change does not slow the other | "A shared descriptor under two compositions" |
 | descriptor between processes | SCM_RIGHTS transfer, receiver reads and exits 0 | same |
 | blocked work outstanding across a switch | `read(2)` outstanding 2.0035–2.0038 s, returns after the switch; 54/54 phases complete a deferred AIO write and a fired POSIX timer across the link | "Descriptor transfer and a blocked operation across a switch", "The four measurements in one boot" |
@@ -22,7 +22,8 @@ each one is measured; the sections after them give the raw observations.
 | shared descriptor follows | the receiving process's composition, not the object's version | "A shared descriptor under two compositions" |
 | shared-field agreement | 26 of 27 components' two bodies write the same set of fields; `inet_bind2_bucket_init` disagrees on `fastreuse`/`fastreuseport` | "Differential effects, checked where a static check can reach" |
 | application restart or reconnection | none: no phase reopens, no socket changes | every run's snapshots |
-| switch pause, application-side | plain window 0.61 ms worst case in every phase; published window 12.01 ms median, so the switch adds ~11.4 ms as the application feels it | "The four measurements in one boot" |
+| which task executed a version | 12 hardware hits on published code in one boot; the executing task is named from the kernel's own `current_task`, e.g. `left-c17-0` under `swapper/2`, and a stop with no task set says so | "Attribution: which program, and now which task" |
+| switch pause, application-side | plain window 30.6 µs–0.61 ms worst case; published window 8.35–12.04 ms median, so the switch is what the application feels, not the host's noise floor | "The four measurements in one boot" |
 
 What is **not** established, and is reported as open:
 - the reachable pool is thin on the ext4 read, write and open paths. The 27
@@ -60,6 +61,12 @@ What is **not** established, and is reported as open:
   agree, and `inet_bind2_bucket_init` is reported as disagreeing on
   `fastreuse`/`fastreuseport`. Equal values are not checked.
 - reclamation is shown for the programs probed, not for every version.
+- task attribution resolves on some stops only: a CPU whose `current_task`
+  is not yet set reads zero, and one resolved hit has an empty `comm`. So the
+  witness says which task ran a version *when the kernel had one*, and the
+  row distinguishes that from "not observed". One boot shows one named task
+  (`swapper/2`); a claim about the workload's own processes needs a hit taken
+  while one of them is running.
 
 Resources: repository revision and kernel commit are recorded in each run's
 `observations.json`; raw guest transcripts are under
