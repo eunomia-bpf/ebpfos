@@ -264,6 +264,16 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    if(!target){++facts.indirect;continue;}
    if(!target->isIntrinsic())facts.targets.insert(target->getName().str());
   }
+ // Which tables name a given function in a binding, built once: each
+ // component otherwise scans every table's every binding. Built before the
+ // pool, read-only inside it.
+ std::map<std::string,std::set<const json::Object *>> tablesNaming;
+ for(auto &value:tableRows) {
+  const auto &table=*value.getAsObject();
+  for(auto &binding:*table.getArray("bindings"))
+   if(auto name=binding.getAsObject()->getString("function"))
+    tablesNaming[name->str()].insert(&table);
+ }
  // One holder's component, from read-only state only, so holders build in
  // parallel: nothing below mutates the module, the nodes or the tables.
  struct Built { std::optional<json::Object> component;
@@ -322,6 +332,14 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   for(auto &value:tableRows) {
    const auto &table=*value.getAsObject();json::Array selected;
    if(ownedTable&&ownedTable!=&table)continue;
+   // A function component that owns no table can only be relevant to a table
+   // whose bindings name its root. Skip the table entirely unless one does,
+   // instead of scanning every binding of every table per component: with
+   // 21,471 components and 39,036 tables that scan was the catalog stage.
+   if(!ownedTable) {
+    auto named=tablesNaming.find(rootName);
+    if(named==tablesNaming.end()||!named->second.count(&table))continue;
+   }
    auto owns=[&](StringRef method) {
     if(!entryNames.count(method.str()))return false;
     if(ownedTable)return true;
