@@ -63,9 +63,9 @@ tools: $(T)/pahole
 # the bytes differ; the stamp records that the capture ran.
 features: $(T)/features.stamp
 $(T)/features.stamp: $(IN)/native.bzImage $(IN)/native.vmlinux
-	mkdir -p $(T)/features.new
-	$(PYTHON) tools/compiler.py sections capture-features $(IN)/native.bzImage $(IN)/native.vmlinux $(T)/features.new
-	cmp -s $(T)/features.new/feature-bits.tsv $(IN)/feature-bits.tsv || cp $(T)/features.new/feature-bits.tsv $(IN)/feature-bits.tsv
+	mkdir -p $(T)/features.capture
+	$(PYTHON) tools/compiler.py sections capture-features $(IN)/native.bzImage $(IN)/native.vmlinux $(T)/features.capture
+	cmp -s $(T)/features.capture/feature-bits.tsv $(IN)/feature-bits.tsv || cp $(T)/features.capture/feature-bits.tsv $(IN)/feature-bits.tsv
 	touch $@
 
 # units.mk decides which units to lower; compilation.json changes only when a

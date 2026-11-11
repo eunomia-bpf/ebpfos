@@ -64,7 +64,7 @@ def btf_order_difference(tree, left_path, right_path):
     The complete object outside .BTF must still be byte-identical.
     """
     previous = os.environ.get('PATH', '')
-    os.environ['PATH'] = str(tree/'features.new/bpftool')+os.pathsep+previous
+    os.environ['PATH'] = str(tree/'features.capture/bpftool')+os.pathsep+previous
     try:
         a, b = [btf_dump(path) for path in (left_path, right_path)]
         images = [ELF(path, machine=247) for path in (left_path, right_path)]
