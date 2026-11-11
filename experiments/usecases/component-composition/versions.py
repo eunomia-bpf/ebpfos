@@ -33,18 +33,31 @@ from tools.aot.outputs import write_if_changed  # noqa: E402
 
 
 def disassembly(path, work):
+    """One entry per function, holding every instruction of its body.
+
+    `llvm-objdump` prints a header for each basic-block label it synthesizes
+    (`0000000000000078 <LBB0_8>:`) as well as for each function, so a body
+    that starts a header on any `<...>` line is cut off at its first branch.
+    The object's own function symbols say which headers are functions.
+    """
     text = subprocess.run(['llvm-objdump-18', '-d', '--no-show-raw-insn', str(path)],
                           capture_output=True, text=True, check=True).stdout
-    functions, current = {}, None
+    functions = {}
+    symbols = {name for _, name, _, _, _ in ELF(path, machine=None).functions()}
+    current = None
     for line in text.splitlines():
         header = re.match(r'^[0-9a-f]+ <(.+)>:$', line.strip())
-        if header:
+        if header and header.group(1) in symbols:
             current = header.group(1)
             functions[current] = []
-        # A branch line ends in its target's label (`goto +0x35 <LBB0_25>`);
-        # dropping every line that holds a `<` drops every branch, so a body
-        # that differs only in a branch's shape reads as identical.
+        elif header:
+            # A basic-block label: it names no function, so it neither starts
+            # one nor contributes an instruction to the current body.
+            continue
         elif current and line.strip():
+            # A branch line ends in its target's label (`goto +0x35 <LBB0_25>`);
+            # dropping every line that holds a `<` drops every branch, so a body
+            # that differs only in a branch's shape reads as identical.
             functions[current].append(re.sub(r'\s+', ' ', line.split('\t')[-1].strip()))
     return functions
 
