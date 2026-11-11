@@ -65,12 +65,19 @@ class JitObservation:
     if tag=='include':visit(annex(element.attrib['href']))
     elif tag=='reg':
      number=int(element.attrib.get('regnum',number))
+     bits=int(element.attrib.get('bits','32'))
+     # 'g' packs registers in order at their own widths, so a fixed stride
+     # is wrong: keep the byte offset and width of each name.
+     offsets[element.attrib['name']]=(byte_offset[0],bits//8)
      registers[element.attrib['name']]=number;number+=1
+     byte_offset[0]+=bits//8
     else:
      for child in element:visit(child)
-   visit(annex('target.xml'));self.registers=registers
+   offsets={};byte_offset=[0]
+   visit(annex('target.xml'));self.registers=registers;self.offsets=offsets
   if name not in self.registers:
-   raise RuntimeError(f'target description lists no {name} register')
+   raise RuntimeError(f'target description lists no {name} register; '
+                      f'it lists {sorted(self.registers)[:40]}')
   return self.registers[name]
  def observe_task(self,row):
   """Record current_task using image and application snapshot identities.
@@ -80,8 +87,18 @@ class JitObservation:
   continuing application's task pointer and PID from its object snapshot.
   """
   context=self.task_context;row['task_context']=dict(context)
+  # gs_base must come from the 'g' packet: QEMU 8.2 KVM synchronises CPU
+  # state in 'g' but not in 'p', so a 'p' read of this register returns
+  # zero while the 'g' blob carries the live kernel GS base. capture() already
+  # fetched 'g' for this stop.
   number=self.register_number('gs_base')
-  reply=self.request(f'p{number:x}');row['gs_base_reply']=reply
+  blob=row.get('registers_reply') or ''
+  offset,width=getattr(self,'offsets',{}).get('gs_base',(None,None))
+  if offset is not None and width and len(blob) >= (offset+width)*2:
+   reply=blob[offset*2:(offset+width)*2]
+  else:
+   reply=self.request(f'p{number:x}')
+  row['gs_base_reply']=reply
   base=int.from_bytes(bytes.fromhex(reply),'little')
   slot=(base+context['percpu_offset']) & ((1<<64)-1)
   row['current_task_slot']=slot
