@@ -239,6 +239,12 @@ special-measure: special-prepare
 	$(PYTHON) $(SPECIAL_SOURCE)/measure.py --tree $(T) --run $(SPECIAL_RUN) pairs
 special-measure-o2: special-prepare
 	$(PYTHON) $(SPECIAL_SOURCE)/measure.py --tree $(T) --run $(SPECIAL_RUN) o2
+# Stock with and without what a specialization could remove: this
+# configuration against the same one with the security modules, audit, memory
+# cgroups, seccomp, file notification and CPU mitigations on, on the pread path.
+.PHONY: special-features
+special-features:
+	$(PYTHON) $(SPECIAL_SOURCE)/measure.py --tree $(T) --run $(SPECIAL_RUN) features
 special-summary:
 	$(PYTHON) $(SPECIAL_SOURCE)/measure.py --tree $(T) --run $(SPECIAL_RUN) summarize
 
