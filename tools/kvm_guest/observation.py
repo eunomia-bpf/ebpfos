@@ -104,10 +104,14 @@ class JitObservation:
   # user base and is not where per-CPU data lives.
   name='k_gs_base' if 'k_gs_base' in self.registers else 'gs_base'
   number=self.register_number(name)
+  # The plain annex declares the segment bases 4 bytes wide, which is the
+  # architectural selection width, not the 64-bit base the CPU uses. Read the
+  # eight bytes at the declared offset so a full base is recovered; fall back
+  # to the 'p' packet only if the blob is too short to hold one.
   blob=row.get('registers_reply') or ''
-  offset,width=self.offsets.get(name,(None,None))
-  if offset is not None and width and len(blob) >= (offset+width)*2:
-   reply=blob[offset*2:(offset+width)*2]
+  offset=self.offsets.get(name,(None,None))[0]
+  if offset is not None and len(blob) >= (offset+8)*2:
+   reply=blob[offset*2:(offset+8)*2]
   else:
    reply=self.request(f'p{number:x}')
   row['gs_base_reply']=reply
