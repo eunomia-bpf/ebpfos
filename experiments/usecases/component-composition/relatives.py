@@ -141,9 +141,11 @@ def main():
                 by_file.setdefault(sources[name], set()).add(name)
 
     def show(release, path):
-        result = subprocess.run(['git', '-C', str(args.kernel), 'show', release+':'+path],
-                                capture_output=True, text=True)
-        return strip(result.stdout) if result.returncode == 0 else None
+        from alternate import release_text
+        try:
+            return strip(release_text(args.kernel, release, path))
+        except SystemExit:
+            return None
 
     def image(path):
         """The source the image compiles: its own file, patched or not."""

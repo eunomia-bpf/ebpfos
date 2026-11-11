@@ -155,8 +155,11 @@ def main():
     relatives = out/'relatives.csv'
     if not relatives.is_file():
         # Every release tag the kernel clone carries, not one series: a path
-        # function may be unchanged across 7.x and differ from 6.12.
-        tags = sorted(subprocess.run(['git', '-C', str(args.kernel), 'tag', '--list'],
+        # function may be unchanged across 7.x and differ from 6.12. A queued
+        # job's snapshot has no kernel git, so the shared resolver finds one.
+        from alternate import kernel_clone
+        tags = sorted(subprocess.run(['git', '-C', str(kernel_clone(args.kernel)),
+                                      'tag', '--list'],
                                      capture_output=True, text=True, check=True).stdout.split())
         command = [sys.executable, str(HERE/'relatives.py'), '--tree', str(tree),
                    '--scope', args.scope, '--releases', *tags,

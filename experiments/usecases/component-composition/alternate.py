@@ -119,8 +119,24 @@ def scan(text):
     return found
 
 
+def kernel_clone(kernel):
+    """The git repository that carries the release tags.
+
+    A queued job runs in a frozen snapshot whose `kernel` is a plain copy of
+    the sources with no `.git`, so the tags are unreachable from there. The
+    repository's own submodule clone is the same kernel upstream and is a git
+    repository, so a directory without one resolves to it.
+    """
+    for candidate in (Path(kernel), ROOT/'kernel',
+                      Path('/workspaces/repository/kernel')):
+        if (candidate/'.git').exists():
+            return candidate
+    raise SystemExit(f'no git clone of the kernel below {kernel}')
+
+
 def release_text(kernel, release, path):
-    result = subprocess.run(['git', '-C', str(kernel), 'show', release+':'+path],
+    result = subprocess.run(['git', '-C', str(kernel_clone(kernel)),
+                             'show', release+':'+path],
                             capture_output=True, text=True)
     if result.returncode:
         raise SystemExit(f'{release} does not carry {path}: {result.stderr.strip()}')
