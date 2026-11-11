@@ -31,6 +31,15 @@ void NAME(tail)(unsigned char *d, int value, unsigned n) {
 void NAME(zero)(unsigned char *d, int value, unsigned n) {
     __builtin_memset(d, 0, n);
 }
+void NAME(page)(unsigned char *d, int value, unsigned n) {
+    __builtin_memset(d, 0, 4096);
+}
+void NAME(page_value)(unsigned char *d, int value, unsigned n) {
+    __builtin_memset(d, value, 4096 + 8);
+}
+void NAME(page_tail)(unsigned char *d, int value, unsigned n) {
+    __builtin_memset(d, value, 4096 + 5);
+}
 '''
 HARNESS = r'''
 #include <stdint.h>
@@ -39,27 +48,27 @@ HARNESS = r'''
 typedef void (*fill_fn)(unsigned char *, int, unsigned);
 #define DECL(n) void original_##n(unsigned char *,int,unsigned); \
                 void lifted_##n(unsigned char *,int,unsigned);
-DECL(dynamic) DECL(bounded) DECL(large) DECL(short_fill) DECL(tail) DECL(zero)
+DECL(dynamic) DECL(bounded) DECL(large) DECL(short_fill) DECL(tail) DECL(zero) DECL(page) DECL(page_value) DECL(page_tail)
 static uint64_t state = 0x392cdf136807ULL;
 static uint64_t random_word(void) { state^=state<<13;state^=state>>7;state^=state<<17;return state; }
 int main(void) {
-    fill_fn original[]={original_dynamic,original_bounded,original_large,original_short_fill,original_tail,original_zero};
-    fill_fn lifted[]={lifted_dynamic,lifted_bounded,lifted_large,lifted_short_fill,lifted_tail,lifted_zero};
-    static const unsigned edges[]={0,1,7,8,127,128,129,1023,1024,1043,1216,2047};
-    _Alignas(64) unsigned char initial[2304], expected[2304], actual[2304];
+    fill_fn original[]={original_dynamic,original_bounded,original_large,original_short_fill,original_tail,original_zero,original_page,original_page_value,original_page_tail};
+    fill_fn lifted[]={lifted_dynamic,lifted_bounded,lifted_large,lifted_short_fill,lifted_tail,lifted_zero,lifted_page,lifted_page_value,lifted_page_tail};
+    static const unsigned edges[]={0,1,7,8,127,128,129,1023,1024,1043,1216,2047,4095,4096,4097,4200};
+    _Alignas(64) unsigned char initial[4352], expected[4352], actual[4352];
     for(unsigned i=0;i<10000;++i) {
         for(unsigned j=0;j<sizeof(initial);++j) initial[j]=random_word();
-        unsigned n=i<sizeof(edges)/sizeof(edges[0])?edges[i]:(unsigned)random_word()%2048;
+        unsigned n=i<sizeof(edges)/sizeof(edges[0])?edges[i]:(unsigned)random_word()%4200;
         int value=(int)random_word();
-        for(unsigned f=0;f<6;++f) {
+        for(unsigned f=0;f<9;++f) {
             memcpy(expected,initial,sizeof(initial));memcpy(actual,initial,sizeof(initial));
-            original[f](expected+64,value,n);lifted[f](actual+64,value,n);
+            unsigned shift=(unsigned)(i%8);original[f](expected+64+shift,value,n);lifted[f](actual+64+shift,value,n);
             if(memcmp(expected,actual,sizeof(actual))) {
                 fprintf(stderr,"fill mismatch fixture=%u case=%u length=%u value=%d\n",f,i,n,value);return 1;
             }
         }
     }
-    puts("60000 native memset comparisons: zero/tails/alignment/value truncation/guard bytes pass");
+    puts("90000 native memset comparisons: zero/tails/alignment/value truncation/guard bytes pass");
 }
 '''
 
@@ -75,8 +84,13 @@ def main():
         for prefix in ('original_', 'lifted_'):
             subprocess.run(list(map(str, ('clang', '-O1', '-g', '-fno-builtin', '-fno-vectorize', '-fno-slp-vectorize', '-DPREFIX=' + prefix, '-emit-llvm', '-c', out / 'source.c', '-o', out / (prefix + '.bc')))), check=True)
         subprocess.run(list(map(str, ('opt', '-load-pass-plugin=' + str(plugin), '-passes=p-x86-lower,verify', out / 'lifted_.bc', '-o', out / 'lowered.bc'))), check=True, env={**os.environ, 'P_X86_TABLE': str(out / 'table.tsv')})
-        for source, target in [('original_.bc','original.o'),('lowered.bc','lifted.o')]:
-            subprocess.run(list(map(str, ('llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', out / source, '-o', out / target))), check=True)
-        subprocess.run(list(map(str, ('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', out / 'lowered.bc', '-o', out / 'bpf.o'))), check=True)
-        subprocess.run(list(map(str, ('clang', '-O2', out / 'harness.c', out / 'original.o', out / 'lifted.o', '-o', out / 'compare'))), check=True)
-        subprocess.run(list(map(str, (out / 'compare',))), check=True)
+        # The two lowerings of a memset: the x86 plugin's, and the optimizer's own expansion of the
+        # memsets that remain after it (eight-byte words, then bytes), here run on the source IR.
+        subprocess.run(list(map(str, ('opt', '-load-pass-plugin=' + str(toolchain.path('memory.so')), '-passes=ebpfos-memory-loops,verify', out / 'lifted_.bc', '-o', out / 'looped.bc'))), check=True)
+        subprocess.run(list(map(str, ('llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', out / 'original_.bc', '-o', out / 'original.o'))), check=True)
+        for source in ('lowered.bc', 'looped.bc'):
+            subprocess.run(list(map(str, ('llc', '-mtriple=x86_64-pc-linux-gnu', '-filetype=obj', out / source, '-o', out / 'lifted.o'))), check=True)
+            subprocess.run(list(map(str, ('llc', '-mtriple=bpf', '-mcpu=v3', '-filetype=obj', out / source, '-o', out / 'bpf.o'))), check=True)
+            subprocess.run(list(map(str, ('clang', '-O2', out / 'harness.c', out / 'original.o', out / 'lifted.o', '-o', out / 'compare'))), check=True)
+            subprocess.run(list(map(str, (out / 'compare',))), check=True)
+

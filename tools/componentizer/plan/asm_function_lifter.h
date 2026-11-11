@@ -1260,6 +1260,57 @@ public:
             }
             break;
           }
+          // REP STOS with the direction flag known clear (the C entry's, and no STD in the
+          // function): whole eight-byte words first, then the remaining words. The one-word loop
+          // below is one byte store per iteration for STOSB, since the BPF backend splits a
+          // store it cannot see aligned. Every byte gets what REP STOS writes, in another order.
+          bool forwardOnly=abi.directionFlagClear;
+          for (const auto &candidate:instructions)
+            if (decoder.opcodes->getName(candidate.inst.getOpcode())=="STD") forwardOnly=false;
+          if (stringStore && repeat && forwardOnly && bytes<8) {
+            Value *count=read(registerNumber("RCX")),*dest=read(registerNumber("RDI")),
+                *value=read(registerNumber(bytes==1?"AL":bytes==2?"AX":"EAX"));
+            if (!count || !dest || !value) return fail(error);
+            LLVMContext &context=function.getContext();
+            unsigned shift=Log2_32(8/bytes);
+            Value *pointer=builder.CreateIntToPtr(dest,builder.getPtrTy());
+            Value *words=builder.CreateLShr(count,shift);
+            Value *start=builder.CreateShl(words,shift);
+            Value *pattern=builder.CreateMul(builder.CreateZExt(value,builder.getInt64Ty()),
+                builder.getInt64(UINT64_MAX/((uint64_t(1)<<(bytes*8))-1)));
+            auto *head=builder.GetInsertBlock();
+            auto *wide=BasicBlock::Create(context,"rep.wide",&function);
+            auto *rest=BasicBlock::Create(context,"rep.rest",&function);
+            auto *tail=BasicBlock::Create(context,"rep.tail",&function);
+            auto *done=BasicBlock::Create(context,"rep.done",&function);
+            builder.CreateCondBr(builder.CreateICmpEQ(words,builder.getInt64(0)),rest,wide);
+            builder.SetInsertPoint(wide);
+            auto *wordIndex=builder.CreatePHI(builder.getInt64Ty(),2);
+            wordIndex->addIncoming(builder.getInt64(0),head);
+            builder.CreateAlignedStore(pattern,builder.CreateGEP(builder.getInt64Ty(),pointer,wordIndex),
+                Align(8),volatileMemoryAccesses);
+            Value *nextWord=builder.CreateAdd(wordIndex,builder.getInt64(1));
+            wordIndex->addIncoming(nextWord,wide);
+            builder.CreateCondBr(builder.CreateICmpNE(nextWord,words),wide,rest);
+            builder.SetInsertPoint(rest);
+            auto *first=builder.CreatePHI(builder.getInt64Ty(),2);
+            first->addIncoming(start,head);first->addIncoming(start,wide);
+            builder.CreateCondBr(builder.CreateICmpEQ(first,count),done,tail);
+            builder.SetInsertPoint(tail);
+            auto *element=builder.CreatePHI(builder.getInt64Ty(),2);
+            element->addIncoming(first,rest);
+            builder.CreateAlignedStore(value,builder.CreateGEP(builder.getIntNTy(bytes*8),pointer,element),
+                Align(bytes),volatileMemoryAccesses);
+            Value *nextElement=builder.CreateAdd(element,builder.getInt64(1));
+            element->addIncoming(nextElement,tail);
+            builder.CreateCondBr(builder.CreateICmpNE(nextElement,count),tail,done);
+            builder.SetInsertPoint(done);
+            Value *advanced=builder.CreatePtrToInt(builder.CreateGEP(builder.getInt8Ty(),pointer,
+                builder.CreateMul(count,builder.getInt64(bytes))),builder.getInt64Ty());
+            if (!write(registerNumber("RCX"),builder.getInt64(0)) || !write(registerNumber("RDI"),advanced))
+              return fail(error);
+            continue;
+          }
           BasicBlock *loop=nullptr,*next=nullptr;
           if (repeat) {
             loop=BasicBlock::Create(function.getContext(),"rep.test",&function);
