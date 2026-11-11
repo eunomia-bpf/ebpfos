@@ -1294,6 +1294,15 @@ a debugger that reads virtual memory (QEMU's `qemu.PhyMemMode` off, or a
 guest-side reader) would reach it, and nothing in the base or the arithmetic
 needs to change.
 
+A fourth boot (`scoped-attrib9`) is the one that carries every measurement
+at once, including the task name: **21 of 54** phases publish, **54 of 54**
+deferred completions, **21 of 21** reclamations at 24,576 bytes, a pause of
+**12.01 ms** against a **30.6 µs** plain baseline (a 392-fold contrast), **12
+hardware hits** on published code, and the task named for an executed
+version. Its guest was admitted at 57,464 MiB free with a 12,288 MiB reserve
+and reached a peak of 1,032,764 KiB resident for 8,192 MiB configured, which
+is the memory record the coordinator asked for.
+
 A third boot (`scoped-attrib8`, 8 GiB of guest RAM so the witness's
 register reads are exercised) confirms all four again: **21 of 54** phases
 publish, **54 of 54** deferred completions, **21 of 21** reclamations at
