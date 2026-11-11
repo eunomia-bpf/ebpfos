@@ -36,8 +36,14 @@ def definition_text(tree, kernel, holder, release, scope):
     from alternate import release_text, scan
     sources = {line['function']: line['file'].replace('/ebpfos/source/', '')
                for line in csv.DictReader((tree/'inputs'/scope/'function-sources.csv').open())}
-    row = next(row for row in csv.DictReader((tree/'inputs'/scope/'components.csv').open())
-               if row['id'] == holder)
+    catalog = tree/'inputs'/scope/'components.csv'
+    # Discovery streams this file in place: header first, then one row per
+    # component. A sweep that reads it while another lane's discovery is
+    # writing sees a short file, so say that instead of failing obscurely.
+    row = next((row for row in csv.DictReader(catalog.open()) if row['id'] == holder), None)
+    if row is None:
+        raise SystemExit(f'{holder} is not in {catalog}; a discovery run is '
+                         f'probably writing it. Re-run once {catalog} is complete.')
     names = json.loads(row['holder_functions'])
     texts = {}
     for path in sorted({sources[name] for name in names if name in sources}):
