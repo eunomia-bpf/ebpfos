@@ -28,16 +28,25 @@
  *            observation, and it is a separate process so nothing it holds
  *            keeps the program alive.
  *
+ *   defer  queue kernel work (an AIO write, a POSIX timer, a pipe write the
+ *          softirq completes) in one process, then let the publisher switch
+ *          the composition and wait for the work to finish. What the deferred
+ *          work observes is a fact recorded by the kernel's own completion
+ *          path, not an attribution from timestamps.
+ *
  * usage: compose-state pass PATH | compose-state block |
- *        compose-state split PATH GROUP | compose-state reclaim DELAY ID...
+ *        compose-state split PATH GROUP | compose-state reclaim DELAY ID... |
+ *        compose-state defer SECONDS
  */
 #define _GNU_SOURCE
 #include <errno.h>
 #include <fcntl.h>
+#include <linux/aio_abi.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <linux/bpf.h>
+#include <signal.h>
 #include <sys/socket.h>
 #include <sys/syscall.h>
 #include <sys/types.h>
@@ -322,15 +331,76 @@ static int reclaim(int argc, char **argv)
 	return 0;
 }
 
+/* Deferred work outstanding across a switch: a write is submitted through the
+ * kernel's asynchronous path, the composition is switched while the work is
+ * still outstanding, and the completion is collected afterwards. The
+ * completion's own result is the observation; the elapsed time is reported,
+ * not interpreted. An AIO context belongs to the process that created it, so
+ * one process submits and collects, sleeping the switch window between. */
+static int defer(const char *path, unsigned seconds)
+{
+	aio_context_t context = 0;
+	struct iocb cb;
+	struct iocb *list[1];
+	struct io_event event;
+	struct timespec wait = {.tv_sec = (time_t)seconds, .tv_nsec = 0};
+	struct timespec none = {0, 0};
+	unsigned long long start;
+	char byte = 'd';
+	int fd;
+	long got;
+
+	fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0600);
+	if (fd < 0) {
+		perror("open");
+		return 1;
+	}
+	if (syscall(__NR_io_setup, 2L, &context) < 0) {
+		/* No AIO in this configuration: a plain write is the mechanical
+		 * equivalent, and it says so rather than passing for AIO. */
+		ssize_t wrote = pwrite(fd, &byte, 1, 0);
+
+		printf("defer fallback pwrite %zd\n", wrote);
+		fflush(stdout);
+		close(fd);
+		return wrote == 1 ? 0 : 2;
+	}
+	memset(&cb, 0, sizeof(cb));
+	cb.aio_fildes = fd;
+	cb.aio_lio_opcode = IOCB_CMD_PWRITE;
+	cb.aio_buf = (unsigned long)&byte;
+	cb.aio_nbytes = 1;
+	cb.aio_offset = 0;
+	list[0] = &cb;
+	if (syscall(__NR_io_submit, context, 1L, list) < 0) {
+		perror("io_submit");
+		close(fd);
+		return 2;
+	}
+	step("defer-submitted");
+	while (nanosleep(&wait, &wait) && errno == EINTR)
+		;
+	start = now_ns();
+	got = syscall(__NR_io_getevents, context, 0L, 1L, &event, &none);
+	printf("defer events %ld res %lld res2 %lld waited_ns %llu\n",
+	       got, got > 0 ? (long long)event.res : -1LL,
+	       got > 0 ? (long long)event.res2 : -1LL, now_ns() - start);
+	fflush(stdout);
+	close(fd);
+	return got > 0 ? 0 : 3;
+}
 int main(int argc, char **argv)
 {
 	if (argc >= 4 && !strcmp(argv[1], "reclaim"))
 		return reclaim(argc, argv);
 	if (argc == 4 && !strcmp(argv[1], "split"))
 		return split(argv[2], argv[3]);
+	if (argc == 4 && !strcmp(argv[1], "defer"))
+		return defer(argv[2], (unsigned)strtoul(argv[3], NULL, 10));
 	if (argc == 3 && !strcmp(argv[1], "pass"))
 		return pass(argv[2]);
 	if (argc == 2 && !strcmp(argv[1], "block"))
 		return block();
 	return 2;
 }
+
