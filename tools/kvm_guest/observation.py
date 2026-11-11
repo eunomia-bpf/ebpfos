@@ -114,12 +114,13 @@ class JitObservation:
   # is 4 bytes, which is what the recorded blobs show; otherwise use the
   # declared width.
   blob=row.get('registers_reply') or ''
-  order=sorted(self.offsets.values())
-  offset,width=self.offsets.get(name,(None,None))
-  if offset is not None:
-   following=[o for o in order if o[0]>offset]
-   if following and following[0][0]-offset==8:
-    width=8
+  # The annex's cumulative offsets are right; its declared WIDTHS are 4 for
+  # every register, while a segment base is 8 bytes. Taking eight bytes at
+  # the declared offset is what reproduces a kernel base
+  # (0xffff88810f2e7d40 for left-c17-0, the one recorded hardware hit);
+  # four bytes there yields 0xf2e7d4000000000, a truncation.
+  offset,_declared=self.offsets.get(name,(None,None))
+  width=8 if offset is not None else None
   if offset is not None and width and len(blob) >= (offset+width)*2:
    reply=blob[offset*2:(offset+width)*2]
   else:
