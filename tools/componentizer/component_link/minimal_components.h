@@ -92,18 +92,48 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
  // only reads nodes/owners/scopedOwners and writes the owners it names. So the
  // per-node work runs in the pool and the results merge in node order, which
  // gives the same sets whatever order the workers finish in.
+ // Each node's scoped lookups are resolved once, outside the pool: the map
+ // from an Owner identity to its owning nodes is the expensive lookup here
+ // (O(log n) over millions of entries) and every worker was paying it per
+ // copy. The resolved lists are read-only inside the pool.
+ std::vector<std::vector<std::pair<std::string,std::vector<unsigned>>>> scopedOwnersOf(nodes.size());
+ {
+  size_t count=nodes.size(),jobs=componentJobs(count);
+  size_t chunk=count?std::max<size_t>(1,(count+jobs-1)/jobs):0;
+  auto resolve=[&](size_t begin,size_t finish) {
+   for(size_t id=begin;id<finish;++id)
+    for(auto &identity:nodes[id].scopedCopies) {
+     auto found=scopedOwners.find(identity);
+     if(found==scopedOwners.end())continue;
+     std::vector<unsigned> list;
+     for(auto owner:found->second)if(owner!=unsigned(id))list.push_back(owner);
+     scopedOwnersOf[id].emplace_back(std::get<0>(identity.get()),std::move(list));
+    }
+  };
+  std::vector<std::thread> pool;
+  for(size_t begin=0;begin<count;begin+=chunk) {
+   size_t finish=std::min(count,begin+chunk);
+   if(pool.size()+1<jobs)pool.emplace_back(resolve,begin,finish);else resolve(begin,finish);
+  }
+  for(auto &thread:pool)thread.join();
+ }
  std::vector<std::vector<std::pair<unsigned,unsigned>>> contributions(nodes.size());
  auto collect=[&](size_t begin,size_t finish) {
   for(size_t id=begin;id<finish;++id) {
    auto &own=contributions[id];
+   auto &scoped=scopedOwnersOf[id];
    for(auto &copy:nodes[id].copies)
     if(kinds[copy]!="discarded_text"){
-     bool scoped=false;
-     for(auto &identity:nodes[id].scopedCopies)if(std::get<0>(identity.get())==copy){
-      scoped=true;
-      for(auto owner:scopedOwners[identity])if(owner!=id)own.emplace_back(owner,unsigned(id));
+     bool found=false;
+     for(auto &entry:scoped)if(entry.first==copy) {
+      found=true;
+      for(auto owner:entry.second)own.emplace_back(owner,unsigned(id));
      }
-     if(!scoped)for(auto owner:owners[copy])if(owner!=id)own.emplace_back(owner,unsigned(id));
+     if(!found) {
+      auto plain=owners.find(copy);
+      if(plain!=owners.end())
+       for(auto owner:plain->second)if(owner!=unsigned(id))own.emplace_back(owner,unsigned(id));
+     }
     }
   }
  };
