@@ -229,6 +229,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
  // The syscall table itself is the task binding holder. Its dispatcher is
  // not a private caller of every syscall version.
  if(taskView)if(auto *table=module.getGlobalVariable("sys_call_table",true))storageHolders.insert(table);
+stage("storage-holders",*componentStageClock());
  std::vector<std::set<unsigned>> incoming(nodes.size());
  if(bodyFacts) {
   for(auto &[caller,facts]:*bodyFacts)if(auto holder=index.find(caller);holder!=index.end())
@@ -252,6 +253,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    }
   }
  }
+stage("incoming",*componentStageClock());
  for(auto &value:tableRows) {
   auto *table=value.getAsObject();auto source=table->getString("symbol")->str();
   if(auto *global=module.getGlobalVariable(source,true))
