@@ -205,7 +205,7 @@ def live_config(tree):
     outputs = [dict(file='during.txt')]
     result['live'] = dict(
         command=[sys.executable, str(ROOT/'experiments/measure/live_transaction.py'),
-                 '--tree', str(tree), '--raw', '{raw}'],
+                 '--tree', str(tree), '--raw', '{raw}', '--split', '2'],
         native_arm='native', arms=dict(runtime='runtime', aot='aot'),
         outputs=outputs, runtime_outputs=outputs)
     write_if_changed(tree/'inputs/measurement-live.json', json.dumps(result, indent=2)+'\n')
