@@ -17,14 +17,28 @@
 #include "llvm/Support/raw_ostream.h"
 #include "native_set/native_table_entry.h"
 #include "btf/source_bindings.h"
+#include "pool.h"
+#include <algorithm>
+#include <cstdlib>
 #include <deque>
 #include <functional>
 #include <map>
+#include <optional>
 #include <set>
 #include <string>
+#include <thread>
 #include <tuple>
+#include <vector>
 using namespace llvm;
 using Names = std::set<std::string>;
+
+// The worker count and its memory bound come from the one shared rule
+// (tools/componentizer/pool.h), so this file sizes its pool the same way the
+// component stages do. It is also built standalone, which is why the rule
+// lives in a header rather than in a caller.
+static inline size_t tableJobs(size_t units = 1) {
+ return ebpfos::parallel::jobs(units);
+}
 
 static std::string typeName(StructType *type) {
  if (!type || !type->hasName()) return "";
@@ -305,56 +319,80 @@ class Tables {
  }
 public:
  explicit Tables(Module &input) : module(input), layout(input.getDataLayout()) {}
+std::optional<Table> one(GlobalVariable &global, const Names &types) {
+  if (global.getName()=="llvm.used" || global.getName()=="llvm.compiler.used") return {};
+  // The source frontend retains pointer variables solely for declaration
+  // and callable type recovery; these are not Linux dispatch bindings.
+  if (global.getName().starts_with("__ebpfos_source_function_type_") ||
+      global.getName().starts_with("__ebpfos_source_decl_")) return {};
+  auto *record = dyn_cast<StructType>(global.getValueType());
+  if (!global.hasInitializer() || !global.getValueType()->isSized() ||
+      (!types.empty() && !types.count(typeName(record)))) return {};
+  Table table{&global, record, layout.getTypeAllocSize(global.getValueType()).getFixedValue()*8, {}, {}, {}, {}};
+  // Reuse the declared callback cells for both initializer interpretation
+  // and the final bindings. An integer address without a callable field is
+  // ordinary data and must retain its original caller propagation.
+  SmallVector<DIGlobalVariableExpression *,2> debug;
+  global.getDebugInfo(debug);
+  for(auto *expression:debug) {
+   auto slots=ebpfos::SourceBindings::slots(expression->getVariable()->getType());
+   for(auto &slot:slots)table.shapes.push_back(std::move(slot));
+  }
+  std::function<void(Constant *,uint64_t)> visit = [&](Constant *value,uint64_t offset) {
+   Value *address=value;
+   // A C union can initialize a callback's bytes through an integer member.
+   // Keep a complete pointer-width conversion, not numeric address guesses
+   // or arithmetic. Source/BTF field paths still supply the callable type.
+   if(auto *expression=dyn_cast<ConstantExpr>(value))
+    if(expression->getOpcode()==Instruction::PtrToInt &&
+       value->getType()->getIntegerBitWidth()==layout.getPointerTypeSizeInBits(expression->getOperand(0)->getType()) &&
+       !ebpfos::SourceBindings::callbackPaths(table.shapes,offset,table.bits).empty())
+     address=expression->getOperand(0);
+   if (auto *function = dyn_cast<Function>(address->stripPointerCastsAndAliases())) {
+    table.callbacks[offset] = function;table.methods.insert(function->getName().str());return;
+   }
+   if (auto *aggregate = dyn_cast<ConstantStruct>(value)) {
+    auto *positions = layout.getStructLayout(aggregate->getType());
+    for (unsigned i = 0; i < aggregate->getNumOperands(); ++i)
+     visit(aggregate->getOperand(i),offset + positions->getElementOffsetInBits(i));
+   } else if (auto *array = dyn_cast<ConstantArray>(value)) {
+    uint64_t stride = layout.getTypeAllocSize(array->getType()->getElementType()).getFixedValue() * 8;
+    for (unsigned i = 0; i < array->getNumOperands(); ++i) visit(array->getOperand(i),offset + i * stride);
+   }
+  };
+  visit(global.getInitializer(),0);
+  if (table.methods.empty()) return {};
+  if (!global.isConstant()) table.barriers.insert("mutable_table");
+  if (!record) table.barriers.insert("non_record_storage");
+  return table;
+}
+
  json::Value run(const Names &types,Module *native=nullptr,bool addressUses=true) {
   for (auto *record : module.getIdentifiedStructTypes())
    if (record->isSized()) records[typeName(record)].push_back(record);
-  for (auto &global : module.globals()) {
-   if (global.getName()=="llvm.used" || global.getName()=="llvm.compiler.used") continue;
-   // The source frontend retains pointer variables solely for declaration
-   // and callable type recovery; these are not Linux dispatch bindings.
-   if (global.getName().starts_with("__ebpfos_source_function_type_") ||
-       global.getName().starts_with("__ebpfos_source_decl_")) continue;
-   auto *record = dyn_cast<StructType>(global.getValueType());
-   if (!global.hasInitializer() || !global.getValueType()->isSized() ||
-       (!types.empty() && !types.count(typeName(record)))) continue;
-   Table table{&global, record, layout.getTypeAllocSize(global.getValueType()).getFixedValue()*8, {}, {}, {}, {}};
-   // Reuse the declared callback cells for both initializer interpretation
-   // and the final bindings. An integer address without a callable field is
-   // ordinary data and must retain its original caller propagation.
-   SmallVector<DIGlobalVariableExpression *,2> debug;
-   global.getDebugInfo(debug);
-   for(auto *expression:debug) {
-    auto slots=ebpfos::SourceBindings::slots(expression->getVariable()->getType());
-    for(auto &slot:slots)table.shapes.push_back(std::move(slot));
-   }
-   std::function<void(Constant *,uint64_t)> visit = [&](Constant *value,uint64_t offset) {
-    Value *address=value;
-    // A C union can initialize a callback's bytes through an integer member.
-    // Keep a complete pointer-width conversion, not numeric address guesses
-    // or arithmetic. Source/BTF field paths still supply the callable type.
-    if(auto *expression=dyn_cast<ConstantExpr>(value))
-     if(expression->getOpcode()==Instruction::PtrToInt &&
-        value->getType()->getIntegerBitWidth()==layout.getPointerTypeSizeInBits(expression->getOperand(0)->getType()) &&
-        !ebpfos::SourceBindings::callbackPaths(table.shapes,offset,table.bits).empty())
-      address=expression->getOperand(0);
-    if (auto *function = dyn_cast<Function>(address->stripPointerCastsAndAliases())) {
-     table.callbacks[offset] = function;table.methods.insert(function->getName().str());return;
-    }
-    if (auto *aggregate = dyn_cast<ConstantStruct>(value)) {
-     auto *positions = layout.getStructLayout(aggregate->getType());
-     for (unsigned i = 0; i < aggregate->getNumOperands(); ++i)
-      visit(aggregate->getOperand(i),offset + positions->getElementOffsetInBits(i));
-    } else if (auto *array = dyn_cast<ConstantArray>(value)) {
-     uint64_t stride = layout.getTypeAllocSize(array->getType()->getElementType()).getFixedValue() * 8;
-     for (unsigned i = 0; i < array->getNumOperands(); ++i) visit(array->getOperand(i),offset + i * stride);
-    }
-   };
-   visit(global.getInitializer(),0);
-   if (table.methods.empty()) continue;
-   if (!global.isConstant()) table.barriers.insert("mutable_table");
-   if (!record) table.barriers.insert("non_record_storage");
-   tables.emplace(global.getName().str(),std::move(table));
+ // One global's table, read from read-only state: the initializer walk and
+ // its source shapes touch nothing shared. The pool below calls this per
+ // global and the results merge in the module's own global order, so the
+ // table list is identical to the single-threaded one.
+ {
+  std::vector<GlobalVariable *> all;
+  for (auto &global : module.globals()) all.push_back(&global);
+  std::vector<std::optional<Table>> built(all.size());
+  size_t jobs = tableJobs(all.size()), count = all.size();
+  ebpfos::parallel::report("tables", jobs, count);
+  size_t chunk = count ? std::max<size_t>(1,(count+jobs-1)/jobs) : 0;
+  auto runOne=[&](size_t begin,size_t finish) {
+   for (size_t at=begin;at<finish;++at) built[at]=one(*all[at],types);
+  };
+  std::vector<std::thread> pool;
+  for(size_t begin=0;begin<count;begin+=chunk) {
+   size_t finish=std::min(count,begin+chunk);
+   if(pool.size()+1<jobs)pool.emplace_back(runOne,begin,finish);else runOne(begin,finish);
   }
+  for(auto &thread:pool)thread.join();
+  for(size_t at=0;at<all.size();++at)
+   if(built[at]) tables.emplace(all[at]->getName().str(),std::move(*built[at]));
+ }
   if(addressUses) {
   for (auto &function : module)
    for (auto &instruction : instructions(function)) {

@@ -26,6 +26,7 @@
 #include <llvm/Remarks/Remark.h>
 #include <functional>
 #include <fstream>
+#include <mutex>
 #include <asm/unistd.h>
 #include <map>
 #include <optional>
@@ -39,8 +40,13 @@ using namespace ebpfos::component_link;
 using SourceIdentity = std::tuple<std::string,unsigned,std::string>;
 class Source {
  const SourceIdentity *identity;
+ // Interned identities are process-wide and workers only add; the set's
+ // insert is not thread-safe, so it takes a lock. Iteration never happens
+ // here, so readers only ever see finished nodes.
  static const SourceIdentity *intern(SourceIdentity value) {
+  static std::mutex lock;
   static std::set<SourceIdentity> identities;
+  std::lock_guard<std::mutex> guard(lock);
   return &*identities.insert(std::move(value)).first;
  }
 public:
@@ -61,7 +67,9 @@ using OwnerIdentity = std::tuple<std::string, std::string, Source>;
 class Owner {
  const OwnerIdentity *identity;
  static const OwnerIdentity *intern(OwnerIdentity value) {
+  static std::mutex lock;
   static std::set<OwnerIdentity> identities;
+  std::lock_guard<std::mutex> guard(lock);
   return &*identities.insert(std::move(value)).first;
  }
 public:
@@ -148,16 +156,34 @@ static bool nativeRead(ObjectFile &image,uint64_t address,void *out,uint64_t siz
 }
 #define EBPFOS_OPERATIONS_TABLES_LIBRARY
 #include "../operations_tables.cpp"
+static std::chrono::steady_clock::time_point componentStageTime=std::chrono::steady_clock::now();
+static std::chrono::steady_clock::time_point *componentStageClock() { return &componentStageTime; }
+static void stage(const char *name,std::chrono::steady_clock::time_point &last) {
+ auto now=std::chrono::steady_clock::now();
+ // Peak RSS rides with every stage, so a timing line always says what the
+ // stage cost in memory as well as in time.
+ rusage usage{};getrusage(RUSAGE_SELF,&usage);
+ errs()<<"COMPONENT_STAGE "<<name<<" seconds="
+  <<std::chrono::duration<double>(now-last).count()
+  <<" max_rss_kib="<<usage.ru_maxrss<<char(10);
+ last=now;
+}
 #include "minimal_components.h"
+// One line per stage on stderr, so a profile says where the wall time went
+// rather than only how much there was.
 int main(int argc,char **argv) {
  struct ResourceProfile {
   std::chrono::steady_clock::time_point start=std::chrono::steady_clock::now();
   ~ResourceProfile() {
    rusage usage{};getrusage(RUSAGE_SELF,&usage);
    errs()<<"COMPONENT_PROFILE wall_seconds="<<std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count()
-    <<" max_rss_kib="<<usage.ru_maxrss<<char(10);
+    <<" max_rss_kib="<<usage.ru_maxrss
+    <<" cpu_seconds="<<(usage.ru_utime.tv_sec+usage.ru_utime.tv_usec/1e6+
+                        usage.ru_stime.tv_sec+usage.ru_stime.tv_usec/1e6)
+    <<" busy_cores="<<std::thread::hardware_concurrency()<<char(10);
   }
  } resourceProfile;
+ std::chrono::steady_clock::time_point &stageClock=componentStageTime;
  if(argc<3){errs()<<"usage: link-units SOURCE.bc VMLINUX [INLINE_REMARKS.yaml ...] [--inline-input REMARKS.yaml INPUT.bc ...] [--source-module INPUT.bc ...] [--inline-inputs NATIVE_LINK_JSON] [--entry-image LINKED_AOT_ELF] [--native-symbols CALLABLE_NAMES] [--task-view] [--per-view-change MEMBER ...]\n";return 2;}
  std::vector<std::string> recordPaths,sourceModules;std::string entryImage,nativeSymbolsPath,inlineInputs;
  std::map<std::string,std::vector<std::string>> recordInputs;
@@ -436,6 +462,7 @@ int main(int argc,char **argv) {
   symbols[n.name].insert(n.name);addresses[n.address].insert(n.name);
   if(n.section!=".init.text"&&n.section!=".exit.text")residentAddresses[n.name].insert(n.address);
  }
+ stage("ir-intake",stageClock);
  uint64_t inlineDies=0,unresolvedRanges=0;
  auto dwarf=DWARFContext::create(image);
  std::string compilationUnit;
@@ -495,6 +522,7 @@ int main(int argc,char **argv) {
  // The inventory above owns its names, ranges and source identities. Do not
  // keep the parsed DIE graph while later table-storage analysis opens its
  // independent DWARF context over the same image.
+ stage("dwarf-walk",stageClock);
  dwarf.reset();
  // LLVM identities join declarations, never guessed numeric symbol suffixes.
  // Include IR provenance as well: later native optimization may elide ranges.
@@ -511,6 +539,7 @@ int main(int argc,char **argv) {
   auto &owner=definitions[roots[name]];copies[key].insert(owner.begin(),owner.end());
   auto &scoped=definitionSources[roots[name]];copySources[key].insert(scoped.begin(),scoped.end());
  }
+ stage("declarations",stageClock);
  // Inlining records precede later optimization that can erase an inline
  // scope from DWARF altogether (observed for tracefs_initialized). Keep
  // actual inliner edges as well as final surviving ranges. Records do not
@@ -574,18 +603,42 @@ int main(int argc,char **argv) {
  using Origin=std::pair<Source,std::string>;
  std::map<Origin,std::set<Origin>> inputInto;
  std::set<Origin> copiedResults;
+  struct ModuleResult {
+   bool ok=true;
+   std::map<std::string,std::set<Source>> declarations;
+   std::map<std::string,std::set<Origin>> origins;
+   std::map<Origin,std::set<Origin>> into;
+   std::map<Source,std::set<std::string>> weak;
+   std::set<Source> other;
+   std::set<Origin> copied;
+  };
  std::map<std::string,std::set<Origin>> inputOrigins;
  std::map<Source,std::set<Source>> inlinedInto;
  std::set<Source> recordNodes;
  std::map<Source,std::set<std::string>> weakInputDefinitions;
  std::set<Source> otherInputDefinitions;
  uint64_t inputModules=0;
+ // The remark scan reads each input module independently, and each record
+ // carries its own single input, so the pool spans every (record, input)
+ // pair rather than one record. Results are held per record and merged in
+ // the record loop's own order below.
+ std::vector<std::pair<std::string,std::string>> moduleInputs;
+ for(auto &record:recordPaths)for(auto &input:recordInputs[record])
+  moduleInputs.emplace_back(record,input);
+ std::map<std::string,std::vector<ModuleResult>> scanned;
+ bool scanDone=false;
+ for(auto &record:recordPaths)scanned[record].resize(recordInputs[record].size());
  for(auto &record:recordPaths){
   inputDeclarations.clear();inputOrigins.clear();
-  for(auto &input:recordInputs[record]) {
+  // Each input module is read and walked independently: its own
+  // LLVMContext, its own facts. Workers return their own result and the
+  // merge below runs in the record's own input order, so the catalogs do
+  // not depend on how the pool schedules them.
+  auto scanModule=[&](const std::string &record,const std::string &input)->ModuleResult {
+   ModuleResult out;
    LLVMContext inputContext;SMDiagnostic inputDiagnostic;
    auto inputModule=componentReport.empty()?parseIRFile(input,inputDiagnostic,inputContext):getLazyIRFileModule(input,inputDiagnostic,inputContext);
-   if(!inputModule){inputDiagnostic.print(argv[0],errs());return 1;}
+   if(!inputModule){inputDiagnostic.print(argv[0],errs());out.ok=false;return out;}
    std::set<const Function *> knownResults,definedInputs,addressTakenInputs;
    std::vector<std::pair<const Function *,Source>> weakInputs;
    std::map<const Function *,Origin> inputFunctionOrigins;
@@ -594,19 +647,19 @@ int main(int argc,char **argv) {
     definedInputs.insert(&function);if(function.hasAddressTaken())addressTakenInputs.insert(&function);
    }
    for(auto &function:*inputModule)if(definedInputs.count(&function)) {
-    if(auto error=function.materialize()){errs()<<toString(std::move(error));return 1;}
+    if(auto error=function.materialize()){errs()<<toString(std::move(error));out.ok=false;return out;}
     inputFunctionOrigins[&function]={source(function.getSubprogram()),sourceUnitPath(function.getSubprogram())};
     if(ebpfos::native_set::copiedNativeResult(function,&inputCalls[&function],&definedInputs))knownResults.insert(&function);
     Source declaration=source(function.getSubprogram());
     if(known(declaration)) {
-     inputDeclarations[function.getName().str()].insert(declaration);
+     out.declarations[function.getName().str()].insert(declaration);
      auto unit=sourceUnitPath(function.getSubprogram());
-     if(!unit.empty())inputOrigins[function.getName().str()].insert({declaration,unit});
+     if(!unit.empty())out.origins[function.getName().str()].insert({declaration,unit});
      // WeakAny definitions cannot be inlined as exact definitions before
      // link resolution. Address-taking can retain a separate body identity;
      // conservatively leave those definitions unresolved.
      if(function.hasWeakAnyLinkage())weakInputs.push_back({&function,declaration});
-     else otherInputDefinitions.insert(declaration);
+     else out.other.insert(declaration);
     }
     // Preserve address-taking observations before dropping this body. The
     // remaining lazy bodies will contribute their uses when read in turn.
@@ -622,11 +675,11 @@ int main(int argc,char **argv) {
     if(!componentReport.empty())function.deleteBody();
    }
    for(auto &[function,declaration]:weakInputs) {
-    if(addressTakenInputs.count(function)){otherInputDefinitions.insert(declaration);continue;}
+    if(addressTakenInputs.count(function)){out.other.insert(declaration);continue;}
     auto prefixes=inputPrefixes.find({record,input});
     if(prefixes!=inputPrefixes.end())for(auto &prefix:prefixes->second)
-     weakInputDefinitions[declaration].insert(prefix+function->getName().str());
-    else if(!retainedPairs.count({record,input}))weakInputDefinitions[declaration].insert(function->getName().str());
+     out.weak[declaration].insert(prefix+function->getName().str());
+    else if(!retainedPairs.count({record,input}))out.weak[declaration].insert(function->getName().str());
    }
    for(auto &caller:*inputModule)if(definedInputs.count(&caller)) {
     Origin parent=inputFunctionOrigins[&caller];
@@ -634,13 +687,51 @@ int main(int argc,char **argv) {
     for(auto *callee:inputCalls[&caller]) {
      Origin child=inputFunctionOrigins[callee];
      if(!known(child.first)||child.second.empty())continue;
-     inputInto[child].insert(parent);
-     if(knownResults.count(callee))copiedResults.insert(child);
+     out.into[child].insert(parent);
+     if(knownResults.count(callee))out.copied.insert(child);
     }
    }
-   ++inputModules;
+   
    if(retainedPairs.count({record,input}))consumedPairs.emplace(record,input);
+   return out;
+  };
+  if(!scanDone) {
+   scanDone=true;
+   errs()<<"COMPONENT_SCAN modules="<<moduleInputs.size()<<" jobs="<<componentJobs()<<char(10);
+   std::chrono::steady_clock::time_point scanClock=std::chrono::steady_clock::now();
+
+   size_t scanJobs=componentJobs(moduleInputs.size()),scanCount=moduleInputs.size();
+   ebpfos::parallel::report("remark-scan",scanJobs,scanCount);
+   size_t scanChunk=scanCount?std::max<size_t>(1,(scanCount+scanJobs-1)/scanJobs):0;
+   std::vector<std::thread> pool;
+   auto runScan=[&](size_t begin,size_t finish) {
+    for(size_t at=begin;at<finish;++at) {
+     auto &[scanRecord,scanInput]=moduleInputs[at];
+     size_t position=std::distance(recordInputs[scanRecord].begin(),
+       std::find(recordInputs[scanRecord].begin(),recordInputs[scanRecord].end(),scanInput));
+     scanned[scanRecord][position]=scanModule(scanRecord,scanInput);
+    }
+   };
+   for(size_t begin=0;begin<scanCount;begin+=scanChunk) {
+    size_t finish=std::min(scanCount,begin+scanChunk);
+    if(pool.size()+1<scanJobs)pool.emplace_back(runScan,begin,finish);else runScan(begin,finish);
+   }
+   for(auto &thread:pool)thread.join();
+   stage("remark-scan",scanClock);
   }
+  auto &modules=scanned[record];
+  for(size_t at=0;at<modules.size();++at) {
+   auto &result=modules[at];
+   if(!result.ok)return 1;
+   for(auto &row:result.declarations)inputDeclarations[row.first].insert(row.second.begin(),row.second.end());
+   for(auto &row:result.origins)inputOrigins[row.first].insert(row.second.begin(),row.second.end());
+   for(auto &row:result.into)inputInto[row.first].insert(row.second.begin(),row.second.end());
+   for(auto &row:result.weak)weakInputDefinitions[row.first].insert(row.second.begin(),row.second.end());
+   otherInputDefinitions.insert(result.other.begin(),result.other.end());
+   copiedResults.insert(result.copied.begin(),result.copied.end());
+   ++inputModules;
+  }
+  stage("remark-parse",stageClock);
   auto buffer=MemoryBuffer::getFile(record);
   if(!buffer){errs()<<"cannot read inlining records: "<<record<<'\n';return 1;}
   if((*buffer)->getBuffer().empty())continue; // Valid empty ThinLTO backend.
@@ -1037,6 +1128,7 @@ int main(int argc,char **argv) {
   for(auto &[kind,row]:counts)summary<<kind<<','<<row.count<<','<<row.empty<<','<<row.multiple<<','<<row.multiEntry<<','
    <<row.members.size()<<','<<row.entries.size()<<','<<row.replaceable<<','<<row.replaceableMembers.size()<<'\n';
  }
+ stage("catalog",stageClock);
  json::Object result{{"schema",3},
   {"llvm_definitions",int64_t(roots.size())},
   {"functions",std::move(functions)},{"entries",std::move(entries)},

@@ -3,19 +3,15 @@
 #include <algorithm>
 #include <cstdlib>
 #include <thread>
+#include "../pool.h"
 #include <vector>
 #include <functional>
 #include <optional>
 
-// The worker count: the caller's JOBS value when it sets COMPONENT_JOBS, and
-// every available core otherwise. Each holder is independent, so the default
-// is the machine's own parallelism rather than one core.
-static inline size_t componentJobs() {
- if (const char *jobs = std::getenv("COMPONENT_JOBS")) {
-  size_t value = std::strtoul(jobs, nullptr, 10);
-  if (value) return value;
- }
- return std::max<size_t>(1, std::thread::hardware_concurrency());
+// The pool's worker count and its memory bound are shared with the other
+// parallel stages, so one rule sizes every pool (tools/componentizer/pool.h).
+static inline size_t componentJobs(size_t units = 1) {
+ return ebpfos::parallel::jobs(units);
 }
 
 // The existing reader supplies final native owners and transitive inline
@@ -63,19 +59,47 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   for(auto &owner:node.scopedDefinitions)scopedOwners[owner].insert(id);
   nodes.push_back(std::move(node));
  }
+ stage("nodes",*componentStageClock());
  // Edges point from a holder to its private source members. Sharing a
  // member never makes the holders members of one another.
- std::vector<std::set<unsigned>> privateMembers(nodes.size());
- for(unsigned id=0;id<nodes.size();++id)for(auto &copy:nodes[id].copies)
-  if(kinds[copy]!="discarded_text"){
-   bool scoped=false;
-   for(auto &identity:nodes[id].scopedCopies)if(std::get<0>(identity.get())==copy){
-    scoped=true;
-    for(auto owner:scopedOwners[identity])if(owner!=id)privateMembers[owner].insert(id);
-   }
-   if(!scoped)for(auto owner:owners[copy])if(owner!=id)privateMembers[owner].insert(id);
+ // Each node's contributions are independent of every other node's: the loop
+ // only reads nodes/owners/scopedOwners and writes the owners it names. So the
+ // per-node work runs in the pool and the results merge in node order, which
+ // gives the same sets whatever order the workers finish in.
+ std::vector<std::vector<std::pair<unsigned,unsigned>>> contributions(nodes.size());
+ auto collect=[&](size_t begin,size_t finish) {
+  for(size_t id=begin;id<finish;++id) {
+   auto &own=contributions[id];
+   for(auto &copy:nodes[id].copies)
+    if(kinds[copy]!="discarded_text"){
+     bool scoped=false;
+     for(auto &identity:nodes[id].scopedCopies)if(std::get<0>(identity.get())==copy){
+      scoped=true;
+      for(auto owner:scopedOwners[identity])if(owner!=id)own.emplace_back(owner,unsigned(id));
+     }
+     if(!scoped)for(auto owner:owners[copy])if(owner!=id)own.emplace_back(owner,unsigned(id));
+    }
   }
+ };
+ {
+  size_t jobs=componentJobs(nodes.size()),count=nodes.size();
+  ebpfos::parallel::report("private-edges",jobs,count);
+  size_t chunk=count?std::max<size_t>(1,(count+jobs-1)/jobs):0;
+  std::vector<std::thread> pool;
+  for(size_t begin=0;begin<count;begin+=chunk) {
+   size_t finish=std::min(count,begin+chunk);
+   if(pool.size()+1<jobs)pool.emplace_back(collect,begin,finish);else collect(begin,finish);
+  }
+  for(auto &thread:pool)thread.join();
+ }
+ std::vector<std::set<unsigned>> privateMembers(nodes.size());
+ for(size_t id=0;id<contributions.size();++id)
+  for(auto &row:contributions[id])privateMembers[row.first].insert(row.second);
+ stage("private-edges",*componentStageClock());
+ extern std::chrono::steady_clock::time_point *componentStageClock();
+ stage("tables-start",*componentStageClock());
  auto tableAnalysis=Tables(module).run({},nullptr,!bodyFacts);
+ stage("tables",*componentStageClock());
  auto &tableRows=*tableAnalysis.getAsObject()->getArray("tables");
  // Task-view syscall slots have their own kernel binding and control-entry
  // rules; do not also model that same array as an operations-table copy.
@@ -370,7 +394,8 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   for(size_t at=begin;at<end;++at)built[at]=build(order[at],groups[order[at]]);
  };
  {
-  size_t jobs=componentJobs(),count=order.size();
+  size_t jobs=componentJobs(order.size()),count=order.size();
+  ebpfos::parallel::report("emit",jobs,count);
   size_t chunk=count?std::max<size_t>(1,(count+jobs-1)/jobs):0;
   std::vector<std::thread> pool;
   for(size_t begin=0;begin<count;begin+=chunk) {
