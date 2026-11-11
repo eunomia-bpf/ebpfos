@@ -97,12 +97,15 @@ class JitObservation:
   # state in 'g' but not in 'p', so a 'p' read of this register returns
   # zero while the 'g' blob carries the live kernel GS base. capture() already
   # fetched 'g' for this stop.
+  # Parsing the annex is what fills self.registers, so ask for a name only
+  # after that has happened.
+  self.register_number('gs_base')
   # The kernel GS base is its own register ('k_gs_base'); 'gs_base' is the
   # user base and is not where per-CPU data lives.
-  number=self.register_number('k_gs_base' if 'k_gs_base' in getattr(self,'registers',{}) else 'gs_base')
+  name='k_gs_base' if 'k_gs_base' in self.registers else 'gs_base'
+  number=self.register_number(name)
   blob=row.get('registers_reply') or ''
-  offset,width=getattr(self,'offsets',{}).get(
-   'k_gs_base' if 'k_gs_base' in getattr(self,'registers',{}) else 'gs_base',(None,None))
+  offset,width=self.offsets.get(name,(None,None))
   if offset is not None and width and len(blob) >= (offset+width)*2:
    reply=blob[offset*2:(offset+width)*2]
   else:
