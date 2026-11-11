@@ -1289,6 +1289,12 @@ a debugger that reads virtual memory (QEMU's `qemu.PhyMemMode` off, or a
 guest-side reader) would reach it, and nothing in the base or the arithmetic
 needs to change.
 
+A third boot (`scoped-attrib8`, 8 GiB of guest RAM so the witness's
+register reads are exercised) confirms all four again: **21 of 54** phases
+publish, **54 of 54** deferred completions, **21 of 21** reclamations at
+24,576 bytes, and a pause of **12.04 ms** published against a **94 µs**
+plain baseline — a 128-fold contrast on the same window and cgroup.
+
 The same four measurements reproduce in a second, independent boot
 (`scoped-pool-v4`): **21 of 54 phases publish**, both applications keep their
 PIDs in all 54, **54 of 54** complete the AIO write and fire the timer,
