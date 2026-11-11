@@ -272,6 +272,7 @@ int main(int argc,char **argv) {
  // A report reads one bitcode body at a time. Only graph facts, source
  // identities, declarations and constant initializers survive that body.
  std::map<std::string,FunctionBodyFacts> bodyFacts;
+ std::set<std::string> addressTaken;
  std::map<std::string,Source> roots;
  std::map<std::string,std::string> rootUnits,localUnits;
  std::set<std::string> privateRoots,externalRoots;
@@ -306,6 +307,22 @@ int main(int argc,char **argv) {
    }
    std::vector<const Value *> pending;std::set<const Value *> seen;
    for(auto &operand:instruction.operands())pending.push_back(operand.get());
+   // A function named by anything but a call's callee has its address taken.
+   // A report drops this body below, so record that here for later entry kinds.
+   {
+    std::vector<const Value *> taken;std::set<const Value *> visited;
+    for(auto &use:instruction.operands()) {
+     auto *call=dyn_cast<CallBase>(&instruction);
+     if(call&&call->isCallee(&use)&&isa<Function>(use.get()))continue;
+     taken.push_back(use.get());
+    }
+    while(!taken.empty()) {
+     auto *value=taken.back();taken.pop_back();if(!visited.insert(value).second)continue;
+     if(auto *target=dyn_cast<Function>(value)){addressTaken.insert(target->getName().str());continue;}
+     if(isa<GlobalVariable>(value))continue;
+     if(auto *constant=dyn_cast<Constant>(value))for(auto &operand:constant->operands())taken.push_back(operand.get());
+    }
+   }
    while(!pending.empty()) {
     auto *value=pending.back();pending.pop_back();if(!seen.insert(value).second)continue;
     if(auto *target=dyn_cast<Function>(value)){facts.references.insert(target->getName().str());continue;}
@@ -784,7 +801,7 @@ int main(int argc,char **argv) {
   // entry-slot requirement, since another caller could hold the address.
   if((kind=="missing_entry"||kind=="noinstr")&&physical) {
    auto *body=module->getFunction(n.name);
-   if(body&&!body->isDeclaration()&&!body->hasAddressTaken()&&!globals.count("__ksymtab_"+n.name)&&
+   if(body&&bodyFacts.count(n.name)&&!addressTaken.count(n.name)&&!body->hasAddressTaken()&&!globals.count("__ksymtab_"+n.name)&&
       !assemblySymbols.references.count(n.name)){site=address;kind="call_sites";}
   }
   if(kind=="missing_entry"&&taskView&&physical) {
