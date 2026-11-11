@@ -1024,3 +1024,53 @@ compiles and still emits identical code, which is a genuine
 
 `pair.py --reach REACH.csv` now selects every reached holder from the file
 the probe wrote, in place of a shell `$(cat …)` name list.
+
+### The corrected pool in one boot (scoped-27)
+
+The 27 components the corrected selection yields were offered to both
+cgroups, each as its own transaction, one round, the same unmodified BusyBox
+workload. **21 of 54 phases published** and detach-restored, covering **11
+distinct components**:
+
+| component | class | left | right |
+|---|---|---|---|
+| `inet_bind2_bucket_init` | network | yes | yes |
+| `inet_ehashfn` | network | — | yes |
+| `get_data` | other (printk) | yes | yes |
+| `mas_next_setup` | other (maple tree) | yes | yes |
+| `mas_prev_setup` | other (maple tree) | yes | yes |
+| `rcu_gpnum_ovf` | other (RCU) | yes | yes |
+| `space_used` | other (`fs/btrfs/space-info.c`) | yes | yes |
+| `avg_vruntime` | scheduler | yes | yes |
+| `place_entity` | scheduler | yes | yes |
+| `update_deadline` | scheduler | yes | yes |
+| `vruntime_eligible` | scheduler | yes | yes |
+
+`mas_next_setup` and `space_used` are new relative to the 19-component run, and
+both publish on both sides. So the two defects above did not merely add rows to
+a catalog: two of the seven recovered holders are live-replaceable in this
+image, and one of them (`mas_next_setup`) is on the maple-tree path the
+workload walks.
+
+Both applications kept PIDs 85 and 86 in **all 54 phases** and advanced to
+**165,811 / 165,543** file rounds. Publication control cost 8.10–8.50 ms and
+detach 27–41 µs, the same range as every earlier run.
+
+**Sixteen components do not publish, and their refusals are of two kinds.**
+
+| cause | components |
+|---|---|
+| `-E2BIG` at load (a body this image's verifier will not take) | `__follow_mount_rcu` |
+| `-EACCES`, `-EINVAL` with a concrete verifier message | `memory_open` (`R4 invalid mem access 'scalar'`), `pipe_poll` (`R8 cannot write into rdonly_untrusted_mem`), `tcp_data_ecn_check`, `bio_add_page`, `insn_get_prefixes`, `fault_in_readable`, `format_decode`, `ktime_get_coarse_real_ts64`, `mas_walk`, `kernfs_name_compare`, `kernfs_name_hash`, `str2hashbuf_signed`, `__ip_local_out`, `cubictcp_acked`, `text_poke_memcpy` |
+
+Each refusal aborts only its own transaction, which is why 11 components
+publish in the same boot as 16 that do not. The driver component
+`memory_open` is the notable one: it is selected and compiled, and the
+verifier refuses it on a read-only-memory access, so the driver class is
+**selected and not yet published**. That is reported as it stands; the class
+appearing in the pool is a selection result, not a publication result.
+
+This run also fixes the scope of the earlier "17 of 19" figure: it counted
+phases, not components, and 17 phases were 9 components published in both
+cgroups. The per-component form is the honest one and is what the table above
+gives.
