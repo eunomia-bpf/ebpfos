@@ -1085,3 +1085,39 @@ tree, RCU and scheduling paths.
 This run also fixes the scope of the earlier "17 of 19" figure: it counted
 phases, not components, and 17 phases were 9 components published per side.
 The per-component form is the honest one and is what the table above gives.
+
+### Why the two classes fail: a global array index and a global object address
+
+The five `invalid mem access` refusals share one cause, visible in the object
+that gets loaded. In `memory_open`'s lowered body, instruction 20 is
+`r4 = 0x0 ll` carrying a relocation to `random_fops`, and instruction 49 is
+`r3 = *(u32 *)(r5 + 0x0)` where `r5` is `r3 << 2` — an index into the image's
+`devlist[]`. The verifier sees a *scalar* holding an address and refuses the
+load, exactly as it says (`R4 invalid mem access 'scalar'`).
+
+So the refusal is not about the release body: the image's own body carries
+the same instructions, and the two versions differ only where the release
+changed the code. `memory_open`'s bodies differ at 13 of 55 slots: six are
+branch displacements shifted by one instruction (the release adds
+`if (error) return error;`), and the rest are the error path itself, which
+moves `r3 = *(u64 *)(r4 + 0x68)`, `if r3 == 0x0`, `callx r3` one slot later.
+The global-address load and the `devlist` index are byte-identical in both.
+
+So the cause is what the lowering does with a kernel symbol's address: it is
+a link-time constant, and the load through it is a plain load from a scalar.
+The `devlist` index is the same shape one level down.
+
+That gives the ordering for the next work, largest class first:
+
+| class | components | what it needs |
+|---|---:|---|
+| scalar-addressed global load | 5 | one lowering: a relocation-bearing `ld_imm64` must give a typed pointer, not a scalar |
+| program size / jump sequence | 2 | the existing state and jump budgets, already operator-approved |
+| layout (past this image's `struct sock`) | 2 | a newer image, not a lowering |
+| loop / reachability | 3 | the bounded-loop rule (option E) for two; one body has unreachable code |
+| singles | 4 | `rdonly_untrusted_mem` write, untrusted pointer arithmetic, `bpf_unspec#0`, non-scalar return |
+
+The `pipe_poll` single (`R8 cannot write into rdonly_untrusted_mem`) and
+`bio_add_page` (`pointer arithmetic on untrusted_ptr_or_null_`) are the same
+root in a different form: a pointer whose provenance the lowering lost, so the
+verifier treats it as untrusted read-only memory.
