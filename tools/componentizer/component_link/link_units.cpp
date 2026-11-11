@@ -778,6 +778,15 @@ int main(int argc,char **argv) {
   else if(physical&&reservations.count(address+4)){site=address+4;kind="reserved_instruction";}
   else if(physical&&reservations.count(address)){site=address;kind="reserved_instruction";}
   else if(physical){auto i=ftrace.lower_bound(address);if(i!=ftrace.end()&&*i-address<=4){site=*i;kind="ftrace";}}
+  // Without an entry slot, a function whose address never escapes is reached
+  // only through direct calls; the live linker rewrites every decoded call
+  // site in one transaction. An exported symbol or a taken address keeps its
+  // entry-slot requirement, since another caller could hold the address.
+  if((kind=="missing_entry"||kind=="noinstr")&&physical) {
+   auto *body=module->getFunction(n.name);
+   if(body&&!body->isDeclaration()&&!body->hasAddressTaken()&&!globals.count("__ksymtab_"+n.name)&&
+      !assemblySymbols.references.count(n.name)){site=address;kind="call_sites";}
+  }
   if(kind=="missing_entry"&&taskView&&physical) {
    // Private page copies can replace original instructions without a reservation.
    kind="native_instruction";site=address;

@@ -28,7 +28,7 @@ def _component_users(catalog, prepared, names, inventory):
     for entry in inventory['entries']:
         unpatchable.setdefault(entry['symbol'],[]).append(entry['entry_kind'])
     unpatchable={symbol:kinds[0]for symbol,kinds in unpatchable.items()
-                 if len(kinds)==1 and kinds[0]not in ['ftrace','reserved_instruction']}
+                 if len(kinds)==1 and kinds[0]not in ['ftrace','reserved_instruction','call_sites']}
     selected={};pending=list(sorted(names));checked=set()
     def include(component):
         if component.get('operations_tables'):

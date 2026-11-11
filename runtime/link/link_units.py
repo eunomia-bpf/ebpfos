@@ -46,7 +46,7 @@ def units(inventory):
             candidates = entries[symbol]
             if len(candidates) != 1:
                 failures.append(dict(symbol=symbol, reason='ambiguous_native_symbol' if candidates else 'missing_native_symbol'))
-            elif candidates[0]['entry_kind'] not in ['ftrace', 'reserved_instruction']:
+            elif candidates[0]['entry_kind'] not in ['ftrace', 'reserved_instruction', 'call_sites']:
                 failures.append(dict(symbol=symbol, reason=candidates[0]['entry_kind']))
         row = dict(function, symbols=copies, refusals=failures,
                    status='blocked' if failures else 'prepared')
