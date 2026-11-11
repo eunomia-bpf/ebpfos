@@ -164,16 +164,46 @@ static bool liftStringStore(CallBase *call, InlineAsm *assembly,
   Value *value = builder.CreateZExtOrTrunc(inputs["rax"], word);
   BasicBlock *before = call->getParent();
   BasicBlock *after = before->splitBasicBlock(call, "stos.complete");
-  BasicBlock *loop = BasicBlock::Create(call->getContext(), "stos.loop",
-                                       call->getFunction(), after);
   before->getTerminator()->eraseFromParent();
   builder.SetInsertPoint(before);
-  builder.CreateCondBr(builder.CreateICmpEQ(count, builder.getInt64(0)), after, loop);
+  Function *function = call->getFunction();
+  // Whole eight-byte words first (the BPF backend turns an unaligned or one-byte
+  // store into single-byte stores, so a page clear would be 4096 of them), then
+  // the remaining words. Every byte gets the byte REP STOS would write, in
+  // another order; the stores do not overlap.
+  unsigned shortWords = bits < 64 ? 64 / bits : 1;
+  unsigned shortShift = Log2_32(shortWords);
+  Value *wideCount = bits < 64 ? builder.CreateLShr(count, shortShift) : builder.getInt64(0);
+  Value *start = bits < 64 ? builder.CreateShl(wideCount, shortShift) : builder.getInt64(0);
+  BasicBlock *remainder = BasicBlock::Create(call->getContext(), "stos.remainder", function, after);
+  BasicBlock *loop = BasicBlock::Create(call->getContext(), "stos.loop", function, after);
+  BasicBlock *wide = nullptr;
+  if (bits < 64) {
+    wide = BasicBlock::Create(call->getContext(), "stos.wide", function, remainder);
+    builder.CreateCondBr(builder.CreateICmpEQ(wideCount, builder.getInt64(0)), remainder, wide);
+    builder.SetInsertPoint(wide);
+    auto *wideIndex = builder.CreatePHI(builder.getInt64Ty(), 2, "stos.wide.index");
+    wideIndex->addIncoming(builder.getInt64(0), before);
+    Value *pattern = builder.CreateMul(builder.CreateZExt(value, builder.getInt64Ty()),
+        builder.getInt64(UINT64_MAX / ((uint64_t(1) << bits) - 1)));
+    builder.CreateAlignedStore(pattern, builder.CreateGEP(builder.getInt64Ty(), inputs["rdi"], wideIndex),
+        Align(8), true);
+    Value *wideNext = builder.CreateAdd(wideIndex, builder.getInt64(1));
+    wideIndex->addIncoming(wideNext, wide);
+    builder.CreateCondBr(builder.CreateICmpNE(wideNext, wideCount), wide, remainder);
+  } else {
+    builder.CreateBr(remainder);
+  }
+  builder.SetInsertPoint(remainder);
+  auto *first = builder.CreatePHI(builder.getInt64Ty(), 2, "stos.start");
+  first->addIncoming(start, before);
+  if (wide) first->addIncoming(start, wide);
+  builder.CreateCondBr(builder.CreateICmpEQ(first, count), after, loop);
   builder.SetInsertPoint(loop);
   auto *index = builder.CreatePHI(builder.getInt64Ty(), 2, "stos.index");
-  index->addIncoming(builder.getInt64(0), before);
+  index->addIncoming(first, remainder);
   Value *address = builder.CreateGEP(word, inputs["rdi"], index);
-  builder.CreateAlignedStore(value, address, Align(1), true);
+  builder.CreateAlignedStore(value, address, Align(bits / 8), true);
   Value *next = builder.CreateAdd(index, builder.getInt64(1));
   index->addIncoming(next, loop);
   builder.CreateCondBr(builder.CreateICmpNE(next, count), loop, after);
