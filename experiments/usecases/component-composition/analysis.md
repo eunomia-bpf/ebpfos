@@ -61,12 +61,16 @@ What is **not** established, and is reported as open:
   agree, and `inet_bind2_bucket_init` is reported as disagreeing on
   `fastreuse`/`fastreuseport`. Equal values are not checked.
 - reclamation is shown for the programs probed, not for every version.
-- task attribution resolves on some stops only: a CPU whose `current_task`
-  is not yet set reads zero, and one resolved hit has an empty `comm`. So the
-  witness says which task ran a version *when the kernel had one*, and the
-  row distinguishes that from "not observed". One boot shows one named task
-  (`swapper/2`); a claim about the workload's own processes needs a hit taken
-  while one of them is running.
+- task attribution is reliable on one of twelve hits, and the reason is
+  visible in the readings: of the twelve, one read a real heap
+  `task_struct` and named its task (`swapper/2`); several read zero, which
+  is a CPU whose `current_task` is not set; one read `0xffffffff812e2a30`,
+  a text address, and one read `0x5641ea326`, neither of them a task. A
+  valid per-CPU base therefore does not guarantee a valid task pointer at a
+  breakpoint stop, which is the same transport that made plain `m` fail.
+  So the witness states the task *when the read gives one* and records the
+  raw value otherwise; a claim about the workload's own processes needs a
+  hit whose read resolves, and none of the twelve does.
 
 Resources: repository revision and kernel commit are recorded in each run's
 `observations.json`; raw guest transcripts are under
