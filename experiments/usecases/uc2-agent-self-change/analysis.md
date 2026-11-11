@@ -97,3 +97,36 @@ As experiments/usecases/analysis.md already explains, scoped updates, identity c
 ## Real Linux bug-pair continuation
 
 The requested existing 100-fix collection has now been measured as paired pre/post admission: [analysis](real-bugs/analysis.md), [all 103 function pairs](real-bugs/pairs.csv), [all 100 original fix rows](real-bugs/fixes.csv) and [bug-kind summary](real-bugs/bug-kinds.csv). The recovered 79 fixes produce 206 versions: two stop in the compiler, 33 before verification at binding, 149 in zero-instruction verifier checks, 20 in instruction verification, and two admit normally. The two admissions are the pre/post ring_buffer_iter_dropped pair; the pre-fix counter-clearing logic bug is still normally admitted. Effects rejects both comparison directions. There is no defect-attributed old-refused/new-admitted case and no defensible bug-catch rate. These actual limitations do not establish a malicious-author security boundary or resolve the original absence of five demonstrated beneficial changes.
+
+
+## Option B scope: agent proposals and a rejected unchecked change (CORE, 2026-11-11)
+
+### Question
+With option B's scope a changed version gets only its original's unchecked set (by field path), not every
+dereference of its own. Does a real agent's good change still verify and run correctly in its own scope, does it help the
+application, and is a new unchecked dereference of a pointer the original checked refused?
+
+### Setup
+Tree `edit-loop-native` (04-isolation, one Native base, one compiled image). `source_proposal.prepare(original=True)` compiles the
+unmodified translation unit with `--source-invariants` and writes its facts, and the proposal with `--source-invariants-from`
+(commit e50fcef41e); an untransformed, original-less compile carries no tags. E7's guest scanner (`FS_IOC_GETFLAGS`/`FSGETXATTR`, 64 ext4 files,
+real `lsattr -R`, an unchanged peer, nine alternating pairs) ran two proposals written by a real subagent that could not compile
+its C (rebuilt text in `TREE/raw/uc2-proposals/`, `agent_proposals.py`; the measured text was lost with a /var/tmp clear and is
+rebuilt from the agent's reported lines). The bad change is made on the census's retained IR (`agent-workload/ir_pair.py`): the
+function's first NULL test made constant, so the code after it dereferences a pointer the original checked. Control and bad both take
+the original's facts and the census's verify-only guest load (job 393; raw `TREE/raw/uc2-ir-pair-d_alloc_cursor-2`).
+
+### Results
+| Case | Verifier | Outcome |
+|---|---|---|
+| agent-1, `fileattr_fill_flags` (guard the rare flags, accumulate in a local) | admitted (verified, 0 trusted) | output errors 0; selected/original median 1.052; 2 of 9 pairs faster; peer wrong outputs 0 |
+| agent-2 (shifts for the dense bits, guard for the rare) | admitted | output errors 0; median 1.026; 3 of 9 faster; peer wrong outputs 0 |
+| control: `d_alloc_cursor` retained IR as a version | verified, error 0 | 18 instructions processed |
+| bad: same IR, `if (dentry)` after the `__d_alloc` call made constant | rejected, -13 | `R7 invalid mem access 'untrusted_ptr_or_null_'` at `dentry->d_flags` (dcache.c:1916) |
+
+### Limits
+- Good changes are admitted and correct, but neither helps: both medians are slower, the original also drifts from 22 to 14 ms across repetitions, and the function is a small part of each ioctl. No application gain is established.
+- Only `fileattr_fill_flags` is verified on the ioctl path; its neighbours are trusted, so no other function of this workload could be changed under the verifier.
+- Re-compiling a translation unit (the E7 route) inlines differently from the image's LTO, so even the unmodified `lookup_fast` and `d_alloc_cursor` are refused there (`R8 pointer arithmetic on untrusted_ptr_or_null_`, `R7 invalid mem access 'scalar'`). A refusal on that route proves nothing, which is why the pair above uses the census's retained IR. `lookup_fast`'s tag set also differs between its own rule and the version rule (the `seqlock.h` use is dropped), so it fails as its own version in the E7 pipeline.
+- A pointer argument to a scalar (`rw_verify_area`'s `ppos`) is non-null by the argument contract: dropping its test is admitted, as is the unmodified function. A refusal needs a call result or a loaded field.
+- The bad change is authored here by an IR edit, not proposed by the agent; no agent was asked for unsafe code. The scope scan found 4,897 of 4,962 verified functions with identical tags as their own version and 65 that differ.
