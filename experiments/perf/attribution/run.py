@@ -85,6 +85,7 @@ def main():
     for rip in rips:
         index = bisect.bisect_right(starts, rip) - 1
         counts[names[index] if index >= 0 else hex(rip)] += 1
+    (args.out/'rips-raw.txt').write_text(''.join('%x\n' % rip for rip in rips))
     with (args.out/'rips.csv').open('w', newline='') as stream:
         writer = csv.writer(stream)
         writer.writerow(['symbol', 'samples'])
