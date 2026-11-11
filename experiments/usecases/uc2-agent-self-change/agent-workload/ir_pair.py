@@ -73,9 +73,10 @@ def main():
     subprocess.run(['llvm-as-18', str(out/'bad.ll'), '-o', str(out/'bad.bc')], check=True)
     variants = {'control': (95001, folder/'load.bc'), 'bad': (95002, out/'bad.bc')}
     files = json.loads((inputs/'prepared/export/files.json').read_text())
-    keep = {name: path for name, path in files.items() if name == 'field-authority.tsv'}
-    plan, pools = [], {}
+    rows = []
+    # A plan holds one entry per target function: each variant is its own census.
     for arm, (number, ir) in variants.items():
+        keep = {name: path for name, path in files.items() if name == 'field-authority.tsv'}
         work = out/arm
         work.mkdir(exist_ok=True)
         bound = work/'bound.tmp.o'
@@ -85,26 +86,24 @@ def main():
         name, frames = 'object-0_%d.o' % number, 'frames-0_%d.tsv' % number
         keep[name] = str(work/'bound.o')
         keep[frames] = str(inputs/'prepared'/('frames-'+unit+'.tsv'))
-        plan.append('\t'.join([name, args.function, args.function, 'auto', frames]))
-        if present:
-            pools[str(work/'bound.o')] = str(work/'constants.o')
-    (out/'image.tsv').write_text('\n'.join(plan)+'\n')
-    keep['image.tsv'] = str(out/'image.tsv')
-    (out/'files.json').write_text(json.dumps(keep, indent=2)+'\n')
-    (out/'pools.json').write_text(json.dumps(pools, indent=2)+'\n')
-    command = [sys.executable, '-m', 'tools.aot.census_export', '--verify-only',
-               '--files', str(out/'files.json'), '--constant-pools', str(out/'pools.json'),
-               '--driver', str(inputs/'exporter/image_export'), '--kernel-image', str(inputs/'native.bzImage'),
-               '--run', str(out/'guests'), '--output', str(out/'census'),
-               '--native', str(inputs/'native.o'), '--objtool', str(tree/'build/tools/objtool/objtool'),
-               '--config', str(tree/'kernel.config'), '--source-config', str(tree/'kernel.config'),
-               '--baseline-manifest', str(inputs/'export/manifest.json')]
-    subprocess.run(command, cwd=ROOT)
-    rows = []
-    for loads in sorted(out.glob('guests/batch-*/run/objects/loads.csv.gz')):
-        for row in csv.DictReader(io.StringIO(gzip.decompress(loads.read_bytes()).decode(errors='replace'))):
-            rows.append(dict(program=row['program'], tier=row['tier'], error=row['verified_error'],
-                             log=' | '.join(row.get('rejection', '').splitlines()[:6])))
+        (work/'image.tsv').write_text('\t'.join([name, args.function, args.function, 'auto', frames])+'\n')
+        keep['image.tsv'] = str(work/'image.tsv')
+        (work/'files.json').write_text(json.dumps(keep, indent=2)+'\n')
+        (work/'pools.json').write_text(json.dumps(
+            {str(work/'bound.o'): str(work/'constants.o')} if present else {}, indent=2)+'\n')
+        command = [sys.executable, '-m', 'tools.aot.census_export', '--verify-only',
+                   '--files', str(work/'files.json'), '--constant-pools', str(work/'pools.json'),
+                   '--driver', str(inputs/'exporter/image_export'), '--kernel-image', str(inputs/'native.bzImage'),
+                   '--run', str(work/'guests'), '--output', str(work/'census'),
+                   '--native', str(inputs/'native.o'), '--objtool', str(tree/'build/tools/objtool/objtool'),
+                   '--config', str(tree/'kernel.config'), '--source-config', str(tree/'kernel.config'),
+                   '--baseline-manifest', str(inputs/'export/manifest.json')]
+        subprocess.run(command, cwd=ROOT)
+        for loads in sorted(work.glob('guests/batch-*/run/objects/loads.csv.gz')):
+            for row in csv.DictReader(io.StringIO(gzip.decompress(loads.read_bytes()).decode(errors='replace'))):
+                rows.append(dict(variant=arm, tier=row['tier'], error=row['verified_error'],
+                                 log=' | '.join(row.get('rejection', '').splitlines()[:6])))
+    (out/'result.json').write_text(json.dumps(rows, indent=1)+'\n')
     print(json.dumps(rows, indent=1))
 
 
