@@ -5,6 +5,7 @@
 #include <thread>
 #include "../pool.h"
 #include <vector>
+#include <unordered_map>
 #include <functional>
 #include <optional>
 
@@ -33,8 +34,22 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   std::set<Owner> scopedCopies,scopedDefinitions; };
  std::vector<Node> nodes;
  std::map<std::string,unsigned> index;
- std::map<std::string,std::set<unsigned>> owners;
- std::map<Owner,std::set<unsigned>> scopedOwners;
+ // Which nodes define a symbol (plain, or by owner identity): built once by shards, read-only
+ // afterwards. Each list is ascending and without repeats, as the sets it replaces were.
+ using OwnerList=std::vector<unsigned>;
+ std::vector<std::unordered_map<std::string,OwnerList>> ownerShards;
+ std::vector<std::unordered_map<const void *,OwnerList>> scopedOwnerShards;
+ auto plainOwners=[&](const std::string &name)->const OwnerList * {
+  if(ownerShards.empty())return nullptr;
+  auto &shard=ownerShards[std::hash<std::string>()(name)%ownerShards.size()];
+  auto found=shard.find(name);return found==shard.end()?nullptr:&found->second;
+ };
+ auto scopedOwnersOfIdentity=[&](const Owner &identity)->const OwnerList * {
+  if(scopedOwnerShards.empty())return nullptr;
+  const void *key=&identity.get();
+  auto &shard=scopedOwnerShards[std::hash<const void *>()(key)%scopedOwnerShards.size()];
+  auto found=shard.find(key);return found==shard.end()?nullptr:&found->second;
+ };
  std::map<std::string,std::string> kinds;
  for (auto &value:entries) if (auto *entry=value.getAsObject()) {
   auto kind=entry->getString("entry_kind").value_or("");
@@ -43,6 +58,11 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   kinds[entry->getString("symbol").value_or("").str()]=
    holderPrivate&&kind!="discarded_text"?"holder_private":kind.str();
  }
+ // Workers must not insert into the shared map: a missing symbol has the empty kind.
+ auto kindOf=[&](const std::string &symbol)->const std::string & {
+  static const std::string none;
+  auto found=kinds.find(symbol);return found==kinds.end()?none:found->second;
+ };
  // Node construction reads the rows and the module and writes only its own
  // node, so it runs in the pool; the two ownership maps are collected per
  // node and merged in node order, which is the single-threaded result.
@@ -62,7 +82,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
      node.scopedCopies=std::move(row.scopedCopies);node.scopedDefinitions=std::move(row.scopedDefinitions);
     }
     node.boot=!node.copies.empty();
-    for(auto &copy:node.copies)if(kinds[copy]!="discarded_text")node.boot=false;
+    for(auto &copy:node.copies)if(kindOf(copy)!="discarded_text")node.boot=false;
     node.missing=row.missing;
     definitionNames[at].assign(node.definitions.begin(),node.definitions.end());
     scopedDefinitionNames[at].assign(node.scopedDefinitions.begin(),node.scopedDefinitions.end());
@@ -79,11 +99,30 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    }
    for(auto &thread:pool)thread.join();
   }
-  for(size_t id=0;id<nodes.size();++id) {
-   index.emplace(nodes[id].name,unsigned(id));
-   for(auto &symbol:definitionNames[id])owners[symbol].insert(unsigned(id));
-   for(auto &owner:scopedDefinitionNames[id])scopedOwners[owner].insert(unsigned(id));
-  }
+  for(size_t id=0;id<nodes.size();++id)index.emplace(nodes[id].name,unsigned(id));
+  // One shard per worker. A worker reads every node's names in id order and keeps those of
+  // its own shard, so every list is ascending and the result does not depend on scheduling.
+  size_t shards=componentJobs(count);
+  ownerShards.assign(shards,{});scopedOwnerShards.assign(shards,{});
+  auto build=[&](size_t shard) {
+   auto &plain=ownerShards[shard];auto &scoped=scopedOwnerShards[shard];
+   for(size_t id=0;id<count;++id) {
+    for(auto &symbol:definitionNames[id])
+     if(std::hash<std::string>()(symbol)%shards==shard) {
+      auto &list=plain[symbol];if(list.empty()||list.back()!=unsigned(id))list.push_back(unsigned(id));
+     }
+    for(auto &owner:scopedDefinitionNames[id]) {
+     const void *key=&owner.get();
+     if(std::hash<const void *>()(key)%shards==shard) {
+      auto &list=scoped[key];if(list.empty()||list.back()!=unsigned(id))list.push_back(unsigned(id));
+     }
+    }
+   }
+  };
+  std::vector<std::thread> pool;
+  for(size_t shard=1;shard<shards;++shard)pool.emplace_back(build,shard);
+  build(0);
+  for(auto &thread:pool)thread.join();
  }
  stage("nodes",*componentStageClock());
  // Edges point from a holder to its private source members. Sharing a
@@ -103,10 +142,10 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   auto resolve=[&](size_t begin,size_t finish) {
    for(size_t id=begin;id<finish;++id)
     for(auto &identity:nodes[id].scopedCopies) {
-     auto found=scopedOwners.find(identity);
-     if(found==scopedOwners.end())continue;
+     auto *found=scopedOwnersOfIdentity(identity);
+     if(!found)continue;
      std::vector<unsigned> list;
-     for(auto owner:found->second)if(owner!=unsigned(id))list.push_back(owner);
+     for(auto owner:*found)if(owner!=unsigned(id))list.push_back(owner);
      scopedOwnersOf[id].emplace_back(std::get<0>(identity.get()),std::move(list));
     }
   };
@@ -123,16 +162,16 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    auto &own=contributions[id];
    auto &scoped=scopedOwnersOf[id];
    for(auto &copy:nodes[id].copies)
-    if(kinds[copy]!="discarded_text"){
+    if(kindOf(copy)!="discarded_text"){
      bool found=false;
      for(auto &entry:scoped)if(entry.first==copy) {
       found=true;
       for(auto owner:entry.second)own.emplace_back(owner,unsigned(id));
      }
      if(!found) {
-      auto plain=owners.find(copy);
-      if(plain!=owners.end())
-       for(auto owner:plain->second)if(owner!=unsigned(id))own.emplace_back(owner,unsigned(id));
+      auto *plain=plainOwners(copy);
+      if(plain)
+       for(auto owner:*plain)if(owner!=unsigned(id))own.emplace_back(owner,unsigned(id));
      }
     }
   }
@@ -149,8 +188,22 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   for(auto &thread:pool)thread.join();
  }
  std::vector<std::set<unsigned>> privateMembers(nodes.size());
- for(size_t id=0;id<contributions.size();++id)
-  for(auto &row:contributions[id])privateMembers[row.first].insert(row.second);
+ {
+  // Each worker fills the sets of the nodes in its own range, reading the rows of every
+  // holder in id order; the sets do not depend on who inserts when, so the result is the
+  // single-threaded one.
+  size_t count=nodes.size(),shards=componentJobs(count);
+  size_t per=count?std::max<size_t>(1,(count+shards-1)/shards):0;
+  auto fill=[&](size_t begin,size_t finish) {
+   for(size_t id=0;id<contributions.size();++id)
+    for(auto &row:contributions[id])
+     if(row.first>=begin&&row.first<finish)privateMembers[row.first].insert(row.second);
+  };
+  std::vector<std::thread> pool;
+  for(size_t begin=per;begin<count;begin+=per)pool.emplace_back(fill,begin,std::min(count,begin+per));
+  if(count)fill(0,std::min(count,per));
+  for(auto &thread:pool)thread.join();
+ }
  stage("private-edges",*componentStageClock());
  extern std::chrono::steady_clock::time_point *componentStageClock();
  stage("tables-start",*componentStageClock());

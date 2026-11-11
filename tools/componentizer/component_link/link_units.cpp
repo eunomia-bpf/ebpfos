@@ -78,6 +78,17 @@ public:
  const OwnerIdentity &get() const {return *identity;}
  bool operator<(const Owner &other) const {return identity!=other.identity&&get()<other.get();}
 };
+// What the inlining records need of one remark argument, copied out of the YAML parser so a
+// slice of the record can be parsed on its own thread.
+struct InlineArg {
+ std::string value,file;
+ unsigned line=0;
+ bool hasLoc=false;
+};
+struct InlineRemark {
+ InlineArg callee,caller;
+ bool complete=false;
+};
 struct FunctionBodyFacts {
  std::set<std::string> references,calls;
  std::set<Source> inlineSources;
@@ -562,21 +573,21 @@ int main(int argc,char **argv) {
  uint64_t inlineRecords=0,ambiguousRecords=0;
  json::Array recordFailures;
  std::map<std::string,std::set<Source>> inputDeclarations;
- auto recordSource=[&](const remarks::Argument &argument)->Source {
+ auto recordSource=[&](const InlineArg &argument)->Source {
   std::set<Source> candidates;
-  std::string file=argument.Loc?ebpfos::sourceFilePath("",argument.Loc->SourceFilePath):"";
-  unsigned line=argument.Loc?argument.Loc->SourceLine:0;
+  std::string file=argument.hasLoc?ebpfos::sourceFilePath("",argument.file):"";
+  unsigned line=argument.hasLoc?argument.line:0;
   // A compiler record names LLVM globals in its own input module. The
   // definition's actual DISubprogram disambiguates equal C names in other
   // translation units, including records lacking a CalleeLoc. Do not infer
   // a callee's declaration from its caller or from the record filename.
-  auto supplied=inputDeclarations.find(argument.Val.str());
+  auto supplied=inputDeclarations.find(argument.value);
   const auto &available=supplied==inputDeclarations.end()?
-   namedDeclarations[argument.Val.str()]:supplied->second;
+   namedDeclarations[argument.value]:supplied->second;
   for(auto &key:available)
    if(file.empty()||compatible(std::get<0>(key.get()),file))candidates.insert(key);
   std::set<Source> exactNames;
-  for(auto &key:candidates)if(std::get<2>(key.get())==argument.Val)exactNames.insert(key);
+  for(auto &key:candidates)if(std::get<2>(key.get())==argument.value)exactNames.insert(key);
   if(supplied==inputDeclarations.end()&&!exactNames.empty())candidates=std::move(exactNames);
   // A macro can define unrelated functions at one scope location. A source
   // line alone cannot identify a missing declaration or promoted LLVM name.
@@ -590,11 +601,11 @@ int main(int argc,char **argv) {
     {"file",std::get<0>(key.get())},{"line",std::get<1>(key.get())},
     {"source_name",std::get<2>(key.get())}});
    recordFailures.push_back(json::Object{{"reason","ambiguous_declaration"},
-    {"name",argument.Val.str()},{"file",file},{"line",line},
+    {"name",argument.value},{"file",file},{"line",line},
     {"candidates",std::move(alternatives)}});
   }
-  Source result{file,line,argument.Val.str()};
-  if(known(result))namedDeclarations[argument.Val.str()].insert(result);
+  Source result{file,line,argument.value};
+  if(known(result))namedDeclarations[argument.value].insert(result);
   return result;
  };
  // Original compiler inputs retain calls whose result the optimizer can
@@ -735,36 +746,76 @@ int main(int argc,char **argv) {
   auto buffer=MemoryBuffer::getFile(record);
   if(!buffer){errs()<<"cannot read inlining records: "<<record<<'\n';return 1;}
   if((*buffer)->getBuffer().empty())continue; // Valid empty ThinLTO backend.
-  auto parser=remarks::createRemarkParser(remarks::Format::YAML,(*buffer)->getBuffer());
-  if(!parser){errs()<<toString(parser.takeError())<<'\n';return 1;}
-  while(true){
-   auto next=(*parser)->next();
-   if(!next){
-    auto error=next.takeError();
-    if(error.isA<remarks::EndOfFileError>()){consumeError(std::move(error));break;}
-    // One object the YAML parser cannot re-read does not discard the record:
-    // the inliner's other objects are still evidence, and the failure is
-    // reported against the file rather than aborting the whole discovery.
-    errs()<<"inlining record object skipped: "<<toString(std::move(error))<<'\n';
+  // The record is a sequence of independent YAML documents, each starting at column 0 with
+  // "--- ". Slices cut at those starts are parsed on their own threads; the extracted
+  // remarks are applied below in the record's own order, and a slice that hit a parse error
+  // ends the record there, exactly as the single pass did.
+  StringRef text=(*buffer)->getBuffer();
+  size_t slices=ebpfos::parallel::jobs(std::max<size_t>(1,text.size()/(4<<20)));
+  std::vector<size_t> starts{0};
+  for(size_t k=1;k<slices;++k) {
+   size_t at=text.find("\n--- ",std::max(starts.back()+1,k*(text.size()/slices)));
+   if(at==StringRef::npos)break;
+   if(at+1>starts.back())starts.push_back(at+1);
+  }
+  struct SliceResult {std::vector<InlineRemark> remarks;std::string error;bool failed=false,created=true;};
+  std::vector<SliceResult> sliceResults(starts.size());
+  auto parseSlice=[&](size_t k) {
+   StringRef part=text.slice(starts[k],k+1<starts.size()?starts[k+1]:text.size());
+   auto &result=sliceResults[k];
+   auto parser=remarks::createRemarkParser(remarks::Format::YAML,part);
+   if(!parser){result.failed=true;result.created=false;result.error=toString(parser.takeError());return;}
+   while(true){
+    auto next=(*parser)->next();
+    if(!next){
+     auto error=next.takeError();
+     if(error.isA<remarks::EndOfFileError>()){consumeError(std::move(error));break;}
+     result.failed=true;result.error=toString(std::move(error));break;
+    }
+    auto &remark=**next;
+    if(remark.RemarkType!=remarks::Type::Passed ||
+       (remark.RemarkName!="Inlined"&&remark.RemarkName!="AlwaysInline"))continue;
+    const remarks::Argument *callee=nullptr,*caller=nullptr;
+    for(auto &argument:remark.Args){
+     if(argument.Key=="Callee")callee=&argument;
+     if(argument.Key=="Caller")caller=&argument;
+    }
+    InlineRemark row;
+    row.complete=callee&&caller&&!callee->Val.empty()&&!caller->Val.empty();
+    auto copy=[](const remarks::Argument *argument,InlineArg &to) {
+     if(!argument)return;
+     to.value=argument->Val.str();
+     if(argument->Loc){to.hasLoc=true;to.file=argument->Loc->SourceFilePath.str();to.line=argument->Loc->SourceLine;}
+    };
+    copy(callee,row.callee);copy(caller,row.caller);
+    result.remarks.push_back(std::move(row));
+   }
+  };
+  {
+   std::vector<std::thread> pool;
+   for(size_t k=1;k<starts.size();++k)pool.emplace_back(parseSlice,k);
+   parseSlice(0);
+   for(auto &thread:pool)thread.join();
+  }
+  for(auto &result:sliceResults) {
+   for(auto &remark:result.remarks){
+    if(!remark.complete){
+     errs()<<"inlining record lacks caller/callee\n";return 1;
+    }
+    Source child=recordSource(remark.callee),parent=recordSource(remark.caller);
+    inlinedInto[child].insert(parent);++inlineRecords;
+    const auto &children=inputOrigins[remark.callee.value],&parents=inputOrigins[remark.caller.value];
+    if(children.size()==1&&parents.size()==1&&children.begin()->first==child&&parents.begin()->first==parent)
+     inputInto[*children.begin()].insert(*parents.begin());
+    recordNodes.insert(child);recordNodes.insert(parent);
+   }
+   if(!result.created){errs()<<result.error<<'\n';return 1;}
+   if(result.failed){
+    // One object the YAML parser cannot re-read does not discard the record: the remarks
+    // before it are still evidence, and the failure is reported against the file.
+    errs()<<"inlining record object skipped: "<<result.error<<'\n';
     break;
    }
-   auto &remark=**next;
-   if(remark.RemarkType!=remarks::Type::Passed ||
-      (remark.RemarkName!="Inlined"&&remark.RemarkName!="AlwaysInline"))continue;
-   const remarks::Argument *callee=nullptr,*caller=nullptr;
-   for(auto &argument:remark.Args){
-    if(argument.Key=="Callee")callee=&argument;
-    if(argument.Key=="Caller")caller=&argument;
-   }
-   if(!callee||!caller||callee->Val.empty()||caller->Val.empty()){
-    errs()<<"inlining record lacks caller/callee\n";return 1;
-   }
-   Source child=recordSource(*callee),parent=recordSource(*caller);
-   inlinedInto[child].insert(parent);++inlineRecords;
-   const auto &children=inputOrigins[callee->Val.str()],&parents=inputOrigins[caller->Val.str()];
-   if(children.size()==1&&parents.size()==1&&children.begin()->first==child&&parents.begin()->first==parent)
-    inputInto[*children.begin()].insert(*parents.begin());
-   recordNodes.insert(child);recordNodes.insert(parent);
   }
  }
  // A caller can itself have been inlined. Resolve the complete graph before
