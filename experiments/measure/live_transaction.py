@@ -121,8 +121,17 @@ def main():
     (raw).mkdir(parents=True, exist_ok=True)
     (raw/'workload.sh').write_text(WORKLOAD)
 
+    # Functions that hang the Native kernel when replaced through the global entry link
+    # (found by cutting transactions down to single entries, raw/live-split5-*): reported
+    # apart, left out of the runtime arm.
+    hangs = set()
+    if (tree/'raw/live-hangs.txt').is_file():
+        hangs = set((tree/'raw/live-hangs.txt').read_text().split())
+
     def run(job):
         arm, label, lines, files = job
+        if arm == 'runtime':
+            lines = [line for line in lines if line.split('\t')[2] not in hangs]
         kernel, mode = ARMS[arm]
         work = raw/arm/('work-'+label)
         work.mkdir(parents=True, exist_ok=True)
