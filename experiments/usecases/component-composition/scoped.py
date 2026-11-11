@@ -647,7 +647,11 @@ def main():
                 process.stdin.flush()
     extra = ('-gdb', 'unix:'+str(observer.path)+',server=on,wait=off') if observer else ()
     guest(out/'staging', out, tree/'inputs/aot.bzImage', files, script, 'guest',
-          memory_mib=4096, retire_staging=True, on_serial=serial, extra_qemu_args=extra,
+          # 8 GiB, not 4: the per-CPU areas sit just above the 4 GiB mark
+          # (0xffff888105b8... maps to 4187 MiB), and the witness reads
+          # current_task through the direct map with a physical read, which
+          # QEMU refuses past the end of RAM.
+          memory_mib=8192, retire_staging=True, on_serial=serial, extra_qemu_args=extra,
           timeout_seconds=1800)
     if observer is not None:
         observer.save()
