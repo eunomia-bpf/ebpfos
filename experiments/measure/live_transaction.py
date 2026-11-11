@@ -128,10 +128,26 @@ def main():
     if (tree/'raw/live-hangs.txt').is_file():
         hangs = set((tree/'raw/live-hangs.txt').read_text().split())
 
+    # The per-view rule binds a function by its address in the running kernel's core text
+    # (ebpfos_native_function: core_kernel_text). A function outside _stext.._etext (the
+    # __exit text) has none: -ENOENT for the whole transaction of its batch.
+    import subprocess
+    table = subprocess.run(['llvm-nm-18', '-n', str(inputs/'aot.vmlinux')], capture_output=True, text=True,
+                           check=True).stdout.splitlines()
+    symbols = {}
+    for row in table:
+        part = row.split()
+        if len(part) == 3:
+            symbols.setdefault(part[2], []).append(int(part[0], 16))
+    first, last = symbols['_stext'][0], symbols['_etext'][0]
+    resident = lambda name: any(first <= address < last for address in symbols.get(name, []))
+
     def run(job):
         arm, label, lines, files = job
         if arm == 'runtime':
             lines = [line for line in lines if line.split('\t')[2] not in hangs]
+        if arm == 'aot':
+            lines = [line for line in lines if resident(line.split('\t')[2])]
         kernel, mode = ARMS[arm]
         work = raw/arm/('work-'+label)
         work.mkdir(parents=True, exist_ok=True)
