@@ -20,6 +20,7 @@ each one is measured; the sections after them give the raw observations.
 | code reclamation | ids 5, 11, 22 present at detach, ENOENT after 3 s | "Code reclamation, observed" |
 | interior calls stay direct | 5 direct BPF-to-BPF calls, 0 kfunc, 0 helper in the published objects | "Ordinary interior calls stay direct" |
 | shared descriptor follows | the receiving process's composition, not the object's version | "A shared descriptor under two compositions" |
+| shared-field agreement | 26 of 27 components' two bodies write the same set of fields; `inet_bind2_bucket_init` disagrees on `fastreuse`/`fastreuseport` | "Differential effects, checked where a static check can reach" |
 | application restart or reconnection | none: no phase reopens, no socket changes | every run's snapshots |
 
 What is **not** established, and is reported as open:
@@ -54,8 +55,9 @@ What is **not** established, and is reported as open:
   that is a no-op unless `cfs_rq->sum_shift` is non-zero, so on this workload
   they execute different instructions and compute the same average.
 - the two bodies of a shared object must agree on its field meaning
-  (differential effects); this run observes the sharing but does not check the
-  agreement.
+  (differential effects). effects.py now checks the field *sets*: 26 of 27
+  agree, and `inet_bind2_bucket_init` is reported as disagreeing on
+  `fastreuse`/`fastreuseport`. Equal values are not checked.
 - reclamation is shown for the programs probed, not for every version.
 
 Resources: repository revision and kernel commit are recorded in each run's
@@ -1124,3 +1126,32 @@ The `pipe_poll` single (`R8 cannot write into rdonly_untrusted_mem`) and
 `bio_add_page` (`pointer arithmetic on untrusted_ptr_or_null_`) are the same
 root in a different form: a pointer whose provenance the lowering lost, so the
 verifier treats it as untrusted read-only memory.
+
+### Differential effects, checked where a static check can reach (effects.py)
+
+The design requires co-running versions of one component to agree on a shared
+object's field meaning, and no earlier run checked any part of it. The part a
+static check settles exactly is the **set of fields each body writes**: if one
+version stores a field the other leaves alone, the objects the two versions
+touch can disagree at run time.
+
+[effects.py](effects.py) reads both compiled version sources of every
+component in a `pair.json`, cuts the holder's own definition out with the same
+scan the splice uses, and compares the fields each definition stores through a
+pointer. On the 27-component pool: **26 of 27 agree.**
+
+| component | field written by one body only |
+|---|---|
+| `inet_bind2_bucket_init` | `fastreuse`, `fastreuseport` — the image's body writes both on the new `tb2`; the v6.12 body writes them on the *existing* `tb` instead |
+
+That is a real disagreement, and it is the one the composition claim is most
+exposed to: a `struct inet_bind2_bucket` initialised by the image's body and
+later updated through the v6.12 body (or the reverse) carries a `fastreuse`
+value that one of the two never set on it. It is reported, not fixed: the
+component still publishes, and the observation is that these two bodies are
+not effect-equivalent on this field pair.
+
+The check's limit is stated rather than glossed: equal field sets do not mean
+equal values, so it rules out an uninitialised shared field and nothing
+stronger. The full differential-effects obligation needs the typed write
+contracts the design places in the standalone `verifier/` folder, unconnected.
