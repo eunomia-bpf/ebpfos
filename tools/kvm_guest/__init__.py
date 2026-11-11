@@ -93,7 +93,36 @@ class GuestProcess(subprocess.Popen):
         command = [sys.executable, str(Path(__file__).resolve()), '--idle-timeout',
                    str(timeout), str(os.getpid()), *map(str, argv)]
         self.host_reclaimed = False
+        self._peak_rss_kib = None
         super().__init__(command, start_new_session=True, **kwargs)
+
+    def sample_rss(self):
+        """Track the guest's whole process group, not just the wrapper.
+
+        QEMU is the wrapper's child, so the group's resident set is the sum
+        over the group; that is the figure the container has to hold.
+        """
+        if self.poll() is not None:
+            return self._peak_rss_kib
+        total = 0
+        for task in Path('/proc').iterdir():
+            if not task.name.isdigit():
+                continue
+            try:
+                if os.getsid(int(task.name)) != self.pid:
+                    continue
+                for line in (task/'status').read_text().splitlines():
+                    if line.startswith('VmRSS:'):
+                        total += int(line.split()[1])
+                        break
+            except (OSError, ProcessLookupError):
+                continue
+        if total and (self._peak_rss_kib is None or total > self._peak_rss_kib):
+            self._peak_rss_kib = total
+        return self._peak_rss_kib
+
+    def peak_rss_kib(self):
+        return self._peak_rss_kib
 
     def _signal_group(self, sig):
         if self.poll() is None:
@@ -121,6 +150,17 @@ class GuestProcess(subprocess.Popen):
                 self.kill()
                 return self.wait()
 
+
+
+def available_memory_mib():
+    """MemAvailable in MiB, or None when the kernel does not report it."""
+    try:
+        for line in Path('/proc/meminfo').read_text().splitlines():
+            if line.startswith('MemAvailable:'):
+                return int(line.split()[1]) // 1024
+    except OSError:
+        return None
+    return None
 
 
 def packed(path,data):
@@ -250,6 +290,19 @@ echo RT_COMPONENT_COMPLETE
     args=qemu_command(image,initrd,'console=ttyS0 loglevel=3 panic=-1 kunit.enable=0 clocksource=tsc tsc=reliable init=/init rootfstype=ramfs'+(' '+kernel_args if kernel_args else ''),
         options=('-enable-kvm','-cpu','host','-smp',str(cpus),'-m',str(memory_mib)),extra_qemu_args=input_args)
     packed(out/(label+'-command.json.gz'),json.dumps(dict(argv=args,image=str(image.resolve()))).encode())
+    # Bound this guest against what is actually free. The queue checks memory
+    # only when a job starts, so several 8 GiB guests can otherwise overlap
+    # and OOM the container (five times so far). Reserve 12 GB for everything
+    # else, wait until the guest fits, then record what it reached.
+    reserve_mib = 12 * 1024
+    guest_mib = memory_mib + 1024          # QEMU overhead beside the RAM
+    for attempt in range(360):
+        free_mib = available_memory_mib()
+        if free_mib is None or free_mib - reserve_mib >= guest_mib:
+            break
+        time.sleep(10)
+    admission = dict(free_mib_before=available_memory_mib(), reserve_mib=reserve_mib,
+                     guest_mib=guest_mib, waited_seconds=attempt * 10)
     serial=fs.parent/'serial.log'
     with serial.open('wb') as stream:
         process=GuestProcess(args,timeout=timeout_seconds,stdout=stream,stderr=subprocess.STDOUT,stdin=subprocess.PIPE if on_serial else None);serial_offset=0
@@ -259,6 +312,7 @@ echo RT_COMPONENT_COMPLETE
                     if on_serial:
                         source.seek(serial_offset);new=source.read();serial_offset=source.tell()
                     source.seek(max(0,serial.stat().st_size-8192));tail=source.read()
+                process.sample_rss()
                 if on_serial and new:on_serial(process,new)
                 if b'RT_COMPONENT_COMPLETE' in tail:break
                 if b'Oops:' in tail or b'Kernel panic' in tail:break
@@ -270,6 +324,13 @@ echo RT_COMPONENT_COMPLETE
             # Callback failure must retain the real guest transcript as well.
             packed(out/(label+'-serial.log.gz'),serial.read_bytes())
     body=serial.read_bytes();packed(out/(label+'-serial.log.gz'),body)
+    # What the guest actually reached, beside what was free when it started.
+    # QEMU allocates guest RAM lazily, so the observed RSS understates what a
+    # guest can hold; both figures are recorded and the configured size is
+    # what the admission guard reserves.
+    admission['peak_rss_kib'] = process.peak_rss_kib()
+    admission['configured_ram_mib'] = memory_mib
+    packed(out/(label+'-memory.json.gz'), json.dumps(admission).encode())
     if b'RT_COMPONENT_COMPLETE' not in body:raise RuntimeError(label+' guest incomplete')
     export_receipt=initrd.parent/'fast-export.json'
     if export_receipt.is_file():
