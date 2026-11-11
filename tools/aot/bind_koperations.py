@@ -10,10 +10,11 @@ from tools.aot.prepare import prepare as prepare_export
 
 
 def relocate(source, output, bindings, *, codegen=None, ir=None, pool_namespace=None,
-             source_invariants=False):
+             source_invariants=False, codegen_options=()):
     """Re-emit retained LLVM calls with target bindings through the BPF backend.
 
     source_invariants: the IR was compiled from the unmodified image.
+    codegen_options: further backend options, such as --source-invariants-from.
     """
     source, output = Path(source), Path(output)
     if not bindings and pool_namespace is None:
@@ -21,7 +22,7 @@ def relocate(source, output, bindings, *, codegen=None, ir=None, pool_namespace=
         return
     # The binding table is compiler input. Python never decodes or edits
     # instruction bytes, payload fields or assembly spellings.
-    options = []
+    options = list(codegen_options)
     if bindings:
         table = output.with_suffix('.bindings.csv')
         with table.open('w', newline='') as stream:
