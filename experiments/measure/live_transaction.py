@@ -92,10 +92,21 @@ def main():
     parser.add_argument('--only', action='append', default=[], help='ARM:BATCH to run alone (repeat), with kernel messages at level 7')
     parser.add_argument('--timeout', type=int, default=3600)
     parser.add_argument('--split', type=int, default=1, help='cut every batch into this many transactions')
+    parser.add_argument('--from-work', action='append', default=[], help='PRIOR_RAW/ARM/work-LABEL whose image.tsv is the whole plan (repeat); replaces the export batches')
     args = parser.parse_args()
     tree, raw = args.tree.resolve(), args.raw.resolve()
     inputs = tree/'inputs'
     cut = batches(tree)
+    if args.from_work:
+        # Re-cut chosen transactions of an earlier run: each work folder keeps the lines it ran.
+        everything = {}
+        for _, lines, files in cut:
+            everything.update(files)
+        cut = []
+        for folder in args.from_work:
+            lines = (Path(folder)/'image.tsv').read_text().splitlines()
+            names = {name for line in lines for name in (line.split('\t')[0], line.split('\t')[4])}
+            cut.append((Path(folder).name.removeprefix('work-'), lines, {n: p for n, p in everything.items() if n in names}))
     if args.split > 1:
         # A hung or refused transaction costs its whole batch; smaller ones isolate the entry.
         pieces = []
