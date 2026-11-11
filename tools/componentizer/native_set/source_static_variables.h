@@ -19,10 +19,7 @@
 #include "llvm/ADT/DenseMap.h"
 #include "llvm/Support/DataExtractor.h"
 #include "llvm/Support/Path.h"
-#include <atomic>
 #include <functional>
-#include <thread>
-#include "../pool.h"
 #include <set>
 #include <tuple>
 
@@ -641,9 +638,8 @@ private:
       }
       if(relevant)selected.push_back(&entry);
     }
-    // Each relevant unit's DIE tree is read by one worker into its own map; the context is
-    // thread safe and the maps merge below in DWARF order, so the result does not depend on
-    // the worker count.
+    // Each relevant unit's DIE tree fills its own map; the maps merge below in DWARF order.
+    // (Reading units on workers corrupted the heap in LLVM's DWARF reader: it stays serial.)
     auto scan=[&](const NativeUnit &entry,std::map<Key,Declaration> &local) {
       DWARFUnit *unit=entry.unit;
       const std::string &unitIdentity=entry.identity;
@@ -724,16 +720,7 @@ private:
       visit(unit->getUnitDIE(false),0);
     };
     std::vector<std::map<Key,Declaration>> locals(selected.size());
-    {
-      std::atomic<size_t> next{0};
-      auto work=[&] {
-        for(size_t item;(item=next++)<selected.size();)scan(*selected[item],locals[item]);
-      };
-      std::vector<std::thread> workers;
-      for(size_t worker=1;worker<ebpfos::parallel::jobs(selected.size());++worker)workers.emplace_back(work);
-      work();
-      for(auto &worker:workers)worker.join();
-    }
+    for(size_t item=0;item<selected.size();++item)scan(*selected[item],locals[item]);
     for(auto &local:locals)for(auto &[key,declaration]:local) {
       auto &target=addresses[key];
       for(auto &[unit,instance]:declaration.instances)target.instances[unit].insert(instance.begin(),instance.end());
