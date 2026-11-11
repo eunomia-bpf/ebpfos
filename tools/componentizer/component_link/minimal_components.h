@@ -329,17 +329,16 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    nodes[group].body?nodes[group].name:*nodes[group].definitions.begin();
   std::string name=(ownedTable?"operations:":"function:")+rootName;
   json::Array tables,bindings,tableRefusals,entryBindings,callableBindings;
-  for(auto &value:tableRows) {
-   const auto &table=*value.getAsObject();json::Array selected;
-   if(ownedTable&&ownedTable!=&table)continue;
-   // A function component that owns no table can only be relevant to a table
-   // whose bindings name its root. Skip the table entirely unless one does,
-   // instead of scanning every binding of every table per component: with
-   // 21,471 components and 39,036 tables that scan was the catalog stage.
-   if(!ownedTable) {
-    auto named=tablesNaming.find(rootName);
-    if(named==tablesNaming.end()||!named->second.count(&table))continue;
-   }
+  // Only the tables that can matter to THIS component are visited: the one it
+  // owns, or the ones whose bindings name its root. Walking tableRows and
+  // skipping inside still cost the full 39,036 iterations per component,
+  // which is what kept this stage at 464s with 24 workers.
+  std::vector<const json::Object *> candidateTables;
+  if(ownedTable) candidateTables.push_back(ownedTable);
+  else if(auto named=tablesNaming.find(rootName);named!=tablesNaming.end())
+   candidateTables.assign(named->second.begin(),named->second.end());
+  for(auto *candidate:candidateTables) {
+   const auto &table=*candidate;json::Array selected;
    auto owns=[&](StringRef method) {
     if(!entryNames.count(method.str()))return false;
     if(ownedTable)return true;
