@@ -75,6 +75,12 @@ class JitObservation:
      for child in element:visit(child)
    offsets={};byte_offset=[0]
    visit(annex('target.xml'));self.registers=registers;self.offsets=offsets
+   # Record the whole layout once, so a run says exactly how 'g' packs the
+   # registers instead of anyone guessing a stride.
+   (self.out/'registers.json').write_text(json.dumps(
+       dict(order=[(name, self.registers[name], offsets[name][0], offsets[name][1])
+                   for name in sorted(self.registers, key=lambda n: self.registers[n])],
+            g_bytes=len(self.registers)), indent=1)+chr(10))
   if name not in self.registers:
    raise RuntimeError(f'target description lists no {name} register; '
                       f'it lists {sorted(self.registers)[:40]}')
@@ -91,9 +97,12 @@ class JitObservation:
   # state in 'g' but not in 'p', so a 'p' read of this register returns
   # zero while the 'g' blob carries the live kernel GS base. capture() already
   # fetched 'g' for this stop.
-  number=self.register_number('gs_base')
+  # The kernel GS base is its own register ('k_gs_base'); 'gs_base' is the
+  # user base and is not where per-CPU data lives.
+  number=self.register_number('k_gs_base' if 'k_gs_base' in getattr(self,'registers',{}) else 'gs_base')
   blob=row.get('registers_reply') or ''
-  offset,width=getattr(self,'offsets',{}).get('gs_base',(None,None))
+  offset,width=getattr(self,'offsets',{}).get(
+   'k_gs_base' if 'k_gs_base' in getattr(self,'registers',{}) else 'gs_base',(None,None))
   if offset is not None and width and len(blob) >= (offset+width)*2:
    reply=blob[offset*2:(offset+width)*2]
   else:
