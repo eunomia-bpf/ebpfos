@@ -15,11 +15,9 @@ usage (queue: python3 -m tools.jobs submit --kvm --lane COORD -- ...):
       [--rip-samples N --rip-delay S] OBJECT...
 """
 import argparse
-import bisect
 import csv
 import gzip
 import json
-import re
 import subprocess
 import sys
 import tempfile
@@ -30,6 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from tools.kvm_guest import guest  # noqa: E402
+from tools.kvm_guest.rip_sampler import sample_rips, symbolize  # noqa: E402
 
 LAUNCH = '''/image_export /image.tsv /output/objects > /output/export.stdout 2> /output/export.stderr &
 loader=$!
@@ -85,46 +84,6 @@ def samples(path):
         elif current is not None and line.startswith('['):
             current['stack'].append(line.split('] ', 1)[-1])
     return rows
-
-
-def sample_rips(path, count, delay, found, stop):
-    """Read every vCPU's RIP COUNT times, twice a second, after DELAY seconds."""
-    from tools.kvm_guest.memory import QMP
-    if stop.wait(delay):
-        return
-    try:
-        qmp = QMP(path)
-    except OSError:
-        return
-    try:
-        for _ in range(count):
-            if stop.wait(0.5):
-                break
-            text = qmp.command('human-monitor-command', {'command-line': 'info registers -a'})
-            found.extend(int(value, 16) for value in re.findall(r'RIP=([0-9a-f]{16})', text))
-    except (OSError, RuntimeError):
-        pass
-    finally:
-        try:
-            qmp.close()
-        except OSError:
-            pass
-
-
-def symbolize(vmlinux, rips):
-    """Count instruction pointers by the kernel function that holds them."""
-    starts, names = [], []
-    for line in subprocess.run(['nm', '-n', str(vmlinux)], capture_output=True, text=True,
-                               check=True).stdout.splitlines():
-        fields = line.split()
-        if len(fields) == 3 and fields[1] in 'tTwW':
-            starts.append(int(fields[0], 16))
-            names.append(fields[2])
-    counts = Counter()
-    for rip in rips:
-        index = bisect.bisect_right(starts, rip) - 1
-        counts[names[index] if index >= 0 else hex(rip)] += 1
-    return counts
 
 
 def main():
