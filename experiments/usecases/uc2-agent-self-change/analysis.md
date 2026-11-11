@@ -8,6 +8,31 @@ Can a process supply a C change, pass the existing compiler, normal verifier and
 
 **Result: the bounded admission/selection/rollback path works for five distinct syscall targets. Five beneficial optimizations are not established.** A memory-safe wrong return is admitted and remains scoped, and a credential change invalidates an admitted constant identity answer. Verification is not functional correctness, automatic assumption invalidation, or a universal noninterference proof.
 
+## Result in one place (CORE, 2026-11-11; supersedes the per-section statements below where they differ)
+
+**Good changes admitted, none gained.** Every change below passed the compiler, the normal verifier (0 trusted retries) and the scoped publication, ran in the selected scope with an unchanged peer, and left every checked output identical.
+
+| Change | Admitted | Gain (selected/original, median of paired repetitions) |
+|---|---|---|
+| Five syscall getters returned as constants (getuid, geteuid, getgid, getegid, sched_get_priority_max) | yes | 1.018, 0.972, 1.022, 1.004, 1.010: none stable |
+| `fileattr_fill_flags`: eight conditions as masked shifts (contributor agent, E7) | yes | 1.026, 2 of 9 pairs faster |
+| `fileattr_fill_flags`: guard the rare flags, accumulate in a local (subagent, agent-1) | yes | 1.052, 2 of 9 faster |
+| `fileattr_fill_flags`: shifts for the dense bits, guard for the rare (subagent, agent-2) | yes | 1.026, 3 of 9 faster |
+
+No good change gains anything: every median is at or above 1 and the original drifts by up to 35% across repetitions, which is larger than any effect. The changed function is a small part of each call.
+
+**Bad changes rejected, by the verifier, with its message.** Under option B a changed version gets only its original's unchecked set; a new unchecked dereference of a pointer the original tested is refused.
+
+| Bad change | Control (unmodified, same route) | Verifier message |
+|---|---|---|
+| `d_alloc_cursor`: `if (dentry)` after the call made constant (census retained IR, `agent-workload/ir_pair.py`) | verified, error 0 | `R7 invalid mem access 'untrusted_ptr_or_null_'` at `dentry->d_flags` (dcache.c:1916), -13 |
+| `lookup_fast` without its NULL test (E7 source route) | also refused (`R8 pointer arithmetic on untrusted_ptr_or_null_`) | `R9 invalid mem access 'untrusted_ptr_or_null_'`, -13: **not evidence**, the control fails too |
+| `rw_verify_area` without `if (ppos)` | admitted | none: a pointer argument to a scalar is non-null by the argument contract |
+
+Only the first row is a valid refusal. The E7 route compiles the whole translation unit again and inlines differently from the image's LTO, so even unmodified `lookup_fast` and `d_alloc_cursor` are refused there. The bad change is authored by an IR edit, not proposed by an agent. Earlier historical refusals (four selftests, 206 real bug-pair versions) are in the sections below.
+
+**Workload in which a change could gain (proposal, not run).** A gain needs a verified function that dominates the cost of the workload; in the ioctl scanner the only verified function on the path is a few percent of each call. The instruction-pointer sampler (`tools/kvm_guest/rip_sampler.py`, `experiments/perf/attribution/run.py`) shows that a read-heavy workload spends 28% in the page-cache path (`shmem_file_read_iter`, `filemap_get_entry`, `generic_file_read_iter`, of which `generic_file_read_iter` is verified) and 10-14% in generic VFS. The agent workload to run is sequential reads of large cached files (`grep -c` or `cat` over a page-cache-resident tree) with the agent given the sampled profile first, so it targets `generic_file_read_iter`/`filemap_read` (batching per-folio accounting, skipping work the process never uses) rather than a small helper. That is where a measured change could exceed the 9 ms run-to-run noise.
+
 ## Setup and path
 
 The Windows UC2 lane operates only in the existing `yunwei356/ebpfos-dev` Workspace and shared `/workspaces/repository` main checkout. It uses the supplied um760/g10-to-Coder route, never pi. No design file, whole-image build or `tools.eval measure` is touched. Scratch/reusable inputs occupy about 0.18 GiB of the authorized `/workspaces/uc2-inputs` maximum 20 GB.
