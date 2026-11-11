@@ -100,6 +100,10 @@ struct export_work {
  _Atomic int result;
  _Atomic size_t current[EXPORT_MAX_WORKERS];
  _Atomic long since[EXPORT_MAX_WORKERS];
+ /* Objects whose verification ended its worker with a signal. Each is loaded
+  * again at the trusted tier by a worker started after that was recorded. */
+ _Atomic size_t retry_count, retry_next;
+ size_t retry[EXPORT_MAX_WORKERS * 4];
 };
 
 static long monotonic_seconds(void)
@@ -139,10 +143,20 @@ static FILE *part_file(const char *directory, const char *kind, size_t index)
 }
 
 static void export_worker(struct export_work *work, unsigned slot, struct object **units,
-                          size_t length, const char *directory, unsigned diagnostic_arm)
+                          size_t length, const char *directory, unsigned diagnostic_arm, unsigned first)
 {
  size_t index;
- while ((index = atomic_fetch_add(&work->next, 1)) < length) {
+ for (;;) {
+  /* A worker started after a retry was recorded takes the retries first. */
+  int taken = 0;
+  if (slot >= first) {
+   size_t r = atomic_load(&work->retry_next);
+   while (r < atomic_load(&work->retry_count))
+    if (atomic_compare_exchange_weak(&work->retry_next, &r, r + 1)) {
+     index = work->retry[r];taken = 1;break;
+    }
+  }
+  if (!taken && (index = atomic_fetch_add(&work->next, 1)) >= length) break;
   FILE *part_loads = part_file(directory, "loads", index);
   FILE *part_records = part_file(directory, "objects", index);
   FILE *timing = part_file(directory, "timing", index);
@@ -196,6 +210,7 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
  if (jobs > EXPORT_MAX_WORKERS) jobs = EXPORT_MAX_WORKERS;
  pid_t *children = calloc(EXPORT_MAX_WORKERS, sizeof(*children));
  long stopped_at[EXPORT_MAX_WORKERS] = {0};
+ char *retried = calloc(length, 1);
  long cpu_ms[EXPORT_MAX_WORKERS] = {0}, busy_at[EXPORT_MAX_WORKERS] = {0}, beat = 0;
  struct export_work *work = mmap(NULL, sizeof(*work), PROT_READ|PROT_WRITE,
                                  MAP_SHARED|MAP_ANONYMOUS, -1, 0);
@@ -214,7 +229,7 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
   if (child < 0) {atomic_store(&work->result, 1);break;}
   if (!child) {
    fclose(loads);fclose(records);
-   export_worker(work, started, units, length, directory, diagnostic_arm);
+   export_worker(work, started, units, length, directory, diagnostic_arm, jobs);
   }
   children[started] = child;
  }
@@ -240,7 +255,22 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
      snprintf(reason, sizeof(reason), "load worker ended during this load (%s %d)",
               WIFSIGNALED(status) ? "signal" : "exit",
               WIFSIGNALED(status) ? WTERMSIG(status) : WEXITSTATUS(status));
-     record_stopped_load(work, units[held], held, directory, diagnostic_arm, reason);
+     /* A verification that ended its worker is a verification failure: the
+      * object is loaded again at the trusted tier, once. */
+     size_t queued = atomic_load(&work->retry_count);
+     if (WIFSIGNALED(status) && !verification_only && !retried[held] &&
+         queued < EXPORT_MAX_WORKERS * 4) {
+      retried[held] = 1;
+      for (size_t i = 0; i < count; ++i) if (entries[i].object == units[held]) {
+       entries[i].tier = BPF_PROG_TIER_TRUSTED;entries[i].automatic = false;
+       entries[i].verified_error = -ETIME;
+       free(entries[i].rejection);entries[i].rejection = strdup(reason);
+       entries[i].rejection_log_level = 4;
+      }
+      work->retry[queued] = held;atomic_store(&work->retry_count, queued + 1);
+      if (progress) fprintf(progress, "AOT load retried trusted %s: %s\n", units[held]->path, reason);
+     } else
+      record_stopped_load(work, units[held], held, directory, diagnostic_arm, reason);
      replace = 1;
     } else if (!WIFEXITED(status) || WEXITSTATUS(status)) atomic_store(&work->result, 1);
    }
@@ -271,12 +301,13 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
    }
    ++active;
   }
-  if (replace && atomic_load(&work->next) < length && started < EXPORT_MAX_WORKERS) {
+  if (replace && (atomic_load(&work->next) < length || atomic_load(&work->retry_next) < atomic_load(&work->retry_count)) &&
+      started < EXPORT_MAX_WORKERS) {
    pid_t replacement = fork();
    if (replacement < 0) atomic_store(&work->result, 1);
    else if (!replacement) {
     fclose(loads);fclose(records);
-    export_worker(work, started, units, length, directory, diagnostic_arm);
+    export_worker(work, started, units, length, directory, diagnostic_arm, jobs);
    } else {children[started++] = replacement;++active;}
   }
   if (report) fflush(progress);
@@ -295,7 +326,7 @@ static int export_parallel(unsigned jobs, const char *directory, FILE *loads,
  }
  if (timing && fclose(timing)) atomic_store(&work->result, 1);
  int result = atomic_load(&work->result);
- munmap(work, sizeof(*work));free(units);free(children);
+ munmap(work, sizeof(*work));free(units);free(children);free(retried);
  return result;
 }
 
