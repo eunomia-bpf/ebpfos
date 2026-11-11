@@ -21,6 +21,18 @@ The timing below that correction is therefore not a speedup. A zero-byte read
 does no copy, which is why the ext4 cell is fast in exactly the cells where it
 is wrong.
 
+## Classification (CORE, 2026-11-11)
+
+The earlier per-process pread result (about 1.048 against matched stock for the
+chain, 0.95 for the transform alone) came from treating `file->f_op` as the tmpfs
+operations table for every file the process reads. That is a per-object fact bound
+once per process. It is a correctness defect of the specialization (the same
+process reading an ext4 file gets zero bytes for all 1,048,576 reads), not a
+result about the scope. No per-process timing from that substitution is a speedup.
+Whether any specialization can win in this configuration at all is tested
+separately: `make special-features` measures the pread path of stock with and
+without the features a specialization could remove.
+
 ## Setup
 
 Nine boots, three cycles, three arms, order rotated: matched stock (no
