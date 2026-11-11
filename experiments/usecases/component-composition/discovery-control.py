@@ -20,19 +20,19 @@ import time
 from pathlib import Path
 
 
-def command(tree, binary, out, jobs):
+def command(tree, binary, out, jobs, extra=()):
     argv = [str(binary), str(tree/'inputs/linked-ir.bc'),
             str(tree/'inputs/native.vmlinux'), '--both-scopes',
             '--inline-inputs', str(tree/'inputs/link.json'), '--after-initmem',
             '--component-report', str(out), '--component-source', '/fs/ext4/']
     for module in json.loads((tree/'inputs/source-modules.json').read_text())[1:]:
         argv += ['--source-module', module]
-    return argv, dict(os.environ, COMPONENT_JOBS=str(jobs))
+    return argv, dict(os.environ, COMPONENT_JOBS=str(jobs), **dict(item.split('=', 1) for item in extra))
 
 
-def run(binary, tree, out, jobs):
+def run(binary, tree, out, jobs, extra=()):
     out.mkdir(parents=True, exist_ok=True)
-    argv, env = command(tree, binary, out, jobs)
+    argv, env = command(tree, binary, out, jobs, extra)
     before = resource.getrusage(resource.RUSAGE_CHILDREN)
     start = time.monotonic()
     with (out.parent/(out.name+'.stderr')).open('wb') as err:
@@ -53,6 +53,7 @@ def main():
     parser.add_argument('--binary', type=Path, required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--jobs', type=int, default=0, help='0 uses the pool default')
+    parser.add_argument('--env', action='append', default=[], help='KEY=VALUE for the run, e.g. COMPONENT_STOP_AFTER=build-pool')
     parser.add_argument('--serial', type=int, default=1, help='0 skips the serial run; --reference then names the catalog to compare with')
     parser.add_argument('--reference', type=Path, help='an earlier catalog folder (components, components-view) to compare with')
     args = parser.parse_args()
@@ -61,7 +62,7 @@ def main():
     jobs = args.jobs or (os.cpu_count() or 1)
     reference = args.reference.resolve() if args.reference else out/'serial'
     runs = ([run(args.binary, tree, out/'serial', args.serial)] if args.serial else [])
-    runs.append(run(args.binary, tree, out/'parallel', jobs))
+    runs.append(run(args.binary, tree, out/'parallel', jobs, args.env))
     compared = {}
     # The selection catalogs are streamed by the reader into the discovery
     # work directory, not into --component-report, so this control compares

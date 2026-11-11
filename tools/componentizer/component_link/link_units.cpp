@@ -178,6 +178,8 @@ static void stage(const char *name,std::chrono::steady_clock::time_point &last) 
   <<std::chrono::duration<double>(now-last).count()
   <<" max_rss_kib="<<usage.ru_maxrss<<char(10);
  last=now;
+ // COMPONENT_STOP_AFTER=<stage> ends the run after that stage, for a profile of the early stages.
+ if(const char *stop=std::getenv("COMPONENT_STOP_AFTER"))if(!strcmp(stop,name))exit(0);
 }
 #include "minimal_components.h"
 // One line per stage on stderr, so a profile says where the wall time went
@@ -191,7 +193,9 @@ int main(int argc,char **argv) {
     <<" max_rss_kib="<<usage.ru_maxrss
     <<" cpu_seconds="<<(usage.ru_utime.tv_sec+usage.ru_utime.tv_usec/1e6+
                         usage.ru_stime.tv_sec+usage.ru_stime.tv_usec/1e6)
-    <<" busy_cores="<<std::thread::hardware_concurrency()<<char(10);
+    <<" busy_cores="<<(usage.ru_utime.tv_sec+usage.ru_utime.tv_usec/1e6+usage.ru_stime.tv_sec+usage.ru_stime.tv_usec/1e6)/
+        std::max(1e-9,std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count())
+    <<" cores="<<std::thread::hardware_concurrency()<<char(10);
   }
  } resourceProfile;
  std::chrono::steady_clock::time_point &stageClock=componentStageTime;
@@ -797,6 +801,7 @@ int main(int argc,char **argv) {
    parseSlice(0);
    for(auto &thread:pool)thread.join();
   }
+  if(text.size()>(1<<20))stage("remark-yaml",stageClock);
   for(auto &result:sliceResults) {
    for(auto &remark:result.remarks){
     if(!remark.complete){
@@ -820,6 +825,7 @@ int main(int argc,char **argv) {
  }
  // A caller can itself have been inlined. Resolve the complete graph before
  // publishing any additions, so counts do not depend on traversal order.
+ stage("remark-apply",stageClock);
  std::map<Source,std::set<std::string>> additions;
  std::map<Source,std::set<Owner>> sourceAdditions;
  std::map<Source,uint64_t> unknownAdditions,recordUnknownAdditions;
@@ -840,6 +846,7 @@ int main(int argc,char **argv) {
  // Without a surviving owner or a recorded path to one, erased debug and
  // symbol information is indistinguishable from a deleted caller. Refuse
  // that source unit rather than publishing a known prefix of its copies.
+ stage("record-closure",stageClock);
  uint64_t unresolvedRecordOwners=0;
  json::Array discardedWeakDefinitions;
  for(auto &key:recordNodes)if(copies[key].empty()&&additions[key].empty()){
@@ -869,6 +876,7 @@ int main(int argc,char **argv) {
    {"name",std::get<2>(key.get())},{"file",std::get<0>(key.get())},
    {"line",std::get<1>(key.get())}});
  }
+ stage("record-owners",stageClock);
  recordUnknownAdditions.clear();
  for(auto &key:recordNodes){
   std::set<Source> visited;std::vector<Source> pending{key};
@@ -1010,6 +1018,7 @@ int main(int argc,char **argv) {
  std::vector<FunctionOwners> functionOwners;
  std::set<std::string> syscallSources,nativeSyscalls;
  for(auto &native:natives)if(syscallTargets.count(native.address))nativeSyscalls.insert(native.name);
+ stage("record-merge",stageClock);
  auto appendFunction=[&](const std::string &name,const Source &key,const std::string &origin,
   std::set<std::string> defined,std::set<std::string> copied,
   std::set<Owner> scopedDefinitions,std::set<Owner> scopedCopies) {

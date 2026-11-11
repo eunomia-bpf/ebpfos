@@ -330,6 +330,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
  }
  // Retain disconnected private cycles as explicit native exceptions.
  for(unsigned id=0;id<nodes.size();++id)if(nodes[id].body&&!covered.count(id)&&(viewChanges.empty()||needed.count(id)))attach(id,{id});
+ stage("groups",*componentStageClock());
  // Summarize each original body once. Overlapping closures reuse its
  // direct-call edges and instruction counts instead of rescanning the IR.
  struct Calls {std::set<std::string> targets;unsigned indirect=0,assembly=0;};
@@ -357,6 +358,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    if(auto name=binding.getAsObject()->getString("function"))
     tablesNaming[name->str()].insert(&table);
  }
+ stage("body-summary",*componentStageClock());
  // One holder's component, from read-only state only, so holders build in
  // parallel: nothing below mutates the module, the nodes or the tables.
  struct Built { std::optional<json::Object> component;
@@ -530,6 +532,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   }
   for(auto &thread:pool)thread.join();
  }
+ stage("build-pool",*componentStageClock());
  // The observer writes shared files and counters, so it runs here, serially,
  // in the catalog's own order. Timed apart from the build, because this loop
  // is the stage's serial half.
