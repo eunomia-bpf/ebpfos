@@ -63,9 +63,12 @@ def main():
     runs = ([run(args.binary, tree, out/'serial', args.serial)] if args.serial else [])
     runs.append(run(args.binary, tree, out/'parallel', jobs))
     compared = {}
+    # The selection catalogs are streamed by the reader into the discovery
+    # work directory, not into --component-report, so this control compares
+    # the three reports it actually receives. A selection catalog's own
+    # identity is checked by the reach/sweep runs that consume it.
     for scope in ('components', 'components-view'):
-        for name in ('components.csv', 'coverage.csv', 'function-sources.csv',
-                     'selection/catalog.json.gz'):
+        for name in ('components.csv', 'coverage.csv', 'function-sources.csv'):
             one, two = reference/scope/name, out/'parallel'/scope/name
             if args.reference and not one.is_file():
                 continue  # the reference run kept no such artifact
