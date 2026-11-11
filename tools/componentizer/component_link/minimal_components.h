@@ -214,7 +214,10 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   const json::Object *ownedTable=tableGroups.count(group)?tableGroups[group]:nullptr;
   bool missing=!assemblyComplete,boot=ownedTable?true:nodes[group].boot;unsigned indirect=0,assembly=0;
   for(auto id:ids) {
-   sourceMembers.insert(nodes[id].name);missing|=nodes[id].missing;
+   sourceMembers.insert(nodes[id].name);
+   // An unlocated copy of a private member lies in some other holder; it does
+   // not change what this component's own entry holders contain.
+   if(ownedTable?tableEntries[group].count(id):id==group)missing|=nodes[id].missing;
    if(!nodes[id].body){if(id==group&&!nodes[id].boot)nativeHolders.insert(nodes[id].definitions.begin(),nodes[id].definitions.end());continue;}
    members.insert(nodes[id].name);boot&=nodes[id].boot;
   }
