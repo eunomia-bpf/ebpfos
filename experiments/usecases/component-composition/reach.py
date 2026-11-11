@@ -55,12 +55,17 @@ set -e
 /bin/busybox mount -t tracefs nodev /sys/kernel/tracing
 /bin/busybox ifconfig lo 127.0.0.1 up
 set +e
+# Write the probe definitions in ONE append per batch. Each '>>' reopens
+# the tracefs file, and a BusyBox shell doing 27,000 of them never finishes
+# inside the guest's window: the whole boot stalled before any kernel output.
 index=0
+: > /output/defs
 while read -r function; do
- echo "p:reach_$index $function" >> /sys/kernel/tracing/kprobe_events 2>/dev/null &&
-  echo "$index $function" >> /output/probes.txt
+ echo "p:reach_$index $function" >> /output/defs
+ echo "$index $function" >> /output/probes.txt
  index=$((index + 1))
 done < /entries.txt
+/bin/busybox cat /output/defs >> /sys/kernel/tracing/kprobe_events 2>/dev/null
 set -e
 # The device work happens inside the probe window, so a block driver's setup
 # and teardown paths are counted rather than missed. A second loop device is
