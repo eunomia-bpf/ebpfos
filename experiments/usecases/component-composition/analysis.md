@@ -1263,17 +1263,31 @@ from the loader's 8.1–8.5 ms control-operation duration reported earlier: the
 control time is the loader's, this is what interrupted the application's own
 syscall.
 
-**Attribution.** The witness recorded 12 hardware hits on published program
-addresses. Its task-name attribution failed twice in this run, for two
-separate reasons, and each is now fixed: QEMU's target description carries
-`xi:`/`x:` prefixes with no root declaration, so ElementTree raised
-`unbound prefix`; and with `qSupported:xmlRegisters=i386` the advertised
-register set is shorter, so the `gs_base` lookup resolved to a number whose
-`p` packet is a memory read and QEMU answered `E14`. The annex is parsed with
-its prefixes declared, the plain description is requested, and a register the
-description does not list now raises with its name instead of being read as
-register 0. Until a run lands with both fixes, the witness states which
-program executed a version but not which task did.
+**Attribution, and the measured limit that stops it.** The witness records
+which *program* executed a version: 12 hardware hits on published program
+addresses across two runs, and every hit's per-CPU base is a valid
+direct-map address. Naming the *task* needs one more step, and QEMU's
+gdbstub cannot take it: it reads physical memory, and the per-CPU areas of
+this image sit at 4187–4303 MiB, inside the PCI hole that starts at 4 GiB,
+where the stub answers `E14`. Measured directly: a 4 GiB guest's RAM ends at
+`0xbffdffff` and `m 0x110b2fd60,8` fails while `m 0x200000000,8` on an
+8 GiB guest succeeds. So the base and the address arithmetic are right and
+the transport is the limit.
+
+Four earlier failures were found and fixed on the way, each measured:
+`xi:`/`x:` prefixes with no root declaration made ElementTree raise
+`unbound prefix`; `qSupported:xmlRegisters=i386` advertised a shorter
+register set, so the `gs_base` lookup read memory instead; the annex declares
+every register 4 bytes wide while a segment base is 8, so a truncated value
+came back; and `gs_base` is the *user* base, while the per-CPU area is
+reached through `k_gs_base`. The witness now parses the annex with its
+prefixes, requests the plain description, reads eight bytes at the annex's
+own offset, and prefers `k_gs_base`.
+
+A task name is therefore one transport change away, not one inference away:
+a debugger that reads virtual memory (QEMU's `qemu.PhyMemMode` off, or a
+guest-side reader) would reach it, and nothing in the base or the arithmetic
+needs to change.
 
 The same four measurements reproduce in a second, independent boot
 (`scoped-pool-v4`): **21 of 54 phases publish**, both applications keep their
