@@ -148,6 +148,9 @@ static void entry_receipt(FILE *file, const struct entry *entry,
    published && entry->fd >= 0 ? "true" : "false",
    restored && entry->fd >= 0 ? "true" : "false");
  }
+ /* Runs of the published program during the workload; null when not counted. */
+ if (entry->executions_known) fprintf(file, ",\"executions\":%llu", (unsigned long long)entry->executions);
+ else fputs(",\"executions\":null", file);
  fprintf(file, ",\"tier\":");json_string(file, entry->fd < 0 ? entry->object->native_error ? "native" : "pipeline_bug" :
          entry->tier == BPF_PROG_TIER_TRUSTED ? "trusted" : "verified");
  fprintf(file, ",\"context\":{\"program_type\":%u,\"attach_type\":%u,\"flags\":%u,\"attach_btf_id\":%u}",

@@ -10,6 +10,7 @@
 #include <linux/bpf.h>
 #include <linux/btf.h>
 #include <sys/wait.h>
+#include <sys/syscall.h>
 #include <sys/resource.h>
 #include <unistd.h>
 #include <fcntl.h>
@@ -64,6 +65,7 @@ struct entry {
  uint32_t target_id;
  uint32_t program_id;
  int fd;
+ bool executions_known;uint64_t executions; /* run_cnt read while published */
  uint32_t *sizes;
 };
 static struct ebpfos_field_authority *field_authority;
@@ -724,6 +726,14 @@ int main(int argc, char **argv)
   arg += 2;
  }
  if (argc > arg && !strcmp(argv[arg], "--jit-metadata")) {observe_jit = true;++arg;}
+ int stats_fd = -1;
+ if (argc > arg && !strcmp(argv[arg], "--run-stats")) {
+  /* Counts runs of every published program: read below, before the detach. */
+  union bpf_attr stats = {.enable_stats={.type=BPF_STATS_RUN_TIME}};
+  stats_fd = syscall(__NR_bpf, BPF_ENABLE_STATS, &stats, sizeof(stats));
+  if (stats_fd < 0) perror("run stats");
+  ++arg;
+ }
  if (argc > arg && !strcmp(argv[arg], "--keep-native")) {keep_native_components = true;++arg;}
  unsigned reclamation_seconds = 0;
  if (argc > arg+1 && !strcmp(argv[arg], "--reclaim-after")) {
@@ -736,7 +746,7 @@ int main(int argc, char **argv)
   arg += 2;
  }
  if (argc < arg+3 || strcmp(argv[arg+1], "--")) {
-  fprintf(stderr, "usage: image-link [--result PATH] [--jit-metadata] [--keep-native] [--reclaim-after SECONDS] [--module NAME] [--cgroup PATH] IMAGE.tsv -- COMMAND [ARG...]\n");free(cgroup);return 2;
+  fprintf(stderr, "usage: image-link [--result PATH] [--jit-metadata] [--run-stats] [--keep-native] [--reclaim-after SECONDS] [--module NAME] [--cgroup PATH] IMAGE.tsv -- COMMAND [ARG...]\n");free(cgroup);return 2;
  }
  setvbuf(stdout, NULL, _IOLBF, 0);
  rc = read_plan(argv[arg]);
@@ -845,6 +855,13 @@ int main(int argc, char **argv)
  while (waitpid(child, &status, 0) < 0) if (errno != EINTR) {rc = -errno;goto done;}
  rc = WIFEXITED(status) ? WEXITSTATUS(status) : 128 + WTERMSIG(status);
 done:
+ if (published && stats_fd >= 0)
+  for (size_t i = 0; i < count; ++i) {
+   struct bpf_prog_info info = {};__u32 length = sizeof(info);
+   if (entries[i].fd >= 0 && !bpf_obj_get_info_by_fd(entries[i].fd, &info, &length)) {
+    entries[i].executions_known = true;entries[i].executions = info.run_cnt;
+   }
+  }
  if (link >= 0) {
   int64_t begin = observe_jit ? observation_ns() : -1;
   if (bpf_link_detach(link)) {restoration_error = -errno;perror("detach");if (!rc) rc = restoration_error;}
