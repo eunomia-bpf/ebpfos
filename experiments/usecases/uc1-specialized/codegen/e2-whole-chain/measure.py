@@ -33,7 +33,7 @@ sys.path.insert(0, str(ROOT))
 CONFIG = json.loads((HERE / 'config.json').read_text())
 CYCLES = int(CONFIG.get('paired_boots_planned', 5))
 REPS = 3
-STOCK_ARMS = ('stock', 'stock-o2', 'stock-features')
+STOCK_ARMS = ('stock',)
 WORKLOAD = re.compile(r'^file-read,(\d+),(\d+),(\d+)$', re.M)
 FIELDS = {
     'user_s': 'User time (seconds)',
@@ -45,14 +45,6 @@ FIELDS = {
     'vol_ctx': 'Voluntary context switches',
     'invol_ctx': 'Involuntary context switches',
 }
-# What a specialization could remove: the security modules, audit, memory
-# cgroups, seccomp, file notification and the CPU mitigations, each of which
-# this configuration leaves off. The features arm boots with its mitigations on.
-FEATURES = ('SECURITY', 'SECURITYFS', 'SECURITY_NETWORK', 'SECURITY_SELINUX', 'SECURITY_YAMA', 'AUDIT',
-            'AUDITSYSCALL', 'MEMCG', 'SECCOMP', 'SECCOMP_FILTER', 'FSNOTIFY', 'INOTIFY_USER',
-            'FANOTIFY', 'DNOTIFY', 'CPU_MITIGATIONS', 'HARDENED_USERCOPY', 'STACKPROTECTOR',
-            'STACKPROTECTOR_STRONG')
-FEATURE_ARGS = ''
 METRICS = ('elapsed_ns', 'cpu_s', 'minor_faults', 'fs_in', 'instructions')
 
 
@@ -121,9 +113,7 @@ def launch(arm):
 
 def images(tree):
     """Kernel per arm; each stock image is a retained build of its own tree."""
-    return {'stock': tree / 'inputs/stock-os.bzImage',
-            'stock-o2': tree / 'inputs/stock-o2.bzImage',
-            'stock-features': tree / 'inputs/stock-features.bzImage',
+    return {'stock': tree / 'inputs/native.bzImage',
             'generic': tree / 'inputs/native.bzImage',
             'specialized': tree / 'inputs/native.bzImage'}
 
@@ -238,8 +228,7 @@ def boot_one(tree, run, arm, name):
     subprocess.run(['bash', '-n'], input=script, text=True, check=True)
     (out / 'launch.sh').write_text(script)
     guest(tree / 'raw/specialization/staging' / name, out, image, files, script,
-          'guest', memory_mib=2048, kernel_args=FEATURE_ARGS if arm == 'stock-features' else 'pti=off',
-          retire_staging=True)
+          'guest', memory_mib=2048, kernel_args='pti=off', retire_staging=True)
     rows = collect(out, int(name.split('-')[0]), arm)
     if arm not in STOCK_ARMS:
         records = publication(out)
@@ -303,8 +292,8 @@ def publication(out):
 
 
 def matched_stock(tree, raw):
-    return retain(tree.parent / 'stock-isolation/inputs/stock.bzImage',
-                  tree / 'inputs/stock-os.bzImage', raw, 'retain-stock')
+    """The one base: the persistent tree's Native kernel is the matched stock."""
+    return tree / 'inputs/native.bzImage'
 
 
 def counters(raw):
@@ -350,43 +339,8 @@ def measure(tree, run, arms):
             rows.append(row)
     if absent:
         print('incomplete boots: ' + ' '.join(absent), flush=True)
-    write(raw, rows, '-o2' if arms[0] == 'stock-o2' else '-features' if arms[1] == 'stock-features' else '')
+    write(raw, rows)
     return rows
-
-
-def build_o2(tree, raw):
-    """Unmodified upstream stock with the upstream default -O2, same config."""
-    from tools.aot.build import stock as build_stock
-    revision = (tree.parent / 'stock-isolation/source.commit').read_text().strip()
-    config = raw / 'kernel-o2.config'
-    lines = []
-    for line in tree.joinpath('kernel.config').read_text().splitlines():
-        if line.startswith('CONFIG_CC_OPTIMIZE_FOR_PERFORMANCE'):
-            lines.append('CONFIG_CC_OPTIMIZE_FOR_PERFORMANCE=y')
-        elif line.startswith('CONFIG_CC_OPTIMIZE_FOR_SIZE'):
-            lines.append('# CONFIG_CC_OPTIMIZE_FOR_SIZE is not set')
-        else:
-            lines.append(line)
-    raw.mkdir(parents=True, exist_ok=True)
-    config.write_text('\n'.join(lines) + '\n')
-    image = build_stock(ROOT / 'kernel', tree.parent / 'stock-o2', config, revision,
-                        raw / 'stock-o2', seed=tree / 'build', pahole=tree / 'pahole')
-    return retain(image, tree / 'inputs/stock-o2.bzImage', raw, 'retain-stock-o2')
-
-
-def build_features(tree, raw):
-    """Upstream stock with this configuration plus the features a specialization could remove."""
-    from tools.aot.build import stock as build_stock
-    revision = (tree.parent / 'stock-isolation/source.commit').read_text().strip()
-    config = raw / 'kernel-features.config'
-    lines = [line for line in tree.joinpath('kernel.config').read_text().splitlines()
-             if not any(line in ('CONFIG_%s=y' % name, '# CONFIG_%s is not set' % name) for name in FEATURES)]
-    lines += ['CONFIG_%s=y' % name for name in FEATURES]
-    raw.mkdir(parents=True, exist_ok=True)
-    config.write_text('\n'.join(lines) + '\n')
-    image = build_stock(ROOT / 'kernel', tree.parent / 'stock-features', config, revision,
-                        raw / 'stock-features', seed=tree / 'build', pahole=tree / 'pahole')
-    return retain(image, tree / 'inputs/stock-features.bzImage', raw, 'retain-stock-features')
 
 
 def write(raw, rows, suffix=''):
@@ -430,8 +384,7 @@ def summarize(tree, run):
                    ('generic', 'selected', 'stock', 'selected'),
                    ('specialized', 'selected', 'generic', 'selected'),
                    ('specialized', 'selected', 'specialized', 'before'),
-                   ('specialized', 'after', 'specialized', 'before'),
-                   ('specialized', 'selected', 'stock-o2', 'selected')]
+                   ('specialized', 'after', 'specialized', 'before')]
     for numerator, up_stage, denominator, down_stage in comparisons:
         for metric in METRICS:
             top = per_cycle(numerator, up_stage, metric)
@@ -480,7 +433,7 @@ def dry(tree, run):
         ('qemu', shutil.which('qemu-system-x86_64')), ('cpio', shutil.which('cpio')),
         ('clang', shutil.which('clang-18')), ('opt', shutil.which('opt-18')))}
 
-    facts['stock_source'] = str(tree.parent / 'stock-isolation/inputs/stock.bzImage')
+    facts['stock_source'] = str(tree / 'inputs/native.bzImage')
     facts['stock_present'] = Path(facts['stock_source']).is_file()
     facts['kernel_config'] = str(tree / 'kernel.config')
     facts['config_optimize'] = [line for line in (tree / 'kernel.config').read_text().splitlines()
@@ -492,7 +445,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--run', default=time.strftime('measure-%Y%m%d', time.gmtime()))
-    parser.add_argument('phase', choices=('dry', 'pairs', 'o2', 'features', 'summarize', 'boot-one'))
+    parser.add_argument('phase', choices=('dry', 'pairs', 'summarize', 'boot-one'))
     parser.add_argument('--arm')
     parser.add_argument('--name')
     args = parser.parse_args()
@@ -503,16 +456,5 @@ if __name__ == '__main__':
         dry(tree, args.run)
     elif args.phase == 'pairs':
         measure(tree, args.run, ('stock', 'generic', 'specialized'))
-    elif args.phase == 'o2':
-        raw = tree / 'raw/specialization/measure' / args.run
-        image = tree / 'inputs/stock-o2.bzImage'
-        if not image.is_file():
-            build_o2(tree, raw)
-        measure(tree, args.run, ('stock-o2', 'specialized'))
-    elif args.phase == 'features':
-        raw = tree / 'raw/specialization/measure' / args.run
-        if not (tree / 'inputs/stock-features.bzImage').is_file():
-            build_features(tree, raw)
-        measure(tree, args.run, ('stock', 'stock-features'))
     else:
         summarize(tree, args.run)

@@ -227,24 +227,15 @@ special-prepare: $(SPECIAL)/generic/package/image.tsv $(SPECIAL)/specialized/pac
 special-admit: special-prepare
 	$(PYTHON) $(SPECIAL_SOURCE)/source.py --tree $(T) admit
 
-.PHONY: special-preflight special-measure special-measure-o2 special-summary
+.PHONY: special-preflight special-measure special-summary
 special-preflight: special-prepare
 	$(PYTHON) $(SPECIAL_SOURCE)/source.py --tree $(T) preflight
 
-# E2 paired boots: generic, specialized and matched stock, then the ordinary
-# -O2 stock as a second line. Both keep raw evidence under T/raw and print the
-# paired ratios; SPECIAL_RUN names one cohort.
+# E2 paired boots: generic, specialized and the Native base (the one base).
+# Raw evidence stays under T/raw; the paired ratios are printed; SPECIAL_RUN names one cohort.
 SPECIAL_RUN ?= measure
 special-measure: special-prepare
 	$(PYTHON) $(SPECIAL_SOURCE)/measure.py --tree $(T) --run $(SPECIAL_RUN) pairs
-special-measure-o2: special-prepare
-	$(PYTHON) $(SPECIAL_SOURCE)/measure.py --tree $(T) --run $(SPECIAL_RUN) o2
-# Stock with and without what a specialization could remove: this
-# configuration against the same one with the security modules, audit, memory
-# cgroups, seccomp, file notification and CPU mitigations on, on the pread path.
-.PHONY: special-features
-special-features:
-	$(PYTHON) $(SPECIAL_SOURCE)/measure.py --tree $(T) --run $(SPECIAL_RUN) features
 special-summary:
 	$(PYTHON) $(SPECIAL_SOURCE)/measure.py --tree $(T) --run $(SPECIAL_RUN) summarize
 

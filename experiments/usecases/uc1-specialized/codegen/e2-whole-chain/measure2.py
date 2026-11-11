@@ -306,7 +306,7 @@ def dry(tree, run):
         facts['arms'][arm] = entry
     for name in ('tools.kvm_guest', 'tools.aot.outputs'):
         __import__(name)
-    facts['stock_source'] = str(tree.parent / 'stock-isolation/inputs/stock.bzImage')
+    facts['stock_source'] = str(tree / 'inputs/native.bzImage')
     facts['stock_present'] = Path(facts['stock_source']).is_file()
     print(json.dumps(facts, indent=2), flush=True)
 

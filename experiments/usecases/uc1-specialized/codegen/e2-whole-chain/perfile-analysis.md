@@ -29,9 +29,9 @@ operations table for every file the process reads. That is a per-object fact bou
 once per process. It is a correctness defect of the specialization (the same
 process reading an ext4 file gets zero bytes for all 1,048,576 reads), not a
 result about the scope. No per-process timing from that substitution is a speedup.
-Whether any specialization can win in this configuration at all is tested
-separately: `make special-features` measures the pread path of stock with and
-without the features a specialization could remove.
+Whether any specialization can win in this configuration at all is asked
+against the one Native base (no second stock kernel): the share of the pread path
+that a specialization could remove, from instruction-pointer samples of the Native guest.
 
 ## Setup
 

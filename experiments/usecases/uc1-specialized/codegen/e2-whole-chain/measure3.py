@@ -246,7 +246,7 @@ def dry(tree, run):
     facts['disk'] = dict(path=str(disk), present=disk.is_file(),
                          bytes=disk.stat().st_size if disk.is_file() else 0)
     facts['payload'] = (tree / 'inputs/workloads/e4/filesystem/payload').is_file()
-    facts['stock'] = Path(str(tree.parent / 'stock-isolation/inputs/stock.bzImage')).is_file()
+    facts['stock'] = Path(str(tree / 'inputs/native.bzImage')).is_file()
     print(json.dumps(facts, indent=2), flush=True)
 
 
