@@ -46,7 +46,9 @@ def untagged(tree, out, jobs):
                  pool_namespace=folder.name)
         present = pool(bound, work/'bound.o', work/'constants.o')
         return folder.name, str(work/'bound.o'), str(work/'constants.o') if present else None
-    with thread_map(emit, entries, jobs=jobs) as results:
+    # Several entries can share one object folder; each folder is emitted once.
+    folders = list({Path(entry['object']).parent: entry for entry in entries}.values())
+    with thread_map(emit, folders, jobs=jobs) as results:
         return {name: (obj, constants) for name, obj, constants in results}
 
 
