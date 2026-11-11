@@ -1,11 +1,18 @@
 """List eligible holders whose own function bodies differ in a neighbouring release.
 
 The comparison is exact and name-free: each holder's recorded source file is
-read from the image release and from a neighbouring release, every function
+read from the image and from a neighbouring release, every function
 definition in it is cut out once by one syntactic pass, comments and
 whitespace are dropped, and the definitions of that holder's own functions
 are compared. The image's component membership selects what is compared; no
 diff hunk, line number or function list does.
+
+The image's own source, not the release tag it derives from, is the
+baseline: this kernel carries patches (an `.open` method added to
+`zero_fops`, an operations-table resolve in `d_flags_for_inode`), so a
+comparison against the tag hides a holder whose release body differs from
+the code the image actually runs. `versions.py` splices into the image's
+file for the same reason.
 
 A candidate is only a candidate: its source must still compile against the
 image's own headers, which is what establishes that its layout matches.
@@ -107,7 +114,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--scope', default='components')
-    parser.add_argument('--release', default='v7.1.8', help='the release the image is built from')
+    parser.add_argument('--image-release', default='v7.1.8',
+                        help='the release the image derives from; used only for a file '
+                             'the tree does not carry')
     parser.add_argument('--releases', nargs='+', required=True)
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--kernel', type=Path, default=ROOT/'kernel')
@@ -136,9 +145,14 @@ def main():
                                 capture_output=True, text=True)
         return strip(result.stdout) if result.returncode == 0 else None
 
+    def image(path):
+        """The source the image compiles: its own file, patched or not."""
+        source = tree/'kernel'/path
+        return strip(source.read_text()) if source.is_file() else show(args.image_release, path)
+
     baseline = {}
     for path in sorted(by_file):
-        code = show(args.release, path)
+        code = image(path)
         baseline[path] = (definitions(code) if code else {}, code)
     rows = []
     for release in args.releases:
@@ -171,7 +185,11 @@ def main():
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]) if rows else ['holder'])
         writer.writeheader()
         writer.writerows(rows)
-    print(json.dumps(dict(release=args.release, releases=args.releases, files=len(by_file),
+    # Files whose image source carries a project patch, so the count records
+    # why a comparison against the tag alone would have missed a holder.
+    print(json.dumps(dict(image=args.image_release, releases=args.releases,
+                          files=len(by_file), patched=sum(
+                              image(path) != show(args.image_release, path) for path in by_file),
                           functions=sum(map(len, by_file.values())), rows=len(rows),
                           by_family={family: sum(row['family'] == family for row in rows)
                                      for family in sorted({row['family'] for row in rows})})))

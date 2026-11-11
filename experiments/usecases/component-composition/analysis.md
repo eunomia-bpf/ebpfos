@@ -957,3 +957,50 @@ at column 0 with `static`.
 This is recorded because it is the failure mode that would have invalidated
 the affected version silently: the code would have run and the difference
 would have been real, but a different difference than the release's.
+
+### Two selection defects, and the driver component they hid
+
+Reviewing the sweep against its own outputs found two defects in the tools
+that decide which holders even reach the compiler. Both are fixed; neither
+changed any of the 19 published versions, and one of them adds a driver
+component.
+
+**Baseline from the release tag, not the image.** `relatives.py` compared
+each holder's own definitions against release tag `v7.1.8`. The image is
+that release *plus project patches*: reached source files differ from the
+tag in **15 of 125**, including `drivers/char/mem.c` (an `.open` method
+added to `zero_fops` and an error path added to `memory_open`) and
+`fs/dcache.c` (an operations-table resolve in `d_flags_for_inode`). So a
+holder whose release body differs from the code the image actually runs was
+reported as unchanged, because the tag's body and the release's body were
+being compared with each other. `versions.py` already splices into the
+image's own file, so the two tools disagreed about the baseline.
+
+The comparison now reads the tree's own `kernel/<path>` and falls back to
+the tag only for a file the tree does not carry. On the 293 reached holders
+this adds exactly two: `memory_open` (drivers) and `d_flags_for_inode` (fs).
+`pair.py`'s deduplication had the same defect and is fixed with it; the
+image's own body is now labelled `image` rather than by the tag.
+
+**Branches dropped from the disassembly.** `versions.py` parsed
+`llvm-objdump` output with `'<' not in line`, to skip label lines. Every BPF
+branch ends in its target's label (`if r3 > 0xb goto +0x35 <LBB0_25>`), so
+the parse dropped **every branch**: two bodies that differ only in a
+branch's shape or displacement compared equal. Re-scoring the 19 pairs of
+`pair-fixed2` and the 36 builds of `pair-all-293` with the corrected parser
+changes **no** classification, so the published numbers stand; the defect
+only ever under-counted.
+
+**What the fixes add.** `memory_open` (drivers) now yields two bodies that
+both compile and differ in **6 instruction lines** of 15 (`v6.12`: `int
+minor;` and an early `return dev->fops->open(...)`; image: `int minor,
+error;` and an error path). It is the first driver-class component the
+selection yields from the image; whether it publishes is measured by the
+next run, and the loop path still needs a newer image for
+`bdev_nonrot`/`use_dio`. `d_flags_for_inode` compiles but emits identical
+code (the image's patch is exactly the difference, and the
+optimizer folds it), which is the counted "optimizer-erased" outcome, not a
+version.
+
+`pair.py --reach REACH.csv` now selects every reached holder from the file
+the probe wrote, in place of a shell `$(cat …)` name list.

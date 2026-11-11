@@ -41,7 +41,10 @@ def disassembly(path, work):
         if header:
             current = header.group(1)
             functions[current] = []
-        elif current and line.strip() and '<' not in line:
+        # A branch line ends in its target's label (`goto +0x35 <LBB0_25>`);
+        # dropping every line that holds a `<` drops every branch, so a body
+        # that differs only in a branch's shape reads as identical.
+        elif current and line.strip():
             functions[current].append(re.sub(r'\s+', ' ', line.split('\t')[-1].strip()))
     return functions
 

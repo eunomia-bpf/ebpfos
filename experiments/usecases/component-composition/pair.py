@@ -27,7 +27,12 @@ HERE = Path(__file__).resolve().parent
 
 
 def definition_text(tree, kernel, holder, release, scope):
-    """The holder's own definition text in one release, for deduplication."""
+    """The holder's own definition text in one release, for deduplication.
+
+    `release` None means the image itself, which carries patches its release
+    tag does not (`memory_open`'s error path, `zero_fops.open`); reading the
+    tag there would treat the image's own body as one of the release's.
+    """
     from alternate import release_text, scan
     sources = {line['function']: line['file'].replace('/ebpfos/source/', '')
                for line in csv.DictReader((tree/'inputs'/scope/'function-sources.csv').open())}
@@ -36,7 +41,10 @@ def definition_text(tree, kernel, holder, release, scope):
     names = json.loads(row['holder_functions'])
     texts = {}
     for path in sorted({sources[name] for name in names if name in sources}):
-        source = release_text(kernel, release, path)
+        if release is None and (tree/'kernel'/path).is_file():
+            source = (tree/'kernel'/path).read_text()
+        else:
+            source = release_text(kernel, release, path)
         spans = scan(source)
         for name in names:
             if sources.get(name) != path:
@@ -64,7 +72,9 @@ def releases_for(relatives, holder):
 
 def build_holder(tree, out, relatives, holder, family, args, rows, folder):
     """The requested number of accepted bodies for one holder."""
-    seen_texts = {definition_text(tree, args.kernel, holder, args.image_release, args.scope)}
+    # None is the image itself, whose source carries project patches; the
+    # release tag would report the image's own body as another version.
+    seen_texts = {definition_text(tree, args.kernel, holder, None, args.scope)}
     built = []
     for release in releases_for(relatives, holder):
         if len(built) + 1 >= args.want:
@@ -99,7 +109,7 @@ def build_holder(tree, out, relatives, holder, family, args, rows, folder):
     # The image's own body is the first version: what both sides run outside
     # their publications.
     return dict(family=family, holder=holder,
-                versions=[dict(release=args.image_release, functions=[],
+                versions=[dict(release='image', functions=[],
                                candidate=built[0]['candidate'].replace(
                                    '/candidate', '/baseline'))] +
                          [dict(release=row['release'], functions=row['functions'],
@@ -135,7 +145,8 @@ def main():
                         help='explicit holders, e.g. from the reachable set')
     parser.add_argument('--reach', type=Path,
                         help='reach.csv: only holders the application reached')
-    parser.add_argument('--image-release', default='v7.1.8')
+    parser.add_argument('--image-release', default='v7.1.8',
+                        help='used only for a file the tree does not carry')
     parser.add_argument('--max-holders', type=int, default=6)
     parser.add_argument('--kernel', type=Path, default=ROOT/'kernel')
     args = parser.parse_args()
@@ -155,23 +166,30 @@ def main():
         subprocess.run(command, check=True)
     rows, components = [], []
     if args.holders:
-        # Reach-selected holders: each is looked up in the release report,
-        # which supplies the releases that alter its own definitions.
-        for holder in args.holders:
-            held = [row for row in csv.DictReader(relatives.open())
-                    if row['holder'] == holder]
-            if not held:
-                rows.append(dict(family='', holder=holder, release='',
-                                 outcome='no-release-difference', functions='', cause=''))
-                continue
-            pair = holder_pair(tree, out, relatives, holder, held[0]['family'], args, rows)
-            if pair:
-                components.append(pair)
+        # Named holders, each looked up in the release report, which supplies
+        # the releases that alter its own definitions.
+        selected = [(holder, None) for holder in args.holders]
+    elif args.reach:
+        # Every holder the application reached, in the report's own order.
+        # The workload and the image choose the sweep; no name list does.
+        selected = [(row['holder'], row['family']) for row in csv.DictReader(open(args.reach))
+                    if int(row['reached_entries'] or 0) > 0]
     else:
+        selected = []
         for family in [name for name in args.families.split(',') if name]:
             pair = family_pair(tree, out, relatives, family, args, rows)
             if pair:
                 components.append(pair)
+    for holder, family in selected:
+        held = [row for row in csv.DictReader(relatives.open())
+                if row['holder'] == holder]
+        if not held:
+            rows.append(dict(family=family or '', holder=holder, release='',
+                             outcome='no-release-difference', functions='', cause=''))
+            continue
+        pair = holder_pair(tree, out, relatives, holder, family or held[0]['family'], args, rows)
+        if pair:
+            components.append(pair)
     with (out/'attempts.csv').open('w', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=list(rows[0]) if rows else ['family'])
         writer.writeheader()
