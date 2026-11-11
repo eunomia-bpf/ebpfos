@@ -48,7 +48,7 @@ def launch(mode):
 /bin/busybox mount -t tmpfs none /tmp
 /bin/busybox mount -t cgroup2 none /sys/fs/cgroup
 /bin/busybox mkdir /sys/fs/cgroup/a
-{link}/bin/sh /workload.sh > /output/during.txt
+{link}/bin/sh -c '/bin/sh /workload.sh > /output/during.txt' > /output/link.out
 echo $? > /output/link.rc
 /bin/busybox dmesg > /output/dmesg
 exit 0
@@ -58,9 +58,15 @@ exit 0
 def batches(tree):
     """(label, image.tsv lines, files) of every export batch."""
     known = json.loads((tree/'inputs/prepared/export/files.json').read_text())
+    # A function whose export failed keeps its native body: it is not in the image to publish,
+    # and one object that cannot load would abort the atomic transaction of its whole batch.
+    native = set()
+    for failure in json.loads((tree/'inputs/export/receipt.json').read_text()).get('failures', []):
+        native.update(failure.get('functions', [failure.get('function')]))
     result = []
     for label in json.loads((tree/'inputs/export/batches.json').read_text()):
-        lines = (tree/'inputs/export'/label/'image.tsv').read_text().splitlines()
+        lines = [line for line in (tree/'inputs/export'/label/'image.tsv').read_text().splitlines()
+                 if line.split('\t')[2] not in native]
         files = {}
         for line in lines:
             fields = line.split('\t')

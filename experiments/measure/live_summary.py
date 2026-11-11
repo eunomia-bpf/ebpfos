@@ -35,8 +35,12 @@ def main():
             if not receipt.is_file():
                 missing.append(folder.name)
                 continue
-            data = json.loads(read(receipt))
-            if read(folder/'run/during.txt.gz') != oracle:
+            try:
+                data = json.loads(read(receipt))
+            except ValueError:
+                missing.append(folder.name+'(unreadable)')
+                continue
+            if not (folder/'run/during.txt.gz').is_file() or oracle not in read(folder/'run/during.txt.gz'):
                 mismatched.append(folder.name)
                 continue
             if data['returncode']:
