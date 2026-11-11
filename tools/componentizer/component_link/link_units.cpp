@@ -1071,33 +1071,62 @@ stage("entries",stageClock);
  // Extraction may promote LLVM linkage without changing that source identity.
  std::map<Source,std::set<std::string>> representedUnits;
  for(auto &[name,unit]:localUnits)if(!unit.empty())representedUnits[roots[name]].insert(unit);
- for(auto &[name,key]:roots){
-  represented.insert(key);
-  auto scopedDefinitions=definitionSources[key],scopedCopies=copySources[key];
-  auto defined=definitions[key],copied=copies[key];
-  if(auto unit=localUnits.find(name);unit!=localUnits.end()) {
-   const auto &units=representedUnits[key];
-   auto foreign=[&](const Owner &owner) {
-    return std::get<1>(owner.get())!=unit->second&&units.count(std::get<1>(owner.get()));
-   };
-   for(auto i=scopedDefinitions.begin();i!=scopedDefinitions.end();)
-    if(foreign(*i))i=scopedDefinitions.erase(i);else ++i;
-   for(auto i=scopedCopies.begin();i!=scopedCopies.end();)
-    if(foreign(*i)&&definitionSources[key].count(*i))i=scopedCopies.erase(i);else ++i;
-   // Unscoped identities remain obligations. Remove only names whose known
-   // physical owners all belong to another represented source instance.
-   auto namesIn=[](const std::set<Owner> &owners){std::set<std::string> names;
-    for(auto &owner:owners)names.insert(std::get<0>(owner.get()));return names;};
-   auto ownDefinitions=namesIn(scopedDefinitions),ownCopies=namesIn(scopedCopies);
-   for(auto &owner:definitionSources[key])if(!ownDefinitions.count(std::get<0>(owner.get())))defined.erase(std::get<0>(owner.get()));
-   for(auto &owner:copySources[key])if(!ownCopies.count(std::get<0>(owner.get())))copied.erase(std::get<0>(owner.get()));
-  }
-  for(auto &owner:resultCopies[{key,rootUnits[name]}]) {
-   copied.insert(std::get<0>(owner.get()));scopedCopies.insert(owner);
-  }
-  appendFunction(name,key,"llvm_definition",std::move(defined),std::move(copied),
-   std::move(scopedDefinitions),std::move(scopedCopies));
+ // Each root's four name/owner sets come from read-only maps, so they are built on workers; the
+ // rows are appended in map order afterwards. The serial loop also created an empty entry for each
+ // root key in these maps; the pre-pass keeps that.
+ struct RootRow {std::set<std::string> defined,copied;std::set<Owner> scopedDefinitions,scopedCopies;};
+ std::vector<std::map<std::string,Source>::iterator> rootList;
+ for(auto it=roots.begin();it!=roots.end();++it) {
+  rootList.push_back(it);
+  definitionSources.try_emplace(it->second);copySources.try_emplace(it->second);
+  definitions.try_emplace(it->second);copies.try_emplace(it->second);representedUnits.try_emplace(it->second);
+  resultCopies.try_emplace({it->second,rootUnits[it->first]});
  }
+ std::vector<RootRow> rootRows(rootList.size());
+ {
+  std::atomic<size_t> next{0};
+  auto build=[&] {
+   for(size_t begin;(begin=next.fetch_add(64))<rootList.size();)
+    for(size_t item=begin;item<std::min(rootList.size(),begin+64);++item) {
+     const std::string &name=rootList[item]->first;const Source &key=rootList[item]->second;
+     auto &row=rootRows[item];
+     auto scopedDefinitions=definitionSources.at(key),scopedCopies=copySources.at(key);
+     auto defined=definitions.at(key),copied=copies.at(key);
+     if(auto unit=localUnits.find(name);unit!=localUnits.end()) {
+      const auto &units=representedUnits.at(key);
+      auto foreign=[&](const Owner &owner) {
+       return std::get<1>(owner.get())!=unit->second&&units.count(std::get<1>(owner.get()));
+      };
+      for(auto i=scopedDefinitions.begin();i!=scopedDefinitions.end();)
+       if(foreign(*i))i=scopedDefinitions.erase(i);else ++i;
+      for(auto i=scopedCopies.begin();i!=scopedCopies.end();)
+       if(foreign(*i)&&definitionSources.at(key).count(*i))i=scopedCopies.erase(i);else ++i;
+      // Unscoped identities remain obligations. Remove only names whose known
+      // physical owners all belong to another represented source instance.
+      auto namesIn=[](const std::set<Owner> &owners){std::set<std::string> names;
+       for(auto &owner:owners)names.insert(std::get<0>(owner.get()));return names;};
+      auto ownDefinitions=namesIn(scopedDefinitions),ownCopies=namesIn(scopedCopies);
+      for(auto &owner:definitionSources.at(key))if(!ownDefinitions.count(std::get<0>(owner.get())))defined.erase(std::get<0>(owner.get()));
+      for(auto &owner:copySources.at(key))if(!ownCopies.count(std::get<0>(owner.get())))copied.erase(std::get<0>(owner.get()));
+     }
+     if(auto found=resultCopies.find({key,rootUnits.at(name)});found!=resultCopies.end())
+      for(auto &owner:found->second) {
+       copied.insert(std::get<0>(owner.get()));scopedCopies.insert(owner);
+      }
+     row={std::move(defined),std::move(copied),std::move(scopedDefinitions),std::move(scopedCopies)};
+    }
+  };
+  std::vector<std::thread> workers;
+  for(size_t worker=1;worker<ebpfos::parallel::jobs(rootList.size());++worker)workers.emplace_back(build);
+  build();
+  for(auto &worker:workers)worker.join();
+ }
+ for(size_t item=0;item<rootList.size();++item) {
+  represented.insert(rootList[item]->second);
+  appendFunction(rootList[item]->first,rootList[item]->second,"llvm_definition",std::move(rootRows[item].defined),
+   std::move(rootRows[item].copied),std::move(rootRows[item].scopedDefinitions),std::move(rootRows[item].scopedCopies));
+ }
+ stage("root-functions",stageClock);
  // Optimized IR has already erased many always-inline/static definitions.
  // Their final DWARF ranges still identify every surviving containing body.
  // Keep source-qualified selectors so equal names in different declarations
