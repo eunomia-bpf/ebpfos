@@ -49,7 +49,7 @@ def main():
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--image', choices=('native', 'aot'), required=True)
     parser.add_argument('--workload', choices=sorted(LOOPS), required=True)
-    parser.add_argument('--count', type=int, default=200000)
+    parser.add_argument('--count', type=int, help='loop count (fork 3000000, pread 1500)')
     parser.add_argument('--samples', type=int, default=3000)
     parser.add_argument('--interval', type=float, default=0.1)
     parser.add_argument('--delay', type=float, default=20)
@@ -57,7 +57,7 @@ def main():
     tree = args.tree.resolve()
     args.out.mkdir(parents=True, exist_ok=True)
     image = tree/'inputs'/(args.image+'.bzImage')
-    launch = LAUNCH.format(loop=LOOPS[args.workload].format(count=args.count))
+    launch = LAUNCH.format(loop=LOOPS[args.workload].format(count=args.count or {'fork': 3000000, 'pread': 1500}[args.workload]))
     subprocess.run(['bash', '-n'], input=launch, text=True, check=True)
     rips, stop = [], threading.Event()
     with tempfile.TemporaryDirectory(prefix='attribution-', dir='/var/tmp') as control:
@@ -87,8 +87,10 @@ def main():
         writer = csv.writer(stream)
         writer.writerow(['symbol', 'samples'])
         writer.writerows(counts.most_common())
-    print(json.dumps(dict(image=str(image), workload=args.workload, rips=len(rips),
-                          top=counts.most_common(12))))
+    idle = ('native_safe_halt', 'default_idle', 'arch_cpu_idle', 'do_idle', 'default_idle_call', 'acpi_safe_halt')
+    busy = Counter({name: n for name, n in counts.items() if name not in idle})
+    print(json.dumps(dict(image=str(image), workload=args.workload, rips=len(rips), busy=sum(busy.values()),
+                          top=busy.most_common(15))))
 
 
 if __name__ == '__main__':
