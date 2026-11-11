@@ -108,12 +108,23 @@ class JitObservation:
   # architectural selection width, not the 64-bit base the CPU uses. Read the
   # eight bytes at the declared offset so a full base is recovered; fall back
   # to the 'p' packet only if the blob is too short to hold one.
+  # QEMU declares the segment bases 4 bytes wide but packs the following
+  # register immediately after that width in 'g', so a base straddles two
+  # declared slots. Take the value from the next declared offset when the gap
+  # is 4 bytes, which is what the recorded blobs show; otherwise use the
+  # declared width.
   blob=row.get('registers_reply') or ''
-  offset=self.offsets.get(name,(None,None))[0]
-  if offset is not None and len(blob) >= (offset+8)*2:
-   reply=blob[offset*2:(offset+8)*2]
+  order=sorted(self.offsets.values())
+  offset,width=self.offsets.get(name,(None,None))
+  if offset is not None:
+   following=[o for o in order if o[0]>offset]
+   if following and following[0][0]-offset==8:
+    width=8
+  if offset is not None and width and len(blob) >= (offset+width)*2:
+   reply=blob[offset*2:(offset+width)*2]
   else:
    reply=self.request(f'p{number:x}')
+  row['gs_base_width']=width
   row['gs_base_reply']=reply
   base=int.from_bytes(bytes.fromhex(reply),'little')
   slot=(base+context['percpu_offset']) & ((1<<64)-1)
