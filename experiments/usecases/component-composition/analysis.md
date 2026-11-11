@@ -6,55 +6,48 @@ each one is measured; the sections after them give the raw observations.
 
 | condition | result | where |
 |---|---|---|
-| versions change behaviour, not tunables | **19** components with two bodies that both compile and differ in emitted code; each changes exactly one definition (2–41 lines), verified per component | "The pool at 293 reachable holders", "Every version is one definition" |
-| components chosen by what the application executes | 6,589 of 6,650 eligible view-scope holders probed by kprobe, 252 reached | "Per-process composition, measured on what the application executes" |
-| no already-hooked implementation counted | 13 struct_ops types read from the image's own `register_bpf_struct_ops` sites and excluded | same |
-| one boot, two processes, different compositions | `avg_vruntime` ran as program 13 in one cgroup and 19 in the other, then 52 and 58; witness-proven execution | same, and "Six components per side" |
-| several components per process | 14 of 24 phases published; three scheduler components published in both cgroups | "Six components per side, two rounds" |
-| boundary below an existing hook | operations-table holders (`file_operations`, `tcp_congestion_ops`-free set) | "Which components and why ineligible" |
-| applications continue | PIDs and start times unchanged in every phase; progress 6 → 99,423 / 99,150 rounds | "Six components per side, two rounds" |
+| versions change behaviour, not tunables | **27** components with two bodies that both compile and differ in emitted code; each changes exactly one definition, verified per component | "The corrected pool in one boot", "Three selection defects" |
+| components chosen by what the application executes | 6,589 of 6,650 eligible view-scope holders probed by kprobe, 293 reached; five methods a hooked `tcp_congestion_ops` table binds are then excluded, leaving 288 | "The pool at 293 reachable holders", "Three selection defects" |
+| no already-hooked implementation counted | 13 struct_ops types read from the image's own `register_bpf_struct_ops` sites; the methods their tables bind are excluded | same |
+| one boot, two processes, different compositions | `avg_vruntime` ran as program 13 in one cgroup and 19 in the other, then 52 and 58; witness-proven execution | "One boot, two compositions, one component" |
+| several components per process | **11 components publish** in the 27-component boot, both sides each (21 of 54 phases) | "The corrected pool in one boot" |
+| boundary below an existing hook | operations-table holders, with struct_ops-hooked tables excluded | "Which components and why ineligible" |
+| applications continue | PIDs 85/86 unchanged in all 54 phases of the 27-component boot, 165,811 / 165,543 file rounds; the same held in every earlier run | "The corrected pool in one boot" |
 | objects shared, not copied | one inode read by two processes through one descriptor; one cgroup's change does not slow the other | "A shared descriptor under two compositions" |
 | descriptor between processes | SCM_RIGHTS transfer, receiver reads and exits 0 | same |
 | blocked work outstanding across a switch | `read(2)` outstanding 2.0035–2.0038 s, returns after the switch | "Descriptor transfer and a blocked operation across a switch" |
-| repeated publication and rollback | 9 publications per run, 8.03–8.16 ms each, detach 24–32 µs; ids differ per round | "Six components per side, two rounds" |
+| repeated publication and rollback | 21 of 54 phases publish, 8.10–8.50 ms each, detach 27–41 µs; each of the 21 links and detach-restores, and the other 33 are refused transactions that leave the image's entries in place | "The corrected pool in one boot" |
 | code reclamation | ids 5, 11, 22 present at detach, ENOENT after 3 s | "Code reclamation, observed" |
 | interior calls stay direct | 5 direct BPF-to-BPF calls, 0 kfunc, 0 helper in the published objects | "Ordinary interior calls stay direct" |
 | shared descriptor follows | the receiving process's composition, not the object's version | "A shared descriptor under two compositions" |
 | application restart or reconnection | none: no phase reopens, no socket changes | every run's snapshots |
 
 What is **not** established, and is reported as open:
-- the reachable pool is thin on the read, write, open, TCP-send and ext4
-  paths: 49 reached holders there, of which six yield a usable version at the
-  first sample; the 19-component pool adds `kernfs_name_hash`/
-  `kernfs_name_compare`, `bio_add_page`, `fault_in_readable`, `mas_walk`,
-  `mas_prev_setup`, `rcu_gpnum_ovf`, `get_data`, `insn_get_prefixes` and
-  `text_poke_memcpy`. The
-  conservative `incomplete inline coverage` flag is ORed across a closure's
-  members and is being narrowed elsewhere; the pool should widen when it lands.
-- **no driver component is composed yet, and the samples say why.** The first
-  reach sample attached and mounted the loop device *before* enabling the
-  kprobes, so a block driver's own setup path was never sampled: four driver
-  holders were reached (`write_null` 125,231 hits, `pipe_to_null` 17,264,
-  `memory_open` 16,794, `open_zero` 5,158, all `drivers/char/mem.c`) and all
-  three of their defining bodies are identical in 6.12, 6.16, 7.0, 7.0.8,
-  7.1.8 and 7.2-rc7. The second sample moves the device work inside the probe
-  window and attaches, writes through and detaches a second loop device each
-  round: reachable holders rise from 252 to **293**, driver holders from 4 to
-  **11**, and six `drivers/block/loop.c` functions become reachable
-  (`loop_update_limits`, `loop_validate_file`, `loop_update_dio`,
-  `loop_set_status`, `loop_configure`, `loop_rw_iter`-family).
-  Two of them have a neighbouring-release body that differs, and both are
-  refused by the image's headers:
-  - `loop_update_limits` (v6.16) calls `bdev_nonrot`, which this image does
-    not define;
-  - `loop_update_dio` (v6.12) calls `__loop_update_dio` and stores
-    `struct loop_device.use_dio`, which this image's layout does not have.
-  The repository's 103 real-fix pairs add four driver functions
-  (`bus_add_device`, `faux_bus_init`, `faux_device_create_with_groups`,
-  `serial8250_handle_irq`), none on a path this workload reaches. So the
-  observed compositions are file system, network and scheduling; a driver
-  composition needs a driver whose body changed *and* whose layout this image
-  has, which is a newer-image problem rather than a selection one.
+- the reachable pool is thin on the ext4 read, write and open paths. The 27
+  components come mostly from printk, the maple tree, RCU, scheduling and the
+  network stack; `bio_add_page` is the block layer and `pipe_poll` the pipe
+  path. The 6,650-holder eligibility came from the 11-10 discovery: CORE's
+  gate removal and the 11-11 isolation image both landed after it, so the
+  pool is expected to widen on the next discovery run.
+- **Two of the claim's four classes are selected but not published.** The 27
+  components cover file system (5), network (5), scheduler (4), a driver (1)
+  and twelve others. The 11 that publish are network 2, other 5 and scheduler
+  4: **no file-system component and no driver component has published yet.**
+  All five file-system components and `memory_open` are refused by the
+  verifier, each with a named verdict (table above). The largest family, five
+  components, is a global-address lowering gap: a kernel symbol's address
+  arrives as a scalar and the load through it is a plain load
+  (`memory_open`'s `r4 = 0x0 ll` relocated to `random_fops`, and `devlist[]`
+  indexed from `r3 << 2`). That is one lowering fix shared by five
+  components, not five defects.
+- Two refusals are layout, not lowering: `cubictcp_acked` and
+  `tcp_data_ecn_check` read past this image's 712-byte `struct sock` (offsets
+  1236 and 1576), so they need a newer image.
+- `kernfs_name_hash` reaches 32,000,001 processed instructions and
+  `__follow_mount_rcu` exceeds the jump-sequence bound, so those two need the
+  budget the operator already approved. The loop-path functions
+  (`insn_get_prefixes`, `ktime_get_coarse_real_ts64`) need the bounded-loop
+  rule the design records as pending.
 - `avg_vruntime`, `place_entity` and `vruntime_eligible` are run-queue state;
   their per-view difference still needs the proof the paper's scope section
   asks for. Measured: `avg_vruntime`'s two bodies differ in a weight helper
@@ -758,7 +751,12 @@ scope's two reached holders are the ones step 1 and the earliest runs used.
 operations table is `tcp_congestion_ops`, one of the 13 struct_ops types the
 image registers for BPF, so it can already be replaced upstream.
 
-### The pool at 293 reachable holders: 19 components with usable versions
+### The pool at 293 reachable holders: 19 components (sweep, first pass)
+
+This section records the first sweep of the 293 reached holders, before the
+three selection defects described below were found; the corrected figures
+are in "Three selection defects, and the pool they changed" (27 components)
+and "The corrected pool in one boot".
 
 With the device work inside the probe window the reachable set is 293, and
 sweeping every one of them across the 15 release tags the clone carries gives:
@@ -785,12 +783,16 @@ reachable pool, each with two implementations the image's own headers accept.
 
 "Optimizer-erased" is now a counted outcome rather than a footnote: 17 holders
 have source that differs and code that does not, and none of them is claimed
-as a version.
+as a version. Both figures moved when the defects below were fixed: 26
+components for this pass's builds, and 10 optimizer-erased, of which 7 had
+been erased by the parse rather than by the optimizer.
 
 ### Nineteen components offered to one boot (scoped-19)
 
 The 19 paired components were offered to both cgroups, each as its own
-transaction, one round. **17 of 38 phases published** and detach-restored:
+transaction, one round. **17 of 38 phases published** and detach-restored,
+which is **9 components published per side** (a component that publishes in
+both cgroups contributes two phases):
 
 | published | cgroup | version executed (witness) |
 |---|---|---|
@@ -807,9 +809,10 @@ transaction, one round. **17 of 38 phases published** and detach-restored:
 Both applications kept their PIDs and advanced from 7 to **117,816 / 117,276**
 file rounds in the single round.
 
-The other 21 phases are components whose body this image refuses at load; each
-one aborts only its own transaction, which is why 17 published in the same
-boot. `mas_prev_setup` and `update_deadline` are the two new ones relative to
+The other 21 phases belong to the 10 components whose body this image refuses
+at load; each refusal aborts only its own transaction, which is why 9
+components published in the same boot. `mas_prev_setup` and
+`update_deadline` are the two new ones relative to
 the six-component run, and `get_data` shows the witness attributing the
 *image* body to the right cgroup while the left cgroup ran the changed body —
 the two compositions differ in the same boot, measured rather than assumed.
@@ -1082,9 +1085,9 @@ class is in the same position (all five refused). That is reported as it
 stands: for this boot the claim's composition covers network, printk, maple
 tree, RCU and scheduling paths.
 
-This run also fixes the scope of the earlier "17 of 19" figure: it counted
-phases, not components, and 17 phases were 9 components published per side.
-The per-component form is the honest one and is what the table above gives.
+The earlier "17 of 19" figure counted phases rather than components; 17
+phases were 9 components published per side. The headings above now give the
+per-component form throughout.
 
 ### Why the two classes fail: a global array index and a global object address
 
