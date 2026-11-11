@@ -1823,3 +1823,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-11 07:33Z: "我顺便问一句, 内核版本只有一个吧? 也只有一个 worktree? 删掉所有别的内核版本. 任何时候只允许一个镜像和一个底座. 所有原始数据不允许删掉, 不允许建立任何新的 worktree. 明确记录."
 
 - 2026-11-11 08:26Z (after the one-kernel cleanup report): "清理这个你自己来做, contributor 在每一个 workspace 里面放一个负责 review, 不需要别的 assistant subagent, 清理好继续让 contributor 继续做."
+
+- 2026-11-11 18:14Z (on the report of live-replaceable 9,432): "可热替换 9,432 是怎么测的? 详细解释一下?已验证???"
