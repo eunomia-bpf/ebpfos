@@ -55,7 +55,7 @@ Measured on rung 1 (runs 353 and 402): native 338 s; source 763 s when every uni
 - `link` and `boot` (B): relink with the changed objects and boot.
 - A toolchain change reruns its stage for each unit it applies to as batched work per process, not one process per unit and stage; later stages run only for units whose output changed.
 
-Frozen per-job snapshots stay for acceptance runs and measurement. The edit loop uses the persistent tree.
+Every job, acceptance and measurement included, builds the one shared checkout in the persistent tree (highest-priority rule above; per-job snapshots were removed on 2026-11-11).
 
 ## Operator requirements for the build
 
@@ -135,7 +135,7 @@ Outside the repository:
 
 **Stage key.** For the small later stages that still use our store (`bind`, `export`, `link`): the hash of the stage name, the code that implements it, its configuration, the tools it actually uses and the digests of the input files it actually reads. It does not inherit upstream keys, so a rebuilt stage with an unchanged output stops the rebuild there. Numeric addresses bind late, in `bind` and `link`. `export` is keyed by the exact engine: its kernel build, configuration, BTF and guest target. `link` takes the export's digest as input, so a mismatched pair cannot be assembled; no check is needed.
 
-**Source snapshots.** A job builds from a commit plus optional patch files, exported read-only for that job, never from the shared checkout. Other lanes' edits cannot change a running job.
+**One checkout.** A job builds the shared checkout as it stands when the job starts; there is no exported source, snapshot or worktree (operator, 2026-11-11). A lane commits before it submits, so the job builds committed code; another lane's uncommitted edit can still reach a job, so lanes keep edits short and commit them.
 
 **Atomic outputs.** A stage writes into a temporary directory, then a checksummed manifest, then renames it into the store under a per-key lock. An interrupted job leaves nothing under the key; its leftovers are removed on restart.
 
@@ -196,7 +196,7 @@ One helper, `python3 -m tools publish PATHS`, commits only the named paths with 
 
 The risk is weeks of infrastructure before the 2026-11-22 freeze, so value comes first and moves come late. Each step ends with its acceptance. Jobs already running finish on the old path, and their accepted results are imported.
 
-1. **Queue and snapshots around the existing command.** `measure --rung` runs through Pueue from a source snapshot, with durable jobs and one set of resource rules. Accepted when rung 1 runs this way, survives a killed worker, and a lane is woken at the end with no polling. From here on, no lane starts a heavy job outside the queue.
+1. **Queue around the existing command.** `measure --rung` runs through Pueue from the shared checkout, with durable jobs and one set of resource rules. Accepted when rung 1 runs this way, survives a killed worker, and a lane is woken at the end with no polling. From here on, no lane starts a heavy job outside the queue.
 2. **Store.** Stage outputs and unit-level reuse on the store. Accepted when rung 1 A and B pass from one command on an empty store, and running it again finishes in under a minute with no work done.
 3. **Toolchain.** One CMake project builds every tool we compile, once. Accepted when each current tool comes from it and the rung 1 tests pass with those tools.
 4. **All rungs.** Rung files for 1 to 6 on the same path, each with its check coverage recorded. Accepted when each runs from one command, with new numbers and a failure table by class from `measure`. This is the re-measure after the deleted checks.
