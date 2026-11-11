@@ -218,11 +218,11 @@ set +e
                 plan = (f'/{folder}/image.tsv' if combined
                         else f'/{folder}/{component}/image.tsv')
                 keep = '--keep-native ' if combined else ''
-                # Deferred work outstanding across the switch: the AIO write
-                # is submitted before the link and collected three seconds
-                # later, after the composition changed. The probe reports the
-                # kernel's own completion result (`res`), so the observation
-                # does not depend on timestamps.
+                # Deferred work outstanding across the switch, of two kinds:
+                # an AIO write and a one-shot POSIX timer are both queued
+                # before the link and collected after it. The probe reports
+                # the kernel's own completion (`res`) and whether the timer
+                # wheel fired, so neither depends on timestamps.
                 script += (f'/compose-state defer /output/deferred-{phase} 3 '
                            f'> /output/state-defer-{phase} 2>&1 &\n')
                 # The application-side pause: a getpid(2) loop in this
@@ -487,12 +487,15 @@ def analyze(out, rounds, pair, components, combined=False):
             blocked=dict(waited_ns=(re.search(r'waited_ns (\d+)', block) or [None, None])[1],
                          returned='block read 1 byte' in block,
                          steps=re.findall(r'step (\S+)', block)),
-            # Deferred work: the AIO write was submitted before the link and
-            # the kernel's own completion says whether it finished afterwards.
+            # Deferred work of two kinds, both queued before the link: the
+            # AIO write's own completion, and whether the timer wheel fired
+            # the POSIX timer. Neither reads a timestamp.
             deferred=dict((lambda text: dict(
                 submitted='defer-submitted' in text,
                 events=(re.search(r'defer events (\d+)', text) or [None, None])[1],
                 result=(re.search(r'defer res (-?\d+)', text) or [None, None])[1],
+                timer_armed=(re.search(r'defer timer_armed (\d+)', text) or [None, None])[1],
+                timer_fired=(re.search(r'defer timer_fired (\d+)', text) or [None, None])[1],
                 fallback='defer fallback pwrite' in text))(read('state-defer-' + row['phase']) or '')),
             # The application-side pause: the getpid(2) loop's own longest
             # gap across the switch, with the distribution beside it.

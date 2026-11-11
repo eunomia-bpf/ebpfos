@@ -33,6 +33,13 @@
  *          What the deferred work observes is a fact recorded by the kernel's
  *          own completion path, not an attribution from timestamps.
  *
+ *   defer  queue kernel work (an AIO write, and a POSIX timer) in one
+ *          process, then let the publisher switch the composition and wait
+ *          for the work to finish. What the deferred work observes is a fact
+ *          recorded by the kernel's own completion path, not an attribution
+ *          from timestamps. A timer is the second kind: the kernel's timer
+ *          wheel fires it, not this process's syscall path.
+ *
  *   pause  run a loop of getpid(2) as an application would, recording each
  *          call's latency, and report the longest gap. The publisher switches
  *          the composition while the loop runs, so the maximum is an
@@ -427,8 +434,34 @@ static int defer(const char *path, unsigned seconds)
 		return 2;
 	}
 	step("defer-submitted");
-	while (nanosleep(&wait, &wait) && errno == EINTR)
-		;
+	/* A second kind of deferred work: a one-shot relative timer. Nothing in
+	 * this process's syscall path runs at expiry — the timer wheel does — so
+	 * a completion here says the timer's own context survived the switch. */
+	{
+		struct itimerspec fire = {.it_value = {.tv_sec = (time_t)seconds}};
+		struct sigevent spec = {.sigev_notify = SIGEV_NONE};
+		timer_t timer;
+		int armed = timer_create(CLOCK_MONOTONIC, &spec, &timer) == 0 &&
+			    timer_settime(timer, 0, &fire, NULL) == 0;
+
+		printf("defer timer_armed %d\n", armed);
+		fflush(stdout);
+		if (armed) {
+			struct itimerspec left;
+
+			while (nanosleep(&wait, &wait) && errno == EINTR)
+				;
+			/* A disarmed timer has a zero it_value: the wheel ran it. */
+			printf("defer timer_fired %d\n",
+			       timer_gettime(timer, &left) == 0 &&
+			       left.it_value.tv_sec == 0 && left.it_value.tv_nsec == 0);
+			fflush(stdout);
+			timer_delete(timer);
+		} else {
+			while (nanosleep(&wait, &wait) && errno == EINTR)
+				;
+		}
+	}
 	start = now_ns();
 	got = syscall(__NR_io_getevents, context, 0L, 1L, &event, &none);
 	printf("defer events %ld res %lld res2 %lld waited_ns %llu\n",
