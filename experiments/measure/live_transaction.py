@@ -33,21 +33,25 @@ WORKLOAD = '''echo EBPFOS | /bin/busybox cat
 /bin/busybox seq 1 200 | /bin/busybox awk '{s+=$1} END {print s}'
 for i in 1 2 3; do ( : ); done; echo forked
 '''
+EXCLUDED = {'planned': set(), 'export_failed': set(), 'retired_init_text': set()}
 ARMS = {'native': ('native', None), 'runtime': ('native', 'entry_link'), 'aot': ('aot', 'kernel_rule')}
 
 
 def launch(mode):
     link = ''
+    # --run-stats: the receipt carries the run count of every published program.
     if mode == 'entry_link':
-        link = '/cand/image-link --result /output/transaction.json /cand/image.tsv -- '
+        link = '/cand/image-link --result /output/transaction.json --run-stats /cand/image.tsv -- '
     elif mode == 'kernel_rule':
-        link = '/cand/image-link --result /output/transaction.json --cgroup /sys/fs/cgroup/a /cand/image.tsv -- '
+        link = '/cand/image-link --result /output/transaction.json --run-stats --cgroup /sys/fs/cgroup/a /cand/image.tsv -- '
     return f"""exec 2>/output/controller.stderr
 /bin/busybox ln -s busybox /bin/sh
 /bin/busybox mkdir -p /tmp /sys/fs/cgroup
 /bin/busybox mount -t tmpfs none /tmp
 /bin/busybox mount -t cgroup2 none /sys/fs/cgroup
 /bin/busybox mkdir /sys/fs/cgroup/a
+/bin/busybox mkdir -p /dev/shm
+/bin/busybox mount -t tmpfs none /dev/shm
 {link}/bin/sh -c '/bin/sh /workload.sh > /output/during.txt' > /output/link.out
 echo $? > /output/link.rc
 /bin/busybox dmesg > /output/dmesg
@@ -72,7 +76,12 @@ def batches(tree):
             retired.add('object-'+Path(entry['object']).parent.name+'.o')
     result = []
     for label in json.loads((tree/'inputs/export/batches.json').read_text()):
-        lines = [line for line in (tree/'inputs/export'/label/'image.tsv').read_text().splitlines()
+        whole = (tree/'inputs/export'/label/'image.tsv').read_text().splitlines()
+        EXCLUDED['planned'] |= {line.split('\t')[2] for line in whole}
+        EXCLUDED['export_failed'] |= {line.split('\t')[2] for line in whole if line.split('\t')[2] in native}
+        EXCLUDED['retired_init_text'] |= {line.split('\t')[2] for line in whole
+                                          if line.split('\t')[0] in retired and line.split('\t')[2] not in native}
+        lines = [line for line in whole
                  if line.split('\t')[2] not in native and line.split('\t')[0] not in retired]
         files = {}
         for line in lines:
@@ -93,6 +102,10 @@ def main():
     parser.add_argument('--timeout', type=int, default=3600)
     parser.add_argument('--split', type=int, default=1, help='cut every batch into this many transactions')
     parser.add_argument('--from-work', action='append', default=[], help='PRIOR_RAW/ARM/work-LABEL whose image.tsv is the whole plan (repeat); replaces the export batches')
+    parser.add_argument('--exclusions-only', action='store_true', help='write exclusions.json and stop')
+    parser.add_argument('--kselftest', action='store_true', help='run the system-call selftests too during the publish window')
+    parser.add_argument('--kselftest-timeout', type=int, default=10)
+    parser.add_argument('--image-link', type=Path, default=Path('/workspaces/.agent-state/toolchain/llvm-bpf/bin/image-link'))
     args = parser.parse_args()
     tree, raw = args.tree.resolve(), args.raw.resolve()
     inputs = tree/'inputs'
@@ -119,7 +132,19 @@ def main():
         cut = pieces
     authority = json.loads((inputs/'prepared/export/files.json').read_text()).get('field-authority.tsv')
     (raw).mkdir(parents=True, exist_ok=True)
-    (raw/'workload.sh').write_text(WORKLOAD)
+    workload, selftests = WORKLOAD, {}
+    if args.kselftest:
+        # The system-call selftests of experiments/correctness/kselftest run in the publish window
+        # (verdicts go to kselftest.txt beside during.txt; they are reported, never a gate).
+        sys.path.insert(0, str(ROOT/'experiments/correctness/kselftest'))
+        import run as kselftest
+        binaries = kselftest.build()
+        for path in binaries:
+            selftests['kst/'+kselftest.label(path)] = path
+            name = kselftest.label(path)
+            workload += ('( cd /tmp; /bin/busybox timeout %d /kst/%s > /tmp/kst.out 2>&1; echo "%s $?" >> /output/kselftest.txt )\n'
+                         % (args.kselftest_timeout, name, name))
+    (raw/'workload.sh').write_text(workload)
 
     # Functions that hang the Native kernel when replaced through the global entry link
     # (found by cutting transactions down to single entries, raw/live-split5-*): reported
@@ -142,7 +167,28 @@ def main():
     first, last = symbols['_stext'][0], symbols['_etext'][0]
     resident = lambda name: any(first <= address < last for address in symbols.get(name, []))
 
-    def run(job):
+    # What each arm leaves out, and why, as sets of target functions (exclusions.json).
+    left_out = {key: sorted(value) for key, value in EXCLUDED.items()}
+    left_out['runtime_hang'] = sorted({line.split('\t')[2] for _, lines, _ in cut for line in lines if line.split('\t')[2] in hangs})
+    left_out['aot_outside_core_text'] = sorted({line.split('\t')[2] for _, lines, _ in cut for line in lines
+                                              if not resident(line.split('\t')[2])})
+    (raw/'exclusions.json').write_text(json.dumps(left_out, indent=1)+'\n')
+
+    def healthy(folder, lines):
+        # A transaction counts when its guest finished, its receipt reads, its returncode is 0 and
+        # the receipt names every published target once (the serial console can drop or repeat text).
+        try:
+            receipt = json.loads(gzip.decompress((folder/'run/transaction.json.gz').read_bytes()))
+            names = [function['function'] for function in receipt['functions']]
+            return (receipt['returncode'] == 0 and receipt['publication_error'] == 0 and len(names) == len(set(names))
+                    and {line.split('\t')[2] for line in lines} <= set(names))
+        except (OSError, ValueError, KeyError):
+            return False
+
+    if args.exclusions_only:
+        return
+
+    def run(job, timeout=0):
         arm, label, lines, files = job
         if arm == 'runtime':
             lines = [line for line in lines if line.split('\t')[2] not in hangs]
@@ -153,17 +199,35 @@ def main():
         work.mkdir(parents=True, exist_ok=True)
         (work/'image.tsv').write_text('\n'.join(lines)+'\n')
         supplied = {'workload.sh': raw/'workload.sh'}
+        if arm == 'native':
+            supplied.update(selftests)
         if mode:
-            supplied['cand/image-link'] = tree/'toolchain/llvm-bpf/bin/image-link'
+            supplied['cand/image-link'] = args.image_link
+            supplied.update(selftests)
             supplied['cand/image.tsv'] = work/'image.tsv'
             for name, path in files.items():
                 supplied['cand/'+name] = path
             if authority:
                 supplied['cand/field-authority.tsv'] = authority
-        guest(work, raw/arm/label, inputs/(kernel+'.bzImage'), supplied, launch(mode), 'run',
-              memory_mib=4096, timeout_seconds=args.timeout, retire_staging=True,
-              kernel_args='loglevel=7' if args.only and args.split == 1 else '')
-        print(arm, label, 'done', flush=True)
+        try:
+            guest(work, raw/arm/label, inputs/(kernel+'.bzImage'), supplied, launch(mode), 'run',
+                  memory_mib=4096, timeout_seconds=timeout or args.timeout, retire_staging=True,
+                  kernel_args='loglevel=7' if args.only and args.split == 1 else '')
+            print(arm, label, 'done', flush=True)
+        except Exception as error:
+            if not mode:
+                raise
+            print('guest failed', arm, label, error, flush=True)
+        if mode and not healthy(raw/arm/label, lines):
+            # One failing transaction isolates its failing function: halve it until a single entry
+            # fails alone. The halves are new folders; this folder stays as raw evidence.
+            if len(lines) == 1:
+                failed.append('%s %s: single entry %s: transaction failed' % (arm, label, lines[0].split('\t')[2]))
+                return
+            middle = len(lines) // 2
+            for suffix, part in (('a', lines[:middle]), ('b', lines[middle:])):
+                names = {name for line in part for name in (line.split('\t')[0], line.split('\t')[4])}
+                run((arm, label+'-'+suffix, part, {n: p for n, p in files.items() if n in names}), min(args.timeout, 900))
 
     # The oracle needs one guest; each linked arm one per batch.
     jobs = [('native', cut[0][0], cut[0][1][:1], {})]
@@ -198,7 +262,9 @@ def main():
         if arm == 'native':
             continue
         joined, returncode = None, 0
-        for label, _, _ in cut:
+        folders = sorted(path.name for path in folder.glob('batch-*') if path.is_dir())
+        leaves = [name for name in folders if not any(other.startswith(name+'-') for other in folders)]
+        for label in leaves:
             try:
                 receipt = json.loads(gzip.decompress((folder/label/'run/transaction.json.gz').read_bytes()))
             except (OSError, ValueError):
