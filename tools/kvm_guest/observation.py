@@ -147,6 +147,11 @@ class JitObservation:
   row['gs_base_valid']=True
   row['page_offset_base']=hex(self.page_offset_base)
   physical=(slot-self.page_offset_base) & ((1<<64)-1)
+  # The guest's RAM ends below 4 GiB (e820: 0x100000-0xbffdffff) and the
+  # range above it is the PCI hole, which QEMU's physical read refuses.
+  # A slot above RAM reads back E14: say that rather than calling it a
+  # failed observation.
+  row['physical_below_pci_hole']=physical < 0xC0000000
   row['current_task_phys']=physical
   reply=self.request(f'm{physical:x},8');row['current_task_reply']=reply
   task=int.from_bytes(bytes.fromhex(reply),'little');row['observed_task']=task
