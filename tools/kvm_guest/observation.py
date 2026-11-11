@@ -38,7 +38,11 @@ class JitObservation:
  def register_number(self,name):
   """Read XML register numbers, including ordered annexes and implicit values."""
   if self.registers is None:
-   self.request('qSupported:xmlRegisters=i386')
+   # Ask for the plain target description. With xmlRegisters=i386 QEMU
+   # advertises a shorter register set whose numbering does not place
+   # gs_base where the 'p' packet expects it, and the read comes back as an
+   # error string; the default description carries gs_base.
+   self.request('qSupported')
    registers={};number=0
    def annex(filename):
     offset=0;parts=[]
