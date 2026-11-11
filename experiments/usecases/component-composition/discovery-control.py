@@ -82,8 +82,8 @@ def main():
     print(json.dumps(dict(identical=result['identical'],
                           serial=([runs[0]['wall_seconds'], runs[0]['cpu_seconds'],
                                    runs[0]['max_rss_kib']] if args.serial else None),
-                          parallel=[runs[1]['wall_seconds'], runs[1]['cpu_seconds'],
-                                    runs[1]['max_rss_kib']],
+                          parallel=[runs[-1]['wall_seconds'], runs[-1]['cpu_seconds'],
+                                    runs[-1]['max_rss_kib']],
                           differing=[name for name, row in compared.items()
                                      if row['identical'] is False])))
     return 0 if result['identical'] else 1
