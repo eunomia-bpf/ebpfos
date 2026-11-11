@@ -143,7 +143,14 @@ def _collect(raw, output, native, tool, config, sites=None, constant_pools=None,
                                 reason='jit_export_errno_'+row['error']))
             continue
         if row['error'] != '0':
-            raise RuntimeError('AOT export failed after load: ' + name + ': ' + row['error'])
+            # One function's export failure keeps that function native and
+            # reports it; every other exported object of the batch stays.
+            records.append(dict(function=name, program=row['program'], index=row['index'],
+                                load_tier='native', export_errno=row['error'], object='',
+                                reason='export_errno_'+row['error']))
+            failures.append(dict(function=name, program=row['program'],
+                                 load_error=-int(row['error']), reason='AOT export errno '+row['error']))
+            continue
         elif not choices:
             if symbol in extra:
                 continue
