@@ -303,7 +303,8 @@ def summary_rows(rows, status):
     def count(key):
         if key == 'live_replaceable':
             # An unrestored copy is not live-replaceable; the row's cause says why.
-            return sum(r[key] or 0 for r in rows) if rows else ''
+            # Blank until some copy was actually run live; then an unrestored copy counts 0.
+            return sum(r[key] or 0 for r in rows) if any(r[key] != '' for r in rows) else ''
         return sum(r[key] for r in rows) if rows and all(r[key] != '' for r in rows) else ''
     result = [dict(metric='definitions', cause='', value=len(rows) if rows else '', status=status)]
     for metric, column in [('compiled', 'compiled'), ('running_ebpf_from_boot', 'running_ebpf'),
