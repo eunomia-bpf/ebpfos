@@ -1141,6 +1141,7 @@ stage("entries",stageClock);
   appendFunction(selector,key,owners.empty()?"compiler_result_copy":definitions[key].empty()?"dwarf_inline":"dwarf_definition",
    definitions[key],std::move(copied),definitionSources[key],std::move(scopedCopies));
  }
+stage("copy-functions",stageClock);
  if(!componentReport.empty()) {
   copies.clear();definitions.clear();copySources.clear();definitionSources.clear();
   resultCopies.clear();resultOrigins.clear();
@@ -1153,6 +1154,7 @@ stage("entries",stageClock);
   if(!componentSource.empty()&&("/"+file).str().find(componentSource)!=std::string::npos)
    reportSources.insert(row.getString("function")->str());
  }
+stage("report-files",stageClock);
  std::string reportBase=componentReport;
  std::vector<bool> scopes=bothScopes?std::vector<bool>{false,true}:std::vector<bool>{taskView};
  for(bool scope:scopes) {
