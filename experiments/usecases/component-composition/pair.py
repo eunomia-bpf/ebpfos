@@ -146,7 +146,14 @@ def reach_without_hooked(tree, args, selected, rows):
     those methods are excluded, not the table's whole private closure.
     """
     import gzip
-    registered = set(json.loads(Path(args.hooked).read_text())['types'])
+    if args.hooked:
+        registered = set(json.loads(Path(args.hooked).read_text())['types'])
+    else:
+        # The registered set is read from the image's own source
+        # (`register_bpf_struct_ops(...)`), so no caller has to supply it.
+        from alternate import kernel_clone
+        from hooked import hooked_types
+        registered = set(hooked_types(kernel_clone(args.kernel)))
     catalog = json.load(gzip.open(tree/'inputs'/'components'/'catalog.json.gz', 'rt'))
     bound = {}
     for component in catalog['components']:
