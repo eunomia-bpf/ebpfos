@@ -1817,3 +1817,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-11 02:44Z (on the hourly report line about the isolation configuration gaining epoll, eventfd, signalfd, timerfd, POSIX timers, AIO, fadvise/madvise, file locking and proc sysctl): "啥意思? 详细解释一下"
 
 - 2026-11-11 02:44Z: "我们现在完整的设计方案是什么? 也要讲讲"
+
+- 2026-11-11 06:58Z (on component discovery running single-threaded for 36 minutes): "所有都必须是多线程并行, 不要单线程的算法, 记住"
