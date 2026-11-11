@@ -57,7 +57,7 @@ def main():
     verified = set()
     latest = max(Path(name).stem for name in glob.glob(str(tree/'measure/rungs/04-isolation/2026-11-*.csv'))
                  if Path(name).stem.count('-') == 3)
-    for name in sorted(glob.glob(str(tree/'measure/rungs/04-isolation/%s*.csv' % latest))):
+    for name in sorted(glob.glob(str(tree/'measure/rungs/04-isolation')+'/%s*.csv' % latest)):
         for row in csv.DictReader(open(name)):
             if row.get('record') == 'function' and row['tier'] == 'verified':
                 verified.add(row['function'])
