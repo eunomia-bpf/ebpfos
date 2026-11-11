@@ -63,10 +63,17 @@ def batches(tree):
     native = set()
     for failure in json.loads((tree/'inputs/export/receipt.json').read_text()).get('failures', []):
         native.update(failure.get('functions', [failure.get('function')]))
+    # Init text is freed after boot: a function that lives only there has no resident native
+    # body, so the per-view rule has nothing to bind (-ENOENT, no matter which batch holds it).
+    from runtime.link.image import retired_init_text
+    retired = set()
+    for entry in json.loads((tree/'inputs/prepared/entries.json').read_text()):
+        if retired_init_text(entry.get('source_sections', [])):
+            retired.add('object-'+Path(entry['object']).parent.name+'.o')
     result = []
     for label in json.loads((tree/'inputs/export/batches.json').read_text()):
         lines = [line for line in (tree/'inputs/export'/label/'image.tsv').read_text().splitlines()
-                 if line.split('\t')[2] not in native]
+                 if line.split('\t')[2] not in native and line.split('\t')[0] not in retired]
         files = {}
         for line in lines:
             fields = line.split('\t')
@@ -84,10 +91,21 @@ def main():
     parser.add_argument('--workers', type=int, default=6)
     parser.add_argument('--only', action='append', default=[], help='ARM:BATCH to run alone (repeat), with kernel messages at level 7')
     parser.add_argument('--timeout', type=int, default=3600)
+    parser.add_argument('--split', type=int, default=1, help='cut every batch into this many transactions')
     args = parser.parse_args()
     tree, raw = args.tree.resolve(), args.raw.resolve()
     inputs = tree/'inputs'
     cut = batches(tree)
+    if args.split > 1:
+        # A hung or refused transaction costs its whole batch; smaller ones isolate the entry.
+        pieces = []
+        for label, lines, files in cut:
+            size = -(-len(lines) // args.split)
+            for k in range(0, len(lines), size):
+                part = lines[k:k+size]
+                names = {name for line in part for name in (line.split('\t')[0], line.split('\t')[4])}
+                pieces.append(('%s-c%02d' % (label, k // size), part, {n: p for n, p in files.items() if n in names}))
+        cut = pieces
     authority = json.loads((inputs/'prepared/export/files.json').read_text()).get('field-authority.tsv')
     (raw).mkdir(parents=True, exist_ok=True)
     (raw/'workload.sh').write_text(WORKLOAD)
@@ -108,7 +126,7 @@ def main():
                 supplied['cand/field-authority.tsv'] = authority
         guest(work, raw/arm/label, inputs/(kernel+'.bzImage'), supplied, launch(mode), 'run',
               memory_mib=4096, timeout_seconds=args.timeout, retire_staging=True,
-              kernel_args='loglevel=7' if args.only else '')
+              kernel_args='loglevel=7' if args.only and args.split == 1 else '')
         print(arm, label, 'done', flush=True)
 
     # The oracle needs one guest; each linked arm one per batch.
@@ -116,7 +134,7 @@ def main():
     jobs += [(arm, label, lines, files) for arm in ('runtime', 'aot') for label, lines, files in cut]
     if args.only:
         wanted = {tuple(item.split(':')) for item in args.only}
-        jobs = [job for job in jobs if (job[0], job[1]) in wanted]
+        jobs = [job for job in jobs if any(job[0] == arm and job[1].startswith(batch) for arm, batch in wanted)]
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         for future in [pool.submit(run, job) for job in jobs]:
             future.result()
