@@ -61,16 +61,19 @@ What is **not** established, and is reported as open:
   agree, and `inet_bind2_bucket_init` is reported as disagreeing on
   `fastreuse`/`fastreuseport`. Equal values are not checked.
 - reclamation is shown for the programs probed, not for every version.
-- task attribution is reliable on one of twelve hits, and the reason is
-  visible in the readings: of the twelve, one read a real heap
-  `task_struct` and named its task (`swapper/2`); several read zero, which
-  is a CPU whose `current_task` is not set; one read `0xffffffff812e2a30`,
-  a text address, and one read `0x5641ea326`, neither of them a task. A
-  valid per-CPU base therefore does not guarantee a valid task pointer at a
-  breakpoint stop, which is the same transport that made plain `m` fail.
-  So the witness states the task *when the read gives one* and records the
-  raw value otherwise; a claim about the workload's own processes needs a
-  hit whose read resolves, and none of the twelve does.
+- task attribution resolves on one of twelve hits, and the transport now
+  explains the rest precisely. With `qemu.PhyMemMode:0` the stub translates
+  *kernel text* (`m ffffffff812e2a30,8` returns instructions, ten reads out
+  of ten) but answers `E14` for every direct-map address
+  (`0xffff888100000000`, `0xffff88810cfa3d40`, `0xffff888200000000` all
+  fail). The per-CPU area and every `task_struct` live in that direct map,
+  so what the read reaches is the text mapping, not the kernel's full page
+  tables. That is why one hit resolved (its slot read happened to fall in a
+  range the mapping covers) and the others read zero or a stale value.
+  Naming a task systematically needs a reader with the kernel's own page
+  tables — a guest-side reader, or `PhyMemMode` off plus the direct map
+  populated in the stub's view. The witness states the task when the read
+  gives one and records the raw value otherwise.
 
 Resources: repository revision and kernel commit are recorded in each run's
 `observations.json`; raw guest transcripts are under
