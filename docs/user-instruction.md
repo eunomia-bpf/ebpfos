@@ -1819,3 +1819,5 @@ Recorded 2026-11-07 19:58Z. The coordinator fixes all 32 audit findings itself a
 - 2026-11-11 02:44Z: "我们现在完整的设计方案是什么? 也要讲讲"
 
 - 2026-11-11 06:58Z (on component discovery running single-threaded for 36 minutes): "所有都必须是多线程并行, 不要单线程的算法, 记住"
+
+- 2026-11-11 07:33Z: "我顺便问一句, 内核版本只有一个吧? 也只有一个 worktree? 删掉所有别的内核版本. 任何时候只允许一个镜像和一个底座. 所有原始数据不允许删掉, 不允许建立任何新的 worktree. 明确记录."
