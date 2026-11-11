@@ -1,5 +1,19 @@
 # Repository Rules
 
+## Highest priority: one kernel, one worktree, one image, one base
+
+Operator, 2026-11-11: "一个 workspace 里面只能一个 ... 内核版本只有一个吧? 也只有一个 worktree? 删掉所有别的内核版本. 任何时候只允许一个镜像和一个底座. 所有原始数据不允许删掉, 不允许建立任何新的 worktree. 明确记录." and "这个规则要记录在好几个地方, 最高优先级".
+
+- Each Workspace holds exactly one kernel version, the repository's `kernel` submodule, and exactly one worktree, the shared checkout at `/workspaces/repository`.
+- At any time there is one image and one base: the persistent tree's compiled image and the Native kernel it is built from. Comparisons run against that one base. No second stock build, stock image, job snapshot holding kernel source, kernel worktree or other kernel version exists beside them.
+- Never create a worktree, clone, snapshot or other source copy, for any reason.
+- Raw data is never deleted. When disk runs short, move raw data or ask for space.
+- This rule overrides any older rule, brief or document that says otherwise.
+
+## Everything runs in parallel
+
+Operator, 2026-11-11: "所有都必须是多线程并行, 不要单线程的算法, 记住". Every tool, pass and pipeline stage uses all cores (thread pools over independent units, parallel make, parallel guests). A step that runs on one core for more than a minute is a defect to fix.
+
 ## Precedence
 
 Within this repository's already-authorized goals, continue, repair and
