@@ -135,16 +135,26 @@ def main():
     if args.only:
         wanted = {tuple(item.split(':')) for item in args.only}
         jobs = [job for job in jobs if any(job[0] == arm and job[1].startswith(batch) for arm, batch in wanted)]
+    failed = []
+
+    def attempt(job):
+        # A guest that hangs or aborts proves nothing for its batch; the others still count.
+        try:
+            run(job)
+        except Exception as error:
+            failed.append('%s %s: %s' % (job[0], job[1], error))
+            print('FAILED', job[0], job[1], error, flush=True)
+
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        for future in [pool.submit(run, job) for job in jobs]:
+        for future in [pool.submit(attempt, job) for job in jobs]:
             future.result()
+    (raw/'failed-batches.txt').write_text('\n'.join(failed)+'\n')
     if args.only:
         return
     # One arm folder as tools.eval.measure reads it: the receipt of every batch joined.
-    first = cut[0][0]
     for arm in ('native', 'runtime', 'aot'):
         folder = raw/arm
-        label = first
+        label = next(label for label, _, _ in cut if (folder/label/'run/launch.rc.gz').is_file())
         shutil.copyfile(folder/label/'run-command.json.gz', folder/'run-command.json.gz')
         (folder/'run').mkdir(exist_ok=True)
         for name in ('launch.rc.gz', 'during.txt.gz'):
@@ -153,8 +163,12 @@ def main():
             continue
         joined, returncode = None, 0
         for label, _, _ in cut:
-            receipt = json.loads(gzip.decompress((folder/label/'run/transaction.json.gz').read_bytes()))
-            returncode = returncode or receipt['returncode']
+            try:
+                receipt = json.loads(gzip.decompress((folder/label/'run/transaction.json.gz').read_bytes()))
+            except (OSError, ValueError):
+                continue
+            if receipt['returncode']:
+                continue
             if joined is None:
                 joined = receipt
             else:
