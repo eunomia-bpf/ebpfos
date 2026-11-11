@@ -76,6 +76,8 @@ def main():
     parser.add_argument('--tree', type=Path, required=True)
     parser.add_argument('--raw', type=Path, required=True)
     parser.add_argument('--workers', type=int, default=6)
+    parser.add_argument('--only', action='append', default=[], help='ARM:BATCH to run alone (repeat), with kernel messages at level 7')
+    parser.add_argument('--timeout', type=int, default=3600)
     args = parser.parse_args()
     tree, raw = args.tree.resolve(), args.raw.resolve()
     inputs = tree/'inputs'
@@ -99,15 +101,21 @@ def main():
             if authority:
                 supplied['cand/field-authority.tsv'] = authority
         guest(work, raw/arm/label, inputs/(kernel+'.bzImage'), supplied, launch(mode), 'run',
-              memory_mib=4096, timeout_seconds=3600, retire_staging=True)
+              memory_mib=4096, timeout_seconds=args.timeout, retire_staging=True,
+              kernel_args='loglevel=7' if args.only else '')
         print(arm, label, 'done', flush=True)
 
     # The oracle needs one guest; each linked arm one per batch.
     jobs = [('native', cut[0][0], cut[0][1][:1], {})]
     jobs += [(arm, label, lines, files) for arm in ('runtime', 'aot') for label, lines, files in cut]
+    if args.only:
+        wanted = {tuple(item.split(':')) for item in args.only}
+        jobs = [job for job in jobs if (job[0], job[1]) in wanted]
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         for future in [pool.submit(run, job) for job in jobs]:
             future.result()
+    if args.only:
+        return
     # One arm folder as tools.eval.measure reads it: the receipt of every batch joined.
     first = cut[0][0]
     for arm in ('native', 'runtime', 'aot'):
