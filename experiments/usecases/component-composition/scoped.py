@@ -199,7 +199,12 @@ set +e
     for index in range(rounds):
         # The same application over the same window with no publication: the
         # one-composition control each composed window is paired against.
-        script += (f'$bb sh /w.sh plain-{index} {hold} 0\n'
+        # The pause probe runs here too, with no publication: the same
+        # window, the same cgroup, no switch. Without this baseline the
+        # published window's maximum gap cannot be attributed to the switch.
+        script += (f'$bb sh -c "echo \\$\\$ > /sys/fs/cgroup/{sides[0]}/cgroup.procs; '
+                   f'/compose-state pause 4" > /output/state-pause-plain-{index} 2>&1 &\n'
+                   f'$bb sh /w.sh plain-{index} {hold} 0\n'
                    f'echo $? > /output/plain-{index}.rc\n'
                    f'$bb printf "COMPOSE_PHASE plain-%s\\n" {index} > /dev/ttyS0\n')
         # Left runs the changed bodies, right the image's own bodies, each
@@ -415,10 +420,14 @@ def analyze(out, rounds, pair, components, combined=False):
         # the probe saw before the grace period, and how many bytes were gone
         # after it and the deferred free.
         before = re.search(r'reclaim vmalloc_before (\d+)', reclaim_text)
-        returned = re.search(r'reclaim vmalloc_returned (-?\d+)', reclaim_text)
+        # The guest prints both figures on one line:
+        #   reclaim vmalloc_after N vmalloc_returned M
+        returned = re.search(r'vmalloc_after (\d+) vmalloc_returned (-?\d+)', reclaim_text)
         if before:
             references.append(dict(vmalloc_before=int(before.group(1)),
-                                   vmalloc_returned=(int(returned.group(1))
+                                   vmalloc_after=(int(returned.group(1))
+                                                  if returned else None),
+                                   vmalloc_returned=(int(returned.group(2))
                                                      if returned else None),
                                    delayed=True))
     versions = {}
@@ -505,6 +514,14 @@ def analyze(out, rounds, pair, components, combined=False):
                 mean_ns=(re.search(r'mean_ns (\d+)', text) or [None, None])[1],
                 over_1ms=(re.search(r'over_1ms (\d+)', text) or [None, None])[1],
                 looped='pause-loop-end' in text))(read('state-pause-' + row['phase']) or '')),
+            # The same probe with no publication in that window: the switch's
+            # own contribution is the published figure against this one.
+            pause_baseline=dict((lambda text: dict(
+                samples=(re.search(r'pause samples (\d+)', text) or [None, None])[1],
+                max_ns=(re.search(r'max_ns (\d+)', text) or [None, None])[1],
+                over_1ms=(re.search(r'over_1ms (\d+)', text) or [None, None])[1],
+                looped='pause-loop-end' in text))(
+                    read('state-pause-plain-' + row['phase'].split('-')[-1]) or '')),
             split=dict(
                 joined='child-joined' in (read('state-split-' + row['phase']) or ''),
                 received='child-received' in (read('state-split-' + row['phase']) or ''),
