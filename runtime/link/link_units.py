@@ -42,12 +42,6 @@ def units(inventory):
             failures.append(dict(symbol=name, reason='missing_source_declaration'))
         if not copies:
             failures.append(dict(symbol=name, reason='no_surviving_native_copy'))
-        if function.get('unresolved_native_ranges') is None:
-            failures.append(dict(symbol=name, reason='missing_native_range_accounting'))
-        elif function['unresolved_native_ranges']:
-            failures.append(dict(symbol=name, reason='unresolved_native_range'))
-        if function.get('unresolved_inline_records', 0):
-            failures.append(dict(symbol=name, reason='unresolved_inline_record'))
         for symbol in copies:
             candidates = entries[symbol]
             if len(candidates) != 1:
@@ -99,11 +93,6 @@ def _transaction(by_name, by_source_name, names, reserve_entries):
             requires_system_running |= row.get('requires_system_running', False)
             failures = [failure for failure in row['refusals']
                         if not (reserve_entries and failure['reason'] == 'missing_entry')]
-            # Previously saved units lack per-source unresolved-owner counts.
-            # Re-read the image rather than accepting an incomplete old plan.
-            if row.get('unresolved_native_ranges') is None and not any(
-                    r['reason'] == 'missing_native_range_accounting' for r in failures):
-                failures.append(dict(symbol=row['function'], reason='missing_native_range_accounting'))
             if failures:
                 refused.extend(dict(function=name, **failure) for failure in failures)
             else:

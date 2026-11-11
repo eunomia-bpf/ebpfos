@@ -31,15 +31,7 @@ def native_functions(catalog, native, extraction):
         component = components[refusal['component']]
         reason = refusal['reason']
         detail = ''
-        if reason == 'component is not replaceable in the discovered image':
-            unbound = component.get('unbound_entries', [])
-            if unbound:
-                detail = 'Native entry has no patchable binding: ' + ', '.join(unbound)
-            elif component.get('boot_only'):
-                detail = 'Boot-only component after init memory was released'
-            else:
-                detail = 'Compiler discovery provided no replaceable live entry; see catalog.json'
-        elif reason == 'source extraction refused component':
+        if reason == 'source extraction refused component':
             detail = failures.get(component['id'], '')
         elif refusal.get('targets'):
             detail = json.dumps(refusal['targets'], sort_keys=True)

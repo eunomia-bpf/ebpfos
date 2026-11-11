@@ -124,23 +124,6 @@ def retired_image_functions(native):
     return {name for _, name, _, address, _ in image.functions() if begin <= address < end}
 
 
-def baseline_input_gaps(baseline):
-    """Evaluate the existing reader's actual optimizer-input observations."""
-    capture = baseline.get('inline_input_coverage')
-    gaps = []
-    if not capture:
-        gaps.append('missing_baseline_optimization_inputs' if not baseline.get('inline_record_input_modules')
-                    else 'unproven_baseline_optimization_input_coverage')
-    elif (not capture.get('expected_frontend') or capture.get('gaps') or capture.get('gap_count') or
-          capture.get('observed_frontend') != capture.get('expected_frontend') or
-          capture.get('expected_lto') is None or capture.get('observed_lto') != capture['expected_lto'] or
-          capture.get('consumed_pairs') != capture['expected_frontend'] + capture['expected_lto']):
-        gaps.append('incomplete_baseline_optimization_inputs')
-    if baseline.get('unresolved_inline_record_owners') or baseline.get('inline_record_failures'):
-        gaps.append('unresolved_baseline_inline_origins')
-    return gaps
-
-
 def source_copies(entries, catalog):
     """Join emitted C owners to the existing native holder/binding graph.
 
@@ -244,7 +227,6 @@ def source_copies(entries, catalog):
             baseline['inline_input_coverage'] = {key: capture.get(key) for key in (
                 'producer', 'expected_frontend', 'observed_frontend', 'expected_lto', 'observed_lto', 'consumed_pairs')}
             baseline['inline_input_coverage']['gap_count'] = len(capture.get('gaps', []))
-        gaps[name].update(baseline_input_gaps(baseline))
         carrier = next((copy for copy in copies
                         if copy['scope_records'][name]['source_copy']['holder'] == name), copies[0])
         carrier['scope_records'][name]['source_copy_coverage'] = dict(

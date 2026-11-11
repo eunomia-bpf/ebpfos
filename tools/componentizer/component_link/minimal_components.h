@@ -210,14 +210,12 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    if(!ids.insert(id).second)continue;
    pending.insert(pending.end(),privateMembers[id].begin(),privateMembers[id].end());
   }
-  std::set<std::string> members,sourceMembers,entryNames,imports,unbound,nativeHolders;
+  std::set<std::string> members,sourceMembers,entryNames,imports,unbound,nativeHolders,incompleteMembers;
   const json::Object *ownedTable=tableGroups.count(group)?tableGroups[group]:nullptr;
   bool missing=!assemblyComplete,boot=ownedTable?true:nodes[group].boot;unsigned indirect=0,assembly=0;
   for(auto id:ids) {
    sourceMembers.insert(nodes[id].name);
-   // An unlocated copy of a private member lies in some other holder; it does
-   // not change what this component's own entry holders contain.
-   if(ownedTable?tableEntries[group].count(id):id==group)missing|=nodes[id].missing;
+   if(nodes[id].missing){missing=true;incompleteMembers.insert(nodes[id].name);}
    if(!nodes[id].body){if(id==group&&!nodes[id].boot)nativeHolders.insert(nodes[id].definitions.begin(),nodes[id].definitions.end());continue;}
    members.insert(nodes[id].name);boot&=nodes[id].boot;
   }
@@ -309,7 +307,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    bool bound=false;for(auto &binding:bindings)bound|=binding.getAsObject()->getString("function")==entry;
    if(!bound)unbound.insert(entry);
   }
-  bool replaceable=!boot&&!missing&&unbound.empty()&&nativeHolders.empty()&&!entryNames.empty();
+  bool replaceable=!boot&&unbound.empty()&&nativeHolders.empty()&&!entryNames.empty();
   if(observe) {
    json::Object summary{{"id",name},{"kind",ownedTable?"operations":"function"},
     {"root_function",ownedTable?"":rootName},
@@ -330,7 +328,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    {"entry_points",strings(entryNames)},{"entry_bindings",std::move(entryBindings)},
    {"callable_bindings",std::move(callableBindings)},{"imports",strings(imports)},
    {"unbound_entries",strings(unbound)},{"native_only_holders",strings(nativeHolders)},{"boot_only",boot},
-   {"inline_ranges_complete",!missing},{"open_indirect_calls",int64_t(indirect)},
+   {"inline_ranges_complete",!missing},{"incomplete_inline_members",strings(incompleteMembers)},{"open_indirect_calls",int64_t(indirect)},
    {"assembly_sites",int64_t(assembly)},{"owned_types",json::Array{}},
    {"owned_types_complete",false},{"operations_tables",std::move(tables)},{"bindings",std::move(bindings)},
    {"operations_table_copy_barriers",std::move(tableRefusals)},

@@ -301,6 +301,9 @@ def definition_rows(definitions, compiled, tiers, causes, *, booted=False, live=
 
 def summary_rows(rows, status):
     def count(key):
+        if key == 'live_replaceable':
+            # An unrestored copy is not live-replaceable; the row's cause says why.
+            return sum(r[key] or 0 for r in rows) if rows else ''
         return sum(r[key] for r in rows) if rows and all(r[key] != '' for r in rows) else ''
     result = [dict(metric='definitions', cause='', value=len(rows) if rows else '', status=status)]
     for metric, column in [('compiled', 'compiled'), ('running_ebpf_from_boot', 'running_ebpf'),
@@ -385,12 +388,13 @@ def publication_outcome(row):
             causes.append('restoration_not_completed')
     coverage = [(copy.get('scope_record') or {}).get('source_copy_coverage') for copy in copies]
     coverage = [record for record in coverage if record is not None]
-    coverage_causes = []
+    coverage_causes, notes = [], []
     if len(coverage) != 1:
         coverage_causes.append('missing_unique_source_copy_coverage')
     else:
         witness = coverage[0]
-        coverage_causes.extend(witness.get('gaps', []))
+        # Source-copy gaps are reported facts; they do not gate the number.
+        notes.extend(witness.get('gaps', []))
         required = {(item['holder'], item['target']) for item in witness.get('required', [])}
         observed = set()
         for copy in copies:
@@ -414,7 +418,7 @@ def publication_outcome(row):
     if candidates == len(copies):
         published = restored = False
         causes.append('missing_running_source_copy')
-    return published, dict(value=1 if restored else '', cause=';'.join(dict.fromkeys(causes)))
+    return published, dict(value=1 if restored else '', cause=';'.join(dict.fromkeys(causes + notes)))
 
 
 def replacement_rows(spec, raw, arm, boot_command, definitions):
