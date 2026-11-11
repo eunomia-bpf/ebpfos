@@ -12,6 +12,7 @@ usage: python3 -m tools.jobs submit --heavy --lane COMPOSE -- \
       --tree T --binary B --out DIR [--jobs N]
 """
 import argparse
+import gzip
 import json
 import os
 import resource
@@ -35,8 +36,18 @@ def run(binary, tree, out, jobs, extra=()):
     argv, env = command(tree, binary, out, jobs, extra)
     before = resource.getrusage(resource.RUSAGE_CHILDREN)
     start = time.monotonic()
-    with (out.parent/(out.name+'.stderr')).open('wb') as err:
-        status = subprocess.run(argv, stdout=subprocess.DEVNULL, stderr=err, env=env).returncode
+    with (out.parent/(out.name+'.stderr')).open('wb') as err, subprocess.Popen(
+            argv, stdout=subprocess.PIPE, stderr=err, env=env) as process:
+        # One line per scope is the selection catalog, stored exactly as
+        # Components.discover stores it (gzip, mtime 0) so it can be compared.
+        for line in process.stdout:
+            scope = json.loads(line)['binding_scope']
+            target = out/('components' if scope == 'global' else 'components-view')/'selection'
+            target.mkdir(parents=True, exist_ok=True)
+            with (target/'catalog.json.gz').open('wb') as raw, gzip.GzipFile(
+                    filename='', mode='wb', fileobj=raw, mtime=0) as output:
+                output.write(line)
+        status = process.wait()
     wall = time.monotonic() - start
     after = resource.getrusage(resource.RUSAGE_CHILDREN)
     pools = [line for line in (out.parent/(out.name+'.stderr')).read_text(
@@ -64,15 +75,12 @@ def main():
     runs = ([run(args.binary, tree, out/'serial', args.serial)] if args.serial else [])
     runs.append(run(args.binary, tree, out/'parallel', jobs, args.env))
     compared = {}
-    # The selection catalogs are streamed by the reader into the discovery
-    # work directory, not into --component-report, so this control compares
-    # the three reports it actually receives. A selection catalog's own
-    # identity is checked by the reach/sweep runs that consume it.
+    # Every artifact is compared, the selection catalog included: a missing
+    # file on either side is a failure, never a skip.
     for scope in ('components', 'components-view'):
-        for name in ('components.csv', 'coverage.csv', 'function-sources.csv'):
+        for name in ('components.csv', 'coverage.csv', 'function-sources.csv',
+                     'selection/catalog.json.gz'):
             one, two = reference/scope/name, out/'parallel'/scope/name
-            if args.reference and not one.is_file():
-                continue  # the reference run kept no such artifact
             compared[f'{scope}/{name}'] = dict(
                 present=one.is_file() and two.is_file(),
                 identical=(one.read_bytes() == two.read_bytes()
