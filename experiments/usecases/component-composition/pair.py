@@ -134,6 +134,38 @@ def holder_pair(tree, out, relatives, holder, family, args, rows):
                         out/'built'/family/holder.replace(':', '-'))
 
 
+def reach_without_hooked(tree, args, selected, rows):
+    """Drop reached methods an already-hooked struct_ops table binds.
+
+    The claim is replacement *below* existing hooks, so a method whose table
+    the kernel already registers for BPF is not evidence: upstream can
+    replace that implementation through struct_ops (`register_bpf_struct_ops`
+    names the type in the image's own source). The registered set comes from
+    `hooked.py`; the image's catalog says which methods each table holder
+    binds (`operations:<name>`, one entry per method in the table), and only
+    those methods are excluded, not the table's whole private closure.
+    """
+    import gzip
+    registered = set(json.loads(Path(args.hooked).read_text())['types'])
+    catalog = json.load(gzip.open(tree/'inputs'/'components'/'catalog.json.gz', 'rt'))
+    bound = {}
+    for component in catalog['components']:
+        types = {table.get('type') for table in component.get('operations_tables') or []
+                 if table.get('type')} & registered
+        for name in component.get('entry_points') or [] if types else ():
+            bound.setdefault(name, set()).update(types)
+    kept = []
+    for holder, family in selected:
+        blocked = sorted(bound.get(holder.split(':', 1)[1], set()))
+        if blocked:
+            rows.append(dict(family=family or '', holder=holder, release='',
+                             outcome='already-hooked', functions='',
+                             cause=';'.join(blocked)))
+            continue
+        kept.append((holder, family))
+    return kept
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--tree', type=Path, required=True)
@@ -145,6 +177,10 @@ def main():
                         help='explicit holders, e.g. from the reachable set')
     parser.add_argument('--reach', type=Path,
                         help='reach.csv: only holders the application reached')
+    parser.add_argument('--hooked', type=Path,
+                        help='hooked.json: table types the image registers for struct_ops. '
+                             'A reached holder whose own table is one of them is excluded, '
+                             'because upstream can replace that implementation already')
     parser.add_argument('--image-release', default='v7.1.8',
                         help='used only for a file the tree does not carry')
     parser.add_argument('--max-holders', type=int, default=6)
@@ -177,6 +213,8 @@ def main():
         # The workload and the image choose the sweep; no name list does.
         selected = [(row['holder'], row['family']) for row in csv.DictReader(open(args.reach))
                     if int(row['reached_entries'] or 0) > 0]
+        if args.hooked:
+            selected = reach_without_hooked(tree, args, selected, rows)
     else:
         selected = []
         for family in [name for name in args.families.split(',') if name]:
