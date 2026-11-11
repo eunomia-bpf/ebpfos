@@ -8,10 +8,15 @@ shift 2
 root=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$root"
 mkdir -p "$out"
+# A sampler records the host's CPU counters every 5 s next to the step times, so
+# a step's wall time can be set against the CPU time it used (tools.aot.step_profile).
+( while :; do echo "$(date +%s) $(head -n 1 /proc/stat)" >> "$out/cpu.log"; sleep 5; done ) &
+sampler=$!
+trap 'kill $sampler 2>/dev/null' EXIT
 for target in "$@"; do
   start=$(date +%s)
   make -f tools/aot/tree.mk T="$tree" "$target" > "$out/$target.log" 2>&1
   rc=$?
-  echo "$target rc=$rc seconds=$(( $(date +%s) - start ))" | tee -a "$out/times.txt"
+  echo "$target rc=$rc seconds=$(( $(date +%s) - start )) start=$start" | tee -a "$out/times.txt"
   [ $rc -eq 0 ] || exit $rc
 done
