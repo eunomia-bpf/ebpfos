@@ -257,9 +257,11 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   if(auto *global=module.getGlobalVariable(source,true))
    if(auto storage=nativeStorage(*global))for(auto &field:*storage)(*table)[field.first]=std::move(field.second);
  }
+stage("incoming-and-storage",*componentStageClock());
  std::set<unsigned> tableMethods;
  for(auto &value:tableRows)for(auto &binding:*value.getAsObject()->getArray("bindings"))
   if(auto found=index.find(binding.getAsObject()->getString("function")->str());found!=index.end())tableMethods.insert(found->second);
+stage("table-methods",*componentStageClock());
  // A per-view update owns only paths leading to changed members. Stop at
  // data holders, not at an internal function's otherwise patchable entry.
  // Unchanged callees retain the original cross-boundary call.
@@ -277,6 +279,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   for(auto member:needed)for(auto holder:incoming[member])
    if(needed.count(holder))privateMembers[holder].insert(member);
  }
+stage("needed-set",*componentStageClock());
  std::vector<bool> patchableFunctions(nodes.size());
  std::set<unsigned> seeds;
  for(unsigned id=0;id<nodes.size();++id) {
@@ -301,6 +304,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
    seeds.insert(id);
   }
  }
+stage("seeds",*componentStageClock());
  // Retain group roots, not every overlapping transitive closure at once.
  // Global reachability suffices to find disconnected private cycles below.
  std::map<unsigned,std::vector<unsigned>> groups;
@@ -314,6 +318,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   }
  };
  for(auto seed:seeds)attach(seed,{seed});
+stage("attach-seeds",*componentStageClock());
  // Unpatchable callbacks live in their storage holder, while each direct
  // caller still owns its private copy. Publish each original field once.
  std::map<unsigned,const json::Object *> tableGroups;
@@ -328,6 +333,7 @@ static llvm::json::Object minimalComponents(llvm::Module &module,
   unsigned group=nextGroup++;tableGroups[group]=&table;
   tableEntries[group].insert(methods.begin(),methods.end());attach(group,std::move(methods));
  }
+stage("attach-tables",*componentStageClock());
  // Retain disconnected private cycles as explicit native exceptions.
  for(unsigned id=0;id<nodes.size();++id)if(nodes[id].body&&!covered.count(id)&&(viewChanges.empty()||needed.count(id)))attach(id,{id});
  stage("groups",*componentStageClock());
