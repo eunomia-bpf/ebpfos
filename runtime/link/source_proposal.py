@@ -21,8 +21,20 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=None,
-            bitcode=None, direct_call_closure=False):
+            bitcode=None, direct_call_closure=False, original=False, codegen_options=None):
+    """original: also compile the unmodified translation unit and give the change
+    only that original's unchecked field paths (option B, docs/design/verifier-scope.md).
+    Without it a change carries no source tags, so its pointers stay nullable; the
+    unmodified source (no ``source``) carries its own."""
     tree, out = Path(tree).resolve(), Path(out).resolve()
+    if codegen_options is None:
+        codegen_options = ('--source-invariants',) if source is None and bitcode is None else ()
+    if original and source is not None:
+        facts = out/'original'/'option-b-facts.json'
+        prepare(tree, recipe, functions, out/'original', targets=targets, overlay=overlay,
+                direct_call_closure=direct_call_closure,
+                codegen_options=('--source-invariants', '--source-invariant-facts='+str(facts)))
+        codegen_options = ('--source-invariants-from='+str(facts),)
     build, compiler, inputs = tree/'build', tree/'compiler', tree/'inputs'
     out.mkdir(parents=True, exist_ok=True)
     extracted, compiled = out/'extracted', out/'compiled'
@@ -102,5 +114,6 @@ def prepare(tree, recipe, functions, out, *, source=None, overlay=None, targets=
                    compiler/'census-unit', compiler/'bpf-codegen',
                    providers=out/'source-providers.json',
                    native_symbols=inputs/'native-callable-symbols.txt',
-                   selection=set(functions if targets is None else targets))
+                   selection=set(functions if targets is None else targets),
+                   codegen_options=codegen_options)
     return json.loads((out/'prepared/entries.json').read_text())

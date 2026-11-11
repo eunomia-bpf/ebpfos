@@ -75,7 +75,8 @@ class Inputs:
 
 def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=False,
             reuse_lowered=None, reuse_prepared=None, refresh_symbols=False, reemit_codegen=False,
-            providers=None, native_symbols=None, selection=None, finalize_entry=None):
+            providers=None, native_symbols=None, selection=None, finalize_entry=None,
+            codegen_options=('--source-invariants',)):
     census, output = Path(census), Path(output).resolve()
     output.mkdir(parents=True, exist_ok=True)
     # A run in progress or failed publishes no entries: the last ones move
@@ -216,7 +217,7 @@ def prepare(census, native, output, compiler, codegen, *, jobs=4, init_only=Fals
         try:
             emitted = folder/'program.new.o'
             emit(folder, load, emitted, codegen=codegen, environment={'TMPDIR': '/var/tmp'},
-                 strip_debug=True, source_invariants=True)
+                 strip_debug=True, options=codegen_options)
             replace_if_changed(emitted, obj)
             entry = dict(object=str(obj), program=read_entry_program(obj), target=name, tier='auto')
             if finalize_entry is not None:

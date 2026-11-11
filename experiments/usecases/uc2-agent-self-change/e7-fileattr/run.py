@@ -26,7 +26,7 @@ def run(label,argv,**kw):
 def package(source):
  d=work;begin=time.monotonic_ns();write_if_changed(d/'source.c',source)
  try:
-  entries=compile_proposal(tree,Path(config['recipe']),[target],d,source=d/'source.c')
+  entries=compile_proposal(tree,Path(config['recipe']),[target],d,source=d/'source.c',original=True)
   row['compilation']=json.loads((d/'compiled/compilation.json').read_text())
   prepare([{**entry,'tier':'verified'} for entry in entries],d/'package');row['compiler']='compiled' if entries else 'not_emitted'
  except Exception as e:
