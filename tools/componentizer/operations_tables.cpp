@@ -380,6 +380,11 @@ std::optional<Table> one(GlobalVariable &global, const Names &types) {
   std::vector<std::optional<Table>> built(all.size());
   size_t jobs = tableJobs(all.size()), count = all.size();
   ebpfos::parallel::report("tables", jobs, count);
+  // DataLayout builds each struct's layout lazily into a shared map, which is not safe to
+  // fill from several threads (an intermittent "Invalid size request on a scalable vector").
+  // Size every global's type once here so the workers only read the cache.
+  for (auto *global : all)
+   if (global->getValueType()->isSized()) (void)layout.getTypeAllocSize(global->getValueType());
   size_t chunk = count ? std::max<size_t>(1,(count+jobs-1)/jobs) : 0;
   auto runOne=[&](size_t begin,size_t finish) {
    for (size_t at=begin;at<finish;++at) built[at]=one(*all[at],types);
