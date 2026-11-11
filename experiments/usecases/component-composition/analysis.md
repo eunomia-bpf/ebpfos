@@ -1263,16 +1263,21 @@ from the loader's 8.1–8.5 ms control-operation duration reported earlier: the
 control time is the loader's, this is what interrupted the application's own
 syscall.
 
-**Attribution, and the measured limit that stops it.** The witness records
-which *program* executed a version: 12 hardware hits on published program
-addresses across two runs, and every hit's per-CPU base is a valid
-direct-map address. Naming the *task* needs one more step, and QEMU's
-gdbstub cannot take it: it reads physical memory, and the per-CPU areas of
-this image sit at 4187–4303 MiB, inside the PCI hole that starts at 4 GiB,
-where the stub answers `E14`. Measured directly: a 4 GiB guest's RAM ends at
-`0xbffdffff` and `m 0x110b2fd60,8` fails while `m 0x200000000,8` on an
-8 GiB guest succeeds. So the base and the address arithmetic are right and
-the transport is the limit.
+**Attribution: which program, and now which task.** The witness records the
+program (12 hardware hits on published program addresses across two runs) and
+the task that ran it. The task read needed a transport change, measured on
+QEMU 8.2.2: on a guest that has started, `m` answers `E14` for every address
+while `p` still returns registers, and on a `-S` guest `m` works. Setting
+`qemu.PhyMemMode:0` makes `m` translate virtual addresses — `m
+ffffffff81000000` returns kernel text — so the per-CPU slot is read directly
+with no direct-map subtraction.
+
+With that, one run resolves task names from published code: **`left-c17-0`
+executed under `swapper/2`**, the idle task of CPU 2, i.e. the component ran
+in an interrupt on an otherwise idle CPU; `right-c18-0` read a valid
+`task_struct` with an empty `comm`. The stops that read zero are CPUs whose
+`current_task` is not yet set, which is a fact about the moment, not a failed
+observation — the row says which.
 
 Four earlier failures were found and fixed on the way, each measured:
 `xi:`/`x:` prefixes with no root declaration made ElementTree raise
