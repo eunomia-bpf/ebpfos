@@ -8,7 +8,7 @@ import argparse
 import ast
 from collections import Counter, defaultdict
 import csv
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
 import gzip
 import json
 import os
@@ -328,6 +328,25 @@ def histogram_table(rows, entries):
     return lines
 
 
+def classify_loads(path):
+    """(tier counts, [(function, terminating cause)]) of one loads record.
+
+    A worker process re-imports this module, so the CSV field limit (a verifier
+    log is one field well past the default 128 KiB) is set here too.
+    """
+    from tools.eval.whole_image.verifier_diagnostics import verifier_failure
+    csv.field_size_limit(1 << 30)
+    local_entries, found = Counter(), []
+    for row in csv.DictReader(read(path).splitlines()):
+        local_entries[row['tier']] += 1
+        if row['tier'] != 'trusted':
+            continue
+        log = row.get('rejection', '')
+        cause, _ = verifier_failure(log) if log else ('unrecorded verifier rejection', None)
+        found.append((row['function'], cause))
+    return local_entries, found
+
+
 def trusted_classes(tree, output):
     """Classify every trusted body from its own verifier log, not the export note.
 
@@ -354,18 +373,10 @@ def trusted_classes(tree, output):
     # Every verifier log is independent. Each file is read and classified on
     # a worker; the results merge in file order, so the table never depends
     # on completion order.
-    def one(path):
-        local_entries, found = Counter(), []
-        for row in csv.DictReader(read(path).splitlines()):
-            local_entries[row['tier']] += 1
-            if row['tier'] != 'trusted':
-                continue
-            log = row.get('rejection', '')
-            cause, _ = verifier_failure(log) if log else ('unrecorded verifier rejection', None)
-            found.append((row['function'], cause))
-        return local_entries, found
-    with ThreadPoolExecutor(max_workers=os.cpu_count() or 8) as pool:
-        results = list(pool.map(one, folders))
+    # A process, not a thread: the classification is Python-level regex work
+    # and holds the interpreter lock, so threads kept one core busy.
+    with ProcessPoolExecutor(max_workers=os.cpu_count() or 8) as pool:
+        results = list(pool.map(classify_loads, folders, chunksize=1))
     for local_entries, found in results:
         entries.update(local_entries)
         for name, cause in found:
