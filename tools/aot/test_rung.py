@@ -228,6 +228,24 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
     assert record_memory(memory, [sys.executable, '-c', 'pass'], interval=0.01) == 0
     assert (memory/'memory.csv').read_bytes().startswith(retained)
     assert len((memory/'memory.jsonl').read_text().splitlines()) == 2
+    # Retained source can change while Native BTF stays byte-identical. Reach
+    # the existing incremental preparer in that case, without lowering units.
+    fast = tmp_path/'retained-validation'
+    (fast/'inputs/prepared').mkdir(parents=True)
+    (fast/'inputs/native.btf').write_bytes(b'unchanged BTF')
+    preparation = fast/'inputs/prepared/preparation.csv'; preparation.write_text('old preparation\n')
+    os.utime(fast/'inputs/native.btf', (1,1));os.utime(preparation, (2,2))
+    changed = fast/'units/0/lowered.bc';changed.parent.mkdir(parents=True);changed.write_bytes(b'new lowering')
+    calls = fast/'make-calls.jsonl'
+    recorder = fast/'record-make'
+    recorder.write_text('#!'+sys.executable+'\nimport json,sys\nwith open('+repr(str(calls))+',"a") as f: f.write(json.dumps(sys.argv[1:])+"\\n")\n')
+    recorder.chmod(0o755)
+    subprocess.run(['make','--no-print-directory','-f',rung.ROOT/'tools/aot/tree.mk',
+                    '-o','native','T='+str(fast),'MAKE='+str(recorder),'verified-inputs'], check=True,
+                   stdout=subprocess.DEVNULL)
+    steps = [json.loads(line) for line in calls.read_text().splitlines()]
+    assert len(steps)==2 and str(fast/'inputs/prepared/pools.json') in steps[1]
+    assert '-o' in steps[1] and str(fast/'units/compilation.json') in steps[1]
     # A real allocation fails inside the declared job while a neighboring
     # process survives. Two individually admissible children share one budget.
     from tools.jobs import limited_call, memory_budget

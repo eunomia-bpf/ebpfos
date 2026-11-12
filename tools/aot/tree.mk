@@ -315,9 +315,7 @@ verified-lower: native
 
 verified-inputs: native
 	$(MAKE) -f tools/aot/tree.mk T=$(T) $(IN)/native.btf $(IN)/exporter/image_export
-	@if test $(IN)/native.btf -nt $(IN)/prepared/preparation.csv; then \
-	  $(MAKE) -f tools/aot/tree.mk T=$(T) -o $(T)/units/compilation.json $(IN)/prepared/pools.json; \
-	fi
+	$(MAKE) -f tools/aot/tree.mk T=$(T) -o $(T)/units/compilation.json $(IN)/prepared/pools.json
 
 # Reuse the same retained object preparation for a normal-verifier census
 # and a production export refresh; neither traverses the Source units target.
