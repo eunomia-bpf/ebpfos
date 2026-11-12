@@ -57,9 +57,15 @@ def package_crash(tree, output):
     """Trace the first recorded compiler crash without changing its products."""
     output.mkdir(parents=True, exist_ok=True)
     prepared = tree/'inputs/prepared'
-    for row in csv.DictReader((prepared/'preparation-failed.csv').open()):
-        path = prepared/row['id']/'package.pipeline-bug.json'
-        if row['status'] != 'package_failed' or not path.exists():
+    units = tree/'units'
+    paths = [units/row['id']/'logs/codegen.pipeline-bug.json'
+             for row in json.loads((units/'compilation.json').read_text())
+             if row['stage'] == 'codegen']
+    paths += [prepared/row['id']/'package.pipeline-bug.json'
+              for row in csv.DictReader((prepared/'preparation-failed.csv').open())
+              if row['status'] == 'package_failed']
+    for path in paths:
+        if not path.exists():
             continue
         failure = json.loads(path.read_text())
         if failure.get('returncode') != -11:
@@ -73,7 +79,7 @@ def package_crash(tree, output):
             subprocess.run(debugger, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=180)
         print('Compiler crash trace: '+str(output/'debugger.log'), flush=True)
         return
-    raise RuntimeError('retained preparation contains no compiler SIGSEGV receipt')
+    raise RuntimeError('retained lowering/preparation contains no compiler SIGSEGV receipt')
 
 
 def run(tree, output, private_prototypes=False, source_invariants=False):
