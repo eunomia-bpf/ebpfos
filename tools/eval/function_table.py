@@ -559,8 +559,10 @@ def render(root, output, receipts):
 
 
 def refresh(root=ROOT, output=None, *, importing=False):
+    """Write the table to the build folder by default. The committed
+    docs/function-status.md changes only when a receipt run names it."""
     root = Path(root)
-    output = Path(output) if output else root/'docs/function-status.md'
+    output = Path(output) if output else root/'.build/function-status.md'
     lock = root/'.build/function-table.lock'
     lock.parent.mkdir(parents=True, exist_ok=True)
     with file_lock(lock):
@@ -577,9 +579,7 @@ def refresh(root=ROOT, output=None, *, importing=False):
 def refresh_after_receipt(root=ROOT):
     # Reporting must never turn a compiler, guest or test result into a refusal.
     try:
-        frozen = Path(root).parent/'source-state.json'
-        output = Path(root)/'.build/function-status.md' if frozen.exists() else None
-        refresh(root, output=output)
+        refresh(root)
     except Exception as error:
         print('function-table reporting: '+str(error), file=sys.stderr)
 
@@ -596,7 +596,8 @@ def measurement_identity():
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path, default=ROOT/'docs/function-status.md')
+    parser.add_argument('--output', type=Path, default=ROOT/'.build/function-status.md',
+                        help='the committed docs/function-status.md changes only when named here')
     parser.add_argument('--extract', type=Path, help='retain the receipt inventory as the usual paginated CSV')
     parser.add_argument('--watch', action='store_true', help='refresh as retained receipts change; never runs tests')
     args = parser.parse_args(argv)

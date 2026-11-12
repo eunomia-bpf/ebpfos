@@ -352,7 +352,7 @@ class Measurement(unittest.TestCase):
                 '| Verification | `runtime/tests/test_default_scope_compiler_kvm.py::test_default_scope_compiler` | finite protocol |\n'
                 '| Runtime path | `runtime/tests/test_aot_live_kvm.py::test_source_live_replace[runtime-view]` | live |\n')
             output = root/'docs/function-status.md'
-            functions.refresh(root)
+            functions.refresh(root, output)
             self.assertIn('Rung 1 A | no receipt', output.read_text())
             self.assertIn('Runtime path | no receipt', output.read_text())
             raw = root/'results/rung4-isolation/full-source'
@@ -362,7 +362,7 @@ class Measurement(unittest.TestCase):
                 'test_rung_source_compiles_and_loads(work, arguments, 4)']))
             (raw/'A-status.json').write_text(json.dumps(dict(returncode=0, seconds=4)))
             (raw/'unrelated-status.json').write_text(json.dumps(dict(returncode=0)))
-            functions.refresh(root)
+            functions.refresh(root, output)
             self.assertIn('Rung 4 A | passed | unrecorded', output.read_text())
             self.assertIn('Runtime path | no receipt', output.read_text())
             config = SimpleNamespace(getoption=lambda *args, **kwargs: str(raw))
@@ -376,7 +376,7 @@ class Measurement(unittest.TestCase):
                                  dict(when='teardown', outcome='failed', failure='later failure')])
             with patch.object(function_receipts, 'ROOT', root), patch.object(function_receipts, 'git_state', return_value=dict(commit='tested')):
                 function_receipts.finish(item, state, 0)
-            functions.refresh(root)
+            functions.refresh(root, output)
             text = output.read_text()
             self.assertIn('Rung 4 A | failed', text)
             self.assertIn('first real failure', text)
@@ -387,11 +387,11 @@ class Measurement(unittest.TestCase):
             state['timestamp'] = '2026-11-06T00:00:00+00:00'
             with patch.object(function_receipts, 'ROOT', root), patch.object(function_receipts, 'git_state', return_value={}):
                 function_receipts.finish(item, state, 0)
-            functions.refresh(root)
+            functions.refresh(root, output)
             self.assertIn('Rung 4 A | skipped', output.read_text())
             # Repeated refreshes do not manufacture a new update or verdict.
             before = output.read_bytes()
-            functions.refresh(root)
+            functions.refresh(root, output)
             self.assertEqual(output.read_bytes(), before)
             junit = root/'results/other-run/junit.xml'
             junit.parent.mkdir(parents=True)
@@ -400,7 +400,7 @@ class Measurement(unittest.TestCase):
                 'name="test_source_live_replace[runtime-view]" time="3">'
                 '<failure message="actual publication error" />'
                 '</testcase></testsuite></testsuites>')
-            functions.refresh(root)
+            functions.refresh(root, output)
             self.assertIn('Runtime path | failed', output.read_text())
             self.assertIn('actual publication error', output.read_text())
             # Measurement summaries, rather than component/export row counts,
@@ -411,7 +411,7 @@ class Measurement(unittest.TestCase):
                 stage='verification', definition_image='native', raw=str(raw), timestamp='2026-11-04T00:00:00+00:00')))
             (measured/'config.json').write_text(json.dumps(dict(measurement_rung='01-minimal')))
             (measured.parent/'today.csv').write_text('record,metric,value,cause\nsummary,definitions,2,\nsummary,verified,0,\n')
-            functions.refresh(root)
+            functions.refresh(root, output)
             self.assertIn('Rung 1 verified share | 0/2; rules unrecorded', output.read_text())
             self.assertNotIn('verified share | passed', output.read_text())
             journal = root/'child-events.jsonl'
@@ -457,7 +457,7 @@ class Measurement(unittest.TestCase):
                           executed_nodeid='runtime/tests/finite.py::test_source')
             selected = dict(receipts=[accepted, cancelled, finite])
             selection.write_text(json.dumps(selected))
-            functions.refresh(root)
+            functions.refresh(root, output)
             text = output.read_text()
             self.assertIn('Rung 4 A | passed | accepted cohort', text)
             self.assertNotIn('paired B guest version', text)
@@ -473,7 +473,7 @@ class Measurement(unittest.TestCase):
             self.assertEqual(attempt['cohort_lifecycle']['state'], 'cancelled')
             cancelled.pop('lifecycle')
             selection.write_text(json.dumps(selected))
-            functions.refresh(root)
+            functions.refresh(root, output)
             self.assertIn('Corrected replay | no receipt', output.read_text())
             # Archived evidence is imported once as JSON data, never mistaken
             # for an absent execution or extracted into a build directory.
@@ -489,14 +489,14 @@ class Measurement(unittest.TestCase):
             archive_status(0)
             accepted['status'] = 'results/accepted.tar.gz::accepted/A-status.json'
             selection.write_text(json.dumps(selected))
-            functions.refresh(root)
+            functions.refresh(root, output)
             self.assertIn('Rung 4 A | archived receipt', output.read_text())
-            functions.refresh(root, importing=True)
+            functions.refresh(root, output, importing=True)
             self.assertIn('Rung 4 A | passed | accepted cohort', output.read_text())
-            functions.refresh(root)
+            functions.refresh(root, output)
             self.assertIn('Rung 4 A | passed | accepted cohort', output.read_text())
             archive_status(9)
-            functions.refresh(root, importing=True)
+            functions.refresh(root, output, importing=True)
             self.assertIn('Rung 4 A | failed | accepted cohort', output.read_text())
             # Historical timings remain discoverable without inventing a
             # function-check pass or a tested commit from a publication hash.
@@ -506,7 +506,7 @@ class Measurement(unittest.TestCase):
             selected['performance_evidence'] = [str(timings.relative_to(root)), 'missing.csv']
             selected['rules_boundary'] = dict(commit='d5ace3408f', utc='2026-11-05T01:25:18+00:00')
             selection.write_text(json.dumps(selected))
-            functions.refresh(root)
+            functions.refresh(root, output)
             self.assertIn('Performance baseline | timings recorded; function-check receipt missing', output.read_text())
             self.assertIn('tested commits, run elapsed time and input freshness unrecorded', output.read_text())
             self.assertIn('Rung 1 verified share | 0/2; old rules, not comparable', output.read_text())
@@ -525,7 +525,7 @@ class Measurement(unittest.TestCase):
             accepted.update(input_receipt=context.name, input_field='kernel_source_note',
                             image_receipts=[str(image_command.relative_to(root))])
             selection.write_text(json.dumps(selected))
-            functions.refresh(root)
+            functions.refresh(root, output)
             text = output.read_text()
             self.assertIn('actual-tested + drafts (receipt)', text)
             self.assertIn('Retained source; includes repair deadbeef', text)
@@ -574,7 +574,7 @@ class Measurement(unittest.TestCase):
             selected['missing_receipt_scopes'] = {source5: 'Adopted rung4 A; no independent rung5 receipt'}
             selected.pop('use_cases')
             selection.write_text(json.dumps(selected))
-            functions.refresh(root)
+            functions.refresh(root, output)
             text = output.read_text()
             self.assertIn('Rung 5 B | functional recheck passed; full rung acceptance pending', text)
             self.assertIn('Rung 5 A | no receipt | Adopted rung4 A; no independent rung5 receipt', text)

@@ -422,9 +422,9 @@ def publication_outcome(row):
     return published, dict(value=1 if restored else '', cause=';'.join(dict.fromkeys(causes + notes)))
 
 
-def replacement_rows(spec, raw, arm, boot_command, definitions):
+def replacement_rows(spec, raw, arm, boot_command, definitions, live_root=None):
     """Join LIVEAOT's per-copy publication/restore records and native outputs."""
-    root = raw/'live'
+    root = Path(live_root) if live_root else raw/'live'
     baseline = root/spec['native_arm']
     selected = root/arm
     expected = json.loads(read(boot_command))['image']
@@ -564,7 +564,11 @@ def measure_ladder(path, output, *, raw=None, resume=False):
     return int(any(result['status'] not in {'passed', 'build_stages_published'} for result in results))
 
 
-def measure(config, output, raw, *, completed=None, resume=False):
+def measure(config, output, raw, *, completed=None, resume=False, live_raw=None):
+    if live_raw:
+        # The transaction is joined from a raw folder that already holds it: the
+        # live stage reruns nothing, and the boot stage still measures this image.
+        config = dict(config, live=dict(config['live'], retained_raw=str(Path(live_raw).resolve())))
     output, raw = Path(output), Path(raw)
     raw.mkdir(parents=True, exist_ok=True)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -683,13 +687,21 @@ def measure(config, output, raw, *, completed=None, resume=False):
                             status, '', stage, definition_image, completed)
         try:
             command_error = ''
-            try:
+            # A retained transaction is joined from its own raw folder: the
+            # receipts, the oracle and the image are the ones it actually ran.
+            retained = spec.get('retained_raw')
+            live_root = Path(retained)/'live' if retained else None
+            if retained:
+                if not (live_root/'native').is_dir():
+                    raise ValueError('retained live transaction is absent: '+str(live_root))
+            else:
                 run_step(raw, 'live', [str(arg).replace('{raw}', str(raw/'live')) for arg in spec['command']],
                          resume=resume, env=dict(os.environ, **spec.get('env', {})))
-            except (OSError, ValueError, RuntimeError) as failure:
-                # A failed arm must not discard another arm's complete receipt,
-                # or hide the actual atomic publication error behind exit 1.
-                command_error = str(failure)
+        except (OSError, ValueError, RuntimeError) as failure:
+            # A failed arm must not discard another arm's complete receipt,
+            # or hide the actual atomic publication error behind exit 1.
+            command_error, live_root = str(failure), None
+        try:
             for path, arm in spec['arms'].items():
                 live_error, live_status, confirmed = '', 'passed', None
                 runtime_tiers = []
@@ -697,7 +709,7 @@ def measure(config, output, raw, *, completed=None, resume=False):
                     evidence = dict(spec, outputs=spec.get(path+'_outputs', spec['outputs']))
                     runtime_tiers, confirmed, live_error = replacement_rows(evidence, raw, arm,
                         raw/'boot'/('00-native-command.json.gz' if path == 'runtime' else '00-aot-command.json.gz'),
-                        native_definitions if path == 'runtime' else definitions)
+                        native_definitions if path == 'runtime' else definitions, live_root)
                     if live_error:
                         live_status = 'failed'
                 except (OSError, ValueError, RuntimeError, KeyError) as failure:
@@ -788,6 +800,22 @@ def publish_measurement(config, output, raw, rows, status, error, stage, definit
              '| Measure | Definitions |', '|---|---:|']
     for row in summary:
         lines.append('| '+row['metric']+(' / '+row['cause'] if row['cause'] else '')+' | '+str(row['value'] if row['value'] != '' else 'unknown')+' |')
+
+    # Number 5 split by body tier: a trusted body never met the verifier, so its
+    # replacement is a different claim from a verified body's. Reported beside
+    # the six numbers; the six themselves are unchanged (measurement.md).
+    tier_live = []
+    for tier in ('verified', 'trusted', 'native'):
+        selected = [row for row in rows if row.get('tier') == tier]
+        live = [row for row in selected if row.get('live_replaceable') != '']
+        if not live:
+            continue
+        tier_live.append((tier, len(selected), sum(row['live_replaceable'] or 0 for row in live), len(live)))
+    if tier_live:
+        lines += ['', 'Live-replaceable by body tier (a trusted body met no verifier):', '',
+                  '| Tier | Definitions | Live-replaceable | With a transaction |', '|---|---:|---:|---:|']
+        for tier, definitions, replaceable, measured in tier_live:
+            lines.append('| '+tier+' | '+str(definitions)+' | '+str(replaceable)+' | '+str(measured)+' |')
     lines += ['', 'Failure classes come from these same per-definition rows, using the shared cause labels. '
               'Each class counts original C definitions, not exported copies. Classes are sorted largest first. '
               '[Complete class table](failure-classes.csv). Stage-wide errors remain in result.json; '
@@ -835,7 +863,8 @@ def measurement_main(argv=None):
     parser.add_argument('--out', type=Path, default=ROOT/'experiments/measure')
     parser.add_argument('--raw', type=Path)
     parser.add_argument('--resume', action='store_true', help='finish reporting the latest attempt; reuse recorded stage outcomes')
-    parser.add_argument('--rung', help='label for the supplied make-tree measurement recipe')
+    parser.add_argument('--live-raw', type=Path,
+                        help='join the live transaction already retained in this raw folder instead of running it again')
     parser.add_argument('--ladder', type=Path,
                         help='measure every available rung recipe, retaining each daily schedule')
     args = parser.parse_args(argv)
@@ -871,7 +900,7 @@ def measurement_main(argv=None):
     suffix = '' if not previous else '-'+str(len(previous)+1).zfill(2)
     name = date+suffix
     raw = args.raw or ROOT/'results'/('measure-'+(rung+'-' if rung else '')+name)
-    return measure(config, args.out/(name+'.csv'), raw, completed=completed)
+    return measure(config, args.out/(name+'.csv'), raw, completed=completed, live_raw=args.live_raw)
 
 
 if __name__ == '__main__':
