@@ -77,7 +77,7 @@ def _record_unit_memory(state):
         record = json.loads(path.read_text())
     except (OSError, ValueError):
         record = dict(stages={})
-    record['stages'][stage] = state['peak_rss_kib']
+    record.setdefault('stages', {})[stage] = state['peak_rss_kib']
     record['peak_rss_kib'] = max(record['stages'].values())
     _memory_json(path, record)
     index = 0

@@ -1443,6 +1443,22 @@ def qualify_stage_make(work):
         profiled_run([sys.executable,'-c','x=bytearray(64*1024*1024)'], check=True)
     assert json.loads((weighted/'new/memory.json').read_text())['peak_rss_kib'] >= 64*1024
     assert json.loads((weighted/'memory-active.json').read_text()) == {}
+    # Long-running outliers publish a usable peak before the job can be
+    # killed. An abandoned reservation never blocks a following build.
+    def long_unit():
+        with unit_memory_slot(weighted/'sampled', 'long'):
+            profiled_run([sys.executable,'-c','import time; x=bytearray(48*1024*1024); time.sleep(1.2)'], check=True)
+    with ThreadPoolExecutor(max_workers=1) as workers:
+        future = workers.submit(long_unit)
+        deadline = time.monotonic()+5
+        while not (weighted/'sampled/memory.json').is_file() and time.monotonic()<deadline:
+            time.sleep(.02)
+        assert not future.done() and json.loads((weighted/'sampled/memory.json').read_text())['peak_rss_kib'] >= 48*1024
+        future.result()
+    (weighted/'memory-active.json').write_text(json.dumps(dict(stale=dict(pid=os.getpid(),start='old-process',mib=99999))))
+    with unit_memory_slot(weighted/'after-stale', 'unused'):
+        assert len(json.loads((weighted/'memory-active.json').read_text())) == 1
+    assert json.loads((weighted/'memory-active.json').read_text()) == {}
     make = ['make', '--no-print-directory', '-f', work/'units/stages.mk',
             'T='+str(work), 'C='+str(compiler), 'NATIVE='+str(native),
             'CONFIG='+str(work/'kernel.config'), 'LAYOUT='+str(layout),
