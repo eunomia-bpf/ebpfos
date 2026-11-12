@@ -134,3 +134,34 @@ external caller publication"), the commit main pins. VERIFIED performed the
 was rebuilt from it (15:08). Every earlier number in this file was measured
 against `74dc902d15`; they are honest for that commit, and a rerun from the pin
 is required before any of them is compared with a pin build.
+
+## Where the growth actually was, traced
+
+The import round's RSS at every 50 imports (job 550, `EBPFOS_IMPORT_TRACE`):
+
+| import | RSS | kind |
+|---:|---:|---|
+| 50 | 466 MB | body |
+| 100 | 466 MB | body |
+| 150 | **5.2 GB** | `const delayed_mntput_list` |
+| 200 | 5.2 GB | `const have_nbcon_console` |
+
+The jump is the first **constant**, and its file is
+`compiled/5647/source.bc` — the *source-objects* module. That module is 22.6 MB
+of bitcode and 112 MB of IR text (1,113 definitions, 1,558 globals), and
+`provider()` returns it as a path, so the first constant re-parsed it: 22.6 MB
+→ 112 MB of IR, per constant that file answers.
+
+Fixed (`2fa8c82351`): the module already parsed into `objects` is cloned
+instead of re-read. Measured effect on the same unit:
+
+| | peak | first constant |
+|---|---:|---:|
+| before | 41.5 GB, `bad_alloc` | 5.2 GB |
+| after | **6.1 GB, `SIGSEGV`** | 2.5 GB |
+
+So the honest state is: the parse cost is gone and the peak fell 6.8×, but the
+unit still fails, now with a segfault that follows the "Linking two modules of
+different data layouts" warning for that same x86 source module linked into the
+BPF candidate. The next step is that mismatch — the constant path links an
+x86 module where the target is BPF — not another memory change.
