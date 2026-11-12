@@ -14,40 +14,25 @@ from pathlib import Path
 
 from tools.aot.lower_stage import runner
 from tools.aot.outputs import write_if_changed
-
-
-def extract_workers(module, jobs, *, per_worker_mib=None, reserve_mib=12*1024):
-    """Workers this extraction can hold, from the module's size and free memory.
-
-    The extractor holds one whole module per worker, so a bigger module needs
-    proportionally more memory; the count never exceeds the CPUs requested.
-    """
-    from tools.kvm_guest import available_memory_mib
-    available = available_memory_mib()
-    if per_worker_mib is None:
-        # Measured: 1.5 GiB for a 236 MB module. Scale with the module, and
-        # never below 1 GiB, so small modules still get several workers.
-        per_worker_mib = max(1024, int(Path(module).stat().st_size*(1536/236)/1048576)+256)
-    if available is None:
-        return max(1, min(jobs, 4))
-    return max(1, min(jobs, (available-reserve_mib)//per_worker_mib))
+from tools.common import memory_workers
 
 
 def extract(tree, units_tool, native, modules, jobs):
     run = runner(tree, native)
     sources, staging = tree/'src', tree/'src.staging'
     sources.mkdir(parents=True, exist_ok=True)
+    shards = []
     for index, module in enumerate(modules):
         out = staging/str(index)
         out.mkdir(parents=True, exist_ok=True)
-        # Each extractor worker holds the whole module it walks: 1.5 GiB on the
-        # minimal configuration's 236 MB linked IR, measured 2026-11-12. The
-        # worker count therefore follows the module and the memory that is
-        # free, not the CPU count; sixteen of them peaked at 16.5 GB inside a
-        # 12 GiB job budget (job 551, exit 137).
-        workers = extract_workers(module, jobs)
+        # The parsed module is shared COW across forked workers. Use the
+        # common measured-cost/host/job budget; summed RSS is not a private
+        # cost per worker. The queue enforces the actual proportional charge.
+        workers = memory_workers(jobs, root=tree/'units')
+        shards.append(workers)
         with (out/'extract.log').open('w') as log:
             log.write('workers %d\n' % workers)
+            log.flush()
             subprocess.run([str(units_tool), '--input', str(module), '--out', str(out),
                             '--native-pointer-results', '--jobs', str(workers),
                             '--existing-units', str(sources), '--source-module-index', str(index)],
@@ -59,8 +44,10 @@ def extract(tree, units_tool, native, modules, jobs):
     ids = json.loads((sources/'ids.json').read_text()) if (sources/'ids.json').is_file() else {}
     next_id = max(ids.values(), default=-1)+1
     rows, changed = [], 0
-    for index, _ in enumerate(modules):
-        for table in sorted(staging/str(index)/f'functions-{part}.tsv' for part in range(jobs)):
+    for index, workers in enumerate(shards):
+        # Older attempts may have produced more shards. Read precisely the
+        # partition written by this module's actual worker count.
+        for table in sorted(staging/str(index)/f'functions-{part}.tsv' for part in range(workers)):
             with table.open() as stream:
                 for row in csv.DictReader(stream, delimiter='\t'):
                     key = f'{index}:{row["function"]}'

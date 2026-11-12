@@ -123,7 +123,7 @@ from source compilation to native-section replacement.
 |---|---|---|
 | AOT configuration and native builds | `tools/aot/tree.mk`, `tree.py`, `rung.py`, `build.py` | Reuse config and Native products by kernel/config/compiler inputs across requests; build from the project's sole kernel submodule; normalize source/build debug roots and build timestamps; serialize links in the shared Kbuild folder; retain matching Native/source inputs. |
 | AOT image link | `tools/aot/link.py`, `ld.py`, `place_sections.py`, `native_sections.py` | Substitute emitted function sections through the ordinary kernel image link. |
-| AOT compiler support | Remaining `tools/aot/` passes and utilities | Prepare constants, function sections, patch/unwind records and import diagnostics. |
+| AOT compiler support | Remaining `tools/aot/` passes and utilities, including `extract_units.py` | Prepare constants, function sections, patch/unwind records and import diagnostics; extract stable Source units with the common worker budget and merge only each module's actual current shard partition. |
 | AOT export runtime | `runtime/aot/` | Build-time loader/JIT export, runtime capture and native execution controls. |
 | Component API | `runtime/link/api.py`, `components.py`, `component_version.py` | Catalogs, component versions and entry-link lifecycle. |
 | Shared compile/load pipeline | `runtime/link/pipeline.py`, `image.py`, `image_link.c`, `tools/eval/whole_image/component_replay.py` | Compiler commands and one image preparer for direct/replayed transactions; verifier-first loading and trusted retry. |

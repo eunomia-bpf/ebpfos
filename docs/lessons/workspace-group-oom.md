@@ -22,7 +22,17 @@ cannot be read, and retains both observations. Address-space and delegated
 cgroup limits remain. The original receipt did not record PSS, so it does
 not establish how much physical resident memory that attempt actually used.
 The existing queue control covers shared fork pages fitting the budget and
-two private allocations exceeding it; no new host test is added.
+two private allocations exceeding it; both and the real parallel make
+controls pass in queued job 555. No new host test is added.
+
+Changing an extractor's worker count also changes its shard partition. The
+driver must merge the actual count used for each module, not the requested
+CPU maximum: extra shard files from an earlier attempt can otherwise enter
+the new index, or a nonexistent shard can stop it. Extraction now reuses
+the common measured-cost/host/job worker allocator and reads exactly that
+module's current partition. The existing extraction control varies two
+workers to one and back, retaining stale shards while requiring identical
+unchanged units and one row per function. No output deletion is needed.
 
 The [November4 retained-runtime batch](../../experiments/aot/runtime-rungs/retained-components/analysis.md#recheck-available-memory-for-each-actual-component-compile-2026-11-04)
 shows that an initial memory check does not cover heavy compiler jobs started

@@ -334,17 +334,23 @@ def test_make_tree_sync_extraction_and_retained_native_inputs(tmp_path, monkeypa
     subprocess.run([extractor, '--input', ir, '--out', serial, '--native-pointer-results'],
                    capture_output=True, check=True)
     persistent = tmp_path/'extraction'; persistent.mkdir()
-    extract(persistent, extractor, native, [ir], 2)
+    monkeypatch.setattr('tools.aot.extract_units.memory_workers',
+                        lambda requested, **options: min(requested, 2))
+    extract(persistent, extractor, native, [ir], 16)
     table = json.loads((persistent/'src/index.json').read_text())
     retained = {row['function']: persistent/'src'/(row['name']+'.bc') for row in table}
     for row in table:
         assert retained[row['function']].read_bytes() == (serial/(row['id']+'.bc')).read_bytes()
     unchanged = {name: (path.read_bytes(), path.stat().st_mtime_ns) for name,path in retained.items()}
-    extract(persistent, extractor, native, [ir], 2)
+    # Shrinking from two workers to one leaves a stale functions-1.tsv.
+    # Only the newly written partition may enter the current index.
+    extract(persistent, extractor, native, [ir], 1)
+    current = json.loads((persistent/'src/index.json').read_text())
+    assert len(current) == len({row['function'] for row in current}) == len(table)
     assert unchanged == {name: (path.read_bytes(), path.stat().st_mtime_ns) for name,path in retained.items()}
     assert not list((persistent/'src.staging').glob('*/*.bc'))
     ir.write_text(ir.read_text().replace('ret i32 2', 'ret i32 3'))
-    extract(persistent, extractor, native, [ir], 2)
+    extract(persistent, extractor, native, [ir], 16)
     assert (retained['first'].read_bytes(), retained['first'].stat().st_mtime_ns) == unchanged['first']
     assert retained['second'].read_bytes() != unchanged['second'][0]
     from tools.aot import build
