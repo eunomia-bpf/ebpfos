@@ -1743,12 +1743,16 @@ libbpf: prog 'ttwu_queue_wakelist': bad map relo against '__stop_sched_class'
 pipeline bug: load object-0.o: Unknown error 4005 (-4005)
 ```
 
-So the version's object carries a relocation that libbpf reads as a map
-reference to a section named after a data symbol. `__stop_sched_class` is a
-section symbol of the scheduler's stop class; the lone-chain extraction keeps
-the provider's section name on a symbol that is not a map. That is a packaging
-defect in the extracted chain, not a memory or verifier problem, and it is the
-next thing to fix before any per-file or composition boot of this arm can run.
+Measured on the packaged object: `stop_sched_class` is a **defined data
+symbol** (`d`) and the object also has a section literally named
+`__stop_sched_class`; a `R_BPF_64_64` relocation targets it from inside that
+section, and libbpf reads an unspecified-section `R_BPF_64_64` as a map
+reference (`libbpf.c:4821-4826`), finds no map definition, and refuses the
+program. So the object carries a kernel linker-script section whose name is a
+data symbol's `__stop_` name, and one relocation into it. That is a packaging
+defect in the extracted chain — the section and its relocation need either a
+map definition or a non-map form — not a memory or verifier problem, and it is
+the next thing to fix before any per-file or composition boot of this arm.
 
 The four-cell regression itself is wired and dry-run clean: `measure3.py`
 writes `perfile.csv` (arm, stage, handle, cycle, elapsed_ns, short_reads) and
